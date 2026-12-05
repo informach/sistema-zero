@@ -120,4 +120,14 @@ describe('env', () => {
   test('sem DATABASE_URL não sobe', () => {
     expect(() => loadEnv(prodEnv({ DATABASE_URL: '' }))).toThrow(/DATABASE_URL/)
   })
+  test('E4: o teto da aula em sala tem padrão no código (120) e fica entre 15 e 240 minutos', () => {
+    expect(loadEnv(prodEnv()).CLASS_SESSION_MAX_MINUTES).toBe(120)
+    expect(loadEnv(prodEnv({ CLASS_SESSION_MAX_MINUTES: '90' })).CLASS_SESSION_MAX_MINUTES).toBe(90)
+    expect(() => loadEnv(prodEnv({ CLASS_SESSION_MAX_MINUTES: '241' }))).toThrow(
+      /CLASS_SESSION_MAX_MINUTES/,
+    )
+    expect(() => loadEnv(prodEnv({ CLASS_SESSION_MAX_MINUTES: '10' }))).toThrow(
+      /CLASS_SESSION_MAX_MINUTES/,
+    )
+  })
 })

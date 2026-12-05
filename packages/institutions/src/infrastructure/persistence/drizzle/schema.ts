@@ -24,6 +24,11 @@ import {
   type InstitutionKind,
   type InstitutionStaffRole,
   type InstitutionStatus,
+  SCHOOL_ACTIVITY_AUDIENCES,
+  SCHOOL_ACTIVITY_CONTENT_KINDS,
+  SCHOOL_ACTIVITY_INSTRUCTION_MAX,
+  SCHOOL_ACTIVITY_MAX_PICKED,
+  SCHOOL_ACTIVITY_TITLE_MAX,
   SCHOOL_CHARGE_KINDS,
   SCHOOL_CHARGE_STATUSES,
   SCHOOL_CLASS_MAX_STUDENTS,
@@ -42,12 +47,17 @@ import {
   SCHOOL_INVOICE_KEY_MAX,
   SCHOOL_LEARNER_NAME_MAX,
   SCHOOL_LEARNER_NAME_MIN,
+  SCHOOL_MESSAGE_AUTHOR_KINDS,
+  SCHOOL_MESSAGE_MAX,
   SCHOOL_MODULES,
   SCHOOL_PIX_TEXT_MAX,
   SCHOOL_REGISTRATION_STATUSES,
+  SCHOOL_SESSION_MAX_MINUTES,
   SCHOOL_STEP_DETAIL_MAX,
   SCHOOL_YEAR_STATUSES,
   SCHOOL_ZAPPY_RULES,
+  type SchoolActivityAudience,
+  type SchoolActivityContentKind,
   type SchoolChargeKind,
   type SchoolChargeStatus,
   type SchoolClassShift,
@@ -57,6 +67,7 @@ import {
   type SchoolEnrollmentStatus,
   type SchoolImplantationStepKind,
   type SchoolImportBatchStatus,
+  type SchoolMessageAuthorKind,
   type SchoolModule,
   type SchoolRegistrationStatus,
   type SchoolYearStatus,
@@ -373,14 +384,18 @@ export const assignments = institutionsSchema.table(
     createdBy: uuid().notNull(),
     createdByName: varchar({ length: 160 }),
     createdByRole: text().$type<InstitutionStaffRole>().notNull(),
-    /** O conjunto mora no members (sem FK). */
-    lessonSetId: uuid().notNull(),
-    lessonSetTitle: varchar({ length: 120 }).notNull(),
-    courseId: uuid().notNull(),
-    courseTitle: varchar({ length: 160 }).notNull(),
-    lessonIds: uuid().array().notNull(),
+    /**
+     * O conjunto mora no members (sem FK). E4: as seis colunas do retrato do conjunto aceitam nulo
+     * só na atividade da turma (`class_id`); a tarefa antiga sempre as tem
+     * (`assignments_legacy_check`).
+     */
+    lessonSetId: uuid(),
+    lessonSetTitle: varchar({ length: 120 }),
+    courseId: uuid(),
+    courseTitle: varchar({ length: 160 }),
+    lessonIds: uuid().array(),
     /** O retrato das aulas `[{id, number, title}]`, na ordem do conjunto. */
-    lessons: jsonb().$type<AssignmentLessonRef[]>().notNull(),
+    lessons: jsonb().$type<AssignmentLessonRef[]>(),
     draftProfileIds: uuid().array().notNull().default(sql`'{}'::uuid[]`),
     /** A criança do plano combinado (desde o rascunho): o único do plano aberto usa a coluna. */
     planProfileId: uuid(),
@@ -409,11 +424,47 @@ export const assignments = institutionsSchema.table(
     resultNextAttemptAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    // ── A atividade da escola (E4, Sistema Zero Escola) ───────────────────────────────────────
+    /**
+     * A turma da atividade (FK composta: a turma DA MESMA escola). Com ela, a linha é uma atividade
+     * da escola: o conteúdo é uma aula da Jornada ou uma atividade da Biblioteca Escolar, e quem
+     * recebe são as matrículas da turma (`assignment_students`). Sem ela, é a tarefa antiga (lote 18).
+     */
+    classId: uuid(),
+    contentKind: text().$type<SchoolActivityContentKind>(),
+    /** A aula (Jornada) ou a atividade (biblioteca), no Members (sem FK). */
+    contentRefId: uuid(),
+    /**
+     * A revisão presa: a revisão publicada do curso (Jornada) ou a revisão da atividade
+     * (biblioteca). Lida de novo ao abrir; quem recebe guarda a sua (`assignment_students`).
+     */
+    contentRevisionId: uuid(),
+    contentTitle: varchar({ length: SCHOOL_ACTIVITY_TITLE_MAX }),
+    /** O curso (Jornada) ou a biblioteca. */
+    contentParentId: uuid(),
+    contentParentTitle: varchar({ length: SCHOOL_ACTIVITY_TITLE_MAX }),
+    /** O número da aula no curso (só na Jornada). */
+    contentNumber: smallint(),
+    /** Para quem: a turma toda ou alguns alunos. */
+    audience: text().$type<SchoolActivityAudience>(),
+    /** No rascunho com alguns alunos: as matrículas escolhidas. */
+    draftEnrollmentIds: uuid().array().notNull().default(sql`'{}'::uuid[]`),
+    /** A versão de agora da instrução (0 = sem instrução); as versões em `assignment_instructions`. */
+    instructionVersion: integer().notNull().default(0),
+    /** "Pode continuar em casa, no mesmo perfil." */
+    mayContinueAtHome: boolean().notNull().default(false),
   },
   (t) => [
     // O alvo das FKs compostas dos destinatários e dos resultados (a linha de A nunca aponta para a
     // tarefa de B, nem pelo papel da equipe: a FK ignora as políticas de linha).
     unique('assignments_id_institution_uq').on(t.id, t.institutionId),
+    // E4: a turma da atividade DA MESMA escola (MATCH SIMPLE: a tarefa antiga, sem turma, passa).
+    foreignKey({
+      name: 'assignments_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }).onDelete('cascade'),
+    index('assignments_class_idx').on(t.institutionId, t.classId, t.createdAt),
     uniqueIndex('assignments_request_uq')
       .on(t.institutionId, t.requestId)
       .where(sql`${t.requestId} is not null`),
@@ -493,6 +544,36 @@ export const assignments = institutionsSchema.table(
       sql`${t.closedAt} is null or ${t.resultsRecordedAt} is not null`,
     ),
     check('assignments_result_attempts_check', sql`${t.resultAttempts} >= 0`),
+    // E4: a tarefa antiga sempre tem o retrato do conjunto; a atividade da turma nunca tem.
+    check(
+      'assignments_legacy_check',
+      sql`${t.classId} is not null or (${t.lessonSetId} is not null and ${t.lessonSetTitle} is not null and ${t.courseId} is not null and ${t.courseTitle} is not null and ${t.lessonIds} is not null and ${t.lessons} is not null)`,
+    ),
+    // E4: a atividade da turma é uma tarefa, com o conteúdo inteiro e para quem; sem conjunto, sem
+    // crianças da inscrição antiga.
+    check(
+      'assignments_class_check',
+      sql`${t.classId} is null or (${t.kind} = 'tarefa' and ${t.contentKind} is not null and ${t.contentKind} in (${sqlList(SCHOOL_ACTIVITY_CONTENT_KINDS)}) and ${t.contentRefId} is not null and ${t.contentRevisionId} is not null and ${t.contentTitle} is not null and ${t.contentParentId} is not null and ${t.contentParentTitle} is not null and ${t.audience} is not null and ${t.audience} in (${sqlList(SCHOOL_ACTIVITY_AUDIENCES)}) and ${t.lessonSetId} is null and ${t.lessonIds} is null and ${t.lessons} is null and cardinality(${t.draftProfileIds}) = 0)`,
+    ),
+    // E4: a tarefa antiga não tem nada da atividade da turma.
+    check(
+      'assignments_class_fields_check',
+      sql`${t.classId} is not null or (${t.contentKind} is null and ${t.contentRefId} is null and ${t.contentRevisionId} is null and ${t.contentTitle} is null and ${t.contentParentId} is null and ${t.contentParentTitle} is null and ${t.contentNumber} is null and ${t.audience} is null and ${t.instructionVersion} = 0 and cardinality(${t.draftEnrollmentIds}) = 0 and ${t.mayContinueAtHome} = false)`,
+    ),
+    check(
+      'assignments_content_title_check',
+      sql`(${t.contentTitle} is null or char_length(${t.contentTitle}) between 1 and ${sql.raw(String(SCHOOL_ACTIVITY_TITLE_MAX))}) and (${t.contentParentTitle} is null or char_length(${t.contentParentTitle}) between 1 and ${sql.raw(String(SCHOOL_ACTIVITY_TITLE_MAX))})`,
+    ),
+    check(
+      'assignments_content_number_check',
+      sql`${t.contentNumber} is null or ${t.contentNumber} between 1 and 999`,
+    ),
+    // Os escolhidos só no rascunho, no máximo uma turma cheia.
+    check(
+      'assignments_draft_enrollments_check',
+      sql`(cardinality(${t.draftEnrollmentIds}) = 0 or ${t.status} = 'rascunho') and cardinality(${t.draftEnrollmentIds}) <= ${sql.raw(String(SCHOOL_ACTIVITY_MAX_PICKED))}`,
+    ),
+    check('assignments_instruction_version_check', sql`${t.instructionVersion} >= 0`),
   ],
 )
 
@@ -1118,6 +1199,9 @@ export const classEnrollments = institutionsSchema.table(
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
+    // E4: o alvo das FKs compostas de quem recebe a atividade (a linha de A nunca aponta para a
+    // matrícula de B, nem pelo papel da equipe).
+    unique('class_enrollments_id_institution_uq').on(t.id, t.institutionId),
     foreignKey({
       name: 'class_enrollments_class_fk',
       columns: [t.classId, t.institutionId],
@@ -1162,6 +1246,217 @@ export const classEnrollments = institutionsSchema.table(
   ],
 )
 
+// ── A atividade da escola, os recados e a aula em sala (E4) ───────────────────────────────────
+// Sistema Zero Escola, lote E4 (04/12/2026). O vocabulário mora em `@sistemazero/core/institutions`
+// (`school-activities.ts`). A atividade é a linha de `assignments` com `class_id` (a `0021`); as
+// tabelas novas estão na `0022` (gerada) e as políticas de linha e as permissões do espaço na
+// `0023_e4_atividades_rls` (escrita à mão). FKs compostas: tudo aponta para a atividade, a matrícula,
+// a conversa e a turma DA MESMA escola (também pelo papel da equipe: a FK ignora as políticas).
+
+/**
+ * Quem recebeu a atividade da turma: a matrícula, a revisão do conteúdo e a versão da instrução que
+ * valiam quando recebeu (a versão POR ALUNO), a última versão que abriu e se entrou depois (a
+ * professora confirmou). O espaço lê, grava ao atribuir e muda só o que o aluno abriu; nunca apaga.
+ * `id` é o `recipientId` da origem `institution_assignment` da tentativa no Members.
+ */
+export const assignmentStudents = institutionsSchema.table(
+  'assignment_students',
+  {
+    id: uuid().notNull().defaultRandom(),
+    assignmentId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    classEnrollmentId: uuid().notNull(),
+    contentRevisionId: uuid().notNull(),
+    instructionVersion: integer().notNull(),
+    seenInstructionVersion: integer(),
+    firstOpenedAt: timestamp({ withTimezone: true }),
+    /** Entrou na turma depois de a atividade abrir e recebeu pela confirmação da professora. */
+    lateJoin: boolean().notNull().default(false),
+    addedBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_students_pk', columns: [t.assignmentId, t.classEnrollmentId] }),
+    unique('assignment_students_id_uq').on(t.id),
+    // O alvo da FK composta da conversa (a conversa só existe com quem recebeu, na mesma escola).
+    unique('assignment_students_target_uq').on(
+      t.assignmentId,
+      t.classEnrollmentId,
+      t.institutionId,
+    ),
+    foreignKey({
+      name: 'assignment_students_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'assignment_students_enrollment_fk',
+      columns: [t.classEnrollmentId, t.institutionId],
+      foreignColumns: [classEnrollments.id, classEnrollments.institutionId],
+    }).onDelete('cascade'),
+    index('assignment_students_enrollment_idx').on(t.institutionId, t.classEnrollmentId),
+    check(
+      'assignment_students_versions_check',
+      sql`${t.instructionVersion} >= 0 and (${t.seenInstructionVersion} is null or ${t.seenInstructionVersion} >= 0)`,
+    ),
+    check(
+      'assignment_students_opened_check',
+      sql`(${t.seenInstructionVersion} is null) = (${t.firstOpenedAt} is null)`,
+    ),
+  ],
+)
+
+/**
+ * As versões da instrução da atividade: cada mudança grava uma versão nova (só se acrescenta; o
+ * espaço lê e grava, nunca muda nem apaga). A versão de agora fica em
+ * `assignments.instruction_version`.
+ */
+export const assignmentInstructions = institutionsSchema.table(
+  'assignment_instructions',
+  {
+    assignmentId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    version: integer().notNull(),
+    body: text().notNull(),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_instructions_pk', columns: [t.assignmentId, t.version] }),
+    foreignKey({
+      name: 'assignment_instructions_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    check('assignment_instructions_version_check', sql`${t.version} >= 1`),
+    check(
+      'assignment_instructions_body_check',
+      sql`char_length(${t.body}) between 1 and ${sql.raw(String(SCHOOL_ACTIVITY_INSTRUCTION_MAX))}`,
+    ),
+  ],
+)
+
+/**
+ * A conversa de uma atividade com um aluno (uma por atividade e matrícula). Só existe com quem
+ * recebeu (FK composta para `assignment_students`). O espaço lê e cria; nunca muda nem apaga.
+ */
+export const assignmentThreads = institutionsSchema.table(
+  'assignment_threads',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    assignmentId: uuid().notNull(),
+    classEnrollmentId: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo da FK composta dos recados.
+    unique('assignment_threads_id_institution_uq').on(t.id, t.institutionId),
+    unique('assignment_threads_target_uq').on(t.assignmentId, t.classEnrollmentId),
+    foreignKey({
+      name: 'assignment_threads_student_fk',
+      columns: [t.assignmentId, t.classEnrollmentId, t.institutionId],
+      foreignColumns: [
+        assignmentStudents.assignmentId,
+        assignmentStudents.classEnrollmentId,
+        assignmentStudents.institutionId,
+      ],
+    }).onDelete('cascade'),
+  ],
+)
+
+/**
+ * Os recados da conversa: a professora e o aluno escrevem (a família só lê). Até 2.000 caracteres.
+ * `read_by_student_at` só no recado da professora; `read_by_teacher_at`, só no do aluno. O espaço
+ * lê, grava e muda SÓ as duas colunas de leitura (permissão por coluna na `0023`).
+ */
+export const assignmentMessages = institutionsSchema.table(
+  'assignment_messages',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    threadId: uuid().notNull(),
+    authorKind: text().$type<SchoolMessageAuthorKind>().notNull(),
+    /** A conta da professora, ou o perfil do aluno (o perfil provisório da escola chega no E5). */
+    authorUserId: uuid().notNull(),
+    body: text().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    readByStudentAt: timestamp({ withTimezone: true }),
+    readByTeacherAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'assignment_messages_thread_fk',
+      columns: [t.threadId, t.institutionId],
+      foreignColumns: [assignmentThreads.id, assignmentThreads.institutionId],
+    }).onDelete('cascade'),
+    index('assignment_messages_thread_idx').on(t.threadId, t.createdAt),
+    check(
+      'assignment_messages_author_kind_check',
+      sql`${t.authorKind} in (${sqlList(SCHOOL_MESSAGE_AUTHOR_KINDS)})`,
+    ),
+    check(
+      'assignment_messages_body_check',
+      sql`char_length(${t.body}) between 1 and ${sql.raw(String(SCHOOL_MESSAGE_MAX))}`,
+    ),
+    check(
+      'assignment_messages_read_check',
+      sql`(${t.readByStudentAt} is null or ${t.authorKind} = 'professor') and (${t.readByTeacherAt} is null or ${t.authorKind} = 'aluno')`,
+    ),
+  ],
+)
+
+/**
+ * A aula em sala (P6): aberta pela professora da turma (ou pela gestão e coordenação), com o fim
+ * marcado (`closes_at`, até 4 horas no banco; o serviço usa o teto do env) e o fim de verdade
+ * (`closed_at`). A janela do Zappy (`zappy_window`) só vale onde a regra da turma é "quando o
+ * professor liga" (do 6º ao 9º): liga durante a aula e desliga no fim (encerrar ou chegar o fim
+ * marcado). No máximo uma aula aberta por turma (único parcial). O espaço lê, abre e muda.
+ */
+export const classSessions = institutionsSchema.table(
+  'class_sessions',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    classId: uuid().notNull(),
+    /** A atividade da turma que a aula usa (opcional). */
+    assignmentId: uuid(),
+    openedBy: uuid().notNull(),
+    openedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    closesAt: timestamp({ withTimezone: true }).notNull(),
+    closedAt: timestamp({ withTimezone: true }),
+    /** Quem encerrou (nulo quando o fim marcado chegou sozinho). */
+    closedBy: uuid(),
+    zappyWindow: boolean().notNull().default(false),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'class_sessions_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }).onDelete('cascade'),
+    // A atividade DA MESMA escola (MATCH SIMPLE: a aula sem atividade passa).
+    foreignKey({
+      name: 'class_sessions_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('class_sessions_open_uq').on(t.classId).where(sql`${t.closedAt} is null`),
+    index('class_sessions_class_idx').on(t.institutionId, t.classId, t.openedAt),
+    check(
+      'class_sessions_closes_check',
+      sql`${t.closesAt} > ${t.openedAt} and ${t.closesAt} <= ${t.openedAt} + interval '${sql.raw(String(SCHOOL_SESSION_MAX_MINUTES))} minutes'`,
+    ),
+    check(
+      'class_sessions_closed_check',
+      sql`${t.closedAt} is null or ${t.closedAt} >= ${t.openedAt}`,
+    ),
+    // A janela do Zappy desliga no fim da aula.
+    check('class_sessions_zappy_check', sql`${t.closedAt} is null or ${t.zappyWindow} = false`),
+  ],
+)
+
 export const schema = {
   institutions,
   invitations,
@@ -1182,4 +1477,9 @@ export const schema = {
   importBatches,
   learnerRegistrations,
   classEnrollments,
+  assignmentStudents,
+  assignmentInstructions,
+  assignmentThreads,
+  assignmentMessages,
+  classSessions,
 }

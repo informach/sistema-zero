@@ -440,6 +440,19 @@ export interface SchoolTenantTx extends SchoolStudentsTx {
 
 export type SchoolRun<T> = { ok: true; value: T } | { ok: false }
 
+/**
+ * A porta do espaço de UMA escola, genérica na transação (E4: a atividade usa a dela). Cada `run` é
+ * uma transação de `withInstitution` que confere ANTES o convite aceito da pessoa (`{ ok: false }`
+ * quando nenhum papel de `member.roles` tem) e roda `work` com o primeiro papel que ainda tem
+ * (`null` sem `member`).
+ */
+export interface SchoolSpaceRepository<Tx> {
+  run<T>(
+    member: SchoolMemberRef | null,
+    work: (tx: Tx, role: SchoolStaffRole | null) => Promise<T>,
+  ): Promise<SchoolRun<T>>
+}
+
 /** A porta do espaço de UMA escola: cada `run` é uma transação de `withInstitution`. */
 export interface SchoolTenantRepository {
   readonly institutionId: string

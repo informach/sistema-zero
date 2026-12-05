@@ -319,3 +319,71 @@ describe('lote 18: os conjuntos e as evidências no members', () => {
     expect(evidence.status).toBe(502)
   })
 })
+
+describe('E4: o conteúdo da atividade da escola e as tentativas no members', () => {
+  const INSTITUTION = '77777777-7777-4777-8777-777777777777'
+  const LESSON = '55555555-5555-4555-8555-555555555555'
+  const ACTIVITY = '88888888-8888-4888-8888-888888888888'
+  const PROFILE = '66666666-6666-4666-8666-666666666666'
+
+  function confere(pedido: Captured | undefined, body: string): boolean {
+    return verifyHmacSignature({
+      secret: SECRET,
+      body: canonicalHmacMessage({
+        method: 'POST',
+        path: new URL(pedido?.url ?? '').pathname,
+        body,
+      }),
+      signatureHeader: pedido?.headers['x-signature'],
+      nowSeconds: Math.floor(Date.now() / 1000),
+      toleranceSeconds: 300,
+    }).valid
+  }
+
+  test('a leitura do conteúdo e das tentativas são POST assinados como institutions, só com o fio', async () => {
+    const { client, pedidos } = cliente(async () => Response.json({ content: null }))
+    await client.resolveSchoolContent({ kind: 'jornada_aula', lessonId: LESSON })
+    await client.resolveSchoolContent({ kind: 'biblioteca_atividade', activityId: ACTIVITY })
+    await client.schoolAttempts({
+      institutionId: INSTITUTION,
+      assignmentId: ACTIVITY,
+      profileIds: [PROFILE],
+    })
+    expect(pedidos.map((p) => new URL(p.url).pathname)).toEqual([
+      '/members/internal/school-content/resolve',
+      '/members/internal/school-content/resolve',
+      '/members/internal/school-content/attempts',
+    ])
+    expect(pedidos.map((p) => JSON.parse(p.body ?? '{}'))).toEqual([
+      { kind: 'jornada_aula', lessonId: LESSON },
+      { kind: 'biblioteca_atividade', activityId: ACTIVITY },
+      { institutionId: INSTITUTION, assignmentId: ACTIVITY, profileIds: [PROFILE] },
+    ])
+    for (const pedido of pedidos) {
+      expect(pedido.headers['x-consumer-id']).toBe('institutions')
+      expect(confere(pedido, pedido.body ?? '')).toBe(true)
+    }
+  })
+
+  test('a rede fora vira 502 e o cliente nulo responde 502 nas duas', async () => {
+    const { client } = cliente(async () => {
+      throw new TypeError('rede fora')
+    })
+    expect(
+      (await client.resolveSchoolContent({ kind: 'jornada_aula', lessonId: LESSON })).status,
+    ).toBe(502)
+    const nulo = createNullInstitutionsGateway()
+    expect(
+      (await nulo.resolveSchoolContent({ kind: 'jornada_aula', lessonId: LESSON })).status,
+    ).toBe(502)
+    expect(
+      (
+        await nulo.schoolAttempts({
+          institutionId: INSTITUTION,
+          assignmentId: ACTIVITY,
+          profileIds: [PROFILE],
+        })
+      ).status,
+    ).toBe(502)
+  })
+})

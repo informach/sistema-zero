@@ -85,6 +85,12 @@ const EnvSchema = z
      * `0` desliga). Tem padrão no código e não vai ao painel.
      */
     ASSIGNMENT_CYCLE_INTERVAL_MS: z.coerce.number().int().min(0).default(300_000),
+    // ── A aula em sala (E4, Sistema Zero Escola) ─────────────────────────────────────────────
+    /**
+     * O teto da aula em sala em minutos (a janela do Zappy do 6º ao 9º desliga no fim): de 15 a 240
+     * (o teto do banco), 120 sem dizer. Tem padrão no código e não vai ao painel.
+     */
+    CLASS_SESSION_MAX_MINUTES: z.coerce.number().int().min(15).max(240).default(120),
     /** Entregas duráveis de identidade; produção sempre retoma as alterações de autoridade pendentes. */
     IDENTITY_SYNC_INTERVAL_MS: z.coerce.number().int().min(0).default(30_000),
   })

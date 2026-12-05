@@ -11,6 +11,7 @@ import { InstitutionIdentityService } from './application/institution-identity.s
 import { InstitutionMuralService } from './application/institution-mural.service'
 import { InstitutionPeopleService } from './application/institution-people.service'
 import { InstitutionSchoolService } from './application/institution-school.service'
+import { InstitutionSchoolActivitiesService } from './application/institution-school-activities.service'
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
 import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
@@ -41,6 +42,10 @@ import {
   DrizzleSchoolStaffRepository,
   schoolTenantFactory,
 } from './infrastructure/persistence/drizzle/school.repository'
+import {
+  DrizzleSchoolActivitiesSystemRepository,
+  schoolActivitiesTenantFactory,
+} from './infrastructure/persistence/drizzle/school-activities.repository'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   IDENTITY_SYNC_LOCK_KEY,
@@ -150,6 +155,17 @@ export function createApplication(env: Env): Application {
     staff: schoolStaff,
   })
 
+  // E4: a atividade da escola, o resultado (as evidências e as tentativas lidas no Members), os
+  // recados e a aula em sala (o mesmo espaço da escola); a rota interna do Members e a leitura da
+  // família pela porta do sistema.
+  const activities = new InstitutionSchoolActivitiesService({
+    tenant: schoolActivitiesTenantFactory(connection.db),
+    system: new DrizzleSchoolActivitiesSystemRepository(connection.db),
+    gateway,
+    logger,
+    sessionMaxMinutes: env.CLASS_SESSION_MAX_MINUTES,
+  })
+
   const app = createServer({
     logger,
     service,
@@ -160,6 +176,7 @@ export function createApplication(env: Env): Application {
     schools,
     schoolAdmin,
     students,
+    activities,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

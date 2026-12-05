@@ -70,4 +70,12 @@ describe('journal de migrations', () => {
     expect(at('0019_e3_matricula_importacao')).toBe(at('0018_e2_escola_rls') + 1)
     expect(at('0020_e3_matricula_rls')).toBe(at('0019_e3_matricula_importacao') + 1)
   })
+  it('E4: a 0021 (gerada) muda a tarefa e a matrícula, a 0022 (gerada) cria as tabelas e a 0023 (as políticas) vem logo depois', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0021_e4_atividade_da_turma')).toBe(at('0020_e3_matricula_rls') + 1)
+    // O único (id, institution_id) da matrícula sai na 0021, antes das FKs compostas da 0022.
+    expect(at('0022_e4_atividades_recados_aula')).toBe(at('0021_e4_atividade_da_turma') + 1)
+    expect(at('0023_e4_atividades_rls')).toBe(at('0022_e4_atividades_recados_aula') + 1)
+  })
 })

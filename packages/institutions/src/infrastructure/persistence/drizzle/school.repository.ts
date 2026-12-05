@@ -104,10 +104,14 @@ export const SCHOOL_CONFLICT_MESSAGES: Readonly<Record<string, string>> = {
   // guarda do banco).
   class_enrollments_open_uq: 'Este aluno já tem uma matrícula aberta nesta escola.',
   learner_registrations_stable_key_uq: 'Este aluno já está cadastrado nesta escola.',
+  // E4: a atividade da turma e a aula em sala.
+  assignments_request_uq: 'Esta atividade já foi criada. Abra a lista de novo.',
+  class_sessions_open_uq:
+    'Esta turma já está em aula. Encerre a aula de agora antes de começar outra.',
 }
 
 /** Roda e troca a violação de único pela frase da regra (a transação já caiu inteira). */
-async function withConflicts<T>(work: () => Promise<T>): Promise<T> {
+export async function withConflicts<T>(work: () => Promise<T>): Promise<T> {
   try {
     return await work()
   } catch (error) {
@@ -695,7 +699,7 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
  * `institution_id`: quem filtra é a política de linha (um filtro aqui esconderia uma política
  * furada). A pessoa e o papel são filtros de AUTORIZAÇÃO.
  */
-class DrizzleSchoolTx implements SchoolTenantTx {
+export class DrizzleSchoolTx implements SchoolTenantTx {
   constructor(
     private readonly tx: Transaction,
     private readonly institutionId: string,

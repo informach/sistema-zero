@@ -1,5 +1,9 @@
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
+import type { SchoolContentGateway } from '../../domain/school-activities'
+
+/** E4: a borda inteira do serviço, com a leitura do conteúdo e das tentativas no Members. */
+export type InstitutionsGatewayClient = InstitutionsGateway & SchoolContentGateway
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
@@ -27,7 +31,9 @@ async function readBody(res: Response): Promise<unknown> {
   }
 }
 
-export function createInstitutionsGatewayClient(opts: GatewayClientOptions): InstitutionsGateway {
+export function createInstitutionsGatewayClient(
+  opts: GatewayClientOptions,
+): InstitutionsGatewayClient {
   const doFetch = opts.fetchImpl ?? fetch
   const baseUrl = opts.baseUrl.replace(/\/+$/, '')
 
@@ -171,15 +177,34 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
         until: input.until,
       })
     },
+
+    // ── E4: o conteúdo da atividade da escola e as tentativas da biblioteca (só leitura) ──────
+    resolveSchoolContent(ref) {
+      return post(
+        '/members/internal/school-content/resolve',
+        ref.kind === 'jornada_aula'
+          ? { kind: ref.kind, lessonId: ref.lessonId }
+          : { kind: ref.kind, activityId: ref.activityId },
+      )
+    },
+
+    schoolAttempts(input) {
+      return post('/members/internal/school-content/attempts', {
+        institutionId: input.institutionId,
+        assignmentId: input.assignmentId,
+        profileIds: [...input.profileIds],
+      })
+    },
   }
 }
 
 /**
  * Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai e a
  * sincronização do mural fica pendente. Lote 18: criar a tarefa responde 502, o andamento sai com
- * `progressUnavailable` e o ciclo deixa o resultado pendente.
+ * `progressUnavailable` e o ciclo deixa o resultado pendente. E4: criar e atribuir a atividade da
+ * escola respondem 502 e o resultado sai com `progressUnavailable`.
  */
-export function createNullInstitutionsGateway(): InstitutionsGateway {
+export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
   const unavailable: GatewayResult = {
     status: 502,
     body: { error: { code: 'GATEWAY_UNCONFIGURED', message: 'GATEWAY_URL ausente' } },
@@ -193,5 +218,7 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     lessonSets: async () => unavailable,
     lessonSet: async () => unavailable,
     lessonEvidence: async () => unavailable,
+    resolveSchoolContent: async () => unavailable,
+    schoolAttempts: async () => unavailable,
   }
 }

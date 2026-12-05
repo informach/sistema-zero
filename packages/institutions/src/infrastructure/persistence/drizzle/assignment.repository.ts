@@ -56,6 +56,13 @@ type AssignmentRow = typeof assignments.$inferSelect
 type ResultRow = typeof assignmentResults.$inferSelect
 
 const OPEN = [...ASSIGNMENT_OPEN_STATUSES]
+/**
+ * E4 (Sistema Zero Escola): a atividade da turma mora na mesma tabela (com `class_id`) e tem o
+ * serviço dela (`InstitutionSchoolActivitiesService`). Este repositório é só da tarefa antiga do
+ * lote 18: toda leitura e escrita daqui filtra `class_id is null`, e a atividade da turma nunca
+ * aparece na lista, no detalhe, no ciclo do resultado nem no bloco do Admin.
+ */
+const LEGACY = isNull(assignments.classId)
 /** As linhas do Admin e da lista nunca mostram o rascunho jogado fora. */
 const NOT_DISCARDED = sql`coalesce(${assignments.endedReason}, '') <> 'descartada'`
 const COLLATOR = new Intl.Collator('pt-BR', { sensitivity: 'base' })
@@ -74,7 +81,17 @@ function lessonsOf(raw: unknown): AssignmentLessonRef[] {
   })
 }
 
-/** A linha de `assignments` como registro. */
+/**
+ * O retrato do conjunto da tarefa antiga. O CHECK `assignments_legacy_check` garante as seis colunas
+ * na linha sem turma, a única que este repositório lê (`LEGACY`): o nulo aqui é um erro de verdade.
+ */
+function legacyColumn<T>(value: T | null, column: string): T {
+  if (value === null)
+    throw new Error(`Tarefa sem ${column}: a linha é uma atividade da turma (E4).`)
+  return value
+}
+
+/** A linha de `assignments` como registro (só a tarefa antiga, sem turma). */
 export function assignmentRecord(row: AssignmentRow): AssignmentRecord {
   return {
     id: row.id,
@@ -86,12 +103,12 @@ export function assignmentRecord(row: AssignmentRow): AssignmentRecord {
     createdBy: row.createdBy,
     createdByName: row.createdByName,
     createdByRole: row.createdByRole,
-    lessonSetId: row.lessonSetId,
-    lessonSetTitle: row.lessonSetTitle,
-    courseId: row.courseId,
-    courseTitle: row.courseTitle,
-    lessonIds: [...row.lessonIds],
-    lessons: lessonsOf(row.lessons),
+    lessonSetId: legacyColumn(row.lessonSetId, 'lesson_set_id'),
+    lessonSetTitle: legacyColumn(row.lessonSetTitle, 'lesson_set_title'),
+    courseId: legacyColumn(row.courseId, 'course_id'),
+    courseTitle: legacyColumn(row.courseTitle, 'course_title'),
+    lessonIds: [...legacyColumn(row.lessonIds, 'lesson_ids')],
+    lessons: lessonsOf(legacyColumn(row.lessons, 'lessons')),
     draftProfileIds: [...row.draftProfileIds],
     startsAt: iso(row.startsAt),
     dueAt: iso(row.dueAt),
@@ -324,7 +341,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.requestId, requestId))
+        .where(and(eq(assignments.requestId, requestId), LEGACY))
         .limit(1)
       return row ? assignmentRecord(row) : null
     })
@@ -335,7 +352,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .limit(1)
       if (!row) return null
       const [aggregate] = await aggregates(tx, [row])
@@ -357,7 +374,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const rows = await tx
         .select()
         .from(assignments)
-        .where(and(stateWhere(state), NOT_DISCARDED, scopeWhere(filter)))
+        .where(and(stateWhere(state), NOT_DISCARDED, scopeWhere(filter), LEGACY))
         .orderBy(desc(assignments.createdAt), desc(assignments.id))
         .limit(limit)
       return aggregates(tx, rows)
@@ -396,7 +413,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
           const [existing] = await tx
             .select()
             .from(assignments)
-            .where(eq(assignments.requestId, input.requestId))
+            .where(and(eq(assignments.requestId, input.requestId), LEGACY))
             .limit(1)
           if (existing) return { outcome: 'request-exists', assignment: assignmentRecord(existing) }
         }
@@ -449,7 +466,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .for('update')
         .limit(1)
       if (row?.status !== 'rascunho') return { outcome: 'not-draft' }
@@ -472,7 +489,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [updated] = await tx
         .update(assignments)
         .set(set)
-        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, 'rascunho')))
+        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, 'rascunho'), LEGACY))
         .returning()
       if (!updated) return { outcome: 'not-draft' }
       return { outcome: 'updated', assignment: assignmentRecord(updated) }
@@ -495,6 +512,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
           and(
             eq(assignments.id, assignmentId),
             eq(assignments.status, 'ativa'),
+            LEGACY,
             // O prazo só muda antes de o resultado ser gravado (o ciclo pode gravar ao mesmo tempo).
             changes.dueAt !== undefined ? isNull(assignments.resultsRecordedAt) : undefined,
           ),
@@ -512,7 +530,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .for('update')
         .limit(1)
       if (row?.status !== 'rascunho') return { outcome: 'not-draft' }
@@ -530,7 +548,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
           draftProfileIds: [],
           updatedAt: input.now,
         })
-        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, 'rascunho')))
+        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, 'rascunho'), LEGACY))
         .returning()
       if (!updated) return { outcome: 'not-draft' }
       await insertRecipients(tx, updated.id, updated.institutionId, byProfile, profileIds)
@@ -543,7 +561,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .for('update')
         .limit(1)
       if (!row || row.status === 'encerrada') return null
@@ -560,7 +578,7 @@ export class DrizzleAssignmentTenantRepository implements AssignmentTenantReposi
           closedAt: !draft && row.resultsRecordedAt ? (row.closedAt ?? at) : row.closedAt,
           updatedAt: at,
         })
-        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, row.status)))
+        .where(and(eq(assignments.id, assignmentId), eq(assignments.status, row.status), LEGACY))
         .returning()
       return updated ? assignmentRecord(updated) : null
     })
@@ -629,7 +647,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
       const [row] = await tx
         .select()
         .from(assignments)
-        .where(eq(assignments.id, assignmentId))
+        .where(and(eq(assignments.id, assignmentId), LEGACY))
         .limit(1)
       return row ? assignmentRecord(row) : null
     })
@@ -646,6 +664,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
             isNull(assignments.resultsRecordedAt),
             lte(assignments.dueAt, now),
             retryDue(now),
+            LEGACY,
           ),
         )
         .orderBy(asc(assignments.dueAt), asc(assignments.id))
@@ -665,6 +684,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
             eq(assignments.endedReason, 'encerrada'),
             isNull(assignments.resultsRecordedAt),
             retryDue(now),
+            LEGACY,
           ),
         )
         .orderBy(asc(assignments.endedAt), asc(assignments.id))
@@ -678,7 +698,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
       const rows = await tx
         .select()
         .from(assignments)
-        .where(and(isNotNull(assignments.resultsRecordedAt), isNull(assignments.closedAt)))
+        .where(and(isNotNull(assignments.resultsRecordedAt), isNull(assignments.closedAt), LEGACY))
         .orderBy(asc(assignments.updatedAt), asc(assignments.id))
         .limit(limit)
       return rows.map(assignmentRecord)
@@ -724,7 +744,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
       const rows = await tx
         .update(assignments)
         .set({ resultsRecordedAt: at, ...(close ? { closedAt: at } : {}), updatedAt: at })
-        .where(and(eq(assignments.id, assignmentId), isNull(assignments.resultsRecordedAt)))
+        .where(and(eq(assignments.id, assignmentId), isNull(assignments.resultsRecordedAt), LEGACY))
         .returning({ id: assignments.id })
       return rows.length > 0
     })
@@ -744,7 +764,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
           resultsRecordedAt: assignments.resultsRecordedAt,
         })
         .from(assignments)
-        .where(eq(assignments.id, assignment.id))
+        .where(and(eq(assignments.id, assignment.id), LEGACY))
         .for('update')
         .limit(1)
       if (!row || row.resultsRecordedAt !== null) return 'already'
@@ -850,6 +870,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
             eq(assignments.id, assignmentId),
             isNotNull(assignments.resultsRecordedAt),
             isNull(assignments.closedAt),
+            LEGACY,
           ),
         )
         .returning({ id: assignments.id })
@@ -869,7 +890,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
         .where(eq(institutions.id, institutionId))
         .limit(1)
       if (!institution) return null
-      const scope = and(eq(assignments.institutionId, institutionId), NOT_DISCARDED)
+      const scope = and(eq(assignments.institutionId, institutionId), NOT_DISCARDED, LEGACY)
       // A contagem por fase no SQL (a régua de `assignmentPhase`, com o agora como texto ISO: o
       // `Date` nunca vai cru no `sql`).
       const at = sql`${now.toISOString()}::timestamptz`
@@ -927,7 +948,7 @@ export class DrizzleAssignmentSystemRepository implements AssignmentSystemReposi
         items: rows.map((row) => ({
           id: row.id,
           kind: row.kind,
-          lessonSetTitle: row.lessonSetTitle,
+          lessonSetTitle: legacyColumn(row.lessonSetTitle, 'lesson_set_title'),
           recipients:
             row.status === 'rascunho' ? row.draftProfileIds.length : (countById.get(row.id) ?? 0),
           phase: assignmentPhase(

@@ -278,3 +278,27 @@ export function assertInternalCaller(
     throw new UnauthorizedError('Chamada não autorizada (token interno ausente/inválido)')
   }
 }
+
+/**
+ * E4: as rotas internas (S2S) que outro serviço chama pela borda (hoje, o Members na regra do Zappy):
+ * o token interno configurado e o `x-consumer-id` que a borda re-injeta depois de conferir o HMAC.
+ * Sem o token (dev local), recusa: a rota interna nunca fica aberta. A identidade de uma pessoa
+ * (`x-auth-*`) não vale aqui.
+ */
+export function requireInternalConsumer(
+  headers: Headers,
+  consumer: string,
+  expected: string | undefined,
+): void {
+  if (!expected) throw new UnauthorizedError('Rota interna não configurada.')
+  assertInternalCaller(headers['x-internal-token'], expected)
+  if (headers['x-consumer-id'] !== consumer)
+    throw new ForbiddenError('Consumidor interno não autorizado.')
+  if (
+    headers['x-auth-user-id'] ||
+    headers['x-auth-account-id'] ||
+    headers['x-auth-impersonator-id'] ||
+    headers['x-auth-kids-context']
+  )
+    throw new ForbiddenError('Use a consulta interna do serviço.')
+}

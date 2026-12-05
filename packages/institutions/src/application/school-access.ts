@@ -11,7 +11,7 @@ import {
   SCHOOL_FORBIDDEN_MESSAGES,
   type SchoolActor,
   type SchoolInstitution,
-  type SchoolTenantRepository,
+  type SchoolSpaceRepository,
   type SchoolTenantTx,
   SchoolUnavailableError,
 } from '../domain/school'
@@ -19,21 +19,27 @@ import {
 // Sistema Zero Escola (E2, separado no E3): quem entra no espaço da escola. Toda leitura e escrita
 // roda numa transação do espaço que confere ANTES o convite aceito da pessoa com o papel (tirar da
 // equipe vale na hora); as escritas conferem ainda o vínculo no auth, fora da transação. Os serviços
-// do espaço (`InstitutionSchoolService` e `InstitutionSchoolStudentsService`) passam por aqui.
+// do espaço (`InstitutionSchoolService`, `InstitutionSchoolStudentsService` e, no E4,
+// `InstitutionSchoolActivitiesService`, com a transação dele) passam por aqui.
 
 export const MANAGEMENT: readonly SchoolStaffRole[] = ['gestao']
 export const ORGANIZERS: readonly SchoolStaffRole[] = ['gestao', 'coordenacao']
 export const EVERYONE: readonly SchoolStaffRole[] = ['gestao', 'coordenacao', 'professor']
 
-export interface SchoolAccessDeps {
-  tenant: (institutionId: string) => SchoolTenantRepository
+/** O mínimo que a transação do espaço precisa ter para a porta de entrada: ler a escola. */
+export interface SchoolAccessTx {
+  institution(): Promise<SchoolInstitution | null>
+}
+
+export interface SchoolAccessDeps<Tx extends SchoolAccessTx = SchoolTenantTx> {
+  tenant: (institutionId: string) => SchoolSpaceRepository<Tx>
   gateway: Pick<InstitutionsGateway, 'checkStaffLink'>
   logger: Logger
 }
 
 /** O trabalho de uma transação do espaço, com o papel que vale (o mais alto ainda aceito). */
-export type SchoolWork<T> = (
-  tx: SchoolTenantTx,
+export type SchoolWork<T, Tx = SchoolTenantTx> = (
+  tx: Tx,
   institution: SchoolInstitution,
   role: SchoolStaffRole,
 ) => Promise<T>
@@ -42,8 +48,8 @@ export type SchoolWork<T> = (
  * A porta de entrada do espaço da escola. ⚠️ Nenhuma chamada HTTP dentro de transação: a
  * conferência do vínculo no auth vem antes.
  */
-export class SchoolAccess {
-  constructor(private readonly deps: SchoolAccessDeps) {}
+export class SchoolAccess<Tx extends SchoolAccessTx = SchoolTenantTx> {
+  constructor(private readonly deps: SchoolAccessDeps<Tx>) {}
 
   /** A frase do 403 de quem não tem o papel que esta parte pede. */
   private forbidden(roles: readonly SchoolStaffRole[]): ForbiddenError {
@@ -64,7 +70,7 @@ export class SchoolAccess {
     actor: SchoolActor,
     candidates: readonly SchoolStaffRole[],
     allowed: readonly SchoolStaffRole[],
-    work: SchoolWork<T>,
+    work: SchoolWork<T, Tx>,
   ): Promise<T> {
     const result = await this.deps
       .tenant(institutionId)
@@ -90,7 +96,7 @@ export class SchoolAccess {
     institutionId: string,
     actor: SchoolActor,
     roles: readonly SchoolStaffRole[],
-    work: SchoolWork<T>,
+    work: SchoolWork<T, Tx>,
   ): Promise<T> {
     if (!actor.roles.some((role) => roles.includes(role))) throw this.forbidden(roles)
     return this.run(institutionId, actor, actor.roles, roles, work)
@@ -101,11 +107,30 @@ export class SchoolAccess {
    * auth (fora da transação); dentro dela, vale o mais alto desses que o auth confirmou e que ainda
    * tem o convite aceito no banco, e a escola em uso (pausada ou encerrada só lê).
    */
-  async write<T>(institutionId: string, actor: SchoolActor, work: SchoolWork<T>): Promise<T> {
-    const organizer = actor.roles.filter((role) => ORGANIZERS.includes(role))
-    if (!organizer.length) throw this.forbidden(ORGANIZERS)
-    const confirmed = await this.linksInForce(institutionId, actor, organizer)
-    return this.run(institutionId, actor, confirmed, ORGANIZERS, async (tx, institution, role) => {
+  write<T>(institutionId: string, actor: SchoolActor, work: SchoolWork<T, Tx>): Promise<T> {
+    return this.writeAs(institutionId, actor, ORGANIZERS, work)
+  }
+
+  /**
+   * E4: as escritas de quem dá aula (a atividade da turma, os recados e a aula em sala). Todos os
+   * papéis de escola do cabeçalho conferidos NA HORA no auth; dentro da transação, vale o mais alto
+   * confirmado que ainda tem o convite aceito. Quem é professor só age nas turmas em que dá aula: o
+   * serviço confere `class_teachers` na mesma transação.
+   */
+  teach<T>(institutionId: string, actor: SchoolActor, work: SchoolWork<T, Tx>): Promise<T> {
+    return this.writeAs(institutionId, actor, EVERYONE, work)
+  }
+
+  private async writeAs<T>(
+    institutionId: string,
+    actor: SchoolActor,
+    allowed: readonly SchoolStaffRole[],
+    work: SchoolWork<T, Tx>,
+  ): Promise<T> {
+    const candidates = actor.roles.filter((role) => allowed.includes(role))
+    if (!candidates.length) throw this.forbidden(allowed)
+    const confirmed = await this.linksInForce(institutionId, actor, candidates, allowed)
+    return this.run(institutionId, actor, confirmed, allowed, async (tx, institution, role) => {
       if (!institutionReceivesPeople(institution.status)) throw new SchoolUnavailableError()
       return work(tx, institution, role)
     })
@@ -119,6 +144,7 @@ export class SchoolAccess {
     institutionId: string,
     actor: SchoolActor,
     roles: readonly SchoolStaffRole[],
+    allowed: readonly SchoolStaffRole[],
   ): Promise<SchoolStaffRole[]> {
     const results = await Promise.all(
       roles.map(async (role) => {
@@ -147,7 +173,7 @@ export class SchoolAccess {
       actorId: actor.userId,
     })
     // Quem ainda tem outro papel na escola (o de professor) só não organiza; quem não tem, saiu.
-    if (actor.roles.some((role) => !ORGANIZERS.includes(role))) throw this.forbidden(ORGANIZERS)
+    if (actor.roles.some((role) => !allowed.includes(role))) throw this.forbidden(allowed)
     throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
   }
 }

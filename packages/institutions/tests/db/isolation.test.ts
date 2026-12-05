@@ -13,6 +13,7 @@ import { InstitutionIdentityService } from '../../src/application/institution-id
 import { InstitutionMuralService } from '../../src/application/institution-mural.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { InstitutionSchoolService } from '../../src/application/institution-school.service'
+import { InstitutionSchoolActivitiesService } from '../../src/application/institution-school-activities.service'
 import { InstitutionSchoolAdminService } from '../../src/application/institution-school-admin.service'
 import { InstitutionSchoolStudentsService } from '../../src/application/institution-school-students.service'
 import type { AssignmentActor } from '../../src/domain/assignment'
@@ -24,6 +25,7 @@ import {
   SchoolNotFoundError,
   TeacherLimitError,
 } from '../../src/domain/school'
+import { SchoolContentUnavailableError } from '../../src/domain/school-activities'
 import type { SchoolCapacityError } from '../../src/domain/school-students'
 import {
   assignmentTenantFactory,
@@ -57,6 +59,11 @@ import {
   schoolTenantFactory,
 } from '../../src/infrastructure/persistence/drizzle/school.repository'
 import {
+  DrizzleSchoolActivitiesSystemRepository,
+  DrizzleSchoolActivitiesTenantRepository,
+  schoolActivitiesTenantFactory,
+} from '../../src/infrastructure/persistence/drizzle/school-activities.repository'
+import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
@@ -69,6 +76,7 @@ import {
   withStaff,
 } from '../../src/infrastructure/persistence/drizzle/tenant'
 import { FakeInstitutionsGateway, silentLogger } from '../fakes/in-memory'
+import { FakeActivitiesGateway } from '../fakes/in-memory-activities'
 import {
   FakeAssignmentsGateway,
   FakeEvidenceWorld,
@@ -97,7 +105,8 @@ if (process.env.INSTITUTIONS_TEST_DATABASE_REQUIRED === '1' && !url) {
  * (04/12/2026, migrations 0014 e 0015): saíram `institution_codes`, `enrollment_plans`,
  * `courtesy_counts`, `courtesies` e `courtesy_grants` (as políticas e as permissões foram junto).
  * E2 (migrations 0017 e 0018): entraram as sete tabelas da escola. E3 (0019 e 0020): a planilha
- * enviada, o cadastro do aluno e a matrícula na turma.
+ * enviada, o cadastro do aluno e a matrícula na turma. E4 (0021 a 0023): quem recebe a atividade,
+ * as versões da instrução, a conversa, os recados e a aula em sala.
  */
 const TABLES = [
   'institutions',
@@ -119,6 +128,11 @@ const TABLES = [
   'import_batches',
   'learner_registrations',
   'class_enrollments',
+  'assignment_students',
+  'assignment_instructions',
+  'assignment_threads',
+  'assignment_messages',
+  'class_sessions',
 ] as const
 /**
  * Tabelas que o espaço da instituição NÃO lê: sem permissão, ler dá 42501 também na própria
@@ -138,6 +152,8 @@ const CURSO = '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e'
 const AULA = '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f'
 const PERFIL_SEMENTE_A = '1c1c1c1c-1c1c-4c1c-8c1c-1c1c1c1c1c1c'
 const PERFIL_SEMENTE_B = '1d1d1d1d-1d1d-4d1d-8d1d-1d1d1d1d1d1d'
+/** E4: a revisão presa da aula da Jornada nas atividades semeadas. */
+const REVISAO = '2a2a2a2a-2a2a-4a2a-8a2a-2a2a2a2a2a2a'
 /** E2: quem dá aula na turma semeada de A e de B. */
 const PROF_SEMENTE_A = '1e1e1e1e-1e1e-4e1e-8e1e-1e1e1e1e1e1e'
 const PROF_SEMENTE_B = '1f1f1f1f-1f1f-4f1f-8f1f-1f1f1f1f1f1f'
@@ -209,7 +225,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
+    await connection.sql`truncate institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
     // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
     const a = await staff.createInstitution({
       kind: 'escola',
@@ -353,6 +369,38 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           insert into institutions.class_enrollments (institution_id, class_id, registration_id,
             status, activated_at)
           values (${institutionId}, ${turma?.id}, ${cadastro?.id}, 'ativa', now()) returning id`)
+        // E4: a atividade aberta da turma (a aula da Jornada presa à revisão), quem recebeu, a
+        // instrução, a conversa com um recado e a aula em sala aberta.
+        const [atividade] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.assignments (institution_id, kind, status, created_by,
+            created_by_role, class_id, content_kind, content_ref_id, content_revision_id,
+            content_title, content_parent_id, content_parent_title, content_number, audience,
+            instruction_version, starts_at, passed_at)
+          values (${institutionId}, 'tarefa', 'ativa', ${user}, 'professor', ${turma?.id},
+            'jornada_aula', ${AULA}, ${REVISAO}, 'A luz do farol', ${CURSO}, 'A Chave do Farol', 3,
+            'turma', 1, now(), now()) returning id`)
+        await tx.execute(sql`
+          insert into institutions.assignment_instructions (assignment_id, institution_id, version,
+            body, created_by)
+          values (${atividade?.id}, ${institutionId}, 1, 'Teste o farol com e sem a chave.', ${user})`)
+        const [recebido] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.assignment_students (assignment_id, institution_id,
+            class_enrollment_id, content_revision_id, instruction_version, added_by)
+          values (${atividade?.id}, ${institutionId}, ${matricula?.id}, ${REVISAO}, 1, ${user})
+          returning id`)
+        const [conversa] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.assignment_threads (institution_id, assignment_id,
+            class_enrollment_id)
+          values (${institutionId}, ${atividade?.id}, ${matricula?.id}) returning id`)
+        const [recado] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.assignment_messages (institution_id, thread_id, author_kind,
+            author_user_id, body)
+          values (${institutionId}, ${conversa?.id}, 'professor', ${user}, 'Boa pergunta!')
+          returning id`)
+        const [aula] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.class_sessions (institution_id, class_id, opened_by, closes_at)
+          values (${institutionId}, ${turma?.id}, ${user}, now() + interval '50 minutes')
+          returning id`)
         ids[institutionId] = {
           ano: ano?.id ?? '',
           turma: turma?.id ?? '',
@@ -362,6 +410,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           planilha: planilha?.id ?? '',
           cadastro: cadastro?.id ?? '',
           matricula: matricula?.id ?? '',
+          atividade: atividade?.id ?? '',
+          recebido: recebido?.id ?? '',
+          conversa: conversa?.id ?? '',
+          recado: recado?.id ?? '',
+          aula: aula?.id ?? '',
         }
       }
       return ids
@@ -435,7 +488,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         const [all] = await tx.execute<{ n: number }>(
           sql`select count(*)::int as n from ${sql.identifier('institutions')}.${sql.identifier(table)}`,
         )
-        expect({ table, n: all?.n }).toEqual({ table, n: 1 })
+        // E4: em `assignments` moram a tarefa antiga e a atividade da turma semeadas.
+        expect({ table, n: all?.n }).toEqual({ table, n: table === 'assignments' ? 2 : 1 })
       }
     })
     // As tabelas só da equipe: no papel do espaço, ler dá "permission denied", também a própria.
@@ -546,6 +600,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         import_batches: 0,
         learner_registrations: 0,
         class_enrollments: 0,
+        assignment_students: 0,
+        assignment_instructions: 0,
+        assignment_threads: 0,
+        assignment_messages: 0,
+        class_sessions: 0,
       })
     } finally {
       await single.close()
@@ -3770,6 +3829,576 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         await tx.unsafe('set local role institutions_tenant')
         const rows =
           await tx`select count(*)::int as n from institutions.class_enrollments where institution_id = ${A}`
+        visto = Number(rows[0]?.n ?? -1)
+        throw new Error('desfaz')
+      })
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== 'desfaz') throw error
+    }
+    expect(visto).toBe(1)
+    expect((await lerDeA())[0]?.n).toBe(0)
+  })
+  // ── E4: a atividade da escola, os recados e a aula em sala ──────────────────────────────────
+
+  test('E4: no papel de B, a atividade, quem recebe, a instrução, os recados e a aula de A não são lidos, gravados nem mudados', async () => {
+    const repoB = new DrizzleSchoolActivitiesTenantRepository(connection.db, B)
+    const lido = await repoB.run(null, async (tx) => ({
+      atividadeDeA: await tx.findActivity(semente.A.atividade ?? ''),
+      lista: (
+        await tx.listActivities({ classIds: null, state: 'abertas' }, { after: null, limit: 50 })
+      ).map((a) => a.id),
+      recebidos: await tx.activityStudents(semente.A.atividade ?? ''),
+      instrucoes: await tx.instructions(semente.A.atividade ?? ''),
+      conversa: await tx.threadOf(semente.A.atividade ?? '', semente.A.matricula ?? ''),
+      recados: await tx.messages(semente.A.conversa ?? '', { before: null, limit: 50 }),
+      aula: await tx.findSession(semente.A.aula ?? ''),
+      aulaDaTurma: await tx.openSessionOf(semente.A.turma ?? ''),
+      lidos: await tx.markRead(semente.A.conversa ?? '', 'aluno', new Date()),
+      mudou: await tx.updateActivity(semente.A.atividade ?? '', ['ativa'], {
+        mayContinueAtHome: true,
+      }),
+      fechou: await tx.updateSession(semente.A.aula ?? '', {
+        closed: { at: new Date(), by: null },
+      }),
+    }))
+    expect(lido).toEqual({
+      ok: true,
+      value: {
+        atividadeDeA: null,
+        lista: [semente.B.atividade],
+        recebidos: [],
+        instrucoes: [],
+        conversa: null,
+        recados: [],
+        aula: null,
+        aulaDaTurma: null,
+        lidos: 0,
+        mudou: null,
+        fechou: null,
+      },
+    })
+    // Gravar com o institution_id de A: a política (WITH CHECK) recusa.
+    for (const statement of [
+      sql`insert into institutions.assignment_students (assignment_id, institution_id,
+            class_enrollment_id, content_revision_id, instruction_version, added_by)
+          values (${semente.A.atividade}, ${A}, ${semente.A.matricula}, ${REVISAO}, 1, ${PROF_SEMENTE_B})`,
+      sql`insert into institutions.assignment_instructions (assignment_id, institution_id, version, body, created_by)
+          values (${semente.A.atividade}, ${A}, 2, 'Intrusa', ${PROF_SEMENTE_B})`,
+      sql`insert into institutions.assignment_threads (institution_id, assignment_id, class_enrollment_id)
+          values (${A}, ${semente.A.atividade}, ${semente.A.matricula})`,
+      sql`insert into institutions.assignment_messages (institution_id, thread_id, author_kind, author_user_id, body)
+          values (${A}, ${semente.A.conversa}, 'professor', ${PROF_SEMENTE_B}, 'Intruso')`,
+      sql`insert into institutions.class_sessions (institution_id, class_id, opened_by, closes_at)
+          values (${A}, ${semente.A.turma}, ${PROF_SEMENTE_B}, now() + interval '1 hour')`,
+      sql`update institutions.class_sessions set institution_id = ${A} where id = ${semente.B.aula}`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    // Com o institution_id de B, apontando para as linhas de A: as FKs compostas recusam.
+    for (const statement of [
+      sql`insert into institutions.assignment_students (assignment_id, institution_id,
+            class_enrollment_id, content_revision_id, instruction_version, added_by)
+          values (${semente.A.atividade}, ${B}, ${semente.B.matricula}, ${REVISAO}, 1, ${PROF_SEMENTE_B})`,
+      sql`insert into institutions.assignment_students (assignment_id, institution_id,
+            class_enrollment_id, content_revision_id, instruction_version, added_by)
+          values (${semente.B.atividade}, ${B}, ${semente.A.matricula}, ${REVISAO}, 1, ${PROF_SEMENTE_B})`,
+      sql`insert into institutions.assignment_instructions (assignment_id, institution_id, version, body, created_by)
+          values (${semente.A.atividade}, ${B}, 2, 'Intrusa', ${PROF_SEMENTE_B})`,
+      sql`insert into institutions.assignment_messages (institution_id, thread_id, author_kind, author_user_id, body)
+          values (${B}, ${semente.A.conversa}, 'professor', ${PROF_SEMENTE_B}, 'Intruso')`,
+      // Encerrada: o único da aula aberta (que viria antes da FK) não entra na conta.
+      sql`insert into institutions.class_sessions (institution_id, class_id, opened_by, closes_at, closed_at)
+          values (${B}, ${semente.A.turma}, ${PROF_SEMENTE_B}, now() + interval '1 hour', now())`,
+      sql`insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
+            class_id, content_kind, content_ref_id, content_revision_id, content_title, content_parent_id,
+            content_parent_title, audience)
+          values (${B}, 'tarefa', 'rascunho', ${PROF_SEMENTE_B}, 'professor', ${semente.A.turma},
+            'jornada_aula', ${AULA}, ${REVISAO}, 'Intrusa', ${CURSO}, 'Curso', 'turma')`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('23503')
+    // A conversa de B na atividade de A (a FK de quem recebeu), também pelo papel da equipe.
+    expect(
+      await sqlState(() =>
+        withStaff(connection.db, (tx) =>
+          tx.execute(sql`
+            insert into institutions.assignment_threads (institution_id, assignment_id, class_enrollment_id)
+            values (${B}, ${semente.A.atividade}, ${semente.B.matricula})`),
+        ),
+      ),
+    ).toBe('23503')
+    // Atualizar as linhas de A no papel de B não alcança nenhuma.
+    for (const statement of [
+      sql`update institutions.assignment_students set seen_instruction_version = 1, first_opened_at = now()
+          where institution_id = ${A} returning id`,
+      sql`update institutions.assignment_messages set read_by_student_at = now() where institution_id = ${A} returning id`,
+      sql`update institutions.class_sessions set zappy_window = true where institution_id = ${A} returning id`,
+      sql`update institutions.assignments set may_continue_at_home = true where id = ${semente.A.atividade} returning id`,
+    ]) {
+      const rows = await withInstitution(connection.db, B, (tx) => tx.execute(statement))
+      expect(rows.length).toBe(0)
+    }
+    // A porta do sistema da rota interna filtra pela escola pedida.
+    const system = new DrizzleSchoolActivitiesSystemRepository(connection.db)
+    expect(await system.classSessionStatus(B, { classId: semente.A.turma ?? '' })).toBeNull()
+    expect(
+      (await system.classSessionStatus(A, { classId: semente.A.turma ?? '' }))?.session?.id,
+    ).toBe(semente.A.aula)
+    // A, intacta.
+    const [daA] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ casa: boolean; lido: string | null; zappy: boolean }>(sql`
+        select a.may_continue_at_home as casa, m.read_by_student_at as lido, s.zappy_window as zappy
+        from institutions.assignments a, institutions.assignment_messages m, institutions.class_sessions s
+        where a.id = ${semente.A.atividade} and m.id = ${semente.A.recado} and s.id = ${semente.A.aula}`),
+    )
+    expect(daA).toEqual({ casa: false, lido: null, zappy: false })
+  })
+
+  test('E4: o espaço não apaga nada e não muda o texto do recado, a instrução nem a conversa', async () => {
+    for (const statement of [
+      sql`delete from institutions.assignment_students where institution_id = ${B}`,
+      sql`delete from institutions.assignment_instructions where institution_id = ${B}`,
+      sql`delete from institutions.assignment_threads where institution_id = ${B}`,
+      sql`delete from institutions.assignment_messages where institution_id = ${B}`,
+      sql`delete from institutions.class_sessions where institution_id = ${B}`,
+      sql`update institutions.assignment_messages set body = 'Outro texto' where institution_id = ${B}`,
+      sql`update institutions.assignment_messages set author_user_id = ${PROF_SEMENTE_A} where institution_id = ${B}`,
+      sql`update institutions.assignment_instructions set body = 'Outra' where institution_id = ${B}`,
+      sql`update institutions.assignment_threads set class_enrollment_id = ${semente.B.matricula} where institution_id = ${B}`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    // Só as colunas de leitura mudam: o aluno leu o recado da professora.
+    const lidos = await withInstitution(connection.db, B, (tx) =>
+      tx.execute(
+        sql`update institutions.assignment_messages set read_by_student_at = now() where institution_id = ${B} returning id`,
+      ),
+    )
+    expect(lidos.length).toBe(1)
+  })
+
+  test('E4: as regras do banco: a tarefa antiga e a atividade da turma não se misturam, os CHECKs e os únicos', async () => {
+    const turma = semente.A.turma
+    const atividade = semente.A.atividade
+    const naEquipe = (statement: ReturnType<typeof sql>) =>
+      sqlState(() => withStaff(connection.db, (tx) => tx.execute(statement)))
+    const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula 1' }])
+    const casos: [ReturnType<typeof sql>, string][] = [
+      // A atividade da turma sem o conteúdo.
+      [
+        sql`insert into institutions.assignments (institution_id, kind, created_by, created_by_role, class_id, audience)
+            values (${A}, 'tarefa', ${ACTOR.id}, 'gestao', ${turma}, 'turma')`,
+        '23514',
+      ],
+      // O plano combinado não vira atividade da turma.
+      [
+        sql`insert into institutions.assignments (institution_id, kind, created_by, created_by_role, class_id,
+              content_kind, content_ref_id, content_revision_id, content_title, content_parent_id,
+              content_parent_title, audience, plan_profile_id)
+            values (${A}, 'plano', ${ACTOR.id}, 'gestao', ${turma}, 'jornada_aula', ${AULA}, ${REVISAO},
+              'Aula', ${CURSO}, 'Curso', 'turma', ${PERFIL_SEMENTE_A})`,
+        '23514',
+      ],
+      // A atividade da turma não leva o retrato do conjunto.
+      [
+        sql`insert into institutions.assignments (institution_id, kind, created_by, created_by_role, class_id,
+              content_kind, content_ref_id, content_revision_id, content_title, content_parent_id,
+              content_parent_title, audience, lesson_set_id, lesson_set_title, course_id, course_title,
+              lesson_ids, lessons)
+            values (${A}, 'tarefa', ${ACTOR.id}, 'gestao', ${turma}, 'jornada_aula', ${AULA}, ${REVISAO},
+              'Aula', ${CURSO}, 'Curso', 'turma', ${CONJUNTO}, 'Conjunto', ${CURSO}, 'Curso',
+              array[${AULA}]::uuid[], ${lessons}::jsonb)`,
+        '23514',
+      ],
+      // A tarefa antiga sem o conjunto, ou com a instrução da atividade.
+      [
+        sql`insert into institutions.assignments (institution_id, kind, created_by, created_by_role)
+            values (${A}, 'tarefa', ${ACTOR.id}, 'gestao')`,
+        '23514',
+      ],
+      [
+        sql`insert into institutions.assignments (institution_id, kind, created_by, created_by_role,
+              lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons, instruction_version)
+            values (${A}, 'tarefa', ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Conjunto', ${CURSO}, 'Curso',
+              array[${AULA}]::uuid[], ${lessons}::jsonb, 1)`,
+        '23514',
+      ],
+      // Os escolhidos só no rascunho; o conteúdo de outro tipo.
+      [
+        sql`update institutions.assignments set draft_enrollment_ids = array[${semente.A.matricula}]::uuid[]
+            where id = ${atividade}`,
+        '23514',
+      ],
+      [
+        sql`update institutions.assignments set content_kind = 'curso' where id = ${atividade}`,
+        '23514',
+      ],
+      // Quem recebe: uma vez por atividade; a versão vista com a data.
+      [
+        sql`insert into institutions.assignment_students (assignment_id, institution_id,
+              class_enrollment_id, content_revision_id, instruction_version, added_by)
+            values (${atividade}, ${A}, ${semente.A.matricula}, ${REVISAO}, 1, ${ACTOR.id})`,
+        '23505',
+      ],
+      [
+        sql`update institutions.assignment_students set seen_instruction_version = 1 where id = ${semente.A.recebido}`,
+        '23514',
+      ],
+      // A instrução: versão de 1 em diante, sem repetir, até 2.000 caracteres.
+      [
+        sql`insert into institutions.assignment_instructions (assignment_id, institution_id, version, body, created_by)
+            values (${atividade}, ${A}, 1, 'Repetida', ${ACTOR.id})`,
+        '23505',
+      ],
+      [
+        sql`insert into institutions.assignment_instructions (assignment_id, institution_id, version, body, created_by)
+            values (${atividade}, ${A}, 0, 'Zero', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        sql`insert into institutions.assignment_instructions (assignment_id, institution_id, version, body, created_by)
+            values (${atividade}, ${A}, 2, ${'x'.repeat(2001)}, ${ACTOR.id})`,
+        '23514',
+      ],
+      // Uma conversa por atividade e aluno.
+      [
+        sql`insert into institutions.assignment_threads (institution_id, assignment_id, class_enrollment_id)
+            values (${A}, ${atividade}, ${semente.A.matricula})`,
+        '23505',
+      ],
+      // O recado: até 2.000 caracteres, não vazio, só professora ou aluno, e a leitura do outro lado.
+      [
+        sql`insert into institutions.assignment_messages (institution_id, thread_id, author_kind, author_user_id, body)
+            values (${A}, ${semente.A.conversa}, 'aluno', ${PERFIL_SEMENTE_A}, ${'x'.repeat(2001)})`,
+        '23514',
+      ],
+      [
+        sql`insert into institutions.assignment_messages (institution_id, thread_id, author_kind, author_user_id, body)
+            values (${A}, ${semente.A.conversa}, 'aluno', ${PERFIL_SEMENTE_A}, '')`,
+        '23514',
+      ],
+      [
+        sql`insert into institutions.assignment_messages (institution_id, thread_id, author_kind, author_user_id, body)
+            values (${A}, ${semente.A.conversa}, 'familia', ${FAMILIA_A}, 'Oi')`,
+        '23514',
+      ],
+      [
+        sql`update institutions.assignment_messages set read_by_teacher_at = now() where id = ${semente.A.recado}`,
+        '23514',
+      ],
+      // A aula em sala: uma aberta por turma, até 4 horas, e a janela desligada no fim.
+      [
+        sql`insert into institutions.class_sessions (institution_id, class_id, opened_by, closes_at)
+            values (${A}, ${turma}, ${ACTOR.id}, now() + interval '1 hour')`,
+        '23505',
+      ],
+      [
+        sql`insert into institutions.class_sessions (institution_id, class_id, opened_by, closes_at, closed_at)
+            values (${A}, ${turma}, ${ACTOR.id}, now() + interval '5 hours', now())`,
+        '23514',
+      ],
+      [
+        sql`update institutions.class_sessions set closed_at = now(), zappy_window = true where id = ${semente.A.aula}`,
+        '23514',
+      ],
+    ]
+    for (const [statement, code] of casos)
+      expect({ code: await naEquipe(statement) }).toEqual({ code })
+  })
+
+  /** A escola do E4: a do E3 com a professora do 5º e do 6º, alunos e a Biblioteca só no 5º. */
+  async function escolaE4(slug: string) {
+    const base = await escolaE3(slug, { capacities: [40, 40] })
+    const [quinto, sexto] = base.turmas
+    if (!quinto || !sexto) throw new Error('seed')
+    const PAULA = randomUUID()
+    await aceita(base.C, PAULA, 'professor', 'Paula')
+    await withStaff(connection.db, async (tx) => {
+      await tx.execute(
+        sql`update institutions.classes set grade = 'ef6', name = '6º ano A' where id = ${sexto.id}`,
+      )
+      await tx.execute(sql`
+        insert into institutions.class_teachers (class_id, institution_id, user_id)
+        values (${quinto.id}, ${base.C}, ${PAULA}), (${sexto.id}, ${base.C}, ${PAULA})`)
+      await tx.execute(sql`
+        insert into institutions.contract_modules (contract_id, institution_id, module, class_ids)
+        values (${base.contrato.id}, ${base.C}, 'biblioteca_escolar', ${JSON.stringify([quinto.id])}::jsonb)`)
+    })
+    await ativas(base.C, quinto.id, 2)
+    const PERFIL = randomUUID()
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.class_enrollments set profile_id = ${PERFIL}
+        where id = (select ce.id from institutions.class_enrollments ce
+          join institutions.learner_registrations lr on lr.id = ce.registration_id
+          where ce.institution_id = ${base.C} and lr.full_name = 'Aluno 0')`),
+    )
+    const gateway = new FakeActivitiesGateway()
+    gateway.contents.set(AULA, {
+      kind: 'jornada_aula',
+      id: AULA,
+      revisionId: REVISAO,
+      title: 'A luz do farol',
+      parentId: CURSO,
+      parentTitle: 'A Chave do Farol',
+      number: 3,
+      librarySlug: null,
+      available: true,
+    })
+    gateway.contents.set(CONJUNTO, {
+      kind: 'biblioteca_atividade',
+      id: CONJUNTO,
+      revisionId: randomUUID(),
+      title: 'Grupos que multiplicam',
+      parentId: randomUUID(),
+      parentTitle: 'Biblioteca Escolar',
+      number: null,
+      librarySlug: 'biblioteca-escolar',
+      available: true,
+    })
+    const activities = new InstitutionSchoolActivitiesService({
+      tenant: schoolActivitiesTenantFactory(connection.db),
+      system: new DrizzleSchoolActivitiesSystemRepository(connection.db),
+      gateway,
+      logger: silentLogger,
+    })
+    const paula = { userId: PAULA, name: 'Paula', roles: ['professor' as const] }
+    return { ...base, quinto, sexto, PAULA, PERFIL, paula, gateway, activities }
+  }
+
+  test('E4: o fluxo no SQL de verdade: atribuir, a versão por aluno, quem entra depois, os recados, o resultado e a família', async () => {
+    const { C, quinto, sexto, PERFIL, paula, gestao, gateway, activities } =
+      await escolaE4('escola-e4-fluxo')
+    const jornada = { kind: 'jornada_aula', lessonId: AULA }
+    const { activity } = await activities.create(
+      C,
+      {
+        classId: quinto.id,
+        content: jornada,
+        instruction: 'Teste o farol.',
+        dueOn: saoPauloDayKey(new Date(Date.now() + 7 * 86_400_000)),
+        open: true,
+      },
+      paula,
+    )
+    expect(
+      activity.recipients.map((r) => [r.name, r.contentRevisionId, r.instructionVersion]),
+    ).toEqual([
+      ['Aluno 0', REVISAO, 1],
+      ['Aluno 1', REVISAO, 1],
+    ])
+    expect(activity.recipients.map((r) => r.hasProfile)).toEqual([true, false])
+    // A tarefa antiga (lote 18) nunca vê a atividade da turma: nem a lista, nem o ciclo, nem o Admin.
+    expect(
+      await new DrizzleAssignmentTenantRepository(connection.db, C).list(
+        { scope: 'todas' },
+        'abertas',
+        100,
+      ),
+    ).toEqual([])
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.assignments set due_at = now() - interval '1 day', starts_at = now() - interval '2 days' where id = ${activity.id}`,
+      ),
+    )
+    const sistema = new DrizzleAssignmentSystemRepository(connection.db)
+    expect((await sistema.pendingDue(new Date(), 50)).map((a) => a.id)).not.toContain(activity.id)
+    expect(await sistema.findById(activity.id)).toBeNull()
+    expect((await sistema.adminList(C, new Date(), 50))?.items).toEqual([])
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.assignments set due_at = now() + interval '7 days' where id = ${activity.id}`,
+      ),
+    )
+    // A instrução nova: versão 2; quem recebeu guarda a 1; o aluno abre e vê a 2.
+    const v2 = await activities.update(
+      C,
+      activity.id,
+      { instruction: 'Teste com e sem a chave.' },
+      paula,
+    )
+    expect(v2.instruction?.version).toBe(2)
+    expect((await activities.studentOpen(C, PERFIL, activity.id)).instruction?.version).toBe(2)
+    // Quem entra depois: aparece para confirmar e recebe a revisão presa e a versão de agora.
+    await withStaff(connection.db, async (tx) => {
+      const [r] = await tx.execute<{ id: string }>(sql`
+        insert into institutions.learner_registrations (institution_id, stable_key, name_key, full_name,
+          birth_date, class_name, status)
+        values (${C}, 'ra:7777', 'nome:dani lima|2016-01-01', 'Dani Lima', '2016-01-01', '5º A', 'matriculada')
+        returning id`)
+      await tx.execute(sql`
+        insert into institutions.class_enrollments (institution_id, class_id, registration_id, status, activated_at)
+        values (${C}, ${quinto.id}, ${r?.id}, 'ativa', now())`)
+    })
+    const antes = await activities.get(C, activity.id, paula)
+    expect(antes.joiners.map((j) => j.name)).toEqual(['Dani Lima'])
+    const dani = antes.joiners[0]?.enrollmentId ?? ''
+    const { added, activity: depois } = await activities.addStudents(
+      C,
+      activity.id,
+      { enrollmentIds: [dani] },
+      paula,
+    )
+    expect(added).toBe(1)
+    expect(depois.recipients.find((r) => r.enrollmentId === dani)).toMatchObject({
+      lateJoin: true,
+      contentRevisionId: REVISAO,
+      instructionVersion: 2,
+    })
+    expect(depois.recipients.find((r) => r.name === 'Aluno 0')?.seenInstructionVersion).toBe(2)
+    // Os recados nos dois sentidos, com a leitura de cada lado.
+    const aluno0 = depois.recipients.find((r) => r.name === 'Aluno 0')?.enrollmentId ?? ''
+    await activities.sendMessage(
+      C,
+      activity.id,
+      aluno0,
+      { body: 'Falta testar sem a chave.' },
+      paula,
+    )
+    expect((await activities.studentThread(C, PERFIL, activity.id)).messages).toHaveLength(1)
+    await activities.studentSend(C, PERFIL, activity.id, { body: 'Testei!' })
+    const conversa = await activities.thread(C, activity.id, aluno0, paula)
+    expect(conversa.messages.map((m) => [m.author, m.authorName, m.readAt === null])).toEqual([
+      ['aluno', 'Aluno 0', true],
+      ['professor', 'Paula', false],
+    ])
+    expect((await activities.markThreadRead(C, activity.id, aluno0, paula)).read).toBe(1)
+    // O resultado: as evidências do Members de quem tem perfil; os outros, sem acesso ainda.
+    gateway.evidence = (body) => ({
+      until: new Date().toISOString(),
+      lessons: [
+        { lessonId: AULA, title: 'A luz do farol', available: true, objectives: [], quizzes: 0 },
+      ],
+      profiles: body.profileIds.map((profileId) => ({
+        profileId,
+        lessons: [
+          {
+            lessonId: AULA,
+            opened: true,
+            completedAt: null,
+            verifications: 1,
+            lastVerificationAt: new Date().toISOString(),
+            objectives: [],
+            quiz: { passed: 0, scoreSum: 0, attempts: 0, passedAt: null },
+          },
+        ],
+      })),
+    })
+    const resultado = await activities.results(C, activity.id, paula, { limit: '2' })
+    expect(resultado.total).toBe(3)
+    expect(resultado.rows.map((r) => [r.name, r.progress])).toEqual([
+      ['Aluno 0', 'em_andamento'],
+      ['Aluno 1', 'sem_acesso'],
+    ])
+    const resto = await activities.results(C, activity.id, paula, {
+      limit: '2',
+      cursor: resultado.nextCursor ?? undefined,
+    })
+    expect(resto.rows.map((r) => r.name)).toEqual(['Dani Lima'])
+    // A biblioteca só no 5º (o contrato); no 6º, 409.
+    const biblioteca = { kind: 'biblioteca_atividade', activityId: CONJUNTO }
+    expect(
+      (await activities.create(C, { classId: quinto.id, content: biblioteca }, gestao)).created,
+    ).toBe(true)
+    expect(
+      await erroDe(() => activities.create(C, { classId: sexto.id, content: biblioteca }, paula)),
+    ).toBeInstanceOf(SchoolContentUnavailableError)
+    // A família lê só os recados do perfil que o auth disse ser dela.
+    const FAMILIA = randomUUID()
+    gateway.owners.set(PERFIL, FAMILIA)
+    const familia = await activities.familyThreads(FAMILIA, PERFIL)
+    expect(familia.map((t) => [t.activityTitle, t.messages.length])).toEqual([
+      ['A luz do farol', 2],
+    ])
+    expect(familia[0]?.messages.map((m) => m.authorName)).toEqual(['Aluno 0', 'Paula'])
+    expect(await erroDe(() => activities.familyThreads(randomUUID(), PERFIL))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    // A lista em páginas com o cursor exato (os microssegundos): nada repete, nada falta.
+    for (const n of [1, 2, 3])
+      await activities.create(
+        C,
+        { classId: quinto.id, content: jornada, instruction: `Rascunho ${n}` },
+        paula,
+      )
+    const primeira = await activities.list(C, paula, { state: 'rascunhos', limit: '2' })
+    const segunda = await activities.list(C, paula, {
+      state: 'rascunhos',
+      limit: '2',
+      cursor: primeira.nextCursor ?? undefined,
+    })
+    const vistos = [...primeira.items, ...segunda.items].map((i) => i.instruction?.text)
+    expect(vistos).toEqual(['Rascunho 3', 'Rascunho 2', 'Rascunho 1'])
+    expect(segunda.nextCursor).toBeNull()
+  })
+
+  test('E4: a aula em sala no SQL de verdade: a janela do Zappy, a rota interna, o fim e duas aberturas ao mesmo tempo', async () => {
+    const { C, quinto, sexto, PERFIL, paula, gestao, activities } = await escolaE4('escola-e4-aula')
+    expect(
+      await erroDe(() => activities.openSession(C, quinto.id, { zappyWindow: true }, paula)),
+    ).toBeInstanceOf(SchoolInvalidError)
+    // Duas aberturas ao mesmo tempo na mesma turma: uma abre, a outra recebe 409.
+    const corrida = await Promise.allSettled([
+      activities.openSession(C, sexto.id, { zappyWindow: true }, paula),
+      activities.openSession(C, sexto.id, { zappyWindow: true }, gestao),
+    ])
+    expect(corrida.map((r) => r.status).sort()).toEqual(['fulfilled', 'rejected'])
+    const recusada = corrida.find((r) => r.status === 'rejected')
+    expect(recusada?.status === 'rejected' ? recusada.reason : null).toBeInstanceOf(
+      SchoolConflictError,
+    )
+    const aberta = corrida.find((r) => r.status === 'fulfilled')
+    const aula = aberta?.status === 'fulfilled' ? aberta.value : null
+    if (!aula) throw new Error('nenhuma aula aberta')
+    expect(aula.zappyOn).toBe(true)
+    expect(
+      await activities.classSessionStatus({ institutionId: C, classId: sexto.id }),
+    ).toMatchObject({ open: true, zappy: 'em_aula', zappyOn: true, sessionId: aula.id })
+    // O 5º ano: a regra desliga o Zappy, com ou sem aula; o perfil acha a turma dele.
+    expect(
+      await activities.classSessionStatus({ institutionId: C, profileId: PERFIL }),
+    ).toMatchObject({ classId: quinto.id, zappy: 'desligado', open: false, zappyOn: false })
+    // O fim marcado passou sem ninguém encerrar: a próxima aula fecha a anterior no fim marcado.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.class_sessions
+        set opened_at = now() - interval '2 hours', closes_at = now() - interval '1 hour' where id = ${aula.id}`),
+    )
+    expect(
+      await activities.classSessionStatus({ institutionId: C, classId: sexto.id }),
+    ).toMatchObject({ open: false, zappyOn: false })
+    const segunda = await activities.openSession(C, sexto.id, {}, paula)
+    const [anterior] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ fechou_no_fim: boolean; zappy: boolean }>(sql`
+        select closed_at = closes_at as fechou_no_fim, zappy_window as zappy
+        from institutions.class_sessions where id = ${aula.id}`),
+    )
+    expect(anterior).toEqual({ fechou_no_fim: true, zappy: false })
+    const encerrada = await activities.closeSession(C, segunda.id, paula)
+    expect(encerrada).toMatchObject({ open: false, zappyOn: false })
+    expect((await activities.currentSession(C, sexto.id, paula)).session).toBeNull()
+  })
+
+  test('E4: prova por mutação: abrir a política dos recados deixa B ler o recado de A', async () => {
+    const lerDeA = () =>
+      withInstitution(connection.db, B, (tx) =>
+        tx.execute<{ n: number }>(
+          sql`select count(*)::int as n from institutions.assignment_messages where institution_id = ${A}`,
+        ),
+      )
+    expect((await lerDeA())[0]?.n).toBe(0)
+    let visto = -1
+    try {
+      await connection.sql.begin(async (tx) => {
+        await tx.unsafe(
+          'alter policy assignment_messages_tenant_isolation on institutions.assignment_messages using (true)',
+        )
+        await tx`select set_config('app.institution_id', ${B}, true)`
+        await tx.unsafe('set local role institutions_tenant')
+        const rows =
+          await tx`select count(*)::int as n from institutions.assignment_messages where institution_id = ${A}`
         visto = Number(rows[0]?.n ?? -1)
         throw new Error('desfaz')
       })

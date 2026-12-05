@@ -1,0 +1,887 @@
+import type {
+  AssignmentStatus,
+  InstitutionGrade,
+  SchoolContentRef,
+  SchoolEnrollmentStatus,
+  SchoolStaffRole,
+  SchoolZappyRule,
+} from '@sistemazero/core/institutions'
+import type { GatewayResult } from '../../src/domain/invitation'
+import {
+  type ContractRecord,
+  type SchoolClassRecord,
+  SchoolConflictError,
+  type SchoolInstitution,
+  type SchoolMemberRef,
+  type SchoolRowLock,
+  type SchoolRun,
+  type SchoolStaffPerson,
+} from '../../src/domain/school'
+import type {
+  ActivityInstructionRecord,
+  ActivityListFilter,
+  ActivityMessageRecord,
+  ActivityPage,
+  ActivityStudentRecord,
+  ActivityThreadRecord,
+  ClassSessionPatch,
+  ClassSessionRecord,
+  ClassSessionStatusRecord,
+  ClassStudentRef,
+  FamilyThreadRecord,
+  MessagePage,
+  MessageReader,
+  NewActivityMessage,
+  NewActivityStudent,
+  NewClassSession,
+  NewSchoolActivity,
+  SchoolActivitiesSystemRepository,
+  SchoolActivitiesTenantRepository,
+  SchoolActivitiesTx,
+  SchoolActivityPatch,
+  SchoolActivityRecord,
+  StudentPage,
+} from '../../src/domain/school-activities'
+
+type Stored<T> = T & { institutionId: string }
+type StoredActivity = Omit<SchoolActivityRecord, 'className' | 'grade' | 'instruction'>
+type StoredInstruction = Stored<ActivityInstructionRecord> & { activityId: string }
+type StoredStudent = {
+  institutionId: string
+  id: string
+  activityId: string
+  classEnrollmentId: string
+  contentRevisionId: string
+  instructionVersion: number
+  seenInstructionVersion: number | null
+  firstOpenedAt: string | null
+  lateJoin: boolean
+  addedBy: string
+  createdAt: string
+}
+type StoredThread = Stored<ActivityThreadRecord>
+type StoredMessage = Stored<ActivityMessageRecord>
+type StoredSession = Stored<ClassSessionRecord>
+
+interface ActivitiesState {
+  institutions: Map<string, SchoolInstitution>
+  /** Os convites aceitos: `<escola>:<pessoa>` → papéis (com o nome do aceite). */
+  members: Map<string, { name: string | null; roles: SchoolStaffRole[] }>
+  classes: Stored<SchoolClassRecord>[]
+  contracts: ContractRecord[]
+  enrollments: Stored<ClassStudentRef>[]
+  activities: StoredActivity[]
+  instructions: StoredInstruction[]
+  students: StoredStudent[]
+  threads: StoredThread[]
+  messages: StoredMessage[]
+  sessions: StoredSession[]
+}
+
+function emptyState(): ActivitiesState {
+  return {
+    institutions: new Map(),
+    members: new Map(),
+    classes: [],
+    contracts: [],
+    enrollments: [],
+    activities: [],
+    instructions: [],
+    students: [],
+    threads: [],
+    messages: [],
+    sessions: [],
+  }
+}
+
+function clone(state: ActivitiesState): ActivitiesState {
+  return {
+    institutions: new Map(state.institutions),
+    members: new Map(state.members),
+    classes: state.classes.map((c) => ({ ...c, teacherIds: [...c.teacherIds] })),
+    contracts: state.contracts.map((c) => ({ ...c, modules: c.modules.map((m) => ({ ...m })) })),
+    enrollments: state.enrollments.map((e) => ({ ...e })),
+    activities: state.activities.map((a) => ({
+      ...a,
+      content: { ...a.content },
+      draftEnrollmentIds: [...a.draftEnrollmentIds],
+    })),
+    instructions: state.instructions.map((i) => ({ ...i })),
+    students: state.students.map((s) => ({ ...s })),
+    threads: state.threads.map((t) => ({ ...t })),
+    messages: state.messages.map((m) => ({ ...m })),
+    sessions: state.sessions.map((s) => ({ ...s })),
+  }
+}
+
+const OPEN_ENROLLMENT: readonly SchoolEnrollmentStatus[] = ['solicitada', 'ativa']
+
+/**
+ * O banco da atividade da escola em memória (E4), com as regras do Postgres que importam aqui: o
+ * espaço de uma escola nunca vê a outra (o filtro do `run`), o único do `request_id`, uma aula aberta
+ * por turma, um aluno por atividade (o primeiro fica), a FK de quem recebe (a matrícula da mesma
+ * escola) e a volta atrás inteira quando o trabalho lança (a transação). As travas pedidas ficam em
+ * `locks`, na ordem.
+ */
+export class InMemoryActivitiesWorld {
+  state: ActivitiesState = emptyState()
+  readonly locks: string[] = []
+  private seq = 0
+  private tick = Date.parse('2027-03-01T12:00:00.000Z')
+
+  id(): string {
+    this.seq += 1
+    return `ac000000-0000-4000-8000-${String(this.seq).padStart(12, '0')}`
+  }
+
+  /** O instante de cada gravação (sempre sobe, como o relógio do banco). */
+  stamp(): string {
+    this.tick += 1000
+    return new Date(this.tick).toISOString()
+  }
+
+  addSchool(id: string, status: SchoolInstitution['status'] = 'em_uso'): void {
+    this.state.institutions.set(id, {
+      id,
+      kind: 'escola',
+      name: `Escola ${id.slice(0, 4)}`,
+      unitName: null,
+      status,
+    })
+  }
+
+  addMember(institutionId: string, userId: string, roles: SchoolStaffRole[], name = 'Paula') {
+    this.state.members.set(`${institutionId}:${userId}`, { name, roles })
+  }
+
+  removeMember(institutionId: string, userId: string): void {
+    this.state.members.delete(`${institutionId}:${userId}`)
+  }
+
+  addClass(
+    institutionId: string,
+    input: { name?: string; grade?: InstitutionGrade; zappyRule?: SchoolZappyRule | null } = {},
+    teacherIds: string[] = [],
+  ): string {
+    const id = this.id()
+    const at = this.stamp()
+    this.state.classes.push({
+      institutionId,
+      id,
+      schoolYearId: this.id(),
+      name: input.name ?? '5º A',
+      grade: input.grade ?? 'ef5',
+      shift: 'tarde',
+      capacity: 40,
+      zappyRule: input.zappyRule ?? null,
+      status: 'ativa',
+      endedAt: null,
+      createdAt: at,
+      updatedAt: at,
+      teacherIds,
+    })
+    return id
+  }
+
+  closeClass(classId: string): void {
+    const klass = this.state.classes.find((c) => c.id === classId)
+    if (klass) {
+      klass.status = 'encerrada'
+      klass.endedAt = this.stamp()
+    }
+  }
+
+  /** O contrato em vigor com a Biblioteca Escolar (todas as turmas, ou as dadas). */
+  addContract(institutionId: string, library: { allClasses: boolean; classIds?: string[] } | null) {
+    const at = this.stamp()
+    this.state.contracts.push({
+      id: this.id(),
+      institutionId,
+      status: 'ativo',
+      seats: 40,
+      maxTeachers: 4,
+      priceBands: [],
+      implantationCents: 0,
+      startsOn: '2027-02-01',
+      endsOn: null,
+      noticeOn: null,
+      createdBy: institutionId,
+      createdAt: at,
+      updatedAt: at,
+      modules: library
+        ? [
+            {
+              module: 'biblioteca_escolar',
+              allClasses: library.allClasses,
+              classIds: library.classIds ?? [],
+            },
+          ]
+        : [],
+    })
+  }
+
+  addStudent(
+    institutionId: string,
+    classId: string,
+    name: string,
+    opts: { status?: SchoolEnrollmentStatus; profileId?: string | null } = {},
+  ): string {
+    const id = this.id()
+    const status = opts.status ?? 'ativa'
+    this.state.enrollments.push({
+      institutionId,
+      enrollmentId: id,
+      classId,
+      name,
+      profileId: opts.profileId ?? null,
+      status,
+      activatedAt: status === 'ativa' ? this.stamp() : null,
+    })
+    return id
+  }
+
+  setEnrollment(enrollmentId: string, patch: Partial<ClassStudentRef>): void {
+    const found = this.state.enrollments.find((e) => e.enrollmentId === enrollmentId)
+    if (found) Object.assign(found, patch)
+  }
+
+  tenant(institutionId: string): SchoolActivitiesTenantRepository {
+    const world = this
+    return {
+      institutionId,
+      async run<T>(
+        member: SchoolMemberRef | null,
+        work: (tx: SchoolActivitiesTx, role: SchoolStaffRole | null) => Promise<T>,
+      ): Promise<SchoolRun<T>> {
+        const before = clone(world.state)
+        try {
+          let role: SchoolStaffRole | null = null
+          if (member) {
+            const accepted = world.state.members.get(`${institutionId}:${member.userId}`)
+            role = member.roles.find((r) => accepted?.roles.includes(r)) ?? null
+            if (!role) return { ok: false }
+          }
+          const value = await work(new InMemoryActivitiesTx(world, institutionId), role)
+          return { ok: true, value }
+        } catch (error) {
+          world.state = before
+          throw error
+        }
+      },
+    }
+  }
+
+  system(): SchoolActivitiesSystemRepository {
+    return new InMemoryActivitiesSystem(this)
+  }
+
+  /** A atividade com a turma e a instrução de agora (como a junção do repositório). */
+  record(activity: StoredActivity): SchoolActivityRecord {
+    const klass = this.state.classes.find((c) => c.id === activity.classId)
+    if (!klass) throw new Error('atividade sem turma')
+    const instruction = this.state.instructions.find(
+      (i) => i.activityId === activity.id && i.version === activity.instructionVersion,
+    )
+    return {
+      ...activity,
+      content: { ...activity.content },
+      draftEnrollmentIds: [...activity.draftEnrollmentIds],
+      className: klass.name,
+      grade: klass.grade,
+      instruction:
+        activity.instructionVersion > 0 && instruction
+          ? {
+              version: instruction.version,
+              text: instruction.body,
+              createdAt: instruction.createdAt,
+            }
+          : null,
+    }
+  }
+
+  studentRecord(student: StoredStudent): ActivityStudentRecord {
+    const enrollment = this.state.enrollments.find(
+      (e) => e.enrollmentId === student.classEnrollmentId,
+    )
+    if (!enrollment) throw new Error('aluno sem matrícula')
+    return {
+      id: student.id,
+      classEnrollmentId: student.classEnrollmentId,
+      name: enrollment.name,
+      profileId: enrollment.profileId,
+      enrollmentStatus: enrollment.status,
+      contentRevisionId: student.contentRevisionId,
+      instructionVersion: student.instructionVersion,
+      seenInstructionVersion: student.seenInstructionVersion,
+      firstOpenedAt: student.firstOpenedAt,
+      lateJoin: student.lateJoin,
+      createdAt: student.createdAt,
+    }
+  }
+}
+
+const byName = (a: { name: string; id: string }, b: { name: string; id: string }) =>
+  a.name < b.name ? -1 : a.name > b.name ? 1 : a.id.localeCompare(b.id)
+
+class InMemoryActivitiesTx implements SchoolActivitiesTx {
+  constructor(
+    private readonly world: InMemoryActivitiesWorld,
+    private readonly institutionId: string,
+  ) {}
+
+  private get s(): ActivitiesState {
+    return this.world.state
+  }
+
+  private mine<T extends { institutionId: string }>(rows: T[]): T[] {
+    return rows.filter((row) => row.institutionId === this.institutionId)
+  }
+
+  async institution(): Promise<SchoolInstitution | null> {
+    return this.s.institutions.get(this.institutionId) ?? null
+  }
+
+  async findClass(classId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord | null> {
+    if (lock) this.world.locks.push(`class:${lock}:${classId}`)
+    const found = this.mine(this.s.classes).find((c) => c.id === classId)
+    if (!found) return null
+    const { institutionId: _, ...record } = found
+    return { ...record, teacherIds: [...record.teacherIds] }
+  }
+
+  async contractInForce(): Promise<ContractRecord | null> {
+    return (
+      this.mine(this.s.contracts).find((c) => c.status === 'ativo' || c.status === 'em_aviso') ??
+      null
+    )
+  }
+
+  async staffPeople(userIds: readonly string[]): Promise<SchoolStaffPerson[]> {
+    return userIds.flatMap((userId) => {
+      const member = this.s.members.get(`${this.institutionId}:${userId}`)
+      return member ? [{ userId, name: member.name, roles: [...member.roles] }] : []
+    })
+  }
+
+  async teacherClassIds(userId: string): Promise<string[]> {
+    return this.mine(this.s.classes)
+      .filter((c) => c.teacherIds.includes(userId))
+      .map((c) => c.id)
+  }
+
+  private ref(e: Stored<ClassStudentRef>): ClassStudentRef {
+    const { institutionId: _, ...ref } = e
+    return { ...ref }
+  }
+
+  async classStudents(
+    classId: string,
+    statuses: readonly SchoolEnrollmentStatus[],
+  ): Promise<ClassStudentRef[]> {
+    return this.mine(this.s.enrollments)
+      .filter((e) => e.classId === classId && statuses.includes(e.status))
+      .map((e) => this.ref(e))
+      .sort((a, b) =>
+        byName({ name: a.name, id: a.enrollmentId }, { name: b.name, id: b.enrollmentId }),
+      )
+  }
+
+  async enrollmentsByIds(ids: readonly string[]): Promise<ClassStudentRef[]> {
+    return this.mine(this.s.enrollments)
+      .filter((e) => ids.includes(e.enrollmentId))
+      .map((e) => this.ref(e))
+  }
+
+  async enrollmentsOfProfile(profileId: string): Promise<ClassStudentRef[]> {
+    return this.mine(this.s.enrollments)
+      .filter((e) => e.profileId === profileId && OPEN_ENROLLMENT.includes(e.status))
+      .map((e) => this.ref(e))
+  }
+
+  private activity(id: string): StoredActivity | undefined {
+    return this.mine(this.s.activities).find((a) => a.id === id)
+  }
+
+  async findActivity(id: string, lock?: SchoolRowLock): Promise<SchoolActivityRecord | null> {
+    const found = this.activity(id)
+    if (!found) return null
+    if (lock) this.world.locks.push(`activity:${lock}:${id}`)
+    return this.world.record(found)
+  }
+
+  async findActivityByRequest(requestId: string): Promise<SchoolActivityRecord | null> {
+    const found = this.mine(this.s.activities).find((a) => a.requestId === requestId)
+    return found ? this.world.record(found) : null
+  }
+
+  async listActivities(
+    filter: ActivityListFilter,
+    page: ActivityPage,
+  ): Promise<SchoolActivityRecord[]> {
+    const wanted = (a: StoredActivity) =>
+      filter.state === 'rascunhos'
+        ? a.status === 'rascunho'
+        : filter.state === 'encerradas'
+          ? a.status === 'encerrada' && a.endedReason === 'encerrada'
+          : a.status === 'ativa'
+    return this.mine(this.s.activities)
+      .filter(
+        (a) =>
+          wanted(a) &&
+          (filter.classIds === null || filter.classIds.includes(a.classId)) &&
+          (!filter.classId || a.classId === filter.classId),
+      )
+      .sort((a, b) => b.cursorAt.localeCompare(a.cursorAt) || b.id.localeCompare(a.id))
+      .filter(
+        (a) =>
+          !page.after ||
+          a.cursorAt < page.after.createdAt ||
+          (a.cursorAt === page.after.createdAt && a.id < page.after.id),
+      )
+      .slice(0, page.limit)
+      .map((a) => this.world.record(a))
+  }
+
+  async createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord> {
+    if (
+      input.requestId &&
+      this.mine(this.s.activities).some((a) => a.requestId === input.requestId)
+    )
+      throw new SchoolConflictError('Esta atividade já foi criada. Abra a lista de novo.')
+    const at = this.world.stamp()
+    const activity: StoredActivity = {
+      id: this.world.id(),
+      institutionId: this.institutionId,
+      classId: input.classId,
+      status: 'rascunho',
+      endedReason: null,
+      requestId: input.requestId,
+      createdBy: input.createdBy,
+      createdByName: input.createdByName,
+      createdByRole: input.createdByRole,
+      content: { ...input.content },
+      audience: input.audience,
+      draftEnrollmentIds: [...input.draftEnrollmentIds],
+      instructionVersion: 0,
+      dueAt: input.dueAt?.toISOString() ?? null,
+      mayContinueAtHome: input.mayContinueAtHome,
+      passedAt: null,
+      endedAt: null,
+      endedBy: null,
+      createdAt: at,
+      updatedAt: at,
+      cursorAt: at,
+    }
+    this.s.activities.push(activity)
+    return this.world.record(activity)
+  }
+
+  async updateActivity(
+    id: string,
+    expected: readonly AssignmentStatus[],
+    patch: SchoolActivityPatch,
+  ): Promise<SchoolActivityRecord | null> {
+    const found = this.activity(id)
+    if (!found || !expected.includes(found.status)) return null
+    if (patch.content) found.content = { ...patch.content }
+    if (patch.audience !== undefined) found.audience = patch.audience
+    if (patch.draftEnrollmentIds !== undefined)
+      found.draftEnrollmentIds = [...patch.draftEnrollmentIds]
+    if (patch.dueAt !== undefined) found.dueAt = patch.dueAt?.toISOString() ?? null
+    if (patch.mayContinueAtHome !== undefined) found.mayContinueAtHome = patch.mayContinueAtHome
+    if (patch.open) {
+      found.status = 'ativa'
+      found.passedAt = patch.open.at.toISOString()
+      found.draftEnrollmentIds = []
+    }
+    if (patch.end) {
+      found.status = 'encerrada'
+      found.endedReason = patch.end.reason
+      found.endedAt = patch.end.at.toISOString()
+      found.endedBy = patch.end.by
+      found.draftEnrollmentIds = []
+    }
+    found.updatedAt = this.world.stamp()
+    return this.world.record(found)
+  }
+
+  async addInstruction(activityId: string, body: string, createdBy: string, at: Date) {
+    const found = this.activity(activityId)
+    if (!found) throw new Error('atividade não achada')
+    found.instructionVersion += 1
+    this.s.instructions.push({
+      institutionId: this.institutionId,
+      activityId,
+      version: found.instructionVersion,
+      body,
+      createdBy,
+      createdAt: at.toISOString(),
+    })
+    return found.instructionVersion
+  }
+
+  async instructions(activityId: string): Promise<ActivityInstructionRecord[]> {
+    return this.mine(this.s.instructions)
+      .filter((i) => i.activityId === activityId)
+      .sort((a, b) => b.version - a.version)
+      .map((i) => ({
+        version: i.version,
+        body: i.body,
+        createdBy: i.createdBy,
+        createdAt: i.createdAt,
+      }))
+  }
+
+  async activityStudents(activityId: string, page?: StudentPage): Promise<ActivityStudentRecord[]> {
+    const rows = this.mine(this.s.students)
+      .filter((s) => s.activityId === activityId)
+      .map((s) => this.world.studentRecord(s))
+      .sort((a, b) =>
+        byName(
+          { name: a.name, id: a.classEnrollmentId },
+          { name: b.name, id: b.classEnrollmentId },
+        ),
+      )
+      .filter(
+        (r) => !page?.after || byName({ name: r.name, id: r.classEnrollmentId }, page.after) > 0,
+      )
+    return page ? rows.slice(0, page.limit) : rows
+  }
+
+  async activityStudent(activityId: string, enrollmentId: string) {
+    const found = this.mine(this.s.students).find(
+      (s) => s.activityId === activityId && s.classEnrollmentId === enrollmentId,
+    )
+    return found ? this.world.studentRecord(found) : null
+  }
+
+  async studentCounts(activityIds: readonly string[]): Promise<Map<string, number>> {
+    const out = new Map<string, number>()
+    for (const s of this.mine(this.s.students))
+      if (activityIds.includes(s.activityId))
+        out.set(s.activityId, (out.get(s.activityId) ?? 0) + 1)
+    return out
+  }
+
+  async addStudents(activityId: string, rows: readonly NewActivityStudent[]): Promise<number> {
+    let added = 0
+    for (const row of rows) {
+      // A FK composta: a matrícula da MESMA escola.
+      if (!this.mine(this.s.enrollments).some((e) => e.enrollmentId === row.classEnrollmentId))
+        throw new Error('23503: matrícula de outra escola')
+      if (
+        this.s.students.some(
+          (s) => s.activityId === activityId && s.classEnrollmentId === row.classEnrollmentId,
+        )
+      )
+        continue
+      this.s.students.push({
+        institutionId: this.institutionId,
+        id: this.world.id(),
+        activityId,
+        classEnrollmentId: row.classEnrollmentId,
+        contentRevisionId: row.contentRevisionId,
+        instructionVersion: row.instructionVersion,
+        seenInstructionVersion: null,
+        firstOpenedAt: null,
+        lateJoin: row.lateJoin,
+        addedBy: row.addedBy,
+        createdAt: this.world.stamp(),
+      })
+      added++
+    }
+    return added
+  }
+
+  async markOpened(activityId: string, enrollmentId: string, version: number, at: Date) {
+    const found = this.mine(this.s.students).find(
+      (s) => s.activityId === activityId && s.classEnrollmentId === enrollmentId,
+    )
+    if (!found) return
+    found.seenInstructionVersion = version
+    found.firstOpenedAt ??= at.toISOString()
+  }
+
+  async threadOf(activityId: string, enrollmentId: string): Promise<ActivityThreadRecord | null> {
+    const found = this.mine(this.s.threads).find(
+      (t) => t.assignmentId === activityId && t.classEnrollmentId === enrollmentId,
+    )
+    if (!found) return null
+    const { institutionId: _, ...thread } = found
+    return thread
+  }
+
+  async ensureThread(activityId: string, enrollmentId: string): Promise<ActivityThreadRecord> {
+    const existing = await this.threadOf(activityId, enrollmentId)
+    if (existing) return existing
+    const thread = {
+      institutionId: this.institutionId,
+      id: this.world.id(),
+      assignmentId: activityId,
+      classEnrollmentId: enrollmentId,
+      createdAt: this.world.stamp(),
+    }
+    this.s.threads.push(thread)
+    const { institutionId: _, ...out } = thread
+    return out
+  }
+
+  async messages(threadId: string, page: MessagePage): Promise<ActivityMessageRecord[]> {
+    return this.mine(this.s.messages)
+      .filter((m) => m.threadId === threadId)
+      .sort((a, b) => b.cursorAt.localeCompare(a.cursorAt) || b.id.localeCompare(a.id))
+      .filter(
+        (m) =>
+          !page.before ||
+          m.cursorAt < page.before.createdAt ||
+          (m.cursorAt === page.before.createdAt && m.id < page.before.id),
+      )
+      .slice(0, page.limit)
+      .map(({ institutionId: _, ...m }) => ({ ...m }))
+  }
+
+  async addMessage(input: NewActivityMessage): Promise<ActivityMessageRecord> {
+    const at = this.world.stamp()
+    const message: StoredMessage = {
+      institutionId: this.institutionId,
+      id: this.world.id(),
+      threadId: input.threadId,
+      authorKind: input.authorKind,
+      authorUserId: input.authorUserId,
+      body: input.body,
+      createdAt: at,
+      readByStudentAt: null,
+      readByTeacherAt: null,
+      cursorAt: at,
+    }
+    this.s.messages.push(message)
+    const { institutionId: _, ...out } = message
+    return { ...out }
+  }
+
+  async markRead(threadId: string, reader: MessageReader, at: Date): Promise<number> {
+    let n = 0
+    for (const m of this.mine(this.s.messages)) {
+      if (m.threadId !== threadId) continue
+      if (reader === 'professor' && m.authorKind === 'aluno' && m.readByTeacherAt === null) {
+        m.readByTeacherAt = at.toISOString()
+        n++
+      }
+      if (reader === 'aluno' && m.authorKind === 'professor' && m.readByStudentAt === null) {
+        m.readByStudentAt = at.toISOString()
+        n++
+      }
+    }
+    return n
+  }
+
+  async unread(
+    activityIds: readonly string[],
+    reader: MessageReader,
+  ): Promise<Map<string, Map<string, number>>> {
+    const out = new Map<string, Map<string, number>>()
+    for (const thread of this.mine(this.s.threads)) {
+      if (!activityIds.includes(thread.assignmentId)) continue
+      const n = this.mine(this.s.messages).filter(
+        (m) =>
+          m.threadId === thread.id &&
+          (reader === 'professor'
+            ? m.authorKind === 'aluno' && m.readByTeacherAt === null
+            : m.authorKind === 'professor' && m.readByStudentAt === null),
+      ).length
+      if (!n) continue
+      const byStudent = out.get(thread.assignmentId) ?? new Map<string, number>()
+      byStudent.set(thread.classEnrollmentId, n)
+      out.set(thread.assignmentId, byStudent)
+    }
+    return out
+  }
+
+  private session(row: StoredSession): ClassSessionRecord {
+    const { institutionId: _, ...session } = row
+    return { ...session }
+  }
+
+  async openSessionOf(classId: string, lock?: SchoolRowLock): Promise<ClassSessionRecord | null> {
+    const found = this.mine(this.s.sessions).find(
+      (s) => s.classId === classId && s.closedAt === null,
+    )
+    if (found && lock) this.world.locks.push(`session:${lock}:${found.id}`)
+    return found ? this.session(found) : null
+  }
+
+  async findSession(id: string, lock?: SchoolRowLock): Promise<ClassSessionRecord | null> {
+    const found = this.mine(this.s.sessions).find((s) => s.id === id)
+    if (found && lock) this.world.locks.push(`session:${lock}:${id}`)
+    return found ? this.session(found) : null
+  }
+
+  async createSession(input: NewClassSession): Promise<ClassSessionRecord> {
+    // O único parcial: uma aula aberta por turma.
+    if (this.s.sessions.some((s) => s.classId === input.classId && s.closedAt === null))
+      throw new SchoolConflictError(
+        'Esta turma já está em aula. Encerre a aula de agora antes de começar outra.',
+      )
+    const row: StoredSession = {
+      institutionId: this.institutionId,
+      id: this.world.id(),
+      classId: input.classId,
+      assignmentId: input.assignmentId,
+      openedBy: input.openedBy,
+      openedAt: input.openedAt.toISOString(),
+      closesAt: input.closesAt.toISOString(),
+      closedAt: null,
+      closedBy: null,
+      zappyWindow: input.zappyWindow,
+      updatedAt: input.openedAt.toISOString(),
+    }
+    this.s.sessions.push(row)
+    return this.session(row)
+  }
+
+  async updateSession(id: string, patch: ClassSessionPatch): Promise<ClassSessionRecord | null> {
+    const found = this.mine(this.s.sessions).find((s) => s.id === id && s.closedAt === null)
+    if (!found) return null
+    if (patch.zappyWindow !== undefined) found.zappyWindow = patch.zappyWindow
+    if (patch.closed) {
+      if (patch.closed === 'at_scheduled_end') {
+        found.closedAt = found.closesAt
+        found.closedBy = null
+      } else {
+        found.closedAt = patch.closed.at.toISOString()
+        found.closedBy = patch.closed.by
+      }
+      found.zappyWindow = false
+    }
+    return this.session(found)
+  }
+}
+
+/** A porta do sistema em memória: a rota interna do Members e a leitura da família. */
+class InMemoryActivitiesSystem implements SchoolActivitiesSystemRepository {
+  constructor(private readonly world: InMemoryActivitiesWorld) {}
+
+  async classSessionStatus(
+    institutionId: string,
+    ref: { classId: string } | { profileId: string },
+  ): Promise<ClassSessionStatusRecord | null> {
+    const s = this.world.state
+    let classId: string | undefined
+    if ('classId' in ref) classId = ref.classId
+    else
+      classId = s.enrollments.find(
+        (e) =>
+          e.institutionId === institutionId &&
+          e.profileId === ref.profileId &&
+          e.status === 'ativa',
+      )?.classId
+    const klass = s.classes.find((c) => c.id === classId && c.institutionId === institutionId)
+    if (!klass) return null
+    const session = s.sessions.find(
+      (x) => x.institutionId === institutionId && x.classId === klass.id && x.closedAt === null,
+    )
+    return {
+      classId: klass.id,
+      grade: klass.grade,
+      zappyRule: klass.zappyRule,
+      session: session ? (({ institutionId: _, ...rest }) => ({ ...rest }))(session) : null,
+    }
+  }
+
+  async familyThreads(
+    profileId: string,
+    limits: { threads: number; messages: number },
+  ): Promise<FamilyThreadRecord[]> {
+    const s = this.world.state
+    const mine = new Set(
+      s.enrollments.filter((e) => e.profileId === profileId).map((e) => e.enrollmentId),
+    )
+    return s.threads
+      .filter((t) => mine.has(t.classEnrollmentId))
+      .slice(0, limits.threads)
+      .map((thread) => {
+        const activity = s.activities.find((a) => a.id === thread.assignmentId)
+        const klass = s.classes.find((c) => c.id === activity?.classId)
+        const student = s.enrollments.find((e) => e.enrollmentId === thread.classEnrollmentId)
+        return {
+          institutionName: s.institutions.get(thread.institutionId)?.name ?? '',
+          className: klass?.name ?? '',
+          activityId: thread.assignmentId,
+          activityTitle: activity?.content.title ?? '',
+          messages: s.messages
+            .filter((m) => m.threadId === thread.id)
+            .sort((a, b) => b.cursorAt.localeCompare(a.cursorAt))
+            .slice(0, limits.messages)
+            .map(({ institutionId: _, ...m }) => ({
+              ...m,
+              authorName:
+                m.authorKind === 'professor'
+                  ? (s.members.get(`${thread.institutionId}:${m.authorUserId}`)?.name ?? null)
+                  : (student?.name ?? null),
+            })),
+        }
+      })
+  }
+}
+
+/**
+ * A borda de mentira: o vínculo no auth (ativo, a não ser quem está em `inactive`), o dono do
+ * perfil, o conteúdo e as tentativas no Members (os mapas) e as evidências (a função).
+ */
+export class FakeActivitiesGateway {
+  readonly inactive = new Set<string>()
+  readonly owners = new Map<string, string>()
+  readonly contents = new Map<string, Record<string, unknown>>()
+  attempts: Record<string, unknown>[] = []
+  evidence:
+    | ((body: { lessonIds: readonly string[]; profileIds: readonly string[] }) => unknown)
+    | null = null
+  down = false
+  readonly calls: string[] = []
+
+  async checkStaffLink(input: { userId: string; institutionId: string; role: string }) {
+    this.calls.push(`link:${input.role}`)
+    if (this.down) return { status: 502, body: null }
+    return { status: 200, body: { active: !this.inactive.has(input.userId), links: [] } }
+  }
+
+  async profileOwnership(input: { accountId: string; profileId: string }): Promise<GatewayResult> {
+    this.calls.push('ownership')
+    if (this.down) return { status: 502, body: null }
+    return { status: 200, body: { valid: this.owners.get(input.profileId) === input.accountId } }
+  }
+
+  async resolveSchoolContent(ref: SchoolContentRef): Promise<GatewayResult> {
+    this.calls.push(`content:${ref.kind}`)
+    if (this.down) return { status: 502, body: null }
+    const id = ref.kind === 'jornada_aula' ? ref.lessonId : ref.activityId
+    const content = this.contents.get(id)
+    return content ? { status: 200, body: { content } } : { status: 404, body: null }
+  }
+
+  async schoolAttempts(input: {
+    institutionId: string
+    assignmentId: string
+    profileIds: readonly string[]
+  }): Promise<GatewayResult> {
+    this.calls.push('attempts')
+    if (this.down) return { status: 502, body: null }
+    return {
+      status: 200,
+      body: {
+        attempts: this.attempts.filter((a) => input.profileIds.includes(a.profileId as string)),
+      },
+    }
+  }
+
+  async lessonEvidence(input: {
+    institutionId: string
+    lessonIds: readonly string[]
+    profileIds: readonly string[]
+    until: string
+  }): Promise<GatewayResult> {
+    this.calls.push('evidence')
+    if (this.down || !this.evidence) return { status: 502, body: null }
+    return { status: 200, body: this.evidence(input) }
+  }
+}

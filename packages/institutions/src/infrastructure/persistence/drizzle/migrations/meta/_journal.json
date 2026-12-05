@@ -148,6 +148,27 @@
       "when": 1796427352204,
       "tag": "0020_e3_matricula_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796432137464,
+      "tag": "0021_e4_atividade_da_turma",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796432200778,
+      "tag": "0022_e4_atividades_recados_aula",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796432207890,
+      "tag": "0023_e4_atividades_rls",
+      "breakpoints": true
     }
   ]
 }

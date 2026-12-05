@@ -16,6 +16,7 @@ import type { InstitutionEnrollmentService } from '../../application/institution
 import type { InstitutionMuralService } from '../../application/institution-mural.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
 import type { InstitutionSchoolService } from '../../application/institution-school.service'
+import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
 import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import {
@@ -52,8 +53,10 @@ import {
   SchoolUnavailableError,
   TeacherLimitError,
 } from '../../domain/school'
+import { SchoolContentUnavailableError } from '../../domain/school-activities'
 import { SchoolCapacityError } from '../../domain/school-students'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
+import { activityRoutes } from './activities.routes'
 import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
 import { assignmentRoutes } from './assignment.routes'
 import { enrollmentRoutes } from './enrollment.routes'
@@ -101,6 +104,12 @@ export interface HttpDeps {
    * antes), essas rotas não existem.
    */
   students?: InstitutionSchoolStudentsService
+  /**
+   * E4 (Sistema Zero Escola): a atividade da escola, o resultado, os recados, a aula em sala, a rota
+   * interna do Members (a regra do Zappy) e a leitura da família. Sem ele (testes de antes), essas
+   * rotas não existem.
+   */
+  activities?: InstitutionSchoolActivitiesService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -175,6 +184,9 @@ function schoolEnvelope(error: unknown): { status: number; code: string } | null
   // E3: as vagas do contrato ou os lugares da turma acabaram.
   if (error instanceof SchoolCapacityError)
     return { status: 409, code: error.kind === 'seats' ? 'SEATS_FULL' : 'CLASS_FULL' }
+  // E4: a aula ou a atividade fora do ar, de fora da Jornada, ou a biblioteca que a turma não tem.
+  if (error instanceof SchoolContentUnavailableError)
+    return { status: 409, code: 'SCHOOL_CONTENT_UNAVAILABLE' }
   return null
 }
 
@@ -331,6 +343,9 @@ export function createServer(deps: HttpDeps) {
   }
   if (deps.students) {
     app.use(studentRoutes({ students: deps.students, internalToken: deps.internalToken }))
+  }
+  if (deps.activities) {
+    app.use(activityRoutes({ activities: deps.activities, internalToken: deps.internalToken }))
   }
   if (deps.schoolAdmin) {
     app.use(
