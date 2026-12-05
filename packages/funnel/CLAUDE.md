@@ -27,6 +27,17 @@ ferramentas, aparelho autorizado e "E tem mais: o pacote também é para você")
 
 ## Revisão Família — fronteiras comerciais (04/12/2026)
 
+- Bibliotecas avulsas: `account-library.offersForAccount` recebe página/busca/cursor estritos
+  (padrão 20, máximo 50 por página). Requalifica sessão e família atuais e envolve o cursor
+  Catalog com hash conta+família+busca; quem já tem o catálogo digital recebe lista vazia sem
+  continuação. `gatewayFamilyPackageCatalog` usa POST HMAC com o corpo inteiro assinado em
+  `/catalog/internal/family-prices/libraries` e `/libraries/lookup`, somente consumer `funnel`,
+  privado/no-store. Não há GET legado nem catálogo global truncado. Cotar usa lookup exato
+  ID+slug, não busca na primeira página; mantém os checks de nonce, vínculo obrigatório e
+  condição mensal (`subscription/billing_cycle/1`) ou anual (`one_time/fixed12/null`).
+  Testes dirigidos: `family-account-library.test.ts`, `family-library-offers-transport.test.ts`;
+  a prova PG Catalog `family-library-offers-pagination.test.ts` cota ambas fora da primeira página.
+
 - `familyState` inclui versões dos pedidos, efeitos e autorizações de crédito. Capturar ANTES
   da cobertura; comparar sob a trava `family-order:<familyId>` antes de aceitar pedido novo.
   Grant/revoke usam a mesma trava, e seus instantes efetivos são posteriores à espera e nunca

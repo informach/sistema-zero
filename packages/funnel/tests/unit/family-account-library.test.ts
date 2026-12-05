@@ -4,8 +4,10 @@ import {
   FamilyAccountLibraryOffersViewSchema,
   FamilyAccountLibraryQuoteViewSchema,
   type FamilyLibraryOfferList,
+  familyLibraryOfferScopeText,
 } from '@sistemazero/core/commerce/family-order'
 import { type FamilyPricingQuote, familyLibraryOfferCodes } from '@sistemazero/core/family-commerce'
+import { sha256Hex } from '@sistemazero/core/security'
 import { FamilyAccountAuthorityUnavailableError } from '../../src/server/family-order/account-authority'
 import {
   createAccountLibrary,
@@ -39,6 +41,8 @@ const coverage = (includesDigitalCatalog: boolean | null) => ({
   libraries: [],
 })
 const vitrine: FamilyLibraryOfferList = {
+  hasMore: false,
+  nextCursor: null,
   items: [
     {
       libraryId,
@@ -66,6 +70,7 @@ function setup(
     list?: FamilyLibraryOfferList
     quote?: (quote: FamilyPricingQuote) => FamilyPricingQuote
     afterList?: () => void
+    currentFamilyId?: string
   } = {},
 ) {
   const asked: unknown[] = []
@@ -76,7 +81,11 @@ function setup(
     family: {
       async buyerFamily(id) {
         asked.push(['buyerFamily', id])
-        return { familyId, remainingMs: () => 2000, assertCurrent() {} }
+        return {
+          familyId: options.currentFamilyId ?? familyId,
+          remainingMs: () => 2000,
+          assertCurrent() {},
+        }
       },
       async coverage(input) {
         asked.push(['coverage', input.libraries])
@@ -84,8 +93,19 @@ function setup(
       },
     },
     catalog: {
-      async libraryOffers() {
-        asked.push(['libraryOffers'])
+      async libraryOffer(request) {
+        asked.push(['libraryOffer', request])
+        options.afterList?.()
+        return {
+          request,
+          item:
+            (options.list ?? vitrine).items.find(
+              (item) => item.libraryId === request.libraryId && item.slug === request.slug,
+            ) ?? null,
+        }
+      },
+      async libraryOffers(query) {
+        asked.push(['libraryOffers', query])
         options.afterList?.()
         return options.list ?? vitrine
       },
@@ -100,7 +120,11 @@ function setup(
           ...base,
           checkoutContextId: input.checkoutContextId,
           snapshot: { ...base.snapshot, id: input.quoteId },
-          components: base.components.map((component) => ({ ...component, offerId: libraryOffer })),
+          components: base.components.map((component) => ({
+            ...component,
+            offerId: libraryOffer,
+            libraryBinding: { libraryId, slug: 'school' },
+          })),
         }
         return options.quote ? options.quote(quote) : quote
       },
@@ -123,8 +147,14 @@ describe('biblioteca avulsa pela conta: a vitrine', () => {
     expect(FamilyAccountLibraryOffersViewSchema.parse(view)).toEqual({
       includedInSubscription: false,
       items: vitrine.items,
+      hasMore: false,
+      nextCursor: null,
     })
-    expect(asked).toEqual([['buyerFamily', accountId], ['coverage', []], ['libraryOffers']])
+    expect(asked).toEqual([
+      ['buyerFamily', accountId],
+      ['coverage', []],
+      ['libraryOffers', { limit: 20 }],
+    ])
   })
 
   test('assinante com o catálogo digital vê "Incluído" e o Catalog nem é chamado', async () => {
@@ -134,7 +164,12 @@ describe('biblioteca avulsa pela conta: a vitrine', () => {
       {},
       await authority('library-offers', {}),
     )
-    expect(view).toEqual({ includedInSubscription: true, items: [] })
+    expect(view).toEqual({
+      includedInSubscription: true,
+      items: [],
+      hasMore: false,
+      nextCursor: null,
+    })
     expect(asked.some((item) => Array.isArray(item) && item[0] === 'libraryOffers')).toBe(false)
   })
 
@@ -180,6 +215,47 @@ describe('biblioteca avulsa pela conta: a vitrine', () => {
     expect(await failure(library.offersForAccount(accountId, {}, quote))).toBeInstanceOf(Error)
     expect(asked).toEqual([])
   })
+
+  test('continuation is bound to account, current family and normalized query, never a public catalogue alias', async () => {
+    const query = { limit: 1, q: 'escolares' }
+    const list = {
+      ...vitrine,
+      hasMore: true,
+      nextCursor: {
+        purpose: 'family_library_offers_v1',
+        libraryId,
+        scopeHash: sha256Hex(familyLibraryOfferScopeText(query)),
+      },
+    } as const
+    const { library } = setup({ list })
+    const first = await library.offersForAccount(
+      accountId,
+      query,
+      await authority('library-offers', query),
+    )
+    const request = { ...query, after: JSON.stringify(first.nextCursor) }
+    const again = await library.offersForAccount(
+      accountId,
+      request,
+      await authority('library-offers', request),
+    )
+    expect(again.items).toEqual(vitrine.items)
+    const changed = setup({ currentFamilyId: randomUUID() })
+    const differentAccount = randomUUID()
+    for (const [id, body, service] of [
+      [differentAccount, request, library],
+      [accountId, { ...request, q: 'outra' }, library],
+      [accountId, request, changed.library],
+    ] as const) {
+      const current = await syntheticFamilyAccountAuthority('library-offers', id, body, () => NOW)
+      expect(await failure(service.offersForAccount(id, body, current))).toBeInstanceOf(
+        FamilyOrderValidationError,
+      )
+    }
+    expect(changed.asked.some((item) => Array.isArray(item) && item[0] === 'libraryOffers')).toBe(
+      false,
+    )
+  })
 })
 
 describe('biblioteca avulsa pela conta: a cotação', () => {
@@ -218,7 +294,9 @@ describe('biblioteca avulsa pela conta: a cotação', () => {
       [{ ...body, plano: 'mensal' }, vitrine],
       [body, { items: [] }],
     ] as const) {
-      const { asked, library } = setup({ list: { items: [...list.items] } })
+      const { asked, library } = setup({
+        list: { items: [...list.items], hasMore: false, nextCursor: null },
+      })
       const error = await failure(
         library.quoteForAccount(accountId, request, await authority('library-quote', request)),
       )
@@ -287,6 +365,40 @@ describe('biblioteca avulsa pela conta: a cotação', () => {
       ).toBeInstanceOf(OrderDependencyUnavailableError)
     }
   })
+
+  const newQuoteChanges: [string, (quote: FamilyPricingQuote) => FamilyPricingQuote][] = [
+    [
+      'vínculo ausente',
+      (quote) => ({
+        ...quote,
+        components: quote.components.map((c) => {
+          const { libraryBinding: _, ...historical } = c
+          return historical
+        }),
+      }),
+    ],
+    ['outra cotação', (quote) => ({ ...quote, snapshot: { ...quote.snapshot, id: randomUUID() } })],
+    ['outro contexto', (quote) => ({ ...quote, checkoutContextId: randomUUID() })],
+    [
+      'seis meses vendidos como anual',
+      (quote) => ({
+        ...quote,
+        components: quote.components.map((c) => ({
+          ...c,
+          accessPolicy: { mode: 'fixed', months: 6 },
+        })),
+      }),
+    ],
+  ]
+  for (const [name, change] of newQuoteChanges)
+    test(`cotação nova recusa ${name}`, async () => {
+      const { library } = setup({ quote: change })
+      expect(
+        await failure(
+          library.quoteForAccount(accountId, body, await authority('library-quote', body)),
+        ),
+      ).toBeInstanceOf(OrderDependencyUnavailableError)
+    })
 
   test('o vínculo certo da biblioteca no componente passa', async () => {
     const { library } = setup({

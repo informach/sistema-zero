@@ -22,6 +22,7 @@ import { UsageTimeService } from '../../src/application/usage-time/usage-time.se
 import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
 import { createGuardianAuthorizationHttpGateway } from '../../src/infrastructure/gateways/guardian-authorization-http.gateway'
 import { createLearnerStorageHttpGateway } from '../../src/infrastructure/gateways/learner-storage-http.gateway'
+import { DrizzleActivityDemoPrivateRepository } from '../../src/infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleParentControlsRepository } from '../../src/infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleUsageTimeRepository } from '../../src/infrastructure/persistence/drizzle/usage-time.repository'
@@ -70,6 +71,11 @@ export async function openActivityPlayerHarness(
 ) {
   const database = await openAccessRightsDatabase()
   const db = database.connection.db
+  // Declared test deployment evidence, in an OWN fresh GUID before any demo writer.
+  await new DrizzleActivityDemoPrivateRepository(db).initializeEmptySource({
+    deploymentReference: 'fixture:activity-player-owned-guid-no-old-writers',
+    sha256: 'a'.repeat(64),
+  })
   let now = new Date()
   const clock = () => now
   const state = {

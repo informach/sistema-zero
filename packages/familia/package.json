@@ -23,6 +23,7 @@
     "@sistemazero/core": "workspace:*",
     "@sistemazero/edisvg": "workspace:*",
     "@sistemazero/member-shell": "workspace:*",
+    "@sistemazero/studio": "workspace:*",
     "@sistemazero/ui": "workspace:*",
     "@vimeo/player": "^2.30.4",
     "class-variance-authority": "^0.7.1",

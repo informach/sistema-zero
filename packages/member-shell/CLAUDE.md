@@ -5229,3 +5229,15 @@ Kids/perfil/suporte antes do Gateway; valida query fechada e repetição de par�
 sinal e `private, no-store` nos resultados. `FAMILY_SHOWCASE_CHANGED` é distinto de outage.
 O client tem leitura SSR sem refresh e leitura BFF com sinal; a autoridade/roster atuais
 continuam no Hub/Auth, nunca no cursor ou nos headers de interface.
+
+
+## Demos adultas: dono do editor e fila privada (05/12/2026)
+
+Cada editor captura sua fonte; flush final salva somente essa obra. Readonly
+fecha adapters anteriores e uma nova permissão cria novo owner. Não usar ref
+mutável para retarget de persistência. Exportação usa projeto nativo salvo.
+
+creation-cleanup drena também a fila privada activity-demo-private via HMAC
+member-shell. Nunca usar DELETE para essa fila: CAS mantém tombstone na MESMA
+chave contra PUT tardio. ACK exige lease/manifest/hash exatos. Erros privados
+R2 registram apenas operação/status/código permitido, nunca key/cause/SDK cru.

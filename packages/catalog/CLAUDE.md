@@ -3,18 +3,27 @@
 
 ## Vitrine das bibliotecas avulsas (proposta Família, 05/12/2026)
 
-"Avulsos para não assinantes": `GET /catalog/internal/family-prices/libraries` (consumidor de
-checkout, `private, no-store`; borda `catalog-family-price-libraries`, HMAC só do `funnel`) devolve
-`FamilyLibraryOfferListSchema` do Core (`{items: [{libraryId, slug, title, mensal, anual}]}`, preço
-por condição ou `null`). Regra pura em `domain/pricing/family-library-offers.ts`
+"Avulsos para não assinantes": `POST /catalog/internal/family-prices/libraries` (consumidor de
+checkout, `private, no-store`; borda `catalog-family-price-libraries`, HMAC só do `funnel`) recebe
+o corpo estrito `{limit?, q?, after?}` e devolve `FamilyLibraryOfferListSchema` do Core
+(`{items, hasMore, nextCursor}`, itens com `libraryId, slug, title, mensal, anual`, preço por
+condição ou `null`). `limit` 1..50, padrão 20, limita a página, não o catálogo; `q` é uma busca
+normalizada de título. Cursor por UUID imutável e hash da busca, nunca autoridade. A SQL
+readonly/RR filtra vendabilidade ANTES de selecionar `limit+1` grupos de bibliotecas; depois
+lê as duas condições desses grupos. O cursor avança pelo último candidato examinado, inclusive
+quando a página não contém metadados qualificados. Regra pura em `domain/pricing/family-library-offers.ts`
 (`familyLibraryOfferList`): só entra a oferta `family_v2` vendável (`isSellable`, a mesma régua do
 `assertSellable` da cotação) cujo código é EXATAMENTE uma das duas condições da biblioteca congelada
 no produto (`familyLibraryOfferCodes` da identidade com a impressão certa); o resto fica de fora, a
-vitrine nunca adivinha. Ordem pelo título e depois pelo id; teto `FAMILY_LIBRARY_OFFERS_MAX` (100
-bibliotecas, 200 linhas no SQL ordenado pelo código, que mantém as duas condições juntas). A vitrine
+vitrine nunca adivinha. Não há teto global de 100 bibliotecas/200 ofertas. A vitrine
 não sabe da família: quem esconde de quem já assina é o funil (cobertura do Members), e a cotação
-continua recusando o que já está incluído. Testes: `tests/family-library-offers.test.ts`,
-`tests/integration/server.test.ts` e `tests/db/family-library-quotes.test.ts`.
+continua recusando o que já está incluído. `POST /libraries/lookup` no mesmo prefixo recebe
+`{libraryId, slug}` e devolve `{request, item|null}` com eco exato, sem varrer a primeira página.
+Identidade presente corrompida é indisponibilidade; ausência qualificada é `null`. As duas rotas
+assinam o corpo completo e não criam cotações/pedidos. O GET recém-preparado não foi implantado
+e foi substituído, sem compatibilidade paralela. Testes: `tests/family-library-offers.test.ts`,
+`tests/db/family-library-offers-pagination.test.ts`, `tests/integration/server.test.ts` e
+`tests/db/family-library-quotes.test.ts`.
 
 ## Renovação do plano de 12 meses na cotação (proposta Família, 04/12/2026)
 

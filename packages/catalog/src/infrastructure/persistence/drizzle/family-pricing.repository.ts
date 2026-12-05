@@ -3,6 +3,10 @@ import {
   type ActivityLibraryCommercialSearch,
   activityLibraryCommercialIdentityText,
 } from '@sistemazero/core/activity-library'
+import type {
+  FamilyLibraryOfferLookupRequest,
+  FamilyLibraryOfferPageQuery,
+} from '@sistemazero/core/commerce/family-order'
 import {
   type FamilyPriceApproval,
   FamilyPriceApprovalSchema,
@@ -20,10 +24,6 @@ import type { FamilyLibraryDirectory } from '../../../domain/ports/family-librar
 import type { FamilyPricingRepository } from '../../../domain/ports/family-pricing-repository.port'
 import { familyCatalogSourceView } from '../../../domain/pricing/family-catalog'
 import { familyLibraryAvailability } from '../../../domain/pricing/family-library-availability'
-import {
-  FAMILY_LIBRARY_OFFERS_MAX,
-  type FamilyLibraryOfferRow,
-} from '../../../domain/pricing/family-library-offers'
 import { selectedFamilyLibrary } from '../../../domain/pricing/family-library-selection'
 import { FamilyLibrarySourceUnavailableError } from '../../../domain/pricing/family-library-source.errors'
 import {
@@ -57,6 +57,7 @@ import {
 } from '../../../domain/pricing/pricing-table'
 import type { Database } from './db'
 import { prepareFamilyCatalog } from './family-catalog.repository'
+import { readFamilyLibraryOffer, readFamilyLibraryOfferPage } from './family-library-offers.reader'
 import { configureFamilyLibraryWindow, familyLibrarySqlTimeout } from './family-library-window'
 import { readFamilyPricingState } from './family-pricing-state.reader'
 import {
@@ -859,32 +860,13 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
     }
   }
 
-  async libraryOfferRows(now: Date): Promise<readonly FamilyLibraryOfferRow[]> {
+  libraryOffers(query: FamilyLibraryOfferPageQuery, now: Date) {
     validClock(now)
-    // Duas condições por biblioteca: o teto da vitrine em linhas. A ordem pelo código junta as
-    // duas condições da mesma biblioteca, então o corte nunca separa uma da outra no meio.
-    const rows = await this.db
-      .select({ offer: offers, product: products })
-      .from(offers)
-      .innerJoin(products, eq(products.id, offers.productId))
-      .innerJoin(familyPriceHeads, eq(familyPriceHeads.offerId, offers.id))
-      .where(
-        and(
-          eq(offers.status, 'active'),
-          eq(products.status, 'active'),
-          sql`${offers.content}->>'commerceModel' = 'family_v2'`,
-          sql`${products.metadata}->'familyLibrary' is not null`,
-        ),
-      )
-      .orderBy(asc(offers.code))
-      .limit(FAMILY_LIBRARY_OFFERS_MAX * 2)
-    return rows
-      .filter(({ offer, product }) => isSellable(offer, product, now))
-      .map(({ offer, product }) => ({
-        offerCode: offer.code,
-        priceCents: offer.priceCents,
-        productMetadata: product.metadata,
-      }))
+    return readFamilyLibraryOfferPage(this.db, query, now)
+  }
+  libraryOffer(input: FamilyLibraryOfferLookupRequest, now: Date) {
+    validClock(now)
+    return readFamilyLibraryOffer(this.db, input, now)
   }
 
   async scope(input: FamilyQuoteScopeRequest) {

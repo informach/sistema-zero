@@ -141,6 +141,12 @@ export function activityGuidanceRoutes(deps: ActivityGuidanceRoutesDeps) {
         { params: t.Object({ profileId: Uuid }), body: Body },
       )
       .get(
+        `${child}/activity-demos`,
+        ({ headers, params, request }) =>
+          deps.demos.list(context(headers, params.profileId), suggestionPageQuery(request)),
+        { params: t.Object({ profileId: Uuid }), query: PageQuery },
+      )
+      .get(
         demo,
         ({ headers, params }) => deps.demos.get(context(headers, params.profileId), params.demoId),
         { params: t.Object({ profileId: Uuid, demoId: Uuid }) },

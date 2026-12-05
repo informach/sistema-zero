@@ -55,8 +55,11 @@ Catalog na mesma chamada; sem auditoria, não cobra), `-subscribe-order` (10/min
 Auth e Payments) e `-subscribe-status` (120/min, a tela acompanha o pedido e o Pix). Biblioteca
 avulsa para quem não assina (05/12/2026): `funnel-family-account-library-offers` (120/min) e
 `-library-quote` (30/min), as duas com `timeoutMs: 20_000` e sem auditoria (não cobram); o funil lê
-a vitrine em `catalog-family-price-libraries` (`GET /catalog/internal/family-prices/libraries`, HMAC
-só do `funnel`, `catalogInternalTransforms`, 600/min; teste em `family-pricing-config.test.ts`). O funil confere o
+a vitrine em `catalog-family-price-libraries` (`POST /catalog/internal/family-prices/libraries`)
+e a identidade exata em `catalog-family-price-library-lookup` (`POST .../libraries/lookup`), HMAC
+só do `funnel`, corpo assinado estrito de até 2 KiB, `catalogInternalTransforms`, 600/min e
+`private, no-store`. Não há GET equivalente. A primeira recebe página/busca/cursor; a segunda,
+ID+slug exatos. Teste em `family-pricing-config.test.ts`. O funil confere o
 portador regular e o login recente pelos headers de identidade. Token Kids (pai ou aluno) não
 alcança (segmento `internal`). Testes: `tests/unit/family-order-config.test.ts` e
 `tests/unit/kids-access-policy.test.ts`.

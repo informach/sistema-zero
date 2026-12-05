@@ -29,6 +29,7 @@ export function adultRemovalPeerReceiptHash(input: AdultRemovalPeerReceipt) {
       completedAt: receipt.completedAt,
       deleted: receipt.deleted,
       retained: receipt.retained,
+      ...(receipt.privateCleanup ? { privateCleanup: receipt.privateCleanup } : {}),
     }),
   )
 }

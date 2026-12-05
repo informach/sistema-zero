@@ -46,6 +46,8 @@ export type { ErrorEnvelope }
 
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
+  ACTIVITY_DEMO_PRIVATE_CONFLICT: 409,
+  ACTIVITY_DEMO_PRIVATE_PENDING: 503,
   PARENT_REPORT_DELIVERY_UNAVAILABLE: 503,
   OWN_GAMIFICATION_UNAVAILABLE: 503,
   HUB_MODERATION_DELIVERY_CONFLICT: 409,

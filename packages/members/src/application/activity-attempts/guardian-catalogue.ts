@@ -32,13 +32,14 @@ export async function guardianLibraryCovered(
   profileIds: readonly string[],
   libraryId: string,
   current?: CurrentActivityGuardian,
+  action: 'start' | 'read' = 'start',
 ) {
   const parsed = GuardianCoverageResponseSchema.safeParse(
     await source.coverage({
       actor,
       profileIds: [...profileIds],
       resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
-      action: 'start',
+      action,
     }),
   )
   if (!parsed.success) throw new ParentAuthorityUnavailableError()

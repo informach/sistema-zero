@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { deriveCompletionPolicy } from '../src/activity-attempts'
 import {
   ACTIVITY_STUDIO_OBJECTIVES_MAX,
   ActivityPublicationContentSchema,
@@ -138,6 +139,34 @@ describe('associação critério → objetivo na prévia', () => {
     expect(issues.map((item) => item.path)).toEqual([
       ['variants', 0, 'steps', 0, 'criterionIds'],
       ['variants', 0, 'steps', 1, 'criterionIds'],
+    ])
+  })
+
+  test('an automatic check on a reflection cannot silently become a learner declaration', () => {
+    const content = fixture()
+    const variant = first(content.variants)
+    const reflectionIndex = variant.steps.length
+    const draft = withVariant(content, {
+      steps: [
+        ...variant.steps,
+        {
+          ...first(variant.steps),
+          id: crypto.randomUUID(),
+          title: 'Contar o que mudou',
+          workspace: { kind: 'reflection' },
+          criterionIds: [first(content.criteria).id],
+        },
+      ],
+    })
+    const published = ActivityPublicationContentSchema.parse(draft)
+    expect(deriveCompletionPolicy(published, first(published.variants).id)).toBeNull()
+    const diagnosis = diagnoseActivityDraft(draft, { curriculumFramework: null })
+    expect(diagnosis.content).toBeNull()
+    expect(diagnosis.issues).toEqual([
+      expect.objectContaining({
+        code: 'RULE_REF_UNRESOLVED',
+        path: ['variants', 0, 'steps', reflectionIndex, 'criterionIds'],
+      }),
     ])
   })
 

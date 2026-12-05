@@ -32,8 +32,16 @@ export type ActivityDemoRevisionRecord = Readonly<{
 // Namespace FIXO (sorteado uma vez; mudar quebraria a identidade das demonstrações já gravadas).
 const DEMO_NAMESPACE = '8f4b2d16-7c3e-4a95-b1d8-2e6f0a9c4b73'
 
-export const demoIdFor = (accountId: string, revisionId: string, variantId: string) =>
-  deterministicSourceId(DEMO_NAMESPACE, `${accountId}:${revisionId}:${variantId}`)
+export const demoIdFor = (
+  accountId: string,
+  revisionId: string,
+  variantId: string,
+  operationId?: string,
+) =>
+  deterministicSourceId(
+    DEMO_NAMESPACE,
+    `${accountId}:${revisionId}:${variantId}${operationId ? `:${operationId}` : ''}`,
+  )
 
 export const demoNotFound = () =>
   new ActivityAttemptError('ACTIVITY_DEMO_NOT_FOUND', 'Não encontramos esta demonstração.')

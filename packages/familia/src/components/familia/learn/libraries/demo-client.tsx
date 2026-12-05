@@ -12,15 +12,37 @@ import {
   ActivityStudioPlayStage,
 } from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
+import { triggerDownload } from '@sistemazero/studio/project-download'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { LibraryChild } from '@/lib/activity-libraries'
 import { cn } from '@/lib/cn'
+
+const demoDate = (instant: string | null) =>
+  instant
+    ? new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        dateStyle: 'short',
+        timeStyle: 'short',
+      }).format(new Date(instant))
+    : 'o prazo informado na sua conta'
+
+function liveDemoDeadlines(capabilities: GuardianActivityDemo['capabilities']): number[] {
+  return [
+    capabilities.canEdit || capabilities.canExecute ? capabilities.editUntil : null,
+    capabilities.canRead || capabilities.canExport ? capabilities.readUntil : null,
+  ]
+    .filter((value): value is string => value !== null)
+    .map(Date.parse)
+}
+const staleDemoCapabilities = (capabilities: GuardianActivityDemo['capabilities']) =>
+  liveDemoDeadlines(capabilities).some((deadline) => deadline <= Date.now())
 
 const FAILURE = 'Não deu para abrir a atividade agora. Tente de novo.'
 const errorText = (error: unknown) =>
   error instanceof ActivityRequestError ? error.message : FAILURE
 
 const EXTENSIONS: Record<string, string> = {
+  'application/json': 'json',
   'application/pdf': 'pdf',
   'image/png': 'png',
   'image/jpeg': 'jpg',
@@ -68,6 +90,8 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     [child.id, viewerId],
   )
   const [demo, setDemo] = useState<GuardianActivityDemo | null>(null)
+  const currentDemoId = useRef<string | null>(null)
+  currentDemoId.current = demo?.demoId ?? null
   const [failure, setFailure] = useState<string | null>(null)
   const [current, setCurrent] = useState<string | null>(null)
   const [saved, setSaved] = useState<Record<string, SavedProject>>({})
@@ -80,6 +104,9 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
   )
   const [playFailure, setPlayFailure] = useState<string | null>(null)
   const [playRetry, setPlayRetry] = useState(0)
+  const [exporting, setExporting] = useState(false)
+  const [checking, setChecking] = useState(false)
+  const refreshSequence = useRef(0)
   const captureRequest = useLearningRequestInstance(
     `${viewerId}:${child.id}:${revisionId}:${variantId ?? ''}`,
     () => {
@@ -98,14 +125,21 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
   const open = useCallback(async () => {
     const currentRequest = captureRequest()
     if (closed || !currentRequest()) return
-    setFailure(null)
+    const sequence = ++refreshSequence.current
+    setChecking(true)
     try {
       const opened = await api.open(revisionId, variantId)
-      if (!currentRequest()) return
+      if (!currentRequest() || sequence !== refreshSequence.current) return
+      setFailure(null)
+      setSaved({})
+      setPlayProject(null)
+      setPlayRetry((value) => value + 1)
       setDemo(opened)
       setCurrent((value) => value ?? opened.content.steps[0]?.id ?? null)
     } catch (error) {
-      if (currentRequest()) setFailure(errorText(error))
+      if (currentRequest() && sequence === refreshSequence.current) setFailure(errorText(error))
+    } finally {
+      if (currentRequest() && sequence === refreshSequence.current) setChecking(false)
     }
   }, [api, revisionId, variantId, closed, captureRequest])
   useEffect(() => {
@@ -113,8 +147,8 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
   }, [open])
 
   const onRevision = useCallback(
-    (stepId: string, revision: SavedProject) => {
-      if (!closedSession.current && captureRequest()())
+    (ownerDemoId: string, stepId: string, revision: SavedProject) => {
+      if (ownerDemoId === currentDemoId.current && !closedSession.current && captureRequest()())
         setSaved((all) => ({ ...all, [stepId]: revision }))
     },
     [captureRequest],
@@ -142,7 +176,8 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
       : currentPlay
   // Every play-step entry and retry reads the committed project afresh.
   useEffect(() => {
-    if (!playTarget.demoId || !playTarget.projectStepId || closed) return
+    if (!playTarget.demoId || !playTarget.projectStepId || closed || !demo?.capabilities.canExecute)
+      return
     setPlayProject(null)
     setPlayFailure(null)
     let alive = true
@@ -162,7 +197,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     return () => {
       alive = false
     }
-  }, [api, playTarget, closed, captureRequest])
+  }, [api, playTarget, closed, demo?.capabilities.canExecute, captureRequest])
 
   // O material pede o cabeçalho da conta, então vem por fetch e é BAIXADO (`download`): aberto
   // como página da mesma origem, um documento HTML rodaria fora da caixa de areia do BFF.
@@ -194,6 +229,70 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
     [api, demoId, closed, captureRequest],
   )
 
+  const exportProject = useCallback(async () => {
+    const currentRequest = captureRequest()
+    if (!demo || !projectStepId || !demo.capabilities.canExport || closed || !currentRequest())
+      return
+    setExporting(true)
+    setMessage(null)
+    try {
+      const loaded = await api.loadProject(demo.demoId, projectStepId)
+      if (!currentRequest()) return
+      if (loaded.revision < 1) {
+        setMessage('Salve uma mudança antes de baixar seu projeto.')
+        return
+      }
+      // Preserve the exact saved snapshot in the native, re-importable Studio format.
+      triggerDownload(
+        new Blob([loaded.text], { type: 'application/json' }),
+        materialFileName(demo.content.title, 'application/json').replace(
+          /\.json$/,
+          '.szproject.json',
+        ),
+      )
+    } catch (error) {
+      if (currentRequest()) setMessage(errorText(error))
+    } finally {
+      if (currentRequest()) setExporting(false)
+    }
+  }, [api, demo, projectStepId, closed, captureRequest])
+
+  // Requalify at the original commercial deadline and when this document regains focus.
+  useEffect(() => {
+    if (!demo || closed) return
+    let alive = true
+    const refresh = async () => {
+      const currentRequest = captureRequest()
+      const sequence = ++refreshSequence.current
+      setChecking(true)
+      try {
+        const next = await api.get(demo.demoId)
+        if (staleDemoCapabilities(next.capabilities))
+          throw new Error('Não deu para conferir o prazo do trabalho. Tente de novo.')
+        if (alive && currentRequest() && sequence === refreshSequence.current) setDemo(next)
+      } catch (error) {
+        if (alive && currentRequest() && sequence === refreshSequence.current)
+          setFailure(errorText(error))
+      } finally {
+        if (alive && currentRequest() && sequence === refreshSequence.current) setChecking(false)
+      }
+    }
+    const deadlines = liveDemoDeadlines(demo.capabilities)
+    const timer = deadlines.length
+      ? setTimeout(
+          () => void refresh(),
+          Math.max(0, Math.min(Math.min(...deadlines) - Date.now() + 1, 2_147_000_000)),
+        )
+      : null
+    const onFocus = () => void refresh()
+    window.addEventListener('focus', onFocus)
+    return () => {
+      alive = false
+      if (timer !== null) clearTimeout(timer)
+      window.removeEventListener('focus', onFocus)
+    }
+  }, [api, demo, closed, captureRequest])
+
   const stepId = workspace?.kind === 'project' ? (step?.id ?? null) : null
   const source = useMemo<ActivityProjectSource | null>(
     () =>
@@ -217,6 +316,13 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
         </a>
       </section>
     )
+  if (checking)
+    return (
+      <p role="status" aria-busy="true">
+        Conferindo o acesso ao seu trabalho...
+      </p>
+    )
+
   if (failure)
     return (
       <section role="alert" className="sz-card flex flex-col items-start gap-3 p-6">
@@ -238,6 +344,23 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
       </p>
     )
 
+  if (staleDemoCapabilities(demo.capabilities))
+    return (
+      <p role="status" aria-busy="true">
+        Conferindo o prazo do seu trabalho...
+      </p>
+    )
+
+  if (!demo.capabilities.canRead)
+    return (
+      <section role="status" className="sz-card flex flex-col items-start gap-3 p-6">
+        <p>Este trabalho não está disponível para consulta agora.</p>
+        <a href={backHref} className="sz-btn-outline">
+          Voltar para as bibliotecas
+        </a>
+      </section>
+    )
+
   return (
     <section className="flex flex-col gap-4" aria-labelledby="demonstracao-titulo">
       <header className="flex flex-col gap-2">
@@ -250,6 +373,15 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
           vira tentativa, conclusão nem progresso, e {child.name} não vê o que você fizer.
         </p>
       </header>
+
+      {demo.capabilities.state === 'continuity' ? (
+        <p role="status" className="sz-card-sm p-3 text-sm">
+          {demo.capabilities.canEdit
+            ? `Seu acesso terminou. Você pode continuar editando este trabalho até ${demoDate(demo.capabilities.editUntil)}.`
+            : 'O prazo para editar terminou. Seu trabalho está disponível somente para consulta.'}{' '}
+          Você pode consultar e baixar o que salvou até {demoDate(demo.capabilities.readUntil)}.
+        </p>
+      ) : null}
 
       {demo.revisionCurrent ? null : (
         <p role="status" className="sz-card-sm p-3 text-sm">
@@ -297,7 +429,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
           <button
             type="button"
             className="self-start text-sm underline"
-            disabled={downloading}
+            disabled={downloading || !demo.capabilities.canRead}
             aria-busy={downloading}
             onClick={() => void downloadMaterial(step.learnerDocument.materialId, step.title)}
           >
@@ -308,9 +440,10 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
             workspace.tool === 'studio' && source ? (
               <ActivityStudioEditor
                 source={source}
-                readOnly={false}
+                readOnly={!demo.capabilities.canEdit}
+                readOnlyText="Somente consulta: o prazo para editar este trabalho terminou."
                 idleText="O que você fizer fica salvo na sua conta enquanto trabalha."
-                onRevision={(revision) => onRevision(step.id, revision)}
+                onRevision={(revision) => onRevision(demo.demoId, step.id, revision)}
                 onConflict={() => setConflict(true)}
               />
             ) : (
@@ -321,7 +454,12 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
           ) : null}
 
           {workspace?.kind === 'playtest' ? (
-            playFailure ? (
+            !demo.capabilities.canExecute ? (
+              <p className="text-sm">
+                O prazo para jogar por aqui terminou. Você ainda pode baixar seu projeto durante o
+                período de exportação.
+              </p>
+            ) : playFailure ? (
               <div role="alert" className="flex flex-col items-start gap-2">
                 <p>{playFailure}</p>
                 <button
@@ -346,6 +484,18 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
                 Abra a etapa de construir e salve uma mudança para poder jogar.
               </p>
             )
+          ) : null}
+
+          {projectStepId && demo.capabilities.canExport ? (
+            <button
+              type="button"
+              className="sz-btn-outline self-start"
+              disabled={exporting}
+              aria-busy={exporting}
+              onClick={() => void exportProject()}
+            >
+              {exporting ? 'Preparando seu projeto...' : 'Baixar meu projeto'}
+            </button>
           ) : null}
 
           {workspace?.kind === 'reflection' ? (

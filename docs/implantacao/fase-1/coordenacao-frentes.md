@@ -3051,3 +3051,23 @@ A intenção enfileirada não comprova remoção dos bytes. Não fabricar histó
 CI global47505615964: todos os testes obrigatórios passaram no SHA61c448e45;
 implantação iniciou com gates, antes dos lotes de demonstração. A barreira Fiscal
 é executada somente em staging, sem cobrança, nota, mensagem ou produção.
+
+
+## Coordenação — revisão contínua da proposta Família (2026-12-05T12:49:22.347096+00:00)
+
+Direção confirmou continuidade de publicações; incorporado remoto59ca96370, sem
+pausa da outra frente. Correções94–103 consolidadas nesta worktree de revisão.
+Reservas0256naive_hellion/0257acoustic_storm mantidas, geradas oficialmente e
+ainda não publicadas. Revisores entregaram seus manifestos sem commit/push;
+coordenação assume integração, CI completo e implantação. SID do checkout
+conferido no helper comum, sem mudar operações financeiras.
+
+Base61c: global47505615964 e deploy-staging concluídos; serviços principais
+coerentes noSHA e processos anteriores retirados. Fiscal antigo foi retirado
+com contagens zeradas antes da onda financeira; Fiscal novo está normal, sem
+emissão real. R2CAS e cron foram conferidos; corte de demos continua pendente
+do novo deploy. Nenhuma mudança na produção, venda ou envio real.
+
+Trinta e nove commits locais da Jornada/Escola e árvores originais da direção
+continuam preservados, fora deste envio. Revisão não assume aceite da Escola,
+conteúdo comercial, domínio/migração produtiva ou tablet físico.

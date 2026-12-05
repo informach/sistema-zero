@@ -6,6 +6,8 @@
   "private": true,
   "module": "src/index.ts",
   "exports": {
+    "./activity-demo-private": "./src/activity-demo-private/index.ts",
+    "./activity-demo-notice": "./src/activity-demo-notice/index.ts",
     "./community-agreements": "./src/community-agreements/index.ts",
     "./family-commerce/pause-return": "./src/family-commerce/pause-return.ts",
     "./team-operations/authority": "./src/team-operations/authority.ts",
@@ -70,6 +72,7 @@
     "./learning-context": "./src/learning-context/index.ts",
     "./activity-attempts": "./src/activity-attempts/index.ts",
     "./activity-guidance": "./src/activity-guidance/index.ts",
+    "./activity-demos-list": "./src/activity-demos-list/index.ts",
     "./pensa": "./src/pensa/index.ts",
     "./live": "./src/live/index.ts",
     ".": "./src/index.ts",

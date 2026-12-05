@@ -928,23 +928,94 @@ export const FamilyLibraryOfferItemSchema = z
 export type FamilyLibraryOfferItem = z.infer<typeof FamilyLibraryOfferItemSchema>
 const familyLibraryOfferItems = z
   .array(FamilyLibraryOfferItemSchema)
-  .max(100)
+  .max(50)
   .refine(
     (items) => new Set(items.map((item) => item.libraryId)).size === items.length,
     'Biblioteca repetida.',
   )
-export const FamilyLibraryOfferListSchema = z.strictObject({ items: familyLibraryOfferItems })
+/** A page limit is not a catalogue limit. Cursor advances by the last examined library group. */
+export const FamilyLibraryOfferCursorSchema = z.strictObject({
+  purpose: z.literal('family_library_offers_v1'),
+  libraryId: id,
+  scopeHash: Sha256Schema,
+})
+export type FamilyLibraryOfferCursor = z.infer<typeof FamilyLibraryOfferCursorSchema>
+const libraryOfferQueryFields = {
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+  q: z.string().trim().toLowerCase().min(1).max(80).optional(),
+  after: z.string().min(1).max(600).optional(),
+}
+export const FamilyLibraryOfferPageQuerySchema = z.strictObject(libraryOfferQueryFields)
+export type FamilyLibraryOfferPageQuery = z.infer<typeof FamilyLibraryOfferPageQuerySchema>
+export const FamilyLibraryOfferListSchema = z
+  .strictObject({
+    items: familyLibraryOfferItems,
+    hasMore: z.boolean(),
+    nextCursor: FamilyLibraryOfferCursorSchema.nullable(),
+  })
+  .refine((page) => page.hasMore === (page.nextCursor !== null), 'Continuação inválida.')
 export type FamilyLibraryOfferList = z.infer<typeof FamilyLibraryOfferListSchema>
+export const FamilyLibraryOfferLookupRequestSchema = z.strictObject({
+  libraryId: id,
+  slug: ActivityLibrarySlugSchema,
+})
+export type FamilyLibraryOfferLookupRequest = z.infer<typeof FamilyLibraryOfferLookupRequestSchema>
+export const FamilyLibraryOfferLookupViewSchema = z
+  .strictObject({
+    request: FamilyLibraryOfferLookupRequestSchema,
+    item: FamilyLibraryOfferItemSchema.nullable(),
+  })
+  .refine(
+    (value) =>
+      value.item === null ||
+      (value.item.libraryId === value.request.libraryId && value.item.slug === value.request.slug),
+    'Biblioteca fora da consulta.',
+  )
+export type FamilyLibraryOfferLookupView = z.infer<typeof FamilyLibraryOfferLookupViewSchema>
+export function familyLibraryOfferScopeText(query: Pick<FamilyLibraryOfferPageQuery, 'q'>) {
+  return JSON.stringify(['family_library_offers_v1', query.q ?? ''])
+}
+export function familyAccountLibraryOfferScopeText(
+  accountId: string,
+  familyId: string,
+  query: Pick<FamilyLibraryOfferPageQuery, 'q'>,
+) {
+  return JSON.stringify([
+    'family_account_library_offers_v1',
+    id.parse(accountId),
+    id.parse(familyId),
+    query.q ?? '',
+  ])
+}
+export const FamilyAccountLibraryOfferCursorSchema = z.strictObject({
+  purpose: z.literal('family_account_library_offers_v1'),
+  scopeHash: Sha256Schema,
+  catalogue: FamilyLibraryOfferCursorSchema,
+})
+export type FamilyAccountLibraryOfferCursor = z.infer<typeof FamilyAccountLibraryOfferCursorSchema>
+export const FamilyAccountLibraryOffersRequestSchema = z.strictObject(libraryOfferQueryFields)
+export type FamilyAccountLibraryOffersRequest = z.infer<
+  typeof FamilyAccountLibraryOffersRequestSchema
+>
 
 /**
  * Família (pela borda) → funil: as bibliotecas avulsas vistas pela CONTA. `includedInSubscription`:
  * a família já tem o catálogo digital inteiro pela assinatura, e a lista vem vazia (nada se compra
  * em dobro: "Incluído na sua assinatura").
  */
-export const FamilyAccountLibraryOffersViewSchema = z.strictObject({
-  includedInSubscription: z.boolean(),
-  items: familyLibraryOfferItems,
-})
+export const FamilyAccountLibraryOffersViewSchema = z
+  .strictObject({
+    includedInSubscription: z.boolean(),
+    items: familyLibraryOfferItems,
+    hasMore: z.boolean(),
+    nextCursor: FamilyAccountLibraryOfferCursorSchema.nullable(),
+  })
+  .refine(
+    (page) =>
+      page.hasMore === (page.nextCursor !== null) &&
+      (!page.includedInSubscription || (page.items.length === 0 && !page.hasMore)),
+    'Vitrine inconsistente.',
+  )
 export type FamilyAccountLibraryOffersView = z.infer<typeof FamilyAccountLibraryOffersViewSchema>
 
 /**

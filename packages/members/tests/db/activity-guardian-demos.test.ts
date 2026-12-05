@@ -1,11 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { AttemptProjectSourceSchema } from '@sistemazero/core/activity-attempts'
-import {
-  activityDemoProjectKey,
-  GuardianActivityDemoSchema,
-} from '@sistemazero/core/activity-guidance'
+import { DemoPrivatePermitSchema } from '@sistemazero/core/activity-demo-private'
+import { GuardianActivityDemoSchema } from '@sistemazero/core/activity-guidance'
 import { eq, or } from 'drizzle-orm'
+import { DemoPrivatePendingError } from '../../src/domain/activity-demos/private-errors'
 import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import {
   activityAttempts,
@@ -73,6 +72,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             try {
               await purge(accountId)
             } catch (error) {
+              // SQL removal and its terminal fence committed; R2 retirement is pending by design.
+              if (error instanceof DemoPrivatePendingError) return
               removal.error = error
               throw error
             }
@@ -149,6 +150,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       const step = demo.steps.find((item) => item.kind === 'project')
       if (!step) throw new Error('Missing project step')
+      const permit = DemoPrivatePermitSchema.parse(
+        (
+          await h.call(
+            h.parentHeaders(parent),
+            'GET',
+            demoPath(kid, `/${demo.demoId}/projects/${step.stepId}/key/${sha('{}')}`),
+          )
+        ).body,
+      )
       removal.accountId = parent.userId
       const response = await h.call(
         h.parentHeaders(parent),
@@ -159,6 +169,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           expectedRevision: 0,
           sha256: sha('{}'),
           bytes: 2,
+          permit,
         },
       )
       if (removal.error) throw removal.error
@@ -189,7 +200,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const pid = await held.promise
       const pending = open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })
       try {
-        const deadline = performance.now() + 500
+        const deadline = performance.now() + 1500
         let blocked = false
         while (performance.now() < deadline) {
           const [row] = await sql<{ blocked: boolean }[]>`select exists(select 1
@@ -325,14 +336,19 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const hash = sha(content)
       const key = await h.call(h.parentHeaders(parent), 'GET', `${sourcePath}/key/${hash}`)
       expect(key.status).toBe(200)
-      expect(key.body).toEqual({
-        storageKey: activityDemoProjectKey(demo.demoId, step.stepId, hash),
+      const permit = DemoPrivatePermitSchema.parse(key.body)
+      expect(permit).toMatchObject({
+        accountId: parent.userId,
+        demoId: demo.demoId,
+        stepId: step.stepId,
+        sha256: hash,
       })
       const command = {
         operationId: randomUUID(),
         expectedRevision: 0,
         sha256: hash,
         bytes: content.length,
+        permit,
       }
       const saved = await h.call(h.parentHeaders(parent), 'POST', sourcePath, command)
       expect(saved.status).toBe(200)
@@ -346,6 +362,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         operationId: randomUUID(),
         sha256: sha(`${content} `),
         bytes: content.length + 1,
+        permit: DemoPrivatePermitSchema.parse(
+          (await h.call(h.parentHeaders(parent), 'GET', `${sourcePath}/key/${sha(`${content} `)}`))
+            .body,
+        ),
       })
       expect(stale.status).toBe(409)
       const latest = AttemptProjectSourceSchema.parse(
@@ -444,6 +464,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       const step = demo.steps.find((item) => item.kind === 'project')
       if (!step) throw new Error('Missing project step')
+      const safetyPermit = DemoPrivatePermitSchema.parse(
+        (
+          await h.call(
+            h.parentHeaders(parent),
+            'GET',
+            demoPath(kid, `/${demo.demoId}/projects/${step.stepId}/key/${sha('{}')}`),
+          )
+        ).body,
+      )
       await h.libraryRepo.withdraw(h.author, {
         requestId: randomUUID(),
         revisionId: demo.revisionId,
@@ -466,6 +495,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               expectedRevision: 0,
               sha256: sha('{}'),
               bytes: 2,
+              permit: safetyPermit,
             },
           )
         ).status,

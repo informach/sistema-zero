@@ -1,6 +1,6 @@
 # Revisão da implementação da proposta Família
 
-**Correções compostas e provas focais verdes. O CI global e a implantação finais ainda estão pendentes.**
+**Base61c com CI e implantação em staging concluídos. Lotes posteriores em revisão, sem aceite final.**
 A revisão cobre o código recebido na staging e seus consumidores. Não é declaração de que toda a
 proposta comercial, os conteúdos e as fases futuras já estejam implementados ou liberados para venda.
 
@@ -11,10 +11,15 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
 - [Fonte editável](../../propostas/sistema-zero-familia-2026-12-03/index.html) e
   [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
 - Baseline remoto inicial: f8d3b9bbbfcf95ad07797cb9fb294f28a1187986. Último lote externo recebido:
-  282ce5475, incluindo as bibliotecas parentais9eca4a796 e as Atividades Kids.
-- Correções publicadas em staging até 5c68fae3a; b0da0a686 registra a reserva da FAM-90.
-  Candidato integrado local f8d78dc4d inclui paginação/deduplicação do Mural, o teste fiscal
-  1398f68e6 e os ajustes finais de vida SSR. Aguarda publicação e CI; Git não é deploy.
+  59ca96370, incluindo as demonstrações adultas, conferência automática, níveis e compra avulsa de bibliotecas.
+- Correções publicadas em staging até `61c448e45d8eaed45b75999d35e0cade13493e77`.
+  Inclui FAM-90 (Mural completo por páginas), isolamento das fixtures SQL/fiscal e
+  FAM-91 (caminhos oficiais do Jogo de Treino para o catálogo do Zappy).
+  Inclui FAM-92 (prova dos exemplos) e executor que reúne todas as falhas de grupos.
+  FAM-93 atualiza a prova independente dos seis runtimes e dos30pares de conflito.
+  CI global47505615964 e implantação concluídos em05/12; Auth, Members, Payments, Fiscal, Família, Kids e Admin no mesmo SHA, anteriores retirados.
+  Lotes937af931d/4866cdc75/8b4d81d6e e fixtures872bca5d3 incorporados; correções74fcd94bc/3214aa7d7 publicadas.
+  Correções94–103 concluídas localmente nas0256/0257 e consumidores; nova publicação, CI completo e corte de emissão ainda pendentes.
 - Worktree da revisão: D:/sz-familia-proposta-review-20261204. A branch local chamada staging,
   em outra worktree, contém39 commits Jornada/Escola ainda não publicados. O ff-only recusou sem
   mudar essa worktree. Esses lotes não foram antecipados nem recebem aceite por este relatório.
@@ -32,6 +37,7 @@ Recebimento, correção, qualificação, deploy e aceite comercial permanecem es
 | Bônus e Fiscal | Conciliação única por componente, valores líquidos factuais, DPS assinada durável e ajuste explícito de substituição; nenhum valor monetário vem do navegador. |
 | Bibliotecas e duplas | Acervo dinâmico, guias e sugestões; páginas completas sem prefixos24/50/200; cursores UTC6 por sujeito/finalidade; sessão do documento e respostas tardias isoladas em Família/Kids. |
 | Experiência | Retomada fiel ao progresso, estados de erro explícitos, variante confirmada antes de começar, validação pendente sem falsa conclusão; identidade visual mantida em computador/tablet/celular. |
+| Jogo de Treino | Categoria oficial composta no mapa e na prova da paleta; Zappy recebe caminhos completos dos40 blocos, preservando os gates da aula e as três áreas do projeto. |
 
 O [registro de achados](achados.md) contém causa, reprodução, correção e limites de cada bloco.
 A [revisão anterior do Admin](../admin-melhoria/revisao-2026-12-04.md) foi preservada; seus resultados
@@ -80,6 +86,8 @@ só são reabertos quando há regressão. Não se soma toda repetição de teste
 | Auth/Gateway/Members nativos |6/33, incluídos no grupo anterior | Dois GUIDs, login/SID/JWT/guarda reais; password hasher e contas/grants de teste. Não cobre Study infantil/R2/compra. |
 | Família e Kids89 |17/94 e50/180 | Componentes reais; transporte e parte do router controlados; wrappers não são casos internos extras. |
 | BFF e contrato/política89 |17/62 e3/16 | Borda/cursores/política reais; fontes upstream identificadas como dublês. |
+| Mural familiar90 |11/43 SQL e TCP Auth/Hub;15/42 UI/presenter | As provas preenchidas usam Auth de protocolo; a prova TCP usa Auth/Hub nativos e nomes controlados. Inclui49 jogos,100 republicações e troca de seed SSR idêntico. |
+| Paleta do Jogo de Treino91 | RED3/2 e GREEN5/6 | Mesma árvore real e catálogo do servidor; prova focal, sem motor/jogo ou login remoto. |
 | R2 real na staging | PUT200; troca de bytes400/BadDigest; limpezaHEAD404; preflight204 | Um objeto sintético no bucket testes-privado; não é autoria completa pela interface ou teste de200 MB. |
 
 [Protocolo R2 e fonte oficial](protocolo-r2.md),
@@ -93,6 +101,21 @@ O script das duplas alcançou 51 itens por cliques nas rodadas de interfaces b65
 Nenhuma dessas provas substitui um tablet físico ou o aceite pedagógico do conteúdo.
 
 ## Verificações remotas
+
+- Composição `61c448e45`: CI global47505615964 concluído com sucesso, incluindo deploy-staging.
+- Composição `47e9179b1`: todos189gruposStudio foram executados; somente a fixture
+  de conflitos antigos reprovou. Corrigida em61c448e45 com prova dos30pares.
+  Outros16jobs e todos os serviços passaram. Clássico10mil blocos47501422013 verde.
+- Composição `eb244694c`: dezesseis jobs paralelos e todos os serviços passaram;
+  o global47496500146 parou no contador antigo dos exemplos, corrigido na FAM-92.
+  Tipos completos verdes; diagnóstico SSH47496500161 verde.
+- Composição `3bf7ae2f3`: SQL47494277501 **onze grupos verdes** e tipos47494277473
+  **cinco grupos verdes**. Global47494277464 cancelado antes de deploy, pois continha a
+  mesma omissão comprovada no Estúdio e corrigida na composição seguinte.
+- Composição `69b6b9115`: tipos47492851493 e interfaces47492851291 verdes; global47492851285
+  passou nos outros dezesseis jobs e nos testes dos serviços, mas falhou na conformidade da
+  paleta do Estúdio (FAM-91). SQL47492851323 acusou o isolamento da fixture de prazo do bônus,
+  corrigido e qualificado em3bf. Nenhuma dessas falhas recebe aceite por repetição seletiva.
 
 - Composição 6ea991d13: SQL 47479814830, **onze grupos verdes**; interfaces 47479814781,
   **dois jobs verdes**; tipos 47479814884, **cinco grupos verdes**. O CI global 47479814812
@@ -134,3 +157,13 @@ precisa qualificar conteúdo, operação e condições comerciais antes de abrir
 O [histórico preservado](historico-da-revisao.md) mantém as composições anteriores sem misturá-las
 com o estado atual. O repasse entre frentes permanece em
 [coordenacao-frentes.md](../fase-1/coordenacao-frentes.md).
+
+
+## Novos lotes recebidos durante a revisão
+
+Os lotes até59ca96370 foram incorporados sem interromper a frente de implementação.
+[FAM-94–103](achados.md) registram correções e provas de continuidade/remoção
+privada das demos, interface, cotação e paginação avulsa. O corte de emissão
+continua fechado até a publicação coerente e a atestação explícita da origem.
+A existência do cron e o CAS real foram conferidos separadamente; a integração
+completa da nova fila em staging ainda precisa ser registrada após deployment.

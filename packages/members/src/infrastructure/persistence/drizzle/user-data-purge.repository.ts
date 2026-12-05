@@ -1,6 +1,11 @@
 import * as P from '@sistemazero/core/pensa'
+import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, or, sql } from 'drizzle-orm'
+import { DemoPrivatePendingError } from '../../../domain/activity-demos/private-errors'
+import { deterministicSourceId } from '../../../domain/gamification/source-id'
 import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
+import { eraseActivityDemoLedgersOn } from './activity-demo-erasure'
+import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.repository'
 import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
 import { withLegacyConversationMutation } from './conversation-source-control'
 import type { Database } from './db'
@@ -114,7 +119,9 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
   }): Promise<void> {
     userIds = [...userIds]
     if (userIds.length === 0) return
-    await withLegacyConversationMutation(this.db, async (tx) => {
+    const privateObjects = new DrizzleActivityDemoPrivateRepository(this.db)
+    const operationId = deterministicSourceId('63a61a86-8774-4bcd-8657-aea8b54adc19', accountId)
+    const privatePending = await withLegacyConversationMutation(this.db, async (tx) => {
       const readScope = () =>
         tx
           .select({ id: pensaProjects.id })
@@ -187,6 +194,23 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         )
       }
       await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
+      const privateBudget = async () => {
+        await tx.execute(sql`select set_config('statement_timeout','30000ms',true)`)
+      }
+      const previousPrivate = await privateObjects.readOperation(tx, operationId, privateBudget)
+      if (previousPrivate?.state === 'private_pending') return true
+      const privateOperation = await privateObjects.retireInTransaction(
+        tx,
+        {
+          operationId,
+          accountId,
+          kind: 'legacy_account',
+          requestHash: sha256Hex(
+            JSON.stringify({ accountId, purpose: 'legacy_account_private_removal_v1' }),
+          ),
+        },
+        privateBudget,
+      )
       if (projectIds.length)
         await tx
           .select({ id: pensaProjects.id })
@@ -275,17 +299,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           createdAt: cleanup.createdAt,
           updatedAt: cleanup.createdAt,
         })
-        .onConflictDoUpdate({
-          target: creationCleanupJobs.accountId,
-          set: {
-            prefixes: cleanup.prefixes,
-            userIds,
-            completedAt: null,
-            lockedAt: null,
-            lastError: null,
-            updatedAt: cleanup.createdAt,
-          },
-        })
+        .onConflictDoNothing({ target: creationCleanupJobs.accountId })
       // `renewal_reminders_sent` referencia a matrícula sem FK. Capture os ids
       // ANTES de apagá-las para não deixar rastros do vencimento de uma conta excluída.
       const ownedEntitlements = await tx
@@ -436,6 +450,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           ),
         )
       // "Experimentar como adulto": a demonstração é só desta conta (as revisões antes, pela FK).
+      await eraseActivityDemoLedgersOn(tx, accountId, privateBudget)
       const demoIds = tx
         .select({ id: activityGuardianDemos.id })
         .from(activityGuardianDemos)
@@ -665,6 +680,8 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         .where(
           or(eq(usageTimeClocks.accountId, accountId), inArray(usageTimeClocks.userId, userIds)),
         )
+      return privateOperation.state === 'private_pending'
     })
+    if (privatePending) throw new DemoPrivatePendingError()
   }
 }

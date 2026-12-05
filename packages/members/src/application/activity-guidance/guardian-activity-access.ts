@@ -40,7 +40,12 @@ export class GuardianActivityAccess {
     return authorized.authorizationVersion
   }
 
-  async assertCovered(current: CurrentActivityGuardian, profileId: string, libraryId: string) {
+  async assertCovered(
+    current: CurrentActivityGuardian,
+    profileId: string,
+    libraryId: string,
+    action: 'start' | 'read' = 'start',
+  ) {
     if (
       !(await guardianLibraryCovered(
         this.deps.coverage,
@@ -48,6 +53,7 @@ export class GuardianActivityAccess {
         [profileId],
         libraryId,
         current,
+        action,
       ))
     )
       throw new ActivityAccessDeniedError('Esta biblioteca não está liberada para esta criança.')

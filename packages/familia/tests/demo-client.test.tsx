@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 let editorSaved: ((saved: { revision: number; sha256: string; text: string }) => void) | null = null
 let playedProject: unknown = null
+let editorReadOnly: boolean | null = null
 
 /**
  * "Experimentar como adulto" (proposta Família, Etapa 3): a tela abre a demonstração do adulto
@@ -17,12 +18,15 @@ mock.module(
       source,
       idleText,
       onRevision,
+      readOnly,
     }: {
       source: { key: string }
       idleText?: string
+      readOnly: boolean
       onRevision(saved: { revision: number; sha256: string; text: string }): void
     }) => {
       editorSaved = onRevision
+      editorReadOnly = readOnly
       return (
         <p data-testid="editor">
           {source.key} · {idleText}
@@ -69,6 +73,20 @@ const demo = (revisionCurrent = true) => ({
   revisionId: REVISION,
   variantId: VARIANT,
   revisionCurrent,
+  capabilities: {
+    state: 'active',
+    canEdit: true,
+    canExecute: true,
+    canRead: true,
+    canExport: true,
+    editUntil: null,
+    readUntil: null,
+    lastCoverageEnd: null,
+    retentionEligibleAt: null,
+    noticeState: 'not_required',
+    noticeDeliveredAt: null,
+    cleanupNotBefore: null,
+  },
   content: {
     title: 'Jogo de treino',
     variantId: VARIANT,
@@ -142,6 +160,7 @@ function install(respond: (call: Call) => Response) {
 afterEach(() => {
   editorSaved = null
   playedProject = null
+  editorReadOnly = null
   globalThis.fetch = originalFetch
 })
 
@@ -367,4 +386,177 @@ test('entering play reads the latest saved project instead of replaying an edito
     calls.some((call) => call.path.endsWith(`/projetos/${BUILD}`) && call.method === 'GET'),
   ).toBe(true)
   expect(playedProject).toEqual(latestProject)
+})
+
+test('the adult can consult and export its saved work after editing closes, without opening a player', async () => {
+  const current = demo()
+  const readUntil = new Date(Date.now() + 86400000).toISOString()
+  const response = {
+    ...current,
+    capabilities: {
+      ...current.capabilities,
+      state: 'continuity',
+      canEdit: false,
+      canExecute: false,
+      editUntil: new Date(Date.now() - 86400000).toISOString(),
+      readUntil,
+    },
+  }
+  install(() => Response.json(response))
+  render(<DemoClient {...props} />)
+  await screen.findByTestId('editor')
+  expect(editorReadOnly).toBe(true)
+  expect(screen.getByText(/prazo para editar terminou/).textContent).toContain(
+    'somente para consulta',
+  )
+  expect(screen.getByRole('button', { name: 'Baixar meu projeto' }).disabled).toBe(false)
+  fireEvent.click(screen.getByRole('button', { name: '2. Jogar' }))
+  expect(screen.queryByTestId('palco') === null).toBe(true)
+  expect(calls.filter((call) => call.method === 'GET')).toHaveLength(0)
+})
+
+test('an expired demo exposes neither its instructions nor editor or export action', async () => {
+  const current = demo()
+  install(() =>
+    Response.json({
+      ...current,
+      capabilities: {
+        ...current.capabilities,
+        state: 'expired',
+        canEdit: false,
+        canExecute: false,
+        canRead: false,
+        canExport: false,
+      },
+    }),
+  )
+  render(<DemoClient {...props} />)
+  await screen.findByText('Este trabalho não está disponível para consulta agora.')
+  expect(screen.queryByTestId('editor') === null).toBe(true)
+  expect(screen.queryByRole('button', { name: 'Baixar meu projeto' }) === null).toBe(true)
+  expect(screen.queryByRole('button', { name: 'Baixar as instruções desta etapa' }) === null).toBe(
+    true,
+  )
+  expect(calls).toHaveLength(1)
+})
+
+test('export downloads the exact saved snapshot in the native Studio format', async () => {
+  const snapshot = '{"name":"Meu jogo","custom":"preservado"}'
+  install((call) =>
+    call.method === 'GET'
+      ? Response.json({ revision: 2, text: snapshot, project: JSON.parse(snapshot) })
+      : Response.json(demo()),
+  )
+  const originalCreate = URL.createObjectURL,
+    originalClick = HTMLAnchorElement.prototype.click
+  let exported: Blob | null = null
+  let filename = ''
+  URL.createObjectURL = (blob) => {
+    exported = blob as Blob
+    return 'blob:own-project-export'
+  }
+  HTMLAnchorElement.prototype.click = function () {
+    filename = this.download
+  }
+  try {
+    render(<DemoClient {...props} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Baixar meu projeto' }))
+    await waitFor(() => expect(filename).toBe('jogo-de-treino.szproject.json'))
+    expect(await exported!.text()).toBe(snapshot)
+  } finally {
+    URL.createObjectURL = originalCreate
+    HTMLAnchorElement.prototype.click = originalClick
+  }
+})
+
+test('retrying an unavailable requalification never revives the preceding player while open is pending', async () => {
+  const gate = Promise.withResolvers<ReturnType<typeof demo>>()
+  let opens = 0
+  install((call) => {
+    if (call.method === 'POST') {
+      if (++opens === 1) return Response.json(demo())
+      const response = Response.json(demo())
+      response.json = () => gate.promise
+      return response
+    }
+    if (call.path.endsWith(`/projetos/${BUILD}`))
+      return Response.json({ revision: 1, text: '{"name":"saved"}', project: { name: 'saved' } })
+    return Response.json(
+      { error: { code: 'TEMPORARY', message: 'Conferência temporariamente indisponível.' } },
+      { status: 503 },
+    )
+  })
+  const view = render(<DemoClient {...props} />)
+  try {
+    fireEvent.click(await screen.findByRole('button', { name: '2. Jogar' }))
+    await screen.findByTestId('palco')
+    act(() => window.dispatchEvent(new Event('focus')))
+    await screen.findByText('Conferência temporariamente indisponível.')
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+    await waitFor(() => expect(opens).toBe(2))
+    expect(screen.queryByTestId('palco') === null).toBe(true)
+    expect(screen.queryByTestId('editor') === null).toBe(true)
+  } finally {
+    await act(async () => {
+      gate.resolve(demo())
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    view.unmount()
+  }
+})
+
+test('an editing deadline crossed during JSON parsing requalifies before exposing a writable editor', async () => {
+  const clock = Date.now
+  let now = clock()
+  Date.now = () => now
+  const gate = Promise.withResolvers<typeof initial>()
+  let parsing = false
+  const initial = {
+    ...demo(),
+    capabilities: {
+      ...demo().capabilities,
+      editUntil: new Date(now + 1000).toISOString(),
+      readUntil: new Date(now + 86400000).toISOString(),
+    },
+  }
+  const responseAfterEnd = {
+    ...initial,
+    capabilities: {
+      ...initial.capabilities,
+      state: 'continuity',
+      canEdit: false,
+      canExecute: false,
+    },
+  }
+  install((call) => {
+    if (call.method === 'POST') {
+      const response = Response.json(initial)
+      response.json = () => {
+        parsing = true
+        return gate.promise
+      }
+      return response
+    }
+    return Response.json(responseAfterEnd)
+  })
+  const view = render(<DemoClient {...props} />)
+  try {
+    await waitFor(() => expect(parsing).toBe(true))
+    await act(async () => {
+      now += 2000
+      gate.resolve(initial)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+    await waitFor(() =>
+      expect(
+        calls.some((call) => call.method === 'GET' && call.path.endsWith(`/demonstracoes/${DEMO}`)),
+      ).toBe(true),
+    )
+    await screen.findByTestId('editor')
+    expect(editorReadOnly).toBe(true)
+  } finally {
+    Date.now = clock
+    gate.resolve(initial)
+    view.unmount()
+  }
 })

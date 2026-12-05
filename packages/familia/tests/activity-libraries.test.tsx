@@ -225,6 +225,11 @@ function install(options: { suggestions?: GuardianActivitySuggestion[]; librarie
       const body = typeof init?.body === 'string' ? JSON.parse(init.body) : null
       calls.push({ path, method, body })
       const base = `/api/familia/children/${THEO.id}/bibliotecas`
+      if (
+        new URL(path, 'http://familia.test').pathname.endsWith('/bibliotecas/demonstracoes') &&
+        method === 'GET'
+      )
+        return Response.json({ items: [], nextCursor: null, hasMore: false })
       if (path === `${base}/sugestoes` && method === 'POST') {
         list = [{ ...suggestion, progress: 'not_started' }]
         return Response.json(list[0])

@@ -1,6 +1,6 @@
 # Plano de implantação financeira70/71/API72 no staging
 
-**Fiscal antigo retirado em 05/12 às11:00UTC; implantação nova em andamento.** O levantamento inicial usou repositório e ajuda
+**Fiscal antigo retirado em05/12 às11:00UTC; nova composição61c implantada e conferida.** O levantamento inicial usou repositório e ajuda
 do CLI local Railway 5.62.1. As leituras remotas realizadas posteriormente estão registradas
 no fim deste documento e nas evidências. Nenhuma delas alterou configuração ou dados de aplicação.
 A autorização de atualizar o staging não equivale a emitir/cancelar nota fiscal real.
@@ -232,3 +232,10 @@ A leitura posterior via conexão Payments readonly confirmou novamente todos os 
 Fiscal zerados. Não houve chamada ao provedor nem alteração de filas/numeração/cobrança.
 A nova versão Fiscal ainda precisa ter SHA, saúde e ausência de processo antigo confirmados.
 Recibo: [fiscal-retirada-2026-12-05.json](evidencias/fiscal-retirada-2026-12-05.json).
+
+
+A implantação global47505615964 terminou com sucesso. Fiscal novo a1591233… e Payments
+f92dd344… estão SUCCESS no SHA61c448e45, processos anteriores REMOVED. As leituras readonly
+posteriores no runtime exato continuaram com todos os contadores Fiscal zerados e filas
+Payments vazias. Isso não qualifica os lotes posteriores ainda em revisão. Recibo:
+[implantacao-61c-2026-12-05.json](evidencias/implantacao-61c-2026-12-05.json).

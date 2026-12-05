@@ -2,6 +2,7 @@ import 'server-only'
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { getEnv } from '../lib/env'
+import { drainDemoPrivateRetirements } from '../server/activity-demo-private-retirement'
 import { drainCanonicalCreationRetirements } from '../server/canonical-creation-retirement'
 import type { GatewayModule } from '../server/gateway'
 import { r2DeleteObjectsUgc, r2DeleteUgcPrefixes } from '../server/r2'
@@ -61,6 +62,7 @@ export function createCreationCleanupWorkerRoutes(deps: {
           gateway: deps.gateway,
           deleteObjects: deps.deleteObjects,
         })
+        const privateDemos = await drainDemoPrivateRetirements({ gateway: deps.gateway })
         let rewardsFailed = false
         try {
           const drained = await deps.gateway.gatewayFetchHmac(
@@ -149,11 +151,12 @@ export function createCreationCleanupWorkerRoutes(deps: {
             completed,
             failed,
             canonical,
+            privateDemos,
             compacted,
             tombstoneCompactionFailed,
             rewardsFailed,
           },
-          { status: canonical.unavailable ? 502 : 200 },
+          { status: canonical.unavailable || privateDemos.unavailable ? 502 : 200 },
         )
       },
     },

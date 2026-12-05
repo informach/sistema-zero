@@ -117,9 +117,13 @@ pagador e o cartão do pedido familiar são `FamilyOrderPayerSchema` e `FamilyOr
 limites do Payments; o funil usa os mesmos), e `FAMILY_ORDER_CHARGE_STATES` os estados da cobrança.
 `FAMILY_COURSE_CREDIT_REFUSALS` é a lista dos motivos (o tipo `FamilyCourseCreditRefusal` sai dela).
 Biblioteca avulsa (05/12/2026, "avulsos para não assinantes"): `FamilyLibraryOfferListSchema`
-(Catalog → funil, a vitrine `{items}` com `mensal`/`anual` como `{priceCents}` ou `null`),
-`FamilyAccountLibraryOffersViewSchema` (funil → Família, `{includedInSubscription, items}`: com o
-catálogo inteiro pela assinatura a lista vem vazia), `FamilyAccountLibraryQuoteRequestSchema`
+(Catalog → funil, página `{items, hasMore, nextCursor}` com `mensal`/`anual` como `{priceCents}`
+ou `null`), `FamilyLibraryOfferPageQuerySchema` (`{limit?, q?, after?}`, padrão 20/máximo 50 por
+página, sem teto global), `FamilyLibraryOfferLookup*Schema` (ID+slug e eco exato),
+`FamilyAccountLibraryOffersViewSchema` (funil → Família, `{includedInSubscription, items,
+hasMore, nextCursor}`: com o catálogo inteiro pela assinatura a lista vem vazia e sem
+continuação). Cursor Catalog vincula a busca; o da Conta vincula também conta+família atuais,
+sem conceder acesso. Página vazia com continuação é válida. `FamilyAccountLibraryQuoteRequestSchema`
 (`{libraryId, slug, plano}`) e `FamilyAccountLibraryQuoteViewSchema` (UMA parte com termos,
 garantia e meios). O pedido e o acompanhamento são os da assinatura pela conta, com
 `courseCredit: null`.

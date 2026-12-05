@@ -7,7 +7,10 @@ criança, `LibraryOffers` (`components/familia/learn/libraries/library-offers.ts
 regular própria, `isOwnCheckoutSession` de `server/own-checkout.ts`) lê a vitrine da conta: um
 cartão por biblioteca com um link por condição à venda (`bibliotecaAvulsaHref` →
 `/conta/biblioteca?biblioteca=&slug=&plano=`). Assinante com o catálogo inteiro vê só "Incluído na
-sua assinatura"; leitura que falha (inclusive a venda fechada, `FAMILY_COMMERCE_ENABLED`) some.
+sua assinatura". A busca e o botão "Ver mais bibliotecas" percorrem páginas limitadas, sem teto
+global nem fetch-all. Erro (inclusive venda fechada, `FAMILY_COMMERCE_ENABLED`) aparece com
+repetição explícita; não vira catálogo vazio. Página vazia com continuação mantém o botão.
+Viewer/SID original, busca e instância de leitura isolam páginas e ACKs tardios.
 - **Página** (`app/(app)/conta/biblioteca/page.tsx`): mesma régua de quem compra do `/conta/assinar`
   (`readOwnCheckout`, que também preenche nome e telefone), `readLibraryPurchase` (UUID, slug pelo
   `ActivityLibrarySlugSchema`, `mensal|anual`; fora disso, "Escolha a biblioteca"), `?pedido=` retoma
@@ -27,9 +30,11 @@ sua assinatura"; leitura que falha (inclusive a venda fechada, `FAMILY_COMMERCE_
 - **BFF**: `POST /api/familia/conta/bibliotecas/{vitrine,cotacao}` (`libraryOffers`/`libraryQuote`
   de `createFamilySubscribeRoutes`) → Gateway `/funnel/internal/family-account/library-offers|
   library-quote`, com as mesmas recusas da assinatura (401, 403, 409 `SESSION_CHANGED`, corpo estrito
-  `{}` e `{libraryId, slug, plano}`, resposta conferida pelo Core).
+  `{limit?, q?, after?}` e `{libraryId, slug, plano}`, resposta conferida pelo Core). A página
+  é 20 por padrão, até 50; o cursor da conta está vinculado à conta, família e busca atuais.
 - Testes: `tests/library-purchase.test.tsx` (regras, vitrine e compra) e o bloco "biblioteca
-  avulsa" de `tests/family-subscribe.test.ts`.
+  avulsa" de `tests/family-subscribe.test.ts`; `tests/library-offers-pagination.test.ts` isola a
+  fixture de UI que alcança 103 bibliotecas, preserva as duas condições e recusa ACK de outra vida.
 
 ## Bibliotecas: a ficha da atividade (Etapa 3, 05/12/2026)
 
@@ -1685,3 +1690,12 @@ preserva retry; 409 de mudança do roster limpa tudo e busca de novo sem o seed 
 Viewer, SID ou nova referência de seed SSR iniciam outra vida, mesmo com conteúdo idêntico.
 Cleanup de layout, abort e guard pós-JSON impedem ACKs da vida anterior. Não recolocar mocks
 parciais globais de Next nos testes para simplificar essa borda.
+
+
+## Demos próprias e sessão da loja (05/12/2026)
+
+Meus experimentos aparece fora do catálogo de novos inícios, com páginas privadas
+e requalificação na abertura. Demo fecha callbacks de sessão antiga; prazos já
+vencidos exigem refresh antes de renderizar edição/jogo. Exportação usa o projeto
+salvo no formato nativo. As cinco ações de assinatura/biblioteca no BFF exigem
+viewer e SID do documento, inclusive quando a conta é a mesma e só o cookie mudou.

@@ -3,12 +3,14 @@ import {
   activityLibraryCommercialIdentityText,
 } from '@sistemazero/core/activity-library'
 import {
+  type FamilyLibraryOfferCursor,
   type FamilyLibraryOfferItem,
   type FamilyLibraryOfferList,
   FamilyLibraryOfferListSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { familyLibraryOfferCodes } from '@sistemazero/core/family-commerce'
 import { sha256Hex } from '@sistemazero/core/security'
+import { FamilyLibrarySourceUnavailableError } from './family-library-source.errors'
 
 /** Uma oferta `family_v2` ativa com a biblioteca congelada no produto, como o SQL a lê. */
 export type FamilyLibraryOfferRow = Readonly<{
@@ -17,23 +19,25 @@ export type FamilyLibraryOfferRow = Readonly<{
   productMetadata: Record<string, unknown> | null
 }>
 
-/** O teto da vitrine (o mesmo do contrato do Core). */
-export const FAMILY_LIBRARY_OFFERS_MAX = 100
-
 /**
  * A vitrine das bibliotecas avulsas (proposta Família: "avulsos para não assinantes"). Só entra a
  * oferta cujo código é exatamente uma das duas condições da biblioteca congelada no produto
  * (`familyLibraryOfferCodes`, a mesma fonte da tabela); identidade sem a impressão certa, código
  * de outra biblioteca ou de outra versão ficam de fora: a vitrine nunca adivinha qual biblioteca
- * uma oferta vende. Ordem pelo título, depois pelo id (estável).
+ * uma oferta vende. Ordem pela identidade imutável da biblioteca, como o cursor SQL.
  */
 export function familyLibraryOfferList(
   rows: readonly FamilyLibraryOfferRow[],
+  pagination: Readonly<{ hasMore: boolean; nextCursor: FamilyLibraryOfferCursor | null }> = {
+    hasMore: false,
+    nextCursor: null,
+  },
 ): FamilyLibraryOfferList {
   const byLibrary = new Map<
     string,
     { -readonly [K in keyof FamilyLibraryOfferItem]: FamilyLibraryOfferItem[K] }
   >()
+  const identities = new Map<string, string>()
   for (const row of rows) {
     const parsed = ActivityLibraryCommercialIdentitySchema.safeParse(
       row.productMetadata?.familyLibrary,
@@ -52,15 +56,14 @@ export function familyLibraryOfferList(
       mensal: null,
       anual: null,
     }
-    // Dois produtos com a mesma biblioteca e slugs diferentes: a vitrine não escolhe um.
-    if (item.slug !== library.slug) continue
+    // Never splice the two conditions from different identity revisions.
+    const previous = identities.get(library.libraryId)
+    if (previous !== undefined && previous !== library.fingerprint)
+      throw new FamilyLibrarySourceUnavailableError()
+    identities.set(library.libraryId, library.fingerprint)
     item[plan] = { priceCents: row.priceCents }
     byLibrary.set(library.libraryId, item)
   }
-  const items = [...byLibrary.values()]
-    .sort(
-      (a, b) => a.title.localeCompare(b.title, 'pt-BR') || a.libraryId.localeCompare(b.libraryId),
-    )
-    .slice(0, FAMILY_LIBRARY_OFFERS_MAX)
-  return FamilyLibraryOfferListSchema.parse({ items })
+  const items = [...byLibrary.values()].sort((a, b) => a.libraryId.localeCompare(b.libraryId))
+  return FamilyLibraryOfferListSchema.parse({ items, ...pagination })
 }

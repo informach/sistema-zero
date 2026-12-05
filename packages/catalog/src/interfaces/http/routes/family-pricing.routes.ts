@@ -2,6 +2,10 @@ import {
   ACTIVITY_LIBRARY_SLUG_PATTERN,
   ActivityLibraryCommercialSearchSchema,
 } from '@sistemazero/core/activity-library'
+import {
+  FamilyLibraryOfferLookupRequestSchema,
+  FamilyLibraryOfferPageQuerySchema,
+} from '@sistemazero/core/commerce/family-order'
 import { FAMILY_QUOTE_MAX_LIBRARIES } from '@sistemazero/core/family-commerce'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN, IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -81,6 +85,14 @@ export function familyPricingRoutes(deps: {
       throw new ForbiddenError('Use o fluxo interno do checkout.')
   }
   return new Elysia()
+    .onRequest(({ request, set }) => {
+      const path = new URL(request.url).pathname
+      if (
+        path === '/catalog/internal/family-prices/libraries' ||
+        path === '/catalog/internal/family-prices/libraries/lookup'
+      )
+        set.headers['cache-control'] = 'private, no-store'
+    })
     .get('/catalog/admin/family-prices/source', ({ headers, set }) => {
       operator(headers)
       set.headers['cache-control'] = 'private, no-store'
@@ -255,11 +267,24 @@ export function familyPricingRoutes(deps: {
         ),
       },
     )
-    .get('/catalog/internal/family-prices/libraries', async ({ headers, set }) => {
-      checkout(headers)
-      set.headers['cache-control'] = 'private, no-store'
-      return deps.service.libraryOffers()
-    })
+    .post(
+      '/catalog/internal/family-prices/libraries',
+      async ({ headers, set, body }) => {
+        checkout(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.libraryOffers(body)
+      },
+      { body: FamilyLibraryOfferPageQuerySchema },
+    )
+    .post(
+      '/catalog/internal/family-prices/libraries/lookup',
+      ({ headers, set, body }) => {
+        checkout(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.libraryOffer(body)
+      },
+      { body: FamilyLibraryOfferLookupRequestSchema },
+    )
     .post(
       '/catalog/internal/family-prices/quotes',
       ({ headers, body, set }) => {

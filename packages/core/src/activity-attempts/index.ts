@@ -317,6 +317,7 @@ export function deriveCompletionPolicy(
     for (const criterionId of step.criterionIds) {
       const criterion = criteria.get(criterionId)
       if (!criterion) continue
+      if (criterion.verification === 'native_check' && !projectStepId) return null
       if (criterion.verification === 'native_check' && projectStepId)
         requirements.push({
           kind: 'system_check',

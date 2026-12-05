@@ -14,6 +14,7 @@ import {
   LearnerActivityContentSchema,
   toActivityRecordView,
 } from '../activity-library'
+import { InstantSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 
 /**
@@ -245,6 +246,22 @@ export const OpenGuardianActivityDemoCommandSchema = z.strictObject({
 export type OpenGuardianActivityDemoCommand = z.infer<typeof OpenGuardianActivityDemoCommandSchema>
 
 /** A demonstração aberta: o conteúdo da criança da variante e a revisão salva de cada etapa. */
+export const ActivityDemoCapabilitiesSchema = z.strictObject({
+  state: z.enum(['active', 'continuity', 'expired', 'legacy_unqualified', 'security']),
+  canEdit: z.boolean(),
+  canExecute: z.boolean(),
+  canRead: z.boolean(),
+  canExport: z.boolean(),
+  editUntil: InstantSchema.nullable(),
+  readUntil: InstantSchema.nullable(),
+  lastCoverageEnd: InstantSchema.nullable(),
+  retentionEligibleAt: InstantSchema.nullable(),
+  noticeState: z.enum(['not_required', 'not_notified', 'notified']),
+  noticeDeliveredAt: InstantSchema.nullable(),
+  cleanupNotBefore: InstantSchema.nullable(),
+})
+export type ActivityDemoCapabilities = z.infer<typeof ActivityDemoCapabilitiesSchema>
+
 export const GuardianActivityDemoSchema = z.strictObject({
   demoId: IdentityUuidSchema,
   libraryId: IdentityUuidSchema,
@@ -253,6 +270,7 @@ export const GuardianActivityDemoSchema = z.strictObject({
   variantId: IdentityUuidSchema,
   /** A revisão deixou de ser a vigente (substituída ou retirada sem bloqueio): segue, com aviso. */
   revisionCurrent: z.boolean(),
+  capabilities: ActivityDemoCapabilitiesSchema,
   content: LearnerActivityContentSchema,
   steps: z
     .array(

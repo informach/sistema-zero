@@ -222,4 +222,40 @@ test('becoming read-only closes a previously retained writable adapter', async (
     await oldPersistence.save(project('A-edited'))
   })
   expect(a.writes.length).toBe(0)
+  await loaded('A')
+  expect(captured.props?.editingAccess).toBe('observer')
+  expect(captured.props?.autoRun).toBe(false)
+  expect(captured.props?.features?.preview).toBe(false)
+})
+
+test('a closed adapter stays closed when the same target becomes editable again', async () => {
+  const a = source('owner-A:step-A')
+  a.load.resolve(loadValue('A'))
+  a.save.resolve(savedValue('A-edited', 2))
+  const renderEditor = (readOnly: boolean) => (
+    <ActivityStudioEditor
+      source={a.value}
+      readOnly={readOnly}
+      onRevision={() => {}}
+      onConflict={noConflict}
+    />
+  )
+  const view = render(renderEditor(false))
+  await loaded('A')
+  const retired = persistence()
+  delete captured.props
+  view.rerender(renderEditor(true))
+  await loaded('A')
+  delete captured.props
+  view.rerender(renderEditor(false))
+  await loaded('A')
+  await act(async () => {
+    await retired.save(project('stale-A'))
+  })
+  expect(a.writes.length).toBe(0)
+  const current = persistence()
+  await act(async () => {
+    await current.save(project('current-A'))
+  })
+  expect(a.writes.length).toBe(1)
 })

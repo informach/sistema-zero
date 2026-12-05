@@ -68,12 +68,7 @@ export function resolveActivityStudioObjective(
   input: Readonly<{ variantId: string; criterionId: string; ruleRef: string }>,
 ): readonly ActivityStudioObjectiveCheck[] | null {
   const criterion = content.criteria.find((item) => item.id === input.criterionId)
-  if (
-    !criterion ||
-    criterion.verification !== 'native_check' ||
-    criterion.ruleRef !== input.ruleRef
-  )
-    return null
+  if (criterion?.verification !== 'native_check' || criterion.ruleRef !== input.ruleRef) return null
   const objectiveId = parseStudioObjectiveRuleRef(criterion.ruleRef)
   const variant = content.variants.find((item) => item.id === input.variantId)
   const objective = variant?.studioObjectives?.find((item) => item.id === objectiveId)
@@ -137,7 +132,14 @@ export function studioObjectiveAssociationIssues(
             ? workspace.projectStepId
             : null
       for (const criterionId of step.criterionIds) {
-        if (!native.has(criterionId) || projectStepId === null) continue
+        if (!native.has(criterionId)) continue
+        if (projectStepId === null) {
+          issues.push({
+            path: ['variants', variantIndex, 'steps', stepIndex, 'criterionIds'],
+            message: 'A conferência automática precisa estar ligada ao projeto que será conferido.',
+          })
+          continue
+        }
         const objectiveId = native.get(criterionId)
         if (tools.get(projectStepId) !== 'studio')
           issues.push({

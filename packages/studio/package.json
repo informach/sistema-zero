@@ -59,6 +59,7 @@
     "./personal-assets": "./src/asset-library/personal.ts",
     "./styles.css": "./src/styles/studio.css",
     "./project-validation": "./src/state/projectValidation.ts",
+    "./project-download": "./src/export/download.ts",
     "./editable-project-validation": "./src/state/editableProjectValidation.ts",
     "./pinta-regional-admission": "./src/core/pintaRegionalProjectAdmission.ts",
     "./pinta-regional-pro-build": "./src/modes/pro/pintaRegionalBuild.ts",

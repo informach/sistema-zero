@@ -8,3 +8,10 @@ export function POST(request: Request, { params }: Context) {
     params: params.then(({ id }) => ({ profileId: id })),
   })
 }
+
+/** Own works remain discoverable during continuity, independently of new-library starts. */
+export function GET(request: Request, { params }: Context) {
+  return guardianLibraries.demoList.GET(request, {
+    params: params.then(({ id }) => ({ profileId: id })),
+  })
+}

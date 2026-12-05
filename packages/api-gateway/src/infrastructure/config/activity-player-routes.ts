@@ -143,6 +143,10 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
       ),
       audit: {},
     },
+    read(
+      'members-parents-child-activity-demos-list',
+      '/members/parents/children/:profileId/activity-demos',
+    ),
     // "Experimentar como adulto": a demonstração é do adulto, no contexto do filho.
     {
       ...write(

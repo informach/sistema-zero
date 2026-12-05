@@ -32,6 +32,7 @@ import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { GuidePanel } from './guide-panel'
 import { libraryFetch } from './library-fetch'
+import { OwnedDemos } from './owned-demos'
 
 type Library = ActivityCatalogueLibraryPage['items'][number]
 type Activity = ActivityCataloguePage['items'][number]
@@ -199,6 +200,8 @@ function ViewerLibrariesClient({
           {message.text}
         </p>
       ) : null}
+
+      <OwnedDemos viewerId={viewerId} child={child} />
 
       <section aria-labelledby="bibliotecas-crianca" className="flex flex-col gap-3">
         <h2 id="bibliotecas-crianca" className="sz-h3">

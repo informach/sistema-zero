@@ -14,10 +14,13 @@ import { and, eq, inArray, isNull, ne, notExists, or, type SQL, sql } from 'driz
 import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core'
 import { AdultRemovalPeerConflictError } from '../../../domain/account-removal/peer-errors'
 import { AdultRemovalPurposeUnavailableError } from '../../../domain/account-removal/purpose-source'
+import { DemoPrivatePendingError } from '../../../domain/activity-demos/private-errors'
 import type {
   AdultRemovalPeerPurposeWindow,
   AdultRemovalPeerRepository,
 } from '../../../domain/ports/adult-removal-peer.port'
+import { eraseActivityDemoLedgersOn } from './activity-demo-erasure'
+import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.repository'
 import { assertAdultContactArtifacts, eraseAdultLegacyContacts } from './adult-contact-erasure'
 import { readAdultCreationInventory } from './adult-removal-creation-inventory'
 import { eraseAdultConversationsInTransaction } from './conversation-adult-erasure.repository'
@@ -74,7 +77,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v4'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v5'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -451,6 +454,7 @@ function receiptOf(row: typeof adultRemovalPeerReceipts.$inferSelect): AdultRemo
     completedAt: record.completedAt,
     deleted: record.deleted,
     retained: record.retained,
+    ...(record.privateCleanup ? { privateCleanup: record.privateCleanup } : {}),
   })
 }
 
@@ -491,20 +495,31 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
       throw new AdultRemovalPeerConflictError()
     const requestHash = sha256Hex(canonicalAdultRemovalPeerRequest(command)),
       accountId = command.target.accountId
-    return withPrivateLearningStorage(() =>
+    const privateObjects = new DrizzleActivityDemoPrivateRepository(this.db, this.clock)
+    const result = await withPrivateLearningStorage(() =>
       this.db.transaction(async (tx) => {
-        await tx.execute(sql`select set_config('lock_timeout','5000ms',true)`)
+        const budget = async () => {
+          const remaining = Math.max(1, validUntil - assertPurposeCurrent())
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
+          )
+          assertPurposeCurrent()
+        }
+        await budget()
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-peer:${command.operationId}`},0))`,
         )
         // Collective journey capture takes SHARE here before source-table locks.
         // Acquire its conflicting barrier before account/data locks to avoid a lock cycle.
+        await budget()
         await tx.execute(sql`lock table ${adultRemovalPeerReceipts} in row exclusive mode`)
         // Same order as native storage writers. The receipt fences only adult_account;
         // historical creator A and a learner whose UUID equals A remain separate subjects.
+        await budget()
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`},0))`,
         )
+        await budget()
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${accountId}`},0))`,
         )
@@ -519,6 +534,60 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
           assertPurposeCurrent()
           return receipt
         }
+        const pending = await privateObjects.readOperation(tx, command.operationId, budget)
+        if (pending) {
+          if (
+            pending.requestHash !== requestHash ||
+            pending.accountId !== accountId ||
+            pending.kind !== 'adult_removal'
+          )
+            throw new AdultRemovalPeerConflictError()
+          const privateCleanup = await privateObjects.cleanupReceipt(
+            tx,
+            command.operationId,
+            budget,
+          )
+          if (!privateCleanup) {
+            await budget()
+            await tx.execute(sql`set constraints all immediate`)
+            await budget()
+            return null
+          }
+          if (!pending.sqlRecord) throw new AdultRemovalPeerConflictError()
+          const record = AdultRemovalPeerRecordSchema.parse({
+              ...pending.sqlRecord,
+              privateCleanup,
+            }),
+            receiptHash = sha256Hex(canonicalAdultRemovalPeerRecord(record))
+          await budget()
+          const [stored] = await tx
+            .insert(adultRemovalPeerReceipts)
+            .values({
+              operationId: command.operationId,
+              targetAccountId: accountId,
+              purposeHash: command.expectedPurposeHash,
+              requestHash,
+              record,
+              receiptHash,
+              completedAt: new Date(record.completedAt),
+            })
+            .returning()
+          if (!stored) throw new AdultRemovalPeerConflictError()
+          await budget()
+          await tx.execute(sql`set constraints all immediate`)
+          await budget()
+          return receiptOf(stored)
+        }
+        await privateObjects.retireInTransaction(
+          tx,
+          {
+            operationId: command.operationId,
+            accountId,
+            kind: 'adult_removal',
+            requestHash,
+          },
+          budget,
+        )
         // The original Auth purpose must survive every effect and the durable receipt.
         assertPurposeCurrent()
         await tx.execute(
@@ -551,6 +620,7 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
         const deleted: Record<string, number> = {
             ...conversationEffects.deleted,
             ...contacts.deleted,
+            ...(await eraseActivityDemoLedgersOn(tx, accountId, budget)),
           },
           retained: Record<string, number> = {
             ...conversationEffects.retained,
@@ -591,7 +661,16 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
             deleted,
             retained,
           }),
-          receiptHash = sha256Hex(canonicalAdultRemovalPeerRecord(record))
+          privateCleanup = await privateObjects.cleanupReceipt(tx, command.operationId, budget)
+        await privateObjects.saveSqlRecord(tx, command.operationId, record, budget)
+        if (!privateCleanup) {
+          await budget()
+          await tx.execute(sql`set constraints all immediate`)
+          await budget()
+          return null
+        }
+        record.privateCleanup = privateCleanup
+        const receiptHash = sha256Hex(canonicalAdultRemovalPeerRecord(record))
         assertPurposeCurrent()
         await assertAdultContactArtifacts(tx, command)
         const [stored] = await tx
@@ -608,9 +687,14 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
           .returning()
         if (!stored) throw new Error('Recibo da remoção adulta não gravado.')
         await assertAdultContactArtifacts(tx, command)
-        assertPurposeCurrent()
+        await budget()
+        await tx.execute(sql`set constraints all immediate`)
+        await budget()
         return receiptOf(stored)
       }),
     )
+    // Queue and adult fence MUST survive. Throw only after committing SQL removal+manifest.
+    if (!result) throw new DemoPrivatePendingError()
+    return result
   }
 }

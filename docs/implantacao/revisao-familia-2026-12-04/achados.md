@@ -1460,3 +1460,87 @@ a continuidade30/90 nem integração com limpeza privada/retention12meses.
 Reservadas Members0256/0257, com owner adulto separado do beneficiário infantil,
 fontes revalidadas atomicamente, ledger de chaves emitidas e limpeza confirmada
 antes do recibo de exclusão. Não inventar início retroativo nem apagar por createdAt.
+
+
+## FAM-97 — critério nativo sem projeto era convertido em declaração
+
+Confirmado no lote4866: um native_check na reflexão passava pela publicação e
+virava autodeclaração na execução. A autoria agora exige vínculo com etapa de
+projeto; o derivador também recusa o estado incoerente. RED11/1; GREEN12/37.
+Nenhuma tentativa histórica foi reclassificada.
+
+## FAM-98 — reabertura, prazo e adapter adulto retido
+
+A revisão da FAM-94 confirmou mais três transições: readonly→edit rearmava o
+adapter antigo; retry após503 podia remontar cache antes da resposta; prazo
+expirado durante JSON não era requalificado. Owner novo por permissão, sequência
+de abertura e prazos já vencidos agora cercam essas transições. Host real do
+editor: cinco casos no processo isolado. Demo UI:14/59, com dublês explícitos
+do editor/player/transporte. Revisão adicional somente leitura sem novo achado.
+
+## FAM-99 — trabalhos próprios desapareciam com o catálogo coberto
+
+A tela só permitia descobrir demos por bibliotecas ainda habilitadas para novos
+inícios. A lista privada Meus experimentos usa guarda atual e owner adulto,
+independe da licença de novo início e requalifica o trabalho ao abrir. São páginas
+20+sentinela, cursorUTC6 vinculado a owner/perfil e filtro antes doLIMIT. Provas
+SQL incluem21trabalhos; UI4/18 cobre continuação, erro e vida de sessão; BFF19/93.
+O progresso/recibo da criança não é adotado pelo adulto.
+
+## FAM-100 — continuidade, retenção, aviso e exclusão privada integrados
+
+Fecha a implementação local da FAM-96. Owner adulto fica separado do perfil
+beneficiário; não existe origem retroativa. A fonte factual projeta30/90; outra
+fonte ativa preserva. Associação posterior a outro filho começa agora. Segurança
+não concede graça. Retenção de12meses calendário exige aviso entregue e30dias
+mínimos após essa entrega; fila/sent não são entrega. Lookup do intent recupera
+ACK perdido sem enviar novamente. Auth confere o destinatário adulto atual.
+
+As0256/0257 oficiais registram owner e cada permissão de objeto antes doPUT.
+A exclusão captura inclusive envios não confirmados e só publica recibo V5 após
+ACK de todos os tombstones CAS, na mesma chave, com lease/manifest/owner exatos.
+V2 e legado mantêm seus workers/retries nativos e os recibos históricosV2–V4.
+O corte de emissão é ação explícita de operador, identidade runtime conferida
+antes da conexão SQL, e recusa qualquer origem não vazia.
+
+A revisão também encontrou ledgers de continuidade e o aviso com email/nome fora
+da exclusão inicial. A remoção agora apaga seletivamente starts/derivadas/aviso
+e impede recriação por worker atrasado. Compra e criança, inclusiveUUID igual,
+continuam preservadas. PG desta unidade:28/236; Root repetiuGC8/54 na composição.
+Auth finalizaçãoV5:1/10PG, recusando hash/operação/conta divergentes. R2 real CAS
+qualificado separadamente, sem simular um fluxo completo. Interface composta
+32/166; nenhum teste local declara tablet físico.
+
+## FAM-101 — cotação avulsa precisava corresponder à condição escolhida
+
+No novo lote59ca, a cotação aceitava libraryBinding ausente, nonces divergentes
+e anual com duração diferente. Agora exige ID+slug e quote/context gerados,
+mensal subscription/billing_cycle/interval1 e anual one_time/fixed12. Quatro
+negativos reproduziram RED12/4 e passaram após a correção. A composição final
+do Funnel19/75 inclui transporte e lookup; cotação mensal e anual da biblioteca103
+foi provada com Catalog real e PostgreSQL local. Nenhuma cobrança foi realizada.
+
+## FAM-102 — vitrine truncada e lookup dependente da primeira página
+
+O catálogo retornava até100bibliotecas/200condições sem continuação. A paginação
+agora corta grupos porlibraryId, qualifica oferta antes doLIMIT, busca as duas
+condições e avança pelo último grupo examinado. Uma página filtrada vazia pode
+ter continuação. Lookup exato por ID+slug independe da primeira página. Ambos
+osPOSTs internos usam corpo assinado, consumidor Funnel exclusivo e no-store;
+a borda vincula o cursor à conta/família/busca. Não houve aumento de teto ou
+fetchall. Prova PG5/29 com103bibliotecas/206condições; UI cobre carregar mais,
+retry, trocas A→B→A e desmontagem.
+
+## FAM-103 — documento antigo reconduzido para outra sessão da mesma conta
+
+A revisão do lote59ca mostrou que o BFF comparava só viewer. Com cookieSID2,
+um documentoSID1 da mesma conta passava à loja. O helper comum das cinco ações
+(assinatura, pedido, acompanhamento, vitrine e cotação avulsa) agora confere o
+SID original pela primitiva parental existente antes de qualquer upstream.
+RED16/1; GREEN17/154. Corpo e chave de idempotência financeira não mudaram.
+
+### Situação da rodada94–103
+
+Código e provas dirigidas locais concluídos; tipos amplos, CI completo, nova
+implantação, corte explícito e operação da fila nova ainda são gates pendentes.
+A base61c implantada não qualifica automaticamente as mudanças posteriores.

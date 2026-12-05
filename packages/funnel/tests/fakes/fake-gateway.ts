@@ -299,6 +299,9 @@ export function createFakeGateway(): FakeGatewayState {
     async claimFamilyQuote() {
       throw new Error('Cotação familiar requer o dublê específico da P1-05.')
     },
+    async familyLibraryOffer() {
+      throw new Error('Consulta pontual da biblioteca fora desta prova.')
+    },
     async familyLibraryOffers() {
       throw new Error('Vitrine das bibliotecas requer o dublê específico da P1-05.')
     },

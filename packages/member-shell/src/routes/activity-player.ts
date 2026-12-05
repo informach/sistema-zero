@@ -14,6 +14,12 @@ import {
   SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
+import { DemoPrivatePermitSchema } from '@sistemazero/core/activity-demo-private'
+import {
+  OwnedActivityDemoCursorSchema,
+  OwnedActivityDemoPageQuerySchema,
+  OwnedActivityDemoPageSchema,
+} from '@sistemazero/core/activity-demos-list'
 import {
   ActivityMediationGuideSchema,
   GuardianActivityDemoSchema,
@@ -209,17 +215,29 @@ const storedProject = {
     base: string,
     stepId: string,
     save: ProjectSave,
+    demoPrivateId?: string,
   ) {
     const keyResult = await send(`${base}/projects/${stepId}/key/${save.sha}`, 'GET')
     if (keyResult.status >= 400) return upstreamError(keyResult)
-    const key = KeySchema.safeParse(keyResult.body)
+    const key = demoPrivateId
+      ? DemoPrivatePermitSchema.safeParse(keyResult.body)
+      : KeySchema.safeParse(keyResult.body)
     if (!key.success) return UNAVAILABLE()
+    if (
+      demoPrivateId &&
+      (!('permitId' in key.data) ||
+        key.data.demoId !== demoPrivateId ||
+        key.data.stepId !== stepId ||
+        key.data.sha256 !== save.sha)
+    )
+      return UNAVAILABLE()
     await storage.create(key.data.storageKey, save.bytes, PROJECT_CONTENT_TYPE)
     const commit = await send(`${base}/projects/${stepId}`, 'POST', {
       operationId: save.operationId,
       expectedRevision: save.expectedRevision,
       sha256: save.sha,
       bytes: save.bytes.byteLength,
+      ...(demoPrivateId ? { permit: key.data } : {}),
     })
     if (commit.status >= 400) return upstreamError(commit)
     const parsed = CommitSchema.safeParse(commit.body)
@@ -916,6 +934,46 @@ export function createGuardianLibraryRoutes(deps: {
         )
       },
     },
+    demoList: {
+      async GET(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(false, request)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const search = new URL(request.url).searchParams
+        if ([...search.keys()].some((key) => search.getAll(key).length !== 1))
+          return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+        const parsed = OwnedActivityDemoPageQuerySchema.safeParse(Object.fromEntries(search))
+        if (!parsed.success)
+          return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+        if (parsed.data.after) {
+          let value: unknown
+          try {
+            value = JSON.parse(parsed.data.after)
+          } catch {
+            return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+          }
+          if (!OwnedActivityDemoCursorSchema.safeParse(value).success)
+            return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+        }
+        const query = {
+          limit: String(parsed.data.limit),
+          ...(parsed.data.after ? { after: parsed.data.after } : {}),
+        }
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-demos`,
+              'GET',
+              OwnedActivityDemoPageSchema,
+              { query },
+            ),
+          'libraries.demo_list_failed',
+        )
+      },
+    },
     /** "Experimentar como adulto": abrir (ou reabrir) a demonstração da revisão e variante. */
     demoOpen: {
       async POST(request: Request, { params }: Params<{ profileId: string }>) {
@@ -987,6 +1045,7 @@ export function createGuardianLibraryRoutes(deps: {
               demoOf(profileId, demoId),
               stepId,
               save,
+              demoId,
             ),
           'libraries.demo_project_save_failed',
         )

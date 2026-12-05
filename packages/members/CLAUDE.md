@@ -5463,3 +5463,18 @@ com UTC6 direto do SQL e desempate porID. Finalidade e perfil são conferidos an
 Pai mantém todo histórico; criança conserva filtro de participação atual. Não repor o prefixo50
 nem hidratar por executor global: mesmaTX/beforeSql/cap original88. Home não transmite outro
 array cru de duplas; mine é a lista própria. As provas51 são criadas pelaAPI em banco GUID.
+
+
+## Demonstração adulta: continuidade e remoção privada (05/12/2026)
+
+Owner adulto e perfil beneficiário são distintos no workStart (0256). Usar a
+projeção WorkContinuity nativa; não fabricar origem, nem registrar demo pelo
+recordStart genérico. Nova associação começa agora. Novo grant do perfil já
+admitido conta pela fonte factual, sem exigir clique adicional.
+
+0257 exige corte explícito de emissão e permissão antes do PUT. Members não
+possui credenciais R2. Limpeza V5 só confirma após ACK privado completo; V2/legado
+reusam seus workers. Exclusão seletiva inclui aviso/ledgers, preservando criança
+com UUID igual e compra. Não remover o bloqueio de namespace ou a ordem
+account→quota→source para resolver concorrência. Guia:
+docs/implantacao/fase-1/demonstracoes-adultas.md.

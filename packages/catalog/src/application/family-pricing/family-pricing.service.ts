@@ -1,12 +1,15 @@
 import { ActivityLibraryCommercialSearchSchema } from '@sistemazero/core/activity-library'
 import {
+  FamilyLibraryOfferLookupRequestSchema,
+  FamilyLibraryOfferPageQuerySchema,
+} from '@sistemazero/core/commerce/family-order'
+import {
   FamilyPricingStateRequestSchema,
   PrepareFamilyCatalogCommandSchema,
 } from '@sistemazero/core/family-commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { FamilyPricingRepository } from '../../domain/ports/family-pricing-repository.port'
 import { familyCatalogSourceView } from '../../domain/pricing/family-catalog'
-import { familyLibraryOfferList } from '../../domain/pricing/family-library-offers'
 import {
   RegisterFamilyPriceApprovalSchema,
   RevokeFamilyPriceApprovalSchema,
@@ -91,7 +94,16 @@ export class FamilyPricingService {
     return this.quotes.claim(input)
   }
   /** A vitrine das bibliotecas avulsas para o checkout interno (o funil esconde de quem assina). */
-  async libraryOffers() {
-    return familyLibraryOfferList(await this.repository.libraryOfferRows(this.clock()))
+  libraryOffers(input: unknown = {}) {
+    return this.repository.libraryOffers(
+      parseCommand(FamilyLibraryOfferPageQuerySchema, input),
+      this.clock(),
+    )
+  }
+  libraryOffer(input: unknown) {
+    return this.repository.libraryOffer(
+      parseCommand(FamilyLibraryOfferLookupRequestSchema, input),
+      this.clock(),
+    )
   }
 }

@@ -24,6 +24,8 @@ export function libraryOffersView(
 ): FamilyAccountLibraryOffersView {
   return {
     includedInSubscription: false,
+    hasMore: false,
+    nextCursor: null,
     items: [
       {
         libraryId,

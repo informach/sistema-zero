@@ -1,3 +1,10 @@
+import type {
+  OwnedActivityDemoCursor,
+  OwnedActivityDemoPage,
+} from '@sistemazero/core/activity-demos-list'
+import type { ActivityDemoCapabilities } from '@sistemazero/core/activity-guidance'
+import type { GrantEvidence } from '../access-rights/access-facts'
+import type { OriginalWorkStart } from '../access-rights/work-start'
 import type { ActivityDemoRecord, ActivityDemoRevisionRecord } from '../activity-demos/demo'
 
 /**
@@ -7,6 +14,48 @@ import type { ActivityDemoRecord, ActivityDemoRevisionRecord } from '../activity
  * `beforeSql` da janela original, conferido antes de cada instrução.
  */
 export interface ActivityDemoStore<Tx = unknown> {
+  list(
+    tx: Tx,
+    accountId: string,
+    scopeHash: string,
+    limit: number,
+    after: OwnedActivityDemoCursor | null,
+    beforeSql: () => Promise<void>,
+  ): Promise<OwnedActivityDemoPage>
+  hasOriginal(tx: Tx, demo: ActivityDemoRecord, beforeSql: () => Promise<void>): Promise<boolean>
+  findByTarget(
+    tx: Tx,
+    accountId: string,
+    revisionId: string,
+    variantId: string,
+    beforeSql: () => Promise<void>,
+  ): Promise<ActivityDemoRecord | null>
+  opening(
+    tx: Tx,
+    accountId: string,
+    operationId: string,
+    requestHash: string,
+    beforeSql: () => Promise<void>,
+  ): Promise<string | null>
+  evidence(
+    tx: Tx,
+    profileId: string,
+    libraryId: string,
+    beforeSql: () => Promise<void>,
+  ): Promise<readonly GrantEvidence[]>
+  recordStart(
+    tx: Tx,
+    demo: ActivityDemoRecord,
+    start: OriginalWorkStart,
+    beforeSql: () => Promise<void>,
+  ): Promise<void>
+  capabilities(
+    tx: Tx,
+    demo: ActivityDemoRecord,
+    profileId: string,
+    now: Date,
+    beforeSql: () => Promise<void>,
+  ): Promise<ActivityDemoCapabilities>
   /** Idempotente: a demonstração da mesma conta, revisão e variante devolve a que já existe. */
   open(
     tx: Tx,

@@ -23,6 +23,7 @@ import { accessResourceCoverageSql } from './access-resource-coverage'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
 import { withAccessRightsAdminContext } from './access-rights-admin-context'
 import { finish, lockAccessOperations, lockSource, replay } from './access-source-ledger'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import { legacySourceCurrentPredicate, lockCurrentLegacySource } from './legacy-access-source-state'
 import {
@@ -34,6 +35,7 @@ import {
   accessSourceEndings,
   accessWorkContinuity,
   accessWorkStarts,
+  activityGuardianDemos,
   entitlements,
   profileAllocations,
 } from './schema'
@@ -483,11 +485,22 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
    * trecho que tem sucessor contínuo da mesma fonte (renovação sem lacuna) e o que já tem recibo.
    */
   async continuityCandidates(now: Date, limit: number): Promise<ContinuityCandidate[]> {
-    const at = now.toISOString()
-    const rows = await this.db.execute<Record<string, unknown>>(sql`
+    return DrizzleAccessRightsOperationsRepository.workCoverageSegments(this.db, { now, limit })
+  }
+
+  /** Same source/renewal/allocation projection for work reads and retention, inside their RR. */
+  static async workCoverageSegments(
+    executor: Pick<Database, 'execute'>,
+    query: { now?: Date; limit: number; work?: ResourceRef; profileId?: string },
+    beforeSql: () => Promise<void> = async () => {},
+  ): Promise<ContinuityCandidate[]> {
+    const at = query.now?.toISOString()
+    const demo = query.work?.kind === 'activity_demo'
+    await beforeSql()
+    const rows = await executor.execute<Record<string, unknown>>(sql`
       with base as (
         select ws.id as ws_id, ws.profile_id, ws.work, ws.licensed_resource, ws.started_at,
-          ws.allowed_actions, ws.source_kind, ws.source_id, s.state as s_state,
+          ws.allowed_actions, g.source_kind, g.source_id, s.state as s_state,
           g.id as g_id, g.resource as g_resource, g.source_version, g.beneficiary_kind, g.beneficiary_id, g.actions as g_actions,
           g.starts_at as g_starts, g.ends_at as g_ends, g.policy_version, g.status as g_status,
           coalesce(g.revoked_at, case when g.status = 'revoked' then coalesce(e.ended_at, s.updated_at) end) as g_revoked,
@@ -495,14 +508,16 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
           a.beneficiary_id as a_owner, a.starts_at as a_starts, a.ends_at as a_ends,
           e.cause as e_cause, e.ended_at as e_ended
         from ${accessWorkStarts} ws
-        join ${accessGrantSources} s on s.kind = ws.source_kind and s.id = ws.source_id
-        join ${accessGrants} g on g.source_kind = ws.source_kind and g.source_id = ws.source_id
+        join ${accessGrants} g on ${demo ? sql`g.source_kind <> 'work_continuity'` : sql`g.source_kind = ws.source_kind and g.source_id = ws.source_id`}
           and ${accessResourceCoverageSql(sql`g.resource`, sql`ws.licensed_resource`)}
           and (g.beneficiary_kind <> 'profile' or g.beneficiary_id = ws.profile_id)
+        join ${accessGrantSources} s on s.kind = g.source_kind and s.id = g.source_id
         left join ${profileAllocations} a on g.beneficiary_kind <> 'profile'
-          and a.source_kind = ws.source_kind and a.source_id = ws.source_id and a.profile_id = ws.profile_id
-        left join ${accessSourceEndings} e on e.source_kind = ws.source_kind and e.source_id = ws.source_id
+          and a.source_kind = g.source_kind and a.source_id = g.source_id and a.profile_id = ws.profile_id
+        left join ${accessSourceEndings} e on e.source_kind = g.source_kind and e.source_id = g.source_id
         where (g.beneficiary_kind = 'profile' or a.id is not null)
+          and ${query.work ? sql`ws.work = ${JSON.stringify(query.work)}::jsonb` : sql`true`}
+          and ${query.profileId ? sql`ws.profile_id = ${query.profileId}::uuid` : sql`true`}
           and ${legacySourceCurrentPredicate({ kind: sql`s.kind`, id: sql`s.id`, legacyVersion: sql`s.legacy_entitlement_version` })}
       ), seg as (
         select b.*,
@@ -531,21 +546,21 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         x.e_cause as "endingCause", case when x.e_ended is null then null else ${ms(sql`x.e_ended`)} end as "endingAtMs",
         ${ms(sql`x.seg_start`)} as "segmentStartMs", ${ms(sql`x.seg_end`)} as "segmentEndMs"
       from seg x
-      where x.seg_end <= ${at}::timestamptz
+      where ${at ? sql`x.seg_end <= ${at}::timestamptz` : sql`true`}
         and x.seg_end > x.started_at
         and x.seg_start < x.seg_end
-        and not exists (
+        and (${at ? sql`true` : sql`false`} is false or not exists (
           select 1 from ${accessWorkContinuity} c
           where c.work_start_id = x.ws_id and c.grant_id = x.g_id
             and c.allocation_id is not distinct from x.a_id
-        )
-        and not exists (
+        ))
+        and (${at ? sql`true` : sql`false`} is false or not exists (
           select 1 from seg y
           where y.ws_id = x.ws_id and (y.g_id <> x.g_id or y.a_id is distinct from x.a_id)
             and y.seg_start <= x.seg_end and y.seg_end > x.seg_end
-        )
+        ))
       order by x.seg_end, x.ws_id, x.g_id
-      limit ${limit}
+      limit ${query.limit}
     `)
     return [...rows].map((row) => ({
       workStartId: String(row.workStartId),
@@ -613,6 +628,38 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         .where(eq(accessWorkStarts.id, input.workStartId))
       if (!work || work.profileId !== input.profileId)
         throw new EntitlementConflictError('Início de trabalho não corresponde à continuidade.')
+      if (work.work.kind === 'activity_demo') {
+        const resource = work.work
+        if (work.owner?.kind !== 'adult_account' || work.owner.accountId !== resource.accountId)
+          throw new EntitlementConflictError('Dono da demonstração não corresponde ao início.')
+        // Same order as native demo writes, V2 purge, legacy purge, and retention.
+        for (const key of [
+          `members-account:${resource.accountId}`,
+          `creation-quota:${resource.accountId}`,
+        ])
+          await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key},0))`)
+        await assertAdultNamespaceOpen(tx, resource.accountId)
+        const [current] = await tx
+          .select()
+          .from(accessWorkStarts)
+          .where(eq(accessWorkStarts.id, work.id))
+        const [demo] = await tx
+          .select()
+          .from(activityGuardianDemos)
+          .where(
+            and(
+              eq(activityGuardianDemos.id, resource.demoId),
+              eq(activityGuardianDemos.accountId, resource.accountId),
+            ),
+          )
+        if (
+          !current ||
+          !demo ||
+          current.owner?.accountId !== resource.accountId ||
+          JSON.stringify(current.work) !== JSON.stringify(work.work)
+        )
+          return
+      }
       // The candidate is a read snapshot, not permission to outrun a security revocation.
       // Both revocation and issuance serialize original source before derived source.
       await lockSource(tx, { kind: work.sourceKind, id: work.sourceId })

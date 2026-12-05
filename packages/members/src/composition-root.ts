@@ -188,6 +188,7 @@ import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflar
 import { createLiveMediaInfrastructure } from './infrastructure/live/create-live-media'
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleAdultJourneyRepository } from './infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleAdultProfileRepository } from './infrastructure/persistence/drizzle/adult-profile.repository'
 import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
@@ -1515,6 +1516,7 @@ export async function createApplication(env: Env): Promise<Application> {
   const adminLearningHistory = createAdminLearningHistory({ db, env, clock })
   const hubAccessCheck = createHubAccessCheck({ env, clock, db })
   const canonicalCreationRetirement = createCanonicalCreationRetirement({ env, clock, db })
+  const activityDemoPrivate = new DrizzleActivityDemoPrivateRepository(db, clock)
   const hubModerationDelivery = createHubModerationDeliveryService(env, db)
   const conversationHistory = createConversationHistory({ db, env, clock })
   const conversations = createConversations({
@@ -1631,6 +1633,7 @@ export async function createApplication(env: Env): Promise<Application> {
     ...adminLearningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
     ...canonicalCreationRetirement.httpDeps,
+    activityDemoPrivate: { repository: activityDemoPrivate, internalToken: env.INTERNAL_API_TOKEN },
     hubModerationDelivery: {
       service: hubModerationDelivery,
       internalToken: env.INTERNAL_API_TOKEN,
@@ -2067,7 +2070,8 @@ export async function createApplication(env: Env): Promise<Application> {
       !renewalReminderSender &&
       !challengeLifecycleSender &&
       !accessEndedSender &&
-      !courseRemindersSender
+      !courseRemindersSender &&
+      !activityPlayer.noticeEnabled
     )
       return
     // `false` = outra réplica (ou um ciclo anterior desta) está enviando agora.
@@ -2076,10 +2080,15 @@ export async function createApplication(env: Env): Promise<Application> {
       await challengeLifecycleSender?.runCycle()
       await accessEndedSender?.runCycle()
       await courseRemindersSender?.runCycle()
+      await activityPlayer.runNoticeCycle()
     })
   }
   const hasLifecycleSenders = Boolean(
-    renewalReminderSender || challengeLifecycleSender || accessEndedSender || courseRemindersSender,
+    renewalReminderSender ||
+      challengeLifecycleSender ||
+      accessEndedSender ||
+      courseRemindersSender ||
+      activityPlayer.noticeEnabled,
   )
 
   // Disparos sem lançar, um por vez nesta réplica (o boot e o timer podem coincidir); `stop()`

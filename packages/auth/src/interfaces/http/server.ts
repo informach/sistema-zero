@@ -83,6 +83,7 @@ import { buildErrorResponse } from './error-handler'
 import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
+import { activityDemoNoticeRecipientRoutes } from './routes/activity-demo-notice-recipient.routes'
 import { adminRoutes } from './routes/admin.routes'
 import { adminFamiliesRoutes } from './routes/admin-families.routes'
 import { adultRemovalAdminRoutes } from './routes/adult-removal-admin.routes'
@@ -201,6 +202,8 @@ export interface HttpDeps {
   familyShowcaseRoster?: Parameters<typeof familyShowcaseRosterRoutes>[0]['service']
   /** D2 (P1-02): autoridade familiar atual para consumidores internos. */
   familyAuthority?: Parameters<typeof familyAuthorityRoutes>[0]['authority']
+  /** Destinatário atual do aviso da obra adulta; finalidade interna, sem dados de crianças. */
+  activityDemoNoticeRecipient?: Parameters<typeof activityDemoNoticeRecipientRoutes>[0]['reader']
   /** Autoridade familiar por conta para o comércio (P1-05), S2S. */
   familyCommerceAuthority?: Parameters<typeof familyCommerceAuthorityRoutes>[0]['authority']
   /** D3: ponte perfil → família → conta antiga (Members, migração de direitos legados). */
@@ -406,6 +409,13 @@ export function createServer(deps: HttpDeps) {
       familyAuthorityRoutes({
         authority: deps.familyAuthority,
         clock: () => new Date(),
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.activityDemoNoticeRecipient)
+    app.use(
+      activityDemoNoticeRecipientRoutes({
+        reader: deps.activityDemoNoticeRecipient,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

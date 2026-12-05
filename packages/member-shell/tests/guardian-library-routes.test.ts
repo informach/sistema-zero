@@ -1,5 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
+import { demoPrivateObjectKey } from '@sistemazero/core/activity-demo-private'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -304,6 +305,20 @@ const demo = {
   revisionId: revision,
   variantId: variant,
   revisionCurrent: true,
+  capabilities: {
+    state: 'active',
+    canEdit: true,
+    canExecute: true,
+    canRead: true,
+    canExport: true,
+    editUntil: null,
+    readUntil: null,
+    lastCoverageEnd: null,
+    retentionEligibleAt: null,
+    noticeState: 'not_required',
+    noticeDeliveredAt: null,
+    cleanupNotBefore: null,
+  },
   content: {
     title: 'Regra que muda o jogo',
     variantId: variant,
@@ -357,6 +372,16 @@ const demo = {
 const demoPath = `/members/parents/children/${profile}/activity-demos`
 const post = (body: unknown) =>
   parentRequest('http://fixture', { method: 'POST', body: JSON.stringify(body) })
+const demoPermit = (sha256: string, targetDemo = demoId) => {
+  const permit = {
+    permitId: randomUUID(),
+    accountId: parent.id,
+    demoId: targetDemo,
+    stepId: build,
+    sha256,
+  }
+  return { ...permit, storageKey: demoPrivateObjectKey(permit) }
+}
 
 describe('"Experimentar como adulto" no BFF do responsável', () => {
   test('abrir: corpo estrito pelo Core, resposta remontada e ids conferidos sem rede', async () => {
@@ -407,11 +432,12 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
     const storage = memoryStorage({ [`activity-materials/${sha(start)}`]: start })
     const project = { blocks: ['quando começar'] }
     const text = JSON.stringify(project)
-    const key = `activity-demos/${demoId}/${build}/${sha(text)}.json`
+    const permit = demoPermit(sha(text)),
+      key = permit.storageKey
     const { routes, calls } = routesFor(
       parent,
       (call) => {
-        if (call.method === 'GET' && call.path.includes('/key/')) return { storageKey: key }
+        if (call.method === 'GET' && call.path.includes('/key/')) return permit
         if (call.method === 'GET')
           return { kind: 'material', materialId: 'baseline-1', sha256: sha(start), revision: 0 }
         return { stepId: build, revision: 1, sha256: sha(text) }
@@ -445,6 +471,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
       expectedRevision: 0,
       sha256: sha(text),
       bytes: new TextEncoder().encode(text).byteLength,
+      permit,
     })
   })
 
@@ -465,7 +492,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
     const project = { blocks: [] }
     const wrongStep = routesFor(parent, (call) =>
       call.path.includes('/key/')
-        ? { storageKey: `activity-demos/${demoId}/${build}/x.json` }
+        ? demoPermit(sha(JSON.stringify(project)))
         : { stepId: play, revision: 1, sha256: sha(JSON.stringify(project)) },
     )
     const saved = await wrongStep.routes.demoProject.POST(
@@ -478,7 +505,7 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
       parent,
       (call) =>
         call.path.includes('/key/')
-          ? { storageKey: `activity-demos/${demoId}/${build}/y.json` }
+          ? demoPermit(sha(JSON.stringify(project)))
           : { error: { code: 'ATTEMPT_PROJECT_CONFLICT', message: 'Outra aba salvou antes.' } },
       (call) => (call.method === 'POST' ? 409 : 200),
     )
@@ -500,6 +527,21 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
     )
     expect(body.status).toBe(400)
     expect(invalid.calls).toEqual([])
+  })
+
+  test('permissão de outra demo ou hash não chega ao PUT nem ao commit; prova privada não vai ao browser', async () => {
+    const project = { blocks: [] },
+      digest = sha(JSON.stringify(project))
+    for (const permit of [demoPermit(digest, randomUUID()), demoPermit('f'.repeat(64))]) {
+      const fixture = routesFor(parent, () => permit)
+      const response = await fixture.routes.demoProject.POST(
+        post({ operationId: randomUUID(), expectedRevision: 0, project }),
+        params({ profileId: profile, demoId, stepId: build }),
+      )
+      expect(response.status).toBe(503)
+      expect(fixture.storage.created).toEqual([])
+      expect(fixture.calls.map((call) => call.method)).toEqual(['GET'])
+    }
   })
 
   test('material: só pelo hash que o Members confirmou, servido sem execução', async () => {
@@ -581,5 +623,95 @@ describe('"Experimentar como adulto" no BFF do responsável', () => {
     )
     expect(material.status).toBe(403)
     expect(calls).toEqual([])
+  })
+})
+
+describe('owned adult demos: native BFF document identity and bounded navigation', () => {
+  const cursor = {
+    purpose: 'activity_demo_owned_v1',
+    scopeHash: 'a'.repeat(64),
+    createdAt: '2026-12-05T12:00:00.123456Z',
+    id: randomUUID(),
+  }
+  const page = {
+    items: [
+      {
+        demoId: randomUUID(),
+        libraryId: library,
+        activityId: activity,
+        revisionId: revision,
+        variantId: randomUUID(),
+        title: 'Meu experimento',
+        createdAt: cursor.createdAt,
+        originState: 'recorded',
+      },
+    ],
+    nextCursor: null,
+    hasMore: false,
+  }
+  test('forwards only the original exact cursor and returns a private strictly shaped page', async () => {
+    const { routes, calls } = routesFor(parent, () => page)
+    const search = new URLSearchParams({ limit: '20', after: JSON.stringify(cursor) })
+    const response = await routes.demoList.GET(
+      parentRequest(`http://fixture/demonstracoes?${search}`),
+      params({ profileId: profile }),
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual(page)
+    expect(calls).toEqual([
+      {
+        path: `/members/parents/children/${profile}/activity-demos`,
+        method: 'GET',
+        body: undefined,
+        query: { limit: '20', after: JSON.stringify(cursor) },
+      },
+    ])
+  })
+  test('invalid, unknown or duplicated query fields never reach the gateway', async () => {
+    const { routes, calls } = routesFor(parent, () => page)
+    for (const query of [
+      'limit=21',
+      'limit=1&limit=2',
+      'owner=other',
+      'after=invalid-json',
+      'after=%7B%7D',
+    ])
+      expect(
+        (
+          await routes.demoList.GET(
+            parentRequest(`http://fixture/demonstracoes?${query}`),
+            params({ profileId: profile }),
+          )
+        ).status,
+      ).toBe(400)
+    expect(calls).toHaveLength(0)
+  })
+  test('a student or another parent document cannot read the list', async () => {
+    for (const user of [null, student]) {
+      const { routes, calls } = routesFor(user, () => page)
+      expect(
+        (await routes.demoList.GET(parentRequest('http://fixture'), params({ profileId: profile })))
+          .status,
+      ).toBeGreaterThanOrEqual(400)
+      expect(calls).toHaveLength(0)
+    }
+    const { routes, calls } = routesFor(parent, () => page)
+    const response = await routes.demoList.GET(
+      parentRequest('http://fixture', { headers: { 'x-sz-session': randomUUID() } }),
+      params({ profileId: profile }),
+    )
+    expect(response.status).toBe(409)
+    expect(calls).toHaveLength(0)
+  })
+  test('unexpected private fields in a dependency reply are withheld', async () => {
+    const marker = 'private-source-field-must-not-leave'
+    const { routes } = routesFor(parent, () => ({ ...page, privateField: marker }))
+    const response = await routes.demoList.GET(
+      parentRequest('http://fixture'),
+      params({ profileId: profile }),
+    )
+    expect(response.status).toBe(503)
+    expect(await response.text()).not.toContain(marker)
   })
 })

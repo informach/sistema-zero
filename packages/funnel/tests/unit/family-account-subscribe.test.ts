@@ -144,6 +144,9 @@ function setup(
       },
     },
     catalog: {
+      async libraryOffer() {
+        throw new Error('Consulta pontual fora desta prova.')
+      },
       async libraryOffers() {
         throw new Error('Vitrine fora desta prova.')
       },
@@ -949,6 +952,8 @@ describe('assinatura pela conta: o pacote no Catalog pelo Gateway', () => {
   test('a vitrine das bibliotecas: lista conferida; venda desligada, como não disponível', async () => {
     const libraryId = randomUUID()
     const list = {
+      hasMore: false,
+      nextCursor: null,
       items: [
         {
           libraryId,
@@ -960,12 +965,19 @@ describe('assinatura pela conta: o pacote no Catalog pelo Gateway', () => {
       ],
     }
     const { adapter, calls } = catalog(() => [200, list])
-    expect(await adapter.libraryOffers()).toEqual(list)
+    expect(await adapter.libraryOffers({ limit: 20 })).toEqual(list)
     expect(calls).toEqual(['http://gateway.test/catalog/internal/family-prices/libraries'])
-    expect(await catalog(() => [200, { items: [] }]).adapter.libraryOffers()).toEqual({ items: [] })
+    expect(
+      await catalog(() => [
+        200,
+        { items: [], hasMore: false, nextCursor: null },
+      ]).adapter.libraryOffers({ limit: 20 }),
+    ).toEqual({ items: [], hasMore: false, nextCursor: null })
     for (const errorCode of ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE']) {
       const closed = await failure(
-        catalog(() => [409, { error: { code: errorCode, message: 'x' } }]).adapter.libraryOffers(),
+        catalog(() => [409, { error: { code: errorCode, message: 'x' } }]).adapter.libraryOffers({
+          limit: 20,
+        }),
       )
       expect(closed).toBeInstanceOf(FamilyOrderConflictError)
       expect((closed as Error).message).toBe(FAMILY_PACKAGE_UNAVAILABLE)
@@ -976,8 +988,8 @@ describe('assinatura pela conta: o pacote no Catalog pelo Gateway', () => {
       [200, {}],
       [503, {}],
     ] as const)
-      expect(await failure(catalog(() => [status, body]).adapter.libraryOffers())).toBeInstanceOf(
-        OrderDependencyUnavailableError,
-      )
+      expect(
+        await failure(catalog(() => [status, body]).adapter.libraryOffers({ limit: 20 })),
+      ).toBeInstanceOf(OrderDependencyUnavailableError)
   })
 })

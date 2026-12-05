@@ -37,9 +37,9 @@ type ActivityStudioEditorProps = Readonly<{
 export function ActivityStudioEditor(props: ActivityStudioEditorProps) {
   const [retry, setRetry] = useState(0)
   const owner = useRef({ key: props.source.key, writable: !props.readOnly })
-  if (owner.current.key !== props.source.key)
+  if (owner.current.key !== props.source.key || (!props.readOnly && !owner.current.writable))
     owner.current = { key: props.source.key, writable: !props.readOnly }
-  else owner.current.writable = !props.readOnly
+  else if (props.readOnly) owner.current.writable = false
   return (
     <CurrentActivityStudioEditor
       key={`${props.source.key}:${props.readOnly ? 'readonly' : 'edit'}:${retry}`}
@@ -181,7 +181,9 @@ function CurrentActivityStudioEditor({
       <div className="h-[36rem] min-h-[min(24rem,50dvh)] overflow-hidden rounded-2xl border border-border">
         <Studio
           initialProject={initial}
-          features={{ extensions: false, professional: false, terminal: false }}
+          editingAccess={readOnly ? 'observer' : 'author'}
+          autoRun={!readOnly}
+          features={{ preview: !readOnly, extensions: false, professional: false, terminal: false }}
           persistence={persistence}
           blockUnloadWhenDirty={false}
         />

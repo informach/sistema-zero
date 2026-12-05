@@ -437,6 +437,8 @@ export class DrizzleActivityAttemptRepository {
         | 'suggestion.withdraw'
         | 'demo.open'
         | 'demo.project'
+        | 'demo.project-key'
+        | 'demo.reopen'
       requestHash: string
     }>,
     now: Date,
@@ -452,7 +454,12 @@ export class DrizzleActivityAttemptRepository {
           try {
             // A demo belongs to the adult, unlike the child's shared work or suggestion.
             // Match account removal's native lock order, then check its durable terminal fence.
-            if (operation.kind === 'demo.open' || operation.kind === 'demo.project') {
+            if (
+              operation.kind === 'demo.open' ||
+              operation.kind === 'demo.project' ||
+              operation.kind === 'demo.project-key' ||
+              operation.kind === 'demo.reopen'
+            ) {
               const accountId = guardian.actor.userId
               await beforeSql()
               await tx.execute(
@@ -476,7 +483,12 @@ export class DrizzleActivityAttemptRepository {
               if (!pinned.revision.current || pinned.revision.withdrawal)
                 throw new ActivityAccessDeniedError()
             }
-            if (operation.kind === 'demo.project' && pinned.revision.withdrawal?.blocksExecution)
+            if (
+              (operation.kind === 'demo.project' ||
+                operation.kind === 'demo.project-key' ||
+                operation.kind === 'demo.reopen') &&
+              pinned.revision.withdrawal?.blocksExecution
+            )
               throw new ActivityRevisionWithdrawnError()
             const result = await this.operationInTransaction(tx, operation, now, (inner) =>
               work(inner, beforeSql),

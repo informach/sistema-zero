@@ -1,5 +1,14 @@
+import {
+  activityDemoPrivateObjects,
+  activityDemoPrivateOperations,
+} from './activity-demo-private.schema'
 import { creationToolEnum } from './creation-tool.schema'
 import { editorialItems } from './editorial.schema'
+
+export {
+  activityDemoPrivateObjects,
+  activityDemoPrivateOperations,
+} from './activity-demo-private.schema'
 
 export { creationToolEnum } from './creation-tool.schema'
 
@@ -5461,6 +5470,8 @@ export const accessWorkStarts = members.table(
   {
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
+    /** Null is the existing child work. Adult demo ownership never changes the beneficiary. */
+    owner: jsonb('owner').$type<Readonly<{ kind: 'adult_account'; accountId: string }>>(),
     work: jsonb('work').$type<ResourceRef>().notNull(),
     licensedResource: jsonb('licensed_resource').$type<ResourceRef>().notNull(),
     sourceKind: text('source_kind').notNull(),
@@ -5478,7 +5489,16 @@ export const accessWorkStarts = members.table(
     }),
     check(
       'access_work_starts_work_check',
-      sql`(jsonb_typeof(${t.work}) = 'object' and ${t.work}->>'kind' in ('created_work', 'activity_attempt', 'journey_execution', 'assignment_variation_response')) is true`,
+      sql`(jsonb_typeof(${t.work}) = 'object' and ${t.work}->>'kind' in ('created_work', 'activity_attempt', 'activity_demo', 'journey_execution', 'assignment_variation_response')) is true`,
+    ),
+    check(
+      'access_work_starts_owner_check',
+      sql`(
+      (${t.owner} is null and ${t.work}->>'kind' <> 'activity_demo') or
+      (jsonb_typeof(${t.owner}) = 'object' and ${t.owner}->>'kind' = 'adult_account'
+       and ${t.owner}->>'accountId' ~ '^[0-9a-fA-F-]{36}$'
+       and ${t.work}->>'kind' = 'activity_demo' and ${t.work}->>'accountId' = ${t.owner}->>'accountId')
+    ) is true`,
     ),
     check('access_work_starts_source_check', sql`${t.sourceKind} <> 'work_continuity'`),
     check(
@@ -6760,6 +6780,8 @@ export const journeyExecutions = members.table(
 )
 
 export const schema = {
+  activityDemoPrivateObjects,
+  activityDemoPrivateOperations,
   activityGuardianDemos,
   activityGuardianDemoRevisions,
   creationSourceCuts,

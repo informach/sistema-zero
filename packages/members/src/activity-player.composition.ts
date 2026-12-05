@@ -14,6 +14,7 @@ import {
 } from './application/activity-attempts/activity-attempt.service'
 import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
+import { ActivityDemoNoticeService } from './application/activity-guidance/activity-demo-notice.service'
 import { ActivityGuidanceService } from './application/activity-guidance/activity-guidance.service'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
@@ -21,8 +22,11 @@ import { SharedLearningService } from './application/shared-learning/shared-lear
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
+import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
+import { DrizzleActivityDemoNoticeRepository } from './infrastructure/persistence/drizzle/activity-demo-notice.repository'
+import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleActivityDemoRepository } from './infrastructure/persistence/drizzle/activity-demos.repository'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
@@ -39,7 +43,12 @@ import type { ActivityPlayerRoutesDeps } from './interfaces/http/routes/activity
  */
 export function createActivityPlayer(input: {
   db: Database
-  env: Readonly<{ INTERNAL_API_TOKEN?: string }>
+  env: Readonly<{
+    INTERNAL_API_TOKEN?: string
+    GATEWAY_URL?: string
+    MEMBERS_HMAC_SECRET?: string
+    COMMUNITY_URL?: string
+  }>
   clock: () => Date
   logger: Logger
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
@@ -54,12 +63,34 @@ export function createActivityPlayer(input: {
   learnerSubject: LearnerSubjectFactory
 }): {
   attempts: ActivityAttemptService
+  noticeEnabled: boolean
+  runNoticeCycle: () => Promise<unknown>
   httpDeps: {
     activityPlayer: ActivityPlayerRoutesDeps
     activityGuidance: ActivityGuidanceRoutesDeps
   }
 } {
   const repository = new DrizzleActivityAttemptRepository(input.db, input.clock)
+  const privateObjects = new DrizzleActivityDemoPrivateRepository(input.db, input.clock)
+  const noticeHttp =
+    input.env.GATEWAY_URL && input.env.MEMBERS_HMAC_SECRET && input.env.COMMUNITY_URL
+      ? createActivityDemoNoticeHttpGateway({
+          gatewayUrl: input.env.GATEWAY_URL,
+          hmacSecret: input.env.MEMBERS_HMAC_SECRET,
+          clock: input.clock,
+        })
+      : null
+  const notices =
+    noticeHttp && input.env.COMMUNITY_URL
+      ? new ActivityDemoNoticeService({
+          repository: new DrizzleActivityDemoNoticeRepository(input.db, input.clock),
+          recipient: noticeHttp.recipient,
+          messaging: noticeHttp.messaging,
+          clock: input.clock,
+          appUrl: input.env.COMMUNITY_URL,
+          retireEligibleDemo: (id) => privateObjects.retireEligibleDemo(id),
+        })
+      : null
   // A leitura publicada da P1-10 (sem estado): uma instância própria evita editar a composição dela.
   const library = new DrizzleActivityLibraryRepository(input.db, input.clock)
   const catalogue = new DrizzleActivityCatalogueReader(input.db, input.clock)
@@ -106,6 +137,8 @@ export function createActivityPlayer(input: {
   })
   // "Experimentar como adulto": agregado próprio, sem tentativa, evidência nem conclusão.
   const demos = new ActivityDemoService({
+    privateObjects,
+    continuity: input.continuity,
     demos: new DrizzleActivityDemoRepository(),
     repository,
     library,
@@ -115,6 +148,8 @@ export function createActivityPlayer(input: {
   })
   return {
     attempts,
+    noticeEnabled: notices !== null,
+    runNoticeCycle: () => notices?.runCycle() ?? Promise.resolve(null),
     httpDeps: {
       activityGuidance: {
         guidance,

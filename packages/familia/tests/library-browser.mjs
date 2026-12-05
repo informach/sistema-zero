@@ -32,6 +32,8 @@ await runFamiliaComponentBrowser(
     async api(request, url, send) {
       assert.equal(request.headers['x-sz-viewer'], '99999999-aaaa-4999-8999-999999999999')
       assert.equal(request.headers['x-sz-session'], sessionId)
+      if (url.pathname.endsWith('/bibliotecas/demonstracoes') && request.method === 'GET')
+        return send({ items: [], nextCursor: null, hasMore: false })
       if (url.pathname.endsWith('/sugestoes') && request.method === 'GET')
         return send({
           suggestions: suggested ? [suggestion] : [],

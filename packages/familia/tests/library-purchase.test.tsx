@@ -129,7 +129,7 @@ describe('biblioteca avulsa: a vitrine na aba', () => {
       path: '/api/familia/conta/bibliotecas/vitrine',
       method: 'POST',
       viewer: viewerId,
-      body: {},
+      body: { limit: 20 },
     })
     expect(screen.getByRole('link', { name: /R\$ 199,00 por 12 meses/ }).getAttribute('href')).toBe(
       bibliotecaAvulsaHref({ libraryId, slug: 'school' }, 'anual'),
@@ -149,16 +149,16 @@ describe('biblioteca avulsa: a vitrine na aba', () => {
     expect(screen.queryByRole('link') === null).toBe(true)
   })
 
-  test('a leitura que falha ou sai do contrato some sozinha', async () => {
+  test('a leitura que falha ou sai do contrato apresenta recusa explícita, nunca catálogo vazio', async () => {
     for (const reply of [
       () => Response.json({ error: { code: 'FAMILY_ORDER_CONFLICT' } }, { status: 409 }),
       () => Response.json({ items: [] }),
     ]) {
       install({ '/bibliotecas/vitrine': reply })
-      const { container, unmount } = render(<LibraryOffers viewerId={viewerId} />)
+      const { unmount } = render(<LibraryOffers viewerId={viewerId} />)
       await waitFor(() => expect(calls.length).toBe(1))
-      await new Promise((resolve) => setTimeout(resolve, 0))
-      expect(container.innerHTML).toBe('')
+      expect(await screen.findByRole('alert')).toBeTruthy()
+      expect(screen.queryByText('Nenhuma biblioteca avulsa disponível nesta busca.')).toBeNull()
       unmount()
     }
   })

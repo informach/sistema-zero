@@ -1,4 +1,5 @@
 import {
+  FamilyAccountLibraryOffersRequestSchema,
   FamilyAccountLibraryOffersViewSchema,
   FamilyAccountLibraryQuoteRequestSchema,
   FamilyAccountLibraryQuoteViewSchema,
@@ -8,9 +9,13 @@ import {
   FamilyAccountSubscribeQuoteViewSchema,
   FamilyAccountSubscribeStatusRequestSchema,
 } from '@sistemazero/core/commerce/family-order'
+import {
+  documentMatchesParentSession,
+  parentSessionOf,
+} from '@sistemazero/member-shell/lib/parent-session'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { NextResponse } from 'next/server'
-import { type ZodType, z } from 'zod'
+import type { ZodType } from 'zod'
 
 /**
  * A assinatura do pacote pela conta (proposta Família: "Um único pacote, vendido por duas portas";
@@ -110,7 +115,13 @@ function action(
     const session = await ownRegularSession(deps)
     if (session instanceof Response) return session
     // O cookie pode ter mudado em outra aba; a tela pertence à conta que a abriu.
-    if (req.headers.get('x-sz-viewer') !== session.id) return refuse('SESSION_CHANGED', 409)
+    const parent = parentSessionOf(session)
+    if (
+      req.headers.get('x-sz-viewer') !== session.id ||
+      !parent ||
+      !documentMatchesParentSession(req, parent)
+    )
+      return refuse('SESSION_CHANGED', 409)
     const body = input.safeParse(await req.json().catch(() => null))
     if (!body.success) return refuse('INVALID_INPUT', 400)
     const result = await run(body.data)
@@ -153,7 +164,7 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
     libraryOffers: {
       POST: action(
         deps,
-        z.strictObject({}),
+        FamilyAccountLibraryOffersRequestSchema,
         FamilyAccountLibraryOffersViewSchema,
         deps.libraryOffers,
         UNAVAILABLE,

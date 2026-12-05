@@ -1415,3 +1415,13 @@ A mesma cerca de histórico é obrigatória em `profileDelegationValid`: `create
 Somente a consulta interna consent-state está registrada. Escrita pública/UX, publicação qualificada, aferição, RLS e gates de execução ainda precisam integração. A fonte canônica é o Auth; parent_controls do Members é preferência, sem produzir consentimento. Guia e limites: docs/implantacao/fase-1/consentimentos.md. SQL83/367 e Core13/35; qualificação completa permanece aberta.
 
 `DrizzleConsentPolicyRepository` cria rascunhos imutáveis e publica com revisão explícita do hash pelo admin atual, CAS da versão publicada e recibo real (0036). Retirada terminal por versão com motivo/auditoria (0037) não apaga negativas familiares. Nenhum texto real publicado automaticamente. Cinco rotas administrativas específicas; consulta interna segue sem rota pública. Atenção: `t.UnionEnum` do Elysia instalado injeta default do primeiro valor, inclusive em filtros opcionais. Nos seletores de autorização/consentimento, usar união de literais sem default; omissão obrigatória é400. RED/GREEN do filtro e dos campos omitidos; SQL99/454, Core13/35, Gateway2/29. UI/RLS/aferição/consumidores ainda abertos.
+
+
+## Demos privadas: destinatário e finalização V5 (05/12/2026)
+
+POST interno activity-demo-retention-recipient usa owner da requisição estrita,
+conta ativa, ausência de exclusão em curso/recibo terminal e orçamento original
+de dois segundos, incluindo espera do pool. Não redirecionar ao principal da
+família. Gateway permite apenas Members, nunca JWT ou identidade do navegador.
+A finalização de remoção valida cleanup V5 de Members por owner/operação/hash,
+e conserva os dois pares originais; recibos históricos continuam válidos.

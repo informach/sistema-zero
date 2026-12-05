@@ -4,6 +4,7 @@ import { z } from 'zod'
 import type { GetMessageService } from '../../../application/get-message/get-message.service'
 import type { SendMessageService } from '../../../application/send-message/send-message.service'
 import type { SuppressMessageService } from '../../../application/suppress-message/suppress-message.service'
+import { MessageNotFoundError } from '../../../domain/message/message.errors'
 import { ValidationError } from '../../../domain/shared/errors'
 import { requireInternalToken } from '../auth'
 import { IdParams, SendBody } from '../dtos'
@@ -39,6 +40,37 @@ export interface SendRoutesDeps {
  */
 export function sendRoutes(deps: SendRoutesDeps) {
   return new Elysia()
+    .onRequest(({ request, set }) => {
+      if (new URL(request.url).pathname === '/messaging/intents/status')
+        set.headers['cache-control'] = 'private, no-store'
+    })
+    .post(
+      '/messaging/intents/status',
+      async ({ body, headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        if (!deps.internalToken)
+          throw new UnauthorizedError('Configuração de autenticação necessária')
+        requireInternalToken(headers, deps.internalToken)
+        const consumerId = optionalHeader(
+          headers['x-consumer-id'],
+          'X-Consumer-Id',
+          MAX_CONSUMER_ID_LENGTH,
+        )
+        if (!consumerId) throw new UnauthorizedError('Consumer autenticado ausente')
+        try {
+          return {
+            state: 'found' as const,
+            message: await deps.getMessage.byIntent(consumerId, body.idempotencyKey),
+          }
+        } catch (error) {
+          if (error instanceof MessageNotFoundError) return { state: 'missing' as const }
+          throw error
+        }
+      },
+      {
+        body: z.strictObject({ idempotencyKey: z.string().min(1).max(MAX_IDEMPOTENCY_KEY_LENGTH) }),
+      },
+    )
     .post(
       '/messaging/intents/suppress',
       async ({ body, headers }) => {

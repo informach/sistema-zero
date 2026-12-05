@@ -112,6 +112,7 @@ import {
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleActivityDemoNoticeRecipientReader } from './infrastructure/persistence/drizzle/activity-demo-notice-recipient.reader'
 import { DrizzleAdultAuthDetachmentRepository } from './infrastructure/persistence/drizzle/adult-auth-detachment.repository'
 import { DrizzleAdultRemovalCaseRepository } from './infrastructure/persistence/drizzle/adult-removal-case.repository'
 import { DrizzleAdultRemovalFinalizationRepository } from './infrastructure/persistence/drizzle/adult-removal-finalization.repository'
@@ -662,6 +663,7 @@ export async function createApplication(env: Env): Promise<Application> {
       ),
     ),
     familyAuthority: new DrizzleFamilyAuthorityRepository(db),
+    activityDemoNoticeRecipient: new DrizzleActivityDemoNoticeRecipientReader(db),
     familyCommerceAuthority: new DrizzleFamilyCommerceAuthorityRepository(db, () => new Date()),
     legacyFamilyBridge: new DrizzleLegacyFamilyBridgeRepository(db),
     readGuardianAuthorization: new ReadGuardianAuthorizationService(
