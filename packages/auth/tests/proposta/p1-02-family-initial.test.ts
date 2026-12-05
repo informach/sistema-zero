@@ -1,8 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createLogger } from '@sistemazero/core/logging'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
 import { Elysia } from 'elysia'
+import { decodeJwt, SignJWT } from 'jose'
 import { createApplication } from '../../../api-gateway/src/composition-root'
 import { loadEnv } from '../../../api-gateway/src/infrastructure/config/env'
 import { familyIdentityGatewayRoutes } from '../../../api-gateway/src/infrastructure/config/family-identity-routes'
@@ -25,6 +27,7 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
   let auth: ReturnType<typeof Bun.serve>, server: ReturnType<typeof Bun.serve>
   let edge: Awaited<ReturnType<typeof createApplication>>
   let guardian: GuardianService
+  let observedExpiration: string | undefined
   beforeAll(async () => {
     if (!base) throw new Error('URL local obrigatória')
     f = await familyShowcaseAuthFixture(base)
@@ -34,6 +37,10 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
     )
     const logger = createLogger({ level: 'error' })
     const app = new Elysia()
+      .onRequest(({ request }) => {
+        if (new URL(request.url).pathname === '/auth/families/initial')
+          observedExpiration = request.headers.get(SESSION_EXPIRATION_HEADER) ?? undefined
+      })
       .onError(({ code, error, set }) => {
         const response = buildErrorResponse({ code, error, logger })
         set.status = response.status
@@ -109,7 +116,11 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
   const call = (token: string, path: string, id?: string) =>
     fetch(`http://127.0.0.1:${server.port}${path}`, {
       method: id ? 'POST' : 'GET',
-      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json',
+        [SESSION_EXPIRATION_HEADER]: '2099-01-01T00:00:00.000Z',
+      },
       ...(id ? { body: JSON.stringify({ requestId: id }) } : {}),
     })
   const buyer = (accountId: string) =>
@@ -144,6 +155,7 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
       family: { id, principalUserId: actor.userId, state: 'active' },
     })
     expect(prepared.headers.get('cache-control')).toBe('private, no-store')
+    expect(observedExpiration).toBe(actor.sessionExpiresAt)
     expect((await buyer(actor.userId)).body).toMatchObject({
       op: 'checkout_scope',
       family: { familyId: id, profileIds: [] },
@@ -242,10 +254,12 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
     })
     await ready
     try {
-      const error = await guardian.prepareInitialFamily(session.actor, randomUUID()).then(
-        () => null,
-        (e) => e,
-      )
+      const error = await guardian
+        .prepareInitialFamily(session.actor, randomUUID(), actor.sessionExpiresAt)
+        .then(
+          () => null,
+          (e) => e,
+        )
       expect(error?.code).toBe('FAMILY_AUTHORITY_UNAVAILABLE')
       const rows = await f.connection
         .sql`select count(*)::int n from auth.family_members where user_id=${actor.userId}`
@@ -283,10 +297,12 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
       `create constraint trigger fam56_commit_delay after insert on auth.family_accounts deferrable initially deferred for each row execute function auth.fam56_commit_delay()`,
     )
     try {
-      const error = await guardian.prepareInitialFamily(session.actor, randomUUID()).then(
-        () => null,
-        (e) => e,
-      )
+      const error = await guardian
+        .prepareInitialFamily(session.actor, randomUUID(), actor.sessionExpiresAt)
+        .then(
+          () => null,
+          (e) => e,
+        )
       expect(error?.code).toBe('FAMILY_AUTHORITY_UNAVAILABLE')
       const rows = await f.connection
         .sql`select (select count(*)::int from auth.family_accounts where principal_user_id=${actor.userId}) families,(select count(*)::int from auth.family_members where user_id=${actor.userId}) members`
@@ -294,6 +310,84 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
     } finally {
       await f.connection.sql.unsafe('drop trigger fam56_commit_delay on auth.family_accounts')
       await f.connection.sql.unsafe('drop function auth.fam56_commit_delay()')
+    }
+  }, 10000)
+
+  test('header de prazo original ausente, inválido ou expirado não cria família', async () => {
+    const actor = await f.session()
+    for (const expiration of [undefined, 'invalid', '2020-01-01T00:00:00.000Z']) {
+      const response = await fetch(`http://127.0.0.1:${auth.port}/auth/families/initial`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-internal-token': TOKEN,
+          'x-auth-user-id': actor.userId,
+          'x-auth-user-role': 'customer',
+          'x-auth-user-status': 'active',
+          [REGULAR_SESSION_HEADER]: actor.sessionId,
+          ...(expiration ? { [SESSION_EXPIRATION_HEADER]: expiration } : {}),
+        },
+        body: JSON.stringify({ requestId: randomUUID() }),
+      })
+      const [row] = await f.connection
+        .sql`select count(*)::int n from auth.family_accounts where principal_user_id=${actor.userId}`
+      expect(row?.n).toBe(0)
+      expect(response.status).toBe(401)
+    }
+  })
+
+  test('JWT original curto vence esperando a trava: refresh longo não autoriza escrever', async () => {
+    const actor = await f.session()
+    let unlock!: () => void, locked!: () => void
+    const ready = new Promise<void>((r) => {
+        locked = r
+      }),
+      release = new Promise<void>((r) => {
+        unlock = r
+      })
+    const holder = f.connection.db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${actor.userId}`},0))`,
+      )
+      locked()
+      await release
+    })
+    await ready
+    // JWT tem precisão em segundos. Alinha só o harness para garantir >=700ms de entrada.
+    // Nenhum relógio de produção é substituído nem prazo renovado.
+    const fraction = Date.now() % 1000
+    if (fraction > 250) await Bun.sleep(1010 - fraction)
+    const exp = Math.floor(Date.now() / 1000) + 1
+    const token = await new SignJWT(decodeJwt(actor.tokens.accessToken))
+      .setProtectedHeader({ alg: 'HS256' })
+      .setExpirationTime(exp)
+      .sign(new TextEncoder().encode('segredo-sintetico-fam05-sem-producao'))
+    const pending = call(token, '/auth/families/initial', randomUUID())
+    try {
+      const witnessDeadline = performance.now() + 450
+      let waiting = false
+      while (performance.now() < witnessDeadline) {
+        const [row] = await f.connection
+          .sql`select exists(select 1 from pg_locks l join pg_stat_activity a on a.pid=l.pid where a.datname=current_database() and l.locktype='advisory' and not l.granted) as waiting`
+        if (row?.waiting === true) {
+          waiting = true
+          break
+        }
+        await Bun.sleep(5)
+      }
+      expect(waiting).toBe(true)
+      await Bun.sleep(Math.max(0, exp * 1000 - Date.now() + 30))
+      unlock()
+      await holder
+      const response = await pending
+      const [row] = await f.connection
+        .sql`select count(*)::int n from auth.family_accounts where principal_user_id=${actor.userId}`
+      expect(row?.n).toBe(0)
+      expect(response.status).toBe(503)
+    } finally {
+      unlock()
+      await holder
+      await pending.catch(() => {})
     }
   }, 10000)
 })

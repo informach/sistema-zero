@@ -1,3 +1,4 @@
+import { InstantSchema } from '@sistemazero/core/contracts'
 import {
   type FamilyAccount,
   FamilyAccountSchema,
@@ -364,12 +365,16 @@ export class DrizzleFamilyRepository implements FamilyRepository {
   async prepareInitialForPrincipal(
     actor: VerifiedActor,
     requestId: string,
+    sessionExpiresAt: string,
   ): Promise<InitialFamilyPreparation> {
     if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
       throw new UnauthorizedError('Use a sessão regular da própria conta.')
     const startedMono = performance.now(),
       started = this.clock().getTime()
-    let deadline = started + 2000,
+    const expiration = InstantSchema.safeParse(sessionExpiresAt)
+    if (!expiration.success || Date.parse(expiration.data) <= started)
+      throw new UnauthorizedError('Entre novamente na sua conta.')
+    let deadline = Math.min(started + 2000, Date.parse(expiration.data)),
       last = started,
       lastMono = startedMono,
       closed = false

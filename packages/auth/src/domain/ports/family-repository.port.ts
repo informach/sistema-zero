@@ -58,6 +58,7 @@ export interface FamilyRepository {
   prepareInitialForPrincipal(
     actor: VerifiedActor,
     requestId: string,
+    sessionExpiresAt: string,
   ): Promise<InitialFamilyPreparation>
   listForUser(actor: VerifiedActor, now: Date, page: FamilyPageRequest): Promise<FamilyPage>
   authorizeMember(
