@@ -1821,10 +1821,23 @@ Recebido com ad9c8d4e09 e incorporado no merge e4efb7c06b. Revisão independente
 confirmou cinco problemas: pagador antigo decide sem guarda atual; política1dia
 pode virar90 antes do POST; resume atrasado pode superar stopped da revogação;
 retenção nasce no ACK usando política mutável; URL pode ultrapassar retainUntil.
-Correções em andamento, sem aceite. A enumeração de guardas precisa do transporte
-privado correto, reutilizando o Auth existente; não forjar headers de Gateway.
-GC físico de gravações ainda é trabalho declarado da frente, separado desses bugs
-e obrigatório no aceite operacional. Nenhuma gravação ou mensagem real foi criada.
+Correções concluídas no código, aguardando a composição qualificada. A enumeração
+privada reutiliza OwnParentSession/GuardianService, sem forjar headers de Gateway.
+Principal e segundo responsável atuais podem decidir por P, preservando o pagador A;
+guarda/SID revogados e Auth indisponível recusam. Política vista e texto são comparados
+na transação; snapshot fica durável antes do primeiro POST e stopped vence resume
+atrasado. Replay privado de oito campos limita assinatura por acesso, retenção,
+sessão original e duração factual da autoridade, antes/depois do signer.
+
+Provas da frente:57/303 unit/HTTP,29/172 PG legado,3/9 PG novo e3/13 Auth/Gateway/PG
+com dois responsáveis atuais. Root qualificou borda2/11 e Auth fonte7/35 separadamente.
+Root repetiu BFF15/124 e política7/42; wrapper UI3/12 com oito casos internos após
+corrigir uma inversão de escolha: 409 seguido de decisão concorrente podia transformar
+"retirar" em "autorizar". RED0/1, corrigido preservando a escolha até novo clique
+explícito. Não houve aceite automático. Uma primeira execução conjunta da UI morreu
+no import em20s; repetição isolada passou sem ampliar o prazo ou usar retries.
+O lote de GC físico chegou depois, em fd5a98689e, e permanece sem revisão integrada
+nem aceite operacional. Nenhuma gravação ou mensagem real foi criada por esta revisão.
 
 ## FAM119 — diferença de relógio amplia uma autorização curta entre serviços
 
@@ -1844,3 +1857,57 @@ cenários internos verdes. Relógios são controlados nestas provas determiníst
 não equivalem a Auth/Postgres/R2 integrados. Regressões de transporte, SQL, CI e
 implantação ainda devem qualificar a composição. O mesmo caso foi comunicado à
 frente117 para o recibo privado de replay e a janela original da gravação.
+
+Complemento Root no117: o JWT também precisa reduzir a duração factual quando o
+relógio do Auth diverge. A janela Live recusava a observação inválida mas podia ser
+reusada. RED1/3 (dois defeitos reproduzidos), GREEN4/7 após limitar JWT−checkedAt,
+projetar deadline local e fechar a janela definitivamente. Sem aumentar2s.
+Relógio UTC que salta além do orçamento projetado também recusa conservadoramente;
+o positivo usa relógios coerentes e preserva checkedAt factual/50ms restantes.
+Root14/77 na composição janela/oficina/HTTP115, após esse complemento.
+
+## FAM118 — objetivo de memória aceita caminhos booleanos impossíveis
+
+Novos hotfixes da Jornada foram incorporados, mas os testes anteriores não cobriam
+condições contraditórias. Projetos SZIRV2 válidos passavam com `pegou !== pegou`
+como única reação; outra reação impossível no ramo sem item podia reprovar solução
+válida. A análise agora acompanha fatos booleanos por caminho, inclusive atribuições
+ativas e elseif, com limites explícitos. Unknown não prova independência nem ausência.
+
+Revisão Root encontrou ainda elseif ignorado na decisão principal: reproduziu tanto
+falsa aprovação como falsa recusa e foi corrigido pela mesma normalização de ramos.
+Prova final66/1318 em quatro arquivos; Root repetiu14/40 com IRs validados pelo schema
+real do Estúdio, em2D/3D. Não executa JavaScript arbitrário nem substitui a conferência
+de efeitos. Não houve edição de curso, projeto de aluno ou progresso. A perda histórica
+de um projeto do Jardim é investigação separada e não recebe conclusão por esta correção.
+
+## FAM120 — atendimento automático não confronta o modelo real com a avaliação
+
+Com a fila dinâmica da etapa2 da IA, conferir apenas o modelo configurado na hora da
+publicação não garante qual modelo escreveu a resposta. Fila pode mudar e voltar
+durante a inferência. PostgreSQL real reproduziu duas publicações indevidas: resposta
+de modelo diferente e resposta sem tentativa concluída (RED0/2).
+
+Complete exige agora exatamente uma tentativa concluída com o modelo atual avaliado,
+reconferindo política/avaliação na mesma transação após validar as fontes. Ausência ou
+divergência transfere ao humano, sem mensagem automática. Os positivos conservam a
+telemetria factual e sombra não publica. GREEN37/134 na bateria PostgreSQL completa,
+GUID descartado ao terminar. Primeira repetição teve36pass/1falha de hook de5s; segunda,
+após formatação, passou sem alterar prazos, retries ou asserts. Fontes/modelos são
+controlados; nenhuma inferência, mensagem ou e-mail real foi enviado.
+
+## FAM121 — reparos de IA renovam o prazo e repetem desfechos desconhecidos
+
+Etapa2 recebida: o laço estruturado renovava o prazo por reparo; transporte desconhecido
+podia iniciar outra inferência e propagar erro bruto. JSON inválido podia levar texto
+privado no SyntaxError. O reparo semântico do Zappy tinha ainda uma segunda janela.
+RED5+1 comprovados. Agora o orçamento monotônico original e cancelamento cobrem os
+reparos, o restante segue ao serviço, resposta tardia é recusada e erro de transporte
+desconhecido não repete. Parse final não carrega conteúdo privado no erro.
+
+Fechamento89/654 em seis arquivos; Root15/61 em Pensa com preload do pacote. Uma
+tentativa Root pela raiz não carregou esse preload e falhou por HMAC ausente: falha
+de preparação corrigida pelo cwd do pacote, sem modificar produto, prazos ou asserts.
+Três positivos Python usavam chave sintética de11caracteres, fora do contrato>=20;
+o literal do teste foi adequado ao contrato. Nenhuma chamada real de IA/PG/Gateway.
+Revisão dos demais consumidores foi interrompida conforme a direção; não recebe aceite.
