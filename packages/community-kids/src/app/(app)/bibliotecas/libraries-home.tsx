@@ -16,6 +16,7 @@ import {
   cataloguePageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
 import { BookOpen, Users } from 'lucide-react'
 import Link from 'next/link'
@@ -195,7 +196,7 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
           <KidsEmptyState
             icon={BookOpen}
             title="Ainda não há biblioteca por aqui"
-            description="Quando a família tiver uma biblioteca de atividades, ela aparece nesta página."
+            description="Quando houver bibliotecas disponíveis para você, elas aparecem nesta página."
             tone="pausa"
           />
         )}

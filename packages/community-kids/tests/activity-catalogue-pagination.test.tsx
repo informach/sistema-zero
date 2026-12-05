@@ -30,8 +30,8 @@ const originalFetch = globalThis.fetch
 // O "Para fazer" da página Atividades é uma leitura própria: responde à parte, fora das contagens.
 function replaceFetch(handler: (...args: Parameters<typeof fetch>) => ReturnType<typeof fetch>) {
   const routed: typeof handler = (input, init) =>
-    String(input) === '/api/bibliotecas/para-fazer'
-      ? Promise.resolve(Response.json({ suggestions: [] }))
+    String(input).startsWith('/api/bibliotecas/para-fazer')
+      ? Promise.resolve(Response.json({ hasMore: false, nextCursor: null, suggestions: [] }))
       : handler(input, init)
   globalThis.fetch = Object.assign(routed, { preconnect: originalFetch.preconnect })
 }
