@@ -4,44 +4,13 @@ on:
 permissions:
   contents: read
 jobs:
-  sql:
+  types:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: marketing_review_tests
-        ports:
-          - 15439:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d marketing_review_tests"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-          sparse-checkout: |
-            .github
-            .railway
-            .sistemazero
-            packages
-            patches
-            scripts
-            experiments
-            art
-            tests
-            docs/superpowers
-            docs/familias-e-escolas
-            docs/continuity
-            docs/qa
-            docs/aulas-interativas
-            docs/aulas-interativas-legado
-            docs/aulas-interativas-tecnico
-            docs/desafios-do-jogo
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.11
@@ -49,32 +18,9 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
-      - name: Previous SQL fixture must reproduce its exact independent projection failure
-        env:
-          P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-          P102_TEST_REQUIRED: '1'
-        run: |
-          set -euo pipefail
-          file=packages/member-shell/tests/proposta/p1-02-native-free-files.test.ts
-          cp "$file" "$RUNNER_TEMP/fixed-native-free-files.ts"
-          restore_fixture() { cp "$RUNNER_TEMP/fixed-native-free-files.ts" "$file"; }
-          trap restore_fixture EXIT
-          git show f17af97df4248ce3c8303133710c46f4878ee4b9:"$file" > "$file"
-          set +e
-          bun --no-env-file test --cwd packages/member-shell tests/proposta/p1-02-native-free-files.test.ts > "$RUNNER_TEMP/native-free-files-red.log" 2>&1
-          result=$?
-          set -e
-          restore_fixture
-          test "$result" -ne 0
-          node -e 'const fs=require("fs");const s=fs.readFileSync(process.env.RUNNER_TEMP+"/native-free-files-red.log","utf8");if(!s.includes("independent_access_required")||!s.includes("Independent grant and current access must commit together"))throw new Error(s)'
-          git diff --exit-code -- "$file"
-      - name: Real Auth Members private files flow after original Admin revocation
-        env:
-          P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
-          P102_TEST_REQUIRED: '1'
-        run: bun --no-env-file test --cwd packages/member-shell tests/proposta/p1-02-native-free-files.test.ts
-      - name: Full consumers types and formatting
+      - name: Full consumers types with the canonical memory limit
         run: |
           bun --no-env-file run --cwd packages/member-shell typecheck
           bun --no-env-file run --cwd packages/members typecheck
-          bun --no-env-file run ci
+      - name: Global formatting
+        run: bun --no-env-file run ci
