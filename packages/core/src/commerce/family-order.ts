@@ -494,8 +494,24 @@ export const RecurringAmountReviewItemSchema = z.strictObject({
   customerEmail: z.string().max(320).nullable(),
 })
 export type RecurringAmountReviewItem = z.infer<typeof RecurringAmountReviewItemSchema>
+export const RecurringAmountReviewListQuerySchema = z.strictObject({
+  cursor: z
+    .string()
+    .min(1)
+    .max(256)
+    .regex(/^[A-Za-z0-9_-]+$/)
+    .optional(),
+  limit: z.coerce.number().int().min(1).max(100).default(50),
+})
+export type RecurringAmountReviewListQuery = z.infer<typeof RecurringAmountReviewListQuerySchema>
 export const RecurringAmountReviewListSchema = z.strictObject({
   items: z.array(RecurringAmountReviewItemSchema).max(100),
+  nextCursor: z
+    .string()
+    .min(1)
+    .max(256)
+    .regex(/^[A-Za-z0-9_-]+$/)
+    .nullable(),
 })
 export type RecurringAmountReviewList = z.infer<typeof RecurringAmountReviewListSchema>
 

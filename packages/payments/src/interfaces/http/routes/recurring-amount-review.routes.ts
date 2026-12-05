@@ -1,4 +1,7 @@
-import { RecurringAmountTeamResolutionRequestSchema } from '@sistemazero/core/commerce/family-order'
+import {
+  RecurringAmountReviewListQuerySchema,
+  RecurringAmountTeamResolutionRequestSchema,
+} from '@sistemazero/core/commerce/family-order'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
@@ -10,6 +13,7 @@ import {
   RecurringReviewAuthorityUnavailableError,
   type RecurringReviewKind,
 } from '../../../domain/subscription/current-recurring-review-authority'
+import { decodeRecurringReviewCursor } from '../../../domain/subscription/recurring-review-cursor'
 import { requireAdmin, requireAdminWrite } from '../admin-auth'
 
 /**
@@ -58,9 +62,18 @@ export function recurringAmountReviewRoutes(deps: {
     .onTransform(({ set }) => {
       set.headers['cache-control'] = 'private, no-store'
     })
-    .get('/recurring-amount-review', async ({ headers }) =>
-      deps.review.list(await authorize(headers, null, 'list', {})),
-    )
+    .get('/recurring-amount-review', async ({ headers, request, query }) => {
+      const params = new URL(request.url).searchParams
+      let duplicated = false
+      params.forEach((_value, key) => {
+        if (params.getAll(key).length > 1) duplicated = true
+      })
+      if (duplicated) throw new ValidationError('Consulta de revisão inválida.')
+      const parsed = RecurringAmountReviewListQuerySchema.safeParse(query)
+      if (!parsed.success) throw new ValidationError('Consulta de revisão inválida.')
+      decodeRecurringReviewCursor(parsed.data.cursor)
+      return deps.review.list(await authorize(headers, null, 'list', parsed.data), parsed.data)
+    })
     .get('/recurring-amount-review/:id', async ({ headers, params }) => {
       if (!z.uuid().safeParse(params.id).success) throw new ValidationError('Assinatura inválida.')
       return deps.review.detail(params.id, await authorize(headers, params.id, 'detail', {}))

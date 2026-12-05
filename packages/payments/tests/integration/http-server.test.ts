@@ -1177,7 +1177,18 @@ describe('HTTP server', () => {
     const list = await app.handle(new Request(base, { headers: staff }))
     expect(list.status).toBe(200)
     expect(list.headers.get('cache-control')).toBe('private, no-store')
-    expect(((await list.json()) as { items: unknown[] }).items).toHaveLength(1)
+    const page = (await list.json()) as { items: unknown[]; nextCursor: string | null }
+    expect(page.items).toHaveLength(1)
+    expect(page.nextCursor).toBeNull()
+    for (const query of [
+      '?limit=0',
+      '?limit=101',
+      '?cursor=@@@@',
+      '?limit=1&limit=2',
+      '?role=admin',
+      '?cursor=bad',
+    ])
+      expect((await app.handle(new Request(base + query, { headers: staff }))).status).toBe(400)
     const detail = await app.handle(new Request(`${base}/${subscription.id}`, { headers: staff }))
     expect(await detail.json()).toMatchObject({ canConfirm: true, canRestore: false })
     expect((await app.handle(new Request(`${base}/nao-uuid`, { headers: staff }))).status).toBe(400)

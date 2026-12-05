@@ -58,10 +58,18 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           claim: async () => [],
           prepare: async () => null,
           resolve: async () => {},
-          listReviews: async () => [],
-          reviewById: async () => null,
-          reopenReview: async () => null,
-          endReview: async () => null,
+          reviews: async () => {
+            throw new Error('Manual reviews outside this probe')
+          },
+          outcome: async () => {
+            throw new Error('Manual reviews outside this probe')
+          },
+          reopenReview: async () => {
+            throw new Error('Manual reviews outside this probe')
+          },
+          endReview: async () => {
+            throw new Error('Manual reviews outside this probe')
+          },
           async list() {
             counters.list++
             return []

@@ -882,3 +882,18 @@ Payments lookup66 repetido7/29. Cliente nominal RecurringReviewAuthorityClient t
 pelo Gateway HMAC e Auth/login/SQL reais, com papel retirado, SID revogado e suspensão:2/74.
 Não confundir com uma execução composta de fornecedor real. Correções de tipos das fixtures
 Auth/Funnel entraram em1dc2594a4; aguardam novo gate. Produção e venda continuam fora deste aceite.
+
+
+## FAM-74 — a fila Payments também precisa alcançar o101ºcaso
+
+A fila de extras68 não cobre a fila das assinaturas Payments. O produtor manual b3 cortava em100,
+sem cursor; casos UNKNOWN retidos podiam esconder todos os seguintes. RED no produtor anterior
+confirmou retorno100, sem avançar. Consulta agora paginada (50 padrão/100 máximo), cursor opaco
+validado e ordenação imutável created_at/id com os microssegundos PostgreSQL preservados. Uma
+leitura RR substitui o N+1. A fonte Auth atual vincula também a consulta normalizada; não se
+reaproveita autorização de outra página. Rota rejeita duplicação/consulta desconhecida/cursor
+torto antes de consultar dados. Sem aumentar limite ou fechar desconhecidos para alcançar a fila.
+
+Prova nativa2/9:101 assinaturas UNKNOWN permanecem Review, todas alcançadas50+50+1, timestamps
+no mesmo milissegundo; autorização de limite50 não vale para1. HTTP/motor111/480 verdes. Admin/BFF
+paginados em composição pela frente de aprendizagem; tipos e CI compostos ainda pendentes.

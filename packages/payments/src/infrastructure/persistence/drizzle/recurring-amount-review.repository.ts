@@ -1,15 +1,23 @@
-import { asc, sql } from 'drizzle-orm'
+import type { RecurringAmountReviewListQuery } from '@sistemazero/core/commerce/family-order'
+import { and, asc, getTableColumns, sql } from 'drizzle-orm'
 import type { RecurringAmountReviewRepository } from '../../../domain/ports/recurring-amount-review.port'
 import { ValidationError } from '../../../domain/shared/errors'
 import {
   CurrentRecurringReviewAuthority,
   RecurringReviewAuthorityUnavailableError,
 } from '../../../domain/subscription/current-recurring-review-authority'
+import {
+  decodeRecurringReviewCursor,
+  encodeRecurringReviewCursor,
+} from '../../../domain/subscription/recurring-review-cursor'
 import type { SubscriptionAggregate } from '../../../domain/subscription/subscription.aggregate'
 import { ConcurrencyConflictError } from './concurrency.error'
 import type { Database } from './db'
 import { subscriptions } from './schema'
-import type { DrizzleSubscriptionRepository } from './subscription.repository'
+import {
+  type DrizzleSubscriptionRepository,
+  restoreSubscriptionRow,
+} from './subscription.repository'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 export class DrizzleRecurringAmountReviewRepository implements RecurringAmountReviewRepository {
@@ -59,20 +67,43 @@ export class DrizzleRecurringAmountReviewRepository implements RecurringAmountRe
       throw new RecurringReviewAuthorityUnavailableError()
     }
   }
-  listSubscriptionIdsInReview(limit: number, current: CurrentRecurringReviewAuthority) {
+  listInReview(query: RecurringAmountReviewListQuery, current: CurrentRecurringReviewAuthority) {
+    current.assertFor(null, 'list', query)
+    const cursor = decodeRecurringReviewCursor(query.cursor)
     return this.transaction(current, false, async (tx, beforeSql) => {
       await beforeSql()
       const rows = await tx
-        .select({ id: subscriptions.id })
+        .select({
+          ...getTableColumns(subscriptions),
+          cursorCreatedAt: sql<string>`to_char(${subscriptions.createdAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+        })
         .from(subscriptions)
         .where(
-          sql`${subscriptions.metadata}->'recurringAmountChanges' @> '[{"state":"REVIEW"}]'::jsonb`,
+          and(
+            sql`${subscriptions.metadata}->'recurringAmountChanges' @> '[{"state":"REVIEW"}]'::jsonb`,
+            cursor
+              ? sql`(${subscriptions.createdAt},${subscriptions.id}) > (${cursor.createdAt}::timestamptz,${cursor.id}::uuid)`
+              : undefined,
+          ),
         )
-        .orderBy(asc(subscriptions.updatedAt), asc(subscriptions.id))
-        .limit(limit)
-      return rows.map((row) => row.id)
+        .orderBy(asc(subscriptions.createdAt), asc(subscriptions.id))
+        .limit(query.limit + 1)
+      const visible = rows.slice(0, query.limit)
+      const last = visible.at(-1)
+      return {
+        subscriptions: visible.map(restoreSubscriptionRow),
+        nextCursor:
+          rows.length > query.limit && last
+            ? encodeRecurringReviewCursor({
+                version: 1,
+                createdAt: last.cursorCreatedAt,
+                id: last.id,
+              })
+            : null,
+      }
     })
   }
+
   findById(id: string, current: CurrentRecurringReviewAuthority) {
     current.assertTarget(id)
     return this.transaction(current, false, (tx, beforeSql) =>

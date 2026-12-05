@@ -117,7 +117,7 @@ async function setup(proof: 'ACKNOWLEDGED' | 'NOT_SENT' | 'UNKNOWN' = 'NOT_SENT'
   // Each invocation captures a fresh nominal, body-bound Auth protocol double.
   const review = {
     list: async () =>
-      service.list(await syntheticReviewAuthority(null, 'list', {}, Date.now, ACTOR)),
+      service.list(await syntheticReviewAuthority(null, 'list', { limit: 50 }, Date.now, ACTOR)),
     detail: async (id: string) =>
       service.detail(id, await syntheticReviewAuthority(id, 'detail', {}, Date.now, ACTOR)),
     resolve: async (actor: string, id: string, body: Parameters<typeof service.resolve>[2]) =>

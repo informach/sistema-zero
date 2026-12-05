@@ -55,11 +55,16 @@ export function memoryReviewRepository(
   ids: () => Promise<string[]>,
 ): RecurringAmountReviewRepository {
   return {
-    async listSubscriptionIdsInReview(_limit, current) {
+    async listInReview(query, current) {
       current.assertCurrent()
       const rows = await ids()
       current.assertCurrent()
-      return rows
+      const found = await Promise.all(rows.map((id) => subscriptions.findById(id)))
+      const visible = found.filter(
+        (item): item is NonNullable<typeof item> =>
+          item?.recurringAmountChanges.some((change) => change.state === 'REVIEW') === true,
+      )
+      return { subscriptions: visible.slice(0, query.limit), nextCursor: null }
     },
     async findById(id, current) {
       current.assertTarget(id)

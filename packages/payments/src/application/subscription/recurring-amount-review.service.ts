@@ -2,6 +2,7 @@ import type {
   RecurringAmountReviewDetail,
   RecurringAmountReviewItem,
   RecurringAmountReviewList,
+  RecurringAmountReviewListQuery,
   RecurringAmountTeamResolutionRequest,
 } from '@sistemazero/core/commerce/family-order'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -17,8 +18,6 @@ import type { SubscriptionAggregate } from '../../domain/subscription/subscripti
 import { SubscriptionNotFoundError } from '../../domain/subscription/subscription.errors'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
-
-const LIST_LIMIT = 100
 
 /**
  * A fila da equipe para a mensalidade da família (proposta Família, extras na mensalidade): a
@@ -36,17 +35,18 @@ export class RecurringAmountReviewService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  async list(current: CurrentRecurringReviewAuthority): Promise<RecurringAmountReviewList> {
-    current.assertFor(null, 'list', {})
-    const ids = await this.query.listSubscriptionIdsInReview(LIST_LIMIT, current)
-    const items: RecurringAmountReviewItem[] = []
-    for (const id of ids) {
-      const subscription = await this.query.findById(id, current)
-      const change = subscription ? inReview(subscription) : null
-      if (subscription && change) items.push(item(subscription, change))
-    }
+  async list(
+    current: CurrentRecurringReviewAuthority,
+    query: RecurringAmountReviewListQuery = { limit: 50 },
+  ): Promise<RecurringAmountReviewList> {
+    current.assertFor(null, 'list', query)
+    const page = await this.query.listInReview(query, current)
+    const items = page.subscriptions.flatMap((subscription) => {
+      const change = inReview(subscription)
+      return change ? [item(subscription, change)] : []
+    })
     current.assertCurrent()
-    return { items }
+    return { items, nextCursor: page.nextCursor }
   }
 
   async detail(

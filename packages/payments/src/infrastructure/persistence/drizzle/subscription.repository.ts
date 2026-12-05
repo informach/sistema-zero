@@ -411,3 +411,8 @@ export function rowToSnapshot(row: SubscriptionRow): SubscriptionSnapshot {
     updatedAt: row.updatedAt,
   }
 }
+
+/** Shared persistence projection for paged review reads; no second aggregate/metadata parser. */
+export function restoreSubscriptionRow(row: SubscriptionRow): SubscriptionAggregate {
+  return SubscriptionAggregate.restore(rowToSnapshot(row))
+}
