@@ -107,3 +107,9 @@ Qualificações `47511126984` e `47511520353`, com as mesmas fontes de produçã
 
 - [x] Composição protegida do SDK e das portas reais do Worker: espera confirmação efetiva da sala e preparação real do Frame, vínculo após ACK, poses diretas do kernel e reserva concorrente de referências. Qualificação `47520503492`, tipos completos Estúdio/cliente, 69 casos do grupo, 82 regressões do cliente e cinco checks oficiais. Ver [provas e limites](../../qa/multiplayer/MP-30-turtle-dono-worker-20261205.md).
 - [ ] Instalar o controlador Python, transferir as capacidades pelo bootstrap do editor e qualificar essa composição em Pyodide. Não foi liberado um segundo complemento nem concluída qualquer MP integral.
+
+
+### Recibo do controlador Turtle real
+
+- [x] Controlador Python de referências, claim após ACK e poses diretas, com guarda de construtores/atualizações gráficas, troca de aparência e limpeza idempotente de origem retirada. Quinze provas CPython reais e qualificação `47522245526`; [escopo e limites](../../qa/multiplayer/MP-30-turtle-controlador-real-20261205.md).
+- [ ] Instalação no interpretador e bootstrap real, Pyodide, distribuição aprovada e aceite C3/C4 integrados. O controlador ainda não é fornecido ao programa pelo editor.
