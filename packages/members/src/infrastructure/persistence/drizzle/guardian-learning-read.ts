@@ -8,6 +8,7 @@ import {
   captureGuardianActionWindow,
   type GuardianActionAuthorization,
 } from '../../../domain/guardians/guardian-action-authorization'
+import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
@@ -41,6 +42,8 @@ export async function withGuardianConversationWrite<T>(
         .from(canonicalLearnerProfiles)
         .where(eq(canonicalLearnerProfiles.profileId, scope.profileId))
       if (!profile) throw new LearningSubjectClassificationRequiredError()
+      // Expand first: account-only conversations cannot reinterpret the institutional provenance.
+      if (profile.creatorAccountSnapshotId === null) throw new LearningIdentityUnavailableError()
       for (const accountId of [
         ...new Set([scope.actor.userId, profile.creatorAccountSnapshotId]),
       ].sort())
@@ -116,6 +119,7 @@ export async function withGuardianSubjectRead<T>(
           .where(eq(canonicalLearnerProfiles.profileId, scope.profileId))
         if (!profile) throw new LearningSubjectClassificationRequiredError()
         if (profile.deletedAt) throw new ContentNotFoundError('Perfil não encontrado.')
+        if (profile.creatorAccountSnapshotId === null) throw new LearningIdentityUnavailableError()
         const identity = LearnerStorageIdentitySchema.parse({
           kind: 'learner_profile',
           profileId: profile.profileId,
