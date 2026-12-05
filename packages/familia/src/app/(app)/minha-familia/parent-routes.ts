@@ -31,10 +31,14 @@ export const PARENT_SECTIONS: readonly { id: ParentSectionId; label: string; hre
   { id: 'oficinas', label: 'Oficinas', href: `${BASE}/oficinas` },
 ]
 
-/** As abas da página de cada filho. Sem `aba`, abre no Progresso. */
-export type ChildTab = 'progresso' | 'aparelhos' | 'limites' | 'jogo' | 'perfil'
+/**
+ * As abas da página de cada filho. Sem `aba`, abre no Progresso. Lote F: `escola` só aparece para o
+ * filho com matrícula ativa numa escola (sem ela, a página abre no Progresso).
+ */
+export type ChildTab = 'progresso' | 'escola' | 'aparelhos' | 'limites' | 'jogo' | 'perfil'
 export const CHILD_TABS: readonly ChildTab[] = [
   'progresso',
+  'escola',
   'aparelhos',
   'limites',
   'jogo',

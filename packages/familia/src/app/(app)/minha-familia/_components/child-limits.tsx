@@ -1,5 +1,6 @@
 'use client'
 
+import { type ParentChildSchoolView, parseParentChildSchool } from '@sistemazero/core/institutions'
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
@@ -14,6 +15,8 @@ import {
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { SchoolZappyState } from '@/components/familia/school/school-agreements'
+import { schoolTurnsZappyOff } from '@/lib/child-school'
 import { ChildConsents } from './child-consents'
 
 /**
@@ -56,6 +59,8 @@ function ChildControlSettings({
   readUsage: boolean
 }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
+  /** Lote F: a vaga da escola do filho, na mesma leitura (`null` = sem escola). */
+  const [school, setSchool] = useState<ParentChildSchoolView | null>(null)
   /** `missing` = o perfil não foi achado (tentar de novo não resolve); `transient` = falha passageira. */
   const [failed, setFailed] = useState<'missing' | 'transient' | null>(null)
   const [saving, setSaving] = useState<keyof ParentControls | null>(null)
@@ -69,7 +74,9 @@ function ChildControlSettings({
         if (!alive) return
         if (res.status === 404) return setFailed('missing')
         if (!res.ok) throw new Error(`limites ${res.status}`)
-        setControls(((await res.json()) as { controls: ParentControls }).controls)
+        const body = (await res.json()) as { controls: ParentControls; school?: unknown }
+        setSchool(parseParentChildSchool(body.school))
+        setControls(body.controls)
       })
       .catch(() => {
         if (alive) setFailed('transient')
@@ -194,6 +201,18 @@ function ChildControlSettings({
           busy={saving !== null}
           onChange={(on) => void save({ aiChat: on }, 'aiChat')}
         />
+        {/* Lote F: a regra da escola. A escola só desliga; a chave dos pais continua valendo para
+            desligar também, nunca para ligar o que a escola desligou. */}
+        {school ? (
+          <div className="sz-card flex flex-col gap-2 p-5">
+            <SchoolZappyState school={school} name={name} />
+            {schoolTurnsZappyOff(school) ? (
+              <p className="text-muted-foreground text-xs">
+                Você pode desligar mais coisas, nunca ligar o que a escola desligou.
+              </p>
+            ) : null}
+          </div>
+        ) : null}
       </section>
 
       <section aria-labelledby="limites-sequencia" className="flex flex-col gap-3">

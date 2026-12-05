@@ -1,12 +1,14 @@
 'use client'
 
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
+import type { SchoolFamilyEnrollmentView } from '@sistemazero/core/institutions'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { levelInfo } from '@sistemazero/member-shell/lib/level-info'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ChevronRight, Flame, Medal, Monitor, Pencil, Plus, Star } from 'lucide-react'
 import Link from 'next/link'
+import { SchoolBadge } from '@/components/familia/school/school-badge'
 import type { ProfileView } from '@/lib/types'
 import { ChildAccessStatus } from '../child-access-status'
 import { childEditHref, childHref, NEW_CHILD_HREF } from '../parent-routes'
@@ -106,11 +108,14 @@ export function ChildCard({
   grants,
   stats,
   studentDestination,
+  school = null,
 }: {
   profile: ProfileView
   photoUrl: string | null
   grants: StudyGrantView[] | null | undefined
   stats: ChildrenStats
+  /** Lote F: a matrícula ativa numa escola (o selo); `null` = sem escola. */
+  school?: SchoolFamilyEnrollmentView | null
   /** A aula do link que trouxe o responsável: segue para a página da criança. */
   studentDestination?: string
 }) {
@@ -136,6 +141,7 @@ export function ChildCard({
               <LevelChip label={level.label} color={level.colorVar} icon={level.icon} />
             </div>
           ) : null}
+          <SchoolBadge enrollment={school} className="mt-2" />
         </div>
         <OptionsMenu
           label={`Mais opções de ${profile.name}`}

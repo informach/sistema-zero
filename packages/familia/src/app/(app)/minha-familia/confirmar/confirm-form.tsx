@@ -36,8 +36,18 @@ function messageFor(code: string): string {
   return ERRORS[code] ?? 'Não conseguimos confirmar agora. Tente de novo em instantes.'
 }
 
-/** Senha ou código por e-mail. Confirmado, volta (navegação completa) para onde a pessoa estava. */
-export function ConfirmIdentityForm({ next }: { next: string }) {
+/**
+ * Senha ou código por e-mail. Confirmado, volta (navegação completa) para onde a pessoa estava. Lote F
+ * (o bilhete da escola): com `onConfirmed`, fica na mesma página e avisa quem chamou, que refaz o
+ * pedido sem perder o que a pessoa digitou.
+ */
+export function ConfirmIdentityForm({
+  next,
+  onConfirmed,
+}: {
+  next: string
+  onConfirmed?: () => void
+}) {
   const [mode, setMode] = useState<Mode>('password')
   const [password, setPassword] = useState('')
   const [visible, setVisible] = useState(false)
@@ -101,6 +111,11 @@ export function ConfirmIdentityForm({ next }: { next: string }) {
         }
         setError(messageFor(errorCode))
         setLoading(false)
+        return
+      }
+      if (onConfirmed) {
+        setLoading(false)
+        onConfirmed()
         return
       }
       // Navegação completa: a página de destino relê a sessão com o login recente.

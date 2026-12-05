@@ -1,5 +1,6 @@
 'use client'
 
+import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { areaAdultaContinuarUrl } from '@sistemazero/member-shell/lib/kids-links'
@@ -10,6 +11,7 @@ import {
   CalendarDays,
   Monitor,
   Pencil,
+  School,
   ShieldCheck,
   Sparkles,
   TreePalm,
@@ -18,6 +20,11 @@ import Link from 'next/link'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
+import { ChildSchoolPanel } from '@/components/familia/school/child-school-panel'
+import { SchoolBadge } from '@/components/familia/school/school-badge'
+import { SchoolProgressFilter } from '@/components/familia/school/school-progress-filter'
+import { SchoolTabletsRow } from '@/components/familia/school/school-tablets-row'
+import { mainEnrollment } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
 import { profileAgeOn } from '@/lib/profile-age'
 import type { ProfileView } from '@/lib/types'
@@ -38,8 +45,10 @@ import { type ChildTab, childEditHref, familyHref } from '../../parent-routes'
 
 export type { ChildTab }
 
-const TABS: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
+const ALL_TABS: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
   { id: 'progresso', label: 'Progresso', icon: Sparkles },
+  // Lote F: só para o filho com matrícula ativa numa escola.
+  { id: 'escola', label: 'Escola', icon: School },
   { id: 'aparelhos', label: 'Aparelhos', icon: Monitor },
   { id: 'limites', label: 'Limites', icon: ShieldCheck },
   { id: 'jogo', label: 'No jogo', icon: TreePalm },
@@ -59,20 +68,27 @@ export function ChildClient({
   initialTab,
   studentDestination,
   voiceAvailable = false,
+  school = null,
 }: {
   accountId: string
   parentName?: string
   profile: ProfileView
   photoUrl: string | null
+  /** Lote F: as matrículas ativas do filho (`null` = sem escola ou sem leitura: sem a aba). */
+  school?: SchoolFamilyChildView | null
   initialTab: ChildTab
   /** A aula do link que trouxe o responsável (`?aluno=`): abre depois da troca para a criança. */
   studentDestination?: string
   /** A fala está ligada no servidor: o formulário do perfil oferece "Falar em vez de escrever". */
   voiceAvailable?: boolean
 }) {
-  const [tab, setTab] = useState<ChildTab>(initialTab)
+  const TABS = school ? ALL_TABS : ALL_TABS.filter((item) => item.id !== 'escola')
+  const [tab, setTab] = useState<ChildTab>(
+    initialTab === 'escola' && !school ? 'progresso' : initialTab,
+  )
   const tabRefs = useRef<Record<ChildTab, HTMLButtonElement | null>>({
     progresso: null,
+    escola: null,
     aparelhos: null,
     limites: null,
     jogo: null,
@@ -182,6 +198,7 @@ export function ChildClient({
             ) : null}
             <span className="text-muted-foreground text-sm">{details.join(' · ')}</span>
           </div>
+          <SchoolBadge enrollment={mainEnrollment(school)} className="mt-2" />
         </div>
         <button type="button" onClick={() => choose('perfil')} className={SECONDARY_ACTION}>
           <Pencil className="size-4" aria-hidden="true" /> Editar perfil
@@ -277,13 +294,36 @@ export function ChildClient({
         hidden={tab !== 'progresso'}
       >
         {/* O resumo da semana por e-mail fica aqui: é onde o próprio e-mail manda desligá-lo. */}
-        <ChildProgress
-          name={profile.name}
-          profileId={profile.id}
-          stats={stats}
-          aside={<WeeklyReportToggle />}
-        />
+        {school ? (
+          <SchoolProgressFilter name={profile.name} onOpenSchool={() => choose('escola')}>
+            <ChildProgress
+              name={profile.name}
+              profileId={profile.id}
+              stats={stats}
+              aside={<WeeklyReportToggle />}
+            />
+          </SchoolProgressFilter>
+        ) : (
+          <ChildProgress
+            name={profile.name}
+            profileId={profile.id}
+            stats={stats}
+            aside={<WeeklyReportToggle />}
+          />
+        )}
       </div>
+      {school ? (
+        <div
+          role="tabpanel"
+          id="painel-escola"
+          aria-labelledby="tab-escola"
+          hidden={tab !== 'escola'}
+        >
+          {tab === 'escola' ? (
+            <ChildSchoolPanel profileId={profile.id} name={profile.name} school={school} />
+          ) : null}
+        </div>
+      ) : null}
       <div
         role="tabpanel"
         id="painel-aparelhos"
@@ -291,6 +331,7 @@ export function ChildClient({
         hidden={tab !== 'aparelhos'}
       >
         <StudyDeviceManager profileId={profile.id} name={profile.name} accountId={accountId} />
+        {school ? <SchoolTabletsRow name={profile.name} /> : null}
       </div>
       <div
         role="tabpanel"

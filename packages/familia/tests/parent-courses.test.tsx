@@ -26,8 +26,8 @@ describe('endereços dos cursos para pais e das abas do filho', () => {
     expect(parentCourseHref('ajudar', 'l1')).toBe('/kids/pais/cursos/ajudar/aulas/l1')
   })
 
-  test('a aba do filho: as cinco conhecidas, o nome antigo e o padrão', () => {
-    expect(CHILD_TABS).toEqual(['progresso', 'aparelhos', 'limites', 'jogo', 'perfil'])
+  test('a aba do filho: as seis conhecidas (a Escola do lote F), o nome antigo e o padrão', () => {
+    expect(CHILD_TABS).toEqual(['progresso', 'escola', 'aparelhos', 'limites', 'jogo', 'perfil'])
     expect(childTabOf('jogo')).toBe('jogo')
     expect(childTabOf('acesso')).toBe('aparelhos')
     expect(childTabOf('qualquer')).toBe('progresso')
