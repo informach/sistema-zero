@@ -9,7 +9,8 @@ import {
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
-import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-journey-database'
+import { optInKidsJourneyDatabase } from './kids-journey-database'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 const target = optInKidsJourneyDatabase('PINTA_PALETTE_TEST_DATABASE_URL')
 const fixture = () => ({
@@ -40,7 +41,7 @@ describe.skipIf(!target)('reserved palette writer authority', () => {
   let conn: DbConnection
   let repo: DrizzleCreationsRepository
   beforeAll(async () => {
-    conn = await openKidsJourneyTestDatabase(target!)
+    conn = await openOwnedKidsJourneyTestDatabase(target!)
     repo = new DrizzleCreationsRepository(conn.db)
   }, 60_000)
   afterAll(() => conn?.close())
