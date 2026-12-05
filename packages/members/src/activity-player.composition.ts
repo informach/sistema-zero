@@ -10,9 +10,9 @@ import type { WorkContinuityService } from './application/access-rights/work-con
 import {
   ActivityAttemptService,
   type ActivityObjectiveEvaluator,
-  type ActivityRuleSource,
   NO_CONFIRMER_IN_F1,
 } from './application/activity-attempts/activity-attempt.service'
+import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
 import { ActivityGuidanceService } from './application/activity-guidance/activity-guidance.service'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
@@ -32,13 +32,6 @@ import type { ActivityGuidanceRoutesDeps } from './interfaces/http/routes/activi
 import type { ActivityPlayerRoutesDeps } from './interfaces/http/routes/activity-player.routes'
 
 /**
- * Regra executável do `native_check` ainda sem convenção (pedido F3 à coordenação, P1-10): toda
- * conferência automática responde "indisponível" e nunca aprova. Os critérios de observação
- * seguem pela declaração da criança.
- */
-export const UNRESOLVED_ACTIVITY_RULES: ActivityRuleSource = { resolve: async () => null }
-
-/**
  * Player de atividades, dupla e execução da Jornada (P1-11), separados do `composition-root`.
  * Consome sem editar a leitura da P1-10, a decisão e a continuidade da P1-03, a cobertura do
  * responsável, a checagem de acesso das aulas e o avaliador de objetivos das seções. Sem
@@ -54,7 +47,6 @@ export function createActivityPlayer(input: {
   coverage: { coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> }
   reader: Pick<ActivityLearnerService, 'read'>
   evaluator: ActivityObjectiveEvaluator | null
-  rules?: ActivityRuleSource
   courses: Pick<CourseRepository, 'findOutline'>
   structures: Pick<LearningRepository, 'getStructure'>
   courseAccess: Pick<CheckAccessService, 'requireById'>
@@ -77,7 +69,7 @@ export function createActivityPlayer(input: {
     library,
     access: input.access,
     continuity: input.continuity,
-    rules: input.rules ?? UNRESOLVED_ACTIVITY_RULES,
+    rules: new PinnedRevisionActivityRules(library),
     evaluator: input.evaluator,
     confirmers: NO_CONFIRMER_IN_F1,
     clock: input.clock,

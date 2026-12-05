@@ -14,10 +14,7 @@ import { evaluateStudioSectionObjectives } from '@sistemazero/studio/server-proj
 import { Elysia } from 'elysia'
 import { createAccessRights } from '../../src/access-rights.composition'
 import { createActivityPlayer } from '../../src/activity-player.composition'
-import type {
-  ActivityObjectiveEvaluator,
-  ActivityRuleSource,
-} from '../../src/application/activity-attempts/activity-attempt.service'
+import type { ActivityObjectiveEvaluator } from '../../src/application/activity-attempts/activity-attempt.service'
 import { ActivityLearnerService } from '../../src/application/activity-library/activity-learner.service'
 import { ResolveLearnerExecutionService } from '../../src/application/learning/resolve-learner-execution.service'
 import { ParentControlsService } from '../../src/application/parent-controls/parent-controls.service'
@@ -41,19 +38,10 @@ const RIGHTS_TOKEN = 'p111-rights-token-0123456789'
 export const P111_INTERNAL_TOKEN = 'p111-members-internal-0123'
 const DAY = 86_400_000
 
-/** Regra executável do critério `p110-rule` (dublê rotulado do pedido F3: a convenção do ruleRef). */
-export const P111_RULES: ActivityRuleSource = {
-  resolve: async ({ ruleRef }) =>
-    ruleRef === 'p110-rule'
-      ? [
-          {
-            id: 'inicio',
-            rule: { type: 'usesBlock', blockType: 'sz_frame_start' },
-          },
-        ]
-      : null,
-}
-/** Projeto que cumpre a regra e o que não cumpre (avaliador real de estrutura do Estúdio). */
+/**
+ * Projeto que cumpre o objetivo `studio-objective:inicio` da fixture e o que não cumpre (avaliador
+ * real de estrutura do Estúdio; a regra vem da revisão fixada).
+ */
 export const PASSING_PROJECT = {
   blocksState: { blocks: { blocks: [{ type: 'sz_frame_start' }] } },
 }
@@ -228,7 +216,6 @@ export async function openActivityPlayerHarness(
       repository: libraryRepo,
     }),
     evaluator: options.evaluator ?? evaluator,
-    rules: P111_RULES,
     // Jornada: o acesso de curso é o das aulas (coberto pelas provas delas); aqui um dublê rotulado.
     courses: {
       findOutline: async (courseId) => [

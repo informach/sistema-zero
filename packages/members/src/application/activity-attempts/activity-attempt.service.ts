@@ -101,13 +101,19 @@ export type ActivityRuleCheck = Readonly<{
   optional?: true
 }>
 /**
- * Regra executável de um critério `native_check` na revisão fixada. `null` = não há regra
- * resolvível (a convenção do `ruleRef` é pedido F3 à coordenação): a conferência fica
- * "indisponível" e nunca aprova.
+ * Regra executável de um critério `native_check` na variante da revisão fixada
+ * (`studio-objective:<id>`, `PinnedRevisionActivityRules`). `null` = não há regra resolvível
+ * (revisão antiga sem objetivo, convenção quebrada): a conferência fica "indisponível" e nunca
+ * aprova.
  */
 export interface ActivityRuleSource {
   resolve(
-    input: Readonly<{ revisionId: string; criterionId: string; ruleRef: string }>,
+    input: Readonly<{
+      revisionId: string
+      variantId: string
+      criterionId: string
+      ruleRef: string
+    }>,
   ): Promise<readonly ActivityRuleCheck[] | null>
 }
 /** Avaliador real do Estúdio (estrutura no Members, execução no studio-runtime). */
@@ -880,6 +886,7 @@ export class ActivityAttemptService {
     try {
       checks = await this.deps.rules.resolve({
         revisionId: attempt.revisionId,
+        variantId: attempt.variantId,
         criterionId,
         ruleRef,
       })

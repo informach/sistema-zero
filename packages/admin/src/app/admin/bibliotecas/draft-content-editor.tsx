@@ -283,11 +283,12 @@ export function DraftContentEditor({
                 <Field
                   label="Regra da conferência"
                   htmlFor={`criterion-rule-${criterion.id}`}
-                  hint="O código da regra, sem espaços."
+                  hint="studio-objective: seguido da identificação de um objetivo do Estúdio da variante."
                 >
                   <Input
                     id={`criterion-rule-${criterion.id}`}
                     value={criterion.ruleRef ?? ''}
+                    placeholder="studio-objective:objetivo-1"
                     disabled={disabled}
                     onChange={(event) =>
                       edit((next) => {

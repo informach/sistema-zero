@@ -6,6 +6,7 @@ import type { ActivityDraftContent } from './drafts'
 import type { ActivityLibraryPolicy } from './library'
 import type { ActivityMaterialAudience } from './materials'
 import type { EditorialCriterionObservation } from './reviews'
+import { studioObjectiveAssociationIssues } from './studio-objectives'
 
 /** Recusas que o próprio rascunho explica (prévia). */
 export const ACTIVITY_DRAFT_DIAGNOSIS_CODES = [
@@ -13,6 +14,7 @@ export const ACTIVITY_DRAFT_DIAGNOSIS_CODES = [
   'SOLUTION_REQUIRED',
   'GUIDE_REQUIRED',
   'CURRICULAR_REFERENCE_REQUIRED',
+  'RULE_REF_UNRESOLVED',
   'SCHEMA_INVALID',
 ] as const
 /** Recusas da aprovação editorial: o revisor observou e a observação não qualifica a atividade. */
@@ -72,7 +74,8 @@ const pathKey = (path: readonly PropertyKey[]) => JSON.stringify(path.map(String
 
 /**
  * Diagnóstico puro do rascunho para a prévia: primeiro as faltas que a autoria precisa saber pelo
- * nome (documento da etapa, solução, guia, referência curricular da biblioteca); o resto do
+ * nome (documento da etapa, solução, guia, referência curricular da biblioteca, conferência
+ * automática sem objetivo do Estúdio); o resto do
  * contrato de publicação sai como `SCHEMA_INVALID`, sem repetir o mesmo caminho.
  * Não confere materiais, licenças nem revisão: isso é do servidor.
  */
@@ -130,6 +133,8 @@ export function diagnoseActivityDraft(
         `Esta biblioteca exige ao menos uma referência ${framework} verificável.`,
       ),
     )
+  for (const association of studioObjectiveAssociationIssues(draft))
+    issues.push(issue('RULE_REF_UNRESOLVED', association.path, association.message))
   const parsed = ActivityPublicationContentSchema.safeParse(draft)
   if (!parsed.success) {
     const known = new Set(issues.map((item) => pathKey(item.path)))

@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+## `activity-library`: conferência automática por objetivo do Estúdio (P1-11 F3, 05/12/2026)
+
+`activity-library/studio-objectives.ts`: o critério `native_check` aponta, pelo `ruleRef`
+`studio-objective:<id>` (`studioObjectiveRuleRef`, `parseStudioObjectiveRuleRef`), para um
+objetivo guardado na VARIANTE (`ActivityVariantSchema.studioObjectives`, opcional: revisão antiga
+continua lendo). O formato é o dos objetivos das aulas (`SectionJavaScriptProjectCheck`, validado
+por `isSectionCompletion`; só JavaScript, até `ACTIVITY_STUDIO_OBJECTIVES_MAX` 20, ids únicos).
+`resolveActivityStudioObjective(content, {variantId, criterionId, ruleRef})` é a régua do servidor
+(congelada; `null` quando não casa; `optional` não vale: o critério decide).
+`studioObjectiveAssociationIssues` alimenta o `diagnoseActivityDraft` com o código novo
+`RULE_REF_UNRESOLVED` (critério fora da convenção, conferência fora de projeto do Estúdio,
+variante sem o objetivo, uma falta por variante). ⚠️ Os objetivos são gabarito: a projeção da
+criança (`toLearnerActivityContent`) e o guia de mediação são listas de permitidos e não os levam.
+Teste: `tests/activity-studio-objectives.test.ts`.
+
 ## `activity-guidance`: "Experimentar como adulto" (proposta Família, Etapa 3, 05/12/2026)
 
 `OpenGuardianActivityDemoCommandSchema` (`{operationId, revisionId, variantId?}`, a variante `null`

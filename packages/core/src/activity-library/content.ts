@@ -12,6 +12,7 @@ import {
   LearnerDocumentRefSchema,
   ProfessionalActivityGuideRefSchema,
 } from './materials'
+import { ActivityStudioObjectivesSchema } from './studio-objectives'
 
 const title = z.string().trim().min(1).max(160)
 const description = z.string().trim().min(1).max(4_000)
@@ -86,6 +87,8 @@ export const ActivityVariantSchema = z
     supports: notes,
     alternatives: z.array(description).min(1).max(20).readonly(),
     steps: z.array(ActivityStepSchema).min(2).max(64).readonly(),
+    /** Objetivos do Estúdio conferidos pelos critérios `native_check` (P1-11 F3). */
+    studioObjectives: ActivityStudioObjectivesSchema.optional(),
   })
   .superRefine((variant, ctx) => {
     if (variant.baseline.tool !== variant.solution.tool)

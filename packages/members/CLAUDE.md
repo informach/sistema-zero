@@ -297,9 +297,15 @@ atuais: sessão regular sem guarda recebe 404, sem dado da criança.
 - Toda ação confere a sessão de estudo e a licença atual (`LearnerAccessService.decide`); fora da
   licença, a continuidade 30/90 (`activity_attempt`). Biblioteca NUNCA chama a gamificação.
 - O Members não lê nem grava R2: autoriza e deriva a chave; o BFF grava/lê e confere o SHA-256.
-- `ruleRef` executável ainda sem convenção (F3): `UNRESOLVED_ACTIVITY_RULES` responde
-  indisponível. A conferência usa `SectionProgressionService.evaluateObjectives`, sem editar o
-  arquivo.
+- **Conferência automática (F3, 05/12/2026):** o `ruleRef` do critério `native_check` é
+  `studio-objective:<id>` e aponta para um objetivo de `variant.studioObjectives` da revisão
+  FIXADA na tentativa. `PinnedRevisionActivityRules` (`application/activity-attempts/
+  studio-objective-rules.ts`, composto no `activity-player.composition.ts`) lê
+  `pinnedRevision` e chama `resolveActivityStudioObjective` do Core; sem objetivo (revisão
+  antiga, outro `ruleRef`, outra variante) = `null` = `technical_unavailable`. A conferência usa
+  `SectionProgressionService.evaluateObjectives`, sem editar o arquivo. `RULE_REF_UNRESOLVED`
+  (422) é a falta da prévia. ⚠️ Revisões publicadas antes com `ruleRef` fora da convenção ficam
+  `technical_unavailable` até uma revisão nova. Teste: `tests/unit/activity-studio-objective-rules.test.ts`.
 
 ## Ajuda, recados e roteamento (P1-14, 02/12/2026)
 

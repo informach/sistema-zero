@@ -1,6 +1,7 @@
 'use client'
 
 import type { ActivityMaterialRecord } from '@sistemazero/core/activity-library'
+import type { SectionJavaScriptProjectCheck } from '@sistemazero/core/learning'
 import { Button } from '@sistemazero/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@sistemazero/ui/card'
 import { Input } from '@sistemazero/ui/input'
@@ -8,6 +9,7 @@ import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
+import { ActivityStudioObjectivesEditor } from '@/components/editor/game-objectives-editor'
 import {
   DEVICE_LABELS,
   type EditableStep,
@@ -269,6 +271,26 @@ export function VariantEditor({
             })
           }
         />
+
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Objetivos do Estúdio (conferência automática)</p>
+          <p className="text-sm text-muted-foreground">
+            O critério com conferência automática aponta para a identificação de um objetivo daqui
+            (studio-objective:identificação). A criança nunca vê estas regras.
+          </p>
+          <fieldset disabled={disabled} className="min-w-0">
+            <ActivityStudioObjectivesEditor
+              value={(variant.studioObjectives ?? []) as SectionJavaScriptProjectCheck[]}
+              onChange={(list) =>
+                onChange((next) => {
+                  next.studioObjectives = list.length
+                    ? (list as NonNullable<EditableVariant['studioObjectives']>)
+                    : undefined
+                })
+              }
+            />
+          </fieldset>
+        </div>
 
         <div className="space-y-3">
           <p className="text-sm font-medium">Etapas</p>

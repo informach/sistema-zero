@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Bibliotecas: objetivos do Estúdio da variante (P1-11 F3, 05/12/2026)
+
+No editor da variante (`bibliotecas/variant-editor.tsx`), "Objetivos do Estúdio (conferência
+automática)" reaproveita o editor JavaScript dos desafios (`ActivityStudioObjectivesEditor`, em
+`components/editor/game-objectives-editor.tsx`): identificação editável (sem espaços; novas
+nascem `objetivo-N`) e sem "desafio extra". O critério "Conferência automática" escreve
+`studio-objective:<identificação>`; as variantes que conferem o mesmo critério repetem a
+identificação. A prévia acusa `RULE_REF_UNRESOLVED` ("Conferência automática sem objetivo").
+Teste: `tests/activity-studio-objectives-editor.test.tsx`.
+
 ## Jornada única: diretriz confirmada, corte ainda pendente (04/12/2026)
 
 Jornada do Criador tem uma autoria e os mesmos IDs de cursos/aulas/vídeos para Kids,
