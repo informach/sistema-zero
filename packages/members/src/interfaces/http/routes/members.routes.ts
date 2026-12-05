@@ -183,7 +183,7 @@ export interface MembersRoutesDeps {
     collection: Pick<LearningCourseExecution['collection'], 'list'>
     courses: Pick<
       LearningCourseExecution['courses'],
-      'detail' | 'progress' | 'rating' | 'saveRating'
+      'detail' | 'schoolDetail' | 'progress' | 'rating' | 'saveRating'
     >
     certificates: Pick<
       LearningCourseExecution['certificates'],
@@ -1169,6 +1169,16 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/courses/:slug',
         async ({ headers, params, query }) => {
+          // C2: the badge projects the course only through the school source (the institution
+          // contract seat), never through an account license. Adult audience is never school.
+          if (headers['x-auth-kids-context'] === 'school') {
+            if (query.audience === 'adult' || !deps.schoolLearningRequest)
+              throw new LearningIdentityUnavailableError()
+            return deps.courseExecution.courses.schoolDetail(
+              deps.schoolLearningRequest(headers),
+              params.slug,
+            )
+          }
           if (query.audience === 'adult') await assertCopyNotMoved(deps, params.slug)
           return deps.courseExecution.courses.detail(
             courseRequest(headers),

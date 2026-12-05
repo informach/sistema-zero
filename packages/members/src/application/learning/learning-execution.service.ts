@@ -45,6 +45,7 @@ import {
 } from '../get-lesson/lesson-detail-projection'
 import { assertLessonUnlockedFromState, usesSequentialLock } from '../lesson-locking/lesson-locking'
 import { toCourseProgressView, toGamificationDeltaView } from '../mappers/views'
+import type { SchoolLearningAdmissionService } from '../school-access/school-learning-admission.service'
 import type { SchoolLessonAuthorization } from '../school-access/school-lesson-authorization'
 import { AuthorizeLessonRuntimeService } from '../studio/authorize-lesson-runtime.service'
 import type { SubmitStudioProjectOptions } from '../submit-studio-project/submit-studio-project.service'
@@ -76,6 +77,11 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     private readonly deps: {
       authorization: Pick<LearningLessonAuthorization, 'lesson'>
       schoolAuthorization?: Pick<SchoolLessonAuthorization, 'lesson'>
+      /**
+       * C2: the badge's explicit admission. Every school write goes through it after the lesson
+       * authorization and before the canonical writer; reads never admit (no profile on a GET).
+       */
+      schoolAdmission?: Pick<SchoolLearningAdmissionService, 'prepare'>
       sections: LearnerSectionProgressionService
       activities: LearnerActivityService
       view: LearnerLessonViewService
@@ -116,7 +122,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     const { project, ...metadata } = input
     const captured = { ...structuredClone(metadata), project: copyStudioProjectJson(project) }
     return this.deps.submissionDelivery.execute(
-      () => this.authorize(request, captured.lessonId, 'execute'),
+      () => this.writable(request, captured.lessonId, 'execute'),
       captured,
       options,
     )
@@ -285,6 +291,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
         subject: copyStudioProjectJson(input.subject),
       }),
       blockId = IdentityUuidSchema.parse(blockInput),
+      // Authorizing a runtime only reads the bound baseline: it never admits the badge.
       scope = await this.authorize(request, lessonId, 'execute')
     if (scope.privileged) throw new ForbiddenError('A prévia da equipe não executa como aluno.')
     if (!courseMatchesAudience(scope.course, audience)) throw new LessonNotFoundError()
@@ -353,7 +360,10 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   ) {
     const captured = confirmation ? structuredClone(confirmation) : undefined,
       blockId = IdentityUuidSchema.parse(blockInput),
-      scope = await this.authorize(request, lessonId, 'execute'),
+      // Only the confirmation binds (writes) the project; opening the block is a read.
+      scope = captured
+        ? await this.writable(request, lessonId, 'execute')
+        : await this.authorize(request, lessonId, 'execute'),
       block = scope.lesson.blocks.find((item) => item.id === blockId)
     if (!courseMatchesAudience(scope.course, audience) || block?.content.kind !== 'studio')
       throw new LessonNotFoundError()
@@ -385,7 +395,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     options: { signal?: AbortSignal; liveContext?: SectionProjectLiveContext },
   ) {
     return this.deps.projects.check(
-      () => this.authorize(request, lessonId, 'execute'),
+      () => this.writable(request, lessonId, 'execute'),
       sectionId,
       revision,
       project,
@@ -437,7 +447,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
         sectionId: IdentityUuidSchema.parse(sectionId),
         revision: commandInput.revision,
       },
-      scope = await this.authorize(request, lessonId, 'execute')
+      scope = await this.writable(request, lessonId, 'execute')
     if (scope.privileged) throw new ForbiddenError('A prévia da equipe não registra ação do aluno.')
     const result = await this.deps.sections.checkAction(scope.context, scope.lesson, command)
     scope.assertCurrent()
@@ -579,6 +589,26 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     return scope
   }
 
+  /**
+   * C2: the authorization of a write. The badge is admitted explicitly here, after the lesson,
+   * the seat and the sequence lock were authorized and before the canonical writer runs, inside
+   * the same short Auth window. An account request is unchanged.
+   */
+  private async writable(
+    request: LearningExecutionRequest,
+    lessonId: string,
+    action: 'continue' | 'execute',
+    expectedCourseSlug?: string,
+  ) {
+    const scope = await this.authorize(request, lessonId, action, expectedCourseSlug)
+    if (!isSchoolLearningExecutionRequest(request)) return scope
+    if (!this.deps.schoolAdmission)
+      throw new ForbiddenError('A execução escolar está indisponível.')
+    await this.deps.schoolAdmission.prepare(request)
+    scope.assertCurrent()
+    return scope
+  }
+
   async open(
     request: LearningExecutionRequest,
     courseSlug: string,
@@ -630,7 +660,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   }
 
   async complete(request: LearningExecutionRequest, lessonId: string) {
-    const scope = await this.authorize(request, lessonId, 'continue')
+    const scope = await this.writable(request, lessonId, 'continue')
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não registra conclusão do aluno.')
     const completion = await this.deps.states.complete(scope.context, scope.lesson)
@@ -665,7 +695,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     lessonId: string,
     seconds: number,
   ) {
-    const scope = await this.authorize(request, lessonId, 'continue', courseSlug)
+    const scope = await this.writable(request, lessonId, 'continue', courseSlug)
     if (scope.course.slug !== courseSlug) throw new LessonNotFoundError()
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não grava a retomada do aluno.')
@@ -685,7 +715,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
   ) {
     const captured = structuredClone(answers),
       id = IdentityUuidSchema.parse(operationId),
-      scope = await this.authorize(request, lessonId, 'execute'),
+      scope = await this.writable(request, lessonId, 'execute'),
       block = scope.lesson.blocks.find((item) => item.id === IdentityUuidSchema.parse(blockId))
     if (!block?.contentRevision) {
       await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId)
@@ -721,7 +751,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     sectionId: string,
     opening = false,
   ) {
-    const scope = await this.authorize(request, lessonId, 'continue')
+    const scope = await this.writable(request, lessonId, 'continue')
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não grava navegação do aluno.')
     const result = await this.deps.activities.navigate(
@@ -741,7 +771,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     command: LearningProgressInput,
   ) {
     const captured = structuredClone(command)
-    const scope = await this.authorize(request, lessonId, 'execute')
+    const scope = await this.writable(request, lessonId, 'execute')
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não grava progresso do aluno.')
     const result = await this.deps.activities.save(scope.context, scope.lesson, blockId, captured)
@@ -756,7 +786,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     command: Omit<LearningProgressInput, 'positionSeconds'> & { id: string },
   ) {
     const captured = structuredClone(command)
-    const scope = await this.authorize(request, lessonId, 'execute')
+    const scope = await this.writable(request, lessonId, 'execute')
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não grava tentativa do aluno.')
     const result = await this.deps.activities.attempt(

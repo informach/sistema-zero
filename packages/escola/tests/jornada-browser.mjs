@@ -18,7 +18,7 @@ await runEscolaScreenBrowser(
     await page.getByText('Você fez · atribuída ao 5º A e ao 5º B').waitFor()
     await page.getByText('Você ainda não fez · em andamento no 5º B').waitFor()
     await page.getByText('EF05CO04').waitFor()
-    await page.getByText('Abre para ler').waitFor()
+    await page.getByText('Não conclui no tablet').waitFor()
     assert.equal(
       await page.getByRole('link', { name: 'Faísca' }).getAttribute('aria-current'),
       'page',

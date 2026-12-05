@@ -272,7 +272,7 @@ export function AtribuirForm(props: AtribuirFormProps) {
             <Check ok>Conclui no tablet da escola</Check>
           ) : props.content.tabletCompletion === false ? (
             <Check ok={false}>
-              No tablet da escola esta aula abre para ler. A conclusão fica para casa, no perfil da
+              No tablet da escola esta aula não conclui. A conclusão fica para casa, no perfil da
               família.
             </Check>
           ) : null}

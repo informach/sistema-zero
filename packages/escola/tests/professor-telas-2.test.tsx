@@ -84,7 +84,7 @@ describe('A3: P5 Atribuir atividade', () => {
       />,
     )
     expect(has('3 alunos com a matrícula ativa na turma')).toBe(true)
-    expect(has(/No tablet da escola esta aula abre para ler/)).toBe(true)
+    expect(has(/No tablet da escola esta aula não conclui/)).toBe(true)
     expect(
       has('1 aluno ainda não entrou no Sistema Zero. A atividade fica esperando por eles.'),
     ).toBe(true)
@@ -309,7 +309,7 @@ describe('A3: P7 Resultado da atividade', () => {
     )
     expect(has('Jornada · A Chave do Farol · aula 3 · 5º B · prazo 16/03 · 22 alunos')).toBe(true)
     expect(has('fizeram antes, em casa')).toBe(true)
-    expect(has(/não é concluída lá/)).toBe(true)
+    expect(has(/No tablet da escola esta aula não é concluída/)).toBe(true)
     expect(screen.getByRole('link', { name: 'Para você olhar · 1' }).getAttribute('href')).toBe(
       `/atividades/${data.ATIVIDADE_5B}?filtro=olhar`,
     )

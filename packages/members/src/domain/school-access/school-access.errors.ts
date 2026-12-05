@@ -19,17 +19,6 @@ export class SchoolSeatRequiredError extends DomainError {
 }
 
 /**
- * 409 `SCHOOL_LESSON_GATED`: a aula tem partes que pedem projeto, quiz ou entrega. No tablet da
- * escola, sem conta, essas partes ainda não guardam o que a criança fez.
- */
-export class SchoolLessonGatedError extends DomainError {
-  readonly code = 'SCHOOL_LESSON_GATED'
-  constructor(message = 'Esta aula tem partes que ainda não abrem no tablet da escola.') {
-    super(message)
-  }
-}
-
-/**
  * Lote K: 404 `SCHOOL_ACTIVITY_NOT_FOUND`: o aluno do tablet não recebeu esta atividade da biblioteca
  * nesta escola (ou ela não está aberta). Não diz qual.
  */

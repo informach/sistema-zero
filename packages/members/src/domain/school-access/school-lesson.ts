@@ -1,51 +1,56 @@
 import type { LessonWithContent } from '../course/course'
 
 /**
- * Sistema Zero Escola, lote E6: a aula da Jornada no tablet da escola, sem conta. As tabelas das
- * partes, dos quizzes, das entregas e da navegação guardam a conta que criou o perfil
- * (`account_id`, `creator_account_snapshot_id`); o perfil provisório da escola não tem conta. Por
- * isso, no tablet, só a conclusão e a posição do vídeo são gravadas (as duas tabelas são chaveadas
- * pelo perfil e pelo tipo do sujeito).
+ * C2 (Sistema Zero Escola): o tablet da escola usa o player comum, com os mesmos gravadores e
+ * critérios da família (quiz, partes, objetivos, vídeo assistido, Estúdio e Molda pela entrega da
+ * aula). A trava genérica do E6 ("tem editor, não conclui") saiu: a regra real de cada aula decide,
+ * e o que ela pede e não foi feito continua recusado.
  *
- * A aula "travada" no tablet é a que pede alguma coisa que só a conta guarda: um bloco de quiz,
- * Estúdio, Pinta, Molda, certificado ou "em breve", ou uma parte com critério de conclusão (vídeo
- * assistido, arquivo baixado, objetivo do projeto, ação na plataforma ou entrega em dia). Ela abre
- * para ler e ver o vídeo, mas a conclusão é recusada (409 `SCHOOL_LESSON_GATED`): concluir sem o
- * critério seria inventar o que a criança não fez.
+ * Ficam fora da sessão do crachá só os caminhos que ela não alcança, e a aula que depende de um
+ * deles não conclui no tablet:
+ * - o certificado (emitir pede o nome da conta; a borda não abre ao crachá);
+ * - o "em breve" (ninguém conclui);
+ * - a entrega do desenho do Pinta e a entrega pela galeria (a entrega privada ainda só aceita o
+ *   ator de conta, e o crachá não tem galeria de ferramenta livre);
+ * - a parte com ação na plataforma (avatar, tema, quarto) ou com material para baixar (o download
+ *   do material não abre ao crachá).
+ *
+ * `tabletCompletion` do cartão do professor (A3) é esta régua.
  */
-const GATED_BLOCK_KINDS = new Set([
-  'quiz',
-  'studio',
-  'pinta',
-  'molda',
-  'certificate',
-  'coming_soon',
-])
+const TABLET_CLOSED_BLOCK_KINDS = new Set(['certificate', 'coming_soon', 'pinta'])
 
-type GateSection = {
+type TabletSection = {
+  intent?: string
   completion?: {
-    blockIds: readonly string[]
     materialItems?: readonly unknown[]
-    projectChecks?: readonly unknown[]
     platformAction?: unknown
-    submissionUpToDate?: unknown
   }
 }
 
-export function schoolLessonGated(
+function hasGalleryDelivery(content: unknown): boolean {
+  return (
+    typeof content === 'object' &&
+    content !== null &&
+    'gallery' in content &&
+    Boolean((content as { gallery?: unknown }).gallery)
+  )
+}
+
+export function schoolTabletCompletion(
   lesson: Pick<LessonWithContent, 'blocks'>,
-  sections: readonly GateSection[],
+  sections: readonly TabletSection[],
 ): boolean {
-  if (lesson.blocks.some((block) => GATED_BLOCK_KINDS.has(block.content.kind))) return true
-  return sections.some((section) => {
-    const completion = section.completion
-    if (!completion) return false
-    return (
-      completion.blockIds.length > 0 ||
-      (completion.materialItems?.length ?? 0) > 0 ||
-      (completion.projectChecks?.length ?? 0) > 0 ||
-      completion.platformAction !== undefined ||
-      completion.submissionUpToDate !== undefined
+  if (
+    lesson.blocks.some(
+      (block) =>
+        TABLET_CLOSED_BLOCK_KINDS.has(block.content.kind) || hasGalleryDelivery(block.content),
     )
-  })
+  )
+    return false
+  return !sections.some(
+    (section) =>
+      section.intent === 'material' ||
+      section.completion?.platformAction !== undefined ||
+      (section.completion?.materialItems?.length ?? 0) > 0,
+  )
 }

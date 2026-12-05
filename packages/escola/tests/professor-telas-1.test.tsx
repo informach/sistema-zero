@@ -334,7 +334,7 @@ describe('A3: P4 Jornada', () => {
       `/atividades/atribuir?aula=${data.AULA_1}`,
     )
     expect(has('EF05CO04')).toBe(true)
-    expect(has('Abre para ler')).toBe(true)
+    expect(has('Não conclui no tablet')).toBe(true)
     expect(has(/a conclusão fica para casa/)).toBe(true)
     expect(has('2 de 4 aulas de Faísca')).toBe(true)
   })

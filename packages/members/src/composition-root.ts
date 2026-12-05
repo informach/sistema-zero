@@ -136,10 +136,8 @@ import { MoradaHouseService } from './application/room/morada-house.service'
 import { SaveRoomService } from './application/room/save-room.service'
 import { SaveCourseRatingService } from './application/save-course-rating/save-course-rating.service'
 import { SchoolAccessService } from './application/school-access/school-access.service'
-import {
-  SchoolSeatAccess,
-  SchoolStudentLessonService,
-} from './application/school-access/school-student.service'
+import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
+import { SchoolSeatAccess } from './application/school-access/school-student.service'
 import { SchoolStudentActivityService } from './application/school-access/school-student-activity.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
@@ -278,7 +276,7 @@ import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/d
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
-import { DrizzleSchoolStudentLessonFacts } from './infrastructure/persistence/drizzle/school-student-lessons.repository'
+import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
 import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
@@ -1479,6 +1477,11 @@ export async function createApplication(env: Env): Promise<Application> {
     })
   const learningExecution = createLearningExecution({
     schoolSeats,
+    // C2: the badge is admitted explicitly before its first lesson write (reads never admit).
+    schoolAdmission: new SchoolLearningAdmissionService({
+      seats: schoolSeats,
+      store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
+    }),
     regular: createOwnRegularSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -2077,15 +2080,10 @@ export async function createApplication(env: Env): Promise<Application> {
         sections: learnerSections,
       }),
     },
+    // C2: a aula do tablet passou ao player comum pelos caminhos nativos (o despachante do
+    // crachá); aqui ficou só a tentativa da biblioteca do lote K.
     schoolStudent: {
       internalToken: env.INTERNAL_API_TOKEN,
-      lessons: new SchoolStudentLessonService({
-        courses,
-        content: learningRepository,
-        seats: schoolSeats,
-        facts: new DrizzleSchoolStudentLessonFacts(db),
-        clock,
-      }),
       // Lote K: a tentativa da escola na atividade da biblioteca (o serviço das escolas confirma
       // quem recebeu pela borda). Sem a borda configurada, a rota responde 424.
       activities:

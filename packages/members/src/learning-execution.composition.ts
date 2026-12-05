@@ -14,6 +14,7 @@ import { LearningExecutionService } from './application/learning/learning-execut
 import { LearningLessonAuthorization } from './application/learning/learning-lesson-authorization'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
 import type { SectionProgressionService } from './application/learning/section-progression.service'
+import type { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
 import { SchoolLessonAuthorization } from './application/school-access/school-lesson-authorization'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { LearningEventDeliveryLifecycleSource } from './domain/ports/learning-event-delivery-lifecycle.port'
@@ -44,6 +45,8 @@ export function createLearningExecution(input: {
   db: Database
   clock: () => Date
   schoolSeats?: SchoolSeatAuthority
+  /** C2: the badge's explicit admission before the first write (reads never admit). */
+  schoolAdmission?: Pick<SchoolLearningAdmissionService, 'prepare'>
   courses: CourseRepository
   legacyAccess: Pick<CheckAccessService, 'requireById'>
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
@@ -66,6 +69,7 @@ export function createLearningExecution(input: {
     schoolAuthorization: input.schoolSeats
       ? new SchoolLessonAuthorization({ seats: input.schoolSeats, courses: input.courses, clock })
       : undefined,
+    schoolAdmission: input.schoolAdmission,
     authorization: new LearningLessonAuthorization({
       own: new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock }),
       courses: input.courses,

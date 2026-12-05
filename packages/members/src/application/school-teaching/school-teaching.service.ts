@@ -20,7 +20,7 @@ import {
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { SchoolTeachingReader } from '../../domain/ports/school-teaching-reader.port'
-import { schoolLessonGated } from '../../domain/school-access/school-lesson'
+import { schoolTabletCompletion } from '../../domain/school-access/school-lesson'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import type { LessonCurriculumRefsService } from '../lesson-curriculum/lesson-curriculum-refs.service'
 
@@ -55,7 +55,7 @@ function journeyCourse(course: Course | undefined): course is Course {
  *   missão, com as aulas publicadas e as conclusões da conta. Os ids são os canônicos da Jornada
  *   compartilhada, os que a escola atribui.
  * - `lessons`: o cartão de até 20 aulas da Jornada (curso, tempo, BNCC, a conclusão da conta e se a
- *   aula conclui no tablet da escola, pela régua `schoolLessonGated` do E6).
+ *   aula conclui no tablet da escola, pela régua `schoolTabletCompletion` do C2).
  * - `library`: a Biblioteca Escolar publicada, com o resumo de cada atividade no ar.
  * - `formation`: as trilhas da formação (cursos específicos do Escola publicados), com as aulas e as
  *   conclusões da conta.
@@ -192,7 +192,7 @@ export class SchoolTeachingService {
         minutes: lesson.estimatedMinutes,
         refs: (refsOf.get(lesson.id) ?? []).map((ref) => ({ code: ref.code, text: ref.text })),
         completedAt: completions.get(lesson.id)?.toISOString() ?? null,
-        tabletCompletion: !schoolLessonGated(lesson, structure.sections),
+        tabletCompletion: schoolTabletCompletion(lesson, structure.sections),
       })
     }
     return { lessons: cards }

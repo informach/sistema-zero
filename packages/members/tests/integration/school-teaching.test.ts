@@ -307,10 +307,19 @@ function montar(opts: { curriculum?: boolean; curriculumError?: Error } = {}) {
           ) as [string, ModuleWithLessons[]][],
         ),
       listPublishedCourses: async () => [...COURSES.values()].filter((c) => c.audience === 'adult'),
+      // C2: o quiz e o Estúdio concluem no tablet (aula 1); o desenho do Pinta ainda não tem a
+      // entrega do crachá (aula 3).
       findLessonWithContent: async (lessonId) =>
-        lessonWithContent(lessonId, lessonId === aula(3) ? ['video', 'studio'] : ['video']),
+        lessonWithContent(
+          lessonId,
+          lessonId === aula(3)
+            ? ['video', 'studio', 'pinta']
+            : lessonId === aula(1)
+              ? ['video', 'quiz', 'studio']
+              : ['video'],
+        ),
     },
-    // As partes gravadas, sem critério de conclusão (a aula 3 tem o Estúdio, que só a conta guarda).
+    // As partes gravadas, sem critério de conclusão.
     content: {
       getStructure: async (lessonId) =>
         ({
@@ -444,7 +453,7 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
         minutes: 40,
         refs: [{ code: 'EF05CO04', text: 'Criar e simular algoritmos.' }],
         completedAt: null,
-        // O bloco do Estúdio só a conta guarda: no tablet a aula abre para ler.
+        // C2: a entrega do desenho do Pinta ainda não abre ao crachá: a aula não conclui no tablet.
         tabletCompletion: false,
       },
       {
@@ -457,6 +466,7 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
         minutes: 40,
         refs: [],
         completedAt: '2027-02-01T12:00:00.000Z',
+        // C2: quiz e Estúdio pelos gravadores nativos: conclui no tablet pela regra da aula.
         tabletCompletion: true,
       },
     ])

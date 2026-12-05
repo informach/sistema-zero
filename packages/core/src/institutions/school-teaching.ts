@@ -63,9 +63,10 @@ export interface SchoolJourneyView {
 
 /**
  * `POST /members/school/lessons` `{lessonIds}`: o cartão de cada aula da Jornada (P4 "Ver aula", P1
- * "Antes da aula de hoje" e P7). `tabletCompletion: false` quando a aula pede o que só a conta da
- * família guarda (quiz, Estúdio, Pinta, Molda, certificado ou parte com critério de conclusão): no
- * tablet da escola ela abre para ler, e a conclusão é recusada com `SCHOOL_LESSON_GATED` (E6).
+ * "Antes da aula de hoje" e P7). C2: o tablet usa o player comum e a regra real da aula decide.
+ * `tabletCompletion: false` só quando a aula pede o que a sessão do crachá não alcança (o envio do
+ * desenho do Pinta, a entrega pela galeria, o certificado, um material para baixar ou uma ação na
+ * plataforma): no tablet a criança faz as outras partes, e a conclusão fica para casa.
  */
 export interface SchoolLessonCardView {
   lessonId: string
