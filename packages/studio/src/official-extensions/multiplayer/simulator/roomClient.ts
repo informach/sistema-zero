@@ -118,7 +118,7 @@ export async function openLocalRoom(
     if (closed) return
     closed = true
     confirmations?.closeAll(failed ? 'failed' : 'disposed')
-    worker.terminate()
+    if(reason==='RUNTIME_BUDGET_EXCEEDED')setTimeout(()=>worker.terminate(),500);else worker.terminate()
     if (failed && snapshot)
       snapshot = {
         stats: { ...snapshot.stats, status: 'failed', failure: reason, liveKernelInstances: 0 },
@@ -167,7 +167,8 @@ export async function openLocalRoom(
       return Promise.reject(new LocalRoomError('DISPOSED', 'A sala de teste foi encerrada.'))
     const id = nextId++
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => close('RUNTIME_BUDGET_EXCEEDED', true), deadlineMs)
+      const sentAt = performance.now()
+      const timer = setTimeout(() => {console.error('[room-deadline]', JSON.stringify({id, method:body.method, elapsed:performance.now()-sentAt, deadline:deadlineMs}));worker.postMessage({id:-1,method:'diagnostic-elapsed'});close('RUNTIME_BUDGET_EXCEEDED', true)}, deadlineMs)
       waiting.set(id, { resolve, reject, timer })
       worker.postMessage({ ...body, id } satisfies RoomRequest)
     })
