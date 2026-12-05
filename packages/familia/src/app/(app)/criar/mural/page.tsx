@@ -158,7 +158,7 @@ export default async function AdultShowcasePage({
 async function FamilyMuralPage() {
   const parent = parentSessionOf(await getSession())
   const regular = parent?.carrier === 'regular' ? parent : null
-  const response = await shell.hub.familyShowcaseReadonly().catch(() => null)
+  const response = regular ? await shell.hub.familyShowcaseReadonly().catch(() => null) : null
   const state = readFamilyShowcase(response)
   return (
     <>

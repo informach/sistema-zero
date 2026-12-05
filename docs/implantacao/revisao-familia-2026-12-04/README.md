@@ -12,8 +12,9 @@ proposta comercial, os conteúdos e as fases futuras já estejam implementados o
   [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
 - Baseline remoto inicial: f8d3b9bbbfcf95ad07797cb9fb294f28a1187986. Último lote externo recebido:
   282ce5475, incluindo as bibliotecas parentais9eca4a796 e as Atividades Kids.
-- Correções publicadas em staging até 6ea991d13, incluindo os fechamentos 88/89 e os ajustes
-  de tipos dos testes 87/89. A composição está em validação final; publicação Git não é deploy.
+- Correções publicadas em staging até 5c68fae3a; b0da0a686 registra a reserva da FAM-90.
+  Candidato integrado local f8d78dc4d inclui paginação/deduplicação do Mural, o teste fiscal
+  1398f68e6 e os ajustes finais de vida SSR. Aguarda publicação e CI; Git não é deploy.
 - Worktree da revisão: D:/sz-familia-proposta-review-20261204. A branch local chamada staging,
   em outra worktree, contém39 commits Jornada/Escola ainda não publicados. O ff-only recusou sem
   mudar essa worktree. Esses lotes não foram antecipados nem recebem aceite por este relatório.
@@ -51,7 +52,7 @@ só são reabertos quando há regressão. Não se soma toda repetição de teste
 | D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | Catálogo/guia/sugestão parentais e Para fazer Kids recebidos; paginação, isolamento e duplas corrigidos 75–89; demonstração adulta parcial |
 | D10 | Dois responsáveis confirmados, mesma gestão e restrições por criança | 14–16, 60–61 | Autoridade atual e guardas qualificadas; gestão financeira pelo segundo adulto ainda parcial |
 | D11 | Nome privado e apelido público, incluindo moderação | 15–16, 31–32, 61 | FAM-01/02 corrigidas; nomes privados e moderação qualificados |
-| D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | FAM-05 corrigida; fonte Auth/Hub reais e recusa de prazo qualificados |
+| D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | Fonte Auth/Hub e prazo qualificados; FAM-90 remove corte48/96 com páginas, dedup SQL e vida SSR, pendente dos gates finais |
 | D13 | Apps separados; Jornada e motores comuns; direitos individuais | 6–8, 65–66 | Separação preservada; Jornada compartilhada parcial e Escola sem aceite |
 | D14 | Login adulto e aparelho infantil; entrega segura entre os apps | 16, 63, 65 | Entrega de aparelho servidor/UI13/49; Auth/Study continuam autoridade |
 | D15 | Família sucede comunidade adulta e área parental sem perda | 19–21, 62–63 | Renomeação/ponte preservadas; migração/corte produtivos dos avulsos ainda sem aceite |
@@ -97,6 +98,9 @@ Nenhuma dessas provas substitui um tablet físico ou o aceite pedagógico do con
   **dois jobs verdes**; tipos 47479814884, **cinco grupos verdes**. O CI global 47479814812
   passou nos quatro grupos de tipos, mas falhou na expectativa antiga das permissões do
   Payments no teste do Gateway. Correção local qualificada; nova rodada e deploy pendentes.
+- Base 5c68fae3a: tipos 47485685387 e interfaces 47485685418 **verdes**; os dezesseis outros
+  jobs do global passaram, mas ci 47485685375 falhou na fixture antiga do worker fiscal.
+  Corrigida em 1398f68e6, pacote fiscal 166/519 verde com 18 skips PG; não se declara CI completo.
 - Tipos325d9e252:47474470324, **cinco grupos verdes**, antes do delta89.
 - SQL67d:47470792469, **onze grupos verdes**; interfaces47470792396, **dois jobs verdes**.
 - Imagem/migração Auth 47470792552 e diagnóstico SSH47470792532: **verdes**.

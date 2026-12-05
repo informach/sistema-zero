@@ -1621,3 +1621,13 @@ O histórico tem filtro explícito por filho e paginação20; o vazio é dessa c
 continua escolhendo duas. Viewer/roster/filtro definem vidas distintas: trocar A→B→A cancela a
 operação visual antiga e não permite um ACK recarregar o filtro anterior. O cleanup ocorre no
 commit(useLayoutEffect), sem esperar efeito passivo. Preservar sessionFetch/prova do documento.
+
+## Continuação do Mural da família (FAM-90, 05/12/2026)
+
+`/criar/mural?aba=familia` usa `FamilyShowcaseFeed` e a BFF `/api/hub/showcase/family`.
+SSR sem sessão regular local não consulta nem fornece seed familiar. O documento fornece
+viewer/SID originais e boundary próprio. O cliente valida cada página, acumula jogos e
+preserva retry; 409 de mudança do roster limpa tudo e busca de novo sem o seed antigo.
+Viewer, SID ou nova referência de seed SSR iniciam outra vida, mesmo com conteúdo idêntico.
+Cleanup de layout, abort e guard pós-JSON impedem ACKs da vida anterior. Não recolocar mocks
+parciais globais de Next nos testes para simplificar essa borda.

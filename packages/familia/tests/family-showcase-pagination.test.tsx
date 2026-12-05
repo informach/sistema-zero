@@ -3,6 +3,7 @@ import type { FamilyShowcaseItem, FamilyShowcaseView } from '@sistemazero/core/f
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useLayoutEffect } from 'react'
 import { FamilyShowcaseFeed } from '../src/components/familia/criar/family-showcase-feed'
+import type { FamilyShowcaseState } from '../src/lib/family-showcase'
 
 // Real React components and sessionFetch; HTTP is explicitly doubled, not Auth/roster proof.
 const viewer = crypto.randomUUID(),
@@ -45,6 +46,36 @@ function transport(handler: (url: string, init?: RequestInit) => Promise<Respons
   )
 }
 const props = { viewerId: viewer, sessionId: sid, kidsBase: 'https://kids.example.invalid' }
+
+test('FAM90: novo seed SSR idêntico encerra a vida anterior mesmo com o JSON já em leitura', async () => {
+  const late = Promise.withResolvers<FamilyShowcaseView>()
+  const observation: { signal?: AbortSignal | null; reading: boolean } = { reading: false }
+  const response = Response.json({})
+  response.json = async () => {
+    observation.reading = true
+    return late.promise
+  }
+  transport(async (_url, init) => {
+    observation.signal = init?.signal
+    return response
+  })
+  const seed: FamilyShowcaseState = { kind: 'ready', view: initial() }
+  const view = render(<FamilyShowcaseFeed {...props} initialState={seed} />)
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Carregar mais jogos' }))
+  })
+  expect(observation.reading).toBe(true)
+  view.rerender(<FamilyShowcaseFeed {...props} initialState={structuredClone(seed)} />)
+  await act(async () => {
+    late.resolve(end([item(96, 'Resposta anterior ao refresh SSR')]))
+    await late.promise
+  })
+  expect(observation.signal?.aborted).toBe(true)
+  expect(screen.queryByText('Resposta anterior ao refresh SSR') === null).toBe(true)
+  expect(screen.getByRole('button', { name: 'Carregar mais jogos' }).hasAttribute('disabled')).toBe(
+    false,
+  )
+})
 test('FAM90: nova leitura SSR da mesma sessão substitui o seed e não adota ACK do roster anterior', async () => {
   const late = Promise.withResolvers<Response>()
   transport(async () => late.promise)

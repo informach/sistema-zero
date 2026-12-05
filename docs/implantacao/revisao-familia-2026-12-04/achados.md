@@ -1278,16 +1278,37 @@ dos nove arquivos passou. A composição final de dez arquivos foi repetida: 39/
 
 ## FAM-90 — o Mural da família não permite alcançar o 49º jogo
 
-**Confirmado, em correção.** No código publicado 5c68fae3a, o serviço pede 96 linhas,
+**Corrigido no código; CI e implantação finais pendentes.** No código publicado 5c68fae3a, o serviço pede 96 linhas,
 deduplica e devolve no máximo 48; contrato, cliente e aba não têm continuação. Com 49 jogos
 distintos qualificados, o mais antigo não aparece, e recarregar repete a mesma página.
 Muitas republicações ainda podem ocupar a margem e esconder outros jogos distintos.
 
-A correção reservada cobre a mesma aba de ponta a ponta, mantendo o limite por página,
+A correção cobre a mesma aba de ponta a ponta, mantendo o limite por página,
 com deduplicação antes da paginação e identidade/autoridade atuais em cada leitura. Não
 basta ampliar o teto. A revisão não recebe aceite final enquanto esse delta e seus gates
-não estiverem integrados e qualificados. A constatação é por código; as novas provas ainda
-serão executadas, sem alegar reprodução PostgreSQL já realizada.
+não estiverem integrados e qualificados. Na abertura, a constatação era por código e não
+havia reprodução PostgreSQL; os resultados executados posteriormente estão descritos abaixo.
+
+O delta congelado bf9ab69f6 foi integrado em f8d78dc4d, abrangendo Core, Hub, BFF e Família.
+A página busca jogos distintos antes do keyset UTC6/ID e usa sentinela, sem quota total.
+Cursor prende viewer e hash estável de visibilidade, sem nonce/clock do atestado. Mudança
+de guarda devolve 409, limpa todas as páginas e permite reinício sem o seed antigo. Cada
+leitura conserva a captura Auth original, a mesma RR, o orçamento SQL e os guards finais.
+
+A coordenação repetiu PostgreSQL e regressões com 11 testes/43 verificações, incluindo um
+probe Auth/Hub TCP em dois bancos próprios. A prova de 49 jogos/100 republicações e as corridas
+SQL usam a fonte Auth de protocolo explicitamente declarada; o probe nativo não qualifica
+sozinho toda a paginação, o login humano ou a fonte de nomes. Core/BFF e documento da biblioteca:
+7 testes externos/42 verificações, sem somar novamente os casos internos do wrapper.
+
+A revisão final da coordenação encontrou uma borda adicional: SSR novo com conteúdo igual
+não invalidava ACKs porque a vida era identificada pelo JSON dos dados. A nova prova chega
+à leitura do JSON, troca o objeto de seed por outro idêntico e entrega a resposta anterior:
+RED 7 aprovados/um reprovado. A correção usa identidade do seed e geração por viewer/SID,
+com guard por objeto e cleanup de layout. GREEN com a regressão do presenter: 15/42; TSC
+estrito focal da interface exit 0. SSR sem prova regular local também omite o RPC familiar,
+mantendo indisponibilidade; é fechamento de fronteira, sem alegar bypass Auth demonstrado.
+Revisão independente somente leitura confirmou o ajuste. Nenhuma migration ou variável nova.
 
 ## CI da base 5c68fae3a: fixture do worker fiscal
 

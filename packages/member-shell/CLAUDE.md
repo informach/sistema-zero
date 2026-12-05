@@ -5196,3 +5196,12 @@ A lista parental exige viewer e SID do documento e repassa apenas limit/after es
 A folha infantil pairs usa a própria sessão Study e o envelope SharedLearningSessionListSchema;
 home não carrega outro inventário de convites. Não reconstruir fonte/licença a partir do cursor
 nem usar o primeiro catálogo como lookup para join.
+
+## BFF do Mural da família (FAM-90, 05/12/2026)
+
+`routes/family-showcase.ts`, exposta por `createHubRoutes().hubFamilyShowcase`, recebe
+somente sessão própria regular com viewer e SID originais do documento. Recusa contextos
+Kids/perfil/suporte antes do Gateway; valida query fechada e repetição de parâmetros; mantém
+sinal e `private, no-store` nos resultados. `FAMILY_SHOWCASE_CHANGED` é distinto de outage.
+O client tem leitura SSR sem refresh e leitura BFF com sinal; a autoridade/roster atuais
+continuam no Hub/Auth, nunca no cursor ou nos headers de interface.

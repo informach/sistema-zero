@@ -2954,3 +2954,19 @@ a composição com essa fixture corrigida; não considerar essas versões implan
 O certificado A1 do runtime Fiscal staging foi lido e validado em memória: vigente, série902,
 produção restrita e identidade completa do deployment antigo conferida. Nenhum segredo saiu
 do processo, e não houve consulta ao provedor. Essa qualificação não executa a parada do worker.
+
+## 05/12 — integração FAM-90 e conferência própria da coordenação
+
+Recebido bf9ab69f6, 26 arquivos, integrado em f8d78dc4d sem conflito. Sem DDL/env/preço.
+Comércio encerrou sua reserva de implementação; a coordenação assumiu todos os ajustes.
+Repetição Root: SQL + Auth/Hub TCP 11/43 em GUIDs limpos; Core/BFF + documento 7/42 externos.
+As provas de páginas/corridas usam Auth de protocolo; a prova TCP usa Auth/Hub reais e tem
+seus próprios limites. Não declarar toda a paginação como login/nomes/provedores reais.
+
+A coordenação corrigiu ainda SSR novo de conteúdo idêntico que mantinha o ACK antigo:
+prova pós-JSON RED 7/1; vida passa a considerar a referência do seed, viewer e SID, com
+geração e cleanup síncrono. UI/presenter 15/42 verdes e TSC focal estrito exit 0. SSR sem
+prova regular local não consulta o Mural. Revisão independente readonly confirmou os hunks;
+não foi alegado bypass Auth real nem houve afrouxamento de guards. As quatro memórias dos
+pacotes foram atualizadas, substituindo o texto antigo de 48/96 jogos e SQL só em memória.
+Próximo: publicar a composição incluindo o teste fiscal 1398f68e6, CI completo e implantação.

@@ -1898,3 +1898,11 @@ impressões digitais no GitHub; não excluir entradas da assinatura nem trocar i
 Cursor UTC6 tem perfil e finalidade guardian_sessions/learner_sessions. Não reduzir timestamp
 para Date/milissegundos nem aceitar array legado como página. Continuação não concede licença
 ou guarda; a fonte atual continua obrigatória em cada leitura.
+
+## Página do Mural da família (FAM-90, 05/12/2026)
+
+`family-membership/family-showcase.ts` publica query/cursor/view fechados, com UTC6,
+viewer, rosterHash e continuação coerente. O limite 48 é por resposta, nunca quota de jogos.
+O módulo continua seguro para browser: o hash é calculado no Hub, sem crypto de servidor no DTO.
+A validação de transporte aplica-se a cada página; a coleção acumulada pela interface pode
+conter mais de 48 itens e não deve ser revalidada como uma única página de transporte.

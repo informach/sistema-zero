@@ -34,13 +34,27 @@ type Props = {
   kidsBase: string | null
 }
 export function FamilyShowcaseFeed(props: Props) {
-  // A newly authorized SSR page replaces its old seed even when the same SID remains active.
-  const scope = JSON.stringify([props.viewerId, props.sessionId, props.initialState])
-  const current = useRef({ scope })
-  if (current.current.scope !== scope) current.current = { scope }
+  // A fresh SSR response starts a new lifetime even when its serialized data is unchanged.
+  const current = useRef({
+    viewerId: props.viewerId,
+    sessionId: props.sessionId,
+    seed: props.initialState,
+    generation: 0,
+  })
+  if (
+    current.current.viewerId !== props.viewerId ||
+    current.current.sessionId !== props.sessionId ||
+    current.current.seed !== props.initialState
+  )
+    current.current = {
+      viewerId: props.viewerId,
+      sessionId: props.sessionId,
+      seed: props.initialState,
+      generation: current.current.generation + 1,
+    }
   const lifetime = current.current
   const isCurrent = useCallback(() => current.current === lifetime, [lifetime])
-  return <CurrentFeed key={scope} {...props} isCurrent={isCurrent} />
+  return <CurrentFeed key={lifetime.generation} {...props} isCurrent={isCurrent} />
 }
 
 function CurrentFeed({

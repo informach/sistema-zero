@@ -377,6 +377,40 @@
       "biome": "passed",
       "independentReview": "read-only, no confirmed defect",
       "productSourceChanged": false
+    },
+    {
+      "scope": "FAM90_root_integration",
+      "deliveryCommit": "bf9ab69f6893b491bc7817c943d8ad59838d4389",
+      "integratedCommit": "f8d78dc4d",
+      "sqlAndNativeAuthHub": {
+        "passed": 11,
+        "assertions": 43,
+        "files": 3,
+        "boundary": "49/100-repost cases and races use protocol Auth double; separate native TCP case uses actual Auth/Hub in owned GUIDs, names remain a double"
+      },
+      "coreBffDocumentRegression": {
+        "outerPassed": 7,
+        "outerAssertions": 42,
+        "files": 4,
+        "nestedCasesNotAdded": true
+      },
+      "identicalSsrSeedRefinement": {
+        "red": {
+          "passed": 7,
+          "failed": 1
+        },
+        "greenWithPresenter": {
+          "passed": 15,
+          "assertions": 42
+        },
+        "jsonReadAlreadyStarted": true,
+        "strictUiTargetTypecheck": "exit0",
+        "independentReview": "read-only confirmed root refinement",
+        "ssrNoLocalRegularProof": "no family RPC; unavailable, not a demonstrated Auth bypass"
+      },
+      "newDdl": false,
+      "newEnv": false,
+      "newPrice": false
     }
   ],
   "ci": [
@@ -636,8 +670,8 @@
     "core89Fixture": "RED exit2 reproduced; typed contract fix GREEN exit0; tests2/assertions11 unchanged"
   },
   "cloudCurrent": {
-    "codeHead": "6ea991d1325df8a5e0f4c1fc0e1dc2e52325c166",
-    "status": "awaiting_FAM90_and_qualified_fiscal_test_correction_in_next_composition",
+    "codeHead": "f8d78dc4d",
+    "status": "FAM90_integrated_with_root_ssr_refinement_awaiting_final_publication_and_CI",
     "deploymentApproved": false
   },
   "lastExternalReceivedHead": "282ce54753f30c0f2b36e07c0212d2480a279e18"
