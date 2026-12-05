@@ -7,6 +7,7 @@ import {
   createCheckScope,
   isProCheckProject,
   prepareClassicCheckDocument,
+  prepareClassicExecutionIdentity,
   proCheckBinaries,
   proCheckSourceFiles,
 } from '@sistemazero/studio/server-check'
@@ -71,20 +72,8 @@ export function createStudioRuntimeChecker(
   const executionIdOf = (requester: string) =>
     `check-${createHash('sha256').update(requester).digest('hex').slice(0, 40)}`
 
-  async function prepareClassic(project: unknown) {
+  async function run(input: ProjectExecutionCheckInput): Promise<ProjectExecutionCheckOutput> {
     const scope = createCheckScope()
-    try {
-      return { scope, document: await prepareClassicCheckDocument(project, scope) }
-    } catch {
-      throw new ValidationError('Não consegui abrir este projeto para testar.')
-    }
-  }
-
-  async function run(
-    input: ProjectExecutionCheckInput,
-    classic?: { scope: string; document: string },
-  ): Promise<ProjectExecutionCheckOutput> {
-    const scope = classic?.scope ?? createCheckScope()
     const executionId = executionIdOf(input.requester)
     let body: Record<string, unknown>
     if (input.kind === 'pro') {
@@ -107,12 +96,17 @@ export function createStudioRuntimeChecker(
         screenshots: input.screenshots === true,
       }
     } else {
-      const prepared = classic ?? (await prepareClassic(input.project))
+      let document: string
+      try {
+        document = await prepareClassicCheckDocument(input.project, scope)
+      } catch {
+        throw new ValidationError('Não consegui abrir este projeto para testar.')
+      }
       body = {
         mode: 'classic',
         executionId,
-        scope: prepared.scope,
-        document: prepared.document,
+        scope,
+        document,
         objectives: input.objectives,
         screenshots: input.screenshots === true,
       }
@@ -210,17 +204,19 @@ export function createStudioRuntimeChecker(
       // A captura é só da equipe e pesa até 3 MB: esse pedido vai sempre ao executor e não entra no
       // cache, que guarda só os resultados da verificação da criança.
       if (input.screenshots) return run(input)
-      // Compile and validate before cache lookup. Only identical executable documents
-      // share a native run; timestamps and Blockly layout do not change that document.
-      const classic = input.kind === 'classic' ? await prepareClassic(input.project) : undefined
-      const identity = classic
-        ? {
-            requester: input.requester,
-            document: classic.document.replaceAll(classic.scope, '__sz-cache-scope'),
-          }
-        : input.project
-      // The random scope is generated after the captured project and is never known
-      // to its code. Canonicalization affects hashing only, never the executed bytes.
+      let identity: unknown = input.project
+      let capturedInput = input
+      if (input.kind === 'classic') {
+        try {
+          // Validate and capture before the lookup. Saved-at and Blockly layout
+          // do not change the executable, while code, resources and rules do.
+          const prepared = await prepareClassicExecutionIdentity(input.project)
+          capturedInput = { ...input, project: prepared.project }
+          identity = { requester: input.requester, executable: prepared.fingerprint }
+        } catch {
+          throw new ValidationError('Não consegui abrir este projeto para testar.')
+        }
+      }
       const key = createHash('sha256')
         .update(
           stableJson({
@@ -235,7 +231,7 @@ export function createStudioRuntimeChecker(
       if (cached && now() - cached.at < ttl) return cached.value
       const pending = inFlight.get(key)
       if (pending) return pending
-      const task = run(input, classic)
+      const task = run(capturedInput)
         .then((value) => {
           cache.delete(key)
           cache.set(key, { at: now(), value })

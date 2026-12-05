@@ -73,14 +73,16 @@ describe('o adaptador do studio-runtime', () => {
 
   test('dois pedidos iguais ao mesmo tempo dividem uma ida', async () => {
     let release: (() => void) | undefined
+    const entered = Promise.withResolvers<void>()
     const ctx = setup(
       () =>
         new Promise<Response>((resolve) => {
           release = () => resolve(ok())
+          entered.resolve()
         }),
     )
     const both = Promise.all([ctx.run(), ctx.run()])
-    await Bun.sleep(5)
+    await entered.promise
     release?.()
     await both
     expect(ctx.bodies).toHaveLength(1)
@@ -349,4 +351,19 @@ test('o documento 3D oficial também é idêntico após somente salvar novamente
   await ctx.run(false, later)
   expect(ctx.bodies).toHaveLength(1)
   expect(String(ctx.bodies[0]?.document)).toContain('SZGame3D')
+})
+
+test('a impressão e a execução usam a mesma cópia mesmo se o chamador editar durante o preparo', async () => {
+  const current = createEmptyProject('captured-program', 'Jogo')
+  current.files['script.js'] = 'console.log("ANTES")'
+  const preserved = { ...current, files: { ...current.files } }
+  const ctx = setup((body) => ok(String(body.document).includes('ANTES')))
+  const run = (value: unknown) =>
+    ctx.checker.check({ requester: 'u1', kind: 'classic', project: value, objectives: [objective] })
+  const pending = run(current)
+  current.files['script.js'] = 'console.log("DEPOIS")'
+  expect((await pending).results[0]?.passed).toBe(true)
+  expect((await run(current)).results[0]?.passed).toBe(false)
+  expect((await run(preserved)).results[0]?.passed).toBe(true)
+  expect(ctx.bodies).toHaveLength(2)
 })
