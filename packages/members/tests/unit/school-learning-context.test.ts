@@ -4,7 +4,6 @@ import {
   AccountSessionLearningStorageContextSchema,
   ResolvedSchoolLearningScopeSchema,
   type SchoolLearningScopeRequest,
-  SchoolLearningScopeSchema,
   SchoolLearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'

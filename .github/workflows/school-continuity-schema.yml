@@ -42,7 +42,21 @@ jobs:
             if (new Bun.CryptoHasher("sha256").update(bytes).digest("hex") !== "4f0a9a49f7ff6e2620276cf70d2283e505156b47d5b10cd7aa82666820c23f49") throw new Error("Unexpected candidate SQL");
             fs.writeFileSync(process.env.RUNNER_TEMP + "/school-journal-before-drop.json", JSON.stringify(journal));
           '
-          printf '\r' | timeout 25s script -q -c 'bun --no-env-file node_modules/drizzle-kit/bin.cjs drop --config=drizzle.config.ts' /dev/null
+          python3 -m venv "$RUNNER_TEMP/escola-cli-pty"
+          "$RUNNER_TEMP/escola-cli-pty/bin/pip" install --disable-pip-version-check pexpect==4.9.0
+          "$RUNNER_TEMP/escola-cli-pty/bin/python" - <<'PY'
+          import pexpect, sys
+          child = pexpect.spawn('bun', ['--no-env-file', 'node_modules/drizzle-kit/bin.cjs', 'drop', '--config=drizzle.config.ts'], encoding='utf-8', timeout=30)
+          child.logfile = sys.stdout
+          child.expect('Please select migration to drop:')
+          child.expect('0265_school_storage_origin')
+          child.send('\r')
+          child.expect('migration successfully dropped')
+          child.expect(pexpect.EOF)
+          child.close()
+          if child.exitstatus != 0:
+              raise RuntimeError('Official drop did not exit successfully')
+          PY
           bun --no-env-file -e '
             const fs = await import("node:fs");
             const before = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/school-journal-before-drop.json", "utf8"));
