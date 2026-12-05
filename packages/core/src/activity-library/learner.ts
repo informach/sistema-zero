@@ -7,6 +7,7 @@ import {
 } from './content'
 import { ActivityProjectRefSchema } from './materials'
 import { ActivityLevelRangeSchema } from './record'
+import { ActivityVariantStudioSchema } from './studio-config'
 
 const variant = ActivityVariantSchema.unwrap().shape
 const step = ActivityStepSchema.unwrap().shape
@@ -45,6 +46,8 @@ export const LearnerActivityContentSchema = z
       .max(40)
       .readonly(),
     baseline: ActivityProjectRefSchema,
+    /** O Estúdio da variante (paleta, extensões, montador); ausente = o Estúdio de sempre. */
+    studio: ActivityVariantStudioSchema.optional(),
     steps: z
       .array(
         z
@@ -86,6 +89,7 @@ export function toLearnerActivityContent(
     objectives: content.objectives.map(({ id, observableResult }) => ({ id, observableResult })),
     criteria: content.criteria.map(({ id, statement }) => ({ id, statement })),
     baseline: selected.baseline,
+    ...(selected.studio ? { studio: selected.studio } : {}),
     steps: selected.steps.map(
       ({ id, title, learnerDocument, workspace, criterionIds, assets }) => ({
         id,

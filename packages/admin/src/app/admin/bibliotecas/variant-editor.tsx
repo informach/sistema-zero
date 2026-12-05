@@ -29,6 +29,7 @@ import {
   type ProjectRef,
   ProjectRefField,
 } from './activity-fields'
+import { VariantStudioFields } from './variant-studio-fields'
 
 type Option = { value: string; label: string }
 type WorkspaceKind = 'none' | 'project' | 'playtest' | 'reflection'
@@ -291,6 +292,19 @@ export function VariantEditor({
             />
           </fieldset>
         </div>
+
+        {!variant.baseline || variant.baseline.tool === 'studio' ? (
+          <VariantStudioFields
+            variantId={variant.id}
+            value={variant.studio}
+            disabled={disabled}
+            onChange={(studio) =>
+              onChange((next) => {
+                next.studio = studio
+              })
+            }
+          />
+        ) : null}
 
         <div className="space-y-3">
           <p className="text-sm font-medium">Etapas</p>

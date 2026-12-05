@@ -442,6 +442,7 @@ function CurrentDemoClient({ viewerId, child, revisionId, variantId, backHref }:
                 source={source}
                 readOnly={!demo.capabilities.canEdit}
                 readOnlyText="Somente consulta: o prazo para editar este trabalho terminou."
+                studio={demo.content.studio}
                 idleText="O que você fizer fica salvo na sua conta enquanto trabalha."
                 onRevision={(revision) => onRevision(demo.demoId, step.id, revision)}
                 onConflict={() => setConflict(true)}

@@ -1,5 +1,6 @@
 'use client'
 
+import type { ActivityVariantStudio } from '@sistemazero/core/activity-library'
 import { StudioProjectPlayer } from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
@@ -28,6 +29,8 @@ export type ActivityProjectSource = Readonly<{
 type ActivityStudioEditorProps = Readonly<{
   source: ActivityProjectSource
   readOnly: boolean
+  /** O Estúdio da variante: degrau, blocos e extensões permitidos, montador por cartões. */
+  studio?: ActivityVariantStudio
   readOnlyText?: string
   idleText?: string
   onRevision: (saved: SavedProject) => void
@@ -53,6 +56,7 @@ export function ActivityStudioEditor(props: ActivityStudioEditorProps) {
 function CurrentActivityStudioEditor({
   source,
   readOnly,
+  studio,
   readOnlyText = 'Só para ver: esta tentativa já foi encerrada.',
   idleText = 'Seu projeto é salvo enquanto você trabalha.',
   onRevision,
@@ -183,7 +187,7 @@ function CurrentActivityStudioEditor({
           initialProject={initial}
           editingAccess={readOnly ? 'observer' : 'author'}
           autoRun={!readOnly}
-          features={{ preview: !readOnly, extensions: false, professional: false, terminal: false }}
+          {...studioCuration(studio, readOnly)}
           persistence={persistence}
           blockUnloadWhenDirty={false}
         />
@@ -192,12 +196,33 @@ function CurrentActivityStudioEditor({
   )
 }
 
+/**
+ * O que a variante fixa no Estúdio (Jogo de Treino). Sem configuração, o Estúdio de sempre: paleta
+ * inteira e só as extensões que o projeto já traz. Com `allowExtensions`, o painel de extensões
+ * abre só com elas (o Estúdio recusa abrir projeto com extensão fora da lista).
+ */
+export function studioCuration(studio: ActivityVariantStudio | undefined, readOnly = false) {
+  return {
+    features: {
+      preview: !readOnly,
+      extensions: Boolean(studio?.allowExtensions?.length),
+      professional: false,
+      terminal: false,
+    },
+    ...(studio?.level ? { level: studio.level } : {}),
+    ...(studio?.allowBlocks ? { allowBlocks: studio.allowBlocks } : {}),
+    ...(studio?.allowExtensions ? { allowExtensions: studio.allowExtensions } : {}),
+    assembler: studio?.assembler === true,
+  } as const
+}
+
 /** O Estúdio da tentativa da criança (P1-11), pelo cliente do player. */
 export function ActivityStudioWorkspace({
   attemptId,
   stepId,
   api,
   readOnly,
+  studio,
   onRevision,
   onConflict,
 }: ActivityWorkspaceProps) {
@@ -214,6 +239,7 @@ export function ActivityStudioWorkspace({
     <ActivityStudioEditor
       source={source}
       readOnly={readOnly}
+      studio={studio}
       onRevision={onRevision}
       onConflict={onConflict}
     />

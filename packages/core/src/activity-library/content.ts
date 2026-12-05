@@ -13,6 +13,7 @@ import {
   ProfessionalActivityGuideRefSchema,
 } from './materials'
 import { ActivityCurricularPracticeSchema, ActivityRecordSchema } from './record'
+import { ActivityVariantStudioSchema } from './studio-config'
 import { ActivityStudioObjectivesSchema } from './studio-objectives'
 
 const title = z.string().trim().min(1).max(160)
@@ -90,8 +91,16 @@ export const ActivityVariantSchema = z
     steps: z.array(ActivityStepSchema).min(2).max(64).readonly(),
     /** Objetivos do Estúdio conferidos pelos critérios `native_check` (P1-11 F3). */
     studioObjectives: ActivityStudioObjectivesSchema.optional(),
+    /** O Estúdio da variante: paleta, extensões e montador (Jogo de Treino). */
+    studio: ActivityVariantStudioSchema.optional(),
   })
   .superRefine((variant, ctx) => {
+    if (variant.studio && variant.baseline.tool !== 'studio')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['studio'],
+        message: 'A configuração do Estúdio só vale para um projeto base do Estúdio.',
+      })
     if (variant.baseline.tool !== variant.solution.tool)
       ctx.addIssue({
         code: 'custom',

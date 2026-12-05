@@ -5,6 +5,7 @@ import type {
   ActivityPlayerView,
   ActivityStage,
 } from '@sistemazero/core/activity-attempts'
+import type { ActivityVariantStudio } from '@sistemazero/core/activity-library'
 import { Button } from '@sistemazero/ui/button'
 import {
   type ComponentType,
@@ -26,6 +27,8 @@ export type ActivityWorkspaceProps = Readonly<{
   tool: 'studio' | 'pinta' | 'molda' | 'pensa'
   api: ActivityPlayerApi
   readOnly: boolean
+  /** O Estúdio da variante (paleta, extensões e montador do Jogo de Treino); ausente = o de sempre. */
+  studio?: ActivityVariantStudio
   /** Revisão carregada ou salva por último (o que a conferência e o jogar usam). */
   onRevision: (saved: SavedProject) => void
   onConflict: () => void
@@ -280,6 +283,7 @@ export function ActivityPlayer({
                   tool={workspace.tool}
                   api={api}
                   readOnly={!open}
+                  studio={view.content.studio}
                   onRevision={(revision) => onRevision(step.id, revision)}
                   onConflict={() => setConflict(true)}
                 />

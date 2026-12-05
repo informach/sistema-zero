@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Bibliotecas: Estúdio desta variante (Jogo de Treino, 05/12/2026)
+
+`VariantStudioFields` (`app/admin/bibliotecas/variant-studio-fields.tsx`), no editor da variante
+depois dos objetivos e só sem projeto base ou com base do Estúdio: "Paleta" ("Paleta inteira" + os
+6 degraus de `ACTIVITY_STUDIO_LEVEL_LABELS`), "Montador por cartões", "Blocos sempre à vista" e
+"Extensões que a criança pode usar" (uma por linha, `LinesField`). Cada mudança passa por
+`changeVariantStudio` (`lib/activity-library.ts`), que tira listas vazias e devolve `undefined`
+quando nada foi escolhido (o campo some do conteúdo). ⚠️ A dica do campo avisa: `allowExtensions`
+precisa trazer todas as extensões do projeto de partida, senão o Estúdio não o abre. Teste:
+`tests/activity-variant-studio-fields.test.tsx`.
+
 ## Bibliotecas: ficha da atividade (Etapa 3, 05/12/2026)
 
 `ActivityRecordEditor` (`app/admin/bibliotecas/activity-record-editor.tsx`), o cartão "Ficha" do

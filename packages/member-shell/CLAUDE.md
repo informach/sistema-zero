@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Estúdio da variante no player (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`ActivityStudioEditor` e `ActivityStudioWorkspace` recebem `studio?: ActivityVariantStudio` (o player
+passa `view.content.studio`; o "Experimentar como adulto" do Família, `demo.content.studio`).
+`studioCuration(studio, readOnly)` monta as props do `<Studio>`: `features` (prévia só fora do modo
+leitura, painel de extensões só com `allowExtensions`, nunca profissional nem terminal), `level`,
+`allowBlocks`, `allowExtensions` e `assembler`. Sem `studio`, o Estúdio de sempre. `editingAccess` e
+`autoRun` continuam fora do `studioCuration`. Prova: os dois casos novos em
+`tests/fixtures/activity-studio-editor-source.fixture.tsx` (a contagem do
+`activity-studio-editor-source.test.ts` sobe junto com a fixture).
+
 ## "Experimentar como adulto" no BFF e no Estúdio (proposta Família, Etapa 3, 05/12/2026)
 
 - **BFF** (`createGuardianLibraryRoutes({session, gateway, storage})`, agora com o bucket):
