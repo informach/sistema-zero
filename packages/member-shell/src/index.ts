@@ -22,6 +22,7 @@ import { createPintaCausalRoutes } from './routes/pinta-causal'
 import { createPintaPaletteWrites } from './routes/pinta-palette-writes'
 import { createPintaRecoveryHelpRoutes } from './routes/pinta-recovery-help'
 import { createPrivateNarrationRoutes } from './routes/private-narration'
+import { createSchoolTabletRoutes } from './routes/school-tablet'
 import { createStudioRoutes } from './routes/studio'
 import { createStudioAiReconcileRoutes } from './routes/studio-ai-reconcile'
 import { createStudioBuilderRoutes } from './routes/studio-builder'
@@ -44,6 +45,7 @@ import { createFamilyPlanAccountReads } from './server/family-plan-reads'
 import { createFamilyPlanReads } from './server/family-plans'
 import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
+import { createSchoolTabletModule } from './server/school-tablet'
 import { createSessionModule } from './server/session'
 import { createStudyAccessClient } from './server/study-access'
 
@@ -87,6 +89,9 @@ export function createShell(cfg: ShellConfig) {
   const session = createSessionModule(cookies, paletteCookie, cfg.audience)
   const gateway = createGatewayModule(session, { app: cfg.app })
   const study = createStudyAccessClient(cfg.cookieBase, gateway)
+  // Lote K (Sistema Zero Escola): o tablet da escola, com cookies próprios fora da sessão do app.
+  // Só o Kids reexporta as rotas (`/api/escola/*`); nos outros apps elas nem existem.
+  const schoolTablet = createSchoolTabletModule(cfg.cookieBase)
   const auth = createAuthClient(gateway)
   const members = createMembersClient(gateway, { audience: cfg.audience })
   const payments = createPaymentsClient(gateway)
@@ -106,6 +111,7 @@ export function createShell(cfg: ShellConfig) {
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),
     ...createStudyAccessRoutes({ session, gateway, study }),
+    ...createSchoolTabletRoutes({ tablet: schoolTablet }),
     ...createShellRoutes({
       session,
       gateway,
@@ -155,6 +161,7 @@ export function createShell(cfg: ShellConfig) {
     session,
     gateway,
     study,
+    schoolTablet,
     auth,
     members,
     payments,

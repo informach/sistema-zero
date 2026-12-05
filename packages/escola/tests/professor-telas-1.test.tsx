@@ -90,6 +90,29 @@ describe('A3: P1 Minhas turmas', () => {
     ).toEqual([`/turmas/${data.T5A}/aula`, `/turmas/${data.T5B}/aula`])
   })
 
+  test('lote K: o chamado do tablet aparece à parte em "Pede sua atenção"', () => {
+    render(
+      <MinhasTurmasView
+        data={{
+          today: 'Terça, 9 de março',
+          personName: 'Paula',
+          schoolName: null,
+          cards: [{ klass: data.myClasses[1] as never, activity: data.open5B, summary: null }],
+          attention: teacherAttention({
+            items: [{ activity: data.open5B, unreadMessages: 2, helpCalls: 1, toLook: 0 }],
+          }),
+          attentionPartial: false,
+          before: null,
+          formation: null,
+        }}
+      />,
+    )
+    expect(has('1 aluno chamou você pelo tablet')).toBe(true)
+    expect(link('Ver quem chamou')).toBe(`/atividades/${data.ATIVIDADE_5B}`)
+    // O outro recado sem ler continua na linha dos recados (o chamado não conta duas vezes).
+    expect(has('1 recado de aluno para ler')).toBe(true)
+  })
+
   // Revisão da A4: a aula travada pela anterior (o 423 do Members) não abre direto; o botão leva ao
   // curso, que mostra a ordem e a aula que abre agora.
   test('revisão da A4: a aula de antes que ainda não abre leva ao curso, não à aula', () => {

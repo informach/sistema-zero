@@ -194,9 +194,9 @@ export const results5A: SchoolActivityResultsView = {
  */
 export const attention: SchoolTeacherAttentionView = {
   items: [
-    { activity: open5A, unreadMessages: 0, toLook: 1 },
-    { activity: open5B, unreadMessages: 1, toLook: 0 },
-    { activity: ended5B, unreadMessages: 2, toLook: 0 },
+    { activity: open5A, unreadMessages: 0, helpCalls: 0, toLook: 1 },
+    { activity: open5B, unreadMessages: 1, helpCalls: 0, toLook: 0 },
+    { activity: ended5B, unreadMessages: 2, helpCalls: 0, toLook: 0 },
   ],
   progressUnavailable: false,
 }
@@ -250,6 +250,7 @@ export const thread: SchoolThreadView = {
     {
       id: id('7', 2),
       author: 'professor',
+      kind: 'recado',
       authorName: 'Paula Ribeiro',
       body: 'Boa pergunta! O que o jogo precisa esquecer quando recomeça? Testa sem a chave e me conta.',
       createdAt: '2027-03-10T14:02:00.000Z',
@@ -258,6 +259,7 @@ export const thread: SchoolThreadView = {
     {
       id: id('7', 1),
       author: 'aluno',
+      kind: 'recado',
       authorName: 'Theo Almeida Costa',
       body: 'Professora, o farol acende, mas não apaga quando eu começo de novo.',
       createdAt: '2027-03-10T13:38:00.000Z',

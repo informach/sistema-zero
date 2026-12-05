@@ -37,6 +37,8 @@ export interface MinhasTurmasData {
   attention: {
     toLook: { count: number; activityId: string; label: string }[]
     unread: { count: number; activityId: string; label: string }[]
+    /** Lote K: os chamados do tablet ("Chamar a professora") que ainda não foram lidos. */
+    help?: { count: number; activityId: string; label: string }[]
   } | null
   /** Os trabalhos para olhar de alguma atividade não carregaram (o Members não respondeu). */
   attentionPartial: boolean
@@ -66,6 +68,14 @@ const FAMILY_ONLY = [
 export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
   const subtitle = `${data.today} · suas turmas${data.schoolName ? ` na ${data.schoolName}` : ''}`
   const attention = [
+    ...(data.attention?.help ?? []).map((item) => ({
+      key: `ajuda-${item.activityId}`,
+      tone: 'recado' as const,
+      title: `${plural(item.count, 'aluno chamou', 'alunos chamaram')} você pelo tablet`,
+      text: item.label,
+      href: `/atividades/${item.activityId}`,
+      action: 'Ver quem chamou',
+    })),
     ...(data.attention?.toLook ?? []).map((item) => ({
       key: `olhar-${item.activityId}`,
       tone: 'check' as const,

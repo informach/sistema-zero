@@ -152,6 +152,25 @@ export async function publicAuthPost<T>(path: string, body: unknown): Promise<Ga
 }
 
 /**
+ * Lote K (Sistema Zero Escola): chamada ao gateway com um Bearer DADO (o token do tablet da escola,
+ * que mora no cookie próprio do tablet, fora da sessão do app). Sem refresh, sem prova `x-sz-session`
+ * e sem a conferência do Auth aqui: quem chama confere a sessão do crachá antes (`school-tablet.ts`)
+ * e a borda introspecta a sessão no Auth a cada pedido.
+ */
+export async function bearerGatewayFetch<T = unknown>(
+  path: string,
+  opts: CallOpts,
+  access: string,
+): Promise<GatewayResponse<T>> {
+  const res = await rawFetch(path, opts, access)
+  return {
+    status: res.status,
+    body: await readJson<T>(res),
+    ...(res.headers.get('retry-after') ? { retryAfter: res.headers.get('retry-after')! } : {}),
+  }
+}
+
+/**
  * Módulo de chamadas ao gateway parametrizado pelo módulo de SESSÃO do app (os
  * cookies de onde sai o Bearer e onde a rotação regrava os tokens).
  */

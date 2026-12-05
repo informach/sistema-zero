@@ -211,3 +211,44 @@ describe('regras puras do BFF Kids', () => {
       expect(safeStudyDestination(value)).toBe('/')
   })
 })
+
+describe('o tablet da escola no proxy (lote K)', () => {
+  test('/escola não pede a sessão do Kids; /api/escola não usa a prova da sessão do Kids', async () => {
+    recognizes([])
+    // A página do tablet passa sem sessão do Kids (ela confere a sessão do crachá sozinha).
+    const pagina = await proxy(new NextRequest('http://localhost/escola/entrar'))
+    expect(pagina.headers.get('location')).toBeNull()
+    // Com uma sessão de aluno do Kids esquecida no navegador, a prova da página do tablet (a sessão do
+    // crachá, outra) não vira 409 nem 403 no proxy: quem confere é o handler do tablet.
+    const sessionId = crypto.randomUUID()
+    const aluno = access({
+      kids: {
+        kind: 'student',
+        sessionId,
+        deviceId: crypto.randomUUID(),
+        grantId: crypto.randomUUID(),
+      },
+      pfl: { accountId: crypto.randomUUID(), name: 'Ana' },
+    })
+    const api = await proxy(
+      new NextRequest('http://localhost/api/escola/atividades/x/ajuda', {
+        method: 'POST',
+        headers: {
+          cookie: `kids_access=${aluno}; kids_refresh=r`,
+          origin: 'http://localhost',
+          'sec-fetch-site': 'same-origin',
+          'x-sz-session': crypto.randomUUID(),
+        },
+      }),
+    )
+    expect(api.status).toBe(200)
+    // A outra origem continua barrada (anti-CSRF de sempre).
+    const csrf = await proxy(
+      new NextRequest('http://localhost/api/escola/sair', {
+        method: 'POST',
+        headers: { origin: 'http://outro.site', 'sec-fetch-site': 'cross-site' },
+      }),
+    )
+    expect(csrf.status).toBe(403)
+  })
+})

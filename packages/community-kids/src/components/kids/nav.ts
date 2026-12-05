@@ -9,7 +9,10 @@ import {
   Compass,
   Home,
   Lightbulb,
+  ListChecks,
+  LogOut,
   type LucideIcon,
+  MessageCircle,
   MessagesSquare,
   Palette,
   Sparkles,
@@ -61,6 +64,15 @@ export const NAV_ITEMS: NavItem[] = [
   // (06/10 a 21/10). O item diz o que a coisa é, em par com o "Criar" logo abaixo. A página continua
   // sendo o mapa da Jornada do Criador.
   { href: '/cursos', label: 'Cursos', icon: Compass, backLabel: 'Voltar aos cursos' },
+  // Lote K (Sistema Zero Escola, K7): Para fazer, Minhas bibliotecas e Continuar numa parte só, com
+  // o "Da escola" separado. No celular fica fora da barra de baixo (as bibliotecas seguem em Cursos).
+  {
+    href: '/atividades',
+    label: 'Atividades',
+    icon: ListChecks,
+    backLabel: 'Voltar às atividades',
+    desktopOnly: true,
+  },
   {
     href: '/oficinas',
     label: 'Oficinas',
@@ -238,4 +250,60 @@ export function backToSection(pathname: string): { href: string; label: string }
     if (inside) return { href: item.href, label: item.backLabel }
   }
   return null
+}
+
+// ── Lote K: o menu do tablet da escola (sessão do crachá) ──────────────────────────────────────
+
+/** De onde vem a sessão que monta o menu: a criança em casa ou o aluno no tablet da escola. */
+export type KidsSessionKind = 'student' | 'school'
+
+/**
+ * O menu do tablet da escola (K2): só o que a escola oferece no tablet. Sem Criar livre, Oficinas,
+ * Arquipélago, Comunidade nem Meu espaço (a sessão do crachá não alcança nada disso na borda). As
+ * aulas da Jornada abrem pela atividade, então Cursos também fica de fora.
+ */
+export const SCHOOL_TABLET_NAV_ITEMS: NavItem[] = [
+  { href: '/escola', label: 'Início', icon: Home, backLabel: 'Voltar ao início' },
+  {
+    href: '/escola/atividades',
+    label: 'Atividades',
+    icon: ListChecks,
+    backLabel: 'Voltar às atividades',
+  },
+  {
+    href: '/escola/mural',
+    label: 'Mural da escola',
+    icon: Users,
+    backLabel: 'Voltar ao mural da escola',
+  },
+]
+
+/** O rodapé do menu do tablet: os Recados com a professora e o Sair (K4 e K6). */
+export const SCHOOL_TABLET_FOOTER_ITEMS: NavItem[] = [
+  {
+    href: '/escola/recados',
+    label: 'Recados',
+    icon: MessageCircle,
+    backLabel: 'Voltar aos recados',
+  },
+  { href: '/escola/sair', label: 'Sair', icon: LogOut, backLabel: 'Voltar' },
+]
+
+/** O menu de cada sessão: o da criança em casa (o de sempre) ou o reduzido do tablet da escola. */
+export function navItemsForSession(kind: KidsSessionKind): {
+  items: NavItem[]
+  footer: NavItem[]
+} {
+  return kind === 'school'
+    ? { items: SCHOOL_TABLET_NAV_ITEMS, footer: SCHOOL_TABLET_FOOTER_ITEMS }
+    : { items: NAV_ITEMS, footer: [HELP_NAV] }
+}
+
+/** O item aceso no menu do tablet (o Início só no endereço exato). */
+export function schoolTabletNavActive(pathname: string, href: string): boolean {
+  if (href === '/escola') return pathname === '/escola'
+  return (
+    underPrefix(pathname, href) ||
+    (href === '/escola/atividades' && underPrefix(pathname, '/escola/aula'))
+  )
 }

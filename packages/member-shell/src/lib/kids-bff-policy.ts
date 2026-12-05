@@ -21,9 +21,13 @@ export function kidsMayUseBff(
   const pathname = normalizePolicyPath(rawPath)
   if (!pathname) return false
   if (kidsBffRouteSkipsSessionProof(pathname, method)) return true
+  // Lote K: o tablet da escola (`/api/escola/*`) não usa a sessão do Kids: cada handler confere o
+  // aparelho e a sessão do crachá nos cookies próprios. Uma sessão do Kids esquecida no navegador
+  // não abre nem fecha nada lá.
   if (
     pathname.startsWith('/api/auth/') ||
     pathname.startsWith('/api/study/') ||
+    pathname.startsWith('/api/escola/') ||
     pathname === '/api/onboarding/events'
   )
     return true

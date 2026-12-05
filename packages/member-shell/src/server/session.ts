@@ -239,6 +239,61 @@ export async function verifyAccessTokenLocally(token: string): Promise<AccessVer
   }
 }
 
+/** A sessão do crachá da escola (E5), lida do access token do tablet (lote K). */
+export interface SchoolTabletClaims {
+  profileId: string
+  sessionId: string
+  deviceId: string
+  institutionId: string
+  badgeId: string
+  /** O fim do token (ISO): parado 10 minutos, a sessão acaba no servidor também. */
+  expiresAt: string
+}
+
+const PROFILE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/**
+ * Lote K (Sistema Zero Escola): a ÚNICA porta que aceita a sessão do crachá nos apps. Confere a
+ * assinatura, o prazo (exp incluso) e a forma: a claim `kids` da escola, o perfil no `sub`, sem
+ * `act`, `pfl`, `inst` nem `app` (o Auth emite o mínimo). `claimsToUser` continua recusando a sessão
+ * do crachá: nenhuma página nem rota do app a enxerga como sessão do Kids. Quem decide os dados é a
+ * borda, que confere a sessão no Auth a cada pedido; aqui é só para a tela e para não mandar um
+ * token vencido.
+ */
+export async function verifySchoolAccessToken(
+  token: string,
+): Promise<{ ok: true; claims: SchoolTabletClaims } | { ok: false; expired: boolean }> {
+  try {
+    const { payload } = await jwtVerify(token, verificationKey(), verifyOptions())
+    const kids = parseKidsSessionClaim(payload.kids)
+    if (
+      kids?.kind !== 'school' ||
+      typeof payload.sub !== 'string' ||
+      !PROFILE_ID.test(payload.sub) ||
+      payload.act !== undefined ||
+      payload.pfl !== undefined ||
+      payload.inst !== undefined ||
+      payload.app !== undefined ||
+      payload.status !== 'active' ||
+      typeof payload.exp !== 'number'
+    )
+      return { ok: false, expired: false }
+    return {
+      ok: true,
+      claims: {
+        profileId: payload.sub.toLowerCase(),
+        sessionId: kids.sessionId,
+        deviceId: kids.deviceId,
+        institutionId: kids.institutionId,
+        badgeId: kids.badgeId,
+        expiresAt: new Date(payload.exp * 1000).toISOString(),
+      },
+    }
+  } catch (err) {
+    return { ok: false, expired: err instanceof errors.JWTExpired }
+  }
+}
+
 /**
  * Módulo de sessão parametrizado pelos NOMES DE COOKIE do app (a única variação
  * real entre community e community-kids no BFF). O factory é chamado no wrapper

@@ -321,21 +321,28 @@ export function libraryUse(
 /**
  * O que pede a atenção (P1), pela conta do serviço das escolas (revisão da A3): os trabalhos para
  * olhar e os recados dos alunos sem ler, por atividade das turmas da pessoa (as abertas e as
- * encerradas com recado sem ler).
+ * encerradas com recado sem ler). Lote K: os chamados do tablet ("Chamar a professora") saem à
+ * parte; os outros recados sem ler ficam na linha dos recados (o serviço conta os dois juntos).
  */
 export function teacherAttention(view: Pick<SchoolTeacherAttentionView, 'items'>): {
   toLook: { count: number; activityId: string; label: string }[]
   unread: { count: number; activityId: string; label: string }[]
+  help: { count: number; activityId: string; label: string }[]
 } {
   const toLook: { count: number; activityId: string; label: string }[] = []
   const unread: { count: number; activityId: string; label: string }[] = []
-  for (const { activity, toLook: look, unreadMessages } of view.items) {
+  const help: { count: number; activityId: string; label: string }[] = []
+  for (const { activity, toLook: look, unreadMessages, helpCalls } of view.items) {
     const ended = activity.status === 'encerrada' ? ', encerrada' : ''
     const label = `${activity.content.title}, ${activity.className}${ended}.`
+    // O serviço anterior ao lote K não manda o campo: nenhum chamado.
+    const calls = Math.max(0, Math.min(unreadMessages, Number(helpCalls) || 0))
     if (look !== null && look > 0) toLook.push({ count: look, activityId: activity.id, label })
-    if (unreadMessages > 0) unread.push({ count: unreadMessages, activityId: activity.id, label })
+    if (calls > 0) help.push({ count: calls, activityId: activity.id, label })
+    if (unreadMessages - calls > 0)
+      unread.push({ count: unreadMessages - calls, activityId: activity.id, label })
   }
-  return { toLook, unread }
+  return { toLook, unread, help }
 }
 
 /**
@@ -396,12 +403,12 @@ export function formationFocus(
 // ── Os recados (P8) ─────────────────────────────────────────────────────────────────────────
 
 /**
- * O lote K faz do "Chamar a professora" um recado marcado na mesma conversa da atividade. Enquanto o
- * serviço das escolas não tiver o marcador (`SchoolMessageView` ainda não tem), nenhum recado é
- * marcado; a tela já mostra o recado marcado de outro jeito (`data-kind="ajuda"`).
+ * Lote K: o "Chamar a professora" do tablet é um recado do aluno marcado (`kind: 'ajuda'`) na mesma
+ * conversa da atividade. A tela mostra o recado marcado de outro jeito (`data-kind="ajuda"`). O
+ * serviço anterior ao lote K não manda o campo: nenhum recado é marcado.
  */
 export function isHelpCall(message: SchoolMessageView): boolean {
-  return (message as SchoolMessageView & { kind?: unknown }).kind === 'ajuda'
+  return message.kind === 'ajuda' && message.author === 'aluno'
 }
 
 /** Os recados na ordem da conversa (o serviço manda os mais novos primeiro). */

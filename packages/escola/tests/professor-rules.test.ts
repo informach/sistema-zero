@@ -151,10 +151,35 @@ describe('A3: o início, a formação, os recados e as datas', () => {
       { count: 1, activityId: data.ATIVIDADE_5B, label: 'A luz do farol, 5º B.' },
       { count: 2, activityId: data.ENCERRADA_5B, label: 'A chave muda o curso, 5º B, encerrada.' },
     ])
+    expect(attention.help).toEqual([])
     // Sem a leitura do Members (`toLook: null`), nenhum trabalho inventado.
     expect(
-      t.teacherAttention({ items: [{ activity: data.open5A, unreadMessages: 0, toLook: null }] }),
-    ).toEqual({ toLook: [], unread: [] })
+      t.teacherAttention({
+        items: [{ activity: data.open5A, unreadMessages: 0, helpCalls: 0, toLook: null }],
+      }),
+    ).toEqual({ toLook: [], unread: [], help: [] })
+  })
+
+  test('lote K: o chamado do tablet sai à parte e não conta de novo como recado', () => {
+    const attention = t.teacherAttention({
+      items: [
+        { activity: data.open5B, unreadMessages: 3, helpCalls: 1, toLook: 0 },
+        // Só o chamado: nenhuma linha de recado.
+        { activity: data.ended5B, unreadMessages: 1, helpCalls: 1, toLook: 0 },
+      ],
+    })
+    expect(attention.help).toEqual([
+      { count: 1, activityId: data.ATIVIDADE_5B, label: 'A luz do farol, 5º B.' },
+      { count: 1, activityId: data.ENCERRADA_5B, label: 'A chave muda o curso, 5º B, encerrada.' },
+    ])
+    expect(attention.unread).toEqual([
+      { count: 2, activityId: data.ATIVIDADE_5B, label: 'A luz do farol, 5º B.' },
+    ])
+    // O serviço anterior ao lote K (sem o campo): nenhum chamado, os recados de sempre.
+    const antigo = t.teacherAttention({
+      items: [{ activity: data.open5B, unreadMessages: 2, toLook: 0 } as never],
+    })
+    expect([antigo.help, antigo.unread.map((i) => i.count)]).toEqual([[], [2]])
   })
 
   test('revisão da A3: os certificados da formação pelo curso; sem o id, pelo slug da emissão', () => {
@@ -197,7 +222,10 @@ describe('A3: o início, a formação, os recados e as datas', () => {
     const [message] = data.thread.messages
     if (!message) throw new Error('fixture')
     expect(t.isHelpCall(message)).toBe(false)
-    expect(t.isHelpCall({ ...message, kind: 'ajuda' } as never)).toBe(true)
+    expect(t.isHelpCall({ ...message, author: 'aluno', kind: 'ajuda' })).toBe(true)
+    // A professora nunca "chama"; o recado sem o campo (serviço anterior) não é marcado.
+    expect(t.isHelpCall({ ...message, author: 'professor', kind: 'ajuda' })).toBe(false)
+    expect(t.isHelpCall({ ...message, kind: undefined } as never)).toBe(false)
   })
 
   test('o dia da semana e a hora de São Paulo', () => {

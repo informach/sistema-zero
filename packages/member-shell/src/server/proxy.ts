@@ -165,10 +165,13 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       const kids = parseKidsSessionClaim(payload.kids)
       // Também protege handlers S2S/HMAC, que não passam pelo fetch autenticado do Gateway.
       // As entradas públicas e transições conferem seus próprios contratos no handler.
+      // Lote K: `/api/escola/*` é do tablet da escola, com a sessão do crachá e a prova próprias
+      // (cookies fora da sessão do Kids); a prova da sessão do Kids não vale lá.
       if (
         kids &&
         !pathname.startsWith('/api/auth/') &&
         !pathname.startsWith('/api/study/') &&
+        !pathname.startsWith('/api/escola/') &&
         !kidsBffRouteSkipsSessionProof(pathname, req.method)
       ) {
         const expected = req.headers.get('x-sz-session')
