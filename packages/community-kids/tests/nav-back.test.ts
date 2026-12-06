@@ -45,8 +45,8 @@ describe('backToSection', () => {
   it('toda seção com página interna devolve a própria frase de voltar', () => {
     // O Início não tem páginas internas (a raiz só casa exata), então fica de fora.
     const secoes = NAV_ITEMS.filter((item) => item.href !== '/')
-    // Lote K: Atividades (K7) entrou depois de Cursos.
-    expect(secoes.length).toBe(7) // Cursos, Atividades, Oficinas, Arquipélago, Criar, Comunidade, Meu espaço
+    // Lote K: Atividades (K7) entrou depois de Cursos e Oficinas.
+    expect(secoes.length).toBe(7) // Cursos, Oficinas, Atividades, Arquipélago, Criar, Comunidade, Meu espaço
     for (const item of secoes) {
       expect(backToSection(`${item.href}/interna`)).toEqual({
         href: item.href,

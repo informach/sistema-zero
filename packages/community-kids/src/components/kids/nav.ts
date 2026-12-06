@@ -64,20 +64,23 @@ export const NAV_ITEMS: NavItem[] = [
   // (06/10 a 21/10). O item diz o que a coisa é, em par com o "Criar" logo abaixo. A página continua
   // sendo o mapa da Jornada do Criador.
   { href: '/cursos', label: 'Cursos', icon: Compass, backLabel: 'Voltar aos cursos' },
-  // Lote K (Sistema Zero Escola, K7): Para fazer, Minhas bibliotecas e Continuar numa parte só, com
-  // o "Da escola" separado. No celular fica fora da barra de baixo (as bibliotecas seguem em Cursos).
-  {
-    href: '/atividades',
-    label: 'Atividades',
-    icon: ListChecks,
-    backLabel: 'Voltar às atividades',
-    desktopOnly: true,
-  },
+  // As Oficinas ao vivo vêm logo depois de Cursos (a regra da frente das Oficinas).
   {
     href: '/oficinas',
     label: 'Oficinas',
     icon: CalendarDays,
     backLabel: 'Voltar às oficinas',
+    desktopOnly: true,
+  },
+  // Lote K (Sistema Zero Escola, K7): Para fazer, Minhas bibliotecas e Continuar numa parte só, com
+  // o "Da escola" separado. No celular fica fora da barra de baixo (as bibliotecas seguem em Cursos).
+  // Fica depois das Oficinas (junção de 06/12): o canvas do K7 a punha antes, e a ordem das
+  // Oficinas, já testada pela outra frente, ficou.
+  {
+    href: '/atividades',
+    label: 'Atividades',
+    icon: ListChecks,
+    backLabel: 'Voltar às atividades',
     desktopOnly: true,
   },
   {

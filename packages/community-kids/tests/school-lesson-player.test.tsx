@@ -254,3 +254,55 @@ test('C3: o perfil de origem da escola continua com o editor (sem o texto do per
   await screen.findByRole('button', { name: 'Concluir aula' })
   expect(screen.queryAllByText(/Com o seu perfil da família/).length).toBe(0)
 })
+
+test('C2: a aula da prova do navegador, com o mesmo BFF falso, vai da parte do texto ao quiz', async () => {
+  // A aula e o BFF falso de `tests/escola-aula-browser.mjs`. Aula sem partes de autor: o player
+  // monta "texto" e "Faça o quiz" (duas partes), e o quiz abre pela apresentação ("Começar!").
+  const { LESSON, schoolTabletApi } = await import('./fixtures/school-tablet-runner.mjs')
+  const posts: { method: string; path: string; session: string | null }[] = []
+  const api = schoolTabletApi(posts)
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), 'http://kids.test')
+      const raw = typeof init?.body === 'string' ? init.body : ''
+      const request = {
+        method: init?.method ?? 'GET',
+        headers: { 'x-sz-session': new Headers(init?.headers).get('x-sz-session') ?? undefined },
+        async *[Symbol.asyncIterator]() {
+          if (raw) yield raw
+        },
+      }
+      return new Promise<Response>((resolve) => {
+        void api(request, url, (body: unknown, status = 200) =>
+          resolve(Response.json(body, { status })),
+        )
+      })
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  mount(LESSON)
+  await waitFor(() =>
+    expect(screen.queryAllByText('O farol acende quando a chave está com você.').length > 0).toBe(
+      true,
+    ),
+  )
+  expect(screen.queryAllByText('Quando o farol acende?').length).toBe(0)
+  fireEvent.click(await screen.findByRole('button', { name: 'Próxima parte' }))
+  await waitFor(() => expect(screen.queryAllByText('Hora do desafio!').length > 0).toBe(true))
+  const concluir = screen.getByRole('button', { name: 'Concluir aula' }) as HTMLButtonElement
+  expect(concluir.disabled).toBe(true)
+  expect(screen.queryAllByText('Passe no quiz da aula para concluir').length > 0).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Começar!' }))
+  await waitFor(() => expect(screen.queryAllByText('Quando o farol acende?').length > 0).toBe(true))
+  // A troca de parte foi gravada pelo BFF do crachá, com a prova da sessão.
+  expect(
+    posts.some(
+      (post) =>
+        post.method === 'POST' &&
+        post.path === `/api/escola/membros/lessons/${AULA}/navigation` &&
+        post.session === SESSAO,
+    ),
+  ).toBe(true)
+  expect(posts.every((post) => post.session === SESSAO)).toBe(true)
+  expect(posts.some((post) => post.path.startsWith('/api/members/'))).toBe(false)
+})

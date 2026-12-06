@@ -3616,3 +3616,14 @@ Eram 80 erros de tipo. O comportamento não muda.
   (66) e Auth `school-access` (27), cada um num banco novo; Biome nos arquivos mexidos.
 - O fixture de navegador `school-tablet-browser.tsx` só roda no CI. A prova dos tipos é a próxima
   rodada do CI: o `typecheck` e o `next build` não rodam na máquina.
+- **Junção da origin/staging (CI 47605982507 e 47607321933).** Members: o catálogo pede
+  `adultJourneyReading` na porta estreita; a atividade da biblioteca só aceita a sessão de estudo da
+  conta (`AccountSessionLearningStorageContext`, com ator e família), e o crachá da escola, outro
+  principal, não entra; a prova do guardião usa a `journeyAuthority` no lugar do `courseAccess`; as
+  chaves dos pais do E6 levam `liveVoice` e `liveChat`. Kids: a prova da aula no tablet passa pela
+  parte "Faça o quiz" e pelo "Começar!" (a aula sem partes de autor sempre teve as duas partes; a
+  prova nunca tinha rodado) e, quando falha, imprime o texto visível e os pedidos sem rota do BFF
+  falso; o `school-exit` lê o roteador do contexto (no CI, o `useRouter` sem contexto de outro
+  arquivo vazava); no menu de casa, Oficinas fica logo depois de Cursos (a regra testada da frente
+  das Oficinas) e Atividades vem em seguida, ao contrário do canvas do K7.
+

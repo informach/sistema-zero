@@ -27,7 +27,7 @@ export class ListCatalogService {
   constructor(
     private readonly courses: Pick<
       CourseRepository,
-      'listPublishedCourses' | 'countPublishedLessonsByCourseIds'
+      'listPublishedCourses' | 'countPublishedLessonsByCourseIds' | 'adultJourneyReading'
     >,
     private readonly entitlements: Pick<EntitlementRepository, 'listActiveByUser'>,
     private readonly gamification: Pick<GamificationRepository, 'listCourseMilestones'>,
