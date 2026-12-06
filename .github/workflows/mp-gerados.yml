@@ -1,0 +1,59 @@
+name: Multiplayer — geração oficial dos arquivos gerados
+on:
+  push:
+    branches:
+      - 'qa/multiplayer-gerados-*'
+permissions:
+  contents: read
+concurrency:
+  group: mp-gerados-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - name: Conferir lockfile e instalar dependências declaradas
+        run: bun install --frozen-lockfile
+      - name: Instalar o compilador confiável dos jogos Pro
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Gerar pelos geradores oficiais, na ordem das dependências
+        run: |
+          set -euxo pipefail
+          (cd packages/pinta && bun scripts/generate-phaser.ts && bun scripts/generate-region-phaser.ts)
+          bun run --cwd packages/studio gen:pinta-region-runtime
+          bun run --cwd packages/studio gen:pro-engine-copies
+          bun run --cwd packages/studio gen:scene3d-runtime
+          bun run --cwd packages/studio gen:multiplayer-bootstrap
+          bun run --cwd packages/molda-cenarios gerar:runtime
+          bun run --cwd packages/studio-runtime gen:validation-profile
+      - name: Conferir todos os gerados depois da geração
+        run: |
+          set -euxo pipefail
+          bun run --cwd packages/studio check:pro-engine-copies
+          bun run --cwd packages/studio check:scene3d-runtime
+          bun run --cwd packages/studio check:multiplayer-bootstrap
+          bun run --cwd packages/studio check:pro-runtime-declarations
+          bun run --cwd packages/studio check:pinta-region-runtime
+          (cd packages/pinta && bun run check:phaser && bun run check:region-phaser)
+          bun run --cwd packages/molda-cenarios conferir:runtime
+          bun run --cwd packages/studio-runtime check:validation-profile
+      - name: Registrar o patch produzido
+        if: always()
+        run: |
+          mkdir -p .cache/mp-gerados
+          git add -A -N
+          git diff --binary > .cache/mp-gerados/gerados.patch
+          git diff --stat | tee .cache/mp-gerados/gerados.stat
+          sha256sum .cache/mp-gerados/gerados.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mp-gerados
+          include-hidden-files: true
+          path: .cache/mp-gerados
+          retention-days: 7
