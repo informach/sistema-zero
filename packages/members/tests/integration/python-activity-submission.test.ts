@@ -31,7 +31,13 @@ async function setup() {
     env.app.handle(
       new Request(`http://localhost/members/lessons/${lessonId}/blocks/${blockId}/${suffix}`, {
         method: 'POST',
-        headers: { 'x-auth-user-id': USER, 'content-type': 'application/json' },
+        // Aula Kids: quem estuda é o perfil da criança na sessão de estudo (Jornada única, J2).
+        headers: {
+          'x-auth-user-id': USER,
+          'x-auth-kids-context': 'student',
+          'x-auth-account-id': USER,
+          'content-type': 'application/json',
+        },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       }),
     )
