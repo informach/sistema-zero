@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { ProjectSymbolResolutionError, type SectionObjectiveRule } from '@sistemazero/core/learning'
+import { ProjectSymbolResolutionError, type SectionExecutionRule } from '@sistemazero/core/learning'
 import { generateJS } from '../../generators/js'
 import { SZIRV2Schema } from '../../ir/schema'
 import { prepareStudioSectionObjectives } from '../projectCheckAuthoring'
@@ -33,10 +33,14 @@ function project(variable: string, fn: string, extra?: string) {
   return { ir: parsed }
 }
 const initial = () => project('memoria', 'consultar')
+type ProjectFixture = ReturnType<typeof project> & {
+  files?: Record<string, string>
+  bridgeCodeAhead?: boolean
+}
 function prepare(
-  rule: SectionObjectiveRule,
-  actual = project('lembrança', 'responder'),
-  model = initial(),
+  rule: SectionExecutionRule,
+  actual: ProjectFixture = project('lembrança', 'responder'),
+  model: ProjectFixture = initial(),
 ) {
   return prepareStudioSectionObjectives([{ id: 'objective', rule }], actual, model)
 }
@@ -81,7 +85,7 @@ test('behavior paths use the compiler allocation when distinct labels normalize 
 })
 
 test('navigation, click targets and checkpoints bind roots without rewriting properties or literals', () => {
-  const authored: SectionObjectiveRule = {
+  const authored: SectionExecutionRule = {
     type: 'behavior',
     steps: [
       {
@@ -145,7 +149,7 @@ test('navigation, click targets and checkpoints bind roots without rewriting pro
 })
 
 test('module exports, DOM selectors, scripts and expected text retain their explicit contracts', () => {
-  const rules: SectionObjectiveRule[] = [
+  const rules: SectionExecutionRule[] = [
     {
       type: 'functionReturns',
       module: 'src/memoria.ts',
