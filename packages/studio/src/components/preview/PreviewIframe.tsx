@@ -1019,10 +1019,10 @@ export function PreviewIframe(): JSX.Element {
       const project = prepared.project
       if (!project) return { unavailable: prepared.failed ? 'unsaved' : 'loading' }
       if (multiplayer && lifetime) {
-        const { buildSavedGame2dMultiplayerDocument } = await import(
+        const { buildSavedMultiplayerDocument } = await import(
           '../../runtime/javascript/multiplayerDocument'
         )
-        return buildSavedGame2dMultiplayerDocument(
+        return buildSavedMultiplayerDocument(
           project,
           request,
           lifetime.controller.signal,

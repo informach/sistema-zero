@@ -115,6 +115,15 @@ export interface Game2dAdvancedBridgeOptions {
   readonly appearance: readonly Game2dAdvancedReplicaAppearance[]
   readonly descriptor: AdapterPresentationDescriptor
   readonly controls: Game2dAdvancedControls
+  /**
+   * A fase privada de desenho do motor (variante Multiplayer, `present` da porta nativa). Com ela
+   * a ponte não registra ganchos `onDraw`/`onDrawHud` (que o `runProject` da criança apaga):
+   * as réplicas são desenhadas no fim do passe de mundo e o placar depois do HUD do projeto.
+   */
+  readonly presentation?: {
+    stageSize(): Readonly<{ width: number; height: number }> | null
+    render(draw: () => void, drawHud: () => void): Unsubscribe
+  }
 }
 
 /** O lado do anfitrião: a prévia passa a fábrica do projeto, para, reinicia ou descarta. */
@@ -204,6 +213,9 @@ export function createGame2dAdvancedRuntimeBridge(
   let lastX = 0
   /** Quantas vezes a fábrica embrulhada rodou (para saber se o restart já registrou os ganchos). */
   let factoryRuns = 0
+  const readStage = options.presentation?.stageSize.bind(options.presentation)
+  const registerPresentation = options.presentation?.render.bind(options.presentation)
+  let stopPresentation: Unsubscribe | null = null
 
   const alive = () => {
     if (disposed)
@@ -277,7 +289,7 @@ export function createGame2dAdvancedRuntimeBridge(
   }
 
   function stageSize() {
-    return { width: api.width(), height: api.height() }
+    return (readStage ? readStage() : null) ?? { width: api.width(), height: api.height() }
   }
 
   function place(replica: Replica, view: AuthorizedEntityView) {
@@ -298,16 +310,29 @@ export function createGame2dAdvancedRuntimeBridge(
           : appearance.color
   }
 
+  function drawReplicas() {
+    if (disposed) return
+    for (const replica of replicas.values()) api.drawCharacter(replica.character)
+  }
+  function drawHud() {
+    if (disposed || !hudText) return
+    api.drawText(hudText, 12, 24, 16, '#ffffff')
+  }
+
   /** Registra os ganchos de desenho com um token novo; os anteriores ficam inertes. */
   function registerHooks() {
+    if (registerPresentation) {
+      // A fase privada sobrevive ao recomeço e ao `runProject`: registra uma vez só.
+      if (!stopPresentation && !disposed)
+        stopPresentation = registerPresentation(drawReplicas, drawHud)
+      return
+    }
     const token = ++drawToken
     api.onDraw(() => {
-      if (disposed || token !== drawToken) return
-      for (const replica of replicas.values()) api.drawCharacter(replica.character)
+      if (token === drawToken) drawReplicas()
     })
     api.onDrawHud(() => {
-      if (disposed || token !== drawToken || !hudText) return
-      api.drawText(hudText, 12, 24, 16, '#ffffff')
+      if (token === drawToken) drawHud()
     })
   }
 
@@ -490,6 +515,9 @@ export function createGame2dAdvancedRuntimeBridge(
       emitLifecycle('dispose')
       dropAll(false)
       drawToken++
+      const stop = stopPresentation
+      stopPresentation = null
+      stop?.()
       events.removeEventListener('keydown', onKeyDown)
       events.removeEventListener('keyup', onKeyUp)
       events.removeEventListener('blur', releaseAll)
