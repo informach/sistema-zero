@@ -1,5 +1,9 @@
 import 'server-only'
-import type { SchoolStaffRole } from '@sistemazero/core/institutions'
+import {
+  isSchoolWallDecision,
+  SCHOOL_WALL_REASON_MAX,
+  type SchoolStaffRole,
+} from '@sistemazero/core/institutions'
 import {
   errorResponse,
   escolaCaller,
@@ -122,6 +126,17 @@ const minutes = (raw: Body) => {
     ? value
     : null
 }
+
+/** C4: a decisão do mural leva a versão que a pessoa viu (a revisão e a impressão do envio). */
+const wallDecision = (raw: Body) => (isSchoolWallDecision(raw.decision) ? raw.decision : null)
+const wallRevision = (raw: Body) =>
+  typeof raw.revision === 'number' && Number.isSafeInteger(raw.revision) && raw.revision > 0
+    ? raw.revision
+    : null
+const wallFingerprint = (raw: Body) =>
+  typeof raw.contentFingerprint === 'string' && /^v[12]:[a-f0-9]{64}$/.test(raw.contentFingerprint)
+    ? raw.contentFingerprint
+    : null
 
 export const SPACE_ROUTES: readonly SpaceRoute[] = [
   // G6 Equipe: convidar, reenviar e tirar (só a gestão).
@@ -363,6 +378,22 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
     pattern: ['aulas', ':id', 'encerrar'],
     upstream: ({ id }) => `/sessions/${id}/close`,
     roles: EQUIPE,
+  },
+  // C4, P2 Mural da turma: aprovar, não aprovar ou tirar do mural um jogo de um aluno. O professor
+  // só nas turmas dele; o serviço confere o vínculo no Auth e a versão contra a fonte de agora.
+  {
+    method: 'POST',
+    pattern: ['mural', ':id', 'decisao'],
+    upstream: ({ id }) => `/wall/posts/${id}/decision`,
+    roles: EQUIPE,
+    timeoutMs: 20_000,
+    body: (raw) =>
+      pick(raw, {
+        decision: wallDecision,
+        revision: wallRevision,
+        contentFingerprint: wallFingerprint,
+        reason: (b) => text(b, 'reason', SCHOOL_WALL_REASON_MAX, false),
+      }),
   },
 ]
 

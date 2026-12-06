@@ -176,6 +176,41 @@
       "when": 1796485322405,
       "tag": "0024_k_recado_ajuda",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796544862182,
+      "tag": "0025_school_workshop_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796545413707,
+      "tag": "0026_e2_educator_delegations",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796545427651,
+      "tag": "0027_e2_educator_delegations_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796546272888,
+      "tag": "0028_e3_workshop_offerings",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796546277271,
+      "tag": "0029_e3_workshop_offerings_rls",
+      "breakpoints": true
     }
   ]
 }

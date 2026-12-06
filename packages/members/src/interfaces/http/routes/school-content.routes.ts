@@ -1,5 +1,6 @@
 import { Elysia, t } from 'elysia'
 import type { SchoolContentService } from '../../../application/school-content/school-content.service'
+import type { SchoolWorkshopContentService } from '../../../application/school-content/school-workshop-content.service'
 import { assertInternalCaller } from '../auth'
 
 const UNAVAILABLE = {
@@ -28,6 +29,8 @@ export interface SchoolContentRoutesDeps {
   internalToken?: string
   /** Sem o serviço montado, as rotas respondem 424 (como os conjuntos de aulas). */
   service?: SchoolContentService
+  /** Oficinas da escola E-3: os cursos que a escola pode escolher. */
+  workshops?: SchoolWorkshopContentService
 }
 
 /**
@@ -43,6 +46,9 @@ export interface SchoolContentRoutesDeps {
  * - `POST /members/internal/school-content/attempts` `{institutionId, assignmentId, profileIds}`: a
  *   tentativa mais nova de cada perfil (até 60) com a origem `institution_assignment` da atividade
  *   (200 `{attempts}`).
+ * - Oficinas da escola E-3: `GET /members/internal/school-content/workshop-courses` (200
+ *   `{courses}`: os cursos ao vivo das crianças, publicados, com os formatos possíveis) e
+ *   `GET …/workshop-courses/:courseId` (200 `{course}`, `null` quando não está apto).
  */
 export function schoolContentRoutes(deps: SchoolContentRoutesDeps) {
   const institutionsOnly = (consumer: string | undefined) =>
@@ -81,5 +87,31 @@ export function schoolContentRoutes(deps: SchoolContentRoutesDeps) {
         return deps.service.attempts(body)
       },
       { body: AttemptsBody },
+    )
+    .get('/workshop-courses', async ({ headers, set }) => {
+      if (!institutionsOnly(headers['x-consumer-id'])) {
+        set.status = 403
+        return FORBIDDEN_CONSUMER
+      }
+      if (!deps.workshops) {
+        set.status = 424
+        return UNAVAILABLE
+      }
+      return deps.workshops.courses()
+    })
+    .get(
+      '/workshop-courses/:courseId',
+      async ({ headers, params, set }) => {
+        if (!institutionsOnly(headers['x-consumer-id'])) {
+          set.status = 403
+          return FORBIDDEN_CONSUMER
+        }
+        if (!deps.workshops) {
+          set.status = 424
+          return UNAVAILABLE
+        }
+        return deps.workshops.course(params.courseId.toLowerCase())
+      },
+      { params: t.Object({ courseId: t.String({ format: 'uuid' }) }) },
     )
 }

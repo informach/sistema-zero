@@ -14,6 +14,7 @@ import {
   desc,
   eq,
   inArray,
+  isNull,
   ne,
   notInArray,
   type SQL,
@@ -26,13 +27,16 @@ import {
   type ContractModuleRecord,
   type ContractPlan,
   type ContractRecord,
+  type EducatorDelegationRecord,
   type ImplantationStepChange,
   type ImplantationStepRecord,
   type NewCharge,
   type NewContract,
+  type NewEducatorDelegation,
   type NewImplantationStep,
   type NewSchoolClass,
   type NewSchoolYear,
+  type NewWorkshopOffering,
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
@@ -48,6 +52,8 @@ import {
   type SchoolTenantTx,
   type SchoolYearPatch,
   type SchoolYearRecord,
+  type WorkshopOfferingChange,
+  type WorkshopOfferingRecord,
 } from '../../../domain/school'
 import type {
   ClassEnrollmentPatch,
@@ -74,10 +80,12 @@ import {
   classTeachers,
   contractModules,
   contracts,
+  educatorDelegations,
   implantationSteps,
   institutions,
   invitations,
   schoolYears,
+  workshopOfferings,
 } from './schema'
 import * as students from './school-students.repository'
 import { type Transaction, withInstitution, withStaff } from './tenant'
@@ -110,6 +118,9 @@ export const SCHOOL_CONFLICT_MESSAGES: Readonly<Record<string, string>> = {
   assignments_request_uq: 'Esta atividade já foi criada. Abra a lista de novo.',
   class_sessions_open_uq:
     'Esta turma já está em aula. Encerre a aula de agora antes de começar outra.',
+  // E-2 das oficinas: uma delegação em aberto por pessoa (a trava faz a conta antes).
+  educator_delegations_open_uq:
+    'Esta pessoa já tem uma delegação das oficinas. Revogue a atual antes de conceder outra.',
 }
 
 /** Roda e troca a violação de único pela frase da regra (a transação já caiu inteira). */
@@ -129,6 +140,42 @@ export async function withConflicts<T>(work: () => Promise<T>): Promise<T> {
 
 function iso(value: Date | null): string | null {
   return value ? value.toISOString() : null
+}
+
+function offeringRecord(row: typeof workshopOfferings.$inferSelect): WorkshopOfferingRecord {
+  return {
+    id: row.id,
+    courseId: row.courseId,
+    courseTitle: row.courseTitle,
+    format: row.format,
+    title: row.title,
+    logistics: row.logistics,
+    lessons: row.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title })),
+    version: row.version,
+    status: row.status,
+    createdBy: row.createdBy,
+    updatedBy: row.updatedBy,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  }
+}
+
+function delegationRecord(row: typeof educatorDelegations.$inferSelect): EducatorDelegationRecord {
+  return {
+    id: row.id,
+    userId: row.userId,
+    label: row.label,
+    actions: [...row.actions],
+    allClasses: row.allClasses,
+    classIds: [...row.classIds],
+    formats: [...row.formats],
+    startsOn: row.startsOn,
+    endsOn: row.endsOn,
+    createdBy: row.createdBy,
+    createdAt: row.createdAt.toISOString(),
+    revokedAt: iso(row.revokedAt),
+    revokedBy: row.revokedBy,
+  }
 }
 
 function contractRecord(row: ContractRow, modules: ContractModuleRecord[]): ContractRecord {
@@ -306,7 +353,12 @@ async function modulesOf(
     .orderBy(asc(contractModules.module))
   for (const row of rows) {
     const list = out.get(row.contractId) ?? []
-    list.push({ module: row.module, allClasses: row.allClasses, classIds: [...row.classIds] })
+    list.push({
+      module: row.module,
+      allClasses: row.allClasses,
+      classIds: [...row.classIds],
+      ...(row.workshopLimits ? { workshopLimits: row.workshopLimits } : {}),
+    })
     out.set(row.contractId, list)
   }
   return out
@@ -644,12 +696,14 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
             module: module.module,
             allClasses: module.allClasses,
             classIds: [...module.classIds],
+            workshopLimits: module.workshopLimits ?? null,
           })
           .onConflictDoUpdate({
             target: [contractModules.contractId, contractModules.module],
             set: {
               allClasses: module.allClasses,
               classIds: [...module.classIds],
+              workshopLimits: module.workshopLimits ?? null,
               updatedAt: sql`now()`,
             },
           })
@@ -962,6 +1016,113 @@ export class DrizzleSchoolTx implements SchoolTenantTx {
 
   lockTeachers(): Promise<void> {
     return lockSchoolTeachers(this.tx, this.institutionId)
+  }
+
+  async delegations(): Promise<EducatorDelegationRecord[]> {
+    const rows = await this.tx
+      .select()
+      .from(educatorDelegations)
+      .orderBy(desc(educatorDelegations.createdAt), desc(educatorDelegations.id))
+    return rows.map(delegationRecord)
+  }
+
+  async lockDelegations(): Promise<void> {
+    await this.tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`institutions:delegations:${this.institutionId}`}, 0))`,
+    )
+  }
+
+  async createDelegation(input: NewEducatorDelegation): Promise<EducatorDelegationRecord> {
+    const [row] = await this.tx
+      .insert(educatorDelegations)
+      .values({
+        institutionId: this.institutionId,
+        userId: input.userId,
+        label: input.label,
+        actions: [...input.actions],
+        allClasses: input.allClasses,
+        classIds: [...input.classIds],
+        formats: [...input.formats],
+        startsOn: input.startsOn,
+        endsOn: input.endsOn,
+        createdBy: input.createdBy,
+      })
+      .returning()
+    if (!row) throw new Error('educator_delegations: insert sem linha')
+    return delegationRecord(row)
+  }
+
+  async offerings(): Promise<WorkshopOfferingRecord[]> {
+    const rows = await this.tx
+      .select()
+      .from(workshopOfferings)
+      .orderBy(desc(workshopOfferings.createdAt), desc(workshopOfferings.id))
+    return rows.map(offeringRecord)
+  }
+
+  async findOffering(id: string): Promise<WorkshopOfferingRecord | null> {
+    const [row] = await this.tx
+      .select()
+      .from(workshopOfferings)
+      .where(eq(workshopOfferings.id, id))
+      .limit(1)
+    return row ? offeringRecord(row) : null
+  }
+
+  async createOffering(input: NewWorkshopOffering): Promise<WorkshopOfferingRecord> {
+    const [row] = await this.tx
+      .insert(workshopOfferings)
+      .values({
+        institutionId: this.institutionId,
+        courseId: input.courseId,
+        courseTitle: input.courseTitle,
+        format: input.format,
+        title: input.title,
+        logistics: input.logistics,
+        lessons: input.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title })),
+        createdBy: input.createdBy,
+        updatedBy: input.createdBy,
+      })
+      .returning()
+    if (!row) throw new Error('workshop_offerings: insert sem linha')
+    return offeringRecord(row)
+  }
+
+  async updateOffering(
+    id: string,
+    version: number,
+    change: WorkshopOfferingChange,
+  ): Promise<WorkshopOfferingRecord | null> {
+    const [row] = await this.tx
+      .update(workshopOfferings)
+      .set({
+        ...(change.format !== undefined ? { format: change.format } : {}),
+        ...(change.title !== undefined ? { title: change.title } : {}),
+        ...(change.logistics !== undefined ? { logistics: change.logistics } : {}),
+        ...(change.lessons !== undefined
+          ? { lessons: change.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title })) }
+          : {}),
+        ...(change.status !== undefined ? { status: change.status } : {}),
+        updatedBy: change.updatedBy,
+        version: sql`${workshopOfferings.version} + 1`,
+        updatedAt: sql`now()`,
+      })
+      .where(and(eq(workshopOfferings.id, id), eq(workshopOfferings.version, version)))
+      .returning()
+    return row ? offeringRecord(row) : null
+  }
+
+  async revokeDelegation(
+    id: string,
+    by: string,
+    at: Date,
+  ): Promise<EducatorDelegationRecord | null> {
+    const [row] = await this.tx
+      .update(educatorDelegations)
+      .set({ revokedAt: at, revokedBy: by })
+      .where(and(eq(educatorDelegations.id, id), isNull(educatorDelegations.revokedAt)))
+      .returning()
+    return row ? delegationRecord(row) : null
   }
 
   async teachingProfessors(): Promise<string[]> {

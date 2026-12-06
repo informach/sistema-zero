@@ -1,6 +1,11 @@
-import type { SchoolActivityView, SchoolClassView } from '@sistemazero/core/institutions'
+import type {
+  SchoolActivityView,
+  SchoolClassView,
+  SchoolWallAttentionView,
+} from '@sistemazero/core/institutions'
 import { escolaCourseHref, escolaLessonHref } from '@/lib/escola-course'
 import { plural } from '@/lib/escola-format'
+import { wallAttentionRow } from '@/lib/school-wall'
 import {
   classChip,
   dueText,
@@ -42,6 +47,11 @@ export interface MinhasTurmasData {
   } | null
   /** Os trabalhos para olhar de alguma atividade não carregaram (o Members não respondeu). */
   attentionPartial: boolean
+  /**
+   * C4: os jogos que os alunos mandaram para o mural esperando a pessoa, no total e por turma.
+   * `null` quando a leitura não carregou (a linha diz em texto).
+   */
+  wall?: SchoolWallAttentionView | null
   /** A aula da Jornada em andamento numa turma que a pessoa ainda não fez (A4: abre no Escola). */
   before: {
     lessonId: string
@@ -67,6 +77,7 @@ const FAMILY_ONLY = [
 
 export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
   const subtitle = `${data.today} · suas turmas${data.schoolName ? ` na ${data.schoolName}` : ''}`
+  const wall = wallAttentionRow(data.wall ?? null)
   const attention = [
     ...(data.attention?.help ?? []).map((item) => ({
       key: `ajuda-${item.activityId}`,
@@ -84,6 +95,7 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
       href: `/atividades/${item.activityId}?filtro=olhar`,
       action: 'Ver trabalhos',
     })),
+    ...(wall ? [{ key: 'mural', tone: 'check' as const, ...wall }] : []),
     ...(data.attention?.unread ?? []).map((item) => ({
       key: `recados-${item.activityId}`,
       tone: 'recado' as const,
@@ -127,8 +139,11 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
               <h2 id="p1-atencao">Pede sua atenção</h2>
               {data.attention === null ? (
                 <p className="escola-sub">O que pede a sua atenção não carregou agora.</p>
-              ) : attention.length === 0 && !data.attentionPartial ? (
-                <p className="escola-sub">Nada pede a sua atenção agora.</p>
+              ) : null}
+              {attention.length === 0 ? (
+                data.attention !== null && !data.attentionPartial && data.wall !== null ? (
+                  <p className="escola-sub">Nada pede a sua atenção agora.</p>
+                ) : null
               ) : (
                 attention.map((item) => (
                   <div className="escola-row" key={item.key}>
@@ -148,6 +163,11 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
               {data.attention !== null && data.attentionPartial ? (
                 <p className="escola-sm escola-sub">
                   Os trabalhos para olhar da biblioteca não carregaram agora.
+                </p>
+              ) : null}
+              {data.wall === null ? (
+                <p className="escola-sm escola-sub">
+                  Os jogos esperando o mural não carregaram agora.
                 </p>
               ) : null}
             </section>

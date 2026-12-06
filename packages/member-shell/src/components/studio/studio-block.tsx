@@ -10,6 +10,7 @@ import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
 } from '../../lib/studio-publication-adapter'
+import { SchoolWallSend } from './school-wall-send'
 import { useLessonRuntime } from './use-lesson-runtime'
 
 import '@sistemazero/studio/styles.css'
@@ -1412,7 +1413,22 @@ function LessonStudioBlockView({
       </div>
 
       {publicationUnavailable && content.showcase?.enabled ? (
-        <p className="px-3 text-sm text-muted-foreground">{publicationUnavailable}</p>
+        // C4: no tablet da escola o jogo vai ao mural DA ESCOLA (a professora aprova antes).
+        player?.schoolWall && lessonId ? (
+          <SchoolWallSend
+            lessonId={lessonId}
+            blockId={blockId}
+            wall={player.schoolWall}
+            drafts={player.lessonDrafts ?? null}
+            unsupported={
+              content.initialProject.kind === 'pro' ||
+              ('programmingLanguage' in content.initialProject &&
+                content.initialProject.programmingLanguage === 'python')
+            }
+          />
+        ) : (
+          <p className="px-3 text-sm text-muted-foreground">{publicationUnavailable}</p>
+        )
       ) : null}
       {lessonRuntime.loading || lessonRuntime.error ? (
         <div

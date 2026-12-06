@@ -151,6 +151,8 @@ describe('Instituições no gateway', () => {
         'members-internal-lesson-evidence',
         'members-internal-school-content-resolve',
         'members-internal-school-content-attempts',
+        'members-internal-school-workshop-courses',
+        'members-internal-school-workshop-course',
         'auth-internal-school-profiles',
         'auth-internal-school-profiles-resolve',
         'auth-internal-school-tickets',
@@ -165,6 +167,15 @@ describe('Instituições no gateway', () => {
         'members-internal-school-access-staff',
         // Revisão do lote F: a guarda de agora de quem acompanha o perfil.
         'auth-internal-guardian-authorization',
+        // C4: o mural da escola (o envio e a decisão no hub; a fonte do jogo no Members).
+        'hub-internal-school-wall-submit',
+        'hub-internal-school-wall-query',
+        // Revisão do C4: a conta exata do P1 e do P2.
+        'hub-internal-school-wall-count',
+        'hub-internal-school-wall-decide',
+        'hub-internal-school-wall-withdraw',
+        'members-internal-school-wall-sources',
+        'members-internal-school-wall-download',
       ],
     })
     // Toda rota da lista existe (as daqui e o envio do Messaging da config real). E1: o consumidor
@@ -1214,6 +1225,114 @@ describe('Instituições no gateway', () => {
       expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
       expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
     }
+  })
+
+  test('E-2 das oficinas: a delegação de educador no espaço e a autoridade só do HMAC do members', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/school`
+    const DELEGACAO = '88888888-8888-4888-8888-888888888888'
+    for (const [metodo, caminho, id] of [
+      ['GET', `${espaco}/educator-delegations`, 'institutions-space-school-educator-delegations'],
+      [
+        'POST',
+        `${espaco}/educator-delegations`,
+        'institutions-space-school-educator-delegation-grant',
+      ],
+      [
+        'POST',
+        `${espaco}/educator-delegations/${DELEGACAO}/revoke`,
+        'institutions-space-school-educator-delegation-revoke',
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else expect(rota?.audit).toBeDefined()
+    }
+    // Nada a mais: a delegação não é apagada nem mudada (revogar e conceder outra).
+    for (const [metodo, caminho] of [
+      ['DELETE', `${espaco}/educator-delegations/${DELEGACAO}`],
+      ['PATCH', `${espaco}/educator-delegations/${DELEGACAO}`],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+    const autoridade = registry.resolve(
+      'POST',
+      '/institutions/internal/school-workshops/authority',
+      'v1',
+    )?.route
+    expect(autoridade).toMatchObject({
+      id: 'institutions-internal-school-workshops-authority',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+      transforms: tokenInterno,
+      maxBodyBytes: 4096,
+    })
+    // E-3: os cursos aptos e as ofertas no espaço; as leituras do Members só do HMAC institutions.
+    const OFERTA = '99999999-9999-4999-8999-999999999999'
+    for (const [metodo, caminho, id] of [
+      ['GET', `${espaco}/workshop-courses`, 'institutions-space-school-workshop-courses'],
+      ['GET', `${espaco}/workshop-offerings`, 'institutions-space-school-workshop-offerings'],
+      [
+        'POST',
+        `${espaco}/workshop-offerings`,
+        'institutions-space-school-workshop-offering-create',
+      ],
+      [
+        'PATCH',
+        `${espaco}/workshop-offerings/${OFERTA}`,
+        'institutions-space-school-workshop-offering-update',
+      ],
+      [
+        'POST',
+        `${espaco}/workshop-offerings/${OFERTA}/archive`,
+        'institutions-space-school-workshop-offering-archive',
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+    }
+    expect(
+      registry.resolve('DELETE', `${espaco}/workshop-offerings/${OFERTA}`, 'v1'),
+    ).toBeUndefined()
+    for (const [caminho, id] of [
+      [
+        '/members/internal/school-content/workshop-courses',
+        'members-internal-school-workshop-courses',
+      ],
+      [
+        `/members/internal/school-content/workshop-courses/${OFERTA}`,
+        'members-internal-school-workshop-course',
+      ],
+    ] as const)
+      expect(registry.resolve('GET', caminho, 'v1')?.route).toMatchObject({
+        id,
+        service: 'members',
+        auth: {
+          required: true,
+          mode: 'any',
+          strategies: ['hmac'],
+          allowedConsumers: ['institutions'],
+        },
+      })
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/educator-delegations`],
+      ['POST', '/institutions/internal/school-workshops/authority'],
+    ] as const)
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
   })
 
   test('A3: as telas do professor, com a auth do espaço e do Members; o Kids não alcança', () => {

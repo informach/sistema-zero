@@ -1,0 +1,503 @@
+import { describe, expect, test } from 'bun:test'
+import type { SchoolWorkshopCourseView } from '@sistemazero/core/institutions'
+import { InstitutionAdminService } from '../../src/application/institution-admin.service'
+import { InstitutionPeopleService } from '../../src/application/institution-people.service'
+import { InstitutionSchoolService } from '../../src/application/institution-school.service'
+import { InstitutionSchoolAdminService } from '../../src/application/institution-school-admin.service'
+import { InstitutionSchoolWorkshopsService } from '../../src/application/institution-school-workshops.service'
+import { createServer } from '../../src/interfaces/http/server'
+import {
+  FakeInstitutionsGateway,
+  InMemoryInvitationStore,
+  InMemoryStaffRepository,
+  inMemoryEnrollments,
+  silentLogger,
+} from '../fakes/in-memory'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
+import { acceptedStaff, InMemorySchoolWorld } from '../fakes/in-memory-school'
+
+// Oficinas da escola, E-2: a gestão e a coordenação delegam as ações das oficinas a pessoas da
+// equipe, dentro do contrato; o Members pergunta a autoridade atual a cada operação.
+const TOKEN = 'token-interno-de-teste-123'
+const EQUIPE = { id: '11111111-1111-4111-8111-111111111111', name: 'Equipe' }
+const RENATA = '22222222-2222-4222-8222-000000000001'
+const CARLA = '22222222-2222-4222-8222-000000000002'
+const PAULA = '22222222-2222-4222-8222-000000000003'
+const BETO = '22222222-2222-4222-8222-000000000004'
+const DUDA = '22222222-2222-4222-8222-000000000005'
+const ESTRANHA = '22222222-2222-4222-8222-000000000009'
+const CURSO = '33333333-3333-4333-8333-000000000001'
+const CURSO_SEM_TABLET = '33333333-3333-4333-8333-000000000002'
+const AULA = (n: number) => `44444444-4444-4444-8444-00000000000${n}`
+const CURSOS: SchoolWorkshopCourseView[] = [
+  {
+    courseId: CURSO,
+    slug: 'jogos-ao-vivo',
+    title: 'Jogos ao vivo',
+    description: '',
+    lessons: [1, 2, 3].map((n) => ({ id: AULA(n), title: `Aula ${n}` })),
+    formats: ['onsite', 'guided_group', 'classroom'],
+    onsiteIssue: null,
+  },
+  {
+    courseId: CURSO_SEM_TABLET,
+    slug: 'pinta-ao-vivo',
+    title: 'Pinta ao vivo',
+    description: '',
+    lessons: [{ id: AULA(9), title: 'Aula única' }],
+    formats: ['guided_group'],
+    onsiteIssue: 'Antes da turma presencial, qualifique no tablet: Pinta.',
+  },
+]
+const LIMITES = {
+  educatorsPerUnit: 2,
+  simultaneousRooms: 1,
+  formats: ['onsite', 'classroom'],
+  studentsPerEncounter: 40,
+  endsOn: '2027-06-30',
+}
+
+async function montar(opcoes: { oficinas?: boolean } = {}) {
+  const staff = new InMemoryStaffRepository()
+  const store = new InMemoryInvitationStore(staff)
+  const world = new InMemorySchoolWorld(staff, store)
+  const gateway = new FakeInstitutionsGateway()
+  const relogio = { now: new Date('2027-03-01T15:00:00Z') }
+  const clock = () => relogio.now
+  const deps = { tenant: (id: string) => world.tenant(id), gateway, logger: silentLogger, clock }
+  const schools = new InstitutionSchoolService(deps)
+  const admin = new InstitutionSchoolAdminService({
+    repo: world.staffRepository(),
+    logger: silentLogger,
+    clock,
+  })
+  const membros = { fora: false, pedidos: 0 }
+  const workshops = new InstitutionSchoolWorkshopsService({
+    ...deps,
+    content: {
+      async workshopCourses() {
+        membros.pedidos++
+        return membros.fora
+          ? { status: 502, body: null }
+          : { status: 200, body: { courses: CURSOS } }
+      },
+      async workshopCourse(courseId) {
+        membros.pedidos++
+        if (membros.fora) return { status: 502, body: null }
+        return {
+          status: 200,
+          body: { course: CURSOS.find((c) => c.courseId === courseId) ?? null },
+        }
+      },
+    },
+  })
+  const server = createServer({
+    logger: silentLogger,
+    service: new InstitutionAdminService(staff),
+    people: new InstitutionPeopleService({
+      identity: inMemoryIdentity(store, gateway),
+      tenant: (id) => store.tenant(id),
+      lookup: store,
+      gateway,
+      communityUrl: null,
+      logger: silentLogger,
+    }),
+    enrollments: inMemoryEnrollments(staff, store, gateway).service,
+    schools,
+    schoolAdmin: admin,
+    schoolWorkshops: workshops,
+    requireAdminEnabled: true,
+    internalToken: TOKEN,
+    readiness: async () => {},
+  })
+  const criar = async (slug: string) => {
+    const created = await staff.createInstitution({
+      kind: 'escola',
+      name: `Escola ${slug}`,
+      slug,
+      contractModes: ['grade'],
+      document: null,
+      createdBy: EQUIPE.id,
+    })
+    if (!created) throw new Error('seed')
+    await staff.updateInstitution(created.id, { status: 'em_uso' })
+    return created.id
+  }
+  const A = await criar('escola-a')
+  const B = await criar('escola-b')
+  for (const [userId, name, role] of [
+    [RENATA, 'Renata', 'gestao'],
+    [CARLA, 'Carla', 'coordenacao'],
+    [PAULA, 'Paula', 'professor'],
+    [BETO, 'Beto', 'professor'],
+    [DUDA, 'Duda', 'professor'],
+  ] as const)
+    acceptedStaff(store, A, { userId, email: `${name.toLowerCase()}@a.edu.br`, name, role })
+  const gestora = { userId: RENATA, name: 'Renata', roles: ['gestao' as const] }
+  const ano = await schools.createYear(
+    A,
+    { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15', status: 'ativo' },
+    gestora,
+  )
+  const quinto = await schools.createClass(
+    A,
+    { schoolYearId: ano.id, name: '5º ano B', grade: 'ef5', shift: 'tarde', capacity: 30 },
+    gestora,
+  )
+  const contrato = await admin.createContract(
+    A,
+    { seats: 20, startsOn: '2027-02-01', endsOn: '2027-12-31' },
+    EQUIPE,
+  )
+  if (opcoes.oficinas !== false)
+    await admin.setModules(
+      A,
+      contrato.id,
+      { modules: [{ module: 'oficinas', allClasses: true, workshopLimits: LIMITES }] },
+      EQUIPE,
+    )
+  await admin.activate(A, contrato.id, EQUIPE)
+  return { server, store, relogio, membros, A, B, quinto: quinto.id }
+}
+
+type Server = Awaited<ReturnType<typeof montar>>['server']
+
+function espaco_(userId: string, institutionId: string, role: string): Record<string, string> {
+  return {
+    'content-type': 'application/json',
+    'x-internal-token': TOKEN,
+    'x-auth-user-id': userId,
+    'x-auth-user-role': 'customer',
+    'x-auth-user-status': 'active',
+    'x-auth-institutions': `${institutionId}:escola:${role}`,
+  }
+}
+
+const MEMBERS = {
+  'content-type': 'application/json',
+  'x-internal-token': TOKEN,
+  'x-consumer-id': 'members',
+}
+
+async function call(
+  server: Server,
+  method: string,
+  path: string,
+  headers: Record<string, string>,
+  body?: unknown,
+) {
+  const res = await server.handle(
+    new Request(`http://local${path}`, {
+      method,
+      headers,
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    }),
+  )
+  const text = await res.text()
+  return {
+    status: res.status,
+    cache: res.headers.get('cache-control'),
+    body: (text ? JSON.parse(text) : null) as Record<string, unknown> | null,
+  }
+}
+
+const mensagem = (r: { body: Record<string, unknown> | null }) =>
+  (r.body?.error as { message?: string } | undefined)?.message
+
+const delegacao = (userId: string, extra: Record<string, unknown> = {}) => ({
+  userId,
+  label: 'professor',
+  actions: ['conduct', 'assist'],
+  allClasses: true,
+  classIds: [],
+  formats: ['onsite'],
+  startsOn: '2027-03-01',
+  endsOn: null,
+  ...extra,
+})
+
+describe('E-2: a delegação de educador das oficinas da escola', () => {
+  test('a coordenação concede dentro do contrato; o professor e a outra escola não', async () => {
+    const { server, A, B, quinto } = await montar()
+    const base = `/institutions/space/${A}/school/educator-delegations`
+    const concedida = await call(
+      server,
+      'POST',
+      base,
+      espaco_(CARLA, A, 'coordenacao'),
+      delegacao(PAULA, { allClasses: false, classIds: [quinto], actions: ['assist', 'conduct'] }),
+    )
+    expect([concedida.status, concedida.cache]).toEqual([201, 'private, no-store'])
+    // Guardada na ordem da régua; sem fim, vale até o fim das oficinas.
+    expect(concedida.body?.delegation).toMatchObject({
+      userId: PAULA,
+      name: 'Paula',
+      actions: ['conduct', 'assist'],
+      classIds: [quinto],
+      endsOn: '2027-06-30',
+      status: 'ativa',
+    })
+    expect(
+      (await call(server, 'POST', base, espaco_(PAULA, A, 'professor'), delegacao(BETO))).status,
+    ).toBe(403)
+    expect((await call(server, 'GET', base, espaco_(PAULA, A, 'professor'))).status).toBe(403)
+    expect(
+      (
+        await call(
+          server,
+          'GET',
+          `/institutions/space/${B}/school/educator-delegations`,
+          espaco_(RENATA, A, 'gestao'),
+        )
+      ).status,
+    ).toBe(403)
+    const lista = await call(server, 'GET', base, espaco_(RENATA, A, 'gestao'))
+    expect(lista.body).toMatchObject({ limits: LIMITES, educatorsInUse: 1 })
+    expect((lista.body?.delegations as unknown[]).length).toBe(1)
+  })
+
+  test('recusas: fora da equipe, formato fora do contrato, a mesma pessoa duas vezes e o teto', async () => {
+    const { server, A, B } = await montar()
+    const base = `/institutions/space/${A}/school/educator-delegations`
+    const gestao = espaco_(RENATA, A, 'gestao')
+    const fora = await call(server, 'POST', base, gestao, delegacao(ESTRANHA))
+    expect([fora.status, mensagem(fora)]).toEqual([400, 'Escolha uma pessoa da equipe da escola.'])
+    const formato = await call(
+      server,
+      'POST',
+      base,
+      gestao,
+      delegacao(PAULA, { formats: ['guided_group'] }),
+    )
+    expect([formato.status, mensagem(formato)]).toEqual([
+      400,
+      'O contrato não tem o formato grupo guiado online.',
+    ])
+    const turmaDeOutra = await call(
+      server,
+      'POST',
+      base,
+      gestao,
+      delegacao(PAULA, { allClasses: false, classIds: [B] }),
+    )
+    expect(turmaDeOutra.status).toBe(400)
+    const staff = await call(server, 'POST', base, gestao, { ...delegacao(PAULA), staff: true })
+    expect(staff.status).toBe(400)
+    expect((await call(server, 'POST', base, gestao, delegacao(PAULA))).status).toBe(201)
+    const repetida = await call(server, 'POST', base, gestao, delegacao(PAULA))
+    expect(repetida.status).toBe(409)
+    expect((await call(server, 'POST', base, gestao, delegacao(BETO))).status).toBe(201)
+    // Duas pessoas é o teto do contrato (monitores incluídos).
+    const teto = await call(server, 'POST', base, gestao, delegacao(DUDA, { label: 'monitor' }))
+    expect([teto.status, mensagem(teto)]).toEqual([
+      409,
+      'O contrato tem até 2 educadores nas oficinas (monitores incluídos). Revogue uma delegação antes de conceder outra.',
+    ])
+  })
+
+  test('sem as Oficinas no contrato em vigor, nada é concedido', async () => {
+    const { server, A } = await montar({ oficinas: false })
+    const r = await call(
+      server,
+      'POST',
+      `/institutions/space/${A}/school/educator-delegations`,
+      espaco_(RENATA, A, 'gestao'),
+      delegacao(PAULA),
+    )
+    expect([r.status, mensagem(r)]).toEqual([
+      409,
+      'A escola não tem as Oficinas no contrato em vigor.',
+    ])
+  })
+
+  test('a autoridade para o Members: ação, turma e formato; revogar, vencer e sair da equipe recusam', async () => {
+    const { server, store, relogio, A, quinto } = await montar()
+    const base = `/institutions/space/${A}/school/educator-delegations`
+    const gestao = espaco_(RENATA, A, 'gestao')
+    const concedida = await call(
+      server,
+      'POST',
+      base,
+      gestao,
+      delegacao(PAULA, { allClasses: false, classIds: [quinto] }),
+    )
+    const id = (concedida.body?.delegation as { id: string }).id
+    const autoridade = (extra: Record<string, unknown> = {}) =>
+      call(server, 'POST', '/institutions/internal/school-workshops/authority', MEMBERS, {
+        institutionId: A,
+        userId: PAULA,
+        action: 'conduct',
+        classId: quinto,
+        format: 'onsite',
+        ...extra,
+      })
+    expect((await autoridade()).body).toEqual({ allowed: true, delegationId: id })
+    for (const recusa of [
+      { action: 'schedule' },
+      { format: 'classroom' },
+      { userId: BETO },
+      { classId: ESTRANHA },
+    ])
+      expect((await autoridade(recusa)).body).toEqual({ allowed: false, delegationId: null })
+    // Só o consumidor members, sem identidade de usuário.
+    const semConsumidor = await call(
+      server,
+      'POST',
+      '/institutions/internal/school-workshops/authority',
+      { 'content-type': 'application/json', 'x-internal-token': TOKEN },
+      { institutionId: A, userId: PAULA, action: 'conduct', classId: quinto, format: 'onsite' },
+    )
+    expect(semConsumidor.status).toBe(403)
+    // Sair da equipe recusa na hora, sem revogar.
+    const convite = store.rows.find((r) => r.institutionId === A && r.acceptedUserId === PAULA)
+    if (!convite) throw new Error('seed')
+    convite.status = 'ended'
+    expect((await autoridade()).body).toEqual({ allowed: false, delegationId: null })
+    convite.status = 'accepted'
+    // Depois do fim das oficinas, a delegação venceu.
+    relogio.now = new Date('2027-07-02T15:00:00Z')
+    expect((await autoridade()).body).toEqual({ allowed: false, delegationId: null })
+    relogio.now = new Date('2027-03-02T15:00:00Z')
+    const revogada = await call(server, 'POST', `${base}/${id}/revoke`, gestao)
+    expect(revogada.body?.delegation).toMatchObject({ id, status: 'revogada' })
+    expect((await autoridade()).body).toEqual({ allowed: false, delegationId: null })
+    // Revogar de novo é 404; depois de revogar, a pessoa pode receber outra delegação.
+    expect((await call(server, 'POST', `${base}/${id}/revoke`, gestao)).status).toBe(404)
+    expect(
+      (
+        await call(
+          server,
+          'POST',
+          base,
+          gestao,
+          delegacao(PAULA, { startsOn: '2027-03-02', formats: ['classroom'] }),
+        )
+      ).status,
+    ).toBe(201)
+    expect((await autoridade({ format: 'classroom' })).body?.allowed).toBe(true)
+  })
+
+  test('E-3: os cursos aptos nos formatos do contrato; a oferta guarda o publicado e recusa blocos', async () => {
+    const { server, A, membros } = await montar()
+    const espaco = `/institutions/space/${A}/school`
+    const gestao = espaco_(RENATA, A, 'gestao')
+    const cursos = await call(server, 'GET', `${espaco}/workshop-courses`, gestao)
+    expect(cursos.status).toBe(200)
+    // O contrato tem presencial e sala de aula: o curso sem tablet (só grupo guiado) sai da lista.
+    expect(cursos.body?.courses).toEqual([{ ...CURSOS[0], formats: ['onsite', 'classroom'] }])
+    const oferta = {
+      courseId: CURSO,
+      format: 'onsite',
+      title: '  Oficina de jogos do 5º ano ',
+      logistics: 'Sala de informática.',
+      lessonIds: [AULA(1), AULA(3)],
+    }
+    const criada = await call(server, 'POST', `${espaco}/workshop-offerings`, gestao, oferta)
+    expect(criada.status).toBe(201)
+    expect(criada.body?.offering).toMatchObject({
+      courseTitle: 'Jogos ao vivo',
+      title: 'Oficina de jogos do 5º ano',
+      lessons: [
+        { id: AULA(1), title: 'Aula 1' },
+        { id: AULA(3), title: 'Aula 3' },
+      ],
+      version: 1,
+      status: 'ativa',
+    })
+    const id = (criada.body?.offering as { id: string }).id
+    for (const [extra, frase] of [
+      [
+        { blocks: [{ kind: 'studio' }] },
+        'A escola escolhe o conteúdo publicado pelo Sistema Zero: não envia blocos, partes nem regras.',
+      ],
+      [
+        { courseId: CURSO_SEM_TABLET, format: 'onsite', lessonIds: [AULA(9)] },
+        'Antes da turma presencial, qualifique no tablet: Pinta.',
+      ],
+      [{ lessonIds: [AULA(3), AULA(1)] }, 'As aulas seguem a ordem do curso.'],
+    ] as const) {
+      const r = await call(server, 'POST', `${espaco}/workshop-offerings`, gestao, {
+        ...oferta,
+        ...extra,
+      })
+      expect([r.status, mensagem(r)]).toEqual([400, frase])
+    }
+    // Mudar na versão vista sobe a versão; a versão velha é recusada; o curso não muda.
+    const mudada = await call(server, 'PATCH', `${espaco}/workshop-offerings/${id}`, gestao, {
+      version: 1,
+      format: 'classroom',
+      lessonIds: [AULA(2)],
+    })
+    expect(mudada.body?.offering).toMatchObject({ version: 2, format: 'classroom' })
+    const velha = await call(server, 'PATCH', `${espaco}/workshop-offerings/${id}`, gestao, {
+      version: 1,
+      title: 'Outro título',
+    })
+    expect(velha.status).toBe(409)
+    const curso = await call(server, 'PATCH', `${espaco}/workshop-offerings/${id}`, gestao, {
+      version: 2,
+      courseId: CURSO_SEM_TABLET,
+    })
+    expect(curso.status).toBe(400)
+    const arquivada = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-offerings/${id}/archive`,
+      gestao,
+      {
+        version: 2,
+      },
+    )
+    expect(arquivada.body?.offering).toMatchObject({ status: 'arquivada', version: 3 })
+    expect(
+      (
+        await call(server, 'PATCH', `${espaco}/workshop-offerings/${id}`, gestao, {
+          version: 3,
+          title: 'De novo',
+        })
+      ).status,
+    ).toBe(409)
+    // O Members fora: 502, sem gravar nada.
+    membros.fora = true
+    expect(
+      (await call(server, 'POST', `${espaco}/workshop-offerings`, gestao, oferta)).status,
+    ).toBe(502)
+    membros.fora = false
+    const lista = await call(server, 'GET', `${espaco}/workshop-offerings`, gestao)
+    expect((lista.body?.offerings as unknown[]).length).toBe(1)
+  })
+
+  test('E-3: o professor escolhe só com a delegação select_content, e no formato dela', async () => {
+    const { server, A } = await montar()
+    const espaco = `/institutions/space/${A}/school`
+    const professora = espaco_(PAULA, A, 'professor')
+    const oferta = {
+      courseId: CURSO,
+      format: 'onsite',
+      title: 'Oficina da Paula',
+      logistics: '',
+      lessonIds: [AULA(1)],
+    }
+    expect((await call(server, 'GET', `${espaco}/workshop-courses`, professora)).status).toBe(403)
+    expect(
+      (await call(server, 'POST', `${espaco}/workshop-offerings`, professora, oferta)).status,
+    ).toBe(403)
+    await call(
+      server,
+      'POST',
+      `${espaco}/educator-delegations`,
+      espaco_(CARLA, A, 'coordenacao'),
+      delegacao(PAULA, { actions: ['select_content'], formats: ['classroom'] }),
+    )
+    expect((await call(server, 'GET', `${espaco}/workshop-courses`, professora)).status).toBe(200)
+    // A delegação é só da sala de aula online: o presencial não.
+    expect(
+      (await call(server, 'POST', `${espaco}/workshop-offerings`, professora, oferta)).status,
+    ).toBe(403)
+    const online = await call(server, 'POST', `${espaco}/workshop-offerings`, professora, {
+      ...oferta,
+      format: 'classroom',
+    })
+    expect(online.status).toBe(201)
+  })
+})

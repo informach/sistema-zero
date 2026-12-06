@@ -18,9 +18,12 @@ import {
   type SchoolContractStatus,
   type SchoolContractView,
   type SchoolImplantationStepView,
+  type SchoolWorkshopLimits,
   schoolChargeDefaultDueOn,
   schoolContractEndAfterNotice,
   schoolInvoiceKeyRefusal,
+  schoolWorkshopLimitsIssue,
+  schoolWorkshopLimitsOf,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import {
@@ -152,7 +155,13 @@ export interface StepPatchInput {
 }
 
 export interface ModulesInput {
-  modules: { module: string; allClasses: boolean; classIds?: string[] }[]
+  modules: {
+    module: string
+    allClasses: boolean
+    classIds?: string[]
+    /** Só no módulo Oficinas (obrigatório nele). */
+    workshopLimits?: unknown
+  }[]
 }
 
 export interface SchoolAdminServiceDeps {
@@ -574,7 +583,10 @@ export class InstitutionSchoolAdminService {
     })
   }
 
-  /** Troca as bibliotecas do contrato (hoje, só a Biblioteca Escolar) e as turmas cobertas. */
+  /**
+   * Troca os módulos do contrato (Biblioteca Escolar e Oficinas) e as turmas cobertas. As Oficinas
+   * trazem os limites contratados (régua `schoolWorkshopLimitsIssue` no Core, dentro do contrato).
+   */
   async setModules(
     institutionId: string,
     contractId: string,
@@ -598,7 +610,19 @@ export class InstitutionSchoolAdminService {
       known ??= new Set(await this.deps.repo.classIds(institutionId))
       if (classIds.some((id) => !known?.has(id)))
         throw new SchoolInvalidError(MESSAGES.moduleForeign)
-      modules.push({ module: item.module, allClasses: item.allClasses, classIds })
+      let workshopLimits: SchoolWorkshopLimits | null = null
+      if (item.module === 'oficinas') {
+        const issue = schoolWorkshopLimitsIssue(item.workshopLimits, current)
+        if (issue) throw new SchoolInvalidError(issue)
+        workshopLimits = schoolWorkshopLimitsOf(item.workshopLimits as SchoolWorkshopLimits)
+      } else if (item.workshopLimits !== undefined && item.workshopLimits !== null)
+        throw new SchoolInvalidError(MESSAGES.modules)
+      modules.push({
+        module: item.module,
+        allClasses: item.allClasses,
+        classIds,
+        ...(workshopLimits ? { workshopLimits } : {}),
+      })
     }
     const saved = await this.deps.repo.setModules(institutionId, contractId, modules)
     if (!saved) throw new SchoolNotFoundError(MESSAGES.contract)

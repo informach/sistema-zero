@@ -28,6 +28,7 @@ import { conclusaoRecusada } from '@/lib/lesson-copy'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
 import { schoolTabletErrorText } from '@/lib/school-tablet'
 import { registerSchoolFlush, trackSchoolWork } from '@/lib/school-tablet-work'
+import { schoolWallSubmitResult } from '@/lib/school-wall'
 import type { CourseDetailView, LessonDetailView } from '@/lib/types'
 import { useSchoolActivity, useSchoolApi } from './school-session'
 
@@ -38,8 +39,13 @@ import { useSchoolActivity, useSchoolApi } from './school-session'
 const DELIVERY_UNAVAILABLE = {
   gallery: 'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
 }
-/** C2b: no tablet nada vai para o mural (o envio para a professora continua). */
-const PUBLICATION_UNAVAILABLE = 'No tablet da escola o jogo não vai para o mural.'
+/**
+ * C2b: no tablet nada vai para o Mural dos Criadores nem para a galeria pública. C4: o bloco do
+ * Estúdio com vitrine manda o jogo ao mural DA ESCOLA (a professora aprova antes); este texto só
+ * aparece quando o mural da escola não está ao alcance (o perfil da família no tablet).
+ */
+const PUBLICATION_UNAVAILABLE =
+  'Com o seu perfil da família, este jogo ainda não vai para o mural da escola pelo tablet.'
 /**
  * C3: o aluno entrou com o perfil da família, que ainda não guarda o trabalho da aula no tablet.
  * O editor não abre: nada começa para depois se perder.
@@ -57,7 +63,8 @@ type Done = { kind: 'idle' | 'busy' } | { kind: 'ok' | 'error'; text: string }
  * decide pela vaga da escola e pela regra real da aula; o que falta continua recusado, com o recado
  * de sempre. Fora do tablet: certificado, mural, ajuda da aula ("Chamar a professora" é o recado da
  * atividade), Zappy e a entrega pela galeria. C2b: o Python do Estúdio e o envio do desenho do Pinta
- * abriram; publicar (mural, galeria pública, links de jogar) segue fechado, com o texto no bloco.
+ * abriram; publicar (Mural dos Criadores, galeria pública, links de jogar) segue fechado. C4: o
+ * bloco do Estúdio com vitrine manda o jogo ao mural da escola (`schoolWall`).
  * C3: com o perfil da família (`tabletLessonDrafts: 'family_profile'`), o Estúdio, o Pinta e o
  * Molda da aula mostram o texto no lugar do editor.
  */
@@ -168,6 +175,22 @@ function ResumedSchoolLessonPlayer({
     )
   }
 
+  // C4: mandar o jogo da aula ao mural da escola. O BFF lê a versão confirmada do rascunho do bloco
+  // e confere os bytes; o servidor confere de novo e a professora aprova antes de aparecer. Revisão
+  // do C4: a frase segue o que o servidor devolveu (o mesmo jogo já no mural ou já esperando).
+  const schoolWall = useMemo(
+    () => ({
+      submit: async (input: { lessonId: string; blockId: string }) =>
+        schoolWallSubmitResult(
+          await call('/api/escola/mural/enviar', {
+            method: 'POST',
+            body: { ...input, requestId: crypto.randomUUID() },
+          }),
+        ),
+    }),
+    [call],
+  )
+
   const playerContext = useMemo<LessonPlayerContextValue>(
     () => ({
       lessonId: lesson.id,
@@ -191,7 +214,8 @@ function ResumedSchoolLessonPlayer({
       publicationUnavailable: PUBLICATION_UNAVAILABLE,
       ...(lesson.tabletLessonDrafts === 'family_profile'
         ? { editorUnavailable: EDITOR_UNAVAILABLE }
-        : {}),
+        : // C4: o jogo da aula vai ao mural da escola; a professora aprova antes.
+          { schoolWall }),
       videoGateMascot: <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />,
       renderInstruction: (text, pose = 'speaking', speech) => (
         <DialogueBlockView
@@ -212,6 +236,7 @@ function ResumedSchoolLessonPlayer({
       lessonDrafts,
       markActivity,
       lesson.tabletLessonDrafts,
+      schoolWall,
     ],
   )
 

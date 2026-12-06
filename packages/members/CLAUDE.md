@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## A fonte do jogo do mural da escola (06/12/2026, lote C4)
+
+`SchoolWallSourceService` (`application/school-access/school-wall-source.service.ts`) atesta a fonte
+para o serviço das escolas: `POST /members/internal/school-wall/{sources,download}`, só do
+consumidor `institutions`. Um SQL só (`school-wall-source.reader.ts`) junta o bloco ativo do Estúdio
+com a vitrine ligada, a aula publicada, o objeto canônico confirmado do rascunho da aula (C1) e a
+geração do perfil; a chave guardada tem de bater com a derivada. O título vem da vitrine ou da aula.
+A fonte que mudou é `SCHOOL_WALL_SOURCE_CHANGED` (409). A recusa da publicação de sempre ao crachá
+(`SCHOOL_PUBLICATION_CLOSED`) continua: o mural da escola é outro caminho. Sem migration.
+Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
 ## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
 
 `SchoolOriginLessonCreationsService` (`application/school-access/school-origin-lesson-creations.service.ts`,
@@ -273,6 +284,11 @@ Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só d
 - Nenhuma migration: a origem `institution_assignment` já estava no CHECK de `activity_attempts`. Sem o
   serviço montado, 424. Testes: `tests/integration/school-content.test.ts` e o SQL em
   `tests/db/school-content.test.ts`.
+- Oficinas da escola E-3 (06/12/2026): `GET /members/internal/school-content/workshop-courses` e
+  `…/workshop-courses/:courseId` (`SchoolWorkshopContentService`): os cursos AO VIVO das crianças,
+  publicados, com 1 a 24 aulas, que a escola pode escolher para as oficinas, com os formatos
+  possíveis (o presencial só com a matriz de qualificação no tablet). Só leitura, sem migration.
+  Teste: `tests/integration/school-workshop-content.test.ts`.
 
 ## Gravação do encontro online: política e autorização por assento (proposta Família, Etapa 4, 05/12/2026)
 
@@ -2030,6 +2046,12 @@ Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 7 e 10.
   uma função que só roda por requisição.
 - Testes: `tests/unit/access-check-clube.test.ts` (o serviço) e o bloco "lote 17" de
   `tests/integration/access-check.test.ts` (a rota, o DTO e o campo desconhecido).
+- Revisão do C4 (06/12/2026): a chave só é lida com `profileId` E uma ref do Clube pedida em
+  `courseRefs` (`clube-dos-criadores` ou `adult-clube-dos-criadores`), ou com
+  `executeQualified(..., { clube: true })`, que a consulta do hub por espaço
+  (`hub-access-check.service.ts`) passa para todo perfil. Sem a ref do Clube, a resposta não tem o
+  campo e uma falha das chaves não derruba a posse simples (a publicação do Estúdio livre na sessão
+  de perfil Kids, as ferramentas, as estatísticas dos filhos).
 
 ## O plano de cortesia: a origem da matrícula e os pagantes pelo código (29/11/2026, Famílias e Escolas, lote 16)
 

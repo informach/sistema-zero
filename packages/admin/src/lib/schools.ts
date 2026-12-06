@@ -60,6 +60,7 @@ export const PERSON_STATUS_TONE: Readonly<Record<InstitutionPersonStatus, Tone>>
 export const SCHOOL_TABS = [
   { value: 'contrato', label: 'Contrato' },
   { value: 'bibliotecas', label: 'Bibliotecas' },
+  { value: 'oficinas', label: 'Oficinas' },
   { value: 'cobrancas', label: 'Cobranças' },
   { value: 'implantacao', label: 'Implantação' },
   { value: 'gestao', label: 'Gestão' },
@@ -280,6 +281,29 @@ export function invoiceKeyFromReference(reference: string): string | null {
 /** A Biblioteca Escolar do contrato, ou `null` quando não está contratada. */
 export function libraryOf(contract: SchoolContractView | null): SchoolContractModuleView | null {
   return contract?.modules.find((m) => m.module === 'biblioteca_escolar') ?? null
+}
+
+/** O módulo Oficinas do contrato, com os limites contratados. */
+export function workshopsOf(contract: SchoolContractView | null): SchoolContractModuleView | null {
+  return contract?.modules.find((m) => m.module === 'oficinas') ?? null
+}
+
+/**
+ * Os outros módulos do contrato, como o `PUT …/modules` os pede: a troca é da lista inteira, então
+ * salvar um módulo manda os demais como estão (sem isso, salvar a biblioteca apagaria as oficinas).
+ */
+export function otherModulesPayload(
+  contract: SchoolContractView | null,
+  except: SchoolContractModuleView['module'],
+) {
+  return (contract?.modules ?? [])
+    .filter((m) => m.module !== except)
+    .map((m) => ({
+      module: m.module,
+      allClasses: m.allClasses,
+      classIds: m.allClasses ? [] : [...m.classIds],
+      ...(m.module === 'oficinas' ? { workshopLimits: m.workshopLimits ?? null } : {}),
+    }))
 }
 
 /** As turmas que a Biblioteca Escolar alcança (todas as ativas, ou as escolhidas). */

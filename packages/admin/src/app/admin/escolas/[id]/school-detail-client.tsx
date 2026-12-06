@@ -41,6 +41,7 @@ import { SchoolContract } from './school-contract'
 import { SchoolImplantation } from './school-implantation'
 import { SchoolLibraries } from './school-libraries'
 import { SchoolPeople } from './school-people'
+import { SchoolWorkshops } from './school-workshops'
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
@@ -315,6 +316,7 @@ export function SchoolDetailClient({
       <div role="tabpanel" aria-label={SCHOOL_TABS.find((item) => item.value === tab)?.label}>
         {tab === 'contrato' ? <SchoolContract {...tabProps} /> : null}
         {tab === 'bibliotecas' ? <SchoolLibraries {...tabProps} /> : null}
+        {tab === 'oficinas' ? <SchoolWorkshops {...tabProps} /> : null}
         {tab === 'cobrancas' ? <SchoolCharges {...tabProps} /> : null}
         {tab === 'implantacao' ? <SchoolImplantation {...tabProps} /> : null}
         {tab === 'gestao' ? <SchoolPeople {...tabProps} /> : null}

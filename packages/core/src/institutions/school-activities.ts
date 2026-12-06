@@ -61,18 +61,21 @@ export function isSchoolActivityContentKind(value: unknown): value is SchoolActi
   return includes(SCHOOL_ACTIVITY_CONTENT_KINDS, value)
 }
 
+/** Os módulos do contrato que são bibliotecas (as Oficinas são módulo, mas não biblioteca). */
+export type SchoolLibraryModule = Exclude<SchoolModule, 'oficinas'>
+
 /**
  * A biblioteca do Members que cada biblioteca do contrato cobre, pelo slug (imutável no Members).
  * A atividade de outra biblioteca não é atribuível pela escola.
  */
-export const SCHOOL_MODULE_LIBRARY_SLUGS: Readonly<Record<SchoolModule, string>> = {
+export const SCHOOL_MODULE_LIBRARY_SLUGS: Readonly<Record<SchoolLibraryModule, string>> = {
   biblioteca_escolar: 'biblioteca-escolar',
 }
 
 /** A biblioteca do contrato que cobre a biblioteca do Members com este slug (ou `null`). */
-export function schoolModuleForLibrary(slug: string | null): SchoolModule | null {
+export function schoolModuleForLibrary(slug: string | null): SchoolLibraryModule | null {
   if (!slug) return null
-  const found = (Object.keys(SCHOOL_MODULE_LIBRARY_SLUGS) as SchoolModule[]).find(
+  const found = (Object.keys(SCHOOL_MODULE_LIBRARY_SLUGS) as SchoolLibraryModule[]).find(
     (module) => SCHOOL_MODULE_LIBRARY_SLUGS[module] === slug,
   )
   return found ?? null

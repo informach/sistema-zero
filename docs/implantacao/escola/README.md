@@ -3825,3 +3825,178 @@ montá-lo em casa não cria dois gravadores.
     Members (a admissão), em paralelo com a da aula. O caminho V1 de entrega do Pinta não recusa esse
     perfil de forma explícita (o player nunca o chama; ele falharia na leitura da fonte V1). O clique
     "Enviar" pelo navegador e o `typecheck` ficam com o CI.
+
+### C4. S03, o mural da escola (commit local)
+
+Abre o mural da escola com a aprovação da professora. Não é decisão nova de produto: a Helena já
+autorizou a reabertura com a aprovação presa à revisão e à impressão do jogo (handoff, item 4). O
+tablet troca a recusa de publicar pelo envio ao mural da escola. O Mural dos Criadores, a galeria
+pública, o Hub, o remix e os links de jogar seguem fechados ao crachá.
+
+- **A fonte de agora.** O serviço das escolas decide quem vê e quem decide a cada pedido, pela
+  matrícula ativa, pela turma e pelo vínculo de equipe. Claims e projeções velhas não decidem.
+  - O aluno do crachá: a escola da sessão e a matrícula ativa de agora. Vê os jogos aprovados do
+    mesmo segmento (anos iniciais, anos finais ou médio), da turma e os próprios envios. Vê só o
+    apelido do crachá ("Bruno T."), nunca o nome.
+  - A equipe: o professor só nas turmas dele (`class_teachers`), a coordenação e a gestão na escola
+    inteira. Ler confere o convite aceito no banco. Decidir confere o vínculo no Auth na hora e pede
+    a escola em uso (pausada: lê e joga, não decide nem publica).
+  - Clínica e parceira ficam fechadas (`SCHOOL_WALL_CLOSED`).
+  - Quem saiu da escola some do mural com a matrícula: a lista só pede ao hub os autores que a
+    autoridade de agora alcança.
+- **O conteúdo e a aprovação no hub** (migration `0036_school_wall_posts`, gerada).
+  - Tabela `hub.school_wall_posts`: um envio vivo por jogo (escola, perfil e bloco). A versão nova
+    substitui a anterior (`substituido`). O mesmo `requestId` devolve o mesmo envio.
+  - Situações: `esperando`, `aprovado`, `recusado`, `retirado`, `substituido` e `cancelado`. As
+    CHECKs prendem quem decidiu e quando, a revisão positiva, a impressão `v1:`/`v2:` e o motivo.
+  - Rotas internas `POST /hub/internal/school-wall/{submit,query,count,decide,withdraw}` (a conta
+    veio na revisão), só do consumidor HMAC `institutions`, sem cabeçalho de pessoa. Toda consulta e decisão filtra pela
+    escola e pelos autores que o serviço das escolas mandou.
+  - Aprovar e não aprovar prendem a revisão e a impressão que a pessoa viu. Tirar do mural vale
+    para o aprovado.
+- **A fonte do jogo no Members.** `POST /members/internal/school-wall/{sources,download}`, só do
+  consumidor `institutions`. A fonte é o objeto canônico confirmado do Estúdio da aula (C1), numa
+  aula publicada, num bloco com a vitrine ligada pelo admin. O título vem da vitrine ou da aula; a
+  criança não escreve título. O endereço guardado tem de bater com o derivado da geração do perfil.
+  Nunca é recibo de ferramenta livre.
+- **Editar invalida.** Toda leitura compara a revisão e a impressão do envio com a fonte de agora.
+  O jogo editado ou apagado vira `mudou`: sai do mural dos alunos, não abre e não é aprovado. O
+  aluno manda de novo pela aula.
+- **Revogar vale nos arquivos.** Jogar devolve o projeto montado pelo BFF a partir dos bytes lidos
+  no servidor. O BFF deriva os endereços (perfil, geração, bloco, revisão e partes), confere o
+  gzip, o manifesto selado, as partes e a impressão. Nenhum endereço assinado vai ao navegador:
+  o jogo tirado, recusado ou editado não abre mais, nem por um link antigo.
+- **A borda, caminho por caminho** (`api-gateway/.../school-wall-routes.ts`).
+  - Aluno: as cinco rotas `/institutions/school-student/wall*` (lista, detalhe, mandar, jogar e
+    tirar o envio). A política do Kids abre ao crachá só estas (`kids-access-policy.ts`).
+  - Equipe: as quatro de `/institutions/space/:institutionId/school/wall*` (a revisão da turma, a
+    atenção, decidir com trilha de auditoria e jogar).
+  - Internas: as cinco do hub (com a conta da revisão) e as duas do Members, só para o consumidor
+    `institutions`.
+- **Tablet (K5 e o bloco do Estúdio).**
+  - BFF do member-shell `/api/escola/mural*` (`routes/school-wall.ts`): toda chamada pede a sessão
+    do crachá e a prova da página (`x-sz-session`).
+  - Mandar: o bloco do Estúdio com vitrine mostra "Mandar para o mural da escola". O rascunho do
+    bloco sobe e é confirmado antes (`withSavedDrafts`). O BFF lê a versão confirmada pelo
+    transporte do C1, confere os bytes e manda a revisão e a impressão. O serviço confere de novo no
+    Members.
+  - K5 no Kids: Todos, Minha turma e Meus (com a situação e o motivo da professora), jogar e tirar o
+    envio. O início do tablet diz que os jogos aparecem depois que a professora aprova.
+  - O perfil da família no tablet segue sem mural, com o texto no bloco.
+- **App Escola (P1 e P2).**
+  - P2 ganha a aba "Mural da turma · N" (`/turmas/[id]?parte=mural`). Mostra os jogos esperando e
+    os do mural, com o nome do cadastro e o apelido do mural. Ações: aprovar, não aprovar com o
+    motivo que o aluno lê, tirar do mural e jogar. O jogo que mudou aparece em texto e, desde a
+    revisão, só com "Não aprovar".
+  - P1 ganha "N publicações esperando o mural" em "Pede sua atenção", com "Olhar" na aba da turma
+    com mais jogos esperando. A conta vem por turma do serviço das escolas.
+  - BFF: a decisão entra na tabela do espaço (`POST /api/escola/mural/:id/decisao`, só os campos da
+    régua). Jogar (`POST /api/escola/mural/:id/jogar`) lê os bytes no servidor, presos à aula, ao
+    bloco, à revisão e à impressão da linha que a pessoa vê.
+- **Carry-over do S01.** A publicação do Estúdio livre no hub confere a posse do perfil na sessão
+  de perfil Kids (`checkAccess` com o `profileId`). O perfil da escola não herda a conta cheia.
+- **Decisão da galeria.** A entrega pela galeria segue fechada ao crachá
+  (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e não vai ao mural da escola. A galeria escolhe criações das
+  ferramentas livres, que não têm o objeto canônico da aula como fonte. Só o jogo do bloco do
+  Estúdio da aula, com a vitrine, vai ao mural.
+- **Achados no caminho (commits próprios, sem arquivo do C4).**
+  - `escola-casa-browser.mjs` não respondia a leitura de novo da aula de casa (`bba3bcefe1`).
+  - CI 47618425292: o dublê de `next/navigation` dos testes de tela do Escola vazava sem
+    `notFound` e `redirect` (`095a126e2d`). Os oito arquivos espalham o módulo de verdade e o
+    devolvem no `afterAll`; `professor-paginas` ganhou o `help: []` do lote K.
+- **Provas locais, um arquivo por vez.** Testemunhas vermelhas antes da correção: o filtro dos
+  autores no hub, o segmento no serviço das escolas, o `profileId` da publicação livre no hub, a
+  confirmação do rascunho antes de mandar (member-shell) e a regra de quem decide no P2 (Escola).
+  As provas:
+  - core: `institution-school-wall` (7);
+  - hub: `school-wall-routes` (4), `showcase` (46); no Postgres local, banco novo:
+    `tests/db/school-wall.test.ts` (7);
+  - members: `school-wall-source-routes` (3); no Postgres local: `tests/db/school-wall-source.test.ts`
+    (3, com uma gravação real do C1);
+  - institutions: `institution-school-wall.service` (9), `school-wall-routes` (4), `gateway-client`
+    (22); no Postgres local, banco novo: `tests/db/isolation.test.ts` (67, com o caso C4);
+  - gateway: `school-wall-routes` (4), `institutions-config` (42), `kids-access-policy` (25),
+    `route-registry` (41), `config` (64), `assurance-config` (2), `school-licenses-routes` (11),
+    `school-session` (7) e `kids-access-consertos` (8);
+  - member-shell: `school-wall-bff` (5) e `school-wall-send` (1, o fixture com 5 casos);
+  - Kids: `school-mural` (5), `school-lesson-player` (8), `copy-sem-travessao` (3),
+    `copy-vocabulario` (7), `copy-sem-ia` (3) e `copy-jornada` (3);
+  - Escola: `mural-telas` (9), `professor-bff` (10), `professor-paginas` (9), `professor-telas-1`
+    (15), `professor-telas-2` (18), `professor-leituras` (8), `escola-bff` (10), `professor-rules`
+    (16) e `escola-leituras` (3);
+  - os fixtures `school-tablet-browser.tsx` (Kids) e `mural-turma-browser.tsx` (Escola) empacotados
+    com o mesmo `bun build` dos executores; `node --check` nas provas;
+  - Biome nos arquivos mexidos.
+- **Provas de navegador (só no CI).** `community-kids/tests/escola-mural-browser.mjs` (K5, no passo
+  das provas do tablet) e `escola/tests/mural-turma-browser.mjs` (P2, no passo "Telas do professor
+  do app Escola"). A prova do P1 (`minhas-turmas-browser.mjs`) ganhou a linha do mural.
+- **Ordem de implantação.** Hub com a migration `0036_school_wall_posts` e Members primeiro; depois
+  o serviço das escolas; depois a borda; por último o Kids e o Escola. Sem o hub e o Members, o
+  serviço responde `SCHOOL_WALL_UNAVAILABLE` (503) e as telas dizem em texto.
+- **Limites.**
+  - Comentários, reações, anexos e notificações não existem no mural da escola. As rotas genéricas
+    de mural de instituição do hub seguem em 503.
+  - Só jogos de blocos e JavaScript (o Clássico) vão ao mural. Python e Pro recusam com
+    `SCHOOL_WALL_ONLY_JAVASCRIPT`, com o texto no bloco.
+  - O título vem da vitrine do admin ou da aula; a criança não escreve título.
+  - A conferência da fonte é na leitura: cada lista pede as fontes ao Members (até 100 por vez).
+  - A revisão da turma mostra até 50 esperando e 50 no mural. O número da aba e a atenção do P1 são
+    a conta exata do hub. "No mural" não diz quando há mais de 50.
+  - O jogo que mudou depois do envio não é aprovado. Dá para não aprovar (com o motivo) ou tirar do
+    mural. Ele conta no número da aba e na atenção, e a lista diz isso em texto.
+  - No tablet, quando a conferência esvazia uma página, o serviço lê até 4 páginas do hub (96
+    jogos) por resposta. Depois disso a tela mostra "Ver mais", nunca "Ainda não há jogos".
+  - A publicação do Estúdio livre com a tag do desafio, numa sessão de perfil Kids, pede a ref do
+    Clube: o Members lê a chave dos pais, e uma falha dela fecha a publicação (como qualquer falha
+    do Members ali). Sem desafio, a chave não é lida.
+  - O BFF passa os bytes do jogo pelo servidor (teto de 24 MB), sem endereço assinado.
+  - As vagas de arte da aula (o desenho do Pinta no jogo) não são resolvidas no mural.
+  - Jogando no tablet, a sessão conta como uso por até 30 minutos (o toque dentro do jogo não chega
+    à página).
+  - O início do tablet não conta os jogos novos (o canvas mostra "3 jogos novos"): diz em texto que
+    os jogos aparecem depois da aprovação.
+  - A gestão e a coordenação não têm a linha do P1 (o G7 não tem "Pede sua atenção"); veem o
+    número na aba de cada turma.
+  - O perfil da família no tablet não manda jogo ao mural.
+  - A entrega pela galeria segue fechada (decisão acima).
+  - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+- **Revisão (achados do code-review, um commit próprio).**
+  - Paginação do K5: "Ver mais" com o cursor, que passa pelo BFF e pelo serviço. A página que a
+    conferência esvazia não diz "vazio": o serviço segue lendo até 4 páginas e devolve o cursor.
+  - "Meus" mostra só o envio mais novo de cada jogo (aula e bloco). O recusado ou tirado que tem um
+    envio mais novo fica de fora. A recusa mais nova aparece com o motivo dela (`latestPerGame` no
+    hub).
+  - O jogo que mudou: a equipe pode não aprovar (com o motivo) ou tirar do mural. Só aprovar confere
+    a fonte. O aluno tira o próprio envio que mudou. O número da aba conta o que mudou, com texto.
+  - Jogar no K5: cada pedido leva um número. A resposta que chega depois de "Voltar ao mural" ou de
+    outro "Jogar" não entra na tela.
+  - Decidir responde pelo envio gravado no hub. Uma falha do Members depois da decisão salva não
+    vira 503.
+  - A posse do Estúdio livre do perfil Kids não depende da chave dos pais. O Members só lê a chave
+    quando a ref do Clube é pedida (ou quando a consulta do hub por espaço pede de propósito).
+  - A atenção do P1 e o número da aba do P2 vêm da conta exata do hub (`POST
+    /hub/internal/school-wall/count`, rota nova na borda só para o institutions). O "Olhar" vai para
+    a turma com mais jogos esperando pela conta exata.
+  - O cursor torto é 400 no hub, no serviço e no BFF, nunca a primeira página de novo.
+  - O botão do bloco fica depois do envio, como "Mandar de novo".
+  - A frase do envio segue o que o servidor devolveu: "Este jogo já está no mural." ou "Este jogo já
+    está esperando a professora." quando nada novo foi criado.
+  - Provas, um arquivo por vez: core `institution-school-wall` (9); hub `school-wall-routes` (6),
+    `showcase` (47) e, no Postgres local em banco novo, `tests/db/school-wall.test.ts` (10);
+    gateway `school-wall-routes` (4) e `institutions-config` (42); institutions
+    `institution-school-wall.service` (15), `school-wall-routes` (4), `gateway-client` (22) e, em
+    banco novo, `tests/db/isolation.test.ts` (67); members `access-check-clube` (8),
+    `access-check` (14); member-shell `school-wall-bff` (6) e `school-wall-send` (fixture com 5);
+    Kids `school-mural` (9) e `school-lesson-player` (8); Escola `mural-telas` (11),
+    `professor-paginas` (9) e `professor-bff` (10). Os fixtures de navegador do K5, do P2 e do P1
+    empacotados com o `bun build` dos executores.
+- **O que o C5 precisa saber.**
+  - O aceite ponta a ponta inclui o mural: mandar pela aula, a professora aprovar no P2, o colega do
+    segmento jogar no K5, o aluno editar e o jogo sair do mural, e tirar do mural.
+  - A fonte do mural é o rascunho canônico da aula do crachá (C1). O perfil assumido pela família
+    guarda em casa no mesmo objeto (C3b), então editar em casa também tira o jogo do mural.
+  - Python e Pro no mural, as vagas de arte e a galeria são decisões para depois do C5.
+  - O aceite inclui a revisão: "Ver mais" no K5, "Meus" sem os envios velhos do mesmo jogo, não
+    aprovar um jogo que mudou, e o número da aba igual ao da atenção do P1.
+  - A borda leva a rota nova `hub-internal-school-wall-count` junto com as outras do mural. Sem ela,
+    a atenção e o número da aba respondem `SCHOOL_WALL_UNAVAILABLE` e as telas dizem em texto.

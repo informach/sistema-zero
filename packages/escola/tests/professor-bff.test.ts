@@ -47,6 +47,8 @@ mock.module('server-only', () => ({}))
 mock.module('@/server/shell', () => shellMock)
 mock.module('../src/server/shell', () => shellMock)
 const { dispatchSpaceRoute, matchSpaceRoute } = await import('../src/server/space-routes')
+const { createWallPlay } = await import('../src/server/school-wall-play')
+const wall = await import('./fixtures/mural-data.mjs')
 
 function pedido(method: string, body?: unknown) {
   return new Request('http://escola.local/api/escola/x', {
@@ -217,5 +219,137 @@ describe('A3: as mutações do professor no BFF do Escola', () => {
     )
     // Um caminho que não está na tabela (o GET não é mutação) dá 404.
     expect((await dispatchSpaceRoute(pedido('GET'), ['atividades'])).status).toBe(404)
+  })
+})
+
+describe('C4: o mural da turma no BFF do Escola', () => {
+  const POST = wall.POST_FAROL
+  const versao = { revision: 3, contentFingerprint: wall.FP_FAROL }
+
+  test('a decisão: a escola da sessão, a versão que a pessoa viu e o motivo; o resto do corpo cai', async () => {
+    expect(matchSpaceRoute('POST', ['mural', POST, 'decisao'])?.route.roles).toEqual([
+      'gestao',
+      'coordenacao',
+      'professor',
+    ])
+    const res = await dispatchSpaceRoute(
+      pedido('POST', {
+        decision: 'recusar',
+        ...versao,
+        reason: 'Falta o farol apagar.',
+        profileId: PESSOA,
+        institutionId: crypto.randomUUID(),
+      }),
+      ['mural', POST.toUpperCase(), 'decisao'],
+    )
+    expect(res.status).toBe(200)
+    expect(calls).toEqual([
+      {
+        path: espaco(`/wall/posts/${POST}/decision`),
+        opts: {
+          method: 'POST',
+          body: { decision: 'recusar', ...versao, reason: 'Falta o farol apagar.' },
+          timeoutMs: 20_000,
+        },
+      },
+    ])
+  })
+
+  test('a decisão torta não vai ao serviço: sem a versão, decisão de fora e motivo longo', async () => {
+    for (const body of [
+      { decision: 'aprovar' },
+      { decision: 'publicar', ...versao },
+      { decision: 'aprovar', revision: 0, contentFingerprint: wall.FP_FAROL },
+      { decision: 'aprovar', revision: 3, contentFingerprint: 'v2:curto' },
+      { decision: 'recusar', ...versao, reason: 'x'.repeat(301) },
+    ])
+      expect(
+        (await dispatchSpaceRoute(pedido('POST', body), ['mural', POST, 'decisao'])).status,
+      ).toBe(400)
+    expect(calls).toEqual([])
+    // A sessão de outro app não decide nada.
+    verdict = { ok: true, user: user('professor', 'familia') }
+    const other = await dispatchSpaceRoute(pedido('POST', { decision: 'aprovar', ...versao }), [
+      'mural',
+      POST,
+      'decisao',
+    ])
+    expect(other.status).toBe(403)
+    expect(calls).toEqual([])
+  })
+
+  test('jogar: a versão do envio prende a leitura dos bytes; a recusa do serviço volta com o código', async () => {
+    const reads: unknown[] = []
+    const play = createWallPlay({
+      storage: { open: async () => null },
+      read: (async (input: { raw: unknown; expected?: unknown }) => {
+        reads.push({ raw: input.raw, expected: input.expected })
+        return { project: wall.GAME, revision: 3, contentFingerprint: wall.FP_FAROL }
+      }) as never,
+    })
+    reply = { status: 200, body: { post: wall.FAROL, download: { qualquer: 'coisa' } } }
+    const res = await play(pedido('POST', {}), POST.toUpperCase())
+    expect(res.status).toBe(200)
+    expect(((await res.json()) as { project: { id: string } }).project.id).toBe(wall.GAME.id)
+    expect(calls.at(-1)).toEqual({
+      path: espaco(`/wall/posts/${POST}/play`),
+      opts: { method: 'POST', body: {}, timeoutMs: 20_000 },
+    })
+    expect(reads).toEqual([
+      {
+        raw: { qualquer: 'coisa' },
+        expected: {
+          lessonId: wall.FAROL.lessonId,
+          blockId: wall.FAROL.blockId,
+          revision: 3,
+          contentFingerprint: wall.FP_FAROL,
+        },
+      },
+    ])
+    // O serviço devolve outro envio: 502, sem ler nada.
+    reply = { status: 200, body: { post: wall.PIZZA, download: {} } }
+    expect((await play(pedido('POST', {}), POST)).status).toBe(502)
+    expect(reads.length).toBe(1)
+    // A recusa do serviço passa com o código e a frase dele.
+    reply = {
+      status: 404,
+      body: {
+        error: {
+          code: 'SCHOOL_WALL_POST_NOT_FOUND',
+          message: 'Este jogo não está no mural que você alcança.',
+        },
+      },
+    }
+    const refused = await play(pedido('POST', {}), POST)
+    const refusal = (await refused.json()) as { error: { code: string } }
+    expect([refused.status, refusal.error.code]).toEqual([404, 'SCHOOL_WALL_POST_NOT_FOUND'])
+    // O id torto nem chega ao serviço.
+    const before = calls.length
+    expect((await play(pedido('POST', {}), 'nao-e-uuid')).status).toBe(404)
+    expect(calls.length).toBe(before)
+  })
+
+  test('jogar: o arquivo que não confere é 409 em texto (a leitura de verdade, sem armazenamento)', async () => {
+    const play = createWallPlay({ storage: { open: async () => null } })
+    reply = {
+      status: 200,
+      body: {
+        post: wall.FAROL,
+        download: {
+          profileId: PESSOA,
+          lessonId: wall.FAROL.lessonId,
+          blockId: wall.FAROL.blockId,
+          // A revisão do arquivo não é a do envio: nunca abre no lugar dele.
+          item: { revision: 2, contentFingerprint: wall.FP_FAROL },
+          storageRef: 'qualquer',
+          parts: [],
+          generationCreatedAt: '2027-03-01T12:00:00.000Z',
+        },
+      },
+    }
+    const res = await play(pedido('POST', {}), POST)
+    const body = (await res.json()) as { error: { code: string; message: string } }
+    expect([res.status, body.error.code]).toEqual([409, 'SCHOOL_WALL_FILE_INVALID'])
+    expect(body.error.message.length > 0).toBe(true)
   })
 })

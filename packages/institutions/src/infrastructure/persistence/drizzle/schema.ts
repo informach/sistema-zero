@@ -36,6 +36,7 @@ import {
   SCHOOL_CLASS_STATUSES,
   SCHOOL_CONTRACT_IN_FORCE_STATUSES,
   SCHOOL_CONTRACT_STATUSES,
+  SCHOOL_EDUCATOR_LABELS,
   SCHOOL_ENROLLMENT_END_REASONS,
   SCHOOL_ENROLLMENT_OPEN_STATUSES,
   SCHOOL_ENROLLMENT_STATUSES,
@@ -55,6 +56,12 @@ import {
   SCHOOL_REGISTRATION_STATUSES,
   SCHOOL_SESSION_MAX_MINUTES,
   SCHOOL_STEP_DETAIL_MAX,
+  SCHOOL_WORKSHOP_ACTIONS,
+  SCHOOL_WORKSHOP_FORMATS,
+  SCHOOL_WORKSHOP_MAX_LESSONS,
+  SCHOOL_WORKSHOP_OFFERING_LOGISTICS_MAX,
+  SCHOOL_WORKSHOP_OFFERING_STATUSES,
+  SCHOOL_WORKSHOP_OFFERING_TITLE_MAX,
   SCHOOL_YEAR_STATUSES,
   SCHOOL_ZAPPY_RULES,
   type SchoolActivityAudience,
@@ -64,6 +71,7 @@ import {
   type SchoolClassShift,
   type SchoolClassStatus,
   type SchoolContractStatus,
+  type SchoolEducatorLabel,
   type SchoolEnrollmentEndReason,
   type SchoolEnrollmentStatus,
   type SchoolImplantationStepKind,
@@ -72,6 +80,10 @@ import {
   type SchoolMessageKind,
   type SchoolModule,
   type SchoolRegistrationStatus,
+  type SchoolWorkshopAction,
+  type SchoolWorkshopFormat,
+  type SchoolWorkshopLimits,
+  type SchoolWorkshopOfferingStatus,
   type SchoolYearStatus,
   type SchoolZappyRule,
 } from '@sistemazero/core/institutions'
@@ -922,6 +934,8 @@ export const contractModules = institutionsSchema.table(
     allClasses: boolean().notNull().default(false),
     /** Os ids das turmas cobertas, quando não são todas (o serviço confere que são da escola). */
     classIds: jsonb().$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    /** Só no módulo Oficinas: os limites contratados (`SchoolWorkshopLimits`, régua no Core). */
+    workshopLimits: jsonb().$type<SchoolWorkshopLimits>(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
@@ -937,6 +951,119 @@ export const contractModules = institutionsSchema.table(
       'contract_modules_class_ids_check',
       sql`jsonb_typeof(${t.classIds}) = 'array' and (${t.allClasses} = false or jsonb_array_length(${t.classIds}) = 0)`,
     ),
+    // Os limites existem só no módulo Oficinas, e ele sempre os tem.
+    check(
+      'contract_modules_workshop_limits_check',
+      sql`(${t.module} = 'oficinas') = (${t.workshopLimits} is not null and jsonb_typeof(${t.workshopLimits}) = 'object')`,
+    ),
+  ],
+)
+
+/**
+ * A delegação de educador das oficinas da escola (oficinas da escola E-2, régua no Core,
+ * `school-workshop-delegations.ts`). A gestão ou a coordenação concede a uma pessoa da equipe
+ * (convite aceito; o serviço confere) as AÇÕES, as turmas, os formatos e a vigência. Mudar é revogar
+ * e conceder outra: a linha revogada fica como histórico e nunca é apagada. Uma delegação em aberto
+ * por pessoa na escola.
+ */
+export const educatorDelegations = institutionsSchema.table(
+  'educator_delegations',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    userId: uuid().notNull(),
+    label: text().$type<SchoolEducatorLabel>().notNull(),
+    actions: jsonb().$type<SchoolWorkshopAction[]>().notNull(),
+    allClasses: boolean().notNull().default(false),
+    /** As turmas permitidas, quando não são todas (o serviço confere que são da escola). */
+    classIds: jsonb().$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    formats: jsonb().$type<SchoolWorkshopFormat[]>().notNull(),
+    startsOn: date({ mode: 'string' }).notNull(),
+    endsOn: date({ mode: 'string' }),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    revokedAt: timestamp({ withTimezone: true }),
+    revokedBy: uuid(),
+  },
+  (t) => [
+    uniqueIndex('educator_delegations_open_uq')
+      .on(t.institutionId, t.userId)
+      .where(sql`${t.revokedAt} is null`),
+    index('educator_delegations_user_idx').on(t.userId),
+    check(
+      'educator_delegations_label_check',
+      sql`${t.label} in (${sqlList(SCHOOL_EDUCATOR_LABELS)})`,
+    ),
+    // Listas não vazias de valores conhecidos (a régua do Core repete e dá a frase).
+    check(
+      'educator_delegations_actions_check',
+      sql`jsonb_typeof(${t.actions}) = 'array' and jsonb_array_length(${t.actions}) > 0 and ${t.actions} <@ ${sql.raw(`'${JSON.stringify(SCHOOL_WORKSHOP_ACTIONS)}'::jsonb`)}`,
+    ),
+    check(
+      'educator_delegations_formats_check',
+      sql`jsonb_typeof(${t.formats}) = 'array' and jsonb_array_length(${t.formats}) > 0 and ${t.formats} <@ ${sql.raw(`'${JSON.stringify(SCHOOL_WORKSHOP_FORMATS)}'::jsonb`)}`,
+    ),
+    check(
+      'educator_delegations_class_ids_check',
+      sql`jsonb_typeof(${t.classIds}) = 'array' and (${t.allClasses} = (jsonb_array_length(${t.classIds}) = 0))`,
+    ),
+    check(
+      'educator_delegations_dates_check',
+      sql`${t.endsOn} is null or ${t.endsOn} >= ${t.startsOn}`,
+    ),
+    check(
+      'educator_delegations_revoked_check',
+      sql`(${t.revokedAt} is null) = (${t.revokedBy} is null)`,
+    ),
+  ],
+)
+
+/**
+ * A oferta das oficinas da escola (oficinas da escola E-3, régua no Core,
+ * `school-workshop-offerings.ts`): o curso ao vivo publicado pelo Sistema Zero que a escola escolheu,
+ * o formato, o título, as orientações de logística e o recorte das aulas na ordem do curso (com os
+ * títulos do momento). Nenhum bloco nem parte: o conteúdo é o publicado. O curso não muda (trocar de
+ * curso é outra oferta); cada mudança sobe a versão. Nunca é apagada: arquiva.
+ */
+export const workshopOfferings = institutionsSchema.table(
+  'workshop_offerings',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    courseId: uuid().notNull(),
+    courseTitle: varchar({ length: 200 }).notNull(),
+    format: text().$type<SchoolWorkshopFormat>().notNull(),
+    title: varchar({ length: SCHOOL_WORKSHOP_OFFERING_TITLE_MAX }).notNull(),
+    logistics: varchar({ length: SCHOOL_WORKSHOP_OFFERING_LOGISTICS_MAX }).notNull().default(''),
+    /** O recorte: `{id, title}` das aulas, na ordem do curso. */
+    lessons: jsonb().$type<{ id: string; title: string }[]>().notNull(),
+    version: integer().notNull().default(1),
+    status: text().$type<SchoolWorkshopOfferingStatus>().notNull().default('ativa'),
+    createdBy: uuid().notNull(),
+    updatedBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('workshop_offerings_institution_idx').on(t.institutionId, t.status),
+    check(
+      'workshop_offerings_format_check',
+      sql`${t.format} in (${sqlList(SCHOOL_WORKSHOP_FORMATS)})`,
+    ),
+    check(
+      'workshop_offerings_status_check',
+      sql`${t.status} in (${sqlList(SCHOOL_WORKSHOP_OFFERING_STATUSES)})`,
+    ),
+    check(
+      'workshop_offerings_lessons_check',
+      sql`jsonb_typeof(${t.lessons}) = 'array' and jsonb_array_length(${t.lessons}) between 1 and ${sql.raw(String(SCHOOL_WORKSHOP_MAX_LESSONS))}`,
+    ),
+    check('workshop_offerings_version_check', sql`${t.version} >= 1`),
+    check('workshop_offerings_title_check', sql`length(btrim(${t.title})) >= 3`),
   ],
 )
 
@@ -1489,6 +1616,8 @@ export const schema = {
   classTeachers,
   contracts,
   contractModules,
+  educatorDelegations,
+  workshopOfferings,
   charges,
   implantationSteps,
   importBatches,

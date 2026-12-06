@@ -5,6 +5,7 @@ import {
   SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
   schoolLicensesGatewayRoutes,
 } from './school-licenses-routes'
+import { SCHOOL_WALL_CONSUMER_ROUTE_IDS, schoolWallGatewayRoutes } from './school-wall-routes'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
 type Consumer = NonNullable<GatewayConfigInput['consumers']>[number]
@@ -46,6 +47,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   // E4: o conteúdo da atividade da escola (a revisão publicada) e as tentativas da biblioteca.
   'members-internal-school-content-resolve',
   'members-internal-school-content-attempts',
+  // Oficinas da escola E-3: os cursos ao vivo que a escola pode escolher (só leitura).
+  'members-internal-school-workshop-courses',
+  'members-internal-school-workshop-course',
   // E5: o acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet).
   'auth-internal-school-profiles',
   'auth-internal-school-profiles-resolve',
@@ -60,6 +64,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   // Revisão do lote F: a guarda de agora de quem acompanha o perfil (a escola do filho e a correção
   // depois do bilhete), a mesma consulta do Members e do resgate no Auth.
   'auth-internal-guardian-authorization',
+  // C4: o mural da escola (o envio e a decisão no hub; a fonte do jogo no Members).
+  ...SCHOOL_WALL_CONSUMER_ROUTE_IDS,
 ] as const
 
 /**
@@ -121,6 +127,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  * - A equipe da escola pelo app Escola (A2, 05/12/2026), no mesmo espaço e com a mesma regra:
  *   `…/school/people` (gestão e coordenação) e `…/school/invitations*` (convidar, reenviar e tirar,
  *   só a gestão; o serviço confere).
+ * - A delegação de educador das oficinas da escola (oficinas E-2, 06/12/2026), no mesmo espaço:
+ *   `…/school/educator-delegations*` (gestão e coordenação). A autoridade atual
+ *   (`POST /institutions/internal/school-workshops/authority`) é só do consumidor HMAC `members`.
  * - O aluno da escola, o bilhete, o tablet e o crachá (E5, 04/12/2026): no espaço, os bilhetes e os
  *   crachás da turma (`…/school/classes/:classId/tickets|badges`) e os tablets (`…/school/devices`,
  *   `…/devices/codes`, `…/devices/:deviceId/revoke`); as rotas do aluno no tablet
@@ -774,6 +783,64 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/invitations/:invitationId/revoke`,
       },
+      // ── A delegação de educador das oficinas da escola (oficinas E-2) ──────────────────────
+      // A gestão e a coordenação leem, concedem e revogam (o serviço confere). A régua é do Core.
+      {
+        ...espaco,
+        id: 'institutions-space-school-educator-delegations',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/educator-delegations`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-educator-delegation-grant',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/educator-delegations`,
+        maxBodyBytes: 8 * 1024,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-educator-delegation-revoke',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/educator-delegations/:delegationId/revoke`,
+      },
+      // ── A escolha do conteúdo das oficinas (oficinas E-3) ──────────────────────────────────
+      // Os cursos aptos e as ofertas leem o Members fora da transação (o prazo maior da leitura).
+      {
+        ...espaco,
+        id: 'institutions-space-school-workshop-courses',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/workshop-courses`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-workshop-offerings',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/workshop-offerings`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-offering-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-offerings`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 15_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-offering-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/workshop-offerings/:offeringId`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 15_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-offering-archive',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-offerings/:offeringId/archive`,
+      },
       // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
       // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e
       // lê a escola inteira para decidir cada linha.
@@ -1011,6 +1078,18 @@ export function institutionsGateway(opts: {
         maxBodyBytes: 4 * 1024,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
+      // Oficinas da escola E-2: o Members confere a autoridade atual do educador a cada operação de
+      // uma oficina da escola (a delegação ativa hoje, na turma e no formato). Só o HMAC do members.
+      {
+        id: 'institutions-internal-school-workshops-authority',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/school-workshops/authority',
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+        transforms: opts.transforms,
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+      },
       // Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência no tablet
       // (o Members pergunta antes de manter a trava). Só o HMAC do members.
       ...schoolLessonAssignmentGatewayRoutes(opts.transforms),
@@ -1247,6 +1326,21 @@ export function institutionsGateway(opts: {
         maxBodyBytes: 4 * 1024,
         timeoutMs: 10_000,
       },
+      // Oficinas da escola E-3: os cursos ao vivo que a escola pode escolher (só leitura).
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-school-workshop-courses',
+        methods: ['GET'],
+        pathPattern: '/members/internal/school-content/workshop-courses',
+        timeoutMs: 10_000,
+      },
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-school-workshop-course',
+        methods: ['GET'],
+        pathPattern: '/members/internal/school-content/workshop-courses/:courseId',
+        timeoutMs: 10_000,
+      },
       {
         ...leituraDoMembers,
         id: 'members-internal-school-content-attempts',
@@ -1259,6 +1353,12 @@ export function institutionsGateway(opts: {
       // E6: as vagas e as licenças no Members (HMAC do `institutions`) e a aula da Jornada no
       // tablet da escola (sessão do crachá). Só existem com o serviço das escolas.
       ...schoolLicensesGatewayRoutes(opts.membersTransforms ?? []),
+      // C4: o mural da escola (o aluno no tablet, a equipe no app Escola, o hub e o Members).
+      ...schoolWallGatewayRoutes({
+        transforms: opts.transforms,
+        hubTransforms: opts.hubTransforms ?? [],
+        membersTransforms: opts.membersTransforms ?? [],
+      }),
     ],
   }
 }

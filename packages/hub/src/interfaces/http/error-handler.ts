@@ -65,6 +65,11 @@ const DOMAIN_STATUS: Record<string, number> = {
   SHOWCASE_OTHER_WALL: 409,
   SHOWCASE_MOVE_NOT_ALLOWED: 409,
   INSTITUTION_WALL_MANAGED: 409,
+  // C4: o mural da escola.
+  SCHOOL_WALL_POST_NOT_FOUND: 404,
+  SCHOOL_WALL_ALREADY_DECIDED: 409,
+  SCHOOL_WALL_SOURCE_CHANGED: 409,
+  SCHOOL_WALL_REQUEST_CONFLICT: 409,
 }
 
 /** Traduz qualquer erro num par status + corpo padronizado. */

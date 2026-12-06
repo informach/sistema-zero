@@ -3,6 +3,8 @@ import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../d
 import type { SchoolAccessGateway } from '../../domain/school-access'
 import type { FamilyGuardianGateway, SchoolContentGateway } from '../../domain/school-activities'
 import type { SchoolLicenseGateway } from '../../domain/school-licenses'
+import type { SchoolWallGateway } from '../../domain/school-wall'
+import type { SchoolWorkshopContentGateway } from '../../domain/school-workshops'
 
 /**
  * E4: a borda inteira do serviço, com a leitura do conteúdo e das tentativas no Members. E5: o
@@ -12,7 +14,9 @@ export type InstitutionsGatewayClient = InstitutionsGateway &
   SchoolContentGateway &
   FamilyGuardianGateway &
   SchoolAccessGateway &
-  SchoolLicenseGateway
+  SchoolLicenseGateway &
+  SchoolWallGateway &
+  SchoolWorkshopContentGateway
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
@@ -219,6 +223,18 @@ export function createInstitutionsGatewayClient(
       )
     },
 
+    // ── Oficinas da escola E-3: os cursos que a escola pode escolher (só leitura) ──────────────
+    workshopCourses() {
+      return get('/members/internal/school-content/workshop-courses', {})
+    },
+
+    workshopCourse(courseId) {
+      return get(
+        `/members/internal/school-content/workshop-courses/${encodeURIComponent(courseId)}`,
+        {},
+      )
+    },
+
     // ── E4: o conteúdo da atividade da escola e as tentativas da biblioteca (só leitura) ──────
     resolveSchoolContent(ref) {
       return post(
@@ -342,6 +358,47 @@ export function createInstitutionsGatewayClient(
     putSchoolStaff(command) {
       return put('/members/internal/school-access/staff', { ...command })
     },
+
+    // ── C4: o mural da escola (o envio e a decisão no hub; a fonte do jogo no Members) ────────
+    submitSchoolWall(input) {
+      return post('/hub/internal/school-wall/submit', { ...input })
+    },
+
+    querySchoolWall(input) {
+      return post('/hub/internal/school-wall/query', { ...input, authors: [...input.authors] })
+    },
+
+    countSchoolWall(input) {
+      return post('/hub/internal/school-wall/count', {
+        ...input,
+        authors: [...input.authors],
+        statuses: [...input.statuses],
+      })
+    },
+
+    decideSchoolWall(input) {
+      return post('/hub/internal/school-wall/decide', {
+        ...input,
+        authors: [...input.authors],
+        actor: { ...input.actor },
+      })
+    },
+
+    withdrawSchoolWall(input) {
+      return post('/hub/internal/school-wall/withdraw', { ...input })
+    },
+
+    schoolWallSources(input) {
+      return post(
+        '/members/internal/school-wall/sources',
+        { items: input.items.map((item) => ({ ...item })) },
+        membersRead,
+      )
+    },
+
+    schoolWallDownload(input) {
+      return post('/members/internal/school-wall/download', { ...input }, membersRead)
+    },
   }
 }
 
@@ -351,7 +408,7 @@ export function createInstitutionsGatewayClient(
  * `progressUnavailable` e o ciclo deixa o resultado pendente. E4: criar e atribuir a atividade da
  * escola respondem 502 e o resultado sai com `progressUnavailable`. E5: ativar deixa a matrícula sem
  * perfil, e os bilhetes, os crachás e os tablets respondem 502. E6: as vagas e as licenças ficam
- * no log (`institutions.school_license.*_failed`).
+ * no log (`institutions.school_license.*_failed`). C4: o mural da escola responde 503.
  */
 export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
   const unavailable: GatewayResult = {
@@ -369,6 +426,8 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     lessonSet: async () => unavailable,
     lessonEvidence: async () => unavailable,
     resolveSchoolContent: async () => unavailable,
+    workshopCourses: async () => unavailable,
+    workshopCourse: async () => unavailable,
     schoolAttempts: async () => unavailable,
     ensureLearnerProfile: async () => unavailable,
     resolveSchoolProfiles: async () => unavailable,
@@ -381,5 +440,12 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     putSchoolContract: async () => unavailable,
     putSchoolSeats: async () => unavailable,
     putSchoolStaff: async () => unavailable,
+    submitSchoolWall: async () => unavailable,
+    querySchoolWall: async () => unavailable,
+    countSchoolWall: async () => unavailable,
+    decideSchoolWall: async () => unavailable,
+    withdrawSchoolWall: async () => unavailable,
+    schoolWallSources: async () => unavailable,
+    schoolWallDownload: async () => unavailable,
   }
 }

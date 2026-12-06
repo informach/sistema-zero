@@ -3308,3 +3308,23 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
   - `live-review-round2` tem 1 falha que já existia na remota.
 - O CI completo da staging local não rodou (ela não vai à remota). Typecheck e suítes ficam para
   a próxima publicação pela coordenação.
+
+## Oficinas da escola, E-1 (06/12/2026, frente Família final, staging local)
+
+- O módulo Oficinas do contrato da escola entrou na `staging` local em `056b95186e` (ff-only, sem
+  push).
+- **Migration:** a Institutions `0025_school_workshop_limits` (gerada) fica com este número. Ela
+  acrescenta `contract_modules.workshop_limits` e a CHECK `contract_modules_workshop_limits_check`.
+- **Provas:**
+  - `tests/db/isolation` passou com a migration num Postgres descartável (66 testes);
+  - os testes de serviço, rota, Core e Admin passaram;
+  - typecheck e suítes inteiras ficam para o CI da próxima publicação.
+- **Core:** `SCHOOL_MODULE_LIBRARY_SLUGS` agora cobre só os módulos que são biblioteca
+  (`SchoolLibraryModule`).
+- **Detalhe:** `packages/institutions/CLAUDE.md`, seção "O módulo Oficinas no contrato da escola".
+- **E-2 (delegação de educador), em `9cbf9596fd`:** migrations Institutions `0026_e2_educator_delegations`
+  (gerada) e `0027_e2_educator_delegations_rls` (custom). Rota interna nova no gateway:
+  `POST /institutions/internal/school-workshops/authority`, só do HMAC `members`.
+- **E-3 (escolha do conteúdo), em `f62ad0538b`:** migrations Institutions `0028_e3_workshop_offerings`
+  (gerada) e `0029_e3_workshop_offerings_rls` (custom). Rotas internas novas no Members, só do HMAC
+  `institutions`: `GET /members/internal/school-content/workshop-courses[/:courseId]`.

@@ -1,5 +1,71 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## O módulo Oficinas no contrato da escola (06/12/2026, proposta Família, oficinas da escola E-1)
+
+Decisão da direção: as oficinas da escola são um **módulo do contrato**, com o preço do contrato (sem
+tabela à parte). O módulo não empresta licença: cada aluno precisa da própria vaga.
+- **Core** (`institutions/school.ts`): `SCHOOL_MODULES` ganhou `'oficinas'`; `SchoolWorkshopLimits`
+  (`educatorsPerUnit` 1 a 4, monitores incluídos; `simultaneousRooms` só 1 por enquanto; `formats`
+  entre `onsite` até 40, `guided_group` até 8 e `classroom` até 40; `studentsPerEncounter` até o teto
+  do maior formato escolhido; `endsOn` opcional, dentro do contrato). A régua é
+  `schoolWorkshopLimitsIssue`; `schoolWorkshopLimitsOf` guarda na ordem da régua, com o fim ausente
+  como `null`; `schoolWorkshopStudentsFor` dá o teto de um formato.
+- **Banco:** `0025_school_workshop_limits` (gerada): `contract_modules.workshop_limits` jsonb e a
+  CHECK `contract_modules_workshop_limits_check` (os limites existem só nas Oficinas, e elas sempre os
+  têm, como objeto). A bateria `tests/db` prova as recusas.
+- **Serviço e rota:** o `PUT …/contracts/:id/modules` aceita `workshopLimits` em cada item; o serviço
+  recusa limites fora das Oficinas e confere a régua contra o contrato. A troca é da lista inteira.
+  Por isso o Admin manda os outros módulos como estão (`otherModulesPayload`), tanto na aba Oficinas
+  quanto na das Bibliotecas: antes, salvar a biblioteca apagaria as oficinas.
+- **Admin:** aba "Oficinas" no bloco da escola (`school-workshops.tsx`).
+- **E-2, a delegação de educador (06/12/2026):** régua no Core (`school-workshop-delegations.ts`:
+  ações `select_content`/`schedule`/`conduct`/`assist`/`review_recording`, rótulo professor, tutor
+  ou monitor, turmas, formatos dentro dos contratados, vigência dentro das Oficinas; sem fim vale até o
+  fim delas). Banco: `0026_e2_educator_delegations` (gerada; CHECKs das listas e das datas, um único
+  parcial de uma delegação em aberto por pessoa) e `0027_e2_educator_delegations_rls` (custom: o
+  espaço lê, concede e muda SÓ `revoked_at`/`revoked_by`; nunca apaga). Serviço
+  `InstitutionSchoolWorkshopsService` (gestão e coordenação, pela porta `SchoolAccess.write`): a
+  pessoa precisa ter o convite aceito; o teto de educadores conta quem tem delegação ativa ou
+  agendada, sob a trava `lockDelegations`. Rotas em `school-workshops.routes.ts`:
+  `GET|POST …/school/educator-delegations` e `POST …/:delegationId/revoke`. A rota interna
+  `POST /institutions/internal/school-workshops/authority` (só o HMAC `members`) responde sim ou não
+  à autoridade de hoje (delegação ativa, ação, turma ativa, formato contratado, pessoa ainda na
+  equipe, Oficinas em vigor). O Members passa a perguntar a cada operação no E-5. **Ainda não:** o
+  aviso imediato ao Members na revogação (encerrar lease e mídia pelo `onPermissionsChanged`) entra
+  com a turma da escola no E-5; até lá não há turma da escola para encerrar.
+- **E-3, a escolha do conteúdo (06/12/2026):** régua no Core (`school-workshop-offerings.ts`). Os
+  cursos aptos vêm do Members (`GET /members/internal/school-content/workshop-courses[/:courseId]`,
+  só o HMAC `institutions`): cursos AO VIVO das crianças, publicados, com 1 a 24 aulas; o presencial
+  só com a qualificação no tablet. O serviço corta os formatos que o contrato não tem. A oferta
+  (`workshop_offerings`, migrations `0028_e3_workshop_offerings` gerada e `0029_…_rls` custom) guarda
+  o curso, o formato, o título, as orientações e o recorte das aulas NA ORDEM do curso, com os
+  títulos do momento. Campo a mais (blocos, partes, regras) é recusado com
+  `SCHOOL_WORKSHOP_CONTENT_ONLY_PUBLISHED`. O curso não muda (o RLS nem deixa); cada mudança sobe a
+  versão (`PATCH` na versão vista, 409 na velha); arquivar, nunca apagar. Quem escolhe: gestão,
+  coordenação ou o professor com a delegação `select_content` ativa no formato. A leitura do Members
+  roda SEMPRE fora da transação. Rotas: `GET …/school/workshop-courses`,
+  `GET|POST …/school/workshop-offerings`, `PATCH …/:offeringId`, `POST …/:offeringId/archive`.
+  **Ainda não:** atividade da biblioteca como conteúdo de oficina (a turma ao vivo é de curso).
+- **Ainda não feito (E-4 em diante):** agenda com reserva,
+  a turma da escola no Members, condução por formato, projetos e ajuda pelo contexto, gravação, telas
+  do app Escola e carga de 40 alunos.
+
+## O mural da escola (06/12/2026, lote C4)
+
+`InstitutionSchoolWallService` é a autoridade do mural e o único caminho até o hub e o Members
+(`gateway.client.ts`, HMAC `institutions`). O aluno do crachá
+(`/institutions/school-student/wall*`, `schoolWallStudentRoutes`) pela matrícula ativa de agora: o
+segmento (`schoolWallSegmentGrades`), a turma e os próprios envios, só com o apelido do crachá. A
+equipe (`/institutions/space/:id/school/wall*`, `schoolWallSpaceRoutes`): o professor só nas turmas
+dele, ler pelo convite aceito, decidir pelo vínculo no Auth e com a escola em uso. A atenção conta
+por turma (`classes`, a turma de agora do autor). Revisão do C4: a atenção e o `pendingCount` vêm da
+conta exata do hub (`countSchoolWall`), com o jogo que mudou; o tablet segue lendo até
+`SCHOOL_WALL_PAGE_SCAN_MAX` páginas quando a conferência esvazia uma página e devolve o cursor; o
+cursor torto é 400; "Meus" pede `latestPerGame`; só aprovar lê a fonte no Members, e a resposta da
+decisão sai do envio gravado (sem ler o Members de novo). Toda leitura confere as fontes no Members e
+valida as respostas do hub contra a autoridade mandada. Erros em `domain/school-wall.ts`
+(`SchoolWallError`). Sem tabela nova aqui. Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
 ## A aula mandada abre fora da sequência no tablet (05/12/2026, revisão do C2)
 
 - Rota interna nova `POST /institutions/internal/school-student/lesson-assignment` (só o consumidor

@@ -132,6 +132,10 @@ import {
   type SchoolTeachingRoutesDeps,
   schoolTeachingRoutes,
 } from './routes/school-teaching.routes'
+import {
+  type SchoolWallSourceRoutesDeps,
+  schoolWallSourceRoutes,
+} from './routes/school-wall-source.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
@@ -233,6 +237,8 @@ export interface HttpDeps {
   schoolOriginLessonCreations?: SchoolOriginLessonCreationsRoutesDeps
   /** Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (transporte privado). */
   schoolOriginLessonDeliveries?: SchoolOriginLessonDeliveriesRoutesDeps
+  /** C4: a fonte do jogo do mural da escola (só o serviço das escolas). */
+  schoolWallSource?: SchoolWallSourceRoutesDeps
   /** E6: as referências da BNCC de cada aula (editor de curso do Admin). */
   lessonCurriculumRefs?: LessonCurriculumRefsRoutesDeps
   /** A2: a equipe da escola lê as referências da BNCC das aulas atribuídas (G12). */
@@ -563,6 +569,9 @@ export function createServer(deps: HttpDeps) {
     schoolOriginLessonDeliveriesRoutes(
       deps.schoolOriginLessonDeliveries ?? { internalToken: deps.admin.internalToken },
     ),
+  )
+  app.use(
+    schoolWallSourceRoutes(deps.schoolWallSource ?? { internalToken: deps.admin.internalToken }),
   )
   app.use(
     deps.lessonCurriculumRefs

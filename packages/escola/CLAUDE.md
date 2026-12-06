@@ -6,6 +6,19 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## O mural da turma (lote C4, 06/12/2026)
+
+P2 ganha a aba "Mural da turma · N" (`?parte=mural`, `components/screens/mural-turma.tsx` e
+`mural-actions.tsx`); P1 ganha a linha do mural em "Pede sua atenção" (`wallAttentionRow`). As
+leituras são `readWallReview` e `readWallAttention` (`server/school-reads.ts`, pela régua do core).
+A decisão vai pela tabela do BFF (`mural/:id/decisao`); jogar tem rota própria
+(`api/escola/mural/[postId]/jogar`, `server/school-wall-play.ts`), que lê os bytes no servidor
+presos à versão da linha. Regras puras em `lib/school-wall.ts`. Revisão do C4: o jogo que mudou
+pode ser não aprovado (`wallItemActions` com `approve` e `reject`); o número da aba é a conta exata
+do hub, com o que mudou, e a lista diz isso em texto (`wallPendingNotes`). Provas: `tests/mural-telas.test.tsx`,
+os casos C4 de `professor-bff` e `professor-paginas` e `tests/mural-turma-browser.mjs` (CI).
+Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
 ## Concluir no tablet (lote C2b, 05/12/2026)
 
 O texto da aula que não conclui no tablet (P-Jornada e P7) não cita mais o envio do desenho do Pinta:

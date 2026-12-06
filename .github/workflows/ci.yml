@@ -976,7 +976,7 @@ jobs:
           done
       - name: Telas do professor do app Escola (A3, P1 a P9)
         run: |
-          for prova in minhas-turmas turma atividades jornada atribuir em-sala resultado trabalho formacao; do
+          for prova in minhas-turmas turma mural-turma atividades jornada atribuir em-sala resultado trabalho formacao; do
             node "packages/escola/tests/${prova}-browser.mjs"
           done
       - name: Aula da professora no app Escola (A4, curso e aula)
