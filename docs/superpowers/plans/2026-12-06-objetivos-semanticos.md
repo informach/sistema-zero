@@ -225,11 +225,13 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
 ### Limites que ainda impedem encerrar o motor
 
 O vínculo com o modelo ainda é apenas uma fonte de candidatos. Recriações com declaração simples
-equivalente já são admitidas; mudanças de construtor, dependências renomeadas e alternativas
-estruturais precisam do solucionador por papel/fluxo. A identidade de um nó não é exigência
+equivalente já são admitidas. Dependências declarativas tipadas e referências privadas de parte
+ampliam essa correspondência; mudanças de construtor e alternativas de fluxo/escopo ambíguas ainda
+precisam do solucionador por papel/fluxo. A identidade de um nó não é exigência
 pedagógica. Referências conhecidas do modelo sem vínculo unívoco ficam inconclusivas. Nomes que
-não existem no modelo, incluindo variáveis e funções introduzidas pelo aluno, ainda conservam a
-regra literal e precisam da análise de fluxo e dos novos contratos pedagógicos. Essa lacuna impede
+não existem no modelo podem usar as referências privadas da parte nas aulas JavaScript quando
+há candidato unívoco. Papéis sem referência ou ambíguos, variáveis locais e os demais destinos ainda
+precisam da análise de fluxo e dos novos contratos pedagógicos. Essa lacuna impede
 promover a solução como completa.
 
 Os padrões de blocos já usam o adaptador de referências por ocorrência. Alvos privados de execução
@@ -306,3 +308,70 @@ não equivale a um analisador geral de JavaScript ou Python.
 5. Só então integrar/publicar a solução completa, com matriz e imagem exatas, preservando as outras
    frentes. Estes lotes continuam na branch de implementação; não foram integrados nem implantados.
    A correção urgente de acesso da Jornada continua nas stagings local/remota já confirmadas.
+
+
+### Papéis criados pelo aluno e referências privadas da parte
+
+- RED47680255993 demonstrou quatro lacunas: memória nova, alias entre entrada/solução, função
+  privada com outra implementação correta e ambiguidade. `bb2107e986` acrescenta candidatos
+  das referências privadas, sem transformar essa correspondência em aprovação. Declarações
+  com o mesmo papel não são duplicadas entre os exemplos. Uma declaração restante única de
+  mesmo tipo pode ser candidata mesmo com inicializador/corpo diferente; as provas autorais
+  e a execução real continuam decidindo o acerto. Duas memórias indistinguíveis não são escolhidas
+  pela grafia da autora. Não há reescrita de projetos, textos, propriedades ou materiais.
+- As referências precisam manter linguagem, tipo e ambiente admitidos. Uma Ponte explicitamente
+  mais nova não fornece representação antiga. No máximo entrada+solução da mesma parte entram
+  no índice. Aliases e seus índices usam operações limitadas, sem copiar acumuladores em cada item.
+- RED47680742205/47680908759 mostrou a dependência da fronteira privada: a leitura pública da aula
+  remove corretamente `projectExamples`. O avaliador nativo e o legado de armazenamento usam
+  agora uma porta privada compartilhada, preservada também por `forStorage`; não foi aberta a
+  projeção pública. As referências são lidas após autorização e conferência da parte/revisão.
+- `DrizzleLessonObjectiveReferenceReader` faz uma única consulta por bloco, aula e token de revisão,
+  na vista de blocos ativos. O JSON seleciona somente os dois exemplos associados à parte antes
+  de cruzar o driver. Chave ausente continua ausência; versão/associação inválida ou referência
+  pendente não vira ausência. Não há escrita ou mudança de schema. Revisão ausente/divergente
+  ou bloco retirado gera conflito antes de aceitar resultado.
+- A consulta não usa remoção recursiva de valores nulos dos projetos. RED47682133580 reproduziu
+  um erro de precedência dos operadores JSONB na consulta inicial. `9021fee9af` parentetiza as
+  expressões e protege o token opcional da fronteira histórica. O PostgreSQL real passou nos quatro
+  cenários, incluindo oito classes de dados inválidos, igualdade com o adaptador de memória,
+  snapshots intactos e leitura pública sem os exemplos. Na fixture, só os snapshots selecionados
+  atravessam a consulta: menos de2KB, excluindo outro gabarito de20KB. Isso comprova a seleção,
+  não uma promessa de latência da produção.
+- GREEN completo47683539009, fonte `b04e625aee`:720 testes funcionais,4 testes PostgreSQL real,
+ 3 testes do inventário, tipos Core/Studio/Members, bundles de servidor e perfil do runtime.
+  O último ajuste foi preservar o literal de formato nas fixtures do banco, sem mascarar tipos.
+  Bancos e migrações de teste foram descartáveis no GitHub; nenhum banco local ou remoto de
+  staging/produção foi modificado para qualificar esta implementação.
+
+### Dependências declarativas sem exigir os IDs originais
+
+- RED47683947952: três falhas novas, com fórmulas dependentes, objetos3D ligados a mundo
+  renomeado e preservação de literal. `989050a024` usa os contratos de referências já consumidos
+  pelo validador de IR: Programação, Jogo3D e Canvas3D. Não foi criado um catálogo paralelo.
+- A correspondência progride por dependências conhecidas, mantendo um orçamento global de nós,
+  profundidade e caracteres. Não exige IDs antigos, não substitui strings e não muda dados do
+  aluno. Cache de assinaturas só guarda provas que já não dependem de vínculo pendente.
+- IDs de Canvas/recursos, propriedades e nomes de construtores em namespace permanecem literais.
+  O teste adicional `bc4fb59f16` combina classes privadas homônimas e `THREE.Mesh`/`THREE.Scene`:
+  nomes públicos não são confundidos com as classes locais renomeadas.
+- GREEN focal47684448108 e completo47684448748:724 testes funcionais,4 PostgreSQL e3 de inventário,
+  todos os tipos e contratos aprovados. Focal47685019710 acrescentou o caso de namespace e passou
+  em725 testes. A rodada completa dessa última prova ainda precisa da conclusão registrada.
+
+### Limites atuais do lote de papéis
+
+A consulta privada por parte está ligada às aulas JavaScript nos dois públicos. Arquipélago,
+variantes de bibliotecas e seus contextos privados ainda precisam fornecer as referências certas
+por revisão. Não usar o projeto do aluno como gabarito ou ampliar a projeção pública para isso.
+
+Fórmulas declarativas sem escopo local e dependências tipadas já fornecem candidatos coerentes.
+Isso não equivale a fluxo geral: callbacks/locais, múltiplos candidatos indistinguíveis, construtores
+alternativos, imports renomeados e programas que só têm AST ainda precisam da análise completa.
+Os nomes de conceitos e os vínculos de scripts continuam pendentes. Python continua exigindo
+prova nativa e o contrato comum; o adaptador JavaScript não o substitui.
+
+Nenhum critério de curso foi migrado neste lote. O confronto das64 fontes e dos cadastros de todos
+os status, gates de autoria, redução de custo dos cenários e qualificação final continuam impedindo
+encerrar/promover o motor inteiro. A meta de primeira verificação3D continua não atingida. A branch
+segue isolada; as stagings mantêm a correção de acesso já publicada, sem receber um motor parcial.
