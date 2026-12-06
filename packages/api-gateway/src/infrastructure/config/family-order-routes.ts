@@ -47,9 +47,12 @@ export function familyOrderGatewayRoutes(
         // Ingresso de oficina oficial (proposta Família, Etapa 4): a cotação reserva a vaga.
         'workshop-holds',
         'workshop-holds/:id/release',
+        // A turma exclusiva: a cotação reserva a turma inteira; a compra abandonada a desfaz.
+        'workshop-groups',
+        'workshop-groups/:cohortId/release',
       ] as const
     ).map<Route>((path) => ({
-      id: `members-commerce-${path.replace('/:id/', '-')}`,
+      id: `members-commerce-${path.replace(/\/:\w+\//, '-')}`,
       methods: ['POST'],
       pathPattern: `/members/internal/commerce/${path}`,
       service: 'members',
