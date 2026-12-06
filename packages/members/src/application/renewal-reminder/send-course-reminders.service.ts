@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { Logger } from '@sistemazero/core/logging'
 import { dueCourseReminder, oneCandidatePerCourse } from '../../domain/entitlement/course-reminders'
+import { familiaLink } from '../../domain/familia-links'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import {
   type CourseReminderCandidate,
@@ -107,12 +108,25 @@ export class SendCourseRemindersService {
   /** Onde a pessoa continua: o app do público (o guia dos pais, na área dos pais). */
   private linkFor(candidate: CourseReminderCandidate): string {
     const adult = candidate.audience === 'adult'
-    const base = (adult ? this.opts.adultAppUrl : this.opts.kidsAppUrl)?.replace(/\/+$/, '')
-    if (!base) return accessEndedLink(this.opts.funnelUrl, candidate.audience, 'curso-concluido')
-    if (adult) return `${base}/cursos`
+    const familia = this.opts.adultAppUrl?.replace(/\/+$/, '')
+    if (adult)
+      return familia
+        ? `${familia}/cursos`
+        : accessEndedLink(this.opts.funnelUrl, candidate.audience, 'curso-concluido')
+    if (!familia && !this.opts.kidsAppUrl)
+      return accessEndedLink(this.opts.funnelUrl, candidate.audience, 'curso-concluido')
+    const slug = encodeURIComponent(candidate.courseRef)
+    // A área dos pais mora no Família (corte, fase 2): o curso para pais abre lá, e o guia da
+    // criança também é acompanhado de lá.
     return candidate.learner === 'parents'
-      ? `${base}/pais/cursos/${encodeURIComponent(candidate.courseRef)}`
-      : `${base}/login/responsavel`
+      ? familiaLink(familia, `/cursos/${slug}`, {
+          kidsUrl: this.opts.kidsAppUrl,
+          path: `/pais/cursos/${slug}`,
+        })
+      : familiaLink(familia, '/minha-familia', {
+          kidsUrl: this.opts.kidsAppUrl,
+          path: '/login/responsavel',
+        })
   }
 
   private async send(

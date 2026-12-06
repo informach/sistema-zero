@@ -27,6 +27,7 @@ export function createScholarships(input: {
     INTERNAL_API_TOKEN?: string
     REQUIRE_ADMIN: boolean
     KIDS_COMMUNITY_URL?: string
+    COMMUNITY_URL?: string
   }>
   clock: () => Date
   logger: Logger
@@ -60,6 +61,7 @@ export function createScholarships(input: {
     clock,
     logger,
     kidsUrl: env.KIDS_COMMUNITY_URL,
+    familiaUrl: env.COMMUNITY_URL,
   })
   let timer: ReturnType<typeof setInterval> | null = null
   let cycle: Promise<void> | null = null

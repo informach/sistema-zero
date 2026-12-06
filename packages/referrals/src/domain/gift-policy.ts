@@ -109,20 +109,27 @@ export function giftOfferProblem(offer: GiftOffer, audience: GiftAudience): stri
 
 /**
  * Link do e-mail de boas-vindas: definir senha (conta nova) ou entrar (conta existente). Curso
- * PARA PAIS (`learner: 'parents'`) com conta existente abre direto a página do curso na área
- * dos pais; conta nova segue o primeiro acesso de sempre (definir a senha).
+ * PARA PAIS (`learner: 'parents'`) com conta existente abre direto a página do curso; conta nova
+ * segue o primeiro acesso de sempre (definir a senha).
+ *
+ * O presente Kids vai ao responsável, e a área dos pais mora no Família (corte, fase 2): com a URL
+ * do Família (`familiaUrl`), o link leva direto para lá. Sem ela, o endereço antigo do Kids, que
+ * redireciona ao mesmo lugar.
  */
 export function giftWelcomeLink(
   audience: GiftAudience,
   appUrl: string,
   token: string | null,
   parentsCourseSlug?: string | null,
+  familiaUrl?: string | null,
 ): string {
-  const base = appUrl.replace(/\/$/, '')
+  const familia = audience === 'kids' && familiaUrl ? familiaUrl.replace(/\/$/, '') : null
+  const base = familia ?? appUrl.replace(/\/$/, '')
   if (token) return `${base}/redefinir-senha?token=${encodeURIComponent(token)}`
   if (audience === 'kids' && parentsCourseSlug)
-    return `${base}/pais/cursos/${encodeURIComponent(parentsCourseSlug)}`
-  return audience === 'adult' ? `${base}/cursos` : `${base}/login/responsavel`
+    return `${base}${familia ? '' : '/pais'}/cursos/${encodeURIComponent(parentsCourseSlug)}`
+  if (audience === 'adult') return `${base}/cursos`
+  return familia ? `${base}/minha-familia` : `${base}/login/responsavel`
 }
 
 /**

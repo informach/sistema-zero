@@ -341,3 +341,41 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   - devolução da turma exclusiva dentro dos 7 dias;
   - a reserva da vaga avulsa pelo segundo responsável que não é titular do perfil.
 
+
+## Fase 2 do corte da área dos pais (06/12/2026)
+
+- **CI da remota:** os 12 testes do members que reprovavam desde `1f0585101c` (Jornada única: a
+  audiência segue o sujeito) foram corrigidos nos testes, sem mudar o código (`4c0be1f177`).
+- **Camada 1 (`1865fec6a7`):** o Auth não emite mais a sessão adulta do Kids (login, código e
+  cadastro abrem a regular; `platform: 'kids'` aceito e ignorado). O Gateway recusa token com
+  `kids.parent` e claim `kids` ilegível; aluno e escola (`kids.kind 'school'`, da staging local)
+  seguem.
+- **E-mails direto para o Família (camada 2):**
+  - members: Desafio, relatório semanal, fim do acesso, lembretes do curso, renovação, bolsas;
+  - referrals: o presente Kids;
+  - funnel: boas-vindas Kids e troca de plano;
+  - helpdesk: a resposta do portal;
+  - Auth: senha e convite com `platform: 'kids'`.
+
+  Sem a URL do Família, o e-mail mantém o endereço antigo, que redireciona.
+  - **Mapa:**
+
+    | Antigo | Novo |
+    |---|---|
+    | `/login/responsavel` | `/login` ou `/minha-familia` |
+    | `/pais` | `/minha-familia` |
+    | `/pais/familia` | `/minha-familia/criancas` |
+    | `/pais/conta` | `/conta` |
+    | `/pais/conta/planos` | `/conta/compras` |
+    | `/pais/cursos/<slug>` | `/cursos/<slug>` |
+    | `/pais/ajuda/atendimento` | `/ajuda` |
+  - **Fora:**
+    - o aviso de fim da cortesia do institutions (o serviço sai na staging local da Escola);
+    - o link da página de resgate do presente no funil (página, não e-mail);
+    - a copy dos e-mails, que ainda fala em "Área dos pais".
+- **Falta (camada 3):** retirar o tipo `parent` do Core (`kids-session`, carrier `kids_parent`),
+  os ramos dos serviços (members, arquipelago-api, institutions, hub, payments, referrals),
+  member-shell (`parent-session`, `kids-bff-policy`, `proxy`, rotas `family-plans` e
+  `guardian-signup`), Gateway (`kids-access-policy`, `header-rules`) e Auth (`validateSession`,
+  `newParentKidsSession`). São uns 110 arquivos; ficam para depois da publicação da staging local da
+  Escola, para não conflitar com ela.

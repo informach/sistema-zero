@@ -21,6 +21,7 @@ export class AuthorizeParentReportAcceptanceService {
       authority: ParentReportDeliveryAuthority
       facts: ParentReportFactsReader
       kidsUrl: string
+      familiaUrl?: string
       clock: () => Date
     },
   ) {}
@@ -98,6 +99,7 @@ export class AuthorizeParentReportAcceptanceService {
         facts: snapshot.facts,
         games: snapshot.games,
         kidsUrl: this.deps.kidsUrl,
+        familiaUrl: this.deps.familiaUrl,
       })
       if (canonicalParentReportCommand(currentCommand) !== canonicalParentReportCommand(command))
         return response({ state: 'denied' })

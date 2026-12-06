@@ -183,11 +183,11 @@ describe('envio dos lembretes', () => {
       variables: {
         nome: 'Ana',
         curso: 'Cadê Todo Mundo',
-        link: 'https://kids.sistemazero.com.br/login/responsavel',
+        link: 'https://comunidade.sistemazero.com.br/minha-familia',
       },
     })
     expect(sent[1]?.variables?.link).toBe(
-      'https://kids.sistemazero.com.br/pais/cursos/transformando-o-vilao-em-aliado',
+      'https://comunidade.sistemazero.com.br/cursos/transformando-o-vilao-em-aliado',
     )
     // O guia tem os e-mails dele (nunca o da criança criando jogos).
     expect(sent[1]?.templateKey).toBe('course-not-started-vilao-em-aliado')
@@ -229,7 +229,7 @@ describe('envio dos lembretes', () => {
     await service.runCycle()
     expect(sent[0]?.templateKey).toBe('course-not-started-autismo-frustracoes')
     expect(sent[0]?.variables?.link).toBe(
-      'https://kids.sistemazero.com.br/pais/cursos/como-ajudar-seu-filho-autista-nas-frustracoes',
+      'https://comunidade.sistemazero.com.br/cursos/como-ajudar-seu-filho-autista-nas-frustracoes',
     )
   })
 
