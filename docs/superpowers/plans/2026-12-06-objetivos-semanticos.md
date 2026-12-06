@@ -272,7 +272,8 @@ não equivale a um analisador geral de JavaScript ou Python.
 - A rodada completa47678489308 aprovou tipos de Core/Members, mas encontrou dois erros de tipos
   nas fixtures novas de execução do Studio. `a299994880` estreita os testes ao contrato de execução
   e declara os arquivos/flag da captura, sem alterar o comportamento nem silenciar diagnósticos.
-  A rodada completa47679358036 ainda precisa do resultado final de tipos Studio/Members.
+  A rodada completa47679358036 passou:713 testes, os três pacotes de tipos e o inventário v3
+  com três testes e zero falhas nos150 manifestos/1974 objetivos.
   Rodadas antigas sabidamente vermelhas foram canceladas; testes funcionais aprovados não são
   apresentados como substitutos dessa checagem completa.
 
