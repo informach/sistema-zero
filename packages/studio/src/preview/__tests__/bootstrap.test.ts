@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { createHash } from 'node:crypto'
-import { buildPreviewDoc, extensionImportUrls } from '../bootstrap'
+import { buildPreviewDoc, extensionImportUrls, javaScriptNeedsModule } from '../bootstrap'
 import { PREVIEW_INTERCEPTOR_SCRIPT } from '../interceptors'
 
 describe('buildPreviewDoc', () => {
@@ -641,4 +641,21 @@ it('initializes the private observer before student HTML and authorizes its exac
   expect(doc.match(/script-src[^;]*/)?.[0]).toContain(`'sha256-${hash}'`)
   expect(doc.match(/script-src[^;]*/)?.[0]).not.toContain("'unsafe-eval'")
   expect(() => buildPreviewDoc({ html: '', css: '', js: '', checkScope: 'window' })).toThrow()
+})
+
+it.each([
+  ['const a = 1; export {a};', true],
+  ['/* comentario */ export const a = 1;', true],
+  ['const x = import.meta.url;', true],
+  ['const x = "export const a = 1";', false],
+  ['// export const a = 1\nlet a = 1;', false],
+  ['const x = import("./extra.js");', false],
+])('native module selection: %s', (source, expected) => {
+  expect(javaScriptNeedsModule(source)).toBe(expected)
+  const doc = buildPreviewDoc({ html: '', css: '', js: source })
+  const encoded = [
+    ...doc.matchAll(/<script([^>]*\bsrc="data:text\/javascript;base64,([^"]+)"[^>]*)><\/script>/g),
+  ].find((match) => Buffer.from(match[2] ?? '', 'base64').toString('utf8') === source)
+  expect(encoded).toBeDefined()
+  expect(encoded?.[1]?.includes('type="module"')).toBe(expected)
 })

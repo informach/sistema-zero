@@ -19,6 +19,7 @@ import {
 } from './check-click-target.mjs'
 import { createImageThreeModuleResolver } from './check-javascript-modules.mjs'
 import { waitForModels } from './check-models-ready.mjs'
+import { probeGlobalsBootstrap, wrapProbeExpression } from './check-probe-globals.mjs'
 import { createExecutionObservationCodec } from './execution-observation.generated.mjs'
 
 const root = process.cwd()
@@ -239,6 +240,8 @@ async function runObjective(objective, index, browser) {
       })
     })
     const page = await context.newPage()
+    const probeName = `__szProbe${crypto.randomUUID().replaceAll('-', '')}`
+    await page.addInitScript({ content: probeGlobalsBootstrap(probeName) })
     const lines = { values: [], incomplete: false }
     const errors = []
     page.on('console', (message) => {
@@ -259,7 +262,7 @@ async function runObjective(objective, index, browser) {
     await measure('page-load', index, () =>
       page.goto(`${origin}/index.html`, { waitUntil: 'load', timeout: 15_000 }),
     )
-    const probe = await measure('probe', index, () => openProbe(page))
+    const probe = await measure('probe', index, () => openProbe(page, probeName))
     await measure('ready', index, () => startGame(page, probe, index))
     const rule = objective.rule
     if (rule.type === 'behavior' && rule.observation?.type === 'idleBeforeAction') {
@@ -411,7 +414,7 @@ async function shoot(page, index) {
  * do jogo roda num MUNDO ISOLADO: o mesmo documento, mas sem nenhum global nem protótipo da página.
  * Falha do próprio protocolo (página caiu) LANÇA: é falha do executor, nunca "não passou".
  */
-async function openProbe(page) {
+async function openProbe(page, probeName) {
   const cdp = await page.context().newCDPSession(page)
   const { frameTree } = await cdp.send('Page.getFrameTree')
   const { executionContextId } = await cdp.send('Page.createIsolatedWorld', {
@@ -440,11 +443,17 @@ async function openProbe(page) {
   }
   return {
     /** Per-objective private references. Released even when an input/protocol call fails. */
-    handle: (factory, arg) => createClickTargetHandle(cdp, factory, arg),
+    handle: (factory, arg) =>
+      createClickTargetHandle(cdp, factory, arg, (expression) =>
+        wrapProbeExpression(expression, probeName),
+      ),
     /** No mundo da página (onde estão as variáveis e o kit), sem `eval` nem `then` dela. */
     main: (fn, arg) =>
       run(
-        `(${fn.toString()})(${JSON.stringify(arg)}, (${createExecutionObservationCodec.toString()})())`,
+        wrapProbeExpression(
+          `(${fn.toString()})(${JSON.stringify(arg)}, (${createExecutionObservationCodec.toString()})())`,
+          probeName,
+        ),
         false,
       ),
     /** No mundo isolado: o documento, sem os globais do jogo. */

@@ -56,7 +56,12 @@ export async function observeSpriteMotion(probe, { scope, target, idleMs }, idle
  * Host-only CDP owner. Paths remain references; values are never serialized through page code.
  * Metadata is checked before the next descriptor read, so a Proxy never reaches ownData.
  */
-export async function createClickTargetHandle(cdp, factory, arg) {
+export async function createClickTargetHandle(
+  cdp,
+  factory,
+  arg,
+  wrap = (expression) => expression,
+) {
   const objectGroup = `sz-click-target-${globalThis.crypto.randomUUID()}`
   const release = () => cdp.send('Runtime.releaseObjectGroup', { objectGroup })
   const replyError = (reply) => {
@@ -70,7 +75,7 @@ export async function createClickTargetHandle(cdp, factory, arg) {
   try {
     const initial = replyError(
       await cdp.send('Runtime.evaluate', {
-        expression: `(${factory.toString()})(${JSON.stringify(arg)})`,
+        expression: wrap(`(${factory.toString()})(${JSON.stringify(arg)})`),
         returnByValue: false,
         awaitPromise: false,
         generatePreview: false,
