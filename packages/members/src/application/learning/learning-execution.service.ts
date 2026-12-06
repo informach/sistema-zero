@@ -34,6 +34,8 @@ import {
   legacyLessonFactKind,
   lessonFactAudience,
 } from '../../domain/learning/legacy-lesson-fact-kind'
+import { isSchoolOriginLearningStorageContext } from '../../domain/learning/school-origin-learning-storage-context'
+import type { CreationSourceModeReader } from '../../domain/ports/creation-source-mode.port'
 import type { LearningConversationRepository } from '../../domain/ports/learning-conversation-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
@@ -42,9 +44,13 @@ import type { LearningRepository } from '../../domain/ports/learning-repository.
 import type { LearningStudioConfirmation } from '../../domain/ports/learning-studio-binding-repository.port'
 import type { LearningSubmissionRepository } from '../../domain/ports/learning-submission-repository.port'
 import type { SchoolLessonAssignmentSource } from '../../domain/ports/school-lesson-assignment.port'
+import type { SchoolOriginAdmissionReader } from '../../domain/ports/school-origin-admission.port'
 import { computeProgress } from '../../domain/progress/progress'
 import { SchoolPublicationClosedError } from '../../domain/school-access/school-access.errors'
-import { schoolLessonTabletCompletion } from '../../domain/school-access/school-lesson'
+import {
+  schoolLessonTabletCompletion,
+  schoolTabletLessonDrafts,
+} from '../../domain/school-access/school-lesson'
 import { studioLessonBaseline } from '../../domain/studio/lesson-baseline'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
 import {
@@ -108,6 +114,17 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
        * crachá; sem ela, com erro ou sem resposta, a trava continua. A conta nunca pergunta.
        */
       schoolAssignments?: Pick<SchoolLessonAssignmentSource, 'assigned'>
+      /**
+       * Revisão do C3: o modo da fonte global das criações, para o tablet dizer se o perfil da
+       * família guarda os rascunhos da aula. Sem a porta, vale o modo antigo (o mais restritivo).
+       */
+      creationSource?: CreationSourceModeReader
+      /**
+       * Revisão do C3b: em casa, o perfil assumido da escola só recebe o escritor canônico dos
+       * rascunhos da aula quando já foi admitido (C3 ou crachá); antes disso o player diz que o
+       * perfil está sendo preparado. Só lê. Sem a porta, vale o mais restritivo (preparando).
+       */
+      schoolOriginAdmission?: Pick<SchoolOriginAdmissionReader, 'admitted'>
       sections: LearnerSectionProgressionService
       activities: LearnerActivityService
       view: LearnerLessonViewService
@@ -720,25 +737,55 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       scope.assertCurrent()
       return result
     }
-    const result = {
-      ...(await this.deps.view.read(scope.context, scope.lesson, {
+    // Revisão do C3b: a leitura da admissão de casa vai junto com a da aula, na mesma janela.
+    const [view, lessonDraftSource] = await Promise.all([
+      this.deps.view.read(scope.context, scope.lesson, {
         sequenceByAssignment: scope.sequenceByAssignment === true,
-      })),
-      commerceAccessSource: scope.commerceAccessSource,
-    }
+      }),
+      this.schoolOriginLessonDraftSource(request, scope.context),
+    ])
+    const result = { ...view, commerceAccessSource: scope.commerceAccessSource }
     if (isSchoolLearningExecutionRequest(request)) {
       // Revisão do C2: se a aula conclui no tablet sai da estrutura GUARDADA, a mesma régua do
       // cartão da professora (`SchoolTeachingService`), nunca da vista que esconde as partes
-      // trancadas. O tablet usa só este campo.
+      // trancadas. O tablet usa só este campo. C3: o perfil criado pela família não guarda os
+      // rascunhos da aula no tablet (`schoolTabletLessonDrafts`): o editor não abre e a entrega
+      // obrigatória de um editor também fecha a conclusão.
+      const tabletLessonDrafts =
+        scope.context.kind === 'learner_profile'
+          ? schoolTabletLessonDrafts(
+              scope.context.scope.identity,
+              (await this.deps.creationSource?.mode()) ?? 'legacy',
+            )
+          : 'family_profile'
       const tabletCompletion = schoolLessonTabletCompletion(
         scope.lesson,
         await this.deps.content.getStructure(scope.lesson.id),
+        { lessonDrafts: tabletLessonDrafts === 'available' ? 'open' : 'closed' },
       )
       scope.assertCurrent()
-      return { ...result, tabletCompletion }
+      return { ...result, tabletCompletion, tabletLessonDrafts }
     }
     scope.assertCurrent()
-    return result
+    return lessonDraftSource ? { ...result, lessonDraftSource } : result
+  }
+
+  /**
+   * C3b: o perfil de origem institucional (o que a família assumiu da escola) guarda os rascunhos
+   * da aula em casa no escritor canônico, o mesmo do tablet. A decisão é do servidor, pela
+   * proveniência que o Auth atesta; o perfil criado pela família segue no V1 (sem o campo).
+   * Revisão do C3b: o escritor canônico só vale com a admissão já feita (ele nunca admite e o V1
+   * recusa esses perfis). Antes dela, `school_origin_preparing`: o player diz que o perfil está
+   * sendo preparado em vez de abrir um editor que não guardaria.
+   */
+  private async schoolOriginLessonDraftSource(
+    request: LearningExecutionRequest,
+    context: AuthorizedLearningLesson['context'],
+  ) {
+    if (isSchoolLearningExecutionRequest(request) || !isSchoolOriginLearningStorageContext(context))
+      return undefined
+    const admitted = (await this.deps.schoolOriginAdmission?.admitted(context)) === true
+    return admitted ? ('canonical' as const) : ('school_origin_preparing' as const)
   }
 
   async complete(request: LearningExecutionRequest, lessonId: string) {

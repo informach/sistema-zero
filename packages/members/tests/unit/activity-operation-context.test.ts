@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import { AccountSessionLearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { CurrentActivityLearner } from '../../src/domain/activity-attempts/activity-operation-context'
 
 /** Synthetic Auth frames, exercising the real capture and monotonic/session guards. */
@@ -13,7 +13,7 @@ function fixture() {
     sid = randomUUID()
   const family = randomUUID()
   const scope = () =>
-    LearningStorageContextSchema.parse({
+    AccountSessionLearningStorageContextSchema.parse({
       kind: 'learner_profile',
       scope: {
         state: 'resolved',

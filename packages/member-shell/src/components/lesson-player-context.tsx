@@ -129,11 +129,24 @@ export interface LessonPlayerContextValue {
    */
   deliveryUnavailable?: { pinta?: string; gallery?: string }
   /**
+   * Revisão do C3b: onde o bloco do Pinta envia o desenho da aula. Ausente = a rota de sempre
+   * (`/api/members/lessons/:aula/blocks/:bloco/pinta-document-delivery`). Em casa, o perfil que a
+   * família assumiu da escola envia pelo BFF do objeto canônico; quem decide é o servidor, na
+   * leitura da aula (`lessonDraftSource: 'canonical'`).
+   */
+  pintaDeliveryUrl?: (lessonId: string, blockId: string) => string
+  /**
    * C2b (tablet da escola): a publicação além da entrega da aula (mural, galeria pública, links de
    * jogar) não abre a esta sessão. O bloco do Estúdio não monta o "Compartilhar" e mostra o texto
    * onde ele estaria. Ausente = a publicação de sempre.
    */
   publicationUnavailable?: string
+  /**
+   * C3 (tablet da escola): o aluno entrou com o perfil da família, que não guarda os rascunhos da
+   * aula no tablet. O bloco do Estúdio, do Pinta e do Molda (fora da galeria) mostra o texto no
+   * lugar do editor: nada começa para depois se perder. Ausente = os editores de sempre.
+   */
+  editorUnavailable?: string
   /** Posição salva do vídeo (segundos) para retomar de onde parou. */
   initialPositionSeconds: number | null
   /** A cada `timeupdate` do vídeo (o consumidor faz o throttle de persistência). */

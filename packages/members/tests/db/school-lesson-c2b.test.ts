@@ -183,7 +183,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           kind: 'pinta',
           sortOrder: 0,
           contentRevision: '8'.repeat(32),
-          content: { kind: 'pinta', gallery: { minItems: 1, maxItems: 2 } },
+          // A entrega pela galeria: sem desenho inicial (`initialAsset: null`), a forma válida do bloco.
+          content: { kind: 'pinta', initialAsset: null, gallery: { minItems: 1, maxItems: 2 } },
         },
         {
           id: familyPintaId,

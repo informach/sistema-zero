@@ -14,6 +14,10 @@ import { LearningSubjectClassificationRequiredError } from '../../../domain/lear
 import { OwnParentLearningContext } from '../../../domain/learning/own-parent-learning-context'
 import { GuardianSubjectContext } from '../../../domain/parent-controls/guardian-subject-context'
 import {
+  INSTITUTIONAL_ADMISSION_DOMAINS,
+  InstitutionalFamilyAdmissionContext,
+} from '../../../domain/school-access/institutional-family-admission-context'
+import {
   insertCreationSubjectGenerationOn,
   readCreationSubjectGenerationOn,
 } from './creation-subject-generation-sql'
@@ -39,17 +43,25 @@ export type SubjectDomainAuthority =
   | LearningCreationContext
   | GuardianSubjectContext
   | OwnParentLearningContext
+  | InstitutionalFamilyAdmissionContext
 function scope(context: SubjectDomainAuthority, domain: SubjectDomain) {
   if (
     !(
       context instanceof LearningCreationContext ||
       context instanceof GuardianSubjectContext ||
-      context instanceof OwnParentLearningContext
+      context instanceof OwnParentLearningContext ||
+      context instanceof InstitutionalFamilyAdmissionContext
     )
   )
     throw new SubjectDomainOriginIntegrityError()
   context.assertCurrent()
   const source = context.originSourceKind
+  // A admissão do perfil assumido da escola (C3) só prepara os cinco domínios do crachá.
+  if (
+    context instanceof InstitutionalFamilyAdmissionContext &&
+    !(INSTITUTIONAL_ADMISSION_DOMAINS as readonly string[]).includes(domain)
+  )
+    throw new SubjectDomainOriginIntegrityError()
   if (
     (source === 'school_learning_scope_v1' &&
       !['learning', 'curriculum', 'gamification', 'creations', 'persona'].includes(domain)) ||
@@ -198,20 +210,43 @@ export async function readSubjectDomainOriginOn(
   domain: SubjectDomain,
   budget: LearningStorageSqlBudget,
 ) {
-  const key = scope(context, domain),
+  return readSubjectDomainOriginByKeyOn(tx, scope(context, domain), {
+    before: async () => {
+      await budget(context.validUntil)
+      context.assertCurrent()
+    },
+    after: () => {
+      context.assertCurrent()
+    },
+  })
+}
+/**
+ * Revisão do C3b: o mesmo leitor pela chave inteira (sujeito, origem e geração) que o chamador já
+ * qualificou sob a própria autoridade (a sessão do perfil na leitura da aula, a transação do
+ * gravador). Só lê; não cria nem adota nada.
+ */
+export async function readSubjectDomainOriginByKeyOn(
+  tx: Tx,
+  input: { identity: unknown; authCreatedAtUTC6: string; domain: SubjectDomain },
+  window: { before: () => Promise<void>; after: () => void },
+) {
+  const key = {
+      identity: LearningStorageIdentitySchema.parse(input.identity),
+      authCreatedAtUTC6: input.authCreatedAtUTC6,
+      domain: input.domain,
+    },
     owner = learningSubjectCoordinates(key.identity)
-  await budget(context.validUntil)
-  context.assertCurrent()
+  await window.before()
   const rows = await query(tx)
     .where(
       and(
         eq(subjectDomainOrigins.subjectKind, key.identity.kind),
         eq(subjectDomainOrigins.subjectId, owner.userId),
-        eq(subjectDomainOrigins.domain, domain),
+        eq(subjectDomainOrigins.domain, key.domain),
       ),
     )
     .limit(2)
-  context.assertCurrent()
+  window.after()
   const [row, extra] = rows
   if (!row) return null
   if (extra) throw new SubjectDomainOriginIntegrityError()

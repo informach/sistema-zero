@@ -168,8 +168,8 @@ export async function activityGuardianAuthFixture(base: string) {
           throw new Error('Lesson outside this probe')
         },
       },
-      courseAccess: {
-        requireById: async () => {
+      journeyAuthority: {
+        authorize: async () => {
           throw new Error('Course outside this probe')
         },
       },

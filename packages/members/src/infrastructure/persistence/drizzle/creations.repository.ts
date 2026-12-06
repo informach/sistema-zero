@@ -120,6 +120,7 @@ import {
   withLearningStorageWrite,
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import { assertLegacyCreationProfileOrigin } from './legacy-creation-profile-origin'
 import {
   acceptLessonCreationIntent,
   finishLessonCreationIntent,
@@ -1382,6 +1383,9 @@ class CreationSqlStore implements CreationsRepository {
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.userId}`}, 0))`,
         )
+        // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500).
+        if (this.selection.kind === 'legacy')
+          await assertLegacyCreationProfileOrigin(tx, input.userId, this.audience, budget)
         await budget()
         await assertIndividualPinta(
           tx,
@@ -1868,6 +1872,9 @@ class CreationSqlStore implements CreationsRepository {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.userId}`}, 0))`,
       )
+      // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500).
+      if (this.selection.kind === 'legacy')
+        await assertLegacyCreationProfileOrigin(tx, input.userId, this.audience, budget)
       await budget()
       const [row] = await tx
         .select()

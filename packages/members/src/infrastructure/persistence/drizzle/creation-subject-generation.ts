@@ -1,3 +1,4 @@
+import { SchoolOriginProfileNotAdmittedError } from '../../../domain/creations/creation.errors'
 import { CreationSubjectGenerationConflictError } from '../../../domain/creations/creation-subject-generation.errors'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import {
@@ -51,6 +52,10 @@ export async function qualifyCreationSubjectGeneration(
     context.assertCurrent()
     return
   }
+  // Revisão do C3b: o contexto que nunca admite (a casa do perfil assumido da escola) só grava
+  // sobre a âncora que já existe. Sem ela, recusa como sem admissão; este caminho segue como
+  // leitura (write=false) e nunca cria a âncora, nem dentro da transação do gravador.
+  if (context.requiresPriorAdmission) throw new SchoolOriginProfileNotAdmittedError()
   // A primeira âncora é posterior à verificação em ambos os modos. Uma âncora de
   // criações não pode servir para adotar carteira/conquistas/estado privado antigos.
   if (await hasUnanchoredSubjectHistoryOn(tx, identity, beforeSql))

@@ -28,6 +28,11 @@ export interface AssignContent {
   meta: string
   /** A aula da Jornada conclui no tablet da escola (`null` na biblioteca). */
   tabletCompletion: boolean | null
+  /**
+   * C3: a mesma régua para quem entra no tablet com o perfil da família (o Estúdio, o Pinta e o
+   * Molda da aula não guardam no tablet para esse perfil). Ausente ou `null` na biblioteca.
+   */
+  familyProfileTabletCompletion?: boolean | null
   /** A atividade da biblioteca funciona no tablet (`null` na Jornada). */
   tablet: boolean | null
 }
@@ -274,6 +279,13 @@ export function AtribuirForm(props: AtribuirFormProps) {
             <Check ok={false}>
               No tablet da escola esta aula não conclui. A conclusão fica para casa, no perfil da
               família.
+            </Check>
+          ) : null}
+          {props.content.tabletCompletion === true &&
+          props.content.familyProfileTabletCompletion === false ? (
+            <Check ok={false}>
+              Quem entra no tablet com o perfil da família ainda não guarda o Estúdio, o Pinta e o
+              Molda desta aula lá. Para esses alunos, a conclusão fica para casa.
             </Check>
           ) : null}
           {props.content.tablet === true ? <Check ok>Funciona nos tablets da escola</Check> : null}

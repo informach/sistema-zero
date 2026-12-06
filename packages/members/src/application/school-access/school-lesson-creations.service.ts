@@ -7,14 +7,22 @@ import {
   SchoolLearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
-import { type CreationRecord, toCreationSummary } from '../../domain/creations/creation'
+import {
+  type CreationRecord,
+  type CreationSummary,
+  toCreationSummary,
+} from '../../domain/creations/creation'
 import {
   type LessonCreationAccessRequest,
   LessonCreationAccessRequestSchema,
   type LessonCreationSelection,
 } from '../../domain/creations/lesson-creation-context'
+import { LearningConflictError } from '../../domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
-import type { NativeLessonCreationsService } from '../creations/native-lesson-creations.service'
+import type {
+  AuthorizedLessonCreationResult,
+  NativeLessonCreationsService,
+} from '../creations/native-lesson-creations.service'
 import type { SchoolLearningExecutionRequest } from '../learning/learning-execution-request'
 import type { SchoolLearningAdmissionService } from './school-learning-admission.service'
 
@@ -55,6 +63,54 @@ function sealedLessonPinta(
   )
 }
 
+/**
+ * The read projection shared by the badge (C1) and the taken profile at home (C3b): the public
+ * summary of the confirmed revision and, only for the sealed lesson drawing, the seal.
+ */
+export function projectLessonCreationRead(
+  result: AuthorizedLessonCreationResult<CreationRecord | null>,
+): SchoolLessonCreationRead {
+  const record = stored(result.result)
+  if (!record) return { item: null }
+  const context = result.privateAuthority()
+  return {
+    item: toCreationSummary(record),
+    ...(sealedLessonPinta(record, {
+      identity: context.identity,
+      generationCreatedAt: context.generationCreatedAt,
+    })
+      ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+      : {}),
+  }
+}
+
+/**
+ * The download projection shared by C1 and C3b: the record of the confirmed revision plus the
+ * private source (identity and generation) that the BFF uses to derive the only addresses it signs.
+ */
+export function projectLessonCreationDownload(
+  result: AuthorizedLessonCreationResult<CreationRecord | null>,
+) {
+  const context = result.privateAuthority(),
+    record = stored(result.result)
+  return {
+    item: record ? toCreationSummary(record) : null,
+    storageRef: record ? record.storageRef : null,
+    // Os rascunhos da aula só têm partes numeradas (a parte selada é só do Estúdio livre): uma
+    // parte sem revisão aqui é defeito do registro, nunca um endereço a assinar.
+    parts: record
+      ? record.parts.map((part) => {
+          if (!('rev' in part)) throw new LearningConflictError()
+          return { hash: part.hash, bytes: part.bytes, rev: part.rev }
+        })
+      : [],
+    source: {
+      identity: structuredClone(context.identity),
+      generationCreatedAt: context.generationCreatedAt,
+    },
+  }
+}
+
 /** The lesson draft that a badge session addresses. The browser never chooses the subject. */
 export const SchoolLessonCreationTargetSchema = z
   .strictObject({
@@ -65,6 +121,12 @@ export const SchoolLessonCreationTargetSchema = z
   })
   .readonly()
 export type SchoolLessonCreationTarget = z.infer<typeof SchoolLessonCreationTargetSchema>
+
+/** The tablet read: the public summary and, only for the sealed lesson drawing, the seal. */
+export interface SchoolLessonCreationRead {
+  item: CreationSummary | null
+  pintaLessonStorage?: typeof PINTA_LESSON_STORAGE_PROTOCOL
+}
 
 /**
  * C1 (Sistema Zero Escola): the school lesson drafts over the canonical writer. Only the badge
@@ -110,20 +172,10 @@ export class SchoolLessonCreationsService {
    * Summary of the current revision, or `null` when nothing was stored. Never admits. A lesson
    * drawing says whether the stored object is the sealed one (`pintaLessonStorage`).
    */
-  async read(target: SchoolLessonCreationTarget) {
-    const result = await this.deps.creations.get(this.request(target, 'read_own'))
-    const record = stored(result.result)
-    if (!record) return { item: null }
-    const context = result.privateAuthority()
-    return {
-      item: toCreationSummary(record),
-      ...(sealedLessonPinta(record, {
-        identity: context.identity,
-        generationCreatedAt: context.generationCreatedAt,
-      })
-        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
-        : {}),
-    }
+  async read(target: SchoolLessonCreationTarget): Promise<SchoolLessonCreationRead> {
+    return projectLessonCreationRead(
+      await this.deps.creations.get(this.request(target, 'read_own')),
+    )
   }
 
   /**
@@ -131,18 +183,9 @@ export class SchoolLessonCreationsService {
    * the BFF uses to derive and sign the only addresses it may read. Never admits.
    */
   async download(target: SchoolLessonCreationTarget) {
-    const result = await this.deps.creations.download(this.request(target, 'export_own'))
-    const context = result.privateAuthority(),
-      record = stored(result.result)
-    return {
-      item: record ? toCreationSummary(record) : null,
-      storageRef: record ? record.storageRef : null,
-      parts: record ? record.parts.map(({ hash, bytes, rev }) => ({ hash, bytes, rev })) : [],
-      source: {
-        identity: structuredClone(context.identity),
-        generationCreatedAt: context.generationCreatedAt,
-      },
-    }
+    return projectLessonCreationDownload(
+      await this.deps.creations.download(this.request(target, 'export_own')),
+    )
   }
 
   /**

@@ -8,6 +8,7 @@ import type {
 import { and, eq, inArray } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { isSchoolLearningStorageContext } from '../../../domain/learning/school-learning-storage-context'
+import { isSchoolOriginLearningStorageContext } from '../../../domain/learning/school-origin-learning-storage-context'
 import type { LearningSubmissionDeliveryCommand } from '../../../domain/ports/learning-submission-delivery-repository.port'
 import { readCreationRecord } from './creations.repository'
 import type { Database } from './db'
@@ -34,7 +35,10 @@ export async function assertLearningSubmissionSource(
   // entrega só o objeto canônico confirmado no C1, tanto do perfil de origem institucional quanto
   // do perfil criado pela família e ligado à escola (`link_existing`); a conta e a família seguem
   // na fonte antiga (V1) de sempre. A galeria segue fechada ao crachá.
-  if (isSchoolLearningStorageContext(context)) {
+  // Revisão do C3b: a sessão do próprio perfil em casa, quando o perfil veio da escola, entrega do
+  // mesmo objeto canônico (o rascunho da aula do C3b): o V1 nunca guarda esse perfil. O perfil
+  // criado pela família segue na V1, e a galeria segue fechada também em casa.
+  if (isSchoolLearningStorageContext(context) || isSchoolOriginLearningStorageContext(context)) {
     if (!isPintaLessonDelivery(project)) throw new LearningConflictError()
     const physical = creationStorageKey(
       owner.userId,

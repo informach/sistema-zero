@@ -11,14 +11,25 @@ import {
 // caminhos de sempre e o documento do tablet manda tudo ao BFF do crachá (`/api/escola/membros/*`),
 // com a prova da sessão. A regra real da aula decide: com o quiz por fazer, "Concluir aula" fica
 // travado e o rodapé diz o que falta. "Chamar a professora" manda o recado da atividade.
+// A aula não tem partes de autor: o player comum monta duas, o texto e "Faça o quiz", e o quiz abre
+// pela apresentação ("Hora do desafio!" e "Começar!"), como no Kids de casa.
 await runSchoolTabletBrowser(
   { artifacts: 'escola-c2-aula', overrides: () => null },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
     await page.goto(`${origin}/escola/aula/${AULA}`)
     await page.getByText('O farol acende quando a chave está com você.').waitFor()
-    await page.getByText('Quando o farol acende?').waitFor()
+    await page.getByRole('button', { name: 'Próxima parte' }).click()
+    await page.getByText('Hora do desafio!').waitFor()
     assert.equal(await page.getByRole('button', { name: 'Concluir aula' }).isDisabled(), true)
     await page.getByText('Passe no quiz da aula para concluir').first().waitFor()
+    await page.getByRole('button', { name: 'Começar!' }).click()
+    await page.getByText('Quando o farol acende?').waitFor()
+    const navigation = posts.find(
+      (p) =>
+        p.path === `/api/escola/membros/lessons/${AULA}/navigation` && p.body?.sectionId === 'q1',
+    )
+    assert.ok(navigation, 'a troca de parte foi gravada pelo BFF do crachá')
+    assert.equal(navigation.session, SESSAO)
     await captureWidths(page, artifacts, assertFonts, 'aula')
     await page.getByRole('button', { name: 'Chamar a professora' }).click()
     await page.getByText(/A professora foi chamada/).waitFor()
@@ -43,10 +54,27 @@ await runSchoolTabletBrowser(
 // (`/api/escola/membros/.../studio-runtime`, com a prova da sessão) e o bloco fica pronto, sem o
 // "Não foi possível preparar o ambiente Python". O projeto é guardado pela sessão do crachá. O
 // bloco não oferece o mural (o texto fica no lugar) e a galeria de casa continua fora do tablet.
+// A aula, o vínculo do projeto, a decisão do ambiente, os rascunhos e a análise da linguagem são
+// respondidos na página (`fixtures/school-tablet-python-lesson.ts`, o mesmo módulo da montagem em
+// happy-dom de `school-lesson-player.test.tsx`). O servidor da prova só grava esses pedidos: a
+// resposta dele é descartada e não é o 503 de fora da prova (o diagnóstico lista só o que falta).
 const AULA_PYTHON = 'd2d2d2d2-d2d2-4d2d-8d2d-d2d2d2d2d2d2'
 const BLOCO_PYTHON = 'e2e2e2e2-e2e2-4e2e-8e2e-e2e2e2e2e2e2'
+const ANSWERED_ON_PAGE = [
+  `/api/escola/membros/courses/a-chave-do-farol/lessons/${AULA_PYTHON}`,
+  `/api/escola/membros/lessons/${AULA_PYTHON}/blocks/${BLOCO_PYTHON}/studio-context`,
+  `/api/escola/membros/lessons/${AULA_PYTHON}/blocks/${BLOCO_PYTHON}/studio-runtime`,
+  `/api/escola/aulas/${AULA_PYTHON}/rascunhos/`,
+  '/api/escola/python-language',
+]
 await runSchoolTabletBrowser(
-  { artifacts: 'escola-c2b-python', overrides: () => null },
+  {
+    artifacts: 'escola-c2b-python',
+    overrides: (path) =>
+      ANSWERED_ON_PAGE.some((prefix) => path === prefix || path.startsWith(prefix))
+        ? { body: { answeredOnPage: true } }
+        : null,
+  },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
     await page.goto(`${origin}/escola/aula/${AULA_PYTHON}`)
     await page
@@ -54,10 +82,18 @@ await runSchoolTabletBrowser(
       .waitFor()
     await page.getByText('No tablet da escola o jogo não vai para o mural.').waitFor()
     const runtimePath = `/api/escola/membros/lessons/${AULA_PYTHON}/blocks/${BLOCO_PYTHON}/studio-runtime`
+    // O Estúdio carrega antes de pedir o ambiente. No CI o "Carregando o Estúdio..." pode durar mais
+    // que a espera, e o texto do ambiente ainda não apareceu, então ele sozinho não é sinal: esperar
+    // o pedido chegar ao BFF do crachá e só então esperar o ambiente ficar pronto.
+    const deadline = Date.now() + 90_000
+    while (!posts.some((p) => p.path === runtimePath) && Date.now() < deadline)
+      await page.waitForTimeout(250)
     await page.waitForFunction(
-      () => !document.body.innerText.includes('Preparando o ambiente Python'),
+      () =>
+        !document.body.innerText.includes('Carregando o Estúdio') &&
+        !document.body.innerText.includes('Preparando o ambiente Python'),
       undefined,
-      { timeout: 30_000 },
+      { timeout: 60_000 },
     )
     const runtime = posts.find((p) => p.path === runtimePath)
     assert.ok(runtime, 'o ambiente Python foi pedido pelo BFF do crachá')

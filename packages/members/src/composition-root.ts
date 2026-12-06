@@ -181,6 +181,7 @@ import {
 import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { createAuthHttpGateway } from './infrastructure/gateways/auth-http.gateway'
 import { createCatalogHttpGateway } from './infrastructure/gateways/catalog-http.gateway'
+import { createCurrentLearningActorHttpGateway } from './infrastructure/gateways/current-learning-actor-http.gateway'
 import { createFamilyAuthorityHttpGateway } from './infrastructure/gateways/family-authority-http.gateway'
 import { FunnelChallengeAnalyticsGateway } from './infrastructure/gateways/funnel-challenge-analytics.gateway'
 import { createGatewayMessagingClient } from './infrastructure/gateways/gateway-messaging-client'
@@ -233,6 +234,7 @@ import {
   DrizzleCourseStartsRepository,
 } from './infrastructure/persistence/drizzle/course-reminders.repository'
 import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/drizzle/creation-cleanup.repository'
+import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle/creations.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
@@ -245,6 +247,7 @@ import {
   DrizzleHelpCollectionRepository,
   DrizzleHelpTutorialRepository,
 } from './infrastructure/persistence/drizzle/help.repository'
+import { DrizzleInstitutionalFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/institutional-family-admission'
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
@@ -308,6 +311,8 @@ import { createNativeOwnPersona } from './native-own-persona.composition'
 import {
   createSchoolLessonCreations,
   createSchoolLessonDeliveries,
+  createSchoolOriginLessonCreations,
+  createSchoolOriginLessonDeliveries,
 } from './school-lesson-creations.composition'
 import { createSubjectToolUsage } from './subject-tool-usage.composition'
 
@@ -512,6 +517,8 @@ export async function createApplication(env: Env): Promise<Application> {
     entitlements,
     clock,
     randomUUID,
+    // C3: montado mais abaixo; só é chamado depois da composição.
+    { kidsJourney: (profileId) => profileScopedAccess.kidsJourney(profileId) },
   )
   // Sistema Zero Escola, lote E6: as vagas e as licenças da escola (contrato, Biblioteca Escolar e
   // Jornada do professor).
@@ -586,7 +593,11 @@ export async function createApplication(env: Env): Promise<Application> {
     cenariosService,
     clock,
   )
-  const kidsProfileAdmission = new KidsProfileAdmissionService(kidsJourneyRepo)
+  const kidsProfileAdmission = new KidsProfileAdmissionService(
+    kidsJourneyRepo,
+    // C3: o perfil que a família assumiu da escola (origem institucional, conta criadora nula).
+    new DrizzleInstitutionalFamilyAdmissionRepository(db, clock),
+  )
   const profileCapacity = new ProfileCapacityService(
     new DrizzleProfileCapacityRepository(db, clock),
   )
@@ -1581,6 +1592,20 @@ export async function createApplication(env: Env): Promise<Application> {
     lessons: learningExecution,
     sections: learnerSections,
   })
+  // C3b (Sistema Zero Escola): os rascunhos da aula em casa do perfil assumido da escola, pelo
+  // mesmo escritor canônico do tablet. Só a origem institucional já admitida; os outros seguem no V1.
+  const schoolOriginLessonDrafts = createSchoolOriginLessonCreations({
+    db,
+    clock,
+    actors: createCurrentLearningActorHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    courses,
+    lessons: learningExecution,
+    sections: learnerSections,
+  })
   const learningDeliveryActors = new ResolveLearningDeliveryActorService({
     learner,
     regular: createOwnRegularSessionHttpGateway({
@@ -2146,6 +2171,25 @@ export async function createApplication(env: Env): Promise<Application> {
         source: pintaLessonSource,
       }),
     },
+    // C3b: os rascunhos da aula em casa do perfil assumido da escola (só o transporte privado do BFF).
+    schoolOriginLessonCreations: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: schoolOriginLessonDrafts,
+    },
+    // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico dos
+    // rascunhos do C3b, pelo gravador canônico. Nunca admite; a galeria segue fechada a ele.
+    schoolOriginLessonDeliveries: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: createSchoolOriginLessonDeliveries({
+        db,
+        clock,
+        execution: learningExecution,
+        drafts: schoolOriginLessonDrafts,
+        sections: learnerSections,
+        source: pintaLessonSource,
+        resolveRequest: (actor) => learningDeliveryActors.resolve(actor),
+      }),
+    },
     // C2: a aula do tablet passou ao player comum pelos caminhos nativos (o despachante do
     // crachá); aqui ficou só a tentativa da biblioteca do lote K.
     schoolStudent: {
@@ -2185,6 +2229,8 @@ export async function createApplication(env: Env): Promise<Application> {
         content: learningRepository,
         refs: curriculumRefs,
         reader: new DrizzleSchoolTeachingReader(db),
+        // Revisão do C3: a régua do perfil da família segue o modo da fonte global das criações.
+        creationSource: new DrizzleCreationSourceModeReader(db),
       }),
     },
     // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola (a revisão publicada pela

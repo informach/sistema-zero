@@ -1,5 +1,54 @@
 # CLAUDE.md — @sistemazero/members
 
+## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
+
+`SchoolOriginLessonCreationsService` (`application/school-access/school-origin-lesson-creations.service.ts`,
+`createSchoolOriginLessonCreations` em `school-lesson-creations.composition.ts`) usa o mesmo
+`NativeLessonCreationsService` e o mesmo repositório canônico do crachá (C1): o tablet e a casa leem e
+gravam o mesmo item. A autorização é `SchoolOriginLessonCreationAccess` sobre o
+`LessonCreationAccessService` com a fonte atual do Auth da sessão do perfil: só a origem institucional
+(conta criadora nula) já admitida (`DrizzleSchoolOriginAdmissionReader`, só leitura: registro canônico,
+âncora e recibo das criações). ⚠️ O caminho de casa NUNCA admite: o `qualifyCreationSubjectGeneration`
+de escrita criaria a âncora, por isso a admissão é conferida antes. Recusas: `CREATION_PROFILE_NOT_SCHOOL_ORIGIN`
+(o perfil da família segue no V1) e `CREATION_PROFILE_NOT_ADMITTED`. Rotas privadas
+`POST /members/internal/school-origin/lesson-creations/:tool/:blockId/{read,download,reserve,intent,confirm,remove}`
+(`school-origin-lesson-creations.routes.ts`, só HMAC do member-shell, ator `learner_profile`).
+`LearningExecutionService.open` diz `lessonDraftSource: 'canonical'` na sessão do perfil de origem
+institucional. As ferramentas livres desse perfil seguem no V1 com a recusa tipada (o corte global).
+Provas: `tests/db/school-origin-lesson-creations.test.ts`, `tests/unit/school-origin-lesson-creations.test.ts`
+e `tests/integration/school-origin-lesson-creations-routes.test.ts`; a fixture da sessão do perfil
+institucional é `institutionalLearningActorFixture`.
+**Revisão do C3b.** ⚠️ O contexto de casa sai com `LearningCreationContext.requirePriorAdmission()`:
+`qualifyCreationSubjectGeneration` nunca cria a âncora para ele e `assertLessonCreationSqlContext`
+confere de novo a admissão na transação do gravador (`readSchoolOriginAdmissionOn`,
+`school-origin-admission-sql.ts`; o recibo pela chave em `readSubjectDomainOriginByKeyOn`). `open()`
+só diz `canonical` com a admissão (`SchoolOriginAdmissionReader.admitted`); antes,
+`school_origin_preparing`. A entrega do desenho do Pinta em casa: `SchoolOriginLessonDeliveryService`
+(`createSchoolOriginLessonDeliveries`), sobre o núcleo `CanonicalPintaLessonDelivery` do crachá
+(`school-lesson-delivery.service.ts`), rotas privadas
+`POST /members/internal/school-origin/lesson-deliveries/pinta/:lessonId/:blockId/{prepare,commit}`. ⚠️
+`assertLearningSubmissionSource` escolhe o objeto canônico também para
+`isSchoolOriginLearningStorageContext` (a sessão do próprio perfil de origem institucional); a galeria
+recusa esse contexto com `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`. Provas:
+`tests/db/school-origin-lesson-delivery.test.ts` e `tests/integration/school-origin-lesson-deliveries-routes.test.ts`.
+
+## Admissão do perfil assumido da escola e o perfil da família no tablet (05/12/2026, lote C3)
+
+- **Admissão institucional.** O resgate `take_provisional` vai pela rota privada
+  `POST /members/internal/kids-journey/admission/institutional` (credencial dedicada do Auth),
+  `KidsProfileAdmissionService.initializeInstitutional` → `DrizzleInstitutionalFamilyAdmissionRepository`
+  (`institutional-family-admission.ts`): registro com conta criadora nula, âncora, os cinco recibos
+  (`learner_materialization_v2`, via `InstitutionalFamilyAdmissionContext` no `SubjectDomainAuthority`)
+  e a Jornada Kids, na ordem de travas da admissão do crachá. ⚠️ A rota `/admission` (só a conta)
+  NUNCA serve a esse perfil: grava a Jornada na conta e envenena toda escrita canônica dele
+  (`LearnerProfileConflictError`). Prova: `tests/db/institutional-family-admission.test.ts`.
+- **Perfil da família no tablet.** `schoolTabletLessonDrafts(identity)` (`domain/school-access/school-lesson.ts`):
+  conta criadora presente = `family_profile` (sem rascunhos da aula no tablet, sem ativação por
+  perfil). A leitura da aula do crachá devolve `tabletLessonDrafts` e o `tabletCompletion` com
+  `lessonDrafts: 'closed'`; o cartão da professora tem `familyProfileTabletCompletion`.
+- **Maestrias:** no Kids, `ProfileScopedAccessService` decide antes da chave-mestra da conta.
+  Consumidores ainda pela conta: ver os Limites do C3 no README da Escola.
+
 ## Python e a entrega do Pinta do crachá (05/12/2026, lote C2b)
 
 - **Projeto da aula pela sessão do crachá.** O editor do tablet guarda o projeto do Estúdio como

@@ -25,6 +25,7 @@ import type { SchoolLessonAssignmentSource } from './domain/ports/school-lesson-
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
 import type { StudioRuntimePolicy } from './domain/studio/runtime-policy'
+import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningCertificateRepository } from './infrastructure/persistence/drizzle/learning-certificate.repository'
@@ -41,6 +42,7 @@ import { DrizzleLearningSectionProgressRepository } from './infrastructure/persi
 import { DrizzleLearningStudioBindingRepository } from './infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from './infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleLearningSubmissionDeliveryRepository } from './infrastructure/persistence/drizzle/learning-submission-delivery.repository'
+import { DrizzleSchoolOriginAdmissionReader } from './infrastructure/persistence/drizzle/school-origin-admission.reader'
 
 export function createLearningExecution(input: {
   db: Database
@@ -77,6 +79,10 @@ export function createLearningExecution(input: {
       : undefined,
     schoolAdmission: input.schoolAdmission,
     schoolAssignments: input.schoolAssignments,
+    // Revisão do C3: o tablet diz se o perfil da família guarda rascunhos pela fonte global.
+    creationSource: new DrizzleCreationSourceModeReader(db),
+    // Revisão do C3b: em casa, o perfil assumido da escola só recebe o escritor canônico já admitido.
+    schoolOriginAdmission: new DrizzleSchoolOriginAdmissionReader(db, clock),
     authorization: new LearningLessonAuthorization({
       own: new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock }),
       courses: input.courses,

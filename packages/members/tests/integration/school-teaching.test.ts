@@ -239,7 +239,14 @@ function libraryContent() {
   }
 }
 
-function montar(opts: { curriculum?: boolean; curriculumError?: Error } = {}) {
+function montar(
+  opts: {
+    curriculum?: boolean
+    curriculumError?: Error
+    /** Revisão do C3: o modo da fonte global das criações (sem a porta, o antigo). */
+    creationSource?: 'legacy' | 'frozen' | 'canonical'
+  } = {},
+) {
   const completedAsked: Array<{ accountId: string; lessonIds: string[] }> = []
   const reader: SchoolTeachingReader = {
     adultCompletions: async (accountId, lessonIds) => {
@@ -307,8 +314,8 @@ function montar(opts: { curriculum?: boolean; curriculumError?: Error } = {}) {
           ) as [string, ModuleWithLessons[]][],
         ),
       listPublishedCourses: async () => [...COURSES.values()].filter((c) => c.audience === 'adult'),
-      // C2: o quiz e o Estúdio concluem no tablet (aula 1); o desenho do Pinta ainda não tem a
-      // entrega do crachá (aula 3).
+      // C2: o quiz e o Estúdio concluem no tablet (aula 1); C2b: o desenho do Pinta também (aula 3).
+      // C3: as duas fecham para quem entrou com o perfil da família.
       findLessonWithContent: async (lessonId) =>
         lessonWithContent(
           lessonId,
@@ -344,6 +351,9 @@ function montar(opts: { curriculum?: boolean; curriculumError?: Error } = {}) {
       clock: () => new Date(),
     }),
     reader,
+    ...(opts.creationSource
+      ? { creationSource: { mode: async () => opts.creationSource ?? 'legacy' } }
+      : {}),
   })
   const app = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
@@ -453,8 +463,10 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
         minutes: 40,
         refs: [{ code: 'EF05CO04', text: 'Criar e simular algoritmos.' }],
         completedAt: null,
-        // C2: a entrega do desenho do Pinta ainda não abre ao crachá: a aula não conclui no tablet.
-        tabletCompletion: false,
+        // C2b: o desenho do Pinta da aula abriu ao crachá (o teste ainda dizia o contrário do C2).
+        tabletCompletion: true,
+        // C3: com o perfil da família o Estúdio e o Pinta da aula não guardam no tablet.
+        familyProfileTabletCompletion: false,
       },
       {
         lessonId: aula(1),
@@ -468,6 +480,8 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
         completedAt: '2027-02-01T12:00:00.000Z',
         // C2: quiz e Estúdio pelos gravadores nativos: conclui no tablet pela regra da aula.
         tabletCompletion: true,
+        // C3: com o perfil da família o Estúdio da aula não guarda no tablet: a entrega fecha.
+        familyProfileTabletCompletion: false,
       },
     ])
     expect((await pedir('POST', '/lessons', ESCOLA_APP, { lessonIds: [] })).status).not.toBe(200)
@@ -475,6 +489,31 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
     expect((await pedir('POST', '/lessons', ESCOLA_APP, { lessonIds: muitas })).status).not.toBe(
       200,
     )
+  })
+
+  test('revisão do C3: o cartão segue o modo da fonte global para quem entra com o perfil da família', async () => {
+    const cards = async (creationSource: 'legacy' | 'frozen' | 'canonical') => {
+      const res = await montar({ creationSource }).pedir('POST', '/lessons', ESCOLA_APP, {
+        lessonIds: [aula(3), aula(1)],
+      })
+      return ((await res.json()) as { lessons: Record<string, unknown>[] }).lessons.map(
+        ({ lessonId, tabletCompletion, familyProfileTabletCompletion }) => ({
+          lessonId,
+          tabletCompletion,
+          familyProfileTabletCompletion,
+        }),
+      )
+    }
+    for (const mode of ['legacy', 'frozen'] as const)
+      expect(await cards(mode)).toEqual([
+        { lessonId: aula(3), tabletCompletion: true, familyProfileTabletCompletion: false },
+        { lessonId: aula(1), tabletCompletion: true, familyProfileTabletCompletion: false },
+      ])
+    // Fonte canônica: o perfil da família guarda os rascunhos da aula; a régua é a mesma da aula.
+    expect(await cards('canonical')).toEqual([
+      { lessonId: aula(3), tabletCompletion: true, familyProfileTabletCompletion: true },
+      { lessonId: aula(1), tabletCompletion: true, familyProfileTabletCompletion: true },
+    ])
   })
 
   test('a Biblioteca Escolar: o resumo da versão da escola, sem a revisão fora do esquema', async () => {

@@ -36,3 +36,16 @@ export class KidsJourneyPreparationMissingError extends DomainError {
     super('Esta preparação da jornada não está disponível.')
   }
 }
+
+/**
+ * Revisão do C3: a admissão pela CONTA (`/members/internal/kids-journey/admission`) de um perfil que
+ * tem a origem da escola (registro canônico institucional ou marcador `creation_profile_origins`).
+ * Recusada antes de qualquer escrita: um Auth antigo numa implantação dividida gravaria a Jornada na
+ * conta da família. O Auth trata como "use a rota institucional", nunca como sucesso.
+ */
+export class ProfileAdmissionInstitutionalOriginError extends DomainError {
+  readonly code = 'PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN'
+  constructor() {
+    super('Este perfil veio da escola e só é admitido pela origem da matrícula.')
+  }
+}

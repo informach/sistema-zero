@@ -10,8 +10,14 @@ import {
   creatorCurriculumFixture,
   creatorPostCompletions,
 } from '../../../core/tests/fixtures/creator-curriculum'
-import { MasteryService } from '../../src/application/mastery/mastery.service'
+import { ProfileScopedAccessService } from '../../src/application/access-check/profile-scoped-access.service'
+import {
+  MasteryAccessUnavailableError,
+  MasteryService,
+} from '../../src/application/mastery/mastery.service'
+import type { GrantEvidence } from '../../src/domain/access-rights/access-facts'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import type {
   MasteryAwardRecord,
   MasteryContext,
@@ -121,7 +127,10 @@ class MemoryMasteries implements MasteryRepository {
     return { status: 'saved' as const, award: record }
   }
 }
-function setup() {
+function setup(
+  profileScope?: ConstructorParameters<typeof MasteryService>[5],
+  accessType: 'all_courses' | 'all_kids_courses' = 'all_courses',
+) {
   const repository = new MemoryMasteries()
   let curriculum = creatorCurriculumFixture()
   let catalog: readonly CreatorJourneyCourseFact[] = creatorCatalogFixture(curriculum, 'adult')
@@ -140,7 +149,7 @@ function setup() {
     userId: owner.accountId,
     productId: evidenceId,
     productKind: 'subscription',
-    accessType: 'all_courses',
+    accessType,
     courseRef: null,
     offerId: null,
     snapshot: {
@@ -150,7 +159,7 @@ function setup() {
       sku: 'adult',
       name: 'Assinatura',
       kind: 'subscription',
-      accessType: 'all_courses',
+      accessType,
       courseRef: null,
       fulfillment: null,
       resolvedAt: now.toISOString(),
@@ -187,6 +196,7 @@ function setup() {
     { listActiveByUser: async () => (subscribed ? [entitlement] : []) },
     () => new Date(now.getTime() + count++),
     () => `20000000-0000-4000-8000-${String(count++).padStart(12, '0')}`,
+    profileScope,
   )
   const level = curriculum.masteries[0]!.levels[0]!
   const review: MasteryReviewInput = {
@@ -513,5 +523,122 @@ describe('Maestrias: evidence, review and durable achievement', () => {
     f.repository.evidence.id = '20000000-0000-4000-8000-000000000004'
     await f.service.submit(owner, 'python2d', 1, { evidenceId: f.repository.evidence.id })
     await expect(f.service.review(first.id, reviewerId, f.review)).rejects.toThrow('substituída')
+  })
+})
+
+describe('C3: o perfil que a família assumiu da escola (classificação e licença reais)', () => {
+  const kids = {
+    userId: '30000000-0000-4000-8000-000000000001',
+    accountId: '30000000-0000-4000-8000-000000000002',
+    audience: 'kids' as const,
+  }
+  const base = Date.parse('2026-12-05T12:00:00Z')
+  const familyId = '30000000-0000-4000-8000-0000000000f1'
+  /** A vaga da família (pacote com a Jornada) alocada a um perfil. */
+  function familySeat(profileId: string): GrantEvidence {
+    const grantId = '30000000-0000-4000-8000-0000000000a1',
+      sourceId = '30000000-0000-4000-8000-0000000000b1'
+    return {
+      source: { kind: 'purchase', id: sourceId, version: 1, state: 'confirmed' },
+      allocation: {
+        grantId,
+        profileId,
+        owner: { kind: 'family', familyId },
+        state: 'active',
+        startsAt: new Date(base - 60_000).toISOString(),
+        endsAt: null,
+        version: 1,
+      },
+      grant: {
+        id: grantId,
+        source: { kind: 'purchase', id: sourceId, version: 1 },
+        beneficiary: { kind: 'family', familyId },
+        resource: { kind: 'journey', audience: 'kids' },
+        actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
+        startsAt: new Date(base - 60_000).toISOString(),
+        endsAt: null,
+        status: 'active',
+        policyVersion: 'family-benefit-grants-v1',
+      },
+    }
+  }
+  /** O `ProfileScopedAccessService` de verdade, com o Auth e o inventário como portas falsas. */
+  function scope(
+    model: 'legacy_account' | 'profile_allocation' | 'auth_down',
+    evidence: readonly GrantEvidence[] = [],
+  ) {
+    let evidenceReads = 0
+    const service = new ProfileScopedAccessService({
+      clock: () => new Date(base),
+      origin: {
+        read: async (profileId) => {
+          if (model === 'auth_down') throw new LearningIdentityUnavailableError()
+          return {
+            profileId,
+            model,
+            checkedAt: new Date(base).toISOString(),
+            validUntil: new Date(base + 2000).toISOString(),
+          }
+        },
+      },
+      inventory: {
+        profileEvidence: async () => {
+          evidenceReads++
+          return evidence
+        },
+      },
+      courses: { findCourseBySlug: async () => null },
+    })
+    return { service, evidenceReads: () => evidenceReads }
+  }
+
+  test('perfil assumido com a vaga da família que cobre a Jornada: abre, mesmo sem a chave-mestra da conta', async () => {
+    const f = setup(scope('profile_allocation', [familySeat(kids.userId)]).service, 'all_courses')
+    const state = await f.service.get(kids)
+    expect(state.hasAccess).toBe(true)
+    expect(state.accessUnavailable).toBeUndefined()
+  })
+
+  test('perfil assumido sem vaga própria: fecha, mesmo com a chave-mestra Kids da conta', async () => {
+    for (const evidence of [[], [familySeat('30000000-0000-4000-8000-000000000009')]]) {
+      const f = setup(scope('profile_allocation', evidence).service, 'all_kids_courses')
+      const state = await f.service.get(kids)
+      expect(state.hasAccess).toBe(false)
+      expect(state.accessUnavailable).toBeUndefined()
+    }
+  })
+
+  test('perfil legado: segue a chave-mestra Kids da conta, sem ler a licença do perfil', async () => {
+    const open = scope('legacy_account', [familySeat(kids.userId)])
+    expect((await setup(open.service, 'all_kids_courses').service.get(kids)).hasAccess).toBe(true)
+    const closed = scope('legacy_account', [familySeat(kids.userId)])
+    expect((await setup(closed.service, 'all_courses').service.get(kids)).hasAccess).toBe(false)
+    expect(open.evidenceReads() + closed.evidenceReads()).toBe(0)
+  })
+
+  test('Auth sem resposta: indisponível tipado, sem conceder pela conta; o envio recusa com o código', async () => {
+    const f = setup(scope('auth_down').service, 'all_kids_courses')
+    const state = await f.service.get(kids)
+    expect(state.hasAccess).toBe(false)
+    expect(state.accessUnavailable).toBe(true)
+    const error = await f.service
+      .submit(kids, state.areas[0]?.id ?? 'logica', 1, { evidenceId })
+      .then(
+        () => null,
+        (cause: unknown) => cause,
+      )
+    expect(error).toBeInstanceOf(MasteryAccessUnavailableError)
+    expect((error as MasteryAccessUnavailableError).code).toBe('MASTERY_ACCESS_UNAVAILABLE')
+  })
+
+  test('o adulto nunca consulta a classificação do perfil', async () => {
+    let asked = 0
+    await setup({
+      kidsJourney: async () => {
+        asked++
+        return null
+      },
+    }).service.get(owner)
+    expect(asked).toBe(0)
   })
 })

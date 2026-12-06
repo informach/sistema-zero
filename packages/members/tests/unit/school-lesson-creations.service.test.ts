@@ -3,11 +3,21 @@ import { randomUUID } from 'node:crypto'
 import { CREATION_LIMITS, creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
+import type { InstitutionalLearnerStorageIdentity } from '@sistemazero/core/learning-identity'
 import { NativeLessonCreationsService } from '../../src/application/creations/native-lesson-creations.service'
 import { SchoolLessonCreationsService } from '../../src/application/school-access/school-lesson-creations.service'
 import { LessonNotFoundError } from '../../src/domain/course/course.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import type { CreationCommitResult } from '../../src/domain/ports/creations-repository.port'
 import { SchoolSeatRequiredError } from '../../src/domain/school-access/school-access.errors'
+
+/** The canonical writer's commit (a lost-response replay); the school service passes it through. */
+const committed: CreationCommitResult = {
+  ok: true,
+  alreadyCommitted: true,
+  previousStorageRef: null,
+  releasedPartRefs: [],
+}
 
 /** C1: the school service builds one request per operation and admits only before a reservation. */
 function fixture(options: { admitted?: string; admissionFails?: boolean } = {}) {
@@ -23,11 +33,15 @@ function fixture(options: { admitted?: string; admissionFails?: boolean } = {}) 
       },
       sessionExpiresAt: '2026-12-05T13:10:00.000Z',
     },
-    identity = {
+    identity: InstitutionalLearnerStorageIdentity = {
       kind: 'learner_profile',
       profileId,
       creatorAccountSnapshotId: null,
-      provenance: { kind: 'institution', institutionId: actor.school.institutionId },
+      provenance: {
+        kind: 'institution',
+        institutionId: actor.school.institutionId,
+        registrationId: randomUUID(),
+      },
     },
     record = {
       tool: 'lesson-molda',
@@ -70,7 +84,7 @@ function fixture(options: { admitted?: string; admissionFails?: boolean } = {}) 
       download: record$('download', record),
       reserve: record$('reserve', { reservation: { ok: true }, intent: null }),
       intent: record$('intent', { state: 'expired', operationId: 'x' }),
-      confirm: record$('confirm', { result: { ok: true }, intent: null, retirement: {} }),
+      confirm: record$('confirm', { result: committed, intent: null, retirement: {} }),
       remove: record$('remove', { result: { ok: true }, retirement: {} }),
     },
     admission: {
@@ -250,7 +264,7 @@ describe('SchoolLessonCreationsService', () => {
     })
     expect(download.item).not.toHaveProperty('accountId')
     // O efeito de retirada fica no Members (o BFF não apaga nada).
-    expect(confirmed).toEqual({ result: { ok: true }, intent: null })
+    expect(confirmed).toEqual({ result: committed, intent: null })
   })
 
   test('revisão do C2b: a leitura diz que o desenho da aula está selado só pelo objeto guardado', async () => {

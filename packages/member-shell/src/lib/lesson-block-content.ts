@@ -1,6 +1,7 @@
 import { type CommerceBlock, CommerceBlockSchema } from '@sistemazero/core/commerce'
 import { isCertificateSignatureRole } from '@sistemazero/core/course/certificate'
 import { isMoldaLessonBlock } from '@sistemazero/core/learning'
+import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import type { Project } from '@sistemazero/studio'
 import type {
   AudioBlock,
@@ -65,7 +66,20 @@ function optionalStringArray(record: Record<string, unknown>, key: string): bool
   return record[key] === undefined || isStringArray(record[key])
 }
 
+/**
+ * O projeto Python do Estúdio é o documento da versão 3 do core (o `main.py` do clássico ou a árvore
+ * do Pro), sem os três arquivos do JavaScript. Sem este ramo, o bloco do Estúdio com Python sumia
+ * da aula em silêncio (o parser devolvia `null`), em casa e no tablet da escola (achado na prova de
+ * navegador do C2b). O documento inteiro passa pela régua do core, a mesma do Members.
+ */
+function isPythonProjectDocument(value: Record<string, unknown>): boolean {
+  return (
+    value.programmingLanguage === 'python' && StudioProjectDocumentSchema.safeParse(value).success
+  )
+}
+
 function isProject(value: unknown): value is Project {
+  if (isRecord(value) && isPythonProjectDocument(value)) return true
   if (!isRecord(value) || !isRecord(value.files)) return false
   if (
     typeof value.id !== 'string' ||

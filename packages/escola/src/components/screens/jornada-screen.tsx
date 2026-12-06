@@ -223,6 +223,12 @@ function LessonCard({
       {lesson.refs.length ? (
         <p className="escola-sm escola-sub">{lesson.refs.map((ref) => ref.text).join(' ')}</p>
       ) : null}
+      {lesson.tabletCompletion && lesson.familyProfileTabletCompletion === false ? (
+        <p className="escola-sm escola-sub">
+          Quem entra no tablet com o perfil da família ainda não guarda o Estúdio, o Pinta e o Molda
+          desta aula lá. Para esses alunos, a conclusão fica para casa.
+        </p>
+      ) : null}
       {lesson.tabletCompletion ? null : (
         <p className="escola-sm escola-sub">
           Esta aula pede o que o tablet da escola ainda não faz (a entrega pela galeria, o

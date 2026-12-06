@@ -323,7 +323,7 @@ describe('C2b: o Python do bloco na borda, com o limite pelo perfil do crachá',
     ] as const) {
       const route = registry.resolve('POST', path, 'v1')?.route
       expect(route?.id).toBe(id)
-      expect(route?.auth.strategies).toEqual(['jwt'])
+      expect(route?.auth).toMatchObject({ strategies: ['jwt'] })
       // O principal da sessão do crachá é o perfil da escola (o `sub` do token do tablet).
       expect(route?.rateLimit?.by).toBe('principal')
     }

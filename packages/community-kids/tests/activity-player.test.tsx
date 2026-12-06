@@ -263,11 +263,15 @@ describe('player da atividade', () => {
       await waitFor(() =>
         expect(screen.queryByText(/Você concluiu esta atividade/) !== null).toBe(true),
       )
-      expect(
-        items()
-          .filter((item) => !item.afterCompletion)
-          .reduce((sum, item) => sum + (item.kind === 'time' ? item.seconds : 0), 0),
-      ).toBe(12)
+      // A fatia final sai na limpeza do efeito (passiva, depois da tela mudar): esperar por ela, e não
+      // pela mensagem de conclusão, que pode aparecer antes.
+      await waitFor(() =>
+        expect(
+          items()
+            .filter((item) => !item.afterCompletion)
+            .reduce((sum, item) => sum + (item.kind === 'time' ? item.seconds : 0), 0),
+        ).toBe(12),
+      )
       monotonic.at += 10_000
       tick()
       expect(items().filter((item) => item.afterCompletion)).toEqual([

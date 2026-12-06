@@ -69,6 +69,9 @@ export function schoolExecutionRequestFixture(origin: { creatorAccountSnapshotId
     options,
     base,
     profileId,
+    institutionId,
+    registrationId,
+    generationCreatedAt: '2026-12-05T12:00:00.123456Z',
     calls: () => calls,
     advance: (offset: number) => {
       now = base + offset

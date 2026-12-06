@@ -1861,6 +1861,21 @@ export interface LessonDetailView {
    * cartão da professora), nunca sobre esta vista. Ausente = o tablet não promete concluir.
    */
   tabletCompletion?: boolean
+  /**
+   * C3: só na leitura da aula pela sessão do crachá. `family_profile`: o aluno entrou com o perfil
+   * da família, que não guarda os rascunhos da aula no tablet (o Estúdio, o Pinta e o Molda não
+   * abrem). Ausente = os rascunhos de sempre.
+   */
+  tabletLessonDrafts?: 'available' | 'family_profile'
+  /**
+   * C3b: só na leitura da aula da sessão do perfil em casa. `canonical`: o perfil veio da escola
+   * (a família o assumiu) e guarda os rascunhos da aula no escritor canônico, o mesmo do tablet
+   * (`schoolOriginLessonDraftCloudFor`), e envia o desenho do Pinta pelo objeto canônico.
+   * Revisão do C3b: `school_origin_preparing`: o perfil veio da escola e ainda não foi admitido;
+   * nenhum escritor guardaria (o canônico nunca admite e o V1 recusa), então o editor não abre.
+   * Ausente = a nuvem de sempre (V1).
+   */
+  lessonDraftSource?: 'canonical' | 'school_origin_preparing'
   blocks: LessonBlockView[]
   attachments: LessonAttachmentView[]
 }

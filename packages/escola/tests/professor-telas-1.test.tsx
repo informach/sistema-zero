@@ -1,14 +1,23 @@
 import { afterAll, describe, expect, mock, test } from 'bun:test'
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 
 /**
  * A3, telas P1 a P4 (happy-dom): Minhas turmas, A turma, Atividades e Jornada, com os estados
  * vazios e de erro em texto. Compara textos e booleanos (nunca o elemento num `expect` que falha).
  */
+// O `mock.module` de um arquivo vale no processo inteiro do `bun test`, e o registro do módulo
+// guarda os nomes do primeiro dublê: um dublê sem `notFound` e `redirect` quebrava o arquivo
+// seguinte que os importa. Por isso o dublê leva todos os nomes do módulo de verdade e é
+// devolvido ao terminar (a receita do community-kids).
+const previousNavigation = { ...(await import('next/navigation')) }
 mock.module('next/navigation', () => ({
+  ...previousNavigation,
   useRouter: () => ({ refresh() {}, push() {}, replace() {} }),
   usePathname: () => '/turmas',
 }))
+afterAll(() => {
+  mock.module('next/navigation', () => previousNavigation)
+})
 const realFetch = globalThis.fetch
 afterAll(() => {
   globalThis.fetch = realFetch
@@ -340,6 +349,39 @@ describe('A3: P4 Jornada', () => {
     expect(has(/desenho do Pinta/)).toBe(false)
     expect(has(/a conclusão fica para casa/)).toBe(true)
     expect(has('2 de 4 aulas de Faísca')).toBe(true)
+  })
+
+  test('C3: a aula que conclui no tablet avisa quem entra com o perfil da família', () => {
+    render(
+      <JornadaView
+        data={{
+          journey: data.journey,
+          lesson: { ...data.lessonCard, tabletCompletion: true },
+          use: {},
+          classId: null,
+          open: OPEN,
+        }}
+      />,
+    )
+    expect(has('Conclui no tablet')).toBe(true)
+    expect(has(/Quem entra no tablet com o perfil da família ainda não guarda/)).toBe(true)
+    cleanup()
+    render(
+      <JornadaView
+        data={{
+          journey: data.journey,
+          lesson: {
+            ...data.lessonCard,
+            tabletCompletion: true,
+            familyProfileTabletCompletion: true,
+          },
+          use: {},
+          classId: null,
+          open: OPEN,
+        }}
+      />,
+    )
+    expect(has(/perfil da família ainda não guarda/)).toBe(false)
   })
 
   test('A4: a aula feita é "Ver aula", a não feita é "Fazer a aula", e as duas abrem no Escola', () => {

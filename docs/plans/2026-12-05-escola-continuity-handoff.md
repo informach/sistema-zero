@@ -167,6 +167,73 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    existem. Ainda conferir o corte de todos os consumidores e a admissão familiar da origem
    institucional. Preservar avulsos, bolsas e contrato escolar em seus próprios recursos/ações.
    Não marcar admissão como pronta sem a materialização correspondente.
+   - **C3 (frente Escola, 05/12):** fechada a admissão do perfil assumido da escola. O claim da fila
+     de admissão do Auth lê a origem da matrícula original e o nascimento; o worker chama a rota
+     privada `POST /members/internal/kids-journey/admission/institutional`, que faz a mesma admissão
+     do crachá (registro com conta criadora nula, âncora, cinco recibos e Jornada Kids), repetível,
+     sem adotar histórico V1 nem a Jornada gravada na conta. O Auth só marca pronto com o recibo do
+     mesmo pedido. Antes, o perfil ficava pendente para sempre ou com a Jornada na conta da família.
+     O crachá do perfil criado pela família (`link_existing`) segue sem rascunhos no tablet (sem
+     ativar a fonte canônica por perfil, pelo desenho): o tablet, o cartão da professora e o Família
+     agora dizem a verdade. As Maestrias saíram da chave-mestra da conta para o perfil de alocação.
+     Prova SQL real em `members/tests/db/institutional-family-admission.test.ts` e no caso C3 de
+     `auth/tests/db/school-access.test.ts`. Detalhes e limites na seção C3 de
+     `docs/implantacao/escola/README.md`.
+   - **Revisão do C3 (05/12):** a fila de admissão do Auth lê a origem por job, fora da transação do
+     claim (um job torto espera sozinho com `ORIGIN_UNAVAILABLE`); a rota da conta do Members recusa
+     o perfil da escola com 409 `PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN` antes de gravar e o Auth
+     nunca trata isso como pronto; as Maestrias do perfil de alocação decidem pela Jornada coberta
+     para o próprio perfil e, sem o Auth, respondem indisponível (sem cair na conta); o tablet e o
+     cartão da professora leem o modo da fonte global das criações. O Progresso do Família já lia o
+     perfil assumido pela guarda do Auth (prova SQL nova); o defeito real era o resumo semanal por
+     e-mail, corrigido. Os gravadores V1 recusam o perfil assumido com
+     `CREATION_PROFILE_SCHOOL_ORIGIN` (409) antes de gravar, com o texto no editor. Detalhes na
+     "Revisão" da seção C3 de `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C3 e da revisão):** não há gravador canônico montado
+     para a família em casa, nem das ferramentas livres (`NativeFreeCreationsService`, preparado e
+     sem rota) nem dos rascunhos da aula (`NativeLessonCreationsService`, só o transporte do
+     crachá). O perfil assumido não guarda em casa o Estúdio, o Pinta e o Molda (livres e da aula) e
+     não vê em casa os rascunhos guardados no tablet: é pré-requisito do aceite do C5 ("continuar nos
+     mesmos ids e arquivos"). Catálogo, missões e Zappy, liga e ranking, oficina ao vivo, equipe do
+     Pensa, publicação do Estúdio livre no Hub e o público dos recados ainda leem a conta. O rascunho
+     no tablet do perfil da família espera o corte global da fonte das criações.
+   - **C3b (frente Escola, 06/12):** fechados os rascunhos da aula em casa do perfil assumido da
+     escola. O mesmo escritor canônico do tablet (`NativeLessonCreationsService`), com a fonte atual
+     do Auth da sessão do perfil, só para a origem institucional já admitida (sem admitir nem
+     materializar; o perfil da família segue no V1, um gravador por perfil). Transporte privado
+     `POST /members/internal/school-origin/lesson-creations/:tool/:blockId/{read,download,reserve,
+     intent,confirm,remove}` (HMAC do member-shell, 18 rotas exatas na borda); BFF do Kids
+     `/api/aulas/:lessonId/rascunhos/...` com as mesmas conferências de bytes do C1; a leitura da
+     aula diz `lessonDraftSource: 'canonical'` e o player de casa troca de nuvem. O rascunho do
+     tablet abre em casa nos mesmos ids e arquivos. Prova SQL real em
+     `members/tests/db/school-origin-lesson-creations.test.ts`. Detalhes e limites na seção C3b de
+     `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C3b), para a coordenação:**
+     - **Ferramentas livres do perfil assumido (Estúdio, Pinta e Molda livres):** seguem no V1, que
+       recusa esse perfil com `CREATION_PROFILE_SCHOOL_ORIGIN` e o texto honesto. Ligar é o corte
+       global da fonte das criações para esses perfis: portar seis pontos de chamada
+       (`studio-full-client`, `studio-pro-client`, `pinta-client`, `molda-client`,
+       `cenarios-client` e `arquipelago-aparencia`) aos protocolos canônicos selado, da paleta, do
+       grafo causal e das intenções numeradas, hoje só preparados (`NativeFreeCreationsService`,
+       `/members/internal/free-creations/*`, `native-free-creations-routes.ts`, o cliente nativo
+       do member-shell). Nenhum transporte foi montado.
+     - **Galeria em casa desse perfil:** segue fechada, com recusa explícita
+       (`SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`) e o texto no bloco, pelo mesmo motivo do C2b (a
+       galeria escolhe criações das ferramentas livres). A aula com galeria obrigatória não conclui
+       em casa para esse perfil.
+   - **Revisão do C3b (frente Escola, 06/12):** o perfil ainda sem admissão recebe
+     `lessonDraftSource: 'school_origin_preparing'` (o editor não abre, o recado do preparo) e o
+     cliente trata `CREATION_PROFILE_NOT_ADMITTED`; dentro da transação do gravador de casa a
+     admissão é conferida de novo e a âncora nunca é criada (`requirePriorAdmission`); o BFF de casa
+     diz `VIEWER_CHANGED`, a sessão vencida tem o recado próprio e a falha ao ler a sessão vira 503
+     `SESSION_UNAVAILABLE`. **O envio do desenho do Pinta em casa desse perfil fechou:**
+     `SchoolOriginLessonDeliveryService` (o padrão do C2b na sessão do perfil, do objeto canônico do
+     rascunho da aula, nunca admite), rotas privadas
+     `POST /members/internal/school-origin/lesson-deliveries/pinta/:lessonId/:blockId/{prepare,commit}`,
+     duas rotas exatas na borda, o BFF `POST /api/aulas/:lessonId/entregas/pinta/:blockId` no Kids e
+     o player de casa trocando o envio pela leitura da aula. Prova SQL real em
+     `members/tests/db/school-origin-lesson-delivery.test.ts`. Detalhes na "Revisão" da seção C3b de
+     `docs/implantacao/escola/README.md`.
 4. **Implementar o S03.** Fonte privada atual Auth + Institutions para escola/turma/aluno/equipe;
    professor limitado às turmas atribuídas, coordenação/gestão conforme sua função. Claims e
    projeção velha não substituem essa fonte. Aprovação prende revisão/hash específicos do jogo;

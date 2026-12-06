@@ -39,7 +39,8 @@ export default async function MasteryPage({ params }: { params: Promise<{ areaId
     Promise.resolve(collection),
     getGamificationReadonly().catch(() => null),
   ])
-  if (result?.status !== 200)
+  // Revisão do C3: sem a classificação do perfil no Auth, o mesmo aviso de indisponível.
+  if (result?.status !== 200 || result.body.accessUnavailable)
     return (
       <KidsBand tone="creme">
         <KidsBackButton href="/maestrias" label="Voltar às Maestrias" showLabel className="mb-6" />

@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
+
+`routes/school-lesson-creations.ts` virou uma fábrica sobre uma autoridade (`createLessonDraftFileRoutes`):
+o tablet segue em `createSchoolLessonCreationRoutes`, e a casa é `createSchoolOriginLessonCreationRoutes`
+(`shell.routes.schoolOriginLessonDraft*`; no Kids, `/api/aulas/:lessonId/rascunhos/:tool/:blockId` e
+`/baixar`, `/reservar`, `/confirmar`). Só a sessão do perfil (`readLearningDeliverySession`), com
+`x-sz-session` e `x-sz-viewer` em toda chamada; os auxiliares de `server/school-lesson-creation-files.ts`
+recebem o `LessonDraftSubject` (`schoolOrigin: true` exige a conta criadora nula no tíquete e na fonte).
+Cliente: `createSchoolOriginLessonDraftCloud`/`schoolOriginLessonDraftCloudFor` em
+`lib/school-lesson-draft-transport.ts` (o mesmo `LessonDraftCloud`, marcas em
+`sz:creations-synced:canonical-lesson-*`). `LessonDetailView.lessonDraftSource` diz quando usar.
+Testes: `school-origin-lesson-creations-bff.test.ts` e `school-origin-lesson-draft-transport.test.ts`.
+**Revisão do C3b.** O BFF de casa diz `VIEWER_CHANGED` e lê a sessão dentro do tratamento de erro
+(503 `SESSION_UNAVAILABLE`); o `DraftTransport` tem `refusals` (o recado próprio de `UNAUTHORIZED` e de
+`CREATION_PROFILE_NOT_ADMITTED`), e o coordenador trata `VIEWER_CHANGED` como troca de perfil. A
+entrega do Pinta em casa: `routes/school-origin-pinta-delivery.ts`
+(`shell.routes.schoolOriginPintaDelivery`) sobre `createSchoolPintaDelivery().deliverAs` (o mesmo
+protocolo do tablet, com `schoolOrigin: true`); o bloco do Pinta envia por
+`LessonPlayerContextValue.pintaDeliveryUrl` quando o player passa. Teste:
+`school-origin-pinta-delivery-bff.test.ts`.
+
+## O perfil da família no tablet da escola (05/12/2026, lote C3)
+
+`LessonPlayerContextValue.editorUnavailable`: com o texto, o `LessonSections` mostra o texto no lugar
+do bloco do Estúdio, do Pinta e do Molda fora da galeria (`isSchoolTabletLessonEditor` do core). O
+Kids liga quando a leitura da aula do crachá diz `tabletLessonDrafts: 'family_profile'` (tipo em
+`lib/types.ts`). Prova: `community-kids/tests/school-lesson-player.test.tsx`.
+
 ## Python e entrega do Pinta no tablet da escola (05/12/2026, lote C2b)
 
 - `routes/school-learning.ts` ganhou `POST .../blocks/:blockId/studio-runtime` e

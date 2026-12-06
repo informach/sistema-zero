@@ -38,7 +38,8 @@ export default async function MasteriesPage() {
         </p>
       </KidsBand>
       <KidsBand tone="creme">
-        {result?.status !== 200 ? (
+        {/* Revisão do C3: sem a classificação do perfil no Auth, o mesmo aviso de indisponível. */}
+        {result?.status !== 200 || result.body.accessUnavailable ? (
           <Notice text="Não conseguimos consultar suas Maestrias agora. Suas conquistas estão guardadas. Tente novamente daqui a pouco." />
         ) : !result.body.configured ? (
           <Notice text="As Maestrias estão sendo preparadas. Seus cursos e conquistas continuam disponíveis na jornada." />

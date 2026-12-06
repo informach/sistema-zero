@@ -14,6 +14,8 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { isSchoolLearningStorageContext } from '../../src/domain/learning/school-learning-storage-context'
+import { isSchoolOriginLearningStorageContext } from '../../src/domain/learning/school-origin-learning-storage-context'
+import type { LearningSubmissionDeliveryCommand } from '../../src/domain/ports/learning-submission-delivery-repository.port'
 import { assertLearningSubmissionSource } from '../../src/infrastructure/persistence/drizzle/learning-submission-source'
 import { creations, learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
 
@@ -130,7 +132,10 @@ function pintaDelivery() {
   }
 }
 
-async function lockedTables(context: LearningStorageContext, command = pintaDelivery()) {
+async function lockedTables(
+  context: LearningStorageContext,
+  command: LearningSubmissionDeliveryCommand = pintaDelivery(),
+) {
   const { tx, tables } = recordingTransaction()
   let error: unknown = null
   try {
@@ -158,13 +163,23 @@ describe('fonte da entrega do desenho da aula (revisão do C2b)', () => {
     }
   })
 
-  test('a família e a conta seguem na fonte V1, também num perfil de origem institucional', async () => {
-    for (const identity of [familyProfile, institutionalProfile]) {
-      const result = await lockedTables(family(identity))
-      expect(result.conflict).toBe(true)
-      expect(result.tables.length).toBe(1)
-      expect(result.tables[0] === creations).toBe(true)
-    }
+  test('o perfil criado pela família segue na fonte V1 em casa', async () => {
+    const result = await lockedTables(family(familyProfile))
+    expect(result.conflict).toBe(true)
+    expect(result.tables.length).toBe(1)
+    expect(result.tables[0] === creations).toBe(true)
+  })
+
+  test('revisão do C3b: em casa, a sessão do perfil de origem institucional lê só o objeto canônico da aula', async () => {
+    // A premissa do C2b ("a família segue na V1 qualquer que seja a origem") mudou no C3b: o V1
+    // recusa esse perfil, e o rascunho dele em casa vive no escritor canônico (o mesmo do tablet).
+    expect(isSchoolOriginLearningStorageContext(family(institutionalProfile))).toBe(true)
+    expect(isSchoolOriginLearningStorageContext(family(familyProfile))).toBe(false)
+    expect(isSchoolOriginLearningStorageContext(badge(institutionalProfile))).toBe(false)
+    const result = await lockedTables(family(institutionalProfile))
+    expect(result.conflict).toBe(true)
+    expect(result.tables.length).toBe(1)
+    expect(result.tables[0] === learningCreations).toBe(true)
   })
 
   test('a galeria segue fechada ao crachá: recusa sem ler nenhuma fonte', async () => {

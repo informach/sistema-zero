@@ -111,13 +111,14 @@ describe('C2b: a entrega do Pinta do crachá pelo transporte privado', () => {
   test('sem token interno, outro consumidor ou com identidade da borda: recusa antes do serviço', async () => {
     const { app, calls } = server()
     const body = { actor: actor(), input }
-    for (const headers of [
+    const refused: Record<string, string>[] = [
       { 'x-internal-token': 'outro-token-0123456789' },
       { 'x-consumer-id': 'institutions' },
       { 'x-auth-user-id': randomUUID() },
       { 'x-auth-kids-context': 'school' },
       { authorization: 'Bearer token' },
-    ])
+    ]
+    for (const headers of refused)
       expect((await app.handle(post('prepare', body, headers))).status).toBe(401)
     expect(calls).toEqual([])
   })

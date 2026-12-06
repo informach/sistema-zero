@@ -67,7 +67,7 @@ function harness(
     hmac?: (
       call: Upstream & { signal?: AbortSignal; timeoutMs?: number },
     ) => { status: number; body: unknown } | Promise<{ status: number; body: unknown }>
-    objects?: Map<string, Uint8Array>
+    objects?: Map<string, Uint8Array<ArrayBuffer>>
     /** Antes de abrir cada cópia (a prova do teto de leituras ao mesmo tempo). */
     beforeOpen?: (key: string) => Promise<void>
     timeout?: (ms: number) => AbortSignal
@@ -567,7 +567,7 @@ describe('C2b: a entrega do desenho do Pinta pelo transporte privado', () => {
 
   test('revisão do C2b: no máximo duas cópias abertas ao mesmo tempo, também entre leituras', async () => {
     const bytes = new Uint8Array(gzipSync('{}'))
-    const objects = new Map<string, Uint8Array>()
+    const objects = new Map<string, Uint8Array<ArrayBuffer>>()
     const slotsFor = (count: number) =>
       Array.from({ length: count }, (_, index) => {
         const request = randomUUID(),

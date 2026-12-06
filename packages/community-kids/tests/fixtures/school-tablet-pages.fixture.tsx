@@ -65,7 +65,15 @@ const lesson = (extra: Partial<LessonDetailView>): LessonDetailView => ({
       content: { kind: 'rich_text', markdown: 'Olá' },
     },
   ],
-  sections: [{ id: 's1', title: 'Assistir', blockIds: ['texto'] }],
+  sections: [
+    {
+      id: 's1',
+      title: 'Assistir',
+      blockIds: ['texto'],
+      workspaceBlockId: null,
+      externalTool: null,
+    },
+  ],
   attachments: [],
   ...extra,
 })

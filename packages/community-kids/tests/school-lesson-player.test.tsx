@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeEach, expect, mock, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { useContext } from 'react'
@@ -203,4 +204,196 @@ test('C2b: a entrega pela galeria segue fora do tablet, com o texto no lugar do 
   expect(screen.queryAllByRole('button', { name: /Escolher no/ }).length).toBe(0)
   expect(screen.queryAllByText(/O envio do desenho ainda não abre/).length).toBe(0)
   expect(calls.some((call) => call.url.endsWith('/gallery-delivery'))).toBe(false)
+})
+
+test('C3: com o perfil da família, o Estúdio, o Pinta e o Molda da aula mostram o texto no lugar do editor', async () => {
+  const editor = (id: string, kind: string, extra: Record<string, unknown> = {}) => ({
+    id,
+    kind,
+    sortOrder: 1,
+    blockRevision: id.slice(0, 1).repeat(32),
+    content: { kind, ...extra },
+  })
+  mount({
+    ...lesson,
+    tabletLessonDrafts: 'family_profile',
+    blocks: [
+      editor('d1d1d1d1-d1d1-4d1d-8d1d-d1d1d1d1d1d1', 'pinta'),
+      editor('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e1e1', 'molda'),
+      editor('f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1', 'pinta', {
+        gallery: { minItems: 1, maxItems: 2 },
+      }),
+    ],
+  } as unknown as LessonDetailView)
+  const texto =
+    'Com o seu perfil da família, este trabalho ainda não fica guardado no tablet da escola. Faça esta parte em casa ou chame a professora.'
+  await waitFor(() => expect(screen.queryAllByText(texto).length).toBe(2))
+  // A galeria segue com o texto dela.
+  expect(
+    screen.queryAllByText(
+      'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+    ).length,
+  ).toBe(1)
+  // Nenhum rascunho da aula foi pedido.
+  expect(calls.some((call) => call.url.startsWith('/api/escola/aulas/'))).toBe(false)
+})
+
+test('C3: o perfil de origem da escola continua com o editor (sem o texto do perfil da família)', async () => {
+  mount({
+    ...lesson,
+    tabletLessonDrafts: 'available',
+    blocks: [
+      {
+        id: 'd2d2d2d2-d2d2-4d2d-8d2d-d2d2d2d2d2d2',
+        kind: 'molda',
+        sortOrder: 1,
+        blockRevision: 'm'.repeat(32),
+        content: { kind: 'molda' },
+      },
+    ],
+  } as unknown as LessonDetailView)
+  await screen.findByRole('button', { name: 'Concluir aula' })
+  expect(screen.queryAllByText(/Com o seu perfil da família/).length).toBe(0)
+})
+
+test('C2: a aula da prova do navegador, com o mesmo BFF falso, vai da parte do texto ao quiz', async () => {
+  // A aula e o BFF falso de `tests/escola-aula-browser.mjs`. Aula sem partes de autor: o player
+  // monta "texto" e "Faça o quiz" (duas partes), e o quiz abre pela apresentação ("Começar!").
+  const { LESSON, schoolTabletApi } = await import('./fixtures/school-tablet-runner.mjs')
+  const posts: { method: string; path: string; session: string | null }[] = []
+  const api = schoolTabletApi(posts)
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), 'http://kids.test')
+      const raw = typeof init?.body === 'string' ? init.body : ''
+      const request = {
+        method: init?.method ?? 'GET',
+        headers: { 'x-sz-session': new Headers(init?.headers).get('x-sz-session') ?? undefined },
+        async *[Symbol.asyncIterator]() {
+          if (raw) yield raw
+        },
+      }
+      return new Promise<Response>((resolve) => {
+        void api(request, url, (body: unknown, status = 200) =>
+          resolve(Response.json(body, { status })),
+        )
+      })
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  mount(LESSON)
+  await waitFor(() =>
+    expect(screen.queryAllByText('O farol acende quando a chave está com você.').length > 0).toBe(
+      true,
+    ),
+  )
+  expect(screen.queryAllByText('Quando o farol acende?').length).toBe(0)
+  fireEvent.click(await screen.findByRole('button', { name: 'Próxima parte' }))
+  await waitFor(() => expect(screen.queryAllByText('Hora do desafio!').length > 0).toBe(true))
+  const concluir = screen.getByRole('button', { name: 'Concluir aula' }) as HTMLButtonElement
+  expect(concluir.disabled).toBe(true)
+  expect(screen.queryAllByText('Passe no quiz da aula para concluir').length > 0).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Começar!' }))
+  await waitFor(() => expect(screen.queryAllByText('Quando o farol acende?').length > 0).toBe(true))
+  // A troca de parte foi gravada pelo BFF do crachá, com a prova da sessão.
+  expect(
+    posts.some(
+      (post) =>
+        post.method === 'POST' &&
+        post.path === `/api/escola/membros/lessons/${AULA}/navigation` &&
+        post.session === SESSAO,
+    ),
+  ).toBe(true)
+  expect(posts.every((post) => post.session === SESSAO)).toBe(true)
+  expect(posts.some((post) => post.path.startsWith('/api/members/'))).toBe(false)
+})
+
+test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, sem o mural, e a galeria fica fechada', async () => {
+  // A aula e as respostas da página de `tests/escola-aula-browser.mjs` (o módulo compartilhado com
+  // o fixture do navegador) na frente do mesmo BFF falso. Antes da correção, o parser dos blocos
+  // recusava o documento Python (sem `index.html`) e o bloco do Estúdio sumia da aula.
+  const { schoolTabletApi } = await import('./fixtures/school-tablet-runner.mjs')
+  const { BLOCO_PYTHON, schoolPythonLesson } = await import(
+    './fixtures/school-tablet-python-lesson'
+  )
+  const { lesson: python, answer } = await schoolPythonLesson(SESSAO)
+  const posts: {
+    method: string
+    path: string
+    session: string | null
+    body?: { subject?: { id?: string } } | null
+  }[] = []
+  const api = schoolTabletApi(posts)
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), 'http://kids.test')
+      const raw = typeof init?.body === 'string' ? init.body : ''
+      const request = {
+        method: init?.method ?? 'GET',
+        headers: { 'x-sz-session': new Headers(init?.headers).get('x-sz-session') ?? undefined },
+        async *[Symbol.asyncIterator]() {
+          if (raw) yield raw
+        },
+      }
+      // Como no navegador: o servidor da prova grava (e responde), e a página responde antes.
+      const recorded = await new Promise<Response>((resolve) => {
+        void api(request, url, (body: unknown, status = 200) =>
+          resolve(Response.json(body, { status })),
+        )
+      })
+      // O endereço do executor como no navegador da prova (`127.0.0.1`): só `https` ou o local.
+      return (await answer(url.pathname, init, 'http://localhost')) ?? recorded
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  // O rascunho local do Estúdio vive no IndexedDB do navegador (aqui, o de mentira).
+  const idb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB'),
+    keyRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange')
+  Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
+  Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
+  try {
+    mount(python)
+    await waitFor(() =>
+      expect(
+        screen.queryAllByText(
+          'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+        ).length > 0,
+      ).toBe(true),
+    )
+    // O bloco do Estúdio está na aula: o texto do mural no lugar do "Compartilhar".
+    await waitFor(() =>
+      expect(
+        screen.queryAllByText('No tablet da escola o jogo não vai para o mural.').length > 0,
+      ).toBe(true),
+    )
+    expect(screen.queryAllByRole('button', { name: /Compartilhar/ }).length).toBe(0)
+    expect(
+      posts.some(
+        (post) =>
+          post.path ===
+            `/api/escola/membros/lessons/${python.id}/blocks/${BLOCO_PYTHON}/studio-context` &&
+          post.session === SESSAO,
+      ),
+    ).toBe(true)
+    expect(posts.every((post) => post.session === SESSAO)).toBe(true)
+    // O ambiente Python sai pelo BFF do crachá e o bloco fica pronto (a mesma régua da prova).
+    const runtime = `/api/escola/membros/lessons/${python.id}/blocks/${BLOCO_PYTHON}/studio-runtime`
+    await waitFor(() => expect(posts.some((post) => post.path === runtime)).toBe(true))
+    const block = () => document.getElementById(`lesson-block-${BLOCO_PYTHON}`)?.textContent ?? ''
+    await waitFor(() => expect(block().includes('Preparando o ambiente Python')).toBe(false))
+    expect(
+      /Não foi possível preparar o ambiente Python|Seu acesso mudou|O ambiente Python mudou/.test(
+        block(),
+      ),
+    ).toBe(false)
+    const asked = posts.find((post) => post.path === runtime)
+    expect(asked?.session).toBe(SESSAO)
+    expect(asked?.body?.subject?.id).toBe(`sz-lesson-studio-${SESSAO}-${BLOCO_PYTHON}`)
+    expect(posts.some((post) => post.path.startsWith('/api/members/'))).toBe(false)
+  } finally {
+    if (idb) Object.defineProperty(globalThis, 'indexedDB', idb)
+    else Reflect.deleteProperty(globalThis, 'indexedDB')
+    if (keyRange) Object.defineProperty(globalThis, 'IDBKeyRange', keyRange)
+    else Reflect.deleteProperty(globalThis, 'IDBKeyRange')
+  }
 })

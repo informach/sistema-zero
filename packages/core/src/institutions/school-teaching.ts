@@ -79,6 +79,12 @@ export interface SchoolLessonCardView {
   refs: SchoolTeachingRefView[]
   completedAt: string | null
   tabletCompletion: boolean
+  /**
+   * C3: a mesma régua para o aluno que entrou no tablet com o perfil da família (o resgate
+   * `link_existing`). O Estúdio, o Pinta e o Molda da aula não guardam no tablet para esse perfil
+   * (a fonte das criações dele segue na conta), então a entrega obrigatória de um deles também fecha.
+   */
+  familyProfileTabletCompletion: boolean
 }
 
 /** Uma atividade da Biblioteca Escolar no catálogo do professor (P3), da revisão publicada. */
@@ -172,9 +178,31 @@ function requiredDelivery(
   return sections.some((section) => section.completion?.blockIds?.includes(block.id as string))
 }
 
+/** Os editores da aula que guardam pelo rascunho canônico do C1 (Estúdio, Pinta e Molda). */
+const SCHOOL_TABLET_LESSON_EDITORS: ReadonlySet<string> = new Set(['studio', 'pinta', 'molda'])
+
+/**
+ * C3: se o bloco é um editor da aula (Estúdio, Pinta ou Molda) que guarda pelo rascunho do C1. A
+ * entrega pela galeria não conta: ela tem a régua própria.
+ */
+export function isSchoolTabletLessonEditor(block: TabletBlock): boolean {
+  const content =
+    typeof block.content === 'object' && block.content !== null
+      ? (block.content as { kind?: unknown; gallery?: unknown })
+      : null
+  const kind = typeof content?.kind === 'string' ? content.kind : block.kind
+  return Boolean(kind && SCHOOL_TABLET_LESSON_EDITORS.has(kind) && !content?.gallery)
+}
+
+/**
+ * `lessonDrafts: 'closed'` (C3): o aluno entrou com o perfil da família (`link_existing`), cuja
+ * fonte das criações ainda é a da conta. No tablet o Estúdio, o Pinta e o Molda da aula não guardam
+ * nem entregam para esse perfil: a entrega obrigatória de um deles também fecha a conclusão.
+ */
 export function schoolTabletCompletion(
   blocks: readonly TabletBlock[],
   sections: readonly TabletSection[],
+  options: { lessonDrafts?: 'open' | 'closed' } = {},
 ): boolean {
   for (const block of blocks) {
     const content =
@@ -185,6 +213,13 @@ export function schoolTabletCompletion(
     if (kind && SCHOOL_TABLET_CLOSED_BLOCKS.has(kind)) return false
     // A galeria (Estúdio ou Pinta com `gallery`) segue fechada ao crachá no C2b.
     if (content?.gallery && requiredDelivery(block, content, sections)) return false
+    if (
+      options.lessonDrafts === 'closed' &&
+      content &&
+      isSchoolTabletLessonEditor(block) &&
+      requiredDelivery(block, content, sections)
+    )
+      return false
   }
   return !sections.some(
     (section) =>
