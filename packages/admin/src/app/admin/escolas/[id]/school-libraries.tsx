@@ -17,6 +17,7 @@ import {
   currentContract,
   libraryOf,
   librarySentence,
+  otherModulesPayload,
   type SchoolTabProps,
   schoolErrorMessage,
 } from '@/lib/schools'
@@ -87,8 +88,8 @@ export function SchoolLibraries({ schoolId, detail, canWrite, onChanged }: Schoo
     setSaving(true)
     try {
       await apiSend(`/api/admin/schools/${schoolId}/contracts/${contract.id}/modules`, 'PUT', {
-        modules:
-          choice === 'none'
+        modules: [
+          ...(choice === 'none'
             ? []
             : [
                 {
@@ -96,7 +97,10 @@ export function SchoolLibraries({ schoolId, detail, canWrite, onChanged }: Schoo
                   allClasses: choice === 'all',
                   classIds: choice === 'all' ? [] : chosen,
                 },
-              ],
+              ]),
+          // As Oficinas do contrato seguem como estão.
+          ...otherModulesPayload(contract, 'biblioteca_escolar'),
+        ],
       })
       toast.success('Bibliotecas salvas.')
       setEditing(false)

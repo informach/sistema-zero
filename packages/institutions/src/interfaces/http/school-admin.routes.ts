@@ -41,6 +41,8 @@ const modulesBody = t.Object({
       module: t.String({ maxLength: 40 }),
       allClasses: t.Boolean(),
       classIds: t.Optional(t.Array(t.String({ maxLength: 64 }), { maxItems: 300 })),
+      // Só no módulo Oficinas: os limites (a régua é do Core, no serviço).
+      workshopLimits: t.Optional(t.Nullable(t.Unknown())),
     }),
     { maxItems: 5 },
   ),
@@ -90,7 +92,8 @@ const emptyBody = t.Optional(t.Object({}))
  * - O contrato: `POST /:id/contracts` (o rascunho, 201), `PATCH /:id/contracts/:contractId`,
  *   `DELETE /:id/contracts/:contractId` (descarta o rascunho; o que já entrou em vigor se encerra),
  *   `POST …/activate`, `POST …/notice` `{noticeOn?}`, `POST …/end` (só em vigor ou em aviso) e
- *   `PUT …/modules` `{modules: [{module, allClasses, classIds?}]}`.
+ *   `PUT …/modules` `{modules: [{module, allClasses, classIds?, workshopLimits?}]}` (as Oficinas
+ *   trazem `workshopLimits`).
  * - As cobranças: `POST /:id/contracts/:contractId/charges` `{kind, month?, dueOn?, pixText?}`
  *   (201), `PATCH /:id/charges/:chargeId` `{pixText?, invoiceStorageKey?, dueOn?}`,
  *   `POST …/paid` `{paidAt?}` e `POST …/cancel`.

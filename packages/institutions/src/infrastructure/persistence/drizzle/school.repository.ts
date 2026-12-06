@@ -306,7 +306,12 @@ async function modulesOf(
     .orderBy(asc(contractModules.module))
   for (const row of rows) {
     const list = out.get(row.contractId) ?? []
-    list.push({ module: row.module, allClasses: row.allClasses, classIds: [...row.classIds] })
+    list.push({
+      module: row.module,
+      allClasses: row.allClasses,
+      classIds: [...row.classIds],
+      ...(row.workshopLimits ? { workshopLimits: row.workshopLimits } : {}),
+    })
     out.set(row.contractId, list)
   }
   return out
@@ -644,12 +649,14 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
             module: module.module,
             allClasses: module.allClasses,
             classIds: [...module.classIds],
+            workshopLimits: module.workshopLimits ?? null,
           })
           .onConflictDoUpdate({
             target: [contractModules.contractId, contractModules.module],
             set: {
               allClasses: module.allClasses,
               classIds: [...module.classIds],
+              workshopLimits: module.workshopLimits ?? null,
               updatedAt: sql`now()`,
             },
           })

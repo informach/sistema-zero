@@ -1,4 +1,4 @@
-import {
+import { type SchoolWorkshopLimits,
   ASSIGNMENT_END_REASONS,
   ASSIGNMENT_FOCUS_SKILLS_MAX,
   ASSIGNMENT_KINDS,
@@ -922,6 +922,8 @@ export const contractModules = institutionsSchema.table(
     allClasses: boolean().notNull().default(false),
     /** Os ids das turmas cobertas, quando não são todas (o serviço confere que são da escola). */
     classIds: jsonb().$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    /** Só no módulo Oficinas: os limites contratados (`SchoolWorkshopLimits`, régua no Core). */
+    workshopLimits: jsonb().$type<SchoolWorkshopLimits>(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
@@ -936,6 +938,11 @@ export const contractModules = institutionsSchema.table(
     check(
       'contract_modules_class_ids_check',
       sql`jsonb_typeof(${t.classIds}) = 'array' and (${t.allClasses} = false or jsonb_array_length(${t.classIds}) = 0)`,
+    ),
+    // Os limites existem só no módulo Oficinas, e ele sempre os tem.
+    check(
+      'contract_modules_workshop_limits_check',
+      sql`(${t.module} = 'oficinas') = (${t.workshopLimits} is not null and jsonb_typeof(${t.workshopLimits}) = 'object')`,
     ),
   ],
 )

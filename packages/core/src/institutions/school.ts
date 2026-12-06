@@ -203,12 +203,110 @@ export function schoolContractEndAfterNotice(
   return endsOn
 }
 
-/** As bibliotecas que a escola contrata à parte, com as turmas cobertas. */
-export const SCHOOL_MODULES = ['biblioteca_escolar'] as const
+/**
+ * Os módulos que a escola contrata à parte, com as turmas cobertas: a Biblioteca Escolar e as
+ * Oficinas (proposta Família, oficinas da escola: módulo do contrato, com o preço do contrato).
+ */
+export const SCHOOL_MODULES = ['biblioteca_escolar', 'oficinas'] as const
 export type SchoolModule = (typeof SCHOOL_MODULES)[number]
 
 export const SCHOOL_MODULE_LABELS: Readonly<Record<SchoolModule, string>> = {
   biblioteca_escolar: 'Biblioteca Escolar',
+  oficinas: 'Oficinas',
+}
+
+/**
+ * Como a escola conduz as oficinas (proposta técnica 08): presencial (até 40, sem mídia), grupo guiado
+ * online (até 8) e sala de aula online (até 40, palco único da professora).
+ */
+export const SCHOOL_WORKSHOP_FORMATS = ['onsite', 'guided_group', 'classroom'] as const
+export type SchoolWorkshopFormat = (typeof SCHOOL_WORKSHOP_FORMATS)[number]
+export const SCHOOL_WORKSHOP_FORMAT_LABELS: Readonly<Record<SchoolWorkshopFormat, string>> = {
+  onsite: 'Presencial',
+  guided_group: 'Grupo guiado online',
+  classroom: 'Sala de aula online',
+}
+/** O teto de alunos por encontro em cada formato. */
+export const SCHOOL_WORKSHOP_FORMAT_MAX_STUDENTS: Readonly<Record<SchoolWorkshopFormat, number>> = {
+  onsite: 40,
+  guided_group: 8,
+  classroom: 40,
+}
+export const SCHOOL_WORKSHOP_MAX_EDUCATORS = 4
+export const SCHOOL_WORKSHOP_MAX_ROOMS = 1
+
+/**
+ * Os limites do módulo Oficinas no contrato: quantas pessoas da escola conduzem (monitores incluídos,
+ * até 4 por unidade), quantas salas ao mesmo tempo (1), quais formatos e quantos alunos por encontro.
+ * O módulo não empresta licença: cada aluno precisa da própria vaga ativa. `endsOn` encerra o módulo
+ * antes do contrato (ausente = vale enquanto o contrato valer).
+ */
+export interface SchoolWorkshopLimits {
+  educatorsPerUnit: number
+  simultaneousRooms: number
+  formats: SchoolWorkshopFormat[]
+  studentsPerEncounter: number
+  endsOn: string | null
+}
+
+/** O motivo da recusa dos limites das oficinas, ou `null`. */
+export function schoolWorkshopLimitsIssue(
+  value: unknown,
+  contract?: { startsOn: string; endsOn: string | null },
+): string | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value))
+    return 'Informe os limites das oficinas.'
+  const limits = value as Record<string, unknown>
+  const known = ['educatorsPerUnit', 'simultaneousRooms', 'formats', 'studentsPerEncounter', 'endsOn']
+  if (Object.keys(limits).some((key) => !known.includes(key)))
+    return 'Informe só os limites das oficinas.'
+  const whole = (n: unknown, min: number, max: number) =>
+    typeof n === 'number' && Number.isInteger(n) && n >= min && n <= max
+  if (!whole(limits.educatorsPerUnit, 1, SCHOOL_WORKSHOP_MAX_EDUCATORS))
+    return `As oficinas têm de 1 a ${SCHOOL_WORKSHOP_MAX_EDUCATORS} educadores por unidade, monitores incluídos.`
+  if (!whole(limits.simultaneousRooms, 1, SCHOOL_WORKSHOP_MAX_ROOMS))
+    return 'Por enquanto, as oficinas têm uma sala por vez.'
+  const formats = limits.formats
+  if (
+    !Array.isArray(formats) ||
+    formats.length === 0 ||
+    new Set(formats).size !== formats.length ||
+    formats.some((format) => !includes(SCHOOL_WORKSHOP_FORMATS, format))
+  )
+    return 'Escolha ao menos um formato de oficina.'
+  const ceiling = Math.max(
+    ...(formats as SchoolWorkshopFormat[]).map((f) => SCHOOL_WORKSHOP_FORMAT_MAX_STUDENTS[f]),
+  )
+  if (!whole(limits.studentsPerEncounter, 1, ceiling))
+    return `Os formatos escolhidos recebem até ${ceiling} alunos por encontro.`
+  const endsOn = limits.endsOn
+  if (endsOn !== null && endsOn !== undefined) {
+    if (typeof endsOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(endsOn))
+      return 'Confira a data de fim das oficinas.'
+    if (contract && (endsOn < contract.startsOn || (contract.endsOn && endsOn > contract.endsOn)))
+      return 'O fim das oficinas fica dentro do contrato.'
+  }
+  return null
+}
+
+/** Os limites como ficam guardados (o fim ausente vira `null`). */
+export function schoolWorkshopLimitsOf(limits: SchoolWorkshopLimits): SchoolWorkshopLimits {
+  return {
+    educatorsPerUnit: limits.educatorsPerUnit,
+    simultaneousRooms: limits.simultaneousRooms,
+    formats: SCHOOL_WORKSHOP_FORMATS.filter((format) => limits.formats.includes(format)),
+    studentsPerEncounter: limits.studentsPerEncounter,
+    endsOn: limits.endsOn ?? null,
+  }
+}
+
+/** O alcance de um formato para estes limites: o teto do formato e o do contrato. */
+export function schoolWorkshopStudentsFor(
+  limits: SchoolWorkshopLimits,
+  format: SchoolWorkshopFormat,
+): number {
+  if (!limits.formats.includes(format)) return 0
+  return Math.min(limits.studentsPerEncounter, SCHOOL_WORKSHOP_FORMAT_MAX_STUDENTS[format])
 }
 
 export function isSchoolModule(value: unknown): value is SchoolModule {
@@ -358,6 +456,8 @@ export interface SchoolContractModuleView {
   allClasses: boolean
   /** As turmas cobertas, quando não são todas. */
   classIds: string[]
+  /** Só no módulo Oficinas: os limites contratados. */
+  workshopLimits?: SchoolWorkshopLimits | null
 }
 
 /** O contrato como a equipe do Sistema Zero o lê (Admin). */

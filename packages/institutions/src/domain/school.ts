@@ -18,6 +18,7 @@ import {
   type SchoolImplantationStepKind,
   type SchoolImplantationStepView,
   type SchoolModule,
+  type SchoolWorkshopLimits,
   type SchoolStaffRole,
   type SchoolYearStatus,
   type SchoolYearView,
@@ -163,6 +164,8 @@ export interface ContractModuleRecord {
   module: SchoolModule
   allClasses: boolean
   classIds: string[]
+  /** Só no módulo Oficinas. */
+  workshopLimits?: SchoolWorkshopLimits | null
 }
 
 export interface ContractRecord {
@@ -520,7 +523,12 @@ export function schoolYearView(record: SchoolYearRecord): SchoolYearView {
 }
 
 export function moduleView(module: ContractModuleRecord): SchoolContractModuleView {
-  return { module: module.module, allClasses: module.allClasses, classIds: [...module.classIds] }
+  return {
+    module: module.module,
+    allClasses: module.allClasses,
+    classIds: [...module.classIds],
+    ...(module.module === 'oficinas' ? { workshopLimits: module.workshopLimits ?? null } : {}),
+  }
 }
 
 /** A turma está coberta pela Biblioteca Escolar do contrato em vigor? */
