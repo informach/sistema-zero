@@ -27,7 +27,7 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Referências de missões/variantes por revisão e evidência Python |
-| Autoria, fonte e observador | Completo47704047900 aprovado na fonte `53c0e4e5ec`:892 testes funcionais,4 PostgreSQL,3 inventário, quatro pacotes tipados e Chromium remoto | Imagem Linux em qualificação; Python semântico, demais destinos e migração ainda impedem promoção |
+| Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
 | Integração/publicação | Não executadas para este motor | Python nativo, contratos de scripts, migração, matriz e imagem exatas |
 
@@ -597,9 +597,26 @@ rejeição antes do build. Não executar entrypoints para descobrir os imports.
 Os contratos foram regerados remotamente em47705129291; os cinco módulos gerados continuam
 idênticos. O perfil corrigido0fefa3133e é
 `5569348fe2a05e9bb6e84db40551d8555310bae9b8674ddd3a8066db56d16ea0`.
-A qualificação completa47705262430 acrescenta tipos do studio-runtime e seus testes à matriz
-anterior, incluindo a declaração ESM do helper nativo. Nova imagem Linux:47705265852.
-Registrar os resultados reais antes de fechar a qualificação da imagem.
+A qualificação completa [47705262430](https://github.com/informach/sistema-zero/actions/runs/47705262430)
+foi aprovada na fonte0fefa3133e:894 testes funcionais,4 PostgreSQL real,3 inventário,
+Core/Studio/Members/Admin/studio-runtime tipados, incluindo o contrato dos testes do executor,
+e os mesmos9 testes Bun nativos/Chromium/CDP (com7 casos CDP internos exigidos).
+A árvore ESM da imagem e sua rejeição quando falta uma dependência compõem os2 novos testes
+funcionais. A imagem [47705265852](https://github.com/informach/sistema-zero/actions/runs/47705265852)
+também foi aprovada na mesma fonte: build Linux, usuário não-root/dependências protegidas,
+validação/templates, cenas regionais com erros autorais, distribuição Python hermética,
+missões/playtest Python e objetivos Three clássicos/Pro com controles negativos e rede
+bloqueada. A imagem foi empacotada somente depois dessas provas, sem credenciais de deploy.
+
+Artefato remoto `studio-runtime-image-0fefa3133eb1e52654a6a17b7f7b0bf3f6745ae4`,
+509.624.741 bytes, digest do ARQUIVO do artefato
+`sha256:4ec78cb4c48e7570260e93f3d9160c2004e5ac6cda55888da270490bf5193ae2`.
+Esse digest não é o ID Docker; o ID da imagem, o SHA da fonte e o perfil estão nos recibos
+internos do artefato. Não baixamos a imagem para o computador da Helena.
+
+O lote está qualificado, mas a solução completa continua sem integração/deploy. Os commits
+posteriores de documentação não mudam os executáveis da fonte0fefa3133e. Na integração futura,
+requalificar a árvore resultante com as outras frentes antes de qualquer promoção.
 Não publicar o consumidor com o executor antigo: a alteração nas sondas exige imagem exata
 qualificada e coordenada com o consumidor antes de qualquer promoção do motor.
 

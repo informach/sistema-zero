@@ -199,3 +199,22 @@ As sondas capturam os vínculos de globais da plataforma antes dos scripts de al
 continuam por CDP; não passam a usar eval/then do jogo. Preparação, cenários, relógios,
 isolamento entre objetivos e respostas esperadas permanecem sob autoridade do host.
 Esses testes comprovam correção funcional; não medem ganho de latência ou a meta de15s.
+
+
+A ampliação [47705262430](https://github.com/informach/sistema-zero/actions/runs/47705262430),
+fonte0fefa3133e, passou em894 testes funcionais,4 PostgreSQL,3 inventário, tipos dos
+cinco pacotes afetados (incluindo o executor e seus testes) e a prova nativa/Chromium/CDP.
+O primeiro build de imagem47704186730 detectou um módulo omitido no COPY do Dockerfile.
+A correção inclui a dependência e um gate que percorre imports ESM nativos dos módulos
+copiados antes de gerar/conferir o perfil, sem executar seus entrypoints. O controle que
+omite a dependência exige rejeição. O fingerprint corrigido é
+`5569348fe2a05e9bb6e84db40551d8555310bae9b8674ddd3a8066db56d16ea0`.
+Essa alteração de empacotamento não muda nenhum tempo da baseline nem cumpre a meta de15s.
+
+
+A imagem corrigida [47705265852](https://github.com/informach/sistema-zero/actions/runs/47705265852)
+foi aprovada na fonte0fefa3133e com o perfil acima. Inclui provas reais de Python/Three,
+clássico/Pro, controles negativos, cenas regionais, usuário não-root, dependências protegidas
+e rede bloqueada. O artefato remoto contém imagem, distribuição e recibos; não foi baixado
+para o computador da Helena e não houve deploy. Aprovação funcional da imagem não substitui
+um novo ensaio de desempenho nem prova que Python já resolve os nomes por papel semântico.
