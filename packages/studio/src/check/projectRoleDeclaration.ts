@@ -14,3 +14,10 @@ export interface ProjectRoleDeclaration {
 export const projectRoleKinds = (
   declaration: ProjectRoleDeclaration,
 ): readonly ProjectSymbolKind[] => declaration.native?.kinds ?? [declaration.kind]
+
+export interface ProjectRoleAlias {
+  declaration: ProjectRoleDeclaration
+  name: string
+  project: unknown
+  native?: JavaScriptRootBinding
+}

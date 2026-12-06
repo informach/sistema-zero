@@ -4,9 +4,10 @@ import {
 } from '@sistemazero/core/learning'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingReferences'
-import type { JavaScriptRootBinding } from './javaScriptBindingConcepts'
+import { coalesceSourceRoleAliases } from './coalesceSourceRoleAliases'
 import {
   type ProjectRoleDeclaration as Declaration,
+  type ProjectRoleAlias,
   projectRoleKinds,
 } from './projectRoleDeclaration'
 import { type ProjectSymbolKind, projectSymbolReferenceFields } from './projectSymbolReferences'
@@ -114,12 +115,7 @@ export function bindInitialProjectSymbolNames(
   const syntax = createProjectSymbolSyntax()
   const original = declarations(reference, syntax),
     current = declarations(project, syntax)
-  const aliases: {
-    declaration: Declaration
-    name: string
-    project: unknown
-    native?: JavaScriptRootBinding
-  }[] = original.map((declaration) => ({
+  const aliases: ProjectRoleAlias[] = original.map((declaration) => ({
     declaration,
     name: declaration.name,
     project: reference,
@@ -176,6 +172,7 @@ export function bindInitialProjectSymbolNames(
       }
     }
   }
+  coalesceSourceRoleAliases(original, aliases, syntax)
   const originalByName = new Map<string, Set<Declaration>>()
   const currentByName = new Map<string, Declaration[]>()
   const currentByRoleType = new Map<string, Declaration[]>()
@@ -230,7 +227,9 @@ export function bindInitialProjectSymbolNames(
   for (const item of current)
     for (const kind of projectRoleKinds(item))
       append(currentByKindName, `${kind}:${item.name}`, item)
-  const nativeMode = [...original, ...current].some((item) => item.native !== undefined)
+  const nativeMode =
+    aliases.some((alias) => alias.native !== undefined) ||
+    current.some((item) => item.native !== undefined)
   const nativeSourceRoles = new Map<ProjectJavaScriptIndex, Map<object, Set<Declaration>>>()
   const nativeCurrentRoles = new Map<ProjectJavaScriptIndex, Map<object, Set<Declaration>>>()
   const nativeRoles = (index: ProjectJavaScriptIndex, source: boolean) => {
