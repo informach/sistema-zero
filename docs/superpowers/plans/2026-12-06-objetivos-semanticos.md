@@ -357,7 +357,8 @@ não equivale a um analisador geral de JavaScript ou Python.
   nomes públicos não são confundidos com as classes locais renomeadas.
 - GREEN focal47684448108 e completo47684448748:724 testes funcionais,4 PostgreSQL e3 de inventário,
   todos os tipos e contratos aprovados. Focal47685019710 acrescentou o caso de namespace e passou
-  em725 testes. A rodada completa dessa última prova ainda precisa da conclusão registrada.
+  em725 testes. A rodada completa47685020480 também passou, com725 testes funcionais,4 PostgreSQL,
+ 3 do inventário, tipos Core/Studio/Members, fronteiras de servidor e perfil exato conferidos.
 
 ### Limites atuais do lote de papéis
 
