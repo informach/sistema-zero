@@ -13,7 +13,7 @@ const frame = (area: string, block: unknown) => ({
   type: `sz_frame_${area}`,
   inputs: { CHILDREN: { block } },
 })
-function fixture(game: string, parameter: string, global?: string, after = false) {
+function fixture(game: string, parameter: string, global?: string, after = false, moved = false) {
   const call = {
     type: 'sz_js_function',
     fields: { NAME: 'mostrar' },
@@ -28,10 +28,14 @@ function fixture(game: string, parameter: string, global?: string, after = false
       css: [],
       extensions: [],
       behavior: {
-        molds: global
-          ? [{ type: 'var', __id: 'global', name: global, value: { type: 'num', value: 0 } }]
-          : [],
+        molds:
+          global && !moved
+            ? [{ type: 'var', __id: 'global', name: global, value: { type: 'bool', value: false } }]
+            : [],
         start: [
+          ...(global && moved
+            ? [{ type: 'var', __id: 'global', name: global, value: { type: 'bool', value: false } }]
+            : []),
           { type: 'var', __id: 'game', name: game, value: { type: 'bool', value: false } },
           {
             type: 'funcDecl',
@@ -49,10 +53,16 @@ function fixture(game: string, parameter: string, global?: string, after = false
     blocksState: {
       blocks: {
         blocks: [
-          ...(global
-            ? [frame('molds', { ...variable(global), next: { block: log(global) } })]
-            : []),
-          frame('start', { ...variable(game), next: { block: call } }),
+          ...(global && !moved ? [frame('molds', variable(global))] : []),
+          frame(
+            'start',
+            global && moved
+              ? {
+                  ...variable(global),
+                  next: { block: { ...variable(game), next: { block: call } } },
+                }
+              : { ...variable(game), next: { block: call } },
+          ),
         ],
       },
     },
@@ -94,9 +104,43 @@ test('local bindings do not leak into a following sibling in the game scope', ()
   ).toBe(true)
 })
 
-test('molds and game bindings are resolved in their own areas, including an unscoped pattern count', () => {
-  const initial = fixture('memoria', 'outro', 'memoria')
+test('distinct model bindings are preserved across editing areas and pattern alternatives', () => {
+  const initial = fixture('memoria', 'outro', 'modelo')
   const actual = fixture('dentro', 'outro', 'fora')
-  expect(evaluateStudioProjectStructure({ ...rule, area: 'molds' }, actual, initial)).toBe(true)
-  expect(evaluateStudioProjectStructure({ ...rule, count: 2 }, actual, initial)).toBe(true)
+  expect(
+    evaluateStudioProjectStructure(
+      {
+        type: 'usesBlock',
+        blockType: 'sz_js_var_create',
+        fields: { NAME: 'modelo' },
+        area: 'molds',
+      },
+      actual,
+      initial,
+    ),
+  ).toBe(true)
+  expect(
+    evaluateStudioProjectStructure(
+      {
+        type: 'usesBlock',
+        blockType: 'sz_js_var_create',
+        fieldOptions: { NAME: ['modelo', 'memoria'] },
+        count: 2,
+      },
+      actual,
+      initial,
+    ),
+  ).toBe(true)
+})
+
+test('moving a declaration between molds and start retains its actual project scope', () => {
+  const initial = fixture('memoria', 'outro', 'modelo')
+  const actual = fixture('dentro', 'outro', 'fora', false, true)
+  expect(
+    evaluateStudioProjectStructure(
+      { type: 'usesBlock', blockType: 'sz_js_var_create', fields: { NAME: 'modelo' } },
+      actual,
+      initial,
+    ),
+  ).toBe(true)
 })
