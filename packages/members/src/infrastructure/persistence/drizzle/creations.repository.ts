@@ -1,7 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
 import {
-  type CanonicalCreationViewer,
-  CanonicalCreationViewerSchema,
   canonicalJson,
   creationStorageKey,
   PINTA_INVENTORY_READER_VERSION,
@@ -25,6 +23,10 @@ import {
   type PintaPaletteTicket,
   pintaPaletteBlobKey,
 } from '@sistemazero/core/creations/pinta-palette-writer'
+import {
+  type CanonicalCreationViewer,
+  CanonicalCreationViewerSchema,
+} from '@sistemazero/core/creations/storage-owner'
 import {
   resolveCreationPartKey,
   StudioSealedPartRefSchema,

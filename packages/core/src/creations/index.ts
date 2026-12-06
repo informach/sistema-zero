@@ -10,6 +10,7 @@ export * from './pinta-projection-geometry'
 export * from './pinta-region-reader'
 export * from './pinta-regions'
 export * from './storage-keys'
-export * from './storage-owner'
+// storage-owner (zod) fica no subcaminho @sistemazero/core/creations/storage-owner: o barril
+// é puro, porque o Arquipélago e o runtime regional dos jogos 2D o carregam.
 export { creativeToolAccessRef } from './tool-access'
 export { encodeOwnedUtf8 } from './utf8'

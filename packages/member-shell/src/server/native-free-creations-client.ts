@@ -1,5 +1,5 @@
 import 'server-only'
-import { type CanonicalCreationViewer, canonicalJson } from '@sistemazero/core/creations'
+import { canonicalJson } from '@sistemazero/core/creations'
 import type {
   FreeToolAccessReadReceipt,
   FreeToolSelection,
@@ -8,6 +8,7 @@ import {
   type PintaPaletteHead,
   PintaPaletteHeadSchema,
 } from '@sistemazero/core/creations/pinta-palette-writer'
+import type { CanonicalCreationViewer } from '@sistemazero/core/creations/storage-owner'
 import {
   type StudioSealedHead,
   StudioSealedHeadSchema,
