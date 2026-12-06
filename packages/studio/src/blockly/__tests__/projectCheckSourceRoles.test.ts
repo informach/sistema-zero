@@ -331,12 +331,23 @@ for (const raw of [false, true]) {
       expect(scripts).toHaveLength(1)
       const realm: Record<string, unknown> = {}
       realm.globalThis = realm
-      new Function('globalThis', scripts[0] ?? '')(realm)
-      const reader = realm[scope] as { get(name: string): { v: unknown } | null }
-      expect(reader.get('possoAbrir')).toEqual({ v: actualValue })
-      expect(
-        prepared.finish(new Map([['one', reader.get('possoAbrir')?.v === false]])).passed,
-      ).toBe(actualValue === false)
+      const timers: ReturnType<typeof setTimeout>[] = []
+      realm.setTimeout = (callback: () => void, delay: number) => {
+        const timer = setTimeout(callback, delay)
+        timers.push(timer)
+        return timer
+      }
+      try {
+        new Function('window', buildLoopGuardRuntime())(realm)
+        new Function('globalThis', '__szLoopTick', scripts[0] ?? '')(realm, realm.__szLoopTick)
+        const reader = realm[scope] as { get(name: string): { v: unknown } | null }
+        expect(reader.get('possoAbrir')).toEqual({ v: actualValue })
+        expect(
+          prepared.finish(new Map([['one', reader.get('possoAbrir')?.v === false]])).passed,
+        ).toBe(actualValue === false)
+      } finally {
+        for (const timer of timers) clearTimeout(timer)
+      }
       expect(JSON.stringify(captured)).toBe(before)
     }
   })
