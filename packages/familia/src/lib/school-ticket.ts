@@ -62,6 +62,8 @@ export const TICKET_ERRORS: Record<string, string> = {
   SCHOOL_LINK_CONFLICT: 'Este perfil já está nesta escola com outro bilhete. Escolha outro perfil.',
   SCHOOL_LINK_PROFILE_UNAVAILABLE:
     'Não foi possível usar este perfil. Escolha outro perfil da sua família.',
+  SCHOOL_PROVISIONAL_HAS_WORK:
+    'O perfil da escola já tem atividades feitas na escola. Para não perder nada, use o perfil da escola.',
   SCHOOL_ACCESS_UNAVAILABLE: 'Não foi possível conferir o acesso agora. Tente novamente.',
   TOO_MANY_REQUESTS: 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.',
   FORBIDDEN: 'Use o bilhete na sua conta do Família.',

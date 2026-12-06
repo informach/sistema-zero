@@ -788,6 +788,12 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
           )
           .limit(1)
         if (taken) return { outcome: 'link_conflict' as const }
+        // Revisão final: o trabalho da escola do provisório (no Members) ficaria preso a ele, porque a
+        // matrícula, os relatórios e o mural leem o perfil de agora. Com trabalho, nada muda: a
+        // família usa o perfil da escola. A pergunta vem aqui, com o aluno e o bilhete travados.
+        if (!input.provisionalHasWork) return { outcome: 'link_unavailable' as const }
+        if (await input.provisionalHasWork(ticket.profileId))
+          return { outcome: 'provisional_has_work' as const }
         profileId = targetId
         // O provisório fica arquivado (sem somar); o crachá passa para o perfil da família e a
         // sessão aberta do provisório acaba.

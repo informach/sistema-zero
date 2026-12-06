@@ -22,6 +22,7 @@ import {
   SchoolDeviceCodeInvalidError,
   SchoolDeviceRequiredError,
   SchoolLinkConflictError,
+  SchoolProvisionalHasWorkError,
   SchoolSessionInvalidError,
   SchoolTicketInvalidError,
   SchoolTicketLockedError,
@@ -93,6 +94,9 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
   let adult: UserAggregate
   let otherAdult: UserAggregate
   let allowLink = true
+  // Revisão final: o trabalho do provisório no Members (dublê: a leitura real é provada no Members).
+  let provisionalHasWork = false
+  let askedWork: string[] = []
   // Cada teste com as suas escolas: o banco é compartilhado entre os testes, sem truncar.
   let SCHOOL_A = randomUUID()
   let SCHOOL_B = randomUUID()
@@ -128,6 +132,12 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
           validUntil: new Date(Date.now() + 1500).toISOString(),
         }),
       },
+      provisionalWork: {
+        hasWork: async (profileId) => {
+          askedWork.push(profileId)
+          return provisionalHasWork
+        },
+      },
     })
 
   beforeAll(async () => {
@@ -152,6 +162,8 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
   })
   beforeEach(async () => {
     allowLink = true
+    provisionalHasWork = false
+    askedWork = []
     SCHOOL_A = randomUUID()
     SCHOOL_B = randomUUID()
     adult = UserAggregate.register({
@@ -596,6 +608,88 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       .from(institutionAccessTickets)
       .where(eq(institutionAccessTickets.registrationId, sibling.registrationId))
     expect(siblingTicket?.state).toBe('pending')
+  })
+
+  test('revisão final: o provisório com trabalho da escola não é ligado; nada é arquivado e assumir segue', async () => {
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    const issued = await badge(student.registrationId)
+    const device = await tablet()
+    const entered = await service().enter({ deviceToken: device, code: issued.code })
+    const target = await legacyChild(adult)
+    provisionalHasWork = true
+    expect(
+      await failure(
+        service().redeemTicket(claimsOf(adult), {
+          code,
+          birthDate: '2016-03-14',
+          mode: 'link_existing',
+          profileId: target,
+        }),
+      ),
+    ).toBeInstanceOf(SchoolProvisionalHasWorkError)
+    expect(askedWork).toEqual([student.profileId])
+    // Nada mudou: o provisório ativo, a matrícula nele, o crachá nele, o bilhete aberto e a sessão viva.
+    const [provisional] = await conn.db
+      .select()
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    expect([provisional?.status, provisional?.accountUserId]).toEqual(['active', null])
+    expect(
+      (
+        await service().resolve({
+          institutionId: SCHOOL_A,
+          registrationIds: [student.registrationId],
+        })
+      ).links,
+    ).toEqual([
+      {
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+        profileId: student.profileId,
+        provisional: true,
+      },
+    ])
+    const [kept] = await conn.db
+      .select({ profileId: institutionBadges.profileId })
+      .from(institutionBadges)
+      .where(eq(institutionBadges.id, issued.badgeId))
+    expect(kept?.profileId).toBe(student.profileId)
+    const [open] = await conn.db
+      .select({ state: institutionAccessTickets.state })
+      .from(institutionAccessTickets)
+      .where(eq(institutionAccessTickets.registrationId, student.registrationId))
+    expect(open?.state).toBe('pending')
+    expect(await issuer().verifyAccessToken(entered.tokens.accessToken)).not.toBeNull()
+    // A família usa o perfil da escola: o mesmo bilhete, o mesmo perfil, com o trabalho dele.
+    askedWork = []
+    expect(
+      await service().redeemTicket(claimsOf(adult), {
+        code,
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      }),
+    ).toEqual({ mode: 'take_provisional', profileId: student.profileId, replay: false })
+    expect(askedWork).toEqual([])
+    // Sem trabalho, ligar segue como antes (o provisório arquiva).
+    provisionalHasWork = false
+    const fresh = await learner()
+    const freshCode = await ticket(fresh.registrationId)
+    const freshTarget = await legacyChild(adult)
+    expect(
+      await service().redeemTicket(claimsOf(adult), {
+        code: freshCode,
+        birthDate: '2016-03-14',
+        mode: 'link_existing',
+        profileId: freshTarget,
+      }),
+    ).toEqual({ mode: 'link_existing', profileId: freshTarget, replay: false })
+    expect(askedWork).toEqual([fresh.profileId])
+    const [archived] = await conn.db
+      .select({ status: profiles.status })
+      .from(profiles)
+      .where(eq(profiles.id, fresh.profileId))
+    expect(archived?.status).toBe('archived')
   })
 
   test('dois resgates ao mesmo tempo: um vence, o outro vê o bilhete usado', async () => {

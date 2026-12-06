@@ -107,6 +107,7 @@ import { createMembersAllowanceGateway } from './infrastructure/gateways/members
 import { createMembersLearnerMaterializationGateway } from './infrastructure/gateways/members-learner-materialization.gateway'
 import { createMembersProfileCapacityGateway } from './infrastructure/gateways/members-profile-capacity.gateway'
 import { createMembersProfileJourneyGateway } from './infrastructure/gateways/members-profile-journey.gateway'
+import { createMembersSchoolProvisionalWorkGateway } from './infrastructure/gateways/members-school-provisional-work.gateway'
 import {
   createGatewayMessagingClient,
   createNullMessagingClient,
@@ -506,6 +507,13 @@ export async function createApplication(env: Env): Promise<Application> {
     tokens: tokenIssuer,
     guardians: familyGuardians,
     guardianAuthority: new DrizzleGuardianAuthorizationRepository(connection.db),
+    // Revisão final: o trabalho da escola do provisório, no Members, perguntado dentro do resgate
+    // (com o aluno travado). O prazo curto cabe na janela da guarda do adulto (até 2 segundos).
+    provisionalWork: createMembersSchoolProvisionalWorkGateway({
+      baseUrl: env.MEMBERS_BASE_URL,
+      admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+      timeoutMs: Math.min(env.MEMBERS_REQUEST_TIMEOUT_MS, 1_500),
+    }),
   })
   const familyMembership = new FamilyMembershipService(
     new DrizzleFamilyMembershipRepository(db, () => crypto.randomUUID()),

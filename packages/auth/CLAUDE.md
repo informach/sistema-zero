@@ -67,6 +67,15 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
 - **Prazo da guarda** no resgate: só em `link_existing` (`authorizationCurrent`, conferido no fim do
   SQL pelo relógio do serviço). O tablet vencido aparece `vencido` na lista. A vaga reservada antes
   de conferir: mais de 10 tablets preparados no mesmo instante do mesmo IP podem receber 429.
+- **⚠️ Ligar só sem trabalho da escola (revisão final):** em `link_existing`, dentro da transação do
+  resgate (aluno e bilhete travados), o Auth pergunta ao Members se o provisório já tem trabalho
+  (`POST /members/internal/kids-journey/school-provisional-work`, credencial da admissão,
+  `createMembersSchoolProvisionalWorkGateway`, prazo de até 1,5 s). Com trabalho: 409
+  `SCHOOL_PROVISIONAL_HAS_WORK`, nada muda (provisório ativo, matrícula, crachá, bilhete e sessão),
+  e o Família oferece usar o perfil da escola (`take_provisional`). Falha da leitura: 503
+  `SCHOOL_ACCESS_UNAVAILABLE`, nunca "sem trabalho". Juntar os dois perfis fica para depois do corte
+  global da fonte das criações. Provas: `tests/unit/school-access.test.ts`,
+  `members-school-provisional-work-gateway` e o caso "revisão final" de `tests/db/school-access.test.ts`.
 - **Quem o resgate aceita** em `link_existing`: o adulto com `organize_activities` na guarda de agora
   (`guardianAuthority.authorize`, a ponte do dono antigo incluída). O Família oferece no bilhete os
   perfis sob guarda com essa permissão, e o serviço das escolas segue a mesma regra na correção da

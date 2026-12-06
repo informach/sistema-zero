@@ -24,6 +24,7 @@ import {
   saoPauloDay,
   schoolWeek,
 } from '@/lib/escola-format'
+import { TICKET_BEFORE_TABLET } from '@/lib/ticket-copy'
 import {
   activityLabel,
   attentionItems,
@@ -585,8 +586,8 @@ export function PassosView({ data, standalone }: { data: UnitData; standalone?: 
             )}
           </section>
           <Tip tone="brand" icon="check">
-            Na primeira aula ninguém precisa de e-mail nem senha: o crachá basta. As famílias fazem
-            o primeiro acesso no tempo delas.
+            Na primeira aula ninguém precisa de e-mail nem senha: o crachá basta.{' '}
+            {TICKET_BEFORE_TABLET}
           </Tip>
           {standalone ? null : (
             <p className="escola-xs escola-sub">

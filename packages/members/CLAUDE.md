@@ -55,6 +55,17 @@ Testes:
 `tests/unit/live-school-workshop.test.ts`, `tests/integration/school-workshops-routes.test.ts` e o
 caso E-5 de `tests/db/live-seat-hold.test.ts`.
 
+## O trabalho da escola do perfil provisório (06/12/2026, revisão final da Escola)
+
+`POST /members/internal/kids-journey/school-provisional-work` (`kids-profile-admission.routes.ts`, a
+credencial da admissão do Auth, sem contexto humano; contrato `SchoolProvisionalWorkRequestSchema`
+no core) responde se o perfil provisório já tem trabalho da escola
+(`DrizzleSchoolProvisionalWorkReader`): o registro canônico do perfil (a admissão do crachá vem antes
+de toda escrita canônica, e o mural exige o objeto canônico da aula) ou a tentativa da Biblioteca
+Escolar (`institution_assignment`). O Auth recusa ligar o perfil da família quando há trabalho. ⚠️
+Escrita nova do crachá fora da admissão precisa entrar nesse leitor. Provas:
+`tests/unit/kids-profile-admission.test.ts` e `tests/db/school-provisional-work.test.ts`.
+
 ## O aceite conjunto da Escola (06/12/2026, lote C5)
 
 `tests/db/school-acceptance.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`, banco novo) encadeia num

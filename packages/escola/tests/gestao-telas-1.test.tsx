@@ -133,6 +133,11 @@ describe('A2: G3 e G4, a Visão da unidade', () => {
       '/alunos/importar',
     )
     expect(screen.getAllByText('27/01, 14h').length).toBeGreaterThan(0)
+    // Revisão final: o guia da implantação manda o bilhete antes da primeira aula no tablet.
+    expect(
+      screen.getByText(/Entregue os bilhetes às famílias antes da primeira aula no tablet\./),
+    ).toBeTruthy()
+    expect(screen.queryByText(/no tempo delas/) === null).toBe(true)
   })
 })
 

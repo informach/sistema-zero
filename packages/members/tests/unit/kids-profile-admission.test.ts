@@ -13,6 +13,7 @@ import type {
   KidsJourneyOwner,
   KidsJourneyPolicyRecord,
 } from '../../src/domain/ports/kids-journey-repository.port'
+import type { SchoolProvisionalWorkReader } from '../../src/domain/ports/school-provisional-work.port'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { kidsProfileAdmissionRoutes } from '../../src/interfaces/http/routes/kids-profile-admission.routes'
@@ -26,6 +27,7 @@ function app(
   published = true,
   institutional: 'mounted' | 'absent' = 'mounted',
   accountRoute: 'family' | 'school_origin' = 'family',
+  schoolProvisionalWork?: SchoolProvisionalWorkReader,
 ) {
   const calls: KidsJourneyOwner[] = []
   const v2Calls: LearnerMaterializationV2Command[] = []
@@ -67,7 +69,7 @@ function app(
       set.status = response.status
       return response.body
     })
-    .use(kidsProfileAdmissionRoutes({ service, admissionToken: expected }))
+    .use(kidsProfileAdmissionRoutes({ service, admissionToken: expected, schoolProvisionalWork }))
   return {
     calls,
     v2Calls,
@@ -250,5 +252,65 @@ describe('C3: admissão do perfil assumido da escola', () => {
     const absent = app(token, true, 'absent')
     expect((await absent.request(command, { 'x-internal-token': token }, path)).status).toBe(202)
     expect(absent.calls).toEqual([])
+  })
+})
+
+describe('revisão final da Escola: o trabalho do perfil provisório', () => {
+  const path = '/school-provisional-work'
+  const profileId = randomUUID()
+  const body = { purpose: 'school_provisional_work_v1', profileId }
+
+  function withWork(hasWork: boolean) {
+    const asked: string[] = []
+    const reader: SchoolProvisionalWorkReader = {
+      async hasWork(id) {
+        asked.push(id)
+        return hasWork
+      },
+    }
+    return { asked, f: app(token, true, 'mounted', 'family', reader) }
+  }
+
+  test('só a credencial dedicada do Auth, sem contexto humano', async () => {
+    const { asked, f } = withWork(true)
+    for (const headers of [
+      {},
+      { 'x-internal-token': 'outra-credencial-qualquer' },
+      { 'x-internal-token': token, authorization: 'Bearer fixture' },
+      { 'x-internal-token': token, 'x-auth-user-id': profileId },
+    ])
+      expect((await f.request(body, headers, path)).status).toBe(401)
+    expect(asked).toEqual([])
+  })
+
+  test('pedido torto não chega ao leitor', async () => {
+    const { asked, f } = withWork(true)
+    for (const wrong of [
+      { profileId },
+      { ...body, purpose: 'institutional_profile_admission_v1' },
+      { ...body, profileId: 'nao-e-uuid' },
+      { ...body, extra: true },
+    ])
+      expect((await f.request(wrong, { 'x-internal-token': token }, path)).status).toBe(400)
+    expect(asked).toEqual([])
+  })
+
+  test('responde o perfil perguntado e se ele tem trabalho da escola', async () => {
+    for (const hasWork of [true, false]) {
+      const { asked, f } = withWork(hasWork)
+      const response = await f.request(body, { 'x-internal-token': token }, path)
+      expect(response.status).toBe(200)
+      expect(response.headers.get('cache-control')).toBe('private, no-store')
+      expect(await response.json()).toEqual({ ...body, hasWork })
+      expect(asked).toEqual([profileId])
+    }
+  })
+
+  test('sem o leitor, 503: o Auth nunca liga o perfil sem a resposta', async () => {
+    const response = await app().request(body, { 'x-internal-token': token }, path)
+    expect(response.status).toBe(503)
+    expect(((await response.json()) as { error?: { code?: string } }).error?.code).toBe(
+      'SCHOOL_ACCESS_UNAVAILABLE',
+    )
   })
 })

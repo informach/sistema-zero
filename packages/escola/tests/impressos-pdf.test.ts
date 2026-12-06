@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, mock, test } from 'bun:test'
-import { PDFDocument } from '@cantoo/pdf-lib'
+import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib'
 
 /**
  * A2, G10: o PDF dos bilhetes (4 por folha A4) e dos crachás (8 por folha) e a rota que emite e
@@ -41,13 +41,14 @@ const shellMock = {
 mock.module('server-only', () => ({}))
 mock.module('@/server/shell', () => shellMock)
 mock.module('../src/server/shell', () => shellMock)
-const { buildPrintPdf, printable, ticketQrContent, ticketAddress } = await import(
-  '../src/server/print-pdf'
-)
+const { buildPrintPdf, printable, ticketQrContent, ticketAddress, ticketValidityLine } =
+  await import('../src/server/print-pdf')
 const { handlePrint, parsePrintRequest, PRINT_ISSUE_BUDGET_MS } = await import(
   '../src/server/print'
 )
-const { ticketSteps } = await import('../src/lib/ticket-copy')
+const { ticketSteps, TICKET_BEFORE_TABLET, TICKET_USE_ONCE } = await import(
+  '../src/lib/ticket-copy'
+)
 
 /** Quantas imagens (os QR) o PDF embute. */
 async function imagesOf(bytes: Uint8Array): Promise<number> {
@@ -318,6 +319,20 @@ describe('o bilhete sem e com a FAMILIA_URL (o /bilhete do Família chegou no lo
     const res = await handlePrint(pedido({ classId: TURMA, tickets: true, badges: false }))
     expect(res.status).toBe(200)
     expect(await imagesOf(new Uint8Array(await res.arrayBuffer()))).toBe(0)
+  })
+
+  test('revisão final: o papel pede o primeiro acesso antes da primeira aula no tablet, numa linha só', async () => {
+    expect(TICKET_USE_ONCE).toBe('Use uma vez só, de preferência antes da primeira aula no tablet.')
+    expect(TICKET_BEFORE_TABLET.includes('—') || TICKET_USE_ONCE.includes('—')).toBe(false)
+    // A linha do prazo cabe ao lado do QR (a coluna do texto do bilhete), no mês mais comprido.
+    const doc = await PDFDocument.create()
+    const font = await doc.embedFont(StandardFonts.Helvetica)
+    const line = printable(font, ticketValidityLine('2027-09-30T03:00:00.000Z'))
+    expect(line).toContain('setembro')
+    expect(line.endsWith(TICKET_USE_ONCE)).toBe(true)
+    expect(font.widthOfTextAtSize(line, 8)).toBeLessThanOrEqual(
+      595.28 - 24 * 2 - 16 * 2 - (104 + 14),
+    )
   })
 
   test('com a FAMILIA_URL (declarada no lote F), o bilhete leva o endereço do /bilhete e o QR', async () => {

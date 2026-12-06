@@ -69,6 +69,21 @@ export class SchoolLinkConflictError extends DomainError {
   }
 }
 
+/**
+ * Revisão final: o perfil que a escola criou já tem trabalho da escola (rascunhos, progresso,
+ * conclusões, jogos no mural ou atividades da biblioteca). Ligar o perfil da família deixaria esse
+ * trabalho preso ao perfil arquivado, então a família usa o perfil da escola. Juntar os dois perfis
+ * fica para depois do corte global da fonte das criações (README da Escola, "Revisão final").
+ */
+export class SchoolProvisionalHasWorkError extends DomainError {
+  readonly code = 'SCHOOL_PROVISIONAL_HAS_WORK'
+  constructor() {
+    super(
+      'O perfil da escola já tem atividades feitas na escola. Para não perder nada, use o perfil da escola.',
+    )
+  }
+}
+
 /** O perfil escolhido pela família não pode ser usado (de outra família, arquivado, da escola). */
 export class SchoolLinkProfileUnavailableError extends DomainError {
   readonly code = 'SCHOOL_LINK_PROFILE_UNAVAILABLE'

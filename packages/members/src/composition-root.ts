@@ -287,6 +287,7 @@ import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
 import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
+import { DrizzleSchoolProvisionalWorkReader } from './infrastructure/persistence/drizzle/school-provisional-work.reader'
 import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
 import { DrizzleSchoolWallSourceReader } from './infrastructure/persistence/drizzle/school-wall-source.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
@@ -2031,6 +2032,7 @@ export async function createApplication(env: Env): Promise<Application> {
     kidsProfileAdmission: {
       service: kidsProfileAdmission,
       admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+      schoolProvisionalWork: new DrizzleSchoolProvisionalWorkReader(db),
     },
     profileCapacity: {
       service: profileCapacity,
