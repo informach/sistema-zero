@@ -9,6 +9,22 @@ concurrency:
   group: objectives-semantic-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  structure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            docs
+            scripts
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - run: bun --no-env-file test --cwd packages/core tests/project-structure.test.ts tests/project-relationships.test.ts tests/section-progression.test.ts
   inventory:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
