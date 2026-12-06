@@ -17,6 +17,7 @@ import {
 } from '../adapters/game2dAdvancedRuntimeBridge'
 import { receiveMultiplayerFrame } from '../bridge/window'
 import type { Game2dMultiplayerPreludeData } from './game2dBootstrap'
+import { createGame2dTouchControls } from './game2dTouchControls'
 
 /** Os mesmos dados preparados do Jogo 2D; os controles saem das regras validadas aqui. */
 export type GameKitMultiplayerPreludeData = Game2dMultiplayerPreludeData
@@ -90,6 +91,7 @@ export function installGameKitMultiplayerBootstrap(
   const rules = checked.value
   const controls = game2dAdvancedControls(rules)
   const document = scope.document
+  const touchControls = createGame2dTouchControls(scope, controls)
   const controller = new AbortController()
   const logError = console.error.bind(console)
   const addWindow = scope.addEventListener.bind(scope),
@@ -109,6 +111,7 @@ export function installGameKitMultiplayerBootstrap(
   }[] = []
   const splice = Array.prototype.splice
   const events: Game2dAdvancedEventTarget = {
+    subscribeControls: touchControls.subscribeControls,
     addEventListener(type, listener) {
       const wrapped: EventListener = (event) => {
         let key: unknown, repeat: unknown
@@ -149,7 +152,11 @@ export function installGameKitMultiplayerBootstrap(
     if (timer !== null) stopInterval(timer)
     timer = null
     controller.abort()
-    owner?.dispose()
+    try {
+      owner?.dispose()
+    } finally {
+      touchControls.dispose()
+    }
   }
   function fail(error: unknown) {
     try {
@@ -212,6 +219,7 @@ export function installGameKitMultiplayerBootstrap(
         signal: controller.signal,
         onError: fail,
         native,
+        onControlsActive: touchControls.setEnabled,
         engine: {
           api: captureApi(exported.value),
           events,

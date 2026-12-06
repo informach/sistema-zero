@@ -29,6 +29,8 @@ export interface Game2dAdvancedAuthoringSessionOptions
   extends Omit<PreparedAuthoringSessionOptions<GameKitEntity>, 'presentation' | 'onConfirmed'> {
   readonly engine: Omit<Game2dAdvancedBridgeOptions, 'presentation'>
   readonly native: GameKitNativePresentation
+  /** Liga os controles de toque junto com os controles da partida. */
+  readonly onControlsActive?: (active: boolean) => void
 }
 
 const applyCaptured = Reflect.apply
@@ -113,6 +115,7 @@ function composeSession(options: Game2dAdvancedAuthoringSessionOptions, claimOpe
         native: options.native,
         rules,
         ownSlot: context.playerSlot,
+        ...(options.onControlsActive ? { onControlsActive: options.onControlsActive } : {}),
         pose(view) {
           const kind = view.presentation.kind
           const size = typeof kind === 'number' ? appearance[kind] : undefined

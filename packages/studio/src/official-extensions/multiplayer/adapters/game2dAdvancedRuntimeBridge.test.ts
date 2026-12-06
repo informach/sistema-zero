@@ -321,3 +321,56 @@ describe('ponte do Jogo 2D Avançado com a fase privada do motor (Etapa 3)', () 
     expect(stopped).toBe(1)
   })
 })
+
+describe('ponte do Jogo 2D Avançado com os controles de toque (Etapa 3)', () => {
+  test('← e → andam, ↑ pula uma vez por toque, A e B são os botões, e o descarte solta', async () => {
+    const window = createGameKitWindow()
+    let touch:
+      | ((event: {
+          control: 'left' | 'right' | 'up' | 'down' | 'primary' | 'secondary'
+          pressed: boolean
+        }) => void)
+      | null = null
+    let unsubscribed = 0
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: {
+        addEventListener: window.events.addEventListener.bind(window.events),
+        removeEventListener: window.events.removeEventListener.bind(window.events),
+        subscribeControls(listener) {
+          touch = listener
+          return () => {
+            unsubscribed++
+          }
+        },
+      },
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: { movement: { action: 'move' }, buttons: ['pass'] },
+    })
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    const press = (
+      control: 'left' | 'right' | 'up' | 'down' | 'primary' | 'secondary',
+      pressed: boolean,
+    ) => touch?.({ control, pressed })
+    press('right', true)
+    press('up', true)
+    press('up', true)
+    press('up', false)
+    press('primary', true)
+    press('secondary', true)
+    press('right', false)
+    expect(inputs.map((input) => [input.action, ...input.values])).toEqual([
+      ['move', 1, 0],
+      ['move', 1, 1],
+      ['pass'],
+      ['move', 0, 0],
+    ])
+    bridge.stop()
+    press('left', true)
+    expect(inputs).toHaveLength(4)
+    bridge.dispose()
+    expect(unsubscribed).toBe(1)
+  })
+})
