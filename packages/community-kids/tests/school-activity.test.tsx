@@ -116,6 +116,12 @@ describe('a atividade da escola (K3)', () => {
     )
     await waitFor(() => expect(has('Versão nova.')).toBe(true))
     expect(has('Da escola · Professora Paula')).toBe(true)
+    // C5: o mural da escola abriu (aceite do C4 e do C5); quem vê segue o canvas do K3.
+    expect(
+      has(
+        'A professora Paula. A turma só vê se você mandar para o mural da escola e a professora aprovar.',
+      ),
+    ).toBe(true)
     expect(has('Testar com e sem a chave')).toBe(true)
     expect(has('Essa aula você termina com a professora: algumas partes só abrem com ela.')).toBe(
       true,

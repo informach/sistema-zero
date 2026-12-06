@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O parser dos blocos da aula não pode sumir com um bloco válido (06/12/2026, C5)
+
+⚠️ `lib/lesson-block-content.ts` (`parseLessonBlock`) devolve `null` para o conteúdo que não
+reconhece, e o bloco some da aula EM SILÊNCIO (em casa e no tablet), com a aula pedindo a entrega
+sem o editor. Já aconteceu duas vezes: o Estúdio com Python (`4527689de4`) e o Pinta com o modelo
+completo da professora (`pinta-lesson-model`, a forma que o Admin publica; `6942a6db25`). As formas
+publicáveis do Pinta são as do core (`isLearningManifest`): o modelo (fora da galeria), o desenho
+legado (`id`, `name`, `kind`) e `null` só na galeria (desenhada antes, por `LessonGalleryDelivery`).
+Formato novo de bloco entra aqui pela régua do core, com teste (`tests/lesson-block-content-pinta.test.ts`).
+Fixture de prova usa só forma publicável (o `null` fora da galeria derrubou `escola-casa-browser.mjs`).
+
 ## O mural da escola no tablet e no Escola (06/12/2026, lote C4)
 
 - `routes/school-wall.ts` (`createSchoolWallRoutes`, montado no `createShell`): o BFF do mural do

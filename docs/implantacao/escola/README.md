@@ -3,8 +3,14 @@
 > **Continuidade, 05/12 — transferência de frente:** o lote técnico de origem/armazenamento,
 > publicação durável e fronteiras nativas foi integrado à staging **local**, com 31/31 jobs
 > aprovados, e encerrado para outra frente continuar, por pedido de Helena. [Estado, CI, merge e retomada](../../plans/2026-12-05-escola-continuity-handoff.md).
-> O tablet completo e o mural ainda não estão liberados. Os relatos dos lotes abaixo são histórico;
-> a pendência de implementação não exige uma nova decisão da coordenação.
+> Os relatos dos lotes abaixo são histórico.
+>
+> **Estado em 06/12, depois do C5 (aceite conjunto):** os cinco itens da passagem (C1 a C5) estão
+> implementados na staging **local**, com o aceite encadeado nas provas por pacote (seção C5). O
+> tablet e o mural da escola **não estão no ar**: falta o CI desta junção, a implantação na ordem
+> da seção C4 e a conferência na staging pelas contas de teste. Nenhuma criança usa o tablet ou o
+> mural antes disso. O que segue só preparado (ferramentas livres do perfil assumido, galeria,
+> Python no mural) está na seção C5, "O que fica".
 
 Frente aberta em 04/12/2026 pela direção (Helena). Duas fontes:
 
@@ -4000,3 +4006,146 @@ pública, o Hub, o remix e os links de jogar seguem fechados ao crachá.
     aprovar um jogo que mudou, e o número da aba igual ao da atenção do P1.
   - A borda leva a rota nova `hub-internal-school-wall-count` junto com as outras do mural. Sem ela,
     a atenção e o número da aba respondem `SCHOOL_WALL_UNAVAILABLE` e as telas dizem em texto.
+
+### C5. Aceite conjunto (commit local)
+
+Quinto e último item da passagem da continuidade. O caminho inteiro do aluno da escola fica provado
+com os mesmos ids, do tablet até a casa, em JavaScript e em Python. Depois disso saem as contenções
+cuja prova agora existe. Não é decisão nova de produto: é o item 5 da passagem.
+
+- **A prova com serviços reais.** A estrutura que sobe serviços de verdade juntos é a da P1-02
+  (`auth/tests/proposta/support/p102-stack.ts`, de outra frente): o Auth no processo do teste e o
+  Members e o Hub em processos próprios. Ela não tem as rotas da escola do Auth, o serviço das
+  escolas nem a borda com o JWT do usuário (o J8 já registrava isso). Escolha: o aceite em provas
+  SQL reais por pacote, encadeadas pelos mesmos ids, mais as provas de navegador com BFF falso. A
+  tabela abaixo diz o que é real e o que é dublê.
+- **Members: o aceite num banco só** (`tests/db/school-acceptance.test.ts`, 7 casos, PostgreSQL
+  real). As composições de produção do C1 ao C4, num banco novo. A vaga é o serviço real do E6
+  (`SchoolAccessService` grava o contrato e as vagas; `SchoolSeatAccess` decide). O Auth é dublê
+  rotulado: a fonte do crachá por sessão (encerrar a sessão fecha a fonte; sessão e perfil
+  trocados são negados) e a sessão do perfil em casa, com os mesmos quadros que o capturador real
+  confere. Os bytes ficam com o BFF.
+  - **JavaScript.** Abrir o curso e a aula sem materializar o perfil. Criar e salvar o rascunho do
+    Estúdio (a reserva admite o perfil, sem conta). Sair: a sessão acaba e a página antiga não lê
+    nem grava. Reabrir noutra sessão, outro dia: o mesmo rascunho, a mesma revisão e o mesmo
+    endereço. A regra real da aula: concluir antes recusa, o quiz antes da entrega é
+    `SECTION_LOCKED`, depois da entrega o quiz errado e o certo, e a conclusão. A fonte do mural na
+    revisão 1. A família resgata: a admissão institucional reaproveita o registro, a âncora e os
+    cinco recibos. Em casa: a aula concluída no tablet aparece concluída, o rascunho é o mesmo
+    (mesmo endereço, a origem da matrícula e a geração), a casa grava a revisão 2 e conclui a aula
+    seguinte no mesmo perfil (o curso conta as duas). Editar em casa muda a fonte do mural: a
+    versão aprovada não abre mais. De volta ao tablet: a revisão de casa, a aula feita em casa, e o
+    tablet grava a revisão 3. Um só dono: o perfil, com a conta criadora nula; a conta e a família
+    da casa não aparecem em nenhuma linha.
+  - **Python.** O ambiente preso à sessão no tablet (o projeto de outra sessão recusa) e ao perfil
+    em casa. O programa da versão 3 salvo, reaberto noutra sessão, entregue e concluído no tablet.
+    Em casa: o mesmo programa no mesmo endereço, o ambiente e a revisão 2, que o tablet lê.
+  - **Troca de aluno no tablet.** O colega no mesmo tablet começa do zero. A página que ficou com a
+    sessão do outro não lê nem grava, nos dois sentidos. Quem volta numa sessão nova acha só o que é
+    seu.
+  - **Licença e sessão vencidas.** A vaga tirada pelo serviço do E6: abrir, quiz, concluir, ler e
+    reservar recusam com `SCHOOL_SEAT_REQUIRED`, sem gravar nem apagar. A família segue em casa no
+    mesmo rascunho. A sessão encerrada recusa. A vaga de volta, numa sessão nova, reabre o mesmo
+    trabalho.
+  - **Origem divergente.** O resgate com outra matrícula, outra escola ou outro nascimento, a casa
+    com outra matrícula atestada e o mesmo perfil num crachá de outra escola recusam com
+    `LEARNER_PROFILE_CONFLICT`, também na leitura. Nada muda.
+  - **Concorrência.** Duas primeiras escritas ao mesmo tempo: um perfil, uma âncora, cinco recibos.
+    O tablet e a casa salvando sobre a mesma revisão: um vence e o outro recebe o conflito (o
+    trabalho dele fica no aparelho). Duas conclusões ao mesmo tempo: uma conclusão gravada.
+  - **Regressões.** O perfil criado pela família recusa o escritor de casa e segue gravando na V1. A
+    cerca recusa o V1 Kids do perfil da escola, e o namespace adulto com o mesmo UUID grava sem mexer
+    no rascunho do aluno.
+- **Serviço das escolas: o aceite do mural** (caso C5 de
+  `tests/application/institution-school-wall.service.test.ts`). O serviço real, com o hub e o
+  Members dublês do arquivo (o hub em memória, com as mesmas regras do SQL). A Ana manda pela aula
+  (repetir devolve o mesmo envio). A professora do 5º B vê o jogo, e a conta da aba é a da atenção
+  do P1. Ela aprova, presa à revisão. O colega do segmento vê e joga a versão aprovada; os anos
+  finais não veem. A Ana edita e o jogo sai do mural (ela vê "mudou"). Ela manda de novo: o envio
+  antigo vira `substituido` e a aprovação não passa. A professora aprova e depois tira, com o motivo
+  que a Ana lê. A Ana retira o envio seguinte.
+- **Achados no caminho (commits próprios).**
+  - `f467f84474`: a prova `escola-casa-browser.mjs` (CI 47626703953) nunca via o bloco do Pinta. O
+    fixture usava `initialAsset: null` fora da galeria, forma que o core não publica e que o parser
+    dos blocos descarta. Agora o fixture usa um desenho legado publicável, o caso em happy-dom da
+    página confere o bloco montado e o pedido do rascunho com as duas provas da sessão, e a prova
+    de navegador espera o botão, o GET e a confirmação gravados (até 90 s cada).
+  - `6942a6db25`: defeito real. O parser dos blocos (`member-shell/lib/lesson-block-content.ts`)
+    recusava o modelo completo da professora (`pinta-lesson-model`, a forma que o Admin publica
+    desde 30/11). O bloco do Pinta sumia da aula em casa e no tablet, com a aula pedindo o envio sem
+    o editor. O modelo passa agora pela régua do core, só fora da galeria.
+- **O que é real e o que é dublê.**
+
+  | Parte | Prova | Como |
+  |---|---|---|
+  | Vaga, admissão, rascunhos, player, Python, resgate, casa e fonte do mural | members `tests/db/school-acceptance.test.ts` | PostgreSQL real, um banco, os mesmos ids; o Auth é dublê |
+  | Tablet, crachá, sessão, bilhete, resgate e origem | auth `tests/db/school-access.test.ts` | PostgreSQL real |
+  | Envio, aprovação presa, substituição, conta e cursor do mural | hub `tests/db/school-wall.test.ts` | PostgreSQL real |
+  | Autoridade de agora do mural e isolamento entre escolas | institutions `tests/db/isolation.test.ts` (caso C4) | PostgreSQL real |
+  | O caminho do mural, do envio à retirada | institutions, caso C5 do serviço | serviço real; hub e Members dublês |
+  | Bytes, tíquetes, endereços e provas da sessão | member-shell, provas dos BFFs | R2 e Members dublês |
+  | Telas do tablet, de casa e do Escola | `escola-*-browser.mjs` (Kids), `mural-turma` e `minhas-turmas` (Escola) | BFF falso, no CI |
+  | Auth, borda, Members, Hub e serviço das escolas juntos por HTTP | nenhuma | não provado (ver Limites) |
+
+- **Contenções retiradas** (a prova agora existe):
+  - O K3 dizia "A turma não vê este trabalho." pela contenção do mural. Agora segue o canvas, com a
+    aprovação: "A turma só vê se você mandar para o mural da escola e a professora aprovar." Prova:
+    `community-kids/tests/school-activity.test.tsx`.
+  - O aviso do topo deste documento e o da passagem diziam que o tablet e o mural não estavam
+    concluídos. Agora dizem o estado de verdade (implementado na staging local, sem implantação).
+  - O gravador antigo do E6 já tinha saído no C2. Nenhum outro portão, cerca ou resposta 503 desta
+    frente ficou para o C5.
+- **O que fica** (contenções que seguem, com o motivo):
+  - O mural de instituição antigo do Hub (lote 17) segue em 503
+    (`HUB_INSTITUTION_AUTHORITY_UNAVAILABLE`). O mural da escola do C4 é outro caminho. Comentários,
+    reações, anexos e notificações não têm fonte de autoridade nem prova. Clínica e parceira
+    continuam fora.
+  - `SCHOOL_PUBLICATION_CLOSED`: o crachá não publica no Mural dos Criadores, na galeria pública,
+    no Hub, no remix nem nos links de jogar. Só no mural da escola, com a aprovação.
+  - `SCHOOL_GALLERY_DELIVERY_CLOSED` e `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`: a galeria escolhe
+    criações das ferramentas livres, que esses perfis não guardam no canônico.
+  - `CREATION_PROFILE_SCHOOL_ORIGIN`: as ferramentas livres do perfil assumido seguem sem guardar na
+    conta. O escritor canônico delas existe só preparado (`NativeFreeCreationsService`, sem rota).
+    Ligar é o corte global da fonte das criações (seis pontos de chamada, ver o C3b).
+  - `tabletLessonDrafts: 'family_profile'`: o crachá do perfil criado pela família segue sem
+    rascunho no tablet e sem mural, até o mesmo corte global.
+  - `SCHOOL_TABLET_CLOSED_BLOCKS`: certificado, "em breve", ação na plataforma, material e galeria
+    obrigatória não concluem no tablet. Também seguem fechados ao crachá a ajuda da aula, o Zappy,
+    a voz, a opinião, o progresso do curso, Minha lista e os downloads.
+  - `SCHOOL_WALL_ONLY_JAVASCRIPT`: Python e Pro não vão ao mural (decisão para depois do C5).
+  - O F7 (família só com a escola) segue sem o mural: a família não lê o mural da escola. Ler pede
+    uma autoridade de responsável sobre o mural, que não existe.
+  - A cerca `creation_profile_origins` (0285) não é contenção: é a proteção permanente contra os
+    gravadores V1 no perfil da escola.
+  - Os consumidores que ainda leem a conta (catálogo, missões, Zappy, liga, ranking, oficina ao
+    vivo, equipe do Pensa, público dos recados da equipe) seguem como no C3.
+- **Provas locais** (um arquivo por vez; Biome nos arquivos mexidos):
+  - members no Postgres local, banco novo: `tests/db/school-acceptance.test.ts` (7 de 7);
+  - institutions: `institution-school-wall.service` (16);
+  - Kids: `school-activity` (5, falhou antes do texto novo), `school-origin-lesson-player` (4, o
+    caso novo falhou sem o fixture novo), `lesson-sections` (59), `copy-sem-travessao` (3),
+    `copy-vocabulario` (7) e `copy-sem-ia` (3); o fixture de `escola-casa-browser.mjs` empacotado
+    com o mesmo `bun build` do executor (o módulo do Pinta e o desenho no pacote); `node --check`;
+  - member-shell: `lesson-block-content-pinta` (3, o caso do modelo falhou sem a correção),
+    `pinta-lesson-read` (10), `pinta-seed` (8) e `pinta-lesson-document` (13).
+- **No CI (não rodou aqui):** `typecheck`, as suítes inteiras, o `next build` e as provas de
+  navegador. O passo "Testes DB members (Postgres real)" roda `tests/db` inteiro, com o aceite
+  novo. A prova `escola-casa-browser.mjs` segue no passo "Kids com escola no tablet".
+- **Limites:**
+  - **Nenhuma prova junta os serviços por HTTP.** O aceite do Members usa o Auth dublê; o do mural
+    usa o hub e o Members dublês; cada serviço tem a própria prova SQL real. Estender a estrutura
+    P1-02 com as rotas da escola do Auth, o serviço das escolas e a borda com JWT fica para a
+    coordenação, antes da implantação.
+  - **O executor e o contêiner Python** (`/v1/check` e a análise da linguagem) não rodam aqui. Ficam
+    para o CI e a staging.
+  - **A revisão confirmada pode pular um número** quando uma reserva é abandonada (a corrida do
+    tablet com a casa). O cliente segue a revisão que o servidor devolve.
+  - Os limites do C1 ao C4 que não saíram acima continuam: as partes do Estúdio com o gzip do
+    aparelho, a retirada dos objetos antigos sem o trabalhador, nenhuma lista de rascunhos, a fonte
+    do Auth a cada pedido, a conferência "envio em dia" pelo índice V1 e as vagas de arte no mural.
+  - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+- **Estado final.** Implementado na staging local: o tablet com o crachá (entrada, player comum,
+  rascunhos, Python, entrega do Pinta), o resgate com a admissão institucional, os rascunhos e o
+  envio do Pinta em casa do perfil assumido, e o mural da escola com a aprovação da professora.
+  Nada disso está no ar. Só preparado, sem rota: as ferramentas livres do perfil assumido. Nenhum
+  texto do Kids, do Família ou do Escola anuncia o que está só preparado.
