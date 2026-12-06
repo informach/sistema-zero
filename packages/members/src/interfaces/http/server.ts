@@ -668,6 +668,8 @@ export function createServer(deps: HttpDeps) {
       ? liveWorkspaceRoutes({
           workspace: deps.liveWorkspace,
           runtime: deps.liveRuntime,
+          // E-7: a educadora do app Escola ajuda pela conferência da delegação de agora.
+          ...(deps.live ? { live: deps.live.live } : {}),
           internalToken: deps.env.INTERNAL_API_TOKEN,
           requireAdminEnabled: deps.env.REQUIRE_ADMIN,
         })

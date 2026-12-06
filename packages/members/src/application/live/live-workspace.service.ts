@@ -305,10 +305,11 @@ export class LiveWorkspaceService {
           initialProject: block.initialProject,
         },
       })
-    const projectKey = liveProjectKey(courseId, {
-      ...block,
-      chain: baseline.configuration.chain ?? null,
-    })
+    const projectKey = liveProjectKey(
+      courseId,
+      { ...block, chain: baseline.configuration.chain ?? null },
+      aggregate.cohort,
+    )
     let access: ReturnType<LiveWorkspaceService['accessIn']> | null = null
     try {
       access = this.accessIn(actor, aggregate, sessionId, learnerId)

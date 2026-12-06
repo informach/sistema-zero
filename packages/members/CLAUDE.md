@@ -33,8 +33,18 @@ volta em `excluded`. Formatos: presencial e sala de aula online até 40, grupo g
   `turnUntil` (`LIVE_CLASSROOM_TURN_MS`, 2 min). A vez vencida não publica áudio
   (`liveTurnActive` em `toMediaAccess`) e sai no próximo heartbeat da professora, com
   `onPermissionsChanged` (a revogação no SFU).
-- ⚠️ Ainda não: a ajuda no projeto da criança pela educadora da escola (rotas do workspace), a
-  medição de 40 conexões (E-10) e as telas do app Escola (E-9).
+**E-7, projetos e ajuda pelo contexto (06/12/2026):**
+- *O projeto é da escola e da turma:* `liveProjectKey(curso, bloco, turma)` prefixa
+  `school:<escola>:cohort:<turma>:` na turma com dono `institution`. A mesma criança no mesmo curso
+  tem projetos separados em casa, na oficina oficial e em cada escola; as turmas oficiais seguem com
+  a chave de antes (nada migra).
+- *A ajuda da educadora do app Escola:* `POST /members/live/school/workspaces/:id/{assistance,
+  cancel-assistance,attach,cursor,return}?sessionId=` (passam pelo curinga `/members/live/*` da
+  borda), com `qualifySchoolEducator(['assist'])` a cada pedido; sem a delegação ou sem o encontro,
+  nada chega ao serviço. O serviço do workspace segue o mesmo (escopo `assist` da turma). A ajuda que
+  a criança pede vai a quem está na turma (`teacherIds`), como nas oficinas oficiais.
+- ⚠️ Ainda não: a ajuda visível ao responsável na turma da escola, a medição de 40 conexões (E-10)
+  e as telas do app Escola (E-9).
 
 Testes:
 `tests/unit/live-school-workshop.test.ts`, `tests/integration/school-workshops-routes.test.ts` e o
