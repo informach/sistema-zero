@@ -365,12 +365,19 @@ export function collectJavaScriptProgramBindings(program: unknown) {
     return { node, roots, names: roots.map(({ name }) => name) }
   })
   const roots = scopes.flatMap(({ roots }) => roots)
+  const rootsByName = new Map<string, JavaScriptRootBinding[]>()
+  for (const root of roots) {
+    const entries = rootsByName.get(root.name) ?? []
+    entries.push(root)
+    rootsByName.set(root.name, entries)
+  }
+  const rootIdentities: ReadonlySet<object> = new Set(roots.map((root) => root.identity))
   const assertComplete = () => {
     if (dynamicScope) throw new ProjectSymbolResolutionError()
   }
   const get = (name: string): Readonly<Binding> => {
     assertComplete()
-    const candidates = roots.filter((root) => root.name === name)
+    const candidates = rootsByName.get(name) ?? []
     if (candidates.length !== 1 || !candidates[0]) throw new ProjectSymbolResolutionError()
     return candidates[0]
   }
@@ -378,6 +385,8 @@ export function collectJavaScriptProgramBindings(program: unknown) {
     scopes,
     roots,
     assertComplete,
+    rootsNamed: (name: string): readonly JavaScriptRootBinding[] => rootsByName.get(name) ?? [],
+    rootIdentities,
     identifierBinding: (node: object): object | undefined => {
       const binding = identities.get(node) ?? declarations.get(node)
       return binding ? identity(binding) : undefined

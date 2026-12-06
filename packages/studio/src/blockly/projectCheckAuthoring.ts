@@ -115,7 +115,7 @@ function structureEvaluation(
   const symbolsFor = () =>
     (symbols ??= bindInitialProjectSymbolNames(project, baseline, references))
   const fieldMatcher = createBlockSymbolFieldMatcher(readableProject(project), symbolsFor)
-  const concept = createProjectConceptSymbolEvaluator(project, symbolsFor)
+  const concept = createProjectConceptSymbolEvaluator(symbolsFor)
   return {
     evaluate: (rule: SectionObjectiveRule) =>
       evaluateStructureWithSymbols(rule, project, baseline, symbolsFor, fieldMatcher, concept),

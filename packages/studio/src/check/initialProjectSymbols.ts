@@ -3,11 +3,19 @@ import {
   ProjectSymbolResolutionError,
 } from '@sistemazero/core/learning'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
-import { generatedJavaScriptIdentifierLookup } from '../generators/js'
 import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingReferences'
-import { SZIRInputSchema } from '../ir/schema'
-import { checkScriptNames } from './instrumentCheckScript'
+import type { JavaScriptRootBinding } from './javaScriptBindingConcepts'
+import {
+  type ProjectRoleDeclaration as Declaration,
+  projectRoleKinds,
+} from './projectRoleDeclaration'
 import { type ProjectSymbolKind, projectSymbolReferenceFields } from './projectSymbolReferences'
+import { createProjectSymbolSyntax, type ProjectJavaScriptIndex } from './projectSymbolSyntax'
+import {
+  type SourceSignatureContext,
+  sourceRoleCategory,
+  sourceRoleSignature,
+} from './sourceRoleSignature'
 
 type Node = Record<string, unknown>
 type Kind = ProjectSymbolKind
@@ -15,15 +23,6 @@ type Scope = 'project'
 type Reference =
   | { source: 'literal'; name: string }
   | { source: 'model'; name: string; scope: Scope }
-interface Declaration {
-  scope: Scope
-  kind: Kind
-  type: string
-  name: string
-  id: string | null
-  field: string
-  node: Node
-}
 const record = (value: unknown): value is Node =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
@@ -31,9 +30,12 @@ const record = (value: unknown): value is Node =>
  * selects a candidate role; it is never evidence that the learner's behavior is correct.
  * Functions' locals cannot replace the enclosing game's objects through a matching ID.
  */
-function declarations(project: unknown): Declaration[] {
-  if (!record(project) || project.bridgeCodeAhead === true || !record(project.ir)) return []
-  const ir = project.ir
+function declarations(
+  project: unknown,
+  syntax: ReturnType<typeof createProjectSymbolSyntax>,
+): Declaration[] {
+  if (!record(project) || project.bridgeCodeAhead === true || project.kind === 'pro') return []
+  const ir = record(project.ir) ? project.ir : {}
   const roots: { scope: Declaration['scope']; body: unknown }[] = record(ir.behavior)
     ? [
         { scope: 'project', body: ir.behavior.molds },
@@ -69,48 +71,33 @@ function declarations(project: unknown): Declaration[] {
         id: typeof node.__id === 'string' && node.__id.length > 0 ? node.__id : null,
         field,
         node,
+        project,
+      })
+    }
+  }
+  if (syntax.sourceRootsNeeded(project)) {
+    const represented = new Set(result.map((item) => syntax.compiled(project)(item.name)))
+    for (const native of syntax.index(project).roots) {
+      if (represented.has(native.name)) continue
+      const kind = native.kinds.includes('class')
+        ? 'class'
+        : native.kinds.includes('function')
+          ? 'function'
+          : 'variable'
+      result.push({
+        scope: 'project',
+        kind,
+        type: kind === 'function' ? 'funcDecl' : kind === 'class' ? 'classDecl' : 'var',
+        name: native.name,
+        id: null,
+        field: 'name',
+        node: native.definition?.node ?? {},
+        project,
+        native,
       })
     }
   }
   return result
-}
-
-/** Parse once, within the same finite analysis budget, before asking the compiler for names. */
-function emittedNames(project: unknown) {
-  if (!record(project) || !record(project.ir)) throw new ProjectSymbolResolutionError()
-  const pending: { value: unknown; depth: number }[] = [{ value: project.ir, depth: 0 }]
-  let remaining = 200_000,
-    chars = 2_000_000
-  while (pending.length) {
-    const entry = pending.pop()
-    if (!entry) continue
-    if (--remaining < 0 || entry.depth > 64) throw new ProjectStructureAnalysisLimitError()
-    if (typeof entry.value === 'string') {
-      chars -= entry.value.length
-      if (chars < 0) throw new ProjectStructureAnalysisLimitError()
-    } else if (typeof entry.value === 'object' && entry.value !== null) {
-      for (const value of Object.values(entry.value)) {
-        if (pending.length >= remaining) throw new ProjectStructureAnalysisLimitError()
-        pending.push({ value, depth: entry.depth + 1 })
-      }
-    }
-  }
-  const parsed = SZIRInputSchema.safeParse(project.ir)
-  if (!parsed.success) throw new ProjectSymbolResolutionError()
-  const lookup = generatedJavaScriptIdentifierLookup(
-    'behavior' in parsed.data ? { behavior: parsed.data.behavior } : { statements: parsed.data.js },
-  )
-  // Runtime reads the captured source file. A stale IR must not supply an absent binding.
-  const observed =
-    record(project.files) && typeof project.files['script.js'] === 'string'
-      ? new Set(checkScriptNames(project.files['script.js']))
-      : undefined
-  return (name: string) => {
-    const identifier = lookup(name)
-    if (identifier && observed && !observed.has(identifier))
-      throw new ProjectSymbolResolutionError()
-    return identifier
-  }
 }
 
 /** Resolve only a declaration whose provenance is unambiguous. No source text,
@@ -124,11 +111,20 @@ export function bindInitialProjectSymbolNames(
   witnesses: readonly unknown[] = [],
 ) {
   if (witnesses.length > 2) throw new ProjectStructureAnalysisLimitError()
-  const original = declarations(reference),
-    current = declarations(project)
-  const aliases: { declaration: Declaration; name: string; project: unknown }[] = original.map(
-    (declaration) => ({ declaration, name: declaration.name, project: reference }),
-  )
+  const syntax = createProjectSymbolSyntax()
+  const original = declarations(reference, syntax),
+    current = declarations(project, syntax)
+  const aliases: {
+    declaration: Declaration
+    name: string
+    project: unknown
+    native?: JavaScriptRootBinding
+  }[] = original.map((declaration) => ({
+    declaration,
+    name: declaration.name,
+    project: reference,
+    native: declaration.native,
+  }))
   const rolesByName = new Map<string, Declaration[]>()
   const rolesByOrigin = new Map<string, Declaration[]>()
   const identity = (item: Declaration) =>
@@ -139,7 +135,7 @@ export function bindInitialProjectSymbolNames(
     index.set(key, entries)
   }
   const addRole = (item: Declaration) => {
-    append(rolesByName, `${item.kind}:${item.name}`, item)
+    for (const kind of projectRoleKinds(item)) append(rolesByName, `${kind}:${item.name}`, item)
     if (item.id) append(rolesByOrigin, identity(item), item)
   }
   for (const item of original) addRole(item)
@@ -151,7 +147,7 @@ export function bindInitialProjectSymbolNames(
       (record(witness) && witness.bridgeCodeAhead === true)
     )
       throw new ProjectSymbolResolutionError()
-    for (const declaration of declarations(witness)) {
+    for (const declaration of declarations(witness, syntax)) {
       const named = rolesByName.get(`${declaration.kind}:${declaration.name}`) ?? []
       const origins = declaration.id ? (rolesByOrigin.get(identity(declaration)) ?? []) : []
       const role =
@@ -161,12 +157,22 @@ export function bindInitialProjectSymbolNames(
             ? named[0]
             : undefined
       if (role) {
-        aliases.push({ declaration: role, name: declaration.name, project: witness })
+        aliases.push({
+          declaration: role,
+          name: declaration.name,
+          project: witness,
+          native: declaration.native,
+        })
         if (!named.length) append(rolesByName, `${declaration.kind}:${declaration.name}`, role)
       } else {
         original.push(declaration)
         addRole(declaration)
-        aliases.push({ declaration, name: declaration.name, project: witness })
+        aliases.push({
+          declaration,
+          name: declaration.name,
+          project: witness,
+          native: declaration.native,
+        })
       }
     }
   }
@@ -187,13 +193,16 @@ export function bindInitialProjectSymbolNames(
     }
   }
   for (const alias of aliases) {
-    const key = `${alias.declaration.kind}:${alias.name}`
-    const entries = originalByName.get(key) ?? new Set<Declaration>()
-    entries.add(alias.declaration)
-    originalByName.set(key, entries)
+    for (const kind of alias.native?.kinds ?? projectRoleKinds(alias.declaration)) {
+      const key = `${kind}:${alias.name}`
+      const entries = originalByName.get(key) ?? new Set<Declaration>()
+      entries.add(alias.declaration)
+      originalByName.set(key, entries)
+    }
   }
   for (const item of current) {
-    append(currentByRoleType, JSON.stringify([item.scope, item.kind, item.type]), item)
+    for (const kind of projectRoleKinds(item))
+      append(currentByRoleType, JSON.stringify([item.scope, kind, item.type]), item)
     const nameKey = item.name
     const named = currentByName.get(nameKey) ?? []
     named.push(item)
@@ -218,7 +227,64 @@ export function bindInitialProjectSymbolNames(
     remainingChars = 2_000_000
   const roleIds = new Map(original.map((declaration, index) => [declaration, index]))
   const currentByKindName = new Map<string, Declaration[]>()
-  for (const item of current) append(currentByKindName, `${item.kind}:${item.name}`, item)
+  for (const item of current)
+    for (const kind of projectRoleKinds(item))
+      append(currentByKindName, `${kind}:${item.name}`, item)
+  const nativeMode = [...original, ...current].some((item) => item.native !== undefined)
+  const nativeSourceRoles = new Map<ProjectJavaScriptIndex, Map<object, Set<Declaration>>>()
+  const nativeCurrentRoles = new Map<ProjectJavaScriptIndex, Map<object, Set<Declaration>>>()
+  const nativeRoles = (index: ProjectJavaScriptIndex, source: boolean) => {
+    const cache = source ? nativeSourceRoles : nativeCurrentRoles
+    let known = cache.get(index)
+    if (known) return known
+    known = new Map()
+    const entries = source
+      ? aliases
+      : current.map((declaration) => ({
+          declaration,
+          project,
+          name: declaration.name,
+          native: declaration.native,
+        }))
+    for (const entry of entries) {
+      if (syntax.index(entry.project) !== index) continue
+      const root = syntax.root(entry.project, entry.name, entry.native)
+      const roles = known.get(root.identity) ?? new Set<Declaration>()
+      roles.add(entry.declaration)
+      known.set(root.identity, roles)
+    }
+    cache.set(index, known)
+    return known
+  }
+  const sourceContext = (
+    source: boolean,
+    reverse: ReadonlyMap<Declaration, Declaration>,
+  ): SourceSignatureContext => ({
+    syntax,
+    spend: (depth, text) => {
+      if (--remaining < 0 || depth > 64) throw new ProjectStructureAnalysisLimitError()
+      if (text) {
+        remainingChars -= text.length
+        if (remainingChars < 0) throw new ProjectStructureAnalysisLimitError()
+      }
+    },
+    role: (index, identity) => {
+      const roles = nativeRoles(index, source).get(identity)
+      if (roles?.size !== 1) return undefined
+      const item = roles.values().next().value
+      const role = item && (source ? item : reverse.get(item))
+      return role ? roleIds.get(role) : undefined
+    },
+  })
+  const categories = new Map<Declaration, string>()
+  const category = (item: Declaration) => {
+    let known = categories.get(item)
+    if (!known) {
+      known = sourceRoleCategory(item, sourceContext(true, new Map()))
+      categories.set(item, known)
+    }
+    return known
+  }
   const sourceSignatures = new Map<Declaration, string | undefined>()
   const currentSignatures = new Map<Declaration, string>()
   const signature = (
@@ -226,9 +292,14 @@ export function bindInitialProjectSymbolNames(
     source: boolean,
     reverse: ReadonlyMap<Declaration, Declaration>,
   ): string | undefined => {
-    if (declaration.kind !== 'variable') return undefined
+    if (!nativeMode && declaration.kind !== 'variable') return undefined
     const cache = source ? sourceSignatures : currentSignatures
     if (cache.has(declaration)) return cache.get(declaration)
+    if (nativeMode) {
+      const result = sourceRoleSignature(declaration, sourceContext(source, reverse))
+      if (source || result !== undefined) cache.set(declaration, result)
+      return result
+    }
     let supported = true
     const canonical = (value: unknown, depth: number): unknown => {
       if (--remaining < 0 || depth > 64) throw new ProjectStructureAnalysisLimitError()
@@ -329,21 +400,39 @@ export function bindInitialProjectSymbolNames(
     }
     for (const [key, sources] of sourcesBySignature)
       bindUnique(sources, candidatesBySignature.get(key))
-    // A unique remaining kind/type is only a candidate, including another function
-    // implementation. The authored structure and actual execution still decide.
-    const byType = (items: readonly Declaration[]) => {
+    // Unique categories/kinds select candidates; only actual checks can approve them.
+    const byFamily = (items: readonly Declaration[], coarse: boolean) => {
       const index = new Map<string, Declaration[]>()
       for (const item of items)
-        append(index, JSON.stringify([item.scope, item.kind, item.type]), item)
+        for (const kind of projectRoleKinds(item))
+          append(
+            index,
+            JSON.stringify([
+              item.scope,
+              kind,
+              nativeMode ? (coarse ? '*' : category(item)) : item.type,
+            ]),
+            item,
+          )
       return index
     }
-    const bySourceType = byType(original.filter((item) => !matches.has(item)))
-    const byCurrentType = byType(current.filter((item) => !claimed.has(item)))
-    for (const [key, sources] of bySourceType) bindUnique(sources, byCurrentType.get(key))
+    for (const coarse of nativeMode ? [false, true] : [false]) {
+      const bySourceType = byFamily(
+        original.filter((item) => !matches.has(item)),
+        coarse,
+      )
+      const byCurrentType = byFamily(
+        current.filter((item) => !claimed.has(item)),
+        coarse,
+      )
+      for (const [key, sources] of bySourceType) bindUnique(sources, byCurrentType.get(key))
+    }
   }
   const referenceFor = (name: string, kind: Kind): Reference => {
     const available = originalByName.get(`${kind}:${name}`)
     if (!available?.size) return { source: 'literal', name }
+    if (record(project) && project.bridgeCodeAhead === true)
+      throw new ProjectSymbolResolutionError()
     // Molds and start share the same generated project-run lexical scope.
     // Editing areas are provenance, not separate JavaScript namespaces.
     if (available.size !== 1) throw new ProjectSymbolResolutionError()
@@ -357,42 +446,42 @@ export function bindInitialProjectSymbolNames(
     return result.name
   }
   let originalEmitted: Map<string, Declaration[]> | undefined
-  let currentEmitted: ReturnType<typeof emittedNames> | undefined
   const emitted = (name: string, kind: 'variable' | 'function') => {
     if (!original.length) return name
     if (!originalEmitted) {
-      const lookups = new Map<unknown, ReturnType<typeof emittedNames>>()
       originalEmitted = new Map()
       for (const alias of aliases) {
-        const declaration = alias.declaration
-        if (declaration.kind === 'class') continue
-        let lookup = lookups.get(alias.project)
-        if (!lookup) {
-          lookup = emittedNames(alias.project)
-          lookups.set(alias.project, lookup)
+        const identifier = syntax.identifier(alias.project, alias.name, alias.native)
+        for (const kind of alias.native?.kinds ?? projectRoleKinds(alias.declaration)) {
+          const key = `${kind}:${identifier}`
+          const entries = originalEmitted.get(key) ?? []
+          if (!entries.includes(alias.declaration)) entries.push(alias.declaration)
+          originalEmitted.set(key, entries)
         }
-        const identifier = lookup(alias.name)
-        if (!identifier) throw new ProjectSymbolResolutionError()
-        const key = `${declaration.kind}:${identifier}`
-        const entries = originalEmitted.get(key) ?? []
-        if (!entries.includes(declaration)) entries.push(declaration)
-        originalEmitted.set(key, entries)
       }
     }
-    const sources = originalEmitted.get(`${kind}:${name}`) ?? []
-    if (!sources.length) return name // Explicit APIs and bindings absent from the model.
+    const sources =
+      kind === 'variable'
+        ? [
+            ...new Set(
+              ['variable', 'function', 'class'].flatMap(
+                (kind) => originalEmitted?.get(`${kind}:${name}`) ?? [],
+              ),
+            ),
+          ]
+        : (originalEmitted.get(`${kind}:${name}`) ?? [])
+    if (!sources.length) return name
     if (sources.length !== 1 || !sources[0]) throw new ProjectSymbolResolutionError()
+    if (record(project) && project.bridgeCodeAhead === true)
+      throw new ProjectSymbolResolutionError()
     const matched = matches.get(sources[0])
     if (!matched) throw new ProjectSymbolResolutionError()
-    currentEmitted ??= emittedNames(project)
-    const identifier = currentEmitted(matched.name)
-    if (!identifier) throw new ProjectSymbolResolutionError()
-    return identifier
+    return syntax.identifier(project, matched.name, matched.native)
   }
   const conceptReference = (name: string, kind: 'variable' | 'function') => {
     const available = originalByName.get(`${kind}:${name}`)
     if (!available?.size) return { source: 'literal' as const }
-    if (!record(project) || project.bridgeCodeAhead === true || !record(project.ir))
+    if (!record(project) || project.bridgeCodeAhead === true)
       throw new ProjectSymbolResolutionError()
     if (available.size !== 1) throw new ProjectSymbolResolutionError()
     const source = available.values().next().value
@@ -401,19 +490,29 @@ export function bindInitialProjectSymbolNames(
     if (!matched) {
       // A not-yet-created concept is an ordinary missing objective. Multiple
       // viable roles remain a technical ambiguity; never choose by spelling.
-      const candidates =
-        currentByRoleType.get(JSON.stringify([source.scope, source.kind, source.type])) ?? []
-      if (!candidates.some((item) => !claimed.has(item))) return { source: 'absent' as const }
+      const candidates = nativeMode
+        ? current.filter((item) => projectRoleKinds(item).includes(kind))
+        : (currentByRoleType.get(JSON.stringify([source.scope, source.kind, source.type])) ?? [])
+      if (!candidates.some((item) => !claimed.has(item))) {
+        // Prove absence from the current native source, including rawJS and hoisted var.
+        syntax.index(project).assertComplete()
+        return { source: 'absent' as const }
+      }
       throw new ProjectSymbolResolutionError()
     }
-    currentEmitted ??= emittedNames(project)
-    const identifier = currentEmitted(matched.name)
-    if (!identifier) throw new ProjectSymbolResolutionError()
-    return { source: 'model' as const, identifier }
+    const identifier = syntax.identifier(project, matched.name, matched.native)
+    const baselineAlias = source.native
+      ? aliases.find((alias) => alias.declaration === source && alias.project === reference)
+      : undefined
+    const baseline = baselineAlias
+      ? syntax.root(reference, baselineAlias.name, baselineAlias.native)
+      : undefined
+    return { source: 'model' as const, identifier, baseline }
   }
   return {
     reference: referenceFor,
     conceptReference,
+    concepts: () => syntax.index(project),
     currentScope: (name: string): Scope | undefined => {
       const available = currentByName.get(name) ?? []
       if (available.length > 1) throw new ProjectSymbolResolutionError()
