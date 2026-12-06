@@ -1,3 +1,5 @@
+import type { SubjectDomain } from '@sistemazero/core/subject-domain-origin'
+import { sql } from 'drizzle-orm'
 import { CreationSubjectGenerationConflictError } from '../../../domain/creations/creation-subject-generation.errors'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import {
@@ -7,14 +9,16 @@ import {
 import type { Database } from './db'
 import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
+import { requireSubjectDomainOriginOn } from './subject-domain-origin'
 import { hasUnanchoredSubjectHistoryOn } from './unanchored-subject-history'
 
 /** Chamar depois de conta/perfil/quota em escrita; leitura não cria/adota âncoras ou perfis. */
 export async function qualifyCreationSubjectGeneration(
-  tx: Pick<Database, 'execute'>,
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
   context: LearningCreationContext,
   write: boolean,
   budget: LearningStorageSqlBudget,
+  domain: SubjectDomain = 'creations',
 ) {
   context.assertCurrent()
   const identity = context.identity,
@@ -30,7 +34,17 @@ export async function qualifyCreationSubjectGeneration(
     if (row.origin !== owner.accountId || row.birth !== birth || row.hashValid !== true)
       throw new CreationSubjectGenerationConflictError()
     context.assertCurrent()
-    return
+    await beforeSql()
+    const [review] = await tx.execute<{ present: boolean }>(sql`select exists(
+      select 1 from members.subject_domain_review_receipts
+      where subject_kind=${identity.kind} and subject_id=${owner.userId}::uuid
+        and disposition='confirmed_for_generation') as present`)
+    if (review?.present) {
+      // A revisão de um domínio não adota silenciosamente o histórico dos demais.
+      await requireSubjectDomainOriginOn(tx, context, domain, budget)
+      return true
+    }
+    return false
   }
   // A primeira âncora é posterior à verificação em ambos os modos. Uma âncora de
   // criações não pode servir para adotar carteira/conquistas/estado privado antigos.
@@ -57,4 +71,5 @@ export async function qualifyCreationSubjectGeneration(
       throw new CreationSubjectGenerationConflictError()
   }
   context.assertCurrent()
+  return false
 }
