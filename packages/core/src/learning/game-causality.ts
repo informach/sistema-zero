@@ -677,6 +677,7 @@ export function evaluatesGameCausality(rule: GameCausalityRule, project: unknown
 export function isGameCausalityRule(rule: Record<string, unknown>): boolean {
   return (
     rule.type === 'gameCausality' &&
+    typeof rule.actor === 'string' &&
     isJavaScriptIdentifier(rule.actor) &&
     rule.actor.length <= 100 &&
     GAME_CAUSALITY_STEPS.includes(rule.step as GameCausalityStep)

@@ -505,6 +505,7 @@ export function isSectionCompletion(v: unknown): v is SectionCompletion {
         case 'changedGamePosition':
           return (
             ['2d', '3d'].includes(String(c.rule.dimension)) &&
+            typeof c.rule.object === 'string' &&
             isJavaScriptIdentifier(c.rule.object) &&
             c.rule.object.length <= 100 &&
             Array.isArray(c.rule.initial) &&
@@ -515,7 +516,7 @@ export function isSectionCompletion(v: unknown): v is SectionCompletion {
           return (
             ['2d', '3d'].includes(String(c.rule.dimension)) &&
             [c.rule.actor, c.rule.item, c.rule.destination].every(
-              (v) => isJavaScriptIdentifier(v) && v.length <= 100,
+              (v) => typeof v === 'string' && isJavaScriptIdentifier(v) && v.length <= 100,
             )
           )
         case 'gameCausality':
