@@ -33,6 +33,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const f = journeyHistoryReviewFixture()
       const db = database.connection.db
       await db.insert(gamificationProfiles).values({
+        id: randomUUID(),
         userId: f.id,
         accountId: f.id,
         audience: 'adult',
