@@ -218,14 +218,11 @@ test('native function calls honor local shadowing and syntactic binding identity
 
 test('a newer Bridge revision remains unavailable and does not reuse its old IR roles', () => {
   const reference = source('let memoria = false;')
-  expect(() =>
-    grade(
-      {
-        ...blocks([{ type: 'var', name: 'memoria', value: { type: 'bool', value: false } }]),
-        bridgeCodeAhead: true,
-      },
-      reference,
-      valueRule('memoria', false),
-    ),
-  ).toThrow(ProjectSymbolResolutionError)
+  const current = {
+    ...blocks([{ type: 'var', name: 'memoria', value: { type: 'bool', value: false } }]),
+    bridgeCodeAhead: true,
+  }
+  expect(() => grade(current, reference, valueRule('memoria', false))).toThrow(
+    ProjectSymbolResolutionError,
+  )
 })
