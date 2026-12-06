@@ -74,6 +74,16 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
 - **A sessão do crachá nas rotas de perfil:** `gatewayKidsContextFromHeaders` devolve
   `{kind:'school'}`; `profiles.routes.ts` recusa esse contexto em todas as rotas
   (`KIDS_CONTEXT_FORBIDDEN`), porque o `x-auth-user-id` dele é o perfil do aluno, sem conta.
+- **⚠️ O crachá e a conta (revisão final):** `GET /auth/me` é público na borda (a política do Kids
+  não roda) e lia a conta pelo `sub`. O perfil-padrão antigo tem o id da conta, então o crachá dele
+  entregava a ficha do responsável. `auth.routes.ts` recusa `kids.kind === 'school'` com 403
+  `KIDS_CONTEXT_FORBIDDEN` no `GET /auth/me` e no `requireBearer` (`PATCH /auth/me`,
+  `/auth/me/password`); a sessão adulta do Kids (`parent`) segue lendo a própria conta. As outras
+  rotas públicas com Bearer já recusavam: desktop e operações da equipe (`claims.kids`), step-up,
+  aparelhos do Kids e bilhete (`guardianSessionFromClaims` nulo para `school`), autoedição do aluno
+  (só `student`). Rota pública nova que leia a conta pelo `sub` precisa da mesma recusa. Prova:
+  `tests/integration/http-server.test.ts` ("a sessão do crachá da escola nunca lê nem escreve a
+  conta").
 - Provas: `tests/db/school-access.test.ts` (`TEST_DATABASE_URL`, banco com "test"; inclui as
   corridas das tentativas, o teto do plano, o arquivamento, a volta e a purga) e
   `tests/unit/school-access.test.ts`.

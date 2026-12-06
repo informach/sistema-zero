@@ -92,6 +92,7 @@ import type { UserRole } from '../../src/domain/user/user.role'
 import type { UserStatus } from '../../src/domain/user/user.status'
 import { Email } from '../../src/domain/value-objects/email'
 import type { Env } from '../../src/infrastructure/config/env'
+import type { JoseTokenIssuerOptions } from '../../src/infrastructure/security/jose-token-issuer'
 import { createServer, type HttpDeps } from '../../src/interfaces/http/server'
 import {
   FakeMessagingClient,
@@ -174,6 +175,8 @@ function buildApp(
     learnerLegacyAccessOrigin?: HttpDeps['learnerLegacyAccessOrigin']
     pensaParticipantFacts?: HttpDeps['pensaParticipantFacts']
     adultRemovalRecovery?: HttpDeps['adultRemovalRecovery']
+    /** A conferência da sessão Kids (no Auth real, o banco). Sem ela, todo token Kids cai. */
+    validateKidsSession?: JoseTokenIssuerOptions['validateKidsSession']
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -192,7 +195,7 @@ function buildApp(
   const resetTokens = new InMemoryPasswordResetTokenRepository()
   const otpCodes = new InMemoryOtpCodeRepository()
   const messaging = new FakeMessagingClient()
-  const tokenIssuer = testTokenIssuer()
+  const tokenIssuer = testTokenIssuer(900, { validateKidsSession: opts.validateKidsSession })
   const authTokens = new AuthTokenService(tokenIssuer, refreshTokens, {
     refreshTtlDays: 30,
     impersonationRefreshTtlSeconds: 7200,
@@ -801,6 +804,94 @@ describe('Auth HTTP server', () => {
       }),
     )
     expect(res.status).toBe(401)
+  })
+
+  test('a sessão do crachá da escola nunca lê nem escreve a conta, nem com o id igual ao da conta', async () => {
+    // A sessão do crachá está aberta e válida (a equipe da escola consegue uma de verdade).
+    const { app, tokenIssuer } = buildApp({ validateKidsSession: async () => true })
+    const reg = (await (await app.handle(post('/auth/register', REGISTER_BODY))).json()) as {
+      user: { id: string }
+      tokens: Tokens
+    }
+    // O perfil-padrão antigo tem o id da conta (`profiles.id = users.id`) e pode ser ligado à
+    // escola pelo bilhete. O token do crachá dele tem `sub` = esse id, sem `pfl`.
+    const school = await tokenIssuer.issueSchoolAccessToken({
+      profileId: reg.user.id,
+      kids: {
+        kind: 'school',
+        sessionId: randomUUID(),
+        deviceId: randomUUID(),
+        institutionId: randomUUID(),
+        badgeId: randomUUID(),
+      },
+      expiresInSeconds: 600,
+    })
+    const bearer = { authorization: `Bearer ${school.token}` }
+    const errorCode = async (res: Response) =>
+      ((await res.json()) as { error?: { code?: string } }).error?.code
+    const me = await app.handle(new Request('http://localhost/auth/me', { headers: bearer }))
+    expect(me.status).toBe(403)
+    const body = (await me.json()) as Record<string, unknown>
+    expect('user' in body).toBe(false)
+    expect('profile' in body).toBe(false)
+    expect(JSON.stringify(body).includes('maria@example.com')).toBe(false)
+    expect((body.error as { code?: string } | undefined)?.code).toBe('KIDS_CONTEXT_FORBIDDEN')
+
+    // Direto no Auth, sem a borda: as escritas da conta também recusam.
+    const edit = await app.handle(patch('/auth/me', { firstName: 'Escola' }, bearer))
+    expect(edit.status).toBe(403)
+    expect(await errorCode(edit)).toBe('KIDS_CONTEXT_FORBIDDEN')
+    const password = await app.handle(
+      post(
+        '/auth/me/password',
+        { currentPassword: REGISTER_BODY.password, newPassword: 'outraSenhaForte10' },
+        bearer,
+      ),
+    )
+    expect(password.status).toBe(403)
+    expect(await errorCode(password)).toBe('KIDS_CONTEXT_FORBIDDEN')
+    const stepUp = await app.handle(
+      post('/auth/session/step-up', { password: REGISTER_BODY.password }, bearer),
+    )
+    expect(stepUp.status).toBe(403)
+    const after = (await (
+      await app.handle(
+        new Request('http://localhost/auth/me', {
+          headers: { authorization: `Bearer ${reg.tokens.accessToken}` },
+        }),
+      )
+    ).json()) as { user: UserView }
+    expect(after.user.firstName).toBe('Maria')
+    expect(
+      (
+        await app.handle(
+          post('/auth/login', { email: REGISTER_BODY.email, password: REGISTER_BODY.password }),
+        )
+      ).status,
+    ).toBe(200)
+  })
+
+  test('a sessão adulta do Kids (responsável) continua lendo a própria conta no /auth/me', async () => {
+    const { app } = buildApp({ validateKidsSession: async () => true })
+    await app.handle(post('/auth/register', REGISTER_BODY))
+    const login = await app.handle(
+      post('/auth/login', {
+        email: REGISTER_BODY.email,
+        password: REGISTER_BODY.password,
+        platform: 'kids',
+      }),
+    )
+    expect(login.status).toBe(200)
+    const { tokens } = (await login.json()) as { tokens: Tokens }
+    expect(decodeJwt(tokens.accessToken).kids).toMatchObject({ kind: 'parent' })
+    const me = await app.handle(
+      new Request('http://localhost/auth/me', {
+        headers: { authorization: `Bearer ${tokens.accessToken}` },
+      }),
+    )
+    expect(me.status).toBe(200)
+    const { user } = (await me.json()) as { user: UserView }
+    expect(user.email).toBe('maria@example.com')
   })
 
   test('GET /auth/.well-known/jwks.json → 200 (HS256 = sem chaves)', async () => {
