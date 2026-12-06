@@ -628,7 +628,15 @@ it('initializes the private observer before student HTML and authorizes its exac
   )
   expect(bootstrap).toBeDefined()
   const code = bootstrap?.[2] ?? ''
-  expect(doc.indexOf(code)).toBeLessThan(doc.indexOf('window.studentHeadStarted'))
+  const learnerHead = [
+    ...doc.matchAll(/<script\b[^>]*\bsrc="data:text\/javascript;base64,([^"]+)"[^>]*><\/script>/g),
+  ].find((match) =>
+    Buffer.from(match[1] ?? '', 'base64')
+      .toString('utf8')
+      .includes('window.studentHeadStarted'),
+  )
+  expect(learnerHead).toBeDefined()
+  expect(doc.indexOf(code)).toBeLessThan(learnerHead?.index ?? -1)
   const hash = createHash('sha256').update(code).digest('base64')
   expect(doc.match(/script-src[^;]*/)?.[0]).toContain(`'sha256-${hash}'`)
   expect(doc.match(/script-src[^;]*/)?.[0]).not.toContain("'unsafe-eval'")

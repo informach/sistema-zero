@@ -20,7 +20,7 @@ export interface PreviewDocumentRequest {
    */
   runtimeInspection?: boolean
   /** Private observer bootstrap nonce for the transformed source. */
-  checkScope?: string
+  checkScope: string
 }
 
 /**
