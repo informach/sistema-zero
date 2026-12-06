@@ -162,7 +162,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
     ).toBeNull()
   })
 
-  test('responsável leva o contexto e a hora do login aos serviços', async () => {
+  test('a sessão adulta antiga do Kids não resolve mais (corte da área dos pais)', async () => {
     const user = await resolver.resolve(
       principal({
         email: 'pai@example.com',
@@ -173,15 +173,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
         kids: parent,
       }),
     )
-    expect(user).toMatchObject({
-      kidsContext: 'parent',
-      kidsAuthTime: parent.authenticatedAt,
-      kidsSessionId: parent.sessionId,
-    })
-    if (!user) throw new Error('A sessão do responsável deveria ser resolvida.')
-    const forwarded = new Headers({ [KIDS_IDENTITY_HEADERS.sessionId]: 'forjada' })
-    injectIdentityHeaders(forwarded, user)
-    expect(forwarded.get(KIDS_IDENTITY_HEADERS.sessionId)).toBe(parent.sessionId)
+    expect(user).toBeNull()
   })
 
   test('headers Kids: injetados a partir das claims, nunca aceitos da entrada', async () => {

@@ -49,6 +49,11 @@ export function createClaimsUserResolver(): UserResolver {
         ? parseRegularSessionAuthTime(claims.auth_time)
         : null
       const student = kids?.kind === 'student'
+      // Corte da área dos pais do Kids (proposta Família, fase 2): a sessão adulta do Kids
+      // (`kids.parent`) não vale mais na borda, e uma claim `kids` ilegível nunca vira sessão de
+      // outro produto (as outras sessões Kids seguem). O responsável entra pela sessão regular, a do
+      // app Família.
+      if (claims.kids !== undefined && (!kids || kids.kind === 'parent')) return null
       // E5: a sessão do crachá da escola é do aluno sem conta: sem e-mail, nome, `pfl` nem `act`.
       const school = kids?.kind === 'school'
       if (!id || !role || !status) return null

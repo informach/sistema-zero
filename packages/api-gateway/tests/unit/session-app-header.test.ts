@@ -29,10 +29,11 @@ const jwt = (subject: string, claims: Record<string, unknown>): Principal => ({
   subject,
   claims,
 })
-const KIDS_PARENT = {
-  kind: 'parent',
+const KIDS_STUDENT = {
+  kind: 'student',
   sessionId: '33333333-3333-4333-8333-333333333333',
-  authenticatedAt: 1_800_000_000,
+  deviceId: '66666666-6666-4666-8666-666666666666',
+  grantId: '77777777-7777-4777-8777-777777777777',
 }
 
 function route(partial: Partial<RouteConfig> = {}) {
@@ -76,9 +77,16 @@ describe('x-auth-app (J4b)', () => {
   })
 
   test('sessão Kids e de perfil são do Kids, mesmo com outra claim', async () => {
-    expect(await sentApp(jwt('conta-1', { ...account, kids: KIDS_PARENT, app: 'escola' }))).toBe(
-      'kids',
-    )
+    expect(
+      await sentApp(
+        jwt('perfil-1', {
+          ...account,
+          kids: KIDS_STUDENT,
+          pfl: { accountId: 'conta-1' },
+          app: 'escola',
+        }),
+      ),
+    ).toBe('kids')
     expect(
       await sentApp(jwt('perfil-1', { ...account, pfl: { accountId: 'conta-1' }, app: 'escola' })),
     ).toBe('kids')

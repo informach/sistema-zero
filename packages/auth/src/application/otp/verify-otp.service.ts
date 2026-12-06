@@ -2,7 +2,6 @@ import type { RegularSessionApp } from '@sistemazero/core/security'
 import { InvalidOtpError } from '../../domain/otp/otp.errors'
 import type { OtpCodeRepository } from '../../domain/ports/otp-code-repository.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
-import { newParentKidsSession } from '../../domain/study-access/policy'
 import { PasswordNotSetError, UserNotActiveError } from '../../domain/user/user.errors'
 import { toUserView, type UserView } from '../mappers/user-view'
 import type { AuthTokenService, AuthTokens } from '../tokens/auth-token.service'
@@ -14,10 +13,9 @@ export interface VerifyOtpOptions {
 }
 
 export interface VerifyOtpCommand {
-  platform?: 'main' | 'kids'
   /**
    * Jornada única (J4b): o app da sessão regular, informado pelo BFF do app (nunca pelo
-   * navegador). `escola` exige vínculo de equipe ativo. Ignorado quando `platform` é `kids`.
+   * navegador). `escola` exige vínculo de equipe ativo.
    */
   app?: RegularSessionApp
   email: string
@@ -63,16 +61,14 @@ export class VerifyOtpService {
     if (user.role !== 'customer' && !user.isPasswordSet()) throw new PasswordNotSetError()
 
     // Jornada única (J4b): o login pelo Escola confere o vínculo antes de gastar o código.
-    if (command.platform !== 'kids' && command.app === 'escola')
-      await this.tokens.assertSchoolStaff(user)
+    if (command.app === 'escola') await this.tokens.assertSchoolStaff(user)
     const consumed = await this.otpCodes.consume(record.id, now)
     if (!consumed) throw new InvalidOtpError()
     const tokens = await this.tokens.issueForUser(user, {
-      // Kids: sessão ADULTA com prazo absoluto de 12 h (sem deslizar no refresh). Nos outros
-      // produtos o código conferido agora é a autenticação da sessão regular (`auth_time`).
-      ...(command.platform === 'kids'
-        ? newParentKidsSession()
-        : { authenticatedAt: now, app: command.app }),
+      // O código conferido agora é a autenticação da sessão regular (`auth_time`). Sem sessão
+      // adulta do Kids desde o corte da área dos pais (proposta Família, fase 2).
+      authenticatedAt: now,
+      app: command.app,
       userAgent: command.userAgent,
       ip: command.ip,
     })

@@ -140,7 +140,6 @@ describe('createClaimsUserResolver — hora da autenticação da sessão regular
     for (const patch of [
       { sid: undefined },
       { sid: 'invalido' },
-      { kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime } },
       {
         kids: { kind: 'student', sessionId: sid, deviceId, grantId: deviceId },
         pfl: { accountId: 'conta-1', nickname: 'Fada' },
@@ -156,6 +155,15 @@ describe('createClaimsUserResolver — hora da autenticação da sessão regular
       expect(user).not.toBeNull()
       expect(user?.regularSessionAuthTime).toBeUndefined()
     }
+  })
+
+  test('a sessão adulta antiga do Kids e a claim kids ilegível não resolvem usuário (corte da área dos pais)', async () => {
+    for (const kids of [
+      { kind: 'parent', sessionId: sid, authenticatedAt: authTime },
+      { kind: 'outro', sessionId: sid },
+      'parent',
+    ])
+      expect(await resolver.resolve(jwt('conta-1', { ...baseClaims, sid, kids }))).toBeNull()
   })
 
   test('principal que não é JWT de usuário não ganha a hora', async () => {

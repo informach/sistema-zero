@@ -548,7 +548,7 @@ describe('Auth HTTP server', () => {
     const response = await app.handle(new Request('http://localhost/auth/kids/profile/details'))
     expect(response.status).toBe(401)
   })
-  test('login Kids por senha emite contexto adulto; login dos outros produtos continua sem contexto Kids', async () => {
+  test('login com o antigo platform Kids abre a sessão regular, como nos outros produtos (corte da área dos pais)', async () => {
     const { app } = buildApp()
     await app.handle(post('/auth/register', REGISTER_BODY))
     for (const platform of ['kids', 'main']) {
@@ -562,8 +562,8 @@ describe('Auth HTTP server', () => {
       expect(response.status).toBe(200)
       const body = (await response.json()) as { tokens: Tokens }
       const claims = decodeJwt(body.tokens.accessToken)
-      if (platform === 'kids') expect(claims.kids).toMatchObject({ kind: 'parent' })
-      else expect(claims.kids).toBeUndefined()
+      expect(claims.kids).toBeUndefined()
+      expect(typeof claims.sid).toBe('string')
       expect(claims.pfl).toBeUndefined()
     }
   })
@@ -612,7 +612,7 @@ describe('Auth HTTP server', () => {
     expect(json.tokens.tokenType).toBe('Bearer')
   })
 
-  test('POST /auth/register Kids abre uma única sessão parental sem criar perfil ou direito comercial', async () => {
+  test('POST /auth/register com o antigo platform Kids abre a sessão regular, sem contexto Kids nem perfil', async () => {
     const { app, refreshTokens, profilesRepo } = buildApp(),
       response = await app.handle(post('/auth/register', { ...REGISTER_BODY, platform: 'kids' }))
     expect(response.status).toBe(201)
@@ -625,10 +625,13 @@ describe('Auth HTTP server', () => {
       claims = decodeJwt(data.tokens.accessToken),
       kids = parseKidsSessionClaim(claims.kids),
       refresh = await refreshTokens.findByHash(sha256Hex(data.tokens.refreshToken))
-    expect(kids?.kind).toBe('parent')
+    // Corte da área dos pais do Kids (fase 2): não há mais sessão adulta do Kids.
+    expect(kids).toBeNull()
+    expect(claims?.kids).toBeUndefined()
+    expect(typeof claims?.sid).toBe('string')
     expect(claims?.pfl).toBeUndefined()
     expect(claims?.act).toBeUndefined()
-    expect(refresh?.kidsContext).toMatchObject({ kind: 'parent', sessionId: kids?.sessionId })
+    expect(refresh?.kidsContext ?? null).toBeNull()
     expect(refresh?.activeProfileId).toBeNull()
     expect(await profilesRepo.listLegacyForSession(data.user.id, true)).toEqual([])
   })
@@ -1428,7 +1431,8 @@ describe('Auth OTP (login passwordless + recuperação por código)', () => {
     )
     expect(accepted.status).toBe(200)
     const body = (await accepted.json()) as { user: { passwordSet: boolean }; tokens: Tokens }
-    expect(decodeJwt(body.tokens.accessToken).kids).toMatchObject({ kind: 'parent' })
+    // O antigo `platform: 'kids'` é ignorado: a sessão é regular (corte da área dos pais).
+    expect(decodeJwt(body.tokens.accessToken).kids).toBeUndefined()
     // A tela de senha sabe que a conta ainda não tem uma ("Criar senha").
     expect(body.user.passwordSet).toBe(false)
     expect(
@@ -3597,7 +3601,7 @@ describe('Kids: sessão adulta curta, login recente nos dados sensíveis e fluxo
     return ((await res.json()) as { error?: { code?: string } }).error?.code
   }
 
-  test('login do responsável no Kids dura no máximo 12 horas; o dos outros produtos não muda', async () => {
+  test('o antigo login Kids não tem mais o prazo de 12 horas: é a sessão regular (corte da área dos pais)', async () => {
     const { app } = buildApp()
     await app.handle(post('/auth/register', REGISTER_BODY))
     const login = async (platform: string) =>
@@ -3612,10 +3616,7 @@ describe('Kids: sessão adulta curta, login recente nos dados sensíveis e fluxo
           )
         ).json()) as { tokens: { refreshExpiresIn: number } }
       ).tokens
-    const kids = await login('kids')
-    expect(kids.refreshExpiresIn).toBeLessThanOrEqual(12 * 60 * 60)
-    expect(kids.refreshExpiresIn).toBeGreaterThan(11 * 60 * 60)
-    // A renovação que não desliza é provada contra o PostgreSQL real (tests/db).
+    expect((await login('kids')).refreshExpiresIn).toBeGreaterThan(24 * 60 * 60)
     expect((await login('main')).refreshExpiresIn).toBeGreaterThan(24 * 60 * 60)
   })
 
@@ -4940,10 +4941,11 @@ describe('Sessão regular como portadora do responsável: login recente nos perf
         }),
       )
     ).json()) as { tokens: Tokens }
+    // O antigo `platform: 'kids'` também abre a sessão regular (corte da área dos pais do Kids).
     const kidsClaims = decodeJwt(kids.tokens.accessToken)
-    expect(kidsClaims.auth_time).toBeUndefined()
-    expect(kidsClaims.sid).toBeUndefined()
-    expect(kidsClaims.kids).toMatchObject({ kind: 'parent' })
+    expect(kidsClaims.sid).toBeString()
+    expect(Number(kidsClaims.auth_time)).toBeGreaterThan(nowSeconds() - 5)
+    expect(kidsClaims.kids).toBeUndefined()
   })
 
   test('arquivar, mudar nascimento ou perfil público pela sessão regular pede a autenticação de até 15 minutos', async () => {
