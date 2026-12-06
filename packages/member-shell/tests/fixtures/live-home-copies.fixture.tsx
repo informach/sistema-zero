@@ -116,7 +116,7 @@ test('projeto já começado na oficina não oferece troca', async () => {
       creations: [],
       current: { name: 'Corrida do gato', acceptedAt: '2026-12-06T12:00:00.000Z' },
       started: true,
-    })) as typeof fetch
+    })) as unknown as typeof fetch
   host = document.createElement('div')
   document.body.append(host)
   root = createRoot(host)

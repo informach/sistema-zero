@@ -391,6 +391,7 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
       ...port,
       lessonSections: port.lessonSections.bind(port),
       studioBlock: port.studioBlock.bind(port),
+      studioBlocks: port.studioBlocks.bind(port),
       listLiveCourses: port.listLiveCourses.bind(port),
       findCourse: async (id: string) => {
         const found = await port.findCourse(id)
