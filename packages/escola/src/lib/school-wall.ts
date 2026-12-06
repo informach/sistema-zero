@@ -13,7 +13,10 @@ import { formatShortDay } from './escola-format'
  * o nome do cadastro e o apelido que aparece no mural; a turma e a escola só veem o apelido.
  */
 
-/** "Mural da turma · 2" (o número só com jogo esperando a decisão). */
+/**
+ * "Mural da turma · 3" (o número só com jogo esperando a decisão). Revisão do C4: é a conta exata do
+ * hub de todos os envios esperando, com o que mudou depois do envio (a equipe pode não aprovar).
+ */
 export function wallTabLabel(review: Pick<SchoolWallReviewView, 'pendingCount'> | null): string {
   return review && review.pendingCount > 0
     ? `${SCHOOL_WALL_STAFF_TEXTS.tab} · ${review.pendingCount}`
@@ -26,19 +29,37 @@ export function wallItemDetail(item: SchoolWallReviewItemView): string {
 }
 
 /**
- * O que a equipe pode fazer com o envio agora (o serviço confere de novo). O jogo que mudou depois
- * do envio não abre nem é aprovado ou recusado: o aluno manda de novo pela aula. Tirar do mural vale
- * para todo aprovado, mesmo o que mudou (para os alunos ele já saiu do mural).
+ * O que a equipe pode fazer com o envio agora (o serviço confere de novo). Revisão do C4: o jogo que
+ * mudou depois do envio não abre nem é aprovado (aprovar só vale para a versão de agora), mas pode
+ * não ser aprovado, com o motivo que o aluno lê. Tirar do mural vale para todo aprovado, mesmo o que
+ * mudou (para os alunos ele já saiu do mural).
  */
 export function wallItemActions(
   item: Pick<SchoolWallReviewItemView, 'state'>,
   list: 'pending' | 'onWall',
-): { play: boolean; decide: boolean; remove: boolean } {
+): { play: boolean; approve: boolean; reject: boolean; remove: boolean } {
   return {
     play: item.state === 'esperando' || item.state === 'no_mural',
-    decide: list === 'pending' && item.state === 'esperando',
+    approve: list === 'pending' && item.state === 'esperando',
+    reject: list === 'pending' && (item.state === 'esperando' || item.state === 'mudou'),
     remove: list === 'onWall',
   }
+}
+
+/**
+ * Revisão do C4: o que a lista "Esperando você" diz em texto sobre o número da aba: quantos dos
+ * jogos que aparecem mudaram depois do envio (eles contam) e quando o número passa do que aparece.
+ */
+export function wallPendingNotes(
+  review: Pick<SchoolWallReviewView, 'pending' | 'pendingCount'>,
+): string[] {
+  const changed = review.pending.filter((item) => item.state === 'mudou').length
+  return [
+    ...(changed > 0 ? [SCHOOL_WALL_STAFF_TEXTS.changedPending(changed)] : []),
+    ...(review.pendingCount > review.pending.length
+      ? [SCHOOL_WALL_STAFF_TEXTS.moreThanShown(review.pending.length, review.pendingCount)]
+      : []),
+  ]
 }
 
 /** A frase do que deu certo. */

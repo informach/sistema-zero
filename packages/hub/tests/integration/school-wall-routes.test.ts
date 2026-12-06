@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type {
+  SchoolWallHubCount,
+  SchoolWallHubCounts,
   SchoolWallHubDecide,
   SchoolWallHubPage,
   SchoolWallHubPost,
@@ -35,6 +37,7 @@ const TEACHER = randomUUID()
 /** O repositório em memória com as mesmas regras do SQL (a prova do SQL é a de banco). */
 class MemoryWalls implements SchoolWallRepository {
   posts: SchoolWallHubPost[] = []
+  queries: SchoolWallHubQuery[] = []
   async submit(input: SchoolWallHubSubmit & { id: string; now: Date }) {
     const live = this.posts.find(
       (p) =>
@@ -73,6 +76,7 @@ class MemoryWalls implements SchoolWallRepository {
     return { post, created: true }
   }
   async query(input: SchoolWallHubQuery): Promise<SchoolWallHubPage> {
+    this.queries.push(structuredClone(input))
     return {
       items: this.posts.filter(
         (p) =>
@@ -83,6 +87,17 @@ class MemoryWalls implements SchoolWallRepository {
       ),
       nextCursor: null,
     }
+  }
+  async count(input: SchoolWallHubCount): Promise<SchoolWallHubCounts> {
+    const counts = new Map<string, number>()
+    for (const p of this.posts)
+      if (
+        p.institutionId === input.institutionId &&
+        input.authors.includes(p.profileId) &&
+        input.statuses.includes(p.status)
+      )
+        counts.set(p.profileId, (counts.get(p.profileId) ?? 0) + 1)
+    return { counts: [...counts].map(([profileId, count]) => ({ profileId, count })) }
   }
   async decide(input: SchoolWallHubDecide & { now: Date }) {
     const post = this.posts.find(
@@ -216,6 +231,78 @@ describe('C4: as rotas internas do mural da escola no hub', () => {
     expect(
       (await call(server, 'query', { institutionId: SCHOOL, authors: [], statuses: [], limit: 1 }))
         .status,
+    ).toBe(400)
+  })
+
+  test('revisão do C4: o cursor torto é 400, nunca "sem cursor"; o bom e o "só o mais novo" passam', async () => {
+    const { server, repo } = app()
+    const base = { institutionId: SCHOOL, authors: [ANA], statuses: ['recusado'], limit: 10 }
+    for (const cursor of [
+      'torto',
+      `2026-12-06T12:00:00Z|${randomUUID()}`,
+      '2026-12-06T12:00:00.123456Z|nao-e-uuid',
+      `2026-12-06T12:00:00.123456Z|${randomUUID().toUpperCase()}`,
+    ]) {
+      const refused = await call(server, 'query', { ...base, cursor })
+      expect(refused.status).toBe(400)
+      expect(((await refused.json()) as { error: { code: string } }).error.code).toBe(
+        'VALIDATION_ERROR',
+      )
+    }
+    expect(repo.queries.length).toBe(0)
+    const cursor = `2026-12-06T12:00:00.123456Z|${randomUUID()}`
+    expect((await call(server, 'query', { ...base, cursor, latestPerGame: true })).status).toBe(200)
+    expect(repo.queries.at(-1)).toMatchObject({ cursor, latestPerGame: true })
+    expect((await call(server, 'query', { ...base, latestPerGame: 'sim' })).status).toBe(400)
+  })
+
+  test('revisão do C4: a conta exata por autor, com o mesmo filtro da consulta', async () => {
+    const { server } = app()
+    await call(server, 'submit', submit)
+    await call(server, 'submit', { ...submit, blockId: randomUUID(), requestId: randomUUID() })
+    await call(server, 'submit', { ...submit, profileId: BRUNO, requestId: randomUUID() })
+    const count = async (body: unknown) => {
+      const response = await call(server, 'count', body)
+      return {
+        status: response.status,
+        counts:
+          response.status === 200 ? ((await response.json()) as SchoolWallHubCounts).counts : [],
+      }
+    }
+    const both = await count({
+      institutionId: SCHOOL,
+      authors: [ANA, BRUNO],
+      statuses: ['esperando'],
+    })
+    expect(both.status).toBe(200)
+    expect([...both.counts].sort((a, b) => a.profileId.localeCompare(b.profileId))).toEqual(
+      [
+        { profileId: ANA, count: 2 },
+        { profileId: BRUNO, count: 1 },
+      ].sort((a, b) => a.profileId.localeCompare(b.profileId)),
+    )
+    // Só os autores que a autoridade mandou, só a escola pedida, só as situações pedidas.
+    expect(
+      (await count({ institutionId: SCHOOL, authors: [BRUNO], statuses: ['esperando'] })).counts,
+    ).toEqual([{ profileId: BRUNO, count: 1 }])
+    expect(
+      (await count({ institutionId: OTHER_SCHOOL, authors: [ANA], statuses: ['esperando'] }))
+        .counts,
+    ).toEqual([])
+    expect(
+      (await count({ institutionId: SCHOOL, authors: [ANA], statuses: ['aprovado'] })).counts,
+    ).toEqual([])
+    // Corpo torto: 400.
+    expect((await count({ institutionId: SCHOOL, authors: [ANA], statuses: [] })).status).toBe(400)
+    expect(
+      (
+        await count({
+          institutionId: SCHOOL,
+          authors: [ANA],
+          statuses: ['esperando'],
+          limit: 10,
+        })
+      ).status,
     ).toBe(400)
   })
 

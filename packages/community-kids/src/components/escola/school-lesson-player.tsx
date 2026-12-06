@@ -1,6 +1,5 @@
 'use client'
 
-import { SCHOOL_WALL_TEXTS } from '@sistemazero/core/institutions'
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
@@ -29,7 +28,7 @@ import { conclusaoRecusada } from '@/lib/lesson-copy'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
 import { schoolTabletErrorText } from '@/lib/school-tablet'
 import { registerSchoolFlush, trackSchoolWork } from '@/lib/school-tablet-work'
-import { schoolWallSendText } from '@/lib/school-wall'
+import { schoolWallSubmitResult } from '@/lib/school-wall'
 import type { CourseDetailView, LessonDetailView } from '@/lib/types'
 import { useSchoolActivity, useSchoolApi } from './school-session'
 
@@ -177,18 +176,17 @@ function ResumedSchoolLessonPlayer({
   }
 
   // C4: mandar o jogo da aula ao mural da escola. O BFF lê a versão confirmada do rascunho do bloco
-  // e confere os bytes; o servidor confere de novo e a professora aprova antes de aparecer.
+  // e confere os bytes; o servidor confere de novo e a professora aprova antes de aparecer. Revisão
+  // do C4: a frase segue o que o servidor devolveu (o mesmo jogo já no mural ou já esperando).
   const schoolWall = useMemo(
     () => ({
-      submit: async (input: { lessonId: string; blockId: string }) => {
-        const result = await call('/api/escola/mural/enviar', {
-          method: 'POST',
-          body: { ...input, requestId: crypto.randomUUID() },
-        })
-        return result.status === 200 || result.status === 201
-          ? { ok: true, message: SCHOOL_WALL_TEXTS.sent }
-          : { ok: false, message: schoolWallSendText(result.status, result.code) }
-      },
+      submit: async (input: { lessonId: string; blockId: string }) =>
+        schoolWallSubmitResult(
+          await call('/api/escola/mural/enviar', {
+            method: 'POST',
+            body: { ...input, requestId: crypto.randomUUID() },
+          }),
+        ),
     }),
     [call],
   )

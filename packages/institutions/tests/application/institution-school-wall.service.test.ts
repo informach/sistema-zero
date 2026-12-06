@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import type { SchoolWallHubPost } from '@sistemazero/core/institutions'
+import {
+  SCHOOL_WALL_PAGE_MAX,
+  SCHOOL_WALL_PAGE_SCAN_MAX,
+  SCHOOL_WALL_REVIEW_MAX,
+  type SchoolWallHubPost,
+} from '@sistemazero/core/institutions'
 import { InstitutionSchoolWallService } from '../../src/application/institution-school-wall.service'
 import { SchoolNotFoundError } from '../../src/domain/school'
 import { SchoolWallError } from '../../src/domain/school-wall'
@@ -361,6 +366,163 @@ describe('C4: o mural da escola no serviço das escolas', () => {
     post(BRUNO)
     gateway.membersDown = true
     expect(code(await failure(wall.studentWall(A, ANA, {})))).toBe('SCHOOL_WALL_UNAVAILABLE')
+  })
+
+  const waitingPatch = {
+    status: 'esperando' as const,
+    decidedAt: null,
+    decidedByAccountId: null,
+    decidedRole: null,
+  }
+  /** O aluno guardou outra versão do jogo depois do envio (o envio vira `mudou`). */
+  function change(seeded: SchoolWallHubPost) {
+    gateway.setSource(
+      { profileId: seeded.profileId, lessonId: seeded.lessonId, blockId: seeded.blockId },
+      { revision: seeded.revision + 1, contentFingerprint: FP2, title: 'O farol que pisca' },
+    )
+  }
+
+  test('revisão do C4: o cursor vai ao hub e volta, sem repetir nem pular; o torto é 400', async () => {
+    for (let index = 0; index < SCHOOL_WALL_PAGE_MAX + 6; index += 1) post(BRUNO)
+    const first = await wall.studentWall(A, ANA, { view: 'todos' })
+    expect(first.items.length).toBe(SCHOOL_WALL_PAGE_MAX)
+    expect(first.nextCursor === null).toBe(false)
+    const second = await wall.studentWall(A, ANA, {
+      view: 'todos',
+      cursor: first.nextCursor ?? undefined,
+    })
+    expect(gateway.queries.at(-1)?.cursor).toBe(first.nextCursor ?? 'sem cursor')
+    expect(second.items.length).toBe(6)
+    expect(second.nextCursor).toBeNull()
+    const ids = [...first.items, ...second.items].map((item) => item.id)
+    expect(new Set(ids).size).toBe(SCHOOL_WALL_PAGE_MAX + 6)
+    // O cursor torto é recusado (nunca vira a primeira página de novo) e não chega ao hub.
+    const asked = gateway.queries.length
+    for (const cursor of ['torto', `2026-12-06T12:00:00Z|${crypto.randomUUID()}`])
+      expect(code(await failure(wall.studentWall(A, ANA, { view: 'todos', cursor })))).toBe(
+        'SCHOOL_WALL_INVALID',
+      )
+    expect(gateway.queries.length).toBe(asked)
+  })
+
+  test('revisão do C4: a página que sai inteira na conferência segue lendo, com teto', async () => {
+    // Os 6 mais antigos estão no mural; os 24 mais novos mudaram depois da aprovação.
+    for (let index = 0; index < 6; index += 1) post(BRUNO)
+    for (let index = 0; index < SCHOOL_WALL_PAGE_MAX; index += 1) change(post(BRUNO))
+    const asked = gateway.queries.length
+    const view = await wall.studentWall(A, ANA, { view: 'todos' })
+    expect(view.items.length).toBe(6)
+    expect(view.nextCursor).toBeNull()
+    expect(gateway.queries.length - asked).toBe(2)
+    // Tudo mudou: o serviço para no teto e devolve o cursor (a tela mostra "Ver mais", não o vazio).
+    for (let index = 0; index < SCHOOL_WALL_PAGE_MAX * SCHOOL_WALL_PAGE_SCAN_MAX; index += 1)
+      change(post(BRUNO))
+    const before = gateway.queries.length
+    const empty = await wall.studentWall(A, ANA, { view: 'todos' })
+    expect(empty.items).toEqual([])
+    expect(empty.nextCursor === null).toBe(false)
+    expect(gateway.queries.length - before).toBe(SCHOOL_WALL_PAGE_SCAN_MAX)
+    // O "Ver mais" continua de onde parou e chega aos 6 do mural.
+    const more = await wall.studentWall(A, ANA, {
+      view: 'todos',
+      cursor: empty.nextCursor ?? undefined,
+    })
+    expect(more.items.length).toBe(6)
+  })
+
+  test('revisão do C4: "Meus" mostra só o envio mais novo de cada jogo', async () => {
+    const game = crypto.randomUUID()
+    post(ANA, { blockId: game, status: 'recusado', reason: 'Falta o placar.' })
+    post(ANA, { ...waitingPatch, blockId: game, revision: 2, contentFingerprint: FP2 })
+    post(ANA, { blockId: crypto.randomUUID(), status: 'retirado', reason: 'Saiu do mural.' })
+    const mine = await wall.studentWall(A, ANA, { view: 'meus' })
+    expect(mine.items.map((item) => `${item.state}:${item.reason}`)).toEqual([
+      'retirado:Saiu do mural.',
+      'esperando:null',
+    ])
+    expect(gateway.queries.at(-1)?.latestPerGame).toBe(true)
+    // Os colegas não pedem esse filtro (lá só vale o aprovado de agora).
+    await wall.studentWall(A, ANA, { view: 'todos' })
+    expect(gateway.queries.at(-1)?.latestPerGame === true).toBe(false)
+  })
+
+  test('revisão do C4: o jogo que mudou pode ser não aprovado ou tirado; aprovar segue preso', async () => {
+    const waiting = post(BRUNO, waitingPatch)
+    change(waiting)
+    const seen = { revision: waiting.revision, contentFingerprint: waiting.contentFingerprint }
+    expect(
+      code(await failure(wall.decide(A, paula, waiting.id, { decision: 'aprovar', ...seen }))),
+    ).toBe('SCHOOL_WALL_SOURCE_CHANGED')
+    // Não aprovar leva a versão que a pessoa viu (a do envio) e não lê a fonte no Members.
+    const read = gateway.sourcesCalls
+    const refused = await wall.decide(A, paula, waiting.id, {
+      decision: 'recusar',
+      ...seen,
+      reason: 'Mande de novo a versão nova.',
+    })
+    expect([refused.post.state, refused.post.reason]).toEqual([
+      'recusado',
+      'Mande de novo a versão nova.',
+    ])
+    expect(gateway.sourcesCalls).toBe(read)
+    // O aprovado que mudou: tirar do mural.
+    const approved = post(ANA)
+    change(approved)
+    const removed = await wall.decide(A, paula, approved.id, {
+      decision: 'retirar',
+      revision: approved.revision,
+      contentFingerprint: approved.contentFingerprint,
+      reason: 'Mudou depois da aprovação.',
+    })
+    expect(removed.post.state).toBe('retirado')
+    // O aluno tira o próprio envio que mudou.
+    const mine = post(ANA, { ...waitingPatch, blockId: crypto.randomUUID() })
+    change(mine)
+    const listed = await wall.studentWall(A, ANA, { view: 'meus' })
+    expect(listed.items.find((item) => item.id === mine.id)?.state).toBe('mudou')
+    expect(await wall.studentWithdraw(A, ANA, mine.id)).toEqual({ withdrawn: true })
+    expect(mine.status).toBe('cancelado')
+  })
+
+  test('revisão do C4: a decisão gravada no hub responde pelo envio gravado, mesmo sem o Members', async () => {
+    const waiting = post(BRUNO, waitingPatch)
+    gateway.afterDecide = () => {
+      gateway.membersDown = true
+    }
+    const decided = await wall.decide(A, paula, waiting.id, {
+      decision: 'aprovar',
+      revision: waiting.revision,
+      contentFingerprint: waiting.contentFingerprint,
+    })
+    expect(decided.post.state).toBe('no_mural')
+    expect(waiting.status).toBe('aprovado')
+  })
+
+  test('revisão do C4: a atenção e o número da aba são a conta exata do hub, por turma de agora', async () => {
+    for (let index = 0; index < 120; index += 1) post(CAIO, waitingPatch)
+    for (let index = 0; index < 3; index += 1) post(BRUNO, waitingPatch)
+    change(post(ANA, waitingPatch))
+    post(ANA) // aprovado: não conta
+    const counted = await wall.attention(A, rita)
+    expect(counted).toEqual({
+      pending: 124,
+      classes: [
+        { classId: QUINTO_A, pending: 120 },
+        { classId: QUINTO_B, pending: 4 },
+      ],
+    })
+    expect(gateway.counts.at(-1)?.statuses).toEqual(['esperando'])
+    // A professora do 5º B: só a turma dela, com o jogo que mudou na conta.
+    expect(await wall.attention(A, paula)).toEqual({
+      pending: 4,
+      classes: [{ classId: QUINTO_B, pending: 4 }],
+    })
+    // O P2 do 5º A: o número exato, a lista até o teto.
+    const review = await wall.review(A, rita, { classId: QUINTO_A })
+    expect([review.pendingCount, review.pending.length]).toEqual([120, SCHOOL_WALL_REVIEW_MAX])
+    const quintoB = await wall.review(A, paula, { classId: QUINTO_B })
+    expect(quintoB.pendingCount).toBe(4)
+    expect(quintoB.pending.filter((item) => item.state === 'mudou').length).toBe(1)
   })
 
   test('o aluno tira o próprio envio; o de outro aluno não', async () => {

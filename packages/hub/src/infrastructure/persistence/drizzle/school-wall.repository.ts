@@ -1,12 +1,27 @@
-import type {
-  SchoolWallHubDecide,
-  SchoolWallHubPage,
-  SchoolWallHubPost,
-  SchoolWallHubQuery,
-  SchoolWallHubSubmit,
-  SchoolWallHubWithdraw,
+import {
+  isSchoolWallCursor,
+  type SchoolWallHubCount,
+  type SchoolWallHubCounts,
+  type SchoolWallHubDecide,
+  type SchoolWallHubPage,
+  type SchoolWallHubPost,
+  type SchoolWallHubQuery,
+  type SchoolWallHubSubmit,
+  type SchoolWallHubWithdraw,
 } from '@sistemazero/core/institutions'
-import { type AnyColumn, and, desc, eq, ilike, inArray, sql } from 'drizzle-orm'
+import {
+  type AnyColumn,
+  and,
+  desc,
+  eq,
+  ilike,
+  inArray,
+  notExists,
+  type SQL,
+  sql,
+} from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
+import { ValidationError } from '../../../domain/shared/errors'
 import {
   SchoolWallAlreadyDecidedError,
   SchoolWallPostNotFoundError,
@@ -47,16 +62,19 @@ const columns = {
   updatedAt: exactInstant(schoolWallPosts.updatedAt),
 }
 
-const CURSOR = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z)\|([0-9a-f-]{36})$/
-
 function encodeCursor(post: SchoolWallHubPost): string {
   return `${post.createdAt}|${post.id}`
 }
 
-function decodeCursor(cursor: string): { at: string; id: string } | null {
-  const match = CURSOR.exec(cursor)
-  return match?.[1] && match[2] ? { at: match[1], id: match[2] } : null
+/** Revisão do C4: o cursor torto é recusado aqui também (nunca vira "sem cursor"). */
+function decodeCursor(cursor: string): { at: string; id: string } {
+  if (!isSchoolWallCursor(cursor)) throw new ValidationError('Cursor do mural inválido.')
+  const [at = '', id = ''] = cursor.split('|')
+  return { at, id }
 }
+
+/** Um envio mais novo do mesmo jogo (o mesmo perfil, aula e bloco), para o "só o mais novo". */
+const newer = alias(schoolWallPosts, 'newer')
 
 function select(runner: Runner) {
   return runner.select(columns).from(schoolWallPosts)
@@ -148,14 +166,37 @@ export class DrizzleSchoolWallRepository implements SchoolWallRepository {
     }
   }
 
-  async query(input: SchoolWallHubQuery): Promise<SchoolWallHubPage> {
-    if (!input.authors.length || !input.statuses.length) return { items: [], nextCursor: null }
-    const cursor = input.cursor ? decodeCursor(input.cursor) : null
-    const filters = [
+  /** O filtro da autoridade (a escola, os autores e as situações), o mesmo da consulta e da conta. */
+  private scope(input: SchoolWallHubCount): SQL[] {
+    return [
       eq(schoolWallPosts.institutionId, input.institutionId),
       inArray(schoolWallPosts.profileId, [...input.authors]),
       inArray(schoolWallPosts.status, [...input.statuses]),
     ]
+  }
+
+  async query(input: SchoolWallHubQuery): Promise<SchoolWallHubPage> {
+    const cursor = input.cursor ? decodeCursor(input.cursor) : null
+    if (!input.authors.length || !input.statuses.length) return { items: [], nextCursor: null }
+    const filters = this.scope(input)
+    // A aba "Meus": o envio que tem um mais novo do mesmo jogo (em qualquer situação) fica de fora.
+    if (input.latestPerGame)
+      filters.push(
+        notExists(
+          this.db
+            .select({ one: sql`1` })
+            .from(newer)
+            .where(
+              and(
+                eq(newer.institutionId, schoolWallPosts.institutionId),
+                eq(newer.profileId, schoolWallPosts.profileId),
+                eq(newer.lessonId, schoolWallPosts.lessonId),
+                eq(newer.blockId, schoolWallPosts.blockId),
+                sql`(${newer.createdAt}, ${newer.id}) > (${schoolWallPosts.createdAt}, ${schoolWallPosts.id})`,
+              ),
+            ),
+        ),
+      )
     if (input.postId) filters.push(eq(schoolWallPosts.id, input.postId))
     if (input.q) filters.push(ilike(schoolWallPosts.title, `%${escapeLike(input.q)}%`))
     if (cursor)
@@ -172,6 +213,16 @@ export class DrizzleSchoolWallRepository implements SchoolWallRepository {
       items,
       nextCursor: rows.length > input.limit && last ? encodeCursor(last) : null,
     }
+  }
+
+  async count(input: SchoolWallHubCount): Promise<SchoolWallHubCounts> {
+    if (!input.authors.length || !input.statuses.length) return { counts: [] }
+    const rows = await this.db
+      .select({ profileId: schoolWallPosts.profileId, count: sql<number>`count(*)::int` })
+      .from(schoolWallPosts)
+      .where(and(...this.scope(input)))
+      .groupBy(schoolWallPosts.profileId)
+    return { counts: rows.map((row) => ({ profileId: row.profileId, count: Number(row.count) })) }
   }
 
   async decide(input: SchoolWallHubDecide & { now: Date }): Promise<SchoolWallHubPost> {

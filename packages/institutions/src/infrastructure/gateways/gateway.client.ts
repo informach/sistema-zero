@@ -354,6 +354,14 @@ export function createInstitutionsGatewayClient(
       return post('/hub/internal/school-wall/query', { ...input, authors: [...input.authors] })
     },
 
+    countSchoolWall(input) {
+      return post('/hub/internal/school-wall/count', {
+        ...input,
+        authors: [...input.authors],
+        statuses: [...input.statuses],
+      })
+    },
+
     decideSchoolWall(input) {
       return post('/hub/internal/school-wall/decide', {
         ...input,
@@ -418,6 +426,7 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     putSchoolStaff: async () => unavailable,
     submitSchoolWall: async () => unavailable,
     querySchoolWall: async () => unavailable,
+    countSchoolWall: async () => unavailable,
     decideSchoolWall: async () => unavailable,
     withdrawSchoolWall: async () => unavailable,
     schoolWallSources: async () => unavailable,

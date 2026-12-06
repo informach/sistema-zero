@@ -20,6 +20,7 @@ const INSTITUTIONS_CONSUMER = 'institutions'
  *
  * - `POST /submit`: o envio do aluno, com a fonte já conferida no Members.
  * - `POST /query`: os envios dos autores que a autoridade de agora alcança.
+ * - `POST /count`: quantos envios cada um desses autores tem (a conta exata do P1 e do P2).
  * - `POST /decide`: aprovar, não aprovar ou tirar do mural, presos à revisão e à impressão.
  * - `POST /withdraw`: o próprio aluno tira o envio vivo.
  */
@@ -42,6 +43,7 @@ export function schoolWallRoutes(deps: SchoolWallRoutesDeps) {
       return result
     })
     .post('/query', ({ body }) => deps.walls.query(body))
+    .post('/count', ({ body }) => deps.walls.count(body))
     .post('/decide', async ({ body }) => ({ post: await deps.walls.decide(body) }))
     .post('/withdraw', async ({ body }) => ({ post: await deps.walls.withdraw(body) }))
 }

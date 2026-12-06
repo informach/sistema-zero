@@ -1,5 +1,6 @@
 import 'server-only'
 import {
+  isSchoolWallCursor,
   isSchoolWallView,
   parseSchoolWallListView,
   parseSchoolWallPostView,
@@ -107,7 +108,10 @@ export function createSchoolWallRoutes(deps: WallDeps) {
   }
 
   return {
-    /** A lista do mural: `?visao=todos|turma|meus&q=&cursor=`. */
+    /**
+     * A lista do mural: `?visao=todos|turma|meus&q=&cursor=`. Revisão do C4: o cursor do "Ver mais"
+     * vai ao serviço na forma do hub; o torto é 400 (nunca a primeira página de novo).
+     */
     schoolWall: {
       GET: async (req: Request) => {
         const checked = await guard(req)
@@ -116,12 +120,13 @@ export function createSchoolWallRoutes(deps: WallDeps) {
         const view = url.searchParams.get('visao')
         const q = url.searchParams.get('q')
         const cursor = url.searchParams.get('cursor')
+        if (cursor && !isSchoolWallCursor(cursor)) return error(400, 'VALIDATION_ERROR')
         const response = await deps.tablet.gatewayFetch('/institutions/school-student/wall', {
           signal: req.signal,
           query: {
             view: isSchoolWallView(view) ? view : undefined,
             q: q && q.length <= 120 ? q : undefined,
-            cursor: cursor && cursor.length <= 200 ? cursor : undefined,
+            cursor: cursor || undefined,
           },
         })
         if (response.status !== 200) return upstream(response)

@@ -25,6 +25,8 @@ export const SCHOOL_WALL_SPACE_ROUTES = [
 export const SCHOOL_WALL_HUB_ROUTES = [
   ['hub-internal-school-wall-submit', '/hub/internal/school-wall/submit'],
   ['hub-internal-school-wall-query', '/hub/internal/school-wall/query'],
+  // Revisão do C4: a conta exata por autor (o P1 e o número da aba do P2).
+  ['hub-internal-school-wall-count', '/hub/internal/school-wall/count'],
   ['hub-internal-school-wall-decide', '/hub/internal/school-wall/decide'],
   ['hub-internal-school-wall-withdraw', '/hub/internal/school-wall/withdraw'],
 ] as const

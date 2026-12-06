@@ -2060,6 +2060,11 @@ export class FakeMembersGateway implements MembersGateway {
   clubeByProfile = new Map<string, boolean>()
   /** Perfis em que o access-check com `profileId` falha (members fora). */
   failingProfiles = new Set<string>()
+  /**
+   * Revisão do C4: perfis em que ler a chave dos pais falha. Como no Members, a chave só é lida
+   * quando a ref do Clube vem em `courseRefs` (a posse simples não depende dela).
+   */
+  failingClubeReads = new Set<string>()
   /** Os `profileId` recebidos (o hub só manda no Clube Kids). */
   profileCalls: string[] = []
   calls = 0
@@ -2085,6 +2090,11 @@ export class FakeMembersGateway implements MembersGateway {
     if (profileId) {
       this.profileCalls.push(profileId)
       if (this.failingProfiles.has(profileId)) throw new Error('members fora')
+      const asksClube = courseRefs.some(
+        (ref) => ref === 'clube-dos-criadores' || ref === 'adult-clube-dos-criadores',
+      )
+      if (asksClube && this.failingClubeReads.has(profileId))
+        throw new Error('chaves dos pais fora')
     }
     const owned = this.grantsByUser.get(userId) ?? new Set<string>()
     const tier = this.familyTiers.get(userId)

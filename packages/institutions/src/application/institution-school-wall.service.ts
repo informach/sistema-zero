@@ -1,16 +1,20 @@
 import {
+  isSchoolWallCursor,
   isSchoolWallView,
   normalizeSchoolWallQuery,
   parseSchoolWallDecisionInput,
+  parseSchoolWallHubCounts,
   parseSchoolWallHubPage,
   parseSchoolWallHubPost,
   parseSchoolWallSources,
   parseSchoolWallSubmitInput,
   SCHOOL_WALL_PAGE_MAX,
+  SCHOOL_WALL_PAGE_SCAN_MAX,
   SCHOOL_WALL_REVIEW_MAX,
   SCHOOL_WALL_SOURCES_MAX,
   type SchoolStaffRole,
   type SchoolWallAttentionView,
+  type SchoolWallHubCount,
   type SchoolWallHubPage,
   type SchoolWallHubPost,
   type SchoolWallHubQuery,
@@ -231,6 +235,22 @@ export class InstitutionSchoolWallService {
     return page
   }
 
+  /**
+   * Revisão do C4: a conta exata por autor no hub (o mesmo filtro da consulta), conferida contra os
+   * autores pedidos. O P1 e o número da aba do P2 saem daqui, nunca de uma página lida.
+   */
+  private async hubCounts(query: SchoolWallHubCount): Promise<Map<string, number>> {
+    if (!query.authors.length) return new Map()
+    const result = await this.deps.gateway.countSchoolWall(query)
+    if (result.status !== 200) throw this.hubFailure(result, 'count')
+    const counts = parseSchoolWallHubCounts(result.body, query.authors)
+    if (!counts) {
+      this.deps.logger.warn('institutions.school_wall.hub_shape', { operation: 'count' })
+      throw SCHOOL_WALL_ERRORS.unavailable()
+    }
+    return counts
+  }
+
   /** O envio que o hub devolveu numa escrita, conferido contra o que foi pedido. */
   private hubPost(
     result: { status: number; body: unknown },
@@ -343,7 +363,17 @@ export class InstitutionSchoolWallService {
 
   // ── O aluno no tablet (K5) ────────────────────────────────────────────────────────────────
 
-  /** O mural do tablet: o segmento (`todos`), a turma (`turma`) ou os próprios envios (`meus`). */
+  /**
+   * O mural do tablet: o segmento (`todos`), a turma (`turma`) ou os próprios envios (`meus`).
+   *
+   * Revisão do C4:
+   * - o cursor vai ao hub e volta para o "Ver mais"; o torto é 400 (nunca a primeira página de novo);
+   * - a página do hub que sai inteira na conferência da fonte (o jogo que mudou não aparece) não
+   *   vira "Ainda não há jogos": o serviço segue lendo até `SCHOOL_WALL_PAGE_SCAN_MAX` páginas e
+   *   devolve o cursor de onde parou;
+   * - "Meus" traz só o envio mais novo de cada jogo (`latestPerGame`): o recusado ou tirado que tem
+   *   um envio mais novo do mesmo jogo fica de fora; a recusa mais nova aparece com o motivo dela.
+   */
   async studentWall(
     institutionId: string,
     profileId: string,
@@ -359,35 +389,41 @@ export class InstitutionSchoolWallService {
           : scope.segment
     const byProfile = new Map(authors.map((s) => [s.profileId, s]))
     const q = normalizeSchoolWallQuery(query.q)
-    const cursor =
-      typeof query.cursor === 'string' && query.cursor && query.cursor.length <= 200
-        ? query.cursor
-        : undefined
-    const page = await this.hubPage({
-      institutionId,
-      authors: authors.map((s) => s.profileId),
-      statuses: view === 'meus' ? STUDENT_OWN_STATUSES : ['aprovado'],
-      limit: SCHOOL_WALL_PAGE_MAX,
-      ...(q ? { q } : {}),
-      ...(cursor ? { cursor } : {}),
-    })
-    const sources = await this.sources(page.items.map(keyOf))
+    let cursor = query.cursor === undefined || query.cursor === '' ? undefined : query.cursor
+    if (cursor !== undefined && !isSchoolWallCursor(cursor))
+      throw SCHOOL_WALL_ERRORS.invalid('Esta página do mural não existe. Abra o mural de novo.')
     const items: SchoolWallPostView[] = []
-    page.items.forEach((post, index) => {
-      const author = byProfile.get(post.profileId)
-      const state = schoolWallState(post.status, post, sources[index] ?? null)
-      if (!author || !state) return
-      // Os colegas só veem o jogo aprovado na versão de agora.
-      if (view !== 'meus' && state !== 'no_mural') return
-      items.push(this.postView(post, author, scope.me, state))
-    })
+    let nextCursor: string | null = null
+    for (let round = 0; round < SCHOOL_WALL_PAGE_SCAN_MAX; round += 1) {
+      const page = await this.hubPage({
+        institutionId,
+        authors: authors.map((s) => s.profileId),
+        statuses: view === 'meus' ? STUDENT_OWN_STATUSES : ['aprovado'],
+        limit: SCHOOL_WALL_PAGE_MAX,
+        ...(view === 'meus' ? { latestPerGame: true } : {}),
+        ...(q ? { q } : {}),
+        ...(cursor ? { cursor } : {}),
+      })
+      const sources = await this.sources(page.items.map(keyOf))
+      page.items.forEach((post, index) => {
+        const author = byProfile.get(post.profileId)
+        const state = schoolWallState(post.status, post, sources[index] ?? null)
+        if (!author || !state) return
+        // Os colegas só veem o jogo aprovado na versão de agora.
+        if (view !== 'meus' && state !== 'no_mural') return
+        items.push(this.postView(post, author, scope.me, state))
+      })
+      nextCursor = page.nextCursor
+      if (items.length > 0 || nextCursor === null) break
+      cursor = nextCursor
+    }
     return {
       schoolName: scope.institution.name,
       canPublish: scope.canPublish,
       paused: scope.paused,
       view,
       items,
-      nextCursor: page.nextCursor,
+      nextCursor,
     }
   }
 
@@ -495,7 +531,11 @@ export class InstitutionSchoolWallService {
 
   // ── A equipe no app Escola (P1 e P2) ──────────────────────────────────────────────────────
 
-  /** A revisão da turma (ou de todas as turmas que a pessoa alcança): esperando e no mural. */
+  /**
+   * A revisão da turma (ou de todas as turmas que a pessoa alcança): esperando e no mural. Revisão do
+   * C4: `pendingCount` é a conta exata do hub de todos os envios esperando (o que mudou depois do
+   * envio entra: a equipe pode não aprovar), o mesmo critério do P1; as listas vão até o teto.
+   */
   async review(
     institutionId: string,
     actor: SchoolActor,
@@ -504,7 +544,7 @@ export class InstitutionSchoolWallService {
     const scope = await this.staffScope(institutionId, actor, false, query.classId)
     const byProfile = new Map(scope.students.map((s) => [s.profileId, s]))
     const authors = scope.students.map((s) => s.profileId)
-    const [waiting, onWall] = await Promise.all([
+    const [waiting, onWall, counts] = await Promise.all([
       this.hubPage({
         institutionId,
         authors,
@@ -517,6 +557,7 @@ export class InstitutionSchoolWallService {
         statuses: ['aprovado'],
         limit: SCHOOL_WALL_REVIEW_MAX,
       }),
+      this.hubCounts({ institutionId, authors, statuses: ['esperando'] }),
     ])
     const posts = [...waiting.items, ...onWall.items]
     const sources = await this.sources(posts.map(keyOf))
@@ -531,32 +572,32 @@ export class InstitutionSchoolWallService {
     return {
       pending,
       onWall: shown,
-      pendingCount: pending.filter((item) => item.state === 'esperando').length,
+      pendingCount: [...counts.values()].reduce((total, count) => total + count, 0),
     }
   }
 
   /**
    * "Pede sua atenção" (P1): quantos jogos esperam a pessoa, nas turmas que ela alcança, no total e
-   * por turma (a turma de agora do autor, não a do envio). O jogo que mudou depois do envio não conta.
+   * por turma (a turma de agora do autor, não a do envio). Revisão do C4: a conta exata do hub (o
+   * mesmo critério do número da aba do P2, com o jogo que mudou depois do envio), sem ler página;
+   * a turma com mais jogos esperando vem primeiro (o "Olhar" vai para ela).
    */
   async attention(institutionId: string, actor: SchoolActor): Promise<SchoolWallAttentionView> {
     const scope = await this.staffScope(institutionId, actor, false)
     const classOf = new Map(scope.students.map((s) => [s.profileId, s.classId]))
-    const page = await this.hubPage({
+    const counts = await this.hubCounts({
       institutionId,
       authors: scope.students.map((s) => s.profileId),
       statuses: ['esperando'],
-      limit: SCHOOL_WALL_SOURCES_MAX,
     })
-    const sources = await this.sources(page.items.map(keyOf))
     const byClass = new Map<string, number>()
-    page.items.forEach((post, index) => {
-      const classId = classOf.get(post.profileId)
-      if (!classId || schoolWallState(post.status, post, sources[index] ?? null) !== 'esperando')
-        return
-      byClass.set(classId, (byClass.get(classId) ?? 0) + 1)
-    })
-    const classes = [...byClass].map(([classId, pending]) => ({ classId, pending }))
+    for (const [profileId, count] of counts) {
+      const classId = classOf.get(profileId)
+      if (classId) byClass.set(classId, (byClass.get(classId) ?? 0) + count)
+    }
+    const classes = [...byClass]
+      .map(([classId, pending]) => ({ classId, pending }))
+      .sort((a, b) => b.pending - a.pending || a.classId.localeCompare(b.classId))
     return { pending: classes.reduce((total, entry) => total + entry.pending, 0), classes }
   }
 
@@ -583,8 +624,14 @@ export class InstitutionSchoolWallService {
 
   /**
    * Aprovar, não aprovar ou tirar do mural. Aprovar e não aprovar levam a revisão e a impressão que
-   * a pessoa viu, conferidas contra o envio e contra a fonte de agora no Members: o jogo que mudou
-   * nunca é aprovado. O vínculo é conferido no Auth na hora e a escola precisa estar em uso.
+   * a pessoa viu, conferidas contra o envio. O vínculo é conferido no Auth na hora e a escola
+   * precisa estar em uso.
+   *
+   * Revisão do C4:
+   * - só aprovar confere a fonte de agora no Members (o jogo que mudou nunca é aprovado). Não
+   *   aprovar (com o motivo) e tirar do mural valem também para o jogo que mudou;
+   * - a resposta sai do envio que o hub gravou, sem ler o Members de novo: uma falha do Members
+   *   depois da decisão salva não vira 503. Aprovar usa a fonte que conferiu antes de decidir.
    */
   async decide(institutionId: string, actor: SchoolActor, postId: string, input: unknown) {
     const command = parseSchoolWallDecisionInput(input)
@@ -597,10 +644,13 @@ export class InstitutionSchoolWallService {
       'recusado',
       'retirado',
     ])
-    if (command.decision !== 'retirar') {
-      if (!sameSchoolWallSource(post, command)) throw SCHOOL_WALL_ERRORS.changed()
+    if (command.decision !== 'retirar' && !sameSchoolWallSource(post, command))
+      throw SCHOOL_WALL_ERRORS.changed()
+    let checked: SchoolWallSource | null = null
+    if (command.decision === 'aprovar') {
       const [source] = await this.sources([keyOf(post)])
       if (!sameSchoolWallSource(source ?? null, post)) throw SCHOOL_WALL_ERRORS.changed()
+      checked = source ?? null
     }
     const result = await this.deps.gateway.decideSchoolWall({
       institutionId,
@@ -614,8 +664,7 @@ export class InstitutionSchoolWallService {
     })
     if (result.status !== 200) throw this.hubFailure(result, 'decide')
     const decided = this.hubPost(result, { institutionId, postId: post.id }, 'decide')
-    const [source] = await this.sources([keyOf(decided)])
-    const state = schoolWallState(decided.status, decided, source ?? null)
+    const state = schoolWallState(decided.status, decided, checked)
     if (!state) throw SCHOOL_WALL_ERRORS.unavailable()
     return { post: this.reviewItem(decided, author, state) }
   }

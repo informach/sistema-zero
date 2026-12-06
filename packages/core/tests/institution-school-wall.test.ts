@@ -5,10 +5,12 @@ import {
   canonicalLessonCreationObjectKey,
 } from '../src/creations/lesson-creation-intent'
 import {
+  isSchoolWallCursor,
   normalizeSchoolWallQuery,
   normalizeSchoolWallReason,
   parseSchoolWallAttention,
   parseSchoolWallDecisionInput,
+  parseSchoolWallHubCounts,
   parseSchoolWallHubPage,
   parseSchoolWallHubPost,
   parseSchoolWallListView,
@@ -205,6 +207,73 @@ describe('C4: o mural da escola no core', () => {
     ).toBeNull()
     expect(parseSchoolWallAttention({ pending: 1 })).toBeNull()
     expect(parseSchoolWallReviewItem({ id: 'x' })).toBeNull()
+  })
+
+  test('revisão do C4: o cursor do mural tem uma forma só; o torto é recusado, nunca ignorado', () => {
+    const cursor = `2026-12-06T12:00:00.123456Z|${id(1)}`
+    expect(isSchoolWallCursor(cursor)).toBe(true)
+    for (const bad of [
+      '',
+      'x',
+      `2026-12-06T12:00:00Z|${id(1)}`,
+      `${cursor}x`,
+      `2026-12-06T12:00:00.123456Z|nao-e-uuid`,
+      `2026-12-06T12:00:00.123456Z|A7A7A7A7-A7A7-4A7A-8A7A-A7A7A7A7A7A7`,
+      42,
+      null,
+    ])
+      expect(isSchoolWallCursor(bad)).toBe(false)
+    expect(parseSchoolWallHubPage({ items: [], nextCursor: cursor })?.nextCursor).toBe(cursor)
+    expect(parseSchoolWallHubPage({ items: [], nextCursor: 'torto' })).toBeNull()
+    const list = {
+      schoolName: 'Escola Ipê Amarelo',
+      canPublish: true,
+      paused: false,
+      view: 'todos',
+      items: [],
+      nextCursor: cursor,
+    }
+    expect(parseSchoolWallListView(list)?.nextCursor).toBe(cursor)
+    expect(parseSchoolWallListView({ ...list, nextCursor: 'torto' })).toBeNull()
+  })
+
+  test('revisão do C4: a conta exata do hub vem por autor, só dos autores pedidos', () => {
+    const asked = [id(3), id(7)]
+    expect(
+      parseSchoolWallHubCounts(
+        {
+          counts: [
+            { profileId: id(3), count: 2 },
+            { profileId: id(7), count: 120 },
+          ],
+        },
+        asked,
+      ),
+    ).toEqual(
+      new Map([
+        [id(3), 2],
+        [id(7), 120],
+      ]),
+    )
+    expect(parseSchoolWallHubCounts({ counts: [] }, asked)).toEqual(new Map())
+    // Autor fora do pedido, repetido ou conta torta: recusa a resposta inteira.
+    expect(parseSchoolWallHubCounts({ counts: [{ profileId: id(9), count: 1 }] }, asked)).toBeNull()
+    expect(
+      parseSchoolWallHubCounts(
+        {
+          counts: [
+            { profileId: id(3), count: 1 },
+            { profileId: id(3), count: 1 },
+          ],
+        },
+        asked,
+      ),
+    ).toBeNull()
+    expect(parseSchoolWallHubCounts({ counts: [{ profileId: id(3), count: 0 }] }, asked)).toBeNull()
+    expect(
+      parseSchoolWallHubCounts({ counts: [{ profileId: id(3), count: 1.5 }] }, asked),
+    ).toBeNull()
+    expect(parseSchoolWallHubCounts({}, asked)).toBeNull()
   })
 
   test('os textos não têm travessão', () => {

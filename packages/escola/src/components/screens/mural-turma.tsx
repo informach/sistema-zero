@@ -3,7 +3,7 @@ import {
   type SchoolWallReviewItemView,
   type SchoolWallReviewView,
 } from '@sistemazero/core/institutions'
-import { wallItemDetail } from '@/lib/school-wall'
+import { wallItemDetail, wallPendingNotes } from '@/lib/school-wall'
 import { Chip, type ChipTone, ErrorCard, IconList } from '../escola-ui'
 import { WallPostActions } from './mural-actions'
 
@@ -55,6 +55,11 @@ export function WallTab({ wall }: { wall: SchoolWallReviewView | null }) {
           <>
             <section className="escola-card" aria-labelledby="p2-mural-esperando">
               <h2 id="p2-mural-esperando">{SCHOOL_WALL_STAFF_TEXTS.pendingTitle}</h2>
+              {wallPendingNotes(wall).map((note) => (
+                <p key={note} className="escola-sm escola-sub">
+                  {note}
+                </p>
+              ))}
               {wall.pending.length === 0 ? (
                 <p className="escola-sub">{SCHOOL_WALL_STAFF_TEXTS.noPending}</p>
               ) : (

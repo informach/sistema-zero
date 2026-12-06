@@ -77,6 +77,13 @@ export const SCHOOL_WALL_TITLE_MAX = 120
 export const SCHOOL_WALL_REASON_MAX = 300
 /** Uma página do mural no tablet. */
 export const SCHOOL_WALL_PAGE_MAX = 24
+/**
+ * Revisão do C4: quantas páginas do hub o serviço das escolas lê numa resposta do tablet quando os
+ * jogos de uma página saem todos na conferência da fonte (o jogo que mudou não aparece). A página
+ * vazia com cursor nunca vira "Ainda não há jogos": o serviço segue lendo até este teto e devolve o
+ * cursor para o "Ver mais".
+ */
+export const SCHOOL_WALL_PAGE_SCAN_MAX = 4
 /** Uma página da revisão da professora (cada lista). */
 export const SCHOOL_WALL_REVIEW_MAX = 50
 /** Até quantos autores a autoridade manda ao hub num pedido (a escola inteira cabe). */
@@ -88,6 +95,13 @@ export const SCHOOL_WALL_QUERY_MAX = 60
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?Z$/
+/**
+ * O cursor do mural: o instante do envio com os microssegundos e o id do envio, como o hub grava
+ * (`2026-12-06T12:00:00.123456Z|<uuid minúsculo>`). Revisão do C4: o hub, o serviço das escolas e
+ * o BFF recusam o cursor torto (400); nenhum deles o trata como "sem cursor".
+ */
+const SCHOOL_WALL_CURSOR =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z\|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 function isUuid(value: unknown): value is string {
   return typeof value === 'string' && UUID.test(value)
@@ -113,6 +127,11 @@ export function isSchoolWallView(value: unknown): value is SchoolWallView {
 
 export function isSchoolWallState(value: unknown): value is SchoolWallState {
   return typeof value === 'string' && (SCHOOL_WALL_STATES as readonly string[]).includes(value)
+}
+
+/** O cursor do mural na forma que o hub grava (ver `SCHOOL_WALL_CURSOR`). */
+export function isSchoolWallCursor(value: unknown): value is string {
+  return typeof value === 'string' && SCHOOL_WALL_CURSOR.test(value)
 }
 
 /** Uma revisão confirmada: inteiro positivo. */
@@ -223,6 +242,10 @@ export interface SchoolWallHubSubmit {
 /**
  * `POST /hub/internal/school-wall/query`: os envios da escola cujos autores a autoridade de agora
  * alcança (`authors`), nas situações pedidas. O hub nunca devolve um autor fora da lista.
+ *
+ * `latestPerGame` (revisão do C4, a aba "Meus"): só o envio mais novo de cada jogo (perfil, aula e
+ * bloco). O recusado ou tirado que tem um envio mais novo do mesmo jogo, em qualquer situação, fica
+ * de fora; o filtro vale linha a linha, então o cursor não repete nem pula.
  */
 export interface SchoolWallHubQuery {
   institutionId: string
@@ -231,7 +254,23 @@ export interface SchoolWallHubQuery {
   postId?: string
   q?: string
   cursor?: string
+  latestPerGame?: boolean
   limit: number
+}
+
+/**
+ * `POST /hub/internal/school-wall/count` (revisão do C4): quantos envios cada autor tem nas
+ * situações pedidas, com o mesmo filtro da consulta (a escola e os autores que a autoridade de agora
+ * mandou). O autor sem envio não vem. A conta é exata: o P1 e o P2 não leem uma página para contar.
+ */
+export interface SchoolWallHubCount {
+  institutionId: string
+  authors: string[]
+  statuses: SchoolWallPostStatus[]
+}
+
+export interface SchoolWallHubCounts {
+  counts: { profileId: string; count: number }[]
 }
 
 export interface SchoolWallHubPage {
@@ -346,9 +385,36 @@ export function parseSchoolWallHubPage(raw: unknown): SchoolWallHubPage | null {
     items.push(post)
   }
   const nextCursor = raw.nextCursor
-  if (nextCursor !== null && (typeof nextCursor !== 'string' || nextCursor.length > 200))
-    return null
+  if (nextCursor !== null && !isSchoolWallCursor(nextCursor)) return null
   return { items, nextCursor }
+}
+
+/**
+ * A conta do hub por autor (`{counts: [{profileId, count}]}`), conferida contra os autores pedidos:
+ * autor fora do pedido, repetido ou conta que não é inteiro positivo recusam a resposta inteira.
+ */
+export function parseSchoolWallHubCounts(
+  raw: unknown,
+  asked: readonly string[],
+): Map<string, number> | null {
+  if (!isRecord(raw) || !Array.isArray(raw.counts)) return null
+  const allowed = new Set(asked.map((profileId) => profileId.toLowerCase()))
+  const out = new Map<string, number>()
+  for (const entry of raw.counts) {
+    if (!isRecord(entry) || !isUuid(entry.profileId)) return null
+    const profileId = entry.profileId.toLowerCase()
+    const count = entry.count
+    if (
+      !allowed.has(profileId) ||
+      out.has(profileId) ||
+      typeof count !== 'number' ||
+      !Number.isSafeInteger(count) ||
+      count < 1
+    )
+      return null
+    out.set(profileId, count)
+  }
+  return out
 }
 
 // ── O Members (a fonte do jogo) ─────────────────────────────────────────────────────────────
@@ -458,8 +524,10 @@ export interface SchoolWallReviewItemView {
 
 /**
  * `GET /institutions/space/:institutionId/school/wall?classId=` (P2): os envios esperando a equipe
- * e os jogos no mural, só das turmas que a pessoa alcança agora. `pendingCount` conta só os que
- * ainda podem ser aprovados (`esperando`).
+ * e os jogos no mural, só das turmas que a pessoa alcança agora. Revisão do C4: `pendingCount` é a
+ * conta exata do hub de todos os envios esperando a equipe, com o jogo que mudou depois do envio
+ * (a equipe pode não aprovar; aprovar só a versão de agora). É o mesmo critério do P1. As listas
+ * mostram até `SCHOOL_WALL_REVIEW_MAX` cada; a tela diz em texto quando há mais e quantos mudaram.
  */
 export interface SchoolWallReviewView {
   pending: SchoolWallReviewItemView[]
@@ -469,7 +537,8 @@ export interface SchoolWallReviewView {
 
 /**
  * `GET /institutions/space/:institutionId/school/wall/attention` (P1): quantos esperam, no total e
- * por turma (o "Olhar" leva à aba "Mural da turma" da turma que tem jogo esperando).
+ * por turma, pela conta exata do hub (revisão do C4), com o mesmo critério do `pendingCount` do P2.
+ * O "Olhar" leva à aba "Mural da turma" da turma com mais jogos esperando.
  */
 export interface SchoolWallAttentionView {
   pending: number
@@ -576,7 +645,7 @@ export function parseSchoolWallListView(raw: unknown): SchoolWallListView | null
     items.push(item)
   }
   const nextCursor = raw.nextCursor
-  if (nextCursor !== null && typeof nextCursor !== 'string') return null
+  if (nextCursor !== null && !isSchoolWallCursor(nextCursor)) return null
   return {
     schoolName: raw.schoolName,
     canPublish: raw.canPublish,
@@ -713,9 +782,15 @@ export const SCHOOL_WALL_TEXTS = {
     retirado: 'Saiu do mural',
   } satisfies Record<SchoolWallState, string>,
   cancel: 'Tirar meu envio',
+  more: 'Ver mais',
+  loadingMore: 'Carregando mais jogos…',
+  moreUnavailable: 'Não deu para ver mais jogos agora. Tente de novo.',
   send: 'Mandar para o mural da escola',
+  sendAgain: 'Mandar de novo',
   sending: 'Mandando…',
   sent: 'Seu jogo foi para a professora olhar. Ele aparece no mural da escola depois que ela aprovar.',
+  alreadyOnWall: 'Este jogo já está no mural.',
+  alreadyWaiting: 'Este jogo já está esperando a professora.',
   sendSaveFirst:
     'Guarde o jogo antes de mandar. O que vai para a professora é a última versão guardada.',
   sendOnlyJavascript: 'Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.',
@@ -739,6 +814,12 @@ export const SCHOOL_WALL_STAFF_TEXTS = {
   play: 'Jogar',
   reasonLabel: 'Motivo (opcional, o aluno lê)',
   changed: 'O jogo mudou depois do envio. O aluno precisa mandar de novo.',
+  changedPending: (count: number) =>
+    count === 1
+      ? '1 jogo desta lista mudou depois do envio. Ele conta no número da aba: dá para não aprovar ou esperar o aluno mandar de novo.'
+      : `${count} jogos desta lista mudaram depois do envio. Eles contam no número da aba: dá para não aprovar ou esperar o aluno mandar de novo.`,
+  moreThanShown: (shown: number, total: number) =>
+    `Aparecem os ${shown} mais novos de ${total}. Decida estes para ver os outros.`,
   rules:
     'Você aprova uma versão do jogo. Se o aluno mudar o jogo depois, ele sai do mural até você aprovar de novo.',
   unavailable: 'Não deu para carregar o mural da turma agora.',

@@ -238,6 +238,50 @@ describe('C4: o BFF do mural da escola no tablet', () => {
     expect(await closed.json()).toEqual({ error: { code: 'SCHOOL_WALL_CLOSED' } })
   })
 
+  test('revisão do C4: o "Ver mais" leva o cursor ao serviço e traz o próximo; o torto é 400', async () => {
+    const h = harness()
+    const cursor = `2026-12-06T12:00:00.123456Z|${POST}`
+    const next = `2026-12-06T11:00:00.000001Z|${AUTHOR}`
+    h.answerTablet(() => ({
+      status: 200,
+      body: {
+        schoolName: 'Escola Ipê Amarelo',
+        canPublish: true,
+        paused: false,
+        view: 'todos',
+        items: [postView()],
+        nextCursor: next,
+      },
+    }))
+    const page = await h.routes.schoolWall.GET(
+      req(`?visao=todos&cursor=${encodeURIComponent(cursor)}`),
+    )
+    expect(page.status).toBe(200)
+    expect(((await page.json()) as { nextCursor: string | null }).nextCursor).toBe(next)
+    expect(h.tabletCalls.at(-1)).toMatchObject({ query: { view: 'todos', cursor } })
+    // O cursor torto não vira "sem cursor" (a primeira página de novo): 400 sem chamar o serviço.
+    const calls = h.tabletCalls.length
+    for (const bad of ['torto', `2026-12-06T12:00:00Z|${POST}`, 'x'.repeat(300)]) {
+      const refused = await h.routes.schoolWall.GET(req(`?cursor=${encodeURIComponent(bad)}`))
+      expect(refused.status).toBe(400)
+      expect(await refused.json()).toEqual({ error: { code: 'VALIDATION_ERROR' } })
+    }
+    expect(h.tabletCalls.length).toBe(calls)
+    // O serviço que devolve um cursor torto não chega à página.
+    h.answerTablet(() => ({
+      status: 200,
+      body: {
+        schoolName: 'Escola Ipê Amarelo',
+        canPublish: true,
+        paused: false,
+        view: 'todos',
+        items: [],
+        nextCursor: 'torto',
+      },
+    }))
+    expect((await h.routes.schoolWall.GET(req(''))).status).toBe(502)
+  })
+
   test('jogar: os bytes da versão aprovada lidos no servidor, os endereços derivados aqui', async () => {
     const game = await studioGame(AUTHOR)
     const h = harness({ objects: game.objects })

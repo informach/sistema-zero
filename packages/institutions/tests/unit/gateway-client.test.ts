@@ -630,6 +630,11 @@ describe('C4: o mural da escola pela borda (o hub e o Members)', () => {
       statuses: ['aprovado'],
       limit: 24,
     })
+    await client.countSchoolWall({
+      institutionId: INSTITUTION,
+      authors: [PROFILE],
+      statuses: ['esperando'],
+    })
     await client.decideSchoolWall({
       institutionId: INSTITUTION,
       postId: POST_ID,
@@ -658,6 +663,7 @@ describe('C4: o mural da escola pela borda (o hub e o Members)', () => {
     expect(pedidos.map((p) => new URL(p.url).pathname)).toEqual([
       '/hub/internal/school-wall/submit',
       '/hub/internal/school-wall/query',
+      '/hub/internal/school-wall/count',
       '/hub/internal/school-wall/decide',
       '/hub/internal/school-wall/withdraw',
       '/members/internal/school-wall/sources',
@@ -667,11 +673,20 @@ describe('C4: o mural da escola pela borda (o hub e o Members)', () => {
       expect(pedido.headers['x-consumer-id']).toBe('institutions')
       expect(assinaturaValida(pedido)).toBe(true)
     }
-    expect(JSON.parse(pedidos[2]?.body ?? '{}')).toMatchObject({
+    expect(JSON.parse(pedidos[2]?.body ?? '{}')).toEqual({
+      institutionId: INSTITUTION,
+      authors: [PROFILE],
+      statuses: ['esperando'],
+    })
+    expect(JSON.parse(pedidos[3]?.body ?? '{}')).toMatchObject({
       decision: 'aprovar',
       actor: { accountId: USER, role: 'professor' },
     })
     const nulo = createNullInstitutionsGateway()
+    expect(
+      (await nulo.countSchoolWall({ institutionId: INSTITUTION, authors: [], statuses: [] }))
+        .status,
+    ).toBe(502)
     expect(
       (
         await nulo.querySchoolWall({

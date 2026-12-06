@@ -39,7 +39,8 @@ const FAILED = 'Não deu certo agora. Tente de novo.'
 /**
  * C4, P2 Mural da turma: jogar, aprovar, não aprovar (com o motivo que o aluno lê) e tirar do mural.
  * A decisão leva a revisão e a impressão do envio que a pessoa vê: se o aluno mudou o jogo depois,
- * o serviço recusa e a tela diz em texto. Depois de decidir, a página lê de novo (`router.refresh`).
+ * o serviço recusa aprovar e a tela diz em texto. Revisão do C4: o jogo que mudou pode ser não
+ * aprovado (ou tirado do mural, se estava lá). Depois de decidir, a página lê de novo.
  */
 export function WallPostActions({
   item,
@@ -109,27 +110,27 @@ export function WallPostActions({
             {SCHOOL_WALL_STAFF_TEXTS.play}
           </button>
         ) : null}
-        {actions.decide ? (
-          <>
-            <button
-              type="button"
-              className="escola-btn"
-              data-size="sm"
-              disabled={loading}
-              onClick={() => decide('aprovar')}
-            >
-              {SCHOOL_WALL_STAFF_TEXTS.approve}
-            </button>
-            <button
-              type="button"
-              className="escola-btn2"
-              data-size="sm"
-              aria-expanded={asking === 'recusar'}
-              onClick={() => setAsking(asking === 'recusar' ? null : 'recusar')}
-            >
-              {SCHOOL_WALL_STAFF_TEXTS.reject}
-            </button>
-          </>
+        {actions.approve ? (
+          <button
+            type="button"
+            className="escola-btn"
+            data-size="sm"
+            disabled={loading}
+            onClick={() => decide('aprovar')}
+          >
+            {SCHOOL_WALL_STAFF_TEXTS.approve}
+          </button>
+        ) : null}
+        {actions.reject ? (
+          <button
+            type="button"
+            className="escola-btn2"
+            data-size="sm"
+            aria-expanded={asking === 'recusar'}
+            onClick={() => setAsking(asking === 'recusar' ? null : 'recusar')}
+          >
+            {SCHOOL_WALL_STAFF_TEXTS.reject}
+          </button>
         ) : null}
         {actions.remove ? (
           <button

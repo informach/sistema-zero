@@ -34,7 +34,7 @@ const PLAY_ACTIVITY_LIMIT = 30
 
 type ListState =
   | { kind: 'loading' }
-  | { kind: 'ready'; list: SchoolWallListView }
+  | { kind: 'ready'; list: SchoolWallListView; more: 'idle' | 'loading' | 'error' }
   | { kind: 'error'; text: string }
 
 type Playing =
@@ -48,6 +48,13 @@ type Playing =
  * ("Meus", com a situação). O nome nunca aparece: só o apelido do crachá. Jogar lê a versão aprovada
  * pelo BFF (os bytes conferidos no servidor). Publicar começa na aula do jogo ("Mandar para o mural
  * da escola"); a professora olha antes. Sem comentários, reações, anexos ou notificações.
+ *
+ * Revisão do C4:
+ * - "Ver mais" traz a próxima página com o cursor do hub; a página que veio vazia com cursor mostra
+ *   "Ver mais", nunca "Ainda não há jogos" (o serviço já seguiu lendo até o teto dele);
+ * - cada pedido leva um número: a resposta de uma aba trocada, de um "Ver mais" antigo ou de um
+ *   "Jogar" depois de "Voltar ao mural" (ou de outro "Jogar") não entra na tela;
+ * - o próprio envio que mudou depois do envio também pode sair ("Tirar meu envio").
  */
 export function SchoolMuralView({ institutionName }: { institutionName: string | null }) {
   const { call } = useSchoolApi()
@@ -57,19 +64,24 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
   const [steps, setSteps] = useState(false)
   const [playing, setPlaying] = useState<Playing | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  // A aba de agora (tirar o envio de uma aba já trocada não relê a aba velha).
   const current = useRef(view)
   current.current = view
+  // O número do pedido de agora: a resposta de um pedido mais velho não entra na tela.
+  const listRequest = useRef(0)
+  const playRequest = useRef(0)
 
   const load = useCallback(
     async (wanted: SchoolWallView) => {
+      const ticket = ++listRequest.current
       setState({ kind: 'loading' })
       const result = await call(`/api/escola/mural?visao=${wanted}`)
-      // A resposta de uma aba já trocada não entra na tela.
-      if (current.current !== wanted) return
+      // A resposta de uma aba já trocada (ou de uma leitura mais velha) não entra na tela.
+      if (ticket !== listRequest.current) return
       const list = result.status === 200 ? parseSchoolWallListView(result.body) : null
       setState(
         list
-          ? { kind: 'ready', list }
+          ? { kind: 'ready', list, more: 'idle' }
           : { kind: 'error', text: schoolWallListText(result.status, result.code) },
       )
     },
@@ -79,6 +91,40 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
   useEffect(() => {
     void load(view)
   }, [load, view])
+
+  // A tela fechada não recebe resposta nenhuma.
+  useEffect(
+    () => () => {
+      listRequest.current += 1
+      playRequest.current += 1
+    },
+    [],
+  )
+
+  /** "Ver mais": a próxima página com o cursor do hub, somada à lista que está na tela. */
+  async function loadMore(list: SchoolWallListView) {
+    if (!list.nextCursor) return
+    const ticket = ++listRequest.current
+    setState({ kind: 'ready', list, more: 'loading' })
+    const result = await call(
+      `/api/escola/mural?visao=${list.view}&cursor=${encodeURIComponent(list.nextCursor)}`,
+    )
+    if (ticket !== listRequest.current) return
+    const page = result.status === 200 ? parseSchoolWallListView(result.body) : null
+    if (!page || page.view !== list.view) {
+      setState({ kind: 'ready', list, more: 'error' })
+      return
+    }
+    const seen = new Set(list.items.map((post) => post.id))
+    setState({
+      kind: 'ready',
+      list: {
+        ...page,
+        items: [...list.items, ...page.items.filter((post) => !seen.has(post.id))],
+      },
+      more: 'idle',
+    })
+  }
 
   // O jogo roda num iframe: a janela não vê o toque. Enquanto o jogo está aberto, a sessão conta
   // como em uso (no máximo 30 minutos por jogo aberto).
@@ -97,11 +143,14 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
   }, [playing, markActivity])
 
   async function play(post: SchoolWallPostView) {
+    const ticket = ++playRequest.current
     setPlaying({ kind: 'loading', post })
     const result = await call<{ post?: unknown; project?: unknown }>(
       `/api/escola/mural/${post.id}/jogar`,
       { method: 'POST', body: {} },
     )
+    // Depois de "Voltar ao mural", de outro "Jogar" ou da tela fechada, a resposta não entra.
+    if (ticket !== playRequest.current) return
     let project: EditableStudioProject | null = null
     try {
       // O documento que a régua do host recusa lança: o jogo não abre, e a tela diz em texto.
@@ -116,8 +165,14 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
     )
   }
 
+  function closeGame() {
+    playRequest.current += 1
+    setPlaying(null)
+  }
+
   async function withdraw(post: SchoolWallPostView) {
     const result = await call(`/api/escola/mural/${post.id}/cancelar`, { method: 'POST', body: {} })
+    if (current.current !== view) return
     setNotice(
       result.status === 200
         ? 'Seu envio saiu do mural. O jogo continua guardado na aula.'
@@ -142,7 +197,7 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
               {playing.post.authorNickname} · {playing.post.className}
             </p>
           </div>
-          <button type="button" className={SECONDARY} onClick={() => setPlaying(null)}>
+          <button type="button" className={SECONDARY} onClick={closeGame}>
             {SCHOOL_WALL_TEXTS.close}
           </button>
         </div>
@@ -159,11 +214,11 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
               title={playing.post.title}
               className="h-full w-full"
               onError={() =>
-                setPlaying({
-                  kind: 'error',
-                  post: playing.post,
-                  text: SCHOOL_WALL_TEXTS.playUnavailable,
-                })
+                setPlaying((now) =>
+                  now?.kind === 'ready' && now.post.id === playing.post.id
+                    ? { kind: 'error', post: now.post, text: SCHOOL_WALL_TEXTS.playUnavailable }
+                    : now,
+                )
               }
             />
           </div>
@@ -237,7 +292,7 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
           {state.text}
         </p>
       ) : null}
-      {list && list.items.length === 0 ? (
+      {list && list.items.length === 0 && list.nextCursor === null ? (
         <p className="text-muted-foreground text-lg">
           {view === 'meus' ? SCHOOL_WALL_TEXTS.emptyMine : SCHOOL_WALL_TEXTS.empty}
         </p>
@@ -269,7 +324,9 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
                     {SCHOOL_WALL_TEXTS.states[post.state]}
                   </p>
                   {post.reason ? <p className="text-sm">{post.reason}</p> : null}
-                  {post.state === 'esperando' || post.state === 'no_mural' ? (
+                  {post.state === 'esperando' ||
+                  post.state === 'no_mural' ||
+                  post.state === 'mudou' ? (
                     <button
                       type="button"
                       className="self-start font-bold underline"
@@ -283,6 +340,23 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
             </li>
           ))}
         </ul>
+      ) : null}
+      {state.kind === 'ready' && state.list.nextCursor ? (
+        <div className="flex flex-col items-start gap-2">
+          <button
+            type="button"
+            className={SECONDARY}
+            disabled={state.more === 'loading'}
+            onClick={() => void loadMore(state.list)}
+          >
+            {state.more === 'loading' ? SCHOOL_WALL_TEXTS.loadingMore : SCHOOL_WALL_TEXTS.more}
+          </button>
+          {state.more === 'error' ? (
+            <p role="alert" className="font-bold">
+              {SCHOOL_WALL_TEXTS.moreUnavailable}
+            </p>
+          ) : null}
+        </div>
       ) : null}
       <section className={CARD} aria-labelledby="k5-como">
         <h2 id="k5-como" className="font-bold text-lg">

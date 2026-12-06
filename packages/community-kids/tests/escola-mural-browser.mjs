@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { captureWidths, runSchoolTabletBrowser, SESSAO } from './fixtures/school-tablet-runner.mjs'
-import { POST_FAROL, POST_NAVE, wallApi } from './fixtures/school-wall-data.mjs'
+import { POST_FAROL, POST_MEU_MUDOU, POST_NAVE, wallApi } from './fixtures/school-wall-data.mjs'
 
 // C4 (K5): o Mural da escola no tablet com o BFF do mural (transporte controlado: NÃO é aceite do
 // serviço das escolas, do hub nem do Members, que têm provas próprias). Os jogos aprovados com o
 // apelido do crachá, as abas Todos, Minha turma e Meus (com a situação), "Publicar meu jogo" leva à
 // aula, jogar abre o jogo conferido pelo BFF e a recusa aparece em texto. Toda chamada leva a prova
-// da sessão do crachá.
+// da sessão do crachá. Revisão do C4: "Ver mais" traz a segunda página com o cursor e o próprio
+// envio que mudou depois do envio também pode sair.
 await runSchoolTabletBrowser(
   { artifacts: 'escola-k5-mural', overrides: wallApi },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
@@ -20,6 +21,14 @@ await runSchoolTabletBrowser(
     assert.equal(await page.getByRole('button', { name: 'Jogar' }).count(), 2)
     await captureWidths(page, artifacts, assertFonts, 'mural')
 
+    // Revisão do C4: "Ver mais" leva o cursor do hub e soma a segunda página à primeira (o BFF
+    // falso só devolve "O robô que dança" com o cursor `CURSOR_TODOS`).
+    await page.setViewportSize({ width: 1024, height: 1000 })
+    await page.getByRole('button', { name: 'Ver mais' }).click()
+    await page.getByText('O robô que dança').waitFor()
+    assert.equal(await page.getByRole('button', { name: 'Jogar' }).count(), 3)
+    assert.equal(await page.getByRole('button', { name: 'Ver mais' }).count(), 0)
+
     // "Publicar meu jogo" explica o caminho pela aula (a professora olha antes).
     await page.getByRole('button', { name: 'Publicar meu jogo' }).click()
     await page.getByText(/Mandar para o mural da escola/).waitFor()
@@ -31,6 +40,15 @@ await runSchoolTabletBrowser(
     await page.getByText('Esperando a professora').waitFor()
     await page.getByText('A professora não aprovou').waitFor()
     await page.getByText('Falta o farol apagar quando recomeça.').waitFor()
+    // Revisão do C4: o envio que mudou depois do envio também sai ("Tirar meu envio").
+    await page.getByText('Mudou depois do envio. Mande de novo pela aula.').waitFor()
+    assert.equal(await page.getByRole('button', { name: 'Tirar meu envio' }).count(), 2)
+    await page
+      .locator('li', { hasText: 'A pista de corrida' })
+      .getByRole('button', { name: 'Tirar meu envio' })
+      .click()
+    await page.getByText(/Seu envio saiu do mural/).waitFor()
+    assert.ok(posts.some((p) => p.path === `/api/escola/mural/${POST_MEU_MUDOU}/cancelar`))
     await page.screenshot({
       path: join(artifacts, 'mural-meus-1024.png'),
       fullPage: true,

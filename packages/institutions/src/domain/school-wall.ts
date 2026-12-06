@@ -1,5 +1,6 @@
 import type {
   InstitutionGrade,
+  SchoolWallHubCount,
   SchoolWallHubDecide,
   SchoolWallHubQuery,
   SchoolWallHubSubmit,
@@ -47,6 +48,8 @@ export interface SchoolWallGateway {
   submitSchoolWall(input: SchoolWallHubSubmit): Promise<GatewayResult>
   /** `POST /hub/internal/school-wall/query`. */
   querySchoolWall(input: SchoolWallHubQuery): Promise<GatewayResult>
+  /** `POST /hub/internal/school-wall/count` (revisão do C4: a conta exata do P1 e do P2). */
+  countSchoolWall(input: SchoolWallHubCount): Promise<GatewayResult>
   /** `POST /hub/internal/school-wall/decide`. */
   decideSchoolWall(input: SchoolWallHubDecide): Promise<GatewayResult>
   /** `POST /hub/internal/school-wall/withdraw`. */
@@ -80,6 +83,7 @@ export const SCHOOL_WALL_ERRORS = {
       'SCHOOL_WALL_PAUSED',
       'O mural está pausado. Dá para ver e jogar, mas não publicar agora.',
     ),
+  invalid: (message: string) => new SchoolWallError(400, 'SCHOOL_WALL_INVALID', message),
   notFound: () =>
     new SchoolWallError(
       404,

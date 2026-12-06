@@ -51,10 +51,8 @@ async function mount(node: ReactNode) {
   return host
 }
 
-function sendButtons(host: HTMLElement) {
-  return [...host.querySelectorAll('button')].filter(
-    (b) => b.textContent === SCHOOL_WALL_TEXTS.send,
-  )
+function sendButtons(host: HTMLElement, label: string = SCHOOL_WALL_TEXTS.send) {
+  return [...host.querySelectorAll('button')].filter((b) => b.textContent === label)
 }
 
 async function click(button: HTMLButtonElement | undefined) {
@@ -64,7 +62,7 @@ async function click(button: HTMLButtonElement | undefined) {
   })
 }
 
-test('o rascunho do bloco é confirmado antes; depois, a frase do servidor', async () => {
+test('o rascunho do bloco é confirmado antes; depois, a frase do servidor e o "Mandar de novo"', async () => {
   const { coordinator, saved } = drafts()
   const sent: Array<{ lessonId: string; blockId: string }> = []
   const host = await mount(
@@ -84,8 +82,12 @@ test('o rascunho do bloco é confirmado antes; depois, a frase do servidor', asy
   expect(host.querySelector('[role="status"]')?.textContent).toBe(SCHOOL_WALL_TEXTS.sent)
   expect(saved).toEqual([{ lessonId: LESSON, confirm: [BLOCK] }])
   expect(sent).toEqual([{ lessonId: LESSON, blockId: BLOCK }])
-  // Mandado: o botão sai (a professora olha antes de aparecer).
+  // Revisão do C4: mandado, o botão fica como "Mandar de novo" (o jogo que mudou volta pela aula).
   expect(sendButtons(host).length).toBe(0)
+  await click(sendButtons(host, SCHOOL_WALL_TEXTS.sendAgain)[0])
+  expect(sent.length).toBe(2)
+  expect(saved.length).toBe(2)
+  expect(sendButtons(host, SCHOOL_WALL_TEXTS.sendAgain).length).toBe(1)
 })
 
 test('o rascunho que não chegou à nuvem: nada é mandado', async () => {

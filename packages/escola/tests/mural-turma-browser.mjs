@@ -14,7 +14,8 @@ import {
 // nome do cadastro e o apelido do mural, o jogo que mudou depois do envio em texto, aprovar com a
 // versão que ela vê, não aprovar com o motivo, tirar do mural e jogar (o jogo conferido pelo BFF
 // abre num quadro; a recusa aparece em texto). O BFF é falso: não qualifica o serviço das escolas,
-// o hub nem o Members, que têm provas próprias.
+// o hub nem o Members, que têm provas próprias. Revisão do C4: o número da aba conta o jogo que
+// mudou (a lista diz em texto) e ele pode ser não aprovado, sem aprovar nem jogar.
 const decisions = []
 await runEscolaScreenBrowser(
   {
@@ -46,7 +47,7 @@ await runEscolaScreenBrowser(
   },
   async ({ page, capture }) => {
     await page.getByRole('heading', { name: '5º B · 22 alunos' }).waitFor()
-    const tab = page.getByRole('link', { name: 'Mural da turma · 2' })
+    const tab = page.getByRole('link', { name: 'Mural da turma · 3' })
     assert.equal(await tab.getAttribute('aria-current'), 'page')
     await page.getByRole('heading', { name: 'Esperando você' }).waitFor()
     await page.getByText('Bruno Tavares · no mural como Bruno T. · enviado em 09/03').waitFor()
@@ -54,6 +55,10 @@ await runEscolaScreenBrowser(
     await page.getByRole('heading', { name: 'No mural' }).waitFor()
     assert.equal(await page.getByRole('button', { name: 'Aprovar' }).count(), 2)
     assert.equal(await page.getByRole('button', { name: 'Tirar do mural' }).count(), 1)
+    // Revisão do C4: o jogo que mudou só pode ser não aprovado; a lista diz que ele conta.
+    await page.getByText('1 jogo desta lista mudou depois do envio.', { exact: false }).waitFor()
+    const mudou = page.locator('.escola-row', { hasText: 'A nave que desvia' })
+    assert.deepEqual(await mudou.getByRole('button').allTextContents(), ['Não aprovar'])
     await capture('mural-turma')
 
     // Não aprovar com o motivo que o aluno lê.

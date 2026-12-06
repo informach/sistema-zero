@@ -1,4 +1,6 @@
 import type {
+  SchoolWallHubCount,
+  SchoolWallHubCounts,
   SchoolWallHubDecide,
   SchoolWallHubPage,
   SchoolWallHubPost,
@@ -56,8 +58,13 @@ export interface SchoolWallRepository {
   submit(
     input: SchoolWallHubSubmit & { id: string; now: Date },
   ): Promise<{ post: SchoolWallHubPost; created: boolean }>
-  /** Os envios dos autores pedidos, nas situações pedidas, do mais novo ao mais antigo. */
+  /**
+   * Os envios dos autores pedidos, nas situações pedidas, do mais novo ao mais antigo. Com
+   * `latestPerGame`, só o envio mais novo de cada jogo. O cursor torto é recusado (nunca ignorado).
+   */
   query(input: SchoolWallHubQuery): Promise<SchoolWallHubPage>
+  /** Revisão do C4: quantos envios cada autor tem, com o mesmo filtro da consulta. */
+  count(input: SchoolWallHubCount): Promise<SchoolWallHubCounts>
   /** A decisão da equipe (trava a linha). Repetir a mesma decisão devolve o mesmo envio. */
   decide(input: SchoolWallHubDecide & { now: Date }): Promise<SchoolWallHubPost>
   /** O próprio aluno tira o envio vivo. Repetir devolve o mesmo envio. */

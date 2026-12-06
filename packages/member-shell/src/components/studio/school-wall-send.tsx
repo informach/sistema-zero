@@ -11,7 +11,9 @@ import type { SchoolWallPlayerAdapter } from '../lesson-player-context'
  * C4 (tablet da escola): "Mandar para o mural da escola" no bloco do Estúdio com vitrine. Antes de
  * mandar, o rascunho do bloco sobe e é confirmado na nuvem do crachá (`withSavedDrafts`): o que vai
  * para a professora é sempre a última versão guardada. O servidor confere de novo a revisão e a
- * impressão; nada aparece no mural antes de a professora aprovar.
+ * impressão; nada aparece no mural antes de a professora aprovar. Revisão do C4: depois de mandar,
+ * o botão fica como "Mandar de novo" (o jogo que mudou volta pela aula, como o mural diz); a mesma
+ * versão mandada de novo não cria outro envio.
  */
 export function SchoolWallSend(props: {
   lessonId: string
@@ -45,12 +47,14 @@ export function SchoolWallSend(props: {
   }
   return (
     <div className="flex flex-wrap items-center gap-3 px-3" data-testid="school-wall-send">
-      {state === 'sent' ? null : (
-        <Button type="button" variant="outline" onClick={send} disabled={state === 'sending'}>
-          {state === 'sending' ? <Spinner /> : null}
-          {state === 'sending' ? SCHOOL_WALL_TEXTS.sending : SCHOOL_WALL_TEXTS.send}
-        </Button>
-      )}
+      <Button type="button" variant="outline" onClick={send} disabled={state === 'sending'}>
+        {state === 'sending' ? <Spinner /> : null}
+        {state === 'sending'
+          ? SCHOOL_WALL_TEXTS.sending
+          : state === 'sent'
+            ? SCHOOL_WALL_TEXTS.sendAgain
+            : SCHOOL_WALL_TEXTS.send}
+      </Button>
       {message ? (
         <p role="status" className="text-sm text-muted-foreground">
           {message}

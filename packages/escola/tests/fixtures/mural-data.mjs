@@ -52,9 +52,13 @@ export const NO_MURAL = item(POST_NO_MURAL, 'A chave do farol', 'Ana Clara Ferre
   decidedAt: '2027-03-08T15:00:00.000Z',
 })
 
-/** A revisão do 5º B: dois esperando, um que mudou depois do envio e um no mural. */
+/**
+ * A revisão do 5º B: dois esperando, um que mudou depois do envio e um no mural. Revisão do C4: o
+ * número da aba é a conta exata do hub de todos os envios esperando, com o que mudou (a equipe pode
+ * não aprovar): 3.
+ */
 /** @type {import('@sistemazero/core/institutions').SchoolWallReviewView} */
-export const review = { pending: [FAROL, PIZZA, MUDOU], onWall: [NO_MURAL], pendingCount: 2 }
+export const review = { pending: [FAROL, PIZZA, MUDOU], onWall: [NO_MURAL], pendingCount: 3 }
 
 /** "Pede sua atenção" (P1): os dois jogos esperando, os dois no 5º B. */
 /** @type {import('@sistemazero/core/institutions').SchoolWallAttentionView} */

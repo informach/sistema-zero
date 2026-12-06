@@ -9,6 +9,12 @@ export const POST_FAROL = 'a7a7a7a7-a7a7-4a7a-8a7a-a7a7a7a7a7a7'
 export const POST_NAVE = 'a8a8a8a8-a8a8-4a8a-8a8a-a8a8a8a8a8a8'
 export const POST_MEU = 'a9a9a9a9-a9a9-4a9a-8a9a-a9a9a9a9a9a9'
 export const POST_MUDOU = 'aaaaaaa1-aaaa-4aaa-8aaa-aaaaaaaaaaa1'
+/** Revisão do C4: o envio do próprio aluno que mudou depois do envio (dá para tirar). */
+export const POST_MEU_MUDOU = 'aaaaaaa2-aaaa-4aaa-8aaa-aaaaaaaaaaa2'
+/** Revisão do C4: o jogo da segunda página de "Todos" (o "Ver mais"). */
+export const POST_ROBO = 'aaaaaaa3-aaaa-4aaa-8aaa-aaaaaaaaaaa3'
+/** O cursor da primeira página de "Todos", na forma do hub. */
+export const CURSOR_TODOS = `2027-03-09T13:00:00.000000Z|${POST_FAROL}`
 
 const post = (id, title, authorNickname, className, patch = {}) => ({
   id,
@@ -22,8 +28,13 @@ const post = (id, title, authorNickname, className, patch = {}) => ({
   ...patch,
 })
 
-/** `?visao=todos|turma|meus` → a lista do mural. */
-export function wallList(view) {
+/**
+ * `?visao=todos|turma|meus&cursor=` → a lista do mural. "Todos" tem duas páginas (revisão do C4: o
+ * "Ver mais" com o cursor do hub); "Meus" tem o esperando, o recusado com o motivo e o que mudou.
+ * @param {string} view
+ * @param {string | null} [cursor]
+ */
+export function wallList(view, cursor = null) {
   const base = { schoolName: ESCOLA, canPublish: true, paused: false, view, nextCursor: null }
   if (view === 'meus')
     return {
@@ -38,11 +49,21 @@ export function wallList(view) {
           state: 'recusado',
           reason: 'Falta o farol apagar quando recomeça.',
         }),
+        post(POST_MEU_MUDOU, 'A pista de corrida', 'Raio A.', '5º ano B', {
+          mine: true,
+          state: 'mudou',
+        }),
       ],
     }
   const farol = post(POST_FAROL, 'O farol que pisca', 'Cometa B.', '5º ano B')
   if (view === 'turma') return { ...base, items: [farol] }
-  return { ...base, items: [farol, post(POST_NAVE, 'A nave que desvia', 'Estrela M.', '4º ano A')] }
+  if (cursor === CURSOR_TODOS)
+    return { ...base, items: [post(POST_ROBO, 'O robô que dança', 'Lua P.', '3º ano A')] }
+  return {
+    ...base,
+    items: [farol, post(POST_NAVE, 'A nave que desvia', 'Estrela M.', '4º ano A')],
+    nextCursor: CURSOR_TODOS,
+  }
 }
 
 /** O jogo aprovado, como o BFF devolve depois de conferir os bytes (um projeto em branco). */
@@ -81,12 +102,16 @@ export const WALL_GAME = {
  */
 export function wallApi(path, method, search) {
   if (path === '/api/escola/mural' && method === 'GET')
-    return { body: wallList(search?.get('visao') ?? 'todos') }
+    return { body: wallList(search?.get('visao') ?? 'todos', search?.get('cursor') ?? null) }
   if (path === `/api/escola/mural/${POST_FAROL}/jogar` && method === 'POST')
     return { body: { post: wallList('todos').items[0], project: WALL_GAME } }
   if (path === `/api/escola/mural/${POST_NAVE}/jogar` && method === 'POST')
     return { status: 404, body: { error: { code: 'SCHOOL_WALL_POST_NOT_FOUND' } } }
-  if (path === `/api/escola/mural/${POST_MEU}/cancelar` && method === 'POST')
+  if (
+    (path === `/api/escola/mural/${POST_MEU}/cancelar` ||
+      path === `/api/escola/mural/${POST_MEU_MUDOU}/cancelar`) &&
+    method === 'POST'
+  )
     return { body: { withdrawn: true } }
   return null
 }

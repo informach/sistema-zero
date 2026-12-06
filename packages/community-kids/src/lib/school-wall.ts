@@ -1,4 +1,4 @@
-import { SCHOOL_WALL_TEXTS } from '@sistemazero/core/institutions'
+import { parseSchoolWallPostView, SCHOOL_WALL_TEXTS } from '@sistemazero/core/institutions'
 
 /**
  * C4 (Sistema Zero Escola, S03): as frases do mural da escola no tablet para cada recusa do BFF. O
@@ -20,6 +20,27 @@ export function schoolWallSendText(status: number, code: string | null): string 
   if (code === 'SCHOOL_SESSION_REQUIRED' || status === 401)
     return 'Sua vez no tablet acabou. Entre de novo com o crachá.'
   return SCHOOL_WALL_TEXTS.sendFailed
+}
+
+/**
+ * Revisão do C4: o que o bloco do Estúdio diz depois de mandar, pela situação e pelo `created` que o
+ * servidor devolveu. O envio novo foi para a professora olhar; o mesmo jogo que já estava vivo não
+ * cria outro envio: "já está no mural" (aprovado e igual) ou "já está esperando a professora".
+ */
+export function schoolWallSubmitResult(result: {
+  status: number
+  code: string | null
+  body: unknown
+}): { ok: boolean; message: string } {
+  if (result.status !== 200 && result.status !== 201)
+    return { ok: false, message: schoolWallSendText(result.status, result.code) }
+  const body = result.body as { post?: unknown; created?: unknown } | null
+  const post = parseSchoolWallPostView(body?.post)
+  if (body?.created !== true && post?.state === 'no_mural')
+    return { ok: true, message: SCHOOL_WALL_TEXTS.alreadyOnWall }
+  if (body?.created !== true && post?.state === 'esperando')
+    return { ok: true, message: SCHOOL_WALL_TEXTS.alreadyWaiting }
+  return { ok: true, message: SCHOOL_WALL_TEXTS.sent }
 }
 
 /** A frase da lista do mural que não abriu. */

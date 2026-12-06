@@ -91,11 +91,11 @@ function buttonOf(title: string, label: string) {
 describe('C4: P2 Mural da turma', () => {
   test('a aba com o número, os esperando, o que mudou e os do mural, só com o que vale fazer', () => {
     mountTurma(wall.review)
-    expect(screen.getByRole('link', { name: 'Mural da turma · 2' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'Mural da turma · 3' }).getAttribute('href')).toBe(
       `/turmas/${data.T5B}?parte=mural`,
     )
     expect(
-      screen.getByRole('link', { name: 'Mural da turma · 2' }).getAttribute('aria-current'),
+      screen.getByRole('link', { name: 'Mural da turma · 3' }).getAttribute('aria-current'),
     ).toBe('page')
     expect(has(SCHOOL_WALL_STAFF_TEXTS.pendingTitle)).toBe(true)
     expect(has('Bruno Tavares · no mural como Bruno T. · enviado em 09/03')).toBe(true)
@@ -105,9 +105,12 @@ describe('C4: P2 Mural da turma', () => {
       'Aprovar',
       'Não aprovar',
     ])
-    // O que mudou: o texto, sem jogar nem decidir.
+    // Revisão do C4: o que mudou tem o texto e só "Não aprovar" (aprovar e jogar, só a versão de
+    // agora); a lista diz em texto que ele conta no número da aba.
     expect(has(SCHOOL_WALL_STAFF_TEXTS.changed)).toBe(true)
-    expect(buttonsOf('A nave que desvia').length).toBe(0)
+    expect(buttonsOf('A nave que desvia').map((b) => b.textContent)).toEqual(['Não aprovar'])
+    expect(has(SCHOOL_WALL_STAFF_TEXTS.changedPending(1))).toBe(true)
+    expect(has(/Aparecem os/)).toBe(false)
     // O do mural: jogar e tirar.
     expect(buttonsOf('A chave do farol').map((b) => b.textContent)).toEqual([
       'Jogar',
@@ -156,6 +159,40 @@ describe('C4: P2 Mural da turma', () => {
       contentFingerprint: `v2:${'b'.repeat(64)}`,
       reason: 'Falta o farol apagar quando recomeça.',
     })
+  })
+
+  test('revisão do C4: não aprovar o jogo que mudou leva a versão do envio e o motivo', async () => {
+    const calls = install(() => ({
+      status: 200,
+      body: { post: { ...wall.MUDOU, state: 'recusado', reason: 'Mande a versão nova.' } },
+    }))
+    mountTurma(wall.review)
+    fireEvent.click(buttonOf('A nave que desvia', 'Não aprovar'))
+    fireEvent.change(screen.getByLabelText(SCHOOL_WALL_STAFF_TEXTS.reasonLabel), {
+      target: { value: 'Mande a versão nova.' },
+    })
+    fireEvent.click(buttonOf('A nave que desvia', 'Sim, não aprovar'))
+    await waitFor(() => expect(has(/"A nave que desvia" não foi aprovado/)).toBe(true))
+    expect(calls).toEqual([
+      {
+        path: `/api/escola/mural/${wall.POST_MUDOU}/decisao`,
+        method: 'POST',
+        body: {
+          decision: 'recusar',
+          revision: wall.MUDOU.revision,
+          contentFingerprint: wall.MUDOU.contentFingerprint,
+          reason: 'Mande a versão nova.',
+        },
+      },
+    ])
+  })
+
+  test('revisão do C4: a lista diz quando o número passa do que aparece', () => {
+    mountTurma({ ...wall.review, pendingCount: 70 })
+    expect(screen.getByRole('link', { name: 'Mural da turma · 70' }).getAttribute('href')).toBe(
+      `/turmas/${data.T5B}?parte=mural`,
+    )
+    expect(has(SCHOOL_WALL_STAFF_TEXTS.moreThanShown(3, 70))).toBe(true)
   })
 
   test('tirar do mural pede a confirmação e diz que saiu', async () => {
@@ -216,12 +253,21 @@ describe('C4: P2 Mural da turma', () => {
     expect(wallTabLabel(null)).toBe('Mural da turma')
     expect(wallItemActions({ state: 'mudou' }, 'onWall')).toEqual({
       play: false,
-      decide: false,
+      approve: false,
+      reject: false,
       remove: true,
+    })
+    // Revisão do C4: o esperando que mudou pode ser não aprovado; aprovar, só a versão de agora.
+    expect(wallItemActions({ state: 'mudou' }, 'pending')).toEqual({
+      play: false,
+      approve: false,
+      reject: true,
+      remove: false,
     })
     expect(wallItemActions({ state: 'esperando' }, 'pending')).toEqual({
       play: true,
-      decide: true,
+      approve: true,
+      reject: true,
       remove: false,
     })
     expect(wallAttentionRow({ pending: 0, classes: [] })).toBeNull()

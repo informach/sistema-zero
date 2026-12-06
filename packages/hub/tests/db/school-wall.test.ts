@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import type { SchoolWallHubPost } from '@sistemazero/core/institutions'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { ValidationError } from '../../src/domain/shared/errors'
 import {
   SchoolWallAlreadyDecidedError,
   SchoolWallPostNotFoundError,
@@ -195,6 +196,163 @@ describe.skipIf(!databaseUrl)('mural da escola no hub (PostgreSQL)', () => {
       (await walls.query({ institutionId: school, authors: [], statuses: ['esperando'], limit: 5 }))
         .items.length,
     ).toBe(0)
+  })
+
+  test('revisão do C4: o cursor torto nunca vira "sem cursor"', async () => {
+    const error = await failure(() =>
+      walls.query({
+        institutionId: school,
+        authors: [randomUUID()],
+        statuses: ['esperando'],
+        limit: 5,
+        cursor: 'torto',
+      }),
+    )
+    expect(error instanceof ValidationError).toBe(true)
+  })
+
+  test('revisão do C4: "Meus" traz só o envio mais novo de cada jogo, sem repetir nem pular nas páginas', async () => {
+    const gil = randomUUID()
+    const own = ['esperando', 'aprovado', 'recusado', 'retirado'] as const
+    const decide = (
+      postId: string,
+      decision: 'aprovar' | 'recusar' | 'retirar',
+      reason: string | null,
+      revision = 1,
+      fp = FP,
+    ) =>
+      walls.decide({
+        institutionId: school,
+        postId,
+        authors: [gil],
+        decision,
+        revision,
+        contentFingerprint: fp,
+        reason,
+        actor: { accountId: teacher, role: 'professor' },
+        now: now(),
+      })
+    // Jogo 1: recusado, depois mandado de novo (esperando). Só o novo aparece.
+    const game1 = randomUUID()
+    const old1 = await walls.submit(submitInput({ profileId: gil, blockId: game1 }))
+    await decide(old1.post.id, 'recusar', 'Falta o placar.')
+    const new1 = await walls.submit(
+      submitInput({ profileId: gil, blockId: game1, revision: 2, contentFingerprint: FP2 }),
+    )
+    // Jogo 2: aprovado, tirado do mural, depois recusado de novo numa versão nova: a recusa mais
+    // nova aparece com o motivo dela.
+    const game2 = randomUUID()
+    const old2 = await walls.submit(submitInput({ profileId: gil, blockId: game2 }))
+    await decide(old2.post.id, 'aprovar', null)
+    await decide(old2.post.id, 'retirar', 'Saiu.')
+    const new2 = await walls.submit(
+      submitInput({ profileId: gil, blockId: game2, revision: 2, contentFingerprint: FP2 }),
+    )
+    await decide(new2.post.id, 'recusar', 'Ainda falta o fim.', 2, FP2)
+    // Jogo 3: recusado e depois cancelado numa versão nova: o jogo some de "Meus".
+    const game3 = randomUUID()
+    const old3 = await walls.submit(submitInput({ profileId: gil, blockId: game3 }))
+    await decide(old3.post.id, 'recusar', null)
+    const new3 = await walls.submit(
+      submitInput({ profileId: gil, blockId: game3, revision: 2, contentFingerprint: FP2 }),
+    )
+    await walls.withdraw({
+      institutionId: school,
+      postId: new3.post.id,
+      profileId: gil,
+      now: now(),
+    })
+    // Jogo 4: só um envio recusado.
+    const game4 = randomUUID()
+    const only4 = await walls.submit(submitInput({ profileId: gil, blockId: game4 }))
+    await decide(only4.post.id, 'recusar', 'Mostra o nome.')
+
+    const all = await walls.query({
+      institutionId: school,
+      authors: [gil],
+      statuses: [...own],
+      limit: 20,
+      latestPerGame: true,
+    })
+    expect(all.items.map((post) => post.id)).toEqual([only4.post.id, new2.post.id, new1.post.id])
+    expect(all.items.map((post) => `${post.status}:${post.reason}`)).toEqual([
+      'recusado:Mostra o nome.',
+      'recusado:Ainda falta o fim.',
+      'esperando:null',
+    ])
+    // Sem o filtro, as linhas velhas estão lá (o filtro é da aba "Meus", não um apagão).
+    const raw = await walls.query({
+      institutionId: school,
+      authors: [gil],
+      statuses: [...own],
+      limit: 20,
+    })
+    expect(raw.items.length).toBe(6)
+    // Página de um em um: os mesmos três, na mesma ordem, sem repetir nem pular.
+    const seen: string[] = []
+    let cursor: string | undefined
+    for (let round = 0; round < 5; round += 1) {
+      const page = await walls.query({
+        institutionId: school,
+        authors: [gil],
+        statuses: [...own],
+        limit: 1,
+        latestPerGame: true,
+        ...(cursor ? { cursor } : {}),
+      })
+      seen.push(...page.items.map((post) => post.id))
+      if (!page.nextCursor) break
+      cursor = page.nextCursor
+    }
+    expect(seen).toEqual(all.items.map((post) => post.id))
+  })
+
+  test('revisão do C4: a conta exata por autor tem o mesmo filtro da consulta', async () => {
+    const hana = randomUUID()
+    const ivo = randomUUID()
+    const outsider = randomUUID()
+    for (let index = 0; index < 3; index += 1)
+      await walls.submit(submitInput({ profileId: hana, blockId: randomUUID() }))
+    await walls.submit(submitInput({ profileId: ivo }))
+    const ivoApproved = await walls.submit(submitInput({ profileId: ivo }))
+    await walls.decide({
+      institutionId: school,
+      postId: ivoApproved.post.id,
+      authors: [ivo],
+      decision: 'aprovar',
+      revision: 1,
+      contentFingerprint: FP,
+      reason: null,
+      actor: { accountId: teacher, role: 'professor' },
+      now: now(),
+    })
+    await walls.submit(submitInput({ profileId: outsider }))
+    await walls.submit(submitInput({ institutionId: otherSchool, profileId: hana }))
+    const counted = await walls.count({
+      institutionId: school,
+      authors: [hana, ivo],
+      statuses: ['esperando'],
+    })
+    expect([...counted.counts].sort((a, b) => a.profileId.localeCompare(b.profileId))).toEqual(
+      [
+        { profileId: hana, count: 3 },
+        { profileId: ivo, count: 1 },
+      ].sort((a, b) => a.profileId.localeCompare(b.profileId)),
+    )
+    // A conta bate com a consulta, linha a linha (a mesma escola, os mesmos autores e situações).
+    const listed = await walls.query({
+      institutionId: school,
+      authors: [hana, ivo],
+      statuses: ['esperando'],
+      limit: 100,
+    })
+    expect(listed.items.length).toBe(4)
+    expect(
+      (await walls.count({ institutionId: school, authors: [], statuses: ['esperando'] })).counts,
+    ).toEqual([])
+    expect(
+      (await walls.count({ institutionId: school, authors: [ivo], statuses: ['aprovado'] })).counts,
+    ).toEqual([{ profileId: ivo, count: 1 }])
   })
 
   test('a decisão presa à revisão e à impressão, e só para quem a autoridade alcança', async () => {

@@ -218,6 +218,17 @@ describe('C4: as rotas do mural da escola no serviço das escolas', () => {
     expect((list.body?.items as { authorNickname: string }[]).map((i) => i.authorNickname)).toEqual(
       ['Bruno T.'],
     )
+    // Revisão do C4: o cursor torto é 400 com o código (nunca a primeira página de novo).
+    const torto = await call(
+      server,
+      'GET',
+      '/institutions/school-student/wall?view=todos&cursor=torto',
+      cracha(ANA),
+    )
+    expect([torto.status, (torto.body?.error as { code: string }).code]).toEqual([
+      400,
+      'SCHOOL_WALL_INVALID',
+    ])
     // A sessão do aluno de casa, o responsável ou sem a escola da claim: fora.
     const casa: Record<string, string> = cracha(ANA, { 'x-auth-kids-context': 'student' })
     expect((await call(server, 'GET', '/institutions/school-student/wall', casa)).status).toBe(401)

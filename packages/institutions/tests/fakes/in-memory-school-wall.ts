@@ -1,5 +1,6 @@
 import type {
   SchoolStaffRole,
+  SchoolWallHubCount,
   SchoolWallHubDecide,
   SchoolWallHubPost,
   SchoolWallHubQuery,
@@ -96,11 +97,18 @@ export class InMemorySchoolWallWorld {
 }
 
 const sourceKey = (key: SchoolWallSourceKey) => `${key.profileId}:${key.lessonId}:${key.blockId}`
+/** A ordem do hub: o mais novo primeiro (o instante e o id). */
+const order = (post: SchoolWallHubPost) => `${post.createdAt}|${post.id}`
 
 export class FakeSchoolWallGateway implements SchoolWallGateway {
   posts: SchoolWallHubPost[] = []
   sources = new Map<string, SchoolWallSource>()
   queries: SchoolWallHubQuery[] = []
+  counts: SchoolWallHubCount[] = []
+  /** Quantas vezes as fontes foram lidas no Members. */
+  sourcesCalls = 0
+  /** Roda depois de o hub gravar a decisão (o Members pode cair entre as duas). */
+  afterDecide: (() => void) | null = null
   decisions: SchoolWallHubDecide[] = []
   submits: SchoolWallHubSubmit[] = []
   linkChecks: Array<{ userId: string; institutionId: string; role: string }> = []
@@ -111,9 +119,10 @@ export class FakeSchoolWallGateway implements SchoolWallGateway {
   membersDown = false
   private clock = Date.parse('2026-12-06T12:00:00.000Z')
 
+  /** O instante com os microssegundos, como o hub grava (o cursor depende dele). */
   private at() {
     this.clock += 1000
-    return new Date(this.clock).toISOString()
+    return new Date(this.clock).toISOString().replace('Z', '000Z')
   }
 
   setSource(key: SchoolWallSourceKey, source: SchoolWallSource | null) {
@@ -180,19 +189,50 @@ export class FakeSchoolWallGateway implements SchoolWallGateway {
   async querySchoolWall(input: SchoolWallHubQuery): Promise<GatewayResult> {
     if (this.hubDown) return { status: 503, body: null }
     this.queries.push(structuredClone(input))
-    const items = [
+    const newer = (p: SchoolWallHubPost) =>
+      this.posts.some(
+        (other) =>
+          other.institutionId === p.institutionId &&
+          other.profileId === p.profileId &&
+          other.lessonId === p.lessonId &&
+          other.blockId === p.blockId &&
+          order(other) > order(p),
+      )
+    const rows = [
       ...this.posts.filter(
         (p) =>
           p.institutionId === input.institutionId &&
           input.authors.includes(p.profileId) &&
           input.statuses.includes(p.status) &&
-          (!input.postId || p.id === input.postId),
+          (!input.postId || p.id === input.postId) &&
+          (!input.cursor || order(p) < input.cursor) &&
+          (!input.latestPerGame || !newer(p)),
       ),
       ...this.leak,
-    ]
-      .reverse()
-      .slice(0, input.limit)
-    return { status: 200, body: { items, nextCursor: null } }
+    ].sort((a, b) => (order(a) < order(b) ? 1 : -1))
+    const items = rows.slice(0, input.limit)
+    const last = items.at(-1)
+    return {
+      status: 200,
+      body: { items, nextCursor: rows.length > input.limit && last ? order(last) : null },
+    }
+  }
+
+  async countSchoolWall(input: SchoolWallHubCount): Promise<GatewayResult> {
+    if (this.hubDown) return { status: 503, body: null }
+    this.counts.push(structuredClone(input))
+    const counts = new Map<string, number>()
+    for (const p of this.posts)
+      if (
+        p.institutionId === input.institutionId &&
+        input.authors.includes(p.profileId) &&
+        input.statuses.includes(p.status)
+      )
+        counts.set(p.profileId, (counts.get(p.profileId) ?? 0) + 1)
+    return {
+      status: 200,
+      body: { counts: [...counts].map(([profileId, count]) => ({ profileId, count })) },
+    }
   }
 
   async decideSchoolWall(input: SchoolWallHubDecide): Promise<GatewayResult> {
@@ -221,6 +261,7 @@ export class FakeSchoolWallGateway implements SchoolWallGateway {
     post.decidedByAccountId = input.actor.accountId
     post.decidedRole = input.actor.role
     post.decidedAt = this.at()
+    this.afterDecide?.()
     return { status: 200, body: { post } }
   }
 
@@ -238,6 +279,7 @@ export class FakeSchoolWallGateway implements SchoolWallGateway {
   }
 
   async schoolWallSources(input: { items: SchoolWallSourceKey[] }): Promise<GatewayResult> {
+    this.sourcesCalls += 1
     if (this.membersDown) return { status: 503, body: null }
     return {
       status: 200,

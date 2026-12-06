@@ -73,6 +73,10 @@ describe('C4: o mural da escola na borda', () => {
       expect(registry.resolve('POST', path, 'v1')?.route.id).toBe(id)
       expect(registry.resolve('GET', path, 'v1')?.route.id).not.toBe(id)
     }
+    // Revisão do C4: a conta exata do P1 e do P2 é uma rota própria do hub, só para o institutions.
+    expect(registry.resolve('POST', '/hub/internal/school-wall/count', 'v1')?.route.id).toBe(
+      'hub-internal-school-wall-count',
+    )
     // Nenhuma existe sem o serviço das escolas (a borda de produção sem a variável fica igual).
     const ids = new Set(realConfig.routes.map((item) => item.id))
     for (const [id] of [...SCHOOL_WALL_STUDENT_ROUTES, ...SCHOOL_WALL_HUB_ROUTES])

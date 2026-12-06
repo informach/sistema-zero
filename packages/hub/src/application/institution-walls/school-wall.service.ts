@@ -1,10 +1,12 @@
 import {
+  isSchoolWallCursor,
   normalizeSchoolWallQuery,
   normalizeSchoolWallReason,
   SCHOOL_WALL_AUTHORS_MAX,
   SCHOOL_WALL_DECISIONS,
   SCHOOL_WALL_POST_STATUSES,
   SCHOOL_WALL_TITLE_MAX,
+  type SchoolWallHubCounts,
   type SchoolWallHubPage,
   type SchoolWallHubPost,
 } from '@sistemazero/core/institutions'
@@ -37,14 +39,28 @@ const SubmitSchema = z.strictObject({
   requestId: Uuid,
 })
 
+const Statuses = z
+  .array(z.enum(SCHOOL_WALL_POST_STATUSES))
+  .min(1)
+  .max(SCHOOL_WALL_POST_STATUSES.length)
+  .transform((statuses) => [...new Set(statuses)])
+
 const QuerySchema = z.strictObject({
   institutionId: Uuid,
   authors: Authors,
-  statuses: z.array(z.enum(SCHOOL_WALL_POST_STATUSES)).min(1).max(SCHOOL_WALL_POST_STATUSES.length),
+  statuses: Statuses,
   postId: Uuid.optional(),
   q: z.string().max(200).optional(),
-  cursor: z.string().max(200).optional(),
+  // Revisão do C4: o cursor torto é 400, nunca "sem cursor" (a primeira página de novo).
+  cursor: z.string().refine(isSchoolWallCursor).optional(),
+  latestPerGame: z.boolean().optional(),
   limit: z.number().int().min(1).max(100),
+})
+
+const CountSchema = z.strictObject({
+  institutionId: Uuid,
+  authors: Authors,
+  statuses: Statuses,
 })
 
 const DecideSchema = z.strictObject({
@@ -97,12 +113,19 @@ export class SchoolWallService {
     return this.repo.query({
       institutionId: input.institutionId,
       authors: input.authors,
-      statuses: [...new Set(input.statuses)],
+      statuses: input.statuses,
       limit: input.limit,
       ...(input.postId ? { postId: input.postId } : {}),
       ...(q ? { q } : {}),
       ...(input.cursor ? { cursor: input.cursor } : {}),
+      ...(input.latestPerGame ? { latestPerGame: true } : {}),
     })
+  }
+
+  /** Revisão do C4: a conta exata por autor (o P1 e o P2), com o mesmo filtro da consulta. */
+  count(body: unknown): Promise<SchoolWallHubCounts> {
+    const input = parse(CountSchema, body, 'Conta do mural inválida.')
+    return this.repo.count(input)
   }
 
   decide(body: unknown): Promise<SchoolWallHubPost> {
