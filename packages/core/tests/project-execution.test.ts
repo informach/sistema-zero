@@ -30,6 +30,44 @@ const dobro: SectionExecutionRule = {
 }
 
 describe('a forma das regras que rodam o jogo', () => {
+  test('variáveis e funções Unicode aceitas pelo editor também são válidas nos objetivos', () => {
+    for (const name of ['pontuação', 'pontuação', 'calcularÁrea', '得点']) {
+      expect(
+        isSectionExecutionRule({
+          ...anda,
+          expect: {
+            target: { kind: 'value', path: `${name}.posição` },
+            compare: 'greaterThan',
+            value: 1,
+          },
+        }),
+      ).toBe(true)
+      expect(isSectionExecutionRule({ ...dobro, name })).toBe(true)
+    }
+  })
+
+  test('nomes acentuados dos atores não tornam a memória causal uma regra inválida', () => {
+    expect(
+      isSectionCompletion({
+        version: 1,
+        blockIds: [],
+        projectChecks: [
+          {
+            id: 'memoria',
+            label: 'Lembre a coleta antes de abrir o destino',
+            rule: {
+              type: 'collectionMemory',
+              dimension: '2d',
+              actor: 'herói',
+              item: 'baú',
+              destination: 'portão',
+            },
+          },
+        ],
+      }),
+    ).toBe(true)
+  })
+
   test('cliques em alvos usam caminhos fechados e só repetem um ponto anterior', () => {
     const rule = (steps: unknown[]) => ({ ...anda, steps })
     const sprite = {
