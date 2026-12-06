@@ -6,6 +6,8 @@ import {
   readStudioProjectExamples,
   type SectionProgressView,
 } from '@sistemazero/core/learning'
+import { generateJS } from '../../../studio/src/generators/js'
+import { SZIRV2Schema } from '../../../studio/src/ir/schema'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 /**
@@ -16,19 +18,26 @@ import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 const USER = '11111111-1111-1111-1111-111111111111'
 const REVISION = '12345678901234567890123456789012'
 
-const project = (behavior: Record<string, unknown[]>) => ({
-  formatVersion: 2,
-  name: 'Meu jogo',
-  files: { 'index.html': '', 'style.css': '', 'script.js': '' },
-  installedExtensions: [],
-  ir: {
+const project = (behavior: Record<string, unknown[]>) => {
+  const ir = SZIRV2Schema.parse({
     version: 2,
     html: [],
     css: [],
     extensions: [],
     behavior: { molds: [], start: [], events: [], loops: [], ...behavior },
-  },
-})
+  })
+  return {
+    formatVersion: 2 as const,
+    name: 'Meu jogo',
+    files: {
+      'index.html': '',
+      'style.css': '',
+      'script.js': generateJS({ behavior: ir.behavior }),
+    },
+    installedExtensions: [],
+    ir,
+  }
+}
 const COM_LACO = project({
   loops: [{ type: 'repeat', times: { type: 'num', value: 3 }, body: [] }],
 })

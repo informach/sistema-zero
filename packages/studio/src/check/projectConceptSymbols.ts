@@ -23,11 +23,12 @@ export function createProjectConceptSymbolEvaluator(
       rule.type !== 'callsFunction'
     )
       return undefined
-    const identifier = symbolsFor().currentIdentifier(
+    const reference = symbolsFor().conceptReference(
       rule.name,
       rule.type === 'declaresVariable' ? 'variable' : 'function',
     )
-    if (identifier === undefined) return undefined
+    if (reference.source === 'literal') return undefined
+    if (reference.source === 'absent') return false
     if (!concepts) {
       // The compiler lookup already bounds and validates the IR. A captured file
       // is authoritative; never regenerate it to replace stale or different code.
@@ -41,7 +42,7 @@ export function createProjectConceptSymbolEvaluator(
         )
       }
     }
-    const binding = concepts(identifier)
+    const binding = concepts(reference.identifier)
     if (rule.type === 'declaresVariable') return binding.variables > 0
     if (rule.type === 'definesFunction') return binding.functions > 0
     return binding.calls > 0

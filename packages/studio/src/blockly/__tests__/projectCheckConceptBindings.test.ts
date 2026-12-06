@@ -183,3 +183,20 @@ test('dynamic scope and multiple observable homonyms are technical rather than a
     expect(() => checkCall(actual)).toThrow(ProjectSymbolResolutionError)
   }
 })
+
+test('a concept not yet created is incomplete while ambiguous candidates remain technical', () => {
+  for (const rule of [
+    { type: 'definesFunction' as const, name: 'consultar' },
+    { type: 'callsFunction' as const, name: 'consultar' },
+  ])
+    expect(evaluateStudioProjectStructure(rule, initial, initial, [witness])).toBe(false)
+  const variableWitness = project([memory('temChave', 'author-memory')])
+  expect(
+    evaluateStudioProjectStructure(
+      { type: 'declaresVariable', name: 'temChave' },
+      initial,
+      initial,
+      [variableWitness],
+    ),
+  ).toBe(false)
+})

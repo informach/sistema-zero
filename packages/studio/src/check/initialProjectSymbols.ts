@@ -172,6 +172,7 @@ export function bindInitialProjectSymbolNames(
   }
   const originalByName = new Map<string, Set<Declaration>>()
   const currentByName = new Map<string, Declaration[]>()
+  const currentByRoleType = new Map<string, Declaration[]>()
   const currentByOrigin = new Map<string, Declaration[]>()
   const originalByOrigin = new Map<string, Declaration[]>()
   const matches = new Map<Declaration, Declaration>()
@@ -192,6 +193,7 @@ export function bindInitialProjectSymbolNames(
     originalByName.set(key, entries)
   }
   for (const item of current) {
+    append(currentByRoleType, JSON.stringify([item.scope, item.kind, item.type]), item)
     const nameKey = item.name
     const named = currentByName.get(nameKey) ?? []
     named.push(item)
@@ -387,17 +389,29 @@ export function bindInitialProjectSymbolNames(
     if (!identifier) throw new ProjectSymbolResolutionError()
     return identifier
   }
-  const currentIdentifier = (name: string, kind: 'variable' | 'function') => {
-    const reference = referenceFor(name, kind)
-    if (reference.source === 'literal') return undefined
+  const conceptReference = (name: string, kind: 'variable' | 'function') => {
+    const available = originalByName.get(`${kind}:${name}`)
+    if (!available?.size) return { source: 'literal' as const }
+    if (available.size !== 1) throw new ProjectSymbolResolutionError()
+    const source = available.values().next().value
+    if (!source) throw new ProjectSymbolResolutionError()
+    const matched = matches.get(source)
+    if (!matched) {
+      // A not-yet-created concept is an ordinary missing objective. Multiple
+      // viable roles remain a technical ambiguity; never choose by spelling.
+      const candidates =
+        currentByRoleType.get(JSON.stringify([source.scope, source.kind, source.type])) ?? []
+      if (!candidates.some((item) => !claimed.has(item))) return { source: 'absent' as const }
+      throw new ProjectSymbolResolutionError()
+    }
     currentEmitted ??= emittedNames(project)
-    const identifier = currentEmitted(reference.name)
+    const identifier = currentEmitted(matched.name)
     if (!identifier) throw new ProjectSymbolResolutionError()
-    return identifier
+    return { source: 'model' as const, identifier }
   }
   return {
     reference: referenceFor,
-    currentIdentifier,
+    conceptReference,
     currentScope: (name: string): Scope | undefined => {
       const available = currentByName.get(name) ?? []
       if (available.length > 1) throw new ProjectSymbolResolutionError()
