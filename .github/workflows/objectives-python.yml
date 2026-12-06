@@ -1,0 +1,36 @@
+name: Objetivos — vínculos nativos Python
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - .github/workflows/objectives-python.yml
+      - packages/studio/src/python/language/**
+      - packages/studio/scripts/python/verify-semantic-bindings.py
+      - packages/core/src/studio/python-*bindings*
+      - packages/core/src/studio/python-structure*
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-python-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages/studio/src/python/language
+            packages/studio/scripts/python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: python -I -B packages/studio/scripts/python/verify-semantic-bindings.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-python-scope-layouts
+          path: python-scope-layouts.json
+          if-no-files-found: error
