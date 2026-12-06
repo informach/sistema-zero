@@ -3,6 +3,8 @@ import { LIVE_CAPACITY_LIMITS } from '@sistemazero/core/live'
 import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { LiveService } from '../../../application/live/live.service'
+import type { LiveHomeCopyService } from '../../../application/live/live-home-copy.service'
+import { LiveUnavailableError } from '../../../domain/live/live.errors'
 import type { LiveActor } from '../../../domain/ports/live-repository.port'
 import {
   assertInternalCaller,
@@ -20,6 +22,8 @@ import { ownPersonaActor } from '../own-persona-actor'
 const ADMIN_ROLES = new Set(['superadmin', 'admin'])
 export interface LiveRoutesDeps {
   live: LiveService
+  /** Item 10: o projeto de casa que a família traz para a oficina. */
+  homeCopies?: LiveHomeCopyService
   internalToken?: string
   requireAdminEnabled: boolean
 }
@@ -385,6 +389,33 @@ export function liveRoutes(deps: LiveRoutesDeps) {
       ({ headers, params, body }) =>
         deps.live.assignLearner(resolveLiveActor(headers), params.id, body.learnerId),
       { params: idParams, body: t.Object({ learnerId: uuid() }) },
+    )
+    // Item 10: a família vê as criações do Estúdio da criança e traz uma para a oficina.
+    .get(
+      '/enrollments/:id/home-copy',
+      ({ headers, params }) => {
+        if (!deps.homeCopies) throw new LiveUnavailableError()
+        return deps.homeCopies.candidates(resolveLiveActor(headers), params.id)
+      },
+      { params: idParams },
+    )
+    .post(
+      '/enrollments/:id/home-copy',
+      ({ headers, params, body }) => {
+        if (!deps.homeCopies) throw new LiveUnavailableError()
+        return deps.homeCopies.choose(resolveLiveActor(headers), params.id, body)
+      },
+      {
+        params: idParams,
+        body: t.Object(
+          {
+            itemId: t.String({ minLength: 1, maxLength: 64 }),
+            termsVersion: t.String({ minLength: 1, maxLength: 80 }),
+            accepted: t.Boolean(),
+          },
+          { additionalProperties: false },
+        ),
+      },
     )
     .post(
       '/enrollments/:id/recording-consent',

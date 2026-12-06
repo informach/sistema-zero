@@ -36,6 +36,7 @@ import type {
 } from '../../domain/ports/live-workspace-repository.port'
 import { studioLessonBaseline } from '../../domain/studio/lesson-baseline'
 import type { LiveContext, LiveService } from './live.service'
+import type { LiveHomeCopyService } from './live-home-copy.service'
 
 const LEASE_MS = 30_000
 /**
@@ -87,6 +88,8 @@ export class LiveWorkspaceService {
     private readonly continuation?: { canContinue(accountId: string): Promise<boolean> },
     private readonly contextSessionId?: string,
     private readonly pollMemo: PollMemo = new Map(),
+    /** Projeto de casa que a família trouxe (item 10): semente e origem. */
+    private readonly homeCopies?: Pick<LiveHomeCopyService, 'seed' | 'provenanceFor'>,
   ) {}
 
   forSession(sessionId?: string) {
@@ -98,6 +101,7 @@ export class LiveWorkspaceService {
       this.continuation,
       sessionId,
       this.pollMemo,
+      this.homeCopies,
     )
   }
 
@@ -339,7 +343,22 @@ export class LiveWorkspaceService {
     }
     if (!record) {
       const id = randomUUID()
-      const project = validateSnapshot({ ...baseline.configuration.initialProject, id }, id)
+      // Item 10: a família trouxe um projeto de casa para este projeto da oficina. Só vale se o
+      // ambiente bate com o do bloco e se o documento passa na mesma validação; senão, a semente
+      // do bloco (o trabalho de casa fica intacto do lado de lá).
+      const home = await this.homeCopies?.seed(access.enrollment, projectKey)
+      let project: Record<string, unknown> | null = null
+      if (
+        home &&
+        !studioProjectContinuityIssue(home.project, baseline.configuration.initialProject)
+      ) {
+        try {
+          project = validateSnapshot({ ...home.project, id }, id)
+        } catch {
+          project = null
+        }
+      }
+      project ??= validateSnapshot({ ...baseline.configuration.initialProject, id }, id)
       record = {
         id,
         sessionId,
@@ -359,7 +378,18 @@ export class LiveWorkspaceService {
     }
     const opened = await this.repository.openBound({ ...record, projectKey }, baseline, sessionId)
     const { initialProject: _initial, chain: _chain, ...studio } = opened.baseline.configuration
-    return { ...(await this.forSession(sessionId).get(actor, opened.workspace.id)), studio }
+    const homeCopy =
+      this.homeCopies?.provenanceFor(
+        aggregate.enrollments.find(
+          (item) => item.learnerId === learnerId && item.status === 'active',
+        ),
+        projectKey,
+      ) ?? null
+    return {
+      ...(await this.forSession(sessionId).get(actor, opened.workspace.id)),
+      studio,
+      homeCopy,
+    }
   }
 
   private async read(actor: LiveActor, workspace: LiveWorkspaceRecord) {

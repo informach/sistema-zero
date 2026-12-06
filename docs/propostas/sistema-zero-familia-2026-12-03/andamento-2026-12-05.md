@@ -255,7 +255,20 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Pendente:** recuperação excepcional auditada de um lugar depois do início (a proposta prevê,
   com caso e autoridade).
 
-## Fase 1, item 10: cópia de projeto de casa (NÃO FEITO, decisão pendente)
+## Fase 1, item 10: cópia de projeto de casa (FEITO em 06/12/2026, ver `packages/members/CLAUDE.md`)
+
+- **Decisão dela:** dar ao Members a leitura do R2. As variáveis foram copiadas do `community` para
+  o `members` na staging, sem deploy.
+- **Feito:**
+  - a família escolhe e aceita no catálogo das oficinas;
+  - o Members lê e remonta a criação, confere o ambiente e guarda a cópia no bucket privado;
+  - a sala semeia o primeiro projeto do Estúdio da oficina a partir da cópia e mostra a origem.
+- **Pendente:**
+  - retirar as cópias quando a vaga sai ou a conta é apagada;
+  - aceitar o armazenamento selado (cenário regional);
+  - levar as variáveis para produção.
+
+### Registro anterior
 
 - **O que a proposta pede** (técnica 08): a família escolhe a criação e aceita; o Members confere
   cobertura, compatibilidade e ativos e cria a cópia privada; a construção anterior fica marcada.

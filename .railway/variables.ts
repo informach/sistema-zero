@@ -642,6 +642,15 @@ const extra: Record<string, Record<string, string[]>> = {
       'CENARIOS_REGIOES',
       'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL',
       'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+      // Proposta Família, item 10 (06/12/2026): leitura das criações no bucket privado, com a
+      // mesma credencial do `community`. Criadas só no staging, sem deploy; produção recebe na
+      // promoção do item 10 (aí passam para `common`).
+      'R2_ACCESS_KEY_ID',
+      'R2_ACCOUNT_ID',
+      'R2_PRIVATE_BUCKET',
+      'R2_SECRET_ACCESS_KEY',
+      // As criações moram no bucket UGC (o mesmo nome do `community`).
+      'R2_UGC_BUCKET',
     ],
     'helpdesk-app': [],
     admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],

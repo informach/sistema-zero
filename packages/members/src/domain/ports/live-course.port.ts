@@ -49,4 +49,6 @@ export interface LiveCoursePort {
   lessonSections(lessonId: string): Promise<LiveLessonSections | null>
   /** `null` quando o bloco não é um Estúdio ativo desta aula. */
   studioBlock(lessonId: string, blockId: string): Promise<LiveStudioBlockRecord | null>
+  /** Os blocos Estúdio ativos da aula publicada, na ordem da aula. */
+  studioBlocks(lessonId: string): Promise<LiveStudioBlockRecord[]>
 }

@@ -271,6 +271,14 @@ const EnvSchema = z
     // URL pública do app adulto (21/10/2026): links dos avisos do Desafio adulto. Ausente, os
     // avisos adultos que levam ao app esperam (os que levam ao funil saem).
     COMMUNITY_URL: z.string().url().optional(),
+    // Projeto de casa na oficina (proposta Família, item 10): o Members lê a criação do Estúdio no
+    // bucket UGC e guarda a cópia no privado. A mesma credencial do app Família. Sem as cinco, a
+    // família não traz projeto de casa (a oficina segue com a semente do bloco).
+    R2_ACCOUNT_ID: z.string().min(1).optional(),
+    R2_ACCESS_KEY_ID: z.string().min(1).optional(),
+    R2_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+    R2_UGC_BUCKET: z.string().min(1).optional(),
+    R2_PRIVATE_BUCKET: z.string().min(1).optional(),
     // ── Lembrete de RENOVAÇÃO (anual à vista) ───────────────────────────────
     // Janela (dias antes do vencimento) + ciclo do job + teto por ciclo.
     RENEWAL_REMINDER_DAYS_BEFORE: z.coerce.number().int().min(1).max(60).default(7),
