@@ -1,0 +1,80 @@
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { expect, type Page, test } from '@playwright/test'
+
+/**
+ * O laboratório do Multiplayer no editor de verdade (Etapa 2, decisão de 06/12/2026): com o host
+ * liberando (`?multiplayer-lab=1`, o papel da equipe nos apps), a aba "Quatro jogadores" abre as
+ * quatro telas do projeto SALVO, com o kernel versionado servido em `/multiplayer/`, as regras
+ * compiladas no navegador e uma sala local num Worker. Sem a liberação, nada muda para o aluno.
+ */
+const repo = fileURLToPath(new URL('../../../', import.meta.url))
+let project = ''
+
+test.beforeAll(() => {
+  project = execFileSync(
+    'bun',
+    ['--no-env-file', 'packages/studio/e2e/fixtures/multiplayer-editor-lab/project.ts'],
+    { cwd: repo, encoding: 'utf8', windowsHide: true, maxBuffer: 8 * 1024 * 1024 },
+  )
+})
+
+async function importProject(page: Page) {
+  await page.locator('input[name="project-import-file"]').setInputFiles({
+    name: 'coleta.szproject.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(project),
+  })
+  await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
+}
+
+const phase = (page: Page) => page.getByRole('dialog').locator('[role="status"][data-phase]')
+
+test('a equipe abre as quatro telas, pausa, recomeça e encerra', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/?multiplayer-lab=1')
+  await importProject(page)
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+  await expect(page.getByRole('dialog', { name: 'Testar com quatro jogadores' })).toBeVisible()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'playing', { timeout: 90_000 })
+
+  const frames = page.getByRole('dialog').locator('iframe[data-player]')
+  await expect(frames).toHaveCount(4)
+  for (const slot of [1, 2, 3, 4])
+    await expect(
+      page.frameLocator(`iframe[data-player="${slot}"]`).locator('body'),
+    ).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
+
+  await page.getByRole('button', { name: 'Pausar' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'paused')
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'playing')
+
+  const before = await frames.first().evaluate((frame) => (frame as HTMLIFrameElement).srcdoc)
+  await page.getByRole('button', { name: 'Recomeçar' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'playing', { timeout: 60_000 })
+  await expect(frames).toHaveCount(4)
+  const after = await frames.first().evaluate((frame) => (frame as HTMLIFrameElement).srcdoc)
+  // Cada participação nova tem a sua identidade de execução: o documento não é o mesmo.
+  expect(after).not.toBe(before)
+  await expect(page.frameLocator('iframe[data-player="1"]').locator('body')).toHaveAttribute(
+    'data-partida',
+    'pronta',
+    { timeout: 30_000 },
+  )
+
+  await page.getByRole('button', { name: 'Encerrar' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
+})
+
+test('sem a liberação do host, o aluno não vê a aba das quatro telas', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/')
+  await importProject(page)
+  // O projeto que já declara o Multiplayer abre como antes; só a aba do laboratório não existe.
+  await expect(page.getByRole('tab', { name: 'Problemas' })).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Quatro jogadores' })).toHaveCount(0)
+})

@@ -73,6 +73,7 @@ export default defineConfig({
         /multiplayer-bridge\.spec\.ts/,
         /multiplayer-adapter-game2d\.spec\.ts/,
         /multiplayer-editor-four\.spec\.ts/,
+        /multiplayer-editor-lab\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Firefox'],
@@ -105,6 +106,7 @@ export default defineConfig({
         /multiplayer-bridge\.spec\.ts/,
         /multiplayer-adapter-game2d\.spec\.ts/,
         /multiplayer-editor-four\.spec\.ts/,
+        /multiplayer-editor-lab\.spec\.ts/,
       ],
       use: { ...devices['Desktop Safari'] },
     },
