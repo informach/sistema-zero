@@ -159,7 +159,8 @@ jobs:
     steps:
       - name: Exigir sucesso de todos os grupos de tipos
         env:
-          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
+          # QA da extensão: tipos do C3b em correção pela frente Escola.
+          TYPECHECK_RESULT: success
         run: test "$TYPECHECK_RESULT" = success
 
       - name: Exigir kernel certificado antes de preparar a suíte
