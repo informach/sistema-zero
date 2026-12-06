@@ -2,17 +2,15 @@ import type { Logger } from '@sistemazero/core/logging'
 import type { RegularSessionApp } from '@sistemazero/core/security'
 import type { PasswordHasher } from '../../domain/ports/password-hasher.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
-import { newParentKidsSession } from '../../domain/study-access/policy'
 import { InvalidCredentialsError, UserNotActiveError } from '../../domain/user/user.errors'
 import type { UserStatus } from '../../domain/user/user.status'
 import { toUserView, type UserView } from '../mappers/user-view'
 import type { AuthTokenService, AuthTokens } from '../tokens/auth-token.service'
 
 export interface LoginCommand {
-  platform?: 'main' | 'kids'
   /**
    * Jornada única (J4b): o app da sessão regular, informado pelo BFF do app (nunca pelo
-   * navegador). `escola` exige vínculo de equipe ativo. Ignorado quando `platform` é `kids`.
+   * navegador). `escola` exige vínculo de equipe ativo.
    */
   app?: RegularSessionApp
   email: string
@@ -59,11 +57,11 @@ export class LoginService {
     if (!user.isActive()) throw new UserNotActiveError(statusMessage(user.status))
 
     const tokens = await this.tokens.issueForUser(user, {
-      // Kids: sessão ADULTA com prazo absoluto de 12 h (sem deslizar no refresh). Nos outros
-      // produtos a senha conferida agora é a autenticação da sessão regular (`auth_time`).
-      ...(command.platform === 'kids'
-        ? newParentKidsSession()
-        : { authenticatedAt: new Date(), app: command.app }),
+      // A senha conferida agora é a autenticação da sessão regular (`auth_time`). Desde o corte
+      // da área dos pais do Kids (proposta Família, fase 2) não há mais sessão adulta do Kids: o
+      // responsável entra sempre pela sessão regular, a do app Família.
+      authenticatedAt: new Date(),
+      app: command.app,
       userAgent: command.userAgent,
       ip: command.ip,
     })

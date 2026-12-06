@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Corte da área dos pais do Kids, fase 2, camada 1 (proposta Família, 06/12/2026)
+
+- `claims-user-resolver.ts` não resolve usuário para token com `kids.parent` nem para claim `kids`
+  ilegível (antes a ilegível virava sessão "sem Kids", com app Família). Aluno e escola seguem.
+- O Auth não emite mais `kids.parent`. Os ramos `parent` de `kids-access-policy.ts` e
+  `header-rules.ts` ficaram inalcançáveis; saem na limpeza das camadas seguintes.
+
 ## Descoberta de perfis para consentimento (revisão117,05/12/2026)
 
 `auth-guarded-profile-discovery`: POST privado no path do Core, HMAC exclusivamente

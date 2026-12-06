@@ -796,7 +796,12 @@ verifica a conta para uma vaga ainda sem perfil.
 
 ## Acesso infantil por aparelho — correções do review (10/10/2026)
 
-- **Sessão adulta do Kids** (`kids.parent`, login com `platform: 'kids'` por senha ou OTP): família de
+- ⚠️ **Desde 06/12/2026 (corte da área dos pais, fase 2, camada 1) nenhum login emite mais esta
+  sessão:** login, código e cadastro abrem sempre a sessão REGULAR, e o `platform: 'kids'` do corpo é
+  aceito e ignorado (o `RequestOtp`/esqueci-senha ainda o usam para a base do link). O Gateway recusa o
+  token com `kids.parent`. O código que confere as famílias antigas fica até a limpeza (camadas
+  seguintes); `newParentKidsSession` só serve aos testes.
+- **Sessão adulta do Kids** (`kids.parent`, ANTES login com `platform: 'kids'` por senha ou OTP): família de
   refresh com prazo ABSOLUTO de 12 h (`PARENT_SESSION_MAX_AGE_MS`, `newParentKidsSession`); o refresh
   não desliza. Outros produtos seguem `REFRESH_TOKEN_TTL_DAYS`.
 - **Login recente (≤ 15 min)** nas ações de aparelho E em arquivar perfil, mudar `birthDate` e ligar/

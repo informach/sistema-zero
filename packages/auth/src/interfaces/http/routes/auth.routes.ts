@@ -61,8 +61,9 @@ export function authRoutes(deps: AuthRoutesDeps) {
     .post(
       '/register',
       async ({ body, request, server, headers, set }) => {
+        // `platform` segue aceito no corpo e é ignorado: desde o corte da área dos pais do Kids
+        // toda sessão adulta é regular.
         const result = await deps.register.execute({
-          platform: body.platform,
           email: body.email,
           password: body.password,
           firstName: body.firstName,
@@ -81,7 +82,6 @@ export function authRoutes(deps: AuthRoutesDeps) {
       '/login',
       async ({ body, request, server, headers }) => {
         return deps.login.execute({
-          platform: body.platform,
           app: body.app,
           email: body.email,
           password: body.password,
@@ -149,7 +149,6 @@ export function authRoutes(deps: AuthRoutesDeps) {
       async ({ body, request, server, headers }) => {
         // Login por código → mesmo retorno do `/auth/login` (`{ user, tokens }`).
         return deps.verifyOtp.execute({
-          platform: body.platform,
           app: body.app,
           email: body.email,
           code: body.code,

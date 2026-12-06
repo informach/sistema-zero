@@ -8737,7 +8737,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toHaveLength(1)
   })
 
-  test('convidado sem assinatura cria conta e aceita com JWT e sessão parental reais sem virar gestor financeiro', async () => {
+  test('convidado sem assinatura cria conta e aceita com JWT e sessão regular reais sem virar gestor financeiro', async () => {
     const home = await household(),
       at = new Date(),
       email = `${randomUUID()}@example.test`,
@@ -8788,7 +8788,6 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         createLogger({ level: 'error' }),
       ),
       created = await register.execute({
-        platform: 'kids',
         email,
         password: 'senha-real-de-teste-123',
         firstName: 'Responsável',
@@ -8798,11 +8797,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         ip: null,
       }),
       claims = await issuer.verifyAccessToken(created.tokens.accessToken)
-    if (claims?.kids?.kind !== 'parent')
-      throw new Error('Sessão parental não foi validada no Auth real.')
+    // Desde o corte da área dos pais do Kids, o cadastro pelo convite abre a sessão regular.
+    if (!claims?.sid) throw new Error('Sessão regular não foi validada no Auth real.')
     const recipient: VerifiedActor = {
       actorId: claims.sub,
-      sessionId: claims.kids.sessionId,
+      sessionId: claims.sid,
       kind: 'adult',
       effectiveProfileId: null,
       supportCaseId: null,
