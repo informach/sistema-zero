@@ -42,12 +42,12 @@ jobs:
       - name: Construir baseline com as mesmas camadas e dependências
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin 6704384e53211a45fa7606de151b91d642e0acfc
+          git fetch --depth=1 origin c2daf84abfe12b1d2a76958e01c0cf344b55c596
           cp packages/studio-runtime/runtime/check-objectives.mjs "$RUNNER_TEMP/check-candidate.mjs"
           cp packages/studio-runtime/runtime/validation-profile.json "$RUNNER_TEMP/profile-candidate.json"
           trap 'cp "$RUNNER_TEMP/check-candidate.mjs" packages/studio-runtime/runtime/check-objectives.mjs; cp "$RUNNER_TEMP/profile-candidate.json" packages/studio-runtime/runtime/validation-profile.json' EXIT
-          git show 6704384e53211a45fa7606de151b91d642e0acfc:packages/studio-runtime/runtime/check-objectives.mjs > packages/studio-runtime/runtime/check-objectives.mjs
-          git show 6704384e53211a45fa7606de151b91d642e0acfc:packages/studio-runtime/runtime/validation-profile.json > packages/studio-runtime/runtime/validation-profile.json
+          git show c2daf84abfe12b1d2a76958e01c0cf344b55c596:packages/studio-runtime/runtime/check-objectives.mjs > packages/studio-runtime/runtime/check-objectives.mjs
+          git show c2daf84abfe12b1d2a76958e01c0cf344b55c596:packages/studio-runtime/runtime/validation-profile.json > packages/studio-runtime/runtime/validation-profile.json
           bun run --cwd packages/studio-runtime check:validation-profile
           docker build --load --platform linux/amd64 --provenance=false --tag sistemazero-studio-runtime:baseline packages/studio-runtime
       - name: Preservar a imagem exata sem credenciais
