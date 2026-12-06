@@ -4,6 +4,10 @@ import { communityAgreementReceipts } from './community-agreements.schema'
 
 export { communityAgreementReceipts } from './community-agreements.schema'
 
+import { schoolWallPosts } from './school-wall.schema'
+
+export { schoolWallPosts } from './school-wall.schema'
+
 import {
   generalContentSubjects,
   generalModerationDecisions,
@@ -786,6 +790,7 @@ export const schema = {
   studioPublicationEvents,
   studioReservationCleanups,
   wallParticipants,
+  schoolWallPosts,
 }
 
 export type SpaceRow = typeof spaces.$inferSelect

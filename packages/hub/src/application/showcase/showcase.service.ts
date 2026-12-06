@@ -1220,7 +1220,14 @@ export class ShowcaseService {
       ownsClub = true
     } else {
       try {
-        const access = await this.members.checkAccess(actor.accountId, refs, refs)
+        // C4 (o consumidor que faltava do S01): na sessão de perfil Kids, a posse do Estúdio é a
+        // do PERFIL no Members (o perfil que veio da escola não herda a conta cheia da família).
+        // O perfil legado (o id é o da conta) e o adulto seguem pela conta, como antes.
+        const profileId =
+          audience === 'kids' && actor.kidsContext === true && actor.userId !== actor.accountId
+            ? actor.userId
+            : undefined
+        const access = await this.members.checkAccess(actor.accountId, refs, refs, profileId)
         const has = (ref: string) =>
           access.granted.includes(ref) ||
           access.communities.includes(ref) ||

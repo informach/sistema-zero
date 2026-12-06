@@ -812,4 +812,6 @@ export * from './school-licenses'
 export * from './school-students'
 export * from './school-teaching'
 export * from './school-workshop-delegations'
+// C4: o mural da escola (só importa TIPOS deste arquivo).
+export * from './school-wall'
 export * from './walls'

@@ -1,0 +1,91 @@
+import { Elysia, t } from 'elysia'
+import type { SchoolWallSourceService } from '../../../application/school-access/school-wall-source.service'
+import { assertInternalCaller } from '../auth'
+
+const UNAVAILABLE = {
+  error: {
+    code: 'SCHOOL_WALL_SOURCE_UNAVAILABLE',
+    message: 'A fonte do mural da escola não está disponível.',
+  },
+}
+const FORBIDDEN_CONSUMER = { error: { code: 'FORBIDDEN', message: 'Consumidor não permitido.' } }
+const PERSON_HEADERS = {
+  error: { code: 'FORBIDDEN', message: 'Use a consulta interna do serviço.' },
+}
+
+// Todo campo do fio PRECISA estar declarado (o Elysia apaga o que não está); a forma de cada um é
+// conferida pelo serviço (zod).
+const SourcesBody = t.Object({ items: t.Optional(t.Unknown()) })
+const DownloadBody = t.Object({
+  profileId: t.Optional(t.Unknown()),
+  lessonId: t.Optional(t.Unknown()),
+  blockId: t.Optional(t.Unknown()),
+  revision: t.Optional(t.Unknown()),
+  contentFingerprint: t.Optional(t.Unknown()),
+})
+
+export interface SchoolWallSourceRoutesDeps {
+  /** Token interno do gateway (defesa em profundidade). Vazio → a rota recusa. */
+  internalToken?: string
+  /** Sem o serviço montado, as rotas respondem 424. */
+  service?: SchoolWallSourceService
+}
+
+/**
+ * C4 (Sistema Zero Escola, S03): a fonte do jogo do mural da escola, só para o consumidor
+ * `institutions` (o `x-consumer-id` que a borda re-injeta depois do HMAC) com o token interno; senão
+ * 403. Nenhum cabeçalho de pessoa (`x-auth-*`, `authorization`) é aceito. `private, no-store`.
+ *
+ * - `POST /members/internal/school-wall/sources` `{items: [{profileId, lessonId, blockId}]}`.
+ * - `POST /members/internal/school-wall/download` `{profileId, lessonId, blockId, revision,
+ *   contentFingerprint}`: o que o BFF precisa para derivar os endereços (409 se o jogo mudou).
+ */
+export function schoolWallSourceRoutes(deps: SchoolWallSourceRoutesDeps) {
+  const refusal = (headers: Record<string, string | undefined>) => {
+    if (!deps.internalToken || headers['x-consumer-id'] !== 'institutions')
+      return FORBIDDEN_CONSUMER
+    if (
+      headers.authorization !== undefined ||
+      Object.keys(headers).some((name) => name.toLowerCase().startsWith('x-auth-'))
+    )
+      return PERSON_HEADERS
+    return null
+  }
+  return new Elysia({ prefix: '/members/internal/school-wall' })
+    .onTransform(({ headers, set }) => {
+      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+      set.headers['cache-control'] = 'private, no-store'
+    })
+    .post(
+      '/sources',
+      async ({ headers, body, set }) => {
+        const refused = refusal(headers)
+        if (refused) {
+          set.status = 403
+          return refused
+        }
+        if (!deps.service) {
+          set.status = 424
+          return UNAVAILABLE
+        }
+        return deps.service.sources(body)
+      },
+      { body: SourcesBody },
+    )
+    .post(
+      '/download',
+      async ({ headers, body, set }) => {
+        const refused = refusal(headers)
+        if (refused) {
+          set.status = 403
+          return refused
+        }
+        if (!deps.service) {
+          set.status = 424
+          return UNAVAILABLE
+        }
+        return deps.service.download(body)
+      },
+      { body: DownloadBody },
+    )
+}
