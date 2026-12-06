@@ -8,8 +8,8 @@ export class DrizzleLessonObjectiveReferenceReader implements LessonObjectiveRef
   constructor(private readonly db: Database) {}
 
   async read(input: Parameters<LessonObjectiveReferenceReader['read']>[0]) {
-    const registry = sql`${blocks.content}->'projectExamples'`
-    const association = sql`${registry}->'sections'->${input.sectionId}::text`
+    const registry = sql`(${blocks.content}->'projectExamples')`
+    const association = sql`(${registry}->'sections'->${input.sectionId}::text)`
     const example = (role: 'entryExampleId' | 'solutionExampleId') => sql`
       case when ${association} ? ${role}::text then jsonb_build_object(
         coalesce(${association}->>${role}::text, '__invalid_reference'),

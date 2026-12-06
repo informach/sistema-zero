@@ -770,12 +770,14 @@ export class SectionProgressionService {
           : undefined
       const referenceReader = this.objectiveReferences
       if (referenceReader && initialWorkspace) {
+        const contentRevision = initialWorkspace.contentRevision
+        if (!contentRevision) throw new LearningConflictError()
         const selected = await owned(() =>
           referenceReader.read({
             lessonId: lesson.id,
             blockId: initialWorkspace.id,
             sectionId: section.id,
-            contentRevision: initialWorkspace.contentRevision,
+            contentRevision,
           }),
         )
         if (!selected) throw new LearningConflictError()

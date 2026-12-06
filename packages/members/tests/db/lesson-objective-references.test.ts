@@ -10,6 +10,7 @@ import {
   lessons,
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { InMemoryLessonObjectiveReferenceReader } from '../fakes/lesson-objective-reference-reader'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const snapshot = (name: string, code = '') => ({
@@ -110,6 +111,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }
       const input = { ...(await fixture(registry)), sectionId }
       const selected = await reader().read(input)
+      const mirrored = await new InMemoryLessonObjectiveReferenceReader(
+        new DrizzleCourseRepository(db()),
+      ).read(input)
+      expect(mirrored).toEqual(selected)
       const result = await parsed(input)
       if (result.kind !== 'valid') throw new Error('Invalid selected registry')
       expect(Object.keys(result.value.examples).sort()).toEqual([entryId, solutionId].sort())

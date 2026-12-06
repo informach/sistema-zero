@@ -12,6 +12,25 @@ export class InMemoryLessonObjectiveReferenceReader implements LessonObjectiveRe
     const block = lesson?.blocks.find((value) => value.id === input.blockId)
     if (block?.content.kind !== 'studio' || block.contentRevision !== input.contentRevision)
       return null
-    return { registry: block.content.projectExamples }
+    const registry = block.content.projectExamples
+    const record = (value: unknown): value is Record<string, unknown> =>
+      typeof value === 'object' && value !== null && !Array.isArray(value)
+    if (!record(registry) || !record(registry.examples) || !record(registry.sections))
+      return { registry }
+    const associated = Object.hasOwn(registry.sections, input.sectionId)
+    const binding = registry.sections[input.sectionId]
+    const examples: Record<string, unknown> = {}
+    if (record(binding))
+      for (const role of ['entryExampleId', 'solutionExampleId']) {
+        const id = binding[role]
+        if (typeof id === 'string') examples[id] = registry.examples[id] ?? null
+      }
+    return {
+      registry: {
+        ...registry,
+        examples,
+        sections: associated ? { [input.sectionId]: binding } : {},
+      },
+    }
   }
 }
