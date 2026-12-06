@@ -105,6 +105,18 @@ async function schoolHistory(tx: Tx, profileId: string) {
   return Number(row?.count ?? 0)
 }
 
+/**
+ * Perfil-padrão legado com o mesmo UUID de uma conta adulta: nos outros serviços, o que é do
+ * adulto tem a mesma chave (inclusive `creations/<id>/` no R2) e não se distingue. Vai à revisão
+ * antes de qualquer par apagar (06/12/2026).
+ */
+async function sharesAccountId(tx: Tx, profileId: string) {
+  const [row] = await tx.execute<{ count: number }>(
+    sql`select count(*)::int as count from auth.users where id=${profileId}::uuid`,
+  )
+  return Number(row?.count ?? 0) > 0
+}
+
 export class DrizzleLearnerRemovalRepository {
   constructor(
     private readonly db: Database,
@@ -409,8 +421,11 @@ export class DrizzleLearnerRemovalRepository {
         .for('update', { skipLocked: true })
       const due: typeof rows = []
       for (const row of rows) {
-        // Com histórico escolar, nada é apagado: vai à revisão antes dos pares.
-        if ((await schoolHistory(tx, row.profileId)) > 0) {
+        // Com histórico escolar ou com o UUID de uma conta, nada é apagado: revisão antes dos pares.
+        if (
+          (await schoolHistory(tx, row.profileId)) > 0 ||
+          (await sharesAccountId(tx, row.profileId))
+        ) {
           await tx
             .update(operations)
             .set({ state: 'review', leaseUntil: null })

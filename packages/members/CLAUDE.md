@@ -436,8 +436,10 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
     os prefixos.
   - As âncoras imutáveis ficam: `creation_subject_generations`, `subject_domain_origins`,
     `creation_profile_origins` e `creation_source_cut_items`.
-- **Perfil legado com o UUID de quem pediu:** o serviço passa `requestedBy`; com `P === requestedBy`
-  nada sai, nem a cerca, e o recibo traz `retained.ambiguous_legacy_profile`.
+- **Perfil legado com o UUID de uma conta adulta:** o serviço passa `requestedBy`. Quando o perfil
+  tem o UUID de quem pediu, da conta criadora ou de uma conta com `adult_profiles`, nada sai, nem a
+  cerca, e o recibo traz `retained.ambiguous_legacy_profile`. O Auth já manda esse caso à revisão
+  antes (`sharesAccountId`); aqui é a segunda trava.
 - **Ainda não coberto:** a janela de 2 s limita a criança com muitos dados. Lotes retomáveis
   ficam para depois.
 

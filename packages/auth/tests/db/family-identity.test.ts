@@ -14387,6 +14387,29 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       expect(operation?.state).toBe('review')
     })
 
+    test('perfil-padrão com o mesmo UUID da conta vai à revisão antes de qualquer par apagar', async () => {
+      const principalId = await newUser()
+      const profileId = await legacyProfile(principalId, principalId)
+      if (!(await repository.preserveLegacyOwner(principalId, profileId, now)))
+        throw new Error('Família não preservada.')
+      const operationId = randomUUID()
+      await removal().request(actor(principalId), profileId, operationId)
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const f = fakePeer()
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [f.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[operationId]).toBeUndefined()
+      expect(f.calls).not.toContain(operationId)
+      const [operation] = await current()
+        .db.select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(operation?.state).toBe('review')
+    })
+
     test('par fora do ar espera; recibo com algo retido vai à revisão e o perfil fica', async () => {
       const down = await household()
       const downOperation = randomUUID()

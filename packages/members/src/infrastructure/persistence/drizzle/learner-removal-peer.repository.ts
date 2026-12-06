@@ -528,12 +528,21 @@ export class DrizzleLearnerRemovalPeerRepository {
         if ((await pensaPayers(tx, profileId)).some((payer) => !accounts.includes(payer)))
           throw new LearnerRemovalPurposeUnavailableError()
         const now = this.clock()
-        // Perfil-padrão legado com o UUID da conta de quem pediu: o que é do adulto tem a mesma
-        // chave em várias tabelas e não se distingue. Nada sai; a equipe confere.
+        // Perfil-padrão legado com o UUID de uma conta adulta (quem pediu, a criadora ou qualquer
+        // conta com perfil adulto): o que é do adulto tem a mesma chave em várias tabelas, inclusive
+        // `creations/<id>/` no R2, e não se distingue. Nada sai; a equipe confere.
+        await budget()
+        const [adult] = await tx.execute<{ count: number }>(
+          sql`select count(*)::int as count from ${T('adult_profiles')} where user_id=${profileId}::uuid`,
+        )
+        const legacy =
+          profileId === window.requestedBy ||
+          profileId === canonical?.creatorAccountSnapshotId ||
+          (adult?.count ?? 0) > 0
         const deleted: Record<string, number> = {},
           queued: Record<string, number> = {}
         let retained: Record<string, number> = { ambiguous_legacy_profile: 1 }
-        if (profileId !== window.requestedBy) {
+        if (!legacy) {
           // A cerca: nenhum escritor grava mais para esta criança.
           if (canonical && !canonical.deletedAt) {
             await budget()

@@ -31,6 +31,9 @@ Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-cria
   - **Histórico escolar antes de tudo:** com vínculo escolar (mesmo encerrado), perfil da escola,
     ingresso, crachá ou sessão escolar no Auth, a operação vai a `review` na hora de pegar, antes
     de qualquer par apagar (`schoolHistory`). A equipe confere com a escola.
+  - **Perfil-padrão legado com o UUID de uma conta** (`auth.users` com o mesmo id): também vai a
+    `review` antes dos pares (`sharesAccountId`). Nos outros serviços, o que é do adulto tem a mesma
+    chave (inclusive `creations/<id>/` no R2) e não se distingue.
   - **Pares fixos:** `LEARNER_REMOVAL_REQUIRED_PEERS` do core (members, hub, helpdesk, arquipelago),
     nessa ordem. Não há variável de lista. Com `LEARNER_REMOVAL_ENABLED=true`, o Auth NÃO sobe sem
     a URL e o token de todos: `MEMBERS_BASE_URL`/`MEMBERS_INTERNAL_TOKEN`, `HUB_BASE_URL`/
