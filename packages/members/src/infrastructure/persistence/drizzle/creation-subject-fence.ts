@@ -5,25 +5,44 @@ import type { Database } from './db'
 
 type Executor = Pick<Database, 'execute'>
 
+export interface LearnerCreationFence {
+  /** A linha canônica do perfil, quando existe (`fenced` = já tem `deleted_at`). */
+  canonical: { creator: string | null; fenced: boolean } | null
+  /** A cerca do perfil sem linha canônica (`learner_profile_erasure_fences`). */
+  erasureFence: boolean
+}
+
 /**
- * A cerca das criações de um perfil: a linha canônica e se ela já tem `deleted_at` (a mesma que os
- * escritores canônicos leem em `accountClosed`). `null` = o perfil não tem linha canônica.
+ * As cercas das criações de um perfil numa leitura só: a linha canônica (com `deleted_at`, a mesma
+ * que os escritores canônicos leem em `accountClosed`) e a cerca do perfil sem linha canônica, que o
+ * par da exclusão da criança grava para o perfil só legado.
  */
 export async function readLearnerCreationFence(
   tx: Executor,
   profileId: string,
-): Promise<{ creator: string | null; fenced: boolean } | null> {
-  const [profile] = await tx.execute<{ creator: string | null; fenced: boolean }>(
-    sql`select creator_account_snapshot_id::text as creator, deleted_at is not null as fenced from members.canonical_learner_profiles where profile_id=${profileId}::uuid`,
+): Promise<LearnerCreationFence> {
+  const [row] = await tx.execute<{
+    canonical: boolean
+    creator: string | null
+    fenced: boolean
+    erasure_fence: boolean
+  }>(
+    sql`select c.profile_id is not null as canonical, c.creator_account_snapshot_id::text as creator, coalesce(c.deleted_at is not null, false) as fenced, exists(select 1 from members.learner_profile_erasure_fences f where f.profile_id=p.id) as erasure_fence from (select ${profileId}::uuid as id) p left join members.canonical_learner_profiles c on c.profile_id=p.id`,
   )
-  return profile ?? null
+  return {
+    canonical: row?.canonical
+      ? { creator: row.creator ?? null, fenced: row.fenced === true }
+      : null,
+    erasureFence: row?.erasure_fence === true,
+  }
 }
 
 /**
  * Virada, peça 1 (revisão): o construtor do Estúdio não abre trabalho novo para um sujeito cercado.
  * O perfil toma a trava `learner-profile` depois da `members-account` (a mesma ordem do apagamento
- * das criações), então um pedido que espera o apagamento enxerga a cerca quando ele termina. O
- * adulto lê o namespace encerrado (cerca da conta ou remoção adulta).
+ * das criações), então um pedido que espera o apagamento enxerga a cerca quando ele termina; recusa
+ * com a linha canônica cercada ou com a cerca do perfil sem linha canônica. O adulto lê o namespace
+ * encerrado (cerca da conta ou remoção adulta).
  */
 export async function assertCreationSubjectOpen(
   tx: Executor,
@@ -37,6 +56,7 @@ export async function assertCreationSubjectOpen(
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${actor.userId}`},0))`,
   )
-  if ((await readLearnerCreationFence(tx, actor.userId))?.fenced)
+  const fence = await readLearnerCreationFence(tx, actor.userId)
+  if (fence.canonical?.fenced || fence.erasureFence)
     throw new ForbiddenError('Este perfil foi excluído.')
 }

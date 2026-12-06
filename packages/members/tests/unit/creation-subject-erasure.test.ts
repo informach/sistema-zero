@@ -40,6 +40,12 @@ const learner: CreationErasureSubject = {
   creatorAccountSnapshotId: A,
 }
 const adult: CreationErasureSubject = { kind: 'adult_account', accountId: A }
+/** O perfil só legado: sem linha canônica, quem chama passa o criador nulo. */
+const legacyOnly: CreationErasureSubject = {
+  kind: 'learner_profile',
+  profileId: P,
+  creatorAccountSnapshotId: null,
+}
 const copy = (userId: string) =>
   galleryCopyAttemptPrefix({
     userId,
@@ -199,13 +205,25 @@ describe('prefixos do apagamento das criações do sujeito', () => {
 /** Um banco de mentira (pg-proxy): o SQL real do Drizzle, as respostas do cenário. */
 type Scenario = {
   anchor?: { creator: string | null; generation: string }
+  /** A linha canônica do perfil (ausente = perfil só legado). */
   profile?: { creator: string | null; fenced: boolean }
+  /** A cerca do perfil sem linha canônica (`learner_profile_erasure_fences`). */
+  erasureFence?: boolean
   /** A cerca do adulto (`isAdultNamespaceClosed`). */
   adultClosed?: boolean
   sharedProbe?: boolean
   mode: 'legacy' | 'frozen' | 'canonical'
   copies?: { generation: string; block_id: string; request_id: string | null }[]
   rows?: Record<string, number>
+}
+/** A linha que `readLearnerCreationFence` lê (canônica + cerca do perfil sem linha canônica). */
+function fenceRow(answers: Pick<Scenario, 'profile' | 'erasureFence'>) {
+  return {
+    canonical: answers.profile !== undefined,
+    creator: answers.profile?.creator ?? null,
+    fenced: answers.profile?.fenced ?? false,
+    erasure_fence: answers.erasureFence === true,
+  }
 }
 function fakeDatabase(scenario: Scenario, store?: ErasureStore) {
   const log: { sql: string; params: unknown[] }[] = []
@@ -220,8 +238,7 @@ function fakeDatabase(scenario: Scenario, store?: ErasureStore) {
       if (text.includes('as closed')) return { rows: [{ closed: scenario.adultClosed === true }] }
       if (text.includes('from "members"."creation_subject_generations" where subject_kind='))
         return { rows: scenario.anchor ? [scenario.anchor] : [] }
-      if (text.includes('canonical_learner_profiles where profile_id='))
-        return { rows: scenario.profile ? [scenario.profile] : [] }
+      if (text.includes('learner_profile_erasure_fences')) return { rows: [fenceRow(scenario)] }
       if (text.includes('"creation_source_controls"')) return { rows: [{ mode: scenario.mode }] }
       if (text.includes(`snapshot->>'requestId'`)) return { rows: scenario.copies ?? [] }
       if (text.startsWith('with changed as(delete from'))
@@ -552,8 +569,10 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
 
   test.each([
     ['perfil sem a cerca', learner, { profile: { creator: A, fenced: false } }],
-    // O par da Família não grava cerca para o perfil só legado: sem linha canônica, nada sai.
-    ['perfil sem linha canônica', learner, {}],
+    // Perfil só legado: sem linha canônica e sem `learner_profile_erasure_fences`, nada sai.
+    ['perfil sem linha canônica e sem a cerca da exclusão', legacyOnly, {}],
+    // Com a cerca, mas quem chama diz que há um criador: não confere com a falta de linha canônica.
+    ['perfil sem linha canônica chamado com criador', learner, { erasureFence: true }],
     [
       'perfil com outro criador na âncora',
       learner,
@@ -579,6 +598,78 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
         false,
       )
     }
+  })
+
+  test('perfil só legado com a cerca da exclusão: sem trava de conta, apaga e agenda', async () => {
+    const store = erasureStore()
+    const { tx, log } = fakeDatabase(
+      { erasureFence: true, mode: 'legacy', rows: { creations: 2 } },
+      store,
+    )
+    const receipt = await eraseCanonicalSubjectCreationsOn(tx, legacyOnly, async () => {}, { now })
+    // Não há conta criadora: só `learner-profile` → `creation-quota`.
+    expect(lockKeys(log)).toEqual([`learner-profile:${P}`, `creation-quota:${P}`])
+    expect(receipt).toMatchObject({
+      subject: { kind: 'learner_profile', profileId: P },
+      deleted: { creations: 2 },
+      scheduled: {
+        prefixes: [`creations/${P}/`, `subject-creations/v1/learner_profile/creations/${P}/`],
+        legacySweep: 'whole_prefix',
+        revision: 1,
+      },
+      pending: [],
+    })
+    expect(store.rows[0]?.creator_account_snapshot_id).toBeNull()
+  })
+
+  test('perfil só legado com âncora revisada de outro criador: a âncora só dá a geração', async () => {
+    const { tx } = fakeDatabase({
+      erasureFence: true,
+      anchor: { creator: A, generation: BIRTH },
+      mode: 'legacy',
+    })
+    const receipt = await eraseCanonicalSubjectCreationsOn(tx, legacyOnly, async () => {}, { now })
+    expect(receipt.scheduled.prefixes).toContain(
+      `subject-lesson-creations/v1/learner_profile/${BIRTH}/creations/${P}/`,
+    )
+  })
+
+  test('fonte pausada e depois de volta ao legado: a repetição termina o V1 sem mudar a versão', async () => {
+    const store = erasureStore()
+    const frozen = fakeDatabase(
+      { profile: { creator: A, fenced: true }, mode: 'frozen', rows: { creations: 3 } },
+      store,
+    )
+    const first = await eraseCanonicalSubjectCreationsOn(frozen.tx, learner, async () => {}, {
+      now,
+    })
+    expect(first.pending).toEqual([
+      {
+        part: 'legacy_rows',
+        reason: 'creation_source_paused',
+        sourceMode: 'frozen',
+        counts: { creations: 3 },
+      },
+    ])
+    // A Família devolve 503 sem o próprio recibo; o Auth tenta de novo com a fonte em `legacy`.
+    store.nextTransaction()
+    const legacyAgain = fakeDatabase(
+      { profile: { creator: A, fenced: true }, mode: 'legacy', rows: { creations: 3 } },
+      store,
+    )
+    const retry = await eraseCanonicalSubjectCreationsOn(legacyAgain.tx, learner, async () => {}, {
+      now: new Date(now.getTime() + 60_000),
+    })
+    expect(retry.pending).toEqual([])
+    expect(retry.deleted.creations).toBe(3)
+    expect(retry.scheduled).toEqual({ ...first.scheduled })
+    expect(store.rows).toHaveLength(1)
+    expect(store.rows[0]?.transaction_id).toBe('1001')
+    expect(
+      legacyAgain.log.some((entry) =>
+        entry.sql.startsWith('with changed as(delete from "members"."creations"'),
+      ),
+    ).toBe(true)
   })
 })
 
@@ -734,16 +825,28 @@ describe('fila da retirada: a versão da lista cerca o ack velho', () => {
 })
 
 describe('cerca do sujeito no construtor do Estúdio', () => {
-  function fenceDatabase(answers: { profileFenced?: boolean; adultClosed?: boolean }) {
+  function fenceDatabase(answers: {
+    profileFenced?: boolean
+    erasureFence?: boolean
+    adultClosed?: boolean
+  }) {
     const log: { sql: string; params: unknown[] }[] = []
     const db = drizzle(
       async (text, params) => {
         log.push({ sql: text, params })
         if (text.includes('as closed')) return { rows: [{ closed: answers.adultClosed === true }] }
-        if (text.includes('canonical_learner_profiles where profile_id='))
-          return answers.profileFenced === undefined
-            ? { rows: [] }
-            : { rows: [{ creator: A, fenced: answers.profileFenced }] }
+        if (text.includes('learner_profile_erasure_fences'))
+          return {
+            rows: [
+              fenceRow({
+                profile:
+                  answers.profileFenced === undefined
+                    ? undefined
+                    : { creator: A, fenced: answers.profileFenced },
+                erasureFence: answers.erasureFence,
+              }),
+            ],
+          }
         return { rows: [] }
       },
       { casing: 'snake_case' },
@@ -766,6 +869,13 @@ describe('cerca do sujeito no construtor do Estúdio', () => {
     )
     expect(error instanceof ForbiddenError).toBe(true)
     expect(fenced.log[0]?.params).toEqual([`learner-profile:${P}`])
+    // O perfil só legado com a cerca da exclusão (sem linha canônica) também é recusado.
+    const legacyFenced = fenceDatabase({ erasureFence: true })
+    expect(
+      (await refusal(() =>
+        assertCreationSubjectOpen(legacyFenced.db, { accountId: A, userId: P }),
+      )) instanceof ForbiddenError,
+    ).toBe(true)
     for (const answers of [{ profileFenced: false }, {}]) {
       const open = fenceDatabase(answers)
       expect(

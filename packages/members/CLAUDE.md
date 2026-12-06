@@ -2,27 +2,34 @@
 
 ## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290 preparadas)
 
-> ⚠️ As migrations ainda NÃO foram geradas: o esquema da 0289 está no Drizzle
-> (`creation-subject-erasure.schema.ts`) e o texto da custom 0290 em `drizzle-pending/0290.sql`. A
-> geração (`db:generate`) espera a liberação da publicação da Família.
+> ⚠️ As migrations ainda NÃO foram geradas: o esquema da 0289 (`creation_subject_erasures` e
+> `learner_profile_erasure_fences`) está no Drizzle (`creation-subject-erasure.schema.ts`) e o texto
+> da custom 0290 em `drizzle-pending/0290.sql`. A geração (`db:generate`) espera a liberação da
+> publicação da Família.
 
 - **Função:** `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql, { now?, accountIds? })`, em
   `infrastructure/persistence/drizzle/creation-subject-erasure.ts` (ao lado do `user-data-purge`).
   Roda DENTRO da transação de quem chama: o par da exclusão da criança chama na mesma transação,
-  depois de gravar a cerca `canonical_learner_profiles.deleted_at`.
+  depois de gravar a cerca do perfil.
   - `subject`: `{ kind: 'learner_profile', profileId, creatorAccountSnapshotId }` ou
     `{ kind: 'adult_account', accountId }`. `accountIds`: contas que quem chama conhece (quem
     pediu); um perfil com um desses UUIDs estreita a varredura.
   - **Exige a cerca antes de gravar** (`CREATION_SUBJECT_ERASURE_CONFLICT`, 409, nada muda):
-    - perfil: a linha canônica com `deleted_at` e o mesmo criador da âncora. ⚠️ Perfil só legado
-      (sem linha canônica) é recusado: o par da Família não grava outra cerca para ele antes de
-      chamar, e o gravador V1 só olha a cerca da conta (`account_deletion_fences`);
+    - perfil com linha canônica: `deleted_at` e o mesmo criador da linha (e da âncora, se houver);
+    - perfil SEM linha canônica (só legado; a 0273 não aceita a linha sem criador nem a origem da
+      escola, e escrever quem pediu como criador inventaria um fato): a cerca
+      `learner_profile_erasure_fences (profile_id uuid PK, operation_id uuid, fenced_at timestamptz)`,
+      que o par da Família grava na mesma transação, sob `learner-profile` → `creation-quota`, antes
+      de chamar, e `creatorAccountSnapshotId: null`. Uma âncora com criador (fato revisado) só dá a
+      geração dos endereços da aula. Sem linha canônica e sem a cerca: recusa;
     - adulto: `isAdultNamespaceClosed` (cerca da conta, recibo da remoção adulta ou a operação
       privada `adult_removal`), a mesma leitura dos escritores.
-  - Travas: `members-account:<criador>` → `learner-profile:<id>` → `creation-quota:<id>`
-    (`lockCanonicalSubject`, que agora aceita o sujeito mínimo), depois a fonte das criações em
-    modo compartilhado (a mesma leitura do gatilho 0219). Só SQL; nada de R2 nem RPC.
+  - Travas: `members-account:<criador>` (só com criador) → `learner-profile:<id>` →
+    `creation-quota:<id>` (`lockCanonicalSubject`, que agora aceita o sujeito mínimo), depois a fonte
+    das criações em modo compartilhado (a mesma leitura do gatilho 0219). Só SQL; nada de R2 nem RPC.
     `beforeSql` roda antes de cada comando.
+  - `readLearnerCreationFence` (`creation-subject-fence.ts`) lê a linha canônica e a cerca do perfil
+    sem linha canônica numa consulta só.
 - **Apaga, nos dois armazenamentos:** `learning_creations`/`creations`,
   `creation_subject_bindings`, os dois `creation_inventory_floors`, `studio_sealed_*` e
   `learning_studio_sealed_*`, `pinta_causal_*` e `learning_pinta_causal_*`,
@@ -36,12 +43,16 @@
     O recibo conta essas cercas em `kept`.
 - **Construtor do Estúdio:** o `create` de `DrizzleStudioBuilderRepository.execute` chama
   `assertCreationSubjectOpen` (`creation-subject-fence.ts`) depois de `lockStudioAiAccount`: o perfil
-  toma `learner-profile:<id>` (mesma ordem do apagamento) e recusa com o perfil cercado; o adulto
-  recusa com o namespace encerrado. Assim nenhum trabalho novo nasce depois do apagamento.
+  toma `learner-profile:<id>` (mesma ordem do apagamento) e recusa com a linha canônica cercada ou
+  com `learner_profile_erasure_fences`; o adulto recusa com o namespace encerrado. Assim nenhum
+  trabalho novo do construtor nasce depois do apagamento.
 - **Fonte das criações:** em `legacy`, DELETE simples no V1. Em `frozen`/`canonical` o gatilho 0219
   recusaria: as linhas V1 (e os vínculos) são contadas e voltam em `pending` com
   `reason: 'creation_source_paused'`. O canônico sai em qualquer modo. A intenção de apagamento do
   V1 congelado (`legacy_creation_erasure_intents`) é lote posterior.
+  - A repetição depois que a fonte volta a `legacy` é limpa: se a transação anterior foi desfeita (a
+    Família devolve 503 sem o próprio recibo), é uma primeira chamada; se ficou gravada, a mesma
+    linha e a mesma lista (mesma versão) e o V1 sai agora, com `pending` vazio.
 - **Registro e autorização:** `creation_subject_erasures` (0289), uma linha por sujeito, gravada
   ANTES dos DELETEs com `transaction_id = pg_current_xact_id()::text`. A 0290 (custom) reescreve as
   cinco cercas (`studio_sealed_head_fence`, `pinta_palette_generation_fence`,
@@ -87,6 +98,16 @@
     galeria anteriores a `gallery_copy_attempts` não são varridos. Se o estreitamento só aparece numa
     repetição, as cópias das tentativas já apagadas na primeira vez também ficam.
   - A sonda do UUID igual é conservadora: qualquer sinal de conta com esse UUID estreita a varredura.
+  - ⚠️ Os gravadores V1 de um perfil ainda NÃO leem as cercas do perfil (`deleted_at` nem
+    `learner_profile_erasure_fences`); o escopo legado só olha a cerca da conta
+    (`accountClosed` em `creations.repository.ts`). Não há um ponto único na aplicação: os gravadores
+    estão em `creations.repository.ts`/`creation-sql-store.ts` (reservar, confirmar, apagar, paleta e
+    Estúdio selado), `creation-draft-state-store.ts` (rascunhos da aula), `pinta-causal-store.ts`,
+    `pinta-causal-units.repository.ts`, `pinta-causal-leases.ts`, `pinta-causal-scope.ts`,
+    `pinta-palette-write-state.ts` e `studio-sealed-write-state.ts`. O ponto único seria o gatilho
+    da 0285 (`legacy_creation_profile_fence`, INSERT/UPDATE das seis tabelas V1 do público Kids), que
+    não pode pegar a trava do perfil depois da trava de quota e precisa tratar transações RR. Lote
+    posterior.
 - **Recibo** (`CreationSubjectErasureReceipt`, também guardado na linha): `policy`
   (`members-creation-subject-erasure-v1`), `erasureId`, `subject`, `sourceMode`, `deleted` por
   tabela, `kept`, `scheduled` (`prefixes`, `legacySweep`, `notBefore`, `revision`), `pending` e

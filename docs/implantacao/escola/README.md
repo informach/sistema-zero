@@ -4747,9 +4747,9 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   transação de quem chama. O par da exclusão da criança (frente Família) vai chamar na mesma
   transação, depois de gravar a cerca do perfil.
 - **A cerca vem antes.** Sem prova de que ninguém mais grava, a função recusa e não muda nada. O
-  perfil precisa da linha canônica com `deleted_at`. O perfil só legado (sem linha canônica) é
-  recusado, porque o par da Família não grava outra cerca para ele. O adulto precisa da cerca da conta
-  ou da remoção adulta.
+  perfil com linha canônica precisa de `deleted_at`. O perfil só legado (sem linha canônica) precisa
+  da cerca nova `learner_profile_erasure_fences`, que o par da Família grava antes de chamar; sem ela,
+  a função recusa. O adulto precisa da cerca da conta ou da remoção adulta.
 - **O que apaga.** As criações, os vínculos, os pisos, as cabeças e os objetos selados do Estúdio, as
   unidades e os objetos do Pinta, os objetos do Molda, as intenções numeradas e as da aula, os objetos
   da aula, as cópias da galeria e os trabalhos do construtor do Estúdio. Vale para o antigo (V1) e
@@ -4776,7 +4776,8 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - **O que fica pendente.** Com a fonte das criações pausada (`frozen`) ou virada (`canonical`), o V1
   não pode ser apagado: as linhas são contadas e voltam como pendência, com o motivo, sem erro. A
   intenção que apaga o V1 pausado é um lote posterior. Uma cópia de galeria sem pasta conhecida
-  também fica pendente.
+  também fica pendente. Quando a fonte volta ao legado, a nova tentativa termina o V1 sem erro e com
+  a mesma lista.
 - **Limites registrados.**
   - Com a fonte pausada, os arquivos V1 saem e as linhas V1 ficam pendentes. A importação da virada
     tem de pular o sujeito cercado.
@@ -4785,15 +4786,20 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     numa repetição, as cópias das tentativas apagadas na primeira vez também ficam.
   - A conferência do UUID igual é cuidadosa demais de propósito: qualquer sinal de uma conta com esse
     UUID estreita a varredura.
+  - Os gravadores do armazenamento antigo ainda não leem as cercas do perfil, só a da conta. Eles
+    estão espalhados em vários módulos; o ponto único seria o gatilho da 0285. Fica para um lote
+    posterior.
 - **Migrations (preparadas, ainda não geradas).** Members 0289 (vai ser gerada a partir do esquema
   do Drizzle: a tabela `creation_subject_erasures`, com autorização, prefixos com CHECK, recibo, fila
-  e versão da lista) e 0290 (custom; o texto está em `packages/members/drizzle-pending/0290.sql`: as
+  e versão da lista, e a cerca `learner_profile_erasure_fences (profile_id, operation_id,
+  fenced_at)`) e 0290 (custom; o texto está em `packages/members/drizzle-pending/0290.sql`: as
   cinco cercas de permanência aceitam o DELETE do sujeito cujo apagamento a mesma transação gravou; o
   resto fica igual à 0220). A geração espera a publicação da Família.
-- **Testes.** `creation-subject-erasure` (22: prefixos tirados das funções de chave, as cercas
-  exigidas, o caso do UUID igual e o estreitamento numa repetição, a ordem das travas, o registro
-  antes de apagar, o V1 pendente fora do `legacy`, a versão da fila e a cerca do construtor),
-  `creation-subject-erasure-fences` (7: cada cerca é a 0220 mais um bloco), `creation-cleanup.service`
+- **Testes.** `creation-subject-erasure` (26: prefixos tirados das funções de chave, as cercas
+  exigidas, o perfil só legado com a cerca nova, o caso do UUID igual e o estreitamento numa
+  repetição, a ordem das travas, o registro antes de apagar, o V1 pendente fora do `legacy` e a
+  repetição depois, a versão da fila e a cerca do construtor), `creation-subject-erasure-fences` (8:
+  cada cerca é a 0220 mais um bloco; as duas tabelas no esquema), `creation-cleanup.service`
   (2), `creation-cleanup-routes` do Members (8: a versão chega ao serviço), `learner-removal-coverage`
   (1) e, no member-shell, `creation-cleanup-routes` (23: só os prefixos do sujeito, a versão de volta,
   aviso velho sem falha, sem finalizar a conta).

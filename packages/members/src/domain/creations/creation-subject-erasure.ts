@@ -122,7 +122,8 @@ export interface CreationSubjectErasureReceipt {
 
 /**
  * O sujeito não confere com a âncora, ou ainda não está cercado (perfil sem a linha canônica com
- * `deleted_at`; adulto sem a cerca da conta nem a remoção adulta). Nada é gravado. → 409
+ * `deleted_at` e sem a cerca `learner_profile_erasure_fences`; adulto sem a cerca da conta nem a
+ * remoção adulta). Nada é gravado. → 409
  */
 export class CreationSubjectErasureConflictError extends DomainError {
   readonly code = 'CREATION_SUBJECT_ERASURE_CONFLICT'

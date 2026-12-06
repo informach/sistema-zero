@@ -235,8 +235,9 @@ async function sharesAccountUuid(
  * - Travas: `members-account:<criador>` → `learner-profile:<id>` → `creation-quota:<id>`
  *   (`lockCanonicalSubject`), depois a fonte das criações em modo compartilhado. Só SQL: nada de
  *   R2 nem RPC aqui dentro. `beforeSql` (o orçamento de quem chama) roda antes de cada comando.
- * - Exige a cerca antes de gravar: perfil com a linha canônica e `deleted_at`; adulto com a cerca
- *   da conta ou a remoção adulta. Sem ela, `CreationSubjectErasureConflictError` e nada muda.
+ * - Exige a cerca antes de gravar: perfil com a linha canônica e `deleted_at` (ou, sem linha
+ *   canônica, `learner_profile_erasure_fences` e criador nulo); adulto com a cerca da conta ou a
+ *   remoção adulta. Sem ela, `CreationSubjectErasureConflictError` e nada muda.
  * - Grava (ou repete) `creation_subject_erasures` ANTES dos DELETEs: as cercas da 0290 só aceitam o
  *   DELETE das linhas deste sujeito nesta transação. A linha também agenda a retirada dos
  *   prefixos no R2 (escopo `subject-erasure`, sem finalizar a conta) depois do prazo das URLs.
@@ -269,24 +270,45 @@ export async function eraseCanonicalSubjectCreationsOn(
     creator =
       subject.kind === 'adult_account' ? subject.accountId : subject.creatorAccountSnapshotId
 
+  // Sem criador (perfil sem linha canônica, cercado por `learner_profile_erasure_fences`), só
+  // `learner-profile` → `creation-quota`: não há conta criadora para travar.
   await lockCanonicalSubject(tx, subject, beforeSql)
 
-  // A âncora dá a geração dos endereços da aula e confere o criador; o perfil tem de estar cercado.
+  // A cerca, antes de gravar qualquer coisa: sem ela, um escritor ainda salvaria trabalho novo que a
+  // varredura levaria 20 minutos depois.
+  // - Perfil com linha canônica: `deleted_at` e o mesmo criador da linha.
+  // - Perfil sem linha canônica (só legado; a 0273 não aceita a linha sem criador nem origem da
+  //   escola): a cerca `learner_profile_erasure_fences` que o par da Família grava antes, e quem
+  //   chama passa `creatorAccountSnapshotId: null`.
+  // - Adulto: a cerca da conta ou a remoção adulta (`isAdultNamespaceClosed`, a leitura dos
+  //   escritores).
+  await beforeSql()
+  let canonicalProfile = false
+  if (subject.kind === 'learner_profile') {
+    const fence = await readLearnerCreationFence(tx, id)
+    canonicalProfile = fence.canonical !== null
+    if (
+      fence.canonical
+        ? !fence.canonical.fenced || fence.canonical.creator !== creator
+        : !fence.erasureFence || creator !== null
+    )
+      throw new CreationSubjectErasureConflictError()
+  } else if (!(await isAdultNamespaceClosed(tx, id)))
+    throw new CreationSubjectErasureConflictError()
+
+  // A âncora dá a geração dos endereços da aula. Com linha canônica (ou no adulto), o criador da
+  // âncora tem de ser o mesmo. Sem linha canônica, a âncora (fato revisado e imutável) pode ter o
+  // criador que a revisão do histórico achou: o apagamento escolhe as linhas e os prefixos só pelo
+  // tipo e pelo id, e os escritores desse sujeito também passam pela trava `creation-quota`.
   await beforeSql()
   const [anchor] = await tx.execute<{ creator: string | null; generation: string }>(
     sql`select creator_account_snapshot_id::text as creator, to_char(auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as generation from ${T('creation_subject_generations')} where subject_kind=${kind} and subject_id=${id}::uuid`,
   )
-  if (anchor && anchor.creator !== creator) throw new CreationSubjectErasureConflictError()
-  // A cerca, antes de gravar qualquer coisa: sem ela, um escritor ainda salvaria trabalho novo que a
-  // varredura levaria 20 minutos depois. O perfil precisa da linha canônica com `deleted_at` (o
-  // par da Família não grava outra cerca para o perfil só legado); o adulto, da cerca da conta ou
-  // da remoção adulta (`isAdultNamespaceClosed`, a mesma leitura dos escritores).
-  await beforeSql()
-  if (subject.kind === 'learner_profile') {
-    const profile = await readLearnerCreationFence(tx, id)
-    if (!profile?.fenced || profile.creator !== creator)
-      throw new CreationSubjectErasureConflictError()
-  } else if (!(await isAdultNamespaceClosed(tx, id)))
+  if (
+    anchor &&
+    anchor.creator !== creator &&
+    (subject.kind === 'adult_account' || canonicalProfile)
+  )
     throw new CreationSubjectErasureConflictError()
   const shared =
     subject.kind === 'learner_profile' &&

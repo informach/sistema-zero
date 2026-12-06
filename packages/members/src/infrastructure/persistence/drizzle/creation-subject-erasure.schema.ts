@@ -105,3 +105,16 @@ export const creationSubjectErasures = members.table(
     ),
   ],
 )
+
+/**
+ * Virada, peça 1 (combinado com a Família, 06/12/2026): a cerca durável da exclusão de um perfil
+ * SEM linha canônica (perfil só legado, que a 0273 não deixa registrar sem criador nem origem da
+ * escola). O par da exclusão da criança grava esta linha na mesma transação, sob `learner-profile` →
+ * `creation-quota`, ANTES de apagar as criações, e só quando não há linha canônica (com ela, a cerca
+ * é `canonical_learner_profiles.deleted_at`). Uma por perfil; fica (registro mínimo, sem conteúdo).
+ */
+export const learnerProfileErasureFences = members.table('learner_profile_erasure_fences', {
+  profileId: uuid('profile_id').primaryKey(),
+  operationId: uuid('operation_id').notNull(),
+  fencedAt: timestamp('fenced_at', { withTimezone: true }).notNull(),
+})

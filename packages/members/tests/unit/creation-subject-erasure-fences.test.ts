@@ -5,6 +5,7 @@ import { getTableConfig } from 'drizzle-orm/pg-core'
 import {
   CREATION_SUBJECT_ERASURE_PREFIX_SHAPES,
   creationSubjectErasures,
+  learnerProfileErasureFences,
 } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure.schema'
 import * as schema from '../../src/infrastructure/persistence/drizzle/schema'
 
@@ -145,5 +146,24 @@ describe('0289: creation_subject_erasures no esquema do Drizzle', () => {
     // A régua dos prefixos não usa barra invertida nem colchete literal (vale igual no Postgres).
     for (const shapes of Object.values(CREATION_SUBJECT_ERASURE_PREFIX_SHAPES))
       for (const shape of shapes) expect(/[\\'"]/.test(shape)).toBe(false)
+  })
+
+  test('learner_profile_erasure_fences: a cerca do perfil sem linha canônica, uma por perfil', () => {
+    const config = getTableConfig(learnerProfileErasureFences)
+    expect(config.schema).toBe('members')
+    expect(config.name).toBe('learner_profile_erasure_fences')
+    expect(schema.schema.learnerProfileErasureFences).toBe(learnerProfileErasureFences)
+    expect(
+      config.columns.map((column) => [
+        column.name,
+        column.getSQLType(),
+        column.notNull,
+        column.primary,
+      ]),
+    ).toEqual([
+      ['profile_id', 'uuid', true, true],
+      ['operation_id', 'uuid', true, false],
+      ['fenced_at', 'timestamp with time zone', true, false],
+    ])
   })
 })
