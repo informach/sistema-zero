@@ -85,3 +85,13 @@ prazo original, travas e recibos imutáveis já previstos no modelo. GET nunca c
   desta branch NÃO substitui o CI canônico na staging. Testes/builds só no GitHub/remoto.
 - Publicação manual iniciada no run47650086924; classificação real ainda não aplicada.
   Conferir o recibo e o aceite posterior antes de declarar a recuperação concluída.
+
+
+## Encerramento operacional
+
+Publicação manual concluída, Members e Kids SUCCESS; predecessores REMOVED.16 revisões de
+histórico aplicadas após previews, sem mudar dados de atividade. Consultas reais da conta e
+Study conferidas200. Código integrado em staging local e remota, preservando C3b e o CI padrão.
+Evidências, falhas da árvore combinada e limites do aceite visual: [registro QA](../../qa/2026-12-06-jornada-staging.md).
+O aceite visual Python segue pendente; ranking/coorte geral e gates das outras frentes não foram
+marcados completos por esta recuperação. Produção permanece fora do escopo.
