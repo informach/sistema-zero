@@ -86,16 +86,20 @@ describe('porta nativa privada do Jogo 2D Avançado', () => {
     expect(Object.keys(h.api).sort()).toEqual(Object.keys(individual).sort())
   })
 
-  test('recusa objeto parecido, personagem antigo e personagem congelado', async () => {
+  test('recusa objeto parecido e personagem congelado; o recomeço sem fábrica não perde o personagem', async () => {
     const { h, native } = multiplayer()
     await startPlaying(h)
     const lookalike = { x: 1, y: 1, w: 10, h: 10, vx: 0, vy: 0, _angle: 0 }
     expect(() => native.bind(lookalike as GameKitEntity)).toThrow(/criado pelo motor/)
     const frozen = Object.freeze(h.api.createCharacter({ w: 10, h: 10 }))
     expect(() => native.bind(frozen)).toThrow(/permitir a ligação/)
-    const old = h.api.createCharacter({ w: 10, h: 10 })
+    // Criado antes do runProject e mantido pelo recomeço sem fábrica: continua religável.
+    const early = h.api.createCharacter({ w: 10, h: 10 })
+    h.api.runProject(() => {})
+    const kept = native.bind(early)
     h.api.restartGame()
-    expect(() => native.bind(old)).toThrow(/criado pelo motor/)
+    expect(() => kept.apply(pose)).toThrow()
+    native.bind(early).release()
     const fresh = h.api.createCharacter({ w: 10, h: 10 })
     const binding = native.bind(fresh)
     expect(() => native.bind(fresh)).toThrow(/já está ligado/)
@@ -160,6 +164,31 @@ describe('porta nativa privada do Jogo 2D Avançado', () => {
     expect(() => native.follow({ apply() {}, release() {}, retire() {} })).toThrow()
   })
 
+  test('acompanhar sem mundo definido mantém as bordas no palco; com mundo, respeita os limites', async () => {
+    const { h, native } = multiplayer()
+    await startPlaying(h, 400, 300)
+    const api = h.api as unknown as {
+      cameraX(): number
+      cameraFollow(target: GameKitEntity, worldW: number, worldH: number): void
+      keepOnScreen(target: GameKitEntity): void
+    }
+    const hero = h.api.createCharacter({ w: 20, h: 20 })
+    const binding = native.bind(hero)
+    binding.apply({ x: 500, y: 400, w: 20, h: 20, angle: 0 })
+    native.follow(binding)
+    // Um inimigo comum continua preso ao palco, nunca a um mundo de tamanho zero.
+    const enemy = h.api.createCharacter({ w: 30, h: 30 })
+    h.api.placeCharacter(enemy, 120, 90)
+    api.keepOnScreen(enemy)
+    expect([enemy.x, enemy.y]).toEqual([120, 90])
+    // Com o mundo do projeto (2000 × 600), a câmera não mostra o vazio fora dele.
+    api.cameraFollow(enemy, 2000, 600)
+    binding.apply({ x: 10, y: 10, w: 20, h: 20, angle: 0 })
+    expect(api.cameraX()).toBe(0)
+    binding.apply({ x: 1990, y: 10, w: 20, h: 20, angle: 0 })
+    expect(api.cameraX()).toBe(1600)
+  })
+
   test('as fases do quadro rodam na ordem e um erro encerra só a apresentação', async () => {
     const { h, native } = multiplayer()
     await startPlaying(h)
@@ -191,7 +220,7 @@ describe('porta nativa privada do Jogo 2D Avançado', () => {
     expect(order).toEqual(['erro:quebrou', 'mundo-da-crianca', 'mundo-da-crianca'])
   })
 
-  test('retirar esconde o personagem; recomeçar invalida os vínculos da geração', async () => {
+  test('retirar esconde o personagem; recomeçar encerra os vínculos da execução', async () => {
     const { h, native } = multiplayer()
     await startPlaying(h)
     const hero = h.api.createCharacter({ w: 16, h: 16, color: '#123456' })
@@ -208,10 +237,15 @@ describe('porta nativa privada do Jogo 2D Avançado', () => {
 
     let closed = 0
     const next = h.api.createCharacter({ w: 16, h: 16 })
+    h.api.onDraw(() => h.api.drawCharacter(next))
     const second = native.bind(next, () => closed++)
     h.api.restartGame()
     expect(closed).toBe(1)
     expect(() => second.apply(pose)).toThrow()
+    // Recomeçar solta (não retira): o personagem volta a ser local, visível e religável.
+    next.x = 11
+    expect(next.x).toBe(11)
+    native.bind(next).release()
   })
 
   test('descartar libera todos os vínculos e recusa novos', async () => {

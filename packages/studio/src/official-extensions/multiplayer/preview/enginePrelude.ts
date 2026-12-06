@@ -64,12 +64,21 @@ export function prepareEngineMultiplayerResources(
   // Troca exatamente os dois runtimes aprovados. Os scripts confiáveis suplementares entram
   // depois, por quem chama; motores regionais exigem o compositor nativo admitido.
   if (
+    ids.length === 2 &&
+    gameIndex >= 0 &&
+    resources.extensionScripts.length === 2 &&
+    resources.extensionScripts[gameIndex] !== engine.individualRuntime
+  )
+    // O motor composto com o cenário do mapa 2D (Pinta) não é o individual sem cenário.
+    throw new Error(
+      'Este projeto usa um cenário do Pinta, que ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.',
+    )
+  if (
     ids.length !== 2 ||
     gameIndex < 0 ||
     multiplayerIndex < 0 ||
     resources.executionPrelude ||
     resources.extensionScripts.length !== 2 ||
-    resources.extensionScripts[gameIndex] !== engine.individualRuntime ||
     resources.extensionScripts[multiplayerIndex] !== multiplayerRuntimeSource
   )
     throw new Error(

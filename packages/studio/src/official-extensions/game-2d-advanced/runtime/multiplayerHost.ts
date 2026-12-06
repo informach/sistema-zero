@@ -4,7 +4,9 @@
  *
  * Só existe na variante Multiplayer do runtime (`../multiplayerRuntime.ts`), com o registrador
  * confiável do executor. A identidade vem do próprio motor (o personagem nasceu por
- * `createCharacter` nesta geração), nunca de campos copiados. O motor guarda a pose compartilhada;
+ * `createCharacter` neste documento), nunca de campos copiados. Os personagens do Jogo 2D
+ * Avançado sobrevivem ao recomeço sem fábrica: o recomeço solta os vínculos (o personagem volta a
+ * ser local e visível) em vez de retirá-los, e um novo vínculo explícito pode religá-lo. O motor guarda a pose compartilhada;
  * a física local, os blocos de movimento e as escritas da criança não a sobrescrevem. Não oferece
  * rede, identidade ou regras e não acrescenta métodos à API da criança (`SZGameKit`).
  *
@@ -54,8 +56,8 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
     var finite = Number.isFinite;
     var states = new WeakMap();
     var getState = states.get.bind(states), putState = states.set.bind(states);
-    var born = new WeakMap();
-    var getBorn = born.get.bind(born), putBorn = born.set.bind(born);
+    var born = new WeakSet();
+    var isBorn = born.has.bind(born), putBorn = born.add.bind(born);
     var active = new Set();
     var add = active.add.bind(active), remove = active.delete.bind(active), each = active.forEach.bind(active);
     var bindings = new WeakMap();
@@ -63,7 +65,7 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
     var fields = ['x', 'y', 'w', 'h', 'vx', 'vy', '_angle'];
     var generation = 1, count = 0, disposed = false;
     var following = null;
-    var localCamera = { x: camera.x, y: camera.y, on: camera.on };
+    var localCamera = { x: camera.x, y: camera.y, on: camera.on, worldW: camera.worldW, worldH: camera.worldH };
     var warnOut = typeof console.warn === 'function' ? console.warn.bind(console) : null;
     var reportError = typeof console.error === 'function' ? console.error.bind(console) : null;
     function unavailable(message) {
@@ -89,7 +91,7 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
     }
     function nativeState(entity) {
       // A prova de identidade vem antes de qualquer acesso ao objeto, inclusive ao protótipo.
-      if (!entity || typeof entity !== 'object' || getBorn(entity) !== generation)
+      if (!entity || typeof entity !== 'object' || !isBorn(entity))
         unavailable('Use um personagem criado pelo motor nesta execução da partida.');
       var existing = getState(entity);
       if (existing) {
@@ -142,7 +144,7 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
     function resetGeneration() {
       if (disposed) return;
       generation++;
-      each(function (binding) { binding.retire(); });
+      each(function (binding) { binding.release(); });
     }
     var port = record({
       bind: function (entity, onClosed) {
@@ -234,7 +236,14 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
     });
     // A câmera escrita pelo projeto continua sendo a intenção dele. Só a leitura, enquanto o
     // anfitrião acompanha o próprio jogador, usa a pose confirmada; ao soltar, volta a intenção.
+    // O mundo é o do projeto quando ele o definiu (com o mesmo limite de bordas de updateCamera);
+    // sem mundo, a tela: keepOnScreen e as bordas continuam no palco, nunca num mundo vazio.
     var cameraDescriptors = create(null);
+    function followedWorld(axis) {
+      var stored = axis === 'x' ? localCamera.worldW : localCamera.worldH;
+      var screen = axis === 'x' ? config.w : config.h;
+      return finite(stored) && stored > screen ? stored : 0;
+    }
     function cameraField(name) {
       var attributes = create(null);
       attributes.enumerable = true;
@@ -242,8 +251,14 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
         if (!disposed && following) {
           var values = following.state.values;
           if (name === 'on') return true;
-          return name === 'x' ? values.x + values.w / 2 - config.w / 2
+          if (name === 'worldW') return followedWorld('x') || config.w;
+          if (name === 'worldH') return followedWorld('y') || config.h;
+          var horizontal = name === 'x';
+          var center = horizontal ? values.x + values.w / 2 - config.w / 2
             : values.y + values.h / 2 - config.h / 2;
+          var world = followedWorld(horizontal ? 'x' : 'y');
+          if (!world) return center;
+          return Math.max(0, Math.min(world - (horizontal ? config.w : config.h), center));
         }
         return localCamera[name];
       };
@@ -253,13 +268,15 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
     cameraDescriptors.x = cameraField('x');
     cameraDescriptors.y = cameraField('y');
     cameraDescriptors.on = cameraField('on');
+    cameraDescriptors.worldW = cameraField('worldW');
+    cameraDescriptors.worldH = cameraField('worldH');
     defineProperties(camera, cameraDescriptors);
     _multiplayerEntityVisible = function (entity) {
       var state = getState(entity);
       return disposed || !state || !state.hidden;
     };
-    _multiplayerCharacterCreated = function (entity) { putBorn(entity, generation); };
-    // Recomeçar a partida ou rodar o projeto de novo invalida as referências antigas.
+    _multiplayerCharacterCreated = function (entity) { putBorn(entity); };
+    // Recomeçar a partida ou rodar o projeto de novo encerra os vínculos dessa execução.
     _registerRuntimeDomain('multiplayer-native-host', {
       resetGame: resetGeneration,
       resetProject: resetGeneration

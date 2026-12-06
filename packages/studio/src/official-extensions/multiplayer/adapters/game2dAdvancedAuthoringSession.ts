@@ -15,6 +15,7 @@ import type {
   GameKitEntity,
   GameKitNativePresentation,
 } from '../../game-2d-advanced/runtimeContract'
+import { PresentationError } from '../adapter-runtime-contract'
 import { createGame2dAdvancedAdapter } from './game2dAdvanced'
 import { GAME_2D_ADVANCED_PRESENTATION } from './game2dAdvancedPhysics'
 import {
@@ -119,7 +120,11 @@ function composeSession(options: Game2dAdvancedAuthoringSessionOptions, claimOpe
         pose(view) {
           const kind = view.presentation.kind
           const size = typeof kind === 'number' ? appearance[kind] : undefined
-          if (!size) throw new AuthoringStateError('O personagem não tem uma aparência aprovada.')
+          if (!size)
+            throw new PresentationError(
+              'STALE_HANDLE',
+              'O personagem não tem uma aparência aprovada.',
+            )
           const stage = stageSize()
           if (!stage) return null
           const position = game2dAdvancedPosition(
