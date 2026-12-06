@@ -37,6 +37,12 @@ async function noPending(service) {
     throw Error('Outra implantação está em andamento; nenhuma nova mutação é permitida')
 }
 async function stable(service, expectedId) {
+  const toggle = await read(
+    'query($p:String!,$e:String!,$s:String!){serviceInstanceAutoDeployStatus(projectId:$p,environmentId:$e,serviceId:$s){enabled}}',
+    { p: project, e: environment, s: service },
+  )
+  if (toggle.serviceInstanceAutoDeployStatus?.enabled !== false)
+    throw Error('Autodeploy ativo ou desconhecido na staging')
   await noPending(service)
   const rows = await active(service)
   if (rows.length !== 1 || rows[0].status !== 'SUCCESS' || rows[0].meta?.commitHash !== baseline ||
