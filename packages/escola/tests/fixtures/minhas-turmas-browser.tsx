@@ -1,9 +1,11 @@
 import { MinhasTurmasView } from '../../src/components/screens/minhas-turmas-screen'
 import { formationFocus, progressSummary, teacherAttention } from '../../src/lib/teaching'
 import { mountEscolaScreen } from './escola-frame'
+import { attention as wallAttention } from './mural-data.mjs'
 import * as data from './professor-data'
 
-// P1 Minhas turmas: as duas turmas da Paula com o andamento; `?vazio=1` sem turma.
+// P1 Minhas turmas: as duas turmas da Paula com o andamento e os jogos esperando o mural (C4);
+// `?vazio=1` sem turma.
 const vazio = new URLSearchParams(window.location.search).get('vazio') === '1'
 mountEscolaScreen(
   <MinhasTurmasView
@@ -27,6 +29,7 @@ mountEscolaScreen(
           ],
       attention: teacherAttention(vazio ? { items: [] } : data.attention),
       attentionPartial: false,
+      wall: vazio ? { pending: 0, classes: [] } : wallAttention,
       before: vazio
         ? null
         : {

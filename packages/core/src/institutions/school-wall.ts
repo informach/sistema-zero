@@ -467,9 +467,13 @@ export interface SchoolWallReviewView {
   pendingCount: number
 }
 
-/** `GET /institutions/space/:institutionId/school/wall/attention` (P1): quantos esperam. */
+/**
+ * `GET /institutions/space/:institutionId/school/wall/attention` (P1): quantos esperam, no total e
+ * por turma (o "Olhar" leva à aba "Mural da turma" da turma que tem jogo esperando).
+ */
 export interface SchoolWallAttentionView {
   pending: number
+  classes: { classId: string; pending: number }[]
 }
 
 // ── Os pedidos ──────────────────────────────────────────────────────────────────────────────
@@ -588,7 +592,8 @@ export function parseSchoolWallPostView(raw: unknown): SchoolWallPostView | null
   return parsePostView(raw)
 }
 
-function parseReviewItem(raw: unknown): SchoolWallReviewItemView | null {
+/** Um envio da revisão da equipe (a decisão e jogar devolvem um), ou `null`. */
+export function parseSchoolWallReviewItem(raw: unknown): SchoolWallReviewItemView | null {
   if (!isRecord(raw)) return null
   const reason = nullableString(raw.reason, SCHOOL_WALL_REASON_MAX)
   const decidedAt =
@@ -639,26 +644,33 @@ export function parseSchoolWallReviewView(raw: unknown): SchoolWallReviewView | 
     return null
   const pending: SchoolWallReviewItemView[] = []
   for (const entry of raw.pending) {
-    const item = parseReviewItem(entry)
+    const item = parseSchoolWallReviewItem(entry)
     if (!item) return null
     pending.push(item)
   }
   const onWall: SchoolWallReviewItemView[] = []
   for (const entry of raw.onWall) {
-    const item = parseReviewItem(entry)
+    const item = parseSchoolWallReviewItem(entry)
     if (!item) return null
     onWall.push(item)
   }
   return { pending, onWall, pendingCount: raw.pendingCount }
 }
 
-/** A conta do P1, ou `null`. */
+const isCount = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+
+/** A conta do P1, ou `null` (o total precisa ser a soma das turmas). */
 export function parseSchoolWallAttention(raw: unknown): SchoolWallAttentionView | null {
-  if (!isRecord(raw)) return null
-  const pending = raw.pending
-  return typeof pending === 'number' && Number.isSafeInteger(pending) && pending >= 0
-    ? { pending }
-    : null
+  if (!isRecord(raw) || !isCount(raw.pending) || !Array.isArray(raw.classes)) return null
+  const classes: { classId: string; pending: number }[] = []
+  for (const entry of raw.classes) {
+    if (!isRecord(entry) || !isUuid(entry.classId) || !isCount(entry.pending) || !entry.pending)
+      return null
+    classes.push({ classId: entry.classId, pending: entry.pending })
+  }
+  const sum = classes.reduce((total, entry) => total + entry.pending, 0)
+  return sum === raw.pending ? { pending: raw.pending, classes } : null
 }
 
 // ── Os segmentos (quem vê o quê) ────────────────────────────────────────────────────────────

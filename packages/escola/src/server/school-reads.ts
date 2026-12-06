@@ -17,8 +17,11 @@ import type {
   SchoolTeacherClassView,
   SchoolThreadView,
   SchoolUnitView,
+  SchoolWallAttentionView,
+  SchoolWallReviewView,
   SchoolYearView,
 } from '@sistemazero/core/institutions'
+import { parseSchoolWallAttention, parseSchoolWallReviewView } from '@sistemazero/core/institutions'
 import { cache } from 'react'
 import { shell } from './shell'
 import { schoolPath } from './space-bff'
@@ -210,6 +213,28 @@ export const readTeacherAttention = cache((institutionId: string) =>
     institutionId,
     '/attention',
     (body) => Array.isArray(body.items) && typeof body.progressUnavailable === 'boolean',
+  ),
+)
+
+/**
+ * C4: o mural da turma (P2, aba "Mural da turma"): os jogos esperando a equipe e os que estão no
+ * mural, só da turma, conferidos pela régua do core. O serviço confere de novo quem alcança a turma.
+ */
+export const readWallReview = cache((institutionId: string, classId: string) =>
+  readSpace<SchoolWallReviewView>(
+    institutionId,
+    '/wall',
+    (body) => parseSchoolWallReviewView(body) !== null,
+    { classId },
+  ),
+)
+
+/** C4: quantos jogos esperam a pessoa (P1, "Pede sua atenção"), no total e por turma. */
+export const readWallAttention = cache((institutionId: string) =>
+  readSpace<SchoolWallAttentionView>(
+    institutionId,
+    '/wall/attention',
+    (body) => parseSchoolWallAttention(body) !== null,
   ),
 )
 

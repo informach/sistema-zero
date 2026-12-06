@@ -269,7 +269,16 @@ describe('C4: o mural da escola no serviço das escolas', () => {
     expect(review.pending.map((item) => item.studentName)).toEqual(['Bruno Tavares'])
     expect(review.pendingCount).toBe(1)
     expect([...(gateway.queries.at(-1)?.authors ?? [])].sort()).toEqual([ANA, BRUNO].sort())
-    expect((await wall.attention(A, paula)).pending).toBe(1)
+    expect(await wall.attention(A, paula)).toEqual({
+      pending: 1,
+      classes: [{ classId: QUINTO_B, pending: 1 }],
+    })
+    // A coordenação conta as duas turmas, cada uma com o seu jogo esperando.
+    const counted = await wall.attention(A, rita)
+    expect([counted.pending, counted.classes.map((c) => c.classId).sort()]).toEqual([
+      2,
+      [QUINTO_A, QUINTO_B].sort(),
+    ])
     // A turma de outra pessoa: 404.
     expect(await failure(wall.review(A, paula, { classId: QUINTO_A }))).toBeInstanceOf(
       SchoolNotFoundError,

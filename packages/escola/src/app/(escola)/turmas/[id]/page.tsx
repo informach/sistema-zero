@@ -3,7 +3,12 @@ import { ErrorCard, PageHead } from '@/components/escola-ui'
 import { TurmaView } from '@/components/screens/turma-screen'
 import { openActivityByClass } from '@/lib/teaching'
 import { readSchoolUnit, requireEscolaSection } from '@/server/escola'
-import { readActivities, readClassStudents, readResults } from '@/server/school-reads'
+import {
+  readActivities,
+  readClassStudents,
+  readResults,
+  readWallReview,
+} from '@/server/school-reads'
 import { isUuid } from '@/server/space-bff'
 import { readTeachingClass } from '@/server/teaching-classes'
 
@@ -12,7 +17,8 @@ export const metadata = { title: 'A turma' }
 
 /**
  * P2 A turma (A3). O professor só abre as turmas dele (a de outra pessoa é como não existir); a
- * gestão e a coordenação abrem qualquer turma da escola (G7 leva até aqui).
+ * gestão e a coordenação abrem qualquer turma da escola (G7 leva até aqui). C4: o mural da turma é
+ * lido em toda aba (o número de "Mural da turma · N"); a aba `?parte=mural` mostra a lista.
  */
 export default async function TurmaPage({
   params,
@@ -37,13 +43,14 @@ export default async function TurmaPage({
       </>
     )
   }
-  const tab = query.parte === 'alunos' ? 'alunos' : 'atividades'
-  const [opens, drafts, ended, unit, students] = await Promise.all([
+  const tab = query.parte === 'alunos' ? 'alunos' : query.parte === 'mural' ? 'mural' : 'atividades'
+  const [opens, drafts, ended, unit, students, wall] = await Promise.all([
     readActivities(institutionId, 'abertas', classId),
     readActivities(institutionId, 'rascunhos', classId),
     readActivities(institutionId, 'encerradas', classId, 20),
     readSchoolUnit(institutionId),
     tab === 'alunos' ? readClassStudents(institutionId, classId) : null,
+    readWallReview(institutionId, classId),
   ])
   const activity = opens.ok ? (openActivityByClass(opens.data.items).get(classId) ?? null) : null
   const results = activity ? await readResults(institutionId, activity.id) : null
@@ -57,6 +64,7 @@ export default async function TurmaPage({
         drafts: drafts.ok ? drafts.data.items : null,
         ended: ended.ok ? ended.data.items : null,
         students: students?.ok ? students.data.students : null,
+        wall: wall.ok ? wall.data : null,
       }}
     />
   )

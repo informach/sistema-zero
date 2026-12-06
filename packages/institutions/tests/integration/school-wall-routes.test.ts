@@ -366,7 +366,7 @@ describe('C4: as rotas do mural da escola no serviço das escolas', () => {
     const review = await call(server, 'GET', `${base}?classId=${QUINTO_B}`, paula)
     expect([review.status, review.body?.pendingCount]).toEqual([200, 1])
     const attention = await call(server, 'GET', `${base}/attention`, paula)
-    expect(attention.body).toEqual({ pending: 1 })
+    expect(attention.body).toEqual({ pending: 1, classes: [{ classId: QUINTO_B, pending: 1 }] })
     const played = await call(server, 'POST', `${base}/posts/${waiting.id}/play`, paula, {})
     expect(played.status).toBe(200)
     const decided = await call(server, 'POST', `${base}/posts/${waiting.id}/decision`, paula, {

@@ -535,9 +535,13 @@ export class InstitutionSchoolWallService {
     }
   }
 
-  /** "Pede sua atenção" (P1): quantos jogos esperam a pessoa, nas turmas que ela alcança. */
+  /**
+   * "Pede sua atenção" (P1): quantos jogos esperam a pessoa, nas turmas que ela alcança, no total e
+   * por turma (a turma de agora do autor, não a do envio). O jogo que mudou depois do envio não conta.
+   */
   async attention(institutionId: string, actor: SchoolActor): Promise<SchoolWallAttentionView> {
     const scope = await this.staffScope(institutionId, actor, false)
+    const classOf = new Map(scope.students.map((s) => [s.profileId, s.classId]))
     const page = await this.hubPage({
       institutionId,
       authors: scope.students.map((s) => s.profileId),
@@ -545,11 +549,15 @@ export class InstitutionSchoolWallService {
       limit: SCHOOL_WALL_SOURCES_MAX,
     })
     const sources = await this.sources(page.items.map(keyOf))
-    return {
-      pending: page.items.filter(
-        (post, index) => schoolWallState(post.status, post, sources[index] ?? null) === 'esperando',
-      ).length,
-    }
+    const byClass = new Map<string, number>()
+    page.items.forEach((post, index) => {
+      const classId = classOf.get(post.profileId)
+      if (!classId || schoolWallState(post.status, post, sources[index] ?? null) !== 'esperando')
+        return
+      byClass.set(classId, (byClass.get(classId) ?? 0) + 1)
+    })
+    const classes = [...byClass].map(([classId, pending]) => ({ classId, pending }))
+    return { pending: classes.reduce((total, entry) => total + entry.pending, 0), classes }
   }
 
   /** O envio que a pessoa alcança agora (das turmas dela), em qualquer situação decidível. */

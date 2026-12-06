@@ -7,10 +7,12 @@ import {
 import {
   normalizeSchoolWallQuery,
   normalizeSchoolWallReason,
+  parseSchoolWallAttention,
   parseSchoolWallDecisionInput,
   parseSchoolWallHubPage,
   parseSchoolWallHubPost,
   parseSchoolWallListView,
+  parseSchoolWallReviewItem,
   parseSchoolWallReviewView,
   parseSchoolWallSources,
   parseSchoolWallSubmitInput,
@@ -189,6 +191,20 @@ describe('C4: o mural da escola no core', () => {
       parseSchoolWallReviewView({ pending: [], onWall: [], pendingCount: 0 })?.pendingCount,
     ).toBe(0)
     expect(parseSchoolWallReviewView({ pending: [{}], onWall: [], pendingCount: 1 })).toBeNull()
+    // P1: o total é a soma das turmas; turma sem jogo esperando não vem.
+    const turma = 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1'
+    expect(
+      parseSchoolWallAttention({ pending: 2, classes: [{ classId: turma, pending: 2 }] }),
+    ).toEqual({ pending: 2, classes: [{ classId: turma, pending: 2 }] })
+    expect(parseSchoolWallAttention({ pending: 0, classes: [] })?.pending).toBe(0)
+    expect(
+      parseSchoolWallAttention({ pending: 3, classes: [{ classId: turma, pending: 2 }] }),
+    ).toBeNull()
+    expect(
+      parseSchoolWallAttention({ pending: 0, classes: [{ classId: turma, pending: 0 }] }),
+    ).toBeNull()
+    expect(parseSchoolWallAttention({ pending: 1 })).toBeNull()
+    expect(parseSchoolWallReviewItem({ id: 'x' })).toBeNull()
   })
 
   test('os textos não têm travessão', () => {
