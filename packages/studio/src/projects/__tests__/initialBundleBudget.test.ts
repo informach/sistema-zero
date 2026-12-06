@@ -53,10 +53,22 @@ const MAX_EDITOR_ROUTE_JS_FILES = 20
  *
  * isto é, 70% do teto cru e 61% do gzip. A lista inicial segue em 351 816 cru, 113 910 gzip e
  * 2 arquivos, dentro do teto que importa.
+ *
+ * O teto cru do modo Ponte foi ao mesmo do modo Blocos em 06/12/2026. Os dois carregam hoje o
+ * mesmo fecho (a Ponte também abre o Blockly), e a integração do Multiplayer pôs ~95 k crus no
+ * caminho clássico: o codec e os blocos de regra (`official-extensions/multiplayer/classicCodec`,
+ * 42 k, chamado em sincronia por `buildIR`, `workspaceState`, geradores e parsers, como o dos
+ * outros motores). Medido no mesmo build:
+ *
+ *   Blocos  4 550 926 cru · 1 260 373 gzip · 20 arquivos
+ *   Ponte   4 554 358 cru · 1 261 400 gzip · 19 arquivos
+ *
+ * O registro Multiplayer do documento e o esquema do manifesto entram no grupo da validação do
+ * documento (`playground/vite.config.ts`); sozinhos, eram dois arquivos a mais em cada modo.
  */
 const MODE_BUDGETS = {
   BlocksMode: { raw: 4_750_000, gzip: 1_450_000, files: 20 },
-  BridgeMode: { raw: 4_500_000, gzip: 1_450_000, files: 20 },
+  BridgeMode: { raw: 4_750_000, gzip: 1_450_000, files: 20 },
   CodeMode: { raw: 4_000_000, gzip: 1_300_000, files: 20 },
 } as const
 
