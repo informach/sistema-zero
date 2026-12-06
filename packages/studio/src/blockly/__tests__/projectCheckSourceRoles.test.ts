@@ -1,6 +1,8 @@
 import { expect, test } from 'bun:test'
 import { ProjectSymbolResolutionError, type SectionExecutionRule } from '@sistemazero/core/learning'
 import { createCheckScope, instrumentCheckScript } from '../../check/instrumentCheckScript'
+import { prepareClassicCheckDocument } from '../../check/serverCheck'
+import { createEmptyProject } from '../../core/project'
 import { generateJS } from '../../generators/js'
 import { type JSStatement, SZIRV2Schema } from '../../ir/schema'
 import {
@@ -296,3 +298,45 @@ test('coalescing a source alias retains every typed author origin as candidate e
     true,
   )
 })
+
+for (const raw of [false, true]) {
+  test(`the real classic document observes captured source, raw IR=${raw}`, async () => {
+    const reference = source('let temChave = false;', raw)
+    for (const actualValue of [false, true]) {
+      const captured = {
+        ...createEmptyProject('source-role-document', 'Projeto de teste'),
+        ...source(`let possoAbrir = ${actualValue};`, raw),
+        ...(raw ? {} : { ir: null, blocksState: null }),
+      }
+      const before = JSON.stringify(captured)
+      const prepared = prepareStudioSectionObjectives(
+        [{ id: 'one', rule: valueRule('temChave', false) }],
+        captured,
+        empty,
+        [reference],
+      )
+      expect(prepared.executionChecks[0]?.rule).toEqual(valueRule('possoAbrir', false))
+      const scope = createCheckScope()
+      const document = await prepareClassicCheckDocument(captured, scope)
+      // Decode only the actual learner script emitted by the public/classic recipe.
+      // Trusted bootstraps and external resources are never substituted by a test stub.
+      const scripts = [
+        ...document.matchAll(
+          /<script\b[^>]*\bsrc="data:text\/javascript;base64,([^"]+)"[^>]*><\/script>/g,
+        ),
+      ]
+        .map((match) => Buffer.from(match[1] ?? '', 'base64').toString('utf8'))
+        .filter((script) => script.includes(scope))
+      expect(scripts).toHaveLength(1)
+      const realm: Record<string, unknown> = {}
+      realm.globalThis = realm
+      new Function('globalThis', scripts[0] ?? '')(realm)
+      const reader = realm[scope] as { get(name: string): { v: unknown } | null }
+      expect(reader.get('possoAbrir')).toEqual({ v: actualValue })
+      expect(
+        prepared.finish(new Map([['one', reader.get('possoAbrir')?.v === false]])).passed,
+      ).toBe(actualValue === false)
+      expect(JSON.stringify(captured)).toBe(before)
+    }
+  })
+}
