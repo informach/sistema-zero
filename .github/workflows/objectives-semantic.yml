@@ -39,6 +39,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSemanticNames.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckAuthoring.test.ts src/ir/collectionMemoryGuards.test.ts src/ir/__tests__/programmingSymbols.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/objective-analysis-preflight.test.ts
   types:
     if: inputs.contracts_only != true
     runs-on: ubuntu-24.04
@@ -46,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, studio]
+        package: [core, studio, members]
     steps:
       - uses: actions/checkout@v5
         with:
