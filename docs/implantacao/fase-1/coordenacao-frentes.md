@@ -3335,3 +3335,9 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
   `0033_e5_schedule_materialization` (gerada) e `0034_e5_schedule_materialization_rls` (custom).
   Members sem migration (o dono mora no documento da turma). Rotas internas novas no Members, só do
   HMAC `institutions`: `POST /members/internal/school-workshops/materialize|cancel`.
+- **E-6 a E-10 (06/12/2026), até `1b416402a7` e o teste de carga:** sem migration nova. Members:
+  quem conduz pelo app Escola (delegação conferida no Institutions, 5 s), a vaga da escola pelo
+  perfil, a sala de aula online (câmera trancada, vez com prazo), o projeto por escola e turma e a
+  ajuda por `/members/live/school/workspaces`. member-shell: o escopo `school` da sala. Escola: a
+  área Oficinas e a sala de quem conduz. Gravação nas turmas da escola: desligada até a decisão de
+  quem autoriza (a família, recomendada, ou a escola).
