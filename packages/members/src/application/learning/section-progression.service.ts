@@ -13,6 +13,7 @@ import {
   type ProjectObjectiveResult,
   ProjectSymbolResolutionError,
   playbackLessonStructure,
+  readStudioProjectExamples,
   resolveStudioSectionExamples,
   type SectionProgressView,
   type SectionProjectLiveContext,
@@ -56,6 +57,7 @@ import {
 } from '../../domain/learning/section-progress-calculation'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { LearningOwner, LearningRepository } from '../../domain/ports/learning-repository.port'
+import type { LessonObjectiveReferenceReader } from '../../domain/ports/lesson-objective-reference-reader.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type {
   ProjectExecutionChecker,
@@ -105,6 +107,7 @@ export class SectionProgressionService {
       bindings: Pick<StudioLessonBindingRepository, 'find'>
       live?: Pick<LiveWorkspaceService, 'forSession'>
     },
+    private readonly objectiveReferences?: LessonObjectiveReferenceReader,
   ) {}
 
   /** Same project evaluator and runtime configuration, with an explicit complete storage backend. */
@@ -134,6 +137,7 @@ export class SectionProgressionService {
       this.executor,
       this.courseAudience,
       this.python ? { ...this.python, bindings: input.bindings, live: undefined } : undefined,
+      this.objectiveReferences,
     )
   }
 
@@ -760,9 +764,28 @@ export class SectionProgressionService {
       )
     } else {
       const javascriptChecks = checks.filter((check) => check.programmingLanguage !== 'python')
-      const examples =
+      let registry: unknown =
         initialWorkspace?.content.kind === 'studio'
-          ? resolveStudioSectionExamples(initialWorkspace.content.projectExamples, section.id)
+          ? initialWorkspace.content.projectExamples
+          : undefined
+      const referenceReader = this.objectiveReferences
+      if (referenceReader && initialWorkspace) {
+        const selected = await owned(() =>
+          referenceReader.read({
+            lessonId: lesson.id,
+            blockId: initialWorkspace.id,
+            sectionId: section.id,
+            contentRevision: initialWorkspace.contentRevision,
+          }),
+        )
+        if (!selected) throw new LearningConflictError()
+        registry = selected.registry
+      }
+      const parsedExamples = readStudioProjectExamples(registry)
+      if (parsedExamples.kind === 'invalid') throw new ProjectSymbolResolutionError()
+      const examples =
+        parsedExamples.kind === 'valid'
+          ? resolveStudioSectionExamples(parsedExamples.value, section.id)
           : undefined
       if (examples?.kind === 'invalid') throw new ProjectSymbolResolutionError()
       const references =

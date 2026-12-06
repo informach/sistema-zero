@@ -237,6 +237,7 @@ import {
   DrizzleJourneyLevelsRepository,
   DrizzleLessonEvidenceRepository,
 } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
+import { DrizzleLessonObjectiveReferenceReader } from './infrastructure/persistence/drizzle/lesson-objective-reference.reader'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
@@ -1096,6 +1097,7 @@ export async function createApplication(env: Env): Promise<Application> {
     projectExecutor,
     async (courseId) => (await courses.findCourseById(courseId))?.audience ?? 'kids',
     { checker: pythonProjectChecker, bindings: studioBindings, live: liveWorkspace },
+    new DrizzleLessonObjectiveReferenceReader(db),
   )
   // Etapa 2 da A1+A2: o portão e o assentamento das partes são nativos (sujeito atestado pelo
   // Auth); o SectionProgressionService antigo só calcula para os S2S ainda não trocados.
