@@ -712,7 +712,31 @@ export const vendasNaFeira = arquipelagoSchema.table(
   ],
 )
 
+/**
+ * Recibos do par do jogo na exclusão definitiva do perfil da criança (06/12/2026). Sem FK: é o
+ * registro mínimo que fica (contagens, sem conteúdo). Um por operação do Auth.
+ */
+export const recibosDaExclusaoDaCrianca = arquipelagoSchema.table(
+  'recibos_da_exclusao_da_crianca',
+  {
+    operacaoId: uuid().primaryKey(),
+    perfilId: uuid().notNull(),
+    hashDoPedido: varchar({ length: 64 }).notNull(),
+    recibo: jsonb()
+      .$type<import('@sistemazero/core/account-removal/learner').LearnerRemovalPeerReceipt>()
+      .notNull(),
+    concluidoEm: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'recibos_da_exclusao_check',
+      sql`${t.hashDoPedido} ~ '^[a-f0-9]{64}$' and jsonb_typeof(${t.recibo})='object'`,
+    ),
+  ],
+)
+
 export const schema = {
+  recibosDaExclusaoDaCrianca,
   mudancasDeAparencia,
   convitesAdultos,
   convitesDeAmigos,

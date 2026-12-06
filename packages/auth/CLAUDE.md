@@ -34,6 +34,8 @@ Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-cria
     `LEARNER_REMOVAL_PEERS=members,hub`.
   - O par `helpdesk` (lote 7) precisa de `HELPDESK_BASE_URL` e `HELPDESK_INTERNAL_TOKEN` (o
     `INTERNAL_API_TOKEN` do helpdesk). Para ligar: `LEARNER_REMOVAL_PEERS=members,hub,helpdesk`.
+  - O par `arquipelago` (lote 7) precisa de `ARQUIPELAGO_BASE_URL` e `ARQUIPELAGO_INTERNAL_TOKEN`
+    (o `INTERNAL_API_TOKEN` do jogo).
   - Na falha, espera de 1 minuto, dobrando, até 1 hora.
 - **Finalização:** com todos os recibos, apaga, nesta ordem:
   - tentativas de admissão;

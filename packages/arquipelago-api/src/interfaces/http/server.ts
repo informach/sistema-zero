@@ -36,6 +36,12 @@ import {
   SomenteLeituraError,
   VisitasDesligadasError,
 } from '../../application/erros'
+import {
+  ExclusaoEmConflitoError,
+  ExclusaoNaoConfirmadaError,
+  PropositoIndisponivelError,
+  type ServicoDaExclusaoDaCrianca,
+} from '../../application/exclusao-da-crianca'
 import type { ServicoDaEquipe } from '../../application/servico-da-equipe'
 import type { ServicoDaFamilia } from '../../application/servico-da-familia'
 import type { ServicoDaGaleria } from '../../application/servico-da-galeria'
@@ -92,6 +98,7 @@ import {
 } from '../../domain/visitas-de-amigos.port'
 import { exigirDireito, type PortaDoDireito } from './direito'
 import { rotasDaEquipe } from './rotas-da-equipe'
+import { rotasDaExclusaoDaCrianca } from './rotas-da-exclusao-da-crianca'
 import { rotasDaFamilia } from './rotas-da-familia'
 import { rotasDaGaleria } from './rotas-da-galeria'
 import { rotasDaMedicao } from './rotas-da-medicao'
@@ -146,6 +153,8 @@ export interface DependenciasHttp {
    * joga (ver `direito.ts`). A composição sempre a liga: sem Members, a criança não joga.
    */
   direito?: PortaDoDireito
+  /** Exclusão definitiva do perfil da criança (lote 7); só com o Auth e o token interno. */
+  exclusao?: ServicoDaExclusaoDaCrianca
   tokenInterno?: string
   maxRequestBodyBytes?: number
   readiness: () => Promise<void>
@@ -408,6 +417,14 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
         set.status = 409
         return envelope('SALVAMENTO_ILEGIVEL', error.message)
       }
+      if (error instanceof ExclusaoNaoConfirmadaError || error instanceof ExclusaoEmConflitoError) {
+        set.status = 409
+        return envelope(error.code, error.message)
+      }
+      if (error instanceof PropositoIndisponivelError) {
+        set.status = 503
+        return envelope(error.code, error.message)
+      }
       if (error instanceof UnauthorizedError) {
         set.status = 401
         return envelope('UNAUTHORIZED', error.message)
@@ -446,6 +463,11 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
       rotasDoJogo({ servico: deps.servico, cartas: deps.cartas, tokenInterno: deps.tokenInterno }),
     )
     .use(rotasDaEquipe({ equipe: deps.equipe, tokenInterno: deps.tokenInterno }))
+    .use(
+      deps.exclusao && deps.tokenInterno
+        ? rotasDaExclusaoDaCrianca({ exclusao: deps.exclusao, tokenInterno: deps.tokenInterno })
+        : new Elysia(),
+    )
     .use(
       deps.visitasAdultas
         ? rotasDasVisitasAdultas({ visitas: deps.visitasAdultas, tokenInterno: deps.tokenInterno })

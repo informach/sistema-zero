@@ -605,6 +605,14 @@ export async function createApplication(env: Env): Promise<Application> {
     ...(env.HELPDESK_BASE_URL && env.HELPDESK_INTERNAL_TOKEN
       ? { helpdesk: [env.HELPDESK_BASE_URL, env.HELPDESK_INTERNAL_TOKEN] as [string, string] }
       : {}),
+    ...(env.ARQUIPELAGO_BASE_URL && env.ARQUIPELAGO_INTERNAL_TOKEN
+      ? {
+          arquipelago: [env.ARQUIPELAGO_BASE_URL, env.ARQUIPELAGO_INTERNAL_TOKEN] as [
+            string,
+            string,
+          ],
+        }
+      : {}),
   }
   const learnerRemovalPeers = env.LEARNER_REMOVAL_PEERS.split(',')
     .map((name) => name.trim())

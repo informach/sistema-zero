@@ -138,6 +138,12 @@ const EnvSchema = z
       .string()
       .min(16, 'HELPDESK_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
+    // Par do jogo (arquipelago-api) da exclusão da criança: o INTERNAL_API_TOKEN do jogo.
+    ARQUIPELAGO_BASE_URL: z.string().url().optional(),
+    ARQUIPELAGO_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'ARQUIPELAGO_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
 
     // Envio de e-mail via gateway → messaging (HMAC de borda, consumer `auth`).
     // Sem GATEWAY_URL + AUTH_HMAC_SECRET, o cliente vira no-op (envio desligado).
