@@ -117,8 +117,13 @@ await runSchoolTabletBrowser(
     )
 
     // D2: o Pro abre no quadro isolado, com o artefato que o BFF compilou da versão do envio.
+    // "Voltar ao mural" guarda a lista que já estava na tela: a segunda página continua ali, sem
+    // pedir de novo, e o "Ver mais" some porque o hub não mandou outro cursor.
+    const listReads = posts.filter((p) => p.path === '/api/escola/mural').length
     await page.getByRole('button', { name: 'Voltar ao mural' }).click()
-    await page.getByRole('button', { name: 'Ver mais' }).click()
+    await page.locator('li', { hasText: 'A corrida no Pro' }).getByRole('button').waitFor()
+    assert.equal(await page.getByRole('button', { name: 'Ver mais' }).count(), 0)
+    assert.equal(posts.filter((p) => p.path === '/api/escola/mural').length, listReads)
     await page.locator('li', { hasText: 'A corrida no Pro' }).getByRole('button').click()
     const artifact = wallProArtifact(origin).url
     await page.locator(`iframe[src="${artifact}"]`).waitFor({ timeout: 60_000 })
