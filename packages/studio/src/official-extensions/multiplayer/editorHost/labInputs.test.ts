@@ -28,13 +28,23 @@ function rules(): RulesArtifact {
 }
 
 describe('laboratório do Multiplayer: insumos', () => {
-  test('só o Jogo 2D em JavaScript abre as quatro telas; o resto diz por quê', () => {
+  test('os motores com vínculo nativo em JavaScript abrem as quatro telas; o resto diz por quê', () => {
     const multiplayer = { id: 'multiplayer', version: '1.0.0' }
     const game2d = { id: 'game-2d', version: '2.1.0' }
     expect(labSupport({ installedExtensions: [game2d, multiplayer] })).toEqual({
       ok: true,
       engineId: 'game-2d',
     })
+    expect(
+      labSupport({
+        installedExtensions: [{ id: 'game-2d-advanced', version: '1.0.0' }, multiplayer],
+      }),
+    ).toEqual({ ok: true, engineId: 'game-2d-advanced' })
+    for (const id of ['game-3d', 'game-3d-advanced', 'world-3d'])
+      expect(labSupport({ installedExtensions: [{ id, version: '1.0.0' }, multiplayer] })).toEqual({
+        ok: false,
+        code: 'engine',
+      })
     expect(labSupport({ installedExtensions: [game2d] })).toEqual({
       ok: false,
       code: 'not-installed',
@@ -106,7 +116,7 @@ describe('laboratório do Multiplayer: insumos', () => {
 
   test('a aparência segue o catálogo de entidades: tamanho do colisor e cor pelo dono', () => {
     const artifact = rules()
-    const appearance = labAppearance(artifact)
+    const appearance = labAppearance(artifact, 'game-2d')
     expect(appearance).toHaveLength(artifact.entities.length)
     const assets = new Map(artifact.assets.map((asset) => [asset.id, asset]))
     for (const [index, entity] of artifact.entities.entries()) {
@@ -116,12 +126,27 @@ describe('laboratório do Multiplayer: insumos', () => {
       expect(look.h).toBeGreaterThan(0)
       const asset = entity.colliders[0] ? assets.get(entity.colliders[0].assetId) : undefined
       if (asset?.kind === 'box') {
-        expect(look.w).toBe(asset.halfExtents[0] * 2)
-        expect(look.h).toBe(asset.halfExtents[1] * 2)
+        // Px do palco: a mesma escala com que a ponte posiciona (12 px por unidade no Jogo 2D).
+        expect(look.w).toBe(asset.halfExtents[0] * 2 * 12)
+        expect(look.h).toBe(asset.halfExtents[1] * 2 * 12)
       }
+      if (asset?.kind === 'sphere') expect(look.w).toBe(asset.radius * 2 * 12)
       if (entity.owner === 'player') expect(look.ownColor).toBeDefined()
       else expect(look.ownColor).toBeUndefined()
     }
     expect(artifact.entities.some((entity) => entity.owner === 'player')).toBe(true)
+    // O Jogo 2D Avançado apresenta 16 px por unidade.
+    const advanced = labAppearance(artifact, 'game-2d-advanced')
+    for (const [index, look] of advanced.entries())
+      expect(look.w).toBeCloseTo(((appearance[index]?.w ?? 0) / 12) * 16, 9)
+  })
+
+  test('o descritor do Jogo 2D Avançado usa o runtime completo dele', async () => {
+    const descriptor = await labEngineDescriptor('game-2d-advanced', '1.4.0')
+    const script = await findExtension('game-2d-advanced')?.runtime.loadBootstrapScript?.()
+    if (!script) throw new Error('Jogo 2D Avançado sem runtime.')
+    expect(descriptor.engineId).toBe('game-2d-advanced')
+    expect(descriptor.engineVersion).toBe('1.4.0')
+    expect(descriptor.engineHash).toBe(sha256Hex(new TextEncoder().encode(script)))
   })
 })

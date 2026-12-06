@@ -18,6 +18,19 @@ describe('laboratório do Multiplayer: compilação no editor', () => {
     expect(compiled.declarationRules).toBeTruthy()
   })
 
+  test('compila o projeto salvo do Jogo 2D Avançado com o descritor dele', async () => {
+    const project = await prepareEditableStudioProject(
+      familyProject('cooperative', 'game-2d-advanced'),
+    )
+    const compiled = await compileForLab(
+      project,
+      COMMITTED_KERNEL_HASH,
+      new AbortController().signal,
+    )
+    expect(compiled.rules.dimension).toBe('2d')
+    expect(compiled.rules.actions.some((action) => action.id === 'move')).toBe(true)
+  })
+
   test('regras quebradas viram um problema de regras, com o detalhe do compilador', async () => {
     const project = familyProject('cooperative', 'game-2d')
     // Regra declarada por um apelido: o compilador recusa (ver compiler.test.ts).

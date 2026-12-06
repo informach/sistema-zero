@@ -199,7 +199,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
           return {
             execution,
             declarationRules: compiled.declarationRules,
-            appearance: labAppearance(compiled.rules),
+            appearance: labAppearance(compiled.rules, support.engineId),
             controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
           }
         },
