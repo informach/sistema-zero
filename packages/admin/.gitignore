@@ -29,3 +29,4 @@ next-env.d.ts
 /public/rive/
 # Derivado dos assets locais versionados do member-shell no dev/build.
 /public/live-camera/
+/public/multiplayer/
