@@ -1,0 +1,3 @@
+ALTER TABLE "members"."studio_ai_attempts" ADD COLUMN "provider" varchar(16);--> statement-breakpoint
+ALTER TABLE "members"."studio_ai_attempts" ADD COLUMN "model" varchar(160);--> statement-breakpoint
+ALTER TABLE "members"."studio_ai_attempts" ADD CONSTRAINT "studio_ai_attempt_provider" CHECK ("members"."studio_ai_attempts"."provider" is null or "members"."studio_ai_attempts"."provider" in ('openai', 'anthropic', 'openrouter'));

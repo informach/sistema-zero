@@ -1,4 +1,6 @@
+import { ActivityLibrarySlugSchema } from '@sistemazero/core/activity-library'
 import type {
+  FamilyAccountLibraryQuoteView,
   FamilyAccountSubscribeOrderRequest,
   FamilyAccountSubscribeOrderView,
   FamilyAccountSubscribeQuoteView,
@@ -18,6 +20,29 @@ import { phoneDigits } from '@sistemazero/ui/phone'
 type Quote = FamilyAccountSubscribeQuoteView
 type Order = FamilyAccountSubscribeOrderView
 export type CourseCreditOption = Quote['courseCredits'][number]
+/** O que o aceite e a garantia precisam de cada parte: vale para o pacote e para a biblioteca. */
+type TermsComponent = Pick<Quote['components'][number], 'componentId' | 'terms' | 'guaranteeDays'>
+export type CheckoutTerms = { components: readonly TermsComponent[] }
+/** A biblioteca avulsa é UMA parte: o mesmo aceite e a mesma garantia do pacote. */
+export const libraryTerms = (quote: FamilyAccountLibraryQuoteView): CheckoutTerms => ({
+  components: [quote.component],
+})
+
+/**
+ * A biblioteca escolhida na vitrine (`/conta/biblioteca?biblioteca=&slug=&plano=`): só navegação.
+ * O funil confere de novo que ela está à venda naquela condição e que a família ainda não a tem.
+ */
+export function readLibraryPurchase(params: {
+  biblioteca?: unknown
+  slug?: unknown
+  plano?: unknown
+}): { libraryId: string; slug: string; plano: FamilyPackagePlan } | null {
+  const { biblioteca, slug, plano } = params
+  if (typeof biblioteca !== 'string' || !UUID.test(biblioteca)) return null
+  const parsedSlug = ActivityLibrarySlugSchema.safeParse(slug)
+  if (!parsedSlug.success || typeof plano !== 'string' || !isFamilyPackagePlan(plano)) return null
+  return { libraryId: biblioteca.toLowerCase(), slug: parsedSlug.data, plano }
+}
 
 /** A condição vinda da porta (`?plano=`); sem ou desconhecida, começa no mensal. */
 export function readSubscribePlan(raw: unknown): FamilyPackagePlan {
@@ -166,7 +191,9 @@ export function firstChargeCents(quote: Quote, credit: CourseCreditOption | null
 }
 
 /** O aceite de cada componente, com a versão e o hash dos termos mostrados. */
-export function acceptancesOf(quote: Quote): FamilyAccountSubscribeOrderRequest['acceptances'] {
+export function acceptancesOf(
+  quote: CheckoutTerms,
+): FamilyAccountSubscribeOrderRequest['acceptances'] {
   return quote.components.map((component) => ({
     componentId: component.componentId,
     termsVersion: component.terms.version,
@@ -175,7 +202,7 @@ export function acceptancesOf(quote: Quote): FamilyAccountSubscribeOrderRequest[
 }
 
 /** Os documentos de termos a ler, sem repetir o mesmo documento. */
-export function termsDocuments(quote: Quote): { url: string; version: string }[] {
+export function termsDocuments(quote: CheckoutTerms): { url: string; version: string }[] {
   const seen = new Map<string, { url: string; version: string }>()
   for (const { terms } of quote.components)
     if (!seen.has(terms.sha256))
@@ -236,7 +263,7 @@ export function componentLines(quote: Quote) {
 }
 
 /** A garantia da compra, quando todos os componentes têm a mesma (a cotação diz os dias). */
-export function guaranteeText(quote: Quote): string | null {
+export function guaranteeText(quote: CheckoutTerms): string | null {
   const days = new Set(quote.components.map((component) => component.guaranteeDays))
   if (days.size !== 1) return null
   const [value] = [...days]
@@ -244,7 +271,7 @@ export function guaranteeText(quote: Quote): string | null {
 }
 
 /** A cotação venceu (com folga para a ida ao servidor): é preciso cotar de novo. */
-export function quoteExpired(quote: Quote, now: Date): boolean {
+export function quoteExpired(quote: { expiresAt: string }, now: Date): boolean {
   return Date.parse(quote.expiresAt) - 15_000 <= now.getTime()
 }
 
@@ -287,7 +314,7 @@ export function keepsPolling(phase: OrderPhase): boolean {
   return phase === 'pix' || phase === 'processing' || phase === 'activating'
 }
 
-export const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
+const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
   pix: {
     title: 'Falta pagar o Pix',
     text: 'Pague com o QR Code ou com o código copia e cola. Assim que o pagamento chegar, esta tela avisa.',
@@ -316,6 +343,70 @@ export const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
     title: 'Este pedido foi encerrado',
     text: 'Ele não está mais aberto para pagamento. Você pode fazer um pedido novo.',
   },
+}
+
+/**
+ * O que o pedido compra: o pacote (`/conta/assinar`), uma biblioteca avulsa (`/conta/biblioteca`)
+ * ou o ingresso de uma oficina (`/conta/oficina`).
+ */
+export type OrderKind = 'subscription' | 'library' | 'workshop' | 'workshop-group'
+
+const WORKSHOP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
+  activating: {
+    title: 'Pagamento confirmado',
+    text: 'Estamos confirmando a vaga da criança na oficina. Pode deixar esta tela aberta.',
+  },
+  done: {
+    title: 'Vaga confirmada',
+    text: 'Tudo certo. Os encontros aparecem em Minha família, na aba Oficinas.',
+  },
+  review: {
+    title: 'A equipe está conferindo a sua vaga',
+    text: 'Não pague de novo. Se a turma tiver lotado enquanto o pagamento chegava, a equipe oferece outra turma ou devolve o valor.',
+  },
+}
+
+const LIBRARY_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
+  activating: {
+    title: 'Pagamento confirmado',
+    text: 'Estamos liberando a biblioteca na conta da família. Pode deixar esta tela aberta.',
+  },
+  done: {
+    title: 'Biblioteca liberada',
+    text: 'Tudo certo. A biblioteca da família já está valendo.',
+  },
+}
+
+const WORKSHOP_GROUP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
+  activating: {
+    title: 'Pagamento confirmado',
+    text: 'Estamos confirmando a turma do seu grupo. Pode deixar esta tela aberta.',
+  },
+  done: {
+    title: 'Turma confirmada',
+    text: 'Agora convide as famílias: os lugares e os links ficam em Minha família, na aba Oficinas.',
+  },
+  review: {
+    title: 'A equipe está conferindo a sua turma',
+    text: 'Não pague de novo. Se a turma tiver sido ocupada enquanto o pagamento chegava, a equipe oferece outra turma ou devolve o valor.',
+  },
+}
+
+export function phaseCopy(kind: OrderKind, phase: OrderPhase): { title: string; text: string } {
+  const own =
+    kind === 'library'
+      ? LIBRARY_PHASE_COPY[phase]
+      : kind === 'workshop'
+        ? WORKSHOP_PHASE_COPY[phase]
+        : kind === 'workshop-group'
+          ? WORKSHOP_GROUP_PHASE_COPY[phase]
+          : undefined
+  return own ?? PHASE_COPY[phase]
+}
+
+/** A turma escolhida na vitrine das oficinas (`/conta/oficina?turma=`): só navegação. */
+export function readCohortId(raw: unknown): string | null {
+  return readOrderId(raw)
 }
 
 // ── Erros ───────────────────────────────────────────────────────────────────

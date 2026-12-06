@@ -212,6 +212,57 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
     maxBodyBytes: 2048,
     rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
   })
+  // Biblioteca avulsa: a vitrine e a cotação, sem auditoria (não cobram nada).
+  for (const [action, max] of [
+    ['library-offers', 120],
+    ['library-quote', 30],
+  ] as const) {
+    const route = registry.resolve('POST', `/funnel/internal/family-account/${action}`, 'v1')?.route
+    expect(route).toMatchObject({
+      id: `funnel-family-account-${action}`,
+      service: 'funnel',
+      authorize: { statuses: ['active'] },
+      maxBodyBytes: 2048,
+      rateLimit: { max, windowMs: 60_000, by: 'principal' },
+      timeoutMs: 20_000,
+    })
+    expect(route?.audit).toBeUndefined()
+  }
+  // Ingresso da oficina: a cotação reserva a vaga (sem cobrar); o pedido cobra e é auditado.
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-quote', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-workshop-quote',
+    maxBodyBytes: 2048,
+    rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 20_000,
+  })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-group-order', 'v1')?.route,
+  ).toMatchObject({ audit: {}, maxBodyBytes: 8192, timeoutMs: 45_000 })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-group-quote', 'v1')?.route,
+  ).toMatchObject({ maxBodyBytes: 2048, timeoutMs: 20_000 })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-order', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-workshop-order',
+    authorize: { statuses: ['active'] },
+    audit: {},
+    maxBodyBytes: 8192,
+    rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 45_000,
+  })
+  // A desistência da turma exclusiva: mexe em dinheiro, auditada, poucas por minuto.
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-group-withdraw', 'v1')
+      ?.route,
+  ).toMatchObject({
+    audit: {},
+    maxBodyBytes: 2048,
+    rateLimit: { max: 5, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 45_000,
+  })
   expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
   expect(
     registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),

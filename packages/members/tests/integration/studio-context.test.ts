@@ -33,7 +33,13 @@ function setup() {
       allowedModes: ['blocks'],
     },
   })
-  const headers = { 'content-type': 'application/json', 'x-auth-user-id': USER }
+  // Aula Kids: quem estuda é o perfil da criança na sessão de estudo (Jornada única, J2).
+  const headers = {
+    'content-type': 'application/json',
+    'x-auth-user-id': USER,
+    'x-auth-kids-context': 'student',
+    'x-auth-account-id': USER,
+  }
   const request = async (
     suffix = 'studio-context',
     body?: unknown,

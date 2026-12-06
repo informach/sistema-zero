@@ -24,6 +24,13 @@ import {
 import { accessRightsDatabaseUrl } from './access-rights-database'
 
 /** Real PG/rights/HTTP. One real publication + synthetic editorial volume, not 201 editorial accepts. */
+const RECORD = {
+  levels: { from: 0, to: 1 },
+  suggestedAges: { from: 5, to: 7 },
+  primaryArea: 'pc-padroes-classificacao',
+  secondaryAreas: [],
+} as const
+
 describe.skipIf(!accessRightsDatabaseUrl)(
   'FAM-18: catalogue pages reach the whole candidate set',
   () => {
@@ -94,6 +101,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             libraryId: row.libraryId,
             previewId: row.previewId,
             reviewId: row.reviewId,
+            // A última biblioteca leva a ficha: o catálogo lê só o nível do jsonb da revisão.
+            content:
+              row.index === 200
+                ? { ...(revision.content as Record<string, unknown>), record: { ...RECORD } }
+                : revision.content,
           })),
         )
         for (const row of copies)
@@ -221,6 +233,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const activity = ActivityCataloguePageSchema.parse(activities.body).items[0]
       const variant = activity?.variants[0]
       if (!activity || !variant) throw new Error('Missing published activity')
+      expect(activity.levels).toEqual(RECORD.levels)
       const started = await h.call(h.studentHeaders(kid), 'POST', '/members/activity-attempts', {
         operationId: randomUUID(),
         revisionId: activity.revisionId,
@@ -341,6 +354,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         )
         expect(response.status).toBe(200)
         const current = ActivityCataloguePageSchema.parse(response.body)
+        // Revisão sem ficha: o nível vem nulo, nunca inventado.
+        expect(current.items.every((item) => item.levels === null)).toBe(true)
         ids.push(...current.items.map((item) => item.activityId))
         if (!current.hasMore) break
         expect(current.nextCursor?.createdAt).toMatch(/\.\d{6}Z$/)

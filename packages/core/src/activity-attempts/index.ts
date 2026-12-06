@@ -317,6 +317,7 @@ export function deriveCompletionPolicy(
     for (const criterionId of step.criterionIds) {
       const criterion = criteria.get(criterionId)
       if (!criterion) continue
+      if (criterion.verification === 'native_check' && !projectStepId) return null
       if (criterion.verification === 'native_check' && projectStepId)
         requirements.push({
           kind: 'system_check',
@@ -690,7 +691,10 @@ export const ACTIVITY_ATTEMPT_ERROR_STATUS = {
   JOURNEY_NOT_FOUND: 404,
   /** Sugestão de atividade do responsável (bibliotecas no Família). */
   ACTIVITY_SUGGESTION_NOT_FOUND: 404,
+  /** Demonstração do responsável ("Experimentar como adulto"). */
+  ACTIVITY_DEMO_NOT_FOUND: 404,
 } as const
 export type ActivityAttemptErrorCode = keyof typeof ACTIVITY_ATTEMPT_ERROR_STATUS
 
 export * from './catalogue-page'
+export * from './measurements'

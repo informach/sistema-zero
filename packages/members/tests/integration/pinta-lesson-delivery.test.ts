@@ -19,10 +19,11 @@ import { PintaLessonDeliveryService } from '../../src/application/learning/pinta
 import { PintaLessonSourceService } from '../../src/application/learning/pinta-lesson-source.service'
 import { CREATION_LIMITS } from '../../src/domain/creations/creation'
 import { galleryLesson } from '../fakes/gallery-lesson'
+import { parentGalleryLesson } from '../fakes/parent-gallery-lesson'
 
-async function fixture() {
+async function fixture(parents = false) {
   let reader: PintaLessonSourceService | undefined
-  const env = galleryLesson('pinta', {
+  const env = (parents ? parentGalleryLesson : galleryLesson)('pinta', {
     pintaLessonSource: {
       load: (...args) => {
         if (!reader) throw Error('Reader not initialized')
@@ -96,7 +97,7 @@ async function fixture() {
       env.owner.userId,
       env.blockId,
       reservation.revision,
-      'kids',
+      env.owner.subjectKind === 'adult_account' ? 'adult' : 'kids',
     )
     objects.set(storageRef, responseBytes)
     const committed = await env.creations.commit({
@@ -112,7 +113,7 @@ async function fixture() {
           protocol: PINTA_LESSON_STORAGE_PROTOCOL,
           userId: env.owner.userId,
           accountId: env.owner.accountId,
-          audience: 'kids',
+          audience: env.owner.subjectKind === 'adult_account' ? 'adult' : 'kids',
           blockId: env.blockId,
           revision: reservation.revision,
           formatVersion,
@@ -168,6 +169,45 @@ async function fixture() {
     },
   }
 }
+
+test('curso parental prepara cópia do desenho selado adulto sem consultar o namespace infantil', async () => {
+  const f = await fixture(true)
+  try {
+    const plan = await f.prepare()
+    if (plan.completed) throw new Error('Entrega não confirmada ainda.')
+    expect(plan.copies).toHaveLength(1)
+    expect(plan.copies[0]?.source).toBe(
+      pintaLessonDraftSealedKey(f.owner.userId, f.blockId, f.input.sourceRevision, 'adult'),
+    )
+    expect(await f.studioSubmissions.getOne(f.owner.userId, f.blockId)).toBeNull()
+    const prepared = await f.request(f.path + '/pinta-document-prepare', f.input)
+    expect(prepared.status).toBe(200)
+    const copied = await f.copy()
+    const committed = await f.request(
+      '/internal' + f.path + '/pinta-document-commit',
+      {
+        actor: f.deliveryActor,
+        input: f.input,
+        copyGeneration: copied.plan.copyGeneration,
+        source: copied.location,
+      },
+      { 'x-consumer-id': 'member-shell' },
+    )
+    expect(committed.status).toBe(200)
+    const retry = await f.request(f.path + '/pinta-document-prepare', f.input)
+    expect(await retry.json()).toMatchObject({ completed: true })
+    expect(
+      (
+        await f.request(f.path + '/pinta-document-prepare', f.input, {
+          'x-auth-kids-context': 'student',
+          'x-auth-user-id': f.sibling,
+        })
+      ).status,
+    ).toBe(403)
+  } finally {
+    f.close()
+  }
+})
 
 test('rota HTTP pública prepara; somente o BFF autenticado confirma a cópia privada inteira', async () => {
   const f = await fixture()

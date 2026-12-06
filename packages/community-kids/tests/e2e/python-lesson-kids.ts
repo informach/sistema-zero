@@ -61,6 +61,9 @@ export async function runPythonLessonKids() {
   const learnerId = z.uuid().parse(process.env.STUDIO_LESSONS_QA_LEARNER_ID)
   assert(email && password, 'Parent QA credentials stay only in process/browser memory')
   const origin = 'http://localhost:43108'
+  // O responsável prepara o aparelho no Sistema Zero Família (a área dos pais saiu do Kids,
+  // proposta Família #32, fase 1): o código gerado lá é digitado na entrada da criança aqui.
+  const familiaOrigin = new URL(z.url().parse(process.env.STUDIO_LESSONS_QA_FAMILIA_ORIGIN)).origin
   const out = resolve(outputPath)
   await mkdir(out)
   const marker = `qa-python-${randomUUID()}`
@@ -166,23 +169,21 @@ export async function runPythonLessonKids() {
         listenerFailure ??= error
       })
     }, 300_000)
-    await page.goto(`${origin}/login/responsavel`)
-    await page.getByText('Entrar com senha', { exact: true }).click()
+    await page.goto(`${familiaOrigin}/login`)
     await page.getByLabel('E-mail', { exact: true }).fill(email)
     await page.getByLabel('Senha', { exact: true }).fill(password)
     await page.getByRole('button', { name: 'Entrar', exact: true }).click()
-    await page.waitForURL(`${origin}/pais`)
-    await page.goto(`${origin}/pais/crianca/${learnerId}`)
+    await page.waitForURL(
+      (url) => url.origin === familiaOrigin && !url.pathname.startsWith('/login'),
+    )
+    await page.goto(`${familiaOrigin}/minha-familia/crianca/${learnerId}?aba=aparelhos`)
     await page.getByRole('button', { name: 'Autorizar aparelho', exact: true }).click()
-    await page.getByLabel('Neste aparelho').check()
-    await page.getByRole('button', { name: 'Autorizar este aparelho', exact: true }).click()
-    await page.getByText(/^Este navegador está liberado para /).waitFor()
-    await page
-      .getByRole('button', { name: 'Ir para a área da criança', exact: true })
-      .first()
-      .click()
-    await page.waitForURL(`${origin}/perfis`)
-    await page.locator(`button[data-entry-focus="${learnerId}"]`).click()
+    await page.getByRole('button', { name: 'Gerar código', exact: true }).click()
+    const accessCode = await page.getByLabel('Código para copiar', { exact: true }).inputValue()
+    assert(accessCode, 'Família generated no device code')
+    await page.goto(`${origin}/login/aluno?perfil=${learnerId}`)
+    await page.getByLabel('Código de acesso', { exact: true }).fill(accessCode)
+    await page.getByRole('button', { name: 'Entrar para criar', exact: true }).click()
     await page.waitForURL(
       (url) =>
         url.origin === origin &&

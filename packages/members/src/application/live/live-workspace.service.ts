@@ -2,11 +2,16 @@ import { randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
+  appendLiveAssistanceLog,
   assistanceRequestExpired,
+  type LiveAssistanceRecord,
   type LiveCursorTarget,
   type LiveWorkspaceCommitRequest,
   type LiveWorkspaceView,
   lessonAccess,
+  liveAssistanceRecord,
+  liveEducatorCan,
+  liveEducatorScope,
   occurrenceIsOpen,
   supervisionStatus,
 } from '@sistemazero/core/live'
@@ -31,6 +36,7 @@ import type {
 } from '../../domain/ports/live-workspace-repository.port'
 import { studioLessonBaseline } from '../../domain/studio/lesson-baseline'
 import type { LiveContext, LiveService } from './live.service'
+import type { LiveHomeCopyService } from './live-home-copy.service'
 
 const LEASE_MS = 30_000
 /**
@@ -69,6 +75,9 @@ type TransactionAccess = (
 ) => Promise<Access>
 type PollMemo = Map<string, { until: number; readOnly: boolean; contextSessionId?: string }>
 
+/** Equipe interna ou educadora com escopo na turma (Etapa 4): o escopo decide o resto. */
+const isTeam = (actor: LiveActor) => actor.staff || actor.educator === true
+
 export class LiveWorkspaceService {
   constructor(
     private readonly repository: LiveWorkspaceRepository,
@@ -79,6 +88,8 @@ export class LiveWorkspaceService {
     private readonly continuation?: { canContinue(accountId: string): Promise<boolean> },
     private readonly contextSessionId?: string,
     private readonly pollMemo: PollMemo = new Map(),
+    /** Projeto de casa que a família trouxe (item 10): semente e origem. */
+    private readonly homeCopies?: Pick<LiveHomeCopyService, 'seed' | 'provenanceFor'>,
   ) {}
 
   forSession(sessionId?: string) {
@@ -90,6 +101,7 @@ export class LiveWorkspaceService {
       this.continuation,
       sessionId,
       this.pollMemo,
+      this.homeCopies,
     )
   }
 
@@ -232,15 +244,16 @@ export class LiveWorkspaceService {
     cohort: () => Promise<Cohort> = () => this.live.cohortForSession(workspace.sessionId),
   ) {
     if (
-      !actor.staff &&
+      !isTeam(actor) &&
       !this.contextSessionId &&
       actor.id === workspace.learnerId &&
       actor.accountId === workspace.accountId
     )
       return true
-    if (!actor.staff) return false
+    if (!isTeam(actor)) return false
     const aggregate = await cohort()
-    if (!aggregate?.cohort.teacherIds.includes(actor.id)) return false
+    if (!aggregate || !liveEducatorScope(aggregate.cohort, actor.id, this.clock().getTime()))
+      return false
     return (
       !this.contextSessionId ||
       linkedSessions(aggregate, workspace).some((session) => session.id === this.contextSessionId)
@@ -329,7 +342,22 @@ export class LiveWorkspaceService {
     }
     if (!record) {
       const id = randomUUID()
-      const project = validateSnapshot({ ...baseline.configuration.initialProject, id }, id)
+      // Item 10: a família trouxe um projeto de casa para este projeto da oficina. Só vale se o
+      // ambiente bate com o do bloco e se o documento passa na mesma validação; senão, a semente
+      // do bloco (o trabalho de casa fica intacto do lado de lá).
+      const home = await this.homeCopies?.seed(access.enrollment, projectKey)
+      let project: Record<string, unknown> | null = null
+      if (
+        home &&
+        !studioProjectContinuityIssue(home.project, baseline.configuration.initialProject)
+      ) {
+        try {
+          project = validateSnapshot({ ...home.project, id }, id)
+        } catch {
+          project = null
+        }
+      }
+      project ??= validateSnapshot({ ...baseline.configuration.initialProject, id }, id)
       record = {
         id,
         sessionId,
@@ -349,7 +377,18 @@ export class LiveWorkspaceService {
     }
     const opened = await this.repository.openBound({ ...record, projectKey }, baseline, sessionId)
     const { initialProject: _initial, chain: _chain, ...studio } = opened.baseline.configuration
-    return { ...(await this.forSession(sessionId).get(actor, opened.workspace.id)), studio }
+    const homeCopy =
+      this.homeCopies?.provenanceFor(
+        aggregate.enrollments.find(
+          (item) => item.learnerId === learnerId && item.status === 'active',
+        ),
+        projectKey,
+      ) ?? null
+    return {
+      ...(await this.forSession(sessionId).get(actor, opened.workspace.id)),
+      studio,
+      homeCopy,
+    }
   }
 
   private async read(actor: LiveActor, workspace: LiveWorkspaceRecord) {
@@ -453,7 +492,9 @@ export class LiveWorkspaceService {
         Date.parse(workspace.leaseExpiresAt ?? '') > this.clock().getTime()
       if (
         context.sessionId === null &&
-        (actor.staff || actor.id !== workspace.learnerId || actor.accountId !== workspace.accountId)
+        (isTeam(actor) ||
+          actor.id !== workspace.learnerId ||
+          actor.accountId !== workspace.accountId)
       )
         throw new LiveAccessError(
           'A biblioteca pertence ao criador do projeto. Abra a ajuda pelo bloco da aula.',
@@ -534,7 +575,14 @@ export class LiveWorkspaceService {
     const workspace = await this.repository.find(id)
     if (!workspace) throw new LiveNotFoundError()
     const now = this.clock()
-    const key = [actor.id, actor.accountId, actor.staff, id, this.contextSessionId ?? ''].join('|')
+    const key = [
+      actor.id,
+      actor.accountId,
+      actor.staff,
+      actor.educator === true,
+      id,
+      this.contextSessionId ?? '',
+    ].join('|')
     const memo = this.pollMemo.get(key)
     if (
       memo &&
@@ -566,7 +614,7 @@ export class LiveWorkspaceService {
   }
 
   async listOwned(actor: LiveActor) {
-    if (actor.staff) return { workspaces: [] }
+    if (isTeam(actor)) return { workspaces: [] }
     const records = await this.repository.listOwned(actor.accountId, actor.id)
     const workspaces = await Promise.all(
       records.map(async (workspace) => {
@@ -604,7 +652,7 @@ export class LiveWorkspaceService {
       !workspace ||
       workspace.learnerId !== actor.id ||
       workspace.accountId !== actor.accountId ||
-      actor.staff
+      isTeam(actor)
     )
       throw new LiveNotFoundError()
     await this.existingAccess(actor, workspace)
@@ -687,9 +735,21 @@ export class LiveWorkspaceService {
       workspace.writerId = actor.id
       workspace.writerDeviceId = deviceId
       workspace.leaseExpiresAt = new Date(this.clock().getTime() + LEASE_MS).toISOString()
-      workspace.assistance = null
+      this.endAssistance(workspace, 'replaced')
       return view(workspace)
     })
+  }
+
+  /**
+   * A ajuda termina: a que chegou a acontecer fica no histórico durável do projeto (quem operou e
+   * entre quais versões), antes de sair do estado atual (decisão preservada 13).
+   */
+  private endAssistance(workspace: LiveWorkspaceRecord, outcome: LiveAssistanceRecord['outcome']) {
+    workspace.assistanceLog = appendLiveAssistanceLog(
+      workspace.assistanceLog,
+      liveAssistanceRecord(workspace.assistance, workspace.revision, outcome, this.clock()),
+    )
+    workspace.assistance = null
   }
 
   async renew(actor: LiveActor, id: string, deviceId: string, writerEpoch: number) {
@@ -769,6 +829,9 @@ export class LiveWorkspaceService {
     return this.transaction(actor, id, async ({ workspace }, access) => {
       const context = await access(workspace, { requireRoom: true })
       if (context?.role !== 'teacher') throw new LiveAccessError()
+      // Ajudar no projeto da criança é uma ação do escopo (a monitora pode; quem só conduz, não).
+      if (!liveEducatorCan(context.aggregate.cohort, actor.id, 'assist', this.clock().getTime()))
+        throw new LiveAccessError('Esta pessoa da equipe não ajuda nos projetos desta turma.')
       if (workspace.assistance)
         throw new LiveConflictError('Já existe um pedido de ajuda para este projeto.')
       workspace.assistance = {
@@ -833,6 +896,7 @@ export class LiveWorkspaceService {
         ...request,
         status: 'active',
         checkpointRevision: workspace.revision,
+        acceptedAt: this.clock().toISOString(),
       }
       workspace.writerId = request.teacherId
       workspace.writerDeviceId = null
@@ -873,14 +937,15 @@ export class LiveWorkspaceService {
       workspace.writerId = workspace.learnerId
       workspace.writerDeviceId = deviceId
       workspace.leaseExpiresAt = new Date(this.clock().getTime() + LEASE_MS).toISOString()
-      workspace.assistance = null
+      this.endAssistance(workspace, 'revoked')
       return view(workspace)
     })
   }
 
   async cancelAssistance(actor: LiveActor, id: string, requestId: string) {
     return this.transaction(actor, id, async ({ workspace }) => {
-      if (!actor.staff || workspace.assistance?.teacherId !== actor.id) throw new LiveAccessError()
+      if (!isTeam(actor) || workspace.assistance?.teacherId !== actor.id)
+        throw new LiveAccessError()
       if (workspace.assistance.id !== requestId)
         throw new LiveConflictError('Este pedido de ajuda já mudou. Atualize antes de cancelar.')
       if (workspace.assistance.status !== 'requested') {
@@ -897,7 +962,7 @@ export class LiveWorkspaceService {
         workspace.writerDeviceId = null
         workspace.leaseExpiresAt = null
       }
-      workspace.assistance = null
+      this.endAssistance(workspace, 'canceled')
       return view(workspace)
     })
   }
@@ -929,7 +994,7 @@ export class LiveWorkspaceService {
       workspace.writerId = actor.id
       workspace.writerDeviceId = deviceId
       workspace.writerEpoch++
-      workspace.assistance = null
+      this.endAssistance(workspace, 'returned')
       workspace.leaseExpiresAt = new Date(this.clock().getTime() + LEASE_MS).toISOString()
       return view(workspace)
     })

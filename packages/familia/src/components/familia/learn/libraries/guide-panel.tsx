@@ -27,10 +27,66 @@ function List({ title, items }: { title: string; items: readonly string[] }) {
   )
 }
 
+function RecordSummary({ record }: { record: NonNullable<ActivityMediationGuide['record']> }) {
+  return (
+    <dl aria-label="Ficha da atividade" className="sz-soft grid gap-2 rounded-2xl p-4">
+      <div>
+        <dt className="font-bold">{record.levels.label}</dt>
+        <dd className="text-muted-foreground">Referência BNCC: {record.levels.bnccReference}</dd>
+      </div>
+      {record.suggestedAges ? (
+        <div>
+          <dt className="font-bold">Idade sugerida: {record.suggestedAges.label}</dt>
+          <dd className="text-muted-foreground">
+            Idade é sugestão: o nível não trava nada, a criança pode avançar ou voltar.
+          </dd>
+        </div>
+      ) : null}
+      <div>
+        <dt className="font-bold">Áreas</dt>
+        <dd>
+          {record.areas
+            .map(
+              (area) => `${area.label} (${area.subjectLabel}${area.primary ? ', principal' : ''})`,
+            )
+            .join(' · ')}
+        </dd>
+      </div>
+    </dl>
+  )
+}
+
+const PRACTICE_TITLES = {
+  playing: 'Praticado ao jogar',
+  building: 'Exercitado ao construir',
+} as const
+
+function References({ items }: { items: ActivityMediationGuide['curricularReferences'] }) {
+  if (!items.length) return null
+  const code = (ref: (typeof items)[number]) => `${ref.framework} ${ref.code}`
+  const groups = [
+    ...(['playing', 'building'] as const).map((practice) => ({
+      title: PRACTICE_TITLES[practice],
+      refs: items.filter((ref) => ref.practice === practice),
+    })),
+    { title: 'Referências', refs: items.filter((ref) => ref.practice === null) },
+  ].filter((group) => group.refs.length)
+  return (
+    <div className="flex flex-col gap-1 text-muted-foreground">
+      {groups.map((group) => (
+        <p key={group.title}>
+          {group.title}: {group.refs.map(code).join(', ')}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 /** O conteúdo do guia, já lido (separado para o teste). */
 export function GuideContent({ guide }: { guide: ActivityMediationGuide }) {
   return (
     <div className="flex flex-col gap-4 text-sm">
+      {guide.record ? <RecordSummary record={guide.record} /> : null}
       {guide.description ? <p>{guide.description}</p> : null}
       <List title="Objetivo" items={guide.objectives} />
       {guide.startingInstructions ? (
@@ -69,12 +125,7 @@ export function GuideContent({ guide }: { guide: ActivityMediationGuide }) {
         title="O que mostra que a atividade foi feita"
         items={guide.criteria.map((criterion) => criterion.statement)}
       />
-      {guide.curricularReferences.length ? (
-        <p className="text-muted-foreground">
-          Referências:{' '}
-          {guide.curricularReferences.map((ref) => `${ref.framework} ${ref.code}`).join(', ')}
-        </p>
-      ) : null}
+      <References items={guide.curricularReferences} />
       <p className="text-muted-foreground">
         O guia ajuda a acompanhar; não é tarefa obrigatória. A atividade é feita pela criança, na
         conta dela.

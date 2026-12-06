@@ -1,6 +1,10 @@
 import { ForbiddenError } from '@sistemazero/core/http'
+import { LIVE_CAPACITY_LIMITS } from '@sistemazero/core/live'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { LiveService } from '../../../application/live/live.service'
+import type { LiveHomeCopyService } from '../../../application/live/live-home-copy.service'
+import { LiveUnavailableError } from '../../../domain/live/live.errors'
 import type { LiveActor } from '../../../domain/ports/live-repository.port'
 import {
   assertInternalCaller,
@@ -8,19 +12,43 @@ import {
   isPrivilegedActor,
   requireAdmin,
   resolveAccountId,
+  resolveLearnerSubjectKind,
   resolveStudentName,
   resolveUserId,
 } from '../auth'
+import { ownPersonaActor } from '../own-persona-actor'
 
 const ADMIN_ROLES = new Set(['superadmin', 'admin'])
 export interface LiveRoutesDeps {
   live: LiveService
+  /** Item 10: o projeto de casa que a família traz para a oficina. */
+  homeCopies?: LiveHomeCopyService
   internalToken?: string
   requireAdminEnabled: boolean
 }
 const uuid = () => t.String({ format: 'uuid' })
+const LIVE_MAX_CAPACITY = Math.max(...Object.values(LIVE_CAPACITY_LIMITS))
 const integer = (minimum: number, maximum: number) => t.Number({ minimum, maximum, multipleOf: 1 })
+/** As partes escolhidas para um encontro (a régua completa é do Core, `liveContentPlanFor`). */
+const contentPlanParts = t.Array(
+  t.Object({
+    sectionId: t.String({ minLength: 1, maxLength: 64 }),
+    purpose: t.Union([t.Literal('required'), t.Literal('enrichment')]),
+  }),
+  { minItems: 1, maxItems: 60 },
+)
 const idParams = t.Object({ id: uuid() })
+/** The service checks the policy with `liveRecordingPolicyIssue` (Core); null turns it off. */
+const recordingPolicy = t.Union([
+  t.Object(
+    {
+      purpose: t.Literal('cohort_replay'),
+      retentionDays: t.Integer({ minimum: 1, maximum: 90 }),
+    },
+    { additionalProperties: false },
+  ),
+  t.Null(),
+])
 const audience = t.Union([t.Literal('adult'), t.Literal('kids')])
 const catalogQuery = t.Object({
   cursor: t.Optional(uuid()),
@@ -107,6 +135,19 @@ export function resolveLiveActor(headers: Record<string, string | undefined>): L
     name: resolveStudentName(headers),
     staff: isPrivilegedActor(headers),
     admin: isPrivilegedActor(headers) && ADMIN_ROLES.has(headers['x-auth-user-role'] ?? ''),
+    // A professora fora da equipe interna (papel `professor`): só o escopo de cada turma vale.
+    educator: !isPrivilegedActor(headers) && headers['x-auth-user-role'] === 'professor',
+    subjectKind:
+      headers['x-auth-kids-context'] === 'parent'
+        ? 'adult_account'
+        : resolveLearnerSubjectKind(headers),
+    sessionKind: headers['x-auth-kids-context'] === 'parent' ? 'parent' : 'regular',
+    sessionId:
+      headers['x-auth-kids-context'] === 'parent'
+        ? headers['x-auth-kids-session-id']
+        : headers[REGULAR_SESSION_HEADER],
+    sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
+    support: Boolean(headers['x-auth-impersonator-id'] || headers['x-auth-impersonation-mode']),
   }
 }
 
@@ -194,7 +235,9 @@ export function liveRoutes(deps: LiveRoutesDeps) {
                 t.Literal('not-open'),
                 t.Literal('saving'),
                 t.Literal('saved'),
+                t.Literal('pending'),
                 t.Literal('offline'),
+                t.Literal('conflict'),
               ]),
               /** The part of the published lesson the child is in. */
               sectionId: t.Optional(t.Union([uuid(), t.Null()])),
@@ -249,13 +292,55 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     .get(
       '/sessions/:id/recording',
       ({ headers, params, query }) =>
-        deps.live.recording(resolveLiveActor(headers), params.id, query.occurrenceId),
+        deps.live.recording(
+          { ...resolveLiveActor(headers), deliveryActor: ownPersonaActor(headers) },
+          params.id,
+          query.occurrenceId,
+        ),
       { params: idParams, query: t.Object({ occurrenceId: t.Optional(uuid()) }) },
     )
 
+  const invitationToken = t.String({ minLength: 70, maxLength: 160 })
+  // Venda às famílias: o preço por encontro e, se a turma também é vendida inteira, o do grupo.
+  const saleBody = t.Object({
+    occurrencePriceCents: t.Integer(),
+    groupOccurrencePriceCents: t.Optional(t.Union([t.Null(), t.Integer()])),
+  })
   const parents = new Elysia({ prefix: '/members/parents/live' })
     .onTransform(guard)
     .onBeforeHandle(support)
+    // Turma exclusiva (Etapa 4): quem comprou vê os lugares, convida e libera; a família
+    // convidada vê o convite e aceita com a própria criança.
+    .get('/groups', ({ headers }) => deps.live.groupsOfBuyer(resolveLiveActor(headers)))
+    .post(
+      '/groups/:id/slots/:slotId/invite',
+      ({ headers, params }) =>
+        deps.live.inviteToGroupSlot(resolveLiveActor(headers), params.id, params.slotId),
+      { params: t.Object({ id: uuid(), slotId: uuid() }) },
+    )
+    .post(
+      '/groups/:id/slots/:slotId/release',
+      ({ headers, params }) =>
+        deps.live.releaseGroupSlot(resolveLiveActor(headers), params.id, params.slotId),
+      { params: t.Object({ id: uuid(), slotId: uuid() }) },
+    )
+    .post(
+      '/invitations/preview',
+      ({ headers, body }) =>
+        deps.live.previewGroupInvitation(resolveLiveActor(headers), body.token),
+      { body: t.Object({ token: invitationToken }, { additionalProperties: false }) },
+    )
+    .post(
+      '/invitations/accept',
+      ({ headers, body }) =>
+        deps.live.acceptGroupInvitation(resolveLiveActor(headers), body.token, body.learnerId),
+      {
+        body: t.Object(
+          { token: invitationToken, learnerId: uuid() },
+          { additionalProperties: false },
+        ),
+      },
+    )
     .get(
       '/enrollments',
       ({ headers, query }) => deps.live.catalog(resolveLiveActor(headers), 'parents', query),
@@ -266,6 +351,55 @@ export function liveRoutes(deps: LiveRoutesDeps) {
       ({ headers, params, body }) =>
         deps.live.assignLearner(resolveLiveActor(headers), params.id, body.learnerId),
       { params: idParams, body: t.Object({ learnerId: uuid() }) },
+    )
+    // Item 10: a família vê as criações do Estúdio da criança e traz uma para a oficina.
+    .get(
+      '/enrollments/:id/home-copy',
+      ({ headers, params }) => {
+        if (!deps.homeCopies) throw new LiveUnavailableError()
+        return deps.homeCopies.candidates(resolveLiveActor(headers), params.id)
+      },
+      { params: idParams },
+    )
+    .post(
+      '/enrollments/:id/home-copy',
+      ({ headers, params, body }) => {
+        if (!deps.homeCopies) throw new LiveUnavailableError()
+        return deps.homeCopies.choose(resolveLiveActor(headers), params.id, body)
+      },
+      {
+        params: idParams,
+        body: t.Object(
+          {
+            itemId: t.String({ minLength: 1, maxLength: 64 }),
+            termsVersion: t.String({ minLength: 1, maxLength: 80 }),
+            accepted: t.Boolean(),
+          },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .post(
+      '/enrollments/:id/recording-consent',
+      ({ headers, params, body }) =>
+        deps.live.decideRecordingConsent(resolveLiveActor(headers), params.id, body),
+      {
+        params: idParams,
+        body: t.Object(
+          {
+            granted: t.Boolean(),
+            termsVersion: t.String({ minLength: 1, maxLength: 80 }),
+            policy: t.Object(
+              {
+                purpose: t.Literal('cohort_replay'),
+                retentionDays: t.Integer({ minimum: 1, maximum: 90 }),
+              },
+              { additionalProperties: false },
+            ),
+          },
+          { additionalProperties: false },
+        ),
+      },
     )
 
   const admin = new Elysia({ prefix: '/members/admin/live' })
@@ -298,7 +432,12 @@ export function liveRoutes(deps: LiveRoutesDeps) {
         body: t.Object({
           title: t.String({ minLength: 1, maxLength: 160 }),
           timeZone: t.String({ minLength: 1, maxLength: 100 }),
-          capacity: integer(1, 8),
+          // The ceiling of each delivery mode is the service's (`LIVE_CAPACITY_LIMITS`).
+          capacity: integer(1, LIVE_MAX_CAPACITY),
+          deliveryMode: t.Optional(t.Union([t.Literal('online_live'), t.Literal('onsite')])),
+          recordingPolicy: t.Optional(recordingPolicy),
+          // Venda às famílias: o preço por encontro (a régua é do Core).
+          sale: t.Optional(t.Union([t.Null(), saleBody])),
           accessDays: integer(1, 366),
           teacherIds,
           teacherNames: t.Optional(teacherNames),
@@ -307,6 +446,8 @@ export function liveRoutes(deps: LiveRoutesDeps) {
             t.Object({
               startsAt: t.String({ format: 'date-time' }),
               endsAt: t.String({ format: 'date-time' }),
+              // O recorte do encontro (plano de conteúdo); ausente = todas as partes obrigatórias.
+              parts: t.Optional(t.Union([t.Null(), contentPlanParts])),
             }),
             { minItems: 1, maxItems: 24 },
           ),
@@ -323,6 +464,30 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           status: t.Optional(status),
           teacherIds: t.Optional(teacherIds),
           teacherNames: t.Optional(teacherNames),
+          recordingPolicy: t.Optional(recordingPolicy),
+          // Venda às famílias: o preço por encontro (a régua é do Core).
+          sale: t.Optional(t.Union([t.Null(), saleBody])),
+          // As ações de cada pessoa da equipe; a régua completa é do Core.
+          educatorScopes: t.Optional(
+            t.Union([
+              t.Null(),
+              t.Record(
+                uuid(),
+                t.Object({
+                  role: t.Union([t.Literal('professor'), t.Literal('tutor'), t.Literal('monitor')]),
+                  actions: t.Array(
+                    t.Union([
+                      t.Literal('conduct'),
+                      t.Literal('assist'),
+                      t.Literal('review_recording'),
+                    ]),
+                    { minItems: 1, maxItems: 3 },
+                  ),
+                  validUntil: t.Union([t.Null(), t.String({ format: 'date-time' })]),
+                }),
+              ),
+            ]),
+          ),
         }),
       },
     )
@@ -398,6 +563,18 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           status: t.Union([t.Literal('processing'), t.Literal('ready'), t.Literal('failed')]),
         }),
       },
+    )
+    // Plano de conteúdo do encontro: a equipe da turma lê; só a administração revisa (auditado).
+    .get(
+      '/sessions/:id/content-plan',
+      ({ headers, params }) => deps.live.contentPlan(resolveLiveActor(headers), params.id),
+      { params: idParams },
+    )
+    .post(
+      '/sessions/:id/content-plan',
+      ({ headers, params, body }) =>
+        deps.live.setContentPlan(resolveLiveActor(headers), params.id, body.parts),
+      { params: idParams, body: t.Object({ parts: t.Union([t.Null(), contentPlanParts]) }) },
     )
     .post(
       '/sessions/:id/occurrences',

@@ -13,7 +13,8 @@ const PROJECT_BYTES = 2 * 1024 * 1024 + 64 * 1024
  *   Members exige a sessão de estudo atestada pelo Auth e a licença atual (P1-03); o corpo nunca
  *   escolhe perfil, família, resultado ou autoria.
  * - Responsável: monta e acompanha a dupla dos filhos e, nas bibliotecas do Família, vê o
- *   catálogo de um filho, lê o guia de mediação e sugere atividades, com a autorização atual
+ *   catálogo de um filho, lê o guia de mediação, sugere atividades e experimenta a atividade
+ *   como adulto (demonstração própria, sem tentativa nem conclusão), com a autorização atual
  *   do Auth.
  */
 export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Route[] {
@@ -142,6 +143,48 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
       ),
       audit: {},
     },
+    read(
+      'members-parents-child-activity-demos-list',
+      '/members/parents/children/:profileId/activity-demos',
+    ),
+    // "Experimentar como adulto": a demonstração é do adulto, no contexto do filho.
+    {
+      ...write(
+        'members-parents-child-activity-demo-open',
+        '/members/parents/children/:profileId/activity-demos',
+        30,
+        COMMAND_BYTES,
+      ),
+      audit: {},
+    },
+    read(
+      'members-parents-child-activity-demo',
+      '/members/parents/children/:profileId/activity-demos/:demoId',
+    ),
+    read(
+      'members-parents-child-activity-demo-project',
+      '/members/parents/children/:profileId/activity-demos/:demoId/projects/:stepId',
+      240,
+    ),
+    read(
+      'members-parents-child-activity-demo-project-key',
+      '/members/parents/children/:profileId/activity-demos/:demoId/projects/:stepId/key/:sha256',
+      240,
+    ),
+    {
+      ...write(
+        'members-parents-child-activity-demo-project-commit',
+        '/members/parents/children/:profileId/activity-demos/:demoId/projects/:stepId',
+        120,
+        COMMAND_BYTES,
+      ),
+      audit: {},
+    },
+    read(
+      'members-parents-child-activity-demo-material',
+      '/members/parents/children/:profileId/activity-demos/:demoId/materials/:materialId',
+      240,
+    ),
     // "Para fazer" da criança: sugestões abertas com a licença atual.
     read('members-activity-suggestions-mine', '/members/activity-suggestions/mine'),
   ]

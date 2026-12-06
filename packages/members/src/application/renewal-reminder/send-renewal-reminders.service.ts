@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { isCodePlanOfferSlug } from '@sistemazero/core/family-tier'
 import type { Logger } from '@sistemazero/core/logging'
 import { challengeAudience } from '../../domain/entitlement/challenge-courses'
+import { familiaLink } from '../../domain/familia-links'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type { ChallengeAnalyticsGateway } from '../../domain/ports/challenge-analytics-gateway.port'
 import type { MessagingGateway } from '../../domain/ports/messaging-gateway.port'
@@ -10,8 +11,7 @@ import {
   expiresOnKey,
   type RenewalReminderRepository,
 } from '../../domain/ports/renewal-reminder-repository.port'
-
-import { accessEndedLink, kidsPlansLink } from './send-access-ended-messages.service'
+import { accessEndedLink, familyPlansLink } from './send-access-ended-messages.service'
 
 export interface RenewalReminderOptions {
   /** Janela: lembra quando faltam ≤ N dias p/ o vencimento (default 7). */
@@ -59,10 +59,10 @@ function ddmmyyyy(expiresAt: Date): string {
  * caía na home. As outras ofertas seguem no `/renovar?oferta=` de sempre.
  */
 export function renewalLink(
-  opts: Pick<RenewalReminderOptions, 'funnelUrl' | 'kidsUrl'>,
+  opts: Pick<RenewalReminderOptions, 'funnelUrl' | 'kidsUrl' | 'adultUrl'>,
   offerSlug: string | null,
 ): string {
-  if (isCodePlanOfferSlug(offerSlug)) return kidsPlansLink(opts.kidsUrl)
+  if (isCodePlanOfferSlug(offerSlug)) return familyPlansLink(opts.adultUrl, opts.kidsUrl)
   return offerSlug
     ? `${opts.funnelUrl}/renovar?oferta=${encodeURIComponent(offerSlug)}`
     : `${opts.funnelUrl}/renovar`
@@ -219,8 +219,14 @@ export class SendRenewalRemindersService {
           : expired
             ? `${this.opts.funnelUrl}/kids/comunidade-dos-criadores/oferta/continuar`
             : first.messageKind === 'expiry_7d'
-              ? `${this.opts.kidsUrl}/pais/familia`
-              : `${this.opts.kidsUrl}/pais`
+              ? familiaLink(this.opts.adultUrl, '/minha-familia/criancas', {
+                  kidsUrl: this.opts.kidsUrl,
+                  path: '/pais/familia',
+                })
+              : familiaLink(this.opts.adultUrl, '/minha-familia', {
+                  kidsUrl: this.opts.kidsUrl,
+                  path: '/pais',
+                })
         if (!link) {
           // Sem a URL do app adulto não há para onde levar; tenta de novo no próximo ciclo.
           skipped++

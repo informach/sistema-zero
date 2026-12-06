@@ -543,3 +543,12 @@ Provas: `tests/unit/weekly-report-generic.test.ts`, `tests/unit/parent-report-ac
 `tests/integration/parent-report-acceptance.test.ts`, `tests/db/parent-report-acceptance.test.ts`.
 O SQL cria/migra/apaga só GUID messaging_parent_test_*, usa TEST_DATABASE_URL local para servidor
 e falha se MESSAGING_PARENT_REPORT_TEST_REQUIRED=1 sem DSN. Não envia a provedor real.
+
+
+## Aviso de retenção da demo adulta (05/12/2026)
+
+activity-demo-retention usa a fila e a idempotência nativas. POST /intents/status
+é consulta estrita por consumer/intent; não envia nem retenta o provider.
+Members só considera DELIVERED/READ com deliveredAt factual para retenção;
+QUEUED/SENT não autorizam limpeza. Seed dedicado tem prévia e apply, preserva
+template desativado e não envia email. Guia em demonstracoes-adultas.md.

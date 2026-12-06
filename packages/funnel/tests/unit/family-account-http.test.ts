@@ -16,6 +16,7 @@ const nowSeconds = Math.floor(NOW.getTime() / 1000)
 type Riders = Parameters<typeof familyAccountActions>[0]['riders']
 type CourseCredit = Parameters<typeof familyAccountActions>[0]['courseCredit']
 type Subscribe = Parameters<typeof familyAccountActions>[0]['subscribe']
+type Library = Parameters<typeof familyAccountActions>[0]['library']
 
 const accountId = randomUUID()
 const regular = (authTime: number | null = nowSeconds - 60): Record<string, string> => ({
@@ -34,6 +35,7 @@ function call(
   body: unknown = {},
   courseCredit: Partial<CourseCredit> = {},
   subscribe: Partial<Subscribe> = {},
+  library: Partial<Library> = {},
 ) {
   return handleFamilyAccountAction(
     new Request(`http://funnel.test/api/internal/family-account/${action}`, {
@@ -49,6 +51,7 @@ function call(
         riders: riders as Riders,
         courseCredit: courseCredit as CourseCredit,
         subscribe: subscribe as Subscribe,
+        library: library as Library,
       }),
       clock: () => NOW,
     },
@@ -316,6 +319,46 @@ test('ação nova registrada também recebe a mesma sessão atual e a correlaç�
   expect(reached).toBe(1)
 })
 
+describe('porta da conta: ingresso da oficina (Etapa 4)', () => {
+  test('cotação no teto de 2 KiB; pedido com o e-mail da sessão, sem login recente, até 8 KiB', async () => {
+    const seen: unknown[] = []
+    const subscribe: Partial<Subscribe> = {
+      async workshopQuoteForAccount(id, body) {
+        seen.push(['quote', id, body])
+        return {} as never
+      },
+      async workshopOrderForAccount(id, body, email) {
+        seen.push(['order', id, email, (body as { note: string }).note.length])
+        return {} as never
+      },
+    }
+    const quote = await call('workshop-quote', regular(1), {}, { cohortId: 'c' }, {}, subscribe)
+    expect(quote.status).toBe(200)
+    expect(
+      (await call('workshop-quote', regular(), {}, { note: 'x'.repeat(3 * 1024) }, {}, subscribe))
+        .status,
+    ).toBe(413)
+    const note = 'x'.repeat(4 * 1024)
+    const order = await call(
+      'workshop-order',
+      { ...regular(1), 'x-auth-user-email': 'mae@example.com' },
+      {},
+      { note },
+      {},
+      subscribe,
+    )
+    expect(order.status).toBe(200)
+    expect(seen).toEqual([
+      ['quote', accountId, { cohortId: 'c' }],
+      ['order', accountId, 'mae@example.com', note.length],
+    ])
+    expect(
+      (await call('workshop-order', regular(), {}, { note: 'x'.repeat(9 * 1024) }, {}, subscribe))
+        .status,
+    ).toBe(413)
+  })
+})
+
 describe('porta da conta: pedido e estado da assinatura', () => {
   test('o pedido vai com a conta e o e-mail da sessão, sem login recente, até 8 KiB', async () => {
     const seen: unknown[] = []
@@ -390,5 +433,66 @@ describe('porta da conta: pedido e estado da assinatura', () => {
     const { 'x-auth-regular-session-id': _regular, ...withoutRegular } = regular()
     for (const action of ['subscribe-order', 'subscribe-status'])
       expect((await call(action, withoutRegular, {}, {}, {}, subscribe)).status).toBe(403)
+  })
+})
+
+describe('porta da conta: biblioteca avulsa', () => {
+  test('vitrine e cotação sem login recente, com a conta da sessão e o corpo exato', async () => {
+    const seen: string[] = []
+    const library: Partial<Library> = {
+      async offersForAccount(id, body) {
+        seen.push(`offers:${id}:${JSON.stringify(body)}`)
+        return { includedInSubscription: true, items: [], hasMore: false, nextCursor: null }
+      },
+      async quoteForAccount(id, body) {
+        seen.push(`quote:${id}:${JSON.stringify(body)}`)
+        return {} as never
+      },
+    }
+    const offers = await call('library-offers', regular(1), {}, {}, {}, {}, library)
+    expect(offers.status).toBe(200)
+    expect(offers.headers.get('cache-control')).toBe('private, no-store')
+    const body = { libraryId: randomUUID(), slug: 'school', plano: 'anual' }
+    expect((await call('library-quote', regular(1), {}, body, {}, {}, library)).status).toBe(200)
+    expect(seen).toEqual([`offers:${accountId}:{}`, `quote:${accountId}:${JSON.stringify(body)}`])
+  })
+
+  test('as recusas do pedido familiar viram o HTTP de sempre; corpo grande é 413', async () => {
+    const library: Partial<Library> = {
+      async offersForAccount() {
+        throw new FamilyOrderConflictError('A assinatura da família ainda não está disponível.')
+      },
+      async quoteForAccount() {
+        throw new OrderDependencyUnavailableError('catalog', 'fora')
+      },
+    }
+    const closed = await call('library-offers', regular(), {}, {}, {}, {}, library)
+    expect(closed.status).toBe(409)
+    const down = await call('library-quote', regular(), {}, { slug: 'x' }, {}, {}, library)
+    expect(down.status).toBe(503)
+    const large = await call(
+      'library-quote',
+      regular(),
+      {},
+      { slug: 'x'.repeat(3 * 1024) },
+      {},
+      {},
+      library,
+    )
+    expect(large.status).toBe(413)
+  })
+
+  test('perfil, Kids ou suporte nunca veem nem cotam', async () => {
+    const library: Partial<Library> = {
+      async offersForAccount() {
+        throw new Error('não devia chegar')
+      },
+      async quoteForAccount() {
+        throw new Error('não devia chegar')
+      },
+    }
+    const { 'x-auth-regular-session-id': _regular, ...withoutRegular } = regular()
+    for (const action of ['library-offers', 'library-quote'])
+      expect((await call(action, withoutRegular, {}, {}, {}, {}, library)).status).toBe(403)
   })
 })

@@ -3,6 +3,10 @@ import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
   EarlyExitAcceptanceRecord,
+  FamilyLibraryOfferList,
+  FamilyLibraryOfferLookupRequest,
+  FamilyLibraryOfferLookupView,
+  FamilyLibraryOfferPageQuery,
   LicenseEarlyEndCommand,
   LicenseEarlyEndReceipt,
   PartialRefundCommand,
@@ -26,6 +30,14 @@ import type {
   PricingQuoteSnapshot,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
+import type {
+  LiveGroupHoldCommand,
+  LiveGroupHoldView,
+  LiveGroupWithdrawalCommand,
+  LiveGroupWithdrawalResult,
+  LiveSeatHoldCommand,
+  LiveSeatHoldView,
+} from '@sistemazero/core/live'
 import type { CurrentFamilyAccountAuthority } from './account-authority'
 
 /** Dependência de outra etapa ou serviço: o pedido para sem simular autorização nem catálogo. */
@@ -116,6 +128,27 @@ export interface FamilyAuthority {
 export interface LibraryDirectory {
   publishedLibraryId(slug: ActivityLibrarySlug): Promise<string | null>
 }
+/**
+ * Reserva da vaga da oficina oficial no Members (proposta Família, Etapa 4): a cotação reserva, a
+ * mesma operação relê a reserva (idempotente), e a compra abandonada desfaz.
+ */
+export interface WorkshopHolds {
+  hold(input: Readonly<LiveSeatHoldCommand>): Promise<LiveSeatHoldView>
+  release(holdId: string, operationId: string): Promise<LiveSeatHoldView>
+  /** A turma exclusiva: a turma inteira reservada para quem compra. */
+  holdGroup(input: Readonly<LiveGroupHoldCommand>): Promise<LiveGroupHoldView>
+  releaseGroup(cohortId: string, operationId: string): Promise<LiveGroupHoldView>
+}
+/**
+ * A desistência da turma exclusiva no Members (CDC, art. 49): libera a turma inteira antes da
+ * devolução. Repetir devolve o mesmo resultado; `refused` traz a frase (prazo, turma começada).
+ */
+export interface WorkshopGroupWithdrawals {
+  withdraw(
+    cohortId: string,
+    command: Readonly<LiveGroupWithdrawalCommand>,
+  ): Promise<LiveGroupWithdrawalResult>
+}
 /** P1-16 (W1): ingresso de oficina já precificado, com a linha da cotação e o componente V2. */
 export interface WorkshopQuotes {
   priced(
@@ -150,6 +183,12 @@ export interface FamilyPackageCatalog {
       coverage: FamilyQuoteCoverage
     }>,
   ): Promise<FamilyPricingQuote>
+  /**
+   * A vitrine das bibliotecas avulsas (ofertas `family_v2` ativas de cada biblioteca selecionada,
+   * com mensal e 12 meses). Lista vazia é resposta de verdade; Catalog fora = indisponível.
+   */
+  libraryOffers(query: FamilyLibraryOfferPageQuery): Promise<FamilyLibraryOfferList>
+  libraryOffer(input: FamilyLibraryOfferLookupRequest): Promise<FamilyLibraryOfferLookupView>
 }
 /**
  * O Pix de uma cobrança única do pedido, lido do Payments para a família pagar pela conta

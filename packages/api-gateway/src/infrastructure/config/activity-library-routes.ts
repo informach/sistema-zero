@@ -60,6 +60,8 @@ export function activityLibraryGatewayRoutes(transforms: Route['transforms']): R
       ACTIVITY_LIBRARY_LARGE_BODY_BYTES,
     ],
     ['revisions', 'GET', 'library-activities/:activityId/revisions', team, 120, 0],
+    // Medição agregada do Jogo de Treino (sem perfil): só leitura da equipe.
+    ['measurements', 'GET', 'library-activities/:activityId/measurements', team, 120, 0],
     ['withdraw', 'POST', 'activity-revisions/:revisionId/withdraw', admin, 20, 8_192],
   ]
   const internal = (id: string, path: string, consumer: string): Route => ({

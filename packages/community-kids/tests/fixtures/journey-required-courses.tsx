@@ -44,6 +44,7 @@ mock.module('@/server/members', () => ({
   }),
   listMyCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
   getStudioUnlocksReadonly: async () => ({ status: 503, body: null }),
+  listPublishedTracksReadonly: async () => [],
 }))
 const { default: CatalogPage } = await import('../../src/app/(app)/cursos/page')
 afterEach(cleanup)

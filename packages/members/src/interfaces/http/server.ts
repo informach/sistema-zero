@@ -34,6 +34,7 @@ import { nativeFreeCreationsBodyLimit } from './native-free-creations-body-limit
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accessRightsAdminRoutes } from './routes/access-rights-admin.routes'
 import { accessRightsInternalRoutes } from './routes/access-rights-internal.routes'
+import { activityDemoPrivateRoutes } from './routes/activity-demo-private.routes'
 import { activityGuidanceRoutes } from './routes/activity-guidance.routes'
 import {
   ACTIVITY_DRAFT_BODY_BYTES,
@@ -68,6 +69,7 @@ import {
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
 import { type CreationsRoutesDeps, creationsRoutes } from './routes/creations.routes'
+import { currentOwnedLessonRoutes } from './routes/current-owned-lesson.routes'
 import { editorialRoutes } from './routes/editorial.routes'
 import { familyAccessRoutes } from './routes/family-access.routes'
 import { familyProfileSourcesRoutes } from './routes/family-profile-sources.routes'
@@ -135,6 +137,7 @@ export interface HttpDeps {
   learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0]
   adminLearningHistory?: Parameters<typeof adminLearningHistoryRoutes>[0]
   hubAccessCheck?: Parameters<typeof hubAccessCheckRoutes>[0]
+  activityDemoPrivate?: Parameters<typeof activityDemoPrivateRoutes>[0]
   canonicalCreationRetirement?: Parameters<typeof canonicalCreationRetirementRoutes>[0]
   hubModerationDelivery?: Parameters<typeof hubModerationDeliveryRoutes>[0]
   conversationHistory?: Parameters<typeof conversationHistoryAdminRoutes>[0]
@@ -172,6 +175,7 @@ export interface HttpDeps {
   pensa: PensaRoutesDeps
   /** Equipe no Pensa (14/10/2026): equipe, funções, recursos e artes da equipe. */
   creations: CreationsRoutesDeps
+  currentOwnedLesson?: Parameters<typeof currentOwnedLessonRoutes>[0]
   /** Molda Cenários: a oficina de cenários 3D. */
   cenarios: CenariosRoutesDeps
   webhooks: WebhooksRoutesDeps
@@ -450,6 +454,7 @@ export function createServer(deps: HttpDeps) {
     }),
   )
   app.use(creationsRoutes(deps.creations))
+  if (deps.currentOwnedLesson) app.use(currentOwnedLessonRoutes(deps.currentOwnedLesson))
   app.use(pintaLessonDraftRoutes(deps.creations))
   app.use(pintaCausalRoutes(deps.creations))
   app.use(pintaPaletteWriteRoutes(deps.creations))
@@ -485,6 +490,9 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
   app.use(internalRoutes(deps.internal))
   app.use(deps.hubAccessCheck ? hubAccessCheckRoutes(deps.hubAccessCheck) : new Elysia())
+  app.use(
+    deps.activityDemoPrivate ? activityDemoPrivateRoutes(deps.activityDemoPrivate) : new Elysia(),
+  )
   app.use(
     deps.canonicalCreationRetirement
       ? canonicalCreationRetirementRoutes(deps.canonicalCreationRetirement)

@@ -3025,3 +3025,276 @@ de produção alterada. Todos os outros gruposStudio, serviços e16jobs passaram
 O Clássico10mil blocos47501422013 passou. O global47continua reprovado, deploy
 foi bloqueado e Fiscal antigo segue ligado. Coordenação assumiu publicar a prova
 corrigida, repetir os gates obrigatórios e implantar com a barreira financeira.
+
+
+## 05/12 — lotes novos e fechamento da demonstração adulta
+
+A coordenação incorporou 937af931d, 4866cdc75 e 8b4d81d6e. Os novos envios continuam
+permitidos, conforme orientação expressa da direção; incorporar e revisar cada delta.
+Nenhum desses lotes recebe aceite por publicação ou por testes isolados.
+
+Reservas Members: **0256** para origem e continuidade nativa da demonstração adulta;
+**0257** para autorização de upload e limpeza do armazenamento privado. A frente
+Comércio tem exclusividade do schema/journal até gerar 0256 e liberar a frente
+Aprendizagem. Não reutilizar nem reescrever a 0255 já publicada. Ambas trabalham
+na worktree da coordenação, sem push independente; a coordenação assume revisão,
+integração, ajustes e implantação. Members permanece sem credenciais R2.
+
+Achados confirmados em 937: fonte antiga do editor podia salvar no destino seguinte;
+ACK antigo podia confirmar outro destino; adapter retido podia escrever após modo
+somente leitura; respostas após troca de sessão podiam reabrir a demonstração ou
+iniciar download. Correções locais preservam o flush final exclusivamente da obra
+original. Ainda em fechamento: origem comercial factual, continuidade 30/90 do
+trabalho adulto, retenção após o último fim aplicável e limpeza privada confirmada.
+A intenção enfileirada não comprova remoção dos bytes. Não fabricar histórico.
+
+CI global47505615964: todos os testes obrigatórios passaram no SHA61c448e45;
+implantação iniciou com gates, antes dos lotes de demonstração. A barreira Fiscal
+é executada somente em staging, sem cobrança, nota, mensagem ou produção.
+
+
+## Coordenação — revisão contínua da proposta Família (2026-12-05T12:49:22.347096+00:00)
+
+Direção confirmou continuidade de publicações; incorporado remoto59ca96370, sem
+pausa da outra frente. Correções94–103 consolidadas nesta worktree de revisão.
+Reservas0256naive_hellion/0257acoustic_storm mantidas, geradas oficialmente e
+ainda não publicadas. Revisores entregaram seus manifestos sem commit/push;
+coordenação assume integração, CI completo e implantação. SID do checkout
+conferido no helper comum, sem mudar operações financeiras.
+
+Base61c: global47505615964 e deploy-staging concluídos; serviços principais
+coerentes noSHA e processos anteriores retirados. Fiscal antigo foi retirado
+com contagens zeradas antes da onda financeira; Fiscal novo está normal, sem
+emissão real. R2CAS e cron foram conferidos; corte de demos continua pendente
+do novo deploy. Nenhuma mudança na produção, venda ou envio real.
+
+Trinta e nove commits locais da Jornada/Escola e árvores originais da direção
+continuam preservados, fora deste envio. Revisão não assume aceite da Escola,
+conteúdo comercial, domínio/migração produtiva ou tablet físico.
+
+
+### Gates da composição3a4b4f2cb
+
+SQL Catalog/Funnel/Payments/Hub/Helpdesk/Fiscal/Messaging/Referrals/Institutions
+passaram. Tipos encontraram o parâmetro Drizzle readOnly e três expectativas
+de fixture, corrigidos localmente; sem aceite global ainda. O global59ca foi
+relançado por outra frente (attempt2) e a coordenação o cancelou antes de
+qualquer job deploy: ele não contém as cercas privadas nem as correções103.
+Não relançar59ca para implantação; qualificar a composição atual da revisão.
+Os novos envios de lotes continuam permitidos, conforme decisão da direção.
+
+
+### Fechamento de tipos/fixtures e entrada operacional
+
+Coordenação recebeu todos os manifestos e as revisões cruzadas; nenhum novo
+achado de regra foi confirmado na revisão estática adicional de continuidade,
+aviso e exclusão seletiva. Corrigidos DTO discriminado do BFF, expectativa DOM
+do botão de exportar e fixture HTTP paginada. Testes anteriores de remoção
+passam a exigirV5 e privateCleanup confirmado; recibos históricos mantidos.
+Os quatro cenários SQL reprovados passaram em nova execução local4/70.
+
+Leitura do runtime Members61c confirmou ausência de APP_ENV no contrato nativo.
+O inicializador passa a usar somente metadados reais Railway já conferidos,
+sem criar variável paralela. Negativas de contexto continuam antes doSQL2/18.
+A imagem Members inclui explicitamente os dois scripts. Nenhum corte foi
+executado e nenhuma variável foi alterada.
+
+
+### FAM105 — achado da conferência operacional automática
+
+Cron observado pelo tail oficial às13:30UTC: staging200, filas vazias, flag
+de falha da compactação antiga. Corrigido registro faltante da rota no Gateway
+com HMAC member-shell, sem mudar worker, política, SQL ou produção. Teste de
+chamada literal reproduziu404 e passou após a inclusão, junto com as cinco
+rotas privadas. O globalcb142bc45 está saudável e continua; não cancelá-lo.
+A correção estreita seguinte deve cumprir seus próprios gates e implantação.
+
+## 05/12 — frente Serviço de IA único (`packages/ai` + `packages/ai-contracts`)
+
+Pedido da dona: tirar os seis clientes de OpenRouter escritos à mão (Zappy e montador do
+Estúdio, Pensa, descrição do Mural, voz, helpdesk e marketing) e usar os créditos mensais da
+OpenAI e da Anthropic, com o OpenRouter só de reserva. Serviço novo `ai` (Elysia, schema `ai`,
+migrations próprias): único lugar com as chaves, a fila por uso, a tabela de preços, o contador
+central e o teto mensal por fornecedor; ordem, modelo por uso e tetos editáveis na página IA do
+Admin. Consumidores falam com ele pelo gateway (HMAC: helpdesk, marketing, member-shell). Rotas
+`/ai/*` só existem com `AI_URL` no gateway. Worktree `D:/sz-ia-servico-20261205`, branch
+`feat/ia-servico-20261205`. Fica com a frente de implantação: criar o serviço no Railway da
+staging (repasse em `docs/implantacao/fase-1/repasse-servico-ia.md`) antes dos consumidores novos.
+
+Entrega em duas etapas (decisão da dona, 05/12): **etapa 1** (este envio) = serviço `ai`,
+`ai-contracts`, rotas `/ai/*` no gateway (só com `AI_URL`), Members (fornecedor e modelo por
+tentativa, migration aditiva) e a página do Admin. Os consumidores seguem no OpenRouter: nada muda
+para ninguém. **Etapa 2** (Zappy, montador, descrição, Pensa, voz, helpdesk e marketing pelo
+serviço) só depois que a frente de implantação criar o serviço `ai` no Railway da staging.
+
+
+### Coordenação — 05/12 — novos lotes continuam durante o review
+
+Orientação da dona: incorporar os próximos lotes sem pausar a outra sessão.
+Revisão AI etapa1 b5ef761d3: correções FAM106–109 compostas na worktree de review,
+com AI0001/0002 oficiais, CAS, orçamento fail-closed e identidade nominal pelo Auth
+existente. Não integrar etapa2 por inferência. A frente publicou depois788e4e30c
+com o serviço ai na staging; coordenação verificou sua existência e configurou
+apenas AI_HMAC_SECRET pareado AI/Gateway e GATEWAY_URL no AI, sem redeploy, sem
+mudar chaves dos fornecedores. Declarar os nomes após incorporar esse lote.
+Aplicação cb142bc45 passou o job obrigatório ci; deploy-staging está em curso.
+Novos lotes de bibliotecas atée52a276a2 entram na próxima integração/revisão.
+Não há aceite comercial nem confirmação do corte privado enquanto a implantação
+e o roteiro operacional não forem conferidos. Nenhuma mudança em produção.
+
+
+### Coordenação — integração b92 e bloqueio de implantação anterior
+
+b92e67ed6 publicado nas branches staging/review: AI0001–0002, correções106–109,
+merge bibliotecas atée52 e registro dos três nomes novos de autoridade no IaC.
+GitHub RAILWAY_AI_SERVICE_ID conferido: f8d45a72-17da-4c04-aef5-ffa2baf2e770.
+47523291513 passou ci, mas deploy recusou plano que excluía variáveis AI criadas
+após aquele SHA; nenhuma exclusão aplicada. A execução global e52/47529671432 foi
+cancelada pela coordenação: já tinha interface vermelha e não continha as correções
+AI nem preservava a nova fonte no IaC. Liberou a composição corrigida, sem pular
+gates. CI b92 iniciou; SQL AI passou. Ajustes de tipo do teste, rótulo acessível e
+rodadas da biblioteca seguem na próxima publicação. O serviço AI ainda estava
+sem deployment na última conferência; etapa2 não integrada/ativada.
+
+
+### Coordenação — fechamento das correções111–112
+
+e01e6c0c9 incorporou b82114892. Gates47531884175 (5 grupos tipos),47531884225
+(12 SQL) e47531884274 (2 interfaces) verdes; capturas AI1024 e player768 inspecionadas.
+CI global47531884326 ainda em curso. Não declarar implantado pelo push.
+A revisão corrigiu prazo nominal até o INSERT de medição, fase por item, soma90dias
+sem int32 e rótulo honesto de tempo visível;0259/schema/journal intocados. Root repetiu
+PG6/27 no GUID descartável. Retirada usa lock canônico; sem novo teste concorrente.
+Também corrigidos custo factual STT ignorado e estimativa inválida que perdia o texto:
+Root76/306 em seis arquivos com fornecedores simulados. Removidos helpers JWT-only
+sem uso da IA, mantendo a fonte atual nominal. Sem novos preços/chaves de fornecedor.
+
+Foi observado bootstrap AI externo b89899ea… iniciado15:04UTC no SHAe01e6c0c9,
+com fonte repo sem branch e sem domínio público. Fonte/configuração lidas, banco alvo
+comparado em memória ao Members staging. A coordenação não o iniciou nem dá aceite
+antes do CI; etapa2 dos consumidores continua ausente. Não repetir bootstrap de AI
+nem o corte privado de demos por inferência. Próxima publicação reúne111–112 e deve
+passar seus próprios gates. Produção e cobrança real continuam fora do escopo.
+
+
+### Coordenação — lote parental aa31 e composição d308
+
+0ba7c1a2d2 reuniu111/112; aa31bd1f6d chegou no instante do push, foi incorporado
+por merge d3084ab963 e publicado atomicamente em staging/review. A execução global
+e01/47531884326 foi cancelada e depois force-cancelada (job always continuava),
+pois continha a falha nominal de medição reproduzida em PG. Libera d308 sem pular
+seus gates. d308 passou47534690718(5 tipos),47534690646(12SQL) e47534690786(2UI);
+global47534690921 ainda em curso na última conferência.
+
+Frente Aprendizagem corrigiu backendParentCatalog usando OwnIdentity existente;
+front foi entregue à coordenação, que concluiu estados/ID/guard de contrato do pacote.
+Auth+PG10/58 e frontend25/69 repetidos pela Root; GUIDs encerrados. Nova prova de
+headersGateway declarados não é prova JWT/Gateway completa. Comércio assumiu o
+achado independente de namespace dos rascunhos/entregas parentais e seus consumidores,
+sem editar Membersroute ou course-executioncomposição reservadas à primeira frente.
+No controle antigo não se marcou fase ou lote concluído por inferência. O bootstrap
+AI externo e01 foi observado SUCCESS; ainda não é aceite da composição final.
+
+
+### Coordenação — incorporações contínuas e fonte atual dos rascunhos adultos
+
+Orientação da direção: a outra frente continua publicando; incorporar os próximos
+lotes. Root incorporou c44dbec42c e4a2167d920 (oficina online/presencial e salas).
+Não pedir pausa nem declarar aceite por push. d308/global47534690921 terminou com
+falha: ponte Faísca1/299 e duas fixtures Family sem listParentCourses. Correções
+conferidas, sem alterar políticas, prazos ou gates. FAM113/114 congelados separados
+do trabalho ativo115; Auth/PG10/58, frontend25/69 e Members64/429 repetidos pela Root.
+
+FAM115 aprovado pela coordenação: Comércio Core/Members e fechamento legado adulto;
+Aprendizagem BFF privado/3codecs; Root Gateway e UI SID/epoch+inventário real. Plano
+em docs/superpowers/plans/2026-12-05-parent-lesson-current-owned.md. Não criar Auth
+purpose ou ativar canonical. Inventário real readonly confirmou47itens adultos sem
+bindings, incluindo2rascunhos de aula; classificação operacional explícita é gate.
+Nada apagado, enviado, cobrado ou classificado por suposição. Staging executa61,
+AI bootstrap externo executa e01; nenhuma dessas observações aprova o código novo.
+
+
+### Coordenação — qualificação parcial1f e reserva presencial
+
+1f0585101c publicado atomicamente após incorporar os lotes presenciais recebidos.
+Interfaces47542492082 verdes; tipos/SQL/global continuam em curso. A coordenação
+encerrou47538900341 (base4a sem as correções de fixtures já reproduzidas), liberando
+o CI da composição corrigida; nenhum gate virou skip ou sucesso. FAM115 ainda ativo.
+Root reservou ajuste visual116 em lesson-sections, slot live e salas dos três apps:
+aviso presencial compacto, sem moldura/fixação/flutuação; régua adaptativa existente.
+Não disputa autorização/SQL/BFF115 das outras duas frentes. Provas locais verdes
+registradas em achados; sem aceite de oficina, carga ou tablet físico.
+
+
+### Coordenação — FAM115/116 congelados; gravação recebida e reservas117
+
+Root commit77545c2d23 contém UI documental/SID/epoch e presencial compacto; merge
+e4efb7c06b incorporou73c888fd30/ad9c8d4e09. ec004febbd contém37arquivos congelados
+115/Core/Members/BFF e borda/testeCI; fontes117 ficaram fora do commit. Root corrigiu
+também toast tardio confirmado na revisão cruzada, com RED3/3 e GREENwrapper1/1.
+113SQL/UI1f verdes; tipos e global1f falharam pelo null da fixture Pro, porta já
+corrigida em775. Não houve deploy posterior a61c nem corte de emissão privada.
+
+117: Comércio assume Members/live, autoridade atual/guarda, CAS da política vista,
+ordenação de comandos e snapshot imutável; Aprendizagem assume Core/policy helper,
+BFF/UI/eco/TTL e documento SID. Root assume fachada S2S Auth da enumeração existente,
+Coreleaf guarded-profile-discovery e Gateway. Essa enumeração só descobre IDs;
+manage_consents continua fonte canônica por perfil, nunca o pagador ou UUID inferido.
+Reutilizar own_parent_session e GuardianService; nenhum propósito Auth novo.
+FAM115 preserva V1, não30/90adultlesson. Coorte47sem binding e nova continuidade
+comercial continuam gates. Funnelstaging61 foi lido17:10UTC: venda desligada.
+Sem aulas, gravações, cobrança, mensagens ou provedores reais nesta revisão.
+
+### Encerramento solicitado — revisão Família115–121,05/12/2026
+
+A direção pediu concluir o bloco em curso e parar; depois corrigiu o destino para
+staging REMOTA, deixando a staging LOCAL como está. Não mover/renomear/resetar essa
+branch nem incorporar seus lotes inéditos Jornada/Escola. A prévia isolada apresentou
+44 caminhos em conflito (incluindo migrations), sem alterar qualquer árvore.
+
+Root fechou115tipos/fachada/fixture,117autoridade/gravação e complementos119;118
+memória já foi revisado e commitado.120Helpdesk tem37/134PG,121Pensa/Zappy89/654;
+Root repetiu15/61 e fixture2/14. SemnovoAuthpurpose, DDL, inferência real ou ativação.
+As duas frentes encerraram suas reservas; nenhuma tarefa seguinte foi iniciada.
+
+Última composição publicada antes do fechamento:824eef5416; SQL47552816970 passou
+12serviços, incluindo3casos Auth/Members115. Tipos/interface falharam e foram
+ajustados no código, exigindo nova execução. A repetição local Auth115 morreu no
+boot do Hub aos120s antes dos casos; não foi marcada verde nem teve prazo ampliado.
+Último runtime conjunto verificado:61c; sem nova implantação manual pela coordenação.
+
+Integração remota de encerramento recebe também c02a3e6e46 e ancestrais (limpeza das
+gravações/navegação) para preservar o remoto. Não constitui fullreview desses lotes.
+Revisão remanescente da etapa2AI/financeiro/Marketing, CI completo, desempenho,
+aceite operacional e os cortes privados devem ser retomados expressamente depois.
+Relatório e ponto de retomada:docs/implantacao/revisao-familia-2026-12-04/README.md.
+
+Integração de encerramento485f7a3737 preserva policySnapshot e guard de replay117
+junto com purge recebido no remoto. Os três conflitos foram conciliados; fixtures
+novas declaram admissão real antes do ACK e fonte de papel controlada, sem fallback.
+Provas focais18/47Members e12/63Core passaram; SQL da limpeza e CI completos seguem
+pendentes. A branch staging local não foi movida, renomeada, resetada ou mesclada
+pela coordenação. Outras frentes continuam trabalhando nessa branch separadamente.
+
+## Frente Família final (05/12/2026, noite): aviso de coordenação
+
+- **Oficinas da escola (Fase 4 do plano da frente) esperando a junção.** Elas usam o que a Etapa 4
+  publicou na `origin/staging` (venda, grupo, escopo de educador, plano de conteúdo). A `staging`
+  local (`f7cac71985`) está 322 commits atrás da remota e tem 194 próprios. A frente não juntou por
+  conta própria: espera a junção da coordenação, com as migrations renumeradas.
+- **Migrations desta frente na remota:** members `0260_windy_steve_rogers`, `0261_watery_lightspeed`,
+  `0262_hot_king_cobra`, `0263_salty_magik`. Colidem em número com as 0260+ da Escola local. Vale quem
+  publicou primeiro.
+- **Corte do ramo dos pais do Kids, fase 1** (`4a2ec1fa`): saíram do Kids as telas e o BFF da área
+  dos pais, e os endereços antigos levam ao Família. A fase 2 (tipo de sessão `parent`) vem depois
+  das 12 h.
+- **Railway:** `STUDIO_AI_CALLBACK_ORIGINS` (members) precisa incluir a origem do Família.
+
+## Hub, achados 1 e 2 (06/12/2026, frente Família final, origin/staging)
+
+- O Estúdio livre e a oficina gravam quem publicou (`general_content_subjects`, na transação do
+  tópico); o autor do jogo escondido volta a pedir revisão. Detalhe no `packages/hub/CLAUDE.md`.
+- **Migration Hub `0034_general_subjects_studio_backfill` (custom, só dados): COLIDE em número com
+  as Hub 0034 e 0035 `school_hub_origin` da Escola na staging local** (renumeradas na junção de
+  06/12). Vale quem publicou primeiro: na próxima junção, as da Escola passam a 0035 e 0036, com o
+  `when` acima do maior remoto, como na junção anterior.

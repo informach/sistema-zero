@@ -7,7 +7,11 @@ import {
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonVideoToggle } from '@sistemazero/member-shell/components/lesson-video-float'
 import { LiveParticipants } from '@sistemazero/member-shell/components/live/live-participants'
-import { LiveTeacherControls } from '@sistemazero/member-shell/components/live/live-teacher-controls'
+import {
+  LiveTeacherControls,
+  LiveTeacherRoadmap,
+  teacherRoadmapSteps,
+} from '@sistemazero/member-shell/components/live/live-teacher-controls'
 import {
   LiveLessonClosed,
   useLiveLesson,
@@ -15,6 +19,7 @@ import {
 import { useReportActivityExpanded } from '@sistemazero/member-shell/lib/lesson-activity-expansion'
 import { followLiveSection } from '@sistemazero/member-shell/lib/live/journey'
 import type { LiveLessonSlotProps } from '@sistemazero/member-shell/lib/live/lesson-slot'
+import { liveRoomIsOnsite } from '@sistemazero/member-shell/lib/live/onsite'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { KidsLessonCopy } from '../src/components/kids/kids-lesson-copy'
@@ -335,6 +340,87 @@ describe('a professora conduz as partes', () => {
     expect(within(ana!).getByText('Concluiu a parte da turma')).toBeDefined()
     expect(within(bia!).getByText('Parte 1 · Conhecer')).toBeDefined()
     expect(within(bia!).queryByText('Concluiu a parte da turma') === null).toBe(true)
+  })
+})
+
+describe('o encontro presencial na sala da professora (proposta Família, Etapa 4)', () => {
+  const sections = [
+    { id: 'a', title: 'Conhecer' },
+    { id: 'b', title: 'Mover' },
+  ]
+  const now = '2026-10-14T18:00:00.000Z'
+  const hand = (id: string): LiveParticipation => ({
+    learnerId: id,
+    displayName: id,
+    deviceId: `d-${id}`,
+    admission: 'admitted',
+    joinedAt: now,
+    seenAt: now,
+    handAt: now,
+    helpAt: null,
+    microphoneLocked: false,
+    cameraLocked: false,
+    turnGranted: false,
+    muteEpoch: 0,
+  })
+  const onsite = (view: LiveRoomView): LiveRoomView =>
+    ({ ...view, cohort: { deliveryMode: 'onsite' } }) as unknown as LiveRoomView
+
+  test('a régua: sem o campo é online; presencial só com deliveryMode onsite', () => {
+    expect(liveRoomIsOnsite({})).toBe(false)
+    expect(liveRoomIsOnsite({ cohort: {} })).toBe(false)
+    expect(liveRoomIsOnsite({ cohort: { deliveryMode: 'online_live' } })).toBe(false)
+    expect(liveRoomIsOnsite({ cohort: { deliveryMode: 'onsite' } })).toBe(true)
+  })
+
+  test('o roteiro presencial não tem "Revisar a gravação"', () => {
+    expect(teacherRoadmapSteps(false).includes('Revisar a gravação')).toBe(true)
+    expect(teacherRoadmapSteps(true).includes('Revisar a gravação')).toBe(false)
+    expect(teacherRoadmapSteps(true).length).toBe(teacherRoadmapSteps(false).length - 1)
+    render(<LiveTeacherRoadmap room={onsite(room('live', null))} joined />)
+    expect(screen.queryByText('Revisar a gravação') === null).toBe(true)
+  })
+
+  test('sem silenciar, mãos nem "Como a turma fala"; as partes continuam', () => {
+    const props = {
+      busy: false,
+      stale: false,
+      sections,
+      onControl: async () => true,
+    }
+    const live = room('live', { openedIds: ['a'], currentId: 'a' }, [hand('Ana')])
+    const { rerender } = render(<LiveTeacherControls room={live} {...props} />)
+    // O online de sempre tem os controles de voz (a prova de que a ausência abaixo é do modo).
+    expect(screen.queryByRole('button', { name: /Silenciar todos agora/ }) !== null).toBe(true)
+    rerender(<LiveTeacherControls room={onsite(live)} {...props} />)
+    expect(screen.queryByRole('button', { name: /Silenciar todos agora/ }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: /Abaixar todas as mãos/ }) === null).toBe(true)
+    expect(screen.queryByText('Como a turma fala') === null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Próxima parte (2)' }) !== null).toBe(true)
+  })
+
+  test('o cartão da criança: sem vez de falar, silenciar e travas; ver projeto e retirar ficam', () => {
+    const live = onsite(room('live', { openedIds: ['a'], currentId: 'a' }, [hand('Ana')]))
+    render(
+      <LiveParticipants
+        room={live}
+        sections={sections}
+        disabled={false}
+        onControl={async () => true}
+        onObserve={() => {}}
+      />,
+    )
+    const [ana] = screen.getAllByRole('article')
+    for (const name of [
+      'Dar a vez de falar',
+      'Silenciar',
+      'Bloquear microfone',
+      'Pausar câmera',
+      'Abaixar mão',
+    ])
+      expect(within(ana!).queryByRole('button', { name }) === null).toBe(true)
+    expect(within(ana!).queryByRole('button', { name: 'Ver projeto' }) !== null).toBe(true)
+    expect(within(ana!).queryByRole('button', { name: 'Retirar da sala' }) !== null).toBe(true)
   })
 })
 

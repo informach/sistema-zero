@@ -205,6 +205,8 @@ test('cartão da Jornada: a sequência escondida pelos pais tira a frase e a pí
           ranking: true,
           dailyLimitMinutes: null,
           limitWarning: true,
+          liveVoice: true,
+          liveChat: true,
         },
       }}
     />,

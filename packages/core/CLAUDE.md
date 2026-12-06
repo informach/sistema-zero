@@ -1,5 +1,126 @@
 # CLAUDE.md — @sistemazero/core
 
+## Janelas factuais e descoberta parental (revisão117/119,05/12/2026)
+
+`learning-identity/current-actor.ts` prende UTC e relógio monotônico ANTES do RPC.
+Cada fonte reduz o orçamento pela sua duração factual e pelo JWT. O deadline local
+projetado segue para os consumidores SQL; recaptura não renova prazo nem reabre
+negação/expiração. `context.checkedAt` é início local, não carimbo factual do Auth;
+use os frames quando o contrato exigir o instante da fonte.
+
+Leaf `family-identity/guarded-profile-discovery`: diretório privado paginado de IDs,
+com a sessão `own_parent_session` já existente e eco/janela estritos. Descoberta não
+autoriza consentimento; cada perfil exige a guarda atual e `manage_consents`.
+
+
+
+## Gravação do encontro online (proposta Família, Etapa 4, 05/12/2026)
+
+`live/recording-policy.ts` (em `@sistemazero/core/live`): `LiveRecordingPolicy {purpose,
+retentionDays}` (finalidade única `cohort_replay`, "Rever o encontro, só a turma"; prazo
+`LIVE_RECORDING_RETENTION_DAYS_MIN..MAX` = 1..90), `liveRecordingPolicyIssue` (a frase da recusa ou
+`null`), `liveRecordingPolicyOf` (null no presencial ou sem política), `sameLiveRecordingPolicy`
+(false se um lado é null), `LIVE_RECORDING_TERMS_VERSION` + `liveRecordingConsentText` (o texto
+que a família lê; mudar o texto = subir a versão, e as autorizações antigas deixam de valer),
+`liveRecordingConsentValid` (decisão concedida, na versão atual e na MESMA política),
+`liveRecordingGate` (`off | onsite | missing-consent {missing} | allowed`) e
+`liveRecordingRetainUntil`. Contratos: `LiveCohort.recordingPolicy?`, `LiveEnrollment.recordingConsent?`,
+`LiveRoomView.recordingGate?` (só professora) e `recording.retainUntil?`. Teste:
+`tests/live-recording-policy.test.ts`.
+
+## Turma ao vivo online ou presencial (proposta Família, Etapa 4, 05/12/2026)
+
+`live/delivery.ts` (em `@sistemazero/core/live`): `LiveDeliveryMode` = `WorkshopDeliveryMode` de
+`learning-context` (`WORKSHOP_DELIVERY_MODES`/`WorkshopDeliveryModeSchema`, agora a fonte única do
+enum, também usado no `LearningContext` `workshop`). `LiveCohort.deliveryMode?` e
+`LiveCreateCohort.deliveryMode?` (ausente = `online_live`: turma antiga e Admin antigo).
+`liveDeliveryModeOf`, `liveDeliveryUsesMedia` (só online tem transmissão, gravação e verificação
+operacional), `LIVE_CAPACITY_LIMITS` (online 8, presencial 20: referências da decisão preservada 7,
+até a prova de carga; a sala de 40 é do Escola), `liveCapacityIssue` (a frase da recusa) e
+`LIVE_DELIVERY_MODE_LABELS`. Teste: `tests/live-delivery.test.ts`.
+
+## Medição agregada do Jogo de Treino (Etapa 3, 05/12/2026)
+
+`activity-attempts/measurements.ts` (exportado em `@sistemazero/core/activity-attempts`):
+`ActivityMeasurementsCommandSchema` (`{items}`, 1 a 60; rodada `{stepId, afterCompletion, correct, firstTry}`, com
+`firstTry` só junto de `correct`; tempo `{stepId, afterCompletion, seconds}` de 1 a 1800), o recibo `{recorded}` e o
+relatório da equipe (`ActivityMeasurementReportSchema`: `since` + linhas por revisão, variante,
+etapa e "depois de concluir", com `days` = dias com registro, nunca crianças). Sem perfil em
+nenhum dos contratos. `afterCompletion` é obrigatório e declara a fase observada na coleta,
+não o estado na entrega atrasada nem prova de aprendizagem. Perguntas fora do jogo e comparação justa ainda não têm contrato (dependem
+do conteúdo piloto). Teste: `tests/activity-measurements-contract.test.ts`.
+
+## `activity-library`: frases do Contar (Jogo de Treino, Etapa 3, 05/12/2026)
+
+O workspace `reflection` ganhou `statements?` (1 a `ACTIVITY_REFLECTION_STATEMENTS_MAX` = 6 frases
+de até `ACTIVITY_REFLECTION_STATEMENT_MAX` = 160 caracteres, sem repetir): os cartões "Escolha o que
+vale para você" do canvas. Ausente = só o texto livre (o conteúdo publicado antes continua igual).
+A projeção da criança leva o workspace inteiro. O relato continua um só (`statement` até
+`PARTICIPATION_STATEMENT_MAX`): o player junta as frases escolhidas e o texto. Teste:
+`tests/activity-reflection-statements.test.ts`.
+
+## `activity-library`: Estúdio da variante (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`activity-library/studio-config.ts`: `ActivityVariantStudioSchema`, opcional na variante (`studio`),
+estrito: `level` (um de `ACTIVITY_STUDIO_LEVELS`), `allowBlocks` (1–2000, sem repetir, cada um
+aparado com 1–128 caracteres), `allowExtensions` (`StudioCatalogIdSchema`, 1–16, sem repetir) e
+`assembler`. Só vale com projeto base do Estúdio (a recusa aponta `variants.N.studio`) e viaja na
+projeção da criança (`learner.ts`). Não é gabarito: só monta a tela.
+- `ACTIVITY_STUDIO_LEVELS` é CÓPIA de `BLOCK_LEVELS` (o core não importa o Estúdio). O teste
+  `studio/src/core/activityStudioLevels.test.ts` falha se os dois divergirem.
+- ⚠️ Com `allowExtensions` presente, a lista RESTRINGE: projeto base com extensão fora dela não abre
+  no Estúdio. Ela precisa incluir todas as extensões que o projeto de partida já usa.
+Teste: `tests/activity-studio-config.test.ts`.
+
+## `activity-library`: ficha da atividade (nível 0–9, idade sugerida e áreas; Etapa 3, 05/12/2026)
+
+`activity-library/record.ts` (estudo "Jogos que a criança constrói", seção 6; proposta: "a autoria
+permite níveis, faixas etárias sugeridas… Idade não é diagnóstico nem bloqueio automático").
+- **Nível preso à BNCC, não à idade**: `ACTIVITY_LEVELS` (0 = Educação Infantil, 1–9 = 1º a 9º
+  ano), `ActivityLevelRangeSchema` (`{from,to}`, um nível ou faixa contínua como "0–1"). Idade
+  sugerida 3–17 (`ActivitySuggestedAgesSchema`, opcional na ficha).
+- **Áreas**: `ACTIVITY_AREAS` (8 de Pensamento Computacional, 10 de Matemática); `primaryArea` e até
+  2 `secondaryAreas` de qualquer disciplina, sem repetir. ⚠️ Revisões publicadas guardam os ids: o
+  catálogo só CRESCE, nunca retira nem renomeia id (a revisão antiga deixaria de ser lida).
+- `content.record` é OPCIONAL (`ActivityRecordSchema`): revisões de antes continuam válidas, sem
+  nível. No rascunho (`ActivityDraftRecordSchema`) a área principal pode ser `null`; a prévia
+  (`publication-readiness`) aponta `SCHEMA_INVALID` em `['record','primaryArea']`.
+- Referência curricular ganhou `practice?: 'playing' | 'building'` ("praticado ao jogar" ×
+  "exercitado ao construir").
+- **Projeções**: a criança (`toLearnerActivityContent`) e o catálogo (`ActivityCatalogueItemSchema`)
+  recebem SÓ `levels` (ou `null`): nunca idade nem áreas. O guia de mediação recebe
+  `record: ActivityRecordViewSchema | null` (`toActivityRecordView`: rótulo do nível, referência
+  BNCC, idade como sugestão, áreas com nome e disciplina) e `practice` (ou `null`) em cada
+  referência. Rótulos: `activityLevelsLabel` ("Nível 2", "Níveis 0 a 1"),
+  `activityLevelsReference` ("2º ano"), `activitySuggestedAgesLabel`.
+- Nada aqui decide acesso, licença ou começo: nenhum nível trava.
+- Teste: `tests/activity-record.test.ts`.
+
+
+## `activity-library`: conferência automática por objetivo do Estúdio (P1-11 F3, 05/12/2026)
+
+`activity-library/studio-objectives.ts`: o critério `native_check` aponta, pelo `ruleRef`
+`studio-objective:<id>` (`studioObjectiveRuleRef`, `parseStudioObjectiveRuleRef`), para um
+objetivo guardado na VARIANTE (`ActivityVariantSchema.studioObjectives`, opcional: revisão antiga
+continua lendo). O formato é o dos objetivos das aulas (`SectionJavaScriptProjectCheck`, validado
+por `isSectionCompletion`; só JavaScript, até `ACTIVITY_STUDIO_OBJECTIVES_MAX` 20, ids únicos).
+`resolveActivityStudioObjective(content, {variantId, criterionId, ruleRef})` é a régua do servidor
+(congelada; `null` quando não casa; `optional` não vale: o critério decide).
+`studioObjectiveAssociationIssues` alimenta o `diagnoseActivityDraft` com o código novo
+`RULE_REF_UNRESOLVED` (critério fora da convenção, conferência fora de projeto do Estúdio,
+variante sem o objetivo, uma falta por variante). ⚠️ Os objetivos são gabarito: a projeção da
+criança (`toLearnerActivityContent`) e o guia de mediação são listas de permitidos e não os levam.
+Teste: `tests/activity-studio-objectives.test.ts`.
+
+## `activity-guidance`: "Experimentar como adulto" (proposta Família, Etapa 3, 05/12/2026)
+
+`OpenGuardianActivityDemoCommandSchema` (`{operationId, revisionId, variantId?}`, a variante `null`
+por padrão = a primeira versão para casa), `GuardianActivityDemoSchema` (a demonstração: ids,
+`revisionCurrent`, o conteúdo da criança da variante e `steps[]` com `kind`
+project|playtest|reflection, `projectStepId` e `latestRevision`) e `activityDemoProjectKey(demo,
+etapa, sha)` (a chave do projeto no R2 privado, nunca escolhida pelo navegador).
+`ACTIVITY_ATTEMPT_ERROR_STATUS` ganhou `ACTIVITY_DEMO_NOT_FOUND` (404).
+
 ## `activity-guidance`: guia de mediação e sugestões (proposta Família, Etapa 3, 05/12/2026)
 
 Subpath novo `@sistemazero/core/activity-guidance`: `SuggestActivityCommandSchema`
@@ -67,6 +188,17 @@ Pix ou cartão tokenizado), `FamilyAccountSubscribeStatusRequestSchema` (`{order
 pagador e o cartão do pedido familiar são `FamilyOrderPayerSchema` e `FamilyOrderCardSchema` (os
 limites do Payments; o funil usa os mesmos), e `FAMILY_ORDER_CHARGE_STATES` os estados da cobrança.
 `FAMILY_COURSE_CREDIT_REFUSALS` é a lista dos motivos (o tipo `FamilyCourseCreditRefusal` sai dela).
+Biblioteca avulsa (05/12/2026, "avulsos para não assinantes"): `FamilyLibraryOfferListSchema`
+(Catalog → funil, página `{items, hasMore, nextCursor}` com `mensal`/`anual` como `{priceCents}`
+ou `null`), `FamilyLibraryOfferPageQuerySchema` (`{limit?, q?, after?}`, padrão 20/máximo 50 por
+página, sem teto global), `FamilyLibraryOfferLookup*Schema` (ID+slug e eco exato),
+`FamilyAccountLibraryOffersViewSchema` (funil → Família, `{includedInSubscription, items,
+hasMore, nextCursor}`: com o catálogo inteiro pela assinatura a lista vem vazia e sem
+continuação). Cursor Catalog vincula a busca; o da Conta vincula também conta+família atuais,
+sem conceder acesso. Página vazia com continuação é válida. `FamilyAccountLibraryQuoteRequestSchema`
+(`{libraryId, slug, plano}`) e `FamilyAccountLibraryQuoteViewSchema` (UMA parte com termos,
+garantia e meios). O pedido e o acompanhamento são os da assinatura pela conta, com
+`courseCredit: null`.
 
 ## Saída antecipada e devolução por componente: contratos (proposta Família, 04/12/2026)
 

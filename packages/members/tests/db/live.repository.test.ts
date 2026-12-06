@@ -14,6 +14,7 @@ import { purgeLiveAccount } from '../../src/infrastructure/persistence/drizzle/l
 import { DrizzleLiveWorkspaceRepository } from '../../src/infrastructure/persistence/drizzle/live-workspace.repository'
 import { accountDeletionFences } from '../../src/infrastructure/persistence/drizzle/schema'
 import { InMemoryLiveCourses } from '../fakes/live-in-memory'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 import { persistLiveCourse } from './live-course-rows'
 import { prepareTestDatabase } from './test-database'
 
@@ -239,7 +240,7 @@ describe.skipIf(!databaseUrl)('Oficinas no PostgreSQL real', () => {
   })
 
   test('posição de replay persiste por perfil, aula e versão; nova instância recupera o dado', async () => {
-    const { service, actor, cohort, session } = await setup(2)
+    const { service, actor, cohort, session, repository } = await setup(2)
     const child: LiveActor = {
       id: randomUUID(),
       accountId: randomUUID(),
@@ -253,6 +254,11 @@ describe.skipIf(!databaseUrl)('Oficinas no PostgreSQL real', () => {
         learnerId: learner.id,
         learnerName: learner.name,
       })
+    await syntheticRecordingAdmission(
+      repository,
+      session.occurrenceId,
+      new Date('2026-11-07T17:00:00Z'),
+    )
     const recording = await service.setRecordingState(session.occurrenceId, {
       state: 'review',
       storageKey: `live/recordings/${session.occurrenceId}/replay.webm`,

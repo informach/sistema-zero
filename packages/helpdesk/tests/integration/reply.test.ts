@@ -429,7 +429,7 @@ describe('responder ticket do PORTAL (sem Gmail)', () => {
         variables: {
           saudacao: 'Olá, Maria!',
           assunto: 'Ajuda com acesso',
-          link: `${TEST_PORTAL_URLS.kids}/pais/ajuda/atendimento`,
+          link: `${TEST_PORTAL_URLS.adult}/ajuda`,
         },
         idempotencyKey: `helpdesk-reply:${body.message.id}`,
       },

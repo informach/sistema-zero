@@ -13,7 +13,10 @@ export interface WelcomeEmailDeps {
   gateway: GatewayClient
   /** Base do app do aluno ADULTO (link de definir senha) — funil `pro/*`. */
   communityUrl: string
-  /** Base do app KIDS — funil `kids/*`. Ausente → cai no `communityUrl` (compat). */
+  /**
+   * Base do app KIDS. Ignorada desde o corte da área dos pais (fase 2, 06/12/2026): o e-mail do
+   * funil kids vai ao responsável, no Família. Sai junto com os chamadores na limpeza.
+   */
   kidsCommunityUrl?: string
   /** One-shot atômico do welcome (claim) + liberação quando NADA foi emitido. */
   repo: Pick<FunnelRepo, 'claimWelcome' | 'releaseWelcome' | 'paymentContext'>
@@ -29,7 +32,7 @@ export interface WelcomeEmailDeps {
  * - **RECORRENTE** (`buyerIsNew === false`): já tem credenciais — NÃO recebe link
  *   de senha (seria confuso). Recebe um aviso de "novo acesso liberado" — template
  *   `new-access`, link `…/cursos` (sem token); no funil kids, `kids-new-access` com
- *   link `…/login/responsavel` (a criança entra pelo computador autorizado).
+ *   link `…/minha-familia` do Família (a criança entra pelo computador autorizado).
  * `buyerIsNew` nulo = comprador ainda não registrado no IdP → nada a notificar.
  * As chaves `kids-*` caem na chave antiga se o Messaging ainda não as tiver
  * (`LEGACY_TEMPLATE_KEYS`).
@@ -62,9 +65,10 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
       if (!(await deps.repo.claimWelcome(lead.id, new Date()))) return
 
       const { firstName } = splitName(lead.nome)
-      // Funil kids → app KIDS; senão o adulto. A chave do lead é `audience/produto`.
+      // A chave do lead é `audience/produto`. O e-mail do funil kids vai ao responsável, e a área
+      // dos pais mora no Família (corte, fase 2): os dois funis levam ao Família (`communityUrl`).
       const isKids = lead.funnel?.startsWith('kids/') === true
-      const baseUrl = isKids ? (deps.kidsCommunityUrl ?? deps.communityUrl) : deps.communityUrl
+      const baseUrl = deps.communityUrl
       let challengeAccess: { expiresAtLabel: string } | null = null
       try {
         challengeAccess = await resolveChallengeAccess(deps.repo, lead)
@@ -102,7 +106,7 @@ export function makeSendWelcome(deps: WelcomeEmailDeps): (lead: Lead) => Promise
           'Crie sua senha e entre como responsável. Na Área dos pais, clique em Adicionar criança, preencha os dados e clique em Salvar. Na página da criança, clique em Autorizar aparelho para liberar o computador dela. Nesse computador, se aparecer Quem vai entrar?, ela clica em Eu sou criador(a) e entra no próprio perfil.'
       } else {
         templateKey = isKids ? 'kids-new-access' : 'new-access'
-        link = `${baseUrl}${isKids ? '/login/responsavel' : '/cursos'}`
+        link = `${baseUrl}${isKids ? '/minha-familia' : '/cursos'}`
         keyPrefix = 'new-access'
         action = 'Abrir a área dos pais'
         guidance =

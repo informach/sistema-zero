@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { liveRevisionWrittenWithHelp } from '@sistemazero/core/live'
 import { studioSourceAtPath, studioSourceSha256 } from '@sistemazero/core/studio/code-anchor'
 import {
   studioProjectContinuityIssue,
@@ -244,6 +245,7 @@ test('even the current writer cannot change the workspace language, kind or runt
 function setup(
   continuation = false,
   recording?: { confirmPaused(occurrenceId: string): Promise<void> },
+  homeCopies?: ConstructorParameters<typeof LiveWorkspaceService>[7],
 ) {
   let now = new Date('2026-11-07T17:30:00Z')
   const child: LiveActor = { id: ids.child, accountId: ids.account, name: 'Alice', staff: false }
@@ -436,6 +438,9 @@ function setup(
         return continuation
       },
     },
+    undefined,
+    undefined,
+    homeCopies,
   )
   return {
     service,
@@ -452,6 +457,25 @@ function setup(
     },
   }
 }
+
+describe('escopo da educadora no projeto (Etapa 4, decisão 11)', () => {
+  test('quem só conduz não pede para ajudar; com a ação "ajudar", pede', async () => {
+    const { service, child, teacher, context } = setup()
+    const opened = await service.openForBlock(child, ids.session, ids.block, ids.child)
+    ;(context.aggregate.cohort as { educatorScopes?: unknown }).educatorScopes = {
+      [ids.teacher]: { role: 'professor', actions: ['conduct'], validUntil: null },
+    }
+    await expect(service.requestAssistance(teacher, opened.id)).rejects.toBeInstanceOf(
+      LiveAccessError,
+    )
+    ;(context.aggregate.cohort as { educatorScopes?: unknown }).educatorScopes = {
+      [ids.teacher]: { role: 'monitor', actions: ['assist'], validUntil: null },
+    }
+    expect((await service.requestAssistance(teacher, opened.id)).assistance?.status).toBe(
+      'requested',
+    )
+  })
+})
 
 describe('live project writer ownership', () => {
   test('declining a pending request preserves the child writer and pending commit epoch', async () => {
@@ -706,6 +730,39 @@ describe('live project writer ownership', () => {
     workspace = await service.acknowledgeReturn(child, workspace.id, workspace.revision, ids.device)
     expect(workspace.writerId).toBe(ids.child)
     expect(workspace.assistance).toBeNull()
+    // A ajuda fica registrada: quem operou, entre quais versões e como terminou (decisão 13).
+    expect(workspace.assistanceLog).toEqual([
+      expect.objectContaining({
+        teacherId: ids.teacher,
+        fromRevision: 1,
+        toRevision: workspace.revision,
+        outcome: 'returned',
+        acceptedAt: expect.any(String),
+      }),
+    ])
+    const [record] = workspace.assistanceLog!
+    expect(liveRevisionWrittenWithHelp(workspace.assistanceLog, workspace.revision)?.id).toBe(
+      record!.id,
+    )
+    expect(liveRevisionWrittenWithHelp(workspace.assistanceLog, 1)).toBeNull()
+  })
+  test('pedido recusado não entra no histórico; ajuda retomada pela criança entra', async () => {
+    const { service, child, teacher } = setup()
+    let workspace = await service.openForBlock(child, ids.session, ids.block, ids.child)
+    workspace = await service.claim(child, workspace.id, ids.device, false)
+    workspace = await service.requestAssistance(teacher, workspace.id)
+    workspace = await service.revoke(child, workspace.id, ids.device)
+    expect(workspace.assistanceLog ?? []).toEqual([])
+    workspace = await service.requestAssistance(teacher, workspace.id)
+    workspace = await service.acceptAssistance(child, workspace.id, workspace.assistance!.id, {
+      deviceId: ids.device,
+      writerEpoch: workspace.writerEpoch,
+      expectedRevision: workspace.revision,
+      mutationId: crypto.randomUUID(),
+      project: workspace.project,
+    })
+    workspace = await service.revoke(child, workspace.id, ids.device)
+    expect(workspace.assistanceLog?.map((item) => item.outcome)).toEqual(['revoked'])
   })
   test('failed recording does not authorize a handoff', async () => {
     const { service, child, teacher, context } = setup()
@@ -884,4 +941,42 @@ test('the chain of the block makes one project across lessons, each with its own
   await expect(
     service.openForBlock({ ...child, accountId: crypto.randomUUID() }, second.id, block.blockId),
   ).rejects.toThrow()
+})
+
+describe('item 10: projeto de casa', () => {
+  test('a primeira abertura parte da cópia de casa no mesmo ambiente, com a origem; depois o trabalho manda', async () => {
+    const base = { ...documentFixture('javascript', 'classic'), assets: [] }
+    const home = { ...base, name: 'Meu jogo de casa', assets: [] }
+    const keys: string[] = []
+    const { service, child, blocks } = setup(false, undefined, {
+      seed: async (_enrollment, projectKey) => {
+        keys.push(projectKey)
+        return { project: home, provenance: { name: 'Meu jogo de casa', acceptedAt: 'ontem' } }
+      },
+      provenanceFor: () => ({ name: 'Meu jogo de casa', acceptedAt: 'ontem' }),
+    })
+    blocks.get(`${ids.lesson}:${ids.block}`)!.initialProject = base
+    const opened = await service.openForBlock(child, ids.session, ids.block)
+    expect(opened.project).toEqual({ ...home, id: opened.id })
+    expect(opened.homeCopy).toEqual({ name: 'Meu jogo de casa', acceptedAt: 'ontem' })
+    expect(keys).toEqual([`course:${ids.course}:block:${ids.block}`])
+    // Reaberto, o projeto já existe: a cópia não é lida de novo.
+    await service.openForBlock(child, ids.session, ids.block)
+    expect(keys).toHaveLength(1)
+  })
+
+  test('cópia de outro ambiente nunca vira projeto: a sala usa a semente do bloco', async () => {
+    const base = { ...documentFixture('javascript', 'classic'), assets: [] }
+    const { service, child, blocks } = setup(false, undefined, {
+      seed: async () => ({
+        project: { ...documentFixture('python', 'pro'), assets: [] },
+        provenance: { name: 'Python', acceptedAt: 'ontem' },
+      }),
+      provenanceFor: () => null,
+    })
+    blocks.get(`${ids.lesson}:${ids.block}`)!.initialProject = base
+    const opened = await service.openForBlock(child, ids.session, ids.block)
+    expect(opened.project).toEqual({ ...base, id: opened.id })
+    expect(opened.homeCopy).toBeNull()
+  })
 })

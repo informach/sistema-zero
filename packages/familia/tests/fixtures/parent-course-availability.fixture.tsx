@@ -1,0 +1,103 @@
+import { beforeEach, expect, mock, test } from 'bun:test'
+import { renderToStaticMarkup } from 'react-dom/server'
+
+mock.module('server-only', () => ({}))
+// A página do pacote leva o botão de compra (useRouter): o dublê espalha o módulo de verdade.
+const realNavigation = await import('next/navigation')
+mock.module('next/navigation', () => ({
+  ...realNavigation,
+  redirect(path: string) {
+    throw new Error(`redirect:${path}`)
+  },
+}))
+let parentStatus = 503,
+  adultStatus = 200
+let adultMalformed = false
+let parentHasCourse = false
+beforeEach(() => {
+  parentStatus = 503
+  adultStatus = 200
+  adultMalformed = false
+  parentHasCourse = false
+})
+mock.module('@/server/members', () => ({
+  listMyCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
+  listParentCourses: async () => ({
+    status: parentStatus,
+    body: { viewMode: 'study', courses: [] },
+  }),
+  listCatalog: async () => ({ status: adultStatus, body: adultMalformed ? {} : { courses: [] } }),
+  listParentCatalog: async () => ({
+    status: parentStatus,
+    body: {
+      courses: parentHasCourse
+        ? [
+            {
+              courseId: 'parent-course',
+              courseSlug: 'para-pais',
+              title: 'Curso disponível para pais',
+            },
+          ]
+        : [],
+    },
+  }),
+  listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
+  listPublishedTracksReadonly: async () => [],
+  // A venda avulsa do curso para pais (sem `salesOfferRef` nestes cenários).
+  getSaleOfferReadonly: async () => null,
+}))
+mock.module('@/components/familia/learn/learn-catalog', () => ({
+  LearnCatalog: () => <div>Catálogo disponível</div>,
+}))
+mock.module('@/server/creative-tools', () => ({
+  getCreativeToolsState: async () => {
+    throw new Error('sem ferramenta neste cenário')
+  },
+}))
+mock.module('@/server/family-course-credits-routes', () => ({
+  readOwnCourseCredits: async () => null,
+}))
+mock.module('@/server/shell', () => ({ shell: { hub: { getSpaceReadonly: async () => null } } }))
+const aprender = (await import('../../src/app/(app)/aprender/page')).default
+const pacote = (await import('../../src/app/(app)/pacote/page')).default
+
+test('catálogo adulto vazio e fonte parental fora não anuncia catálogo vazio', async () => {
+  parentStatus = 503
+  const html = renderToStaticMarkup(await aprender())
+  expect(html).toContain('Cursos para pais indisponíveis agora.')
+  expect(html).not.toContain('Nenhum curso publicado ainda.')
+})
+test('vazio só é mostrado com as duas fontes disponíveis', async () => {
+  parentStatus = 200
+  expect(renderToStaticMarkup(await aprender())).toContain('Nenhum curso publicado ainda.')
+})
+test('pacote não anuncia bloqueio comercial enquanto acesso do curso é desconhecido', async () => {
+  parentStatus = 503
+  await expect(
+    pacote({ searchParams: Promise.resolve({ curso: 'curso-parental' }) }),
+  ).rejects.toThrow('consultar o acesso deste curso')
+  parentStatus = 200
+  adultStatus = 503
+  await expect(
+    pacote({ searchParams: Promise.resolve({ curso: 'curso-adulto' }) }),
+  ).rejects.toThrow('consultar o acesso deste curso')
+})
+
+test('parental disponível continua visível quando o catálogo adulto falha', async () => {
+  adultStatus = 503
+  parentStatus = 200
+  parentHasCourse = true
+  const html = renderToStaticMarkup(await aprender())
+  expect(html).toContain('Catálogo indisponível agora.')
+  expect(html).toContain('Catálogo disponível')
+  expect(html).not.toContain('Cursos para pais indisponíveis agora.')
+  expect(html).not.toContain('Nenhum curso publicado ainda.')
+})
+
+test('pacote recusa contrato incompleto como indisponibilidade explícita', async () => {
+  parentStatus = 200
+  adultMalformed = true
+  await expect(pacote({ searchParams: Promise.resolve({ curso: 'curso' }) })).rejects.toThrow(
+    'consultar o acesso deste curso',
+  )
+})

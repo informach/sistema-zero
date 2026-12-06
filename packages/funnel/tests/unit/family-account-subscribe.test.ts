@@ -142,8 +142,17 @@ function setup(
         asked.push(['coverage', input])
         return coverage
       },
+      async canSelectProfiles() {
+        throw new Error('Perfis fora desta prova.')
+      },
     },
     catalog: {
+      async libraryOffer() {
+        throw new Error('Consulta pontual fora desta prova.')
+      },
+      async libraryOffers() {
+        throw new Error('Vitrine fora desta prova.')
+      },
       async offerId(code) {
         asked.push(['offer', code])
         return code.startsWith('perfil-extra') ? extraOffer : baseOffer
@@ -177,6 +186,12 @@ function setup(
         asked.push(['create', input])
         attempts += 1
         return options.create ? options.create(input, attempts) : (options.view ?? orderView())
+      },
+      async createWorkshopForAccount() {
+        throw new Error('Ingresso fora desta prova.')
+      },
+      async createWorkshopGroupForAccount() {
+        throw new Error('Turma exclusiva fora desta prova.')
       },
       async status(id, order) {
         asked.push(['status', id, order])
@@ -941,5 +956,49 @@ describe('assinatura pela conta: o pacote no Catalog pelo Gateway', () => {
     )
     expect(other).toBeInstanceOf(FamilyOrderValidationError)
     expect((other as Error).message).toBe('Pedido recusado.')
+  })
+
+  test('a vitrine das bibliotecas: lista conferida; venda desligada, como não disponível', async () => {
+    const libraryId = randomUUID()
+    const list = {
+      hasMore: false,
+      nextCursor: null,
+      items: [
+        {
+          libraryId,
+          slug: 'school',
+          title: 'Atividades escolares',
+          mensal: { priceCents: 1990 },
+          anual: null,
+        },
+      ],
+    }
+    const { adapter, calls } = catalog(() => [200, list])
+    expect(await adapter.libraryOffers({ limit: 20 })).toEqual(list)
+    expect(calls).toEqual(['http://gateway.test/catalog/internal/family-prices/libraries'])
+    expect(
+      await catalog(() => [
+        200,
+        { items: [], hasMore: false, nextCursor: null },
+      ]).adapter.libraryOffers({ limit: 20 }),
+    ).toEqual({ items: [], hasMore: false, nextCursor: null })
+    for (const errorCode of ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE']) {
+      const closed = await failure(
+        catalog(() => [409, { error: { code: errorCode, message: 'x' } }]).adapter.libraryOffers({
+          limit: 20,
+        }),
+      )
+      expect(closed).toBeInstanceOf(FamilyOrderConflictError)
+      expect((closed as Error).message).toBe(FAMILY_PACKAGE_UNAVAILABLE)
+    }
+    for (const [status, body] of [
+      [200, { items: [{ ...list.items[0], libraryId: 'x' }] }],
+      [200, { items: [list.items[0], list.items[0]] }],
+      [200, {}],
+      [503, {}],
+    ] as const)
+      expect(
+        await failure(catalog(() => [status, body]).adapter.libraryOffers({ limit: 20 })),
+      ).toBeInstanceOf(OrderDependencyUnavailableError)
   })
 })

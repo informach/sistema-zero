@@ -175,6 +175,7 @@ function TeacherLesson({
           lessonTitle={lesson.title}
           kids={kids}
           stage={slot.stage}
+          stageLayout={slot.stageLayout}
           sectionControl={slot.sectionControl}
           onSectionChange={({ sectionId: id }) => {
             setSectionId(id || null)

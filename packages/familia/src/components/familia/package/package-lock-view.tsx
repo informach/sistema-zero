@@ -1,4 +1,6 @@
+import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import { FAMILY_PACKAGE_BOARD_TEXT } from '@sistemazero/core/family-commerce'
+import { CommercePurchaseButton } from '@sistemazero/member-shell/components/commerce/commerce-card'
 import { ArrowRight, Check, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
@@ -18,6 +20,15 @@ export interface PackageLockViewProps {
   back: CourseBackLink
   /** O atalho "Mural do meu curso": avulso com o Mural incluído e aberto no hub. */
   muralShortcut: boolean
+  /**
+   * O curso para pais à venda sozinho (#32): a oferta de venda do curso (`salesOfferRef`), comprada
+   * aqui mesmo pelo mini checkout. `null` sem compra própria.
+   */
+  courseOffer?: {
+    offer: CommerceCatalogOffer
+    courseSlug: string
+    coverImageUrl: string | null
+  } | null
 }
 
 /**
@@ -34,6 +45,7 @@ export function PackageLockView({
   credit,
   back,
   muralShortcut,
+  courseOffer = null,
 }: PackageLockViewProps) {
   return (
     <>
@@ -98,6 +110,32 @@ export function PackageLockView({
             </Link>
           </div>
         </section>
+        {courseOffer && courseTitle ? (
+          <section
+            aria-labelledby="curso-avulso"
+            className="sz-card flex flex-col items-start gap-3 p-6"
+          >
+            <h2 id="curso-avulso" className="sz-h3">
+              Só este curso
+            </h2>
+            <p className="m-0 text-muted-foreground">
+              {courseTitle} sem assinar o pacote. Quem assina o pacote já tem este curso.
+            </p>
+            <CommercePurchaseButton
+              origin={{ kind: 'offer', offerRef: courseOffer.offer.slug }}
+              offer={courseOffer.offer}
+              label="Comprar este curso"
+              place="curso-fechado"
+              imageUrl={courseOffer.coverImageUrl ?? undefined}
+              className="sz-btn"
+              next={{
+                href: `/cursos/${encodeURIComponent(courseOffer.courseSlug)}`,
+                label: 'Começar o curso',
+                text: `${courseTitle} já está em Aprender, na prateleira Para pais.`,
+              }}
+            />
+          </section>
+        ) : null}
         {muralShortcut || courseSalesUrl ? (
           <section aria-label="Outros caminhos" className="flex flex-col gap-3">
             {muralShortcut ? (

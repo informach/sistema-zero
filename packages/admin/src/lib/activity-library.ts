@@ -2,6 +2,7 @@ import type {
   ActivityDraftContent,
   ActivityMaterialAudience,
   ActivityPublicationIssue,
+  ActivityStudioLevel,
   EditorialCriterionObservation,
 } from '@sistemazero/core/activity-library'
 
@@ -99,6 +100,7 @@ export const ISSUE_CODE_LABELS: Record<string, string> = {
   SOLUTION_REQUIRED: 'Falta a solução',
   GUIDE_REQUIRED: 'Falta o guia',
   CURRICULAR_REFERENCE_REQUIRED: 'Falta a referência curricular',
+  RULE_REF_UNRESOLVED: 'Conferência automática sem objetivo',
   SCHEMA_INVALID: 'Campo incompleto',
   REVIEW_CRITERIA_MISMATCH: 'Revisão não confere com os critérios',
   BASELINE_ALREADY_SATISFIES: 'O projeto base já cumpre tudo',
@@ -125,6 +127,10 @@ const PATH_LABELS: Record<string, string> = {
   scope: 'alcance',
   verification: 'conferência',
   ruleRef: 'regra',
+  studioObjectives: 'objetivos do Estúdio',
+  studio: 'Estúdio da variante',
+  allowBlocks: 'blocos à vista',
+  allowExtensions: 'extensões permitidas',
   requiresAuthorialChange: 'mudança autoral',
   skillsPracticed: 'habilidades',
   curricularReferences: 'referência curricular',
@@ -147,6 +153,14 @@ const PATH_LABELS: Record<string, string> = {
   learnerDocument: 'documento da criança',
   workspace: 'espaço de trabalho',
   assets: 'materiais da etapa',
+  record: 'ficha',
+  levels: 'níveis',
+  suggestedAges: 'idade sugerida',
+  primaryArea: 'área principal',
+  secondaryAreas: 'área secundária',
+  practice: 'onde se pratica',
+  from: 'início',
+  to: 'fim',
 }
 
 /** `['variants', 0, 'steps', 1, 'learnerDocument']` → "variante 1 › etapa 2 › documento da criança". */
@@ -209,6 +223,22 @@ export type EditableVariant = EditableDraft['variants'][number]
 export type EditableStep = EditableVariant['steps'][number]
 
 export const newRequestId = (): string => crypto.randomUUID()
+
+export type EditableRecord = NonNullable<EditableDraft['record']>
+
+/**
+ * Ficha nova: nível 0, sem idade e sem área. A área principal fica para a equipe escolher (a
+ * prévia aponta a falta); nível e idade nunca travam nada para a criança.
+ */
+export function newActivityRecord(): EditableRecord {
+  return { levels: { from: 0, to: 0 }, suggestedAges: null, primaryArea: null, secondaryAreas: [] }
+}
+
+/** Onde o código curricular é exercitado (estudo, seção 6). */
+export const PRACTICE_LABELS = {
+  playing: 'Praticado ao jogar',
+  building: 'Exercitado ao construir',
+} as const
 
 export function editableDraft(content: ActivityDraftContent): EditableDraft {
   return structuredClone(content) as EditableDraft
@@ -395,4 +425,40 @@ export function curriculumFrameworkProblem(value: string): string | undefined {
   return /\s/.test(value.trim())
     ? 'Sem espaços no nome do currículo (por exemplo, BNCC ou BNCC-2018).'
     : undefined
+}
+
+/** Rótulo de cada degrau da paleta do Estúdio (o `Record` reprova degrau novo sem nome). */
+export const ACTIVITY_STUDIO_LEVEL_LABELS: Record<ActivityStudioLevel, string> = {
+  'iniciante-2d': 'Iniciante 2D',
+  'iniciante-3d': 'Iniciante 3D',
+  'intermediario-2d': 'Intermediário 2D',
+  'intermediario-3d': 'Intermediário 3D',
+  'avancado-2d': 'Avançado 2D',
+  'avancado-3d': 'Avançado 3D',
+}
+
+export type EditableVariantStudio = NonNullable<EditableVariant['studio']>
+type MutableVariantStudio = {
+  level?: ActivityStudioLevel
+  allowBlocks?: string[]
+  allowExtensions?: string[]
+  assembler?: boolean
+}
+
+/**
+ * Aplica uma mudança ao Estúdio da variante e devolve o campo como ele deve ser guardado: lista
+ * vazia, degrau "paleta inteira" e montador desligado saem; sem nada, o campo some (`undefined`),
+ * e o Estúdio abre como antes.
+ */
+export function changeVariantStudio(
+  current: EditableVariantStudio | undefined,
+  change: Partial<MutableVariantStudio>,
+): EditableVariantStudio | undefined {
+  const merged = { ...current, ...change }
+  const next: MutableVariantStudio = {}
+  if (merged.level) next.level = merged.level
+  if (merged.allowBlocks?.length) next.allowBlocks = [...merged.allowBlocks]
+  if (merged.allowExtensions?.length) next.allowExtensions = [...merged.allowExtensions]
+  if (merged.assembler) next.assembler = true
+  return Object.keys(next).length ? (next as EditableVariantStudio) : undefined
 }

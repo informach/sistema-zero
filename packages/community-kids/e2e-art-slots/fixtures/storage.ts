@@ -8,6 +8,9 @@ import { PintaLessonSourceService } from '../../../members/src/application/learn
 mock.module('server-only', () => ({}))
 const { createMembersClient } = await import('../../../member-shell/src/server/clients')
 const { createCreationsRoutes } = await import('../../../member-shell/src/routes/creations')
+const { createCurrentOwnedLessonAccess } = await import(
+  '../../../member-shell/src/routes/current-owned-lesson-creations'
+)
 const { createPintaLessonDraftCommit } = await import(
   '../../../member-shell/src/routes/pinta-lesson-draft'
 )
@@ -26,6 +29,11 @@ export function createArtSlotsStorage(
   modelBytes: (key: string) => Uint8Array | undefined,
 ) {
   const files = new Map<string, Uint8Array>()
+  const identity = Object.freeze({
+    accountId: userId,
+    sessionId: '7c1b8f0e-5d2a-4e63-9b7a-2f4d6c8e0a13',
+    sessionExpiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+  })
   const puts = new Map<string, number>()
   const objects = Bun.serve({
     hostname: '127.0.0.1',
@@ -45,6 +53,7 @@ export function createArtSlotsStorage(
   const sign = async (key: string) => 'https://art-slots-storage.test/fixture-storage/' + key
   return {
     source,
+    identity,
     connect(app: App) {
       const forward = async (path: string, opts: CallOpts = {}, consumer?: string) => {
         const url = new URL(path, 'http://localhost')
@@ -83,20 +92,23 @@ export function createArtSlotsStorage(
             lastName: '',
             role: 'customer',
             status: 'active',
-            regularSessionId: '7c1b8f0e-5d2a-4e63-9b7a-2f4d6c8e0a13',
-            sessionExpiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+            regularSessionId: identity.sessionId,
+            sessionExpiresAt: identity.sessionExpiresAt,
           }) as SessionUser,
       } as SessionModule
       const members = createMembersClient(gateway, { audience: 'adult' })
+      const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
       const creations = createCreationsRoutes({
         session,
         members,
+        currentOwnedLesson,
         defer: (work) => {
           void work()
         },
         pintaLessonDraftCommit: createPintaLessonDraftCommit({
           session,
           gateway,
+          currentOwnedLesson,
           storage: {
             open: async (key) => {
               const bytes = files.get(key)
@@ -181,7 +193,7 @@ export function createArtSlotsStorage(
           ).GET(request, context)
         }
         const creation =
-          /^\/api\/creations\/(lesson-pinta|lesson-studio)\/([^/]+)\/(upload|commit|download)$/.exec(
+          /^\/api\/creations\/(lesson-pinta|lesson-studio|lesson-molda)\/([^/]+)\/(upload|commit|download)$/.exec(
             path,
           )
         if (!creation) return null

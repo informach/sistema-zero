@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { AUTH_CARD } from '@/components/kids/auth-card'
+import { familiaHref } from '@/server/familia-url'
 
 /** Cada pergunta com alvo de toque de 44px; o marcador nativo do `<details>` continua. */
 const SUMMARY = 'min-h-11 cursor-pointer py-2.5 font-bold'
@@ -7,9 +8,12 @@ const ITEM = 'rounded-xl border border-border px-4 pb-2'
 
 /**
  * Ajuda de entrada, sem login. Os nomes em negrito são os rótulos REAIS das telas; o que não
- * é botão não aparece como se fosse.
+ * é botão não aparece como se fosse. O que é do responsável mora no Sistema Zero Família
+ * (proposta Família #32, fase 1).
  */
 export default function EntryHelpPage() {
+  const familia = familiaHref('/login')
+  const forgot = familiaHref('/esqueci-senha') ?? '/esqueci-senha'
   return (
     <article className={`${AUTH_CARD} space-y-5 p-6 sm:p-8`}>
       <h1 className="sz-display text-3xl">Ajuda para entrar</h1>
@@ -26,36 +30,19 @@ export default function EntryHelpPage() {
       </section>
       <section>
         <h2 className="sz-display text-xl">Sou responsável. Como preparo?</h2>
-        <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
-          <li>
-            Clique em <strong>Eu sou responsável</strong> e entre com sua senha ou com o código
-            enviado ao seu e-mail.
-          </li>
-          <li>
-            Na Área dos pais, em <strong>Família</strong>, encontre o cartão da criança. Se ela
-            ainda não tem perfil, use <strong>Adicionar filho(a)</strong>.
-          </li>
-          <li>
-            Clique em <strong>Acesso nos aparelhos</strong> no cartão e, na página da criança, em{' '}
-            <strong>Autorizar aparelho</strong>.
-          </li>
-          <li>
-            Escolha <strong>Neste aparelho</strong> ou <strong>Em outro aparelho</strong>, dê um
-            nome ao aparelho e escolha <strong>Por quanto tempo?</strong>. A data de término aparece
-            antes de você confirmar.
-          </li>
-          <li>
-            Neste aparelho: clique em <strong>Autorizar este aparelho</strong>. Quando a criança for
-            usar o computador, clique em <strong>Ir para a área da criança</strong>. Isso fecha seu
-            acesso de responsável.
-          </li>
-          <li>
-            Em outro aparelho: clique em <strong>Gerar código</strong> e em <strong>Copiar</strong>.
-            No computador da criança, abra o endereço mostrado junto do código e deixe a criança
-            digitar. O código vale por 10 minutos e libera um único navegador. Depois clique em{' '}
-            <strong>Conferir se a criança já entrou</strong>.
-          </li>
-        </ol>
+        <p className="mt-2 text-sm">
+          A área do responsável fica no{' '}
+          {familia ? (
+            <a href={familia} className="underline">
+              Sistema Zero Família
+            </a>
+          ) : (
+            'Sistema Zero Família'
+          )}
+          . Entre lá com o seu e-mail e, em <strong>Minha família</strong>, clique em{' '}
+          <strong>Acesso nos aparelhos</strong> no cartão da criança e depois em{' '}
+          <strong>Autorizar aparelho</strong>.
+        </p>
       </section>
       <details className={ITEM}>
         <summary className={SUMMARY}>O código não funcionou</summary>
@@ -90,7 +77,7 @@ export default function EntryHelpPage() {
       <details className={ITEM}>
         <summary className={SUMMARY}>Quero renovar ou encerrar um acesso</summary>
         <p className="mt-1 text-sm">
-          Entre como responsável e clique em <strong>Acesso nos aparelhos</strong> no cartão da
+          No Sistema Zero Família, clique em <strong>Acesso nos aparelhos</strong> no cartão da
           criança. Em cada aparelho, <strong>Renovar prazo</strong> mostra a data atual e a nova
           antes de confirmar. No botão <strong>⋯</strong> do aparelho,{' '}
           <strong>Encerrar acesso</strong> tira a entrada daquele perfil naquele navegador, sem
@@ -104,10 +91,11 @@ export default function EntryHelpPage() {
       <details className={ITEM}>
         <summary className={SUMMARY}>Perdi minha senha de responsável</summary>
         <p className="mt-1 text-sm">
-          Você pode entrar com um código enviado ao seu e-mail. Para criar outra senha, use{' '}
-          <Link href="/esqueci-senha" className="underline">
+          No Sistema Zero Família, você pode entrar com um código enviado ao seu e-mail. Para criar
+          outra senha, use{' '}
+          <a href={forgot} className="underline">
             Esqueci minha senha
-          </Link>
+          </a>
           .
         </p>
       </details>

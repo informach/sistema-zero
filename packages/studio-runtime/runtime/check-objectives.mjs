@@ -98,26 +98,40 @@ const has3dNavigation = objectives.some(({ rule }) =>
 const renders3d =
   has3dNavigation || (mode === 'classic' && resources.get('/index.html').bytes.includes('SZGame3D'))
 
-let browser
+// Isolated processes avoid cross-world renderer contention. More than two
+// changed valid verdicts in qualification, so keep the four-core budget bounded.
+// The Worker selects the four-core sandbox by navigation steps, not by renderer.
+// Key-only 3D worlds still use the smaller sandbox and retain sequential execution.
+const isolated3d = has3dNavigation && mode === 'classic' && options.screenshots !== true
+const concurrency = isolated3d ? 2 : renders3d ? 1 : CONCURRENCY
+const browsers = []
 const observations = []
 try {
-  browser = await chromium.launch({
-    headless: true,
-    timeout: 15_000,
-    ...(process.env.SZ_CHECK_CHROMIUM ? { executablePath: process.env.SZ_CHECK_CHROMIUM } : {}),
-  })
+  const processCount = isolated3d ? Math.min(concurrency, Math.max(1, objectives.length)) : 1
+  // Launch serially: if a later launch fails, finally owns every completed launch.
+  for (let worker = 0; worker < processCount; worker++) {
+    browsers.push(
+      await chromium.launch({
+        headless: true,
+        timeout: 15_000,
+        ...(process.env.SZ_CHECK_CHROMIUM ? { executablePath: process.env.SZ_CHECK_CHROMIUM } : {}),
+      }),
+    )
+  }
   const queue = objectives.map((objective, index) => ({ objective, index }))
   const results = new Array(objectives.length)
-  // O Chromium da imagem usa renderização 3D por software. Três mundos simultâneos
-  // atrasam tanto os quadros e as entradas que a navegação oscila e vence o prazo.
-  // Estes projetos compartilham uma vaga de renderização, mantendo o orçamento existente.
-  const concurrency = renders3d ? 1 : CONCURRENCY
+  // Every objective still receives a fresh context. Captures, Pro and 2D retain
+  // their previous process/concurrency policy; only uncaptured classic 3D uses two.
   await Promise.all(
-    Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+    Array.from({ length: Math.min(concurrency, queue.length) }, async (_, worker) => {
       for (;;) {
         const next = queue.shift()
         if (!next) return
-        results[next.index] = await runObjective(next.objective, next.index).catch((error) => ({
+        results[next.index] = await runObjective(
+          next.objective,
+          next.index,
+          browsers[isolated3d ? worker : 0],
+        ).catch((error) => ({
           id: next.objective.id,
           type: next.objective.rule.type,
           ...(error instanceof NavigationBlocked
@@ -134,16 +148,23 @@ try {
   console.error(`STUDIO_CHECK_FAILED: ${String(error?.message ?? error).slice(0, 4000)}`)
   process.exitCode = 1
 } finally {
-  if (browser) await browser.close().catch(() => undefined)
+  await Promise.all(browsers.map((browser) => browser.close().catch(() => undefined)))
   clearTimeout(deadline)
 }
 
-async function runObjective(objective, index) {
+async function runObjective(objective, index, browser) {
   const context = await browser.newContext({
     viewport: { width: 1024, height: 640 },
     // Keep CSS geometry, camera and keyboard behavior; rasterize fewer pixels
     // for software WebGL. No learner state or game timing is modified.
-    deviceScaleFactor: renders3d ? 0.5 : 1,
+    // Classrooms inspect state, not a screenshot: retain CSS geometry and native
+    // simulation clocks while rasterizing fewer software-WebGL pixels. Authoring
+    // screenshots and arbitrary Pro renderers retain their existing density.
+    deviceScaleFactor: renders3d
+      ? mode === 'classic' && options.screenshots !== true
+        ? 0.15
+        : 0.5
+      : 1,
     acceptDownloads: false,
     serviceWorkers: 'block',
   })

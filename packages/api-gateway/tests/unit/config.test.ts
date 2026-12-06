@@ -375,9 +375,11 @@ describe('loadGatewayConfig', () => {
     expect(
       registry.resolve('POST', '/members/admin/live/workspaces/a/cursor', 'v1')?.route.id,
     ).toBe('members-live-cursor')
+    // A professora fora da equipe interna também ajuda no projeto (o members confere o escopo
+    // dela na turma; proposta Família, Etapa 4).
     expect(
       registry.resolve('POST', '/members/admin/live/workspaces/a/return', 'v1')?.route,
-    ).toMatchObject({ authorize: { roles: ['superadmin', 'admin', 'staff'] } })
+    ).toMatchObject({ authorize: { roles: ['superadmin', 'admin', 'staff', 'professor'] } })
     expect(registry.resolve('POST', '/members/internal/live/materials', 'v1')?.route).toMatchObject(
       { auth: { strategies: ['hmac'], allowedConsumers: ['member-shell'] }, maxBodyBytes: 4096 },
     )

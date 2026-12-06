@@ -26,7 +26,6 @@ import { type ShowcaseRoutesDeps, showcaseRoutes } from './routes/showcase.route
 import { type SpacesRoutesDeps, spacesRoutes } from './routes/spaces.routes'
 import { subjectReportRoutes } from './routes/subject-report.routes'
 import { type ThreadsRoutesDeps, threadsRoutes } from './routes/threads.routes'
-import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
 import { weeklyParentReportGamesRoutes } from './routes/weekly-parent-report-games.routes'
 
 export interface HttpDeps {
@@ -48,7 +47,6 @@ export interface HttpDeps {
   familyShowcase: Parameters<typeof familyShowcaseRoutes>[0]
   admin: AdminRoutesDeps
   moderation: ModerationRoutesDeps
-  webhooks: WebhooksRoutesDeps
   /** S2S direto members→hub (HMAC) — report dos pais. */
   internal: InternalRoutesDeps
   subjectReport?: Parameters<typeof subjectReportRoutes>[0]
@@ -140,7 +138,6 @@ export function createServer(deps: HttpDeps) {
     .use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
     .use(adminRoutes(deps.admin))
     .use(moderationRoutes(deps.moderation))
-    .use(webhooksRoutes(deps.webhooks))
     .use(internalRoutes(deps.internal))
     .use(deps.subjectReport ? subjectReportRoutes(deps.subjectReport) : new Elysia())
     .use(

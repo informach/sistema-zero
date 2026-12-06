@@ -29,6 +29,7 @@ import {
 import { ErrorNote, IssueList } from './activity-fields'
 import { DraftContentEditor } from './draft-content-editor'
 import { EditorialReviewPanel } from './editorial-review-panel'
+import { MeasurementsPanel, measurementLabels } from './measurements-panel'
 import { PageContinuation, type PageContinuationProps } from './page-continuation'
 import { RevisionsPanel } from './revisions-panel'
 
@@ -408,6 +409,13 @@ export function DraftWorkspace({
           void load()
         }}
       />
+
+      {loaded.revisions.length > 0 ? (
+        <MeasurementsPanel
+          activityId={loaded.draft.activityId}
+          labels={measurementLabels(loaded.draft.content.variants)}
+        />
+      ) : null}
     </div>
   )
 }

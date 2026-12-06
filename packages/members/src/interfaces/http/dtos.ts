@@ -547,6 +547,8 @@ export const ParentControlsBody = t.Object(
       t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
     ),
     limitWarning: t.Optional(t.Boolean()),
+    liveVoice: t.Optional(t.Boolean()),
+    liveChat: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )

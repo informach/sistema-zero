@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActivityLibrarySlugSchema } from '../activity-library/materials'
 import { CentsSchema, InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import {
   CommercialTermsSchema,
@@ -855,6 +856,142 @@ export const FamilyAccountSubscribeOrderRequestSchema = z.strictObject({
 export type FamilyAccountSubscribeOrderRequest = z.infer<
   typeof FamilyAccountSubscribeOrderRequestSchema
 >
+/**
+ * Ingresso da oficina oficial pela CONTA do Família (proposta Família, Etapa 4; proposta técnica
+ * 08, seção 10). A cotação reserva a vaga da criança escolhida (a operação dá a idempotência da
+ * reserva); o pedido refaz a leitura da mesma reserva, confere o texto aceito e cobra no Pix ou no
+ * cartão. O acompanhamento é o `subscribe-status`.
+ */
+export const FamilyAccountWorkshopQuoteRequestSchema = z.strictObject({
+  operationId: id,
+  cohortId: id,
+  /** A criança da família; `null` só na turma adulta (a própria conta participa). */
+  profileId: id.nullable(),
+})
+export type FamilyAccountWorkshopQuoteRequest = z.infer<
+  typeof FamilyAccountWorkshopQuoteRequestSchema
+>
+export const FamilyAccountWorkshopQuoteViewSchema = z.strictObject({
+  operationId: id,
+  holdId: id,
+  cohortId: id,
+  title: z.string().min(1).max(200),
+  /** O fuso da turma: os encontros aparecem no horário dela. */
+  timeZone: z.string().min(1).max(64),
+  /** Até quando a vaga fica guardada durante o pagamento. */
+  expiresAt: z.iso.datetime({ offset: true }),
+  occurrences: z
+    .array(
+      z.strictObject({
+        occurrenceId: id,
+        startsAt: z.iso.datetime({ offset: true }),
+        endsAt: z.iso.datetime({ offset: true }),
+      }),
+    )
+    .min(1)
+    .max(24),
+  occurrencePriceCents: z.number().int().positive(),
+  totalCents: z.number().int().positive(),
+  /** Os dias para desistir da compra (os mesmos do componente do pedido). */
+  guaranteeDays: z.number().int().min(0).max(30),
+  terms: z.strictObject({
+    version: z.string().min(1).max(100),
+    sha256: Sha256Schema,
+    text: z.string().min(1).max(4000),
+  }),
+})
+export type FamilyAccountWorkshopQuoteView = z.infer<typeof FamilyAccountWorkshopQuoteViewSchema>
+export const FamilyAccountWorkshopOrderRequestSchema = z.strictObject({
+  idempotencyKey: id,
+  operationId: id,
+  cohortId: id,
+  profileId: id.nullable(),
+  termsVersion: z.string().min(1).max(100),
+  termsSha256: Sha256Schema,
+  payer: FamilyOrderPayerSchema.omit({ email: true }),
+  payment: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('pix') }),
+    FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
+  ]),
+})
+export type FamilyAccountWorkshopOrderRequest = z.infer<
+  typeof FamilyAccountWorkshopOrderRequestSchema
+>
+
+/**
+ * A turma exclusiva pela conta (decisão preservada 9): a cotação reserva a turma INTEIRA para quem
+ * compra; o pedido relê a mesma reserva, confere o texto aceito e cobra. As vagas nascem dos
+ * convites aceitos por cada família.
+ */
+/**
+ * A desistência da turma exclusiva em até 7 dias (CDC, art. 49): a conta pede pela turma; o funil
+ * acha a compra, o Members libera e o Payments devolve. `refunding` = devolução a caminho;
+ * `refunded` = confirmada; `review` = a equipe confere.
+ */
+export const FamilyAccountWorkshopWithdrawRequestSchema = z.strictObject({ cohortId: id })
+export const FamilyAccountWorkshopWithdrawViewSchema = z.strictObject({
+  cohortId: id,
+  state: z.enum(['requested', 'refunding', 'refunded', 'review']),
+  withdrawnAt: InstantSchema.nullable(),
+  totalCents: z.number().int().min(0),
+  refundedCents: z.number().int().min(0),
+  note: z.string().max(500).nullable(),
+})
+export type FamilyAccountWorkshopWithdrawView = z.infer<
+  typeof FamilyAccountWorkshopWithdrawViewSchema
+>
+
+export const FamilyAccountWorkshopGroupQuoteRequestSchema = z.strictObject({
+  operationId: id,
+  cohortId: id,
+})
+export const FamilyAccountWorkshopGroupQuoteViewSchema = z.strictObject({
+  operationId: id,
+  groupBookingId: id,
+  cohortId: id,
+  title: z.string().min(1).max(200),
+  timeZone: z.string().min(1).max(64),
+  expiresAt: z.iso.datetime({ offset: true }),
+  /** Quantas crianças a turma recebe. */
+  capacity: z.number().int().positive(),
+  occurrences: z
+    .array(
+      z.strictObject({
+        occurrenceId: id,
+        startsAt: z.iso.datetime({ offset: true }),
+        endsAt: z.iso.datetime({ offset: true }),
+      }),
+    )
+    .min(1)
+    .max(24),
+  groupOccurrencePriceCents: z.number().int().positive(),
+  totalCents: z.number().int().positive(),
+  guaranteeDays: z.number().int().min(0).max(30),
+  terms: z.strictObject({
+    version: z.string().min(1).max(100),
+    sha256: Sha256Schema,
+    text: z.string().min(1).max(4000),
+  }),
+})
+export type FamilyAccountWorkshopGroupQuoteView = z.infer<
+  typeof FamilyAccountWorkshopGroupQuoteViewSchema
+>
+export const FamilyAccountWorkshopGroupOrderRequestSchema = z.strictObject({
+  idempotencyKey: id,
+  operationId: id,
+  cohortId: id,
+  termsVersion: z.string().min(1).max(100),
+  termsSha256: Sha256Schema,
+  payer: FamilyOrderPayerSchema.omit({ email: true }),
+  payment: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('pix') }),
+    FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
+  ]),
+})
+export type FamilyAccountWorkshopGroupOrderRequest = z.infer<
+  typeof FamilyAccountWorkshopGroupOrderRequestSchema
+>
+
 /** Família (pela borda) → funil: qual pedido acompanhar (só os da própria conta). */
 export const FamilyAccountSubscribeStatusRequestSchema = z.strictObject({ orderId: id })
 
@@ -907,6 +1044,155 @@ export const FamilyAccountSubscribeOrderViewSchema = z.strictObject({
     .max(10),
 })
 export type FamilyAccountSubscribeOrderView = z.infer<typeof FamilyAccountSubscribeOrderViewSchema>
+
+/**
+ * Catalog → funil: as bibliotecas vendidas avulsas (proposta Família: "avulsos para não
+ * assinantes"). Só ofertas `family_v2` ATIVAS com a biblioteca congelada (`metadata.familyLibrary`);
+ * cada condição traz o preço publicado, ou `null` quando aquela condição não está à venda. O preço
+ * aqui é vitrine: o que se cobra é a cotação.
+ */
+const familyLibraryOfferPrice = z.strictObject({ priceCents: positiveCents }).nullable()
+export const FamilyLibraryOfferItemSchema = z
+  .strictObject({
+    libraryId: id,
+    slug: ActivityLibrarySlugSchema,
+    title: z.string().min(1).max(120),
+    mensal: familyLibraryOfferPrice,
+    anual: familyLibraryOfferPrice,
+  })
+  .refine((item) => item.mensal !== null || item.anual !== null, 'Biblioteca sem condição à venda.')
+export type FamilyLibraryOfferItem = z.infer<typeof FamilyLibraryOfferItemSchema>
+const familyLibraryOfferItems = z
+  .array(FamilyLibraryOfferItemSchema)
+  .max(50)
+  .refine(
+    (items) => new Set(items.map((item) => item.libraryId)).size === items.length,
+    'Biblioteca repetida.',
+  )
+/** A page limit is not a catalogue limit. Cursor advances by the last examined library group. */
+export const FamilyLibraryOfferCursorSchema = z.strictObject({
+  purpose: z.literal('family_library_offers_v1'),
+  libraryId: id,
+  scopeHash: Sha256Schema,
+})
+export type FamilyLibraryOfferCursor = z.infer<typeof FamilyLibraryOfferCursorSchema>
+const libraryOfferQueryFields = {
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+  q: z.string().trim().toLowerCase().min(1).max(80).optional(),
+  after: z.string().min(1).max(600).optional(),
+}
+export const FamilyLibraryOfferPageQuerySchema = z.strictObject(libraryOfferQueryFields)
+export type FamilyLibraryOfferPageQuery = z.infer<typeof FamilyLibraryOfferPageQuerySchema>
+export const FamilyLibraryOfferListSchema = z
+  .strictObject({
+    items: familyLibraryOfferItems,
+    hasMore: z.boolean(),
+    nextCursor: FamilyLibraryOfferCursorSchema.nullable(),
+  })
+  .refine((page) => page.hasMore === (page.nextCursor !== null), 'Continuação inválida.')
+export type FamilyLibraryOfferList = z.infer<typeof FamilyLibraryOfferListSchema>
+export const FamilyLibraryOfferLookupRequestSchema = z.strictObject({
+  libraryId: id,
+  slug: ActivityLibrarySlugSchema,
+})
+export type FamilyLibraryOfferLookupRequest = z.infer<typeof FamilyLibraryOfferLookupRequestSchema>
+export const FamilyLibraryOfferLookupViewSchema = z
+  .strictObject({
+    request: FamilyLibraryOfferLookupRequestSchema,
+    item: FamilyLibraryOfferItemSchema.nullable(),
+  })
+  .refine(
+    (value) =>
+      value.item === null ||
+      (value.item.libraryId === value.request.libraryId && value.item.slug === value.request.slug),
+    'Biblioteca fora da consulta.',
+  )
+export type FamilyLibraryOfferLookupView = z.infer<typeof FamilyLibraryOfferLookupViewSchema>
+export function familyLibraryOfferScopeText(query: Pick<FamilyLibraryOfferPageQuery, 'q'>) {
+  return JSON.stringify(['family_library_offers_v1', query.q ?? ''])
+}
+export function familyAccountLibraryOfferScopeText(
+  accountId: string,
+  familyId: string,
+  query: Pick<FamilyLibraryOfferPageQuery, 'q'>,
+) {
+  return JSON.stringify([
+    'family_account_library_offers_v1',
+    id.parse(accountId),
+    id.parse(familyId),
+    query.q ?? '',
+  ])
+}
+export const FamilyAccountLibraryOfferCursorSchema = z.strictObject({
+  purpose: z.literal('family_account_library_offers_v1'),
+  scopeHash: Sha256Schema,
+  catalogue: FamilyLibraryOfferCursorSchema,
+})
+export type FamilyAccountLibraryOfferCursor = z.infer<typeof FamilyAccountLibraryOfferCursorSchema>
+export const FamilyAccountLibraryOffersRequestSchema = z.strictObject(libraryOfferQueryFields)
+export type FamilyAccountLibraryOffersRequest = z.infer<
+  typeof FamilyAccountLibraryOffersRequestSchema
+>
+
+/**
+ * Família (pela borda) → funil: as bibliotecas avulsas vistas pela CONTA. `includedInSubscription`:
+ * a família já tem o catálogo digital inteiro pela assinatura, e a lista vem vazia (nada se compra
+ * em dobro: "Incluído na sua assinatura").
+ */
+export const FamilyAccountLibraryOffersViewSchema = z
+  .strictObject({
+    includedInSubscription: z.boolean(),
+    items: familyLibraryOfferItems,
+    hasMore: z.boolean(),
+    nextCursor: FamilyAccountLibraryOfferCursorSchema.nullable(),
+  })
+  .refine(
+    (page) =>
+      page.hasMore === (page.nextCursor !== null) &&
+      (!page.includedInSubscription || (page.items.length === 0 && !page.hasMore)),
+    'Vitrine inconsistente.',
+  )
+export type FamilyAccountLibraryOffersView = z.infer<typeof FamilyAccountLibraryOffersViewSchema>
+
+/**
+ * Família (pela borda) → funil: cotar UMA biblioteca avulsa numa condição. O funil confere que o
+ * slug é o da biblioteca publicada com aquele id; as ofertas saem de `familyLibraryOfferCodes`.
+ */
+export const FamilyAccountLibraryQuoteRequestSchema = z.strictObject({
+  libraryId: id,
+  slug: ActivityLibrarySlugSchema,
+  plano: z.enum(['mensal', 'anual']),
+})
+export type FamilyAccountLibraryQuoteRequest = z.infer<
+  typeof FamilyAccountLibraryQuoteRequestSchema
+>
+
+/**
+ * A cotação da biblioteca avulsa vista pela conta: um componente com os termos e os meios. O
+ * pedido e o estado são os da assinatura pela conta (`subscribe-order`/`subscribe-status`), com
+ * `courseCredit: null` (o crédito do curso só vale na assinatura familiar).
+ */
+export const FamilyAccountLibraryQuoteViewSchema = z.strictObject({
+  libraryId: id,
+  plano: z.enum(['mensal', 'anual']),
+  quoteId: id,
+  checkoutContextId: id,
+  expiresAt: InstantSchema,
+  component: z.strictObject({
+    componentId: id,
+    description: z.string().min(1).max(500),
+    grossCents: CentsSchema,
+    discountCents: CentsSchema,
+    netCents: CentsSchema,
+    recurring: z.boolean(),
+    terms: CommercialTermsSchema,
+    guaranteeDays: z.number().int().min(0).max(365),
+    paymentMethods: subscribeMethods,
+  }),
+  totalCents: CentsSchema,
+  paymentMethods: subscribeMethods,
+})
+export type FamilyAccountLibraryQuoteView = z.infer<typeof FamilyAccountLibraryQuoteViewSchema>
 
 /**
  * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada

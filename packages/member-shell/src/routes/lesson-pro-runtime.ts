@@ -1,8 +1,9 @@
 import { awaitWithSignal } from '@sistemazero/core/http'
 import type { Project } from '@sistemazero/studio'
 import { learnerIdentity } from '../lib/learner-identity'
-import type { SessionUser } from '../lib/types'
+import type { LessonDetailView, SessionUser } from '../lib/types'
 import type { MembersClient } from '../server/clients'
+import type { GatewayResponse } from '../server/gateway'
 import {
   InvalidJsonBodyError,
   RequestBodyTooLargeError,
@@ -33,7 +34,9 @@ interface BuildBody {
 
 export function createLessonProRuntimeBuild(deps: {
   audience: 'adult' | 'kids'
-  getLesson: MembersClient['getLesson']
+  getLesson: (
+    ...args: Parameters<MembersClient['getLesson']>
+  ) => Promise<GatewayResponse<LessonDetailView | null>>
   openLessonStudio: MembersClient['openLessonStudio']
   getSession: () => Promise<SessionUser | null>
 }) {
@@ -93,7 +96,13 @@ export function createLessonProRuntimeBuild(deps: {
     // A mesma consulta que abre a aula garante matrícula, trava sequencial e
     // vínculo do perfil. O cliente nunca consegue usar esta rota como compilador
     // livre antes de a jornada liberar o Estúdio Pro.
-    const lesson = await owned(() => deps.getLesson(courseSlug, lessonId))
+    const lesson = await owned(() =>
+      deps.getLesson(
+        courseSlug,
+        lessonId,
+        deps.audience === 'adult' ? { parents: true } : undefined,
+      ),
+    )
     if (lesson.status !== 200 || !lesson.body) {
       return response({ error: { message: 'Esta aula não está liberada.' } }, 403)
     }

@@ -3,6 +3,10 @@ import {
   type ActivityLibraryCommercialSearch,
   activityLibraryCommercialIdentityText,
 } from '@sistemazero/core/activity-library'
+import type {
+  FamilyLibraryOfferLookupRequest,
+  FamilyLibraryOfferPageQuery,
+} from '@sistemazero/core/commerce/family-order'
 import {
   type FamilyPriceApproval,
   FamilyPriceApprovalSchema,
@@ -53,6 +57,7 @@ import {
 } from '../../../domain/pricing/pricing-table'
 import type { Database } from './db'
 import { prepareFamilyCatalog } from './family-catalog.repository'
+import { readFamilyLibraryOffer, readFamilyLibraryOfferPage } from './family-library-offers.reader'
 import { configureFamilyLibraryWindow, familyLibrarySqlTimeout } from './family-library-window'
 import { readFamilyPricingState } from './family-pricing-state.reader'
 import {
@@ -176,7 +181,15 @@ function assertSellable(
   product: typeof products.$inferSelect,
   now: Date,
 ) {
-  if (
+  if (!isSellable(offer, product, now))
+    unavailable('Esta oferta familiar não está disponível no momento.')
+}
+function isSellable(
+  offer: typeof offers.$inferSelect,
+  product: typeof products.$inferSelect,
+  now: Date,
+) {
+  return !(
     offer.content?.commerceModel !== 'family_v2' ||
     offer.status !== 'active' ||
     product.status !== 'active' ||
@@ -184,7 +197,6 @@ function assertSellable(
     (offer.availableFrom !== null && offer.availableFrom > now) ||
     (offer.availableUntil !== null && offer.availableUntil <= now)
   )
-    unavailable('Esta oferta familiar não está disponível no momento.')
 }
 function assertAligned(offer: typeof offers.$inferSelect, revision: FamilyPriceRevision) {
   const expected = offerPricing(revision)
@@ -846,6 +858,15 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         throw new FamilyLibrarySourceUnavailableError()
       throw error
     }
+  }
+
+  libraryOffers(query: FamilyLibraryOfferPageQuery, now: Date) {
+    validClock(now)
+    return readFamilyLibraryOfferPage(this.db, query, now)
+  }
+  libraryOffer(input: FamilyLibraryOfferLookupRequest, now: Date) {
+    validClock(now)
+    return readFamilyLibraryOffer(this.db, input, now)
   }
 
   async scope(input: FamilyQuoteScopeRequest) {

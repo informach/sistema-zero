@@ -103,11 +103,16 @@ export function beginCurrentLearningActor(
     denied: CurrentLearningActorDeniedError,
     unavailable: CurrentLearningActorUnavailableError,
   },
+  monotonic: () => number = () => performance.now(),
 ) {
   const actor = freeze(LearningDeliveryActorSchema.parse(input)),
-    started = clock().getTime()
-  let deadline = Math.min(started + 2000, Date.parse(actor.sessionExpiresAt)),
+    started = clock().getTime(),
+    monotonicStarted = monotonic(),
+    jwtExpiresAt = Date.parse(actor.sessionExpiresAt)
+  let deadline = Math.min(started + 2000, jwtExpiresAt),
+    budget = deadline - started,
     last = started,
+    lastMonotonic = monotonicStarted,
     terminal: DomainError | null = null,
     anchor: string | null = null
   const fail = (denied = false): never => {
@@ -115,10 +120,23 @@ export function beginCurrentLearningActor(
     throw terminal
   }
   const assertCurrent = () => {
-    const at = clock().getTime()
+    const at = clock().getTime(),
+      elapsed = monotonic()
     if (terminal) throw terminal
-    if (!Number.isFinite(at) || !Number.isFinite(started) || at < last || at >= deadline) fail()
+    if (
+      !Number.isFinite(at) ||
+      !Number.isFinite(started) ||
+      !Number.isFinite(monotonicStarted) ||
+      !Number.isFinite(elapsed) ||
+      !Number.isFinite(budget) ||
+      at < last ||
+      elapsed < lastMonotonic ||
+      at >= deadline ||
+      elapsed - monotonicStarted >= budget
+    )
+      fail()
     last = at
+    lastMonotonic = elapsed
     return at
   }
   const narrow = (window: { checkedAt: string; validUntil: string }) => {
@@ -133,7 +151,10 @@ export function beginCurrentLearningActor(
       until > checked + 2000
     )
       fail()
-    deadline = Math.min(deadline, until)
+    // Absolute epochs alone can lengthen a short lease when hosts disagree on UTC.
+    // Every factual lease also caps elapsed time from BEFORE the original RPC.
+    budget = Math.min(budget, until - checked, jwtExpiresAt - checked)
+    deadline = Math.min(deadline, until, started + budget)
     assertCurrent()
   }
   const lifecycleRequest = freeze(
@@ -335,7 +356,11 @@ export function beginCurrentLearningActor(
     assertCurrent,
     failUnavailable: () => fail(),
     get remainingMs() {
-      return Math.max(1, Math.floor(deadline - assertCurrent()))
+      const at = assertCurrent()
+      return Math.max(
+        1,
+        Math.floor(Math.min(deadline - at, budget - (lastMonotonic - monotonicStarted))),
+      )
     },
   }
 }

@@ -44,9 +44,17 @@ export function familyOrderGatewayRoutes(
         'subscription-ends',
         'license-early-ends',
         'standalone-courses',
+        // Ingresso de oficina oficial (proposta Família, Etapa 4): a cotação reserva a vaga.
+        'workshop-holds',
+        'workshop-holds/:id/release',
+        // A turma exclusiva: a cotação reserva a turma inteira; a compra abandonada a desfaz.
+        'workshop-groups',
+        'workshop-groups/:cohortId/release',
+        // A desistência da turma exclusiva no prazo (CDC, art. 49), antes da devolução.
+        'workshop-groups/:cohortId/withdraw',
       ] as const
     ).map<Route>((path) => ({
-      id: `members-commerce-${path}`,
+      id: `members-commerce-${path.replace(/\/:\w+\//, '-')}`,
       methods: ['POST'],
       pathPattern: `/members/internal/commerce/${path}`,
       service: 'members',

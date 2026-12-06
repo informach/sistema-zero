@@ -15,7 +15,12 @@ import {
 import { CREATIVE_TOOLS, toolLockReason } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { readOwnCourseCredits } from '@/server/family-course-credits-routes'
-import { listCatalog, listMyCourses } from '@/server/members'
+import {
+  getSaleOfferReadonly,
+  listCatalog,
+  listMyCourses,
+  listParentCatalog,
+} from '@/server/members'
 import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
@@ -43,19 +48,37 @@ export default async function PackageLockPage({
   searchParams: Promise<{ curso?: string; ferramenta?: string; de?: string }>
 }) {
   const origin = readPackageLockOrigin(await searchParams)
-  const [catalog, mine, credits, mural, tools] = await Promise.all([
+  const [catalog, parentCatalog, mine, credits, mural, tools] = await Promise.all([
     origin.kind === 'course' ? listCatalog().catch(() => null) : null,
+    // O curso para pais (catálogo Kids, `learner: parents`) também leva ao pacote.
+    origin.kind === 'course' ? listParentCatalog().catch(() => null) : null,
     listMyCourses().catch(() => null),
     readOwnCourseCredits(),
     shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
     origin.kind === 'tool' ? getCreativeToolsState() : null,
   ])
 
-  const course =
-    origin.kind === 'course' && catalog?.status === 200
-      ? (catalog.body?.courses.find((entry) => entry.courseSlug === origin.slug) ?? null)
+  const findIn = (read: typeof catalog) =>
+    origin.kind === 'course' && read?.status === 200 && Array.isArray(read.body?.courses)
+      ? (read.body?.courses.find((entry) => entry.courseSlug === origin.slug) ?? null)
       : null
+  const adultCourse = findIn(catalog)
+  if (
+    origin.kind === 'course' &&
+    (catalog?.status !== 200 ||
+      !Array.isArray(catalog.body?.courses) ||
+      (!adultCourse &&
+        (parentCatalog?.status !== 200 || !Array.isArray(parentCatalog.body?.courses))))
+  )
+    throw new Error('Não foi possível consultar o acesso deste curso. Tente novamente.')
+  const parentCourse = adultCourse ? null : findIn(parentCatalog)
+  const course = adultCourse ?? parentCourse
   if (course?.hasAccess) redirect(`/cursos/${encodeURIComponent(course.courseSlug)}`)
+  // O curso para pais tem compra própria, pela oferta de venda dele (produto do Kids, #32). Sem
+  // oferta à venda agora, só o pacote: nunca preço inventado.
+  const parentOffer = parentCourse?.salesOfferRef
+    ? await getSaleOfferReadonly(parentCourse.salesOfferRef, 'kids').catch(() => null)
+    : null
   if (
     origin.kind === 'tool' &&
     tools?.kind === 'ready' &&
@@ -73,6 +96,15 @@ export default async function PackageLockPage({
       title={titleFor(origin)}
       courseTitle={course?.title ?? null}
       courseSalesUrl={course?.salesPageUrl ?? null}
+      courseOffer={
+        parentCourse && parentOffer?.pricingMode === 'one_time'
+          ? {
+              offer: parentOffer,
+              courseSlug: parentCourse.courseSlug,
+              coverImageUrl: parentCourse.coverImageUrl ?? null,
+            }
+          : null
+      }
       credit={creditLine(creditCourseNames(credits, new Date()))}
       back={back}
       muralShortcut={ownsCourse && muralOpen(mural) && origin.kind !== 'mural'}

@@ -31,6 +31,7 @@ import type { ExchangeImpersonationTokenService } from '../../application/impers
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
 import type { AdultRemovalCaseService } from '../../application/internal/adult-removal-case.service'
 import type { AdultRemovalOperationService } from '../../application/internal/adult-removal-operation.service'
+import { DiscoverGuardedProfilesService } from '../../application/internal/discover-guarded-profiles.service'
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
 import type { ParentReportDeliveryService } from '../../application/internal/parent-report-delivery.service'
 import type { ParentReportGamesService } from '../../application/internal/parent-report-games.service'
@@ -83,6 +84,7 @@ import { buildErrorResponse } from './error-handler'
 import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
+import { activityDemoNoticeRecipientRoutes } from './routes/activity-demo-notice-recipient.routes'
 import { adminRoutes } from './routes/admin.routes'
 import { adminFamiliesRoutes } from './routes/admin-families.routes'
 import { adultRemovalAdminRoutes } from './routes/adult-removal-admin.routes'
@@ -106,6 +108,7 @@ import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { familyShowcaseRosterRoutes } from './routes/family-showcase-roster.routes'
 import { familyShowcaseRosterV2Routes } from './routes/family-showcase-roster-v2.routes'
+import { guardedProfileDiscoveryRoutes } from './routes/guarded-profile-discovery.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
 import { guardianSubjectContextRoutes } from './routes/guardian-subject-context.routes'
@@ -201,6 +204,8 @@ export interface HttpDeps {
   familyShowcaseRoster?: Parameters<typeof familyShowcaseRosterRoutes>[0]['service']
   /** D2 (P1-02): autoridade familiar atual para consumidores internos. */
   familyAuthority?: Parameters<typeof familyAuthorityRoutes>[0]['authority']
+  /** Destinatário atual do aviso da obra adulta; finalidade interna, sem dados de crianças. */
+  activityDemoNoticeRecipient?: Parameters<typeof activityDemoNoticeRecipientRoutes>[0]['reader']
   /** Autoridade familiar por conta para o comércio (P1-05), S2S. */
   familyCommerceAuthority?: Parameters<typeof familyCommerceAuthorityRoutes>[0]['authority']
   /** D3: ponte perfil → família → conta antiga (Members, migração de direitos legados). */
@@ -409,6 +414,13 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.activityDemoNoticeRecipient)
+    app.use(
+      activityDemoNoticeRecipientRoutes({
+        reader: deps.activityDemoNoticeRecipient,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
   if (deps.familyCommerceAuthority)
     app.use(
       familyCommerceAuthorityRoutes({
@@ -588,6 +600,16 @@ export function createServer(deps: HttpDeps) {
     app.use(
       learnerCertificateIdentityRoutes({
         service: deps.learnerCertificateIdentity,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.ownParentSession && deps.familyManagement)
+    app.use(
+      guardedProfileDiscoveryRoutes({
+        service: new DiscoverGuardedProfilesService({
+          own: deps.ownParentSession,
+          guardians: deps.familyManagement.guardians,
+        }),
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

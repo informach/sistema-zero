@@ -6,6 +6,7 @@ import type {
   PlatformActionResult,
   ProjectObjectiveResult,
   ProjectObjectiveView,
+  SectionProgressView,
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
 import { createContext, type ReactNode, useContext } from 'react'
@@ -47,6 +48,8 @@ export interface LessonPlayerContextValue {
   ) => ReactNode
   renderActionEvidence?: (result: PlatformActionResult) => ReactNode
   refreshAfterLearning?: () => void
+  /** Progresso confirmado na resposta da atividade; permite continuar antes do refresh. */
+  onSectionProgress?: (progress: SectionProgressView) => void
   /**
    * Os objetivos da parte cujo projeto é o deste bloco Estúdio: a VISTA (rótulo, dica, extra), o
    * resultado guardado da última verificação (`savedResults`, da mesma revisão) e o que é preciso
@@ -97,6 +100,11 @@ export interface LessonPlayerContextValue {
    * com a família. Só o player da criança no Kids liga; adulto e cursos para pais seguem iguais.
    */
   helpRouting?: boolean
+  /**
+   * A origem do pedido quando a aula está aberta numa oficina ao vivo: o pedido vai à equipe do
+   * encontro (o servidor confere a vaga). Ausente = a parte da aula (`lesson_section`).
+   */
+  helpOrigin?: { kind: 'workshop_occurrence'; occurrenceId: string } | null
   /**
    * `false` desenha os links do "Como fazer" (`/como-fazer/<slug>`) como TEXTO. A biblioteca de
    * ajuda é da área da criança: nos cursos para pais do Kids a sessão do responsável não a abre.

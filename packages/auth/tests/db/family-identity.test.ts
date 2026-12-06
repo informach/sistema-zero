@@ -32,6 +32,10 @@ import {
   AdultRemovalPurposeSchema,
   canonicalAdultRemovalPurpose,
 } from '@sistemazero/core/account-removal/purpose'
+import {
+  canonicalDemoPrivateCleanup,
+  type DemoPrivateCleanupReceipt,
+} from '@sistemazero/core/activity-demo-private'
 import { DeclareExistingProfileAgeCommandSchema } from '@sistemazero/core/assurance/parent-age-declaration'
 import type {
   ConsentContext,
@@ -2341,6 +2345,60 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       operation: { operationId, target: f.command.target },
     })
     expect(await finalization.read(operationId)).toEqual(receipt)
+  })
+
+  test('finalização V5 só aceita limpeza privada íntegra da mesma operação e preserva a criança', async () => {
+    const home = await household(),
+      f = await confirmedDetachment(home.principalId)
+    await f.detachment.detach(f.command)
+    const { operationId, expectedPurposeHash } = f.command
+    const finalization = new DrizzleAdultRemovalFinalizationRepository(current().db, () => now)
+    const privateCleanup: DemoPrivateCleanupReceipt = {
+      purpose: 'activity_demo_private_retirement_v1',
+      state: 'confirmed',
+      operationId,
+      accountId: home.principalId,
+      manifestHash: 'a'.repeat(64),
+      objectCount: 2,
+      proofHash: 'b'.repeat(64),
+      completedAt: now.toISOString(),
+      receiptHash: '0'.repeat(64),
+    }
+    privateCleanup.receiptHash = sha256Hex(canonicalDemoPrivateCleanup(privateCleanup))
+    const base = {
+      purpose: 'adult_removal_finalize_v2' as const,
+      operationId,
+      target: f.command.target,
+      expectedPurposeHash,
+    }
+    const original = peerReceipt('members', operationId, home.principalId, expectedPurposeHash)
+    const hub = peerReceipt('hub', operationId, home.principalId, expectedPurposeHash)
+    const receipt = (cleanup: DemoPrivateCleanupReceipt): AdultRemovalPeerReceipt => {
+      const value = { ...original, policy: 'members-adult-namespace-v5', privateCleanup: cleanup }
+      return { ...value, receiptHash: adultRemovalPeerReceiptHash(value) }
+    }
+    for (const changed of [
+      { ...privateCleanup, receiptHash: '0'.repeat(64) },
+      { ...privateCleanup, operationId: randomUUID() },
+      { ...privateCleanup, accountId: randomUUID() },
+    ]) {
+      expect(
+        await rejectionOf(() => finalization.finalize({ ...base, peers: [receipt(changed), hub] })),
+      ).toHaveProperty('code', 'ADULT_REMOVAL_CASE_CONFLICT')
+      expect(
+        await current().db.select().from(users).where(eq(users.id, home.principalId)),
+      ).toHaveLength(1)
+    }
+    const members = receipt(privateCleanup)
+    const finalized = await finalization.finalize({ ...base, peers: [members, hub] })
+    expect(finalized).toMatchObject({ state: 'finalized', deleted: { users: 1 } })
+    expect(finalized.peers.find((peer) => peer.namespace === 'members')?.receiptHash).toBe(
+      members.receiptHash,
+    )
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+    ).toHaveLength(1)
+    expect(await finalization.finalize({ ...base, peers: [hub, members] })).toEqual(finalized)
   })
 
   test('finalização V2 espera a conta antes da operação e concorre com replay da desvinculação', async () => {
@@ -8679,7 +8737,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toHaveLength(1)
   })
 
-  test('convidado sem assinatura cria conta e aceita com JWT e sessão parental reais sem virar gestor financeiro', async () => {
+  test('convidado sem assinatura cria conta e aceita com JWT e sessão regular reais sem virar gestor financeiro', async () => {
     const home = await household(),
       at = new Date(),
       email = `${randomUUID()}@example.test`,
@@ -8730,7 +8788,6 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         createLogger({ level: 'error' }),
       ),
       created = await register.execute({
-        platform: 'kids',
         email,
         password: 'senha-real-de-teste-123',
         firstName: 'Responsável',
@@ -8740,11 +8797,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         ip: null,
       }),
       claims = await issuer.verifyAccessToken(created.tokens.accessToken)
-    if (claims?.kids?.kind !== 'parent')
-      throw new Error('Sessão parental não foi validada no Auth real.')
+    // Desde o corte da área dos pais do Kids, o cadastro pelo convite abre a sessão regular.
+    if (!claims?.sid) throw new Error('Sessão regular não foi validada no Auth real.')
     const recipient: VerifiedActor = {
       actorId: claims.sub,
-      sessionId: claims.kids.sessionId,
+      sessionId: claims.sid,
       kind: 'adult',
       effectiveProfileId: null,
       supportCaseId: null,

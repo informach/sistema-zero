@@ -5,11 +5,16 @@ import {
   ActivityCatalogueQuerySchema,
 } from '../activity-attempts'
 import {
+  ActivityCurricularPracticeSchema,
   ActivityDeviceSchema,
   ActivityFormatSchema,
   ActivityPublicationContentSchema,
+  ActivityRecordViewSchema,
   ActivityToolSchema,
+  LearnerActivityContentSchema,
+  toActivityRecordView,
 } from '../activity-library'
+import { InstantSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 
 /**
@@ -129,8 +134,17 @@ export const ActivityMediationGuideSchema = z.strictObject({
     }),
   ),
   curricularReferences: z
-    .array(z.strictObject({ framework: z.string().max(200), code: z.string().max(200) }))
+    .array(
+      z.strictObject({
+        framework: z.string().max(200),
+        code: z.string().max(200),
+        /** Praticado ao jogar ou exercitado ao construir; `null` na revisão sem a marcação. */
+        practice: ActivityCurricularPracticeSchema.nullable(),
+      }),
+    )
     .max(40),
+  /** Ficha para o adulto: nível com a referência BNCC, idade como sugestão e áreas. */
+  record: ActivityRecordViewSchema.nullable(),
   startingInstructions: text,
   playtestProcedure: texts,
   /** Existe um guia em documento para a família (o arquivo em si é servido à parte). */
@@ -185,10 +199,12 @@ export function toActivityMediationGuide(
       scope,
       requiresAuthorialChange,
     })),
-    curricularReferences: content.curricularReferences.map(({ framework, code }) => ({
+    curricularReferences: content.curricularReferences.map(({ framework, code, practice }) => ({
       framework,
       code,
+      practice: practice ?? null,
     })),
+    record: content.record ? toActivityRecordView(content.record) : null,
     startingInstructions: content.startingInstructions,
     playtestProcedure: content.playtestProcedure,
     hasHomeGuideDocument: content.homeGuide !== null,
@@ -208,3 +224,68 @@ export function toActivityMediationGuide(
     })),
   })
 }
+
+// ── Experimentar como adulto ─────────────────────────────────────────────────────────────────
+
+/**
+ * "Experimentar como adulto" (proposta Família, Etapa 3): o responsável constrói, testa, joga e
+ * guarda a SUA demonstração de uma atividade, dentro do contexto da biblioteca que a licença atual
+ * de um filho cobre. A demonstração é do adulto (uma por conta, revisão e variante): não é
+ * tentativa, não gera conclusão, XP nem registro em nome da criança e não aparece no progresso
+ * dela. Só a variante para casa e só o material da criança; nunca a solução, o guia nem a regra
+ * que confere. Não concede criação livre: o Estúdio abre só o projeto da atividade.
+ *
+ * Abrir de novo a mesma revisão e variante devolve a demonstração que já existe. Sem variante,
+ * a primeira versão para casa.
+ */
+export const OpenGuardianActivityDemoCommandSchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  variantId: IdentityUuidSchema.nullable().default(null),
+})
+export type OpenGuardianActivityDemoCommand = z.infer<typeof OpenGuardianActivityDemoCommandSchema>
+
+/** A demonstração aberta: o conteúdo da criança da variante e a revisão salva de cada etapa. */
+export const ActivityDemoCapabilitiesSchema = z.strictObject({
+  state: z.enum(['active', 'continuity', 'expired', 'legacy_unqualified', 'security']),
+  canEdit: z.boolean(),
+  canExecute: z.boolean(),
+  canRead: z.boolean(),
+  canExport: z.boolean(),
+  editUntil: InstantSchema.nullable(),
+  readUntil: InstantSchema.nullable(),
+  lastCoverageEnd: InstantSchema.nullable(),
+  retentionEligibleAt: InstantSchema.nullable(),
+  noticeState: z.enum(['not_required', 'not_notified', 'notified']),
+  noticeDeliveredAt: InstantSchema.nullable(),
+  cleanupNotBefore: InstantSchema.nullable(),
+})
+export type ActivityDemoCapabilities = z.infer<typeof ActivityDemoCapabilitiesSchema>
+
+export const GuardianActivityDemoSchema = z.strictObject({
+  demoId: IdentityUuidSchema,
+  libraryId: IdentityUuidSchema,
+  activityId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  variantId: IdentityUuidSchema,
+  /** A revisão deixou de ser a vigente (substituída ou retirada sem bloqueio): segue, com aviso. */
+  revisionCurrent: z.boolean(),
+  capabilities: ActivityDemoCapabilitiesSchema,
+  content: LearnerActivityContentSchema,
+  steps: z
+    .array(
+      z.strictObject({
+        stepId: IdentityUuidSchema,
+        kind: z.enum(['project', 'playtest', 'reflection']),
+        /** Etapa de projeto (a própria) ou a jogada (`playtest`); `null` na reflexão. */
+        projectStepId: IdentityUuidSchema.nullable(),
+        latestRevision: z.number().int().min(0),
+      }),
+    )
+    .max(64),
+})
+export type GuardianActivityDemo = z.infer<typeof GuardianActivityDemoSchema>
+
+/** Chave do projeto salvo da demonstração: pelo conteúdo, nunca escolhida pelo navegador. */
+export const activityDemoProjectKey = (demoId: string, stepId: string, sha256: string) =>
+  `activity-demos/${demoId}/${stepId}/${sha256}.json`

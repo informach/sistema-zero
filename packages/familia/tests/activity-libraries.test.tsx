@@ -9,12 +9,14 @@ import { GuideContent } from '../src/components/familia/learn/libraries/guide-pa
 import { LibrariesClient } from '../src/components/familia/learn/libraries/libraries-client'
 import {
   chosenLibraryChild,
+  demoHref,
   libraryChildHref,
   libraryErrorMessage,
   openSuggestionFor,
   suggestionAuthorLabel,
   suggestionDayLabel,
   suggestionProgressLabel,
+  uuidParam,
 } from '../src/lib/activity-libraries'
 
 /**
@@ -58,7 +60,7 @@ const guide: ActivityMediationGuide = {
       requiresAuthorialChange: true,
     },
   ],
-  curricularReferences: [{ framework: 'BNCC', code: 'EF15CO01' }],
+  curricularReferences: [{ framework: 'BNCC', code: 'EF15CO01', practice: 'building' }],
   startingInstructions: 'Abra o Estúdio junto com a criança.',
   playtestProcedure: ['Peça para ela jogar uma partida e contar o que mudou'],
   hasHomeGuideDocument: false,
@@ -78,6 +80,7 @@ const guide: ActivityMediationGuide = {
       steps: [{ title: 'Ver o jogo', kind: 'project' }],
     },
   ],
+  record: null,
 }
 
 describe('regras puras das bibliotecas', () => {
@@ -89,6 +92,19 @@ describe('regras puras das bibliotecas', () => {
     expect(libraryChildHref('/aprender/bibliotecas', LIA.id)).toBe(
       `/aprender/bibliotecas?crianca=${LIA.id}`,
     )
+  })
+
+  test('experimentar como adulto: endereço com a criança e a revisão; só uuid passa', () => {
+    expect(
+      demoHref('/aprender/bibliotecas/experimentar', { childId: THEO.id, revisionId: REVISION }),
+    ).toBe(`/aprender/bibliotecas/experimentar?crianca=${THEO.id}&revisao=${REVISION}`)
+    expect(demoHref('/x', { childId: THEO.id, revisionId: REVISION, variantId: VARIANT })).toBe(
+      `/x?crianca=${THEO.id}&revisao=${REVISION}&variante=${VARIANT}`,
+    )
+    expect(uuidParam(REVISION.toUpperCase())).toBe(REVISION)
+    expect(uuidParam('nao-e-uuid')).toBeNull()
+    expect(uuidParam([REVISION, VARIANT])).toBeNull()
+    expect(uuidParam(undefined)).toBeNull()
   })
 
   test('andamento, autoria e sugestão aberta', () => {
@@ -136,8 +152,62 @@ describe('o guia de mediação', () => {
     expect(screen.getByText('A regra do ponto')).toBeTruthy()
     expect(screen.getByText('Peça para ela jogar uma partida e contar o que mudou')).toBeTruthy()
     expect(screen.getByText('O jogo conta ponto pela regra escolhida')).toBeTruthy()
-    expect(screen.getByText(/BNCC EF15CO01/)).toBeTruthy()
+    expect(screen.getByText(/Exercitado ao construir: BNCC EF15CO01/)).toBeTruthy()
     expect(screen.getByText(/não é tarefa obrigatória/)).toBeTruthy()
+    expect(screen.queryByLabelText('Ficha da atividade') === null).toBe(true)
+  })
+
+  test('com ficha: nível com a referência BNCC, idade como sugestão, áreas e códigos separados', () => {
+    render(
+      <GuideContent
+        guide={{
+          ...guide,
+          curricularReferences: [
+            { framework: 'BNCC', code: 'EI03CO01', practice: 'playing' },
+            { framework: 'BNCC', code: 'EF15CO01', practice: 'building' },
+            { framework: 'BNCC', code: 'EF01MA10', practice: null },
+          ],
+          record: {
+            levels: {
+              from: 0,
+              to: 1,
+              label: 'Níveis 0 a 1',
+              bnccReference: 'Educação Infantil a 1º ano',
+            },
+            suggestedAges: { from: 5, to: 7, label: '5 a 7 anos' },
+            areas: [
+              {
+                id: 'pc-padroes-classificacao',
+                label: 'Padrões e classificação',
+                subject: 'computational_thinking',
+                subjectLabel: 'Pensamento Computacional',
+                primary: true,
+              },
+              {
+                id: 'ma-padroes-igualdade',
+                label: 'Padrões, sequências e igualdade',
+                subject: 'mathematics',
+                subjectLabel: 'Matemática',
+                primary: false,
+              },
+            ],
+          },
+        }}
+      />,
+    )
+    expect(screen.getByLabelText('Ficha da atividade')).toBeTruthy()
+    expect(screen.getByText('Níveis 0 a 1')).toBeTruthy()
+    expect(screen.getByText('Referência BNCC: Educação Infantil a 1º ano')).toBeTruthy()
+    expect(screen.getByText('Idade sugerida: 5 a 7 anos')).toBeTruthy()
+    expect(screen.getByText(/Idade é sugestão/)).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Padrões e classificação (Pensamento Computacional, principal) · Padrões, sequências e igualdade (Matemática)',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Praticado ao jogar: BNCC EI03CO01')).toBeTruthy()
+    expect(screen.getByText('Exercitado ao construir: BNCC EF15CO01')).toBeTruthy()
+    expect(screen.getByText('Referências: BNCC EF01MA10')).toBeTruthy()
   })
 })
 
@@ -155,6 +225,11 @@ function install(options: { suggestions?: GuardianActivitySuggestion[]; librarie
       const body = typeof init?.body === 'string' ? JSON.parse(init.body) : null
       calls.push({ path, method, body })
       const base = `/api/familia/children/${THEO.id}/bibliotecas`
+      if (
+        new URL(path, 'http://familia.test').pathname.endsWith('/bibliotecas/demonstracoes') &&
+        method === 'GET'
+      )
+        return Response.json({ items: [], nextCursor: null, hasMore: false })
       if (path === `${base}/sugestoes` && method === 'POST') {
         list = [{ ...suggestion, progress: 'not_started' }]
         return Response.json(list[0])
@@ -178,6 +253,7 @@ function install(options: { suggestions?: GuardianActivitySuggestion[]; librarie
                 title: 'Jogo de treino',
                 publishedAt: '2026-12-01T12:00:00.000Z',
                 variants: [{ id: VARIANT, title: 'Completar a regra' }],
+                levels: { from: 2, to: 2 },
               },
             ],
             nextCursor: null,
@@ -214,6 +290,10 @@ describe('a aba das bibliotecas de um filho', () => {
     install({})
     render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
     fireEvent.click(await screen.findByRole('button', { name: /Jogos de treino/ }))
+    expect(
+      (await screen.findByRole('link', { name: 'Experimentar como adulto' })).getAttribute('href'),
+    ).toBe(`/aprender/bibliotecas/experimentar?crianca=${THEO.id}&revisao=${REVISION}`)
+    expect(screen.getByText('Nível 2 · referência BNCC: 2º ano')).toBeTruthy()
     fireEvent.click(await screen.findByRole('button', { name: 'Guia de mediação' }))
     expect(await screen.findByText('A regra do ponto')).toBeTruthy()
     expect(

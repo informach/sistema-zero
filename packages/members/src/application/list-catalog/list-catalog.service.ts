@@ -20,9 +20,12 @@ import { type CatalogCourseView, toCatalogCourseView } from '../mappers/views'
  */
 export class ListCatalogService {
   constructor(
-    private readonly courses: CourseRepository,
-    private readonly entitlements: EntitlementRepository,
-    private readonly gamification: GamificationRepository,
+    private readonly courses: Pick<
+      CourseRepository,
+      'listPublishedCourses' | 'countPublishedLessonsByCourseIds'
+    >,
+    private readonly entitlements: Pick<EntitlementRepository, 'listActiveByUser'>,
+    private readonly gamification: Pick<GamificationRepository, 'listCourseMilestones'>,
     private readonly clock: () => Date,
     private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseState'>,
     private readonly adultJourney?: Pick<AdultJourneyService, 'courseState'>,

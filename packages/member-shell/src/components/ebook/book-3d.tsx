@@ -1,7 +1,7 @@
 'use client'
 
 import { useCursor } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import type { PdfPages } from './use-pdf-pages'
@@ -25,6 +25,8 @@ const REST_CURL = 0.07
 const TURN_CURL = 0.18
 /** Duração aproximada da dobra de virada (ms). */
 const TURN_MS = 600
+const REST_EPSILON = 0.0001
+const FLOAT_MS = 1200
 /** Contracapa (lado de fora do livro fechado no fim) — tom escuro do tema. */
 const BACK_COVER_COLOR = '#15181e'
 /** Espaçamento entre folhas na pilha — MAIOR que a espessura (faces exatamente
@@ -72,6 +74,7 @@ interface SheetProps {
 }
 
 function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: SheetProps) {
+  const invalidate = useThree((state) => state.invalidate)
   // Verso da ÚLTIMA folha = lado de fora do livro fechado no fim (contracapa):
   // sem página do PDF ali (total ímpar), pinta com o tom escuro do tema.
   const isBackCover = number === totalSheets - 1
@@ -82,6 +85,7 @@ function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: She
   const turned = number < page
   const turnedAtRef = useRef(0)
   const lastTurnedRef = useRef(turned)
+  const lastPageRef = useRef(page)
 
   // Materiais frente/verso ficam estáveis; só o `map` muda quando a textura chega.
   const { frontMat, backMat } = useMemo(
@@ -98,7 +102,8 @@ function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: She
     backMat.map = back
     backMat.color.set(back ? 'white' : isBackCover ? BACK_COVER_COLOR : '#e8e4da')
     backMat.needsUpdate = true
-  }, [front, back, frontMat, backMat, isBackCover])
+    invalidate()
+  }, [front, back, frontMat, backMat, isBackCover, invalidate])
 
   // SkinnedMesh manual: cadeia de bones da lombada à borda externa da folha.
   const mesh = useMemo(() => {
@@ -130,7 +135,7 @@ function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: She
     }
   }, [frontMat, backMat])
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (!mesh) return
     if (lastTurnedRef.current !== turned) {
       lastTurnedRef.current = turned
@@ -139,6 +144,11 @@ function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: She
     // Progresso 0→1→0 da dobra viajante durante a virada.
     const t = Math.min(1, (performance.now() - turnedAtRef.current) / TURN_MS)
     const turnBump = Math.sin(t * Math.PI)
+    let moving = t < 1
+    // The first frame after a long idle must not jump directly to the end.
+    const pageChanged = lastPageRef.current !== page
+    lastPageRef.current = page
+    const frameDelta = pageChanged ? Math.min(delta, 1 / 60) : delta
 
     const bookClosed = page === 0 || page === totalSheets
     // Ângulo-alvo da folha inteira, DE FRENTE pro leitor: não virada = 0 (página
@@ -153,7 +163,9 @@ function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: She
       if (!bone) continue
       const u = i / (bones.length - 1)
       if (i === 0) {
-        bone.rotation.y = damp(bone.rotation.y, rootTarget, delta)
+        bone.rotation.y = damp(bone.rotation.y, rootTarget, frameDelta)
+        if (Math.abs(bone.rotation.y - rootTarget) > REST_EPSILON) moving = true
+        else bone.rotation.y = rootTarget
         continue
       }
       // Curl de repouso (arco suave) + dobra viajante enquanto vira. O sinal
@@ -162,8 +174,11 @@ function Sheet({ number, totalSheets, page, geometry, front, back, onFlip }: She
       const rest = bookClosed ? 0 : REST_CURL * Math.sin(u * Math.PI * 0.7 + 0.2)
       const bump = TURN_CURL * turnBump * Math.sin(u * Math.PI)
       const target = ((side * (rest + bump)) / SEGMENTS) * Math.PI
-      bone.rotation.y = damp(bone.rotation.y, target, delta)
+      bone.rotation.y = damp(bone.rotation.y, target, frameDelta)
+      if (Math.abs(bone.rotation.y - target) > REST_EPSILON) moving = true
+      else bone.rotation.y = target
     }
+    if (moving) state.invalidate()
   })
 
   // Empilhamento: cada pilha desce (z−) conforme a folha afunda nela; à
@@ -203,6 +218,8 @@ export interface Book3DProps {
 }
 
 export function Book3D({ pdf, page, onFlip }: Book3DProps) {
+  const motionStartedRef = useRef(performance.now())
+  const motionPageRef = useRef(page)
   const groupRef = useRef<THREE.Group>(null)
   const totalSheets = Math.ceil(pdf.numPages / 2)
   const height = PAGE_WIDTH * pdf.pageAspect
@@ -210,21 +227,33 @@ export function Book3D({ pdf, page, onFlip }: Book3DProps) {
   const geometry = useMemo(() => createPageGeometry(height), [height])
   useEffect(() => () => geometry.dispose(), [geometry])
 
-  // Flutuação idle sutil (vida sem distrair da leitura).
+  // Gentle motion on opening/turning, then rest. Reading must not keep a GPU loop alive.
   useFrame((state) => {
     if (!groupRef.current) return
-    const t = state.clock.elapsedTime
-    groupRef.current.rotation.z = Math.sin(t * 0.4) * 0.006
-    groupRef.current.position.y = Math.sin(t * 0.6) * 0.01
+    if (motionPageRef.current !== page) {
+      motionPageRef.current = page
+      motionStartedRef.current = performance.now()
+    }
+    const progress = Math.min(1, (performance.now() - motionStartedRef.current) / FLOAT_MS)
+    const envelope = Math.sin(progress * Math.PI) ** 2
+    groupRef.current.rotation.z = Math.sin(progress * 0.4) * 0.006 * envelope
+    groupRef.current.position.y = Math.sin(progress * 0.6) * 0.01 * envelope
+    if (progress < 1) state.invalidate()
   })
 
   // Livro fechado fica centralizado; aberto, a lombada vai ao centro.
   const bookClosed = page === 0 || page === totalSheets
   const xTarget = bookClosed ? (page === 0 ? -PAGE_WIDTH / 2 : PAGE_WIDTH / 2) : 0
   const innerRef = useRef<THREE.Group>(null)
-  useFrame((_, delta) => {
+  const lastTargetRef = useRef(xTarget)
+  useFrame((state, delta) => {
     if (!innerRef.current) return
-    innerRef.current.position.x = damp(innerRef.current.position.x, xTarget, delta)
+    const targetChanged = lastTargetRef.current !== xTarget
+    lastTargetRef.current = xTarget
+    const frameDelta = targetChanged ? Math.min(delta, 1 / 60) : delta
+    innerRef.current.position.x = damp(innerRef.current.position.x, xTarget, frameDelta)
+    if (Math.abs(innerRef.current.position.x - xTarget) > REST_EPSILON) state.invalidate()
+    else innerRef.current.position.x = xTarget
   })
 
   return (

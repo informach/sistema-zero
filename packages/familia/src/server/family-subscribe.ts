@@ -1,10 +1,26 @@
 import {
+  FamilyAccountLibraryOffersRequestSchema,
+  FamilyAccountLibraryOffersViewSchema,
+  FamilyAccountLibraryQuoteRequestSchema,
+  FamilyAccountLibraryQuoteViewSchema,
   FamilyAccountSubscribeOrderRequestSchema,
   FamilyAccountSubscribeOrderViewSchema,
   FamilyAccountSubscribeQuoteRequestSchema,
   FamilyAccountSubscribeQuoteViewSchema,
   FamilyAccountSubscribeStatusRequestSchema,
+  FamilyAccountWorkshopGroupOrderRequestSchema,
+  FamilyAccountWorkshopGroupQuoteRequestSchema,
+  FamilyAccountWorkshopGroupQuoteViewSchema,
+  FamilyAccountWorkshopOrderRequestSchema,
+  FamilyAccountWorkshopQuoteRequestSchema,
+  FamilyAccountWorkshopQuoteViewSchema,
+  FamilyAccountWorkshopWithdrawRequestSchema,
+  FamilyAccountWorkshopWithdrawViewSchema,
 } from '@sistemazero/core/commerce/family-order'
+import {
+  documentMatchesParentSession,
+  parentSessionOf,
+} from '@sistemazero/member-shell/lib/parent-session'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { NextResponse } from 'next/server'
 import type { ZodType } from 'zod'
@@ -17,6 +33,10 @@ import type { ZodType } from 'zod'
  * aceite, o crédito escolhido, o pagador e o cartão JÁ tokenizado na Efí (nunca número nem CVV).
  * Só a conta adulta própria com a sessão regular do Família: suporte, perfil e Kids, nunca.
  *
+ * A biblioteca avulsa usa a mesma porta: a vitrine da conta (`library-offers`, vazia com
+ * "Incluído na sua assinatura" para quem já tem o catálogo inteiro) e a cotação de UMA biblioteca
+ * (`library-quote`); o pedido e o acompanhamento são os mesmos da assinatura, sem crédito do curso.
+ *
  * Sem `'server-only'` de propósito: a fábrica é testada com dependências falsas; quem compõe com o
  * shell é `family-subscribe-routes.ts`.
  */
@@ -27,6 +47,20 @@ export type FamilySubscribeDeps = {
   quote: (body: unknown) => Promise<Upstream>
   order: (body: unknown) => Promise<Upstream>
   status: (body: unknown) => Promise<Upstream>
+  /** Biblioteca avulsa (proposta Família: "avulsos para não assinantes"): vitrine e cotação. */
+  libraryOffers: (body: unknown) => Promise<Upstream>
+  libraryQuote: (body: unknown) => Promise<Upstream>
+  /**
+   * Ingresso da oficina oficial (Etapa 4): a cotação reserva a vaga da criança escolhida; o pedido
+   * cobra. O acompanhamento é o mesmo `status`.
+   */
+  workshopQuote: (body: unknown) => Promise<Upstream>
+  workshopOrder: (body: unknown) => Promise<Upstream>
+  /** A turma exclusiva: a cotação reserva a turma inteira; o pedido cobra. */
+  workshopGroupQuote: (body: unknown) => Promise<Upstream>
+  workshopGroupOrder: (body: unknown) => Promise<Upstream>
+  /** A desistência da turma exclusiva em até 7 dias (o funil libera e devolve). */
+  workshopGroupWithdraw: (body: unknown) => Promise<Upstream>
 }
 
 const PRIVATE = { 'cache-control': 'private, no-store' }
@@ -100,7 +134,13 @@ function action(
     const session = await ownRegularSession(deps)
     if (session instanceof Response) return session
     // O cookie pode ter mudado em outra aba; a tela pertence à conta que a abriu.
-    if (req.headers.get('x-sz-viewer') !== session.id) return refuse('SESSION_CHANGED', 409)
+    const parent = parentSessionOf(session)
+    if (
+      req.headers.get('x-sz-viewer') !== session.id ||
+      !parent ||
+      !documentMatchesParentSession(req, parent)
+    )
+      return refuse('SESSION_CHANGED', 409)
     const body = input.safeParse(await req.json().catch(() => null))
     if (!body.success) return refuse('INVALID_INPUT', 400)
     const result = await run(body.data)
@@ -137,6 +177,69 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
         FamilyAccountSubscribeStatusRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
         deps.status,
+        UNAVAILABLE,
+      ),
+    },
+    libraryOffers: {
+      POST: action(
+        deps,
+        FamilyAccountLibraryOffersRequestSchema,
+        FamilyAccountLibraryOffersViewSchema,
+        deps.libraryOffers,
+        UNAVAILABLE,
+      ),
+    },
+    libraryQuote: {
+      POST: action(
+        deps,
+        FamilyAccountLibraryQuoteRequestSchema,
+        FamilyAccountLibraryQuoteViewSchema,
+        deps.libraryQuote,
+        UNAVAILABLE,
+      ),
+    },
+    workshopQuote: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopQuoteRequestSchema,
+        FamilyAccountWorkshopQuoteViewSchema,
+        deps.workshopQuote,
+        UNAVAILABLE,
+      ),
+    },
+    workshopOrder: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopOrderRequestSchema,
+        FamilyAccountSubscribeOrderViewSchema,
+        deps.workshopOrder,
+        ORDER_UNKNOWN,
+      ),
+    },
+    workshopGroupQuote: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopGroupQuoteRequestSchema,
+        FamilyAccountWorkshopGroupQuoteViewSchema,
+        deps.workshopGroupQuote,
+        UNAVAILABLE,
+      ),
+    },
+    workshopGroupOrder: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopGroupOrderRequestSchema,
+        FamilyAccountSubscribeOrderViewSchema,
+        deps.workshopGroupOrder,
+        ORDER_UNKNOWN,
+      ),
+    },
+    workshopGroupWithdraw: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopWithdrawRequestSchema,
+        FamilyAccountWorkshopWithdrawViewSchema,
+        deps.workshopGroupWithdraw,
         UNAVAILABLE,
       ),
     },

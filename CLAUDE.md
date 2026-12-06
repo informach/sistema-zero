@@ -101,6 +101,10 @@ bun run --cwd packages/pinta check:region-phaser
   protegida: só entra por PR com os checks verdes, sempre com **merge commit**. Produção sai pelo
   workflow `deploy-production.yml` depois do merge. Fluxo completo e URLs:
   `docs/ambientes-e-fluxo.md`.
+- **Desempenho em toda entrega:** medir os fluxos afetados em staging e antes/depois da promoção,
+  incluindo editor/livro utilizáveis e tempo até liberar a próxima ação. Regressão sem resolução
+  bloqueia promoção. Seguir "Desempenho como critério de entrega" em `docs/ambientes-e-fluxo.md`;
+  perfis e testes pesados somente no GitHub ou nos serviços remotos.
 - **Cursos:** publicar um curso (Kids de staging com vídeo provisório → vídeos finais com capa e
   base do Zappy → adulto → produção) e trocar vídeos: `docs/operations/cursos-passo-a-passo.md`.
   A troca de vídeos é `bun scripts/cursos/trocar-videos.ts` e a base do Zappy (caderno do aluno,

@@ -41,7 +41,7 @@ export function fixture(): ActivityPublicationContent {
         verification: 'native_check',
         scope: 'artifact',
         requiresAuthorialChange: true,
-        ruleRef: 'synthetic-rule',
+        ruleRef: 'studio-objective:regra-autoral',
       },
     ],
     skillsPracticed: ['synthetic-skill'],
@@ -75,6 +75,13 @@ export function fixture(): ActivityPublicationContent {
         prerequisites: [],
         supports: ['Dividir a regra em duas partes.'],
         alternatives: ['Fazer uma pausa e retomar o mesmo projeto.'],
+        studioObjectives: [
+          {
+            id: 'regra-autoral',
+            label: 'O projeto usa uma repetição.',
+            rule: { type: 'usesLoop' },
+          },
+        ],
         steps: [
           {
             id: projectStepId,

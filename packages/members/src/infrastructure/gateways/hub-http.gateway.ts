@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type {
@@ -27,19 +27,15 @@ export interface HubHttpGatewayOptions {
  * path tem de bater com o `URL.pathname` que o hub vê (chamada DIRETA, sem
  * reescrita do gateway).
  */
-const GRANT_PATH = '/hub/webhooks/grant'
 const SHOWCASE_BY_AUTHOR_PATH = '/hub/internal/showcase-by-author'
 const PLAY_CHECK_PATH = '/hub/internal/play-check'
 const DEFAULT_TIMEOUT_MS = 4_000
 
 /**
- * Adapter HTTP do hub (comunidade). Notifica `POST /hub/webhooks/grant` — chamada
- * S2S DIRETA na rede interna, assinada com HMAC (mesmo canônico
- * `<MÉTODO>.<path>.delivery=<id>.<corpo>` + `GATEWAY_HMAC_SECRET` que o hub
- * VERIFICA) e com `x-delivery-id` (uuid) p/ o dedupe de lá. **Best-effort**:
- * qualquer erro/timeout é só logado — a concessão/revogação NUNCA falha por causa
- * do hub (o micro-cache de acesso do hub expira sozinho no TTL como rede de
- * segurança).
+ * Adapter HTTP do hub (comunidade): as leituras S2S DIRETAS na rede interna, assinadas com HMAC
+ * (mesmo canônico `<MÉTODO>.<path>.delivery=<id>.<corpo>` + `GATEWAY_HMAC_SECRET` que o hub
+ * VERIFICA) e com `x-delivery-id` (uuid). O aviso de concessão (`/hub/webhooks/grant`) saiu
+ * (05/12/2026): o hub consulta o acesso a cada leitura, sem cache a invalidar.
  */
 export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
   const doFetch = opts.fetchImpl ?? fetch
@@ -48,10 +44,19 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
   const now = opts.now ?? (() => new Date())
 
   return {
-    async canUseAdultShowcase(userId: string, accountId: string, window?: { signal: AbortSignal }) {
+    async canUseAdultShowcase(
+      userId: string,
+      accountId: string,
+      window?: { signal: AbortSignal },
+      learningActor?: LearningDeliveryActor,
+    ) {
       try {
         const path = '/hub/internal/adult-community-access'
-        const rawBody = JSON.stringify({ userId, accountId })
+        const rawBody = JSON.stringify({
+          userId,
+          accountId,
+          ...(learningActor ? { learningActor } : {}),
+        })
         const ts = Math.floor(now().getTime() / 1000)
         const signature = signHmac(
           opts.hmacSecret,
@@ -82,46 +87,6 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
         return null
       }
     },
-    async notifyAccessChanged(userId: string, event: string): Promise<void> {
-      try {
-        const rawBody = JSON.stringify({ userId, event })
-        // O mesmo id é enviado E autenticado: o hub o usa para dedupe e rejeita
-        // uma assinatura que não o inclua na mensagem canônica.
-        const deliveryId = randomUUID()
-        const ts = Math.floor(now().getTime() / 1000)
-        const signature = signHmac(
-          opts.hmacSecret,
-          canonicalHmacMessage({
-            method: 'POST',
-            path: GRANT_PATH,
-            deliveryId,
-            body: rawBody,
-          }),
-          ts,
-        )
-        const res = await doFetch(`${base}${GRANT_PATH}`, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            'x-signature': `t=${ts},v1=${signature}`,
-            'x-delivery-id': deliveryId,
-          },
-          body: rawBody,
-          signal: AbortSignal.timeout(timeoutMs),
-        })
-        if (!res.ok) {
-          opts.logger?.warn('hub.notify_failed', { userId, event, status: res.status })
-        }
-      } catch (error) {
-        // Best-effort: log e segue. O TTL do hub cobre se a notificação não chegou.
-        opts.logger?.warn('hub.notify_error', {
-          userId,
-          event,
-          error: error instanceof Error ? error.message : String(error),
-        })
-      }
-    },
-
     async listShowcaseByAuthor(
       profileId: string,
       limit: number,
@@ -220,7 +185,6 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
 
 /** No-op (sem `HUB_BASE_URL` — dev/local ou hub não configurado): não notifica nada. */
 export const noopHubGateway: HubGateway = {
-  async notifyAccessChanged() {},
   async listShowcaseByAuthor() {
     return null
   },

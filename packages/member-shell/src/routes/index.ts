@@ -1107,9 +1107,35 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
   /** Única mutação do player: marca a aula como concluída (idempotente no members). */
   const lessonComplete = {
-    POST: async (_req: Request, ctx: { params: Promise<{ lessonId: string }> }) => {
+    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string }> }) => {
       const readonly = await requireWritableSession()
       if (readonly) return readonly
+      if (session.audience === 'adult') {
+        const user = await session.getSession()
+        if (!user) return NextResponse.json({ error: { code: 'UNAUTHORIZED' } }, { status: 401 })
+        // A sessão de suporte mantém sua política própria, conferida acima e no Members.
+        if (!user.act) {
+          const parent = parentSessionOf(user)
+          if (parent?.carrier !== 'regular')
+            return NextResponse.json(
+              { error: { code: 'OWN_REGULAR_SESSION_REQUIRED' } },
+              { status: 403 },
+            )
+          if (
+            req.headers.get('x-sz-viewer') !== user.id ||
+            !documentMatchesParentSession(req, parent)
+          )
+            return NextResponse.json(
+              {
+                error: {
+                  code: 'SESSION_CHANGED',
+                  message: 'A sessão mudou. Abra esta aula novamente.',
+                },
+              },
+              { status: 409 },
+            )
+        }
+      }
       const { lessonId } = await ctx.params
       const { status, body } = await members.markLessonComplete(lessonId)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })

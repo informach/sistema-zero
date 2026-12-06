@@ -2,7 +2,6 @@ import { ValidationError } from '@sistemazero/core/errors'
 import type { Logger } from '@sistemazero/core/logging'
 import type { PasswordHasher } from '../../domain/ports/password-hasher.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
-import { newParentKidsSession } from '../../domain/study-access/policy'
 import { UserAggregate } from '../../domain/user/user.aggregate'
 import { EmailAlreadyInUseError } from '../../domain/user/user.errors'
 import { Email } from '../../domain/value-objects/email'
@@ -55,7 +54,8 @@ export class RegisterService {
 
     const tokens = await this.tokens.issueForUser(user, {
       // Cadastro público: a senha recém-definida é a autenticação da sessão regular.
-      ...(command.platform === 'kids' ? newParentKidsSession() : { authenticatedAt: new Date() }),
+      // Sem sessão adulta do Kids desde o corte da área dos pais (proposta Família, fase 2).
+      authenticatedAt: new Date(),
       userAgent: command.userAgent,
       ip: command.ip,
     })

@@ -1,7 +1,7 @@
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { cookies } from 'next/headers'
 import { PageBody } from '@/components/community/page'
 import { AmbassadorSection } from '@/components/community/profile/ambassador-section'
@@ -9,6 +9,7 @@ import { AvatarSection } from '@/components/community/profile/avatar-section'
 import { ProfileNav } from '@/components/community/profile/profile-nav'
 import { PublicProfileSettings } from '@/components/community/public-profile-settings'
 import { PersonAvatar } from '@/components/community/user-menu'
+import { StudioOpenRouterCard } from '@/components/familia/account/studio-openrouter-card'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { getUserDisplayName } from '@/lib/user-display'
 import { getMeReadonly } from '@/server/auth'
@@ -145,6 +146,8 @@ export default async function ProfilePage() {
             }
           />
           {ambassadorView ? <AmbassadorSection initial={ambassadorView} /> : null}
+          {/* A conexão do Estúdio com o OpenRouter (veio da Conta dos pais do Kids, #32). */}
+          {isOwnAdultAccountSession(session) ? <StudioOpenRouterCard /> : null}
           <PasswordSection
             impersonating={Boolean(session?.act)}
             passwordSet={user.passwordSet !== false}

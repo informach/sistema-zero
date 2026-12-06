@@ -27,6 +27,17 @@ ferramentas, aparelho autorizado e "E tem mais: o pacote também é para você")
 
 ## Revisão Família — fronteiras comerciais (04/12/2026)
 
+- Bibliotecas avulsas: `account-library.offersForAccount` recebe página/busca/cursor estritos
+  (padrão 20, máximo 50 por página). Requalifica sessão e família atuais e envolve o cursor
+  Catalog com hash conta+família+busca; quem já tem o catálogo digital recebe lista vazia sem
+  continuação. `gatewayFamilyPackageCatalog` usa POST HMAC com o corpo inteiro assinado em
+  `/catalog/internal/family-prices/libraries` e `/libraries/lookup`, somente consumer `funnel`,
+  privado/no-store. Não há GET legado nem catálogo global truncado. Cotar usa lookup exato
+  ID+slug, não busca na primeira página; mantém os checks de nonce, vínculo obrigatório e
+  condição mensal (`subscription/billing_cycle/1`) ou anual (`one_time/fixed12/null`).
+  Testes dirigidos: `family-account-library.test.ts`, `family-library-offers-transport.test.ts`;
+  a prova PG Catalog `family-library-offers-pagination.test.ts` cota ambas fora da primeira página.
+
 - `familyState` inclui versões dos pedidos, efeitos e autorizações de crédito. Capturar ANTES
   da cobertura; comparar sob a trava `family-order:<familyId>` antes de aceitar pedido novo.
   Grant/revoke usam a mesma trava, e seus instantes efetivos são posteriores à espera e nunca
@@ -160,6 +171,61 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   adaptador do Pix em `tests/unit/family-account-subscribe.test.ts`, o bloco "pedido e estado da
   assinatura" de `family-account-http.test.ts` e "assinatura pela conta: o aceite gravado…" em
   `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+- **Ingresso da oficina oficial pela conta (proposta Família, Etapa 4, 05/12/2026):** ações
+  `workshop-quote` (2 KiB) e `workshop-order` (8 KiB, sem login recente, como o `subscribe-order`)
+  em `family-order/account-subscribe.ts`; o estado é o `subscribe-status`. Fechadas pelo
+  `FAMILY_COMMERCE_ENABLED` ("A venda das oficinas ainda não está aberta.").
+  - **Cotar** (`{operationId, cohortId, profileId}`): `buyerFamily` + `canSelectProfiles` (criança
+    de outra família = 422) e a reserva no Members (`gatewayWorkshopHolds` →
+    `/members/internal/commerce/workshop-holds`, 60 min). Devolve título, fuso, encontros, preço,
+    total, garantia e o texto do ingresso com o hash (`workshopTicketTerms`). Reserva vencida ou
+    turma fora da venda = 409.
+  - **Pedir:** `createWorkshopForAccount` só aceita o corpo que a sessão autorizou
+    (`assertFor('workshop-order')` + reconstrução, como o `createForAccount`). Confere de novo a
+    criança, relê a MESMA reserva (mesma operação), confere versão e hash do texto ("O texto do
+    ingresso mudou. Leia de novo antes de pagar.") e monta o pedido só do ingresso
+    (`workshop-ticket.ts`: componente `workshop_occurrences` com uma
+    `official_workshop_participation` por encontro, `participantId` = a reserva, rateio e prazos
+    do Core; cotação sintética sem o Catalog). O resto é o `persistBuiltOrder` de sempre: Pix ou
+    cartão, idempotência pela chave, entrega ao Members no pagamento.
+  - **Turma exclusiva** (decisão preservada 9): `workshop-group-quote` (reserva a turma inteira
+    no Members, `holdGroup`, sem escolher criança) e `workshop-group-order` (8 KiB). O pedido é o
+    mesmo `createWorkshopOrder` com `exclusive: true` e `profileId: null`
+    (`createWorkshopGroupForAccount` confere o corpo autorizado), montado por
+    `buildWorkshopGroupTicket`: um recurso `official_workshop_group`, `profileCapacity` = a lotação,
+    preço do grupo por encontro e o texto `liveGroupTermsText`.
+  - **Desistência da turma exclusiva (06/12/2026, CDC art. 49):** ação `workshop-group-withdraw`
+    (`{cohortId}`, login recente). `workshop-withdrawal.ts` acha a compra pelo pedido gravado
+    (`snapshot @> official_workshop_group`), grava a operação (`workshop_withdrawals`, migration
+    `0041`, uma por componente), pede ao Members a liberação (a régua do prazo é dele; recusa apaga a
+    operação e volta a frase) e devolve no Payments cada pagamento confirmado do componente, com a
+    chave `workshop-withdrawal:<operação>:<pagamento>` (repetir consulta). `refunded` só com a
+    confirmação do provedor; pendente ou Payments fora: a fila `family_order.workshop_withdrawal_cycle`
+    retoma com a mesma chave; recusa do Payments ou pagamento sem id: `review` (a equipe). Crédito
+    aplicado não volta como dinheiro. Testes: `tests/unit/family-workshop-withdrawal.test.ts` e o
+    fim do caso da turma exclusiva em `family-workshop-order-postgres.test.ts`.
+  - Testes: `tests/unit/family-account-workshop.test.ts`, `workshop-ticket.test.ts`, o bloco do
+    ingresso em `family-account-http.test.ts` e
+    `tests/integration/family-workshop-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+- **Biblioteca avulsa pela conta (proposta Família: "avulsos para não assinantes", 05/12/2026):**
+  ações `library-offers` e `library-quote` da porta da conta (`family-order/account-library.ts`,
+  `createAccountLibrary`, composta em `wiring.ts` por `familyAccountLibrary`); sem login recente e
+  com 2 KiB. Fechadas pelo `FAMILY_COMMERCE_ENABLED` antes de qualquer chamada (409 "ainda não
+  disponível"). A vitrine: `buyerFamily` + `assertCurrent`, cobertura do Members e, se a assinatura
+  vigente inclui o catálogo digital, `{includedInSubscription: true, items: []}` sem chamar o
+  Catalog; senão os itens de `GET /catalog/internal/family-prices/libraries`
+  (`gatewayFamilyPackageCatalog.libraryOffers`, lista conferida por `FamilyLibraryOfferListSchema`;
+  lista vazia é resposta de verdade; 409 de venda desligada = "ainda não disponível"; o resto =
+  dependência). A cotação (`{libraryId, slug, plano}`, `FamilyAccountLibraryQuoteRequestSchema`):
+  a biblioteca precisa estar na vitrine com o mesmo id e slug e com preço naquela condição (senão
+  422 "Esta biblioteca não está à venda nesta condição."); a oferta vem de
+  `familyLibraryOfferCodes(libraryId)[plano]`, nunca do corpo; a cobertura leva o slug e o assinante
+  recebe 422 "Incluído na sua assinatura."; a volta do Catalog precisa ter um componente só, com a
+  mesma oferta, quantidade 1, `benefits.library` = slug e, quando houver, `libraryBinding.libraryId`
+  igual (senão dependência). Vista `FamilyAccountLibraryQuoteViewSchema`. O pedido e o
+  acompanhamento são os da assinatura (`subscribe-order`/`subscribe-status` com `courseCredit:
+  null`). Testes: `tests/unit/family-account-library.test.ts`, o adaptador em
+  `family-account-subscribe.test.ts` e o bloco "biblioteca avulsa" de `family-account-http.test.ts`.
 - **Limites conhecidos:** entrar ou sair a menos de 1 dia da cobrança só vale depois dela (o
   Payments recusa como indisponível e a fila tenta depois); a renovação perdida encerra a extra; o
   cliente HTTP do funil espera 10 s e a rota da borda 35 s, então resposta lenta é repetida pela

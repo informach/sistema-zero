@@ -137,6 +137,12 @@ describe.skipIf(!base)('FAM49: aceite próprio durável da assinatura', () => {
     const subscribe = createAccountSubscribe({
       family: stages.family,
       catalog: {
+        libraryOffers: async () => {
+          throw new Error('Vitrine fora desta prova.')
+        },
+        libraryOffer: async () => {
+          throw new Error('Consulta de biblioteca fora desta prova.')
+        },
         offerId: async () => quote.components[0]?.offerId ?? randomUUID(),
         quote: async () => quote,
       },

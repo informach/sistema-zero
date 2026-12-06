@@ -13,6 +13,7 @@ import { useLessonDraftEditor } from '@sistemazero/member-shell/components/lesso
 import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
+  useLessonPlayer,
 } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonProgressBar } from '@sistemazero/member-shell/components/lesson-progress-bar'
 import {
@@ -580,6 +581,81 @@ describe('aula por seções', () => {
   // ⚠️ Os testes acima (e quase todo este arquivo) renderizam SEM a flag `kids`: eles
   // cobrem o layout do ADULTO, que mantém a barra. Os dois abaixo são o único lugar
   // que exercita o caminho do kids, onde a barra deixou de existir (13/09/2026).
+  for (const variant of [
+    'current',
+    'old-revision',
+    'other-sections',
+    'new-server',
+    'other-viewer',
+    'teacher',
+  ] as const)
+    test(`navegação usa o progresso confirmado imediatamente: ${variant}`, () => {
+      const initial = progression()
+      const confirmed = progression(1)
+      if (variant === 'old-revision') confirmed.revision = 'old'
+      if (variant === 'other-sections') confirmed.sections[1]!.id = 'elsewhere'
+      function Receive() {
+        const context = useLessonPlayer()
+        return (
+          <button type="button" onClick={() => context?.onSectionProgress?.(confirmed)}>
+            Receber confirmação
+          </button>
+        )
+      }
+      const view = (viewerId = player.viewerId, sectionProgress = initial) => (
+        <LessonPlayerProvider value={{ ...player, viewerId }}>
+          <LessonSections
+            lesson={{ ...lesson, sectionProgress }}
+            renderBlocks={() => <Receive />}
+            sectionControl={
+              variant === 'teacher' ? { openedIds: ['first'], currentId: 'first' } : undefined
+            }
+          />
+        </LessonPlayerProvider>
+      )
+      const { rerender } = render(view())
+      const next = () => screen.getByRole('button', { name: 'Próxima parte' }) as HTMLButtonElement
+      expect(next().disabled).toBe(true)
+      fireEvent.click(screen.getByRole('button', { name: 'Receber confirmação' }))
+      expect(next().disabled).toBe(['old-revision', 'other-sections', 'teacher'].includes(variant))
+      if (variant === 'new-server') rerender(view(player.viewerId, progression()))
+      if (variant === 'other-viewer') rerender(view('another-child'))
+      if (['new-server', 'other-viewer'].includes(variant)) expect(next().disabled).toBe(true)
+    })
+
+  for (const changedRevision of [false, true])
+    test(`resposta pendente usa a leitura atual do progresso: revisão mudou ${changedRevision}`, () => {
+      const initial = progression()
+      const confirmed = progression(1)
+      let deliver: ((progress: SectionProgressView) => void) | undefined
+      function WaitingCheck() {
+        const context = useLessonPlayer()
+        // Hold the callback that was present when the real asynchronous check started.
+        deliver ??= context?.onSectionProgress
+        return (
+          <button type="button" onClick={() => deliver?.(confirmed)}>
+            Chegou a resposta pendente
+          </button>
+        )
+      }
+      const view = (sectionProgress: SectionProgressView) => (
+        <LessonPlayerProvider value={player}>
+          <LessonSections
+            lesson={{ ...lesson, sectionProgress }}
+            renderBlocks={() => <WaitingCheck />}
+          />
+        </LessonPlayerProvider>
+      )
+      const { rerender } = render(view(initial))
+      const fresh = progression()
+      if (changedRevision) fresh.revision = 'another-revision'
+      rerender(view(fresh))
+      const next = () => screen.getByRole('button', { name: 'Próxima parte' }) as HTMLButtonElement
+      expect(next().disabled).toBe(true)
+      fireEvent.click(screen.getByRole('button', { name: 'Chegou a resposta pendente' }))
+      expect(next().disabled).toBe(changedRevision)
+    })
+
   test('no kids o índice mora no cabeçalho da parte, e "o que falta para concluir" sai de vez', () => {
     // A conta das pendências já aparecia em outros DOIS lugares: a barra do topo do kids
     // (que recebe as mesmas `requirements`) e o próprio índice, que marca a parte com
@@ -1478,4 +1554,59 @@ describe('P1-14: ajuda da criança passa pelo roteamento', () => {
     // O caminho antigo da aula não é usado pela criança.
     expect(requests.some((item) => item.url.endsWith('/section-help'))).toBe(false)
   })
+
+  test('na sala da oficina, a dúvida vai à equipe do encontro (origem do encontro)', async () => {
+    const requests: Array<{ url: string; body: unknown }> = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push({ url: String(input), body: JSON.parse(String(init?.body)) })
+      return Response.json({ state: 'delivered', conversationId: 'c-1' })
+    }) as unknown as typeof fetch
+    const occurrenceId = '11111111-1111-4111-8111-111111111111'
+    render(
+      <LessonPlayerProvider
+        value={{
+          ...player,
+          helpRouting: true,
+          helpOrigin: { kind: 'workshop_occurrence', occurrenceId },
+        }}
+      >
+        <LessonSections
+          lesson={{ ...lesson, learningProgress: { sectionId: 'second', blocks: [] } }}
+          renderBlocks={() => null}
+        />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Travou o pulo' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar para a equipe' }))
+    await waitFor(() =>
+      expect(requests.some((item) => item.url === '/api/members/help-requests')).toBe(true),
+    )
+    const help = requests.find((item) => item.url === '/api/members/help-requests')
+    expect((help?.body as { origin: unknown }).origin).toEqual({
+      kind: 'workshop_occurrence',
+      occurrenceId,
+    })
+  })
+})
+
+test('presencial usa aviso compacto sem moldura de transmissão, e conserva a ferramenta', () => {
+  const view = render(
+    <LessonPlayerProvider value={player}>
+      <LessonSections
+        lesson={lesson}
+        stageLayout="compact"
+        stage={<p>Encontro presencial</p>}
+        renderBlocks={(blocks) =>
+          blocks.map((block) => <p key={block.id}>Ferramenta {block.id}</p>)
+        }
+      />
+    </LessonPlayerProvider>,
+  )
+  const stage = view.container.querySelector('.sz-lesson-stage')
+  expect(stage !== null).toBe(true)
+  expect(stage?.classList.contains('sticky')).toBe(false)
+  expect(stage?.querySelector('.sz-lesson-video-slot') === null).toBe(true)
+  expect(view.container.querySelector('.sz-lesson-stage-content') !== null).toBe(true)
+  expect(screen.queryAllByText('Ferramenta project').length > 0).toBe(true)
 })

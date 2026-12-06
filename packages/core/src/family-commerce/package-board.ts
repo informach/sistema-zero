@@ -124,3 +124,17 @@ export const FAMILY_PACKAGE_OFFER_CODES: Readonly<
 export function familyOfferSlug(code: string): string {
   return `family-v2-${code.replaceAll('_', '-')}`
 }
+
+/**
+ * Os códigos das duas condições de UMA biblioteca avulsa no Catalog (proposta Família: "avulsos
+ * para não assinantes"). A tabela do Catalog gera as ofertas com eles e o funil procura a oferta
+ * pelo `familyOfferSlug` deles: fonte única, como `FAMILY_PACKAGE_OFFER_CODES`.
+ */
+export function familyLibraryOfferCodes(
+  libraryId: string,
+): Readonly<Record<FamilyPackagePlan, string>> {
+  return Object.freeze({
+    mensal: `biblioteca-${libraryId}-mensal-v2`,
+    anual: `biblioteca-${libraryId}-12-meses-v2`,
+  })
+}

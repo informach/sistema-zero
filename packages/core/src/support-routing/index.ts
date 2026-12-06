@@ -369,6 +369,7 @@ export const GuardianConversationSummarySchema = z
       'general',
       'lesson_section',
       'pinta_recovery',
+      'workshop_occurrence',
     ]),
     owner: ConversationOwnerViewSchema,
     workflowStatus: z.enum(['waiting_teacher', 'waiting_student', 'resolved']),

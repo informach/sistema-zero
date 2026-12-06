@@ -9,6 +9,7 @@ import {
   FinalizeAdultRemovalRequestSchema,
   qualifyAdultRemovalPeerDestination,
 } from '@sistemazero/core/account-removal/peer'
+import { canonicalDemoPrivateCleanup } from '@sistemazero/core/activity-demo-private'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, isNull, sql } from 'drizzle-orm'
 import { AdultAuthDetachmentReviewRequiredError } from '../../../domain/user/adult-auth-detachment.errors'
@@ -132,6 +133,15 @@ export class DrizzleAdultRemovalFinalizationRepository {
       if (namespaces.size !== 2 || !namespaces.has('members') || !namespaces.has('hub'))
         throw new AdultRemovalFinalizationPendingError()
       for (const peer of command.peers) {
+        if (
+          peer.privateCleanup &&
+          (peer.namespace !== 'members' ||
+            peer.privateCleanup.operationId !== command.operationId ||
+            peer.privateCleanup.accountId !== accountId ||
+            sha256Hex(canonicalDemoPrivateCleanup(peer.privateCleanup)) !==
+              peer.privateCleanup.receiptHash)
+        )
+          throw new AdultRemovalCaseConflictError()
         if (
           peer.operationId !== command.operationId ||
           peer.target.accountId !== accountId ||

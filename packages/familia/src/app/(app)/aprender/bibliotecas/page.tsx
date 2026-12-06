@@ -3,9 +3,12 @@ import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import { LibrariesClient } from '@/components/familia/learn/libraries/libraries-client'
+import { LibraryOffers } from '@/components/familia/learn/libraries/library-offers'
+import { LIBRARY_PROMISE } from '@/components/familia/learn/libraries/library-promise'
 import { chosenLibraryChild, type LibraryChild } from '@/lib/activity-libraries'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { canViewParentArea } from '@/lib/parent-view-session'
+import { isOwnCheckoutSession } from '@/server/own-checkout'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
 import { NEW_CHILD_HREF } from '../../minha-familia/parent-routes'
@@ -41,7 +44,7 @@ export default async function LibrariesPage({
     <>
       <PageBand
         title="Aprender"
-        lead="Atividades em que a criança constrói ou completa parte de um jogo antes de jogar. Aqui você consulta o guia e sugere uma atividade."
+        lead={`Atividades em que a criança constrói ou completa parte de um jogo antes de jogar. ${LIBRARY_PROMISE} Aqui você consulta o guia e sugere uma atividade.`}
       >
         <LearnTabs current="bibliotecas" />
       </PageBand>
@@ -69,12 +72,16 @@ export default async function LibrariesPage({
             </Link>
           </section>
         ) : (
-          <LibrariesClient
-            key={`${viewerId}:${child.id}`}
-            viewerId={viewerId}
-            kids={children}
-            child={child}
-          />
+          <div className="flex flex-col gap-10">
+            <LibrariesClient
+              key={`${viewerId}:${child.id}`}
+              viewerId={viewerId}
+              kids={children}
+              child={child}
+            />
+            {/* A vitrine é da conta (a compra é da família): só a sessão regular própria compra. */}
+            {isOwnCheckoutSession(session) ? <LibraryOffers viewerId={viewerId} /> : null}
+          </div>
         )}
       </PageBody>
     </>

@@ -8,6 +8,8 @@ const context = z.enum([
   'general',
   'lesson_section',
   'pinta_recovery',
+  /** Ajuda pedida numa oficina ao vivo: vai à equipe do encontro (proposta Família, Etapa 4). */
+  'workshop_occurrence',
 ])
 const workflow = z.enum(['waiting_teacher', 'waiting_student', 'resolved'])
 const instant = z.iso.datetime()

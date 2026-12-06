@@ -503,6 +503,25 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_SECRET_ACCESS_KEY',
   ],
+  // Serviço de IA (05/12/2026), só no staging por enquanto (`staging-services/ai.json`). Destinado a centralizar
+  // OpenAI, Anthropic e OpenRouter após o corte dos consumidores na etapa2. As chaves da OpenAI e da Anthropic nascem com o valor
+  // `pendente` (conta como ausente): trocar no painel não exige mudar este arquivo.
+  ai: [
+    'AI_HMAC_SECRET',
+    'GATEWAY_URL',
+    'AI_MODEL_HELPDESK',
+    'AI_MODEL_MARKETING',
+    'AI_MODEL_PENSA',
+    'AI_MODEL_ZAPPY',
+    'ANTHROPIC_API_KEY',
+    'DATABASE_URL',
+    'HOST',
+    'INTERNAL_API_TOKEN',
+    'NODE_ENV',
+    'OPENAI_API_KEY',
+    'OPENROUTER_API_KEY',
+    'PORT',
+  ],
   // Instituições (28/11/2026), só no staging por enquanto: a definição mora em
   // `staging-services/` e o serviço não tem entrada em `extra.production`. Criar as variáveis no
   // painel do staging antes do push que declara o serviço.
@@ -548,6 +567,11 @@ const extra: Record<string, Record<string, string[]>> = {
       'MEMBERS_COMMERCE_DELIVERY_TOKEN',
       // P1-10: mesmo par Admin/Gateway criado na staging; recebe no próximo deploy com gates.
       'ADMIN_HMAC_SECRET',
+      // Serviço de IA (05/12/2026), só no staging: a rota /ai/* existe com AI_URL; o token é o
+      // INTERNAL_API_TOKEN do serviço (referência no painel).
+      'AI_HMAC_SECRET',
+      'AI_INTERNAL_TOKEN',
+      'AI_URL',
     ],
     fiscal: [],
     marketing: [],
@@ -567,12 +591,22 @@ const extra: Record<string, Record<string, string[]>> = {
       'CENARIOS_REGIOES',
       'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL',
       'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+      // Proposta Família, item 10 (06/12/2026): leitura das criações no bucket privado, com a
+      // mesma credencial do `community`. Criadas só no staging, sem deploy; produção recebe na
+      // promoção do item 10 (aí passam para `common`).
+      'R2_ACCESS_KEY_ID',
+      'R2_ACCOUNT_ID',
+      'R2_PRIVATE_BUCKET',
+      'R2_SECRET_ACCESS_KEY',
+      // As criações moram no bucket UGC (o mesmo nome do `community`).
+      'R2_UGC_BUCKET',
     ],
     'helpdesk-app': [],
     admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     'palco-gravacao': [],
     institutions: [],
+    ai: [],
   },
   production: {
     'arquipelago-api': [],

@@ -7,7 +7,13 @@ const UUID_PATTERN = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{
 const UUID = t.String({ pattern: UUID_PATTERN })
 
 export const IdParams = t.Object({ id: UUID })
-export const AdultCommunityAccessBody = t.Object({ userId: UUID, accountId: UUID })
+// `learningActor`: a sessão da conta adulta que o Members recebeu (o serviço confere a forma e a
+// sessão de agora). Sem ela, uma Mostra `community_gated` responde `false`.
+export const AdultCommunityAccessBody = t.Object({
+  userId: UUID,
+  accountId: UUID,
+  learningActor: t.Optional(t.Unknown()),
+})
 export const AccountDeletionFinalizeBody = t.Object({
   accountId: UUID,
   userIds: t.Array(UUID, { minItems: 1, maxItems: 51 }),
@@ -446,20 +452,6 @@ export const UnMuteBanBody = t.Object({ userId: UUID, spaceId: UUID })
 export const ReactBody = t.Object({ emoji: t.String({ minLength: 1, maxLength: 16 }) })
 /** DELETE de reação: emoji vai no path (o cliente faz encodeURIComponent). */
 export const EmojiParams = t.Object({ id: UUID, emoji: t.String({ minLength: 1, maxLength: 64 }) })
-
-// ── Webhooks (entrada via gateway) ───────────────────────────────────────────
-/**
- * Concessão/revogação de acesso (funil/members → gateway → hub): invalida o
- * micro-cache de acesso a cursos do usuário. Só o `userId` importa aqui; demais
- * campos do payload são ignorados (contrato tolerante).
- */
-export const GrantWebhookBody = t.Object(
-  {
-    userId: UUID,
-    event: t.Optional(t.String({ maxLength: 100 })),
-  },
-  { additionalProperties: true },
-)
 
 // ── Anexos ───────────────────────────────────────────────────────────────────
 const ATTACHMENT_KIND = t.Union([

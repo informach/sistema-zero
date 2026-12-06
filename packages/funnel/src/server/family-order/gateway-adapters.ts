@@ -1,6 +1,11 @@
 import { PublishedActivityLibraryAnswerSchema } from '@sistemazero/core/activity-library'
 import {
   ComponentFulfillmentReceiptSchema,
+  FamilyLibraryOfferListSchema,
+  FamilyLibraryOfferLookupRequestSchema,
+  FamilyLibraryOfferLookupViewSchema,
+  FamilyLibraryOfferPageQuerySchema,
+  familyLibraryOfferScopeText,
   LicenseEarlyEndReceiptSchema,
   PartialRefundReceiptSchema,
   ProfileSelectionReceiptSchema,
@@ -16,6 +21,12 @@ import {
   familyOfferSlug,
   StandaloneCoursePurchasesResponseSchema,
 } from '@sistemazero/core/family-commerce'
+import {
+  LiveGroupHoldViewSchema,
+  LiveGroupWithdrawalResultSchema,
+  LiveSeatHoldViewSchema,
+} from '@sistemazero/core/live'
+import { sha256Hex } from '@sistemazero/core/security'
 import { z } from 'zod'
 
 export { gatewayFamilyAuthority } from './family-authority.adapter'
@@ -42,6 +53,8 @@ import {
   type PaymentsPort,
   type PixCharges,
   type RecurringAmounts,
+  type WorkshopGroupWithdrawals,
+  type WorkshopHolds,
 } from './ports'
 
 type Dependency = OrderDependencyUnavailableError['dependency']
@@ -135,6 +148,40 @@ export function gatewayFamilyPackageCatalog(gateway: GatewayClient): FamilyPacka
         throw new OrderDependencyUnavailableError('catalog', 'Cotação divergente.')
       return quote
     },
+    async libraryOffers(input) {
+      const query = FamilyLibraryOfferPageQuerySchema.parse(input)
+      const result = await gateway.familyLibraryOffers(query)
+      const refusal = CatalogRefusalSchema.safeParse(result.body)
+      if (
+        result.status === 409 &&
+        ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE'].includes(
+          refusal.data?.error.code ?? '',
+        )
+      )
+        throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      const page = read('catalog', result, FamilyLibraryOfferListSchema)
+      if (
+        page.items.length > query.limit ||
+        (page.nextCursor &&
+          page.nextCursor.scopeHash !== sha256Hex(familyLibraryOfferScopeText(query)))
+      )
+        throw new OrderDependencyUnavailableError(
+          'catalog',
+          'Página fora da consulta de bibliotecas.',
+        )
+      return page
+    },
+    async libraryOffer(input) {
+      const request = FamilyLibraryOfferLookupRequestSchema.parse(input)
+      const result = read(
+        'catalog',
+        await gateway.familyLibraryOffer(request),
+        FamilyLibraryOfferLookupViewSchema,
+      )
+      if (result.request.libraryId !== request.libraryId || result.request.slug !== request.slug)
+        throw new OrderDependencyUnavailableError('catalog', 'Biblioteca fora da consulta.')
+      return result
+    },
   }
 }
 
@@ -157,6 +204,57 @@ export function gatewayLibraryDirectory(gateway: GatewayClient): LibraryDirector
           'Não foi possível conferir a biblioteca publicada.',
         )
       return parsed.data.libraryId
+    },
+  }
+}
+
+/** A reserva da vaga no Members; o motivo da recusa (turma completa, fora da venda) chega à tela. */
+export function gatewayWorkshopHolds(gateway: GatewayClient): WorkshopHolds {
+  const call = async (path: string, body: unknown) => {
+    const result = await gateway.postSigned(path, body)
+    if (result.status === 409 || result.status === 404) {
+      const message = (result.body as { error?: { message?: unknown } } | null)?.error?.message
+      throw new FamilyOrderConflictError(
+        typeof message === 'string' && message.length <= 300
+          ? message
+          : 'A vaga desta turma não pôde ser reservada agora.',
+      )
+    }
+    return read('members', result, LiveSeatHoldViewSchema)
+  }
+  const group = async (path: string, body: unknown) => {
+    const result = await gateway.postSigned(path, body)
+    if (result.status === 409 || result.status === 404) {
+      const message = (result.body as { error?: { message?: unknown } } | null)?.error?.message
+      throw new FamilyOrderConflictError(
+        typeof message === 'string' && message.length <= 300
+          ? message
+          : 'Esta turma não pôde ser reservada agora.',
+      )
+    }
+    return read('members', result, LiveGroupHoldViewSchema)
+  }
+  return {
+    hold: (input) => call('/members/internal/commerce/workshop-holds', input),
+    release: (holdId, operationId) =>
+      call(`/members/internal/commerce/workshop-holds/${holdId}/release`, { operationId }),
+    holdGroup: (input) => group('/members/internal/commerce/workshop-groups', input),
+    releaseGroup: (cohortId, operationId) =>
+      group(`/members/internal/commerce/workshop-groups/${cohortId}/release`, { operationId }),
+  }
+}
+
+/** A desistência da turma exclusiva no Members (o 404 é a turma que não existe mais). */
+export function gatewayWorkshopGroupWithdrawals(gateway: GatewayClient): WorkshopGroupWithdrawals {
+  return {
+    async withdraw(cohortId, command) {
+      const result = await gateway.postSigned(
+        `/members/internal/commerce/workshop-groups/${cohortId}/withdraw`,
+        command,
+      )
+      if (result.status === 404)
+        return { kind: 'refused', reason: 'A turma desta compra não foi encontrada.' }
+      return read('members', result, LiveGroupWithdrawalResultSchema)
     },
   }
 }

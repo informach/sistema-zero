@@ -14,19 +14,20 @@ export interface PortalUrls {
 }
 
 /**
- * Caminho da Ajuda em cada app — espelha as rotas do community e do community-kids. No kids o
- * atendimento mora na área dos pais desde 11/10/2026; o `/responsavel/ajuda` dos e-mails já
- * enviados redireciona para cá.
+ * Caminho da Ajuda de cada portal. O chamado do portal `kids` foi aberto pelo responsável na área
+ * dos pais, que mora no Família desde o corte (proposta Família, fase 2): a resposta leva à Ajuda
+ * do Família, a mesma do adulto. Os `/pais/ajuda/atendimento` dos e-mails já enviados redirecionam
+ * para lá.
  */
 export const PORTAL_HELP_PATH: Record<TicketPortal, string> = {
   adult: '/ajuda',
-  kids: '/pais/ajuda/atendimento',
+  kids: '/ajuda',
 }
 
-/** Link da Ajuda do app que abriu o chamado. Nulo/legado cai no adulto, que sempre existiu. */
+/** Link da Ajuda no Família (`urls.adult`), para os dois portais e para o nulo/legado. */
 export function portalHelpUrl(portal: TicketPortal | null, urls: PortalUrls): string {
   const key: TicketPortal = portal ?? 'adult'
-  return `${urls[key].replace(/\/$/, '')}${PORTAL_HELP_PATH[key]}`
+  return `${urls.adult.replace(/\/$/, '')}${PORTAL_HELP_PATH[key]}`
 }
 
 /** "Olá, Maria!" ou "Olá!" — o nome do solicitante pode vir nulo; nunca expor e-mail. */

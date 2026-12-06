@@ -5,21 +5,24 @@ import { Button } from '@sistemazero/ui/button'
 import { Check, LoaderCircle } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
   dayText,
   momentText,
   money,
+  type OrderKind,
   type OrderPhase,
   openPix,
-  PHASE_COPY,
+  phaseCopy,
 } from '@/lib/family-subscribe'
 
 /**
- * O andamento do pedido da assinatura: a fase (Pix a pagar, em andamento, liberando, liberada,
+ * O andamento do pedido da assinatura (ou da biblioteca avulsa, `kind="library"`): a fase (Pix a pagar, em andamento, liberando, liberada,
  * em conferência, recusado, encerrado), o Pix com QR Code e copia e cola enquanto estiver aberto,
  * os valores (com o crédito do curso) e cada parte do pacote com o período, quando já liberada.
  */
 export function OrderStatus({
+  kind = 'subscription',
   order,
   phase,
   checking,
@@ -27,6 +30,7 @@ export function OrderStatus({
   onCheck,
   onRestart,
 }: {
+  kind?: OrderKind
   order: FamilyAccountSubscribeOrderView
   phase: OrderPhase
   checking: boolean
@@ -34,7 +38,7 @@ export function OrderStatus({
   onCheck: () => void
   onRestart: () => void
 }) {
-  const copy = PHASE_COPY[phase]
+  const copy = phaseCopy(kind, phase)
   const pix = phase === 'pix' ? openPix(order) : null
   const waiting = phase === 'pix' || phase === 'processing' || phase === 'activating'
   return (
@@ -132,9 +136,19 @@ export function OrderStatus({
         ) : null}
         {phase === 'done' ? (
           <>
-            <Link className="sz-btn" href="/minha-familia">
-              Ir para Minha família
-            </Link>
+            {kind === 'library' ? (
+              <Link className="sz-btn" href={FAMILIA_ROUTES.bibliotecas}>
+                Ir para as bibliotecas
+              </Link>
+            ) : kind === 'workshop' || kind === 'workshop-group' ? (
+              <Link className="sz-btn" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+                Ver as oficinas
+              </Link>
+            ) : (
+              <Link className="sz-btn" href="/minha-familia">
+                Ir para Minha família
+              </Link>
+            )}
             <Link className="sz-btn sz-btn-outline" href="/conta/compras">
               Ver em Compras
             </Link>

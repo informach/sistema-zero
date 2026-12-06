@@ -73,8 +73,10 @@ export interface PlanChangeCycleDeps {
   planChanges: PlanChangeStore
   repo: Pick<FunnelRepo, 'getLead'>
   gateway: GatewayClient
-  /** O app Kids (o link do e-mail leva à tela Planos). */
+  /** O app Kids: endereço antigo da tela Planos, quando falta o Família. */
   kidsCommunityUrl: string
+  /** O app Família (`COMMUNITY_URL`): o link do e-mail leva à Conta › Compras dele. */
+  familiaUrl?: string
   log?: Log
   /** Falha de dinheiro: erro alertável (acerto 3). Sem ele, vai ao `log`. */
   alert?: Log
@@ -240,10 +242,13 @@ async function sendReady(
   today: string,
 ): Promise<boolean> {
   const { firstName } = splitName(row.contactName)
-  const link = new URL(
-    `/login/responsavel?next=${encodeURIComponent('/pais/conta/planos')}`,
-    deps.kidsCommunityUrl,
-  ).href
+  // A troca de plano mora na Conta do Família (corte da área dos pais, fase 2).
+  const link = deps.familiaUrl
+    ? new URL('/conta/compras', deps.familiaUrl).href
+    : new URL(
+        `/login/responsavel?next=${encodeURIComponent('/pais/conta/planos')}`,
+        deps.kidsCommunityUrl,
+      ).href
   const result = await deps.gateway.sendMessage(
     {
       channel: 'email',

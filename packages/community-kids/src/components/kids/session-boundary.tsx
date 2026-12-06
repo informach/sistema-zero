@@ -3,9 +3,8 @@
 import { DocumentSessionBoundary } from '@sistemazero/member-shell/components/document-session-boundary'
 
 /**
- * O que a pessoa lê quando a sessão desta página não é mais a do navegador. O botão diz para
- * onde vai: a criança volta à escolha de perfis; o responsável reabre a área dos pais, que
- * pede o login de novo se a sessão adulta acabou.
+ * O que a criança lê quando a sessão desta página não é mais a do navegador: o botão volta à
+ * escolha de perfis. (A versão do responsável saiu com a área dos pais, proposta Família #32.)
  */
 const COPY = {
   student: {
@@ -14,14 +13,8 @@ const COPY = {
     action: 'Continuar com meu perfil',
     href: '/perfis',
   },
-  parent: {
-    title: 'O perfil mudou em outra aba',
-    text: 'A área dos pais desta página foi trocada ou encerrada. Abra de novo para continuar com os seus dados.',
-    action: 'Abrir a área dos pais',
-    href: '/pais',
-  },
 } as const
 
-export function SessionBoundary({ kind }: { kind: 'parent' | 'student' }) {
+export function SessionBoundary({ kind }: { kind: 'student' }) {
   return <DocumentSessionBoundary copy={COPY[kind]} checkUrl="/api/study/session" />
 }

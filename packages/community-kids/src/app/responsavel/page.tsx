@@ -1,10 +1,15 @@
-import { redirect } from 'next/navigation'
+import { FamiliaHandoff } from '@/components/kids/familia-handoff'
+
+export const dynamic = 'force-dynamic'
 
 /**
- * O acompanhamento virou a parte Acompanhamento da área dos pais (11/10/2026) e, no redesenho de
- * 14/11/2026, a aba Progresso de cada filho, que se abre pela Família. O endereço antigo continua
- * valendo para links salvos e e-mails já enviados.
+ * O endereço mais antigo do acompanhamento (antes de 11/10/2026). Os links salvos e os e-mails já
+ * enviados vão direto às crianças, em Minha família, no Sistema Zero Família.
  */
-export default function ResponsavelPage() {
-  redirect('/pais/familia')
+export default async function ResponsavelPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  return <FamiliaHandoff segments={['familia']} query={await searchParams} />
 }

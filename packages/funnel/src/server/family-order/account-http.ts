@@ -13,9 +13,11 @@ import {
   type FamilyAccountSessionAuthority,
 } from './account-authority'
 import type { AccountCourseCredit } from './account-course-credit'
+import type { AccountLibrary } from './account-library'
 import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
 import type { RecurringRiders } from './recurring-riders'
+import type { WorkshopWithdrawals } from './workshop-withdrawal'
 
 const DEFAULT_BODY_LIMIT_BYTES = 2 * 1024
 const PRIVATE = { 'cache-control': 'private, no-store' } as const
@@ -53,7 +55,11 @@ export type AccountSession = Readonly<{ email: string | null }>
  * `course-credit-authorization-revoke` ("Se quem contrata for o outro adulto, o titular autoriza
  * o uso do benefício"). Assinatura do pacote pela conta ("Um único pacote, vendido por duas
  * portas"): `subscribe-quote` (a cotação), `subscribe-order` (o pedido, Pix ou cartão, com o
- * crédito do curso aceito) e `subscribe-status` (acompanhar o pedido e pagar o Pix).
+ * crédito do curso aceito) e `subscribe-status` (acompanhar o pedido e pagar o Pix). Biblioteca
+ * avulsa ("avulsos para não assinantes"): `library-offers` (a vitrine) e `library-quote` (a
+ * cotação); o pedido e o estado são os da assinatura. Ingresso da oficina oficial (Etapa 4):
+ * `workshop-quote` (reserva a vaga da criança e mostra o texto) e `workshop-order` (o pedido, Pix ou
+ * cartão); o estado é o `subscribe-status`.
  */
 export function familyAccountActions(
   deps: Readonly<{
@@ -62,10 +68,23 @@ export function familyAccountActions(
       AccountCourseCredit,
       'listForAccount' | 'authorizeForAccount' | 'revokeForAccount'
     >
-    subscribe: Pick<AccountSubscribe, 'quoteForAccount' | 'orderForAccount' | 'statusForAccount'>
+    subscribe: Pick<
+      AccountSubscribe,
+      | 'quoteForAccount'
+      | 'orderForAccount'
+      | 'statusForAccount'
+      | 'workshopQuoteForAccount'
+      | 'workshopOrderForAccount'
+      | 'workshopGroupQuoteForAccount'
+      | 'workshopGroupOrderForAccount'
+    >
+    library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
+    /** A desistência da turma exclusiva no prazo (ausente: a ação não existe). */
+    withdrawals?: Pick<WorkshopWithdrawals, 'withdrawForAccount'>
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'
+  const withdrawals = deps.withdrawals
   return {
     'recurring-riders': {
       run: (accountId, _body, authority) => deps.riders.listForAccount(accountId, authority),
@@ -107,6 +126,44 @@ export function familyAccountActions(
       run: (accountId, body, authority) =>
         deps.subscribe.statusForAccount(accountId, body, authority),
     },
+    'library-offers': {
+      run: (accountId, body, authority) =>
+        deps.library.offersForAccount(accountId, body, authority),
+    },
+    'library-quote': {
+      run: (accountId, body, authority) => deps.library.quoteForAccount(accountId, body, authority),
+    },
+    'workshop-quote': {
+      run: (accountId, body, authority) =>
+        deps.subscribe.workshopQuoteForAccount(accountId, body, authority),
+    },
+    // Como o `subscribe-order`: a própria conta pagando; pagador e cartão passam de 2 KiB.
+    'workshop-order': {
+      maxBodyBytes: 8 * 1024,
+      run: (accountId, body, authority, session) =>
+        deps.subscribe.workshopOrderForAccount(accountId, body, session.email, authority),
+    },
+    // A turma exclusiva: a cotação reserva a turma inteira; o pedido cobra.
+    'workshop-group-quote': {
+      run: (accountId, body, authority) =>
+        deps.subscribe.workshopGroupQuoteForAccount(accountId, body, authority),
+    },
+    'workshop-group-order': {
+      maxBodyBytes: 8 * 1024,
+      run: (accountId, body, authority, session) =>
+        deps.subscribe.workshopGroupOrderForAccount(accountId, body, session.email, authority),
+    },
+    // A desistência da turma exclusiva em até 7 dias (CDC, art. 49): mexe em dinheiro, pede login
+    // recente.
+    ...(withdrawals
+      ? {
+          'workshop-group-withdraw': {
+            reauthMessage: 'Para desistir da turma, entre de novo na sua conta.',
+            run: (accountId: string, body: unknown, authority: CurrentFamilyAccountAuthority) =>
+              withdrawals.withdrawForAccount(accountId, body, authority),
+          } satisfies FamilyAccountAction,
+        }
+      : {}),
   }
 }
 

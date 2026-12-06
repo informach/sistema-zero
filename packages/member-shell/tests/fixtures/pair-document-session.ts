@@ -45,8 +45,18 @@ const pair = {
   ],
   createdAt: '2026-12-04T00:00:00Z',
 }
+/** Estas provas não leem nem gravam projeto: o bucket recusa qualquer uso. */
+const noStorage = {
+  read: async () => {
+    throw new Error('sem bucket nesta prova')
+  },
+  create: async () => {
+    throw new Error('sem bucket nesta prova')
+  },
+}
 const deps = {
   session: { getSession: async () => context.getStore() ?? null },
+  storage: noStorage,
   gateway: async (path: string, options: { method: string }) => {
     calls.push({ path, method: options.method })
     return {

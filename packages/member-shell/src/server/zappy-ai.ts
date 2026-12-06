@@ -30,7 +30,6 @@ import {
   sanitizeStudioTutorExcerpt,
 } from '@sistemazero/studio/tutor-safety'
 import { z } from 'zod'
-import { getEnv } from '../lib/env'
 import type { StudioTier } from '../lib/studio-tier'
 import {
   isZappyHelpHit,
@@ -38,8 +37,14 @@ import {
   type ZappyKnowledgeHitView,
   type ZappyStoredResponseView,
 } from '../lib/types'
+import { STUDIO_AI_RUN_MODEL } from './ai'
 import { PENSA_CHILD_SAFETY_CLAUSE } from './child-safety'
-import { completePensaJson, type PensaJsonTransport } from './pensa-llm'
+import {
+  completePensaJson,
+  createPensaLlmBudget,
+  type PensaJsonTransport,
+  serviceTimeoutMs,
+} from './pensa-llm'
 import {
   observationCanYield,
   type ZappyInvestigationInput,
@@ -1492,14 +1497,13 @@ export function prepareStudioZappyAnswer(input: StudioZappyAnswerInput): Prepare
   const instances = new Map(context.blocks.map((block) => [block.id, block.type]))
   const knowledge =
     context.environment?.programmingLanguage === 'python' ? [] : (input.knowledge ?? [])
-  const env = getEnv()
   return {
     programmingLanguage: context.environment?.programmingLanguage ?? 'javascript',
     system,
     user,
     files: context.kind === 'pro' ? context.code : undefined,
     sourceRevision: context.kind === 'pro' ? context.pro?.revision : undefined,
-    model: env.OPENROUTER_ZAPPY_MODEL || env.OPENROUTER_PENSA_MODEL || env.OPENROUTER_MODEL,
+    model: STUDIO_AI_RUN_MODEL.zappy,
     mode: context.mode,
     kind: context.kind,
     profileName: input.profileName,
@@ -1556,86 +1560,97 @@ export async function answerPreparedStudioZappy(
   opts?: { startedAt?: number; transport?: PensaJsonTransport; signal?: AbortSignal },
 ): Promise<StudioZappyAnswerResult> {
   const startedAt = opts?.startedAt ?? Date.now()
-  const ask = (user: string, maxAttempts: 1 | 2) =>
-    completePensaJson({
-      system: prepared.system,
-      user,
-      schema: RawAnswer,
-      jsonSchema: RAW_ANSWER_JSON_SCHEMA,
-      schemaName: 'studio_zappy_answer',
-      model: prepared.model,
-      maxTokens: 2000,
-      temperature: 0.25,
-      maxAttempts,
-      bodyTimeoutMs: 45_000,
-      transport: opts?.transport,
-      signal: opts?.signal,
-    })
-  let raw = await ask(prepared.user, 2)
-  let rejection = invalidStudioZappyAnswerReason(
-    raw,
-    prepared.mode,
-    prepared.kind,
-    prepared.programmingLanguage,
+  const budget = createPensaLlmBudget(
+    serviceTimeoutMs(45_000) - Math.max(0, Date.now() - startedAt),
+    opts?.signal,
   )
-  if (rejection && Date.now() - startedAt < 50_000) {
-    console.warn('[studio-zappy] resposta reprovada — pedindo reparo', {
-      reason: rejection,
-      mode: prepared.mode,
-      kind: prepared.kind,
-    })
-    raw = await ask(
-      `${prepared.user}\n\nATENÇÃO: sua resposta anterior foi reprovada porque ${REJECTION_HINTS[rejection]}. Gere uma NOVA resposta para a MESMA dúvida corrigindo exatamente isso.`,
-      1,
-    )
-    rejection = invalidStudioZappyAnswerReason(
+  try {
+    const ask = (user: string, maxAttempts: 1 | 2) =>
+      completePensaJson({
+        system: prepared.system,
+        user,
+        schema: RawAnswer,
+        jsonSchema: RAW_ANSWER_JSON_SCHEMA,
+        schemaName: 'studio_zappy_answer',
+        use: 'zappy',
+        model: prepared.model,
+        maxTokens: 2000,
+        temperature: 0.25,
+        maxAttempts,
+        bodyTimeoutMs: 45_000,
+        timeoutMs: budget.remainingMs(),
+        transport: opts?.transport,
+        signal: budget.signal,
+      })
+    let raw = await ask(prepared.user, 2)
+    let rejection = invalidStudioZappyAnswerReason(
       raw,
       prepared.mode,
       prepared.kind,
       prepared.programmingLanguage,
     )
-  }
-  if (rejection) {
-    console.warn('[studio-zappy] resposta do modelo reprovada', {
-      reason: rejection,
-      mode: prepared.mode,
-      kind: prepared.kind,
-    })
-    return {
-      response: deterministic(
-        `Não consegui validar essa explicação. ${studioTutorContextHint(prepared.kind)} Tente novamente.`,
-        'needs-context',
-      ),
-      rejection,
+    if (rejection && Date.now() - startedAt < 50_000) {
+      console.warn('[studio-zappy] resposta reprovada — pedindo reparo', {
+        reason: rejection,
+        mode: prepared.mode,
+        kind: prepared.kind,
+      })
+      raw = await ask(
+        `${prepared.user}\n\nATENÇÃO: sua resposta anterior foi reprovada porque ${REJECTION_HINTS[rejection]}. Gere uma NOVA resposta para a MESMA dúvida corrigindo exatamente isso.`,
+        1,
+      )
+      rejection = invalidStudioZappyAnswerReason(
+        raw,
+        prepared.mode,
+        prepared.kind,
+        prepared.programmingLanguage,
+      )
     }
+    if (rejection) {
+      console.warn('[studio-zappy] resposta do modelo reprovada', {
+        reason: rejection,
+        mode: prepared.mode,
+        kind: prepared.kind,
+      })
+      return {
+        response: deterministic(
+          `Não consegui validar essa explicação. ${studioTutorContextHint(prepared.kind)} Tente novamente.`,
+          'needs-context',
+        ),
+        rejection,
+      }
+    }
+    const response = validatedStudioZappyResponse(
+      raw,
+      prepared.profileName,
+      prepared.byType,
+      prepared.instances,
+      prepared.mode,
+      prepared.kind,
+      prepared.knowledge,
+      prepared.files,
+      prepared.sourceRevision,
+      prepared.programmingLanguage,
+    )
+    const requestedRefs = prepared.kind === 'pro' ? 0 : raw.blockReferences.length
+    if (requestedRefs > response.blockReferences.length) {
+      console.warn('[studio-zappy] referência de bloco descartada', {
+        dropped: requestedRefs - response.blockReferences.length,
+        mode: prepared.mode,
+      })
+    }
+    const unknownNames = unknownBlockNamesInText(response.text, prepared.byType)
+    if (unknownNames.length) {
+      console.warn('[studio-zappy] bloco citado no texto fora do catálogo', {
+        names: unknownNames,
+        mode: prepared.mode,
+      })
+    }
+    budget.remainingMs()
+    return { response }
+  } finally {
+    budget.dispose()
   }
-  const response = validatedStudioZappyResponse(
-    raw,
-    prepared.profileName,
-    prepared.byType,
-    prepared.instances,
-    prepared.mode,
-    prepared.kind,
-    prepared.knowledge,
-    prepared.files,
-    prepared.sourceRevision,
-    prepared.programmingLanguage,
-  )
-  const requestedRefs = prepared.kind === 'pro' ? 0 : raw.blockReferences.length
-  if (requestedRefs > response.blockReferences.length) {
-    console.warn('[studio-zappy] referência de bloco descartada', {
-      dropped: requestedRefs - response.blockReferences.length,
-      mode: prepared.mode,
-    })
-  }
-  const unknownNames = unknownBlockNamesInText(response.text, prepared.byType)
-  if (unknownNames.length) {
-    console.warn('[studio-zappy] bloco citado no texto fora do catálogo', {
-      names: unknownNames,
-      mode: prepared.mode,
-    })
-  }
-  return { response }
 }
 
 export async function answerStudioZappy(

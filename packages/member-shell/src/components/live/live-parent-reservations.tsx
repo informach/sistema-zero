@@ -1,16 +1,29 @@
 'use client'
+import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import type { LiveCatalogView } from '@sistemazero/core/live'
 import { Button, Dialog } from '@sistemazero/ui'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { liveRequest } from '../../lib/live/client'
+import {
+  PARENT_LEARNERS_PATH,
+  PARENT_NEW_CHILD_HREF,
+  parentLiveEnrollmentPath,
+} from '../../lib/live/parent-endpoints'
+import {
+  collectParentLearnerDirectory,
+  ParentDirectoryReadError,
+} from '../../lib/parent-learner-directory'
+import { studyErrorMessage, studyRequest } from '../../lib/study-request'
 
 export function LiveParentReservations({
   catalog,
   onAssigned,
+  cardClassName = 'kids-carta',
 }: {
   catalog: LiveCatalogView
   onAssigned(): void
+  cardClassName?: string
 }) {
   const [profiles, setProfiles] = useState<{ id: string; name: string }[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -26,7 +39,7 @@ export function LiveParentReservations({
     setBusy(enrollmentId)
     setError(null)
     try {
-      await liveRequest(`/api/parents/live/enrollments/${enrollmentId}/assign`, { learnerId })
+      await liveRequest(parentLiveEnrollmentPath(enrollmentId, 'assign'), { learnerId })
       setConfirming(null)
       onAssigned()
     } catch (cause) {
@@ -37,22 +50,35 @@ export function LiveParentReservations({
   }
   useEffect(() => {
     const controller = new AbortController()
-    liveRequest<{ profiles: { id: string; name: string }[] }>(
-      '/api/profiles',
-      undefined,
-      'GET',
-      controller.signal,
+    // O diretório da família (todas as páginas ou falha), com a prova da sessão do documento.
+    collectParentLearnerDirectory(
+      (page) => {
+        const query = new URLSearchParams({ limit: String(page.limit) })
+        if (page.after) query.set('after', page.after)
+        return studyRequest(`${PARENT_LEARNERS_PATH}?${query}`, undefined, 'GET')
+      },
+      { signal: controller.signal },
     )
-      .then((result) => setProfiles(result.profiles))
+      .then((entries) =>
+        setProfiles(
+          entries.map((entry) => ({
+            id: parentDirectoryProfileId(entry),
+            name: entry.kind === 'legacy_profile' ? entry.profile.name : entry.profile.label,
+          })),
+        ),
+      )
       .catch((cause) => {
-        if (!controller.signal.aborted) setError(cause.message)
+        if (!controller.signal.aborted)
+          setError(
+            cause instanceof ParentDirectoryReadError ? cause.message : studyErrorMessage(cause),
+          )
       })
     return () => controller.abort()
   }, [])
   const pending = catalog.enrollments.filter((item) => item.status === 'active' && !item.learnerId)
   if (!pending.length) return null
   return (
-    <section className="kids-carta space-y-3 p-6">
+    <section className={`${cardClassName} space-y-3 p-6`}>
       <h2 className="sz-display text-2xl">Quem vai participar?</h2>
       <p className="text-sm text-muted-foreground">
         Escolha o perfil da criança para cada vaga reservada.
@@ -103,7 +129,7 @@ export function LiveParentReservations({
           </Button>
         </form>
       ))}
-      <Link href="/pais/nova-crianca" className="inline-block font-bold text-primary underline">
+      <Link href={PARENT_NEW_CHILD_HREF} className="inline-block font-bold text-primary underline">
         Criar um perfil para a criança
       </Link>
       <Dialog

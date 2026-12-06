@@ -17,6 +17,7 @@ import { loadEnv } from '../src/infrastructure/config/env'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 import { DrizzleSenderRepository } from '../src/infrastructure/persistence/drizzle/sender.repository'
 import { DrizzleTemplateRepository } from '../src/infrastructure/persistence/drizzle/template.repository'
+import { activityDemoRetentionTemplates } from './activity-demo-retention-templates'
 import { familyAnnualRenewalTemplates } from './family-annual-renewal-templates'
 import { familyPauseTemplates } from './family-pause-templates'
 import { subscriptionRecoveryTemplates } from './subscription-recovery-templates'
@@ -215,6 +216,7 @@ const adultGiftOrigin = (campaign: boolean) =>
 export const seeds = [
   ...subscriptionRecoveryTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...familyPauseTemplates({ emailLayout, p, ctaButton, fallbackLink }),
+  ...activityDemoRetentionTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...familyAnnualRenewalTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...(['kids-welcome', 'kids-new-access'] as const).flatMap((key) => {
     const first = key === 'kids-welcome'

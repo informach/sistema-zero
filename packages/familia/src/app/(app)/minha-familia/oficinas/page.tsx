@@ -1,6 +1,9 @@
 import { LiveCatalog } from '@sistemazero/member-shell/components/live/live-catalog'
 import { redirect } from 'next/navigation'
+import { WorkshopGroups } from '@/components/familia/parents/workshop-groups'
+import { WorkshopOffers } from '@/components/familia/parents/workshop-offers'
 import { canViewParentArea } from '@/lib/parent-view-session'
+import { isOwnCheckoutSession } from '@/server/own-checkout'
 import { getSession } from '@/server/session'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle } from '../_components/parent-ui'
@@ -16,7 +19,14 @@ export default async function ParentWorkshopsPage() {
         title="Oficinas ao vivo"
         text="Os encontros ao vivo dos seus filhos, quem participa de cada um e como deixar tudo pronto para o dia."
       />
-      <LiveCatalog mode="parent" prepareHref="/minha-familia/criancas" />
+      <LiveCatalog mode="parent" skin="adult" prepareHref="/minha-familia/criancas" />
+      {/* As turmas à venda (Etapa 4): só quem compra pela própria conta. */}
+      {isOwnCheckoutSession(session) ? (
+        <>
+          <WorkshopGroups viewerId={session.id} />
+          <WorkshopOffers />
+        </>
+      ) : null}
     </ParentShell>
   )
 }

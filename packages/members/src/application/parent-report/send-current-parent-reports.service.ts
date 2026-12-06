@@ -37,6 +37,8 @@ export interface CurrentParentReportOptions {
   hour: number
   batchLimit?: number
   kidsUrl: string
+  /** O app Família (`COMMUNITY_URL`), destino do link do resumo. */
+  familiaUrl?: string
 }
 export interface ParentReportCycleResult {
   accepted: number
@@ -206,6 +208,7 @@ export class SendCurrentParentReportsService {
         facts: facts.facts,
         games: facts.games,
         kidsUrl: this.#options.kidsUrl,
+        familiaUrl: this.#options.familiaUrl,
       })
       current.assertCurrent()
       facts.sourceWindow?.assertCurrent()

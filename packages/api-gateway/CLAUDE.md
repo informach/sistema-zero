@@ -1,5 +1,21 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Corte da área dos pais do Kids, fase 2, camada 1 (proposta Família, 06/12/2026)
+
+- `claims-user-resolver.ts` não resolve usuário para token com `kids.parent` nem para claim `kids`
+  ilegível (antes a ilegível virava sessão "sem Kids", com app Família). Aluno e escola seguem.
+- O Auth não emite mais `kids.parent`. Os ramos `parent` de `kids-access-policy.ts` e
+  `header-rules.ts` ficaram inalcançáveis; saem na limpeza das camadas seguintes.
+
+## Descoberta de perfis para consentimento (revisão117,05/12/2026)
+
+`auth-guarded-profile-discovery`: POST privado no path do Core, HMAC exclusivamente
+Members, até4096bytes. Remove identidade humana antes de encaminhar ao Auth. Limite
+600/min por `identity.actor.userId`, não por consumidor compartilhado. A resposta
+enumera perfis; não concede guarda nem permissão de consentimento.
+Prova da borda em `tests/integration/guarded-profile-discovery-consumers.test.ts`.
+
+
 ## Bibliotecas do responsável e "Para fazer" (proposta Família, Etapa 3, 05/12/2026)
 
 Em `activity-player-routes.ts`: leituras `members-parents-child-activity-libraries` e
@@ -7,6 +23,13 @@ Em `activity-player-routes.ts`: leituras `members-parents-child-activity-librari
 `members-parents-child-activity-suggest` e `-activity-suggestion-withdraw` (30/min, corpo do
 comando) e a leitura da criança `members-activity-suggestions-mine`. Teste:
 `tests/unit/activity-player-routes-config.test.ts`.
+- **Experimentar como adulto** (`/members/parents/children/:profileId/activity-demos`): abrir
+  `members-parents-child-activity-demo-open` (POST, 30/min, corpo do comando, auditada), ler
+  `-activity-demo` (GET `/:demoId`), o projeto `-activity-demo-project` (GET
+  `/:demoId/projects/:stepId`, 240/min), a chave `-activity-demo-project-key` (GET
+  `…/key/:sha256`, 240/min), salvar `-activity-demo-project-commit` (POST, 120/min, auditada) e o
+  material `-activity-demo-material` (GET `/:demoId/materials/:materialId`, 240/min). JWT de conta
+  ativa; o responsável alcança pelo `/members/parents/*` e a criança nunca. Sem DELETE.
 
 
 ## Extra em conferência pela equipe (proposta Família, 04/12/2026)
@@ -45,7 +68,14 @@ injetado e caminho reescrito para `/api/internal/family-account/<ação>`. Créd
 pela conta: `funnel-family-account-subscribe-quote` (30/min, `timeoutMs: 20_000`: Auth, Members e
 Catalog na mesma chamada; sem auditoria, não cobra), `-subscribe-order` (10/min, auditada,
 `maxBodyBytes: 8192` para pagador e cartão tokenizado, `timeoutMs: 45_000`: Catalog, Members,
-Auth e Payments) e `-subscribe-status` (120/min, a tela acompanha o pedido e o Pix). O funil confere o
+Auth e Payments) e `-subscribe-status` (120/min, a tela acompanha o pedido e o Pix). Biblioteca
+avulsa para quem não assina (05/12/2026): `funnel-family-account-library-offers` (120/min) e
+`-library-quote` (30/min), as duas com `timeoutMs: 20_000` e sem auditoria (não cobram); o funil lê
+a vitrine em `catalog-family-price-libraries` (`POST /catalog/internal/family-prices/libraries`)
+e a identidade exata em `catalog-family-price-library-lookup` (`POST .../libraries/lookup`), HMAC
+só do `funnel`, corpo assinado estrito de até 2 KiB, `catalogInternalTransforms`, 600/min e
+`private, no-store`. Não há GET equivalente. A primeira recebe página/busca/cursor; a segunda,
+ID+slug exatos. Teste em `family-pricing-config.test.ts`. O funil confere o
 portador regular e o login recente pelos headers de identidade. Token Kids (pai ou aluno) não
 alcança (segmento `internal`). Testes: `tests/unit/family-order-config.test.ts` e
 `tests/unit/kids-access-policy.test.ts`.
@@ -1005,3 +1035,12 @@ indica e retira a indicação; programa, orçamento, aprovar, recusar, revogar, 
 justificativa (`/restricted`) são `TEAM_ADMIN_ROLES`, com auditoria nas escritas. A leitura da
 família usa `/members/parents/families/:familyId/scholarships`, já coberta pela política do Kids
 para a sessão do responsável. Teste: `tests/unit/scholarship-routes-config.test.ts`.
+
+
+## Compactação do worker de criações (FAM105,05/12/2026)
+
+POST /members/creations/tombstones/compact é literal e HMAC exclusivo
+member-shell. O worker já chamava a rota nativa do Members; sem este registro
+a borda devolvia404 e o cron reportava tombstoneCompactionFailed. Não usar
+JWT, curinga de edição ou consumidor genérico. Compactação legada não remove
+os tombstones privados activity-demo-private, que precisam impedir PUT tardio.

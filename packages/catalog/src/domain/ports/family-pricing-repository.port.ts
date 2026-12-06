@@ -3,6 +3,12 @@ import type {
   ActivityLibraryCommercialSearchPage,
 } from '@sistemazero/core/activity-library'
 import type {
+  FamilyLibraryOfferList,
+  FamilyLibraryOfferLookupRequest,
+  FamilyLibraryOfferLookupView,
+  FamilyLibraryOfferPageQuery,
+} from '@sistemazero/core/commerce/family-order'
+import type {
   FamilyCatalogPreparation,
   FamilyCatalogSourceView,
   FamilyPriceApproval,
@@ -42,6 +48,12 @@ export interface FamilyPricingRepository {
   withdraw(command: WithdrawFamilyPrice, now: Date): Promise<void>
   quote(command: QuoteFamilyPrices, now: Date): Promise<FamilyPricingQuote>
   scope(command: FamilyQuoteScopeRequest): Promise<FamilyQuoteLibraryScope>
+  /** Ofertas `family_v2` ativas e vigentes em `now`, com preço publicado e biblioteca no produto. */
+  libraryOffers(query: FamilyLibraryOfferPageQuery, now: Date): Promise<FamilyLibraryOfferList>
+  libraryOffer(
+    input: FamilyLibraryOfferLookupRequest,
+    now: Date,
+  ): Promise<FamilyLibraryOfferLookupView>
   claim(
     command: ClaimFamilyQuote,
     clock: () => Date,

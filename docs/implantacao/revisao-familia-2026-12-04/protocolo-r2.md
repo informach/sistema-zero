@@ -34,3 +34,26 @@ confirma o comportamento do R2. [Integridade no S3](https://docs.aws.amazon.com/
 A consulta documental e a revisão independente não confirmaram defeito nesse protocolo; nenhuma
 proteção alternativa especulativa foi introduzida. Domínio definitivo do Família e operação em
 produção conservam seus próprios critérios de implantação.
+
+
+## Remoção privada e concorrência com envio tardio
+
+Em05/12 o SDK fixado no workspace foi executado no Admin da staging61c, com
+identidade completa do deployment e bucket testes-privado conferidos antes de
+qualquer acesso. Um objeto sintético de propriedade desta revisão comprovou:
+criação IfNoneMatch, recusa412 da criação repetida e do IfMatch divergente,
+substituição com ETag correto, recusa412 do envio tardio e leitura exata do
+tombstone. Ao final, somente esse objeto foi apagado e o HEAD404 foi conferido.
+[Evidência de CAS, namespace e agendador](evidencias/r2-cas-2026-12-05.json).
+
+O worker da aplicação mantém o tombstone mínimo na mesma chave: não apaga essa
+barreira para permitir a recriação tardia. O DELETE do probe removeu apenas seu
+objeto sintético qa, sem ledger de cliente. Admin/Família/Kids foram comparados
+em memória quanto a conta, bucket e endpoint privados; nenhuma credencial ou
+tag de comparação foi registrada. Members continua sem credenciais R2.
+
+O agendador Cloudflare existente foi consultado sem alterações: versão publicada
+e cron */5confirmados, com ambos os destinos configurados. Esta constatação
+não equivale à execução da nova fila privada antes de seu deployment. As provas
+SQL do ledger e os testes do worker declaram seus dublês; não substituem o aceite
+integrado posterior ao corte explícito de emissão.

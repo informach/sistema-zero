@@ -1,11 +1,14 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { ActivityMeasurement } from '@sistemazero/core/activity-attempts'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 /**
  * P1-11 no Kids: o player (etapas, jogar, fechar e concluir), os BFFs da criança (projeto e
- * material pelo bucket privado, com o hash conferido) e a dupla na área dos pais.
+ * material pelo bucket privado, com o hash conferido) e a fábrica da dupla do responsável
+ * (`createGuardianPairRoutes` do member-shell), que o Kids não monta mais desde a fase 1 da remoção
+ * da área dos pais (05/12/2026) e o Família monta.
  */
 mock.module('server-only', () => ({}))
 const { ActivityPlayer } = await import(
@@ -69,7 +72,8 @@ describe('player da atividade', () => {
       'disabled',
       true,
     )
-    expect(screen.getByText('Jogue a versão mais recente do projeto.')).toBeTruthy()
+    // No "Ainda falta" e na faixa do Zappy da etapa.
+    expect(screen.getAllByText('Jogue a versão mais recente do projeto.').length).toBe(2)
     // A etapa de jogar abre a revisão salva pelo BFF.
     fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
     await waitFor(() =>
@@ -93,6 +97,195 @@ describe('player da atividade', () => {
         (screen.getByRole('button', { name: 'Concluir atividade' }) as HTMLButtonElement).disabled,
       ).toBe(false),
     )
+  })
+
+  test('o jogo conta a partida: a primeira rodada registra uma vez, sem a criança declarar', async () => {
+    const calls = fakeFetch(({ url }) =>
+      url.includes('/projetos/')
+        ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
+        : Response.json(playerView({ missing: [] })),
+    )
+    type Round = { round: number; total: number; correct: boolean; firstTry: boolean }
+    const RoundStage = ({ onRoundPlayed }: { onRoundPlayed?: (round: Round) => void }) => (
+      <button
+        type="button"
+        onClick={() => onRoundPlayed?.({ round: 1, total: 10, correct: true, firstTry: true })}
+      >
+        rodada jogada
+      </button>
+    )
+    render(
+      <ActivityPlayer
+        initial={playerView()}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={RoundStage}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
+    await waitFor(() => expect(screen.queryByText('rodada jogada') !== null).toBe(true))
+    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+    await waitFor(() =>
+      expect(screen.queryByText('O jogo registrou a sua partida.') !== null).toBe(true),
+    )
+    const declared = calls.filter((call) => call.url.endsWith('/participation-records'))
+    expect(declared.length).toBe(1)
+    expect(declared[0]?.body).toMatchObject({
+      stepId: PLAYER_IDS.play,
+      criterionId: null,
+      projectRevision: 1,
+      statement: 'Partida registrada pelo jogo',
+      withSupport: false,
+    })
+    // Com a partida registrada, outra rodada não registra de novo.
+    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+    expect(calls.filter((call) => call.url.endsWith('/participation-records')).length).toBe(1)
+    expect(
+      (screen.getByRole('button', { name: 'Concluir atividade' }) as HTMLButtonElement).disabled,
+    ).toBe(false)
+  })
+
+  test('as rodadas do jogo entram na medição agregada, sem perfil, ao sair da tela', async () => {
+    const calls = fakeFetch(({ url }) =>
+      url.includes('/projetos/')
+        ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
+        : url.endsWith('/measurements')
+          ? Response.json({ recorded: 2 })
+          : Response.json(playerView({ missing: [] })),
+    )
+    type Round = { round: number; total: number; correct: boolean; firstTry: boolean }
+    let next = 1
+    const RoundStage = ({ onRoundPlayed }: { onRoundPlayed?: (round: Round) => void }) => (
+      <button
+        type="button"
+        onClick={() => {
+          onRoundPlayed?.({ round: next, total: 10, correct: next === 1, firstTry: next === 1 })
+          next += 1
+        }}
+      >
+        rodada jogada
+      </button>
+    )
+    const view = render(
+      <ActivityPlayer
+        initial={playerView()}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={RoundStage}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
+    await waitFor(() => expect(screen.queryByText('rodada jogada') !== null).toBe(true))
+    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+    fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
+    expect(calls.some((call) => call.url.endsWith('/measurements'))).toBe(false)
+    view.unmount()
+    const measured = calls.filter((call) => call.url.endsWith('/measurements'))
+    expect(measured.length).toBe(1)
+    expect(measured[0]?.url).toBe(`/api/bibliotecas/tentativas/${PLAYER_IDS.attempt}/measurements`)
+    const items = (measured[0]?.body as { items: unknown[] }).items
+    expect(items).toEqual([
+      {
+        kind: 'round',
+        afterCompletion: false,
+        stepId: PLAYER_IDS.play,
+        correct: true,
+        firstTry: true,
+      },
+      {
+        kind: 'round',
+        afterCompletion: false,
+        stepId: PLAYER_IDS.play,
+        correct: false,
+        firstTry: false,
+      },
+    ])
+    expect(JSON.stringify(measured[0]?.body).includes('profile')).toBe(false)
+  })
+
+  test('tempo visível sai durante a visita e a conclusão separa as fases já coletadas', async () => {
+    const initial = playerView({ missing: [] })
+    const completed = playerView({
+      missing: [],
+      attempt: {
+        ...initial.attempt,
+        state: 'completed',
+        completedAt: '2027-02-01T13:01:00Z',
+        completionMode: 'independent',
+      },
+    })
+    const calls = fakeFetch(({ url }) =>
+      url.includes('/projetos/')
+        ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
+        : url.endsWith('/measurements')
+          ? Response.json({ recorded: 1 })
+          : Response.json(completed),
+    )
+    // Um começo inteiro: com o `performance.now()` real (fracionário), somar e subtrair os
+    // milissegundos às vezes dá 9.999,999… e o `Math.floor` do cronômetro perde um segundo.
+    const monotonic = { at: 1_000_000 }
+    const clock = spyOn(performance, 'now').mockImplementation(() => monotonic.at)
+    const intervals = spyOn(globalThis, 'setInterval')
+    const visibility = Object.getOwnPropertyDescriptor(document, 'visibilityState')
+    const items = () =>
+      calls
+        .filter((call) => call.url.endsWith('/measurements'))
+        .flatMap((call) => (call.body as { items: ActivityMeasurement[] }).items)
+    const tick = () => {
+      const callback = intervals.mock.calls.filter((call) => call[1] === 10_000).at(-1)?.[0]
+      if (typeof callback !== 'function') throw new Error('Intervalo de medição ausente')
+      act(() => callback())
+    }
+    const view = render(
+      <ActivityPlayer
+        initial={initial}
+        api={createActivityPlayerApi('/api/bibliotecas')}
+        workspace={Workspace as never}
+        playStage={PlayStage}
+      />,
+    )
+    try {
+      await waitFor(() => expect(screen.queryByText(/jogo Regra/) !== null).toBe(true))
+      monotonic.at += 10_500
+      tick()
+      expect(items()).toEqual([
+        { kind: 'time', stepId: PLAYER_IDS.play, seconds: 10, afterCompletion: false },
+      ])
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
+      fireEvent(document, new Event('visibilitychange'))
+      const hiddenCount = items().length
+      monotonic.at += 30_000
+      tick()
+      expect(items().length).toBe(hiddenCount)
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' })
+      fireEvent(document, new Event('visibilitychange'))
+      monotonic.at += 2000
+      fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
+      await waitFor(() =>
+        expect(screen.queryByText(/Você concluiu esta atividade/) !== null).toBe(true),
+      )
+      // A fatia final sai na limpeza do efeito (passiva, depois da tela mudar): esperar por ela, e não
+      // pela mensagem de conclusão, que pode aparecer antes.
+      await waitFor(() =>
+        expect(
+          items()
+            .filter((item) => !item.afterCompletion)
+            .reduce((sum, item) => sum + (item.kind === 'time' ? item.seconds : 0), 0),
+        ).toBe(12),
+      )
+      monotonic.at += 10_000
+      tick()
+      expect(items().filter((item) => item.afterCompletion)).toEqual([
+        { kind: 'time', stepId: PLAYER_IDS.play, seconds: 10, afterCompletion: true },
+      ])
+    } finally {
+      view.unmount()
+      if (visibility) Object.defineProperty(document, 'visibilityState', visibility)
+      else Reflect.deleteProperty(document, 'visibilityState')
+      intervals.mockRestore()
+      clock.mockRestore()
+    }
   })
 
   test('conferir manda o texto salvo e mostra o resultado do servidor; sem XP na tela', async () => {

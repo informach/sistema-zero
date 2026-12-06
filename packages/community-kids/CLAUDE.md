@@ -1,5 +1,77 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Área dos pais saiu do Kids (proposta Família #32, fase 1, 05/12/2026)
+
+O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais abaixo que dizem que algo
+"fica no Kids" (1.6, 1.7, Conta/Planos, cursos para pais, convite, portão dos pais).
+- **Saiu:** `app/pais/{layout.tsx,parent-routes.ts,_components,ajuda,certificados,conta,cursos,responsaveis}`,
+  `api/parents/**`, `api/payments/my/**`, `api/helpdesk/portal/**`, `api/commerce/**`,
+  `api/auth/{guardian-signup,login,otp,forgot-password,reset-password,password/reset-otp,me}`
+  (inclusive `me/password`), `api/me/avatar`, `api/profiles` e `api/profiles/[id]` (fica
+  `api/profiles/[id]/select`, do suporte), os formulários de login/esqueci/redefinir/convite,
+  `parent-session-frame`, `parent-password-change`, `lib/{parent-view-session,planos,guardian-invitation-link,format}`,
+  `server/{family-plans,parent-course-offers,family-scholarships,guardian-management,parent-gate,profiles}`,
+  o modo `area='pais'` do player da aula, a versão `parent` do `SessionBoundary`, os auxiliares
+  parentais de `lib/guide.ts` e de `lib/entry-destination.ts`, e o atalho para `/pais` do suporte.
+  O logout é o do member-shell sem o invólucro do portão.
+- **Redireciona para o Família** (sempre pela origem de `server/familia-url.ts`, nunca host fixo):
+  `/pais` e `/pais/*` (tabela `lib/familia-handoff.ts`, agora sem layout nem sessão);
+  `/responsavel` → `/minha-familia/criancas`; `/responsavel/ajuda` → `/ajuda`;
+  `/login/responsavel` → `/login` (o `next` só segue se for um `/pais/...` da tabela,
+  `familiaLoginNext`); `/esqueci-senha`, `/redefinir-senha` e `/convite/responsavel` → mesmo
+  caminho com a consulta INTEIRA (`FamiliaAccountRedirect`/`familiaUrlWithQuery`; o `#token=` do
+  convite fica com o navegador). Sem `COMMUNITY_URL`, as páginas explicam onde fica.
+  `proxy.ts` tirou `/pais` e `/responsavel` dos `protectedPrefixes`.
+- **Links:** o cartão "Eu sou responsável" do `/login`, a "Área dos pais" do menu do avatar
+  (`parentAreaHref`, encerra a sessão da criança antes) e a Ajuda para entrar usam
+  `familiaHref(...)`. A sessão parental antiga que cai na área da criança (`(app)/layout.tsx`) e
+  `/perfis?manage=1` vão a `/minha-familia` do Família.
+- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`), o `StudentAreaButton` (mesmo
+  sem uso), os cheques defensivos de `kind === 'parent'` (hub e Arquipélago) e o
+  `PARENT_ACCESS_GUIDE_VERSION` da telemetria. O tipo de sessão `parent` sai na **fase 2**
+  (member-shell, auth, gateway).
+- Testes: `tests/familia-redirects.test.tsx` e o `e2e/login.spec.ts` (com `COMMUNITY_URL` no
+  `playwright.config.ts`).
+
+## Trilhas editoriais em Cursos (proposta Família, Etapa 3, 05/12/2026)
+
+- **Prateleira "Trilhas"** (`components/kids/editorial-tracks.tsx`, server): depois da entrada das
+  Atividades, nas duas versões da página de Cursos. Lê `listPublishedTracksReadonly()` (público
+  `kids`) e casa cada curso da trilha com o catálogo da criança pelo `courseId`
+  (`lib/editorial-tracks.ts`, `kidsTrackShelves`, a mesma régua do Aprender do Família): curso que
+  o catálogo não mostra fica de fora, trilha vazia some, destacadas primeiro. Falha na leitura só
+  esconde a prateleira.
+- **Página da trilha** `/cursos/trilhas/<id>` (não confundir com `/cursos/trilha/<nível>`, o mapa da
+  Jornada): objetivo e aventuras na ordem da autoria com o `CatalogCourseCard`; trilha inexistente
+  ou vazia = 404.
+- Teste: `tests/editorial-tracks.test.ts`.
+
+## Jogar a atividade: etapas, Zappy e Contar (Jogo de Treino, 05/12/2026)
+
+O player (member-shell) mostra o formato e o nível no alto, as quatro etapas (Construir, Conferir,
+Jogar, Fechar; o "Ver o exemplo" é passo do Construir), a faixa do Zappy com o que falta na etapa
+("Ouvir") e, no Contar com frases de autoria, os cartões. ⚠️ Botão de etapa com um passo só se chama
+"N. Etapa: título do passo"; com mais de um, os passos aparecem embaixo ("1 · Ver o exemplo").
+Teste: `tests/activity-player-stages.test.tsx`.
+
+## Atividades: o nível da ficha (Etapa 3, 05/12/2026)
+
+"Na tela da criança o nível aparece com número e cor" (estudo, seção 6): `ActivityLevelBadge`
+(`components/kids/activity-level-badge.tsx`, `ACTIVITY_LEVEL_COLORS` só com tokens do tema e texto
+branco) no cartão da atividade da biblioteca e na ficha (`activity-sheet.tsx`). Só o número escrito
+("Nível 2", "Níveis 0 a 1"), nunca a referência BNCC, a idade ou as áreas (a projeção da criança
+nem as tem). Revisão sem ficha (`levels: null`) não mostra nada. Teste:
+`tests/activity-level-badge.test.tsx`.
+
+
+## Jogar a atividade: o Jogo de Treino conta a partida (05/12/2026)
+
+O passo Jogar da tentativa (`bibliotecas/tentativa/[attemptId]`) usa o `ActivityStudioPlayStage`
+do member-shell: quando o jogo avisa a primeira rodada jogada, a partida fica registrada sem a
+criança apertar "Joguei esta versão" (regra no CLAUDE.md do member-shell). Testes:
+`tests/activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de
+`tests/activity-player.test.tsx`.
+
 ## Atividades: Minhas bibliotecas, Para fazer e Continuar (proposta Família, Etapa 3, 05/12/2026)
 
 A proposta diz "No Kids → Atividades: Minhas bibliotecas, Para fazer, Continuar". A página

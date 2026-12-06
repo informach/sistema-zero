@@ -1,4 +1,19 @@
 import type { InteractiveBlock, PublicInteractiveBlock } from '../learning'
+import type { WorkshopDeliveryMode } from '../learning-context'
+import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-plan'
+import type { LiveEducatorScope } from './educator-scope'
+import type { LiveEnrollmentEvidence } from './evidence'
+import type { LiveGroupBooking } from './group-booking'
+import type { LiveHomeCopyRecord } from './home-copy'
+import type {
+  LiveRecordingConsent,
+  LiveRecordingGate,
+  LiveRecordingPolicy,
+} from './recording-policy'
+import type { LiveRecordingPurge } from './recording-purge'
+import type { LiveSaveState } from './save-state'
+import type { LiveSeatHold, LiveSeatPurchase } from './seat-hold'
+import type { LiveCohortSale } from './workshop-sale'
 
 /** Public wire contracts. All dates are UTC ISO instants; identifiers are UUIDs. */
 export type LiveOccurrenceState = 'scheduled' | 'lobby' | 'live' | 'ended' | 'cancelled'
@@ -18,6 +33,8 @@ export type LiveRecordingState =
   | 'empty'
   /** The private recorder stopped confirming its state; never shown as "recording". */
   | 'unavailable'
+  /** Terminal: past the policy's retention the files were deleted (storage and Vimeo). */
+  | 'purged'
 export interface LiveMaterial {
   id: string
   title: string
@@ -101,12 +118,31 @@ export interface LiveCohort {
   teacherIds: string[]
   /** Display name per assigned teacher id (e.g. "Ana"); only ids present in `teacherIds`. */
   teacherNames?: Record<string, string>
+  /**
+   * As ações de cada pessoa da equipe nesta turma (`educator-scope.ts`). Ausente para alguém da
+   * turma = tudo (turma de antes do escopo).
+   */
+  educatorScopes?: Record<string, LiveEducatorScope>
+  /** A venda avulsa da oficina oficial (`workshop-sale.ts`); ausente = não está à venda. */
+  sale?: LiveCohortSale | null
+  /** A turma comprada inteira por um grupo (`group-booking.ts`). */
+  group?: LiveGroupBooking | null
   status: 'draft' | 'open' | 'closed' | 'archived'
   createdAt: string
   /** O curso ao vivo da turma. Ausente só em turma antiga do roteiro (`programId`). */
   courseId?: string | null
   /** Resumo do curso para listas e filtros (a plataforma vem do curso). */
   course?: LiveCourseRef | null
+  /**
+   * Online ao vivo ou presencial (`live/delivery.ts`). Ausente = turma de antes da modalidade,
+   * que é online. Fixada na criação: trocar exigiria refazer vagas, mídia e gravação.
+   */
+  deliveryMode?: WorkshopDeliveryMode
+  /**
+   * Gravação dos encontros (`live/recording-policy.ts`). Ausente ou `null` = não grava (o padrão).
+   * Só na turma online; com ela, cada família ainda precisa autorizar.
+   */
+  recordingPolicy?: LiveRecordingPolicy | null
 }
 export interface LiveSession {
   id: string
@@ -116,6 +152,11 @@ export interface LiveSession {
   lessonId?: string | null
   /** @deprecated Roteiro antigo. O conteúdo do encontro é a aula `lessonId`. */
   plan: LiveLessonPlan
+  /**
+   * O plano de conteúdo fixado (`content-plan.ts`): a revisão da aula e as partes, obrigatórias ou
+   * de enriquecimento. Ausente só em turma criada antes do plano (a sala segue a aula publicada).
+   */
+  contentPlan?: LiveSessionContentPlan | null
   startsAt: string
   endsAt: string
   accessEndsAt: string
@@ -127,9 +168,24 @@ export interface LiveEnrollment {
   accountId: string
   learnerId: string | null
   learnerName: string
-  status: 'active' | 'revoked'
-  source: 'manual' | 'purchase'
+  /**
+   * `held` = reservada durante a compra (ocupa lugar até `hold.expiresAt`); `active` = confirmada;
+   * `released` = reserva que venceu ou foi desfeita; `revoked` = retirada pela equipe.
+   */
+  status: 'active' | 'revoked' | 'held' | 'released'
+  /** `group` = convidada da turma exclusiva (aceitou o convite de um slot). */
+  source: 'manual' | 'purchase' | 'group'
+  /** O slot da turma exclusiva desta vaga. */
+  groupSlotId?: string | null
   createdAt: string
+  /** A reserva da compra (`seat-hold.ts`). */
+  hold?: LiveSeatHold | null
+  /** A compra que confirmou a vaga e os prazos do ingresso. */
+  purchase?: LiveSeatPurchase | null
+  /** A decisão da família sobre a gravação. Ausente = ainda não decidiu (não grava). */
+  recordingConsent?: LiveRecordingConsent | null
+  /** Projetos de casa que a família trouxe para a oficina, um por projeto do bloco (`home-copy.ts`). */
+  homeCopies?: LiveHomeCopyRecord[]
 }
 export interface LiveParticipation {
   learnerId: string
@@ -141,6 +197,11 @@ export interface LiveParticipation {
   handAt: string | null
   helpAt: string | null
   microphoneLocked: boolean
+  /**
+   * O responsável desligou a voz nas oficinas (chave `liveVoice`): o microfone fica trancado e a
+   * professora não destranca nem dá a vez de falar.
+   */
+  parentVoiceOff?: boolean
   cameraLocked: boolean
   turnGranted: boolean
   muteEpoch: number
@@ -149,7 +210,8 @@ export interface LiveParticipation {
 export interface LiveActivityReport {
   /** @deprecated Etapas do roteiro antigo. Use `sectionId`. */
   stepId: string | null
-  saveState: 'not-open' | 'saving' | 'saved' | 'offline'
+  /** O estado único de salvamento (`save-state.ts`), independente da transmissão. */
+  saveState: LiveSaveState
   /** Parte da aula em que a criança está. */
   sectionId?: string | null
   /** Partes que ela já concluiu (o progresso da aula), para os cartões da professora. Até 60. */
@@ -200,6 +262,18 @@ export interface LiveOccurrence {
     vimeo?: LiveRecordingVimeo | null
     /** Capítulos por parte, em segundos da gravação (as pausas já descontadas). */
     chapters?: LiveRecordingChapter[]
+    /** Até quando o replay fica disponível (o prazo da política). Ausente = gravação de antes. */
+    retainUntil?: string | null
+    /** Frozen before the first capture command, never inferred from a delayed recorder ACK. */
+    policySnapshot?: {
+      purpose: 'cohort_replay'
+      retentionDays: number
+      termsVersion: string
+      acceptedAt: string
+      retainUntil: string
+    }
+    /** A remoção dos arquivos depois do prazo (`recording-purge.ts`). Ausente = ainda não venceu. */
+    purge?: LiveRecordingPurge | null
   }
 }
 export interface LiveSectionControl {
@@ -254,6 +328,31 @@ export interface LiveCatalogView {
   cohorts: LiveCohort[]
   sessions: LiveSessionSummary[]
   enrollments: LiveEnrollment[]
+  /** Só na vitrine da família: a evidência de cada vaga dela (`evidence.ts`). */
+  evidence?: LiveEnrollmentEvidence[]
+  /**
+   * Só na vitrine da família: as turmas abertas À VENDA (ingresso avulso, Etapa 4), com os encontros
+   * e o preço. Fica fora de `sessions`, que é a agenda de quem já tem vaga.
+   */
+  offers?: LiveCohortOffer[]
+}
+/** Uma turma à venda na vitrine da família. Comprar reserva a vaga na cotação do funil. */
+export interface LiveCohortOffer {
+  cohortId: string
+  title: string
+  courseTitle: string | null
+  timeZone: string
+  deliveryMode: string
+  occurrencePriceCents: number
+  /** A turma inteira à venda: o preço por encontro para o grupo; `null` = só por vaga. */
+  groupOccurrencePriceCents: number | null
+  /** Quantas crianças a turma recebe. */
+  capacity: number
+  /** Nenhum lugar tomado: a turma ainda pode ser comprada inteira. */
+  empty: boolean
+  occurrences: { startsAt: string; endsAt: string }[]
+  /** Sem lugar agora (as reservas em andamento contam; podem liberar). */
+  full: boolean
 }
 export type LiveSessionSummary = Omit<LiveSession, 'plan'> & {
   title: string
@@ -278,6 +377,11 @@ export interface LiveRoomView {
    * Null quando o acesso venceu (como o `plan`).
    */
   lesson?: { courseId: string; courseSlug: string; lessonId: string } | null
+  /**
+   * Só para a equipe: a aula foi publicada de novo depois do plano fixado deste encontro. A sala
+   * segue o plano; trocar exige a revisão explícita do plano no Admin.
+   */
+  contentPlanStale?: boolean
   /** @deprecated Roteiro antigo: o conteúdo vem de `lesson`. */
   plan?: LiveLessonPlanView | null
   /** Present only when `plan` is non-null (or omitted because the client already has it). */
@@ -295,6 +399,8 @@ export interface LiveRoomView {
    * quem (os outros participantes não chegam ao navegador da criança).
    */
   presentCount?: number
+  /** Só na sala da equipe: se a gravação pode ligar e, se não, por quê. */
+  recordingGate?: LiveRecordingGate
 }
 export type LiveControl =
   /** Professora, só com o encontro `live`: abre a parte e a torna atual (marca o capítulo). */
@@ -325,12 +431,22 @@ export interface LiveCreateCohort {
   courseId?: string
   title: string
   timeZone: string
+  /** Dentro do teto da modalidade (`LIVE_CAPACITY_LIMITS`). */
   capacity: number
   accessDays: number
   teacherIds: string[]
   teacherNames?: Record<string, string>
-  /** Um intervalo por AULA PUBLICADA do curso, na ordem do curso. */
-  schedule: { startsAt: string; endsAt: string }[]
+  /** Ausente = `online_live` (compatível com o Admin antigo). */
+  deliveryMode?: WorkshopDeliveryMode
+  /** Ausente ou `null` = não grava. Recusada na turma presencial. */
+  recordingPolicy?: LiveRecordingPolicy | null
+  /** Ausente ou `null` = a turma não é vendida às famílias (só a equipe inscreve). */
+  sale?: LiveCohortSale | null
+  /**
+   * Um intervalo por AULA PUBLICADA do curso, na ordem do curso. `parts` = o recorte do encontro
+   * (ausente = todas as partes, obrigatórias).
+   */
+  schedule: { startsAt: string; endsAt: string; parts?: LiveContentPlanChoice[] | null }[]
 }
 /** Room control request. `expectedVersion` matters only for state transitions. */
 export interface LiveControlRequest {
@@ -342,6 +458,12 @@ export interface LiveUpdateCohort {
   status?: LiveCohort['status']
   teacherIds?: string[]
   teacherNames?: Record<string, string>
+  /** `null` desliga a gravação; uma política nova pede nova autorização a cada família. */
+  recordingPolicy?: LiveRecordingPolicy | null
+  /** O preço por encontro da venda às famílias; `null` tira a turma da venda. */
+  sale?: LiveCohortSale | null
+  /** As ações de cada pessoa da equipe; `null` volta ao padrão (todas para quem está na turma). */
+  educatorScopes?: Record<string, LiveEducatorScope> | null
 }
 export interface LiveJoinRequest {
   deviceId: string

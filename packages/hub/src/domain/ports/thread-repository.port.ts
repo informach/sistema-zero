@@ -53,6 +53,12 @@ export interface CreateThreadInput {
 
 /** Criação de um post de VITRINE (Mural) — auto-publicado pela criança (idempotente). */
 export interface CreateShowcaseThreadInput {
+  /**
+   * Achados 1 e 2 do Hub: o sujeito de quem publica do Estúdio livre ou da oficina (a sessão de
+   * agora, qualificada no serviço). Gravado com o tópico em `general_content_subjects`; a publicação
+   * de aula usa o vínculo da prova (`learningAuthority`) e não o recebe.
+   */
+  generalSubject?: HubSubjectSnapshot
   learningAuthority?: LearningPublicationAuthority
   studioEvents?: readonly StudioPublicationEvent[]
   authorAccountId?: string

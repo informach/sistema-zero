@@ -54,6 +54,7 @@ function setup() {
     repo: state.repo,
     gateway: gw.gateway,
     kidsCommunityUrl: 'https://kids.example',
+    familiaUrl: 'https://familia.example',
     log: (event: string) => logs.push(event),
     alert: (event: string, meta?: Record<string, unknown>) => alerts.push({ event, meta }),
   }
@@ -111,7 +112,8 @@ describe('lote 15: o ciclo da troca de plano', () => {
       nome: 'Ana',
       plano: 'plano pelo código',
       data: '3 de outubro',
-      link: 'https://kids.example/login/responsavel?next=%2Fpais%2Fconta%2Fplanos',
+      // A troca de plano mora na Conta do Família (corte da área dos pais, fase 2).
+      link: 'https://familia.example/conta/compras',
     })
     // O dia seguinte não lembra; 2 dias depois (São Paulo), sim, e uma vez só.
     await ctx.run('2026-10-04T23:00:00.000Z')

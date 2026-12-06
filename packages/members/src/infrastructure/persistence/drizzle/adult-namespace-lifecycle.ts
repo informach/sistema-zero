@@ -1,5 +1,6 @@
 import { ForbiddenError } from '@sistemazero/core/http'
 import { type SQL, sql } from 'drizzle-orm'
+import { activityDemoPrivateOperations } from './activity-demo-private.schema'
 import type { Database } from './db'
 import { accountDeletionFences, adultRemovalPeerReceipts } from './schema'
 
@@ -8,7 +9,10 @@ export function adultNamespaceClosed(accountId: string | SQL): SQL {
   return sql`(exists(select 1 from ${accountDeletionFences}
     where ${accountDeletionFences.accountId}=${accountId})
     or exists(select 1 from ${adultRemovalPeerReceipts}
-    where ${adultRemovalPeerReceipts.targetAccountId}=${accountId}))`
+    where ${adultRemovalPeerReceipts.targetAccountId}=${accountId})
+    or exists(select 1 from ${activityDemoPrivateOperations}
+    where ${activityDemoPrivateOperations.accountId}=${accountId}
+      and ${activityDemoPrivateOperations.kind}='adult_removal'))`
 }
 
 /** Caller holds the native account locks or the collective source-table barrier for writes. */

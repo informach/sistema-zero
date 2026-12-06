@@ -17,12 +17,25 @@ describe('o retorno depois de entrar', () => {
       '/conta/assinar?plano=mensal&porta=pais',
     )
     expect(safeLoginNext('/conta/assinar?plano=semestral&porta=x&cupom=1')).toBe('/conta/assinar')
+    // O aceite do convite de outro responsável volta sem parâmetros (#32).
+    expect(safeLoginNext('/minha-familia/responsaveis/convite')).toBe(
+      '/minha-familia/responsaveis/convite',
+    )
+    expect(safeLoginNext('/minha-familia/responsaveis/convite?token=x')).toBe(
+      '/minha-familia/responsaveis/convite',
+    )
+    expect(safeLoginNext('/minha-familia/responsaveis')).toBeNull()
+    // Os destinos da área dos pais que saiu do Kids voltam, sem parâmetros.
+    expect(safeLoginNext('/conta/compras?x=1')).toBe('/conta/compras')
+    expect(safeLoginNext('/cursos/vilao-em-aliado')).toBe('/cursos/vilao-em-aliado')
+    expect(safeLoginNext('/cursos/../conta')).toBe('/conta')
+    expect(safeLoginNext('/cursos/a/b')).toBeNull()
     for (const bad of [
       '//evil.example/conta/assinar',
       'https://evil.example/conta/assinar',
       '/\\evil.example',
-      '/conta/compras',
-      '/conta/assinar/../compras',
+      '/conta/assinar/extra',
+      '/minha-familia/criancas/x',
       '/',
       'conta/assinar',
       '',

@@ -1,8 +1,15 @@
 import 'server-only'
+import { LiveRecordingConsentDecisionSchema } from '@sistemazero/core/live'
 import { StudioLiveRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { NextResponse } from 'next/server'
+import { z } from 'zod'
 import { isReadonlyImpersonation, isSupportSession } from '../lib/act'
 import { type LiveRouteScope, liveUpstreamPath } from '../lib/live-route-policy'
+import {
+  documentMatchesParentSession,
+  type ParentSession,
+  parentSessionOf,
+} from '../lib/parent-session'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
 import { r2PresignGetPrivate } from '../server/r2'
 import type { SessionModule } from '../server/session'
@@ -14,23 +21,53 @@ const error = (status: number, code: string, message: string) =>
     { status, headers: { 'Cache-Control': 'private, no-store' } },
   )
 
+const recordingAssetSchema = z.strictObject({
+  storageKey: z.string().min(1).max(2048),
+  actorSessionId: z.uuid(),
+  occurrenceId: z.uuid(),
+  expiresAt: z.iso.datetime(),
+  retentionExpiresAt: z.iso.datetime(),
+  admissionUntil: z.iso.datetime(),
+  admissionCheckedAt: z.iso.datetime(),
+  version: z.number().int().positive(),
+})
+
 /** Shared by Kids and Admin. Authorization remains authoritative in Members on every call. */
 export function createLiveRouteHandler(deps: {
   scope: LiveRouteScope
   gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse>
   /** `support`: any support/impersonation session (`act`), read-only or not. */
-  session: () => Promise<{ readonly: boolean; support?: boolean } | null>
+  session: () => Promise<{
+    readonly: boolean
+    support?: boolean
+    parent?: ParentSession | null
+    sessionExpiresAt?: string
+    actorSessionId?: string
+  } | null>
   signAsset?: typeof r2PresignGetPrivate
 }) {
   return async (request: Request, context: { params: Promise<{ path: string[] }> }) => {
+    const startedAt = Date.now(),
+      startedMonotonic = performance.now()
     const path = liveUpstreamPath(deps.scope, request.method, (await context.params).path)
     if (!path) return error(404, 'NOT_FOUND', 'Este caminho não existe.')
     const user = await deps.session()
     if (!user) return error(401, 'UNAUTHORIZED', 'Entre novamente para continuar.')
+    const jwtExpiresAt =
+      user.sessionExpiresAt === undefined
+        ? Number.POSITIVE_INFINITY
+        : Date.parse(user.sessionExpiresAt)
+    const actorSessionId = user.actorSessionId
     if (request.method !== 'GET' && user.support)
       return error(403, 'SUPPORT_SESSION', 'A sessão de suporte não pode agir na oficina ao vivo.')
     if (request.method !== 'GET' && user.readonly)
       return error(403, 'IMPERSONATION_READONLY', 'A sessão de suporte é somente leitura.')
+    if (path.endsWith('/recording-consent')) {
+      if (!user.parent)
+        return error(403, 'PARENT_SESSION_REQUIRED', 'Entre como responsável para decidir.')
+      if (!documentMatchesParentSession(request, user.parent))
+        return error(409, 'SESSION_CHANGED', 'A sessão mudou. Abra a página novamente.')
+    }
     let body: unknown
     if (request.method !== 'GET') {
       if (
@@ -80,6 +117,12 @@ export function createLiveRouteHandler(deps: {
         return error(400, 'INVALID_INPUT', 'Confira o contexto de execução do projeto.')
       body = parsed.data
     }
+    if (path.endsWith('/recording-consent')) {
+      const parsed = LiveRecordingConsentDecisionSchema.safeParse(body)
+      if (!parsed.success)
+        return error(400, 'INVALID_INPUT', 'Leia a finalidade e o prazo antes de decidir.')
+      body = parsed.data
+    }
     const url = new URL(request.url)
     const deviceId = url.searchParams.get('deviceId')
     const version = url.searchParams.get('version')
@@ -93,6 +136,12 @@ export function createLiveRouteHandler(deps: {
     const learnerId = url.searchParams.get('learnerId')
     const cursor = url.searchParams.get('cursor'),
       limit = url.searchParams.get('limit')
+    if (
+      path.endsWith('/recording') &&
+      ((occurrenceId !== null && !z.uuid().safeParse(occurrenceId).success) ||
+        (version !== null && !/^[1-9]\d{0,8}$/.test(version)))
+    )
+      return error(400, 'INVALID_INPUT', 'Confira a versão e o encontro da gravação.')
     const query = {
       ...(cursor && /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(cursor) ? { cursor } : {}),
       ...(limit && /^(?:[1-9]|[1-4][0-9]|50)$/.test(limit) ? { limit } : {}),
@@ -119,7 +168,100 @@ export function createLiveRouteHandler(deps: {
         body,
         query,
       })
-      if (response.status === 200 && /\/(?:recording|materials\/[\da-f-]+\/download)$/.test(path)) {
+      if (response.status === 200 && path.endsWith('/recording')) {
+        const decoded = recordingAssetSchema.safeParse(response.body)
+        if (!decoded.success)
+          return error(503, 'LIVE_UNAVAILABLE', 'O prazo da gravação não pôde ser conferido.')
+        const asset = decoded.data
+        const key = asset.storageKey.replace(/^r2priv:/, '')
+        if (
+          !z.uuid().safeParse(actorSessionId).success ||
+          asset.actorSessionId !== actorSessionId ||
+          (occurrenceId !== null &&
+            asset.occurrenceId.toLowerCase() !== occurrenceId.toLowerCase()) ||
+          (version !== null && String(asset.version) !== version) ||
+          !key.startsWith(`live/recordings/${asset.occurrenceId}/`) ||
+          key.includes('\\') ||
+          key.split('/').some((part) => part === '..' || part === '.' || !part)
+        )
+          return error(503, 'LIVE_UNAVAILABLE', 'O contexto da gravação não pôde ser conferido.')
+        const deadline = Math.min(Date.parse(asset.expiresAt), Date.parse(asset.retentionExpiresAt))
+        const admissionUntil = Math.min(
+          startedAt + 2000,
+          Date.parse(asset.admissionUntil),
+          jwtExpiresAt,
+        )
+        // Auth's lease duration is anchored before this RPC, even if its civil clock is ahead.
+        const sourceDuration =
+          Date.parse(asset.admissionUntil) - Date.parse(asset.admissionCheckedAt)
+        const admissionDuration = Math.min(2000, sourceDuration, jwtExpiresAt - startedAt)
+        const signedAt = Date.now()
+        const signingDate = new Date(Math.floor(signedAt / 1000) * 1000)
+        const ttl = Math.min(300, Math.floor((deadline - signingDate.getTime()) / 1000))
+        const signedExpiry = signingDate.getTime() + ttl * 1000
+        let closed = false,
+          last = startedAt,
+          lastMonotonic = startedMonotonic
+        const failure = () => {
+          const now = Date.now(),
+            monotonic = performance.now(),
+            elapsed = monotonic - startedMonotonic
+          if (request.signal.aborted) {
+            closed = true
+            return error(499, 'REQUEST_ABORTED', 'A consulta foi cancelada.')
+          }
+          if (
+            closed ||
+            !Number.isFinite(startedAt) ||
+            !Number.isFinite(now) ||
+            !Number.isFinite(elapsed) ||
+            !Number.isFinite(admissionUntil) ||
+            !Number.isFinite(sourceDuration) ||
+            sourceDuration <= 0 ||
+            sourceDuration > 2000 ||
+            now < last ||
+            monotonic < lastMonotonic ||
+            elapsed < 0 ||
+            signedAt < startedAt ||
+            now < signedAt ||
+            now >= admissionUntil ||
+            elapsed >= admissionUntil - startedAt ||
+            elapsed >= admissionDuration
+          ) {
+            closed = true
+            return error(
+              503,
+              'LIVE_UNAVAILABLE',
+              'A autorização da gravação expirou. Consulte novamente.',
+            )
+          }
+          last = now
+          lastMonotonic = monotonic
+          if (ttl <= 0 || now >= signedExpiry || elapsed >= signedExpiry - startedAt) {
+            closed = true
+            return error(403, 'LIVE_ACCESS_EXPIRED', 'O prazo desta gravação terminou.')
+          }
+          return null
+        }
+        const before = failure()
+        if (before) return before
+        const url = await (deps.signAsset ?? r2PresignGetPrivate)(key, {
+          expiresInSeconds: ttl,
+          signingDate,
+          responseContentDisposition: 'inline',
+          responseCacheControl: 'private, no-store',
+        })
+        const after = failure()
+        if (after) return after
+        const result = NextResponse.json(
+          { url, expiresAt: new Date(signedExpiry).toISOString(), version: asset.version },
+          {
+            headers: { 'Cache-Control': 'private, no-store' },
+          },
+        )
+        return failure() ?? result
+      }
+      if (response.status === 200 && /\/materials\/[\da-f-]+\/download$/.test(path)) {
         const asset = response.body as {
           storageKey: string
           expiresAt: string
@@ -189,7 +331,13 @@ export function createLiveRoutes({
   const resolveSession = async () => {
     const user = await session.getSession()
     return user
-      ? { readonly: isReadonlyImpersonation(user), support: isSupportSession(user) }
+      ? {
+          readonly: isReadonlyImpersonation(user),
+          support: isSupportSession(user),
+          parent: parentSessionOf(user),
+          sessionExpiresAt: user.sessionExpiresAt,
+          actorSessionId: user.kids?.sessionId ?? user.regularSessionId,
+        }
       : null
   }
   return {

@@ -158,9 +158,6 @@ describe('hora da autenticação na sessão regular (authenticated_at / auth_tim
     const actorId = randomUUID()
     const requested = new Date()
     const issued = {
-      kidsLogin: (
-        await f.login.execute({ platform: 'kids', email: f.user.email, password: PASSWORD })
-      ).tokens,
       kids: await f.tokens.issueForUser(f.user, {
         ...newParentKidsSession(),
         authenticatedAt: requested,
@@ -187,8 +184,8 @@ describe('hora da autenticação na sessão regular (authenticated_at / auth_tim
     const unbound = await f.tokens.issueAccessForUser(f.user, { authenticatedAt: requested })
     expect(decodeJwt(unbound.accessToken).auth_time).toBeUndefined()
     expect(decodeJwt(unbound.accessToken).sid).toBeUndefined()
-    // A sessão adulta do Kids continua com a hora na própria claim.
-    expect(decodeJwt(issued.kidsLogin.accessToken).kids).toMatchObject({ kind: 'parent' })
+    // A sessão adulta antiga do Kids continua com a hora na própria claim.
+    expect(decodeJwt(issued.kids.accessToken).kids).toMatchObject({ kind: 'parent' })
   })
 
   test('rotação preserva a hora da família (conhecida ou desconhecida) e nunca a renova', async () => {
@@ -383,11 +380,8 @@ describe('confirmação de identidade da sessão regular (step-up)', () => {
   test('só a sessão regular própria e viva: suporte, perfil, Kids, desktop, sem SID, revogada e conta inativa são recusados', async () => {
     const f = await fixture()
     const actorId = randomUUID()
-    const kids = await f.login.execute({
-      platform: 'kids',
-      email: f.user.email,
-      password: PASSWORD,
-    })
+    // Sessão adulta antiga do Kids (o login não a emite mais desde o corte da área dos pais).
+    const kids = { tokens: await f.tokens.issueForUser(f.user, newParentKidsSession()) }
     const support = await f.tokens.issueForUser(f.user, {
       impersonation: { actorId, act: { sub: actorId, mode: 'write' } },
     })

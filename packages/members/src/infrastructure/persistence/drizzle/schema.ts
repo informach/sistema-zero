@@ -1,5 +1,14 @@
+import {
+  activityDemoPrivateObjects,
+  activityDemoPrivateOperations,
+} from './activity-demo-private.schema'
 import { creationToolEnum } from './creation-tool.schema'
 import { editorialItems } from './editorial.schema'
+
+export {
+  activityDemoPrivateObjects,
+  activityDemoPrivateOperations,
+} from './activity-demo-private.schema'
 
 export { creationToolEnum } from './creation-tool.schema'
 
@@ -108,6 +117,7 @@ import {
   type LessonSetStatus,
 } from '@sistemazero/core/lesson-sets'
 import type {
+  LiveAssistanceRecord,
   LiveAssistanceView,
   LiveCohort,
   LiveEnrollment,
@@ -249,6 +259,9 @@ export const parentControls = members.table(
     ranking: boolean('ranking').notNull().default(true),
     dailyLimitMinutes: integer('daily_limit_minutes'),
     limitWarning: boolean('limit_warning').notNull().default(true),
+    // Oficinas ao vivo (05/12/2026): microfone e chat da criança, conferidos no servidor da sala.
+    liveVoice: boolean('live_voice').notNull().default(true),
+    liveChat: boolean('live_chat').notNull().default(true),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -2088,6 +2101,8 @@ export const teacherThreadContextEnum = members.enum('teacher_thread_context', [
   'lesson_section',
   // Ajuda do Pinta (23/11/2026): o pedido do aviso de recuperação da galeria, sem aula (0176).
   'pinta_recovery',
+  // Ajuda pedida numa oficina ao vivo (05/12/2026): a equipe do encontro responde.
+  'workshop_occurrence',
 ])
 export const teacherMessageRoleEnum = members.enum('teacher_message_role', ['teacher', 'student'])
 export const lessonEvidence = members.table(
@@ -3863,7 +3878,15 @@ export const liveEnrollments = members.table(
     uniqueIndex('live_enrollments_active_learner_uq')
       .on(t.cohortId, t.learnerId)
       .where(sql`${t.status} = 'active'`),
-    check('live_enrollments_status_check', sql`${t.status} in ('active', 'revoked')`),
+    // Vaga da oficina vendida (05/12/2026): reservada na compra (`held`), confirmada no pagamento
+    // (`active`) ou liberada (`released`). Uma reserva por operação de cotação.
+    check(
+      'live_enrollments_status_check',
+      sql`${t.status} in ('active', 'revoked', 'held', 'released')`,
+    ),
+    uniqueIndex('live_enrollments_hold_operation_uq')
+      .on(sql`(${t.document}->'hold'->>'operationId')`)
+      .where(sql`${t.document}->'hold'->>'operationId' is not null`),
   ],
 )
 
@@ -3935,6 +3958,11 @@ export const liveWorkspaces = members.table(
     leaseExpiresAt: timestamp('lease_expires_at', { withTimezone: true }),
     project: jsonb('project').$type<Record<string, unknown>>().notNull(),
     assistance: jsonb('assistance').$type<LiveAssistanceView | null>(),
+    /**
+     * Ajudas que já aconteceram neste projeto (05/12/2026, decisão 13): quem operou, entre quais
+     * versões, como terminou. Só cresce (as 50 mais recentes).
+     */
+    assistanceLog: jsonb('assistance_log').$type<LiveAssistanceRecord[]>().notNull().default([]),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     /**
      * Chave do projeto ao vivo por BLOCO (0114): curso + `chain` do bloco Estúdio, ou curso +
@@ -4237,6 +4265,10 @@ export const studioAiAttempts = members.table(
     generationId: varchar('generation_id', { length: 128 }),
     promptTokens: integer('prompt_tokens'),
     completionTokens: integer('completion_tokens'),
+    // Quem de fato respondeu (o serviço de IA escolhe na fila do uso; 05/12/2026). Nulo nas
+    // tentativas antigas e nas que não chegaram a um fornecedor.
+    provider: varchar('provider', { length: 16 }),
+    model: varchar('model', { length: 160 }),
     reconcileAttempts: smallint('reconcile_attempts').notNull().default(0),
     reconcileClaimId: uuid('reconcile_claim_id'),
     reconcileAfter: timestamp('reconcile_after', { withTimezone: true }),
@@ -4258,6 +4290,10 @@ export const studioAiAttempts = members.table(
     check(
       'studio_ai_attempt_cost',
       sql`(${table.status} = 'confirmed' and ${table.actualMicroUsd} is not null and ${table.actualMicroUsd} between 0 and 1000000000) or (${table.status} <> 'confirmed' and ${table.actualMicroUsd} is null)`,
+    ),
+    check(
+      'studio_ai_attempt_provider',
+      sql`${table.provider} is null or ${table.provider} in ('openai', 'anthropic', 'openrouter')`,
     ),
     check(
       'studio_ai_attempt_bounds',
@@ -5461,6 +5497,8 @@ export const accessWorkStarts = members.table(
   {
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').notNull(),
+    /** Null is the existing child work. Adult demo ownership never changes the beneficiary. */
+    owner: jsonb('owner').$type<Readonly<{ kind: 'adult_account'; accountId: string }>>(),
     work: jsonb('work').$type<ResourceRef>().notNull(),
     licensedResource: jsonb('licensed_resource').$type<ResourceRef>().notNull(),
     sourceKind: text('source_kind').notNull(),
@@ -5478,7 +5516,16 @@ export const accessWorkStarts = members.table(
     }),
     check(
       'access_work_starts_work_check',
-      sql`(jsonb_typeof(${t.work}) = 'object' and ${t.work}->>'kind' in ('created_work', 'activity_attempt', 'journey_execution', 'assignment_variation_response')) is true`,
+      sql`(jsonb_typeof(${t.work}) = 'object' and ${t.work}->>'kind' in ('created_work', 'activity_attempt', 'activity_demo', 'journey_execution', 'assignment_variation_response')) is true`,
+    ),
+    check(
+      'access_work_starts_owner_check',
+      sql`(
+      (${t.owner} is null and ${t.work}->>'kind' <> 'activity_demo') or
+      (jsonb_typeof(${t.owner}) = 'object' and ${t.owner}->>'kind' = 'adult_account'
+       and ${t.owner}->>'accountId' ~ '^[0-9a-fA-F-]{36}$'
+       and ${t.work}->>'kind' = 'activity_demo' and ${t.work}->>'accountId' = ${t.owner}->>'accountId')
+    ) is true`,
     ),
     check('access_work_starts_source_check', sql`${t.sourceKind} <> 'work_continuity'`),
     check(
@@ -6683,6 +6730,91 @@ export const activitySuggestions = members.table(
 )
 
 /**
+ * Medição agregada do Jogo de Treino (estudo de 04/12/2026): rodadas, acertos e tempo por etapa,
+ * somados por revisão, variante, etapa, dia (São Paulo) e "depois de concluir". SEM perfil,
+ * tentativa ou família: serve à equipe para decidir o desenho, nunca para dar nota à criança.
+ */
+export const activityMeasurements = members.table(
+  'activity_measurements',
+  {
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id').notNull(),
+    stepId: uuid('step_id').notNull(),
+    stage: text('stage').notNull(),
+    day: date('day', { mode: 'string' }).notNull(),
+    afterCompletion: boolean('after_completion').notNull(),
+    rounds: integer('rounds').notNull(),
+    correctRounds: integer('correct_rounds').notNull(),
+    firstTryRounds: integer('first_try_rounds').notNull(),
+    seconds: integer('seconds').notNull(),
+    timeReports: integer('time_reports').notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'activity_measurements_pk',
+      columns: [t.revisionId, t.variantId, t.stepId, t.day, t.afterCompletion],
+    }),
+    index('activity_measurements_activity_idx').on(t.activityId, t.day),
+    check(
+      'activity_measurements_counts_check',
+      sql`${t.firstTryRounds} >= 0 and ${t.firstTryRounds} <= ${t.correctRounds} and ${t.correctRounds} <= ${t.rounds} and ${t.seconds} >= 0 and ${t.timeReports} >= 0`,
+    ),
+    check(
+      'activity_measurements_stage_check',
+      sql`${t.stage} in ('explore', 'create', 'test', 'play', 'close')`,
+    ),
+  ],
+)
+
+/**
+ * Bibliotecas no Família (proposta Família, Etapa 3): "Experimentar como adulto". O responsável
+ * abre a versão para casa de uma atividade e mexe no projeto, sem concluir nada pela criança: é
+ * um agregado próprio, sem tentativa, evidência, conclusão ou XP. Uma por conta, revisão e
+ * variante (id determinístico). Os bytes do projeto ficam no bucket privado pela chave derivada
+ * do conteúdo (`activityDemoProjectKey`, Core).
+ */
+export const activityGuardianDemos = members.table(
+  'activity_guardian_demos',
+  {
+    id: uuid('id').primaryKey(),
+    accountId: uuid('account_id').notNull(),
+    libraryId: uuid('library_id').notNull(),
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [unique('activity_guardian_demos_target_uq').on(t.accountId, t.revisionId, t.variantId)],
+)
+
+/** Revisão salva do projeto de uma demonstração (mesma régua das revisões da tentativa). */
+export const activityGuardianDemoRevisions = members.table(
+  'activity_guardian_demo_revisions',
+  {
+    id: uuid('id').primaryKey(),
+    demoId: uuid('demo_id')
+      .notNull()
+      .references(() => activityGuardianDemos.id, { onDelete: 'restrict' }),
+    stepId: uuid('step_id').notNull(),
+    revision: integer('revision').notNull(),
+    sha256: varchar('sha256', { length: 64 }).notNull(),
+    bytes: integer('bytes').notNull(),
+    storageKey: text('storage_key').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('activity_guardian_demo_revisions_step_uq').on(t.demoId, t.stepId, t.revision),
+    check(
+      'activity_guardian_demo_revisions_values_check',
+      sql`${t.revision} >= 1 and ${t.sha256} ~ '^[0-9a-f]{64}$' and ${t.bytes} between 2 and 2097152`,
+    ),
+  ],
+)
+
+/**
  * P1-11: execução canônica de um curso por perfil e origem. Na F1 só há estudo próprio, que é o
  * adaptador do contexto antigo (o progresso segue nas tabelas atuais). O manifesto fixa a
  * revisão de estrutura de cada aula no início; o id de publicação é derivado dele, porque o
@@ -6713,6 +6845,10 @@ export const journeyExecutions = members.table(
 )
 
 export const schema = {
+  activityDemoPrivateObjects,
+  activityDemoPrivateOperations,
+  activityGuardianDemos,
+  activityGuardianDemoRevisions,
   creationSourceCuts,
   creationSourceCutItems,
   creationSourceCutOperations,

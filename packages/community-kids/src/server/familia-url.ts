@@ -15,3 +15,13 @@ export function familiaBaseUrl(): URL | null {
     return null
   }
 }
+
+/**
+ * Um endereço absoluto do Família para links e redirecionamentos do Kids (o "Eu sou responsável"
+ * do `/login`, a "Área dos pais" do menu, a sessão parental antiga que cai na área da criança).
+ * `null` sem a origem: quem chama decide o que mostrar no lugar.
+ */
+export function familiaHref(path: string): string | null {
+  const origin = familiaBaseUrl()
+  return origin ? new URL(path, origin).toString() : null
+}

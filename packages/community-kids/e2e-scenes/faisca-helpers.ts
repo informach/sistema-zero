@@ -97,3 +97,22 @@ export async function andar3d(page: Page, x: number, z: number) {
   const p = await ilha(page)
   throw new Error(`não chegou a (${x}, ${z}): parou em (${p.x}, ${p.z})`)
 }
+
+/**
+ * O deslocamento guloso não encontra caminhos: da ilhota ele pode mirar a ilha sobre a água.
+ * A ponte tem corredor estreito e câmera girada; passos curtos pelo centro permitem corrigir
+ * a direção antes da próxima borda, inclusive ao voltar de um ponto fora da boca da ponte.
+ * Cada trecho continua usando só as setas e a posição observável do personagem.
+ */
+export async function atravessarPonte3d(page: Page, destino: 'farol' | 'ilha') {
+  const corredor = [
+    [0.5, 0.75],
+    [1.25, 0.75],
+    [2, 0.75],
+    [2.75, 0.75],
+    [3.5, 0.75],
+    [4.2, 0.75],
+  ] as const
+  for (const [x, z] of destino === 'farol' ? corredor : [...corredor].reverse())
+    await andar3d(page, x, z)
+}

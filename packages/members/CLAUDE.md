@@ -1,5 +1,504 @@
 # CLAUDE.md — @sistemazero/members
 
+
+## Projeto de casa na oficina (proposta Família, Etapa 4, item 10, 06/12/2026)
+
+- **O que é:** o responsável traz um projeto do Estúdio da criança para a oficina.
+  - A tela é `LiveHomeCopies`, no member-shell, no catálogo da família.
+  - As rotas são `GET` e `POST /members/parents/live/enrollments/:id/home-copy`.
+  - O serviço é `application/live/live-home-copy.service.ts`.
+- **Regras:**
+  - só o responsável com a sessão atual e a guarda da criança (`LiveParentAuthority`), numa vaga
+    ativa de oficina Kids;
+  - o projeto vai para o PRIMEIRO bloco Estúdio na ordem dos encontros (onde a cadeia começa);
+  - projeto já começado na sala (revisão maior que zero) não é trocado;
+  - o aceite leva `LIVE_HOME_COPY_TERMS_VERSION`.
+- **Leitura:**
+  - `DrizzleLiveHomeCreationIndex` lê o índice da criança: o canônico `learning_creations` manda, e
+    o antigo `creations` vale para o item que não passou;
+  - `R2LiveHomeProjectStorage` usa o `Bun.S3Client` e lê o arquivo principal e as partes no bucket
+    UGC (gzip);
+  - `assembleStudioHomeProject`, no core, remonta o `sz-studio-parts` v1 conferindo o hash de cada
+    parte;
+  - o SELADO (cenário regional, v2) é recusado e nem aparece na lista.
+- **Conferência e cópia:**
+  - o ambiente é conferido contra o bloco com `studioProjectContinuityIssue`;
+  - a cópia vai para o bucket PRIVADO, em `live-home-copies/v1/<vaga>/<bloco>/<sha>.json`;
+  - o registro fica em `LiveEnrollment.homeCopies`, no `document` da vaga, sem migration.
+- **Na sala:** `LiveWorkspaceService.openForBlock` semeia o projeto NOVO a partir da cópia.
+  - Antes, confere o hash, o ambiente e `validateLiveSnapshot`. Qualquer falha cai na semente do
+    bloco.
+  - A resposta leva `homeCopy`, com nome e data. O educador vê só isso e nunca lista as criações
+    de casa.
+- **Variáveis:** `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_UGC_BUCKET` e
+  `R2_PRIVATE_BUCKET`, a mesma credencial do `community`. Sem as cinco, a porta responde
+  indisponível.
+  - Estão na staging desde 06/12. Produção recebe na promoção.
+- **Pendente:**
+  - a retirada das cópias quando a vaga sai ou a conta é apagada (o Members ainda não entra na
+    fila de retirada do R2);
+  - a cópia antiga fica quando a família troca de projeto antes de a criança começar;
+  - "partida, nova contribuição e fechamento exigem evidência própria" vale pela régua de sempre
+    (o que conta é a revisão escrita na sala), sem marcação extra.
+
+## Gravação do encontro online: política e autorização por assento (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 14 da proposta. Sem migration: a política mora no `document` da turma
+(`LiveCohort.recordingPolicy`) e a decisão no da inscrição (`LiveEnrollment.recordingConsent`).
+A régua é do Core (`live/recording-policy.ts`).
+- **Desligada por padrão.** `createCohort` só grava `recordingPolicy` quando a equipe escolhe;
+  turma presencial com política = 400 "Encontro presencial não tem gravação."; prazo fora de 1 a
+  90 dias = 400 (`liveRecordingPolicyIssue`). O PATCH aceita `recordingPolicy` (`null` desliga);
+  mudar a finalidade ou o prazo invalida as autorizações (a decisão guarda a política que
+  autorizou) e chama `onPermissionsChanged` de cada ocorrência.
+- **Quem decide é a conta do assento**: `POST /members/parents/live/enrollments/:id/recording-consent`
+  `{granted, termsVersion}` → `decideRecordingConsent`. Equipe, perfil da criança e outra conta =
+  404; texto antigo (`termsVersion` ≠ `LIVE_RECORDING_TERMS_VERSION`) = 409; turma sem política =
+  409. Auditado (`enrollment.recording-consent-granted|withdrawn`). Retirar com o encontro no ar
+  chama `onPermissionsChanged`.
+- **Portão** (`liveRecordingGate`): `off`, `onsite`, `missing-consent {missing}` ou `allowed`
+  (todos os assentos ativos com a autorização válida). `OwnRecordingProvider.syncOccurrence` não
+  cria gravação sem `allowed` e para a captura em andamento quando o portão fecha; `resume` recusa
+  com 409 `RECORDING_OFF` dizendo quantas famílias faltam. A sala só leva `recordingGate` para a
+  PROFESSORA (nunca quem falta).
+- **Prazo**: ao ir para `review`, a gravação ganha `retainUntil` (fim do encontro + dias da
+  política, fixado uma vez). Depois dele a gravação some da sala, do resumo
+  (`recordingPublished`) e do `recording()` para todos.
+- **Remoção dos arquivos depois do prazo** (05/12, régua no Core `live/recording-purge.ts`, sem
+  migration: o estado mora em `recording.purge` do `document` da ocorrência).
+  - `OwnRecordingProvider.runCycle` roda `runPurgeCycle` no máximo 1×/min.
+  - `duePurges` lê os encontros com `retainUntil` vencido, estado ≠ `purged` e fora da espera
+    (SQL sobre o jsonb, 20 por vez).
+  - `purgeOccurrence` não segura trava durante HTTP:
+    1. `DELETE {LIVE_RECORDER_URL}/occurrences/:id/recordings`: o gravador apaga
+       `live/recordings/<encontro>/` inteiro e responde 409 se ainda captura;
+    2. zera `manifestKey`/`replayKey`/`segments` do job;
+    3. apaga o vídeo no Vimeo pela porta `vimeo-video-deleter.ts` (`VIMEO_ACCESS_TOKEN` opcional,
+       o mesmo do Admin; 404 conta como apagado).
+  - `LiveService.recordRecordingPurge` grava o resultado numa transação da sala:
+    - os dois lados feitos = `purged` (sem `storageKey`, `vimeo`, capítulos ou publicação);
+    - falha = `attempts` + `nextAttemptAt` (1 min dobrando até 6 h), **nunca desiste**;
+    - sem o token do Vimeo, o armazenamento sai e o Vimeo fica `pending` com o motivo em
+      `lastError`.
+  - Evento atrasado do gravador não ressuscita `purged` (`setRecordingState` ignora).
+  - ⚠️ Operação: criar `VIMEO_ACCESS_TOKEN` no serviço members (referência à do Admin) e só então
+    pô-la em `.railway/variables.ts`.
+  - ⚠️ A credencial R2 do gravador precisa de permissão de apagar no bucket dele.
+- Testes:
+  - `tests/unit/live-recording-consent.test.ts` e o caso no fim de
+    `tests/integration/live.test.ts`;
+  - `tests/unit/live-recording-purge.test.ts`, `tests/unit/vimeo-video-deleter.test.ts` e
+    `tests/db/live-recording-purge.test.ts` (Postgres 16 real, 05/12).
+
+## Matriz de qualificação por ferramenta e aparelho (proposta Família, Etapa 4, 05/12/2026)
+
+Decisões preservadas 5 e 6. Sem migration.
+- **Conferências de aparelho:** o editorial do curso ganha `tablet_estudio`, `tablet_pinta` e
+  `tablet_molda` (Core `DEVICE_QUALIFICATION_CHECKS`).
+  - Ficam FORA da lista obrigatória da publicação.
+  - Podem ser marcadas depois de publicado: `EditorialService.setCheck` passa
+    `{ allowPublished: true }` e o repositório não exige `stage <> 'publicado'` só para elas.
+- **A matriz:** `readLiveQualificationMatrix` (`live-qualification.reader.ts`) cruza as ferramentas
+  usadas pelas aulas PUBLICADAS do curso com essas conferências (Core
+  `live/qualification.ts`).
+- **Turma presencial (tablet primeiro):** `createCohort` recusa com 409 e a lista do que falta
+  (`liveOnsiteQualificationIssue`). Online não depende do tablet.
+- **Admin:** Publicação › conferências do curso › "Aparelhos para a oficina presencial".
+- ⚠️ Conferir em tablet físico continua sendo a evidência humana que a marca representa (não se
+  prova por código).
+- **Testes:**
+  - Core `live-qualification.test.ts`;
+  - `tests/unit/live-delivery-mode.test.ts`;
+  - `tests/unit/editorial-service.test.ts`;
+  - `tests/db/editorial.repository.test.ts` (Postgres real).
+
+## Voz e chat da criança nas oficinas: chaves dos pais no servidor (Etapa 4, 05/12/2026)
+
+Decisão preservada 19.
+- **As chaves:** `ParentControls` ganhou `liveVoice` e `liveChat` (padrão ligadas). Colunas
+  `parent_controls.live_voice`/`live_chat`, migration gerada `0263_salty_magik`. A tela é Família ›
+  Minha família › limites › "Oficinas ao vivo".
+- **Leitura pela sala:** `LiveServiceOptions.parentControls.liveControls(perfil)` (delegado para
+  `ParentControlsService.liveControls`). A equipe e a educadora nunca são consultadas.
+- **Voz desligada:** no `join`, o participante ganha `parentVoiceOff` e `microphoneLocked`.
+  - A professora recebe `LiveAccessError` ao destrancar o microfone (`unlock-microphone`) ou dar a
+    vez (`grant-turn`).
+  - Ligar de novo tira a trava do responsável na próxima entrada.
+- **Chat desligado:** conferido a cada mensagem da criança, vale na hora.
+- **Já existiam:**
+  - a publicação no Mural depende da autorização `social_publication`;
+  - o tempo por dia (`dailyLimitMinutes`) encerra a sessão de estudo da criança no Kids.
+- **Testes:**
+  - `tests/unit/live-parent-controls.test.ts`;
+  - `tests/db/parent-controls.repository.test.ts` (aplica a 0263; Postgres real);
+  - Core `parent-controls`.
+
+## Instrução mediada no encontro ao vivo (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 4.
+- **A regra:** a parte da aula que a professora abriu (`open-section`) num encontro `live`/`ended`,
+  com a criança ADMITIDA na sala (a marca depois de ela entrar), dispensa o VÍDEO daquela parte.
+  - O requisito aparece completo com "Explicação feita pela professora no encontro".
+  - Nunca inventa segundos assistidos.
+  - Quiz, construção, objetivos e certificado continuam exigidos.
+  - Presença sozinha não conclui nada.
+- **Leitura:** `readLiveMediatedSections` (`live-mediation-store.ts`), dentro da transação do leitor
+  de fatos (`learning-section-facts.reader.ts`), só em curso `live` ainda não concluído; vira
+  `facts.mediatedSectionIds`.
+- **Uso:**
+  - `calculateSectionProgress` passa `mediatedBlockIds` por parte;
+  - `learningLessonRequirements` faz o mesmo no formato antigo;
+  - o Core (`lessonCompletionRequirements`) só troca a trava de vídeo.
+- ⚠️ **Ainda não:** curso GRAVADO como fonte de turma. Precisa de uma marcação editorial "adequada
+  para oficina" (a proposta diz que o Sistema Zero declara a adequação), que não existe; hoje a turma
+  é só de curso ao vivo.
+- **Testes:**
+  - Core `lesson-requirements.test.ts`;
+  - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).
+
+## Ajuda no projeto com autoria registrada (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 13. Régua no Core (`live/workspace.ts`: `LiveAssistanceRecord`,
+`liveAssistanceRecord`, `appendLiveAssistanceLog`, `liveRevisionWrittenWithHelp`).
+- **O registro:** toda ajuda que chegou a acontecer (aceita pela criança) fica no histórico
+  durável do projeto, `live_workspaces.assistance_log` (migration gerada `0262_hot_king_cobra`, só
+  a coluna; as 50 mais recentes).
+  - Guarda quem operou, quando pediu e quando foi aceita.
+  - Guarda as versões `(fromRevision, toRevision]` escritas pela professora.
+  - Guarda como terminou: `returned`, `revoked` (a criança retomou), `canceled` (a professora
+    encerrou) ou `replaced` (outro aparelho assumiu).
+  - Pedido recusado antes de aceitar não entra.
+- **Onde é gravado:** `LiveWorkspaceService.endAssistance`, antes de limpar `assistance`, nos
+  quatro fins. O aceite grava `acceptedAt`.
+- **Para que serve:** `liveRevisionWrittenWithHelp(log, versão)` diz se uma versão foi escrita
+  pela professora. Essas versões nunca viram autoria da criança, e receber ajuda não é penalidade.
+- **Visibilidade:** o histórico sai na vista do projeto (`assistanceLog`), para a criança e para a
+  equipe da turma.
+- **Testes:**
+  - `tests/unit/live-workspace.test.ts` (ida e volta e recusa);
+  - `tests/db/live-workspace.repository.test.ts` (Postgres real; o `prepareLiveTestSchema` acrescenta
+    a coluna).
+
+## Educadora com escopo por oficina (proposta Família, Etapa 4, 05/12/2026)
+
+Decisões preservadas 11 e 13. Régua no Core (`live/educator-scope.ts`). Sem migration: o escopo
+mora no `document` da turma (`LiveCohort.educatorScopes`).
+- **Ações e vigência:** cada pessoa da turma tem `conduct`, `assist` e/ou `review_recording` e
+  `validUntil`. Professora, tutora e monitora são só rótulos. Quem está na turma sem escopo faz tudo
+  (turma de antes).
+- **Educadora fora da equipe interna:** `LiveActor.educator` (papel `professor`, sem `staff`).
+  - Entra na sala da turma como professora quando tem escopo vigente (`contextFor`).
+  - O roster, o plano e as inscrições seguem `seesRoster`.
+  - Nunca vira `staff` nem edita curso.
+- **Cada ação confere o escopo:**
+  - `control` exige `conduct`;
+  - o pedido de ajuda no projeto (`LiveWorkspaceService.requestAssistance`) exige `assist`;
+  - a gravação (`assertRecordingManager`) exige `review_recording`, ou administração.
+- **Mudança:** `PATCH /members/admin/live/cohorts/:id {educatorScopes|null}`, só da administração.
+  - Validada por `liveEducatorScopesIssue`: só quem está na turma, ao menos uma ação e alguém que
+    conduza.
+  - Auditada como `cohort.educator-scopes-changed`.
+  - Chama `onPermissionsChanged` de cada encontro: a revogação corta a mídia na hora.
+  - `null` volta ao padrão.
+- **Gateway:** as rotas de ajuda, cursor, gravação e reposição aceitam também o papel
+  `professor`, porque o members confere o escopo. `/members/live/*` já era de qualquer conta ativa.
+- **Admin:**
+  - `TEACHER_ROLES` inclui `professor`;
+  - Editar turma › "O que cada pessoa faz nesta turma" (`educator-scopes-fields.tsx`);
+  - os BFFs `/api/live` e `/api/admin/live` aceitam a professora.
+- **Testes:**
+  - `tests/unit/live-educator-scope.test.ts`;
+  - o bloco "escopo da educadora" em `tests/unit/live-workspace.test.ts`;
+  - Core `live-educator-scope.test.ts`;
+  - Admin `live-teachers.test.ts`;
+  - gateway `config.test.ts`.
+
+## Vaga da oficina vendida: reservada na compra, confirmada no pagamento (Etapa 4, 05/12/2026)
+
+Decisões preservadas 8, 10 e 21. Régua no Core (`live/seat-hold.ts`). Migration gerada
+`0261_watery_lightspeed`: o CHECK de `live_enrollments.status` aceita `held` e `released`, e o
+índice único `live_enrollments_hold_operation_uq` fixa uma reserva por operação de cotação.
+- **Reservar:** `LiveService.holdSeat`, pela rota interna `POST /members/internal/commerce/workshop-holds`
+  (só o funil: token de entrega + consumer `funnel`; mesma autenticação das `/fulfillments`).
+  - Sob a trava da turma, cria a vaga `held` com `hold.expiresAt` (5 min a 24 h; padrão 30 min),
+    origem `purchase` e sem acesso.
+  - Repetir a operação devolve a mesma reserva.
+  - Recusa turma fechada, turma completa, criança já com vaga e encontros já começados.
+  - O perfil passa por `assertOwnership` da conta: o pagador escolhe só os próprios filhos.
+  - `POST …/workshop-holds/:id/release {operationId}` desfaz.
+- **Lotação:** `liveOccupiedSeats` conta as confirmadas mais as reservas que ainda não venceram.
+  Vale também para o `enroll` da equipe.
+- **Confirmar:** o funil entrega o componente pago em `/fulfillments`; `WorkshopTicketFulfillment`
+  (quando `duration.kind = 'workshop_occurrences'`) chama `confirmPurchasedSeat` sob a trava da
+  turma.
+  - **Componente válido:** a vaga em `official_workshop_participation.participantId`, uma por
+    encontro comprado, `offeringId` = a turma.
+  - **Reserva vigente, ou vencida com lugar livre:** a vaga vira `active`, com `purchase`
+    (pedido, componente, operação, prazos).
+  - **Acesso do ingresso:** grants só dos encontros comprados, até `continuationEndsAt` da compra
+    (decisão 10, sem assinatura).
+  - **Reentrega da mesma operação:** o mesmo recibo.
+  - **Vão para `needs_review` com o motivo, sem gravar nada** (fila de atenção do funil):
+    - outra compra sobre a mesma vaga;
+    - reserva vencida com a turma cheia;
+    - perfil diferente;
+    - encontro de fora.
+  - Recibo `completed` com a fonte `purchase` e os ids dos grants.
+- **Expiração:** `reconcileDeadlines` roda `releaseExpiredHolds` no máximo 1×/min
+  (`cohortsWithExpiredHolds`): `held` vencida vira `released`. Vencida já não ocupava lugar.
+- **Ainda não:** formação mínima e cancelamento.
+- **Testes:**
+  - `tests/unit/live-seat-hold.test.ts`;
+  - `tests/db/live-seat-hold.test.ts` (Postgres real; o `prepareLiveTestSchema` aplica a 0261 uma
+    vez).
+
+## Venda do ingresso da oficina oficial (proposta Família, Etapa 4, 05/12/2026)
+
+A oferta oficial mora na TURMA (proposta técnica 08, seções 10 e 11), não no Catalog: o Catalog
+não cota `workshop_participation`. Régua no Core (`live/workshop-sale.ts`). Sem migration (fica no
+`document` da turma).
+- **Preço:** `cohort.sale = {occurrencePriceCents}` (R$ 1,00 a R$ 10.000,00, `liveCohortSaleIssue`),
+  definido pela equipe no Admin ("Venda às famílias" na criação e nas configurações da turma);
+  `null` tira da venda. Mudar é auditado (`cohort.sale-changed`). Sem tabela inventada.
+- **Ingresso:** `liveTicketPrice` = todos os encontros da turma, rateio igual por encontro,
+  `preparationStartsAt` = a compra, continuar até 30 dias e consultar/exportar até 90 dias depois
+  do último encontro (no fuso da turma). `liveTicketTermsText` é o texto aceito (o hash vai no
+  pedido; mudou o texto, suba `LIVE_TICKET_TERMS_VERSION`). Assinar o pacote não compra vaga (D06).
+- **Reserva:** `holdSeat` recusa turma sem `sale` ("Esta turma não está à venda.") e devolve
+  `timeZone` e `occurrencePriceCents` para o funil montar o pedido.
+- **Vitrine da família:** `catalog(…, 'parents')` devolve `offers` (`LiveCohortOffer`): turmas
+  `open`, com `sale`, curso publicado e algum encontro ainda por começar, com os encontros, o preço
+  e `full` (as reservas em andamento contam). Fica FORA de `sessions`, que é a agenda de quem tem
+  vaga. Aluno e Admin não recebem `offers`.
+- **Testes:** `tests/unit/live-cohort-offers.test.ts`, `live-seat-hold.test.ts` (unit e db) e o
+  Core `live-workshop-sale.test.ts`.
+
+## Turma exclusiva com convidados de outras famílias (proposta Família, Etapa 4, 05/12/2026)
+
+**Desistência no prazo (06/12/2026, CDC art. 49, decisão da direção):** `withdrawGroupBooking`
+(`POST /members/internal/commerce/workshop-groups/:cohortId/withdraw`, só o funil) libera a turma
+inteira em até 7 dias do pagamento e antes do primeiro encontro (régua `liveGroupWithdrawalIssue`
+no Core): todos os lugares se esvaziam (`emptyGroupSlot`: convite, vaga, acesso e sala), o grupo
+vira `withdrawn` com a marca `withdrawal`, a turma volta à venda e `onPermissionsChanged` roda em
+cada encontro. Repetir devolve o mesmo resultado; outra compra, prazo vencido ou turma começada
+respondem `refused` com a frase (sempre 200). A devolução do dinheiro é do funil. `groupsOfBuyer`
+traz `withdrawUntil` (o prazo, ou `null`) e lista também as turmas desistidas.
+
+Decisão preservada 9; proposta técnica 08. Régua no Core (`live/group-booking.ts`); o segredo do
+convite e o hash ficam no members (`domain/live/group-invitation.ts`, `node:crypto` não entra no
+índice do Core, que vai ao navegador). Sem migration: o grupo mora em `cohort.group` e a vaga do
+convidado é `live_enrollments` com `source: 'group'` e `groupSlotId`.
+- **Preço:** `sale.groupOccurrencePriceCents` (opcional, mesma régua; `liveCohortSaleOf` guarda só o
+  que existe). Sem ele a turma não é vendida inteira.
+- **Reserva** (`holdGroup`, S2S `POST /members/internal/commerce/workshop-groups`): turma aberta,
+  com preço de grupo, NENHUM lugar tomado e antes do primeiro encontro. Cria o grupo `held` com um
+  slot por vaga da turma. A mesma operação devolve a mesma reserva. Enquanto vale (ou depois de
+  pago), `occupiedSeats` = a lotação: vaga avulsa, outro grupo e matrícula manual recusam, e a
+  vitrine mostra a turma cheia; confirmada, ela sai da vitrine. `releaseGroupHold`
+  (`…/workshop-groups/:cohortId/release`) desfaz; a varredura (`cohortsWithExpiredHolds`, que
+  também lê `document->'group'`) libera a vencida.
+- **Pagamento:** `WorkshopTicketFulfillment` com um recurso `official_workshop_group` →
+  `confirmGroupBooking` (todos os encontros da turma). Reentrega da mesma operação = o mesmo
+  resultado; outra compra, encontros incompletos ou atraso com a turma já tomada = `needs_review`.
+  Recibo `completed` sem grants: as vagas nascem dos convites.
+- **Comprador** (rotas dos pais, `/members/parents/live/…`, conta adulta própria):
+  `GET groups` (`groupsOfBuyer`: as turmas confirmadas dele, com `empty`/`invited`/`accepted` por
+  slot, sem nome nem perfil da criança), `POST groups/:id/slots/:slotId/invite` (link novo de uso
+  único até o primeiro encontro, no máximo 14 dias; o anterior deixa de valer) e
+  `…/release` (antes do início: o convite cai e a vaga aceita é retirada, com os grants; sem
+  devolução). Depois do início, convidar e liberar = 409.
+- **Família convidada:** `POST invitations/preview` (a oficina e os encontros, sem o comprador) e
+  `POST invitations/accept` com a PRÓPRIA criança: `parentAuthority.session` + `profile` (o
+  responsável atual com autoridade sobre o perfil; na turma adulta, o próprio adulto), segredo
+  conferido em tempo constante, convite não vencido e antes do início. Cria a vaga ativa com os
+  grants até a continuidade da compra do grupo e consome o convite. O comprador não vira
+  responsável e não vê a criança.
+- **Testes:** `tests/unit/live-group-booking.test.ts`, o caso do grupo em `tests/db/live-seat-hold.test.ts`
+  (Postgres real) e Core `live-group-booking.test.ts`.
+
+## Evidência por vaga da oficina (proposta Família, Etapa 4, 05/12/2026)
+
+Decisões preservadas 10 e 18. `liveEnrollmentEvidence` (Core `live/evidence.ts`): por vaga, os
+encontros em que a criança esteve e as partes conduzidas com ela na sala. Vai em `evidence` só na
+vitrine da família (o cartão do encontro mostra "Esteve no encontro"). A conclusão e o XP continuam
+únicos por aula, curso e encontro: duas oficinas do mesmo curso não duplicam. Testes: Core
+`live-evidence.test.ts` e o bloco da evidência em `tests/unit/live.service.test.ts`.
+
+## Ajuda pedida numa oficina ao vivo (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 20 ("ajuda segue a origem").
+- **Origem `workshop_occurrence`:** sai do `workshopUnavailable` e é conferida por
+  `LiveService.workshopHelpOrigin(perfil, encontro)`, ligado como `workshops` em
+  `createSupportRouting`.
+  - Precisa de turma aberta, vaga ativa da criança e acesso atual ao encontro (grant não revogado
+    e dentro da janela).
+  - O educador é quem conduz o encontro, ou, na falta, a primeira professora da turma.
+  - Sem vaga = `HELP_ORIGIN_INVALID`, sem gravar nada.
+- **Rota:** mediador `platform_educator`, dono `platform`, motivo `origin_owner` e
+  `help_routes.responsible_adult_id` = o educador. A conversa nasce com
+  `contextType = 'workshop_occurrence'` e `contextRef` = o encontro.
+- **Banco:** migration gerada `0260_windy_steve_rogers` (valor novo no enum
+  `teacher_thread_context`). ⚠️ Colide em número com a 0260 da Escola na `staging` local; quem
+  publicou primeiro fica com o número.
+- **Telas:**
+  - Kids: a sala da oficina liga `helpRouting` com `helpOrigin` = o encontro (slot
+    `occurrenceId`, só a criança, fora do replay);
+  - rótulo "Oficina ao vivo" na Caixa da equipe, nos Recados do Kids e do Família e no resumo dos
+    filhos.
+- **Testes:**
+  - `tests/unit/live-workshop-help-origin.test.ts`;
+  - o caso "oficina ao vivo" em `tests/db/support-routing.test.ts`
+    (`ACCESS_RIGHTS_TEST_DATABASE_URL`, Postgres 16 real com todas as migrations);
+  - Kids: `lesson-sections.test.tsx`.
+
+## Estado único de salvamento na sala (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 12. Régua no Core (`live/save-state.ts`).
+- O batimento aceita `saveState` = `not-open | saving | saved | pending | offline | conflict`
+  (`isLiveSaveState`; a rota valida os mesmos valores). Pendente, sem conexão e conflito são
+  distintos e nunca contam como salvo. A transmissão não entra no estado.
+- No member-shell, `live-workspace.tsx` guarda o estado explícito e não compara mais o texto do
+  aviso. O relato vem de `liveReportedSaveState`: recuperação por conexão = `offline`, por troca
+  de autoria = `conflict`. A sala reenvia o rascunho do aparelho ao voltar (`visibilitychange`,
+  `online`, `pageshow`), sem depender de `beforeunload`.
+- O cartão da professora usa `LIVE_SAVE_STATE_TEACHER_LABELS`.
+
+## Plano de conteúdo por encontro (proposta Família, Etapa 4, 05/12/2026)
+
+Decisão preservada 3. Régua no Core (`live/content-plan.ts`). Sem migration: o plano mora no
+`document` da sessão (`LiveSession.contentPlan`).
+- **O que o plano guarda:** a aula, a `structureRevision` de `lesson_structures` e as partes na
+  ordem da publicação, cada uma `required` ou `enrichment`, com o título. É o mesmo padrão de
+  fixação do manifesto da Jornada (`journey_executions`): revisão da estrutura, não cópia dos
+  blocos.
+- **`createCohort`:** fixa o plano de cada encontro pela porta `lessonSections`, que agora traz
+  `structureRevision` e `sectionTitles`.
+  - Sem `schedule[i].parts`, entram todas as partes, obrigatórias.
+  - Recorte sem parte obrigatória, com parte de fora ou repetida = 400.
+  - Aula fora do ar = 400.
+- **A sala segue o plano:** `start`, `open-section` e o batimento usam as partes do plano
+  (`sessionSections`), não a publicação de agora.
+  - Parte fora do plano = 404, como antes.
+  - Turma antiga sem plano segue a aula publicada (comportamento anterior).
+- **Aula publicada de novo:**
+  - a sala da professora recebe `contentPlanStale: true` (cache de 30 s das partes publicadas);
+  - a criança nunca recebe o campo;
+  - `GET /members/admin/live/sessions/:id/content-plan` (equipe da turma) devolve o plano, a aula
+    de agora e `stale`.
+- **Revisão explícita:** `POST …/content-plan {parts|null}`.
+  - Só a administração; rota própria no gateway, auditada como `session.content-plan`.
+  - Fixa a publicação de agora.
+  - Recusa com o encontro em `lobby` ou `live` (409).
+- **Reposição:** mantém o plano (é a mesma sessão).
+- **Admin:** Oficinas › Plano do encontro (`content-plan-dialog.tsx`).
+- **Família:** o cartão do encontro mostra as partes (`LiveContentPlanParts`).
+- **Testes:**
+  - `tests/unit/live-content-plan.test.ts` e o caso "a sala segue o plano fixado" em
+    `tests/unit/live-course-cohorts.test.ts`;
+  - `tests/db/live-course.repository.test.ts` (revisão e títulos, Postgres real).
+
+## Turma ao vivo presencial e capacidade por modalidade (proposta Família, Etapa 4, 05/12/2026)
+
+Sem migration: a modalidade mora no `document` jsonb da turma (`LiveCohort.deliveryMode`, regra no
+Core `live/delivery.ts`). Decisões preservadas 1 e 7 da proposta.
+- `createCohort` grava `deliveryMode` (ausente = `online_live`) e confere a capacidade pelo teto da
+  modalidade (`liveCapacityIssue`: online 1–8, presencial 1–20); saiu o 1–8 fixo. O DTO aceita
+  `deliveryMode` opcional e `capacity` até o maior teto; quem decide é o serviço. A modalidade não
+  muda depois (o PATCH não a aceita).
+- **Presencial** (`liveDeliveryUsesMedia` falso): `start` NÃO exige `LIVE_MEDIA_READY`;
+  `mediaAccess` recusa (503 "Encontro presencial não tem transmissão.", vale para join/publish/
+  subscribe da mídia); controles de voz e câmera (`ONSITE_REFUSED_CONTROLS`: speaking-mode, turnos,
+  mãos, mute, travas) = 409; a sala devolve `mediaReady: false` e `canJoinMedia: false` mesmo com a
+  mídia verificada; `OwnRecordingProvider.syncOccurrence` não cria gravação e o `command` de
+  gravação responde 409 `RECORDING_ONSITE`. Partes, chat, admissão e o workspace seguem.
+- Turma antiga sem o campo é online (era a única forma). Online sem mídia verificada continua
+  recusando o início.
+- As salas da criança e da professora no member-shell têm a versão presencial (CLAUDE.md de lá,
+  "Sala ao vivo presencial"): só escondem o que este serviço já recusa.
+- ⚠️ Ainda não feito: oferta, cotação e tela de compra do ingresso e turma exclusiva (a vaga
+  `held → active` e o educador por escopo estão nas seções acima). (A gravação com
+  autorização das famílias e o plano de conteúdo por encontro estão nas seções acima.)
+- Testes: `tests/unit/live-delivery-mode.test.ts` e o bloco da Etapa 4 em
+  `tests/integration/live.test.ts`.
+
+## Medição agregada do Jogo de Treino (Etapa 3, 05/12/2026)
+
+`ActivityMeasurementService` (`application/activity-attempts/activity-measurement.service.ts`,
+composto no `activity-player.composition.ts`), regra pura `domain/activity-measurements/
+measurements.ts` (`measurementCounters`) e `DrizzleActivityMeasurementRepository`.
+- **Gravar**: ação `measurements` da rota genérica `POST /members/activity-attempts/:id/:action`.
+  Passa pelo `ActivityAttemptService.get` (sessão de estudo, dona da tentativa, licença atual);
+  cada etapa precisa ser da revisão fixada; rodada só em etapa `playtest` (400). Soma por
+  (revisão, variante, etapa, dia de São Paulo, `after_completion` = tentativa concluída) com
+  upsert aditivo. NUNCA grava perfil, tentativa ou família.
+- **Ler**: `GET /members/admin/library-activities/:activityId/measurements` (equipe,
+  `activityLibraryActor(headers, 'read')`), últimos 90 dias, com o número da revisão.
+- **Banco**: migration gerada `0259_hot_thaddeus_ross` (só `activity_measurements`, PK, índice
+  `(activity_id, day)` e CHECKs). ⚠️ Nova: precisa do `db:migrate` no preDeploy. Sem dado pessoal:
+  a exclusão de conta não muda.
+- Testes: `tests/unit/activity-measurements.test.ts` e `tests/db/activity-measurements.test.ts`
+  (`ACCESS_RIGHTS_TEST_DATABASE_URL`, rodado num Postgres 16 local em 05/12/2026).
+
+### Correção coordenada da medição (05/12)
+
+`ActivityAttemptService.readAuthorized` reutiliza a leitura literal do player e entrega
+cap nominal + view apenas a consumidores internos. `get` continua devolvendo só view.
+`record` leva a mesma cap ao INSERT: `withLearningStorageWrite`, locks de publicação,
+sessão compartilhada/tentativa, ownership, prazo original, restrições imediatas e guarda
+DB antes do commit. Nenhum HTTP sob lock. Falha na gravação não expõe query privada.
+A fase vem de cada item; true exige tentativa concluída e false admite lote anterior
+atrasado. O contador anônimo não decide acesso, conclusão, XP ou certificado.
+
+SUM dos90dias é texto PostgreSQL decodificado em inteiro seguro não negativo, validado
+pelo contrato; não usar castint32, clamp ou zero em erro. `timeReports` conta fatias,
+não visitas. A tela usa o tempo total visível. Não existe dedupe por criança/batch novo,
+nem retentativa automática; a telemetria é declarada/best effort.0259 permanece intacta.
+PG6/27 qualifica rollback antes do INSERT e em trigger diferido e soma2,4bilhões;
+a fonte Auth do harness é sintética. Reutilizado lock canônico de retirada, sem nova
+prova concorrente de retirada nesta rodada. Nenhum banco/cliente de produção usado.
+
+## Ficha da atividade no catálogo (Etapa 3, 05/12/2026)
+
+Sem migration: a ficha mora no `content` jsonb da revisão (regra no Core, `activity-library/record.ts`).
+O leitor do catálogo (`activity-catalogue.reader.ts`, `activities`) seleciona
+`r.content->'record'->'levels'` e devolve `levels` (ou `null` na revisão sem ficha) em cada item;
+o conteúdo da criança e o guia vêm das projeções do Core sem mudança no serviço. Nenhuma regra de
+acesso lê o nível: ele só orienta a escolha.
+
+
+## "Experimentar como adulto": a demonstração do responsável (proposta Família, Etapa 3, 05/12/2026)
+
+O responsável abre e guarda a SUA demonstração de uma atividade da biblioteca de um filho
+(`ActivityDemoService`, `application/activity-guidance/activity-demo.service.ts`, composto no
+`activity-player.composition.ts`). A demonstração é um agregado próprio
+(`domain/activity-demos/demo.ts`, porta `activity-demos.port.ts`, `DrizzleActivityDemoRepository`):
+NUNCA cria tentativa, evidência, conclusão, XP nem registro em nome da criança.
+- **Régua única** (`GuardianActivityAccess`, extraída para o guia, a sugestão e a demonstração):
+  `organize_activities` no Auth, cobertura ATUAL da licença da biblioteca para aquele filho e a
+  revisão vigente com versão `home`. Só a variante `home` e só o material `learner`.
+- **Uma demonstração por (conta, revisão, variante)** (`demoIdFor`, único
+  `activity_guardian_demos_target_uq`): abrir de novo devolve a mesma. Reabrir depois que a revisão
+  deixou de ser a vigente segue, com `revisionCurrent: false` (retirada por `safety` bloqueia).
+- **Projeto**: a mesma regra da tentativa da criança, extraída para
+  `domain/activity-attempts/project-source.ts` (`resolveProjectSource`, `projectStepOf`,
+  `latestRevisionOf`, `citedLearnerMaterial`), com o dono trocado. Chave
+  `activityDemoProjectKey` (`activity-demos/<demo>/<etapa>/<sha>.json`, do Core); a escrita usa o
+  ledger do responsável (`inGuardianOperation`): mesma operação repete, revisão velha = 409
+  `ATTEMPT_PROJECT_CONFLICT`. Demonstração de outra conta = 404 `ACTIVITY_DEMO_NOT_FOUND`.
+- **Rotas** (`activity-guidance.routes.ts`, `resolveParentActor`): `POST
+  /members/parents/children/:profileId/activity-demos`, `GET …/activity-demos/:demoId`, `GET|POST
+  …/:demoId/projects/:stepId`, `GET …/:demoId/projects/:stepId/key/:sha256` e `GET
+  …/:demoId/materials/:materialId`. Sem DELETE.
+- **Banco**: migration gerada `0255_sharp_drax` (só `activity_guardian_demos` e
+  `activity_guardian_demo_revisions`, CHECKs, únicos e FK `restrict`). ⚠️ Nova: precisa do
+  `db:migrate` no preDeploy antes das telas.
+- **Exclusão de conta**: a purga legada (`user-data-purge.repository.ts`) e a remoção V2
+  (`adult-removal-peer.repository.ts`) apagam as revisões e as demonstrações da conta. ⚠️ Os
+  objetos do R2 privado (`activity-demos/…`) não têm prefixo por conta e ficam órfãos, como os das
+  tentativas: limpeza pendente.
+- Teste: `tests/db/activity-guardian-demos.test.ts` (Postgres real,
+  `ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Bibliotecas no Família: catálogo, guia e sugestões (proposta Família, Etapa 3, 05/12/2026)
 
 `ActivityGuidanceService` (`application/activity-guidance/`), composto no
@@ -264,9 +763,15 @@ atuais: sessão regular sem guarda recebe 404, sem dado da criança.
 - Toda ação confere a sessão de estudo e a licença atual (`LearnerAccessService.decide`); fora da
   licença, a continuidade 30/90 (`activity_attempt`). Biblioteca NUNCA chama a gamificação.
 - O Members não lê nem grava R2: autoriza e deriva a chave; o BFF grava/lê e confere o SHA-256.
-- `ruleRef` executável ainda sem convenção (F3): `UNRESOLVED_ACTIVITY_RULES` responde
-  indisponível. A conferência usa `SectionProgressionService.evaluateObjectives`, sem editar o
-  arquivo.
+- **Conferência automática (F3, 05/12/2026):** o `ruleRef` do critério `native_check` é
+  `studio-objective:<id>` e aponta para um objetivo de `variant.studioObjectives` da revisão
+  FIXADA na tentativa. `PinnedRevisionActivityRules` (`application/activity-attempts/
+  studio-objective-rules.ts`, composto no `activity-player.composition.ts`) lê
+  `pinnedRevision` e chama `resolveActivityStudioObjective` do Core; sem objetivo (revisão
+  antiga, outro `ruleRef`, outra variante) = `null` = `technical_unavailable`. A conferência usa
+  `SectionProgressionService.evaluateObjectives`, sem editar o arquivo. `RULE_REF_UNRESOLVED`
+  (422) é a falta da prévia. ⚠️ Revisões publicadas antes com `ruleRef` fora da convenção ficam
+  `technical_unavailable` até uma revisão nova. Teste: `tests/unit/activity-studio-objective-rules.test.ts`.
 
 ## Ajuda, recados e roteamento (P1-14, 02/12/2026)
 
@@ -5415,3 +5920,30 @@ com UTC6 direto do SQL e desempate porID. Finalidade e perfil são conferidos an
 Pai mantém todo histórico; criança conserva filtro de participação atual. Não repor o prefixo50
 nem hidratar por executor global: mesmaTX/beforeSql/cap original88. Home não transmite outro
 array cru de duplas; mine é a lista própria. As provas51 são criadas pelaAPI em banco GUID.
+
+
+## Demonstração adulta: continuidade e remoção privada (05/12/2026)
+
+Owner adulto e perfil beneficiário são distintos no workStart (0256). Usar a
+projeção WorkContinuity nativa; não fabricar origem, nem registrar demo pelo
+recordStart genérico. Nova associação começa agora. Novo grant do perfil já
+admitido conta pela fonte factual, sem exigir clique adicional.
+
+0257 exige corte explícito de emissão e permissão antes do PUT. Members não
+possui credenciais R2. Limpeza V5 só confirma após ACK privado completo; V2/legado
+reusam seus workers. Exclusão seletiva inclui aviso/ledgers, preservando criança
+com UUID igual e compra. Não remover o bloqueio de namespace ou a ordem
+account→quota→source para resolver concorrência. Guia:
+docs/implantacao/fase-1/demonstracoes-adultas.md.
+
+
+## Fachada adulta nominal sobre o store legado (revisão115,05/12/2026)
+
+CurrentOwnedLessonService e currentOwnedLessonCreationStore usam fonte Auth atual e
+as tabelas/keys/CAS/quota existentes, sem corte canonical. Operação/tool/bloco seguem
+objeto nominal; SQL conserva janela original, constraints immediate e clock DB antes
+COMMIT. Read/list não adotam histórico. Cercas JWT cobrem sujeito adulto mesmo sem
+query/audiencekids; Pinta S2S exige sujeito learner e ticketKids, sem inferência por UUID.
+Prova Authreal3/21 e PG4/16 são separadas dos dublês de codecs; dados staging47sem
+binding continuam hold. Política V1 não é30/90adultlesson: não representar novo acesso
+com grant FREE/child fictício. Nova fonte comercial continua dependente dessa entrega.

@@ -43,9 +43,9 @@ import type {
 import {
   type GuardianCoverageSource,
   guardianCataloguePage,
-  guardianLibraryCovered,
 } from '../activity-attempts/guardian-catalogue'
 import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
+import { GuardianActivityAccess } from './guardian-activity-access'
 
 type Tx = Parameters<Parameters<DrizzleActivityAttemptRepository['inGuardianOperation']>[5]>[0]
 
@@ -76,35 +76,20 @@ export class ActivityGuidanceService {
       coverage: GuardianCoverageSource
       clock: () => Date
     },
-  ) {}
+  ) {
+    this.access = new GuardianActivityAccess(deps)
+  }
+
+  private readonly access: GuardianActivityAccess
 
   // ── Responsável ──────────────────────────────────────────────────────────────────────────
 
-  private async organize(current: CurrentActivityGuardian, profileId: string) {
-    const authorized = await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
-      actor: current.actor,
-      profileId,
-      permission: 'organize_activities',
-    })
-    current.admit(authorized)
-    return authorized.authorizationVersion
+  private organize(current: CurrentActivityGuardian, profileId: string) {
+    return this.access.organize(current, profileId)
   }
 
-  private async assertCovered(
-    current: CurrentActivityGuardian,
-    profileId: string,
-    libraryId: string,
-  ) {
-    if (
-      !(await guardianLibraryCovered(
-        this.deps.coverage,
-        current.actor,
-        [profileId],
-        libraryId,
-        current,
-      ))
-    )
-      throw new ActivityAccessDeniedError('Esta biblioteca não está liberada para esta criança.')
+  private assertCovered(current: CurrentActivityGuardian, profileId: string, libraryId: string) {
+    return this.access.assertCovered(current, profileId, libraryId)
   }
 
   /** Catálogo da criança: só bibliotecas que a licença atual cobre para ela. */
@@ -167,7 +152,12 @@ export class ActivityGuidanceService {
     const current = new CurrentActivityGuardian(actor, sessionExpiresAt, this.deps.clock)
     actor = current.actor
     const authorizationVersion = await this.organize(current, profileId)
-    const pinned = await this.suggestable(current, profileId, command.revisionId, command.variantId)
+    const { pinned } = await this.access.currentHomeRevision(
+      current,
+      profileId,
+      command.revisionId,
+      command.variantId,
+    )
     await this.assertCovered(current, profileId, pinned.revision.libraryId)
     const now = this.deps.clock()
     const requestHash = requestHashOf('suggestion.create', actor.userId, { profileId, ...command })
@@ -232,25 +222,6 @@ export class ActivityGuidanceService {
     )
     current.assertCurrent()
     return GuardianActivitySuggestionSchema.parse(view)
-  }
-
-  /** Só a revisão vigente, não retirada, com versão para casa (e a variante, se escolhida). */
-  private async suggestable(
-    current: CurrentActivityGuardian,
-    profileId: string,
-    revisionId: string,
-    variantId: string | null,
-  ) {
-    const pinned = await this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
-      this.deps.library.pinnedRevision(revisionId, tx, beforeSql),
-    )
-    if (!pinned) throw new ActivityAccessDeniedError()
-    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
-    if (!pinned.revision.current || pinned.revision.withdrawal) throw attemptErrors.notCurrent()
-    const home = pinned.content.variants.filter((variant) => variant.audience === 'home')
-    if (home.length === 0 || (variantId && !home.some((variant) => variant.id === variantId)))
-      throw new ActivityAccessDeniedError('Esta atividade não tem essa versão para casa.')
-    return pinned
   }
 
   /** Sugestões abertas do filho, com o andamento lido das tentativas dele. */

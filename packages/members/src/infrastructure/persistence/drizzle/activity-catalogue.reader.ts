@@ -27,6 +27,7 @@ type ActivityRow = {
   title: string
   publishedAt: string
   variants: { id: string; title: string }[]
+  levels: { from: number; to: number } | null
   createdAt: string
 }
 const exact = (column: SQL) =>
@@ -180,7 +181,8 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
       const rows = await tx.execute<ActivityRow>(sql`
         select a.id as "activityId",r.id as "revisionId",r.number,r.title,${exact(sql`r.published_at`)} as "publishedAt",
           ${exact(sql`a.created_at`)} as "createdAt",coalesce((select jsonb_agg(jsonb_build_object('id',v->>'id','title',v->>'title'))
-            from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home'),'[]'::jsonb) as variants
+            from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home'),'[]'::jsonb) as variants,
+          r.content->'record'->'levels' as levels
         from members.activities a join members.activity_libraries l on l.id=a.library_id
         join members.activity_revisions r on r.id=a.current_revision_id
         left join members.activity_revision_withdrawals w on w.revision_id=r.id

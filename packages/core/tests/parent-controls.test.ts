@@ -16,6 +16,9 @@ describe('chaves dos pais', () => {
       ranking: true,
       dailyLimitMinutes: null,
       limitWarning: true,
+      // Oficinas ao vivo: voz e chat ligados, como antes.
+      liveVoice: true,
+      liveChat: true,
     })
     expect(Object.isFrozen(DEFAULT_PARENT_CONTROLS)).toBe(true)
   })

@@ -14,6 +14,7 @@ import { stableAccessId } from './stable-id'
 const CONTINUABLE = [
   'created_work',
   'activity_attempt',
+  'activity_demo',
   'journey_execution',
   'assignment_variation_response',
 ] as const
@@ -27,6 +28,11 @@ export const CONTINUITY_ACTIONS: readonly AccessAction[] = [
 /** Comando do dono do conteúdo logo depois de uma decisão positiva de início. */
 export const RecordWorkStartSchema = z.strictObject({
   profileId: IdentityUuidSchema,
+  /** The licensed beneficiary remains the real child; authorship is a separate namespace. */
+  owner: z
+    .strictObject({ kind: z.literal('adult_account'), accountId: IdentityUuidSchema })
+    .optional(),
+  admission: z.literal('existing_work').optional(),
   work: ResourceRefSchema.refine((ref) => (CONTINUABLE as readonly string[]).includes(ref.kind), {
     message: 'Recurso não é trabalho próprio iniciado.',
   }),
@@ -51,6 +57,15 @@ function licenseMatchesWork(licensed: ResourceRef, work: ResourceRef) {
   return ['course', 'journey', 'activity_library', 'legacy_collection'].includes(licensed.kind)
 }
 export function assertWorkStartResource(command: RecordWorkStart) {
+  if (command.work.kind === 'activity_demo') {
+    if (
+      command.owner?.accountId !== command.work.accountId ||
+      command.licensedResource.kind !== 'activity_library'
+    )
+      throw new AccessDeniedError('A demonstração não corresponde ao dono adulto.')
+  } else if (command.owner !== undefined) throw new AccessDeniedError('Dono de trabalho inválido.')
+  if (command.admission && command.work.kind !== 'activity_demo')
+    throw new AccessDeniedError('Admissão de cobertura inválida.')
   if (!licenseMatchesWork(command.licensedResource, command.work))
     throw new AccessDeniedError('Esta licença não cobre este trabalho.')
 }
@@ -65,7 +80,7 @@ export function projectWorkStartRows(
   const selection = {
     profileId: command.profileId,
     resource: command.licensedResource,
-    action: 'start' as const,
+    action: command.admission ? ('read' as const) : ('start' as const),
   }
   const coverage = licenseCoverage(selection, grants, now)
   if (coverage.state !== 'covered')
@@ -87,6 +102,7 @@ export function projectWorkStartRows(
           evidence.grant.source.id,
         ),
         profileId: command.profileId,
+        ...(command.owner ? { owner: command.owner } : {}),
         work: command.work,
         licensedResource: command.licensedResource,
         sourceKind: evidence.grant.source.kind,

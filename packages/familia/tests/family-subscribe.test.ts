@@ -18,12 +18,20 @@ import {
 } from '../src/lib/family-subscribe'
 import { createFamilySubscribeRoutes } from '../src/server/family-subscribe'
 import {
+  childId,
+  cohortId,
+  libraryId,
+  libraryOffersView,
+  libraryQuoteView,
   orderId,
   orderView,
   payer,
   quoteView,
   sourcePaymentId,
   viewerId,
+  workshopGroupQuoteView,
+  workshopOperationId,
+  workshopQuoteView,
 } from './fixtures/family-subscribe'
 
 /**
@@ -56,19 +64,74 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
   const quote = mock(async (_body: unknown) => over.result ?? { status: 200, body: quoteView() })
   const order = mock(async (_body: unknown) => over.result ?? { status: 200, body: orderView() })
   const status = mock(async (_body: unknown) => over.result ?? { status: 200, body: orderView() })
+  const libraryOffers = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: libraryOffersView() },
+  )
+  const libraryQuote = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: libraryQuoteView() },
+  )
+  const workshopQuote = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: workshopQuoteView() },
+  )
+  const workshopOrder = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: orderView() },
+  )
+  const workshopGroupQuote = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: workshopGroupQuoteView() },
+  )
+  const workshopGroupOrder = mock(
+    async (_body: unknown) => over.result ?? { status: 200, body: orderView() },
+  )
+  const workshopGroupWithdraw = mock(
+    async (_body: unknown) =>
+      over.result ?? {
+        status: 200,
+        body: {
+          cohortId,
+          state: 'refunded',
+          withdrawnAt: '2026-11-10T09:00:00.000Z',
+          totalCents: 79_800,
+          refundedCents: 79_800,
+          note: null,
+        },
+      },
+  )
   const routes = createFamilySubscribeRoutes({
     getSession: async () => (over.session === undefined ? adult : over.session),
     quote,
     order,
     status,
+    libraryOffers,
+    libraryQuote,
+    workshopQuote,
+    workshopOrder,
+    workshopGroupQuote,
+    workshopGroupOrder,
+    workshopGroupWithdraw,
   })
-  return { routes, quote, order, status }
+  return {
+    routes,
+    quote,
+    order,
+    status,
+    libraryOffers,
+    libraryQuote,
+    workshopQuote,
+    workshopOrder,
+    workshopGroupQuote,
+    workshopGroupOrder,
+    workshopGroupWithdraw,
+  }
 }
 
 function post(body: unknown, viewer: string | null = viewerId) {
   return new Request('https://familia.test/api/familia/conta/assinatura/pedido', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', ...(viewer ? { 'x-sz-viewer': viewer } : {}) },
+    headers: {
+      'content-type': 'application/json',
+      'x-sz-session': adult.regularSessionId!,
+      ...(viewer ? { 'x-sz-viewer': viewer } : {}),
+    },
     body: JSON.stringify(body),
   })
 }
@@ -209,6 +272,183 @@ describe('assinatura pela conta: o BFF', () => {
     ])
       expect(
         (await setup({ result: { status: 200, body } }).routes.order.POST(post(orderBody))).status,
+      ).toBe(503)
+  })
+})
+
+describe('ingresso da oficina pela conta: o BFF', () => {
+  const quoteBody = { operationId: workshopOperationId, cohortId, profileId: childId }
+  const orderRequest = {
+    idempotencyKey: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    operationId: workshopOperationId,
+    cohortId,
+    profileId: childId,
+    termsVersion: workshopQuoteView().terms.version,
+    termsSha256: workshopQuoteView().terms.sha256,
+    payer,
+    payment: { kind: 'pix' },
+  }
+
+  test('cota e pede na sessão regular própria, com o corpo estrito e a resposta conferida', async () => {
+    const { routes, workshopQuote, workshopOrder } = setup()
+    const quoted = await routes.workshopQuote.POST(post(quoteBody))
+    expect(quoted.status).toBe(200)
+    expect(quoted.headers.get('cache-control')).toBe('private, no-store')
+    expect(await quoted.json()).toEqual(workshopQuoteView())
+    expect(workshopQuote.mock.calls[0]?.[0]).toEqual(quoteBody)
+    const ordered = await routes.workshopOrder.POST(post(orderRequest))
+    expect(ordered.status).toBe(200)
+    expect(await ordered.json()).toEqual(orderView())
+    expect(workshopOrder.mock.calls[0]?.[0]).toEqual(orderRequest)
+    // Preço, encontros ou e-mail do pagador nunca vêm do navegador.
+    for (const body of [
+      { ...quoteBody, occurrencePriceCents: 1 },
+      { ...quoteBody, cohortId: 'x' },
+    ])
+      expect((await routes.workshopQuote.POST(post(body))).status).toBe(400)
+    for (const body of [
+      { ...orderRequest, totalCents: 1 },
+      { ...orderRequest, payer: { ...payer, email: 'outro@example.invalid' } },
+    ])
+      expect((await routes.workshopOrder.POST(post(body))).status).toBe(400)
+    expect(workshopQuote).toHaveBeenCalledTimes(1)
+    expect(workshopOrder).toHaveBeenCalledTimes(1)
+  })
+
+  test('outra conta ou suporte não reservam; a recusa do funil chega com a frase', async () => {
+    const support = setup({
+      session: {
+        ...adult,
+        act: { sub: 'x', email: 'equipe@example.invalid', name: 'Equipe', mode: 'readonly' },
+      },
+    })
+    expect((await support.routes.workshopQuote.POST(post(quoteBody))).status).toBe(403)
+    expect(support.workshopQuote).not.toHaveBeenCalled()
+    const { routes, workshopQuote } = setup()
+    expect((await routes.workshopQuote.POST(post(quoteBody, null))).status).toBe(409)
+    expect(workshopQuote).not.toHaveBeenCalled()
+    const full = setup({
+      result: { status: 409, body: { error: { message: 'Esta turma já está completa.' } } },
+    })
+    const refused = await full.routes.workshopQuote.POST(post(quoteBody))
+    expect(refused.status).toBe(409)
+    expect(await error(refused)).toEqual({
+      code: 'FAMILY_ORDER_CONFLICT',
+      message: 'Esta turma já está completa.',
+    })
+  })
+})
+
+describe('turma exclusiva pela conta: o BFF', () => {
+  test('cota e pede sem criança, com o corpo estrito e a resposta conferida', async () => {
+    const { routes, workshopGroupQuote, workshopGroupOrder } = setup()
+    const quoteBody = { operationId: workshopOperationId, cohortId }
+    const quoted = await routes.workshopGroupQuote.POST(post(quoteBody))
+    expect(quoted.status).toBe(200)
+    expect(await quoted.json()).toEqual(workshopGroupQuoteView())
+    expect(workshopGroupQuote.mock.calls[0]?.[0]).toEqual(quoteBody)
+    // A compra da turma inteira não escolhe criança.
+    expect(
+      (await routes.workshopGroupQuote.POST(post({ ...quoteBody, profileId: childId }))).status,
+    ).toBe(400)
+    const order = {
+      idempotencyKey: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      operationId: workshopOperationId,
+      cohortId,
+      termsVersion: workshopGroupQuoteView().terms.version,
+      termsSha256: workshopGroupQuoteView().terms.sha256,
+      payer,
+      payment: { kind: 'pix' },
+    }
+    expect((await routes.workshopGroupOrder.POST(post(order))).status).toBe(200)
+    expect(workshopGroupOrder.mock.calls[0]?.[0]).toEqual(order)
+    expect(
+      (await routes.workshopGroupOrder.POST(post({ ...order, profileId: childId }))).status,
+    ).toBe(400)
+    expect(workshopGroupOrder).toHaveBeenCalledTimes(1)
+  })
+
+  test('a desistência em até 7 dias: só a turma no corpo e a resposta conferida pelo Core', async () => {
+    const { routes, workshopGroupWithdraw } = setup()
+    const desistida = await routes.workshopGroupWithdraw.POST(post({ cohortId }))
+    expect(desistida.status).toBe(200)
+    expect(await desistida.json()).toMatchObject({ state: 'refunded', refundedCents: 79_800 })
+    expect(workshopGroupWithdraw.mock.calls[0]?.[0]).toEqual({ cohortId })
+    expect(
+      (await routes.workshopGroupWithdraw.POST(post({ cohortId, amountCents: 1 }))).status,
+    ).toBe(400)
+    expect(workshopGroupWithdraw).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('biblioteca avulsa pela conta: o BFF', () => {
+  const quoteBody = { libraryId, slug: 'school', plano: 'anual' }
+
+  test('vitrine e cotação na sessão regular própria, privadas e conferidas pelo Core', async () => {
+    const { routes, libraryOffers, libraryQuote } = setup()
+    const offers = await routes.libraryOffers.POST(post({}))
+    expect(offers.status).toBe(200)
+    expect(offers.headers.get('cache-control')).toBe('private, no-store')
+    expect(await offers.json()).toEqual(libraryOffersView())
+    expect(libraryOffers.mock.calls[0]?.[0]).toEqual({ limit: 20 })
+    const quoted = await routes.libraryQuote.POST(post(quoteBody))
+    expect(quoted.status).toBe(200)
+    expect(await quoted.json()).toEqual(libraryQuoteView())
+    expect(libraryQuote.mock.calls[0]?.[0]).toEqual(quoteBody)
+  })
+
+  test('recusa suporte e outra conta; corpo estrito antes do funil', async () => {
+    const support = setup({
+      session: {
+        ...adult,
+        act: { sub: 'x', email: 'equipe@example.invalid', name: 'Equipe', mode: 'readonly' },
+      },
+    })
+    const refused = await support.routes.libraryOffers.POST(post({}))
+    expect(refused.status).toBe(403)
+    expect(support.libraryOffers).not.toHaveBeenCalled()
+    const { routes, libraryOffers, libraryQuote } = setup()
+    expect((await routes.libraryOffers.POST(post({}, null))).status).toBe(409)
+    expect((await routes.libraryOffers.POST(post({ familyId: viewerId }))).status).toBe(400)
+    expect(libraryOffers).not.toHaveBeenCalled()
+    for (const body of [
+      { ...quoteBody, plano: 'semestral' },
+      { ...quoteBody, libraryId: 'x' },
+      { ...quoteBody, priceCents: 1 },
+      { libraryId, plano: 'anual' },
+    ])
+      expect((await routes.libraryQuote.POST(post(body))).status).toBe(400)
+    expect(libraryQuote).not.toHaveBeenCalled()
+  })
+
+  test('bounded library query passes the normalized filter and exact continuation; oversized or alternate scope is refused', async () => {
+    const { routes, libraryOffers } = setup()
+    const request = { q: '  ROBOT ', limit: 2, after: '{"cursor":"opaque"}' }
+    expect((await routes.libraryOffers.POST(post(request))).status).toBe(200)
+    expect(libraryOffers.mock.calls[0]?.[0]).toEqual({ ...request, q: 'robot' })
+    for (const invalid of [
+      { limit: 51 },
+      { limit: 0 },
+      { q: 'x'.repeat(81) },
+      { after: 'x'.repeat(601) },
+      { accountId: viewerId },
+    ])
+      expect((await routes.libraryOffers.POST(post(invalid))).status).toBe(400)
+    expect(libraryOffers).toHaveBeenCalledTimes(1)
+  })
+
+  test('a recusa do funil chega com a frase; vitrine fora do contrato vira 503', async () => {
+    const included = await setup({
+      result: {
+        status: 422,
+        body: { error: { code: 'X', message: 'Incluído na sua assinatura.' } },
+      },
+    }).routes.libraryQuote.POST(post(quoteBody))
+    expect(included.status).toBe(422)
+    expect((await error(included)).message).toBe('Incluído na sua assinatura.')
+    for (const body of [{ items: [] }, { ...libraryOffersView(), extra: 1 }, null])
+      expect(
+        (await setup({ result: { status: 200, body } }).routes.libraryOffers.POST(post({}))).status,
       ).toBe(503)
   })
 })
@@ -354,4 +594,27 @@ describe('assinatura pela conta: as regras da tela', () => {
     expect(isUncertainFailure({ status: 409 })).toBe(false)
     expect(isUncertainFailure({ status: 422 })).toBe(false)
   })
+})
+
+test('a conta igual com outro SID ou documento sem SID não conduz nenhum checkout', async () => {
+  for (const supplied of [null, '55555555-aaaa-4555-8555-555555555555']) {
+    const { routes, quote, order, status, libraryOffers, libraryQuote } = setup()
+    const cases: [(req: Request) => Promise<Response>, unknown][] = [
+      [routes.quote.POST, { plano: 'anual', extras: 1 }],
+      [routes.order.POST, orderBody],
+      [routes.status.POST, { orderId }],
+      [routes.libraryOffers.POST, { limit: 20 }],
+      [routes.libraryQuote.POST, { libraryId, slug: 'matematica', plano: 'anual' }],
+    ]
+    for (const [run, body] of cases) {
+      const request = post(body)
+      if (supplied === null) request.headers.delete('x-sz-session')
+      else request.headers.set('x-sz-session', supplied)
+      const response = await run(request)
+      expect(response.status).toBe(409)
+      expect((await error(response)).code).toBe('SESSION_CHANGED')
+    }
+    for (const dependency of [quote, order, status, libraryOffers, libraryQuote])
+      expect(dependency).not.toHaveBeenCalled()
+  }
 })

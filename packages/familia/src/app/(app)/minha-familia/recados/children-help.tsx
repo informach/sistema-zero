@@ -14,6 +14,7 @@ type Conversation = {
     | 'general'
     | 'lesson_section'
     | 'pinta_recovery'
+    | 'workshop_occurrence'
   owner: { kind: 'platform' } | { kind: 'institution'; institutionId: string } | null
   workflowStatus: 'waiting_teacher' | 'waiting_student' | 'resolved'
   lastMessageAt: string
@@ -49,6 +50,7 @@ const ORIGIN: Record<Conversation['contextType'], string> = {
   studio_submission: 'Projeto enviado',
   mural_publication: 'Jogo no Mural',
   pinta_recovery: 'Ajuda do Pinta',
+  workshop_occurrence: 'Oficina ao vivo',
 }
 const STATUS: Record<Conversation['workflowStatus'], string> = {
   waiting_teacher: 'Aguardando a equipe',

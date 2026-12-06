@@ -18,7 +18,13 @@ import type { CalculateSectionProgressInput } from './section-progress-calculati
 
 type CompletionFacts = Pick<
   CalculateSectionProgressInput,
-  'structure' | 'learning' | 'quizzes' | 'submissions' | 'certificateIssued' | 'lessonCompleted'
+  | 'structure'
+  | 'learning'
+  | 'quizzes'
+  | 'submissions'
+  | 'certificateIssued'
+  | 'lessonCompleted'
+  | 'mediatedSectionIds'
 >
 
 /** Same criteria for public legacy completion and the native learner pipeline. */
@@ -35,6 +41,10 @@ export function learningLessonRequirements(
           .filter((section) => isVideoOnlySection(section, lesson.blocks))
           .flatMap((section) => section.completion?.blockIds ?? [])
       : [],
+    // Instrução mediada no encontro ao vivo: o vídeo da parte aberta pela professora.
+    mediatedBlockIds: structure.sections
+      .filter((section) => facts.mediatedSectionIds?.has(section.id))
+      .flatMap((section) => section.blockIds),
     materialBlockIds:
       structure.legacyLayout && isLegacyMaterialLesson(lesson.blocks)
         ? lesson.blocks.filter((block) => block.kind === 'ebook').map((block) => block.id)

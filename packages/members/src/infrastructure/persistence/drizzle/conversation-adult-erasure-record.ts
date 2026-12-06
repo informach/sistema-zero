@@ -75,7 +75,8 @@ export async function readConversationAdultErasure(tx: Tx, conversationId: strin
     // V4 extends creation inventory; the sealed conversation-erasure protocol
     // remains identical. Historical V3 receipts retain their original hash.
     (peer.policy !== 'members-adult-namespace-v3' &&
-      peer.policy !== 'members-adult-namespace-v4') ||
+      peer.policy !== 'members-adult-namespace-v4' &&
+      peer.policy !== 'members-adult-namespace-v5') ||
     peer.command.namespace !== 'members' ||
     peer.command.target.accountId !== row.targetAccountId ||
     peer.command.operationId !== row.operationId ||

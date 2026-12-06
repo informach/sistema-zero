@@ -47,11 +47,19 @@ export function trackLabel(track: CourseTrack): string {
   return TRACK_LABELS[track]
 }
 
-/** "Jogos 2D · Iniciante", o sobretítulo dos cards de curso. */
+/** O sobretítulo do curso para pais: ele não pertence à escada 2D/3D da criação de jogos. */
+export const PARENTS_COURSE_KICKER = 'Curso para pais'
+
+/**
+ * "Jogos 2D · Iniciante", o sobretítulo dos cards de curso. O curso para pais (catálogo Kids,
+ * `learner: parents`) diz só "Curso para pais": o eixo e o nível são da criação de jogos.
+ */
 export function courseKicker(course: {
   track?: CourseTrack | null
   level?: CourseLevelSlug | null
+  forParents?: boolean
 }): string {
+  if (course.forParents) return PARENTS_COURSE_KICKER
   return `${trackLabel(trackOf(course))} · ${levelLabel(levelOf(course))}`
 }
 

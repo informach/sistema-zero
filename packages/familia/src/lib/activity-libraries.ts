@@ -22,6 +22,25 @@ export function libraryChildHref(base: string, childId: string): string {
   return `${base}?${new URLSearchParams({ crianca: childId })}`
 }
 
+/**
+ * "Experimentar como adulto": a criança dá o contexto da biblioteca (a licença dela) e a revisão,
+ * a atividade. Sem variante, o servidor abre a primeira versão para casa. A URL não concede nada.
+ */
+export function demoHref(
+  base: string,
+  input: Readonly<{ childId: string; revisionId: string; variantId?: string | null }>,
+): string {
+  const query = new URLSearchParams({ crianca: input.childId, revisao: input.revisionId })
+  if (input.variantId) query.set('variante', input.variantId)
+  return `${base}?${query}`
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+/** Lê um uuid da consulta (`?revisao=`, `?variante=`); qualquer outra coisa é ausência. */
+export function uuidParam(value: string | string[] | undefined): string | null {
+  return typeof value === 'string' && UUID.test(value) ? value.toLowerCase() : null
+}
+
 const PROGRESS: Record<ActivitySuggestionProgress, string> = {
   not_started: 'Ainda não começou',
   in_progress: 'Começou',

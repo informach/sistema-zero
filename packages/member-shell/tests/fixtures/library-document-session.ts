@@ -24,8 +24,18 @@ meta.content = originalSid
 document.head.append(meta)
 let writes = 0,
   signaled = 0
+/** Estas provas não leem nem gravam projeto: o bucket recusa qualquer uso. */
+const noStorage = {
+  read: async () => {
+    throw new Error('sem bucket nesta prova')
+  },
+  create: async () => {
+    throw new Error('sem bucket nesta prova')
+  },
+}
 const routes = createGuardianLibraryRoutes({
   session: { getSession: async () => actor },
+  storage: noStorage,
   gateway: async () => {
     writes++
     return {

@@ -2,6 +2,15 @@ import { z } from 'zod'
 import { ContentRefSchema, InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 
+/**
+ * Como a oficina acontece (proposta Família, Etapa 4): `online_live` (transmissão ao vivo) ou
+ * `onsite` (presencial, sem transmissão, câmera, microfone nem gravação). A modalidade é da
+ * oficina/turma, nunca do curso.
+ */
+export const WORKSHOP_DELIVERY_MODES = ['online_live', 'onsite'] as const
+export const WorkshopDeliveryModeSchema = z.enum(WORKSHOP_DELIVERY_MODES)
+export type WorkshopDeliveryMode = z.infer<typeof WorkshopDeliveryModeSchema>
+
 export const WorkshopOwnerSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('platform') }),
   z.strictObject({
@@ -116,7 +125,7 @@ export const LearningContextSchema = z.discriminatedUnion('kind', [
     occurrenceId: IdentityUuidSchema,
     workshopEnrollmentId: IdentityUuidSchema,
     contentItemId: IdentityUuidSchema,
-    deliveryMode: z.enum(['onsite', 'online_live']),
+    deliveryMode: WorkshopDeliveryModeSchema,
   }),
   z.strictObject({
     kind: z.literal('assignment_variation'),

@@ -1,5 +1,6 @@
 import { isInteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
+import { PdfBookView } from '@sistemazero/member-shell/components/ebook/pdf-book-view'
 import { InteractiveLessonBlock } from '@sistemazero/member-shell/components/learning-activity'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
@@ -77,7 +78,11 @@ const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 const lifetime = new URLSearchParams(location.search).get('workspace-lifetime')
 createRoot(root).render(
-  lifetime === 'mode' || lifetime === 'layout' || lifetime === 'hidden' ? (
+  lifetime === 'book' ? (
+    <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+      <PdfBookView pdfUrl="/sample.pdf" title="Livro de teste" />
+    </div>
+  ) : lifetime === 'mode' || lifetime === 'layout' || lifetime === 'hidden' ? (
     <WorkspaceLifetimeFixture transition={lifetime} />
   ) : (
     <main className="kids-aula mx-auto max-w-[1400px] p-4">

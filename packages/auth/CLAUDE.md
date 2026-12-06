@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Diretório privado dos responsáveis atuais (revisão117,05/12/2026)
+
+`POST /auth/internal/parents/guarded-profiles/page` reutiliza OwnParentSession e
+GuardianService, sem novo propósito Auth. Só Members por HMAC/Gateway e token
+interno, sem headers humanos ou query. Retorna IDs/cursor, nunca nomes privados.
+Sessão negada não vira lista vazia; falha/descorrelação/prazo vencido responde503.
+Janela original até2s/JWT, conferida após cada await. O leitor legado do diretório
+não recebe orçamento SQL externo: recusa tardia não prova interrupção da consulta.
+Permissões por criança continuam sendo decididas em `manage_consents`, não na lista.
+
+
 ## Escopo do crédito do curso avulso (proposta Família, Etapa 2, 04/12/2026)
 
 `POST /auth/internal/family-commerce-authority` aceita `op: 'course_credit_scope'`
@@ -785,7 +796,12 @@ verifica a conta para uma vaga ainda sem perfil.
 
 ## Acesso infantil por aparelho — correções do review (10/10/2026)
 
-- **Sessão adulta do Kids** (`kids.parent`, login com `platform: 'kids'` por senha ou OTP): família de
+- ⚠️ **Desde 06/12/2026 (corte da área dos pais, fase 2, camada 1) nenhum login emite mais esta
+  sessão:** login, código e cadastro abrem sempre a sessão REGULAR, e o `platform: 'kids'` do corpo é
+  aceito e ignorado (o `RequestOtp`/esqueci-senha ainda o usam para a base do link). O Gateway recusa o
+  token com `kids.parent`. O código que confere as famílias antigas fica até a limpeza (camadas
+  seguintes); `newParentKidsSession` só serve aos testes.
+- **Sessão adulta do Kids** (`kids.parent`, ANTES login com `platform: 'kids'` por senha ou OTP): família de
   refresh com prazo ABSOLUTO de 12 h (`PARENT_SESSION_MAX_AGE_MS`, `newParentKidsSession`); o refresh
   não desliza. Outros produtos seguem `REFRESH_TOKEN_TTL_DAYS`.
 - **Login recente (≤ 15 min)** nas ações de aparelho E em arquivar perfil, mudar `birthDate` e ligar/
@@ -1415,3 +1431,13 @@ A mesma cerca de histórico é obrigatória em `profileDelegationValid`: `create
 Somente a consulta interna consent-state está registrada. Escrita pública/UX, publicação qualificada, aferição, RLS e gates de execução ainda precisam integração. A fonte canônica é o Auth; parent_controls do Members é preferência, sem produzir consentimento. Guia e limites: docs/implantacao/fase-1/consentimentos.md. SQL83/367 e Core13/35; qualificação completa permanece aberta.
 
 `DrizzleConsentPolicyRepository` cria rascunhos imutáveis e publica com revisão explícita do hash pelo admin atual, CAS da versão publicada e recibo real (0036). Retirada terminal por versão com motivo/auditoria (0037) não apaga negativas familiares. Nenhum texto real publicado automaticamente. Cinco rotas administrativas específicas; consulta interna segue sem rota pública. Atenção: `t.UnionEnum` do Elysia instalado injeta default do primeiro valor, inclusive em filtros opcionais. Nos seletores de autorização/consentimento, usar união de literais sem default; omissão obrigatória é400. RED/GREEN do filtro e dos campos omitidos; SQL99/454, Core13/35, Gateway2/29. UI/RLS/aferição/consumidores ainda abertos.
+
+
+## Demos privadas: destinatário e finalização V5 (05/12/2026)
+
+POST interno activity-demo-retention-recipient usa owner da requisição estrita,
+conta ativa, ausência de exclusão em curso/recibo terminal e orçamento original
+de dois segundos, incluindo espera do pool. Não redirecionar ao principal da
+família. Gateway permite apenas Members, nunca JWT ou identidade do navegador.
+A finalização de remoção valida cleanup V5 de Members por owner/operação/hash,
+e conserva os dois pares originais; recibos históricos continuam válidos.

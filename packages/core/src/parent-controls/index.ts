@@ -18,6 +18,10 @@ export interface ParentControls {
   readonly dailyLimitMinutes: number | null
   /** Avisar a criança `PARENT_LIMIT_WARNING_MINUTES` antes de o tempo acabar. */
   readonly limitWarning: boolean
+  /** Falar (microfone) nas oficinas ao vivo. Desligada, o microfone fica trancado pelo responsável. */
+  readonly liveVoice: boolean
+  /** Escrever no chat das oficinas ao vivo. */
+  readonly liveChat: boolean
 }
 
 export type ParentControlsPatch = Partial<ParentControls>
@@ -29,6 +33,8 @@ export const DEFAULT_PARENT_CONTROLS: ParentControls = Object.freeze({
   ranking: true,
   dailyLimitMinutes: null,
   limitWarning: true,
+  liveVoice: true,
+  liveChat: true,
 })
 
 /** Faixa do limite por dia, em minutos (de 15 em 15). */
@@ -43,7 +49,15 @@ export const PARENT_LIMIT_WARNING_MINUTES = 5
  */
 export const CLUBE_OFF_BY_PARENT_MESSAGE = 'O Clube dos Criadores está desligado para você agora.'
 
-const BOOLEAN_KEYS = ['aiChat', 'streak', 'clube', 'ranking', 'limitWarning'] as const
+const BOOLEAN_KEYS = [
+  'aiChat',
+  'streak',
+  'clube',
+  'ranking',
+  'limitWarning',
+  'liveVoice',
+  'liveChat',
+] as const
 
 export function isParentDailyLimit(value: unknown): value is number | null {
   return (
@@ -96,3 +110,9 @@ export function parentShowsStreak(
 ): boolean {
   return body?.parentControls?.streak !== false
 }
+
+/** Frases da recusa na oficina ao vivo (o servidor confere a chave dos pais). */
+export const LIVE_VOICE_OFF_BY_PARENT_MESSAGE =
+  'Seus responsáveis desligaram o microfone nas oficinas ao vivo.'
+export const LIVE_CHAT_OFF_BY_PARENT_MESSAGE =
+  'Seus responsáveis desligaram o chat nas oficinas ao vivo.'

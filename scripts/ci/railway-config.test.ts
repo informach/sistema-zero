@@ -28,6 +28,11 @@ describe('dependências embarcadas no deploy', () => {
     ['admin', 'edisvg'],
     ['community', 'edisvg'],
     ['community-kids', 'edisvg'],
+    ['helpdesk', 'ai-contracts'],
+    ['marketing', 'ai-contracts'],
+    ['community', 'ai-contracts'],
+    ['community-kids', 'ai-contracts'],
+    ['admin', 'ai-contracts'],
   ])('%s acompanha mudanças do pacote %s', (service, dependency) => {
     const config = JSON.parse(
       readFileSync(new URL(`../../.railway/services/${service}.json`, import.meta.url), 'utf8'),
@@ -303,7 +308,9 @@ describe('origem de Institutions staging qualificada após native off', () => {
   test('preserva repo sem reinjetar branch, checkSuites ou rootDirectory; demais fontes seguem a definição anterior', () => {
     expect(STAGING_QUALIFIED_GITHUB_SOURCES).toEqual({
       institutions: { type: 'github', repo: 'informach/sistema-zero' },
+      ai: { type: 'github', repo: 'informach/sistema-zero' },
     })
+    expect(qualifiedStagingSource('ai')).toEqual({ type: 'github', repo: 'informach/sistema-zero' })
     expect(qualifiedStagingSource('institutions')).toEqual({
       type: 'github',
       repo: 'informach/sistema-zero',

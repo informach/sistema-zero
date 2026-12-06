@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActivityLevelRangeSchema } from '../activity-library/record'
 import { IdentityUuidSchema } from '../identity'
 
 export const ACTIVITY_CATALOGUE_PAGE_LIMIT = 20
@@ -58,6 +59,8 @@ export const ActivityCatalogueItemSchema = z.strictObject({
   variants: z
     .array(z.strictObject({ id: IdentityUuidSchema, title: z.string().min(1).max(200) }))
     .max(100),
+  /** Nível da ficha (a criança vê o número); `null` na revisão sem ficha. Nunca trava. */
+  levels: ActivityLevelRangeSchema.nullable(),
 })
 export const ActivityCataloguePageSchema = activityCataloguePageSchema(ActivityCatalogueItemSchema)
 export const GuardianCataloguePageSchema = z.discriminatedUnion('kind', [

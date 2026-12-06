@@ -6,15 +6,19 @@ import type {
   ActivityAttemptService,
   ActivityLearnerInput,
 } from '../../../application/activity-attempts/activity-attempt.service'
+import type { ActivityMeasurementService } from '../../../application/activity-attempts/activity-measurement.service'
 import type { ActivityLearnerService } from '../../../application/activity-library/activity-learner.service'
 import type { JourneyExecutionService } from '../../../application/journey-executions/journey-execution.service'
 import type { SharedLearningService } from '../../../application/shared-learning/shared-learning.service'
 import { assertInternalCaller, resolveUserId } from '../auth'
 import type { LearnerSubjectFactory } from '../learner-subject'
 import { resolveParentActor } from '../parent-actor'
+import { activityLibraryActor } from './activity-library.routes'
 
 export interface ActivityPlayerRoutesDeps {
   attempts: ActivityAttemptService
+  /** Medição agregada do Jogo de Treino (sem perfil): a criança grava, a equipe lê. */
+  measurements: ActivityMeasurementService
   /** Ficha da atividade (P1-10), com a decisão de acesso por pedido. */
   reader: Pick<ActivityLearnerService, 'read'>
   journeys: JourneyExecutionService
@@ -144,6 +148,8 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               return deps.attempts.recordParticipation(input, params.attemptId, body)
             case 'complete':
               return deps.attempts.complete(input, params.attemptId, body)
+            case 'measurements':
+              return deps.measurements.record(input, params.attemptId, body)
             default:
               throw new ValidationError('Ação desconhecida.')
           }
@@ -159,6 +165,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               t.Literal('verifications'),
               t.Literal('participation-records'),
               t.Literal('complete'),
+              t.Literal('measurements'),
             ]),
           }),
           body: Body,
@@ -197,6 +204,15 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             materialId: t.String({ minLength: 1, maxLength: 200, pattern: '^\\S+$' }),
           }),
         },
+      )
+      // ── Medição agregada (equipe) ─────────────────────────────────────────────────────
+      .get(
+        '/members/admin/library-activities/:activityId/measurements',
+        ({ headers, params }) => {
+          activityLibraryActor(headers, 'read')
+          return deps.measurements.report(params.activityId)
+        },
+        { params: t.Object({ activityId: Uuid }) },
       )
       // ── Jornada ───────────────────────────────────────────────────────────────────────
       .post(

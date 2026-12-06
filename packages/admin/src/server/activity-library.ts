@@ -395,6 +395,10 @@ export const recordEditorialReview = (previewId: string, body: unknown) =>
 export const listActivityRevisions = (activityId: string) =>
   readById(activityId, ACTIVITY_MISSING, (id) => `${BASE}/library-activities/${id}/revisions`)
 
+/** Medição agregada do Jogo de Treino (sem perfil): só leitura da equipe. */
+export const getActivityMeasurements = (activityId: string) =>
+  readById(activityId, ACTIVITY_MISSING, (id) => `${BASE}/library-activities/${id}/measurements`)
+
 export const withdrawActivityRevision = (revisionId: string, body: unknown) =>
   withPathId(
     revisionId,

@@ -5,6 +5,24 @@
  * continua levando ao Início no resto dos casos.
  */
 const SUBSCRIBE = '/conta/assinar'
+/** O aceite do convite de outro responsável (#32): volta sem parâmetros, o convite fica na aba. */
+export const GUARDIAN_INVITATION_ACCEPT = '/minha-familia/responsaveis/convite'
+/**
+ * Os destinos da área dos pais que saiu do Kids (#32): os e-mails antigos e o login de responsável
+ * do Kids chegam com eles. Só caminho, sem parâmetros.
+ */
+const FAMILY_RETURNS: readonly string[] = [
+  '/minha-familia',
+  '/minha-familia/criancas',
+  '/minha-familia/recados',
+  '/aprender',
+  '/aprender/certificados',
+  '/conta',
+  '/conta/compras',
+  '/recados',
+  '/ajuda',
+]
+const COURSE_RETURN = /^\/cursos\/[a-z0-9][a-z0-9-]{0,159}$/
 const BASE = 'https://familia.invalid'
 
 export function safeLoginNext(raw: unknown): string | null {
@@ -17,7 +35,10 @@ export function safeLoginNext(raw: unknown): string | null {
   } catch {
     return null
   }
-  if (url.origin !== BASE || url.pathname !== SUBSCRIBE) return null
+  if (url.origin !== BASE) return null
+  if (url.pathname === GUARDIAN_INVITATION_ACCEPT) return GUARDIAN_INVITATION_ACCEPT
+  if (FAMILY_RETURNS.includes(url.pathname) || COURSE_RETURN.test(url.pathname)) return url.pathname
+  if (url.pathname !== SUBSCRIBE) return null
   const query = new URLSearchParams()
   const plano = url.searchParams.get('plano')
   if (plano === 'mensal' || plano === 'anual') query.set('plano', plano)

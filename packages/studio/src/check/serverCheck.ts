@@ -7,6 +7,7 @@
  *   variáveis injetado no `script.js` (`instrumentCheckScript`).
  * - Pro: os arquivos de texto da árvore e os materiais binários, no formato do `/v1/build`.
  */
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import type { Project } from '#core'
 import { buildProAssetBundle } from '../core/proAssets'
 import { sanitizeProjectAssets } from '../core/project'
@@ -34,11 +35,10 @@ export function isProCheckProject(project: unknown): project is Project & { kind
 }
 
 /** O documento que o executor serve como a página do jogo clássico. */
-export async function prepareClassicCheckDocument(
+async function renderClassicCheckDocument(
   project: unknown,
-  scope: string,
+  transformScript?: (script: string) => string,
 ): Promise<string> {
-  if (!CHECK_SCOPE_PATTERN.test(scope)) throw new Error('Nome de escopo de teste inválido.')
   if (typeof project !== 'object' || project === null || isProCheckProject(project))
     throw new Error('Projeto clássico inválido.')
   return renderProjectToPreviewDocAsync(project as Project, {
@@ -46,8 +46,32 @@ export async function prepareClassicCheckDocument(
     runtimeInspection: true,
     // The isolated image serves the exact npm ESM files directly, without CDN redirects.
     runtimeImports: { three: `${THREE_CDN}/build/three.module.js` },
-    transformScript: (script) => instrumentCheckScript(script, scope),
+    transformScript,
   })
+}
+
+/** Actual execution always retains its private random reader scope. */
+export async function prepareClassicCheckDocument(
+  project: unknown,
+  scope: string,
+): Promise<string> {
+  if (!CHECK_SCOPE_PATTERN.test(scope)) throw new Error('Nome de escopo de teste inválido.')
+  return renderClassicCheckDocument(project, (script) => instrumentCheckScript(script, scope))
+}
+
+/** Snapshot and fingerprint the validated executable before observer instrumentation.
+ * The same compiler, resources and security options prepare both paths. No encoded
+ * module is patched or stripped to obtain the identity. */
+export async function prepareClassicExecutionIdentity(project: unknown) {
+  const captured = copyStudioProjectJson(project)
+  const document = await renderClassicCheckDocument(captured)
+  const hash = new Uint8Array(
+    await crypto.subtle.digest('SHA-256', new TextEncoder().encode(document)),
+  )
+  return {
+    project: captured,
+    fingerprint: Array.from(hash, (byte) => byte.toString(16).padStart(2, '0')).join(''),
+  }
 }
 
 /** Os arquivos de texto da árvore Pro, como o `/v1/build` recebe. */

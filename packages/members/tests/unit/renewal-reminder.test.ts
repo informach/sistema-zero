@@ -179,9 +179,7 @@ describe('SendRenewalRemindersService', () => {
     const code = msg.sent.find((email) => email.recipient.email === 'ana@example.com')
     // O template `renewal-reminder` não muda: só o link (o /renovar do funil recusa a oferta).
     expect(code?.templateKey).toBe('renewal-reminder')
-    expect(code?.variables?.link).toBe(
-      'https://kids.sistemazero.com.br/login/responsavel?next=%2Fpais%2Fconta%2Fplanos',
-    )
+    expect(code?.variables?.link).toBe('https://comunidade.sistemazero.com.br/conta/compras')
     // A Comunidade anual no Pix continua renovando pelo funil (regra adotada 40).
     expect(
       msg.sent.find((email) => email.recipient.email === 'bia@example.com')?.variables?.link,
@@ -332,9 +330,9 @@ describe('SendRenewalRemindersService', () => {
     expect(msg.sent[0]?.variables).toEqual({
       nome: 'Ana',
       data: '30/05/2027',
-      link: 'https://kids.sistemazero.com.br/pais/familia',
+      link: 'https://comunidade.sistemazero.com.br/minha-familia/criancas',
     })
-    expect(msg.sent[1]?.variables?.link).toBe('https://kids.sistemazero.com.br/pais')
+    expect(msg.sent[1]?.variables?.link).toBe('https://comunidade.sistemazero.com.br/minha-familia')
     expect(msg.sent[2]?.variables?.link).toBe(
       'https://sistemazero.com.br/kids/comunidade-dos-criadores/oferta/continuar',
     )

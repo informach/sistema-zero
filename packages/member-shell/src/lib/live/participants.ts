@@ -1,4 +1,4 @@
-import type { LiveParticipation } from '@sistemazero/core/live'
+import { LIVE_SAVE_STATE_TEACHER_LABELS, type LiveParticipation } from '@sistemazero/core/live'
 
 export function orderedParticipants(participants: LiveParticipation[]) {
   const priority = (item: LiveParticipation) =>
@@ -56,12 +56,8 @@ export function participantStatus(
      */
     done: Boolean(currentSectionId && activity?.completedSectionIds?.includes(currentSectionId)),
     save: fresh
-      ? {
-          'not-open': 'Estúdio ainda não abriu',
-          saving: 'Guardando o projeto…',
-          saved: 'Projeto guardado',
-          offline: 'Rascunho aguardando recuperação',
-        }[activity!.saveState]
+      ? (LIVE_SAVE_STATE_TEACHER_LABELS[activity!.saveState] ??
+        'Salvamento sem atualização recente')
       : 'Salvamento sem atualização recente',
   }
 }

@@ -43,6 +43,12 @@ import {
   sha256Hex,
 } from '../../domain/activity-attempts/attempt'
 import {
+  citedLearnerMaterial,
+  latestRevisionOf,
+  projectStepOf,
+  resolveProjectSource,
+} from '../../domain/activity-attempts/project-source'
+import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
   ActivityRevisionWithdrawnError,
@@ -95,13 +101,19 @@ export type ActivityRuleCheck = Readonly<{
   optional?: true
 }>
 /**
- * Regra executável de um critério `native_check` na revisão fixada. `null` = não há regra
- * resolvível (a convenção do `ruleRef` é pedido F3 à coordenação): a conferência fica
- * "indisponível" e nunca aprova.
+ * Regra executável de um critério `native_check` na variante da revisão fixada
+ * (`studio-objective:<id>`, `PinnedRevisionActivityRules`). `null` = não há regra resolvível
+ * (revisão antiga sem objetivo, convenção quebrada): a conferência fica "indisponível" e nunca
+ * aprova.
  */
 export interface ActivityRuleSource {
   resolve(
-    input: Readonly<{ revisionId: string; criterionId: string; ruleRef: string }>,
+    input: Readonly<{
+      revisionId: string
+      variantId: string
+      criterionId: string
+      ruleRef: string
+    }>,
   ): Promise<readonly ActivityRuleCheck[] | null>
 }
 /** Avaliador real do Estúdio (estrutura no Members, execução no studio-runtime). */
@@ -356,10 +368,17 @@ export class ActivityAttemptService {
   }
 
   async get(input: ActivityLearnerInput, attemptId: string): Promise<ActivityPlayerView> {
+    return (await this.readAuthorized(input, attemptId)).view
+  }
+
+  /** Same original Study/access window for consumers that must persist after the read. */
+  async readAuthorized(input: ActivityLearnerInput, attemptId: string) {
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
-    return this.view(learner, attempt)
+    const view = await this.view(learner, attempt)
+    learner.assertCurrent()
+    return { learner, view }
   }
 
   // ── Começar, recomeçar, trocar variante ─────────────────────────────────────────────────
@@ -656,9 +675,7 @@ export class ActivityAttemptService {
   }
 
   private projectStep(attempt: AttemptRecord, stepId: string) {
-    const step = attempt.policy.steps.find((item) => item.stepId === stepId)
-    if (step?.workspace !== 'project') throw attemptErrors.stepInvalid()
-    return step
+    return projectStepOf(attempt.policy.steps, stepId)
   }
 
   /**
@@ -680,43 +697,12 @@ export class ActivityAttemptService {
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     const revisions = await this.deps.repository.revisions(this.ownerOf(attempt))
     learner.assertCurrent()
-    return this.sourceOf(attempt, pinned, revisions, stepId, 0)
-  }
-
-  private sourceOf(
-    attempt: AttemptRecord,
-    pinned: PinnedActivityRevision,
-    revisions: readonly ProjectRevisionRecord[],
-    stepId: string,
-    depth: number,
-  ): AttemptProjectSource {
-    if (depth > 64) throw attemptErrors.stepInvalid()
-    const step = this.projectStep(attempt, stepId)
-    const latest = latestOf(revisions, stepId)
-    if (latest)
-      return {
-        kind: 'saved',
-        storageKey: latest.storageKey,
-        sha256: latest.sha256,
-        revision: latest.revision,
-      }
-    if (!step.start) throw attemptErrors.stepInvalid()
-    if (step.start.kind === 'previous_step')
-      return this.sourceOf(attempt, pinned, revisions, step.start.stepId, depth + 1)
-    const start = step.start
-    const material = pinned.materials.find(
-      (item) =>
-        item.materialId === start.materialId &&
-        item.sha256 === start.sha256 &&
-        item.audience === 'learner',
-    )
-    if (!material) throw new ActivityAccessDeniedError()
-    return {
-      kind: 'material',
-      materialId: material.materialId,
-      sha256: material.sha256,
-      revision: 0,
-    }
+    return resolveProjectSource({
+      steps: attempt.policy.steps,
+      materials: pinned.materials,
+      latest: (id) => latestRevisionOf(revisions, id),
+      stepId,
+    })
   }
 
   /** Material da criança citado pela variante (documento da etapa ou recurso), com o tipo. */
@@ -726,25 +712,14 @@ export class ActivityAttemptService {
     await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
     const pinned = await this.pinned(attempt.revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
-    const content = toLearnerActivityContent(pinned.content, attempt.variantId)
-    const cited = new Set(
-      content?.steps.flatMap((step) => [
-        step.learnerDocument.materialId,
-        ...step.assets.map((asset) => asset.materialId),
-      ]) ?? [],
-    )
-    const material = pinned.materials.find(
-      (item) => item.materialId === materialId && item.audience === 'learner',
-    )
-    if (!material || !cited.has(materialId)) throw attemptErrors.notFound()
+    const material = citedLearnerMaterial({
+      content: pinned.content,
+      variantId: attempt.variantId,
+      materials: pinned.materials,
+      materialId,
+    })
     learner.assertCurrent()
-    return {
-      materialId: material.materialId,
-      sha256: material.sha256,
-      mime: material.mime,
-      bytes: material.bytes,
-      title: material.title,
-    }
+    return material
   }
 
   /**
@@ -834,7 +809,7 @@ export class ActivityAttemptService {
     this.projectStep(attempt, command.stepId)
     if (!isOpenAttemptState(attempt.state)) throw attemptErrors.closed()
     await this.allowed(learner, attempt.libraryId, 'execute', attempt.id)
-    const latest = latestOf(
+    const latest = latestRevisionOf(
       await this.deps.repository.revisions(this.ownerOf(attempt)),
       command.stepId,
     )
@@ -874,7 +849,7 @@ export class ActivityAttemptService {
       },
       now,
       async (tx) => {
-        const current = latestOf(
+        const current = latestRevisionOf(
           await this.deps.repository.revisions(this.ownerOf(attempt), tx),
           command.stepId,
         )
@@ -918,6 +893,7 @@ export class ActivityAttemptService {
     try {
       checks = await this.deps.rules.resolve({
         revisionId: attempt.revisionId,
+        variantId: attempt.variantId,
         criterionId,
         ruleRef,
       })
@@ -965,7 +941,7 @@ export class ActivityAttemptService {
         : null
     let projectSha256: string | null = null
     if (projectStepId) {
-      const latest = latestOf(
+      const latest = latestRevisionOf(
         await this.deps.repository.revisions(this.ownerOf(attempt)),
         projectStepId,
       )
@@ -987,7 +963,7 @@ export class ActivityAttemptService {
       now,
       async (tx) => {
         if (projectStepId) {
-          const current = latestOf(
+          const current = latestRevisionOf(
             await this.deps.repository.revisions(this.ownerOf(attempt), tx),
             projectStepId,
           )
@@ -1111,7 +1087,7 @@ export class ActivityAttemptService {
         step.start?.kind === 'material'
           ? step.start.sha256
           : step.start
-            ? (latestOf(revisions, step.start.stepId)?.sha256 ?? null)
+            ? (latestRevisionOf(revisions, step.start.stepId)?.sha256 ?? null)
             : null
     }
     return {
@@ -1183,7 +1159,7 @@ export class ActivityAttemptService {
         stepId: step.stepId,
         stage: step.stage,
         latestRevision: step.projectStepId
-          ? (latestOf(revisions, step.projectStepId)?.revision ?? 0)
+          ? (latestRevisionOf(revisions, step.projectStepId)?.revision ?? 0)
           : 0,
         done: !missing.some((item) => item.stepId === step.stepId),
       })),
@@ -1204,13 +1180,6 @@ export class ActivityAttemptService {
       },
     })
   }
-}
-
-function latestOf(revisions: readonly ProjectRevisionRecord[], stepId: string) {
-  let latest: ProjectRevisionRecord | null = null
-  for (const item of revisions)
-    if (item.stepId === stepId && (!latest || item.revision > latest.revision)) latest = item
-  return latest
 }
 
 function parse<T>(

@@ -15,7 +15,7 @@ export const AI_DISCLOSURE =
 
 /**
  * O que gasta crédito, inteiro e verdadeiro: além das perguntas e pedidos, a descrição automática
- * do Mural (`server/openrouter.ts`) e o "Construir" do Pro (`server/studio-builder.ts`) reservam do
+ * do Mural (`server/studio-description.ts`) e o "Construir" do Pro (`server/studio-builder.ts`) reservam do
  * mesmo total no member-shell.
  */
 export const CREDIT_USES =

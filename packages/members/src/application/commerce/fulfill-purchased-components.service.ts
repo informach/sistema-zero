@@ -20,6 +20,7 @@ import {
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { FamilyCommerceAuthorityReader } from '../../domain/ports/family-commerce-authority.port'
 import type { PurchaseFulfillment } from '../../domain/ports/purchase-fulfillment.port'
+import { WorkshopTicketFulfillment } from './workshop-ticket-fulfillment'
 
 /** The repository owns one commercial operation, never N independently committed subcommands. */
 export class FulfillPurchasedComponentsService {
@@ -29,14 +30,17 @@ export class FulfillPurchasedComponentsService {
       clock: () => Date
       earlyExitIntents?: EarlyExitIntentReader
       authority?: FamilyCommerceAuthorityReader
+      /** Ingresso de oficina oficial; ausente = segue `awaiting_dependency` no repositório. */
+      workshops?: Pick<WorkshopTicketFulfillment, 'fulfill'>
     },
   ) {}
 
   async fulfill(input: ComponentFulfillmentCommand) {
-    return this.deps.purchases.fulfill(
-      ComponentFulfillmentCommandSchema.parse(input),
-      this.deps.clock(),
-    )
+    const command = ComponentFulfillmentCommandSchema.parse(input)
+    // O ingresso confirma a vaga reservada no serviço das oficinas (sob a trava da turma).
+    if (this.deps.workshops && WorkshopTicketFulfillment.handles(command))
+      return this.deps.workshops.fulfill(command)
+    return this.deps.purchases.fulfill(command, this.deps.clock())
   }
 
   async selectProfiles(input: ProfileSelectionCommand) {

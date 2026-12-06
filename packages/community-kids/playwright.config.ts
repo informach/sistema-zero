@@ -35,6 +35,9 @@ export default defineConfig({
       // desde 19/08; sem ele o `next start` do e2e morria no `register()` (CI vermelho).
       CREATION_CLEANUP_CRON_SECRET: 'community-kids-e2e-creation-cleanup-secret',
       PARENT_GATE_HMAC_SECRET: 'community-kids-e2e-parent-gate-secret',
+      // O endereço do Sistema Zero Família (proposta #32, fase 1): as entradas do responsável
+      // redirecionam para lá. Nada responde nessa porta; o e2e confere só o destino.
+      COMMUNITY_URL: 'http://127.0.0.1:3999',
       PORT: String(port),
     },
     url: baseURL,

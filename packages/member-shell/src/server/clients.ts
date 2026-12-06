@@ -122,6 +122,11 @@ import type { AuthTokens } from './session'
 
 const enc = encodeURIComponent
 
+/** Leitura do curso e da aula: `parents` = curso para pais do catálogo Kids (ver `getMyCourse`). */
+export interface CourseReadOptions {
+  parents?: boolean
+}
+
 // Rotas públicas de auth são rápidas por contrato — gateway pendurado não pode
 // segurar a request do aluno.
 const AUTH_TIMEOUT_MS = 15_000
@@ -470,6 +475,9 @@ export function createMembersClient(
     audience === 'adult' ? `adult-${createHash('sha256').update(id).digest('hex')}` : id
 
   const { audience } = opts
+  /** A vitrine do curso: a do app, ou a do curso para pais (sem `?audience=`, o Members decide). */
+  const courseAudienceQuery = (options?: CourseReadOptions) =>
+    audience === 'adult' && !options?.parents ? { query: { audience } } : undefined
   async function adultAiReply<T>(
     request: Promise<GatewayResponse<T>>,
   ): Promise<GatewayResponse<T>> {
@@ -606,12 +614,17 @@ export function createMembersClient(
      * A prévia de equipe é discriminada e não contém progresso ou matrícula.
      */
     listParentCourses(): Promise<GatewayResponse<NativeCourseCollectionView>> {
-      return gw.gatewayFetch('/members/courses', { query: { audience, learner: 'parents' } })
+      // Curso para pais é sempre do catálogo Kids (`learner: parents`), também lido pelo Família.
+      return gw.gatewayFetch('/members/courses', {
+        query: { audience: 'kids', learner: 'parents' },
+      })
     },
 
     /** Todos os cursos para pais publicados, com `hasAccess` da conta (os fechados também). */
     listParentCatalog(): Promise<GatewayResponse<{ courses: CatalogCourseView[] }>> {
-      return gw.gatewayFetch('/members/catalog', { query: { audience, learner: 'parents' } })
+      return gw.gatewayFetch('/members/catalog', {
+        query: { audience: 'kids', learner: 'parents' },
+      })
     },
 
     /**
@@ -619,7 +632,11 @@ export function createMembersClient(
      * o prazo e a garantia do cartão. `null` quando não existe, não está à venda ou é de outro
      * público: o cartão fica sem compra, nunca com preço inventado. Server Component.
      */
-    async getSaleOfferReadonly(ref: string): Promise<CommerceCatalogOffer | null> {
+    async getSaleOfferReadonly(
+      ref: string,
+      /** O público do PRODUTO; o Família lê a oferta do curso para pais, que é do Kids (#32). */
+      productAudience: 'kids' | 'adult' = audience,
+    ): Promise<CommerceCatalogOffer | null> {
       if (!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$/.test(ref)) return null
       const found = await gw
         .gatewayFetchReadonly(`/catalog/offers/${encodeURIComponent(ref)}`)
@@ -629,7 +646,7 @@ export function createMembersClient(
         found?.status !== 200 ||
         !parsed.success ||
         !parsed.data.isAvailable ||
-        parsed.data.product.audience !== audience
+        parsed.data.product.audience !== productAudience
       )
         return null
       // A MESMA régua do mini checkout (origem `offer`): o cartão só mostra preço e compra quando
@@ -680,25 +697,33 @@ export function createMembersClient(
       return gw.gatewayFetchReadonly('/members/profile-allowance')
     },
 
-    /** Detalhe do curso (módulos + aulas + progresso). */
-    getMyCourse(slug: string): Promise<GatewayResponse<NativeCourseDetailView>> {
-      return gw.gatewayFetch(
-        `/members/courses/${enc(slug)}`,
-        audience === 'adult' ? { query: { audience } } : undefined,
-      )
+    /**
+     * Detalhe do curso (módulos + aulas + progresso). `parents: true` lê um curso para pais do
+     * catálogo Kids na sessão adulta própria (o Família): vai sem `?audience=adult`, e o Members
+     * só abre ali curso `learner: parents` (o resto da vitrine Kids continua recusado).
+     */
+    getMyCourse(
+      slug: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<NativeCourseDetailView>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}`, courseAudienceQuery(options))
     },
-    getMyCourseReadonly(slug: string): Promise<GatewayResponse<NativeCourseDetailView>> {
-      return gw.gatewayFetchReadonly(
-        `/members/courses/${enc(slug)}`,
-        audience === 'adult' ? { query: { audience } } : undefined,
-      )
+    getMyCourseReadonly(
+      slug: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<NativeCourseDetailView>> {
+      return gw.gatewayFetchReadonly(`/members/courses/${enc(slug)}`, courseAudienceQuery(options))
     },
 
     /** Conteúdo da aula (blocos + anexos). Busca por ID da aula (não slug). */
-    getLesson(slug: string, lessonId: string): Promise<GatewayResponse<LessonDetailView>> {
+    getLesson(
+      slug: string,
+      lessonId: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<LessonDetailView>> {
       return gw.gatewayFetch(
         `/members/courses/${enc(slug)}/lessons/${enc(lessonId)}`,
-        audience === 'adult' ? { query: { audience } } : undefined,
+        courseAudienceQuery(options),
       )
     },
 
@@ -1074,7 +1099,7 @@ export function createMembersClient(
     /**
      * Consome 1 crédito de IA da CONTA (quota diária + mensal, keyada no members
      * pelos headers confiáveis — irmãos da mesma conta kids dividem o teto).
-     * Chamado ANTES de cada ida ao OpenRouter (Pensa chat/sínteses, describe do
+     * Chamado ANTES de cada ida ao serviço de IA (Pensa chat/sínteses, describe do
      * Mural). Recusa é DOMÍNIO (200 + `allowed:false`), não erro de transporte.
      */
     aiUsageConsume(feature: string): Promise<GatewayResponse<AiUsageConsumeView>> {

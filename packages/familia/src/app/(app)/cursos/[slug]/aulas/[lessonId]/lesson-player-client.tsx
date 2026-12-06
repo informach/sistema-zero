@@ -17,8 +17,9 @@ import { CreatorBackButton } from '@sistemazero/member-shell/components/lesson-u
 import { CreatorLessonBlocks } from '@sistemazero/member-shell/components/lesson-ui/blocks'
 import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-ui/celebration'
 import { ZappyAnimated } from '@sistemazero/member-shell/components/lesson-ui/mascot-animated'
+import { createAdultLessonDraftScope } from '@sistemazero/member-shell/lib/adult-lesson-draft-scope'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
-import { lessonDraftCloudFor } from '@sistemazero/member-shell/lib/lesson-draft-transport'
+import type { KidsLessonDraftCloud } from '@sistemazero/member-shell/lib/lesson-draft-transport'
 import type {
   CourseProgressView,
   GamificationDelta,
@@ -30,7 +31,7 @@ import { EdgePanelHandle } from '@sistemazero/ui/edge-panel-handle'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { CheckCircle2, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import type { RatingViewer } from '@/components/community/course-rating-flow'
 import { useAdultGamification } from '@/components/community/gamification-provider'
@@ -52,6 +53,7 @@ interface Props {
   viewerWatermark: string | null
   /** Id da sessão (conta) — isola o rascunho LOCAL do Estúdio por usuário. */
   viewerId: string | null
+  viewerSessionId: string | null
   lessonDraftsEnabled: boolean
   creationSharingEnabled: boolean
   /** Identidade exibida no agradecimento do rating (avatar + nome). */
@@ -61,9 +63,41 @@ interface Props {
 }
 
 export function LessonPlayer(props: Props) {
+  const { viewerId, viewerSessionId, lessonDraftsEnabled } = props
+  const lessonId = props.lesson.id
+  const owner = `${viewerId}:${viewerSessionId}:${lessonId}`
+  const enabled = Boolean(lessonDraftsEnabled && viewerId && viewerSessionId)
+  const [entry, setEntry] = useState<{
+    owner: string
+    epoch: string
+    scope: ReturnType<typeof createAdultLessonDraftScope>
+  } | null>(null)
+  useLayoutEffect(() => {
+    if (!lessonDraftsEnabled || !viewerId || !viewerSessionId) {
+      setEntry(null)
+      return
+    }
+    const scope = createAdultLessonDraftScope({ viewerId, sessionId: viewerSessionId, lessonId })
+    setEntry({
+      owner: `${viewerId}:${viewerSessionId}:${lessonId}`,
+      epoch: crypto.randomUUID(),
+      scope,
+    })
+    return () => {
+      void scope.close()
+    }
+  }, [lessonDraftsEnabled, viewerId, viewerSessionId, lessonId])
+  // Não montar o editor sem sua fila para depois trocar a persistência que ele já semeou.
+  if (enabled && (!entry || entry.owner !== owner)) return <Spinner />
   return (
-    <LessonResume lesson={props.lesson} viewerId={props.viewerId}>
-      {(lesson) => <ResumedLessonPlayer {...props} lesson={lesson} />}
+    <LessonResume key={enabled ? entry?.epoch : owner} lesson={props.lesson} viewerId={viewerId}>
+      {(lesson) => (
+        <ResumedLessonPlayer
+          {...props}
+          lesson={lesson}
+          lessonDrafts={enabled ? entry?.scope.cloud : undefined}
+        />
+      )}
     </LessonResume>
   )
 }
@@ -74,23 +108,16 @@ function ResumedLessonPlayer({
   nextLessonHref,
   viewerWatermark,
   viewerId,
-  lessonDraftsEnabled,
+  lessonDrafts,
   creationSharingEnabled,
   viewer,
   shareUrl,
-}: Props) {
+}: Props & { lessonDrafts?: KidsLessonDraftCloud }) {
   const router = useRouter()
   const gamification = useAdultGamification()
   // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
   const refreshLesson = useLessonRefresh(() => router.refresh())
   const learning = useLessonLearning(lesson, viewerId)
-  const lessonDrafts = useMemo(
-    () =>
-      lessonDraftsEnabled && viewerId && typeof window !== 'undefined'
-        ? lessonDraftCloudFor(viewerId, 'adult')
-        : undefined,
-    [lessonDraftsEnabled, viewerId],
-  )
   const requirements = lessonCompletionRequirements({
     ...lesson,
     learningProgress: learning.progress,
@@ -128,14 +155,26 @@ function ResumedLessonPlayer({
   const completeBlocked = requirements.some((r) => !r.complete)
 
   const completedRef = useRef(lesson.completed)
+  const actionLifetime = useRef<symbol | null>(null)
+  useLayoutEffect(() => {
+    const lifetime = Symbol()
+    actionLifetime.current = lifetime
+    return () => {
+      if (actionLifetime.current === lifetime) actionLifetime.current = null
+    }
+  }, [])
   const complete = useCallback(async () => {
-    if (completedRef.current) return
+    const lifetime = actionLifetime.current
+    if (!lifetime || completedRef.current) return
+    const current = () => actionLifetime.current === lifetime
     setCompleting(true)
     try {
       const sendCompletion = () =>
         apiSend<LessonCompleteResult>(
           `/api/members/lessons/${encodeURIComponent(lesson.id)}/complete`,
           'POST',
+          undefined,
+          { 'x-sz-viewer': viewerId ?? '' },
         )
       const sections = lesson.sections ?? []
       const result = lessonDrafts
@@ -143,6 +182,7 @@ function ResumedLessonPlayer({
             confirm: upToDateWorkspaceIds(sections, sectionPosition?.index ?? 0, sections.length),
           })
         : await sendCompletion()
+      if (!current()) return
       gamification?.reward(result.gamification)
       completedRef.current = true
       setCelebration({
@@ -156,13 +196,15 @@ function ResumedLessonPlayer({
         gamification: result.gamification ?? null,
       })
     } catch (error) {
+      if (!current()) return
       const apiError = error as ApiError
       toast.error(apiError.message || 'Não foi possível concluir a aula. Tente novamente.')
     } finally {
-      setCompleting(false)
+      if (current()) setCompleting(false)
     }
   }, [
     lesson.id,
+    viewerId,
     lesson.sections,
     lessonDrafts,
     sectionPosition?.index,

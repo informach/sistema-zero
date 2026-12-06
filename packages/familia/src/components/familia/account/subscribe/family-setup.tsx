@@ -20,7 +20,10 @@ const message = (error: unknown) =>
     ? 'Você trocou de conta. Recarregue a página para continuar.'
     : 'Não conseguimos confirmar a preparação. Confira de novo; a tentativa continua sendo a mesma.'
 
-/** Só organiza um vínculo explícito. Não concede assinatura; a loja requalifica os direitos. */
+/**
+ * Só organiza um vínculo explícito. Não concede assinatura; a loja requalifica os direitos. Vale
+ * para a assinatura do pacote e para a biblioteca avulsa (as duas compras são da família).
+ */
 export function FamilySubscribeSetup({
   viewerId,
   children,
@@ -153,8 +156,8 @@ function SetupSession({
             <p role="alert">{state.message}</p>
           ) : (
             <p>
-              Antes de escolher o pacote, prepare o vínculo da sua família. Isso não assina nem
-              cobra nada, e não cadastra crianças.
+              Antes de comprar, prepare o vínculo da sua família. Isso não assina nem cobra nada, e
+              não cadastra crianças.
             </p>
           )}
           {(state.kind === 'ready' && state.view.state === 'absent') || attempted ? (

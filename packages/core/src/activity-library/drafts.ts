@@ -8,6 +8,7 @@ import {
 } from './content'
 import { ActivityDraftCriterionSchema } from './criteria'
 import { ActivityProjectRefSchema, LearnerDocumentRefSchema } from './materials'
+import { ActivityDraftRecordSchema } from './record'
 
 const contentFields = ActivityPublicationContentSchema.unwrap().shape
 const variantFields = ActivityVariantSchema.unwrap().shape
@@ -71,6 +72,7 @@ export const ActivityDraftContentSchema = z
     homeGuide: contentFields.homeGuide.nullable(),
     professionalGuide: contentFields.professionalGuide.nullable(),
     variants: z.array(draftVariant).max(24).readonly(),
+    record: ActivityDraftRecordSchema.optional(),
   })
   .readonly()
 export type ActivityDraftContent = z.infer<typeof ActivityDraftContentSchema>

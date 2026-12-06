@@ -1,4 +1,8 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
+import type {
+  FamilyLibraryOfferLookupRequest,
+  FamilyLibraryOfferPageQuery,
+} from '@sistemazero/core/commerce/family-order'
 import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
@@ -362,6 +366,29 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       return requestJson(
         `${opts.baseUrl}${path}`,
         { method: 'GET', headers: buildHeaders('GET', path, '') },
+        timeoutMs,
+      )
+    },
+
+    /**
+     * POST /catalog/internal/family-prices/libraries — bounded page/filter/cursor in the
+     * HMAC-signed body. Read-only, private and uncached; no legacy GET query channel.
+     */
+    async familyLibraryOffers(input: FamilyLibraryOfferPageQuery): Promise<GatewayResult> {
+      const path = '/catalog/internal/family-prices/libraries'
+      const body = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', cache: 'no-store', headers: buildHeaders('POST', path, body), body },
+        timeoutMs,
+      )
+    },
+    async familyLibraryOffer(input: FamilyLibraryOfferLookupRequest): Promise<GatewayResult> {
+      const path = '/catalog/internal/family-prices/libraries/lookup',
+        body = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', cache: 'no-store', headers: buildHeaders('POST', path, body), body },
         timeoutMs,
       )
     },

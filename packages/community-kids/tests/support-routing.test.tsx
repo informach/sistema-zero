@@ -5,7 +5,9 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 /**
  * P1-14 no Kids: central de ajuda da criança (dúvida geral, pedido guardado e relato protegido) e
  * os BFFs que remontam as respostas pelos contratos do Core. Os recados do filho na área dos pais
- * mudaram para o Família (`packages/familia/tests/support-routing.test.tsx`).
+ * mudaram para o Família (`packages/familia/tests/support-routing.test.tsx`). O caso do responsável
+ * abaixo confere a fábrica do member-shell (`createGuardianHelpRoutes`), que o Kids não monta mais
+ * desde a fase 1 da remoção da área dos pais (05/12/2026) e o Família monta.
  */
 mock.module('server-only', () => ({}))
 const nav = await import('next/navigation')

@@ -1,5 +1,84 @@
 # CLAUDE.md — @sistemazero/admin
 
+
+## Oficinas: gravação dos encontros online (proposta Família, Etapa 4, 05/12/2026)
+
+"Nova turma" e "Editar turma" (`oficinas/workshops-admin.tsx`, `RecordingPolicyFields`) ganharam
+"Gravar os encontros", DESLIGADO por padrão e escondido no presencial. Ligado: a finalidade ("Rever
+o encontro, só a turma") e os dias guardados (1 a 90, padrão 30), conferidos por
+`liveRecordingPolicyIssue` antes de sair. A criação só manda `recordingPolicy` quando ligado; a
+edição passa a política (ou `null`) a `cohortPatch` (`lib/live-teachers.ts`), que só põe o campo no
+PATCH quando ele muda. Editar avisa que mudar pede de novo a autorização de todas as famílias.
+Testes: os três casos de gravação em `tests/live-workshops-admin.test.tsx` e
+`tests/live-teachers.test.ts`.
+
+## Oficinas: venda às famílias (proposta Família, Etapa 4, 05/12/2026)
+
+`app/admin/oficinas/sale-fields.tsx` (`SaleFields`, `saleOf`), na criação e nas configurações da
+turma: "Vender ingressos desta turma no Família" com o preço de cada encontro e, opcional, "Turma
+inteira, preço de cada encontro" (turma exclusiva: uma família compra a turma toda e convida as
+outras; em branco = só por vaga). A régua é do Core (`liveCohortSaleIssue`); o toggle tem
+`data-sale-toggle`. Testes: `tests/workshop-sale-fields.test.ts`.
+
+## Oficinas: turma online ou presencial (proposta Família, Etapa 4, 05/12/2026)
+
+"Nova turma" (`oficinas/workshops-admin.tsx`, `CohortCreateDialog`) ganhou "Formato" (Online ao
+vivo / Presencial, `LIVE_DELIVERY_MODES` do Core) antes das vagas; as vagas vão até o teto da
+modalidade (`LIVE_CAPACITY_LIMITS`: 8 e 20; o campo remonta com o teto ao trocar). O pedido leva
+`deliveryMode`. O cartão da turma diz o formato. O members confere tudo de novo. Teste: "turma
+presencial" em `tests/live-workshops-admin.test.tsx`.
+
+## Medição do Jogo de Treino na autoria (Etapa 3, 05/12/2026)
+
+`MeasurementsPanel` (`app/admin/bibliotecas/measurements-panel.tsx`), embaixo das revisões no
+`draft-workspace.tsx` quando há revisão publicada: lê `GET /api/activity-library/activities/
+:activityId/measurements` (`getActivityMeasurements` em `server/activity-library.ts`) e mostra por
+revisão, variante, etapa e "Fazendo/Depois de concluir": rodadas, acertos, de primeira, tempo visível
+registrado e dias com registro. Nomes de variante e etapa vêm do rascunho (`measurementLabels`); etapa
+que mudou de id numa revisão antiga aparece como "Etapa de outra versão". Sem perfil na tela.
+Fatias de tempo não são visitas; não calcular média por passagem ou criança. A fase é
+observada na coleta do player, sem inferir eficácia.
+Teste: `tests/activity-measurements-panel.test.tsx`.
+
+## Bibliotecas: frases do Contar (Jogo de Treino, 05/12/2026)
+
+Etapa "Reflete" no `variant-editor.tsx`: campo "Frases para a criança escolher" (`LinesField`, uma
+por linha, até 6). Esvaziar tira a chave `statements` (nunca lista vazia, que o core recusa). Teste:
+`tests/activity-reflection-statements-editor.test.tsx`.
+
+## Bibliotecas: Estúdio desta variante (Jogo de Treino, 05/12/2026)
+
+`VariantStudioFields` (`app/admin/bibliotecas/variant-studio-fields.tsx`), no editor da variante
+depois dos objetivos e só sem projeto base ou com base do Estúdio: "Paleta" ("Paleta inteira" + os
+6 degraus de `ACTIVITY_STUDIO_LEVEL_LABELS`), "Montador por cartões", "Blocos sempre à vista" e
+"Extensões que a criança pode usar" (uma por linha, `LinesField`). Cada mudança passa por
+`changeVariantStudio` (`lib/activity-library.ts`), que tira listas vazias e devolve `undefined`
+quando nada foi escolhido (o campo some do conteúdo). ⚠️ A dica do campo avisa: `allowExtensions`
+precisa trazer todas as extensões do projeto de partida, senão o Estúdio não o abre. Teste:
+`tests/activity-variant-studio-fields.test.tsx`.
+
+## Bibliotecas: ficha da atividade (Etapa 3, 05/12/2026)
+
+`ActivityRecordEditor` (`app/admin/bibliotecas/activity-record-editor.tsx`), o cartão "Ficha" do
+editor do rascunho, logo depois de "Geral": "Esta atividade tem ficha" liga/desliga
+(`newActivityRecord` em `lib/activity-library.ts`: nível 0, sem idade, sem área); nível inicial e
+final (0–9 com a referência BNCC, o final nunca antes do inicial), idade sugerida opcional (3–17),
+área principal (agrupada por disciplina) e até 2 secundárias (a principal sai da lista). Cada
+referência curricular ganhou "Onde se pratica" (`PRACTICE_LABELS`). Os caminhos das faltas da
+prévia têm rótulo (`PATH_LABELS`: ficha, níveis, área principal...). Teste:
+`tests/activity-record-editor.test.tsx`.
+
+
+## Bibliotecas: objetivos do Estúdio da variante (P1-11 F3, 05/12/2026)
+
+No editor da variante (`bibliotecas/variant-editor.tsx`), "Objetivos do Estúdio (conferência
+automática)" reaproveita o editor JavaScript dos desafios (`ActivityStudioObjectivesEditor`, em
+`components/editor/game-objectives-editor.tsx`): identificação editável (sem espaços; novas
+nascem `objetivo-N`) e sem "desafio extra". O critério "Conferência automática" escreve
+`studio-objective:<identificação>`; as variantes que conferem o mesmo critério repetem a
+identificação. A prévia acusa `RULE_REF_UNRESOLVED` ("Conferência automática sem objetivo").
+Teste: `tests/activity-studio-objectives-editor.test.tsx`.
+
 ## Jornada única: diretriz confirmada, corte ainda pendente (04/12/2026)
 
 Jornada do Criador tem uma autoria e os mesmos IDs de cursos/aulas/vídeos para Kids,

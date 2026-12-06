@@ -12,6 +12,7 @@ import {
   GuardianActivitySuggestionListSchema,
   GuardianActivitySuggestionSchema,
 } from '@sistemazero/core/activity-guidance'
+import { activityLevelsLabel, activityLevelsReference } from '@sistemazero/core/activity-library'
 import {
   cataloguePageQuery,
   useCataloguePage,
@@ -19,6 +20,7 @@ import {
 import Link from 'next/link'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import {
+  demoHref,
   type LibraryChild,
   libraryChildHref,
   openSuggestionFor,
@@ -30,6 +32,7 @@ import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { GuidePanel } from './guide-panel'
 import { libraryFetch } from './library-fetch'
+import { OwnedDemos } from './owned-demos'
 
 type Library = ActivityCatalogueLibraryPage['items'][number]
 type Activity = ActivityCataloguePage['items'][number]
@@ -39,7 +42,8 @@ const suggestionKey = (item: GuardianActivitySuggestion) => item.suggestionId
 
 /**
  * Bibliotecas de atividades de UM filho (proposta Família, Etapa 3). O responsável consulta as
- * bibliotecas que a licença atual da criança cobre, abre o guia de mediação e sugere uma atividade.
+ * bibliotecas que a licença atual da criança cobre, abre o guia de mediação, experimenta a
+ * atividade na própria conta ("Experimentar como adulto", sem concluir pelo filho) e sugere.
  * A sugestão não concede licença, não começa tentativa e não é tarefa obrigatória: a criança a
  * encontra no Kids, em Atividades › Para fazer. Toda autoridade é do servidor.
  */
@@ -197,6 +201,8 @@ function ViewerLibrariesClient({
         </p>
       ) : null}
 
+      <OwnedDemos viewerId={viewerId} child={child} />
+
       <section aria-labelledby="bibliotecas-crianca" className="flex flex-col gap-3">
         <h2 id="bibliotecas-crianca" className="sz-h3">
           Bibliotecas de {child.name}
@@ -275,6 +281,12 @@ function ViewerLibrariesClient({
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-col gap-1">
                       <span className="sz-kicker">Atividade {activity.number}</span>
+                      {activity.levels ? (
+                        <span className="text-sm font-bold">
+                          {activityLevelsLabel(activity.levels)} · referência BNCC:{' '}
+                          {activityLevelsReference(activity.levels)}
+                        </span>
+                      ) : null}
                       <h3 className="sz-h4">{activity.title}</h3>
                       <p className="text-muted-foreground text-sm">
                         {open
@@ -291,6 +303,16 @@ function ViewerLibrariesClient({
                       >
                         Guia de mediação
                       </button>
+                      <Link
+                        href={demoHref(FAMILIA_ROUTES.experimentar, {
+                          childId: child.id,
+                          revisionId: activity.revisionId,
+                        })}
+                        prefetch={false}
+                        className="sz-btn-outline sz-btn-sm"
+                      >
+                        Experimentar como adulto
+                      </Link>
                       {open ? null : (
                         <button
                           type="button"

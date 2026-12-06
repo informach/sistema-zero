@@ -2,6 +2,7 @@ import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
 import { type AccountCourseCredit, createAccountCourseCredit } from './account-course-credit'
+import { type AccountLibrary, createAccountLibrary } from './account-library'
 import { type AccountSubscribe, createAccountSubscribe } from './account-subscribe'
 import { createAnnualNoticeStore } from './annual-notice-store'
 import {
@@ -25,12 +26,16 @@ import {
   gatewayPayments,
   gatewayPixCharges,
   gatewayRecurringAmounts,
+  gatewayWorkshopGroupWithdrawals,
+  gatewayWorkshopHolds,
 } from './gateway-adapters'
 import { pendingWorkshopQuotes } from './ports'
 import { createRecurringRiderStore } from './recurring-rider-store'
 import { createRecurringRiders, type RecurringRiders } from './recurring-riders'
 import { gatewayRiderReviewReceipts } from './rider-review-receipt.gateway'
 import { createFamilyOrderStore } from './store'
+import { createWorkshopWithdrawals, type WorkshopWithdrawals } from './workshop-withdrawal'
+import { createWorkshopWithdrawalStore } from './workshop-withdrawal-store'
 
 const CYCLE_MS = 30_000
 let service: FamilyOrderService | undefined
@@ -38,6 +43,8 @@ let earlyExits: EarlyExits | undefined
 let recurringRiders: RecurringRiders | undefined
 let accountCourseCredit: AccountCourseCredit | undefined
 let accountSubscribe: AccountSubscribe | undefined
+let accountLibrary: AccountLibrary | undefined
+let workshopWithdrawals: WorkshopWithdrawals | undefined
 let started = false
 
 /**
@@ -61,6 +68,7 @@ export function familyOrderService(
     courseCredits: gatewayCourseCreditFacts(gateway),
     courseCreditAuthorizations: createCourseCreditAuthorizationStore(db),
     members: gatewayMembersDelivery(gateway),
+    workshopHolds: gatewayWorkshopHolds(gateway),
     clock: () => new Date(),
     log,
   })
@@ -128,9 +136,39 @@ export function familyAccountSubscribe(
     catalog: gatewayFamilyPackageCatalog(gateway),
     orders: familyOrderService(db, gateway, log),
     pix: gatewayPixCharges(gateway),
+    workshopHolds: gatewayWorkshopHolds(gateway),
     enabled: options.enabled,
   })
   return accountSubscribe
+}
+
+/** A desistência da turma exclusiva no prazo (CDC, art. 49): libera no Members e devolve. */
+export function familyWorkshopWithdrawals(
+  db: Database,
+  gateway: GatewayClient,
+  options: Readonly<{ enabled: boolean }>,
+): WorkshopWithdrawals {
+  workshopWithdrawals ??= createWorkshopWithdrawals({
+    store: createWorkshopWithdrawalStore(db),
+    members: gatewayWorkshopGroupWithdrawals(gateway),
+    refunds: gatewayPartialRefunds(gateway),
+    clock: () => new Date(),
+    enabled: options.enabled,
+  })
+  return workshopWithdrawals
+}
+
+/** Biblioteca avulsa pela conta do Família: a vitrine e a cotação (o pedido é o da assinatura). */
+export function familyAccountLibrary(
+  gateway: GatewayClient,
+  options: Readonly<{ enabled: boolean }>,
+): AccountLibrary {
+  accountLibrary ??= createAccountLibrary({
+    family: gatewayFamilyAuthority(gateway),
+    catalog: gatewayFamilyPackageCatalog(gateway),
+    enabled: options.enabled,
+  })
+  return accountLibrary
 }
 
 /**
@@ -141,7 +179,7 @@ export function startFamilyOrderCycle(
   db: Database,
   gateway: GatewayClient,
   log: (msg: string, meta?: Record<string, unknown>) => void,
-  options: Readonly<{ accountUrl: string }>,
+  options: Readonly<{ accountUrl: string; commerceEnabled?: boolean }>,
 ): void {
   if (started) return
   started = true
@@ -161,6 +199,13 @@ export function startFamilyOrderCycle(
       { event: 'family_order.annual_notice_cycle', run: annualNotices },
       { event: 'family_order.early_exit_cycle', run: () => exits.cycle() },
       { event: 'family_order.recurring_rider_cycle', run: () => riders.cycle() },
+      {
+        event: 'family_order.workshop_withdrawal_cycle',
+        run: () =>
+          familyWorkshopWithdrawals(db, gateway, {
+            enabled: options.commerceEnabled ?? true,
+          }).cycle(),
+      },
     ]),
     CYCLE_MS,
   )
