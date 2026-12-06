@@ -5,6 +5,7 @@ import {
   CreationSourceFrozenError,
   CreationSourceStateSchema,
 } from '../../../domain/creations/creation-history'
+import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import type { CreationHistoryContext, CreationHistoryTransaction } from './creation-history-context'
 import { readCreationSourceOperationRecord } from './creation-history-records'
 import type { Database } from './db'
@@ -72,6 +73,21 @@ export async function readCreationSourceState(
       throw new CreationHistoryConflictError()
   }
   return state
+}
+
+/**
+ * Revisão do C3: só o modo da fonte global, numa leitura curta e somente leitura. Não toma trava:
+ * quem escreve confere de novo sob a trava compartilhada (`assertLessonCreationSource`).
+ */
+export class DrizzleCreationSourceModeReader implements CreationSourceModeReader {
+  constructor(private readonly db: Database) {}
+  async mode() {
+    const state = await this.db.transaction(
+      (tx) => readCreationSourceState(tx, { beforeSql: async () => {} }, 'snapshot'),
+      { accessMode: 'read only' },
+    )
+    return state.mode
+  }
 }
 
 /** Somente depois de conta/perfil/quota: evitar ciclo com freeze exclusivo enfileirado. */

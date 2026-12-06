@@ -381,6 +381,10 @@ export const CLOUD_MESSAGES = {
   invalidStudio:
     'Não consegui conferir todos os arquivos do jogo. Ele continua guardado neste aparelho. Abra o Estúdio de novo para conferir.',
   unsupported: 'Este navegador não consegue guardar na conta.',
+  // Revisão do C3: o perfil que a família assumiu da escola ainda não guarda as ferramentas livres
+  // na conta (o armazenamento dele é o novo, e o gravador das ferramentas livres não está ligado).
+  schoolProfile:
+    'Com o perfil que veio da escola, este trabalho ainda não fica guardado na conta. Ele continua guardado neste aparelho.',
 } as const
 
 export function gzipSupported(): boolean {
@@ -441,6 +445,7 @@ export function messageForError(error: unknown): string {
   if (err?.code === 'CREATION_CLIENT_OUTDATED') return CLOUD_MESSAGES.clientOutdated
   if (err?.code === 'CREATION_REOPEN_REQUIRED') return CLOUD_MESSAGES.reopenRequired
   if (err?.code === 'STUDIO_SEALED_CONTENT_INVALID') return CLOUD_MESSAGES.invalidStudio
+  if (err?.code === 'CREATION_PROFILE_SCHOOL_ORIGIN') return CLOUD_MESSAGES.schoolProfile
   // O PUT no R2 falhou (URL vencida numa conexão lenta, relógio…): não é "sem posse".
   if (err?.code === 'STORAGE_PUT_FAILED') return CLOUD_MESSAGES.generic
   if (err?.status === 403) return CLOUD_MESSAGES.forbidden

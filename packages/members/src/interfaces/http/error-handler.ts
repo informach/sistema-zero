@@ -39,6 +39,7 @@ import {
   CreationPartMissingError,
   CreationPartsNeedBytesError,
   CreationStaleBaseError,
+  SchoolOriginCreationsClosedError,
 } from '../../domain/creations/creation.errors'
 import { PintaCausalError } from '../../domain/creations/pinta-causal-graph'
 import { PintaPaletteWriteError } from '../../domain/creations/pinta-palette-write'
@@ -77,6 +78,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   COURSE_PUBLICATION_PEER_UNAVAILABLE: 424,
   COURSE_PUBLICATION_LEASE_LOST: 409,
   KIDS_JOURNEY_CONFLICT: 409,
+  PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN: 409,
+  MASTERY_ACCESS_UNAVAILABLE: 409,
   KIDS_JOURNEY_PREPARATION_MISSING: 404,
   KIDS_JOURNEY_CATALOG_BUSY: 409,
   KIDS_JOURNEY_INITIALIZING: 503,
@@ -242,6 +245,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   OPERATION_FAILED: 409,
   CREATION_NOT_FOUND: 404,
   CREATION_QUOTA_EXCEEDED: 409,
+  CREATION_PROFILE_SCHOOL_ORIGIN: 409,
   CREATION_REVISION_MISMATCH: 409,
   CREATION_STALE_BASE: 409,
   CREATION_PARTS_NEED_BYTES: 409,
@@ -383,6 +387,12 @@ export function buildErrorResponse(input: {
       },
     }
   }
+  // Revisão do C3: o grafo causal do Pinta lê só `reason`; o índice das criações lê o código.
+  if (error instanceof SchoolOriginCreationsClosedError)
+    return {
+      status: 409,
+      body: { ...envelope(error.code, error.message), reason: 'school-profile' },
+    }
   if (error instanceof PintaCausalError) {
     return {
       status: error.reason === 'not-found' ? 404 : 409,

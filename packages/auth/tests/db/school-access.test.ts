@@ -12,6 +12,7 @@ import { decodeJwt } from 'jose'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadSchoolLearningScopeService } from '../../src/application/internal/read-school-learning-scope.service'
 import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
+import { ProfileAdmissionService } from '../../src/application/profiles/profile-admission.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
 import type { SchoolAccessRepository } from '../../src/domain/ports/school-access-repository.port'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
@@ -1180,6 +1181,100 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     )
     expect(ownJob).toMatchObject({ profileId: own.id, accountUserId: otherAdult.id })
     expect(ownJob && 'institution' in ownJob).toBe(false)
+  })
+
+  test('revisão do C3: um job com a origem torta não para a fila; só ele espera, com o motivo', async () => {
+    // Três perfis assumidos da escola. Cada job ganha um `nextAttemptAt` próprio no ano 2000, longe
+    // dos jobs dos outros testes deste banco, e o relógio do worker anda nessa janela.
+    const at = (seconds: number) => new Date(Date.UTC(2000, 0, 1, 0, 0, seconds))
+    // Um id da escola válido no Postgres, fora da versão/variante do RFC (o `z.uuid()` recusava).
+    const base = randomUUID()
+    const looseInstitution = `${base.slice(0, 14)}0${base.slice(15, 19)}0${base.slice(20)}`
+    const taken = []
+    for (let index = 0; index < 3; index++) {
+      const institutionId = index === 1 ? looseInstitution : SCHOOL_A
+      const student = await learner(randomUUID(), institutionId)
+      await service().redeemTicket(claimsOf(adult), {
+        code: await ticket(student.registrationId, institutionId),
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      })
+      await conn.db
+        .update(profileAdmissions)
+        .set({ nextAttemptAt: at(index) })
+        .where(eq(profileAdmissions.profileId, student.profileId))
+      taken.push(student)
+    }
+    const [unreadable, nonRfc, plain] = taken as [
+      (typeof taken)[number],
+      (typeof taken)[number],
+      (typeof taken)[number],
+    ]
+    // O nascimento fora do formato do contrato (ano de cinco dígitos): a origem não abre.
+    await conn.db.execute(
+      sql`update ${profiles} set created_at='10000-01-01 00:00:00+00' where ${profiles.id}=${unreadable.profileId}::uuid`,
+    )
+    const calls: { profileId: string; institutionId?: string }[] = []
+    const worker = new ProfileAdmissionService(
+      new DrizzleProfileAdmissionRepository(conn.db),
+      {
+        async initialize(owner) {
+          calls.push({
+            profileId: owner.profileId,
+            ...(owner.institution ? { institutionId: owner.institution.institutionId } : {}),
+          })
+          return 'admitted'
+        },
+      },
+      () => at(10),
+      silentLogger,
+    )
+    // Outros jobs antigos do mesmo banco podem entrar no ciclo; a prova olha só os três daqui.
+    const mine = new Set(taken.map((student) => student.profileId))
+    expect(await worker.runCycle()).toBeGreaterThanOrEqual(3)
+    expect(calls.filter((call) => mine.has(call.profileId))).toEqual([
+      { profileId: nonRfc.profileId, institutionId: looseInstitution },
+      { profileId: plain.profileId, institutionId: SCHOOL_A },
+    ])
+    const rows = await conn.db
+      .select({
+        profileId: profileAdmissions.profileId,
+        status: profileAdmissions.status,
+        nextAttemptAt: profileAdmissions.nextAttemptAt,
+        lastErrorCode: profileAdmissions.lastErrorCode,
+        leaseId: profileAdmissions.leaseId,
+        attempts: profileAdmissions.attempts,
+      })
+      .from(profileAdmissions)
+      .where(
+        inArray(profileAdmissions.profileId, [
+          unreadable.profileId,
+          nonRfc.profileId,
+          plain.profileId,
+        ]),
+      )
+    const byProfile = new Map(rows.map((row) => [row.profileId, row]))
+    expect(byProfile.get(unreadable.profileId)).toEqual({
+      profileId: unreadable.profileId,
+      status: 'pending',
+      nextAttemptAt: at(11),
+      lastErrorCode: 'ORIGIN_UNAVAILABLE',
+      leaseId: null,
+      attempts: 1,
+    })
+    expect(byProfile.get(nonRfc.profileId)?.status).toBe('completed')
+    expect(byProfile.get(plain.profileId)?.status).toBe('completed')
+    const states = await conn.db
+      .select({ id: profiles.id, admissionState: profiles.admissionState })
+      .from(profiles)
+      .where(inArray(profiles.id, [unreadable.profileId, nonRfc.profileId, plain.profileId]))
+    expect(new Map(states.map((row) => [row.id, row.admissionState]))).toEqual(
+      new Map([
+        [unreadable.profileId, 'pending'],
+        [nonRfc.profileId, 'ready'],
+        [plain.profileId, 'ready'],
+      ]),
+    )
   })
 
   test('família só com a escola (teto 0) assume o provisório; depois ele conta no teto do plano', async () => {

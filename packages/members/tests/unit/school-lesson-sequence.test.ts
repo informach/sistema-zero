@@ -73,6 +73,8 @@ function compose(
     withoutSource?: boolean
     /** C3: a conta criadora do perfil do crachá (a família, no `link_existing`). */
     creator?: string | null
+    /** Revisão do C3: o modo da fonte global das criações (sem a porta, o antigo). */
+    creationSource?: 'legacy' | 'frozen' | 'canonical'
   } = {},
 ) {
   const asked: unknown[] = [],
@@ -120,6 +122,9 @@ function compose(
       },
     },
     content: { getStructure: async () => options.structure ?? null },
+    ...(options.creationSource
+      ? { creationSource: { mode: async () => options.creationSource } }
+      : {}),
     clock: () => new Date(),
   } as unknown as ConstructorParameters<typeof LearningExecutionService>[0])
   return { service, asked, viewed }
@@ -227,6 +232,33 @@ describe('C3: o crachá do perfil criado pela família', () => {
     }
     expect(view.tabletLessonDrafts).toBe('family_profile')
     expect(view.tabletCompletion).toBe(false)
+  })
+
+  test('revisão do C3: com a fonte global ainda antiga (ou congelada) o perfil da família segue fechado', async () => {
+    for (const creationSource of ['legacy', 'frozen'] as const) {
+      const family = compose({ creator: randomUUID(), blocks: [studio], structure, creationSource })
+      const view = (await family.service.open(school as never, course.slug, ordered[0])) as {
+        tabletCompletion?: boolean
+        tabletLessonDrafts?: string
+      }
+      expect(view.tabletLessonDrafts).toBe('family_profile')
+      expect(view.tabletCompletion).toBe(false)
+    }
+  })
+
+  test('revisão do C3: com a fonte global canônica o perfil da família guarda os rascunhos e conclui', async () => {
+    const family = compose({
+      creator: randomUUID(),
+      blocks: [studio],
+      structure,
+      creationSource: 'canonical',
+    })
+    const view = (await family.service.open(school as never, course.slug, ordered[0])) as {
+      tabletCompletion?: boolean
+      tabletLessonDrafts?: string
+    }
+    expect(view.tabletLessonDrafts).toBe('available')
+    expect(view.tabletCompletion).toBe(true)
   })
 
   test('o perfil de origem da escola guarda os rascunhos e conclui pela mesma aula', async () => {

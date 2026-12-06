@@ -13,6 +13,7 @@ import {
   withLearningStorageWrite,
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import { assertLegacyCreationProfileOrigin } from './legacy-creation-profile-origin'
 import type { PintaCausalActor } from './pinta-causal-scope'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { accountDeletionFences } from './schema'
@@ -38,6 +39,8 @@ export async function lockLegacyPinta(tx: PintaSqlTransaction, a: PintaCausalAct
     .from(accountDeletionFences)
     .where(eq(accountDeletionFences.accountId, a.accountId))
   if (fence) throw new PintaCausalError('account-deleting')
+  // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500).
+  await assertLegacyCreationProfileOrigin(tx, a.userId, a.audience)
 }
 
 /** A aplicação atestou a sessão; o store nunca chama Auth sob lock ou infere kind por audience. */

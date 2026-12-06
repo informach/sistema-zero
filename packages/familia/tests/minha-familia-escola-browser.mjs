@@ -43,7 +43,11 @@ await runFamiliaComponentBrowser(
 
     await page.getByRole('button', { name: 'Na escola' }).click()
     await page.getByText(/no tablet da escola entram no mesmo progresso/).waitFor()
-    assert.equal(await page.getByText('Habilidades de Theo neste mês').count(), 0)
+    // Revisão do C3: a opção muda a frase, nunca esconde o progresso que existe.
+    assert.equal(await page.getByText('Habilidades de Theo neste mês').count(), 1)
+    await page.getByRole('button', { name: 'Em casa' }).click()
+    await page.getByText(/O progresso abaixo junta o que Theo faz em casa/).waitFor()
+    assert.equal(await page.getByText('Habilidades de Theo neste mês').count(), 1)
 
     await page.setViewportSize({ width: 390, height: 844 })
     await assertNoSideScroll(page, assert, 'Minha família')

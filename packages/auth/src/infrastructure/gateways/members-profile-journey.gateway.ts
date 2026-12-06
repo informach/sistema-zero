@@ -23,6 +23,14 @@ const ReceiptSchema = z.strictObject({
   policyVersion: z.number().int().positive(),
 })
 
+export const PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN = 'PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN'
+const RefusalSchema = z.object({ error: z.object({ code: z.string() }) })
+
+async function institutionalOriginRefusal(response: Response) {
+  const body = RefusalSchema.safeParse(await response.json().catch(() => null))
+  return body.success && body.data.error.code === PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN
+}
+
 export function createMembersProfileJourneyGateway(options: {
   baseUrl: string
   admissionToken: string | undefined
@@ -78,6 +86,10 @@ export function createMembersProfileJourneyGateway(options: {
         accountId: owner.accountUserId,
       })
       if (response.status === 202) return 'not_ready'
+      // Revisão do C3: o Members recusa a rota da conta para o perfil de origem da escola, antes de
+      // qualquer escrita. Nunca é sucesso: o perfil continua pendente e a origem é relida.
+      if (response.status === 409 && (await institutionalOriginRefusal(response)))
+        return 'institutional_origin'
       if (!response.ok) throw new Error(`Profile admission failed (${response.status})`)
       const receipt = ReceiptSchema.parse(await response.json())
       if (receipt.userId !== owner.profileId || receipt.accountId !== owner.accountUserId)

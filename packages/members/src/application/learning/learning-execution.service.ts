@@ -34,6 +34,7 @@ import {
   legacyLessonFactKind,
   lessonFactAudience,
 } from '../../domain/learning/legacy-lesson-fact-kind'
+import type { CreationSourceModeReader } from '../../domain/ports/creation-source-mode.port'
 import type { LearningConversationRepository } from '../../domain/ports/learning-conversation-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
@@ -111,6 +112,11 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
        * crachá; sem ela, com erro ou sem resposta, a trava continua. A conta nunca pergunta.
        */
       schoolAssignments?: Pick<SchoolLessonAssignmentSource, 'assigned'>
+      /**
+       * Revisão do C3: o modo da fonte global das criações, para o tablet dizer se o perfil da
+       * família guarda os rascunhos da aula. Sem a porta, vale o modo antigo (o mais restritivo).
+       */
+      creationSource?: CreationSourceModeReader
       sections: LearnerSectionProgressionService
       activities: LearnerActivityService
       view: LearnerLessonViewService
@@ -737,7 +743,10 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       // obrigatória de um editor também fecha a conclusão.
       const tabletLessonDrafts =
         scope.context.kind === 'learner_profile'
-          ? schoolTabletLessonDrafts(scope.context.scope.identity)
+          ? schoolTabletLessonDrafts(
+              scope.context.scope.identity,
+              (await this.deps.creationSource?.mode()) ?? 'legacy',
+            )
           : 'family_profile'
       const tabletCompletion = schoolLessonTabletCompletion(
         scope.lesson,

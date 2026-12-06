@@ -1,0 +1,30 @@
+import { eq } from 'drizzle-orm'
+import type { CourseAudience } from '../../../domain/course/course'
+import { SchoolOriginCreationsClosedError } from '../../../domain/creations/creation.errors'
+import { creationProfileOrigins } from './creation-profile-origin.schema'
+import type { Database } from './db'
+
+type Reader = Pick<Database, 'select'>
+
+/**
+ * Revisão do C3: antes de o gravador V1 tocar as seis tabelas cercadas pela 0275, o perfil de origem
+ * institucional (o que a família assumiu da escola) recebe a recusa tipada. Só lê o marcador
+ * permanente, sem trava (a 0275 proíbe pegar a trava do perfil depois da trava de quota). A cerca do
+ * banco continua a autoridade: uma admissão que chegue entre esta leitura e o INSERT ainda é barrada
+ * por ela. O namespace adulto com o mesmo UUID e o perfil da família seguem como antes.
+ */
+export async function assertLegacyCreationProfileOrigin(
+  tx: Reader,
+  userId: string,
+  audience: CourseAudience,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  if (audience !== 'kids') return
+  await beforeSql()
+  const [origin] = await tx
+    .select({ origin: creationProfileOrigins.origin })
+    .from(creationProfileOrigins)
+    .where(eq(creationProfileOrigins.profileId, userId))
+    .limit(1)
+  if (origin?.origin === 'institutional') throw new SchoolOriginCreationsClosedError()
+}

@@ -1,6 +1,7 @@
 import { schoolTabletCompletion as coreSchoolTabletCompletion } from '@sistemazero/core/institutions'
 import { playbackLessonStructure } from '@sistemazero/core/learning'
 import type { LessonWithContent } from '../course/course'
+import type { CreationSourceMode } from '../ports/creation-source-mode.port'
 
 type TabletSection = Parameters<typeof coreSchoolTabletCompletion>[1][number]
 
@@ -28,10 +29,24 @@ type SchoolTabletCompletionOptions = NonNullable<Parameters<typeof coreSchoolTab
  * mais restritiva: o tablet diz a verdade (o editor não abre e a aula não promete concluir).
  */
 export type SchoolTabletLessonDrafts = 'available' | 'family_profile'
-export function schoolTabletLessonDrafts(identity: {
-  creatorAccountSnapshotId: string | null
-}): SchoolTabletLessonDrafts {
-  return identity.creatorAccountSnapshotId === null ? 'available' : 'family_profile'
+export function schoolTabletLessonDrafts(
+  identity: { creatorAccountSnapshotId: string | null },
+  /**
+   * Revisão do C3: o modo da fonte global das criações. Quando ela vira canônica, o perfil da família
+   * também guarda no armazenamento canônico (a mesma regra da admissão do crachá).
+   */
+  creationSource: CreationSourceMode,
+): SchoolTabletLessonDrafts {
+  return identity.creatorAccountSnapshotId === null || creationSource === 'canonical'
+    ? 'available'
+    : 'family_profile'
+}
+
+/** Revisão do C3: a régua do cartão da professora para quem entra com o perfil da família. */
+export function familyProfileTabletLessonDrafts(
+  creationSource: CreationSourceMode,
+): 'open' | 'closed' {
+  return creationSource === 'canonical' ? 'open' : 'closed'
 }
 
 /**

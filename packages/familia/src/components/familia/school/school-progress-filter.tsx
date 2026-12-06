@@ -18,6 +18,9 @@ const OPTIONS: { id: Where; label: string }[] = [
  * (partes, quiz, conclusão, XP e conquistas). Os registros não guardam onde cada coisa foi feita,
  * então "Tudo" mostra o progresso junto, com a frase que diz isso, e "Em casa" e "Na escola" dizem
  * que ainda não dá para separar, sem número inventado ("Na escola" leva à aba Escola).
+ * Revisão do C3: vale para o perfil da família ligado à escola e para o perfil que a família assumiu
+ * da escola (o resumo lê os dois pela guarda do Auth, não pela conta das linhas). Nenhuma opção
+ * esconde o progresso que existe: a frase muda e o progresso fica embaixo.
  */
 export function SchoolProgressFilter({
   name,
@@ -67,25 +70,16 @@ export function SchoolProgressFilter({
         <div className="sz-card flex flex-col items-start gap-3 p-5 text-sm">
           <p className="font-bold">Ainda não dá para separar o que {name} fez em casa.</p>
           <p className="text-muted-foreground">
-            Em Tudo, o progresso junta o que {name} faz em casa e no tablet da escola.
+            O progresso abaixo junta o que {name} faz em casa e no tablet da escola.
           </p>
-          <button
-            type="button"
-            onClick={() => setWhere('tudo')}
-            className="sz-btn-outline min-h-11 px-5"
-          >
-            Ver tudo
-          </button>
         </div>
       ) : (
-        <>
-          <p className="text-muted-foreground text-sm">
-            O progresso junta o que {name} faz em casa e as aulas feitas no tablet da escola, no
-            mesmo perfil. Este registro mostra o que {name} fez, e não mede o quanto sabe.
-          </p>
-          {children}
-        </>
+        <p className="text-muted-foreground text-sm">
+          O progresso junta o que {name} faz em casa e as aulas feitas no tablet da escola, no mesmo
+          perfil. Este registro mostra o que {name} fez, e não mede o quanto sabe.
+        </p>
       )}
+      {children}
     </div>
   )
 }

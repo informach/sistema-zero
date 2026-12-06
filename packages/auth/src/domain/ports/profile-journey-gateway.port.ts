@@ -10,5 +10,12 @@ export interface ProfileJourneyGateway {
     profileId: string
     accountUserId: string
     institution?: ProfileAdmissionInstitution
-  }): Promise<'admitted' | 'not_ready'>
+  }): Promise<ProfileJourneyAdmission>
 }
+
+/**
+ * Revisão do C3: `institutional_origin` é a recusa tipada do Members na rota da conta
+ * (`PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN`): o perfil tem a origem da escola e só a rota
+ * institucional admite. Nunca é sucesso; o worker reagenda e relê a origem no próximo claim.
+ */
+export type ProfileJourneyAdmission = 'admitted' | 'not_ready' | 'institutional_origin'

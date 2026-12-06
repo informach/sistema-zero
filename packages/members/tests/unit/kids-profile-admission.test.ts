@@ -8,6 +8,7 @@ import {
 import type { LearnerMaterializationV2Command } from '@sistemazero/core/profile-admission/materialization-v2'
 import { Elysia } from 'elysia'
 import { KidsProfileAdmissionService } from '../../src/application/kids-journey/kids-profile-admission.service'
+import { ProfileAdmissionInstitutionalOriginError } from '../../src/domain/kids-journey/kids-journey.errors'
 import type {
   KidsJourneyOwner,
   KidsJourneyPolicyRecord,
@@ -24,6 +25,7 @@ function app(
   expected: string | undefined = token,
   published = true,
   institutional: 'mounted' | 'absent' = 'mounted',
+  accountRoute: 'family' | 'school_origin' = 'family',
 ) {
   const calls: KidsJourneyOwner[] = []
   const v2Calls: LearnerMaterializationV2Command[] = []
@@ -39,6 +41,7 @@ function app(
       },
       async initializeProfile(input): Promise<KidsJourneyPolicyRecord | null> {
         calls.push({ ...input })
+        if (accountRoute === 'school_origin') throw new ProfileAdmissionInstitutionalOriginError()
         return published
           ? {
               phase: 'published',
@@ -167,6 +170,15 @@ test('initializing or fenced owner receives no admission ACK', async () => {
   const response = await f.request(owner, { 'x-internal-token': token })
   expect(response.status).toBe(202)
   expect(await response.json()).toEqual({ status: 'not_ready' })
+})
+
+test('revisão do C3: a rota da conta recusa o perfil de origem da escola com 409 tipado, nunca com recibo', async () => {
+  const f = app(token, true, 'mounted', 'school_origin')
+  const response = await f.request(owner, { 'x-internal-token': token })
+  expect(response.status).toBe(409)
+  const body = (await response.json()) as { error: { code: string } }
+  expect(body.error.code).toBe('PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN')
+  expect(f.institutionalCalls).toEqual([])
 })
 
 test('Members production boot requires the separate admission binding', () => {

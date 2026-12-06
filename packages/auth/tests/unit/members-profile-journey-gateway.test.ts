@@ -86,6 +86,21 @@ test('an initializing response stays pending and invalid/error receipts are not 
   await expect(invalid.initialize(owner)).rejects.toThrow()
 })
 
+test('revisão do C3: a recusa tipada da rota da conta vira "use a rota institucional", nunca recibo', async () => {
+  const refusal = (code: string) =>
+    gateway(
+      'test-admission-token',
+      Object.assign(async () => Response.json({ error: { code, message: 'x' } }, { status: 409 }), {
+        preconnect() {},
+      }),
+    )
+  expect(await refusal('PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN').initialize(owner)).toBe(
+    'institutional_origin',
+  )
+  // Outro 409 continua falha (o worker reagenda), nunca pronto nem rota trocada.
+  await expect(refusal('LEARNER_PROFILE_CONFLICT').initialize(owner)).rejects.toThrow('409')
+})
+
 describe('C3: admissão do perfil assumido da escola', () => {
   const institution = {
     institutionId: randomUUID(),

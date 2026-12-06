@@ -87,7 +87,12 @@ import {
   sanitizePintaAsset,
 } from '@sistemazero/pinta/assets'
 import { conflictCopyName, uniqueCreationName } from './creation-names'
-import type { CloudCreationSummary, CloudDownload, CreationsCloud } from './creations-cloud'
+import {
+  CLOUD_MESSAGES,
+  type CloudCreationSummary,
+  type CloudDownload,
+  type CreationsCloud,
+} from './creations-cloud'
 import { createStoredSyncedMarks, reconcileCreations, type SyncedMarks } from './creations-sync'
 import { perfSpanAsync } from './perf'
 import {
@@ -500,16 +505,18 @@ export function createCloudMirroredPintaPersistence(
         'error',
         error instanceof PintaCausalRecoveryNeedsFilesError
           ? 'Faltam peças da versão anterior. Baixe as edições guardadas na galeria.'
-          : error instanceof PintaClientOutdatedError ||
-              (error instanceof PintaCausalRequestError &&
-                [
-                  'operation-expired',
-                  'operation-aborted',
-                  'not-found',
-                  'unresolved-predecessor',
-                ].includes(error.reason))
-            ? 'Seus desenhos estão neste aparelho. Uma nova versão da conta precisa ser conferida.'
-            : 'Seus desenhos estão neste aparelho. Não consegui guardá-los na conta agora.',
+          : error instanceof PintaCausalRequestError && error.reason === 'school-profile'
+            ? CLOUD_MESSAGES.schoolProfile
+            : error instanceof PintaClientOutdatedError ||
+                (error instanceof PintaCausalRequestError &&
+                  [
+                    'operation-expired',
+                    'operation-aborted',
+                    'not-found',
+                    'unresolved-predecessor',
+                  ].includes(error.reason))
+              ? 'Seus desenhos estão neste aparelho. Uma nova versão da conta precisa ser conferida.'
+              : 'Seus desenhos estão neste aparelho. Não consegui guardá-los na conta agora.',
       )
     else cloud.reportPintaQueue([...ids], 'saving')
   }

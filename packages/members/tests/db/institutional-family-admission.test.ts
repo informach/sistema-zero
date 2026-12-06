@@ -9,6 +9,7 @@ import type { InstitutionalProfileAdmissionCommand } from '@sistemazero/core/pro
 import { and, eq, sql } from 'drizzle-orm'
 import { KidsProfileAdmissionService } from '../../src/application/kids-journey/kids-profile-admission.service'
 import { SchoolLearningAdmissionService } from '../../src/application/school-access/school-learning-admission.service'
+import { ProfileAdmissionInstitutionalOriginError } from '../../src/domain/kids-journey/kids-journey.errors'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { DrizzleInstitutionalFamilyAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/institutional-family-admission'
 import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
@@ -211,6 +212,33 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(after.profile).toBeUndefined()
       expect(after.anchor).toBeUndefined()
       expect(after.origins).toEqual([])
+    })
+
+    test('revisão do C3: a rota da CONTA recusa o perfil de origem da escola antes de gravar (Auth antigo numa implantação dividida)', async () => {
+      const f = schoolExecutionRequestFixture(),
+        command = commandFor(f),
+        { family } = services(f)
+      await family.initializeInstitutional(command)
+      const before = await state(f.profileId)
+      // O pedido de um worker antigo: só a dona de agora, sem a origem.
+      expect(
+        await rejection(
+          family.initialize({ userId: f.profileId, accountId: command.accountUserId }),
+        ),
+      ).toBeInstanceOf(ProfileAdmissionInstitutionalOriginError)
+      const after = await state(f.profileId)
+      expect(sameJourney(after.journey)).toEqual(sameJourney(before.journey))
+      expect(after.profile).toEqual(before.profile)
+      expect(after.origins.map((row) => row.receiptRef).sort()).toEqual(
+        before.origins.map((row) => row.receiptRef).sort(),
+      )
+      const [leak] = await database.connection.db.execute<{ found: boolean }>(
+        sql`select exists(select 1 from members.kids_journey_earned where account_id=${command.accountUserId}::uuid) as found`,
+      )
+      expect(leak?.found).toBe(false)
+      // O perfil da família (sem origem da escola) segue a admissão da conta de sempre.
+      const own = { userId: randomUUID(), accountId: randomUUID() }
+      expect(await family.initialize(own)).toMatchObject(own)
     })
 
     test('histórico V1 de arquivos no perfil: recusa, sem adotar os arquivos nem criar o registro', async () => {

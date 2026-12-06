@@ -239,7 +239,14 @@ function libraryContent() {
   }
 }
 
-function montar(opts: { curriculum?: boolean; curriculumError?: Error } = {}) {
+function montar(
+  opts: {
+    curriculum?: boolean
+    curriculumError?: Error
+    /** Revisão do C3: o modo da fonte global das criações (sem a porta, o antigo). */
+    creationSource?: 'legacy' | 'frozen' | 'canonical'
+  } = {},
+) {
   const completedAsked: Array<{ accountId: string; lessonIds: string[] }> = []
   const reader: SchoolTeachingReader = {
     adultCompletions: async (accountId, lessonIds) => {
@@ -344,6 +351,9 @@ function montar(opts: { curriculum?: boolean; curriculumError?: Error } = {}) {
       clock: () => new Date(),
     }),
     reader,
+    ...(opts.creationSource
+      ? { creationSource: { mode: async () => opts.creationSource ?? 'legacy' } }
+      : {}),
   })
   const app = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
@@ -479,6 +489,31 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
     expect((await pedir('POST', '/lessons', ESCOLA_APP, { lessonIds: muitas })).status).not.toBe(
       200,
     )
+  })
+
+  test('revisão do C3: o cartão segue o modo da fonte global para quem entra com o perfil da família', async () => {
+    const cards = async (creationSource: 'legacy' | 'frozen' | 'canonical') => {
+      const res = await montar({ creationSource }).pedir('POST', '/lessons', ESCOLA_APP, {
+        lessonIds: [aula(3), aula(1)],
+      })
+      return ((await res.json()) as { lessons: Record<string, unknown>[] }).lessons.map(
+        ({ lessonId, tabletCompletion, familyProfileTabletCompletion }) => ({
+          lessonId,
+          tabletCompletion,
+          familyProfileTabletCompletion,
+        }),
+      )
+    }
+    for (const mode of ['legacy', 'frozen'] as const)
+      expect(await cards(mode)).toEqual([
+        { lessonId: aula(3), tabletCompletion: true, familyProfileTabletCompletion: false },
+        { lessonId: aula(1), tabletCompletion: true, familyProfileTabletCompletion: false },
+      ])
+    // Fonte canônica: o perfil da família guarda os rascunhos da aula; a régua é a mesma da aula.
+    expect(await cards('canonical')).toEqual([
+      { lessonId: aula(3), tabletCompletion: true, familyProfileTabletCompletion: true },
+      { lessonId: aula(1), tabletCompletion: true, familyProfileTabletCompletion: true },
+    ])
   })
 
   test('a Biblioteca Escolar: o resumo da versão da escola, sem a revisão fora do esquema', async () => {
