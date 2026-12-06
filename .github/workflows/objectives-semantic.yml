@@ -10,10 +10,15 @@ on:
       - docs/desafios-do-jogo/**
       - docs/aulas-interativas-tecnico/qa/**
   workflow_dispatch:
+    inputs:
+      contracts_only:
+        description: 'Somente provas focais; não substitui a qualificação completa'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: objectives-semantic-${{ github.ref }}
+  group: objectives-semantic-${{ github.ref }}-${{ inputs.contracts_only || false }}
   cancel-in-progress: false
 jobs:
   structure:
@@ -34,6 +39,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSemanticNames.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckAuthoring.test.ts src/ir/collectionMemoryGuards.test.ts src/ir/__tests__/programmingSymbols.test.ts
   types:
+    if: inputs.contracts_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -59,6 +65,7 @@ jobs:
       - name: Compilador fixo do Estúdio, sem processos locais
         run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/${{ matrix.package }}/tsconfig.json
   inventory:
+    if: inputs.contracts_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
