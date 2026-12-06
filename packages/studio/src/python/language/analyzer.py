@@ -4,6 +4,8 @@ import base64
 import binascii
 import io
 import json
+import hashlib
+import symtable
 import re
 import tokenize
 import types
@@ -75,10 +77,10 @@ class PythonLanguageService:
                 warnings.simplefilter("ignore", SyntaxWarning)
                 tree = compile(source, path, "exec", flags=ast.PyCF_ONLY_AST,
                                dont_inherit=True, optimize=0)
-            result["structure"] = self.structure_facts(tree)
+            result["structure"] = self.structure_facts(tree, source, path)
         return result
 
-    def structure_facts(self, tree):
+    def structure_facts(self, tree, source, path):
         limits = self.limits.get("structure")
         if not isinstance(limits, dict):
             raise ValueError("Esta distribuição não oferece fatos estruturais Python.")
@@ -157,10 +159,11 @@ class PythonLanguageService:
                 raise AnalysisLimitError("A estrutura Python excede a profundidade permitida.")
             stack.append(ast.iter_child_nodes(node))
         result = {
-            "version": 1, "nodesVisited": count,
+            "version": 2, "nodesVisited": count,
             "usesLoop": uses_loop, "usesConditional": uses_conditional,
             "assignedNames": sorted(assigned), "definedFunctions": sorted(functions),
             "callTargets": sorted(calls),
+            "bindings": PythonBindingEvidence(source, path, tree, limits).extract(),
         }
         if len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > limits["evidenceBytes"]:
             raise AnalysisLimitError("A evidência estrutural Python excede o limite.")
@@ -358,6 +361,367 @@ class PythonLanguageService:
         if ast.dump(original, include_attributes=False) != ast.dump(reparsed, include_attributes=False):
             raise ValueError("A estrutura não pode ser gerada sem alterar seu significado.")
         return {"ok": True, "source": source}
+
+
+class PythonBindingEvidence:
+    """Native compiler scopes + AST identities. Never import/execute learner code.
+
+    CPython 3.14 inlines list/set/dict comprehensions in the public symbol table.
+    Their AST-owned scopes remain distinct here, while generator expressions use
+    their compiler scope. The first iterator always belongs to the outer scope.
+    """
+    def __init__(self, source, path, tree, limits):
+        self.tree = tree
+        self.limits = limits
+        encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
+        self.table = symtable.symtable(source.decode(encoding), path, "exec")
+        self.scopes, self.symbols, self.calls = [], [], []
+        self.scope_tables, self.parents, self.locals = {}, {}, {}
+        self.used_tables, self.node_bindings, self.definitions = set(), {}, []
+        self.status = "complete"
+        self.visits, self.tokens = 0, 0
+        self.scope_limit = limits.get("bindingScopes", 512)
+        self.binding_limit = limits.get("bindings", 4096)
+        self.call_limit = limits.get("bindingCalls", 4096)
+        self.token_limit = limits.get("bindingTokens", 20000)
+        self.definition_limit = limits.get("bindingDefinitions", 4096)
+        self.depth_limit = limits.get("bindingDepth", 128)
+        self.root = self.new_scope(None, "module", "top", 0, self.table)
+        # A global written only inside a function still defines module storage.
+        pending = [self.table]
+        while pending:
+            table = pending.pop()
+            for item in table.get_symbols():
+                self.spend()
+                if item.is_global() and (item.is_assigned() or item.is_imported() or item.is_namespace()):
+                    self.ensure(self.root, item.get_name())
+            pending.extend(table.get_children())
+
+    def spend(self, depth=0):
+        self.visits += 1
+        if self.visits > self.limits["nodes"] * 8 or depth > self.depth_limit:
+            raise AnalysisLimitError("A análise de vínculos Python excede o limite.")
+
+    def new_scope(self, parent, kind, name, line, table=None):
+        if len(self.scopes) >= self.scope_limit:
+            raise AnalysisLimitError("Há escopos demais na evidência Python.")
+        identity = "s" + str(len(self.scopes))
+        self.scopes.append({"id": identity, "parent": parent, "kind": kind,
+                            "name": name, "line": line})
+        self.parents[identity], self.locals[identity] = parent, {}
+        if table is not None:
+            self.scope_tables[identity] = table
+            self.used_tables.add(table.get_id())
+            for item in table.get_symbols():
+                self.spend()
+                name = item.get_name()
+                if name.startswith(".") or name in ("__classdict__", "__class__"):
+                    continue  # Compiler cells, not source declarations.
+                if item.is_local() and not item.is_comp_iter():
+                    self.ensure(identity, name)
+        return identity
+
+    def ensure(self, scope, name):
+        existing = self.locals[scope].get(name)
+        if existing is not None:
+            return existing
+        if len(self.symbols) >= self.binding_limit or len(name.encode("utf-16-le")) // 2 > self.limits["nameChars"]:
+            raise AnalysisLimitError("Há vínculos demais na evidência Python.")
+        value = {"id": "b" + str(len(self.symbols)), "scope": scope, "name": name,
+                 "kinds": [], "reads": 0, "writes": 0, "definitions": []}
+        self.symbols.append(value)
+        self.locals[scope][name] = value
+        return value
+
+    def descriptor(self, scope):
+        return self.scopes[int(scope[1:])]
+
+    def resolve(self, scope, name, write=False, walrus=False):
+        self.spend()
+        if walrus:
+            while self.descriptor(scope)["kind"] == "comprehension":
+                scope = self.parents[scope]
+        if self.descriptor(scope)["kind"] == "comprehension" and scope not in self.scope_tables:
+            own = self.locals[scope].get(name)
+            if own is not None:
+                return own
+            parent = self.parents[scope]
+            while parent and self.descriptor(parent)["kind"] == "class":
+                parent = self.parents[parent]
+            return self.resolve(parent, name, write) if parent else None
+        table = self.scope_tables.get(scope)
+        if table is None:
+            self.status = "unsupported"
+            return None
+        try:
+            symbol = table.lookup(name)
+        except KeyError:
+            # A PEP709 inlined comprehension may reference its virtual local.
+            parent = self.parents[scope]
+            while parent:
+                if self.descriptor(parent)["kind"] == "comprehension" and name in self.locals[parent]:
+                    return self.locals[parent][name]
+                parent = self.parents[parent]
+            if write:
+                self.status = "unsupported"
+            return None
+        if scope == self.root or symbol.is_global():
+            return self.ensure(self.root, name) if write else self.locals[self.root].get(name)
+        if symbol.is_local():
+            return self.ensure(scope, name)
+        if symbol.is_free() or symbol.is_nonlocal():
+            parent = self.parents[scope]
+            while parent:
+                # Class attributes never capture an identically named method free variable.
+                if self.descriptor(parent)["kind"] != "class":
+                    candidate = self.locals[parent].get(name)
+                    if candidate is not None:
+                        return candidate
+                parent = self.parents[parent]
+            if name == "__class__":
+                self.status = "unsupported"
+                return None
+            self.status = "unsupported"
+        return None
+
+    def bind(self, node, scope, name, kind, write=True):
+        item = self.resolve(scope, name, write=write)
+        if item is None:
+            self.status = "unsupported"
+            return None
+        self.node_bindings[id(node)] = item["id"]
+        if kind not in item["kinds"]:
+            item["kinds"].append(kind)
+        if write:
+            item["writes"] += 1
+        return item
+
+    def child(self, scope, kind, name, line):
+        table_scope = scope
+        while table_scope not in self.scope_tables and self.parents[table_scope]:
+            table_scope = self.parents[table_scope]
+        table = self.scope_tables.get(table_scope)
+        candidates = [] if table is None else [child for child in table.get_children()
+            if child.get_id() not in self.used_tables and child.get_type().value == kind
+            and child.get_name() == name and child.get_lineno() == line]
+        if not candidates:
+            self.status = "unsupported"
+            return self.new_scope(scope, kind, name, line)
+        # Multiple lambdas on one line follow AST/compiler source order.
+        return self.new_scope(scope, kind, name, line, candidates[0])
+
+    def definition(self, item, kind, node, category):
+        if item is None:
+            return
+        if len(self.definitions) >= self.definition_limit:
+            raise AnalysisLimitError("Há definições demais na evidência Python.")
+        self.definitions.append((item, kind, node, category))
+
+    def category(self, node):
+        if isinstance(node, ast.Constant):
+            value = node.value
+            if value is None: return "none"
+            if isinstance(value, bool): return "boolean"
+            if isinstance(value, (int, float, complex)): return "number"
+            if isinstance(value, str): return "string"
+            if isinstance(value, bytes): return "bytes"
+        if isinstance(node, (ast.Lambda, ast.FunctionDef, ast.AsyncFunctionDef)): return "function"
+        if isinstance(node, ast.ClassDef): return "class"
+        if isinstance(node, (ast.List, ast.Tuple, ast.Set)): return "collection"
+        if isinstance(node, ast.Dict): return "mapping"
+        return "expression" if node is not None else "unknown"
+
+    def targets(self, node):
+        if isinstance(node, ast.Name):
+            yield node
+        elif isinstance(node, (ast.Tuple, ast.List)):
+            for item in node.elts:
+                yield from self.targets(item)
+        elif isinstance(node, ast.Starred):
+            yield from self.targets(node.value)
+
+    def annotations(self, node, scope, depth):
+        # 3.14 emits __annotate__ even for an unannotated function. Defaults and
+        # decorators are NOT evaluated in this deferred annotation namespace.
+        current = self.child(scope, "annotation", "__annotate__", node.lineno)
+        # Type expressions are deferred metadata, not game calls/variable uses.
+        # Their compiler namespace is retained without treating them as body code.
+        return current
+
+    def visit(self, node, scope, depth=0):
+        self.spend(depth)
+        if node is None:
+            return
+        if isinstance(node, list):
+            for child in node:
+                self.visit(child, scope, depth + 1)
+            return
+        if isinstance(node, ast.Name):
+            item = self.resolve(scope, node.id, write=isinstance(node.ctx, ast.Store))
+            if item is not None:
+                self.node_bindings[id(node)] = item["id"]
+                if isinstance(node.ctx, ast.Store):
+                    item["writes"] += 1
+                    if "variable" not in item["kinds"]: item["kinds"].append("variable")
+                elif isinstance(node.ctx, ast.Load):
+                    item["reads"] += 1
+                    if self.descriptor(scope)["kind"] == "class" and item["scope"] == scope:
+                        self.status = "unsupported"  # LOAD_NAME can fall back to globals.
+            return
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            kind = "class" if isinstance(node, ast.ClassDef) else "function"
+            item = self.bind(node, scope, node.name, kind)
+            self.definition(item, kind, node, kind)
+            for decorator in node.decorator_list: self.visit(decorator, scope, depth + 1)
+            if node.type_params:
+                self.status = "unsupported"  # Do not guess annotation/type-parameter scopes.
+                return
+            if kind == "class":
+                self.visit(node.bases, scope, depth + 1)
+                self.visit(node.keywords, scope, depth + 1)
+                body_scope = self.child(scope, "class", node.name, node.lineno)
+            else:
+                self.visit(node.args.defaults, scope, depth + 1)
+                self.visit(node.args.kw_defaults, scope, depth + 1)
+                self.annotations(node, scope, depth)
+                body_scope = self.child(scope, "function", node.name, node.lineno)
+                self.parameters(node.args, body_scope, depth)
+            self.visit(node.body, body_scope, depth + 1)
+            return
+        if isinstance(node, ast.Lambda):
+            self.visit(node.args.defaults, scope, depth + 1)
+            self.visit(node.args.kw_defaults, scope, depth + 1)
+            body_scope = self.child(scope, "function", "lambda", node.lineno)
+            self.parameters(node.args, body_scope, depth)
+            self.visit(node.body, body_scope, depth + 1)
+            return
+        if isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+            self.visit(node.generators[0].iter, scope, depth + 1)
+            if isinstance(node, ast.GeneratorExp):
+                body_scope = self.child(scope, "function", "genexpr", node.lineno)
+            else:
+                body_scope = self.new_scope(scope, "comprehension", type(node).__name__, node.lineno)
+            for generator in node.generators:
+                for target in self.targets(generator.target): self.ensure(body_scope, target.id)
+            for index, generator in enumerate(node.generators):
+                if index: self.visit(generator.iter, body_scope, depth + 1)
+                self.visit(generator.target, body_scope, depth + 1)
+                self.visit(generator.ifs, body_scope, depth + 1)
+            if isinstance(node, ast.DictComp):
+                self.visit(node.key, body_scope, depth + 1)
+                self.visit(node.value, body_scope, depth + 1)
+            else:
+                self.visit(node.elt, body_scope, depth + 1)
+            return
+        if isinstance(node, ast.NamedExpr):
+            item = self.resolve(scope, node.target.id, write=True, walrus=True)
+            if item:
+                self.node_bindings[id(node.target)] = item["id"]
+                item["writes"] += 1
+                if "variable" not in item["kinds"]: item["kinds"].append("variable")
+                self.definition(item, "variable", node, self.category(node.value))
+            self.visit(node.value, scope, depth + 1)
+            return
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                if alias.name == "*":
+                    self.status = "unsupported"
+                    continue
+                name = alias.asname or (alias.name.split('.')[0] if isinstance(node, ast.Import) else alias.name)
+                item = self.bind(alias, scope, name, "import")
+                self.definition(item, "import", node, "import")
+            return
+        if isinstance(node, ast.Call):
+            target, parts = node.func, []
+            while isinstance(target, ast.Attribute):
+                parts.append(target.attr)
+                target = target.value
+            if isinstance(target, ast.Name):
+                item = self.resolve(scope, target.id)
+                if len(self.calls) >= self.call_limit:
+                    raise AnalysisLimitError("Há chamadas demais na evidência Python.")
+                self.calls.append({"scope": scope, "binding": item["id"] if item else None,
+                                   "name": target.id, "path": list(reversed(parts))})
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            self.visit(targets, scope, depth + 1)
+            self.visit(node.value, scope, depth + 1)
+            for target in targets:
+                for name in self.targets(target):
+                    item = self.resolve(scope, name.id)
+                    self.definition(item, "variable", node, self.category(node.value))
+                    if isinstance(node.value, ast.Lambda) and item and "function" not in item["kinds"]:
+                        item["kinds"].append("function")
+            return
+        if isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name):
+            item = self.resolve(scope, node.target.id)
+            if item: item["reads"] += 1
+        if isinstance(node, ast.ExceptHandler) and node.name:
+            self.bind(node, scope, node.name, "variable")
+        if isinstance(node, (ast.MatchAs, ast.MatchStar)) and node.name:
+            self.bind(node, scope, node.name, "variable")
+        if isinstance(node, ast.MatchMapping) and node.rest:
+            self.bind(node, scope, node.rest, "variable")
+        if isinstance(node, ast.TypeAlias):
+            self.status = "unsupported"
+            return
+        for child in ast.iter_child_nodes(node):
+            self.visit(child, scope, depth + 1)
+
+    def parameters(self, args, scope, depth):
+        for parameter in [*args.posonlyargs, *args.args, *args.kwonlyargs,
+                          *([args.vararg] if args.vararg else []),
+                          *([args.kwarg] if args.kwarg else [])]:
+            item = self.bind(parameter, scope, parameter.arg, "parameter")
+            self.definition(item, "parameter", parameter, "parameter")
+
+    def syntax(self, node, depth=0):
+        self.spend(depth)
+        def token(kind, value):
+            self.tokens += 1
+            if self.tokens > self.token_limit:
+                raise AnalysisLimitError("A assinatura Python excede o limite de tokens.")
+            if kind == "binding":
+                return [kind, value]
+            text = json.dumps(value, ensure_ascii=True, separators=(",", ":"))
+            # Large literal bodies are identities, not a second copy of source.
+            if len(text) > 128:
+                return ["hash", hashlib.sha256(text.encode("utf-8")).hexdigest()]
+            return [kind, text]
+        if isinstance(node, list):
+            result = [token("syntax", ["list", len(node)])]
+            for child in node: result.extend(self.syntax(child, depth + 1))
+            return result
+        if isinstance(node, ast.AST):
+            result = [token("syntax", type(node).__name__)]
+            binding = self.node_bindings.get(id(node))
+            if isinstance(node, ast.Name):
+                return result + ([token("binding", binding)] if binding else [token("external", node.id)])
+            for field, value in ast.iter_fields(node):
+                if field in ("ctx", "type_comment", "type_ignores", "annotation", "returns"):
+                    continue
+                result.append(token("field", field))
+                if binding and ((field == "name" and isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.ExceptHandler, ast.MatchAs, ast.MatchStar))) or (field == "arg" and isinstance(node, ast.arg)) or (field == "asname" and isinstance(node, ast.alias)) or (field == "rest" and isinstance(node, ast.MatchMapping))):
+                    result.append(token("binding", binding))
+                else:
+                    result.extend(self.syntax(value, depth + 1))
+            return result
+        if isinstance(node, bytes): value = ["bytes", node.hex()]
+        elif node is Ellipsis: value = ["ellipsis"]
+        elif isinstance(node, bool) or node is None or isinstance(node, str): value = [type(node).__name__, node]
+        elif isinstance(node, int): value = ["int", str(node)]
+        elif isinstance(node, float): value = ["float", node.hex()]
+        elif isinstance(node, complex): value = ["complex", node.real.hex(), node.imag.hex()]
+        else: raise ValueError("Valor de assinatura Python desconhecido.")
+        return [token("literal", value)]
+
+    def extract(self):
+        self.visit(self.tree, self.root)
+        for item, kind, node, category in self.definitions:
+            item["definitions"].append({"kind": kind, "category": category, "tokens": self.syntax(node)})
+        for item in self.symbols: item["kinds"].sort()
+        return {"version": 1, "status": self.status, "scopes": self.scopes,
+                "symbols": self.symbols, "calls": self.calls}
 
 
 PythonLanguageService
