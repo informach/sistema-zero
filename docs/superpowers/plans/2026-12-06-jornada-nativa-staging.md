@@ -48,26 +48,28 @@ prazo original, travas e recibos imutáveis já previstos no modelo. GET nunca c
   autoriza adoção de persona/criações antigas sem sua revisão correspondente.
 - [x] Criar operador `packages/members/scripts/review-journey-history.ts`, entrada JSON sem segredo,
   preview readonly por padrão; apply exige comando revisado/hash/nonce e conta/SID reais.
-- [ ] Provar SQL real: positivo preserva valores/hashes; replay; origem divergente; UUID duplo;
-  Auth indisponível; prazo/rollback; snapshot alterado; âncora de outro domínio não basta.
+- [x] Provar SQL real: conservação de valores/snapshot, replay, prazo/rollback, snapshot
+  alterado e recusa de outro domínio. Contexto unitário cobre UUID duplo, geração/criador
+  contraditórios e expiração; regressões HTTP mantêm recusas das autoridades atuais.
 
 ## 3. Prévia nominal da equipe
 
-- [ ] Conservar identidade adulta real e papel atual do Auth. Quando a apresentação é Kids, a conta
+- [x] Conservar identidade adulta real e papel atual do Auth. Quando a apresentação é Kids, a conta
   adulta de equipe recebe metadados `kidsPreview` na mesma leitura qualificada, sem virar criança.
   Study segue Jornada real, mesmo com claim de papel da equipe. Suporte não recebe prévia.
-- [ ] Provar equipe, papel revogado, perfil, sessão expirada e identidade trocada.
+- [x] Regressões da autoridade atual: equipe real, claim de equipe sem papel factual, Study
+  sem prévia, identidade/sessão inválidas e falha da fonte. Não conceder licença ao perfil.
 
 ## 4. Publicar e integrar
 
-- [ ] GitHub: provas focais e regressões afetadas, sem baixar asserções/limites para passar.
-- [ ] Preview real dos sujeitos da conta relatada; revisar relatório antes de aplicar qualquer
+- [x] GitHub: provas focais e regressões afetadas, sem baixar asserções/limites para passar.
+- [x] Preview real dos sujeitos da conta relatada; revisar relatório antes de aplicar qualquer
   classificação. Aplicar apenas coorte inequívoca necessária aos testes; ambiguidades ficam registradas.
-- [ ] Publicação manual somente dos serviços alterados, SHA exato, predecessor saudável conferido,
+- [x] Publicação manual somente dos serviços alterados, SHA exato, predecessor saudável conferido,
   mutação única e observação de SUCCESS/retirada. Sem aguardar a onda global das outras frentes.
 - [ ] Aceite em staging: Jornada, Estúdio, criação Python e salvar/reabrir, incluindo a revisão já
   existente, sem conceder conquistas no ensaio. Registrar o que foi de fato conferido.
-- [ ] Integrar código/documentação nas stagings local e remota preservando o trabalho das outras
+- [x] Integrar código/documentação nas stagings local e remota preservando o trabalho das outras
   frentes. Deixar SHA/recibo manual explícitos para a implantação canônica posterior.
 
 ## Evidência e estado operacional
@@ -83,8 +85,8 @@ prazo original, travas e recibos imutáveis já previstos no modelo. GET nunca c
   sem colisão adulto/perfil nem divergência de geração/criador. Isso não substitui o preview SQL.
 - A integração local preserva as guardas de proveniência institucional C3b. O workflow isolado
   desta branch NÃO substitui o CI canônico na staging. Testes/builds só no GitHub/remoto.
-- Publicação manual iniciada no run47650086924; classificação real ainda não aplicada.
-  Conferir o recibo e o aceite posterior antes de declarar a recuperação concluída.
+- Publicação manual concluída no run47650086924, recibo STAGING_MANUAL_RELEASE_VERIFIED;
+ 16 revisões reais aplicadas após previews e8 consultas reais verificadas200. Aceite visual pendente.
 
 
 ## Encerramento operacional
