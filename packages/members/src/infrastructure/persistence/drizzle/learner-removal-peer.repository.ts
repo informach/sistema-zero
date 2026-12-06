@@ -554,7 +554,12 @@ export class DrizzleLearnerRemovalPeerRepository {
           }
           // As oficinas ao vivo: vaga, projetos da sala, presença, progresso e falas dela no encontro.
           await budget()
-          Object.assign(deleted, await purgeLiveLearner(tx, profileId))
+          const { live_home_copies_queued: homeCopies = 0, ...live } = await purgeLiveLearner(
+            tx,
+            profileId,
+          )
+          Object.assign(deleted, live)
+          queued.live_home_copies = homeCopies
           Object.assign(deleted, await erasePensaOn(tx, this.db, profileId, now, budget))
           for (const step of MORE_DELETE_STEPS) {
             await budget()

@@ -1,6 +1,7 @@
 import { asc, eq, inArray, or, type SQL } from 'drizzle-orm'
 import type { PgColumn } from 'drizzle-orm/pg-core'
 import type { Database } from './db'
+import { queueLiveHomeCopyRetirements } from './live-home-copy-retirement.repository'
 import {
   liveAccessGrants,
   liveAudit,
@@ -147,6 +148,13 @@ async function purgeLive(
   ).length
   if (enrollments.length) {
     const enrollmentIds = enrollments.map((row) => row.id)
+    // Item 10: as cópias do projeto de casa das vagas apagadas vão para a fila de retirada.
+    counts.live_home_copies_queued = await queueLiveHomeCopyRetirements(
+      tx,
+      enrollments.filter((row) => row.document.homeCopies?.length).map((row) => row.id),
+      'erased',
+      new Date(),
+    )
     counts.live_audit += (
       await tx
         .delete(liveAudit)

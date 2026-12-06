@@ -107,6 +107,7 @@ import { ListMembersService } from './application/list-members/list-members.serv
 import { ListMyCoursesService } from './application/list-my-courses/list-my-courses.service'
 import { LiveService } from './application/live/live.service'
 import { LiveHomeCopyService } from './application/live/live-home-copy.service'
+import { LiveHomeCopyRetirementService } from './application/live/live-home-copy-retirement.service'
 import { LiveMaterialsService } from './application/live/live-materials.service'
 import { LivePublicationService } from './application/live/live-publication.service'
 import { LiveWorkspaceService } from './application/live/live-workspace.service'
@@ -269,6 +270,7 @@ import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
 import { DrizzleLiveCourseRepository } from './infrastructure/persistence/drizzle/live-course.repository'
+import { DrizzleLiveHomeCopyRetirementRepository } from './infrastructure/persistence/drizzle/live-home-copy-retirement.repository'
 import { DrizzleLiveLessonAccessRepository } from './infrastructure/persistence/drizzle/live-lesson-access.repository'
 import { DrizzleLiveMaterialsRepository } from './infrastructure/persistence/drizzle/live-materials.repository'
 import { readLiveQualificationMatrix } from './infrastructure/persistence/drizzle/live-qualification.reader'
@@ -1061,6 +1063,27 @@ export async function createApplication(env: Env): Promise<Application> {
     })
   }
   const liveWorkspaceRepository = new DrizzleLiveWorkspaceRepository(db)
+  const liveHomeStorage =
+    env.R2_ACCOUNT_ID &&
+    env.R2_ACCESS_KEY_ID &&
+    env.R2_SECRET_ACCESS_KEY &&
+    env.R2_UGC_BUCKET &&
+    env.R2_PRIVATE_BUCKET
+      ? new R2LiveHomeProjectStorage({
+          accountId: env.R2_ACCOUNT_ID,
+          accessKeyId: env.R2_ACCESS_KEY_ID,
+          secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+          creationsBucket: env.R2_UGC_BUCKET,
+          copiesBucket: env.R2_PRIVATE_BUCKET,
+        })
+      : undefined
+  // Item 10: as cópias das vagas que saíram ou foram apagadas saem do bucket privado.
+  const liveHomeCopyRetirement = liveHomeStorage
+    ? new LiveHomeCopyRetirementService(
+        new DrizzleLiveHomeCopyRetirementRepository(db, clock),
+        liveHomeStorage,
+      )
+    : undefined
   // Item 10: o projeto de casa que a família traz para a oficina (lê no R2, guarda a cópia).
   const liveHomeCopies = new LiveHomeCopyService({
     repository: liveRepository,
@@ -1068,20 +1091,7 @@ export async function createApplication(env: Env): Promise<Application> {
     workspaces: liveWorkspaceRepository,
     parentAuthority: liveAuthorities.parentAuthority,
     index: new DrizzleLiveHomeCreationIndex(db),
-    storage:
-      env.R2_ACCOUNT_ID &&
-      env.R2_ACCESS_KEY_ID &&
-      env.R2_SECRET_ACCESS_KEY &&
-      env.R2_UGC_BUCKET &&
-      env.R2_PRIVATE_BUCKET
-        ? new R2LiveHomeProjectStorage({
-            accountId: env.R2_ACCOUNT_ID,
-            accessKeyId: env.R2_ACCESS_KEY_ID,
-            secretAccessKey: env.R2_SECRET_ACCESS_KEY,
-            creationsBucket: env.R2_UGC_BUCKET,
-            copiesBucket: env.R2_PRIVATE_BUCKET,
-          })
-        : undefined,
+    storage: liveHomeStorage,
     clock,
     id: randomUUID,
   })
@@ -2400,6 +2410,8 @@ export async function createApplication(env: Env): Promise<Application> {
   // loop: independent of the recorder and of whether live media is configured at all.
   let liveDeadlineTimer: ReturnType<typeof setInterval> | null = null
   let liveDeadlineCycle: Promise<void> | null = null
+  let liveHomeCopyTimer: ReturnType<typeof setInterval> | null = null
+  let liveHomeCopyCycle: Promise<void> | null = null
   // Seed automático da jornada adulta (decisão da dona, 20/10/2026): uma vez por boot, sem
   // bloquear a subida; só grava quando ainda não há política e nunca sobrescreve.
   let adultJourneySeed: Promise<unknown> | null = null
@@ -2521,6 +2533,21 @@ export async function createApplication(env: Env): Promise<Application> {
         listShowcaseCourseIds: (ids) => content.listCourseIdsWithShowcaseBlock([...ids]),
         logger,
       })
+      if (liveHomeCopyRetirement)
+        liveHomeCopyTimer = setInterval(() => {
+          if (liveHomeCopyCycle) return
+          liveHomeCopyCycle = liveHomeCopyRetirement
+            .drain()
+            .then(() => undefined)
+            .catch((error) =>
+              logger.error('live.home_copy_retirement_failed', {
+                error: error instanceof Error ? error.message : String(error),
+              }),
+            )
+            .finally(() => {
+              liveHomeCopyCycle = null
+            })
+        }, 60_000)
       liveDeadlineTimer = setInterval(() => {
         if (liveDeadlineCycle) return
         liveDeadlineCycle = liveService
@@ -2586,6 +2613,7 @@ export async function createApplication(env: Env): Promise<Application> {
       await publicationWorker?.stop()
       // Timers primeiro: nenhum ciclo novo começa enquanto o resto desliga.
       if (liveDeadlineTimer) clearInterval(liveDeadlineTimer)
+      if (liveHomeCopyTimer) clearInterval(liveHomeCopyTimer)
       if (broadcastTimer) clearInterval(broadcastTimer)
       if (cleanupTimer) clearInterval(cleanupTimer)
       if (parentReportTimer) clearInterval(parentReportTimer)

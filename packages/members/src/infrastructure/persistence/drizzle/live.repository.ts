@@ -23,6 +23,7 @@ import type {
 } from '../../../domain/ports/live-repository.port'
 import type { Database } from './db'
 import { courseModality } from './live-course.repository'
+import { queueLiveHomeCopyRetirements } from './live-home-copy-retirement.repository'
 import {
   accountDeletionFences,
   courses,
@@ -593,6 +594,16 @@ export async function persistLiveAggregateOn(
       .insert(liveEnrollments)
       .values(row)
       .onConflictDoUpdate({ target: liveEnrollments.id, set: row })
+    // Item 10: a vaga saiu; as cópias do projeto de casa dela vão para a fila de retirada.
+    const previous = before?.enrollments.find((item) => item.id === document.id)
+    if (
+      document.status === 'revoked' &&
+      previous?.status !== 'revoked' &&
+      document.homeCopies?.length
+    ) {
+      await beforeLiveSql(tx, window)
+      await queueLiveHomeCopyRetirements(tx, [document.id], 'revoked', new Date())
+    }
   }
   for (const grant of aggregate.grants) {
     if (

@@ -506,10 +506,17 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
   `R2_PRIVATE_BUCKET`, a mesma credencial do `community`. Sem as cinco, a porta responde
   indisponível.
   - Estão na staging desde 06/12. Produção recebe na promoção.
+- **Retirada das cópias (migration `0288_illegal_lady_deathstrike`):**
+  - a fila `live_home_copy_retirements` tem uma linha por vaga, com o prefixo
+    `live-home-copies/v1/<vaga>/`;
+  - entra na fila quando a vaga passa a `revoked` (na gravação da vaga, `live.repository`) ou é
+    apagada (`purgeLive`: exclusão da conta e da criança, que conta em `queued.live_home_copies`);
+  - o laço `LiveHomeCopyRetirementService` (a cada minuto, só com o R2) apaga o prefixo no bucket
+    privado (`deletePrefix`, que lista e apaga até vir vazio) e confirma a tentativa arrendada;
+  - prefixo fora do formato não é apagado.
 - **Pendente:**
-  - a retirada das cópias quando a vaga sai ou a conta é apagada (o Members ainda não entra na
-    fila de retirada do R2);
-  - a cópia antiga fica quando a família troca de projeto antes de a criança começar;
+  - a cópia antiga fica quando a família troca de projeto antes de a criança começar (sai junto
+    com o prefixo da vaga, na retirada);
   - "partida, nova contribuição e fechamento exigem evidência própria" vale pela régua de sempre
     (o que conta é a revisão escrita na sala), sem marcação extra.
 

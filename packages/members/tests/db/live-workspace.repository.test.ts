@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { LIVE_HOME_COPY_TERMS_VERSION } from '@sistemazero/core/live'
 import { studioProjectContinuityReference } from '@sistemazero/core/studio/project-continuity'
 import { eq } from 'drizzle-orm'
 import { LiveService } from '../../src/application/live/live.service'
@@ -15,6 +16,7 @@ import { DrizzleLiveWorkspaceRepository } from '../../src/infrastructure/persist
 import {
   accountDeletionFences,
   liveEnrollments,
+  liveHomeCopyRetirements,
   liveWorkspaces,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { InMemoryLiveCourses } from '../fakes/live-in-memory'
@@ -114,6 +116,53 @@ describe.skipIf(!databaseUrl)('Autoria da oficina no PostgreSQL real', () => {
       .from(liveEnrollments)
       .where(eq(liveEnrollments.accountId, f.child.accountId))
     expect(enrolled.map((row) => row.learnerId)).toEqual([sibling.id])
+  })
+
+  async function withHomeCopy(learnerId: string) {
+    const [row] = await connection.db
+      .select()
+      .from(liveEnrollments)
+      .where(eq(liveEnrollments.learnerId, learnerId))
+    if (!row) throw new Error('Sem vaga.')
+    const homeCopies = [
+      {
+        blockId: randomUUID(),
+        projectKey: 'projeto',
+        source: { tool: 'studio' as const, itemId: 'meu-jogo', revision: 1, name: 'Meu jogo' },
+        objectKey: `live-home-copies/v1/${row.id}/x/${'a'.repeat(64)}.json`,
+        sha256: 'a'.repeat(64),
+        bytes: 10,
+        acceptedBy: randomUUID(),
+        acceptedAt: '2026-11-07T16:00:00.000Z',
+        termsVersion: LIVE_HOME_COPY_TERMS_VERSION,
+      },
+    ]
+    await connection.db
+      .update(liveEnrollments)
+      .set({ document: { ...row.document, homeCopies } })
+      .where(eq(liveEnrollments.id, row.id))
+    return row.id
+  }
+  const queuedFor = async (enrollmentId: string) =>
+    connection.db
+      .select({ reason: liveHomeCopyRetirements.reason, prefix: liveHomeCopyRetirements.prefix })
+      .from(liveHomeCopyRetirements)
+      .where(eq(liveHomeCopyRetirements.enrollmentId, enrollmentId))
+
+  test('item 10: a vaga apagada ou tirada leva as cópias do projeto de casa para a fila de retirada', async () => {
+    const erased = await setup()
+    const erasedId = await withHomeCopy(erased.child.id)
+    const counts = await connection.db.transaction((tx) => purgeLiveLearner(tx, erased.child.id))
+    expect(counts.live_home_copies_queued).toBe(1)
+    expect(await queuedFor(erasedId)).toEqual([
+      { reason: 'erased', prefix: `live-home-copies/v1/${erasedId}/` },
+    ])
+    const revoked = await setup()
+    const revokedId = await withHomeCopy(revoked.child.id)
+    await revoked.live.revoke({ ...revoked.teacher, admin: true }, revokedId)
+    expect(await queuedFor(revokedId)).toEqual([
+      { reason: 'revoked', prefix: `live-home-copies/v1/${revokedId}/` },
+    ])
   })
 
   test('runtime metadata reads the original binding without source, media or writes, even during a save lock', async () => {
