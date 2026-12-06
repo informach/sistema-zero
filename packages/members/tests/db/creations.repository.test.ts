@@ -142,6 +142,22 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
       for (const statement of migration.split('--> statement-breakpoint'))
         if (statement.trim()) await conn.sql.unsafe(statement)
     }
+    // 0284: o marcador permanente de origem que o gravador V1 lê antes de tocar as tabelas
+    // cercadas (`assertLegacyCreationProfileOrigin`). Só o CREATE TABLE da migration: a FK
+    // aponta para `canonical_learner_profiles`, que este schema esparso não monta, e nenhum
+    // perfil daqui é institucional (a cerca inteira é provada em school-legacy-creation-fence).
+    await conn.sql.unsafe('drop table if exists members.creation_profile_origins cascade')
+    const [origins] = (
+      await Bun.file(
+        new URL(
+          '../../src/infrastructure/persistence/drizzle/migrations/0284_school_storage_origin.sql',
+          import.meta.url,
+        ),
+      ).text()
+    ).split('--> statement-breakpoint')
+    if (!origins?.includes('CREATE TABLE "members"."creation_profile_origins"'))
+      throw new Error('A 0284 mudou: ajuste o marcador de origem desta fixture.')
+    await conn.sql.unsafe(origins)
     repo = new DrizzleCreationsRepository(conn.db)
   })
 

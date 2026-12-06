@@ -261,6 +261,12 @@ export interface StudioCommonProps {
    */
   showExamples?: boolean
   /**
+   * Laboratório do Multiplayer para a equipe interna: a loja oferece o complemento oculto e o
+   * editor abre o simulador local de quatro jogadores. O host deriva do PAPEL da conta. Default
+   * `false`; latchado por instância. Ver {@link useStudioMultiplayerLab}.
+   */
+  multiplayerLab?: boolean
+  /**
    * Menu de AUTORIA da atividade guiada (botão direito num bloco): "Travar/Destravar este bloco",
    * "Virar lacuna" e "Mostrar no montador/Tirar do montador". Um objeto também liga "Oferecer este
    * bloco na paleta" (`onOfferInPalette`) e "Criar objetivo a partir deste bloco"

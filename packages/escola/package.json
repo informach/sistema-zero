@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node ../member-shell/scripts/sync-lesson-assets.mjs public && bun ../ui/scripts/lesson-theme.mjs src/app/globals.css src/app/globals.generated.css --check && bun ../edisvg/scripts/sync-assets.ts public && next dev -p 3018",
-    "build": "node ../member-shell/scripts/sync-lesson-assets.mjs public && bun ../ui/scripts/lesson-theme.mjs src/app/globals.css src/app/globals.generated.css --check && bun ../edisvg/scripts/sync-assets.ts public && next build",
+    "build": "node ../member-shell/scripts/sync-lesson-assets.mjs public && bun ../ui/scripts/lesson-theme.mjs src/app/globals.css src/app/globals.generated.css --check && bun ../edisvg/scripts/sync-assets.ts public && node ../multiplayer-sim/scripts/sync-kernel.mjs public/multiplayer && next build",
     "start": "next start -p 3018",
     "typecheck": "tsc --noEmit",
     "test": "bun test",

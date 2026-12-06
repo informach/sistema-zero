@@ -101,6 +101,17 @@ test('a suíte principal recebe a mesma revisão e não prepara serviços após 
   }
 })
 
+test('o produtor confere o kernel versionado contra o build reproduzível antes de publicar', () => {
+  const producer = jobs['multiplayer-kernel']!
+  const verify = producer.steps.findIndex((step) => step.run?.includes('qualified-kernel.ts'))
+  const committed = producer.steps.findIndex((step) =>
+    step.run?.includes('scripts/multiplayer/committed-kernel.ts'),
+  )
+  expect(committed).toBe(verify)
+  const run = producer.steps[committed]!.run!
+  expect(run.indexOf('committed-kernel.ts')).toBeGreaterThan(run.indexOf('qualified-kernel.ts'))
+})
+
 test('as suítes do kernel e do cliente exigem o kernel qualificado e rodam os testes reais', () => {
   const runner = readFileSync(
     new URL('../multiplayer/test-kernel-suites.ts', import.meta.url),

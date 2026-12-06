@@ -397,7 +397,10 @@ describe('um jogo fica em um mural só', () => {
           audience: 'kids',
           courseId: '90000000-0000-4000-8000-000000000001',
           threadId: thread.id,
-          subject: expect.objectContaining({ subjectKind: 'learner_profile', subjectId: profileId }),
+          subject: expect.objectContaining({
+            subjectKind: 'learner_profile',
+            subjectId: profileId,
+          }),
         }),
       },
     ])

@@ -13,6 +13,10 @@ const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 const { LiveHomeCopies } = await import('../../src/components/live/live-home-copies')
 const nativeFetch = globalThis.fetch
+/** O `fetch` de mentira com a forma do nativo (o tipo do Bun também leva o `preconnect`). */
+function fakeFetch(send: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>) {
+  return Object.assign(send, { preconnect: nativeFetch.preconnect })
+}
 let root: ReturnType<typeof createRoot> | undefined
 let host: HTMLElement | undefined
 
@@ -62,7 +66,7 @@ function button(scope: HTMLElement, label: string): HTMLButtonElement | null {
 
 test('a família abre os projetos da criança, escolhe um e aceita: o pedido leva a versão do texto', async () => {
   const calls: { url: string; method: string; body: unknown }[] = []
-  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+  globalThis.fetch = fakeFetch(async (input, init) => {
     const method = init?.method ?? 'GET'
     calls.push({ url: String(input), method, body: JSON.parse(String(init?.body ?? 'null')) })
     if (method === 'GET')
@@ -81,7 +85,7 @@ test('a família abre os projetos da criança, escolhe um e aceita: o pedido lev
         started: false,
       })
     return Response.json({ name: 'Corrida do gato', acceptedAt: '2026-12-06T12:00:00.000Z' })
-  }) as typeof fetch
+  })
   host = document.createElement('div')
   document.body.append(host)
   root = createRoot(host)
@@ -110,13 +114,14 @@ test('a família abre os projetos da criança, escolhe um e aceita: o pedido lev
 })
 
 test('projeto já começado na oficina não oferece troca', async () => {
-  globalThis.fetch = (async () =>
+  globalThis.fetch = fakeFetch(async () =>
     Response.json({
       termsVersion: LIVE_HOME_COPY_TERMS_VERSION,
       creations: [],
       current: { name: 'Corrida do gato', acceptedAt: '2026-12-06T12:00:00.000Z' },
       started: true,
-    })) as typeof fetch
+    }),
+  )
   host = document.createElement('div')
   document.body.append(host)
   root = createRoot(host)

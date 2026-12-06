@@ -202,7 +202,7 @@ export class LearnerCoursesService {
       locks: ReadonlyMap<string, JourneyCourseLock>
       courseContexts: ReadonlyMap<string, CourseCurriculumView>
     } | null = null
-    if (child && context.kind === 'learner_profile')
+    if (child && context.kind === 'learner_profile' && !recorded?.teamAccess)
       journey = await this.deps.journey.courseState(
         {
           userId: context.scope.identity.profileId,
@@ -243,7 +243,8 @@ export class LearnerCoursesService {
                   independentCourseAccessReason(slug, active, new Date(assertCurrent())),
                 )
                 .find(Boolean) ?? null),
-        careerLock = parents || direct ? { locked: false } : locks.get(course.id),
+        careerLock =
+          parents || direct || recorded?.teamAccess ? { locked: false } : locks.get(course.id),
         complete = new Set(state.completedLessonIds),
         ordered = state.modules.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
         locked = lockedLessonSetForCourse(course, ordered, complete, false)
@@ -265,7 +266,7 @@ export class LearnerCoursesService {
           careerLock,
           facts.milestones.get(course.id),
         ),
-        accessReason: direct ?? 'journey',
+        accessReason: recorded?.teamAccess ? 'staff' : (direct ?? 'journey'),
         ...(journey?.courseContexts.get(course.id)
           ? { curriculum: journey.courseContexts.get(course.id) }
           : {}),

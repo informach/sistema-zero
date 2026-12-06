@@ -28,12 +28,17 @@ const SESSAO = '33333333-3333-4333-8333-333333333333'
   'http://kids.test/escola/aula/b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b1b1',
 )
 document.head.innerHTML = `<meta name="sz-session" content="${SESSAO}"><meta name="sz-lesson-api" content="/api/escola/membros">`
+// O `sessionFetch` guarda a prova na primeira leitura da meta, no módulo, que é o mesmo para todos os
+// arquivos do processo: a prova de outro arquivo não pode assinar os pedidos deste (run 47655861472).
+const { resetPageSessionIdForTests } = await import('@sistemazero/member-shell/lib/session-fetch')
+resetPageSessionIdForTests()
 const { SchoolLessonPlayer } = await import('../src/components/escola/school-lesson-player')
 const { SchoolSessionProvider } = await import('../src/components/escola/school-session')
 const work = await import('../src/lib/school-tablet-work')
 afterAll(() => {
   mock.module('next/navigation', () => previousNavigation)
   document.head.innerHTML = ''
+  resetPageSessionIdForTests()
 })
 
 const ATIVIDADE = 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a1a1'

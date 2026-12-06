@@ -14,6 +14,7 @@ import { documentFixture } from '../../state/fixtures/projectDocuments'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
 import { StudioLayoutProvider } from '../../studio/layoutContext'
+import { StudioMultiplayerLabProvider } from '../../studio/multiplayer-lab'
 import { ClassicStage } from '../preview/ClassicStage'
 import { ClassicDock } from './ClassicDock'
 
@@ -660,5 +661,58 @@ describe('Meus testes no Python (proposta aprovada em 20/11/2026)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Editar' }))
     fireEvent.click(screen.getByRole('button', { name: 'Testar uma função' }))
     expect(screen.getByLabelText('A função')).toBeTruthy()
+  })
+})
+
+describe('a aba Quatro jogadores (laboratório do Multiplayer, só a equipe)', () => {
+  function withMultiplayer(stores: ReturnType<typeof setup>['stores']) {
+    const project = stores.project.getState().project
+    if (!project) throw new Error('Projeto ausente.')
+    stores.project.setState({
+      project: {
+        ...project,
+        installedExtensions: [
+          { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+          { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+        ],
+      },
+    })
+  }
+  const tabNames = () => screen.getAllByRole('tab').map((tab) => tab.textContent)
+
+  it('não aparece sem o laboratório, mesmo com o Multiplayer instalado', () => {
+    const { stores, wrap } = setup()
+    withMultiplayer(stores)
+    render(wrap(<ClassicDock />))
+    expect(tabNames().includes('Quatro jogadores')).toBe(false)
+  })
+
+  it('não aparece no laboratório quando o projeto não tem o Multiplayer', () => {
+    const { wrap } = setup()
+    render(
+      wrap(
+        <StudioMultiplayerLabProvider value>
+          <ClassicDock />
+        </StudioMultiplayerLabProvider>,
+      ),
+    )
+    expect(tabNames().includes('Quatro jogadores')).toBe(false)
+  })
+
+  it('no laboratório com o Multiplayer, abre o painel das quatro telas', async () => {
+    const { stores, wrap } = setup()
+    withMultiplayer(stores)
+    render(
+      wrap(
+        <StudioMultiplayerLabProvider value>
+          <ClassicDock />
+        </StudioMultiplayerLabProvider>,
+      ),
+    )
+    expect(tabNames().at(-1)).toBe('Quatro jogadores')
+    fireEvent.click(screen.getByRole('tab', { name: 'Quatro jogadores' }))
+    const open = await screen.findByRole('button', { name: 'Abrir as quatro telas' })
+    expect(open.hasAttribute('disabled')).toBe(false)
+    expect(screen.getByText(/Só a equipe vê este teste/)).toBeTruthy()
   })
 })

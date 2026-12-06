@@ -68,7 +68,7 @@ export class DrizzleNativeOwnPersonaRepository implements NativeOwnPersonaStore 
           and subject_id=${owner.userId}::uuid) as anchored`)
     if (!state || state.divergent || (state.historical && !state.anchored))
       throw new LearningSubjectClassificationRequiredError()
-    await qualifyCreationSubjectGeneration(tx, context, write, budget)
+    await qualifyCreationSubjectGeneration(tx, context, write, budget, 'persona')
   }
 
   private async run<T>(

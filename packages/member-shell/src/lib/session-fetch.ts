@@ -11,6 +11,16 @@ export function pageSessionId(): string | null {
   return documentSessionId
 }
 
+/**
+ * Só para testes: o bun roda todos os arquivos no mesmo processo, com o MESMO documento. A prova
+ * guardada no teste que declarou a meta (e já a tirou) seguia valendo nos seguintes: o cabeçalho
+ * saía com a sessão de outro teste e, de volta a `about:blank`, o `new URL` do caminho relativo
+ * quebrava todo `sessionFetch` (run 47655861472). Volta ao estado de um documento recém-aberto.
+ */
+export function resetPageSessionIdForTests(): void {
+  documentSessionId = undefined
+}
+
 /** C2: o BFF do player comum no tablet da escola (a sessão do crachá). */
 export const SCHOOL_LESSON_API_BASE = '/api/escola/membros'
 /** Os BFFs do player que um documento pode declarar. */

@@ -30,6 +30,7 @@ function setup() {
     journeyCalls: number
     role: UserRole
     expireInFacts: boolean
+    teamAccess: boolean
   } = {
     now: base,
     originCalls: 0,
@@ -40,6 +41,7 @@ function setup() {
     journeyCalls: 0,
     role: 'customer',
     expireInFacts: false,
+    teamAccess: false,
   }
   const clock = () => new Date(state.now)
   const course = (slug: string): Course => ({
@@ -187,6 +189,9 @@ function setup() {
             authorizationVersion: 3,
             family: { familyId, legacyAccountId: owner },
             financialOrigin: { kind: 'family_legacy', familyId, accountId: owner },
+            ...(state.teamAccess
+              ? { teamAccess: { accountId: authorizer, role: 'admin' as const, userVersion: 2 } }
+              : {}),
             checkedAt: clock().toISOString(),
             validUntil: new Date(base + 2000).toISOString(),
           }
@@ -305,6 +310,28 @@ test('janela da coleção não renasce por curso nem depois da leitura dos fatos
   )
   expect(f.state.originCalls).toBe(1)
   expect(f.state.factsCalls).toBe(1)
+})
+
+test('coleção administrativa na Study lista cursos reais com fatos do perfil e sem compra persistida', async () => {
+  const f = setup()
+  f.state.teamAccess = true
+  f.grants.splice(0)
+  const view = await f.service.list(f.request, 'kids')
+  expect(view.viewMode).toBe('study')
+  expect(view.courses).toHaveLength(2)
+  expect(view.courses.map((course) => course.courseSlug)).toEqual(
+    f.courses.map((course) => course.slug),
+  )
+  expect(
+    view.courses.every((course) => 'accessReason' in course && course.accessReason === 'staff'),
+  ).toBe(true)
+  expect(f.state.entitlementCalls).toHaveLength(0)
+  expect(f.state.journeyCalls).toBe(0)
+  expect(f.state.factsCalls).toBe(1)
+  expect(f.factsContext()).toMatchObject({
+    kind: 'learner_profile',
+    scope: { identity: { profileId: f.profileId } },
+  })
 })
 test('equipe atual recebe só metadados, sem consultar matrícula, Jornada ou fatos; papel JWT sozinho não cria prévia', async () => {
   const f = setup(),

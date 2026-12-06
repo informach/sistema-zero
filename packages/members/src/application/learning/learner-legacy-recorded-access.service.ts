@@ -6,7 +6,7 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
 import { CourseJourneyLockedError } from '../../domain/course/course.errors'
-import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
+import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { independentCourseAccessReason } from '../../domain/entitlement/independent-course-access'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
@@ -44,14 +44,27 @@ export class LearnerLegacyRecordedAccessService {
     const captured = captureLearningStorageWindow(input, this.deps.clock),
       origin = await resolveRecordedLearningOrigin(captured, this.deps.origin),
       accountId = origin.accountId,
-      active = accountId
-        ? await this.deps.entitlements.listActiveByUser(accountId, new Date(origin.assertCurrent()))
-        : []
+      active = origin.teamAccess
+        ? [
+            EntitlementAggregate.virtualAllCourses(
+              origin.teamAccess.accountId,
+              new Date(origin.assertCurrent()),
+              'kids',
+            ),
+          ]
+        : accountId
+          ? await this.deps.entitlements.listActiveByUser(
+              accountId,
+              new Date(origin.assertCurrent()),
+            )
+          : []
     origin.assertCurrent()
     const expected = new Map(active.map((item) => [item.id, item.toSnapshot()]))
     const profileId = origin.context.scope.identity.profileId
-    const inventory = origin.allocationRequired ? this.deps.positive?.inventory : undefined
-    if (origin.allocationRequired && !inventory) throw new LearningIdentityUnavailableError()
+    const inventory =
+      origin.allocationRequired && !origin.teamAccess ? this.deps.positive?.inventory : undefined
+    if (origin.allocationRequired && !origin.teamAccess && !inventory)
+      throw new LearningIdentityUnavailableError()
     const evidence = inventory ? await inventory.profileEvidence(profileId) : null
     origin.assertCurrent()
     const selectedLicenses = new Map<
@@ -70,7 +83,7 @@ export class LearnerLegacyRecordedAccessService {
     for (const item of active) {
       const state = item.toSnapshot()
       if (
-        state.userId !== accountId ||
+        state.userId !== (origin.teamAccess?.accountId ?? accountId) ||
         state.status !== 'active' ||
         state.revokedAt ||
         !item.isActiveAt(new Date(origin.assertCurrent()))
@@ -80,6 +93,7 @@ export class LearnerLegacyRecordedAccessService {
     return {
       active,
       accountId,
+      teamAccess: origin.teamAccess,
       context: origin.context,
       assertCurrent: origin.assertCurrent,
       observe: (courseId: string, allowed: boolean) =>
@@ -117,6 +131,11 @@ export class LearnerLegacyRecordedAccessService {
         : {}),
       verify: async (selected: readonly EntitlementAggregate[]) => {
         origin.assertCurrent()
+        if (origin.teamAccess) {
+          if (selected.some((item) => item !== active[0]))
+            throw new LearningIdentityUnavailableError()
+          return
+        }
         if (inventory) {
           const latest = await inventory.profileEvidence(profileId)
           origin.assertCurrent()
@@ -193,6 +212,35 @@ export class LearnerLegacyRecordedAccessService {
       this.deps.shadow.observeRecordedCourse(profileId, course.id, false, action)
       throw new AccessDeniedError()
     }
+    if (origin.teamAccess) {
+      const catalogue = await this.deps.courses.findCourseById(course.id)
+      assertCurrent()
+      if (!catalogue || catalogue.version !== course.version)
+        throw new LearningIdentityUnavailableError()
+      this.deps.shadow.observeRecordedCourse(profileId, course.id, true, action)
+      return {
+        course,
+        entitlement: EntitlementAggregate.virtualAllCourses(
+          origin.teamAccess.accountId,
+          new Date(assertCurrent()),
+          'kids',
+        ),
+        license: null,
+        accessReason: 'staff' as const,
+        teamAccess: origin.teamAccess,
+        curriculum: undefined,
+        checkedAt: current.started.toISOString(),
+        validUntil: new Date(deadline).toISOString(),
+        assertCurrent,
+        context: LearningStorageContextSchema.parse({
+          ...context,
+          executionWindow: {
+            checkedAt: current.started.toISOString(),
+            validUntil: new Date(deadline).toISOString(),
+          },
+        }),
+      }
+    }
     if (origin.allocationRequired) {
       const license = await readProfileRecordedLicense(
         this.deps.positive,
@@ -224,6 +272,7 @@ export class LearnerLegacyRecordedAccessService {
         course,
         entitlement: null,
         license,
+        teamAccess: null,
         accessReason: direct ? ('profile-license' as const) : ('journey' as const),
         curriculum: state.courseContexts.get(course.id),
         checkedAt,
@@ -299,6 +348,7 @@ export class LearnerLegacyRecordedAccessService {
       course,
       entitlement: latest,
       license: null,
+      teamAccess: null,
       accessReason: direct ?? ('journey' as const),
       curriculum: state.courseContexts.get(course.id),
       checkedAt,

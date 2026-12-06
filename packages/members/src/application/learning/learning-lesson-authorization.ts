@@ -164,7 +164,7 @@ export class LearningLessonAuthorization {
         const access = await this.deps.recorded.read(context, course, action)
         access.assertCurrent()
         grantDeadline = Math.min(grantDeadline, Date.parse(access.validUntil))
-        if (access.entitlement) {
+        if (access.entitlement && !access.teamAccess) {
           const source = access.entitlement.toSnapshot()
           commerceAccessSource = {
             entitlementId: source.id,

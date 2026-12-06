@@ -31,6 +31,7 @@ import { useSettingsStore } from '../../state/settingsStore'
 import { useStudioConfig } from '../../studio/config'
 import { useStudioExamplesVisible } from '../../studio/examples-visibility'
 import { useT } from '../../studio/i18n'
+import { useStudioMultiplayerLab } from '../../studio/multiplayer-lab'
 import { renderLessonMarkdown } from '../layout/lessonMarkdown'
 
 export interface ExtensionsPanelProps {
@@ -53,6 +54,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
   // Exemplos prontos são material de teste do admin (podem estar desatualizados):
   // só aparecem quando o host libera (playground). Ver examples-visibility.ts.
   const showExamples = useStudioExamplesVisible()
+  const multiplayerLab = useStudioMultiplayerLab()
   const [pendingRemoval, setPendingRemoval] = useState<{ id: string; count: number } | null>(null)
   // "📖 Saiba mais": o resumo do manifest abre na hora; extensões grandes
   // substituem pelo manual lazy. UM aberto por vez mantém o modal curto.
@@ -288,9 +290,11 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
         )}
         <ul className="space-y-3">
           {OFFICIAL_CATALOG.filter((ext) =>
-            // Complemento oculto (Multiplayer): só aparece em projeto que já o declara.
+            // Complemento oculto (Multiplayer): só aparece em projeto que já o declara, ou no
+            // laboratório da equipe liberado pelo host.
             isOfferedInExtensionStore(ext, {
               installed: installedIds.has(ext.manifest.id),
+              unlistedAllowed: multiplayerLab && ext.manifest.id === 'multiplayer',
               allowedForProfile:
                 (learning.allowExtensions === undefined ||
                   learning.allowExtensions.includes(ext.manifest.id)) &&

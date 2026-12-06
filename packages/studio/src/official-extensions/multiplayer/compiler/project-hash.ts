@@ -1,23 +1,23 @@
-import { createHash } from 'node:crypto'
+import { sha256Hex } from '@sistemazero/core/security/sha256'
 
 /** Input has passed copyStudioProjectJson. Stream canonical JSON without recursive visual-cache traversal. */
 export function compilerProjectHash(project: unknown): string {
-  const digest = createHash('sha256')
+  const parts: string[] = []
   type Work = { text: string } | { value: unknown }
   const stack: Work[] = [{ value: project }]
   while (stack.length) {
     const item = stack.pop()!
     if ('text' in item) {
-      digest.update(item.text)
+      parts.push(item.text)
       continue
     }
     const value = item.value
     if (value === null || typeof value !== 'object') {
-      digest.update(JSON.stringify(value))
+      parts.push(JSON.stringify(value))
       continue
     }
     if (Array.isArray(value)) {
-      digest.update('[')
+      parts.push('[')
       stack.push({ text: ']' })
       for (let i = value.length - 1; i >= 0; i--) {
         stack.push({ value: value[i] })
@@ -41,7 +41,7 @@ export function compilerProjectHash(project: unknown): string {
         ...indexes.sort((a, b) => Number(a) - Number(b)),
         ...names.filter((key) => !indexed.has(key)),
       ]
-      digest.update('{')
+      parts.push('{')
       stack.push({ text: '}' })
       for (let i = keys.length - 1; i >= 0; i--) {
         const key = keys[i]!
@@ -52,5 +52,6 @@ export function compilerProjectHash(project: unknown): string {
       }
     }
   }
-  return digest.digest('hex')
+  // Mesmo texto que o fluxo incremental anterior; o SHA-256 portátil roda também no navegador.
+  return sha256Hex(new TextEncoder().encode(parts.join('')))
 }

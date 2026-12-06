@@ -60,6 +60,7 @@ jobs:
       - name: Conferir fonte, build, lock e ABI antes de distribuir aos testes
         run: |
           bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+          bun --no-env-file scripts/multiplayer/committed-kernel.ts
           bun --no-env-file test scripts/ci/multiplayer-kernel.test.ts scripts/multiplayer/qualified-kernel.test.ts
       - uses: actions/upload-artifact@v4
         with:

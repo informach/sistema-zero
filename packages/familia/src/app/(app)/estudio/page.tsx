@@ -49,6 +49,7 @@ export default async function StudioPage({
       pintaOwned={state.access.pinta === true && state.journey.capabilities.includes('pinta')}
       moldaOwned={state.access.molda === true && state.journey.capabilities.includes('molda')}
       showExamples={isPrivilegedRole(state.session.role)}
+      multiplayerLab={isPrivilegedRole(state.session.role)}
       exampleFilesBaseUrl={studioExampleFilesBase()}
       showPythonCreation={state.showPythonCreation}
     />

@@ -163,11 +163,7 @@ export async function runEscolaScreenBrowser(options, verify) {
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 1000 })
         await assertKidsBrowserFonts(page)
-        assert.equal(
-          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-          true,
-          `rolagem lateral em ${name} com ${width}px`,
-        )
+        await assertNoSideScroll(page, `rolagem lateral em ${name} com ${width}px`)
         await page.screenshot({
           path: join(artifacts, `${name}-${width}.png`),
           fullPage: true,
@@ -193,6 +189,72 @@ export async function runEscolaScreenBrowser(options, verify) {
     assert.equal(basename(temp).startsWith('sz-escola-tela-'), true)
     rmSync(temp, { recursive: true, force: true })
   }
+}
+
+/**
+ * A página não rola para o lado. Quando rola, a falha diz QUEM passou da tela: a largura da página e
+ * até seis elementos, em ordem do documento, cuja borda direita vai além da janela sem um contêiner
+ * que recorte e caiba na janela (molde: `familia/tests/fixtures/school-family-data.mjs`). O
+ * absoluto só é recortado pelos contêineres do bloco de contenção dele para cima: é o caso do
+ * `escola-sr` dentro de uma tabela que rola sem `position: relative`.
+ */
+async function assertNoSideScroll(page, what) {
+  const report = await page.evaluate(() => {
+    const viewport = window.innerWidth,
+      scrollWidth = document.documentElement.scrollWidth
+    if (scrollWidth <= viewport) return null
+    const held = (element) => {
+      const style = getComputedStyle(element)
+      if (style.position === 'fixed') return false
+      let free = style.position === 'absolute'
+      const containing = free ? element.offsetParent : null
+      for (
+        let node = element.parentElement;
+        node && node !== document.body;
+        node = node.parentElement
+      ) {
+        if (node === containing) free = false
+        if (
+          !free &&
+          getComputedStyle(node).overflowX !== 'visible' &&
+          node.getBoundingClientRect().right <= viewport + 0.5
+        )
+          return true
+      }
+      return false
+    }
+    const describe = (element) => {
+      const box = element.getBoundingClientRect(),
+        classes = [...element.classList].slice(0, 4).join('.'),
+        text = (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40)
+      return `${element.tagName.toLowerCase()}${classes ? `.${classes}` : ''} (largura ${Math.round(box.width)}, até ${Math.round(box.right)} px${text ? `, "${text}"` : ''})`
+    }
+    const loose = [],
+      clipped = []
+    for (const element of document.body.querySelectorAll('*')) {
+      const box = element.getBoundingClientRect()
+      if (box.width === 0 || box.right <= viewport + 0.5) continue
+      if (!held(element)) loose.push(describe(element))
+      else if (clipped.length < 6) clipped.push(describe(element))
+      if (loose.length === 6) break
+    }
+    return {
+      scrollWidth,
+      viewport,
+      wider: loose.length
+        ? loose.join('; ')
+        : clipped.length
+          ? `só os de dentro de um contêiner que recorta: ${clipped.join('; ')}`
+          : 'nenhum elemento visível (confira margens e transformações)',
+    }
+  })
+  assert.equal(
+    report,
+    null,
+    report
+      ? `${what}: a página tem ${report.scrollWidth} px numa janela de ${report.viewport} px. Passam da tela: ${report.wider}`
+      : what,
+  )
 }
 
 /** O corpo JSON do pedido do navegador. */

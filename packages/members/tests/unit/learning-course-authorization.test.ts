@@ -6,12 +6,15 @@ import {
   LearningCourseAuthorization,
   type LearningCourseRequest,
 } from '../../src/application/learning/learning-course-authorization'
+import { LearningLessonAuthorization } from '../../src/application/learning/learning-lesson-authorization'
+import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
 import { decideCurrentAccess } from '../../src/domain/access-rights/access-decision'
 import type { GrantEvidence } from '../../src/domain/access-rights/access-facts'
 import type { Course } from '../../src/domain/course/course'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import { InMemoryCourseRepository } from '../fakes/in-memory'
 
 function setup() {
   const base = Date.parse('2026-12-02T12:00:00Z'),
@@ -211,6 +214,21 @@ function setup() {
   }
 }
 
+function allowCurrentTeamStudy(h: ReturnType<typeof setup>) {
+  h.deps.recorded.read = async (context, course) => ({
+    course,
+    license: null,
+    entitlement: EntitlementAggregate.virtualAllCourses(h.accountId, new Date(h.base), 'kids'),
+    teamAccess: { accountId: h.accountId, role: 'admin', userVersion: 1 },
+    accessReason: 'staff',
+    curriculum: undefined,
+    context,
+    checkedAt: new Date(h.base).toISOString(),
+    validUntil: new Date(h.base + 1000).toISOString(),
+    assertCurrent: () => h.base,
+  })
+}
+
 test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre curso e matrícula factual conserva prazo', async () => {
   const h = setup()
   await expect(
@@ -233,6 +251,7 @@ test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre
       ...source,
       license: null,
       accessReason: 'journey',
+      teamAccess: null,
       curriculum: undefined,
       context,
       checkedAt: new Date(h.base).toISOString(),
@@ -245,6 +264,69 @@ test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre
   expect(result.access.expiresAt).toBe('2027-12-02T00:00:00.000Z')
   expect(result.context?.executionWindow?.validUntil).toBe('2026-12-02T12:00:02.000Z')
 })
+test('papel da equipe na Study não transforma o perfil em prévia nem substitui a prova atual', async () => {
+  const h = setup()
+  h.request.actor.privileged = true
+  // The real issuer preserves the admin role in a Study token. It has no regular SID.
+  h.deps.preview.read = async () => {
+    throw new Error('Study não é prévia da equipe.')
+  }
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+  allowCurrentTeamStudy(h)
+  const result = await h.service().course(h.request, { kind: 'slug', slug: 'curso' })
+  expect(result.mode).toBe('study')
+  expect(result.context).toMatchObject({
+    kind: 'learner_profile',
+    scope: { identity: { profileId: h.profileId } },
+  })
+  expect(result.commerceAccessSource).toBeNull()
+  expect(result.access.expiresAt).toBeNull()
+  expect(result.window.validUntil).toBe(new Date(h.base + 1000).toISOString())
+  expect(h.legacyCalls()).toBe(0)
+})
+
+test('aula na Study da equipe mantém o aprendiz sem inventar uma origem comercial', async () => {
+  const h = setup(),
+    courses = new InMemoryCourseRepository(),
+    lessonId = randomUUID()
+  courses.courses.push(h.course)
+  courses.lessons.push({
+    id: lessonId,
+    courseId: h.course.id,
+    moduleId: randomUUID(),
+    slug: 'aula',
+    title: 'Aula',
+    sortOrder: 0,
+    estimatedMinutes: null,
+    isPublished: true,
+  })
+  allowCurrentTeamStudy(h)
+  const authorization = new LearningLessonAuthorization({
+    ...h.deps,
+    courses,
+    own: new LearningOwnIdentityService({
+      regular: h.deps.regular,
+      parent: h.deps.parent,
+      clock: h.deps.clock,
+    }),
+    legacy: h.deps.legacy,
+  })
+  const result = await authorization.lesson(
+    { ...h.request.actor, privileged: true },
+    h.request.storage,
+    lessonId,
+  )
+  expect(result.privileged).toBe(false)
+  expect(result.context).toMatchObject({
+    kind: 'learner_profile',
+    scope: { identity: { profileId: h.profileId } },
+  })
+  expect(result.commerceAccessSource).toBeNull()
+  expect(h.legacyCalls()).toBe(0)
+})
+
 test('Journey não abre oficina ao vivo e assento não substitui grant positivo', async () => {
   const h = setup()
   h.course.modality = 'live'
@@ -383,6 +465,7 @@ test('execução da Jornada usa a decisão da aula e conserva a origem instituci
       ...source,
       license: null,
       accessReason: 'journey',
+      teamAccess: null,
       curriculum: undefined,
       context,
       checkedAt: new Date(h.base).toISOString(),

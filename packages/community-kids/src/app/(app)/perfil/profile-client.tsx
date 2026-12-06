@@ -11,7 +11,7 @@ import type { ProfileView, StudentLevelView } from '@/lib/types'
 import { LearnerProfileForm } from './learner-profile-form'
 
 /** Por que o "Meu perfil" não mostra posição (lote 12), além de "ainda sem XP". */
-export type RankingOff = 'not-in-plan' | 'hidden-by-parent'
+export type RankingOff = 'not-in-plan' | 'hidden-by-parent' | 'unavailable'
 
 /** Colocação no ranking kids (XP) — `null` = gamificação indisponível (esconde a linha). */
 export interface RankingInfo {
@@ -160,6 +160,8 @@ function IdentityCard({
                 <span className="sz-display text-sm">{ranking.position}º lugar</span> no ranking
                 {ranking.totalStudents ? ` de ${ranking.totalStudents}` : ''}
               </span>
+            ) : rankingOff === 'unavailable' ? (
+              <span className="text-muted-foreground text-sm">Posição indisponível agora</span>
             ) : rankingOff === 'not-in-plan' ? (
               // Fora do acesso desta conta (lote 12): o convite a praticar mentiria.
               <span>O ranking geral não faz parte deste espaço</span>

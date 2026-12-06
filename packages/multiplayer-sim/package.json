@@ -9,7 +9,8 @@
     "./bindings": "./src/bindings.ts",
     "./session": "./src/session.ts",
     "./prediction": "./src/prediction.ts",
-    "./recipient": "./src/recipient.ts"
+    "./recipient": "./src/recipient.ts",
+    "./committed-kernel": "./src/committedKernel.ts"
   },
   "scripts": {
     "test": "bun test",

@@ -1,0 +1,357 @@
+/**
+ * A sessão do laboratório do Multiplayer no editor: quatro participações do projeto SALVO numa
+ * sala local (o kernel real num Worker), cada uma no documento que a prévia monta. Segue a bancada
+ * de navegador `e2e/fixtures/multiplayer-editor-four`, agora presa ao editor de verdade:
+ *
+ * - a primeira preparação compila as regras do snapshot gravado e abre a sala; as outras três
+ *   conferem que o snapshot é o mesmo (fontes iguais) antes de entrar;
+ * - trocar de projeto ou mudar as fontes depois de começar encerra a partida (`changed`);
+ * - parar, recomeçar e falhar revogam as execuções pela sala e removem os quadros.
+ *
+ * Nada aqui é gravado no projeto. O DOM (quadros e ponte) fica com quem hospeda (`mount`).
+ */
+import type { RulesArtifact } from '@sistemazero/core/multiplayer'
+import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
+import type {
+  PreviewDocumentFactory,
+  PreviewDocumentRequest,
+} from '../../../state/previewDocumentFactory'
+import type {
+  createLocalMultiplayerExecution,
+  LocalMultiplayerExecution,
+} from '../bridge/localExecution'
+import { createRoomClock, type RoomClock } from '../simulator/clock'
+import type { LocalRoomClient } from '../simulator/roomClient'
+import type { RoomSnapshot } from '../simulator/roomProtocol'
+import { simulatorControls } from '../simulator/rulesControls'
+import type { LocalRoomConfig, PlayerSlot } from '../simulator/types'
+import { LabProblem, labAppearance, labSourceKey, labSupport } from './labInputs'
+
+export const LAB_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
+
+export type LabPhase =
+  | 'idle'
+  | 'preparing'
+  | 'playing'
+  | 'pausing'
+  | 'paused'
+  | 'resuming'
+  | 'restarting'
+  | 'stopped'
+  | 'failed'
+
+export interface LabState {
+  readonly phase: LabPhase
+  readonly problem: LabProblem | null
+  readonly snapshot: RoomSnapshot | null
+}
+
+export interface LabCompiled {
+  readonly rules: RulesArtifact
+  readonly declarationRules: unknown
+  readonly rulesHash: string
+}
+
+type LabProject = Parameters<typeof labSourceKey>[0] & {
+  readonly id: string
+  readonly kind?: string
+  readonly programmingLanguage?: string
+  readonly installedExtensions?: readonly { readonly id: string }[]
+}
+
+export interface LabSessionDeps {
+  /** A fábrica do documento da prévia montada (`stores.previewDocument.get`). */
+  readonly factory: () => PreviewDocumentFactory | null
+  readonly currentProject: () => LabProject | null
+  readonly subscribeProject: (listener: () => void) => () => void
+  readonly loadKernel: (signal: AbortSignal) => Promise<{ bytes: Uint8Array; hash: string }>
+  readonly compile: (
+    project: unknown,
+    kernelHash: string,
+    signal: AbortSignal,
+  ) => Promise<LabCompiled>
+  readonly openRoom: (config: LocalRoomConfig) => Promise<LocalRoomClient>
+  readonly createExecution: typeof createLocalMultiplayerExecution
+  /** Põe o documento num quadro, liga a ponte e anexa à execução. Resolve com a ponte ligada. */
+  readonly mount: (
+    slot: PlayerSlot,
+    document: string,
+    execution: LocalMultiplayerExecution,
+  ) => Promise<void>
+  /** Remove todos os quadros. A execução já foi revogada quando é chamada. */
+  readonly unmount: () => void
+  readonly parentOrigin: string
+  readonly onChange: (state: LabState) => void
+}
+
+export interface LabSession {
+  readonly state: LabState
+  start(): Promise<void>
+  pause(): Promise<void>
+  resume(): Promise<void>
+  restart(): Promise<void>
+  stop(): Promise<void>
+}
+
+export function createLabSession(deps: LabSessionDeps): LabSession {
+  let state: LabState = { phase: 'idle', problem: null, snapshot: null }
+  let lifetime: AbortController | null = null
+  let room: LocalRoomClient | null = null
+  let clock: RoomClock | null = null
+  let compiled: LabCompiled | null = null
+  let sourceKey: string | null = null
+  /** A mesma chave, tirada do projeto da store no momento em que a partida conferiu as fontes. */
+  let storeKey: string | null = null
+  let projectId: string | null = null
+  let kernel: { bytes: Uint8Array; hash: string } | null = null
+  let runs: LocalMultiplayerExecution[] = []
+  let slotControllers: AbortController[] = []
+  let unsubscribeProject: (() => void) | null = null
+  let unsubscribeRoom: (() => void) | null = null
+  let stopping: Promise<void> | null = null
+
+  function set(next: Partial<LabState>) {
+    state = { ...state, ...next }
+    deps.onChange(state)
+  }
+  // Cada operação troca a fase ANTES do primeiro await: um segundo clique encontra a fase de
+  // transição e é ignorado, em vez de pedir à sala uma troca que ela recusa.
+  const busy = () =>
+    state.phase === 'preparing' ||
+    state.phase === 'playing' ||
+    state.phase === 'pausing' ||
+    state.phase === 'paused' ||
+    state.phase === 'resuming' ||
+    state.phase === 'restarting'
+
+  function fail(error: unknown): Promise<void> {
+    if (state.phase === 'failed' || state.phase === 'stopped') return stopping ?? Promise.resolve()
+    const problem = error instanceof LabProblem ? error : new LabProblem('failed', String(error))
+    if (problem.code === 'failed' || problem.detail)
+      console.error('[multiplayer] o laboratório parou', error)
+    return teardown('failed', problem)
+  }
+
+  function watchProject() {
+    unsubscribeProject = deps.subscribeProject(() => {
+      if (!busy()) return
+      const project = deps.currentProject()
+      // Trocar de projeto revoga sempre; mudar as fontes revoga depois que a partida as conferiu.
+      // Compara a store com a store (o snapshot normalizado só se compara com outro normalizado).
+      if (!project || project.id !== projectId) void fail(new LabProblem('changed'))
+      else if (storeKey !== null && labSourceKey(project) !== storeKey)
+        void fail(new LabProblem('changed'))
+    })
+  }
+
+  async function openRoomFor(project: unknown, signal: AbortSignal) {
+    if (!kernel) throw new LabProblem('kernel')
+    const result = await deps.compile(project, kernel.hash, signal)
+    signal.throwIfAborted()
+    compiled = result
+    const opened = await deps.openRoom({ rules: result.rules, kernel, minimumPlayers: 2 })
+    // Encerrada enquanto a sala abria: o teardown não a conhecia, então o Worker é descartado aqui.
+    if (signal.aborted) {
+      await opened.dispose().catch((error) => console.error('[multiplayer]', error))
+      throw signal.reason
+    }
+    room = opened
+    for (const slot of LAB_SLOTS) await opened.join(slot)
+    await opened.start()
+    unsubscribeRoom = opened.subscribe((snapshot) => {
+      set({ snapshot })
+    })
+    return opened
+  }
+
+  function request(slot: PlayerSlot, controller: AbortController): PreviewDocumentRequest {
+    return {
+      parentOrigin: deps.parentOrigin,
+      transformScript: (source) => source,
+      trustedScripts: [],
+      multiplayer: {
+        signal: controller.signal,
+        async prepare(snapshot, signal) {
+          const normalized = await prepareEditableStudioProject(snapshot)
+          if (!normalized) throw new LabProblem('failed', 'O snapshot gravado não abriu.')
+          if (normalized.id !== projectId) throw new LabProblem('changed')
+          const support = labSupport(normalized)
+          if (!support.ok) throw new LabProblem(support.code)
+          const key = labSourceKey(normalized)
+          if (sourceKey === null) {
+            sourceKey = key
+            const stored = deps.currentProject()
+            storeKey = stored ? labSourceKey(stored) : null
+          } else if (key !== sourceKey) throw new LabProblem('changed')
+          const local = room ?? (await openRoomFor(normalized, signal))
+          if (!compiled) throw new LabProblem('failed', 'Regras ausentes.')
+          const execution = await deps.createExecution({
+            room: local,
+            slot,
+            rules: compiled.rules,
+            signal,
+          })
+          if (execution.context.rulesHash !== compiled.rulesHash) {
+            await execution.close('replaced')
+            throw new LabProblem('failed', 'O hash das regras da sala diverge do compilado.')
+          }
+          const controls = simulatorControls(compiled.rules)
+          return {
+            execution,
+            declarationRules: compiled.declarationRules,
+            appearance: labAppearance(compiled.rules),
+            controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
+          }
+        },
+      },
+    }
+  }
+
+  async function mountAll(signal: AbortSignal) {
+    for (const slot of LAB_SLOTS) {
+      signal.throwIfAborted()
+      const factory = deps.factory()
+      if (!factory) throw new LabProblem('loading')
+      const controller = new AbortController()
+      slotControllers.push(controller)
+      const result = await factory(request(slot, controller))
+      if ('unavailable' in result)
+        throw new LabProblem(result.unavailable === 'unsaved' ? 'unsaved' : 'loading')
+      if (!result.execution) throw new LabProblem('failed', 'A prévia recusou a participação.')
+      runs.push(result.execution)
+      signal.throwIfAborted()
+      await deps.mount(slot, result.document, result.execution)
+    }
+  }
+
+  function startClock(local: LocalRoomClient) {
+    clock?.stop()
+    clock = createRoomClock({
+      step: (ticks) => local.step(ticks),
+      onError: (error) => void fail(error),
+    })
+    clock.start()
+  }
+
+  async function retireRuns() {
+    for (const controller of slotControllers) controller.abort()
+    slotControllers = []
+    const old = runs
+    runs = []
+    await Promise.allSettled(old.map((run) => run.close('replaced')))
+    deps.unmount()
+  }
+
+  async function teardown(phase: 'stopped' | 'failed', problem: LabProblem | null) {
+    if (stopping) return stopping
+    stopping = (async () => {
+      clock?.stop()
+      clock = null
+      lifetime?.abort(problem ?? new LabProblem('changed'))
+      lifetime = null
+      unsubscribeProject?.()
+      unsubscribeProject = null
+      await retireRuns()
+      unsubscribeRoom?.()
+      unsubscribeRoom = null
+      const local = room
+      room = null
+      compiled = null
+      sourceKey = null
+      storeKey = null
+      if (local) await local.dispose().catch((error) => console.error('[multiplayer]', error))
+      set({ phase, problem, snapshot: null })
+    })()
+    try {
+      await stopping
+    } finally {
+      stopping = null
+    }
+  }
+
+  return {
+    get state() {
+      return state
+    },
+    async start() {
+      if (busy()) return
+      const project = deps.currentProject()
+      if (!project) return
+      const support = labSupport(project)
+      if (!support.ok) {
+        set({ phase: 'failed', problem: new LabProblem(support.code), snapshot: null })
+        return
+      }
+      projectId = project.id
+      lifetime = new AbortController()
+      const signal = lifetime.signal
+      set({ phase: 'preparing', problem: null, snapshot: null })
+      watchProject()
+      try {
+        kernel ??= await deps.loadKernel(signal)
+        await mountAll(signal)
+        signal.throwIfAborted()
+        if (!room) throw new LabProblem('failed', 'A sala não abriu.')
+        startClock(room)
+        set({ phase: 'playing' })
+      } catch (error) {
+        await fail(signal.aborted && !(error instanceof LabProblem) ? signal.reason : error)
+      }
+    },
+    async pause() {
+      const local = room
+      if (state.phase !== 'playing' || !local) return
+      set({ phase: 'pausing' })
+      clock?.stop()
+      try {
+        await local.step()
+        await local.pause()
+        set({ phase: 'paused' })
+      } catch (error) {
+        await fail(error)
+      }
+    },
+    async resume() {
+      const local = room
+      if (state.phase !== 'paused' || !local) return
+      set({ phase: 'resuming' })
+      try {
+        await local.resume()
+        startClock(local)
+        set({ phase: 'playing' })
+      } catch (error) {
+        await fail(error)
+      }
+    },
+    async restart() {
+      const local = room
+      if ((state.phase !== 'playing' && state.phase !== 'paused') || !local || !lifetime) return
+      const signal = lifetime.signal
+      const wasPaused = state.phase === 'paused'
+      set({ phase: 'restarting' })
+      clock?.stop()
+      try {
+        if (wasPaused) await local.resume()
+        await local.step()
+        const old = runs
+        await local.reset()
+        // A sala revoga as execuções antigas antes de qualquer limpeza manual.
+        const reasons = await Promise.all(old.map((run) => run.closed))
+        if (reasons.some((reason) => reason !== 'replaced'))
+          throw new LabProblem('failed', 'A sala não revogou todas as execuções antigas.')
+        await retireRuns()
+        await local.start()
+        await mountAll(signal)
+        signal.throwIfAborted()
+        startClock(local)
+        set({ phase: 'playing' })
+      } catch (error) {
+        await fail(error)
+      }
+    },
+    async stop() {
+      if (state.phase === 'idle' || state.phase === 'stopped' || state.phase === 'failed') return
+      await teardown('stopped', null)
+    },
+  }
+}

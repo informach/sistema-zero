@@ -53,7 +53,7 @@ await runEscolaScreenBrowser(
     await page.getByText('Bruno Tavares · no mural como Bruno T. · enviado em 09/03').waitFor()
     await page.getByText('O jogo mudou depois do envio. O aluno precisa mandar de novo.').waitFor()
     await page.getByRole('heading', { name: 'No mural' }).waitFor()
-    assert.equal(await page.getByRole('button', { name: 'Aprovar' }).count(), 2)
+    assert.equal(await page.getByRole('button', { name: 'Aprovar', exact: true }).count(), 2)
     assert.equal(await page.getByRole('button', { name: 'Tirar do mural' }).count(), 1)
     // Revisão do C4: o jogo que mudou só pode ser não aprovado; a lista diz que ele conta.
     await page.getByText('1 jogo desta lista mudou depois do envio.', { exact: false }).waitFor()
@@ -71,7 +71,7 @@ await runEscolaScreenBrowser(
 
     // Aprovar leva a versão que a professora vê.
     const farol = page.locator('.escola-row', { hasText: 'O farol que pisca' })
-    await farol.getByRole('button', { name: 'Aprovar' }).click()
+    await farol.getByRole('button', { name: 'Aprovar', exact: true }).click()
     await page.getByText('"O farol que pisca" está no mural da escola.').waitFor()
     assert.deepEqual(decisions.slice(0, 2), [
       {

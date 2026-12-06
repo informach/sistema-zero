@@ -76,6 +76,7 @@ export function StudioFullClient({
   challenge = null,
   tier,
   showExamples = false,
+  multiplayerLab = false,
   exampleFilesBaseUrl,
   showPythonCreation = false,
   zappyEnabled = false,
@@ -107,6 +108,8 @@ export function StudioFullClient({
    * o cliente segue sem exemplos. Default `false`.
    */
   showExamples?: boolean
+  /** Laboratório do Multiplayer, só para a equipe interna (a página deriva de `session.role`). */
+  multiplayerLab?: boolean
   /**
    * Onde a galeria busca os arquivos dos exemplos GRANDES (o jogo E), do mesmo domínio
    * (`studioExampleFilesBase()` do servidor). Sem ele, esses cards não aparecem.
@@ -878,6 +881,7 @@ export function StudioFullClient({
               theme={studioTheme}
               tier={tier}
               showExamples={showExamples}
+              multiplayerLab={multiplayerLab}
               professional={proAvailable && tier.canPromoteToPro}
               taskSession={taskSession}
               pintaLibrary={pintaLibrary}

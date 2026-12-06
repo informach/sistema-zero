@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { awaitWithSignal } from '@sistemazero/core/http/await-with-signal'
 import {
@@ -13,6 +12,7 @@ import {
   type RulesArtifact,
   validateRules,
 } from '@sistemazero/core/multiplayer'
+import { sha256Hex } from '@sistemazero/core/security/sha256'
 import {
   type StudioProjectDocument,
   StudioProjectDocumentSchema,
@@ -21,7 +21,10 @@ import {
   copyStudioProjectJson,
   STUDIO_PROJECT_JSON_LIMITS,
 } from '@sistemazero/core/studio/project-json'
-import { type ServerPythonParser, ServerPythonSyntaxError } from '../../../python/language/server'
+import {
+  type ServerPythonParser,
+  ServerPythonSyntaxError,
+} from '../../../python/language/serverSyntaxError'
 import { type World3dPublishedMap, withWorld3dMap } from '../../world-3d/multiplayerMap'
 import type {
   World3dCollisionMapExport,
@@ -63,7 +66,10 @@ export type CompileResult =
 const compiledHere = new WeakSet<object>()
 const compiledWorlds = new WeakMap<object, World3dPublishedMap>()
 const compiledDeclarations = new WeakMap<object, string>()
-const hash = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
+const utf8 = new TextEncoder()
+// SHA-256 portátil do Core: o mesmo resultado do node:crypto, também no navegador do editor.
+const hash = (value: string | Uint8Array) =>
+  sha256Hex(typeof value === 'string' ? utf8.encode(value) : value)
 function projectHash(project: StudioProjectDocument) {
   return compilerProjectHash(project)
 }
@@ -85,7 +91,8 @@ function sources(project: StudioProjectDocument) {
   )
   if (
     selected.length > compilerLimits.files ||
-    selected.reduce((n, [, text]) => n + Buffer.byteLength(text), 0) > compilerLimits.sourceBytes
+    selected.reduce((n, [, text]) => n + utf8.encode(text).byteLength, 0) >
+      compilerLimits.sourceBytes
   )
     throw new CompilerProblem('O projeto excede o limite de análise Multiplayer.')
   return selected.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))

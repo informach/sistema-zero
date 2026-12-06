@@ -229,7 +229,9 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
     )
     const { course: page } = await import('../../member-shell/tests/browser/lesson-parity-data')
     const data = await import('./fixtures/school-origin-lesson-data.mjs')
-    const { pageSessionId } = await import('@sistemazero/member-shell/lib/session-fetch')
+    const { resetPageSessionIdForTests } = await import(
+      '@sistemazero/member-shell/lib/session-fetch'
+    )
     const SESSAO = '44444444-cccc-4444-8444-444444444444'
     const draft = `/api/aulas/${data.AULA}/rascunhos/lesson-pinta/${data.BLOCO_PINTA}`
     const seen: { url: string; method: string; session: string | null; viewer: string | null }[] =
@@ -253,7 +255,9 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
     )
     // A página de casa tem endereço de verdade (o `sessionFetch` resolve o caminho contra ele) e
     // declara a sessão do perfil (a mesma meta da prova de navegador); o rascunho local do Pinta
-    // vive no IndexedDB (aqui, o de mentira). Tudo volta ao fim.
+    // vive no IndexedDB (aqui, o de mentira). Tudo volta ao fim, inclusive a prova que o
+    // `sessionFetch` guarda na primeira leitura: ela começa e termina como num documento novo
+    // (esquecida, ela assinava os pedidos dos arquivos seguintes, run 47655861472).
     const happy = (window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM,
       previousUrl = location.href
     happy.setURL(`http://kids.test/cursos/${page.slug}/aulas/${data.AULA}`)
@@ -261,6 +265,7 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
     meta.name = 'sz-session'
     meta.content = SESSAO
     document.head.append(meta)
+    resetPageSessionIdForTests()
     const idb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB'),
       keyRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange')
     Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
@@ -294,9 +299,8 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
         { timeout: 10_000 },
       )
       const read = seen.find((call) => call.url === draft && call.method === 'GET')
-      // A prova da página é a sessão que o documento declarou (o `sessionFetch` a guarda na
-      // primeira leitura; noutro arquivo do mesmo processo ela pode ter sido outra meta).
-      expect(read?.session === pageSessionId() && read?.session !== null).toBe(true)
+      // A prova da página é a sessão que o documento declarou.
+      expect(read?.session).toBe(SESSAO)
       expect(read?.viewer).toBe(data.PERFIL)
       expect(
         seen.some(
@@ -305,6 +309,7 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
       ).toBe(false)
     } finally {
       meta.remove()
+      resetPageSessionIdForTests()
       happy.setURL(previousUrl)
       if (idb) Object.defineProperty(globalThis, 'indexedDB', idb)
       else Reflect.deleteProperty(globalThis, 'indexedDB')

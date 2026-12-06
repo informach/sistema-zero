@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: cdcb7ee70f7375f8f763ad2960a92215dd218b12c81af49bacb211be12c528de
+ * Fontes SHA-256: 493e882eec7b94829bbf1643f8178edfddc1cfe0efa36b79533a436ba2bb286a
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -436,6 +436,8 @@
     padding: 14px 16px;
     font-size: 15px;
     background: var(--sz-escola-page);
+    /* O recado repete o e-mail digitado ("Convite enviado para ..."): quebra no celular. */
+    overflow-wrap: anywhere;
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-alert[data-tone="error"] {
     background: var(--sz-escola-cta-surface);
@@ -714,7 +716,12 @@
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-link[data-tone="danger"] {
     color: var(--sz-escola-danger);
   }
+  /* `position: relative`: quem rola a tabela é também o bloco de contenção do que é absoluto lá
+     dentro (o `escola-sr` do cabeçalho "O que fazer"). Sem isso, a etiqueta de 1 px fica na posição
+     estática, à direita da tabela que passa do cartão, escapa do recorte e alarga a página inteira
+     no celular (G6 Equipe a 390 px). */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-scroll {
+    position: relative;
     overflow-x: auto;
     max-width: 100%;
   }

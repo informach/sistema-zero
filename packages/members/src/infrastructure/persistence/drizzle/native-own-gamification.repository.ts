@@ -53,6 +53,7 @@ import { readNativeOwnMissionFacts } from './native-own-mission-facts'
 import { readParentControls } from './parent-controls.repository'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { courses } from './schema'
+import { requireSubjectDomainOriginOn } from './subject-domain-origin'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -99,7 +100,14 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         (exists(select 1 from own_events) and not exists(select 1 from own_profile)) as orphaned`)
     if (!row || row.divergent || row.orphaned || (row.historical && !row.anchored))
       throw new LearningSubjectClassificationRequiredError()
-    await qualifyCreationSubjectGeneration(tx, context, write, budget)
+    const reviewed = await qualifyCreationSubjectGeneration(
+      tx,
+      context,
+      write,
+      budget,
+      'gamification',
+    )
+    if (reviewed) await requireSubjectDomainOriginOn(tx, context, 'curriculum', budget)
   }
   private async run<T>(
     context: LearningCreationContext,
@@ -161,7 +169,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
       ),
     }
   }
-  me(context: LearningCreationContext) {
+  me(context: LearningCreationContext, presentation?: 'kids' | 'adult') {
     // A leitura adulta já congela conquistas/piso; conserva essa operação na mesma TX qualificada.
     return this.run(context, context.identity.kind === 'adult_account', async (tx, budget) => {
       const owner = learningSubjectCoordinates(context.identity),
@@ -196,10 +204,17 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
             },
           },
         )
-      return reader.execute(owner.userId, owner.accountId, {
+      const result = await reader.execute(owner.userId, owner.accountId, {
         audience,
         privileged: context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
       })
+      if (
+        presentation === 'kids' &&
+        context.identity.kind === 'adult_account' &&
+        isTeamRole(context.currentRole)
+      )
+        return { ...result, kidsPreview: await journeys.kids.staffPreview() }
+      return result
     })
   }
   vacation(context: LearningCreationContext, from: string | null, to: string | null) {

@@ -39,7 +39,7 @@ await runEscolaScreenBrowser(
       .getByRole('alert')
       .getByText('O plano já tem os 4 professores que cabem.', { exact: false })
       .waitFor()
-    await page.getByLabel('Função').selectOption('coordenacao')
+    await page.getByLabel('Função', { exact: true }).selectOption('coordenacao')
     await page.getByRole('button', { name: 'Enviar convite' }).click()
     await page.getByText('Convite enviado para novo.professor@ipeamarelo.edu.br.').waitFor()
     assert.deepEqual(posts.at(-1), {

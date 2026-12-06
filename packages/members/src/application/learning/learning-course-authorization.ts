@@ -114,7 +114,9 @@ export class LearningCourseAuthorization {
     )
       throw new CourseNotFoundError()
     assertCurrent()
-    if (actor.privileged) {
+    // Study tokens deliberately retain the team's role. Only a regular SID requests
+    // content preview; a Study must keep its profile and prove current access below.
+    if (actor.privileged && actor.regularSessionId !== undefined) {
       if (actor.userId !== actor.accountId || actor.parentSessionId) throw new AccessDeniedError()
       const sessionId = IdentityUuidSchema.parse(actor.regularSessionId),
         proof = await this.deps.preview.read({
@@ -263,12 +265,14 @@ export class LearningCourseAuthorization {
                   endsAt: source.expiresAt?.toISOString() ?? null,
                 }
               : null
-          commerceAccessSource = {
-            entitlementId: source.id,
-            sourceKind: source.sourceKind,
-            sourceId: source.sourceId,
-            subscriptionId: source.subscriptionId,
-          }
+          commerceAccessSource = legacy.teamAccess
+            ? null
+            : {
+                entitlementId: source.id,
+                sourceKind: source.sourceKind,
+                sourceId: source.sourceId,
+                subscriptionId: source.subscriptionId,
+              }
         }
         accessReason = legacy.accessReason
         curriculum = legacy.curriculum
