@@ -2,8 +2,13 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assertRuntimeImageModuleCoverage } from './runtime-image-files'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+await assertRuntimeImageModuleCoverage(
+  await readFile(path.join(root, 'Dockerfile'), 'utf8'),
+  (name) => readFile(path.join(root, 'runtime', name), 'utf8'),
+)
 /** Generate canonical contracts into the immutable trusted container image. */
 for (const [entry, output, label] of [
   ['../core/src/studio/portable-path.ts', 'portable-path.generated.mjs', 'caminhos portátil'],

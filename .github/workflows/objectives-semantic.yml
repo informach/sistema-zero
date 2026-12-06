@@ -42,6 +42,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/core tests/project-structure.test.ts tests/project-relationships.test.ts tests/project-analysis-limits.test.ts tests/section-progression.test.ts tests/project-execution.test.ts
       - run: bun --no-env-file test --cwd packages/core src/learning/collection-memory.test.ts src/learning/collection-memory-guards.test.ts src/learning/game-causality.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/serverProjectChecks.test.ts
+      - run: bun --no-env-file test ./packages/studio-runtime/tests/runtime-image-files.test.ts
       - run: bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
       - run: bun --no-env-file test --cwd packages/studio src/generators/__tests__
       - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts src/preview/__tests__/bootstrap.test.ts src/preview/__tests__/renderProject.test.ts src/studentTests/runner.test.ts src/studentTests/driver.test.ts

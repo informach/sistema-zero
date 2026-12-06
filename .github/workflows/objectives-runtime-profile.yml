@@ -5,6 +5,9 @@ on:
     paths:
       - .github/workflows/objectives-runtime-profile.yml
       - packages/studio-runtime/runtime/**
+      - packages/studio-runtime/Dockerfile
+      - packages/studio-runtime/scripts/runtime-image-files.ts
+      - packages/studio-runtime/scripts/validation-profile.ts
   workflow_dispatch:
 permissions:
   contents: read
