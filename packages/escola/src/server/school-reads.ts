@@ -10,6 +10,7 @@ import type {
   SchoolClassView,
   SchoolContractSummaryView,
   SchoolDeviceView,
+  SchoolEducatorDelegationView,
   SchoolImplantationView,
   SchoolImportBatchView,
   SchoolStudentsView,
@@ -19,6 +20,10 @@ import type {
   SchoolUnitView,
   SchoolWallAttentionView,
   SchoolWallReviewView,
+  SchoolWorkshopCourseView,
+  SchoolWorkshopLimits,
+  SchoolWorkshopOfferingView,
+  SchoolWorkshopScheduleView,
   SchoolYearView,
 } from '@sistemazero/core/institutions'
 import { parseSchoolWallAttention, parseSchoolWallReviewView } from '@sistemazero/core/institutions'
@@ -114,6 +119,44 @@ export const readClasses = cache((institutionId: string, yearId?: string) =>
 )
 
 /** As pessoas da escola (gestão e coordenação). */
+// ── Oficinas da escola (E-9) ──────────────────────────────────────────────────────────────
+
+/** As delegações e os limites das Oficinas (gestão e coordenação; o professor recebe 403). */
+export const readDelegations = cache((institutionId: string) =>
+  readSpace<{
+    delegations: SchoolEducatorDelegationView[]
+    limits: SchoolWorkshopLimits | null
+    educatorsInUse: number
+  }>(institutionId, '/educator-delegations', listOf('delegations')),
+)
+
+/** As ofertas (quem escolhe o conteúdo). */
+export const readWorkshopOfferings = cache((institutionId: string) =>
+  readSpace<{ offerings: SchoolWorkshopOfferingView[] }>(
+    institutionId,
+    '/workshop-offerings',
+    listOf('offerings'),
+  ),
+)
+
+/** Os cursos ao vivo que a escola pode escolher, nos formatos do contrato. */
+export const readWorkshopCourses = cache((institutionId: string) =>
+  readSpace<{ courses: SchoolWorkshopCourseView[] }>(
+    institutionId,
+    '/workshop-courses',
+    listOf('courses'),
+  ),
+)
+
+/** As agendas (quem conduz vê as dele). */
+export const readWorkshopSchedules = cache((institutionId: string) =>
+  readSpace<{ schedules: SchoolWorkshopScheduleView[] }>(
+    institutionId,
+    '/workshop-schedules',
+    listOf('schedules'),
+  ),
+)
+
 export const readPeople = cache((institutionId: string) =>
   readSpace<{ people: InstitutionPersonView[] }>(institutionId, '/people', listOf('people')),
 )

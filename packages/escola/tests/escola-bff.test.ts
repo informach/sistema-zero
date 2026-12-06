@@ -395,3 +395,91 @@ describe('A2: o aceite do convite (G1)', () => {
     expect(cookies).toEqual([])
   })
 })
+
+describe('E-9: as oficinas da escola pelo BFF do Escola', () => {
+  test('a delegação leva só os campos da régua; o professor não concede', async () => {
+    reply = { status: 201, body: { delegation: { id: CONVITE } } }
+    const corpo = {
+      userId: CONVITE,
+      label: 'monitor',
+      actions: ['conduct', 'assist'],
+      allClasses: true,
+      classIds: [],
+      formats: ['onsite'],
+      startsOn: '2027-03-01',
+      endsOn: '',
+      staff: true,
+    }
+    const res = await dispatchSpaceRoute(pedido('POST', corpo), ['oficinas', 'delegacoes'])
+    expect(res.status).toBe(201)
+    expect(calls[0]).toEqual({
+      path: `/institutions/space/${ESCOLA}/school/educator-delegations`,
+      opts: {
+        method: 'POST',
+        body: {
+          userId: CONVITE,
+          label: 'monitor',
+          actions: ['conduct', 'assist'],
+          allClasses: true,
+          classIds: [],
+          formats: ['onsite'],
+          startsOn: '2027-03-01',
+          endsOn: null,
+        },
+      },
+    })
+    verdict = { ok: true, user: user('professor') }
+    expect(
+      (await dispatchSpaceRoute(pedido('POST', corpo), ['oficinas', 'delegacoes'])).status,
+    ).toBe(403)
+  })
+
+  test('a agenda leva os encontros conferidos; tentar de novo e cancelar vão à agenda', async () => {
+    const encontro = {
+      lessonId: CONVITE,
+      startsAt: '2027-03-10T14:00:00-03:00',
+      endsAt: '2027-03-10T17:00:00.000Z',
+    }
+    reply = { status: 201, body: { schedule: { id: CONVITE } } }
+    const res = await dispatchSpaceRoute(
+      pedido('POST', {
+        offeringId: CONVITE,
+        offeringVersion: 1,
+        classId: CONVITE,
+        conductorUserIds: [CONVITE],
+        encounters: [{ ...encontro, extra: 1 }],
+      }),
+      ['oficinas', 'agendas'],
+    )
+    expect(res.status).toBe(201)
+    expect(calls[0]?.path).toBe(`/institutions/space/${ESCOLA}/school/workshop-schedules`)
+    expect((calls[0]?.opts as { body: { encounters: unknown[] } }).body.encounters).toEqual([
+      encontro,
+    ])
+    // Encontro torto é recusado antes do serviço.
+    const torto = await dispatchSpaceRoute(
+      pedido('POST', {
+        offeringId: CONVITE,
+        offeringVersion: 1,
+        classId: CONVITE,
+        conductorUserIds: [CONVITE],
+        encounters: [{ lessonId: 'x', startsAt: '', endsAt: '' }],
+      }),
+      ['oficinas', 'agendas'],
+    )
+    expect(torto.status).toBe(400)
+    calls.length = 0
+    reply = { status: 200, body: { schedule: { id: CONVITE } } }
+    await dispatchSpaceRoute(pedido('POST'), ['oficinas', 'agendas', CONVITE, 'sincronizar'])
+    await dispatchSpaceRoute(pedido('POST', { version: 2 }), [
+      'oficinas',
+      'agendas',
+      CONVITE,
+      'cancelar',
+    ])
+    expect(calls.map((call) => call.path)).toEqual([
+      `/institutions/space/${ESCOLA}/school/workshop-schedules/${CONVITE}/sync`,
+      `/institutions/space/${ESCOLA}/school/workshop-schedules/${CONVITE}/cancel`,
+    ])
+  })
+})

@@ -138,6 +138,45 @@ const wallFingerprint = (raw: Body) =>
     ? raw.contentFingerprint
     : null
 
+/** Oficinas (E-9): uma lista de textos curtos (ações, formatos), sem repetir. */
+const textList = (key: string, max: number) => (raw: Body) => {
+  const value = raw[key]
+  if (
+    !Array.isArray(value) ||
+    value.length > max ||
+    !value.every((item) => typeof item === 'string' && item.length <= 40)
+  )
+    return null
+  return value
+}
+const integerField = (key: string) => (raw: Body) =>
+  typeof raw[key] === 'number' && Number.isSafeInteger(raw[key]) ? raw[key] : null
+/** O fim da delegação: um dia, ou ausente/nulo (vale até o fim das oficinas). */
+const optionalDay = (key: string) => (raw: Body) => {
+  const value = raw[key]
+  if (value === undefined || value === null || value === '') return SEND_NULL
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null
+}
+/** Os encontros da agenda (até 24): a aula e os dois instantes. */
+const encounters = (raw: Body) => {
+  const value = raw.encounters
+  if (!Array.isArray(value) || value.length < 1 || value.length > 24) return null
+  const out = []
+  for (const item of value) {
+    if (!isRecord(item) || !isUuid(item.lessonId)) return null
+    if (typeof item.startsAt !== 'string' || item.startsAt.length > 40) return null
+    if (typeof item.endsAt !== 'string' || item.endsAt.length > 40) return null
+    out.push({
+      lessonId: item.lessonId.toLowerCase(),
+      startsAt: item.startsAt,
+      endsAt: item.endsAt,
+    })
+  }
+  return out
+}
+/** A agenda leva a mensagem do Members na resposta: o prazo do gateway (20 s) mais a folga. */
+const SCHEDULE_TIMEOUT_MS = 25_000
+
 export const SPACE_ROUTES: readonly SpaceRoute[] = [
   // G6 Equipe: convidar, reenviar e tirar (só a gestão).
   {
@@ -381,6 +420,82 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
   },
   // C4, P2 Mural da turma: aprovar, não aprovar ou tirar do mural um jogo de um aluno. O professor
   // só nas turmas dele; o serviço confere o vínculo no Auth e a versão contra a fonte de agora.
+  // Oficinas da escola (E-9): a delegação de quem conduz, a oferta e a agenda.
+  {
+    method: 'POST',
+    pattern: ['oficinas', 'delegacoes'],
+    upstream: () => '/educator-delegations',
+    roles: ORGANIZAR,
+    body: (raw) =>
+      pick(raw, {
+        userId: requiredUuid('userId'),
+        label: (b) => text(b, 'label', 20),
+        actions: textList('actions', 5),
+        allClasses: (b) => (typeof b.allClasses === 'boolean' ? b.allClasses : null),
+        classIds: uuidList('classIds', true),
+        formats: textList('formats', 3),
+        startsOn: (b) => text(b, 'startsOn', 10),
+        endsOn: optionalDay('endsOn'),
+      }),
+  },
+  {
+    method: 'POST',
+    pattern: ['oficinas', 'delegacoes', ':id', 'revogar'],
+    upstream: ({ id }) => `/educator-delegations/${id}/revoke`,
+    roles: ORGANIZAR,
+  },
+  {
+    method: 'POST',
+    pattern: ['oficinas', 'ofertas'],
+    upstream: () => '/workshop-offerings',
+    roles: EQUIPE,
+    timeoutMs: SCHEDULE_TIMEOUT_MS,
+    body: (raw) =>
+      pick(raw, {
+        courseId: requiredUuid('courseId'),
+        format: (b) => text(b, 'format', 20),
+        title: (b) => text(b, 'title', 120),
+        logistics: (b) => text(b, 'logistics', 1000),
+        lessonIds: uuidList('lessonIds', true),
+      }),
+  },
+  {
+    method: 'POST',
+    pattern: ['oficinas', 'ofertas', ':id', 'arquivar'],
+    upstream: ({ id }) => `/workshop-offerings/${id}/archive`,
+    roles: EQUIPE,
+    body: (raw) => pick(raw, { version: integerField('version') }),
+  },
+  {
+    method: 'POST',
+    pattern: ['oficinas', 'agendas'],
+    upstream: () => '/workshop-schedules',
+    roles: EQUIPE,
+    timeoutMs: SCHEDULE_TIMEOUT_MS,
+    body: (raw) =>
+      pick(raw, {
+        offeringId: requiredUuid('offeringId'),
+        offeringVersion: integerField('offeringVersion'),
+        classId: requiredUuid('classId'),
+        conductorUserIds: uuidList('conductorUserIds', true),
+        encounters,
+      }),
+  },
+  {
+    method: 'POST',
+    pattern: ['oficinas', 'agendas', ':id', 'cancelar'],
+    upstream: ({ id }) => `/workshop-schedules/${id}/cancel`,
+    roles: EQUIPE,
+    timeoutMs: SCHEDULE_TIMEOUT_MS,
+    body: (raw) => pick(raw, { version: integerField('version') }),
+  },
+  {
+    method: 'POST',
+    pattern: ['oficinas', 'agendas', ':id', 'sincronizar'],
+    upstream: ({ id }) => `/workshop-schedules/${id}/sync`,
+    roles: EQUIPE,
+    timeoutMs: SCHEDULE_TIMEOUT_MS,
+  },
   {
     method: 'POST',
     pattern: ['mural', ':id', 'decisao'],

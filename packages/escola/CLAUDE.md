@@ -6,6 +6,28 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## As oficinas da escola (E-9, 06/12/2026)
+
+Área **Oficinas** (`/oficinas`, no menu depois de Atividades, para os três papéis; o serviço das
+escolas decide o que cada um faz). Página `app/(escola)/oficinas/page.tsx`, vista
+`components/screens/oficinas-screen.tsx`, ações `oficinas-actions.tsx`, regras puras
+`lib/school-workshops-view.ts`.
+- **Quem conduz** (gestão e coordenação): as delegações com o rótulo, as ações, os formatos, o
+  período e a situação; conceder e revogar. Sem as Oficinas no contrato, o aviso.
+- **Oficinas escolhidas:** a oferta (curso ao vivo publicado, formato, título, orientações e as
+  aulas na ordem do curso); arquivar.
+- **Agenda:** cada oficina com a turma, quem conduz, os encontros e a turma do live em texto
+  ("Turma pronta", "Montando a turma", "Não montou" com o motivo, quem ficou sem vaga); "Tentar de
+  novo" e cancelar. O formulário monta um encontro por aula no mesmo horário (São Paulo, -03:00).
+- **BFF:** as rotas `oficinas/*` da tabela `space-routes.ts` (delegações, ofertas, agendas,
+  `revogar`, `arquivar`, `cancelar`, `sincronizar`), com os campos da régua e 25 s nas que vão ao
+  Members. Leituras em `school-reads.ts` (`readDelegations`, `readWorkshopOfferings`,
+  `readWorkshopCourses`, `readWorkshopSchedules`).
+- **Ainda não:** a sala do professor no Escola (conduzir, a fila de mãos e a vez de falar da sala de
+  aula online). As rotas da sala já aceitam a sessão do Escola no Members (E-6), falta a tela.
+- Testes: `tests/oficinas-tela.test.tsx`, `tests/school-workshops-view.test.ts` e o bloco E-9 de
+  `tests/escola-bff.test.ts`.
+
 ## O mural da turma (lote C4, 06/12/2026)
 
 P2 ganha a aba "Mural da turma · N" (`?parte=mural`, `components/screens/mural-turma.tsx` e
