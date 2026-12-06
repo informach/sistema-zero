@@ -5,6 +5,7 @@ import { gameKitToolboxCategory } from '../official-extensions/game-2d-advanced/
 import { gameThreeDToolboxCategory } from '../official-extensions/game-3d/blocks'
 import { gameKit3DToolboxCategory } from '../official-extensions/game-3d-advanced/blocks'
 import { multiplayerToolboxCategory } from '../official-extensions/multiplayer/blocks'
+import { trainingGameToolboxCategory } from '../official-extensions/training-game/blocks'
 import { world3DToolboxCategory } from '../official-extensions/world-3d/blocks'
 import { SERVER_BLOCK_CATALOG } from './blockCatalog'
 import { PALETTE_PATH_BY_TYPE } from './paletteMap'
@@ -39,6 +40,7 @@ const toolbox = buildCoreToolbox(
     gameKit3DToolboxCategory,
     world3DToolboxCategory,
     multiplayerToolboxCategory,
+    trainingGameToolboxCategory,
   ] as never,
   FULL_LEARNING_PROFILE,
 )

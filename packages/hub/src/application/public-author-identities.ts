@@ -64,7 +64,7 @@ export class PublicAuthorIdentities {
           .map((row) => row.authorId),
       ),
     ]
-    const adultNames = (await this.adults?.current(adultIds)) ?? null
+    const adultNames = (await this.adults?.current(adultIds)) ?? new Map()
     context?.assertCurrent()
     return qualified.map((row) => {
       const identity =
@@ -75,9 +75,7 @@ export class PublicAuthorIdentities {
         ...row,
         authorDisplayName:
           row.authorSubject?.subjectKind === 'adult_account'
-            ? adultNames
-              ? adultDisplayName(adultNames.get(row.authorId), row.authorDisplayName)
-              : row.authorDisplayName
+            ? adultDisplayName(adultNames.get(row.authorId), row.authorDisplayName)
             : identity?.publicNickname.trim() || 'Criador(a)',
         authorPublic:
           row.authorSubject?.subjectKind === 'adult_account'

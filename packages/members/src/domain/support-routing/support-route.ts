@@ -135,7 +135,7 @@ export type HelpDelivery = Readonly<{
   /** Ausente apenas em dados históricos; o escritor nativo não adivinha a proveniência. */
   learningSource?: HelpAcceptedLearningSource | null
   audience: CourseAudience
-  contextType: Extract<TeacherThreadContext, 'lesson_section' | 'general'>
+  contextType: Extract<TeacherThreadContext, 'lesson_section' | 'general' | 'workshop_occurrence'>
   contextRef: string | null
   courseId: string | null
   lessonId: string | null

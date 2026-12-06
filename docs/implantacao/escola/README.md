@@ -85,6 +85,43 @@ Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3), 0021 
 Uso no Auth: 0054 (J4b), 0055 (E5) e 0056 (revisão do E5). Uso no Members pelo E5: 0260; pelo E6:
 0261.
 
+### Renumeração na junção com a staging remota (06/12/2026)
+
+Na junção da `staging` local com a `origin/staging` (`c00ce7c39`), o número publicado venceu: as
+migrations desta frente foram para depois das remotas (Members 0254–0263 e Hub 0033 da frente
+Família e outras). O SQL de cada uma ficou byte a byte igual; mudaram só o nome, o journal
+(`idx`, `tag` e `when` novos, todos acima do maior `when` remoto, 1796526688910 em diante no
+Members e 1796526691734 no Hub) e a cadeia dos snapshots (o primeiro local aponta para o último
+remoto; o último descreve o schema juntado, e o `db:generate` não gera nada). Os números citados
+nos relatos abaixo são os antigos; a ordem de deploy da J2b continua a mesma, com os números novos.
+
+| Serviço | Antes | Agora |
+|---|---|---|
+| Members | `0254_lesson_fact_subject_contract_timeouts` | `0264_lesson_fact_subject_contract_timeouts` |
+| Members | `0255_lesson_fact_subject_contract` | `0265_lesson_fact_subject_contract` |
+| Members | `0256_subject_keys_rewards_threads_timeouts` | `0266_subject_keys_rewards_threads_timeouts` |
+| Members | `0257_rewards_threads_audience_keys` | `0267_rewards_threads_audience_keys` |
+| Members | `0258_journey_history_conversion` | `0268_journey_history_conversion` |
+| Members | `0259_journey_history_curriculum_switch` | `0269_journey_history_curriculum_switch` |
+| Members | `0260_e5_tentativa_da_escola` | `0270_e5_tentativa_da_escola` |
+| Members | `0261_e6_bncc_e_feita_antes` | `0271_e6_bncc_e_feita_antes` |
+| Members | `0262_e6_revisao_ultima_conclusao` | `0272_e6_revisao_ultima_conclusao` |
+| Members | `0263_school_profile_provenance` | `0273_school_profile_provenance` |
+| Members | `0264_school_storage_origin` | `0274_school_storage_origin` |
+| Members | `0265_school_storage_origin` | `0275_school_storage_origin` |
+| Members | `0266_school_storage_origin` | `0276_school_storage_origin` |
+| Members | `0267_school_storage_origin` | `0277_school_storage_origin` |
+| Members | `0268_school_storage_origin` | `0278_school_storage_origin` |
+| Members | `0269_school_storage_origin` | `0279_school_storage_origin` |
+| Members | `0270_school_storage_origin` | `0280_school_storage_origin` |
+| Members | `0271_school_storage_origin` | `0281_school_storage_origin` |
+| Members | `0272_school_storage_origin` | `0282_school_storage_origin` |
+| Members | `0273_school_storage_origin` | `0283_school_storage_origin` |
+| Members | `0274_school_storage_origin` | `0284_school_storage_origin` |
+| Members | `0275_school_legacy_creation_fence` | `0285_school_legacy_creation_fence` |
+| Hub | `0033_school_hub_origin` | `0034_school_hub_origin` |
+| Hub | `0034_school_hub_origin` | `0035_school_hub_origin` |
+
 ## Integração e deploy (a partir de 04/12/2026)
 
 Esta frente integra na `staging` local, sem push. Os deploys ficam com a frente que coordena essa

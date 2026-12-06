@@ -2,7 +2,12 @@ import { describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { calculateSchedulePrice } from '@sistemazero/core/family-commerce'
+import {
+  calculateSchedulePrice,
+  FAMILY_PACKAGE_OFFER_CODES,
+  familyLibraryOfferCodes,
+  familyOfferSlug,
+} from '@sistemazero/core/family-commerce'
 import {
   buildFamilyLibraryPriceDrafts,
   buildFamilyPriceDrafts,
@@ -84,6 +89,29 @@ describe('fonte comercial familiar do catálogo', () => {
     expect(monthly.benefits.digitalCatalog).toBe(true)
   })
 
+  test('os códigos do pacote no Core são as ofertas da tabela, por condição', () => {
+    const all = drafts()
+    for (const [plan, months] of [
+      ['mensal', 1],
+      ['anual', 12],
+    ] as const) {
+      const codes = FAMILY_PACKAGE_OFFER_CODES[plan]
+      const base = all.find((offer) => offer.code === codes.base)
+      const extra = all.find((offer) => offer.code === codes.extra)
+      if (!base || !extra) throw new Error(`Ofertas do pacote ${plan} ausentes.`)
+      expect(base.benefits.familyProfileCapacity).toBe(2)
+      expect(base.benefits.digitalCatalog).toBe(true)
+      expect(extra.schedule.unit).toBe('additional_profile')
+      for (const offer of [base, extra])
+        expect(offer.accessPolicy).toEqual(
+          months === 1 ? { mode: 'billing_cycle' } : { mode: 'fixed', months: 12 },
+        )
+    }
+    expect(familyOfferSlug(FAMILY_PACKAGE_OFFER_CODES.anual.base)).toBe(
+      'family-v2-familia-completa-12-meses-v2',
+    )
+  })
+
   test('biblioteca cobre seu acervo dinâmico sem ampliar a capacidade do plano familiar', () => {
     const identity = libraryIdentityFixture(randomUUID(), 'matematica', 'Matemática')
     const libraries = buildFamilyLibraryPriceDrafts(identity, {
@@ -105,6 +133,24 @@ describe('fonte comercial familiar do catálogo', () => {
       expect(library.benefits.freeTools).toBe(false)
       expect(library.benefits.digitalCatalog).toBe(false)
     }
+  })
+
+  test('os códigos da biblioteca avulsa no Core são as ofertas da tabela, por condição', () => {
+    const identity = libraryIdentityFixture(randomUUID(), 'matematica', 'Matemática')
+    const libraries = buildFamilyLibraryPriceDrafts(identity, {
+      scheduleIdForCode: () => randomUUID(),
+      version: 1,
+      validFrom: now,
+    })
+    const codes = familyLibraryOfferCodes(identity.libraryId)
+    const monthly = libraries.find((offer) => offer.code === codes.mensal)
+    const annual = libraries.find((offer) => offer.code === codes.anual)
+    if (!monthly || !annual) throw new Error('Ofertas da biblioteca ausentes.')
+    expect(monthly.accessPolicy).toEqual({ mode: 'billing_cycle' })
+    expect(annual.accessPolicy).toEqual({ mode: 'fixed', months: 12 })
+    expect(familyOfferSlug(codes.anual)).toBe(
+      `family-v2-biblioteca-${identity.libraryId}-12-meses-v2`,
+    )
   })
 
   test('alterar parâmetro move rascunho e cálculo da mesma tabela sem converter preço antigo', () => {

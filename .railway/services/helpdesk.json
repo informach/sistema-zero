@@ -6,6 +6,7 @@
       "/packages/helpdesk/**",
       "/packages/helpdesk-contracts/**",
       "/packages/core/**",
+      "/packages/ai-contracts/**",
       "/bun.lock",
       "/package.json",
       "/.dockerignore",

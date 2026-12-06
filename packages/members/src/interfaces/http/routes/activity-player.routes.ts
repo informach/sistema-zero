@@ -1,19 +1,24 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
+import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type {
   ActivityAttemptService,
   ActivityLearnerInput,
 } from '../../../application/activity-attempts/activity-attempt.service'
+import type { ActivityMeasurementService } from '../../../application/activity-attempts/activity-measurement.service'
 import type { ActivityLearnerService } from '../../../application/activity-library/activity-learner.service'
 import type { JourneyExecutionService } from '../../../application/journey-executions/journey-execution.service'
 import type { SharedLearningService } from '../../../application/shared-learning/shared-learning.service'
 import { assertInternalCaller, resolveUserId } from '../auth'
 import type { LearnerSubjectFactory } from '../learner-subject'
 import { resolveParentActor } from '../parent-actor'
+import { activityLibraryActor } from './activity-library.routes'
 
 export interface ActivityPlayerRoutesDeps {
   attempts: ActivityAttemptService
+  /** Medição agregada do Jogo de Treino (sem perfil): a criança grava, a equipe lê. */
+  measurements: ActivityMeasurementService
   /** Ficha da atividade (P1-10), com a decisão de acesso por pedido. */
   reader: Pick<ActivityLearnerService, 'read'>
   journeys: JourneyExecutionService
@@ -28,8 +33,17 @@ const Uuid = t.String({ format: 'uuid' })
 const Body = t.Unknown()
 const Sha = t.String({ pattern: '^[0-9a-f]{64}$' })
 
-function learnerInput(headers: Headers, subject: LearnerSubjectFactory): ActivityLearnerInput {
-  return { subject: subject(headers), actor: { userId: resolveUserId(headers) } }
+export function learnerInput(
+  headers: Headers,
+  subject: LearnerSubjectFactory,
+): ActivityLearnerInput {
+  return {
+    subject: subject(headers),
+    actor: {
+      userId: resolveUserId(headers),
+      sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
+    },
+  }
 }
 
 /** Dois perfis para as opções da dupla: `?profileIds=a,b`. */
@@ -38,6 +52,13 @@ function pairOf(value: string | undefined) {
   if (ids.length !== 2 || ids.some((id) => !/^[0-9a-f-]{36}$/i.test(id)))
     throw new ValidationError('Escolha duas crianças.')
   return ids
+}
+
+function sharedPageQuery(request: Request) {
+  const params = new URL(request.url).searchParams
+  for (const key of params.keys())
+    if (params.getAll(key).length !== 1) throw new ValidationError('Página inválida.')
+  return Object.fromEntries(params)
 }
 
 /**
@@ -58,12 +79,18 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       })
       // ── Bibliotecas e fichas ──────────────────────────────────────────────────────────
-      .get('/members/activity-libraries', ({ headers }) =>
-        deps.attempts.libraries(learner(headers)),
+      .get('/members/activity-libraries', ({ headers, query }) =>
+        deps.attempts.libraries(learner(headers), query),
       )
       .get(
         '/members/activity-libraries/:libraryId/activities',
-        ({ headers, params }) => deps.attempts.activities(learner(headers), params.libraryId),
+        ({ headers, params, query }) =>
+          deps.attempts.activities(learner(headers), params.libraryId, query),
+        { params: t.Object({ libraryId: Uuid }) },
+      )
+      .get(
+        '/members/activity-libraries/:libraryId/access',
+        ({ headers, params }) => deps.attempts.libraryAccess(learner(headers), params.libraryId),
         { params: t.Object({ libraryId: Uuid }) },
       )
       .get(
@@ -78,6 +105,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
           )
           if (revision.activityId !== params.activityId)
             throw new ValidationError('Atividade e versão não combinam.')
+          who.assertCurrent()
           return revision
         },
         {
@@ -86,7 +114,11 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         },
       )
       // ── Tentativas ────────────────────────────────────────────────────────────────────
-      .get('/members/activity-attempts', ({ headers }) => deps.attempts.list(learner(headers)))
+      .get(
+        '/members/activity-attempts',
+        ({ headers, query }) => deps.attempts.list(learner(headers), query.activityId),
+        { query: t.Object({ activityId: t.Optional(Uuid) }, { additionalProperties: false }) },
+      )
       .post(
         '/members/activity-attempts',
         ({ headers, body }) => deps.attempts.start(learner(headers), body),
@@ -116,6 +148,8 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               return deps.attempts.recordParticipation(input, params.attemptId, body)
             case 'complete':
               return deps.attempts.complete(input, params.attemptId, body)
+            case 'measurements':
+              return deps.measurements.record(input, params.attemptId, body)
             default:
               throw new ValidationError('Ação desconhecida.')
           }
@@ -131,6 +165,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               t.Literal('verifications'),
               t.Literal('participation-records'),
               t.Literal('complete'),
+              t.Literal('measurements'),
             ]),
           }),
           body: Body,
@@ -170,6 +205,15 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
           }),
         },
       )
+      // ── Medição agregada (equipe) ─────────────────────────────────────────────────────
+      .get(
+        '/members/admin/library-activities/:activityId/measurements',
+        ({ headers, params }) => {
+          activityLibraryActor(headers, 'read')
+          return deps.measurements.report(params.activityId)
+        },
+        { params: t.Object({ activityId: Uuid }) },
+      )
       // ── Jornada ───────────────────────────────────────────────────────────────────────
       .post(
         '/members/journey-executions',
@@ -182,8 +226,8 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         { params: t.Object({ executionId: Uuid }) },
       )
       // ── Dupla: criança ────────────────────────────────────────────────────────────────
-      .get('/members/shared-learning-sessions/mine', ({ headers }) =>
-        deps.shared.mine(learner(headers)),
+      .get('/members/shared-learning-sessions/mine', ({ headers, request }) =>
+        deps.shared.mine(learner(headers), sharedPageQuery(request)),
       )
       .post(
         '/members/shared-learning-sessions/:sessionId/join',
@@ -194,12 +238,36 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       .get(
         '/members/parents/shared-learning-options',
         ({ headers, query }) =>
-          deps.shared.options(resolveParentActor(headers), pairOf(query.profileIds)),
-        { query: t.Object({ profileIds: t.String() }, { additionalProperties: false }) },
+          deps.shared.options(
+            resolveParentActor(headers),
+            pairOf(query.profileIds),
+            {
+              ...(query.after === undefined ? {} : { after: query.after }),
+              ...(query.limit === undefined ? {} : { limit: query.limit }),
+              ...(query.libraryId === undefined ? {} : { libraryId: query.libraryId }),
+            },
+            headers['x-auth-session-expires-at'],
+          ),
+        {
+          query: t.Object(
+            {
+              profileIds: t.String(),
+              after: t.Optional(t.String({ maxLength: 600 })),
+              limit: t.Optional(t.String()),
+              libraryId: t.Optional(Uuid),
+            },
+            { additionalProperties: false },
+          ),
+        },
       )
       .post(
         '/members/parents/shared-learning-sessions',
-        ({ headers, body }) => deps.shared.create(resolveParentActor(headers), body),
+        ({ headers, body }) =>
+          deps.shared.create(
+            resolveParentActor(headers),
+            body,
+            headers['x-auth-session-expires-at'],
+          ),
         { body: Body },
       )
       .post(
@@ -210,13 +278,19 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             params.sessionId,
             params.profileId,
             body,
+            headers['x-auth-session-expires-at'],
           ),
         { params: t.Object({ sessionId: Uuid, profileId: Uuid }), body: Body },
       )
       .get(
         '/members/parents/children/:profileId/shared-learning-sessions',
-        ({ headers, params }) =>
-          deps.shared.listForGuardian(resolveParentActor(headers), params.profileId),
+        ({ headers, params, request }) =>
+          deps.shared.listForGuardian(
+            resolveParentActor(headers),
+            params.profileId,
+            headers['x-auth-session-expires-at'],
+            sharedPageQuery(request),
+          ),
         { params: t.Object({ profileId: Uuid }) },
       )
   )

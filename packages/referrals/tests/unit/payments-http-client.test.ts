@@ -36,7 +36,7 @@ test('consulta data da assinatura pelo contrato interno e recusa data ausente/in
 test('ofertas já pagas: manda e-mail, data e o pagamento de fora; recusa resposta ou rota ausente', async () => {
   const originalFetch = globalThis.fetch
   const urls: string[] = []
-  let response = Response.json({ offerIds: ['offer-1'] })
+  let response = Response.json({ offerIds: ['offer-1'], hasFamilyBase: false })
   globalThis.fetch = (async (url: unknown) => {
     urls.push(String(url))
     return response
@@ -48,7 +48,10 @@ test('ofertas já pagas: manda e-mail, data e o pagamento de fora; recusa respos
       before: new Date('2026-11-25T12:00:00Z'),
       excludePaymentId: 'pay-1',
     }
-    expect(await client.listPaidOfferIds(input)).toEqual(['offer-1'])
+    expect(await client.readPaidHistory(input)).toEqual({
+      offerIds: ['offer-1'],
+      hasFamilyBase: false,
+    })
     const url = new URL(urls[0]!)
     expect(url.pathname).toBe('/payments/internal/customers/paid-offers')
     expect(Object.fromEntries(url.searchParams)).toEqual({
@@ -58,9 +61,19 @@ test('ofertas já pagas: manda e-mail, data e o pagamento de fora; recusa respos
     })
     // Payments sem a rota (antigo) não vira "sem histórico".
     response = new Response(null, { status: 404 })
-    await expect(client.listPaidOfferIds(input)).rejects.toThrow()
+    await expect(client.readPaidHistory(input)).rejects.toThrow()
     response = Response.json({ offerIds: [1] })
-    await expect(client.listPaidOfferIds(input)).rejects.toThrow()
+    await expect(client.readPaidHistory(input)).rejects.toThrow()
+    for (const body of [
+      { offerIds: [] },
+      { offerIds: [], hasFamilyBase: 'false' },
+      { offerIds: [], hasFamilyBase: null },
+    ]) {
+      response = Response.json(body)
+      await expect(client.readPaidHistory(input)).rejects.toThrow()
+    }
+    response = Response.json({ offerIds: [], hasFamilyBase: true })
+    expect(await client.readPaidHistory(input)).toEqual({ offerIds: [], hasFamilyBase: true })
   } finally {
     globalThis.fetch = originalFetch
   }

@@ -57,6 +57,15 @@ describe.skipIf(!serverUrl)('parent_controls: migração real e estado por perfi
     ).text()
     for (const statement of migration.split('--> statement-breakpoint'))
       if (statement.trim()) await connection.sql.unsafe(statement)
+    // 0263: voz e chat da criança nas oficinas ao vivo (ligados por padrão).
+    const live = await Bun.file(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0263_salty_magik.sql',
+        import.meta.url,
+      ),
+    ).text()
+    for (const statement of live.split('--> statement-breakpoint'))
+      if (statement.trim()) await connection.sql.unsafe(statement)
   })
   afterAll(async () => {
     if (connection) await connection.close()

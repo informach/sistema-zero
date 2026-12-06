@@ -38,7 +38,7 @@ beforeEach(() => {
   jar.clear()
   cookieOptions.length = 0
 })
-function setup(initial: SessionUser | null = user) {
+function setup(initial: SessionUser | null = user, paths?: { callback: string; returnTo: string }) {
   let active = initial
   const calls: Array<{ actor: unknown; action: Parameters<MembersClient['studioAiAccount']>[1] }> =
     []
@@ -66,6 +66,7 @@ function setup(initial: SessionUser | null = user) {
     session: { getSession: async () => active } as SessionModule,
     cookieBase: 'test_studio',
     getCookies,
+    ...(paths ? { paths } : {}),
   })
   return {
     ...routes,
@@ -153,4 +154,21 @@ test('a new parent login changes the callback binding, and foreign origins or ov
   await f.studioOpenRouterCallback.GET(request('/callback?state=x&code=y', 'GET'))
   const second = f.calls[1]!.action
   expect('binding' in second && second.binding).not.toBe('binding' in first && first.binding)
+})
+
+test('no Família (#32): a sessão regular própria conecta, e o OAuth volta para a Conta do Família', async () => {
+  const familia: SessionUser = {
+    ...user,
+    kids: undefined,
+    regularSessionId: '8a2f1c3e-1111-4222-8333-944455556666',
+  }
+  const f = setup(familia, { callback: '/api/familia/openrouter/callback', returnTo: '/conta' })
+  const start = await f.studioOpenRouterConnect.POST(request('/api/familia/openrouter/connect'))
+  expect(start.status).toBe(200)
+  const startAction = f.calls[0]!.action as { callbackUrl?: string }
+  expect(startAction.callbackUrl).toBe('http://kids.test/api/familia/openrouter/callback')
+  const callback = await f.studioOpenRouterCallback.GET(
+    request('/api/familia/openrouter/callback?state=x&code=y', 'GET'),
+  )
+  expect(callback.headers.get('location')).toEndWith('/conta?openrouter=connected')
 })

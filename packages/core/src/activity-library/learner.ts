@@ -6,6 +6,8 @@ import {
   ActivityVariantSchema,
 } from './content'
 import { ActivityProjectRefSchema } from './materials'
+import { ActivityLevelRangeSchema } from './record'
+import { ActivityVariantStudioSchema } from './studio-config'
 
 const variant = ActivityVariantSchema.unwrap().shape
 const step = ActivityStepSchema.unwrap().shape
@@ -19,6 +21,8 @@ export const LearnerActivityContentSchema = z
     devices: variant.devices,
     format: variant.format,
     estimatedMinutes: variant.estimatedMinutes,
+    /** Nível da ficha, só o número (sem idade): nunca trava nem decide começo. */
+    levels: ActivityLevelRangeSchema.nullable(),
     startingInstructions: z.string().trim().min(1).max(4_000),
     objectives: z
       .array(
@@ -42,6 +46,8 @@ export const LearnerActivityContentSchema = z
       .max(40)
       .readonly(),
     baseline: ActivityProjectRefSchema,
+    /** O Estúdio da variante (paleta, extensões, montador); ausente = o Estúdio de sempre. */
+    studio: ActivityVariantStudioSchema.optional(),
     steps: z
       .array(
         z
@@ -78,10 +84,12 @@ export function toLearnerActivityContent(
     devices: selected.devices,
     format: selected.format,
     estimatedMinutes: selected.estimatedMinutes,
+    levels: content.record?.levels ?? null,
     startingInstructions: content.startingInstructions,
     objectives: content.objectives.map(({ id, observableResult }) => ({ id, observableResult })),
     criteria: content.criteria.map(({ id, statement }) => ({ id, statement })),
     baseline: selected.baseline,
+    ...(selected.studio ? { studio: selected.studio } : {}),
     steps: selected.steps.map(
       ({ id, title, learnerDocument, workspace, criterionIds, assets }) => ({
         id,

@@ -1,0 +1,1 @@
+ALTER TABLE "members"."live_workspaces" ADD COLUMN "assistance_log" jsonb DEFAULT '[]'::jsonb NOT NULL;

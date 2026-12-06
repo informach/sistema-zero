@@ -1,6 +1,6 @@
 {
-  "id": "09890c37-a0a9-43cf-a61b-2bda44499b5e",
-  "prevId": "fcee04d4-83e5-45e6-910c-e281e5b7d969",
+  "id": "fcee04d4-83e5-45e6-910c-e281e5b7d969",
+  "prevId": "5dd86373-8e34-4610-b73a-bb031e7ee80b",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -2124,13 +2124,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "publication": {
-          "name": "publication",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "course_id": {
           "name": "course_id",
@@ -2230,12 +2224,7 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "showcase_deliveries_origin_ck": {
-          "name": "showcase_deliveries_origin_ck",
-          "value": "(\"hub\".\"showcase_deliveries\".\"account_id\" is not null or (\"hub\".\"showcase_deliveries\".\"publication\" is not null and \"hub\".\"showcase_deliveries\".\"audience\"='kids' and \"hub\".\"showcase_deliveries\".\"publication\"->>'protocol'='hub-showcase-publication-v1' and \"hub\".\"showcase_deliveries\".\"publication\"->>'threadId'=\"hub\".\"showcase_deliveries\".\"thread_id\"::text and \"hub\".\"showcase_deliveries\".\"publication\"->'subject'->>'subjectId'=\"hub\".\"showcase_deliveries\".\"user_id\"::text and \"hub\".\"showcase_deliveries\".\"publication\"->'subject'->'creatorAccountSnapshotId'='null'::jsonb and \"hub\".\"showcase_deliveries\".\"publication\"->>'courseId'=\"hub\".\"showcase_deliveries\".\"course_id\"::text)) is true"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "hub.spaces": {

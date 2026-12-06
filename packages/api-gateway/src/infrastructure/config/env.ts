@@ -290,6 +290,14 @@ const EnvSchema = z
     // `institutionsGatewayFromEnv` (curto desliga só o consumidor, a borda nunca cai por ele).
     INSTITUTIONS_HMAC_SECRET: z.string().optional(),
     INSTITUTIONS_ALLOWED_CIDRS: z.string().optional(),
+
+    // Serviço de IA (@sistemazero/ai). SEM default e fora do PROD_REQUIRED_SECRETS: sem a URL o
+    // serviço e as rotas não existem (rollout à parte). URL, loopback e tamanho do token são
+    // conferidos em `aiGatewayFromEnv`, que desliga só estas rotas (a borda nunca cai por elas).
+    AI_URL: z.string().optional(),
+    AI_INTERNAL_TOKEN: z.string().optional(),
+    AI_HMAC_SECRET: optionalSecret,
+    AI_ALLOWED_CIDRS: z.string().optional(),
   })
   .refine((e) => e.STATE_BACKEND !== 'redis' || Boolean(e.REDIS_URL?.trim()), {
     message: 'REDIS_URL é obrigatória quando STATE_BACKEND=redis',

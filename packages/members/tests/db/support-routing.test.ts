@@ -438,6 +438,60 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(inbox.map((row) => row.id)).toEqual([result.conversationId])
     })
 
+    test('oficina ao vivo: a ajuda vai à equipe do encontro; oficina que não é da criança é recusada', async () => {
+      const OCCURRENCE = randomUUID(),
+        EDUCATOR = randomUUID(),
+        kid = child(),
+        other = child()
+      const seats = new Map([[kid.profileId, OCCURRENCE]])
+      // Dublê do LiveService.workshopHelpOrigin (vaga e acesso atuais têm teste próprio).
+      const workshops = new HelpRequestService({
+        ...(service as unknown as { deps: ConstructorParameters<typeof HelpRequestService>[0] })
+          .deps,
+        workshops: {
+          workshopHelpOrigin: async (learnerId, occurrenceId) =>
+            seats.get(learnerId) === occurrenceId
+              ? {
+                  educatorId: EDUCATOR,
+                  courseId: COURSE,
+                  lessonId: LESSON,
+                  title: 'Oficina · Sábado',
+                }
+              : null,
+        },
+      })
+      const command = {
+        ...lessonCommand(),
+        origin: { kind: 'workshop_occurrence' as const, occurrenceId: OCCURRENCE },
+      }
+      const result = await workshops.request({ ...input(kid), command })
+      expect(result.state).toBe('delivered')
+      if (result.state !== 'delivered') throw new Error('não entregue')
+      const [thread] = await threadsOf(kid.profileId)
+      expect(thread).toMatchObject({
+        contextType: 'workshop_occurrence',
+        contextRef: OCCURRENCE,
+        workflowStatus: 'waiting_teacher',
+      })
+      const view = await staff.route(staffActor, result.conversationId)
+      expect(view.route).toMatchObject({
+        owner: { kind: 'platform' },
+        reason: 'origin_owner',
+        originKind: 'workshop_occurrence',
+        state: 'assigned',
+      })
+      const routes = await database.connection.db
+        .select({ responsibleAdultId: helpRoutes.responsibleAdultId })
+        .from(helpRoutes)
+        .where(eq(helpRoutes.firstRequestId, result.requestId))
+      expect(routes).toEqual([{ responsibleAdultId: EDUCATOR }])
+      // Outra criança, mesma oficina: sem vaga, nada é gravado.
+      expect(await failure(workshops.request({ ...input(other), command: { ...command } }))).toBe(
+        'HELP_ORIGIN_INVALID',
+      )
+      expect(await requestsOf(other.profileId)).toHaveLength(0)
+    })
+
     test('equipe precisa de autoridade própria atual e cabeçalho factual para ler rotas', async () => {
       const kid = child(),
         result = await service.request({ ...input(kid), command: generalCommand() })

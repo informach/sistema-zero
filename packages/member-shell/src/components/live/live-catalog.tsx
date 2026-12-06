@@ -21,6 +21,7 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from '
 import { liveDate, liveRequest } from '../../lib/live/client'
 import { devicesPassed } from '../../lib/live/device-check'
 import { isRescheduled, liveTimeline, reviewDeadlineLabel } from '../../lib/live/journey'
+import { PARENT_LIVE_ENROLLMENTS } from '../../lib/live/parent-endpoints'
 import {
   countdown,
   durationLabel,
@@ -29,6 +30,7 @@ import {
   type LiveScheduleState,
   liveScheduleState,
 } from '../../lib/live/schedule'
+import { LiveContentPlanParts } from './live-content-plan-notice'
 import {
   AddToCalendarButton,
   LiveTimeline,
@@ -36,6 +38,7 @@ import {
   useDeviceCheck,
 } from './live-journey'
 import { LiveParentReservations } from './live-parent-reservations'
+import { LiveRecordingConsents } from './live-recording-consent'
 
 /**
  * A pele dos cartões: a carta do Kids ou o cartão sóbrio da comunidade adulta, que não carrega as
@@ -125,7 +128,7 @@ function Catalog({
   const [error, setError] = useState<string | null>(null)
   const [loadingMore, setLoadingMore] = useState(false)
   const [reload, setReload] = useState(0)
-  const endpoint = mode === 'parent' ? '/api/parents/live/enrollments' : '/api/live/catalog'
+  const endpoint = mode === 'parent' ? PARENT_LIVE_ENROLLMENTS : '/api/live/catalog'
   // biome-ignore lint/correctness/useExhaustiveDependencies: Retry and profile assignment explicitly invalidate this catalog.
   useEffect(() => {
     const controller = new AbortController()
@@ -224,6 +227,18 @@ function Catalog({
               .map((item) => item.learnerName || 'Vaga sem criança escolhida')
           : []
       }
+      attendedNames={
+        parent
+          ? (data.evidence ?? [])
+              .filter((item) => item.sessionId === session.id && item.attended)
+              .map(
+                (item) =>
+                  data.enrollments.find((enrollment) => enrollment.id === item.enrollmentId)
+                    ?.learnerName ?? '',
+              )
+              .filter(Boolean)
+          : []
+      }
     />
   )
   return (
@@ -242,7 +257,18 @@ function Catalog({
         />
       ) : null}
       {parent ? (
-        <LiveParentReservations catalog={data} onAssigned={() => setReload((value) => value + 1)} />
+        <LiveParentReservations
+          catalog={data}
+          cardClassName={cardSkin}
+          onAssigned={() => setReload((value) => value + 1)}
+        />
+      ) : null}
+      {parent ? (
+        <LiveRecordingConsents
+          catalog={data}
+          cardClassName={cardSkin}
+          onDecided={() => setReload((value) => value + 1)}
+        />
       ) : null}
       {next && !parent ? (
         <NextHero
@@ -514,12 +540,15 @@ function SessionCard({
   state,
   mode,
   learnerNames,
+  attendedNames = [],
 }: {
   session: LiveSessionSummary
   cohort?: LiveCohort
   state: LiveScheduleState
   mode: 'learner' | 'parent' | 'teacher'
   learnerNames: string[]
+  /** Quem esteve no encontro (a evidência da vaga; só a família vê). */
+  attendedNames?: string[]
 }) {
   const zone = cohort?.timeZone ?? 'America/Sao_Paulo'
   const start = session.occurrenceStartsAt ?? session.startsAt
@@ -563,6 +592,12 @@ function SessionCard({
       {teacher ? <p className="font-medium text-muted-foreground text-sm">Com {teacher}</p> : null}
       {mode === 'parent' && learnerNames.length ? (
         <p className="font-semibold text-sm">Participa: {learnerNames.join(', ')}</p>
+      ) : null}
+      {mode === 'parent' && attendedNames.length ? (
+        <p className="text-sm">Esteve no encontro: {attendedNames.join(', ')}</p>
+      ) : null}
+      {mode === 'parent' && session.contentPlan ? (
+        <LiveContentPlanParts plan={session.contentPlan} />
       ) : null}
       {state === 'ended' ? (
         <p className="flex items-center gap-2 font-medium text-muted-foreground text-sm">

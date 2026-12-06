@@ -1,3 +1,7 @@
+import {
+  ADULT_PUBLIC_IDENTITIES_MAX,
+  AdultPublicIdentitiesResponseSchema,
+} from '@sistemazero/core/family-membership'
 import type { Logger } from '@sistemazero/core/logging'
 import type {
   AccountIdentity,
@@ -32,11 +36,17 @@ export function createAuthHttpGateway(opts: AuthHttpGatewayOptions): AuthGateway
   const headers: Record<string, string> = { 'content-type': 'application/json' }
   if (opts.internalToken) headers['x-internal-token'] = opts.internalToken
 
-  const post = async (path: string, ids: string[]): Promise<unknown> => {
+  const post = async (
+    path: string,
+    ids: string[],
+    idKey: 'ids' | 'userIds' = 'ids',
+  ): Promise<unknown> => {
     const res = await doFetch(`${base}${path}`, {
       method: 'POST',
       headers,
-      body: JSON.stringify({ ids }),
+      body: JSON.stringify({ [idKey]: ids }),
+      cache: 'no-store',
+      redirect: 'error',
       signal: AbortSignal.timeout(timeoutMs),
     })
     if (!res.ok) throw new Error(`auth ${path} respondeu ${res.status}`)
@@ -44,6 +54,23 @@ export function createAuthHttpGateway(opts: AuthHttpGatewayOptions): AuthGateway
   }
 
   return {
+    async getAdultPublicIdentities(ids) {
+      const unique = [...new Set(ids)]
+      const identities = new Map<string, { nickname: string | null; moderated: boolean }>()
+      for (let offset = 0; offset < unique.length; offset += ADULT_PUBLIC_IDENTITIES_MAX) {
+        const batch = unique.slice(offset, offset + ADULT_PUBLIC_IDENTITIES_MAX)
+        const body = AdultPublicIdentitiesResponseSchema.parse(
+          await post('/auth/internal/adult-public-identities', batch, 'userIds'),
+        )
+        for (const identity of body.identities)
+          if (batch.includes(identity.userId))
+            identities.set(identity.userId, {
+              nickname: identity.nickname,
+              moderated: identity.moderated,
+            })
+      }
+      return identities
+    },
     async getPublicStaffNames(ids) {
       const names = new Map<string, string>()
       // Auth's staff directory accepts at most 100 accounts per batch.

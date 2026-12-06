@@ -1,25 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import { parentWelcomeSteps } from '../src/lib/guide'
 
 /**
- * "Falar em vez de escrever" do lado dos pais (14/10/2026): o guia dos pais só fala da fala quando
- * ela existe, e o microfone só é liberado para a própria origem. O formulário do perfil, a novidade
- * na Família e a criação da criança mudaram com a área dos pais para o Família
- * (`packages/familia/tests/voice-parents.test.tsx`).
+ * "Falar em vez de escrever" do lado dos pais (14/10/2026): o microfone só é liberado para a
+ * própria origem. O guia dos pais, o formulário do perfil, a novidade na Família e a criação da
+ * criança mudaram com a área dos pais para o Família (`packages/familia/tests/voice-parents.test.tsx`).
  */
-
-describe('o guia dos pais fala da fala só quando ela existe', () => {
-  it('sem criança e com a fala no servidor, o passo de adicionar orienta a ligar', () => {
-    const [primeiro] = parentWelcomeSteps({
-      profilesCount: 0,
-      canCreateProfile: true,
-      voiceAvailable: true,
-    })
-    expect(primeiro?.text).toContain('Falar em vez de escrever')
-    const [semFala] = parentWelcomeSteps({ profilesCount: 0, canCreateProfile: true })
-    expect(semFala?.text).not.toContain('Falar')
-  })
-})
 
 describe('Permissions-Policy: o microfone só para a própria origem', () => {
   it('libera o microfone para a página (self) e mantém a câmera fechada', async () => {

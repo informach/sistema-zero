@@ -1,0 +1,2 @@
+ALTER TABLE "members"."parent_controls" ADD COLUMN "live_voice" boolean DEFAULT true NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."parent_controls" ADD COLUMN "live_chat" boolean DEFAULT true NOT NULL;

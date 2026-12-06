@@ -1,4 +1,6 @@
 import {
+  type AuthorizedLicenseEarlyEndV2,
+  AuthorizedLicenseEarlyEndV2Schema,
   type AuthorizedProfileSelection,
   AuthorizedProfileSelectionSchema,
   type ComponentFulfillmentCommand,
@@ -10,9 +12,15 @@ import {
 } from '@sistemazero/core/commerce/family-order'
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import { ForbiddenError } from '@sistemazero/core/http'
+import {
+  AcceptedEarlyExit,
+  type EarlyExitIntentReader,
+  EarlyExitIntentUnavailableError,
+} from '../../domain/commerce/accepted-early-exit'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
 import type { FamilyCommerceAuthorityReader } from '../../domain/ports/family-commerce-authority.port'
 import type { PurchaseFulfillment } from '../../domain/ports/purchase-fulfillment.port'
+import { WorkshopTicketFulfillment } from './workshop-ticket-fulfillment'
 
 /** The repository owns one commercial operation, never N independently committed subcommands. */
 export class FulfillPurchasedComponentsService {
@@ -20,15 +28,19 @@ export class FulfillPurchasedComponentsService {
     private readonly deps: {
       purchases: PurchaseFulfillment
       clock: () => Date
+      earlyExitIntents?: EarlyExitIntentReader
       authority?: FamilyCommerceAuthorityReader
+      /** Ingresso de oficina oficial; ausente = segue `awaiting_dependency` no repositório. */
+      workshops?: Pick<WorkshopTicketFulfillment, 'fulfill'>
     },
   ) {}
 
   async fulfill(input: ComponentFulfillmentCommand) {
-    return this.deps.purchases.fulfill(
-      ComponentFulfillmentCommandSchema.parse(input),
-      this.deps.clock(),
-    )
+    const command = ComponentFulfillmentCommandSchema.parse(input)
+    // O ingresso confirma a vaga reservada no serviço das oficinas (sob a trava da turma).
+    if (this.deps.workshops && WorkshopTicketFulfillment.handles(command))
+      return this.deps.workshops.fulfill(command)
+    return this.deps.purchases.fulfill(command, this.deps.clock())
   }
 
   async selectProfiles(input: ProfileSelectionCommand) {
@@ -43,6 +55,23 @@ export class FulfillPurchasedComponentsService {
       SubscriptionEndCommandSchema.parse(input),
       this.deps.clock(),
     )
+  }
+
+  async endLicenseEarly(input: AuthorizedLicenseEarlyEndV2) {
+    const delivery = AuthorizedLicenseEarlyEndV2Schema.parse(input)
+    if (!this.deps.earlyExitIntents) throw new EarlyExitIntentUnavailableError()
+    const accepted = await AcceptedEarlyExit.capture(
+      delivery,
+      this.deps.earlyExitIntents,
+      this.deps.clock,
+    )
+    const result = await this.deps.purchases.endLicenseEarly(
+      delivery.command,
+      this.deps.clock(),
+      accepted,
+    )
+    accepted.assertCurrent()
+    return result
   }
 
   /** O ator é transporte S2S: o comando/recibo e seu hash histórico não recebem o atestado. */

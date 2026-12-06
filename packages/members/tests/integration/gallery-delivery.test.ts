@@ -6,8 +6,46 @@ import { ValidationError } from '@sistemazero/core/errors'
 import type { GalleryDeliveryPlan } from '@sistemazero/core/learning'
 import { PintaCausalError } from '../../src/domain/creations/pinta-causal-graph'
 import { galleryLesson as setup } from '../fakes/gallery-lesson'
+import { parentGalleryLesson } from '../fakes/parent-gallery-lesson'
 
 describe('gallery submission as a section criterion', () => {
+  test('curso parental seleciona desenhos somente do namespace adulto atual', async () => {
+    const ctx = parentGalleryLesson()
+    const items = [await ctx.seed('dino'), await ctx.seed('cacto')]
+    await ctx.seed('dino', 'kids') // Mesmo UUID/item em outro namespace não pode ser copiado.
+    const input = { requestId: randomUUID(), revision: ctx.revision, items }
+    const response = await ctx.request(`${ctx.path}/gallery-prepare`, input)
+    const plan: GalleryDeliveryPlan = await response.json()
+    expect({ status: response.status, body: plan }).toMatchObject({ status: 200 })
+    if (plan.completed) throw new Error('Entrega não confirmada ainda.')
+    expect(plan.copies).toHaveLength(2)
+    expect(plan.copies.every((copy) => copy.source.startsWith('creations/adult/'))).toBe(true)
+    expect(await ctx.studioSubmissions.getOne(ctx.owner.userId, ctx.blockId)).toBeNull()
+    expect(
+      (
+        await ctx.request(
+          `/internal${ctx.path}/gallery-commit`,
+          {
+            actor: ctx.deliveryActor,
+            input,
+            projectForChecks: null,
+            copyGeneration: plan.copyGeneration,
+          },
+          { 'x-consumer-id': 'member-shell' },
+        )
+      ).status,
+    ).toBe(200)
+    const replay = await ctx.request(`${ctx.path}/gallery-prepare`, input)
+    expect(await replay.json()).toMatchObject({ completed: true })
+    expect(
+      (
+        await ctx.request(`${ctx.path}/gallery-prepare`, input, {
+          'x-auth-kids-context': 'student',
+          'x-auth-user-id': ctx.sibling,
+        })
+      ).status,
+    ).toBe(403)
+  })
   test('selection does not complete; signed confirmation receives multiple immutable copies and unlocks only the quiz', async () => {
     const ctx = setup(),
       items = [await ctx.seed('dino'), await ctx.seed('cacto')]

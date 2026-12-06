@@ -1,26 +1,46 @@
 import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
+import { type AccountCourseCredit, createAccountCourseCredit } from './account-course-credit'
+import { type AccountLibrary, createAccountLibrary } from './account-library'
+import { type AccountSubscribe, createAccountSubscribe } from './account-subscribe'
 import { createAnnualNoticeStore } from './annual-notice-store'
 import {
   createAnnualRenewalNotices,
   gatewayAnnualNoticeRecipients,
   gatewayAnnualNoticeSender,
 } from './annual-notices'
+import { createCourseCreditAuthorizationStore } from './course-credit-authorization-store'
 import { familyOrderCycleTick } from './cycle-runner'
+import { createEarlyExits, type EarlyExits } from './early-exit'
+import { createEarlyExitStore } from './early-exit-store'
 import {
   gatewayCatalogQuotes,
+  gatewayCourseCreditFacts,
   gatewayCredits,
   gatewayFamilyAuthority,
+  gatewayFamilyPackageCatalog,
   gatewayLibraryDirectory,
   gatewayMembersDelivery,
+  gatewayPartialRefunds,
   gatewayPayments,
+  gatewayPixCharges,
+  gatewayRecurringAmounts,
+  gatewayWorkshopHolds,
 } from './gateway-adapters'
 import { pendingWorkshopQuotes } from './ports'
+import { createRecurringRiderStore } from './recurring-rider-store'
+import { createRecurringRiders, type RecurringRiders } from './recurring-riders'
+import { gatewayRiderReviewReceipts } from './rider-review-receipt.gateway'
 import { createFamilyOrderStore } from './store'
 
 const CYCLE_MS = 30_000
 let service: FamilyOrderService | undefined
+let earlyExits: EarlyExits | undefined
+let recurringRiders: RecurringRiders | undefined
+let accountCourseCredit: AccountCourseCredit | undefined
+let accountSubscribe: AccountSubscribe | undefined
+let accountLibrary: AccountLibrary | undefined
 let started = false
 
 /**
@@ -41,16 +61,99 @@ export function familyOrderService(
     workshops: pendingWorkshopQuotes,
     payments: gatewayPayments(gateway),
     credits: gatewayCredits(gateway),
+    courseCredits: gatewayCourseCreditFacts(gateway),
+    courseCreditAuthorizations: createCourseCreditAuthorizationStore(db),
     members: gatewayMembersDelivery(gateway),
+    workshopHolds: gatewayWorkshopHolds(gateway),
     clock: () => new Date(),
     log,
   })
   return service
 }
 
+/** Saída antecipada do anual com devolução por componente (pedida pela equipe no Admin). */
+export function familyEarlyExits(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+): EarlyExits {
+  earlyExits ??= createEarlyExits({
+    store: createEarlyExitStore(db),
+    members: gatewayMembersDelivery(gateway),
+    refunds: gatewayPartialRefunds(gateway),
+    clock: () => new Date(),
+    log,
+  })
+  return earlyExits
+}
+
+/**
+ * Crianças extras que acompanham a mensalidade da base: a fila muda o valor da assinatura no
+ * Payments e a família retira a extra (pelo BFF, com a autoridade de quem cuida da cobrança).
+ */
+export function familyRecurringRiders(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+): RecurringRiders {
+  recurringRiders ??= createRecurringRiders({
+    store: createRecurringRiderStore(db),
+    payments: gatewayRecurringAmounts(gateway),
+    reviewReceipts: gatewayRiderReviewReceipts(gateway),
+    family: gatewayFamilyAuthority(gateway),
+    clock: () => new Date(),
+    log,
+  })
+  return recurringRiders
+}
+
+/** Crédito do curso avulso pela conta do Família: o titular autoriza o outro adulto. */
+export function familyAccountCourseCredit(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+): AccountCourseCredit {
+  accountCourseCredit ??= createAccountCourseCredit({
+    family: gatewayFamilyAuthority(gateway),
+    orders: familyOrderService(db, gateway, log),
+  })
+  return accountCourseCredit
+}
+
+/** Assinatura do pacote pela conta do Família (cotação; o pedido usa o mesmo serviço). */
+export function familyAccountSubscribe(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+  options: Readonly<{ enabled: boolean }>,
+): AccountSubscribe {
+  accountSubscribe ??= createAccountSubscribe({
+    family: gatewayFamilyAuthority(gateway),
+    catalog: gatewayFamilyPackageCatalog(gateway),
+    orders: familyOrderService(db, gateway, log),
+    pix: gatewayPixCharges(gateway),
+    workshopHolds: gatewayWorkshopHolds(gateway),
+    enabled: options.enabled,
+  })
+  return accountSubscribe
+}
+
+/** Biblioteca avulsa pela conta do Família: a vitrine e a cotação (o pedido é o da assinatura). */
+export function familyAccountLibrary(
+  gateway: GatewayClient,
+  options: Readonly<{ enabled: boolean }>,
+): AccountLibrary {
+  accountLibrary ??= createAccountLibrary({
+    family: gatewayFamilyAuthority(gateway),
+    catalog: gatewayFamilyPackageCatalog(gateway),
+    enabled: options.enabled,
+  })
+  return accountLibrary
+}
+
 /**
  * Filas por processo: entregas, retomada financeira e recuperação (com reivindicação no banco) e
- * os avisos do plano de 12 meses (`accountUrl`: a conta no Família, onde a família renova).
+ * os avisos do plano de 12 meses, as saídas antecipadas paradas, as extras na mensalidade (`accountUrl`: a conta no Família, onde a família renova).
  */
 export function startFamilyOrderCycle(
   db: Database,
@@ -61,6 +164,8 @@ export function startFamilyOrderCycle(
   if (started) return
   started = true
   const orders = familyOrderService(db, gateway, log)
+  const exits = familyEarlyExits(db, gateway, log)
+  const riders = familyRecurringRiders(db, gateway, log)
   const annualNotices = createAnnualRenewalNotices({
     store: createAnnualNoticeStore(db),
     recipients: gatewayAnnualNoticeRecipients(gateway),
@@ -72,6 +177,8 @@ export function startFamilyOrderCycle(
   const timer = setInterval(
     familyOrderCycleTick(orders, log, [
       { event: 'family_order.annual_notice_cycle', run: annualNotices },
+      { event: 'family_order.early_exit_cycle', run: () => exits.cycle() },
+      { event: 'family_order.recurring_rider_cycle', run: () => riders.cycle() },
     ]),
     CYCLE_MS,
   )

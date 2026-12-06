@@ -4,6 +4,7 @@ import path from 'node:path'
 import { FAMILY_PARTICIPATION_TERMS_VERSION } from '@sistemazero/core/family-membership'
 import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { decodeJwt } from 'jose'
 import postgres from 'postgres'
 import { FamilyMembershipService } from '../../src/application/family/family-membership.service'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
@@ -11,6 +12,7 @@ import { GuardianInvitationService } from '../../src/application/guardians/guard
 import { LoginService } from '../../src/application/login/login.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
+import type { UserRole } from '../../src/domain/user/user.role'
 import { Email } from '../../src/domain/value-objects/email'
 import {
   createDbConnection,
@@ -139,14 +141,14 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
     }
   }
 
-  async function adult(firstName = 'Responsável', lastName = 'Teste') {
+  async function adult(firstName = 'Responsável', lastName = 'Teste', role: UserRole = 'customer') {
     const user = UserAggregate.register({
       id: randomUUID(),
       email: Email.create(`familia-${randomUUID()}@example.invalid`),
       passwordHash: await fakeHasher.hash(PASSWORD),
       firstName,
       lastName,
-      role: 'customer',
+      role,
       passwordSet: true,
     })
     await new DrizzleUserRepository(current().db).create(user)
@@ -181,6 +183,19 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
     const claims = await s.issuer.verifyAccessToken(tokens.accessToken)
     if (!claims?.sid) throw new Error('Sessão regular sem SID.')
     return s.guardians.resolveParentSession(person.id, claims.sid)
+  }
+
+  async function staffSession(s: ReturnType<typeof stack>, person: { id: string; email: string }) {
+    const { tokens } = await s.login.execute({ email: person.email, password: PASSWORD })
+    const claims = await s.issuer.verifyAccessToken(tokens.accessToken)
+    const exp = decodeJwt(tokens.accessToken).exp
+    if (!claims?.sid || typeof exp !== 'number')
+      throw new Error('Sessão administrativa sem prazo/SID.')
+    return {
+      userId: person.id,
+      sessionId: claims.sid,
+      sessionExpiresAt: new Date(exp * 1000).toISOString(),
+    }
   }
 
   function tokenFrom(messaging: FakeMessagingClient) {
@@ -238,8 +253,8 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
       identities: [{ userId: person.id, nickname: 'Mari Criadora', moderated: false }],
     })
 
-    const staff = await adult('Equipe', 'Moderação')
-    await s.membership.moderateNickname(staff.id, person.id, {
+    const staff = await adult('Equipe', 'Moderação', 'admin')
+    await s.membership.moderateNickname(await staffSession(s, staff), person.id, {
       note: 'Apelido fora das regras da comunidade.',
       requestId: randomUUID(),
     })
@@ -502,8 +517,8 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
     expect(waiting).toMatchObject({ code: 'FAMILY_INVITATION_REFUSED', reason: 'cooldown' })
 
     // Caso analisado pela equipe (ex.: segurança): sem espera artificial.
-    const staff = await adult('Equipe', 'Atendimento')
-    await s.membership.reviewExit(staff.id, home.familyId, exit.exitId, {
+    const staff = await adult('Equipe', 'Atendimento', 'admin')
+    await s.membership.reviewExit(await staffSession(s, staff), home.familyId, exit.exitId, {
       reason: 'security',
       note: 'Situação de segurança relatada e conferida.',
       requestId: randomUUID(),

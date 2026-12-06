@@ -14,6 +14,7 @@ import { LessonNotFoundError } from '../../domain/course/course.errors'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import { gallerySubmissionReceipt } from '../../domain/learning/gallery-receipt'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { lessonFactAudience } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { GalleryCopyRepository } from '../../domain/ports/gallery-copy-repository.port'
@@ -72,6 +73,7 @@ export class PintaLessonDeliveryService {
         lessonId,
       }),
     )
+    const ownerAudience = lessonFactAudience(owner.subjectKind)
     await owned(() =>
       assertLessonUnlocked(
         this.courses,
@@ -105,7 +107,7 @@ export class PintaLessonDeliveryService {
       return { completed: true, result: gallerySubmissionReceipt(previous!) }
     }
     const creation = await owned(() =>
-      this.creations.get(owner.userId, 'lesson-pinta', blockId, course.audience),
+      this.creations.get(owner.userId, 'lesson-pinta', blockId, ownerAudience),
     )
     if (
       !creation ||
@@ -113,7 +115,7 @@ export class PintaLessonDeliveryService {
       creation.accountId !== owner.accountId ||
       creation.tool !== 'lesson-pinta' ||
       creation.itemId !== blockId ||
-      creation.audience !== course.audience ||
+      creation.audience !== ownerAudience ||
       creation.deletedAt ||
       !creation.storageRef ||
       creation.revision !== delivery.sourceRevision ||
@@ -121,7 +123,7 @@ export class PintaLessonDeliveryService {
       creation.parts.length !== 0 ||
       creation.studioSealReceipt ||
       creation.storageRef !==
-        pintaLessonDraftSealedKey(owner.userId, blockId, creation.revision, course.audience)
+        pintaLessonDraftSealedKey(owner.userId, blockId, creation.revision, ownerAudience)
     )
       throw new ValidationError(
         'Guarde o desenho completo na sua conta antes de enviar. Se ele mudou, confira a versão e tente novamente.',

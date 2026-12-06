@@ -1,5 +1,6 @@
 import type { Logger } from '@sistemazero/core/logging'
 import type {
+  DpsDispatch,
   EmitDpsInput,
   EmitResult,
   SefinNacionalGateway,
@@ -13,7 +14,10 @@ import type {
 export class FakeSefinGateway implements SefinNacionalGateway {
   constructor(private readonly logger: Logger) {}
 
-  async emitDps(input: EmitDpsInput): Promise<EmitResult> {
+  async emitDps(input: EmitDpsInput, dispatch?: DpsDispatch): Promise<EmitResult> {
+    const xml = dispatch?.preparedXml ?? `<DPS-FAKE id="${input.dpsId}"/>`
+    if (dispatch && !(await dispatch.beforeSend(xml)))
+      throw new Error('DPS claim changed before dispatch')
     const accessKey =
       `00000000000000000000000000000000000000${String(input.dpsNumber).padStart(12, '0')}`.slice(
         -50,
@@ -23,7 +27,7 @@ export class FakeSefinGateway implements SefinNacionalGateway {
       kind: 'accepted',
       accessKey,
       nfseXml: `<NFSe-FAKE dpsId="${input.dpsId}"/>`,
-      dpsXml: `<DPS-FAKE id="${input.dpsId}"/>`,
+      dpsXml: xml,
     }
   }
 

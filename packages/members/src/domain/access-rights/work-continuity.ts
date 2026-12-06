@@ -17,6 +17,7 @@ const continuable = ResourceRefSchema.refine(
     [
       'created_work',
       'activity_attempt',
+      'activity_demo',
       'journey_execution',
       'assignment_variation_response',
     ].includes(resource.kind),
@@ -109,6 +110,7 @@ export function buildWorkContinuity(input: WorkContinuityCommand, at: Date) {
       'digital_catalog',
       'legacy_collection',
       'activity_attempt',
+      'activity_demo',
       'journey_execution',
       'assignment_variation_response',
       'created_work',
@@ -131,6 +133,7 @@ export function buildWorkContinuity(input: WorkContinuityCommand, at: Date) {
     [
       'created_work',
       'activity_attempt',
+      'activity_demo',
       'journey_execution',
       'assignment_variation_response',
     ].includes(grant.resource.kind) &&

@@ -25,6 +25,7 @@ import {
   adultRemovalPeerReceipts,
   appeals,
   comments,
+  communityAgreementReceipts,
   generalModerationSeen,
   moderationSeen,
   mutesBans,
@@ -43,6 +44,11 @@ type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | u
  * atual do catálogo e o UUID da conta criadora não classificam o sujeito.
  */
 const DELETE_STEPS: Step[] = [
+  {
+    key: 'community_agreement_receipts',
+    table: communityAgreementReceipts,
+    where: (a) => eq(communityAgreementReceipts.accountId, a),
+  },
   {
     key: 'native_reactions',
     table: reactions,

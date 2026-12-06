@@ -77,6 +77,21 @@ export function resolveGuardianSessionCarrier(
   }
 }
 
+/**
+ * Janela do "login recente" do responsável: ações que mudam acesso, cobrança ou dados sensíveis
+ * pedem autenticação real (senha, código ou step-up) há no máximo 15 minutos. Régua única do Auth
+ * e dos serviços que leem a hora pelos headers do Gateway.
+ */
+export const GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS = 15 * 60
+
+/** Hora desconhecida (`0`) ou no futuro nunca conta como recente. */
+export function isRecentGuardianAuth(authenticatedAtSeconds: number, now = new Date()): boolean {
+  const elapsed = Math.floor(now.getTime() / 1000) - authenticatedAtSeconds
+  return (
+    authenticatedAtSeconds > 0 && elapsed >= -60 && elapsed <= GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS
+  )
+}
+
 type GatewayHeaders = Readonly<Record<string, string | undefined>>
 
 /**

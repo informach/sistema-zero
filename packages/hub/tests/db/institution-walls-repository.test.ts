@@ -14,7 +14,6 @@ import type {
   CreateShowcaseThreadInput,
   ListThreadsOpts,
 } from '../../src/domain/ports/thread-repository.port'
-import { MicroCache } from '../../src/infrastructure/cache/micro-cache'
 import { DrizzleCommunityReadRepository } from '../../src/infrastructure/persistence/drizzle/community-read.repository'
 import {
   createDbConnection,
@@ -78,7 +77,7 @@ describe.skipIf(!databaseUrl)('mural de cada instituição (PostgreSQL)', () => 
     read = new DrizzleCommunityReadRepository(connection.db)
     service = new InstitutionWallService(
       walls,
-      new AccessResolutionService(new FakeMembersGateway(), new MicroCache(0), walls),
+      new AccessResolutionService(new FakeMembersGateway(), walls),
       () => now,
       () => randomUUID(),
     )

@@ -71,13 +71,14 @@ const { draftRequest } = (await import(
   ): Promise<Response>
 }
 const { buildApp, grantLifetime, seedSampleCourse } = (await import(
-  resolve(membersDir, 'tests/helpers.ts')
+  resolve(membersDir, 'tests/support/art-slots-current-owned-fixture.ts')
 )) as {
   buildApp(options: {
     projectExecutor: unknown
     internalToken: string
     pintaLessonSource: unknown
     pintaLessonModelSource: unknown
+    currentOwnedLessonFixture: { accountId: string; sessionId: string; sessionExpiresAt: string }
   }): MembersEnv
   grantLifetime(entitlements: unknown, options: { userId: string; courseRef: string }): unknown
   seedSampleCourse(
@@ -211,6 +212,7 @@ async function localCheck(_url: string | URL, init?: RequestInit): Promise<Respo
 // ── O members, com os extras importados e publicados ───────────────────────────────────────────
 const env = buildApp({
   internalToken: token,
+  currentOwnedLessonFixture: storage.identity,
   pintaLessonSource: storage.source,
   pintaLessonModelSource: models.source,
   projectExecutor: createStudioRuntimeChecker({
@@ -462,11 +464,12 @@ function fixtureDe(search: URLSearchParams) {
       slug: curso.slug,
       lessonId: id,
       viewerId: CRIANCA,
+      regularSessionId: storage.identity.sessionId,
       lessons: curso.ids,
       gabarito: curso.gabarito,
     }
   }
-  return { slug, lessonId, viewerId: CRIANCA }
+  return { slug, lessonId, viewerId: CRIANCA, regularSessionId: storage.identity.sessionId }
 }
 
 /**
@@ -581,7 +584,7 @@ Bun.serve({
       return new Response(Bun.file(resolve(app, 'public', path.slice(1))))
     if (path !== '/') return new Response('Not found', { status: 404 })
     return new Response(
-      '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/studio.css"></head><body><div id="root"></div><script type="module" src="/client.js"></script></body></html>',
+      `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="sz-session" content="${storage.identity.sessionId}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/studio.css"></head><body><div id="root"></div><script type="module" src="/client.js"></script></body></html>`,
       { headers: { 'Content-Type': 'text/html' } },
     )
   },

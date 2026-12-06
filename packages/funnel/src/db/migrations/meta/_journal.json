@@ -225,6 +225,69 @@
       "when": 1796404495612,
       "tag": "0031_easy_komodo",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796409200330,
+      "tag": "0032_aspiring_eddie_brock",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796410607728,
+      "tag": "0033_furry_mathemanic",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796411722684,
+      "tag": "0034_absent_alex_wilder",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796413684315,
+      "tag": "0035_fast_madame_masque",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796416078132,
+      "tag": "0036_curved_lady_bullseye",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796420523858,
+      "tag": "0037_keen_imperial_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796422495712,
+      "tag": "0038_abnormal_nebula",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796435021092,
+      "tag": "0039_rider_review_intent",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796435050891,
+      "tag": "0040_rider_review_acceptance_immutability",
+      "breakpoints": true
     }
   ]
 }

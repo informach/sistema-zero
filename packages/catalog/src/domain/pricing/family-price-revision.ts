@@ -169,9 +169,16 @@ export function buildFamilyQuote(
   let expiresAt = options.now.getTime() + options.ttlSeconds * 1_000
   if (options.availabilityEndsAt !== null)
     expiresAt = Math.min(expiresAt, Date.parse(InstantSchema.parse(options.availabilityEndsAt)))
+  // Uma criança é uma unidade contratada: cada uma conserva identidade e preço próprios.
+  // A seleção continua agregada por oferta; só a autoria da cotação expande os componentes.
+  const selections = parsed.items.flatMap((item) =>
+    byOffer.get(item.offerId)?.draft.schedule.unit === 'additional_profile'
+      ? Array.from({ length: item.quantity }, () => ({ offerId: item.offerId, quantity: 1 }))
+      : [item],
+  )
   const components: Array<FamilyPricingQuote['components'][number]> = []
   const lines: Array<FamilyPricingQuote['snapshot']['lines'][number]> = []
-  for (const item of parsed.items) {
+  for (const item of selections) {
     const revision = byOffer.get(item.offerId)
     if (!revision)
       throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', 'Oferta sem revisão de preço.')

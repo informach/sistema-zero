@@ -70,6 +70,11 @@ export const ResourceRefSchema = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ kind: z.literal('activity_attempt'), attemptId: IdentityUuidSchema }),
   z.strictObject({
+    kind: z.literal('activity_demo'),
+    demoId: IdentityUuidSchema,
+    accountId: IdentityUuidSchema,
+  }),
+  z.strictObject({
     kind: z.literal('assignment_variation_response'),
     responseId: IdentityUuidSchema,
   }),

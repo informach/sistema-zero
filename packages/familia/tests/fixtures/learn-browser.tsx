@@ -6,7 +6,7 @@ import {
 import { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LearnCatalog } from '../../src/components/familia/learn/learn-catalog'
-import type { LearnCourse } from '../../src/lib/learn-shelves'
+import type { EditorialShelf, LearnCourse } from '../../src/lib/learn-shelves'
 
 /**
  * 1.8 (proposta Família): o Aprender real em prateleiras, com um roteador de prova que troca a URL
@@ -51,6 +51,17 @@ const courses: LearnCourse[] = [
   course('Câmera e luz', { track: '3d', level: 'intermediario' }),
 ]
 
+// Trilha editorial da autoria: os MESMOS cursos do catálogo, na ordem sugerida.
+const editorial: EditorialShelf[] = [
+  {
+    id: '11111111-1111-4111-8111-111111111111',
+    name: 'Vida digital em família',
+    objective: 'Combinar telas e jogos em casa.',
+    featured: true,
+    courses: [courses[6], courses[0]].filter((item): item is LearnCourse => item !== undefined),
+  },
+]
+
 function Fixture() {
   const [href, setHref] = useState(() => window.location.pathname + window.location.search)
   const url = useMemo(() => new URL(href, window.location.origin), [href])
@@ -68,7 +79,11 @@ function Fixture() {
         <SearchParamsContext.Provider value={url.searchParams as never}>
           <main className="sz-page flex flex-col gap-8 pt-8 pb-16">
             <h1 className="sz-h1">Aprender</h1>
-            <LearnCatalog courses={courses} saved={[{ courseId: courses[2]?.courseId ?? '' }]} />
+            <LearnCatalog
+              courses={courses}
+              saved={[{ courseId: courses[2]?.courseId ?? '' }]}
+              editorial={editorial}
+            />
           </main>
         </SearchParamsContext.Provider>
       </PathnameContext.Provider>

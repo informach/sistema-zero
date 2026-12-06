@@ -8,10 +8,11 @@ import type { AvatarRepository } from '../../domain/ports/avatar-repository.port
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
 import { adultJourneysFor, badgeOf } from '../gamification/get-ranking-leaderboard.service'
 import type { AdultJourneyBadgeView } from '../mappers/views'
+import { type AdultPublicNamesSource, readPublicAdultNames } from './public-adult-names'
 
 export interface AdultPublicIdentityView {
   userId: string
-  displayName: string
+  nickname: string | null
   /** A foto do avatar 3D de quem mostra o perfil (ausente sem foto). */
   photoUrl?: string
   /** A etapa da jornada adulta (ausente sem jornada configurada). */
@@ -24,6 +25,7 @@ export class AdultProfileService {
     private readonly clock: () => Date,
     private readonly avatars?: Pick<AvatarRepository, 'listPhotoUrlsByProfileIds'>,
     private readonly journey?: Pick<AdultJourneyService, 'positions'>,
+    private readonly names?: AdultPublicNamesSource | null,
   ) {}
   async read(userId: string) {
     return (await this.repository.get(userId)) ?? { ...DEFAULT_ADULT_PROFILE_PREFERENCES }
@@ -42,22 +44,23 @@ export class AdultProfileService {
    */
   async publicIdentities(ids: string[]): Promise<AdultPublicIdentityView[]> {
     const identities = await this.repository.listPublic(ids)
-    if (identities.length === 0) return identities
+    if (identities.length === 0) return []
     const publicIds = identities.map((identity) => identity.userId)
-    const [photos, journeys] = await Promise.all([
+    const [photos, journeys, names] = await Promise.all([
       this.avatars
         ? this.avatars
             .listPhotoUrlsByProfileIds(publicIds, 'adult')
             .catch(() => new Map<string, string>())
         : Promise.resolve(new Map<string, string>()),
       adultJourneysFor(this.journey, 'adult', publicIds),
+      readPublicAdultNames(this.names, publicIds),
     ])
     return identities.map((identity) => {
       const photoUrl = photos.get(identity.userId)
       const journey = journeys.get(identity.userId)
       return {
         userId: identity.userId,
-        displayName: identity.displayName,
+        nickname: names.get(identity.userId) ?? null,
         ...(photoUrl ? { photoUrl } : {}),
         ...(journey ? { journey: badgeOf(journey) } : {}),
       }

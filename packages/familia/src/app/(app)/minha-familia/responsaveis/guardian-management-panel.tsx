@@ -16,7 +16,6 @@ import { ConfirmDialog } from '@sistemazero/ui/confirm-dialog'
 import { Input } from '@sistemazero/ui/input'
 import { Check, Clock, Copy, Link2, RefreshCw, ShieldCheck, UserRoundMinus } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { useKidsOrigin } from '@/components/familia/parents/kids-origin'
 import { apiGet, apiSend } from '@/lib/api'
 import {
   ParentSection,
@@ -53,9 +52,10 @@ export function GuardianManagementPanel({
   profile: GuardedProfileSummary
   userId: string
 }) {
-  // A entrada do convite (com o cadastro de quem ainda não tem conta) mora no Kids até o 1.7. Sem a
-  // origem dele, o convite não é criado aqui: o link não teria para onde levar.
-  const invitationOrigin = useKidsOrigin()
+  // A entrada do convite (com o cadastro de quem ainda não tem conta) mora no próprio Família
+  // (`/convite/responsavel`, #32): o link leva a este app.
+  const [invitationOrigin, setInvitationOrigin] = useState<string | null>(null)
+  useEffect(() => setInvitationOrigin(window.location.origin), [])
   const [directory, setDirectory] = useState<GuardianManagementView | null>(null),
     [loading, setLoading] = useState(true),
     [error, setError] = useState<string | null>(null),

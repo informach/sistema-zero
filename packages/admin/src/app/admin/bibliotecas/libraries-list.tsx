@@ -39,11 +39,13 @@ export const stateVariant = (state: ActivityLibraryView['state']) =>
 /** As bibliotecas da plataforma (catálogo aberto: qualquer tema) e a criação de uma nova. */
 export function LibrariesList({
   libraries,
+  hasMore,
   canWrite,
   onOpen,
   onCreated,
 }: {
   libraries: readonly ActivityLibraryView[]
+  hasMore: boolean
   canWrite: boolean
   onOpen: (libraryId: string) => void
   onCreated: (library: ActivityLibraryView) => void
@@ -66,7 +68,11 @@ export function LibrariesList({
           </Button>
         )
       ) : null}
-      {libraries.length === 0 ? (
+      {libraries.length === 0 && hasMore ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          Ainda há bibliotecas para consultar.
+        </p>
+      ) : libraries.length === 0 ? (
         <EmptyState
           zappy="happy"
           title="Nenhuma biblioteca ainda"

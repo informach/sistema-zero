@@ -74,6 +74,8 @@ function setup() {
   // A resposta do funil às ações do checkout, quando o teste a troca.
   let funnel: { status: number; body: unknown } | null = null
   let audience: 'kids' | 'adult' = 'kids'
+  // As ofertas dos cursos para pais (Família): `null` = o app não vende curso para pais.
+  let parentRefs: Set<string> | null = null
   const calls: { path: string; body: unknown }[] = []
   const reads: string[] = []
   const offers = new Map<string, CommerceCatalogOffer>()
@@ -84,6 +86,10 @@ function setup() {
   const deps: CommerceRouteDeps = {
     get audience() {
       return audience
+    },
+    get parentCourseOffer() {
+      const refs = parentRefs
+      return refs ? async (ref: string) => refs.has(ref) : undefined
     },
     session: { getSession: async () => user },
     auth: { getMe: async () => reply({ user: buyer }, authStatus) },
@@ -194,8 +200,73 @@ function setup() {
     setAudience: (value: 'kids' | 'adult') => {
       audience = value
     },
+    setParentRefs: (value: string[] | null) => {
+      parentRefs = value ? new Set(value) : null
+    },
   }
 }
+
+describe('curso para pais vendido no Família (#32)', () => {
+  const course: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000009',
+    slug: 'vilao-em-aliado',
+    name: 'Transformando o vilão em aliado',
+    priceCents: 9700,
+    pricingMode: 'one_time',
+    billingIntervalMonths: null,
+    accessMode: 'fixed',
+    product: { ...offer.product, sku: 'VILAO-ALIADO', name: 'Vilão em aliado' },
+  }
+  const fromPage = { kind: 'offer', offerRef: course.slug }
+
+  test('o app adulto só vende o produto do Kids quando é a oferta de um curso para pais', async () => {
+    const q = setup()
+    q.setAudience('adult')
+    q.addOffer(course)
+    q.setProduct(200, course.slug)
+    const closed = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(closed.status).toBe(404)
+    q.calls.length = 0
+    q.setParentRefs([course.slug])
+    const open = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(open.status).toBe(200)
+    // A compra corre no público do produto (Kids), com a conta adulta própria.
+    const funnelCalls = q.calls.filter((call) => call.path.startsWith('/funnel/internal/commerce/'))
+    expect(funnelCalls.length).toBeGreaterThan(0)
+    for (const call of funnelCalls)
+      expect(
+        (call.body as { account: { audience: string; userId: string } }).account,
+      ).toMatchObject({ audience: 'kids', userId: accountId })
+  })
+
+  test('o curso para pais não troca para a oferta irmã do alternador', async () => {
+    const q = setup()
+    q.setAudience('adult')
+    q.addOffer({ ...course, content: { altOffer: { slug: 'vilao-mensal' } } })
+    q.addOffer({ ...course, id: '40000000-0000-4000-8000-000000000010', slug: 'vilao-mensal' })
+    q.setProduct(200, course.slug)
+    q.setParentRefs([course.slug])
+    expect(
+      (
+        await q.routes.commerce.POST(
+          request({ action: 'inspect', origin: fromPage, offerRef: 'vilao-mensal' }),
+        )
+      ).status,
+    ).toBe(404)
+  })
+
+  test('outra oferta do Kids continua fora do app adulto', async () => {
+    const q = setup()
+    q.setAudience('adult')
+    q.addOffer(course)
+    q.setProduct(200, course.slug)
+    q.setParentRefs(['outro-curso'])
+    expect(
+      (await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))).status,
+    ).toBe(404)
+  })
+})
 describe('blocos e cards comerciais autenticados', () => {
   test('benefício usa a matrícula servida pelo members e ignora a origem enviada pelo navegador', async () => {
     const q = setup()

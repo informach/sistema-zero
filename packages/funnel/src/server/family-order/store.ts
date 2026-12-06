@@ -27,6 +27,8 @@ import { alias } from 'drizzle-orm/pg-core'
 import type { Database } from '../../db/client'
 import {
   componentAcceptances,
+  componentEarlyExits,
+  courseCreditAuthorizations,
   familyOrders,
   fulfillmentOperations,
   orderCharges,
@@ -34,10 +36,18 @@ import {
   orderFundings,
   purchasedComponents,
 } from '../../db/schema'
+import { CurrentFamilyAccountAuthority } from './account-authority'
 import type { AttentionInput } from './attention'
 import { stableUuid } from './build-order'
 import { deriveDelivery, deriveOrderState, planOperations } from './plan'
 import { FamilyOrderConflictError } from './ports'
+import {
+  endRidersOfCharge,
+  ensureRecurringRiders,
+  recurringRiderDependents,
+  recurringRiderPlans,
+  riderBaseVersion,
+} from './recurring-rider-store'
 import { readOrderSnapshot } from './snapshot'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -49,6 +59,8 @@ export type CycleRow = typeof orderCycles.$inferSelect
 export type OperationRow = typeof fulfillmentOperations.$inferSelect
 
 export type NewFamilyOrder = Readonly<{
+  /** Estado local observado ANTES da leitura de cobertura; não é prova de licença. */
+  expectedFamilyState: string
   order: Readonly<{
     id: string
     accountId: string
@@ -58,6 +70,7 @@ export type NewFamilyOrder = Readonly<{
     snapshot: PurchasedOfferSnapshotV2
     snapshotSha256: string
     quoteId: string
+    creditSourcePaymentId: string | null
   }>
   components: readonly Omit<
     ComponentRow,
@@ -92,8 +105,8 @@ export type OrderDetail = Readonly<{
 export const LATE_PAYMENT_REASON =
   'Pagamento confirmado depois que o pedido foi encerrado; conferir antes de entregar ou devolver.'
 
-/** Snapshot ilegível conta como base: na dúvida, não abre uma segunda cobrança de plano. */
-function paidBaseAwaitingDelivery(row: Readonly<{ snapshot: unknown; componentId: string }>) {
+/** Snapshot ilegível conta como base: na dúvida, não abre segunda base nem crédito de primeira. */
+function baseComponentRow(row: Readonly<{ snapshot: unknown; componentId: string }>) {
   const parsed = PurchasedOfferSnapshotV2Schema.safeParse(row.snapshot)
   if (!parsed.success) return true
   const component = parsed.data.components.find((item) => item.id === row.componentId)
@@ -104,38 +117,100 @@ async function lockKey(tx: Tx, key: string) {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`)
 }
 
-async function load(
+/**
+ * Cerca otimista sem relógio: uma consulta lê todas as versões locais da família.
+ * O resultado é só um hash, sem limitar a população nem transportar dados de cobrança.
+ * Mudanças de lease podem invalidar conservadoramente uma cotação; nunca liberam compra.
+ */
+export async function captureFamilyOrderState(
+  reader: Pick<Database, 'execute'>,
+  familyId: string,
+): Promise<string> {
+  const [row] = await reader.execute<{ fingerprint: string }>(sql`
+    select encode(sha256(convert_to(jsonb_build_array(coalesce(jsonb_agg(jsonb_build_array(
+      o.id, o.xmin::text,
+      (select jsonb_agg(jsonb_build_array(p.component_id, p.xmin::text) order by p.component_id)
+        from ${purchasedComponents} p where p.order_id = o.id),
+      (select jsonb_agg(jsonb_build_array(c.id, c.xmin::text) order by c.id)
+        from ${orderCharges} c where c.order_id = o.id),
+      (select jsonb_agg(jsonb_build_array(f.id, f.xmin::text) order by f.id)
+        from ${orderFundings} f where f.order_id = o.id),
+      (select jsonb_agg(jsonb_build_array(c.payment_id, c.xmin::text) order by c.payment_id)
+        from ${orderCycles} c where c.order_id = o.id),
+      (select jsonb_agg(jsonb_build_array(f.id, f.xmin::text) order by f.id)
+        from ${fulfillmentOperations} f where f.order_id = o.id)
+    ) order by o.id), '[]'::jsonb),
+      (select coalesce(jsonb_agg(jsonb_build_array(a.id, a.xmin::text) order by a.id), '[]'::jsonb)
+        from ${courseCreditAuthorizations} a where a.family_id = ${familyId}::uuid),
+      (select coalesce(jsonb_agg(jsonb_build_array(e.operation_id, e.xmin::text) order by e.operation_id), '[]'::jsonb)
+        from ${componentEarlyExits} e where e.family_id = ${familyId}::uuid)
+    )::text, 'UTF8')), 'hex') as fingerprint
+    from ${familyOrders} o where o.family_id = ${familyId}::uuid`)
+  if (!row) throw new FamilyOrderConflictError('Estado da família indisponível; confira de novo.')
+  return row.fingerprint
+}
+
+async function loadMany(
   reader: Pick<Database, 'select'>,
-  orderId: string,
-): Promise<OrderDetail | null> {
-  const [order] = await reader.select().from(familyOrders).where(eq(familyOrders.id, orderId))
-  if (!order) return null
+  orderIds: readonly string[],
+  beforeSql?: () => Promise<void>,
+): Promise<OrderDetail[]> {
+  if (!orderIds.length) return []
+  await beforeSql?.()
+  const orders = await reader
+    .select()
+    .from(familyOrders)
+    .where(inArray(familyOrders.id, [...orderIds]))
+  if (!orders.length) return []
+  await beforeSql?.()
   const components = await reader
     .select()
     .from(purchasedComponents)
-    .where(eq(purchasedComponents.orderId, orderId))
+    .where(inArray(purchasedComponents.orderId, [...orderIds]))
     .orderBy(asc(purchasedComponents.position))
+  await beforeSql?.()
   const charges = await reader
     .select()
     .from(orderCharges)
-    .where(eq(orderCharges.orderId, orderId))
+    .where(inArray(orderCharges.orderId, [...orderIds]))
     .orderBy(asc(orderCharges.id))
+  await beforeSql?.()
   const fundings = await reader
     .select()
     .from(orderFundings)
-    .where(eq(orderFundings.orderId, orderId))
+    .where(inArray(orderFundings.orderId, [...orderIds]))
+  await beforeSql?.()
   const cycles = await reader
     .select()
     .from(orderCycles)
-    .where(eq(orderCycles.orderId, orderId))
+    .where(inArray(orderCycles.orderId, [...orderIds]))
     .orderBy(asc(orderCycles.paidAt))
+  await beforeSql?.()
   const operations = await reader
     .select()
     .from(fulfillmentOperations)
-    .where(eq(fulfillmentOperations.orderId, orderId))
+    .where(inArray(fulfillmentOperations.orderId, [...orderIds]))
     .orderBy(asc(fulfillmentOperations.generation), asc(fulfillmentOperations.componentId))
-  return { order, components, charges, fundings, cycles, operations }
+  return orders.map((order) => ({
+    order,
+    components: components.filter((item) => item.orderId === order.id),
+    charges: charges.filter((item) => item.orderId === order.id),
+    fundings: fundings.filter((item) => item.orderId === order.id),
+    cycles: cycles.filter((item) => item.orderId === order.id),
+    operations: operations.filter((item) => item.orderId === order.id),
+  }))
 }
+
+async function load(
+  reader: Pick<Database, 'select'>,
+  orderId: string,
+  beforeSql?: () => Promise<void>,
+): Promise<OrderDetail | null> {
+  return (await loadMany(reader, [orderId], beforeSql))[0] ?? null
+}
+
+/** Mesmas projeções literais, também disponíveis à leitura privada qualificada. */
+export { load as readFamilyOrderDetail, loadMany as readFamilyOrderDetails }
 
 /**
  * Persistência do pedido familiar (P1-05). O snapshot é gravado uma vez e nada o atualiza. Toda
@@ -181,6 +256,7 @@ export function createFamilyOrderStore(db: Database) {
         charges,
         cycles,
         operations,
+        riders: await recurringRiderPlans(tx, orderId),
       })
       for (const review of plan.reviews) {
         const component = components.find((item) => item.componentId === review.componentId)
@@ -203,6 +279,9 @@ export function createFamilyOrderStore(db: Database) {
             .returning()),
         )
     }
+    // Extra coterminal entregue numa base mensal passa a acompanhar a mensalidade (fila própria).
+    if (read.ok)
+      await ensureRecurringRiders(tx, { order, snapshot: read.snapshot, operations, now })
     for (const component of components) {
       const before = detail.components.find((item) => item.componentId === component.componentId)
       component.deliveryState = deriveDelivery(
@@ -252,10 +331,22 @@ export function createFamilyOrderStore(db: Database) {
     authorization?: Readonly<{ assertCurrent(): void }>,
   ): Promise<T> {
     return db.transaction(async (tx) => {
+      const [owner] = await tx
+        .select({ familyId: familyOrders.familyId })
+        .from(familyOrders)
+        .where(eq(familyOrders.id, orderId))
+      // Mesma ordem em toda mutação: família, depois pedido. Nenhum RPC nesta transação.
+      if (owner) await lockKey(tx, `family-order:${owner.familyId}`)
       await lockKey(tx, `family-order-state:${orderId}`)
       authorization?.assertCurrent()
       const result = await effect(tx)
       await settle(tx, orderId, now)
+      // A base mudou: os pedidos das extras que a acompanham na mensalidade derivam de novo (um
+      // ciclo da base entregue renova a extra). Mesma ordem de travas: família, depois pedidos.
+      for (const dependent of await recurringRiderDependents(tx, orderId)) {
+        await lockKey(tx, `family-order-state:${dependent}`)
+        await settle(tx, dependent, now)
+      }
       authorization?.assertCurrent()
       return result
     })
@@ -286,17 +377,49 @@ export function createFamilyOrderStore(db: Database) {
   }
 
   return {
-    async findByIdempotency(accountId: string, idempotencyKey: string) {
-      const [row] = await db
-        .select()
-        .from(familyOrders)
-        .where(
-          and(
-            eq(familyOrders.accountId, accountId),
-            eq(familyOrders.idempotencyKey, idempotencyKey),
-          ),
-        )
-      return row ?? null
+    captureFamilyState: (familyId: string, account?: CurrentFamilyAccountAuthority) =>
+      account
+        ? account.read(db, async (tx, beforeSql) => {
+            await beforeSql()
+            return captureFamilyOrderState(tx, familyId)
+          })
+        : captureFamilyOrderState(db, familyId),
+    async findByIdempotency(
+      accountId: string,
+      idempotencyKey: string,
+      account?: CurrentFamilyAccountAuthority,
+    ) {
+      account?.assertAccount(accountId)
+      const read = async (reader: Pick<Database, 'select'>, beforeSql: () => Promise<void>) => {
+        await beforeSql()
+        const [row] = await reader
+          .select()
+          .from(familyOrders)
+          .where(
+            and(
+              eq(familyOrders.accountId, accountId),
+              eq(familyOrders.idempotencyKey, idempotencyKey),
+            ),
+          )
+        return row ?? null
+      }
+      return account ? account.read(db, read) : read(db, async () => {})
+    },
+
+    async detailForAccount(
+      accountId: string,
+      orderId: string,
+      account: CurrentFamilyAccountAuthority,
+    ) {
+      account.assertAccount(accountId)
+      return account.read(db, async (tx, beforeSql) => {
+        await beforeSql()
+        const [own] = await tx
+          .select({ id: familyOrders.id })
+          .from(familyOrders)
+          .where(and(eq(familyOrders.id, orderId), eq(familyOrders.accountId, accountId)))
+        return own ? load(tx, orderId, beforeSql) : null
+      })
     },
 
     /**
@@ -307,11 +430,15 @@ export function createFamilyOrderStore(db: Database) {
     async create(
       input: NewFamilyOrder,
       now: Date,
-      authorization?: Readonly<{ assertCurrent(): void }>,
+      authorization?: CurrentFamilyAccountAuthority | Readonly<{ assertCurrent(): void }>,
     ): Promise<OrderRow> {
-      return db.transaction(async (tx) => {
+      if (authorization instanceof CurrentFamilyAccountAuthority)
+        authorization.assertAccount(input.order.accountId)
+      const work = async (tx: Tx, beforeSql: () => Promise<void>): Promise<OrderRow> => {
+        await beforeSql()
         await lockKey(tx, `family-order:${input.order.familyId}`)
         authorization?.assertCurrent()
+        await beforeSql()
         const [same] = await tx
           .select()
           .from(familyOrders)
@@ -327,6 +454,22 @@ export function createFamilyOrderStore(db: Database) {
           authorization?.assertCurrent()
           return same
         }
+        await beforeSql()
+        const [exitPending] = await tx
+          .select({ id: componentEarlyExits.operationId })
+          .from(componentEarlyExits)
+          .where(
+            and(
+              eq(componentEarlyExits.familyId, input.order.familyId),
+              eq(componentEarlyExits.state, 'requested'),
+            ),
+          )
+          .limit(1)
+        if (exitPending)
+          throw new FamilyOrderConflictError(
+            'A saída deste plano ainda está sendo confirmada; aguarde antes de contratar novamente.',
+          )
+        await beforeSql()
         const [open] = await tx
           .select({ id: familyOrders.id })
           .from(familyOrders)
@@ -350,6 +493,7 @@ export function createFamilyOrderStore(db: Database) {
         // Uma base por família (proposta Família): a base paga e ainda não entregue não aparece na
         // cobertura do Members, então a cotação não a vê; quem segura a segunda é esta trava.
         if (input.order.snapshot.components.some((item) => isFamilyBaseDelivery(item.delivery))) {
+          await beforeSql()
           const undelivered = await tx
             .select({
               snapshot: familyOrders.snapshot,
@@ -366,12 +510,18 @@ export function createFamilyOrderStore(db: Database) {
               ),
             )
             .limit(200)
-          if (undelivered.length >= 200 || undelivered.some(paidBaseAwaitingDelivery))
+          if (undelivered.length >= 200 || undelivered.some(baseComponentRow))
             throw new FamilyOrderConflictError(
               'O plano da família já foi pago e está sendo liberado; aguarde antes de comprar outro.',
             )
         }
+        await beforeSql()
+        if ((await captureFamilyOrderState(tx, input.order.familyId)) !== input.expectedFamilyState)
+          throw new FamilyOrderConflictError(
+            'A família mudou durante a conferência; solicite uma nova cotação.',
+          )
         const snapshot = input.order.snapshot
+        await beforeSql()
         const [row] = await tx
           .insert(familyOrders)
           .values({
@@ -386,6 +536,7 @@ export function createFamilyOrderStore(db: Database) {
           })
           .returning()
         if (!row) throw new FamilyOrderConflictError('Pedido não gravado.')
+        await beforeSql()
         await tx.insert(purchasedComponents).values(
           input.components.map((item) => ({
             ...item,
@@ -393,8 +544,10 @@ export function createFamilyOrderStore(db: Database) {
             deliveryState: 'pending' as const,
           })),
         )
+        await beforeSql()
         await tx.insert(componentAcceptances).values([...input.acceptances])
-        if (input.charges.length)
+        if (input.charges.length) {
+          await beforeSql()
           await tx.insert(orderCharges).values(
             input.charges.map((charge) => ({
               ...charge,
@@ -403,15 +556,40 @@ export function createFamilyOrderStore(db: Database) {
               updatedAt: now,
             })),
           )
+        }
+        await beforeSql()
         await tx
           .insert(orderFundings)
           .values(input.fundings.map((funding) => ({ ...funding, state: 'pending' as const })))
         authorization?.assertCurrent()
         return row
-      })
+      }
+      return authorization instanceof CurrentFamilyAccountAuthority
+        ? authorization.write(db, work)
+        : db.transaction((tx) => work(tx, async () => {}))
     },
 
     detail: (orderId: string): Promise<OrderDetail | null> => load(db, orderId),
+
+    /**
+     * A família já teve uma base financiada (paga ou coberta por crédito) em outro pedido: o crédito
+     * do curso avulso é só da primeira assinatura. Mais de 200 componentes financiados também conta.
+     */
+    async familyHadBase(familyId: string, exceptOrderId: string | null): Promise<boolean> {
+      const rows = await db
+        .select({ snapshot: familyOrders.snapshot, componentId: purchasedComponents.componentId })
+        .from(purchasedComponents)
+        .innerJoin(familyOrders, eq(familyOrders.id, purchasedComponents.orderId))
+        .where(
+          and(
+            eq(familyOrders.familyId, familyId),
+            exceptOrderId ? ne(familyOrders.id, exceptOrderId) : undefined,
+            eq(purchasedComponents.fundingState, 'funded'),
+          ),
+        )
+        .limit(200)
+      return rows.length >= 200 || rows.some(baseComponentRow)
+    },
 
     /** Reserva feita no Payments: o pedido e os financiamentos passam a apontar para ela. */
     async attachCredit(orderId: string, creditApplicationId: string, now: Date) {
@@ -600,7 +778,11 @@ export function createFamilyOrderStore(db: Database) {
             and(
               eq(orderCharges.id, input.chargeId),
               eq(orderCharges.orderId, input.orderId),
-              eq(orderCharges.amountCents, input.amountCents),
+              // O pagamento perdido é o da primeira cobrança: a reduzida pelo crédito, se houver.
+              eq(
+                sql`coalesce(${orderCharges.firstChargeCents}, ${orderCharges.amountCents})`,
+                input.amountCents,
+              ),
               eq(orderCharges.kind, input.subscriptionId ? 'subscription' : 'one_time'),
               inArray(orderCharges.state, ['pending', 'failed']),
               isNotNull(orderCharges.attemptedAt),
@@ -687,6 +869,16 @@ export function createFamilyOrderStore(db: Database) {
      * Cobrança recusada ou vencida. Se nada mais foi cobrado nem tentado, o pedido inteiro é
      * encerrado e a família pode comprar de novo. Cobrança paga nunca é encerrada aqui.
      */
+    /** Assinatura da base encerrada (cancelada a pedido ou pela operadora): as extras param. */
+    async endRecurringRiders(charge: Pick<ChargeRow, 'id' | 'orderId'>, now: Date) {
+      return change(charge.orderId, now, (tx) => endRidersOfCharge(tx, charge.id, now))
+    },
+
+    /** Versão da base no ciclo que esta geração da extra entrega (`null` = não conferível). */
+    riderBaseVersion: (
+      operation: Pick<OperationRow, 'orderId' | 'componentId' | 'cyclePaymentId'>,
+    ) => riderBaseVersion(db, operation),
+
     async closeCharge(charge: Pick<ChargeRow, 'id' | 'orderId'>, now: Date) {
       await change(charge.orderId, now, async (tx) => {
         const [closed] = await tx

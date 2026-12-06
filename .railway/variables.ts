@@ -506,6 +506,25 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_SECRET_ACCESS_KEY',
   ],
+  // Serviço de IA (05/12/2026), só no staging por enquanto (`staging-services/ai.json`). Destinado a centralizar
+  // OpenAI, Anthropic e OpenRouter após o corte dos consumidores na etapa2. As chaves da OpenAI e da Anthropic nascem com o valor
+  // `pendente` (conta como ausente): trocar no painel não exige mudar este arquivo.
+  ai: [
+    'AI_HMAC_SECRET',
+    'GATEWAY_URL',
+    'AI_MODEL_HELPDESK',
+    'AI_MODEL_MARKETING',
+    'AI_MODEL_PENSA',
+    'AI_MODEL_ZAPPY',
+    'ANTHROPIC_API_KEY',
+    'DATABASE_URL',
+    'HOST',
+    'INTERNAL_API_TOKEN',
+    'NODE_ENV',
+    'OPENAI_API_KEY',
+    'OPENROUTER_API_KEY',
+    'PORT',
+  ],
   // Instituições (28/11/2026), só no staging por enquanto: a definição mora em
   // `staging-services/` e o serviço não tem entrada em `extra.production`. Criar as variáveis no
   // painel do staging antes do push que declara o serviço.
@@ -599,6 +618,11 @@ const extra: Record<string, Record<string, string[]>> = {
       'MEMBERS_COMMERCE_DELIVERY_TOKEN',
       // P1-10: mesmo par Admin/Gateway criado na staging; recebe no próximo deploy com gates.
       'ADMIN_HMAC_SECRET',
+      // Serviço de IA (05/12/2026), só no staging: a rota /ai/* existe com AI_URL; o token é o
+      // INTERNAL_API_TOKEN do serviço (referência no painel).
+      'AI_HMAC_SECRET',
+      'AI_INTERNAL_TOKEN',
+      'AI_URL',
     ],
     fiscal: [],
     marketing: [],
@@ -627,6 +651,7 @@ const extra: Record<string, Record<string, string[]>> = {
     // A4: a casca da prévia do Clássico na aula, como no Família. Revisão da A4: os exemplos grandes
     // (`STUDIO_EXAMPLES_ORIGIN`) são da galeria do Estúdio livre, que o Escola não tem.
     escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],
+    ai: [],
   },
   production: {
     'arquipelago-api': [],

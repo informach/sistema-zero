@@ -1,0 +1,114 @@
+'use client'
+import { type LiveCohortSale, liveCohortSaleIssue } from '@sistemazero/core/live'
+import { useId } from 'react'
+
+/** Referência do preço do ingresso online (hipótese da tabela preparada, não uma regra). */
+export const DEFAULT_OCCURRENCE_PRICE = '89,90'
+
+/** "89,90" → 8990 centavos; `null` = valor ilegível. */
+export function priceCents(text: string): number | null {
+  const clean = text
+    .replace(/\s|R\$/g, '')
+    .replace(/\./g, '')
+    .replace(',', '.')
+  if (!/^\d+(\.\d{1,2})?$/.test(clean)) return null
+  return Math.round(Number(clean) * 100)
+}
+
+/** "8990" centavos → "89,90" (para preencher o campo de novo). */
+export const priceText = (cents: number) => (cents / 100).toFixed(2).replace('.', ',')
+
+export function saleOf(
+  enabled: boolean,
+  text: string,
+  /** O preço da turma inteira por encontro; vazio = a turma não é vendida inteira. */
+  groupText = '',
+): { ok: true; sale: LiveCohortSale | null } | { ok: false; error: string } {
+  if (!enabled) return { ok: true, sale: null }
+  const cents = priceCents(text)
+  const group = groupText.trim() ? priceCents(groupText) : undefined
+  const sale: LiveCohortSale = {
+    occurrencePriceCents: cents ?? 0,
+    ...(group !== undefined ? { groupOccurrencePriceCents: group ?? 0 } : {}),
+  }
+  const issue =
+    cents === null
+      ? 'Escreva o preço como 89,90.'
+      : group === null
+        ? 'Escreva o preço da turma inteira como 399,00, ou deixe em branco.'
+        : liveCohortSaleIssue(sale)
+  return issue ? { ok: false, error: issue } : { ok: true, sale }
+}
+
+/**
+ * Venda da oficina às famílias (proposta Família, Etapa 4): o ingresso é avulso, por vaga, e o
+ * preço é de cada encontro, definido pela equipe. Sem venda, só a equipe inscreve.
+ */
+export function SaleFields({
+  enabled,
+  price,
+  groupPrice,
+  disabled,
+  onEnabled,
+  onPrice,
+  onGroupPrice,
+}: {
+  enabled: boolean
+  price: string
+  /** O preço da turma inteira por encontro (vazio = não vende inteira). */
+  groupPrice: string
+  disabled?: boolean
+  onEnabled(value: boolean): void
+  onPrice(value: string): void
+  onGroupPrice(value: string): void
+}) {
+  const id = useId()
+  const groupId = useId()
+  return (
+    <fieldset className="space-y-2 rounded-lg border p-3 text-sm">
+      <legend className="px-1 font-medium">Venda às famílias</legend>
+      <label className="flex min-h-10 items-center gap-2">
+        <input
+          type="checkbox"
+          data-sale-toggle
+          checked={enabled}
+          disabled={disabled}
+          onChange={(event) => onEnabled(event.target.checked)}
+        />
+        Vender ingressos desta turma no Família
+      </label>
+      {enabled ? (
+        <label htmlFor={id} className="flex flex-wrap items-center gap-2">
+          Preço de cada encontro (R$)
+          <input
+            id={id}
+            inputMode="decimal"
+            className="min-h-10 w-28 rounded-lg border bg-background p-2"
+            value={price}
+            disabled={disabled}
+            onChange={(event) => onPrice(event.target.value)}
+          />
+          <span className="text-xs text-muted-foreground">
+            O ingresso cobre todos os encontros da turma. Assinar o pacote não inclui vagas.
+          </span>
+        </label>
+      ) : null}
+      {enabled ? (
+        <label htmlFor={groupId} className="flex flex-wrap items-center gap-2">
+          Turma inteira, preço de cada encontro (R$, opcional)
+          <input
+            id={groupId}
+            inputMode="decimal"
+            className="min-h-10 w-28 rounded-lg border bg-background p-2"
+            value={groupPrice}
+            disabled={disabled}
+            onChange={(event) => onGroupPrice(event.target.value)}
+          />
+          <span className="text-xs text-muted-foreground">
+            Uma família compra a turma toda e convida as outras. Em branco, só por vaga.
+          </span>
+        </label>
+      ) : null}
+    </fieldset>
+  )
+}

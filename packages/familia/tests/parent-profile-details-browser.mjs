@@ -34,6 +34,8 @@ const profileId = '44444444-aaaa-4444-8444-444444444444',
     ranking: true,
     dailyLimitMinutes: null,
     limitWarning: true,
+    liveVoice: true,
+    liveChat: true,
   }
 let mode = 'canonical',
   releaseControls,

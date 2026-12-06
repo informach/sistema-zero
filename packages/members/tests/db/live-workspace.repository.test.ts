@@ -172,6 +172,28 @@ describe.skipIf(!databaseUrl)('Autoria da oficina no PostgreSQL real', () => {
     expect(await repository.listOwned(randomUUID(), child.id)).toEqual([])
   })
 
+  test('o histórico das ajudas é gravado e relido (0262), sem regravar o projeto', async () => {
+    const f = await setup()
+    const opened = await f.service.openForBlock(f.child, f.session.id, f.blockId)
+    const record = {
+      id: randomUUID(),
+      teacherId: f.teacher.id,
+      teacherName: 'Professora',
+      sessionId: f.session.id,
+      requestedAt: '2026-11-07T17:01:00.000Z',
+      acceptedAt: '2026-11-07T17:02:00.000Z',
+      fromRevision: 1,
+      toRevision: 3,
+      endedAt: '2026-11-07T17:10:00.000Z',
+      outcome: 'returned' as const,
+    }
+    await f.repository.transaction(opened.id, async ({ workspace }) => {
+      expect(workspace.assistanceLog).toEqual([])
+      workspace.assistanceLog = [record]
+    })
+    expect((await f.repository.find(opened.id))?.assistanceLog).toEqual([record])
+  })
+
   test('an unrelated cohort can save while another workspace transaction is open', async () => {
     const a = await setup(),
       b = await setup()

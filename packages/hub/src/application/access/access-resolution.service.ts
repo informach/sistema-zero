@@ -125,13 +125,12 @@ const NO_COURSE_ACCESS: CourseAccess = {
 /**
  * Decide se um ator enxerga um servidor/canal. Ordem: mural de instituição (a regra do vínculo,
  * lote 17, ANTES de tudo) → staff bypass → public → role_gated → course_gated (S2S no members,
- * com micro-cache). O CANAL faz AND com o SPACE (só estreita, nunca amplia — invariante de
+ * a cada leitura). O CANAL faz AND com o SPACE (só estreita, nunca amplia — invariante de
  * segurança); canal sem accessConfig herda o veredito do space.
  */
 export class AccessResolutionService {
   constructor(
     private readonly members: MembersGateway,
-    private readonly cache: MicroCache<CourseAccess>,
     /** Participantes do mural da clínica (lote 17). Ausente = ninguém participa (fechado). */
     private readonly walls?: InstitutionWallRepository,
     /** Micro-cache do participante (`wall:<espaço>:<perfil>`), TTL do `accessCacheTtlMs`. */
@@ -664,10 +663,5 @@ export class AccessResolutionService {
     } catch {
       return NO_COURSE_ACCESS
     }
-  }
-
-  /** Invalida o cache de um usuário (webhook de grant). */
-  invalidate(userId: string): void {
-    this.cache.invalidateUser(userId)
   }
 }

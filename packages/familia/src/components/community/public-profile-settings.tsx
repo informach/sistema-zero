@@ -6,13 +6,11 @@ import {
   AdultProfilePreferencesSchema,
 } from '@sistemazero/core/profiles'
 import { apiGet, apiSend } from '@sistemazero/member-shell/lib/api'
-import { Input } from '@sistemazero/ui/input'
 import { Mic, MicOff, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { AiCreditsPanel } from './profile/ai-credits-panel'
-import { FIELD_CONTROL, ProfileField } from './profile/field'
 
 /** A Política de Privacidade do adulto (publicada pelo funil em `/pro/privacidade`). */
 const POLITICA_PRIVACIDADE_URL = 'https://sistemazero.com.br/pro/privacidade'
@@ -42,7 +40,7 @@ export function PublicProfileSettings({
 }) {
   const [saved, setSaved] = useState(initial)
   const [identity, setIdentity] = useState(
-    initial ? { displayName: initial.displayName, publicEnabled: initial.publicEnabled } : null,
+    initial ? { publicEnabled: initial.publicEnabled } : null,
   )
   const [voiceEnabled, setVoiceEnabled] = useState(initial?.voiceEnabled ?? false)
   const [busy, setBusy] = useState<'identity' | 'voice' | 'reload' | null>(null)
@@ -52,7 +50,7 @@ export function PublicProfileSettings({
     try {
       const fresh = await apiGet<AdultProfilePreferences>('/api/members/adult/profile')
       setSaved(fresh)
-      setIdentity({ displayName: fresh.displayName, publicEnabled: fresh.publicEnabled })
+      setIdentity({ publicEnabled: fresh.publicEnabled })
       setVoiceEnabled(fresh.voiceEnabled)
     } catch {
       toast.error('Não foi possível carregar suas preferências.')
@@ -67,7 +65,7 @@ export function PublicProfileSettings({
       section === 'identity' ? { ...saved, ...identity } : { ...saved, voiceEnabled: voiceEnabled }
     const parsed = AdultProfilePreferencesSchema.safeParse(next)
     if (!parsed.success) {
-      toast.error('Informe um nome de exibição com até 60 caracteres.')
+      toast.error('Não foi possível validar suas preferências. Carregue-as novamente.')
       return
     }
     setBusy(section)
@@ -79,8 +77,7 @@ export function PublicProfileSettings({
         { 'x-sz-viewer': viewerId },
       )
       setSaved(result)
-      if (section === 'identity')
-        setIdentity({ displayName: result.displayName, publicEnabled: result.publicEnabled })
+      if (section === 'identity') setIdentity({ publicEnabled: result.publicEnabled })
       else setVoiceEnabled(result.voiceEnabled)
       toast.success(section === 'identity' ? 'Preferências salvas.' : 'Preferência salva.')
     } catch {
@@ -118,21 +115,12 @@ export function PublicProfileSettings({
         </h2>
         {saved && identity ? (
           <>
-            <ProfileField
-              id="displayName"
-              label="Nome de exibição"
-              hint="Até 60 caracteres."
-              className="max-w-[26rem]"
-            >
-              <Input
-                id="displayName"
-                maxLength={60}
-                disabled={busy !== null || readOnly}
-                value={identity.displayName}
-                onChange={(event) => setIdentity({ ...identity, displayName: event.target.value })}
-                className={FIELD_CONTROL}
-              />
-            </ProfileField>
+            <p className="text-muted-foreground">
+              Seu apelido público é o mesmo em toda a plataforma.{' '}
+              <Link className="sz-link" href="/boas-vindas" prefetch={false}>
+                Conferir ou alterar meu apelido
+              </Link>
+            </p>
             <label className="sz-soft flex cursor-pointer items-start gap-3.5 p-4">
               <input
                 type="checkbox"
@@ -146,8 +134,8 @@ export function PublicProfileSettings({
               <span className="flex flex-col gap-1">
                 <strong>Exibir meu perfil para os membros da comunidade</strong>
                 <span className="text-[0.9rem] text-muted-foreground">
-                  Nome escolhido, avatar, progresso, conquistas, jogos e espaço 3D. Seus dados de
-                  acesso continuam privados. Desligado, você aparece como “Colega” nas conversas.
+                  Apelido, avatar, progresso, conquistas, jogos e espaço 3D. Seus dados de acesso
+                  continuam privados. Desligado, você aparece como “Colega” nas conversas.
                 </span>
               </span>
             </label>

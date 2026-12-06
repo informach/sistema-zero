@@ -641,6 +641,11 @@ export class FakePixGateway implements PaymentGateway {
     return { providerRefundId, status: 'EM_PROCESSAMENTO' }
   }
 
+  /** O provedor recebeu a devolução mesmo com a resposta perdida (para a conciliação nos testes). */
+  observePixRefund(txid: string, observation: RefundObservation): void {
+    this.pixRefunds.set(`${txid}:${observation.providerRefundId}`, { ...observation })
+  }
+
   async getPixRefund(txid: string, refundId: string): Promise<RefundObservation> {
     const refund = this.pixRefunds.get(`${txid}:${refundId}`)
     if (!refund) throw new Error('Devolução não encontrada no provedor fake')
@@ -897,14 +902,16 @@ export class InMemoryCourseCreditLookup implements CourseCreditLookup {
   constructor(private readonly repo: InMemoryPaymentRepository) {}
   async paymentIdByOperation(consumerId: string, operationId: string): Promise<string | null> {
     for (const payment of this.repo.byId.values())
-      if (payment.consumerId === consumerId && payment.courseCredit?.operationId === operationId)
+      if (
+        payment.consumerId === consumerId &&
+        payment.courseCreditByOperation(consumerId, operationId)
+      )
         return payment.id
     return null
   }
   async paymentIdByClaim(consumerId: string, claimId: string): Promise<string | null> {
     for (const payment of this.repo.byId.values())
-      if (payment.consumerId === consumerId && payment.courseCredit?.id === claimId)
-        return payment.id
+      if (payment.consumerId === consumerId && payment.courseCreditById(claimId)) return payment.id
     return null
   }
   uniqueViolation(): null {

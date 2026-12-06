@@ -167,14 +167,14 @@ export default async function HomePage() {
           >
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
             <ContinueHero courses={courses} />
-            <ContinueActivityCard />
+            {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
           </ChildGuide>
         ) : (
           <>
             <div className="mb-6 md:mb-7">{saudacao}</div>
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
             <ContinueHero courses={courses} />
-            <ContinueActivityCard />
+            {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
           </>
         )}
 

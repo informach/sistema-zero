@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import {
   KIDS_IDENTITY_HEADERS,
   REGULAR_SESSION_HEADER,
@@ -12,6 +13,7 @@ import {
   ChannelAdminService,
   SpaceAdminService,
 } from '../src/application/community-admin/community-admin.service'
+import { CommunityAgreementsService } from '../src/application/community-agreements.service'
 import { InstitutionWallService } from '../src/application/institution-walls/institution-wall.service'
 import { ModerationFeedbackService } from '../src/application/moderation/feedback.service'
 import { GeneralModerationService } from '../src/application/moderation/general-moderation.service'
@@ -28,7 +30,7 @@ import { GetShowcaseDeliveryService } from '../src/application/showcase/get-show
 import { ShowcaseService } from '../src/application/showcase/showcase.service'
 import { ThreadService } from '../src/application/threads/thread.service'
 import type { AttachmentLimits } from '../src/domain/attachment/attachment'
-import type { FamilyShowcaseRosterSource } from '../src/domain/ports/family-showcase-roster-source.port'
+import type { FamilyShowcaseRosterV2Source } from '../src/domain/ports/family-showcase-roster-v2-source.port'
 import type { PublicationConsentSource } from '../src/domain/ports/publication-consent.port'
 import type { StudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { noopStudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
@@ -36,6 +38,7 @@ import { MicroCache } from '../src/infrastructure/cache/micro-cache'
 import type { Env } from '../src/infrastructure/config/env'
 import { createServer } from '../src/interfaces/http/server'
 import { FakeAdultPublicIdentities } from './fakes/adult-public-identities'
+import { ProtocolCommunityAgreements } from './fakes/community-agreements'
 import {
   protocolModerationDecisions,
   protocolModerationTargets,
@@ -90,7 +93,7 @@ export function buildApp(
     /** Dublê do apelido público adulto do Auth (proposta Família). */
     adultNicknames?: FakeAdultPublicIdentities
     /** Dublê do roster da família do Auth (Mural "Da minha família"); ausente = não composto. */
-    familyRoster?: FamilyShowcaseRosterSource
+    familyRoster?: FamilyShowcaseRosterV2Source
   } = {},
 ) {
   const adultNicknames = opts.adultNicknames ?? new FakeAdultPublicIdentities()
@@ -105,7 +108,20 @@ export function buildApp(
     repo.spaces.find(
       (space) => space.id === repo.channels.find((channel) => channel.id === id)?.spaceId,
     )?.audience
+  const agreements = new ProtocolCommunityAgreements()
+  const requireAgreement: NonNullable<typeof threadRepo.beforeParticipation> = async (
+    context,
+    channelId,
+  ) => {
+    if (
+      repo.spaces.find((s) => s.id === repo.channels.find((c) => c.id === channelId)?.spaceId)
+        ?.slug === CREATOR_CLUB_SLUGS.adult
+    )
+      await agreements.require(context)
+  }
+  threadRepo.beforeParticipation = requireAgreement
   const reactionRepo = new InMemoryReactionRepository()
+  reactionRepo.beforeParticipation = requireAgreement
   reactionRepo.scopeAllowed = (target, id, scope) =>
     threadRepo.targetScopeMatches(target, id, scope)
   const readStateRepo = new InMemoryReadStateRepository()
@@ -129,15 +145,8 @@ export function buildApp(
   const clock = opts.clock ?? (() => new Date())
   const members = new FakeMembersGateway(clock)
   const internalToken = opts.internalToken ?? TEST_INTERNAL_API_TOKEN
-  const cache = new MicroCache<{
-    granted: Set<string>
-    hasMaster: boolean
-    hasMasterKids: boolean
-    communities: Set<string>
-  }>(opts.accessCacheTtlMs ?? 0)
   const access = new AccessResolutionService(
     members,
-    cache,
     wallRepo,
     new MicroCache<boolean>(opts.accessCacheTtlMs ?? 0),
     protocolHubAccess(members, clock),
@@ -191,6 +200,11 @@ export function buildApp(
   const env = { NODE_ENV: 'test', MAX_REQUEST_BODY_BYTES: 64 * 1024 } as unknown as Env
 
   const app = createServer({
+    communityAgreements: {
+      actors,
+      service: new CommunityAgreementsService(agreements),
+      internalToken,
+    },
     env,
     logger: silentLogger,
     accountDeletionFence: {
@@ -289,12 +303,6 @@ export function buildApp(
       internalToken,
       moderation: moderationService,
     },
-    webhooks: {
-      access,
-      processed: processedWebhookRepo,
-      webhookSecret: TEST_WEBHOOK_SECRET,
-      toleranceSeconds: 300,
-    },
     internal: {
       showcase: showcaseService(),
       webhookSecret: TEST_WEBHOOK_SECRET,
@@ -308,6 +316,7 @@ export function buildApp(
 
   return {
     app,
+    agreements,
     actors,
     repo,
     threadRepo,

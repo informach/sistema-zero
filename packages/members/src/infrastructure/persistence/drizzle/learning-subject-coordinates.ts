@@ -1,10 +1,7 @@
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import type { CourseAudience } from '../../../domain/course/course'
 import type { LessonFactOwner } from '../../../domain/learning/legacy-lesson-fact-kind'
 
-export function learningAudience(kind: LearningStorageIdentity['kind']): CourseAudience {
-  return kind === 'learner_profile' ? 'kids' : 'adult'
-}
+export { lessonFactAudience as learningAudience } from '../../../domain/learning/legacy-lesson-fact-kind'
 
 /**
  * Physical legacy column names; accountId here is provenance, never the current payer/guardian.

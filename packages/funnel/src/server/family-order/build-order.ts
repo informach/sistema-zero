@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto'
 import {
-  applyCreditToQuote,
+  applyCourseCreditToBase,
   benefitDelivery,
   fundingGroups,
 } from '@sistemazero/core/commerce/family-order'
 import {
   type FamilyPricingQuote,
+  familyCourseCreditCoversFirstMonth,
+  familyCourseCreditFitsBase,
   type PricingQuoteSnapshot,
   PricingQuoteSnapshotSchema,
   type PurchasedOfferComponent,
@@ -77,14 +79,16 @@ export function buildFamilyOrder(
   input: Readonly<{
     orderId: string
     accountId: string
-    quote: FamilyPricingQuote
+    /** Só os componentes e o retrato da cotação (o ingresso de oficina monta o seu sem o Catalog). */
+    quote: Pick<FamilyPricingQuote, 'components' | 'snapshot'>
     acceptances: readonly ComponentAcceptance[]
     libraryIds: Readonly<Record<string, string | null>>
     workshops: readonly Readonly<{
       component: PurchasedOfferComponent
       line: PricingQuoteSnapshot['lines'][number]
     }>[]
-    creditCents: number
+    /** Crédito do curso avulso já conferido no servidor: só a base o recebe. */
+    courseCredit: Readonly<{ baseComponentId: string; creditCents: number }> | null
     acceptedAt: string
   }>,
 ): BuiltOrder {
@@ -93,7 +97,32 @@ export function buildFamilyOrder(
   const plan = quote.components.find((component) => component.benefits.familyProfileCapacity > 0)
   const lines = new Map(quote.snapshot.lines.map((line) => [line.componentId, line]))
   const agreementRef = stableUuid(input.orderId, 'billing-agreement')
+  // Proposta Família, "base R$ 0": o crédito do curso que cobre a primeira mensalidade inteira
+  // financia um período de um mês, sem acordo recorrente nem captura fictícia. As extras do mesmo
+  // carrinho acompanham a base (mesmo mês) e são cobradas à parte. Continuar depois é uma nova
+  // contratação da mensalidade, com cartão e aceite da recorrência.
+  const zeroMonth = (() => {
+    const credit = input.courseCredit
+    const base = credit
+      ? quote.components.find((item) => item.componentId === credit.baseComponentId)
+      : undefined
+    const line = base ? lines.get(base.componentId) : undefined
+    if (!credit || !base || !line || base.pricingMode !== 'subscription') return null
+    return familyCourseCreditCoversFirstMonth(credit.creditCents, {
+      netCents: line.netCents,
+      recurring: true,
+    })
+      ? { months: base.billingIntervalMonths ?? 1 }
+      : null
+  })()
   const components: PurchasedOfferComponent[] = quote.components.map((item) => {
+    if (
+      item.unit === 'additional_profile' &&
+      (item.quantity !== 1 || item.benefits.additionalProfileCapacity !== 1)
+    )
+      throw new FamilyOrderValidationError(
+        'Cada criança extra exige um componente individual; solicite uma nova cotação.',
+      )
     const line = lines.get(item.componentId)
     const accepted = acceptances.get(item.componentId)
     if (!line) throw new FamilyOrderValidationError('Componente sem linha cotada.')
@@ -105,7 +134,13 @@ export function buildFamilyOrder(
       throw new FamilyOrderValidationError(
         `Aceite dos termos ausente ou diferente para "${item.description}".`,
       )
-    const recurring = item.pricingMode === 'subscription'
+    // A base do mês sem cobrança e as extras que a acompanham ficam fora da recorrência.
+    const inZeroMonth =
+      zeroMonth !== null &&
+      !item.coTerm &&
+      (item.componentId === input.courseCredit?.baseComponentId ||
+        item.benefits.additionalProfileCapacity > 0)
+    const recurring = item.pricingMode === 'subscription' && !inZeroMonth
     if (
       item.libraryBinding &&
       input.libraryIds[item.libraryBinding.slug] !== item.libraryBinding.libraryId
@@ -158,12 +193,14 @@ export function buildFamilyOrder(
             parentContractVersion: item.coTerm.licenseVersion,
             endsAt: item.coTerm.proration.referenceEnd,
           }
-        : item.accessPolicy.mode === 'billing_cycle'
-          ? { kind: 'billing_cycle', intervalMonths: item.billingIntervalMonths ?? 1 }
-          : { kind: 'calendar_months', months: item.accessPolicy.months },
+        : inZeroMonth && zeroMonth
+          ? { kind: 'calendar_months', months: zeroMonth.months }
+          : item.accessPolicy.mode === 'billing_cycle'
+            ? { kind: 'billing_cycle', intervalMonths: item.billingIntervalMonths ?? 1 }
+            : { kind: 'calendar_months', months: item.accessPolicy.months },
       occurrencePriceAllocations: [],
       billingAgreementRef: recurring && !item.coTerm ? agreementRef : null,
-      autoRenew: item.coTerm ? false : item.autoRenew,
+      autoRenew: item.coTerm || inZeroMonth ? false : item.autoRenew,
       guaranteeDays: item.guaranteeDays,
       refundPolicyVersion: FAMILY_REFUND_POLICY,
       profileAllocationPolicyVersion: FAMILY_ALLOCATION_POLICY,
@@ -185,9 +222,33 @@ export function buildFamilyOrder(
     appliedCreditCents: 0,
     newMoneyChargedCents: total,
   })
-  let funded: PricingQuoteSnapshot
+  let funded: PricingQuoteSnapshot = priced
   try {
-    funded = applyCreditToQuote(priced, oneTime, input.creditCents)
+    // Na base mensal o crédito zera o primeiro mês ou reduz só a 1ª cobrança, que não fica abaixo
+    // do mínimo do cartão.
+    const credit = input.courseCredit
+    if (credit) {
+      const line = priced.lines.find((item) => item.componentId === credit.baseComponentId)
+      const recurring =
+        zeroMonth !== null ||
+        quote.components.find((item) => item.componentId === credit.baseComponentId)
+          ?.pricingMode === 'subscription'
+      if (
+        line &&
+        !familyCourseCreditFitsBase(credit.creditCents, { netCents: line.netCents, recurring })
+      )
+        throw new Error(
+          recurring
+            ? 'O crédito do curso passa do que a primeira mensalidade comporta.'
+            : 'O crédito do curso passa do valor da base.',
+        )
+    }
+    if (input.courseCredit)
+      funded = applyCourseCreditToBase(
+        priced,
+        input.courseCredit.baseComponentId,
+        input.courseCredit.creditCents,
+      )
   } catch (error) {
     throw new FamilyOrderValidationError(
       error instanceof Error ? error.message : 'Crédito não aplicável.',

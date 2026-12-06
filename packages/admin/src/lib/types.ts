@@ -978,6 +978,8 @@ export type TeacherThreadContext =
   | 'lesson_section'
   /** Ajuda do Pinta: o pedido do aviso de recuperação de desenhos, sem aula. */
   | 'pinta_recovery'
+  /** Ajuda pedida numa oficina ao vivo (a equipe do encontro responde). */
+  | 'workshop_occurrence'
 export type TeacherMessageRole = 'teacher' | 'student'
 
 export interface TeacherMessageView {
@@ -1250,6 +1252,26 @@ export interface PaymentView {
     targetSubscriptionId: string
     amountInCents: string
     state: 'RESERVED' | 'EXECUTING' | 'UNKNOWN' | 'APPLIED' | 'RELEASED'
+  } | null
+  /**
+   * Crédito deste curso avulso num pedido da família (proposta Família). Ausente no serviço
+   * anterior. APPLIED = já abateu a assinatura: o estorno pede a conferência do pedido ligado.
+   */
+  courseCredit?: {
+    id: string
+    orderId: string
+    familyId: string
+    buyerAccountId: string
+    amountInCents: string
+    state: 'RESERVED' | 'EXECUTING' | 'APPLIED' | 'RELEASED'
+    refundAcknowledgment: {
+      claimId: string
+      orderId: string
+      familyId: string
+      amountInCents: string
+      actorId: string
+      acknowledgedAt: string
+    } | null
   } | null
   refundOperation?: {
     id: string
@@ -1553,6 +1575,9 @@ export interface AmbassadorRedemptionView {
 
 /** Bônus do embaixador (bolsista que assinou). `amountCents` é string (bigint, régua do payments). */
 export interface ConversionAdminView {
+  reconciliation?:
+    | import('@sistemazero/core/referrals/bonus-reconciliation').BonusReconciliationView
+    | null
   id: string
   status: ConversionStatus
   offerSlug: string

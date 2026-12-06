@@ -26,20 +26,33 @@ export type AnnualNoticeCandidate = Readonly<{
   sentDays: readonly number[]
 }>
 
+export type AnnualNoticeClaim = AnnualNoticeCandidate &
+  Readonly<{
+    noticeDays: number
+    leaseToken: string
+    leaseUntil: string
+    attempt: number
+  }>
+export type AnnualNoticeOutcome =
+  | 'sent'
+  | 'recipient_missing'
+  | 'contacts_unavailable'
+  | 'delivery_failed'
+  | 'stale_due'
+export type AnnualNoticeFinish =
+  | Readonly<{ outcome: 'sent'; at: Date }>
+  | Readonly<{ outcome: Exclude<AnnualNoticeOutcome, 'sent'>; at: Date; retryAt: Date }>
 export type AnnualNoticeStore = Readonly<{
-  /** Bases de 12 meses entregues que terminam até `until`, sem renovação já paga. */
+  /** Leitura da fila elegível; não aceita envio nem cria uma tentativa. */
   candidates(
     input: Readonly<{ now: Date; until: Date; limit: number }>,
   ): Promise<readonly AnnualNoticeCandidate[]>
-  record(
-    input: Readonly<{
-      orderId: string
-      componentId: string
-      noticeDays: number
-      periodEnd: string
-      sentAt: Date
-    }>,
-  ): Promise<void>
+  claim(
+    input: Readonly<{ now: Date; until: Date; limit: number; leaseMs: number }>,
+  ): Promise<readonly AnnualNoticeClaim[]>
+  /** Revalida base e claim originais após RPC; não renova nem aceita envio. Falha não é ausência. */
+  current(claim: AnnualNoticeClaim, now: Date): Promise<boolean>
+  finish(claim: AnnualNoticeClaim, result: AnnualNoticeFinish): Promise<boolean>
 }>
 
 export type AnnualNoticeRecipient = Readonly<{ email: string; firstName: string }>
@@ -68,51 +81,101 @@ export function createAnnualRenewalNotices(deps: AnnualNoticeDeps): () => Promis
     const hour = saoPauloHour(now)
     if (now.getTime() - lastRun < INTERVAL_MS || hour < FIRST_HOUR || hour >= LAST_HOUR) return 0
     lastRun = now.getTime()
-    const rows = await deps.store.candidates({
+    const claims = await deps.store.claim({
       now,
       until: new Date(now.getTime() + (window + 1) * DAY_MS),
       limit: BATCH,
+      leaseMs: 5 * 60_000,
     })
-    const due = rows.flatMap((row) => {
-      const days = familyAnnualNoticeDue({ periodEnd: row.periodEnd, now, sent: row.sentDays })
-      return days === null ? [] : [{ ...row, days }]
-    })
-    if (!due.length) return 0
-    const recipients = await deps.recipients([...new Set(due.map((row) => row.accountId))])
+    if (!claims.length) return 0
+    const defer = async (
+      item: AnnualNoticeClaim,
+      outcome: Exclude<AnnualNoticeOutcome, 'sent'>,
+    ) => {
+      const at = deps.clock()
+      return deps.store.finish(item, { outcome, at, retryAt: new Date(at.getTime() + INTERVAL_MS) })
+    }
+    let recipients: ReadonlyMap<string, AnnualNoticeRecipient>
+    try {
+      recipients = await deps.recipients([...new Set(claims.map((item) => item.accountId))])
+    } catch (error) {
+      for (const item of claims) await defer(item, 'contacts_unavailable')
+      deps.log('family_order.annual_notice_contacts_unavailable', { count: claims.length })
+      throw error
+    }
     let sent = 0
-    for (const item of due) {
-      const meta = { orderId: item.orderId, componentId: item.componentId, days: item.days }
+    for (const item of claims) {
+      const at = deps.clock(),
+        meta = { orderId: item.orderId, componentId: item.componentId, days: item.noticeDays }
+      if (!Number.isFinite(at.getTime()) || at.getTime() >= Date.parse(item.leaseUntil)) {
+        deps.log('family_order.annual_notice_lease_expired', meta)
+        continue
+      }
+      // O prazo de 7 dias não herda uma tentativa falhada de 30; aviso velho não sai atrasado.
+      if (
+        familyAnnualNoticeDue({ periodEnd: item.periodEnd, now: at, sent: item.sentDays }) !==
+        item.noticeDays
+      ) {
+        await defer(item, 'stale_due')
+        continue
+      }
       const to = recipients.get(item.accountId)
       if (!to) {
+        await defer(item, 'recipient_missing')
         deps.log('family_order.annual_notice_without_recipient', meta)
         continue
       }
-      const delivered = await deps.send(
-        {
-          channel: 'email',
-          templateKey: ANNUAL_RENEWAL_TEMPLATE,
-          recipient: { name: to.firstName, email: to.email },
-          variables: {
-            nome: to.firstName,
-            dias: String(item.days),
-            data: endDay(item.periodEnd),
-            link: deps.accountUrl,
+      // A saída pode ter ocorrido durante a consulta de contatos. Leitura pontual, sem
+      // HTTP sob locks nem renovação: token/tentativa/período/lease continuam os capturados.
+      if (!(await deps.store.current(item, at))) {
+        await defer(item, 'stale_due')
+        continue
+      }
+      const beforeSend = deps.clock()
+      if (
+        !Number.isFinite(beforeSend.getTime()) ||
+        beforeSend.getTime() < at.getTime() ||
+        beforeSend.getTime() >= Date.parse(item.leaseUntil)
+      ) {
+        deps.log('family_order.annual_notice_lease_expired', meta)
+        continue
+      }
+      if (
+        familyAnnualNoticeDue({
+          periodEnd: item.periodEnd,
+          now: beforeSend,
+          sent: item.sentDays,
+        }) !== item.noticeDays
+      ) {
+        await defer(item, 'stale_due')
+        continue
+      }
+      let delivered = false
+      try {
+        delivered = await deps.send(
+          {
+            channel: 'email',
+            templateKey: ANNUAL_RENEWAL_TEMPLATE,
+            recipient: { name: to.firstName, email: to.email },
+            variables: {
+              nome: to.firstName,
+              dias: String(item.noticeDays),
+              data: endDay(item.periodEnd),
+              link: deps.accountUrl,
+            },
           },
-        },
-        `annual-renewal:${item.orderId}:${item.componentId}:${item.days}`,
-      )
+          `annual-renewal:${item.orderId}:${item.componentId}:${item.noticeDays}`,
+        )
+      } catch {
+        delivered = false
+      }
       if (!delivered) {
+        await defer(item, 'delivery_failed')
         deps.log('family_order.annual_notice_not_sent', meta)
         continue
       }
-      await deps.store.record({
-        orderId: item.orderId,
-        componentId: item.componentId,
-        noticeDays: item.days,
-        periodEnd: item.periodEnd,
-        sentAt: deps.clock(),
-      })
-      sent += 1
+      if (await deps.store.finish(item, { outcome: 'sent', at: deps.clock() })) sent++
+      else deps.log('family_order.annual_notice_receipt_not_recorded', meta)
     }
     return sent
   }

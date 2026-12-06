@@ -375,9 +375,11 @@ describe('loadGatewayConfig', () => {
     expect(
       registry.resolve('POST', '/members/admin/live/workspaces/a/cursor', 'v1')?.route.id,
     ).toBe('members-live-cursor')
+    // A professora fora da equipe interna também ajuda no projeto (o members confere o escopo
+    // dela na turma; proposta Família, Etapa 4).
     expect(
       registry.resolve('POST', '/members/admin/live/workspaces/a/return', 'v1')?.route,
-    ).toMatchObject({ authorize: { roles: ['superadmin', 'admin', 'staff'] } })
+    ).toMatchObject({ authorize: { roles: ['superadmin', 'admin', 'staff', 'professor'] } })
     expect(registry.resolve('POST', '/members/internal/live/materials', 'v1')?.route).toMatchObject(
       { auth: { strategies: ['hmac'], allowedConsumers: ['member-shell'] }, maxBodyBytes: 4096 },
     )
@@ -876,7 +878,7 @@ describe('gateway.config.ts (configuração real)', () => {
     )
   })
 
-  test('Payments só é cadastrado com segredo próprio e recebe quatro capacidades de comunicação', async () => {
+  test('Payments exige segredo próprio e recebe comunicação e a consulta do retorno da pausa', async () => {
     const result = await bootRealConfig(undefined, 'qa-payments-secret-with-32-characters')
     expect(result.code).toBe(0)
     expect(result.stderr).toBe('')
@@ -885,9 +887,22 @@ describe('gateway.config.ts (configuração real)', () => {
       'messaging-message-get',
       'messaging-message-suppress',
       'messaging-intent-suppress',
+      'funnel-family-pause-return',
     ])
     const ids = new Set(realConfig.routes.map((route) => route.id))
     for (const id of JSON.parse(result.stdout).paymentsRoutes) expect(ids.has(id)).toBe(true)
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    expect(
+      registry.resolve('POST', '/funnel/internal/family-orders/paid-base-presence', 'v1')?.route,
+    ).toMatchObject({
+      id: 'funnel-family-pause-return',
+      methods: ['POST'],
+      service: 'funnel',
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['payments'] },
+      maxBodyBytes: 4096,
+    })
   })
 
   test('consulta do curso-presente é exclusiva do referrals e re-assinada para members', () => {

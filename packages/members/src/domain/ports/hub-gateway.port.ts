@@ -56,12 +56,6 @@ export interface HubGateway {
     window?: { signal: AbortSignal },
   ): Promise<boolean | null>
   /**
-   * Sinaliza ao hub que o acesso do `userId` mudou (`event` = `grant`/`revoke`/…,
-   * só para log/dedupe). **NUNCA lança** (implementações engolem erro/timeout).
-   */
-  notifyAccessChanged(userId: string, event: string): Promise<void>
-
-  /**
    * TODOS os jogos de vitrine visíveis de UM perfil (com capa, sem janela) — seção
    * "Jogos publicados" do perfil público kids. S2S HMAC direto members→hub (rota
    * NUNCA exposta no gateway). **Best-effort**: erro/timeout → `null` (o perfil

@@ -16,7 +16,7 @@ function isHttpUrl(value: string): boolean {
  * NUNCA importe este módulo de uma ilha React (segredos não podem ir ao browser).
  * Páginas estáticas (prerender) também não devem chamar `getEnv()`.
  */
-const EnvSchema = z
+export const EnvSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 
@@ -41,6 +41,10 @@ const EnvSchema = z
     // Base do app KIDS (@sistemazero/community-kids) — destino do funil kids (botão
     // "Ir para a área de membros" + link do welcome). Funil pro usa COMMUNITY_URL.
     KIDS_COMMUNITY_URL: z.string().min(1).default('http://localhost:3008'),
+
+    // As duas portas do pacote da família (`/familia` e `/kids/familia`): só abrem depois dos
+    // cenários de aceite da proposta, junto com a cotação do Catalog. Desligado = 404.
+    FAMILY_COMMERCE_ENABLED: z.enum(['true', 'false']).default('false'),
 
     // Sentry (erros). Ausente = desligado (dev/local). Projeto sistema-zero-funnel.
     SENTRY_DSN: z.string().optional(),
@@ -79,7 +83,11 @@ const EnvSchema = z
       issue('TRUST_PROXY', 'defina explicitamente true|false em produção (Railway usa proxy)')
     }
   })
-  .transform((env) => ({ ...env, TRUST_PROXY: env.TRUST_PROXY === 'true' }))
+  .transform((env) => ({
+    ...env,
+    TRUST_PROXY: env.TRUST_PROXY === 'true',
+    FAMILY_COMMERCE_ENABLED: env.FAMILY_COMMERCE_ENABLED === 'true',
+  }))
 
 export type Env = z.infer<typeof EnvSchema>
 

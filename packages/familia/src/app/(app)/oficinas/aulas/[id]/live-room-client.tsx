@@ -112,7 +112,12 @@ function AdultLiveLessonPlayer({
     if (completedRef.current) return
     setCompleting(true)
     try {
-      await apiSend(`/api/members/lessons/${encodeURIComponent(lesson.id)}/complete`, 'POST')
+      await apiSend(
+        `/api/members/lessons/${encodeURIComponent(lesson.id)}/complete`,
+        'POST',
+        undefined,
+        { 'x-sz-viewer': viewerId ?? '' },
+      )
       completedRef.current = true
       toast.success('Encontro concluído!')
       refreshLesson()
@@ -121,7 +126,7 @@ function AdultLiveLessonPlayer({
     } finally {
       setCompleting(false)
     }
-  }, [lesson.id, refreshLesson])
+  }, [lesson.id, viewerId, refreshLesson])
   const playerContext = useMemo<LessonPlayerContextValue>(
     () => ({
       lessonId: lesson.id,
@@ -168,6 +173,7 @@ function AdultLiveLessonPlayer({
         lessonTitle={lesson.title}
         immersive
         stage={slot.stage}
+        stageLayout={slot.stageLayout}
         sectionControl={slot.sectionControl}
         completionAction={completionAction}
         completionMessage={

@@ -73,6 +73,7 @@ function view() {
       devices: ['desktop', 'tablet'],
       format: 'complete',
       estimatedMinutes: 25,
+      levels: null,
       startingInstructions: 'Abra o projeto base e crie a sua regra.',
       objectives: [{ id: id.objective, observableResult: 'O projeto responde à sua regra.' }],
       criteria: [{ id: id.criterion, statement: 'A regra muda uma ação do jogo.' }],
@@ -174,7 +175,10 @@ await runKidsComponentBrowser(
       }
     }
     await page.goto(`${base}/bibliotecas`)
-    await page.getByText('Jogue a versão mais recente do projeto.').waitFor()
+    await page
+      .locator('[data-activity-guidance]')
+      .getByText('Jogue a versão mais recente do projeto.', { exact: true })
+      .waitFor()
     assert.equal(
       await page.getByRole('button', { name: 'Concluir atividade', exact: true }).isDisabled(),
       true,

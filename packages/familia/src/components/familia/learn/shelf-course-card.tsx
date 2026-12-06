@@ -27,11 +27,10 @@ export function ShelfCourseCard({
 }) {
   const state = shelfCourseState(course)
   const progress = course.progress
-  const locked = state === 'locked' ? lockedCourseLink(course.salesPageUrl) : null
+  const locked = state === 'locked' ? lockedCourseLink(course) : null
   const journey =
     state === 'journey-locked' ? creatorCourseLockPresentation(course.curriculum, 'adult') : null
   const href = locked?.href ?? journey?.href ?? `/cursos/${encodeURIComponent(course.courseSlug)}`
-  const external = locked !== null
 
   const cover = (
     <div className="relative aspect-[16/10] overflow-hidden rounded-[1.1rem] bg-(--topo)">
@@ -64,25 +63,13 @@ export function ShelfCourseCard({
 
   return (
     <article className="relative flex h-full flex-col gap-3">
-      {external ? (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group block rounded-[1.1rem] text-foreground no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--ring)"
-        >
-          {cover}
-          <span className="sr-only"> (abre em outra aba)</span>
-        </a>
-      ) : (
-        <Link
-          href={href}
-          prefetch={false}
-          className="group block rounded-[1.1rem] text-foreground no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--ring)"
-        >
-          {cover}
-        </Link>
-      )}
+      <Link
+        href={href}
+        prefetch={false}
+        className="group block rounded-[1.1rem] text-foreground no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-(--ring)"
+      >
+        {cover}
+      </Link>
       <SaveCourseButton
         courseSlug={course.courseSlug}
         courseTitle={course.title}

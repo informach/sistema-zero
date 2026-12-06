@@ -562,6 +562,8 @@ export const ParentControlsBody = t.Object(
     limitWarning: t.Optional(t.Boolean()),
     /** E6 (Sistema Zero Escola): "Feita antes", desligado por padrão. */
     shareJourneyCompletionsWithSchool: t.Optional(t.Boolean()),
+    liveVoice: t.Optional(t.Boolean()),
+    liveChat: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )

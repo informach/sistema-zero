@@ -1,7 +1,9 @@
+import type { FamilyShowcaseCursor } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, InstitutionKind } from '@sistemazero/core/institutions'
 import type { CursorPos } from '../../application/cursor'
 import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
 import type { HubSubjectSnapshot } from '../identity/hub-general-context'
+import type { FamilyShowcaseReadContext } from '../showcase/family-showcase-read-context'
 import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 import type { Comment, ContentStatus, Thread, ThreadStudioMeta } from '../thread/thread'
 
@@ -276,15 +278,15 @@ export interface ThreadRepository {
   >
   /**
    * Mural "Da minha família" (proposta Família): os jogos já publicados (vitrine `visible`, com
-   * link de jogar) dos adultos nos murais ADULTOS e das crianças nos murais KIDS, só dos murais
+   * link de jogar) dos sujeitos qualificados pelos bindings atuais, só dos murais
    * sem instituição, do mais novo ao mais antigo. Nada novo fica visível: é leitura por referência.
    */
-  listFamilyShowcase(input: {
-    adults: readonly string[]
-    children: readonly string[]
-    limit: number
-  }): Promise<
-    Array<{
+  listFamilyShowcase(
+    context: FamilyShowcaseReadContext,
+    limit: number,
+    cursor?: FamilyShowcaseCursor | null,
+  ): Promise<{
+    items: Array<{
       threadId: string
       authorId: string
       authorKind: 'adult' | 'child'
@@ -293,7 +295,9 @@ export interface ThreadRepository {
       coverImageUrl: string | null
       createdAt: Date
     }>
-  >
+    hasMore: boolean
+    nextCursor: FamilyShowcaseCursor | null
+  }>
   findThreadById(id: string, context?: HubActorIdentityContext): Promise<Thread | null>
   /** O post de vitrine do PRÓPRIO autor com aquele link de jogar (qualquer estado), ou `null`. */
   findShowcaseByAuthorPlayId(authorId: string, playId: string): Promise<Thread | null>

@@ -898,7 +898,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-03 no PostgreSQL real: cenários e
         values (${randomUUID()},${profileId},${JSON.stringify(work)}::jsonb,${JSON.stringify(studio)}::jsonb,
           ${source.source.kind},${source.source.id},${firstGrant.id},${T0.toISOString()},'["read"]'::jsonb,${T0.toISOString()})
       `)
-      expect(denied).toContain('access_work_starts_work_check')
+      expect(denied).toMatch(/access_work_starts_(?:work|owner)_check/)
     }
   }, 30_000)
 

@@ -15,6 +15,7 @@ export type { ErrorEnvelope }
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
   FAMILY_COMMERCE_AUTHORITY_UNAVAILABLE: 503,
+  GUARDED_PROFILE_DISCOVERY_UNAVAILABLE: 503,
   VALIDATION_ERROR: 400,
   EMAIL_ALREADY_IN_USE: 409,
   INVALID_CREDENTIALS: 401,

@@ -25,6 +25,84 @@ de cada habilidade, até 20, com a régua do core (`@sistemazero/core/learning/c
 do servidor. BFF `app/api/members/lessons/[id]/curriculum-refs` (GET e PUT, a lista inteira). Só
 `superadmin`/`admin` gravam. Teste: `tests/lesson-curriculum-refs.test.tsx`.
 
+## Oficinas: gravação dos encontros online (proposta Família, Etapa 4, 05/12/2026)
+
+"Nova turma" e "Editar turma" (`oficinas/workshops-admin.tsx`, `RecordingPolicyFields`) ganharam
+"Gravar os encontros", DESLIGADO por padrão e escondido no presencial. Ligado: a finalidade ("Rever
+o encontro, só a turma") e os dias guardados (1 a 90, padrão 30), conferidos por
+`liveRecordingPolicyIssue` antes de sair. A criação só manda `recordingPolicy` quando ligado; a
+edição passa a política (ou `null`) a `cohortPatch` (`lib/live-teachers.ts`), que só põe o campo no
+PATCH quando ele muda. Editar avisa que mudar pede de novo a autorização de todas as famílias.
+Testes: os três casos de gravação em `tests/live-workshops-admin.test.tsx` e
+`tests/live-teachers.test.ts`.
+
+## Oficinas: venda às famílias (proposta Família, Etapa 4, 05/12/2026)
+
+`app/admin/oficinas/sale-fields.tsx` (`SaleFields`, `saleOf`), na criação e nas configurações da
+turma: "Vender ingressos desta turma no Família" com o preço de cada encontro e, opcional, "Turma
+inteira, preço de cada encontro" (turma exclusiva: uma família compra a turma toda e convida as
+outras; em branco = só por vaga). A régua é do Core (`liveCohortSaleIssue`); o toggle tem
+`data-sale-toggle`. Testes: `tests/workshop-sale-fields.test.ts`.
+
+## Oficinas: turma online ou presencial (proposta Família, Etapa 4, 05/12/2026)
+
+"Nova turma" (`oficinas/workshops-admin.tsx`, `CohortCreateDialog`) ganhou "Formato" (Online ao
+vivo / Presencial, `LIVE_DELIVERY_MODES` do Core) antes das vagas; as vagas vão até o teto da
+modalidade (`LIVE_CAPACITY_LIMITS`: 8 e 20; o campo remonta com o teto ao trocar). O pedido leva
+`deliveryMode`. O cartão da turma diz o formato. O members confere tudo de novo. Teste: "turma
+presencial" em `tests/live-workshops-admin.test.tsx`.
+
+## Medição do Jogo de Treino na autoria (Etapa 3, 05/12/2026)
+
+`MeasurementsPanel` (`app/admin/bibliotecas/measurements-panel.tsx`), embaixo das revisões no
+`draft-workspace.tsx` quando há revisão publicada: lê `GET /api/activity-library/activities/
+:activityId/measurements` (`getActivityMeasurements` em `server/activity-library.ts`) e mostra por
+revisão, variante, etapa e "Fazendo/Depois de concluir": rodadas, acertos, de primeira, tempo visível
+registrado e dias com registro. Nomes de variante e etapa vêm do rascunho (`measurementLabels`); etapa
+que mudou de id numa revisão antiga aparece como "Etapa de outra versão". Sem perfil na tela.
+Fatias de tempo não são visitas; não calcular média por passagem ou criança. A fase é
+observada na coleta do player, sem inferir eficácia.
+Teste: `tests/activity-measurements-panel.test.tsx`.
+
+## Bibliotecas: frases do Contar (Jogo de Treino, 05/12/2026)
+
+Etapa "Reflete" no `variant-editor.tsx`: campo "Frases para a criança escolher" (`LinesField`, uma
+por linha, até 6). Esvaziar tira a chave `statements` (nunca lista vazia, que o core recusa). Teste:
+`tests/activity-reflection-statements-editor.test.tsx`.
+
+## Bibliotecas: Estúdio desta variante (Jogo de Treino, 05/12/2026)
+
+`VariantStudioFields` (`app/admin/bibliotecas/variant-studio-fields.tsx`), no editor da variante
+depois dos objetivos e só sem projeto base ou com base do Estúdio: "Paleta" ("Paleta inteira" + os
+6 degraus de `ACTIVITY_STUDIO_LEVEL_LABELS`), "Montador por cartões", "Blocos sempre à vista" e
+"Extensões que a criança pode usar" (uma por linha, `LinesField`). Cada mudança passa por
+`changeVariantStudio` (`lib/activity-library.ts`), que tira listas vazias e devolve `undefined`
+quando nada foi escolhido (o campo some do conteúdo). ⚠️ A dica do campo avisa: `allowExtensions`
+precisa trazer todas as extensões do projeto de partida, senão o Estúdio não o abre. Teste:
+`tests/activity-variant-studio-fields.test.tsx`.
+
+## Bibliotecas: ficha da atividade (Etapa 3, 05/12/2026)
+
+`ActivityRecordEditor` (`app/admin/bibliotecas/activity-record-editor.tsx`), o cartão "Ficha" do
+editor do rascunho, logo depois de "Geral": "Esta atividade tem ficha" liga/desliga
+(`newActivityRecord` em `lib/activity-library.ts`: nível 0, sem idade, sem área); nível inicial e
+final (0–9 com a referência BNCC, o final nunca antes do inicial), idade sugerida opcional (3–17),
+área principal (agrupada por disciplina) e até 2 secundárias (a principal sai da lista). Cada
+referência curricular ganhou "Onde se pratica" (`PRACTICE_LABELS`). Os caminhos das faltas da
+prévia têm rótulo (`PATH_LABELS`: ficha, níveis, área principal...). Teste:
+`tests/activity-record-editor.test.tsx`.
+
+
+## Bibliotecas: objetivos do Estúdio da variante (P1-11 F3, 05/12/2026)
+
+No editor da variante (`bibliotecas/variant-editor.tsx`), "Objetivos do Estúdio (conferência
+automática)" reaproveita o editor JavaScript dos desafios (`ActivityStudioObjectivesEditor`, em
+`components/editor/game-objectives-editor.tsx`): identificação editável (sem espaços; novas
+nascem `objetivo-N`) e sem "desafio extra". O critério "Conferência automática" escreve
+`studio-objective:<identificação>`; as variantes que conferem o mesmo critério repetem a
+identificação. A prévia acusa `RULE_REF_UNRESOLVED` ("Conferência automática sem objetivo").
+Teste: `tests/activity-studio-objectives-editor.test.tsx`.
+
 ## Jornada única: diretriz confirmada, corte ainda pendente (04/12/2026)
 
 Jornada do Criador tem uma autoria e os mesmos IDs de cursos/aulas/vídeos para Kids,
@@ -88,6 +166,51 @@ o JWT humano. Custo informado é o custo observado do Estúdio; Pensa/Mural sem 
 não são tratados como gratuitos. Trilhas da Família incluem também cursos parentais existentes,
 sempre por referência. Detalhes em `docs/implantacao/admin-melhoria/revisao-2026-12-04.md`.
 
+## Mensalidade da família (proposta Família, 04/12/2026)
+
+Vendas › "Mensalidade da família" (`/admin/pagamentos/mensalidade-familia`,
+`monthly-review-client.tsx`): duas filas. **Valor da mensalidade na Efí** (Payments): a mudança
+que não se confirmou sozinha; "Ler a Efí agora" abre o detalhe (valor que a Efí cobra, próxima
+cobrança, cobranças novas desde o pedido) e só então aparecem "Fica o valor novo" e "Fica o valor
+anterior", habilitados por `canConfirm`/`canRestore` e com a nota de 10+ caracteres; `consumerId` e
+`key` vêm do item. Fechar só registra (nada muda na Efí). **Crianças extras em conferência**
+(funil): "Conferir de novo" manda a mesma chave e fica apagado enquanto a mesma chave está na
+revisão da Efí acima ("Feche lá primeiro"); "Encerrar a extra" só para a que nunca entrou na
+mensalidade, com a nota. A equipe lê; só a administração muda (`canWrite` + `ReadOnlyNotice`; a
+borda e os serviços recusam de novo). Fila que não carrega diz o motivo, nunca "vazia". BFF:
+`server/family-monthly-reviews.ts` + `server/family-monthly-review-endpoints.ts` e cinco rotas
+finas em `app/api/payments/mensalidade-familia/{payments,payments/[id],payments/[id]/resolve,
+extras,extras/[action]}` (leitura `allowStaff`, escrita só admin; corpo JSON até 2 KiB conferido
+pelos schemas do Core; `private, no-store`). Testes: `tests/family-monthly-review-boundaries.test.ts`
+(fixtures `family-monthly-review-bff.ts` e `family-monthly-review-ui.tsx` em processo isolado).
+
+## Saída antecipada do plano de 12 meses (proposta Família, 04/12/2026)
+
+Na ficha da família (`familias/[familyId]/early-exit-panel.tsx`): o que pode ser encerrado hoje
+(plano de 12 meses e crianças extras anuais, com a prévia "se sair agora") e as saídas pedidas,
+com a memória e o estado de cada devolução. BFF: `GET /api/familias/:id/saidas`,
+`POST /api/familias/saidas` (corpo estrito do core) e `POST /api/familias/saidas/retomar`, todos
+pela borda com o JWT de quem está na tela. A equipe lê; só a administração encerra (o botão fica
+apagado para quem só lê, e a borda e o funil recusam de novo). Uma operação por confirmação:
+repetir o clique retoma a mesma saída. A resposta é conferida pelo contrato do core antes de
+mostrar valores. "Devolvido" só aparece com a liquidação confirmada pelo provedor.
+
+## Estorno de curso cujo crédito já foi usado (proposta Família, 04/12/2026)
+
+"Se já houve uso, vincular os pedidos para conciliação e tratamento dos direitos aplicáveis, sem
+criar cobrança automática de surpresa." Em Vendas (`pagamentos/transacoes/transactions-client.tsx`)
+a venda de um curso avulso mostra "Crédito do curso" (`PaymentRow.courseCredit`, opcional: Payments
+antigo não manda). Com o crédito APLICADO, a confirmação do estorno mostra o pedido da família que
+usou o crédito e a caixa "Conferi o pedido ligado e quero estornar o curso."; "Sim, estornar" fica
+apagado até marcar, e o POST leva `{courseCreditAcknowledgment: {claimId, orderId}}` da tela. O
+Payments confere a reserva e o pedido de novo (tela velha → 409 `COURSE_CREDIT_CONFLICT`) e grava
+quem conferiu (`x-auth-user-id` da sessão; nada de ator no corpo). Recusas comprovadas antes de
+efeito (`REFUSED_BEFORE_EFFECT`: crédito da troca ou do curso em uso, conferência exigida, tela
+velha) fecham a confirmação sem deixar "pedido pendente". O BFF
+(`api/payments/transactions/[id]/refund`) aceita o corpo vazio (estorno de sempre) ou só essa
+conferência (`lib/refund-request.ts`, estrito; o resto 400 antes do gateway). Testes:
+`tests/refund-confirmation.test.tsx` e `tests/refund-request.test.ts`.
+
 ## Sem console de instituições (proposta Família, 03/12/2026)
 
 A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições. O grupo
@@ -138,7 +261,8 @@ Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
 bibliotecas livres (slug imutável, currículo opcional), escreve rascunhos, revisa e publica.
 BFF `src/server/activity-library.ts` + 15 rotas finas em `src/app/api/activity-library/*`
 (private, no-store; corpo validado pelo Zod do Core, campo a mais = 400; id do caminho igual
-ao do corpo). Modelo puro em `src/lib/activity-library.ts` (recados, rótulos, caminho das
+ao do corpo). Modelo puro em `src/lib/activity-library.ts` (recados, rótulos (os de ferramenta,
+aparelho e formato são reexportados do Core `ACTIVITY_*_LABELS` desde 05/12/2026), caminho das
 faltas "variante 1 › etapa 2 › documento da criança", edições imutáveis do rascunho,
 `pendingRequestIds`: o mesmo pedido sem resposta repete o mesmo `requestId`, que o Members
 trata como replay). Telas em `app/admin/bibliotecas/`:

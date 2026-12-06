@@ -1,67 +1,87 @@
 'use client'
 
+import {
+  type ActivityCatalogueCursor,
+  type ActivityCataloguePage,
+  ActivityCataloguePageSchema,
+} from '@sistemazero/core/activity-attempts'
+import {
+  cataloguePageQuery,
+  useCataloguePage,
+} from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback } from 'react'
+import { ActivityLevelBadge } from '@/components/kids/activity-level-badge'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 
-type Activity = { activityId: string; revisionId: string; title: string }
-
-/** Atividades publicadas de uma biblioteca (a licença é conferida pelo servidor). */
-export function LibraryActivities({ libraryId }: { libraryId: string }) {
-  const [items, setItems] = useState<Activity[] | null>(null)
-  const [failure, setFailure] = useState<string | null>(null)
-  const load = useCallback(async () => {
-    setFailure(null)
-    try {
-      const response = await fetch(`/api/bibliotecas/acervo/${libraryId}`, { cache: 'no-store' })
-      const body = (await response.json().catch(() => null)) as
-        | Activity[]
-        | { error?: { message?: string } }
-        | null
-      if (!response.ok || !Array.isArray(body))
-        throw new Error(
-          (body as { error?: { message?: string } } | null)?.error?.message ??
-            'Não deu para abrir a biblioteca agora.',
-        )
-      setItems(body)
-    } catch (error) {
-      setFailure(error instanceof Error ? error.message : 'Não deu para abrir a biblioteca agora.')
-    }
-  }, [libraryId])
-  useEffect(() => {
-    void load()
-  }, [load])
-  if (failure) return <KidsAccessUnavailable title={failure} onRetry={load} />
-  if (!items)
+const activityKey = (item: { activityId: string }) => item.activityId
+export function LibraryActivities({
+  libraryId,
+  subjectKey,
+}: {
+  libraryId: string
+  subjectKey: string
+}) {
+  const load = useCallback(
+    async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
+      const response = await fetch(
+        `/api/bibliotecas/acervo/${libraryId}?${cataloguePageQuery(cursor)}`,
+        { cache: 'no-store', signal },
+      )
+      if (!response.ok) throw new Error('Não deu para abrir a biblioteca agora.')
+      return ActivityCataloguePageSchema.parse(await response.json())
+    },
+    [libraryId],
+  )
+  const catalog = useCataloguePage<ActivityCataloguePage['items'][number]>(
+    `${subjectKey}:${libraryId}`,
+    load,
+    activityKey,
+  )
+  if (catalog.error && !catalog.page)
+    return <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
+  if (!catalog.page)
     return (
       <p role="status" aria-busy="true">
         Carregando as atividades...
       </p>
     )
-  if (!items.length)
-    return (
-      <KidsEmptyState
-        icon={Puzzle}
-        title="Nenhuma atividade publicada ainda"
-        description="Volte depois: a biblioteca recebe atividades novas."
-        tone="pausa"
-      />
-    )
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((item) => (
-        <li key={item.activityId}>
-          <Link
-            href={`/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`}
-            className="kids-carta flex min-h-11 flex-col gap-1 p-4"
-          >
-            <span className="font-semibold">{item.title}</span>
-            <span className="text-sm">Ver a atividade</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-4">
+      {catalog.page.items.length ? (
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {catalog.page.items.map((item) => (
+            <li key={item.activityId}>
+              <Link
+                href={`/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`}
+                className="kids-carta flex min-h-11 flex-col gap-1 p-4"
+              >
+                {item.levels ? <ActivityLevelBadge levels={item.levels} /> : null}
+                <span className="font-semibold">{item.title}</span>
+                <span className="text-sm">Ver a atividade</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : catalog.page.hasMore ? (
+        <p role="status">Ainda há atividades para conferir.</p>
+      ) : (
+        <KidsEmptyState
+          icon={Puzzle}
+          title="Nenhuma atividade publicada ainda"
+          description="Volte depois: a biblioteca recebe atividades novas."
+          tone="pausa"
+        />
+      )}
+      {catalog.error ? <p role="alert">{catalog.error}</p> : null}
+      {catalog.page.hasMore ? (
+        <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
+          Ver mais atividades
+        </Button>
+      ) : null}
+    </div>
   )
 }

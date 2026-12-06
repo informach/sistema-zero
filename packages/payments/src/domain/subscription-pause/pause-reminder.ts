@@ -1,4 +1,6 @@
 import type { FamilyPauseReminderDays } from '@sistemazero/core/family-commerce'
+import { FAMILY_ORDER_FAMILY_ID_KEY } from '@sistemazero/core/family-commerce/pause-return'
+import { readFamilyBonusBasis } from '@sistemazero/core/referrals'
 import { DomainError } from '../shared/errors'
 import type { SubscriptionAggregate } from '../subscription/subscription.aggregate'
 import { isFamilyOrderSubscription } from '../subscription-recovery/billing-audience'
@@ -38,7 +40,28 @@ export interface PauseReminderLease {
 
 /** Só a assinatura MENSAL da base familiar pausa; a anual tem a sua regra de renovação. */
 export function isPausableSubscription(subscription: SubscriptionAggregate): boolean {
-  return subscription.intervalMonths === 1 && isFamilyOrderSubscription(subscription.metadata)
+  return (
+    subscription.intervalMonths === 1 &&
+    isFamilyOrderSubscription(subscription.metadata) &&
+    readFamilyBonusBasis(subscription.metadata)?.cycleMonths === 1
+  )
+}
+
+/** A origem ampla do pedido também existe em não-bases; não basta para oferecer pausa. */
+export function readFamilyPauseScope(
+  subscription: SubscriptionAggregate,
+): { familyId: string; orderId: string } | null {
+  const familyId = subscription.metadata[FAMILY_ORDER_FAMILY_ID_KEY]
+  if (
+    !isPausableSubscription(subscription) ||
+    typeof familyId !== 'string' ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(familyId)
+  )
+    return null
+  return {
+    familyId: familyId.toLowerCase(),
+    orderId: String(subscription.metadata.familyOrderId).toLowerCase(),
+  }
 }
 
 /** A família pode pedir a pausa agora: mensal da família, ativa e sem cancelamento pedido. */
@@ -63,19 +86,20 @@ export function acceptsPauseReminder(subscription: SubscriptionAggregate): boole
 
 export type PauseReminderDecision =
   | { kind: 'send' }
+  | { kind: 'check_return'; scope: { familyId: string; orderId: string } }
   /** O encerramento pedido ainda espera a operadora: olha de novo mais tarde. */
   | { kind: 'wait' }
   | { kind: 'skip'; reason: PauseReminderSkipReason }
 
 /**
  * No dia do lembrete: só avisa se a assinatura pausada terminou e a família ainda não voltou
- * (outra assinatura familiar ativa do mesmo e-mail). Assinatura ativa sem pedido de
+ * (outra base financiada da mesma família, conferida na fonte de pedidos). Assinatura ativa sem pedido de
  * cancelamento não é pausa (nada a lembrar).
  */
 export function pauseReminderDecision(input: {
   reminder: Pick<PauseReminder, 'subscriptionId' | 'consumerId'>
   subscription: SubscriptionAggregate | null
-  sameFamilySubscriptions: readonly SubscriptionAggregate[]
+  familyReturned?: boolean | null
 }): PauseReminderDecision {
   const { subscription, reminder } = input
   if (
@@ -88,16 +112,12 @@ export function pauseReminderDecision(input: {
     return subscription.status === 'ACTIVE' && subscription.cancelRequestedAt
       ? { kind: 'wait' }
       : { kind: 'skip', reason: 'NOT_ENDED' }
-  if (
-    input.sameFamilySubscriptions.some(
-      (other) =>
-        other.id !== subscription.id &&
-        other.status === 'ACTIVE' &&
-        isFamilyOrderSubscription(other.metadata),
-    )
-  )
-    return { kind: 'skip', reason: 'RETURNED' }
   if (!subscription.customer?.email) return { kind: 'skip', reason: 'NO_CONTACT' }
+  const scope = readFamilyPauseScope(subscription)
+  if (!scope) return { kind: 'wait' }
+  if (input.familyReturned === undefined) return { kind: 'check_return', scope }
+  if (input.familyReturned === null) return { kind: 'wait' }
+  if (input.familyReturned) return { kind: 'skip', reason: 'RETURNED' }
   return { kind: 'send' }
 }
 

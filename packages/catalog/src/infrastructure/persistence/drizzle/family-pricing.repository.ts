@@ -3,6 +3,10 @@ import {
   type ActivityLibraryCommercialSearch,
   activityLibraryCommercialIdentityText,
 } from '@sistemazero/core/activity-library'
+import type {
+  FamilyLibraryOfferLookupRequest,
+  FamilyLibraryOfferPageQuery,
+} from '@sistemazero/core/commerce/family-order'
 import {
   type FamilyPriceApproval,
   FamilyPriceApprovalSchema,
@@ -53,6 +57,7 @@ import {
 } from '../../../domain/pricing/pricing-table'
 import type { Database } from './db'
 import { prepareFamilyCatalog } from './family-catalog.repository'
+import { readFamilyLibraryOffer, readFamilyLibraryOfferPage } from './family-library-offers.reader'
 import { configureFamilyLibraryWindow, familyLibrarySqlTimeout } from './family-library-window'
 import { readFamilyPricingState } from './family-pricing-state.reader'
 import {
@@ -176,7 +181,15 @@ function assertSellable(
   product: typeof products.$inferSelect,
   now: Date,
 ) {
-  if (
+  if (!isSellable(offer, product, now))
+    unavailable('Esta oferta familiar não está disponível no momento.')
+}
+function isSellable(
+  offer: typeof offers.$inferSelect,
+  product: typeof products.$inferSelect,
+  now: Date,
+) {
+  return !(
     offer.content?.commerceModel !== 'family_v2' ||
     offer.status !== 'active' ||
     product.status !== 'active' ||
@@ -184,7 +197,6 @@ function assertSellable(
     (offer.availableFrom !== null && offer.availableFrom > now) ||
     (offer.availableUntil !== null && offer.availableUntil <= now)
   )
-    unavailable('Esta oferta familiar não está disponível no momento.')
 }
 function assertAligned(offer: typeof offers.$inferSelect, revision: FamilyPriceRevision) {
   const expected = offerPricing(revision)
@@ -848,6 +860,15 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
     }
   }
 
+  libraryOffers(query: FamilyLibraryOfferPageQuery, now: Date) {
+    validClock(now)
+    return readFamilyLibraryOfferPage(this.db, query, now)
+  }
+  libraryOffer(input: FamilyLibraryOfferLookupRequest, now: Date) {
+    validClock(now)
+    return readFamilyLibraryOffer(this.db, input, now)
+  }
+
   async scope(input: FamilyQuoteScopeRequest) {
     const command = FamilyQuoteScopeRequestSchema.parse(input)
     const [row] = await this.db
@@ -913,7 +934,23 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           )
       : []
     const expected = beforeRevisions.map((row) => FamilyPriceRevisionSchema.parse(row.document))
-    if (allowNew && expected.length !== original.components.length)
+    const offerIds = new Set(original.components.map((item) => item.offerId))
+    const revisionIds = new Set(original.components.map((item) => item.priceRevisionId))
+    if (
+      allowNew &&
+      (expected.length !== revisionIds.size ||
+        original.components.some(
+          (item) =>
+            !expected.some(
+              (revision) =>
+                revision.id === item.priceRevisionId &&
+                revision.offerId === item.offerId &&
+                revision.productId === item.productId &&
+                revision.revision === item.offerRevision &&
+                JSON.stringify(revision.terms) === JSON.stringify(item.terms),
+            ),
+        ))
+    )
       unavailable('Revisão comercial retirada; solicite nova cotação.')
     const availability = await familyLibraryAvailability(
       this.options.libraryDirectory,
@@ -990,7 +1027,15 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           )
           .orderBy(asc(offers.id))
           .for('update')
-        if (selected.length !== quote.components.length)
+        if (
+          selected.length !== offerIds.size ||
+          quote.components.some(
+            (item) =>
+              !selected.some(
+                (offer) => offer.id === item.offerId && offer.productId === item.productId,
+              ),
+          )
+        )
           unavailable('Uma oferta não está mais disponível.')
         const revisions = await tx
           .select()
@@ -1004,7 +1049,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
           .orderBy(asc(familyPriceRevisions.id))
           .for('update')
         if (
-          revisions.length !== quote.components.length ||
+          revisions.length !== revisionIds.size ||
           revisions.some((revision) => revision.state !== 'published')
         )
           unavailable('Revisão comercial retirada; solicite nova cotação.')
@@ -1040,7 +1085,7 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         const drafts = new Map(
           revisions.map((revision) => {
             const document = FamilyPriceRevisionSchema.parse(revision.document)
-            if (!expected.some((old) => old.id === document.id && old.offerId === document.offerId))
+            if (!expected.some((old) => JSON.stringify(old) === JSON.stringify(document)))
               conflict('A revisão comercial mudou durante a reserva.')
             return [document.id, document.draft] as const
           }),

@@ -8,6 +8,7 @@ import { LearnerContentDownloadService } from './application/learning/learner-co
 import { LearnerCourseService } from './application/learning/learner-course.service'
 import { LearnerCoursesService } from './application/learning/learner-courses.service'
 import type { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
+import { LearnerParentCatalogService } from './application/learning/learner-parent-catalog.service'
 import { LearnerSavedCoursesService } from './application/learning/learner-saved-courses.service'
 import type { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
 import { LearningCourseAuthorization } from './application/learning/learning-course-authorization'
@@ -32,6 +33,7 @@ import { DrizzleLearningCourseProgressReader } from './infrastructure/persistenc
 import { DrizzleLearningCourseRatingRepository } from './infrastructure/persistence/drizzle/learning-course-rating.repository'
 import { DrizzleLearningCourseStateReader } from './infrastructure/persistence/drizzle/learning-course-state.reader'
 import { DrizzleLearningLiveLessonReader } from './infrastructure/persistence/drizzle/learning-live-lesson.reader'
+import { DrizzleLearningParentCatalogReader } from './infrastructure/persistence/drizzle/learning-parent-catalog.reader'
 import { DrizzleLearningSavedCourseRepository } from './infrastructure/persistence/drizzle/learning-saved-course.repository'
 
 export function createLearningCourseExecution(input: {
@@ -70,6 +72,10 @@ export function createLearningCourseExecution(input: {
     own = new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock })
   return {
     authorization,
+    parentCatalog: new LearnerParentCatalogService({
+      own,
+      catalog: new DrizzleLearningParentCatalogReader(db, clock, input.journey),
+    }),
     collection: new LearnerCoursesService({
       own,
       recorded: input.recorded,

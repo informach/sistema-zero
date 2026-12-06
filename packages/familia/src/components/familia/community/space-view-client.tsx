@@ -1,5 +1,6 @@
 'use client'
 
+import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import { AttachmentList } from '@sistemazero/member-shell/components/attachment-list'
 import {
   AttachmentUploader,
@@ -7,7 +8,6 @@ import {
 } from '@sistemazero/member-shell/components/attachment-uploader'
 import { ModerationNotices } from '@sistemazero/member-shell/components/hub/moderation-notices'
 import { RichEditor } from '@sistemazero/member-shell/components/rich-editor'
-import { comunidadeAdultoContinuarUrl } from '@sistemazero/member-shell/lib/adult-links'
 import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import type { StudioRemixCapability } from '@sistemazero/member-shell/lib/studio-tier'
 import { Input } from '@sistemazero/ui/input'
@@ -22,6 +22,7 @@ import { ShowcaseCard } from '@/components/community/showcase-card'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { stageTinyLabel } from '@/lib/journey-stage'
+import { packageLockHref } from '@/lib/package-lock'
 import type {
   HubChannelView,
   HubCommentView,
@@ -31,6 +32,8 @@ import type {
   HubThreadView,
 } from '@/lib/types'
 import { ChannelTile, CommunityAgreements, channelSubtitle, hasChannelLook } from './channel-look'
+import { CommunityAgreementPanel } from './community-agreement-panel'
+import { useCommunityAgreement } from './use-community-agreement'
 
 const QUICK_EMOJIS = ['👍', '❤️', '🎉', '😂', '🤔']
 
@@ -41,23 +44,21 @@ const QUICK_EMOJIS = ['👍', '❤️', '🎉', '😂', '🤔']
  * controles (como o Kids) e diz o que segue aberto, com a oferta de continuidade.
  */
 export const MURAL_VISITOR_NOTE =
-  'Você pode ver e jogar o Mural. Para publicar, comentar e reagir, a Comunidade dos Criadores abre tudo de novo.'
+  'Você pode ver e jogar o Mural. Para publicar, comentar e reagir, o pacote da família abre tudo de novo.'
 
-export function ReadOnlyNote({ origem }: { origem: string }) {
+export function ReadOnlyNote({ origem }: { origem: 'mural' | 'community' }) {
   return (
     <p role="note" className="sz-soft flex flex-wrap items-center gap-x-3 gap-y-1 p-4">
       <span className="min-w-0 flex-1 basis-[16rem] text-muted-foreground">
         {MURAL_VISITOR_NOTE}
       </span>
-      <a
-        href={comunidadeAdultoContinuarUrl(origem)}
-        target="_blank"
-        rel="noreferrer"
+      <Link
+        href={packageLockHref({ kind: origem })}
+        prefetch={false}
         className="sz-link inline-flex min-h-[2.4rem] items-center"
       >
-        Ver como continuar
-        <span className="sr-only"> (abre em outra aba)</span>
-      </a>
+        Ver o pacote da família
+      </Link>
     </p>
   )
 }
@@ -116,6 +117,8 @@ export function SpaceViewClient({
    */
   embedded?: { title: string; lead: string } | null
 }) {
+  const agreements = useCommunityAgreement(slug === CREATOR_CLUB_SLUGS.adult, `${slug}:${viewerId}`)
+  const attachmentsAllowed = slug !== CREATOR_CLUB_SLUGS.adult
   const [space, setSpace] = useState<HubSpaceView | null>(null)
   const [channels, setChannels] = useState<HubChannelView[]>([])
   const [channel, setChannel] = useState<HubChannelView | null>(null)
@@ -319,6 +322,7 @@ export function SpaceViewClient({
   }
 
   async function createThread() {
+    if (!agreements.canParticipate) return
     if (!channel || !newTitle.trim() || !newBody.trim()) {
       toast.error('Preencha título e mensagem.')
       return
@@ -331,7 +335,7 @@ export function SpaceViewClient({
         {
           title: newTitle.trim(),
           body: newBody.trim(),
-          attachmentIds: newAttachments.map((a) => a.id),
+          attachmentIds: attachmentsAllowed ? newAttachments.map((a) => a.id) : [],
         },
       )
       toast.success(
@@ -345,6 +349,8 @@ export function SpaceViewClient({
       await loadThreads(channel.id)
     } catch (err) {
       const e = err as ApiError
+      if (e.code === 'COMMUNITY_AGREEMENT_REQUIRED' || e.code === 'COMMUNITY_AGREEMENT_CONFLICT')
+        void agreements.refresh()
       toast.error(
         e.code === 'POSTING_NOT_ALLOWED'
           ? 'Você não pode publicar neste canal.'
@@ -360,13 +366,17 @@ export function SpaceViewClient({
   }
 
   async function sendComment() {
+    if (!agreements.canParticipate) return
     if (!thread || !commentBody.trim()) return
     setBusy(true)
     try {
       const created = await apiSend<HubCommentView>(
         `/api/hub/threads/${thread.id}/comments`,
         'POST',
-        { body: commentBody.trim(), attachmentIds: commentAttachments.map((a) => a.id) },
+        {
+          body: commentBody.trim(),
+          attachmentIds: attachmentsAllowed ? commentAttachments.map((a) => a.id) : [],
+        },
       )
       setCommentBody('')
       setCommentAttachments([])
@@ -377,6 +387,8 @@ export function SpaceViewClient({
       }
     } catch (err) {
       const e = err as ApiError
+      if (e.code === 'COMMUNITY_AGREEMENT_REQUIRED' || e.code === 'COMMUNITY_AGREEMENT_CONFLICT')
+        void agreements.refresh()
       toast.error(
         e.code === 'USER_MUTED'
           ? 'Você está silenciado neste servidor.'
@@ -411,6 +423,7 @@ export function SpaceViewClient({
   }
 
   async function react(target: 'threads' | 'comments', id: string, emoji: string, mine: boolean) {
+    if (!mine && !agreements.canParticipate) return
     applyReaction(target, id, emoji, mine)
     try {
       if (mine) {
@@ -419,6 +432,11 @@ export function SpaceViewClient({
         await apiSend(`/api/hub/${target}/${id}/reactions`, 'POST', { emoji })
       }
     } catch (err) {
+      if (
+        (err as ApiError).code === 'COMMUNITY_AGREEMENT_REQUIRED' ||
+        (err as ApiError).code === 'COMMUNITY_AGREEMENT_CONFLICT'
+      )
+        void agreements.refresh()
       applyReaction(target, id, emoji, !mine) // reverte o otimismo
       toast.error((err as ApiError).message ?? 'Não foi possível reagir.')
     }
@@ -494,6 +512,8 @@ export function SpaceViewClient({
       onReport={report}
       authorLabel={authorLabel}
       canInteract={space.canInteract}
+      participationAllowed={agreements.canParticipate}
+      attachmentsAllowed={attachmentsAllowed}
     />
   ) : null
 
@@ -502,7 +522,7 @@ export function SpaceViewClient({
     if (detail) return <div className="mx-auto w-full max-w-[46rem]">{detail}</div>
     return (
       <>
-        {space.canInteract ? null : <ReadOnlyNote origem="mural-visitante" />}
+        {space.canInteract ? null : <ReadOnlyNote origem="mural" />}
         {threads.length === 0 ? (
           <p className="sz-card p-6 text-center text-muted-foreground">
             {showcaseFilter?.challengeKey
@@ -590,8 +610,12 @@ export function SpaceViewClient({
               A conversa entre as famílias faz parte da assinatura do Sistema Zero Família. A compra
               de um curso avulso não inclui a Comunidade.
             </p>
-            <Link href="/conta" prefetch={false} className="sz-btn-outline mt-1">
-              Ver a minha conta
+            <Link
+              href={packageLockHref({ kind: 'community' })}
+              prefetch={false}
+              className="sz-btn mt-1"
+            >
+              Ver o pacote da família
             </Link>
           </section>
           {helpLine}
@@ -602,6 +626,14 @@ export function SpaceViewClient({
     <>
       {band}
       <PageBody className="gap-6 pt-7">
+        {slug === CREATOR_CLUB_SLUGS.adult && space.canInteract && !agreements.canParticipate ? (
+          <p role="note" className="sz-soft m-0 p-4">
+            <a className="sz-link" href="#community-agreements">
+              Leia e aceite os combinados para participar.
+            </a>{' '}
+            Você pode continuar lendo e denunciar.
+          </p>
+        ) : null}
         <div className="grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] 2xl:grid-cols-[17rem_24rem_minmax(0,1fr)]">
           <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
             <nav
@@ -656,7 +688,19 @@ export function SpaceViewClient({
                 <p className="px-3 py-2 text-muted-foreground">Sem canais ainda.</p>
               ) : null}
             </nav>
-            <CommunityAgreements className="max-lg:order-last" />
+            {slug === CREATOR_CLUB_SLUGS.adult ? (
+              <div
+                id="community-agreements"
+                className="flex scroll-mt-5 flex-col gap-3 max-lg:order-last"
+              >
+                <CommunityAgreements />
+                <CommunityAgreementPanel
+                  phase={agreements.phase}
+                  onAccept={() => void agreements.accept()}
+                  onRetry={() => void agreements.refresh()}
+                />
+              </div>
+            ) : null}
           </div>
 
           <section
@@ -686,6 +730,7 @@ export function SpaceViewClient({
                     setThread(null)
                     setShowNew((v) => !v)
                   }}
+                  disabled={!agreements.canParticipate}
                   aria-expanded={showNew}
                   className="sz-btn sz-btn-sm"
                 >
@@ -733,7 +778,7 @@ export function SpaceViewClient({
             )}
           </section>
 
-          {showNew && space.canInteract ? (
+          {showNew && space.canInteract && agreements.canParticipate ? (
             <section
               aria-labelledby="novo-topico"
               className="sz-card flex min-w-0 flex-col gap-4 p-5 md:p-7"
@@ -749,11 +794,17 @@ export function SpaceViewClient({
                 onChange={(e) => setNewTitle(e.target.value)}
               />
               <RichEditor value={newBody} onChange={setNewBody} ariaLabel="Mensagem da conversa" />
-              <AttachmentUploader
-                value={newAttachments}
-                onChange={setNewAttachments}
-                disabled={busy}
-              />
+              {attachmentsAllowed ? (
+                <AttachmentUploader
+                  value={newAttachments}
+                  onChange={setNewAttachments}
+                  disabled={busy}
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Compartilhe texto e links internos, sem anexos.
+                </p>
+              )}
               <div className="flex flex-wrap justify-end gap-3">
                 <button
                   type="button"
@@ -945,7 +996,9 @@ function ReactionBar({
   id,
   reactions,
   onReact,
+  canAdd = true,
 }: {
+  canAdd?: boolean
   target: 'threads' | 'comments'
   id: string
   reactions: HubThreadView['reactions']
@@ -980,6 +1033,7 @@ function ReactionBar({
             type="button"
             key={emoji}
             aria-pressed={mine}
+            disabled={!mine && !canAdd}
             onClick={() => onReact(target, id, emoji, mine)}
             className={cn(
               'inline-flex min-h-[2.4rem] min-w-[2.4rem] items-center justify-center gap-1 rounded-full border-2 px-2.5 text-[0.9rem] transition-colors',
@@ -1025,7 +1079,9 @@ function CommentCard({
   authorLabel,
   onReact,
   onReport,
+  participationAllowed = true,
 }: {
+  participationAllowed?: boolean
   comment: HubCommentView
   authorLabel: (authorId: string | null) => string
   onReact: ReactHandler | null
@@ -1062,6 +1118,7 @@ function CommentCard({
             id={comment.id}
             reactions={comment.reactions}
             onReact={onReact}
+            canAdd={participationAllowed}
           />
           <ReportButton compact onClick={() => onReport('comments', comment.id)} />
         </div>
@@ -1089,7 +1146,9 @@ export function ThreadDetail({
   onReact,
   onReport,
   authorLabel,
+  participationAllowed = true,
   canInteract = true,
+  attachmentsAllowed = true,
 }: {
   thread: HubThreadView
   comments: HubCommentView[]
@@ -1111,7 +1170,9 @@ export function ThreadDetail({
   onReport: (target: 'threads' | 'comments', id: string) => void
   authorLabel: (authorId: string | null) => string
   /** `false` (visitante do Mural): sem comentar nem reagir, com o recado da continuidade. */
+  participationAllowed?: boolean
   canInteract?: boolean
+  attachmentsAllowed?: boolean
 }) {
   const total = comments.length + newComments.length
   const reactHandler = canInteract ? onReact : null
@@ -1177,6 +1238,7 @@ export function ThreadDetail({
           id={thread.id}
           reactions={thread.reactions}
           onReact={reactHandler}
+          canAdd={participationAllowed}
         />
         <ReportButton onClick={() => onReport('threads', thread.id)} />
       </div>
@@ -1195,6 +1257,7 @@ export function ThreadDetail({
             authorLabel={authorLabel}
             onReact={reactHandler}
             onReport={onReport}
+            participationAllowed={participationAllowed}
           />
         ))}
         {hasMoreComments ? (
@@ -1214,12 +1277,18 @@ export function ThreadDetail({
             authorLabel={authorLabel}
             onReact={reactHandler}
             onReport={onReport}
+            participationAllowed={participationAllowed}
           />
         ))}
       </section>
 
       {!canInteract ? (
-        <ReadOnlyNote origem={thread.isShowcase ? 'mural-visitante' : 'comunidade-visitante'} />
+        <ReadOnlyNote origem={thread.isShowcase ? 'mural' : 'community'} />
+      ) : !participationAllowed ? (
+        <p role="status" className="sz-soft p-4">
+          Para publicar, comentar ou reagir, aceite os combinados da Comunidade. Leitura e denúncia
+          continuam disponíveis.
+        </p>
       ) : thread.isLocked ? (
         <p className="sz-soft p-4 text-center text-muted-foreground">
           Tópico trancado para novos comentários.
@@ -1235,11 +1304,17 @@ export function ThreadDetail({
           />
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex-1 basis-[11rem]">
-              <AttachmentUploader
-                value={commentAttachments}
-                onChange={setCommentAttachments}
-                disabled={busy}
-              />
+              {attachmentsAllowed ? (
+                <AttachmentUploader
+                  value={commentAttachments}
+                  onChange={setCommentAttachments}
+                  disabled={busy}
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Compartilhe texto e links internos, sem anexos.
+                </p>
+              )}
             </div>
             <button
               type="button"

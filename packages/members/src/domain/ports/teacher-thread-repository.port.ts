@@ -8,6 +8,8 @@ export type TeacherThreadContext =
   | 'lesson_section'
   /** Ajuda do Pinta: o pedido do aviso de recuperação da galeria. Sem aula; uma por perfil. */
   | 'pinta_recovery'
+  /** Ajuda pedida numa oficina ao vivo: a equipe do encontro responde (Etapa 4). */
+  | 'workshop_occurrence'
 /** Quem escreveu o turno. */
 export type TeacherMessageRole = 'teacher' | 'student'
 export type TeacherWorkflowStatus = 'waiting_teacher' | 'waiting_student' | 'resolved'

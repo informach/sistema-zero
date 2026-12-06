@@ -65,6 +65,7 @@ Gateway. Cada serviço é um pacote em `packages/*`, deployável de forma indepe
 | [`@sistemazero/arquipelago-api`](packages/arquipelago-api) | 3015 | Serviço do jogo Arquipélago Vagalume: acesso, salvamento por revisão, tempo livre do Kids, limite da família e publicação do cliente, com schema próprio |
 | [`@sistemazero/institutions`](packages/institutions) | 3016 | Instituições (escolas, clínicas e projetos parceiros), com isolamento por linha no banco — DDD/Hexagonal; por enquanto só no staging |
 | [`@sistemazero/escola`](packages/escola) | 3018 | App Escola (Next.js 16, BFF via gateway): a área da gestão e dos professores de cada escola, com entrada só para a equipe da escola e menu por função; por enquanto só no staging |
+| [`@sistemazero/ai`](packages/ai) | 3017 | Serviço de IA: o único que chama OpenAI, Anthropic e OpenRouter, com fila por uso, preços, contador central e teto mensal por fornecedor (configuração no Admin); clientes em [`@sistemazero/ai-contracts`](packages/ai-contracts) — DDD/Hexagonal |
 | [`@sistemazero/funnel`](packages/funnel) | 4321 | Funil de vendas (Astro 6 + ilhas React): quiz → vendas → checkout (Pix/cartão/boleto) → admin |
 | [`@sistemazero/core`](packages/core) | — | Lib compartilhada (security/logging/errors/result/http), sem framework |
 | [`@sistemazero/member-shell`](packages/member-shell) | — | Shell compartilhado da área do aluno (route handlers, proxy anti-CSRF, componentes de domínio) — consumido por community/community-kids |

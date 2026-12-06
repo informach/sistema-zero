@@ -6,6 +6,7 @@ import {
   type StudioProBuilderJob,
   studioProDigest,
 } from '@sistemazero/core/studio'
+import { aiJson, aiSuccess, isAiCall } from './support/ai-service'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'builder-test-secret-at-least-32-characters'
@@ -27,11 +28,7 @@ const proposal = (before: string, find = 'goal = 10', content = 'goal = 12'): An
   edits: [{ operation: 'replace', path: 'src/main.ts', before, find, content }],
 })
 const provider = (answer: Answer) =>
-  Response.json({
-    id: 'gen-builder-test',
-    usage: { cost: 0.000003 },
-    choices: [{ message: { content: JSON.stringify(answer) } }],
-  })
+  aiJson(aiSuccess(JSON.stringify(answer), { generationId: 'gen-builder-test', costUsd: 0.000003 }))
 const validated = () => {
   const id = 'a'.repeat(64),
     url = `https://runtime.test/v1/artifacts/${id}/index.html`
@@ -72,7 +69,7 @@ async function fixture() {
     projectId: base.projectId,
     base,
     objective: 'Melhorar o objetivo',
-    model: 'provider/model',
+    model: 'ai:studio-builder',
     phase: 'queued',
     version: 0,
     modelCalls: 0,
@@ -182,7 +179,9 @@ async function fixture() {
         onDispatch()
         return {
           status: 200,
-          body: { dispatch: { source: 'openrouter', apiKey: 'adult-test-key' } },
+          body: {
+            dispatch: { source: 'openrouter', apiKey: 'sk-or-v1-adult-test-key-0123456789' },
+          },
         }
       }
       return { status: 200, body: { ok: true } }
@@ -219,6 +218,7 @@ describe('durable builder orchestration', () => {
     const { STUDIO_BUILDER_SYSTEM } = await import('../src/server/studio-builder-tools')
     network(async (_url, init) => {
       const body = JSON.parse(String(init?.body))
+      expect(body.use).toBe('studio-builder')
       expect(body.messages[0].content).toBe(STUDIO_BUILDER_SYSTEM)
       expect(body.messages[1].content).not.toContain('providedModules')
       return provider(proposal(f.hash))
@@ -231,7 +231,7 @@ describe('durable builder orchestration', () => {
     let modelCalls = 0,
       builds = 0
     network(async (url, init) => {
-      if (url.includes('openrouter')) {
+      if (isAiCall(url)) {
         modelCalls++
         return provider(proposal(f.hash))
       }
@@ -259,7 +259,7 @@ describe('durable builder orchestration', () => {
     const f = await fixture()
     let builds = 0
     network(async (url) => {
-      if (url.includes('openrouter')) return provider(proposal(f.hash))
+      if (isAiCall(url)) return provider(proposal(f.hash))
       if (++builds > 1) throw new Error('runtime unavailable')
       return validated()
     })
@@ -279,7 +279,7 @@ describe('durable builder orchestration', () => {
     network(async (url, init) => {
       const body = JSON.parse(String(init?.body))
       bodies.push(body)
-      if (url.includes('openrouter')) {
+      if (isAiCall(url)) {
         modelCalls++
         return provider(
           modelCalls === 1
@@ -329,7 +329,7 @@ describe('durable builder orchestration', () => {
     let modelCalls = 0,
       checks = 0
     network(async (url) => {
-      if (url.includes('openrouter')) {
+      if (isAiCall(url)) {
         modelCalls++
         return provider(
           modelCalls === 1
@@ -390,7 +390,7 @@ describe('durable builder orchestration', () => {
   test('missing or mismatched capture evidence cannot reach review', async () => {
     const f = await fixture()
     network(async (url) => {
-      if (url.includes('openrouter')) return provider(proposal(f.hash))
+      if (isAiCall(url)) return provider(proposal(f.hash))
       const body = await validated().json()
       body.evidence[3].artifactUrl = 'https://external.test/image.png'
       return Response.json(body)
@@ -445,7 +445,7 @@ test('revocation after a saved proposal prevents both validation and preview dis
   const f = await fixture()
   let builds = 0
   network(async (url) => {
-    if (url.includes('openrouter')) return provider(proposal(f.hash))
+    if (isAiCall(url)) return provider(proposal(f.hash))
     builds++
     return validated()
   })
@@ -455,7 +455,7 @@ test('revocation after a saved proposal prevents both validation and preview dis
   expect(builds).toBe(0)
   const preview = await fixture()
   network(async (url) => {
-    if (url.includes('openrouter')) return provider(proposal(preview.hash))
+    if (isAiCall(url)) return provider(proposal(preview.hash))
     builds++
     return validated()
   })

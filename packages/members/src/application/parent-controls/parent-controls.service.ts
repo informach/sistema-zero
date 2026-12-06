@@ -105,6 +105,12 @@ export class ParentControlsService {
     return (await this.repository.get(userId)) ?? DEFAULT_PARENT_CONTROLS
   }
 
+  /** As chaves da criança nas oficinas ao vivo (voz e chat), para o servidor da sala. */
+  async liveControls(learnerId: string): Promise<{ voice: boolean; chat: boolean }> {
+    const controls = await this.forChild(learnerId)
+    return { voice: controls.liveVoice !== false, chat: controls.liveChat !== false }
+  }
+
   /**
    * A conversa com IA está liberada para este ator? A equipe e o adulto passam sem consulta. No
    * Kids a chave é sempre lida, mesmo com o id do perfil igual ao da conta: é o perfil-padrão das

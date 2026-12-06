@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
+import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
+import { z } from 'zod'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import type {
   ChannelFields,
@@ -73,6 +76,67 @@ async function registerAttachment(
 }
 
 describe('anexos', () => {
+  test('comunidade Família aceita texto e recusa anexos em tópicos e respostas, inclusive da equipe', async () => {
+    const ctx = buildApp()
+    const { channelId } = await seedChannel(ctx, { space: { slug: CREATOR_CLUB_SLUGS.adult } })
+    const headers = studentHeaders(randomUUID())
+    expect(
+      (
+        await ctx.app.handle(
+          jsonRequest('POST', '/hub/community-agreements', {
+            headers,
+            body: {
+              operationId: randomUUID(),
+              version: COMMUNITY_AGREEMENT.version,
+              documentHash: COMMUNITY_AGREEMENT.documentHash,
+            },
+          }),
+        )
+      ).status,
+    ).toBe(200)
+    const created = await ctx.app.handle(
+      jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
+        headers,
+        body: { title: 'Troca entre famílias', body: 'Uma experiência em casa.' },
+      }),
+    )
+    expect(created.status).toBe(201)
+    const { id: threadId } = (await created.json()) as { id: string }
+    const attempt = await registerAttachment(ctx, headers)
+    const { id: extraAttachmentId } = z.object({ id: z.uuid() }).parse(await attempt.json())
+    const edited = await ctx.app.handle(
+      jsonRequest('PATCH', `/hub/threads/${threadId}`, {
+        headers,
+        body: { version: 0, body: 'Texto editado', attachmentIds: [extraAttachmentId] },
+      }),
+    )
+    expect(edited.status).toBe(200)
+    expect(
+      z.object({ attachments: z.array(z.unknown()) }).parse(await edited.json()).attachments,
+    ).toHaveLength(0)
+    expect(ctx.attachmentRepo.rows.find((a) => a.id === extraAttachmentId)?.threadId).toBeNull()
+    for (const actor of [headers, adminHeaders()]) {
+      const registered = await registerAttachment(ctx, actor)
+      expect(registered.status).toBe(201)
+      const { id: attachmentId } = (await registered.json()) as { id: string }
+      const topic = await ctx.app.handle(
+        jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
+          headers: actor,
+          body: { title: 'Com arquivo', body: 'Veja', attachmentIds: [attachmentId] },
+        }),
+      )
+      expect(topic.status).toBe(403)
+      const reply = await ctx.app.handle(
+        jsonRequest('POST', `/hub/threads/${threadId}/comments`, {
+          headers: actor,
+          body: { body: 'Com arquivo', attachmentIds: [attachmentId] },
+        }),
+      )
+      expect(reply.status).toBe(403)
+    }
+    expect(ctx.threadRepo.threads).toHaveLength(1)
+    expect(ctx.threadRepo.comments).toHaveLength(0)
+  })
   test('registra anexo, vincula ao tópico e aparece na view', async () => {
     const ctx = buildApp()
     const { channelId } = await seedChannel(ctx)

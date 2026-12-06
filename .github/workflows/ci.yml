@@ -453,13 +453,21 @@ jobs:
         run: bun docs/como-fazer/validar.ts
 
       - name: Testes DB fiscal (Postgres real)
-        run: cd packages/fiscal && bun test tests/db
+        run: cd packages/fiscal && test -n "$TEST_DATABASE_URL" && bun --no-env-file test tests/db
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          FISCAL_TEST_REQUIRED: '1'
+
+      - name: Reserva, liquidação e CAS da IA (Postgres real em GUID próprio)
+        working-directory: packages/ai
+        run: test -n "$AI_TEST_DATABASE_URL" && test -n "$FAMILY_IDENTITY_TEST_DATABASE_URL" && bun --no-env-file test tests/repositories.postgres.test.ts tests/integration/current-admin-auth-postgres.test.ts
+        env:
+          AI_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
 
       - name: Preços e cotações familiares Catalog (Postgres real)
         working-directory: packages/catalog
-        run: bun test tests/db/family-pricing.test.ts tests/db/family-library-preparation.test.ts tests/db/family-library-quotes.test.ts tests/db/family-pricing-state.test.ts tests/proposta/p1-04.test.ts
+        run: bun test tests/db/family-pricing.test.ts tests/db/family-library-preparation.test.ts tests/db/family-library-quotes.test.ts tests/db/family-pricing-state.test.ts tests/db/family-library-offers-pagination.test.ts tests/proposta/p1-04.test.ts
         env:
           FAMILY_PRICING_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
           FAMILY_PRICING_TEST_REQUIRED: '1'
@@ -515,7 +523,7 @@ jobs:
       - name: Testes DB members (Postgres real)
         run: |
           cd packages/members
-          bun test tests/db tests/proposta/p1-03.test.ts tests/proposta/p1-09.test.ts tests/proposta/p1-10.test.ts tests/proposta/p1-14.test.ts tests/proposta/p1-11.test.ts
+          bun test tests/db tests/proposta/p1-03.test.ts tests/proposta/p1-09.test.ts tests/proposta/p1-10.test.ts tests/proposta/p1-14.test.ts tests/proposta/p1-11.test.ts tests/integration/activity-guardian-auth-postgres.test.ts
           cd ../member-shell
           bun test tests/canonical-retirement-members.test.ts
         env:
@@ -557,7 +565,7 @@ jobs:
           PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
 
       - name: Testes DB referrals (Postgres real)
-        run: cd packages/referrals && bun test tests/db
+        run: cd packages/referrals && test -n "$TEST_DATABASE_URL" && bun --no-env-file test tests/db
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
 
@@ -595,18 +603,20 @@ jobs:
       # em outro processo com um banco novo e as migrations oficiais.
       - name: Hub por sujeito e entregas aceitas no PostgreSQL
         working-directory: packages/hub
-        run: bun test tests/db
+        run: bun test tests/db tests/integration/community-agreements-actual.test.ts tests/integration/family-showcase-v2-actual.test.ts
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
 
       - name: Pedido familiar da P1-05 no PostgreSQL (Funnel e Members reais)
         working-directory: packages/funnel
-        run: bun test tests/integration/family-order-postgres.test.ts tests/integration/family-order-annual-notices-postgres.test.ts tests/proposta/p1-05.test.ts
+        run: bun test tests/integration/family-order-postgres.test.ts tests/integration/family-order-annual-notices-postgres.test.ts tests/integration/family-pause-presence.test.ts tests/integration/family-early-exit-authority-postgres.test.ts tests/integration/annual-exit-candidates-review.test.ts tests/integration/family-account-session-postgres.test.ts tests/integration/family-account-subscribe-current-postgres.test.ts tests/integration/family-account-authorization-postgres.test.ts tests/proposta/p1-05.test.ts
         env:
           FAMILY_ORDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
           ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
           FAMILY_ORDERS_TEST_REQUIRED: '1'
 
       - name: Migração do preço anual (Postgres isolado)
@@ -662,7 +672,7 @@ jobs:
         run: |
           bun run db:migrate
           bun test tests/db
-          bun test tests/proposta/p1-02-admin-history.test.ts tests/proposta/p1-02-children-stats-native.test.ts tests/proposta/p1-02-course-native.test.ts tests/proposta/p1-02-help-native.test.ts tests/proposta/p1-02-hub-access.test.ts tests/proposta/p1-02-hub-general.test.ts tests/proposta/p1-02-hub-identity.test.ts tests/proposta/p1-02-hub-moderation-delivery.test.ts tests/proposta/p1-02-hub-subject-report.test.ts tests/proposta/p1-02-learning-showcase-source.test.ts tests/proposta/p1-02-lesson-creation-access.test.ts tests/proposta/p1-02-legacy-access-origin-v2.test.ts tests/proposta/p1-02-native-free-creations.test.ts tests/proposta/p1-02-materialization-v2.test.ts tests/proposta/p1-02-own-persona.test.ts tests/proposta/p1-02-own-gamification.test.ts tests/proposta/p1-02-parent-report-preferences.test.ts tests/proposta/p1-02-parent-report-delivery.test.ts tests/proposta/p1-02-parent-report-acceptance.test.ts tests/proposta/p1-02.test.ts tests/proposta/p1-09-integrada.test.ts tests/proposta/service-port-reservation.test.ts
+          bun test tests/proposta/p1-02-family-initial.test.ts tests/proposta/p1-02-admin-history.test.ts tests/proposta/p1-02-children-stats-native.test.ts tests/proposta/p1-02-course-native.test.ts tests/proposta/p1-02-current-owned-lesson.test.ts tests/proposta/p1-02-help-native.test.ts tests/proposta/p1-02-hub-access.test.ts tests/proposta/p1-02-hub-general.test.ts tests/proposta/p1-02-hub-identity.test.ts tests/proposta/p1-02-hub-moderation-delivery.test.ts tests/proposta/p1-02-hub-subject-report.test.ts tests/proposta/p1-02-learning-showcase-source.test.ts tests/proposta/p1-02-lesson-creation-access.test.ts tests/proposta/p1-02-legacy-access-origin-v2.test.ts tests/proposta/p1-02-native-free-creations.test.ts tests/proposta/p1-02-materialization-v2.test.ts tests/proposta/p1-02-own-persona.test.ts tests/proposta/p1-02-own-gamification.test.ts tests/proposta/p1-02-parent-report-preferences.test.ts tests/proposta/p1-02-parent-report-delivery.test.ts tests/proposta/p1-02-parent-report-acceptance.test.ts tests/proposta/p1-02.test.ts tests/proposta/p1-09-integrada.test.ts tests/proposta/service-port-reservation.test.ts
           bun test --cwd ../member-shell tests/proposta/p1-02-native-free-files.test.ts
         env:
           DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
@@ -957,7 +967,6 @@ jobs:
           for prova in bilhete minha-familia-escola escola-do-filho familia-so-escola; do
             node "packages/familia/tests/${prova}-browser.mjs"
           done
-          node packages/community-kids/tests/conta-escola-browser.mjs
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Telas da gestão do app Escola (A2, G1 a G12)
@@ -1282,6 +1291,7 @@ jobs:
       INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
       # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
       ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
+      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -1372,6 +1382,8 @@ jobs:
           [ -n "${INSTITUTIONS_SERVICE_ID:-}" ] && SVC_ID[institutions]="$INSTITUTIONS_SERVICE_ID"
           # App Escola (só no staging): mesmo caminho do Institutions, fora do baseline histórico.
           [ -n "${ESCOLA_SERVICE_ID:-}" ] && SVC_ID[escola]="$ESCOLA_SERVICE_ID"
+          # Serviço de IA (05/12/2026, só staging): mesmo molde, fora do baseline histórico.
+          [ -n "${AI_SERVICE_ID:-}" ] && SVC_ID[ai]="$AI_SERVICE_ID"
 
           declare -A WANT=()
           add() { WANT[$1]=1; }
@@ -1388,6 +1400,8 @@ jobs:
           add_institutions() { [ -z "${SVC_ID[institutions]:-}" ] || add institutions; }
           # App Escola: com RAILWAY_ESCOLA_SERVICE_ID vazia o serviço não existe e fica fora.
           add_escola() { [ -z "${SVC_ID[escola]:-}" ] || add escola; }
+          # Serviço de IA: com RAILWAY_AI_SERVICE_ID vazia o serviço não existe e fica fora.
+          add_ai() { [ -z "${SVC_ID[ai]:-}" ] || add ai; }
           add_helpdesk_app() {
             [ -n "${SVC_ID[helpdesk-app]:-}" ] || {
               echo "::error::Configure RAILWAY_HELPDESK_APP_SERVICE_ID antes de deployar packages/helpdesk-app"; exit 1;
@@ -1425,7 +1439,7 @@ jobs:
                   # core é lib COMPARTILHADA: além dos serviços, os 3 apps Next o EMPACOTAM
                   # (admin/community via member-shell+studio; kids direto) — sem eles aqui, o
                   # front servia um core VELHO até alguém deployar na mão.
-                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; add_escola; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
+                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; add_escola; add_ai; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
                   # O player e as artes ediSVG são empacotados pelos três aplicativos.
                   packages/edisvg/*) add admin; add community; add community-kids; add_palco; add_escola ;;
                   packages/ui/*) add admin; add community; add community-kids; add_palco; add_escola; add funnel; add marketing-app; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
@@ -1460,6 +1474,9 @@ jobs:
                   packages/marketing-app/*) add marketing-app ;; # front da ferramenta de marketing
                   packages/referrals/*) add referrals ;; # indicações e bolsas (API)
                   packages/institutions/*) add_institutions ;; # escolas, clínicas e projetos parceiros (API, só staging)
+                  packages/ai/*) add_ai ;; # serviço de IA (só staging por enquanto)
+                  # Contrato do serviço de IA: o serviço, os consumidores e o admin (página de fornecedores).
+                  packages/ai-contracts/*) add_ai; add marketing; add community; add community-kids; add_palco; add_escola; add admin; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk ;;
                   packages/helpdesk/*) add_helpdesk ;;
                   packages/helpdesk-app/*) add_helpdesk_app ;;
                   # Contrato PURO compartilhado: backend + console + member-shell (BFF dos 2 apps de aluno e o admin).

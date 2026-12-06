@@ -159,7 +159,9 @@ export function toSubscriptionView(
     lastChargeAt: subscription.lastChargeAt ? subscription.lastChargeAt.toISOString() : null,
     description: subscription.description,
     metadata: Object.fromEntries(
-      Object.entries(subscription.metadata).filter(([key]) => key !== 'planChangeCreditSource'),
+      Object.entries(subscription.metadata).filter(
+        ([key]) => key !== 'planChangeCreditSource' && key !== 'recurringAmountChanges',
+      ),
     ),
     providerSubscriptionId: subscription.providerSubscriptionId,
     cancelRequestedAt: subscription.cancelRequestedAt?.toISOString() ?? null,

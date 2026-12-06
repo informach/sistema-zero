@@ -251,6 +251,38 @@ export const QUALIFICATION_CHECKS: Record<EditorialKind, readonly QualificationC
   ],
 }
 
+/**
+ * Qualificação por ferramenta e aparelho (proposta Família, Etapa 4; decisão preservada 6): cada
+ * ferramenta usada pelo curso testada no tablet. Fica fora da lista obrigatória da publicação (um
+ * curso de computador não precisa dela) e pode ser marcada depois de publicado: a oficina
+ * presencial, tablet primeiro, só nasce com as ferramentas do curso qualificadas.
+ */
+export const DEVICE_QUALIFICATION_CHECKS: Partial<
+  Record<EditorialKind, readonly QualificationCheck[]>
+> = {
+  curso: [
+    {
+      key: 'tablet_estudio',
+      label: 'Estúdio testado no tablet',
+      detail: 'Toque, teclado virtual, retrato e paisagem, salvar e retomar.',
+    },
+    {
+      key: 'tablet_pinta',
+      label: 'Pinta testado no tablet',
+      detail: 'Desenhar com o dedo, salvar e voltar ao projeto.',
+    },
+    {
+      key: 'tablet_molda',
+      label: 'Molda testado no tablet',
+      detail: 'Girar e montar a peça com toque, sem mouse.',
+    },
+  ],
+}
+
+export function isDeviceQualificationKey(kind: EditorialKind, key: string): boolean {
+  return DEVICE_QUALIFICATION_CHECKS[kind]?.some((check) => check.key === key) ?? false
+}
+
 const uuid = z.string().uuid()
 const person = z.object({ userId: uuid, name: z.string().trim().min(1).max(120) }).strict()
 const dayKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)

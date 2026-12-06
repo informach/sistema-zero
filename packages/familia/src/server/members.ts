@@ -8,6 +8,9 @@ export const {
   exportOwnCertificate,
   getAvatarReadonly,
   listCatalog,
+  listParentCourses,
+  listParentCatalog,
+  getSaleOfferReadonly,
   getMyCourse,
   getLesson,
   openLessonStudio,
@@ -22,4 +25,5 @@ export const {
   getProfileAllowanceReadonly,
   listChildAvatarsReadonly,
   listSavedCoursesReadonly,
+  listPublishedTracksReadonly,
 } = shell.members

@@ -1,14 +1,28 @@
 import { PublishedActivityLibraryAnswerSchema } from '@sistemazero/core/activity-library'
 import {
   ComponentFulfillmentReceiptSchema,
-  CreditApplicationReceiptSchema,
+  FamilyLibraryOfferListSchema,
+  FamilyLibraryOfferLookupRequestSchema,
+  FamilyLibraryOfferLookupViewSchema,
+  FamilyLibraryOfferPageQuerySchema,
+  familyLibraryOfferScopeText,
+  LicenseEarlyEndReceiptSchema,
+  PartialRefundReceiptSchema,
   ProfileSelectionReceiptSchema,
+  RecurringAmountReceiptSchema,
   SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
+  type CourseCreditReceipt,
+  CourseCreditReceiptSchema,
+  CourseCreditSourcesResponseSchema,
   FamilyPricingQuoteSchema,
   FamilyQuoteLibraryScopeSchema,
+  familyOfferSlug,
+  StandaloneCoursePurchasesResponseSchema,
 } from '@sistemazero/core/family-commerce'
+import { LiveGroupHoldViewSchema, LiveSeatHoldViewSchema } from '@sistemazero/core/live'
+import { sha256Hex } from '@sistemazero/core/security'
 import { z } from 'zod'
 
 export { gatewayFamilyAuthority } from './family-authority.adapter'
@@ -18,16 +32,24 @@ import { readPaymentError } from '../payment-creation'
 import {
   type CatalogQuotes,
   type ChargeResult,
+  type CourseCreditFacts,
   CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
+  FAMILY_PACKAGE_UNAVAILABLE,
   FamilyOrderConflictError,
   FamilyOrderValidationError,
+  type FamilyPackageCatalog,
   type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
+  PartialRefundRefusedError,
+  type PartialRefunds,
   type PayerData,
   type PaymentsPort,
+  type PixCharges,
+  type RecurringAmounts,
+  type WorkshopHolds,
 } from './ports'
 
 type Dependency = OrderDependencyUnavailableError['dependency']
@@ -73,6 +95,91 @@ export function gatewayCatalogQuotes(gateway: GatewayClient): CatalogQuotes {
   }
 }
 
+const CatalogOfferRefSchema = z.object({
+  id: z.uuid(),
+  code: z.string(),
+  status: z.string(),
+  content: z.object({ commerceModel: z.string().optional() }).nullable(),
+})
+const CatalogRefusalSchema = z.object({
+  error: z.object({ code: z.string(), message: z.string().min(1).max(300) }),
+})
+
+/**
+ * O pacote da família no Catalog. A oferta é lida pela rota pública (`GET /catalog/offers/:slug`,
+ * rascunho = 404) e só vale ativa, do modelo `family_v2` e com o código pedido. A recusa da
+ * cotação (`FAMILY_QUOTE_NOT_ELIGIBLE`: plano vigente, renovação fora da janela, teto de extras)
+ * chega à família com a frase do Catalog; venda desligada ou preço fora do ar, como "ainda não
+ * disponível".
+ */
+export function gatewayFamilyPackageCatalog(gateway: GatewayClient): FamilyPackageCatalog {
+  return {
+    async offerId(code) {
+      const result = await gateway.getOffer(familyOfferSlug(code))
+      if (result.status === 404) throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      const offer = read('catalog', result, CatalogOfferRefSchema)
+      if (offer.code !== code || offer.content?.commerceModel !== 'family_v2')
+        throw new OrderDependencyUnavailableError('catalog', 'Oferta do pacote divergente.')
+      if (offer.status !== 'active') throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      return offer.id
+    },
+    async quote(input) {
+      const result = await gateway.postSigned('/catalog/internal/family-prices/quotes', input)
+      const refusal = CatalogRefusalSchema.safeParse(result.body)
+      if (result.status === 422 && refusal.data?.error.code === 'FAMILY_QUOTE_NOT_ELIGIBLE')
+        throw new FamilyOrderValidationError(refusal.data.error.message)
+      if (
+        result.status === 409 &&
+        ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE'].includes(
+          refusal.data?.error.code ?? '',
+        )
+      )
+        throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      const quote = read('catalog', result, FamilyPricingQuoteSchema)
+      if (
+        quote.checkoutContextId !== input.checkoutContextId ||
+        quote.snapshot.id !== input.quoteId
+      )
+        throw new OrderDependencyUnavailableError('catalog', 'Cotação divergente.')
+      return quote
+    },
+    async libraryOffers(input) {
+      const query = FamilyLibraryOfferPageQuerySchema.parse(input)
+      const result = await gateway.familyLibraryOffers(query)
+      const refusal = CatalogRefusalSchema.safeParse(result.body)
+      if (
+        result.status === 409 &&
+        ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE'].includes(
+          refusal.data?.error.code ?? '',
+        )
+      )
+        throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      const page = read('catalog', result, FamilyLibraryOfferListSchema)
+      if (
+        page.items.length > query.limit ||
+        (page.nextCursor &&
+          page.nextCursor.scopeHash !== sha256Hex(familyLibraryOfferScopeText(query)))
+      )
+        throw new OrderDependencyUnavailableError(
+          'catalog',
+          'Página fora da consulta de bibliotecas.',
+        )
+      return page
+    },
+    async libraryOffer(input) {
+      const request = FamilyLibraryOfferLookupRequestSchema.parse(input)
+      const result = read(
+        'catalog',
+        await gateway.familyLibraryOffer(request),
+        FamilyLibraryOfferLookupViewSchema,
+      )
+      if (result.request.libraryId !== request.libraryId || result.request.slug !== request.slug)
+        throw new OrderDependencyUnavailableError('catalog', 'Biblioteca fora da consulta.')
+      return result
+    },
+  }
+}
+
 /**
  * P1-10: o Members responde o id só da biblioteca PUBLICADA (com atividade vigente). `null` é
  * resposta de verdade (não publicada); o pedido recusa com a dependência. Qualquer outra coisa
@@ -93,6 +200,42 @@ export function gatewayLibraryDirectory(gateway: GatewayClient): LibraryDirector
         )
       return parsed.data.libraryId
     },
+  }
+}
+
+/** A reserva da vaga no Members; o motivo da recusa (turma completa, fora da venda) chega à tela. */
+export function gatewayWorkshopHolds(gateway: GatewayClient): WorkshopHolds {
+  const call = async (path: string, body: unknown) => {
+    const result = await gateway.postSigned(path, body)
+    if (result.status === 409 || result.status === 404) {
+      const message = (result.body as { error?: { message?: unknown } } | null)?.error?.message
+      throw new FamilyOrderConflictError(
+        typeof message === 'string' && message.length <= 300
+          ? message
+          : 'A vaga desta turma não pôde ser reservada agora.',
+      )
+    }
+    return read('members', result, LiveSeatHoldViewSchema)
+  }
+  const group = async (path: string, body: unknown) => {
+    const result = await gateway.postSigned(path, body)
+    if (result.status === 409 || result.status === 404) {
+      const message = (result.body as { error?: { message?: unknown } } | null)?.error?.message
+      throw new FamilyOrderConflictError(
+        typeof message === 'string' && message.length <= 300
+          ? message
+          : 'Esta turma não pôde ser reservada agora.',
+      )
+    }
+    return read('members', result, LiveGroupHoldViewSchema)
+  }
+  return {
+    hold: (input) => call('/members/internal/commerce/workshop-holds', input),
+    release: (holdId, operationId) =>
+      call(`/members/internal/commerce/workshop-holds/${holdId}/release`, { operationId }),
+    holdGroup: (input) => group('/members/internal/commerce/workshop-groups', input),
+    releaseGroup: (cohortId, operationId) =>
+      group(`/members/internal/commerce/workshop-groups/${cohortId}/release`, { operationId }),
   }
 }
 
@@ -118,6 +261,20 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
         SubscriptionEndReceiptSchema,
       )
     },
+    async endLicenseEarly(command, acceptance) {
+      const receipt = read(
+        'members',
+        await gateway.postSigned('/members/internal/commerce/license-early-ends', {
+          protocol: 'family_early_exit_v2',
+          command,
+          acceptanceHash: acceptance.recordHash,
+        }),
+        LicenseEarlyEndReceiptSchema,
+      )
+      if (receipt.operationId !== command.operationId)
+        throw new OrderDependencyUnavailableError('members', 'Recibo de saída divergente.')
+      return receipt
+    },
     async selectProfiles(command, accountId) {
       return read(
         'members',
@@ -131,44 +288,171 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
   }
 }
 
+/** Recusas da devolução parcial: a equipe financeira decide; o resto tenta de novo depois. */
+const PARTIAL_REFUND_REFUSALS = new Set([
+  'PARTIAL_REFUND_CONFLICT',
+  'PARTIAL_REFUND_NOT_SUPPORTED',
+  'PAYMENT_NOT_FOUND',
+])
+
+/**
+ * Devolução parcial no Payments (`/payments/partial-refunds`, só o funil). O recibo precisa ser
+ * desta chave, deste pagamento e deste valor; qualquer outra coisa é indisponibilidade.
+ */
+export function gatewayPartialRefunds(gateway: GatewayClient): PartialRefunds {
+  return {
+    async request(command) {
+      const result = await gateway.postSigned('/payments/partial-refunds', command)
+      const { code, message } = readPaymentError(result.status, result.body)
+      if ([404, 409, 422].includes(result.status) && PARTIAL_REFUND_REFUSALS.has(code))
+        throw new PartialRefundRefusedError(message ?? 'Devolução recusada pelo Payments.')
+      const parsed = PartialRefundReceiptSchema.safeParse(result.body)
+      if (result.status !== 200 || !parsed.success)
+        throw new OrderDependencyUnavailableError('payments', 'Devolução ainda sem resposta.')
+      const refund = parsed.data.refund
+      if (
+        refund.key !== command.key ||
+        refund.paymentId !== command.paymentId ||
+        refund.amountCents !== command.amountCents
+      )
+        throw new OrderDependencyUnavailableError('payments', 'Recibo de devolução divergente.')
+      return parsed.data
+    },
+  }
+}
+
+/**
+ * Valor recorrente da assinatura da base (`/payments/subscriptions/:id/recurring-amount`, só o
+ * funil, 35 s na borda). O recibo é conferido pela chave e pela assinatura; só código canônico do
+ * Payments é recusa.
+ */
+export function gatewayRecurringAmounts(gateway: GatewayClient): RecurringAmounts {
+  return {
+    async change(subscriptionId, command) {
+      const result = await gateway.postSigned(
+        `/payments/subscriptions/${encodeURIComponent(subscriptionId)}/recurring-amount`,
+        command,
+      )
+      const { code, message } = readPaymentError(result.status, result.body)
+      if (result.status === 409 && code === 'RECURRING_AMOUNT_CONFLICT')
+        return { kind: 'conflict', message: message ?? 'Mudança de valor em conflito.' }
+      if (result.status === 409 && code === 'RECURRING_AMOUNT_UNAVAILABLE')
+        return { kind: 'unavailable', message: message ?? 'Mudança de valor indisponível agora.' }
+      if (result.status === 404 && code === 'SUBSCRIPTION_NOT_FOUND') return { kind: 'not_found' }
+      const parsed = RecurringAmountReceiptSchema.safeParse(result.body)
+      if (
+        result.status !== 200 ||
+        !parsed.success ||
+        parsed.data.key !== command.key ||
+        parsed.data.subscriptionId !== subscriptionId
+      )
+        throw new OrderDependencyUnavailableError(
+          'payments',
+          'Mudança da mensalidade ainda sem resposta.',
+        )
+      return { kind: 'receipt', receipt: parsed.data }
+    },
+  }
+}
+
+/** Recusa do Payments por código canônico; status sozinho nunca prova recusa. */
+const COURSE_CREDIT_UNAVAILABLE: Readonly<Record<string, string>> = {
+  COURSE_CREDIT_NOT_ELIGIBLE: 'O pagamento do curso não pode mais gerar crédito.',
+  COURSE_CREDIT_SOURCE_BUSY: 'O crédito deste curso já está em uso em outro pedido.',
+  COURSE_CREDIT_FAMILY_TAKEN: 'A família já usou o crédito de outro curso.',
+}
+
+/**
+ * Crédito do curso avulso no Payments (`/payments/course-credits*`, só o funil). Todo recibo é
+ * conferido contra o pedido por quem chama; aqui só o contrato e a identidade da reserva.
+ */
 export function gatewayCredits(gateway: GatewayClient): CreditsPort {
-  function receipt(result: GatewayResult) {
+  function receipt(result: GatewayResult, claimId?: string): CourseCreditReceipt {
     const { code } = readPaymentError(result.status, result.body)
-    if (result.status === 422 && code === 'CREDIT_RESERVATION_REFUSED')
-      throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
-    if (result.status === 409 && code === 'CREDIT_APPLICATION_CONFLICT')
-      throw new CreditRefusedError('conflict', 'A aplicação de crédito precisa de revisão.')
-    const parsed = CreditApplicationReceiptSchema.safeParse(result.body)
+    const unavailable = COURSE_CREDIT_UNAVAILABLE[code]
+    if (unavailable && (result.status === 409 || result.status === 422))
+      throw new CreditRefusedError('not_available', unavailable)
+    if (
+      (result.status === 409 && code === 'COURSE_CREDIT_CONFLICT') ||
+      (result.status === 404 && code === 'COURSE_CREDIT_NOT_FOUND')
+    )
+      throw new CreditRefusedError('conflict', 'A reserva do crédito do curso precisa de revisão.')
+    // 503 COURSE_CREDIT_RELEASE_PENDING: as cobranças ainda podem pagar; o ciclo repete depois.
+    const parsed = CourseCreditReceiptSchema.safeParse(result.body)
     if (result.status < 200 || result.status >= 300 || !parsed.success)
-      throw new OrderDependencyUnavailableError('payments', 'Crédito não pôde ser conferido.')
+      throw new OrderDependencyUnavailableError(
+        'payments',
+        'Crédito do curso não pôde ser conferido.',
+      )
+    if (claimId !== undefined && parsed.data.claim.id !== claimId)
+      throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente.')
     return parsed.data
   }
-  async function transition(applicationId: string, action: 'apply' | 'release') {
-    const value = receipt(
-      await gateway.postSigned(
-        `/payments/credit-applications/${encodeURIComponent(applicationId)}/${action}`,
-        {},
-      ),
-    )
-    if (value.application.id !== applicationId)
-      throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente.')
-    return value
-  }
+  const path = (claimId: string, action: 'start' | 'apply' | 'release') =>
+    `/payments/course-credits/${encodeURIComponent(claimId)}/${action}`
   return {
     async reserve(command) {
-      const value = receipt(await gateway.postSigned('/payments/credit-applications', command))
-      const application = value.application
+      const value = receipt(await gateway.postSigned('/payments/course-credits', command))
+      const claim = value.claim
       if (
-        application.operationId !== command.operationId ||
-        application.accountId !== command.accountId ||
-        application.orderId !== command.orderId ||
-        application.amountCents !== command.amountCents
+        claim.operationId !== command.operationId ||
+        claim.orderId !== command.orderId ||
+        claim.familyId !== command.familyId ||
+        claim.sourcePaymentId !== command.sourcePaymentId ||
+        claim.buyerAccountId !== command.buyerAccountId ||
+        claim.amountCents !== command.amountCents
       )
         throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente.')
       return value
     },
-    apply: (applicationId) => transition(applicationId, 'apply'),
-    release: (applicationId) => transition(applicationId, 'release'),
+    start: async (claimId, targets) =>
+      receipt(await gateway.postSigned(path(claimId, 'start'), { targets }), claimId),
+    apply: async (claimId, zeroCharge) =>
+      receipt(await gateway.postSigned(path(claimId, 'apply'), { zeroCharge }), claimId),
+    release: async (claimId) =>
+      receipt(await gateway.postSigned(path(claimId, 'release'), {}), claimId),
+  }
+}
+
+/**
+ * Fatos do crédito do curso: o curso e o prazo pelo Members, o dinheiro e a reserva pelo Payments.
+ * Resposta fora do contrato ou de outra conta é indisponibilidade, nunca "sem curso".
+ */
+export function gatewayCourseCreditFacts(gateway: GatewayClient): CourseCreditFacts {
+  return {
+    async purchases(accountIds) {
+      const answer = read(
+        'members',
+        await gateway.postSigned('/members/internal/commerce/standalone-courses', { accountIds }),
+        StandaloneCoursePurchasesResponseSchema,
+      )
+      if (answer.courses.some((course) => !accountIds.includes(course.accountId)))
+        throw new OrderDependencyUnavailableError('members', 'Curso de outra conta na resposta.')
+      return answer.courses.map((course) => ({
+        paymentId: course.paymentId,
+        accountId: course.accountId,
+        name: course.name,
+        accessEndsAt: course.accessEndsAt,
+      }))
+    },
+    async sources(accountIds, paymentIds) {
+      const answer = read(
+        'payments',
+        await gateway.postSigned('/payments/course-credits/sources', { accountIds, paymentIds }),
+        CourseCreditSourcesResponseSchema,
+      )
+      if (
+        answer.sources.some(
+          (source) =>
+            !paymentIds.includes(source.paymentId) || !accountIds.includes(source.ownerAccountId),
+        )
+      )
+        throw new OrderDependencyUnavailableError(
+          'payments',
+          'Pagamento fora do pedido na resposta.',
+        )
+      return answer.sources
+    },
   }
 }
 
@@ -223,6 +507,18 @@ const PaymentWithOrigin = z.object({
   amountInCents: z.string().regex(/^\d{1,12}$/),
   subscriptionId: z.uuid().nullish(),
   metadata: z.object({ familyOrderId: z.uuid(), chargeId: z.uuid() }),
+})
+/** O Pix aberto de um pagamento (`GET /payments/:id`, view do consumidor `funnel`). */
+const PaymentPix = z.object({
+  id: z.uuid(),
+  status: z.string().min(1),
+  pix: z
+    .object({
+      copiaECola: z.string().min(1).max(1000),
+      imagemQrcodeBase64: z.string().max(200_000).nullish(),
+      expiresAt: z.iso.datetime({ offset: true }).nullish(),
+    })
+    .nullish(),
 })
 const CanonicalPaymentLookup = PaymentWithOrigin.extend({
   consumerId: z.literal('funnel'),
@@ -303,6 +599,12 @@ export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
             customer: customer(input.payer),
             card: input.card,
             metadata: input.metadata,
+            ...(input.courseCredit
+              ? {
+                  firstChargeAmountInCents: input.courseCredit.firstChargeCents,
+                  courseCreditId: input.courseCredit.courseCreditId,
+                }
+              : {}),
           },
           input.idempotencyKey,
         ),
@@ -320,6 +622,32 @@ export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
         chargeId: payment.data.metadata.chargeId,
         amountCents: Number(payment.data.amountInCents),
         subscriptionId: payment.data.subscriptionId ?? null,
+      }
+    },
+  }
+}
+
+/**
+ * O Pix da cobrança única para a conta pagar (proposta Família, assinatura pela conta). Só o
+ * pagamento PENDENTE mostra o QR; pago, encerrado ou sem Pix = `null`. Outro id na resposta ou
+ * Payments fora do ar = indisponibilidade (a tela tenta de novo), nunca "sem Pix".
+ */
+export function gatewayPixCharges(gateway: Pick<GatewayClient, 'getPayment'>): PixCharges {
+  return {
+    async pix(paymentId) {
+      const result = await gateway.getPayment(paymentId)
+      if (result.status === 404) return null
+      if (result.status !== 200)
+        throw new OrderDependencyUnavailableError('payments', 'Pagamento não pôde ser lido.')
+      const payment = PaymentPix.safeParse(result.body)
+      if (!payment.success || payment.data.id !== paymentId)
+        throw new OrderDependencyUnavailableError('payments', 'Pagamento fora do contrato.')
+      const pix = payment.data.pix
+      if (payment.data.status !== 'PENDING' || !pix) return null
+      return {
+        copiaECola: pix.copiaECola,
+        qrCodeBase64: pix.imagemQrcodeBase64 ?? null,
+        expiresAt: pix.expiresAt ?? null,
       }
     },
   }

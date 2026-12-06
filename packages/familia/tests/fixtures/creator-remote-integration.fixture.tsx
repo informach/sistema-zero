@@ -8,9 +8,13 @@ const current = () =>
   projectAdultJourney({ schemaVersion: 1, stages: [], curriculum: fixture.curriculum }, 1, [])
 let journey: AdultJourneyView | null = current()
 mock.module('@/server/members', () => ({
+  // This fixture exercises adult courses; the independent parental sources are available and empty.
+  listParentCatalog: async () => ({ status: 200, body: { courses: [] } }),
+  listParentCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
   listCatalog: async () => ({ status: 200, body: { courses: fixture.catalog.slice(0, 8) } }),
   listMyCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
   listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
+  listPublishedTracksReadonly: async () => [],
 }))
 mock.module('@/server/shell', () => ({
   shell: { members: { getGamificationReadonly: async () => ({ status: 200, body: { journey } }) } },

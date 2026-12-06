@@ -104,7 +104,7 @@ describe('Mapa de habilidades na área dos pais', () => {
     const link = screen.getByRole('link')
     expect(link.textContent).toBe('Ver a aula 5 do seu curso: Será que meu filho consegue?')
     expect(link.getAttribute('href')).toBe(
-      '/kids/pais/cursos/transformando-o-vilao-em-aliado/aulas/aula-5-id',
+      '/cursos/transformando-o-vilao-em-aliado/aulas/aula-5-id',
     )
   })
 

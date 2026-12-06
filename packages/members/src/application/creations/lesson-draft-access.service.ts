@@ -8,7 +8,10 @@ import {
   LESSON_CREATION_BLOCK_KIND,
   type LessonCreationTool,
 } from '../../domain/creations/creation'
-import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
+import {
+  legacyLessonFactKind,
+  lessonFactAudience,
+} from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
@@ -100,7 +103,23 @@ export class LessonDraftAccessService {
       { lessonId: lesson.id },
       input.session,
     )
-    if (!courseMatchesAudience(course, input.audience ?? 'kids')) throw new LessonNotFoundError()
+    // Junção das duas frentes: o curso serve o público pela Jornada única (J4c, curso canônico
+    // `shared_journey` também no adulto) ou pelo tipo do curso (Família: curso dos pais é da conta
+    // adulta). O tipo do sujeito vem da sessão (J4c); a prévia da equipe mantém o tipo do curso até a
+    // J2b-3 (vínculos antigos da equipe). Rascunho de conta adulta só com o próprio usuário.
+    const audience = input.audience ?? 'kids'
+    const courseKind = legacyLessonFactKind(course)
+    const sessionKind = input.privileged || !input.subjectKind ? null : input.subjectKind
+    const subjectKind = sessionKind ?? courseKind
+    if (
+      !(sessionKind
+        ? lessonFactAudience(sessionKind) === audience &&
+          (courseMatchesAudience(course, audience) || lessonFactAudience(courseKind) === audience)
+        : lessonFactAudience(courseKind) === audience ||
+          (audience === 'adult' && courseMatchesAudience(course, audience))) ||
+      (subjectKind === 'adult_account' && input.userId !== input.accountId)
+    )
+      throw new LessonNotFoundError()
     await assertLessonUnlocked(
       this.courses,
       this.progress,
@@ -113,9 +132,7 @@ export class LessonDraftAccessService {
       {
         userId: input.userId,
         accountId: input.accountId,
-        // A prévia da equipe mantém o tipo do curso até a J2b-3 (vínculos antigos da equipe).
-        subjectKind:
-          input.privileged || !input.subjectKind ? legacyLessonFactKind(course) : input.subjectKind,
+        subjectKind,
       },
       lesson,
       input.blockId,

@@ -2,23 +2,47 @@ import { createHash } from 'node:crypto'
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import {
   type ComponentFulfillmentReceipt,
-  type CreditApplicationReceipt,
   FAMILY_ORDER_BILLING_SOURCE,
+  FamilyAccountSubscribeOrderRequestSchema,
+  FamilyAccountWorkshopGroupOrderRequestSchema,
+  FamilyAccountWorkshopOrderRequestSchema,
+  FamilyOrderCardSchema,
+  type FamilyOrderChargeState,
+  FamilyOrderPayerSchema,
   type FamilyOrderState,
   type FulfillmentOperationState,
   fundingGroups,
   subscriptionEndedByRequest,
 } from '@sistemazero/core/commerce/family-order'
-import type { PurchasedOfferComponent } from '@sistemazero/core/family-commerce'
-import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
+import type {
+  CourseCreditReceipt,
+  PurchasedOfferComponent,
+} from '@sistemazero/core/family-commerce'
+import {
+  familyAnnualRenewal,
+  familyQuoteLibraryScope,
+  riderCycleComponent,
+} from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
+import type { CurrentFamilyAccountAuthority } from './family-order/account-authority'
 import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
+import {
+  type CourseCreditOption,
+  courseCreditOptions,
+  grantCourseCreditAuthorization,
+  type OwnCourseCreditAuthorizations,
+  ownCourseCreditAuthorizations,
+  resolveOrderCourseCredit,
+  revokeCourseCreditAuthorization,
+} from './family-order/course-credit'
 import { type UnplannedPaidCycle, unplannedPaidCycles } from './family-order/cycle-attention'
 import { familyOrderDiagnostic as errorText } from './family-order/diagnostics'
 import { creditDecision, creditRequiresReview } from './family-order/plan'
 import {
   type CatalogQuotes,
+  type CourseCreditAuthorizations,
+  type CourseCreditFacts,
   CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
@@ -30,18 +54,23 @@ import {
   type MembersDelivery,
   OrderDependencyUnavailableError,
   type PaymentsPort,
+  type WorkshopHolds,
   type WorkshopQuotes,
 } from './family-order/ports'
-import { familyReferralBasisMetadata } from './family-order/referral-basis'
+import {
+  familyCashAllocationMetadata,
+  familyReferralBasisMetadata,
+} from './family-order/referral-basis'
 import { readOrderSnapshot } from './family-order/snapshot'
 import type { ChargeRow, FamilyOrderStore, OperationRow, OrderDetail } from './family-order/store'
+import {
+  buildWorkshopGroupTicket,
+  buildWorkshopTicket,
+  workshopGroupTerms,
+  workshopTicketTerms,
+} from './family-order/workshop-ticket'
 
 const uuid = z.uuid()
-const card = z.strictObject({
-  token: z.string().min(1).max(255),
-  brand: z.string().min(1).max(40),
-  last4: z.string().regex(/^\d{4}$/),
-})
 export const CreateFamilyOrderInputSchema = z.strictObject({
   accountId: uuid,
   idempotencyKey: uuid,
@@ -59,43 +88,72 @@ export const CreateFamilyOrderInputSchema = z.strictObject({
     .min(1)
     .max(100),
   workshopRefs: z.array(z.string().min(1).max(200)).max(20).default([]),
-  creditCents: z.number().int().min(0).default(0),
-  // Os mesmos limites do `POST /payments` e `POST /subscriptions` (dtos.ts do Payments): dado que
-  // o Payments recusaria para aqui, antes de reservar crédito ou gravar o pedido.
-  payer: z
+  /**
+   * Crédito do curso avulso (proposta Família): a tela diz qual curso e o valor que mostrou; o
+   * servidor confere tudo de novo e recusa se o valor não for o mesmo. Nunca um valor livre.
+   */
+  courseCredit: z
     .strictObject({
-      name: z.string().min(1).max(200),
-      email: z
-        .string()
-        .min(3)
-        .max(320)
-        .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/),
-      document: z.string().min(11).max(18),
-      phone: z.string().min(8).max(20),
-      birth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      address: z.strictObject({
-        street: z.string().min(1).max(200),
-        number: z.string().min(1).max(20),
-        neighborhood: z.string().min(1).max(120),
-        zipcode: z.string().min(1).max(16),
-        city: z.string().min(1).max(120),
-        state: z.string().length(2),
-        complement: z.string().max(120).optional(),
-      }),
+      sourcePaymentId: uuid,
+      expectedCreditCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
     })
     .nullable()
     .default(null),
+  // Os mesmos limites do `POST /payments` e `POST /subscriptions` (Core, `FamilyOrderPayerSchema`):
+  // dado que o Payments recusaria para aqui, antes de reservar crédito ou gravar o pedido.
+  payer: FamilyOrderPayerSchema.nullable().default(null),
   oneTimeMethod: z
     .discriminatedUnion('kind', [
       z.strictObject({ kind: z.literal('pix') }),
-      card.extend({ kind: z.literal('card') }),
+      FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
     ])
     .nullable()
     .default(null),
-  recurringCard: card.nullable().default(null),
+  recurringCard: FamilyOrderCardSchema.nullable().default(null),
 })
 export type CreateFamilyOrderInput = z.input<typeof CreateFamilyOrderInputSchema>
+
+/** O ingresso da oficina pela conta: a reserva (operação + turma + perfil) e o texto aceito. */
+export const CreateWorkshopOrderInputSchema = z.strictObject({
+  accountId: uuid,
+  idempotencyKey: uuid,
+  operationId: uuid,
+  cohortId: uuid,
+  profileId: uuid.nullable(),
+  /** A turma inteira (exclusiva) em vez de uma vaga; sem perfil: as vagas vêm dos convites. */
+  exclusive: z.boolean().default(false),
+  termsVersion: z.string().min(1).max(100),
+  termsSha256: z.string().regex(/^[0-9a-f]{64}$/),
+  payer: FamilyOrderPayerSchema,
+  oneTimeMethod: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('pix') }),
+    FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
+  ]),
+})
+export type CreateWorkshopOrderInput = z.input<typeof CreateWorkshopOrderInputSchema>
 type ParsedOrderInput = z.output<typeof CreateFamilyOrderInputSchema>
+
+export const CourseCreditOptionsInputSchema = z.strictObject({
+  accountId: uuid,
+  /** A base mostrada na tela (só para exibir quanto abate; o pedido confere de novo). */
+  baseNetCents: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+  /** A base mostrada é a mensal (o crédito zera o primeiro mês ou reduz só a primeira cobrança). */
+  baseRecurring: z.boolean(),
+})
+
+export const CourseCreditAuthorizationsInputSchema = z.strictObject({ accountId: uuid })
+/** O titular (`accountId`, do BFF autenticado) autoriza o outro adulto nesta família. */
+export const GrantCourseCreditAuthorizationInputSchema = z.strictObject({
+  accountId: uuid,
+  familyId: uuid,
+  sourcePaymentId: uuid,
+  granteeAccountId: uuid,
+})
+export const RevokeCourseCreditAuthorizationInputSchema = z.strictObject({
+  accountId: uuid,
+  familyId: uuid,
+  sourcePaymentId: uuid,
+})
 
 export const SelectOrderProfilesInputSchema = z.strictObject({
   accountId: uuid,
@@ -126,7 +184,7 @@ export type FamilyOrderView = Readonly<{
   }>[]
   charges: readonly Readonly<{
     kind: 'subscription' | 'one_time'
-    state: string
+    state: FamilyOrderChargeState
     amountCents: number
     /** Para o BFF buscar o PIX da cobrança no Payments. */
     paymentId: string | null
@@ -153,8 +211,13 @@ export type FamilyOrderDeps = Readonly<{
   family: FamilyAuthority
   libraries: LibraryDirectory
   workshops: WorkshopQuotes
+  /** Reserva da vaga da oficina oficial no Members (ingresso pela conta, Etapa 4). */
+  workshopHolds?: WorkshopHolds
   payments: PaymentsPort
   credits: CreditsPort
+  courseCredits: CourseCreditFacts
+  /** Autorizações do titular de um curso para o outro adulto usar o crédito (proposta Família). */
+  courseCreditAuthorizations: CourseCreditAuthorizations
   members: MembersDelivery
   clock: () => Date
   log: (msg: string, meta?: Record<string, unknown>) => void
@@ -180,17 +243,19 @@ function retryDelay(attempts: number) {
 }
 
 function assertOrderCredit(
-  receipt: CreditApplicationReceipt,
+  receipt: CourseCreditReceipt,
   order: OrderDetail['order'],
-  applicationId?: string,
+  claimId?: string,
 ) {
-  const application = receipt.application
+  const claim = receipt.claim
   if (
-    application.operationId !== stableUuid(order.id, 'credit') ||
-    application.accountId !== order.accountId ||
-    application.orderId !== order.id ||
-    application.amountCents !== order.appliedCreditCents ||
-    (applicationId !== undefined && application.id !== applicationId)
+    claim.operationId !== stableUuid(order.id, 'credit') ||
+    claim.buyerAccountId !== order.accountId ||
+    claim.orderId !== order.id ||
+    claim.familyId !== order.familyId ||
+    claim.sourcePaymentId !== order.creditSourcePaymentId ||
+    claim.amountCents !== order.appliedCreditCents ||
+    (claimId !== undefined && claim.id !== claimId)
   )
     throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente do pedido.')
 }
@@ -251,6 +316,14 @@ function view(detail: OrderDetail): FamilyOrderView {
  * a mesma chave retoma a compra, o webhook confirma o dinheiro e o ciclo conclui o que ficou aberto.
  */
 export function createFamilyOrderService(deps: FamilyOrderDeps) {
+  const creditFacts = {
+    family: deps.family,
+    courseCredits: deps.courseCredits,
+    authorizations: deps.courseCreditAuthorizations,
+    familyHadBase: (familyId: string, exceptOrderId: string | null) =>
+      deps.store.familyHadBase(familyId, exceptOrderId),
+    clock: deps.clock,
+  }
   async function detailOrThrow(orderId: string) {
     const detail = await deps.store.detail(orderId)
     if (!detail) throw new FamilyOrderNotFoundError('Pedido não encontrado.')
@@ -272,9 +345,27 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     const read = readOrderSnapshot(order)
     if (!read.ok) return review(read.reason)
     const components = read.snapshot.components
-    const component = components.find((item) => item.id === operation.componentId)
-    if (!component) return review('Componente ausente do snapshot.')
-    const fundedAt = operation.fundedAt.toISOString()
+    const purchased = components.find((item) => item.id === operation.componentId)
+    if (!purchased) return review('Componente ausente do snapshot.')
+    let component = purchased
+    let fundedAt = operation.fundedAt.toISOString()
+    // Criança extra que acompanha a mensalidade da base: o período novo da base, pelo preço aceito.
+    // Coterminal começa no `fundedAt` (contrato do Core): a geração do ciclo começa onde o período
+    // da base começa, que o plano já conferiu ser o fim do período anterior da extra.
+    if (
+      operation.generation > 1 &&
+      purchased.delivery.kind === 'family_profile_extension' &&
+      purchased.delivery.parent.kind === 'existing_family_license'
+    ) {
+      const licenseVersion = await deps.store.riderBaseVersion(operation)
+      if (licenseVersion === null || !operation.period?.endsAt)
+        return review('Renovação da criança extra sem a entrega da base conferida.')
+      component = riderCycleComponent(purchased, {
+        licenseVersion,
+        periodEndsAt: operation.period.endsAt,
+      })
+      fundedAt = operation.period.startsAt
+    }
     // Só a oficina não tem vigência aqui (o Members não abre licença para ela, P1-16).
     const period =
       operation.period ??
@@ -352,12 +443,24 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     }
     if (creditRequiresReview(detail.components)) return
     if (detail.order.creditState === 'pending') {
+      const sourcePaymentId = detail.order.creditSourcePaymentId
+      // Crédito gravado antes do crédito do curso não tem origem: uma pessoa confere.
+      if (!sourcePaymentId) {
+        await deps.store.holdCredit(
+          orderId,
+          'Crédito do pedido sem origem identificada.',
+          deps.clock(),
+        )
+        return
+      }
       let reserved: Awaited<ReturnType<CreditsPort['reserve']>>
       try {
         reserved = await deps.credits.reserve({
           operationId: stableUuid(orderId, 'credit'),
-          accountId: detail.order.accountId,
           orderId,
+          familyId: detail.order.familyId,
+          sourcePaymentId,
+          buyerAccountId: detail.order.accountId,
           amountCents: detail.order.appliedCreditCents,
         })
         assertOrderCredit(reserved, detail.order)
@@ -376,7 +479,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         )
         return
       }
-      await deps.store.attachCredit(orderId, reserved.application.id, deps.clock())
+      await deps.store.attachCredit(orderId, reserved.claim.id, deps.clock())
       detail = await detailOrThrow(orderId)
     }
     const { order } = detail
@@ -384,13 +487,14 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     if (order.creditState !== 'reserved' || !order.creditApplicationId) return
     const decision = creditDecision(detail)
     if (decision === 'wait') return
-    let application: Awaited<ReturnType<CreditsPort['apply']>>['application']
+    let claim: CourseCreditReceipt['claim']
     try {
+      // Sem cobrança nenhuma, o crédito financia tudo e aplica direto da reserva.
       const receipt =
         decision === 'apply'
-          ? await deps.credits.apply(order.creditApplicationId)
+          ? await deps.credits.apply(order.creditApplicationId, detail.charges.length === 0)
           : await deps.credits.release(order.creditApplicationId)
-      application = receipt.application
+      claim = receipt.claim
       assertOrderCredit(receipt, order, order.creditApplicationId)
     } catch (error) {
       if (!(error instanceof CreditRefusedError)) throw error
@@ -403,11 +507,40 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       )
       return
     }
-    if (decision === 'apply' && application.state === 'applied')
-      await deps.store.creditApplied(orderId, new Date(application.updatedAt), deps.clock())
-    else if (decision === 'release' && application.state === 'released')
+    if (decision === 'apply' && claim.state === 'applied')
+      await deps.store.creditApplied(orderId, new Date(claim.updatedAt), deps.clock())
+    else if (decision === 'release' && claim.state === 'released')
       await deps.store.creditReleased(orderId, deps.clock())
     else throw new OrderDependencyUnavailableError('payments', 'Estado do crédito não confirmado.')
+  }
+
+  /**
+   * Antes da primeira cobrança de um pedido com crédito, o Payments registra todas as cobranças do
+   * pedido na reserva (idempotente). Sem a reserva viva, nada é cobrado.
+   */
+  async function startCredit(detail: OrderDetail): Promise<boolean> {
+    const { order } = detail
+    if (order.appliedCreditCents === 0) return true
+    if (order.creditState !== 'reserved' || !order.creditApplicationId) return false
+    const targets = [...detail.charges]
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+      .map((charge) => ({ idempotencyKey: charge.idempotencyKey, chargeId: charge.id }))
+    try {
+      const receipt = await deps.credits.start(order.creditApplicationId, targets)
+      assertOrderCredit(receipt, order, order.creditApplicationId)
+      if (receipt.claim.state !== 'executing')
+        throw new OrderDependencyUnavailableError('payments', 'Crédito do curso não iniciado.')
+    } catch (error) {
+      if (!(error instanceof CreditRefusedError)) throw error
+      deps.log('family_order.credit_refused', { orderId: order.id, decision: 'start' })
+      await deps.store.holdCredit(
+        order.id,
+        `O Payments recusou iniciar o crédito: ${errorText(error)}`,
+        deps.clock(),
+      )
+      return false
+    }
+    return true
   }
 
   /**
@@ -418,6 +551,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     const charges = [...detail.charges].sort(
       (a, b) => Number(a.kind === 'one_time') - Number(b.kind === 'one_time'),
     )
+    let creditStarted = false
     for (const charge of charges) {
       if (
         charge.kind === 'subscription' &&
@@ -431,9 +565,13 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       const read = readOrderSnapshot(detail.order)
       const metadata = {
         familyOrderId: charge.orderId,
+        familyId: detail.order.familyId,
         chargeId: charge.id,
         // Bônus do embaixador proporcional ao dinheiro elegível da base (proposta Família).
         ...(read.ok ? familyReferralBasisMetadata(read.snapshot, charge.componentIds) : {}),
+        ...(read.ok && charge.kind === 'one_time'
+          ? familyCashAllocationMetadata(read.snapshot, charge, detail.order.familyId)
+          : {}),
       }
       const common = {
         idempotencyKey: charge.idempotencyKey,
@@ -446,6 +584,15 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         if (!recurringCard) return
         const intervalMonths = chargeInterval(detail, charge)
         if (intervalMonths === null) return
+        // Primeira cobrança reduzida pelo crédito do curso: o Payments confere a reserva iniciada.
+        const courseCredit =
+          charge.firstChargeCents !== null && detail.order.creditApplicationId
+            ? {
+                firstChargeCents: charge.firstChargeCents,
+                courseCreditId: detail.order.creditApplicationId,
+              }
+            : null
+        if (charge.firstChargeCents !== null && !courseCredit) return
         send = () =>
           deps.payments.createSubscription({
             ...common,
@@ -454,6 +601,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             intervalMonths,
             description: 'Sistema Zero — plano da família',
             card: recurringCard,
+            courseCredit,
           })
       } else {
         if (!oneTimeMethod) return
@@ -463,6 +611,10 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             description: 'Sistema Zero — compra da família',
             method: oneTimeMethod,
           })
+      }
+      if (!creditStarted) {
+        if (!(await startCredit(detail))) return
+        creditStarted = true
       }
       const authority = await deps.family.buyerFamily(input.accountId, detail.order.familyId)
       authority.assertCurrent()
@@ -604,6 +756,383 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     return charges.length
   }
 
+  async function createOrder(
+    rawInput: CreateFamilyOrderInput,
+    account?: CurrentFamilyAccountAuthority,
+  ): Promise<FamilyOrderView> {
+    const input = CreateFamilyOrderInputSchema.parse(rawInput)
+    account?.assertAccount(input.accountId)
+    const requestHash = createHash('sha256').update(JSON.stringify(input)).digest('hex')
+    const known = await deps.store.findByIdempotency(input.accountId, input.idempotencyKey, account)
+    account?.assertCurrent()
+    if (known) {
+      if (known.requestHash !== requestHash)
+        throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
+      return proceed(known.id, input)
+    }
+    const family = await deps.family.buyerFamily(input.accountId)
+    account?.restrictBy(family)
+    const { familyId } = family
+    const orderId = stableUuid(input.accountId, input.idempotencyKey)
+    account?.assertCurrent()
+    const quoteScope = await deps.catalog.scope(input.quoteId, input.checkoutContextId)
+    account?.assertCurrent()
+    if (
+      quoteScope.quoteId !== input.quoteId ||
+      quoteScope.checkoutContextId !== input.checkoutContextId
+    )
+      throw new OrderDependencyUnavailableError('catalog', 'Escopo de cotação divergente.')
+    const expectedFamilyState = await deps.store.captureFamilyState(familyId, account)
+    const coverage = await deps.family.coverage({
+      accountId: input.accountId,
+      familyId,
+      libraries: quoteScope.libraries,
+    })
+    account?.assertCurrent()
+    const quote = await deps.catalog.claim(input.quoteId, {
+      checkoutContextId: input.checkoutContextId,
+      orderId,
+      coverage,
+    })
+    account?.assertCurrent()
+    // Claim antigo não é um pedido financeiro já aceito. Num retry sem pedido persistido,
+    // a cobertura atual ainda impede criar outra base; o replay conhecido saiu acima.
+    const base = quote.components.find((item) => item.benefits.familyProfileCapacity > 0)
+    if (base) {
+      const renews = base.renewsLicense
+      const current = coverage.activeFamilyPlan
+      if (current || renews) {
+        const term = current?.base
+        const window = term ? familyAnnualRenewal(term, deps.clock()) : null
+        if (
+          !renews ||
+          !term ||
+          term.licenseId !== renews.licenseId ||
+          term.licenseVersion !== renews.licenseVersion ||
+          window?.state !== 'open' ||
+          window.startsAt !== renews.startsAt ||
+          window.endsAt !== renews.endsAt
+        )
+          throw new FamilyOrderConflictError(
+            'O plano atual da família mudou; solicite uma nova cotação.',
+          )
+      }
+    }
+    const claimedScope = familyQuoteLibraryScope(quote)
+    if (
+      claimedScope.quoteId !== quoteScope.quoteId ||
+      claimedScope.checkoutContextId !== quoteScope.checkoutContextId ||
+      JSON.stringify(claimedScope.libraries) !== JSON.stringify([...quoteScope.libraries].sort())
+    )
+      throw new OrderDependencyUnavailableError(
+        'catalog',
+        'A seleção reservada diverge da cotação conferida.',
+      )
+    const libraryIds: Record<string, string | null> = {}
+    for (const component of quote.components) {
+      const library = component.benefits.library
+      if (!library) continue
+      account?.assertCurrent()
+      const libraryId = await deps.libraries.publishedLibraryId(library)
+      // Sem id publicado não há o que entregar: recusa com a dependência, sem inventar recurso.
+      if (!libraryId)
+        throw new OrderDependencyUnavailableError(
+          'P1-10',
+          `A biblioteca "${component.description}" ainda não foi publicada (P1-10).`,
+        )
+      account?.assertCurrent()
+      libraryIds[library] = libraryId
+    }
+    const courseCredit = input.courseCredit
+      ? await resolveOrderCourseCredit(creditFacts, {
+          accountId: input.accountId,
+          familyId,
+          orderId,
+          quote,
+          coverage,
+          sourcePaymentId: input.courseCredit.sourcePaymentId,
+          expectedCreditCents: input.courseCredit.expectedCreditCents,
+        })
+      : null
+    const workshops = []
+    for (const workshopRef of input.workshopRefs)
+      workshops.push(await deps.workshops.priced({ accountId: input.accountId, workshopRef }))
+    account?.assertCurrent()
+    const now = deps.clock()
+    const built = buildFamilyOrder({
+      orderId,
+      accountId: input.accountId,
+      quote,
+      acceptances: input.acceptances,
+      libraryIds,
+      workshops,
+      courseCredit,
+      acceptedAt: input.acceptances.reduce(
+        (latest, item) => (item.acceptedAt > latest ? item.acceptedAt : latest),
+        input.acceptances[0]?.acceptedAt ?? now.toISOString(),
+      ),
+    })
+    return persistBuiltOrder({
+      input,
+      account,
+      built,
+      orderId,
+      familyId,
+      expectedFamilyState,
+      requestHash,
+      quoteId: input.quoteId,
+      creditSourcePaymentId: courseCredit?.sourcePaymentId ?? null,
+      now,
+    })
+  }
+
+  /** O final comum de qualquer pedido já montado: cobranças, financiamentos, gravação e cobrança. */
+  async function persistBuiltOrder(args: {
+    input: ParsedOrderInput
+    account: CurrentFamilyAccountAuthority | undefined
+    built: ReturnType<typeof buildFamilyOrder>
+    orderId: string
+    familyId: string
+    expectedFamilyState: Awaited<ReturnType<FamilyOrderStore['captureFamilyState']>>
+    requestHash: string
+    quoteId: string
+    creditSourcePaymentId: string | null
+    now: Date
+  }): Promise<FamilyOrderView> {
+    const {
+      input,
+      account,
+      built,
+      orderId,
+      familyId,
+      expectedFamilyState,
+      requestHash,
+      quoteId,
+      creditSourcePaymentId,
+      now,
+    } = args
+    const snapshot = built.snapshot
+    const lines = new Map(
+      snapshot.pricingQuoteSnapshot.lines.map((line) => [line.componentId, line]),
+    )
+    const groups = fundingGroups(snapshot.components)
+    const oneTimeNewMoney = groups.oneTime.reduce(
+      (sum, item) => sum + (lines.get(item.componentId)?.newMoneyCents ?? 0),
+      0,
+    )
+    if (groups.recurring.length && (!input.payer || !input.recurringCard))
+      throw new FamilyOrderValidationError('A assinatura mensal exige cartão e dados do pagador.')
+    if (oneTimeNewMoney > 0 && (!input.payer || !input.oneTimeMethod))
+      throw new FamilyOrderValidationError('Escolha como pagar os componentes avulsos.')
+    const charges = [
+      ...groups.recurring.map((group) => {
+        // Mensal com o crédito do curso: só a primeira cobrança sai reduzida.
+        const credit = group.componentIds.reduce(
+          (sum, id) => sum + (lines.get(id)?.creditAppliedCents ?? 0),
+          0,
+        )
+        return {
+          id: stableUuid(orderId, 'charge', 'subscription', group.agreementRef),
+          orderId,
+          kind: 'subscription' as const,
+          agreementRef: group.agreementRef,
+          componentIds: [...group.componentIds],
+          amountCents: group.amountCents,
+          firstChargeCents: credit > 0 ? group.amountCents - credit : null,
+          idempotencyKey: `family-order:${orderId}:subscription:${group.agreementRef}`,
+        }
+      }),
+      ...(oneTimeNewMoney > 0
+        ? [
+            {
+              id: stableUuid(orderId, 'charge', 'one-time'),
+              orderId,
+              kind: 'one_time' as const,
+              agreementRef: null,
+              componentIds: groups.oneTime
+                .filter((item) => (lines.get(item.componentId)?.newMoneyCents ?? 0) > 0)
+                .map((item) => item.componentId),
+              amountCents: oneTimeNewMoney,
+              firstChargeCents: null,
+              idempotencyKey: `family-order:${orderId}:one-time`,
+            },
+          ]
+        : []),
+    ]
+    const fundings = snapshot.components.flatMap((component) => {
+      const line = lines.get(component.id)
+      const rows = []
+      if (line && line.creditAppliedCents > 0)
+        rows.push({
+          id: stableUuid(orderId, 'funding', component.id, 'credit'),
+          orderId,
+          componentId: component.id,
+          sourceKind: 'credit' as const,
+          chargeId: null,
+          amountCents: line.creditAppliedCents,
+        })
+      const charge = charges.find((item) => item.componentIds.includes(component.id))
+      if (line && line.newMoneyCents > 0 && charge)
+        rows.push({
+          id: stableUuid(orderId, 'funding', component.id, charge.id),
+          orderId,
+          componentId: component.id,
+          sourceKind: 'payment' as const,
+          chargeId: charge.id,
+          amountCents: line.newMoneyCents,
+        })
+      return rows
+    })
+    const authority = await deps.family.buyerFamily(input.accountId, familyId)
+    account?.restrictBy(authority)
+    authority.assertCurrent()
+    const order = await deps.store.create(
+      {
+        expectedFamilyState,
+        order: {
+          id: orderId,
+          accountId: input.accountId,
+          familyId,
+          idempotencyKey: input.idempotencyKey,
+          requestHash,
+          snapshot,
+          snapshotSha256: built.sha256,
+          quoteId,
+          creditSourcePaymentId,
+        },
+        components: snapshot.components.map((component, position) => ({
+          orderId,
+          componentId: component.id,
+          position,
+          fundingKind: component.duration.kind === 'billing_cycle' ? 'recurring' : 'one_time',
+          netCents: component.netCents,
+          creditCents: lines.get(component.id)?.creditAppliedCents ?? 0,
+          offerId: component.sourceOffer.offerId,
+          offerRevision: component.sourceOffer.offerRevision,
+          termsVersion: component.sourceOffer.termsVersion,
+          termsSha256: component.sourceOffer.termsSha256,
+        })),
+        acceptances: snapshot.components.map((component) => ({
+          id: component.sourceOffer.acceptanceRecordRef,
+          orderId,
+          componentId: component.id,
+          accountId: input.accountId,
+          termsVersion: component.sourceOffer.termsVersion,
+          termsSha256: component.sourceOffer.termsSha256,
+          acceptedAt: new Date(component.sourceOffer.acceptedAt),
+        })),
+        charges,
+        fundings,
+      },
+      now,
+      account ?? authority,
+    )
+    return proceed(order.id, input)
+  }
+
+  /**
+   * Ingresso da oficina oficial pela conta (proposta Família, Etapa 4). Sem cotação do Catalog: a
+   * oferta oficial é da turma. Relê a MESMA reserva no Members (idempotente pela operação), confere
+   * o texto aceito, monta o ingresso e grava pelo mesmo final de qualquer pedido. A reserva vencida
+   * ou fora da venda recusa sem cobrar.
+   */
+  async function createWorkshopOrder(
+    raw: CreateWorkshopOrderInput,
+    account?: CurrentFamilyAccountAuthority,
+  ): Promise<FamilyOrderView> {
+    const input = CreateWorkshopOrderInputSchema.parse(raw)
+    account?.assertAccount(input.accountId)
+    const requestHash = createHash('sha256').update(JSON.stringify(input)).digest('hex')
+    const parsed: ParsedOrderInput = {
+      accountId: input.accountId,
+      idempotencyKey: input.idempotencyKey,
+      quoteId: stableUuid(input.operationId, 'workshop-quote'),
+      checkoutContextId: stableUuid(input.operationId, 'workshop-checkout'),
+      acceptances: [],
+      workshopRefs: [],
+      courseCredit: null,
+      payer: input.payer,
+      oneTimeMethod: input.oneTimeMethod,
+      recurringCard: null,
+    }
+    const known = await deps.store.findByIdempotency(input.accountId, input.idempotencyKey, account)
+    account?.assertCurrent()
+    if (known) {
+      if (known.requestHash !== requestHash)
+        throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
+      return proceed(known.id, parsed)
+    }
+    if (!deps.workshopHolds)
+      throw new OrderDependencyUnavailableError('members', 'Oficinas indisponíveis agora.')
+    if (input.exclusive && input.profileId !== null)
+      throw new FamilyOrderValidationError('A turma exclusiva não escolhe criança na compra.')
+    const family = await deps.family.buyerFamily(input.accountId)
+    account?.restrictBy(family)
+    const { familyId } = family
+    if (
+      input.profileId !== null &&
+      !(await deps.family.canSelectProfiles(input.accountId, familyId, [input.profileId]))
+    )
+      throw new FamilyOrderValidationError('Escolha uma criança da sua família.')
+    account?.assertCurrent()
+    const orderId = stableUuid(input.accountId, input.idempotencyKey)
+    const expectedFamilyState = await deps.store.captureFamilyState(familyId, account)
+    const reserve = { operationId: input.operationId, cohortId: input.cohortId }
+    const reservation = input.exclusive
+      ? {
+          kind: 'group' as const,
+          hold: await deps.workshopHolds.holdGroup({ ...reserve, accountId: input.accountId }),
+        }
+      : {
+          kind: 'seat' as const,
+          hold: await deps.workshopHolds.hold({
+            ...reserve,
+            accountId: input.accountId,
+            profileId: input.profileId,
+          }),
+        }
+    account?.assertCurrent()
+    const terms =
+      reservation.kind === 'group'
+        ? workshopGroupTerms(reservation.hold)
+        : workshopTicketTerms(reservation.hold)
+    if (terms.version !== input.termsVersion || terms.sha256 !== input.termsSha256)
+      throw new FamilyOrderConflictError(
+        reservation.kind === 'group'
+          ? 'O texto da turma mudou. Leia de novo antes de pagar.'
+          : 'O texto do ingresso mudou. Leia de novo antes de pagar.',
+      )
+    const now = deps.clock()
+    const acceptedAt = now.toISOString()
+    const build = { orderId, operationId: input.operationId, acceptedAt }
+    const ticket =
+      reservation.kind === 'group'
+        ? buildWorkshopGroupTicket({ ...build, hold: reservation.hold })
+        : buildWorkshopTicket({ ...build, hold: reservation.hold })
+    const built = buildFamilyOrder({
+      orderId,
+      accountId: input.accountId,
+      quote: ticket.quote,
+      acceptances: [],
+      libraryIds: {},
+      workshops: [{ component: ticket.component, line: ticket.line }],
+      courseCredit: null,
+      acceptedAt,
+    })
+    return persistBuiltOrder({
+      input: parsed,
+      account,
+      built,
+      orderId,
+      familyId,
+      expectedFamilyState,
+      requestHash,
+      quoteId: parsed.quoteId,
+      creditSourcePaymentId: null,
+      now,
+    })
+  }
+
   return {
     /** Retomada financeira tem fila própria; não segura a entrega de quem já está financiado. */
     runFinancialCycle: resumeOrders,
@@ -625,178 +1154,158 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       return claimed
     },
 
-    async create(rawInput: CreateFamilyOrderInput): Promise<FamilyOrderView> {
-      const input = CreateFamilyOrderInputSchema.parse(rawInput)
-      const requestHash = createHash('sha256').update(JSON.stringify(input)).digest('hex')
-      const known = await deps.store.findByIdempotency(input.accountId, input.idempotencyKey)
-      if (known) {
-        if (known.requestHash !== requestHash)
-          throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
-        return proceed(known.id, input)
-      }
+    /** Cursos avulsos dos adultos e quanto cada um abate da base mostrada (proposta Família). */
+    async courseCreditOptions(raw: unknown): Promise<{ options: readonly CourseCreditOption[] }> {
+      const input = CourseCreditOptionsInputSchema.parse(raw)
       const { familyId } = await deps.family.buyerFamily(input.accountId)
-      const orderId = stableUuid(input.accountId, input.idempotencyKey)
-      const quoteScope = await deps.catalog.scope(input.quoteId, input.checkoutContextId)
-      if (
-        quoteScope.quoteId !== input.quoteId ||
-        quoteScope.checkoutContextId !== input.checkoutContextId
-      )
-        throw new OrderDependencyUnavailableError('catalog', 'Escopo de cotação divergente.')
       const coverage = await deps.family.coverage({
         accountId: input.accountId,
         familyId,
-        libraries: quoteScope.libraries,
+        libraries: [],
       })
-      const quote = await deps.catalog.claim(input.quoteId, {
-        checkoutContextId: input.checkoutContextId,
-        orderId,
-        coverage,
-      })
-      const claimedScope = familyQuoteLibraryScope(quote)
-      if (
-        claimedScope.quoteId !== quoteScope.quoteId ||
-        claimedScope.checkoutContextId !== quoteScope.checkoutContextId ||
-        JSON.stringify(claimedScope.libraries) !== JSON.stringify([...quoteScope.libraries].sort())
-      )
-        throw new OrderDependencyUnavailableError(
-          'catalog',
-          'A seleção reservada diverge da cotação conferida.',
-        )
-      const libraryIds: Record<string, string | null> = {}
-      for (const component of quote.components) {
-        const library = component.benefits.library
-        if (!library) continue
-        const libraryId = await deps.libraries.publishedLibraryId(library)
-        // Sem id publicado não há o que entregar: recusa com a dependência, sem inventar recurso.
-        if (!libraryId)
-          throw new OrderDependencyUnavailableError(
-            'P1-10',
-            `A biblioteca "${component.description}" ainda não foi publicada (P1-10).`,
-          )
-        libraryIds[library] = libraryId
+      return {
+        options: await courseCreditOptions(creditFacts, {
+          accountId: input.accountId,
+          familyId,
+          coverage,
+          base: { netCents: input.baseNetCents, recurring: input.baseRecurring },
+        }),
       }
-      const workshops = []
-      for (const workshopRef of input.workshopRefs)
-        workshops.push(await deps.workshops.priced({ accountId: input.accountId, workshopRef }))
-      const now = deps.clock()
-      const built = buildFamilyOrder({
-        orderId,
-        accountId: input.accountId,
-        quote,
-        acceptances: input.acceptances,
-        libraryIds,
-        workshops,
-        creditCents: input.creditCents,
-        acceptedAt: input.acceptances.reduce(
-          (latest, item) => (item.acceptedAt > latest ? item.acceptedAt : latest),
-          input.acceptances[0]?.acceptedAt ?? now.toISOString(),
-        ),
+    },
+
+    /** Cursos avulsos do titular e as autorizações vivas de cada um. */
+    async courseCreditAuthorizations(
+      raw: unknown,
+      authority?: CurrentFamilyAccountAuthority,
+    ): Promise<{ courses: readonly OwnCourseCreditAuthorizations[] }> {
+      const input = CourseCreditAuthorizationsInputSchema.parse(raw)
+      return { courses: await ownCourseCreditAuthorizations(creditFacts, input, authority) }
+    },
+
+    async authorizeCourseCredit(raw: unknown, authority?: CurrentFamilyAccountAuthority) {
+      const input = GrantCourseCreditAuthorizationInputSchema.parse(raw)
+      const result = await grantCourseCreditAuthorization(creditFacts, input, authority)
+      if (result.created)
+        deps.log('family_order.course_credit_authorized', {
+          authorizationId: result.authorization.id,
+          familyId: input.familyId,
+          sourcePaymentId: input.sourcePaymentId,
+        })
+      return result
+    },
+
+    async revokeCourseCreditAuthorization(raw: unknown, authority?: CurrentFamilyAccountAuthority) {
+      const input = RevokeCourseCreditAuthorizationInputSchema.parse(raw)
+      const result = await revokeCourseCreditAuthorization(creditFacts, input, authority)
+      if (result.revoked)
+        deps.log('family_order.course_credit_authorization_revoked', {
+          familyId: input.familyId,
+          sourcePaymentId: input.sourcePaymentId,
+        })
+      return result
+    },
+
+    create: (rawInput: CreateFamilyOrderInput) => createOrder(rawInput),
+
+    /** Aceite próprio atual. Depois do COMMIT o pedido/hash exatos são a operação durável. */
+    /** Ingresso da oficina pela conta da sessão (a conta e o e-mail vêm da borda). */
+    /** O ingresso pela conta: só o comando que a sessão atual autorizou (`workshop-order`). */
+    async createWorkshopForAccount(
+      rawInput: CreateWorkshopOrderInput,
+      account: CurrentFamilyAccountAuthority,
+      rawRequest: unknown,
+    ): Promise<FamilyOrderView> {
+      account.assertAccount(rawInput.accountId)
+      account.assertFor('workshop-order', rawRequest)
+      const body = FamilyAccountWorkshopOrderRequestSchema.parse(rawRequest)
+      const input = CreateWorkshopOrderInputSchema.parse(rawInput)
+      const { email: _email, ...payer } = input.payer
+      const reconstructed = FamilyAccountWorkshopOrderRequestSchema.parse({
+        idempotencyKey: input.idempotencyKey,
+        operationId: input.operationId,
+        cohortId: input.cohortId,
+        profileId: input.profileId,
+        termsVersion: input.termsVersion,
+        termsSha256: input.termsSha256,
+        payer,
+        payment: input.oneTimeMethod,
       })
-      const snapshot = built.snapshot
-      const lines = new Map(
-        snapshot.pricingQuoteSnapshot.lines.map((line) => [line.componentId, line]),
-      )
-      const groups = fundingGroups(snapshot.components)
-      const oneTimeNewMoney = groups.oneTime.reduce(
-        (sum, item) => sum + (lines.get(item.componentId)?.newMoneyCents ?? 0),
-        0,
-      )
-      if (groups.recurring.length && (!input.payer || !input.recurringCard))
-        throw new FamilyOrderValidationError('A assinatura mensal exige cartão e dados do pagador.')
-      if (oneTimeNewMoney > 0 && (!input.payer || !input.oneTimeMethod))
-        throw new FamilyOrderValidationError('Escolha como pagar os componentes avulsos.')
-      const charges = [
-        ...groups.recurring.map((group) => ({
-          id: stableUuid(orderId, 'charge', 'subscription', group.agreementRef),
-          orderId,
-          kind: 'subscription' as const,
-          agreementRef: group.agreementRef,
-          componentIds: [...group.componentIds],
-          amountCents: group.amountCents,
-          idempotencyKey: `family-order:${orderId}:subscription:${group.agreementRef}`,
-        })),
-        ...(oneTimeNewMoney > 0
-          ? [
-              {
-                id: stableUuid(orderId, 'charge', 'one-time'),
-                orderId,
-                kind: 'one_time' as const,
-                agreementRef: null,
-                componentIds: groups.oneTime
-                  .filter((item) => (lines.get(item.componentId)?.newMoneyCents ?? 0) > 0)
-                  .map((item) => item.componentId),
-                amountCents: oneTimeNewMoney,
-                idempotencyKey: `family-order:${orderId}:one-time`,
-              },
-            ]
-          : []),
-      ]
-      const fundings = snapshot.components.flatMap((component) => {
-        const line = lines.get(component.id)
-        const rows = []
-        if (line && line.creditAppliedCents > 0)
-          rows.push({
-            id: stableUuid(orderId, 'funding', component.id, 'credit'),
-            orderId,
-            componentId: component.id,
-            sourceKind: 'credit' as const,
-            chargeId: null,
-            amountCents: line.creditAppliedCents,
-          })
-        const charge = charges.find((item) => item.componentIds.includes(component.id))
-        if (line && line.newMoneyCents > 0 && charge)
-          rows.push({
-            id: stableUuid(orderId, 'funding', component.id, charge.id),
-            orderId,
-            componentId: component.id,
-            sourceKind: 'payment' as const,
-            chargeId: charge.id,
-            amountCents: line.newMoneyCents,
-          })
-        return rows
+      if (JSON.stringify(body) !== JSON.stringify(reconstructed) || input.exclusive)
+        throw new FamilyOrderValidationError(
+          'O pedido difere do comando autorizado pela sessão atual.',
+        )
+      return createWorkshopOrder(input, account)
+    },
+
+    /** A turma exclusiva pela conta: só o comando que a sessão autorizou (`workshop-group-order`). */
+    async createWorkshopGroupForAccount(
+      rawInput: CreateWorkshopOrderInput,
+      account: CurrentFamilyAccountAuthority,
+      rawRequest: unknown,
+    ): Promise<FamilyOrderView> {
+      account.assertAccount(rawInput.accountId)
+      account.assertFor('workshop-group-order', rawRequest)
+      const body = FamilyAccountWorkshopGroupOrderRequestSchema.parse(rawRequest)
+      const input = CreateWorkshopOrderInputSchema.parse(rawInput)
+      const { email: _email, ...payer } = input.payer
+      const reconstructed = FamilyAccountWorkshopGroupOrderRequestSchema.parse({
+        idempotencyKey: input.idempotencyKey,
+        operationId: input.operationId,
+        cohortId: input.cohortId,
+        termsVersion: input.termsVersion,
+        termsSha256: input.termsSha256,
+        payer,
+        payment: input.oneTimeMethod,
       })
-      const authority = await deps.family.buyerFamily(input.accountId, familyId)
-      authority.assertCurrent()
-      const order = await deps.store.create(
-        {
-          order: {
-            id: orderId,
-            accountId: input.accountId,
-            familyId,
-            idempotencyKey: input.idempotencyKey,
-            requestHash,
-            snapshot,
-            snapshotSha256: built.sha256,
-            quoteId: input.quoteId,
-          },
-          components: snapshot.components.map((component, position) => ({
-            orderId,
-            componentId: component.id,
-            position,
-            fundingKind: component.duration.kind === 'billing_cycle' ? 'recurring' : 'one_time',
-            netCents: component.netCents,
-            creditCents: lines.get(component.id)?.creditAppliedCents ?? 0,
-            offerId: component.sourceOffer.offerId,
-            offerRevision: component.sourceOffer.offerRevision,
-            termsVersion: component.sourceOffer.termsVersion,
-            termsSha256: component.sourceOffer.termsSha256,
-          })),
-          acceptances: snapshot.components.map((component) => ({
-            id: component.sourceOffer.acceptanceRecordRef,
-            orderId,
-            componentId: component.id,
-            accountId: input.accountId,
-            termsVersion: component.sourceOffer.termsVersion,
-            termsSha256: component.sourceOffer.termsSha256,
-            acceptedAt: new Date(component.sourceOffer.acceptedAt),
-          })),
-          charges,
-          fundings,
-        },
-        now,
-        authority,
+      if (
+        JSON.stringify(body) !== JSON.stringify(reconstructed) ||
+        !input.exclusive ||
+        input.profileId !== null
       )
-      return proceed(order.id, input)
+        throw new FamilyOrderValidationError(
+          'O pedido difere do comando autorizado pela sessão atual.',
+        )
+      return createWorkshopOrder(input, account)
+    },
+
+    async createForAccount(
+      rawInput: CreateFamilyOrderInput,
+      account: CurrentFamilyAccountAuthority,
+      rawRequest: unknown,
+    ): Promise<FamilyOrderView> {
+      account.assertAccount(rawInput.accountId)
+      account.assertFor('subscribe-order', rawRequest)
+      const body = FamilyAccountSubscribeOrderRequestSchema.parse(rawRequest)
+      const input = CreateFamilyOrderInputSchema.parse(rawInput)
+      if (!input.payer) throw new FamilyOrderValidationError('Pagador ausente.')
+      const { email: _email, ...payer } = input.payer
+      const payment = input.recurringCard
+        ? { kind: 'card' as const, ...input.recurringCard }
+        : input.oneTimeMethod
+      const sameMethod = input.recurringCard
+        ? input.oneTimeMethod?.kind === 'card' &&
+          input.oneTimeMethod.token === input.recurringCard.token &&
+          input.oneTimeMethod.brand === input.recurringCard.brand &&
+          input.oneTimeMethod.last4 === input.recurringCard.last4
+        : input.oneTimeMethod?.kind === 'pix'
+      const reconstructed = FamilyAccountSubscribeOrderRequestSchema.parse({
+        idempotencyKey: input.idempotencyKey,
+        quoteId: input.quoteId,
+        checkoutContextId: input.checkoutContextId,
+        acceptances: input.acceptances.map(({ acceptedAt: _acceptedAt, ...item }) => item),
+        courseCredit: input.courseCredit,
+        payer,
+        payment,
+      })
+      if (
+        JSON.stringify(body) !== JSON.stringify(reconstructed) ||
+        input.workshopRefs.length ||
+        !sameMethod
+      )
+        throw new FamilyOrderValidationError(
+          'O pedido difere do comando autorizado pela sessão atual.',
+        )
+      return createOrder(input, account)
     },
 
     /** Webhook `payment.paid`/`subscription_period_confirmed`: `not_order` = segue o fluxo V1. */
@@ -870,6 +1379,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         await deps.store.closeCharge(charge, deps.clock())
         await settleCredit(charge.orderId)
       }
+      // Sem assinatura da base, nenhuma criança extra renova com ela nem muda o valor.
+      if (event.kind === 'subscription' && charge.kind === 'subscription')
+        await deps.store.endRecurringRiders(charge, deps.clock())
       if (
         event.kind === 'subscription' &&
         charge.kind === 'subscription' &&
@@ -911,8 +1423,35 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       )
     },
 
-    async status(accountId: string, orderId: string): Promise<FamilyOrderView> {
-      const detail = await detailOrThrow(orderId)
+    /**
+     * O instante do aceite já gravado para esta chave (`null` = pedido ainda não existe). A porta
+     * da conta carimba o relógio do servidor no aceite; repetir a mesma chave precisa do MESMO
+     * instante, senão o pedido repetido pareceria outro (o hash do pedido inclui o aceite).
+     */
+    async acceptedAt(
+      accountId: string,
+      idempotencyKey: string,
+      account?: CurrentFamilyAccountAuthority,
+    ): Promise<string | null> {
+      const known = await deps.store.findByIdempotency(accountId, idempotencyKey, account)
+      if (!known) return null
+      const read = readOrderSnapshot(known)
+      const acceptedAt = read.ok ? read.snapshot.components[0]?.sourceOffer.acceptedAt : undefined
+      if (!acceptedAt)
+        throw new FamilyOrderConflictError('Este pedido está com a equipe para conferência.')
+      return acceptedAt
+    },
+
+    async status(
+      accountId: string,
+      orderId: string,
+      account?: CurrentFamilyAccountAuthority,
+    ): Promise<FamilyOrderView> {
+      account?.assertAccount(accountId)
+      const detail = account
+        ? await deps.store.detailForAccount(accountId, orderId, account)
+        : await detailOrThrow(orderId)
+      if (!detail) throw new FamilyOrderNotFoundError('Pedido não encontrado.')
       if (detail.order.accountId !== accountId)
         throw new FamilyOrderNotFoundError('Pedido não encontrado.')
       return view(detail)

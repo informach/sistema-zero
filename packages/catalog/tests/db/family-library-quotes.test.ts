@@ -235,6 +235,23 @@ describe.skipIf(!configured)(
         })
       return { ...f, offer, revision, coverage, selection, archive, receipt }
     }
+    test('vitrine avulsa: só a condição ativa e publicada, com o preço da revisão; pausar tira', async () => {
+      const f = await sellingFixture()
+      const mine = async () =>
+        (await f.service.libraryOffers()).items.filter((item) => item.libraryId === f.library.id)
+      // O 12 meses foi preparado e não publicado nem ativado: fica fora.
+      expect(await mine()).toEqual([
+        {
+          libraryId: f.library.id,
+          slug: f.library.slug,
+          title: f.identity.title,
+          mensal: { priceCents: f.revision.draft.schedule.bands[0]?.unitPriceCents ?? -1 },
+          anual: null,
+        },
+      ])
+      await f.db.update(offers).set({ status: 'paused' }).where(eq(offers.id, f.offer.id))
+      expect(await mine()).toEqual([])
+    })
     test('biblioteca arquivada recusa nova cotação apesar do preço publicado e oferta ativa', async () => {
       const f = await sellingFixture()
       await f.archive()

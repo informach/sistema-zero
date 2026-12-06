@@ -2,8 +2,8 @@ import 'server-only'
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { getEnv } from '../lib/env'
+import { aiClient } from '../server/ai'
 import type { MembersClient } from '../server/clients'
-import { providerUsage, readProviderJson } from '../server/studio-ai-transport'
 
 /** Four bounded read-only provider lookups per invocation. No prompt, key or account returned. */
 export function createStudioAiReconcileRoutes(deps: { members: MembersClient }) {
@@ -33,32 +33,29 @@ export function createStudioAiReconcileRoutes(deps: { members: MembersClient }) 
         await Promise.all(
           claim.body.jobs.slice(0, 4).map(async (job) => {
             try {
-              const key = job.source === 'openrouter' ? job.apiKey : getEnv().OPENROUTER_API_KEY
-              if (!key) throw new Error('Missing provider credential')
-              const controller = new AbortController()
-              const timer = setTimeout(() => controller.abort(), 10_000)
-              let usage: ReturnType<typeof providerUsage>
-              try {
-                const response = await fetch(
-                  `https://openrouter.ai/api/v1/generation?id=${encodeURIComponent(job.generationId)}`,
-                  {
-                    headers: { Authorization: `Bearer ${key}` },
-                    signal: controller.signal,
-                    redirect: 'error',
-                    cache: 'no-store',
-                  },
-                )
-                if (!response.ok) {
-                  await response.body?.cancel()
-                  throw new Error('Provider usage unavailable')
-                }
-                usage = providerUsage(await readProviderJson(response, controller.signal), true)
-              } finally {
-                clearTimeout(timer)
-                controller.abort()
-              }
-              if (usage.status !== 'confirmed' || usage.generationId !== job.generationId)
+              // A consulta ao OpenRouter mora no serviço de IA (chave da plataforma lá; a do
+              // responsável vai no pedido). Só gerações `gen-…` chegam aqui.
+              const client = aiClient()
+              if (!client) throw new Error('AI service unavailable')
+              if (job.source === 'openrouter' && !job.apiKey)
+                throw new Error('Missing provider credential')
+              const lookup = await client.lookupGeneration({
+                generationId: job.generationId,
+                ...(job.source === 'openrouter' && job.apiKey ? { apiKey: job.apiKey } : {}),
+              })
+              if (
+                !lookup.found ||
+                lookup.generationId !== job.generationId ||
+                lookup.costUsd === null
+              )
                 throw new Error('Provider usage pending')
+              const usage = {
+                status: 'confirmed' as const,
+                actualMicroUsd: Math.ceil(lookup.costUsd * 1_000_000),
+                generationId: job.generationId,
+                ...(lookup.inputTokens === null ? {} : { promptTokens: lookup.inputTokens }),
+                ...(lookup.outputTokens === null ? {} : { completionTokens: lookup.outputTokens }),
+              }
               const result = await deps.members.studioAiUsage(job.actor, {
                 operation: 'settle',
                 runId: job.runId,

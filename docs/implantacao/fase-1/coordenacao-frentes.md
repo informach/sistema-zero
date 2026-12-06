@@ -2562,3 +2562,749 @@ A staging local foi atualizada por fast-forward até `46c0f613e`. A composição
 `145236338331` passou inclusive a aplicação da configuração e chegou ao rollout; ainda não
 é confirmação de SHA em execução. Preservar esta rodada até a conclusão. Nenhuma integração
 dos contratos seguintes nem operação em produção foi feita por este recebimento.
+## 04/12 — Revisão da proposta Família pela coordenação
+
+Fonte: `Sistema_Zero_Familia_Proposta_Completa.pdf`, SHA-256 e matriz D01–D26 em
+`docs/implantacao/revisao-familia-2026-12-04/README.md`. Revisão **em andamento**, sem
+aceite integral, venda nova ou produção. Worktree exclusiva
+`D:/sz-familia-proposta-review-20261204`; não editar worktree das frentes.
+
+Correções locais qualificadas: FAM-00 health do Auth (publicado isoladamente); FAM-01
+apelidos públicos canônicos; FAM-06 anexos da comunidade parental; FAM-08/09/10 estados
+de catálogo, retomada e acompanhamento. FAM-07 é migração explícita da Etapa 3: a ponte
+dos cursos parentais continua preservada, não converter audiência ou duplicar cursos.
+
+O crédito recebido em `b489e19f1` gerou FAM-15: **ausência de pagamento, mesmo após
+120 segundos, e cartão FAILED de assinatura recuperável não liberam crédito**. A
+coordenação assume o ajuste no `course-credit.service.ts`, a remoção da janela no
+domínio, testes do serviço/SQL e a instrução do Payments. Provas verdes, sem provedor.
+As próximas integrações do crédito devem manter essa regra e a reserva em caso incerto.
+
+Subtarefas isoladas da revisão (sem push autônomo nem docs compartilhados): FAM-02
+autoridade administrativa atual no Auth; FAM-03/04 transação/prazo/retirada no player;
+FAM-11/12/13/14 aceitação comercial e bônus/avisos Funnel/Referrals. A coordenação
+revisa e incorpora os commits. Não publicar os contratos locais J2b/J4c/J5 em conjunto
+nem antecipar a ordem de deployment da Jornada para concluir esta revisão.
+
+## 04/12 — Revisão Família: integração seguinte da coordenação
+
+FAM-02/03/04/05/11/12/13/14/15/16/17/19 integradas e com provas dirigidas verdes na worktree
+exclusiva. Relatório e limites em `revisao-familia-2026-12-04/achados.md`. Preservados remoto
+`f442cc3a4` e `386ae0b38` (mensalidade com crédito, autorização do titular e estorno acompanhado).
+A revisão independente desses ajustes não substitui o CI do SHA integrado.
+
+Reservations: Payments0040/0041 da FAM-16 integradas; Funnel0033/0034 já vieram do remoto;
+Funnel0035 reservada pela frente FAM-20 (tentativas duráveis de aviso anual), sem push autônomo.
+Frente de atividades prossegue somente FAM-18 (catálogo paginado, commit separado). Coordenação
+assume a revisão final dos novos caminhos de consentimento e estorno e a composição geral.
+
+CI096: SQL dedicado9/9 e tipos5/5 verdes; global falhou apenas na expectativa antiga de nome
+público no teste adulto. Corrigida e qualificada em454af8170. Não foi aprovação de deploy.
+Nenhuma produção, cobrança real, email real ou integração em massa dos contratos locais da Jornada.
+
+## 04/12 — continuação da revisão da proposta completa
+
+Worktree da coordenação: D:/sz-familia-proposta-review-20261204. FAM18 integrada com os
+complementos de ACK/escopo e validade após commit; FAM25 alinha o calendário de base+extras.
+FAM28 corrige o consumidor financeiro da primeira cobrança com crédito, sem alias de dados.
+Gateway real + Payments TCP e serviços:111 testes/531 verificações verdes; Efí/bancos dessa
+prova são dublês. Nenhuma cobrança ou mensagem real.
+
+Reservas atuais das frentes: FAM24 retorno factual da pausa (Funnel/Payments/Gateway, sem DDL);
+FAM26 aceite da comunidade (Hub0033, Core/Hub/Gateway/member-shell/Família; backend e UI juntos);
+FAM27 paginação de autoria (Core/Members/Admin/Gateway, sem DDL prevista). Root assume revisão
+da saída anual recebida no remoto0a00874a5, Funnel0036, sem editar os arquivos reservados dessas
+frentes. Payments0040/0041 e Funnel0035 da revisão já estão integradas. CI saudável d6b622c21
+permanece executando; não cancelar para adiantar pushes. Não publicar contratos locais da Jornada.
+
+## 04/12 — revisão: acervo, retorno e saídas anuais
+
+Integrações da coordenação: FAM24(ab590661a+7278229), FAM27(cf82a358e+fe0a06c32),
+FAM37(d3bf6c580). Contratos/BFF/UI e PG repetidos; detalhes no relatório. Remotosf084282a2 e
+b057e4c61 (valor recorrente/extra por ciclo) preservados no merge5e18e8368. FAM39 corrige sua
+corrida de payload; FAM40 é da coordenação (execução única do PUT, sem retry financeiro incerto).
+
+Reservas das frentes na revisão: identidade33–35/36B com Funnel0038(aceite e primeira tentativa;0037 é a extra recorrente remota),
+bônus/refund38 com Payments0042 e Referrals0017/0018, indicadores41 em repositórios de leitura
+Payments sem DDL. Contratos de fontes/GUI privadas sem novas variáveis. A divisão permanece por
+arquivos e manifests; não misturar migrações nem branch local da Jornada. A lista de achados
+não representa aceite da oferta inteira ou de produção. Fiscal, domínio e aceites humanos mantêm
+gates próprios explícitos. Não houve alteração em produção, cobrança/estorno ou mensagem real.
+
+CI d6b622c21 falhou no antigo contador de exemplos do Studio; Hub26972f413 apontou recibo e
+JSON unknown de fixtures. Corrigidos em1dc8e8643 com provas17/235 e20/104, respectivamente;
+Mural V2 e fonte de retorno entraram explicitamente nas listas CI, sem declarar verde por skip.
+
+
+## 04/12 — revisão da mensalidade de extras recebida em683d/b01a
+
+Coordenação integrou a UI/portas de conta remotas. FAM43 mantém a autoridade de cobrança atual
+até o SQL/commit; FAM44 filtra encerradas sem vigência antes do limite e recusa truncamento;
+FAM45 distingue retirada pendente de confirmada. PG completo91/715 e Família12/98 locais verdes.
+Fonte Auth/Payments nessas provas são dublês declarados; não afirmar fatura alterada real.
+FAM41 caixa de devoluções parciais repetido pela coordenação9/70 em PG próprio. Frente40 detém
+executor único recorrente e SDK;33–35/36B mantém0038;38 detém atribuição/ledger do bônus e0042.
+CI683d já registra falha nos tipos Hub antigos corrigidos em1dc8e8643 (dez JSON unknown);
+isso é evidência de falha, não motivo para cancelar uma execução saudável.
+
+
+Push composto fd284e302 publicado na staging; CI47439812645 e gates específicos iniciados.
+CI anterior683d/47433861341 foi cancelado pela coordenação SOMENTE após typecheck-3 e jobci
+já reprovados (dez erros Hub antigos, corrigidos localmente/publicados em1dc8e8643). Não era
+uma execução saudável; as provas parciais dela não viram aceite do SHA composto.
+
+
+## 04/12 — composição das correções da saída anual
+
+A coordenação integrou FAM33–35/36B (bc4cecd17), preservando0037 remota e0038 oficial;
+conciliou http-errors B01, atribuição38 e remainingMs43. A integração real de três bancos1/48
+foi repetida, junto a Funnel9/77, Members5/26 (before+deferred) e contratos23/97. FAM47 em71f8ae5c6
+usa relógio monotônico e não reabre a janela; constraints diferidas executam antes da guarda final.
+O probe real entrou explicitamente nos dois gates SQL com a variável do Auth.
+
+FAM48 corrige o outbox paid/refunded que silenciava falha na busca de inscritos; prova4/11.
+FAM38 bloco1 está local em2e6de0973, com fixture41 compatível com0042 (bcc091feb). Ledger/UI e
+0017/0018 continuam reservados à frente financeira até congelar a entrega; não aceitar38 parcial.
+FAM46 integradaf42997c13, com5/9 PostgreSQL repetidos. FAM49 integrada para extras/crédito
+emd3eb2c795; prova real Auth+crédito6/61 e contratos36/153. Consumidor Referrals da fonte Auth
+exercitado separadamente via HMAC Gateway real2/54. Não confundir essa prova com integração
+composta do ledger inteiro.
+
+O CI fd284 teve SQL e Interfaces verdes; tipos apontaram fetch.preconnect40 e import ausente de
+EarlyExitCandidateFacts, ambos corrigidos na composição. Tipos ainda não requalificados: não
+há CI global verde nem deploy aprovado por essa rodada.
+
+## 04/12 — assinatura na Conta e componentes individuais
+
+Remotos6f07c92ee/eb66c896d integrados emb737c6321. FAM51 entrou em52b3f1d99: extras individuais
+na cotação e riders iniciais, sem DDL; revisão independente em andamento. FAM52 liga o aceite
+visual dos termos à cotação, com18/131 BFF/UI verdes. A frente de identidade reserva a extensão49
+nos arquivos account-subscribe.ts, checkout-components.ts e store.ts (hunks de aceite/leitura),
+mais testes. A coordenação detém account-http.ts, a interface e integração final. A capacidade
+atual precisa alcançar o commit do aceite durável; execução posterior é do pedido exato aceito.
+Não publicar novos lotes de checkout nesses arquivos enquanto essa reserva estiver ativa.
+Nenhum pagamento, estorno, e-mail real, produção ou variável foi alterado nesta revisão.
+
+
+## 04/12 — revisão da entrada pública429a51ee5
+
+Remoto429a51ee5 preservado no merge2bc7a. Coordenação corrigiu FAM53 (request dos aceites),
+FAM54 (retomada do polling e falha visível) e FAM55 (isolamento do estado/ACK entre adultos),
+com23/304 BFF/UI verdes e REDs registrados. A frente de aprendizagem reserva FAM56: novo setup
+explícito de família e hunk da página /conta/assinar, sem editar SubscribeClient ou serviço
+financeiro reservado à identidade. O writer continua POST /auth/families, com sessão atual,
+requestId estável e nenhum efeito em GET. Família existente/pendente/ambígua não vira ausência.
+
+CI remoto eb66/47446892860 teve typecheck-1, typecheck-3 e ci obrigatório já reprovados. Só então
+foi cancelado o restante, para liberar a fila; defeitos de tipos são os dois já corrigidos pela
+coordenação. O CI saudável/pending429a não foi cancelado. Ainda falta requalificar o SHA composto.
+
+
+Remotofe6d4771c preservado no mergef4d54bb87; revisão do cadeado corrigiu distinção mensal/anual
+(FAM57),36/137 mais5/23 isolado verdes. Para adiantar verificações sem deploy, a coordenação
+pode publicar a branch de revisão e disparar workflows nela. Isso não atualiza staging, não
+aceita38/49/56 ainda abertos e não substitui CI do SHA composto final. A condição do deploy do
+CI exige refs/heads/staging; nenhuma execução da branch de revisão deve alterar o Railway.
+
+
+## 05/12 — integração do bônus e assinatura, sem abertura comercial
+
+FAM38 bloco2 integrado17b15aac8; delta de constraints/isolamento eme28e4c008. Guia versionado:
+`docs/implantacao/revisao-familia-2026-12-04/bonus-e-devolucoes.md`.0017/0018 são oficiais; não
+houve novaDDL no delta. Root repetirá o full Referrals na mesma base externa, com os testes
+nativos em GUIDs internos. Matrizes CI agora qualificam Referrals explicitamente, com URL exigida.
+
+FAM49 assinatura entrou em09ef8c53b; Root compôs o HTTP obrigatório e obteve105/807 PG+46/230
+contratos. FAM36B+batch tiveram RED e cleanup correto, sem alterar lote5. FAM24 repetida12/33.
+Root2/60 agora inclui o CLIENTE nominal Referrals real pelo Auth/Gateway, não só o produtor.
+
+CI antecipado da branch de revisão779: interfaces47450580743 (inclusive build real das portas e
+cinco larguras) verde; tipos identidade/aprendizagem/operação/interfaces verdes. Financeiro
+145451012147 reprovou por tipos de integração, corrigidos na composição; SQL Funnel145451012318
+identificou fixtures36B/24 antigas, já requalificadas localmente. Isso ainda não é CI global verde.
+Novo browser da assinatura (componentes/CSS/fontes reais, API controlada) entrou no gate; pendente
+executar. Não é prova Auth/Payments ou autorização de venda.
+
+Reservas: aprendizagem finaliza FAM56 (setup explícito atômico de família, Auth/Gateway+BFF/UI).
+Identidade corrige o novo remotob3c1c8cff, FAM59/60 (fechamento manual da mensalidade), sem tocar
+as migrations0042 ou0017/18. Root detém a allowlist Payments na fonte OwnRegular e integração
+final/CI. Frente financeira faz somente revisão independente49 após o freeze38. Não publicar
+novos lotes nesses arquivos durante a reserva. Nenhuma produção ou ação financeira real.
+
+
+## 05/12 — orientação da direção: incorporar os próximos lotes
+
+Resposta explícita da direção: "Ela precisa continuar publicando; incorpore os próximos lotes".
+A revisão acompanha o remoto sem exigir pausa da implementação. Cada recebimento mantém estados
+de implementação, revisão e validação separados; merge/push não é aceite. Recebidos até7ed8be17f.
+
+Coordenação integrou56/61/63 e59/60; assume62/64, fixture/browsers e gates. Aprendizagem detém65–68
+em rider-review/Funnel/Admin, com expansão oficial do CHECK para preservar pendingChange em review
+(ordinal a reservar após journal atualizado). Não reconstruir comandos antigos apagados por inferência.
+Financeiro detém produtor Payments de consulta SOMENTE leitura do recibo recorrente66, Core e rota
+Gateway Funnel HMAC; change/request não serve como consulta. Não há RPC sob trava SQL. Coordenação
+revisa697c34e56 (inclusive colisão Referrals0017) e7ed8be17f e fará a composição/CI/deploy final.
+Nenhuma produção, cobrança, estorno, mensagem real ou variável foi alterada.
+
+
+Composição7ed: migração Referrals remota0017 preservada; review0018/19 regeneradas pelo CLI oficial
+após ela (schema + customguard), porque revisão ainda não foi implantada em staging. FAM69 remove
+cálculo paralelo sobre bruto e conecta evento novo ao ledger38. Aprendizagem gerou Funnel0039
+rider_review_intent: último era0038, não0042 (0042 é Payments). Financeiro entregou706d5710c:
+produtor readonly66; fará revisão independente readonly de Fiscal697. Nenhum provider acessado.
+
+
+Coordenação recebeu706d5710c em08f2546d0 e repetiu lookup66 SQL7/29 e cliente59/60 através de
+Auth/Gateway reais2/74. SQL47460141618 e UI47460147256 verdes na composição08f. Fixtures de tipos
+corrigidas1dc2594a4; aguardam repetição. Root72 assume apenas invoice-detail-dialog e testes do Admin:
+body explícito adjustToNetPaid:true, sem valor do navegador; FiscalAPI72/70/71 com financeiro.
+Root73 corrigiu retomada da trilha editorial,20/68 verdes. Aprendizagem65–68 mantém reserva e
+0039_rider_review_intent; reviewReceipts será dependência obrigatória separada de change().
+Continua valendo incorporar os próximos lotes remotos; último recebido7ed8be17f, sem nova pausa.
+
+
+05/12: Fiscal70/71/API72 entrou em b0d828a84 (ac8f014c); Rootqualificou88/247 unidades/API/crypto,
+16/75 PG e tipos0. BFF72corrigido (flag era descartado), Admin38/110. Root74produtor emd211716aa,
+revisão independente sem novo defeito além do consumer reservado. Aprendizagem pode regenerar
+0039 (ainda não aplicada) com aceites manuais append-only e0040customguard; eventos na mesmaTX,
+semnovoexecutor/fila, worker não apaga histórico. TRUNCATE só permitido em tabela vazia (nenhum
+fato perdido), semflagsdebypass. Prova nova6/43 Auth+Funnel privados verde, regressões emfechamento.
+
+CI global47461384716: depois da falha de typecheck-3 e ci obrigatório, restante cancelado para
+liberar fila. Tipos671financeiro também falhou por fake49já corrigido, cancelado; tipos08f tinha
+terminado falho por fixturesActClaimsem mode. Rootcorrigiu modo tipado sem casts e repetiu11/106.
+SQL08f e UI08f continuam verdes, mas não são aceite dos deltas seguintes nem do runtime.
+
+
+Recebidos9eca4a796(bibliotecasFamília+Members0254) e282ce5475(KidsAtividades), conformecontinuidade
+publicadaautorizadapeladireção. Rootmergou9ecaem9bb24d75d, corrige75(viewerBFF/UI), revisaráKids.
+Financeiro assumiu Members76/77 em worktree isolada: leiturascomJWToriginal/guardatual, orçamentoSQL
+econstraintsdiferidasantesdaguardafinal. Nãoaltera0254nemCore. RootdetémFamília/member-shell/Gateway.
+Aprendizagemcongelou65–68/Admin74emb24ed84a1; coordenaçãofarácherrydoDELTAapós5525, semcherry7e.
+Funnel0039/0040oficiais, nãoenvolvemMembers0254. Nenhumprovedorreal/produção/aberturadevenda.
+
+
+## 05/12 — composição da revisão e repasses encerrados em código
+
+Mantida a orientação da direção de incorporar os próximos lotes sem pausar a frente externa.
+Recebidos9eca4a796 e282ce5475, incluindo Members0254. Branch de revisão remota:
+`review/familia-proposta-completa-20261204`, código6904a4691. Ainda sem aceite ou deploy.
+
+- Aprendizagem entregou65–68 e consumidor Admin74 em b24ed84a1; integrado5a84ff1a2.
+  Funnel0039/0040 preservadas. Execução financeira única, recibo de aceite append-only, autoridade
+  atual do operador e encerramento só com prova positiva do Payments. Os comandos antigos não
+  são reconstruídos por inferência. Root repetiu Funnel109/920, mais provas focadas e Admin.
+- Financeiro entregou Members76/77/78/81 em376e70596; integrado4d48da6da. JWT/orçamento originais,
+  constraints antes da guarda final, paginação de sugestões e progresso por atividade da página.
+  Root compôs o contrato Core78 e repetiu20/297 em SQL real (fonte Auth controlada).
+- Aprendizagem entregou o delta Kids34ee81d5f; integrado1fc93ac53. Não integrar881b5ec4d, que
+  contém apenas preparação local. Retornos antigos, validação pendente, variante e transporte
+  foram corrigidos. Root qualificou40/143 UI,2/5 SSR e4/23 HTTP/proxy, em processos separados.
+- Coordenação assumiu75/85/86: isolamento adulto+filho, layout e prova da sessão na biblioteca
+  parental, transporte canônico do player compartilhado. Root12/71 Família e8/30 BFF verdes.
+  Corrigiu também os wrappers Kids para não herdar preload DOM duplicado.
+
+Novos gates do código6904: CI47467971564, tipos47467971987, SQL47467971590 e interfaces47467971602.
+Todos em execução no registro. A frente financeira só atualiza achados.md; a aprendizagem faz
+revisão independente somente leitura dos deltas75/78/85. Sem sobreposição de implementações.
+Não há produção, abertura da venda, fornecedor financeiro ou envio real nesta rodada.
+
+
+Complemento: SQL6904 passou nos11 grupos, UI nos2 jobs; guia768/catálogo390 inspecionados.
+65ded5510 corrige inferência dos testes Funnel/Members; SQL7/45 e4/202 repetidos, tiposFunnel0.
+Tipos65ded já aprovaram financeiro/aprendizagem/identidade/operação; interfaces pendente no registro.
+CIglobal6904 e tipos6904 já reprovados foram cancelados como obsoletos. Root corrigiu as outras
+2fixtures85 (SID factual obrigatório, Headers nativo), BFF8/30 verde. Não são novos direitos de acesso.
+
+Repasse87: aprendizagem implementa a proteção da sessão nas duplas parentais, retorno de UI e
+estado de erro, em sua worktree sobre6904; semSQL/migrations. Bibliotecas não perdem a guarda85.
+A coordenação integra o delta e qualifica a composição. Financeiro só escreve o roteiro de rollout
+Fiscal, sem mutações: Payments deve entrar antes e Fiscal antigo deve parar antes do writer novo.
+O Fiscal atual da staging também continua emd7b33ee, deployment09ed55bd... SUCCESS; não presumir
+certificado vencido pelo texto de uma implantação histórica. Venda segue desligada e produção intocada.
+
+
+FAM87 recebidaeb29515b4, integrada53236770f. Root repetiu BFF14/48, HTTP4/44, UI8/68 e Kids27/100.
+Segunda revisão confirmou cleanup passivo na desmontagem total; REDno layout da tela seguinte,
+fixuseLayoutEffect e9/70 verdes. Copy do convite aponta para Atividades. SemSQL/migrations.
+
+Preparação operacional Fiscal: Root validou identidades dos dois runtimes e consultou somente
+contagens RR readonly; todos os contadores Fiscal0 e nenhuma entrega/outbox fiscal PENDING/DEAD
+no Payments. Evidência versionada staging-fiscal-filas-2026-12-05.json, sem dados de compradores.
+Roteiro em implantacao-financeira.md. Não houve parada ou deploy por essa leitura.
+
+Coordenação reserva a troca operacional do Fiscal na onda da staging, depois dos gates e da
+confirmação de autodeploy nativo desligado: revalidar único LIVE antigo e filas, parar somente
+esse deployment antes de iniciar a nova versão, confirmar REMOVED. Payments entra antes do novo
+Fiscal pela wavecommercial existente. Não é autorização para emissão, estorno, e-mail, retry
+manual ou limpeza de filas. Outras frentes podem continuar publicando os lotes da proposta.
+
+
+Recebimento88: aa3b84d56 integrado emc4552c3c1, semDDL. Root repetiu12/45 PG de prazo/lista e6/33
+com Auth/Gateway/Members reais em2GUIDs. Password hasher é sintético, contas/grants são explícitos;
+lista real vazia não qualifica títulos preenchidos, que têm prova PG própria com Auth controlado.
+Core50/223 verde. Fonte original/JWT, mesmoexecutor/budget e retorno apósTX protegidos.
+
+CI67d: SQL11/UI2/Authimage/SSH verdes; tipos e ci obrigatório falharam na inferência do teste87.
+Rootcorrigiu eme62bfb641 (tuplefactual, controle DOM guardado, observação booleana), UI9/70 e
+TSC semântico focado0 em5s. Restante do CI reprovado foi cancelado; não há deploy/aceite.
+
+Reserva89: aprendizagem confirmou51duplas abertas criadas porAPI, parent e mine só devolvem50
+semcursor. Implementa páginas20/UTC6/perfil e consumidores reais; sem quotas falsas, mudança de
+banco ou produção. Root reserva os2workflows SQL e inclui o novo probe88 no grupoMembers.
+A worktree local da branch staging tem39commits Jornada/Escola não publicados; ff-only recusou
+sem alterações. Não antecipar esses contratos. Código enviado67d está na worktree da revisão.
+
+
+## 05/12 — fechamento da composição89 e protocolo de materiais
+
+89 congelada3f1b0f62c, integrada761f9c67f, semDDL. Revisão independente não confirmou outro bug.
+Root repetiu SQL22/114+Study9/47, Família17/94, Kids50/180, BFF17/62 e Core/Gateway3/16. Tipos
+semânticos do teste parental terminaram0, heaplimitado1GB. Tipos325d9e252 passaram nos5grupos,
+ainda antes89; haverá gate completo da composição publicada. Não publicar frames internos
+c014e2578/881b5ec4d nem integrar39commits locais Jornada/Escola retidos na outra worktree.
+
+Materiais: protocolo R2 real testado exclusivamente emtestes-privado, pelo runtimeAdmin validado.
+PUT correto200, mesma assinatura combytesdiferentes400/BadDigest, hashoriginalmantido, objeto
+apagado eHEAD404. Preflight daorigemAdminstaging204 comorigem/PUT/headerscorretos. CORSjáestava
+configurado epermaneceumesmofingerprint. ChavesADMIN_HMAC_SECRET Admin/Gatewayconferidas por
+provaHMACderivada, semexportarvaloresnemregistrartags. Tudoemevidências sanitizadas; sembucketprod.
+
+A próxima etapa da coordenação é enviar a composição e acompanhar CI+deploy. A venda continua
+fechada. Troca do Fiscal exige reconferir únicoLIVE/filas e remover o writer antigo na onda
+apósosgates, antesdo novo. Nenhuma parada/emissão/enviodemensagem foi feita naqualificação.
+Outrasfrentescontinuampublicando; coordenação incorpora novoslotesremotos sem pausar a frente.
+
+## 05/12 — conferência da composição b65552664
+
+O SQL passou nos onze grupos e as duas provas de interfaces passaram, incluindo a navegação
+até a 51ª dupla. A revisão visual das capturas de tablet não mostrou corte de controles.
+O CI completo recusou a composição por uma inferência de tipo no teste do cursor do Core:
+o literal `guardian_sessions` tinha sido ampliado para `string`. A coordenação anotou o
+objeto com o contrato `SharedLearningSessionCursor`, sem alterar produção nem reduzir
+asserções. A reprodução semântica passou de exit 2 para exit 0, e os dois testes mantêm
+onze asserções verdes. O CI anterior continua reprovado; a correção exige nova rodada.
+Não houve implantação, parada de serviço, cobrança ou abertura de venda nesta rodada.
+
+## 05/12 — rodada 6ea991d13 e regressão de configuração do Gateway
+
+SQL 47479814830 passou nos onze grupos, interfaces 47479814781 nos dois jobs e tipos
+47479814884 nos cinco grupos. Os quatro shards de tipos do CI global 47479814812 passaram;
+o passo geral de testes falhou no boot do Gateway, cuja expectativa antiga não incluía
+a consulta de retorno da pausa familiar concedida ao Payments. A coordenação confirmou
+a restrição real por HMAC, método, destino e limite de corpo, reproduziu a falha e corrigiu
+apenas o teste, acrescentando essas verificações. Arquivo: 64 testes/427 verificações verdes.
+O CI global segue reprovado, sem deploy. Há uma conferência sequencial dos serviços seguintes
+para evitar nova rodada longa por expectativas antigas. A frente continua autorizada a
+publicar seus próximos lotes; não se integra o trabalho local ainda reservado da Jornada/Escola.
+
+A conferência seguinte encontrou mais duas fixtures antigas, corrigidas pela coordenação:
+`hub/tests/integration/seeded-clubs-access.test.ts` agora exige e faz o aceite HTTP explícito
+dos combinados para adulto e equipe; `members/tests/commerce-fulfillment-routes.test.ts` usa
+a intenção aceita V2, mantendo a recusa de V1 e de provas divergentes. Sem mudanças em produção.
+Provas focais: Hub 3/39 e Members 4/66; não são testes de banco nem atestados de autoridade real.
+
+## 05/12 — isolamento dos testes de atividades e rodada 62e4d364e
+
+SQL 47483735036 e tipos 47483735110 passaram integralmente. A rodada global 47483734916 foi
+cancelada quando a conferência local confirmou contaminação entre módulos do Kids. Não recebe
+aceite nem declara deploy. A coordenação moveu os quatro testes de catálogo/continuidade/ficha/
+Para fazer para fixtures isoladas, preservando todas as asserções. Um helper comum controla
+preload único, deadline, término do filho e logs limitados; os wrappers exigem testes executados.
+RED: o mock do catálogo retirava o nome do botão Voltar de outro arquivo. GREEN: composição
+de dez arquivos, 39 cenários/150 verificações externas, sem regressões nas telas afetadas.
+O code review independente confirmou paths, isolamento e preservação dos quatro corpos.
+A suíte completa está sendo repetida; resultados locais com timeout não são apresentados como
+baterias aprovadas. Não há alteração de serviço de produto, banco, variável, venda ou produção.
+
+Resultado da repetição: Kids 1.848 aprovados/um timeout, sem erro de asserção/export nem dump;
+focal da oficina aprovado em 844 ms com os 15 s originais. Família teve três timeouts na
+bateria e os três focais passaram depois sem relaxamento. Helper/wrappers com TSC focal exit 0;
+Biome dos nove arquivos aprovado; composição final de dez arquivos 39/150 aprovada novamente.
+Próximo passo: publicar o isolamento e obter o CI completo, seguido do deploy e leitura real
+dos serviços. Esses resultados locais não autorizam abrir venda nem qualificam a implantação.
+
+## 05/12 — reserva FAM-90: continuação do Mural da família
+
+A revisão confirmou que a própria aba Da minha família termina em 48 jogos, sem página
+seguinte. Não é uma amostra da home: com 49 jogos distintos e visíveis, o último não pode ser
+alcançado pela lista. A margem de 96 linhas antes da deduplicação também não garante jogos
+distintos quando há muitas republicações. Os objetos e suas URLs públicas não foram perdidos.
+
+A coordenação assumiu a correção, implementada em frente interna isolada na worktree
+`D:/sz-fam90-family-showcase-20261205`, branch `fix/fam90-family-showcase-pagination-20261205`,
+base 5c68fae3a. Reserva: contrato family-showcase do Core, serviço/reader/port/fake/rota do Hub,
+client e BFF específicos do member-shell e página/componente/rota do Mural no Família, com testes.
+Sem schema, migration, preço, variável ou produção. Não sobrepor esses arquivos nesta janela.
+
+O tamanho de página permanece limitado; a continuação usa keyset UTC6 e sentinela, com a
+deduplicação por jogo antes do cursor. Toda página confere novamente a sessão regular própria
+e o roster atual, sem estender a autoridade original. A interface deve descartar respostas
+após troca de viewer/SID ou desmontagem e conservar retry/continuação sem transformar falha
+em lista vazia. A coordenação fará a revisão independente, os ajustes e a integração do delta.
+A base 5c68fae3a continua no CI; não há aceite final da revisão ou da proposta por esses gates.
+
+Atualização da coordenação: a base 5c68fae3a terminou o CI com tipos/interfaces aprovados,
+mas o teste antigo do worker fiscal descartava `dispatch/beforeSend`. A correção é somente
+na fixture e passou 8/25, pacote fiscal 166 aprovados/18 skips PG/0 falhas, TSC focal exit 0,
+Biome e revisão independente. A rodada documental b0da0a686 foi cancelada para não repetir
+essa falha já qualificada. A coordenação aguardará o delta congelado da FAM-90 e publicará
+a composição com essa fixture corrigida; não considerar essas versões implantadas.
+
+O certificado A1 do runtime Fiscal staging foi lido e validado em memória: vigente, série902,
+produção restrita e identidade completa do deployment antigo conferida. Nenhum segredo saiu
+do processo, e não houve consulta ao provedor. Essa qualificação não executa a parada do worker.
+
+## 05/12 — integração FAM-90 e conferência própria da coordenação
+
+Recebido bf9ab69f6, 26 arquivos, integrado em f8d78dc4d sem conflito. Sem DDL/env/preço.
+Comércio encerrou sua reserva de implementação; a coordenação assumiu todos os ajustes.
+Repetição Root: SQL + Auth/Hub TCP 11/43 em GUIDs limpos; Core/BFF + documento 7/42 externos.
+As provas de páginas/corridas usam Auth de protocolo; a prova TCP usa Auth/Hub reais e tem
+seus próprios limites. Não declarar toda a paginação como login/nomes/provedores reais.
+
+A coordenação corrigiu ainda SSR novo de conteúdo idêntico que mantinha o ACK antigo:
+prova pós-JSON RED 7/1; vida passa a considerar a referência do seed, viewer e SID, com
+geração e cleanup síncrono. UI/presenter 15/42 verdes e TSC focal estrito exit 0. SSR sem
+prova regular local não consulta o Mural. Revisão independente readonly confirmou os hunks;
+não foi alegado bypass Auth real nem houve afrouxamento de guards. As quatro memórias dos
+pacotes foram atualizadas, substituindo o texto antigo de 48/96 jogos e SQL só em memória.
+Próximo: publicar a composição incluindo o teste fiscal 1398f68e6, CI completo e implantação.
+
+
+## 05/12 — composição69 e correção de isolamento SQL do bônus
+
+69b6b9115 está em staging remoto: FAM-90, teste fiscal e ajuste final do seed SSR.
+Tipos47492851493 (5/5) e interfaces47492851291 (2/2) passaram. SQL47492851323
+falhou no teste de prazo do bônus: rejeição observada tarde deixava a continuação
+atravessar a fixture seguinte. Coordenação corrigiu exclusivamente o teste com
+handler imediato e settle no finally; mesmo prazo200ms depois da preparação e
+mesmas assertions financeiras. PostgreSQL local71/433 verde, GUID próprio limpo;
+Biome e revisão estática independente verdes. Nenhuma regra financeira alterada.
+O CI global69 segue acompanhado; nenhuma implantação nova ou parada Fiscal feita.
+
+
+## 05/12 — FAM-91, composição do catálogo da extensão Jogo de Treino
+
+SQL47494277501 e tipos47494277473 de3bf fecharam verdes (11 e5grupos). Global69
+passou em todos os outros16jobs e nos testes dos pacotes web/serviços, mas a suíte
+Studio acusou40blocos sem palettePath e3frames não cobertos pela fixture. A categoria
+oficial estava ausente nos arrays do mapa e da toolbox do teste. Coordenação incluiu
+a mesma trainingGameToolboxCategory nos dois,4linhas, sem alterar gates/asserts.
+REDlocal3/2/6 e GREEN5/6, Biome2 verde, revisão independente estática sem achado.
+A execução3bf ainda contém o defeito e não deve consumir outro ciclo completo.
+Nenhuma parada/deploy Fiscal feita. Qualificado por SELECT RR readonly que Payments
+consegue conferir os contadores Fiscal, sem exportar credenciais; será o caminho
+de observação após a retirada do processo antigo. Todos os contadores eram zero.
+
+
+## 05/12 — FAM-92 e executor Studio que reúne as falhas
+
+Global47496500146:16outrosjobs verdes, tipos completos e serviços verdes, mas Studio
+reprovou o contador antigo185 diante das191receitas (seis Jogo de Treino). Mantido
+o baseline185semJT, chavesJT conferidas pela fonte e igualdade do gerado preservada.
+RED1/1/2 e GREEN2/576. Sem alteração de catálogo ou regeneração oportunista.
+
+Para evitar ciclos de uma falha por rodada, o runner mantém os mesmos1035arquivos,
+189processos, ordem e isolamento e reúne falhas de grupos; qualquer erro/sinal mantém
+exit1, erro de spawn continua throw. Quatro testes Node antes da suíte, duas mutações
+pegas (2/4cada), Biome5 verde e revisão independente readonly sem achado. Nenhum
+gate, workflow ou timeout foi reduzido. Não houve suíte pesada local, parada Fiscal
+ou deploy. A coordenação assume os próximos ajustes e a implantação após CI verde.
+
+
+## 05/12 — FAM-93, último resultado da suíte Studio completa
+
+Global47501422008 percorreu todos189gruposStudio e reuniu somente src/state como
+reprovado. A única falha foi a fixture de conflitos que ainda enumerava cinco
+runtimes, sem Jogo de Treino. A fonte central e manifests já estavam corretos.
+Corrigida enumeração independente de seis e reforçados30pares bidirecionais de
+instalação recusada semwrite: RED7/1/668; GREEN8/733; Biome1verde. Nenhuma regra
+de produção alterada. Todos os outros gruposStudio, serviços e16jobs passaram.
+
+O Clássico10mil blocos47501422013 passou. O global47continua reprovado, deploy
+foi bloqueado e Fiscal antigo segue ligado. Coordenação assumiu publicar a prova
+corrigida, repetir os gates obrigatórios e implantar com a barreira financeira.
+
+
+## 05/12 — lotes novos e fechamento da demonstração adulta
+
+A coordenação incorporou 937af931d, 4866cdc75 e 8b4d81d6e. Os novos envios continuam
+permitidos, conforme orientação expressa da direção; incorporar e revisar cada delta.
+Nenhum desses lotes recebe aceite por publicação ou por testes isolados.
+
+Reservas Members: **0256** para origem e continuidade nativa da demonstração adulta;
+**0257** para autorização de upload e limpeza do armazenamento privado. A frente
+Comércio tem exclusividade do schema/journal até gerar 0256 e liberar a frente
+Aprendizagem. Não reutilizar nem reescrever a 0255 já publicada. Ambas trabalham
+na worktree da coordenação, sem push independente; a coordenação assume revisão,
+integração, ajustes e implantação. Members permanece sem credenciais R2.
+
+Achados confirmados em 937: fonte antiga do editor podia salvar no destino seguinte;
+ACK antigo podia confirmar outro destino; adapter retido podia escrever após modo
+somente leitura; respostas após troca de sessão podiam reabrir a demonstração ou
+iniciar download. Correções locais preservam o flush final exclusivamente da obra
+original. Ainda em fechamento: origem comercial factual, continuidade 30/90 do
+trabalho adulto, retenção após o último fim aplicável e limpeza privada confirmada.
+A intenção enfileirada não comprova remoção dos bytes. Não fabricar histórico.
+
+CI global47505615964: todos os testes obrigatórios passaram no SHA61c448e45;
+implantação iniciou com gates, antes dos lotes de demonstração. A barreira Fiscal
+é executada somente em staging, sem cobrança, nota, mensagem ou produção.
+
+
+## Coordenação — revisão contínua da proposta Família (2026-12-05T12:49:22.347096+00:00)
+
+Direção confirmou continuidade de publicações; incorporado remoto59ca96370, sem
+pausa da outra frente. Correções94–103 consolidadas nesta worktree de revisão.
+Reservas0256naive_hellion/0257acoustic_storm mantidas, geradas oficialmente e
+ainda não publicadas. Revisores entregaram seus manifestos sem commit/push;
+coordenação assume integração, CI completo e implantação. SID do checkout
+conferido no helper comum, sem mudar operações financeiras.
+
+Base61c: global47505615964 e deploy-staging concluídos; serviços principais
+coerentes noSHA e processos anteriores retirados. Fiscal antigo foi retirado
+com contagens zeradas antes da onda financeira; Fiscal novo está normal, sem
+emissão real. R2CAS e cron foram conferidos; corte de demos continua pendente
+do novo deploy. Nenhuma mudança na produção, venda ou envio real.
+
+Trinta e nove commits locais da Jornada/Escola e árvores originais da direção
+continuam preservados, fora deste envio. Revisão não assume aceite da Escola,
+conteúdo comercial, domínio/migração produtiva ou tablet físico.
+
+
+### Gates da composição3a4b4f2cb
+
+SQL Catalog/Funnel/Payments/Hub/Helpdesk/Fiscal/Messaging/Referrals/Institutions
+passaram. Tipos encontraram o parâmetro Drizzle readOnly e três expectativas
+de fixture, corrigidos localmente; sem aceite global ainda. O global59ca foi
+relançado por outra frente (attempt2) e a coordenação o cancelou antes de
+qualquer job deploy: ele não contém as cercas privadas nem as correções103.
+Não relançar59ca para implantação; qualificar a composição atual da revisão.
+Os novos envios de lotes continuam permitidos, conforme decisão da direção.
+
+
+### Fechamento de tipos/fixtures e entrada operacional
+
+Coordenação recebeu todos os manifestos e as revisões cruzadas; nenhum novo
+achado de regra foi confirmado na revisão estática adicional de continuidade,
+aviso e exclusão seletiva. Corrigidos DTO discriminado do BFF, expectativa DOM
+do botão de exportar e fixture HTTP paginada. Testes anteriores de remoção
+passam a exigirV5 e privateCleanup confirmado; recibos históricos mantidos.
+Os quatro cenários SQL reprovados passaram em nova execução local4/70.
+
+Leitura do runtime Members61c confirmou ausência de APP_ENV no contrato nativo.
+O inicializador passa a usar somente metadados reais Railway já conferidos,
+sem criar variável paralela. Negativas de contexto continuam antes doSQL2/18.
+A imagem Members inclui explicitamente os dois scripts. Nenhum corte foi
+executado e nenhuma variável foi alterada.
+
+
+### FAM105 — achado da conferência operacional automática
+
+Cron observado pelo tail oficial às13:30UTC: staging200, filas vazias, flag
+de falha da compactação antiga. Corrigido registro faltante da rota no Gateway
+com HMAC member-shell, sem mudar worker, política, SQL ou produção. Teste de
+chamada literal reproduziu404 e passou após a inclusão, junto com as cinco
+rotas privadas. O globalcb142bc45 está saudável e continua; não cancelá-lo.
+A correção estreita seguinte deve cumprir seus próprios gates e implantação.
+
+## 05/12 — frente Serviço de IA único (`packages/ai` + `packages/ai-contracts`)
+
+Pedido da dona: tirar os seis clientes de OpenRouter escritos à mão (Zappy e montador do
+Estúdio, Pensa, descrição do Mural, voz, helpdesk e marketing) e usar os créditos mensais da
+OpenAI e da Anthropic, com o OpenRouter só de reserva. Serviço novo `ai` (Elysia, schema `ai`,
+migrations próprias): único lugar com as chaves, a fila por uso, a tabela de preços, o contador
+central e o teto mensal por fornecedor; ordem, modelo por uso e tetos editáveis na página IA do
+Admin. Consumidores falam com ele pelo gateway (HMAC: helpdesk, marketing, member-shell). Rotas
+`/ai/*` só existem com `AI_URL` no gateway. Worktree `D:/sz-ia-servico-20261205`, branch
+`feat/ia-servico-20261205`. Fica com a frente de implantação: criar o serviço no Railway da
+staging (repasse em `docs/implantacao/fase-1/repasse-servico-ia.md`) antes dos consumidores novos.
+
+Entrega em duas etapas (decisão da dona, 05/12): **etapa 1** (este envio) = serviço `ai`,
+`ai-contracts`, rotas `/ai/*` no gateway (só com `AI_URL`), Members (fornecedor e modelo por
+tentativa, migration aditiva) e a página do Admin. Os consumidores seguem no OpenRouter: nada muda
+para ninguém. **Etapa 2** (Zappy, montador, descrição, Pensa, voz, helpdesk e marketing pelo
+serviço) só depois que a frente de implantação criar o serviço `ai` no Railway da staging.
+
+
+### Coordenação — 05/12 — novos lotes continuam durante o review
+
+Orientação da dona: incorporar os próximos lotes sem pausar a outra sessão.
+Revisão AI etapa1 b5ef761d3: correções FAM106–109 compostas na worktree de review,
+com AI0001/0002 oficiais, CAS, orçamento fail-closed e identidade nominal pelo Auth
+existente. Não integrar etapa2 por inferência. A frente publicou depois788e4e30c
+com o serviço ai na staging; coordenação verificou sua existência e configurou
+apenas AI_HMAC_SECRET pareado AI/Gateway e GATEWAY_URL no AI, sem redeploy, sem
+mudar chaves dos fornecedores. Declarar os nomes após incorporar esse lote.
+Aplicação cb142bc45 passou o job obrigatório ci; deploy-staging está em curso.
+Novos lotes de bibliotecas atée52a276a2 entram na próxima integração/revisão.
+Não há aceite comercial nem confirmação do corte privado enquanto a implantação
+e o roteiro operacional não forem conferidos. Nenhuma mudança em produção.
+
+
+### Coordenação — integração b92 e bloqueio de implantação anterior
+
+b92e67ed6 publicado nas branches staging/review: AI0001–0002, correções106–109,
+merge bibliotecas atée52 e registro dos três nomes novos de autoridade no IaC.
+GitHub RAILWAY_AI_SERVICE_ID conferido: f8d45a72-17da-4c04-aef5-ffa2baf2e770.
+47523291513 passou ci, mas deploy recusou plano que excluía variáveis AI criadas
+após aquele SHA; nenhuma exclusão aplicada. A execução global e52/47529671432 foi
+cancelada pela coordenação: já tinha interface vermelha e não continha as correções
+AI nem preservava a nova fonte no IaC. Liberou a composição corrigida, sem pular
+gates. CI b92 iniciou; SQL AI passou. Ajustes de tipo do teste, rótulo acessível e
+rodadas da biblioteca seguem na próxima publicação. O serviço AI ainda estava
+sem deployment na última conferência; etapa2 não integrada/ativada.
+
+
+### Coordenação — fechamento das correções111–112
+
+e01e6c0c9 incorporou b82114892. Gates47531884175 (5 grupos tipos),47531884225
+(12 SQL) e47531884274 (2 interfaces) verdes; capturas AI1024 e player768 inspecionadas.
+CI global47531884326 ainda em curso. Não declarar implantado pelo push.
+A revisão corrigiu prazo nominal até o INSERT de medição, fase por item, soma90dias
+sem int32 e rótulo honesto de tempo visível;0259/schema/journal intocados. Root repetiu
+PG6/27 no GUID descartável. Retirada usa lock canônico; sem novo teste concorrente.
+Também corrigidos custo factual STT ignorado e estimativa inválida que perdia o texto:
+Root76/306 em seis arquivos com fornecedores simulados. Removidos helpers JWT-only
+sem uso da IA, mantendo a fonte atual nominal. Sem novos preços/chaves de fornecedor.
+
+Foi observado bootstrap AI externo b89899ea… iniciado15:04UTC no SHAe01e6c0c9,
+com fonte repo sem branch e sem domínio público. Fonte/configuração lidas, banco alvo
+comparado em memória ao Members staging. A coordenação não o iniciou nem dá aceite
+antes do CI; etapa2 dos consumidores continua ausente. Não repetir bootstrap de AI
+nem o corte privado de demos por inferência. Próxima publicação reúne111–112 e deve
+passar seus próprios gates. Produção e cobrança real continuam fora do escopo.
+
+
+### Coordenação — lote parental aa31 e composição d308
+
+0ba7c1a2d2 reuniu111/112; aa31bd1f6d chegou no instante do push, foi incorporado
+por merge d3084ab963 e publicado atomicamente em staging/review. A execução global
+e01/47531884326 foi cancelada e depois force-cancelada (job always continuava),
+pois continha a falha nominal de medição reproduzida em PG. Libera d308 sem pular
+seus gates. d308 passou47534690718(5 tipos),47534690646(12SQL) e47534690786(2UI);
+global47534690921 ainda em curso na última conferência.
+
+Frente Aprendizagem corrigiu backendParentCatalog usando OwnIdentity existente;
+front foi entregue à coordenação, que concluiu estados/ID/guard de contrato do pacote.
+Auth+PG10/58 e frontend25/69 repetidos pela Root; GUIDs encerrados. Nova prova de
+headersGateway declarados não é prova JWT/Gateway completa. Comércio assumiu o
+achado independente de namespace dos rascunhos/entregas parentais e seus consumidores,
+sem editar Membersroute ou course-executioncomposição reservadas à primeira frente.
+No controle antigo não se marcou fase ou lote concluído por inferência. O bootstrap
+AI externo e01 foi observado SUCCESS; ainda não é aceite da composição final.
+
+
+### Coordenação — incorporações contínuas e fonte atual dos rascunhos adultos
+
+Orientação da direção: a outra frente continua publicando; incorporar os próximos
+lotes. Root incorporou c44dbec42c e4a2167d920 (oficina online/presencial e salas).
+Não pedir pausa nem declarar aceite por push. d308/global47534690921 terminou com
+falha: ponte Faísca1/299 e duas fixtures Family sem listParentCourses. Correções
+conferidas, sem alterar políticas, prazos ou gates. FAM113/114 congelados separados
+do trabalho ativo115; Auth/PG10/58, frontend25/69 e Members64/429 repetidos pela Root.
+
+FAM115 aprovado pela coordenação: Comércio Core/Members e fechamento legado adulto;
+Aprendizagem BFF privado/3codecs; Root Gateway e UI SID/epoch+inventário real. Plano
+em docs/superpowers/plans/2026-12-05-parent-lesson-current-owned.md. Não criar Auth
+purpose ou ativar canonical. Inventário real readonly confirmou47itens adultos sem
+bindings, incluindo2rascunhos de aula; classificação operacional explícita é gate.
+Nada apagado, enviado, cobrado ou classificado por suposição. Staging executa61,
+AI bootstrap externo executa e01; nenhuma dessas observações aprova o código novo.
+
+
+### Coordenação — qualificação parcial1f e reserva presencial
+
+1f0585101c publicado atomicamente após incorporar os lotes presenciais recebidos.
+Interfaces47542492082 verdes; tipos/SQL/global continuam em curso. A coordenação
+encerrou47538900341 (base4a sem as correções de fixtures já reproduzidas), liberando
+o CI da composição corrigida; nenhum gate virou skip ou sucesso. FAM115 ainda ativo.
+Root reservou ajuste visual116 em lesson-sections, slot live e salas dos três apps:
+aviso presencial compacto, sem moldura/fixação/flutuação; régua adaptativa existente.
+Não disputa autorização/SQL/BFF115 das outras duas frentes. Provas locais verdes
+registradas em achados; sem aceite de oficina, carga ou tablet físico.
+
+
+### Coordenação — FAM115/116 congelados; gravação recebida e reservas117
+
+Root commit77545c2d23 contém UI documental/SID/epoch e presencial compacto; merge
+e4efb7c06b incorporou73c888fd30/ad9c8d4e09. ec004febbd contém37arquivos congelados
+115/Core/Members/BFF e borda/testeCI; fontes117 ficaram fora do commit. Root corrigiu
+também toast tardio confirmado na revisão cruzada, com RED3/3 e GREENwrapper1/1.
+113SQL/UI1f verdes; tipos e global1f falharam pelo null da fixture Pro, porta já
+corrigida em775. Não houve deploy posterior a61c nem corte de emissão privada.
+
+117: Comércio assume Members/live, autoridade atual/guarda, CAS da política vista,
+ordenação de comandos e snapshot imutável; Aprendizagem assume Core/policy helper,
+BFF/UI/eco/TTL e documento SID. Root assume fachada S2S Auth da enumeração existente,
+Coreleaf guarded-profile-discovery e Gateway. Essa enumeração só descobre IDs;
+manage_consents continua fonte canônica por perfil, nunca o pagador ou UUID inferido.
+Reutilizar own_parent_session e GuardianService; nenhum propósito Auth novo.
+FAM115 preserva V1, não30/90adultlesson. Coorte47sem binding e nova continuidade
+comercial continuam gates. Funnelstaging61 foi lido17:10UTC: venda desligada.
+Sem aulas, gravações, cobrança, mensagens ou provedores reais nesta revisão.
+
+### Encerramento solicitado — revisão Família115–121,05/12/2026
+
+A direção pediu concluir o bloco em curso e parar; depois corrigiu o destino para
+staging REMOTA, deixando a staging LOCAL como está. Não mover/renomear/resetar essa
+branch nem incorporar seus lotes inéditos Jornada/Escola. A prévia isolada apresentou
+44 caminhos em conflito (incluindo migrations), sem alterar qualquer árvore.
+
+Root fechou115tipos/fachada/fixture,117autoridade/gravação e complementos119;118
+memória já foi revisado e commitado.120Helpdesk tem37/134PG,121Pensa/Zappy89/654;
+Root repetiu15/61 e fixture2/14. SemnovoAuthpurpose, DDL, inferência real ou ativação.
+As duas frentes encerraram suas reservas; nenhuma tarefa seguinte foi iniciada.
+
+Última composição publicada antes do fechamento:824eef5416; SQL47552816970 passou
+12serviços, incluindo3casos Auth/Members115. Tipos/interface falharam e foram
+ajustados no código, exigindo nova execução. A repetição local Auth115 morreu no
+boot do Hub aos120s antes dos casos; não foi marcada verde nem teve prazo ampliado.
+Último runtime conjunto verificado:61c; sem nova implantação manual pela coordenação.
+
+Integração remota de encerramento recebe também c02a3e6e46 e ancestrais (limpeza das
+gravações/navegação) para preservar o remoto. Não constitui fullreview desses lotes.
+Revisão remanescente da etapa2AI/financeiro/Marketing, CI completo, desempenho,
+aceite operacional e os cortes privados devem ser retomados expressamente depois.
+Relatório e ponto de retomada:docs/implantacao/revisao-familia-2026-12-04/README.md.
+
+Integração de encerramento485f7a3737 preserva policySnapshot e guard de replay117
+junto com purge recebido no remoto. Os três conflitos foram conciliados; fixtures
+novas declaram admissão real antes do ACK e fonte de papel controlada, sem fallback.
+Provas focais18/47Members e12/63Core passaram; SQL da limpeza e CI completos seguem
+pendentes. A branch staging local não foi movida, renomeada, resetada ou mesclada
+pela coordenação. Outras frentes continuam trabalhando nessa branch separadamente.
+
+## Frente Família final (05/12/2026, noite): aviso de coordenação
+
+- **Oficinas da escola (Fase 4 do plano da frente) esperando a junção.** Elas usam o que a Etapa 4
+  publicou na `origin/staging` (venda, grupo, escopo de educador, plano de conteúdo). A `staging`
+  local (`f7cac71985`) está 322 commits atrás da remota e tem 194 próprios. A frente não juntou por
+  conta própria: espera a junção da coordenação, com as migrations renumeradas.
+- **Migrations desta frente na remota:** members `0260_windy_steve_rogers`, `0261_watery_lightspeed`,
+  `0262_hot_king_cobra`, `0263_salty_magik`. Colidem em número com as 0260+ da Escola local. Vale quem
+  publicou primeiro.
+- **Corte do ramo dos pais do Kids, fase 1** (`4a2ec1fa`): saíram do Kids as telas e o BFF da área
+  dos pais, e os endereços antigos levam ao Família. A fase 2 (tipo de sessão `parent`) vem depois
+  das 12 h.
+- **Railway:** `STUDIO_AI_CALLBACK_ORIGINS` (members) precisa incluir a origem do Família.
+
+## Junção da origin/staging na staging local (06/12/2026, frente Família final, com autorização dela)
+
+- A `staging` local avançou por fast-forward até `6efc49f122`. O merge `91eb61c528` traz a
+  `origin/staging` até `c00ce7c39e`; o commit seguinte renumera as migrations da Escola.
+- **Migrations renumeradas** (o número publicado na remota fica; o SQL não mudou):
+  - members: as locais 0254 a 0275 viraram 0264 a 0285;
+  - hub: as 0033 e 0034 `school_hub_origin` viraram 0034 e 0035.
+  - Os `when` ficaram acima do maior remoto.
+  - A tabela está em `docs/implantacao/escola/README.md`, seção "Renumeração na junção".
+- **Provas:** `db:generate` não gera nada; o Postgres do zero aplica tudo (286 no members, 36 no
+  hub); na ordem de produção (remota primeiro) nenhuma migration é pulada e o schema fica igual ao
+  do zero.
+- **Pontos para revisão:**
+  - a regra de público da aula combinada (Jornada única J4c com o curso dos pais do Família);
+  - a F6 (fonte Escola por perfil na Conta dos pais do Kids) não foi levada ao Família;
+  - `live-review-round2` tem 1 falha que já existia na remota.
+- O CI completo da staging local não rodou (ela não vai à remota). Typecheck e suítes ficam para
+  a próxima publicação pela coordenação.

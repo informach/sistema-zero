@@ -1,10 +1,18 @@
 import type { CommerceContact, CommerceOrigin } from '@sistemazero/core/commerce'
 import {
   type ComponentFulfillmentReceipt,
+  type EarlyExitAcceptanceRecord,
+  FAMILY_EARLY_EXIT_STATES,
   FAMILY_ORDER_STATES,
+  type FamilyEarlyExitLine,
+  type FamilyEarlyExitState,
   type FamilyOrderState,
+  type FamilyRiderReviewEndRequest,
+  type FamilyRiderReviewRetryRequest,
   FULFILLMENT_OPERATION_STATES,
   type FulfillmentOperationState,
+  RECURRING_RIDER_STATES,
+  type RecurringRiderState,
 } from '@sistemazero/core/commerce/family-order'
 import {
   FAMILY_SUBSCRIPTION_RULES,
@@ -23,6 +31,7 @@ import {
   boolean,
   check,
   date,
+  foreignKey,
   index,
   integer,
   jsonb,
@@ -471,6 +480,39 @@ export const planChanges = funil.table(
  * P1-05: pedido familiar com componentes independentes. O snapshot V2 é gravado uma vez
  * (append-only, sem caminho de atualização no repositório) e é a única fonte do que foi vendido.
  */
+/**
+ * Autorização do titular de um curso avulso para o outro adulto da família usar o crédito dele
+ * (proposta Família: "Se quem contrata for o outro adulto, o titular autoriza o uso do
+ * benefício"). Uma viva por família e curso; revogar marca `revoked_at` (o histórico fica). Só
+ * vale enquanto os dois forem adultos atuais da família no pedido (conferido no Auth ali).
+ */
+export const courseCreditAuthorizations = funil.table(
+  'course_credit_authorizations',
+  {
+    id: uuid('id').primaryKey(),
+    familyId: uuid('family_id').notNull(),
+    sourcePaymentId: uuid('source_payment_id').notNull(),
+    ownerAccountId: uuid('owner_account_id').notNull(),
+    granteeAccountId: uuid('grantee_account_id').notNull(),
+    grantedAt: timestamp('granted_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('course_credit_authorizations_live_uq')
+      .on(t.familyId, t.sourcePaymentId)
+      .where(sql`${t.revokedAt} is null`),
+    index('course_credit_authorizations_owner_idx').on(t.ownerAccountId),
+    check(
+      'course_credit_authorizations_accounts_check',
+      sql`${t.ownerAccountId} <> ${t.granteeAccountId}`,
+    ),
+    check(
+      'course_credit_authorizations_revoked_check',
+      sql`${t.revokedAt} is null or ${t.revokedAt} >= ${t.grantedAt}`,
+    ),
+  ],
+)
+
 export const familyOrders = funil.table(
   'family_orders',
   {
@@ -487,10 +529,13 @@ export const familyOrders = funil.table(
     saleTotalCents: integer('sale_total_cents').notNull(),
     appliedCreditCents: integer('applied_credit_cents').notNull(),
     newMoneyCents: integer('new_money_cents').notNull(),
+    /** Id da reserva do crédito do curso no Payments (nome da coluna é do crédito anterior). */
     creditApplicationId: uuid('credit_application_id'),
     creditState: text('credit_state')
       .$type<'none' | 'pending' | 'reserved' | 'applied' | 'released'>()
       .notNull(),
+    /** Pagamento do curso avulso que financia o crédito (proposta Família). */
+    creditSourcePaymentId: uuid('credit_source_payment_id'),
     reviewReason: text('review_reason'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -512,6 +557,11 @@ export const familyOrders = funil.table(
     check(
       'family_orders_credit_check',
       sql`(${t.appliedCreditCents} = 0) = (${t.creditState} = 'none')`,
+    ),
+    // Pedidos anteriores ao crédito do curso têm crédito sem origem; o código os segura em revisão.
+    check(
+      'family_orders_credit_source_check',
+      sql`${t.creditSourcePaymentId} is null or ${t.appliedCreditCents} > 0`,
     ),
   ],
 )
@@ -579,6 +629,11 @@ export const orderCharges = funil.table(
     agreementRef: uuid('agreement_ref'),
     componentIds: jsonb('component_ids').$type<string[]>().notNull(),
     amountCents: integer('amount_cents').notNull(),
+    /**
+     * Assinatura com o crédito do curso (proposta Família, mensal): a primeira cobrança, reduzida
+     * pelo crédito; `amount_cents` segue o preço de cada ciclo. Nulo = primeira cobrança cheia.
+     */
+    firstChargeCents: integer('first_charge_cents'),
     idempotencyKey: text('idempotency_key').notNull(),
     paymentId: uuid('payment_id'),
     subscriptionId: uuid('subscription_id'),
@@ -609,6 +664,10 @@ export const orderCharges = funil.table(
       sql`${t.state} in ('pending', 'dispatched', 'paid', 'failed')`,
     ),
     check('order_charges_amount_check', sql`${t.amountCents} > 0`),
+    check(
+      'order_charges_first_charge_check',
+      sql`${t.firstChargeCents} is null or (${t.kind} = 'subscription' and ${t.firstChargeCents} >= 300 and ${t.firstChargeCents} < ${t.amountCents})`,
+    ),
     check(
       'order_charges_agreement_check',
       sql`(${t.kind} = 'subscription') = (${t.agreementRef} is not null)`,
@@ -741,8 +800,206 @@ export const annualRenewalNotices = funil.table(
   ],
 )
 
+/** Tentativas operacionais por aviso; nenhum contato ou conteúdo da mensagem é persistido. */
+export const annualRenewalNoticeAttempts = funil.table(
+  'annual_renewal_notice_attempts',
+  {
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    noticeDays: integer('notice_days').notNull(),
+    periodEndsAt: timestamp('period_ends_at', { withTimezone: true }).notNull(),
+    attempts: integer('attempts').notNull(),
+    lastAttemptAt: timestamp('last_attempt_at', { withTimezone: true }).notNull(),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    leaseToken: uuid('lease_token').notNull(),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    lastOutcome: text('last_outcome', {
+      enum: ['sent', 'recipient_missing', 'contacts_unavailable', 'delivery_failed', 'stale_due'],
+    }),
+  },
+  (t) => [
+    primaryKey({
+      columns: [t.orderId, t.componentId, t.noticeDays],
+      name: 'annual_notice_attempts_pk',
+    }),
+    foreignKey({
+      name: 'annual_notice_attempts_component_fk',
+      columns: [t.orderId, t.componentId],
+      foreignColumns: [purchasedComponents.orderId, purchasedComponents.componentId],
+    }).onDelete('restrict'),
+    index('annual_notice_attempts_retry_idx').on(t.nextAttemptAt, t.lastAttemptAt),
+    check(
+      'annual_notice_attempts_days_ck',
+      sql`${t.noticeDays} in (${sql.raw(FAMILY_SUBSCRIPTION_RULES.annualNoticeDays.join(', '))})`,
+    ),
+    check('annual_notice_attempts_count_ck', sql`${t.attempts}>0`),
+    check(
+      'annual_notice_attempts_outcome_ck',
+      sql`${t.lastOutcome} is null or ${t.lastOutcome} in ('sent','recipient_missing','contacts_unavailable','delivery_failed','stale_due')`,
+    ),
+    check(
+      'annual_notice_attempts_dates_ck',
+      sql`isfinite(${t.periodEndsAt}) and isfinite(${t.lastAttemptAt}) and isfinite(${t.nextAttemptAt}) and ${t.nextAttemptAt}>=${t.lastAttemptAt} and (${t.leaseUntil} is null or (isfinite(${t.leaseUntil}) and ${t.leaseUntil}>${t.lastAttemptAt}))`,
+    ),
+  ],
+)
+
+/**
+ * Saída antecipada de um componente anual (proposta Família, devolução por componente): uma linha
+ * por pedido da equipe (`operation_id`). `lines` guarda, por fonte que o Members encerrou, a
+ * memória de cálculo e a devolução no Payments (a chave é a operação mais a fonte). Gravada antes
+ * de qualquer chamada: o ciclo retoma o que ficou no meio, sem duplicar encerramento ou devolução.
+ */
+export const componentEarlyExits = funil.table(
+  'component_early_exits',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    familyId: uuid('family_id').notNull(),
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    actorId: text('actor_id').notNull(),
+    acceptanceRecord: jsonb('acceptance_record').$type<EarlyExitAcceptanceRecord>(),
+    attemptedAt: timestamp('attempted_at', { withTimezone: true }),
+    reason: text('reason').notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
+    state: text('state').$type<FamilyEarlyExitState>().notNull(),
+    note: text('note'),
+    lines: jsonb('lines').$type<FamilyEarlyExitLine[]>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('component_early_exits_family_idx').on(t.familyId, t.createdAt),
+    index('component_early_exits_component_idx').on(t.orderId, t.componentId),
+    index('component_early_exits_due_idx')
+      .on(t.updatedAt)
+      .where(sql`${t.state} in ('requested', 'refunding')`),
+    check(
+      'component_early_exits_state_check',
+      sql`${t.state} in (${sqlList(FAMILY_EARLY_EXIT_STATES)})`,
+    ),
+    check(
+      'component_early_exits_lines_check',
+      sql`jsonb_typeof(${t.lines}) = 'array' and (${t.state} <> 'requested' or jsonb_array_length(${t.lines}) = 0)`,
+    ),
+  ],
+)
+
+/**
+ * Criança extra comprada numa base MENSAL vigente que acompanha a mensalidade (proposta Família:
+ * "No mensal, o próximo período cobra R$ 297 e os extras ativos pelo preço previamente aceito").
+ * Uma linha por componente coterminal entregue (pedido da extra), ligada à assinatura da base
+ * (`base_charge_id`). `pending_change` é a mudança de valor pedida ao Payments, gravada ANTES da
+ * chamada (a chave é reaproveitada até o desfecho). `joined_at`/`left_at` são os instantes em que
+ * o Payments confirmou a mudança: os ciclos da base pagos entre os dois renovam a extra.
+ */
+export const recurringRiders = funil.table(
+  'recurring_riders',
+  {
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    familyId: uuid('family_id').notNull(),
+    baseOrderId: uuid('base_order_id').notNull(),
+    baseComponentId: uuid('base_component_id').notNull(),
+    baseChargeId: uuid('base_charge_id').notNull(),
+    monthlyCents: integer('monthly_cents').notNull(),
+    state: text('state').$type<RecurringRiderState>().notNull(),
+    joinedAt: timestamp('joined_at', { withTimezone: true }),
+    leftAt: timestamp('left_at', { withTimezone: true }),
+    leaveRequestedAt: timestamp('leave_requested_at', { withTimezone: true }),
+    pendingChange: jsonb('pending_change').$type<{
+      key: string
+      direction: 'join' | 'leave'
+      amountCents: number
+      previousCents: number
+      itemName: string
+    } | null>(),
+    changeSeq: integer('change_seq').notNull().default(0),
+    note: text('note'),
+    attempts: integer('attempts').notNull().default(0),
+    retryAt: timestamp('retry_at', { withTimezone: true }),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.orderId, t.componentId], name: 'recurring_riders_pk' }),
+    index('recurring_riders_family_idx').on(t.familyId),
+    index('recurring_riders_base_order_idx').on(t.baseOrderId),
+    index('recurring_riders_base_charge_idx').on(t.baseChargeId),
+    index('recurring_riders_due_idx')
+      .on(t.retryAt)
+      .where(sql`${t.state} in ('joining', 'leaving')`),
+    check('recurring_riders_state_check', sql`${t.state} in (${sqlList(RECURRING_RIDER_STATES)})`),
+    check('recurring_riders_monthly_check', sql`${t.monthlyCents} > 0`),
+    check('recurring_riders_seq_check', sql`${t.changeSeq} >= 0 and ${t.attempts} >= 0`),
+    check(
+      'recurring_riders_joined_check',
+      sql`${t.state} not in ('active', 'leaving') or ${t.joinedAt} is not null`,
+    ),
+    check('recurring_riders_ended_check', sql`(${t.state} = 'ended') = (${t.leftAt} is not null)`),
+    check(
+      'recurring_riders_pending_check',
+      sql`${t.pendingChange} is null or (${t.state} in ('joining', 'leaving', 'review') and jsonb_typeof(${t.pendingChange}) = 'object')`,
+    ),
+  ],
+)
+
+/** Aceites financeiros INSERT-only (0040); retidos com a extra, sem fila ou executor paralelo. */
+export const riderReviewAcceptances = funil.table(
+  'rider_review_acceptances',
+  {
+    id: uuid('id').primaryKey(),
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    changeKey: text('change_key').notNull(),
+    action: text('action').$type<'rider-review-retry' | 'rider-review-end'>().notNull(),
+    actorAccountId: uuid('actor_account_id').notNull(),
+    actorRole: text('actor_role').$type<'admin' | 'superadmin'>().notNull(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }).notNull(),
+    command: jsonb('command')
+      .$type<FamilyRiderReviewRetryRequest | FamilyRiderReviewEndRequest>()
+      .notNull(),
+    financialCommand: jsonb('financial_command')
+      .$type<{
+        key: string
+        direction: 'join' | 'leave'
+        amountCents: number
+        previousCents: number
+        itemName: string
+      }>()
+      .notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'rider_review_acceptances_rider_fk',
+      columns: [t.orderId, t.componentId],
+      foreignColumns: [recurringRiders.orderId, recurringRiders.componentId],
+    }),
+    index('rider_review_acceptances_lookup_idx').on(
+      t.orderId,
+      t.componentId,
+      t.action,
+      t.acceptedAt,
+      t.id,
+    ),
+    check('rider_review_acceptances_role_check', sql`${t.actorRole} in ('admin','superadmin')`),
+    check(
+      'rider_review_acceptances_action_check',
+      sql`${t.action} in ('rider-review-retry','rider-review-end')`,
+    ),
+    check(
+      'rider_review_acceptances_command_check',
+      sql`jsonb_typeof(${t.command})='object' and (${t.command}->>'orderId') is not distinct from ${t.orderId}::text and (${t.command}->>'componentId') is not distinct from ${t.componentId}::text and (${t.command}->>'key') is not distinct from ${t.changeKey} and (${t.financialCommand}->>'key') is not distinct from ${t.changeKey}`,
+    ),
+  ],
+)
+
 export const schema = {
+  riderReviewAcceptances,
   familyOrders,
+  componentEarlyExits,
+  recurringRiders,
   purchasedComponents,
   componentAcceptances,
   orderCharges,
@@ -750,6 +1007,7 @@ export const schema = {
   orderCycles,
   fulfillmentOperations,
   annualRenewalNotices,
+  annualRenewalNoticeAttempts,
   memberCustomers,
   memberCheckouts,
   memberProductClaims,

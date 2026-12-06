@@ -9,8 +9,8 @@ import { MaterialsBlockView } from '@sistemazero/member-shell/components/materia
 import { MoldaBlockView } from '@sistemazero/member-shell/components/molda/molda-block'
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
+import { createAdultLessonDraftScope } from '@sistemazero/member-shell/lib/adult-lesson-draft-scope'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
-import { lessonDraftCloudFor } from '@sistemazero/member-shell/lib/lesson-draft-transport'
 import { loadPintaLessonDelivery } from '@sistemazero/member-shell/lib/pinta-lesson-document'
 import { lessonStudioProjectId } from '@sistemazero/member-shell/lib/studio-project-id'
 
@@ -23,7 +23,7 @@ import type {
   PintaBlock,
   StudioBlock,
 } from '@sistemazero/member-shell/lib/types'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { resumoDoDesenho } from './pinta-delivery-summary'
 
@@ -31,6 +31,7 @@ type Fixture = {
   slug: string
   lessonId: string
   viewerId: string
+  regularSessionId: string
   /** As aulas do curso (nos extras de várias aulas, abertos com `?curso=`). */
   lessons?: Record<string, string>
   /** O gabarito do bloco de Estúdio do curso (o projeto inteiro, com os blocos certos). */
@@ -88,6 +89,29 @@ function Blocks({ blocks }: { blocks: LessonBlockView[] }) {
 }
 
 function Aula({ fixture }: { fixture: Fixture }) {
+  const key = JSON.stringify([fixture.viewerId, fixture.regularSessionId, fixture.lessonId])
+  const owner = useRef<{
+    key: string
+    scope: ReturnType<typeof createAdultLessonDraftScope>
+  } | null>(null)
+  if (owner.current?.key !== key) {
+    void owner.current?.scope.close().catch(() => undefined)
+    owner.current = {
+      key,
+      scope: createAdultLessonDraftScope({
+        viewerId: fixture.viewerId,
+        sessionId: fixture.regularSessionId,
+        lessonId: fixture.lessonId,
+      }),
+    }
+  }
+  const scope = owner.current.scope
+  useLayoutEffect(
+    () => () => {
+      void scope.close().catch(() => undefined)
+    },
+    [scope],
+  )
   const [lesson, setLesson] = useState<LessonDetailView | null>(null)
   const [erro, setErro] = useState<string | null>(null)
   const carregar = useCallback(async () => {
@@ -108,14 +132,14 @@ function Aula({ fixture }: { fixture: Fixture }) {
       lessonId: fixture.lessonId,
       courseSlug: fixture.slug,
       viewerId: fixture.viewerId,
-      lessonDrafts: lessonDraftCloudFor(fixture.viewerId, 'adult'),
+      lessonDrafts: scope.cloud,
       viewerWatermark: null,
       initialPositionSeconds: null,
       refreshAfterLearning: () => void carregar(),
       refreshAfterQuiz: () => void carregar(),
       refreshAfterStudio: () => void carregar(),
     }),
-    [fixture, carregar],
+    [fixture, carregar, scope],
   )
   if (erro) return <p role="alert">{erro}</p>
   if (!lesson) return <p>Abrindo a aula…</p>

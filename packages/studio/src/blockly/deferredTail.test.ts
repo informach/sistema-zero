@@ -156,7 +156,8 @@ describe('o portão: nada muda nas aulas nem nos exemplos abaixo do limiar', () 
         buildWorkspaceStateFromIR(exemplo.ir, exemplo.workspaceOptions),
       )
     }
-    expect(conferidos).toBe(185)
+    // Inclui os seis exemplos oficiais de Jogo de Treino adicionados ao catálogo.
+    expect(conferidos).toBe(191)
     // Os que passam do limiar abrem pelo caminho novo: a igualdade do projeto gravado e do código
     // gerado com o caminho de antes está medida no navegador (`classico-em-escala.md`, etapa 3).
     expect(acima).toEqual(['game-2d: Reino Zero', 'núcleo: Reino Zero Ultra (na mão)'])

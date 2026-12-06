@@ -106,6 +106,11 @@ export interface LessonPlayerContextValue {
    */
   helpRouting?: boolean
   /**
+   * A origem do pedido quando a aula está aberta numa oficina ao vivo: o pedido vai à equipe do
+   * encontro (o servidor confere a vaga). Ausente = a parte da aula (`lesson_section`).
+   */
+  helpOrigin?: { kind: 'workshop_occurrence'; occurrenceId: string } | null
+  /**
    * `false` desenha os links do "Como fazer" (`/como-fazer/<slug>`) como TEXTO. A biblioteca de
    * ajuda é da área da criança: nos cursos para pais do Kids a sessão do responsável não a abre.
    * Ausente = link.

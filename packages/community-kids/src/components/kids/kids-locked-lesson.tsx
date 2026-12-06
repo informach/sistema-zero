@@ -13,7 +13,7 @@ export function KidsLockedLesson({
   courseHref = `/cursos/${encodeURIComponent(courseSlug)}`,
 }: {
   courseSlug: string
-  /** Onde fica o curso: a área da criança, ou `/pais/cursos/...` nos cursos para pais. */
+  /** Onde fica o curso (a página dele na área da criança). */
   courseHref?: string
 }) {
   return (

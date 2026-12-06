@@ -24,6 +24,7 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
   return [
     route('auth-family-list', 'GET', '/auth/families', 120),
     route('auth-family-create', 'POST', '/auth/families', 10),
+    route('auth-family-initial-prepare', 'POST', '/auth/families/initial', 10),
     route('auth-guarded-profile-list', 'GET', '/auth/parents/guarded-profiles', 120),
     route('auth-parent-learner-directory', 'GET', '/auth/parents/learners', 120),
     route('auth-parent-learner-directory-read', 'GET', '/auth/parents/learners/:id', 120),

@@ -4,6 +4,7 @@ import {
   CONTENT_ROLE_LABELS,
   type ContentRole,
   type ContentRolesView,
+  DEVICE_QUALIFICATION_CHECKS,
   EDITORIAL_KIND_LABELS,
   EDITORIAL_KINDS,
   EDITORIAL_STAGE_HINTS,
@@ -1017,45 +1018,54 @@ function ChecklistSection({
       setPending(null)
     }
   }
+  const devices = DEVICE_QUALIFICATION_CHECKS[item.kind] ?? []
+  const renderCheck = (check: (typeof list)[number], checkLocked: boolean) => {
+    const done = item.checks.find((mark) => mark.key === check.key)
+    const blocked = check.key === FINAL_REVIEW && !done ? finalBlock : null
+    const inputId = `conferencia-${check.key}`
+    return (
+      <li key={check.key} className="flex gap-3 rounded-md border border-border p-3 text-sm">
+        <input
+          id={inputId}
+          type="checkbox"
+          className="mt-1 size-4"
+          checked={Boolean(done)}
+          disabled={checkLocked || pending !== null || blocked !== null}
+          onChange={(e) => toggle(check.key, e.target.checked)}
+        />
+        <div className="space-y-1">
+          <label htmlFor={inputId} className="font-medium">
+            {check.label}
+          </label>
+          <p className="text-muted-foreground">{check.detail}</p>
+          {done ? (
+            <p className="text-xs text-muted-foreground">
+              Feito por {done.doneBy.name} em {new Date(done.doneAt).toLocaleDateString('pt-BR')}
+              {done.note ? `: ${done.note}` : ''}
+            </p>
+          ) : blocked ? (
+            <p className="text-xs text-muted-foreground">{blocked}</p>
+          ) : null}
+        </div>
+      </li>
+    )
+  }
   return (
     <section aria-labelledby="item-qualificacao" className="space-y-2">
       <h3 id="item-qualificacao" className="text-sm font-semibold">
         Qualificação ({qualificationLabel(item)})
       </h3>
-      <ul className="space-y-2">
-        {list.map((check) => {
-          const done = item.checks.find((mark) => mark.key === check.key)
-          const blocked = check.key === FINAL_REVIEW && !done ? finalBlock : null
-          const inputId = `conferencia-${check.key}`
-          return (
-            <li key={check.key} className="flex gap-3 rounded-md border border-border p-3 text-sm">
-              <input
-                id={inputId}
-                type="checkbox"
-                className="mt-1 size-4"
-                checked={Boolean(done)}
-                disabled={locked || pending !== null || blocked !== null}
-                onChange={(e) => toggle(check.key, e.target.checked)}
-              />
-              <div className="space-y-1">
-                <label htmlFor={inputId} className="font-medium">
-                  {check.label}
-                </label>
-                <p className="text-muted-foreground">{check.detail}</p>
-                {done ? (
-                  <p className="text-xs text-muted-foreground">
-                    Feito por {done.doneBy.name} em{' '}
-                    {new Date(done.doneAt).toLocaleDateString('pt-BR')}
-                    {done.note ? `: ${done.note}` : ''}
-                  </p>
-                ) : blocked ? (
-                  <p className="text-xs text-muted-foreground">{blocked}</p>
-                ) : null}
-              </div>
-            </li>
-          )
-        })}
-      </ul>
+      <ul className="space-y-2">{list.map((check) => renderCheck(check, locked))}</ul>
+      {devices.length ? (
+        <>
+          <h4 className="pt-2 text-sm font-semibold">Aparelhos para a oficina presencial</h4>
+          <p className="text-xs text-muted-foreground">
+            Fora da lista da publicação. A turma presencial (tablet primeiro) só nasce com cada
+            ferramenta usada pelo curso testada no tablet; dá para marcar depois de publicado.
+          </p>
+          <ul className="space-y-2">{devices.map((check) => renderCheck(check, false))}</ul>
+        </>
+      ) : null}
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {error}

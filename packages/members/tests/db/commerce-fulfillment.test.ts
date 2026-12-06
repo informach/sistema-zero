@@ -4,6 +4,7 @@ import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/fam
 import {
   familyGraceAccessEnd,
   PurchasedOfferComponentSchema,
+  riderCycleComponent,
 } from '@sistemazero/core/family-commerce'
 import { and, eq, sql } from 'drizzle-orm'
 import type { z } from 'zod'
@@ -1072,6 +1073,307 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .where(eq(purchaseSourcePeriods.operationId, single.operationId)),
       ).toHaveLength(0)
     }, 30_000)
+    test('proposta Família: saída antecipada do anual encerra base e extras na data; extra sozinha não arrasta a base', async () => {
+      const annualEnd = '2027-12-01T12:05:00.000Z'
+      const plan = component({
+        description: 'Assinatura familiar por 12 meses',
+        duration: { kind: 'calendar_months', months: 12 },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      const base = command(plan, { period: { startsAt: fundedAt, endsAt: annualEnd } })
+      if (base.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      await service.fulfill(base)
+      const baseId = purchaseSourceId(base.orderId, plan.id)
+      const extraStart = '2026-12-01T12:05:30.000Z'
+      const extra = (n: number) =>
+        component({
+          description: `Criança extra anual ${n}`,
+          grossCents: 53900,
+          discountCents: 0,
+          netCents: 53900,
+          delivery: {
+            kind: 'family_profile_extension',
+            parent: {
+              kind: 'existing_family_license',
+              licenseId: baseId,
+              expectedLicenseVersion: 1,
+            },
+            additionalProfiles: 1,
+            allocation: { kind: 'pending_selection' },
+          },
+          duration: {
+            kind: 'co_termed',
+            parentComponentId: baseId,
+            parentContractVersion: 1,
+            endsAt: annualEnd,
+          },
+          billingAgreementRef: null,
+          autoRenew: false,
+        })
+      const deliverExtra = async (n: number) => {
+        const item = extra(n)
+        const delivered = command(item, {
+          beneficiary: base.beneficiary,
+          fundedAt: extraStart,
+          period: { startsAt: extraStart, endsAt: annualEnd },
+        })
+        expect(await service.fulfill(delivered)).toMatchObject({ status: 'completed' })
+        return { orderId: delivered.orderId, componentId: item.id }
+      }
+      const first = await deliverExtra(1)
+      const second = await deliverExtra(2)
+      const firstId = purchaseSourceId(first.orderId, first.componentId)
+      const secondId = purchaseSourceId(second.orderId, second.componentId)
+      const exitAt = '2026-12-01T12:06:00.000Z'
+      const ends = async (orderId: string, componentId: string) =>
+        (await grantsOf(orderId, componentId))
+          .filter((grant) => grant.status === 'active')
+          .map((grant) => grant.endsAt?.toISOString())
+
+      // Prova do motor legado V1 diretamente no repositório; a rota atual exige intenção V2.
+      const endLegacy = (
+        command: Parameters<DrizzlePurchaseFulfillmentRepository['endLicenseEarly']>[0],
+      ) =>
+        new DrizzlePurchaseFulfillmentRepository(database.connection.db).endLicenseEarly(
+          command,
+          new Date('2026-12-01T12:06:00.000Z'),
+        )
+      // Retirar só a primeira extra: a base e a outra extra continuam.
+      const onlyExtra = { operationId: randomUUID(), ...first, endsAt: exitAt }
+      const extraReceipt = await endLegacy(onlyExtra)
+      expect(extraReceipt).toEqual({
+        status: 'completed',
+        operationId: onlyExtra.operationId,
+        endsAt: exitAt,
+        sources: [
+          {
+            id: firstId,
+            version: 2,
+            role: 'extra',
+            purchasedStart: extraStart,
+            purchasedEnd: annualEnd,
+          },
+        ],
+      })
+      expect(new Set(await ends(first.orderId, first.componentId))).toEqual(new Set([exitAt]))
+      expect(new Set(await ends(base.orderId, plan.id))).toEqual(new Set([annualEnd]))
+      expect(new Set(await ends(second.orderId, second.componentId))).toEqual(new Set([annualEnd]))
+      // A mesma operação repete o recibo; a mesma operação com outro comando é recusada.
+      expect(await endLegacy(onlyExtra)).toEqual(extraReceipt)
+      expect(await failure(endLegacy({ ...onlyExtra, endsAt: annualEnd }))).toBe(
+        'Esta operação já foi usada com outro comando.',
+      )
+      // Saída da base: encerra a base e a extra que ainda vale, com o período comprado de cada uma.
+      const exit = {
+        operationId: randomUUID(),
+        orderId: base.orderId,
+        componentId: plan.id,
+        endsAt: exitAt,
+      }
+      expect(await endLegacy(exit)).toEqual({
+        status: 'completed',
+        operationId: exit.operationId,
+        endsAt: exitAt,
+        sources: [
+          {
+            id: baseId,
+            version: 2,
+            role: 'base',
+            purchasedStart: fundedAt,
+            purchasedEnd: annualEnd,
+          },
+          {
+            id: secondId,
+            version: 2,
+            role: 'extra',
+            purchasedStart: extraStart,
+            purchasedEnd: annualEnd,
+          },
+        ],
+      })
+      expect(new Set(await ends(base.orderId, plan.id))).toEqual(new Set([exitAt]))
+      expect(new Set(await ends(second.orderId, second.componentId))).toEqual(new Set([exitAt]))
+      const [period] = await database.connection.db
+        .select()
+        .from(purchaseSourcePeriods)
+        .where(eq(purchaseSourcePeriods.sourceId, baseId))
+      expect(period?.periodEndsAt.toISOString()).toBe(exitAt)
+      // A base já encerrada não sai de novo; a cobertura não a mostra como vigente.
+      expect(await endLegacy({ ...exit, operationId: randomUUID() })).toMatchObject({
+        status: 'not_active',
+      })
+      const coverage = new DrizzleFamilyCommerceCoverageRepository(database.connection.db)
+      const after = await coverage.read(
+        {
+          familyId: base.beneficiary.familyId,
+          familyVersion: 1,
+          legacyAccountIds: [],
+          profileIds: [],
+        },
+        new Date('2026-12-02T12:00:00.000Z'),
+        () => {},
+      )
+      expect(after.activeFamilyPlan).toBeNull()
+      // Retroativa é recusada; mensal não sai assim (cancela a renovação).
+      expect(
+        await failure(
+          endLegacy({
+            ...exit,
+            operationId: randomUUID(),
+            endsAt: '2026-12-01T11:00:00.000Z',
+          }),
+        ),
+      ).toBe('A saída antecipada não pode ser retroativa.')
+      const monthly = component({})
+      const monthlyBase = command(monthly)
+      await service.fulfill(monthlyBase)
+      expect(
+        await endLegacy({
+          operationId: randomUUID(),
+          orderId: monthlyBase.orderId,
+          componentId: monthly.id,
+          endsAt: exitAt,
+        }),
+      ).toMatchObject({
+        status: 'not_active',
+        reason: 'Assinatura mensal não tem saída antecipada: cancele a renovação.',
+      })
+    }, 30_000)
+
+    test('proposta Família: a extra na mensalidade renova com a base, mesma fonte e mesma criança', async () => {
+      const plan = component({})
+      const base = command(plan)
+      if (base.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      await service.fulfill(base)
+      const baseId = purchaseSourceId(base.orderId, plan.id)
+      const january = '2027-01-01T12:05:00.000Z'
+      const february = '2027-02-01T12:05:00.000Z'
+      const march = '2027-03-01T12:05:00.000Z'
+      const extraStart = '2026-12-15T12:00:00.000Z'
+      const profile = randomUUID()
+      const extra = component({
+        description: 'Criança extra mensal',
+        grossCents: 4990,
+        discountCents: 2738,
+        netCents: 2252,
+        delivery: {
+          kind: 'family_profile_extension',
+          parent: { kind: 'existing_family_license', licenseId: baseId, expectedLicenseVersion: 1 },
+          additionalProfiles: 1,
+          allocation: { kind: 'selected_profiles', profileIds: [profile] },
+        },
+        duration: {
+          kind: 'co_termed',
+          parentComponentId: baseId,
+          parentContractVersion: 1,
+          endsAt: january,
+        },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      const first = command(extra, {
+        beneficiary: base.beneficiary,
+        fundedAt: extraStart,
+        period: { startsAt: extraStart, endsAt: january },
+      })
+      expect(await service.fulfill(first)).toMatchObject({ status: 'completed' })
+      const extraId = purchaseSourceId(first.orderId, extra.id)
+      // A extra que segue na mensalidade: a geração seguinte da mesma fonte, depois da base.
+      const cycle = (
+        generation: number,
+        licenseVersion: number,
+        startsAt: string,
+        endsAt: string,
+      ) =>
+        command(riderCycleComponent(extra, { licenseVersion, periodEndsAt: endsAt }), {
+          orderId: first.orderId,
+          beneficiary: base.beneficiary,
+          generation,
+          fundedAt: startsAt,
+          period: { startsAt, endsAt },
+        })
+      // Antes de a base renovar, não há período da base para a extra acompanhar.
+      expect(await service.fulfill(cycle(2, 1, january, february))).toMatchObject({
+        status: 'needs_review',
+        reason: 'A criança extra não termina junto com o período atual da base.',
+      })
+      const renewed = await service.fulfill({
+        ...base,
+        operationId: randomUUID(),
+        generation: 2,
+        period: { startsAt: january, endsAt: february },
+      })
+      expect(renewed).toMatchObject({ status: 'completed', source: { id: baseId, version: 2 } })
+      // Versão antiga da base (cotação de antes da renovação) vai para revisão.
+      expect(await service.fulfill(cycle(2, 1, january, february))).toMatchObject({
+        status: 'needs_review',
+        reason: 'O plano da família mudou desde a cotação; a entrega precisa de revisão.',
+      })
+      const second = cycle(2, 2, january, february)
+      const receipt = await service.fulfill(second)
+      expect(receipt).toMatchObject({
+        status: 'completed',
+        source: { id: extraId, version: 2 },
+        allocationIds: [],
+      })
+      expect(await service.fulfill(second)).toEqual(receipt)
+      const active = (await grantsOf(first.orderId, extra.id)).filter(
+        (grant) => grant.status === 'active',
+      )
+      expect(active.map((grant) => grant.endsAt?.toISOString())).toEqual([
+        familyGraceAccessEnd(february),
+        familyGraceAccessEnd(february),
+      ])
+      // A criança escolhida na compra continua na vaga, sem outra alocação.
+      const allocations = await database.connection.db
+        .select()
+        .from(profileAllocations)
+        .where(eq(profileAllocations.sourceId, extraId))
+      expect(allocations.filter((row) => row.state === 'active')).toMatchObject([
+        { profileId: profile },
+      ])
+      const periods = await database.connection.db
+        .select()
+        .from(purchaseSourcePeriods)
+        .where(eq(purchaseSourcePeriods.sourceId, extraId))
+      expect(
+        periods
+          .map((row) => [row.periodStartsAt.toISOString(), row.periodEndsAt.toISOString()])
+          .sort(),
+      ).toEqual([
+        [extraStart, january],
+        [january, february],
+      ])
+      expect(periods.every((row) => row.baseSourceId === baseId)).toBe(true)
+      // No período novo a família tem uma extra, não duas.
+      const coverage = new DrizzleFamilyCommerceCoverageRepository(database.connection.db)
+      const scope = {
+        familyId: base.beneficiary.familyId,
+        familyVersion: 1,
+        legacyAccountIds: [],
+        profileIds: [],
+      }
+      const during = await coverage.read(scope, new Date('2027-01-15T12:00:00.000Z'), () => {})
+      expect(during.activeFamilyPlan?.base).toMatchObject({
+        licenseId: baseId,
+        licenseVersion: 2,
+        periodEnd: february,
+        extraProfiles: 1,
+      })
+      // O período seguinte segue o mesmo caminho: primeiro a base, depois a extra.
+      await service.fulfill({
+        ...base,
+        operationId: randomUUID(),
+        generation: 3,
+        period: { startsAt: february, endsAt: march },
+      })
+      expect(await service.fulfill(cycle(3, 3, february, march))).toMatchObject({
+        status: 'completed',
+        source: { id: extraId, version: 3 },
+      })
+    }, 30_000)
+
     test('proposta Família: renovação do plano de 12 meses começa no fim do atual, uma vez só', async () => {
       const annual = (patch: Partial<ComponentInput> = {}) =>
         component({

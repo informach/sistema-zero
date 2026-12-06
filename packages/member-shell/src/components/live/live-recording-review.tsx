@@ -16,6 +16,7 @@ import {
   Hourglass,
   LoaderCircle,
   Radio,
+  Trash2,
 } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { liveDate, liveRequest } from '../../lib/live/client'
@@ -38,6 +39,7 @@ export type RecordingStatusKey =
   | 'failed'
   | 'unavailable'
   | 'empty'
+  | 'purged'
 
 export interface RecordingStatusView {
   key: RecordingStatusKey
@@ -107,6 +109,14 @@ export function recordingStatusView(
         nextStep:
           'Continue o encontro normalmente. Se a gravação não voltar, avise a equipe técnica ao terminar.',
       }
+    case 'purged':
+      return {
+        key: 'purged',
+        label: 'Gravação apagada',
+        description:
+          'O prazo da gravação terminou e os arquivos foram apagados, como a turma autorizou.',
+        nextStep: null,
+      }
     case 'empty':
       return {
         key: 'empty',
@@ -151,6 +161,7 @@ const STATUS_ICON = {
   failed: CircleAlert,
   unavailable: CircleAlert,
   empty: Film,
+  purged: Trash2,
 } as const
 
 /** A gravação do encontro atual vem também da própria ocorrência, para nunca sumir da vista. */

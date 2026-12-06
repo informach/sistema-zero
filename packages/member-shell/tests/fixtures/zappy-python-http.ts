@@ -1,5 +1,6 @@
 import { spyOn } from 'bun:test'
 import assert from 'node:assert/strict'
+import { isAiCall } from '../support/ai-service'
 import { pythonZappyFixture } from './zappy-python'
 
 // Native Fetch realm: the UI suite uses HappyDOM Response, which Bun.serve cannot send.
@@ -40,7 +41,7 @@ const modelAborted = Promise.withResolvers<void>()
 const modelFetch = Object.assign(
   async (_url: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
     modelRequests++
-    assert.ok(String(_url).startsWith('https://openrouter.ai/'))
+    assert.ok(isAiCall(_url, '/ai/internal/complete'))
     const signal = init?.signal
     assert.ok(signal)
     modelStarted.resolve()

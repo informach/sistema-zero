@@ -1,5 +1,9 @@
 import { ActivityLibraryCommercialSearchSchema } from '@sistemazero/core/activity-library'
 import {
+  FamilyLibraryOfferLookupRequestSchema,
+  FamilyLibraryOfferPageQuerySchema,
+} from '@sistemazero/core/commerce/family-order'
+import {
   FamilyPricingStateRequestSchema,
   PrepareFamilyCatalogCommandSchema,
 } from '@sistemazero/core/family-commerce'
@@ -88,5 +92,18 @@ export class FamilyPricingService {
   }
   claim(input: unknown) {
     return this.quotes.claim(input)
+  }
+  /** A vitrine das bibliotecas avulsas para o checkout interno (o funil esconde de quem assina). */
+  libraryOffers(input: unknown = {}) {
+    return this.repository.libraryOffers(
+      parseCommand(FamilyLibraryOfferPageQuerySchema, input),
+      this.clock(),
+    )
+  }
+  libraryOffer(input: unknown) {
+    return this.repository.libraryOffer(
+      parseCommand(FamilyLibraryOfferLookupRequestSchema, input),
+      this.clock(),
+    )
   }
 }

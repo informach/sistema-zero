@@ -238,6 +238,12 @@ const EnvSchema = z
       (value) => (value === '' ? undefined : value),
       z.string().min(1).max(63).optional(),
     ),
+    // O mesmo token do Admin: apaga do Vimeo a gravação publicada quando o prazo da política
+    // termina. Vazio = ausente (os arquivos do armazenamento saem e o Vimeo fica pendente).
+    VIMEO_ACCESS_TOKEN: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      z.string().min(16).optional(),
+    ),
     AUTH_INTERNAL_TOKEN: z
       .string()
       .min(16, 'AUTH_INTERNAL_TOKEN deve ter ao menos 16 caracteres')

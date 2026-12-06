@@ -1,4 +1,8 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
+import type {
+  FamilyLibraryOfferLookupRequest,
+  FamilyLibraryOfferPageQuery,
+} from '@sistemazero/core/commerce/family-order'
 import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 
@@ -222,7 +226,10 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       ms,
     )
     try {
-      const res = await doFetch(url, { ...init, signal: controller.signal })
+      const res = await doFetch(url, {
+        ...init,
+        signal: init.signal ? AbortSignal.any([controller.signal, init.signal]) : controller.signal,
+      })
       return { status: res.status, body: await readBody(res) }
     } catch (err) {
       const timedOut = err instanceof DOMException && err.name === 'TimeoutError'
@@ -354,6 +361,29 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       )
     },
 
+    /**
+     * POST /catalog/internal/family-prices/libraries — bounded page/filter/cursor in the
+     * HMAC-signed body. Read-only, private and uncached; no legacy GET query channel.
+     */
+    async familyLibraryOffers(input: FamilyLibraryOfferPageQuery): Promise<GatewayResult> {
+      const path = '/catalog/internal/family-prices/libraries'
+      const body = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', cache: 'no-store', headers: buildHeaders('POST', path, body), body },
+        timeoutMs,
+      )
+    },
+    async familyLibraryOffer(input: FamilyLibraryOfferLookupRequest): Promise<GatewayResult> {
+      const path = '/catalog/internal/family-prices/libraries/lookup',
+        body = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', cache: 'no-store', headers: buildHeaders('POST', path, body), body },
+        timeoutMs,
+      )
+    },
+
     /** POST /catalog/offers/:slug/quote — preço autoritativo com cupom opcional. Rota pública. */
     async quoteOffer(slug: string, couponCode?: string): Promise<GatewayResult> {
       const rawBody = JSON.stringify(couponCode ? { couponCode } : {})
@@ -458,16 +488,20 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       path: string,
       input: unknown,
       idempotencyKey?: string,
+      controls?: { signal?: AbortSignal; timeoutMs?: number; redirect?: 'error' },
     ): Promise<GatewayResult> {
       const rawBody = JSON.stringify(input)
       return requestJson(
         `${opts.baseUrl}${path}`,
         {
           method: 'POST',
+          ...(controls?.signal ? { signal: controls.signal } : {}),
+          ...(controls?.redirect ? { redirect: controls.redirect } : {}),
+          cache: 'no-store',
           headers: buildHeaders('POST', path, rawBody, idempotencyKey),
           body: rawBody,
         },
-        timeoutMs,
+        controls?.timeoutMs ?? timeoutMs,
       )
     },
 

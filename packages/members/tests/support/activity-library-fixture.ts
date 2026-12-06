@@ -68,6 +68,13 @@ export function activityLibraryFixture(
       prerequisites: [],
       supports: ['Dividir a regra em duas partes.'],
       alternatives: ['Retomar o mesmo projeto depois.'],
+      studioObjectives: [
+        {
+          id: 'inicio',
+          label: 'O jogo tem o bloco de início.',
+          rule: { type: 'usesBlock', blockType: 'sz_frame_start' },
+        },
+      ],
       steps: [
         {
           id: projectStepId,
@@ -113,7 +120,7 @@ export function activityLibraryFixture(
           verification: 'native_check',
           scope: 'artifact',
           requiresAuthorialChange: true,
-          ruleRef: 'p110-rule',
+          ruleRef: 'studio-objective:inicio',
         },
       ],
       skillsPracticed: ['p110-skill'],

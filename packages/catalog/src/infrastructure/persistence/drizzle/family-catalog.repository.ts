@@ -4,6 +4,7 @@ import {
 } from '@sistemazero/core/activity-library'
 import {
   FamilyCatalogPreparationSchema,
+  familyOfferSlug,
   type PrepareFamilyCatalogCommand,
   PrepareFamilyCatalogCommandSchema,
 } from '@sistemazero/core/family-commerce'
@@ -174,7 +175,7 @@ export async function prepareFamilyCatalog(
             id: newId(),
             productId: productRef.id,
             code: Sku.create(entry.code),
-            slug: Slug.create(`family-v2-${entry.code.replaceAll('_', '-')}`),
+            slug: Slug.create(familyOfferSlug(entry.code)),
             name: entry.name,
             priceCents: entry.priceCents,
             pricingMode: entry.pricingMode,

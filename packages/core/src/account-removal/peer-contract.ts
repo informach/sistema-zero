@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { DemoPrivateCleanupReceiptSchema } from '../activity-demo-private'
 import { InstantSchema, Sha256Schema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 import { AdultRemovalPurposeRequestSchema } from './purpose'
@@ -36,6 +37,7 @@ export const AdultRemovalPeerRecordSchema = z.strictObject({
   deleted: CountsSchema,
   /** Linhas ainda do alvo que a regra não apaga sozinha (arquivos, histórico controlado). */
   retained: CountsSchema,
+  privateCleanup: DemoPrivateCleanupReceiptSchema.optional(),
 })
 export type AdultRemovalPeerRecord = z.infer<typeof AdultRemovalPeerRecordSchema>
 
@@ -50,6 +52,7 @@ export const AdultRemovalPeerReceiptSchema = z.strictObject({
   completedAt: InstantSchema,
   deleted: CountsSchema,
   retained: CountsSchema,
+  privateCleanup: DemoPrivateCleanupReceiptSchema.optional(),
 })
 export type AdultRemovalPeerReceipt = z.infer<typeof AdultRemovalPeerReceiptSchema>
 

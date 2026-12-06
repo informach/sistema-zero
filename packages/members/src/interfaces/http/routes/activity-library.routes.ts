@@ -1,4 +1,5 @@
 import {
+  ACTIVITY_AUTHORING_CURSOR_MAX_CHARS,
   ACTIVITY_MATERIAL_CONFIRM_CONSUMER,
   ActivityLibraryCommercialQuerySchema,
   ActivityLibraryCommercialSearchSchema,
@@ -75,6 +76,15 @@ const DraftParams = t.Object({ draftId: Uuid })
 const PreviewParams = t.Object({ previewId: Uuid })
 const ActivityParams = t.Object({ activityId: Uuid })
 const RevisionParams = t.Object({ revisionId: Uuid })
+// Keep the opaque JSON cursor a string; Elysia's Standard Schema coercion would decode it early.
+// The application validates the bounded numeric query and exact cursor with the Core schema.
+const AuthoringPageQuery = t.Object(
+  {
+    limit: t.Optional(t.String({ maxLength: 3 })),
+    after: t.Optional(t.String({ minLength: 1, maxLength: ACTIVITY_AUTHORING_CURSOR_MAX_CHARS })),
+  },
+  { additionalProperties: false },
+)
 
 /**
  * Autoria das bibliotecas de atividades (P1-10), pela borda com JWT da equipe e o token interno
@@ -95,10 +105,14 @@ export function activityLibraryAdminRoutes(deps: {
     .onBeforeHandle(({ headers }) => {
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
     })
-    .get('/activity-libraries', ({ headers }) => {
-      read(headers)
-      return libraries.list()
-    })
+    .get(
+      '/activity-libraries',
+      ({ headers, request }) => {
+        read(headers)
+        return libraries.list(Object.fromEntries(new URL(request.url).searchParams))
+      },
+      { query: AuthoringPageQuery },
+    )
     .post('/activity-libraries', ({ headers, body }) => libraries.create(write(headers), body), {
       body: CreateActivityLibraryCommandSchema,
     })
@@ -130,16 +144,31 @@ export function activityLibraryAdminRoutes(deps: {
     )
     .get(
       '/activity-libraries/:libraryId/activities',
+      ({ headers, params, request }) => {
+        read(headers)
+        return authoring.listActivities(
+          params.libraryId,
+          Object.fromEntries(new URL(request.url).searchParams),
+        )
+      },
+      { params: LibraryParams, query: AuthoringPageQuery },
+    )
+    .get(
+      '/activity-libraries/:libraryId/activities/:activityId',
       ({ headers, params }) => {
         read(headers)
-        return authoring.listActivities(params.libraryId)
+        return authoring.getActivitySummary(params.libraryId, params.activityId)
       },
-      { params: LibraryParams },
+      { params: t.Object({ libraryId: Uuid, activityId: Uuid }) },
     )
-    .get('/activity-materials', ({ headers }) => {
-      read(headers)
-      return authoring.listMaterials()
-    })
+    .get(
+      '/activity-materials',
+      ({ headers, request }) => {
+        read(headers)
+        return authoring.listMaterials(Object.fromEntries(new URL(request.url).searchParams))
+      },
+      { query: AuthoringPageQuery },
+    )
     .post(
       '/activity-materials/reserve',
       ({ headers, body }) => authoring.reserveMaterial(write(headers), body),

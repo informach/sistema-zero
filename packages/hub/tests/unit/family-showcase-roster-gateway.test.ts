@@ -1,61 +1,140 @@
 import { expect, test } from 'bun:test'
-import { createFamilyShowcaseRosterHttpGateway } from '../../src/infrastructure/gateways/family-showcase-roster-http.gateway'
+import { randomUUID } from 'node:crypto'
+import { AdultAuthorNames } from '../../src/application/adult-author-names'
+import { FamilyShowcaseService } from '../../src/application/showcase/family-showcase.service'
+import { FamilyShowcaseReadContext } from '../../src/domain/showcase/family-showcase-read-context'
+import { createFamilyShowcaseRosterV2HttpGateway } from '../../src/infrastructure/gateways/family-showcase-roster-v2-http.gateway'
+import { adultSubject, familyRosterFrame } from '../support/family-showcase-v2-fixture'
 
-const viewer = '11111111-1111-4111-8111-111111111111'
-const session = '22222222-2222-4222-8222-222222222222'
-const child = '33333333-3333-4333-8333-333333333333'
-
-function gateway(respond: () => Response) {
-  const seen: { url: string; init: RequestInit }[] = []
-  const source = createFamilyShowcaseRosterHttpGateway({
-    baseUrl: 'http://auth.internal:3002',
-    internalToken: 'token-interno-de-teste',
-    timeoutMs: 1000,
-    fetchImpl: async (url, init) => {
-      seen.push({ url: url.toString(), init })
-      return respond()
+const actor = {
+  userId: randomUUID(),
+  sessionId: randomUUID(),
+  sessionExpiresAt: '2099-01-01T00:00:00.000Z',
+}
+test('V2 usa prazo original, token, consumidor fechado e redirect:error, nunca V1', async () => {
+  let observed: RequestInit | undefined
+  const source = createFamilyShowcaseRosterV2HttpGateway({
+    baseUrl: 'http://auth.test',
+    internalToken: 'synthetic',
+    timeoutMs: 5000,
+    async fetchImpl(url, init) {
+      observed = init
+      expect(url.pathname).toBe('/auth/internal/family-showcase-roster/v2')
+      return Response.json(
+        familyRosterFrame(JSON.parse(String(init.body)), [adultSubject(actor.userId)]),
+      )
     },
   })
-  return { source, seen }
-}
-
-test('chama o Auth com o ator e o token interno e devolve o roster do contrato', async () => {
-  const roster = { viewerId: viewer, adults: [viewer], children: [child] }
-  const { source, seen } = gateway(() => Response.json(roster))
-  expect(await source.read({ userId: viewer, sessionId: session })).toEqual(roster)
-  expect(seen).toHaveLength(1)
-  expect(seen[0]?.url).toBe('http://auth.internal:3002/auth/internal/family-showcase-roster')
-  expect(seen[0]?.init.method).toBe('POST')
-  expect(seen[0]?.init.redirect).toBe('error')
-  expect((seen[0]?.init.headers as Record<string, string>)['x-internal-token']).toBe(
-    'token-interno-de-teste',
-  )
-  expect(JSON.parse(String(seen[0]?.init.body))).toEqual({
-    actor: { userId: viewer, sessionId: session },
+  const ctx = await FamilyShowcaseReadContext.capture(actor, source)
+  expect(ctx.viewerId).toBe(actor.userId)
+  expect(observed?.redirect).toBe('error')
+  expect(observed?.cache).toBe('no-store')
+  expect(observed?.headers).toMatchObject({
+    'x-internal-token': 'synthetic',
+    'x-consumer-id': 'hub',
   })
 })
-
-test('status, contrato ou outro viewer lançam (a rota vira 503)', async () => {
-  const actor = { userId: viewer, sessionId: session }
+test('nega echo divergente e prazo excedido durante rede', async () => {
   await expect(
-    gateway(() => new Response('{}', { status: 404 })).source.read(actor),
-  ).rejects.toThrow()
-  await expect(
-    gateway(() => Response.json({ viewerId: viewer, adults: [], children: [] })).source.read(actor),
-  ).rejects.toThrow()
-  await expect(
-    gateway(() => Response.json({ viewerId: child, adults: [child], children: [] })).source.read(
-      actor,
-    ),
-  ).rejects.toThrow()
-})
-
-test('recusa base que não é http(s)', () => {
-  expect(() =>
-    createFamilyShowcaseRosterHttpGateway({
-      baseUrl: 'file:///etc',
-      internalToken: 'x',
-      timeoutMs: 1,
+    FamilyShowcaseReadContext.capture(actor, {
+      async read(request) {
+        return familyRosterFrame({ ...request, operationId: randomUUID() }, [
+          adultSubject(actor.userId),
+        ])
+      },
     }),
-  ).toThrow()
+  ).rejects.toMatchObject({ code: 'ACCESS_UNAVAILABLE' })
+  let at = Date.now()
+  const start = at
+  await expect(
+    FamilyShowcaseReadContext.capture(
+      actor,
+      {
+        async read(request) {
+          at = start + 2000
+          return familyRosterFrame(request, [adultSubject(actor.userId)])
+        },
+      },
+      () => new Date(at),
+    ),
+  ).rejects.toMatchObject({ code: 'ACCESS_UNAVAILABLE' })
+})
+test('observador rejeita regressão, NaN e mutação do frame, inclusive após captura', async () => {
+  let at = Date.now()
+  const start = at
+  const ctx = await FamilyShowcaseReadContext.capture(
+    actor,
+    {
+      async read(request) {
+        return familyRosterFrame(request, [adultSubject(actor.userId)])
+      },
+    },
+    () => new Date(at),
+  )
+  ctx.frame.request.actor.userId = randomUUID()
+  expect(() => ctx.assertCurrent()).toThrow()
+  at = start - 1
+  expect(() => ctx.assertCurrent()).toThrow()
+  at = Number.NaN
+  expect(() => ctx.assertCurrent()).toThrow()
+})
+test('prazo expira na projeção de nomes: nenhum DTO parcial sai', async () => {
+  let at = Date.now()
+  const start = at
+  const service = new FamilyShowcaseService({
+    clock: () => new Date(at),
+    roster: {
+      async read(request) {
+        return familyRosterFrame(request, [adultSubject(actor.userId)])
+      },
+    },
+    threads: {
+      async listFamilyShowcase() {
+        return {
+          items: [
+            {
+              threadId: randomUUID(),
+              authorId: actor.userId,
+              authorKind: 'adult',
+              title: 'Jogo',
+              playId: randomUUID(),
+              coverImageUrl: null,
+              createdAt: new Date(start),
+            },
+          ],
+          hasMore: false,
+          nextCursor: null,
+        }
+      },
+    },
+    adultNames: new AdultAuthorNames({
+      async read() {
+        at = start + 2000
+        return new Map()
+      },
+    }),
+    members: {},
+  })
+  await expect(service.execute(actor)).rejects.toMatchObject({ code: 'ACCESS_UNAVAILABLE' })
+})
+test('fonte ausente, 404 V2 e hash inválido não voltam a V1/lista vazia', async () => {
+  const source = createFamilyShowcaseRosterV2HttpGateway({
+    baseUrl: 'http://auth.test',
+    internalToken: 'synthetic',
+    timeoutMs: 2000,
+    fetchImpl: async () => new Response('{}', { status: 404 }),
+  })
+  await expect(FamilyShowcaseReadContext.capture(actor, source)).rejects.toMatchObject({
+    code: 'ACCESS_UNAVAILABLE',
+  })
+  await expect(
+    FamilyShowcaseReadContext.capture(actor, {
+      async read(request) {
+        return {
+          ...familyRosterFrame(request, [adultSubject(actor.userId)]),
+          snapshotHash: 'a'.repeat(64),
+        }
+      },
+    }),
+  ).rejects.toMatchObject({ code: 'ACCESS_UNAVAILABLE' })
 })

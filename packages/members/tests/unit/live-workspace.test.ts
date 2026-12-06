@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { liveRevisionWrittenWithHelp } from '@sistemazero/core/live'
 import { studioSourceAtPath, studioSourceSha256 } from '@sistemazero/core/studio/code-anchor'
 import {
   studioProjectContinuityIssue,
@@ -453,6 +454,25 @@ function setup(
   }
 }
 
+describe('escopo da educadora no projeto (Etapa 4, decisão 11)', () => {
+  test('quem só conduz não pede para ajudar; com a ação "ajudar", pede', async () => {
+    const { service, child, teacher, context } = setup()
+    const opened = await service.openForBlock(child, ids.session, ids.block, ids.child)
+    ;(context.aggregate.cohort as { educatorScopes?: unknown }).educatorScopes = {
+      [ids.teacher]: { role: 'professor', actions: ['conduct'], validUntil: null },
+    }
+    await expect(service.requestAssistance(teacher, opened.id)).rejects.toBeInstanceOf(
+      LiveAccessError,
+    )
+    ;(context.aggregate.cohort as { educatorScopes?: unknown }).educatorScopes = {
+      [ids.teacher]: { role: 'monitor', actions: ['assist'], validUntil: null },
+    }
+    expect((await service.requestAssistance(teacher, opened.id)).assistance?.status).toBe(
+      'requested',
+    )
+  })
+})
+
 describe('live project writer ownership', () => {
   test('declining a pending request preserves the child writer and pending commit epoch', async () => {
     const { service, child, teacher } = setup()
@@ -706,6 +726,39 @@ describe('live project writer ownership', () => {
     workspace = await service.acknowledgeReturn(child, workspace.id, workspace.revision, ids.device)
     expect(workspace.writerId).toBe(ids.child)
     expect(workspace.assistance).toBeNull()
+    // A ajuda fica registrada: quem operou, entre quais versões e como terminou (decisão 13).
+    expect(workspace.assistanceLog).toEqual([
+      expect.objectContaining({
+        teacherId: ids.teacher,
+        fromRevision: 1,
+        toRevision: workspace.revision,
+        outcome: 'returned',
+        acceptedAt: expect.any(String),
+      }),
+    ])
+    const [record] = workspace.assistanceLog!
+    expect(liveRevisionWrittenWithHelp(workspace.assistanceLog, workspace.revision)?.id).toBe(
+      record!.id,
+    )
+    expect(liveRevisionWrittenWithHelp(workspace.assistanceLog, 1)).toBeNull()
+  })
+  test('pedido recusado não entra no histórico; ajuda retomada pela criança entra', async () => {
+    const { service, child, teacher } = setup()
+    let workspace = await service.openForBlock(child, ids.session, ids.block, ids.child)
+    workspace = await service.claim(child, workspace.id, ids.device, false)
+    workspace = await service.requestAssistance(teacher, workspace.id)
+    workspace = await service.revoke(child, workspace.id, ids.device)
+    expect(workspace.assistanceLog ?? []).toEqual([])
+    workspace = await service.requestAssistance(teacher, workspace.id)
+    workspace = await service.acceptAssistance(child, workspace.id, workspace.assistance!.id, {
+      deviceId: ids.device,
+      writerEpoch: workspace.writerEpoch,
+      expectedRevision: workspace.revision,
+      mutationId: crypto.randomUUID(),
+      project: workspace.project,
+    })
+    workspace = await service.revoke(child, workspace.id, ids.device)
+    expect(workspace.assistanceLog?.map((item) => item.outcome)).toEqual(['revoked'])
   })
   test('failed recording does not authorize a handoff', async () => {
     const { service, child, teacher, context } = setup()

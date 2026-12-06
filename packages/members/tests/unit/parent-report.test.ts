@@ -47,7 +47,6 @@ function buildSender(now: Date) {
   })
   const award = new AwardGamificationService(gamification, clock, silentLogger)
   const hub: HubGateway = {
-    async notifyAccessChanged() {},
     async listShowcaseByAuthor() {
       return null
     },

@@ -180,6 +180,7 @@ export interface MembersRoutesDeps {
     | 'lessonRuntime'
   >
   courseExecution: {
+    parentCatalog: Pick<LearningCourseExecution['parentCatalog'], 'list'>
     collection: Pick<LearningCourseExecution['collection'], 'list'>
     courses: Pick<
       LearningCourseExecution['courses'],
@@ -439,12 +440,19 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // Catálogo "Todos os cursos" (published da audiência + flag hasAccess do aluno).
       .get(
         '/catalog',
-        async ({ headers, query }) => {
+        async ({ headers, query, set }) => {
           const userId = resolveUserId(headers)
           const accountId = resolveAccountId(headers)
           const learner = query.learner ?? 'child'
           // Curso para pais é da CONTA do responsável: a sessão de perfil não lista os dele.
-          if (learner === 'parents' && accountId !== userId) return { courses: [] }
+          if (learner === 'parents') {
+            set.headers['cache-control'] = 'private, no-store'
+            if (accountId !== userId) return { courses: [] }
+            return deps.courseExecution.parentCatalog.list(
+              courseRequest(headers),
+              query.audience ?? 'adult',
+            )
+          }
           return {
             courses: await deps.listCatalog.execute(
               userId,

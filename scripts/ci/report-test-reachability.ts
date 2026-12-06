@@ -14,8 +14,6 @@ export const memberScopes: readonly ReachabilityScope[] = [
     packageRoot: join(repositoryRoot, 'packages/community-kids'),
     criticalFiles: [
       'app/(app)/recados/[threadId]/recado-thread-client.tsx',
-      'app/pais/_components/ai-credits-card.tsx',
-      'app/pais/_components/purchase-history.tsx',
       'components/kids/kids-space-view-client.tsx',
       'components/kids/kids-space-content.tsx',
       'components/kids/console-controls.tsx',
@@ -31,7 +29,6 @@ export const memberScopes: readonly ReachabilityScope[] = [
       'lib/pensa-capabilities.ts',
       'components/kids/room/coords.ts',
       'components/kids/room/placement.ts',
-      'server/parent-gate.ts',
       'lib/study-access-client.ts',
       'lib/entry-destination.ts',
     ],

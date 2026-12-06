@@ -30,8 +30,8 @@ const AVATAR_SOBRE_O_ESCURO = '[&>span]:bg-primary [&>span]:text-primary-foregro
  * Menu do avatar: cabeçalho com foto + nome + colocação no ranking/XP (NÃO o
  * e-mail dos pais — decisão 06/2026), itens Trocar de perfil, Meu perfil, Área dos pais e
  * Sair (o "Mudar tema" saiu em 17/09/2026: a cor é escolhida no perfil, num lugar só).
- * "Área dos pais" é só um atalho para o login do responsável: encerra a sessão da criança
- * e nunca reaproveita uma sessão adulta. "Sair" pede confirmação porque encerra o acesso
+ * "Área dos pais" é só um atalho para o login do responsável no Sistema Zero Família:
+ * encerra a sessão da criança antes de abrir o Família. "Sair" pede confirmação porque encerra o acesso
  * deste perfil neste navegador (outro código para voltar). SEM
  * "Compras" (decisão da v1 kids: a compra é do RESPONSÁVEL — histórico financeiro
  * não aparece na área da criança). Dropdown custom.
@@ -48,6 +48,7 @@ export function UserMenu({
   avatarPhotoUrl = null,
   direction = 'down',
   variant = 'avatar',
+  parentAreaHref = '/login/responsavel',
 }: {
   user: SessionUserWithAvatar
   gamification?: GamificationMeView | null
@@ -56,6 +57,11 @@ export function UserMenu({
   avatarPhotoUrl?: string | null
   direction?: 'up' | 'down'
   variant?: 'avatar' | 'card'
+  /**
+   * A "Área dos pais": o login do Sistema Zero Família (endereço absoluto lido no servidor). Sem
+   * ele, `/login/responsavel`, que explica onde fica.
+   */
+  parentAreaHref?: string
 }) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -221,7 +227,7 @@ export function UserMenu({
               type="button"
               className={itemClass}
               disabled={busy}
-              onClick={() => void leave('/login/responsavel')}
+              onClick={() => void leave(parentAreaHref)}
             >
               <ShieldCheck className="size-4" />
               Área dos pais

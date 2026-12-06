@@ -62,12 +62,16 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           set.status = 400
           return { code: 'VALIDATION_ERROR', message: 'Data inválida.' }
         }
-        const offerIds = await deps.paidOffers.listPaidOfferIds({
+        const input = {
           email: query.email,
           before,
           ...(query.exclude ? { excludePaymentId: query.exclude } : {}),
-        })
-        return { offerIds }
+        }
+        const [offerIds, hasFamilyBase] = await Promise.all([
+          deps.paidOffers.listPaidOfferIds(input),
+          deps.paidOffers.hasPaidFamilyBase(input),
+        ])
+        return { offerIds, hasFamilyBase }
       },
       {
         query: t.Object({

@@ -5,6 +5,7 @@ import { ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
 import { StudentEntry } from '@/components/kids/student-entry'
 import { SupportProfileSelector } from '@/components/kids/support-profile-selector'
 import { actorLabel } from '@/lib/act'
+import { familiaHref } from '@/server/familia-url'
 import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
@@ -13,12 +14,12 @@ export default async function ProfilesPage({
 }: {
   searchParams: Promise<{ manage?: string }>
 }) {
-  if ((await searchParams).manage === '1') redirect('/pais')
+  // Gerenciar os perfis e a sessão parental antiga (inclusive a de um link de e-mail para
+  // `/perfis`) vão para Minha família, no Sistema Zero Família. A grade é só das crianças.
+  const family = familiaHref('/minha-familia') ?? '/pais'
+  if ((await searchParams).manage === '1') redirect(family)
   const session = await shell.session.getSession()
-  // A grade é só das crianças. O responsável (inclusive o que chega por um link antigo de
-  // e-mail para `/perfis`) vai para a área dele; a troca para a criança é o "Ir para a área
-  // do aluno", que encerra a sessão adulta antes.
-  if (session?.kids?.kind === 'parent') redirect('/pais')
+  if (session?.kids?.kind === 'parent') redirect(family)
   if (session?.act) {
     const profiles = await shell.profiles.listReadonly()
     if (profiles.status !== 200) return <ProfilesUnavailable />

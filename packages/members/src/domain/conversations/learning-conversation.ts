@@ -58,6 +58,7 @@ const contextTarget = z
       'general',
       'lesson_section',
       'pinta_recovery',
+      'workshop_occurrence',
     ]),
     contextRef: z.string().min(1).max(500).nullable(),
   })

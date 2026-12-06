@@ -24,7 +24,7 @@ export interface IngestResult {
 }
 
 export interface IngestConfig {
-  /** Grupo OpenRouter configurado → inbound novo entra em `ai_status='pending'`. */
+  /** IA configurada (serviço de IA via gateway) → inbound novo entra em `ai_status='pending'`. */
   aiEnabled: boolean
 }
 

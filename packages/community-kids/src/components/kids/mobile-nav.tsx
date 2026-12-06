@@ -36,11 +36,14 @@ export function MobileTopbar({
   user,
   gamification,
   avatarPhotoUrl = null,
+  parentAreaHref,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
   /** Foto (snapshot) do avatar 3D do perfil ativo — `null` mostra o personagem padrão. */
   avatarPhotoUrl?: string | null
+  /** A "Área dos pais" do menu do avatar: o login do Sistema Zero Família. */
+  parentAreaHref?: string
 }) {
   return (
     <LessonMobileTopbar
@@ -53,7 +56,12 @@ export function MobileTopbar({
       {gamification ? <StreakWidget gamification={gamification} compact /> : null}
       <HelpShortcut variant="icon" />
       <RecadosBell />
-      <UserMenu user={user} gamification={gamification} avatarPhotoUrl={avatarPhotoUrl} />
+      <UserMenu
+        user={user}
+        gamification={gamification}
+        avatarPhotoUrl={avatarPhotoUrl}
+        parentAreaHref={parentAreaHref}
+      />
     </LessonMobileTopbar>
   )
 }

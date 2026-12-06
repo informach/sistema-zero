@@ -1,16 +1,15 @@
-import { ResetForm } from './reset-form'
+import { FamiliaAccountRedirect } from '@/components/kids/familia-handoff'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * Define/redefine a senha via token single-use (?token=...). Serve DOIS fluxos:
- * o "esqueci minha senha" e o 1º acesso pós-compra (e-mail de boas-vindas).
+ * Criar ou redefinir a senha mora no Família (proposta Família #32, fase 1). Os e-mails já
+ * enviados apontam para cá com o código de uso único em `?token=`: a consulta segue inteira.
  */
-export default async function ResetPasswordPage({
+export default async function ResetPasswordMovedPage({
   searchParams,
 }: {
-  searchParams: Promise<{ token?: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
-  const { token } = await searchParams
-  return <ResetForm token={token ?? ''} />
+  return <FamiliaAccountRedirect path="/redefinir-senha" query={await searchParams} />
 }

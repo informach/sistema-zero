@@ -30,6 +30,10 @@ import { deterministicSourceId } from '../../domain/gamification/source-id'
 import type { LearningProgressInput } from '../../domain/learning/activity-preparation'
 import { captureLearningEventLifecycle } from '../../domain/learning/learning-event-lifecycle'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import {
+  legacyLessonFactKind,
+  lessonFactAudience,
+} from '../../domain/learning/legacy-lesson-fact-kind'
 import type { LearningConversationRepository } from '../../domain/ports/learning-conversation-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
@@ -75,6 +79,17 @@ import type {
 export type { LearningExecutionRequest } from './learning-execution-request'
 
 import type { SectionProgressionService } from './section-progression.service'
+
+/** Jornada única (J4c) ou tipo do curso (curso dos pais na Família, conta adulta). */
+function courseServesAudience(
+  course: Parameters<typeof courseMatchesAudience>[0] & Parameters<typeof legacyLessonFactKind>[0],
+  audience: 'kids' | 'adult',
+): boolean {
+  return (
+    courseMatchesAudience(course, audience) ||
+    lessonFactAudience(legacyLessonFactKind(course)) === audience
+  )
+}
 
 /** Public lesson operations over native subject repositories. No legacy writer or owner fallback. */
 export class LearningExecutionService implements LearningLessonExecutionAuthorization {
@@ -309,7 +324,13 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       // Authorizing a runtime only reads the bound baseline: it never admits the badge.
       scope = await this.authorize(request, lessonId, 'execute')
     if (scope.privileged) throw new ForbiddenError('A prévia da equipe não executa como aluno.')
-    if (!courseMatchesAudience(scope.course, audience)) throw new LessonNotFoundError()
+    // Junção: o curso serve o público pela Jornada única (J4c) ou pelo tipo do curso (Família, curso
+    // dos pais); o público vem do tipo do sujeito da sessão.
+    if (
+      !courseServesAudience(scope.course, audience) ||
+      lessonFactAudience(scope.context.kind) !== audience
+    )
+      throw new LessonNotFoundError()
     const baseline = await this.deps.bindings.open(scope.context, scope.lesson, blockId),
       runtime = new AuthorizeLessonRuntimeService(
         { execute: async () => baseline },
@@ -380,7 +401,13 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
         ? await this.writable(request, lessonId, 'execute')
         : await this.authorize(request, lessonId, 'execute'),
       block = scope.lesson.blocks.find((item) => item.id === blockId)
-    if (!courseMatchesAudience(scope.course, audience) || block?.content.kind !== 'studio')
+    if (
+      (scope.privileged
+        ? !courseMatchesAudience(scope.course, audience)
+        : !courseServesAudience(scope.course, audience) ||
+          lessonFactAudience(scope.context.kind) !== audience) ||
+      block?.content.kind !== 'studio'
+    )
       throw new LessonNotFoundError()
     if (scope.privileged) {
       if (captured) throw new ForbiddenError('A prévia da equipe não vincula projeto de aluno.')

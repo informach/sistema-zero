@@ -29,7 +29,11 @@ export default async function BibliotecaPage({
         />
       </KidsBand>
       <KidsBand tone="ceu">
-        <LibraryActivities libraryId={libraryId} />
+        <LibraryActivities
+          key={`${session.id}:${libraryId}`}
+          subjectKey={session.id}
+          libraryId={libraryId}
+        />
       </KidsBand>
     </>
   )

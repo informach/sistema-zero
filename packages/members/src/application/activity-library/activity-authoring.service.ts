@@ -2,6 +2,7 @@ import {
   CreateActivityDraftCommandSchema,
   PreviewActivityDraftCommandSchema,
   PublishActivityDraftCommandSchema,
+  parseActivityAuthoringQuery,
   RecordEditorialReviewCommandSchema,
   ReserveActivityMaterialCommandSchema,
   SaveActivityDraftCommandSchema,
@@ -39,8 +40,11 @@ export const ConfirmActivityMaterialCommandSchema = z
 export class ActivityAuthoringService {
   constructor(private readonly repository: Authoring) {}
 
-  listActivities(libraryId: string) {
-    return this.repository.listActivities(libraryId)
+  listActivities(libraryId: string, query: unknown = {}) {
+    return this.repository.listActivities(libraryId, parseActivityAuthoringQuery(query))
+  }
+  getActivitySummary(libraryId: string, activityId: string) {
+    return this.repository.getActivitySummary(libraryId, activityId)
   }
   getDraft(draftId: string) {
     return this.repository.getDraft(draftId)
@@ -57,8 +61,8 @@ export class ActivityAuthoringService {
   listRevisions(activityId: string) {
     return this.repository.listRevisions(activityId)
   }
-  listMaterials() {
-    return this.repository.listMaterials()
+  listMaterials(query: unknown = {}) {
+    return this.repository.listMaterials(parseActivityAuthoringQuery(query))
   }
   reserveMaterial(actorId: string, body: unknown) {
     return this.repository.reserveMaterial(

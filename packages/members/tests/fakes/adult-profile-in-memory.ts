@@ -11,7 +11,7 @@ export class InMemoryAdultProfileRepository implements AdultProfileRepository {
   async listPublic(userIds: string[]) {
     return userIds.flatMap((userId) => {
       const profile = this.rows.get(userId)
-      return profile?.publicEnabled ? [{ userId, displayName: profile.displayName }] : []
+      return profile?.publicEnabled ? [{ userId }] : []
     })
   }
 }

@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { CourseCover, ProgressBar } from '@/components/community/courses/course-cover'
 import { BackLink, PageBand, PageBody } from '@/components/community/page'
+import { EditorialTrackPage } from '@/components/familia/learn/editorial-track-page'
 import { cn } from '@/lib/cn'
 import { type LockedCourseLink, lockedCourseLink } from '@/lib/continuity'
 import {
@@ -27,14 +28,21 @@ type TrackCourse = CatalogCourseView & { progress: CourseProgress | null }
 
 const courseHref = (slug: string) => `/cursos/${encodeURIComponent(slug)}`
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 /**
- * A página de uma trilha (direção de arte de 18/10/2026; o equivalente adulto da trilha do Kids):
- * os cursos do eixo (2D ou 3D) nível por nível, numa linha do tempo, com o estado de cada curso e
- * o botão certo. Só dados do catálogo e de Meus cursos; nível sem curso não aparece.
+ * A página de uma trilha. Duas espécies no mesmo endereço: a trilha editorial da autoria
+ * (`/aprender/trilhas/<id>`, `EditorialTrackPage`) e o eixo 2D ou 3D da criação de jogos
+ * (direção de arte de 18/10/2026; o equivalente adulto da trilha do Kids): os cursos do eixo nível
+ * por nível, numa linha do tempo, com o estado de cada curso e o botão certo. Só dados do
+ * catálogo e de Meus cursos; nível sem curso não aparece.
  */
 export default async function TrackPage({ params }: { params: Promise<{ track: string }> }) {
   const { track } = await params
-  if (!isTrack(track)) notFound()
+  if (!isTrack(track)) {
+    if (UUID_RE.test(track)) return <EditorialTrackPage trackId={track.toLowerCase()} />
+    notFound()
+  }
   const collection = await listMyCourses()
   if (collection.status !== 200)
     throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
@@ -169,7 +177,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
                         course={course}
                         highlighted={course === highlighted}
                         next={course === highlighted ? highlightedNext : null}
-                        locked={lockedCourseLink(course.salesPageUrl)}
+                        locked={lockedCourseLink(course)}
                       />
                     </li>
                   ))}
@@ -245,10 +253,10 @@ function TrackCourseRow({
     meta = { text: 'Ainda não faz parte do seu acesso' }
     detail = locked.note
     action = (
-      <a href={locked.href} target="_blank" rel="noopener noreferrer" className="sz-btn-outline">
+      <Link href={locked.href} prefetch={false} className="sz-btn-outline">
         {locked.label}
         <ArrowRight aria-hidden />
-      </a>
+      </Link>
     )
   } else if (done) {
     detail = progress

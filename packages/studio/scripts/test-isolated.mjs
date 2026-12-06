@@ -1,7 +1,7 @@
-import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { runStudioTestGroups } from './test-group-runner.mjs'
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url))
 const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/
@@ -66,9 +66,7 @@ if (resume !== undefined)
   )
 if (process.argv.includes('--list')) process.exit(0)
 
-for (const [name, paths] of selectedGroups.slice(start)) {
-  console.log(`Studio tests: ${name} (${paths.length} files)`)
-  const result = spawnSync('bun', ['test', ...paths], { cwd: packageRoot, stdio: 'inherit' })
-  if (result.error) throw result.error
-  if (result.status !== 0) process.exit(result.status ?? 1)
-}
+// Collect every failed group in one run. Isolation/order/assertions stay unchanged,
+// and any failed or signalled child still fails this required suite. With --from, only the
+// selected suffix runs (never in CI).
+process.exitCode = runStudioTestGroups(new Map(selectedGroups.slice(start)), { cwd: packageRoot })

@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/helpdesk
 
+## Modelo factual antes da resposta automática (revisão120,05/12/2026)
+
+Além da avaliação/política atual, `DrizzleAutomationRepository.complete` exige uma
+tentativa concluída cujo modelo real seja o avaliado. Reconfere na transação após
+validar as fontes e antes de publicar; fila que mudou e voltou durante a inferência
+não legitima resposta de outro modelo. Sem tentativa factual, transfere para humano.
+Sombra continua sem publicação. Prova PostgreSQL em `drizzle-automation.test.ts`.
+
+
 ## Revisão do Admin (04/12/2026)
 
 - `TeamOperationContext` consulta a fonte privada atual do Auth. Donos, substitutos, coberturas
@@ -100,8 +109,11 @@ ticket que já vive numa thread do Gmail segue por e-mail. Runtime: **Bun**. Fra
 3. **Tokens NUNCA em claro**: `access_token_enc`/`refresh_token_enc` (AES-256-GCM versionado
    `v1.<iv>.<tag>.<ct>`, AAD `helpdesk.gmail_connection`, chave `HELPDESK_TOKEN_ENC_KEY`). As
    views nunca expõem `*_enc`; o logger redige.
-4. **IA fail-soft**: sem `OPENROUTER_API_KEY`/model → `ai_status='skipped'` e tudo mais funciona;
-   o `ai-worker` nem monta. JSON inválido → 1 retry com nudge → `failed` sem quebrar o ticket.
+4. **IA fail-soft**: desde 05/12/2026 a IA vem do **serviço de IA** (`@sistemazero/ai`, cliente
+   `ServiceLlmClient`) pelo gateway com o HMAC do helpdesk; sem `GATEWAY_URL`/`HELPDESK_HMAC_SECRET`
+   → `ai_status='skipped'` e tudo mais funciona; o `ai-worker` nem monta. A avaliação do piloto
+   confere o 1º elo da fila do helpdesk no serviço de IA (mudar fila/modelo no Admin pede nova
+   avaliação). JSON inválido → 1 retry com nudge → `failed` sem quebrar o ticket.
 5. **Três defesas contra envio duplicado**: (a) intenção humana e bump de `version` entram na mesma
    transação antes do Gmail; (b) timeout de transporte vira `delivery_state='unknown'` e exige
    reconciliação explícita por `Message-ID` RFC 822 antes de reenvio. Um `pending` só pode ser
@@ -314,8 +326,9 @@ são apagados. ⚠️ `Date` em SQL cru só via `.toISOString()` (gotcha Bun+pos
 3. **Gateway**: `HELPDESK_INTERNAL_TOKEN` está no `PROD_REQUIRED_SECRETS` do gateway — enquanto o
    serviço não existir, isso derruba o boot do gateway em staging a cada redeploy. Remover da lista
    (ou setar a env) até o helpdesk subir.
-4. `OPENROUTER_API_KEY` (pode reusar a existente) + `OPENROUTER_HELPDESK_MODEL`. ⚠️ A chave
-   SOZINHA não liga nada: sem o modelo `aiConfig()` é null e todo ticket nasce `skipped`.
+4. IA: o serviço de IA (`@sistemazero/ai`) no ar com o modelo do helpdesk (`AI_MODEL_HELPDESK`
+   lá, ou a página IA do Admin) + `GATEWAY_URL` e `HELPDESK_HMAC_SECRET` aqui (o mesmo par do aviso
+   do portal, item 5). Chaves de fornecedor ficam só no serviço de IA.
 5. **Aviso do portal** (grupo atômico): `GATEWAY_URL`, `HELPDESK_HMAC_SECRET` (MESMO valor no
    gateway, que cadastra o consumer `helpdesk`), `COMMUNITY_URL`, `KIDS_COMMUNITY_URL`; e rodar
    `bun run templates:seed` no messaging de cada ambiente (template `helpdesk-reply` — chave

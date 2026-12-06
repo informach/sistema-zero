@@ -1,10 +1,13 @@
 'use client'
-import type {
-  LiveActivityReport,
-  LiveRoomView,
-  LiveStudioConfig,
-  LiveWorkspaceUpdate,
-  LiveWorkspaceView,
+import {
+  LIVE_SAVE_STATUS_TEXT,
+  type LiveActivityReport,
+  type LiveRoomView,
+  type LiveStudioConfig,
+  type LiveWorkspaceSaveStatus,
+  type LiveWorkspaceUpdate,
+  type LiveWorkspaceView,
+  liveReportedSaveState,
 } from '@sistemazero/core/live'
 import type {
   EditableStudioProject as Project,
@@ -471,7 +474,8 @@ function WorkspaceEditor({
   const [viewApplied, setViewApplied] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [status, setStatus] = useState('Projeto guardado na sua conta')
+  const [saveStatus, setSaveStatus] = useState<LiveWorkspaceSaveStatus>('saved')
+  const status = LIVE_SAVE_STATUS_TEXT[saveStatus]
   const [muted, setMuted] = useState(true)
   const [recovery, setRecovery] = useState<Project | null>(null)
   const recoveryRevision = useRef<number | null>(null)
@@ -486,20 +490,18 @@ function WorkspaceEditor({
   const autoRecover = useRef(false)
   const lastAutoRecover = useRef(0)
   const recoverRef = useRef<(() => Promise<void>) | null>(null)
+  // Um estado só (Core `save-state.ts`), relatado à sala; a transmissão não entra nele.
   useEffect(() => {
     onSaveStateChange?.(
-      recovery || error
-        ? 'offline'
-        : !ready
-          ? 'not-open'
-          : status === 'Projeto guardado na sua conta'
-            ? 'saved'
-            : status === 'Guardando o projeto…'
-              ? 'saving'
-              : 'offline',
+      liveReportedSaveState({
+        ready,
+        recovery: recovery ? (autoRecover.current ? 'connection' : 'authorship') : null,
+        error: Boolean(error),
+        status: saveStatus,
+      }),
     )
     return () => onSaveStateChange?.('not-open')
-  }, [status, ready, recovery, error, onSaveStateChange])
+  }, [saveStatus, ready, recovery, error, onSaveStateChange])
   const queue = useRef<Promise<void>>(Promise.resolve())
   const writingBlocked = useRef(false)
   const mounted = useRef(true)
@@ -890,7 +892,7 @@ function WorkspaceEditor({
           Date.parse(lease) - Date.now() > 3_000
         ) {
           // Ainda dá tempo: tenta renovar de novo logo, sem tirar a edição da criança.
-          if (mounted.current) setStatus('Sem internet agora: guardado neste aparelho')
+          if (mounted.current) setSaveStatus('offline')
           clearTimeout(timer)
           timer = setTimeout(() => void renew(), 3_000)
           return
@@ -944,8 +946,7 @@ function WorkspaceEditor({
       if (current.revision > 0 && sameLiveProject(current.project, project)) {
         await journal?.confirm(receipt, current.revision)
         if (staged.current?.draft.token === receipt.token) staged.current = null
-        if (mounted.current)
-          setStatus(staged.current ? 'Guardando o projeto…' : 'Projeto guardado na sua conta')
+        if (mounted.current) setSaveStatus(staged.current ? 'saving' : 'saved')
         return
       }
       const body = {
@@ -955,7 +956,7 @@ function WorkspaceEditor({
         expectedRevision: current.revision,
         mutationId: crypto.randomUUID(),
       }
-      setStatus('Guardando o projeto…')
+      setSaveStatus('saving')
       try {
         const saved = await workspaceRequest<LiveWorkspaceView>(`${base}/commits`, body)
         remember(saved)
@@ -964,13 +965,12 @@ function WorkspaceEditor({
         else if (staged.current?.draft.writerEpoch === receipt.writerEpoch)
           staged.current.draft.revision = saved.revision
         retryAttempt.current = 0
-        if (mounted.current)
-          setStatus(staged.current ? 'Guardando o projeto…' : 'Projeto guardado na sua conta')
+        if (mounted.current) setSaveStatus(staged.current ? 'saving' : 'saved')
       } catch (cause) {
         const lease = latest.current.leaseExpiresAt
         if (isTransientLiveFailure(cause) && lease && Date.parse(lease) > Date.now()) {
           // O rascunho já está no aparelho (journal). Não trava a edição: tenta de novo depois.
-          if (mounted.current) setStatus('Sem internet agora: guardado neste aparelho')
+          if (mounted.current) setSaveStatus('offline')
           scheduleRetry()
           return
         }
@@ -986,7 +986,7 @@ function WorkspaceEditor({
           await preserved.saved.catch(fail)
         }
         setRecovery(snapshot)
-        setStatus('Este rascunho ainda precisa ser guardado')
+        setSaveStatus('pending')
         fail(cause)
         throw cause
       }
@@ -1014,6 +1014,29 @@ function WorkspaceEditor({
   }
   const saveImplementation = useRef(commit)
   saveImplementation.current = commit
+  // Volta do segundo plano, da tela bloqueada, de outro app ou da conexão: o rascunho guardado
+  // neste aparelho segue para a conta já, sem esperar a próxima tentativa (nem `beforeunload`).
+  useEffect(() => {
+    const resume = () => {
+      if (document.visibilityState === 'hidden') return
+      const pending = staged.current?.draft.project as Project | undefined
+      if (!pending || writingBlocked.current || !mounted.current) return
+      if (retryTimer.current) {
+        clearTimeout(retryTimer.current)
+        retryTimer.current = null
+      }
+      retryAttempt.current = 0
+      void saveImplementation.current(pending).catch(() => {})
+    }
+    document.addEventListener('visibilitychange', resume)
+    window.addEventListener('online', resume)
+    window.addEventListener('pageshow', resume)
+    return () => {
+      document.removeEventListener('visibilitychange', resume)
+      window.removeEventListener('online', resume)
+      window.removeEventListener('pageshow', resume)
+    }
+  }, [])
   const persistence = useMemo<StudioPersistenceAdapter | null>(
     () =>
       journal
@@ -1030,7 +1053,7 @@ function WorkspaceEditor({
                 return
               const retained = journal.stage(project, current.revision, current.writerEpoch)
               staged.current = retained
-              if (mounted.current) setStatus('Guardando o projeto…')
+              if (mounted.current) setSaveStatus('saving')
               await retained.saved
             },
             save: (project) => saveImplementation.current(project),
@@ -1119,7 +1142,7 @@ function WorkspaceEditor({
       setDrafts(remaining)
       recoveryRevision.current = null
       autoRecover.current = false
-      setStatus('Projeto guardado na sua conta')
+      setSaveStatus('saved')
     } catch (cause) {
       // Revisão mais nova na conta: aí a escolha é da criança, não tentamos sozinhos de novo.
       if (
@@ -1150,8 +1173,8 @@ function WorkspaceEditor({
   useEffect(() => {
     if (askingId) onNeedsAttention?.()
   }, [askingId])
-  const saving = status === 'Guardando o projeto…'
-  const offline = status.startsWith('Sem internet')
+  const saving = saveStatus === 'saving'
+  const offline = saveStatus === 'offline'
   // ⭐ O ESTÚDIO memorizado: a barra de status, a ajuda e a consulta re-renderizam este componente,
   // e o editor (Blockly, código, prévia) só re-renderiza quando muda o que ele recebe.
   const onStudioReady = useCallback(() => setReady(true), [])
@@ -1450,7 +1473,7 @@ function WorkspaceEditor({
                   await apply(current)
                   setRecovery(null)
                   setError(null)
-                  setStatus('Projeto guardado na sua conta')
+                  setSaveStatus('saved')
                 } catch (cause) {
                   writingBlocked.current = true
                   fail(cause)
