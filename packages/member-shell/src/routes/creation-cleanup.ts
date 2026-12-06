@@ -20,12 +20,11 @@ interface CleanupJob {
   prefixes: string[]
   objectKeys?: string[]
   attempts: number
-  /** Só no `subject-erasure`: a ficha deste claim, devolvida no complete e no fail. */
-  leaseToken?: string
+  /** Só no `subject-erasure`: a versão da lista de prefixos, devolvida no complete e no fail. */
+  revision?: number
 }
 
 const uuid = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
-const leaseTokenShape = new RegExp(`^${uuid}$`)
 const generation = '\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z'
 /**
  * Virada, peça 1: os prefixos das criações de UM sujeito (`creation_subject_erasures` no Members).
@@ -161,12 +160,15 @@ export function createCreationCleanupWorkerRoutes(deps: {
               { status: 502 },
             )
           }
-          // A ficha do apagamento de um sujeito volta no complete e no fail (cerca de claim velho).
+          // A versão da lista do apagamento de um sujeito volta no complete e no fail: só ela
+          // confirma. Sem versão válida o job é recusado, e o fail vai sem ela (o Members acha a
+          // linha pelo id e grava o erro).
           const lease =
             job.scope === 'subject-erasure' &&
-            typeof job.leaseToken === 'string' &&
-            leaseTokenShape.test(job.leaseToken)
-              ? { leaseToken: job.leaseToken }
+            typeof job.revision === 'number' &&
+            Number.isSafeInteger(job.revision) &&
+            job.revision >= 1
+              ? { revision: job.revision }
               : null
           try {
             if (
@@ -217,8 +219,8 @@ export function createCreationCleanupWorkerRoutes(deps: {
               lease ? { method: 'POST', body: lease } : { method: 'POST' },
             )
             if (ack.status >= 400) throw new Error(`ack ${ack.status}`)
-            // Claim velho (o apagamento foi repetido ou reivindicado de novo): o Members não
-            // confirma nada. Não é falha: o próximo claim recebe a lista atual.
+            // Versão velha (o apagamento foi repetido com outra lista) ou já fechada por outro
+            // trabalhador: o Members não confirma nada. Não é falha: nada mais a fazer aqui.
             if (lease && ack.body?.completed === false) continue
             completed += 1
           } catch (error) {

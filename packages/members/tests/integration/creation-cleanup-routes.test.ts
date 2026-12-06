@@ -88,25 +88,25 @@ describe('claim da fila de limpeza', () => {
   })
 })
 
-describe('ficha do apagamento de um sujeito no complete e no fail', () => {
-  function tokenApp() {
-    const completes: Array<{ id: string; leaseToken?: string }> = []
-    const fails: Array<{ id: string; leaseToken?: string }> = []
+describe('versão da lista do apagamento de um sujeito no complete e no fail', () => {
+  const REVISION = 3
+  function revisionApp() {
+    const completes: Array<{ id: string; revision?: number }> = []
+    const fails: Array<{ id: string; revision?: number }> = []
     const service = new CreationCleanupService({
       claimDue: async () => null,
-      complete: async (id, _now, leaseToken) => {
-        completes.push({ id, leaseToken })
-        return leaseToken === LEASE
+      complete: async (id, _now, revision) => {
+        completes.push({ id, revision })
+        return revision === REVISION
       },
-      fail: async (id, _error, _now, _retryAt, leaseToken) => {
-        fails.push({ id, leaseToken })
-        return leaseToken === LEASE
+      fail: async (id, _error, _now, _retryAt, revision) => {
+        fails.push({ id, revision })
+        return true
       },
     })
     const app = withErrors().use(creationCleanupRoutes({ cleanup: service, internalToken: TOKEN }))
     return { app, completes, fails }
   }
-  const LEASE = '77777777-7777-4777-8777-777777777777'
   const post = (path: string, body?: unknown) =>
     new Request(`http://localhost/members/internal/creation-cleanups/${path}`, {
       method: 'POST',
@@ -114,27 +114,34 @@ describe('ficha do apagamento de um sujeito no complete e no fail', () => {
       body: body === undefined ? undefined : JSON.stringify(body),
     })
 
-  test('a ficha chega ao serviço; sem corpo, o complete de sempre continua valendo', async () => {
-    const { app, completes, fails } = tokenApp()
+  test('a versão chega ao serviço; sem corpo, o complete de sempre continua valendo', async () => {
+    const { app, completes, fails } = revisionApp()
     const id = randomUUID()
-    const done = await app.handle(post(`${id}/complete`, { leaseToken: LEASE }))
+    const done = await app.handle(post(`${id}/complete`, { revision: REVISION }))
     expect(await done.json()).toEqual({ completed: true })
-    const stale = await app.handle(post(`${id}/complete`, { leaseToken: randomUUID() }))
+    const stale = await app.handle(post(`${id}/complete`, { revision: REVISION - 1 }))
     expect(await stale.json()).toEqual({ completed: false })
     const legacy = await app.handle(post(`${id}/complete`))
     expect(legacy.status).toBe(200)
     const failed = await app.handle(
-      post(`${id}/fail`, { error: 'R2 fora', attempts: 1, leaseToken: LEASE }),
+      post(`${id}/fail`, { error: 'R2 fora', attempts: 1, revision: REVISION }),
     )
     expect(await failed.json()).toEqual({ released: true })
-    expect(completes.map((call) => call.leaseToken)).toEqual([LEASE, expect.any(String), undefined])
-    expect(fails).toEqual([{ id, leaseToken: LEASE }])
+    // Sem versão (job malformado), o fail ainda chega ao serviço pelo id.
+    await app.handle(post(`${id}/fail`, { error: 'Job inválido', attempts: 1 }))
+    expect(completes.map((call) => call.revision)).toEqual([REVISION, REVISION - 1, undefined])
+    expect(fails).toEqual([
+      { id, revision: REVISION },
+      { id, revision: undefined },
+    ])
   })
 
-  test('ficha fora do formato é recusada na borda', async () => {
-    const { app, completes } = tokenApp()
-    const response = await app.handle(post(`${randomUUID()}/complete`, { leaseToken: 'ficha' }))
-    expect(response.status).toBe(400)
+  test('versão fora do formato é recusada na borda', async () => {
+    const { app, completes } = revisionApp()
+    for (const revision of [0, 'três', 1.5]) {
+      const response = await app.handle(post(`${randomUUID()}/complete`, { revision }))
+      expect(response.status).toBe(400)
+    }
     expect(completes).toEqual([])
   })
 })

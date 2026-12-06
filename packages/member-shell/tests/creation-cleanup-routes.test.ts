@@ -319,11 +319,11 @@ test.each([
 })
 
 // Virada, peça 1: o apagamento das criações de UM sujeito agenda só prefixos daquele sujeito. O
-// worker apaga e confirma com a ficha do claim, nunca finaliza a conta; um prefixo largo ou de outro
-// sujeito vira falha; o ack de um claim velho (ficha trocada) não conta nem vira falha.
+// worker apaga e confirma com a versão da lista, nunca finaliza a conta; um prefixo largo ou de
+// outro sujeito vira falha; o ack de uma versão velha (lista mudou) não conta nem vira falha.
 const P = '11111111-1111-4111-8111-111111111111'
 const OTHER = '33333333-3333-4333-8333-333333333333'
-const TOKEN = '77777777-7777-4777-8777-777777777777'
+const REVISION = 3
 const COPY = `creations/${P}/lesson-submissions/44444444-4444-4444-8444-444444444444/55555555-5555-4555-8555-555555555555/66666666-6666-4666-8666-666666666666/`
 
 async function runErasureJob(job: Record<string, unknown>, ack: unknown = { completed: true }) {
@@ -398,7 +398,7 @@ test.each([
     attempts: 1,
     userIds: [],
     prefixes,
-    leaseToken: TOKEN,
+    revision: REVISION,
   })
   expect(run.status).toBe(200)
   expect(run.deleted).toEqual(valid ? [prefixes] : [])
@@ -408,32 +408,47 @@ test.each([
   const fail = run.calls.find(
     (call) => call.path === '/members/internal/creation-cleanups/erasure/fail',
   )
-  // A ficha do claim volta no complete e no fail.
-  expect(complete?.body ?? null).toEqual(valid ? { leaseToken: TOKEN } : null)
+  // A versão da lista volta no complete e no fail.
+  expect(complete?.body ?? null).toEqual(valid ? { revision: REVISION } : null)
   expect(fail?.body ?? null).toEqual(
     valid
       ? null
-      : { error: 'Job de apagamento do sujeito inválido', attempts: 1, leaseToken: TOKEN },
+      : { error: 'Job de apagamento do sujeito inválido', attempts: 1, revision: REVISION },
   )
   expect(run.paths.some((path) => path.includes('account-deletion'))).toBe(false)
 })
 
 test.each([
-  ['with an account', { accountId: P, userIds: [], leaseToken: TOKEN }],
-  ['with profiles', { accountId: null, userIds: [P], leaseToken: TOKEN }],
-  ['without the lease token', { accountId: null, userIds: [] }],
-  ['with a malformed lease token', { accountId: null, userIds: [], leaseToken: 'ficha' }],
-] as const)('subject erasure job %s is refused before any deletion', async (_shape, fields) => {
+  ['with an account', { accountId: P, userIds: [], revision: REVISION }, true],
+  ['with profiles', { accountId: null, userIds: [P], revision: REVISION }, true],
+  ['without the revision', { accountId: null, userIds: [] }, false],
+  ['with a malformed revision', { accountId: null, userIds: [], revision: 'três' }, false],
+  ['with a zero revision', { accountId: null, userIds: [], revision: 0 }, false],
+] as const)('subject erasure job %s is refused before any deletion', async (_shape, fields, withRevision) => {
   const run = await runErasureJob({ ...fields, attempts: 2, prefixes: [`creations/${P}/`] })
   expect(run.deleted).toEqual([])
-  expect(run.paths).toContain('/members/internal/creation-cleanups/erasure/fail')
   expect(run.paths).not.toContain('/members/internal/creation-cleanups/erasure/complete')
+  // O fail sempre chega à fila do apagamento: com a versão válida, ou sem ela (pelo id).
+  const fail = run.calls.find(
+    (call) => call.path === '/members/internal/creation-cleanups/erasure/fail',
+  )
+  expect(fail?.body).toEqual({
+    error: 'Job de apagamento do sujeito inválido',
+    attempts: 2,
+    ...(withRevision ? { revision: REVISION } : {}),
+  })
   expect(run.paths.some((path) => path.includes('account-deletion'))).toBe(false)
 })
 
-test('a stale subject erasure ack (token replaced) is a no-op, not a failure', async () => {
+test('a stale subject erasure ack (revision replaced or already done) is a no-op, not a failure', async () => {
   const run = await runErasureJob(
-    { accountId: null, attempts: 1, userIds: [], prefixes: [`creations/${P}/`], leaseToken: TOKEN },
+    {
+      accountId: null,
+      attempts: 1,
+      userIds: [],
+      prefixes: [`creations/${P}/`],
+      revision: REVISION,
+    },
     { completed: false },
   )
   expect(run.status).toBe(200)

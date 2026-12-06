@@ -4746,23 +4746,33 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   todas as criações de UM sujeito (perfil ou conta adulta) nos dois armazenamentos. Ela roda dentro da
   transação de quem chama. O par da exclusão da criança (frente Família) vai chamar na mesma
   transação, depois de gravar a cerca do perfil.
+- **A cerca vem antes.** Sem prova de que ninguém mais grava, a função recusa e não muda nada. O
+  perfil precisa da linha canônica com `deleted_at`. O perfil só legado (sem linha canônica) é
+  recusado, porque o par da Família não grava outra cerca para ele. O adulto precisa da cerca da conta
+  ou da remoção adulta.
 - **O que apaga.** As criações, os vínculos, os pisos, as cabeças e os objetos selados do Estúdio, as
   unidades e os objetos do Pinta, os objetos do Molda, as intenções numeradas e as da aula, os objetos
   da aula, as cópias da galeria e os trabalhos do construtor do Estúdio. Vale para o antigo (V1) e
   para o canônico.
 - **O que fica.** As âncoras e os marcadores (`creation_subject_generations`,
   `subject_domain_origins`, `creation_profile_origins`), o livro da virada
-  (`creation_source_cut_items`) e o Pensa. A cerca do perfil é a `deleted_at`, que quem chama grava.
+  (`creation_source_cut_items`) e o Pensa. As cercas curtas do construtor do Estúdio também ficam até
+  vencer: elas impedem que um pedido em voo traga de volta um projeto removido. O recibo conta essas
+  cercas.
+- **O construtor do Estúdio.** Um pedido novo de construção para um sujeito cercado é recusado. O
+  pedido espera a trava do perfil, então um apagamento em andamento termina antes.
 - **O que agenda.** A retirada no R2 da pasta antiga do sujeito (`creations/<perfil>/` ou
   `creations/adult/<conta>/`) e das duas pastas canônicas, com recibo durável. A retirada começa 20
   minutos depois, quando as URLs de envio já venceram. O trabalhador de limpeza do member-shell faz
-  isso pelo escopo novo `subject-erasure`, sem finalizar a conta.
-- **Ficha do claim.** Cada claim da retirada leva uma ficha nova (`lease_token`). O trabalhador
-  devolve a ficha ao confirmar ou falhar. Repetir o apagamento apaga a ficha, e um claim depois do
-  prazo troca a ficha. Assim, o aviso de um claim velho não fecha um registro cujos prefixos mudaram:
-  ele não muda nada e não conta como falha. O próximo claim recebe a lista unida.
+  isso pelo escopo novo `subject-erasure`, depois das filas antigas, sem finalizar a conta.
+- **A versão da lista.** O claim da retirada leva a versão da lista de prefixos, e o trabalhador
+  devolve a versão ao confirmar ou falhar. Repetir o apagamento com outra lista sobe a versão. Assim,
+  o aviso de um claim velho não fecha um registro cujos prefixos mudaram. Um novo claim depois do
+  prazo não muda a versão: o primeiro trabalhador ainda fecha a mesma lista, e o segundo aviso não
+  muda nada nem conta como falha. Uma falha sem versão ainda chega ao registro e grava o erro.
 - **Perfil antigo com o UUID da conta.** A pasta `creations/<id>/` também tem coisas do adulto. Aí só
-  saem as pastas das ferramentas Kids e as cópias exatas da galeria da criança.
+  saem as pastas das ferramentas Kids e as cópias exatas da galeria da criança. Estreitar é para
+  sempre: se uma repetição descobre o UUID igual, a pasta inteira sai da lista guardada.
 - **O que fica pendente.** Com a fonte das criações pausada (`frozen`) ou virada (`canonical`), o V1
   não pode ser apagado: as linhas são contadas e voltam como pendência, com o motivo, sem erro. A
   intenção que apaga o V1 pausado é um lote posterior. Uma cópia de galeria sem pasta conhecida
@@ -4771,16 +4781,19 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   - Com a fonte pausada, os arquivos V1 saem e as linhas V1 ficam pendentes. A importação da virada
     tem de pular o sujeito cercado.
   - No perfil antigo com o UUID da conta, o Pensa e a voz da criança em `creations/<id>/` ficam. As
-    cópias de galeria anteriores a `gallery_copy_attempts` também ficam.
+    cópias de galeria anteriores a `gallery_copy_attempts` também ficam. Se o UUID igual só aparece
+    numa repetição, as cópias das tentativas apagadas na primeira vez também ficam.
   - A conferência do UUID igual é cuidadosa demais de propósito: qualquer sinal de uma conta com esse
     UUID estreita a varredura.
-- **Migrations.** Members 0289 (gerada, a tabela `creation_subject_erasures`: autorização, prefixos com
-  CHECK, recibo, fila e ficha do claim) e 0290 (custom: as cinco cercas de permanência aceitam o DELETE do sujeito
-  cujo apagamento a mesma transação gravou; o resto fica igual à 0220).
-- **Testes.** `creation-subject-erasure` (13: prefixos tirados das funções de chave, o caso do UUID
-  igual, a ordem das travas, o registro antes de apagar, o V1 pendente fora do `legacy` e a ficha:
-  claim, repetição com prefixo a mais, aviso velho sem efeito, novo claim fecha),
+- **Migrations (preparadas, ainda não geradas).** Members 0289 (vai ser gerada a partir do esquema
+  do Drizzle: a tabela `creation_subject_erasures`, com autorização, prefixos com CHECK, recibo, fila
+  e versão da lista) e 0290 (custom; o texto está em `packages/members/drizzle-pending/0290.sql`: as
+  cinco cercas de permanência aceitam o DELETE do sujeito cujo apagamento a mesma transação gravou; o
+  resto fica igual à 0220). A geração espera a publicação da Família.
+- **Testes.** `creation-subject-erasure` (22: prefixos tirados das funções de chave, as cercas
+  exigidas, o caso do UUID igual e o estreitamento numa repetição, a ordem das travas, o registro
+  antes de apagar, o V1 pendente fora do `legacy`, a versão da fila e a cerca do construtor),
   `creation-subject-erasure-fences` (7: cada cerca é a 0220 mais um bloco), `creation-cleanup.service`
-  (2), `creation-cleanup-routes` do Members (8: a ficha chega ao serviço), `learner-removal-coverage`
-  (1) e, no member-shell, `creation-cleanup-routes` (22: só os prefixos do sujeito, a ficha de volta,
+  (2), `creation-cleanup-routes` do Members (8: a versão chega ao serviço), `learner-removal-coverage`
+  (1) e, no member-shell, `creation-cleanup-routes` (23: só os prefixos do sujeito, a versão de volta,
   aviso velho sem falha, sem finalizar a conta).

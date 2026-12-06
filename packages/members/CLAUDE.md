@@ -1,6 +1,10 @@
 # CLAUDE.md — @sistemazero/members
 
-## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
+## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290 preparadas)
+
+> ⚠️ As migrations ainda NÃO foram geradas: o esquema da 0289 está no Drizzle
+> (`creation-subject-erasure.schema.ts`) e o texto da custom 0290 em `drizzle-pending/0290.sql`. A
+> geração (`db:generate`) espera a liberação da publicação da Família.
 
 - **Função:** `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql, { now?, accountIds? })`, em
   `infrastructure/persistence/drizzle/creation-subject-erasure.ts` (ao lado do `user-data-purge`).
@@ -9,8 +13,12 @@
   - `subject`: `{ kind: 'learner_profile', profileId, creatorAccountSnapshotId }` ou
     `{ kind: 'adult_account', accountId }`. `accountIds`: contas que quem chama conhece (quem
     pediu); um perfil com um desses UUIDs estreita a varredura.
-  - Recusa (`CREATION_SUBJECT_ERASURE_CONFLICT`, 409) o perfil sem a cerca e o criador diferente
-    da âncora ou do perfil guardado. Sem SQL de escrita antes da recusa.
+  - **Exige a cerca antes de gravar** (`CREATION_SUBJECT_ERASURE_CONFLICT`, 409, nada muda):
+    - perfil: a linha canônica com `deleted_at` e o mesmo criador da âncora. ⚠️ Perfil só legado
+      (sem linha canônica) é recusado: o par da Família não grava outra cerca para ele antes de
+      chamar, e o gravador V1 só olha a cerca da conta (`account_deletion_fences`);
+    - adulto: `isAdultNamespaceClosed` (cerca da conta, recibo da remoção adulta ou a operação
+      privada `adult_removal`), a mesma leitura dos escritores.
   - Travas: `members-account:<criador>` → `learner-profile:<id>` → `creation-quota:<id>`
     (`lockCanonicalSubject`, que agora aceita o sujeito mínimo), depois a fonte das criações em
     modo compartilhado (a mesma leitura do gatilho 0219). Só SQL; nada de R2 nem RPC.
@@ -19,11 +27,17 @@
   `creation_subject_bindings`, os dois `creation_inventory_floors`, `studio_sealed_*` e
   `learning_studio_sealed_*`, `pinta_causal_*` e `learning_pinta_causal_*`,
   `learning_molda_objects`, `numbered_creation_intents`, `lesson_creation_intents`,
-  `learning_lesson_creation_objects`, `gallery_copy_attempts`, `studio_builder_jobs` e
-  `studio_builder_project_deletions` (no adulto, `adult_studio_builder_project_deletions`).
+  `learning_lesson_creation_objects`, `gallery_copy_attempts` e `studio_builder_jobs`.
   - O V1 é o público da linha: `kids` para o perfil, `adult` para a conta.
   - **Fica:** `creation_subject_generations`, `subject_domain_origins`, `creation_profile_origins`,
-    `creation_source_cut_items` e o Pensa (a Família cuida).
+    `creation_source_cut_items`, o Pensa (a Família cuida) e as cercas curtas do construtor
+    (`studio_builder_project_deletions`, `adult_studio_builder_project_deletions`): elas impedem um
+    pedido em voo de ressuscitar os trabalhos de um projeto removido e vencem pelo `purgeExpired`.
+    O recibo conta essas cercas em `kept`.
+- **Construtor do Estúdio:** o `create` de `DrizzleStudioBuilderRepository.execute` chama
+  `assertCreationSubjectOpen` (`creation-subject-fence.ts`) depois de `lockStudioAiAccount`: o perfil
+  toma `learner-profile:<id>` (mesma ordem do apagamento) e recusa com o perfil cercado; o adulto
+  recusa com o namespace encerrado. Assim nenhum trabalho novo nasce depois do apagamento.
 - **Fonte das criações:** em `legacy`, DELETE simples no V1. Em `frozen`/`canonical` o gatilho 0219
   recusaria: as linhas V1 (e os vínculos) são contadas e voltam em `pending` com
   `reason: 'creation_source_paused'`. O canônico sai em qualquer modo. A intenção de apagamento do
@@ -35,10 +49,15 @@
   um bloco a mais: aceitam o DELETE de uma linha desse sujeito quando
   `members.creation_subject_erasure_open(tipo, id)` acha a linha da MESMA transação. O resto é a
   0220 byte a byte (`tests/unit/creation-subject-erasure-fences.test.ts` confere).
-  - Repetir reaproveita a linha: nova transação, prefixos unidos, retirada reagendada. Na segunda
-    vez, zero linhas apagadas.
   - O CHECK dos prefixos troca o id do sujeito por `@` no texto do jsonb e exige uma das formas de
     `CREATION_SUBJECT_ERASURE_PREFIX_SHAPES`. O código usa a mesma régua antes de gravar.
+- **Repetir:** reaproveita a linha e grava a transação nova; na segunda vez, zero linhas apagadas.
+  A lista é a união com a guardada (`mergeCreationSubjectErasurePrefixes`).
+  - **Estreitar é para sempre:** se esta chamada ou uma anterior viu o UUID de uma conta, a pasta
+    inteira `creations/<id>/` sai da lista guardada (e do recibo) e entram as pastas das ferramentas
+    Kids.
+  - Lista mudou: `revision` sobe, a retirada reabre e é reagendada. Lista igual: a versão e a
+    retirada ficam como estavam (o sujeito está cercado desde o primeiro apagamento).
 - **Prefixos agendados (R2 UGC, depois de 20 minutos):** `creations/<perfil>/` inteiro (ou
   `creations/adult/<conta>/`), `subject-creations/v1/<tipo>/creations/[adult/]<id>/` e, com âncora,
   `subject-lesson-creations/v1/<tipo>/<geração>/creations/[adult/]<id>/`. Derivados das funções de
@@ -51,28 +70,31 @@
     `creations/adult/`).
   - Em `frozen`, os prefixos V1 também são agendados: os bytes saem e as linhas ficam pendentes.
 - **Retirada:** `DrizzleCreationSubjectErasureQueue` atende o escopo `subject-erasure` da fila de
-  limpeza (`CREATION_CLEANUP_SCOPES`). O job vai sem conta e sem perfis; o worker do member-shell
-  confere os prefixos, apaga e confirma, sem finalizar a conta.
-  - **Ficha do claim (`lease_token`):** cada claim grava uma ficha nova e manda no job
-    (`leaseToken`). O worker devolve a ficha no corpo do complete e do fail
-    (`CreationCleanupCompleteBody`, `CreationCleanupFailureBody`), e a fila só muda a linha com
-    `id`, a ficha atual e `completed_at` nulo. Toda repetição do apagamento apaga a ficha; um claim
-    depois do prazo troca a ficha. O ack de um claim velho muda zero linhas e volta
-    `{ completed: false }`: o worker trata como nada a fazer (não conta, não falha) e o próximo claim
-    recebe a lista unida. Sem ficha, essa fila nunca confirma. Os outros jobs ignoram a ficha.
-  - CHECK: `lease_token` e `locked_at` andam juntos.
+  limpeza (`CREATION_CLEANUP_SCOPES`), depois de todas as filas antigas no `claimDue`. O job vai sem
+  conta e sem perfis; o worker do member-shell confere os prefixos, apaga e confirma, sem finalizar.
+  - **Versão da lista (`revision`):** o claim manda a versão no job; o worker devolve no corpo do
+    complete e do fail (`CreationCleanupCompleteBody`, `CreationCleanupFailureBody`). O complete só
+    fecha com `id`, a mesma versão e `completed_at` nulo. Um novo claim depois do prazo do
+    arrendamento NÃO muda a versão: o primeiro trabalhador ainda fecha a mesma lista (apagar é
+    idempotente) e o ack seguinte volta `{ completed: false }`, que o worker trata como nada a
+    fazer. Uma repetição com outra lista sobe a versão: o ack velho muda zero linhas.
+  - Sem versão, essa fila nunca confirma. O fail sem versão (job malformado) ainda chega à linha
+    pelo id, no fim da corrente das filas: solta o arrendamento e grava o erro.
 - **Limites registrados (06/12):**
   - Em `frozen`, os bytes V1 saem e as linhas V1 ficam pendentes: a importação da virada tem de
     pular o sujeito cercado.
   - No perfil com o UUID da conta, o Pensa e a voz da criança em `creations/<id>/` e as cópias de
-    galeria anteriores a `gallery_copy_attempts` não são varridos.
+    galeria anteriores a `gallery_copy_attempts` não são varridos. Se o estreitamento só aparece numa
+    repetição, as cópias das tentativas já apagadas na primeira vez também ficam.
   - A sonda do UUID igual é conservadora: qualquer sinal de conta com esse UUID estreita a varredura.
 - **Recibo** (`CreationSubjectErasureReceipt`, também guardado na linha): `policy`
   (`members-creation-subject-erasure-v1`), `erasureId`, `subject`, `sourceMode`, `deleted` por
-  tabela, `scheduled` (`prefixes`, `legacySweep`, `notBefore`), `pending` e `erasedAt`.
-- **Testes:** `tests/unit/creation-subject-erasure.test.ts` (prefixos, a ordem dos comandos e a
-  ficha da fila num banco de mentira) e `tests/unit/creation-subject-erasure-fences.test.ts`. A
-  prova no banco real entra junto com as migrations geradas.
+  tabela, `kept`, `scheduled` (`prefixes`, `legacySweep`, `notBefore`, `revision`), `pending` e
+  `erasedAt`.
+- **Testes:** `tests/unit/creation-subject-erasure.test.ts` (prefixos, cercas, ordem dos comandos,
+  versão da fila e a cerca do construtor, num banco de mentira) e
+  `tests/unit/creation-subject-erasure-fences.test.ts`. A prova no banco real entra junto com as
+  migrations geradas.
 
 ## Gravação das turmas online da escola (06/12/2026, oficinas da escola E-8)
 

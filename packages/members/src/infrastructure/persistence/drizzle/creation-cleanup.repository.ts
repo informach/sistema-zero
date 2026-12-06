@@ -119,10 +119,10 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       : null
   }
 
-  async complete(id: string, now: Date, leaseToken?: string): Promise<boolean> {
-    // Só o apagamento de um sujeito tem ficha; sem ela, essa fila nunca confirma.
-    if (leaseToken !== undefined)
-      return new DrizzleCreationSubjectErasureQueue(this.db).complete(id, now, leaseToken)
+  async complete(id: string, now: Date, revision?: number): Promise<boolean> {
+    // Só o apagamento de um sujeito tem versão; sem ela, essa fila nunca confirma.
+    if (revision !== undefined)
+      return new DrizzleCreationSubjectErasureQueue(this.db).complete(id, now, revision)
     const rows = await this.db
       .update(creationCleanupJobs)
       .set({ completedAt: now, lockedAt: null, lastError: null, updatedAt: now })
@@ -147,16 +147,10 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
     error: string,
     now: Date,
     retryAt: Date,
-    leaseToken?: string,
+    revision?: number,
   ): Promise<boolean> {
-    if (leaseToken !== undefined)
-      return new DrizzleCreationSubjectErasureQueue(this.db).fail(
-        id,
-        error,
-        now,
-        retryAt,
-        leaseToken,
-      )
+    if (revision !== undefined)
+      return new DrizzleCreationSubjectErasureQueue(this.db).fail(id, error, now, retryAt, revision)
     const rows = await this.db
       .update(creationCleanupJobs)
       .set({ lockedAt: null, lastError: error, notBefore: retryAt, updatedAt: now })
@@ -172,7 +166,10 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       plans.length === 1 ||
       (await new DrizzleGalleryCopyRepository(this.db).fail(id, error, now, retryAt)) ||
       (await new DrizzlePintaRetirementRepository(this.db).fail(id, retryAt)) ||
-      new DrizzleStudioSealedRetirementRepository(this.db).fail(id, retryAt)
+      (await new DrizzleStudioSealedRetirementRepository(this.db).fail(id, retryAt)) ||
+      // Um job de apagamento que voltou sem a versão (malformado) ainda solta o arrendamento e
+      // grava o erro: falhar nunca confirma, então não precisa de cerca.
+      new DrizzleCreationSubjectErasureQueue(this.db).fail(id, error, now, retryAt)
     )
   }
 }

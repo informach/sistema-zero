@@ -23,11 +23,13 @@ import {
   type ParsedCreationErasureSubject,
 } from '../../../domain/creations/creation-subject-erasure'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
+import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import { lockCanonicalSubject } from './canonical-subject-lock'
 import {
   creationSubjectErasurePrefixListPattern,
   creationSubjectErasures,
 } from './creation-subject-erasure.schema'
+import { readLearnerCreationFence } from './creation-subject-fence'
 import type { Database } from './db'
 import { galleryCopyAttemptPrefix } from './gallery-copy.repository'
 import { galleryCopyAttempts } from './schema'
@@ -157,6 +159,40 @@ export function creationSubjectErasurePrefixes(input: {
   return { prefixes: sorted, legacySweep: narrowed ? 'kids_tools_only' : 'whole_prefix' }
 }
 
+/** A lista guardada já é a estreita (pastas das ferramentas Kids no lugar da pasta inteira). */
+export function creationSubjectErasureNarrowed(
+  input: CreationErasureSubject,
+  prefixes: readonly string[],
+): boolean {
+  const subject = CreationErasureSubjectSchema.parse(input)
+  if (subject.kind !== 'learner_profile') return false
+  const legacy = legacySubjectCreationPrefix(subject)
+  return CREATION_STORAGE_TOOLS.some((tool) => prefixes.includes(`${legacy}${tool}/`))
+}
+
+/**
+ * A lista guardada mais a nova. Estreitar é para sempre: se esta chamada ou uma anterior viu o
+ * UUID de uma conta, a pasta inteira `creations/<id>/` sai da lista (senão o trabalhador ainda
+ * apagaria as coisas do adulto) e entram as pastas das ferramentas Kids. Recibo e lista concordam.
+ */
+export function mergeCreationSubjectErasurePrefixes(
+  input: CreationErasureSubject,
+  existing: readonly string[],
+  plan: { prefixes: readonly string[]; legacySweep: 'whole_prefix' | 'kids_tools_only' },
+): { prefixes: string[]; legacySweep: 'whole_prefix' | 'kids_tools_only' } {
+  const subject = CreationErasureSubjectSchema.parse(input)
+  const narrowed =
+    subject.kind === 'learner_profile' &&
+    (plan.legacySweep === 'kids_tools_only' || creationSubjectErasureNarrowed(subject, existing))
+  const all = new Set([...existing, ...plan.prefixes])
+  if (narrowed) {
+    const legacy = legacySubjectCreationPrefix(subject)
+    all.delete(legacy)
+    for (const tool of CREATION_STORAGE_TOOLS) all.add(`${legacy}${tool}/`)
+  }
+  return { prefixes: [...all].sort(), legacySweep: narrowed ? 'kids_tools_only' : 'whole_prefix' }
+}
+
 async function count(tx: Tx, query: SQL) {
   const [row] = await tx.execute<{ count: number }>(
     sql`with changed as(${query}) select count(*)::int as count from changed`,
@@ -199,6 +235,8 @@ async function sharesAccountUuid(
  * - Travas: `members-account:<criador>` → `learner-profile:<id>` → `creation-quota:<id>`
  *   (`lockCanonicalSubject`), depois a fonte das criações em modo compartilhado. Só SQL: nada de
  *   R2 nem RPC aqui dentro. `beforeSql` (o orçamento de quem chama) roda antes de cada comando.
+ * - Exige a cerca antes de gravar: perfil com a linha canônica e `deleted_at`; adulto com a cerca
+ *   da conta ou a remoção adulta. Sem ela, `CreationSubjectErasureConflictError` e nada muda.
  * - Grava (ou repete) `creation_subject_erasures` ANTES dos DELETEs: as cercas da 0290 só aceitam o
  *   DELETE das linhas deste sujeito nesta transação. A linha também agenda a retirada dos
  *   prefixos no R2 (escopo `subject-erasure`, sem finalizar a conta) depois do prazo das URLs.
@@ -207,7 +245,10 @@ async function sharesAccountUuid(
  *   recusaria, então as linhas são contadas e voltam como pendência tipada.
  * - Não apaga as âncoras (`creation_subject_generations`, `subject_domain_origins`,
  *   `creation_profile_origins`), o livro da virada (`creation_source_cut_items`) nem o Pensa.
- * - Repetir é idempotente: a mesma linha, os mesmos prefixos (união) e zero linhas na segunda vez.
+ * - As cercas curtas do construtor do Estúdio (`*_studio_builder_project_deletions`) ficam até
+ *   vencer; o recibo as conta em `kept`.
+ * - Repetir é idempotente: a mesma linha e zero linhas na segunda vez. A lista é a união (estreita
+ *   para sempre quando aparece o UUID de uma conta); se ela mudou, a versão sobe e a retirada reabre.
  */
 export async function eraseCanonicalSubjectCreationsOn(
   tx: Tx,
@@ -236,14 +277,17 @@ export async function eraseCanonicalSubjectCreationsOn(
     sql`select creator_account_snapshot_id::text as creator, to_char(auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as generation from ${T('creation_subject_generations')} where subject_kind=${kind} and subject_id=${id}::uuid`,
   )
   if (anchor && anchor.creator !== creator) throw new CreationSubjectErasureConflictError()
+  // A cerca, antes de gravar qualquer coisa: sem ela, um escritor ainda salvaria trabalho novo que a
+  // varredura levaria 20 minutos depois. O perfil precisa da linha canônica com `deleted_at` (o
+  // par da Família não grava outra cerca para o perfil só legado); o adulto, da cerca da conta ou
+  // da remoção adulta (`isAdultNamespaceClosed`, a mesma leitura dos escritores).
+  await beforeSql()
   if (subject.kind === 'learner_profile') {
-    await beforeSql()
-    const [profile] = await tx.execute<{ creator: string | null; fenced: boolean }>(
-      sql`select creator_account_snapshot_id::text as creator, deleted_at is not null as fenced from ${T('canonical_learner_profiles')} where profile_id=${id}::uuid`,
-    )
-    if (profile && (!profile.fenced || profile.creator !== creator))
+    const profile = await readLearnerCreationFence(tx, id)
+    if (!profile?.fenced || profile.creator !== creator)
       throw new CreationSubjectErasureConflictError()
-  }
+  } else if (!(await isAdultNamespaceClosed(tx, id)))
+    throw new CreationSubjectErasureConflictError()
   const shared =
     subject.kind === 'learner_profile' &&
     (await sharesAccountUuid(tx, subject, options.accountIds ?? [], beforeSql))
@@ -262,8 +306,22 @@ export async function eraseCanonicalSubjectCreationsOn(
     throw new CreationHistoryUnavailableError()
   const sourceMode: CreationSourceMode = mode
 
+  // O registro durável de uma chamada anterior (estreitar é para sempre; ver o merge abaixo).
+  await beforeSql()
+  const [existing] = await tx
+    .select()
+    .from(creationSubjectErasures)
+    .where(
+      and(eq(creationSubjectErasures.subjectKind, kind), eq(creationSubjectErasures.subjectId, id)),
+    )
+    .for('update')
+  if (existing && existing.creatorAccountSnapshotId !== creator)
+    throw new CreationSubjectErasureConflictError()
+  const narrow =
+    shared || (existing !== undefined && creationSubjectErasureNarrowed(subject, existing.prefixes))
+
   // As cópias da galeria: a pasta exata de cada tentativa (precisa quando a pasta inteira não sai).
-  const exactCopies = shared || subject.kind === 'adult_account'
+  const exactCopies = narrow || subject.kind === 'adult_account'
   await beforeSql()
   const copies = await tx.execute<{
     generation: string
@@ -291,43 +349,46 @@ export async function eraseCanonicalSubjectCreationsOn(
   const plan = creationSubjectErasurePrefixes({
     subject,
     generation: anchor?.generation ?? null,
-    sharedLegacyPrefix: shared,
+    sharedLegacyPrefix: narrow,
     galleryCopies: copyPrefixes,
   })
 
   // O registro durável e a autorização desta transação, antes de qualquer DELETE.
-  await beforeSql()
-  const [existing] = await tx
-    .select()
-    .from(creationSubjectErasures)
-    .where(
-      and(eq(creationSubjectErasures.subjectKind, kind), eq(creationSubjectErasures.subjectId, id)),
-    )
-    .for('update')
-  if (existing && existing.creatorAccountSnapshotId !== creator)
-    throw new CreationSubjectErasureConflictError()
-  const prefixes = [...new Set([...(existing?.prefixes ?? []), ...plan.prefixes])].sort()
+  const merged = mergeCreationSubjectErasurePrefixes(subject, existing?.prefixes ?? [], plan)
+  const prefixes = merged.prefixes
   if (prefixes.length > MAX_PREFIXES || !creationSubjectErasurePrefixesValid(subject, prefixes))
     throw new CreationSubjectErasureConflictError()
+  const changed =
+    !existing ||
+    existing.prefixes.length !== prefixes.length ||
+    [...existing.prefixes].sort().some((prefix, index) => prefix !== prefixes[index])
   const due = new Date(now.getTime() + CREATION_OBJECT_RELEASE_GRACE_MS)
-  const notBefore = existing && existing.notBefore > due ? existing.notBefore : due
+  const notBefore = existing && (!changed || existing.notBefore > due) ? existing.notBefore : due
+  const revision = !existing ? 1 : changed ? existing.revision + 1 : existing.revision
   const erasureId = existing?.id ?? randomUUID()
   await beforeSql()
-  if (existing)
-    // A repetição solta o arrendamento e apaga a ficha: o ack de um claim anterior (que recebeu a
-    // lista velha de prefixos) não confirma mais nada; o próximo claim recebe a lista unida.
+  if (existing && changed)
+    // A lista mudou: nova versão, retirada reaberta e reagendada. O ack de um claim da versão
+    // anterior (a lista velha) não confirma mais nada; o próximo claim recebe a lista nova.
     await tx
       .update(creationSubjectErasures)
       .set({
         transactionId: sql`pg_current_xact_id()::text`,
         prefixes,
+        revision,
         notBefore,
         lockedAt: null,
-        leaseToken: null,
         lastError: null,
         completedAt: null,
         updatedAt: now,
       })
+      .where(eq(creationSubjectErasures.id, erasureId))
+  else if (existing)
+    // A mesma lista: só a autorização desta transação. A retirada segue como estava (o sujeito
+    // está cercado desde o primeiro apagamento; nada novo chega aos prefixos).
+    await tx
+      .update(creationSubjectErasures)
+      .set({ transactionId: sql`pg_current_xact_id()::text`, updatedAt: now })
       .where(eq(creationSubjectErasures.id, erasureId))
   else
     await tx.insert(creationSubjectErasures).values({
@@ -411,14 +472,15 @@ export async function eraseCanonicalSubjectCreationsOn(
     tx,
     sql`delete from ${T('studio_builder_jobs')} where user_id=${id}::uuid and audience=${audience} returning 1`,
   )
-  const deletions =
+  // As cercas curtas do construtor ficam até vencer (`purgeExpired`): apagá-las deixaria um pedido
+  // em voo ressuscitar os trabalhos de um projeto removido. Só contadas.
+  const fences =
     subject.kind === 'adult_account'
       ? ('adult_studio_builder_project_deletions' as const)
       : ('studio_builder_project_deletions' as const)
   await beforeSql()
-  deleted[deletions] = await count(
-    tx,
-    sql`delete from ${T(deletions)} where user_id=${id}::uuid returning 1`,
+  const [kept] = await tx.execute<{ count: number }>(
+    sql`select count(*)::int as count from ${T(fences)} where user_id=${id}::uuid`,
   )
 
   const receipt: CreationSubjectErasureReceipt = {
@@ -430,7 +492,16 @@ export async function eraseCanonicalSubjectCreationsOn(
         : { kind: 'learner_profile', profileId: subject.profileId },
     sourceMode,
     deleted,
-    scheduled: { prefixes, legacySweep: plan.legacySweep, notBefore: notBefore.toISOString() },
+    kept:
+      fences === 'adult_studio_builder_project_deletions'
+        ? { adult_studio_builder_project_deletions: kept?.count ?? 0 }
+        : { studio_builder_project_deletions: kept?.count ?? 0 },
+    scheduled: {
+      prefixes,
+      legacySweep: merged.legacySweep,
+      notBefore: notBefore.toISOString(),
+      revision,
+    },
     pending,
     erasedAt: now.toISOString(),
   }
@@ -445,9 +516,10 @@ export async function eraseCanonicalSubjectCreationsOn(
 /**
  * A fila da retirada dos prefixos (escopo `subject-erasure` da limpeza do member-shell). O job
  * nunca carrega conta nem perfis: o trabalhador só apaga os prefixos e confirma, sem finalizar.
- * Cada claim leva uma ficha nova (`lease_token`); confirmar e falhar exigem a ficha atual. Uma
- * repetição do apagamento (prefixos novos) ou um claim depois do prazo apaga ou troca a ficha: o
- * ack do claim velho muda zero linhas e devolve `false`, sem erro.
+ * O claim devolve a versão da lista (`revision`) e só ela confirma. Uma repetição do apagamento
+ * que muda a lista sobe a versão: o ack do claim velho muda zero linhas e volta `false`, sem erro.
+ * Um novo claim depois do prazo NÃO muda a versão: o primeiro trabalhador ainda confirma a mesma
+ * lista (apagar é idempotente), e o segundo ack vira um `false` inofensivo.
  */
 export class DrizzleCreationSubjectErasureQueue {
   constructor(private readonly db: Database) {}
@@ -471,11 +543,10 @@ export class DrizzleCreationSubjectErasureQueue {
         .limit(1)
         .for('update', { skipLocked: true })
       if (!row) return null
-      const attempts = row.attempts + 1,
-        leaseToken = randomUUID()
+      const attempts = row.attempts + 1
       await tx
         .update(creationSubjectErasures)
-        .set({ lockedAt: now, leaseToken, attempts, updatedAt: now })
+        .set({ lockedAt: now, attempts, updatedAt: now })
         .where(eq(creationSubjectErasures.id, row.id))
       return {
         id: row.id,
@@ -484,21 +555,21 @@ export class DrizzleCreationSubjectErasureQueue {
         userIds: [],
         prefixes: row.prefixes,
         attempts,
-        leaseToken,
+        revision: row.revision,
       }
     })
   }
 
-  /** Só a ficha do claim atual confirma (a lista de prefixos que esse claim recebeu). */
-  async complete(id: string, now: Date, leaseToken: string): Promise<boolean> {
-    if (!UUID.test(leaseToken)) return false
+  /** Só a versão que o claim recebeu confirma (a lista que o trabalhador apagou). */
+  async complete(id: string, now: Date, revision: number): Promise<boolean> {
+    if (!Number.isSafeInteger(revision) || revision < 1) return false
     const rows = await this.db
       .update(creationSubjectErasures)
-      .set({ completedAt: now, lockedAt: null, leaseToken: null, lastError: null, updatedAt: now })
+      .set({ completedAt: now, lockedAt: null, lastError: null, updatedAt: now })
       .where(
         and(
           eq(creationSubjectErasures.id, id),
-          eq(creationSubjectErasures.leaseToken, leaseToken),
+          eq(creationSubjectErasures.revision, revision),
           isNull(creationSubjectErasures.completedAt),
         ),
       )
@@ -506,27 +577,25 @@ export class DrizzleCreationSubjectErasureQueue {
     return rows.length === 1
   }
 
+  /**
+   * Falhar só solta o arrendamento e reagenda; nunca confirma. Com a versão, só a mesma versão;
+   * sem ela (um job que voltou malformado), pelo id, para o erro não sumir com a linha presa.
+   */
   async fail(
     id: string,
     error: string,
     now: Date,
     retryAt: Date,
-    leaseToken: string,
+    revision?: number,
   ): Promise<boolean> {
-    if (!UUID.test(leaseToken)) return false
+    if (revision !== undefined && (!Number.isSafeInteger(revision) || revision < 1)) return false
     const rows = await this.db
       .update(creationSubjectErasures)
-      .set({
-        lockedAt: null,
-        leaseToken: null,
-        lastError: error.slice(0, 1000),
-        notBefore: retryAt,
-        updatedAt: now,
-      })
+      .set({ lockedAt: null, lastError: error.slice(0, 1000), notBefore: retryAt, updatedAt: now })
       .where(
         and(
           eq(creationSubjectErasures.id, id),
-          eq(creationSubjectErasures.leaseToken, leaseToken),
+          revision === undefined ? undefined : eq(creationSubjectErasures.revision, revision),
           isNull(creationSubjectErasures.completedAt),
         ),
       )

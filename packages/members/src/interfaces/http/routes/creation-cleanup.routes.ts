@@ -33,16 +33,16 @@ export function creationCleanupRoutes(deps: {
     )
     .post(
       '/:id/complete',
-      // `{ leaseToken }` só no apagamento de um sujeito: a ficha velha confirma nada (`false`).
+      // `{ revision }` só no apagamento de um sujeito: a versão velha não confirma (`false`).
       async ({ params, body }) => ({
-        completed: await deps.cleanup.complete(params.id, body?.leaseToken),
+        completed: await deps.cleanup.complete(params.id, body?.revision),
       }),
       { params: IdParams, body: CreationCleanupCompleteBody },
     )
     .post(
       '/:id/fail',
       async ({ params, body }) => ({
-        released: await deps.cleanup.fail(params.id, body.error, body.attempts, body.leaseToken),
+        released: await deps.cleanup.fail(params.id, body.error, body.attempts, body.revision),
       }),
       { params: IdParams, body: CreationCleanupFailureBody },
     )

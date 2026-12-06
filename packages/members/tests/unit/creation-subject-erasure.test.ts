@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { creationPartStorageKey, creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { ForbiddenError } from '@sistemazero/core/http'
 import { galleryCopyItemPrefix, pintaLessonDeliveryKey } from '@sistemazero/core/learning'
 import { drizzle } from 'drizzle-orm/pg-proxy'
 import {
@@ -17,6 +18,7 @@ import {
   eraseCanonicalSubjectCreationsOn,
   legacySubjectCreationPrefix,
 } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure'
+import { assertCreationSubjectOpen } from '../../src/infrastructure/persistence/drizzle/creation-subject-fence'
 import { galleryCopyAttemptPrefix } from '../../src/infrastructure/persistence/drizzle/gallery-copy.repository'
 
 /**
@@ -198,6 +200,8 @@ describe('prefixos do apagamento das criações do sujeito', () => {
 type Scenario = {
   anchor?: { creator: string | null; generation: string }
   profile?: { creator: string | null; fenced: boolean }
+  /** A cerca do adulto (`isAdultNamespaceClosed`). */
+  adultClosed?: boolean
   sharedProbe?: boolean
   mode: 'legacy' | 'frozen' | 'canonical'
   copies?: { generation: string; block_id: string; request_id: string | null }[]
@@ -213,9 +217,10 @@ function fakeDatabase(scenario: Scenario, store?: ErasureStore) {
       if (stored) return stored
       const rows = scenario.rows ?? {}
       if (text.includes('as shared')) return { rows: [{ shared: scenario.sharedProbe === true }] }
+      if (text.includes('as closed')) return { rows: [{ closed: scenario.adultClosed === true }] }
       if (text.includes('from "members"."creation_subject_generations" where subject_kind='))
         return { rows: scenario.anchor ? [scenario.anchor] : [] }
-      if (text.includes('from "members"."canonical_learner_profiles" where profile_id='))
+      if (text.includes('canonical_learner_profiles where profile_id='))
         return { rows: scenario.profile ? [scenario.profile] : [] }
       if (text.includes('"creation_source_controls"')) return { rows: [{ mode: scenario.mode }] }
       if (text.includes(`snapshot->>'requestId'`)) return { rows: scenario.copies ?? [] }
@@ -304,6 +309,7 @@ function erasureStore() {
       const [, names = '', values = ''] = /\(([^)]*)\) values \((.*)\)$/.exec(text) ?? []
       const defaults: Record<string, unknown> = {
         transaction_id: String(transactionId),
+        revision: 1,
         attempts: 0,
       }
       const row: Record<string, unknown> = {}
@@ -372,6 +378,7 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
         creations: 3,
         gallery_copy_attempts: 1,
         studio_sealed_heads: 1,
+        studio_builder_project_deletions: 2,
       },
     })
     let budget = 0
@@ -414,15 +421,17 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
       'creation_subject_bindings',
       'gallery_copy_attempts',
       'studio_builder_jobs',
-      'studio_builder_project_deletions',
     ])
-    // As âncoras, os marcadores, o livro da virada e o Pensa nunca entram.
+    // As âncoras, os marcadores, o livro da virada, o Pensa e as cercas curtas do construtor do
+    // Estúdio (ficam até vencer) nunca entram.
     for (const kept of [
       'creation_subject_generations',
       'subject_domain_origins',
       'creation_profile_origins',
       'creation_source_cut_items',
       'pensa_projects',
+      'studio_builder_project_deletions',
+      'adult_studio_builder_project_deletions',
     ])
       expect(deletedTables(log)).not.toContain(kept)
     // O orçamento de quem chama roda antes de cada comando.
@@ -437,6 +446,7 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
         gallery_copy_attempts: 1,
         studio_sealed_heads: 1,
       },
+      kept: { studio_builder_project_deletions: 2 },
       scheduled: {
         prefixes: [
           `creations/${P}/`,
@@ -445,6 +455,7 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
         ],
         legacySweep: 'whole_prefix',
         notBefore: '2026-12-06T12:20:00.000Z',
+        revision: 1,
       },
       pending: [],
       erasedAt: now.toISOString(),
@@ -519,12 +530,16 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
     expect(receipt.scheduled.legacySweep).toBe('kids_tools_only')
   })
 
-  test('adulto: as tabelas do adulto, a pasta adulta e as linhas do público adulto', async () => {
-    const { tx, log } = fakeDatabase({ mode: 'legacy', rows: { creations: 2 } })
+  test('adulto encerrado: as tabelas do adulto, a pasta adulta e as linhas do público adulto', async () => {
+    const { tx, log } = fakeDatabase({
+      adultClosed: true,
+      mode: 'legacy',
+      rows: { creations: 2, adult_studio_builder_project_deletions: 1 },
+    })
     const receipt = await eraseCanonicalSubjectCreationsOn(tx, adult, async () => {}, { now })
     expect(lockKeys(log)).toEqual([`members-account:${A}`, `creation-quota:${A}`])
-    expect(deletedTables(log)).toContain('adult_studio_builder_project_deletions')
-    expect(deletedTables(log)).not.toContain('studio_builder_project_deletions')
+    expect(deletedTables(log)).not.toContain('adult_studio_builder_project_deletions')
+    expect(receipt.kept).toEqual({ adult_studio_builder_project_deletions: 1 })
     const legacyDelete = log.find((entry) =>
       entry.sql.startsWith('with changed as(delete from "members"."creations"'),
     )
@@ -535,19 +550,27 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
     ])
   })
 
-  test('perfil sem a cerca, ou com outro criador na âncora: nada é gravado nem apagado', async () => {
-    for (const scenario of [
-      { profile: { creator: A, fenced: false }, mode: 'legacy' as const },
-      {
-        anchor: { creator: OTHER, generation: BIRTH },
-        profile: { creator: A, fenced: true },
-        mode: 'legacy' as const,
-      },
-    ]) {
-      const { tx, log } = fakeDatabase(scenario)
+  test.each([
+    ['perfil sem a cerca', learner, { profile: { creator: A, fenced: false } }],
+    // O par da Família não grava cerca para o perfil só legado: sem linha canônica, nada sai.
+    ['perfil sem linha canônica', learner, {}],
+    [
+      'perfil com outro criador na âncora',
+      learner,
+      { anchor: { creator: OTHER, generation: BIRTH }, profile: { creator: A, fenced: true } },
+    ],
+    [
+      'perfil com outro criador na linha canônica',
+      learner,
+      { profile: { creator: OTHER, fenced: true } },
+    ],
+    ['adulto sem a cerca da conta nem a remoção adulta', adult, { adultClosed: false }],
+  ] as const)('%s: recusa sem gravar nem apagar nada', async (_case, subject, scenario) => {
+    {
+      const { tx, log } = fakeDatabase({ ...scenario, mode: 'legacy' })
       let refused: unknown = null
       try {
-        await eraseCanonicalSubjectCreationsOn(tx, learner, async () => {}, { now })
+        await eraseCanonicalSubjectCreationsOn(tx, subject, async () => {}, { now })
       } catch (error) {
         refused = error
       }
@@ -559,40 +582,59 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
   })
 })
 
-describe('fila da retirada: a ficha do claim cerca o ack velho', () => {
+describe('fila da retirada: a versão da lista cerca o ack velho', () => {
   const minutes = (n: number) => new Date(now.getTime() + n * 60_000)
   const lease = (at: Date) => new Date(at.getTime() - 10 * 60_000)
+  const profile = { creator: A, fenced: true }
+  type Claimed = { id: string; revision: number; prefixes: string[] }
 
-  test('claim, repetição com prefixo a mais, ack velho não fecha; novo claim fecha', async () => {
+  test('claim, prazo vence, novo claim: o primeiro trabalhador ainda fecha a mesma lista', async () => {
     const store = erasureStore()
-    const profile = { creator: A, fenced: true }
-    // 1º apagamento, ainda sem âncora: dois prefixos.
-    const first = fakeDatabase({ profile, mode: 'legacy' }, store)
-    await eraseCanonicalSubjectCreationsOn(first.tx, learner, async () => {}, { now })
-    expect(store.rows).toHaveLength(1)
-    const id = store.rows[0]?.id as string
-    const queue = new DrizzleCreationSubjectErasureQueue(first.db)
+    const { tx, db } = fakeDatabase({ profile, mode: 'legacy' }, store)
+    await eraseCanonicalSubjectCreationsOn(tx, learner, async () => {}, { now })
+    const queue = new DrizzleCreationSubjectErasureQueue(db)
     // Antes do prazo das URLs, nada sai.
     expect(await queue.claim(minutes(5), lease(minutes(5)))).toBeNull()
-    const stale = await queue.claim(minutes(21), lease(minutes(21)))
-    expect(stale).toMatchObject({
-      id,
+    const first = (await queue.claim(minutes(21), lease(minutes(21)))) as Claimed
+    expect(first).toMatchObject({
       scope: 'subject-erasure',
       accountId: null,
       userIds: [],
       attempts: 1,
-      prefixes: [`creations/${P}/`, `subject-creations/v1/learner_profile/creations/${P}/`],
+      revision: 1,
     })
-    const staleToken = (stale as { leaseToken: string }).leaseToken
-    expect(staleToken).toMatch(/^[0-9a-f-]{36}$/)
+    // O arrendamento de 10 minutos ainda vale; depois dele, outro trabalhador pega a mesma versão.
+    expect(await queue.claim(minutes(25), lease(minutes(25)))).toBeNull()
+    const second = (await queue.claim(minutes(32), lease(minutes(32)))) as Claimed
+    expect(second).toMatchObject({ id: first.id, revision: 1, attempts: 2 })
+    // O primeiro termina depois e fecha (apagar é idempotente); o segundo ack não muda nada.
+    expect(await queue.complete(first.id, minutes(33), first.revision)).toBe(true)
+    expect(await queue.complete(second.id, minutes(34), second.revision)).toBe(false)
+    expect(store.rows[0]?.completed_at).toBe(minutes(33).toISOString())
+    expect(await queue.claim(minutes(60), lease(minutes(60)))).toBeNull()
+    // Sem versão, essa fila nunca confirma.
+    expect(await queue.complete(first.id, minutes(61), 0)).toBe(false)
+  })
 
-    // Repetição em outra transação, agora com a âncora: o prefixo da aula entra.
+  test('repetição com prefixo a mais: versão nova, o ack da velha não fecha; o novo claim fecha', async () => {
+    const store = erasureStore()
+    const first = fakeDatabase({ profile, mode: 'legacy' }, store)
+    await eraseCanonicalSubjectCreationsOn(first.tx, learner, async () => {}, { now })
+    const queue = new DrizzleCreationSubjectErasureQueue(first.db)
+    const stale = (await queue.claim(minutes(21), lease(minutes(21)))) as Claimed
+    expect(stale.prefixes).toEqual([
+      `creations/${P}/`,
+      `subject-creations/v1/learner_profile/creations/${P}/`,
+    ])
+    // Outra transação, agora com a âncora: o prefixo da aula entra e a versão sobe.
     store.nextTransaction()
     const second = fakeDatabase(
       { anchor: { creator: A, generation: BIRTH }, profile, mode: 'legacy' },
       store,
     )
-    await eraseCanonicalSubjectCreationsOn(second.tx, learner, async () => {}, { now: minutes(22) })
+    const receipt = await eraseCanonicalSubjectCreationsOn(second.tx, learner, async () => {}, {
+      now: minutes(22),
+    })
     const merged = [
       `creations/${P}/`,
       `subject-creations/v1/learner_profile/creations/${P}/`,
@@ -600,49 +642,151 @@ describe('fila da retirada: a ficha do claim cerca o ack velho', () => {
     ]
     expect(store.rows).toHaveLength(1)
     expect(store.rows[0]?.transaction_id).toBe('1001')
-    expect(store.rows[0]?.lease_token).toBeNull()
-
-    // O ack e a falha do claim velho não mudam nada: a linha segue aberta com a lista unida.
-    expect(await queue.complete(id, minutes(23), staleToken)).toBe(false)
-    expect(await queue.fail(id, 'R2 fora', minutes(23), minutes(24), staleToken)).toBe(false)
+    expect(store.rows[0]?.revision).toBe(2)
+    expect(receipt.scheduled).toMatchObject({ prefixes: merged, revision: 2 })
+    // O ack e a falha da versão velha não mudam nada: a linha segue aberta com a lista unida.
+    expect(await queue.complete(stale.id, minutes(23), stale.revision)).toBe(false)
+    expect(await queue.fail(stale.id, 'R2 fora', minutes(23), minutes(24), stale.revision)).toBe(
+      false,
+    )
     expect(store.rows[0]?.completed_at).toBeNull()
     expect(JSON.parse(store.rows[0]?.prefixes as string)).toEqual(merged)
-
-    // A retirada foi reagendada: só depois do novo prazo.
+    // A retirada foi reagendada: só depois do novo prazo, com a lista nova.
     expect(await queue.claim(minutes(30), lease(minutes(30)))).toBeNull()
-    const current = await queue.claim(minutes(43), lease(minutes(43)))
-    expect(current).toMatchObject({ id, prefixes: merged, attempts: 2 })
-    const token = (current as { leaseToken: string }).leaseToken
-    expect(token).not.toBe(staleToken)
-    expect(await queue.complete(id, minutes(44), staleToken)).toBe(false)
-    expect(await queue.complete(id, minutes(44), token)).toBe(true)
+    const current = (await queue.claim(minutes(43), lease(minutes(43)))) as Claimed
+    expect(current).toMatchObject({ id: stale.id, prefixes: merged, revision: 2 })
+    expect(await queue.complete(current.id, minutes(44), current.revision)).toBe(true)
     expect(store.rows[0]?.completed_at).toBe(minutes(44).toISOString())
-    expect(store.rows[0]?.lease_token).toBeNull()
-    expect(await queue.claim(minutes(60), lease(minutes(60)))).toBeNull()
-    // Sem ficha (um worker antigo), a fila nunca confirma.
-    expect(await queue.complete(id, minutes(61), '')).toBe(false)
   })
 
-  test('claim depois do prazo do arrendamento troca a ficha: o primeiro worker não confirma', async () => {
+  test('repetição com a mesma lista: a versão fica e a retirada já feita não reabre', async () => {
     const store = erasureStore()
-    const { tx, db } = fakeDatabase(
-      { profile: { creator: A, fenced: true }, mode: 'legacy' },
-      store,
-    )
+    const { tx, db } = fakeDatabase({ profile, mode: 'legacy' }, store)
     await eraseCanonicalSubjectCreationsOn(tx, learner, async () => {}, { now })
     const queue = new DrizzleCreationSubjectErasureQueue(db)
-    const first = (await queue.claim(minutes(21), lease(minutes(21)))) as {
-      id: string
-      leaseToken: string
-    }
-    expect(await queue.claim(minutes(25), lease(minutes(25)))).toBeNull()
-    const second = (await queue.claim(minutes(32), lease(minutes(32)))) as { leaseToken: string }
-    expect(second.leaseToken).not.toBe(first.leaseToken)
-    expect(await queue.complete(first.id, minutes(33), first.leaseToken)).toBe(false)
-    expect(await queue.fail(first.id, 'R2 fora', minutes(33), minutes(34), second.leaseToken)).toBe(
-      true,
+    const claimed = (await queue.claim(minutes(21), lease(minutes(21)))) as Claimed
+    expect(await queue.complete(claimed.id, minutes(22), claimed.revision)).toBe(true)
+    store.nextTransaction()
+    const again = fakeDatabase({ profile, mode: 'legacy' }, store)
+    const receipt = await eraseCanonicalSubjectCreationsOn(again.tx, learner, async () => {}, {
+      now: minutes(40),
+    })
+    expect(store.rows[0]).toMatchObject({
+      revision: 1,
+      transaction_id: '1001',
+      completed_at: minutes(22).toISOString(),
+    })
+    expect(receipt.scheduled).toMatchObject({
+      revision: 1,
+      notBefore: '2026-12-06T12:20:00.000Z',
+    })
+  })
+
+  test('repetição que estreita: a pasta inteira sai da lista guardada e do recibo', async () => {
+    const store = erasureStore()
+    const first = fakeDatabase({ profile, mode: 'legacy' }, store)
+    await eraseCanonicalSubjectCreationsOn(first.tx, learner, async () => {}, { now })
+    expect(JSON.parse(store.rows[0]?.prefixes as string)).toContain(`creations/${P}/`)
+    // Na segunda vez quem chama conhece a conta com o UUID do perfil.
+    store.nextTransaction()
+    const second = fakeDatabase(
+      {
+        profile,
+        mode: 'legacy',
+        copies: [{ generation: COPY_GENERATION, block_id: BLOCK, request_id: REQUEST }],
+      },
+      store,
     )
-    expect(store.rows[0]?.last_error).toBe('R2 fora')
-    expect(store.rows[0]?.completed_at).toBeNull()
+    const receipt = await eraseCanonicalSubjectCreationsOn(second.tx, learner, async () => {}, {
+      now: minutes(5),
+      accountIds: [P],
+    })
+    const stored = JSON.parse(store.rows[0]?.prefixes as string) as string[]
+    expect(stored).not.toContain(`creations/${P}/`)
+    expect(stored).toContain(`creations/${P}/studio/`)
+    expect(stored).toContain(copy(P))
+    expect(receipt.scheduled.prefixes).toEqual(stored)
+    expect(receipt.scheduled).toMatchObject({ legacySweep: 'kids_tools_only', revision: 2 })
+    // Estreitar é para sempre: uma terceira chamada sem o sinal não volta à pasta inteira.
+    store.nextTransaction()
+    const third = fakeDatabase({ profile, mode: 'legacy' }, store)
+    const after = await eraseCanonicalSubjectCreationsOn(third.tx, learner, async () => {}, {
+      now: minutes(6),
+    })
+    expect(after.scheduled.prefixes).not.toContain(`creations/${P}/`)
+    expect(after.scheduled).toMatchObject({ legacySweep: 'kids_tools_only', revision: 2 })
+  })
+
+  test('falha sem a versão (job malformado) ainda chega à linha pelo id e grava o erro', async () => {
+    const store = erasureStore()
+    const { tx, db } = fakeDatabase({ profile, mode: 'legacy' }, store)
+    await eraseCanonicalSubjectCreationsOn(tx, learner, async () => {}, { now })
+    const queue = new DrizzleCreationSubjectErasureQueue(db)
+    const claimed = (await queue.claim(minutes(21), lease(minutes(21)))) as Claimed
+    expect(await queue.fail(claimed.id, 'Job inválido', minutes(22), minutes(23))).toBe(true)
+    expect(store.rows[0]).toMatchObject({
+      last_error: 'Job inválido',
+      locked_at: null,
+      not_before: minutes(23).toISOString(),
+      completed_at: null,
+    })
+  })
+})
+
+describe('cerca do sujeito no construtor do Estúdio', () => {
+  function fenceDatabase(answers: { profileFenced?: boolean; adultClosed?: boolean }) {
+    const log: { sql: string; params: unknown[] }[] = []
+    const db = drizzle(
+      async (text, params) => {
+        log.push({ sql: text, params })
+        if (text.includes('as closed')) return { rows: [{ closed: answers.adultClosed === true }] }
+        if (text.includes('canonical_learner_profiles where profile_id='))
+          return answers.profileFenced === undefined
+            ? { rows: [] }
+            : { rows: [{ creator: A, fenced: answers.profileFenced }] }
+        return { rows: [] }
+      },
+      { casing: 'snake_case' },
+    )
+    return { db: db as unknown as Parameters<typeof assertCreationSubjectOpen>[0], log }
+  }
+  async function refusal(work: () => Promise<unknown>) {
+    try {
+      await work()
+      return null
+    } catch (error) {
+      return error
+    }
+  }
+
+  test('perfil cercado não abre trabalho novo; a trava do perfil vem antes da leitura', async () => {
+    const fenced = fenceDatabase({ profileFenced: true })
+    const error = await refusal(() =>
+      assertCreationSubjectOpen(fenced.db, { accountId: A, userId: P, audience: 'kids' }),
+    )
+    expect(error instanceof ForbiddenError).toBe(true)
+    expect(fenced.log[0]?.params).toEqual([`learner-profile:${P}`])
+    for (const answers of [{ profileFenced: false }, {}]) {
+      const open = fenceDatabase(answers)
+      expect(
+        await refusal(() => assertCreationSubjectOpen(open.db, { accountId: A, userId: P })),
+      ).toBeNull()
+    }
+  })
+
+  test('adulto encerrado não abre trabalho novo; adulto aberto segue', async () => {
+    const closed = fenceDatabase({ adultClosed: true })
+    expect(
+      (await refusal(() =>
+        assertCreationSubjectOpen(closed.db, { accountId: A, userId: A, audience: 'adult' }),
+      )) instanceof ForbiddenError,
+    ).toBe(true)
+    const open = fenceDatabase({ adultClosed: false })
+    expect(
+      await refusal(() =>
+        assertCreationSubjectOpen(open.db, { accountId: A, userId: A, audience: 'adult' }),
+      ),
+    ).toBeNull()
+    expect(open.log.some((entry) => entry.sql.includes('learner-profile'))).toBe(false)
   })
 })

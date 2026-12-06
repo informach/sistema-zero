@@ -77,10 +77,11 @@ export const creationSubjectErasures = members.table(
     notBefore: timestamp('not_before', { withTimezone: true, precision: 6 }).notNull(),
     lockedAt: timestamp('locked_at', { withTimezone: true, precision: 6 }),
     /**
-     * A ficha da tentativa arrendada: nova a cada claim, apagada por toda repetição do apagamento.
-     * Só quem tem a ficha atual confirma ou falha; o ack de um claim antigo não muda nada.
+     * A versão da lista de prefixos: sobe só quando uma repetição do apagamento muda a lista. O
+     * claim devolve a versão e só ela confirma; um novo claim depois do prazo NÃO muda a versão
+     * (apagar é idempotente: dois trabalhadores podem fechar a mesma versão).
      */
-    leaseToken: uuid('lease_token'),
+    revision: integer('revision').notNull().default(1),
     attempts: integer('attempts').notNull().default(0),
     lastError: text('last_error'),
     completedAt: timestamp('completed_at', { withTimezone: true, precision: 6 }),
@@ -100,7 +101,7 @@ export const creationSubjectErasures = members.table(
     ),
     check(
       'creation_subject_erasures_state_ck',
-      sql`(jsonb_typeof(${t.receipt})='object' and ${t.transactionId} ~ '^[0-9]+$' and ${t.attempts}>=0 and (${t.lastError} is null or char_length(${t.lastError})<=1000) and (${t.completedAt} is null or ${t.lockedAt} is null) and ((${t.leaseToken} is null)=(${t.lockedAt} is null))) is true`,
+      sql`(jsonb_typeof(${t.receipt})='object' and ${t.transactionId} ~ '^[0-9]+$' and ${t.attempts}>=0 and (${t.lastError} is null or char_length(${t.lastError})<=1000) and (${t.completedAt} is null or ${t.lockedAt} is null) and ${t.revision}>=1) is true`,
     ),
   ],
 )

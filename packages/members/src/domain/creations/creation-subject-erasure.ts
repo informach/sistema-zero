@@ -55,6 +55,13 @@ export const LEGACY_CREATION_ERASURE_TABLES = [
 export const OPERATIONAL_CREATION_ERASURE_TABLES = [
   'gallery_copy_attempts',
   'studio_builder_jobs',
+] as const
+
+/**
+ * Ficam até vencer (`purgeExpired` do construtor do Estúdio): a cerca curta que impede um pedido
+ * de construção em voo de ressuscitar os trabalhos de um projeto removido. Só ids e prazo.
+ */
+export const KEPT_CREATION_ERASURE_TABLES = [
   'studio_builder_project_deletions',
   'adult_studio_builder_project_deletions',
 ] as const
@@ -63,6 +70,7 @@ export type CreationErasureTable =
   | (typeof CANONICAL_CREATION_ERASURE_TABLES)[number]
   | (typeof LEGACY_CREATION_ERASURE_TABLES)[number]
   | (typeof OPERATIONAL_CREATION_ERASURE_TABLES)[number]
+export type KeptCreationErasureTable = (typeof KEPT_CREATION_ERASURE_TABLES)[number]
 
 export type CreationSourceMode = 'legacy' | 'frozen' | 'canonical'
 
@@ -92,6 +100,8 @@ export interface CreationSubjectErasureReceipt {
   sourceMode: CreationSourceMode
   /** Linhas apagadas nesta chamada, por tabela (zero incluído). */
   deleted: Partial<Record<CreationErasureTable, number>>
+  /** Linhas que ficam até vencer (cercas do construtor do Estúdio), contadas. */
+  kept: Partial<Record<KeptCreationErasureTable, number>>
   scheduled: {
     /** Prefixos do R2 UGC que o trabalhador `subject-erasure` retira, em ordem. */
     prefixes: string[]
@@ -103,12 +113,17 @@ export interface CreationSubjectErasureReceipt {
     legacySweep: 'whole_prefix' | 'kids_tools_only'
     /** A retirada só começa depois do prazo das URLs de envio já assinadas. */
     notBefore: string
+    /** A versão da lista: sobe quando uma repetição muda os prefixos; só ela confirma a retirada. */
+    revision: number
   }
   pending: CreationSubjectErasurePending[]
   erasedAt: string
 }
 
-/** O sujeito não confere com a âncora, ou o perfil ainda não está cercado. → 409 */
+/**
+ * O sujeito não confere com a âncora, ou ainda não está cercado (perfil sem a linha canônica com
+ * `deleted_at`; adulto sem a cerca da conta nem a remoção adulta). Nada é gravado. → 409
+ */
 export class CreationSubjectErasureConflictError extends DomainError {
   readonly code = 'CREATION_SUBJECT_ERASURE_CONFLICT'
   constructor() {
