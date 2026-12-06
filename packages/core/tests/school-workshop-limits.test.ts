@@ -45,7 +45,10 @@ describe('módulo Oficinas do contrato da escola', () => {
     expect(schoolWorkshopStudentsFor(limits, 'classroom')).toBe(40)
     expect(schoolWorkshopStudentsFor(limits, 'guided_group')).toBe(0)
     expect(
-      schoolWorkshopStudentsFor({ ...limits, formats: ['guided_group'], studentsPerEncounter: 30 }, 'guided_group'),
+      schoolWorkshopStudentsFor(
+        { ...limits, formats: ['guided_group'], studentsPerEncounter: 30 },
+        'guided_group',
+      ),
     ).toBe(8)
   })
 })

@@ -1,7 +1,4 @@
 import {
-  type SchoolWorkshopLimits,
-  schoolWorkshopLimitsIssue,
-  schoolWorkshopLimitsOf,
   isCreatableInstitutionKind,
   isSchoolChargeKind,
   isSchoolContractInForce,
@@ -21,9 +18,12 @@ import {
   type SchoolContractStatus,
   type SchoolContractView,
   type SchoolImplantationStepView,
+  type SchoolWorkshopLimits,
   schoolChargeDefaultDueOn,
   schoolContractEndAfterNotice,
   schoolInvoiceKeyRefusal,
+  schoolWorkshopLimitsIssue,
+  schoolWorkshopLimitsOf,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import {

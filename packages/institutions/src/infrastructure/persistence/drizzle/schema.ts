@@ -1,4 +1,4 @@
-import { type SchoolWorkshopLimits,
+import {
   ASSIGNMENT_END_REASONS,
   ASSIGNMENT_FOCUS_SKILLS_MAX,
   ASSIGNMENT_KINDS,
@@ -72,6 +72,7 @@ import { type SchoolWorkshopLimits,
   type SchoolMessageKind,
   type SchoolModule,
   type SchoolRegistrationStatus,
+  type SchoolWorkshopLimits,
   type SchoolYearStatus,
   type SchoolZappyRule,
 } from '@sistemazero/core/institutions'

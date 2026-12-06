@@ -411,6 +411,84 @@ describe('o contrato da escola (equipe do Sistema Zero)', () => {
     ).toBeInstanceOf(SchoolConflictError)
   })
 
+  test('as oficinas: módulo do contrato com os limites combinados, ao lado da biblioteca', async () => {
+    const { service, escola } = await montar()
+    const a = await service.createContract(escola, CONTRATO, ACTOR)
+    const limites = {
+      educatorsPerUnit: 4,
+      simultaneousRooms: 1,
+      formats: ['classroom', 'onsite'],
+      studentsPerEncounter: 40,
+    }
+    const { modules } = await service.setModules(
+      escola,
+      a.id,
+      {
+        modules: [
+          { module: 'biblioteca_escolar', allClasses: true },
+          { module: 'oficinas', allClasses: true, workshopLimits: limites },
+        ],
+      },
+      ACTOR,
+    )
+    // Guardados na ordem da régua, com o fim ausente como `null`; a biblioteca não ganha limites.
+    expect(modules).toEqual([
+      { module: 'biblioteca_escolar', allClasses: true, classIds: [] },
+      {
+        module: 'oficinas',
+        allClasses: true,
+        classIds: [],
+        workshopLimits: {
+          educatorsPerUnit: 4,
+          simultaneousRooms: 1,
+          formats: ['onsite', 'classroom'],
+          studentsPerEncounter: 40,
+          endsOn: null,
+        },
+      },
+    ])
+    for (const item of [
+      { module: 'oficinas', allClasses: true },
+      { module: 'oficinas', allClasses: true, workshopLimits: { ...limites, educatorsPerUnit: 5 } },
+      {
+        module: 'oficinas',
+        allClasses: true,
+        workshopLimits: { ...limites, simultaneousRooms: 2 },
+      },
+      { module: 'oficinas', allClasses: true, workshopLimits: { ...limites, formats: [] } },
+      {
+        module: 'oficinas',
+        allClasses: true,
+        workshopLimits: { ...limites, formats: ['guided_group'], studentsPerEncounter: 9 },
+      },
+      {
+        module: 'oficinas',
+        allClasses: true,
+        workshopLimits: { ...limites, endsOn: '2028-01-10' },
+      },
+      { module: 'oficinas', allClasses: true, workshopLimits: { ...limites, preco: 1 } },
+      { module: 'biblioteca_escolar', allClasses: true, workshopLimits: limites },
+    ])
+      expect(
+        await falha(() => service.setModules(escola, a.id, { modules: [item] }, ACTOR)),
+      ).toBeInstanceOf(SchoolInvalidError)
+    const dentro = await service.setModules(
+      escola,
+      a.id,
+      {
+        modules: [
+          {
+            module: 'oficinas',
+            allClasses: true,
+            workshopLimits: { ...limites, endsOn: '2027-06-30' },
+          },
+        ],
+      },
+      ACTOR,
+    )
+    expect(dentro.modules.map((item) => item.workshopLimits?.endsOn)).toEqual(['2027-06-30'])
+  })
+
   test('o rascunho se descarta (apaga com bibliotecas e passos); o que entrou em vigor se encerra', async () => {
     const { service, world, escola, outra } = await montar()
     const rascunho = await service.createContract(escola, CONTRATO, ACTOR)

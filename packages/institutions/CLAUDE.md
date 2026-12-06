@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## O módulo Oficinas no contrato da escola (06/12/2026, proposta Família, oficinas da escola E-1)
+
+Decisão da direção: as oficinas da escola são um **módulo do contrato**, com o preço do contrato (sem
+tabela à parte). O módulo não empresta licença: cada aluno precisa da própria vaga.
+- **Core** (`institutions/school.ts`): `SCHOOL_MODULES` ganhou `'oficinas'`; `SchoolWorkshopLimits`
+  (`educatorsPerUnit` 1 a 4, monitores incluídos; `simultaneousRooms` só 1 por enquanto; `formats`
+  entre `onsite` até 40, `guided_group` até 8 e `classroom` até 40; `studentsPerEncounter` até o teto
+  do maior formato escolhido; `endsOn` opcional, dentro do contrato). A régua é
+  `schoolWorkshopLimitsIssue`; `schoolWorkshopLimitsOf` guarda na ordem da régua, com o fim ausente
+  como `null`; `schoolWorkshopStudentsFor` dá o teto de um formato.
+- **Banco:** `0025_school_workshop_limits` (gerada): `contract_modules.workshop_limits` jsonb e a
+  CHECK `contract_modules_workshop_limits_check` (os limites existem só nas Oficinas, e elas sempre os
+  têm, como objeto). A bateria `tests/db` prova as recusas.
+- **Serviço e rota:** o `PUT …/contracts/:id/modules` aceita `workshopLimits` em cada item; o serviço
+  recusa limites fora das Oficinas e confere a régua contra o contrato. A troca é da lista inteira.
+  Por isso o Admin manda os outros módulos como estão (`otherModulesPayload`), tanto na aba Oficinas
+  quanto na das Bibliotecas: antes, salvar a biblioteca apagaria as oficinas.
+- **Admin:** aba "Oficinas" no bloco da escola (`school-workshops.tsx`).
+- **Ainda não feito (E-2 em diante):** delegação de educador, escolha do conteúdo, agenda com reserva,
+  a turma da escola no Members, condução por formato, projetos e ajuda pelo contexto, gravação, telas
+  do app Escola e carga de 40 alunos.
+
 ## A aula mandada abre fora da sequência no tablet (05/12/2026, revisão do C2)
 
 - Rota interna nova `POST /institutions/internal/school-student/lesson-assignment` (só o consumidor

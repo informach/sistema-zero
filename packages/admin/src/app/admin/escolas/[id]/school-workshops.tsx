@@ -119,7 +119,9 @@ export function SchoolWorkshops({ schoolId, detail, canWrite, onChanged }: Schoo
               Formatos: {limits.formats.map((f) => SCHOOL_WORKSHOP_FORMAT_LABELS[f]).join(', ')}.
             </li>
             <li>Até {limits.studentsPerEncounter} alunos por encontro.</li>
-            <li>{limits.endsOn ? `Valem até ${limits.endsOn}.` : 'Valem enquanto o contrato valer.'}</li>
+            <li>
+              {limits.endsOn ? `Valem até ${limits.endsOn}.` : 'Valem enquanto o contrato valer.'}
+            </li>
           </ul>
         ) : null}
         {!current && !editing ? (
@@ -139,7 +141,10 @@ export function SchoolWorkshops({ schoolId, detail, canWrite, onChanged }: Schoo
             </label>
             {enabled ? (
               <fieldset className="space-y-3">
-                <label htmlFor={`${id}-educadores`} className="flex flex-wrap items-center gap-2 text-sm">
+                <label
+                  htmlFor={`${id}-educadores`}
+                  className="flex flex-wrap items-center gap-2 text-sm"
+                >
                   Educadores por unidade (monitores incluídos)
                   <input
                     id={`${id}-educadores`}
@@ -171,7 +176,10 @@ export function SchoolWorkshops({ schoolId, detail, canWrite, onChanged }: Schoo
                     </label>
                   ))}
                 </div>
-                <label htmlFor={`${id}-alunos`} className="flex flex-wrap items-center gap-2 text-sm">
+                <label
+                  htmlFor={`${id}-alunos`}
+                  className="flex flex-wrap items-center gap-2 text-sm"
+                >
                   Alunos por encontro
                   <input
                     id={`${id}-alunos`}

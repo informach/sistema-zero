@@ -257,7 +257,13 @@ export function schoolWorkshopLimitsIssue(
   if (!value || typeof value !== 'object' || Array.isArray(value))
     return 'Informe os limites das oficinas.'
   const limits = value as Record<string, unknown>
-  const known = ['educatorsPerUnit', 'simultaneousRooms', 'formats', 'studentsPerEncounter', 'endsOn']
+  const known = [
+    'educatorsPerUnit',
+    'simultaneousRooms',
+    'formats',
+    'studentsPerEncounter',
+    'endsOn',
+  ]
   if (Object.keys(limits).some((key) => !known.includes(key)))
     return 'Informe só os limites das oficinas.'
   const whole = (n: unknown, min: number, max: number) =>

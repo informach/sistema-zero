@@ -231,6 +231,36 @@ describe('rotas da equipe para a escola (Admin)', () => {
     expect(modulos.body).toEqual({
       modules: [{ module: 'biblioteca_escolar', allClasses: true, classIds: [] }],
     })
+    // As Oficinas entram no mesmo PUT, com os limites; a régua do Core recusa o que passa do teto.
+    const limites = {
+      educatorsPerUnit: 3,
+      simultaneousRooms: 1,
+      formats: ['onsite'],
+      studentsPerEncounter: 40,
+      endsOn: null,
+    }
+    const oficinas = await call(server, 'PUT', `${base}/contracts/${id}/modules`, admin, {
+      modules: [
+        { module: 'biblioteca_escolar', allClasses: true },
+        { module: 'oficinas', allClasses: true, workshopLimits: limites },
+      ],
+    })
+    expect(oficinas.body).toEqual({
+      modules: [
+        { module: 'biblioteca_escolar', allClasses: true, classIds: [] },
+        { module: 'oficinas', allClasses: true, classIds: [], workshopLimits: limites },
+      ],
+    })
+    const demais = await call(server, 'PUT', `${base}/contracts/${id}/modules`, admin, {
+      modules: [
+        {
+          module: 'oficinas',
+          allClasses: true,
+          workshopLimits: { ...limites, educatorsPerUnit: 5 },
+        },
+      ],
+    })
+    expect(demais.status).toBe(400)
     const cobranca = await call(server, 'POST', `${base}/contracts/${id}/charges`, admin, {
       kind: 'mensal',
       month: '2027-03',

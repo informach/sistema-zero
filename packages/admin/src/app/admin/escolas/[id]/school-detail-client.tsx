@@ -40,8 +40,8 @@ import { SchoolClosing } from './school-closing'
 import { SchoolContract } from './school-contract'
 import { SchoolImplantation } from './school-implantation'
 import { SchoolLibraries } from './school-libraries'
-import { SchoolWorkshops } from './school-workshops'
 import { SchoolPeople } from './school-people'
+import { SchoolWorkshops } from './school-workshops'
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (

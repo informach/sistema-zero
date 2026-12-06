@@ -978,3 +978,115 @@ describe('Escolas: revisão do G', () => {
     }
   })
 })
+
+describe('Escolas: as oficinas do contrato', () => {
+  const limites = {
+    educatorsPerUnit: 2,
+    simultaneousRooms: 1,
+    formats: ['onsite' as const],
+    studentsPerEncounter: 30,
+    endsOn: null,
+  }
+  const comBiblioteca = (oficinas: boolean) =>
+    contractView({
+      modules: [
+        { module: 'biblioteca_escolar', allClasses: true, classIds: [] },
+        ...(oficinas
+          ? [
+              {
+                module: 'oficinas' as const,
+                allClasses: true,
+                classIds: [],
+                workshopLimits: limites,
+              },
+            ]
+          : []),
+      ],
+    })
+
+  test('incluir as oficinas confere os limites na tela e salva sem apagar a biblioteca', async () => {
+    mockFetch((call) => {
+      if (call.url === `/api/admin/schools/${ID}` && call.method === 'GET')
+        return Response.json({
+          institution: institution(),
+          school: school({ contracts: [comBiblioteca(false)] }),
+        })
+      if (call.url.endsWith(`/contracts/${CONTRACT}/modules`)) return Response.json({ modules: [] })
+      return undefined
+    })
+    const { root } = await mount(
+      <SchoolDetailClient schoolId={ID} currentRole="admin" initialTab="oficinas" />,
+    )
+    try {
+      expect(text()).toContain('Não contratadas')
+      await click(byText('button', 'Incluir as oficinas')[0])
+      const caixa = (rotulo: string) =>
+        [...document.querySelectorAll('label')]
+          .find((label) => label.textContent?.includes(rotulo))
+          ?.querySelector('input') ?? undefined
+      await click(caixa('Incluir as Oficinas no contrato'))
+      const numeros = () => [...document.querySelectorAll('input[type="number"]')]
+      // Grupo guiado sozinho recebe até 8: 30 alunos é recusado na tela, sem chamar o servidor.
+      await click(caixa('Presencial'))
+      await click(caixa('Grupo guiado online'))
+      await submit(document.querySelector('form'))
+      expect(text()).toContain('Os formatos escolhidos recebem até 8 alunos por encontro.')
+      expect(posts('/modules')).toEqual([])
+      await click(caixa('Grupo guiado online'))
+      await click(caixa('Sala de aula online'))
+      await setValue(numeros()[0] ?? null, '4')
+      await setValue(numeros()[1] ?? null, '40')
+      await submit(document.querySelector('form'))
+      expect(posts(`/contracts/${CONTRACT}/modules`)).toEqual([
+        {
+          modules: [
+            { module: 'biblioteca_escolar', allClasses: true, classIds: [] },
+            {
+              module: 'oficinas',
+              allClasses: true,
+              classIds: [],
+              workshopLimits: {
+                educatorsPerUnit: 4,
+                simultaneousRooms: 1,
+                formats: ['classroom'],
+                studentsPerEncounter: 40,
+                endsOn: null,
+              },
+            },
+          ],
+        },
+      ])
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+
+  test('salvar a biblioteca mantém as oficinas como estão', async () => {
+    mockFetch((call) => {
+      if (call.url === `/api/admin/schools/${ID}` && call.method === 'GET')
+        return Response.json({
+          institution: institution(),
+          school: school({ contracts: [comBiblioteca(true)] }),
+        })
+      if (call.url.endsWith(`/contracts/${CONTRACT}/modules`)) return Response.json({ modules: [] })
+      return undefined
+    })
+    const { root } = await mount(
+      <SchoolDetailClient schoolId={ID} currentRole="admin" initialTab="bibliotecas" />,
+    )
+    try {
+      await click(byText('button', 'Mudar as bibliotecas')[0])
+      await submit(document.querySelector('form[aria-label="Bibliotecas do contrato"]'))
+      expect(posts(`/contracts/${CONTRACT}/modules`)).toEqual([
+        {
+          modules: [
+            { module: 'biblioteca_escolar', allClasses: true, classIds: [] },
+            { module: 'oficinas', allClasses: true, classIds: [], workshopLimits: limites },
+          ],
+        },
+      ])
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+})

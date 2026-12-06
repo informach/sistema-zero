@@ -176,6 +176,13 @@
       "when": 1796485322405,
       "tag": "0024_k_recado_ajuda",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796544862182,
+      "tag": "0025_school_workshop_limits",
+      "breakpoints": true
     }
   ]
 }

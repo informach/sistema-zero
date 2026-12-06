@@ -2571,6 +2571,24 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         '23514',
       ],
       [
+        'as oficinas sem os limites',
+        sql`insert into institutions.contract_modules (contract_id, institution_id, module)
+            values (${semente.A.contrato}, ${A}, 'oficinas')`,
+        '23514',
+      ],
+      [
+        'as oficinas com limites que não são um objeto',
+        sql`insert into institutions.contract_modules (contract_id, institution_id, module, workshop_limits)
+            values (${semente.A.contrato}, ${A}, 'oficinas', '[]'::jsonb)`,
+        '23514',
+      ],
+      [
+        'a biblioteca com limites de oficina',
+        sql`update institutions.contract_modules set workshop_limits = '{}'::jsonb
+            where institution_id = ${A}`,
+        '23514',
+      ],
+      [
         'a mesma biblioteca duas vezes',
         sql`insert into institutions.contract_modules (contract_id, institution_id, module)
             values (${semente.A.contrato}, ${A}, 'biblioteca_escolar')`,
