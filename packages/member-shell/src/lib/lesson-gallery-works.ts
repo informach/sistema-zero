@@ -1,4 +1,7 @@
+import { isContentFingerprint } from '@sistemazero/core/creations'
+import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { schoolLessonGalleryWorks } from '@sistemazero/core/institutions'
+import type { LessonDraftRemote } from './lesson-draft-cloud'
 
 /** Um trabalho desta aula que a galeria da escola oferece: o bloco do editor e o nome na tela. */
 export interface LessonGalleryWork {
@@ -39,4 +42,21 @@ export function lessonGalleryWorks(
     const order = titles.slice(0, index + 1).filter((other) => other === title).length
     return { blockId: work.id, label: same > 1 ? `${title} (${order})` : title }
   })
+}
+
+/**
+ * Revisão do D3: se o trabalho guardado de um editor pode ser escolhido. É a mesma régua com que o
+ * Members recusa a entrega: a revisão confirmada com a impressão do conteúdo e, no Pinta, o
+ * documento selado da aula (formato 8, `pintaLessonStorage` da leitura do C1/C3b). O que não passa
+ * aparece na lista como "ainda não guardado", sem poder ser escolhido.
+ */
+export function lessonGalleryWorkDeliverable(
+  tool: 'studio' | 'pinta',
+  remote: Pick<LessonDraftRemote, 'fingerprint' | 'formatVersion' | 'pintaLessonStorage'> | null,
+): boolean {
+  if (!remote || !isContentFingerprint(remote.fingerprint)) return false
+  return (
+    tool !== 'pinta' ||
+    (remote.formatVersion === 8 && remote.pintaLessonStorage === PINTA_LESSON_STORAGE_PROTOCOL)
+  )
 }

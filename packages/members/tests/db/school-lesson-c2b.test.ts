@@ -1090,6 +1090,83 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .from(studioSubmissions)
           .where(eq(studioSubmissions.blockId, worksGalleryId)),
       ).toEqual([])
+      // Revisão do D3: a cópia guarda a impressão que o BFF conferiu, e o SQL compara com a linha
+      // canônica do trabalho sob a trava, sem o serviço na frente. Mesmo com a cópia reservada, a
+      // entrega com outra impressão (ou sem nenhuma) recusa sem gravar.
+      expect(plan.snapshot.items.map((item) => item.contentFingerprint)).toEqual([FIRST])
+      const sqlContext = await request().storage.resolve(),
+        sqlLesson = await new DrizzleCourseRepository(db).findLessonWithContent(worksLessonId)
+      if (!sqlLesson) throw new Error('Aula ausente.')
+      const sqlPublication = (await env.sections.assertBlock(sqlContext, sqlLesson, worksGalleryId))
+        .facts.publication
+      for (const contentFingerprint of [SECOND, undefined]) {
+        const requestId = randomUUID(),
+          generation = randomUUID(),
+          prefix = galleryCopyItemPrefix({
+            userId: env.f.profileId,
+            blockId: worksGalleryId,
+            requestId,
+            generation,
+            itemId: worksFirstId,
+            revision: drawing.revision,
+          })
+        const mismatched: GallerySubmission = {
+          kind: 'gallery-delivery',
+          version: 1,
+          requestId,
+          copyGeneration: generation,
+          tool: 'pinta',
+          items: [
+            {
+              itemId: worksFirstId,
+              revision: drawing.revision,
+              name: 'Meu desenho',
+              kind: 'pixel-sprite',
+              storageKey: `${prefix}/project.gz`,
+              parts: [],
+              ...(contentFingerprint ? { contentFingerprint } : {}),
+            },
+          ],
+        }
+        expect(
+          await new DrizzleLearningGalleryCopyRepository(db, env.f.options.clock).reserve(
+            sqlContext,
+            {
+              lessonId: worksLessonId,
+              blockId: worksGalleryId,
+              revision: worksGalleryRevision,
+              generation,
+              snapshot: mismatched,
+            },
+            sqlPublication,
+          ),
+        ).toBe('reserved')
+        expect(
+          await failure(
+            new DrizzleLearningSubmissionDeliveryRepository(db, env.f.options.clock).deliver(
+              sqlContext,
+              {
+                id: requestId,
+                lessonId: worksLessonId,
+                blockId: worksGalleryId,
+                kind: 'pinta',
+                revision: worksGalleryRevision,
+                project: mismatched,
+                message: null,
+                messageSpoken: false,
+                contentFingerprint: null,
+              },
+              sqlPublication,
+            ),
+          ),
+        ).toBeInstanceOf(LearningConflictError)
+      }
+      expect(
+        await db
+          .select()
+          .from(studioSubmissions)
+          .where(eq(studioSubmissions.blockId, worksGalleryId)),
+      ).toEqual([])
       const verified = [
         { itemId: worksFirstId, revision: drawing.revision, contentFingerprint: FIRST },
       ]

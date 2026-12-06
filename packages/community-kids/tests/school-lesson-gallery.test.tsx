@@ -76,33 +76,60 @@ afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
-/** A nuvem canônica do tablet: só o desenho do primeiro bloco está guardado (revisão 2). */
-function cloud(saved: boolean) {
+/** O que a nuvem canônica guarda de um bloco (`null` = nada guardado). */
+type Stored = {
+  revision: number
+  name: string
+  formatVersion?: number
+  contentFingerprint?: string | null
+  sealed?: boolean
+} | null
+
+/**
+ * A nuvem canônica do tablet: por padrão, só o desenho do primeiro bloco está guardado (revisão 2,
+ * o desenho selado da aula). `stored` troca o que cada bloco guarda (e pode mudar entre leituras).
+ */
+function cloud(saved: boolean, stored?: Record<string, Stored>) {
   const reads: string[] = []
+  const shelf: Record<string, Stored> = stored ?? {
+    [DESENHO]: saved ? { revision: 2, name: 'Meu farol', formatVersion: 8, sealed: true } : null,
+  }
   const cloud = createSchoolLessonDraftCloud({
     lessonId: AULA,
     sessionId: SESSAO,
     fetch: async (input) => {
       const path = new URL(String(input), 'http://kids.test').pathname
       reads.push(path)
-      if (saved && path === `/api/escola/aulas/${AULA}/rascunhos/lesson-pinta/${DESENHO}`)
+      const blockId = path.split('/').at(-1) ?? ''
+      const item = path.startsWith(`/api/escola/aulas/${AULA}/rascunhos/lesson-pinta/`)
+        ? shelf[blockId]
+        : null
+      if (item)
         return Response.json({
           item: {
-            revision: 2,
-            name: 'Meu farol',
-            formatVersion: 8,
+            revision: item.revision,
+            name: item.name,
+            ...(item.formatVersion !== undefined ? { formatVersion: item.formatVersion } : {}),
             syncedAt: '2026-12-06T10:00:00.000Z',
-            contentFingerprint: `v1:${'a'.repeat(64)}`,
+            contentFingerprint:
+              item.contentFingerprint === undefined
+                ? `v1:${'a'.repeat(64)}`
+                : item.contentFingerprint,
           },
-          pintaLessonStorage: 'pinta-lesson-sealed-v1',
+          ...(item.sealed ? { pintaLessonStorage: 'pinta-lesson-sealed-v1' } : {}),
         })
       return Response.json({ item: null })
     },
   })
-  return { cloud, reads }
+  return { cloud, reads, shelf }
 }
 
-function mount(options: { saved: boolean; url?: (lessonId: string, blockId: string) => string }) {
+function mount(options: {
+  saved: boolean
+  url?: (lessonId: string, blockId: string) => string
+  stored?: Record<string, Stored>
+  config?: { minItems: number; maxItems: number }
+}) {
   const seen: Seen[] = []
   globalThis.fetch = Object.assign(
     mock(async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -116,7 +143,8 @@ function mount(options: { saved: boolean; url?: (lessonId: string, blockId: stri
     }),
     { preconnect: originalFetch.preconnect },
   )
-  const drafts = cloud(options.saved)
+  const drafts = cloud(options.saved, options.stored)
+  const config = options.config ?? { minItems: 1, maxItems: 1 }
   const refreshed: string[] = []
   render(
     <LessonPlayerProvider
@@ -133,14 +161,14 @@ function mount(options: { saved: boolean; url?: (lessonId: string, blockId: stri
       }}
     >
       <LessonGalleryWorks
-        block={galleryBlock}
+        block={{ ...galleryBlock, content: { ...galleryBlock.content, gallery: config } }}
         tool="pinta"
-        config={{ minItems: 1, maxItems: 1 }}
+        config={config}
         works={lessonGalleryWorks(lesson, 'pinta')}
       />
     </LessonPlayerProvider>,
   )
-  return { seen, refreshed, reads: drafts.reads }
+  return { seen, refreshed, reads: drafts.reads, shelf: drafts.shelf }
 }
 
 describe('D3: a galeria da aula na escola', () => {
@@ -213,5 +241,84 @@ describe('D3: a galeria da aula na escola', () => {
     const send = screen.getByRole('button', { name: 'Enviar' }) as HTMLButtonElement
     expect(send.disabled).toBe(true)
     expect(seen.some((call) => call.method === 'POST')).toBe(false)
+  })
+
+  test('revisão do D3: só deixa escolher o trabalho que o Members aceita; o resto diz que ainda não foi guardado', async () => {
+    // O primeiro desenho foi guardado sem a impressão; o segundo não é o documento selado da aula.
+    // O Members recusaria os dois: nenhum pode ser escolhido.
+    const { seen } = mount({
+      saved: true,
+      stored: {
+        [DESENHO]: {
+          revision: 2,
+          name: 'Sem impressão',
+          formatVersion: 8,
+          sealed: true,
+          contentFingerprint: null,
+        },
+        [OUTRO]: { revision: 5, name: 'Desenho antigo', formatVersion: 8 },
+      },
+    })
+    fireEvent.click(screen.getByRole('button', { name: LESSON_GALLERY_WORKS_COPY.escolher }))
+    await waitFor(() => expect(screen.queryAllByText('Desenho antigo').length).toBe(1))
+    expect(screen.queryAllByText('Sem impressão').length).toBe(1)
+    expect(screen.queryAllByText(LESSON_GALLERY_WORKS_COPY.naoGuardado).length).toBe(2)
+    const radios = screen.getAllByRole('radio') as HTMLInputElement[]
+    expect(radios.map((radio) => radio.disabled)).toEqual([true, true])
+    expect(screen.queryAllByText(LESSON_GALLERY_WORKS_COPY.vazio('Pinta')).length).toBe(1)
+    const send = screen.getByRole('button', { name: 'Enviar' }) as HTMLButtonElement
+    expect(send.disabled).toBe(true)
+    expect(seen.some((call) => call.method === 'POST')).toBe(false)
+  })
+
+  test('revisão do D3: o desenho de um editor de outra versão não derruba a lista; só ele fica sem escolha', async () => {
+    mount({
+      saved: true,
+      stored: {
+        [DESENHO]: { revision: 2, name: 'Meu farol', formatVersion: 8, sealed: true },
+        [OUTRO]: { revision: 5, name: 'De outro editor', formatVersion: 9 },
+      },
+    })
+    fireEvent.click(screen.getByRole('button', { name: LESSON_GALLERY_WORKS_COPY.escolher }))
+    await waitFor(() => expect(screen.queryAllByText('Meu farol').length).toBe(1))
+    expect(screen.queryAllByRole('alert').length).toBe(0)
+    expect(screen.queryAllByText(LESSON_GALLERY_WORKS_COPY.naoGuardado).length).toBe(1)
+    const radios = screen.getAllByRole('radio') as HTMLInputElement[]
+    expect(radios.map((radio) => radio.disabled)).toEqual([false, true])
+  })
+
+  test('revisão do D3: com menos trabalhos guardados do que a galeria pede, a lista diz quantos faltam', async () => {
+    mount({ saved: true, config: { minItems: 2, maxItems: 2 } })
+    fireEvent.click(screen.getByRole('button', { name: LESSON_GALLERY_WORKS_COPY.escolher }))
+    await waitFor(() => expect(screen.queryAllByText('Meu farol').length).toBe(1))
+    expect(screen.queryAllByText(LESSON_GALLERY_WORKS_COPY.faltam(2, 1, 'Pinta')).length).toBe(1)
+    expect(screen.queryAllByText(LESSON_GALLERY_WORKS_COPY.vazio('Pinta')).length).toBe(0)
+  })
+
+  test('revisão do D3: a escolha cuja revisão mudou sai da seleção e a criança escolhe de novo', async () => {
+    const { seen, shelf } = mount({ saved: true })
+    fireEvent.click(screen.getByRole('button', { name: LESSON_GALLERY_WORKS_COPY.escolher }))
+    await waitFor(() => expect(screen.queryAllByText('Meu farol').length).toBe(1))
+    const first = screen.getAllByRole('radio')[0] as HTMLInputElement | undefined
+    if (!first) throw new Error('Escolha ausente.')
+    fireEvent.click(first)
+    expect(first.checked).toBe(true)
+    // O desenho foi guardado de novo (revisão 3) e a lista foi atualizada.
+    shelf[DESENHO] = { revision: 3, name: 'Meu farol', formatVersion: 8, sealed: true }
+    fireEvent.click(screen.getByRole('button', { name: LESSON_GALLERY_WORKS_COPY.atualizar }))
+    await waitFor(() => expect(screen.queryAllByRole('button', { name: 'Enviar' }).length).toBe(1))
+    expect((screen.getByRole('button', { name: 'Enviar' }) as HTMLButtonElement).disabled).toBe(
+      true,
+    )
+    const again = screen.getAllByRole('radio')[0] as HTMLInputElement | undefined
+    if (!again) throw new Error('Escolha ausente.')
+    expect(again.checked).toBe(false)
+    expect(seen.some((call) => call.method === 'POST')).toBe(false)
+    // Escolhe de novo: vai a revisão nova.
+    fireEvent.click(again)
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar (1)' }))
+    await waitFor(() => expect(screen.queryAllByText('Recebido!').length).toBe(1))
+    const sent = seen.filter((call) => call.method === 'POST')
+    expect((sent[0]?.body as { items?: unknown }).items).toEqual([{ itemId: DESENHO, revision: 3 }])
   })
 })

@@ -122,6 +122,7 @@ function planFor(
             kind: work.kind,
             storageKey: `${prefix}/project.gz`,
             parts: [],
+            contentFingerprint: work.fingerprint,
           },
         ],
       },
@@ -240,6 +241,24 @@ describe('D3: a galeria da aula no BFF do tablet', () => {
       { ...good.plan, works: [{ ...good.plan.works[0], revision: 4 }] },
       { ...good.plan, snapshot: { ...good.plan.snapshot, requestId: randomUUID() } },
       { ...good.plan, snapshot: { ...good.plan.snapshot, kind: 'pinta-lesson-delivery' } },
+      // Revisão do D3: a impressão gravada na entrega tem de ser a do trabalho que o BFF confere.
+      {
+        ...good.plan,
+        snapshot: {
+          ...good.plan.snapshot,
+          items: good.plan.snapshot.items.map((item) => ({
+            ...item,
+            contentFingerprint: `v1:${'f'.repeat(64)}`,
+          })),
+        },
+      },
+      {
+        ...good.plan,
+        snapshot: {
+          ...good.plan.snapshot,
+          items: good.plan.snapshot.items.map(({ contentFingerprint: _left, ...item }) => item),
+        },
+      },
     ]
     for (const plan of variants) {
       const h = harness({
