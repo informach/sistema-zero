@@ -64,7 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [core, studio, members, admin]
+        package: [core, studio, members, admin, studio-runtime]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -83,6 +83,9 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Compilador fixo do Estúdio, sem processos locais
         run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/${{ matrix.package }}/tsconfig.json
+      - name: Tipos dos contratos e testes do executor
+        if: matrix.package == 'studio-runtime'
+        run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.test.json
   inventory:
     if: inputs.contracts_only != true && inputs.private_witness_only != true
     runs-on: ubuntu-24.04
