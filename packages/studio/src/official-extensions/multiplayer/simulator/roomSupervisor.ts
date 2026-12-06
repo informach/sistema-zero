@@ -1,6 +1,8 @@
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer/limits'
 import {
+  isRoomKernelOperation,
   ROOM_CONTROL_DEADLINE_MS,
+  ROOM_KERNEL_SETUP_OPERATIONS,
   ROOM_SETUP_DEADLINE_MS,
   type RoomKernelEvent,
   type RoomWorkerFailure,
@@ -25,7 +27,15 @@ const clock: RoomSupervisorClock = {
   },
 }
 
-/** The kernel's 100 ms clock is independent of room projection, transport and page rendering. */
+/**
+ * Two clocks per kernel call, independent of room projection, transport and page rendering:
+ * - the WORK measured by the calculator around the call (`durationMs`): a game step above
+ *   `kernelDeadlineMs` ends the room; a setup operation has the preparation deadline;
+ * - a wall-clock timer that only catches a call that never returns (the control deadline, or the
+ *   preparation deadline for setup). A browser that pauses the thread is not a slow kernel: on
+ *   06/12/2026 a 2 ms step took 1 234 ms of wall time in WebKit and the old 100 ms timer ended
+ *   correct rooms. The deterministic per-tick operation budget inside the kernel is unchanged.
+ */
 export function createRoomSupervisor(
   worker: RoomKernelWorker,
   emit: (message: RoomResponse | RoomWorkerFailure) => void,
@@ -33,7 +43,7 @@ export function createRoomSupervisor(
 ) {
   const pending: RoomRequest[] = []
   let active: { request: RoomRequest; cancel(): void } | null = null
-  let kernel: { callId: number; cancel(): void } | null = null
+  let kernel: { callId: number; limitMs: number; cancel(): void } | null = null
   let ended = false,
     lastId = 0,
     lastKernelId = 0
@@ -80,17 +90,26 @@ export function createRoomSupervisor(
         if (
           kernel ||
           !Number.isSafeInteger(message.callId) ||
-          message.callId !== lastKernelId + 1
+          message.callId !== lastKernelId + 1 ||
+          !isRoomKernelOperation(message.operation)
         ) {
           fail('SERVICE_UNAVAILABLE')
           return
         }
         lastKernelId = message.callId
-        const entry = { callId: message.callId, cancel() {} }
+        const setup = ROOM_KERNEL_SETUP_OPERATIONS.has(message.operation)
+        const entry = {
+          callId: message.callId,
+          limitMs: setup ? ROOM_SETUP_DEADLINE_MS : MULTIPLAYER_LIMITS_V1.kernelDeadlineMs,
+          cancel() {},
+        }
         kernel = entry
-        entry.cancel = scheduler.after(MULTIPLAYER_LIMITS_V1.kernelDeadlineMs, () => {
-          if (kernel === entry) fail('RUNTIME_BUDGET_EXCEEDED')
-        })
+        entry.cancel = scheduler.after(
+          setup ? ROOM_SETUP_DEADLINE_MS : ROOM_CONTROL_DEADLINE_MS,
+          () => {
+            if (kernel === entry) fail('RUNTIME_BUDGET_EXCEEDED')
+          },
+        )
       } else if (message.type === 'room-kernel-finished') {
         if (
           !kernel ||
@@ -101,7 +120,7 @@ export function createRoomSupervisor(
           fail('SERVICE_UNAVAILABLE')
           return
         }
-        if (message.durationMs > MULTIPLAYER_LIMITS_V1.kernelDeadlineMs) {
+        if (message.durationMs > kernel.limitMs) {
           fail('RUNTIME_BUDGET_EXCEEDED')
           return
         }

@@ -770,8 +770,10 @@ test('the independent supervisor stops a non-yielding calculation while the page
   const result = z
     .object({ reason: z.literal('RUNTIME_BUDGET_EXCEEDED'), elapsed: z.number() })
     .parse(JSON.parse((await page.getByLabel('Prova do prazo').textContent()) ?? '{}'))
-  expect(result.elapsed).toBeGreaterThanOrEqual(100)
-  expect(result.elapsed).toBeLessThan(1_000)
+  // The wall clock only catches a call that never returns: the control deadline (2 s) of the
+  // local room. A browser pause is not a slow kernel (docs/qa/multiplayer/RELOGIO-DA-SALA-LOCAL-20261206.md).
+  expect(result.elapsed).toBeGreaterThanOrEqual(2_000)
+  expect(result.elapsed).toBeLessThan(5_000)
   // A fresh real room must still work after the independent fault fixture has been terminated.
   await page.getByRole('button', { name: 'Começar', exact: true }).click()
   await expect(page.locator('[data-phase="jogando"]')).toBeVisible({ timeout: 30_000 })

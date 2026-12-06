@@ -53,7 +53,8 @@ function rig() {
     sent,
     emitted,
     deadlines,
-    begin: (callId: number) => emit({ type: 'room-kernel-started', callId }),
+    begin: (callId: number, operation = 'sz_step') =>
+      emit({ type: 'room-kernel-started', callId, operation }),
     end: (callId: number, durationMs = 1) =>
       emit({ type: 'room-kernel-finished', callId, durationMs }),
     complete: (id: number) => emit({ id, ok: true, snapshot: null }),
@@ -77,7 +78,7 @@ test('one bounded room operation can contain several individually supervised ker
   expect(r.durations()).toEqual([ROOM_CONTROL_DEADLINE_MS])
   for (const callId of [1, 2, 3, 4, 5]) {
     r.begin(callId)
-    expect(r.durations()).toEqual([budget, ROOM_CONTROL_DEADLINE_MS])
+    expect(r.durations()).toEqual([ROOM_CONTROL_DEADLINE_MS, ROOM_CONTROL_DEADLINE_MS])
     r.end(callId, 38)
   }
   expect(r.terminations()).toBe(0)
@@ -95,7 +96,7 @@ test('a hung kernel is physically stopped before notifying failure and late resu
   r.supervisor.submit({ id: 2, method: 'pause' })
   r.begin(1)
   const late = r.worker.onmessage
-  r.expire(budget)
+  r.expire(ROOM_CONTROL_DEADLINE_MS)
   expect(r.emitted).toEqual([{ type: 'room-worker-failed', reason: 'RUNTIME_BUDGET_EXCEEDED' }])
   expect(r.deadlines.size).toBe(0)
   late?.(
@@ -215,4 +216,50 @@ test('setup retains its own bound and multi-tick packets cannot enlarge a kernel
   r.supervisor.submit({ id: 2, method: 'step', ticks: 2 })
   expect(r.sent).toHaveLength(1)
   expect(r.emitted.at(-1)).toEqual({ type: 'room-worker-failed', reason: 'SERVICE_UNAVAILABLE' })
+})
+
+test('a browser pause is not a slow kernel: only the measured work ends a game step', () => {
+  const r = rig()
+  r.supervisor.submit({ id: 1, method: 'step', ticks: 1 })
+  r.begin(1)
+  // No 100 ms wall timer: the call waits on the control deadline only (a call that never returns).
+  expect(r.durations()).not.toContain(budget)
+  r.end(1, 2)
+  r.complete(1)
+  expect(r.emitted).toEqual([{ id: 1, ok: true, snapshot: null }])
+  r.supervisor.submit({ id: 2, method: 'step', ticks: 1 })
+  r.begin(2)
+  r.end(2, budget + 1)
+  expect(r.emitted.at(-1)).toEqual({
+    type: 'room-worker-failed',
+    reason: 'RUNTIME_BUDGET_EXCEEDED',
+  })
+})
+test('setup operations of the kernel have the preparation deadline, not the game step limit', () => {
+  const r = rig()
+  r.supervisor.submit({ id: 1, method: 'start' })
+  r.begin(1, 'sz_init')
+  expect(r.durations()).toEqual([ROOM_SETUP_DEADLINE_MS, ROOM_SETUP_DEADLINE_MS])
+  r.end(1, budget + 3)
+  r.begin(2, 'sz_prediction_init')
+  r.end(2, 55)
+  expect(r.terminations()).toBe(0)
+  r.begin(3, 'sz_restore')
+  r.end(3, ROOM_SETUP_DEADLINE_MS + 1)
+  expect(r.emitted).toEqual([{ type: 'room-worker-failed', reason: 'RUNTIME_BUDGET_EXCEEDED' }])
+})
+test('an unknown kernel operation is a game step; a malformed name fails closed', () => {
+  const unknown = rig()
+  unknown.supervisor.submit({ id: 1, method: 'start' })
+  unknown.begin(1, 'sz_future_call')
+  unknown.end(1, budget + 1)
+  expect(unknown.emitted).toEqual([
+    { type: 'room-worker-failed', reason: 'RUNTIME_BUDGET_EXCEEDED' },
+  ])
+  for (const operation of ['', 'step', 'sz_INIT', `sz_${'a'.repeat(41)}`]) {
+    const r = rig()
+    r.supervisor.submit({ id: 1, method: 'step', ticks: 1 })
+    r.begin(1, operation)
+    expect(r.emitted).toEqual([{ type: 'room-worker-failed', reason: 'SERVICE_UNAVAILABLE' }])
+  }
 })
