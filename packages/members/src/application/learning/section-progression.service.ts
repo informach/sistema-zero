@@ -27,7 +27,7 @@ import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-do
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import type { StudioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
-import { evaluateStudioSectionObjectives } from '@sistemazero/studio/server-project-checks'
+import { prepareStudioSectionObjectives } from '@sistemazero/studio/server-project-checks'
 import type { CourseAudience, LessonWithContent } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
 import {
@@ -304,6 +304,11 @@ export class SectionProgressionService {
     requester: string
     screenshots: boolean
   }) {
+    const prepared = prepareStudioSectionObjectives(
+      input.checks,
+      input.project,
+      input.initialProject,
+    )
     const executed = await this.runExecution(
       input.checks,
       input.project,
@@ -311,10 +316,7 @@ export class SectionProgressionService {
       input.requester,
       input.screenshots,
     )
-    const evaluation = evaluateStudioSectionObjectives(
-      input.checks,
-      input.project,
-      input.initialProject,
+    const evaluation = prepared(
       executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
     )
     const details = new Map(executed?.results.map((r) => [r.id, r.detail]) ?? [])
@@ -752,13 +754,15 @@ export class SectionProgressionService {
       )
     } else {
       const javascriptChecks = checks.filter((check) => check.programmingLanguage !== 'python')
-      const executed = await owned(() =>
-        this.runExecution(javascriptChecks, capturedProject, initialProject, owner.userId),
-      )
-      evaluation = evaluateStudioSectionObjectives(
+      const prepared = prepareStudioSectionObjectives(
         javascriptChecks,
         capturedProject,
         initialProject,
+      )
+      const executed = await owned(() =>
+        this.runExecution(javascriptChecks, capturedProject, initialProject, owner.userId),
+      )
+      evaluation = prepared(
         executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
       )
     }

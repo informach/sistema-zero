@@ -145,14 +145,32 @@ export function evaluateStudioSectionObjectives(
   baseline?: unknown,
   executed?: ReadonlyMap<string, boolean>,
 ) {
+  return prepareStudioSectionObjectives(checks, project, baseline)(executed)
+}
+
+/** Prepare the captured source before starting paid execution. Each structural
+ * proof runs once; the later execution result supplies only execution objectives.
+ * Callers retain responsibility for revision/ownership checks before persistence.
+ */
+export function prepareStudioSectionObjectives(
+  checks: readonly ObjectiveCheck[],
+  project: unknown,
+  baseline?: unknown,
+) {
   const evaluate = structureEvaluation(project, baseline)
-  return summarizeSectionObjectives(
-    checks.map((check) => ({
-      checkId: check.id,
-      passed: isExecutionRule(check.rule) ? executed?.get(check.id) === true : evaluate(check.rule),
-      optional: Boolean(check.optional),
-    })),
-  )
+  const prepared = checks.map((check) => ({
+    checkId: check.id,
+    passed: isExecutionRule(check.rule) ? undefined : evaluate(check.rule),
+    optional: Boolean(check.optional),
+  }))
+  return (executed?: ReadonlyMap<string, boolean>) =>
+    summarizeSectionObjectives(
+      prepared.map((check) => ({
+        checkId: check.checkId,
+        passed: check.passed ?? executed?.get(check.checkId) === true,
+        optional: check.optional,
+      })),
+    )
 }
 
 /** Perfis 3D usam o Three oficial empacotado no executor; não são sprites 2D. */
