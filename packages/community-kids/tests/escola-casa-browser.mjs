@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+import {
+  AULA,
+  BLOCO_PINTA as BLOCO,
+  COURSE_SLUG,
+  HOME_LESSON,
+  HOME_LESSON_PATH,
+  PERFIL,
+} from './fixtures/school-origin-lesson-data.mjs'
 
 // C3b (Sistema Zero Escola): a aula EM CASA do perfil que a família assumiu da escola. O player real
 // do Kids recebe da leitura da aula `lessonDraftSource: 'canonical'` e o bloco do Pinta guarda o
@@ -10,9 +18,6 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 // conta" não aparece mais na aula. Revisão do C3b: o envio do desenho abriu em casa, do objeto
 // canônico, pelo BFF de casa (`/api/aulas/:aula/entregas/pinta/:bloco`), nunca pela entrega de
 // sempre (`/api/members/lessons/.../pinta-document-delivery`).
-const AULA = 'c3c3c3c3-c3c3-4c3c-8c3c-c3c3c3c3c3c3'
-const BLOCO = 'c4c4c4c4-c4c4-4c4c-8c4c-c4c4c4c4c4c4'
-const PERFIL = '22222222-cccc-4222-8222-222222222222'
 const SESSAO = '44444444-cccc-4444-8444-444444444444'
 const RASCUNHO = `/api/aulas/${AULA}/rascunhos/lesson-pinta/${BLOCO}`
 const ENTREGA = `/api/aulas/${AULA}/entregas/pinta/${BLOCO}`
@@ -44,6 +49,9 @@ await runKidsComponentBrowser(
         // A última revisão confirmada quando o pedido chegou.
         revision,
       })
+      // O player relê a aula ao montar para recuperar o progresso: a mesma leitura da página
+      // (`fixtures/school-origin-lesson-data.mjs`), com `lessonDraftSource: 'canonical'`.
+      if (url.pathname === HOME_LESSON_PATH && request.method === 'GET') return send(HOME_LESSON)
       if (url.pathname === RASCUNHO && request.method === 'GET')
         return send(
           revision
@@ -79,7 +87,7 @@ await runKidsComponentBrowser(
     },
   },
   async ({ page, origin, artifacts, assertFonts }) => {
-    await page.goto(`${origin}/cursos/ensaio/aulas/${AULA}`)
+    await page.goto(`${origin}/cursos/${COURSE_SLUG}/aulas/${AULA}`)
     await page.getByText('Desenhe a luz do farol do seu jeito.').waitFor()
     // O desenho novo sobe pelo escritor canônico: reservar, PUT e confirmar.
     const deadline = Date.now() + 45_000
