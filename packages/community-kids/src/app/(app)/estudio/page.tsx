@@ -95,6 +95,8 @@ export default async function EstudioPage({
       {...services}
       tier={tier}
       showExamples={showExamples}
+      // Laboratório do Multiplayer: só a equipe, pelo mesmo papel da conta.
+      multiplayerLab={showExamples}
       exampleFilesBaseUrl={studioExampleFilesBase()}
       showPythonCreation={canShowPythonCreation(
         session?.role,

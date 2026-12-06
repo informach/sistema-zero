@@ -41,3 +41,8 @@ export const PLAYGROUND_PREVIEW_SHELL_URL =
   initialQuery.get('casca') === '1'
     ? `${window.location.protocol}//${outroHost}:${window.location.port}/v1/classic-shell/1.html`
     : undefined
+
+// `?multiplayer-lab=1`: o playground faz o papel do host da equipe e liga o laboratório do
+// Multiplayer (a loja oferece o complemento oculto e o editor abre as quatro telas). Sem o
+// parâmetro, o playground se comporta como o Estúdio dos alunos. Ver `src/studio/multiplayer-lab.ts`.
+export const PLAYGROUND_MULTIPLAYER_LAB = initialQuery.get('multiplayer-lab') === '1'

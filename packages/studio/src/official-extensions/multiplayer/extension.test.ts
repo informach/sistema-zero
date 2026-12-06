@@ -70,6 +70,21 @@ describe('instalar e remover o complemento', () => {
     expect(
       isOfferedInExtensionStore(extension, { installed: true, allowedForProfile: false }),
     ).toBe(true)
+    // Laboratório da equipe (decisão de 06/12): só com o host liberando e o perfil permitindo.
+    expect(
+      isOfferedInExtensionStore(extension, {
+        installed: false,
+        allowedForProfile: true,
+        unlistedAllowed: true,
+      }),
+    ).toBe(true)
+    expect(
+      isOfferedInExtensionStore(extension, {
+        installed: false,
+        allowedForProfile: false,
+        unlistedAllowed: true,
+      }),
+    ).toBe(false)
     const primary = findExtension('game-2d')
     if (!primary) throw new Error('Catálogo sem Jogo 2D')
     expect(isOfferedInExtensionStore(primary, { installed: false, allowedForProfile: true })).toBe(

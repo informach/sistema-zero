@@ -45,6 +45,7 @@ export function StudioFullEditor({
   theme,
   tier,
   showExamples,
+  multiplayerLab,
   professional,
   taskSession,
   pintaLibrary,
@@ -64,6 +65,7 @@ export function StudioFullEditor({
   theme: 'light' | 'dark'
   tier: StudioTier
   showExamples: boolean
+  multiplayerLab: boolean
   professional: boolean
   taskSession: StudioTaskSession | undefined
   pintaLibrary: StudioPintaLibraryAdapter | undefined
@@ -305,6 +307,7 @@ export function StudioFullEditor({
             moldaLibrary={moldaLibrary}
             teamLibrary={teamLibrary}
             showExamples={showExamples}
+            multiplayerLab={multiplayerLab}
             taskSession={taskSession}
           />
         )}

@@ -44,6 +44,7 @@ import { StudioEditDrawingProvider } from './edit-drawing'
 import { StudioExamplesVisibleProvider } from './examples-visibility'
 import { StudioI18nProvider } from './i18n'
 import { StudioMoldaLibraryProvider } from './molda-library'
+import { StudioMultiplayerLabProvider } from './multiplayer-lab'
 import { StudioExecutionProvider } from './observation'
 import { StudioOpenProjectProvider } from './open-project'
 import { StudioPintaLibraryProvider } from './pinta-library'
@@ -163,6 +164,7 @@ function StudioCoreBody({
   moldaLibrary,
   teamLibrary,
   showExamples,
+  multiplayerLab,
   authoring,
   assembler,
   onChange,
@@ -255,6 +257,8 @@ function StudioCoreBody({
   // Visibilidade dos exemplos prontos — latcha uma vez por instância. Default
   // `false`: só o playground/admin de teste liga (ver examples-visibility.ts).
   const [examplesVisible] = useState(() => showExamples ?? false)
+  // Laboratório do Multiplayer — latcha uma vez por instância (ver multiplayer-lab.ts).
+  const [multiplayerLabEnabled] = useState(() => multiplayerLab ?? false)
 
   // `features` e `allowedModes` chegam como literais inline do host
   // (`features={{ extensions: false }}`) — nova REFERÊNCIA a cada render, mesmo
@@ -701,126 +705,129 @@ function StudioCoreBody({
                       <StudioTeamLibraryProvider value={teamLibraryValue}>
                         <StudioShareDisabledProvider value={shareDisabledReason ?? null}>
                           <StudioExamplesVisibleProvider value={examplesVisible}>
-                            <StudioGuidedProvider value={guidedValue}>
-                              <StudioConfigProvider value={config}>
-                                <StudioThemeProvider value={effectiveTheme}>
-                                  <StudioExecutionProvider
-                                    value={{
-                                      editingAccess: isObserver ? 'observer' : 'author',
-                                      autoRun,
-                                      originAdapter: previewOriginAdapter,
-                                      shellUrl: previewShellUrl ?? hostPreviewShellUrl ?? undefined,
-                                      requireIsolatedPreview,
-                                      muted: projectMuted,
-                                      writerEpoch,
-                                      [PRIVATE_REGIONAL_PROJECT]: regionalScope,
-                                    }}
-                                  >
-                                    <StudioProCandidatePreviewProvider>
-                                      <div
-                                        ref={studioRootRef}
-                                        data-editing-access={isObserver ? 'observer' : 'author'}
-                                        data-sz-theme={effectiveTheme}
-                                        className={['h-full min-h-0', className]
-                                          .filter(Boolean)
-                                          .join(' ')}
-                                        // `isolation` cerca os z-index INTERNOS do editor (o Blockly injeta
-                                        // `.blocklyToolbox { z-index: 70 }`) — sem a cerca, a paleta vazava por
-                                        // cima de modais do HOST (overlay `z-50` do Dialog, sem portal). O que
-                                        // precisa flutuar sobre o host (menus da Topbar, dropdowns do Blockly)
-                                        // é PORTALADO pro document.body — fora da cerca, segue intacto.
-                                        style={{
-                                          fontFamily: 'var(--font-family-sans)',
-                                          isolation: 'isolate',
-                                          ...style,
-                                        }}
-                                      >
-                                        {sanitized === null ? (
-                                          <div className="flex h-full flex-col items-center justify-center gap-2 bg-sz-bg text-sz-fg-soft">
-                                            <p className="text-sm">
-                                              {preparationError ?? 'Preparando seu projeto…'}
-                                            </p>
-                                            {preparationError && onExit ? (
-                                              <button
-                                                type="button"
-                                                className="rounded-lg bg-sz-accent px-4 py-2 font-semibold text-sm text-white"
-                                                onClick={onExit}
-                                              >
-                                                Voltar
-                                              </button>
-                                            ) : null}
-                                          </div>
-                                        ) : projectAccessBlocked ? (
-                                          <div className="flex h-full flex-col items-center justify-center gap-3 bg-sz-bg px-6 text-center text-sz-fg-soft">
-                                            <p className="text-base font-semibold text-sz-fg">
-                                              Este projeto usa ferramentas que você ainda vai
-                                              conquistar
-                                            </p>
-                                            <p className="max-w-md text-sm">
-                                              Continue avançando na Jornada do Criador. O projeto
-                                              ficou guardado e abrirá normalmente quando essas
-                                              ferramentas forem liberadas.
-                                            </p>
-                                            {onExit ? (
-                                              <button
-                                                type="button"
-                                                className="rounded-lg bg-sz-accent px-4 py-2 font-semibold text-sm text-white"
-                                                onClick={onExit}
-                                              >
-                                                Voltar
-                                              </button>
-                                            ) : null}
-                                          </div>
-                                        ) : hasProject ? (
-                                          <ErrorBoundary
-                                            fallback={(p) => (
-                                              <RootErrorFallback {...p} onExit={onExit} />
-                                            )}
-                                            resetKeys={[sanitizedId]}
-                                            label="Studio"
-                                          >
-                                            <div
-                                              inert={isObserver}
-                                              className="flex h-full min-h-0 flex-col"
+                            <StudioMultiplayerLabProvider value={multiplayerLabEnabled}>
+                              <StudioGuidedProvider value={guidedValue}>
+                                <StudioConfigProvider value={config}>
+                                  <StudioThemeProvider value={effectiveTheme}>
+                                    <StudioExecutionProvider
+                                      value={{
+                                        editingAccess: isObserver ? 'observer' : 'author',
+                                        autoRun,
+                                        originAdapter: previewOriginAdapter,
+                                        shellUrl:
+                                          previewShellUrl ?? hostPreviewShellUrl ?? undefined,
+                                        requireIsolatedPreview,
+                                        muted: projectMuted,
+                                        writerEpoch,
+                                        [PRIVATE_REGIONAL_PROJECT]: regionalScope,
+                                      }}
+                                    >
+                                      <StudioProCandidatePreviewProvider>
+                                        <div
+                                          ref={studioRootRef}
+                                          data-editing-access={isObserver ? 'observer' : 'author'}
+                                          data-sz-theme={effectiveTheme}
+                                          className={['h-full min-h-0', className]
+                                            .filter(Boolean)
+                                            .join(' ')}
+                                          // `isolation` cerca os z-index INTERNOS do editor (o Blockly injeta
+                                          // `.blocklyToolbox { z-index: 70 }`) — sem a cerca, a paleta vazava por
+                                          // cima de modais do HOST (overlay `z-50` do Dialog, sem portal). O que
+                                          // precisa flutuar sobre o host (menus da Topbar, dropdowns do Blockly)
+                                          // é PORTALADO pro document.body — fora da cerca, segue intacto.
+                                          style={{
+                                            fontFamily: 'var(--font-family-sans)',
+                                            isolation: 'isolate',
+                                            ...style,
+                                          }}
+                                        >
+                                          {sanitized === null ? (
+                                            <div className="flex h-full flex-col items-center justify-center gap-2 bg-sz-bg text-sz-fg-soft">
+                                              <p className="text-sm">
+                                                {preparationError ?? 'Preparando seu projeto…'}
+                                              </p>
+                                              {preparationError && onExit ? (
+                                                <button
+                                                  type="button"
+                                                  className="rounded-lg bg-sz-accent px-4 py-2 font-semibold text-sm text-white"
+                                                  onClick={onExit}
+                                                >
+                                                  Voltar
+                                                </button>
+                                              ) : null}
+                                            </div>
+                                          ) : projectAccessBlocked ? (
+                                            <div className="flex h-full flex-col items-center justify-center gap-3 bg-sz-bg px-6 text-center text-sz-fg-soft">
+                                              <p className="text-base font-semibold text-sz-fg">
+                                                Este projeto usa ferramentas que você ainda vai
+                                                conquistar
+                                              </p>
+                                              <p className="max-w-md text-sm">
+                                                Continue avançando na Jornada do Criador. O projeto
+                                                ficou guardado e abrirá normalmente quando essas
+                                                ferramentas forem liberadas.
+                                              </p>
+                                              {onExit ? (
+                                                <button
+                                                  type="button"
+                                                  className="rounded-lg bg-sz-accent px-4 py-2 font-semibold text-sm text-white"
+                                                  onClick={onExit}
+                                                >
+                                                  Voltar
+                                                </button>
+                                              ) : null}
+                                            </div>
+                                          ) : hasProject ? (
+                                            <ErrorBoundary
+                                              fallback={(p) => (
+                                                <RootErrorFallback {...p} onExit={onExit} />
+                                              )}
+                                              resetKeys={[sanitizedId]}
+                                              label="Studio"
                                             >
-                                              {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou
+                                              <div
+                                                inert={isObserver}
+                                                className="flex h-full min-h-0 flex-col"
+                                              >
+                                                {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou
                                               uma faixa embaixo, na tela estreita): nunca cobre o
                                               editor, e o editor se mede no espaço que sobra. */}
-                                              <PensaMissionLayout
-                                                panel={
-                                                  sessaoDoGuia ? (
-                                                    <TaskGuidePanel session={sessaoDoGuia} />
-                                                  ) : null
-                                                }
-                                              >
-                                                <div className="min-h-0 min-w-0 flex-1">
-                                                  <Shell
-                                                    key={observationViewVersion}
-                                                    onExit={onExit}
-                                                    onPromoteToPro={onPromoteToPro}
-                                                    canToggleTheme={theme === undefined}
-                                                    onRenderError={(area, error) =>
-                                                      onError?.({
-                                                        kind: 'render',
-                                                        area,
-                                                        message: error.message,
-                                                        ...(error.stack
-                                                          ? { stack: error.stack }
-                                                          : {}),
-                                                      })
-                                                    }
-                                                  />
-                                                </div>
-                                              </PensaMissionLayout>
-                                            </div>
-                                          </ErrorBoundary>
-                                        ) : null}
-                                      </div>
-                                    </StudioProCandidatePreviewProvider>
-                                  </StudioExecutionProvider>
-                                </StudioThemeProvider>
-                              </StudioConfigProvider>
-                            </StudioGuidedProvider>
+                                                <PensaMissionLayout
+                                                  panel={
+                                                    sessaoDoGuia ? (
+                                                      <TaskGuidePanel session={sessaoDoGuia} />
+                                                    ) : null
+                                                  }
+                                                >
+                                                  <div className="min-h-0 min-w-0 flex-1">
+                                                    <Shell
+                                                      key={observationViewVersion}
+                                                      onExit={onExit}
+                                                      onPromoteToPro={onPromoteToPro}
+                                                      canToggleTheme={theme === undefined}
+                                                      onRenderError={(area, error) =>
+                                                        onError?.({
+                                                          kind: 'render',
+                                                          area,
+                                                          message: error.message,
+                                                          ...(error.stack
+                                                            ? { stack: error.stack }
+                                                            : {}),
+                                                        })
+                                                      }
+                                                    />
+                                                  </div>
+                                                </PensaMissionLayout>
+                                              </div>
+                                            </ErrorBoundary>
+                                          ) : null}
+                                        </div>
+                                      </StudioProCandidatePreviewProvider>
+                                    </StudioExecutionProvider>
+                                  </StudioThemeProvider>
+                                </StudioConfigProvider>
+                              </StudioGuidedProvider>
+                            </StudioMultiplayerLabProvider>
                           </StudioExamplesVisibleProvider>
                         </StudioShareDisabledProvider>
                       </StudioTeamLibraryProvider>

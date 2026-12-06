@@ -15,7 +15,11 @@ import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import type { EditableStudioProject as Project } from '../src/core/editableProject'
 import { DemoHostChrome, HOST_DEMO } from './hostChromeDemo'
-import { E2E_AUTOSAVE_MS, PLAYGROUND_PREVIEW_SHELL_URL } from './initialQuery'
+import {
+  E2E_AUTOSAVE_MS,
+  PLAYGROUND_MULTIPLAYER_LAB,
+  PLAYGROUND_PREVIEW_SHELL_URL,
+} from './initialQuery'
 import { DemoModalDialog, MODAL_DEMO } from './modalHarness'
 import moldaDemoAssets from './moldaDemoAssets.json'
 
@@ -353,6 +357,7 @@ function EditorScreen({
         // Playground = superfície do admin: mostra os EXEMPLOS prontos (escondidos
         // para clientes, pois podem estar desatualizados). Ver examples-visibility.ts.
         showExamples
+        multiplayerLab={PLAYGROUND_MULTIPLAYER_LAB}
         // Experiência completa no playground (defaults embarcados: terminal/IA OFF).
         // Projeto profissional força terminal + allowedModes:['code'] via a flag.
         features={isPro ? { professional: true } : { terminal: true }}
