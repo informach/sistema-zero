@@ -19,6 +19,24 @@ import { gameKitShellRuntime } from './runtime/shell'
 import { towerDefenseRuntime } from './runtime/towerDefense'
 import { gameKitVisualEffectsRuntime } from './runtime/visualEffects'
 
+/** Os ganchos privados da variante Multiplayer (`runtime/multiplayerHost.ts`). */
+export interface GameKitNativeHostHooks {
+  readonly declarations: string
+  readonly characterCreated: string
+  readonly entityVisible: string
+  readonly framePrepare: string
+  readonly framePaint: string
+  readonly framePaintHud: string
+}
+const NO_NATIVE_HOOKS: GameKitNativeHostHooks = Object.freeze({
+  declarations: '',
+  characterCreated: '',
+  entityVisible: '',
+  framePrepare: '',
+  framePaint: '',
+  framePaintHud: '',
+})
+
 const sceneApiEntries = [
   ...ADVANCED_SPRITE_SCENE_API_KEYS.map(
     (key) => `    ${key}: guard('${key}', _spriteScene.${key}),`,
@@ -62,8 +80,26 @@ const sceneApiEntries = [
  *   a dívida de parâmetros sem tipo do runtime (`runtimeTypecheck.test.ts`) não cresce.
  * Testes: `__tests__/investigar.test.ts` e, com a ponte, `preview/__tests__/devtoolsBridgeAdvanced.test.ts`.
  */
-export const gameKitRuntimeSource = `(function () {
-  var _szGameUIFont = (window.SZGameUIFont && window.SZGameUIFont.family) || 'sans-serif';
+/**
+ * Monta o motor. Sem `nativeHost` (o jogo individual, a exportação e as cópias Pro), o texto é
+ * exatamente o de sempre: cada gancho abaixo vira texto vazio. Com ele (só a variante
+ * Multiplayer, `multiplayerRuntime.ts`), entram os ganchos privados da apresentação nativa e a
+ * porta no fim do motor. Os ganchos são passados pela variante; este módulo não os importa.
+ */
+export function composeGameKitEngineSource(
+  nativeHost: string,
+  hooks: GameKitNativeHostHooks = NO_NATIVE_HOOKS,
+): string {
+  const mpEngineDeclarations = nativeHost ? hooks.declarations : ''
+  const mpCharacterCreated = nativeHost ? hooks.characterCreated : ''
+  const mpEntityVisible = nativeHost ? hooks.entityVisible : ''
+  const mpFramePrepare = nativeHost ? hooks.framePrepare : ''
+  const mpFramePaint = nativeHost ? hooks.framePaint : ''
+  const mpFramePaintHud = nativeHost ? hooks.framePaintHud : ''
+  if (nativeHost && hooks === NO_NATIVE_HOOKS)
+    throw new Error('A porta nativa do Multiplayer precisa dos seus ganchos.')
+  const gameKitRuntimeSource = `(function () {
+${mpEngineDeclarations}  var _szGameUIFont = (window.SZGameUIFont && window.SZGameUIFont.family) || 'sans-serif';
   // ⚠️ Defensivo de propósito: a família deixou de vir embutida no runtime e passou
   // a ser publicada por quem MONTA o documento. Se algum caminho de montagem
   // esquecer, o texto sai numa fonte do sistema — nunca com o jogo quebrado numa
@@ -704,13 +740,13 @@ ${gameKitShellRuntime}
     drawShockwaves();
     drawSheetBursts(); // ✨ R25: explosões por folha (mundo, como as ondas)
     drawFloaties();
-    worldPass = false;
+${mpFramePaint}    worldPass = false;
     if (pushed) ctx2d.restore();
     if (_spriteScene && _spriteScene.active()) { _spriteScene.draw('world'); _spriteScene.draw('front'); _spriteScene.draw('hud'); }
     // HUD: por cima de tudo, SEM câmera (placar/barras ficam presos na tela).
     runHooks(hudHooks, ctx2d, 'Desenhar por cima (HUD)');
     drawCampaignHud();
-    // Transição de mapa: um preto por cima decaindo (o mapa surge do escuro).
+${mpFramePaintHud}    // Transição de mapa: um preto por cima decaindo (o mapa surge do escuro).
     if (rpg.fade > 0) {
       ctx2d.save();
       try { ctx2d.globalAlpha = Math.min(1, rpg.fade); } catch (e) {}
@@ -819,7 +855,7 @@ ${gameKitShellRuntime}
     if (!(frameDt >= 0)) frameDt = 0;
     lastTime = timestamp;
     try {
-      if (proSim.enabled) {
+${mpFramePrepare}      if (proSim.enabled) {
         proSim.accumulator += frameDt;
         var maxAccumulated = proSim.step * proSim.maxCatchUpSteps;
         if (proSim.accumulator > maxAccumulated) {
@@ -980,7 +1016,7 @@ ${gameKitShellRuntime}
     // O overlay local acompanha personagens do jogo individual. Réplicas visuais de uma
     // autoridade externa têm o colisor no kernel e não pertencem a este registro.
     if (o.trackHitbox !== false && characters.length < MAX_TRACKED_CHARACTERS) characters.push(c);
-    return c;
+${mpCharacterCreated}    return c;
   }
 
   // ⭐ FONTE ÚNICA da direção que o personagem olha. São DOIS campos e eles têm
@@ -1047,7 +1083,7 @@ ${gameKitShellRuntime}
   // giro (_angle) — como o RenderSystem do P24.
   function drawEntity(c) {
     if (!ctx2d || !c || typeof c !== 'object') return;
-    if (_spriteScene && _spriteScene.owns(c) && !_spriteScenePainting) return;
+${mpEntityVisible}    if (_spriteScene && _spriteScene.owns(c) && !_spriteScenePainting) return;
     // 🌍 Culling: no passe de MUNDO com câmera ligada, quem está fora da vista
     // nem toca o canvas (choke point único: cobre drawActive, drawByDepth,
     // drawCharacter e os NPCs). Margem 128 cobre giro/inclinação + tremor.
@@ -5138,8 +5174,12 @@ ${sceneApiEntries}
   });
   // defineProperty installs the non-enumerable lifecycle API before publication.
   window.SZGameKit = /** @type {GameKitRuntimeApi} */ (api);
-})();
+${nativeHost}})();
 `
+  return gameKitRuntimeSource
+}
+
+export const gameKitRuntimeSource = composeGameKitEngineSource('')
 
 // The run context is serialized from a function. A minified build may put a
 // template literal in it, so only the authored engine is indentation-trimmed.

@@ -1,0 +1,269 @@
+/**
+ * Capacidade nativa privada de apresentação do Jogo 2D Avançado (Etapa 3, decisão de 06/12/2026:
+ * o personagem que a criança cria vira o jogador, como no Jogo 2D).
+ *
+ * Só existe na variante Multiplayer do runtime (`../multiplayerRuntime.ts`), com o registrador
+ * confiável do executor. A identidade vem do próprio motor (o personagem nasceu por
+ * `createCharacter` nesta geração), nunca de campos copiados. O motor guarda a pose compartilhada;
+ * a física local, os blocos de movimento e as escritas da criança não a sobrescrevem. Não oferece
+ * rede, identidade ou regras e não acrescenta métodos à API da criança (`SZGameKit`).
+ *
+ * Os ganchos abaixo entram no texto do motor só na variante Multiplayer; o runtime individual
+ * conserva os mesmos bytes (`__tests__/multiplayerHost.test.ts`).
+ */
+
+/** Declarações dos ganchos, no topo do motor. */
+export const gameKitMultiplayerDeclarations = `  var _multiplayerCharacterCreated;
+  var _multiplayerEntityVisible;
+  var _multiplayerPresentationFrame;
+`
+
+/** Dentro de `createCharacter`, antes de devolver o personagem. */
+export const gameKitMultiplayerCharacterCreated = `    if (_multiplayerCharacterCreated) _multiplayerCharacterCreated(c);
+`
+
+/** No começo de `drawEntity`: um personagem retirado da partida não é desenhado. */
+export const gameKitMultiplayerEntityVisible = `    if (_multiplayerEntityVisible && !_multiplayerEntityVisible(c)) return;
+`
+
+/** No começo do quadro, antes da simulação local: a pose confirmada vale para o quadro todo. */
+export const gameKitMultiplayerFramePrepare = `      if (_multiplayerPresentationFrame) _multiplayerPresentationFrame.prepare();
+`
+
+/** No fim do passe de mundo (com a câmera aplicada): as réplicas dos outros jogadores. */
+export const gameKitMultiplayerFramePaint = `    if (_multiplayerPresentationFrame) _multiplayerPresentationFrame.paint();
+`
+
+/** Depois do HUD da criança: o placar da partida. */
+export const gameKitMultiplayerFramePaintHud = `    if (_multiplayerPresentationFrame) _multiplayerPresentationFrame.paintHud();
+`
+
+/** A porta, no fim do motor (depois de `window.SZGameKit`). */
+export const gameKitMultiplayerHostRuntime = `  (function () {
+    var own = Object.getOwnPropertyDescriptor;
+    var hasOwn = Object.hasOwn;
+    var bootstrap = own(window, '__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP');
+    if (!bootstrap || !hasOwn(bootstrap, 'value') || !bootstrap.value) return;
+    var registration = own(bootstrap.value, 'registerGameKit');
+    if (!registration || !hasOwn(registration, 'value') || typeof registration.value !== 'function') return;
+    var register = registration.value.bind(bootstrap.value);
+    var defineProperties = Object.defineProperties;
+    var freeze = Object.freeze;
+    var create = Object.create;
+    var extensible = Object.isExtensible;
+    var finite = Number.isFinite;
+    var states = new WeakMap();
+    var getState = states.get.bind(states), putState = states.set.bind(states);
+    var born = new WeakMap();
+    var getBorn = born.get.bind(born), putBorn = born.set.bind(born);
+    var active = new Set();
+    var add = active.add.bind(active), remove = active.delete.bind(active), each = active.forEach.bind(active);
+    var bindings = new WeakMap();
+    var getBinding = bindings.get.bind(bindings), putBinding = bindings.set.bind(bindings);
+    var fields = ['x', 'y', 'w', 'h', 'vx', 'vy', '_angle'];
+    var generation = 1, count = 0, disposed = false;
+    var following = null;
+    var localCamera = { x: camera.x, y: camera.y, on: camera.on };
+    var warnOut = typeof console.warn === 'function' ? console.warn.bind(console) : null;
+    var reportError = typeof console.error === 'function' ? console.error.bind(console) : null;
+    function unavailable(message) {
+      var error = new Error(message || 'Este personagem não tem mais um vínculo válido com a partida.');
+      error.name = 'MultiplayerPresentationUnavailable';
+      throw error;
+    }
+    function record(entries) {
+      var result = create(null);
+      for (var key in entries) if (hasOwn(entries, key))
+        defineProperties(result, (function () {
+          var descriptor = create(null);
+          var attributes = create(null);
+          attributes.value = entries[key]; attributes.enumerable = true;
+          descriptor[key] = attributes;
+          return descriptor;
+        })());
+      return freeze(result);
+    }
+    function good(values) {
+      for (var i = 0; i < fields.length; i++) if (!finite(values[fields[i]])) return false;
+      return values.w > 0 && values.h > 0;
+    }
+    function nativeState(entity) {
+      // A prova de identidade vem antes de qualquer acesso ao objeto, inclusive ao protótipo.
+      if (!entity || typeof entity !== 'object' || getBorn(entity) !== generation)
+        unavailable('Use um personagem criado pelo motor nesta execução da partida.');
+      var existing = getState(entity);
+      if (existing) {
+        if (existing.owner) unavailable('Este personagem já está ligado à partida.');
+        if (!good(existing.values)) unavailable('A posição ou o tamanho deste personagem não é válido.');
+        return existing;
+      }
+      if (!extensible(entity)) unavailable('O personagem precisa permitir a ligação à partida.');
+      var values = create(null);
+      for (var i = 0; i < fields.length; i++) {
+        var name = fields[i], property = own(entity, name);
+        if (!property || !hasOwn(property, 'value') || !property.configurable || !property.writable)
+          unavailable('O personagem tem uma propriedade que não pode ser ligada à partida.');
+        values[name] = property.value;
+      }
+      if (!good(values)) unavailable('A posição ou o tamanho deste personagem não é válido.');
+      var state = { values: values, owner: null, binding: null, warned: false, hidden: false };
+      var descriptors = create(null);
+      function field(name) {
+        var attributes = create(null);
+        attributes.enumerable = true;
+        attributes.configurable = false;
+        attributes.get = function () { return state.values[name]; };
+        attributes.set = function (value) {
+          if (!state.owner) { state.values[name] = value; return; }
+          if (value === state.values[name] || state.warned) return;
+          state.warned = true;
+          if (warnOut) warnOut('Este personagem é compartilhado. Use os blocos de regras da partida para movê-lo.');
+        };
+        return attributes;
+      }
+      for (var j = 0; j < fields.length; j++) descriptors[fields[j]] = field(fields[j]);
+      // O objeto é do motor e todos os descritores foram conferidos sem executar código autoral.
+      defineProperties(entity, descriptors);
+      putState(entity, state);
+      return state;
+    }
+    function pose(raw) {
+      if (!raw || typeof raw !== 'object') unavailable('A pose confirmada do personagem é inválida.');
+      var result = create(null), names = ['x', 'y', 'w', 'h', 'angle'];
+      for (var i = 0; i < names.length; i++) {
+        var name = names[i], property = own(raw, name);
+        if (!property || !hasOwn(property, 'value') || !finite(property.value))
+          unavailable('A pose confirmada do personagem é inválida.');
+        result[name] = property.value;
+      }
+      if (result.w <= 0 || result.h <= 0) unavailable('O tamanho confirmado do personagem é inválido.');
+      return result;
+    }
+    function resetGeneration() {
+      if (disposed) return;
+      generation++;
+      each(function (binding) { binding.retire(); });
+    }
+    var port = record({
+      bind: function (entity, onClosed) {
+        if (onClosed !== undefined && typeof onClosed !== 'function') unavailable('O aviso do vínculo é inválido.');
+        if (disposed || count >= 128) unavailable('A apresentação desta partida não aceita mais personagens.');
+        var state = nativeState(entity), epoch = generation, token = create(null), released = false;
+        function close(retire) {
+          if (released) return;
+          released = true;
+          if (following && following.binding === binding) following = null;
+          if (state.owner === token) {
+            state.owner = null; state.binding = null; state.hidden = retire;
+          }
+          remove(binding);
+          count--;
+          if (onClosed) {
+            try { onClosed(); }
+            catch (error) { if (warnOut) warnOut('Não foi possível avisar o encerramento do vínculo da partida.'); }
+          }
+        }
+        function live() {
+          if (disposed || released || epoch !== generation || state.owner !== token) unavailable();
+        }
+        var binding = record({
+          apply: function (raw) {
+            live();
+            var next = pose(raw);
+            state.values.x = next.x; state.values.y = next.y;
+            state.values.w = next.w; state.values.h = next.h; state.values._angle = next.angle;
+            state.values.vx = 0; state.values.vy = 0;
+          },
+          release: function () { close(false); },
+          retire: function () { close(true); }
+        });
+        putBinding(binding, { state: state, live: live });
+        state.binding = binding;
+        state.owner = token;
+        state.warned = false;
+        state.hidden = false;
+        state.values.vx = 0; state.values.vy = 0;
+        add(binding); count++;
+        return binding;
+      },
+      follow: function (binding) {
+        var target = binding && typeof binding === 'object' ? getBinding(binding) : null;
+        if (disposed || !target) unavailable('Use um personagem ligado a esta partida para acompanhar com a câmera.');
+        target.live();
+        var selection = { binding: binding, state: target.state };
+        following = selection;
+        return function () { if (following === selection) following = null; };
+      },
+      stageSize: function () {
+        if (disposed) return null;
+        return record({ width: config.w, height: config.h });
+      },
+      present: function (prepare, paint, paintHud, onError) {
+        if (disposed || typeof prepare !== 'function' || typeof paint !== 'function' || typeof paintHud !== 'function' || typeof onError !== 'function')
+          unavailable('A apresentação precisa de um executor válido.');
+        function stop() {
+          if (_multiplayerPresentationFrame === phase) _multiplayerPresentationFrame = null;
+        }
+        function invoke(callback) {
+          if (disposed || _multiplayerPresentationFrame !== phase) return;
+          try { callback(); }
+          catch (error) {
+            stop();
+            try { onError(error); }
+            catch (reportingError) { if (reportError) reportError('[multiplayer] falha ao informar erro da apresentação', reportingError); }
+          }
+        }
+        var phase = record({
+          prepare: function () { invoke(prepare); },
+          paint: function () { invoke(paint); },
+          paintHud: function () { invoke(paintHud); }
+        });
+        _multiplayerPresentationFrame = phase;
+        return stop;
+      },
+      reset: resetGeneration,
+      dispose: function () {
+        if (disposed) return;
+        disposed = true;
+        _multiplayerPresentationFrame = null;
+        following = null;
+        each(function (binding) { binding.release(); });
+        _multiplayerCharacterCreated = undefined;
+        _multiplayerEntityVisible = undefined;
+      }
+    });
+    // A câmera escrita pelo projeto continua sendo a intenção dele. Só a leitura, enquanto o
+    // anfitrião acompanha o próprio jogador, usa a pose confirmada; ao soltar, volta a intenção.
+    var cameraDescriptors = create(null);
+    function cameraField(name) {
+      var attributes = create(null);
+      attributes.enumerable = true;
+      attributes.get = function () {
+        if (!disposed && following) {
+          var values = following.state.values;
+          if (name === 'on') return true;
+          return name === 'x' ? values.x + values.w / 2 - config.w / 2
+            : values.y + values.h / 2 - config.h / 2;
+        }
+        return localCamera[name];
+      };
+      attributes.set = function (value) { localCamera[name] = value; };
+      return attributes;
+    }
+    cameraDescriptors.x = cameraField('x');
+    cameraDescriptors.y = cameraField('y');
+    cameraDescriptors.on = cameraField('on');
+    defineProperties(camera, cameraDescriptors);
+    _multiplayerEntityVisible = function (entity) {
+      var state = getState(entity);
+      return disposed || !state || !state.hidden;
+    };
+    _multiplayerCharacterCreated = function (entity) { putBorn(entity, generation); };
+    // Recomeçar a partida ou rodar o projeto de novo invalida as referências antigas.
+    _registerRuntimeDomain('multiplayer-native-host', {
+      resetGame: resetGeneration,
+      resetProject: resetGeneration
+    });
+    register(port);
+  })();
+`
