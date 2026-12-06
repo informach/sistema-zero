@@ -61,7 +61,9 @@ function grade(current: ReturnType<typeof source>, reference: unknown, rule: Sec
     let actual = reader.get(root ?? '')?.v
     for (const field of fields)
       actual =
-        actual !== null && typeof actual === 'object' ? Reflect.get(actual, field) : undefined
+        actual !== null && (typeof actual === 'object' || typeof actual === 'function')
+          ? Reflect.get(actual, field)
+          : undefined
     passed = Object.is(actual, bound.expect.value)
   } else if (bound.type === 'functionReturns') {
     const fn = reader.get(bound.name)?.v
@@ -225,4 +227,49 @@ test('a newer Bridge revision remains unavailable and does not reuse its old IR 
   expect(() => grade(current, reference, valueRule('memoria', false))).toThrow(
     ProjectSymbolResolutionError,
   )
+})
+
+test('native entry and solution aliases share one role without requiring declaration IDs', () => {
+  const entry = source('let temChave = false;')
+  const solution = source('let memoria = false;', true)
+  const current = source('let possoAbrir = false;')
+  const prepared = prepareStudioSectionObjectives(
+    [{ id: 'one', rule: valueRule('temChave', false) }],
+    current,
+    empty,
+    [entry, solution],
+  )
+  expect(prepared.executionChecks[0]?.rule).toEqual(valueRule('possoAbrir', false))
+  expect(grade(current, entry, valueRule('temChave', false)).result.passed).toBe(true)
+})
+
+test('private source concepts preserve the initial baseline after renaming and ignore local shadow declarations', () => {
+  const reference = source('let memoria = false;')
+  const current = source('let lembrança = false; function local() {let lembrança = false}')
+  expect(
+    evaluateStudioProjectStructure(
+      { type: 'declaresVariable', name: 'memoria' },
+      current,
+      reference,
+    ),
+  ).toBe(false)
+  const functionReference = source('function calcular(valor) {return valor * 2}')
+  const functionCurrent = source('const dobro = item => item * 2;')
+  expect(
+    evaluateStudioProjectStructure(
+      { type: 'definesFunction', name: 'calcular' },
+      functionCurrent,
+      functionReference,
+    ),
+  ).toBe(false)
+})
+
+test('a value path may observe a private function while its public properties remain literal', () => {
+  expect(
+    grade(
+      source('const responder = item => item;'),
+      source('function consultar(valor) {return valor}'),
+      valueRule('consultar.length', 1),
+    ).result.passed,
+  ).toBe(true)
 })
