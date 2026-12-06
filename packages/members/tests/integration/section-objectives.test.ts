@@ -39,10 +39,10 @@ const project = (behavior: Record<string, unknown[]>) => {
   }
 }
 const COM_LACO = project({
-  loops: [{ type: 'repeat', times: { type: 'num', value: 3 }, body: [] }],
+  start: [{ type: 'repeat', times: { type: 'num', value: 3 }, body: [] }],
 })
 const COM_LACO_E_FUNCAO = project({
-  loops: [{ type: 'repeat', times: { type: 'num', value: 3 }, body: [] }],
+  start: [{ type: 'repeat', times: { type: 'num', value: 3 }, body: [] }],
   molds: [{ type: 'funcDecl', name: 'pular', params: [], body: [] }],
 })
 const VAZIO = project({})
