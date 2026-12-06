@@ -1,12 +1,16 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { ValidationError } from '@sistemazero/core/errors'
 import type { SchoolWallSourceKey } from '@sistemazero/core/institutions'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { SchoolWallRuntimeService } from '../../src/application/school-access/school-wall-runtime.service'
 import { SchoolWallSourceChangedError } from '../../src/application/school-access/school-wall-source.service'
-import type { SchoolWallSourceRecord } from '../../src/domain/ports/school-wall-source.port'
+import type {
+  SchoolWallSourceRead,
+  SchoolWallSourceRecord,
+} from '../../src/domain/ports/school-wall-source.port'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
 import { authoringFixture } from '../fakes/studio-authoring-policy'
@@ -51,7 +55,7 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
     title: 'O farol que pisca',
   }
   const asked: SchoolWallSourceKey[][] = []
-  let current: SchoolWallSourceRecord | null = record
+  let current: SchoolWallSourceRead = record
   const service = new SchoolWallRuntimeService(
     {
       read: async (keys) => {
@@ -84,7 +88,7 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
     subject,
     body,
     asked,
-    change: (next: SchoolWallSourceRecord | null) => {
+    change: (next: SchoolWallSourceRead) => {
       current = next
     },
     record,
@@ -96,7 +100,7 @@ describe('D2: o ambiente Python do jogo do mural no Members', () => {
     for (const kind of ['classic', 'pro'] as const) {
       const f = await setup(kind)
       const input = f.body()
-      const decision = await f.service.execute(input)
+      const decision = await f.service.execute(input, 'school_student')
       expect(f.asked).toEqual([[{ profileId, lessonId, blockId }]])
       expect(decision.context).toEqual(input.request.context)
       expect(decision.operation).toBe('execute')
@@ -125,7 +129,10 @@ describe('D2: o ambiente Python do jogo do mural no Members', () => {
   test('a equipe no app Escola joga com a própria conta', async () => {
     const f = await setup()
     const userId = randomUUID()
-    const decision = await f.service.execute(f.body({ viewer: { kind: 'school_staff', userId } }))
+    const decision = await f.service.execute(
+      f.body({ viewer: { kind: 'school_staff', userId } }),
+      'school_staff',
+    )
     expect(decision.actor).toEqual({ userId, accountId: userId })
   })
 
@@ -137,7 +144,7 @@ describe('D2: o ambiente Python do jogo do mural no Members', () => {
       null,
     ]) {
       f.change(next)
-      expect(await failure(f.service.execute(f.body()))).toBeInstanceOf(
+      expect(await failure(f.service.execute(f.body(), 'school_student'))).toBeInstanceOf(
         SchoolWallSourceChangedError,
       )
     }
@@ -158,7 +165,7 @@ describe('D2: o ambiente Python do jogo do mural no Members', () => {
       { ...base, extra: true },
       { ...base, request: { ...base.request, subject: { ...f.subject, id: randomUUID() } } },
     ])
-      expect(await failure(f.service.execute(forged))).not.toBeNull()
+      expect(await failure(f.service.execute(forged, 'school_student'))).not.toBeNull()
     // O JavaScript (Clássico e Pro) roda no navegador ou no compilador do Pro: nunca pede ambiente.
     for (const kind of ['classic', 'pro'] as const) {
       const js = await authoringFixture('javascript', kind)
@@ -166,15 +173,16 @@ describe('D2: o ambiente Python do jogo do mural no Members', () => {
       expect(
         (
           (await failure(
-            f.service.execute({ ...base, request: { ...base.request, subject } }),
+            f.service.execute({ ...base, request: { ...base.request, subject } }, 'school_student'),
           )) as { code?: string } | null
         )?.code,
       ).toBe('ACCESS_DENIED')
     }
     const noPolicy = new SchoolWallRuntimeService({ read: async () => [f.record] }, undefined)
-    expect(((await failure(noPolicy.execute(f.body()))) as { code?: string } | null)?.code).toBe(
-      'ACCESS_DENIED',
-    )
+    expect(
+      ((await failure(noPolicy.execute(f.body(), 'school_student'))) as { code?: string } | null)
+        ?.code,
+    ).toBe('ACCESS_DENIED')
     expect(f.asked).toEqual([])
   })
   test('o jogo com a extensão em construção (o Multiplayer escondido) não ganha ambiente', async () => {
@@ -185,10 +193,38 @@ describe('D2: o ambiente Python do jogo do mural no Members', () => {
       installedExtensions: [{ id: 'multiplayer', version: '1.0.0' }],
     }
     const refused = (await failure(
-      f.service.execute({ ...base, request: { ...base.request, subject } }),
+      f.service.execute({ ...base, request: { ...base.request, subject } }, 'school_student'),
     )) as { code?: string; message?: string } | null
     expect(refused?.code).toBe('SCHOOL_WALL_UNRELEASED_EXTENSION')
     expect(refused?.message).toBe(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
+    expect(f.asked).toEqual([])
+  })
+
+  test('revisão do D2: o bloco cujo projeto inicial ganhou a extensão em construção diz isso, não "mudou"', async () => {
+    const f = await setup()
+    // A fonte do Members distingue o bloco com o Multiplayer escondido do jogo que mudou.
+    f.change({ refused: 'unreleased_extension' })
+    const refused = (await failure(f.service.execute(f.body(), 'school_student'))) as {
+      code?: string
+      message?: string
+    } | null
+    expect(refused?.code).toBe('SCHOOL_WALL_UNRELEASED_EXTENSION')
+    expect(refused?.message).toBe(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
+    expect(refused instanceof SchoolWallSourceChangedError).toBe(false)
+  })
+
+  test('revisão do D2: a rota de quem joga confere o tipo do corpo (o limite da borda é por ele)', async () => {
+    const f = await setup()
+    const userId = randomUUID()
+    // O corpo do crachá na rota da equipe, e o da equipe na do crachá: recusados antes de ler.
+    expect(await failure(f.service.execute(f.body(), 'school_staff'))).toBeInstanceOf(
+      ValidationError,
+    )
+    expect(
+      await failure(
+        f.service.execute(f.body({ viewer: { kind: 'school_staff', userId } }), 'school_student'),
+      ),
+    ).toBeInstanceOf(ValidationError)
     expect(f.asked).toEqual([])
   })
 })

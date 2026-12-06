@@ -8,7 +8,10 @@ import {
 import { studioProjectUsesUnreleasedExtension } from '@sistemazero/core/studio/unreleased-extensions'
 import { z } from 'zod'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
-import type { SchoolWallSourceReader } from '../../domain/ports/school-wall-source.port'
+import {
+  isSchoolWallSourceRecord,
+  type SchoolWallSourceReader,
+} from '../../domain/ports/school-wall-source.port'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
 import {
   SchoolWallSourceChangedError,
@@ -38,6 +41,13 @@ const Body = z.strictObject({
 })
 
 /**
+ * Revisão do D2: a rota de quem joga (`/runtime/student` para o crachá, `/runtime/staff` para a
+ * equipe). A borda limita cada rota pelo campo de quem joga daquele tipo; o corpo de outro tipo é
+ * recusado, para nenhum pedido escapar do limite com o campo vazio.
+ */
+export type SchoolWallRuntimeViewerKind = z.infer<typeof Viewer>['kind']
+
+/**
  * D2 (Sistema Zero Escola): o ambiente Python de um jogo do mural da escola, só para o BFF
  * (consumidor HMAC `member-shell`). O serviço das escolas já decidiu, para quem joga e agora, que o
  * envio abre; o BFF leu e conferiu os bytes da versão do envio e manda o sujeito dela. Aqui:
@@ -50,6 +60,8 @@ const Body = z.strictObject({
  *   paletas, edição, terminal, exportação ou publicação;
  * - o ator é quem joga: o escopo do crachá (o BFF troca pela vista do tablet antes da página) ou a
  *   conta da equipe. Nenhuma escrita: pedir o ambiente nunca admite nem grava.
+ * - revisão do D2: o bloco cujo projeto inicial passou a usar a extensão em construção recusa com
+ *   `SCHOOL_WALL_UNRELEASED_EXTENSION` (a frase da regra), não com "o jogo mudou".
  */
 export class SchoolWallRuntimeService {
   constructor(
@@ -58,9 +70,13 @@ export class SchoolWallRuntimeService {
     private readonly clock: () => number = Date.now,
   ) {}
 
-  async execute(body: unknown): Promise<StudioSchoolWallRuntimeDecision> {
+  async execute(
+    body: unknown,
+    route: SchoolWallRuntimeViewerKind,
+  ): Promise<StudioSchoolWallRuntimeDecision> {
     const parsed = Body.safeParse(body)
-    if (!parsed.success) throw new ValidationError('Pedido do ambiente do mural inválido.')
+    if (!parsed.success || parsed.data.viewer.kind !== route)
+      throw new ValidationError('Pedido do ambiente do mural inválido.')
     const { viewer, source, request } = parsed.data
     if (!this.policy || request.subject.programmingLanguage !== 'python')
       throw new AccessDeniedError('O ambiente deste jogo não está disponível.')
@@ -69,7 +85,9 @@ export class SchoolWallRuntimeService {
     // A extensão escondida (o Multiplayer) não roda no mural enquanto estiver em construção.
     if (studioProjectUsesUnreleasedExtension(request.subject))
       throw new SchoolWallUnreleasedExtensionError()
-    const [record] = await this.reader.read([source])
+    const [read] = await this.reader.read([source])
+    if (read && 'refused' in read) throw new SchoolWallUnreleasedExtensionError()
+    const record = isSchoolWallSourceRecord(read) ? read : null
     if (
       !record ||
       record.revision !== request.context.revision ||

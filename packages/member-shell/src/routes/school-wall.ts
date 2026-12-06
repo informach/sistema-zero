@@ -9,6 +9,11 @@ import {
 import { LearningStorageIdentitySchema } from '@sistemazero/core/learning-identity'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import {
+  SCHOOL_WALL_RUNTIME_DEADLINES,
+  SCHOOL_WALL_TIMEOUT_CODE,
+  SCHOOL_WALL_TIMEOUT_TEXT,
+} from '../lib/school-wall-runtime-limits'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
 import { r2GetObjectUgc } from '../server/r2'
 import { schoolLessonActor } from '../server/school-lesson-creation-files'
@@ -21,12 +26,15 @@ import {
   SchoolWallUnreleasedExtensionError,
 } from '../server/school-wall-files'
 import {
+  createSchoolWallProCache,
+  createSchoolWallPythonCache,
   type SchoolWallProBuild,
   SchoolWallRuntimeError,
   schoolWallProArtifact,
-  schoolWallPythonDecision,
+  schoolWallPythonRun,
   schoolWallStudentViewer,
   schoolWallTabletDecision,
+  withSchoolWallDeadline,
 } from '../server/school-wall-runtime'
 import type { SchoolTabletClaims } from '../server/session'
 
@@ -52,8 +60,17 @@ const OwnDraft = z.object({
 
 type PostCtx = { params: Promise<{ postId: string }> }
 
-function error(status: number, code: string) {
-  return NextResponse.json({ error: { code } }, { status, headers: NO_STORE })
+/** A recusa com o código; a frase só quando é nossa (a regra da extensão, o prazo). */
+function error(status: number, code: string, message?: string) {
+  return NextResponse.json(
+    { error: message ? { code, message } : { code } },
+    { status, headers: NO_STORE },
+  )
+}
+
+/** Revisão do D2: o prazo da cadeia inteira acabou (a página diz "demorou demais"). */
+function timedOut() {
+  return error(504, SCHOOL_WALL_TIMEOUT_CODE, SCHOOL_WALL_TIMEOUT_TEXT)
 }
 function ok(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: NO_STORE })
@@ -70,8 +87,11 @@ function upstream(response: GatewayResponse<unknown>) {
 function fileFailure(req: Request, cause: unknown) {
   if (req.signal.aborted) return error(499, 'REQUEST_CANCELLED')
   if (cause instanceof SchoolWallFileInvalidError) return error(409, cause.code)
-  if (cause instanceof SchoolWallUnreleasedExtensionError) return error(409, cause.code)
-  if (cause instanceof SchoolWallRuntimeError) return error(cause.status, cause.code)
+  // D2: a regra da extensão em construção, com a frase dela (a do core).
+  if (cause instanceof SchoolWallUnreleasedExtensionError)
+    return error(409, cause.code, cause.message)
+  if (cause instanceof SchoolWallRuntimeError)
+    return cause.code === SCHOOL_WALL_TIMEOUT_CODE ? timedOut() : error(cause.status, cause.code)
   return error(503, 'SCHOOL_WALL_FILE_UNAVAILABLE')
 }
 
@@ -83,6 +103,8 @@ type WallDeps = {
   proBuild?: SchoolWallProBuild
   /** D2: o endereço e o token do compilador do Pro (nos testes; em produção, as variáveis do app). */
   proEnv?: { url?: string; token?: string }
+  /** Revisão do D2: o relógio dos caches do Python e do Pro (nos testes). */
+  now?: () => number
 }
 
 /**
@@ -103,9 +125,15 @@ type WallDeps = {
  *   serviço das escolas, leem e conferem os bytes da versão do envio e só então pedem a decisão ao
  *   Members (trocada pela vista do tablet) ou compilam no compilador do Pro. A página nunca manda o
  *   projeto nem recebe o perfil.
+ * - Revisão do D2: `/ambiente` e `/pro` têm um prazo só para a cadeia inteira, contado da chegada
+ *   do pedido e abaixo do prazo da página (504 `SCHOOL_WALL_TIMEOUT`). Reiniciar o Python só pede ao
+ *   Members (a leitura conferida fica guardada por pouco tempo, por crachá e envio); o artefato do
+ *   Pro fica guardado por envio e impressão, e quem abre junto espera a mesma compilação.
  */
 export function createSchoolWallRoutes(deps: WallDeps) {
   const storage: SchoolWallStorage = deps.storage ?? { open: r2GetObjectUgc }
+  const pythonCache = createSchoolWallPythonCache(deps.now)
+  const proCache = createSchoolWallProCache(deps.now)
 
   async function guard(
     req: Request,
@@ -134,19 +162,18 @@ export function createSchoolWallRoutes(deps: WallDeps) {
   async function confirmedGame(
     req: Request,
     id: string,
+    signal: AbortSignal,
   ): Promise<{ game: SchoolWallProject } | { denied: Response }> {
     const response = await deps.tablet.gatewayFetch(
       `/institutions/school-student/wall/posts/${id}/play`,
-      { method: 'POST', body: {}, signal: req.signal, timeoutMs: 20_000 },
+      { method: 'POST', body: {}, signal, timeoutMs: 20_000 },
     )
     if (response.status !== 200) return { denied: upstream(response) }
     const body = response.body as { post?: unknown; download?: unknown } | null
     const post = parseSchoolWallPostView(body?.post)
     if (!post || post.id !== id) return { denied: error(502, 'UPSTREAM_ERROR') }
     try {
-      return {
-        game: await readSchoolWallProject({ raw: body?.download, storage, signal: req.signal }),
-      }
+      return { game: await readSchoolWallProject({ raw: body?.download, storage, signal }) }
     } catch (cause) {
       return { denied: fileFailure(req, cause) }
     }
@@ -313,60 +340,75 @@ export function createSchoolWallRoutes(deps: WallDeps) {
     /**
      * D2: o ambiente Python do jogo do mural (`POST /api/escola/mural/:postId/ambiente`, corpo
      * vazio). A decisão do Members, conferida contra o jogo lido e o crachá de agora, vai com a
-     * vista do tablet no ator (só a sessão).
+     * vista do tablet no ator (só a sessão). Revisão do D2: o prazo da cadeia começa aqui; o
+     * reinício do mesmo crachá no mesmo envio só pede ao Members.
      */
     schoolWallRuntime: {
-      POST: async (req: Request, ctx: PostCtx) => {
-        const checked = await guard(req)
-        if ('denied' in checked) return checked.denied
-        const id = await postId(ctx)
-        if (!id) return error(400, 'VALIDATION_ERROR')
-        const confirmed = await confirmedGame(req, id)
-        if ('denied' in confirmed) return confirmed.denied
-        const { game } = confirmed
-        try {
-          const decision = await schoolWallPythonDecision({
-            project: game.project,
-            post: { id, revision: game.revision, contentFingerprint: game.contentFingerprint },
-            source: game.source,
-            viewer: schoolWallStudentViewer(checked.session),
-            gateway: deps.gateway,
-            signal: req.signal,
-          })
-          return ok(schoolWallTabletDecision(decision, checked.session))
-        } catch (cause) {
-          return fileFailure(req, cause)
-        }
-      },
+      POST: (req: Request, ctx: PostCtx) =>
+        withSchoolWallDeadline(
+          req.signal,
+          SCHOOL_WALL_RUNTIME_DEADLINES.ambiente.serverMs,
+          async (signal) => {
+            const checked = await guard(req)
+            if ('denied' in checked) return checked.denied
+            const id = await postId(ctx)
+            if (!id) return error(400, 'VALIDATION_ERROR')
+            try {
+              const outcome = await schoolWallPythonRun({
+                cache: pythonCache,
+                viewer: schoolWallStudentViewer(checked.session),
+                postId: id,
+                signal,
+                gateway: deps.gateway,
+                confirm: (inner) => confirmedGame(req, id, inner),
+              })
+              if ('denied' in outcome) return outcome.denied
+              return ok(schoolWallTabletDecision(outcome.decision, checked.session))
+            } catch (cause) {
+              return fileFailure(req, cause)
+            }
+          },
+          timedOut,
+        ),
     },
     /**
      * D2: o jogo do Pro (`POST /api/escola/mural/:postId/pro`, corpo vazio): o artefato isolado que
-     * o compilador do Pro fez do projeto lido e conferido aqui.
+     * o compilador do Pro fez do projeto lido e conferido aqui. Revisão do D2: o prazo da cadeia
+     * começa aqui; o envio é confirmado sempre, e o artefato do mesmo envio e impressão é reaproveitado.
      */
     schoolWallPro: {
-      POST: async (req: Request, ctx: PostCtx) => {
-        const checked = await guard(req)
-        if ('denied' in checked) return checked.denied
-        const id = await postId(ctx)
-        if (!id) return error(400, 'VALIDATION_ERROR')
-        const confirmed = await confirmedGame(req, id)
-        if ('denied' in confirmed) return confirmed.denied
-        try {
-          return ok(
-            await schoolWallProArtifact({
-              project: confirmed.game.project,
-              postId: id,
-              viewerKey: checked.session.sessionId.toLowerCase(),
-              origin: new URL(req.url).origin,
-              signal: AbortSignal.any([req.signal, AbortSignal.timeout(55_000)]),
-              env: deps.proEnv,
-              build: deps.proBuild,
-            }),
-          )
-        } catch (cause) {
-          return fileFailure(req, cause)
-        }
-      },
+      POST: (req: Request, ctx: PostCtx) =>
+        withSchoolWallDeadline(
+          req.signal,
+          SCHOOL_WALL_RUNTIME_DEADLINES.pro.serverMs,
+          async (signal) => {
+            const checked = await guard(req)
+            if ('denied' in checked) return checked.denied
+            const id = await postId(ctx)
+            if (!id) return error(400, 'VALIDATION_ERROR')
+            const confirmed = await confirmedGame(req, id, signal)
+            if ('denied' in confirmed) return confirmed.denied
+            try {
+              return ok(
+                await schoolWallProArtifact({
+                  project: confirmed.game.project,
+                  postId: id,
+                  contentFingerprint: confirmed.game.contentFingerprint,
+                  viewerKey: checked.session.sessionId.toLowerCase(),
+                  origin: new URL(req.url).origin,
+                  signal,
+                  cache: proCache,
+                  env: deps.proEnv,
+                  build: deps.proBuild,
+                  now: deps.now,
+                }),
+              )
+            } catch (cause) {
+              return fileFailure(req, cause)
+            }
+          },
+          timedOut,
+        ),
     },
     /** Tirar o próprio envio (esperando ou no mural). */
     schoolWallWithdraw: {

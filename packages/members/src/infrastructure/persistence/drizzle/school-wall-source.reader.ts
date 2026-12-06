@@ -4,6 +4,7 @@ import type { SchoolWallSourceKey } from '@sistemazero/core/institutions'
 import { studioProjectUsesUnreleasedExtension } from '@sistemazero/core/studio/unreleased-extensions'
 import { sql } from 'drizzle-orm'
 import type {
+  SchoolWallSourceRead,
   SchoolWallSourceReader,
   SchoolWallSourceRecord,
 } from '../../../domain/ports/school-wall-source.port'
@@ -81,13 +82,15 @@ function showcaseTitle(showcase: unknown, lessonTitle: string | null): string | 
  * geração do perfil deriva (o mesmo do C1); qualquer outra forma é `null`.
  *
  * D2: a mesma régua para o Clássico, o Python e o Pro. O bloco cujo projeto inicial usa uma
- * extensão ainda em construção (o Multiplayer escondido) também é `null`: o jogo não vai ao mural,
- * não é aprovado e sai dele. O BFF confere ainda as extensões do próprio jogo, nos bytes.
+ * extensão ainda em construção (o Multiplayer escondido) não é fonte: o jogo não vai ao mural, não
+ * é aprovado e sai dele. O BFF confere ainda as extensões do próprio jogo, nos bytes. Revisão do
+ * D2: esse bloco volta como a recusa com motivo (`{ refused: 'unreleased_extension' }`), não como
+ * `null`, para o ambiente dizer a regra em vez de "o jogo mudou".
  */
 export class DrizzleSchoolWallSourceReader implements SchoolWallSourceReader {
   constructor(private readonly db: Database) {}
 
-  async read(keys: readonly SchoolWallSourceKey[]): Promise<Array<SchoolWallSourceRecord | null>> {
+  async read(keys: readonly SchoolWallSourceKey[]): Promise<SchoolWallSourceRead[]> {
     if (!keys.length) return []
     const list = (values: string[]) =>
       sql`array[${sql.join(
@@ -133,15 +136,16 @@ export class DrizzleSchoolWallSourceReader implements SchoolWallSourceReader {
       order by k.ord`)
     const byOrder = new Map<number, Row>()
     for (const row of Array.from(rows)) byOrder.set(Number(row.ord), row)
-    return keys.map((key, index) => {
+    return keys.map((key, index): SchoolWallSourceRead => {
       const row = byOrder.get(index + 1)
       if (!row) return null
-      if (studioProjectUsesUnreleasedExtension({ installedExtensions: row.initialExtensions }))
-        return null
       const title = showcaseTitle(row.showcase, row.lessonTitle)
+      // Só o bloco do mural (a vitrine ligada numa aula publicada) tem o motivo; o resto é nada.
+      if (!title) return null
+      if (studioProjectUsesUnreleasedExtension({ installedExtensions: row.initialExtensions }))
+        return { refused: 'unreleased_extension' }
       const parts = numberedParts(row.parts)
       if (
-        !title ||
         !parts ||
         row.revision === null ||
         row.contentFingerprint === null ||
@@ -155,7 +159,7 @@ export class DrizzleSchoolWallSourceReader implements SchoolWallSourceReader {
       // O endereço guardado é o derivado da geração do perfil (o mesmo do C1). Outro: nada.
       if (row.storageRef !== expectedKey(key, row.generationCreatedAt, Number(row.revision)))
         return null
-      return {
+      const record: SchoolWallSourceRecord = {
         revision: Number(row.revision),
         contentFingerprint: row.contentFingerprint,
         formatVersion: Number(row.formatVersion),
@@ -166,6 +170,7 @@ export class DrizzleSchoolWallSourceReader implements SchoolWallSourceReader {
         generationCreatedAt: row.generationCreatedAt,
         title,
       }
+      return record
     })
   }
 }

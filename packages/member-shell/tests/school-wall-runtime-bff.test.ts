@@ -1,4 +1,4 @@
-import { describe, expect, mock, test } from 'bun:test'
+import { describe, expect, jest, mock, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import {
@@ -11,6 +11,7 @@ import {
 import { canonicalLearnerLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { StudioSchoolWallRuntimeDecisionSchema } from '@sistemazero/core/studio/runtime-authorization'
+import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { documentFixture } from '../../studio/src/state/fixtures/projectDocuments'
 import { pythonEnvironmentFixture } from '../../studio/src/state/fixtures/pythonEnvironment'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
@@ -24,6 +25,11 @@ import type { CallOpts, GatewayResponse } from '../src/server/gateway'
  */
 mock.module('server-only', () => ({}))
 const { createSchoolWallRoutes } = await import('../src/routes/school-wall')
+const { SCHOOL_WALL_PRO_CACHE, SCHOOL_WALL_PYTHON_CACHE, SchoolWallMemo } = await import(
+  '../src/server/school-wall-runtime'
+)
+const { SCHOOL_WALL_RUNTIME_DEADLINES, SCHOOL_WALL_TIMEOUT_CODE, SCHOOL_WALL_TIMEOUT_TEXT } =
+  await import('../src/lib/school-wall-runtime-limits')
 
 const PROFILE = '22222222-2222-4222-8222-222222222222'
 const AUTHOR = '44444444-4444-4444-8444-444444444444'
@@ -57,7 +63,7 @@ type Kind = 'python' | 'python-pro' | 'pro'
 /** O jogo como o C1 guarda (o manifesto selado e as partes), de um documento da versão 3. */
 async function sealedGame(
   kind: Kind,
-  options: { name?: string; revision?: number; multiplayer?: boolean } = {},
+  options: { name?: string; revision?: number; multiplayer?: boolean; code?: string } = {},
 ) {
   const python =
     kind === 'pro' ? null : await pythonEnvironmentFixture(kind === 'python' ? 'classic' : 'pro')
@@ -68,7 +74,7 @@ async function sealedGame(
         proMeta: { templateId: 'vanilla-js', devScript: 'dev' },
       }
   const { coverAssetName: _capa, ...document } = source
-  const program = {
+  const base = {
     ...document,
     id: BLOCK,
     name: options.name ?? 'Meu jogo',
@@ -78,6 +84,10 @@ async function sealedGame(
       ? { installedExtensions: [{ id: 'multiplayer', version: '0.1.0', installedAt: 1 }] }
       : {}),
   }
+  // Revisão do D2: outro código do Pro (outra impressão), para o cache do artefato.
+  const program: typeof base = options.code
+    ? JSON.parse(JSON.stringify(base).replaceAll('console.log(42)', options.code))
+    : base
   const assetText = JSON.stringify(ASSET)
   const requirements = {
     envelopeVersion: 2,
@@ -155,31 +165,39 @@ type Built = {
 }
 
 function harness(
-  game: Awaited<ReturnType<typeof sealedGame>>,
-  options: { session?: typeof claims | null; proEnv?: { url?: string; token?: string } } = {},
+  first: Awaited<ReturnType<typeof sealedGame>>,
+  options: {
+    session?: typeof claims | null
+    proEnv?: { url?: string; token?: string }
+    now?: () => number
+  } = {},
 ) {
+  let game = first
+  let session = options.session === undefined ? claims : options.session
   const tabletCalls: Array<{ path: string; method: string }> = []
   const hmacCalls: Array<{ path: string; body: unknown }> = []
   const opened: string[] = []
   const built: Built[] = []
-  let tabletReply: (path: string) => Reply = () => ({
+  let tabletReply: (path: string) => Reply | Promise<Reply> = () => ({
     status: 200,
     body: { post: postView(), download: game.download },
   })
-  let hmacReply: (path: string, body: unknown) => Promise<Reply> = async (_path, body) => ({
+  const membersReply = async (_path: string, body: unknown): Promise<Reply> => ({
     status: 200,
     body: await members(body, game),
   })
+  let hmacReply: (path: string, body: unknown) => Promise<Reply> = membersReply
   let buildFails: Error | null = null
+  let held: Promise<void> | null = null
   const routes = createSchoolWallRoutes({
     tablet: {
-      readSession: async () => (options.session === undefined ? claims : options.session),
+      readSession: async () => session,
       gatewayFetch: async <T = unknown>(
         path: string,
         opts: CallOpts = {},
       ): Promise<GatewayResponse<T>> => {
         tabletCalls.push({ path, method: opts.method ?? 'GET' })
-        const reply = tabletReply(path)
+        const reply = await tabletReply(path)
         return { status: reply.status, body: reply.body as T }
       },
     },
@@ -203,7 +221,9 @@ function harness(
       },
     },
     proEnv: options.proEnv ?? { url: 'https://pro.runtime.test/', token: 'token-de-teste' },
+    ...(options.now ? { now: options.now } : {}),
     proBuild: async (input) => {
+      if (held) await held
       if (buildFails) throw buildFails
       built.push({
         project: { tree: input.project.tree },
@@ -234,8 +254,30 @@ function harness(
     answerHmac(fn: typeof hmacReply) {
       hmacReply = fn
     },
-    failBuild(error: Error) {
+    answerMembers() {
+      hmacReply = membersReply
+    },
+    failBuild(error: Error | null) {
       buildFails = error
+    },
+    /** O jogo guardado agora (outra versão do mesmo envio, para o cache do Pro). */
+    useGame(next: Awaited<ReturnType<typeof sealedGame>>) {
+      game = next
+    },
+    /** Outro crachá no mesmo tablet (a página nova manda a sessão dele). */
+    useSession(next: typeof claims) {
+      session = next
+    },
+    /** Segura o compilador até `release()`. */
+    holdBuilds() {
+      let release: () => void = () => {}
+      held = new Promise<void>((resolve) => {
+        release = () => {
+          held = null
+          resolve()
+        }
+      })
+      return release
     },
   }
 }
@@ -334,7 +376,8 @@ describe('D2: Python e Pro no mural da escola, no BFF do tablet', () => {
       ])
       expect(h.opened.length).toBe(2)
       expect(h.hmacCalls.length).toBe(1)
-      expect(h.hmacCalls[0]?.path).toBe('/members/internal/school-wall/runtime')
+      // Revisão do D2: a rota do crachá, que a borda limita pela sessão de quem joga.
+      expect(h.hmacCalls[0]?.path).toBe('/members/internal/school-wall/runtime/student')
       expect(h.hmacCalls[0]?.body).toMatchObject({
         viewer: {
           kind: 'school_student',
@@ -612,3 +655,232 @@ async function sealedGameFor(owner: string, kind: Kind, options: { multiplayer?:
     download: { ...game.download, profileId: owner, storageRef: rename(game.download.storageRef) },
   }
 }
+
+/** Deixa as promessas já resolvidas andarem (sem relógio). */
+async function settle(turns = 200) {
+  for (let turn = 0; turn < turns; turn += 1) await Promise.resolve()
+}
+
+/** Deixa o laço de eventos andar (o `setImmediate` anda também com o relógio falso). */
+async function turns(count: number) {
+  for (let turn = 0; turn < count; turn += 1)
+    await new Promise<void>((resolve) => setImmediate(resolve))
+}
+
+/** Espera a condição valer (a leitura dos bytes usa o hash e o gzip de verdade). */
+async function until(condition: () => boolean) {
+  for (let turn = 0; turn < 20_000 && !condition(); turn += 1)
+    await new Promise<void>((resolve) => setImmediate(resolve))
+}
+
+const runtimeCall = (h: ReturnType<typeof harness>, session = SESSION) =>
+  h.routes.schoolWallRuntime.POST(req(`/${POST}/ambiente`, session), ctx())
+const proCall = (h: ReturnType<typeof harness>) =>
+  h.routes.schoolWallPro.POST(req(`/${POST}/pro`), ctx())
+
+describe('Revisão do D2: o mural da escola no BFF do tablet', () => {
+  test('a extensão em construção que o Members achou no bloco chega à página com o código e a frase', async () => {
+    const h = harness(await sealedGame('python'))
+    h.answerHmac(async () => ({
+      status: 409,
+      body: { error: { code: 'SCHOOL_WALL_UNRELEASED_EXTENSION', message: 'texto do Members' } },
+    }))
+    const response = await runtimeCall(h)
+    const body = (await response.json()) as { error: { code: string; message?: string } }
+    // Nunca "indisponível" (502): a recusa tipada, com a frase da regra (a do core, não a do Members).
+    expect([response.status, body.error.code, body.error.message]).toEqual([
+      409,
+      'SCHOOL_WALL_UNRELEASED_EXTENSION',
+      STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+    ])
+  })
+
+  test('um prazo só para a cadeia inteira do ambiente: 504 tipado antes do prazo da página', async () => {
+    const { ambiente } = SCHOOL_WALL_RUNTIME_DEADLINES
+    expect(ambiente.serverMs < ambiente.clientMs).toBe(true)
+    jest.useFakeTimers()
+    try {
+      const h = harness(await sealedGame('python'))
+      // O serviço das escolas não responde (e nem olha o sinal): o prazo é da cadeia, não da chamada.
+      h.answerTablet(() => new Promise<Reply>(() => {}))
+      const pending = runtimeCall(h)
+      let answered: Response | null = null
+      void pending.then((response) => {
+        answered = response
+      })
+      await settle()
+      jest.advanceTimersByTime(ambiente.serverMs - 1)
+      await settle()
+      expect(answered === null).toBe(true)
+      jest.advanceTimersByTime(1)
+      await settle()
+      const response = answered as Response | null
+      expect(response === null).toBe(false)
+      if (!response) return
+      const body = (await response.json()) as { error: { code: string; message?: string } }
+      expect([response.status, body.error.code, body.error.message]).toEqual([
+        504,
+        SCHOOL_WALL_TIMEOUT_CODE,
+        SCHOOL_WALL_TIMEOUT_TEXT,
+      ])
+      expect(h.hmacCalls.length).toBe(0)
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  test('o prazo do Pro conta da chegada do pedido e cobre o compilador', async () => {
+    const { pro } = SCHOOL_WALL_RUNTIME_DEADLINES
+    expect(pro.serverMs < pro.clientMs).toBe(true)
+    const game = await sealedGame('pro')
+    const h = harness(game)
+    const release = h.holdBuilds()
+    jest.useFakeTimers()
+    try {
+      const pending = proCall(h)
+      let answered: Response | null = null
+      void pending.then((response) => {
+        answered = response
+      })
+      // O compilador segurado: a leitura termina e o pedido fica esperando a compilação.
+      await until(() => h.opened.length === 2)
+      await turns(50)
+      expect(answered === null).toBe(true)
+      jest.advanceTimersByTime(pro.serverMs)
+      await settle()
+      const response = answered as Response | null
+      expect(response === null).toBe(false)
+      if (response) expect(await code(response)).toEqual([504, SCHOOL_WALL_TIMEOUT_CODE])
+    } finally {
+      jest.useRealTimers()
+      release()
+    }
+  })
+
+  test('reiniciar o Python: só o Members confere a fonte; o serviço e os bytes ficam na primeira leitura', async () => {
+    const game = await sealedGame('python')
+    let clock = 1_000_000
+    const h = harness(game, { now: () => clock })
+    expect((await runtimeCall(h)).status).toBe(200)
+    expect([h.tabletCalls.length, h.opened.length, h.hmacCalls.length]).toEqual([1, 2, 1])
+    // Três reinícios: nenhum pedido novo ao serviço das escolas nem ao armazenamento.
+    for (let turn = 0; turn < 3; turn += 1) {
+      const restarted = await runtimeCall(h)
+      expect(restarted.status).toBe(200)
+      const decision = (await restarted.json()) as { actor: unknown; context: unknown }
+      expect(decision.actor).toEqual({
+        userId: SESSION,
+        accountId: null,
+        school: { purpose: 'school_tablet_session_v1', sessionId: SESSION },
+      })
+    }
+    expect([h.tabletCalls.length, h.opened.length, h.hmacCalls.length]).toEqual([1, 2, 4])
+    // O Members confere a mesma versão a cada início (a revisão e a impressão do envio).
+    for (const call of h.hmacCalls)
+      expect(call.body).toMatchObject({
+        request: { context: { postId: POST, contentFingerprint: game.fingerprint } },
+      })
+    // Jogar segue o caminho inteiro.
+    expect((await h.routes.schoolWallPlay.POST(req(`/${POST}/jogar`), ctx())).status).toBe(200)
+    expect([h.tabletCalls.length, h.opened.length]).toEqual([2, 4])
+    // O jogo mudou no Members: 409, e o próximo início volta ao caminho inteiro.
+    h.answerHmac(async () => ({
+      status: 409,
+      body: { error: { code: 'SCHOOL_WALL_SOURCE_CHANGED' } },
+    }))
+    expect(await code(await runtimeCall(h))).toEqual([409, 'SCHOOL_WALL_SOURCE_CHANGED'])
+    h.answerMembers()
+    expect((await runtimeCall(h)).status).toBe(200)
+    expect(h.tabletCalls.length).toBe(3)
+    // Outro crachá no mesmo tablet não usa a leitura do colega.
+    const other = { ...claims, sessionId: randomUUID(), profileId: randomUUID() }
+    h.useSession(other)
+    expect((await runtimeCall(h, other.sessionId)).status).toBe(200)
+    expect(h.tabletCalls.length).toBe(4)
+    // Passado o prazo curto, o início volta ao caminho inteiro.
+    h.useSession(claims)
+    expect((await runtimeCall(h)).status).toBe(200)
+    expect(h.tabletCalls.length).toBe(4)
+    clock += SCHOOL_WALL_PYTHON_CACHE.ttlMs
+    expect((await runtimeCall(h)).status).toBe(200)
+    expect(h.tabletCalls.length).toBe(5)
+  })
+
+  test('o Pro: o mesmo envio e a mesma impressão compilam uma vez; abrir junto espera a mesma compilação', async () => {
+    const game = await sealedGame('pro')
+    let clock = 1_000_000
+    const h = harness(game, { now: () => clock })
+    const release = h.holdBuilds()
+    const first = proCall(h)
+    const second = proCall(h)
+    // As duas leituras terminam antes de o compilador responder.
+    await until(() => h.opened.length === 4)
+    await turns(50)
+    release()
+    const answers = await Promise.all([first, second])
+    expect(answers.map((answer) => answer.status)).toEqual([200, 200])
+    expect(h.built.length).toBe(1)
+    // Abrir de novo confirma o envio e os bytes, mas não compila outra vez.
+    expect((await proCall(h)).status).toBe(200)
+    expect([h.built.length, h.tabletCalls.length]).toEqual([1, 3])
+    // Outra versão do jogo (outra impressão) compila de novo.
+    const other = await sealedGame('pro', { code: 'console.log(7)' })
+    expect(other.fingerprint === game.fingerprint).toBe(false)
+    h.useGame(other)
+    expect((await proCall(h)).status).toBe(200)
+    expect(h.built.length).toBe(2)
+    // Passado o prazo curto, compila de novo.
+    clock += SCHOOL_WALL_PRO_CACHE.ttlMs
+    expect((await proCall(h)).status).toBe(200)
+    expect(h.built.length).toBe(3)
+  })
+
+  test('o Pro que falhou não fica guardado', async () => {
+    const h = harness(await sealedGame('pro'))
+    h.failBuild(new Error('caiu'))
+    expect(await code(await proCall(h))).toEqual([504, 'SCHOOL_WALL_RUNTIME_UNAVAILABLE'])
+    h.failBuild(null)
+    expect((await proCall(h)).status).toBe(200)
+    expect((await proCall(h)).status).toBe(200)
+    expect(h.built.length).toBe(1)
+  })
+
+  test('o cache do mural: uma execução por chave ao mesmo tempo, com prazo e teto de entradas', async () => {
+    let clock = 0
+    const memo = new SchoolWallMemo<string>({ maxEntries: 2, ttlMs: 1_000, now: () => clock })
+    let runs = 0
+    let open: (value: string) => void = () => {}
+    const work = () => {
+      runs += 1
+      return new Promise<string>((resolve) => {
+        open = resolve
+      })
+    }
+    const a = memo.shared('a', work)
+    const b = memo.shared('a', work)
+    expect(runs).toBe(1)
+    open('feito')
+    expect(await Promise.all([a, b])).toEqual(['feito', 'feito'])
+    expect(memo.get('a')).toBe('feito')
+    // A falha não fica guardada.
+    const failing = memo.shared('b', async () => {
+      throw new Error('caiu')
+    })
+    expect(await failing.catch((error: Error) => error.message)).toBe('caiu')
+    expect(memo.get('b')).toBeUndefined()
+    // O teto de entradas tira a mais antiga; o prazo tira a vencida.
+    memo.set('b', 'b')
+    memo.set('c', 'c')
+    expect([memo.get('a'), memo.get('b'), memo.get('c')]).toEqual([undefined, 'b', 'c'])
+    clock += 1_000
+    expect(memo.get('b')).toBeUndefined()
+    // O prazo pedido nunca passa do prazo do cache (e o vencido nem entra).
+    memo.set('d', 'd', 10_000)
+    clock += 999
+    expect(memo.get('d')).toBe('d')
+    clock += 1
+    expect(memo.get('d')).toBeUndefined()
+    memo.set('e', 'e', 0)
+    expect(memo.get('e')).toBeUndefined()
+  })
+})
