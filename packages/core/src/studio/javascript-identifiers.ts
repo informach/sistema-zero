@@ -4,6 +4,6 @@
  */
 const IDENTIFIER = /^[\p{ID_Start}$_][\p{ID_Continue}$]*$/u
 
-export function isJavaScriptIdentifier(value: unknown): value is string {
+export function isJavaScriptIdentifier(value: unknown): boolean {
   return typeof value === 'string' && IDENTIFIER.test(value)
 }
