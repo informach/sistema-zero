@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { instrumentCheckScript } from '../instrumentCheckScript'
+import { checkScriptNames, instrumentCheckScript } from '../instrumentCheckScript'
 
 const SCOPE = '__sz0123456789abcdef01234567'
 
@@ -17,6 +17,26 @@ function run(source: string, globals: Record<string, unknown> = {}) {
 }
 
 describe('o leitor de variáveis do teste', () => {
+  test('observa os identificadores Unicode que o gerador preserva, sem confundir suas grafias', () => {
+    const source =
+      'let pontuação = 3; let pontuação = 7; function calcularÁrea(lado) { return lado * lado }'
+    const reader = run(source)
+    expect(reader.get('pontuação')).toEqual({ v: 3 })
+    expect(reader.get('pontuação')).toEqual({ v: 7 })
+    const fn = reader.get('calcularÁrea')?.v
+    expect(typeof fn).toBe('function')
+    if (typeof fn !== 'function') throw Error('A função da criança precisa ser observável.')
+    expect(fn(4)).toBe(16)
+    expect(checkScriptNames(source)).toEqual(['pontuação', 'pontuação', 'calcularÁrea'])
+  })
+
+  test('reiniciar conserva a variável acentuada da partida atual, sem vazar a anterior', () => {
+    const reader = run(
+      'let rodadas = 0; function __szProjectRun() { rodadas++; let pontuação = rodadas } __szProjectRun(); __szProjectRun()',
+    )
+    expect(reader.get('pontuação')).toEqual({ v: 2 })
+  })
+
   test('lê variáveis, objetos e funções do topo do arquivo', () => {
     const reader = run(
       'let pontos = 3\nconst heroi = { x: 10 }\nfunction dobro(n) { return n * 2 }',

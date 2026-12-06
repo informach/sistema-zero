@@ -82,10 +82,9 @@ function matchesBlock(
   if (!record(state) || !record(state.blocks) || !Array.isArray(state.blocks.blocks)) return false
   if (!isProjectBlockPattern(rule)) return false
   let budget = 200_000
-  let exhausted = false
   const spend = () => {
-    if (--budget < 0) exhausted = true
-    return !exhausted
+    if (--budget < 0) throw new ProjectStructureAnalysisLimitError()
+    return true
   }
   function child(input: unknown): unknown {
     if (!record(input)) return undefined
@@ -186,7 +185,7 @@ function matchesBlock(
       patternMatches(rule, node)
     ) {
       count++
-      if (rule.count === undefined) return !exhausted
+      if (rule.count === undefined) return true
       if (count > rule.count) return false
     }
     for (const input of Object.values(inputs)) {
@@ -198,7 +197,7 @@ function matchesBlock(
         stack.push({ node: activeChild, area, ancestors: [...ancestors, String(node.type)] })
     }
   }
-  return !exhausted && rule.count !== undefined && count === rule.count
+  return rule.count !== undefined && count === rule.count
 }
 
 export function evaluateProjectStructure(
@@ -249,6 +248,7 @@ export function evaluateProjectStructure(
     for (const value of Object.values(node))
       if (value && typeof value === 'object') stack.push(value)
   }
+  if (stack.length) throw new ProjectStructureAnalysisLimitError()
   return false
 }
 
