@@ -44,6 +44,15 @@ export const LearnerLegacyAccessOriginV2ScopeSchema = z
           .readonly()
           .nullable(),
         financialOrigin: LearnerLegacyFinancialOriginV2Schema,
+        /** Current account permission, separate from financial origin and learner identity. */
+        teamAccess: z
+          .strictObject({
+            accountId: IdentityUuidSchema,
+            role: z.enum(['admin', 'superadmin', 'staff']),
+            userVersion: z.number().int().nonnegative(),
+          })
+          .readonly()
+          .optional(),
         checkedAt: InstantSchema,
         validUntil: InstantSchema,
       })
@@ -51,6 +60,8 @@ export const LearnerLegacyAccessOriginV2ScopeSchema = z
         const start = Date.parse(proof.checkedAt),
           end = Date.parse(proof.validUntil),
           origin = proof.financialOrigin
+        if (proof.teamAccess && proof.teamAccess.accountId !== proof.request.actor.userId)
+          ctx.addIssue({ code: 'custom', message: 'Acesso da equipe exige o ator atual da Study.' })
         if (
           proof.identity.profileId !== proof.request.actor.profileId ||
           end <= start ||

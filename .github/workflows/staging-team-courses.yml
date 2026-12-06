@@ -11,7 +11,17 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v5
         with:
@@ -24,4 +34,30 @@ jobs:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
       - name: Reprodução e regressões da autorização atual
-        run: bun --no-env-file test --cwd packages/members tests/unit/learner-legacy-recorded-access.test.ts tests/unit/learner-courses.test.ts
+        run: bun --no-env-file test --cwd packages/members tests/unit/learner-legacy-recorded-access.test.ts tests/unit/learner-courses.test.ts tests/unit/learning-course-authorization.test.ts
+      - name: Produtor factual Auth SQL e HTTP
+        env:
+          P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          P102_TEST_REQUIRED: '1'
+        run: bun --no-env-file test --cwd packages/auth tests/proposta/p1-02-legacy-access-origin-v2.test.ts
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [auth, members]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: node --max-old-space-size=8192 packages/${{ matrix.package }}/node_modules/typescript/bin/tsc --noEmit -p packages/${{ matrix.package }}/tsconfig.json

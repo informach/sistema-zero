@@ -74,6 +74,23 @@ describe.skipIf(!configured)('D3: origem financeira V2 aditiva, Auth/SQL/HTTP re
     const study = await s.studySession(creator, profileId)
     return { creator, profileId, study }
   }
+  test('papel atual da equipe acompanha a Study sem matrícula e desaparece ao revogar o papel', async () => {
+    const f = await privateProfile()
+    const s = current()
+    await s.db.update(users).set({ role: 'admin' }).where(eq(users.id, f.creator))
+    expect(await read(f.study)).toMatchObject({
+      state: 'resolved',
+      identity: { kind: 'learner_profile', profileId: f.profileId },
+      teamAccess: { accountId: f.creator, role: 'admin' },
+    })
+    await s.db.update(users).set({ role: 'customer' }).where(eq(users.id, f.creator))
+    expect(await read(f.study)).not.toHaveProperty('teamAccess')
+    await s.db.update(users).set({ role: 'admin' }).where(eq(users.id, f.creator))
+    const other = await privateProfile()
+    expect(await read(other.study)).not.toHaveProperty('teamAccess')
+    expect((await read({ ...other.study, userId: f.creator })).state).toBe('denied')
+  })
+
   test('privado atual produz C=A explicitamente, inclusive UUIDigual; V1 fica literal familyNULL', async () => {
     const f = await privateProfile(true),
       s = current(),
