@@ -4,13 +4,13 @@ import { generateJS } from '../../generators/js'
 import { type JSStatement, SZIRV2Schema } from '../../ir/schema'
 import { prepareStudioSectionObjectives } from '../projectCheckAuthoring'
 
-function project(start: JSStatement[], three = false) {
+function project(start: JSStatement[], three = false, molds: JSStatement[] = []) {
   const ir = SZIRV2Schema.parse({
     version: 2,
     html: [],
     css: [],
     extensions: three ? [{ extensionId: 'game-3d' }] : [],
-    behavior: { molds: [], start, events: [], loops: [] },
+    behavior: { molds, start, events: [], loops: [] },
   })
   return { ir, files: { 'script.js': generateJS({ behavior: ir.behavior }) } }
 }
@@ -133,4 +133,31 @@ test('a literal that matches a variable spelling remains part of the behavioral 
   const value = new Function(`${actual.files['script.js']}\nreturn ${rule.expect.target.path}`)()
   expect(value).toBe('número')
   expect(prepared.finish(new Map([['text', value === rule.expect.value]])).passed).toBe(false)
+})
+
+test('a namespaced constructor keeps its public class names despite homonymous private classes', () => {
+  const classes = (a: string, b: string): JSStatement[] =>
+    [a, b].map((name) => ({ type: 'classDecl', name, ctorParams: [], ctorBody: [], methods: [] }))
+  const instances = (a: string, b: string): JSStatement[] => [
+    { type: 'newInstance', varName: a, namespace: 'THREE', className: 'Mesh', args: [] },
+    { type: 'newInstance', varName: b, namespace: 'THREE', className: 'Scene', args: [] },
+  ]
+  const model = project(instances('primeiro', 'segundo'), false, classes('Mesh', 'Scene'))
+  const actual = project(instances('objeto', 'outro'), false, classes('Forma', 'Mundo'))
+  const before = JSON.stringify(actual)
+  const prepared = prepareStudioSectionObjectives(
+    [
+      { id: 'one', rule: check('primeiro', true) },
+      { id: 'two', rule: check('segundo', true) },
+    ],
+    actual,
+    model,
+  )
+  const targets = prepared.executionChecks.map(({ rule }) => {
+    if (rule.type !== 'behavior' || rule.expect.target.kind !== 'value')
+      throw new Error('Wrong criterion')
+    return rule.expect.target.path
+  })
+  expect(targets).toEqual(['objeto', 'outro'])
+  expect(JSON.stringify(actual)).toBe(before)
 })
