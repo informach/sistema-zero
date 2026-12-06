@@ -2,7 +2,10 @@ import { beforeEach, expect, mock, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 mock.module('server-only', () => ({}))
+// A página do pacote leva o botão de compra (useRouter): o dublê espalha o módulo de verdade.
+const realNavigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
+  ...realNavigation,
   redirect(path: string) {
     throw new Error(`redirect:${path}`)
   },
@@ -40,6 +43,8 @@ mock.module('@/server/members', () => ({
   }),
   listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
   listPublishedTracksReadonly: async () => [],
+  // A venda avulsa do curso para pais (sem `salesOfferRef` nestes cenários).
+  getSaleOfferReadonly: async () => null,
 }))
 mock.module('@/components/familia/learn/learn-catalog', () => ({
   LearnCatalog: () => <div>Catálogo disponível</div>,

@@ -82,10 +82,18 @@ await runSchoolTabletBrowser(
       .waitFor()
     await page.getByText('No tablet da escola o jogo não vai para o mural.').waitFor()
     const runtimePath = `/api/escola/membros/lessons/${AULA_PYTHON}/blocks/${BLOCO_PYTHON}/studio-runtime`
+    // O Estúdio carrega antes de pedir o ambiente. No CI o "Carregando o Estúdio..." pode durar mais
+    // que a espera, e o texto do ambiente ainda não apareceu, então ele sozinho não é sinal: esperar
+    // o pedido chegar ao BFF do crachá e só então esperar o ambiente ficar pronto.
+    const deadline = Date.now() + 90_000
+    while (!posts.some((p) => p.path === runtimePath) && Date.now() < deadline)
+      await page.waitForTimeout(250)
     await page.waitForFunction(
-      () => !document.body.innerText.includes('Preparando o ambiente Python'),
+      () =>
+        !document.body.innerText.includes('Carregando o Estúdio') &&
+        !document.body.innerText.includes('Preparando o ambiente Python'),
       undefined,
-      { timeout: 30_000 },
+      { timeout: 60_000 },
     )
     const runtime = posts.find((p) => p.path === runtimePath)
     assert.ok(runtime, 'o ambiente Python foi pedido pelo BFF do crachá')
