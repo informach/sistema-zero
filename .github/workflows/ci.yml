@@ -963,9 +963,9 @@ jobs:
           for prova in entrar inicio atividade aula recados mural sair atividades casa; do
             node "packages/community-kids/tests/escola-${prova}-browser.mjs"
           done
-      - name: Família com escola (lote F, F1 a F7)
+      - name: Família com escola (lote F, F1 a F7; D1, a fonte Escola em Conta › Compras)
         run: |
-          for prova in bilhete minha-familia-escola escola-do-filho familia-so-escola; do
+          for prova in bilhete minha-familia-escola escola-do-filho familia-so-escola conta-escola; do
             node "packages/familia/tests/${prova}-browser.mjs"
           done
       - name: Dupla de irmãos na Minha família (Família)
