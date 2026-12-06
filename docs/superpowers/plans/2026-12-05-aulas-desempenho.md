@@ -90,7 +90,7 @@ Uma etapa que não atingir a meta fica explicitamente aberta; não apagar valida
 Nenhuma otimização será declarada concluída apenas por análise estática ou troca de mensagens de
 carregamento. Preservação de dados e funcionalidade continua sendo condição do aceite.
 
-## Entrega publicada — 05/12/2026
+## Primeira entrega publicada — histórico de 05/12/2026
 
 - Relato veio do computador de uma criança: limpeza de processos locais não explica a lentidão remota.
 - PR 331 integrada; fonte de produção `c2daf84abfe12b1d2a76958e01c0cf344b55c596`. CI final
@@ -118,10 +118,35 @@ carregamento. Preservação de dados e funcionalidade continua sendo condição 
   com as regras publicadas e o projeto preservado: cinco objetivos nativos aprovados. Não confundir
   essa prova com aceite integral do aplicativo da staging.
 
+## Segunda entrega publicada — estado atual
+
+- [x] PR 333 integrada em main `1425773742b0b7d21ace6f3e4cbb95f06803ac14`, árvore idêntica ao
+  head qualificado `8f64ea6e…`; CI completo `47582687355` e plano `47582687363` aprovados.
+- [x] Dois processos isolados somente no clássico sem captura com navegação 3D. Mesmos objetivos,
+  relógios e observações. Imagem `47580191294`: 20 corretos, três renomeados, nove negativos;
+  quatro pares, mediana **45.198 → 29.887,5 ms**. Outras doze execuções de Ilha/Moedas 3D passaram
+  em `47586937002`. O executor menor, 2D, Pro e capturas conservam suas políticas.
+- [x] Livro desenha sob demanda e repousa depois das animações. Edge/Windows remoto, duas escalas:
+  seis leituras completas e zero quadros em repouso na candidata (`47582682205`); cinco testemunhas
+  antigas completas e uma falha preservada. Câmera, luzes e virada reais conferidas em `47584295043`.
+- [x] Runtime qualificado publicado staging→produção (`47587767486`/`47588590129`), mesma imagem
+  imutável nas duas classes, rollout/variáveis/bindings conferidos. Credencial temporária removida.
+- [x] Admin/Kids/Comunidade publicados (`47589631694`), SUCCESS em `1425773742…`, predecessores
+  REMOVED. Members/Auth permanecem em `c2daf84a…`; esta segunda onda não mudou o backend.
+- [x] Rota normal de produção, ensaio administrativo sem persistência: Jardim **6/6**, primeira
+  **31.637 ms**, repetição **181 ms**; Jeffrey **9/9**, primeira **29.304 ms**, repetição **231 ms**.
+  Projetos preservados; nenhum progresso ou recompensa concedido pelo ensaio.
+- [x] Código integrado nas duas stagings preservando outras frentes: runtime `f7cac71985` local /
+  `eeb80f25ed` remota; livro `35cb8e0f37` local / `f519fa2b30` remota. Main é ancestral da remota
+  após `51b87d8aba`. Não confundir integração de código e runtime com implantação dos aplicativos
+  de staging da outra frente. Prova de componente de staging: **5/5**, **35.260 ms**.
+- [x] Documentação atualizada com medições e limites. Meta de primeira verificação, abertura
+  utilizável real e p95 continuam em aberto. Salvamento permanece adiado por decisão da Helena.
+
 ## Próximas pendências de desempenho
 
-1. Reduzir as primeiras verificações: **50,7 s no 3D** ainda não atende à meta de 15 s;
-   a primeira conferência 2D de Moedas também custou **29,2 s**. Reaproveitamento não resolve esse custo.
+1. Reduzir as primeiras verificações: **31,6 s no 3D** ainda não atende à meta de 15 s;
+   a primeira conferência 2D de Moedas também custou **29,3 s**. Reaproveitamento não resolve esse custo.
 2. Medir e otimizar abertura utilizável do Estúdio, livro e interações com condições de rede/CPU
    identificadas. Metas de 5/2 s e feedback de 150/300 ms ainda não estão comprovadas integralmente.
 3. Acompanhar p95 e falhas reais; manter a exigência de desempenho a cada promoção. Não extrapolar
