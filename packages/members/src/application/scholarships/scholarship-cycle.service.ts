@@ -1,4 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
+import { familiaLink } from '../../domain/familia-links'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type { MessagingGateway } from '../../domain/ports/messaging-gateway.port'
 import type { ScholarshipFamilyDirectory } from '../../domain/ports/scholarship-family-directory.port'
@@ -52,6 +53,8 @@ export class ScholarshipCycleService {
       clock: () => Date
       logger: Logger
       kidsUrl?: string
+      /** O app Família (`COMMUNITY_URL`): o aviso da bolsa abre a Conta lá. */
+      familiaUrl?: string
     },
   ) {}
 
@@ -115,7 +118,10 @@ export class ScholarshipCycleService {
           renovacao: item.renewable
             ? 'A equipe ainda pode renovar a bolsa antes do fim.'
             : 'Esta bolsa não prevê renovação.',
-          link: `${(this.deps.kidsUrl ?? '').replace(/\/$/, '')}/pais/conta`,
+          link: familiaLink(this.deps.familiaUrl, '/conta', {
+            kidsUrl: this.deps.kidsUrl,
+            path: '/pais/conta',
+          }),
         },
         idempotencyKey: `scholarship:${item.id}`,
       })

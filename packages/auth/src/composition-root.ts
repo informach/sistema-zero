@@ -349,7 +349,9 @@ export async function createApplication(env: Env): Promise<Application> {
     createPasswordToken,
     messaging,
     {
-      urls: { main: env.COMMUNITY_URL, kids: env.KIDS_COMMUNITY_URL },
+      // Senha e convite são da conta adulta do responsável: desde o corte da área dos pais do Kids
+      // (fase 2) o link leva ao Família também quando o pedido diz `platform: 'kids'`.
+      urls: { main: env.COMMUNITY_URL, kids: env.COMMUNITY_URL },
       cooldownSeconds: env.RESET_REQUEST_COOLDOWN_SECONDS,
     },
     logger,
@@ -413,7 +415,9 @@ export async function createApplication(env: Env): Promise<Application> {
     createPasswordToken,
     messaging,
     {
-      urls: { main: env.COMMUNITY_URL, kids: env.KIDS_COMMUNITY_URL },
+      // Senha e convite são da conta adulta do responsável: desde o corte da área dos pais do Kids
+      // (fase 2) o link leva ao Família também quando o pedido diz `platform: 'kids'`.
+      urls: { main: env.COMMUNITY_URL, kids: env.COMMUNITY_URL },
       inviteTokenTtlMinutes: env.INVITE_TOKEN_TTL_MINUTES,
     },
     logger,
@@ -424,7 +428,9 @@ export async function createApplication(env: Env): Promise<Application> {
     createPasswordToken,
     messaging,
     {
-      urls: { main: env.COMMUNITY_URL, kids: env.KIDS_COMMUNITY_URL },
+      // Senha e convite são da conta adulta do responsável: desde o corte da área dos pais do Kids
+      // (fase 2) o link leva ao Família também quando o pedido diz `platform: 'kids'`.
+      urls: { main: env.COMMUNITY_URL, kids: env.COMMUNITY_URL },
       inviteTokenTtlMinutes: env.INVITE_TOKEN_TTL_MINUTES,
     },
     logger,

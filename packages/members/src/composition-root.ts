@@ -671,6 +671,7 @@ export async function createApplication(env: Env): Promise<Application> {
           authority: parentReportAuthority,
           facts: parentReportFacts,
           kidsUrl: env.KIDS_COMMUNITY_URL,
+          familiaUrl: env.COMMUNITY_URL,
           clock,
         })
       : undefined
@@ -721,6 +722,7 @@ export async function createApplication(env: Env): Promise<Application> {
             hour: env.PARENT_REPORT_HOUR,
             batchLimit: env.PARENT_REPORT_BATCH_LIMIT,
             kidsUrl: env.KIDS_COMMUNITY_URL,
+            familiaUrl: env.COMMUNITY_URL,
           },
         })
       : null

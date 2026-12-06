@@ -50,7 +50,7 @@ export interface Ticket {
   source: TicketSource
   /**
    * App que abriu o chamado pelo portal — decide o link do aviso de resposta
-   * (kids → /pais/ajuda/atendimento; adult → /ajuda). Injetado pelo BFF, nunca lido do
+   * (os dois levam à Ajuda do Família desde o corte da área dos pais). Injetado pelo BFF, nunca lido do
    * corpo do cliente. Nulo em e-mail e no legado (o aviso cai no adulto).
    */
   portal: TicketPortal | null

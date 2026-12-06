@@ -90,7 +90,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     expect(wa?.idempotencyKey).toBe(`welcome-wa-${lead.id}`)
   })
 
-  test('funil kids → link de senha aponta para o app KIDS (kidsCommunityUrl)', async () => {
+  test('funil kids → link de senha aponta para o Família (corte da área dos pais)', async () => {
     const { repo } = createFakeRepo()
     const gw = createFakeGateway()
     const base = await registeredLead(repo)
@@ -104,7 +104,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
       repo,
     })(lead)
 
-    const link = 'http://localhost:3008/redefinir-senha?token=fake-pw-token'
+    const link = `${COMMUNITY_URL}/redefinir-senha?token=fake-pw-token`
     expect(gw.calls.messages[0]?.input.variables?.link).toBe(link)
     expect(gw.calls.messages[1]?.input.variables?.link).toBe(link)
   })
@@ -268,7 +268,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     expect(wa?.idempotencyKey).toBe(`new-access-wa-${lead.id}`)
   })
 
-  test('RECORRENTE em funil kids → kids-new-access leva à entrada dos responsáveis', async () => {
+  test('RECORRENTE em funil kids → kids-new-access leva à família no Família', async () => {
     const { repo } = createFakeRepo()
     const gw = createFakeGateway()
     const base = await registeredLead(repo, { isNew: false, userId: 'user-existing' })
@@ -283,9 +283,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
 
     expect(gw.calls.passwordTokens).toHaveLength(0)
     expect(gw.calls.messages[0]?.input.templateKey).toBe('kids-new-access')
-    expect(gw.calls.messages[0]?.input.variables?.link).toBe(
-      'http://localhost:3008/login/responsavel',
-    )
+    expect(gw.calls.messages[0]?.input.variables?.link).toBe(`${COMMUNITY_URL}/minha-familia`)
   })
 
   describe('Messaging ainda sem a chave Kids (publicação fora de ordem)', () => {
@@ -325,7 +323,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
         repo,
       })(lead)
 
-      const link = 'http://localhost:3008/redefinir-senha?token=fake-pw-token'
+      const link = `${COMMUNITY_URL}/redefinir-senha?token=fake-pw-token`
       expect(gw.calls.passwordTokens).toHaveLength(1) // um token só, nos dois canais
       expect(messaging.sent).toEqual([
         { templateKey: 'kids-welcome', channel: 'email', link, key: `welcome-${lead.id}` },
@@ -335,7 +333,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
       ])
     })
 
-    test('comprador RECORRENTE cai em new-access, ainda levando à entrada dos responsáveis', async () => {
+    test('comprador RECORRENTE cai em new-access, ainda levando à família no Família', async () => {
       const { repo } = createFakeRepo()
       const gw = createFakeGateway()
       const messaging = legacyMessaging(gw)
@@ -356,7 +354,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
         'new-access',
       ])
       expect(new Set(messaging.sent.map((m) => m.link))).toEqual(
-        new Set(['http://localhost:3008/login/responsavel']),
+        new Set([`${COMMUNITY_URL}/minha-familia`]),
       )
     })
 
