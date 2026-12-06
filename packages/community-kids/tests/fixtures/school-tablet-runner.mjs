@@ -11,7 +11,11 @@ export const ATIVIDADE = 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a1a1'
 export const BIBLIOTECA = 'a2a2a2a2-a2a2-4a2a-8a2a-a2a2a2a2a2a2'
 export const AULA = 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b1b1'
 export const SESSAO = '33333333-aaaa-4333-8333-333333333333'
-/** C2: a aula do fixture, como o Members a devolve ao player (a mesma do `school-tablet-browser`). */
+/**
+ * C2: a aula do fixture, como o Members a devolve ao player (a mesma do `school-tablet-browser`).
+ * Sem partes de autor: o player monta duas partes, o texto e "Faça o quiz" (com o "Começar!").
+ * @type {import('../../src/lib/types').LessonDetailView}
+ */
 export const LESSON = {
   id: AULA,
   slug: AULA,

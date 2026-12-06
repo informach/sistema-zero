@@ -11,14 +11,25 @@ import {
 // caminhos de sempre e o documento do tablet manda tudo ao BFF do crachá (`/api/escola/membros/*`),
 // com a prova da sessão. A regra real da aula decide: com o quiz por fazer, "Concluir aula" fica
 // travado e o rodapé diz o que falta. "Chamar a professora" manda o recado da atividade.
+// A aula não tem partes de autor: o player comum monta duas, o texto e "Faça o quiz", e o quiz abre
+// pela apresentação ("Hora do desafio!" e "Começar!"), como no Kids de casa.
 await runSchoolTabletBrowser(
   { artifacts: 'escola-c2-aula', overrides: () => null },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
     await page.goto(`${origin}/escola/aula/${AULA}`)
     await page.getByText('O farol acende quando a chave está com você.').waitFor()
-    await page.getByText('Quando o farol acende?').waitFor()
+    await page.getByRole('button', { name: 'Próxima parte' }).click()
+    await page.getByText('Hora do desafio!').waitFor()
     assert.equal(await page.getByRole('button', { name: 'Concluir aula' }).isDisabled(), true)
     await page.getByText('Passe no quiz da aula para concluir').first().waitFor()
+    await page.getByRole('button', { name: 'Começar!' }).click()
+    await page.getByText('Quando o farol acende?').waitFor()
+    const navigation = posts.find(
+      (p) =>
+        p.path === `/api/escola/membros/lessons/${AULA}/navigation` && p.body?.sectionId === 'q1',
+    )
+    assert.ok(navigation, 'a troca de parte foi gravada pelo BFF do crachá')
+    assert.equal(navigation.session, SESSAO)
     await captureWidths(page, artifacts, assertFonts, 'aula')
     await page.getByRole('button', { name: 'Chamar a professora' }).click()
     await page.getByText(/A professora foi chamada/).waitFor()

@@ -1,9 +1,17 @@
-import { afterEach, beforeEach, describe, expect, jest, mock, spyOn, test } from 'bun:test'
+import {
+  afterAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  mock,
+  spyOn,
+  test,
+} from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import { SchoolExit } from '../src/components/escola/school-exit'
-import { SchoolSessionProvider } from '../src/components/escola/school-session'
-import { SchoolTabletWatch } from '../src/components/escola/school-tablet-watch'
+import { useContext } from 'react'
 import {
   SCHOOL_TABLET_IDLE_MS,
   SCHOOL_TABLET_RENEW_EVERY_MS,
@@ -23,6 +31,26 @@ import {
  * minutos parado. Compara textos e booleanos (nunca o elemento num `expect` que falha).
  */
 const SESSAO = '33333333-3333-4333-8333-333333333333'
+// Outros arquivos substituem next/navigation no processo inteiro com um `useRouter` que ignora o
+// contexto (no CI, o `course-trail` roda antes e o "Voltar e terminar" empurrava para o roteador
+// dele). Aqui o roteador lê o `AppRouterContext` de cada render, como o Next, e os componentes são
+// importados depois. Ao terminar volta o que estava instalado (a receita do
+// `lesson-completion-refresh`).
+const previousNavigation = { ...(await import('next/navigation')) }
+mock.module('next/navigation', () => ({
+  ...previousNavigation,
+  useRouter: () => {
+    const router = useContext(AppRouterContext)
+    if (!router) throw new Error('Missing test router')
+    return router
+  },
+}))
+afterAll(() => {
+  mock.module('next/navigation', () => previousNavigation)
+})
+const { SchoolExit } = await import('../src/components/escola/school-exit')
+const { SchoolSessionProvider } = await import('../src/components/escola/school-session')
+const { SchoolTabletWatch } = await import('../src/components/escola/school-tablet-watch')
 // A página `/escola/sair` de verdade, com a sessão do crachá lida dos cookies (falsos aqui).
 mock.module('@/server/school-tablet', () => ({
   readSchoolSession: async () => ({ sessionId: SESSAO, expiresAt: '2027-03-09T15:10:00Z' }),

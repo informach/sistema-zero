@@ -36,10 +36,10 @@ describe('o menu de cada sessão (K2)', () => {
     expect(footer.map((item) => item.label)).toEqual(['Recados', 'Sair'])
   })
 
-  test('em casa: o menu de sempre, com Atividades (K7) depois de Cursos', () => {
+  test('em casa: o menu de sempre, com Atividades (K7) depois de Cursos e Oficinas', () => {
     const { items, footer } = nav.navItemsForSession('student')
     expect(items).toBe(nav.NAV_ITEMS)
-    expect(hrefs(items).slice(0, 4)).toEqual(['/', '/cursos', '/atividades', '/oficinas'])
+    expect(hrefs(items).slice(0, 4)).toEqual(['/', '/cursos', '/oficinas', '/atividades'])
     expect(hrefs(items)).toContain('/criar')
     expect(hrefs(items)).toContain('/arquipelago')
     expect(hrefs(footer)).toEqual(['/como-fazer'])
