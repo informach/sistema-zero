@@ -754,10 +754,9 @@ export class ActivityAttemptService {
   ) {
     const objects = this.deps.objects
     // F2: com as licenças ligadas, o commit leva a licença emitida no pedido da chave.
-    const command = parse(
-      objects ? CommitAttemptProjectWithPermitSchema : CommitAttemptProjectCommandSchema,
-      raw,
-    )
+    const command = objects
+      ? parse(CommitAttemptProjectWithPermitSchema, raw)
+      : parse(CommitAttemptProjectCommandSchema, raw)
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     this.projectStep(attempt, stepId)
