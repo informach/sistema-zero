@@ -3,14 +3,11 @@ import { isAbsolute } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PYTHON_VERSION } from '../../runtime/python/versions'
 import { readPythonAnalysisResult } from './readResult'
-import { ServerPythonSyntaxError } from './serverSyntaxError'
-import { PYTHON_ANALYSIS_LIMITS, type PythonNode } from './types'
+import { type ServerPythonParser, ServerPythonSyntaxError } from './serverSyntaxError'
+import { PYTHON_ANALYSIS_LIMITS } from './types'
 
-export { ServerPythonSyntaxError }
+export { type ServerPythonParser, ServerPythonSyntaxError }
 
-export interface ServerPythonParser {
-  parse(source: string, path: string, signal?: AbortSignal): Promise<PythonNode>
-}
 const trustedParser = `import sys,json,pathlib
 assert '.'.join(map(str,sys.version_info[:3])) == sys.argv[3], 'Python toolchain mismatch'
 namespace={}

@@ -12,9 +12,9 @@ export async function compileForLab(
   kernelHash: string,
   signal: AbortSignal,
 ): Promise<LabCompiled> {
-  const declared = (project && typeof project === 'object' ? project : {}) as Parameters<
-    typeof labSupport
-  >[0] & {
+  const declared = (project && typeof project === 'object' ? project : {}) as {
+    readonly kind?: string
+    readonly programmingLanguage?: string
     readonly installedExtensions?: readonly { readonly id: string; readonly version?: string }[]
   }
   const support = labSupport(declared)

@@ -76,5 +76,11 @@ describe('compilador de regras no navegador', () => {
     expect(nodeImports).toEqual([])
     expect(nodeGlobals).toEqual([])
     expect([...seen].some((file) => /python[\\/]language[\\/]server\.ts$/.test(file))).toBe(false)
+    // Nem por tipo: o `tsc` dos apps carrega o arquivo importado só por tipo, e o server.ts usa
+    // os tipos do Node, que os apps do navegador não declaram.
+    const typeOnly = [...seen].filter((file) =>
+      /from '[^']*python\/language\/server'/.test(readFileSync(file, 'utf8')),
+    )
+    expect(typeOnly).toEqual([])
   })
 })

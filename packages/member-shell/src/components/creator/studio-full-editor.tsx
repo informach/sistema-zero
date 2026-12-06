@@ -65,7 +65,7 @@ export function StudioFullEditor({
   theme: 'light' | 'dark'
   tier: StudioTier
   showExamples: boolean
-  multiplayerLab: boolean
+  multiplayerLab?: boolean
   professional: boolean
   taskSession: StudioTaskSession | undefined
   pintaLibrary: StudioPintaLibraryAdapter | undefined

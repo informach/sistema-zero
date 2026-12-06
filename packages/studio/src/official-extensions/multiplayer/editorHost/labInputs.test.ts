@@ -72,7 +72,8 @@ describe('laboratório do Multiplayer: insumos', () => {
     expect(kernel.bytes.byteLength).toBe(bytes.byteLength)
 
     const tampered = bytes.slice()
-    tampered[tampered.length - 1] ^= 1
+    const last = tampered.length - 1
+    tampered[last] = (tampered[last] ?? 0) ^ 1
     const refused = await loadCommittedKernel(async () => new Response(tampered)).catch((e) => e)
     expect(refused).toBeInstanceOf(LabProblem)
     expect((refused as LabProblem).code).toBe('kernel')

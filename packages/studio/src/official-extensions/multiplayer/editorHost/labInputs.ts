@@ -65,15 +65,8 @@ export function labSupport(project: {
  * Só os campos que viram fonte da compilação. Datas, revisão local e marcas de "sujo" ficam de
  * fora: mudar só elas não invalida a partida.
  */
-export function labSourceKey(project: {
-  readonly files: unknown
-  readonly extraFiles?: unknown
-  readonly assets?: unknown
-  readonly installedExtensions?: unknown
-  readonly runtime?: unknown
-  readonly kind?: unknown
-  readonly programmingLanguage?: unknown
-}): string {
+export function labSourceKey(raw: object): string {
+  const project = raw as Readonly<Record<string, unknown>>
   return JSON.stringify({
     files: project.files,
     extraFiles: project.extraFiles ?? [],

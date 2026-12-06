@@ -21,8 +21,10 @@ import {
   copyStudioProjectJson,
   STUDIO_PROJECT_JSON_LIMITS,
 } from '@sistemazero/core/studio/project-json'
-import type { ServerPythonParser } from '../../../python/language/server'
-import { ServerPythonSyntaxError } from '../../../python/language/serverSyntaxError'
+import {
+  type ServerPythonParser,
+  ServerPythonSyntaxError,
+} from '../../../python/language/serverSyntaxError'
 import { type World3dPublishedMap, withWorld3dMap } from '../../world-3d/multiplayerMap'
 import type {
   World3dCollisionMapExport,
