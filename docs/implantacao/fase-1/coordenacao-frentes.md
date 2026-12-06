@@ -3322,3 +3322,6 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
 - **Core:** `SCHOOL_MODULE_LIBRARY_SLUGS` agora cobre só os módulos que são biblioteca
   (`SchoolLibraryModule`).
 - **Detalhe:** `packages/institutions/CLAUDE.md`, seção "O módulo Oficinas no contrato da escola".
+- **E-2 (delegação de educador), em `9cbf9596fd`:** migrations Institutions `0026_e2_educator_delegations`
+  (gerada) e `0027_e2_educator_delegations_rls` (custom). Rota interna nova no gateway:
+  `POST /institutions/internal/school-workshops/authority`, só do HMAC `members`.
