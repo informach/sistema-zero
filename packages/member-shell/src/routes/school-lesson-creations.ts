@@ -185,8 +185,9 @@ export function createSchoolOriginLessonCreationRoutes(
       if (req.headers.get('x-sz-session') !== actor.actor.sessionId)
         return { denied: error(409, 'SESSION_CHANGED') }
       // O perfil que enfileirou a chamada (a aba do irmão anterior não grava no perfil de agora).
+      // Revisão do C3b: o mesmo código das rotas irmãs da entrega e da sessão renovada.
       if (req.headers.get('x-sz-viewer') !== actor.actor.profileId)
-        return { denied: error(409, 'VIEWER_MISMATCH') }
+        return { denied: error(409, 'VIEWER_CHANGED') }
       return { subject: { profileId: actor.actor.profileId, schoolOrigin: true }, actor }
     },
   })
@@ -219,7 +220,15 @@ function createLessonDraftFileRoutes(deps: LessonDraftDeps, authority: LessonDra
       tool = Tool.safeParse(raw.tool)
     if (!lessonId.success || !blockId.success || !tool.success)
       return { denied: error(400, 'VALIDATION_ERROR') }
-    const principal = await authority.principal(req)
+    // Revisão do C3b: a sessão de agora pode falhar ao ser lida (leitura do cookie, renovação ou
+    // verificação do token). A falha vira a resposta JSON sem cache, nunca um 500 cru do Next.
+    let principal: LessonDraftPrincipal | Denied
+    try {
+      principal = await awaitWithSignal(() => authority.principal(req), req.signal)
+    } catch {
+      if (req.signal.aborted) return { denied: error(499, 'REQUEST_CANCELLED') }
+      return { denied: error(503, 'SESSION_UNAVAILABLE') }
+    }
     if ('denied' in principal) return principal
     return {
       subject: principal.subject,

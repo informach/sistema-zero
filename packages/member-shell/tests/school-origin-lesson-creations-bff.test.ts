@@ -132,7 +132,15 @@ function ticketFor(
   return { ticket, ticketHash: objectHash(ticket) }
 }
 
-function harness(options: { user?: SessionUser | null; objects?: Map<string, Uint8Array> } = {}) {
+function harness(
+  options: {
+    user?: SessionUser | null
+    objects?: Map<string, Uint8Array>
+    /** Revisão do C3b: a leitura da sessão que falha (cookie, renovação ou verificação). */
+    getSession?: () => Promise<SessionUser | null>
+    refreshSession?: () => Promise<never>
+  } = {},
+) {
   const calls: Array<{ path: string; body: Record<string, unknown> }> = [],
     puts: unknown[] = [],
     gets: string[] = [],
@@ -142,10 +150,13 @@ function harness(options: { user?: SessionUser | null; objects?: Map<string, Uin
   const objects = options.objects ?? new Map<string, Uint8Array>()
   const routes = createSchoolOriginLessonCreationRoutes({
     session: {
-      getSession: async () => (options.user === undefined ? student : options.user),
+      getSession:
+        options.getSession ?? (async () => (options.user === undefined ? student : options.user)),
       verifyAccessToken: async () => ({ ok: false, unavailable: false }) as never,
     },
-    refresh: { refreshSession: async () => ({ state: 'expired' }) as never },
+    refresh: {
+      refreshSession: options.refreshSession ?? (async () => ({ state: 'expired' }) as never),
+    },
     gateway: {
       gatewayFetchHmac: async (path, opts) => {
         const body = opts.body as Record<string, unknown>
@@ -249,6 +260,51 @@ describe('C3b: BFF dos rascunhos da aula em casa do perfil assumido da escola', 
       (await h.routes.schoolOriginLessonDraft.GET(req(''), ctx({ tool: 'molda' }))).status,
     ).toBe(400)
     expect(h.calls).toEqual([])
+  })
+
+  test('revisão do C3b: outro perfil na fila diz VIEWER_CHANGED, como as rotas irmãs da entrega', async () => {
+    const h = harness()
+    const response = await h.routes.schoolOriginLessonDraft.GET(
+      req('', { viewer: randomUUID() }),
+      ctx(),
+    )
+    expect(response.status).toBe(409)
+    expect(await response.json()).toEqual({ error: { code: 'VIEWER_CHANGED' } })
+    expect(h.calls).toEqual([])
+  })
+
+  test('revisão do C3b: a sessão que falha ao ser lida vira 503 SESSION_UNAVAILABLE em JSON, sem cache', async () => {
+    const expired = {
+      ...student,
+      sessionExpiresAt: '2000-01-01T00:00:00.000Z',
+    } as unknown as SessionUser
+    const broken: Array<ReturnType<typeof harness>> = [
+      harness({
+        getSession: async () => {
+          throw new Error('cookie ilegível')
+        },
+      }),
+      harness({
+        user: expired,
+        refreshSession: async () => {
+          throw new Error('renovação caiu')
+        },
+      }),
+    ]
+    for (const h of broken) {
+      for (const response of [
+        await h.routes.schoolOriginLessonDraft.GET(req(''), ctx()),
+        await h.routes.schoolOriginLessonDraftReserve.POST(
+          req('/reservar', { method: 'POST', body: '{}' }),
+          ctx(),
+        ),
+      ]) {
+        expect(response.status).toBe(503)
+        expect(response.headers.get('cache-control')).toBe('private, no-store')
+        expect(await response.json()).toEqual({ error: { code: 'SESSION_UNAVAILABLE' } })
+      }
+      expect(h.calls).toEqual([])
+    }
   })
 
   test('ler manda só as claims conferidas da sessão do perfil; as recusas voltam só com o código', async () => {

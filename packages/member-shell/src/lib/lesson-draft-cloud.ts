@@ -177,9 +177,18 @@ export interface LessonDraftCloud extends LessonDraftCoordinator {
   flushAll(timeoutMs?: number): Promise<void>
 }
 
+/**
+ * O perfil desta aba mudou: a nuvem de sempre ouve `VIEWER_MISMATCH`; a de casa do perfil assumido
+ * da escola (revisão do C3b), `VIEWER_CHANGED`, o código das rotas irmãs da entrega.
+ */
+function isViewerChange(code: string | undefined) {
+  return code === 'VIEWER_MISMATCH' || code === 'VIEWER_CHANGED'
+}
+
 export class LessonDraftSaveError extends Error {
   /**
-   * `VIEWER_CHANGED` = o perfil desta aba mudou (a subida ouviu `VIEWER_MISMATCH`).
+   * `VIEWER_CHANGED` = o perfil desta aba mudou (a subida ouviu `VIEWER_MISMATCH`, ou
+   * `VIEWER_CHANGED` do BFF de casa do perfil assumido da escola).
    * `PAGE_OUTDATED` = a versão da conta é de um editor mais novo: só a página atualizada guarda.
    */
   readonly code: 'LESSON_DRAFT_NOT_SAVED' | 'VIEWER_CHANGED' | 'PAGE_OUTDATED'
@@ -190,7 +199,7 @@ export class LessonDraftSaveError extends Error {
 
   constructor(cause?: unknown) {
     const code = (cause as { code?: string } | null)?.code
-    const viewerChanged = code === 'VIEWER_MISMATCH'
+    const viewerChanged = isViewerChange(code)
     const outdated = code === LESSON_DRAFT_OUTDATED
     super(
       viewerChanged
@@ -295,7 +304,7 @@ export function createLessonDraftCoordinator(
           if (!channel) throw new Error('Sem rascunho na conta para esta ferramenta')
           await channel.confirm(entry.blockId, timeoutMs)
         } catch (cause) {
-          if ((cause as { code?: string } | null)?.code === 'VIEWER_MISMATCH')
+          if (isViewerChange((cause as { code?: string } | null)?.code))
             throw new LessonDraftSaveError(cause)
           // A conta não confirmou. Se o que está aqui é o que foi enviado, a conferência do
           // servidor não muda com a fila: segue. Senão, a criança tenta de novo ou reenvia.

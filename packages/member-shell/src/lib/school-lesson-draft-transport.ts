@@ -59,6 +59,11 @@ interface DraftTransport {
   messages: DraftMessages
   /** Só estas recusas são da sessão; outro 401 (borda, token interno) é defeito do servidor. */
   sessionCodes: ReadonlySet<string>
+  /**
+   * Revisão do C3b: recusas conhecidas que não são troca de sessão, cada uma com o próprio recado.
+   * Param sem laço, como as da sessão; o trabalho fica no aparelho.
+   */
+  refusals: ReadonlyMap<string, string>
 }
 
 /** C1: o tablet da escola (a sessão do crachá desta página). */
@@ -74,6 +79,7 @@ function tabletTransport(lessonId: string, sessionId: string): DraftTransport {
       session: 'A vez de outro aluno começou neste tablet. Abra a aula de novo.',
     },
     sessionCodes: new Set(['SESSION_CHANGED', 'SCHOOL_SESSION_REQUIRED']),
+    refusals: new Map(),
   }
 }
 
@@ -92,11 +98,16 @@ function homeTransport(lessonId: string, viewerId: string): DraftTransport {
       error: 'Não deu para guardar na conta agora. O trabalho continua neste aparelho.',
       session: 'O perfil mudou neste aparelho. Abra a aula de novo para guardar.',
     },
-    sessionCodes: new Set([
-      'SESSION_CHANGED',
-      'VIEWER_MISMATCH',
-      'KIDS_PROFILE_SESSION_REQUIRED',
-      'UNAUTHORIZED',
+    // Revisão do C3b: `VIEWER_CHANGED` é o código da sessão do perfil de casa (o BFF e as rotas
+    // irmãs da entrega). A sessão vencida não é troca de perfil: tem o recado próprio abaixo.
+    sessionCodes: new Set(['SESSION_CHANGED', 'VIEWER_CHANGED', 'KIDS_PROFILE_SESSION_REQUIRED']),
+    refusals: new Map([
+      ['UNAUTHORIZED', 'Entre de novo para continuar guardando.'],
+      // O perfil ainda não foi admitido no Members: o escritor canônico nunca admite.
+      [
+        'CREATION_PROFILE_NOT_ADMITTED',
+        'Este perfil ainda está sendo preparado. O trabalho continua guardado neste aparelho.',
+      ],
     ]),
   }
 }
@@ -226,7 +237,8 @@ function canalEscola(
     disposed = false
 
   const MESSAGES = options.transport.messages,
-    SESSION_CODES = options.transport.sessionCodes
+    SESSION_CODES = options.transport.sessionCodes,
+    REFUSALS = options.transport.refusals
   const url = (blockId: string, suffix = '') => options.transport.url(tool, blockId, suffix)
   async function api<T>(blockId: string, suffix: string, init: RequestInit = {}): Promise<T> {
     const response = await options.fetch(url(blockId, suffix), {
@@ -528,6 +540,12 @@ function canalEscola(
       }
       if (error instanceof SchoolDraftHttpError && SESSION_CODES.has(error.code)) {
         setState(blockId, 'error', MESSAGES.session, error.code)
+        settle(blockId, error)
+        return
+      }
+      const refused = error instanceof SchoolDraftHttpError ? REFUSALS.get(error.code) : undefined
+      if (refused !== undefined && error instanceof SchoolDraftHttpError) {
+        setState(blockId, 'error', refused, error.code)
         settle(blockId, error)
         return
       }

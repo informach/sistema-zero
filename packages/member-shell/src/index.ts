@@ -28,6 +28,7 @@ import {
   createSchoolLessonCreationRoutes,
   createSchoolOriginLessonCreationRoutes,
 } from './routes/school-lesson-creations'
+import { createSchoolOriginPintaDeliveryRoutes } from './routes/school-origin-pinta-delivery'
 import { createSchoolTabletRoutes } from './routes/school-tablet'
 import { createStudioRoutes } from './routes/studio'
 import { createStudioAiReconcileRoutes } from './routes/studio-ai-reconcile'
@@ -153,6 +154,8 @@ export function createShell(cfg: ShellConfig) {
     ...createSchoolLessonCreationRoutes({ tablet: schoolTablet, gateway }),
     // C3b: os rascunhos da aula em casa do perfil assumido da escola (o mesmo escritor canônico).
     ...createSchoolOriginLessonCreationRoutes({ session, refresh: gateway, gateway }),
+    // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico.
+    ...createSchoolOriginPintaDeliveryRoutes({ session, refresh: gateway, gateway }),
     // C2: o player comum da aula no tablet, pelos caminhos nativos que a borda abre ao crachá.
     // C2b: com o transporte privado da entrega do desenho do Pinta (HMAC).
     ...createSchoolLearningRoutes({ tablet: schoolTablet, gateway }),

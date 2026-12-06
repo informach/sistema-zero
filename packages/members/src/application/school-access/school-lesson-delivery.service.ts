@@ -28,7 +28,11 @@ import type { LearningSubmissionRepository } from '../../domain/ports/learning-s
 import { stableJson } from '../../domain/shared/stable-json'
 import type { LearnerSectionProgressionService } from '../learning/learner-section-progression.service'
 import type { LearningExecutionService } from '../learning/learning-execution.service'
-import type { SchoolLearningExecutionRequest } from '../learning/learning-execution-request'
+import type {
+  NativeLearningExecutionRequest,
+  SchoolLearningExecutionRequest,
+} from '../learning/learning-execution-request'
+import type { AuthorizedLearningLesson } from '../learning/learning-lesson-authorization'
 import type { PintaLessonSourceService } from '../learning/pinta-lesson-source.service'
 import type { SchoolLearningAdmissionService } from './school-learning-admission.service'
 import type { SchoolLessonCreationsService } from './school-lesson-creations.service'
@@ -65,60 +69,84 @@ class AlreadyDelivered extends DomainError {
 const NOT_SAVED =
   'Guarde o desenho completo antes de enviar. Se ele mudou, confira a versão e tente de novo.'
 
-/**
- * C2b (Sistema Zero Escola): the badge delivers the drawing made in the lesson's Pinta block.
- *
- * - The source is ONLY the canonical lesson object confirmed in C1 for this profile and block
- *   (`SchoolLessonCreationsService.download`: the current confirmed revision and the private
- *   source). Never a free-tool receipt, a parent actor or another operation's permission.
- * - The copy protocol is the account's (one immutable copy per generation, with retention), and
- *   the submission goes through the canonical writer (`LearningExecutionService.submit`, the same
- *   lesson, seat, sequence and final-part rules, with the explicit admission before the write).
- * - Nothing is published: no mural, gallery, Hub post, remix or public link (C4 opens the school
- *   wall with the teacher's approval).
- *
- * Each step resolves a fresh badge source in Auth; nothing is cached between operations.
- */
-export class SchoolLessonDeliveryService {
-  constructor(
-    private readonly deps: {
-      execution: Pick<LearningExecutionService, 'authorizeLesson' | 'submit'>
-      admission: Pick<SchoolLearningAdmissionService, 'prepare'>
-      drafts: Pick<SchoolLessonCreationsService, 'download'>
-      sections: Pick<LearnerSectionProgressionService, 'assertBlock' | 'assertSubmissionBlock'>
-      submissions: Pick<LearningSubmissionRepository, 'find'>
-      copies: Pick<LearningGalleryCopyRepository, 'reserve' | 'assertActive'>
-      source: Pick<PintaLessonSourceService, 'load'>
-      /** Private request for the forwarded claims; each effect resolves Auth again. */
-      schoolRequest: (actor: SchoolLearningDeliveryActor) => SchoolLearningExecutionRequest
-      id?: () => string
-    },
-  ) {}
+/** The confirmed canonical lesson object of the block and its private source (C1/C3b drafts). */
+type CanonicalLessonDraftDownload = Awaited<ReturnType<SchoolLessonCreationsService['download']>>
 
-  async preparePinta(
-    targetInput: SchoolLessonDeliveryTarget,
+/**
+ * Revisão do C3b: who delivers the drawing of the lesson's Pinta block from the confirmed canonical
+ * lesson object. The badge (C2b) and the profile session at home of a profile taken from the school
+ * share the same protocol; each one says how to resolve its request, read its canonical object and
+ * pass the admission before the first write.
+ */
+export interface CanonicalPintaDeliveryPrincipal<
+  Request extends NativeLearningExecutionRequest = NativeLearningExecutionRequest,
+> {
+  readonly profileId: string
+  /** The canonical writer's request, with the current Auth source (fresh on every call). */
+  request(): Request | Promise<Request>
+  /** The lesson's scope must be this session's (the home session: the school origin only). */
+  assertScope?(scope: AuthorizedLearningLesson): void
+  /** The confirmed canonical object of this profile and block, with the private source. */
+  download(lessonId: string, blockId: string): Promise<CanonicalLessonDraftDownload>
+  /**
+   * Before the first write (the copy reservation). The badge admits explicitly; the home session
+   * never admits and only checks the admission that already exists.
+   */
+  admit(request: Request, scope: AuthorizedLearningLesson): Promise<void>
+}
+
+export interface CanonicalPintaDeliveryDeps {
+  execution: Pick<LearningExecutionService, 'authorizeLesson' | 'submit'>
+  sections: Pick<LearnerSectionProgressionService, 'assertBlock' | 'assertSubmissionBlock'>
+  submissions: Pick<LearningSubmissionRepository, 'find'>
+  copies: Pick<LearningGalleryCopyRepository, 'reserve' | 'assertActive'>
+  source: Pick<PintaLessonSourceService, 'load'>
+  id?: () => string
+}
+
+/**
+ * The delivery of the drawing made in the lesson's Pinta block, from the confirmed canonical lesson
+ * object (C2b on the badge; revisão do C3b at home for the profile taken from the school).
+ *
+ * - The source is ONLY the canonical lesson object confirmed for this profile and block (the current
+ *   confirmed revision and the private source, the key re-derived). Never a free-tool receipt, a
+ *   parent actor or another operation's permission.
+ * - Order: write-free authorization (lesson, seat or license, sequence lock and final part), the
+ *   canonical object, the admission (the badge admits; home only checks), the copy reservation.
+ * - The copy protocol is the account's (one immutable copy per generation, with retention), and
+ *   the submission goes through the canonical writer (`LearningExecutionService.submit`).
+ * - Nothing is published: no mural, gallery, Hub post, remix or public link.
+ *
+ * Each step resolves a fresh source in Auth; nothing is cached between operations.
+ */
+export class CanonicalPintaLessonDelivery {
+  constructor(private readonly deps: CanonicalPintaDeliveryDeps) {}
+
+  async preparePinta<Request extends NativeLearningExecutionRequest>(
+    principal: CanonicalPintaDeliveryPrincipal<Request>,
+    target: { lessonId: string; blockId: string },
     commandInput: PintaLessonDeliveryInput,
     options: { signal?: AbortSignal; copyGeneration?: string } = {},
   ): Promise<SchoolPintaDeliveryPlan> {
-    const target = SchoolLessonDeliveryTargetSchema.parse(targetInput),
-      parsed = PintaLessonDeliveryInputSchema.safeParse(commandInput)
+    const parsed = PintaLessonDeliveryInputSchema.safeParse(commandInput)
     if (!parsed.success) throw new ValidationError('O pedido de entrega do desenho é inválido.')
     const command = parsed.data,
       lessonId = target.lessonId.toLowerCase(),
       blockId = target.blockId.toLowerCase(),
-      profileId = target.actor.school.profileId,
+      profileId = principal.profileId,
       signal = AbortSignal.any([
         AbortSignal.timeout(50_000),
         ...(options.signal ? [options.signal] : []),
       ]),
       owned = <T>(work: () => Promise<T>) => awaitWithSignal(work, signal),
-      request = this.deps.schoolRequest(target.actor)
+      request = await owned(async () => principal.request())
     // Write-free authorization first: lesson, seat, sequence lock and block.
     const scope = await owned(() =>
       this.deps.execution.authorizeLesson(request, lessonId, 'execute'),
     )
     if (scope.privileged || scope.context.kind !== 'learner_profile')
       throw new LearningIdentityUnavailableError()
+    principal.assertScope?.(scope)
     const block = scope.lesson.blocks.find((item) => item.id === blockId)
     if (hasComingSoonBlock(scope.lesson.blocks) || !block) throw new LessonNotFoundError()
     if (
@@ -147,10 +175,8 @@ export class SchoolLessonDeliveryService {
       scope.assertCurrent()
       return { completed: true, result: gallerySubmissionReceipt(previous) }
     }
-    // The source: the confirmed canonical object of this profile and block (C1), re-derived.
-    const draft = await owned(() =>
-      this.deps.drafts.download({ actor: target.actor, tool: 'lesson-pinta', blockId, lessonId }),
-    )
+    // The source: the confirmed canonical object of this profile and block, re-derived.
+    const draft = await owned(() => principal.download(lessonId, blockId))
     const identity = LearningStorageIdentitySchema.parse(draft.source.identity),
       item = draft.item
     if (identity.kind !== 'learner_profile' || identity.profileId !== profileId)
@@ -175,9 +201,8 @@ export class SchoolLessonDeliveryService {
       draft.storageRef !== expectedSource
     )
       throw new ValidationError(NOT_SAVED)
-    // Explicit admission precedes the first write (the copy reservation).
-    const admission = await owned(() => this.deps.admission.prepare(request))
-    if (admission.profileId !== profileId) throw new LearningIdentityUnavailableError()
+    // The admission precedes the first write (the copy reservation).
+    await owned(() => principal.admit(request, scope))
     scope.assertCurrent()
     const generation = options.copyGeneration ?? (this.deps.id ?? randomUUID)()
     if (!GalleryCopyGenerationSchema.safeParse(generation).success)
@@ -214,33 +239,35 @@ export class SchoolLessonDeliveryService {
   }
 
   /** Private transport only: the BFF has copied this exact generation from the derived source. */
-  async commitPinta(
-    targetInput: SchoolLessonDeliveryTarget,
+  async commitPinta<Request extends NativeLearningExecutionRequest>(
+    principal: CanonicalPintaDeliveryPrincipal<Request>,
+    target: { lessonId: string; blockId: string },
     commandInput: PintaLessonDeliveryInput,
     location: unknown,
     options: { signal?: AbortSignal; copyGeneration: string },
   ): Promise<Receipt> {
-    const target = SchoolLessonDeliveryTargetSchema.parse(targetInput),
-      command = PintaLessonDeliveryInputSchema.parse(commandInput),
+    const command = PintaLessonDeliveryInputSchema.parse(commandInput),
       copiedLocation = structuredClone(location),
       generation = GalleryCopyGenerationSchema.parse(options.copyGeneration),
       lessonId = target.lessonId.toLowerCase(),
       blockId = target.blockId.toLowerCase(),
-      profileId = target.actor.school.profileId,
+      profileId = principal.profileId,
       signal = AbortSignal.any([
         AbortSignal.timeout(50_000),
         ...(options.signal ? [options.signal] : []),
       ]),
       owned = <T>(work: () => Promise<T>) => awaitWithSignal(work, signal)
-    const plan = await this.preparePinta(target, command, { signal, copyGeneration: generation })
+    const ids = { lessonId, blockId }
+    const plan = await this.preparePinta(principal, ids, command, {
+      signal,
+      copyGeneration: generation,
+    })
     if (plan.completed) return plan.result
     // The copied bytes must be the complete lesson drawing of the confirmed revision.
     const inspected = await owned(() =>
       this.deps.source.load(copiedLocation, plan.snapshot, { userId: profileId, blockId }, signal),
     )
-    const confirmed = await owned(() =>
-      this.deps.drafts.download({ actor: target.actor, tool: 'lesson-pinta', blockId, lessonId }),
-    )
+    const confirmed = await owned(() => principal.download(lessonId, blockId))
     if (
       confirmed.item?.revision !== plan.snapshot.source.revision ||
       !isContentFingerprint(confirmed.item.contentFingerprint) ||
@@ -250,7 +277,10 @@ export class SchoolLessonDeliveryService {
     const authorize = async (checkSignal: AbortSignal) => {
       const current = await awaitWithSignal(
         () =>
-          this.preparePinta(target, command, { signal: checkSignal, copyGeneration: generation }),
+          this.preparePinta(principal, ids, command, {
+            signal: checkSignal,
+            copyGeneration: generation,
+          }),
         checkSignal,
       )
       if (current.completed) throw new AlreadyDelivered(current.result)
@@ -259,9 +289,10 @@ export class SchoolLessonDeliveryService {
     }
     try {
       await authorize(signal)
+      const request = await owned(async () => principal.request())
       return await owned(() =>
         this.deps.execution.submit(
-          this.deps.schoolRequest(target.actor),
+          request,
           {
             operationId: command.requestId,
             lessonId,
@@ -289,5 +320,66 @@ export class SchoolLessonDeliveryService {
       if (error instanceof AlreadyDelivered) return error.result
       throw error
     }
+  }
+}
+
+/**
+ * C2b (Sistema Zero Escola): the badge delivers the drawing made in the lesson's Pinta block, from
+ * the canonical lesson object confirmed in C1 (`SchoolLessonCreationsService.download`), with the
+ * badge's explicit admission before the copy reservation (`CanonicalPintaLessonDelivery`).
+ */
+export class SchoolLessonDeliveryService {
+  private readonly delivery: CanonicalPintaLessonDelivery
+  constructor(
+    private readonly deps: CanonicalPintaDeliveryDeps & {
+      admission: Pick<SchoolLearningAdmissionService, 'prepare'>
+      drafts: Pick<SchoolLessonCreationsService, 'download'>
+      /** Private request for the forwarded claims; each effect resolves Auth again. */
+      schoolRequest: (actor: SchoolLearningDeliveryActor) => SchoolLearningExecutionRequest
+    },
+  ) {
+    this.delivery = new CanonicalPintaLessonDelivery(deps)
+  }
+
+  private principal(
+    target: SchoolLessonDeliveryTarget,
+  ): CanonicalPintaDeliveryPrincipal<SchoolLearningExecutionRequest> {
+    const profileId = target.actor.school.profileId
+    return {
+      profileId,
+      request: () => this.deps.schoolRequest(target.actor),
+      download: (lessonId, blockId) =>
+        this.deps.drafts.download({ actor: target.actor, tool: 'lesson-pinta', blockId, lessonId }),
+      admit: async (request) => {
+        const admission = await this.deps.admission.prepare(request)
+        if (admission.profileId !== profileId) throw new LearningIdentityUnavailableError()
+      },
+    }
+  }
+
+  preparePinta(
+    targetInput: SchoolLessonDeliveryTarget,
+    commandInput: PintaLessonDeliveryInput,
+    options: { signal?: AbortSignal; copyGeneration?: string } = {},
+  ): Promise<SchoolPintaDeliveryPlan> {
+    const target = SchoolLessonDeliveryTargetSchema.parse(targetInput)
+    return this.delivery.preparePinta(this.principal(target), target, commandInput, options)
+  }
+
+  /** Private transport only: the BFF has copied this exact generation from the derived source. */
+  commitPinta(
+    targetInput: SchoolLessonDeliveryTarget,
+    commandInput: PintaLessonDeliveryInput,
+    location: unknown,
+    options: { signal?: AbortSignal; copyGeneration: string },
+  ): Promise<Receipt> {
+    const target = SchoolLessonDeliveryTargetSchema.parse(targetInput)
+    return this.delivery.commitPinta(
+      this.principal(target),
+      target,
+      commandInput,
+      location,
+      options,
+    )
   }
 }

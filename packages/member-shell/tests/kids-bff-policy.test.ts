@@ -113,3 +113,20 @@ describe('C3b: os rascunhos da aula em casa do perfil da escola', () => {
     }
   })
 })
+
+// Revisão do C3b: a entrega do desenho do Pinta em casa do perfil assumido da escola, sem mudar a
+// política. A criança alcança; o responsável não (o handler ainda exige a sessão do perfil).
+describe('revisão do C3b: a entrega do desenho do Pinta em casa do perfil da escola', () => {
+  const parent = { kind: 'parent', sessionId: 'session', authenticatedAt: 1 } as const
+  const child = {
+    kind: 'student',
+    sessionId: 'session',
+    deviceId: 'device',
+    grantId: 'grant',
+  } as const
+  test('a criança alcança o envio; o responsável não', () => {
+    const path = '/api/aulas/l1/entregas/pinta/b1'
+    expect(kidsMayUseBff(child, path, 'POST', 'child')).toBe(true)
+    expect(kidsMayUseBff(parent, path, 'POST', 'parent')).toBe(false)
+  })
+})

@@ -37,7 +37,7 @@ import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
 import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
-import { SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE } from '@/lib/school-origin-lesson'
+import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
 import type {
   CourseDetailView,
   CourseProgressView,
@@ -104,16 +104,20 @@ function ResumedLessonPlayer({
   // Uma nuvem por perfil e por aba (ver `lessonDraftCloudFor`): sobrevive à troca de fase e ao
   // StrictMode. No servidor não há nuvem (e o bloco não desenha nada sem ela).
   // C3b: o perfil que a família assumiu da escola guarda no escritor canônico, o mesmo do tablet
-  // (os rascunhos de lá abrem aqui). Quem decide é o servidor, na leitura da aula.
-  const canonicalDrafts = lesson.lessonDraftSource === 'canonical'
+  // (os rascunhos de lá abrem aqui). Quem decide é o servidor, na leitura da aula. Revisão do C3b:
+  // antes da admissão (`school_origin_preparing`) nenhum escritor guardaria, então não há nuvem.
+  const draftSource = lesson.lessonDraftSource
   const lessonDrafts = useMemo(
     () =>
-      lessonDraftsEnabled && viewerId && typeof window !== 'undefined'
-        ? canonicalDrafts
+      lessonDraftsEnabled &&
+      viewerId &&
+      typeof window !== 'undefined' &&
+      draftSource !== 'school_origin_preparing'
+        ? draftSource === 'canonical'
           ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
           : lessonDraftCloudFor(viewerId)
         : null,
-    [lessonDraftsEnabled, viewerId, canonicalDrafts, lesson.id],
+    [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )
 
   // A aula termina em festa, e a festa é o Zappy animado. O runtime do Rive são
@@ -243,8 +247,9 @@ function ResumedLessonPlayer({
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
       lessonDrafts,
-      // C3b: as entregas que leem a nuvem de sempre ainda não abrem ao perfil assumido da escola.
-      ...(canonicalDrafts ? { deliveryUnavailable: SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE } : {}),
+      // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
+      // (revisão do C3b) e a galeria segue fechada; antes da admissão, o editor não abre.
+      ...schoolOriginLessonPlayer(draftSource),
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
       // O Zappy do aviso "Primeiro, assista ao vídeo" (curso com a opção ligada). Mudo: é um
       // estado que fica na tela, não um acontecimento.
@@ -273,7 +278,7 @@ function ResumedLessonPlayer({
       voiceInput,
       refreshLesson,
       lessonDrafts,
-      canonicalDrafts,
+      draftSource,
       streakHidden,
     ],
   )

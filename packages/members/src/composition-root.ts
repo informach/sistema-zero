@@ -312,6 +312,7 @@ import {
   createSchoolLessonCreations,
   createSchoolLessonDeliveries,
   createSchoolOriginLessonCreations,
+  createSchoolOriginLessonDeliveries,
 } from './school-lesson-creations.composition'
 import { createSubjectToolUsage } from './subject-tool-usage.composition'
 
@@ -2174,6 +2175,20 @@ export async function createApplication(env: Env): Promise<Application> {
     schoolOriginLessonCreations: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: schoolOriginLessonDrafts,
+    },
+    // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico dos
+    // rascunhos do C3b, pelo gravador canônico. Nunca admite; a galeria segue fechada a ele.
+    schoolOriginLessonDeliveries: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: createSchoolOriginLessonDeliveries({
+        db,
+        clock,
+        execution: learningExecution,
+        drafts: schoolOriginLessonDrafts,
+        sections: learnerSections,
+        source: pintaLessonSource,
+        resolveRequest: (actor) => learningDeliveryActors.resolve(actor),
+      }),
     },
     // C2: a aula do tablet passou ao player comum pelos caminhos nativos (o despachante do
     // crachá); aqui ficou só a tentativa da biblioteca do lote K.

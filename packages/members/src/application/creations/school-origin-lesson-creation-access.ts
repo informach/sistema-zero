@@ -23,7 +23,7 @@ export class SchoolOriginLessonCreationAccess implements LessonCreationAccess {
   constructor(
     private readonly deps: {
       inner: LessonCreationAccess
-      admission: SchoolOriginAdmissionReader
+      admission: Pick<SchoolOriginAdmissionReader, 'assertAdmitted'>
     },
   ) {}
 
@@ -39,7 +39,11 @@ export class SchoolOriginLessonCreationAccess implements LessonCreationAccess {
       throw new LearningIdentityUnavailableError()
     if (identity.creatorAccountSnapshotId !== null)
       throw new SchoolOriginCreationSourceRequiredError()
-    await this.deps.admission.assertAdmitted(context.creationContext(context.selection.operation))
+    const creation = context.creationContext(context.selection.operation)
+    // Revisão do C3b: o gravador confere a admissão de novo na própria transação, sob as travas
+    // dele, e nunca cria a âncora da geração por este caminho (casa nunca admite).
+    creation.requirePriorAdmission()
+    await this.deps.admission.assertAdmitted(creation)
     context.assertCurrent()
     return context
   }

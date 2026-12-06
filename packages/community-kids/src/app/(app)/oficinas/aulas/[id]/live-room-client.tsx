@@ -31,7 +31,7 @@ import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import { apiSend } from '@/lib/api'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
 import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
-import { SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE } from '@/lib/school-origin-lesson'
+import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
 import type { LessonCompleteResult, LessonDetailView } from '@/lib/types'
 
 interface Viewer {
@@ -115,16 +115,21 @@ function KidsLiveLessonPlayer({
   // Junta os pedidos e espera a atividade ampliada fechar; aqui atualizar é RELER a aula.
   const refreshLesson = useLessonRefresh(reload)
   const learning = useLessonLearning(lesson, viewerId)
-  // C3b: o perfil que a família assumiu da escola guarda no escritor canônico (decisão do servidor).
-  const canonicalDrafts = lesson.lessonDraftSource === 'canonical'
+  // C3b: o perfil que a família assumiu da escola guarda no escritor canônico, o mesmo do tablet
+  // (os rascunhos de lá abrem aqui). Quem decide é o servidor, na leitura da aula. Revisão do C3b:
+  // antes da admissão (`school_origin_preparing`) nenhum escritor guardaria, então não há nuvem.
+  const draftSource = lesson.lessonDraftSource
   const lessonDrafts = useMemo(
     () =>
-      lessonDraftsEnabled && viewerId && typeof window !== 'undefined'
-        ? canonicalDrafts
+      lessonDraftsEnabled &&
+      viewerId &&
+      typeof window !== 'undefined' &&
+      draftSource !== 'school_origin_preparing'
+        ? draftSource === 'canonical'
           ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
           : lessonDraftCloudFor(viewerId)
         : null,
-    [lessonDraftsEnabled, viewerId, canonicalDrafts, lesson.id],
+    [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )
   const requirements = lessonCompletionRequirements({
     ...lesson,
@@ -167,8 +172,9 @@ function KidsLiveLessonPlayer({
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
       lessonDrafts,
-      // C3b: as entregas que leem a nuvem de sempre ainda não abrem ao perfil assumido da escola.
-      ...(canonicalDrafts ? { deliveryUnavailable: SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE } : {}),
+      // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
+      // (revisão do C3b) e a galeria segue fechada; antes da admissão, o editor não abre.
+      ...schoolOriginLessonPlayer(draftSource),
       // ⭐ O bloco Estúdio é o projeto AO VIVO (com a ajuda da professora) e publica no Mural.
       liveWorkspace: slot.liveWorkspace ? { ...slot.liveWorkspace, publishToMural: true } : null,
       // A dúvida da criança vai à equipe do encontro (o servidor confere a vaga atual).
@@ -203,7 +209,7 @@ function KidsLiveLessonPlayer({
       voiceInput,
       refreshLesson,
       lessonDrafts,
-      canonicalDrafts,
+      draftSource,
     ],
   )
   const completionAction = lesson.completed ? (

@@ -394,19 +394,19 @@ export function PintaBlockView({
         ...(note && messageSpoken ? { messageSpoken: true } : {}),
       }
       const viewerId = player.viewerId
-      // Revisão do C2b: o resultado incerto (o tablet da escola) repete o MESMO pedido e recebe o
-      // recibo guardado; a família nunca recebe esse estado.
+      // Revisão do C3b: em casa, o perfil assumido da escola envia pelo BFF do objeto canônico.
+      const deliveryUrl =
+        player.pintaDeliveryUrl?.(lessonId, blockId) ??
+        '/api/members/lessons/' +
+          encodeURIComponent(lessonId) +
+          '/blocks/' +
+          encodeURIComponent(blockId) +
+          '/pinta-document-delivery'
+      // Revisão do C2b: o resultado incerto (o tablet da escola e, desde a revisão do C3b, a casa do
+      // perfil assumido da escola) repete o MESMO pedido e recebe o recibo guardado; a entrega de
+      // sempre da família nunca recebe esse estado.
       const response = await sendPintaDelivery(() =>
-        apiSend<PintaSubmissionResultView>(
-          '/api/members/lessons/' +
-            encodeURIComponent(lessonId) +
-            '/blocks/' +
-            encodeURIComponent(blockId) +
-            '/pinta-document-delivery',
-          'POST',
-          body,
-          { 'x-sz-viewer': viewerId },
-        ),
+        apiSend<PintaSubmissionResultView>(deliveryUrl, 'POST', body, { 'x-sz-viewer': viewerId }),
       )
       setSentFingerprint(fingerprint)
       setCurrentFingerprint(fingerprint)

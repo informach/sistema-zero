@@ -1,3 +1,4 @@
+import type { AccountSessionLearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { LearningCreationContext } from '../creations/learning-creation-context'
 
 /**
@@ -8,4 +9,9 @@ import type { LearningCreationContext } from '../creations/learning-creation-con
  */
 export interface SchoolOriginAdmissionReader {
   assertAdmitted(context: LearningCreationContext): Promise<void>
+  /**
+   * Revisão do C3b: a mesma conferência pela sessão do perfil que a autorização da aula capturou
+   * (a leitura da aula e a entrega do desenho em casa). `false` para outra origem ou sem admissão.
+   */
+  admitted(context: AccountSessionLearningStorageContext): Promise<boolean>
 }

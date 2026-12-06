@@ -11,8 +11,9 @@ import type { LessonDetailView } from '../../src/lib/types'
  * C3b (Sistema Zero Escola): a aula EM CASA do perfil que a família assumiu da escola, com o player
  * real do Kids e um bloco do Pinta. A leitura da aula diz `lessonDraftSource: 'canonical'` (o
  * servidor decide) e o rascunho vai ao BFF do escritor canônico (`/api/aulas/...`), o mesmo do
- * tablet. Transporte controlado (`tests/escola-casa-browser.mjs`): NÃO é aceite do Auth, da borda
- * nem do SQL (provas próprias).
+ * tablet; desde a revisão do C3b, o envio do desenho vai ao BFF de casa do objeto canônico.
+ * Transporte controlado (`tests/escola-casa-browser.mjs`): NÃO é aceite do Auth, da borda nem do
+ * SQL (provas próprias).
  */
 export const AULA = 'c3c3c3c3-c3c3-4c3c-8c3c-c3c3c3c3c3c3'
 export const BLOCO_PINTA = 'c4c4c4c4-c4c4-4c4c-8c4c-c4c4c4c4c4c4'

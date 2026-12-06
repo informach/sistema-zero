@@ -42,6 +42,7 @@ import { DrizzleLearningSectionProgressRepository } from './infrastructure/persi
 import { DrizzleLearningStudioBindingRepository } from './infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from './infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleLearningSubmissionDeliveryRepository } from './infrastructure/persistence/drizzle/learning-submission-delivery.repository'
+import { DrizzleSchoolOriginAdmissionReader } from './infrastructure/persistence/drizzle/school-origin-admission.reader'
 
 export function createLearningExecution(input: {
   db: Database
@@ -80,6 +81,8 @@ export function createLearningExecution(input: {
     schoolAssignments: input.schoolAssignments,
     // Revisão do C3: o tablet diz se o perfil da família guarda rascunhos pela fonte global.
     creationSource: new DrizzleCreationSourceModeReader(db),
+    // Revisão do C3b: em casa, o perfil assumido da escola só recebe o escritor canônico já admitido.
+    schoolOriginAdmission: new DrizzleSchoolOriginAdmissionReader(db, clock),
     authorization: new LearningLessonAuthorization({
       own: new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock }),
       courses: input.courses,

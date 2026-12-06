@@ -153,6 +153,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   // C2b: o que segue fechado ao crachá (publicação e entrega pela galeria).
   SCHOOL_PUBLICATION_CLOSED: 403,
   SCHOOL_GALLERY_DELIVERY_CLOSED: 403,
+  // Revisão do C3b: em casa, o perfil assumido da escola também não entrega pela galeria.
+  SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED: 403,
   // Lote K: a atividade da biblioteca no tablet da escola.
   SCHOOL_ACTIVITY_NOT_FOUND: 404,
   SCHOOL_ACTIVITY_UNAVAILABLE: 409,

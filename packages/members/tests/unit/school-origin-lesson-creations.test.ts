@@ -59,7 +59,13 @@ function request(actor: unknown = homeActor, options: { withoutLesson?: true } =
 describe('C3b: a autorização dos rascunhos da aula em casa', () => {
   function compose(options: { identity?: unknown; admitted?: boolean } = {}) {
     const calls: string[] = [],
-      creation = { marker: 'creation-context' }
+      creation = {
+        marker: 'creation-context',
+        // Revisão do C3b: o contexto passa ao gravador marcado para nunca admitir.
+        requirePriorAdmission: () => {
+          calls.push('prior')
+        },
+      }
     const context = {
       identity: options.identity ?? institutional,
       selection: request().selection,
@@ -92,7 +98,8 @@ describe('C3b: a autorização dos rascunhos da aula em casa', () => {
   test('a origem institucional admitida passa, com a admissão lida antes de devolver', async () => {
     const { access, calls, context } = compose()
     expect(await access.authorize(request())).toBe(context)
-    expect(calls).toEqual(['inner', 'creation:read_own', 'admission', 'current'])
+    // Revisão do C3b: o contexto é marcado para nunca admitir antes de ler a admissão.
+    expect(calls).toEqual(['inner', 'creation:read_own', 'prior', 'admission', 'current'])
   })
 
   test('o perfil criado pela família recusa com o código, sem ler a admissão', async () => {
@@ -229,8 +236,20 @@ describe('C3b: o serviço dos rascunhos da aula em casa', () => {
 
 describe('C3b: a leitura da aula em casa diz qual escritor guarda os rascunhos', () => {
   const course = { id: randomUUID(), slug: 'jornada', audience: 'kids' } as Course
-  function open(creator: string | null) {
+  function open(creator: string | null, admitted?: boolean) {
+    const admissions: unknown[] = []
     const service = new LearningExecutionService({
+      // Revisão do C3b: a admissão de casa lida pela sessão do perfil (só leitura).
+      ...(admitted === undefined
+        ? {}
+        : {
+            schoolOriginAdmission: {
+              admitted: async (context: unknown) => {
+                admissions.push(context)
+                return admitted
+              },
+            },
+          }),
       authorization: {
         lesson: async (_actor: unknown, _storage: unknown, id: string) => ({
           context: {
@@ -258,13 +277,29 @@ describe('C3b: a leitura da aula em casa diz qual escritor guarda os rascunhos',
       actor: { userId: profileId, accountId, privileged: false },
       storage: { resolve: async () => ({}) as never },
     }
-    return service.open(home as never, course.slug, lessonId) as Promise<{
+    const result = service.open(home as never, course.slug, lessonId) as Promise<{
       lessonDraftSource?: string
     }>
+    return result.then((view) => ({ view, admissions }))
   }
 
-  test('o perfil de origem da escola usa o escritor canônico; o da família não recebe o campo', async () => {
-    expect((await open(null)).lessonDraftSource).toBe('canonical')
-    expect('lessonDraftSource' in (await open(accountId))).toBe(false)
+  test('o perfil de origem da escola já admitido usa o escritor canônico; o da família não recebe o campo', async () => {
+    const school = await open(null, true)
+    expect(school.view.lessonDraftSource).toBe('canonical')
+    expect(school.admissions).toEqual([
+      {
+        kind: 'learner_profile',
+        scope: { identity: { profileId, creatorAccountSnapshotId: null } },
+      },
+    ])
+    const family = await open(accountId, true)
+    expect('lessonDraftSource' in family.view).toBe(false)
+    expect(family.admissions).toEqual([])
+  })
+
+  test('revisão do C3b: sem a admissão, o perfil da escola fica em preparo (nunca o escritor que recusaria)', async () => {
+    expect((await open(null, false)).view.lessonDraftSource).toBe('school_origin_preparing')
+    // Sem a porta montada, o mais restritivo.
+    expect((await open(null)).view.lessonDraftSource).toBe('school_origin_preparing')
   })
 })

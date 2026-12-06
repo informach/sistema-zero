@@ -71,3 +71,18 @@ export class SchoolGalleryDeliveryClosedError extends DomainError {
     super(message)
   }
 }
+
+/**
+ * Revisão do C3b: 403 `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`: em casa, o perfil que a família
+ * assumiu da escola não entrega pela galeria, pelo mesmo motivo do C2b: a galeria escolhe trabalhos
+ * das ferramentas livres, que esse perfil ainda não guarda na conta (o corte global), e a fonte da
+ * entrega dele só pode ser o objeto canônico da aula. Recusa explícita, antes de qualquer cópia.
+ */
+export class SchoolOriginGalleryDeliveryClosedError extends DomainError {
+  readonly code = 'SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED'
+  constructor(
+    message = 'Com o perfil que veio da escola, a entrega pela galeria ainda não abre em casa.',
+  ) {
+    super(message)
+  }
+}

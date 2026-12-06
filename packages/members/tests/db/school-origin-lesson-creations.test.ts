@@ -8,21 +8,29 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { CREATION_LIMITS } from '@sistemazero/core/creations'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
+import { LessonCreationAccessService } from '../../src/application/creations/lesson-creation-access.service'
+import { NativeLessonCreationsService } from '../../src/application/creations/native-lesson-creations.service'
+import { SchoolOriginLessonCreationAccess } from '../../src/application/creations/school-origin-lesson-creation-access'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import type {
   NativeLearningExecutionRequest,
   SchoolLearningExecutionRequest,
 } from '../../src/application/learning/learning-execution-request'
 import { SchoolLessonAuthorization } from '../../src/application/school-access/school-lesson-authorization'
+import { SchoolOriginLessonCreationsService } from '../../src/application/school-access/school-origin-lesson-creations.service'
 import { CourseNotFoundError, LessonNotFoundError } from '../../src/domain/course/course.errors'
 import {
   SchoolOriginCreationSourceRequiredError,
   SchoolOriginProfileNotAdmittedError,
 } from '../../src/domain/creations/creation.errors'
+import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
+import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
+import { DrizzleLearningLessonCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-lesson-creations.repository'
 import { DrizzleLearningPlatformActionRepository } from '../../src/infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningSectionFactsReader } from '../../src/infrastructure/persistence/drizzle/learning-section-facts.reader'
@@ -38,6 +46,7 @@ import {
   modules,
   subjectDomainOrigins,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleSchoolOriginAdmissionReader } from '../../src/infrastructure/persistence/drizzle/school-origin-admission.reader'
 import {
   createSchoolLessonCreations,
   createSchoolOriginLessonCreations,
@@ -61,6 +70,9 @@ async function failure(work: PromiseLike<unknown>) {
 }
 
 type Badge = ReturnType<typeof schoolExecutionRequestFixture>
+const refuse = async (): Promise<never> => {
+  throw new LearningIdentityUnavailableError()
+}
 
 describe.skipIf(!accessRightsDatabaseUrl)(
   'C3b: o rascunho da aula do perfil assumido da escola, em casa, no PostgreSQL real',
@@ -218,7 +230,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
      * A casa (C3b): a sessão do perfil no aparelho da família. `origin: 'family'` é o perfil criado
      * pela conta (o V1 de sempre); sem ele, o perfil da escola que a família assumiu.
      */
-    function home(f: Badge, origin: 'school' | 'family' = 'school') {
+    function home(
+      f: Badge,
+      origin: 'school' | 'family' = 'school',
+      /**
+       * Revisão do C3b: a leitura da admissão que a autorização usa (a real, embrulhada). Serve
+       * para mudar o banco ENTRE a conferência e a escrita; sem ela, a composição de produção.
+       */
+      admission?: (
+        real: DrizzleSchoolOriginAdmissionReader,
+      ) => Pick<DrizzleSchoolOriginAdmissionReader, 'assertAdmitted'>,
+    ) {
       const db = database.connection.db,
         clock = f.options.clock,
         catalogue = new DrizzleCourseRepository(db),
@@ -247,30 +269,49 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               financialOriginAccountId: authorizerAccountId,
               deliveryActor: actor,
             })
-      const service = createSchoolOriginLessonCreations({
-        db,
-        clock,
-        actors: { resolve },
-        courses: catalogue,
-        // A aula da família pelo catálogo real; a licença da conta não é o assunto desta prova.
-        lessons: {
-          authorizeLesson: async (input: NativeLearningExecutionRequest, id: string) => {
-            const lesson = await catalogue.findLessonWithContent(id)
-            if (!lesson?.isPublished) throw new LessonNotFoundError()
-            const course = await catalogue.findCourseById(lesson.courseId)
-            if (!course) throw new CourseNotFoundError()
-            return {
-              context: await input.storage.resolve(),
-              course,
-              lesson,
-              commerceAccessSource: null,
-              privileged: false,
-              assertCurrent: () => clock().getTime(),
-            }
-          },
+      // A aula da família pelo catálogo real; a licença da conta não é o assunto desta prova.
+      const lessons = {
+        authorizeLesson: async (input: NativeLearningExecutionRequest, id: string) => {
+          const lesson = await catalogue.findLessonWithContent(id)
+          if (!lesson?.isPublished) throw new LessonNotFoundError()
+          const course = await catalogue.findCourseById(lesson.courseId)
+          if (!course) throw new CourseNotFoundError()
+          return {
+            context: await input.storage.resolve(),
+            course,
+            lesson,
+            commerceAccessSource: null,
+            privileged: false,
+            assertCurrent: () => clock().getTime(),
+          }
         },
-        sections: sections(clock),
-      })
+      }
+      const service = admission
+        ? new SchoolOriginLessonCreationsService({
+            creations: new NativeLessonCreationsService({
+              access: new SchoolOriginLessonCreationAccess({
+                inner: new LessonCreationAccessService({
+                  actors: { resolve },
+                  parent: { read: refuse },
+                  lifecycle: { read: refuse },
+                  courses: catalogue,
+                  lessons,
+                  sections: sections(clock),
+                  clock,
+                }),
+                admission: admission(new DrizzleSchoolOriginAdmissionReader(db, clock)),
+              }),
+              creations: new DrizzleLearningLessonCreationsRepository(db, clock),
+            }),
+          })
+        : createSchoolOriginLessonCreations({
+            db,
+            clock,
+            actors: { resolve },
+            courses: catalogue,
+            lessons,
+            sections: sections(clock),
+          })
       const actor: LearningDeliveryActor = {
         kind: 'learner_profile',
         actor: { userId: authorizerAccountId, profileId: f.profileId, sessionId: randomUUID() },
@@ -280,6 +321,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         service,
         authorizerAccountId,
         familyId,
+        /** A sessão do perfil como a autorização da aula captura (o contexto de armazenamento). */
+        storage: async () =>
+          LearningCreationContext.capture(await resolve(actor), clock).accountSessionStorage,
         target: { actor, tool: 'lesson-molda' as const, blockId, lessonId },
       }
     }
@@ -455,6 +499,107 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           limits: { maxItemBytes: 40 * 1024 * 1024, maxTotalBytes: 100_000, maxItemsPerTool: 3 },
         }),
       ).toMatchObject({ ok: true, revision: 1 })
+    })
+
+    /** O tablet admite o perfil e guarda a revisão 1; a casa vai gravar a próxima. */
+    async function admittedWithRevision(f: Badge) {
+      const school = tablet(f),
+        reserved = await school.service.reserve(school.target, request(0))
+      await school.service.confirm(school.target, proofOf(reserved.intent, '1'.repeat(64)))
+      return rows(f.profileId)
+    }
+
+    test('revisão do C3b: o recibo das criações que some entre a conferência e a escrita recusa dentro do gravador', async () => {
+      const f = schoolExecutionRequestFixture(),
+        db = database.connection.db,
+        before = await admittedWithRevision(f)
+      expect(before.origins.some((row) => row.domain === 'creations')).toBe(true)
+      const family = home(f, 'school', (real) => ({
+        assertAdmitted: async (context) => {
+          await real.assertAdmitted(context)
+          // Entre a leitura da admissão (transação própria) e a escrita, o recibo some.
+          await db.transaction(async (tx) => {
+            await tx.execute(
+              sql`alter table members.subject_domain_origins disable trigger subject_domain_origins_immutable`,
+            )
+            await tx.execute(
+              sql`delete from members.subject_domain_origins where subject_kind = 'learner_profile' and subject_id = ${f.profileId}::uuid and domain = 'creations'`,
+            )
+            await tx.execute(
+              sql`alter table members.subject_domain_origins enable always trigger subject_domain_origins_immutable`,
+            )
+          })
+        },
+      }))
+      expect(await failure(family.service.reserve(family.target, request(1)))).toBeInstanceOf(
+        SchoolOriginProfileNotAdmittedError,
+      )
+      const after = await rows(f.profileId)
+      expect(after.anchors).toEqual(before.anchors)
+      expect(after.intents).toEqual(before.intents)
+      expect(after.creations).toEqual(before.creations)
+      expect(after.origins.some((row) => row.domain === 'creations')).toBe(false)
+    })
+
+    test('revisão do C3b: o perfil apagado entre a conferência e a escrita recusa, sem intenção nem item', async () => {
+      const f = schoolExecutionRequestFixture(),
+        db = database.connection.db,
+        before = await admittedWithRevision(f)
+      const family = home(f, 'school', (real) => ({
+        assertAdmitted: async (context) => {
+          await real.assertAdmitted(context)
+          await db.execute(
+            sql`update members.canonical_learner_profiles set deleted_at = created_at + interval '1 second' where profile_id = ${f.profileId}::uuid`,
+          )
+        },
+      }))
+      const refused = await failure(family.service.reserve(family.target, request(1)))
+      expect(
+        refused instanceof SchoolOriginProfileNotAdmittedError ||
+          refused instanceof LearnerProfileConflictError,
+      ).toBe(true)
+      const after = await rows(f.profileId)
+      expect(after.anchors).toEqual(before.anchors)
+      expect(after.intents).toEqual(before.intents)
+      expect(after.creations).toEqual(before.creations)
+    })
+
+    test('revisão do C3b: com a conferência passada sem admissão de fato, o gravador recusa e não cria perfil, âncora ou recibo', async () => {
+      const f = schoolExecutionRequestFixture(),
+        // Uma leitura velha que deixou passar: o gravador é a última palavra.
+        family = home(f, 'school', () => ({ assertAdmitted: async () => {} }))
+      expect(await failure(family.service.reserve(family.target, request(0)))).toBeInstanceOf(
+        SchoolOriginProfileNotAdmittedError,
+      )
+      expect(await failure(family.service.read(family.target))).toBeInstanceOf(
+        SchoolOriginProfileNotAdmittedError,
+      )
+      const state = await rows(f.profileId)
+      expect(state.profiles).toEqual([])
+      expect(state.anchors).toEqual([])
+      expect(state.origins).toEqual([])
+      expect(state.intents).toEqual([])
+      expect(state.creations).toEqual([])
+    })
+
+    test('revisão do C3b: a leitura da aula diz preparando antes da admissão e canônico depois, sem materializar nada', async () => {
+      const f = schoolExecutionRequestFixture(),
+        db = database.connection.db,
+        reader = new DrizzleSchoolOriginAdmissionReader(db, f.options.clock),
+        family = home(f)
+      expect(await reader.admitted(await family.storage())).toBe(false)
+      const empty = await rows(f.profileId)
+      expect(empty.profiles).toEqual([])
+      expect(empty.anchors).toEqual([])
+      expect(empty.origins).toEqual([])
+      // O crachá admite o perfil (a primeira reserva do tablet); a mesma sessão de casa lê pronto.
+      const school = tablet(f)
+      await school.service.reserve(school.target, request(0))
+      expect(await reader.admitted(await family.storage())).toBe(true)
+      // O perfil criado pela família nunca é do escritor canônico de casa.
+      const other = schoolExecutionRequestFixture(),
+        own = home(other, 'family')
+      expect(await reader.admitted(await own.storage())).toBe(false)
     })
   },
 )

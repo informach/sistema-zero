@@ -145,9 +145,10 @@ describe('C3b: o rascunho da aula em casa do perfil assumido da escola', () => {
 
   test('outro perfil na aba ou a recusa do servidor param sem laço, com o recado de casa', async () => {
     const changed = fakeServer()
+    // Revisão do C3b: o BFF de casa diz `VIEWER_CHANGED`, como as rotas irmãs da entrega.
     changed.answer((call) =>
       call.url.endsWith('/reservar')
-        ? Response.json({ error: { code: 'VIEWER_MISMATCH' } }, { status: 409 })
+        ? Response.json({ error: { code: 'VIEWER_CHANGED' } }, { status: 409 })
         : undefined,
     )
     const first = cloudWith(changed)
@@ -178,12 +179,41 @@ describe('C3b: o rascunho da aula em casa do perfil assumido da escola', () => {
         () => 'falhou',
       ),
     ).toBe('falhou')
+    // Revisão do C3b: o perfil ainda sem admissão é um estado conhecido, com o recado do domínio.
     const state = second.cloud.molda?.getState(BLOCK)
     expect(state?.status).toBe('error')
     expect(state?.message).toBe(
-      'Não deu para guardar na conta agora. O trabalho continua neste aparelho.',
+      'Este perfil ainda está sendo preparado. O trabalho continua guardado neste aparelho.',
     )
     expect(state?.message?.includes('tablet')).toBe(false)
     expect(refused.calls.filter((call) => call.url.endsWith('/reservar')).length).toBe(1)
+    expect(
+      await second.cloud.molda?.confirm(BLOCK, 5000).then(
+        () => 'ok',
+        (error: Error) => error.message,
+      ),
+    ).toBe('Este perfil ainda está sendo preparado. O trabalho continua guardado neste aparelho.')
+  })
+
+  test('revisão do C3b: a sessão vencida pede para entrar de novo, sem dizer que o perfil mudou', async () => {
+    const expired = fakeServer()
+    expired.answer((call) =>
+      call.url.endsWith('/reservar')
+        ? Response.json({ error: { code: 'UNAUTHORIZED' } }, { status: 401 })
+        : undefined,
+    )
+    const { cloud } = cloudWith(expired)
+    cloud.molda?.enqueue(BLOCK, molda(1000))
+    expect(
+      await cloud.molda?.confirm(BLOCK, 5000).then(
+        () => 'ok',
+        () => 'falhou',
+      ),
+    ).toBe('falhou')
+    expect(cloud.molda?.getState(BLOCK)).toEqual({
+      status: 'error',
+      message: 'Entre de novo para continuar guardando.',
+    })
+    expect(expired.calls.filter((call) => call.url.endsWith('/reservar')).length).toBe(1)
   })
 })
