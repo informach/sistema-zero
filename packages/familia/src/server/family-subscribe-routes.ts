@@ -41,4 +41,11 @@ export const familySubscribe = createFamilySubscribeRoutes({
       body,
       timeoutMs: 50_000,
     }),
+  // A desistência: Members e Payments na mesma ida; o Gateway espera até 45 s.
+  workshopGroupWithdraw: (body) =>
+    shell.gateway.gatewayFetch(`${PATH}/workshop-group-withdraw`, {
+      method: 'POST',
+      body,
+      timeoutMs: 50_000,
+    }),
 })

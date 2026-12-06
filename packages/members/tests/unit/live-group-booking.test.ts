@@ -386,3 +386,77 @@ describe('turma exclusiva: convites e lugares', () => {
     ).toBe('held')
   })
 })
+
+describe('turma exclusiva: a desistência no prazo (CDC, art. 49)', () => {
+  test('em até 7 dias e antes do início: a turma volta à venda e os convidados saem', async () => {
+    const f = await setup()
+    await f.bought()
+    const [group] = (await f.live.groupsOfBuyer(f.parentOf(f.buyer))).groups
+    // Pago às 12h de 07/11; o primeiro encontro (14/11 17h) vem depois dos 7 dias (14/11 12h).
+    expect(group?.withdrawUntil).toBe('2026-11-14T12:00:00.000Z')
+    const slotId = group!.slots[0]!.slotId
+    const invite = await f.live.inviteToGroupSlot(f.parentOf(f.buyer), f.cohortId, slotId)
+    await f.live.acceptGroupInvitation(f.parentOf(f.guest), invite.token, f.guestChild)
+    const stored = await f.repository.findCohort(f.cohortId)
+    const compra = stored!.cohort.group!.purchase!
+    const pedido = {
+      groupBookingId: group!.groupBookingId,
+      orderId: compra.orderId,
+      componentId: compra.componentId,
+    }
+    // Outra compra não desiste por esta.
+    expect(
+      await f.live.withdrawGroupBooking(f.cohortId, { ...pedido, orderId: randomUUID() }),
+    ).toEqual({ kind: 'refused', reason: 'Esta compra não é a desta turma.' })
+    f.setTime('2026-11-10T09:00:00.000Z')
+    const changedBefore = f.changed.length
+    const desistida = await f.live.withdrawGroupBooking(f.cohortId, pedido)
+    expect(desistida).toEqual({
+      kind: 'withdrawn',
+      groupBookingId: pedido.groupBookingId,
+      withdrawnAt: '2026-11-10T09:00:00.000Z',
+    })
+    // Repetir devolve o mesmo resultado.
+    expect(await f.live.withdrawGroupBooking(f.cohortId, pedido)).toEqual(desistida)
+    const depois = await f.repository.findCohort(f.cohortId)
+    expect(depois?.cohort.group).toMatchObject({ status: 'withdrawn' })
+    expect(depois?.enrollments.every((item) => item.status === 'revoked')).toBe(true)
+    expect(depois?.grants.every((grant) => grant.revokedAt !== null)).toBe(true)
+    expect(f.changed.length).toBeGreaterThan(changedBefore)
+    // A turma volta à venda avulsa.
+    const seat = await f.live.holdSeat({
+      operationId: randomUUID(),
+      cohortId: f.cohortId,
+      accountId: f.other,
+      learnerId: f.otherChild,
+    })
+    expect(seat.status).toBe('held')
+    // O comprador vê a desistência registrada, sem prazo novo.
+    const [visto] = (await f.live.groupsOfBuyer(f.parentOf(f.buyer))).groups
+    expect(visto).toMatchObject({ status: 'withdrawn', withdrawUntil: null })
+    expect(visto?.withdrawnAt).toBe('2026-11-10T09:00:00.000Z')
+  })
+
+  test('depois dos 7 dias ou com a turma começada, a desistência vai para o atendimento', async () => {
+    const f = await setup()
+    await f.bought()
+    const stored = await f.repository.findCohort(f.cohortId)
+    const group = stored!.cohort.group!
+    const pedido = {
+      groupBookingId: group.id,
+      orderId: group.purchase!.orderId,
+      componentId: group.purchase!.componentId,
+    }
+    f.setTime('2026-11-14T12:00:00.000Z')
+    expect(await f.live.withdrawGroupBooking(f.cohortId, pedido)).toEqual({
+      kind: 'refused',
+      reason: 'O prazo de 7 dias para desistir já passou: fale com o atendimento.',
+    })
+    f.setTime('2026-11-14T17:30:00.000Z')
+    expect(await f.live.withdrawGroupBooking(f.cohortId, pedido)).toEqual({
+      kind: 'refused',
+      reason: 'A turma já começou: para desistir agora, fale com o atendimento.',
+    })
+    expect((await f.repository.findCohort(f.cohortId))?.cohort.group?.status).toBe('confirmed')
+  })
+})

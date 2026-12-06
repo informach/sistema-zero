@@ -253,6 +253,16 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
     rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
     timeoutMs: 45_000,
   })
+  // A desistência da turma exclusiva: mexe em dinheiro, auditada, poucas por minuto.
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/workshop-group-withdraw', 'v1')
+      ?.route,
+  ).toMatchObject({
+    audit: {},
+    maxBodyBytes: 2048,
+    rateLimit: { max: 5, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 45_000,
+  })
   expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
   expect(
     registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),

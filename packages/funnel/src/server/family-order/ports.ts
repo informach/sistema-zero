@@ -33,6 +33,8 @@ import type {
 import type {
   LiveGroupHoldCommand,
   LiveGroupHoldView,
+  LiveGroupWithdrawalCommand,
+  LiveGroupWithdrawalResult,
   LiveSeatHoldCommand,
   LiveSeatHoldView,
 } from '@sistemazero/core/live'
@@ -136,6 +138,16 @@ export interface WorkshopHolds {
   /** A turma exclusiva: a turma inteira reservada para quem compra. */
   holdGroup(input: Readonly<LiveGroupHoldCommand>): Promise<LiveGroupHoldView>
   releaseGroup(cohortId: string, operationId: string): Promise<LiveGroupHoldView>
+}
+/**
+ * A desistência da turma exclusiva no Members (CDC, art. 49): libera a turma inteira antes da
+ * devolução. Repetir devolve o mesmo resultado; `refused` traz a frase (prazo, turma começada).
+ */
+export interface WorkshopGroupWithdrawals {
+  withdraw(
+    cohortId: string,
+    command: Readonly<LiveGroupWithdrawalCommand>,
+  ): Promise<LiveGroupWithdrawalResult>
 }
 /** P1-16 (W1): ingresso de oficina já precificado, com a linha da cotação e o componente V2. */
 export interface WorkshopQuotes {

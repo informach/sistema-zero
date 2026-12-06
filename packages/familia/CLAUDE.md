@@ -26,6 +26,12 @@
 
 ## Oficinas: a turma exclusiva (proposta Família, Etapa 4, decisão preservada 9, 05/12/2026)
 
+- **Desistir (06/12/2026, CDC art. 49):** em "Turmas do seu grupo", enquanto `withdrawUntil` existe
+  (7 dias do pagamento, antes do primeiro encontro), "Desistir da turma" pede confirmação e chama
+  `POST /api/familia/conta/oficinas/turma/desistir` (`{cohortId}`, cabeçalho `x-sz-viewer`; o BFF é
+  o `workshopGroupWithdraw` de `family-subscribe.ts`). Pede login recente (`PARENT_REAUTH_REQUIRED`
+  → botão "Confirmar"). Depois, a turma aparece como desistida, sem lugares nem ações.
+
 - **Comprar:** na vitrine, turma com preço de grupo e nenhum lugar tomado mostra "Turma inteira
   para até N crianças" (`turmaInteiraHref` → `/conta/oficina?turma=&inteira=1`).
   `WorkshopGroupPurchaseClient`: "Reservar a turma inteira" (cotação, sem criança), resumo com a

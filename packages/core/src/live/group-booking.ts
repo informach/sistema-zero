@@ -34,13 +34,55 @@ export interface LiveGroupBooking {
   accountId: string
   /** A operação da cotação que reservou (idempotência da reserva). */
   operationId: string
-  /** `held` = reservada durante a compra; `confirmed` = paga; `released` = venceu ou foi desfeita. */
-  status: 'held' | 'confirmed' | 'released'
+  /**
+   * `held` = reservada durante a compra; `confirmed` = paga; `released` = venceu ou foi desfeita;
+   * `withdrawn` = quem comprou desistiu no prazo (a turma volta à venda e o dinheiro é devolvido).
+   */
+  status: 'held' | 'confirmed' | 'released' | 'withdrawn'
   /** Até quando a reserva segura a turma sem pagamento. */
   expiresAt: string
   createdAt: string
   slots: LiveGroupSlot[]
   purchase?: LiveSeatPurchase | null
+  /** A desistência no prazo (o pedido que o funil devolve). */
+  withdrawal?: { requestedAt: string; orderId: string; componentId: string } | null
+}
+
+/**
+ * Direito de arrependimento da compra pela internet (CDC, art. 49): quem comprou a turma inteira
+ * desiste em até 7 dias depois do pagamento, desde que nenhum encontro tenha começado, e recebe o
+ * valor inteiro. Depois disso, o caso vai para o atendimento (sem devolução automática).
+ */
+export const LIVE_GROUP_WITHDRAWAL_DAYS = 7
+
+/** Até quando a desistência vale: 7 dias depois do pagamento ou o primeiro encontro, o que vier antes. */
+export function liveGroupWithdrawalDeadline(
+  group: Pick<LiveGroupBooking, 'status' | 'purchase'>,
+  sessions: readonly { startsAt: string }[],
+): string | null {
+  const paidAt = Date.parse(group.purchase?.confirmedAt ?? '')
+  if (group.status !== 'confirmed' || !Number.isFinite(paidAt)) return null
+  const limits = [
+    paidAt + LIVE_GROUP_WITHDRAWAL_DAYS * 24 * 60 * 60_000,
+    ...sessions.map((session) => Date.parse(session.startsAt)).filter(Number.isFinite),
+  ]
+  return new Date(Math.min(...limits)).toISOString()
+}
+
+/** O motivo da recusa da desistência agora, ou `null`. */
+export function liveGroupWithdrawalIssue(
+  group: Pick<LiveGroupBooking, 'status' | 'purchase'>,
+  sessions: readonly { startsAt: string }[],
+  now: number,
+): string | null {
+  if (group.status !== 'confirmed' || !group.purchase)
+    return 'Esta turma não tem compra confirmada para desistir.'
+  if (sessions.some((session) => Date.parse(session.startsAt) <= now))
+    return 'A turma já começou: para desistir agora, fale com o atendimento.'
+  const deadline = liveGroupWithdrawalDeadline(group, sessions)
+  if (!deadline || Date.parse(deadline) <= now)
+    return 'O prazo de 7 dias para desistir já passou: fale com o atendimento.'
+  return null
 }
 
 /** Cada convite vale no máximo isto, e nunca depois do primeiro encontro. */
@@ -117,7 +159,7 @@ export type LiveGroupHoldCommand = z.infer<typeof LiveGroupHoldCommandSchema>
 export const LiveGroupHoldViewSchema = z.object({
   groupBookingId: IdentityUuidSchema,
   cohortId: IdentityUuidSchema,
-  status: z.enum(['held', 'confirmed', 'released']),
+  status: z.enum(['held', 'confirmed', 'released', 'withdrawn']),
   current: z.boolean(),
   expiresAt: z.iso.datetime({ offset: true }),
   title: z.string(),
@@ -139,3 +181,22 @@ export const LiveGroupHoldViewSchema = z.object({
     .max(24),
 })
 export type LiveGroupHoldView = z.infer<typeof LiveGroupHoldViewSchema>
+
+/** A desistência pedida pelo funil (S2S): a compra que pagou a turma. */
+export const LiveGroupWithdrawalCommandSchema = z.strictObject({
+  groupBookingId: IdentityUuidSchema,
+  orderId: IdentityUuidSchema,
+  componentId: IdentityUuidSchema,
+})
+export type LiveGroupWithdrawalCommand = z.infer<typeof LiveGroupWithdrawalCommandSchema>
+
+/** `withdrawn` (também na repetição) ou `refused` com a frase (prazo, turma começada, outra compra). */
+export const LiveGroupWithdrawalResultSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('withdrawn'),
+    groupBookingId: IdentityUuidSchema,
+    withdrawnAt: z.iso.datetime({ offset: true }),
+  }),
+  z.object({ kind: z.literal('refused'), reason: z.string().min(1).max(300) }),
+])
+export type LiveGroupWithdrawalResult = z.infer<typeof LiveGroupWithdrawalResultSchema>

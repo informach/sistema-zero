@@ -235,6 +235,15 @@ não cota `workshop_participation`. Régua no Core (`live/workshop-sale.ts`). Se
 
 ## Turma exclusiva com convidados de outras famílias (proposta Família, Etapa 4, 05/12/2026)
 
+**Desistência no prazo (06/12/2026, CDC art. 49, decisão da direção):** `withdrawGroupBooking`
+(`POST /members/internal/commerce/workshop-groups/:cohortId/withdraw`, só o funil) libera a turma
+inteira em até 7 dias do pagamento e antes do primeiro encontro (régua `liveGroupWithdrawalIssue`
+no Core): todos os lugares se esvaziam (`emptyGroupSlot`: convite, vaga, acesso e sala), o grupo
+vira `withdrawn` com a marca `withdrawal`, a turma volta à venda e `onPermissionsChanged` roda em
+cada encontro. Repetir devolve o mesmo resultado; outra compra, prazo vencido ou turma começada
+respondem `refused` com a frase (sempre 200). A devolução do dinheiro é do funil. `groupsOfBuyer`
+traz `withdrawUntil` (o prazo, ou `null`) e lista também as turmas desistidas.
+
 Decisão preservada 9; proposta técnica 08. Régua no Core (`live/group-booking.ts`); o segredo do
 convite e o hash ficam no members (`domain/live/group-invitation.ts`, `node:crypto` não entra no
 índice do Core, que vai ao navegador). Sem migration: o grupo mora em `cohort.group` e a vaga do

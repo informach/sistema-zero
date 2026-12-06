@@ -14,6 +14,8 @@ import {
   FamilyAccountWorkshopOrderRequestSchema,
   FamilyAccountWorkshopQuoteRequestSchema,
   FamilyAccountWorkshopQuoteViewSchema,
+  FamilyAccountWorkshopWithdrawRequestSchema,
+  FamilyAccountWorkshopWithdrawViewSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
   documentMatchesParentSession,
@@ -57,6 +59,8 @@ export type FamilySubscribeDeps = {
   /** A turma exclusiva: a cotação reserva a turma inteira; o pedido cobra. */
   workshopGroupQuote: (body: unknown) => Promise<Upstream>
   workshopGroupOrder: (body: unknown) => Promise<Upstream>
+  /** A desistência da turma exclusiva em até 7 dias (o funil libera e devolve). */
+  workshopGroupWithdraw: (body: unknown) => Promise<Upstream>
 }
 
 const PRIVATE = { 'cache-control': 'private, no-store' }
@@ -228,6 +232,15 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
         FamilyAccountSubscribeOrderViewSchema,
         deps.workshopGroupOrder,
         ORDER_UNKNOWN,
+      ),
+    },
+    workshopGroupWithdraw: {
+      POST: action(
+        deps,
+        FamilyAccountWorkshopWithdrawRequestSchema,
+        FamilyAccountWorkshopWithdrawViewSchema,
+        deps.workshopGroupWithdraw,
+        UNAVAILABLE,
       ),
     },
   }

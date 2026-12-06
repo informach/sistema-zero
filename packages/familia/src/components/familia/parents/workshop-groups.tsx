@@ -1,15 +1,35 @@
 'use client'
 
+import type { FamilyAccountWorkshopWithdrawView } from '@sistemazero/core/commerce/family-order'
 import type { LiveGroupHoldView, LiveGroupSlotState } from '@sistemazero/core/live'
 import { liveRequest } from '@sistemazero/member-shell/lib/live/client'
 import { PARENT_LIVE_BASE } from '@sistemazero/member-shell/lib/live/parent-endpoints'
 import { Button } from '@sistemazero/ui/button'
 import { useEffect, useState } from 'react'
 import { occurrenceText } from '@/components/familia/account/subscribe/workshop-purchase-client'
+import { apiSend } from '@/lib/api'
 import { conviteDeOficinaHref } from '@/lib/familia-routes'
 import { momentText } from '@/lib/family-subscribe'
 
-type Group = LiveGroupHoldView & { started: boolean; slots: LiveGroupSlotState[] }
+type Group = LiveGroupHoldView & {
+  started: boolean
+  slots: LiveGroupSlotState[]
+  /** Até quando a desistência vale (7 dias do pagamento, antes do primeiro encontro). */
+  withdrawUntil?: string | null
+  withdrawnAt?: string | null
+}
+
+const WITHDRAW_PATH = '/api/familia/conta/oficinas/turma/desistir'
+const CONFIRM_PATH = '/minha-familia/confirmar?next=%2Fminha-familia%2Foficinas'
+
+/** O recado depois de desistir, pelo estado da devolução. */
+export function withdrawalText(view: FamilyAccountWorkshopWithdrawView): string {
+  if (view.state === 'refunded')
+    return 'Pronto: a turma foi cancelada e o valor foi devolvido pela mesma forma de pagamento.'
+  if (view.state === 'review')
+    return 'A turma foi cancelada. A devolução precisa de uma conferência da nossa equipe; vamos falar com você.'
+  return 'A turma foi cancelada. A devolução está a caminho, pela mesma forma de pagamento.'
+}
 type State =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
@@ -28,14 +48,20 @@ const slotLabel = (slot: LiveGroupSlotState) =>
  * perfil de quem aceitou. "Gerar convite" cria um link de uso único (o anterior deixa de valer),
  * mostrado UMA vez para copiar e mandar à família. Antes do primeiro encontro, "Liberar o lugar"
  * derruba o convite ou retira a criança confirmada, sem devolução.
+ *
+ * Desistência (CDC, art. 49): em até 7 dias do pagamento e antes do primeiro encontro, quem comprou
+ * cancela a turma inteira e recebe o valor de volta (as crianças convidadas saem). Depois disso, o
+ * caso é do atendimento.
  */
-export function WorkshopGroups() {
+export function WorkshopGroups({ viewerId }: Readonly<{ viewerId: string }>) {
   const [state, setState] = useState<State>({ kind: 'loading' })
   const [reload, setReload] = useState(0)
   const [busy, setBusy] = useState<string | null>(null)
   const [links, setLinks] = useState<Record<string, string>>({})
   const [confirming, setConfirming] = useState<string | null>(null)
+  const [withdrawing, setWithdrawing] = useState<string | null>(null)
   const [message, setMessage] = useState('')
+  const [reauth, setReauth] = useState(false)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: Cada ação relê os lugares.
   useEffect(() => {
@@ -82,6 +108,35 @@ export function WorkshopGroups() {
     }
   }
 
+  async function withdraw(group: Group) {
+    setBusy(group.groupBookingId)
+    setMessage('')
+    setReauth(false)
+    try {
+      const view = await apiSend<FamilyAccountWorkshopWithdrawView>(
+        WITHDRAW_PATH,
+        'POST',
+        { cohortId: group.cohortId },
+        { 'x-sz-viewer': viewerId },
+      )
+      setMessage(withdrawalText(view))
+      setWithdrawing(null)
+      setReload((value) => value + 1)
+    } catch (cause) {
+      const code = cause && typeof cause === 'object' && 'code' in cause ? String(cause.code) : null
+      setReauth(code === 'PARENT_REAUTH_REQUIRED')
+      setMessage(
+        code === 'PARENT_REAUTH_REQUIRED'
+          ? 'Para desistir da turma, confirme que é você.'
+          : cause instanceof Error
+            ? cause.message
+            : 'Não foi possível desistir agora. Tente de novo.',
+      )
+    } finally {
+      setBusy(null)
+    }
+  }
+
   if (state.kind === 'loading') return null
   if (state.kind === 'error')
     return (
@@ -99,9 +154,16 @@ export function WorkshopGroups() {
         Turmas do seu grupo
       </h2>
       {message ? (
-        <p role="alert" className="font-bold">
-          {message}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p role="alert" className="font-bold">
+            {message}
+          </p>
+          {reauth ? (
+            <Button variant="outline" onClick={() => window.location.assign(CONFIRM_PATH)}>
+              Confirmar
+            </Button>
+          ) : null}
+        </div>
       ) : null}
       {state.groups.map((group) => (
         <article key={group.groupBookingId} className="sz-card flex flex-col gap-4 p-6">
@@ -114,71 +176,116 @@ export function WorkshopGroups() {
                 </li>
               ))}
             </ul>
-            <p className="text-muted-foreground text-sm">
-              {group.started
-                ? 'Os encontros começaram: cada lugar fica com a criança que já está nele.'
-                : 'Mande um link para cada família. Cada uma entra com a própria conta e escolhe a própria criança.'}
-            </p>
+            {group.status === 'withdrawn' ? (
+              <p className="text-sm">
+                Você desistiu desta turma
+                {group.withdrawnAt ? ` em ${momentText(group.withdrawnAt)}` : ''}. O valor volta
+                pela mesma forma de pagamento.
+              </p>
+            ) : (
+              <p className="text-muted-foreground text-sm">
+                {group.started
+                  ? 'Os encontros começaram: cada lugar fica com a criança que já está nele.'
+                  : 'Mande um link para cada família. Cada uma entra com a própria conta e escolhe a própria criança.'}
+              </p>
+            )}
           </div>
-          <ol className="flex flex-col gap-3">
-            {group.slots.map((slot, index) => (
-              <li key={slot.slotId} className="flex flex-col gap-2 rounded-xl border p-3">
-                <span className="font-bold">
-                  Lugar {index + 1}: {slotLabel(slot)}
-                </span>
-                {links[slot.slotId] ? (
-                  <label className="flex flex-col gap-1 text-sm">
-                    Link do convite (copie e mande para a família; ele só aparece agora)
-                    <input
-                      readOnly
-                      className="min-h-11 rounded-lg border bg-background p-2"
-                      value={links[slot.slotId]}
-                      onFocus={(event) => event.currentTarget.select()}
-                    />
-                  </label>
-                ) : null}
-                {group.started ? null : (
-                  <div className="flex flex-wrap gap-2">
-                    {slot.state === 'accepted' ? null : (
-                      <Button
-                        variant="outline"
-                        disabled={busy !== null}
-                        onClick={() => void act(group, slot.slotId, 'invite')}
-                      >
-                        {slot.state === 'invited' ? 'Gerar outro convite' : 'Gerar convite'}
-                      </Button>
-                    )}
-                    {slot.state === 'empty' ? null : confirming === slot.slotId ? (
-                      <>
+          {group.status === 'withdrawn' ? null : (
+            <ol className="flex flex-col gap-3">
+              {group.slots.map((slot, index) => (
+                <li key={slot.slotId} className="flex flex-col gap-2 rounded-xl border p-3">
+                  <span className="font-bold">
+                    Lugar {index + 1}: {slotLabel(slot)}
+                  </span>
+                  {links[slot.slotId] ? (
+                    <label className="flex flex-col gap-1 text-sm">
+                      Link do convite (copie e mande para a família; ele só aparece agora)
+                      <input
+                        readOnly
+                        className="min-h-11 rounded-lg border bg-background p-2"
+                        value={links[slot.slotId]}
+                        onFocus={(event) => event.currentTarget.select()}
+                      />
+                    </label>
+                  ) : null}
+                  {group.started ? null : (
+                    <div className="flex flex-wrap gap-2">
+                      {slot.state === 'accepted' ? null : (
                         <Button
+                          variant="outline"
                           disabled={busy !== null}
-                          onClick={() => void act(group, slot.slotId, 'release')}
+                          onClick={() => void act(group, slot.slotId, 'invite')}
                         >
-                          Confirmar: liberar o lugar
+                          {slot.state === 'invited' ? 'Gerar outro convite' : 'Gerar convite'}
                         </Button>
-                        <Button variant="outline" onClick={() => setConfirming(null)}>
-                          Manter
+                      )}
+                      {slot.state === 'empty' ? null : confirming === slot.slotId ? (
+                        <>
+                          <Button
+                            disabled={busy !== null}
+                            onClick={() => void act(group, slot.slotId, 'release')}
+                          >
+                            Confirmar: liberar o lugar
+                          </Button>
+                          <Button variant="outline" onClick={() => setConfirming(null)}>
+                            Manter
+                          </Button>
+                        </>
+                      ) : (
+                        <Button
+                          variant="outline"
+                          disabled={busy !== null}
+                          onClick={() => setConfirming(slot.slotId)}
+                        >
+                          Liberar o lugar
                         </Button>
-                      </>
-                    ) : (
-                      <Button
-                        variant="outline"
-                        disabled={busy !== null}
-                        onClick={() => setConfirming(slot.slotId)}
-                      >
-                        Liberar o lugar
-                      </Button>
-                    )}
-                  </div>
-                )}
-                {confirming === slot.slotId && slot.state === 'accepted' ? (
-                  <p className="text-muted-foreground text-sm">
-                    A criança sai da turma e o valor não é devolvido (a compra é da turma inteira).
+                      )}
+                    </div>
+                  )}
+                  {confirming === slot.slotId && slot.state === 'accepted' ? (
+                    <p className="text-muted-foreground text-sm">
+                      A criança sai da turma e o valor não é devolvido (a compra é da turma
+                      inteira).
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          )}
+          {group.status !== 'withdrawn' && group.withdrawUntil ? (
+            <div className="flex flex-col gap-2 border-t pt-4">
+              {withdrawing === group.groupBookingId ? (
+                <>
+                  <p className="text-sm">
+                    A turma inteira é cancelada: as crianças convidadas saem e o valor pago volta
+                    pela mesma forma de pagamento.
                   </p>
-                ) : null}
-              </li>
-            ))}
-          </ol>
+                  <div className="flex flex-wrap gap-2">
+                    <Button disabled={busy !== null} onClick={() => void withdraw(group)}>
+                      Confirmar a desistência
+                    </Button>
+                    <Button variant="outline" onClick={() => setWithdrawing(null)}>
+                      Manter a turma
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
+                    variant="outline"
+                    disabled={busy !== null}
+                    onClick={() => setWithdrawing(group.groupBookingId)}
+                  >
+                    Desistir da turma
+                  </Button>
+                  <span className="text-muted-foreground text-sm">
+                    Você pode desistir e receber o valor de volta até{' '}
+                    {momentText(group.withdrawUntil)}.
+                  </span>
+                </div>
+              )}
+            </div>
+          ) : null}
         </article>
       ))}
     </section>

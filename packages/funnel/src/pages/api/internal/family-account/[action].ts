@@ -11,6 +11,7 @@ import {
   familyAccountLibrary,
   familyAccountSubscribe,
   familyRecurringRiders,
+  familyWorkshopWithdrawals,
 } from '../../../../server/family-order/wiring'
 
 export const prerender = false
@@ -26,6 +27,9 @@ export const POST: APIRoute = ({ request, params }) => {
         enabled: env.FAMILY_COMMERCE_ENABLED,
       }),
       library: familyAccountLibrary(gateway, { enabled: env.FAMILY_COMMERCE_ENABLED }),
+      withdrawals: familyWorkshopWithdrawals(getDb(), gateway, {
+        enabled: env.FAMILY_COMMERCE_ENABLED,
+      }),
     }),
   })
 }

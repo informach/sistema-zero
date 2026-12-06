@@ -50,6 +50,8 @@ export function familyOrderGatewayRoutes(
         // A turma exclusiva: a cotação reserva a turma inteira; a compra abandonada a desfaz.
         'workshop-groups',
         'workshop-groups/:cohortId/release',
+        // A desistência da turma exclusiva no prazo (CDC, art. 49), antes da devolução.
+        'workshop-groups/:cohortId/withdraw',
       ] as const
     ).map<Route>((path) => ({
       id: `members-commerce-${path.replace(/\/:\w+\//, '-')}`,

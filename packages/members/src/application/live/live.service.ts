@@ -17,6 +17,9 @@ import {
   type LiveCreateCohort,
   type LiveEnrollment,
   type LiveGroupHoldView,
+  type LiveGroupSlot,
+  type LiveGroupWithdrawalCommand,
+  type LiveGroupWithdrawalResult,
   type LiveJoinRequest,
   type LiveOccurrence,
   type LiveParticipation,
@@ -50,6 +53,8 @@ import {
   liveGroupCurrent,
   liveGroupHoldExpiry,
   liveGroupSlotState,
+  liveGroupWithdrawalDeadline,
+  liveGroupWithdrawalIssue,
   liveOccupiedSeats,
   liveOnsiteQualificationIssue,
   liveRecordingGate,
@@ -1205,12 +1210,21 @@ export class LiveService {
     return {
       groups: cohorts.flatMap((aggregate) => {
         const group = aggregate.cohort.group
-        if (!group || group.accountId !== actor.accountId || group.status !== 'confirmed') return []
+        if (
+          !group ||
+          group.accountId !== actor.accountId ||
+          (group.status !== 'confirmed' && group.status !== 'withdrawn')
+        )
+          return []
+        const deadline = liveGroupWithdrawalDeadline(group, aggregate.sessions)
         return [
           {
             ...this.groupView(aggregate),
             started: aggregate.sessions.some((session) => validDate(session.startsAt) <= now),
             slots: group.slots.map((slot) => liveGroupSlotState(slot, aggregate.enrollments, now)),
+            // A desistência no prazo (7 dias do pagamento, antes do primeiro encontro).
+            withdrawUntil: deadline && Date.parse(deadline) > now ? deadline : null,
+            withdrawnAt: group.withdrawal?.requestedAt ?? null,
           },
         ]
       }),
@@ -1271,30 +1285,84 @@ export class LiveService {
       if (!slot) throw new LiveNotFoundError()
       if (aggregate.sessions.some((session) => validDate(session.startsAt) <= now))
         throw new LiveConflictError('Os encontros já começaram: os lugares não mudam mais.')
-      slot.invitation = null
-      const enrollment = aggregate.enrollments.find((item) => item.id === slot.enrollmentId)
-      if (enrollment?.status === 'active') {
-        enrollment.status = 'revoked'
-        for (const grant of aggregate.grants.filter((item) => item.enrollmentId === enrollment.id))
-          grant.revokedAt ??= new Date(now).toISOString()
-        for (const occurrence of aggregate.occurrences) {
-          const participant = occurrence.participants.find(
-            (item) => item.learnerId === enrollment.learnerId,
-          )
-          if (participant) {
-            participant.admission = 'removed'
-            participant.turnGranted = false
-            participant.muteEpoch++
-            occurrence.version++
-          }
-        }
-      }
-      slot.enrollmentId = null
+      this.emptyGroupSlot(aggregate, slot, now)
       this.audit(aggregate, actor, 'group.slot-released', slot.id)
       return liveGroupSlotState(slot, aggregate.enrollments, now)
     })
     for (const occurrence of found.occurrences)
       await this.options.onPermissionsChanged?.(occurrence.id)
+    return result
+  }
+
+  /** Esvazia o lugar: o convite deixa de valer e a criança sai da turma (vaga, acesso e sala). */
+  private emptyGroupSlot(aggregate: LiveCohortAggregate, slot: LiveGroupSlot, now: number) {
+    slot.invitation = null
+    const enrollment = aggregate.enrollments.find((item) => item.id === slot.enrollmentId)
+    if (enrollment?.status === 'active') {
+      enrollment.status = 'revoked'
+      for (const grant of aggregate.grants.filter((item) => item.enrollmentId === enrollment.id))
+        grant.revokedAt ??= new Date(now).toISOString()
+      for (const occurrence of aggregate.occurrences) {
+        const participant = occurrence.participants.find(
+          (item) => item.learnerId === enrollment.learnerId,
+        )
+        if (participant) {
+          participant.admission = 'removed'
+          participant.turnGranted = false
+          participant.muteEpoch++
+          occurrence.version++
+        }
+      }
+    }
+    slot.enrollmentId = null
+  }
+
+  /**
+   * A desistência no prazo (CDC, art. 49), pedida pelo funil antes de devolver o dinheiro: em até 7
+   * dias depois do pagamento e antes do primeiro encontro. Todos os lugares se esvaziam (as crianças
+   * convidadas saem), a turma volta à venda e fica a marca da desistência. Repetir devolve o mesmo
+   * resultado; outra compra, prazo vencido ou turma começada são recusados com a frase.
+   */
+  async withdrawGroupBooking(
+    cohortId: string,
+    input: LiveGroupWithdrawalCommand,
+  ): Promise<LiveGroupWithdrawalResult> {
+    const found = await this.repository.findCohort(cohortId)
+    if (!found) throw new LiveNotFoundError()
+    const result = await this.repository.transaction(
+      cohortId,
+      (aggregate): LiveGroupWithdrawalResult => {
+        const now = this.clock().getTime()
+        const group = aggregate.cohort.group
+        if (!group || group.id !== input.groupBookingId)
+          return { kind: 'refused', reason: 'A turma desta compra não foi encontrada.' }
+        const sameOrder =
+          group.purchase?.orderId === input.orderId &&
+          group.purchase.componentId === input.componentId
+        if (!sameOrder) return { kind: 'refused', reason: 'Esta compra não é a desta turma.' }
+        if (group.status === 'withdrawn' && group.withdrawal)
+          return {
+            kind: 'withdrawn',
+            groupBookingId: group.id,
+            withdrawnAt: group.withdrawal.requestedAt,
+          }
+        const issue = liveGroupWithdrawalIssue(group, aggregate.sessions, now)
+        if (issue) return { kind: 'refused', reason: issue }
+        for (const slot of group.slots) this.emptyGroupSlot(aggregate, slot, now)
+        const withdrawnAt = new Date(now).toISOString()
+        group.status = 'withdrawn'
+        group.withdrawal = {
+          requestedAt: withdrawnAt,
+          orderId: input.orderId,
+          componentId: input.componentId,
+        }
+        this.audit(aggregate, COMMERCE_ACTOR, 'group.withdrawn-by-purchase', group.id)
+        return { kind: 'withdrawn', groupBookingId: group.id, withdrawnAt }
+      },
+    )
+    if (result.kind === 'withdrawn')
+      for (const occurrence of found.occurrences)
+        await this.options.onPermissionsChanged?.(occurrence.id)
     return result
   }
 
