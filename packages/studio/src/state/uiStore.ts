@@ -17,6 +17,8 @@ export type ClassicDockTab =
   | 'investigate'
   | 'performance'
   | 'tests'
+  /** Laboratório do Multiplayer (só a equipe, `multiplayerLab`): as quatro telas do projeto. */
+  | 'multiplayer'
 /** As três abas da janela "Materiais do jogo" — e as três portas dela no menu ⋯. */
 /** `fonts` só aparece nos projetos Raylib (TTF/OTF), e não tem porta no menu ⋯. */
 export type AssetsTab = 'images' | 'sounds' | 'models3d' | 'fonts'

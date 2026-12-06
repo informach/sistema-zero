@@ -1,0 +1,255 @@
+import { describe, expect, test } from 'bun:test'
+import { type RulesArtifact, validateRules } from '@sistemazero/core/multiplayer'
+import { familyProject, familyRules } from '../../../../tests/multiplayer/fixtures'
+import type { PreviewDocumentFactory } from '../../../state/previewDocumentFactory'
+import type { LocalMultiplayerExecution } from '../bridge/localExecution'
+import type { LocalRoomClient } from '../simulator/roomClient'
+import type { RoomSnapshot } from '../simulator/roomProtocol'
+import type { PlayerSlot } from '../simulator/types'
+import { LabProblem } from './labInputs'
+import { createLabSession, type LabSessionDeps, type LabState } from './labSession'
+
+const RULES_HASH = 'a'.repeat(64)
+function rules(): RulesArtifact {
+  const checked = validateRules(familyRules('cooperative', 'game-2d'))
+  if (!checked.ok) throw new Error('Regras da família inválidas.')
+  return checked.value
+}
+
+/** Uma sala de mentira que registra os pedidos e revoga as execuções no `reset`. */
+function fakeRoom(log: string[], live: Set<FakeExecution>) {
+  const listeners = new Set<(snapshot: RoomSnapshot | null) => void>()
+  const room = {
+    snapshot: null,
+    closed: false,
+    subscribe(listener: (snapshot: RoomSnapshot | null) => void) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    async join(slot: number) {
+      log.push(`join ${slot}`)
+    },
+    async start() {
+      log.push('start')
+    },
+    async step() {},
+    async pause() {
+      log.push('pause')
+    },
+    async resume() {
+      log.push('resume')
+    },
+    async reset() {
+      log.push('reset')
+      for (const execution of live) execution.revoke('replaced')
+    },
+    async dispose() {
+      log.push('dispose')
+      for (const execution of live) execution.revoke('disposed')
+    },
+  }
+  return room as unknown as LocalRoomClient
+}
+
+type FakeExecution = LocalMultiplayerExecution & { revoke(reason: string): void; slot: PlayerSlot }
+function fakeExecution(slot: PlayerSlot, live: Set<FakeExecution>, rulesHash = RULES_HASH) {
+  const controller = new AbortController()
+  let settle: (reason: string) => void = () => {}
+  const closed = new Promise<string>((resolve) => {
+    settle = resolve
+  })
+  const execution = {
+    slot,
+    context: { rulesHash, nonce: crypto.randomUUID() },
+    signal: controller.signal,
+    closed,
+    attach() {},
+    revoke(reason: string) {
+      if (controller.signal.aborted) return
+      controller.abort()
+      live.delete(execution)
+      settle(reason)
+    },
+    async close(reason = 'replaced') {
+      execution.revoke(reason)
+    },
+  } as unknown as FakeExecution
+  live.add(execution)
+  return execution
+}
+
+function harness(overrides: Partial<LabSessionDeps> = {}) {
+  const log: string[] = []
+  const live = new Set<FakeExecution>()
+  const project = familyProject('cooperative', 'game-2d')
+  let current: typeof project | null = project
+  const listeners = new Set<() => void>()
+  const mounted: PlayerSlot[] = []
+  const states: LabState[] = []
+  let compilations = 0
+  const factory: PreviewDocumentFactory = async (request) => {
+    const preparation = request.multiplayer
+    if (!preparation || !current) throw new Error('Sem preparação.')
+    const prepared = await preparation.prepare(structuredClone(current), preparation.signal)
+    return { document: '<p>jogo</p>', execution: prepared.execution }
+  }
+  const deps: LabSessionDeps = {
+    factory: () => factory,
+    currentProject: () => current,
+    subscribeProject(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    loadKernel: async () => ({ bytes: new Uint8Array([0, 97, 115, 109]), hash: 'k'.repeat(64) }),
+    async compile() {
+      compilations++
+      return { rules: rules(), declarationRules: { autor: true }, rulesHash: RULES_HASH }
+    },
+    openRoom: async () => {
+      log.push('open')
+      return fakeRoom(log, live)
+    },
+    createExecution: (async (options: { slot: PlayerSlot }) =>
+      fakeExecution(options.slot, live)) as unknown as LabSessionDeps['createExecution'],
+    async mount(slot) {
+      mounted.push(slot)
+    },
+    unmount() {
+      log.push('unmount')
+    },
+    parentOrigin: 'http://localhost',
+    onChange: (state) => states.push(state),
+    ...overrides,
+  }
+  const session = createLabSession(deps)
+  return {
+    session,
+    log,
+    live,
+    mounted,
+    states,
+    project,
+    compilations: () => compilations,
+    edit(next: typeof project | null) {
+      current = next
+      for (const listener of listeners) listener()
+    },
+  }
+}
+
+describe('laboratório do Multiplayer: sessão do editor', () => {
+  test('abre a sala uma vez, com as quatro vagas, e monta os quatro documentos', async () => {
+    const h = harness()
+    await h.session.start()
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.compilations()).toBe(1)
+    expect(h.log).toEqual(['open', 'join 1', 'join 2', 'join 3', 'join 4', 'start'])
+    expect(h.mounted).toEqual([1, 2, 3, 4])
+    expect(h.live.size).toBe(4)
+    await h.session.stop()
+    expect(h.session.state.phase).toBe('stopped')
+    expect(h.live.size).toBe(0)
+    expect(h.log.slice(-2)).toEqual(['unmount', 'dispose'])
+  })
+
+  test('mudar o código durante a partida encerra tudo e explica', async () => {
+    const h = harness()
+    await h.session.start()
+    const edited = structuredClone(h.project)
+    edited.files['script.js'] += '\n// mudou'
+    h.edit(edited)
+    await Bun.sleep(0)
+    await Bun.sleep(0)
+    expect(h.session.state.phase).toBe('failed')
+    expect(h.session.state.problem?.code).toBe('changed')
+    expect(h.live.size).toBe(0)
+    expect(h.log).toContain('dispose')
+  })
+
+  test('mudar só a data não encerra; trocar de projeto encerra', async () => {
+    const h = harness()
+    await h.session.start()
+    h.edit({ ...structuredClone(h.project), updatedAt: h.project.updatedAt + 5000 })
+    await Bun.sleep(0)
+    expect(h.session.state.phase).toBe('playing')
+    h.edit({ ...structuredClone(h.project), id: 'outro-projeto' })
+    await Bun.sleep(0)
+    await Bun.sleep(0)
+    expect(h.session.state.problem?.code).toBe('changed')
+    expect(h.live.size).toBe(0)
+  })
+
+  test('recomeçar revoga pela sala, monta de novo e não recompila', async () => {
+    const h = harness()
+    await h.session.start()
+    const before = [...h.live]
+    await h.session.restart()
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.compilations()).toBe(1)
+    expect(h.log).toContain('reset')
+    expect(before.every((run) => run.signal.aborted)).toBe(true)
+    expect(h.mounted).toEqual([1, 2, 3, 4, 1, 2, 3, 4])
+    expect(h.live.size).toBe(4)
+    await h.session.stop()
+  })
+
+  test('pausar e continuar passam pela sala', async () => {
+    const h = harness()
+    await h.session.start()
+    await h.session.pause()
+    expect(h.session.state.phase).toBe('paused')
+    await h.session.resume()
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.log.filter((line) => line === 'pause' || line === 'resume')).toEqual([
+      'pause',
+      'resume',
+    ])
+    await h.session.stop()
+  })
+
+  test('regras com problema não abrem a sala', async () => {
+    const h = harness({
+      async compile() {
+        throw new LabProblem('rules', 'Bloco de regra sem jogador.')
+      },
+    })
+    await h.session.start()
+    expect(h.session.state.phase).toBe('failed')
+    expect(h.session.state.problem?.code).toBe('rules')
+    expect(h.log).not.toContain('open')
+    expect(h.mounted).toEqual([])
+  })
+
+  test('projeto que não salvou e prévia ainda carregando dizem por quê', async () => {
+    const unsaved = harness({ factory: () => async () => ({ unavailable: 'unsaved' }) })
+    await unsaved.session.start()
+    expect(unsaved.session.state.problem?.code).toBe('unsaved')
+    const loading = harness({ factory: () => null })
+    await loading.session.start()
+    expect(loading.session.state.problem?.code).toBe('loading')
+  })
+
+  test('hash de regras divergente na sala é recusado', async () => {
+    const live = new Set<FakeExecution>()
+    const h = harness({
+      createExecution: (async (options: { slot: PlayerSlot }) =>
+        fakeExecution(options.slot, live, 'b'.repeat(64))) as never,
+    })
+    await h.session.start()
+    expect(h.session.state.problem?.code).toBe('failed')
+    expect(live.size).toBe(0)
+    expect(h.log).toContain('dispose')
+  })
+
+  test('kernel recusado não abre a sala', async () => {
+    const h = harness({
+      loadKernel: async () => {
+        throw new LabProblem('kernel', 'hash diferente')
+      },
+    })
+    await h.session.start()
+    expect(h.session.state.problem?.code).toBe('kernel')
+    expect(h.log).not.toContain('open')
+    expect(h.mounted).toEqual([])
+  })
+})

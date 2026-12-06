@@ -58,6 +58,28 @@ const ptBR = {
   'action.accepted': 'aceita',
   'action.refused': 'recusada',
   minimum: 'Precisa de pelo menos {n} jogadores.',
+  'lab.title': 'Testar com quatro jogadores',
+  'lab.intro':
+    'Abre quatro telas do jogo salvo, cada uma com um jogador. Tudo roda neste computador.',
+  'lab.team': 'Só a equipe vê este teste enquanto o Multiplayer está em construção.',
+  'lab.open': 'Abrir as quatro telas',
+  'lab.preparing': 'Preparando as quatro telas…',
+  'lab.restarting': 'Recomeçando a partida…',
+  'lab.stopped': 'Partida encerrada.',
+  'lab.details': 'Detalhes',
+  'lab.screen': 'Tela do Jogador {n}',
+  'lab.problem.not-installed':
+    'Adicione o Multiplayer ao projeto para testar com quatro jogadores.',
+  'lab.problem.python': 'Os jogos em Python ainda não abrem as quatro telas no editor.',
+  'lab.problem.engine':
+    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D.',
+  'lab.problem.kernel': 'Não deu para carregar o motor do Multiplayer. Seu projeto foi preservado.',
+  'lab.problem.rules': 'As regras do Multiplayer têm um problema. Confira os blocos de regra.',
+  'lab.problem.unsaved':
+    'Não deu para salvar o projeto antes do teste. Seu projeto foi preservado.',
+  'lab.problem.loading': 'O jogo ainda está carregando. Tente de novo em instantes.',
+  'lab.problem.changed': 'O projeto mudou. Abra as quatro telas de novo para testar a versão nova.',
+  'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
 } as const
 
 export type SimulatorCopyKey = keyof typeof ptBR
@@ -115,6 +137,27 @@ const en: Record<SimulatorCopyKey, string> = {
   'action.accepted': 'accepted',
   'action.refused': 'refused',
   minimum: 'Needs at least {n} players.',
+  'lab.title': 'Test with four players',
+  'lab.intro':
+    'Opens four screens of the saved game, one per player. Everything runs on this computer.',
+  'lab.team': 'Only the team sees this test while Multiplayer is being built.',
+  'lab.open': 'Open the four screens',
+  'lab.preparing': 'Getting the four screens ready…',
+  'lab.restarting': 'Restarting the match…',
+  'lab.stopped': 'Match closed.',
+  'lab.details': 'Details',
+  'lab.screen': 'Player {n} screen',
+  'lab.problem.not-installed': 'Add Multiplayer to the project to test with four players.',
+  'lab.problem.python': 'Python games do not open the four screens in the editor yet.',
+  'lab.problem.engine':
+    'This kind of game does not open the four screens in the editor yet. For now, only 2D Game.',
+  'lab.problem.kernel': 'Could not load the Multiplayer engine. Your project was kept.',
+  'lab.problem.rules': 'The Multiplayer rules have a problem. Check the rule blocks.',
+  'lab.problem.unsaved': 'Could not save the project before the test. Your project was kept.',
+  'lab.problem.loading': 'The game is still loading. Try again in a moment.',
+  'lab.problem.changed':
+    'The project changed. Open the four screens again to test the new version.',
+  'lab.problem.failed': 'The test match stopped. Your project was kept.',
 }
 
 const dictionaries: Record<SimulatorLocale, Record<SimulatorCopyKey, string>> = {

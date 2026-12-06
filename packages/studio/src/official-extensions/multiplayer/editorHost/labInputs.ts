@@ -1,0 +1,167 @@
+/**
+ * Insumos do laboratório do Multiplayer no editor (Etapa 2, decisão de 06/12/2026): o kernel
+ * versionado no repositório, o descritor do motor que a prévia de fato roda, a aparência das
+ * réplicas tirada das regras compiladas e a chave das fontes que entram na compilação.
+ *
+ * Tudo aqui é transitório: nada vai para o documento do projeto nem para o armazenamento.
+ * Este módulo só é baixado quando a equipe abre a aba "Quatro jogadores".
+ */
+import type { EngineDescriptor, RulesArtifact } from '@sistemazero/core/multiplayer'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
+import { sha256Hex } from '@sistemazero/core/security/sha256'
+import {
+  COMMITTED_KERNEL_HASH,
+  COMMITTED_KERNEL_PUBLIC_PATH,
+} from '@sistemazero/multiplayer-sim/committed-kernel'
+import { findExtension } from '../../index'
+import type { Game2dReplicaAppearance } from '../adapters/game2dRuntimeBridge'
+
+/** Motivos pelos quais o laboratório não abre, cada um com a sua frase em `panelCopy`. */
+export type LabProblemCode =
+  | 'not-installed'
+  | 'python'
+  | 'engine'
+  | 'kernel'
+  | 'rules'
+  | 'unsaved'
+  | 'loading'
+  | 'changed'
+  | 'failed'
+
+export class LabProblem extends Error {
+  constructor(
+    readonly code: LabProblemCode,
+    /** Detalhe técnico: vai para o console e para "Detalhes", nunca no lugar da frase. */
+    readonly detail?: string,
+  ) {
+    super(detail ? `${code}: ${detail}` : code)
+  }
+}
+
+/** O motor que já abre as quatro telas no editor. Os outros entram na Etapa 3. */
+export type LabEngineId = 'game-2d'
+
+export type LabSupport =
+  | { readonly ok: true; readonly engineId: LabEngineId }
+  | { readonly ok: false; readonly code: 'not-installed' | 'python' | 'engine' }
+
+/** Decide pelo projeto aberto, sem compilar: só JavaScript clássico com o Jogo 2D, por enquanto. */
+export function labSupport(project: {
+  readonly kind?: string
+  readonly programmingLanguage?: string
+  readonly installedExtensions?: readonly { readonly id: string }[]
+}): LabSupport {
+  const ids = (project.installedExtensions ?? []).map((e) => e.id)
+  if (!ids.includes('multiplayer')) return { ok: false, code: 'not-installed' }
+  if (project.programmingLanguage === 'python') return { ok: false, code: 'python' }
+  const roles = inspectExtensionRoles(ids)
+  if (project.kind === 'pro' || !roles.ok || roles.primaryId !== 'game-2d')
+    return { ok: false, code: 'engine' }
+  return { ok: true, engineId: 'game-2d' }
+}
+
+/**
+ * Só os campos que viram fonte da compilação. Datas, revisão local e marcas de "sujo" ficam de
+ * fora: mudar só elas não invalida a partida.
+ */
+export function labSourceKey(project: {
+  readonly files: unknown
+  readonly extraFiles?: unknown
+  readonly assets?: unknown
+  readonly installedExtensions?: unknown
+  readonly runtime?: unknown
+  readonly kind?: unknown
+  readonly programmingLanguage?: unknown
+}): string {
+  return JSON.stringify({
+    files: project.files,
+    extraFiles: project.extraFiles ?? [],
+    assets: project.assets ?? [],
+    installedExtensions: project.installedExtensions ?? [],
+    runtime: project.runtime,
+    kind: project.kind,
+    programmingLanguage: project.programmingLanguage,
+  })
+}
+
+/**
+ * O kernel qualificado, servido pelo app em `/multiplayer/` (copiado no build) e conferido aqui
+ * pelo hash antes de qualquer sala abrir. Um arquivo diferente do qualificado nunca roda.
+ */
+export async function loadCommittedKernel(
+  fetcher: (url: string, init: RequestInit) => Promise<Response> = (url, init) => fetch(url, init),
+  signal?: AbortSignal,
+): Promise<{ bytes: Uint8Array; hash: string }> {
+  let response: Response
+  try {
+    response = await fetcher(COMMITTED_KERNEL_PUBLIC_PATH, { signal, credentials: 'same-origin' })
+  } catch (error) {
+    signal?.throwIfAborted()
+    throw new LabProblem('kernel', String(error))
+  }
+  if (!response.ok) throw new LabProblem('kernel', `HTTP ${response.status}`)
+  const bytes = new Uint8Array(await response.arrayBuffer())
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes.slice()))
+  const hash = Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')
+  if (hash !== COMMITTED_KERNEL_HASH)
+    throw new LabProblem('kernel', 'O arquivo recebido não é o kernel qualificado.')
+  return { bytes, hash }
+}
+
+/**
+ * O descritor do motor que a prévia injeta: a versão que o projeto declara instalada (a prévia
+ * roda o runtime atual para qualquer versão instalada) e o hash do runtime completo do motor (a
+ * variante padrão de `loadBootstrapScript`). Ainda não é o inventário aprovado da publicação
+ * (MP-26/27); serve à sala local e nunca sai do navegador.
+ */
+export async function labEngineDescriptor(
+  engineId: LabEngineId,
+  installedVersion: string,
+): Promise<EngineDescriptor> {
+  const extension = findExtension(engineId)
+  if (!extension) throw new LabProblem('engine', `Motor ${engineId} fora do catálogo.`)
+  const runtime = extension.runtime
+  const script = runtime.loadBootstrapScript
+    ? await runtime.loadBootstrapScript()
+    : runtime.bootstrapScript
+  if (!script) throw new LabProblem('engine', `Motor ${engineId} sem runtime.`)
+  return {
+    engineId,
+    language: 'javascript',
+    engineVersion: installedVersion,
+    adapterVersion: MULTIPLAYER_AUTHORING_VERSION,
+    engineHash: sha256Hex(new TextEncoder().encode(script)),
+    protocolVersion: 1,
+  }
+}
+
+const DEFAULT_SIZE = 16
+const LAB_COLORS = { world: '#fbbf24', player: '#38bdf8', own: '#facc15' } as const
+
+/**
+ * Aparência das réplicas pelo catálogo de entidades das regras compiladas (a mesma leitura das
+ * formas da ponte do Pygame Zero): o tamanho vem do primeiro colisor; a cor separa mundo,
+ * outros jogadores e o próprio jogador. Nunca vem da partida nem de outro jogador.
+ */
+export function labAppearance(rules: RulesArtifact): Game2dReplicaAppearance[] {
+  const assets = new Map(rules.assets.map((asset) => [asset.id, asset]))
+  return rules.entities.map((entity) => {
+    const asset = entity.colliders[0] ? assets.get(entity.colliders[0].assetId) : undefined
+    let w = DEFAULT_SIZE
+    let h = DEFAULT_SIZE
+    if (asset?.kind === 'box' && asset.halfExtents[0] > 0 && asset.halfExtents[1] > 0) {
+      w = asset.halfExtents[0] * 2
+      h = asset.halfExtents[1] * 2
+    } else if (asset?.kind === 'sphere' && asset.radius > 0) {
+      w = asset.radius * 2
+      h = w
+    } else if (asset?.kind === 'capsule' && asset.radius > 0) {
+      w = asset.radius * 2
+      h = (asset.halfHeight + asset.radius) * 2
+    }
+    return entity.owner === 'player'
+      ? { w, h, color: LAB_COLORS.player, ownColor: LAB_COLORS.own }
+      : { w, h, color: LAB_COLORS.world }
+  })
+}

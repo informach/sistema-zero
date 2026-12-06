@@ -1,0 +1,46 @@
+import { describe, expect, test } from 'bun:test'
+import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
+import { familyProject } from '../../../../tests/multiplayer/fixtures'
+import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
+import { compileForLab } from './labCompile'
+import { LabProblem } from './labInputs'
+
+describe('laboratório do Multiplayer: compilação no editor', () => {
+  test('compila o projeto salvo do Jogo 2D com o kernel versionado', async () => {
+    const project = await prepareEditableStudioProject(familyProject('cooperative', 'game-2d'))
+    const compiled = await compileForLab(
+      project,
+      COMMITTED_KERNEL_HASH,
+      new AbortController().signal,
+    )
+    expect(compiled.rulesHash).toMatch(/^[a-f0-9]{64}$/)
+    expect(compiled.rules.entities.length).toBeGreaterThan(0)
+    expect(compiled.declarationRules).toBeTruthy()
+  })
+
+  test('regras quebradas viram um problema de regras, com o detalhe do compilador', async () => {
+    const project = familyProject('cooperative', 'game-2d')
+    // Regra declarada por um apelido: o compilador recusa (ver compiler.test.ts).
+    project.files['script.js'] =
+      `const declare = mp.rules.action;\n${project.files['script.js']}\ndeclare({});`
+    const prepared = await prepareEditableStudioProject(project)
+    const problem = await compileForLab(
+      prepared,
+      COMMITTED_KERNEL_HASH,
+      new AbortController().signal,
+    ).catch((error) => error)
+    expect(problem).toBeInstanceOf(LabProblem)
+    expect((problem as LabProblem).code).toBe('rules')
+    expect((problem as LabProblem).detail?.length).toBeGreaterThan(0)
+  })
+
+  test('outro motor é recusado antes de compilar', async () => {
+    const project = await prepareEditableStudioProject(familyProject('cooperative', 'game-3d'))
+    const problem = await compileForLab(
+      project,
+      COMMITTED_KERNEL_HASH,
+      new AbortController().signal,
+    ).catch((error) => error)
+    expect((problem as LabProblem).code).toBe('engine')
+  })
+})

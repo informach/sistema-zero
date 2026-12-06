@@ -1,4 +1,4 @@
-import { realpathSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
@@ -10,6 +10,10 @@ import {
   CLASSIC_SHELL_PATH,
   classicShellHeaders,
 } from '../../core/src/studio/classic-shell'
+import {
+  COMMITTED_KERNEL_FILE,
+  COMMITTED_KERNEL_PUBLIC_PATH,
+} from '../../multiplayer-sim/src/committedKernel'
 
 // Dev server LOCAL do package (não deployado). Adaptado do vite.config do repo
 // de origem (sistema-zero-studio/apps/studio): mantém plugins, optimizeDeps,
@@ -52,9 +56,27 @@ function classicShellRoute(): Plugin {
   }
 }
 
+/**
+ * O kernel versionado do Multiplayer no mesmo caminho em que os apps o servem (`public/multiplayer`,
+ * copiado no build por `multiplayer-sim/scripts/sync-kernel.mjs`). O laboratório confere o hash.
+ */
+function multiplayerKernelRoute(): Plugin {
+  const file = resolve(here, '../../multiplayer-sim/kernel', COMMITTED_KERNEL_FILE)
+  const handle = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    if (req.url?.split('?')[0] !== COMMITTED_KERNEL_PUBLIC_PATH) return next()
+    res.writeHead(200, { 'Content-Type': 'application/wasm', 'Cache-Control': 'no-store' })
+    res.end(readFileSync(file))
+  }
+  return {
+    name: 'sz-multiplayer-kernel',
+    configureServer: (server) => void server.middlewares.use(handle),
+    configurePreviewServer: (server) => void server.middlewares.use(handle),
+  }
+}
+
 export default defineConfig({
   root: here,
-  plugins: [react(), tailwindcss(), classicShellRoute()],
+  plugins: [react(), tailwindcss(), classicShellRoute(), multiplayerKernelRoute()],
   resolve: {
     alias: {
       '@sistemazero/studio/styles.css': r('../src/styles/studio.css'),
