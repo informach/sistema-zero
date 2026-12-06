@@ -67,9 +67,17 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
       viewport: { width: Number(process.env.BOOK_VIEWPORT ?? 1280), height: 800 },
       deviceScaleFactor: Number(process.env.BOOK_DPR ?? 1),
     })
+    const proof: Record<string, unknown> = {
+      policy: process.env.BOOK_POLICY,
+      dpr: process.env.BOOK_DPR,
+      browserVersion: browser.version(),
+      phase: 'opening',
+      complete: false,
+    }
     try {
       const page = await context.newPage()
       const textures: Array<{ num: number; width: number; elapsedMs: number }> = []
+      proof.textures = textures
       page.on('console', (m) => {
         if (m.text().startsWith('BOOK_TEXTURE:')) textures.push(JSON.parse(m.text().slice(13)))
       })
@@ -77,13 +85,37 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
       await page.goto(`${info.project.use.baseURL}/?workspace-lifetime=book`)
       await expect.poll(() => textures.some((t) => t.num === 1), { timeout: 60000 }).toBe(true)
       const firstTextureMs = Date.now() - started
+      proof.firstTextureMs = firstTextureMs
+      proof.phase = 'initial-window'
       await expect.poll(() => textures.length, { timeout: 30000 }).toBeGreaterThanOrEqual(4)
+      const firstWindowMs = Date.now() - started
+      proof.firstWindowMs = firstWindowMs
+      proof.phase = 'idle'
+      let idleFrames: number | null = null
+      if (process.env.BOOK_IDLE_PROBE) {
+        // Finish page uploads and easing before measuring a stationary book.
+        await page.waitForTimeout(3000)
+        const before = await page.evaluate(
+          () => (window as Window & { __bookFrames?: number }).__bookFrames ?? 0,
+        )
+        expect(before).toBeGreaterThan(0)
+        await page.waitForTimeout(1200)
+        const after = await page.evaluate(
+          () => (window as Window & { __bookFrames?: number }).__bookFrames ?? 0,
+        )
+        idleFrames = after - before
+        proof.idleFrames = idleFrames
+        if (process.env.BOOK_POLICY === 'candidate') expect(idleFrames).toBeLessThanOrEqual(2)
+        else expect(idleFrames).toBeGreaterThan(0)
+      }
+      proof.phase = 'turn'
       await page.getByRole('button', { name: 'Próxima página', exact: true }).click()
       await expect(page.getByText(/^2–3 de/)).toBeVisible()
       await page.waitForTimeout(700) // Virada física de 600 ms, somente para a captura visual.
       await page.screenshot({ path: info.outputPath('inline.png'), timeout: 30000 })
       const beforeFullscreen = textures.length
       const highWidth = Math.min(3072, Math.round(2048 * Number(process.env.BOOK_DPR ?? 1)))
+      proof.phase = 'fullscreen'
       await page.getByRole('button', { name: 'Tela cheia', exact: true }).click()
       await expect
         .poll(
@@ -95,6 +127,7 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
         )
         .toBe(true)
       await page.screenshot({ path: info.outputPath('fullscreen.png'), timeout: 30000 })
+      proof.phase = 'reader'
       await page.getByRole('button', { name: 'Sair da tela cheia', exact: true }).click()
       await page.getByRole('button', { name: 'Ler por páginas', exact: true }).click()
       await expect(page.getByRole('button', { name: 'Livro 3D', exact: true })).toHaveAttribute(
@@ -105,13 +138,24 @@ for (let sample = 0; sample < Number(process.env.BOOK_SAMPLES ?? 3); sample++)
         sample,
         policy: process.env.BOOK_POLICY,
         firstTextureMs,
+        firstWindowMs,
+        idleFrames,
         textures,
         dpr: process.env.BOOK_DPR,
         viewport: process.env.BOOK_VIEWPORT,
+        browserVersion: browser.version(),
+        userAgent: await page.evaluate(() => navigator.userAgent),
+        channel: process.env.LESSON_LAYOUT_CHANNEL,
       }
       await writeFile(info.outputPath('book.json'), JSON.stringify(result))
       console.log('BOOK_RESULT', JSON.stringify(result))
+      proof.complete = true
+      proof.phase = 'complete'
     } finally {
+      // Preserve failed baseline phases too; a hung old render loop is a red witness,
+      // never a successful read and never permission to relax the candidate's limits.
+      await writeFile(info.outputPath('book-phases.json'), JSON.stringify(proof))
+      console.log('BOOK_PHASE_RESULT', JSON.stringify(proof))
       await context.close()
     }
   })
