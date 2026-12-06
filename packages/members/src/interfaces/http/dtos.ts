@@ -57,10 +57,17 @@ export const CreationCleanupClaimBody = t.Optional(
   }),
 )
 
+const CLEANUP_REVISION = t.Integer({ minimum: 1, maximum: 2147483647 })
 export const CreationCleanupFailureBody = t.Object({
   error: t.String({ minLength: 1, maxLength: 1000 }),
   attempts: t.Integer({ minimum: 1, maximum: 1000 }),
+  /** A versão da lista de prefixos do apagamento de um sujeito (`subject-erasure`). */
+  revision: t.Optional(CLEANUP_REVISION),
 })
+/** Corpo OPCIONAL da confirmação: só o job `subject-erasure` manda a versão da lista. */
+export const CreationCleanupCompleteBody = t.Optional(
+  t.Object({ revision: t.Optional(CLEANUP_REVISION) }),
+)
 
 export const AccountDeletionFinalizeBody = t.Object({
   accountId: UUID,

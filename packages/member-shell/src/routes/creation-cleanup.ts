@@ -13,13 +13,65 @@ import {
 import { r2DeleteObjectsUgc, r2DeleteUgcPrefixes } from '../server/r2'
 
 interface CleanupJob {
-  scope?: 'pensa' | 'gallery' | 'pinta' | 'studio-seal'
+  scope?: 'pensa' | 'gallery' | 'pinta' | 'studio-seal' | 'subject-erasure'
   id: string
   accountId: string | null
   userIds: string[]
   prefixes: string[]
   objectKeys?: string[]
   attempts: number
+  /** Só no `subject-erasure`: a versão da lista de prefixos, devolvida no complete e no fail. */
+  revision?: number
+}
+
+const uuid = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+const generation = '\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z'
+/**
+ * Virada, peça 1: os prefixos das criações de UM sujeito (`creation_subject_erasures` no Members).
+ * O grupo captura o id do sujeito; todos os prefixos do job têm de ser do mesmo sujeito e do mesmo
+ * tipo. A cópia exata da galeria vale para os dois tipos (o adulto guarda em `creations/<conta>/`).
+ */
+const subjectErasurePrefixShapes: ReadonlyArray<readonly ['learner' | 'adult' | 'both', RegExp]> = [
+  [
+    'learner',
+    new RegExp(
+      `^creations/(${uuid})/(?:(?:studio|pinta|molda|lesson-studio|lesson-pinta|lesson-molda)/)?$`,
+    ),
+  ],
+  ['both', new RegExp(`^creations/(${uuid})/lesson-submissions/${uuid}/${uuid}/${uuid}/$`)],
+  ['learner', new RegExp(`^subject-creations/v1/learner_profile/creations/(${uuid})/$`)],
+  [
+    'learner',
+    new RegExp(`^subject-lesson-creations/v1/learner_profile/${generation}/creations/(${uuid})/$`),
+  ],
+  ['adult', new RegExp(`^creations/adult/(${uuid})/$`)],
+  ['adult', new RegExp(`^subject-creations/v1/adult_account/creations/adult/(${uuid})/$`)],
+  [
+    'adult',
+    new RegExp(
+      `^subject-lesson-creations/v1/adult_account/${generation}/creations/adult/(${uuid})/$`,
+    ),
+  ],
+]
+
+/** Nunca um prefixo largo (`creations/`) nem de outro sujeito: o job inteiro é recusado. */
+function subjectErasurePrefixesValid(prefixes: unknown): prefixes is string[] {
+  if (!Array.isArray(prefixes) || prefixes.length === 0 || prefixes.length > 4096) return false
+  let subject: string | undefined
+  let kind: 'learner' | 'adult' | undefined
+  for (const prefix of prefixes) {
+    if (typeof prefix !== 'string') return false
+    const shape = subjectErasurePrefixShapes.find(([, pattern]) => pattern.test(prefix))
+    const id = shape?.[1].exec(prefix)?.[1]
+    if (!shape || !id) return false
+    subject ??= id
+    if (id !== subject) return false
+    if (shape[0] !== 'both') {
+      kind ??= shape[0]
+      if (kind !== shape[0]) return false
+    }
+  }
+  return true
 }
 
 const pintaObjectKey =
@@ -61,8 +113,9 @@ export function createCreationCleanupWorkerRoutes(deps: {
         }
 
         // A nuvem causal do Pinta vale para todo perfil (23/11/2026): o worker declara sempre que
-        // entende as chaves exatas de `pinta` e de `studio-seal`.
-        const scopes = ['pensa', 'gallery', 'pinta', 'studio-seal']
+        // entende as chaves exatas de `pinta` e de `studio-seal`. `subject-erasure` (virada, peça
+        // 1): os prefixos das criações de um sujeito apagado, sem finalizar a conta.
+        const scopes = ['pensa', 'gallery', 'pinta', 'studio-seal', 'subject-erasure']
         const canonical = await drainCanonicalCreationRetirements({
           gateway: deps.gateway,
           deleteObjects: deps.deleteObjects,
@@ -107,10 +160,35 @@ export function createCreationCleanupWorkerRoutes(deps: {
               { status: 502 },
             )
           }
+          // A versão da lista do apagamento de um sujeito volta no complete e no fail: só ela
+          // confirma. Sem versão válida o job é recusado, e o fail vai sem ela (o Members acha a
+          // linha pelo id e grava o erro).
+          const lease =
+            job.scope === 'subject-erasure' &&
+            typeof job.revision === 'number' &&
+            Number.isSafeInteger(job.revision) &&
+            job.revision >= 1
+              ? { revision: job.revision }
+              : null
           try {
-            if (job.accountId === null && job.scope !== 'gallery')
+            if (
+              job.accountId === null &&
+              job.scope !== 'gallery' &&
+              job.scope !== 'subject-erasure'
+            )
               throw new Error('Origem de limpeza inválida')
-            if (job.scope === 'pinta' || job.scope === 'studio-seal') {
+            if (job.scope === 'subject-erasure') {
+              // Só os prefixos do sujeito: sem conta, sem perfis, sem chaves soltas, sem finalize.
+              if (
+                !lease ||
+                job.accountId !== null ||
+                job.userIds.length !== 0 ||
+                job.objectKeys !== undefined ||
+                !subjectErasurePrefixesValid(job.prefixes)
+              )
+                throw new Error('Job de apagamento do sujeito inválido')
+              await (deps.deletePrefixes ?? r2DeleteUgcPrefixes)(job.prefixes)
+            } else if (job.scope === 'pinta' || job.scope === 'studio-seal') {
               const keyShape = job.scope === 'pinta' ? pintaObjectKey : studioObjectKey
               if (
                 job.prefixes.length !== 0 ||
@@ -136,18 +214,24 @@ export function createCreationCleanupWorkerRoutes(deps: {
               })
               if (finalized.status >= 400) throw new Error(`finalize ${path} ${finalized.status}`)
             }
-            const ack = await deps.gateway.gatewayFetchHmac(
+            const ack = await deps.gateway.gatewayFetchHmac<{ completed?: boolean }>(
               `/members/internal/creation-cleanups/${encodeURIComponent(job.id)}/complete`,
-              { method: 'POST' },
+              lease ? { method: 'POST', body: lease } : { method: 'POST' },
             )
             if (ack.status >= 400) throw new Error(`ack ${ack.status}`)
+            // Versão velha (o apagamento foi repetido com outra lista) ou já fechada por outro
+            // trabalhador: o Members não confirma nada. Não é falha: nada mais a fazer aqui.
+            if (lease && ack.body?.completed === false) continue
             completed += 1
           } catch (error) {
             failed += 1
             const message = error instanceof Error ? error.message : 'Falha desconhecida'
             await deps.gateway.gatewayFetchHmac(
               `/members/internal/creation-cleanups/${encodeURIComponent(job.id)}/fail`,
-              { method: 'POST', body: { error: message, attempts: job.attempts } },
+              {
+                method: 'POST',
+                body: { error: message, attempts: job.attempts, ...(lease ?? {}) },
+              },
             )
           }
         }

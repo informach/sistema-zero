@@ -65,8 +65,8 @@ describe('worker durável de limpeza das criações', () => {
     // Todo claim DECLARA que este worker entende a limpeza de plano: sem isso o members
     // nunca entrega job de plano (um worker antigo finalizaria a conta da família).
     expect(claimBodies).toEqual([
-      { scopes: ['pensa', 'gallery', 'pinta', 'studio-seal'] },
-      { scopes: ['pensa', 'gallery', 'pinta', 'studio-seal'] },
+      { scopes: ['pensa', 'gallery', 'pinta', 'studio-seal', 'subject-erasure'] },
+      { scopes: ['pensa', 'gallery', 'pinta', 'studio-seal', 'subject-erasure'] },
     ])
   })
   test('recusa chamada sem o bearer do scheduler', async () => {
@@ -308,10 +308,152 @@ test.each([
     },
   }).creationCleanupWorker
   expect((await route.POST(request())).status).toBe(200)
-  expect(claimBodies[0]).toEqual({ scopes: ['pensa', 'gallery', 'pinta', 'studio-seal'] })
+  expect(claimBodies[0]).toEqual({
+    scopes: ['pensa', 'gallery', 'pinta', 'studio-seal', 'subject-erasure'],
+  })
   const exact = shape === 'exact'
   expect(deleted).toEqual(exact ? [keys] : [])
   expect(paths.includes('/members/internal/creation-cleanups/pinta-unit/complete')).toBe(exact)
   expect(paths.includes('/members/internal/creation-cleanups/pinta-unit/fail')).toBe(!exact)
   expect(paths.some((path) => path.includes('account-deletion'))).toBe(false)
+})
+
+// Virada, peça 1: o apagamento das criações de UM sujeito agenda só prefixos daquele sujeito. O
+// worker apaga e confirma com a versão da lista, nunca finaliza a conta; um prefixo largo ou de
+// outro sujeito vira falha; o ack de uma versão velha (lista mudou) não conta nem vira falha.
+const P = '11111111-1111-4111-8111-111111111111'
+const OTHER = '33333333-3333-4333-8333-333333333333'
+const REVISION = 3
+const COPY = `creations/${P}/lesson-submissions/44444444-4444-4444-8444-444444444444/55555555-5555-4555-8555-555555555555/66666666-6666-4666-8666-666666666666/`
+
+async function runErasureJob(job: Record<string, unknown>, ack: unknown = { completed: true }) {
+  const calls: { path: string; body?: unknown }[] = []
+  const deleted: (readonly string[])[] = []
+  let claimed = false
+  const gateway = {
+    async gatewayFetchHmac(path: string, options?: { body?: unknown }) {
+      if (
+        path === '/members/internal/creation-retirements/claim' ||
+        path === '/members/internal/activity-demo-private/claim' ||
+        path === '/members/internal/activity-attempt-objects/claim' ||
+        path === '/hub/internal/learner-attachment-cleanups/claim' ||
+        path === '/hub/internal/attachment-object-cleanups/claim'
+      )
+        return { status: 204, body: null }
+      calls.push({ path, body: options?.body })
+      if (path.endsWith('/complete')) return { status: 200, body: ack }
+      if (!path.endsWith('/claim')) return { status: 200, body: {} }
+      if (claimed) return { status: 204, body: null }
+      claimed = true
+      return { status: 200, body: { job: { id: 'erasure', scope: 'subject-erasure', ...job } } }
+    },
+  } as unknown as GatewayModule
+  const route = createCreationCleanupWorkerRoutes({
+    gateway,
+    deletePrefixes: async (list) => {
+      deleted.push(list)
+    },
+    deleteObjects: async () => {
+      throw new Error('A prova não entrega chaves soltas')
+    },
+  }).creationCleanupWorker
+  const response = await route.POST(request())
+  return {
+    status: response.status,
+    json: (await response.json()) as { completed: number; failed: number },
+    calls,
+    paths: calls.map((call) => call.path),
+    deleted,
+  }
+}
+
+test.each([
+  [
+    'whole',
+    [
+      `creations/${P}/`,
+      `subject-creations/v1/learner_profile/creations/${P}/`,
+      `subject-lesson-creations/v1/learner_profile/2026-11-01T12:00:00.123456Z/creations/${P}/`,
+    ],
+    true,
+  ],
+  ['kids-tools-only', [COPY, `creations/${P}/lesson-pinta/`, `creations/${P}/studio/`], true],
+  [
+    'adult',
+    [COPY, `creations/adult/${P}/`, `subject-creations/v1/adult_account/creations/adult/${P}/`],
+    true,
+  ],
+  ['too-wide', ['creations/'], false],
+  [
+    'other-subject',
+    [`creations/${P}/`, `subject-creations/v1/learner_profile/creations/${OTHER}/`],
+    false,
+  ],
+  ['mixed-kinds', [`creations/${P}/`, `creations/adult/${P}/`], false],
+  ['all-submissions', [`creations/${P}/lesson-submissions/`], false],
+  ['empty', [], false],
+] as const)('subject erasure deletes only that subject prefixes, without finalize (%s)', async (_shape, prefixes, valid) => {
+  const run = await runErasureJob({
+    accountId: null,
+    attempts: 1,
+    userIds: [],
+    prefixes,
+    revision: REVISION,
+  })
+  expect(run.status).toBe(200)
+  expect(run.deleted).toEqual(valid ? [prefixes] : [])
+  const complete = run.calls.find(
+    (call) => call.path === '/members/internal/creation-cleanups/erasure/complete',
+  )
+  const fail = run.calls.find(
+    (call) => call.path === '/members/internal/creation-cleanups/erasure/fail',
+  )
+  // A versão da lista volta no complete e no fail.
+  expect(complete?.body ?? null).toEqual(valid ? { revision: REVISION } : null)
+  expect(fail?.body ?? null).toEqual(
+    valid
+      ? null
+      : { error: 'Job de apagamento do sujeito inválido', attempts: 1, revision: REVISION },
+  )
+  expect(run.paths.some((path) => path.includes('account-deletion'))).toBe(false)
+})
+
+test.each([
+  ['with an account', { accountId: P, userIds: [], revision: REVISION }, true],
+  ['with profiles', { accountId: null, userIds: [P], revision: REVISION }, true],
+  ['without the revision', { accountId: null, userIds: [] }, false],
+  ['with a malformed revision', { accountId: null, userIds: [], revision: 'três' }, false],
+  ['with a zero revision', { accountId: null, userIds: [], revision: 0 }, false],
+] as const)('subject erasure job %s is refused before any deletion', async (_shape, fields, withRevision) => {
+  const run = await runErasureJob({ ...fields, attempts: 2, prefixes: [`creations/${P}/`] })
+  expect(run.deleted).toEqual([])
+  expect(run.paths).not.toContain('/members/internal/creation-cleanups/erasure/complete')
+  // O fail sempre chega à fila do apagamento: com a versão válida, ou sem ela (pelo id).
+  const fail = run.calls.find(
+    (call) => call.path === '/members/internal/creation-cleanups/erasure/fail',
+  )
+  expect(fail?.body).toEqual({
+    error: 'Job de apagamento do sujeito inválido',
+    attempts: 2,
+    ...(withRevision ? { revision: REVISION } : {}),
+  })
+  expect(run.paths.some((path) => path.includes('account-deletion'))).toBe(false)
+})
+
+test('a stale subject erasure ack (revision replaced or already done) is a no-op, not a failure', async () => {
+  const run = await runErasureJob(
+    {
+      accountId: null,
+      attempts: 1,
+      userIds: [],
+      prefixes: [`creations/${P}/`],
+      revision: REVISION,
+    },
+    { completed: false },
+  )
+  expect(run.status).toBe(200)
+  expect(run.json.completed).toBe(0)
+  expect(run.json.failed).toBe(0)
+  expect(run.deleted).toEqual([[`creations/${P}/`]])
+  expect(run.paths).not.toContain('/members/internal/creation-cleanups/erasure/fail')
 })

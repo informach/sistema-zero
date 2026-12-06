@@ -1,7 +1,12 @@
 import { Elysia } from 'elysia'
 import type { CreationCleanupService } from '../../../application/admin/creation-cleanup/creation-cleanup.service'
 import { assertInternalCaller } from '../auth'
-import { CreationCleanupClaimBody, CreationCleanupFailureBody, IdParams } from '../dtos'
+import {
+  CreationCleanupClaimBody,
+  CreationCleanupCompleteBody,
+  CreationCleanupFailureBody,
+  IdParams,
+} from '../dtos'
 
 /** Endpoints S2S consumidos pelo worker do member-shell (autenticado via gateway HMAC). */
 export function creationCleanupRoutes(deps: {
@@ -28,13 +33,16 @@ export function creationCleanupRoutes(deps: {
     )
     .post(
       '/:id/complete',
-      async ({ params }) => ({ completed: await deps.cleanup.complete(params.id) }),
-      { params: IdParams },
+      // `{ revision }` só no apagamento de um sujeito: a versão velha não confirma (`false`).
+      async ({ params, body }) => ({
+        completed: await deps.cleanup.complete(params.id, body?.revision),
+      }),
+      { params: IdParams, body: CreationCleanupCompleteBody },
     )
     .post(
       '/:id/fail',
       async ({ params, body }) => ({
-        released: await deps.cleanup.fail(params.id, body.error, body.attempts),
+        released: await deps.cleanup.fail(params.id, body.error, body.attempts, body.revision),
       }),
       { params: IdParams, body: CreationCleanupFailureBody },
     )

@@ -1,15 +1,22 @@
-import type {
-  InstitutionalLearnerStorageIdentity,
-  LearningStorageIdentity,
-} from '@sistemazero/core/learning-identity'
 import { sql } from 'drizzle-orm'
 import type { Database } from './db'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+/**
+ * Só o que a ordem das travas usa: o tipo, o id e o criador. Aceita `LearningStorageIdentity`,
+ * `InstitutionalLearnerStorageIdentity` e o sujeito do apagamento das criações (peça 1).
+ */
+type LockableCreationSubject =
+  | { readonly kind: 'adult_account'; readonly accountId: string }
+  | {
+      readonly kind: 'learner_profile'
+      readonly profileId: string
+      readonly creatorAccountSnapshotId: string | null
+    }
 /** Ordem única A → perfil → quota. Não concede acesso, materializa perfil ou ignora sua remoção. */
 export async function lockCanonicalSubject(
   tx: Tx,
-  identity: LearningStorageIdentity | InstitutionalLearnerStorageIdentity,
+  identity: LockableCreationSubject,
   beforeSql: () => Promise<void> = async () => {},
 ) {
   const id = identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
