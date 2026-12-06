@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/core
 
+## D3 do Sistema Zero Escola (06/12/2026)
+
+- `institutions/school-teaching.ts`: `schoolLessonGalleryWorks(blocks, tool)` (os editores da aula da
+  ferramenta da galeria, fora da galeria; o Molda nunca) e `schoolTabletCompletion`, em que a galeria
+  obrigatória só fecha sem trabalhos da aula para o mínimo dela ou com `lessonDrafts: 'closed'`.
+- `learning/gallery-delivery.ts`: `SchoolLessonGalleryDeliveryInputSchema` (cada `itemId` é o id de um
+  bloco da aula), `SchoolLessonGalleryVerifiedSchema` e `galleryCopyItemPrefix` (a mesma pasta da
+  galeria da conta). Nada em `core/src/studio`: o perfil de validação do studio-runtime não muda.
+  Teste: `tests/institution-school-tablet-completion.test.ts`.
+
 ## C2b do Sistema Zero Escola (05/12/2026)
 
 - `studio/runtime-authorization.ts`: terceiro ator da decisão da aula, `school_tablet_session_v1`

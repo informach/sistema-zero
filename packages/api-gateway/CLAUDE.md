@@ -1,5 +1,13 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A galeria da aula na escola (06/12/2026, Sistema Zero Escola D3)
+
+`members-internal-school-lesson-delivery-gallery-{prepare,commit}` e
+`members-internal-school-origin-lesson-delivery-gallery-{prepare,commit}`
+(`SCHOOL_LESSON_DELIVERY_KINDS` em `school-lesson-creations-routes.ts`): as mesmas guardas da entrega
+do Pinta (só HMAC do `member-shell`, limite por perfil do corpo, 55 s no confirmar). Nenhuma sessão do
+Kids alcança. Testes: `school-lesson-creations-routes` e `school-origin-lesson-deliveries-routes`.
+
 ## O mural da escola (06/12/2026, Sistema Zero Escola C4)
 
 `src/infrastructure/config/school-wall-routes.ts`, incluído em `institutions-routes.ts`: as cinco

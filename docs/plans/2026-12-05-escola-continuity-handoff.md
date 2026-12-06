@@ -344,6 +344,20 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
      Kids); as vagas de arte no mural; tirar do mural vale no reinício do Python em até 5 minutos;
      a implantação (Members e borda antes do Kids e do Escola; o Worker do studio-runtime com o
      perfil novo).
+   - **D3 (frente Escola, 06/12):** a galeria da aula no tablet e em casa do perfil que veio da
+     escola escolhe entre os trabalhos DA MESMA AULA (os rascunhos canônicos do C1/C3b dos editores
+     da mesma ferramenta, a régua `schoolLessonGalleryWorks` do core), nunca as criações livres. No
+     Members, `CanonicalGalleryLessonDelivery` (o crachá admite antes da cópia; a casa nunca admite),
+     o gravador canônico e `assertLearningSubmissionSource` pelo contexto de quem entrega; rotas
+     privadas `POST /members/internal/{school-student,school-origin}/lesson-deliveries/gallery/...`
+     e quatro rotas exatas na borda. O BFF confere o plano, copia, lê os bytes de cada cópia e
+     confirma só com o que conferiu. `schoolTabletCompletion`: a galeria obrigatória só fecha sem
+     trabalhos da aula para escolher. A professora vê pela conclusão no P7/P8 e a família pelo
+     Progresso. Sem migration. Detalhes e limites na seção D3.
+   - **Ainda em aberto do D3:** o Molda não entra na galeria (ela só recebe Estúdio ou Pinta); o
+     visualizador de entregas da equipe no Admin não abre a cópia de um trabalho da aula; o perfil da
+     família no tablet segue sem a galeria até o corte global; a implantação (Members e borda antes
+     do Kids).
 
 ## Onde continuar
 

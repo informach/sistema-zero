@@ -21,6 +21,25 @@ legado (`id`, `name`, `kind`) e `null` só na galeria (desenhada antes, por `Les
 Formato novo de bloco entra aqui pela régua do core, com teste (`tests/lesson-block-content-pinta.test.ts`).
 Fixture de prova usa só forma publicável (o `null` fora da galeria derrubou `escola-casa-browser.mjs`).
 
+## A galeria da aula na escola (06/12/2026, lote D3)
+
+- `server/school-gallery-delivery.ts` (`createSchoolGalleryDelivery`): prepara pelo HMAC, confere o
+  plano contra o pedido e o perfil (cada item é o bloco escolhido na revisão escolhida; as origens
+  derivadas com `schoolLessonObjectKey`, os destinos com `galleryCopyItemPrefix`; em casa, a conta
+  criadora nula), copia, lê os bytes de cada CÓPIA (o documento do Pinta com
+  `readVerifiedPintaLessonGzip`; o manifesto selado, as partes, os materiais, o programa e a
+  impressão do Estúdio) e confirma só com o que conferiu (`verified`). Sem resposta do confirmar,
+  503 `GALLERY_DELIVERY_UNCERTAIN`. Nenhum endereço assinado sai do BFF.
+- Tablet: `POST .../gallery-delivery` em `routes/school-learning.ts` vai a esse módulo (o 403 saiu).
+  Casa: `routes/school-origin-gallery-delivery.ts` (`/api/aulas/:aula/entregas/galeria/:bloco` no
+  Kids), só a sessão do perfil, com `x-sz-session` e `x-sz-viewer`.
+- Player: `lessonGallery` no contexto troca a galeria de sempre por
+  `components/lesson-gallery-works.tsx`, que lista os trabalhos desta aula (`lib/lesson-gallery-works.ts`,
+  a régua do core) pela nuvem `lessonDrafts` (`peek`, depois de `withSavedDrafts`), sem o recado.
+  `LessonDraftRemote.name` (opcional) vem do índice da nuvem da escola.
+- Testes: `school-gallery-delivery-bff`, `school-learning-c2b-bff`, `kids-bff-policy` e, no Kids,
+  `school-lesson-gallery`.
+
 ## Python e Pro no mural da escola (06/12/2026, lote D2)
 
 - `server/school-wall-files.ts` abre o Clássico, o Python (versão 3, Clássico e árvore do Pro) e o
@@ -106,7 +125,8 @@ Kids liga quando a leitura da aula do crachá diz `tabletLessonDrafts: 'family_p
   desenho lido e conferido aqui (a página não recebe o perfil para conferir a chave). O modelo da
   professora (`pinta-model`) vai com o `downloadUrl` assinado pelo hash (achado do C2: sem ele o
   bloco do Pinta semeado pelo modelo não abria no tablet).
-- `POST .../gallery-delivery` responde 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF.
+- `POST .../gallery-delivery` respondia 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF (até o
+  D3; agora vai à galeria da aula, ver acima).
 - `routes/studio-python-language.ts`: o principal virou injetável; `createSchoolPythonLanguageRoutes`
   (`/api/escola/python-language*` no Kids) atende só o contexto `lesson`, com a prova da página, e
   `validatePythonAnalysisDecision` confere o ator escolar completo. O `sessionFetch` desvia

@@ -11,6 +11,17 @@ parser do member-shell descarta o bloco e a aula fica sem o editor (CI 476267039
 BFF falso; o caso da página em `school-origin-lesson-player.test.tsx` confere o mesmo GET com as duas
 provas da sessão. Detalhes: `docs/implantacao/escola/README.md`, seção C5.
 
+## A galeria da aula no tablet e em casa (06/12/2026, lote D3)
+
+O tablet passa `lessonGallery` ao player: a galeria escolhe entre os trabalhos desta aula pelo BFF do
+crachá (o caminho de sempre da aula, que o documento desvia). Com o perfil da família no tablet,
+`deliveryUnavailable.gallery` diz que os trabalhos da aula não ficam guardados lá. Em casa,
+`schoolOriginLessonPlayer('canonical')` passa `lessonGallery.url = schoolOriginGalleryDeliveryUrl`
+(atalho `/api/aulas/[lessonId]/entregas/galeria/[blockId]`, `shell.routes.schoolOriginGalleryDelivery`);
+o texto da galeria fica só para `school_origin_preparing`. Provas: `school-lesson-gallery.test.tsx`,
+`school-lesson-player`, `school-origin-lesson-player`, `escola-aula-browser.mjs` (a galeria do tablet
+abre a lista desta aula) e `escola-casa-browser.mjs` (a entrega da galeria pelo BFF de casa).
+
 ## Python e Pro no mural da escola (06/12/2026, lote D2)
 
 O K5 usa o player do member-shell (`SchoolWallPlayer`) com o `runtime`: o Python pede o ambiente a
@@ -57,7 +68,7 @@ admissão) não monta nuvem e mostra o recado do preparo no lugar do editor. Tes
 ## Python, Pinta e o que segue fechado no tablet (05/12/2026, lote C2b)
 
 `school-lesson-player.tsx`: o envio do desenho do Pinta abriu (sem `deliveryUnavailable.pinta`); a
-galeria segue com o texto; `publicationUnavailable` e `enableStudioShare={false}` tiram o mural do
+galeria seguia com o texto (abriu no D3); `publicationUnavailable` e `enableStudioShare={false}` tiram o mural do
 Estúdio. Atalhos novos: `/api/escola/python-language`, `/[id]` e `/[id]/start`
 (`shell.routes.schoolPythonLanguage*`). A prova de navegador `escola-aula-browser.mjs` tem o passo da
 aula com Python (o ambiente pronto pelo BFF do crachá); o fixture responde na página a aula, o

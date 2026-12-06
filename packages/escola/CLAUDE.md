@@ -55,6 +55,13 @@ do hub, com o que mudou, e a lista diz isso em texto (`wallPendingNotes`). Prova
 os casos C4 de `professor-bff` e `professor-paginas` e `tests/mural-turma-browser.mjs` (CI).
 Detalhes: `docs/implantacao/escola/README.md`, seção C4.
 
+## Concluir no tablet com a galeria (lote D3, 06/12/2026)
+
+A galeria da aula abriu no tablet (escolhe entre os trabalhos desta aula). O texto da aula que não
+conclui no tablet (P4 e P7) cita "uma galeria sem trabalhos desta aula para escolher", não mais "a
+entrega pela galeria". A entrega aparece onde a professora já vê a aula: a conclusão no P7 e no P8.
+Provas: `professor-telas-1` e `professor-telas-2`.
+
 ## Concluir no tablet (lote C2b, 05/12/2026)
 
 O texto da aula que não conclui no tablet (P-Jornada e P7) não cita mais o envio do desenho do Pinta:
