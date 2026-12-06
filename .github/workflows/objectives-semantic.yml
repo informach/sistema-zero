@@ -4,7 +4,7 @@ on:
     branches: [feat/objectives-complete-20261206]
     paths:
       - packages/**
-      - scripts/ci/audit-project-objectives.mjs
+      - scripts/ci/audit-project-objectives*.mjs
       - .github/workflows/objectives-semantic.yml
       - docs/aulas-interativas/**
       - docs/desafios-do-jogo/**
@@ -82,7 +82,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /scripts/ci/audit-project-objectives.mjs
+            /scripts/ci/audit-project-objectives*.mjs
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.ts
             /docs/aulas-interativas/**/*.tsx
@@ -94,6 +94,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node --test scripts/ci/audit-project-objectives.test.mjs
       - run: node scripts/ci/audit-project-objectives.mjs . output/objectives-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
