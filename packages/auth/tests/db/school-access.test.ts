@@ -1229,6 +1229,63 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     expect((await reader.read(next)).state).toBe('denied')
   })
 
+  test('revisão final: o crachá de outra escola para um perfil que veio da escola A é recusado', async () => {
+    const reader = new DrizzleSchoolLearningScopeRepository(conn.db, () => new Date())
+    const enterAt = async (
+      institutionId: string,
+      registrationId: string,
+      profileId: string,
+    ): Promise<{
+      purpose: 'school_learning_scope_v1'
+      profileId: string
+      institutionId: string
+      sessionId: string
+    }> => {
+      const issued = await badge(registrationId, institutionId)
+      const session = await service().enter({
+        deviceToken: await tablet(institutionId),
+        code: issued.code,
+      })
+      const claims = await issuer().verifyAccessToken(session.tokens.accessToken)
+      const school = parseKidsSessionClaim(claims?.kids)
+      if (school?.kind !== 'school') throw new Error('Sessão escolar de prova ausente.')
+      expect(claims?.sub).toBe(profileId)
+      return {
+        purpose: 'school_learning_scope_v1',
+        profileId,
+        institutionId,
+        sessionId: school.sessionId,
+      }
+    }
+    // O aluno nasce na escola A; a família assume o perfil.
+    const fromA = await learner()
+    await service().redeemTicket(claimsOf(adult), {
+      code: await ticket(fromA.registrationId),
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    await conn.db
+      .update(profiles)
+      .set({ admissionState: 'ready' })
+      .where(eq(profiles.id, fromA.profileId))
+    // Na escola B, a família liga esse mesmo perfil pelo bilhete de B.
+    const atB = await learner(randomUUID(), SCHOOL_B)
+    expect(
+      await service().redeemTicket(claimsOf(adult), {
+        code: await ticket(atB.registrationId, SCHOOL_B),
+        birthDate: '2016-03-14',
+        mode: 'link_existing',
+        profileId: fromA.profileId,
+      }),
+    ).toEqual({ mode: 'link_existing', profileId: fromA.profileId, replay: false })
+    // Na escola A, a origem segue a de A.
+    const inA = await reader.read(await enterAt(SCHOOL_A, fromA.registrationId, fromA.profileId))
+    expect(inA.state).toBe('resolved')
+    // Na escola B, o crachá abre a sessão, mas a origem escolar do perfil é A: a fonte recusa.
+    const inB = await reader.read(await enterAt(SCHOOL_B, atB.registrationId, fromA.profileId))
+    expect(inB.state).toBe('denied')
+  })
+
   test('C3: a admissão do perfil assumido leva a origem da matrícula; o filho criado pela conta não', async () => {
     const student = await learner()
     await service().redeemTicket(claimsOf(adult), {

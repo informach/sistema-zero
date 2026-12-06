@@ -88,6 +88,12 @@ cursor torto é 400; "Meus" pede `latestPerGame`; só aprovar lê a fonte no Mem
 decisão sai do envio gravado (sem ler o Members de novo). Toda leitura confere as fontes no Members e
 valida as respostas do hub contra a autoridade mandada. Erros em `domain/school-wall.ts`
 (`SchoolWallError`). Sem tabela nova aqui. Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+**Revisão final.** Escola pausada: a equipe tira do mural e recusa ("não aprovar"), mas não aprova
+(`staffScope(..., 'remove')` e `SchoolAccess.teach(..., { whilePaused: true })`, com o vínculo no Auth,
+o convite e as turmas do professor). ⚠️ `wallStudents` não tem teto: a autoridade inteira; o serviço
+divide os autores em lotes de `SCHOOL_WALL_AUTHORS_MAX` (`authorBatches`), junta as páginas na ordem
+do hub (o cursor seguinte é `schoolWallCursorAfter` do último entregue) e soma as contas; decidir manda
+só o autor do envio. Provas: os casos "revisão final" do serviço e de `tests/db/isolation.test.ts`.
 
 ## A aula mandada abre fora da sequência no tablet (05/12/2026, revisão do C2)
 

@@ -80,6 +80,10 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
   (`guardianAuthority.authorize`, a ponte do dono antigo incluída). O Família oferece no bilhete os
   perfis sob guarda com essa permissão, e o serviço das escolas segue a mesma regra na correção da
   matrícula, perguntando a `/auth/internal/guardian-authorization` pela borda (lote F, revisão).
+- **A origem escolar não troca de escola (revisão final):** `DrizzleSchoolLearningScopeRepository`
+  lê a origem pelo `provisional_profile_id` e responde `denied` quando a escola dela não é a do
+  crachá (o perfil de A que a família ligou em B não aprende pelo crachá de B). Prova: o caso
+  "crachá de outra escola" de `tests/db/school-access.test.ts`.
 - **A sessão do crachá nas rotas de perfil:** `gatewayKidsContextFromHeaders` devolve
   `{kind:'school'}`; `profiles.routes.ts` recusa esse contexto em todas as rotas
   (`KIDS_CONTEXT_FORBIDDEN`), porque o `x-auth-user-id` dele é o perfil do aluno, sem conta.

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import {
+  SCHOOL_WALL_AUTHORS_MAX,
   SCHOOL_WALL_PAGE_MAX,
   SCHOOL_WALL_PAGE_SCAN_MAX,
   SCHOOL_WALL_REVIEW_MAX,
@@ -351,6 +352,152 @@ describe('C4: o mural da escola no serviço das escolas', () => {
       wall.decide(A, paula, waiting.id, { ...approve, decision: 'retirar', reason: 'Saiu.' }),
     )
     expect(removed === null ? 'decidiu' : 'recusou').toBe('recusou')
+  })
+
+  test('revisão final: com a escola pausada, a equipe tira do mural e recusa, mas não aprova', async () => {
+    const onWall = post(BRUNO)
+    const waiting = post(ANA, {
+      status: 'esperando',
+      decidedAt: null,
+      decidedByAccountId: null,
+      decidedRole: null,
+    })
+    const other = post(CAIO, {
+      classId: QUINTO_A,
+      status: 'esperando',
+      decidedAt: null,
+      decidedByAccountId: null,
+      decidedRole: null,
+    })
+    world.addSchool(A, { status: 'pausada' })
+    // Os alunos ainda veem e jogam o jogo aprovado na escola pausada.
+    expect((await wall.studentWall(A, CAIO, {})).items.map((i) => i.id)).toContain(onWall.id)
+    // Aprovar continua fechado.
+    expect(
+      code(
+        await failure(
+          wall.decide(A, paula, waiting.id, {
+            decision: 'aprovar',
+            revision: waiting.revision,
+            contentFingerprint: waiting.contentFingerprint,
+          }),
+        ),
+      ),
+    ).toBe('SCHOOL_WALL_PAUSED')
+    expect(gateway.decisions.length).toBe(0)
+    // Tirar do mural e não aprovar valem: a professora na turma dela, com o vínculo no Auth.
+    const removed = await wall.decide(A, paula, onWall.id, {
+      decision: 'retirar',
+      revision: onWall.revision,
+      contentFingerprint: onWall.contentFingerprint,
+      reason: 'Vamos rever este jogo juntos.',
+    })
+    expect(removed.post.state).toBe('retirado')
+    expect(gateway.linkChecks.some((c) => c.userId === PAULA && c.institutionId === A)).toBe(true)
+    const refused = await wall.decide(A, paula, waiting.id, {
+      decision: 'recusar',
+      revision: waiting.revision,
+      contentFingerprint: waiting.contentFingerprint,
+      reason: 'Falta o fim do jogo.',
+    })
+    expect(refused.post.state).toBe('recusado')
+    expect((await wall.studentWall(A, CAIO, {})).items.map((i) => i.id)).not.toContain(onWall.id)
+    // A turma de outra professora continua fora do alcance dela, pausada ou não.
+    expect(
+      await failure(
+        wall.decide(A, paula, other.id, {
+          decision: 'recusar',
+          revision: other.revision,
+          contentFingerprint: other.contentFingerprint,
+          reason: 'Não é da turma.',
+        }),
+      ),
+    ).toBeInstanceOf(SchoolWallError)
+    // O vínculo encerrado no Auth: ninguém tira, nem com a escola pausada.
+    const again = post(DUDA, { classId: SEXTO_A })
+    gateway.revokedLinks.add(`${A}:${RITA}`)
+    expect(
+      (await failure(
+        wall.decide(A, rita, again.id, {
+          decision: 'retirar',
+          revision: again.revision,
+          contentFingerprint: again.contentFingerprint,
+          reason: 'Saiu.',
+        }),
+      )) === null,
+    ).toBe(false)
+    // Encerrada, ninguém decide.
+    expect(gateway.decisions.length).toBe(2)
+    world.addSchool(A, { status: 'encerrada' })
+    expect(
+      (await failure(
+        wall.decide(A, paula, waiting.id, {
+          decision: 'retirar',
+          revision: waiting.revision,
+          contentFingerprint: waiting.contentFingerprint,
+          reason: 'Encerrada.',
+        }),
+      )) === null,
+    ).toBe(false)
+    expect(gateway.decisions.length).toBe(2)
+  })
+
+  test('revisão final: mais alunos que o teto do hub: lotes de autores, o aluno do fim abre o mural e as contas são exatas', async () => {
+    const many = Array.from(
+      { length: 2100 },
+      (_, i) => `21000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
+    )
+    many.forEach((profileId, i) => {
+      world.addStudent(A, {
+        profileId,
+        classId: QUINTO_A,
+        className: '5º ano A',
+        grade: 'ef5',
+        fullName: `Aluno ${String(i).padStart(4, '0')} Silva`,
+      })
+    })
+    const last = many[2099] ?? ''
+    // 30 jogos aprovados, dos dois lados do teto, intercalados no tempo.
+    const approved = Array.from({ length: 30 }, (_, i) =>
+      post(many[i % 2 === 0 ? i : 2099 - i] ?? '', { classId: QUINTO_A }),
+    )
+    const waiting = [2050, 2060, 2070].map((i) =>
+      post(many[i] ?? '', {
+        classId: QUINTO_A,
+        status: 'esperando',
+        decidedAt: null,
+        decidedByAccountId: null,
+        decidedRole: null,
+      }),
+    )
+    // O aluno depois do teto abre o mural e lê todos os jogos, do mais novo ao mais velho, sem
+    // repetir nem pular, pelo "Ver mais".
+    const seen: string[] = []
+    let cursor: string | undefined
+    for (let guard = 0; guard < 10; guard += 1) {
+      const page = await wall.studentWall(A, last, cursor ? { cursor } : {})
+      seen.push(...page.items.map((item) => item.id))
+      cursor = page.nextCursor ?? undefined
+      if (!cursor) break
+    }
+    expect(seen).toEqual([...approved].reverse().map((p) => p.id))
+    // A coordenação conta e revisa todos, também os do fim da lista.
+    expect((await wall.attention(A, rita)).pending).toBe(3)
+    const review = await wall.review(A, rita, {})
+    expect(review.pendingCount).toBe(3)
+    expect(review.pending.map((item) => item.id).sort()).toEqual(waiting.map((p) => p.id).sort())
+    const decided = await wall.decide(A, rita, waiting[2]?.id ?? '', {
+      decision: 'aprovar',
+      revision: 1,
+      contentFingerprint: FP1,
+    })
+    expect(decided.post.state).toBe('no_mural')
+    // Nenhum pedido ao hub passou do teto; a lista foi dividida.
+    const sizes = [...gateway.queries, ...gateway.counts, ...gateway.decisions].map(
+      (q) => q.authors.length,
+    )
+    expect(sizes.every((n) => n > 0 && n <= SCHOOL_WALL_AUTHORS_MAX)).toBe(true)
+    expect(gateway.queries.some((q) => q.authors.includes(last))).toBe(true)
   })
 
   test('a resposta torta do hub (outro autor, outra escola) nunca chega à tela', async () => {

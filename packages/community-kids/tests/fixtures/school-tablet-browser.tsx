@@ -265,6 +265,8 @@ function Screen({ path }: { path: string }) {
                   ],
                   completed: false,
                   completionAvailable: params.get('trava') !== 'sim',
+                  // A aula do farol tem o jogo do Estúdio com a vitrine (revisão final).
+                  sendsToWall: true,
                 }
           }
           // Revisão do C2: a aula trancada pela sequência (a professora não mandou esta aula).

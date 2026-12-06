@@ -7,6 +7,7 @@ import {
   studioContentFingerprint,
 } from '@sistemazero/core/creations'
 import { canonicalLearnerLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { normalizeSchoolWallQuery } from '@sistemazero/core/institutions'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 
@@ -241,6 +242,31 @@ describe('C4: o BFF do mural da escola no tablet', () => {
     const closed = await h.routes.schoolWall.GET(req(''))
     expect(closed.status).toBe(403)
     expect(await closed.json()).toEqual({ error: { code: 'SCHOOL_WALL_CLOSED' } })
+  })
+
+  test('revisão final: a busca longa vai cortada como no serviço, nunca some da consulta', async () => {
+    const h = harness()
+    h.answerTablet(() => ({
+      status: 200,
+      body: {
+        schoolName: 'Escola Ipê Amarelo',
+        canPublish: true,
+        paused: false,
+        view: 'todos',
+        items: [],
+        nextCursor: null,
+      },
+    }))
+    // 130 letras (passa do teto antigo de 120): vai a busca normalizada e cortada em 60.
+    const long = `  farol ${'á'.repeat(122)}  `
+    expect((await h.routes.schoolWall.GET(req(`?q=${encodeURIComponent(long)}`))).status).toBe(200)
+    const sent = (h.tabletCalls.at(-1)?.query as { q?: string } | undefined)?.q
+    expect(sent).toBe(normalizeSchoolWallQuery(long) ?? 'ausente')
+    expect([...(sent ?? '')].length).toBe(60)
+    expect(sent?.startsWith('farol ')).toBe(true)
+    // Só espaços: sem busca.
+    await h.routes.schoolWall.GET(req(`?q=${encodeURIComponent('   ')}`))
+    expect((h.tabletCalls.at(-1)?.query as { q?: string } | undefined)?.q).toBeUndefined()
   })
 
   test('revisão do C4: o "Ver mais" leva o cursor ao serviço e traz o próximo; o torto é 400', async () => {

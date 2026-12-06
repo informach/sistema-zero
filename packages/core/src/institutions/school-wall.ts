@@ -86,7 +86,10 @@ export const SCHOOL_WALL_PAGE_MAX = 24
 export const SCHOOL_WALL_PAGE_SCAN_MAX = 4
 /** Uma página da revisão da professora (cada lista). */
 export const SCHOOL_WALL_REVIEW_MAX = 50
-/** Até quantos autores a autoridade manda ao hub num pedido (a escola inteira cabe). */
+/**
+ * Até quantos autores a autoridade manda ao hub num pedido. Revisão final: a escola pode ter mais;
+ * o serviço das escolas divide a lista em lotes deste tamanho e junta as páginas e as contas.
+ */
 export const SCHOOL_WALL_AUTHORS_MAX = 2000
 /** Até quantas fontes o Members confere de uma vez. */
 export const SCHOOL_WALL_SOURCES_MAX = 100
@@ -132,6 +135,16 @@ export function isSchoolWallState(value: unknown): value is SchoolWallState {
 /** O cursor do mural na forma que o hub grava (ver `SCHOOL_WALL_CURSOR`). */
 export function isSchoolWallCursor(value: unknown): value is string {
   return typeof value === 'string' && SCHOOL_WALL_CURSOR.test(value)
+}
+
+/**
+ * Revisão final: o cursor que aponta logo depois deste envio, na forma do hub (o instante exato e o
+ * id). O serviço das escolas o monta ao juntar as páginas de vários lotes de autores. `null` quando
+ * o envio não tem a forma do hub.
+ */
+export function schoolWallCursorAfter(post: { createdAt: string; id: string }): string | null {
+  const cursor = `${post.createdAt}|${post.id}`
+  return isSchoolWallCursor(cursor) ? cursor : null
 }
 
 /** Uma revisão confirmada: inteiro positivo. */

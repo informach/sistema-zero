@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import {
   ENROLLMENT_AUTHORIZATION_VERSION,
+  SCHOOL_WALL_AUTHORS_MAX,
   type SchoolStaffRole,
   type SchoolStudentLessonAssignmentView,
   schoolWallSegmentGrades,
@@ -5590,4 +5591,44 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     // Quem não é da equipe de C não lê a revisão de C.
     expect(await erroDe(() => wall.review(c.C, d.paula, {}))).toBeInstanceOf(Error)
   })
+
+  test('revisão final: mais alunos que o teto do hub: a lista do mural vem inteira e o hub recebe lotes', async () => {
+    const c = await escolaE4('escola-final-mural-grande')
+    // 2001 alunos ativos no 5º, com perfil, todos depois do "Aluno 1" no alfabeto.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        with regs as (
+          insert into institutions.learner_registrations (institution_id, stable_key, name_key,
+            full_name, birth_date, class_name, status)
+          select ${c.C}, 'ra:fim-' || n, 'nome:zz aluno ' || lpad(n::text, 4, '0') || '|2016-01-01',
+            'Zz Aluno ' || lpad(n::text, 4, '0'), '2016-01-01', '5º ano B', 'matriculada'
+          from generate_series(1, 2001) as n
+          returning id
+        )
+        insert into institutions.class_enrollments (institution_id, class_id, registration_id,
+          status, activated_at, profile_id)
+        select ${c.C}, ${c.quinto.id}, id, 'ativa', now(), gen_random_uuid() from regs`),
+    )
+    const repo = new DrizzleSchoolWallTenantRepository(connection.db, c.C)
+    const segment = await repo.run(null, (tx) =>
+      tx.wallStudents({ grades: schoolWallSegmentGrades('ef5') }),
+    )
+    const students = segment.ok ? segment.value : []
+    // Todos, sem o teto antigo de 2000 (o PERFIL da escola mais os 2001 novos).
+    expect(students.length).toBe(2002)
+    const last = students.at(-1)
+    expect(last?.fullName).toBe('Zz Aluno 2001')
+    // O último do alfabeto abre o mural; o hub nunca recebe mais que o teto num pedido.
+    const gateway = new FakeSchoolWallGateway()
+    const wall = new InstitutionSchoolWallService({
+      tenant: schoolWallTenantFactory(connection.db),
+      gateway,
+      logger: silentLogger,
+    })
+    await wall.studentWall(c.C, last?.profileId ?? '', { view: 'todos' })
+    const sent = gateway.queries.map((q) => q.authors.length)
+    expect(sent.length).toBe(2)
+    expect(sent.every((n) => n <= SCHOOL_WALL_AUTHORS_MAX)).toBe(true)
+    expect(sent.reduce((a, b) => a + b, 0)).toBe(2002)
+  }, 60_000)
 })

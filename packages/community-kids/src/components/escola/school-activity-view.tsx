@@ -19,6 +19,11 @@ export interface SchoolActivityLesson {
   completed: boolean
   /** `false`: a aula pede o que o tablet ainda não alcança (C2) e termina com a professora. */
   completionAvailable: boolean
+  /**
+   * Revisão final: a aula tem um jogo que pode ir ao mural da escola (`schoolLessonSendsToWall`, a
+   * régua do botão do bloco do Estúdio). Só então o K3 diz quem vê pelo mural.
+   */
+  sendsToWall: boolean
 }
 
 type CallState =
@@ -252,9 +257,14 @@ export function SchoolActivityView({
             <h3 id="k3-quem-ve" className="font-bold text-lg">
               Quem vê este trabalho
             </h3>
-            {/* C5: o mural da escola abriu (C4, a aprovação presa à versão do jogo): o texto do K3. */}
+            {/* Revisão final: o jogo aprovado aparece para os colegas da escola (o segmento, como o
+                "Todos" do mural), e a frase só vem quando a aula tem um jogo que vai ao mural. */}
             <p className="text-sm">
-              {`${activity.teacherName ? `A professora ${activity.teacherName}` : 'A sua professora'}. A turma só vê se você mandar para o mural da escola e a professora aprovar.`}
+              {`${activity.teacherName ? `A professora ${activity.teacherName}` : 'A sua professora'}.${
+                lesson?.sendsToWall
+                  ? ' Os colegas da escola só veem o jogo depois que você mandar para o mural da escola e a professora aprovar.'
+                  : ''
+              }`}
             </p>
           </section>
           {activity.mayContinueAtHome ? (

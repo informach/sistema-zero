@@ -8,6 +8,7 @@ import {
   parseSchoolWallHubPost,
   parseSchoolWallSources,
   parseSchoolWallSubmitInput,
+  SCHOOL_WALL_AUTHORS_MAX,
   SCHOOL_WALL_PAGE_MAX,
   SCHOOL_WALL_PAGE_SCAN_MAX,
   SCHOOL_WALL_REVIEW_MAX,
@@ -29,6 +30,7 @@ import {
   type SchoolWallView,
   sameSchoolWallSource,
   schoolBadgeNickname,
+  schoolWallCursorAfter,
   schoolWallSegmentGrades,
   schoolWallState,
 } from '@sistemazero/core/institutions'
@@ -83,6 +85,23 @@ function keyOf(post: SchoolWallHubPost): SchoolWallSourceKey {
   return { profileId: post.profileId, lessonId: post.lessonId, blockId: post.blockId }
 }
 
+/** A ordem do hub: o mais novo primeiro, pelo instante exato e pelo id (a mesma do cursor). */
+function hubOrder(post: SchoolWallHubPost): string {
+  return `${post.createdAt}|${post.id}`
+}
+
+/**
+ * Revisão final: os autores em lotes do teto do hub (`SCHOOL_WALL_AUTHORS_MAX`), sem repetir. Uma
+ * escola com mais alunos que o teto não perde ninguém na leitura, na conta nem na decisão.
+ */
+function authorBatches(authors: readonly string[]): string[][] {
+  const unique = [...new Set(authors)]
+  const batches: string[][] = []
+  for (let start = 0; start < unique.length; start += SCHOOL_WALL_AUTHORS_MAX)
+    batches.push(unique.slice(start, start + SCHOOL_WALL_AUTHORS_MAX))
+  return batches
+}
+
 /**
  * C4 (Sistema Zero Escola, S03): o mural da escola. Este serviço é a autoridade de agora e o único
  * caminho até o hub (o envio e a decisão) e o Members (a fonte do jogo).
@@ -130,6 +149,8 @@ export class InstitutionSchoolWallService {
         throw SCHOOL_WALL_ERRORS.closed()
       const me = await tx.wallStudentOfProfile(profileId)
       if (!me) throw new SchoolNotFoundError('O mural da escola abre para quem está matriculado.')
+      // Revisão final: a lista do segmento é inteira (sem teto), então o próprio aluno está nela; o
+      // hub recebe os autores em lotes.
       const segment = await tx.wallStudents({ grades: schoolWallSegmentGrades(me.grade) })
       return {
         institution,
@@ -147,11 +168,16 @@ export class InstitutionSchoolWallService {
    * Quem trabalha na escola, pelo convite aceito no banco (e, ao decidir, o vínculo no Auth na hora).
    * O professor alcança só as turmas dele; a coordenação e a gestão, a escola inteira. Uma turma
    * pedida fora do alcance é 404.
+   *
+   * Revisão final: `access` diz o que a pessoa vai fazer. Ler (`read`) e tirar ou não aprovar
+   * (`remove`) valem com a escola pausada (os alunos ainda veem os jogos aprovados, então a equipe
+   * precisa poder tirar um); aprovar (`approve`) pede a escola em uso. As duas escritas conferem o
+   * vínculo no Auth, o convite aceito, o papel e as turmas do professor.
    */
   private async staffScope(
     institutionId: string,
     actor: SchoolActor,
-    write: boolean,
+    access: 'read' | 'approve' | 'remove',
     classId?: string,
   ): Promise<StaffScope> {
     if (classId !== undefined && !UUID.test(classId)) throw new SchoolNotFoundError()
@@ -162,10 +188,10 @@ export class InstitutionSchoolWallService {
       role: SchoolStaffRole,
     ) => {
       if (institution.kind !== 'escola') throw SCHOOL_WALL_ERRORS.closed()
-      if (institution.status !== 'em_uso' && (write || institution.status !== 'pausada'))
-        throw write && institution.status === 'pausada'
-          ? SCHOOL_WALL_ERRORS.paused()
-          : SCHOOL_WALL_ERRORS.closed()
+      if (institution.status !== 'em_uso' && institution.status !== 'pausada')
+        throw SCHOOL_WALL_ERRORS.closed()
+      if (access === 'approve' && institution.status === 'pausada')
+        throw SCHOOL_WALL_ERRORS.paused()
       const own =
         role === 'professor'
           ? (await tx.teacherClassIds(actor.userId)).map((id) => id.toLowerCase())
@@ -176,9 +202,9 @@ export class InstitutionSchoolWallService {
       )
       return { institution, role, students }
     }
-    return write
-      ? this.access.teach(institutionId, actor, work)
-      : this.access.read(institutionId, actor, EVERYONE, work)
+    return access === 'read'
+      ? this.access.read(institutionId, actor, EVERYONE, work)
+      : this.access.teach(institutionId, actor, work, { whilePaused: true })
   }
 
   // ── O hub e o Members ─────────────────────────────────────────────────────────────────────
@@ -211,8 +237,35 @@ export class InstitutionSchoolWallService {
     return SCHOOL_WALL_ERRORS.unavailable()
   }
 
-  /** Uma página do hub, conferida contra a autoridade que foi mandada (escola, autores, situação). */
+  /**
+   * Uma página do mural para todos os autores pedidos. Revisão final: com mais autores que o teto do
+   * hub, cada lote lê a mesma página (o mesmo cursor e o mesmo tamanho) e as páginas se juntam na
+   * ordem do hub. O cursor seguinte aponta logo depois do último envio entregue: a próxima página
+   * de cada lote começa ali, sem repetir nem pular.
+   */
   private async hubPage(query: SchoolWallHubQuery): Promise<SchoolWallHubPage> {
+    const batches = authorBatches(query.authors)
+    if (batches.length <= 1) return this.hubBatchPage({ ...query, authors: batches[0] ?? [] })
+    const pages = await Promise.all(
+      batches.map((authors) => this.hubBatchPage({ ...query, authors })),
+    )
+    const merged = pages
+      .flatMap((page) => page.items)
+      .sort((a, b) => (hubOrder(a) < hubOrder(b) ? 1 : hubOrder(a) > hubOrder(b) ? -1 : 0))
+    const items = merged.slice(0, query.limit)
+    const last = items.at(-1)
+    const more = merged.length > query.limit || pages.some((page) => page.nextCursor !== null)
+    if (!more || !last) return { items, nextCursor: null }
+    const nextCursor = schoolWallCursorAfter(last)
+    if (!nextCursor) {
+      this.deps.logger.warn('institutions.school_wall.hub_shape', { operation: 'merge' })
+      throw SCHOOL_WALL_ERRORS.unavailable()
+    }
+    return { items, nextCursor }
+  }
+
+  /** Uma página do hub de um lote, conferida contra a autoridade mandada (escola, autores, situação). */
+  private async hubBatchPage(query: SchoolWallHubQuery): Promise<SchoolWallHubPage> {
     if (!query.authors.length) return { items: [], nextCursor: null }
     const result = await this.deps.gateway.querySchoolWall(query)
     if (result.status !== 200) throw this.hubFailure(result, 'query')
@@ -240,6 +293,14 @@ export class InstitutionSchoolWallService {
    * autores pedidos. O P1 e o número da aba do P2 saem daqui, nunca de uma página lida.
    */
   private async hubCounts(query: SchoolWallHubCount): Promise<Map<string, number>> {
+    // Revisão final: um pedido por lote de autores; os lotes não se repetem, então a soma é exata.
+    const parts = await Promise.all(
+      authorBatches(query.authors).map((authors) => this.hubBatchCounts({ ...query, authors })),
+    )
+    return new Map(parts.flatMap((part) => [...part]))
+  }
+
+  private async hubBatchCounts(query: SchoolWallHubCount): Promise<Map<string, number>> {
     if (!query.authors.length) return new Map()
     const result = await this.deps.gateway.countSchoolWall(query)
     if (result.status !== 200) throw this.hubFailure(result, 'count')
@@ -541,7 +602,7 @@ export class InstitutionSchoolWallService {
     actor: SchoolActor,
     query: { classId?: string },
   ): Promise<SchoolWallReviewView> {
-    const scope = await this.staffScope(institutionId, actor, false, query.classId)
+    const scope = await this.staffScope(institutionId, actor, 'read', query.classId)
     const byProfile = new Map(scope.students.map((s) => [s.profileId, s]))
     const authors = scope.students.map((s) => s.profileId)
     const [waiting, onWall, counts] = await Promise.all([
@@ -583,7 +644,7 @@ export class InstitutionSchoolWallService {
    * a turma com mais jogos esperando vem primeiro (o "Olhar" vai para ela).
    */
   async attention(institutionId: string, actor: SchoolActor): Promise<SchoolWallAttentionView> {
-    const scope = await this.staffScope(institutionId, actor, false)
+    const scope = await this.staffScope(institutionId, actor, 'read')
     const classOf = new Map(scope.students.map((s) => [s.profileId, s.classId]))
     const counts = await this.hubCounts({
       institutionId,
@@ -624,8 +685,8 @@ export class InstitutionSchoolWallService {
 
   /**
    * Aprovar, não aprovar ou tirar do mural. Aprovar e não aprovar levam a revisão e a impressão que
-   * a pessoa viu, conferidas contra o envio. O vínculo é conferido no Auth na hora e a escola
-   * precisa estar em uso.
+   * a pessoa viu, conferidas contra o envio. O vínculo é conferido no Auth na hora. Revisão final:
+   * aprovar pede a escola em uso; não aprovar e tirar valem também com a escola pausada.
    *
    * Revisão do C4:
    * - só aprovar confere a fonte de agora no Members (o jogo que mudou nunca é aprovado). Não
@@ -637,7 +698,11 @@ export class InstitutionSchoolWallService {
     const command = parseSchoolWallDecisionInput(input)
     if (!command)
       throw new SchoolWallError(400, 'SCHOOL_WALL_INVALID', 'A decisão do mural não está completa.')
-    const scope = await this.staffScope(institutionId, actor, true)
+    const scope = await this.staffScope(
+      institutionId,
+      actor,
+      command.decision === 'aprovar' ? 'approve' : 'remove',
+    )
     const { post, author } = await this.staffTarget(scope, institutionId, postId, [
       'esperando',
       'aprovado',
@@ -655,7 +720,9 @@ export class InstitutionSchoolWallService {
     const result = await this.deps.gateway.decideSchoolWall({
       institutionId,
       postId: post.id,
-      authors: scope.students.map((s) => s.profileId),
+      // Revisão final: só o autor do envio, que `staffTarget` já achou nas turmas de quem decide
+      // (a lista inteira pode passar do teto do hub).
+      authors: [author.profileId],
       decision: command.decision,
       revision: command.revision,
       contentFingerprint: command.contentFingerprint,
@@ -671,7 +738,7 @@ export class InstitutionSchoolWallService {
 
   /** A equipe joga o envio antes de decidir (ou o jogo no mural), na versão do envio. */
   async staffPlay(institutionId: string, actor: SchoolActor, postId: string) {
-    const scope = await this.staffScope(institutionId, actor, false)
+    const scope = await this.staffScope(institutionId, actor, 'read')
     const { post, author } = await this.staffTarget(scope, institutionId, postId, [
       'esperando',
       'aprovado',
