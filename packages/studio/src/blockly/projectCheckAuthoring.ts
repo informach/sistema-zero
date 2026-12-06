@@ -26,6 +26,7 @@ import {
 } from '@sistemazero/core/learning'
 import { studioProTemplate } from '@sistemazero/core/studio/pro-templates'
 import { bindInitialProjectSymbolNames } from '../check/initialProjectSymbols'
+import { createProjectConceptSymbolEvaluator } from '../check/projectConceptSymbols'
 import {
   bindExecutionRuleSymbols,
   bindStructureRuleSymbols,
@@ -80,9 +81,12 @@ function evaluateStructureWithSymbols(
   baseline: unknown,
   symbolsFor: () => ReturnType<typeof bindInitialProjectSymbolNames>,
   fieldMatcher: ProjectBlockFieldMatcher,
+  concept: ReturnType<typeof createProjectConceptSymbolEvaluator>,
 ) {
   // O que o jogo FAZ não se lê na estrutura: quem responde é o executor (`executed`, abaixo).
   if (isExecutionRule(rule)) return false
+  const conceptVerdict = concept(rule)
+  if (conceptVerdict !== undefined) return conceptVerdict
   rule = bindStructureRuleSymbols(rule, symbolsFor)
   if (
     rule.type === 'collectionMemory' ||
@@ -111,9 +115,10 @@ function structureEvaluation(
   const symbolsFor = () =>
     (symbols ??= bindInitialProjectSymbolNames(project, baseline, references))
   const fieldMatcher = createBlockSymbolFieldMatcher(readableProject(project), symbolsFor)
+  const concept = createProjectConceptSymbolEvaluator(project, symbolsFor)
   return {
     evaluate: (rule: SectionObjectiveRule) =>
-      evaluateStructureWithSymbols(rule, project, baseline, symbolsFor, fieldMatcher),
+      evaluateStructureWithSymbols(rule, project, baseline, symbolsFor, fieldMatcher, concept),
     bindExecution: (rule: SectionExecutionRule) => bindExecutionRuleSymbols(rule, symbolsFor),
   }
 }

@@ -137,13 +137,29 @@ function runFunctions(program: Node): Node[] {
  * partida), na ordem em que aparecem: é a lista que a aba "Meus testes" oferece. Script que não
  * analisa não tem nome nenhum.
  */
+/** The exact lexical bodies observed by the runtime reader. Consumers supply
+ * the already parsed program so scope-aware analysis does not parse it again. */
+export function checkScriptObservedScopes(program: unknown): readonly {
+  node: object
+  names: readonly string[]
+}[] {
+  if (!isNode(program) || program.type !== 'Program') return []
+  const bodies = [
+    program,
+    ...runFunctions(program)
+      .reverse()
+      .map((run) => run.body),
+  ]
+  return bodies.filter(isNode).map((node) => ({
+    node,
+    names: declaredNames(Array.isArray(node.body) ? node.body : []),
+  }))
+}
+
 export function checkScriptNames(source: string): string[] {
   const program = parseProgram(source)
   if (!program) return []
-  const names = declaredNames((program.body as unknown[]) ?? [])
-  for (const run of runFunctions(program).reverse())
-    names.push(...declaredNames((((run.body as Node).body as unknown[]) ?? []) as unknown[]))
-  return [...new Set(names)]
+  return [...new Set(checkScriptObservedScopes(program).flatMap(({ names }) => names))]
 }
 
 export function instrumentCheckScript(source: string, scope: string): string {

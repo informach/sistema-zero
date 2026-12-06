@@ -149,3 +149,37 @@ test('baseline subtraction and public method names retain their existing literal
     evaluateStudioProjectStructure({ type: 'callsFunction', name: 'executar' }, actual, baseline),
   ).toBe(true)
 })
+
+test('default parameters see the enclosing function even when the body shadows its name', () => {
+  expect(
+    checkCall(
+      project([
+        fn('consultar', 'learner-function'),
+        code(
+          'function usar(callback = consultar()) { var consultar = () => false; return callback } usar()',
+        ),
+      ]),
+    ),
+  ).toBe(true)
+})
+
+test('destructured parameters and class methods preserve local binding identity', () => {
+  for (const call of [
+    '(function({consultar}) { consultar() })({consultar: () => true})',
+    'class Outra { usar(consultar) { consultar() } }; new Outra().usar(() => true)',
+    'const obj = { usar(consultar) { consultar() } }; obj.usar(() => true)',
+  ])
+    expect(checkCall(project([fn('consultar', 'learner-function'), code(call)]))).toBe(false)
+})
+
+test('dynamic scope and multiple observable homonyms are technical rather than accepted guesses', () => {
+  for (const source of [
+    'function consultar() {} eval("consultar()")',
+    'function consultar() {} with ({consultar() {}}) { consultar() }',
+    'function consultar() {} function __szProjectRun() { function consultar() {} consultar() }',
+  ]) {
+    const actual = project([fn('consultar', 'learner-function')])
+    actual.files['script.js'] = source
+    expect(() => checkCall(actual)).toThrow(ProjectSymbolResolutionError)
+  }
+})

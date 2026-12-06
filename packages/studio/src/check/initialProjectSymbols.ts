@@ -387,8 +387,17 @@ export function bindInitialProjectSymbolNames(
     if (!identifier) throw new ProjectSymbolResolutionError()
     return identifier
   }
+  const currentIdentifier = (name: string, kind: 'variable' | 'function') => {
+    const reference = referenceFor(name, kind)
+    if (reference.source === 'literal') return undefined
+    currentEmitted ??= emittedNames(project)
+    const identifier = currentEmitted(reference.name)
+    if (!identifier) throw new ProjectSymbolResolutionError()
+    return identifier
+  }
   return {
     reference: referenceFor,
+    currentIdentifier,
     currentScope: (name: string): Scope | undefined => {
       const available = currentByName.get(name) ?? []
       if (available.length > 1) throw new ProjectSymbolResolutionError()
