@@ -137,8 +137,8 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
     }
   }
 
-  async studioBlock(lessonId: string, blockId: string): Promise<LiveStudioBlockRecord | null> {
-    const [row] = await this.db
+  private studioBlockRows(lessonId: string, blockId?: string) {
+    return this.db
       .select({
         blockId: lessonBlocks.id,
         lessonId: lessonBlocks.lessonId,
@@ -149,8 +149,18 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       })
       .from(lessonBlocks)
       .innerJoin(lessons, eq(lessons.id, lessonBlocks.lessonId))
-      .where(and(eq(lessonBlocks.id, blockId), eq(lessonBlocks.lessonId, lessonId)))
-      .limit(1)
+      .where(
+        and(
+          eq(lessonBlocks.lessonId, lessonId),
+          ...(blockId ? [eq(lessonBlocks.id, blockId)] : [eq(lessonBlocks.kind, 'studio')]),
+        ),
+      )
+      .orderBy(asc(lessonBlocks.sortOrder), asc(lessonBlocks.id))
+  }
+
+  private studioRecord(
+    row: Awaited<ReturnType<DrizzleLiveCourseRepository['studioBlockRows']>>[number] | undefined,
+  ): LiveStudioBlockRecord | null {
     if (row?.kind !== 'studio' || !row.published || row.content.kind !== 'studio') return null
     const content = row.content as unknown as Record<string, unknown>
     const chain = typeof content.chain === 'string' ? content.chain.trim() : ''
@@ -162,5 +172,17 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       initialProject: row.content.initialProject,
       studio: studioConfig(content),
     }
+  }
+
+  async studioBlock(lessonId: string, blockId: string): Promise<LiveStudioBlockRecord | null> {
+    const [row] = await this.studioBlockRows(lessonId, blockId).limit(1)
+    return this.studioRecord(row)
+  }
+
+  async studioBlocks(lessonId: string): Promise<LiveStudioBlockRecord[]> {
+    const rows = await this.studioBlockRows(lessonId).limit(50)
+    return rows
+      .map((row) => this.studioRecord(row))
+      .filter((item): item is LiveStudioBlockRecord => item !== null)
   }
 }

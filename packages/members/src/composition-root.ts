@@ -103,6 +103,7 @@ import { ListCatalogService } from './application/list-catalog/list-catalog.serv
 import { ListMembersService } from './application/list-members/list-members.service'
 import { ListMyCoursesService } from './application/list-my-courses/list-my-courses.service'
 import { LiveService } from './application/live/live.service'
+import { LiveHomeCopyService } from './application/live/live-home-copy.service'
 import { LiveMaterialsService } from './application/live/live-materials.service'
 import { LivePublicationService } from './application/live/live-publication.service'
 import { LiveWorkspaceService } from './application/live/live-workspace.service'
@@ -186,6 +187,10 @@ import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/s
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
 import { createLiveMediaInfrastructure } from './infrastructure/live/create-live-media'
+import {
+  DrizzleLiveHomeCreationIndex,
+  R2LiveHomeProjectStorage,
+} from './infrastructure/live/live-home-projects'
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
 import { createVimeoVideoDeleter } from './infrastructure/live/vimeo-video-deleter'
 import { withSentryMirror } from './infrastructure/observability/sentry'
@@ -960,8 +965,33 @@ export async function createApplication(env: Env): Promise<Application> {
       ...(env.VIMEO_ACCESS_TOKEN ? { vimeo: createVimeoVideoDeleter(env.VIMEO_ACCESS_TOKEN) } : {}),
     })
   }
+  const liveWorkspaceRepository = new DrizzleLiveWorkspaceRepository(db)
+  // Item 10: o projeto de casa que a família traz para a oficina (lê no R2, guarda a cópia).
+  const liveHomeCopies = new LiveHomeCopyService({
+    repository: liveRepository,
+    courses: new DrizzleLiveCourseRepository(db),
+    workspaces: liveWorkspaceRepository,
+    parentAuthority: liveAuthorities.parentAuthority,
+    index: new DrizzleLiveHomeCreationIndex(db),
+    storage:
+      env.R2_ACCOUNT_ID &&
+      env.R2_ACCESS_KEY_ID &&
+      env.R2_SECRET_ACCESS_KEY &&
+      env.R2_UGC_BUCKET &&
+      env.R2_PRIVATE_BUCKET
+        ? new R2LiveHomeProjectStorage({
+            accountId: env.R2_ACCOUNT_ID,
+            accessKeyId: env.R2_ACCESS_KEY_ID,
+            secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+            creationsBucket: env.R2_UGC_BUCKET,
+            copiesBucket: env.R2_PRIVATE_BUCKET,
+          })
+        : undefined,
+    clock,
+    id: randomUUID,
+  })
   const liveWorkspace = new LiveWorkspaceService(
-    new DrizzleLiveWorkspaceRepository(db),
+    liveWorkspaceRepository,
     liveService,
     clock,
     {
@@ -975,6 +1005,9 @@ export async function createApplication(env: Env): Promise<Application> {
         return (await accessCheck.execute(accountId, [])).communities.includes('estudio-completo')
       },
     },
+    undefined,
+    undefined,
+    liveHomeCopies,
   )
   const livePublication = new LivePublicationService(liveWorkspace, env.INTERNAL_API_TOKEN, clock)
   const zappyKnowledge = new ZappyKnowledgeService(
@@ -2020,6 +2053,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     live: {
       live: liveService,
+      homeCopies: liveHomeCopies,
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },

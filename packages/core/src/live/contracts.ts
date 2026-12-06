@@ -4,6 +4,7 @@ import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-pl
 import type { LiveEducatorScope } from './educator-scope'
 import type { LiveEnrollmentEvidence } from './evidence'
 import type { LiveGroupBooking } from './group-booking'
+import type { LiveHomeCopyRecord } from './home-copy'
 import type {
   LiveRecordingConsent,
   LiveRecordingGate,
@@ -183,6 +184,8 @@ export interface LiveEnrollment {
   purchase?: LiveSeatPurchase | null
   /** A decisão da família sobre a gravação. Ausente = ainda não decidiu (não grava). */
   recordingConsent?: LiveRecordingConsent | null
+  /** Projetos de casa que a família trouxe para a oficina, um por projeto do bloco (`home-copy.ts`). */
+  homeCopies?: LiveHomeCopyRecord[]
 }
 export interface LiveParticipation {
   learnerId: string

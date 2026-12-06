@@ -390,4 +390,7 @@ export class InMemoryLiveCourses implements LiveCoursePort {
     if (block && this.persist) await this.findCourse(block.courseId)
     return structuredClone(block ?? null)
   }
+  async studioBlocks(lessonId: string) {
+    return structuredClone([...this.blocks.values()].filter((block) => block.lessonId === lessonId))
+  }
 }

@@ -598,6 +598,8 @@ const extra: Record<string, Record<string, string[]>> = {
       'R2_ACCOUNT_ID',
       'R2_PRIVATE_BUCKET',
       'R2_SECRET_ACCESS_KEY',
+      // As criações moram no bucket UGC (o mesmo nome do `community`).
+      'R2_UGC_BUCKET',
     ],
     'helpdesk-app': [],
     admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],

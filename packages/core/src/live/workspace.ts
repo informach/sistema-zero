@@ -1,5 +1,6 @@
 import type { StudioCodeAnchor } from '../studio/code-anchor'
 import type { LiveSession, LiveStudioConfig, LiveWriteGuard } from './contracts'
+import type { LiveHomeCopyProvenance } from './home-copy'
 
 export function liveProjectOrigin(sessions: LiveSession[], session: LiveSession): LiveSession {
   let origin = session
@@ -145,6 +146,11 @@ export interface LiveWorkspaceView {
    * aplicar no editor. Vem só na abertura por bloco (`GET /members/live/workspaces?blockId=`).
    */
   studio?: LiveStudioConfig | null
+  /**
+   * O projeto partiu de uma construção de casa que a família trouxe (item 10): só o nome e quando
+   * foi aceito. O que conta na oficina é o que a criança faz a partir daqui.
+   */
+  homeCopy?: LiveHomeCopyProvenance | null
 }
 export interface LiveWorkspaceCommitRequest extends LiveWriteGuard {
   deviceId: string

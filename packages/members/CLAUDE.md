@@ -1,6 +1,46 @@
 # CLAUDE.md — @sistemazero/members
 
 
+## Projeto de casa na oficina (proposta Família, Etapa 4, item 10, 06/12/2026)
+
+- **O que é:** o responsável traz um projeto do Estúdio da criança para a oficina.
+  - A tela é `LiveHomeCopies`, no member-shell, no catálogo da família.
+  - As rotas são `GET` e `POST /members/parents/live/enrollments/:id/home-copy`.
+  - O serviço é `application/live/live-home-copy.service.ts`.
+- **Regras:**
+  - só o responsável com a sessão atual e a guarda da criança (`LiveParentAuthority`), numa vaga
+    ativa de oficina Kids;
+  - o projeto vai para o PRIMEIRO bloco Estúdio na ordem dos encontros (onde a cadeia começa);
+  - projeto já começado na sala (revisão maior que zero) não é trocado;
+  - o aceite leva `LIVE_HOME_COPY_TERMS_VERSION`.
+- **Leitura:**
+  - `DrizzleLiveHomeCreationIndex` lê o índice da criança: o canônico `learning_creations` manda, e
+    o antigo `creations` vale para o item que não passou;
+  - `R2LiveHomeProjectStorage` usa o `Bun.S3Client` e lê o arquivo principal e as partes no bucket
+    UGC (gzip);
+  - `assembleStudioHomeProject`, no core, remonta o `sz-studio-parts` v1 conferindo o hash de cada
+    parte;
+  - o SELADO (cenário regional, v2) é recusado e nem aparece na lista.
+- **Conferência e cópia:**
+  - o ambiente é conferido contra o bloco com `studioProjectContinuityIssue`;
+  - a cópia vai para o bucket PRIVADO, em `live-home-copies/v1/<vaga>/<bloco>/<sha>.json`;
+  - o registro fica em `LiveEnrollment.homeCopies`, no `document` da vaga, sem migration.
+- **Na sala:** `LiveWorkspaceService.openForBlock` semeia o projeto NOVO a partir da cópia.
+  - Antes, confere o hash, o ambiente e `validateLiveSnapshot`. Qualquer falha cai na semente do
+    bloco.
+  - A resposta leva `homeCopy`, com nome e data. O educador vê só isso e nunca lista as criações
+    de casa.
+- **Variáveis:** `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_UGC_BUCKET` e
+  `R2_PRIVATE_BUCKET`, a mesma credencial do `community`. Sem as cinco, a porta responde
+  indisponível.
+  - Estão na staging desde 06/12. Produção recebe na promoção.
+- **Pendente:**
+  - a retirada das cópias quando a vaga sai ou a conta é apagada (o Members ainda não entra na
+    fila de retirada do R2);
+  - a cópia antiga fica quando a família troca de projeto antes de a criança começar;
+  - "partida, nova contribuição e fechamento exigem evidência própria" vale pela régua de sempre
+    (o que conta é a revisão escrita na sala), sem marcação extra.
+
 ## Gravação do encontro online: política e autorização por assento (proposta Família, Etapa 4, 05/12/2026)
 
 Decisão preservada 14 da proposta. Sem migration: a política mora no `document` da turma
