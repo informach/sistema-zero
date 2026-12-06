@@ -54,4 +54,13 @@ Provas:
 
 ## Validação
 
-A preencher com o run de validação dos cem recomeços nos três navegadores, sem nova tentativa automática, registrando a operação de cada chamada lenta.
+Run `47673819023` (só QA), sobre `e0a1fadc9d`. Sem nova tentativa automática, duas vezes por navegador: os cem recomeços (50 no WebKit) e a prova do calculador que trava. Cada chamada lenta teve a operação registrada.
+
+| Navegador | Resultado | Passo de jogo mais caro | Arranque mais caro | Parede > 100 ms |
+| --- | --- | --- | --- | --- |
+| Chromium | 4 de 4 | 9,6 ms | 21,7 ms | 0 |
+| Firefox | 4 de 4 | 12,4 ms | 6,7 ms | 0 |
+| WebKit | 4 de 4 | 21 ms | 47 ms (`sz_init`) | 0 |
+
+- As únicas chamadas acima de 25 ms foram `sz_init`, de 30 a 48 ms, no WebKit. Isso confirma que o custo que chegava perto dos 100 ms era do arranque.
+- O calculador que trava foi parado pelo relógio de 2 s nos três navegadores, e a sala seguinte abriu normalmente.
