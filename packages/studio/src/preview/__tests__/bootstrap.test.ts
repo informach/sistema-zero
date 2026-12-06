@@ -614,3 +614,23 @@ describe('extensionImportUrls', () => {
     ).toEqual(['https://esm.sh/pacote', 'https://cdn.example.com/pacote@1.0.0/index.js'])
   })
 })
+
+it('initializes the private observer before student HTML and authorizes its exact hash', () => {
+  const scope = '__sz0123456789abcdef01234567'
+  const doc = buildPreviewDoc({
+    html: '<head><script>window.studentHeadStarted=true</script></head>',
+    css: '',
+    js: 'let Object=1',
+    checkScope: scope,
+  })
+  const bootstrap = [...doc.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].find((match) =>
+    match[2]?.includes(scope),
+  )
+  expect(bootstrap).toBeDefined()
+  const code = bootstrap?.[2] ?? ''
+  expect(doc.indexOf(code)).toBeLessThan(doc.indexOf('window.studentHeadStarted'))
+  const hash = createHash('sha256').update(code).digest('base64')
+  expect(doc.match(/script-src[^;]*/)?.[0]).toContain(`'sha256-${hash}'`)
+  expect(doc.match(/script-src[^;]*/)?.[0]).not.toContain("'unsafe-eval'")
+  expect(() => buildPreviewDoc({ html: '', css: '', js: '', checkScope: 'window' })).toThrow()
+})

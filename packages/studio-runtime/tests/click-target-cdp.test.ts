@@ -3,6 +3,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildCheckScopeBootstrap } from '../../studio/src/check/checkScopeBootstrap'
 import { instrumentCheckScript } from '../../studio/src/check/instrumentCheckScript'
 import { gameTwoDRuntime } from '../../studio/src/official-extensions/game-2d/runtime'
 import { buildPreviewDoc } from '../../studio/src/preview/bootstrap'
@@ -64,7 +65,7 @@ globalThis[${JSON.stringify(scope)}].add(function(name){return name==='fakeBox'?
     const fixture = join(directory, 'fixture.js')
     await writeFile(
       fixture,
-      `window=globalThis;window.addEventListener=function(){};requestAnimationFrame=function(){return 0};document={addEventListener(){},hidden:false,querySelector(){return null}};\n${bootstrap}\n${gameTwoDRuntime}\n${pupil}`,
+      `window=globalThis;window.addEventListener=function(){};requestAnimationFrame=function(){return 0};document={addEventListener(){},hidden:false,querySelector(){return null}};\n${bootstrap}\n${buildCheckScopeBootstrap(scope)}\n${gameTwoDRuntime}\n${pupil}`,
     )
     const native = Bun.spawn(
       [

@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { ProjectSymbolResolutionError, type SectionExecutionRule } from '@sistemazero/core/learning'
+import { buildCheckScopeBootstrap } from '../../check/checkScopeBootstrap'
 import { createCheckScope, instrumentCheckScript } from '../../check/instrumentCheckScript'
 import { prepareClassicCheckDocument } from '../../check/serverCheck'
 import { createEmptyProject } from '../../core/project'
@@ -59,7 +60,11 @@ function grade(
   const scope = createCheckScope()
   const realm: Record<string, unknown> = {}
   realm.globalThis = realm
-  new Function('globalThis', instrumentCheckScript(current.files['script.js'], scope))(realm)
+  new Function('globalThis', buildCheckScopeBootstrap(scope))(realm)
+  new Function('globalThis', scope, instrumentCheckScript(current.files['script.js'], scope))(
+    realm,
+    realm[scope],
+  )
   const reader = realm[scope] as { get(name: string): { v: unknown } | null }
   let passed = false
   if (bound.type === 'behavior' && bound.expect.target.kind === 'value') {
@@ -339,7 +344,12 @@ for (const raw of [false, true]) {
       }
       try {
         new Function('window', buildLoopGuardRuntime())(realm)
-        new Function('globalThis', '__szLoopTick', scripts[0] ?? '')(realm, realm.__szLoopTick)
+        new Function('globalThis', buildCheckScopeBootstrap(scope))(realm)
+        new Function('globalThis', scope, '__szLoopTick', scripts[0] ?? '')(
+          realm,
+          realm[scope],
+          realm.__szLoopTick,
+        )
         const reader = realm[scope] as { get(name: string): { v: unknown } | null }
         expect(reader.get('possoAbrir')).toEqual({ v: actualValue })
         expect(

@@ -85,6 +85,7 @@ for (const d of criarManifesto('kids').desafios)
                 html: files['index.html'],
                 css: files['style.css'],
                 js: instrumentCheckScript(files['script.js'], scope),
+                checkScope: scope,
                 extensionScripts: [gameTwoDRuntime],
                 runtimeInspection: true,
                 assets: Object.fromEntries((p.assets ?? []).map((a) => [a.name, a.dataUrl!])),

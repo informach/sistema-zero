@@ -1,5 +1,6 @@
 import { isReservedProjectFileName, normalizeExtraFileName } from '#core'
 import type { ExtensionPermission } from '#extensions'
+import { buildCheckScopeBootstrap } from '../check/checkScopeBootstrap'
 import { escapeScriptContent, escapeStyleContent } from '../generators/escape'
 import { gameUiFontBootstrapScript, gameUiFontIdOrDefault } from '../official-extensions/gameUiFont'
 import { buildAssetsRuntime } from './assetsBridge'
@@ -34,6 +35,8 @@ export interface BuildPreviewDocInput {
   extensionScripts?: string[]
   /** Trusted opt-in diagnostics; initialized before extensions and any student HTML. */
   runtimeInspection?: boolean
+  /** Private host-owned observer nonce; never read from project metadata. */
+  checkScope?: string
   /** Arquivos extras criados pelo aluno (Fase 3). */
   extraFiles?: PreviewExtraFile[]
   /**
@@ -303,6 +306,9 @@ ${needsModules ? "Object.defineProperty(window.__SZSTUDIO_RUNTIME_INSPECTORS, 'g
     fetchAllowedOrigins: input.fetchAllowedOrigins,
   })
   const permissionGuardTag = permissionGuard ? trustedScriptTag(permissionGuard) : ''
+  const checkScopeTag = input.checkScope
+    ? trustedScriptTag(buildCheckScopeBootstrap(input.checkScope))
+    : ''
   const loopGuardTag = trustedScriptTag(buildLoopGuardRuntime(input.loopBudgetMs))
   // Guarda de modais (1st-party): limita a taxa de alert/confirm/prompt para uma
   // enxurrada não travar a aba — sem REMOVER a permissão (`alert` é bloco ensinado,
@@ -400,7 +406,7 @@ ${storageBridgeTag}
 ${snapshotBridgeTag}
 ${assetsBridgeTag}
 ${gameUiFontTag}
-${runtimeInspectorsTag}
+${runtimeInspectorsTag}${checkScopeTag ? `\n${checkScopeTag}` : ''}
 ${importmapTag}
 ${extScripts}
 ${styleTag}

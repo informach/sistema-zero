@@ -16,13 +16,8 @@ import { renderProjectToPreviewDocAsync } from '../preview/renderProject'
 import { THREE_CDN } from '../three/threeRuntimeContract'
 import { CHECK_SCOPE_PATTERN, instrumentCheckScript } from './instrumentCheckScript'
 
+export { createCheckScope } from './checkScope'
 export { CHECK_SCOPE_PATTERN, instrumentCheckScript }
-
-/** Um nome de escopo novo por teste: o jogo não o adivinha. */
-export function createCheckScope(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(12))
-  return `__sz${Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`
-}
 
 export function isProCheckProject(project: unknown): project is Project & { kind: 'pro' } {
   return (
@@ -35,10 +30,7 @@ export function isProCheckProject(project: unknown): project is Project & { kind
 }
 
 /** O documento que o executor serve como a página do jogo clássico. */
-async function renderClassicCheckDocument(
-  project: unknown,
-  transformScript?: (script: string) => string,
-): Promise<string> {
+async function renderClassicCheckDocument(project: unknown, scope?: string): Promise<string> {
   if (typeof project !== 'object' || project === null || isProCheckProject(project))
     throw new Error('Projeto clássico inválido.')
   return renderProjectToPreviewDocAsync(project as Project, {
@@ -46,7 +38,8 @@ async function renderClassicCheckDocument(
     runtimeInspection: true,
     // The isolated image serves the exact npm ESM files directly, without CDN redirects.
     runtimeImports: { three: `${THREE_CDN}/build/three.module.js` },
-    transformScript,
+    checkScope: scope,
+    transformScript: scope ? (script) => instrumentCheckScript(script, scope) : undefined,
   })
 }
 
@@ -56,7 +49,7 @@ export async function prepareClassicCheckDocument(
   scope: string,
 ): Promise<string> {
   if (!CHECK_SCOPE_PATTERN.test(scope)) throw new Error('Nome de escopo de teste inválido.')
-  return renderClassicCheckDocument(project, (script) => instrumentCheckScript(script, scope))
+  return renderClassicCheckDocument(project, scope)
 }
 
 /** Snapshot and fingerprint the validated executable before observer instrumentation.

@@ -19,6 +19,8 @@ export interface PreviewDocumentRequest {
    * grupo lê o grupo pelo inspetor oficial do Jogo 2D.
    */
   runtimeInspection?: boolean
+  /** Private observer bootstrap nonce for the transformed source. */
+  checkScope?: string
 }
 
 /**

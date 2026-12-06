@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { buildCheckScopeBootstrap } from '../checkScopeBootstrap'
 import { checkScriptNames, instrumentCheckScript } from '../instrumentCheckScript'
 
 const SCOPE = '__sz0123456789abcdef01234567'
@@ -8,7 +9,12 @@ function run(source: string, globals: Record<string, unknown> = {}) {
   const realm: Record<string, unknown> = { ...globals }
   realm.globalThis = realm
   const code = instrumentCheckScript(source, SCOPE)
-  new Function('globalThis', ...Object.keys(globals), code)(realm, ...Object.values(globals))
+  new Function('globalThis', buildCheckScopeBootstrap(SCOPE))(realm)
+  new Function('globalThis', SCOPE, ...Object.keys(globals), code)(
+    realm,
+    realm[SCOPE],
+    ...Object.values(globals),
+  )
   // Lido na hora da pergunta: o leitor da partida só nasce quando a partida roda.
   return {
     get: (name: string) =>
@@ -64,7 +70,8 @@ describe('o leitor de variáveis do teste', () => {
     const realm: Record<string, unknown> = {}
     realm.globalThis = realm
     const code = instrumentCheckScript('let pontos = 1', SCOPE)
-    new Function('globalThis', code)(realm)
+    new Function('globalThis', buildCheckScopeBootstrap(SCOPE))(realm)
+    new Function('globalThis', SCOPE, code)(realm, realm[SCOPE])
     const leitor = realm[SCOPE] as { get: unknown }
     // O arquivo de teste é módulo (modo estrito): a escrita recusada LANÇA.
     expect(() => {
@@ -122,7 +129,11 @@ describe('o leitor de variáveis do teste', () => {
   test('o leitor fica fora da vista do jogo (não enumerável) e não pode ser trocado', () => {
     const realm: Record<string, unknown> = {}
     realm.globalThis = realm
-    new Function('globalThis', instrumentCheckScript('let a = 1', SCOPE))(realm)
+    new Function('globalThis', buildCheckScopeBootstrap(SCOPE))(realm)
+    new Function('globalThis', SCOPE, instrumentCheckScript('let a = 1', SCOPE))(
+      realm,
+      realm[SCOPE],
+    )
     expect(Object.keys(realm)).not.toContain(SCOPE)
     expect(() => {
       ;(realm as Record<string, unknown>)[SCOPE] = 1
