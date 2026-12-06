@@ -3,6 +3,17 @@ on:
   push:
     branches: [fix/staging-team-courses-20261206]
   workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [verify, deploy-staging]
+        default: verify
+      source:
+        description: SHA completo aprovado pela qualificação focal
+        type: string
+      qualification:
+        description: Run de qualificação focal concluído com sucesso para o SHA
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -10,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    if: inputs.operation != 'deploy-staging'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     services:
@@ -42,7 +54,15 @@ jobs:
           P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/fase1_auth
           P102_TEST_REQUIRED: '1'
         run: bun --no-env-file test --cwd packages/auth tests/proposta/p1-02-legacy-access-origin-v2.test.ts
+      - name: Preservação da correção nativa da Jornada após combinar as frentes
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/fase1_auth
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: |
+          bun --no-env-file test --cwd packages/members tests/integration/journey-ranking-independence.test.ts tests/integration/native-own-gamification.test.ts tests/integration/profile-access.test.ts tests/integration/ranking-not-in-plan.test.ts tests/integration/ranking-hidden-by-parent.test.ts tests/integration/adult-staff-creative-tools.test.ts tests/unit/journey-history-review.test.ts
+          bun --no-env-file test --cwd packages/members tests/db/journey-history-review.test.ts tests/db/native-own-gamification.test.ts tests/db/native-own-persona.test.ts
   types:
+    if: inputs.operation != 'deploy-staging'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -56,6 +76,7 @@ jobs:
             packages
             patches
             docs
+            scripts
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -64,3 +85,30 @@ jobs:
           node-version: '24'
       - run: bun install --frozen-lockfile
       - run: node --max-old-space-size=8192 packages/${{ matrix.package }}/node_modules/typescript/bin/tsc --noEmit -p packages/${{ matrix.package }}/tsconfig.json
+  deploy-staging:
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'deploy-staging'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Publicação manual Auth e Members com prova e baseline exatas
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SOURCE: ${{ inputs.source }}
+          QUALIFICATION_RUN: ${{ inputs.qualification }}
+        run: node scripts/ci/manual-team-courses-staging.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manual-team-courses-staging
+          path: ${{ runner.temp }}/manual-team-courses-staging.json
+          if-no-files-found: error
