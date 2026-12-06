@@ -3331,3 +3331,7 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
 - **E-4 (agenda com reserva), em `c21a98a229`:** migrations Institutions `0030_e4_workshop_offerings_institution`
   (índice único, gerado à parte porque no mesmo arquivo a FK vinha antes do índice),
   `0031_e4_workshop_schedules` (gerada) e `0032_e4_workshop_schedules_rls` (custom).
+- **E-5 (turma do live da escola), em `89536363c1`:** migrations Institutions
+  `0033_e5_schedule_materialization` (gerada) e `0034_e5_schedule_materialization_rls` (custom).
+  Members sem migration (o dono mora no documento da turma). Rotas internas novas no Members, só do
+  HMAC `institutions`: `POST /members/internal/school-workshops/materialize|cancel`.
