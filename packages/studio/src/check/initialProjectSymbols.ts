@@ -392,6 +392,8 @@ export function bindInitialProjectSymbolNames(
   const conceptReference = (name: string, kind: 'variable' | 'function') => {
     const available = originalByName.get(`${kind}:${name}`)
     if (!available?.size) return { source: 'literal' as const }
+    if (!record(project) || project.bridgeCodeAhead === true || !record(project.ir))
+      throw new ProjectSymbolResolutionError()
     if (available.size !== 1) throw new ProjectSymbolResolutionError()
     const source = available.values().next().value
     if (!source) throw new ProjectSymbolResolutionError()
