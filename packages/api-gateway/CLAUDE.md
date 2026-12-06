@@ -5,7 +5,8 @@
 `src/infrastructure/config/school-wall-routes.ts`, incluído em `institutions-routes.ts`: as cinco
 rotas do crachá (`/institutions/school-student/wall*`, que o `kids-access-policy.ts` abre ao crachá
 por regex exata), as quatro da equipe (`/institutions/space/:institutionId/school/wall*`, decidir com
-auditoria) e as seis internas (`/hub/internal/school-wall/*` e `/members/internal/school-wall/*`),
+auditoria) e as sete internas (`/hub/internal/school-wall/*`, com a conta `count` da revisão do C4,
+e `/members/internal/school-wall/*`),
 só para o consumidor HMAC `institutions` (`SCHOOL_WALL_CONSUMER_ROUTE_IDS`). Prova caminho por
 caminho em `tests/unit/school-wall-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`,
 seção C4.

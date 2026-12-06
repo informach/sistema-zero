@@ -13,7 +13,9 @@ P2 ganha a aba "Mural da turma · N" (`?parte=mural`, `components/screens/mural-
 leituras são `readWallReview` e `readWallAttention` (`server/school-reads.ts`, pela régua do core).
 A decisão vai pela tabela do BFF (`mural/:id/decisao`); jogar tem rota própria
 (`api/escola/mural/[postId]/jogar`, `server/school-wall-play.ts`), que lê os bytes no servidor
-presos à versão da linha. Regras puras em `lib/school-wall.ts`. Provas: `tests/mural-telas.test.tsx`,
+presos à versão da linha. Regras puras em `lib/school-wall.ts`. Revisão do C4: o jogo que mudou
+pode ser não aprovado (`wallItemActions` com `approve` e `reject`); o número da aba é a conta exata
+do hub, com o que mudou, e a lista diz isso em texto (`wallPendingNotes`). Provas: `tests/mural-telas.test.tsx`,
 os casos C4 de `professor-bff` e `professor-paginas` e `tests/mural-turma-browser.mjs` (CI).
 Detalhes: `docs/implantacao/escola/README.md`, seção C4.
 

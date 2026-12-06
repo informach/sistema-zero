@@ -45,7 +45,11 @@ tabela à parte). O módulo não empresta licença: cada aluno precisa da própr
 segmento (`schoolWallSegmentGrades`), a turma e os próprios envios, só com o apelido do crachá. A
 equipe (`/institutions/space/:id/school/wall*`, `schoolWallSpaceRoutes`): o professor só nas turmas
 dele, ler pelo convite aceito, decidir pelo vínculo no Auth e com a escola em uso. A atenção conta
-por turma (`classes`, a turma de agora do autor). Toda leitura confere as fontes no Members e
+por turma (`classes`, a turma de agora do autor). Revisão do C4: a atenção e o `pendingCount` vêm da
+conta exata do hub (`countSchoolWall`), com o jogo que mudou; o tablet segue lendo até
+`SCHOOL_WALL_PAGE_SCAN_MAX` páginas quando a conferência esvazia uma página e devolve o cursor; o
+cursor torto é 400; "Meus" pede `latestPerGame`; só aprovar lê a fonte no Members, e a resposta da
+decisão sai do envio gravado (sem ler o Members de novo). Toda leitura confere as fontes no Members e
 valida as respostas do hub contra a autoridade mandada. Erros em `domain/school-wall.ts`
 (`SchoolWallError`). Sem tabela nova aqui. Detalhes: `docs/implantacao/escola/README.md`, seção C4.
 

@@ -5,11 +5,15 @@
 `hub.school_wall_posts` (migration `0036_school_wall_posts`) guarda o envio do aluno e a decisão da
 equipe. Um envio vivo por jogo (escola, perfil e bloco; índice parcial nas situações vivas); a
 versão nova vira `substituido` na anterior; o mesmo `requestId` devolve o mesmo envio. Rotas
-`POST /hub/internal/school-wall/{submit,query,decide,withdraw}` (`school-wall.routes.ts`), só do
-consumidor HMAC `institutions`, sem `authorization` nem `x-auth-*`. O hub não decide quem vê: toda
+`POST /hub/internal/school-wall/{submit,query,count,decide,withdraw}` (`school-wall.routes.ts`), só
+do consumidor HMAC `institutions`, sem `authorization` nem `x-auth-*`. Revisão do C4: o cursor torto
+é 400 (`isSchoolWallCursor` do core, no serviço e no repositório); `latestPerGame` traz só o envio
+mais novo de cada jogo (a aba "Meus"); `/count` é a conta exata por autor com o mesmo filtro da
+consulta (o P1 e o número da aba do P2). O hub não decide quem vê: toda
 consulta e decisão filtra pela escola e pela lista `authors` que o serviço das escolas manda.
 Aprovar e não aprovar prendem a revisão e a impressão (`SCHOOL_WALL_SOURCE_CHANGED`). A publicação
 do Estúdio livre (`showcase.service.ts`, `checkAccess`) passa o `profileId` na sessão de perfil Kids.
+Sem a ref do Clube (publicação sem desafio), o Members não lê a chave dos pais (revisão do C4).
 Detalhes: `docs/implantacao/escola/README.md`, seção C4.
 
 ## Mural da família: paginação e identidade atuais (FAM-90, 05/12/2026)

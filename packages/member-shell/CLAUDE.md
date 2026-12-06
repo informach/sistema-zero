@@ -11,6 +11,8 @@
   O app Escola usa o mesmo leitor (`@sistemazero/member-shell/server/school-wall-files`).
 - `components/studio/school-wall-send.tsx`: o botão do bloco do Estúdio com vitrine quando o player
   traz `schoolWall` (`LessonPlayerContextValue`); confirma o rascunho antes (`withSavedDrafts`).
+  Revisão do C4: depois de mandar, o botão fica como "Mandar de novo"; o BFF recusa o cursor torto
+  da lista (400).
 - `components/studio/school-wall-player.tsx`: o jogo do mural para a equipe no Escola, com a régua
   do host do Estúdio (o documento recusado vira `onError`). Carregar com `next/dynamic`.
 
