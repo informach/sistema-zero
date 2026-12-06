@@ -247,3 +247,51 @@ Esses resultados qualificam evidência e limites de recursos. Não medem abertur
 livro ou latência completa da verificação; não cumprem a meta de15s. O grading privado Python,
 a análise em lote/reuso e o contrato de análise sem transportar recursos desnecessários ainda
 precisam ser implementados e medidos. Não inferir melhoria de tempo a partir desses testes.
+
+
+## Resolvedor Python por arquivo — prova funcional e controle de custo
+
+Nativo [47717777190](https://github.com/informach/sistema-zero/actions/runs/47717777190),
+fonte `4f194c3e3a`:16 testes CPython3.14.2,79 relatórios reais atravessando o leitor
+TypeScript,26 cenários de resolução,13 execuções de fixtures nativas e4 veredictos
+canônicos no host aprovados. Os veredictos incluem memória renomeada correta/incorreta
+e algoritmo diferente correto/incorreto. Respostas esperadas e programas autorais
+ficam fora do processo que executa a fixture do aluno; não há aprovação fabricada.
+Também passaram20 casos estruturais anteriores e31 testes Bun de leitores/contratos.
+
+O fallback passa a agrupar candidatos e demanda por tipo. A fixture de700 memórias
+ambíguas e uma função clara resolve a função dentro do orçamento, sem construir uma
+matriz de todas as combinações. Isso comprova o caso funcional sob limite de trabalho;
+não é uma medição da latência integral, abertura do editor ou meta de15s. A ambiguidade
+das memórias continua inconclusiva. Uma `.pyi` genérica auxiliar não veta o papel claro
+do arquivo `.py` solicitado; limitações do próprio arquivo continuam explícitas.
+
+Imagem do PRODUTOR [47716846890](https://github.com/informach/sistema-zero/actions/runs/47716846890),
+fonte `a4bb498529`, aprovada. Qualifica o grafo interno v2 e capacidade
+`python-scoped-evidence-v2` no SDK WebAssembly real, além das provas Python/Three,
+regional, proteção de runtime, UID1000 e rede bloqueada. Distribuição oficial única,
+129 arquivos: `45fcd517e18b31bf972baac82785e139492977f495adfb00ee896ac4c2b8a7c2`.
+Perfil dessa imagem: `c13ce985637a741afeff19c26259330836dc19902c36894ceb14cd9511a89466`.
+Artefato remoto `studio-runtime-image-a4bb498529b71054e0e50e1516cd5cfe8312fa3b`,
+509.681.743 bytes; digest do ARQUIVO do artefato (não ID Docker):
+`sha256:5212be2a51f2633fa695817038a3556eb967336d156d4e67bbe41ddbbd26c86a`.
+Não baixamos a imagem para a máquina local nem ativamos distribuição/catálogo.
+
+Os ajustes posteriores no resolvedor puro alteraram o perfil do Core. O perfil gerado
+final deste lote é `b927cdd5cd26fd916105b996b7800108fdd2d9b6b23ca863a2fc0263e498bc8c`,
+gerado remotamente em47717777122 e reconferido na fonte7bc8e938be. A imagem acima
+comprova o produtor/SDK, NÃO é a imagem final para publicar a nova fonte. Reconstruir
+e qualificar a imagem na fonte integrada final antes de qualquer implantação. Evita-se
+repetir imagens completas enquanto mudam apenas helpers ainda não integrados ao fluxo.
+
+A matriz ampla47716843407 detectou TS7022 na inferência do subprocesso da fixture
+nova do Studio; a tipagem concreta foi corrigida. A matriz final
+[47717947469](https://github.com/informach/sistema-zero/actions/runs/47717947469), fonte
+`7bc8e938be`, concluiu APROVADA:983 testes funcionais em21 grupos,4 PostgreSQL real,
+3 de inventário,9 do observador nativo/Chromium/CDP e tipos dos cinco pacotes, incluindo
+o Studio e a fixture corrigida. Os7 casos internos exigidos pelo harness CDP não
+são somados novamente. Perfil/fronteiras conferidos na mesma fonte.
+
+Grading privado, imports/namespace, análise de fontes em lote, compatibilidade
+com SDKs fixados e migração de todos os critérios permanecem pendentes. Não há deploy,
+integração parcial nem alegação de que a lentidão geral já foi resolvida.

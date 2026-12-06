@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 06/12, evidência nativa de escopos Python qualificada
+## Estado atual — 06/12, resolvedor puro Python por arquivo qualificado
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -27,7 +27,8 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Ligar referências ao fluxo Python e aos demais destinos |
-| Evidência Python | CPython3.14.2, leitores v2, matriz982 testes e imagem47712648368 com distribuição única aprovados | Resolvedor, namespace de imports e integração de grading/referências ainda pendentes |
+| Evidência Python | Grafo interno v2, imports e escopo de ocorrência; nativo47717777190 e imagem do produtor47716846890 aprovados | SDKs fixados e admissão do compilador/consumidor ainda precisam de contrato coordenado |
+| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias e matriz983 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios, análise privada em lote e ligação ao grading ainda pendentes |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
 | Integração/publicação | Não executadas para este motor | Python nativo, contratos de scripts, migração, matriz e imagem exatas |
@@ -829,3 +830,73 @@ e tipos de quatro pacotes, mas detectou inferência recursiva de tipos na fixtur
 nova do Studio (TS7022). Anotações concretas de subprocesso Blob/pipe/pipe e tupla de
 resultado substituem a inferência, sem `any`/supressão. A nova fonte precisa passar
 novamente pelo compilador fixo antes de se declarar a matriz completa aprovada.
+
+
+#### Continuidade após os26 cenários nativos
+
+A fonte funcional do resolvedor é `4f194c3e3a`, com perfil remoto fixado em
+`7bc8e938be`: `b927cdd5cd26fd916105b996b7800108fdd2d9b6b23ca863a2fc0263e498bc8c`.
+Nativo47717777190 aprovou16 testes CPython,79 relatórios reais,26 cenários de resolução,
+13 execuções de fixtures,4 veredictos canônicos,20 casos estruturais anteriores e31
+testes Bun dos leitores. Referências e resultado esperado não atravessam para o
+processo da fixture do aluno. Os26 casos não são26 testes Bun adicionais da matriz.
+
+A imagem47716846890 da fonte `a4bb498529` qualifica o PRODUTOR do grafo interno v2,
+com Pinta e distribuição oficial única (129 arquivos):
+`45fcd517e18b31bf972baac82785e139492977f495adfb00ee896ac4c2b8a7c2`.
+Perfil dessa imagem: `c13ce985637a741afeff19c26259330836dc19902c36894ceb14cd9511a89466`.
+Artefato remoto `studio-runtime-image-a4bb498529b71054e0e50e1516cd5cfe8312fa3b`,
+509.681.743 bytes; digest do arquivo de artefato (não ID Docker):
+`sha256:5212be2a51f2633fa695817038a3556eb967336d156d4e67bbe41ddbbd26c86a`.
+Os ajustes seguintes do helper puro mudaram o perfil do Core. Essa imagem NÃO é a
+imagem final para publicar a nova fonte. Reconstruir na fonte integrada final antes
+de liberar; não repetir imagens completas para cada helper ainda não integrado.
+Nenhuma imagem grande foi baixada localmente e nenhuma distribuição foi ativada.
+
+O próximo lote continua sendo integração, não implantação deste helper isolado:
+
+1. Provar namespace público vinculado ao SDK real e imports de módulos próprios,
+   sem tratar aliases/imports por valor como armazenamento compartilhado universal.
+   `import *` conhecido precisa de exports verificados; desconhecido fica inconclusivo.
+2. Criar análise privada de fontes em lote, com uma sessão de compilação para aluno e
+   até duas referências. Separar explicitamente identidade do compilador e SDK de
+   execução do projeto salvo; conferir versão CPython, bytes, contexto e revisões.
+   Não transportar recursos autorais desnecessários nem falsificar snapshot/hash.
+3. Só depois construir sondas mapeadas e executar o programa original do aluno com
+   seu ambiente. Conceitos usam vínculos reais; respostas esperadas ficam no host.
+   Revalidar autoridade/revisão no retorno antes de persistir. O fluxo Python atual
+   ainda usa listas nominais em `python-activity-structure.ts` e prepara sondas antes
+   dessa resolução; portanto o problema de nomes livres NÃO está encerrado nele.
+4. Fechar fluxo/aliases JS e todos os destinos; migrar critérios dos150 manifestos,
+   1974 objetivos,64 fontes TS e cadastros de todos os status com backup/CAS.
+5. Medir desempenho completo, qualificar fonte integrada/imagem exata e então integrar
+   nas stagings e promover na ordem de compatibilidade, preservando outras frentes.
+
+A meta de15s segue aberta. Não usar a prova de custo interno do resolvedor para
+anunciar que Estúdio/livro/verificação completa ficaram rápidos. A correção da
+Jornada permanece integrada nas stagings; este motor continua isolado.
+
+
+#### Aceite do resolvedor puro — recibos finais, sem integração parcial
+
+- Matriz [47717947469](https://github.com/informach/sistema-zero/actions/runs/47717947469),
+  fonte `7bc8e938bee52d8b37b67e3afb6d1729c6fbf323`, CONCLUÍDA/APROVADA:
+  983 testes funcionais em21 grupos de comando,4 testes com PostgreSQL real,
+  3 de inventário,9 testes do observador nativo/Chromium/CDP, tipos de
+  Core/Studio/Members/Admin/studio-runtime e conferência de perfil/fronteiras.
+  O harness exige ainda os7 casos internos CDP, que não são contados de novo.
+  Studio inclui a fixture do subprocesso com tipos concretos, sem supressões.
+- Nativo [47717777190](https://github.com/informach/sistema-zero/actions/runs/47717777190),
+  fonte `4f194c3e3a`, APROVADO:16 testes CPython,79 relatórios reais,26 cenários,
+  13 execuções de fixtures e4 veredictos do host. A mudança seguinte em7bc8e938be
+  apenas fixa o fingerprint remoto; não altera o resolvedor nem o produtor.
+- Contratos remotos47717777122 gerados na fonte4f194c3e3a, conferidos novamente
+  em47717930334 na fonte7bc8e938be. Perfil final do helper: `b927cdd5cd26fd916105b996b7800108fdd2d9b6b23ca863a2fc0263e498bc8c`.
+- A imagem do produtor47716846890 e a distribuição45fcd517… continuam com o escopo
+  exato registrado acima. Não tratá-las como imagem final do novo perfil. A próxima
+  imagem para promover será reconstruída após a integração completa da fonte.
+
+Código e prova deste lote estão publicados apenas na branch de implementação.
+Plano/QA atualizados; nenhum build/teste/compilador pesado executado localmente.
+Os consumidores, os critérios persistidos e as stagings/produção NÃO foram alterados
+por esse lote. A continuidade obrigatória permanece na lista imediatamente acima.
