@@ -155,6 +155,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_GALLERY_DELIVERY_CLOSED: 403,
   // Revisão do C3b: em casa, o perfil assumido da escola também não entrega pela galeria.
   SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED: 403,
+  // C4: o jogo do mural da escola mudou depois do envio (ou não está mais guardado).
+  SCHOOL_WALL_SOURCE_CHANGED: 409,
   // Lote K: a atividade da biblioteca no tablet da escola.
   SCHOOL_ACTIVITY_NOT_FOUND: 404,
   SCHOOL_ACTIVITY_UNAVAILABLE: 409,

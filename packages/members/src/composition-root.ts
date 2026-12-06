@@ -139,6 +139,7 @@ import { SchoolAccessService } from './application/school-access/school-access.s
 import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
 import { SchoolSeatAccess } from './application/school-access/school-student.service'
 import { SchoolStudentActivityService } from './application/school-access/school-student-activity.service'
+import { SchoolWallSourceService } from './application/school-access/school-wall-source.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
 import { SchoolWorkshopContentService } from './application/school-content/school-workshop-content.service'
@@ -286,6 +287,7 @@ import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/driz
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
 import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
 import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
+import { DrizzleSchoolWallSourceReader } from './infrastructure/persistence/drizzle/school-wall-source.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
 import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
@@ -2236,6 +2238,12 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola (a revisão publicada pela
     // régua da execução da Jornada) e as tentativas com origem `institution_assignment`.
+    // C4: a fonte do jogo do mural da escola (o objeto canônico confirmado do rascunho da aula),
+    // só para o serviço das escolas, que já resolveu a autoridade de agora.
+    schoolWallSource: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: new SchoolWallSourceService(new DrizzleSchoolWallSourceReader(db)),
+    },
     schoolContent: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolContentService({

@@ -360,11 +360,17 @@ test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, se
         ).length > 0,
       ).toBe(true),
     )
-    // O bloco do Estúdio está na aula: o texto do mural no lugar do "Compartilhar".
+    // O bloco do Estúdio está na aula, no lugar do "Compartilhar": C4, o Python ainda não vai ao
+    // mural da escola (o texto no lugar do "Mandar para o mural da escola").
     await waitFor(() =>
       expect(
-        screen.queryAllByText('No tablet da escola o jogo não vai para o mural.').length > 0,
+        screen.queryAllByText(
+          'Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.',
+        ).length > 0,
       ).toBe(true),
+    )
+    expect(screen.queryAllByRole('button', { name: 'Mandar para o mural da escola' }).length).toBe(
+      0,
     )
     expect(screen.queryAllByRole('button', { name: /Compartilhar/ }).length).toBe(0)
     expect(

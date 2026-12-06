@@ -22,6 +22,7 @@ import type { InstitutionSchoolActivitiesService } from '../../application/insti
 import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
 import type { InstitutionSchoolPeopleService } from '../../application/institution-school-people.service'
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
+import type { InstitutionSchoolWallService } from '../../application/institution-school-wall.service'
 import type { InstitutionSchoolWorkshopsService } from '../../application/institution-school-workshops.service'
 import {
   AssignmentGradingNotAllowedError,
@@ -66,6 +67,7 @@ import {
   SchoolProfileNotInClassError,
 } from '../../domain/school-activities'
 import { SchoolCapacityError } from '../../domain/school-students'
+import { SchoolWallError } from '../../domain/school-wall'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { activityRoutes } from './activities.routes'
 import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
@@ -81,6 +83,7 @@ import {
 } from './school-access.routes'
 import { schoolAdminRoutes } from './school-admin.routes'
 import { schoolPeopleRoutes } from './school-people.routes'
+import { schoolWallSpaceRoutes, schoolWallStudentRoutes } from './school-wall.routes'
 import { schoolWorkshopsRoutes } from './school-workshops.routes'
 import { requestBodyLimit, SCHOOL_IMPORT_MAX_BODY_BYTES, studentRoutes } from './students.routes'
 
@@ -134,6 +137,8 @@ export interface HttpDeps {
   schoolPeople?: InstitutionSchoolPeopleService
   /** Oficinas da escola E-2: a delegação de educador e a autoridade para o Members. */
   schoolWorkshops?: InstitutionSchoolWorkshopsService
+  /** C4: o mural da escola (o aluno no tablet e a equipe no app Escola, com `schoolAccess`). */
+  schoolWall?: InstitutionSchoolWallService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -294,6 +299,11 @@ export function createServer(deps: HttpDeps) {
         set.status = schoolError.status
         return envelope(schoolError.code, (error as Error).message)
       }
+      // C4: o mural da escola (o código e o status vêm do próprio erro).
+      if (error instanceof SchoolWallError) {
+        set.status = error.status
+        return envelope(error.code, error.message)
+      }
       if (error instanceof InvalidInstitutionIdError) {
         set.status = 400
         return envelope('VALIDATION_ERROR', 'Requisição inválida')
@@ -409,6 +419,17 @@ export function createServer(deps: HttpDeps) {
     app.use(
       schoolWorkshopsRoutes({ workshops: deps.schoolWorkshops, internalToken: deps.internalToken }),
     )
+  }
+  if (deps.schoolWall) {
+    app.use(schoolWallSpaceRoutes({ wall: deps.schoolWall, internalToken: deps.internalToken }))
+    if (deps.schoolAccess)
+      app.use(
+        schoolWallStudentRoutes({
+          wall: deps.schoolWall,
+          access: deps.schoolAccess,
+          internalToken: deps.internalToken,
+        }),
+      )
   }
   if (deps.schoolAdmin) {
     app.use(

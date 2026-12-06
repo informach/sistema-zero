@@ -6,6 +6,7 @@ import {
   ENROLLMENT_AUTHORIZATION_VERSION,
   type SchoolStaffRole,
   type SchoolStudentLessonAssignmentView,
+  schoolWallSegmentGrades,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_PRICE_BANDS } from '@sistemazero/core/school-pricing'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -20,6 +21,7 @@ import { InstitutionSchoolService } from '../../src/application/institution-scho
 import { InstitutionSchoolActivitiesService } from '../../src/application/institution-school-activities.service'
 import { InstitutionSchoolAdminService } from '../../src/application/institution-school-admin.service'
 import { InstitutionSchoolStudentsService } from '../../src/application/institution-school-students.service'
+import { InstitutionSchoolWallService } from '../../src/application/institution-school-wall.service'
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentInvalidError } from '../../src/domain/enrollment'
 import { InvitationConflictError, StaffActorLeftError } from '../../src/domain/institution'
@@ -74,6 +76,10 @@ import {
 import { DrizzleSchoolLicenseReader } from '../../src/infrastructure/persistence/drizzle/school-licenses.repository'
 import { DrizzleSchoolProfileLinksRepository } from '../../src/infrastructure/persistence/drizzle/school-profile-links.repository'
 import {
+  DrizzleSchoolWallTenantRepository,
+  schoolWallTenantFactory,
+} from '../../src/infrastructure/persistence/drizzle/school-wall.repository'
+import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
@@ -92,6 +98,7 @@ import {
   FakeEvidenceWorld,
   lessonSetOption,
 } from '../fakes/in-memory-assignments'
+import { FakeSchoolWallGateway } from '../fakes/in-memory-school-wall'
 
 /**
  * Bateria de isolamento (Famílias e Escolas, lote 9): o espaço da instituição B tenta ler e
@@ -5355,5 +5362,99 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const criados = corrida.map((t) => t.ok && t.value.created)
     expect(criados.sort()).toEqual([false, true])
     expect(new Set(corrida.map((t) => t.ok && t.value.message.id)).size).toBe(1)
+  })
+
+  test('C4: o mural da escola: o segmento, a turma de quem dá aula e a matrícula ativa com perfil, nunca a outra escola', async () => {
+    const c = await escolaE4('escola-c4-mural')
+    const d = await escolaE4('escola-c4-mural-outra')
+    // Em C: o Aluno 1 do 5º ganha perfil; um aluno ativo no 6º (anos finais) com perfil. O Rui dá
+    // aula só no 6º.
+    const PERFIL1 = randomUUID()
+    const PERFIL6 = randomUUID()
+    const RUI = randomUUID()
+    await withStaff(connection.db, async (tx) => {
+      await tx.execute(sql`
+        update institutions.class_enrollments set profile_id = ${PERFIL1}
+        where id = (select ce.id from institutions.class_enrollments ce
+          join institutions.learner_registrations lr on lr.id = ce.registration_id
+          where ce.institution_id = ${c.C} and lr.full_name = 'Aluno 1')`)
+      const [sexto] = await tx.execute<{ id: string }>(sql`
+        insert into institutions.learner_registrations (institution_id, stable_key, name_key,
+          full_name, birth_date, class_name, status)
+        values (${c.C}, 'ra:c4-6', 'nome:duda prado|2015-01-01', 'Duda Prado', '2015-01-01',
+          '6º ano A', 'matriculada') returning id`)
+      await tx.execute(sql`
+        insert into institutions.class_enrollments (institution_id, class_id, registration_id,
+          status, activated_at, profile_id)
+        values (${c.C}, ${c.sexto.id}, ${sexto?.id}, 'ativa', now(), ${PERFIL6})`)
+      await tx.execute(sql`
+        insert into institutions.class_teachers (class_id, institution_id, user_id)
+        values (${c.sexto.id}, ${c.C}, ${RUI})`)
+    })
+    await aceita(c.C, RUI, 'professor', 'Rui')
+    const repoC = new DrizzleSchoolWallTenantRepository(connection.db, c.C)
+    const repoD = new DrizzleSchoolWallTenantRepository(connection.db, d.C)
+    const ids = (run: { ok: true; value: { profileId: string }[] } | { ok: false }) =>
+      run.ok ? run.value.map((s) => s.profileId).sort() : null
+    // O segmento do 5º: só os do 5º com perfil; os anos finais só no segmento deles.
+    expect(
+      ids(
+        await repoC.run(null, (tx) => tx.wallStudents({ grades: schoolWallSegmentGrades('ef5') })),
+      ),
+    ).toEqual([c.PERFIL, PERFIL1].sort())
+    expect(
+      ids(
+        await repoC.run(null, (tx) => tx.wallStudents({ grades: schoolWallSegmentGrades('ef6') })),
+      ),
+    ).toEqual([PERFIL6])
+    // A escola inteira de C nunca traz o aluno de D, nem pedindo as turmas de D.
+    expect(ids(await repoC.run(null, (tx) => tx.wallStudents({})))).toEqual(
+      [c.PERFIL, PERFIL1, PERFIL6].sort(),
+    )
+    expect(
+      ids(await repoC.run(null, (tx) => tx.wallStudents({ classIds: [d.quinto.id] }))),
+    ).toEqual([])
+    // No espaço de D, o perfil de C não tem matrícula, e as turmas de quem dá aula em C somem.
+    const deD = await repoD.run(null, async (tx) => ({
+      me: await tx.wallStudentOfProfile(c.PERFIL),
+      rui: await tx.teacherClassIds(RUI),
+      todos: (await tx.wallStudents({})).map((s) => s.profileId),
+    }))
+    expect(deD.ok ? deD.value : null).toEqual({ me: null, rui: [], todos: [d.PERFIL] })
+    const minha = await repoC.run(null, (tx) => tx.wallStudentOfProfile(c.PERFIL))
+    expect(minha.ok ? [minha.value?.classId, minha.value?.grade] : null).toEqual([
+      c.quinto.id,
+      'ef5',
+    ])
+    // Pelo serviço, com o espaço de verdade: o Rui (só o 6º) alcança só o aluno do 6º.
+    const gateway = new FakeSchoolWallGateway()
+    const wall = new InstitutionSchoolWallService({
+      tenant: schoolWallTenantFactory(connection.db),
+      gateway,
+      logger: silentLogger,
+    })
+    const rui = { userId: RUI, name: 'Rui', roles: ['professor' as const] }
+    await wall.review(c.C, rui, {})
+    expect(gateway.queries.at(-1)?.authors).toEqual([PERFIL6])
+    expect(await erroDe(() => wall.review(c.C, rui, { classId: c.quinto.id }))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    // O aluno do 5º no tablet: o segmento dele (sem o 6º e sem a outra escola).
+    await wall.studentWall(c.C, c.PERFIL, { view: 'todos' })
+    expect([...(gateway.queries.at(-1)?.authors ?? [])].sort()).toEqual([c.PERFIL, PERFIL1].sort())
+    // A matrícula encerrada sai do mural na hora.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.class_enrollments
+        set status = 'encerrada', ended_at = now(), ended_reason = 'saiu_da_escola'
+        where profile_id = ${PERFIL1} and institution_id = ${c.C}`),
+    )
+    await wall.studentWall(c.C, c.PERFIL, { view: 'todos' })
+    expect(gateway.queries.at(-1)?.authors).toEqual([c.PERFIL])
+    expect(await erroDe(() => wall.studentWall(c.C, PERFIL1, {}))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    // Quem não é da equipe de C não lê a revisão de C.
+    expect(await erroDe(() => wall.review(c.C, d.paula, {}))).toBeInstanceOf(Error)
   })
 })

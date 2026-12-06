@@ -253,6 +253,13 @@
       "when": 1796526691735,
       "tag": "0035_school_hub_origin",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796537984455,
+      "tag": "0036_school_wall_posts",
+      "breakpoints": true
     }
   ]
 }

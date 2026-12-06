@@ -11,6 +11,7 @@ import {
 } from './application/community-admin/community-admin.service'
 import { CommunityAgreementsService } from './application/community-agreements.service'
 import { InstitutionWallService } from './application/institution-walls/institution-wall.service'
+import { SchoolWallService } from './application/institution-walls/school-wall.service'
 import { DeliverGeneralModerationService } from './application/moderation/deliver-general-moderation.service'
 import { ModerationFeedbackService } from './application/moderation/feedback.service'
 import { GeneralModerationService } from './application/moderation/general-moderation.service'
@@ -65,6 +66,7 @@ import { DrizzleInstitutionWallRepository } from './infrastructure/persistence/d
 import { DrizzleProtectedReportTargetReader } from './infrastructure/persistence/drizzle/protected-report-target.reader'
 import { DrizzleReactionRepository } from './infrastructure/persistence/drizzle/reaction.repository'
 import { DrizzleReadStateRepository } from './infrastructure/persistence/drizzle/read-state.repository'
+import { DrizzleSchoolWallRepository } from './infrastructure/persistence/drizzle/school-wall.repository'
 import { DrizzleShowcaseDeliveryRepository } from './infrastructure/persistence/drizzle/showcase-delivery.repository'
 import { DrizzleStudioCleanupRepository } from './infrastructure/persistence/drizzle/studio-cleanup.repository'
 import { DrizzleStudioEventRepository } from './infrastructure/persistence/drizzle/studio-event.repository'
@@ -439,6 +441,16 @@ export async function createApplication(env: Env): Promise<Application> {
       walls: new InstitutionWallService(
         institutionWallRepo,
         accessResolution,
+        () => new Date(),
+        () => randomUUID(),
+      ),
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+    // C4: o mural da escola. Só o serviço das escolas chega (HMAC pela borda), com a autoridade
+    // de agora já resolvida; o hub guarda o envio e a decisão presa à revisão do jogo.
+    schoolWall: {
+      walls: new SchoolWallService(
+        new DrizzleSchoolWallRepository(db),
         () => new Date(),
         () => randomUUID(),
       ),

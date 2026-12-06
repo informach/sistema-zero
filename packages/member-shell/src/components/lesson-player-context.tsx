@@ -142,6 +142,12 @@ export interface LessonPlayerContextValue {
    */
   publicationUnavailable?: string
   /**
+   * C4 (tablet da escola): mandar o jogo da aula para o mural da escola. O bloco do Estúdio com
+   * vitrine mostra "Mandar para o mural da escola" no lugar do texto de `publicationUnavailable`; a
+   * professora aprova antes de o jogo aparecer. Ausente = o texto de sempre.
+   */
+  schoolWall?: SchoolWallPlayerAdapter
+  /**
    * C3 (tablet da escola): o aluno entrou com o perfil da família, que não guarda os rascunhos da
    * aula no tablet. O bloco do Estúdio, do Pinta e do Molda (fora da galeria) mostra o texto no
    * lugar do editor: nada começa para depois se perder. Ausente = os editores de sempre.
@@ -193,6 +199,11 @@ export interface LessonPlayerContextValue {
    * guarda o que a parte gravada montou para abrir a parte seguinte com isso. Sem ele, nada muda.
    */
   onStudioProjectChange?: (blockId: string, project: unknown) => void
+}
+
+/** C4: quem manda o jogo da aula ao mural da escola (o tablet; o servidor decide e confere). */
+export interface SchoolWallPlayerAdapter {
+  submit(input: { lessonId: string; blockId: string }): Promise<{ ok: boolean; message: string }>
 }
 
 const LessonPlayerContext = createContext<LessonPlayerContextValue | null>(null)

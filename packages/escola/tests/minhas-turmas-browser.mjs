@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { runEscolaScreenBrowser } from './fixtures/escola-component-browser.mjs'
 
-// P1 Minhas turmas (A3): as turmas da professora com o andamento, o que pede atenção, a aula de
-// antes e a formação; sem turma, o próximo passo.
+// P1 Minhas turmas (A3): as turmas da professora com o andamento, o que pede atenção (C4: com os
+// jogos esperando o mural), a aula de antes e a formação; sem turma, o próximo passo.
 await runEscolaScreenBrowser(
   {
     entry: 'tests/fixtures/minhas-turmas-browser.tsx',
@@ -20,6 +20,13 @@ await runEscolaScreenBrowser(
     await page.getByText('1 recado de aluno para ler').waitFor()
     await page.getByText('2 recados de alunos para ler').waitFor()
     await page.getByText('A chave muda o curso, 5º B, encerrada.').waitFor()
+    // C4: os jogos esperando o mural, com o "Olhar" na aba "Mural da turma" do 5º B.
+    await page.getByText('2 publicações esperando o mural').waitFor()
+    await page.getByText('Só aparecem para a escola depois que você aprova.').waitFor()
+    assert.equal(
+      await page.getByRole('link', { name: 'Olhar' }).getAttribute('href'),
+      '/turmas/44444444-4444-4444-8444-000000000003?parte=mural',
+    )
     // A4: a aula de antes e a formação abrem a aula no Escola.
     assert.equal(
       await page.getByRole('link', { name: 'Fazer a aula 3 (40 min)' }).getAttribute('href'),

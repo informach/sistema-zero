@@ -3,8 +3,10 @@ import type {
   SchoolActivityView,
   SchoolClassStudentView,
   SchoolClassView,
+  SchoolWallReviewView,
 } from '@sistemazero/core/institutions'
 import { formatShortDay, plural } from '@/lib/escola-format'
+import { wallTabLabel } from '@/lib/school-wall'
 import {
   classSubtitle,
   dueText,
@@ -15,15 +17,17 @@ import {
   teacherActivityTitle,
 } from '@/lib/teaching'
 import { Chip, EmptyCard, ErrorCard, IconList, PageHead, ProgressBar } from '../escola-ui'
+import { WallTab } from './mural-turma'
 
 /**
  * P2 A turma: a atividade atribuída com o que cada aluno fez (os primeiros da lista), os rascunhos,
- * as atividades anteriores, o andamento e a aba Alunos. "Começar a aula" leva à aula em sala (P6).
+ * as atividades anteriores, o andamento, a aba Alunos e a aba "Mural da turma" (C4, os jogos que os
+ * alunos mandaram para o mural da escola). "Começar a aula" leva à aula em sala (P6).
  */
 export interface TurmaData {
   klass: SchoolClassView
   schoolName: string | null
-  tab: 'atividades' | 'alunos'
+  tab: 'atividades' | 'alunos' | 'mural'
   /** A atividade aberta mais nova e o resultado (`results: null` quando não carregou). */
   open: { activity: SchoolActivityView; results: SchoolActivityResultsView | null } | null
   /** `null` quando a lista das atividades não carregou. */
@@ -31,6 +35,11 @@ export interface TurmaData {
   ended: SchoolActivityView[] | null
   /** Só na aba Alunos; `null` quando não carregou. */
   students: SchoolClassStudentView[] | null
+  /**
+   * C4: o mural da turma (o número da aba e a aba); `null` quando não carregou. A página sempre
+   * manda; sem ele, a aba fica sem número e a lista diz que não carregou.
+   */
+  wall?: SchoolWallReviewView | null
 }
 
 const FAMILY_ONLY = [
@@ -70,8 +79,21 @@ export function TurmaView({ data }: { data: TurmaData }) {
         >
           Alunos
         </a>
+        <a
+          className="escola-tab"
+          href={`${base}?parte=mural`}
+          aria-current={data.tab === 'mural' ? 'page' : undefined}
+        >
+          {wallTabLabel(data.wall ?? null)}
+        </a>
       </nav>
-      {data.tab === 'alunos' ? <StudentsTab data={data} /> : <ActivitiesTab data={data} />}
+      {data.tab === 'alunos' ? (
+        <StudentsTab data={data} />
+      ) : data.tab === 'mural' ? (
+        <WallTab wall={data.wall ?? null} />
+      ) : (
+        <ActivitiesTab data={data} />
+      )}
     </>
   )
 }

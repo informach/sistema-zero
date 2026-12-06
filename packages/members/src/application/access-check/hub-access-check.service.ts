@@ -80,10 +80,13 @@ export class HubAccessCheckService {
               liveMural: 'unavailable',
             }
           } else {
+            // A consulta por espaço precisa da chave dos pais de todo perfil (o Clube vem nas
+            // refs de comunidade, que o leitor da conta não recebe): pede de propósito.
             const result = await accessReader.executeQualified(
               payer,
               [...request.courseRefs],
               profileId,
+              { clube: true },
             )
             assertCurrent()
             if (result.nextChangeAt !== null) {

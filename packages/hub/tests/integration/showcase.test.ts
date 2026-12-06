@@ -792,6 +792,59 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(thread.playId).not.toBe('66666666-6666-6666-6666-666666666666')
   })
 
+  test('C4: standalone na sessão de perfil confere a posse do PERFIL (o perfil da escola não herda a conta)', async () => {
+    const accountId = randomUUID(),
+      learnerId = randomUUID()
+    ownsStudio(accountId)
+    const headers = { ...child(learnerId), 'x-auth-account-id': accountId }
+    const publish = () =>
+      publishStudioRequest(
+        ctx.app,
+        jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+          headers,
+          body: standaloneBody(),
+        }),
+      )
+    const ok = await publish()
+    expect(ok.status).toBe(200)
+    expect(ctx.members.profileCalls.includes(learnerId)).toBe(true)
+    // A leitura do perfil fora do ar fecha (nunca cai na conta).
+    ctx.members.failingProfiles.add(learnerId)
+    expect((await publish()).status).toBe(403)
+    ctx.members.failingProfiles.delete(learnerId)
+    // O perfil legado (o id é o da conta) segue publicando pela conta.
+    const legacy = await publishStudioRequest(
+      ctx.app,
+      jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+        headers: child(accountId),
+        body: standaloneBody(),
+      }),
+    )
+    expect(legacy.status).toBe(200)
+  })
+
+  test('revisão do C4: a publicação simples de um perfil Kids não depende da chave dos pais do Clube', async () => {
+    const accountId = randomUUID(),
+      learnerId = randomUUID()
+    ownsStudio(accountId)
+    // A leitura da chave dos pais está fora do ar para este perfil: o Estúdio sem desafio não a pede.
+    ctx.members.failingClubeReads.add(learnerId)
+    try {
+      const res = await publishStudioRequest(
+        ctx.app,
+        jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+          headers: { ...child(learnerId), 'x-auth-account-id': accountId },
+          body: standaloneBody(),
+        }),
+      )
+      expect(res.status).toBe(200)
+      // O carry-over do S01 continua: a posse foi conferida no perfil.
+      expect(ctx.members.profileCalls.includes(learnerId)).toBe(true)
+    } finally {
+      ctx.members.failingClubeReads.delete(learnerId)
+    }
+  })
+
   test('standalone: visitante com Estúdio separado ainda precisa assinar para publicar no Mural', async () => {
     const accountId = randomUUID()
     ctx.members.communitiesByUser.set(

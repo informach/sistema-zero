@@ -22,6 +22,7 @@ import { type InternalRoutesDeps, internalRoutes } from './routes/internal.route
 import { type ModerationRoutesDeps, moderationRoutes } from './routes/moderation.routes'
 import { type ReactionsRoutesDeps, reactionsRoutes } from './routes/reactions.routes'
 import { type ReportRoutesDeps, reportRoutes } from './routes/report.routes'
+import { type SchoolWallRoutesDeps, schoolWallRoutes } from './routes/school-wall.routes'
 import { type ShowcaseRoutesDeps, showcaseRoutes } from './routes/showcase.routes'
 import { type SpacesRoutesDeps, spacesRoutes } from './routes/spaces.routes'
 import { subjectReportRoutes } from './routes/subject-report.routes'
@@ -54,6 +55,8 @@ export interface HttpDeps {
   moderationDelivery?: Parameters<typeof generalModerationDeliveryRoutes>[0]
   /** O mural de cada instituição (lote 17): a sincronização e a moderação da instituição. */
   institution: InstitutionRoutesDeps
+  /** C4: o mural da escola, só do serviço das escolas (`/hub/internal/school-wall/*`). */
+  schoolWall?: SchoolWallRoutesDeps
 }
 
 /**
@@ -151,4 +154,5 @@ export function createServer(deps: HttpDeps) {
         : new Elysia(),
     )
     .use(institutionRoutes(deps.institution))
+    .use(deps.schoolWall ? schoolWallRoutes(deps.schoolWall) : new Elysia())
 }

@@ -203,6 +203,20 @@ const SCHOOL_PLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
   },
   { method: 'POST', pattern: /^\/members\/studio\/python-analysis$/ },
 ]
+/**
+ * C4: o mural da escola no tablet (K5), caminho por caminho: a lista, um jogo, jogar, mandar e tirar
+ * o próprio envio. O serviço das escolas decide pela matrícula ativa de agora; o hub e o Members
+ * continuam fechados ao crachá (o serviço é quem fala com eles).
+ */
+const SCHOOL_WALL_ROUTES: readonly { method: string; pattern: RegExp }[] = [
+  { method: 'GET', pattern: /^\/institutions\/school-student\/wall$/ },
+  { method: 'GET', pattern: new RegExp(`^/institutions/school-student/wall/posts/${UUID}$`) },
+  { method: 'POST', pattern: /^\/institutions\/school-student\/wall\/posts$/ },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/institutions/school-student/wall/posts/${UUID}/(play|withdraw)$`),
+  },
+]
 /** Lote K: a tentativa da escola na atividade da biblioteca (só `POST`). */
 const SCHOOL_ATTEMPT_ROUTE =
   /^\/members\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/attempt$/
@@ -210,14 +224,16 @@ const SCHOOL_ATTEMPT_ROUTE =
 /**
  * E5: as rotas do aluno no tablet da escola, exatas: a lista "Da escola", abrir a atividade, ler os
  * recados e mandar um recado. Lote K: a tentativa da escola na atividade da biblioteca. C2: o player
- * comum da aula pelos caminhos nativos da lista acima (as três rotas da aula do E6 saíram). Nada
- * mais do Members (área dos pais, compras, criações livres, Minha lista) nem do Hub, do Helpdesk ou
- * do Arquipélago.
+ * comum da aula pelos caminhos nativos da lista acima (as três rotas da aula do E6 saíram). C4: o
+ * mural da escola (`SCHOOL_WALL_ROUTES`). Nada mais do Members (área dos pais, compras, criações
+ * livres, Minha lista) nem do Hub, do Helpdesk ou do Arquipélago.
  */
 function schoolStudentMayAccess(pathname: string, method: string): boolean {
   if (pathname === SCHOOL_ACTIVITY) return method === 'GET'
   if (SCHOOL_ATTEMPT_ROUTE.test(pathname)) return method === 'POST'
   if (SCHOOL_PLAYER_ROUTES.some((route) => route.method === method && route.pattern.test(pathname)))
+    return true
+  if (SCHOOL_WALL_ROUTES.some((route) => route.method === method && route.pattern.test(pathname)))
     return true
   const match = ACTIVITY_ROUTE.exec(pathname)
   if (!match) return false

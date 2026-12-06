@@ -68,6 +68,8 @@ const { default: TrabalhoPage } = await import(
   '../src/app/(escola)/atividades/[id]/alunos/[matricula]/page'
 )
 const { default: FormacaoPage } = await import('../src/app/(escola)/formacao/page')
+const { default: TurmaPage } = await import('../src/app/(escola)/turmas/[id]/page')
+const wall = await import('./fixtures/mural-data.mjs')
 
 /** O `data` que a página passa à vista (a página devolve o elemento da vista). */
 function viewData<T = Record<string, unknown>>(element: unknown): T {
@@ -274,5 +276,59 @@ describe('revisão da A4: o P1 e o P4 só levam à aula que abre', () => {
     // O curso que não carregou não leva à aula.
     replies['/members/courses/a-chave-do-farol'] = { status: 503, body: null }
     expect(viewData<{ before: { open: boolean } }>(await TurmasPage()).before.open).toBe(false)
+  })
+})
+
+describe('C4: o mural da turma nas páginas do professor', () => {
+  test('P1: a conta do mural por turma vem do serviço; a soma torta não vira número', async () => {
+    replies = {
+      '/my-classes': ok({ classes: data.myClasses }),
+      '/activities': ok({ items: [], nextCursor: null }),
+      '/members/school/formation': ok({ courses: data.formation }),
+      '/attention': ok(data.attention),
+      '/wall/attention': ok(wall.attention),
+    }
+    expect(viewData<{ wall: unknown }>(await TurmasPage()).wall).toEqual(wall.attention)
+    expect(
+      calls.some((c) => c.path === `/institutions/space/${ESCOLA}/school/wall/attention`),
+    ).toBe(true)
+    replies['/wall/attention'] = ok({ pending: 3, classes: [{ classId: data.T5B, pending: 2 }] })
+    expect(viewData<{ wall: unknown }>(await TurmasPage()).wall).toBeNull()
+    replies['/wall/attention'] = { status: 503, body: null }
+    expect(viewData<{ wall: unknown }>(await TurmasPage()).wall).toBeNull()
+  })
+
+  test('P2: a aba "Mural da turma" lê o mural só da turma; as outras abas leem o número', async () => {
+    replies = {
+      '/my-classes': ok({ classes: data.myClasses }),
+      '/activities': ok({ items: [], nextCursor: null }),
+      '/wall': ok(wall.review),
+    }
+    const mural = viewData<{ tab: string; wall: unknown }>(
+      await TurmaPage({
+        params: Promise.resolve({ id: data.T5B.toUpperCase() }),
+        searchParams: query({ parte: 'mural' }),
+      }),
+    )
+    expect([mural.tab, mural.wall]).toEqual(['mural', wall.review])
+    const read = calls.find((c) => c.path === `/institutions/space/${ESCOLA}/school/wall`)
+    expect(read?.opts).toEqual({ query: { classId: data.T5B } })
+    const atividades = viewData<{ tab: string; wall: unknown }>(
+      await TurmaPage({ params: Promise.resolve({ id: data.T5B }), searchParams: query({}) }),
+    )
+    expect([atividades.tab, atividades.wall]).toEqual(['atividades', wall.review])
+    // O corpo torto (um envio sem a versão) e o serviço fora do ar não viram lista vazia.
+    replies['/wall'] = ok({ ...wall.review, pending: [{ ...wall.FAROL, revision: 0 }] })
+    const torto = await TurmaPage({
+      params: Promise.resolve({ id: data.T5B }),
+      searchParams: query({ parte: 'mural' }),
+    })
+    expect(viewData<{ wall: unknown }>(torto).wall).toBeNull()
+    replies['/wall'] = { status: 503, body: null }
+    const fora = await TurmaPage({
+      params: Promise.resolve({ id: data.T5B }),
+      searchParams: query({ parte: 'mural' }),
+    })
+    expect(viewData<{ wall: unknown }>(fora).wall).toBeNull()
   })
 })

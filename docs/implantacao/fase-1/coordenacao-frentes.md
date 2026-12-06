@@ -3325,3 +3325,6 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
 - **E-2 (delegação de educador), em `9cbf9596fd`:** migrations Institutions `0026_e2_educator_delegations`
   (gerada) e `0027_e2_educator_delegations_rls` (custom). Rota interna nova no gateway:
   `POST /institutions/internal/school-workshops/authority`, só do HMAC `members`.
+- **E-3 (escolha do conteúdo), em `f62ad0538b`:** migrations Institutions `0028_e3_workshop_offerings`
+  (gerada) e `0029_e3_workshop_offerings_rls` (custom). Rotas internas novas no Members, só do HMAC
+  `institutions`: `GET /members/internal/school-content/workshop-courses[/:courseId]`.

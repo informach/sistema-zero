@@ -16,6 +16,7 @@ import { InstitutionSchoolActivitiesService } from './application/institution-sc
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
 import { InstitutionSchoolPeopleService } from './application/institution-school-people.service'
 import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
+import { InstitutionSchoolWallService } from './application/institution-school-wall.service'
 import { InstitutionSchoolWorkshopsService } from './application/institution-school-workshops.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
 import { SchoolLicenseSyncService } from './application/school-license-sync.service'
@@ -52,6 +53,7 @@ import {
 } from './infrastructure/persistence/drizzle/school-activities.repository'
 import { DrizzleSchoolLicenseReader } from './infrastructure/persistence/drizzle/school-licenses.repository'
 import { DrizzleSchoolProfileLinksRepository } from './infrastructure/persistence/drizzle/school-profile-links.repository'
+import { schoolWallTenantFactory } from './infrastructure/persistence/drizzle/school-wall.repository'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   IDENTITY_SYNC_LOCK_KEY,
@@ -208,6 +210,15 @@ export function createApplication(env: Env): Application {
     sessionMaxMinutes: env.CLASS_SESSION_MAX_MINUTES,
   })
 
+  // C4: o mural da escola. A autoridade de agora sai do espaço da escola (a matrícula ativa, a
+  // turma, a função e as turmas de quem dá aula) e só então vão o hub (o envio e a decisão) e o
+  // Members (a fonte do jogo), pela borda.
+  const schoolWall = new InstitutionSchoolWallService({
+    tenant: schoolWallTenantFactory(connection.db),
+    gateway,
+    logger,
+  })
+
   const app = createServer({
     logger,
     service,
@@ -222,6 +233,7 @@ export function createApplication(env: Env): Application {
     schoolAccess,
     schoolPeople,
     schoolWorkshops,
+    schoolWall,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

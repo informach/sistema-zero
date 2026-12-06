@@ -295,9 +295,10 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     lessonId: string,
     blockInput: string,
   ) {
-    // C2b: a publicação além da entrega da aula (mural, galeria pública, Hub, remix, links de
-    // jogar) não abre à sessão do crachá. O mural da escola, com a aprovação da professora, é o
-    // C4. Recusa explícita antes de ler qualquer coisa, também para a origem do Hub.
+    // C2b: a publicação além da entrega da aula (Mural dos Criadores, galeria pública, Hub, remix,
+    // links de jogar) não abre à sessão do crachá. C4: o mural da ESCOLA tem caminho próprio (o
+    // serviço das escolas, com a aprovação da professora presa à revisão do rascunho canônico da
+    // aula); nada dele passa por aqui. Recusa explícita antes de ler qualquer coisa.
     if (isSchoolLearningExecutionRequest(request)) throw new SchoolPublicationClosedError()
     const blockId = IdentityUuidSchema.parse(blockInput),
       scope = await this.authorize(request, lessonId)

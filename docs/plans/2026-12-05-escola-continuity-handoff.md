@@ -241,6 +241,26 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    notificações, anexos, links de execução e moderação. Revogação deve valer também nos arquivos.
    Clínicas/parceiros permanecem fechados. A autorização de reabertura já foi dada por Helena;
    falta implementação e prova, não uma nova decisão de produto.
+   - **C4 (frente Escola, 06/12):** fechado o S03, o mural da escola. O serviço das escolas é a
+     autoridade de agora (matrícula ativa, turma, segmento e vínculo de equipe; o professor só nas
+     turmas dele; decidir confere o vínculo no Auth) e o único caminho até o hub e o Members. O hub
+     guarda o envio e a decisão (migration `0036_school_wall_posts`, gerada), presa à revisão e à
+     impressão do objeto canônico do rascunho da aula; o Members atesta a fonte (aula publicada,
+     vitrine ligada, endereço derivado da geração). Toda leitura confere a fonte de agora: editar
+     tira o jogo do mural. Jogar lê os bytes no servidor, sem endereço assinado (revogar vale nos
+     arquivos). Borda caminho por caminho (cinco rotas do crachá, quatro da equipe, seis internas só
+     do `institutions`). Tablet: K5 e "Mandar para o mural da escola" no bloco do Estúdio; Escola: a
+     aba "Mural da turma · N" do P2 e a linha do P1. Clínica e parceira fechadas. Comentários,
+     reações, anexos e notificações não existem no mural da escola. A publicação do Estúdio livre no
+     hub confere o perfil na sessão de perfil Kids. Provas SQL reais em
+     `hub/tests/db/school-wall.test.ts`, `members/tests/db/school-wall-source.test.ts` e no caso C4
+     de `institutions/tests/db/isolation.test.ts`. Detalhes e limites na seção C4 de
+     `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C4):** só jogos de blocos e JavaScript (Python e Pro
+     recusam com o texto); as vagas de arte da aula não são resolvidas no mural; a entrega pela
+     galeria segue fechada ao crachá e não vai ao mural (decisão do C4: a galeria escolhe criações
+     das ferramentas livres, sem o objeto canônico da aula); o perfil da família no tablet não manda
+     jogo ao mural; o início do tablet não conta os jogos novos.
 5. **Aceite conjunto.** Criar → salvar → reabrir em outra sessão → quiz → concluir → resgatar
    na família → continuar nos mesmos ids e arquivos, em JS e Python. Incluir troca de aluno no
    tablet, licença/sessão vencida, origem divergente, concorrência e regressões Família/adulto.
@@ -261,7 +281,7 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
 | Arquivos | Members `application/creations/lesson-creation-access.service.ts`, `native-lesson-creations.service.ts`, `learning-lesson-creations.repository.ts`; Core `creations/lesson-creation-intent.ts` |
 | Clientes/BFF | member-shell `server/session.ts`, `routes/creations.ts`, `routes/learning.ts`, `lib/lesson-draft-transport.ts`; Kids `src/proxy.ts` e player em `cursos/[slug]/aulas/[lessonId]` |
 | Resgate | Auth `school-access.repository.ts`, admissão/learner-storage; Members fontes/alocações e seus consumidores |
-| Mural | Hub `application/access/access-resolution.service.ts`, `application/institution-walls/institution-wall.service.ts`; Institutions serviço de mural e matrícula/turma/equipe |
+| Mural | Hub `application/access/access-resolution.service.ts`, `application/institution-walls/institution-wall.service.ts`; Institutions serviço de mural e matrícula/turma/equipe. Mural da escola (C4): Institutions `application/institution-school-wall.service.ts`, Hub `application/institution-walls/school-wall.service.ts` e `school-wall.repository.ts`, Members `application/school-access/school-wall-source.service.ts`, member-shell `routes/school-wall.ts` e `server/school-wall-files.ts` |
 
 ## Verificação e fechamento
 

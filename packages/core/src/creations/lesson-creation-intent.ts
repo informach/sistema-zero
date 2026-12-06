@@ -231,10 +231,41 @@ export function canonicalLessonCreationObjectKey(
   generation: string,
   physicalKey: string,
 ): string {
-  const identity = LearningStorageIdentitySchema.parse(identityInput),
-    birth = z.iso.datetime({ precision: 6 }).parse(generation),
-    id = identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
-    prefix = `creations/${identity.kind === 'adult_account' ? 'adult/' : ''}${id}/`
+  const identity = LearningStorageIdentitySchema.parse(identityInput)
+  return subjectLessonObjectKey(
+    identity.kind,
+    identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
+    generation,
+    physicalKey,
+  )
+}
+
+/**
+ * C4 (Sistema Zero Escola): o mesmo endereço para o perfil de um autor do mural da escola, só pelo
+ * perfil e pela geração (o endereço não depende da proveniência). Quem lê o jogo de um colega
+ * aprovado deriva a chave daqui, nunca a recebe pronta.
+ */
+export function canonicalLearnerLessonCreationObjectKey(
+  profileId: string,
+  generation: string,
+  physicalKey: string,
+): string {
+  return subjectLessonObjectKey(
+    'learner_profile',
+    z.uuid().parse(profileId).toLowerCase(),
+    generation,
+    physicalKey,
+  )
+}
+
+function subjectLessonObjectKey(
+  kind: LearningStorageIdentity['kind'],
+  id: string,
+  generation: string,
+  physicalKey: string,
+): string {
+  const birth = z.iso.datetime({ precision: 6 }).parse(generation),
+    prefix = `creations/${kind === 'adult_account' ? 'adult/' : ''}${id}/`
   if (!physicalKey.startsWith(prefix)) throw new Error('Endereço fora do sujeito contextual.')
   const rest = physicalKey.slice(prefix.length),
     split = rest.indexOf('/'),
@@ -249,5 +280,5 @@ export function canonicalLessonCreationObjectKey(
     (tool === 'lesson-studio' && /^parts\/[a-f0-9]{64}\.[1-9]\d*\.gz$/.test(suffix))
   if (!valid || `${tool}/${block}/${suffix}` !== rest)
     throw new Error('Objeto contextual inválido.')
-  return `subject-lesson-creations/v1/${identity.kind}/${birth}/${physicalKey}`
+  return `subject-lesson-creations/v1/${kind}/${birth}/${physicalKey}`
 }

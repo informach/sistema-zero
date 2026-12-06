@@ -88,7 +88,9 @@ export function SchoolHome({
             Mural da escola
           </span>
           <p className="font-bold text-lg">Os jogos da sua escola</p>
-          <p className="text-muted-foreground text-sm">O mural da escola ainda não abriu.</p>
+          <p className="text-muted-foreground text-sm">
+            Aparecem aqui depois que a professora aprova.
+          </p>
         </Link>
       </div>
     </>

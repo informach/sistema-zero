@@ -1,0 +1,278 @@
+import 'server-only'
+import {
+  isSchoolWallCursor,
+  isSchoolWallView,
+  parseSchoolWallListView,
+  parseSchoolWallPostView,
+} from '@sistemazero/core/institutions'
+import { LearningStorageIdentitySchema } from '@sistemazero/core/learning-identity'
+import { NextResponse } from 'next/server'
+import { z } from 'zod'
+import type { CallOpts, GatewayResponse } from '../server/gateway'
+import { r2GetObjectUgc } from '../server/r2'
+import { schoolLessonActor } from '../server/school-lesson-creation-files'
+import type { SchoolTabletModule } from '../server/school-tablet'
+import {
+  readSchoolWallProject,
+  SchoolWallFileInvalidError,
+  SchoolWallProjectUnsupportedError,
+  type SchoolWallStorage,
+} from '../server/school-wall-files'
+import type { SchoolTabletClaims } from '../server/session'
+
+const NO_STORE = { 'cache-control': 'private, no-store' }
+const ERROR_CODE = /^[A-Z][A-Z0-9_]{0,63}$/
+const Id = z.uuid()
+const SubmitBody = z.strictObject({ lessonId: z.uuid(), blockId: z.uuid(), requestId: z.uuid() })
+const OwnDraft = z.object({
+  item: z
+    .object({
+      revision: z.number().int().positive(),
+      contentFingerprint: z
+        .string()
+        .regex(/^v[12]:[a-f0-9]{64}$/)
+        .optional(),
+    })
+    .passthrough()
+    .nullable(),
+  storageRef: z.string().nullable(),
+  parts: z.array(z.unknown()),
+  source: z.object({ identity: z.unknown(), generationCreatedAt: z.string() }),
+})
+
+type PostCtx = { params: Promise<{ postId: string }> }
+
+function error(status: number, code: string) {
+  return NextResponse.json({ error: { code } }, { status, headers: NO_STORE })
+}
+function ok(body: unknown, status = 200) {
+  return NextResponse.json(body, { status, headers: NO_STORE })
+}
+
+/** A recusa da borda volta só com o status e o código (o corpo de lá nunca chega à página). */
+function upstream(response: GatewayResponse<unknown>) {
+  if (response.status < 400 || response.status > 599) return error(502, 'UPSTREAM_ERROR')
+  const raw = (response.body as { error?: { code?: unknown } } | null)?.error?.code
+  const code = typeof raw === 'string' && ERROR_CODE.test(raw) ? raw : 'UPSTREAM_ERROR'
+  return error(response.status, code)
+}
+
+function fileFailure(req: Request, cause: unknown) {
+  if (req.signal.aborted) return error(499, 'REQUEST_CANCELLED')
+  if (cause instanceof SchoolWallProjectUnsupportedError) return error(409, cause.code)
+  if (cause instanceof SchoolWallFileInvalidError) return error(409, cause.code)
+  return error(503, 'SCHOOL_WALL_FILE_UNAVAILABLE')
+}
+
+type WallDeps = {
+  tablet: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>
+  gateway: { gatewayFetchHmac: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
+  storage?: SchoolWallStorage
+}
+
+/**
+ * C4 (Sistema Zero Escola, S03): o BFF do mural da escola no tablet (`/api/escola/mural*`).
+ *
+ * - Toda chamada, inclusive as leituras, pede a sessão do crachá de agora e a prova da página
+ *   (`x-sz-session` igual): a página do colega anterior não lê nem manda nada.
+ * - A lista, o jogo, jogar e tirar o envio vão ao serviço das escolas com o Bearer do crachá (a
+ *   borda confere a sessão no Auth e abre só os caminhos exatos). O serviço decide pela matrícula
+ *   de agora; a página recebe o apelido, nunca o nome nem o perfil de ninguém.
+ * - Jogar: o BFF lê os bytes da versão aprovada no servidor, deriva os endereços e confere a
+ *   impressão; nenhum endereço assinado vai ao navegador (revogar vale também nos arquivos).
+ * - Mandar: o BFF lê a versão confirmada do rascunho da aula pelo transporte privado do C1 (a aula
+ *   e o bloco autorizados pela sessão do crachá), confere os bytes e a impressão (só blocos e
+ *   JavaScript) e manda a revisão e a impressão; o serviço confere de novo no Members.
+ */
+export function createSchoolWallRoutes(deps: WallDeps) {
+  const storage: SchoolWallStorage = deps.storage ?? { open: r2GetObjectUgc }
+
+  async function guard(
+    req: Request,
+  ): Promise<{ session: SchoolTabletClaims } | { denied: ReturnType<typeof error> }> {
+    let session: SchoolTabletClaims | null
+    try {
+      session = await deps.tablet.readSession()
+    } catch {
+      return { denied: error(503, 'SESSION_UNAVAILABLE') }
+    }
+    if (!session) return { denied: error(401, 'SCHOOL_SESSION_REQUIRED') }
+    if (req.headers.get('x-sz-session') !== session.sessionId)
+      return { denied: error(409, 'SESSION_CHANGED') }
+    return { session }
+  }
+
+  async function postId(ctx: PostCtx) {
+    const parsed = Id.safeParse((await ctx.params).postId)
+    return parsed.success ? parsed.data.toLowerCase() : null
+  }
+
+  return {
+    /**
+     * A lista do mural: `?visao=todos|turma|meus&q=&cursor=`. Revisão do C4: o cursor do "Ver mais"
+     * vai ao serviço na forma do hub; o torto é 400 (nunca a primeira página de novo).
+     */
+    schoolWall: {
+      GET: async (req: Request) => {
+        const checked = await guard(req)
+        if ('denied' in checked) return checked.denied
+        const url = new URL(req.url)
+        const view = url.searchParams.get('visao')
+        const q = url.searchParams.get('q')
+        const cursor = url.searchParams.get('cursor')
+        if (cursor && !isSchoolWallCursor(cursor)) return error(400, 'VALIDATION_ERROR')
+        const response = await deps.tablet.gatewayFetch('/institutions/school-student/wall', {
+          signal: req.signal,
+          query: {
+            view: isSchoolWallView(view) ? view : undefined,
+            q: q && q.length <= 120 ? q : undefined,
+            cursor: cursor || undefined,
+          },
+        })
+        if (response.status !== 200) return upstream(response)
+        const list = parseSchoolWallListView(response.body)
+        return list ? ok(list) : error(502, 'UPSTREAM_ERROR')
+      },
+    },
+    /** Um jogo do mural (o próprio envio em qualquer situação, ou o aprovado do segmento). */
+    schoolWallPost: {
+      GET: async (req: Request, ctx: PostCtx) => {
+        const checked = await guard(req)
+        if ('denied' in checked) return checked.denied
+        const id = await postId(ctx)
+        if (!id) return error(400, 'VALIDATION_ERROR')
+        const response = await deps.tablet.gatewayFetch(
+          `/institutions/school-student/wall/posts/${id}`,
+          { signal: req.signal },
+        )
+        if (response.status !== 200) return upstream(response)
+        const post = parseSchoolWallPostView(response.body)
+        return post ? ok(post) : error(502, 'UPSTREAM_ERROR')
+      },
+    },
+    /** Jogar: o projeto da versão aprovada, lido e conferido no servidor. */
+    schoolWallPlay: {
+      POST: async (req: Request, ctx: PostCtx) => {
+        const checked = await guard(req)
+        if ('denied' in checked) return checked.denied
+        const id = await postId(ctx)
+        if (!id) return error(400, 'VALIDATION_ERROR')
+        const response = await deps.tablet.gatewayFetch(
+          `/institutions/school-student/wall/posts/${id}/play`,
+          { method: 'POST', body: {}, signal: req.signal, timeoutMs: 20_000 },
+        )
+        if (response.status !== 200) return upstream(response)
+        const body = response.body as { post?: unknown; download?: unknown } | null
+        const post = parseSchoolWallPostView(body?.post)
+        if (!post || post.id !== id) return error(502, 'UPSTREAM_ERROR')
+        try {
+          const game = await readSchoolWallProject({
+            raw: body?.download,
+            storage,
+            signal: req.signal,
+          })
+          return ok({ post, project: game.project })
+        } catch (cause) {
+          return fileFailure(req, cause)
+        }
+      },
+    },
+    /**
+     * Mandar o jogo da aula para a professora olhar: a versão confirmada do rascunho do bloco do
+     * Estúdio, lida pela sessão do crachá e conferida aqui; a turma e o título vêm do servidor.
+     */
+    schoolWallSubmit: {
+      POST: async (req: Request) => {
+        const checked = await guard(req)
+        if ('denied' in checked) return checked.denied
+        const parsed = SubmitBody.safeParse(await req.json().catch(() => null))
+        if (!parsed.success) return error(400, 'VALIDATION_ERROR')
+        const lessonId = parsed.data.lessonId.toLowerCase()
+        const blockId = parsed.data.blockId.toLowerCase()
+        const own = await deps.gateway.gatewayFetchHmac(
+          `/members/internal/school-student/lesson-creations/lesson-studio/${blockId}/download`,
+          {
+            method: 'POST',
+            signal: req.signal,
+            body: { actor: schoolLessonActor(checked.session), lessonId },
+          },
+        )
+        if (own.status !== 200) {
+          // Só a recusa do crachá de agora (a fonte negada no Auth) e a da vaga passam com o código.
+          const code = (own.body as { error?: { code?: unknown } } | null)?.error?.code
+          if (
+            (own.status === 401 || own.status === 403) &&
+            code !== 'ACCESS_DENIED' &&
+            code !== 'SCHOOL_SEAT_REQUIRED'
+          )
+            return error(502, 'UPSTREAM_ERROR')
+          return upstream(own)
+        }
+        const draft = OwnDraft.safeParse(own.body)
+        if (!draft.success) return error(502, 'UPSTREAM_ERROR')
+        const item = draft.data.item
+        if (!item?.contentFingerprint || !draft.data.storageRef)
+          return error(409, 'SCHOOL_WALL_NOT_SAVED')
+        let identity: { kind: string; profileId?: string }
+        try {
+          identity = LearningStorageIdentitySchema.parse(draft.data.source.identity)
+        } catch {
+          return error(502, 'UPSTREAM_ERROR')
+        }
+        // O jogo é do perfil do crachá de agora, nunca de outro.
+        if (identity.kind !== 'learner_profile' || identity.profileId !== checked.session.profileId)
+          return error(502, 'UPSTREAM_ERROR')
+        try {
+          await readSchoolWallProject({
+            raw: {
+              profileId: checked.session.profileId,
+              lessonId,
+              blockId,
+              item: { revision: item.revision, contentFingerprint: item.contentFingerprint },
+              storageRef: draft.data.storageRef,
+              parts: draft.data.parts,
+              generationCreatedAt: draft.data.source.generationCreatedAt,
+            },
+            storage,
+            signal: req.signal,
+            expected: { profileId: checked.session.profileId, lessonId, blockId },
+          })
+        } catch (cause) {
+          return fileFailure(req, cause)
+        }
+        const response = await deps.tablet.gatewayFetch('/institutions/school-student/wall/posts', {
+          method: 'POST',
+          signal: req.signal,
+          timeoutMs: 20_000,
+          body: {
+            lessonId,
+            blockId,
+            revision: item.revision,
+            contentFingerprint: item.contentFingerprint,
+            requestId: parsed.data.requestId.toLowerCase(),
+          },
+        })
+        if (response.status !== 200 && response.status !== 201) return upstream(response)
+        const body = response.body as { post?: unknown; created?: unknown } | null
+        const post = parseSchoolWallPostView(body?.post)
+        if (!post?.mine) return error(502, 'UPSTREAM_ERROR')
+        return ok({ post, created: body?.created === true }, response.status)
+      },
+    },
+    /** Tirar o próprio envio (esperando ou no mural). */
+    schoolWallWithdraw: {
+      POST: async (req: Request, ctx: PostCtx) => {
+        const checked = await guard(req)
+        if ('denied' in checked) return checked.denied
+        const id = await postId(ctx)
+        if (!id) return error(400, 'VALIDATION_ERROR')
+        const response = await deps.tablet.gatewayFetch(
+          `/institutions/school-student/wall/posts/${id}/withdraw`,
+          { method: 'POST', body: {}, signal: req.signal },
+        )
+        if (response.status !== 200) return upstream(response)
+        return ok({ withdrawn: true })
+      },
+    },
+  }
+}

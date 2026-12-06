@@ -167,6 +167,15 @@ describe('Instituições no gateway', () => {
         'members-internal-school-access-staff',
         // Revisão do lote F: a guarda de agora de quem acompanha o perfil.
         'auth-internal-guardian-authorization',
+        // C4: o mural da escola (o envio e a decisão no hub; a fonte do jogo no Members).
+        'hub-internal-school-wall-submit',
+        'hub-internal-school-wall-query',
+        // Revisão do C4: a conta exata do P1 e do P2.
+        'hub-internal-school-wall-count',
+        'hub-internal-school-wall-decide',
+        'hub-internal-school-wall-withdraw',
+        'members-internal-school-wall-sources',
+        'members-internal-school-wall-download',
       ],
     })
     // Toda rota da lista existe (as daqui e o envio do Messaging da config real). E1: o consumidor
