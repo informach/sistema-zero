@@ -24,6 +24,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun --no-env-file test --cwd packages/core tests/project-structure.test.ts tests/project-relationships.test.ts tests/section-progression.test.ts tests/project-execution.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSemanticNames.test.ts
   inventory:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
