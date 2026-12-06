@@ -1,0 +1,399 @@
+import {
+  type LearnerRemovalPeerReceipt,
+  type LearnerRemovalPeerRequest,
+  LearnerRemovalPeerRequestSchema,
+  learnerRemovalPeerReceiptHash,
+} from '@sistemazero/core/account-removal/learner'
+import { sha256Hex } from '@sistemazero/core/security'
+import { and, asc, eq, inArray, type SQL, sql } from 'drizzle-orm'
+import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core'
+import {
+  LearnerRemovalPeerConflictError,
+  LearnerRemovalPurposeUnavailableError,
+} from '../../../domain/account-removal/learner-removal-errors'
+import { DrizzleActivityAttemptObjectsRepository } from './activity-attempt-objects.repository'
+import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
+import type { Database } from './db'
+import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import {
+  activityAttemptOperations,
+  activityAttempts,
+  activitySuggestions,
+  attemptProjectRevisions,
+  avatarConfigs,
+  avatarInventory,
+  certificatesIssued,
+  coinEvents,
+  creatorJourneyCourseGrants,
+  gamificationProfiles,
+  journeyExecutions,
+  leagueMembership,
+  learningAttempts,
+  learningCourseRatings,
+  learningCreations,
+  learningPreferences,
+  learningSavedCourses,
+  lessonBlockProgress,
+  lessonCompletions,
+  lessonEvidence,
+  lessonNavigation,
+  lessonProgress,
+  lessonSectionProgress,
+  liveWorkspaces,
+  masteryAwards,
+  masterySubmissions,
+  missionClaims,
+  moradaHouses,
+  participationEvidence,
+  quizAttempts,
+  roomInventory,
+  roomState,
+  sharedLearningParticipants,
+  sharedLearningSessions,
+  studioBlockGrants,
+  studioSubmissions,
+  userBadges,
+  xpEvents,
+} from './schema'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+type Budget = () => Promise<void>
+/** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v1'
+
+type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
+const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
+  and(eq(user, p), eq(audience, 'kids'))
+const lessonFact = (kind: AnyPgColumn, user: AnyPgColumn) => (p: string) =>
+  and(eq(kind, 'learner_profile'), eq(user, p))
+const subject = (kind: AnyPgColumn, id: AnyPgColumn) => (p: string) =>
+  and(eq(kind, 'learner_profile'), eq(id, p))
+
+/** Os fatos da criança, na ordem das FKs (submissões de maestria levam revisões em cascata). */
+const DELETE_STEPS: Step[] = [
+  ...(
+    [
+      ['lesson_navigation', lessonNavigation],
+      ['lesson_section_progress', lessonSectionProgress],
+      ['lesson_block_progress', lessonBlockProgress],
+      ['learning_attempts', learningAttempts],
+      ['lesson_evidence', lessonEvidence],
+      ['lesson_completions', lessonCompletions],
+      ['lesson_progress', lessonProgress],
+      ['quiz_attempts', quizAttempts],
+      ['studio_submissions', studioSubmissions],
+    ] as const
+  ).map(([key, table]) => ({
+    key,
+    table: table as PgTable,
+    where: lessonFact(table.subjectKind, table.userId),
+  })),
+  {
+    key: 'learning_preferences',
+    table: learningPreferences,
+    where: subject(learningPreferences.subjectKind, learningPreferences.subjectId),
+  },
+  {
+    key: 'learning_course_ratings',
+    table: learningCourseRatings,
+    where: subject(learningCourseRatings.subjectKind, learningCourseRatings.subjectId),
+  },
+  {
+    key: 'learning_saved_courses',
+    table: learningSavedCourses,
+    where: subject(learningSavedCourses.subjectKind, learningSavedCourses.subjectId),
+  },
+  {
+    key: 'certificates_issued',
+    table: certificatesIssued,
+    where: (p) =>
+      and(eq(certificatesIssued.userId, p), eq(certificatesIssued.subjectKind, 'learner_profile')),
+  },
+  ...(
+    [
+      ['mastery_awards', masteryAwards],
+      ['mastery_submissions', masterySubmissions],
+      ['creator_journey_course_grants', creatorJourneyCourseGrants],
+      ['xp_events', xpEvents],
+      ['coin_events', coinEvents],
+      ['user_badges', userBadges],
+      ['mission_claims', missionClaims],
+      ['league_membership', leagueMembership],
+      ['studio_block_grants', studioBlockGrants],
+      ['avatar_inventory', avatarInventory],
+      ['avatar_configs', avatarConfigs],
+      ['room_inventory', roomInventory],
+      ['room_state', roomState],
+      ['morada_houses', moradaHouses],
+      ['gamification_profiles', gamificationProfiles],
+    ] as const
+  ).map(([key, table]) => ({
+    key,
+    table: table as PgTable,
+    where: kids(table.userId, table.audience),
+  })),
+  {
+    key: 'journey_executions',
+    table: journeyExecutions,
+    where: (p) => eq(journeyExecutions.profileId, p),
+  },
+  {
+    key: 'activity_suggestions',
+    table: activitySuggestions,
+    where: (p) => eq(activitySuggestions.profileId, p),
+  },
+]
+
+async function count(tx: Tx, query: SQL) {
+  const [row] = await tx.execute<{ count: number }>(
+    sql`with changed as(${query}) select count(*)::int as count from changed`,
+  )
+  return row?.count ?? 0
+}
+
+/**
+ * As tentativas do player (P1-11) da criança: as próprias e a participação nas duplas. Os arquivos
+ * vão para a fila de retirada (`retireOwner`, F2a); a sessão da dupla só sai quando ninguém mais
+ * participa (o colega continua com o projeto da dupla).
+ */
+async function eraseLearnerAttemptsOn(
+  tx: Tx,
+  profileId: string,
+  beforeSql: Budget,
+  objects: DrizzleActivityAttemptObjectsRepository,
+) {
+  const deleted: Record<string, number> = {},
+    queued: Record<string, number> = {}
+  await beforeSql()
+  const participations = await tx
+    .select({ sessionId: sharedLearningParticipants.sessionId })
+    .from(sharedLearningParticipants)
+    .where(eq(sharedLearningParticipants.profileId, profileId))
+  const sessionIds = [...new Set(participations.map((row) => row.sessionId))].sort()
+  if (sessionIds.length) {
+    await beforeSql()
+    await tx
+      .select({ id: sharedLearningSessions.id })
+      .from(sharedLearningSessions)
+      .where(inArray(sharedLearningSessions.id, sessionIds))
+      .orderBy(asc(sharedLearningSessions.id))
+      .for('update')
+  }
+  await beforeSql()
+  const attempts = await tx
+    .select({ id: activityAttempts.id })
+    .from(activityAttempts)
+    .where(eq(activityAttempts.profileId, profileId))
+    .orderBy(asc(activityAttempts.id))
+    .for('update')
+  const attemptIds = attempts.map((row) => row.id)
+  let objectsQueued = 0
+  for (const id of attemptIds)
+    objectsQueued += await objects.retireOwner(tx, { kind: 'attempt', id }, beforeSql)
+  if (attemptIds.length) {
+    await beforeSql()
+    deleted.participation_evidence = await count(
+      tx,
+      sql`delete from ${participationEvidence} where ${inArray(participationEvidence.attemptId, attemptIds)} returning 1`,
+    )
+    await beforeSql()
+    deleted.attempt_project_revisions = await count(
+      tx,
+      sql`delete from ${attemptProjectRevisions} where ${inArray(attemptProjectRevisions.attemptId, attemptIds)} returning 1`,
+    )
+  }
+  await beforeSql()
+  deleted.shared_learning_participants = await count(
+    tx,
+    sql`delete from ${sharedLearningParticipants} where ${eq(sharedLearningParticipants.profileId, profileId)} returning 1`,
+  )
+  // A dupla sem mais ninguém: o projeto dela sai, e os arquivos vão para a fila.
+  const orphans: string[] = []
+  for (const sessionId of sessionIds) {
+    await beforeSql()
+    const [other] = await tx
+      .select({ id: sharedLearningParticipants.sessionId })
+      .from(sharedLearningParticipants)
+      .where(eq(sharedLearningParticipants.sessionId, sessionId))
+      .limit(1)
+    if (!other) orphans.push(sessionId)
+  }
+  for (const sessionId of orphans)
+    objectsQueued += await objects.retireOwner(tx, { kind: 'shared', id: sessionId }, beforeSql)
+  if (orphans.length) {
+    await beforeSql()
+    deleted.shared_project_revisions = await count(
+      tx,
+      sql`delete from ${attemptProjectRevisions} where ${inArray(attemptProjectRevisions.sharedSessionId, orphans)} returning 1`,
+    )
+  }
+  if (attemptIds.length) {
+    // Sucessoras antes das antecessoras (a FK para a tentativa anterior é restrict).
+    await beforeSql()
+    await tx
+      .update(activityAttempts)
+      .set({ predecessorAttemptId: null })
+      .where(inArray(activityAttempts.id, attemptIds))
+    await beforeSql()
+    deleted.activity_attempts = await count(
+      tx,
+      sql`delete from ${activityAttempts} where ${inArray(activityAttempts.id, attemptIds)} returning 1`,
+    )
+  }
+  if (orphans.length) {
+    await beforeSql()
+    deleted.shared_learning_sessions = await count(
+      tx,
+      sql`delete from ${sharedLearningSessions} where ${inArray(sharedLearningSessions.id, orphans)} returning 1`,
+    )
+  }
+  // O colega fica; quem estava na vez deixa de ser esta criança.
+  if (sessionIds.length) {
+    await beforeSql()
+    await tx
+      .update(sharedLearningSessions)
+      .set({ operatorProfileId: null })
+      .where(
+        and(
+          inArray(sharedLearningSessions.id, sessionIds),
+          eq(sharedLearningSessions.operatorProfileId, profileId),
+        ),
+      )
+  }
+  await beforeSql()
+  deleted.activity_attempt_operations = await count(
+    tx,
+    sql`delete from ${activityAttemptOperations} where ${eq(activityAttemptOperations.actorId, profileId)} returning 1`,
+  )
+  queued.activity_attempt_objects = objectsQueued
+  return { deleted, queued }
+}
+
+/**
+ * Par Members da exclusão definitiva do perfil da criança (lote 3). Dentro da janela do propósito
+ * (2 s, relido no Auth pelo serviço): cerca do perfil, tentativas e arquivos, fatos de lição,
+ * preferências, certificados e gamificação do público Kids. Idempotente pela operação.
+ * Retido (vai à revisão até o par cobrir): as criações (apagamento canônico da frente Escola) e os
+ * projetos das oficinas ao vivo.
+ */
+export class DrizzleLearnerRemovalPeerRepository {
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  async purge(
+    input: LearnerRemovalPeerRequest,
+    window: { validUntil: number; assertCurrent: () => number },
+  ): Promise<LearnerRemovalPeerReceipt> {
+    const command = LearnerRemovalPeerRequestSchema.parse(input)
+    if (command.namespace !== 'members') throw new LearnerRemovalPeerConflictError()
+    const requestHash = sha256Hex(
+        JSON.stringify({ purpose: 'learner_removal_peer_request_v1', command }),
+      ),
+      profileId = command.target.profileId
+    const objects = new DrizzleActivityAttemptObjectsRepository(this.db, this.clock)
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        const budget = async () => {
+          const remaining = window.validUntil - window.assertCurrent()
+          if (remaining <= 0) throw new LearnerRemovalPurposeUnavailableError()
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
+          )
+        }
+        await budget()
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`learner-removal-peer:${command.operationId}`},0))`,
+        )
+        await budget()
+        const [replay] = await tx
+          .select()
+          .from(learnerRemovalPeerReceipts)
+          .where(eq(learnerRemovalPeerReceipts.operationId, command.operationId))
+        if (replay) {
+          if (replay.requestHash !== requestHash || replay.profileId !== profileId)
+            throw new LearnerRemovalPeerConflictError()
+          return replay.receipt
+        }
+        await budget()
+        const [canonical] = await tx
+          .select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, profileId))
+        // A ordem única dos escritores: conta do criador → perfil → quota (`lockCanonicalSubject`).
+        for (const key of [
+          ...(canonical?.creatorAccountSnapshotId
+            ? [`members-account:${canonical.creatorAccountSnapshotId}`]
+            : []),
+          `learner-profile:${profileId}`,
+          `creation-quota:${profileId}`,
+        ]) {
+          await budget()
+          await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key},0))`)
+        }
+        const now = this.clock()
+        // A cerca: nenhum escritor grava mais para esta criança.
+        if (canonical && !canonical.deletedAt) {
+          await budget()
+          await tx
+            .update(canonicalLearnerProfiles)
+            .set({ deletedAt: now })
+            .where(eq(canonicalLearnerProfiles.profileId, profileId))
+        }
+        const attempts = await eraseLearnerAttemptsOn(tx, profileId, budget, objects)
+        const deleted: Record<string, number> = { ...attempts.deleted }
+        for (const step of DELETE_STEPS) {
+          await budget()
+          deleted[step.key] = await count(
+            tx,
+            sql`delete from ${step.table} where ${step.where(profileId)} returning 1`,
+          )
+        }
+        await budget()
+        const [creations] = await tx.execute<{ count: number }>(
+          sql`select count(*)::int as count from ${learningCreations} where subject_kind='learner_profile' and subject_id=${profileId}::uuid and deleted_at is null`,
+        )
+        await budget()
+        const [workspaces] = await tx.execute<{ count: number }>(
+          sql`select count(*)::int as count from ${liveWorkspaces} where learner_id=${profileId}::uuid`,
+        )
+        const retained = Object.fromEntries(
+          Object.entries({
+            learning_creations: creations?.count ?? 0,
+            live_workspaces: workspaces?.count ?? 0,
+          }).filter(([, value]) => value > 0),
+        )
+        const base = {
+          namespace: 'members' as const,
+          operationId: command.operationId,
+          target: command.target,
+          state: 'peer_purged' as const,
+          purposeHash: command.expectedPurposeHash,
+          policy: MEMBERS_LEARNER_POLICY,
+          completedAt: now.toISOString(),
+          deleted: Object.fromEntries(Object.entries(deleted).filter(([, value]) => value > 0)),
+          queued: Object.fromEntries(
+            Object.entries(attempts.queued).filter(([, value]) => value > 0),
+          ),
+          retained,
+        }
+        const receipt: LearnerRemovalPeerReceipt = {
+          ...base,
+          receiptHash: learnerRemovalPeerReceiptHash(base),
+        }
+        await budget()
+        await tx.insert(learnerRemovalPeerReceipts).values({
+          operationId: command.operationId,
+          profileId,
+          requestHash,
+          receipt,
+          completedAt: now,
+        })
+        window.assertCurrent()
+        return receipt
+      }),
+    )
+  }
+}

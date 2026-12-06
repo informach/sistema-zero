@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
+import { learnerRemovalPeerReceiptHash } from '@sistemazero/core/account-removal/learner'
 import {
   deriveCompletionPolicy,
   LearnerLibraryPageSchema,
@@ -7,7 +8,10 @@ import {
 import { ActivityDraftContentSchema } from '@sistemazero/core/activity-library'
 import { eq } from 'drizzle-orm'
 import { attemptIdFor } from '../../src/domain/activity-attempts/attempt'
+import { activityAttemptObjects } from '../../src/infrastructure/persistence/drizzle/activity-attempt-objects.schema'
 import { DrizzleActivityAttemptRepository } from '../../src/infrastructure/persistence/drizzle/activity-attempts.repository'
+import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile.schema'
+import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import {
   accessWorkStarts,
   activityAttempts,
@@ -352,6 +356,53 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       permit: key.body,
     })
     expect(saved.status).toBe(200)
+  })
+
+  test('exclusão da criança (lote 3): tentativas e projeto saem, arquivos vão para a fila, a cerca fecha; repetir devolve o mesmo recibo', async () => {
+    const kid = h.child()
+    const other = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    expect((await save(kid, attempt.id, PASSING_PROJECT, 0)).status).toBe(200)
+    const kept = attemptOf((await start(other, await licensed(other))).body)
+    expect((await save(other, kept.id, PASSING_PROJECT, 0)).status).toBe(200)
+    const repository = new DrizzleLearnerRemovalPeerRepository(h.db, h.now)
+    const request = {
+      purpose: 'learner_removal_peer_v1' as const,
+      namespace: 'members' as const,
+      operationId: randomUUID(),
+      target: { kind: 'learner_profile' as const, profileId: kid.profileId },
+      expectedPurposeHash: 'a'.repeat(64),
+    }
+    const window = () => {
+      const at = h.now().getTime()
+      return { validUntil: at + 2000, assertCurrent: () => at + 1 }
+    }
+    const receipt = await repository.purge(request, window())
+    expect(receipt).toMatchObject({ namespace: 'members', state: 'peer_purged', retained: {} })
+    expect(receipt.deleted.activity_attempts).toBe(1)
+    expect(receipt.deleted.attempt_project_revisions).toBe(1)
+    expect(receipt.queued.activity_attempt_objects).toBeGreaterThanOrEqual(1)
+    expect(learnerRemovalPeerReceiptHash(receipt)).toBe(receipt.receiptHash)
+    // A criança não tem mais tentativa; o colega segue com a dele.
+    expect((await get(kid, attempt.id)).status).not.toBe(200)
+    expect((await get(other, kept.id)).status).toBe(200)
+    const [fence] = await h.db
+      .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
+      .from(canonicalLearnerProfiles)
+      .where(eq(canonicalLearnerProfiles.profileId, kid.profileId))
+    expect(fence?.deletedAt).not.toBeNull()
+    const queued = await h.db
+      .select({ reason: activityAttemptObjects.retireReason })
+      .from(activityAttemptObjects)
+      .where(eq(activityAttemptObjects.ownerId, attempt.id))
+    expect(queued.length).toBeGreaterThan(0)
+    expect(queued.every((row) => row.reason === 'removal')).toBe(true)
+    // Repetir o mesmo pedido devolve o mesmo recibo; outro alvo na mesma operação é conflito.
+    expect(await repository.purge(request, window())).toEqual(receipt)
+    const conflict = await repository
+      .purge({ ...request, target: { ...request.target, profileId: other.profileId } }, window())
+      .catch((error: unknown) => error)
+    expect(conflict instanceof Error).toBe(true)
   })
 
   test('repetir a operação devolve a mesma tentativa; outro pedido com a mesma chave é conflito', async () => {

@@ -4,6 +4,7 @@ import { CheckAccessService } from './application/access/check-access.service'
 import { AccessCheckService } from './application/access-check/access-check.service'
 import { ProfileScopedAccessService } from './application/access-check/profile-scoped-access.service'
 import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
+import { LearnerRemovalPeerService } from './application/account-removal/learner-removal-peer.service'
 import { CreationCleanupService } from './application/admin/creation-cleanup/creation-cleanup.service'
 import { PurgeUserDataService } from './application/admin/purge-user-data/purge-user-data.service'
 import { AdultJourneyService } from './application/adult-journey/adult-journey.service'
@@ -191,6 +192,7 @@ import { createGatewayMessagingClient } from './infrastructure/gateways/gateway-
 import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
 import { createHubHttpGateway, noopHubGateway } from './infrastructure/gateways/hub-http.gateway'
 import { createHubSubjectReportHttpGateway } from './infrastructure/gateways/hub-subject-report-http.gateway'
+import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
 import { LiveProfileOwnershipGateway } from './infrastructure/gateways/live-profile-ownership.gateway'
 import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oauth'
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
@@ -258,6 +260,7 @@ import {
 } from './infrastructure/persistence/drizzle/help.repository'
 import { DrizzleInstitutionalFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/institutional-family-admission'
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
+import { DrizzleLearnerRemovalPeerRepository } from './infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
@@ -1818,6 +1821,18 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
         )
       : undefined
+  // Exclusão definitiva do perfil da criança (lote 3): o par Members. Sem Auth, a rota não existe.
+  const learnerRemovalPeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new LearnerRemovalPeerService(
+          createLearnerRemovalPurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+          }),
+          new DrizzleLearnerRemovalPeerRepository(db, clock),
+          clock,
+        )
+      : undefined
   // E6 e A2: as referências da BNCC de cada aula (o Admin grava; o Admin e a escola leem).
   const curriculumRefs = new LessonCurriculumRefsService({
     repository: new DrizzleLessonCurriculumRefsRepository(db),
@@ -1827,6 +1842,14 @@ export async function createApplication(env: Env): Promise<Application> {
     ...accessRightsHttpDeps(accessRights, env),
     ...(adultRemovalPeer
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
+      : {}),
+    ...(learnerRemovalPeer
+      ? {
+          learnerRemovalPeer: {
+            service: learnerRemovalPeer,
+            internalToken: env.INTERNAL_API_TOKEN,
+          },
+        }
       : {}),
     familyProfileSources: {
       service: familyProfileSources,

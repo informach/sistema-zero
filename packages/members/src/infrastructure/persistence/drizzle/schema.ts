@@ -5,14 +5,15 @@ import {
 } from './activity-demo-private.schema'
 import { creationToolEnum } from './creation-tool.schema'
 import { editorialItems } from './editorial.schema'
+import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
 
 export { activityAttemptObjects } from './activity-attempt-objects.schema'
 export {
   activityDemoPrivateObjects,
   activityDemoPrivateOperations,
 } from './activity-demo-private.schema'
-
 export { creationToolEnum } from './creation-tool.schema'
+export { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
 
 import {
   creationHistoryDecisions,
@@ -7096,6 +7097,7 @@ export const journeyExecutions = members.table(
 
 export const schema = {
   activityAttemptObjects,
+  learnerRemovalPeerReceipts,
   activityDemoPrivateObjects,
   activityDemoPrivateOperations,
   activityGuardianDemos,

@@ -382,6 +382,36 @@ Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só d
   possíveis (o presencial só com a matriz de qualificação no tablet). Só leitura, sem migration.
   Teste: `tests/integration/school-workshop-content.test.ts`.
 
+## Exclusão definitiva do perfil da criança: o par Members (lote 3, 06/12/2026)
+
+Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano.md`.
+
+- **Rota:** `POST /members/internal/learner-removal/peer`, chamada só pelo trabalhador do Auth (token
+  interno, sem sessão de pessoa).
+- **Serviço:** `LearnerRemovalPeerService` relê o propósito no Auth
+  (`/auth/internal/learner-removal-purpose`) antes de qualquer transação. Sem confirmação (ainda
+  no prazo ou cancelada), ou com hash diferente, recusa sem efeito.
+- **Repositório:** `learner-removal-peer.repository.ts`, política `members-learner-v1`.
+  - Trava `learner-removal-peer:<op>` e devolve o recibo já gravado (replay). Depois, a ordem dos
+    escritores: conta do criador → `learner-profile` → `creation-quota`.
+  - A cerca é `canonical_learner_profiles.deleted_at`.
+  - **Tentativas (fecha a F2b):** apaga as próprias e sai das duplas. A dupla só sai quando ninguém
+    mais participa. Os arquivos entram na fila com `retireOwner`.
+  - Apaga também:
+    - os fatos de lição `learner_profile`;
+    - preferências, avaliações e "Minha lista" da criança;
+    - certificados;
+    - a gamificação do público `kids`;
+    - `journey_executions` e `activity_suggestions`.
+  - **Recibo:** fica em `learner_removal_peer_receipts` (migration 0287), com as contagens `deleted`,
+    `queued` e `retained`.
+- **Retido (a operação vai à revisão):**
+  - as criações (`learning_creations`), que esperam o `eraseCanonicalSubjectCreationsOn` da frente
+    Escola;
+  - os projetos das oficinas ao vivo (`live_workspaces`).
+- **Ainda não coberto:** a janela de 2 s limita a criança com muitos dados. Lotes retomáveis
+  ficam para depois.
+
 ## Arquivos das tentativas: licença por arquivo e retirada (P1-11 F2a, 06/12/2026)
 
 - **Pedido da chave** (`GET /members/activity-attempts/:id/projects/:step/key/:sha`): agora é uma

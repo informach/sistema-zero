@@ -62,7 +62,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 |---|---|---|---|
 | 1 ✅ | Contratos: pedido, confirmação, propósito, pedido e recibo dos pares, finalização com a lista de pares ligados | core `account-removal/learner-*.ts` | nenhum |
 | 2 ✅ | Operação no Auth: confirmar (principal, login recente, `manage_consents`), cancelar em 7 dias, bloquear o perfil, revogar sessões, ler o propósito | Auth | migration nova |
-| 3 | Par do members: cerca `deleted_at`, tentativas (F2b) com `retireOwner`, fatos de lição `learner_profile`, criações (fila canônica), gamificação, live, recibo | members | migration nova (recibos) |
+| 3 ✅ (criações e oficinas ao vivo retidas) | Par do members: cerca `deleted_at`, tentativas (F2b) com `retireOwner`, fatos de lição `learner_profile`, criações (fila canônica), gamificação, live, recibo | members | migration nova (recibos) |
 | 4 | Trabalhador e finalização no Auth, com os pares ligados por variável | Auth | — |
 | 5 | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
 | 6 | Par do hub | hub | migration |
