@@ -348,6 +348,9 @@ export function learningRoutes(deps: LearningRoutesDeps) {
               checks: completion.projectChecks ?? [],
               project: body.project,
               ...(body.initialProject === undefined ? {} : { initialProject: body.initialProject }),
+              ...(body.referenceProjects === undefined
+                ? {}
+                : { referenceProjects: body.referenceProjects }),
               requester: `admin-${resolveUserId(headers)}`,
             })
           },

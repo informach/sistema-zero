@@ -19,9 +19,11 @@ import {
   type SectionProjectLiveContext,
   SectionProjectLiveContextSchema,
   type SectionPythonProjectCheck,
+  STUDIO_PROJECT_EXAMPLE_LIMITS,
   sectionProjectChecksEnvironmentIssue,
   summarizeSectionObjectives,
 } from '@sistemazero/core/learning'
+import { isStudioAuthoringProject } from '@sistemazero/core/studio/authoring-project'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import type { StudioProjectCuration } from '@sistemazero/core/studio/project-capabilities'
 import { StudioProjectCurationSchema } from '@sistemazero/core/studio/project-capabilities'
@@ -366,8 +368,36 @@ export class SectionProgressionService {
       )
         throw new ValidationError('O gabarito usa outro modelo Pro que o projeto inicial.')
     }
+    let referenceProjects: readonly unknown[] | undefined
+    if (input.referenceProjects !== undefined) {
+      try {
+        const captured = copyStudioProjectJson(input.referenceProjects, {
+          nodes: 500_000,
+          textChars: STUDIO_PROJECT_EXAMPLE_LIMITS.maxLessonBytes,
+          depth: 40_064,
+        })
+        if (
+          !Array.isArray(captured) ||
+          captured.length > 2 ||
+          captured.some(
+            (reference: unknown) =>
+              !isStudioAuthoringProject(reference) ||
+              reference.bridgeCodeAhead === true ||
+              JSON.stringify(reference).length > MAX_STUDIO_PROJECT_CHARS ||
+              studioProjectContinuityIssue(reference, input.initialProject ?? input.project) !==
+                null,
+          )
+        )
+          throw new Error('Invalid private authoring references')
+        referenceProjects = captured
+      } catch {
+        throw new ValidationError(
+          'As referências privadas precisam conter apenas os exemplos válidos desta parte e do mesmo ambiente.',
+        )
+      }
+    }
     try {
-      return await this.evaluateObjectives({ ...input, screenshots: true })
+      return await this.evaluateObjectives({ ...input, referenceProjects, screenshots: true })
     } catch (error) {
       // A equipe precisa do MOTIVO da recusa (a criança só lê "não consegui testar").
       if (error instanceof ProjectCheckRejectedError) throw new ValidationError(error.reason)

@@ -1028,6 +1028,8 @@ export const SectionProjectParams = t.Object({ lessonId: Id, sectionId: Id })
 /** "Testar agora" da autoria: objetivos contra um projeto (o inicial ou o gabarito), sem guardar. */
 export const ProjectChecksTestBody = t.Object({
   project: t.Unknown(),
+  /** Private entry/solution snapshots supplied only by authenticated authoring. */
+  referenceProjects: t.Optional(t.Array(t.Unknown(), { maxItems: 2 })),
   /** O projeto inicial do bloco: a base das ideias de código ("só conta o que mudou"). */
   initialProject: t.Optional(t.Unknown()),
   checks: t.Array(
