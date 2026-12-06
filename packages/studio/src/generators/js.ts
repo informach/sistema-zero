@@ -390,7 +390,6 @@ export function generateJSWithMap(opts: GenerateJSOptions): GenerateJSWithMapRes
   const map = new SourceMapBuilder()
   // Aborta cedo (erro tipado e capturável) numa IR aninhada demais — antes que
   // as recursões abaixo (hoist/escopo/compilação) estourem a pilha do motor.
-  assertJSDepth(opts.statements)
   const statements = prepareLegacyStatements(opts.statements)
   const identifiers = createPreparedIdentifierScope(statements)
   const canvasImageSources = collectCanvasImageSources(statements)
