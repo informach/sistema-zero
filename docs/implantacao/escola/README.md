@@ -2773,7 +2773,7 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
   professora só para ler; os combinados ("Feita antes", a chave `shareJourneyCompletionsWithSchool`,
   desligada até a família ligar; o Zappy pela regra da escola); o que a escola vê e não vê; "Se
   <nome> sair da escola".
-- **F6, a fonte Escola** (Kids, `/pais/conta`). A vaga é POR PERFIL: a concessão efetiva do perfil na
+- **F6, a fonte Escola** (Kids, `/pais/conta`; desde o D1, Conta › Compras do Família). A vaga é POR PERFIL: a concessão efetiva do perfil na
   fonte `institution_contract`, lida no Members, nunca deduzida da conta. O filho com vaga ganha o
   selo "Escola" e "A escola paga a vaga de <nome> nas atividades da escola"; com o plano da família
   ativo, "As duas fontes somam". "Se algo mudar" ganha a escola: a escola deixar de pagar não muda a
@@ -4291,3 +4291,76 @@ Commits: `33640d1bff` (S1), `f7ffe7ceff` (achado 1 e o bilhete antes do tablet),
   `institution-school-activities.service` (23); auth `school-learning-scope` (2). Os fixtures de
   navegador `bilhete-browser.tsx` (Família), `school-tablet-browser.tsx` (Kids), `passos-browser.tsx`
   e `impressos-browser.tsx` (Escola) empacotam com o mesmo `bun build` dos executores.
+
+### D1. A fonte Escola por perfil no Família (commit local)
+
+Decisão da Helena (06/12): levar o F6 para o Família. O lote F pôs a fonte Escola por perfil e o "Se
+algo mudar" com a escola na Conta dos pais do Kids (`/pais/conta`). Depois a frente Família tirou a
+área dos pais do Kids (fase 1 do corte). O `/pais/conta` só leva ao Família, e o F6 não tinha ido junto.
+
+- **Onde.** Em Conta › Compras do Família (`/conta/compras`, "Compras e assinatura"). É a tela
+  equivalente: a assinatura ("Você paga hoje" no canvas), as compras ("Minhas compras") e as bolsas
+  dos filhos, que vieram da mesma Conta do Kids. O `/pais/conta/planos` do Kids já levava para lá.
+- **"De onde vem o acesso de cada filho"**, logo depois da assinatura. Um cartão por filho da conta.
+  O filho com a vaga da escola ganha o selo "Escola" e "A escola paga a vaga de <nome> nas atividades
+  da escola.". Cada cartão leva a "Ver as vagas da família de <nome>"
+  (`/minha-familia/crianca/:id/acessos`, onde o Família mostra as vagas da família de cada perfil).
+  Com o plano da família ativo, aparece "As duas fontes somam, sem cobrar duas vezes nem duplicar o
+  que o filho fez."
+- **"Se algo mudar"**, no fim da página. Com o plano da família ativo: "Se a escola deixar de pagar,
+  a sua assinatura continua igual.", "Se a assinatura terminar, os filhos continuam com as atividades
+  da escola na escola." e "A escola nunca cobra nada da família.". Sem assinatura, ou sem a leitura do
+  plano, só a última: a tela não fala de uma assinatura que não leu.
+- **A vaga é POR PERFIL e vem do Members**, como no F. O Server Component da página lê, para cada
+  filho, `GET /members/parents/children/:id/controls` no servidor: o campo `school`, a concessão
+  efetiva do perfil na fonte `institution_contract`, com a autorização dos pais do Members. A vaga
+  nunca é deduzida da conta e nunca vem do navegador: a página não faz pedido nenhum para isso.
+- **O que não deu para saber nunca vira "sem escola"** (a regra da revisão do F). A leitura que falha
+  ou lança, o id torto, o campo torto e a vaga que o Members não leu (`seatUnavailable`) ficam sem a
+  linha da escola. Sem filho com a vaga lida, as duas seções não aparecem e a página fica como antes:
+  a família sem escola não vê mudança.
+- **O plano da família** (`readFamilyPlan` do shell, o mesmo do F7) só é lido quando algum filho tem
+  a vaga. A falha vira `unknown`, nunca "sem plano".
+- **Os filhos** são os do diretório dos pais (`readFamilyChildren`: os perfis da própria conta, só com
+  a sessão própria do responsável). A sessão de suporte não vê as duas seções.
+- **Código.** Família: `lib/child-school-seat.ts` (puro: `schoolSeatFromControls`,
+  `childrenSchoolAccess`, `bothSourcesAdd` e `schoolChanges`), `server/child-school-seats.ts`
+  (`readChildrenSchoolSeats` e `createChildrenSchoolAccessReader`, testáveis sem o shell),
+  `server/school-routes.ts` (`readChildrenSchoolAccessReadonly`),
+  `components/familia/school/children-school-access.tsx` e `app/(app)/conta/compras/page.tsx` (só o
+  acréscimo das duas seções).
+- **Kids.** A página dos pais do Kids não existe mais nesta árvore (`/pais` e `/pais/[...movido]` só
+  levam ao Família). Saiu o código morto do F6: `server/child-school-seats.ts`,
+  `lib/child-school-seat.ts` e `tests/child-school-seat.test.ts`. Nada do Kids lê mais as chaves dos
+  pais.
+- Nenhuma migration. Nenhuma rota nova na borda (a das chaves dos pais é a de sempre,
+  `members-parent-child-controls-get`). Nenhum BFF novo.
+- **Provas locais** (um arquivo por vez): Família `child-school-seat` (7: a vaga lida, sem vaga e o
+  que não deu para saber; uma leitura por filho no Members, com o id em minúsculas e o id torto que
+  nem sai; o plano lido só com vaga e `unknown` na falha; as frases) e `children-school-access` (4: o
+  selo só no filho com a vaga, nada de "sem escola", o link das vagas da família, as fontes somam só
+  com o plano ativo, "Se algo mudar" por plano). O fixture `conta-escola-browser.tsx` empacota com o
+  mesmo `bun build` do executor. Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e a prova de navegador
+  `familia/tests/conta-escola-browser.mjs`, no passo "Família com escola" do `ci.yml` (capturas a
+  1440 e 390 px em `.cache/fase1-familias/familia-escola-conta/`). Ela espera os textos, confere o
+  selo só no cartão do Theo e o link da Sofia, que o navegador não pediu nada a `/api/` e que a 390
+  px a página não rola para o lado. O `copy-sem-ia` do Família passou do prazo de 5 s aqui, como no F
+  (a varredura no Windows); os arquivos novos não têm "IA" nem travessão (conferido com `grep`).
+- **Limites.**
+  - O nome da escola não aparece no cartão. A vaga vem do Members, que não diz de qual escola ela é;
+    juntar com a matrícula do serviço das escolas seria deduzir. O selo com o nome da escola continua
+    em Minha família (F4).
+  - "Bilhete pendente" (o cartão da Sofia no canvas) não aparece: o sistema não liga um bilhete a uma
+    família antes do resgate (limite do F).
+  - O cartão não diz a fonte da família de cada filho ("Assinatura" no canvas). No Família, a vaga da
+    família é por perfil (as vagas atribuídas do P1-02). O cartão leva às vagas da família em vez de
+    afirmar a fonte sem ler as vagas.
+  - "Projetos guardados e exportáveis por 90 dias depois do fim da última fonte" continua fora: o
+    sistema não garante isso hoje (limite do F).
+  - Só os perfis da própria conta. Quem acompanha um perfil sem ser o dono não vê esse perfil aqui (a
+    régua do diretório para as telas de dinheiro).
+  - Uma leitura das chaves dos pais por filho em cada abertura de Compras, cada uma com a autorização
+    dos pais no Members. A página espera essas leituras antes de aparecer.
+  - O endereço antigo `/pais/conta` do Kids continua levando a `/conta` (Meu perfil), como a frente
+    Família deixou. As duas seções estão em Conta › Compras.
