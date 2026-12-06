@@ -65,11 +65,22 @@ function literal(node: unknown): unknown {
 
 export { ProjectStructureAnalysisLimitError } from './project-analysis-limit'
 
+/** Optional server adapter for typed identifiers; literals retain the core comparison. */
+export type ProjectBlockFieldMatcher = (input: {
+  block: Readonly<Record<string, unknown>>
+  blockType: string
+  field: string
+  expected: string | number | boolean
+  actual: unknown
+  area: string
+}) => boolean | undefined
+
 /** Only connected, enabled blocks inside an actual project area count. */
 function matchesBlock(
   rule: Extract<SectionStructureRule, { type: 'usesBlock' }>,
   state: unknown,
   valueBlockTypes?: ReadonlySet<string>,
+  fieldMatcher?: ProjectBlockFieldMatcher,
 ): boolean {
   if (!record(state) || !record(state.blocks) || !Array.isArray(state.blocks.blocks)) return false
   if (!isProjectBlockPattern(rule)) return false
@@ -97,25 +108,36 @@ function matchesBlock(
     }
     return false
   }
-  function patternMatches(pattern: ProjectBlockPattern, node: unknown): boolean {
+  function patternMatches(pattern: ProjectBlockPattern, node: unknown, area: string): boolean {
     if (!spend() || !record(node) || !enabled(node) || node.type !== pattern.blockType) return false
     const fields = record(node.fields) ? node.fields : {}
     const inputs = record(node.inputs) ? node.inputs : {}
+    const fieldMatches = (key: string, expected: string | number | boolean) =>
+      Object.hasOwn(fields, key) &&
+      (fieldMatcher?.({
+        block: node,
+        blockType: pattern.blockType,
+        field: key,
+        expected,
+        actual: fields[key],
+        area,
+      }) ??
+        String(fields[key]) === String(expected))
     return (
       (!pattern.beforeBlock || follows(node, pattern.beforeBlock)) &&
       (!pattern.beforePattern ||
-        chainMatches(pattern.beforePattern, record(node.next) ? node.next.block : undefined)) &&
-      Object.entries(pattern.fields ?? {}).every(
-        ([key, value]) => Object.hasOwn(fields, key) && String(fields[key]) === String(value),
-      ) &&
+        chainMatches(
+          pattern.beforePattern,
+          record(node.next) ? node.next.block : undefined,
+          area,
+        )) &&
+      Object.entries(pattern.fields ?? {}).every(([key, value]) => fieldMatches(key, value)) &&
       (!pattern.fieldAlternatives ||
         pattern.fieldAlternatives.some((alternative) =>
-          Object.entries(alternative).every(
-            ([key, value]) => Object.hasOwn(fields, key) && String(fields[key]) === String(value),
-          ),
+          Object.entries(alternative).every(([key, value]) => fieldMatches(key, value)),
         )) &&
-      Object.entries(pattern.fieldOptions ?? {}).every(
-        ([key, options]) => Object.hasOwn(fields, key) && options.includes(String(fields[key])),
+      Object.entries(pattern.fieldOptions ?? {}).every(([key, options]) =>
+        options.some((value) => fieldMatches(key, value)),
       ) &&
       Object.entries(pattern.fieldRanges ?? {}).every(
         ([key, range]) => Object.hasOwn(fields, key) && inRange(fields[key], range),
@@ -135,18 +157,18 @@ function matchesBlock(
         return actual !== undefined && String(actual) === String(value)
       }) &&
       Object.entries(pattern.inputBlocks ?? {}).every(([key, expected]) =>
-        chainMatches(expected, child(inputs[key])),
+        chainMatches(expected, child(inputs[key]), area),
       ) &&
       Object.entries(pattern.inputBlocksAll ?? {}).every(([key, patterns]) => {
         const head = child(inputs[key])
-        return patterns.every((expected) => chainMatches(expected, head))
+        return patterns.every((expected) => chainMatches(expected, head, area))
       })
     )
   }
-  function chainMatches(expected: ProjectBlockPattern, head: unknown): boolean {
+  function chainMatches(expected: ProjectBlockPattern, head: unknown, area: string): boolean {
     let current = head
     while (record(current) && spend()) {
-      if (patternMatches(expected, current)) return true
+      if (patternMatches(expected, current, area)) return true
       current = record(current.next) ? current.next.block : undefined
     }
     return false
@@ -174,7 +196,7 @@ function matchesBlock(
     if (
       (!rule.area || rule.area === area) &&
       (!rule.withinBlock || ancestors.includes(rule.withinBlock)) &&
-      patternMatches(rule, node)
+      patternMatches(rule, node, area)
     ) {
       count++
       if (rule.count === undefined) return true
@@ -196,12 +218,14 @@ export function evaluateProjectStructure(
   rule: SectionStructureRule,
   project: unknown,
   valueBlockTypes?: ReadonlySet<string>,
+  fieldMatcher?: ProjectBlockFieldMatcher,
 ): boolean {
   if (!record(project)) return false
   if (rule.type === 'collectionMemory') return evaluatesCollectionMemory(rule, project)
   if (rule.type === 'changedGamePosition') return evaluatesChangedGamePosition(rule, project)
   if (rule.type === 'gameCausality') return evaluatesGameCausality(rule, project)
-  if (rule.type === 'usesBlock') return matchesBlock(rule, project.blocksState, valueBlockTypes)
+  if (rule.type === 'usesBlock')
+    return matchesBlock(rule, project.blocksState, valueBlockTypes, fieldMatcher)
   const ir = record(project.ir) ? project.ir : {}
   const behavior = record(ir.behavior) ? ir.behavior : {}
   const stack: unknown[] =

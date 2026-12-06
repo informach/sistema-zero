@@ -11,6 +11,7 @@ import {
   isSectionExecutionRule,
   type LessonSection,
   PROJECT_CHECK_AREAS,
+  type ProjectBlockFieldMatcher,
   type ProjectEntryReport,
   type ProjectFieldRange,
   type ProjectObjectiveVerdictRow,
@@ -25,7 +26,10 @@ import {
 } from '@sistemazero/core/learning'
 import { studioProTemplate } from '@sistemazero/core/studio/pro-templates'
 import { bindInitialProjectSymbolNames } from '../check/initialProjectSymbols'
-import { bindStructureRuleSymbols } from '../check/projectRuleSymbols'
+import {
+  bindStructureRuleSymbols,
+  createBlockSymbolFieldMatcher,
+} from '../check/projectRuleSymbols'
 import { isBlockTypeAllowed, MAX_BLOCK_LEVEL, normalizeBlockLevel } from '../core/levels'
 import { isHTMLBlockChildAllowed } from '../html/catalog'
 import { sceneNamesAsText } from '../official-extensions/scene-2d/catalog'
@@ -74,6 +78,7 @@ function evaluateStructureWithSymbols(
   project: unknown,
   baseline: unknown,
   symbolsFor: () => ReturnType<typeof bindInitialProjectSymbolNames>,
+  fieldMatcher: ProjectBlockFieldMatcher,
 ) {
   // O que o jogo FAZ não se lê na estrutura: quem responde é o executor (`executed`, abaixo).
   if (isExecutionRule(rule)) return false
@@ -93,14 +98,15 @@ function evaluateStructureWithSymbols(
     )
   )
     return true
-  return evaluateProjectStructure(rule, readableProject(project), valueBlockTypes)
+  return evaluateProjectStructure(rule, readableProject(project), valueBlockTypes, fieldMatcher)
 }
 
 function structureEvaluation(project: unknown, baseline?: unknown) {
   let symbols: ReturnType<typeof bindInitialProjectSymbolNames> | undefined
   const symbolsFor = () => (symbols ??= bindInitialProjectSymbolNames(project, baseline))
+  const fieldMatcher = createBlockSymbolFieldMatcher(readableProject(project), symbolsFor)
   return (rule: SectionObjectiveRule) =>
-    evaluateStructureWithSymbols(rule, project, baseline, symbolsFor)
+    evaluateStructureWithSymbols(rule, project, baseline, symbolsFor, fieldMatcher)
 }
 
 export function evaluateStudioProjectStructure(

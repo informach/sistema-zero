@@ -1,6 +1,6 @@
-import type { ProjectBlockPattern, SectionStructureRule } from '@sistemazero/core/learning'
-import { isProjectBlockPattern } from '@sistemazero/core/learning'
+import type { ProjectBlockFieldMatcher, SectionStructureRule } from '@sistemazero/core/learning'
 import { SERVER_BLOCK_CATALOG } from '../blockly/blockCatalog'
+import { createBlockSymbolScopes } from './blockSymbolScopes'
 import type { bindInitialProjectSymbolNames } from './initialProjectSymbols'
 
 type Symbols = ReturnType<typeof bindInitialProjectSymbolNames>
@@ -15,7 +15,7 @@ const fields = new Map(
   ]),
 )
 
-/** Translate criteria's typed references, never the learner document, text or asset IDs. */
+/** Causal readers operate on the game's observable root bindings. */
 export function bindStructureRuleSymbols(
   rule: SectionStructureRule,
   symbolsFor: () => Symbols,
@@ -30,55 +30,29 @@ export function bindStructureRuleSymbols(
   if (rule.type === 'changedGamePosition')
     return { ...rule, object: symbolsFor().variable(rule.object) }
   if (rule.type === 'gameCausality') return { ...rule, actor: symbolsFor().variable(rule.actor) }
-  if (rule.type !== 'usesBlock' || !isProjectBlockPattern(rule)) return rule
-  const map = (pattern: ProjectBlockPattern): ProjectBlockPattern => {
-    const kinds = fields.get(pattern.blockType)
-    const value = (key: string, literal: string | number | boolean) => {
-      if (typeof literal !== 'string') return literal
-      const kind = kinds?.get(key)
-      return kind === 'variable'
-        ? symbolsFor().variable(literal)
-        : kind === 'function'
-          ? symbolsFor().function(literal)
-          : literal
-    }
-    const fieldMap = (values: Record<string, string | number | boolean>) =>
-      Object.fromEntries(Object.entries(values).map(([key, literal]) => [key, value(key, literal)]))
-    return {
-      ...pattern,
-      ...(pattern.fields ? { fields: fieldMap(pattern.fields) } : {}),
-      ...(pattern.fieldOptions
-        ? {
-            fieldOptions: Object.fromEntries(
-              Object.entries(pattern.fieldOptions).map(([key, options]) => [
-                key,
-                options.map((option) => String(value(key, option))),
-              ]),
-            ),
-          }
-        : {}),
-      ...(pattern.fieldAlternatives
-        ? { fieldAlternatives: pattern.fieldAlternatives.map(fieldMap) }
-        : {}),
-      ...(pattern.beforePattern ? { beforePattern: map(pattern.beforePattern) } : {}),
-      ...(pattern.inputBlocks
-        ? {
-            inputBlocks: Object.fromEntries(
-              Object.entries(pattern.inputBlocks).map(([key, child]) => [key, map(child)]),
-            ),
-          }
-        : {}),
-      ...(pattern.inputBlocksAll
-        ? {
-            inputBlocksAll: Object.fromEntries(
-              Object.entries(pattern.inputBlocksAll).map(([key, children]) => [
-                key,
-                children.map(map),
-              ]),
-            ),
-          }
-        : {}),
-    }
+  return rule
+}
+
+/** Resolve a pattern's references at the actual occurrence, retaining socket/branch scope.
+ * No project, criteria, asset ID, text, API property or source string is rewritten.
+ */
+export function createBlockSymbolFieldMatcher(
+  project: unknown,
+  symbolsFor: () => Symbols,
+): ProjectBlockFieldMatcher {
+  let localAt: ReturnType<typeof createBlockSymbolScopes> | undefined
+  return ({ block, blockType, field, expected, actual, area }) => {
+    const kind = fields.get(blockType)?.get(field)
+    if (!kind || typeof expected !== 'string') return undefined
+    const symbols = symbolsFor(),
+      scope = area === 'molds' ? 'global' : 'game'
+    const reference = symbols.reference(expected, kind, scope)
+    if (reference.source === 'literal') return undefined
+    if (reference.source === 'inaccessible' || String(actual) !== reference.name) return false
+    localAt ??= createBlockSymbolScopes(project)
+    return (
+      !localAt(block, reference.name) &&
+      symbols.currentScope(reference.name, scope) === reference.scope
+    )
   }
-  return { ...rule, ...map(rule) }
 }

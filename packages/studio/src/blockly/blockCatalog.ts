@@ -28,6 +28,13 @@ import { SVG_BLOCKS } from './blocks/svg'
 import type { BlockDefinition, BlockPlacement } from './blocks/types'
 import { isExtensionAreaFrame } from './extensionAreas'
 import { GROUP_DECL_BLOCKS, SPRITE_DECL_BLOCKS } from './fields/declaringBlocks'
+import {
+  FUNCTION_DECL_BLOCKS,
+  G3D_WORLD_DECL_BLOCKS,
+  GROUP3D_DECL_BLOCKS,
+  OBJECT3D_DECL_BLOCKS,
+  VARIABLE_DECL_BLOCKS,
+} from './fields/symbolBindingContracts'
 import { palettePathOf } from './paletteMap'
 import { PROGRAMMING_CATALOG_GROUPS } from './programmingContract'
 import { PROJECT_AREA_BY_FRAME } from './projectAreas'
@@ -437,6 +444,13 @@ function identifierKindOf(
   )
     return 'variable'
   if (GROUP_DECL_BLOCKS[blockType]?.includes(name)) return 'variable'
+  if (FUNCTION_DECL_BLOCKS[blockType]?.includes(name)) return 'function'
+  if (
+    [VARIABLE_DECL_BLOCKS, G3D_WORLD_DECL_BLOCKS, OBJECT3D_DECL_BLOCKS, GROUP3D_DECL_BLOCKS].some(
+      (registry) => registry[blockType]?.includes(name),
+    )
+  )
+    return 'variable'
   return undefined
 }
 

@@ -6,7 +6,12 @@ import { normalizeIdentifier } from '../generators/identifier'
 import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingReferences'
 
 type Node = Record<string, unknown>
-type Kind = 'variable' | 'function'
+type Kind = 'variable' | 'function' | 'class'
+type Scope = 'global' | 'game'
+type Reference =
+  | { source: 'literal'; name: string }
+  | { source: 'inaccessible' }
+  | { source: 'model'; name: string; scope: Scope }
 interface Declaration {
   scope: 'global' | 'game'
   kind: Kind
@@ -46,9 +51,12 @@ function declarations(project: unknown): Declaration[] {
         typeof node.type !== 'string'
       )
         continue
-      const kind = node.type === 'funcDecl' ? 'function' : 'variable'
+      const kind =
+        node.type === 'funcDecl' ? 'function' : node.type === 'classDecl' ? 'class' : 'variable'
       const field =
-        kind === 'function' ? 'name' : PROGRAMMING_VARIABLE_DECLARATION_FIELDS[node.type]
+        kind === 'function' || kind === 'class'
+          ? 'name'
+          : PROGRAMMING_VARIABLE_DECLARATION_FIELDS[node.type]
       if (!field || typeof node[field] !== 'string' || !node[field]) continue
       result.push({
         scope: root.scope,
@@ -73,6 +81,7 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
   const original = declarations(reference),
     current = declarations(project)
   const originalByName = new Map<string, Declaration[]>()
+  const currentByName = new Map<string, Declaration[]>()
   const currentByOrigin = new Map<string, Declaration[]>()
   const originalByOrigin = new Map<string, Declaration[]>()
   const matches = new Map<Declaration, Declaration>()
@@ -91,6 +100,10 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
     }
   }
   for (const item of current) {
+    const nameKey = normalizeIdentifier(item.name)
+    const named = currentByName.get(nameKey) ?? []
+    named.push(item)
+    currentByName.set(nameKey, named)
     if (!item.id) continue
     const key = originKey(item)
     const entries = currentByOrigin.get(key) ?? []
@@ -161,20 +174,39 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
     if (sources.length === 1 && sources[0] && candidates?.length === 1 && candidates[0])
       matches.set(sources[0], candidates[0])
   }
-  const resolve = (name: string, kind: Kind): string => {
+  const referenceFor = (name: string, kind: Kind, scope: Scope = 'game'): Reference => {
     const available = originalByName.get(`${kind}:${name}`) ?? []
+    if (!available.length) return { source: 'literal', name }
     // The game's binding shadows a global binding exactly as in the generated run scope.
-    const scoped = available.some((item) => item.scope === 'game')
-      ? available.filter((item) => item.scope === 'game')
-      : available
-    if (!scoped.length) return name
+    const scoped =
+      scope === 'global'
+        ? available.filter((item) => item.scope === 'global')
+        : available.some((item) => item.scope === 'game')
+          ? available.filter((item) => item.scope === 'game')
+          : available
+    if (!scoped.length) return { source: 'inaccessible' }
     if (scoped.length !== 1) throw new ProjectSymbolResolutionError()
     const source = scoped[0]
     const matched = source && matches.get(source)
     if (!matched) throw new ProjectSymbolResolutionError()
-    return matched.name
+    return { source: 'model', name: matched.name, scope: matched.scope }
+  }
+  const resolve = (name: string, kind: Kind) => {
+    const result = referenceFor(name, kind)
+    if (result.source === 'inaccessible') throw new ProjectSymbolResolutionError()
+    return result.name
   }
   return {
+    reference: referenceFor,
+    currentScope: (name: string, scope: Scope): Scope | undefined => {
+      const available = currentByName.get(normalizeIdentifier(name)) ?? []
+      const scoped =
+        scope === 'game' && available.some((item) => item.scope === 'game')
+          ? available.filter((item) => item.scope === 'game')
+          : available.filter((item) => item.scope === 'global')
+      if (scoped.length > 1) throw new ProjectSymbolResolutionError()
+      return scoped[0]?.scope
+    },
     variable: (name: string) => resolve(name, 'variable'),
     function: (name: string) => resolve(name, 'function'),
     emittedVariable: (name: string) => normalizeIdentifier(resolve(name, 'variable')),
