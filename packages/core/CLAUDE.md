@@ -9,6 +9,13 @@
   bloco da aula), `SchoolLessonGalleryVerifiedSchema` e `galleryCopyItemPrefix` (a mesma pasta da
   galeria da conta). Nada em `core/src/studio`: o perfil de validação do studio-runtime não muda.
   Teste: `tests/institution-school-tablet-completion.test.ts`.
+- Revisão do D3: `learning/gallery-config.ts` (sem zod) guarda `GalleryDeliveryConfig`,
+  `isGalleryDeliveryConfig` e `isGalleryBlock`; `gallery-delivery.ts` reexporta, e
+  `schoolTabletCompletion` só conta a galeria que o Members aceita. `GallerySubmissionItem` ganhou
+  `contentFingerprint` opcional (a impressão conferida, só na galeria da aula da escola).
+  `materializeStudioGallerySnapshot` lê também o manifesto selado v2 (`StudioSealedManifestSchema`,
+  partes pelo hash, materiais conferidos depois da leitura); a v1 segue igual. Testes:
+  `src/learning/gallery-studio-source.test.ts` e `tests/institution-school-tablet-completion.test.ts`.
 
 ## C2b do Sistema Zero Escola (05/12/2026)
 

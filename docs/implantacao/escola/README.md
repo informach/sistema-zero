@@ -4653,14 +4653,15 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   trabalho guardado nesta aula"), sem nada na galeria de casa.
 - **Limites.**
   - O Members não relê os bytes da galeria: o BFF lê e confere cada cópia, e o Members confere que o
-    conferido é o plano e prende a revisão e o endereço no SQL (a régua do mural do C4). A entrega do
+    conferido é o plano e prende a revisão e o endereço no SQL (a régua do mural do C4). Desde a
+    revisão, o SQL também compara a impressão gravada em cada item com a linha canônica. A entrega do
     desenho do Pinta (C2b) continua relendo a cópia no Members.
   - A professora vê a situação e a conclusão no P7 e no P8, não os trabalhos escolhidos (como na
     entrega do Pinta). A aba Escola do Família continua mostrando a atividade, não o que o filho fez.
   - O visualizador de entregas da equipe no Admin abre as cópias da galeria de casa (o desenho ou o
-    projeto). A cópia de um trabalho da aula (o documento da aula do Pinta ou o manifesto selado do
-    Estúdio) ainda não tem leitor lá. A galeria da escola não manda recado, então não abre conversa
-    com a equipe.
+    projeto) e, desde a revisão, a cópia de um trabalho da aula (o documento da aula do Pinta ou o
+    manifesto selado do Estúdio). A galeria da escola não manda recado, então não abre conversa com
+    a equipe.
   - A lista lê cada editor da aula na nuvem canônica (uma leitura por bloco) e mostra a última revisão
     confirmada. Se guardar o editor aberto falha, a lista mostra a revisão anterior.
   - O perfil da família no tablet segue sem a galeria (nenhum trabalho da aula guardado lá), até o
@@ -4669,3 +4670,72 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     sessão. Os casos positivos do D3 em banco real só passam com o ramo novo do SQL: o de antes
     recusava toda galeria desses contextos.
   - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+- **Revisão** (correções da revisão de código do D3):
+  - **A professora abre a cópia de um trabalho da aula.** O materializador das cópias da galeria
+    (`materializeStudioGallerySnapshot`, core) lê também o manifesto selado do Estúdio (versão 2). Ele
+    passa pelo mesmo esquema que o selou (`StudioSealedManifestSchema`), cada parte é conferida pelo
+    hash e os materiais declarados são conferidos depois da leitura. A versão 1 segue igual.
+  - A cópia do Pinta é o documento completo da aula (formato 8). `readGalleryPintaCopy` (member-shell,
+    `lib/gallery-snapshot.ts`) abre com o codec nativo da entrega da aula (`readPintaLessonDocument`).
+    O desenho de sempre segue pelo `assetFromJson`.
+  - O visualizador da Sala do Professor (`GallerySubmissionViewer`, Admin) usa esses leitores: o
+    documento da aula abre no Pinta embutido, e baixar leva o arquivo da galeria do Pinta. A revisão
+    de Maestria e o ambiente Python (`StudioGallerySourceService`) passam pelo mesmo materializador.
+  - **A lista só deixa escolher o que o Members aceita.** `lessonGalleryWorkDeliverable` (member-shell)
+    pede a revisão confirmada com a impressão e, no Pinta, o documento selado da aula (formato 8 e
+    `pintaLessonStorage`). O resto aparece com "Ainda não guardado". O rascunho de um editor de outra
+    versão não derruba mais a lista: só aquele trabalho fica sem escolha. Com menos trabalhos guardados
+    do que a galeria pede, a lista diz quantos faltam.
+  - `schoolTabletCompletion` segue a estrutura da aula: o cartão da professora não sabe o que cada
+    aluno guardou. Agora conta só a galeria que o Members aceita entregar (`isGalleryBlock`, os mesmos
+    limites). A régua da configuração mudou para um módulo sem zod (`learning/gallery-config.ts`), e
+    `gallery-delivery.ts` reexporta. O texto de cada aluno é o da lista.
+  - **A impressão conferida fica na entrega, e o SQL compara.** Cada item da cópia grava
+    `contentFingerprint`. O BFF confere que é a do trabalho e manda ao Members a impressão que calculou
+    nos bytes de cada cópia. O Members confere que o conferido é o plano e a cópia.
+    `assertLearningSubmissionSource` compara a impressão gravada com a linha canônica, sob a trava.
+  - **A galeria de experimento recusa antes.** Preparar recusa antes de ler os trabalhos, de admitir e
+    de reservar a cópia, como o Pinta de experimento.
+  - **Leituras em paralelo.** Os objetos confirmados dos trabalhos são lidos de 4 em 4
+    (`SCHOOL_GALLERY_DOWNLOADS_AT_ONCE`) e conferidos na ordem da escolha. A primeira falha para as
+    outras. A autorização não é reaproveitada: a do serviço dos rascunhos é presa ao bloco e vale 2 s.
+  - **A escolha guarda a revisão.** Se a lista mostra outra revisão depois de atualizar, a escolha sai
+    e a criança confirma de novo. Só vai a revisão escolhida.
+  - Provas locais da revisão, um arquivo por vez (cada prova nova falhou sem a correção):
+    - core: `gallery-studio-source` (12: a versão 2 abre com as partes; requisitos, materiais, parte
+      repetida e versão desconhecida recusam) e `institution-school-tablet-completion` (8: a galeria
+      com limites tortos fecha). Os casos novos falharam com a correção desfeita (patch aplicado e
+      revertido com `git apply -R`);
+    - members no Postgres local, banco novo em cada arquivo: `tests/db/school-lesson-c2b.test.ts` (6 de
+      6: a cópia reservada com outra impressão, ou sem nenhuma, recusa sem gravar; falhou antes da
+      correção do SQL) e `tests/db/school-origin-lesson-delivery.test.ts` (6 de 6);
+    - members: `school-lesson-gallery-delivery.service` (4, novo: a galeria de experimento só autoriza;
+      12 trabalhos com leituras falsas de 200 ms, no máximo 4 ao mesmo tempo, abaixo de 1,2 s, contra
+      2,47 s medidos em fila antes da correção; a impressão em cada item; a leitura que falha não admite
+      nem reserva), `studio-gallery-source` (8: a cópia selada do Python Clássico e do Pro abre),
+      `school-lesson-deliveries-routes` (8), `school-origin-lesson-deliveries-routes` (6),
+      `learning-submission-source` (5), `school-lesson-delivery.service` (3), `school-e6` (18),
+      `school-lesson-sequence` (10), `gallery-delivery` (11), `python-gallery-delivery` (14) e
+      `gallery-commit-lifetime` (2);
+    - member-shell: `gallery-snapshot` (4: a cópia do Estúdio da aula abre no
+      `prepareEditableStudioProject`; o documento da aula do Pinta e o desenho de sempre abrem; o
+      documento torto recusa), `school-gallery-delivery-bff` (8: a impressão gravada que não é a do
+      trabalho, ou que falta, não copia) e `school-learning-c2b-bff` (15);
+    - Kids: `school-lesson-gallery` (8: sem impressão ou sem o selo, nada a escolher; o editor de outra
+      versão não derruba a lista; quantos faltam; a revisão que mudou sai da escolha),
+      `school-lesson-player` (8), `school-origin-lesson-player` (4), `lesson-sections` (59),
+      `lesson-gallery-delivery` (1), `copy-sem-travessao` (3), `copy-vocabulario` (7) e
+      `copy-sem-ia` (3); os fixtures `school-origin-lesson-browser.tsx` e `school-tablet-browser.tsx`
+      empacotados com o mesmo `bun build` do executor;
+    - studio-runtime: `check:validation-profile` sem mudança (nada em `core/src/studio`);
+    - Biome nos arquivos mexidos.
+  - **Limites da revisão.**
+    - O cartão da professora diz "Conclui no tablet" pela estrutura da aula. Para o aluno que não
+      guardou os trabalhos, quem diz o que falta é a lista do player.
+    - O ambiente Python da revisão de Maestria continua sem a admissão dos materiais regionais do Pinta
+      (`refinePythonProjectDocument` sem `regionalMaterials`). Uma cópia selada com esses materiais
+      abre no visualizador, mas não roda lá.
+    - Cada leitura de um trabalho é uma autorização inteira. O confirmar prepara duas vezes (antes do
+      gravador e dentro dele): com cerca de 1 s por leitura, 12 trabalhos ficam perto de 3 s em cada
+      preparar.
+    - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.

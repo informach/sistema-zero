@@ -39,6 +39,15 @@ Fixture de prova usa só forma publicável (o `null` fora da galeria derrubou `e
   `LessonDraftRemote.name` (opcional) vem do índice da nuvem da escola.
 - Testes: `school-gallery-delivery-bff`, `school-learning-c2b-bff`, `kids-bff-policy` e, no Kids,
   `school-lesson-gallery`.
+- Revisão do D3: cada item da cópia grava `contentFingerprint`; `checkPlan` exige que seja a do
+  trabalho, e `verified` leva a impressão calculada nos bytes de cada cópia. A lista só deixa escolher
+  o que o Members aceita (`lessonGalleryWorkDeliverable` em `lib/lesson-gallery-works.ts`: a impressão
+  e, no Pinta, formato 8 com `pintaLessonStorage`), guarda a revisão escolhida (a que muda sai da
+  escolha), diz quantos faltam e não cai inteira com o rascunho de um editor de outra versão
+  (`LessonDraftOutdatedError` só naquele trabalho). `lib/gallery-snapshot.ts` ganhou
+  `readGalleryPintaCopy` (o documento da aula do Pinta pelo codec nativo ou o desenho de sempre), que
+  o visualizador da equipe no Admin usa. Testes: `gallery-snapshot`, `school-gallery-delivery-bff` e,
+  no Kids, `school-lesson-gallery`.
 
 ## Python e Pro no mural da escola (06/12/2026, lote D2)
 

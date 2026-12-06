@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/admin
 
+## A cópia da galeria da aula da escola (revisão do D3, 06/12/2026)
+
+`components/professor/gallery-submission-viewer.tsx` abre as cópias pelos leitores do member-shell
+(`lib/gallery-snapshot.ts`): o Estúdio pelo materializador do core, que lê o manifesto v1 e o selado
+v2 (a cópia de um trabalho da aula do tablet ou da casa do perfil da escola), e o Pinta por
+`readGalleryPintaCopy` (o desenho de sempre ou o documento completo da aula, formato 8, aberto com
+`initialDocument`; baixar leva o arquivo da galeria do Pinta). Detalhes na seção D3 de
+`docs/implantacao/escola/README.md`.
+
 ## Escolas (Sistema Zero Escola, lote G, 05/12/2026)
 
 `/admin/escolas` (Pessoas, ícone `School`, `roles: TEAM_ROLES` do core): a equipe lê, Admin muda
