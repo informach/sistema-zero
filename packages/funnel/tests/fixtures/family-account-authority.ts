@@ -15,15 +15,20 @@ export function syntheticFamilyAccountSessions(
         action,
         body,
         clock,
-        read: async (request) => ({
-          state: 'resolved',
-          request,
-          accountId: actor.userId,
-          role: 'customer',
-          userVersion: 1,
-          checkedAt: clock().toISOString(),
-          validUntil: new Date(clock().getTime() + 2000).toISOString(),
-        }),
+        read: async (request) => {
+          // Um relógio só: duas leituras podiam cair em milissegundos diferentes e dar 2001 ms, que o
+          // esquema da prova recusa (validade de no máximo 2 s).
+          const at = clock().getTime()
+          return {
+            state: 'resolved',
+            request,
+            accountId: actor.userId,
+            role: 'customer',
+            userVersion: 1,
+            checkedAt: new Date(at).toISOString(),
+            validUntil: new Date(at + 2000).toISOString(),
+          }
+        },
       }),
   }
 }
