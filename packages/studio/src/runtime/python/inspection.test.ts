@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
+import { StudioPythonStructureFactsSchema } from '@sistemazero/core/studio/python-structure'
 import type { PythonAnalysisSession } from '../../python/language/session'
 import type { PythonByteCompilation } from '../../python/language/types'
 import { documentFixture } from '../../state/fixtures/projectDocuments'
@@ -275,4 +276,55 @@ test('oversized Python modules reject before opening a compiler', async () => {
     }),
   ).rejects.toThrow('limite de compilação')
   expect(f.counts()).toEqual({ opened: 0, disposed: 0 })
+})
+
+test('the combined report budget stops compilation early and releases the compiler', async () => {
+  const f = await fixture()
+  const bytes = new Uint8Array(0)
+  const sha256 = await pythonWebBytesSha256(bytes)
+  for (let index = 0; index < 8; index++)
+    f.snapshot.files.push({
+      path: `budget${index}.py`,
+      kind: 'source',
+      sha256,
+      bytes: bytes.slice(),
+    })
+  f.snapshot.revision = await studioPythonExecutionRevision({
+    version: f.snapshot.version,
+    configuration: f.snapshot.configuration,
+    directories: f.snapshot.directories,
+    files: f.snapshot.files.map(({ bytes, ...file }) => ({
+      ...file,
+      byteLength: bytes.byteLength,
+    })),
+  })
+  // Controlled transport payload: valid per-file schema, oversized as a batch.
+  // This fixture tests resource ownership, not native extraction or grading.
+  const structure = StudioPythonStructureFactsSchema.parse({
+    version: 2,
+    nodesVisited: 1,
+    usesLoop: false,
+    usesConditional: false,
+    assignedNames: Array.from({ length: 1500 }, (_, index) => 'x'.repeat(190) + index),
+    definedFunctions: [],
+    callTargets: [],
+    bindings: {
+      version: 1,
+      status: 'complete',
+      scopes: [{ id: 's0', parent: null, kind: 'module', name: 'top', line: 0 }],
+      symbols: [],
+      calls: [],
+    },
+  })
+  f.setCompile(async (identity) => ({ ...f.result(identity), structure }))
+  await expect(
+    inspectPythonSnapshot({
+      structure: true,
+      snapshot: f.snapshot,
+      signal: new AbortController().signal,
+      createSession: f.createSession,
+    }),
+  ).rejects.toThrow('relatório de compilação excede')
+  expect(f.calls.length).toBeLessThan(f.snapshot.files.length)
+  expect(f.counts()).toEqual({ opened: 1, disposed: 1 })
 })
