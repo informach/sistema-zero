@@ -51,7 +51,8 @@ Na aula, o acesso da equipe também conserva origem comercial nula. Qualificaç�
 96 testes e tipos Auth/Members passaram. Segunda publicação manual somente Members:47660187073.
 Auth já contém o produtor compatível e não precisa de outra implantação.
 Essa publicação terminouSUCCESS; aceite API com papel real confirmou12 consultas200 em três
-Study disponíveis. Aceite visual solicitado separadamente. A árvore local integrada passou98
+Study disponíveis. Aceite visual confirmado pela Helena: curso e primeira aula abrem após
+recarregar a navegação que ainda guardava a resposta anterior. A árvore local integrada passou98
 testes e ambos os typechecks no run47659884227; merge781c6d6e72 conserva a mesma árvore de produto.
 
 O segundo perfil tinha ainda uma aula com três fatos tipados e sem vínculo de sujeito/aula.

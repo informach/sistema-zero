@@ -61,8 +61,11 @@ O quarto perfil não tinha Study atual e não foi simulado como se tivesse.
 Essas consultas levam o papel administrativo real que o emissor conserva no token Study;
 não o substituem pelo papel comum de cliente. Tempos internos observados52–170ms, sem alegação
 de medição da página completa, do carregamento do Estúdio ou do computador da criança.
-Aceite visual da URL com `?de=inicio` solicitado à Helena após a segunda publicação. A ferramenta
-de abas locais estava indisponível; não declarar esse aceite com base apenas na API.
+Aceite visual confirmado pela Helena após a segunda publicação: curso na URL com `?de=inicio`
+e primeira aula abriram no perfil Criador(a), posto Construtor. A navegação da aula ainda exibiu
+a resposta anterior até um Ctrl+F5; a Helena então confirmou expressamente sua abertura.
+A ferramenta de abas locais estava indisponível: esse aceite vem do relato da usuária,
+separado das12 consultas da API.
 
 Produção não foi alterada. O CI geral de staging permanece independente da qualificação focal;
 esta operação manual foi solicitada expressamente para desobstruir os testes. Todas as builds,
