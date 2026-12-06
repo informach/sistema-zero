@@ -33,7 +33,7 @@ studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos
 
 ## 1. Inventário completo e testemunhas
 
-Arquivos: `scripts/ci/audit-project-objectives.ts`, relatório em
+Arquivos: `scripts/ci/audit-project-objectives.mjs`, relatório em
 `docs/qa/objetivos-semanticos-20261206/`; fontes em `docs/aulas-interativas`,
 `docs/aulas-interativas-tecnico/qa`, `docs/desafios-do-jogo` e catálogo persistido.
 
@@ -151,6 +151,25 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
   usa o executor atual de d9f73b3ce8 com contratos/camadas comuns e perfil gerado oficialmente;
   não representa uma imagem antiga implantada. Imagem e quatro cenários de controle passaram;
   a série principal de20 amostras ainda está em acompanhamento. Nenhum ganho foi declarado.
+
+### Qualificação seguinte
+
+- `7581cd5b95`: rodada completa47665592854 aprovada, incluindo tipos Core/Studio e168 testes
+  focais/regressivos. O checkout de tipos passou a incluir os experimentos realmente importados;
+  a validação sintática de nomes retorna booleano, preservando também o ramo de grafia inválida
+  do gerador. Os schemas estreitam os valores desconhecidos antes de consultar comprimento.
+- Limites de memória/causalidade: RED47665999869 com61 testes passando e4 falhas reproduzidas.
+  A análise truncada de constantes, listas extensas, profundidade e estados booleanos limitados
+  agora lança o mesmo erro técnico, sem fabricar reprovação pedagógica. A classe foi extraída
+  para módulo compartilhado para evitar dependência circular entre os avaliadores.
+  GREEN focal47666229078 em `e0958454a1`:173 testes passaram. Tipos dessa revisão em andamento
+  na rodada completa47666204596; acrescentadas também as suites históricas de memória/causalidade.
+- Desempenho47662553654 concluído:20 primeiras verificações do projeto correto, mediana30,773s,
+  P95 31,094s; controles de renomeação, ausência de memória/decisão/movimento preservados.
+  Os rótulos de referência/candidata produziram a mesma imagem; não há ganho demonstrado.
+  Condições e limites em `docs/qa/2026-12-06-objectives-performance-baseline.md`.
+- A correção urgente de acesso continua nas duas stagings. Estas mudanças semânticas continuam
+  somente na branch de implementação; não foram anunciadas ou publicadas como solução completa.
 
 ### Limites que ainda impedem encerrar o motor
 
