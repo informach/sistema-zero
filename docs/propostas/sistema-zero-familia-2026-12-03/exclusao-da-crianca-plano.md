@@ -118,9 +118,9 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
     helpdesk e arquipelago). Sem algum deles, o Auth não sobe;
   - `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN` no hub, no helpdesk e no arquipelago-api;
   - as migrations aplicadas.
-  - A finalização SÓ apaga o perfil quando nada ficou retido. Hoje as criações e o Pensa ficam
-    retidos, e a operação vai à revisão. Logo, ligar agora bloqueia e apaga o resto, mas o perfil
-    de quem tem criações fica arquivado esperando a equipe.
+  - A finalização SÓ apaga o perfil quando nada ficou retido. Hoje as criações e as narrações do
+    Pensa ficam retidas, e a operação vai à revisão. Logo, ligar agora bloqueia e apaga o resto,
+    mas o perfil de quem tem criações fica arquivado esperando a equipe.
 - **Revisão independente (06/12/2026, noite):** corrigidos
   - o par Members, que deixava recados, conversas, ajuda, tempo de uso, controles e mais para trás
     sem declarar. Agora cada tabela do members com coluna de pessoa está classificada em
@@ -134,5 +134,4 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
     pessoas nos comentários dos jogos da criança saem do banco, mas o arquivo fica no R2.
 - **Faltam:**
   - criações (função da frente Escola);
-  - o Pensa da criança (trava de conta, cota e arquivos próprios): hoje retido;
   - lotes retomáveis para a criança com muitos dados.

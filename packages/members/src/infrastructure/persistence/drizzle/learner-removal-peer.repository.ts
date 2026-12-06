@@ -4,6 +4,7 @@ import {
   LearnerRemovalPeerRequestSchema,
   learnerRemovalPeerReceiptHash,
 } from '@sistemazero/core/account-removal/learner'
+import * as Pensa from '@sistemazero/core/pensa'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, inArray, type SQL, sql } from 'drizzle-orm'
 import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core'
@@ -17,6 +18,8 @@ import type { Database } from './db'
 import { MEMBERS_LEARNER_COVERAGE } from './learner-removal-coverage'
 import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
 import { purgeLiveLearner } from './live-purge'
+import { DrizzlePensaProjectRepository } from './pensa-project.repository'
+import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityAttemptOperations,
@@ -46,6 +49,8 @@ import {
   missionClaims,
   moradaHouses,
   participationEvidence,
+  pensaProjectMembers,
+  pensaProjects,
   quizAttempts,
   roomInventory,
   roomState,
@@ -167,7 +172,6 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   { key: 'usage_time_days', where: byUser },
   { key: 'usage_time_clocks', where: byUser },
   { key: 'entitlements', where: byUser },
-  { key: 'teacher_threads', where: byUser },
   { key: 'teacher_broadcast_recipients', where: byProfile },
   { key: 'system_team_broadcast_recipients', where: byProfile },
   { key: 'learning_conversations', where: bySubject },
@@ -183,6 +187,124 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   { key: 'help_routes', where: (p) => sql`subject_kind='profile' and subject_id=${p}::uuid` },
   { key: 'help_requests', where: byProfile },
 ]
+
+const ACTIVE_PENSA = sql`('queued','running','waiting','failed')`
+
+/** As contas que pagam operações abertas do Pensa da criança: travadas antes do perfil. */
+async function pensaPayers(tx: Tx, profileId: string) {
+  const rows = await tx.execute<{ account_id: string }>(
+    sql`select distinct account_id from ${T('pensa_operations')} where status in ${ACTIVE_PENSA} and (profile_id=${profileId}::uuid or project_id in (select id from ${T('pensa_projects')} where user_id=${profileId}::uuid))`,
+  )
+  return rows.map((row) => row.account_id).sort()
+}
+
+/**
+ * O Pensa antigo da criança, pelo caminho da limpeza da conta (`user-data-purge`): os projetos
+ * dela saem com `deleteData` (devolve o uso, agenda a retirada dos arquivos, esvazia os eventos);
+ * nos projetos de outros, ela sai da equipe e das missões e as mensagens e os pontos salvos dela
+ * somem; as operações abertas dela são canceladas com a reserva devolvida. As contas pagadoras já
+ * estão travadas (`members-account` e `ai-usage`).
+ */
+async function erasePensaOn(tx: Tx, db: Database, profileId: string, now: Date, beforeSql: Budget) {
+  const deleted: Record<string, number> = {}
+  const store = new DrizzlePensaProjectRepository(db, () => now)
+  await beforeSql()
+  const owned = await tx
+    .select()
+    .from(pensaProjects)
+    .where(and(eq(pensaProjects.userId, profileId), eq(pensaProjects.audience, 'kids')))
+    .orderBy(asc(pensaProjects.id))
+    .for('update')
+  for (const project of owned) {
+    const actor = { profileId: project.userId, accountId: project.accountId, privileged: false }
+    await beforeSql()
+    const state = await store.load(tx, actor, project.id)
+    await beforeSql()
+    await store.deleteData(tx, actor, state, now)
+    deleted.pensa_projects = (deleted.pensa_projects ?? 0) + 1
+  }
+  await beforeSql()
+  const joined = await tx
+    .selectDistinct({ projectId: pensaProjectMembers.projectId })
+    .from(pensaProjectMembers)
+    .where(eq(pensaProjectMembers.profileId, profileId))
+  for (const { projectId } of joined.sort((a, b) => a.projectId.localeCompare(b.projectId))) {
+    await beforeSql()
+    const [project] = await tx
+      .select()
+      .from(pensaProjects)
+      .where(eq(pensaProjects.id, projectId))
+      .for('update')
+    if (!project) continue
+    await beforeSql()
+    const state = await store.load(
+      tx,
+      { profileId: project.userId, accountId: project.accountId, privileged: false },
+      projectId,
+    )
+    const affected = Pensa.pensaAssetDependentsForProfiles(state.revision, state.progress, [
+      profileId,
+    ])
+    for (const progress of Pensa.invalidatePensaProgress(state.progress, [...affected]))
+      if (affected.has(progress.missionId) || progress.assigneeProfileId === profileId) {
+        await beforeSql()
+        await store.saveProgress(
+          tx,
+          projectId,
+          {
+            ...progress,
+            assigneeProfileId:
+              progress.assigneeProfileId === profileId ? null : progress.assigneeProfileId,
+            progressRevision: affected.has(progress.missionId)
+              ? progress.progressRevision
+              : progress.progressRevision + 1,
+          },
+          now,
+        )
+        deleted.pensa_mission_progress = (deleted.pensa_mission_progress ?? 0) + 1
+      }
+    for (const table of [
+      'pensa_project_messages',
+      'pensa_checkpoints',
+      'pensa_project_roles',
+      'pensa_project_members',
+    ]) {
+      await beforeSql()
+      deleted[table] =
+        (deleted[table] ?? 0) +
+        (await count(
+          tx,
+          sql`delete from ${T(table)} where project_id=${projectId}::uuid and profile_id=${profileId}::uuid returning 1`,
+        ))
+    }
+    await beforeSql()
+    await tx
+      .update(pensaProjects)
+      .set({
+        teamRevision: project.teamRevision + 1,
+        executionRevision: project.executionRevision + 1,
+        updatedAt: now,
+      })
+      .where(eq(pensaProjects.id, projectId))
+  }
+  await beforeSql()
+  const open = await tx.execute<{ id: string }>(
+    sql`select id from ${T('pensa_operations')} where profile_id=${profileId}::uuid and status in ${ACTIVE_PENSA} order by id`,
+  )
+  for (const operation of open) {
+    await beforeSql()
+    await releasePensaReservation(tx, operation.id, now)
+    await tx.execute(
+      sql`update ${T('pensa_operations')} set status='cancelled', lease_id=null, lease_until=null, updated_at=${now.toISOString()}::timestamptz where id=${operation.id}::uuid`,
+    )
+    deleted.pensa_operations_cancelled = (deleted.pensa_operations_cancelled ?? 0) + 1
+  }
+  await beforeSql()
+  await tx.execute(
+    sql`update ${T('pensa_execution_events')} set data='{}'::jsonb where profile_id=${profileId}::uuid`,
+  )
+  return deleted
+}
 
 /** O que fica e vai à revisão, contado pela coluna da classificação. */
 async function countRetained(tx: Tx, profileId: string, beforeSql: Budget) {
@@ -382,16 +504,29 @@ export class DrizzleLearnerRemovalPeerRepository {
           .from(canonicalLearnerProfiles)
           .where(eq(canonicalLearnerProfiles.profileId, profileId))
         // A ordem única dos escritores: conta do criador → perfil → quota (`lockCanonicalSubject`).
-        for (const key of [
-          ...(canonical?.creatorAccountSnapshotId
-            ? [`members-account:${canonical.creatorAccountSnapshotId}`]
-            : []),
-          `learner-profile:${profileId}`,
-          `creation-quota:${profileId}`,
-        ]) {
+        // As contas (a criadora e as que pagam o Pensa dela) antes do perfil, cada uma com a trava
+        // de uso da IA, como na limpeza da conta.
+        await budget()
+        const accounts = [
+          ...new Set([
+            ...(canonical?.creatorAccountSnapshotId ? [canonical.creatorAccountSnapshotId] : []),
+            ...(await pensaPayers(tx, profileId)),
+          ]),
+        ].sort()
+        for (const account of accounts) {
+          await budget()
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${account}`},0))`,
+          )
+          await lockPensaAccount(tx, account)
+        }
+        for (const key of [`learner-profile:${profileId}`, `creation-quota:${profileId}`]) {
           await budget()
           await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key},0))`)
         }
+        await budget()
+        if ((await pensaPayers(tx, profileId)).some((payer) => !accounts.includes(payer)))
+          throw new LearnerRemovalPurposeUnavailableError()
         const now = this.clock()
         // Perfil-padrão legado com o UUID da conta de quem pediu: o que é do adulto tem a mesma
         // chave em várias tabelas e não se distingue. Nada sai; a equipe confere.
@@ -420,6 +555,7 @@ export class DrizzleLearnerRemovalPeerRepository {
           // As oficinas ao vivo: vaga, projetos da sala, presença, progresso e falas dela no encontro.
           await budget()
           Object.assign(deleted, await purgeLiveLearner(tx, profileId))
+          Object.assign(deleted, await erasePensaOn(tx, this.db, profileId, now, budget))
           for (const step of MORE_DELETE_STEPS) {
             await budget()
             deleted[step.key] = await count(
@@ -428,6 +564,30 @@ export class DrizzleLearnerRemovalPeerRepository {
             )
           }
           retained = await countRetained(tx, profileId, budget)
+          // Os recados antigos (`teacher_threads`, mensagens em cascata) têm gatilho: fora do modo
+          // `legacy` da fonte de conversas, só o caminho qualificado da exclusão adulta apaga. Aqui
+          // eles ficam retidos e a operação vai à revisão, em vez de falhar para sempre.
+          await budget()
+          await tx.execute(
+            sql`select pg_advisory_xact_lock_shared(hashtextextended('conversation-source:teacher-conversations-v1',0))`,
+          )
+          await budget()
+          const [source] = await tx.execute<{ mode: string }>(
+            sql`select mode from ${T('conversation_source_controls')} where source='teacher-conversations-v1' for share`,
+          )
+          if (source?.mode === 'legacy') {
+            await budget()
+            deleted.teacher_threads = await count(
+              tx,
+              sql`delete from ${T('teacher_threads')} where ${byUser(profileId)} returning 1`,
+            )
+          } else {
+            await budget()
+            const [frozen] = await tx.execute<{ count: number }>(
+              sql`select count(*)::int as count from ${T('teacher_threads')} where ${byUser(profileId)}`,
+            )
+            if (frozen?.count) retained.teacher_threads = frozen.count
+          }
         }
         const base = {
           namespace: 'members' as const,

@@ -419,9 +419,23 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
 - **Apagados além das lições:** perfil e controles, tempo de uso, direitos, vínculos do Estúdio,
   downloads de materiais, recados (e mensagens em cascata), avisos recebidos, conversas (idem),
   Zappy, jornada kids, execuções de IA e a ajuda (eventos e rotas antes do pedido, por FK).
+- **Pensa antigo (`erasePensaOn`):** pelo caminho do `user-data-purge`.
+  - As contas que pagam operações abertas dele entram nas travas iniciais (`members-account` e
+    `ai-usage`, em ordem). Se mudarem durante a espera, o par devolve 503 e o Auth tenta de novo.
+  - Os projetos dela saem com `deleteData` (devolve o uso, agenda a retirada dos arquivos e
+    esvazia os eventos).
+  - Nos projetos de outros, ela sai da equipe e das missões, e as mensagens e os pontos salvos
+    dela somem.
+  - As operações abertas dela são canceladas, com a reserva devolvida.
+- **Recados antigos (`teacher_threads`):** só saem no modo `legacy` da fonte de conversas. Fora
+  dele, o gatilho da 0213 recusa: ficam retidos e a operação vai à revisão.
 - **Retido (a operação vai à revisão):** as criações (`learning_creations` e as tabelas de
-  armazenamento), que esperam o `eraseCanonicalSubjectCreationsOn` da frente Escola, e o Pensa
-  (trava de conta, cota e arquivos próprios).
+  armazenamento), as narrações (o áudio fica em `creations/<perfil>/`) e o Pensa canônico
+  (`learning_pensa_*`, ainda sem escritor).
+  - A função `eraseCanonicalSubjectCreationsOn` da frente Escola vai apagar as criações e retirar
+    os prefixos.
+  - As âncoras imutáveis ficam: `creation_subject_generations`, `subject_domain_origins`,
+    `creation_profile_origins` e `creation_source_cut_items`.
 - **Perfil legado com o UUID de quem pediu:** o serviço passa `requestedBy`; com `P === requestedBy`
   nada sai, nem a cerca, e o recibo traz `retained.ambiguous_legacy_profile`.
 - **Ainda não coberto:** a janela de 2 s limita a criança com muitos dados. Lotes retomáveis

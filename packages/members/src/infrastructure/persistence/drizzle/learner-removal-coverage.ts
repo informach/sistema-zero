@@ -82,6 +82,7 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   studio_lesson_bindings: deleted,
   lesson_material_downloads: deleted,
   learning_lesson_subjects: deleted,
+  // Só no modo `legacy` da fonte de conversas; fora dele, retido (gatilho da migração 0213).
   teacher_threads: deleted,
   teacher_messages: deleted,
   teacher_broadcast_recipients: deleted,
@@ -96,8 +97,8 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   help_routes: deleted,
   help_route_events: deleted,
 
-  // Retidos, a operação vai à revisão: as criações (esperam a função da frente Escola) e o Pensa
-  // (trava de conta, cota e arquivos próprios).
+  // Retidos, a operação vai à revisão: as criações (esperam a função da frente Escola), as
+  // narrações e o Pensa canônico (`learning_pensa_*`, ainda sem escritor).
   learning_creations: retained('subject'),
   creations: retained('user_id'),
   creation_subject_bindings: retained('user_id'),
@@ -111,20 +112,27 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   studio_builder_project_deletions: retained('user_id'),
   lesson_creation_intents: retained('subject'),
   learning_lesson_creation_objects: retained('subject'),
-  creation_subject_generations: retained('subject'),
-  subject_domain_origins: retained('subject'),
-  creation_source_cut_items: retained('user_id'),
-  pensa_projects: retained('user_id'),
-  pensa_project_members: retained('profile_id'),
-  pensa_project_roles: retained('profile_id'),
-  pensa_project_messages: retained('profile_id'),
-  pensa_execution_events: retained('profile_id'),
-  pensa_operations: retained('profile_id'),
-  pensa_checkpoints: retained('profile_id'),
-  pensa_deletion_jobs: retained('profile_id'),
+  creation_subject_generations: held(
+    'âncora imutável das criações (gatilho); o perfil fica cercado pela `deleted_at`',
+  ),
+  subject_domain_origins: held(
+    'âncora imutável das criações (gatilho); o perfil fica cercado pela `deleted_at`',
+  ),
+  creation_source_cut_items: held('livro da virada das criações: só chaves e hashes'),
+  pensa_projects: deleted,
+  pensa_project_members: deleted,
+  pensa_project_roles: deleted,
+  pensa_project_messages: deleted,
+  pensa_execution_events: held('evento da missão com o conteúdo esvaziado'),
+  pensa_operations: held('operação de IA cancelada e guardada como registro de uso'),
+  pensa_checkpoints: deleted,
+  pensa_deletion_jobs: held('a fila de retirada dos arquivos do Pensa'),
+  // O áudio fica em `creations/<perfil>/`, que a função de criações da frente Escola retira.
   private_narrations: retained('profile_id'),
-  ai_usage_reservations: retained('profile_id'),
-  creation_profile_origins: retained('profile_id'),
+  ai_usage_reservations: held('reserva de IA devolvida, guardada como registro de uso'),
+  creation_profile_origins: held(
+    'âncora imutável das criações (gatilho); o perfil fica cercado pela `deleted_at`',
+  ),
   learning_creation_inventory_floors: retained('subject'),
   learning_molda_objects: retained('subject'),
   learning_pinta_causal_objects: retained('subject'),
@@ -144,7 +152,9 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   learning_pensa_participants: retained('subject'),
   learning_pensa_projects: retained('subject'),
   learning_pensa_revisions: retained('subject'),
-  pensa_mission_progress: retained('assignee_profile_id'),
+  pensa_mission_progress: held(
+    'progresso da missão no projeto de outro, sem a criança como responsável',
+  ),
 
   // Ficam de propósito.
   canonical_learner_profiles: held('a cerca da exclusão (`deleted_at`)'),
