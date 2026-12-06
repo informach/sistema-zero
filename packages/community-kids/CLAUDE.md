@@ -84,7 +84,7 @@ empacota com `--outdir` (o Estúdio importa CSS; `--outfile` recusava).
 
 > **Lote D1 (06/12/2026):** a fonte Escola por perfil e as frases da escola em "Se algo mudar" foram
 > para Conta › Compras do Família (`familia/src/components/familia/school/children-school-access.tsx`,
-> `familia/src/server/child-school-seats.ts` e `familia/src/lib/child-school-seat.ts`). Como a área
+> `familia/src/lib/children-school-access-reader.ts` e `familia/src/lib/child-school-seat.ts`). Como a área
 > dos pais saiu do Kids (proposta Família #32) e `/pais/conta` só leva ao Família, o código morto do
 > Kids saiu: `server/child-school-seats.ts`, `lib/child-school-seat.ts` e `child-school-seat.test.ts`.
 > Nada do Kids lê mais a vaga da escola pelas chaves dos pais. Detalhes: seção D1 de

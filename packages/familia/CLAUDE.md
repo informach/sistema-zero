@@ -39,20 +39,27 @@ Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção
 - **A fonte Escola em Conta › Compras (F6, lote D1, 06/12/2026):** veio da Conta dos pais do Kids,
   que saiu com a área dos pais. "De onde vem o acesso de cada filho" (`ChildrenSchoolAccess`) e "Se
   algo mudar" com a escola (`SchoolIfSomethingChanges`), em
-  `components/familia/school/children-school-access.tsx`. A vaga é POR PERFIL: o Server Component da
-  página lê, para cada filho do diretório dos pais (`readFamilyChildren`, só a sessão própria do
-  responsável), `GET /members/parents/children/:id/controls` no servidor
-  (`server/child-school-seats.ts`, composto em `school-routes.ts` como
-  `readChildrenSchoolAccessReadonly`). O navegador não pede nem manda a vaga. `schoolSeatFromControls`
-  (`lib/child-school-seat.ts`, puro): a leitura que falha, o campo torto e `seatUnavailable` ficam
-  `undefined` (a linha some), nunca "sem escola". Sem filho com a vaga lida, as duas seções não
-  aparecem e a página fica como antes. "As duas fontes somam" e as frases da assinatura só com
-  `readFamilyPlan()` = `active` (lido só quando há vaga; falha = `unknown`). Cada filho leva a
-  "Ver as vagas da família de <nome>" (`/minha-familia/crianca/:id/acessos`).
+  `components/familia/school/children-school-access.tsx`. A vaga é POR PERFIL: o servidor da página
+  lê, para cada filho, `GET /members/parents/children/:id/controls` (a fábrica pura
+  `lib/children-school-access-reader.ts`, composta com o shell em `school-routes.ts` como
+  `readChildrenSchoolAccessReadonly`; só a sessão própria do responsável). Os filhos são os de Minha
+  família, pelo diretório dos pais: os da conta e os acompanhados, com o rótulo
+  (`schoolAccessChildren`). A vaga do acompanhado só é pedida com `manage_consents` (a régua do
+  Members nas chaves dos pais); o link "Ver as vagas da família de <nome>"
+  (`/minha-familia/crianca/:id/acessos`) só com `organize_activities`. O navegador não pede nem manda
+  a vaga. `schoolSeatFromControls` (`lib/child-school-seat.ts`, puro): a leitura que falha, o campo
+  torto e `seatUnavailable` ficam `undefined` (a linha some), nunca "sem escola". Sem filho com a vaga
+  lida, as duas seções não aparecem e a página fica como antes. A página NÃO espera a leitura: as
+  duas seções (`ChildrenSchoolAccessAfterRead` e `SchoolIfSomethingChangesAfterRead`) esperam a mesma
+  promessa dentro de `<Suspense fallback={null}>`. As frases da assinatura só com o plano pago pela
+  família (`selfPaidFamilyPlan`: a Comunidade; o plano pelo código e a cortesia nunca) e com o nome
+  de quem tem a vaga ("Theo continua"). "As duas fontes somam" saiu (a vaga da família é de cada filho
+  e a página não a lê).
 - Testes: `school-ticket`, `child-school`, `school-screens`, `login-next`, `child-limits`,
-  `child-school-seat`, `children-school-access` e as provas `bilhete`, `minha-familia-escola`,
-  `escola-do-filho`, `familia-so-escola` e `conta-escola` (`*-browser.mjs`, passo "Família com
-  escola" do CI).
+  `child-school-seat`, `children-school-access`, `compras-escola` (processo próprio, com o shell
+  falso: a composição do servidor e a página com o Suspense) e as provas `bilhete`,
+  `minha-familia-escola`, `escola-do-filho`, `familia-so-escola` e `conta-escola` (`*-browser.mjs`,
+  passo "Família com escola" do CI).
 
 ## Oficinas: o ingresso avulso (proposta Família, Etapa 4, 05/12/2026)
 

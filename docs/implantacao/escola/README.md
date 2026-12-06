@@ -4301,34 +4301,37 @@ algo mudar" com a escola na Conta dos pais do Kids (`/pais/conta`). Depois a fre
 - **Onde.** Em Conta › Compras do Família (`/conta/compras`, "Compras e assinatura"). É a tela
   equivalente: a assinatura ("Você paga hoje" no canvas), as compras ("Minhas compras") e as bolsas
   dos filhos, que vieram da mesma Conta do Kids. O `/pais/conta/planos` do Kids já levava para lá.
-- **"De onde vem o acesso de cada filho"**, logo depois da assinatura. Um cartão por filho da conta.
-  O filho com a vaga da escola ganha o selo "Escola" e "A escola paga a vaga de <nome> nas atividades
-  da escola.". Cada cartão leva a "Ver as vagas da família de <nome>"
-  (`/minha-familia/crianca/:id/acessos`, onde o Família mostra as vagas da família de cada perfil).
-  Com o plano da família ativo, aparece "As duas fontes somam, sem cobrar duas vezes nem duplicar o
-  que o filho fez."
-- **"Se algo mudar"**, no fim da página. Com o plano da família ativo: "Se a escola deixar de pagar,
-  a sua assinatura continua igual.", "Se a assinatura terminar, os filhos continuam com as atividades
-  da escola na escola." e "A escola nunca cobra nada da família.". Sem assinatura, ou sem a leitura do
-  plano, só a última: a tela não fala de uma assinatura que não leu.
-- **A vaga é POR PERFIL e vem do Members**, como no F. O Server Component da página lê, para cada
-  filho, `GET /members/parents/children/:id/controls` no servidor: o campo `school`, a concessão
-  efetiva do perfil na fonte `institution_contract`, com a autorização dos pais do Members. A vaga
-  nunca é deduzida da conta e nunca vem do navegador: a página não faz pedido nenhum para isso.
+- **"De onde vem o acesso de cada filho"**, logo depois da assinatura. Um cartão por filho, os mesmos
+  de Minha família. O filho com a vaga da escola ganha o selo "Escola" e "A escola paga a vaga de
+  <nome> nas atividades da escola.". O cartão leva a "Ver as vagas da família de <nome>"
+  (`/minha-familia/crianca/:id/acessos`, onde o Família mostra as vagas da família de cada perfil)
+  quando quem vê pode abrir essa página. "As duas fontes somam" não aparece (revisão).
+- **"Se algo mudar"**, no fim da página. Com o plano que a família paga ela mesma: "Se a escola deixar
+  de pagar, a sua assinatura continua igual.", "Se a assinatura terminar, <quem tem a vaga> continua
+  com as atividades da escola na escola." e "A escola nunca cobra nada da família.". Sem esse plano, ou
+  sem a leitura dele, só a última: a tela não fala de uma assinatura que não é da família.
+- **A vaga é POR PERFIL e vem do Members**, como no F. O servidor da página lê, para cada filho,
+  `GET /members/parents/children/:id/controls`: o campo `school`, a concessão efetiva do perfil na
+  fonte `institution_contract`, com a autorização dos pais do Members. A vaga nunca é deduzida da
+  conta e nunca vem do navegador.
 - **O que não deu para saber nunca vira "sem escola"** (a regra da revisão do F). A leitura que falha
   ou lança, o id torto, o campo torto e a vaga que o Members não leu (`seatUnavailable`) ficam sem a
   linha da escola. Sem filho com a vaga lida, as duas seções não aparecem e a página fica como antes:
   a família sem escola não vê mudança.
 - **O plano da família** (`readFamilyPlan` do shell, o mesmo do F7) só é lido quando algum filho tem
-  a vaga. A falha vira `unknown`, nunca "sem plano".
-- **Os filhos** são os do diretório dos pais (`readFamilyChildren`: os perfis da própria conta, só com
-  a sessão própria do responsável). A sessão de suporte não vê as duas seções.
+  a vaga. Conta como pago pela família só a Comunidade (`selfPaidFamilyPlan`). A falha nunca vira esse
+  plano.
+- **Os filhos** são os do diretório dos pais, como em Minha família: os perfis da conta e os
+  acompanhados, com o rótulo da guarda. Só a sessão própria do responsável lê. A sessão de suporte, a
+  de perfil e a do Kids não veem as duas seções.
+- **A página não espera as vagas** (revisão). A leitura começa no servidor e as duas seções a esperam
+  dentro do `<Suspense>`, sem nada no lugar enquanto isso. A assinatura e as compras aparecem antes.
 - **Código.** Família: `lib/child-school-seat.ts` (puro: `schoolSeatFromControls`,
-  `childrenSchoolAccess`, `bothSourcesAdd` e `schoolChanges`), `server/child-school-seats.ts`
-  (`readChildrenSchoolSeats` e `createChildrenSchoolAccessReader`, testáveis sem o shell),
-  `server/school-routes.ts` (`readChildrenSchoolAccessReadonly`),
-  `components/familia/school/children-school-access.tsx` e `app/(app)/conta/compras/page.tsx` (só o
-  acréscimo das duas seções).
+  `selfPaidFamilyPlan`, `schoolAccessChildren`, `childrenSchoolAccess` e `schoolChanges`),
+  `lib/children-school-access-reader.ts` (puro: `readChildrenSchoolSeats` e
+  `createChildrenSchoolAccessReader`), `server/school-routes.ts` (`readChildrenSchoolAccessReadonly`,
+  a composição com o shell), `components/familia/school/children-school-access.tsx` e
+  `app/(app)/conta/compras/page.tsx` (só o acréscimo das duas seções).
 - **Kids.** A página dos pais do Kids não existe mais nesta árvore (`/pais` e `/pais/[...movido]` só
   levam ao Família). Saiu o código morto do F6: `server/child-school-seats.ts`,
   `lib/child-school-seat.ts` e `tests/child-school-seat.test.ts`. Nada do Kids lê mais as chaves dos
@@ -4344,9 +4347,11 @@ algo mudar" com a escola na Conta dos pais do Kids (`/pais/conta`). Depois a fre
 - **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e a prova de navegador
   `familia/tests/conta-escola-browser.mjs`, no passo "Família com escola" do `ci.yml` (capturas a
   1440 e 390 px em `.cache/fase1-familias/familia-escola-conta/`). Ela espera os textos, confere o
-  selo só no cartão do Theo e o link da Sofia, que o navegador não pediu nada a `/api/` e que a 390
-  px a página não rola para o lado. O `copy-sem-ia` do Família passou do prazo de 5 s aqui, como no F
-  (a varredura no Windows); os arquivos novos não têm "IA" nem travessão (conferido com `grep`).
+  selo no Theo e na Lia e nunca na Sofia, o link da Sofia, a Lia sem link, a ausência de "As duas
+  fontes somam" e que a 390 px a página não rola para o lado. O fixture monta só as peças da tela: a
+  leitura no servidor é provada no `compras-escola`. O `copy-sem-ia` do Família passou do prazo de 5 s
+  aqui, como no F (a varredura no Windows); os arquivos novos não têm "IA" nem travessão (conferido
+  com `grep`).
 - **Limites.**
   - O nome da escola não aparece no cartão. A vaga vem do Members, que não diz de qual escola ela é;
     juntar com a matrícula do serviço das escolas seria deduzir. O selo com o nome da escola continua
@@ -4358,12 +4363,44 @@ algo mudar" com a escola na Conta dos pais do Kids (`/pais/conta`). Depois a fre
     afirmar a fonte sem ler as vagas.
   - "Projetos guardados e exportáveis por 90 dias depois do fim da última fonte" continua fora: o
     sistema não garante isso hoje (limite do F).
-  - Só os perfis da própria conta. Quem acompanha um perfil sem ser o dono não vê esse perfil aqui (a
-    régua do diretório para as telas de dinheiro).
-  - Uma leitura das chaves dos pais por filho em cada abertura de Compras, cada uma com a autorização
-    dos pais no Members. A página espera essas leituras antes de aparecer.
+  - "As duas fontes somam" não aparece. Para dizer isso de um filho, a página teria de ler as vagas
+    da família de cada perfil (as famílias que o adulto gerencia e as vagas de cada uma, como faz a
+    página de vagas no navegador). Sem essa leitura, a frase afirmaria o que não leu.
+  - Quem acompanha um perfil sem `manage_consents` vê o cartão desse filho sem a linha da escola: o
+    Members não deixa ler as chaves dos pais sem essa permissão. Sem `organize_activities`, o cartão
+    fica sem o link das vagas da família.
+  - A Comunidade liberada à mão pela equipe conta como o plano da família (o core não a separa da
+    paga). O plano pelo código e a cortesia da escola nunca contam.
+  - Uma leitura das chaves dos pais por filho que a guarda deixa ler, em cada abertura de Compras,
+    cada uma com a autorização dos pais no Members. A página não espera essas leituras.
   - O endereço antigo `/pais/conta` do Kids continua levando a `/conta` (Meu perfil), como a frente
     Família deixou. As duas seções estão em Conta › Compras.
+- **Revisão** (correções da revisão de código do lote D1):
+  - Os acompanhados entram, com o rótulo da guarda: os filhos são os mesmos de Minha família. A vaga
+    só é pedida com `manage_consents`. O link das vagas só aparece com `organize_activities`. Provas:
+    `child-school-seat` e `compras-escola`.
+  - As frases da assinatura só aparecem com o plano pago pela família (a Comunidade). O plano pelo
+    código e a cortesia ficam com a frase neutra. Provas: `child-school-seat` (pela régua do core) e
+    `compras-escola`.
+  - A página não espera as vagas: as duas seções vêm num `<Suspense>` sem nada no lugar. Prova:
+    `compras-escola` (a página sai com as vagas ainda lendo).
+  - "As duas fontes somam" saiu, porque a vaga da família é de cada filho e a página não a lê. Provas:
+    `children-school-access` e a prova de navegador.
+  - "Se a assinatura terminar" diz quem tem a vaga da escola ("Theo continua", "Theo e Lia
+    continuam"). Provas: `child-school-seat` e `children-school-access`.
+  - A prova de navegador perdeu a conferência de `/api/`, que não provava nada (o fixture não monta a
+    página). A composição do servidor ganhou prova própria com um shell falso, num processo próprio
+    (`compras-escola`: a régua da sessão, uma leitura por filho, os acompanhados).
+  - A leitura testável foi para `lib/children-school-access-reader.ts` (pura, sem segredo). Saiu
+    `server/child-school-seats.ts`, que não tinha `server-only`; `school-routes.ts` só compõe. Prova:
+    `child-school-seat` (onde mora a leitura).
+  - Cada prova falhou sem a sua correção (a correção desfeita por um momento, com um patch) e passou
+    com ela.
+  - Provas locais da revisão, um arquivo por vez: Família `child-school-seat` (12),
+    `children-school-access` (5) e `compras-escola` (1, que roda os 4 casos do
+    `fixtures/compras-escola.fixture.tsx` no processo próprio). O fixture de navegador empacota com o
+    mesmo `bun build` do executor, sem `node:crypto`. Biome nos arquivos mexidos. O `typecheck`, o
+    `next build`, as suítes inteiras e a prova de navegador ficam com o CI.
 
 ### D2. Python e Pro no mural da escola (commit local)
 
