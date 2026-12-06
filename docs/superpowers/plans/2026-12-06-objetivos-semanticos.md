@@ -113,12 +113,51 @@ preservando as frentes de vagas por perfil, custódia e Jornada única.
 Doze consultas com o papel real de equipe, nas três Study disponíveis, responderam200:
 Jornada, coleção com oito cursos, detalhe do Cadê Todo Mundo e primeira aula. Um vínculo faltante
 do histórico de uma aula do segundo perfil foi revisado e classificado pelo procedimento oficial;
-os hashes dos três fatos existentes ficaram idênticos. Aceite visual solicitado separadamente.
+os hashes dos três fatos existentes ficaram idênticos. A Helena confirmou curso e primeira aula
+no navegador após Ctrl+F5; a navegação da aula ainda conservava a resposta anterior ao deploy.
 Registro: `docs/qa/2026-12-06-admin-study-courses-staging.md`.
 
 O inventário ampliado no GitHub47658461634 passou sem falhas de leitura:150 manifestos de aulas
 e missões,1974 objetivos e64 fontes TypeScript indexadas por hash. As regras encontradas incluem
 1018 verificações JS de comportamento,881 padrões de blocos e20 verificações Python de
 comportamento, além dos conceitos/causalidade/funções. As64 fontes ainda precisam de reconciliação
-e o catálogo persistido/local não integrado ainda precisa de confronto. O novo motor semântico
-não está implementado: não marcar a auditoria ou a correção de acesso como entrega dos objetivos.
+e os materiais locais não integrados ainda precisam de confronto. O inventário e a correção
+de acesso não representam a entrega dos objetivos completos.
+
+## Implementação em curso — primeiro núcleo
+
+Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de objetivos.
+
+- Inventário somente de leitura do catálogo às14:29UTC:304 cursos e658 objetivos por estruturas
+  em staging;297 cursos e506 objetivos em produção. Os rascunhos repetem esses totais no momento
+  da captura. Bibliotecas: tabelas presentes e vazias em staging, ainda ausentes em produção.
+  Os critérios foram preservados em evidência privada, sem projetos ou progresso de alunos.
+- Inspeção estrutural incompleta: RED47661499327,40 testes passam/2 falham. O orçamento agora
+  gera o erro técnico existente, em vez de gravar uma resposta pedagógica falsa. As buscas
+  aninhadas continuam gastando o mesmo orçamento; seus testes passaram a exigir inconclusão.
+- Identificadores Unicode: REDs47662553953 e47663376205. O observador, o gerador e os contratos
+  agora compartilham a mesma grafia JS; nomes acentuados e formas Unicode distintas não são
+  confundidos. As guardas de caminho/propriedades e os limites continuam nos seus validadores.
+- Vínculo inicial de símbolos: usa o contrato de declarações já existente na IR, com os escopos
+  observáveis global/partida e IDs estáveis apenas para selecionar candidatos. Não altera projeto,
+  literais, materiais ou propriedades. O índice é preparado uma vez por avaliação da seção.
+  RED47663969441 mostrou rejeição de renomeação coerente em2D/3D, com as fixtures conferidas
+  pelo schema real. GREEN47664378824:60 casos Core,14 do observador e4 de renomeação/controle
+  negativo passaram. A revisão de lógica da memória continua obrigatória; ID não é prova de acerto.
+- Regressões adicionais de autoria/IR/memória e tipos Core/Studio em qualificação remota a partir
+  de fa7d72e585. Não considerar a implementação tipada/inteira aprovada antes dos resultados.
+- Desempenho: a primeira tentativa47661033274 não mediu gameplay: o harness tentou aplicar
+  perfil antigo sobre contratos novos e recusou corretamente a baseline. O ensaio47662553654
+  usa o executor atual de d9f73b3ce8 com contratos/camadas comuns e perfil gerado oficialmente;
+  não representa uma imagem antiga implantada. Imagem e quatro cenários de controle passaram;
+  a série principal de20 amostras ainda está em acompanhamento. Nenhum ganho foi declarado.
+
+### Limites que ainda impedem encerrar o motor
+
+O vínculo inicial é apenas a primeira fonte de candidatos. Ausência, ambiguidade, mudança de
+construtor ou recriação precisam do solucionador por papel/fluxo; a identidade de um nó não pode
+virar exigência pedagógica. A versão de desenvolvimento ainda mantém o nome literal quando não
+resolve o vínculo: esse comportamento não é o contrato final e não deve ser promovido como
+solução completa. Falta integrar o mesmo índice aos padrões de blocos, alvos/cenários executados,
+AST JavaScript, evidência Python e funções introduzidas pelo aluno. Também faltam migração de
+critérios, autoria/gates, reconciliação dos64 geradores e materiais locais, e desempenho final.
