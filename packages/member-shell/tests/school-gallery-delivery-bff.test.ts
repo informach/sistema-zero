@@ -363,7 +363,8 @@ describe('D3: a galeria da aula em casa do perfil que veio da escola', () => {
     role: 'student',
     status: 'active',
     sessionExpiresAt: '2099-01-01T00:00:00.000Z',
-    kids: { kind: 'parent', sessionId: SESSAO, authenticatedAt: 1 },
+    // O responsável chega pela sessão regular do Família (a adulta do Kids saiu na camada 3).
+    regularSessionId: SESSAO,
   }
   function home(user: SessionUser) {
     const principals: unknown[] = []
