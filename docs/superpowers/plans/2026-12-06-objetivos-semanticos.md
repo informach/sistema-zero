@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 06/12, fontes JavaScript e proteção do observador
+## Estado atual — 06/12, evidência nativa de escopos Python qualificada
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -26,7 +26,8 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Inventário |150 manifestos,1974 objetivos,64 fontes TS e zero falhas no inventário v3 | Confronto final com todos os cadastros/status e conteúdo local das outras frentes |
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
-| Referências de aula | Leitura privada por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Referências de missões/variantes por revisão e evidência Python |
+| Referências de aula | Leitura privada JS por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Ligar referências ao fluxo Python e aos demais destinos |
+| Evidência Python | CPython3.14.2, leitores v2, matriz982 testes e imagem47712648368 com distribuição única aprovados | Resolvedor, namespace de imports e integração de grading/referências ainda pendentes |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
 | Integração/publicação | Não executadas para este motor | Python nativo, contratos de scripts, migração, matriz e imagem exatas |
@@ -623,3 +624,146 @@ qualificada e coordenada com o consumidor antes de qualquer promoção do motor.
 Python nativo, scripts/aliases gerais, provedores privados dos demais destinos, migração
 CAS de todos os critérios e alvo de15s continuam abertos. Nenhum curso, projeto, progresso,
 XP ou banco staging/produção foi alterado neste lote. Não integrar este motor parcialmente.
+
+
+### Evidência nativa Python — implementação em curso
+
+O RED [47707330566](https://github.com/informach/sistema-zero/actions/runs/47707330566)
+comprovou a ausência de identidades no relatório estrutural. O diagnóstico do compilador
+3.14.2 também mostrou que list/set/dict comprehensions são inlined na tabela pública;
+generator expressions mantêm tabela própria. Não inferir escopos apenas pelo nome do nó.
+
+O produtor agora cruza AST e tabela de símbolos do CPython, depois de compilar os bytes
+originais. A decodificação BOM/PEP263 usa o tokenizer nativo. Não importa bibliotecas do
+aluno, não executa o programa e não faz parsing Python em JavaScript. Os fatos v2 incluem:
+
+- Identidades por arquivo, árvore de escopos, vínculos distintos para parâmetros/variáveis,
+  leituras/escritas e chamadas ligadas ao vínculo correto, com caminhos de propriedades literais.
+- Resolução de `global`/`nonlocal`, variável livre de método que ignora atributo homônimo da
+  classe, lambdas na mesma linha, compreensões com primeiro iterador no escopo externo e
+  aliases explícitos de importação. Anotações adiadas são metadados, não chamadas do jogo.
+- Assinaturas em fluxo: trechos estáticos são hashes separados por referências a vínculos.
+  Renomear coerentemente preserva essa identidade; mudar o literal altera a assinatura.
+  Corpos grandes de literais não são duplicados no relatório. Isso seleciona candidatos,
+  não comprova comportamento nem substitui a execução do projeto.
+- Limites compartilhados:512 escopos,4096 vínculos/chamadas/definições,20 mil tokens compactos,
+  profundidade128 e512KiB por evidência. O relatório completo continua limitado a2MiB;
+  o inspector interrompe a acumulação ao ultrapassar esse teto, descartando a sessão.
+  O limite maior por arquivo acomoda as identidades e assinaturas; não aumenta o teto global.
+- Leitores estritos rejeitam v1, IDs repetidos, referências penduradas, ciclos, chamadas
+  apontando para local de outra função, nomes não normalizados pelo CPython e flags de autoridade.
+  A árvore é limitada antes da decodificação recursiva. Metadados de arquivo/revisão/hash/runtime
+  continuam sendo verificados pelo coordenador; gráfico não concede autorização nem XP.
+
+Nativo [47709439194](https://github.com/informach/sistema-zero/actions/runs/47709439194)
+aprovado na fonte567a2c6fee. Inclui o serviço Python real, relatórios atravessando o leitor
+TypeScript e os contratos estruturais existentes; casos com módulos inexistentes, raise e
+loop infinito confirmam que o analisador não roda o programa. A versão dos fatos mudou só
+nesse contrato; os envelopes de compilação/execução e documentos não tiveram versão forjada.
+
+A matriz completa [47709608629](https://github.com/informach/sistema-zero/actions/runs/47709608629)
+passou na fonte9290fe1c30, incluindo os cinco pacotes e a regressão Python de Members/autoria.
+Isso ainda não substitui a prova WebAssembly do SDK.
+
+A primeira imagem47709611871 parou corretamente na guarda dos carregadores gerados de
+cenários. O workflow remoto de contratos foi ampliado para gerar/conferir esses dois
+carregadores antes dos contratos da imagem. O ensaio47710217784 produziu os bytes copiados
+em0ed9f10258; nenhum gerador/build foi executado localmente. Perfil atual:
+`11cbebb6f186b8e8cb9445479f01a0f4264e45d0c9385b9e83dabf579cbfdbba`.
+A matriz47710387443 passou com981 testes funcionais. A ampliação47711354809 passou na
+fontefde5d918ad, acrescentando o controle de orçamento agregado; tipos dos cinco pacotes,
+PostgreSQL, inventário e Chromium continuam aprovados. A imagem mais recente é47712648368. O smoke da imagem pede
+estrutura explicitamente e cobre separação módulo/parâmetro, BOM, Latin-1 real, fontes inválidas,
+módulo vazio e compilação sem importar/executar código do aluno. O SDK declara somente a
+capacidade implementada `python-scoped-evidence-v1`; isso não declara o novo grading completo.
+
+#### Continuação obrigatória do Python
+
+O grading ainda precisa consumir esses vínculos e as referências privadas; as antigas listas
+sintáticas não resolvem nomes livres. Não usar a qualificação do produtor para afirmar que o
+problema do aluno já foi corrigido no Python. Tampouco promover apenas o novo leitor contra
+SDKs antigos: a distribuição v2 e os consumidores precisam passar pela admissão coordenada.
+
+`status: unsupported` permanece explícito para namespaces dinâmicos, imports `*`, parâmetros
+de tipo/type aliases, células implícitas de classe e LOAD_NAME de classe com fallback. O
+resolvedor deve distinguir contratos das APIs do SDK/arquivos curados e fechar esses casos
+admitidos, em especial os imports `*` dos exemplos, antes de declarar cobertura dos cursos.
+Não trocar a inferência por exigência silenciosa do nome antigo nem marcar erro do aluno.
+
+A próxima integração deve compilar aluno e até dois snapshots autorais num contexto privado
+somente de análise, reutilizando a sessão entre os arquivos/snapshots. Não iniciar um intérprete
+novo por referência nem enviar os projetos do autor para o worker do programa do aluno.
+Após vincular os nomes, só as sondas/argumentos vão à execução isolada; respostas esperadas
+continuam no host. O servidor deve conferir novamente revisão, runtime, hashes das referências
+e autoridade antes de julgar/persistir. Isso evita uma preflight ingênua de três chamadas frias,
+que agravaria a lentidão já aberta. Ainda não há implantação/integração deste motor.
+
+
+#### Provas complementares e correções da homologação
+
+- Nativo47711910053, fonteb5a166911b: inclui gerador, armazenamento do walrus no escopo
+  correto e função/parâmetros renomeados com a mesma assinatura, além das provas anteriores.
+  Os fatos são derivados do [compilador e das tabelas de símbolos do CPython](https://docs.python.org/3.14/library/symtable.html),
+  com os escopos sintáticos das compreensões inlined preservados pelo AST nativo.
+- O controle de relatório agregado usa dados de transporte válidos por arquivo e exige
+  interrupção antes dos módulos restantes, com descarte da sessão. Ele não usa um programa
+  fake como prova de extração nativa ou de grading; essas provas são separadas.
+- A imagem47710390289 chegou a produzir o relatório SDK, mas não conseguiu gravá-lo no
+  diretório montado da fixture. A prova remota47711205060 reproduziu EACCES para um usuário
+  estrangeiro e confirmou escrita após ajustar grupo/permissão apenas do diretório de prova.
+  O smoke mantém UID1000, filesystem read-only e a verificação de que /opt/sz-runtime
+  não aceita escrita. Não usa root/chown nem muda o serviço de produção.
+- A imagem47711204847 passou nos smokes de SDK/compilação, Python, Three e isolamento, mas
+  o empacotamento recusou duas distribuições no cache. O smoke de inspeção ainda chamava
+  o builder sem PYTHON_RELEASE_BUILD_OPTIONS, produzindo uma candidata sem os cenários Pinta.
+  7e1784147a alinha as opções oficiais e o cache com os demais ensaios e exige também a
+  capacidade Pinta esperada. Não escolher uma das duas distribuições nem remover a guarda.
+- Nova imagem47712648368 na fonte7e1784147a, aprovada. O código executável do
+  produtor/leitores permanece o qualificado na matriz; os últimos ajustes são de fixtures.
+  Não declarar a imagem empacotada antes do término e da conferência do artefato único.
+
+Na ligação ao grading, preservar o ambiente dos projetos salvos. Um relatório v2 não pode ser
+obtido do SDK antigo, e trocar silenciosamente o runtime/dependency lock do projeto não é
+uma migração aceitável. Considerar um compilador aprovado separado do runtime de execução,
+com identidade da ferramenta explicitamente verificada e versão CPython compatível; a análise
+não executa os imports do projeto. Qualificar esse contrato antes de substituir o fluxo atual.
+
+As referências autorais só precisam de bytes de fonte para a análise. Evitar transportar seus
+modelos/imagens como se fossem executar: qualquer projeção somente de fontes precisa de um
+contrato próprio ligado à revisão/contexto original, sem falsificar o snapshot completo ou seu
+hash. Manter a execução real do aluno com o snapshot completo e todos os recursos verificados.
+O resolvedor ainda precisa de fatos explícitos de imports/namespace para fechar os casos
+admitidos com import *, em vez de adivinhar o nome ou ignorar status unsupported.
+
+
+#### Aceite da base nativa — sem promoção do motor
+
+- Matriz [47711354809](https://github.com/informach/sistema-zero/actions/runs/47711354809),
+  fontefde5d918ad:982 testes funcionais,4 PostgreSQL real,3 de inventário, tipos
+  Core/Studio/Members/Admin/studio-runtime, perfil/fronteiras e os9 testes nativos/Chromium/CDP
+  já descritos. Os7 casos internos CDP não são contados de novo como testes Bun.
+- Nativo [47711910053](https://github.com/informach/sistema-zero/actions/runs/47711910053),
+  fonteb5a166911b:14 testes CPython,22 relatórios reais atravessando o leitor TypeScript,
+  20 casos estruturais anteriores e30 testes Bun de leitores/contratos. A prova Docker de
+  permissões reproduziu EACCES e depois escrita com UID estrangeiro não-root.
+- Imagem [47712648368](https://github.com/informach/sistema-zero/actions/runs/47712648368),
+  fonte7e1784147a: todos os contratos/smokes e o empacotamento foram aprovados. A prova de
+  inspeção usa o SDK oficial com Pinta, estrutura v2 explícita, WebAssembly real, UID1000,
+  runtime protegido e rede bloqueada. A imagem mantém as provas de missões/playtest Python,
+  Three clássico/Pro e cenas regionais com controles negativos. As últimas mudanças dessa
+  fonte são nas fixtures; o produtor/leitores são os mesmos qualificados na matriz.
+- Perfil do executor: `11cbebb6f186b8e8cb9445479f01a0f4264e45d0c9385b9e83dabf579cbfdbba`.
+  Distribuição Python ÚNICA empacotada,129 arquivos:
+  `8c171f661ed8ab7fc8977161719585ca9152d4ea565198af4b88e5e5edf5dbcc`.
+  O artefato remoto `studio-runtime-image-7e1784147aea47adb3dfab07592f07ab6706c80b`
+  tem509.676.286 bytes; digest do ARQUIVO de artefato (não é o ID Docker):
+  `sha256:df53da40f1427a9234ebc3d94ecfce36c3b87c8d029cd1f4380ae674d3b05114`.
+  Os recibos internos registram o ID Docker, fonte e perfil. Não baixamos a imagem para
+  a máquina da Helena; não ativamos catálogo, não implantamos e não integramos este motor.
+
+Essa etapa fecha o produtor/leitor da evidência. Ainda NÃO fecha nomes livres no grading Python.
+Próximo lote: fatos de namespace/imports e resolvedor privado, compilação de fontes em lote
+separada da execução, compatibilidade com os ambientes dos projetos salvos, integração de
+Members/Admin e demais destinos, com fonte/revisão/autoridade conferidas no retorno. Depois
+seguem a migração dos critérios de todos os status e a qualificação de desempenho/implantação.
+Nenhum desses resultados comprova15s ou melhora da espera percebida pelo aluno.

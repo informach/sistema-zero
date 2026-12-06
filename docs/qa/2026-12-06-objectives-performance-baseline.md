@@ -218,3 +218,32 @@ clássico/Pro, controles negativos, cenas regionais, usuário não-root, depend�
 e rede bloqueada. O artefato remoto contém imagem, distribuição e recibos; não foi baixado
 para o computador da Helena e não houve deploy. Aprovação funcional da imagem não substitui
 um novo ensaio de desempenho nem prova que Python já resolve os nomes por papel semântico.
+
+
+## Evidência Python e controle de custo — lote seguinte
+
+Matriz [47711354809](https://github.com/informach/sistema-zero/actions/runs/47711354809),
+fontefde5d918ad, aprovada:982 testes funcionais,4 PostgreSQL real,3 inventário, cinco
+pacotes tipados e provas nativas/Chromium/CDP. Nativo47711910053:14 testes CPython3.14.2,
+22 relatórios reais lidos pelo contrato TypeScript e20 casos estruturais anteriores aprovados.
+
+O produtor v2 calcula identidades por escopo e assinaturas em fluxo, com hashes entre
+referências a vínculos. Evita serializar um AST/corpo grande por declaração. O controle
+negativo de literal incorreto mantém assinatura distinta; renomear função/parâmetro conserva
+a identidade sintática testada. Isso não é uma prova de equivalência universal nem veredicto.
+O limite por arquivo é512KiB para essa evidência mais rica; o total permanece2MiB. O controle
+novo confirma interrupção antes dos módulos restantes e descarte da sessão ao exceder o total.
+
+A imagem [47712648368](https://github.com/informach/sistema-zero/actions/runs/47712648368),
+fonte7e1784147a, passou com inspeção WebAssembly real, BOM, Latin-1, módulo vazio, compilação
+sem execução do aluno, missões/playtest Python, Three e isolamento. Distribuição oficial única
+`8c171f661ed8ab7fc8977161719585ca9152d4ea565198af4b88e5e5edf5dbcc`,129 arquivos;
+perfil `11cbebb6f186b8e8cb9445479f01a0f4264e45d0c9385b9e83dabf579cbfdbba`.
+A prova anterior detectou permissões inadequadas na fixture, depois o uso de opções de build
+inconsistentes no smoke. Os gates foram mantidos e as causas corrigidas; a imagem final só
+foi empacotada após todas as provas e a confirmação de distribuição única.
+
+Esses resultados qualificam evidência e limites de recursos. Não medem abertura do Estúdio,
+livro ou latência completa da verificação; não cumprem a meta de15s. O grading privado Python,
+a análise em lote/reuso e o contrato de análise sem transportar recursos desnecessários ainda
+precisam ser implementados e medidos. Não inferir melhoria de tempo a partir desses testes.
