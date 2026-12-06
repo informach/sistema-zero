@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/objectives-bundle.yml
       - scripts/ci/measure-objective-check-bundle.mjs
+      - packages/studio/src/blockly/codeIdeas.ts
+      - packages/studio/src/check/javaScriptBindingConcepts.ts
   workflow_dispatch:
 permissions:
   contents: read

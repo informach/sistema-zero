@@ -50,7 +50,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSymbolScopes.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckConceptBindings.test.ts src/blockly/__tests__/projectCheckPreparation.test.ts src/blockly/__tests__/projectCheckExecutionSymbols.test.ts src/blockly/__tests__/projectCheckRoleWitnesses.test.ts src/blockly/__tests__/projectCheckDependencyRoles.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/blockCatalog.test.ts src/blockly/fields/__tests__/FieldNamePicker.test.ts src/blockly/fields/__tests__/FieldSpritePicker.test.ts
-      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckAuthoring.test.ts src/ir/collectionMemoryGuards.test.ts src/ir/__tests__/programmingSymbols.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckAuthoring.test.ts src/blockly/__tests__/codeIdeas.test.ts src/ir/collectionMemoryGuards.test.ts src/ir/__tests__/programmingSymbols.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/objective-analysis-preflight.test.ts tests/integration/section-progression.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/section-objectives-analysis-limit.test.ts tests/integration/section-objectives.test.ts tests/integration/section-objectives-execution.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/arquipelago-internal.routes.test.ts tests/unit/arquipelago-objectives.service.test.ts tests/unit/arquipelago-objectives-c02.test.ts tests/unit/activity-studio-objective-rules.test.ts

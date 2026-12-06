@@ -1,10 +1,9 @@
 import { parse } from '@babel/parser'
-import { VISITOR_KEYS } from '@babel/types'
 import {
   ProjectStructureAnalysisLimitError,
   ProjectSymbolResolutionError,
 } from '@sistemazero/core/learning'
-import { CODE_IDEAS_MAX_CHARS } from '../blockly/codeIdeas'
+import { CODE_IDEAS_MAX_CHARS, javaScriptAstChildren } from '../blockly/codeIdeas'
 import { checkScriptObservedScopes } from './instrumentCheckScript'
 
 type Node = Record<string, unknown> & { type: string }
@@ -148,8 +147,8 @@ export function collectJavaScriptBindingConcepts(source: string) {
       if (name && node.type === 'ClassDeclaration') bind(scope, name)
       const classScope = makeScope(scope)
       if (name) bind(classScope, name)
-      for (const key of VISITOR_KEYS[node.type] ?? [])
-        visit(node[key], key === 'body' ? classScope : scope, depth + 1)
+      for (const [key, child] of javaScriptAstChildren(node))
+        visit(child, key === 'body' ? classScope : scope, depth + 1)
       return
     }
     if (functionNodes.has(node.type)) {
@@ -162,19 +161,19 @@ export function collectJavaScriptBindingConcepts(source: string) {
       if (Array.isArray(node.params))
         for (const parameter of node.params) pattern(parameter, parameters, false)
       const body = makeScope(parameters, true)
-      for (const key of VISITOR_KEYS[node.type] ?? []) {
+      for (const [key, child] of javaScriptAstChildren(node)) {
         if (key === 'id') continue
         const childScope = key === 'body' ? body : key === 'params' ? parameters : scope
-        visit(node[key], childScope, depth + 1, key === 'body')
+        visit(child, childScope, depth + 1, key === 'body')
       }
       return
     }
     if (node.type === 'CallExpression' || node.type === 'OptionalCallExpression')
       calls.push({ node, scope })
     if (node.type === 'AssignmentExpression') assignments.push({ node, scope })
-    for (const key of VISITOR_KEYS[node.type] ?? [])
+    for (const [key, child] of javaScriptAstChildren(node))
       visit(
-        node[key],
+        child,
         node.type === 'SwitchStatement' && key === 'discriminant' ? parent : scope,
         depth + 1,
       )
