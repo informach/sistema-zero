@@ -1,5 +1,8 @@
 import { Elysia, t } from 'elysia'
-import type { SchoolWallRuntimeService } from '../../../application/school-access/school-wall-runtime.service'
+import type {
+  SchoolWallRuntimeService,
+  SchoolWallRuntimeViewerKind,
+} from '../../../application/school-access/school-wall-runtime.service'
 import type { SchoolWallSourceService } from '../../../application/school-access/school-wall-source.service'
 import { assertInternalCaller } from '../auth'
 
@@ -47,9 +50,11 @@ export interface SchoolWallSourceRoutesDeps {
  * - `POST /members/internal/school-wall/sources` `{items: [{profileId, lessonId, blockId}]}`.
  * - `POST /members/internal/school-wall/download` `{profileId, lessonId, blockId, revision,
  *   contentFingerprint}`: o que o BFF precisa para derivar os endereços (409 se o jogo mudou).
- * - D2: `POST /members/internal/school-wall/runtime` `{viewer, source, request}`: o ambiente Python
- *   do jogo, só para o consumidor `member-shell` (o BFF do tablet e o do Escola, que acabaram de
- *   confirmar o envio no serviço das escolas e conferiram os bytes). 409 se o jogo mudou.
+ * - D2: `POST /members/internal/school-wall/runtime/{student,staff}` `{viewer, source, request}`: o
+ *   ambiente Python do jogo, só para o consumidor `member-shell` (o BFF do tablet e o do Escola, que
+ *   acabaram de confirmar o envio no serviço das escolas e conferiram os bytes). 409 se o jogo mudou.
+ *   Revisão do D2: uma rota por quem joga (o crachá e a equipe), porque a borda limita cada uma pelo
+ *   campo de quem joga; o corpo de outro tipo é 400.
  */
 export function schoolWallSourceRoutes(deps: SchoolWallSourceRoutesDeps) {
   const refusal = (
@@ -102,19 +107,32 @@ export function schoolWallSourceRoutes(deps: SchoolWallSourceRoutesDeps) {
       { body: DownloadBody },
     )
     .post(
-      '/runtime',
+      '/runtime/student',
       async ({ headers, body, set }) => {
-        const refused = refusal(headers, 'member-shell')
-        if (refused) {
-          set.status = 403
-          return refused
-        }
-        if (!deps.runtime) {
-          set.status = 424
-          return UNAVAILABLE
-        }
-        return deps.runtime.execute(body)
+        const answer = await runtime('school_student', headers, body)
+        set.status = answer.status
+        return answer.body
       },
       { body: RuntimeBody },
     )
+    .post(
+      '/runtime/staff',
+      async ({ headers, body, set }) => {
+        const answer = await runtime('school_staff', headers, body)
+        set.status = answer.status
+        return answer.body
+      },
+      { body: RuntimeBody },
+    )
+
+  async function runtime(
+    kind: SchoolWallRuntimeViewerKind,
+    headers: Record<string, string | undefined>,
+    body: unknown,
+  ): Promise<{ status: number; body: unknown }> {
+    const refused = refusal(headers, 'member-shell')
+    if (refused) return { status: 403, body: refused }
+    if (!deps.runtime) return { status: 424, body: UNAVAILABLE }
+    return { status: 200, body: await deps.runtime.execute(body, kind) }
+  }
 }

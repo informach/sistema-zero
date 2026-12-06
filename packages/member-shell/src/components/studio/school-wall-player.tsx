@@ -20,12 +20,14 @@ import {
  * esta página; o Pro no artefato isolado que o BFF compila da versão do envio (`runtime`). Sem
  * `runtime`, o Python e o Pro não rodam (nunca pelo player do JavaScript). O `send` do host precisa
  * ser estável (`useCallback`): o ambiente e o compilador são pedidos de novo quando ele muda.
+ * Revisão do D2: `onError` recebe a falha do jogo, quando há uma; a tela mostra a frase do host
+ * (`schoolWallRuntimeFailureText`: o prazo e a regra da extensão) ou a dela.
  */
 export function SchoolWallPlayer(props: {
   project: unknown
   title: string
   className?: string
-  onError(): void
+  onError(cause?: Error): void
   runtime?: SchoolWallRuntimeInput
 }) {
   const { project: raw, onError, runtime } = props

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { beforeEach, describe, expect, jest, mock, test } from 'bun:test'
 
 /**
  * A3: as mutações das telas do professor no BFF (`/api/escola/*`). A sessão e a borda são dublês:
@@ -52,6 +52,8 @@ const { SchoolWallUnreleasedExtensionError } = await import(
   '@sistemazero/member-shell/server/school-wall-files'
 )
 const wall = await import('./fixtures/mural-data.mjs')
+const { SCHOOL_WALL_RUNTIME_DEADLINES, SCHOOL_WALL_TIMEOUT_CODE, SCHOOL_WALL_TIMEOUT_TEXT } =
+  await import('@sistemazero/member-shell/lib/school-wall-runtime-limits')
 
 function pedido(method: string, body?: unknown) {
   return new Request('http://escola.local/api/escola/x', {
@@ -299,9 +301,10 @@ describe('C4: o mural da turma no BFF do Escola', () => {
     const res = await play(pedido('POST', {}), POST.toUpperCase())
     expect(res.status).toBe(200)
     expect(((await res.json()) as { project: { id: string } }).project.id).toBe(wall.GAME.id)
+    // Revisão do D2: o sinal do pedido vai junto (a página que fecha cancela a chamada).
     expect(calls.at(-1)).toEqual({
       path: espaco(`/wall/posts/${POST}/play`),
-      opts: { method: 'POST', body: {}, timeoutMs: 20_000 },
+      opts: { method: 'POST', body: {}, timeoutMs: 20_000, signal: expect.any(AbortSignal) },
     })
     expect(reads).toEqual([
       {
@@ -437,7 +440,8 @@ describe('D2: o Python e o Pro do mural da turma no BFF do Escola', () => {
     const res = await runtime.environment(pedido('POST', {}), wall.POST_TARTARUGA)
     expect(res.status).toBe(200)
     expect(calls.at(-1)?.path).toBe(espaco(`/wall/posts/${wall.POST_TARTARUGA}/play`))
-    expect(hmac[0]?.path).toBe('/members/internal/school-wall/runtime')
+    // Revisão do D2: a rota da equipe, que a borda limita pela pessoa que joga.
+    expect(hmac[0]?.path).toBe('/members/internal/school-wall/runtime/staff')
     expect(hmac[0]?.body).toMatchObject({
       viewer: { kind: 'school_staff', userId: PESSOA },
       source: SOURCE,
@@ -508,6 +512,133 @@ describe('D2: o Python e o Pro do mural da turma no BFF do Escola', () => {
       proEnv: { url: '', token: '' },
     })
     expect((await unset.pro(pedido('POST', {}), wall.POST_CORRIDA)).status).toBe(503)
+  })
+
+  test('revisão do D2: a extensão que o Members achou no bloco chega com o código e a frase', async () => {
+    const { STUDIO_UNRELEASED_EXTENSION_REFUSAL } = await import(
+      '@sistemazero/core/studio/unreleased-extensions'
+    )
+    const { project } = await pythonGame()
+    const runtime = createWallRuntime({
+      storage: { open: async () => null },
+      read: async () => ({
+        project,
+        revision: 3,
+        contentFingerprint: wall.FP_FAROL,
+        source: SOURCE,
+      }),
+      gateway: {
+        gatewayFetchHmac: async () => ({
+          status: 409,
+          body: {
+            error: { code: 'SCHOOL_WALL_UNRELEASED_EXTENSION', message: 'texto do Members' },
+          },
+        }),
+      },
+    })
+    reply = { status: 200, body: { post: wall.TARTARUGA, download: {} } }
+    const res = await runtime.environment(pedido('POST', {}), wall.POST_TARTARUGA)
+    const body = (await res.json()) as { error: { code: string; message: string } }
+    expect([res.status, body.error.code, body.error.message]).toEqual([
+      409,
+      'SCHOOL_WALL_UNRELEASED_EXTENSION',
+      STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+    ])
+  })
+
+  test('revisão do D2: um prazo só para a cadeia inteira; no fim dele, 504 com "tente de novo"', async () => {
+    jest.useFakeTimers()
+    try {
+      for (const operation of ['environment', 'pro'] as const) {
+        // A leitura dos bytes não termina (e nem olha o sinal): o prazo é da cadeia.
+        const runtime = createWallRuntime({
+          storage: { open: async () => null },
+          read: () => new Promise<never>(() => {}),
+          proEnv: { url: 'https://pro.runtime.test', token: 'token-de-teste' },
+        })
+        reply = { status: 200, body: { post: wall.TARTARUGA, download: {} } }
+        let answered: Response | null = null
+        void runtime[operation](pedido('POST', {}), wall.POST_TARTARUGA).then((res) => {
+          answered = res
+        })
+        for (let turn = 0; turn < 200; turn += 1) await Promise.resolve()
+        const ms = SCHOOL_WALL_RUNTIME_DEADLINES[operation === 'pro' ? 'pro' : 'ambiente'].serverMs
+        jest.advanceTimersByTime(ms - 1)
+        for (let turn = 0; turn < 200; turn += 1) await Promise.resolve()
+        expect(answered === null).toBe(true)
+        jest.advanceTimersByTime(1)
+        for (let turn = 0; turn < 200; turn += 1) await Promise.resolve()
+        const res = answered as Response | null
+        expect(res === null).toBe(false)
+        if (!res) return
+        const body = (await res.json()) as { error: { code: string; message: string } }
+        expect([res.status, body.error.code, body.error.message]).toEqual([
+          504,
+          SCHOOL_WALL_TIMEOUT_CODE,
+          SCHOOL_WALL_TIMEOUT_TEXT,
+        ])
+      }
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  test('revisão do D2: reiniciar o Python só pede ao Members; o Pro do mesmo envio compila uma vez', async () => {
+    const { project, catalog } = await pythonGame()
+    let reads = 0
+    const hmac: string[] = []
+    const runtime = createWallRuntime({
+      storage: { open: async () => null },
+      read: async () => {
+        reads += 1
+        return { project, revision: 3, contentFingerprint: wall.FP_FAROL, source: SOURCE }
+      },
+      gateway: {
+        gatewayFetchHmac: async (path, opts) => {
+          hmac.push(path)
+          return { status: 200, body: await decisionFor(opts.body, catalog) }
+        },
+      },
+    })
+    reply = { status: 200, body: { post: wall.TARTARUGA, download: {} } }
+    for (let turn = 0; turn < 3; turn += 1)
+      expect((await runtime.environment(pedido('POST', {}), wall.POST_TARTARUGA)).status).toBe(200)
+    // O serviço das escolas e os bytes uma vez; o Members a cada início.
+    expect([calls.length, reads, hmac.length]).toEqual([1, 1, 3])
+
+    const { documentFixture } = await import('../../studio/src/state/fixtures/projectDocuments')
+    const { prepareEditableStudioProject } = await import(
+      '../../studio/src/state/editableProjectValidation'
+    )
+    const { coverAssetName: _capa, ...document } = documentFixture('javascript', 'pro')
+    const pro = await prepareEditableStudioProject({
+      ...document,
+      id: wall.CORRIDA.blockId,
+      assets: [],
+      proMeta: { templateId: 'vanilla-js', devScript: 'dev' },
+    })
+    if (!pro) throw new Error('O projeto do Pro deveria abrir')
+    let builds = 0
+    const proRuntime = createWallRuntime({
+      storage: { open: async () => null },
+      read: async () => ({
+        project: pro,
+        revision: 3,
+        contentFingerprint: wall.FP_FAROL,
+        source: SOURCE,
+      }),
+      proEnv: { url: 'https://pro.runtime.test', token: 'token-de-teste' },
+      proBuild: async () => {
+        builds += 1
+        return { artifact: wall.proArtifact('https://pro.runtime.test') }
+      },
+    })
+    calls.length = 0
+    reply = { status: 200, body: { post: wall.CORRIDA, download: {} } }
+    for (let turn = 0; turn < 2; turn += 1)
+      expect((await proRuntime.pro(pedido('POST', {}), wall.POST_CORRIDA)).status).toBe(200)
+    // O envio é confirmado nas duas vezes; a compilação, só uma.
+    expect([calls.length, builds]).toEqual([2, 1])
   })
 
   test('a extensão em construção (o Multiplayer escondido): jogar recusa com o código e a frase', async () => {

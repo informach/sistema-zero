@@ -1,6 +1,7 @@
 import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
 import { SCHOOL_WALL_STAFF_TEXTS } from '@sistemazero/core/institutions'
 import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
+import { SCHOOL_WALL_TIMEOUT_TEXT } from '@sistemazero/member-shell/lib/school-wall-runtime-limits'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 /**
@@ -277,6 +278,44 @@ describe('C4: P2 Mural da turma', () => {
     )
     const pro = calls.find((call) => call.path === `/api/escola/mural/${wall.POST_CORRIDA}/pro`)
     expect([pro?.method, pro?.body]).toEqual(['POST', {}])
+  })
+
+  test('revisão do D2: o jogo que demorou demais pede para tentar de novo; a extensão em construção diz a regra', async () => {
+    const late = {
+      status: 504,
+      body: { error: { code: 'SCHOOL_WALL_TIMEOUT', message: SCHOOL_WALL_TIMEOUT_TEXT } },
+    }
+    const unreleased = {
+      status: 409,
+      body: {
+        error: {
+          code: 'SCHOOL_WALL_UNRELEASED_EXTENSION',
+          message: STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+        },
+      },
+    }
+    for (const [title, post, project, answer, text] of [
+      ['A tartaruga que desenha', wall.TARTARUGA, wall.PYTHON_GAME, late, SCHOOL_WALL_TIMEOUT_TEXT],
+      [
+        'A tartaruga que desenha',
+        wall.TARTARUGA,
+        wall.PYTHON_GAME,
+        unreleased,
+        STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+      ],
+      ['A corrida no Pro', wall.CORRIDA, wall.PRO_GAME, late, SCHOOL_WALL_TIMEOUT_TEXT],
+    ] as const) {
+      install((call) =>
+        call.path.endsWith('/jogar')
+          ? { status: 200, body: { post, project, viewerId: wall.VIEWER } }
+          : answer,
+      )
+      const view = mountTurma(wall.review)
+      fireEvent.click(buttonOf(title, 'Jogar'))
+      await waitFor(() => expect(has(text)).toBe(true))
+      expect(has(SCHOOL_WALL_STAFF_TEXTS.playUnavailable)).toBe(false)
+      view.unmount()
+    }
   })
 
   test('o mural que não carregou diz em texto; a aba fica sem número', () => {

@@ -9,7 +9,10 @@ import {
   type SchoolWallPostView,
   type SchoolWallView,
 } from '@sistemazero/core/institutions'
-import type { SchoolWallRuntimeSend } from '@sistemazero/member-shell/lib/school-wall-runtime-host'
+import {
+  type SchoolWallRuntimeSend,
+  schoolWallRuntimeFailureText,
+} from '@sistemazero/member-shell/lib/school-wall-runtime-host'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -200,13 +203,19 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
     [call, playingId],
   )
   const playingPostId = playing?.kind === 'ready' ? playing.post.id : null
-  const onGameError = useCallback(() => {
-    setPlaying((now) =>
-      now?.kind === 'ready' && now.post.id === playingPostId
-        ? { kind: 'error', post: now.post, text: SCHOOL_WALL_TEXTS.playUnavailable }
-        : now,
-    )
-  }, [playingPostId])
+  // Revisão do D2: o jogo que demorou demais pede para tentar de novo, e a extensão em construção
+  // diz a regra; o resto fica com a frase do mural.
+  const onGameError = useCallback(
+    (cause?: Error) => {
+      const text = schoolWallRuntimeFailureText(cause) ?? SCHOOL_WALL_TEXTS.playUnavailable
+      setPlaying((now) =>
+        now?.kind === 'ready' && now.post.id === playingPostId
+          ? { kind: 'error', post: now.post, text }
+          : now,
+      )
+    },
+    [playingPostId],
+  )
 
   function closeGame() {
     playRequest.current += 1

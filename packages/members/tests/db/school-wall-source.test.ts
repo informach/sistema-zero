@@ -475,7 +475,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           context: { kind: 'school-wall', postId, revision, contentFingerprint },
         },
       })
-      const decision = await runtime.execute(ask(firstPython.revision, FP1))
+      const decision = await runtime.execute(ask(firstPython.revision, FP1), 'school_staff')
       expect(decision.context).toMatchObject({ postId, revision: firstPython.revision })
       expect(decision.capabilities.includes('execute')).toBe(true)
       expect(decision.blockIds).toEqual([])
@@ -485,28 +485,31 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         language: 'python',
         kind: 'classic',
       })
-      expect(await failure(runtime.execute(ask(firstPython.revision, FP1)))).toBeInstanceOf(
-        SchoolWallSourceChangedError,
-      )
-      expect(await failure(runtime.execute(ask(second.revision, FP1)))).toBeInstanceOf(
-        SchoolWallSourceChangedError,
-      )
-      expect((await runtime.execute(ask(second.revision, FP2))).context.revision).toBe(
-        second.revision,
-      )
+      expect(
+        await failure(runtime.execute(ask(firstPython.revision, FP1), 'school_staff')),
+      ).toBeInstanceOf(SchoolWallSourceChangedError)
+      expect(
+        await failure(runtime.execute(ask(second.revision, FP1), 'school_staff')),
+      ).toBeInstanceOf(SchoolWallSourceChangedError)
+      expect(
+        (await runtime.execute(ask(second.revision, FP2), 'school_staff')).context.revision,
+      ).toBe(second.revision)
       // O Pro (JavaScript) nunca pede ambiente Python: ele vai ao compilador do Pro no BFF.
       const proAsk = ask(firstPro.revision, FP1)
       const js = await authoringFixture('javascript', 'pro')
       expect(
         await failure(
-          runtime.execute({
-            ...proAsk,
-            source: proKey,
-            request: {
-              ...proAsk.request,
-              subject: studioRuntimeSubject({ ...js.project, id: proBlock }),
+          runtime.execute(
+            {
+              ...proAsk,
+              source: proKey,
+              request: {
+                ...proAsk.request,
+                subject: studioRuntimeSubject({ ...js.project, id: proBlock }),
+              },
             },
-          }),
+            'school_staff',
+          ),
         ),
       ).not.toBeNull()
     })
@@ -518,13 +521,43 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const saved = await save(tablet(a, multiplayerBlock), 0, FP1)
       const key = { profileId: a.profileId, lessonId, blockId: multiplayerBlock }
       // O rascunho está guardado, mas a fonte do mural não atesta: mandar, aprovar e jogar recusam.
-      expect(await reader.read([key])).toEqual([null])
+      // Revisão do D2: a leitura diz o motivo (a extensão em construção); as fontes e o download
+      // seguem como antes para o serviço das escolas (nada e "mudou").
+      expect(await reader.read([key])).toEqual([{ refused: 'unreleased_extension' }])
       expect((await service.sources({ items: [key] })).items[0]?.source).toBeNull()
       expect(
         await failure(
           service.download({ ...key, revision: saved.revision, contentFingerprint: FP1 }),
         ),
       ).toBeInstanceOf(SchoolWallSourceChangedError)
+      // O ambiente recusa com o código da extensão, mesmo com o jogo da criança sem ela.
+      const policy = await createStudioRuntimePolicy(
+        python.configuration,
+        createStudioRuntimeHosts(python.configuration.catalog, [
+          { runtime: python.project.runtime, origin: 'https://runtime.example.test' },
+        ]),
+      )
+      const refused = (await failure(
+        new SchoolWallRuntimeService(reader, policy).execute(
+          {
+            viewer: { kind: 'school_staff', userId: randomUUID() },
+            source: key,
+            request: {
+              operation: 'execute',
+              subject: studioRuntimeSubject({ ...python.project, id: multiplayerBlock }),
+              revision: 'e'.repeat(64),
+              context: {
+                kind: 'school-wall',
+                postId: randomUUID(),
+                revision: saved.revision,
+                contentFingerprint: FP1,
+              },
+            },
+          },
+          'school_staff',
+        ),
+      )) as { code?: string } | null
+      expect(refused?.code).toBe('SCHOOL_WALL_UNRELEASED_EXTENSION')
     })
   },
 )

@@ -1,9 +1,15 @@
 import { isStudioProArtifact, type StudioProArtifact } from '@sistemazero/core/studio/pro-artifact'
+import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import type {
   EditableStudioProject,
   PythonProjectDocument,
   StudioRuntimeEnvironment,
 } from '@sistemazero/studio'
+import {
+  SCHOOL_WALL_RUNTIME_DEADLINES,
+  SCHOOL_WALL_TIMEOUT_CODE,
+  SCHOOL_WALL_TIMEOUT_TEXT,
+} from './school-wall-runtime-limits'
 
 /** A resposta do BFF do mural (o tablet ou o Escola) a um pedido do jogo. */
 export interface SchoolWallRuntimeReply {
@@ -36,9 +42,74 @@ export interface SchoolWallRuntimeHost {
 
 const FAILED = 'Não deu para abrir este jogo agora. Ele pode ter mudado ou saído do mural.'
 
-/** A recusa do BFF com o status (401, 403, 404 e 409 fecham a autoridade do ambiente). */
+/**
+ * A recusa do BFF com o status (401, 403, 404 e 409 fecham a autoridade do ambiente). Revisão do
+ * D2: o 504 tipado do prazo diz "demorou demais, tente de novo"; a extensão em construção diz a
+ * regra (a frase do core, nunca a do corpo); o resto, a frase de sempre.
+ */
 function refusal(reply: SchoolWallRuntimeReply): Error {
-  return Object.assign(new Error(FAILED), { status: reply.status })
+  const raw = (reply.body as { error?: { code?: unknown } } | null)?.error?.code
+  const code = typeof raw === 'string' ? raw : null
+  const text =
+    reply.status === 504 && code === SCHOOL_WALL_TIMEOUT_CODE
+      ? SCHOOL_WALL_TIMEOUT_TEXT
+      : reply.status === 409 && code === 'SCHOOL_WALL_UNRELEASED_EXTENSION'
+        ? STUDIO_UNRELEASED_EXTENSION_REFUSAL
+        : FAILED
+  return Object.assign(new Error(text), { status: reply.status })
+}
+
+/** O prazo da página acabou antes de o BFF responder. */
+function late(): Error {
+  return refusal({ status: 504, body: { error: { code: SCHOOL_WALL_TIMEOUT_CODE } } })
+}
+
+/**
+ * Revisão do D2: a frase que a tela do mural mostra quando o jogo não abre. Só as frases do próprio
+ * host passam (o prazo e a regra da extensão); qualquer outra falha fica com a frase da tela.
+ */
+export function schoolWallRuntimeFailureText(error: unknown): string | null {
+  const message = error instanceof Error ? error.message : null
+  return message === SCHOOL_WALL_TIMEOUT_TEXT || message === STUDIO_UNRELEASED_EXTENSION_REFUSAL
+    ? message
+    : null
+}
+
+/**
+ * Revisão do D2: um pedido do jogo ao BFF do mural, com o prazo da página (acima do prazo da cadeia
+ * do BFF, que sempre responde antes com o 504 tipado). Quando o prazo da página acaba, a tela diz
+ * "demorou demais" mesmo que a resposta nunca chegue; quando o player fecha, nada é dito.
+ */
+export async function askSchoolWallRuntime(
+  send: SchoolWallRuntimeSend,
+  operation: 'ambiente' | 'pro',
+  signal: AbortSignal,
+): Promise<unknown> {
+  signal.throwIfAborted()
+  const deadline = new AbortController()
+  let expire: () => void = () => {}
+  const expired = new Promise<null>((resolve) => {
+    expire = () => resolve(null)
+  })
+  const timer = setTimeout(() => {
+    deadline.abort()
+    expire()
+  }, SCHOOL_WALL_RUNTIME_DEADLINES[operation].clientMs)
+  const timedOut = () => deadline.signal.aborted && !signal.aborted
+  try {
+    const answer = await Promise.race([
+      send(operation, AbortSignal.any([signal, deadline.signal])),
+      expired,
+    ])
+    if (!answer || timedOut()) throw late()
+    if (answer.status !== 200) throw refusal(answer)
+    return answer.body
+  } catch (cause) {
+    if (timedOut()) throw late()
+    throw cause
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 /**
@@ -62,21 +133,14 @@ export function schoolWallRuntimeHost(input: SchoolWallRuntimeInput): SchoolWall
           contentFingerprint: input.version.contentFingerprint,
         },
         signal,
-        request: async (requestSignal) => {
-          const reply = await input.send(
-            'ambiente',
-            AbortSignal.any([requestSignal, AbortSignal.timeout(30_000)]),
-          )
-          if (reply.status !== 200) throw refusal(reply)
-          return reply.body
-        },
+        request: (requestSignal) => askSchoolWallRuntime(input.send, 'ambiente', requestSignal),
       })
     },
     async proBuild(_project, signal) {
       // O projeto do navegador não sobe: o BFF compila a versão do envio que ele mesmo leu.
-      const reply = await input.send('pro', AbortSignal.any([signal, AbortSignal.timeout(60_000)]))
-      const artifact = (reply.body as { artifact?: unknown } | null)?.artifact
-      if (reply.status !== 200 || !isStudioProArtifact(artifact)) throw refusal(reply)
+      const body = await askSchoolWallRuntime(input.send, 'pro', signal)
+      const artifact = (body as { artifact?: unknown } | null)?.artifact
+      if (!isStudioProArtifact(artifact)) throw refusal({ status: 502, body: null })
       return artifact
     },
   }

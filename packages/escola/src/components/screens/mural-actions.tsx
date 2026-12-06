@@ -6,7 +6,10 @@ import {
   type SchoolWallDecision,
   type SchoolWallReviewItemView,
 } from '@sistemazero/core/institutions'
-import type { SchoolWallRuntimeSend } from '@sistemazero/member-shell/lib/school-wall-runtime-host'
+import {
+  type SchoolWallRuntimeSend,
+  schoolWallRuntimeFailureText,
+} from '@sistemazero/member-shell/lib/school-wall-runtime-host'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { useCallback, useState } from 'react'
@@ -66,8 +69,14 @@ export function WallPostActions({
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<Message>(null)
   const [playing, setPlaying] = useState<Playing>(null)
+  // Revisão do D2: o jogo que demorou demais pede para tentar de novo, e a extensão em construção
+  // diz a regra; o resto fica com a frase da equipe.
   const onPlayError = useCallback(
-    () => setPlaying({ kind: 'error', text: SCHOOL_WALL_STAFF_TEXTS.playUnavailable }),
+    (cause?: Error) =>
+      setPlaying({
+        kind: 'error',
+        text: schoolWallRuntimeFailureText(cause) ?? SCHOOL_WALL_STAFF_TEXTS.playUnavailable,
+      }),
     [],
   )
   // D2: o pedido do ambiente (Python) e do jogo do Pro deste envio, sempre com o corpo vazio.

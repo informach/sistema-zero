@@ -20,7 +20,28 @@ export interface SchoolWallSourceRecord {
   title: string
 }
 
+/**
+ * Revisão do D2: o bloco do mural existe, mas o projeto inicial dele usa uma extensão ainda em
+ * construção (hoje, o Multiplayer escondido). Não é fonte do mural; quem precisa explicar o motivo
+ * (o ambiente do Python) diz isso, em vez de "o jogo mudou".
+ */
+export interface SchoolWallSourceRefused {
+  refused: 'unreleased_extension'
+}
+
+/** O que a leitura devolve para cada jogo: a fonte, a recusa com motivo ou nada. */
+export type SchoolWallSourceRead = SchoolWallSourceRecord | SchoolWallSourceRefused | null
+
+export function isSchoolWallSourceRecord(
+  value: SchoolWallSourceRead | undefined,
+): value is SchoolWallSourceRecord {
+  return value !== null && value !== undefined && !('refused' in value)
+}
+
 export interface SchoolWallSourceReader {
-  /** A fonte de agora de cada jogo, na ordem do pedido (`null`: nada publicável confirmado). */
-  read(keys: readonly SchoolWallSourceKey[]): Promise<Array<SchoolWallSourceRecord | null>>
+  /**
+   * A fonte de agora de cada jogo, na ordem do pedido (`null`: nada publicável confirmado; a recusa
+   * com motivo: o bloco com a extensão em construção).
+   */
+  read(keys: readonly SchoolWallSourceKey[]): Promise<SchoolWallSourceRead[]>
 }
