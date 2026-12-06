@@ -1,0 +1,60 @@
+name: Multiplayer — portão de integração (tipos, gerados e lint; somente QA)
+on:
+  push:
+    branches:
+      - 'qa/multiplayer-portao-*'
+permissions:
+  contents: read
+concurrency:
+  group: mp-portao-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  typecheck:
+    name: typecheck-${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+      TYPECHECK_SHARD: ${{ matrix.shard }}
+      TYPECHECK_SHARDS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Typecheck (todos os pacotes, um grupo por runner)
+        run: bun scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
+  gerados:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Lint do monorepo (só os erros)
+        continue-on-error: true
+        run: bunx biome ci --diagnostic-level=error --max-diagnostics=100 .
+      - name: Conferir todos os gerados
+        run: |
+          set -euxo pipefail
+          bun run --cwd packages/studio check:pro-engine-copies
+          bun run --cwd packages/studio check:scene3d-runtime
+          bun run --cwd packages/studio check:multiplayer-bootstrap
+          bun run --cwd packages/studio check:pro-runtime-declarations
+          bun run --cwd packages/studio check:pinta-region-runtime
+          (cd packages/pinta && bun run check:phaser && bun run check:region-phaser)
+          bun run --cwd packages/molda-cenarios conferir:runtime
+          bun run --cwd packages/studio-runtime check:validation-profile
+          bun --no-env-file test scripts/ci/staging-build-paths.test.ts scripts/ci/multiplayer-kernel.test.ts scripts/ci/railway-config.test.ts scripts/ci/staging-deploy-workflow.test.ts
