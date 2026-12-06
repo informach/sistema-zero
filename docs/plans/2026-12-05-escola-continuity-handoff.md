@@ -319,10 +319,13 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
      `school`); o que não deu para ler nunca vira "sem escola". Saiu o código morto do F6 no Kids (a
      página dos pais do Kids não existe mais). Prova de navegador
      `familia/tests/conta-escola-browser.mjs` no passo "Família com escola" do CI. Detalhes e limites
-     na seção D1.
+     na seção D1. Revisão do D1: os acompanhados entram (como em Minha família), as frases da
+     assinatura só com o plano pago pela família, a página não espera as vagas (Suspense) e a leitura
+     testável mora em `lib/children-school-access-reader.ts`.
    - **Ainda em aberto do D1:** o nome da escola no cartão (a vaga do Members não diz a escola), o
      "Bilhete pendente" (limite do F) e a fonte da família de cada filho no cartão (o cartão leva às
-     vagas da família).
+     vagas da família). Pelo mesmo motivo, "As duas fontes somam" saiu: voltar exige ler, no
+     servidor, as vagas da família de cada perfil.
    - **D2 (frente Escola, 06/12):** Python (versão 3, Clássico e árvore do Pro) e Pro no mural da
      escola, com a régua do Clássico (a fonte do C1, a aprovação presa à versão, editar invalida, o
      recorte do C4, os bytes no BFF). Jogar o Python: o contexto `school-wall` do core, a decisão do
