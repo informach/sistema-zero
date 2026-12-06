@@ -71,12 +71,17 @@ function compose(
     blocks?: LessonWithContent['blocks']
     structure?: { revision: string; sections: ReturnType<typeof defaultLessonSection>[] } | null
     withoutSource?: boolean
+    /** C3: a conta criadora do perfil do crachá (a família, no `link_existing`). */
+    creator?: string | null
   } = {},
 ) {
   const asked: unknown[] = [],
     viewed: unknown[] = []
   const scope = (id: string) => ({
-    context: { kind: 'learner_profile' } as never,
+    context: {
+      kind: 'learner_profile',
+      scope: { identity: { profileId, creatorAccountSnapshotId: options.creator ?? null } },
+    } as never,
     course,
     lesson: lesson(id, options.blocks),
     commerceAccessSource: null,
@@ -200,6 +205,40 @@ describe('revisão do C2: concluir no tablet pela estrutura guardada', () => {
     expect((view as { tabletCompletion?: boolean }).tabletCompletion).toBe(true)
     const own = await plain.service.open(account as never, course.slug, ordered[0])
     expect('tabletCompletion' in own).toBe(false)
+  })
+})
+
+describe('C3: o crachá do perfil criado pela família', () => {
+  const sectionId = randomUUID()
+  const studio = {
+    id: 'bloco-estudio',
+    kind: 'studio',
+    content: { kind: 'studio' },
+  } as unknown as LessonWithContent['blocks'][number]
+  const structure = {
+    revision: randomUUID(),
+    sections: [defaultLessonSection(sectionId, 'Faça o jogo', ['bloco-estudio'])],
+  }
+  test('os rascunhos da aula ficam fechados e a entrega obrigatória do Estúdio não promete concluir', async () => {
+    const family = compose({ creator: randomUUID(), blocks: [studio], structure })
+    const view = (await family.service.open(school as never, course.slug, ordered[0])) as {
+      tabletCompletion?: boolean
+      tabletLessonDrafts?: string
+    }
+    expect(view.tabletLessonDrafts).toBe('family_profile')
+    expect(view.tabletCompletion).toBe(false)
+  })
+
+  test('o perfil de origem da escola guarda os rascunhos e conclui pela mesma aula', async () => {
+    const original = compose({ creator: null, blocks: [studio], structure })
+    const view = (await original.service.open(school as never, course.slug, ordered[0])) as {
+      tabletCompletion?: boolean
+      tabletLessonDrafts?: string
+    }
+    expect(view.tabletLessonDrafts).toBe('available')
+    expect(view.tabletCompletion).toBe(true)
+    const own = await original.service.open(account as never, course.slug, ordered[0])
+    expect('tabletLessonDrafts' in own).toBe(false)
   })
 })
 

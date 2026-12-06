@@ -418,9 +418,28 @@ describe('a aba Escola (F5) e os combinados', () => {
     expect(screen.getByText('progresso de casa')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Na escola' }))
     expect(screen.queryByText('progresso de casa')).toBe(null)
-    expect(screen.getByText(/ainda não entram nas habilidades de Theo/)).toBeTruthy()
+    expect(screen.getByText(/no tablet da escola entram no mesmo progresso/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Ver a aba Escola' }))
     expect(opened).toEqual(['escola'])
+  })
+
+  test('C3: o tablet grava no mesmo perfil; nenhuma frase diz que a escola fica de fora', () => {
+    render(
+      <SchoolProgressFilter name="Theo" onOpenSchool={() => {}}>
+        <p>progresso junto</p>
+      </SchoolProgressFilter>,
+    )
+    expect(
+      screen.getByText(/junta o que Theo faz em casa e as aulas feitas no tablet/),
+    ).toBeTruthy()
+    expect(screen.queryByText(/contam o que Theo faz em casa/)).toBe(null)
+    // "Em casa" não finge separar: diz que ainda não dá e volta para Tudo.
+    fireEvent.click(screen.getByRole('button', { name: 'Em casa' }))
+    expect(screen.queryByText('progresso junto')).toBe(null)
+    expect(screen.getByText('Ainda não dá para separar o que Theo fez em casa.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Ver tudo' }))
+    expect(screen.getByText('progresso junto')).toBeTruthy()
+    expect(screen.queryByText(/não entram nas habilidades/)).toBe(null)
   })
 })
 

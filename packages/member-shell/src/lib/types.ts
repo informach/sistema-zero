@@ -1861,6 +1861,12 @@ export interface LessonDetailView {
    * cartão da professora), nunca sobre esta vista. Ausente = o tablet não promete concluir.
    */
   tabletCompletion?: boolean
+  /**
+   * C3: só na leitura da aula pela sessão do crachá. `family_profile`: o aluno entrou com o perfil
+   * da família, que não guarda os rascunhos da aula no tablet (o Estúdio, o Pinta e o Molda não
+   * abrem). Ausente = os rascunhos de sempre.
+   */
+  tabletLessonDrafts?: 'available' | 'family_profile'
   blocks: LessonBlockView[]
   attachments: LessonAttachmentView[]
 }

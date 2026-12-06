@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { schoolTabletCompletion } from '../src/institutions'
+import { isSchoolTabletLessonEditor, schoolTabletCompletion } from '../src/institutions'
 
 /**
  * C2b (Sistema Zero Escola): a régua de concluir no tablet, a mesma do cartão da professora (A3), da
@@ -68,5 +68,34 @@ describe('C2b: concluir no tablet da escola', () => {
       ),
     ).toBe(false)
     expect(schoolTabletCompletion([block('v', 'video')], [{ intent: 'material' }])).toBe(false)
+  })
+})
+
+describe('C3: o aluno que entrou com o perfil da família', () => {
+  const closed = { lessonDrafts: 'closed' as const }
+  test('a entrega obrigatória do Estúdio, do Pinta ou do Molda fecha só com os rascunhos fechados', () => {
+    for (const kind of ['studio', 'pinta', 'molda']) {
+      const editor = block('x', kind)
+      expect(schoolTabletCompletion([editor], [part(['x'], ['x'])])).toBe(true)
+      expect(schoolTabletCompletion([editor], [part(['x'], ['x'])], closed)).toBe(false)
+      // Sem como saber se é obrigatória, não promete.
+      expect(schoolTabletCompletion([editor], [], closed)).toBe(false)
+      expect(schoolTabletCompletion([editor], [part(['x'], ['outro'])], closed)).toBe(true)
+    }
+  })
+
+  test('experimento, vídeo e quiz continuam concluindo; a galeria segue a régua dela', () => {
+    expect(
+      schoolTabletCompletion(
+        [block('e', 'pinta', { purpose: 'experiment' }), block('v', 'video'), block('q', 'quiz')],
+        [part(['e', 'v', 'q'], ['e', 'v', 'q'])],
+        closed,
+      ),
+    ).toBe(true)
+    expect(isSchoolTabletLessonEditor(block('g', 'studio', { gallery: { minItems: 1 } }))).toBe(
+      false,
+    )
+    expect(isSchoolTabletLessonEditor(block('m', 'molda'))).toBe(true)
+    expect(isSchoolTabletLessonEditor(block('v', 'video'))).toBe(false)
   })
 })

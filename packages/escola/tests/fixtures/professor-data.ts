@@ -364,6 +364,7 @@ export const lessonCard: SchoolLessonCardView = {
   refs: [{ code: 'EF05CO04', text: 'Criar e simular algoritmos com decisões.' }],
   completedAt: null,
   tabletCompletion: false,
+  familyProfileTabletCompletion: false,
 }
 
 function libraryActivity(

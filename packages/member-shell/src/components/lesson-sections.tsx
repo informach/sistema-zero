@@ -1,5 +1,6 @@
 'use client'
 
+import { isSchoolTabletLessonEditor } from '@sistemazero/core/institutions'
 import {
   isGalleryBlock,
   isInteractiveBlock,
@@ -1051,6 +1052,13 @@ function LessonSectionsContent({
           {isGalleryBlock(block.content) && player?.deliveryUnavailable?.gallery ? (
             <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
               {player.deliveryUnavailable.gallery}
+            </p>
+          ) : player?.editorUnavailable && isSchoolTabletLessonEditor(block) ? (
+            <p
+              className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground"
+              data-editor-unavailable
+            >
+              {player.editorUnavailable}
             </p>
           ) : isGalleryBlock(block.content) ? (
             <LessonGalleryDelivery

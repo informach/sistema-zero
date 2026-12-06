@@ -134,6 +134,12 @@ export interface LessonPlayerContextValue {
    * onde ele estaria. Ausente = a publicação de sempre.
    */
   publicationUnavailable?: string
+  /**
+   * C3 (tablet da escola): o aluno entrou com o perfil da família, que não guarda os rascunhos da
+   * aula no tablet. O bloco do Estúdio, do Pinta e do Molda (fora da galeria) mostra o texto no
+   * lugar do editor: nada começa para depois se perder. Ausente = os editores de sempre.
+   */
+  editorUnavailable?: string
   /** Posição salva do vídeo (segundos) para retomar de onde parou. */
   initialPositionSeconds: number | null
   /** A cada `timeupdate` do vídeo (o consumidor faz o throttle de persistência). */

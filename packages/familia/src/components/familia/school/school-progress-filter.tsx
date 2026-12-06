@@ -13,10 +13,11 @@ const OPTIONS: { id: Where; label: string }[] = [
 ]
 
 /**
- * O filtro Em casa e Na escola do Progresso (lote F, F4), só para o filho que está numa escola. Os
- * registros das habilidades vêm do que o filho faz em casa: o tablet da escola não grava XP nem
- * habilidades (limite do E6 e do K). Por isso "Tudo" e "Em casa" mostram o mesmo progresso, com a
- * frase que diz isso, e "Na escola" leva às atividades da aba Escola, sem número inventado.
+ * O filtro Em casa e Na escola do Progresso (lote F, F4), só para o filho que está numa escola.
+ * C3: desde o C2 o tablet da escola grava as aulas no mesmo perfil, pelos mesmos gravadores de casa
+ * (partes, quiz, conclusão, XP e conquistas). Os registros não guardam onde cada coisa foi feita,
+ * então "Tudo" mostra o progresso junto, com a frase que diz isso, e "Em casa" e "Na escola" dizem
+ * que ainda não dá para separar, sem número inventado ("Na escola" leva à aba Escola).
  */
 export function SchoolProgressFilter({
   name,
@@ -51,21 +52,36 @@ export function SchoolProgressFilter({
         <div className="sz-card flex flex-col items-start gap-3 p-5 text-sm">
           <p className="flex items-start gap-2 font-bold">
             <School className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            As atividades da escola ainda não entram nas habilidades de {name}.
+            As aulas que {name} faz no tablet da escola entram no mesmo progresso, junto com o que
+            faz em casa.
           </p>
           <p className="text-muted-foreground">
-            O que a professora passou e os recados ficam na aba Escola. A escola vê só a parte da
-            escola.
+            Ainda não dá para ver só a parte da escola. O que a professora passou e os recados ficam
+            na aba Escola. A escola vê só a parte da escola.
           </p>
           <button type="button" onClick={onOpenSchool} className="sz-btn-outline min-h-11 px-5">
             Ver a aba Escola
           </button>
         </div>
+      ) : where === 'casa' ? (
+        <div className="sz-card flex flex-col items-start gap-3 p-5 text-sm">
+          <p className="font-bold">Ainda não dá para separar o que {name} fez em casa.</p>
+          <p className="text-muted-foreground">
+            Em Tudo, o progresso junta o que {name} faz em casa e no tablet da escola.
+          </p>
+          <button
+            type="button"
+            onClick={() => setWhere('tudo')}
+            className="sz-btn-outline min-h-11 px-5"
+          >
+            Ver tudo
+          </button>
+        </div>
       ) : (
         <>
           <p className="text-muted-foreground text-sm">
-            Por enquanto, as habilidades contam o que {name} faz em casa. Este registro mostra o que{' '}
-            {name} fez, e não mede o quanto sabe.
+            O progresso junta o que {name} faz em casa e as aulas feitas no tablet da escola, no
+            mesmo perfil. Este registro mostra o que {name} fez, e não mede o quanto sabe.
           </p>
           {children}
         </>

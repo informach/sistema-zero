@@ -189,6 +189,10 @@ export class SchoolTeachingService {
         refs: (refsOf.get(lesson.id) ?? []).map((ref) => ({ code: ref.code, text: ref.text })),
         completedAt: completions.get(lesson.id)?.toISOString() ?? null,
         tabletCompletion: schoolLessonTabletCompletion(lesson, stored),
+        // C3: para quem entrou no tablet com o perfil da família (rascunhos da aula fechados).
+        familyProfileTabletCompletion: schoolLessonTabletCompletion(lesson, stored, {
+          lessonDrafts: 'closed',
+        }),
       })
     }
     return { lessons: cards }

@@ -126,6 +126,8 @@ describe('A3: P5 Atribuir atividade', () => {
       />,
     )
     expect(has('Conclui no tablet da escola')).toBe(true)
+    // C3: sem a régua do perfil da família no conteúdo, nenhum aviso a mais.
+    expect(has(/perfil da família ainda não guarda/)).toBe(false)
     fireEvent.click(screen.getByRole('radio', { name: /Alguns alunos/ }))
     expect(has('Lara Pires')).toBe(false)
     const atribuir = screen.getByRole('button', { name: /Atribuir/ }) as HTMLButtonElement
@@ -287,6 +289,41 @@ describe('A3: P6 Em sala', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sim, encerrar a aula' }))
     await flush()
     expect(posts[1]?.url).toBe(`/api/escola/aulas/${data.AULA_EM_SALA}/encerrar`)
+  })
+})
+
+describe('C3: o aluno que entra no tablet com o perfil da família', () => {
+  test('o P5 avisa que, para ele, o Estúdio, o Pinta e o Molda da aula ficam para casa', () => {
+    render(
+      <AtribuirView
+        data={{
+          state: 'pronto',
+          content: { ...conteudo, tabletCompletion: true, familyProfileTabletCompletion: false },
+          classes: data.myClasses.map((c) => ({ id: c.id, name: c.name, students: c.students })),
+          classId: data.T5B,
+          students: data.roster,
+          baseHref: `/atividades/atribuir?aula=${data.AULA_3}`,
+        }}
+      />,
+    )
+    expect(has('Conclui no tablet da escola')).toBe(true)
+    expect(has(/Quem entra no tablet com o perfil da família ainda não guarda/)).toBe(true)
+  })
+
+  test('o P7 diz o mesmo quando a aula conclui no tablet', () => {
+    render(
+      <ResultadoView
+        data={{
+          activity: data.detail5B,
+          results: data.results5B,
+          lesson: { ...data.lessonCard, tabletCompletion: true },
+          filter: 'todos',
+          classReachable: true,
+        }}
+      />,
+    )
+    expect(has(/No tablet da escola esta aula não é concluída/)).toBe(false)
+    expect(has(/Quem entra no tablet com o perfil da família ainda não guarda/)).toBe(true)
   })
 })
 

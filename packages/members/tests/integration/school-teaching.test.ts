@@ -307,8 +307,8 @@ function montar(opts: { curriculum?: boolean; curriculumError?: Error } = {}) {
           ) as [string, ModuleWithLessons[]][],
         ),
       listPublishedCourses: async () => [...COURSES.values()].filter((c) => c.audience === 'adult'),
-      // C2: o quiz e o Estúdio concluem no tablet (aula 1); o desenho do Pinta ainda não tem a
-      // entrega do crachá (aula 3).
+      // C2: o quiz e o Estúdio concluem no tablet (aula 1); C2b: o desenho do Pinta também (aula 3).
+      // C3: as duas fecham para quem entrou com o perfil da família.
       findLessonWithContent: async (lessonId) =>
         lessonWithContent(
           lessonId,
@@ -453,8 +453,10 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
         minutes: 40,
         refs: [{ code: 'EF05CO04', text: 'Criar e simular algoritmos.' }],
         completedAt: null,
-        // C2: a entrega do desenho do Pinta ainda não abre ao crachá: a aula não conclui no tablet.
-        tabletCompletion: false,
+        // C2b: o desenho do Pinta da aula abriu ao crachá (o teste ainda dizia o contrário do C2).
+        tabletCompletion: true,
+        // C3: com o perfil da família o Estúdio e o Pinta da aula não guardam no tablet.
+        familyProfileTabletCompletion: false,
       },
       {
         lessonId: aula(1),
@@ -468,6 +470,8 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
         completedAt: '2027-02-01T12:00:00.000Z',
         // C2: quiz e Estúdio pelos gravadores nativos: conclui no tablet pela regra da aula.
         tabletCompletion: true,
+        // C3: com o perfil da família o Estúdio da aula não guarda no tablet: a entrega fecha.
+        familyProfileTabletCompletion: false,
       },
     ])
     expect((await pedir('POST', '/lessons', ESCOLA_APP, { lessonIds: [] })).status).not.toBe(200)

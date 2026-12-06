@@ -31,7 +31,7 @@ await runFamiliaComponentBrowser(
     await page.goto(`${origin}/minha-familia/crianca/${THEO}`)
     await page.getByText('Escola Ipê Amarelo · 5º ano B', { exact: true }).waitFor()
     await assertFonts()
-    await page.getByText(/as habilidades contam o que Theo faz em casa/).waitFor()
+    await page.getByText(/junta o que Theo faz em casa e as aulas feitas no tablet/).waitFor()
     await page.getByText('Tablets da escola', { exact: true }).waitFor()
     await page.getByText('Da escola', { exact: true }).waitFor()
     await page.getByText('Desligada pela escola', { exact: true }).waitFor()
@@ -42,7 +42,7 @@ await runFamiliaComponentBrowser(
     await page.screenshot({ path: join(artifacts, 'f4-minha-familia-1440.png'), fullPage: true })
 
     await page.getByRole('button', { name: 'Na escola' }).click()
-    await page.getByText(/ainda não entram nas habilidades de Theo/).waitFor()
+    await page.getByText(/no tablet da escola entram no mesmo progresso/).waitFor()
     assert.equal(await page.getByText('Habilidades de Theo neste mês').count(), 0)
 
     await page.setViewportSize({ width: 390, height: 844 })

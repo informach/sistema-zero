@@ -12,8 +12,26 @@ type TabletSection = Parameters<typeof coreSchoolTabletCompletion>[1][number]
 export function schoolTabletCompletion(
   lesson: Pick<LessonWithContent, 'blocks'>,
   sections: readonly TabletSection[],
+  options: SchoolTabletCompletionOptions = {},
 ): boolean {
-  return coreSchoolTabletCompletion(lesson.blocks, sections)
+  return coreSchoolTabletCompletion(lesson.blocks, sections, options)
+}
+
+type SchoolTabletCompletionOptions = NonNullable<Parameters<typeof coreSchoolTabletCompletion>[2]>
+
+/**
+ * C3: os rascunhos da aula (Estúdio, Pinta e Molda) no tablet. O perfil de origem institucional
+ * (conta criadora nula) guarda no armazenamento canônico desde o C1. O perfil criado pela família e
+ * ligado à escola (`link_existing`) tem a fonte das criações na conta: o C1 recusa
+ * (`CREATION_HISTORY_UNAVAILABLE`) enquanto a fonte global for a antiga, e o desenho não prevê
+ * ativar a fonte canônica só para um perfil ("não habilitar dois gravadores por perfil"). A escolha
+ * mais restritiva: o tablet diz a verdade (o editor não abre e a aula não promete concluir).
+ */
+export type SchoolTabletLessonDrafts = 'available' | 'family_profile'
+export function schoolTabletLessonDrafts(identity: {
+  creatorAccountSnapshotId: string | null
+}): SchoolTabletLessonDrafts {
+  return identity.creatorAccountSnapshotId === null ? 'available' : 'family_profile'
 }
 
 /**
@@ -25,6 +43,7 @@ export function schoolTabletCompletion(
 export function schoolLessonTabletCompletion(
   lesson: Pick<LessonWithContent, 'id' | 'title' | 'blocks'>,
   stored: Parameters<typeof playbackLessonStructure>[1],
+  options: SchoolTabletCompletionOptions = {},
 ): boolean {
-  return schoolTabletCompletion(lesson, playbackLessonStructure(lesson, stored).sections)
+  return schoolTabletCompletion(lesson, playbackLessonStructure(lesson, stored).sections, options)
 }
