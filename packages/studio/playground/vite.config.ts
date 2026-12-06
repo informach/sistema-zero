@@ -189,8 +189,10 @@ export default defineConfig({
               // legacy validator and its document schema together; Python's refinement
               // remains a dynamic import. A second lazy document consumer must not
               // split the already loaded schema into another request per editor mode.
+              // The Multiplayer record and its manifest schema are part of that document
+              // schema; alone they became two one-module requests in every editor mode.
               name: 'studio-document-validation',
-              test: /[\\/](?:studio[\\/]src[\\/](?:state[\\/](?:editableProjectValidation|projectValidation|proTree)|preview[\\/](?:permissionGuard|csp)|core[\\/]proAssistance)|core[\\/]src[\\/]studio[\\/](?:pro-assistance|project-pro-metadata|project-document))\.ts$/,
+              test: /[\\/](?:studio[\\/]src[\\/](?:state[\\/](?:editableProjectValidation|projectValidation|proTree)|preview[\\/](?:permissionGuard|csp)|core[\\/]proAssistance)|core[\\/]src[\\/]studio[\\/](?:pro-assistance|project-pro-metadata|project-document|project-multiplayer)|core[\\/]src[\\/]multiplayer[\\/]manifest-schema)\.ts$/,
             },
             {
               // Blockly-only presentation remains absent from source-only modes.
