@@ -30,6 +30,8 @@ Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-cria
   - Pega as operações vencidas com lease de 2 minutos.
   - Chama em ordem os pares de `LEARNER_REMOVAL_PEERS` (padrão `members`) que ainda não devolveram
     recibo, e guarda cada recibo em `receipts`.
+  - O par `hub` existe desde o lote 6 (`/hub/internal/learner-removal/peer`). Para ligar:
+    `LEARNER_REMOVAL_PEERS=members,hub`.
   - Na falha, espera de 1 minuto, dobrando, até 1 hora.
 - **Finalização:** com todos os recibos, apaga, nesta ordem:
   - tentativas de admissão;

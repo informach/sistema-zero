@@ -56,6 +56,27 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 - **Janela de 2 s:** a criança com muitos dados é apagada em lotes retomáveis. O par grava o
   progresso, responde "pendente", e o trabalhador repete.
 
+## Lote 6: o par Hub
+
+- **Rota:** `POST /hub/internal/learner-removal/peer`, chamada direto pelo Auth com o token interno.
+  Recusa `authorization` e `x-auth-*`.
+- **Propósito:** relido no Auth antes da transação. O `requestedBy` da confirmação vai ao
+  repositório.
+- **Trava:** `hub-learning-subject:learner_profile:<P>`, o mesmo protocolo dos escritores.
+- **Perfil-padrão legado com o UUID de quem pediu** (ou com vínculo adulto no mesmo UUID):
+  - só sai o que tem vínculo da criança;
+  - o resto entra em `retained` (`ambiguous_*`), e a operação vai à revisão;
+  - nada vai à fila dos anexos.
+- **Guardado sem apagar:** denúncias, `general_moderation_decisions` e `moderation_actions`, com
+  as contagens em `held`. Não bloqueia a finalização.
+- **Anexos:** `hub.learner_attachment_cleanups` (um prefixo `hub/<P>/` por criança).
+  - O member-shell (`creation-cleanup`) pede, apaga o prefixo no R2 UGC e confirma a mesma
+    tentativa.
+  - Rotas `/hub/internal/learner-attachment-cleanups/{claim,complete,fail}`, só HMAC
+    `member-shell`.
+- **Arquivos dos jogos publicados:** vão para `studio_artifact_cleanups`. As reservas vão para
+  `studio_reservation_cleanups`.
+
 ## Lotes
 
 | Lote | O quê | Onde | Banco |
@@ -65,7 +86,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 | 3 ✅ (criações e oficinas ao vivo retidas) | Par do members: cerca `deleted_at`, tentativas (F2b) com `retireOwner`, fatos de lição `learner_profile`, criações (fila canônica), gamificação, live, recibo | members | migration nova (recibos) |
 | 4 ✅ | Trabalhador e finalização no Auth, com os pares ligados por variável | Auth | — |
 | 5 ✅ | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
-| 6 | Par do hub | hub | migration |
+| 6 ✅ | Par do hub: posts, jogos publicados (com os comentários de outros neles), comentários, reações, leituras, recursos, mural da escola, anexos (prefixo `hub/<perfil>/` numa fila que o member-shell apaga); denúncias e decisões de moderação guardadas sem apagar e contadas em `held` | hub, member-shell, gateway | migration nova (recibos e fila) |
 | 7 | Pares do arquipelago-api, institutions e helpdesk | cada um | migrations |
 
 - **Liberação em produção:** a finalização só apaga o perfil no Auth quando TODOS os pares
@@ -76,17 +97,17 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 
 ## Estado (06/12/2026, noite)
 
-- **Lotes 1 a 5 feitos.**
+- **Lotes 1 a 6 feitos.**
   - O lote 1 está na origin (`f5ae7379be`).
-  - Os lotes 2 a 5 estão na branch `feat/familia-exclusao-20261206`, sobre a staging local da
-    Escola, com Auth 0057 e members 0287. Sobem depois da publicação da Escola.
+  - Os lotes 2 a 6 estão na branch `feat/familia-exclusao-20261206`, sobre a staging local da
+    Escola, com Auth 0057, members 0287 e hub 0039. Sobem depois da publicação da Escola.
 - **Tela:**
   - Na aba Perfil da criança, o cartão "Excluir o perfil definitivamente" aparece só ao principal
     com `manage_consents`.
   - Na página da família, "Exclusões marcadas" lista o que foi pedido, com o botão de desistir.
     O perfil arquivado some da lista de filhos.
 - **Para ligar na staging:**
-  - `LEARNER_REMOVAL_ENABLED=true` no Auth (com `LEARNER_REMOVAL_PEERS=members`);
+  - `LEARNER_REMOVAL_ENABLED=true` no Auth (com `LEARNER_REMOVAL_PEERS=members,hub`);
   - as migrations aplicadas.
   - A finalização SÓ apaga o perfil quando nada ficou retido. Hoje as criações e as oficinas ao
     vivo ficam retidas, e a operação vai à revisão. Logo, ligar agora bloqueia e apaga o progresso,
@@ -94,5 +115,5 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 - **Faltam:**
   - criações (função da frente Escola);
   - oficinas ao vivo;
-  - os pares hub, arquipelago-api, institutions e helpdesk;
+  - os pares arquipelago-api, institutions e helpdesk;
   - lotes retomáveis para a criança com muitos dados.

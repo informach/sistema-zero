@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   LEARNER_REMOVAL_GRACE_MS,
+  LearnerAttachmentCleanupJobSchema,
   LearnerRemovalConfirmationRecordSchema,
   type LearnerRemovalPeerReceipt,
   LearnerRemovalPurposeSchema,
@@ -127,5 +128,22 @@ describe('exclusão definitiva do perfil da criança (contrato)', () => {
       learnerRemovalFinalizable([{ ...receipt, retained: { creations: 1 } }], ['members']),
     ).toBe('review')
     expect(learnerRemovalFinalizable([], [])).toBe('incomplete')
+  })
+})
+
+describe('fila dos anexos da criança excluída', () => {
+  test('só aceita o prefixo do próprio perfil', () => {
+    const profileId = '44444444-aaaa-4444-8444-444444444444'
+    expect(
+      LearnerAttachmentCleanupJobSchema.safeParse({
+        profileId,
+        prefix: `hub/${profileId}/`,
+        attempts: 1,
+      }).success,
+    ).toBe(true)
+    for (const prefix of ['hub/', `hub/${profileId}`, 'hub/55555555-aaaa-4555-8555-555555555555/'])
+      expect(
+        LearnerAttachmentCleanupJobSchema.safeParse({ profileId, prefix, attempts: 1 }).success,
+      ).toBe(false)
   })
 })

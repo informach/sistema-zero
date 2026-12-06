@@ -6,6 +6,7 @@ import { drainAttemptObjectRetirements } from '../server/activity-attempt-object
 import { drainDemoPrivateRetirements } from '../server/activity-demo-private-retirement'
 import { drainCanonicalCreationRetirements } from '../server/canonical-creation-retirement'
 import type { GatewayModule } from '../server/gateway'
+import { drainLearnerAttachmentCleanups } from '../server/learner-attachment-cleanup'
 import { r2DeleteObjectsUgc, r2DeleteUgcPrefixes } from '../server/r2'
 
 interface CleanupJob {
@@ -66,6 +67,11 @@ export function createCreationCleanupWorkerRoutes(deps: {
         const privateDemos = await drainDemoPrivateRetirements({ gateway: deps.gateway })
         // P1-11 F2: arquivos das tentativas (licenças abandonadas e remoções).
         const attemptObjects = await drainAttemptObjectRetirements({ gateway: deps.gateway })
+        // Exclusão do perfil da criança: os anexos dela no Hub (`hub/<perfil>/`).
+        const learnerAttachments = await drainLearnerAttachmentCleanups({
+          gateway: deps.gateway,
+          deletePrefixes: deps.deletePrefixes,
+        })
         let rewardsFailed = false
         try {
           const drained = await deps.gateway.gatewayFetchHmac(
@@ -158,13 +164,17 @@ export function createCreationCleanupWorkerRoutes(deps: {
             canonical,
             privateDemos,
             attemptObjects,
+            learnerAttachments,
             compacted,
             tombstoneCompactionFailed,
             rewardsFailed,
           },
           {
             status:
-              canonical.unavailable || privateDemos.unavailable || attemptObjects.unavailable
+              canonical.unavailable ||
+              privateDemos.unavailable ||
+              attemptObjects.unavailable ||
+              learnerAttachments.unavailable
                 ? 502
                 : 200,
           },

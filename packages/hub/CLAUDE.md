@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Exclusão definitiva do perfil da criança: o par Hub (lote 6, 06/12/2026)
+
+- **Rota:** `POST /hub/internal/learner-removal/peer` (`learner-removal-peer.routes.ts`), S2S do
+  Auth com o token interno. Recusa `authorization` e `x-auth-*`.
+- **Serviço:** `LearnerRemovalPeerService` relê o propósito no Auth antes da transação. O
+  repositório (`learner-removal-peer.repository.ts`, política `hub-learner-v1`) apaga numa
+  transação, com orçamento de tempo até o fim da janela de 2 s do propósito.
+- **Trava:** `hub-learning-subject:learner_profile:<P>`.
+- **O que some:** posts e jogos da criança (em cascata: comentários de outros, anexos e entregas),
+  os comentários dela em posts de outros (o `comment_count` acompanha), reações, leituras,
+  silenciamentos, recursos, eventos de publicação, vínculos (menos os de denúncia), participação
+  e envios ao mural da escola.
+- **O que fica, sem apagar:** denúncias e decisões/ações de moderação, contadas em `held`
+  (evidência, P1-14).
+- **Perfil-padrão legado com o UUID da conta de quem pediu:** só sai o que tem vínculo
+  `learner_profile`; o resto vai a `retained` e a operação vai à revisão.
+- **Recibo:** `learner_removal_peer_receipts`. Repetir devolve o mesmo recibo.
+- **Anexos no R2:** `learner_attachment_cleanups` (migration `0039_loving_raider`) guarda o prefixo
+  `hub/<P>/`.
+  - O member-shell drena pelo `creation-cleanup`, com as rotas
+    `/hub/internal/learner-attachment-cleanups/{claim,complete,fail}` (HMAC `member-shell`).
+  - O `attempts` é o arrendamento: confirmar ou falhar uma tentativa velha não vale.
+- **Testes:** `tests/db/learner-removal-peer.test.ts` (Postgres real) e
+  `tests/unit/learner-removal-peer-routes.test.ts`.
+
 ## Mural da escola: envio e aprovação (06/12/2026, Sistema Zero Escola C4)
 
 `hub.school_wall_posts` (migration `0037_school_wall_posts`) guarda o envio do aluno e a decisão da

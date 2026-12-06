@@ -19,6 +19,7 @@ import { generalModerationDeliveryRoutes } from './routes/general-moderation-del
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type InstitutionRoutesDeps, institutionRoutes } from './routes/institution.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
+import { learnerRemovalPeerRoutes } from './routes/learner-removal-peer.routes'
 import { type ModerationRoutesDeps, moderationRoutes } from './routes/moderation.routes'
 import { type ReactionsRoutesDeps, reactionsRoutes } from './routes/reactions.routes'
 import { type ReportRoutesDeps, reportRoutes } from './routes/report.routes'
@@ -35,6 +36,8 @@ export interface HttpDeps {
   accountDeletionFence: AccountDeletionFence
   /** P1-02/A6: par Hub da remoção adulta V2 (só com o Auth configurado). */
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
+  /** Exclusão do perfil da criança: o par (com o Auth configurado) e a fila dos anexos. */
+  learnerRemoval?: Parameters<typeof learnerRemovalPeerRoutes>[0]
   /** Probe de readiness (`/readyz`): banco alcançável. */
   communityAgreements: Parameters<typeof communityAgreementsRoutes>[0]
   readiness: ReadinessProbe
@@ -139,6 +142,7 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
+    .use(deps.learnerRemoval ? learnerRemovalPeerRoutes(deps.learnerRemoval) : new Elysia())
     .use(adminRoutes(deps.admin))
     .use(moderationRoutes(deps.moderation))
     .use(internalRoutes(deps.internal))
