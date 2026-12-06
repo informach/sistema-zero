@@ -210,7 +210,8 @@ for (const [scenario, source, expected] of [
   assert.equal(report.status, expected)
   for (const file of report.files) {
     if (file.status === 'passed') {
-      assert.equal(file.structure?.version, 2)
+      assert(file.structure)
+      assert.equal(file.structure.version, 2)
       assert.equal(file.structure.bindings.status, 'complete')
     } else assert.equal(file.structure, undefined)
   }
