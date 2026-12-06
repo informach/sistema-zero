@@ -116,10 +116,54 @@ function emittedNames(project: unknown) {
  * IDs select candidates; equivalent simple declarations can also survive recreation.
  * Ambiguity remains a technical inconclusion, never a requirement for old spelling.
  */
-export function bindInitialProjectSymbolNames(project: unknown, reference: unknown) {
+export function bindInitialProjectSymbolNames(
+  project: unknown,
+  reference: unknown,
+  witnesses: readonly unknown[] = [],
+) {
+  if (witnesses.length > 2) throw new ProjectStructureAnalysisLimitError()
   const original = declarations(reference),
     current = declarations(project)
-  const originalByName = new Map<string, Declaration[]>()
+  const aliases: { declaration: Declaration; name: string; project: unknown }[] = original.map(
+    (declaration) => ({ declaration, name: declaration.name, project: reference }),
+  )
+  const rolesByName = new Map<string, Declaration[]>()
+  const rolesByOrigin = new Map<string, Declaration[]>()
+  const identity = (item: Declaration) =>
+    JSON.stringify([item.scope, item.kind, item.type, item.id])
+  const append = (index: Map<string, Declaration[]>, key: string, item: Declaration) => {
+    const entries = index.get(key) ?? []
+    entries.push(item)
+    index.set(key, entries)
+  }
+  const addRole = (item: Declaration) => {
+    append(rolesByName, `${item.kind}:${item.name}`, item)
+    if (item.id) append(rolesByOrigin, identity(item), item)
+  }
+  for (const item of original) addRole(item)
+  // These are private entry/solution references belonging to this exact section.
+  // A witness adds role candidates; it never supplies a verdict about the learner.
+  for (const witness of witnesses) {
+    for (const declaration of declarations(witness)) {
+      const named = rolesByName.get(`${declaration.kind}:${declaration.name}`) ?? []
+      const origins = declaration.id ? (rolesByOrigin.get(identity(declaration)) ?? []) : []
+      const role =
+        origins.length === 1
+          ? origins[0]
+          : named.length === 1 && named[0]?.type === declaration.type
+            ? named[0]
+            : undefined
+      if (role) {
+        aliases.push({ declaration: role, name: declaration.name, project: witness })
+        if (!named.length) append(rolesByName, `${declaration.kind}:${declaration.name}`, role)
+      } else {
+        original.push(declaration)
+        addRole(declaration)
+        aliases.push({ declaration, name: declaration.name, project: witness })
+      }
+    }
+  }
+  const originalByName = new Map<string, Set<Declaration>>()
   const currentByName = new Map<string, Declaration[]>()
   const currentByOrigin = new Map<string, Declaration[]>()
   const originalByOrigin = new Map<string, Declaration[]>()
@@ -128,15 +172,17 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
   const originKey = (item: Declaration) =>
     JSON.stringify([item.scope, item.kind, item.type, item.id])
   for (const item of original) {
-    const key = `${item.kind}:${item.name}`
-    const entries = originalByName.get(key) ?? []
-    entries.push(item)
-    originalByName.set(key, entries)
     if (item.id) {
       const origins = originalByOrigin.get(originKey(item)) ?? []
       origins.push(item)
       originalByOrigin.set(originKey(item), origins)
     }
+  }
+  for (const alias of aliases) {
+    const key = `${alias.declaration.kind}:${alias.name}`
+    const entries = originalByName.get(key) ?? new Set<Declaration>()
+    entries.add(alias.declaration)
+    originalByName.set(key, entries)
   }
   for (const item of current) {
     const nameKey = item.name
@@ -210,16 +256,38 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
   }
   for (const [key, sources] of sourcesBySignature) {
     const candidates = candidatesBySignature.get(key)
-    if (sources.length === 1 && sources[0] && candidates?.length === 1 && candidates[0])
+    if (sources.length === 1 && sources[0] && candidates?.length === 1 && candidates[0]) {
       matches.set(sources[0], candidates[0])
+      claimed.add(candidates[0])
+    }
+  }
+  // A unique remaining declaration is a role candidate even with a different
+  // initializer/function body. The authored structural/behavioral proof still decides.
+  const roleKey = (item: Declaration) => JSON.stringify([item.scope, item.kind, item.type])
+  const remainingSources = new Map<string, Declaration[]>()
+  const remainingCandidates = new Map<string, Declaration[]>()
+  for (const [items, index] of [
+    [original.filter((item) => !matches.has(item)), remainingSources],
+    [current.filter((item) => !claimed.has(item)), remainingCandidates],
+  ] as const)
+    for (const item of items) {
+      const key = roleKey(item)
+      append(index, key, item)
+    }
+  for (const [key, sources] of remainingSources) {
+    const candidates = remainingCandidates.get(key)
+    if (sources.length === 1 && sources[0] && candidates?.length === 1 && candidates[0]) {
+      matches.set(sources[0], candidates[0])
+      claimed.add(candidates[0])
+    }
   }
   const referenceFor = (name: string, kind: Kind): Reference => {
-    const available = originalByName.get(`${kind}:${name}`) ?? []
-    if (!available.length) return { source: 'literal', name }
+    const available = originalByName.get(`${kind}:${name}`)
+    if (!available?.size) return { source: 'literal', name }
     // Molds and start share the same generated project-run lexical scope.
     // Editing areas are provenance, not separate JavaScript namespaces.
-    if (available.length !== 1) throw new ProjectSymbolResolutionError()
-    const source = available[0]
+    if (available.size !== 1) throw new ProjectSymbolResolutionError()
+    const source = available.values().next().value
     const matched = source && matches.get(source)
     if (!matched) throw new ProjectSymbolResolutionError()
     return { source: 'model', name: matched.name, scope: matched.scope }
@@ -233,15 +301,21 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
   const emitted = (name: string, kind: 'variable' | 'function') => {
     if (!original.length) return name
     if (!originalEmitted) {
-      const lookup = emittedNames(reference)
+      const lookups = new Map<unknown, ReturnType<typeof emittedNames>>()
       originalEmitted = new Map()
-      for (const declaration of original) {
+      for (const alias of aliases) {
+        const declaration = alias.declaration
         if (declaration.kind === 'class') continue
-        const identifier = lookup(declaration.name)
+        let lookup = lookups.get(alias.project)
+        if (!lookup) {
+          lookup = emittedNames(alias.project)
+          lookups.set(alias.project, lookup)
+        }
+        const identifier = lookup(alias.name)
         if (!identifier) throw new ProjectSymbolResolutionError()
         const key = `${declaration.kind}:${identifier}`
         const entries = originalEmitted.get(key) ?? []
-        entries.push(declaration)
+        if (!entries.includes(declaration)) entries.push(declaration)
         originalEmitted.set(key, entries)
       }
     }

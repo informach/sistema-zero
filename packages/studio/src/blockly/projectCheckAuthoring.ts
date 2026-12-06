@@ -102,9 +102,14 @@ function evaluateStructureWithSymbols(
   return evaluateProjectStructure(rule, readableProject(project), valueBlockTypes, fieldMatcher)
 }
 
-function structureEvaluation(project: unknown, baseline?: unknown) {
+function structureEvaluation(
+  project: unknown,
+  baseline?: unknown,
+  references: readonly unknown[] = [],
+) {
   let symbols: ReturnType<typeof bindInitialProjectSymbolNames> | undefined
-  const symbolsFor = () => (symbols ??= bindInitialProjectSymbolNames(project, baseline))
+  const symbolsFor = () =>
+    (symbols ??= bindInitialProjectSymbolNames(project, baseline, references))
   const fieldMatcher = createBlockSymbolFieldMatcher(readableProject(project), symbolsFor)
   return {
     evaluate: (rule: SectionObjectiveRule) =>
@@ -117,8 +122,9 @@ export function evaluateStudioProjectStructure(
   rule: SectionObjectiveRule,
   project: unknown,
   baseline?: unknown,
+  references: readonly unknown[] = [],
 ) {
-  return structureEvaluation(project, baseline).evaluate(rule)
+  return structureEvaluation(project, baseline, references).evaluate(rule)
 }
 type ObjectiveCheck = { id: string; rule: SectionObjectiveRule; optional?: true }
 
@@ -126,8 +132,9 @@ export function evaluateStudioSectionProject(
   checks: readonly (ObjectiveCheck & { label: string })[],
   project: unknown,
   baseline?: unknown,
+  references: readonly unknown[] = [],
 ) {
-  const { evaluate } = structureEvaluation(project, baseline)
+  const { evaluate } = structureEvaluation(project, baseline, references)
   return checks.map((check) => ({
     checkId: check.id,
     label: check.label,
@@ -143,8 +150,9 @@ export function evaluateStudioSectionObjectives(
   project: unknown,
   baseline?: unknown,
   executed?: ReadonlyMap<string, boolean>,
+  references: readonly unknown[] = [],
 ) {
-  return prepareStudioSectionObjectives(checks, project, baseline).finish(executed)
+  return prepareStudioSectionObjectives(checks, project, baseline, references).finish(executed)
 }
 
 /** Prepare the captured source before starting paid execution. Each structural
@@ -155,8 +163,9 @@ export function prepareStudioSectionObjectives(
   checks: readonly ObjectiveCheck[],
   project: unknown,
   baseline?: unknown,
+  references: readonly unknown[] = [],
 ) {
-  const { evaluate, bindExecution } = structureEvaluation(project, baseline)
+  const { evaluate, bindExecution } = structureEvaluation(project, baseline, references)
   const prepared = checks.map((check) => ({
     checkId: check.id,
     passed: isExecutionRule(check.rule) ? undefined : evaluate(check.rule),
