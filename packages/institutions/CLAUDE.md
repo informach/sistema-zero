@@ -37,6 +37,18 @@ tabela à parte). O módulo não empresta licença: cada aluno precisa da própr
   a turma da escola no Members, condução por formato, projetos e ajuda pelo contexto, gravação, telas
   do app Escola e carga de 40 alunos.
 
+## O mural da escola (06/12/2026, lote C4)
+
+`InstitutionSchoolWallService` é a autoridade do mural e o único caminho até o hub e o Members
+(`gateway.client.ts`, HMAC `institutions`). O aluno do crachá
+(`/institutions/school-student/wall*`, `schoolWallStudentRoutes`) pela matrícula ativa de agora: o
+segmento (`schoolWallSegmentGrades`), a turma e os próprios envios, só com o apelido do crachá. A
+equipe (`/institutions/space/:id/school/wall*`, `schoolWallSpaceRoutes`): o professor só nas turmas
+dele, ler pelo convite aceito, decidir pelo vínculo no Auth e com a escola em uso. A atenção conta
+por turma (`classes`, a turma de agora do autor). Toda leitura confere as fontes no Members e
+valida as respostas do hub contra a autoridade mandada. Erros em `domain/school-wall.ts`
+(`SchoolWallError`). Sem tabela nova aqui. Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
 ## A aula mandada abre fora da sequência no tablet (05/12/2026, revisão do C2)
 
 - Rota interna nova `POST /institutions/internal/school-student/lesson-assignment` (só o consumidor

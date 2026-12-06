@@ -1,5 +1,15 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O mural da escola (06/12/2026, Sistema Zero Escola C4)
+
+`src/infrastructure/config/school-wall-routes.ts`, incluído em `institutions-routes.ts`: as cinco
+rotas do crachá (`/institutions/school-student/wall*`, que o `kids-access-policy.ts` abre ao crachá
+por regex exata), as quatro da equipe (`/institutions/space/:institutionId/school/wall*`, decidir com
+auditoria) e as seis internas (`/hub/internal/school-wall/*` e `/members/internal/school-wall/*`),
+só para o consumidor HMAC `institutions` (`SCHOOL_WALL_CONSUMER_ROUTE_IDS`). Prova caminho por
+caminho em `tests/unit/school-wall-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`,
+seção C4.
+
 ## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, Sistema Zero Escola C3b)
 
 `school-origin-lesson-creations-routes.ts`: as 18 rotas exatas

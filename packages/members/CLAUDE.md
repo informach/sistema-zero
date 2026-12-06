@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## A fonte do jogo do mural da escola (06/12/2026, lote C4)
+
+`SchoolWallSourceService` (`application/school-access/school-wall-source.service.ts`) atesta a fonte
+para o serviço das escolas: `POST /members/internal/school-wall/{sources,download}`, só do
+consumidor `institutions`. Um SQL só (`school-wall-source.reader.ts`) junta o bloco ativo do Estúdio
+com a vitrine ligada, a aula publicada, o objeto canônico confirmado do rascunho da aula (C1) e a
+geração do perfil; a chave guardada tem de bater com a derivada. O título vem da vitrine ou da aula.
+A fonte que mudou é `SCHOOL_WALL_SOURCE_CHANGED` (409). A recusa da publicação de sempre ao crachá
+(`SCHOOL_PUBLICATION_CLOSED`) continua: o mural da escola é outro caminho. Sem migration.
+Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
 ## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
 
 `SchoolOriginLessonCreationsService` (`application/school-access/school-origin-lesson-creations.service.ts`,

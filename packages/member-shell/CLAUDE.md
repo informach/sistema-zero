@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O mural da escola no tablet e no Escola (06/12/2026, lote C4)
+
+- `routes/school-wall.ts` (`createSchoolWallRoutes`, montado no `createShell`): o BFF do mural do
+  tablet (`schoolWall`, `schoolWallPost`, `schoolWallPlay`, `schoolWallSubmit`,
+  `schoolWallWithdraw`). Toda chamada pede a sessão do crachá e o `x-sz-session` igual.
+- `server/school-wall-files.ts` (`readSchoolWallProject`): deriva os endereços do perfil, da geração,
+  do bloco e da revisão, lê o manifesto selado e as partes no servidor, recusa Python e Pro
+  (`SCHOOL_WALL_ONLY_JAVASCRIPT`) e confere a impressão. Nenhum endereço assinado vai ao navegador.
+  O app Escola usa o mesmo leitor (`@sistemazero/member-shell/server/school-wall-files`).
+- `components/studio/school-wall-send.tsx`: o botão do bloco do Estúdio com vitrine quando o player
+  traz `schoolWall` (`LessonPlayerContextValue`); confirma o rascunho antes (`withSavedDrafts`).
+- `components/studio/school-wall-player.tsx`: o jogo do mural para a equipe no Escola, com a régua
+  do host do Estúdio (o documento recusado vira `onError`). Carregar com `next/dynamic`.
+
+Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
 ## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
 
 `routes/school-lesson-creations.ts` virou uma fábrica sobre uma autoridade (`createLessonDraftFileRoutes`):

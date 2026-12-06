@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O mural da escola no tablet (06/12/2026, lote C4)
+
+K5 (`components/escola/school-mural-view.tsx`): Todos, Minha turma e Meus, jogar (o projeto do BFF,
+pela régua do host) e tirar o envio. Os atalhos `/api/escola/mural*` reexportam o
+`shell.routes.schoolWall*`. O player do tablet passa o `schoolWall` (o bloco do Estúdio com vitrine
+manda o jogo à professora); o perfil da família segue com o texto. Frases em `lib/school-wall.ts` e
+no core (`SCHOOL_WALL_TEXTS`). Prova: `tests/escola-mural-browser.mjs` com o BFF falso de
+`tests/fixtures/school-wall-data.mjs`. Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
 ## A aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
 
 O player da aula (`cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx`) e o da oficina ao vivo

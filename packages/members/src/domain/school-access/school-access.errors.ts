@@ -50,12 +50,15 @@ export class SchoolAccessUnavailableError extends DomainError {
 
 /**
  * C2b: 403 `SCHOOL_PUBLICATION_CLOSED`: a sessão do crachá não publica além da entrega da aula
- * (mural, galeria pública, Hub, remix e links de jogar). O mural da escola, com a aprovação da
- * professora, é o lote C4.
+ * (Mural dos Criadores, galeria pública, Hub, remix e links de jogar). C4: o mural DA ESCOLA é outro
+ * caminho (o serviço das escolas, com a aprovação da professora), que lê a fonte por
+ * `SchoolWallSourceService`; esta recusa continua para a publicação de sempre.
  */
 export class SchoolPublicationClosedError extends DomainError {
   readonly code = 'SCHOOL_PUBLICATION_CLOSED'
-  constructor(message = 'No tablet da escola o trabalho não vai para o mural nem para a galeria.') {
+  constructor(
+    message = 'No tablet da escola o trabalho não vai para o Mural dos Criadores nem para a galeria.',
+  ) {
     super(message)
   }
 }
