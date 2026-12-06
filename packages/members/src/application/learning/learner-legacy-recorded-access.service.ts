@@ -6,7 +6,7 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
 import { CourseJourneyLockedError } from '../../domain/course/course.errors'
-import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
+import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { independentCourseAccessReason } from '../../domain/entitlement/independent-course-access'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
@@ -38,15 +38,26 @@ export class LearnerLegacyRecordedAccessService {
     const captured = captureLearningStorageWindow(input, this.deps.clock),
       origin = await resolveRecordedLearningOrigin(captured, this.deps.origin),
       accountId = origin.accountId,
-      active = accountId
-        ? await this.deps.entitlements.listActiveByUser(accountId, new Date(origin.assertCurrent()))
-        : []
+      active = origin.teamAccess
+        ? [
+            EntitlementAggregate.virtualAllCourses(
+              origin.teamAccess.accountId,
+              new Date(origin.assertCurrent()),
+              'kids',
+            ),
+          ]
+        : accountId
+          ? await this.deps.entitlements.listActiveByUser(
+              accountId,
+              new Date(origin.assertCurrent()),
+            )
+          : []
     origin.assertCurrent()
     const expected = new Map(active.map((item) => [item.id, item.toSnapshot()]))
     for (const item of active) {
       const state = item.toSnapshot()
       if (
-        state.userId !== accountId ||
+        state.userId !== (origin.teamAccess?.accountId ?? accountId) ||
         state.status !== 'active' ||
         state.revokedAt ||
         !item.isActiveAt(new Date(origin.assertCurrent()))
@@ -56,6 +67,7 @@ export class LearnerLegacyRecordedAccessService {
     return {
       active,
       accountId,
+      teamAccess: origin.teamAccess,
       context: origin.context,
       assertCurrent: origin.assertCurrent,
       observe: (courseId: string, allowed: boolean) =>
@@ -67,6 +79,11 @@ export class LearnerLegacyRecordedAccessService {
         ),
       verify: async (selected: readonly EntitlementAggregate[]) => {
         origin.assertCurrent()
+        if (origin.teamAccess) {
+          if (selected.some((item) => item !== active[0]))
+            throw new LearningIdentityUnavailableError()
+          return
+        }
         if (!accountId) {
           if (selected.length) throw new LearningIdentityUnavailableError()
           return
@@ -121,6 +138,34 @@ export class LearnerLegacyRecordedAccessService {
     const denied = (): never => {
       this.deps.shadow.observeRecordedCourse(profileId, course.id, false, action)
       throw new AccessDeniedError()
+    }
+    if (origin.teamAccess) {
+      const catalogue = await this.deps.courses.findCourseById(course.id)
+      assertCurrent()
+      if (!catalogue || catalogue.version !== course.version)
+        throw new LearningIdentityUnavailableError()
+      this.deps.shadow.observeRecordedCourse(profileId, course.id, true, action)
+      return {
+        course,
+        entitlement: EntitlementAggregate.virtualAllCourses(
+          origin.teamAccess.accountId,
+          new Date(assertCurrent()),
+          'kids',
+        ),
+        accessReason: 'staff' as const,
+        teamAccess: origin.teamAccess,
+        curriculum: undefined,
+        checkedAt: current.started.toISOString(),
+        validUntil: new Date(deadline).toISOString(),
+        assertCurrent,
+        context: LearningStorageContextSchema.parse({
+          ...context,
+          executionWindow: {
+            checkedAt: current.started.toISOString(),
+            validUntil: new Date(deadline).toISOString(),
+          },
+        }),
+      }
     }
     if (!accountId) return denied()
     const entitlement = await this.deps.entitlements.findActiveForCourse(
@@ -186,6 +231,7 @@ export class LearnerLegacyRecordedAccessService {
       course,
       entitlement: latest,
       accessReason: direct ?? ('journey' as const),
+      teamAccess: null,
       curriculum: state.courseContexts.get(course.id),
       checkedAt,
       validUntil,
