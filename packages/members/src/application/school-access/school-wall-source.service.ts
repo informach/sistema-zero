@@ -4,6 +4,7 @@ import {
   type SchoolWallSourceKey,
   type SchoolWallSourcesView,
 } from '@sistemazero/core/institutions'
+import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { z } from 'zod'
 import type {
   SchoolWallSourceReader,
@@ -15,6 +16,17 @@ export class SchoolWallSourceChangedError extends DomainError {
   readonly code = 'SCHOOL_WALL_SOURCE_CHANGED'
   constructor() {
     super('O jogo mudou depois do envio ou não está mais guardado.')
+  }
+}
+
+/**
+ * D2: 409 `SCHOOL_WALL_UNRELEASED_EXTENSION`: o jogo usa uma extensão ainda em construção (hoje, o
+ * Multiplayer escondido, que só a equipe instala). Não vai ao mural nem ganha ambiente nele.
+ */
+export class SchoolWallUnreleasedExtensionError extends DomainError {
+  readonly code = 'SCHOOL_WALL_UNRELEASED_EXTENSION'
+  constructor() {
+    super(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
   }
 }
 

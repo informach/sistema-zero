@@ -1,6 +1,7 @@
 import { creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalLearnerLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import type { SchoolWallSourceKey } from '@sistemazero/core/institutions'
+import { studioProjectUsesUnreleasedExtension } from '@sistemazero/core/studio/unreleased-extensions'
 import { sql } from 'drizzle-orm'
 import type {
   SchoolWallSourceReader,
@@ -11,6 +12,7 @@ import type { Database } from './db'
 type Row = {
   ord: number
   showcase: unknown
+  initialExtensions: unknown
   lessonTitle: string | null
   revision: number | null
   contentFingerprint: string | null
@@ -77,6 +79,10 @@ function showcaseTitle(showcase: unknown, lessonTitle: string | null): string | 
  * `lesson-studio`, a revisão viva com a impressão), do perfil do autor, no bloco do Estúdio ATIVO
  * daquela aula publicada, com a vitrine ligada pelo admin. O endereço guardado precisa ser o que a
  * geração do perfil deriva (o mesmo do C1); qualquer outra forma é `null`.
+ *
+ * D2: a mesma régua para o Clássico, o Python e o Pro. O bloco cujo projeto inicial usa uma
+ * extensão ainda em construção (o Multiplayer escondido) também é `null`: o jogo não vai ao mural,
+ * não é aprovado e sai dele. O BFF confere ainda as extensões do próprio jogo, nos bytes.
  */
 export class DrizzleSchoolWallSourceReader implements SchoolWallSourceReader {
   constructor(private readonly db: Database) {}
@@ -91,6 +97,7 @@ export class DrizzleSchoolWallSourceReader implements SchoolWallSourceReader {
     const rows = await this.db.execute<Row>(sql`
       select k.ord::int as "ord",
              b.content -> 'showcase' as "showcase",
+             b.content -> 'initialProject' -> 'installedExtensions' as "initialExtensions",
              l.title as "lessonTitle",
              c.revision as "revision",
              c.content_fingerprint as "contentFingerprint",
@@ -129,6 +136,8 @@ export class DrizzleSchoolWallSourceReader implements SchoolWallSourceReader {
     return keys.map((key, index) => {
       const row = byOrder.get(index + 1)
       if (!row) return null
+      if (studioProjectUsesUnreleasedExtension({ installedExtensions: row.initialExtensions }))
+        return null
       const title = showcaseTitle(row.showcase, row.lessonTitle)
       const parts = numberedParts(row.parts)
       if (

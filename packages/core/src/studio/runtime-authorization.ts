@@ -295,6 +295,36 @@ export type StudioLivePublicationRuntimeDecision = z.infer<
   typeof StudioLivePublicationRuntimeDecisionSchema
 >
 
+/**
+ * D2 (Sistema Zero Escola): a game on the school wall, pinned to the wall post and to the exact
+ * version the post carries (the revision and the fingerprint of the canonical lesson draft). The
+ * BFF reads and checks the bytes after the institutions service confirmed, for the current viewer,
+ * that the post can be played; Members checks the source is still that version. Execution only:
+ * no editing, analysis, export, REPL or publication. The actor is the viewer: the staff account in
+ * the Escola app, the badge scope from Members, and the tablet session view on the tablet page.
+ */
+export const StudioSchoolWallRuntimeContextSchema = z.strictObject({
+  kind: z.literal('school-wall'),
+  postId: z.uuid(),
+  revision: z.number().int().positive().max(2_147_483_647),
+  contentFingerprint: z.string().regex(/^v[12]:[a-f0-9]{64}$/),
+})
+export type StudioSchoolWallRuntimeContext = z.infer<typeof StudioSchoolWallRuntimeContextSchema>
+export const StudioSchoolWallRuntimeRequestSchema = StudioLessonRuntimeRequestSchema.omit({
+  baselineId: true,
+}).extend({
+  operation: z.literal('execute'),
+  context: StudioSchoolWallRuntimeContextSchema,
+})
+export type StudioSchoolWallRuntimeRequest = z.infer<typeof StudioSchoolWallRuntimeRequestSchema>
+export const StudioSchoolWallRuntimeDecisionSchema = StudioLessonRuntimeDecisionSchema.extend({
+  context: StudioSchoolWallRuntimeContextSchema,
+  operation: z.literal('execute'),
+  capabilities: z.array(z.enum(['execute', 'pause'])).max(2),
+  blockIds: z.array(z.never()).length(0),
+})
+export type StudioSchoolWallRuntimeDecision = z.infer<typeof StudioSchoolWallRuntimeDecisionSchema>
+
 export const StudioContextualRuntimeDecisionSchema = z.union([
   StudioLessonRuntimeDecisionSchema,
   StudioAuthoringRuntimeDecisionSchema,
@@ -310,6 +340,7 @@ export const StudioRuntimeDecisionSchema = z.union([
   StudioPublicRuntimeDecisionSchema,
   StudioMasteryReviewRuntimeDecisionSchema,
   StudioArquipelagoRuntimeDecisionSchema,
+  StudioSchoolWallRuntimeDecisionSchema,
 ])
 export type StudioRuntimeDecision = z.infer<typeof StudioRuntimeDecisionSchema>
 export type StudioRuntimeCandidate = Omit<StudioLessonRuntimeRequest, 'baselineId'>

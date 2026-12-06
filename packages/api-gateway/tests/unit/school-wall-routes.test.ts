@@ -11,6 +11,7 @@ import {
 import {
   SCHOOL_WALL_HUB_ROUTES,
   SCHOOL_WALL_MEMBERS_ROUTES,
+  SCHOOL_WALL_RUNTIME_ROUTES,
   SCHOOL_WALL_SPACE_ROUTES,
   SCHOOL_WALL_STUDENT_ROUTES,
 } from '../../src/infrastructure/config/school-wall-routes'
@@ -148,5 +149,26 @@ describe('C4: o mural da escola na borda', () => {
       ['GET', '/hub/my-walls'],
     ] as const)
       expect(kidsMayAccess(school, path, method, randomUUID())).toBe(false)
+  })
+  test('D2: o ambiente Python do jogo do mural: só o HMAC do member-shell, na borda de sempre', () => {
+    for (const [id, path] of SCHOOL_WALL_RUNTIME_ROUTES) {
+      expect(registry.resolve('POST', path, 'v1')?.route.id).toBe(id)
+      expect(registry.resolve('GET', path, 'v1')?.route.id).not.toBe(id)
+      const runtime = realConfig.routes.find((item) => item.id === id)
+      // Fica na borda de produção (o BFF do Escola e o do tablet), fora do módulo do institutions.
+      expect(runtime).toMatchObject({
+        service: 'members',
+        methods: ['POST'],
+        auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+        rateLimit: { by: 'json-field', field: 'request.context.postId' },
+      })
+      expect(route(id)).toBeUndefined()
+      expect(institutions.consumer?.allowedRouteIds).not.toContain(id)
+      for (const claim of [school, student, parent])
+        expect(kidsMayAccess(claim, path, 'POST', randomUUID())).toBe(false)
+    }
+    // As fontes e o download do mural continuam só do institutions.
+    for (const [id] of SCHOOL_WALL_MEMBERS_ROUTES)
+      expect(route(id)?.auth).toMatchObject({ allowedConsumers: ['institutions'] })
   })
 })

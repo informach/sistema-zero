@@ -69,7 +69,9 @@ export async function createContextualRuntimeEnvironmentCore(
   const scope = { userId: options.scope.userId, context: { ...options.scope.context } }
   const publicPlay = scope.context.kind === 'public'
   const immutableReview = scope.context.kind === 'mastery-review'
-  const executionOnly = publicPlay || immutableReview
+  // D2 (Sistema Zero Escola): the school wall plays the approved version, identified by the viewer.
+  const wallPlay = scope.context.kind === 'school-wall'
+  const executionOnly = publicPlay || immutableReview || wallPlay
   if (publicPlay !== (scope.userId === null)) throw new Error('Identidade do contexto inválida.')
   const authority = new AbortController()
   const scopeSignal = AbortSignal.any([options.signal, authority.signal])
@@ -111,7 +113,9 @@ export async function createContextualRuntimeEnvironmentCore(
       throw new Error(
         publicPlay
           ? 'Esta página permite somente jogar a revisão publicada.'
-          : 'Este contexto permite somente executar ou inspecionar a versão preservada.',
+          : wallPlay
+            ? 'O mural da escola permite somente jogar a versão aprovada.'
+            : 'Este contexto permite somente executar ou inspecionar a versão preservada.',
       )
     if (project.id !== initialSubject.id || studioProjectContinuityIssue(subject, initialSubject))
       throw new Error('O projeto mudou de ambiente. Reabra o Estúdio para continuar.')
@@ -236,7 +240,8 @@ export async function createContextualRuntimeEnvironmentCore(
         scope.context.kind === 'public' ||
         scope.context.kind === 'mastery-review' ||
         scope.context.kind === 'live' ||
-        scope.context.kind === 'arquipelago'
+        scope.context.kind === 'arquipelago' ||
+        scope.context.kind === 'school-wall'
       )
         throw new Error('O contexto da análise Python não está disponível.')
       return scope.context
@@ -362,7 +367,8 @@ export async function createContextualRuntimeEnvironmentCore(
       await authorize(project, operation, revision, signal)
     },
     async resolvePythonAnalysis(project, signal) {
-      if (publicPlay) throw new Error('A análise do código não está disponível neste contexto.')
+      if (publicPlay || wallPlay)
+        throw new Error('A análise do código não está disponível neste contexto.')
       // The review parser receives only the retained source and materials. A subject hash
       // identifies the environment, not its source; use the full snapshot for this context.
       const revision = immutableReview

@@ -1,4 +1,5 @@
 import { Elysia, t } from 'elysia'
+import type { SchoolWallRuntimeService } from '../../../application/school-access/school-wall-runtime.service'
 import type { SchoolWallSourceService } from '../../../application/school-access/school-wall-source.service'
 import { assertInternalCaller } from '../auth'
 
@@ -23,12 +24,19 @@ const DownloadBody = t.Object({
   revision: t.Optional(t.Unknown()),
   contentFingerprint: t.Optional(t.Unknown()),
 })
+const RuntimeBody = t.Object({
+  viewer: t.Optional(t.Unknown()),
+  source: t.Optional(t.Unknown()),
+  request: t.Optional(t.Unknown()),
+})
 
 export interface SchoolWallSourceRoutesDeps {
   /** Token interno do gateway (defesa em profundidade). Vazio → a rota recusa. */
   internalToken?: string
   /** Sem o serviço montado, as rotas respondem 424. */
   service?: SchoolWallSourceService
+  /** D2: o ambiente Python do jogo do mural (só o BFF, consumidor `member-shell`). Sem ele, 424. */
+  runtime?: SchoolWallRuntimeService
 }
 
 /**
@@ -39,11 +47,16 @@ export interface SchoolWallSourceRoutesDeps {
  * - `POST /members/internal/school-wall/sources` `{items: [{profileId, lessonId, blockId}]}`.
  * - `POST /members/internal/school-wall/download` `{profileId, lessonId, blockId, revision,
  *   contentFingerprint}`: o que o BFF precisa para derivar os endereços (409 se o jogo mudou).
+ * - D2: `POST /members/internal/school-wall/runtime` `{viewer, source, request}`: o ambiente Python
+ *   do jogo, só para o consumidor `member-shell` (o BFF do tablet e o do Escola, que acabaram de
+ *   confirmar o envio no serviço das escolas e conferiram os bytes). 409 se o jogo mudou.
  */
 export function schoolWallSourceRoutes(deps: SchoolWallSourceRoutesDeps) {
-  const refusal = (headers: Record<string, string | undefined>) => {
-    if (!deps.internalToken || headers['x-consumer-id'] !== 'institutions')
-      return FORBIDDEN_CONSUMER
+  const refusal = (
+    headers: Record<string, string | undefined>,
+    consumer: 'institutions' | 'member-shell' = 'institutions',
+  ) => {
+    if (!deps.internalToken || headers['x-consumer-id'] !== consumer) return FORBIDDEN_CONSUMER
     if (
       headers.authorization !== undefined ||
       Object.keys(headers).some((name) => name.toLowerCase().startsWith('x-auth-'))
@@ -87,5 +100,21 @@ export function schoolWallSourceRoutes(deps: SchoolWallSourceRoutesDeps) {
         return deps.service.download(body)
       },
       { body: DownloadBody },
+    )
+    .post(
+      '/runtime',
+      async ({ headers, body, set }) => {
+        const refused = refusal(headers, 'member-shell')
+        if (refused) {
+          set.status = 403
+          return refused
+        }
+        if (!deps.runtime) {
+          set.status = 424
+          return UNAVAILABLE
+        }
+        return deps.runtime.execute(body)
+      },
+      { body: RuntimeBody },
     )
 }
