@@ -1,4 +1,5 @@
 import { eq, sql } from 'drizzle-orm'
+import { SchoolOriginProfileNotAdmittedError } from '../../../domain/creations/creation.errors'
 import { CreationHistoryUnavailableError } from '../../../domain/creations/creation-history'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import type { AuthorizedLessonCreationContext } from '../../../domain/creations/lesson-creation-context'
@@ -12,6 +13,7 @@ import {
   lockLessonCourse,
 } from './learning-lesson-context'
 import { courses } from './schema'
+import { readSchoolOriginAdmissionOn } from './school-origin-admission-sql'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 export async function assertLessonCreationSource(
@@ -47,12 +49,20 @@ export async function assertLessonCreationSqlContext(
   await tx.execute(
     sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
   )
-  await assertLessonCreationSource(
-    tx,
-    beforeSql,
-    true,
-    origin.context.creationContext(origin.context.selection.operation),
+  const creation = origin.context.creationContext(origin.context.selection.operation)
+  await assertLessonCreationSource(tx, beforeSql, true, creation)
+  // Revisão do C3b: a casa do perfil assumido da escola nunca admite. A admissão lida antes, numa
+  // transação própria, é conferida de novo aqui, na transação do gravador e sob as travas dele (o
+  // registro do perfil já travado pela escrita): registro vivo, âncora e recibo das criações.
+  if (
+    creation.requiresPriorAdmission &&
+    !(await readSchoolOriginAdmissionOn(
+      tx,
+      { identity: creation.identity, authCreatedAtUTC6: creation.authCreatedAtUTC6 },
+      { before: beforeSql, after: () => origin.assertCurrent() },
+    ))
   )
+    throw new SchoolOriginProfileNotAdmittedError()
   await assertCurrentOwnedLessonCurriculum(tx, origin.context, beforeSql)
   origin.assertCurrent()
 }

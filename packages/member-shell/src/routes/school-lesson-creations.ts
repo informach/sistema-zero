@@ -3,11 +3,13 @@ import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import type { CallOpts, GatewayResponse } from '../server/gateway'
+import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
+import { readLearningDeliverySession } from '../server/learning-delivery-session'
 import { r2CreateObjectUgc, r2GetObjectUgc, r2PresignGetUgc, r2PresignPutUgc } from '../server/r2'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '../server/read-json-body'
 import {
   captureSchoolLessonIntent,
+  type LessonDraftSubject,
   readSchoolLessonAck,
   SchoolLessonFileInvalidError,
   type SchoolLessonStorage,
@@ -17,7 +19,7 @@ import {
   verifySchoolLessonUpload,
 } from '../server/school-lesson-creation-files'
 import type { SchoolTabletModule } from '../server/school-tablet'
-import type { SchoolTabletClaims } from '../server/session'
+import type { SessionModule } from '../server/session'
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
 const ERROR_CODE = /^[A-Z][A-Z0-9_]{0,63}$/
@@ -39,6 +41,8 @@ const PendingIntent = z.object({
  * outros (HMAC da borda, token interno, consumidor) são defeito de configuração: viram 502.
  */
 const SCHOOL_REFUSALS: ReadonlySet<string> = new Set(['ACCESS_DENIED', 'SCHOOL_SEAT_REQUIRED'])
+/** C3b: em casa, só a fonte do perfil negada no Auth passa com o código. */
+const HOME_REFUSALS: ReadonlySet<string> = new Set(['ACCESS_DENIED'])
 
 function error(status: number, code: string, details?: Record<string, unknown>) {
   return NextResponse.json(
@@ -51,24 +55,37 @@ function ok(body: unknown) {
 }
 /** A recusa do próprio BFF, devolvida como está (antes de qualquer chamada ao Members). */
 type Denied = { denied: ReturnType<typeof error> }
-/** O alvo conferido: a sessão do crachá de agora, a aula, o bloco e a ferramenta da aula. */
-type SchoolLessonTarget = {
-  session: SchoolTabletClaims
+/**
+ * Quem pede o rascunho, conferido pelo BFF: o sujeito que o tíquete e a fonte privada precisam
+ * repetir e o ator que vai ao Members (as claims conferidas; o Members revalida no Auth).
+ */
+type LessonDraftPrincipal = { subject: LessonDraftSubject; actor: unknown }
+/** O alvo conferido: quem pede, a aula, o bloco e a ferramenta da aula. */
+type LessonDraftTarget = LessonDraftPrincipal & {
   lessonId: string
   blockId: string
   tool: z.infer<typeof Tool>
 }
 /**
- * A recusa do Members volta só com o status e o código: o corpo privado nunca chega à página. Um
- * 401/403 que não é a recusa do crachá ou da vaga nunca chega como "outro aluno no tablet".
+ * A autoridade de cada BFF dos rascunhos da aula: a sessão de agora com a prova da página, o
+ * transporte privado do Members e os 403 do Members que passam com o código.
  */
-function upstream(response: GatewayResponse<unknown>) {
+interface LessonDraftAuthority {
+  principal(req: Request): Promise<LessonDraftPrincipal | Denied>
+  path: string
+  refusals: ReadonlySet<string>
+}
+/**
+ * A recusa do Members volta só com o status e o código: o corpo privado nunca chega à página. Um
+ * 401/403 que não é a recusa da sessão de agora nunca chega como "outro aluno" ou "outro perfil".
+ */
+function upstream(response: GatewayResponse<unknown>, refusals: ReadonlySet<string>) {
   if (response.status < 400 || response.status > 599) return error(502, 'UPSTREAM_ERROR')
   const raw = (response.body as { error?: { code?: unknown } } | null)?.error?.code,
     code = typeof raw === 'string' && ERROR_CODE.test(raw) ? raw : 'UPSTREAM_ERROR'
   if (
     (response.status === 401 || response.status === 403) &&
-    !(response.status === 403 && SCHOOL_REFUSALS.has(code))
+    !(response.status === 403 && refusals.has(code))
   )
     return error(502, 'UPSTREAM_ERROR')
   return error(response.status, code)
@@ -94,6 +111,12 @@ function refusedReservation(reservation: unknown) {
   return error(409, 'CREATION_RESERVATION_REFUSED')
 }
 
+type LessonDraftDeps = {
+  gateway: { gatewayFetchHmac: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
+  storage?: SchoolLessonStorage
+  clock?: () => number
+}
+
 /**
  * C1 (Sistema Zero Escola): o BFF dos rascunhos da aula da sessão do crachá
  * (`/api/escola/aulas/:lessonId/rascunhos/:tool/:blockId`). Ler (GET), baixar (GET `/baixar`),
@@ -106,12 +129,82 @@ function refusedReservation(reservation: unknown) {
  * - O BFF hasheia o pedido, confere o tíquete, assina só os endereços derivados da fonte, lê os
  *   bytes antes de confirmar e nunca apaga um arquivo incerto.
  */
-export function createSchoolLessonCreationRoutes(deps: {
-  tablet: Pick<SchoolTabletModule, 'readSession'>
-  gateway: { gatewayFetchHmac: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
-  storage?: SchoolLessonStorage
-  clock?: () => number
-}) {
+export function createSchoolLessonCreationRoutes(
+  deps: LessonDraftDeps & { tablet: Pick<SchoolTabletModule, 'readSession'> },
+) {
+  const routes = createLessonDraftFileRoutes(deps, {
+    path: '/members/internal/school-student/lesson-creations',
+    refusals: SCHOOL_REFUSALS,
+    async principal(req) {
+      const session = await deps.tablet.readSession()
+      if (!session) return { denied: error(401, 'SCHOOL_SESSION_REQUIRED') }
+      if (req.headers.get('x-sz-session') !== session.sessionId)
+        return { denied: error(409, 'SESSION_CHANGED') }
+      return { subject: { profileId: session.profileId }, actor: schoolLessonActor(session) }
+    },
+  })
+  return {
+    /** O resumo da revisão de agora (`{item: null}` quando nada foi guardado). Nunca admite. */
+    schoolLessonDraft: routes.draft,
+    /** As URLs de leitura da revisão de agora, só nos endereços derivados da fonte. */
+    schoolLessonDraftDownload: routes.download,
+    /** Reserva (com a admissão explícita no Members) e os PUTs assinados do que falta subir. */
+    schoolLessonDraftReserve: routes.reserve,
+    /** Confirma com a prova dos bytes e uma fonte atual nova no Members. */
+    schoolLessonDraftConfirm: routes.confirm,
+  }
+}
+
+/**
+ * C3b (Sistema Zero Escola): o BFF dos rascunhos da aula em casa do perfil que a família assumiu da
+ * escola (`/api/aulas/:lessonId/rascunhos/:tool/:blockId` no Kids). O mesmo protocolo e as mesmas
+ * conferências de bytes do tablet (C1), sobre o mesmo escritor canônico: são os mesmos objetos.
+ *
+ * - Só a sessão do perfil do Kids (nunca o responsável, o suporte ou o crachá), com a prova da
+ *   página (`x-sz-session` igual à sessão do perfil) e o perfil da fila (`x-sz-viewer`) em toda
+ *   chamada, inclusive nas leituras.
+ * - O Members recebe só as claims conferidas da sessão do perfil, pelo HMAC do member-shell. Ele
+ *   decide pela proveniência guardada (só a origem da escola, já admitida) e nunca admite.
+ * - O tíquete e a fonte privada precisam repetir o perfil da sessão com a conta criadora nula.
+ */
+export function createSchoolOriginLessonCreationRoutes(
+  deps: LessonDraftDeps & {
+    session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>
+    refresh: Pick<GatewayModule, 'refreshSession'>
+  },
+) {
+  const routes = createLessonDraftFileRoutes(deps, {
+    path: '/members/internal/school-origin/lesson-creations',
+    refusals: HOME_REFUSALS,
+    async principal(req) {
+      const current = await readLearningDeliverySession(deps.session, deps.refresh)
+      if (current.state === 'denied') return { denied: error(current.status, current.code) }
+      const actor = current.actor
+      if (actor.kind !== 'learner_profile')
+        return { denied: error(403, 'KIDS_PROFILE_SESSION_REQUIRED') }
+      if (req.headers.get('x-sz-session') !== actor.actor.sessionId)
+        return { denied: error(409, 'SESSION_CHANGED') }
+      // O perfil que enfileirou a chamada (a aba do irmão anterior não grava no perfil de agora).
+      // Revisão do C3b: o mesmo código das rotas irmãs da entrega e da sessão renovada.
+      if (req.headers.get('x-sz-viewer') !== actor.actor.profileId)
+        return { denied: error(409, 'VIEWER_CHANGED') }
+      return { subject: { profileId: actor.actor.profileId, schoolOrigin: true }, actor }
+    },
+  })
+  return {
+    /** O resumo da revisão confirmada (`{item: null}` quando nada foi guardado). */
+    schoolOriginLessonDraft: routes.draft,
+    /** As URLs de leitura da revisão de agora, só nos endereços derivados da fonte. */
+    schoolOriginLessonDraftDownload: routes.download,
+    /** Reserva (sem admissão: o perfil já foi admitido) e os PUTs assinados do que falta subir. */
+    schoolOriginLessonDraftReserve: routes.reserve,
+    /** Confirma com a prova dos bytes e uma fonte atual nova no Members. */
+    schoolOriginLessonDraftConfirm: routes.confirm,
+  }
+}
+
+/** As quatro rotas de arquivo de um BFF dos rascunhos da aula, sobre uma autoridade. */
+function createLessonDraftFileRoutes(deps: LessonDraftDeps, authority: LessonDraftAuthority) {
   const storage: SchoolLessonStorage = deps.storage ?? {
     open: r2GetObjectUgc,
     create: r2CreateObjectUgc,
@@ -120,36 +213,43 @@ export function createSchoolLessonCreationRoutes(deps: {
   }
   const now = deps.clock ?? Date.now
 
-  async function guard(req: Request, ctx: Ctx): Promise<SchoolLessonTarget | Denied> {
+  async function guard(req: Request, ctx: Ctx): Promise<LessonDraftTarget | Denied> {
     const raw = await ctx.params
     const lessonId = Id.safeParse(raw.lessonId),
       blockId = Id.safeParse(raw.blockId),
       tool = Tool.safeParse(raw.tool)
     if (!lessonId.success || !blockId.success || !tool.success)
-      return { denied: error(400, 'VALIDATION_ERROR') } as const
-    const session = await deps.tablet.readSession()
-    if (!session) return { denied: error(401, 'SCHOOL_SESSION_REQUIRED') } as const
-    if (req.headers.get('x-sz-session') !== session.sessionId)
-      return { denied: error(409, 'SESSION_CHANGED') } as const
+      return { denied: error(400, 'VALIDATION_ERROR') }
+    // Revisão do C3b: a sessão de agora pode falhar ao ser lida (leitura do cookie, renovação ou
+    // verificação do token). A falha vira a resposta JSON sem cache, nunca um 500 cru do Next.
+    let principal: LessonDraftPrincipal | Denied
+    try {
+      principal = await awaitWithSignal(() => authority.principal(req), req.signal)
+    } catch {
+      if (req.signal.aborted) return { denied: error(499, 'REQUEST_CANCELLED') }
+      return { denied: error(503, 'SESSION_UNAVAILABLE') }
+    }
+    if ('denied' in principal) return principal
     return {
-      session,
+      subject: principal.subject,
+      actor: principal.actor,
       lessonId: lessonId.data.toLowerCase(),
       blockId: blockId.data.toLowerCase(),
       tool: tool.data,
-    } as const
+    }
   }
   function call(
-    target: { session: SchoolTabletClaims; lessonId: string; blockId: string; tool: string },
+    target: LessonDraftTarget,
     operation: string,
     body: Record<string, unknown>,
     signal: AbortSignal,
   ) {
     return deps.gateway.gatewayFetchHmac(
-      `/members/internal/school-student/lesson-creations/${target.tool}/${target.blockId}/${operation}`,
+      `${authority.path}/${target.tool}/${target.blockId}/${operation}`,
       {
         method: 'POST',
         signal,
-        body: { actor: schoolLessonActor(target.session), lessonId: target.lessonId, ...body },
+        body: { actor: target.actor, lessonId: target.lessonId, ...body },
       },
     )
   }
@@ -173,15 +273,14 @@ export function createSchoolLessonCreationRoutes(deps: {
   }
 
   return {
-    /** O resumo da revisão de agora (`{item: null}` quando nada foi guardado). Nunca admite. */
-    schoolLessonDraft: {
+    draft: {
       GET: async (req: Request, ctx: Ctx) => {
         const target = await guard(req, ctx)
         if ('denied' in target) return target.denied
         const signal = AbortSignal.any([req.signal, AbortSignal.timeout(20_000)])
         try {
           const response = await awaitWithSignal(() => call(target, 'read', {}, signal), signal)
-          if (response.status !== 200) return upstream(response)
+          if (response.status !== 200) return upstream(response, authority.refusals)
           const parsed = z
             .object({
               item: z.object({ revision: z.number() }).passthrough().nullable(),
@@ -213,7 +312,7 @@ export function createSchoolLessonCreationRoutes(deps: {
             () => call(target, 'remove', parsed.data, signal),
             signal,
           )
-          if (response.status !== 200) return upstream(response)
+          if (response.status !== 200) return upstream(response, authority.refusals)
           const result = z
             .object({
               result: z.union([
@@ -230,18 +329,17 @@ export function createSchoolLessonCreationRoutes(deps: {
         }
       },
     },
-    /** As URLs de leitura da revisão de agora, só nos endereços derivados da fonte. */
-    schoolLessonDraftDownload: {
+    download: {
       GET: async (req: Request, ctx: Ctx) => {
         const target = await guard(req, ctx)
         if ('denied' in target) return target.denied
         const signal = AbortSignal.any([req.signal, AbortSignal.timeout(20_000)])
         try {
           const response = await awaitWithSignal(() => call(target, 'download', {}, signal), signal)
-          if (response.status !== 200) return upstream(response)
+          if (response.status !== 200) return upstream(response, authority.refusals)
           const signed = await signSchoolLessonDownload({
             raw: response.body,
-            claims: target.session,
+            claims: target.subject,
             tool: target.tool,
             blockId: target.blockId,
             presignGet: storage.presignGet,
@@ -252,8 +350,7 @@ export function createSchoolLessonCreationRoutes(deps: {
         }
       },
     },
-    /** Reserva (com a admissão explícita no Members) e os PUTs assinados do que falta subir. */
-    schoolLessonDraftReserve: {
+    reserve: {
       POST: async (req: Request, ctx: Ctx) => {
         const target = await guard(req, ctx)
         if ('denied' in target) return target.denied
@@ -265,7 +362,7 @@ export function createSchoolLessonCreationRoutes(deps: {
             () => call(target, 'reserve', { request: input.value }, signal),
             signal,
           )
-          if (response.status !== 200) return upstream(response)
+          if (response.status !== 200) return upstream(response, authority.refusals)
           const parsed = z
             .object({
               reservation: z.object({ ok: z.boolean() }).passthrough(),
@@ -281,7 +378,7 @@ export function createSchoolLessonCreationRoutes(deps: {
               ticket: pending.data.ticket,
               ticketHash: pending.data.ticketHash,
               request: input.value,
-              claims: target.session,
+              claims: target.subject,
               tool: target.tool,
               blockId: target.blockId,
               now: at,
@@ -301,7 +398,7 @@ export function createSchoolLessonCreationRoutes(deps: {
      * e manda a prova ao Members, que confirma com uma fonte atual nova. A intenção já confirmada
      * (resposta perdida) devolve o mesmo ACK.
      */
-    schoolLessonDraftConfirm: {
+    confirm: {
       POST: async (req: Request, ctx: Ctx) => {
         const target = await guard(req, ctx)
         if ('denied' in target) return target.denied
@@ -318,7 +415,7 @@ export function createSchoolLessonCreationRoutes(deps: {
             () => call(target, 'intent', { operationId: operationId.data.operationId }, signal),
             signal,
           )
-          if (inspected.status !== 200) return upstream(inspected)
+          if (inspected.status !== 200) return upstream(inspected, authority.refusals)
           const state = z
             .object({ state: z.enum(['pending', 'committed', 'expired', 'superseded']) })
             .passthrough()
@@ -335,7 +432,7 @@ export function createSchoolLessonCreationRoutes(deps: {
             ticket: pending.data.ticket,
             ticketHash: pending.data.ticketHash,
             request: request.data.request,
-            claims: target.session,
+            claims: target.subject,
             tool: target.tool,
             blockId: target.blockId,
             now: now(),
@@ -345,7 +442,7 @@ export function createSchoolLessonCreationRoutes(deps: {
             () => call(target, 'confirm', { proof }, signal),
             signal,
           )
-          if (confirmed.status !== 200) return upstream(confirmed)
+          if (confirmed.status !== 200) return upstream(confirmed, authority.refusals)
           const result = z
             .object({ result: z.object({ ok: z.boolean() }).passthrough(), intent: z.unknown() })
             .safeParse(confirmed.body)

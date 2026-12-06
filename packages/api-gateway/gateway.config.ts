@@ -57,6 +57,8 @@ import {
   schoolLessonDeliveriesGatewayRoutes,
 } from './src/infrastructure/config/school-lesson-creations-routes'
 import { lessonCurriculumRefsGatewayRoutes } from './src/infrastructure/config/school-licenses-routes'
+import { schoolOriginLessonCreationsGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-creations-routes'
+import { schoolOriginLessonDeliveriesGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-deliveries-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
 import {
   supportChannelsHelpdeskRoutes,
@@ -3634,6 +3636,10 @@ const config: GatewayConfigInput = {
     ...schoolLessonCreationsGatewayRoutes(membersInternalTransforms),
     // C2b: a entrega do desenho do Pinta do crachá, do objeto canônico do C1 (só o BFF, por HMAC).
     ...schoolLessonDeliveriesGatewayRoutes(membersInternalTransforms),
+    // C3b: os rascunhos da aula em casa do perfil assumido da escola (só o BFF, por HMAC).
+    ...schoolOriginLessonCreationsGatewayRoutes(membersInternalTransforms),
+    // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (só o BFF, por HMAC).
+    ...schoolOriginLessonDeliveriesGatewayRoutes(membersInternalTransforms),
     {
       id: 'members-gallery-prepare',
       methods: ['POST'],

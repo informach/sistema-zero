@@ -97,10 +97,17 @@ export function schoolLessonActor(claims: SchoolTabletClaims): SchoolLearningDel
   }
 }
 
-/** O sujeito da fonte privada precisa ser o perfil do crachá, com a origem da escola. */
-function schoolSubject(input: unknown, claims: SchoolTabletClaims): LearningStorageIdentity {
+/**
+ * O perfil que a sessão conferida no BFF pede: o do crachá (C1) ou o da sessão do perfil em casa
+ * (C3b). Em casa, `schoolOrigin` exige também a origem da escola (conta criadora nula).
+ */
+export type LessonDraftSubject = { profileId: string; schoolOrigin?: true }
+
+/** O sujeito da fonte privada precisa ser o perfil da sessão (e, em casa, da origem da escola). */
+function schoolSubject(input: unknown, claims: LessonDraftSubject): LearningStorageIdentity {
   const identity = LearningStorageIdentitySchema.parse(input)
   if (identity.kind !== 'learner_profile' || identity.profileId !== claims.profileId) invalid()
+  if (claims.schoolOrigin && identity.creatorAccountSnapshotId !== null) invalid()
   return identity
 }
 
@@ -147,7 +154,7 @@ export function captureSchoolLessonIntent(input: {
   ticket: unknown
   ticketHash: unknown
   request: unknown
-  claims: SchoolTabletClaims
+  claims: LessonDraftSubject
   tool: LessonCreationTool
   blockId: string
   now: number
@@ -479,7 +486,7 @@ export function readSchoolLessonAck(
 /** As URLs de leitura da revisão de agora, só para os endereços derivados da fonte. */
 export async function signSchoolLessonDownload(input: {
   raw: unknown
-  claims: SchoolTabletClaims
+  claims: LessonDraftSubject
   tool: LessonCreationTool
   blockId: string
   presignGet: SchoolLessonStorage['presignGet']

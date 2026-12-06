@@ -18,6 +18,7 @@ export class LearningCreationContext {
   #last: number
   #closed = false
   #restrictions: (() => number)[] = []
+  #priorAdmission = false
   private constructor(
     source: CurrentLearningActorContext | OwnParentLessonCreationOrigin | SchoolLearningContext,
     clock: () => Date,
@@ -78,6 +79,19 @@ export class LearningCreationContext {
       this.#closed = true
       throw error
     }
+  }
+  /**
+   * Revisão do C3b: este contexto nunca admite. O caminho de casa do perfil assumido da escola só
+   * grava sobre a admissão que já existe (registro canônico vivo, âncora e recibo das criações):
+   * o SQL confere de novo dentro da transação do gravador e nunca cria a âncora. Só estreita; não
+   * há como desligar.
+   */
+  requirePriorAdmission() {
+    this.assertCurrent()
+    this.#priorAdmission = true
+  }
+  get requiresPriorAdmission() {
+    return this.#priorAdmission
   }
   get identity() {
     return this.#source.identity

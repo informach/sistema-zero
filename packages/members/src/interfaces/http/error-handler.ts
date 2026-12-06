@@ -153,6 +153,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   // C2b: o que segue fechado ao crachá (publicação e entrega pela galeria).
   SCHOOL_PUBLICATION_CLOSED: 403,
   SCHOOL_GALLERY_DELIVERY_CLOSED: 403,
+  // Revisão do C3b: em casa, o perfil assumido da escola também não entrega pela galeria.
+  SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED: 403,
   // Lote K: a atividade da biblioteca no tablet da escola.
   SCHOOL_ACTIVITY_NOT_FOUND: 404,
   SCHOOL_ACTIVITY_UNAVAILABLE: 409,
@@ -246,6 +248,9 @@ const DOMAIN_STATUS: Record<string, number> = {
   CREATION_NOT_FOUND: 404,
   CREATION_QUOTA_EXCEEDED: 409,
   CREATION_PROFILE_SCHOOL_ORIGIN: 409,
+  // C3b: o transporte canônico de casa só serve o perfil assumido da escola, já admitido.
+  CREATION_PROFILE_NOT_SCHOOL_ORIGIN: 409,
+  CREATION_PROFILE_NOT_ADMITTED: 409,
   CREATION_REVISION_MISMATCH: 409,
   CREATION_STALE_BASE: 409,
   CREATION_PARTS_NEED_BYTES: 409,

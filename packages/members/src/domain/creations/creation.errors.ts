@@ -29,6 +29,28 @@ export class SchoolOriginCreationsClosedError extends DomainError {
   }
 }
 
+/**
+ * C3b: o transporte canônico de casa (rascunhos da aula) só serve o perfil de origem institucional
+ * que a família assumiu da escola. Qualquer outro perfil segue no gravador V1 de sempre. → 409.
+ */
+export class SchoolOriginCreationSourceRequiredError extends DomainError {
+  readonly code = 'CREATION_PROFILE_NOT_SCHOOL_ORIGIN'
+  constructor() {
+    super('Este perfil guarda os trabalhos pelo caminho de sempre.')
+  }
+}
+
+/**
+ * C3b: o perfil assumido da escola ainda não foi admitido no Members (registro canônico, âncora e
+ * recibo das criações). O caminho de casa nunca admite nem materializa o perfil. → 409.
+ */
+export class SchoolOriginProfileNotAdmittedError extends DomainError {
+  readonly code = 'CREATION_PROFILE_NOT_ADMITTED'
+  constructor() {
+    super('Este perfil ainda está sendo preparado. O trabalho continua guardado neste aparelho.')
+  }
+}
+
 /** Item inexistente OU de outro dono (nunca vaza existência). → 404. */
 export class CreationNotFoundError extends DomainError {
   readonly code = 'CREATION_NOT_FOUND'

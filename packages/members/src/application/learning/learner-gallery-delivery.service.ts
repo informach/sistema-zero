@@ -14,6 +14,7 @@ import {
 } from '@sistemazero/core/learning'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
+import { isSchoolOriginLearningStorageContext } from '../../domain/learning/school-origin-learning-storage-context'
 import { submissionNote } from '../../domain/learning/submission-document'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { GalleryCopyAttempt } from '../../domain/ports/gallery-copy-repository.port'
@@ -23,6 +24,7 @@ import type { LearningGalleryCopyRepository } from '../../domain/ports/learning-
 import type { LearningSubmissionDeliveryRepository } from '../../domain/ports/learning-submission-delivery-repository.port'
 import type { LearningSubmissionRepository } from '../../domain/ports/learning-submission-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
+import { SchoolOriginGalleryDeliveryClosedError } from '../../domain/school-access/school-access.errors'
 import { stableJson } from '../../domain/shared/stable-json'
 import type { SubmitStudioProjectService } from '../submit-studio-project/submit-studio-project.service'
 import { GalleryDeliveryService } from './gallery-delivery.service'
@@ -64,6 +66,10 @@ export class LearnerGalleryDeliveryService {
     let scope = await authorize()
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não entrega trabalho de aluno.')
+    // Revisão do C3b: em casa, o perfil assumido da escola não entrega pela galeria (o mesmo motivo
+    // do C2b: a galeria escolhe criações das ferramentas livres, que ele ainda não guarda na conta).
+    if (!pinta && isSchoolOriginLearningStorageContext(scope.context))
+      throw new SchoolOriginGalleryDeliveryClosedError()
     const storage = scope.context,
       creationViewer =
         storage.kind === 'adult_account'

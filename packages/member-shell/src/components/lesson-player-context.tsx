@@ -129,6 +129,13 @@ export interface LessonPlayerContextValue {
    */
   deliveryUnavailable?: { pinta?: string; gallery?: string }
   /**
+   * Revisão do C3b: onde o bloco do Pinta envia o desenho da aula. Ausente = a rota de sempre
+   * (`/api/members/lessons/:aula/blocks/:bloco/pinta-document-delivery`). Em casa, o perfil que a
+   * família assumiu da escola envia pelo BFF do objeto canônico; quem decide é o servidor, na
+   * leitura da aula (`lessonDraftSource: 'canonical'`).
+   */
+  pintaDeliveryUrl?: (lessonId: string, blockId: string) => string
+  /**
    * C2b (tablet da escola): a publicação além da entrega da aula (mural, galeria pública, links de
    * jogar) não abre a esta sessão. O bloco do Estúdio não monta o "Compartilhar" e mostra o texto
    * onde ele estaria. Ausente = a publicação de sempre.

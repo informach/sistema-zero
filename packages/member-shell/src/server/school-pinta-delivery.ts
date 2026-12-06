@@ -34,7 +34,7 @@ import type { SchoolTabletClaims } from './session'
 const NO_STORE = { 'cache-control': 'private, no-store' }
 const ERROR_CODE = /^[A-Z][A-Z0-9_]{0,63}$/
 /** Os códigos de 403 do Members que a página do tablet pode ler (o resto é defeito de borda). */
-const SCHOOL_403 = new Set([
+const SCHOOL_403: ReadonlySet<string> = new Set([
   'ACCESS_DENIED',
   'SCHOOL_SEAT_REQUIRED',
   'SCHOOL_PUBLICATION_CLOSED',
@@ -109,7 +109,7 @@ function uncertain() {
   )
 }
 /** A recusa do Members vai só com o código e a frase; 401/403 estranhos no HMAC são defeito (502). */
-function refusal(response: GatewayResponse<unknown>) {
+function refusal(response: GatewayResponse<unknown>, allowed403: ReadonlySet<string>) {
   const envelope = response.body as { error?: { code?: unknown; message?: unknown } } | null
   const raw = envelope?.error?.code,
     code = typeof raw === 'string' && ERROR_CODE.test(raw) ? raw : 'UPSTREAM_ERROR'
@@ -117,7 +117,7 @@ function refusal(response: GatewayResponse<unknown>) {
     response.status < 400 ||
     response.status > 599 ||
     response.status === 401 ||
-    (response.status === 403 && !SCHOOL_403.has(code))
+    (response.status === 403 && !allowed403.has(code))
   )
     return error(502, 'UPSTREAM_ERROR')
   const message = envelope?.error?.message
@@ -144,6 +144,22 @@ const Plan = z.union([
     }),
   }),
 ])
+
+/**
+ * Revisão do C3b: quem entrega pelo transporte privado. O tablet (a sessão do crachá, C2b) e a casa
+ * do perfil que a família assumiu da escola usam o mesmo protocolo; cada um diz o ator conferido,
+ * o perfil, o caminho privado do Members e os 403 que a página pode ler.
+ */
+export interface PintaDeliveryPrincipal {
+  /** As claims conferidas que vão ao Members (ele confere a fonte atual no Auth). */
+  actor: unknown
+  profileId: string
+  /** `/members/internal/.../lesson-deliveries/pinta/:lessonId/:blockId`, sem a operação. */
+  path: string
+  allowed403: ReadonlySet<string>
+  /** Em casa, a fonte privada também precisa da conta criadora nula (a origem da escola). */
+  schoolOrigin?: true
+}
 
 export interface SchoolPintaStorage {
   copy: typeof r2CopyObjectUgc
@@ -180,10 +196,33 @@ export function createSchoolPintaDelivery(deps: {
   const timeout = deps.timeout ?? ((ms: number) => AbortSignal.timeout(ms))
   const reads = createLimiter(SCHOOL_PINTA_READS_AT_ONCE)
 
-  async function deliver(
+  /** C2b: a entrega pelo tablet (a sessão do crachá desta página). */
+  function deliver(
     req: Request,
     session: SchoolTabletClaims,
     lessonId: string,
+    blockId: string,
+  ): Promise<Response> {
+    return deliverAs(
+      req,
+      {
+        actor: schoolLessonActor(session),
+        profileId: session.profileId,
+        path: `/members/internal/school-student/lesson-deliveries/pinta/${lessonId}/${blockId}`,
+        allowed403: SCHOOL_403,
+      },
+      blockId,
+    )
+  }
+
+  /**
+   * Revisão do C3b: a mesma entrega para quem o BFF já conferiu (o crachá no tablet ou a sessão do
+   * perfil em casa): prepara no Members, confere o plano contra o perfil, deriva a origem, copia,
+   * assina e confirma com o prazo próprio.
+   */
+  async function deliverAs(
+    req: Request,
+    principal: PintaDeliveryPrincipal,
     blockId: string,
   ): Promise<Response> {
     const lifetime = AbortSignal.any([req.signal, timeout(DELIVERY_BUDGET_MS)])
@@ -197,8 +236,7 @@ export function createSchoolPintaDelivery(deps: {
     }
     const input = PintaLessonDeliveryInputSchema.safeParse(raw)
     if (!input.success) return error(400, 'VALIDATION_ERROR')
-    const actor = schoolLessonActor(session),
-      path = `/members/internal/school-student/lesson-deliveries/pinta/${lessonId}/${blockId}`
+    const { actor, path, profileId } = principal
     let commit: { copyGeneration: string; storageKey: string; url: string }
     try {
       const prepared = await owned(() =>
@@ -208,13 +246,13 @@ export function createSchoolPintaDelivery(deps: {
           body: { actor, input: input.data },
         }),
       )
-      if (prepared.status !== 200) return refusal(prepared)
+      if (prepared.status !== 200) return refusal(prepared, principal.allowed403)
       const plan = Plan.safeParse(prepared.body)
       if (!plan.success) return error(502, 'UPSTREAM_ERROR')
       if (plan.data.completed)
         return NextResponse.json(plan.data.result, { status: 200, headers: NO_STORE })
       const snapshot = pintaLessonDeliveryForOwner(plan.data.snapshot, {
-          userId: session.profileId,
+          userId: profileId,
           blockId,
         }),
         identity = LearningStorageIdentitySchema.safeParse(plan.data.source.identity),
@@ -222,7 +260,8 @@ export function createSchoolPintaDelivery(deps: {
       const expectedSource =
         identity.success &&
         identity.data.kind === 'learner_profile' &&
-        identity.data.profileId === session.profileId
+        identity.data.profileId === profileId &&
+        (!principal.schoolOrigin || identity.data.creatorAccountSnapshotId === null)
           ? schoolLessonObjectKey({
               identity: identity.data,
               generationCreatedAt: plan.data.source.generationCreatedAt,
@@ -289,7 +328,7 @@ export function createSchoolPintaDelivery(deps: {
       return uncertain()
     }
     if (committed.status >= 500) return uncertain()
-    if (committed.status !== 200) return refusal(committed)
+    if (committed.status !== 200) return refusal(committed, principal.allowed403)
     const receipt = z.object({ submittedAt: z.string() }).passthrough().safeParse(committed.body)
     return receipt.success
       ? NextResponse.json(receipt.data, { status: 200, headers: NO_STORE })
@@ -406,5 +445,5 @@ export function createSchoolPintaDelivery(deps: {
     return { model: parsed, downloadUrl }
   }
 
-  return { deliver, inline, model }
+  return { deliver, deliverAs, inline, model }
 }

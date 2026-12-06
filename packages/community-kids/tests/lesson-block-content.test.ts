@@ -136,7 +136,7 @@ describe('o bloco do Estúdio com Python (achado na prova de navegador do C2b)',
       })
     expect(block(project)?.content.kind).toBe('studio')
     // Sem o `main.py` o documento não passa na régua do core: o bloco some (fail-closed).
-    if (!('files' in project)) throw new Error('Projeto clássico esperado.')
+    if (project.kind !== 'classic' || !project.files) throw new Error('Projeto clássico esperado.')
     const { 'main.py': _main, ...semMain } = project.files
     expect(block({ ...project, files: semMain })).toBeNull()
     expect(block({ ...project, programmingLanguage: 'ruby' })).toBeNull()

@@ -88,3 +88,45 @@ describe('lote 17: os murais da criança', () => {
     expect(kidsMayUseBff(parent, '/api/hub/my-walls', 'GET', 'parent')).toBe(false)
   })
 })
+
+// C3b (Sistema Zero Escola): os rascunhos da aula em casa do perfil assumido da escola, sem mudar a
+// política. A criança alcança; o responsável não (o handler ainda exige a sessão do perfil).
+describe('C3b: os rascunhos da aula em casa do perfil da escola', () => {
+  const parent = { kind: 'parent', sessionId: 'session', authenticatedAt: 1 } as const
+  const child = {
+    kind: 'student',
+    sessionId: 'session',
+    deviceId: 'device',
+    grantId: 'grant',
+  } as const
+  const base = '/api/aulas/l1/rascunhos/lesson-pinta/b1'
+  test('a criança alcança ler, baixar, reservar, confirmar e apagar; o responsável não', () => {
+    for (const [path, method] of [
+      [base, 'GET'],
+      [base, 'DELETE'],
+      [`${base}/baixar`, 'GET'],
+      [`${base}/reservar`, 'POST'],
+      [`${base}/confirmar`, 'POST'],
+    ] as const) {
+      expect(kidsMayUseBff(child, path, method, 'child')).toBe(true)
+      expect(kidsMayUseBff(parent, path, method, 'parent')).toBe(false)
+    }
+  })
+})
+
+// Revisão do C3b: a entrega do desenho do Pinta em casa do perfil assumido da escola, sem mudar a
+// política. A criança alcança; o responsável não (o handler ainda exige a sessão do perfil).
+describe('revisão do C3b: a entrega do desenho do Pinta em casa do perfil da escola', () => {
+  const parent = { kind: 'parent', sessionId: 'session', authenticatedAt: 1 } as const
+  const child = {
+    kind: 'student',
+    sessionId: 'session',
+    deviceId: 'device',
+    grantId: 'grant',
+  } as const
+  test('a criança alcança o envio; o responsável não', () => {
+    const path = '/api/aulas/l1/entregas/pinta/b1'
+    expect(kidsMayUseBff(child, path, 'POST', 'child')).toBe(true)
+    expect(kidsMayUseBff(parent, path, 'POST', 'parent')).toBe(false)
+  })
+})

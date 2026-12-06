@@ -3,7 +3,11 @@ import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
 import type { CloudPart, FetchLike } from './creations-cloud'
-import { createMemorySyncedMarks, type SyncedMarks } from './creations-sync'
+import {
+  createMemorySyncedMarks,
+  createStoredSyncedMarks,
+  type SyncedMarks,
+} from './creations-sync'
 import {
   createLessonDraftCoordinator,
   LESSON_DRAFT_OUTDATED,
@@ -16,6 +20,7 @@ import {
   type LessonDraftUpload,
 } from './lesson-draft-cloud'
 import type { KidsLessonDraftCloud } from './lesson-draft-transport'
+import { sessionFetch } from './session-fetch'
 import { buildStudioCloudSnapshot, type StudioProjectLike } from './studio-cloud'
 
 /**
@@ -40,15 +45,72 @@ const IDLE_MS: Readonly<Record<Ferramenta, number>> = { studio: 2000, pinta: 150
 const RETRY_MS = [2000, 5000, 15000] as const
 /** Base vencida: no máximo 2 novas subidas por salvamento, cada uma sobre a revisão da conta. */
 const MAX_CONFLICT_RETRIES = 2
-/** Só estas recusas são da sessão do crachá; outro 401 (borda, token interno) é defeito do servidor. */
-const SESSION_CODES: ReadonlySet<string> = new Set(['SESSION_CHANGED', 'SCHOOL_SESSION_REQUIRED'])
 const MAX_NAME_CHARS = CREATION_LIMITS.maxNameChars
 const MAX_KIND_CHARS = CREATION_LIMITS.maxKindChars
-const MESSAGES = {
-  offline: 'Sem internet agora. O trabalho continua neste tablet e sobe quando a internet voltar.',
-  error: 'Não deu para guardar agora. O trabalho continua neste tablet.',
-  session: 'A vez de outro aluno começou neste tablet. Abra a aula de novo.',
-} as const
+type DraftMessages = { offline: string; error: string; session: string }
+
+/**
+ * Onde a nuvem do rascunho da aula fala: o endereço do BFF de cada bloco, os cabeçalhos que provam
+ * a sessão, os recados e as recusas que são da sessão (o resto vira o recado de erro, sem laço).
+ */
+interface DraftTransport {
+  url(tool: string, blockId: string, suffix: string): string
+  headers: Readonly<Record<string, string>>
+  messages: DraftMessages
+  /** Só estas recusas são da sessão; outro 401 (borda, token interno) é defeito do servidor. */
+  sessionCodes: ReadonlySet<string>
+  /**
+   * Revisão do C3b: recusas conhecidas que não são troca de sessão, cada uma com o próprio recado.
+   * Param sem laço, como as da sessão; o trabalho fica no aparelho.
+   */
+  refusals: ReadonlyMap<string, string>
+}
+
+/** C1: o tablet da escola (a sessão do crachá desta página). */
+function tabletTransport(lessonId: string, sessionId: string): DraftTransport {
+  return {
+    url: (tool, blockId, suffix) =>
+      `/api/escola/aulas/${encodeURIComponent(lessonId)}/rascunhos/${tool}/${encodeURIComponent(blockId)}${suffix}`,
+    headers: { 'x-sz-session': sessionId },
+    messages: {
+      offline:
+        'Sem internet agora. O trabalho continua neste tablet e sobe quando a internet voltar.',
+      error: 'Não deu para guardar agora. O trabalho continua neste tablet.',
+      session: 'A vez de outro aluno começou neste tablet. Abra a aula de novo.',
+    },
+    sessionCodes: new Set(['SESSION_CHANGED', 'SCHOOL_SESSION_REQUIRED']),
+    refusals: new Map(),
+  }
+}
+
+/**
+ * C3b: em casa, o perfil que a família assumiu da escola (o BFF do Kids). A prova da sessão do
+ * perfil (`x-sz-session`) vem do `sessionFetch`; `x-sz-viewer` diz qual perfil enfileirou.
+ */
+function homeTransport(lessonId: string, viewerId: string): DraftTransport {
+  return {
+    url: (tool, blockId, suffix) =>
+      `/api/aulas/${encodeURIComponent(lessonId)}/rascunhos/${tool}/${encodeURIComponent(blockId)}${suffix}`,
+    headers: { 'x-sz-viewer': viewerId },
+    messages: {
+      offline:
+        'Sem internet agora. O trabalho continua neste aparelho e sobe quando a internet voltar.',
+      error: 'Não deu para guardar na conta agora. O trabalho continua neste aparelho.',
+      session: 'O perfil mudou neste aparelho. Abra a aula de novo para guardar.',
+    },
+    // Revisão do C3b: `VIEWER_CHANGED` é o código da sessão do perfil de casa (o BFF e as rotas
+    // irmãs da entrega). A sessão vencida não é troca de perfil: tem o recado próprio abaixo.
+    sessionCodes: new Set(['SESSION_CHANGED', 'VIEWER_CHANGED', 'KIDS_PROFILE_SESSION_REQUIRED']),
+    refusals: new Map([
+      ['UNAUTHORIZED', 'Entre de novo para continuar guardando.'],
+      // O perfil ainda não foi admitido no Members: o escritor canônico nunca admite.
+      [
+        'CREATION_PROFILE_NOT_ADMITTED',
+        'Este perfil ainda está sendo preparado. O trabalho continua guardado neste aparelho.',
+      ],
+    ]),
+  }
+}
 
 class SchoolDraftHttpError extends Error {
   constructor(
@@ -148,7 +210,8 @@ type PendingUpload = {
 
 function canalEscola(
   ferramenta: Ferramenta,
-  options: Required<Pick<SchoolLessonDraftOptions, 'lessonId' | 'sessionId'>> & {
+  options: {
+    transport: DraftTransport
     fetch: FetchLike
     marks: SyncedMarks
     gzip: (text: string) => Promise<Uint8Array>
@@ -173,15 +236,17 @@ function canalEscola(
     active: string | null = null,
     disposed = false
 
-  const url = (blockId: string, suffix = '') =>
-    `/api/escola/aulas/${encodeURIComponent(options.lessonId)}/rascunhos/${tool}/${encodeURIComponent(blockId)}${suffix}`
+  const MESSAGES = options.transport.messages,
+    SESSION_CODES = options.transport.sessionCodes,
+    REFUSALS = options.transport.refusals
+  const url = (blockId: string, suffix = '') => options.transport.url(tool, blockId, suffix)
   async function api<T>(blockId: string, suffix: string, init: RequestInit = {}): Promise<T> {
     const response = await options.fetch(url(blockId, suffix), {
       ...init,
       cache: 'no-store',
       credentials: 'same-origin',
       headers: {
-        'x-sz-session': options.sessionId,
+        ...options.transport.headers,
         ...(init.body ? { 'content-type': 'application/json' } : {}),
       },
     })
@@ -274,7 +339,7 @@ function canalEscola(
     const response = await options.fetch(url(blockId), {
       cache: 'no-store',
       credentials: 'same-origin',
-      headers: { 'x-sz-session': options.sessionId },
+      headers: { ...options.transport.headers },
     })
     const body = (await response.json().catch(() => null)) as {
       item?: Parameters<typeof remote>[0] | null
@@ -478,6 +543,12 @@ function canalEscola(
         settle(blockId, error)
         return
       }
+      const refused = error instanceof SchoolDraftHttpError ? REFUSALS.get(error.code) : undefined
+      if (refused !== undefined && error instanceof SchoolDraftHttpError) {
+        setState(blockId, 'error', refused, error.code)
+        settle(blockId, error)
+        return
+      }
       const network = !(error instanceof SchoolDraftHttpError) && error.name === 'TypeError'
       const retryable = network || (error instanceof SchoolDraftHttpError && error.status >= 500)
       if (retryable && entry.attempt < options.retryMs.length) {
@@ -665,16 +736,28 @@ export interface SchoolLessonDraftCloud extends KidsLessonDraftCloud {
 export function createSchoolLessonDraftCloud(
   options: SchoolLessonDraftOptions,
 ): SchoolLessonDraftCloud {
+  return createLessonDraftCloudOver(
+    tabletTransport(options.lessonId, options.sessionId),
+    (ferramenta) => options.marks?.[ferramenta] ?? sessionMarks(options.sessionId, ferramenta),
+    { ...options, fetch: options.fetch ?? ((input, init) => globalThis.fetch(input, init)) },
+  )
+}
+
+/** As três filas da aula sobre um transporte, com o coordenador de sempre. */
+function createLessonDraftCloudOver(
+  transport: DraftTransport,
+  marks: (ferramenta: Ferramenta) => SyncedMarks,
+  options: Pick<SchoolLessonDraftOptions, 'gzip' | 'gunzip' | 'idleMs' | 'retryMs'> & {
+    fetch: FetchLike
+  },
+): SchoolLessonDraftCloud {
   const shared = {
-    lessonId: options.lessonId,
-    sessionId: options.sessionId,
-    fetch: options.fetch ?? ((input, init) => globalThis.fetch(input, init)),
+    transport,
+    fetch: options.fetch,
     gzip: options.gzip ?? defaultGzip,
     gunzip: options.gunzip ?? defaultGunzip,
     retryMs: options.retryMs ?? RETRY_MS,
   }
-  const marks = (ferramenta: Ferramenta) =>
-    options.marks?.[ferramenta] ?? sessionMarks(options.sessionId, ferramenta)
   const channel = (ferramenta: Ferramenta) =>
     canalEscola(ferramenta, {
       ...shared,
@@ -720,6 +803,63 @@ export function schoolLessonDraftCloudFor(input: {
   let cloud = clouds.get(id)
   if (!cloud) {
     cloud = createSchoolLessonDraftCloud(input)
+    clouds.set(id, cloud)
+  }
+  return cloud
+}
+
+export interface SchoolOriginLessonDraftOptions
+  extends Omit<SchoolLessonDraftOptions, 'sessionId'> {
+  /** O perfil desta aba (`x-sz-viewer`): o BFF recusa se a sessão já é de outro perfil. */
+  viewerId: string
+}
+
+/**
+ * C3b (Sistema Zero Escola): o rascunho do Estúdio, do Pinta e do Molda dentro da aula EM CASA,
+ * para o perfil que a família assumiu da escola. O mesmo protocolo e o mesmo escritor canônico do
+ * tablet (C1): são os mesmos objetos, e o que a criança guardou no tablet abre aqui.
+ *
+ * - O BFF do Kids (`/api/aulas/:lessonId/rascunhos/:tool/:blockId`) confere a sessão do perfil e a
+ *   prova da página em toda chamada. O servidor decide quando esta nuvem vale
+ *   (`lessonDraftSource: 'canonical'` na leitura da aula); o navegador nunca escolhe.
+ * - As marcas de sincronia ficam no `localStorage` deste aparelho (como a nuvem de sempre), numa
+ *   chave própria: as revisões do escritor canônico não se misturam com as do V1.
+ */
+export function createSchoolOriginLessonDraftCloud(
+  options: SchoolOriginLessonDraftOptions,
+): SchoolLessonDraftCloud {
+  return createLessonDraftCloudOver(
+    homeTransport(options.lessonId, options.viewerId),
+    (ferramenta) =>
+      options.marks?.[ferramenta] ??
+      createStoredSyncedMarks(
+        `sz:creations-synced:canonical-lesson-${ferramenta}:${options.viewerId}`,
+      ),
+    { ...options, fetch: options.fetch ?? sessionFetch },
+  )
+}
+
+/**
+ * Uma nuvem por perfil e aula, fora do React (StrictMode e troca de página). Trocar de perfil ou de
+ * aula descarta a anterior (`dispose` sobe o pendente com teto e desliga).
+ */
+export function schoolOriginLessonDraftCloudFor(input: {
+  lessonId: string
+  viewerId: string
+}): SchoolLessonDraftCloud {
+  const KEY = Symbol.for('sz.kids.school-origin-lesson-drafts')
+  const store = globalThis as unknown as Record<symbol, Map<string, SchoolLessonDraftCloud>>
+  store[KEY] ??= new Map()
+  const clouds = store[KEY],
+    id = `${input.viewerId}:${input.lessonId}`
+  for (const [other, old] of clouds) {
+    if (other === id) continue
+    clouds.delete(other)
+    void old.dispose()
+  }
+  let cloud = clouds.get(id)
+  if (!cloud) {
+    cloud = createSchoolOriginLessonDraftCloud(input)
     clouds.set(id, cloud)
   }
   return cloud
