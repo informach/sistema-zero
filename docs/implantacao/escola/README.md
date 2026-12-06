@@ -3475,26 +3475,106 @@ cheia da conta. Não é decisão nova de produto: é o item 3 da passagem.
   o C2b: o desenho do Pinta já conclui no tablet e o teste ainda esperava o contrário. Corrigido.
 - **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as provas de navegador.
   Nenhuma tela nova, então nenhuma prova de navegador nova.
-- **Limites:**
+- **Limites** (atualizados pela revisão abaixo):
   - **O perfil da família no tablet.** Sem rascunho do Estúdio, do Pinta e do Molda no tablet até o
     corte global da fonte das criações (ou uma decisão de produto que permita ativar por perfil, com
     a conversão qualificada do histórico V1). Quiz, vídeo, partes e conclusão das aulas sem esses
-    editores seguem funcionando. A regra é pela origem (conta criadora presente): quando a fonte
-    global virar canônica, `schoolTabletLessonDrafts` precisa ler o modo da fonte.
-  - **O Progresso no Família do perfil assumido.** O resumo dos filhos (`GetChildrenStatsService`)
-    autoriza pela conta gravada na gamificação e na Jornada. O perfil de origem da escola grava com
-    a conta nula, então ainda não aparece no resumo, nem com o que faz em casa. A frase do filtro vale
-    para o perfil da família ligado à escola. Corrigir pede a guarda atual do Auth no leitor.
-  - **Ferramentas livres do perfil assumido.** Os gravadores V1 das criações (Estúdio livre, Pinta,
-    Molda) não conferem o marcador `creation_profile_origins`. Com uma vaga da família que cubra a
-    ferramenta, salvar cai na cerca do banco e volta 500 (nada é gravado). O gravador canônico das
-    ferramentas livres ainda não está montado.
+    editores seguem funcionando. Desde a revisão, a leitura da aula e o cartão da professora leem o
+    modo da fonte global: quando ela virar canônica, o editor abre para esse perfil sem outra mudança.
+  - **Os rascunhos e as ferramentas livres do perfil assumido, em casa.** Não existe gravador
+    canônico montado para a família em casa: o das ferramentas livres
+    (`NativeFreeCreationsService`) está preparado e sem rota, e o das aulas
+    (`NativeLessonCreationsService`) só tem o transporte do crachá. Os gravadores V1 (Estúdio livre,
+    Pinta, Molda e os rascunhos `lesson-*` de casa) recusam esse perfil com o código
+    `CREATION_PROFILE_SCHOOL_ORIGIN` (409), antes de gravar, e o editor diz "Com o perfil que veio
+    da escola, este trabalho ainda não fica guardado na conta. Ele continua guardado neste
+    aparelho.". Os rascunhos guardados no tablet também não aparecem em casa. Ligar os dois
+    gravadores canônicos para a família é trabalho do C5 (o aceite pede continuar nos mesmos ids e
+    arquivos) e precisa da revisão do corte.
   - **Consumidores ainda pela conta** (lista acima). Não abrem curso nem ferramenta (o curso e o
     `/members/access` já decidem pelo perfil), mas mostram o catálogo, a liga e as missões pela conta.
     A publicação do Estúdio livre no Hub passa também pelo degrau do mural, que já é do perfil.
-  - **Implantação.** Auth e Members juntos: um Auth antigo ainda manda só a conta para um perfil
-    assumido e pode gravar a Jornada na conta (o caso recusado acima). Nenhum dado de cliente existe
-    nesse estado (a frente Escola segue local).
+  - **Implantação.** Auth e Members juntos. Desde a revisão, um Auth antigo que mande só a conta para
+    um perfil já admitido pela escola recebe 409 e não grava nada. O caso sem nenhuma admissão antes
+    (nem crachá nem família) não deixa marca no Members: lá a recusa não tem como acontecer. Nenhum
+    dado de cliente existe nesse estado (a frente Escola segue local).
+  - **As Maestrias e o Auth.** Toda leitura das Maestrias Kids de um perfil pergunta a classificação
+    ao Auth (até 2 s), também para o perfil legado. Sem resposta, a tela mostra o aviso de
+    indisponível; o que já foi conquistado não some, mas não aparece até o Auth responder.
   - A tentativa da admissão chama o Members uma vez por job; o Auth reconfere conta, perfil e lease
     antes de marcar pronto, como antes.
   - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
+- **Revisão** (correções da revisão de código do C3 e das lacunas do relato):
+  - **Maestrias pela licença do perfil.** O perfil de alocação decide pela Jornada Kids coberta para
+    ele mesmo (`ProfileScopedAccessService.kidsJourney`, a mesma régua do curso), nunca pelo
+    `hasMasterKids` que a classificação sempre dava falso. O legado segue a conta. Prova:
+    `mastery` (17), com o serviço de classificação real e portas falsas.
+  - **Maestrias sem o Auth.** Escolha: indisponível tipado, sem cair na conta. A regra do desenho é
+    "autoridade indisponível responde indisponibilidade, sem conceder". A leitura responde 200 com
+    `accessUnavailable` e as duas telas do Kids mostram o aviso que já existia. O envio recusa com
+    `MASTERY_ACCESS_UNAVAILABLE` (409). A leitura da classificação no Auth também troca rede, prazo e
+    resposta torta por essa indisponibilidade. Provas: `mastery`,
+    `profile-commercial-origin-gateway` (1) e `maestrias-pages` (Kids, processo próprio).
+  - **A fila de admissão do Auth não para.** A origem é lida por job, depois do claim e fora da
+    transação dele. Origem que não abre marca só aquele job: ele espera com o motivo
+    `ORIGIN_UNAVAILABLE` e os outros seguem. Os ids usam `IdentityUuidSchema`, como o Members e a
+    borda. Provas: `profile-admission-worker` (11) e, no Postgres local em banco novo, o caso novo de
+    `tests/db/school-access.test.ts` (um job com o nascimento torto e outro com o id da escola fora
+    do RFC; sem a correção o ciclo inteiro caía).
+  - **O tablet lê o modo da fonte global.** `schoolTabletLessonDrafts` e
+    `familyProfileTabletCompletion` recebem o modo (`DrizzleCreationSourceModeReader`): `canonical`
+    abre o editor ao perfil da família. Provas: `school-lesson-sequence` (10), `school-teaching` (7) e
+    o modo lido no SQL real em `tests/db/school-origin-free-creations.test.ts`.
+  - **A rota da conta recusa o perfil da escola.** `/members/internal/kids-journey/admission`
+    responde 409 `PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN` para o perfil com registro canônico
+    institucional ou marcador `institutional`, antes de qualquer escrita. O worker do Auth trata
+    como "use a rota institucional" (`INSTITUTIONAL_ROUTE_REQUIRED`), nunca como pronto. Provas:
+    `kids-profile-admission` (11), `members-profile-journey-gateway` (7), `profile-admission-worker`
+    e o caso novo de `tests/db/institutional-family-admission.test.ts`.
+  - **O filtro do Progresso.** A frase vale para os dois perfis (ver a lacuna A). "Em casa" e "Na
+    escola" mudam a frase e mantêm o progresso embaixo. Provas: `school-screens` (12) e a prova de
+    navegador `minha-familia-escola-browser.mjs` acertada (o fixture empacota).
+  - **Lacuna A, o Progresso do Família.** A tela não usa `GetChildrenStatsService`: a rota
+    `/members/parents/children-stats` já vai por `GetGuardianChildrenStatsService`, perfil a perfil
+    pela guarda do Auth e com os fatos pela identidade guardada. A prova nova em banco real mostra o
+    perfil assumido (fatos sem conta) e o irmão legado lado a lado, o filho de outra família
+    recusado e a guarda sem leitura recusada. `GetChildrenStatsService` não é montado em nenhuma rota
+    nem job (só testes). O defeito real estava no resumo semanal por e-mail
+    (`DrizzleParentReportFactsReader`): ele conferia a geração com `NULL=NULL` e derrubava o resumo
+    da família inteira. Agora compara a proveniência inteira e a geração institucional. Provas:
+    `tests/db/guardian-progress-taken-profile.test.ts` (2) e o caso novo de
+    `tests/db/parent-report-facts.test.ts` (sem a correção, falhou).
+  - **Lacuna B, as ferramentas livres.** Decisão: o gravador canônico das ferramentas livres existe
+    (`NativeFreeCreationsService`, `learning_creations`), mas está preparado e sem rota: montar é o
+    corte da fonte, com revisão própria. Então os gravadores V1 recusam antes de gravar
+    (`assertLegacyCreationProfileOrigin` na reserva, na confirmação e no grafo do Pinta), com o
+    código tipado e o texto no editor. O perfil da família e o namespace adulto seguem iguais.
+    Provas: `tests/db/school-origin-free-creations.test.ts` (4, nada gravado na recusa; sem a
+    correção, a cerca do banco respondia), `c3-review-error-codes` (2) e member-shell
+    `school-profile-cloud-text` (1).
+  - Provas locais da revisão, um arquivo por vez (cada prova nova falhou sem a correção):
+    - auth: `profile-admission-worker` (11), `members-profile-journey-gateway` (7) e
+      `profile-creation-admission` (4); no Postgres local, banco novo em cada arquivo,
+      `tests/db/school-access.test.ts` (27 de 27) e `profile-admission.repository` (20 de 20);
+    - members: `mastery` (17), `profile-scoped-access` (2), `mastery-routes` (2),
+      `profile-commercial-origin-gateway` (1), `c3-review-error-codes` (2), `kids-profile-admission`
+      (11), `school-lesson-sequence` (10), `school-teaching` (7), `school-e6` (18),
+      `learning-execution-window` (6), `school-learning-admission` (2), `guardian-children-stats` (5)
+      e `children-stats` (9);
+    - members no Postgres local, banco novo em cada arquivo: `school-origin-free-creations` (4 de 4),
+      `guardian-progress-taken-profile` (2 de 2), `parent-report-facts` (5 de 5),
+      `institutional-family-admission` (6 de 6), `school-learning-admission` (2),
+      `school-lesson-player` (5), `school-legacy-creation-fence` (3), `canonical-learner-admission`
+      (14), `pinta-causal` (23), `kids-journey.repository` (47), `school-lesson-creations` (5) e
+      `school-lesson-c2b` (4);
+    - member-shell: `school-profile-cloud-text` (1), `studio-cloud-transport` (6),
+      `pinta-causal-cloud` (4) e `pinta-focal-account` (1);
+    - Kids: `maestrias-pages` (1, processo próprio), `copy-sem-travessao` (3), `copy-vocabulario` (7)
+      e `copy-sem-ia` (3);
+    - Família: `school-screens` (12) e o fixture de `minha-familia-escola-browser.mjs` empacotado com
+      o mesmo `bun build` da prova;
+    - Biome nos arquivos mexidos.
+  - **Achado na conferência.** `members/tests/unit/parent-report.test.ts` tem 4 de 9 casos vermelhos
+    já no `dd11678379`, sem estas mudanças. É a prova do serviço semanal V1
+    (`SendParentReportsService` com `GetChildrenStatsService`), que não está montado. Não foi mexido.
+  - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador ficam com o CI.

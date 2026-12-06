@@ -179,11 +179,24 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
      Prova SQL real em `members/tests/db/institutional-family-admission.test.ts` e no caso C3 de
      `auth/tests/db/school-access.test.ts`. Detalhes e limites na seção C3 de
      `docs/implantacao/escola/README.md`.
-   - **Ainda em aberto deste item (limites do C3):** o resumo do Progresso no Família ainda autoriza
-     pela conta gravada (o perfil assumido não aparece); os gravadores V1 das ferramentas livres não
-     conferem o marcador de origem (500 sem gravar); catálogo, missões e Zappy, liga e ranking, oficina
-     ao vivo, equipe do Pensa, publicação do Estúdio livre no Hub e o público dos recados ainda leem a
-     conta. O rascunho no tablet do perfil da família espera o corte global da fonte das criações.
+   - **Revisão do C3 (05/12):** a fila de admissão do Auth lê a origem por job, fora da transação do
+     claim (um job torto espera sozinho com `ORIGIN_UNAVAILABLE`); a rota da conta do Members recusa
+     o perfil da escola com 409 `PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN` antes de gravar e o Auth
+     nunca trata isso como pronto; as Maestrias do perfil de alocação decidem pela Jornada coberta
+     para o próprio perfil e, sem o Auth, respondem indisponível (sem cair na conta); o tablet e o
+     cartão da professora leem o modo da fonte global das criações. O Progresso do Família já lia o
+     perfil assumido pela guarda do Auth (prova SQL nova); o defeito real era o resumo semanal por
+     e-mail, corrigido. Os gravadores V1 recusam o perfil assumido com
+     `CREATION_PROFILE_SCHOOL_ORIGIN` (409) antes de gravar, com o texto no editor. Detalhes na
+     "Revisão" da seção C3 de `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C3 e da revisão):** não há gravador canônico montado
+     para a família em casa, nem das ferramentas livres (`NativeFreeCreationsService`, preparado e
+     sem rota) nem dos rascunhos da aula (`NativeLessonCreationsService`, só o transporte do
+     crachá). O perfil assumido não guarda em casa o Estúdio, o Pinta e o Molda (livres e da aula) e
+     não vê em casa os rascunhos guardados no tablet: é pré-requisito do aceite do C5 ("continuar nos
+     mesmos ids e arquivos"). Catálogo, missões e Zappy, liga e ranking, oficina ao vivo, equipe do
+     Pensa, publicação do Estúdio livre no Hub e o público dos recados ainda leem a conta. O rascunho
+     no tablet do perfil da família espera o corte global da fonte das criações.
 4. **Implementar o S03.** Fonte privada atual Auth + Institutions para escola/turma/aluno/equipe;
    professor limitado às turmas atribuídas, coordenação/gestão conforme sua função. Claims e
    projeção velha não substituem essa fonte. Aprovação prende revisão/hash específicos do jogo;
