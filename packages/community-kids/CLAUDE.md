@@ -11,12 +11,23 @@ parser do member-shell descarta o bloco e a aula fica sem o editor (CI 476267039
 BFF falso; o caso da página em `school-origin-lesson-player.test.tsx` confere o mesmo GET com as duas
 provas da sessão. Detalhes: `docs/implantacao/escola/README.md`, seção C5.
 
+## Python e Pro no mural da escola (06/12/2026, lote D2)
+
+O K5 usa o player do member-shell (`SchoolWallPlayer`) com o `runtime`: o Python pede o ambiente a
+`/api/escola/mural/:postId/ambiente` e o Pro o artefato a `/pro` (atalhos do
+`shell.routes.schoolWallRuntime`/`schoolWallPro`), com a sessão do crachá como identidade da
+página. `schoolLessonSendsToWall` vale para Clássico, Python e Pro e recusa o bloco com a extensão em
+construção (o Multiplayer escondido); a frase de `SCHOOL_WALL_UNRELEASED_EXTENSION` é a do core.
+Provas: `school-mural`, `school-wall-lesson`, `school-lesson-player` e os passos novos de
+`tests/escola-mural-browser.mjs`. Detalhes: README da Escola, seção D2.
+
 ## O mural da escola no tablet (06/12/2026, lote C4)
 
 Revisão final: o K3 diz "Os colegas da escola só veem o jogo depois que você mandar para o mural da
 escola e a professora aprovar." só quando a aula tem um jogo que vai ao mural
 (`lib/school-wall-lesson.ts`, `schoolLessonSendsToWall`, a régua do botão do bloco do Estúdio: vitrine
-ligada, blocos ou JavaScript, perfil da escola). Prova: `school-activity` e `school-wall-lesson`.
+ligada, perfil da escola; desde o D2 também Python e Pro). Prova: `school-activity` e
+`school-wall-lesson`.
 
 K5 (`components/escola/school-mural-view.tsx`): Todos, Minha turma e Meus, jogar (o projeto do BFF,
 pela régua do host) e tirar o envio. Revisão do C4: "Ver mais" com o cursor (a página vazia com

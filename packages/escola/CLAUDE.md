@@ -34,6 +34,14 @@ escolas decide o que cada um faz). Página `app/(escola)/oficinas/page.tsx`, vis
 - Testes: `tests/oficinas-tela.test.tsx`, `tests/school-workshops-view.test.ts` e o bloco E-9 de
   `tests/escola-bff.test.ts`.
 
+## Python e Pro no mural da turma (lote D2, 06/12/2026)
+
+Jogar devolve `version` e `viewerId` (a pessoa da equipe); o `SchoolWallPlayer` do member-shell
+recebe o `runtime` e pede o ambiente Python a `api/escola/mural/[postId]/ambiente` e o Pro a
+`.../pro` (`createWallRuntime` em `server/school-wall-play.ts`, sobre os mesmos auxiliares do
+member-shell). O envio é confirmado de novo e os bytes conferidos em cada pedido. Provas:
+`mural-telas`, `professor-bff` e os passos novos de `tests/mural-turma-browser.mjs`.
+
 ## O mural da turma (lote C4, 06/12/2026)
 
 P2 ganha a aba "Mural da turma · N" (`?parte=mural`, `components/screens/mural-turma.tsx` e
