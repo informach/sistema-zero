@@ -43,8 +43,13 @@ volta em `excluded`. Formatos: presencial e sala de aula online até 40, grupo g
   borda), com `qualifySchoolEducator(['assist'])` a cada pedido; sem a delegação ou sem o encontro,
   nada chega ao serviço. O serviço do workspace segue o mesmo (escopo `assist` da turma). A ajuda que
   a criança pede vai a quem está na turma (`teacherIds`), como nas oficinas oficiais.
-- ⚠️ Ainda não: a ajuda visível ao responsável na turma da escola, a medição de 40 conexões (E-10)
-  e as telas do app Escola (E-9).
+- ⚠️ Ainda não: a ajuda visível ao responsável na turma da escola.
+
+**E-10, a carga de 40 (06/12/2026):** `tests/unit/live-school-classroom-load.test.ts` prova no serviço
+a sala de aula online com 40 alunos: entram juntos, a professora vê os 40, cada aluno só a si, a
+primeira rodada de batimentos grava a ocorrência 40 vezes e as seguintes só a presença (nenhuma
+releitura da turma). ⚠️ Não é a medição de 40 conexões reais (rede da escola, SFU, aparelhos,
+salvamentos simultâneos no workspace): essa fica para a homologação, com tablet físico e sala real.
 
 Testes:
 `tests/unit/live-school-workshop.test.ts`, `tests/integration/school-workshops-routes.test.ts` e o
