@@ -74,7 +74,12 @@ com a janela original limitada pelo JWT, e responde `private, no-store`.
   chave dos pais vale para a equipe dentro do perfil). Mute/ban pedem `subject` qualificado.
 - **Mostra adulta:** o `ShowcaseService` qualifica o ator (`qualifyActor`, composição) antes do
   `canInteractChannel`; sem isso toda publicação adulta em Mostra `community_gated` dava 403.
-  `POST /hub/internal/adult-community-access` não tem sessão: numa Mostra fechada responde `false`.
+  `POST /hub/internal/adult-community-access` (achado 3, corrigido em 06/12/2026): o Members manda
+  junto `learningActor`, a sessão da conta adulta que ele recebeu
+  (`NativeOwnGamificationService.community`). O Hub confere a forma, a conta e a sessão de agora
+  (`qualifyActor`), e a licença da Mostra `community_gated` decide. Sem a sessão, ou com a de outra
+  conta, uma Mostra fechada continua respondendo `false`. As missões adultas de publicar voltam a
+  aparecer para quem tem o Mural pleno.
 
 ## Histórico de denúncias protegido (03/12/2026)
 

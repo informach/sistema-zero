@@ -11,6 +11,10 @@ import {
   parseInstitutionWallSlug,
   type WallKind,
 } from '@sistemazero/core/institutions'
+import {
+  type LearningDeliveryActor,
+  LearningDeliveryActorSchema,
+} from '@sistemazero/core/learning-identity'
 import { StudioPublicProjectMetadataSchema } from '@sistemazero/core/studio/public-metadata'
 import {
   AccessUnavailableError,
@@ -624,9 +628,31 @@ export class ShowcaseService {
       throw new PostingNotAllowedError('Entre na sessão de estudo para compartilhar esta aula.')
   }
 
-  async adultCommunityAvailable(userId: string, accountId: string): Promise<boolean> {
+  /**
+   * A Mostra adulta está aberta para a conta? (consulta S2S do Members, para as missões de publicar.)
+   * Com `learningActor` (a sessão da conta adulta que o Members recebeu), o ator é qualificado como
+   * nas rotas de publicar, e a licença da Mostra `community_gated` é resolvida de verdade. Sem ele,
+   * ou com outra conta, uma Mostra fechada responde `false` (achado 3 do Hub).
+   */
+  async adultCommunityAvailable(
+    userId: string,
+    accountId: string,
+    learningActor?: unknown,
+  ): Promise<boolean> {
     if (userId !== accountId) return false
+    let session: LearningDeliveryActor | undefined
+    if (learningActor !== undefined) {
+      const parsed = LearningDeliveryActorSchema.safeParse(learningActor)
+      if (
+        !parsed.success ||
+        parsed.data.kind !== 'adult_account' ||
+        parsed.data.accountId !== accountId
+      )
+        return false
+      session = parsed.data
+    }
     const actor: Actor = {
+      ...(session ? { learningActor: session } : {}),
       userId,
       accountId,
       displayName: 'Criador',

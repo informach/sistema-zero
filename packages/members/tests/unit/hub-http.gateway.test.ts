@@ -45,4 +45,46 @@ describe('createHubHttpGateway', () => {
       },
     ])
   })
+
+  test('a consulta da Mostra adulta leva a sessão da conta no corpo assinado (achado 3 do Hub)', async () => {
+    const pedidos: { body: string; signature: string | null }[] = []
+    const hub = createHubHttpGateway({
+      baseUrl: 'http://hub.internal:3010',
+      hmacSecret: SECRET,
+      fetchImpl: async (_url, init) => {
+        pedidos.push({
+          body: String(init?.body),
+          signature: new Headers(init?.headers).get('x-signature'),
+        })
+        return new Response(JSON.stringify({ audience: 'adult', available: true }))
+      },
+    })
+    const conta = '00000000-0000-4000-8000-000000000001'
+    const sessao = {
+      kind: 'adult_account' as const,
+      accountId: conta,
+      sessionId: '00000000-0000-4000-8000-000000000002',
+      sessionExpiresAt: '2099-01-01T00:00:00.000Z',
+    }
+    expect(await hub.canUseAdultShowcase?.(conta, conta, undefined, sessao)).toBe(true)
+    expect(await hub.canUseAdultShowcase?.(conta, conta)).toBe(true)
+    expect(JSON.parse(pedidos[0]?.body ?? '{}')).toEqual({
+      userId: conta,
+      accountId: conta,
+      learningActor: sessao,
+    })
+    expect(JSON.parse(pedidos[1]?.body ?? '{}')).toEqual({ userId: conta, accountId: conta })
+    const verificada = verifyHmacSignature({
+      secret: SECRET,
+      body: canonicalHmacMessage({
+        method: 'POST',
+        path: '/hub/internal/adult-community-access',
+        body: pedidos[0]?.body ?? '',
+      }),
+      signatureHeader: pedidos[0]?.signature ?? undefined,
+      nowSeconds: Math.floor(Date.now() / 1000),
+      toleranceSeconds: 300,
+    })
+    expect(verificada.valid).toBe(true)
+  })
 })

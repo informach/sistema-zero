@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
+import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import { buildApp, jsonRequest, publishStudioRequest, studentHeaders } from '../helpers'
 
@@ -169,4 +170,43 @@ test('presente adulto: publica durante o Mural pleno; depois dos 7 dias o jogo f
     }),
   )
   expect(await play.json()).toMatchObject({ visible: true, audience: 'adult' })
+})
+
+test('achado 3: a consulta S2S da Mostra adulta fechada resolve a licença com a sessão da conta', async () => {
+  const ctx = await setup()
+  const conta = randomUUID()
+  const path = '/hub/internal/adult-community-access'
+  const sessao = (accountId: string) => ({
+    kind: 'adult_account',
+    accountId,
+    sessionId: '90000000-0000-4000-8000-000000000003',
+    sessionExpiresAt: '2099-01-01T00:00:00.000Z',
+  })
+  const ask = async (payload: Record<string, unknown>) => {
+    const body = JSON.stringify({ userId: conta, accountId: conta, ...payload })
+    const ts = Math.floor(Date.now() / 1000)
+    const signature = signHmac(
+      'test-gateway-hmac-secret-0001',
+      canonicalHmacMessage({ method: 'POST', path, body }),
+      ts,
+    )
+    const res = await ctx.app.handle(
+      new Request(`http://localhost${path}`, {
+        method: 'POST',
+        body,
+        headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
+      }),
+    )
+    return ((await res.json()) as { available: boolean }).available
+  }
+  ctx.members.communitiesByUser.set(conta, new Set([ADULT_FULL]))
+  // Sem a sessão, a Mostra fechada não abre (como antes); com ela, a licença da conta decide.
+  expect(await ask({})).toBe(false)
+  expect(await ask({ learningActor: sessao(conta) })).toBe(true)
+  // A sessão de outra conta, ou fora da forma, não abre.
+  expect(await ask({ learningActor: sessao(randomUUID()) })).toBe(false)
+  expect(await ask({ learningActor: { kind: 'adult_account', accountId: conta } })).toBe(false)
+  // Só a visita adulta (sem o pleno) não publica.
+  ctx.members.communitiesByUser.set(conta, new Set([ADULT_VISITOR]))
+  expect(await ask({ learningActor: sessao(conta) })).toBe(false)
 })
