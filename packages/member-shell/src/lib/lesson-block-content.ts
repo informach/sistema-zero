@@ -1,6 +1,8 @@
 import { type CommerceBlock, CommerceBlockSchema } from '@sistemazero/core/commerce'
 import { isCertificateSignatureRole } from '@sistemazero/core/course/certificate'
 import { isMoldaLessonBlock } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
+import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 
 import type { Project } from '@sistemazero/studio'
 import type {
@@ -66,7 +68,20 @@ function optionalStringArray(record: Record<string, unknown>, key: string): bool
   return record[key] === undefined || isStringArray(record[key])
 }
 
+/**
+ * O projeto Python do Estúdio é o documento da versão 3 do core (o `main.py` do clássico ou a árvore
+ * do Pro), sem os três arquivos do JavaScript. Sem este ramo, o bloco do Estúdio com Python sumia
+ * da aula em silêncio (o parser devolvia `null`). O documento inteiro passa pela régua do core, a
+ * mesma do Members.
+ */
+function isPythonProjectDocument(value: Record<string, unknown>): boolean {
+  return (
+    value.programmingLanguage === 'python' && StudioProjectDocumentSchema.safeParse(value).success
+  )
+}
+
 function isProject(value: unknown): value is Project {
+  if (isRecord(value) && isPythonProjectDocument(value)) return true
   if (!isRecord(value) || !isRecord(value.files)) return false
   if (
     typeof value.id !== 'string' ||
@@ -272,10 +287,21 @@ function isStudioBlock(value: unknown): value is StudioBlock {
  * ⚠️ O `initialAsset` é validado só na FORMA MÍNIMA (objeto com `id`/`name`/`kind` texto): o
  * formato interno do desenho é do Pinta, que o sanea ao abrir, e reimplementá-lo aqui daria uma
  * segunda régua para manter em dia — a primeira que drifasse faria o bloco SUMIR da aula.
+ *
+ * O modelo completo da professora (`pinta-lesson-model`, a forma que o Admin publica desde 30/11)
+ * passa pela régua do core (`PintaLessonModelSchema`), a mesma do Members e do manifesto, e só
+ * fora da galeria. Antes o modelo não tinha `id`/`name` no topo e o bloco sumia da aula.
  */
 function isPintaBlock(value: unknown): value is PintaBlock {
   if (!isRecord(value) || value.kind !== 'pinta' || !isRecord(value.initialAsset)) return false
   const asset = value.initialAsset
+  if (asset.kind === 'pinta-lesson-model')
+    return (
+      value.gallery === undefined &&
+      PintaLessonModelSchema.safeParse(asset).success &&
+      optionalStringArray(value, 'allowTools') &&
+      optionalString(value, 'chain')
+    )
   if (
     typeof asset.id !== 'string' ||
     typeof asset.name !== 'string' ||
