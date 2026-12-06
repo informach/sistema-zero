@@ -1,15 +1,18 @@
+import { isTeamRole } from '@sistemazero/core/identity'
 import {
   type LearnerLegacyAccessOriginV2Request,
   LearnerLegacyAccessOriginV2RequestSchema,
   type LearnerLegacyAccessOriginV2Scope,
   LearnerLegacyAccessOriginV2ScopeSchema,
 } from '@sistemazero/core/learning-identity/legacy-access-origin-v2'
-import { sql } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import type { LearnerLegacyAccessOriginV2Repository } from '../../../domain/ports/learner-legacy-access-origin-v2.port'
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readLearnerLegacyOriginContext } from './learner-legacy-access-origin-context'
 import { readLegacyPrivateRegistration } from './learner-legacy-origin-facts'
+import { users } from './schema'
 
 /** Financial provenance only. Global Auth account fences apply to the private current actor; not to a family's historical payer. */
 export class DrizzleLearnerLegacyAccessOriginV2Repository
@@ -70,6 +73,15 @@ export class DrizzleLearnerLegacyAccessOriginV2Repository
             if (qualified)
               financialOrigin = { kind: 'legacy_private', accountId: request.actor.userId }
           }
+          await beforeRead()
+          const [account] =
+            facts && request.includeTeamAccess === true
+              ? await tx
+                  .select({ id: users.id, role: users.role, version: users.version })
+                  .from(users)
+                  .where(and(eq(users.id, request.actor.userId), activeAccountPredicate()))
+                  .limit(1)
+              : []
           assertCurrent()
           return LearnerLegacyAccessOriginV2ScopeSchema.parse(
             facts && financialOrigin
@@ -80,6 +92,15 @@ export class DrizzleLearnerLegacyAccessOriginV2Repository
                   authorizationVersion: facts.authorizationVersion,
                   family: facts.family,
                   financialOrigin,
+                  ...(request.includeTeamAccess === true && account && isTeamRole(account.role)
+                    ? {
+                        teamAccess: {
+                          accountId: account.id,
+                          role: account.role,
+                          userVersion: account.version,
+                        },
+                      }
+                    : {}),
                   checkedAt: new Date(started).toISOString(),
                   validUntil: new Date(deadline).toISOString(),
                 }

@@ -154,6 +154,31 @@ function fixture() {
     service: () => new LearnerLegacyRecordedAccessService(deps),
   }
 }
+test('admin factual na Study acessa curso e coleção sem matrícula, conservando o perfil e a janela', async () => {
+  const f = fixture()
+  const read = f.deps.origin.read
+  f.deps.origin.read = async (request) => {
+    const proof = await read(request)
+    return proof.state === 'resolved'
+      ? { ...proof, teamAccess: { accountId: f.authorizer, role: 'admin', userVersion: 2 } }
+      : proof
+  }
+  f.deps.entitlements.findActiveForCourse = async () => null
+  f.deps.entitlements.listActiveByUser = async () => []
+  f.deps.entitlements.findById = async () => null
+  const result = await f.service().read(f.context, f.course)
+  expect(result.context).toMatchObject({
+    kind: 'learner_profile',
+    scope: { identity: { profileId: f.profileId } },
+  })
+  expect(result.entitlement.expiresAt).toBeNull()
+  expect(result.context.executionWindow?.validUntil).toBe(new Date(f.base + 1000).toISOString())
+  const collection = await f.service().collection(f.context)
+  expect(collection.active.some((item) => item.accessType === 'all_kids_courses')).toBe(true)
+  await collection.verify(collection.active)
+  expect(f.owners).toHaveLength(0)
+})
+
 test('criador A, Study B e titular V1 C distintos preservam matrícula verdadeira e fatos do perfil, sem novo direito', async () => {
   const f = fixture(),
     result = await f.service().read(f.context, f.course)
@@ -167,6 +192,30 @@ test('criador A, Study B e titular V1 C distintos preservam matrícula verdadeir
       f.creator === f.financialOwner ||
       f.authorizer === f.financialOwner,
   ).toBe(false)
+})
+
+test('papel do pagador, ator trocado e prova vencida não concedem acesso de equipe', async () => {
+  for (const invalid of ['payer', 'expired'] as const) {
+    const f = fixture()
+    const read = f.deps.origin.read
+    f.deps.origin.read = async (request) => {
+      const proof = await read(request)
+      if (invalid === 'expired') f.advance(2001)
+      return proof.state === 'resolved'
+        ? {
+            ...proof,
+            teamAccess: {
+              accountId: invalid === 'payer' ? f.financialOwner : f.authorizer,
+              role: 'admin',
+              userVersion: 2,
+            },
+          }
+        : proof
+    }
+    await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
+      LearningIdentityUnavailableError,
+    )
+  }
 })
 test('família/origem nula conhecida não assume criador nem autorizador como matrícula', async () => {
   for (const field of ['family', 'owner'] as const) {
