@@ -722,6 +722,22 @@ test('saved-factory room restarts revoke old transports and retain exactly four 
       enter('entre-ciclos')
       if (cycle % 10 === 0) report('ROOM_RESTART_PROGRESS')
     } catch (error) {
+      // Uma asserção que vence o próprio prazo deixa a página viva: registra a fase e o erro que a
+      // fixture mostra e os fatos da sala agora, com prazo curto. No prazo do teste, fica indisponível.
+      const live = await page
+        .locator('[role="status"]')
+        .first()
+        .evaluate(
+          (element) => ({ phase: element.getAttribute('data-phase'), text: element.textContent }),
+          undefined,
+          { timeout: 2_000 },
+        )
+        .catch(() => 'indisponível')
+      const room = await page
+        .getByLabel('Dados públicos da prova')
+        .textContent({ timeout: 2_000 })
+        .catch(() => 'indisponível')
+      console.log('ROOM_RESTART_LIVE', JSON.stringify({ cycle, live, room }))
       report('ROOM_RESTART_FAILURE')
       throw new Error(`Recomeço ${cycle} (${progress.phase}): ${String(error).slice(0, 240)}`)
     }
