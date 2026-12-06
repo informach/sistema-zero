@@ -1,11 +1,11 @@
 # CLAUDE.md — @sistemazero/members
 
-## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290 preparadas)
+## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
 
-> ⚠️ As migrations ainda NÃO foram geradas: o esquema da 0289 (`creation_subject_erasures` e
-> `learner_profile_erasure_fences`) está no Drizzle (`creation-subject-erasure.schema.ts`) e o texto
-> da custom 0290 em `drizzle-pending/0290.sql`. A geração (`db:generate`) espera a liberação da
-> publicação da Família.
+> Migrations geradas em cima da 0288 da Família: `0289_creation_subject_erasures` (gerada pelo
+> drizzle-kit: `creation_subject_erasures` e `learner_profile_erasure_fences`, esquema em
+> `creation-subject-erasure.schema.ts`) e `0290_creation_subject_erasure_fences` (custom: o
+> auxiliar `creation_subject_erasure_open` e as cinco cercas reescritas).
 
 - **Função:** `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql, { now?, accountIds? })`, em
   `infrastructure/persistence/drizzle/creation-subject-erasure.ts` (ao lado do `user-data-purge`).
@@ -114,8 +114,10 @@
   `erasedAt`.
 - **Testes:** `tests/unit/creation-subject-erasure.test.ts` (prefixos, cercas, ordem dos comandos,
   versão da fila e a cerca do construtor, num banco de mentira) e
-  `tests/unit/creation-subject-erasure-fences.test.ts`. A prova no banco real entra junto com as
-  migrations geradas.
+  `tests/unit/creation-subject-erasure-fences.test.ts`. No banco real (opt-in
+  `ACCESS_RIGHTS_TEST_DATABASE_URL`, todas as migrations): `tests/db/creation-subject-erasure.test.ts`
+  (perfil com o UUID da conta, adulto e irmão; recusas sem cerca; perfil só legado com a cerca nova;
+  construtor recusando; fonte pausada e repetição; fila com a versão da lista).
 
 ## Gravação das turmas online da escola (06/12/2026, oficinas da escola E-8)
 

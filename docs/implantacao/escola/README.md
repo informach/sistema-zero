@@ -4789,12 +4789,11 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   - Os gravadores do armazenamento antigo ainda não leem as cercas do perfil, só a da conta. Eles
     estão espalhados em vários módulos; o ponto único seria o gatilho da 0285. Fica para um lote
     posterior.
-- **Migrations (preparadas, ainda não geradas).** Members 0289 (vai ser gerada a partir do esquema
-  do Drizzle: a tabela `creation_subject_erasures`, com autorização, prefixos com CHECK, recibo, fila
-  e versão da lista, e a cerca `learner_profile_erasure_fences (profile_id, operation_id,
-  fenced_at)`) e 0290 (custom; o texto está em `packages/members/drizzle-pending/0290.sql`: as
-  cinco cercas de permanência aceitam o DELETE do sujeito cujo apagamento a mesma transação gravou; o
-  resto fica igual à 0220). A geração espera a publicação da Família.
+- **Migrations.** Members `0289_creation_subject_erasures` (gerada pelo drizzle-kit em cima da 0288 da
+  Família: a tabela `creation_subject_erasures`, com autorização, prefixos com CHECK, recibo, fila e
+  versão da lista, e a cerca `learner_profile_erasure_fences (profile_id, operation_id, fenced_at)`)
+  e `0290_creation_subject_erasure_fences` (custom: as cinco cercas de permanência aceitam o DELETE do
+  sujeito cujo apagamento a mesma transação gravou; o resto fica igual à 0220).
 - **Testes.** `creation-subject-erasure` (26: prefixos tirados das funções de chave, as cercas
   exigidas, o perfil só legado com a cerca nova, o caso do UUID igual e o estreitamento numa
   repetição, a ordem das travas, o registro antes de apagar, o V1 pendente fora do `legacy` e a
@@ -4803,3 +4802,13 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   (2), `creation-cleanup-routes` do Members (8: a versão chega ao serviço), `learner-removal-coverage`
   (1) e, no member-shell, `creation-cleanup-routes` (23: só os prefixos do sujeito, a versão de volta,
   aviso velho sem falha, sem finalizar a conta).
+- **No Postgres real** (as migrations reais, 0289 e 0290 incluídas): `tests/db/creation-subject-erasure`
+  (5: o perfil com o UUID da conta perde só as linhas dele, e o adulto e o irmão ficam, com âncoras,
+  marcador e varredura estreita; repetir não muda nada; sem a linha de apagamento as cercas recusam;
+  perfil sem cerca, perfil só legado sem a cerca e adulto aberto são recusados; o perfil só legado
+  com a cerca sai sem conta criadora e o construtor recusa; a fonte pausada deixa o V1 pendente e a
+  repetição no legado termina; a fila fecha com a mesma versão depois de um novo claim e sobe a versão
+  com lista nova). Também passaram `adult-removal-peer` (14), `adult-removal-native-inventory` (7),
+  `user-data-purge` (4), `creation-cleanup.repository` (2), `journal-historical-lineage` (5),
+  `creation-protocol-subjects` (4), `school-legacy-creation-fence` (3) e
+  `canonical-object-retirement` (10).

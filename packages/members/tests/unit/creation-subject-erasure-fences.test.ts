@@ -18,8 +18,8 @@ const MIGRATIONS = path.join(
   import.meta.dir,
   '../../src/infrastructure/persistence/drizzle/migrations',
 )
-/** O texto preparado da 0290 (vai para a migration gerada com `--custom` depois do portão). */
-const FENCES_0290 = path.join(import.meta.dir, '../../drizzle-pending/0290.sql')
+/** A custom 0290, gerada com `db:generate --custom` e preenchida com o texto revisado. */
+const FENCES_0290 = path.join(MIGRATIONS, '0290_creation_subject_erasure_fences.sql')
 const FENCES = [
   'pinta_graph_individual_write',
   'pinta_palette_write_fence',
