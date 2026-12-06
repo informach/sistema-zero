@@ -4,6 +4,17 @@ import { bindInitialProjectSymbolNames } from '../../check/initialProjectSymbols
 import { SZIRV2Schema } from '../../ir/schema'
 import { evaluateStudioProjectStructure } from '../projectCheckAuthoring'
 
+const sprite = (actor: string, ids: boolean) => ({
+  type: 'g2d:createImageSprite',
+  ...(ids ? { __id: 'actor' } : {}),
+  varName: actor,
+  image: 'personagem',
+  x: 10,
+  y: 20,
+  w: 32,
+  h: 32,
+})
+
 function fixture(actor: string, memory: string, ids = true) {
   const source = {
     ir: {
@@ -14,16 +25,7 @@ function fixture(actor: string, memory: string, ids = true) {
       behavior: {
         molds: [],
         start: [
-          {
-            type: 'g2d:createImageSprite',
-            ...(ids ? { __id: 'actor' } : {}),
-            varName: actor,
-            image: 'personagem',
-            x: 10,
-            y: 20,
-            w: 32,
-            h: 32,
-          },
+          sprite(actor, ids),
           {
             type: 'var',
             ...(ids ? { __id: 'memory' } : {}),
@@ -67,6 +69,12 @@ function fixture(actor: string, memory: string, ids = true) {
   return source
 }
 
+function firstBlock(project: ReturnType<typeof fixture>) {
+  const frame = project.blocksState.blocks.blocks[0]
+  if (!frame) throw new Error('Fixture frame missing')
+  return frame.inputs.CHILDREN.block
+}
+
 const imageRule: SectionStructureRule = {
   type: 'usesBlock',
   blockType: 'sz_g2d_set_image',
@@ -80,7 +88,7 @@ test('a block reference follows the renamed model while an equal image name stay
   expect(evaluateStudioProjectStructure(imageRule, initial, initial)).toBe(true)
   expect(evaluateStudioProjectStructure(imageRule, actual, initial)).toBe(true)
   expect(JSON.stringify({ initial, actual, imageRule })).toBe(before)
-  actual.blocksState.blocks.blocks[0]!.inputs.CHILDREN.block.fields.IMAGE = 'herói'
+  firstBlock(actual).fields.IMAGE = 'herói'
   expect(evaluateStudioProjectStructure(imageRule, actual, initial)).toBe(false)
 })
 
@@ -98,15 +106,14 @@ test('recursive sockets and later siblings keep the same variable binding', () =
     },
   }
   expect(evaluateStudioProjectStructure(rule, actual, initial)).toBe(true)
-  actual.blocksState.blocks
-    .blocks[0]!.inputs.CHILDREN.block.next.block.inputs.VALUE.block.fields.NAME = 'outra'
+  firstBlock(actual).next.block.inputs.VALUE.block.fields.NAME = 'outra'
   expect(evaluateStudioProjectStructure(rule, actual, initial)).toBe(false)
 })
 
 test('field options and complete alternatives resolve only reference fields', () => {
   const initial = fixture('personagem', 'temChave')
   const actual = fixture('herói', 'possoAbrir')
-  for (const rule of [
+  const rules: SectionStructureRule[] = [
     {
       type: 'usesBlock',
       blockType: 'sz_g2d_set_image',
@@ -117,8 +124,8 @@ test('field options and complete alternatives resolve only reference fields', ()
       blockType: 'sz_g2d_set_image',
       fieldAlternatives: [{ SPRITE: 'personagem', IMAGE: 'personagem' }],
     },
-  ] as const)
-    expect(evaluateStudioProjectStructure(rule, actual, initial)).toBe(true)
+  ]
+  for (const rule of rules) expect(evaluateStudioProjectStructure(rule, actual, initial)).toBe(true)
 })
 
 test('recreating equivalent declarations with new IDs does not prescribe model node IDs', () => {
@@ -133,7 +140,8 @@ test('recreating equivalent declarations with new IDs does not prescribe model n
 test('ambiguous equivalent declarations are inconclusive instead of prescribing the old spelling', () => {
   const initial = fixture('personagem', 'temChave', false)
   const actual = fixture('herói', 'possoAbrir', false)
-  actual.ir.behavior.start.push({ ...actual.ir.behavior.start[0]!, varName: 'outro' })
+  actual.ir.behavior.start.push(sprite('outro', false))
+  expect(SZIRV2Schema.safeParse(actual.ir).success).toBe(true)
   const before = JSON.stringify(actual)
   expect(() => bindInitialProjectSymbolNames(actual, initial).variable('personagem')).toThrow()
   expect(JSON.stringify(actual)).toBe(before)

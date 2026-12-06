@@ -27,6 +27,7 @@ import { SOM_BLOCKS } from './blocks/som'
 import { SVG_BLOCKS } from './blocks/svg'
 import type { BlockDefinition, BlockPlacement } from './blocks/types'
 import { isExtensionAreaFrame } from './extensionAreas'
+import { GROUP_DECL_BLOCKS, SPRITE_DECL_BLOCKS } from './fields/declaringBlocks'
 import { palettePathOf } from './paletteMap'
 import { PROGRAMMING_CATALOG_GROUPS } from './programmingContract'
 import { PROJECT_AREA_BY_FRAME } from './projectAreas'
@@ -60,6 +61,8 @@ export interface ServerBlockCatalogEntry extends BlockCatalogEntry {
     numeric: boolean
     /** A free text field, not a dropdown, color, picker or value socket. */
     textual?: boolean
+    /** A code binding, as declared by the block's picker; literals/assets are excluded. */
+    identifierKind?: 'variable' | 'function'
     options?: [string, string][]
     min?: number
     max?: number
@@ -384,6 +387,7 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
                 label: labels[arg.name] ?? `Valor ${index + 1}`,
                 kind: input ? ('inputs' as const) : ('fields' as const),
                 numeric: data.type === 'field_number' || data.check === 'Number',
+                identifierKind: identifierKindOf(block.type, arg.name, data),
                 textual:
                   data.type === 'field_input' ||
                   data.type === 'field_model_clip_picker' ||
@@ -401,6 +405,40 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
         }
       }),
 )
+
+function identifierKindOf(
+  blockType: string,
+  name: string,
+  data: Record<string, unknown>,
+): 'variable' | 'function' | undefined {
+  if (data.identifierKind === 'variable' || data.identifierKind === 'function')
+    return data.identifierKind
+  if (data.type === 'field_sprite_picker') return 'variable'
+  if (data.type === 'field_name_picker') {
+    if (data.kind === 'function' || data.kind === 'optional-function') return 'function'
+    if (
+      data.kind === undefined ||
+      [
+        'variable',
+        'mutable-variable',
+        'group',
+        'g3d-object',
+        'g3d-world',
+        'object3d',
+        'scene3d',
+        'group3d',
+      ].includes(String(data.kind))
+    )
+      return 'variable'
+  }
+  if (
+    SPRITE_DECL_BLOCKS[blockType] &&
+    name === (SPRITE_DECL_BLOCKS[blockType]?.nameField ?? 'NAME')
+  )
+    return 'variable'
+  if (GROUP_DECL_BLOCKS[blockType]?.includes(name)) return 'variable'
+  return undefined
+}
 
 function connectionChecks(value: unknown): string[] | null {
   return typeof value === 'string'

@@ -1,4 +1,7 @@
-import { ProjectStructureAnalysisLimitError } from '@sistemazero/core/learning'
+import {
+  ProjectStructureAnalysisLimitError,
+  ProjectSymbolResolutionError,
+} from '@sistemazero/core/learning'
 import { normalizeIdentifier } from '../generators/identifier'
 import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingReferences'
 
@@ -10,6 +13,8 @@ interface Declaration {
   type: string
   name: string
   id: string | null
+  field: string
+  node: Node
 }
 const record = (value: unknown): value is Node =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -37,6 +42,7 @@ function declarations(project: unknown): Declaration[] {
         !record(node) ||
         node.disabled === true ||
         node.enabled === false ||
+        (Array.isArray(node.disabledReasons) && node.disabledReasons.length > 0) ||
         typeof node.type !== 'string'
       )
         continue
@@ -50,6 +56,8 @@ function declarations(project: unknown): Declaration[] {
         type: node.type,
         name: node[field],
         id: typeof node.__id === 'string' && node.__id.length > 0 ? node.__id : null,
+        field,
+        node,
       })
     }
   }
@@ -58,13 +66,17 @@ function declarations(project: unknown): Declaration[] {
 
 /** Resolve only a declaration whose provenance is unambiguous. No source text,
  * material IDs, literals, properties or learner documents are rewritten here.
- * A missing candidate stays unresolved for the subsequent semantic matcher.
+ * IDs select candidates; equivalent simple declarations can also survive recreation.
+ * Ambiguity remains a technical inconclusion, never a requirement for old spelling.
  */
 export function bindInitialProjectSymbolNames(project: unknown, reference: unknown) {
   const original = declarations(reference),
     current = declarations(project)
   const originalByName = new Map<string, Declaration[]>()
   const currentByOrigin = new Map<string, Declaration[]>()
+  const originalByOrigin = new Map<string, Declaration[]>()
+  const matches = new Map<Declaration, Declaration>()
+  const claimed = new Set<Declaration>()
   const originKey = (item: Declaration) =>
     JSON.stringify([item.scope, item.kind, item.type, item.id])
   for (const item of original) {
@@ -72,6 +84,11 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
     const entries = originalByName.get(key) ?? []
     entries.push(item)
     originalByName.set(key, entries)
+    if (item.id) {
+      const origins = originalByOrigin.get(originKey(item)) ?? []
+      origins.push(item)
+      originalByOrigin.set(originKey(item), origins)
+    }
   }
   for (const item of current) {
     if (!item.id) continue
@@ -80,17 +97,82 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
     entries.push(item)
     currentByOrigin.set(key, entries)
   }
+  for (const source of original) {
+    if (!source.id || originalByOrigin.get(originKey(source))?.length !== 1) continue
+    const candidates = currentByOrigin.get(originKey(source)) ?? []
+    if (candidates.length === 1 && candidates[0]) {
+      matches.set(source, candidates[0])
+      claimed.add(candidates[0])
+    }
+  }
+  // This fallback proves declaration equivalence only. Bodies with their own scopes
+  // need the data-flow solver; neither their local names nor literals are rewritten.
+  let remaining = 200_000,
+    remainingChars = 2_000_000
+  const signature = (declaration: Declaration): string | undefined => {
+    if (declaration.kind === 'function') return undefined
+    let supported = true
+    const canonical = (value: unknown, depth: number): unknown => {
+      if (--remaining < 0 || depth > 64) throw new ProjectStructureAnalysisLimitError()
+      if (typeof value === 'string') {
+        remainingChars -= value.length
+        if (remainingChars < 0) throw new ProjectStructureAnalysisLimitError()
+      }
+      if (Array.isArray(value)) return ['array', value.map((item) => canonical(item, depth + 1))]
+      if (!record(value)) return [typeof value, value]
+      if (Array.isArray(value.body)) {
+        supported = false
+        return undefined
+      }
+      return [
+        'object',
+        Object.entries(value)
+          .filter(
+            ([key, item]) =>
+              key !== '__id' && item !== undefined && !(depth === 0 && key === declaration.field),
+          )
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([key, item]) => [key, canonical(item, depth + 1)]),
+      ]
+    }
+    const value = canonical(declaration.node, 0)
+    return supported
+      ? JSON.stringify([declaration.scope, declaration.kind, declaration.type, value])
+      : undefined
+  }
+  const unresolved = original.filter((item) => !matches.has(item))
+  const sourcesBySignature = new Map<string, Declaration[]>()
+  const candidatesBySignature = new Map<string, Declaration[]>()
+  for (const [items, index] of [
+    [unresolved, sourcesBySignature],
+    [current.filter((item) => !claimed.has(item)), candidatesBySignature],
+  ] as const) {
+    if (!unresolved.length) break
+    for (const item of items) {
+      const key = signature(item)
+      if (!key) continue
+      const entries = index.get(key) ?? []
+      entries.push(item)
+      index.set(key, entries)
+    }
+  }
+  for (const [key, sources] of sourcesBySignature) {
+    const candidates = candidatesBySignature.get(key)
+    if (sources.length === 1 && sources[0] && candidates?.length === 1 && candidates[0])
+      matches.set(sources[0], candidates[0])
+  }
   const resolve = (name: string, kind: Kind): string => {
     const available = originalByName.get(`${kind}:${name}`) ?? []
     // The game's binding shadows a global binding exactly as in the generated run scope.
     const scoped = available.some((item) => item.scope === 'game')
       ? available.filter((item) => item.scope === 'game')
       : available
-    if (scoped.length !== 1) return name
+    if (!scoped.length) return name
+    if (scoped.length !== 1) throw new ProjectSymbolResolutionError()
     const source = scoped[0]
-    if (!source?.id) return name
-    const matched = currentByOrigin.get(originKey(source)) ?? []
-    return matched.length === 1 ? (matched[0]?.name ?? name) : name
+    const matched = source && matches.get(source)
+    if (!matched) throw new ProjectSymbolResolutionError()
+    return matched.name
   }
   return {
     variable: (name: string) => resolve(name, 'variable'),

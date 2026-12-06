@@ -25,6 +25,7 @@ import {
 } from '@sistemazero/core/learning'
 import { studioProTemplate } from '@sistemazero/core/studio/pro-templates'
 import { bindInitialProjectSymbolNames } from '../check/initialProjectSymbols'
+import { bindStructureRuleSymbols } from '../check/projectRuleSymbols'
 import { isBlockTypeAllowed, MAX_BLOCK_LEVEL, normalizeBlockLevel } from '../core/levels'
 import { isHTMLBlockChildAllowed } from '../html/catalog'
 import { sceneNamesAsText } from '../official-extensions/scene-2d/catalog'
@@ -76,25 +77,13 @@ function evaluateStructureWithSymbols(
 ) {
   // O que o jogo FAZ não se lê na estrutura: quem responde é o executor (`executed`, abaixo).
   if (isExecutionRule(rule)) return false
+  rule = bindStructureRuleSymbols(rule, symbolsFor)
   if (
     rule.type === 'collectionMemory' ||
     rule.type === 'changedGamePosition' ||
     rule.type === 'gameCausality'
-  ) {
-    const symbols = symbolsFor()
-    const resolved =
-      rule.type === 'collectionMemory'
-        ? {
-            ...rule,
-            actor: symbols.variable(rule.actor),
-            item: symbols.variable(rule.item),
-            destination: symbols.variable(rule.destination),
-          }
-        : rule.type === 'changedGamePosition'
-          ? { ...rule, object: symbols.variable(rule.object) }
-          : { ...rule, actor: symbols.variable(rule.actor) }
-    return evaluateProjectStructure(resolved, project)
-  }
+  )
+    return evaluateProjectStructure(rule, project)
   if (
     rule.type !== 'usesBlock' &&
     codeIdeasPass(
