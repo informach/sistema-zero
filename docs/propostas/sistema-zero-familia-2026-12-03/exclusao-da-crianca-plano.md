@@ -56,20 +56,83 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 - **Janela de 2 s:** a criança com muitos dados é apagada em lotes retomáveis. O par grava o
   progresso, responde "pendente", e o trabalhador repete.
 
+## Lote 6: o par Hub
+
+- **Rota:** `POST /hub/internal/learner-removal/peer`, chamada direto pelo Auth com o token interno.
+  Recusa `authorization` e `x-auth-*`.
+- **Propósito:** relido no Auth antes da transação. O `requestedBy` da confirmação vai ao
+  repositório.
+- **Trava:** `hub-learning-subject:learner_profile:<P>`, o mesmo protocolo dos escritores.
+- **Perfil-padrão legado com o UUID de quem pediu** (ou com vínculo adulto no mesmo UUID):
+  - só sai o que tem vínculo da criança;
+  - o resto entra em `retained` (`ambiguous_*`), e a operação vai à revisão;
+  - nada vai à fila dos anexos.
+- **Guardado sem apagar:** denúncias, `general_moderation_decisions` e `moderation_actions`, com
+  as contagens em `held`. Não bloqueia a finalização.
+- **Anexos:** `hub.learner_attachment_cleanups` (um prefixo `hub/<P>/` por criança).
+  - O member-shell (`creation-cleanup`) pede, apaga o prefixo no R2 UGC e confirma a mesma
+    tentativa.
+  - Rotas `/hub/internal/learner-attachment-cleanups/{claim,complete,fail}`, só HMAC
+    `member-shell`.
+- **Arquivos dos jogos publicados:** vão para `studio_artifact_cleanups`. As reservas vão para
+  `studio_reservation_cleanups`.
+
+## Decisões de 06/12/2026 (lote 7)
+
+- **Relato da criança ao atendimento:** todo relato nasce como caso de segurança e fica guardado
+  como denúncia, contado em `held`. Não segura a exclusão.
+- **Registros da escola:** não há par das escolas. O Auth recusa o pedido com vínculo escolar
+  ativo; depois, a criança com histórico escolar vai à revisão da equipe, que confere com a escola.
+
 ## Lotes
 
 | Lote | O quê | Onde | Banco |
 |---|---|---|---|
-| 1 | Contratos: pedido, confirmação, propósito, pedido e recibo dos pares, finalização com a lista de pares ligados | core `account-removal/learner-*.ts` | nenhum |
-| 2 | Operação no Auth: confirmar (principal, login recente, `manage_consents`), cancelar em 7 dias, bloquear o perfil, revogar sessões, ler o propósito | Auth | migration nova |
-| 3 | Par do members: cerca `deleted_at`, tentativas (F2b) com `retireOwner`, fatos de lição `learner_profile`, criações (fila canônica), gamificação, live, recibo | members | migration nova (recibos) |
-| 4 | Trabalhador e finalização no Auth, com os pares ligados por variável | Auth | — |
-| 5 | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
-| 6 | Par do hub | hub | migration |
-| 7 | Pares do arquipelago-api, institutions e helpdesk | cada um | migrations |
+| 1 ✅ | Contratos: pedido, confirmação, propósito, pedido e recibo dos pares, finalização com a lista de pares ligados | core `account-removal/learner-*.ts` | nenhum |
+| 2 ✅ | Operação no Auth: confirmar (principal, login recente, `manage_consents`), cancelar em 7 dias, bloquear o perfil, revogar sessões, ler o propósito | Auth | migration nova |
+| 3 ✅ (criações retidas; oficinas ao vivo apagadas desde a política v2) | Par do members: cerca `deleted_at`, tentativas (F2b) com `retireOwner`, fatos de lição `learner_profile`, criações (fila canônica), gamificação, live, recibo | members | migration nova (recibos) |
+| 4 ✅ | Trabalhador e finalização no Auth, com os pares ligados por variável | Auth | — |
+| 5 ✅ | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
+| 6 ✅ | Par do hub: posts, jogos publicados (com os comentários de outros neles), comentários, reações, leituras, recursos, mural da escola, anexos (prefixo `hub/<perfil>/` numa fila que o member-shell apaga); denúncias e decisões de moderação guardadas sem apagar e contadas em `held` | hub, member-shell, gateway | migration nova (recibos e fila) |
+| 7 ✅ (helpdesk e jogo; escolas pela revisão) | Pares do arquipelago-api, institutions e helpdesk | cada um | migrations (helpdesk 0029, arquipelago 0031) |
 
 - **Liberação em produção:** a finalização só apaga o perfil no Auth quando TODOS os pares
   ligados devolvem recibo. Enquanto faltar par, a operação fica em revisão e o perfil fica
   bloqueado e arquivado.
 - **Base:** os lotes 2 em diante saem da origin DEPOIS da publicação da staging local da
   Escola, para não colidirem nas migrations do Auth e do members.
+
+## Estado (06/12/2026, noite)
+
+- **Lotes 1 a 7 feitos.**
+  - O lote 1 está na origin (`f5ae7379be`).
+  - Os lotes 2 a 7 estão na branch `feat/familia-exclusao-20261206`, sobre a staging local da
+    Escola. Migrations: Auth 0057, members 0287 e 0288, hub 0039 e 0040, helpdesk 0029 e arquipelago
+    0031. Sobem depois da publicação da Escola.
+- **Tela:**
+  - Na aba Perfil da criança, o cartão "Excluir o perfil definitivamente" aparece só ao principal
+    com `manage_consents`.
+  - Na página da família, "Exclusões marcadas" lista o que foi pedido, com o botão de desistir.
+    O perfil arquivado some da lista de filhos.
+- **Para ligar na staging:**
+  - `LEARNER_REMOVAL_ENABLED=true` no Auth, com a URL e o token dos quatro pares (members, hub,
+    helpdesk e arquipelago). Sem algum deles, o Auth não sobe;
+  - `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN` no hub, no helpdesk e no arquipelago-api;
+  - as migrations aplicadas.
+  - A finalização SÓ apaga o perfil quando nada ficou retido. Hoje as criações e as narrações do
+    Pensa ficam retidas, e a operação vai à revisão. Logo, ligar agora bloqueia e apaga o resto,
+    mas o perfil de quem tem criações fica arquivado esperando a equipe.
+- **Revisão independente (06/12/2026, noite):** corrigidos
+  - o par Members, que deixava recados, conversas, ajuda, tempo de uso, controles e mais para trás
+    sem declarar. Agora cada tabela do members com coluna de pessoa está classificada em
+    `learner-removal-coverage.ts`, e um teste reprova tabela nova sem classificação;
+  - a finalização no Auth, que travava por FK em todo perfil criado pelo fluxo da família;
+  - a lista de pares configurável, que deixava finalizar sem todos (agora fixa no core);
+  - a revisão por histórico escolar, que só acontecia depois de os pares apagarem;
+  - o perfil legado com o UUID de quem pediu no par Members (agora nada sai e vai à revisão).
+  Ficam anotados, de baixa gravidade: no hub, as reservas finalizadas viram `retired` mas a linha
+    fica e as filas de arquivos guardam o `author_id` depois de entregues. Os anexos de OUTRAS
+    pessoas nos jogos da criança passaram a sair também do R2 (fila por chave exata, hub 0040).
+- **Faltam:**
+  - criações (função da frente Escola);
+  - lotes retomáveis para a criança com muitos dados.

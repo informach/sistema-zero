@@ -245,6 +245,57 @@ export const adultRemovalOperations = auth.table(
   ],
 )
 
+/**
+ * Exclusão definitiva do perfil da criança (proposta Família, 06/12/2026). Sem FK para o perfil: a
+ * linha é o registro mínimo que sobra depois da exclusão (ids, datas, recibos, sem conteúdo).
+ * Uma operação viva por criança (`scheduled`/`erasing`/`review`); `cancelled` e `finalized` ficam.
+ */
+export const learnerRemovalOperations = auth.table(
+  'learner_removal_operations',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    requestedBy: uuid('requested_by').notNull(),
+    state: text('state')
+      .$type<import('@sistemazero/core/account-removal/learner').LearnerRemovalState>()
+      .notNull(),
+    requestedAt: timestamp('requested_at', { withTimezone: true }).notNull(),
+    eraseAfter: timestamp('erase_after', { withTimezone: true }).notNull(),
+    purposeHash: text('purpose_hash').notNull(),
+    confirmationRecord: jsonb('confirmation_record')
+      .$type<import('@sistemazero/core/account-removal/learner').LearnerRemovalConfirmationRecord>()
+      .notNull(),
+    cancelledAt: timestamp('cancelled_at', { withTimezone: true }),
+    cancelledBy: uuid('cancelled_by'),
+    /** Recibos dos pares por namespace (o trabalhador do lote 4 preenche). */
+    receipts: jsonb('receipts')
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    lastError: text('last_error'),
+    finalizedAt: timestamp('finalized_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('learner_removal_operations_live_uq')
+      .on(t.profileId)
+      .where(sql`${t.state} in ('scheduled','erasing','review')`),
+    index('learner_removal_operations_due_idx')
+      .on(t.eraseAfter, t.id)
+      .where(sql`${t.state} in ('scheduled','erasing')`),
+    check(
+      'learner_removal_operations_state_ck',
+      sql`${t.state} in ('scheduled','cancelled','erasing','review','finalized')`,
+    ),
+    check(
+      'learner_removal_operations_dates_ck',
+      sql`${t.eraseAfter} = ${t.requestedAt} + interval '7 days' and (${t.state}='cancelled') = (${t.cancelledAt} is not null) and (${t.state}='finalized') = (${t.finalizedAt} is not null) and ${t.purposeHash} ~ '^[a-f0-9]{64}$' and ${t.attempts} >= 0`,
+    ),
+  ],
+)
+
 /** Auth-only detachment receipt, retained independently of adult identity or child custody. */
 /**
  * Finalização da remoção adulta V2 (P1-02/A6): recibos dos pares conferidos e login apagado na
@@ -2649,6 +2700,7 @@ export const schema = {
   userDeletionReceipts,
   adultRemovalCases,
   adultRemovalOperations,
+  learnerRemovalOperations,
   adultAuthDetachments,
   refreshTokenFamilies,
   refreshTokens,

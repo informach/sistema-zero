@@ -100,6 +100,7 @@ function dados(over: Record<string, unknown> = {}) {
         replacedById: null,
         createdAt: at,
         cancelledAt: null,
+        recordingRetentionDays: null,
         materialization: {
           state: 'refused' as const,
           cohortId: null,
@@ -172,5 +173,31 @@ describe('E-9: a área Oficinas do app Escola', () => {
       `/oficinas/sala/${U(9)}`,
     )
     expect(screen.queryByText('Tentar de novo') === null).toBe(true)
+  })
+
+  test('E-8: a agenda mostra a gravação pedida; o formulário só oferece gravar no online', () => {
+    const base = dados()
+    const [agenda] = base.schedules
+    const [oferta] = base.offerings
+    const { unmount } = render(
+      <OficinasView
+        data={{
+          ...base,
+          schedules: [{ ...agenda, format: 'classroom', recordingRetentionDays: 30 }] as never,
+        }}
+      />,
+    )
+    expect(
+      screen.getByText(
+        'Gravação pedida: 30 dias para a turma rever. Cada família autoriza no Sistema Zero Família.',
+      ),
+    ).toBeTruthy()
+    // A oficina da agenda é presencial: o formulário não oferece a gravação.
+    expect(screen.queryByLabelText('Gravação dos encontros') === null).toBe(true)
+    unmount()
+    render(
+      <OficinasView data={{ ...base, offerings: [{ ...oferta, format: 'classroom' }] as never }} />,
+    )
+    expect(screen.getByLabelText('Gravação dos encontros')).toBeTruthy()
   })
 })

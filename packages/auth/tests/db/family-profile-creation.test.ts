@@ -1,6 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import {
+  type LearnerRemovalPeerRequest,
+  learnerRemovalPeerReceiptHash,
+  learnerRemovalPurposeHash,
+} from '@sistemazero/core/account-removal/learner'
 import type { AssurancePolicyDocument } from '@sistemazero/core/assurance'
 import type { FamilyMemberPermission, VerifiedActor } from '@sistemazero/core/family-identity'
 import type {
@@ -8,6 +13,7 @@ import type {
   GuardianshipPolicyDocument,
 } from '@sistemazero/core/guardianship'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { createLogger } from '@sistemazero/core/logging'
 import {
   type CancelFamilyProfileReservationCommand,
   type FamilyProfileReservationCommand,
@@ -28,6 +34,7 @@ import postgres from 'postgres'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ReadLearnerStorageService } from '../../src/application/internal/read-learner-storage.service'
+import { LearnerRemovalWorker } from '../../src/application/maintenance/learner-removal-worker'
 import { FamilyAdmissionService } from '../../src/application/profiles/family-admission.service'
 import { FamilyProfileCreationService } from '../../src/application/profiles/family-profile-creation.service'
 import { FamilyProfileRequestService } from '../../src/application/profiles/family-profile-request.service'
@@ -48,6 +55,7 @@ import { DrizzleFamilyProfileDirectory } from '../../src/infrastructure/persiste
 import { DrizzleFamilyProfileRequestRepository } from '../../src/infrastructure/persistence/drizzle/family-profile-request.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from '../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleProfileAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/profile-admission.repository'
@@ -60,6 +68,7 @@ import {
   familyMembers,
   guardianAuthorities,
   guardianCreationDeclarations,
+  learnerRemovalOperations,
   profileAdmissionAttempts,
   profileAdmissions,
   profileCreationIntents,
@@ -900,6 +909,70 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       state: 'admitted',
     })
     expect((await h.currentAttempt()).id).not.toBe(before.id)
+  })
+
+  test('exclusão definitiva: o perfil criado pelo fluxo da família sai, com a admissão e as tentativas', async () => {
+    const h = await admission()
+    await h.next()
+    const profileId = h.prepared.profileId
+    const operationId = randomUUID(),
+      requestedAt = new Date(now.getTime() - 8 * 86_400_000)
+    const record = {
+      operationId,
+      target: { kind: 'learner_profile' as const, profileId },
+      requestedBy: h.actor.actorId,
+      requestedAt: requestedAt.toISOString(),
+      eraseAfter: new Date(requestedAt.getTime() + 7 * 86_400_000).toISOString(),
+    }
+    await db()
+      .db.insert(learnerRemovalOperations)
+      .values({
+        id: operationId,
+        profileId,
+        requestedBy: h.actor.actorId,
+        state: 'scheduled',
+        requestedAt,
+        eraseAfter: new Date(record.eraseAfter),
+        purposeHash: learnerRemovalPurposeHash(record),
+        confirmationRecord: record,
+      })
+    const peer = {
+      namespace: 'members' as const,
+      async purge(request: LearnerRemovalPeerRequest) {
+        const base = {
+          namespace: 'members' as const,
+          operationId: request.operationId,
+          target: request.target,
+          state: 'peer_purged' as const,
+          purposeHash: request.expectedPurposeHash,
+          policy: 'members-learner-v2',
+          completedAt: now.toISOString(),
+          deleted: {},
+          queued: {},
+          retained: {},
+        }
+        return { ...base, receiptHash: learnerRemovalPeerReceiptHash(base) }
+      },
+    }
+    const worker = new LearnerRemovalWorker(
+      new DrizzleLearnerRemovalRepository(db().db, () => now),
+      [peer],
+      createLogger({ level: 'error' }),
+    )
+    expect((await worker.runCycle(50))[operationId]).toBe('finalized')
+    expect(await db().db.select().from(profiles).where(eq(profiles.id, profileId))).toEqual([])
+    expect(
+      await db()
+        .db.select()
+        .from(profileAdmissionAttempts)
+        .where(eq(profileAdmissionAttempts.profileId, profileId)),
+    ).toEqual([])
+    expect(
+      await db()
+        .db.select()
+        .from(profileAdmissions)
+        .where(eq(profileAdmissions.profileId, profileId)),
+    ).toEqual([])
   })
 
   test('cancelamento de needs_action encerra job e tentativa sem apagar criança', async () => {

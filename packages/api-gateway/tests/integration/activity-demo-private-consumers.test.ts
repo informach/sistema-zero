@@ -14,6 +14,12 @@ const operationIds = [
   'members-activity-attempt-objects-claim',
   'members-activity-attempt-objects-confirm',
   'members-activity-attempt-objects-fail',
+  'hub-learner-attachment-cleanups-claim',
+  'hub-learner-attachment-cleanups-complete',
+  'hub-learner-attachment-cleanups-fail',
+  'hub-attachment-object-cleanups-claim',
+  'hub-attachment-object-cleanups-complete',
+  'hub-attachment-object-cleanups-fail',
 ]
 
 test('private demo operations accept only their named native HMAC consumer and discard caller identity', async () => {
@@ -23,7 +29,7 @@ test('private demo operations accept only their named native HMAC consumer and d
     other: 'other-synthetic-demo-private-key',
   }
   const selected = config.routes.filter((route) => operationIds.includes(route.id))
-  expect(selected).toHaveLength(8)
+  expect(selected).toHaveLength(14)
   const seen: Array<{ consumer: string | null; actor: string | null; bearer: string | null }> = []
   const app = await createApplication(loadEnv({ TRUST_PROXY: 'true', TRUSTED_PROXY_HOPS: '1' }), {
     rawConfig: {
@@ -48,7 +54,8 @@ test('private demo operations accept only their named native HMAC consumer and d
     for (const route of selected) {
       expect(route.methods).toEqual(['POST'])
       expect(route.maxBodyBytes).toBeGreaterThan(0)
-      const owner = route.service === 'members' ? 'member-shell' : 'members'
+      const owner =
+        route.service === 'members' || route.service === 'hub' ? 'member-shell' : 'members'
       const body = '{}'
       const call = (consumer?: keyof typeof keys) => {
         const timestamp = Math.floor(Date.now() / 1000)

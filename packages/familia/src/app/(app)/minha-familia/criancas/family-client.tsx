@@ -13,6 +13,7 @@ import type { ProfileView } from '@/lib/types'
 import { ArquipelagoLimitCard } from '../_components/arquipelago-limit-card'
 import { AddChildCard, ChildCard } from '../_components/child-card'
 import { GuardedChildCard } from '../_components/guarded-child-card'
+import { PendingRemovals } from '../_components/learner-removal'
 import { SECONDARY_ACTION } from '../_components/parent-actions'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
@@ -80,6 +81,7 @@ export function FamilyClient({
           </div>
         }
       />
+      <PendingRemovals />
       <ParentSection title="Seus filhos" id="children-title">
         <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {profiles.map((profile) => (

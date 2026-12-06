@@ -154,6 +154,12 @@ export const LEARNER_REMOVAL_NAMESPACES = [
   'institutions',
   'helpdesk',
 ] as const
+/**
+ * Os pares que TODA exclusão exige, na ordem em que o Auth os chama (decisões de 06/12/2026). As
+ * escolas não têm par: o Auth manda à revisão quem tem histórico escolar. Não é configurável: um
+ * par esquecido deixaria dados da criança para trás depois da finalização, sem volta.
+ */
+export const LEARNER_REMOVAL_REQUIRED_PEERS = ['members', 'hub', 'helpdesk', 'arquipelago'] as const
 export const LearnerRemovalNamespaceSchema = z.enum(LEARNER_REMOVAL_NAMESPACES)
 export type LearnerRemovalNamespace = z.infer<typeof LearnerRemovalNamespaceSchema>
 
@@ -188,6 +194,11 @@ export const LearnerRemovalPeerReceiptSchema = z.strictObject({
   deleted: CountsSchema,
   queued: CountsSchema,
   retained: CountsSchema,
+  /**
+   * Guardado por obrigação, sem o conteúdo da criança (decisão de 06/12/2026): denúncias e
+   * decisões de moderação do hub ficam como evidência (P1-14). Não seguram a exclusão.
+   */
+  held: CountsSchema.optional(),
   receiptHash: Sha256Schema,
 })
 export type LearnerRemovalPeerReceipt = z.infer<typeof LearnerRemovalPeerReceiptSchema>
@@ -209,6 +220,7 @@ export function learnerRemovalPeerReceiptHash(
         deleted: sorted(receipt.deleted),
         queued: sorted(receipt.queued),
         retained: sorted(receipt.retained),
+        held: sorted(receipt.held ?? {}),
       },
     }),
   )
@@ -245,3 +257,27 @@ export function learnerRemovalFinalizable(
     ? 'review'
     : 'finalize'
 }
+
+/**
+ * Os anexos da criança excluída no R2 UGC: o hub só guarda metadados e põe o prefixo dela
+ * (`hub/<perfil>/`) numa fila; o trabalhador do member-shell apaga e confirma. `attempts` é o
+ * arrendamento: a confirmação ou a falha de uma tentativa velha não vale.
+ */
+export const LearnerAttachmentCleanupJobSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    prefix: z.string().max(64),
+    attempts: z.number().int().min(1).max(10_000),
+  })
+  .refine((job) => job.prefix === `hub/${job.profileId}/`, { message: 'Prefixo de outro perfil.' })
+export type LearnerAttachmentCleanupJob = z.infer<typeof LearnerAttachmentCleanupJobSchema>
+
+/**
+ * A chave exata de um anexo de OUTRA pessoa no jogo ou comentário da criança excluída
+ * (`hub/<dono>/<uuid>.<ext>`): o hub enfileira, o trabalhador do member-shell apaga no R2 UGC.
+ */
+export const AttachmentObjectCleanupJobSchema = z.strictObject({
+  storageKey: z.string().regex(/^hub\/[0-9a-f-]{36}\/[0-9a-f-]{36}[.][a-z0-9]{1,8}$/),
+  attempts: z.number().int().min(1).max(10_000),
+})
+export type AttachmentObjectCleanupJob = z.infer<typeof AttachmentObjectCleanupJobSchema>

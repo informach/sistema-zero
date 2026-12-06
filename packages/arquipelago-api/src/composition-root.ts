@@ -1,5 +1,6 @@
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { DireitoAoJogo } from './application/direito-ao-jogo'
+import { ServicoDaExclusaoDaCrianca } from './application/exclusao-da-crianca'
 import { LeiturasDosMembros } from './application/leituras-dos-membros'
 import { ConferenciaDoMapa } from './application/mapa-das-ilhas'
 import { ServicoDaEquipe } from './application/servico-da-equipe'
@@ -21,6 +22,7 @@ import { ServicoDosFantasmas } from './application/servico-dos-fantasmas'
 import { ServicoDosInsumos } from './application/servico-dos-insumos'
 import { ServicoDosMinijogos } from './application/servico-dos-minijogos'
 import { ServicoDosPedidos } from './application/servico-dos-pedidos'
+import { criarFonteDoPropositoHttp } from './infrastructure/auth/proposito-da-exclusao-http'
 import type { Env } from './infrastructure/config/env'
 import repertorioPlanejado from './infrastructure/config/repertorio-planejado.json'
 import { AvatarHttp } from './infrastructure/members/avatar-http'
@@ -30,6 +32,7 @@ import { PosseHttp } from './infrastructure/members/posse-http'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { createDbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleRepositorioDoJogo } from './infrastructure/persistence/drizzle/repositorio'
+import { DrizzleRepositorioDaExclusaoDaCrianca } from './infrastructure/persistence/drizzle/repositorio-da-exclusao-da-crianca'
 import { DrizzleRepositorioDaFamilia } from './infrastructure/persistence/drizzle/repositorio-da-familia'
 import {
   DrizzleRepositorioDeDesafios,
@@ -219,6 +222,19 @@ export function createApplication(env: Env): Application {
     cliente: { dir: env.ARQUIPELAGO_CLIENTE_DIR, servirMapas: env.ARQUIPELAGO_SERVIR_MAPAS },
     direito: { direito, politica },
     tokenInterno: env.INTERNAL_API_TOKEN,
+    // Exclusão definitiva do perfil da criança (lote 7): o par do jogo. Sem Auth, a rota não existe.
+    ...(env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? {
+          exclusao: new ServicoDaExclusaoDaCrianca(
+            criarFonteDoPropositoHttp({
+              baseUrl: env.AUTH_BASE_URL,
+              tokenInterno: env.AUTH_INTERNAL_TOKEN,
+            }),
+            new DrizzleRepositorioDaExclusaoDaCrianca(connection.db),
+            () => new Date(),
+          ),
+        }
+      : {}),
     maxRequestBodyBytes: env.MAX_REQUEST_BODY_BYTES,
     readiness: async () => {
       await connection.sql`select 1`

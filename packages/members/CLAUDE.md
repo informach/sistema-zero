@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## Gravação das turmas online da escola (06/12/2026, oficinas da escola E-8)
+
+- **Decisão dela:** quem autoriza é a FAMÍLIA, criança por criança.
+- **Pedido:** a escola pede na agenda (`recordingRetentionDays`, de 1 a 90 dias, só no online). O
+  comando `materializeSchoolWorkshop` leva `recordingPolicy` (`cohort_replay`).
+- **Na turma:** ela nasce com a política. A agenda nova (reagendar, ligar ou desligar) troca a
+  política. Política nova pede autorização nova: a autorização guarda a política lida.
+- **Autorização:** a família autoriza pelo `decideRecordingConsent` de sempre, sobre a vaga da
+  escola (`accountId` = escola). A autoridade é a guarda do perfil (`authority.profile`), nunca a
+  conta da vaga.
+  - O cartão `LiveRecordingConsents` do Família já mostra as vagas da escola.
+  - Sem a autorização de TODAS, a turma não grava (`recordingGate`).
+- **Revisão da gravação:** fica com a delegação `review_recording` (E-6).
+
 ## A turma da oficina da escola no live (06/12/2026, oficinas da escola E-5)
 
 `LiveService.materializeSchoolWorkshop` / `cancelSchoolWorkshop` (rotas
@@ -414,6 +428,67 @@ Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só d
   possíveis (o presencial só com a matriz de qualificação no tablet). Só leitura, sem migration.
   Teste: `tests/integration/school-workshop-content.test.ts`.
 
+## Exclusão definitiva do perfil da criança: o par Members (lote 3, 06/12/2026)
+
+Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano.md`.
+
+- **Rota:** `POST /members/internal/learner-removal/peer`, chamada só pelo trabalhador do Auth (token
+  interno, sem sessão de pessoa).
+- **Serviço:** `LearnerRemovalPeerService` relê o propósito no Auth
+  (`/auth/internal/learner-removal-purpose`) antes de qualquer transação. Sem confirmação (ainda
+  no prazo ou cancelada), ou com hash diferente, recusa sem efeito.
+- **Repositório:** `learner-removal-peer.repository.ts`, política `members-learner-v1`.
+  - Trava `learner-removal-peer:<op>` e devolve o recibo já gravado (replay). Depois, a ordem dos
+    escritores: conta do criador → `learner-profile` → `creation-quota`.
+  - A cerca é `canonical_learner_profiles.deleted_at`.
+  - **Tentativas (fecha a F2b):** apaga as próprias e sai das duplas. A dupla só sai quando ninguém
+    mais participa. Os arquivos entram na fila com `retireOwner`.
+  - Apaga também:
+    - os fatos de lição `learner_profile`;
+    - preferências, avaliações e "Minha lista" da criança;
+    - certificados;
+    - a gamificação do público `kids`;
+    - `journey_executions` e `activity_suggestions`.
+  - **Recibo:** fica em `learner_removal_peer_receipts` (migration 0287), com as contagens `deleted`,
+    `queued` e `retained`.
+- **Oficinas ao vivo (política `members-learner-v2`):** `purgeLiveLearner` (`live-purge.ts`) é o
+  mesmo apagamento da conta (`purgeLiveAccount`), só com o perfil e sem a conta, para não levar os
+  irmãos. Apaga a vaga, os acessos, os projetos da sala e as revisões, o progresso, as tentativas,
+  a presença, a mídia, o replay e o registro. Tira a criança dos participantes, das falas e da
+  orientação de cada encontro. As gravações seguem o próprio prazo (`retainUntil`).
+- **Cobertura (política `members-learner-v3`, revisão de 06/12/2026):** cada tabela do
+  `schema.ts` com coluna de pessoa está em `learner-removal-coverage.ts`, como `deleted`, `retained`
+  (contada e manda à revisão), `held` (fica de propósito: acesso, cobrança, migração, recibos) ou
+  `not_child` (conta adulta ou equipe). `tests/unit/learner-removal-coverage.test.ts` reprova tabela
+  nova sem classificação, tabela classificada que não existe e retida sem a coluna da contagem.
+  ⚠️ Tabela nova com perfil: classifique lá e, se for `deleted`, ponha o passo no repositório.
+- **Apagados além das lições:** perfil e controles, tempo de uso, direitos, vínculos do Estúdio,
+  downloads de materiais, recados (e mensagens em cascata), avisos recebidos, conversas (idem),
+  Zappy, jornada kids, execuções de IA e a ajuda (eventos e rotas antes do pedido, por FK).
+- **Pensa antigo (`erasePensaOn`):** pelo caminho do `user-data-purge`.
+  - As contas que pagam operações abertas dele entram nas travas iniciais (`members-account` e
+    `ai-usage`, em ordem). Se mudarem durante a espera, o par devolve 503 e o Auth tenta de novo.
+  - Os projetos dela saem com `deleteData` (devolve o uso, agenda a retirada dos arquivos e
+    esvazia os eventos).
+  - Nos projetos de outros, ela sai da equipe e das missões, e as mensagens e os pontos salvos
+    dela somem.
+  - As operações abertas dela são canceladas, com a reserva devolvida.
+- **Recados antigos (`teacher_threads`):** só saem no modo `legacy` da fonte de conversas. Fora
+  dele, o gatilho da 0213 recusa: ficam retidos e a operação vai à revisão.
+- **Retido (a operação vai à revisão):** as criações (`learning_creations` e as tabelas de
+  armazenamento), as narrações (o áudio fica em `creations/<perfil>/`) e o Pensa canônico
+  (`learning_pensa_*`, ainda sem escritor).
+  - A função `eraseCanonicalSubjectCreationsOn` da frente Escola vai apagar as criações e retirar
+    os prefixos.
+  - As âncoras imutáveis ficam: `creation_subject_generations`, `subject_domain_origins`,
+    `creation_profile_origins` e `creation_source_cut_items`.
+- **Perfil legado com o UUID de uma conta adulta:** o serviço passa `requestedBy`. Quando o perfil
+  tem o UUID de quem pediu, da conta criadora ou de uma conta com `adult_profiles`, nada sai, nem a
+  cerca, e o recibo traz `retained.ambiguous_legacy_profile`. O Auth já manda esse caso à revisão
+  antes (`sharesAccountId`); aqui é a segunda trava.
+- **Ainda não coberto:** a janela de 2 s limita a criança com muitos dados. Lotes retomáveis
+  ficam para depois.
+
 ## Arquivos das tentativas: licença por arquivo e retirada (P1-11 F2a, 06/12/2026)
 
 - **Pedido da chave** (`GET /members/activity-attempts/:id/projects/:step/key/:sha`): agora é uma
@@ -479,10 +554,17 @@ Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só d
   `R2_PRIVATE_BUCKET`, a mesma credencial do `community`. Sem as cinco, a porta responde
   indisponível.
   - Estão na staging desde 06/12. Produção recebe na promoção.
+- **Retirada das cópias (migration `0288_illegal_lady_deathstrike`):**
+  - a fila `live_home_copy_retirements` tem uma linha por vaga, com o prefixo
+    `live-home-copies/v1/<vaga>/`;
+  - entra na fila quando a vaga passa a `revoked` (na gravação da vaga, `live.repository`) ou é
+    apagada (`purgeLive`: exclusão da conta e da criança, que conta em `queued.live_home_copies`);
+  - o laço `LiveHomeCopyRetirementService` (a cada minuto, só com o R2) apaga o prefixo no bucket
+    privado (`deletePrefix`, que lista e apaga até vir vazio) e confirma a tentativa arrendada;
+  - prefixo fora do formato não é apagado.
 - **Pendente:**
-  - a retirada das cópias quando a vaga sai ou a conta é apagada (o Members ainda não entra na
-    fila de retirada do R2);
-  - a cópia antiga fica quando a família troca de projeto antes de a criança começar;
+  - a cópia antiga fica quando a família troca de projeto antes de a criança começar (sai junto
+    com o prefixo da vaga, na retirada);
   - "partida, nova contribuição e fechamento exigem evidência própria" vale pela régua de sempre
     (o que conta é a revisão escrita na sala), sem marcação extra.
 

@@ -715,6 +715,11 @@ export class LiveService {
         })
     }
 
+    // E-8: a gravação pedida pela escola, só no online e só com a autorização de cada família.
+    const schoolRecording = this.recordingPolicyInput(
+      liveDeliveryOfSchoolFormat(command.format),
+      command.recordingPolicy,
+    )
     if (!existing) {
       const deliveryMode = liveDeliveryOfSchoolFormat(command.format)
       const cohort: LiveCohort = {
@@ -736,6 +741,7 @@ export class LiveService {
         ...(Object.keys(names).length ? { teacherNames: names } : {}),
         educatorScopes: scopes,
         owner,
+        ...(schoolRecording ? { recordingPolicy: schoolRecording } : {}),
         status: 'open',
         createdAt: now.toISOString(),
       }
@@ -822,6 +828,10 @@ export class LiveService {
         aggregate.cohort.teacherNames = names
         aggregate.cohort.educatorScopes = scopes
         aggregate.cohort.owner = owner
+        // E-8: a escola ligou, desligou ou mudou o prazo. Política nova pede autorização nova de
+        // cada família (a régua de sempre: a autorização guarda a política lida).
+        if (!sameLiveRecordingPolicy(aggregate.cohort.recordingPolicy ?? null, schoolRecording))
+          aggregate.cohort.recordingPolicy = schoolRecording
         // Os alunos: quem saiu da lista (ou perdeu a vaga) sai; quem chegou com a vaga entra.
         const keep = new Set(covered.map((participant) => participant.profileId))
         for (const enrollment of aggregate.enrollments) {

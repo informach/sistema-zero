@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## Gravação das turmas online (06/12/2026, oficinas da escola E-8)
+
+- **Coluna:** `workshop_schedules.recording_retention_days`, migration `0035`.
+  - CHECK: nulo, ou de 1 a 90 com formato diferente de `onsite`.
+  - O `INSERT` da tabela inteira já vale para o papel `institutions_tenant`.
+- **Agendar e reagendar:** aceitam `recordingRetentionDays` (core `recordingIssue`).
+  - No reagendamento, ausente mantém o valor anterior e `null` desliga.
+- **Sincronização:** `syncSchedule` manda `recordingPolicy` ao Members. Cada família autoriza no
+  Família.
+
 ## O módulo Oficinas no contrato da escola (06/12/2026, proposta Família, oficinas da escola E-1)
 
 Decisão da direção: as oficinas da escola são um **módulo do contrato**, com o preço do contrato (sem

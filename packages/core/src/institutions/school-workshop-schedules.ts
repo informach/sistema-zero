@@ -10,6 +10,10 @@
  * oficiais é do Members (E-5), que vê os dois lados sem contar a ninguém qual evento ocupa o horário.
  */
 
+import {
+  LIVE_RECORDING_RETENTION_DAYS_MAX,
+  LIVE_RECORDING_RETENTION_DAYS_MIN,
+} from '../live/recording-policy'
 import type { SchoolWorkshopFormat } from './school'
 
 /** Cada encontro dura de 1 minuto a 4 horas (a régua das turmas ao vivo). */
@@ -30,14 +34,20 @@ export interface SchoolWorkshopScheduleInput {
   classId: string
   conductorUserIds: string[]
   encounters: SchoolWorkshopEncounter[]
+  /**
+   * E-8: gravar os encontros online para a turma rever, por N dias. Cada família autoriza no
+   * Família; sem a autorização de todas, não grava. Ausente ou `null` = não grava.
+   */
+  recordingRetentionDays?: number | null
 }
 
-/** A mudança de datas ou de quem conduz (a oferta e a turma não mudam). */
+/** A mudança de datas, de quem conduz ou da gravação (a oferta e a turma não mudam). */
 export interface SchoolWorkshopRescheduleInput {
   /** A versão da agenda que a pessoa viu. */
   version: number
   conductorUserIds: string[]
   encounters: SchoolWorkshopEncounter[]
+  recordingRetentionDays?: number | null
 }
 
 export const SCHOOL_WORKSHOP_SCHEDULE_STATUSES = ['agendada', 'reagendada', 'cancelada'] as const
@@ -68,6 +78,8 @@ export interface SchoolWorkshopScheduleView {
   classId: string
   conductorUserIds: string[]
   encounters: SchoolWorkshopEncounter[]
+  /** E-8: dias de gravação pedidos pela escola; `null` = não grava. */
+  recordingRetentionDays: number | null
   status: SchoolWorkshopScheduleStatus
   version: number
   /** A agenda anterior, quando esta é um reagendamento. */
@@ -84,7 +96,22 @@ export interface SchoolWorkshopScheduleView {
 export interface SchoolWorkshopScheduleOffering {
   status: 'ativa' | 'arquivada'
   version: number
+  format: SchoolWorkshopFormat
   lessons: readonly { id: string }[]
+}
+
+/** E-8: a gravação só no online, com o prazo da régua das oficinas (1 a 90 dias). */
+function recordingIssue(value: unknown, format: SchoolWorkshopFormat): string | null {
+  if (value === undefined || value === null) return null
+  if (format === 'onsite') return 'Encontro presencial não tem gravação.'
+  if (
+    typeof value !== 'number' ||
+    !Number.isInteger(value) ||
+    value < LIVE_RECORDING_RETENTION_DAYS_MIN ||
+    value > LIVE_RECORDING_RETENTION_DAYS_MAX
+  )
+    return `A gravação fica disponível de ${LIVE_RECORDING_RETENTION_DAYS_MIN} a ${LIVE_RECORDING_RETENTION_DAYS_MAX} dias.`
+  return null
 }
 
 /** O que a agenda precisa caber: a oferta, o período das oficinas e o agora. */
@@ -175,7 +202,14 @@ export function schoolWorkshopScheduleIssue(
 ): string | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return 'Informe a agenda.'
   const input = value as Record<string, unknown>
-  const known = ['offeringId', 'offeringVersion', 'classId', 'conductorUserIds', 'encounters']
+  const known = [
+    'offeringId',
+    'offeringVersion',
+    'classId',
+    'conductorUserIds',
+    'encounters',
+    'recordingRetentionDays',
+  ]
   if (Object.keys(input).some((key) => !known.includes(key)))
     return 'Informe só o que a agenda pede.'
   if (typeof input.classId !== 'string' || !UUID.test(input.classId)) return 'Escolha a turma.'
@@ -188,26 +222,34 @@ export function schoolWorkshopScheduleIssue(
       input.encounters,
       bounds.offering.lessons.map((lesson) => lesson.id),
       bounds,
-    )
+    ) ??
+    recordingIssue(input.recordingRetentionDays, bounds.offering.format)
   )
 }
 
 /** O motivo da recusa do reagendamento, ou `null`. */
 export function schoolWorkshopRescheduleIssue(
   value: unknown,
-  bounds: Omit<SchoolWorkshopScheduleBounds, 'offering'> & { lessonIds: readonly string[] },
+  bounds: Omit<SchoolWorkshopScheduleBounds, 'offering'> & {
+    lessonIds: readonly string[]
+    format: SchoolWorkshopFormat
+  },
 ): string | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return 'Informe a nova agenda.'
   const input = value as Record<string, unknown>
   if (
-    Object.keys(input).some((key) => !['version', 'conductorUserIds', 'encounters'].includes(key))
+    Object.keys(input).some(
+      (key) =>
+        !['version', 'conductorUserIds', 'encounters', 'recordingRetentionDays'].includes(key),
+    )
   )
     return 'Para trocar a oficina ou a turma, cancele e agende de novo.'
   if (typeof input.version !== 'number' || !Number.isInteger(input.version) || input.version < 1)
     return 'Abra a agenda de novo antes de mudar.'
   return (
     conductorsIssue(input.conductorUserIds, bounds.maxConductors) ??
-    encountersIssue(input.encounters, bounds.lessonIds, bounds)
+    encountersIssue(input.encounters, bounds.lessonIds, bounds) ??
+    recordingIssue(input.recordingRetentionDays, bounds.format)
   )
 }
 

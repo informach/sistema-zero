@@ -19,6 +19,10 @@ import {
 } from '@sistemazero/core/account-removal/case'
 import { ConfirmAdultRemovalRequestSchema } from '@sistemazero/core/account-removal/confirmation'
 import {
+  type LearnerRemovalPeerRequest,
+  learnerRemovalPeerReceiptHash,
+} from '@sistemazero/core/account-removal/learner'
+import {
   ADULT_REMOVAL_RETENTION_POLICIES,
   type AdultRemovalPeerNamespace,
   type AdultRemovalPeerReceipt,
@@ -114,6 +118,7 @@ import { ReadStaffAccessRightsAuthorityService } from '../../src/application/int
 import { ReadStaffConversationAuthorityService } from '../../src/application/internal/read-staff-conversation-authority.service'
 import { ReadStaffLearningPreviewService } from '../../src/application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
+import { LearnerRemovalWorker } from '../../src/application/maintenance/learner-removal-worker'
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
 import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
 import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
@@ -174,6 +179,7 @@ import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persi
 import { DrizzleLearnerCertificateIdentityRepository } from '../../src/infrastructure/persistence/drizzle/learner-certificate-identity.repository'
 import { DrizzleLearnerLegacyAccessOriginRepository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
 import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
+import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from '../../src/infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleOtpCodeRepository } from '../../src/infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzleOwnParentSessionRepository } from '../../src/infrastructure/persistence/drizzle/own-parent-session.repository'
@@ -210,6 +216,7 @@ import {
   impersonationTokens,
   institutionLinkSources,
   institutionLinks,
+  learnerRemovalOperations,
   otpCodes,
   passwordResetTokens,
   profileConsentDecisions,
@@ -14171,5 +14178,270 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const receipt = ConsentPolicyWithdrawalReceiptSchema.parse(await response.json())
     expect(receipt.withdrawnBy).toBe(fixture.operator)
     expect(receipt.reason).toBe('policy_change')
+  })
+
+  describe('exclusão definitiva do perfil da criança (lote 2, Auth)', () => {
+    function removal(clock: () => Date = () => now) {
+      return new DrizzleLearnerRemovalRepository(current().db, clock)
+    }
+
+    test('o principal pede: perfil bloqueado, aparelhos revogados, 7 dias para desistir; repetir devolve a mesma', async () => {
+      const home = await household()
+      const operationId = randomUUID()
+      const view = await removal().request(actor(home.principalId), home.profileId, operationId)
+      expect(view).toMatchObject({
+        operationId,
+        state: 'scheduled',
+        eraseAfter: new Date(now.getTime() + 7 * 86_400_000).toISOString(),
+      })
+      const [profile] = await current()
+        .db.select({ status: profiles.status })
+        .from(profiles)
+        .where(eq(profiles.id, home.profileId))
+      expect(profile?.status).toBe('archived')
+      expect(await removal().request(actor(home.principalId), home.profileId, operationId)).toEqual(
+        view,
+      )
+      expect(
+        await rejectionOf(() =>
+          removal().request(actor(home.principalId), home.profileId, randomUUID()),
+        ),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+      expect(await removal().read(actor(home.principalId), home.profileId)).toEqual(view)
+      // O perfil arquivado some da lista da família; a exclusão em andamento aparece aqui.
+      const mine = await removal().listMine(actor(home.principalId))
+      expect(mine.find((item) => item.removal.operationId === operationId)?.removal).toEqual(view)
+      expect(await removal().listMine(actor(await newUser()))).toEqual([])
+    })
+
+    test('quem não tem a guarda não pede nem lê; login antigo pede de novo a senha', async () => {
+      const home = await household(),
+        stranger = await newUser()
+      expect(
+        await rejectionOf(() => removal().request(actor(stranger), home.profileId, randomUUID())),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+      expect(
+        await rejectionOf(() => removal().read(actor(stranger), home.profileId)),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+      const old = await parentSession(home.principalId, Math.floor(now.getTime() / 1000) - 20 * 60)
+      expect(
+        await rejectionOf(() =>
+          removal().request(
+            { ...actor(home.principalId), sessionId: old.sessionId },
+            home.profileId,
+            randomUUID(),
+          ),
+        ),
+      ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+      const [profile] = await current()
+        .db.select({ status: profiles.status })
+        .from(profiles)
+        .where(eq(profiles.id, home.profileId))
+      expect(profile?.status).toBe('active')
+    })
+
+    test('cancelar no prazo devolve o perfil; depois do prazo não cancela e o propósito passa a valer', async () => {
+      const home = await household()
+      const first = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, first)
+      const cancelled = await removal().cancel(actor(home.principalId), home.profileId, first)
+      expect(cancelled.state).toBe('cancelled')
+      const [back] = await current()
+        .db.select({ status: profiles.status })
+        .from(profiles)
+        .where(eq(profiles.id, home.profileId))
+      expect(back?.status).toBe('active')
+      const second = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, second)
+      const target = { kind: 'learner_profile' as const, profileId: home.profileId }
+      const request = {
+        purpose: 'learner_removal_purpose_v1' as const,
+        operationId: second,
+        target,
+      }
+      // No prazo: não há o que apagar.
+      expect((await removal().purpose(request)).confirmation).toBeNull()
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      // Uma sessão nova, de agora (a de antes venceu), e o prazo já passou: não cancela mais.
+      const fresh = await parentSession(home.principalId, Math.floor(later.getTime() / 1000), later)
+      expect(
+        await rejectionOf(() =>
+          removal(() => later).cancel(
+            { ...actor(home.principalId), sessionId: fresh.sessionId },
+            home.profileId,
+            second,
+          ),
+        ),
+      ).toMatchObject({ code: 'LEARNER_REMOVAL_CONFLICT' })
+      const purpose = await removal(() => later).purpose(request)
+      expect(purpose.confirmation?.record).toMatchObject({
+        operationId: second,
+        requestedBy: home.principalId,
+      })
+      // Operação cancelada nunca confirma.
+      expect(
+        (await removal(() => later).purpose({ ...request, operationId: first })).confirmation,
+      ).toBeNull()
+    })
+
+    function fakePeer(retained: Record<string, number> = {}, down = false) {
+      const calls: string[] = []
+      return {
+        calls,
+        peer: {
+          namespace: 'members' as const,
+          async purge(request: LearnerRemovalPeerRequest) {
+            calls.push(request.operationId)
+            if (down) throw new Error('fora do ar')
+            const base = {
+              namespace: 'members' as const,
+              operationId: request.operationId,
+              target: request.target,
+              state: 'peer_purged' as const,
+              purposeHash: request.expectedPurposeHash,
+              policy: 'members-learner-v1',
+              completedAt: now.toISOString(),
+              deleted: { lesson_progress: 2 },
+              queued: {},
+              retained,
+            }
+            return { ...base, receiptHash: learnerRemovalPeerReceiptHash(base) }
+          },
+        },
+      }
+    }
+
+    test('depois do prazo o trabalhador chama o par e finaliza: o perfil e a guarda saem, o registro mínimo fica', async () => {
+      const home = await household()
+      const operationId = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, operationId)
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const f = fakePeer()
+      // No prazo, nada é chamado.
+      expect(
+        (
+          await new LearnerRemovalWorker(
+            removal(),
+            [f.peer],
+            createLogger({ level: 'error' }),
+          ).runCycle(50)
+        )[operationId],
+      ).toBeUndefined()
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [f.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[operationId]).toBe('finalized')
+      expect(f.calls).toContain(operationId)
+      expect(
+        await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+      ).toEqual([])
+      expect(
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.profileId, home.profileId)),
+      ).toEqual([])
+      const [operation] = await current()
+        .db.select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(operation?.state).toBe('finalized')
+      // Mais uma volta não pega a mesma operação.
+      expect((await worker.runCycle(50))[operationId]).toBeUndefined()
+    })
+
+    test('com histórico escolar (vínculo já encerrado), vai à revisão antes de qualquer par apagar', async () => {
+      const home = await household()
+      const operationId = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, operationId)
+      await current()
+        .db.insert(institutionLinks)
+        .values({
+          id: randomUUID(),
+          subjectId: home.profileId,
+          subjectKind: 'profile',
+          institutionId: randomUUID(),
+          institutionKind: 'escola',
+          role: 'aluno',
+          status: 'ended',
+          startsAt: new Date(now.getTime() - 86_400_000),
+          endsAt: now,
+          createdAt: now,
+          updatedAt: now,
+        })
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const f = fakePeer()
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [f.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[operationId]).toBeUndefined()
+      expect(f.calls).not.toContain(operationId)
+      const [operation] = await current()
+        .db.select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(operation?.state).toBe('review')
+    })
+
+    test('perfil-padrão com o mesmo UUID da conta vai à revisão antes de qualquer par apagar', async () => {
+      const principalId = await newUser()
+      const profileId = await legacyProfile(principalId, principalId)
+      if (!(await repository.preserveLegacyOwner(principalId, profileId, now)))
+        throw new Error('Família não preservada.')
+      const operationId = randomUUID()
+      await removal().request(actor(principalId), profileId, operationId)
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const f = fakePeer()
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [f.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[operationId]).toBeUndefined()
+      expect(f.calls).not.toContain(operationId)
+      const [operation] = await current()
+        .db.select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(operation?.state).toBe('review')
+    })
+
+    test('par fora do ar espera; recibo com algo retido vai à revisão e o perfil fica', async () => {
+      const down = await household()
+      const downOperation = randomUUID()
+      await removal().request(actor(down.principalId), down.profileId, downOperation)
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const offline = fakePeer({}, true)
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [offline.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[downOperation]).toBe('retry')
+      // A espera crescente segura a próxima tentativa.
+      expect((await worker.runCycle(50))[downOperation]).toBeUndefined()
+      const held = await household()
+      const heldOperation = randomUUID()
+      await removal().request(actor(held.principalId), held.profileId, heldOperation)
+      const retaining = fakePeer({ learning_creations: 3 })
+      expect(
+        (
+          await new LearnerRemovalWorker(
+            removal(() => later),
+            [retaining.peer],
+            createLogger({ level: 'error' }),
+          ).runCycle(50)
+        )[heldOperation],
+      ).toBe('review')
+      const [profile] = await current()
+        .db.select({ status: profiles.status })
+        .from(profiles)
+        .where(eq(profiles.id, held.profileId))
+      expect(profile?.status).toBe('archived')
+    })
   })
 })

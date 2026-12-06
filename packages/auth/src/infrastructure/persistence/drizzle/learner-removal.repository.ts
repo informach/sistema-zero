@@ -1,0 +1,539 @@
+import {
+  canonicalLearnerRemovalConfirmation,
+  LEARNER_REMOVAL_GRACE_MS,
+  type LearnerRemovalConfirmationRecord,
+  LearnerRemovalConfirmationRecordSchema,
+  type LearnerRemovalNamespace,
+  type LearnerRemovalPeerReceipt,
+  LearnerRemovalPeerReceiptSchema,
+  type LearnerRemovalPurpose,
+  type LearnerRemovalPurposeRequest,
+  LearnerRemovalPurposeRequestSchema,
+  LearnerRemovalPurposeSchema,
+  type LearnerRemovalView,
+  LearnerRemovalViewSchema,
+  learnerRemovalCancelable,
+  learnerRemovalFinalizable,
+  learnerRemovalPurposeHash,
+} from '@sistemazero/core/account-removal/learner'
+import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
+import { sha256Hex } from '@sistemazero/core/security'
+import { and, asc, desc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
+import {
+  LearnerRemovalConflictError,
+  LearnerRemovalPrincipalRequiredError,
+  LearnerRemovalPurposeUnavailableError,
+  LearnerRemovalSchoolLinkedError,
+} from '../../../domain/profile/learner-removal.errors'
+import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
+import type { Database } from './db'
+import { readGuardianAuthority } from './family.repository'
+import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
+import {
+  guardianCreationDeclarations,
+  guardianInvitations,
+  institutionAccessTickets,
+  institutionBadges,
+  institutionLearnerProfiles,
+  institutionLinks,
+  institutionSchoolSessions,
+  learnerRemovalOperations as operations,
+  profileCreationIntents,
+  profileGuardians,
+  profiles,
+  studyCodes,
+  studyGrants,
+} from './schema'
+import { isSqlWindowFailure } from './sql-window-failure'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+type Row = typeof operations.$inferSelect
+const LIVE = ['scheduled', 'erasing', 'review'] as const
+
+function viewOf(row: Row): LearnerRemovalView {
+  return LearnerRemovalViewSchema.parse({
+    operationId: row.id,
+    target: { kind: 'learner_profile', profileId: row.profileId },
+    state: row.state,
+    requestedAt: row.requestedAt.toISOString(),
+    eraseAfter: row.eraseAfter.toISOString(),
+    cancelledAt: row.cancelledAt?.toISOString() ?? null,
+    finalizedAt: row.finalizedAt?.toISOString() ?? null,
+  })
+}
+
+function parentActor(input: VerifiedActor) {
+  const actor = VerifiedActorSchema.parse(input)
+  if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
+    throw new LearnerRemovalPrincipalRequiredError()
+  return actor
+}
+
+/** A guarda principal ativa, lida sem exigir o perfil ativo (o perfil em exclusão está arquivado). */
+async function principalOf(tx: Tx, userId: string, profileId: string) {
+  const [row] = await tx
+    .select({ userId: profileGuardians.userId })
+    .from(profileGuardians)
+    .where(
+      and(
+        eq(profileGuardians.profileId, profileId),
+        eq(profileGuardians.userId, userId),
+        eq(profileGuardians.role, 'principal'),
+        eq(profileGuardians.state, 'active'),
+      ),
+    )
+    .limit(1)
+  return Boolean(row)
+}
+
+/**
+ * Exclusão definitiva do perfil da criança, lado Auth (lote 2). A cerca é o perfil arquivado
+ * (`status='archived'`, que todos os leitores já tratam como fora de uso; a criança canônica não
+ * pode ser arquivada por outro caminho) mais a operação viva. Cancelar dentro do prazo devolve o
+ * perfil a `active`. Os aparelhos e códigos de estudo são revogados na hora (desistindo, a família
+ * autoriza de novo).
+ */
+/**
+ * Histórico escolar da criança no Auth (vínculo, perfil da escola, ingresso, crachá, sessão). Os
+ * registros da escola não são apagados (decisão de 06/12/2026): com histórico, a operação vai à
+ * revisão da equipe ANTES de qualquer par apagar, para a equipe conferir com a escola.
+ */
+async function schoolHistory(tx: Tx, profileId: string) {
+  const [row] = await tx.execute<{ count: number }>(
+    sql`select (select count(*) from ${institutionLinks} where subject_kind='profile' and subject_id=${profileId}::uuid) + (select count(*) from ${institutionLearnerProfiles} where profile_id=${profileId}::uuid or provisional_profile_id=${profileId}::uuid) + (select count(*) from ${institutionAccessTickets} where profile_id=${profileId}::uuid or redeemed_profile_id=${profileId}::uuid) + (select count(*) from ${institutionBadges} where profile_id=${profileId}::uuid) + (select count(*) from ${institutionSchoolSessions} where profile_id=${profileId}::uuid) as count`,
+  )
+  return Number(row?.count ?? 0)
+}
+
+/**
+ * Perfil-padrão legado com o mesmo UUID de uma conta adulta: nos outros serviços, o que é do
+ * adulto tem a mesma chave (inclusive `creations/<id>/` no R2) e não se distingue. Vai à revisão
+ * antes de qualquer par apagar (06/12/2026).
+ */
+async function sharesAccountId(tx: Tx, profileId: string) {
+  const [row] = await tx.execute<{ count: number }>(
+    sql`select count(*)::int as count from auth.users where id=${profileId}::uuid`,
+  )
+  return Number(row?.count ?? 0) > 0
+}
+
+export class DrizzleLearnerRemovalRepository {
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  async request(
+    input: VerifiedActor,
+    profileId: string,
+    operationId: string,
+  ): Promise<LearnerRemovalView> {
+    const actor = parentActor(input)
+    return this.db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${actor.actorId}`}, 0))`,
+      )
+      const [replay] = await tx.select().from(operations).where(eq(operations.id, operationId))
+      if (replay) {
+        if (replay.profileId !== profileId || replay.requestedBy !== actor.actorId)
+          throw new LearnerRemovalConflictError()
+        return viewOf(replay)
+      }
+      const [profile] = await tx
+        .select()
+        .from(profiles)
+        .where(eq(profiles.id, profileId))
+        .for('update')
+      if (
+        profile?.status !== 'active' ||
+        !['family_account', 'recovery_pending'].includes(profile.custodyKind ?? '')
+      )
+        throw new ProfileNotFoundError()
+      return withCurrentParentCommand(
+        tx,
+        actor.actorId,
+        actor.sessionId,
+        this.clock,
+        true,
+        async ({ now }) => {
+          const authority = await readGuardianAuthority(
+            tx,
+            actor.actorId,
+            profileId,
+            'manage_consents',
+            now,
+            false,
+          )
+          if (!authority) throw new ProfileNotFoundError()
+          if (authority.guardian.role !== 'principal')
+            throw new LearnerRemovalPrincipalRequiredError()
+          const [live] = await tx
+            .select({ id: operations.id })
+            .from(operations)
+            .where(and(eq(operations.profileId, profileId), inArray(operations.state, [...LIVE])))
+            .limit(1)
+          if (live) throw new LearnerRemovalConflictError('A exclusão deste perfil já foi pedida.')
+          // A escola encerra o vínculo dela antes (o ciclo do perfil escolar é da escola).
+          const [school] = await tx
+            .select({ id: institutionLinks.id })
+            .from(institutionLinks)
+            .where(
+              and(
+                eq(institutionLinks.subjectId, profileId),
+                eq(institutionLinks.subjectKind, 'profile'),
+                ne(institutionLinks.status, 'ended'),
+              ),
+            )
+            .limit(1)
+          if (school) throw new LearnerRemovalSchoolLinkedError()
+          const record: LearnerRemovalConfirmationRecord =
+            LearnerRemovalConfirmationRecordSchema.parse({
+              operationId,
+              target: { kind: 'learner_profile', profileId },
+              requestedBy: actor.actorId,
+              requestedAt: now.toISOString(),
+              eraseAfter: new Date(now.getTime() + LEARNER_REMOVAL_GRACE_MS).toISOString(),
+            })
+          const [row] = await tx
+            .insert(operations)
+            .values({
+              id: operationId,
+              profileId,
+              requestedBy: actor.actorId,
+              state: 'scheduled',
+              requestedAt: now,
+              eraseAfter: new Date(record.eraseAfter),
+              purposeHash: learnerRemovalPurposeHash(record),
+              confirmationRecord: record,
+            })
+            .returning()
+          if (!row) throw new LearnerRemovalConflictError()
+          await tx
+            .update(profiles)
+            .set({ status: 'archived', updatedAt: now })
+            .where(eq(profiles.id, profileId))
+          await tx
+            .update(studyGrants)
+            .set({ revokedAt: now })
+            .where(and(eq(studyGrants.profileId, profileId), isNull(studyGrants.revokedAt)))
+          await tx
+            .update(studyCodes)
+            .set({ revokedAt: now })
+            .where(and(eq(studyCodes.profileId, profileId), isNull(studyCodes.revokedAt)))
+          return viewOf(row)
+        },
+      )
+    })
+  }
+
+  async cancel(
+    input: VerifiedActor,
+    profileId: string,
+    operationId: string,
+  ): Promise<LearnerRemovalView> {
+    const actor = parentActor(input)
+    return this.db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${actor.actorId}`}, 0))`,
+      )
+      const [row] = await tx
+        .select()
+        .from(operations)
+        .where(and(eq(operations.id, operationId), eq(operations.profileId, profileId)))
+        .for('update')
+      if (!row) throw new ProfileNotFoundError()
+      return withCurrentParentCommand(
+        tx,
+        actor.actorId,
+        actor.sessionId,
+        this.clock,
+        true,
+        async ({ now }) => {
+          if (!(await principalOf(tx, actor.actorId, profileId)))
+            throw new LearnerRemovalPrincipalRequiredError()
+          if (row.state === 'cancelled') return viewOf(row)
+          if (!learnerRemovalCancelable(viewOf(row), now))
+            throw new LearnerRemovalConflictError(
+              'O prazo para desistir já passou: a exclusão está em andamento.',
+            )
+          const [cancelled] = await tx
+            .update(operations)
+            .set({ state: 'cancelled', cancelledAt: now, cancelledBy: actor.actorId })
+            .where(and(eq(operations.id, row.id), eq(operations.state, 'scheduled')))
+            .returning()
+          if (!cancelled) throw new LearnerRemovalConflictError()
+          await tx
+            .update(profiles)
+            .set({ status: 'active', updatedAt: now })
+            .where(and(eq(profiles.id, profileId), eq(profiles.status, 'archived')))
+          return viewOf(cancelled)
+        },
+      )
+    })
+  }
+
+  /**
+   * As exclusões em andamento das crianças de quem pede (qualquer guarda ativa), com o nome: o
+   * perfil está arquivado e some da lista da família; é daqui que a família desiste.
+   */
+  async listMine(input: VerifiedActor): Promise<{ removal: LearnerRemovalView; name: string }[]> {
+    const actor = parentActor(input)
+    return readForCurrentParent(this.db, this.clock, actor, this.clock(), async (tx, userId) => {
+      const rows = await tx
+        .select({ operation: operations, name: profiles.name })
+        .from(operations)
+        .innerJoin(
+          profileGuardians,
+          and(
+            eq(profileGuardians.profileId, operations.profileId),
+            eq(profileGuardians.userId, userId),
+            eq(profileGuardians.state, 'active'),
+          ),
+        )
+        .innerJoin(profiles, eq(profiles.id, operations.profileId))
+        .where(inArray(operations.state, [...LIVE]))
+        .orderBy(asc(operations.eraseAfter))
+        .limit(20)
+      return {
+        value: rows.map((row) => ({ removal: viewOf(row.operation), name: row.name })),
+        validUntil: Number.POSITIVE_INFINITY,
+      }
+    })
+  }
+
+  /** A exclusão mais recente do perfil, para quem tem a guarda (qualquer papel). */
+  async read(input: VerifiedActor, profileId: string): Promise<LearnerRemovalView | null> {
+    const actor = parentActor(input)
+    return readForCurrentParent(this.db, this.clock, actor, this.clock(), async (tx, userId) => {
+      const [guardian] = await tx
+        .select({ userId: profileGuardians.userId })
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, profileId),
+            eq(profileGuardians.userId, userId),
+            eq(profileGuardians.state, 'active'),
+          ),
+        )
+        .limit(1)
+      if (!guardian) throw new ProfileNotFoundError()
+      const [row] = await tx
+        .select()
+        .from(operations)
+        .where(eq(operations.profileId, profileId))
+        .orderBy(desc(operations.requestedAt))
+        .limit(1)
+      return { value: row ? viewOf(row) : null, validUntil: Number.POSITIVE_INFINITY }
+    })
+  }
+
+  /**
+   * O propósito relido pelos pares (janela de 2 s). Só confirma depois do prazo e com a operação
+   * viva; cancelada, finalizada ou ainda no prazo, `confirmation: null`.
+   */
+  async purpose(input: LearnerRemovalPurposeRequest): Promise<LearnerRemovalPurpose> {
+    const request = LearnerRemovalPurposeRequestSchema.parse(input),
+      started = this.clock().getTime(),
+      deadline = started + 2000,
+      assertCurrent = () => {
+        const at = this.clock().getTime()
+        if (!Number.isFinite(at) || at < started || at >= deadline)
+          throw new LearnerRemovalPurposeUnavailableError()
+        return at
+      }
+    assertCurrent()
+    try {
+      return await this.db.transaction(
+        async (tx) => {
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${Math.max(1, deadline - assertCurrent())}ms`},true)`,
+          )
+          const [row] = await tx
+            .select()
+            .from(operations)
+            .where(
+              and(
+                eq(operations.id, request.operationId),
+                eq(operations.profileId, request.target.profileId),
+              ),
+            )
+          const checkedAt = assertCurrent()
+          const confirmation =
+            row &&
+            (row.state === 'scheduled' || row.state === 'erasing') &&
+            row.eraseAfter.getTime() <= checkedAt
+              ? {
+                  record: LearnerRemovalConfirmationRecordSchema.parse(row.confirmationRecord),
+                  purposeHash: row.purposeHash,
+                }
+              : null
+          if (
+            confirmation &&
+            sha256Hex(canonicalLearnerRemovalConfirmation(confirmation.record)) !==
+              confirmation.purposeHash
+          )
+            throw new LearnerRemovalPurposeUnavailableError()
+          const result = LearnerRemovalPurposeSchema.safeParse({
+            source: 'auth-learner-removal-purpose-v1',
+            request,
+            confirmation,
+            checkedAt: new Date(checkedAt).toISOString(),
+            validUntil: new Date(deadline).toISOString(),
+          })
+          if (!result.success) throw new LearnerRemovalPurposeUnavailableError()
+          assertCurrent()
+          return result.data
+        },
+        { isolationLevel: 'repeatable read', accessMode: 'read only' },
+      )
+    } catch (cause) {
+      if (isSqlWindowFailure(cause)) throw new LearnerRemovalPurposeUnavailableError()
+      throw cause
+    }
+  }
+
+  // ── Lote 4: o trabalhador ───────────────────────────────────────────────────────────────────
+
+  /** As operações vencidas e livres, com lease de 2 minutos (uma réplica de cada vez). */
+  async claimDue(limit: number): Promise<
+    {
+      operationId: string
+      profileId: string
+      purposeHash: string
+      receipts: Record<string, LearnerRemovalPeerReceipt>
+    }[]
+  > {
+    const now = this.clock()
+    return this.db.transaction(async (tx) => {
+      const rows = await tx
+        .select()
+        .from(operations)
+        .where(
+          and(
+            inArray(operations.state, ['scheduled', 'erasing']),
+            lte(operations.eraseAfter, now),
+            or(isNull(operations.leaseUntil), lte(operations.leaseUntil, now)),
+            or(isNull(operations.nextAttemptAt), lte(operations.nextAttemptAt, now)),
+          ),
+        )
+        .orderBy(asc(operations.eraseAfter), asc(operations.id))
+        .limit(limit)
+        .for('update', { skipLocked: true })
+      const due: typeof rows = []
+      for (const row of rows) {
+        // Com histórico escolar ou com o UUID de uma conta, nada é apagado: revisão antes dos pares.
+        if (
+          (await schoolHistory(tx, row.profileId)) > 0 ||
+          (await sharesAccountId(tx, row.profileId))
+        ) {
+          await tx
+            .update(operations)
+            .set({ state: 'review', leaseUntil: null })
+            .where(eq(operations.id, row.id))
+          continue
+        }
+        await tx
+          .update(operations)
+          .set({ state: 'erasing', leaseUntil: new Date(now.getTime() + 120_000) })
+          .where(eq(operations.id, row.id))
+        due.push(row)
+      }
+      return due.map((row) => ({
+        operationId: row.id,
+        profileId: row.profileId,
+        purposeHash: row.purposeHash,
+        receipts: row.receipts as Record<string, LearnerRemovalPeerReceipt>,
+      }))
+    })
+  }
+
+  async recordReceipt(operationId: string, receipt: LearnerRemovalPeerReceipt) {
+    const parsed = LearnerRemovalPeerReceiptSchema.parse(receipt)
+    await this.db
+      .update(operations)
+      .set({
+        receipts: sql`${operations.receipts} || ${JSON.stringify({ [parsed.namespace]: parsed })}::jsonb`,
+      })
+      .where(and(eq(operations.id, operationId), eq(operations.state, 'erasing')))
+  }
+
+  /** Espera crescente (1 min, dobrando, até 1 h). O lease cai para a próxima volta. */
+  async fail(operationId: string, error: string) {
+    const now = this.clock()
+    await this.db
+      .update(operations)
+      .set({
+        attempts: sql`${operations.attempts} + 1`,
+        lastError: error.slice(0, 200),
+        leaseUntil: null,
+        nextAttemptAt: sql`${now.toISOString()}::timestamptz + least(interval '1 hour', interval '1 minute' * power(2, least(${operations.attempts}, 6)))`,
+      })
+      .where(eq(operations.id, operationId))
+  }
+
+  /**
+   * Com os recibos de todos os pares ligados: apaga o que o Auth guarda da criança (guarda,
+   * autoridades, convites, consentimentos, declarações e o perfil; o resto cai em cascata) e
+   * finaliza. Recibo com algo retido, ou vínculo escolar no Auth, leva à revisão da equipe.
+   */
+  async finalize(
+    operationId: string,
+    enabled: readonly LearnerRemovalNamespace[],
+  ): Promise<'finalized' | 'review' | 'incomplete'> {
+    return this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .select()
+        .from(operations)
+        .where(eq(operations.id, operationId))
+        .for('update')
+      if (row?.state !== 'erasing') return 'incomplete'
+      const receipts = Object.values(row.receipts as Record<string, LearnerRemovalPeerReceipt>)
+      const decision = learnerRemovalFinalizable(receipts, enabled)
+      if (decision === 'incomplete') return 'incomplete'
+      const now = this.clock()
+      const profileId = row.profileId
+      if (decision === 'review' || (await schoolHistory(tx, profileId)) > 0) {
+        await tx
+          .update(operations)
+          .set({ state: 'review', leaseUntil: null })
+          .where(eq(operations.id, operationId))
+        return 'review'
+      }
+      // As cadeias (autoridade anterior, decisão substituída, tentativa anterior) saem do fim para
+      // o começo: a FK é RESTRICT, então cada volta tira só quem ninguém mais aponta.
+      const chain = async (table: string, self: string) => {
+        for (let round = 0; round < 200; round++) {
+          const deleted = await tx.execute<{ id: string }>(
+            sql`delete from ${sql.raw(table)} t where t.profile_id=${profileId}::uuid and not exists (select 1 from ${sql.raw(table)} r where r.profile_id=${profileId}::uuid and r.${sql.raw(self)}=t.id) returning t.id`,
+          )
+          if (deleted.length === 0) return
+        }
+        throw new LearnerRemovalConflictError('A cadeia de registros da criança não fechou.')
+      }
+      const plain = async (query: SQL) => {
+        await tx.execute(query)
+      }
+      // A admissão aponta para a tentativa atual e o histórico de mudanças para cada tentativa, as
+      // duas com RESTRICT: saem antes das tentativas (a admissão cairia só com o perfil, no fim).
+      await plain(
+        sql`delete from auth.profile_admission_changes where profile_id=${profileId}::uuid`,
+      )
+      await plain(sql`delete from auth.profile_admissions where profile_id=${profileId}::uuid`)
+      await chain('auth.profile_admission_attempts', 'predecessor_id')
+      await plain(sql`delete from ${profileGuardians} where profile_id=${profileId}::uuid`)
+      await plain(sql`delete from ${guardianInvitations} where profile_id=${profileId}::uuid`)
+      await chain('auth.profile_consent_decisions', 'replaces_decision_id')
+      await plain(sql`delete from ${profileCreationIntents} where profile_id=${profileId}::uuid`)
+      await chain('auth.guardian_authorities', 'parent_authority_id')
+      await plain(
+        sql`delete from ${guardianCreationDeclarations} where profile_id=${profileId}::uuid`,
+      )
+      await plain(sql`delete from ${profiles} where id=${profileId}::uuid`)
+      await tx
+        .update(operations)
+        .set({ state: 'finalized', finalizedAt: now, leaseUntil: null })
+        .where(eq(operations.id, operationId))
+      return 'finalized'
+    })
+  }
+}

@@ -82,6 +82,7 @@ import { hubModerationDeliveryRoutes } from './routes/hub-moderation-delivery.ro
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
 import { kidsJourneyRoutes } from './routes/kids-journey.routes'
 import { kidsProfileAdmissionRoutes } from './routes/kids-profile-admission.routes'
+import { learnerRemovalPeerRoutes } from './routes/learner-removal-peer.routes'
 import { type LearningRoutesDeps, learningRoutes } from './routes/learning.routes'
 import {
   LEARNING_HISTORY_DECISIONS_BODY_BYTES,
@@ -160,6 +161,8 @@ export interface HttpDeps {
   /** P1-02: fontes da família para a criação de perfil (D2 atestado pelo Auth). */
   familyProfileSources?: Parameters<typeof familyProfileSourcesRoutes>[0]
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
+  /** Exclusão definitiva do perfil da criança (lote 3). */
+  learnerRemovalPeer?: Parameters<typeof learnerRemovalPeerRoutes>[0]
   /** P1-05: entrega de componentes comprados (só o funil, pelo Gateway). */
   commerceFulfillment?: Parameters<typeof commerceFulfillmentRoutes>[0]
   /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
@@ -644,6 +647,9 @@ export function createServer(deps: HttpDeps) {
     deps.commerceFulfillment ? commerceFulfillmentRoutes(deps.commerceFulfillment) : new Elysia(),
   )
   app.use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
+  app.use(
+    deps.learnerRemovalPeer ? learnerRemovalPeerRoutes(deps.learnerRemovalPeer) : new Elysia(),
+  )
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())

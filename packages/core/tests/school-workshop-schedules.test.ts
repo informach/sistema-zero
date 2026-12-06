@@ -13,7 +13,12 @@ const OUTRA = '0a1b2c3d-0000-4000-8000-0000000000bb'
 const OFERTA = '0a1b2c3d-0000-4000-8000-0000000000cc'
 const now = Date.parse('2027-03-01T12:00:00.000Z')
 const bounds = {
-  offering: { status: 'ativa' as const, version: 2, lessons: [{ id: 'a1' }, { id: 'a2' }] },
+  offering: {
+    status: 'ativa' as const,
+    version: 2,
+    format: 'classroom' as const,
+    lessons: [{ id: 'a1' }, { id: 'a2' }],
+  },
   maxConductors: 2,
   firstDay: '2027-02-01',
   lastDay: '2027-06-30',
@@ -114,7 +119,7 @@ describe('a agenda das oficinas da escola', () => {
 
   test('reagendar troca datas e quem conduz; oferta e turma não mudam', () => {
     const { offering: _o, ...rest } = bounds
-    const limites = { ...rest, lessonIds: ['a1', 'a2'] }
+    const limites = { ...rest, lessonIds: ['a1', 'a2'], format: 'classroom' as const }
     expect(
       schoolWorkshopRescheduleIssue(
         { version: 1, conductorUserIds: [P2], encounters: encontros },
@@ -127,6 +132,38 @@ describe('a agenda das oficinas da escola', () => {
         limites,
       ),
     ).toBe('Para trocar a oficina ou a turma, cancele e agende de novo.')
+    // E-8: a gravação pode mudar no reagendamento; no presencial, não existe.
+    expect(
+      schoolWorkshopRescheduleIssue(
+        { version: 1, conductorUserIds: [P2], encounters: encontros, recordingRetentionDays: 7 },
+        limites,
+      ),
+    ).toBeNull()
+    expect(
+      schoolWorkshopRescheduleIssue(
+        { version: 1, conductorUserIds: [P2], encounters: encontros, recordingRetentionDays: 7 },
+        { ...limites, format: 'onsite' },
+      ),
+    ).toBe('Encontro presencial não tem gravação.')
+  })
+
+  test('E-8: a escola pede a gravação do online por 1 a 90 dias', () => {
+    expect(
+      schoolWorkshopScheduleIssue({ ...valida, recordingRetentionDays: 30 }, bounds),
+    ).toBeNull()
+    expect(
+      schoolWorkshopScheduleIssue({ ...valida, recordingRetentionDays: null }, bounds),
+    ).toBeNull()
+    for (const days of [0, 91, 1.5, '30'])
+      expect(schoolWorkshopScheduleIssue({ ...valida, recordingRetentionDays: days }, bounds)).toBe(
+        'A gravação fica disponível de 1 a 90 dias.',
+      )
+    expect(
+      schoolWorkshopScheduleIssue(
+        { ...valida, recordingRetentionDays: 30 },
+        { ...bounds, offering: { ...bounds.offering, format: 'onsite' } },
+      ),
+    ).toBe('Encontro presencial não tem gravação.')
   })
 
   test('o choque: a mesma turma, a mesma pessoa e o teto de salas; encostar não choca', () => {

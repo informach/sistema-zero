@@ -187,6 +187,18 @@ export class R2LiveHomeProjectStorage implements LiveHomeProjectStorage {
     await this.copiesClient.write(key, text, { type: 'application/json' })
   }
 
+  /** Apaga tudo sob o prefixo das cópias (a retirada da vaga). Repete até a listagem vir vazia. */
+  async deletePrefix(prefix: string): Promise<void> {
+    if (!prefix.startsWith('live-home-copies/v1/')) throw new Error('Prefixo fora das cópias.')
+    for (let page = 0; page < 100; page++) {
+      const listed = await this.copiesClient.list({ prefix, maxKeys: 1000 })
+      const keys = (listed.contents ?? []).map((item) => item.key)
+      if (!keys.length) return
+      for (const key of keys) await this.copiesClient.delete(key)
+    }
+    throw new Error('A retirada das cópias não terminou.')
+  }
+
   async readCopy(key: string, maxBytes: number): Promise<string | null> {
     const bytes = await this.read(this.copiesClient, key, maxBytes)
     return bytes ? new TextDecoder().decode(bytes) : null

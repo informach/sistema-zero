@@ -1,5 +1,63 @@
 # CLAUDE.md — @sistemazero/auth
 
+
+## Exclusão definitiva do perfil da criança, lote 2 (06/12/2026)
+
+Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano.md`.
+
+- **Operação:** tabela `learner_removal_operations` (migration 0057, sem FK para o perfil: é o
+  registro mínimo que fica). Só uma operação viva por criança.
+- **Repositório:** `learner-removal.repository.ts`.
+  - `request`: o responsável PRINCIPAL (`readGuardianAuthority('manage_consents')`, papel
+    `principal`), com login recente (`withCurrentParentCommand(requireRecent)`).
+    - Recusa a criança com vínculo escolar ativo (`LEARNER_REMOVAL_SCHOOL_LINKED`).
+    - Arquiva o perfil (a cerca), revoga as licenças e os códigos de estudo e agenda o apagamento
+      para daqui a 7 dias.
+  - `cancel`: só o principal, só `scheduled` e só no prazo; devolve o perfil a `active`.
+  - `read`: qualquer guarda ativa.
+  - `purpose`: lido pelos pares com janela de 2 s. Confirma só depois do prazo e com a operação
+    viva.
+- **Por que `archived` é a cerca:** a criança canônica não pode ser arquivada por outro caminho
+  (`archiveOwned` só aceita perfil legado), e os esquemas do core aceitam só `active` ou
+  `archived`. Não houve enum novo.
+- **Rotas:**
+  - `GET` e `POST /auth/parents/profiles/:id/removal`;
+  - `POST /auth/parents/profiles/:id/removal/:operationId/cancel` (no gateway);
+  - `POST /auth/internal/learner-removal-purpose` (S2S).
+- **Chave `LEARNER_REMOVAL_ENABLED`:** desligada por padrão. Só liga com o trabalhador e os pares
+  (lotes 3 e 4); sem eles, o perfil ficaria arquivado sem ninguém apagar.
+- **Trabalhador (lote 4):** `LearnerRemovalWorker`, um ciclo por minuto.
+  - Pega as operações vencidas com lease de 2 minutos.
+  - **Histórico escolar antes de tudo:** com vínculo escolar (mesmo encerrado), perfil da escola,
+    ingresso, crachá ou sessão escolar no Auth, a operação vai a `review` na hora de pegar, antes
+    de qualquer par apagar (`schoolHistory`). A equipe confere com a escola.
+  - **Perfil-padrão legado com o UUID de uma conta** (`auth.users` com o mesmo id): também vai a
+    `review` antes dos pares (`sharesAccountId`). Nos outros serviços, o que é do adulto tem a mesma
+    chave (inclusive `creations/<id>/` no R2) e não se distingue.
+  - **Pares fixos:** `LEARNER_REMOVAL_REQUIRED_PEERS` do core (members, hub, helpdesk, arquipelago),
+    nessa ordem. Não há variável de lista. Com `LEARNER_REMOVAL_ENABLED=true`, o Auth NÃO sobe sem
+    a URL e o token de todos: `MEMBERS_BASE_URL`/`MEMBERS_INTERNAL_TOKEN`, `HUB_BASE_URL`/
+    `HUB_INTERNAL_TOKEN`, `HELPDESK_BASE_URL`/`HELPDESK_INTERNAL_TOKEN` e `ARQUIPELAGO_BASE_URL`/
+    `ARQUIPELAGO_INTERNAL_TOKEN` (cada token é o `INTERNAL_API_TOKEN` do serviço). Motivo: um
+    par esquecido deixaria dados para trás depois da finalização, sem volta.
+  - Chama os pares que ainda não devolveram recibo e guarda cada recibo em `receipts`.
+  - Na falha, espera de 1 minuto, dobrando, até 1 hora.
+- **Finalização:** com todos os recibos, apaga, nesta ordem:
+  - o histórico de mudanças e a admissão (as duas apontam para a tentativa com RESTRICT; sem
+    isso, todo perfil criado pelo fluxo da família travava a finalização para sempre);
+  - tentativas de admissão;
+  - guarda;
+  - convites;
+  - consentimentos;
+  - intenções;
+  - autoridades;
+  - declarações;
+  - o perfil (o resto cai em cascata).
+
+  As cadeias com FK RESTRICT saem do fim para o começo. Vai para `review`, sem apagar o perfil,
+  quando há recibo com algo retido ou vínculo escolar no Auth.
+- **Lição dos testes:** dentro de `expect(...).rejects`, a transação recusada do Drizzle travava
+  neste ambiente. Os testes de banco conferem com `.catch`.
 ## Admissão do perfil assumido da escola (05/12/2026, lote C3)
 
 O claim da fila `profile_admissions` (`DrizzleProfileAdmissionRepository`) lê a origem da matrícula

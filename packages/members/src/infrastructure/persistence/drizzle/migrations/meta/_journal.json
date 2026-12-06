@@ -2010,6 +2010,20 @@
       "when": 1796557520326,
       "tag": "0286_bouncy_stepford_cuckoos",
       "breakpoints": true
+    },
+    {
+      "idx": 287,
+      "version": "7",
+      "when": 1796562556084,
+      "tag": "0287_famous_terror",
+      "breakpoints": true
+    },
+    {
+      "idx": 288,
+      "version": "7",
+      "when": 1796568488704,
+      "tag": "0288_illegal_lady_deathstrike",
+      "breakpoints": true
     }
   ]
 }

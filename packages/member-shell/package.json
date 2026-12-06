@@ -22,6 +22,7 @@
     "./routes/session-login": "./src/routes/session-login.ts",
     "./routes/parent-consents": "./src/routes/parent-consents.ts",
     "./routes/parent-profile-details": "./src/routes/parent-profile-details.ts",
+    "./routes/parent-learner-removal": "./src/routes/parent-learner-removal.ts",
     "./routes/parent-age-declaration": "./src/routes/parent-age-declaration.ts",
     "./routes/parent-learner-directory": "./src/routes/parent-learner-directory.ts",
     "./routes/parent-course-progress": "./src/routes/parent-course-progress.ts",

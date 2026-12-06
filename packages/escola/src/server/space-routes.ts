@@ -157,6 +157,12 @@ const optionalDay = (key: string) => (raw: Body) => {
   if (value === undefined || value === null || value === '') return SEND_NULL
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null
 }
+/** E-8: os dias de gravação pedidos (ausente ou vazio = não grava; a régua é do serviço). */
+const recordingDays = (raw: Body) => {
+  const value = raw.recordingRetentionDays
+  if (value === undefined || value === null || value === '') return undefined
+  return typeof value === 'number' && Number.isInteger(value) ? value : null
+}
 /** Os encontros da agenda (até 24): a aula e os dois instantes. */
 const encounters = (raw: Body) => {
   const value = raw.encounters
@@ -479,6 +485,7 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
         classId: requiredUuid('classId'),
         conductorUserIds: uuidList('conductorUserIds', true),
         encounters,
+        recordingRetentionDays: recordingDays,
       }),
   },
   {

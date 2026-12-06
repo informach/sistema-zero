@@ -274,6 +274,20 @@
       "when": 1796552541791,
       "tag": "0038_school_hub_origin_validate",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796564051999,
+      "tag": "0039_loving_raider",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796573233564,
+      "tag": "0040_fine_brood",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,8 @@
 import { randomUUID } from 'node:crypto'
+import {
+  LEARNER_REMOVAL_REQUIRED_PEERS,
+  type LearnerRemovalNamespace,
+} from '@sistemazero/core/account-removal/learner'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { BatchGetProfilesService } from './application/admin/batch-get-profiles/batch-get-profiles.service'
 import { BatchGetUsersService } from './application/admin/batch-get-users/batch-get-users.service'
@@ -67,6 +71,7 @@ import { WriteAuditLogService } from './application/internal/write-audit-log/wri
 import { LoginService } from './application/login/login.service'
 import { LogoutService } from './application/logout/logout.service'
 import { AdultRemovalWorker } from './application/maintenance/adult-removal-worker'
+import { LearnerRemovalWorker } from './application/maintenance/learner-removal-worker'
 import {
   adultNoticeJobState,
   NotifyAdultProfilesService,
@@ -103,6 +108,7 @@ import { StudyAccessService } from './application/study-access/study-access.serv
 import { AuthTokenService } from './application/tokens/auth-token.service'
 import type { Env } from './infrastructure/config/env'
 import { createAdultRemovalPeerHttpGateway } from './infrastructure/gateways/adult-removal-peer-http.gateway'
+import { createLearnerRemovalPeerHttpGateway } from './infrastructure/gateways/learner-removal-peer-http.gateway'
 import { createMembersAllowanceGateway } from './infrastructure/gateways/members-allowance.gateway'
 import { createMembersLearnerMaterializationGateway } from './infrastructure/gateways/members-learner-materialization.gateway'
 import { createMembersProfileCapacityGateway } from './infrastructure/gateways/members-profile-capacity.gateway'
@@ -154,6 +160,7 @@ import { DrizzleLearnerCertificateIdentityRepository } from './infrastructure/pe
 import { DrizzleLearnerLegacyAccessOriginRepository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
+import { DrizzleLearnerRemovalRepository } from './infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLearningEventDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistence/drizzle/legacy-family-bridge.repository'
@@ -588,6 +595,43 @@ export async function createApplication(env: Env): Promise<Application> {
           )
         })()
       : null
+  // Exclusão definitiva do perfil da criança (lotes 2 e 4): as rotas e o trabalhador.
+  const learnerRemoval = env.LEARNER_REMOVAL_ENABLED
+    ? new DrizzleLearnerRemovalRepository(db)
+    : null
+  const learnerRemovalPeerUrls: Partial<Record<LearnerRemovalNamespace, [string, string]>> = {
+    ...(membersToken ? { members: [env.MEMBERS_BASE_URL, membersToken] as [string, string] } : {}),
+    ...(hubBaseUrl && hubToken ? { hub: [hubBaseUrl, hubToken] as [string, string] } : {}),
+    ...(env.HELPDESK_BASE_URL && env.HELPDESK_INTERNAL_TOKEN
+      ? { helpdesk: [env.HELPDESK_BASE_URL, env.HELPDESK_INTERNAL_TOKEN] as [string, string] }
+      : {}),
+    ...(env.ARQUIPELAGO_BASE_URL && env.ARQUIPELAGO_INTERNAL_TOKEN
+      ? {
+          arquipelago: [env.ARQUIPELAGO_BASE_URL, env.ARQUIPELAGO_INTERNAL_TOKEN] as [
+            string,
+            string,
+          ],
+        }
+      : {}),
+  }
+  // Ligada, a exclusão exige todos os pares: sem um deles, a finalização deixaria dados para trás.
+  const missingLearnerRemovalPeers = LEARNER_REMOVAL_REQUIRED_PEERS.filter(
+    (name) => !learnerRemovalPeerUrls[name],
+  )
+  if (learnerRemoval && missingLearnerRemovalPeers.length > 0)
+    throw new Error(
+      `LEARNER_REMOVAL_ENABLED exige a URL e o token de todos os pares; faltam: ${missingLearnerRemovalPeers.join(', ')}`,
+    )
+  const learnerRemovalWorker = learnerRemoval
+    ? new LearnerRemovalWorker(
+        learnerRemoval,
+        LEARNER_REMOVAL_REQUIRED_PEERS.map((namespace) => {
+          const [baseUrl, internalToken] = learnerRemovalPeerUrls[namespace]!
+          return createLearnerRemovalPeerHttpGateway({ namespace, baseUrl, internalToken })
+        }),
+        logger,
+      )
+    : null
   const listProfiles = new ListProfilesService(profilesRepo)
   const createProfile = new CreateProfileService(
     profilesRepo,
@@ -672,6 +716,7 @@ export async function createApplication(env: Env): Promise<Application> {
     parentProfileDetails: new ParentProfileDetailsService(
       new DrizzleProfileAdministrationRepository(db, () => crypto.randomUUID()),
     ),
+    ...(learnerRemoval ? { learnerRemoval } : {}),
     parentAgeDeclarations: new ParentAgeDeclarationService(
       new DrizzleParentAgeDeclarationRepository(db, () => crypto.randomUUID()),
     ),
@@ -956,6 +1001,7 @@ export async function createApplication(env: Env): Promise<Application> {
     async start() {
       profileAdmissionWorker.start()
       adultRemovalWorker?.start()
+      learnerRemovalWorker?.start()
       if (adultNoticeState === 'enabled') {
         // Boot + intervalo (deploys frequentes não deixam o job sem rodar).
         runAdultNoticeCycle()
@@ -983,6 +1029,7 @@ export async function createApplication(env: Env): Promise<Application> {
       await adultNoticeCycle
       await profileAdmissionWorker.stop()
       await adultRemovalWorker?.stop()
+      await learnerRemovalWorker?.stop()
       await purgeCycle
       await connection.close()
       logger.info('app.stopped')

@@ -121,10 +121,27 @@ const EnvSchema = z
     // Corte operacional separado de credenciais reutilizadas. Manter false até
     // qualificar os namespaces, cercas de escrita e política de retenção V2.
     ADULT_REMOVAL_V2_ENABLED: optionalBool(false),
+    // Exclusão definitiva do perfil da criança (06/12/2026). Desligada até existirem o trabalhador e
+    // os pares: sem eles, o perfil ficaria arquivado depois do prazo sem ninguém apagar.
+    LEARNER_REMOVAL_ENABLED: optionalBool(false),
+    // Os pares são fixos (`LEARNER_REMOVAL_REQUIRED_PEERS` do core): ligada, o Auth exige a URL e o
+    // token de cada um (members, hub, helpdesk e arquipelago) e não sobe sem eles.
     HUB_BASE_URL: z.string().url().optional(),
     HUB_INTERNAL_TOKEN: z
       .string()
       .min(16, 'HUB_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
+    // Par helpdesk da exclusão da criança (S2S direto; o token é o INTERNAL_API_TOKEN do helpdesk).
+    HELPDESK_BASE_URL: z.string().url().optional(),
+    HELPDESK_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'HELPDESK_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
+    // Par do jogo (arquipelago-api) da exclusão da criança: o INTERNAL_API_TOKEN do jogo.
+    ARQUIPELAGO_BASE_URL: z.string().url().optional(),
+    ARQUIPELAGO_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'ARQUIPELAGO_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
 
     // Envio de e-mail via gateway → messaging (HMAC de borda, consumer `auth`).

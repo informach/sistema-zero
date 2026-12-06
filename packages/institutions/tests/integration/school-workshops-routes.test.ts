@@ -723,6 +723,106 @@ describe('E-2: a delegação de educador das oficinas da escola', () => {
     ).toEqual([])
   })
 
+  test('E-8: a agenda online pede a gravação e o live recebe a política; o presencial não grava', async () => {
+    const { server, A, quinto, turmas } = await montar()
+    const espaco = `/institutions/space/${A}/school`
+    const gestao = espaco_(RENATA, A, 'gestao')
+    const ofertar = async (format: 'onsite' | 'classroom') =>
+      (
+        (
+          await call(server, 'POST', `${espaco}/workshop-offerings`, gestao, {
+            courseId: CURSO,
+            format,
+            title: `Jogos ${format}`,
+            logistics: '',
+            lessonIds: [AULA(1)],
+          })
+        ).body?.offering as { id: string }
+      ).id
+    const online = await ofertar('classroom')
+    const presencial = await ofertar('onsite')
+    await call(
+      server,
+      'POST',
+      `${espaco}/educator-delegations`,
+      gestao,
+      delegacao(PAULA, {
+        label: 'professor',
+        actions: ['conduct', 'schedule'],
+        formats: ['onsite', 'classroom'],
+      }),
+    )
+    const agenda = (offeringId: string, dia: number, recordingRetentionDays?: number) =>
+      call(server, 'POST', `${espaco}/workshop-schedules`, gestao, {
+        offeringId,
+        offeringVersion: 1,
+        classId: quinto,
+        conductorUserIds: [PAULA],
+        encounters: [
+          {
+            lessonId: AULA(1),
+            startsAt: `2027-03-${dia}T13:00:00-03:00`,
+            endsAt: `2027-03-${dia}T14:00:00-03:00`,
+          },
+        ],
+        ...(recordingRetentionDays === undefined ? {} : { recordingRetentionDays }),
+      })
+    const negada = await agenda(presencial, 9, 30)
+    expect(negada.status).toBe(400)
+    expect(turmas.comandos).toHaveLength(0)
+    const criada = await agenda(online, 10, 30)
+    expect(criada.status).toBe(201)
+    const schedule = criada.body?.schedule as { id: string; recordingRetentionDays: number }
+    expect(schedule.recordingRetentionDays).toBe(30)
+    expect(turmas.comandos.at(-1)).toMatchObject({
+      format: 'classroom',
+      recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
+    })
+    // Reagendar sem dizer nada mantém; `null` desliga.
+    const mantida = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules/${schedule.id}/reschedule`,
+      gestao,
+      {
+        version: 1,
+        conductorUserIds: [PAULA],
+        encounters: [
+          {
+            lessonId: AULA(1),
+            startsAt: '2027-03-11T13:00:00-03:00',
+            endsAt: '2027-03-11T14:00:00-03:00',
+          },
+        ],
+      },
+    )
+    const nova = mantida.body?.schedule as { id: string; recordingRetentionDays: number }
+    expect(nova.recordingRetentionDays).toBe(30)
+    const desligada = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules/${nova.id}/reschedule`,
+      gestao,
+      {
+        version: 2,
+        conductorUserIds: [PAULA],
+        encounters: [
+          {
+            lessonId: AULA(1),
+            startsAt: '2027-03-12T13:00:00-03:00',
+            endsAt: '2027-03-12T14:00:00-03:00',
+          },
+        ],
+        recordingRetentionDays: null,
+      },
+    )
+    expect(
+      (desligada.body?.schedule as { recordingRetentionDays: number | null })
+        .recordingRetentionDays,
+    ).toBeNull()
+    expect(turmas.comandos.at(-1)?.recordingPolicy).toBeNull()
+  })
+
   test('E-5: a agenda vira a turma do live; reagendar leva a mesma raiz; fora do ar fica pendente', async () => {
     const { server, A, quinto, turmas } = await montar()
     const espaco = `/institutions/space/${A}/school`

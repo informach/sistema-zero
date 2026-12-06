@@ -15,6 +15,7 @@ import { mainEnrollment } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
 import { ChildLimits } from '../../_components/child-limits'
 import { GuardedChildProgress } from '../../_components/guarded-child-progress'
+import { LearnerRemovalCard } from '../../_components/learner-removal'
 import { SECONDARY_ACTION } from '../../_components/parent-actions'
 import { ParentShell } from '../../_components/parent-shell'
 import { ProfileEditor } from '../../_components/profile-editor'
@@ -183,6 +184,13 @@ export function GuardedChildClient({
               name={profile.label}
               readUsage={readsProgress}
             />
+          ) : null}
+          {item.id === 'perfil' &&
+          profile.guardian.role === 'principal' &&
+          profile.guardian.permissions.includes('manage_consents') ? (
+            <div className="mb-5">
+              <LearnerRemovalCard profileId={profile.profileId} name={profile.label} />
+            </div>
           ) : null}
           {item.id === 'perfil' ? (
             editsDetails ? (

@@ -5442,6 +5442,102 @@ const config: GatewayConfigInput = {
       transforms: hubInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-claim',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/claim',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-complete',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/complete',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: os anexos de outras pessoas nos jogos dela (chave exata).
+    {
+      id: 'hub-attachment-object-cleanups-fail',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/attachment-object-cleanups/fail',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-claim',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/claim',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-complete',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/complete',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Exclusão do perfil da criança: a fila dos anexos dela no R2 (só o trabalhador do member-shell).
+    {
+      id: 'hub-learner-attachment-cleanups-fail',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/learner-attachment-cleanups/fail',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Jornada do aluno: agregado dos próprios jogos no Mural (publicados + jogadas).
     {
       id: 'hub-my-playable-showcase',

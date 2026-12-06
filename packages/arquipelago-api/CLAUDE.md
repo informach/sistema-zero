@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
+## Exclusão definitiva do perfil da criança: o par do jogo (lote 7, 06/12/2026)
+
+- **Rota:** `POST /arquipelago/internal/learner-removal/peer`, S2S direto do Auth com o
+  `INTERNAL_API_TOKEN`. Recusa `authorization` e `x-auth-*`; o gateway não a expõe (as rotas do
+  jogo lá são explícitas). Só existe com `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN`.
+- **Serviço:** `ServicoDaExclusaoDaCrianca` (`application/exclusao-da-crianca.ts`) relê o propósito
+  no Auth antes da transação.
+- **Repositório** (`repositorio-da-exclusao-da-crianca.ts`, política `arquipelago-learner-v1`):
+  - trava primeiro a linha do salvamento, como os escritores;
+  - acha no catálogo do Postgres as tabelas do esquema com `jogador_id`, `perfil_id` ou
+    `perfil_anfitriao` e apaga as linhas da criança, com o salvamento por último. Tabela nova
+    entra sozinha;
+  - perfil-padrão legado com o UUID da conta de quem pediu: o salvamento do adulto tem a mesma
+    chave. Nada sai; as contagens vão a `retained` e a operação vai à revisão.
+- **Recibo:** `recibos_da_exclusao_da_crianca` (migration `0031_sturdy_the_captain`).
+- **Teste:** `tests/db/exclusao-da-crianca.test.ts` (Postgres descartável).
+
 ## O responsável pela sessão regular (app Família, 04/12/2026)
 
 `lerResponsavel` (`interfaces/http/identidade.ts`) aceita também a sessão REGULAR própria do

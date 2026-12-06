@@ -125,6 +125,7 @@ import { learnerCertificateIdentityRoutes } from './routes/learner-certificate-i
 import { learnerLegacyAccessOriginRoutes } from './routes/learner-legacy-access-origin.routes'
 import { learnerLegacyAccessOriginV2Routes } from './routes/learner-legacy-access-origin-v2.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
+import { learnerRemovalPurposeRoutes, learnerRemovalRoutes } from './routes/learner-removal.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { learningEventDeliveryLifecycleRoutes } from './routes/learning-event-delivery-lifecycle.routes'
 import { ownParentSessionRoutes } from './routes/own-parent-session.routes'
@@ -200,6 +201,9 @@ export interface HttpDeps {
   consents?: ConsentService
   /** Cadastro privado canônico do perfil pelo responsável (P1-02/A7); exige `familyManagement`. */
   parentProfileDetails?: Parameters<typeof parentProfileDetailsRoutes>[0]['details']
+  /** Exclusão definitiva do perfil da criança (proposta Família, 06/12/2026). */
+  learnerRemoval?: Parameters<typeof learnerRemovalRoutes>[0]['removal'] &
+    Parameters<typeof learnerRemovalPurposeRoutes>[0]['removal']
   parentAgeDeclarations?: Parameters<typeof parentAgeDeclarationRoutes>[0]['declarations']
   /** Parental directory by current guardian authority, separate from financial/legacy profiles. */
   parentLearnerDirectory?: Parameters<typeof parentLearnerDirectoryRoutes>[0]['directory']
@@ -366,6 +370,14 @@ export function createServer(deps: HttpDeps) {
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )
+    if (deps.learnerRemoval)
+      app.use(
+        learnerRemovalRoutes({
+          service: deps.familyManagement.guardians,
+          removal: deps.learnerRemoval,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
     if (deps.parentLearnerDirectory)
       app.use(
         parentLearnerDirectoryRoutes({
@@ -491,6 +503,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       institutionLinksRoutes({
         service: deps.institutionLinks,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.learnerRemoval)
+    app.use(
+      learnerRemovalPurposeRoutes({
+        removal: deps.learnerRemoval,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

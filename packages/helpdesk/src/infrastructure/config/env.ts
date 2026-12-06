@@ -103,6 +103,10 @@ const EnvSchema = z
     // ── Aviso por e-mail da resposta do PORTAL (outbox → gateway → messaging,
     // consumer HMAC `helpdesk`). Produção exige o grupo completo; em dev sem
     // transporte o job continua persistido.
+    // Exclusão definitiva do perfil da criança: o par lê o propósito no Auth (S2S direto). Sem os
+    // dois, a rota do par não existe.
+    AUTH_BASE_URL: z.string().url().optional(),
+    AUTH_INTERNAL_TOKEN: z.string().min(16).optional(),
     GATEWAY_URL: z.string().url().optional(),
     // MESMO valor do HELPDESK_HMAC_SECRET do gateway do mesmo ambiente.
     HELPDESK_HMAC_SECRET: z.string().min(16).optional(),
