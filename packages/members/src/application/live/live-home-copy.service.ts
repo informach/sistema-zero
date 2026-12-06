@@ -106,7 +106,7 @@ export class LiveHomeCopyService {
     const index = this.deps.index
     if (!index) throw new LiveUnavailableError()
     const block = await this.target(seat.aggregate)
-    const projectKey = liveProjectKey(block.courseId, block)
+    const projectKey = liveProjectKey(block.courseId, block, seat.aggregate.cohort)
     const creations: LiveHomeCandidate[] = await index.candidates(seat.learnerId, CANDIDATE_LIMIT)
     const started = await this.started(seat.learnerId, projectKey)
     return {
@@ -142,7 +142,7 @@ export class LiveHomeCopyService {
     const { index, storage } = this.deps
     if (!index || !storage) throw new LiveUnavailableError()
     const block = await this.target(seat.aggregate)
-    const projectKey = liveProjectKey(block.courseId, block)
+    const projectKey = liveProjectKey(block.courseId, block, seat.aggregate.cohort)
     if (await this.started(seat.learnerId, projectKey))
       throw new LiveConflictError(
         'A criança já começou este projeto na oficina. O trabalho dela fica como está.',
