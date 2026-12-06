@@ -317,7 +317,9 @@ test('coleção administrativa na Study lista cursos reais com fatos do perfil e
   const view = await f.service.list(f.request, 'kids')
   expect(view.viewMode).toBe('study')
   expect(view.courses).toHaveLength(2)
-  expect(view.courses.map((course) => course.slug)).toEqual(f.courses.map((course) => course.slug))
+  expect(view.courses.map((course) => course.courseSlug)).toEqual(
+    f.courses.map((course) => course.slug),
+  )
   expect(
     view.courses.every((course) => 'accessReason' in course && course.accessReason === 'staff'),
   ).toBe(true)

@@ -37,6 +37,7 @@ jobs:
       - name: Reprodução e regressões da autorização atual
         run: bun --no-env-file test --cwd packages/members tests/unit/learner-legacy-recorded-access.test.ts tests/unit/learner-courses.test.ts tests/unit/learning-course-authorization.test.ts
       - name: Produtor factual Auth SQL e HTTP
+        if: always()
         env:
           P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/fase1_auth
           P102_TEST_REQUIRED: '1'
