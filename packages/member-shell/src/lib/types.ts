@@ -1205,6 +1205,7 @@ export interface GamificationMeView {
    * (Famílias e Escolas, lote 12). A tela diz que o ranking geral não faz parte deste espaço.
    */
   rankingNotInPlan?: boolean
+  rankingUnavailable?: boolean
 }
 
 /**

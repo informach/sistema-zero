@@ -23,7 +23,7 @@ import type {
 } from '../mappers/views'
 
 export interface NativeOwnGamificationStore {
-  me(context: LearningCreationContext): Promise<GamificationMeView>
+  me(context: LearningCreationContext, presentation?: CourseAudience): Promise<GamificationMeView>
   vacation(
     context: LearningCreationContext,
     from: string | null,
@@ -66,14 +66,14 @@ export class NativeOwnGamificationService {
   }
   async me(actor: LearningDeliveryActor, presentation?: CourseAudience, withRanking = false) {
     const context = await this.current(actor, presentation)
-    if (
-      withRanking &&
+    const view = await this.deps.store.me(context, presentation)
+    context.assertCurrent()
+    // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
+    // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.
+    return withRanking &&
       !(context.identity.kind === 'adult_account' && isTeamRole(context.currentRole))
-    )
-      throw new NativeOwnGamificationUnavailableError(
-        'O ranking aguarda a conferência da coorte atual. Sua posição não foi calculada.',
-      )
-    return this.deps.store.me(context)
+      ? { ...view, rankingUnavailable: true as const }
+      : view
   }
   async vacation(
     actor: LearningDeliveryActor,
