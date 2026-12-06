@@ -267,7 +267,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     return issued.code
   }
 
-  async function badge(registrationId: string, institutionId = SCHOOL_A) {
+  async function badge(registrationId: string, institutionId: string = SCHOOL_A) {
     const { badges } = await service().issueBadges({
       institutionId,
       institutionName: 'Escola Ipê Amarelo',
@@ -280,7 +280,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     return issued
   }
 
-  async function tablet(institutionId = SCHOOL_A) {
+  async function tablet(institutionId: string = SCHOOL_A) {
     const { code } = await service().createDeviceCode({
       institutionId,
       institutionName: 'Escola Ipê Amarelo',

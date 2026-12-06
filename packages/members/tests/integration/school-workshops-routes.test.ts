@@ -33,7 +33,7 @@ function montar() {
     schoolWorkshopsLive: {
       async materializeSchoolWorkshop(input) {
         recebidos.push(input)
-        return { kind: 'materialized', cohortId: randomUUID(), excluded: [] }
+        return { kind: 'materialized', cohortId: randomUUID(), excluded: [], sessions: [] }
       },
       async cancelSchoolWorkshop() {
         return { cohortId: randomUUID() }

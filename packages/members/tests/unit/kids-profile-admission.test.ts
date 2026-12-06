@@ -273,13 +273,13 @@ describe('revisão final da Escola: o trabalho do perfil provisório', () => {
 
   test('só a credencial dedicada do Auth, sem contexto humano', async () => {
     const { asked, f } = withWork(true)
-    for (const headers of [
+    const attempts: Record<string, string>[] = [
       {},
       { 'x-internal-token': 'outra-credencial-qualquer' },
       { 'x-internal-token': token, authorization: 'Bearer fixture' },
       { 'x-internal-token': token, 'x-auth-user-id': profileId },
-    ])
-      expect((await f.request(body, headers, path)).status).toBe(401)
+    ]
+    for (const headers of attempts) expect((await f.request(body, headers, path)).status).toBe(401)
     expect(asked).toEqual([])
   })
 

@@ -99,8 +99,10 @@ describe('E-10: a sala de aula online da escola com 40 alunos', () => {
     expect(sala.occurrence?.participants).toHaveLength(40)
     expect(sala.occurrence?.participants.every((item) => item.admission === 'admitted')).toBe(true)
     expect(sala.occurrence?.participants.every((item) => item.cameraLocked)).toBe(true)
-    const deUm = await f.live.room(f.aluno(ALUNOS[7]!), f.sessionId)
-    expect(deUm.occurrence?.participants.map((item) => item.learnerId)).toEqual([ALUNOS[7]])
+    const oitavo = ALUNOS[7]
+    if (oitavo === undefined) throw new Error('o oitavo aluno')
+    const deUm = await f.live.room(f.aluno(oitavo), f.sessionId)
+    expect(deUm.occurrence?.participants.map((item) => item.learnerId)).toEqual([oitavo])
   })
 
   test('40 batimentos por rodada: só a novidade regrava; a presença vai na linha pequena', async () => {

@@ -153,10 +153,12 @@ describe('E-5: a turma da oficina da escola no live', () => {
       }),
     ])
     expect(stored?.grants).toHaveLength(2)
-    // O encontro de cada aula volta na ordem (a sala do professor abre por ele).
-    expect(result.kind === 'materialized' && result.sessions).toEqual(
+    // O encontro de cada aula volta na ordem (a sala do professor abre por ele): os encontros
+    // gravados são exatamente os que a resposta devolveu.
+    if (result.kind !== 'materialized') throw new Error('materializar')
+    expect(
       stored?.sessions.map((session) => ({ lessonId: session.lessonId, sessionId: session.id })),
-    )
+    ).toEqual(result.sessions)
     // Repetir o mesmo comando devolve a mesma turma, sem duplicar.
     expect((await f.live.materializeSchoolWorkshop(f.command())).kind).toBe('materialized')
     expect((await f.repository.findCohort(cohortId))?.enrollments).toHaveLength(1)
@@ -343,7 +345,7 @@ describe('E-5: a turma da oficina da escola no live', () => {
       sessionId,
       ['conduct'],
     )
-    const versao = async () => (await f.live.room(paula, sessionId)).occurrence.version
+    const versao = async () => (await f.live.room(paula, sessionId)).occurrence?.version
     await f.live.control(paula, sessionId, await versao(), { kind: 'open-lobby' })
     // Os alunos entram pelo crachá: a sessão sem conta (a conta é o próprio perfil).
     const aluno = (id: string, nome: string): LiveActor => ({
