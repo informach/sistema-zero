@@ -44,5 +44,5 @@ jobs:
         run: |
           bun --no-env-file test --cwd packages/members tests/unit/journey-history-review.test.ts
           bun --no-env-file test --cwd packages/members tests/db/journey-history-review.test.ts
-          bun --no-env-file test --cwd packages/members tests/db/native-own-gamification.test.ts tests/db/subject-domain-origin.test.ts
+          bun --no-env-file test --cwd packages/members tests/db/native-own-gamification.test.ts tests/db/native-own-persona.test.ts
           bun --no-env-file run --cwd packages/members typecheck
