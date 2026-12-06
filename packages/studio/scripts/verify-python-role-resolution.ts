@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { ProjectSymbolResolutionError } from '@sistemazero/core/learning'
+import {
+  isExecutionJson,
+  judgeExecutionObservation,
+  ProjectSymbolResolutionError,
+  type SectionExecutionRule,
+} from '@sistemazero/core/learning'
 import {
   prepareStudioPythonRoleResolution,
   type StudioPythonRoleFile,
@@ -26,7 +31,14 @@ const fixtures = JSON.parse(await readFile(source, 'utf8')) as {
   }
 }[]
 assert(fixtures.length >= 24, 'Native role cases required, no empty or skipped run.')
-let executions = 0
+const hostControls = new Map<string, { answer: number | boolean; passed: boolean }>([
+  ['renamed-memory', { answer: false, passed: true }],
+  ['incorrect-value-is-still-only-a-target', { answer: false, passed: false }],
+  ['different-correct-algorithm', { answer: 8, passed: true }],
+  ['different-wrong-algorithm', { answer: 8, passed: false }],
+])
+let executions = 0,
+  canonicalVerdicts = 0
 for (const fixture of fixtures) {
   if (fixture.expected.status === 'unresolved') {
     assert.throws(
@@ -78,14 +90,57 @@ print(json.dumps(value))`,
     new Response(native.stderr).text(),
   ])
   assert.equal(code, 0, `${fixture.id}: ${stderr}`)
-  assert.deepEqual(JSON.parse(stdout), fixture.expected.observed, fixture.id)
+  const observed: unknown = JSON.parse(stdout)
+  assert.deepEqual(observed, fixture.expected.observed, fixture.id)
+  const control = hostControls.get(fixture.id)
+  if (control) {
+    // Only the host knows the answer. The child receives unchanged fixture source,
+    // the resolved target and arguments, never expected values or author sources.
+    const args = fixture.expected.args?.map((value) => {
+      assert(isExecutionJson(value))
+      return value
+    })
+    const rule: SectionExecutionRule = args
+      ? {
+          type: 'functionReturns',
+          name: target.name,
+          cases: [{ args, expected: control.answer }],
+        }
+      : {
+          type: 'behavior',
+          steps: [],
+          expect: {
+            target: { kind: 'value', path: target.name },
+            compare: 'equals',
+            value: control.answer,
+          },
+        }
+    const verdict = judgeExecutionObservation(
+      rule,
+      args
+        ? {
+            id: fixture.id,
+            type: 'functionReturns',
+            cases: [{ ok: true, value: observed }],
+          }
+        : { id: fixture.id, type: 'behavior', final: { found: true, value: observed } },
+    )
+    assert.equal(verdict.passed, control.passed, fixture.id)
+    canonicalVerdicts++
+  }
   executions++
 }
 assert(executions >= 10, 'Actual fixture value/function observations required.')
+assert.equal(
+  canonicalVerdicts,
+  4,
+  'Canonical host grading must accept correct and reject incorrect native results.',
+)
 console.log(
   JSON.stringify({
     verified: true,
     nativeRoleCases: fixtures.length,
     actualNativeExecutions: executions,
+    canonicalHostVerdicts: canonicalVerdicts,
   }),
 )
