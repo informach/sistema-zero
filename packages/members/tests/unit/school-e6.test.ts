@@ -109,6 +109,21 @@ describe('as réguas puras do E6', () => {
     expect(
       schoolTabletCompletion({ blocks: [gallery()] }, [{ completion: { blockIds: ['g'] } }]),
     ).toBe(false)
+    // D3: com um editor do Pinta nesta aula, a galeria obrigatória escolhe o trabalho dele e
+    // conclui; com os rascunhos fechados (o perfil da família), não há o que escolher.
+    const editor = { id: 'p', content: { kind: 'pinta', purpose: 'experiment' } } as never
+    expect(
+      schoolTabletCompletion({ blocks: [editor, gallery()] }, [
+        { completion: { blockIds: ['g'] } },
+      ]),
+    ).toBe(true)
+    expect(
+      schoolTabletCompletion(
+        { blocks: [editor, gallery()] },
+        [{ completion: { blockIds: ['g'] } }],
+        { lessonDrafts: 'closed' },
+      ),
+    ).toBe(false)
     // A ação na plataforma e o material para baixar também não.
     expect(
       schoolTabletCompletion({ blocks: [block('video')] }, [

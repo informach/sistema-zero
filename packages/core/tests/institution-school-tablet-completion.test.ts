@@ -1,10 +1,15 @@
 import { describe, expect, test } from 'bun:test'
-import { isSchoolTabletLessonEditor, schoolTabletCompletion } from '../src/institutions'
+import {
+  isSchoolTabletLessonEditor,
+  schoolLessonGalleryWorks,
+  schoolTabletCompletion,
+} from '../src/institutions'
 
 /**
  * C2b (Sistema Zero Escola): a régua de concluir no tablet, a mesma do cartão da professora (A3), da
  * leitura da aula do crachá e do aviso da atividade (K3). O Python do Estúdio e o desenho do Pinta
- * entregue na aula abriram; a galeria segue fechada quando é entrega obrigatória.
+ * entregue na aula abriram. D3: a galeria escolhe entre os trabalhos da própria aula e só fecha sem
+ * eles.
  */
 const block = (id: string, kind: string, extra: Record<string, unknown> = {}) => ({
   id,
@@ -34,9 +39,10 @@ describe('C2b: concluir no tablet da escola', () => {
     expect(schoolTabletCompletion([experiment, art], [part(['e', 'a'], [])])).toBe(true)
   })
 
-  test('a galeria obrigatória fecha; a de experimento ou fora do critério das partes não', () => {
+  test('D3: a galeria obrigatória conclui com trabalhos da aula para escolher; sem eles, fecha', () => {
     const studio = block('g', 'studio', { gallery: { minItems: 1, maxItems: 1 } })
-    const pinta = block('h', 'pinta', { gallery: { minItems: 1, maxItems: 3 } })
+    const pinta = block('h', 'pinta', { gallery: { minItems: 2, maxItems: 3 } })
+    // Sozinha na aula, a galeria não tem o que escolher (nada da ferramenta livre entra).
     for (const gallery of [studio, pinta]) {
       expect(schoolTabletCompletion([gallery], [part([gallery.id], [gallery.id])])).toBe(false)
       expect(schoolTabletCompletion([gallery], [part([gallery.id], ['outro'])])).toBe(true)
@@ -50,6 +56,35 @@ describe('C2b: concluir no tablet da escola', () => {
         ),
       ).toBe(true)
     }
+    // Com os editores da mesma ferramenta nesta aula, no mínimo que a galeria pede, conclui.
+    const project = block('s', 'studio')
+    expect(schoolTabletCompletion([project, studio], [part(['s', 'g'], ['g'])])).toBe(true)
+    const one = block('p1', 'pinta', { purpose: 'experiment' }),
+      two = block('p2', 'pinta')
+    expect(schoolTabletCompletion([one, pinta], [part(['p1', 'h'], ['h'])])).toBe(false)
+    expect(schoolTabletCompletion([one, two, pinta], [part(['p1', 'p2', 'h'], ['h'])])).toBe(true)
+    // O editor de outra ferramenta (o Molda, ou o Estúdio para a galeria do Pinta) não conta.
+    expect(
+      schoolTabletCompletion([block('m', 'molda'), project, pinta], [part(['m', 's', 'h'], ['h'])]),
+    ).toBe(false)
+    // Com os rascunhos fechados (o perfil da família no tablet), não há trabalho guardado.
+    expect(
+      schoolTabletCompletion([project, studio], [part(['s', 'g'], ['g'])], {
+        lessonDrafts: 'closed',
+      }),
+    ).toBe(false)
+  })
+
+  test('D3: os trabalhos que a galeria oferece são os editores da mesma ferramenta', () => {
+    const blocks = [
+      block('s', 'studio'),
+      block('p', 'pinta', { purpose: 'experiment' }),
+      block('m', 'molda'),
+      block('g', 'pinta', { gallery: { minItems: 1, maxItems: 2 } }),
+      block('v', 'video'),
+    ]
+    expect(schoolLessonGalleryWorks(blocks, 'pinta').map((item) => item.id)).toEqual(['p'])
+    expect(schoolLessonGalleryWorks(blocks, 'studio').map((item) => item.id)).toEqual(['s'])
   })
 
   test('o certificado, o "em breve", a ação na plataforma e o material seguem fechados', () => {

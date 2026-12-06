@@ -64,9 +64,10 @@ export class SchoolPublicationClosedError extends DomainError {
 }
 
 /**
- * C2b: 403 `SCHOOL_GALLERY_DELIVERY_CLOSED`: a entrega pela galeria escolhe trabalhos da galeria de
+ * C2b: 403 `SCHOOL_GALLERY_DELIVERY_CLOSED`: a galeria de sempre escolhe trabalhos da galeria de
  * casa (ferramenta livre), que o crachá não tem. A fonte da entrega da escola só pode ser o objeto
- * canônico da aula, e a galeria ainda não tem esse corte. Fica fechada.
+ * canônico da aula. D3: a galeria da aula do crachá tem o caminho próprio (os trabalhos desta aula,
+ * `CanonicalGalleryLessonDelivery`); esta recusa fica na rota da galeria de sempre.
  */
 export class SchoolGalleryDeliveryClosedError extends DomainError {
   readonly code = 'SCHOOL_GALLERY_DELIVERY_CLOSED'
@@ -79,7 +80,9 @@ export class SchoolGalleryDeliveryClosedError extends DomainError {
  * Revisão do C3b: 403 `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`: em casa, o perfil que a família
  * assumiu da escola não entrega pela galeria, pelo mesmo motivo do C2b: a galeria escolhe trabalhos
  * das ferramentas livres, que esse perfil ainda não guarda na conta (o corte global), e a fonte da
- * entrega dele só pode ser o objeto canônico da aula. Recusa explícita, antes de qualquer cópia.
+ * entrega dele só pode ser o objeto canônico da aula. Recusa explícita, antes de qualquer cópia. D3:
+ * a galeria da aula desse perfil tem o caminho próprio (os trabalhos desta aula); esta recusa fica na
+ * galeria de sempre.
  */
 export class SchoolOriginGalleryDeliveryClosedError extends DomainError {
   readonly code = 'SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED'

@@ -8,8 +8,9 @@ import { schoolLessonDeliveriesRoutes } from '../../src/interfaces/http/routes/s
 
 /**
  * C2b: the private transport of the badge's Pinta delivery accepts only the member-shell, without
- * edge identity headers, and only the `school_student` actor. The gallery delivery refuses the
- * badge explicitly (it stays closed in C2b).
+ * edge identity headers, and only the `school_student` actor. D3: the lesson gallery has its own
+ * private transport (the works of the same lesson); the account's gallery route (free-tool
+ * creations) still refuses the badge explicitly.
  */
 const INTERNAL = 'internal-token-0123456789'
 const logger = createLogger({ level: 'error' })
@@ -31,7 +32,7 @@ const onError = ({
   return body
 }
 
-function server(withService = true) {
+function server(withService = true, withGallery = true) {
   const calls: Array<{ op: string; target: unknown; input: unknown; extra?: unknown }> = []
   const app = new Elysia().onError({ as: 'global' }, onError).use(
     schoolLessonDeliveriesRoutes({
@@ -52,6 +53,28 @@ function server(withService = true) {
                 })
                 return { submittedAt: 'x' }
               },
+              ...(withGallery
+                ? {
+                    prepareGallery: async (target: unknown, input: unknown) => {
+                      calls.push({ op: 'gallery-prepare', target, input })
+                      return { completed: true, result: { submittedAt: 'x' } } as never
+                    },
+                    commitGallery: async (
+                      target: unknown,
+                      input: unknown,
+                      verified: unknown,
+                      options: { copyGeneration: string },
+                    ) => {
+                      calls.push({
+                        op: 'gallery-commit',
+                        target,
+                        input,
+                        extra: { verified, copyGeneration: options.copyGeneration },
+                      })
+                      return { submittedAt: 'x' }
+                    },
+                  }
+                : {}),
             },
           }
         : {}),
@@ -73,7 +96,9 @@ const lessonId = randomUUID(),
   blockId = randomUUID(),
   input = { requestId: randomUUID(), revision: 'a'.repeat(32), sourceRevision: 3 },
   path = (op: string) =>
-    `http://members/members/internal/school-student/lesson-deliveries/pinta/${lessonId}/${blockId}/${op}`
+    op.startsWith('gallery-')
+      ? `http://members/members/internal/school-student/lesson-deliveries/gallery/${lessonId}/${blockId}/${op.slice('gallery-'.length)}`
+      : `http://members/members/internal/school-student/lesson-deliveries/pinta/${lessonId}/${blockId}/${op}`
 function post(op: string, body: unknown, headers: Record<string, string> = {}) {
   return new Request(path(op), {
     method: 'POST',
@@ -202,5 +227,94 @@ describe('C2b: a entrega do Pinta do crachá pelo transporte privado', () => {
       error: { code: 'SCHOOL_GALLERY_DELIVERY_CLOSED' },
     })
     expect(asked).toEqual([])
+  })
+})
+
+describe('D3: a galeria da aula do crachá pelo transporte privado', () => {
+  const itemId = randomUUID()
+  const galleryInput = {
+    requestId: randomUUID(),
+    revision: 'b'.repeat(32),
+    items: [{ itemId, revision: 2 }],
+  }
+  const verified = [{ itemId, revision: 2, contentFingerprint: `v1:${'c'.repeat(64)}` }]
+
+  test('preparar e confirmar chegam ao serviço com o alvo, o pedido e o que o BFF conferiu', async () => {
+    const { app, calls } = server()
+    const who = actor(),
+      copyGeneration = randomUUID()
+    for (const [op, extra] of [
+      ['gallery-prepare', {}],
+      ['gallery-commit', { copyGeneration, verified }],
+    ] as const) {
+      const response = await app.handle(post(op, { actor: who, input: galleryInput, ...extra }))
+      expect(response.status).toBe(200)
+      expect(response.headers.get('cache-control')).toBe('private, no-store')
+    }
+    const target = { actor: who, lessonId, blockId }
+    expect(calls).toEqual([
+      { op: 'gallery-prepare', target, input: galleryInput },
+      { op: 'gallery-commit', target, input: galleryInput, extra: { verified, copyGeneration } },
+    ])
+  })
+
+  test('a escolha que não é um bloco, o ator de conta, a confirmação sem o conferido ou com endereço não passam', async () => {
+    const { app, calls } = server()
+    for (const body of [
+      {
+        actor: actor(),
+        input: { ...galleryInput, items: [{ itemId: 'meu-desenho', revision: 1 }] },
+      },
+      { actor: actor(), input: { ...galleryInput, items: [] } },
+      {
+        actor: {
+          kind: 'learner_profile',
+          actor: { userId: randomUUID(), profileId: randomUUID(), sessionId: randomUUID() },
+          sessionExpiresAt: '2026-12-05T13:10:00.000Z',
+        },
+        input: galleryInput,
+      },
+      { actor: actor(), input: galleryInput, copies: [{ source: 'x', destination: 'y' }] },
+    ])
+      expect((await app.handle(post('gallery-prepare', body))).status).toBe(400)
+    for (const body of [
+      { actor: actor(), input: galleryInput, copyGeneration: randomUUID() },
+      {
+        actor: actor(),
+        input: galleryInput,
+        copyGeneration: randomUUID(),
+        verified,
+        source: { storageKey: 'creations/x/project.gz', url: 'https://u/x' },
+      },
+      {
+        actor: actor(),
+        input: galleryInput,
+        copyGeneration: randomUUID(),
+        verified: [{ itemId, revision: 2, contentFingerprint: 'outra' }],
+      },
+    ])
+      expect((await app.handle(post('gallery-commit', body))).status).toBe(400)
+    expect(calls).toEqual([])
+  })
+
+  test('as mesmas guardas da origem privada; sem a galeria montada, 424', async () => {
+    const { app, calls } = server()
+    const refused = await app.handle(
+      post(
+        'gallery-prepare',
+        { actor: actor(), input: galleryInput },
+        { 'x-auth-user-id': randomUUID() },
+      ),
+    )
+    expect(refused.status).toBe(401)
+    expect(calls).toEqual([])
+    const without = server(true, false)
+    const response = await without.app.handle(
+      post('gallery-prepare', { actor: actor(), input: galleryInput }),
+    )
+    expect(response.status).toBe(424)
+    expect(await response.json()).toMatchObject({
+      error: { code: 'SCHOOL_LESSON_DELIVERIES_UNAVAILABLE' },
+    })
   })
 })
