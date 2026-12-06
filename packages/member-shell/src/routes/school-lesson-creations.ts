@@ -49,6 +49,15 @@ function error(status: number, code: string, details?: Record<string, unknown>) 
 function ok(body: unknown) {
   return NextResponse.json(body, { headers: NO_STORE })
 }
+/** A recusa do próprio BFF, devolvida como está (antes de qualquer chamada ao Members). */
+type Denied = { denied: ReturnType<typeof error> }
+/** O alvo conferido: a sessão do crachá de agora, a aula, o bloco e a ferramenta da aula. */
+type SchoolLessonTarget = {
+  session: SchoolTabletClaims
+  lessonId: string
+  blockId: string
+  tool: z.infer<typeof Tool>
+}
 /**
  * A recusa do Members volta só com o status e o código: o corpo privado nunca chega à página. Um
  * 401/403 que não é a recusa do crachá ou da vaga nunca chega como "outro aluno no tablet".
@@ -111,7 +120,7 @@ export function createSchoolLessonCreationRoutes(deps: {
   }
   const now = deps.clock ?? Date.now
 
-  async function guard(req: Request, ctx: Ctx) {
+  async function guard(req: Request, ctx: Ctx): Promise<SchoolLessonTarget | Denied> {
     const raw = await ctx.params
     const lessonId = Id.safeParse(raw.lessonId),
       blockId = Id.safeParse(raw.blockId),
@@ -144,7 +153,11 @@ export function createSchoolLessonCreationRoutes(deps: {
       },
     )
   }
-  async function body(req: Request, limit: number, signal: AbortSignal) {
+  async function body(
+    req: Request,
+    limit: number,
+    signal: AbortSignal,
+  ): Promise<{ value: unknown } | Denied> {
     try {
       return { value: await readJsonBodyWithLimit(req, limit, signal) } as const
     } catch (cause) {

@@ -34,6 +34,7 @@ import {
   legacyLessonFactKind,
   lessonFactAudience,
 } from '../../domain/learning/legacy-lesson-fact-kind'
+import type { CreationSourceModeReader } from '../../domain/ports/creation-source-mode.port'
 import type { LearningConversationRepository } from '../../domain/ports/learning-conversation-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
@@ -44,7 +45,10 @@ import type { LearningSubmissionRepository } from '../../domain/ports/learning-s
 import type { SchoolLessonAssignmentSource } from '../../domain/ports/school-lesson-assignment.port'
 import { computeProgress } from '../../domain/progress/progress'
 import { SchoolPublicationClosedError } from '../../domain/school-access/school-access.errors'
-import { schoolLessonTabletCompletion } from '../../domain/school-access/school-lesson'
+import {
+  schoolLessonTabletCompletion,
+  schoolTabletLessonDrafts,
+} from '../../domain/school-access/school-lesson'
 import { studioLessonBaseline } from '../../domain/studio/lesson-baseline'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
 import {
@@ -108,6 +112,11 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
        * crachá; sem ela, com erro ou sem resposta, a trava continua. A conta nunca pergunta.
        */
       schoolAssignments?: Pick<SchoolLessonAssignmentSource, 'assigned'>
+      /**
+       * Revisão do C3: o modo da fonte global das criações, para o tablet dizer se o perfil da
+       * família guarda os rascunhos da aula. Sem a porta, vale o modo antigo (o mais restritivo).
+       */
+      creationSource?: CreationSourceModeReader
       sections: LearnerSectionProgressionService
       activities: LearnerActivityService
       view: LearnerLessonViewService
@@ -729,13 +738,23 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     if (isSchoolLearningExecutionRequest(request)) {
       // Revisão do C2: se a aula conclui no tablet sai da estrutura GUARDADA, a mesma régua do
       // cartão da professora (`SchoolTeachingService`), nunca da vista que esconde as partes
-      // trancadas. O tablet usa só este campo.
+      // trancadas. O tablet usa só este campo. C3: o perfil criado pela família não guarda os
+      // rascunhos da aula no tablet (`schoolTabletLessonDrafts`): o editor não abre e a entrega
+      // obrigatória de um editor também fecha a conclusão.
+      const tabletLessonDrafts =
+        scope.context.kind === 'learner_profile'
+          ? schoolTabletLessonDrafts(
+              scope.context.scope.identity,
+              (await this.deps.creationSource?.mode()) ?? 'legacy',
+            )
+          : 'family_profile'
       const tabletCompletion = schoolLessonTabletCompletion(
         scope.lesson,
         await this.deps.content.getStructure(scope.lesson.id),
+        { lessonDrafts: tabletLessonDrafts === 'available' ? 'open' : 'closed' },
       )
       scope.assertCurrent()
-      return { ...result, tabletCompletion }
+      return { ...result, tabletCompletion, tabletLessonDrafts }
     }
     scope.assertCurrent()
     return result

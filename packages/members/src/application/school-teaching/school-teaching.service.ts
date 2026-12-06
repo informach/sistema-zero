@@ -17,9 +17,13 @@ import {
   KidsJourneyUnavailableError,
 } from '../../domain/kids-journey/kids-journey.errors'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import type { CreationSourceModeReader } from '../../domain/ports/creation-source-mode.port'
 import type { LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { SchoolTeachingReader } from '../../domain/ports/school-teaching-reader.port'
-import { schoolLessonTabletCompletion } from '../../domain/school-access/school-lesson'
+import {
+  familyProfileTabletLessonDrafts,
+  schoolLessonTabletCompletion,
+} from '../../domain/school-access/school-lesson'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import type { LessonCurriculumRefsService } from '../lesson-curriculum/lesson-curriculum-refs.service'
 
@@ -73,6 +77,11 @@ export class SchoolTeachingService {
       content: Pick<LearningRepository, 'getStructure'>
       refs: Pick<LessonCurriculumRefsService, 'listForSchool'>
       reader: SchoolTeachingReader
+      /**
+       * Revisão do C3: com a fonte global das criações canônica, o perfil da família também guarda
+       * os rascunhos da aula no tablet. Sem a porta, vale o modo antigo (o mais restritivo).
+       */
+      creationSource?: CreationSourceModeReader
     },
   ) {}
 
@@ -171,6 +180,9 @@ export class SchoolTeachingService {
     ])
     const byId = new Map(courses.map((course) => [course.id, course]))
     const refsOf = new Map(refs.lessons.map((item) => [item.lessonId, item.refs]))
+    const familyDrafts = familyProfileTabletLessonDrafts(
+      (await this.deps.creationSource?.mode()) ?? 'legacy',
+    )
     const cards: SchoolLessonCardView[] = []
     for (const lesson of found) {
       const course = byId.get(lesson.courseId)
@@ -189,6 +201,11 @@ export class SchoolTeachingService {
         refs: (refsOf.get(lesson.id) ?? []).map((ref) => ({ code: ref.code, text: ref.text })),
         completedAt: completions.get(lesson.id)?.toISOString() ?? null,
         tabletCompletion: schoolLessonTabletCompletion(lesson, stored),
+        // C3: para quem entrou no tablet com o perfil da família. Revisão do C3: os rascunhos da
+        // aula abrem para ele quando a fonte global das criações é canônica.
+        familyProfileTabletCompletion: schoolLessonTabletCompletion(lesson, stored, {
+          lessonDrafts: familyDrafts,
+        }),
       })
     }
     return { lessons: cards }

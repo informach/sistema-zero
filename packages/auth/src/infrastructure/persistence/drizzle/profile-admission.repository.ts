@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { and, asc, eq, isNull, lte, or, type SQL, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { z } from 'zod'
@@ -10,19 +11,39 @@ import type {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
+import { readLearnerStorageProvenance } from './learner-storage-provenance'
 import { profileAdmissions, profiles, users } from './schema'
 
 // PostgreSQL FOR UPDATE OF accepts a relation alias, never a schema-qualified name.
 const claimAdmissions = alias(profileAdmissions, 'admission_claim')
 
-const JobSchema = z.strictObject({
-  profileId: z.uuid(),
-  accountUserId: z.uuid(),
-  leaseId: z.uuid(),
-  attempts: z.number().int().positive(),
+// Revisão do C3: o mesmo formato de UUID do Members e da borda (`IdentityUuidSchema`). O `z.uuid()`
+// estrito (versão e variante) recusava ids válidos no Postgres e derrubava o claim inteiro.
+const InstitutionSchema = z.strictObject({
+  institutionId: IdentityUuidSchema,
+  registrationId: IdentityUuidSchema,
+  authCreatedAtUTC6: z.iso.datetime({ precision: 6 }),
 })
-const OwnerSchema = z.strictObject({ profileId: z.uuid(), accountUserId: z.uuid() })
-const FailureSchema = z.enum(['MEMBERS_UNAVAILABLE', 'JOURNEY_NOT_READY'])
+const JobSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    accountUserId: IdentityUuidSchema,
+    leaseId: IdentityUuidSchema,
+    attempts: z.number().int().positive(),
+    institution: InstitutionSchema.optional(),
+    originUnavailable: z.literal(true).optional(),
+  })
+  .refine((job) => !(job.institution && job.originUnavailable), 'Origem do job ambígua.')
+const OwnerSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  accountUserId: IdentityUuidSchema,
+})
+const FailureSchema = z.enum([
+  'MEMBERS_UNAVAILABLE',
+  'JOURNEY_NOT_READY',
+  'ORIGIN_UNAVAILABLE',
+  'INSTITUTIONAL_ROUTE_REQUIRED',
+])
 const DateSchema = z.date()
 
 function capturedDate(input: Date): Date {
@@ -66,8 +87,8 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
     return job ?? null
   }
 
-  private claim(now: Date, leaseUntil: Date, limit: number, ownerFilter?: SQL) {
-    return this.db.transaction(async (tx) => {
+  private async claim(now: Date, leaseUntil: Date, limit: number, ownerFilter?: SQL) {
+    const claimed = await this.db.transaction(async (tx) => {
       const candidates = await tx
         .select({ profileId: claimAdmissions.profileId })
         .from(claimAdmissions)
@@ -112,10 +133,48 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
       }
       return jobs
     })
+    // Revisão do C3: a origem é lida por job, depois do claim confirmado e fora da transação dele.
+    // Uma origem que não abre (leitura, esquema) marca só aquele job; antes, a exceção desfazia o
+    // lote e o mesmo job voltava primeiro para sempre, parando a admissão de todas as famílias.
+    const jobs: ProfileAdmissionJob[] = []
+    for (const job of claimed) jobs.push(await this.classify(job))
+    return jobs
+  }
+
+  /**
+   * C3: o perfil que veio da escola (`take_provisional`) leva a origem da matrícula original e o
+   * nascimento do perfil, os mesmos fatos que a sessão do crachá e o estudo leem. A admissão dele
+   * nunca vai pela materialização da conta. Sem a origem, o job volta marcado e o worker reagenda.
+   */
+  private async classify(job: ProfileAdmissionJob): Promise<ProfileAdmissionJob> {
+    try {
+      const provenance = await readLearnerStorageProvenance(
+        this.db,
+        job.profileId,
+        job.accountUserId,
+        async () => {},
+      )
+      const identity = provenance.identity
+      return JobSchema.parse(
+        identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null
+          ? {
+              ...job,
+              institution: {
+                institutionId: identity.provenance.institutionId,
+                registrationId: identity.provenance.registrationId,
+                authCreatedAtUTC6: provenance.authCreatedAtUTC6,
+              },
+            }
+          : job,
+      )
+    } catch {
+      return JobSchema.parse({ ...job, originUnavailable: true })
+    }
   }
 
   async complete(jobInput: ProfileAdmissionJob, nowInput: Date) {
     const job = JobSchema.parse(jobInput)
+    if (job.originUnavailable) throw new Error('Admission origin was not read for this job')
     const now = capturedDate(nowInput)
     return this.db.transaction(async (tx): Promise<'ready' | 'cancelled' | 'lost'> => {
       // Same local order as create/prepareDeletion; the user row also excludes physical deletion.

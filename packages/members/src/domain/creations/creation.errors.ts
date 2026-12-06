@@ -15,6 +15,20 @@ export class CreationClientOutdatedError extends DomainError {
   }
 }
 
+/**
+ * Revisão do C3: o perfil que a família assumiu da escola (origem institucional) só tem o
+ * armazenamento canônico, que ainda não guarda as ferramentas livres em casa. Os gravadores V1
+ * (Estúdio, Pinta e Molda) recusam antes de gravar, em vez de cair na cerca do banco (500). → 409.
+ */
+export class SchoolOriginCreationsClosedError extends DomainError {
+  readonly code = 'CREATION_PROFILE_SCHOOL_ORIGIN'
+  constructor() {
+    super(
+      'Com o perfil que veio da escola, este trabalho ainda não fica guardado na conta. Ele continua guardado neste aparelho.',
+    )
+  }
+}
+
 /** Item inexistente OU de outro dono (nunca vaza existência). → 404. */
 export class CreationNotFoundError extends DomainError {
   readonly code = 'CREATION_NOT_FOUND'

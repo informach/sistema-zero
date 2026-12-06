@@ -71,12 +71,19 @@ function compose(
     blocks?: LessonWithContent['blocks']
     structure?: { revision: string; sections: ReturnType<typeof defaultLessonSection>[] } | null
     withoutSource?: boolean
+    /** C3: a conta criadora do perfil do crachá (a família, no `link_existing`). */
+    creator?: string | null
+    /** Revisão do C3: o modo da fonte global das criações (sem a porta, o antigo). */
+    creationSource?: 'legacy' | 'frozen' | 'canonical'
   } = {},
 ) {
   const asked: unknown[] = [],
     viewed: unknown[] = []
   const scope = (id: string) => ({
-    context: { kind: 'learner_profile' } as never,
+    context: {
+      kind: 'learner_profile',
+      scope: { identity: { profileId, creatorAccountSnapshotId: options.creator ?? null } },
+    } as never,
     course,
     lesson: lesson(id, options.blocks),
     commerceAccessSource: null,
@@ -115,6 +122,9 @@ function compose(
       },
     },
     content: { getStructure: async () => options.structure ?? null },
+    ...(options.creationSource
+      ? { creationSource: { mode: async () => options.creationSource } }
+      : {}),
     clock: () => new Date(),
   } as unknown as ConstructorParameters<typeof LearningExecutionService>[0])
   return { service, asked, viewed }
@@ -200,6 +210,67 @@ describe('revisão do C2: concluir no tablet pela estrutura guardada', () => {
     expect((view as { tabletCompletion?: boolean }).tabletCompletion).toBe(true)
     const own = await plain.service.open(account as never, course.slug, ordered[0])
     expect('tabletCompletion' in own).toBe(false)
+  })
+})
+
+describe('C3: o crachá do perfil criado pela família', () => {
+  const sectionId = randomUUID()
+  const studio = {
+    id: 'bloco-estudio',
+    kind: 'studio',
+    content: { kind: 'studio' },
+  } as unknown as LessonWithContent['blocks'][number]
+  const structure = {
+    revision: randomUUID(),
+    sections: [defaultLessonSection(sectionId, 'Faça o jogo', ['bloco-estudio'])],
+  }
+  test('os rascunhos da aula ficam fechados e a entrega obrigatória do Estúdio não promete concluir', async () => {
+    const family = compose({ creator: randomUUID(), blocks: [studio], structure })
+    const view = (await family.service.open(school as never, course.slug, ordered[0])) as {
+      tabletCompletion?: boolean
+      tabletLessonDrafts?: string
+    }
+    expect(view.tabletLessonDrafts).toBe('family_profile')
+    expect(view.tabletCompletion).toBe(false)
+  })
+
+  test('revisão do C3: com a fonte global ainda antiga (ou congelada) o perfil da família segue fechado', async () => {
+    for (const creationSource of ['legacy', 'frozen'] as const) {
+      const family = compose({ creator: randomUUID(), blocks: [studio], structure, creationSource })
+      const view = (await family.service.open(school as never, course.slug, ordered[0])) as {
+        tabletCompletion?: boolean
+        tabletLessonDrafts?: string
+      }
+      expect(view.tabletLessonDrafts).toBe('family_profile')
+      expect(view.tabletCompletion).toBe(false)
+    }
+  })
+
+  test('revisão do C3: com a fonte global canônica o perfil da família guarda os rascunhos e conclui', async () => {
+    const family = compose({
+      creator: randomUUID(),
+      blocks: [studio],
+      structure,
+      creationSource: 'canonical',
+    })
+    const view = (await family.service.open(school as never, course.slug, ordered[0])) as {
+      tabletCompletion?: boolean
+      tabletLessonDrafts?: string
+    }
+    expect(view.tabletLessonDrafts).toBe('available')
+    expect(view.tabletCompletion).toBe(true)
+  })
+
+  test('o perfil de origem da escola guarda os rascunhos e conclui pela mesma aula', async () => {
+    const original = compose({ creator: null, blocks: [studio], structure })
+    const view = (await original.service.open(school as never, course.slug, ordered[0])) as {
+      tabletCompletion?: boolean
+      tabletLessonDrafts?: string
+    }
+    expect(view.tabletLessonDrafts).toBe('available')
+    expect(view.tabletCompletion).toBe(true)
+    const own = await original.service.open(account as never, course.slug, ordered[0])
+    expect('tabletLessonDrafts' in own).toBe(false)
   })
 })
 

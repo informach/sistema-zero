@@ -1,7 +1,7 @@
 import 'server-only'
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
 import { cache } from 'react'
-import type { CourseDetailView, LessonDetailView } from '@/lib/types'
+import type { LessonDetailView, NativeCourseDetailView, StudyCourseDetailView } from '@/lib/types'
 import { shell } from './shell'
 
 /**
@@ -46,7 +46,7 @@ export const readSchoolPlayer = cache(
     courseId: string,
     lessonId: string,
   ): Promise<
-    | { state: 'ready'; course: CourseDetailView; lesson: LessonDetailView }
+    | { state: 'ready'; course: StudyCourseDetailView; lesson: LessonDetailView }
     | { state: 'refused' | 'missing' | 'locked' | 'unavailable' }
   > => {
     const verdict = (status: number) =>
@@ -57,7 +57,8 @@ export const readSchoolPlayer = cache(
           : status === 423
             ? ({ state: 'locked' } as const)
             : ({ state: 'unavailable' } as const)
-    const course = await tablet.gatewayFetch<CourseDetailView>(
+    // A vista nativa que o `schoolDetail` do Members devolve: o tablet só abre a de estudo.
+    const course = await tablet.gatewayFetch<NativeCourseDetailView>(
       `/members/courses/${courseId}`,
       {},
       { readonly: true },

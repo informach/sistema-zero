@@ -9,6 +9,7 @@ import {
 import { sha256Hex } from '@sistemazero/core/security'
 import { eq, sql } from 'drizzle-orm'
 import { CurrentParentReportDelivery } from '../../src/domain/guardians/parent-report-delivery-context'
+import { institutionalProfileProvenance } from '../../src/infrastructure/persistence/drizzle/institutional-profile-provenance'
 import { DrizzleParentReportFactsReader } from '../../src/infrastructure/persistence/drizzle/parent-report-facts.reader'
 import {
   accountDeletionFences,
@@ -23,6 +24,10 @@ import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 const configured = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !configured)
   throw new Error('URL local de teste obrigatória.')
+type ParentReportChildIdentity = Extract<
+  ParentReportAuthorization['result'],
+  { state: 'authorized' }
+>['children'][number]['identity']
 const birth = '2025-01-01T00:00:00.123456Z',
   clock = () => new Date()
 const failure = (work: Promise<unknown>) =>
@@ -91,7 +96,57 @@ describe.skipIf(!configured)('fatos periódicos — propósito próprio e geraç
         encode(sha256(convert_to(jsonb_build_array('creation-subject-generation-v1','learner_profile',${profileId}::uuid,${creator}::uuid,${birth}::text)::text,'UTF8')),'hex'),${'a'.repeat(64)},clock_timestamp())`)
     return { profileId, creator, guardian }
   }
-  function scope(f: Awaited<ReturnType<typeof child>>, generation = birth, ttl = 2000) {
+  /**
+   * Revisão do C3: o perfil que a família assumiu da escola. O registro, a Jornada e a
+   * gamificação têm a conta nula e a origem da matrícula; a geração é a da origem institucional.
+   */
+  async function takenFromSchool() {
+    const profileId = randomUUID(),
+      guardian = randomUUID(),
+      now = clock(),
+      provenance = {
+        kind: 'institution' as const,
+        institutionId: randomUUID(),
+        registrationId: randomUUID(),
+      },
+      origin = institutionalProfileProvenance(
+        { kind: 'learner_profile', profileId, creatorAccountSnapshotId: null, provenance },
+        birth,
+      )
+    await current()
+      .db.insert(canonicalLearnerProfiles)
+      .values({ profileId, creatorAccountSnapshotId: null, ...origin, createdAt: now })
+    await current().db.insert(kidsJourneyEarned).values({
+      userId: profileId,
+      accountId: null,
+      institutionOriginSha256: origin.institutionOriginSha256,
+      level: 'coder',
+      capabilities: [],
+      policyVersion: 1,
+      updatedAt: now,
+    })
+    await current().db.insert(gamificationProfiles).values({
+      id: randomUUID(),
+      userId: profileId,
+      accountId: null,
+      institutionOriginSha256: origin.institutionOriginSha256,
+      audience: 'kids',
+      xp: 40,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await current().db.execute(sql`
+      insert into members.creation_subject_generations(subject_kind,subject_id,creator_account_snapshot_id,auth_created_at,institution_origin_sha256,generation_hash,source_frame_sha256,accepted_at)
+      values('learner_profile',${profileId}::uuid,null,${birth}::timestamptz,${origin.institutionOriginSha256},
+        encode(sha256(convert_to(jsonb_build_array('creation-subject-generation-institution-v1','learner_profile',${profileId}::uuid,${origin.institutionOriginSha256}::text,${birth}::text)::text,'UTF8')),'hex'),${'a'.repeat(64)},clock_timestamp())`)
+    return { profileId, guardian, provenance }
+  }
+  function scope(
+    f: Awaited<ReturnType<typeof child>>,
+    generation = birth,
+    ttl = 2000,
+    identity?: ParentReportChildIdentity,
+  ) {
     const started = Date.now(),
       request: ParentReportAuthorizationRequest = {
         purpose: 'weekly_parent_report_v1',
@@ -113,7 +168,7 @@ describe.skipIf(!configured)('fatos periódicos — propósito próprio e geraç
         },
         children: [
           {
-            identity: {
+            identity: identity ?? {
               kind: 'learner_profile',
               profileId: f.profileId,
               creatorAccountSnapshotId: f.creator,
@@ -150,6 +205,32 @@ describe.skipIf(!configured)('fatos periódicos — propósito próprio e geraç
     expect(facts[0]?.gamification?.xp).toBe(7)
     expect(facts[0]?.gamification?.accountId).toBe(f.creator)
     expect(facts[0]?.week.xpEarned).toBe(0)
+  })
+  test('revisão do C3: o perfil assumido da escola (fatos sem conta) entra no resumo; outra matrícula não', async () => {
+    const taken = await takenFromSchool()
+    const institutionalScope = (provenance = taken.provenance) =>
+      scope(
+        { profileId: taken.profileId, creator: taken.profileId, guardian: taken.guardian },
+        birth,
+        2000,
+        {
+          kind: 'learner_profile',
+          profileId: taken.profileId,
+          creatorAccountSnapshotId: null,
+          provenance,
+        },
+      )
+    const snapshot = await read(institutionalScope())
+    expect(snapshot.facts).toHaveLength(1)
+    expect(snapshot.facts[0]?.profileId).toBe(taken.profileId)
+    expect(snapshot.facts[0]?.gamification?.xp).toBe(40)
+    expect(snapshot.facts[0]?.gamification?.accountId).toBeNull()
+    // A mesma identidade com outra matrícula nunca lê os fatos deste perfil.
+    expect(
+      await failure(
+        read(institutionalScope({ ...taken.provenance, registrationId: randomUUID() })),
+      ),
+    ).toMatchObject({ code: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' })
   })
   test('geração divergente, ausência de âncora e exclusão não produzem resumo nem adoção', async () => {
     const f = await child(),

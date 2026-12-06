@@ -40,6 +40,12 @@ const DELIVERY_UNAVAILABLE = {
 }
 /** C2b: no tablet nada vai para o mural (o envio para a professora continua). */
 const PUBLICATION_UNAVAILABLE = 'No tablet da escola o jogo não vai para o mural.'
+/**
+ * C3: o aluno entrou com o perfil da família, que ainda não guarda o trabalho da aula no tablet.
+ * O editor não abre: nada começa para depois se perder.
+ */
+const EDITOR_UNAVAILABLE =
+  'Com o seu perfil da família, este trabalho ainda não fica guardado no tablet da escola. Faça esta parte em casa ou chame a professora.'
 
 type Done = { kind: 'idle' | 'busy' } | { kind: 'ok' | 'error'; text: string }
 
@@ -52,6 +58,8 @@ type Done = { kind: 'idle' | 'busy' } | { kind: 'ok' | 'error'; text: string }
  * de sempre. Fora do tablet: certificado, mural, ajuda da aula ("Chamar a professora" é o recado da
  * atividade), Zappy e a entrega pela galeria. C2b: o Python do Estúdio e o envio do desenho do Pinta
  * abriram; publicar (mural, galeria pública, links de jogar) segue fechado, com o texto no bloco.
+ * C3: com o perfil da família (`tabletLessonDrafts: 'family_profile'`), o Estúdio, o Pinta e o
+ * Molda da aula mostram o texto no lugar do editor.
  */
 export function SchoolLessonPlayer(props: {
   course: CourseDetailView
@@ -181,6 +189,9 @@ function ResumedSchoolLessonPlayer({
       onLearnerActivity: markActivity,
       deliveryUnavailable: DELIVERY_UNAVAILABLE,
       publicationUnavailable: PUBLICATION_UNAVAILABLE,
+      ...(lesson.tabletLessonDrafts === 'family_profile'
+        ? { editorUnavailable: EDITOR_UNAVAILABLE }
+        : {}),
       videoGateMascot: <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />,
       renderInstruction: (text, pose = 'speaking', speech) => (
         <DialogueBlockView
@@ -200,6 +211,7 @@ function ResumedSchoolLessonPlayer({
       refreshLesson,
       lessonDrafts,
       markActivity,
+      lesson.tabletLessonDrafts,
     ],
   )
 

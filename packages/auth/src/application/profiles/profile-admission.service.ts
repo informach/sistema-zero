@@ -69,13 +69,25 @@ export class ProfileAdmissionService {
 
   private async process(input: ProfileAdmissionJob): Promise<void> {
     const job = { ...input }
+    // Revisão do C3: a origem deste job não foi lida. Só ele espera; a fila segue.
+    if (job.originUnavailable) {
+      await this.reschedule(job, 'ORIGIN_UNAVAILABLE')
+      return
+    }
     try {
       const result = await this.journey.initialize({
         profileId: job.profileId,
         accountUserId: job.accountUserId,
+        ...(job.institution ? { institution: job.institution } : {}),
       })
       if (result === 'not_ready') {
         await this.reschedule(job, 'JOURNEY_NOT_READY')
+        return
+      }
+      // Revisão do C3: o Members recusou a rota da conta para um perfil de origem da escola. Nunca é
+      // sucesso: o job espera e o próximo claim relê a origem.
+      if (result === 'institutional_origin') {
+        await this.reschedule(job, 'INSTITUTIONAL_ROUTE_REQUIRED')
         return
       }
       await this.admissions.complete(job, this.clock())

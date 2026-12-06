@@ -417,10 +417,31 @@ describe('a aba Escola (F5) e os combinados', () => {
     )
     expect(screen.getByText('progresso de casa')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Na escola' }))
-    expect(screen.queryByText('progresso de casa')).toBe(null)
-    expect(screen.getByText(/ainda não entram nas habilidades de Theo/)).toBeTruthy()
+    // Revisão do C3: o progresso que existe continua na tela, embaixo da frase.
+    expect(screen.queryByText('progresso de casa') !== null).toBe(true)
+    expect(screen.getByText(/no tablet da escola entram no mesmo progresso/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Ver a aba Escola' }))
     expect(opened).toEqual(['escola'])
+  })
+
+  test('C3: o tablet grava no mesmo perfil; nenhuma frase diz que a escola fica de fora', () => {
+    render(
+      <SchoolProgressFilter name="Theo" onOpenSchool={() => {}}>
+        <p>progresso junto</p>
+      </SchoolProgressFilter>,
+    )
+    expect(
+      screen.getByText(/junta o que Theo faz em casa e as aulas feitas no tablet/),
+    ).toBeTruthy()
+    expect(screen.queryByText(/contam o que Theo faz em casa/)).toBe(null)
+    // "Em casa" não finge separar: diz que ainda não dá. Revisão do C3: e não esconde o progresso
+    // que existe (do perfil da família ligado à escola e do perfil assumido da escola).
+    fireEvent.click(screen.getByRole('button', { name: 'Em casa' }))
+    expect(screen.getByText('Ainda não dá para separar o que Theo fez em casa.')).toBeTruthy()
+    expect(screen.getByText(/O progresso abaixo junta o que Theo faz em casa/)).toBeTruthy()
+    expect(screen.queryByText('progresso junto') !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Ver tudo' }) === null).toBe(true)
+    expect(screen.queryByText(/não entram nas habilidades/) === null).toBe(true)
   })
 })
 

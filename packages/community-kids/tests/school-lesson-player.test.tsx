@@ -204,3 +204,53 @@ test('C2b: a entrega pela galeria segue fora do tablet, com o texto no lugar do 
   expect(screen.queryAllByText(/O envio do desenho ainda não abre/).length).toBe(0)
   expect(calls.some((call) => call.url.endsWith('/gallery-delivery'))).toBe(false)
 })
+
+test('C3: com o perfil da família, o Estúdio, o Pinta e o Molda da aula mostram o texto no lugar do editor', async () => {
+  const editor = (id: string, kind: string, extra: Record<string, unknown> = {}) => ({
+    id,
+    kind,
+    sortOrder: 1,
+    blockRevision: id.slice(0, 1).repeat(32),
+    content: { kind, ...extra },
+  })
+  mount({
+    ...lesson,
+    tabletLessonDrafts: 'family_profile',
+    blocks: [
+      editor('d1d1d1d1-d1d1-4d1d-8d1d-d1d1d1d1d1d1', 'pinta'),
+      editor('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e1e1', 'molda'),
+      editor('f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f1f1', 'pinta', {
+        gallery: { minItems: 1, maxItems: 2 },
+      }),
+    ],
+  } as unknown as LessonDetailView)
+  const texto =
+    'Com o seu perfil da família, este trabalho ainda não fica guardado no tablet da escola. Faça esta parte em casa ou chame a professora.'
+  await waitFor(() => expect(screen.queryAllByText(texto).length).toBe(2))
+  // A galeria segue com o texto dela.
+  expect(
+    screen.queryAllByText(
+      'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+    ).length,
+  ).toBe(1)
+  // Nenhum rascunho da aula foi pedido.
+  expect(calls.some((call) => call.url.startsWith('/api/escola/aulas/'))).toBe(false)
+})
+
+test('C3: o perfil de origem da escola continua com o editor (sem o texto do perfil da família)', async () => {
+  mount({
+    ...lesson,
+    tabletLessonDrafts: 'available',
+    blocks: [
+      {
+        id: 'd2d2d2d2-d2d2-4d2d-8d2d-d2d2d2d2d2d2',
+        kind: 'molda',
+        sortOrder: 1,
+        blockRevision: 'm'.repeat(32),
+        content: { kind: 'molda' },
+      },
+    ],
+  } as unknown as LessonDetailView)
+  await screen.findByRole('button', { name: 'Concluir aula' })
+  expect(screen.queryAllByText(/Com o seu perfil da família/).length).toBe(0)
+})

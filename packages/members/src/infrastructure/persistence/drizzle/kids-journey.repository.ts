@@ -27,6 +27,7 @@ import { COURSE_LEVELS, COURSE_TRACKS } from '../../../domain/course/course'
 import {
   KidsJourneyInitializingError,
   KidsJourneyUnavailableError,
+  ProfileAdmissionInstitutionalOriginError,
 } from '../../../domain/kids-journey/kids-journey.errors'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import {
@@ -39,6 +40,7 @@ import {
   type KidsJourneyRepository,
   type KidsJourneySnapshot,
 } from '../../../domain/ports/kids-journey-repository.port'
+import { creationProfileOrigins } from './creation-profile-origin.schema'
 import { creatorAccountMatches } from './creator-account-matches'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import { publishCreatorJourneyCurriculum } from './creator-journey-curriculum-store'
@@ -922,10 +924,23 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
       try {
         await lockLearningOwner(tx, owner)
         const [canonical] = await tx
-          .select({ profileId: canonicalLearnerProfiles.profileId })
+          .select({
+            profileId: canonicalLearnerProfiles.profileId,
+            creatorAccountSnapshotId: canonicalLearnerProfiles.creatorAccountSnapshotId,
+          })
           .from(canonicalLearnerProfiles)
           .where(eq(canonicalLearnerProfiles.profileId, owner.userId))
+        // Revisão do C3: o perfil com a origem da escola nunca é admitido pela conta (um Auth antigo
+        // numa implantação dividida gravaria a Jornada na conta da família). Recusa tipada antes de
+        // qualquer escrita; o perfil da família já canônico segue no 202 de sempre.
+        if (canonical?.creatorAccountSnapshotId === null)
+          throw new ProfileAdmissionInstitutionalOriginError()
         if (canonical) return null
+        const [origin] = await tx
+          .select({ origin: creationProfileOrigins.origin })
+          .from(creationProfileOrigins)
+          .where(eq(creationProfileOrigins.profileId, owner.userId))
+        if (origin?.origin === 'institutional') throw new ProfileAdmissionInstitutionalOriginError()
       } catch (error) {
         if (error instanceof ForbiddenError) return null
         throw error

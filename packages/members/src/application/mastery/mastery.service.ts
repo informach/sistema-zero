@@ -10,6 +10,7 @@ import {
   MasteryReviewInputSchema,
   MasterySubmissionInputSchema,
 } from '@sistemazero/core/journey'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type {
   MasteryAccountActor,
@@ -19,6 +20,7 @@ import type {
   MasteryReviewRecord,
   MasterySubmissionProgressRecord,
 } from '../../domain/ports/mastery-repository.port'
+import type { ProfileScopedAccessService } from '../access-check/profile-scoped-access.service'
 import {
   masteryDefinitionCourseIds,
   masteryJourneyFacts,
@@ -30,6 +32,19 @@ export class MasteryConflictError extends DomainError {
     super('Esta entrega já foi revisada ou substituída. Atualize a página.')
   }
 }
+
+/**
+ * Revisão do C3: a classificação do perfil no Auth não respondeu. Sem ela não dá para saber se o
+ * perfil é legado (decide a conta) ou de alocação (decide o perfil): o envio é recusado sem conceder
+ * nada e sem dizer que a família precisa comprar.
+ */
+export class MasteryAccessUnavailableError extends DomainError {
+  readonly code = 'MASTERY_ACCESS_UNAVAILABLE'
+  constructor() {
+    super('Não conseguimos conferir seu acesso às Maestrias agora. Tente de novo daqui a pouco.')
+  }
+}
+type MasteryAccess = 'granted' | 'denied' | 'unavailable'
 const approved = (review: MasteryReviewRecord) =>
   review.criteria.every((c) => c.result === 'approved')
 function view(
@@ -65,16 +80,41 @@ export class MasteryService {
     private readonly entitlements: Pick<EntitlementRepository, 'listActiveByUser'>,
     private readonly clock: () => Date = () => new Date(),
     private readonly nextId: () => string = () => crypto.randomUUID(),
+    /**
+     * C3: o perfil de alocação (o que a família assumiu da escola) nunca herda a chave-mestra da
+     * conta. Com a classificação do Auth, decide a Jornada Kids coberta para o próprio perfil
+     * (revisão do C3); o legado segue a conta.
+     */
+    private readonly profileScope?: Pick<ProfileScopedAccessService, 'kidsJourney'>,
   ) {}
 
-  private async access(owner: MasteryAccountActor) {
+  /**
+   * Revisão do C3. No Kids, o perfil (userId diferente da conta) pergunta a classificação ao Auth.
+   * Sem resposta, `unavailable`: nunca cai na chave-mestra da conta, que concederia ao perfil de
+   * alocação o que ele não tem. O perfil legado e o adulto seguem a conta, como antes.
+   */
+  private async access(owner: MasteryAccountActor): Promise<MasteryAccess> {
+    if (owner.audience === 'kids' && this.profileScope && owner.userId !== owner.accountId) {
+      let scoped: Awaited<ReturnType<ProfileScopedAccessService['kidsJourney']>>
+      try {
+        scoped = await this.profileScope.kidsJourney(owner.userId)
+      } catch (error) {
+        if (error instanceof LearningIdentityUnavailableError) return 'unavailable'
+        throw error
+      }
+      if (scoped) return scoped.covered ? 'granted' : 'denied'
+    }
     const active = await this.entitlements.listActiveByUser(owner.accountId, this.clock())
     const masterType = owner.audience === 'kids' ? 'all_kids_courses' : 'all_courses'
     return active.some((entitlement) => entitlement.accessType === masterType)
+      ? 'granted'
+      : 'denied'
   }
 
   async get(owner: MasteryAccountActor): Promise<CreatorMasteriesResponse> {
-    return this.readState(owner, true, await this.access(owner))
+    const access = await this.access(owner)
+    const state = await this.readState(owner, true, access === 'granted')
+    return access === 'unavailable' ? { ...state, accessUnavailable: true } : state
   }
 
   private async readState(
@@ -171,6 +211,7 @@ export class MasteryService {
       this.get(owner),
       this.repository.findEvidence(owner, parsed.data.evidenceId),
     ])
+    if (state.accessUnavailable) throw new MasteryAccessUnavailableError()
     if (!state.hasAccess)
       throw new ForbiddenError(
         'Uma assinatura ativa desta comunidade é necessária para enviar a Maestria.',

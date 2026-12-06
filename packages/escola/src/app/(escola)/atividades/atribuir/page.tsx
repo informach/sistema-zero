@@ -30,6 +30,7 @@ async function readContent(
       title: card.title,
       meta: card.minutes ? `cerca de ${card.minutes} min` : card.courseTitle,
       tabletCompletion: card.tabletCompletion,
+      familyProfileTabletCompletion: card.familyProfileTabletCompletion,
       tablet: null,
     }
   }

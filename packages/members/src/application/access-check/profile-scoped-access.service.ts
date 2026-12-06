@@ -18,7 +18,8 @@ export class ProfileScopedAccessService {
       clock: () => Date
     },
   ) {}
-  async read(profileInput: string, refs: readonly string[]) {
+  /** A classificação atual do Auth e a janela curta dela; toda leitura seguinte confere `current`. */
+  private async scope(profileInput: string) {
     const profileId = IdentityUuidSchema.parse(profileInput),
       started = this.deps.clock().getTime()
     const origin = ProfileCommercialOriginSchema.parse(await this.deps.origin.read(profileId))
@@ -38,6 +39,39 @@ export class ProfileScopedAccessService {
       return new Date(now)
     }
     current()
+    return { profileId, origin, deadline, current }
+  }
+
+  /**
+   * Revisão do C3 (Maestrias Kids): a Jornada Kids coberta para o PRÓPRIO perfil, a mesma régua do
+   * curso da Jornada (`licenseCoverage` sobre `profileEvidence`: vaga da família alocada, bolsa
+   * alocada, compra do perfil ou vaga da escola). Nunca a chave-mestra da conta. `null` = perfil
+   * legado (quem chama segue a regra da conta). Sem a classificação, `LearningIdentityUnavailableError`.
+   */
+  async kidsJourney(
+    profileInput: string,
+  ): Promise<{ covered: boolean; nextChangeAt: Date } | null> {
+    const { profileId, origin, deadline, current } = await this.scope(profileInput)
+    if (origin.model === 'legacy_account') return null
+    if (origin.model === 'unavailable_profile')
+      return { covered: false, nextChangeAt: new Date(deadline) }
+    const evidence = await this.deps.inventory.profileEvidence(profileId)
+    const covered = licenseCoverage(
+      { profileId, resource: { kind: 'journey', audience: 'kids' }, action: 'read' },
+      evidence,
+      current(),
+    )
+    if (covered.state === 'unavailable') throw new LearningIdentityUnavailableError()
+    const until =
+      covered.state === 'covered' && covered.validUntil !== null
+        ? Math.min(deadline, covered.validUntil)
+        : deadline
+    if (current().getTime() >= until) throw new LearningIdentityUnavailableError()
+    return { covered: covered.state === 'covered', nextChangeAt: new Date(until) }
+  }
+
+  async read(profileInput: string, refs: readonly string[]) {
+    const { profileId, origin, deadline, current } = await this.scope(profileInput)
     if (origin.model === 'legacy_account') return null
     const access: AccessCheckResult = {
       grants: [],

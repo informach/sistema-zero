@@ -233,6 +233,7 @@ import {
   DrizzleCourseStartsRepository,
 } from './infrastructure/persistence/drizzle/course-reminders.repository'
 import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/drizzle/creation-cleanup.repository'
+import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle/creations.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
@@ -245,6 +246,7 @@ import {
   DrizzleHelpCollectionRepository,
   DrizzleHelpTutorialRepository,
 } from './infrastructure/persistence/drizzle/help.repository'
+import { DrizzleInstitutionalFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/institutional-family-admission'
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
@@ -512,6 +514,8 @@ export async function createApplication(env: Env): Promise<Application> {
     entitlements,
     clock,
     randomUUID,
+    // C3: montado mais abaixo; só é chamado depois da composição.
+    { kidsJourney: (profileId) => profileScopedAccess.kidsJourney(profileId) },
   )
   // Sistema Zero Escola, lote E6: as vagas e as licenças da escola (contrato, Biblioteca Escolar e
   // Jornada do professor).
@@ -586,7 +590,11 @@ export async function createApplication(env: Env): Promise<Application> {
     cenariosService,
     clock,
   )
-  const kidsProfileAdmission = new KidsProfileAdmissionService(kidsJourneyRepo)
+  const kidsProfileAdmission = new KidsProfileAdmissionService(
+    kidsJourneyRepo,
+    // C3: o perfil que a família assumiu da escola (origem institucional, conta criadora nula).
+    new DrizzleInstitutionalFamilyAdmissionRepository(db, clock),
+  )
   const profileCapacity = new ProfileCapacityService(
     new DrizzleProfileCapacityRepository(db, clock),
   )
@@ -2185,6 +2193,8 @@ export async function createApplication(env: Env): Promise<Application> {
         content: learningRepository,
         refs: curriculumRefs,
         reader: new DrizzleSchoolTeachingReader(db),
+        // Revisão do C3: a régua do perfil da família segue o modo da fonte global das criações.
+        creationSource: new DrizzleCreationSourceModeReader(db),
       }),
     },
     // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola (a revisão publicada pela

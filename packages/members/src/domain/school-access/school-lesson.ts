@@ -1,6 +1,7 @@
 import { schoolTabletCompletion as coreSchoolTabletCompletion } from '@sistemazero/core/institutions'
 import { playbackLessonStructure } from '@sistemazero/core/learning'
 import type { LessonWithContent } from '../course/course'
+import type { CreationSourceMode } from '../ports/creation-source-mode.port'
 
 type TabletSection = Parameters<typeof coreSchoolTabletCompletion>[1][number]
 
@@ -12,8 +13,40 @@ type TabletSection = Parameters<typeof coreSchoolTabletCompletion>[1][number]
 export function schoolTabletCompletion(
   lesson: Pick<LessonWithContent, 'blocks'>,
   sections: readonly TabletSection[],
+  options: SchoolTabletCompletionOptions = {},
 ): boolean {
-  return coreSchoolTabletCompletion(lesson.blocks, sections)
+  return coreSchoolTabletCompletion(lesson.blocks, sections, options)
+}
+
+type SchoolTabletCompletionOptions = NonNullable<Parameters<typeof coreSchoolTabletCompletion>[2]>
+
+/**
+ * C3: os rascunhos da aula (Estúdio, Pinta e Molda) no tablet. O perfil de origem institucional
+ * (conta criadora nula) guarda no armazenamento canônico desde o C1. O perfil criado pela família e
+ * ligado à escola (`link_existing`) tem a fonte das criações na conta: o C1 recusa
+ * (`CREATION_HISTORY_UNAVAILABLE`) enquanto a fonte global for a antiga, e o desenho não prevê
+ * ativar a fonte canônica só para um perfil ("não habilitar dois gravadores por perfil"). A escolha
+ * mais restritiva: o tablet diz a verdade (o editor não abre e a aula não promete concluir).
+ */
+export type SchoolTabletLessonDrafts = 'available' | 'family_profile'
+export function schoolTabletLessonDrafts(
+  identity: { creatorAccountSnapshotId: string | null },
+  /**
+   * Revisão do C3: o modo da fonte global das criações. Quando ela vira canônica, o perfil da família
+   * também guarda no armazenamento canônico (a mesma regra da admissão do crachá).
+   */
+  creationSource: CreationSourceMode,
+): SchoolTabletLessonDrafts {
+  return identity.creatorAccountSnapshotId === null || creationSource === 'canonical'
+    ? 'available'
+    : 'family_profile'
+}
+
+/** Revisão do C3: a régua do cartão da professora para quem entra com o perfil da família. */
+export function familyProfileTabletLessonDrafts(
+  creationSource: CreationSourceMode,
+): 'open' | 'closed' {
+  return creationSource === 'canonical' ? 'open' : 'closed'
 }
 
 /**
@@ -25,6 +58,7 @@ export function schoolTabletCompletion(
 export function schoolLessonTabletCompletion(
   lesson: Pick<LessonWithContent, 'id' | 'title' | 'blocks'>,
   stored: Parameters<typeof playbackLessonStructure>[1],
+  options: SchoolTabletCompletionOptions = {},
 ): boolean {
-  return schoolTabletCompletion(lesson, playbackLessonStructure(lesson, stored).sections)
+  return schoolTabletCompletion(lesson, playbackLessonStructure(lesson, stored).sections, options)
 }

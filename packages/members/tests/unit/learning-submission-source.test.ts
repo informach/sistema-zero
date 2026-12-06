@@ -14,6 +14,7 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { isSchoolLearningStorageContext } from '../../src/domain/learning/school-learning-storage-context'
+import type { LearningSubmissionDeliveryCommand } from '../../src/domain/ports/learning-submission-delivery-repository.port'
 import { assertLearningSubmissionSource } from '../../src/infrastructure/persistence/drizzle/learning-submission-source'
 import { creations, learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
 
@@ -130,7 +131,10 @@ function pintaDelivery() {
   }
 }
 
-async function lockedTables(context: LearningStorageContext, command = pintaDelivery()) {
+async function lockedTables(
+  context: LearningStorageContext,
+  command: LearningSubmissionDeliveryCommand = pintaDelivery(),
+) {
   const { tx, tables } = recordingTransaction()
   let error: unknown = null
   try {

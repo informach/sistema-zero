@@ -16,22 +16,30 @@ export function createProfileCommercialOriginGateway(options: {
         purpose: 'profile_commercial_origin',
         profileId,
       })
-      const response = await (options.fetchImpl ?? fetch)(
-        `${options.baseUrl.replace(/\/$/, '')}/auth/internal/profile-commercial-origin`,
-        {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            'x-internal-token': options.internalToken,
+      // Revisão do C3: rede, prazo e resposta torta também são "o Auth não respondeu", a mesma
+      // indisponibilidade tipada (nunca um 500 cru nem uma decisão sem a classificação).
+      let response: Response
+      try {
+        response = await (options.fetchImpl ?? fetch)(
+          `${options.baseUrl.replace(/\/$/, '')}/auth/internal/profile-commercial-origin`,
+          {
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json',
+              'x-internal-token': options.internalToken,
+            },
+            body: JSON.stringify(request),
+            signal: AbortSignal.timeout(2000),
           },
-          body: JSON.stringify(request),
-          signal: AbortSignal.timeout(2000),
-        },
-      )
+        )
+      } catch (cause) {
+        throw new LearningIdentityUnavailableError(cause)
+      }
       if (!response.ok) throw new LearningIdentityUnavailableError()
-      const proof = ProfileCommercialOriginSchema.parse(await response.json())
-      if (proof.profileId !== profileId) throw new LearningIdentityUnavailableError()
-      return proof
+      const proof = ProfileCommercialOriginSchema.safeParse(await response.json().catch(() => null))
+      if (!proof.success || proof.data.profileId !== profileId)
+        throw new LearningIdentityUnavailableError()
+      return proof.data
     },
   }
 }

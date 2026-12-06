@@ -183,8 +183,9 @@ async function pythonLesson(): Promise<LessonDetailView> {
     readOnly: false,
     configuration: { initialProject, pythonLevel: 2 },
   }
-  const recordOnServer = window.fetch.bind(window)
-  window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+  const pageFetch = window.fetch
+  const recordOnServer = pageFetch.bind(window)
+  const answerOnPage = async (input: RequestInfo | URL, init?: RequestInit) => {
     const recorded = await recordOnServer(input, init)
     const url = new URL(input instanceof Request ? input.url : String(input), location.href)
     const path = url.pathname
@@ -236,6 +237,7 @@ async function pythonLesson(): Promise<LessonDetailView> {
       return Response.json({ error: { code: 'PYTHON_ANALYSIS_UNAVAILABLE' } }, { status: 503 })
     return recorded
   }
+  window.fetch = Object.assign(answerOnPage, { preconnect: pageFetch.preconnect })
   return lesson
 }
 

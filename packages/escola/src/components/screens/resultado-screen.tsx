@@ -81,6 +81,12 @@ export function ResultadoView({ data }: { data: ResultadoData }) {
       {activity.status === 'encerrada' ? (
         <Tip>{`Atividade encerrada em ${formatShortDay(activity.endedAt)}. Você ainda lê o que cada aluno fez e responde os recados.`}</Tip>
       ) : null}
+      {data.lesson?.tabletCompletion && data.lesson.familyProfileTabletCompletion === false ? (
+        <Tip tone="wait">
+          Quem entra no tablet com o perfil da família ainda não guarda o Estúdio, o Pinta e o Molda
+          desta aula lá. Para esses alunos, a conclusão fica para casa.
+        </Tip>
+      ) : null}
       {data.lesson && !data.lesson.tabletCompletion ? (
         <Tip tone="wait">
           No tablet da escola esta aula não é concluída: ela pede o que o tablet ainda não faz (a

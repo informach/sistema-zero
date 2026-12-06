@@ -25,6 +25,7 @@ import type { SchoolLessonAssignmentSource } from './domain/ports/school-lesson-
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
 import type { StudioRuntimePolicy } from './domain/studio/runtime-policy'
+import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningCertificateRepository } from './infrastructure/persistence/drizzle/learning-certificate.repository'
@@ -77,6 +78,8 @@ export function createLearningExecution(input: {
       : undefined,
     schoolAdmission: input.schoolAdmission,
     schoolAssignments: input.schoolAssignments,
+    // Revisão do C3: o tablet diz se o perfil da família guarda rascunhos pela fonte global.
+    creationSource: new DrizzleCreationSourceModeReader(db),
     authorization: new LearningLessonAuthorization({
       own: new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock }),
       courses: input.courses,

@@ -70,6 +70,11 @@ export interface CreatorMasteriesResponse {
   configured: boolean
   policyVersion: number
   hasAccess: boolean
+  /**
+   * Revisão do C3: a classificação do perfil no Auth não respondeu. `hasAccess` vem `false` sem
+   * conceder nada; a tela mostra o aviso de indisponível, nunca "precisa de assinatura".
+   */
+  accessUnavailable?: boolean
   areas: (Omit<CreatorMasteryView, 'levels'> & {
     levels: (CreatorMasteryView['levels'][number] & {
       submission: CreatorMasterySubmission | null
