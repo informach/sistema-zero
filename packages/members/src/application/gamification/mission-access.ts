@@ -34,10 +34,14 @@ export async function resolveMissionAccess(input: {
       ? 'adult-clube-dos-criadores'
       : creativeToolAccessRef(ref, input.audience)
   const [result, liveSeat] = await Promise.all([
+    // O perfil Kids decide pela própria posse (acesso por perfil); a ref do Clube aqui é posse do
+    // produto, não a chave dos pais: as missões só leem grants e comunidades (como os fatos nativos
+    // das missões), então a chave não é lida e uma falha dela não derruba as missões.
     input.accessCheck.execute(
       input.accountId,
       [CLUBE_ACCESS_REF, ESTUDIO_ACCESS_REF].map(scopedRef),
       input.audience === 'kids' ? input.userId : undefined,
+      { clube: false },
     ),
     input.liveSeats
       ? input.liveSeats.hasActiveSeat({

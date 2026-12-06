@@ -15,15 +15,16 @@ const instance = new WebAssembly.Instance(
 )
 let sequence = 0
 const supervision: KernelSupervision = {
-  begin() {
+  begin(operation) {
     const callId = ++sequence
-    self.postMessage({ type: 'room-kernel-started', callId })
+    self.postMessage({ type: 'room-kernel-started', callId, operation })
     return (durationMs) => self.postMessage({ type: 'room-kernel-finished', callId, durationMs })
   },
 }
 self.onmessage = (event: MessageEvent<RoomRequest>) => {
   if (event.data.method === 'step')
-    runKernelInvocation(supervision, 'hang', () => {
+    // A game step that never returns: only the wall-clock hang detector can stop it.
+    runKernelInvocation(supervision, 'sz_step', () => {
       const hang = instance.exports.hang
       if (typeof hang !== 'function') throw Error('Fault export missing')
       hang()

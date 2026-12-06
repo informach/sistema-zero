@@ -160,3 +160,23 @@ test('legacy JS remains authorable; historical or forged Python v2 cannot bypass
   ])
     expect(() => assertCurrentStudioAuthoring({ ...legacy, ...patch })).toThrow()
 })
+
+test('extensão ainda em construção não vira modelo nem exemplo de aula (06/12/2026)', () => {
+  const multiplayer = [
+    { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+    { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+  ]
+  const legacy = { formatVersion: 2, name: 'Jogo', files: { 'index.html': '' } }
+  expect(() =>
+    assertBlockCoherent({
+      kind: 'studio',
+      initialProject: { ...legacy, installedExtensions: multiplayer },
+    }),
+  ).toThrow('ainda está em construção')
+  expect(() =>
+    assertBlockCoherent({
+      kind: 'studio',
+      initialProject: { ...legacy, installedExtensions: multiplayer.slice(0, 1) },
+    }),
+  ).not.toThrow()
+})

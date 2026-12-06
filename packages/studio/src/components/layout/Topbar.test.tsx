@@ -569,6 +569,24 @@ describe('Topbar × a tela-modelo do Estúdio', () => {
     fireEvent.click(botao)
     expect(screen.queryByRole('dialog')).toBeNull()
   })
+
+  it('projeto com extensão ainda em construção: Compartilhar desabilitado com a frase da recusa', () => {
+    const project = createEmptyProject('01J00000000000000000000TOP', 'Meu jogo')
+    useProjectStore.setState({
+      project: {
+        ...project,
+        installedExtensions: [
+          { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+          { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+        ],
+      },
+    })
+    mount(1440, null, (node) => <StudioShareProvider value={SHARE}>{node}</StudioShareProvider>)
+    const botao = screen.getByRole('button', { name: /ainda está em construção/ })
+    expect(botao.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(botao)
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
 })
 
 describe('Topbar × desfazer e refazer', () => {

@@ -124,6 +124,26 @@ describe('revisão do C4: a chave dos pais só quando o Clube é pedido', () => 
     expect(failed).toBe(true)
   })
 
+  test('quem pede só a posse (`clube: false`, as missões) não lê a chave nem com a ref do Clube', async () => {
+    const entitlements = new InMemoryEntitlementRepository()
+    const accountId = randomUUID()
+    grantCommunity(entitlements, { userId: accountId, communityKey: CLUBE })
+    const { state, controls } = countingControls()
+    state.fail = true
+    const service = new AccessCheckService(entitlements, clock, controls)
+    const owned = await service.execute(accountId, [CLUBE, 'estudio-completo'], randomUUID(), {
+      clube: false,
+    })
+    expect(owned.communities).toEqual([CLUBE])
+    expect('clube' in owned).toBe(false)
+    expect(state.reads).toBe(0)
+    // Sem o leitor das chaves (uso no processo), a posse também responde.
+    const inProcess = new AccessCheckService(entitlements, clock)
+    expect(
+      (await inProcess.execute(accountId, [CLUBE], randomUUID(), { clube: false })).communities,
+    ).toEqual([CLUBE])
+  })
+
   test('a consulta do hub por espaço pede a chave de propósito para todo perfil', async () => {
     const { state, controls } = countingControls()
     const at = clock()

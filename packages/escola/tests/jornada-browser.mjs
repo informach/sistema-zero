@@ -20,7 +20,7 @@ await runEscolaScreenBrowser(
     await page.getByText('EF05CO04').waitFor()
     await page.getByText('Não conclui no tablet').waitFor()
     assert.equal(
-      await page.getByRole('link', { name: 'Faísca' }).getAttribute('aria-current'),
+      await page.getByRole('link', { name: 'Faísca', exact: true }).getAttribute('aria-current'),
       'page',
     )
     // A4: a aula que a professora ainda não fez abre no Escola; a feita, "Ver aula".

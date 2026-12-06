@@ -2,6 +2,7 @@ import {
   type StudioRuntimeSelection,
   StudioRuntimeSelectionSchema,
 } from '@sistemazero/core/studio/project-environment'
+import { STUDIO_UNRELEASED_EXTENSION_IDS } from '@sistemazero/core/studio/unreleased-extensions'
 import type { BlockLevel, IDEMode } from '@sistemazero/studio'
 
 /** Capacidades do Estúdio Completo já conquistadas pelo aluno. */
@@ -65,6 +66,9 @@ export function studioRemixCovered(
   cap: StudioRemixCapability,
   req: StudioRemixRequirement,
 ): boolean {
+  // Extensão ainda em construção (Multiplayer, 06/12/2026): nenhuma capacidade cobre a cópia, nem
+  // a da equipe. O servidor também não entrega o snapshot (`studioPlay`).
+  if (req.extensions.some((id) => STUDIO_UNRELEASED_EXTENSION_IDS.includes(id))) return false
   if (req.pro && !cap.pro) return false
   if (req.programmingLanguage === 'python') {
     const runtime = req.runtime

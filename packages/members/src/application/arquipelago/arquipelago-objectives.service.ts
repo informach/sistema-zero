@@ -18,6 +18,10 @@ import type { StudioProjectCuration } from '@sistemazero/core/studio/project-cap
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import { ProjectDocumentError, projectBlockTypes } from '@sistemazero/studio/project-document'
 import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
 import { projectCheckAuthoring } from '@sistemazero/studio/server-project-checks'
@@ -227,6 +231,9 @@ export class ArquipelagoObjectivesService {
         else if (!StudioProjectDocumentSchema.safeParse(projeto).success)
           impede(codigo, `${nome} não é um projeto Python válido do Estúdio.`)
       }
+      // Extensão ainda em construção (Multiplayer, 06/12/2026): o desafio não chega às crianças.
+      if (studioProjectUsesUnreleasedExtension(projeto))
+        impede('PROJETO_EXTENSAO_EM_CONSTRUCAO', `${nome}: ${STUDIO_UNRELEASED_EXTENSION_REFUSAL}`)
       if (projeto.bridgeCodeAhead)
         impede(
           'PROJETO_SINCRONIZANDO',

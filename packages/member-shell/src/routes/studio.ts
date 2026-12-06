@@ -29,6 +29,10 @@ import {
   StudioLivePublicationRuntimeDecisionSchema,
   type StudioRuntimeCandidate,
 } from '@sistemazero/core/studio/runtime-authorization'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import type { EditableStudioProject } from '@sistemazero/studio'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { ProjectDocumentError } from '@sistemazero/studio/project-document'
@@ -144,6 +148,20 @@ function publicationError(error: unknown): NextResponse {
 }
 
 const invalid = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
+/**
+ * Extensão ainda em construção (Multiplayer, decisão de 06/12/2026): o projeto não é publicado
+ * nem entregue para cópia. A frase é a mesma de todos os caminhos (`core/studio/unreleased-extensions`).
+ */
+const unreleasedExtension = () =>
+  NextResponse.json(
+    {
+      error: {
+        code: 'STUDIO_UNRELEASED_EXTENSION',
+        message: STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+      },
+    },
+    { status: 409 },
+  )
 /** The client shows `error.message`; without it the author only saw a generic failure. */
 const projectTooLarge = () =>
   NextResponse.json(
@@ -901,6 +919,7 @@ export function createStudioRoutes(deps: {
           )
         const project = await prepareEditableStudioProject(submitted.body.project)
         if (!project) return invalid()
+        if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
         publicationProject = await prepareStudioPublicProject(project)
         requiredPintaRuntimeFeatures = studioRequiredPintaRuntimeFeatures(project)
         studioMeta = publicMetadata(project)
@@ -1270,6 +1289,7 @@ export function createStudioRoutes(deps: {
             : null)
         const project = await prepareEditableStudioProject(rawProject)
         if (!project) return invalid()
+        if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
         publicationProject = await prepareStudioPublicProject(project)
         requiredPintaRuntimeFeatures = studioRequiredPintaRuntimeFeatures(project)
         studioMeta = publicMetadata(project)
@@ -1607,6 +1627,8 @@ export function createStudioRoutes(deps: {
         if (isRetiredStudioPublicationSnapshot(raw))
           return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
         let project = await prepareEditableStudioProject(raw)
+        // Segunda barreira: um snapshot com extensão em construção nunca vai para jogar ou copiar.
+        if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
         let compiledUrl: string | undefined
         let compiledRevision: string | undefined
         let pythonRevision: string | undefined

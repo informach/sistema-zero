@@ -31,6 +31,10 @@ import {
 import { isStudioProTemplateId, STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import { pintaAssetFromWire, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import { pythonCourseUnlockIssue } from '@sistemazero/studio/python-course-unlocks'
 import { hasArtSlots } from '../../domain/course/art-slot-course'
@@ -910,6 +914,10 @@ function assertStudioBlockProject(
   studioPolicy?: StudioAuthoringPolicy,
 ): void {
   assertCurrentStudioAuthoring(project)
+  // Extensão ainda em construção (Multiplayer, 06/12/2026): não vira modelo nem exemplo de aula,
+  // no formato 2 e no 3, no inicial e em cada exemplo, e por tabela na publicação do rascunho.
+  if (studioProjectUsesUnreleasedExtension(project))
+    throw new InvalidContentCommandError(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
   if (JSON.stringify(project).length > MAX_STUDIO_PROJECT_CHARS)
     throw new InvalidContentCommandError('Projeto inicial excede o tamanho máximo permitido')
   if (

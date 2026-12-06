@@ -1,3 +1,7 @@
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import type { JSX } from 'react'
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -164,7 +168,15 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const share = useStudioShare()
   const tutor = useStudioTutor()
   // Motivo p/ desabilitar o Compartilhar (ex.: "envie ao professor primeiro"); null = ok.
-  const shareDisabledReason = useStudioShareDisabledReason()
+  const hostShareDisabledReason = useStudioShareDisabledReason()
+  // Extensão ainda em construção (Multiplayer, 06/12/2026): o servidor recusa publicar; o botão
+  // já diz por quê, antes de a equipe preencher o diálogo.
+  const usesUnreleasedExtension = useProjectStore((s) =>
+    studioProjectUsesUnreleasedExtension(s.project),
+  )
+  const shareDisabledReason =
+    hostShareDisabledReason ??
+    (usesUnreleasedExtension ? STUDIO_UNRELEASED_EXTENSION_REFUSAL : null)
   // "Trazer o que eu enviei" (Estúdio da aula) — null = host não passou o callback.
   const onCloudSync = useStudioCloudSync()
   // Botão do menu lateral + selo "Guardado na sua conta" do host (community-kids); null fora dele.

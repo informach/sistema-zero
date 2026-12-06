@@ -589,6 +589,20 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(noMeta.thread.studioMeta).toBeNull()
   })
 
+  test('studio: extensão ainda em construção (Multiplayer) não vira post', async () => {
+    const refused = await publishStudioRequest(
+      ctx.app,
+      jsonRequest('POST', '/hub/internal/showcase-thread-studio', {
+        headers: child(randomUUID()),
+        body: studioBody({
+          studioMeta: { pro: false, extensions: ['game-2d', 'multiplayer'] },
+        }),
+      }),
+    )
+    expect(refused.status).toBe(400)
+    expect(JSON.stringify(await refused.json())).toContain('ainda está em construção')
+  })
+
   test('studio-play: só valida playId enquanto o post está visível', async () => {
     let playId = '55555555-5555-5555-5555-555555555555'
     const create = await publishStudioRequest(
