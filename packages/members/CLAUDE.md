@@ -88,14 +88,21 @@ admite antes da cópia) e `SchoolOriginLessonDeliveryService` (a casa do perfil 
 institucional, nunca admite) ganharam `prepareGallery` e `commitGallery`; rotas privadas
 `POST /members/internal/{school-student,school-origin}/lesson-deliveries/gallery/:lessonId/:blockId/{prepare,commit}`,
 com as guardas da entrega do Pinta. O plano traz as cópias, a fonte privada e a impressão de cada
-trabalho (`works`); o BFF confere os bytes e manda o que conferiu (`verified`), que tem de ser igual
-ao plano. A gravação é o gravador canônico (`LearningExecutionService.submit` com `gallery`). ⚠️
-`assertLearningSubmissionSource`, pelo contexto de quem entrega, confere no SQL que cada item é um
-editor desta aula da mesma ferramenta (o bloco travado em `share`) e que a fonte é a linha viva de
-`learning_creations` do próprio perfil, na revisão, com a impressão e o endereço derivado. A galeria
+trabalho (`works`); o BFF confere os bytes e manda a impressão que calculou em cada cópia
+(`verified`), que tem de ser igual ao plano e à impressão que a cópia grava em cada item
+(`contentFingerprint`, revisão do D3). A gravação é o gravador canônico
+(`LearningExecutionService.submit` com `gallery`). ⚠️ `assertLearningSubmissionSource`, pelo contexto
+de quem entrega, confere no SQL que cada item é um editor desta aula da mesma ferramenta (o bloco
+travado em `share`) e que a fonte é a linha viva de `learning_creations` do próprio perfil, na
+revisão, com o endereço derivado e a MESMA impressão gravada no item (até a revisão do D3 o SQL só
+conferia que a impressão da linha era bem formada). Revisão do D3: a galeria de experimento recusa
+antes de ler, admitir e reservar; os objetos dos trabalhos são lidos de 4 em 4
+(`SCHOOL_GALLERY_DOWNLOADS_AT_ONCE`; a autorização do serviço dos rascunhos é presa ao bloco e não é
+reaproveitada); `StudioGallerySourceService` lê a cópia selada v2 pelo materializador do core. A galeria
 de sempre segue recusando o crachá e o perfil da escola em casa (`SCHOOL_GALLERY_DELIVERY_CLOSED`,
 `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`); o perfil criado pela família segue na V1. Sem migration.
 Provas: os casos D3 de `tests/db/school-lesson-c2b.test.ts` e `tests/db/school-origin-lesson-delivery.test.ts`,
+`tests/unit/school-lesson-gallery-delivery.service.test.ts`, `tests/unit/studio-gallery-source.test.ts`,
 `tests/integration/school-lesson-deliveries-routes.test.ts`,
 `tests/integration/school-origin-lesson-deliveries-routes.test.ts` e
 `tests/unit/learning-submission-source.test.ts`.

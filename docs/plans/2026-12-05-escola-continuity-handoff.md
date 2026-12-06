@@ -354,10 +354,15 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
      confirma só com o que conferiu. `schoolTabletCompletion`: a galeria obrigatória só fecha sem
      trabalhos da aula para escolher. A professora vê pela conclusão no P7/P8 e a família pelo
      Progresso. Sem migration. Detalhes e limites na seção D3.
+   - **Revisão do D3:** o visualizador da equipe no Admin (e a revisão de Maestria e o Python pelo
+     `StudioGallerySourceService`) abre a cópia de um trabalho da aula (o manifesto selado v2 pelo
+     materializador do core; o documento da aula do Pinta por `readGalleryPintaCopy`); a lista só deixa
+     escolher o que o Members aceita e diz quantos faltam; a impressão conferida fica em cada item e o
+     SQL compara com a linha canônica; a galeria de experimento recusa antes da admissão; as leituras
+     dos trabalhos vão de 4 em 4; a escolha guarda a revisão. Detalhes na "Revisão" da seção D3.
    - **Ainda em aberto do D3:** o Molda não entra na galeria (ela só recebe Estúdio ou Pinta); o
-     visualizador de entregas da equipe no Admin não abre a cópia de um trabalho da aula; o perfil da
-     família no tablet segue sem a galeria até o corte global; a implantação (Members e borda antes
-     do Kids).
+     Python da revisão de Maestria segue sem os materiais regionais do Pinta; o perfil da família no
+     tablet segue sem a galeria até o corte global; a implantação (Members e borda antes do Kids).
 
 ## Onde continuar
 
