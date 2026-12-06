@@ -161,6 +161,7 @@ class BindingEvidence(unittest.TestCase):
         case("dynamic-namespace-is-inconclusive",["hasKey=False\n"],"globals()['ready']=False\n","hasKey",status="unresolved")
         case("unknown-star-is-inconclusive",["hasKey=False\n"],"from unknown import *\nready=False\n","hasKey",status="unresolved")
         case("stub-does-not-impersonate-runtime-module",["hasKey=False\n"],"pass\n","hasKey",status="absent",extra={"main.pyi":"hasKey: bool=False\n"})
+        case("unused-generic-stub-does-not-veto-runtime-role",["hasKey=False\n"],"ready=False\n","hasKey",target="ready",observed=False,extra={"typing.pyi":"def hint[T](value:T)->T: ...\n"})
         case("empty-program-has-no-memory",["hasKey=False\n"],"","hasKey",status="absent")
         private="".join("a"+str(i)+"=False\n" for i in range(700))
         child="".join("b"+str(i)+"=False\n" for i in range(700))

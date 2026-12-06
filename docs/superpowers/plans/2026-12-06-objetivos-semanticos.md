@@ -814,3 +814,18 @@ memórias ambíguas e uma função clara, e precisa resolver essa função sem e
 orçamento. Continua inconclusivo escolher uma daquelas memórias sem outra evidência.
 Os perfis/imagem precisam ser regenerados remotamente após esse ajuste; não reutilizar
 o fingerprint anterior como se correspondesse aos novos bytes do Core.
+
+
+A prova47717369032 aprovou25 cenários,12 execuções nativas e4 veredictos canônicos
+no host (correto/incorreto, incluindo algoritmo alternativo). O caso de700 raízes
+ambíguas passou dentro do orçamento. A revisão seguinte restringe a rejeição de
+status não suportado ao arquivo efetivamente analisado: uma `.pyi` genérica auxiliar
+não veta um papel claro de `main.py`. Import aberto/dinamismo no arquivo do objetivo
+continuam inconclusivos, sem descarte silencioso da limitação. A fixture nova exige
+esse caso real no CPython antes do resolvedor TypeScript (26 cenários).
+
+A matriz47716843407 passou nas provas funcionais, PostgreSQL, inventário, observador
+e tipos de quatro pacotes, mas detectou inferência recursiva de tipos na fixture Bun
+nova do Studio (TS7022). Anotações concretas de subprocesso Blob/pipe/pipe e tupla de
+resultado substituem a inferência, sem `any`/supressão. A nova fonte precisa passar
+novamente pelo compilador fixo antes de se declarar a matriz completa aprovada.

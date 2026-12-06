@@ -30,7 +30,7 @@ const fixtures = JSON.parse(await readFile(source, 'utf8')) as {
     args?: unknown[] | null
   }
 }[]
-assert(fixtures.length >= 25, 'Native role cases required, no empty or skipped run.')
+assert(fixtures.length >= 26, 'Native role cases required, no empty or skipped run.')
 const hostControls = new Map<string, { answer: number | boolean; passed: boolean }>([
   ['renamed-memory', { answer: false, passed: true }],
   ['incorrect-value-is-still-only-a-target', { answer: false, passed: false }],
@@ -58,7 +58,7 @@ for (const fixture of fixtures) {
   fixture.current[0]!.bindings.symbols.length = 0
   assert.equal(JSON.stringify(resolve(fixture.request)), before, fixture.id)
   if (fixture.expected.observed === undefined || fixture.expected.observed === null) continue
-  const native = Bun.spawn(
+  const native: Bun.Subprocess<Blob, 'pipe', 'pipe'> = Bun.spawn(
     [
       python,
       '-I',
@@ -84,7 +84,7 @@ print(json.dumps(value))`,
       stderr: 'pipe',
     },
   )
-  const [code, stdout, stderr] = await Promise.all([
+  const [code, stdout, stderr]: [number, string, string] = await Promise.all([
     native.exited,
     new Response(native.stdout).text(),
     new Response(native.stderr).text(),

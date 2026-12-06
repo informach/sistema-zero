@@ -42,9 +42,6 @@ export function prepareStudioPythonRoleResolution(input: {
       const bindings = StudioPythonBindingsSchema.parse(file.bindings)
       bytes += new TextEncoder().encode(JSON.stringify(bindings)).byteLength
       if (bytes > 2 * 1024 * 1024) throw new ProjectStructureAnalysisLimitError()
-      // Open imports may overwrite module bindings. Admit these only with a separately
-      // verified export namespace, never by discarding the native unsupported status.
-      if (bindings.status !== 'complete') throw new ProjectSymbolResolutionError()
       return { path, bindings }
     })
   }
@@ -143,6 +140,12 @@ export function prepareStudioPythonRoleResolution(input: {
   }
   const cache = new Map<string, (request: StudioPythonRoleRequest) => StudioPythonRoleTarget>()
   const prepareFile = (path: string) => {
+    // Check only evidence used by this file-local resolver. An unsupported generic
+    // stub or unrelated module cannot veto a clear role in the requested source.
+    // Open imports in that source still require a verified export namespace.
+    for (const file of [...current, ...references.flat()])
+      if (file.path === path && file.bindings.status !== 'complete')
+        throw new ProjectSymbolResolutionError()
     const roles: Role[] = []
     const byName = new Map<string, Role>()
     const roleOf = new Map<StudioPythonRoleFile, Map<string, Role>>()
