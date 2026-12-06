@@ -33,7 +33,9 @@ export type LabPhase =
   | 'idle'
   | 'preparing'
   | 'playing'
+  | 'pausing'
   | 'paused'
+  | 'resuming'
   | 'restarting'
   | 'stopped'
   | 'failed'
@@ -98,6 +100,8 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   let clock: RoomClock | null = null
   let compiled: LabCompiled | null = null
   let sourceKey: string | null = null
+  /** A mesma chave, tirada do projeto da store no momento em que a partida conferiu as fontes. */
+  let storeKey: string | null = null
   let projectId: string | null = null
   let kernel: { bytes: Uint8Array; hash: string } | null = null
   let runs: LocalMultiplayerExecution[] = []
@@ -110,10 +114,14 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     state = { ...state, ...next }
     deps.onChange(state)
   }
+  // Cada operação troca a fase ANTES do primeiro await: um segundo clique encontra a fase de
+  // transição e é ignorado, em vez de pedir à sala uma troca que ela recusa.
   const busy = () =>
     state.phase === 'preparing' ||
     state.phase === 'playing' ||
+    state.phase === 'pausing' ||
     state.phase === 'paused' ||
+    state.phase === 'resuming' ||
     state.phase === 'restarting'
 
   function fail(error: unknown): Promise<void> {
@@ -128,9 +136,10 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     unsubscribeProject = deps.subscribeProject(() => {
       if (!busy()) return
       const project = deps.currentProject()
-      // Trocar de projeto revoga sempre; mudar as fontes revoga depois que a sala abriu.
+      // Trocar de projeto revoga sempre; mudar as fontes revoga depois que a partida as conferiu.
+      // Compara a store com a store (o snapshot normalizado só se compara com outro normalizado).
       if (!project || project.id !== projectId) void fail(new LabProblem('changed'))
-      else if (sourceKey !== null && labSourceKey(project) !== sourceKey)
+      else if (storeKey !== null && labSourceKey(project) !== storeKey)
         void fail(new LabProblem('changed'))
     })
   }
@@ -141,8 +150,12 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     signal.throwIfAborted()
     compiled = result
     const opened = await deps.openRoom({ rules: result.rules, kernel, minimumPlayers: 2 })
+    // Encerrada enquanto a sala abria: o teardown não a conhecia, então o Worker é descartado aqui.
+    if (signal.aborted) {
+      await opened.dispose().catch((error) => console.error('[multiplayer]', error))
+      throw signal.reason
+    }
     room = opened
-    if (signal.aborted) throw signal.reason
     for (const slot of LAB_SLOTS) await opened.join(slot)
     await opened.start()
     unsubscribeRoom = opened.subscribe((snapshot) => {
@@ -165,8 +178,11 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
           const support = labSupport(normalized)
           if (!support.ok) throw new LabProblem(support.code)
           const key = labSourceKey(normalized)
-          if (sourceKey === null) sourceKey = key
-          else if (key !== sourceKey) throw new LabProblem('changed')
+          if (sourceKey === null) {
+            sourceKey = key
+            const stored = deps.currentProject()
+            storeKey = stored ? labSourceKey(stored) : null
+          } else if (key !== sourceKey) throw new LabProblem('changed')
           const local = room ?? (await openRoomFor(normalized, signal))
           if (!compiled) throw new LabProblem('failed', 'Regras ausentes.')
           const execution = await deps.createExecution({
@@ -209,6 +225,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   }
 
   function startClock(local: LocalRoomClient) {
+    clock?.stop()
     clock = createRoomClock({
       step: (ticks) => local.step(ticks),
       onError: (error) => void fail(error),
@@ -241,6 +258,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       room = null
       compiled = null
       sourceKey = null
+      storeKey = null
       if (local) await local.dispose().catch((error) => console.error('[multiplayer]', error))
       set({ phase, problem, snapshot: null })
     })()
@@ -272,6 +290,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       try {
         kernel ??= await deps.loadKernel(signal)
         await mountAll(signal)
+        signal.throwIfAborted()
         if (!room) throw new LabProblem('failed', 'A sala não abriu.')
         startClock(room)
         set({ phase: 'playing' })
@@ -280,21 +299,25 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       }
     },
     async pause() {
-      if (state.phase !== 'playing' || !room) return
+      const local = room
+      if (state.phase !== 'playing' || !local) return
+      set({ phase: 'pausing' })
       clock?.stop()
       try {
-        await room.step()
-        await room.pause()
+        await local.step()
+        await local.pause()
         set({ phase: 'paused' })
       } catch (error) {
         await fail(error)
       }
     },
     async resume() {
-      if (state.phase !== 'paused' || !room) return
+      const local = room
+      if (state.phase !== 'paused' || !local) return
+      set({ phase: 'resuming' })
       try {
-        await room.resume()
-        startClock(room)
+        await local.resume()
+        startClock(local)
         set({ phase: 'playing' })
       } catch (error) {
         await fail(error)
@@ -304,10 +327,11 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       const local = room
       if ((state.phase !== 'playing' && state.phase !== 'paused') || !local || !lifetime) return
       const signal = lifetime.signal
+      const wasPaused = state.phase === 'paused'
       set({ phase: 'restarting' })
       clock?.stop()
       try {
-        if (state.snapshot?.stats.status === 'paused') await local.resume()
+        if (wasPaused) await local.resume()
         await local.step()
         const old = runs
         await local.reset()
@@ -318,6 +342,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
         await retireRuns()
         await local.start()
         await mountAll(signal)
+        signal.throwIfAborted()
         startClock(local)
         set({ phase: 'playing' })
       } catch (error) {

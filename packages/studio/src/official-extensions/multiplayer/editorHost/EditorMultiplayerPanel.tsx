@@ -10,6 +10,7 @@ import { type JSX, useContext, useEffect, useMemo, useRef, useState } from 'reac
 import { Button, Modal } from '#ui'
 import { useProjectStore } from '../../../state/projectStore'
 import { StudioStoresContext } from '../../../state/storesContext'
+import { useStudioExecution } from '../../../studio/observation'
 import {
   createLocalMultiplayerExecution,
   type LocalMultiplayerExecution,
@@ -41,6 +42,8 @@ export function EditorMultiplayerPanel(): JSX.Element {
   const [state, setState] = useState<LabState>({ phase: 'idle', problem: null, snapshot: null })
   const session = useRef<LabSession | null>(null)
   const screens = useRef(new Map<PlayerSlot, HTMLDivElement>())
+  // Quem só observa (aula ao vivo) não roda o jogo: perder a autoria no meio encerra a partida.
+  const author = useStudioExecution().editingAccess === 'author'
 
   // A sessão vive enquanto o painel existe; sair do painel encerra a partida.
   useEffect(
@@ -73,9 +76,15 @@ export function EditorMultiplayerPanel(): JSX.Element {
         frame.className =
           'sz-mp-lab-frame block aspect-[4/3] w-full rounded-xl border-2 border-sz-border bg-black'
         const bound = new Promise<void>((resolve, reject) => {
+          // Revogada antes do `load` (janela fechada, recomeço): a montagem termina com o motivo,
+          // em vez de ficar pendente para sempre.
+          const revoked = () => reject(execution.signal.reason ?? new Error('Execução revogada.'))
+          if (execution.signal.aborted) return revoked()
+          execution.signal.addEventListener('abort', revoked, { once: true })
           frame.addEventListener(
             'load',
             () => {
+              execution.signal.removeEventListener('abort', revoked)
               void bindLoadedMultiplayerFrame({
                 frame,
                 owner: window,
@@ -101,8 +110,12 @@ export function EditorMultiplayerPanel(): JSX.Element {
     }
   }, [stores])
 
+  useEffect(() => {
+    if (!author && session.current) void close()
+  })
+
   function begin() {
-    if (!deps) return
+    if (!deps || !author) return
     setOpen(true)
     const next = createLabSession(deps)
     session.current = next
@@ -123,9 +136,9 @@ export function EditorMultiplayerPanel(): JSX.Element {
       ? t('lab.preparing')
       : phase === 'restarting'
         ? t('lab.restarting')
-        : phase === 'paused'
+        : phase === 'paused' || phase === 'pausing'
           ? t('paused')
-          : phase === 'playing'
+          : phase === 'playing' || phase === 'resuming'
             ? t('running')
             : phase === 'stopped'
               ? t('lab.stopped')
@@ -142,7 +155,7 @@ export function EditorMultiplayerPanel(): JSX.Element {
         </p>
       ) : null}
       <div>
-        <Button size="sm" disabled={support !== 'ok' || !deps} onClick={begin}>
+        <Button size="sm" disabled={support !== 'ok' || !deps || !author} onClick={begin}>
           {t('lab.open')}
         </Button>
       </div>

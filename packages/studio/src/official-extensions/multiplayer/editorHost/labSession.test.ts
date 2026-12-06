@@ -16,9 +16,15 @@ function rules(): RulesArtifact {
   return checked.value
 }
 
-/** Uma sala de mentira que registra os pedidos e revoga as execuções no `reset`. */
+/**
+ * Uma sala de mentira que registra os pedidos, revoga as execuções no `reset` e recusa as trocas
+ * de estado que a sala real recusa (`controller.ts`: pausar fora de `running`, continuar fora de
+ * `paused`, passo durante a pausa).
+ */
 function fakeRoom(log: string[], live: Set<FakeExecution>) {
   const listeners = new Set<(snapshot: RoomSnapshot | null) => void>()
+  let status: 'lobby' | 'running' | 'paused' = 'lobby'
+  const tick = () => new Promise((resolve) => setTimeout(resolve, 1))
   const room = {
     snapshot: null,
     closed: false,
@@ -31,16 +37,27 @@ function fakeRoom(log: string[], live: Set<FakeExecution>) {
     },
     async start() {
       log.push('start')
+      status = 'running'
     },
-    async step() {},
+    async step() {
+      await tick()
+      if (status === 'paused') throw new Error('PAUSED')
+    },
     async pause() {
+      await tick()
+      if (status !== 'running') throw new Error('WRONG_STATUS pause')
       log.push('pause')
+      status = 'paused'
     },
     async resume() {
+      await tick()
+      if (status !== 'paused') throw new Error('WRONG_STATUS resume')
       log.push('resume')
+      status = 'running'
     },
     async reset() {
       log.push('reset')
+      status = 'lobby'
       for (const execution of live) execution.revoke('replaced')
     },
     async dispose() {
@@ -251,5 +268,57 @@ describe('laboratório do Multiplayer: sessão do editor', () => {
     expect(h.session.state.problem?.code).toBe('kernel')
     expect(h.log).not.toContain('open')
     expect(h.mounted).toEqual([])
+  })
+
+  test('fechar enquanto a sala abre descarta a sala quando ela chega', async () => {
+    let release: () => void = () => {}
+    const log: string[] = []
+    const opened = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const h = harness({
+      openRoom: async () => {
+        log.push('open')
+        await opened
+        return fakeRoom(log, new Set())
+      },
+    })
+    const starting = h.session.start()
+    while (!log.includes('open')) await Bun.sleep(1)
+    await h.session.stop()
+    expect(h.session.state.phase).toBe('stopped')
+    release()
+    await starting
+    expect(log).toEqual(['open', 'dispose'])
+    expect(h.mounted).toEqual([])
+  })
+
+  test('duplo clique em Pausar e Recomeçar no meio da pausa não derrubam a partida', async () => {
+    const h = harness()
+    await h.session.start()
+    await Promise.all([h.session.pause(), h.session.pause(), h.session.restart()])
+    expect(h.session.state.phase).toBe('paused')
+    expect(h.log.filter((line) => line === 'pause')).toEqual(['pause'])
+    await Promise.all([h.session.resume(), h.session.resume(), h.session.restart()])
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.session.state.problem).toBeNull()
+    await h.session.restart()
+    expect(h.session.state.phase).toBe('playing')
+    await h.session.stop()
+  })
+
+  test('recomeçar a partida pausada continua a sala antes de reiniciar', async () => {
+    const h = harness()
+    await h.session.start()
+    await h.session.pause()
+    await h.session.restart()
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.session.state.problem).toBeNull()
+    expect(h.log.filter((line) => ['pause', 'resume', 'reset'].includes(line))).toEqual([
+      'pause',
+      'resume',
+      'reset',
+    ])
+    await h.session.stop()
   })
 })

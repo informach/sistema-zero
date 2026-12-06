@@ -2,7 +2,7 @@
 // Estúdio). Recusa destino fora do `public/`, arquivo cujo conteúdo não bate com o hash do nome e
 // hash diferente do qualificado em `packages/multiplayer/compatibility.lock.json`.
 import { createHash } from 'node:crypto'
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -28,5 +28,9 @@ if (createHash('sha256').update(bytes).digest('hex') !== wasmHash)
   throw new Error('O kernel versionado não corresponde ao hash qualificado.')
 
 await mkdir(target, { recursive: true })
+// Kernels qualificados antes deste ficam fora: o app serve só o do lock.
+for (const file of await readdir(target))
+  if (/^multiplayer_sim-[a-f0-9]{64}\.wasm$/.test(file) && file !== name)
+    await rm(join(target, file))
 await writeFile(join(target, name), bytes)
 console.log(`Multiplayer: kernel ${wasmHash.slice(0, 12)} copiado para ${withinPublic}.`)
