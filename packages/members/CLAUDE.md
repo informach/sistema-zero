@@ -23,6 +23,18 @@
 - `schoolTabletCompletion` (core): o Python e o Pinta da aula concluem no tablet; só a galeria
   obrigatória fecha. Testes: `tests/db/school-lesson-c2b.test.ts`,
   `tests/integration/school-lesson-deliveries-routes.test.ts`, `school-e6` e `studio-python-analysis`.
+- **Revisão do C2b.** ⚠️ A fonte da entrega sai de QUEM entrega, nunca da origem do perfil:
+  `assertLearningSubmissionSource` recebe o contexto, e `isSchoolLearningStorageContext`
+  (`domain/learning/school-learning-storage-context.ts`) manda a sessão do crachá ao objeto do C1
+  em `learning_creations` (com a conta de origem do próprio perfil: NULL ou a da família ligada por
+  `link_existing`). A conta e a família seguem na V1. O C1 só grava o perfil criado pela família
+  depois da ativação da fonte canônica (hoje `CREATION_HISTORY_UNAVAILABLE`). A entrega exige a
+  impressão do objeto do C1 no preparar e no confirmar. `SchoolLessonCreationsService.read` diz
+  `pintaLessonStorage` quando o objeto guardado é o definitivo da revisão. O leitor
+  `readQualifiedConversationSubmissionTarget` volta a pedir a classificação para a entrega sem conta
+  com vínculo de conta concreta. Testes: `learning-submission-source`,
+  `school-lesson-delivery.service`, `school-lesson-creations.service`,
+  `tests/db/conversation-submission-target.test.ts` e o caso novo de `school-lesson-c2b`.
 
 ## A aula do crachá pelos gravadores nativos (05/12/2026, lote C2)
 

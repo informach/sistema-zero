@@ -18,8 +18,18 @@
   `validatePythonAnalysisDecision` confere o ator escolar completo. O `sessionFetch` desvia
   `/api/studio/python-language*` para lá quando o documento é do tablet.
 - Contexto do player: `publicationUnavailable` (o Estúdio não monta o "Compartilhar" e mostra o
-  texto). O remoto do Pinta do crachá diz `pintaLessonStorage` selado (o C1 sela antes de confirmar).
+  texto).
 - Testes: `school-learning-c2b-bff.test.ts`, `school-learning-bff`, `session-fetch-lesson-api`.
+- **Revisão do C2b.** A leitura do desenho entregue descomprime com o `gunzip` assíncrono, no teto
+  de `SCHOOL_PINTA_READS_AT_ONCE` (2) cópias por vez no processo, e falha por vaga: a vaga cuja cópia
+  falta ou não abre volta `asset: null, unavailable: true` (o `loadLessonArt` liga o aviso e abre as
+  outras). ⚠️ Nada de `gunzipSync` nesse caminho. O confirmar da entrega tem prazo próprio
+  (`SCHOOL_PINTA_COMMIT_BUDGET_MS`, 60 s, contado do começo dele); sem resposta depois de enviado, o
+  BFF responde 503 `PINTA_DELIVERY_UNCERTAIN`, e o bloco do Pinta repete o MESMO pedido
+  (`lib/pinta-delivery-send.ts`, até 3 vezes). O selo `pintaLessonStorage` do remoto do Pinta do
+  crachá vem só do servidor (a leitura do C1 no Members), nunca suposto. Testes:
+  `school-learning-c2b-bff`, `lesson-art`, `pinta-delivery-send`, `school-lesson-creations-bff` e
+  `school-lesson-draft-transport`.
 
 ## O player comum no tablet da escola (05/12/2026, lote C2)
 

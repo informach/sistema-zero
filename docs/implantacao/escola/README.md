@@ -3276,7 +3276,72 @@ para a sessão do crachá com os mesmos gravadores e critérios").
   - **Studio-runtime.** Só o arquivo do perfil de validação mudou (a impressão). Vale no próximo
     deploy do Worker; nenhum deploy aqui.
   - **A leitura do desenho entregue passa pelo BFF.** O desenho vem inteiro na resposta (até o teto
-    do documento do Pinta), em vez de um endereço assinado.
+    do documento do Pinta), em vez de um endereço assinado. Desde a revisão, com o gunzip
+    assíncrono, até 2 cópias por vez no processo e falha por vaga. O proxy por item, sem ler o
+    documento no BFF, ficou para depois (ver a Revisão).
+  - **O crachá do perfil criado pela família (revisão).** Com a fonte global das criações ainda na
+    V1, o C1 recusa esse perfil com `CREATION_HISTORY_UNAVAILABLE`: no tablet ele não guarda nem lê
+    o rascunho de nenhum dos três editores, e a entrega do Pinta recusa antes da cópia. Só o perfil
+    de origem institucional escreve na fonte canônica antes da ativação, que ainda não existe. A
+    fonte da entrega já é escolhida por quem entrega e vale quando a ativação chegar. O cartão da
+    professora e o `tabletCompletion` ainda dizem que a aula conclui no tablet para esse aluno.
   - Os limites do C1 e do C2 continuam (partes do Estúdio com o gzip do aparelho, sem lista de
     rascunhos, retirada dos objetos antigos sem o trabalhador, a fonte do Auth a cada pedido).
   - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
+- **Revisão** (correções da revisão de código do C2b):
+  - **A fonte da entrega sai de quem entrega.** `assertLearningSubmissionSource` recebe o contexto da
+    entrega. A sessão do crachá confere só o objeto canônico do C1 em `learning_creations`, com a
+    conta de origem do próprio perfil: NULL na origem institucional, a conta da família no perfil
+    ligado com `link_existing`. A conta e a família seguem na V1, como antes do C2b, qualquer que
+    seja a origem do perfil. O C1 guarda o perfil da família na mesma tabela canônica, mas só depois
+    da ativação da fonte canônica (ver Limites). Provas: `learning-submission-source` (4) e o caso
+    novo de `tests/db/school-lesson-c2b.test.ts` (o crachá entrega do objeto do C1, nunca da V1, e a
+    família do mesmo perfil entrega pela V1). O caso novo falhou sem a correção (409 na V1).
+  - **A leitura do desenho entregue (escolha: o mínimo aceitável).** Gunzip assíncrono, até 2 cópias
+    por vez no processo (todas as leituras juntas) e falha por vaga. A vaga cuja cópia falta ou não
+    abre volta vazia com `unavailable`, e o Estúdio liga o aviso e abre as outras. Uma referência de
+    outro perfil ainda recusa a leitura inteira (502). O proxy por item ficou de fora: a entrega não
+    guarda o hash nem o tamanho do gzip copiado, e a página do tablet não tem o perfil para o
+    carregador de hoje conferir o endereço. Provas: `school-learning-c2b-bff` (uma cópia faltando e
+    outra torta, sem `gunzipSync`, o teto de 2 entre duas leituras) e `lesson-art`.
+  - **O confirmar tem prazo próprio.** São 60 s contados do começo dele (a borda dá 55 s). Sem
+    resposta depois de enviado (prazo, 502, 503 ou 504), o BFF responde 503
+    `PINTA_DELIVERY_UNCERTAIN` com `retry-after`. O bloco do Pinta repete o mesmo pedido até 3 vezes
+    e recebe o recibo guardado. A família nunca recebe esse código. Provas: `school-learning-c2b-bff`
+    (relógio controlado) e `pinta-delivery-send` (3).
+  - **A impressão do objeto do C1 é obrigatória.** Preparar recusa antes da admissão e da reserva da
+    cópia. Confirmar recusa antes do gravador. Prova: `school-lesson-delivery.service` (3).
+  - **O selo do desenho vem do servidor.** A leitura do C1 diz `pintaLessonStorage` quando o objeto
+    guardado é o definitivo da revisão (formato 8, sem partes). O BFF passa o selo só no Pinta, e o
+    cliente do tablet não supõe mais. Provas: `school-lesson-creations.service`,
+    `school-lesson-creations-bff`, `school-lesson-draft-transport` e o caso do Pinta em
+    `tests/db/school-lesson-c2b.test.ts`.
+  - **`tests/db/conversation-submission-target.test.ts`, anterior ao C2b.** Dois casos falhavam por
+    dois commits da continuidade. O primeiro, `9392f3b039` (0267), pôs o tipo do sujeito na chave do
+    vínculo da aula: a conta adulta com o mesmo UUID agora tem vínculo próprio. A premissa ficou
+    velha pela decisão da Jornada única (J2, "o vínculo da aula inclui o tipo do sujeito na chave").
+    O teste agora confere que os dois vínculos convivem e que o leitor segue no vínculo infantil. O
+    segundo, `7e8323c82f`, tirou a guarda da conta NULL para aceitar a origem institucional e trocou
+    a classificação pedida por um conflito genérico. Era regressão do leitor: a entrega sem conta com
+    vínculo de conta concreta volta a pedir a classificação, e o NULL institucional (vínculo também
+    NULL) segue para a conferência institucional. Prova: o próprio arquivo (3 de 3).
+  - Provas locais da revisão, um arquivo por vez (cada prova nova falhou sem a correção):
+    - members: `learning-submission-source` (4), `school-lesson-delivery.service` (3),
+      `school-lesson-creations.service` (6), `school-lesson-deliveries-routes` (5),
+      `school-lesson-creations-routes` (4), `school-e6` (18), `studio-runtime` (7),
+      `python-section-project` (21), `python-activity-submission` (6), `studio-context` (6),
+      `lesson-creation-access` (11), `school-learning-admission` (2) e
+      `school-learning-execution-request` (5);
+    - members no Postgres local, banco novo em cada arquivo: `school-lesson-c2b` (4 de 4),
+      `school-lesson-creations` (5), `school-lesson-player` (5), `school-learning-admission` (2),
+      `conversation-submission-target` (3), `canonical-conversation-runtime` (5),
+      `staff-learning-review` (6) e `learning-storage-context` (295);
+    - member-shell: `school-learning-c2b-bff` (15), `school-lesson-creations-bff` (13),
+      `school-lesson-draft-transport` (14), `lesson-art` (18), `pinta-delivery-send` (3),
+      `school-learning-bff` (6), `learning-routes` (14), `pinta-lesson-delivery` (7, o caminho da
+      família), `pinta-lesson-document` (13) e `session-fetch-lesson-api` (3);
+    - Kids: `school-lesson-player` (4) e `lesson-gallery-delivery` (1);
+    - o fixture do tablet empacotado com o mesmo `bun build` da prova; Biome nos arquivos mexidos.
+  - **Limites da revisão.** O perfil criado pela família segue sem rascunho no tablet até a ativação
+    da fonte canônica (ver Limites). A leitura do desenho entregue continua inteira no BFF, no teto
+    de 2. O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador ficam com o CI.
