@@ -10,9 +10,9 @@
 > **Revisão final (06/12):** os achados da revisão de código e de segurança estão corrigidos na
 > staging local (seção "Revisão final" do README da Escola): o crachá não lê nem escreve a conta
 > pelo `/auth/me`; ligar o perfil da família só sem trabalho da escola; o mural pausado tira e não
-> aprova; lotes de autores no hub; a frase do K3; as CHECKs NOT VALID do Hub com a 0037; a origem
-> escolar por escola; a busca longa. Implantação: Members antes do Auth e a 0037 do Hub num deploy
-> depois da 0034 a 0036.
+> aprova; lotes de autores no hub; a frase do K3; as CHECKs NOT VALID do Hub com a 0038; a origem
+> escolar por escola; a busca longa. Implantação: Members antes do Auth e a 0038 do Hub num deploy
+> depois da 0035 a 0037.
 
 ## Escopo do encerramento
 
@@ -96,9 +96,9 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
 
 - Members `0263` a `0274` e Hub `0033`/`0034`: expansões oficiais já incluídas, com origem da
   geração registrada nos planos. Não regenerar o histórico ou editar snapshots/journal.
-- Revisão final (06/12): as CHECKs da Hub `0034`/`0035` (não publicadas, números de depois da junção)
-  passaram a `NOT VALID` no próprio SQL, e a nova `0037_school_hub_origin_validate` (custom do gerador)
-  valida cada uma com `lock_timeout`. Subir a 0037 num deploy depois da 0034 a 0036.
+- Revisão final (06/12): as CHECKs da Hub `0035`/`0036` (não publicadas, renumeradas na junção e na publicação)
+  passaram a `NOT VALID` no próprio SQL, e a nova `0038_school_hub_origin_validate` (custom do gerador)
+  valida cada uma com `lock_timeout`. Subir a 0038 num deploy depois da 0035 a 0037.
 - Members `0274_school_storage_origin`: marcador dos gravadores, gerado oficialmente no run
   [47538007035](https://github.com/informach/sistema-zero/actions/runs/47538007035), base
   `1694b3d0c1e5eb8d3130c25a2d5433e52c15ee66`.
@@ -261,7 +261,7 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    - **C4 (frente Escola, 06/12):** fechado o S03, o mural da escola. O serviço das escolas é a
      autoridade de agora (matrícula ativa, turma, segmento e vínculo de equipe; o professor só nas
      turmas dele; decidir confere o vínculo no Auth) e o único caminho até o hub e o Members. O hub
-     guarda o envio e a decisão (migration `0036_school_wall_posts`, gerada), presa à revisão e à
+     guarda o envio e a decisão (migration `0037_school_wall_posts`, gerada), presa à revisão e à
      impressão do objeto canônico do rascunho da aula; o Members atesta a fonte (aula publicada,
      vitrine ligada, endereço derivado da geração). Toda leitura confere a fonte de agora: editar
      tira o jogo do mural. Jogar lê os bytes no servidor, sem endereço assinado (revogar vale nos

@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type {
@@ -44,10 +44,19 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
   const now = opts.now ?? (() => new Date())
 
   return {
-    async canUseAdultShowcase(userId: string, accountId: string, window?: { signal: AbortSignal }) {
+    async canUseAdultShowcase(
+      userId: string,
+      accountId: string,
+      window?: { signal: AbortSignal },
+      learningActor?: LearningDeliveryActor,
+    ) {
       try {
         const path = '/hub/internal/adult-community-access'
-        const rawBody = JSON.stringify({ userId, accountId })
+        const rawBody = JSON.stringify({
+          userId,
+          accountId,
+          ...(learningActor ? { learningActor } : {}),
+        })
         const ts = Math.floor(now().getTime() / 1000)
         const signature = signHmac(
           opts.hmacSecret,

@@ -194,6 +194,16 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
     (`createWorkshopGroupForAccount` confere o corpo autorizado), montado por
     `buildWorkshopGroupTicket`: um recurso `official_workshop_group`, `profileCapacity` = a lotação,
     preço do grupo por encontro e o texto `liveGroupTermsText`.
+  - **Desistência da turma exclusiva (06/12/2026, CDC art. 49):** ação `workshop-group-withdraw`
+    (`{cohortId}`, login recente). `workshop-withdrawal.ts` acha a compra pelo pedido gravado
+    (`snapshot @> official_workshop_group`), grava a operação (`workshop_withdrawals`, migration
+    `0041`, uma por componente), pede ao Members a liberação (a régua do prazo é dele; recusa apaga a
+    operação e volta a frase) e devolve no Payments cada pagamento confirmado do componente, com a
+    chave `workshop-withdrawal:<operação>:<pagamento>` (repetir consulta). `refunded` só com a
+    confirmação do provedor; pendente ou Payments fora: a fila `family_order.workshop_withdrawal_cycle`
+    retoma com a mesma chave; recusa do Payments ou pagamento sem id: `review` (a equipe). Crédito
+    aplicado não volta como dinheiro. Testes: `tests/unit/family-workshop-withdrawal.test.ts` e o
+    fim do caso da turma exclusiva em `family-workshop-order-postgres.test.ts`.
   - Testes: `tests/unit/family-account-workshop.test.ts`, `workshop-ticket.test.ts`, o bloco do
     ingresso em `family-account-http.test.ts` e
     `tests/integration/family-workshop-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).

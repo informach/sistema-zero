@@ -59,5 +59,8 @@ export function familyAccountGatewayRoutes(input: { funnelInternalToken: string 
     // A turma exclusiva: a cotação reserva a turma inteira; o pedido cobra.
     route('workshop-group-quote', 30, { timeoutMs: 20_000 }),
     route('workshop-group-order', 10, { maxBodyBytes: 8192, timeoutMs: 45_000, audit: {} }),
+    // A desistência da turma exclusiva em até 7 dias: o Members libera e o Payments devolve na
+    // mesma chamada (a fila retoma o que ficar pendente).
+    route('workshop-group-withdraw', 5, { timeoutMs: 45_000, audit: {} }),
   ]
 }

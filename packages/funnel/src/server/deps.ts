@@ -71,6 +71,8 @@ export function getDeps(): Deps {
     // avisos de 30 e 7 dias do plano de 12 meses, com o link da conta no Família.
     startFamilyOrderCycle(getDb(), gateway, log, {
       accountUrl: new URL('/conta', env.COMMUNITY_URL).href,
+      // A fila das desistências da turma exclusiva (devoluções paradas no meio).
+      commerceEnabled: env.FAMILY_COMMERCE_ENABLED,
     })
   }
   return cached

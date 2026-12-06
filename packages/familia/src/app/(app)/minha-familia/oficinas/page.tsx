@@ -23,7 +23,7 @@ export default async function ParentWorkshopsPage() {
       {/* As turmas à venda (Etapa 4): só quem compra pela própria conta. */}
       {isOwnCheckoutSession(session) ? (
         <>
-          <WorkshopGroups />
+          <WorkshopGroups viewerId={session.id} />
           <WorkshopOffers />
         </>
       ) : null}

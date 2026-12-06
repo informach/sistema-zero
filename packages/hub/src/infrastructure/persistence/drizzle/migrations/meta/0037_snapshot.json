@@ -1,6 +1,6 @@
 {
-  "id": "e0861ab5-5cf8-4a40-9fe2-87fd44d37a02",
-  "prevId": "bbb6a2dc-bc23-49cf-bd64-b5f2a5e39e61",
+  "id": "bbb6a2dc-bc23-49cf-bd64-b5f2a5e39e61",
+  "prevId": "09890c37-a0a9-43cf-a61b-2bda44499b5e",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -195,9 +195,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "appeals_status_created_idx": {
           "name": "appeals_status_created_idx",
@@ -216,9 +216,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "appeals_author_created_idx": {
           "name": "appeals_author_created_idx",
@@ -237,9 +237,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -358,9 +358,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "attachments_comment_idx": {
           "name": "attachments_comment_idx",
@@ -373,9 +373,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "attachments_owner_status_idx": {
           "name": "attachments_owner_status_idx",
@@ -394,39 +394,39 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "attachments_thread_id_threads_id_fk": {
           "name": "attachments_thread_id_threads_id_fk",
           "tableFrom": "attachments",
+          "tableTo": "threads",
+          "schemaTo": "hub",
           "columnsFrom": [
             "thread_id"
           ],
-          "tableTo": "threads",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "attachments_comment_id_comments_id_fk": {
           "name": "attachments_comment_id_comments_id_fk",
           "tableFrom": "attachments",
+          "tableTo": "comments",
+          "schemaTo": "hub",
           "columnsFrom": [
             "comment_id"
           ],
-          "tableTo": "comments",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -548,9 +548,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "channels_space_sort_idx": {
           "name": "channels_space_sort_idx",
@@ -569,25 +569,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "channels_space_id_spaces_id_fk": {
           "name": "channels_space_id_spaces_id_fk",
           "tableFrom": "channels",
+          "tableTo": "spaces",
+          "schemaTo": "hub",
           "columnsFrom": [
             "space_id"
           ],
-          "tableTo": "spaces",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -742,9 +742,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "comments_author_moderated_idx": {
           "name": "comments_author_moderated_idx",
@@ -763,40 +763,40 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"comments\".\"moderated_at\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "comments_thread_id_threads_id_fk": {
           "name": "comments_thread_id_threads_id_fk",
           "tableFrom": "comments",
+          "tableTo": "threads",
+          "schemaTo": "hub",
           "columnsFrom": [
             "thread_id"
           ],
-          "tableTo": "threads",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "comments_origin_channel_id_channels_id_fk": {
           "name": "comments_origin_channel_id_channels_id_fk",
           "tableFrom": "comments",
+          "tableTo": "channels",
+          "schemaTo": "hub",
           "columnsFrom": [
             "origin_channel_id"
           ],
-          "tableTo": "channels",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -893,9 +893,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1003,9 +1003,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1125,9 +1125,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1135,12 +1135,12 @@
       "uniqueConstraints": {
         "general_decision_effect_subject_action_uq": {
           "name": "general_decision_effect_subject_action_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "subject",
             "action"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -1232,30 +1232,30 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"general_moderation_outbox\".\"delivered_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "general_outbox_qualified_decision_fk": {
           "name": "general_outbox_qualified_decision_fk",
           "tableFrom": "general_moderation_outbox",
+          "tableTo": "general_moderation_decisions",
+          "schemaTo": "hub",
           "columnsFrom": [
             "decision_id",
             "subject",
             "decision_action"
           ],
-          "tableTo": "general_moderation_decisions",
-          "schemaTo": "hub",
           "columnsTo": [
             "id",
             "subject",
             "action"
           ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
+          "onDelete": "restrict",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1408,9 +1408,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1521,9 +1521,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1660,9 +1660,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "mutes_bans_subject_space_idx": {
           "name": "mutes_bans_subject_space_idx",
@@ -1687,9 +1687,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1740,9 +1740,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1848,10 +1848,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"reactions\".\"subject_kind\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "reactions_subject_target_emoji_uq": {
           "name": "reactions_subject_target_emoji_uq",
@@ -1888,10 +1888,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"reactions\".\"subject_kind\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "reactions_target_idx": {
           "name": "reactions_target_idx",
@@ -1910,9 +1910,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -2004,10 +2004,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"read_state\".\"subject_kind\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "read_state_subject_channel_uq": {
           "name": "read_state_subject_channel_uq",
@@ -2032,26 +2032,26 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"read_state\".\"subject_kind\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "read_state_channel_id_channels_id_fk": {
           "name": "read_state_channel_id_channels_id_fk",
           "tableFrom": "read_state",
+          "tableTo": "channels",
+          "schemaTo": "hub",
           "columnsFrom": [
             "channel_id"
           ],
-          "tableTo": "channels",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2182,9 +2182,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "reports_reporter_created_idx": {
           "name": "reports_reporter_created_idx",
@@ -2203,9 +2203,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -2351,9 +2351,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "school_wall_posts_live_uq": {
           "name": "school_wall_posts_live_uq",
@@ -2378,10 +2378,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"school_wall_posts\".\"status\" in ('esperando', 'aprovado')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "school_wall_posts_wall_idx": {
           "name": "school_wall_posts_wall_idx",
@@ -2412,9 +2412,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "school_wall_posts_author_idx": {
           "name": "school_wall_posts_author_idx",
@@ -2433,9 +2433,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -2548,10 +2548,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"showcase_deliveries\".\"delivered_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "showcase_deliveries_owner_course_idx": {
           "name": "showcase_deliveries_owner_course_idx",
@@ -2576,25 +2576,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "showcase_deliveries_thread_id_threads_id_fk": {
           "name": "showcase_deliveries_thread_id_threads_id_fk",
           "tableFrom": "showcase_deliveries",
+          "tableTo": "threads",
+          "schemaTo": "hub",
           "columnsFrom": [
             "thread_id"
           ],
-          "tableTo": "threads",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2760,9 +2760,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "spaces_audience_sort_idx": {
           "name": "spaces_audience_sort_idx",
@@ -2781,9 +2781,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "spaces_institution_uq": {
           "name": "spaces_institution_uq",
@@ -2796,10 +2796,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"spaces\".\"institution_id\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -2900,10 +2900,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"studio_artifact_cleanups\".\"delivered_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -2968,10 +2968,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"studio_publication_events\".\"delivered_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -3083,9 +3083,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "studio_reservations_idempotency_uq": {
           "name": "studio_reservations_idempotency_uq",
@@ -3098,9 +3098,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "studio_reservations_new_play_uq": {
           "name": "studio_reservations_new_play_uq",
@@ -3113,10 +3113,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"studio_publication_reservations\".\"snapshot_hash\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "studio_reservations_thread_idx": {
           "name": "studio_reservations_thread_idx",
@@ -3129,9 +3129,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "studio_reservations_account_idx": {
           "name": "studio_reservations_account_idx",
@@ -3144,9 +3144,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -3248,10 +3248,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"studio_reservation_cleanups\".\"delivered_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -3473,9 +3473,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "threads_channel_status_activity_idx": {
           "name": "threads_channel_status_activity_idx",
@@ -3500,9 +3500,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "threads_author_status_idx": {
           "name": "threads_author_status_idx",
@@ -3521,9 +3521,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "threads_author_moderated_idx": {
           "name": "threads_author_moderated_idx",
@@ -3542,10 +3542,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"threads\".\"moderated_at\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "threads_showcase_key_uq": {
           "name": "threads_showcase_key_uq",
@@ -3558,9 +3558,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "threads_showcase_source_uq": {
           "name": "threads_showcase_source_uq",
@@ -3573,10 +3573,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"threads\".\"showcase_source_key\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "threads_play_id_idx": {
           "name": "threads_play_id_idx",
@@ -3589,10 +3589,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"threads\".\"play_id\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "threads_channel_challenge_idx": {
           "name": "threads_channel_challenge_idx",
@@ -3611,10 +3611,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"threads\".\"challenge_key\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "threads_showcase_recent_idx": {
           "name": "threads_showcase_recent_idx",
@@ -3639,10 +3639,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"threads\".\"is_showcase\" = true",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "threads_showcase_plays_idx": {
           "name": "threads_showcase_plays_idx",
@@ -3673,26 +3673,26 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"hub\".\"threads\".\"is_showcase\" = true",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "threads_channel_id_channels_id_fk": {
           "name": "threads_channel_id_channels_id_fk",
           "tableFrom": "threads",
+          "tableTo": "channels",
+          "schemaTo": "hub",
           "columnsFrom": [
             "channel_id"
           ],
-          "tableTo": "channels",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -3739,16 +3739,16 @@
         "wall_participants_space_id_spaces_id_fk": {
           "name": "wall_participants_space_id_spaces_id_fk",
           "tableFrom": "wall_participants",
+          "tableTo": "spaces",
+          "schemaTo": "hub",
           "columnsFrom": [
             "space_id"
           ],
-          "tableTo": "spaces",
-          "schemaTo": "hub",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -3886,10 +3886,10 @@
   "schemas": {
     "hub": "hub"
   },
-  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
+  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},

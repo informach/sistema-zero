@@ -7,7 +7,13 @@ const UUID_PATTERN = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{
 const UUID = t.String({ pattern: UUID_PATTERN })
 
 export const IdParams = t.Object({ id: UUID })
-export const AdultCommunityAccessBody = t.Object({ userId: UUID, accountId: UUID })
+// `learningActor`: a sessão da conta adulta que o Members recebeu (o serviço confere a forma e a
+// sessão de agora). Sem ela, uma Mostra `community_gated` responde `false`.
+export const AdultCommunityAccessBody = t.Object({
+  userId: UUID,
+  accountId: UUID,
+  learningActor: t.Optional(t.Unknown()),
+})
 export const AccountDeletionFinalizeBody = t.Object({
   accountId: UUID,
   userIds: t.Array(UUID, { minItems: 1, maxItems: 51 }),

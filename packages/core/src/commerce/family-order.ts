@@ -923,6 +923,24 @@ export type FamilyAccountWorkshopOrderRequest = z.infer<
  * compra; o pedido relê a mesma reserva, confere o texto aceito e cobra. As vagas nascem dos
  * convites aceitos por cada família.
  */
+/**
+ * A desistência da turma exclusiva em até 7 dias (CDC, art. 49): a conta pede pela turma; o funil
+ * acha a compra, o Members libera e o Payments devolve. `refunding` = devolução a caminho;
+ * `refunded` = confirmada; `review` = a equipe confere.
+ */
+export const FamilyAccountWorkshopWithdrawRequestSchema = z.strictObject({ cohortId: id })
+export const FamilyAccountWorkshopWithdrawViewSchema = z.strictObject({
+  cohortId: id,
+  state: z.enum(['requested', 'refunding', 'refunded', 'review']),
+  withdrawnAt: InstantSchema.nullable(),
+  totalCents: z.number().int().min(0),
+  refundedCents: z.number().int().min(0),
+  note: z.string().max(500).nullable(),
+})
+export type FamilyAccountWorkshopWithdrawView = z.infer<
+  typeof FamilyAccountWorkshopWithdrawViewSchema
+>
+
 export const FamilyAccountWorkshopGroupQuoteRequestSchema = z.strictObject({
   operationId: id,
   cohortId: id,

@@ -38,7 +38,7 @@ import { lockContentThread, lockStudioAccount } from './content-lock'
 import { transitionCommentInTransaction, transitionThreadInTransaction } from './content-transition'
 import type { Database } from './db'
 import { readFamilyShowcase } from './family-showcase.reader'
-import { projectGeneralSubjects } from './general-subject-context'
+import { projectGeneralSubjects, recordPublicationGeneralSubject } from './general-subject-context'
 import {
   recordLearningPublicationSubject,
   requireLearningPublicationSubject,
@@ -602,6 +602,14 @@ export class DrizzleThreadRepository implements ThreadRepository {
         }
         const result = await this.createShowcaseInTransaction(tx, candidate)
         if (result.thread.playId !== saved.playId) throw new ConcurrencyConflictError()
+        // Achados 1 e 2: o Estúdio livre e a oficina gravam quem publicou (a aula usa a prova).
+        if (candidate.generalSubject && !candidate.learningAuthority && !result.deduped)
+          await recordPublicationGeneralSubject(
+            tx,
+            candidate.generalSubject,
+            result.thread.id,
+            captured.now,
+          )
         for (const event of candidate.studioEvents ?? [])
           await tx
             .insert(studioPublicationEvents)

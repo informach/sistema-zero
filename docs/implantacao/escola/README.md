@@ -11,8 +11,8 @@
 > da seção C4 e a conferência na staging pelas contas de teste. Nenhuma criança usa o tablet ou o
 > mural antes disso. O que segue só preparado (ferramentas livres do perfil assumido, galeria,
 > Python no mural) está na seção C5, "O que fica". A revisão final (código e segurança) está na
-> seção "Revisão final", no fim: a implantação pede o Members antes do Auth e a 0037 do Hub num
-> deploy depois da 0034 a 0036.
+> seção "Revisão final", no fim: a implantação pede o Members antes do Auth e a 0038 do Hub num
+> deploy depois da 0035 a 0037.
 
 Frente aberta em 04/12/2026 pela direção (Helena). Duas fontes:
 
@@ -90,8 +90,8 @@ foram geradas de novo depois delas, com `when` posterior.
 Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3), 0021 a 0023 (E4) e 0024
 (K).
 
-Uso no Hub: 0034 e 0035 (renumeradas na junção, as CHECKs NOT VALID desde a revisão final), 0036
-(C4) e 0037 (revisão final, a validação das CHECKs).
+Uso no Hub: 0035 e 0036 (renumeradas na junção e de novo na publicação, as CHECKs NOT VALID desde a revisão final), 0037
+(C4) e 0038 (revisão final, a validação das CHECKs).
 
 Uso no Auth: 0054 (J4b), 0055 (E5) e 0056 (revisão do E5). Uso no Members pelo E5: 0260; pelo E6:
 0261.
@@ -132,6 +132,16 @@ nos relatos abaixo são os antigos; a ordem de deploy da J2b continua a mesma, c
 | Members | `0275_school_legacy_creation_fence` | `0285_school_legacy_creation_fence` |
 | Hub | `0033_school_hub_origin` | `0034_school_hub_origin` |
 | Hub | `0034_school_hub_origin` | `0035_school_hub_origin` |
+
+Na publicação de 06/12 (a `origin/staging` publicou a Hub `0034_general_subjects_studio_backfill`),
+as do Hub da Escola andaram de novo, com o `when` acima do maior remoto (o SQL não mudou):
+
+| Pacote | Depois da junção | Na publicação |
+|---|---|---|
+| Hub | `0034_school_hub_origin` | `0035_school_hub_origin` |
+| Hub | `0035_school_hub_origin` | `0036_school_hub_origin` |
+| Hub | `0036_school_wall_posts` | `0037_school_wall_posts` |
+| Hub | `0037_school_hub_origin_validate` | `0038_school_hub_origin_validate` |
 
 ## Integração e deploy (a partir de 04/12/2026)
 
@@ -3872,7 +3882,7 @@ pública, o Hub, o remix e os links de jogar seguem fechados ao crachá.
   - Clínica e parceira ficam fechadas (`SCHOOL_WALL_CLOSED`).
   - Quem saiu da escola some do mural com a matrícula: a lista só pede ao hub os autores que a
     autoridade de agora alcança.
-- **O conteúdo e a aprovação no hub** (migration `0036_school_wall_posts`, gerada).
+- **O conteúdo e a aprovação no hub** (migration `0037_school_wall_posts`, gerada).
   - Tabela `hub.school_wall_posts`: um envio vivo por jogo (escola, perfil e bloco). A versão nova
     substitui a anterior (`substituido`). O mesmo `requestId` devolve o mesmo envio.
   - Situações: `esperando`, `aprovado`, `recusado`, `retirado`, `substituido` e `cancelado`. As
@@ -3958,7 +3968,7 @@ pública, o Hub, o remix e os links de jogar seguem fechados ao crachá.
 - **Provas de navegador (só no CI).** `community-kids/tests/escola-mural-browser.mjs` (K5, no passo
   das provas do tablet) e `escola/tests/mural-turma-browser.mjs` (P2, no passo "Telas do professor
   do app Escola"). A prova do P1 (`minhas-turmas-browser.mjs`) ganhou a linha do mural.
-- **Ordem de implantação.** Hub com a migration `0036_school_wall_posts` e Members primeiro; depois
+- **Ordem de implantação.** Hub com a migration `0037_school_wall_posts` e Members primeiro; depois
   o serviço das escolas; depois a borda; por último o Kids e o Escola. Sem o hub e o Members, o
   serviço responde `SCHOOL_WALL_UNAVAILABLE` (503) e as telas dizem em texto.
 - **Limites.**
@@ -4238,7 +4248,7 @@ Commits: `33640d1bff` (S1), `f7ffe7ceff` (achado 1 e o bilhete antes do tablet),
 - **5. As CHECKs do Hub.** A 0034 e a 0035 (não publicadas) trocavam CHECKs inteiras em seis tabelas
   existentes, `reactions` e `read_state` entre elas, com varredura sob ACCESS EXCLUSIVE no preDeploy.
   Agora as CHECKs entram `NOT VALID` (corrigidas no lugar) e a nova
-  `0037_school_hub_origin_validate` (custom, do gerador oficial) faz `SET LOCAL lock_timeout = '5s'` e
+  `0038_school_hub_origin_validate` (custom, do gerador oficial) faz `SET LOCAL lock_timeout = '5s'` e
   `VALIDATE CONSTRAINT` de cada uma. Snapshots e `when` vieram do gerador; o `db:generate` seguinte
   não gerou nada. Provas: hub `tests/unit/migration-safety.test.ts` (3, novo: nenhuma CHECK que
   varre tabela existente da 0034 em diante e toda NOT VALID validada depois),
@@ -4259,8 +4269,8 @@ Commits: `33640d1bff` (S1), `f7ffe7ceff` (achado 1 e o bilhete antes do tablet),
   rascunhos, as entregas e os jogos do mural com a aprovação mantida (a mesma revisão). Resolve
   também as famílias que ficaram com dois perfis. Não foi implementada agora.
 - **Implantação.** Members antes do Auth (sem a rota nova, o Auth recusa ligar com 503, o resgate
-  pode ser repetido). O Hub sobe com a 0034 a 0036 num deploy e a 0037 num deploy seguinte: o
-  `db:migrate` aplica as pendentes numa transação só, e a VALIDATE junto com a 0034 rodaria ainda com
+  pode ser repetido). O Hub sobe com a 0035 a 0037 num deploy e a 0038 num deploy seguinte: o
+  `db:migrate` aplica as pendentes numa transação só, e a VALIDATE junto com a 0035 rodaria ainda com
   as travas dela. Juntas, não ficam piores que antes.
 - **Limites.**
   - A pergunta ao Members vem dentro da transação do resgate, mas a escrita do crachá não espera a

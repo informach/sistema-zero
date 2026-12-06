@@ -17,6 +17,7 @@ import type { AccountLibrary } from './account-library'
 import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
 import type { RecurringRiders } from './recurring-riders'
+import type { WorkshopWithdrawals } from './workshop-withdrawal'
 
 const DEFAULT_BODY_LIMIT_BYTES = 2 * 1024
 const PRIVATE = { 'cache-control': 'private, no-store' } as const
@@ -78,9 +79,12 @@ export function familyAccountActions(
       | 'workshopGroupOrderForAccount'
     >
     library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
+    /** A desistência da turma exclusiva no prazo (ausente: a ação não existe). */
+    withdrawals?: Pick<WorkshopWithdrawals, 'withdrawForAccount'>
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'
+  const withdrawals = deps.withdrawals
   return {
     'recurring-riders': {
       run: (accountId, _body, authority) => deps.riders.listForAccount(accountId, authority),
@@ -149,6 +153,17 @@ export function familyAccountActions(
       run: (accountId, body, authority, session) =>
         deps.subscribe.workshopGroupOrderForAccount(accountId, body, session.email, authority),
     },
+    // A desistência da turma exclusiva em até 7 dias (CDC, art. 49): mexe em dinheiro, pede login
+    // recente.
+    ...(withdrawals
+      ? {
+          'workshop-group-withdraw': {
+            reauthMessage: 'Para desistir da turma, entre de novo na sua conta.',
+            run: (accountId: string, body: unknown, authority: CurrentFamilyAccountAuthority) =>
+              withdrawals.withdrawForAccount(accountId, body, authority),
+          } satisfies FamilyAccountAction,
+        }
+      : {}),
   }
 }
 

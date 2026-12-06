@@ -26,6 +26,7 @@ import {
   gatewayPayments,
   gatewayPixCharges,
   gatewayRecurringAmounts,
+  gatewayWorkshopGroupWithdrawals,
   gatewayWorkshopHolds,
 } from './gateway-adapters'
 import { pendingWorkshopQuotes } from './ports'
@@ -33,6 +34,8 @@ import { createRecurringRiderStore } from './recurring-rider-store'
 import { createRecurringRiders, type RecurringRiders } from './recurring-riders'
 import { gatewayRiderReviewReceipts } from './rider-review-receipt.gateway'
 import { createFamilyOrderStore } from './store'
+import { createWorkshopWithdrawals, type WorkshopWithdrawals } from './workshop-withdrawal'
+import { createWorkshopWithdrawalStore } from './workshop-withdrawal-store'
 
 const CYCLE_MS = 30_000
 let service: FamilyOrderService | undefined
@@ -41,6 +44,7 @@ let recurringRiders: RecurringRiders | undefined
 let accountCourseCredit: AccountCourseCredit | undefined
 let accountSubscribe: AccountSubscribe | undefined
 let accountLibrary: AccountLibrary | undefined
+let workshopWithdrawals: WorkshopWithdrawals | undefined
 let started = false
 
 /**
@@ -138,6 +142,22 @@ export function familyAccountSubscribe(
   return accountSubscribe
 }
 
+/** A desistência da turma exclusiva no prazo (CDC, art. 49): libera no Members e devolve. */
+export function familyWorkshopWithdrawals(
+  db: Database,
+  gateway: GatewayClient,
+  options: Readonly<{ enabled: boolean }>,
+): WorkshopWithdrawals {
+  workshopWithdrawals ??= createWorkshopWithdrawals({
+    store: createWorkshopWithdrawalStore(db),
+    members: gatewayWorkshopGroupWithdrawals(gateway),
+    refunds: gatewayPartialRefunds(gateway),
+    clock: () => new Date(),
+    enabled: options.enabled,
+  })
+  return workshopWithdrawals
+}
+
 /** Biblioteca avulsa pela conta do Família: a vitrine e a cotação (o pedido é o da assinatura). */
 export function familyAccountLibrary(
   gateway: GatewayClient,
@@ -159,7 +179,7 @@ export function startFamilyOrderCycle(
   db: Database,
   gateway: GatewayClient,
   log: (msg: string, meta?: Record<string, unknown>) => void,
-  options: Readonly<{ accountUrl: string }>,
+  options: Readonly<{ accountUrl: string; commerceEnabled?: boolean }>,
 ): void {
   if (started) return
   started = true
@@ -179,6 +199,13 @@ export function startFamilyOrderCycle(
       { event: 'family_order.annual_notice_cycle', run: annualNotices },
       { event: 'family_order.early_exit_cycle', run: () => exits.cycle() },
       { event: 'family_order.recurring_rider_cycle', run: () => riders.cycle() },
+      {
+        event: 'family_order.workshop_withdrawal_cycle',
+        run: () =>
+          familyWorkshopWithdrawals(db, gateway, {
+            enabled: options.commerceEnabled ?? true,
+          }).cycle(),
+      },
     ]),
     CYCLE_MS,
   )

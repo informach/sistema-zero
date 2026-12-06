@@ -82,7 +82,7 @@ export class NativeOwnGamificationService {
   ) {
     return this.deps.store.vacation(await this.current(actor, presentation), input.from, input.to)
   }
-  private async community(context: LearningCreationContext) {
+  private async community(context: LearningCreationContext, actor: LearningDeliveryActor) {
     if (context.identity.kind === 'learner_profile' || isTeamRole(context.currentRole)) return true
     const origin = context.financialOrigin.accountId,
       accountId = context.identity.accountId
@@ -94,9 +94,13 @@ export class NativeOwnGamificationService {
     )
     let available: boolean | null
     try {
-      available = await this.deps.community.canUseAdultShowcase(accountId, origin, {
-        signal: AbortSignal.timeout(remaining),
-      })
+      // A sessão da conta vai junto: sem ela, a Mostra adulta fechada sempre responde não.
+      available = await this.deps.community.canUseAdultShowcase(
+        accountId,
+        origin,
+        { signal: AbortSignal.timeout(remaining) },
+        actor,
+      )
     } catch {
       context.assertCurrent()
       throw new NativeOwnGamificationUnavailableError()
@@ -107,7 +111,7 @@ export class NativeOwnGamificationService {
   }
   async missions(actor: LearningDeliveryActor, presentation?: CourseAudience) {
     const context = await this.current(actor, presentation),
-      community = await this.community(context)
+      community = await this.community(context, actor)
     return this.deps.store.missions(context, community)
   }
   async claimMission(
@@ -116,7 +120,7 @@ export class NativeOwnGamificationService {
     slug: string,
   ) {
     const context = await this.current(actor, presentation),
-      community = await this.community(context)
+      community = await this.community(context, actor)
     return this.deps.store.claimMission(context, community, slug)
   }
   async unitChest(input: LearningDeliveryActor, courseSlug: string, moduleId: string) {

@@ -2,7 +2,7 @@
 
 ## Mural da escola: envio e aprovação (06/12/2026, Sistema Zero Escola C4)
 
-`hub.school_wall_posts` (migration `0036_school_wall_posts`) guarda o envio do aluno e a decisão da
+`hub.school_wall_posts` (migration `0037_school_wall_posts`) guarda o envio do aluno e a decisão da
 equipe. Um envio vivo por jogo (escola, perfil e bloco; índice parcial nas situações vivas); a
 versão nova vira `substituido` na anterior; o mesmo `requestId` devolve o mesmo envio. Rotas
 `POST /hub/internal/school-wall/{submit,query,count,decide,withdraw}` (`school-wall.routes.ts`), só
@@ -23,10 +23,10 @@ preDeploy (o `db:migrate` roda todas as pendentes numa transação só). Em `rea
 isso para o Hub. Regra: a CHECK entra `NOT VALID` e uma migration custom seguinte
 (`db:generate --custom`) faz `SET LOCAL lock_timeout` e `VALIDATE CONSTRAINT` (SHARE UPDATE
 EXCLUSIVE: leituras e escritas seguem). Assim são a 0034 e a 0035 (`subject_provenance`,
-`showcase_deliveries_origin_ck`) com a `0037_school_hub_origin_validate`. ⚠️ Na mesma rodada do
-`db:migrate`, a VALIDATE ainda roda dentro da transação que já tem as travas da 0034: o ganho vale
-quando a 0037 sobe num deploy depois do Hub com a 0034 a 0036. Provas: `tests/unit/migration-safety.test.ts`
-(da 0034 em diante) e o caso "revisão final" de `tests/db/school-wall.test.ts` (`convalidated`).
+`showcase_deliveries_origin_ck`) com a `0038_school_hub_origin_validate`. ⚠️ Na mesma rodada do
+`db:migrate`, a VALIDATE ainda roda dentro da transação que já tem as travas da 0035: o ganho vale
+quando a 0038 sobe num deploy depois do Hub com a 0035 a 0037. Provas: `tests/unit/migration-safety.test.ts`
+(da 0034 em diante, a remota incluída) e o caso "revisão final" de `tests/db/school-wall.test.ts` (`convalidated`).
 
 ## Mural da família: paginação e identidade atuais (FAM-90, 05/12/2026)
 
@@ -88,9 +88,21 @@ com a janela original limitada pelo JWT, e responde `private, no-store`.
   só a espelham para o contrato HTTP. A prova de verdade é `tests/db/general-subjects.test.ts`.
 - **Nome público = vínculo de sujeito.** A linha que o repositório de PUBLICAÇÃO devolve não leva
   `authorSubject`: a resposta de publicar mostra `Criador(a)`; as leituras gerais e o `/jogar`
-  projetam o vínculo da prova da aula. ⚠️ O Estúdio livre e a oficina não gravam vínculo nenhum:
-  esses jogos aparecem como `Criador(a)` e o autor não consegue pedir revisão deles
-  (`ownsGeneralContent`). O fake (`publicationRow`) espelha isso; não "consertar" no teste.
+  projetam o vínculo da prova da aula. **Achados 1 e 2 (06/12/2026):** o Estúdio livre e a oficina
+  passaram a gravar quem publicou. Na finalização, `executeStandaloneShowcase` qualifica o ator com a
+  sessão de agora (`accessActor`) e leva `generalSubject`; `finalizeStudioPublication` grava em
+  `general_content_subjects` na MESMA transação que cria o tópico (`recordPublicationGeneralSubject`,
+  só quando o tópico nasce), e a resposta já leva o `authorSubject` (o nome sai certo). Com isso o
+  autor do jogo escondido pede revisão (`ownsGeneralContent`) e o jogo aparece em
+  `listModeratedByAuthor`. Sem sessão no pedido, publica como antes, sem vínculo. Os posts antigos:
+  a `0034_general_subjects_studio_backfill` (custom) grava o vínculo dos ADULTOS com a prova da reserva
+  finalizada (autor = conta) e o hash do serviço (provado em `tests/db/studio-reservations.test.ts`).
+  ⚠️ Os das crianças ficam sem vínculo: a CHECK exige a data de criação do perfil, que o Hub não tem.
+  Para listá-los (pendência, sem inventar vínculo): `select t.id, t.author_id from hub.threads t join
+  hub.studio_publication_reservations r on r.thread_id = t.id where r.audience = 'kids' and not exists
+  (select 1 from hub.general_content_subjects g where g.target_kind = 'thread' and g.target_id = t.id)
+  and not exists (select 1 from hub.learning_publication_subjects p where p.target_kind = 'thread' and
+  p.target_id = t.id)`. O fake guarda o `generalSubject` no tópico, como o Postgres.
 - **Sem cache de permissão:** `resolveCourseAccess` consulta a fonte qualificada a cada leitura. O
   cache de acesso a cursos da `AccessResolutionService`, o `invalidate` e o webhook de concessão
   (`POST /hub/webhooks/grant`) SAÍRAM (05/12/2026, achado 5), junto com as chamadas do members
@@ -102,7 +114,12 @@ com a janela original limitada pelo JWT, e responde `private, no-store`.
   chave dos pais vale para a equipe dentro do perfil). Mute/ban pedem `subject` qualificado.
 - **Mostra adulta:** o `ShowcaseService` qualifica o ator (`qualifyActor`, composição) antes do
   `canInteractChannel`; sem isso toda publicação adulta em Mostra `community_gated` dava 403.
-  `POST /hub/internal/adult-community-access` não tem sessão: numa Mostra fechada responde `false`.
+  `POST /hub/internal/adult-community-access` (achado 3, corrigido em 06/12/2026): o Members manda
+  junto `learningActor`, a sessão da conta adulta que ele recebeu
+  (`NativeOwnGamificationService.community`). O Hub confere a forma, a conta e a sessão de agora
+  (`qualifyActor`), e a licença da Mostra `community_gated` decide. Sem a sessão, ou com a de outra
+  conta, uma Mostra fechada continua respondendo `false`. As missões adultas de publicar voltam a
+  aparecer para quem tem o Mural pleno.
 
 ## Histórico de denúncias protegido (03/12/2026)
 

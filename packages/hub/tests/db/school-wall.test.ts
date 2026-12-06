@@ -18,7 +18,7 @@ import { DrizzleSchoolWallRepository } from '../../src/infrastructure/persistenc
 
 /**
  * C4 (Sistema Zero Escola, S03): o mural da escola no PostgreSQL de verdade. A migration oficial
- * `0036_school_wall_posts`, um envio vivo por jogo, a versão nova que substitui, o envio ao mesmo
+ * `0037_school_wall_posts`, um envio vivo por jogo, a versão nova que substitui, o envio ao mesmo
  * tempo, o filtro da escola e dos autores (a autoridade que o serviço das escolas manda), a busca
  * literal, o cursor, a decisão presa à revisão e à impressão e os CHECKs. Opt-in
  * (`TEST_DATABASE_URL`, banco local descartável); pulado não prova o SQL.

@@ -3341,3 +3341,12 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
   ajuda por `/members/live/school/workspaces`. member-shell: o escopo `school` da sala. Escola: a
   área Oficinas e a sala de quem conduz. Gravação nas turmas da escola: desligada até a decisão de
   quem autoriza (a família, recomendada, ou a escola).
+
+## Hub, achados 1 e 2 (06/12/2026, frente Família final, origin/staging)
+
+- O Estúdio livre e a oficina gravam quem publicou (`general_content_subjects`, na transação do
+  tópico); o autor do jogo escondido volta a pedir revisão. Detalhe no `packages/hub/CLAUDE.md`.
+- **Migration Hub `0034_general_subjects_studio_backfill` (custom, só dados): COLIDE em número com
+  as Hub 0034 e 0035 `school_hub_origin` da Escola na staging local** (renumeradas na junção de
+  06/12). Vale quem publicou primeiro: na próxima junção, as da Escola passam a 0035 e 0036, com o
+  `when` acima do maior remoto, como na junção anterior.
