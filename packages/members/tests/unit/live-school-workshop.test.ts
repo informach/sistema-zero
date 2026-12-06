@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { LiveSchoolWorkshopCommand } from '@sistemazero/core/live'
+import {
+  LIVE_RECORDING_TERMS_VERSION,
+  type LiveSchoolWorkshopCommand,
+  liveRecordingConsentValid,
+} from '@sistemazero/core/live'
 import { LiveService } from '../../src/application/live/live.service'
 import {
   LiveAccessError,
@@ -10,6 +14,7 @@ import {
 import { schoolWorkshopCohortId } from '../../src/domain/live/school-workshop-cohort-id'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
+import { liveParentActor, liveParentAuthorityFixture } from '../fakes/live-parent-authority'
 
 // Oficinas da escola E-5: a agenda da escola vira uma turma do live, idempotente e reagendável.
 const admin: LiveActor = {
@@ -31,7 +36,17 @@ const falha = (operation: Promise<unknown>) =>
     (error: unknown) => error,
   )
 
-function setup(options: { seats?: boolean; authority?: Map<string, boolean> } = {}) {
+function setup(
+  options: {
+    seats?: boolean
+    authority?: Map<string, boolean>
+    parent?: {
+      actor: LiveActor
+      sessions: Map<string, string>
+      guardians: Map<string, Set<string>>
+    }
+  } = {},
+) {
   let now = new Date('2027-03-01T12:00:00.000Z')
   const repository = new InMemoryLiveRepository()
   const courses = new InMemoryLiveCourses()
@@ -50,6 +65,15 @@ function setup(options: { seats?: boolean; authority?: Map<string, boolean> } = 
     {
       mediaReady: true,
       courses,
+      ...(options.parent
+        ? {
+            parentAuthority: liveParentAuthorityFixture(
+              () => now,
+              options.parent.sessions,
+              options.parent.guardians,
+            ),
+          }
+        : {}),
       onPermissionsChanged: async (id) => {
         changed.push(id)
       },
@@ -391,5 +415,72 @@ describe('E-5: a turma da oficina da escola no live', () => {
     await f.live.heartbeat(paula, sessionId, randomUUID())
     expect((await participantes()).find((item) => item.learnerId === DUDA)?.turnGranted).toBe(false)
     expect(f.changed.length).toBeGreaterThan(antes)
+  })
+
+  test('E-8: a escola pede a gravação do online; cada família autoriza pela vaga da escola', async () => {
+    const parent = liveParentActor(randomUUID(), randomUUID(), new Date('2027-03-01T12:00:00.000Z'))
+    const f = setup({
+      parent: {
+        actor: parent,
+        sessions: new Map([[parent.id, parent.sessionId!]]),
+        guardians: new Map([[parent.id, new Set([BIA])]]),
+      },
+    })
+    const policy = { purpose: 'cohort_replay' as const, retentionDays: 30 }
+    // No presencial a escola não pede gravação.
+    expect(
+      await falha(f.live.materializeSchoolWorkshop(f.command({ recordingPolicy: policy }))),
+    ).not.toBeNull()
+    const result = await f.live.materializeSchoolWorkshop(
+      f.command({ format: 'classroom', recordingPolicy: policy }),
+    )
+    if (result.kind !== 'materialized') throw new Error('materializar')
+    let stored = await f.repository.findCohort(result.cohortId)
+    expect(stored?.cohort.recordingPolicy).toEqual(policy)
+    const seat = stored!.enrollments.find((item) => item.learnerId === BIA)!
+    expect(seat.accountId).toBe(ESCOLA)
+    // A família da Bia autoriza a própria criança, mesmo a vaga sendo da escola.
+    const decided = await f.live.decideRecordingConsent(parent, seat.id, {
+      granted: true,
+      termsVersion: LIVE_RECORDING_TERMS_VERSION,
+      policy,
+    })
+    expect(liveRecordingConsentValid(decided.recordingConsent, policy)).toBe(true)
+    // Outra família não decide pela Bia.
+    const stranger = liveParentActor(
+      randomUUID(),
+      randomUUID(),
+      new Date('2027-03-01T12:00:00.000Z'),
+    )
+    expect(
+      await falha(
+        f.live.decideRecordingConsent(stranger, seat.id, {
+          granted: true,
+          termsVersion: LIVE_RECORDING_TERMS_VERSION,
+          policy,
+        }),
+      ),
+    ).not.toBeNull()
+    // A escola muda o prazo: política nova, e a autorização antiga deixa de valer.
+    await f.live.materializeSchoolWorkshop(
+      f.command({
+        format: 'classroom',
+        scheduleId: randomUUID(),
+        scheduleVersion: 2,
+        recordingPolicy: { ...policy, retentionDays: 7 },
+      }),
+    )
+    stored = await f.repository.findCohort(result.cohortId)
+    expect(stored?.cohort.recordingPolicy?.retentionDays).toBe(7)
+    const again = stored!.enrollments.find((item) => item.id === seat.id)!
+    expect(liveRecordingConsentValid(again.recordingConsent, stored!.cohort.recordingPolicy!)).toBe(
+      false,
+    )
+    // E desliga.
+    await f.live.materializeSchoolWorkshop(
+      f.command({ format: 'classroom', scheduleId: randomUUID(), scheduleVersion: 3 }),
+    )
+    stored = await f.repository.findCohort(result.cohortId)
+    expect(stored?.cohort.recordingPolicy ?? null).toBeNull()
   })
 })

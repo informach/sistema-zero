@@ -468,6 +468,28 @@ describe('E-9: as oficinas da escola pelo BFF do Escola', () => {
       ['oficinas', 'agendas'],
     )
     expect(torto.status).toBe(400)
+    // E-8: os dias de gravação vão ao serviço; valor que não é número inteiro é recusado aqui.
+    calls.length = 0
+    const gravar = (recordingRetentionDays: unknown) =>
+      dispatchSpaceRoute(
+        pedido('POST', {
+          offeringId: CONVITE,
+          offeringVersion: 1,
+          classId: CONVITE,
+          conductorUserIds: [CONVITE],
+          encounters: [encontro],
+          recordingRetentionDays,
+        }),
+        ['oficinas', 'agendas'],
+      )
+    expect((await gravar(30)).status).toBe(201)
+    expect(
+      (calls[0]?.opts as { body: { recordingRetentionDays?: number } }).body.recordingRetentionDays,
+    ).toBe(30)
+    expect((await gravar('30')).status).toBe(400)
+    calls.length = 0
+    expect((await gravar('')).status).toBe(201)
+    expect('recordingRetentionDays' in (calls[0]?.opts as { body: object }).body).toBe(false)
     calls.length = 0
     reply = { status: 200, body: { schedule: { id: CONVITE } } }
     await dispatchSpaceRoute(pedido('POST'), ['oficinas', 'agendas', CONVITE, 'sincronizar'])

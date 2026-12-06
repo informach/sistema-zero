@@ -105,6 +105,7 @@ function scheduleView(record: WorkshopScheduleRecord): SchoolWorkshopScheduleVie
     createdAt: record.createdAt,
     cancelledAt: record.cancelledAt,
     materialization: record.materialization ? structuredClone(record.materialization) : null,
+    recordingRetentionDays: record.recordingRetentionDays,
   }
 }
 
@@ -553,6 +554,7 @@ export class InstitutionSchoolWorkshopsService {
           offering: {
             status: offering.status,
             version: offering.version,
+            format: offering.format,
             lessons: offering.lessons,
           },
           maxConductors: workshops.limits.educatorsPerUnit,
@@ -595,6 +597,7 @@ export class InstitutionSchoolWorkshopsService {
           version: 1,
           previousId: null,
           createdBy: actor.userId,
+          recordingRetentionDays: schedule.recordingRetentionDays ?? null,
         })
         return { schedule: scheduleView(record) }
       })
@@ -619,6 +622,7 @@ export class InstitutionSchoolWorkshopsService {
           throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notInForce)
         const issue = schoolWorkshopRescheduleIssue(input, {
           lessonIds: current.encounters.map((encounter) => encounter.lessonId),
+          format: current.format,
           maxConductors: workshops.limits.educatorsPerUnit,
           firstDay: workshops.contract.startsOn,
           lastDay: workshops.limits.endsOn ?? workshops.contract.endsOn,
@@ -659,6 +663,11 @@ export class InstitutionSchoolWorkshopsService {
           version: current.version + 1,
           previousId: current.id,
           createdBy: actor.userId,
+          // E-8: ausente no pedido = mantém o que estava; `null` = deixa de gravar.
+          recordingRetentionDays:
+            change.recordingRetentionDays === undefined
+              ? current.recordingRetentionDays
+              : change.recordingRetentionDays,
         })
         if (!(await tx.markRescheduled(current.id, record.id)))
           throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.staleSchedule)
@@ -762,6 +771,10 @@ export class InstitutionSchoolWorkshopsService {
         conductors,
         encounters: record.encounters.map((encounter) => ({ ...encounter })),
         participants,
+        // E-8: a gravação pedida pela escola; a turma só grava com a autorização de cada família.
+        recordingPolicy: record.recordingRetentionDays
+          ? { purpose: 'cohort_replay', retentionDays: record.recordingRetentionDays }
+          : null,
       }
       return { record, root, command }
     })

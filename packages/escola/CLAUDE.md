@@ -6,6 +6,14 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## Gravação das oficinas online (E-8, 06/12/2026)
+
+- **Formulário:** "Gravação dos encontros" aparece só para a oficina online. As opções são não
+  gravar ou 7, 14 e 30 dias.
+- **BFF:** `recordingDays` repassa o número inteiro, e o vazio vai como "não grava".
+- **Agenda:** mostra a frase "Gravação pedida: N dias…".
+- **Autorização:** quem autoriza é cada família, no Família.
+
 ## As oficinas da escola (E-9, 06/12/2026)
 
 Área **Oficinas** (`/oficinas`, no menu depois de Atividades, para os três papéis; o serviço das

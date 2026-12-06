@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## Gravação das turmas online da escola (06/12/2026, oficinas da escola E-8)
+
+- **Decisão dela:** quem autoriza é a FAMÍLIA, criança por criança.
+- **Pedido:** a escola pede na agenda (`recordingRetentionDays`, de 1 a 90 dias, só no online). O
+  comando `materializeSchoolWorkshop` leva `recordingPolicy` (`cohort_replay`).
+- **Na turma:** ela nasce com a política. A agenda nova (reagendar, ligar ou desligar) troca a
+  política. Política nova pede autorização nova: a autorização guarda a política lida.
+- **Autorização:** a família autoriza pelo `decideRecordingConsent` de sempre, sobre a vaga da
+  escola (`accountId` = escola). A autoridade é a guarda do perfil (`authority.profile`), nunca a
+  conta da vaga.
+  - O cartão `LiveRecordingConsents` do Família já mostra as vagas da escola.
+  - Sem a autorização de TODAS, a turma não grava (`recordingGate`).
+- **Revisão da gravação:** fica com a delegação `review_recording` (E-6).
+
 ## A turma da oficina da escola no live (06/12/2026, oficinas da escola E-5)
 
 `LiveService.materializeSchoolWorkshop` / `cancelSchoolWorkshop` (rotas

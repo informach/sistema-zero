@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { IdentityUuidSchema } from '../identity'
 import { LIVE_EDUCATOR_ACTIONS, LIVE_EDUCATOR_ROLES } from './educator-scope'
+import { LiveRecordingPolicySchema } from './recording-policy'
 
 /**
  * A turma da oficina da escola no live (proposta Família, oficinas da escola E-5; desenho em
@@ -30,35 +31,46 @@ export interface LiveCohortOwner {
 
 const Instant = z.iso.datetime({ offset: true })
 
-export const LiveSchoolWorkshopCommandSchema = z.strictObject({
-  institutionId: IdentityUuidSchema,
-  classId: IdentityUuidSchema,
-  offeringId: IdentityUuidSchema,
-  rootScheduleId: IdentityUuidSchema,
-  scheduleId: IdentityUuidSchema,
-  scheduleVersion: z.number().int().min(1),
-  courseId: IdentityUuidSchema,
-  title: z.string().trim().min(1).max(160),
-  format: z.enum(LIVE_SCHOOL_WORKSHOP_FORMATS),
-  conductors: z
-    .array(
-      z.strictObject({
-        userId: IdentityUuidSchema,
-        name: z.string().trim().max(80),
-        role: z.enum(LIVE_EDUCATOR_ROLES),
-        actions: z.array(z.enum(LIVE_EDUCATOR_ACTIONS)).min(1).max(3),
-      }),
-    )
-    .min(1)
-    .max(4),
-  encounters: z
-    .array(z.strictObject({ lessonId: IdentityUuidSchema, startsAt: Instant, endsAt: Instant }))
-    .min(1)
-    .max(24),
-  participants: z
-    .array(z.strictObject({ profileId: IdentityUuidSchema, name: z.string().trim().max(80) }))
-    .max(40),
-})
+export const LiveSchoolWorkshopCommandSchema = z
+  .strictObject({
+    institutionId: IdentityUuidSchema,
+    classId: IdentityUuidSchema,
+    offeringId: IdentityUuidSchema,
+    rootScheduleId: IdentityUuidSchema,
+    scheduleId: IdentityUuidSchema,
+    scheduleVersion: z.number().int().min(1),
+    courseId: IdentityUuidSchema,
+    title: z.string().trim().min(1).max(160),
+    format: z.enum(LIVE_SCHOOL_WORKSHOP_FORMATS),
+    conductors: z
+      .array(
+        z.strictObject({
+          userId: IdentityUuidSchema,
+          name: z.string().trim().max(80),
+          role: z.enum(LIVE_EDUCATOR_ROLES),
+          actions: z.array(z.enum(LIVE_EDUCATOR_ACTIONS)).min(1).max(3),
+        }),
+      )
+      .min(1)
+      .max(4),
+    encounters: z
+      .array(z.strictObject({ lessonId: IdentityUuidSchema, startsAt: Instant, endsAt: Instant }))
+      .min(1)
+      .max(24),
+    participants: z
+      .array(z.strictObject({ profileId: IdentityUuidSchema, name: z.string().trim().max(80) }))
+      .max(40),
+    /**
+     * E-8: a escola pediu a gravação dos encontros online para a turma rever. Mesma política das
+     * oficinas oficiais: só grava com a autorização de CADA família (decisão de 06/12/2026: quem
+     * autoriza é a família). Ausente = não grava; no presencial é recusada.
+     */
+    recordingPolicy: LiveRecordingPolicySchema.nullable().optional(),
+  })
+  .superRefine((value, ctx) => {
+    if (value.recordingPolicy && value.format === 'onsite')
+      ctx.addIssue({ code: 'custom', message: 'Encontro presencial não tem gravação.' })
+  })
 export type LiveSchoolWorkshopCommand = z.infer<typeof LiveSchoolWorkshopCommandSchema>
 
 /**

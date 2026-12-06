@@ -224,6 +224,11 @@ function SchedulesCard({ data }: { data: OficinasData }) {
                       {excluded}
                     </p>
                   ) : null}
+                  {schedule.recordingRetentionDays ? (
+                    <p className="escola-sm escola-sub">
+                      {`Gravação pedida: ${schedule.recordingRetentionDays} dias para a turma rever. Cada família autoriza no Sistema Zero Família.`}
+                    </p>
+                  ) : null}
                 </div>
                 {schedule.status === 'agendada' ? (
                   <ScheduleActions
@@ -243,6 +248,7 @@ function SchedulesCard({ data }: { data: OficinasData }) {
             id: item.id,
             version: item.version,
             title: item.title,
+            online: item.format !== 'onsite',
             lessons: item.lessons,
           }))}
           classes={data.classes.map((item) => ({ id: item.id, name: item.name }))}

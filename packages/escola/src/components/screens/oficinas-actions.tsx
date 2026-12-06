@@ -440,6 +440,8 @@ export function ScheduleForm({
     id: string
     version: number
     title: string
+    /** E-8: só a oficina online pode pedir a gravação. */
+    online: boolean
     lessons: { id: string; title: string }[]
   }[]
   classes: { id: string; name: string }[]
@@ -447,6 +449,7 @@ export function ScheduleForm({
 }) {
   const router = useRouter()
   const base = useId()
+  const [recording, setRecording] = useState('')
   const [offeringId, setOfferingId] = useState(offerings[0]?.id ?? '')
   const offering = offerings.find((item) => item.id === offeringId) ?? null
   const [classId, setClassId] = useState(classes[0]?.id ?? '')
@@ -482,6 +485,7 @@ export function ScheduleForm({
         classId,
         conductorUserIds: who,
         encounters,
+        ...(offering.online && recording ? { recordingRetentionDays: Number(recording) } : {}),
       },
     })
     setLoading(false)
@@ -592,6 +596,26 @@ export function ScheduleForm({
           onChange={(e) => setDuration(e.target.value)}
         />
       </div>
+      {offering?.online ? (
+        <div className="escola-field">
+          <label htmlFor={`${base}-gravacao`}>Gravação dos encontros</label>
+          <select
+            id={`${base}-gravacao`}
+            className="escola-input"
+            value={recording}
+            onChange={(e) => setRecording(e.target.value)}
+          >
+            <option value="">Não gravar</option>
+            <option value="7">Gravar e deixar 7 dias para a turma rever</option>
+            <option value="14">Gravar e deixar 14 dias para a turma rever</option>
+            <option value="30">Gravar e deixar 30 dias para a turma rever</option>
+          </select>
+          <p className="escola-sm escola-sub">
+            Cada família autoriza no Sistema Zero Família. Sem a autorização de todas, a turma não é
+            gravada.
+          </p>
+        </div>
+      ) : null}
       <Alert message={message} />
       <button type="submit" className="escola-btn" data-tone="brand" disabled={loading}>
         Agendar

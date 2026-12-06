@@ -167,6 +167,7 @@ function scheduleRecord(row: typeof workshopSchedules.$inferSelect): WorkshopSch
     createdAt: row.createdAt.toISOString(),
     cancelledAt: iso(row.cancelledAt),
     materialization: row.materialization ?? null,
+    recordingRetentionDays: row.recordingRetentionDays ?? null,
   }
 }
 
@@ -1182,6 +1183,7 @@ export class DrizzleSchoolTx implements SchoolTenantTx {
         version: input.version,
         previousId: input.previousId,
         createdBy: input.createdBy,
+        recordingRetentionDays: input.recordingRetentionDays,
       })
       .returning()
     if (!row) throw new Error('workshop_schedules: insert sem linha')

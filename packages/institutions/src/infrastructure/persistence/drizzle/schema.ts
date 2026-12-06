@@ -1105,6 +1105,11 @@ export const workshopSchedules = institutionsSchema.table(
     cancelledBy: uuid(),
     /** E-5: a turma do live desta agenda (o resultado do Members, gravado depois da chamada). */
     materialization: jsonb().$type<SchoolWorkshopMaterialization>(),
+    /**
+     * E-8: dias de gravação dos encontros online pedidos pela escola (cada família autoriza no
+     * Família); `null` = não grava. Fixo na agenda: mudar é reagendar.
+     */
+    recordingRetentionDays: integer(),
   },
   (t) => [
     foreignKey({
@@ -1125,6 +1130,11 @@ export const workshopSchedules = institutionsSchema.table(
     check(
       'workshop_schedules_format_check',
       sql`${t.format} in (${sqlList(SCHOOL_WORKSHOP_FORMATS)})`,
+    ),
+    // E-8: gravação só no online e de 1 a 90 dias (a régua das oficinas).
+    check(
+      'workshop_schedules_recording_check',
+      sql`${t.recordingRetentionDays} is null or (${t.recordingRetentionDays} between 1 and 90 and ${t.format} <> 'onsite')`,
     ),
     check(
       'workshop_schedules_lists_check',

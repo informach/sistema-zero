@@ -512,6 +512,8 @@ export interface WorkshopScheduleRecord {
   createdAt: string
   cancelledAt: string | null
   materialization: SchoolWorkshopMaterialization | null
+  /** E-8: dias de gravação pedidos; `null` = não grava. */
+  recordingRetentionDays: number | null
 }
 
 export type NewWorkshopSchedule = Omit<
