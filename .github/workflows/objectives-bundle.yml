@@ -1,5 +1,10 @@
 name: Objetivos — peso da biblioteca no navegador
 on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - .github/workflows/objectives-bundle.yml
+      - scripts/ci/measure-objective-check-bundle.mjs
   workflow_dispatch:
 permissions:
   contents: read
