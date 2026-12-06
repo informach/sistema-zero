@@ -284,9 +284,13 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
     const me = await s.membersRequest(`${own}/me?audience=kids`, { headers })
     expect(me.status).toBe(200)
     expect(me.headers.get('cache-control')).toBe('private, no-store')
-    expect(
-      (await s.membersRequest(`${own}/me?audience=kids&ranking=true`, { headers })).status,
-    ).toBe(503)
+    // O ranking aguarda a conferência da coorte (9a71512242): a Jornada qualificada continua, sem
+    // posição inventada, marcada `rankingUnavailable` (antes era 503).
+    const ranked = await s.membersRequest(`${own}/me?audience=kids&ranking=true`, { headers })
+    expect(ranked.status).toBe(200)
+    const rankedBody = (await ranked.json()) as { rankingUnavailable?: boolean; ranking?: unknown }
+    expect(rankedBody.rankingUnavailable).toBe(true)
+    expect(rankedBody.ranking).toBeUndefined()
     await s.db
       .update(refreshTokenFamilies)
       .set({ revokedAt: new Date() })
