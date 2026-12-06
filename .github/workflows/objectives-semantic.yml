@@ -25,6 +25,31 @@ jobs:
       - run: bun --no-env-file test --cwd packages/core tests/project-structure.test.ts tests/project-relationships.test.ts tests/section-progression.test.ts tests/project-execution.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSemanticNames.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckAuthoring.test.ts src/ir/collectionMemoryGuards.test.ts src/ir/__tests__/programmingSymbols.test.ts
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, studio]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            docs
+            scripts
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Compilador fixo do Estúdio, sem processos locais
+        run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/${{ matrix.package }}/tsconfig.json
   inventory:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
