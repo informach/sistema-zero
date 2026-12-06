@@ -6,6 +6,7 @@ import { SZ_AUDIO_MODULE_DESCRIPTOR } from '@sistemazero/core/studio/python-prov
 import { StudioPythonDistributionSchema } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_BACKGROUND_FOCUS_FEATURE,
+  PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_MOLDA_REGIONS_FEATURE,
   PYTHON_MOLDA_RELEVO_FEATURE,
   PYTHON_MOLDA_SCENE_FEATURE,
@@ -253,6 +254,7 @@ export async function buildPythonRuntimeDistribution(
     features: [
       ...TURTLE_RUNTIME_FEATURES,
       PYTHON_PROJECT_MISSION_FEATURE,
+      PYTHON_BINDING_EVIDENCE_FEATURE,
       PYTHON_PINTA_WORLD_FEATURE,
       PYTHON_PINTA_PHYSICS_FEATURE,
       ...(pintaScenes ? [PYTHON_PINTA_REGIONS_FEATURE] : []),

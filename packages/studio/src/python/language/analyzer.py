@@ -559,6 +559,8 @@ class PythonBindingEvidence:
             return
         if isinstance(node, ast.Name):
             item = self.resolve(scope, node.id, write=isinstance(node.ctx, ast.Store))
+            if item is None and isinstance(node.ctx, ast.Load) and node.id in ("exec", "eval", "globals", "locals", "vars", "__import__", "compile"):
+                self.status = "unsupported"
             if item is not None:
                 self.node_bindings[id(node)] = item["id"]
                 if isinstance(node.ctx, ast.Store):

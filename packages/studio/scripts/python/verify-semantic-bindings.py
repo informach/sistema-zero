@@ -84,6 +84,21 @@ class BindingEvidence(unittest.TestCase):
         self.assertNotEqual(values[0]["id"],values[1]["id"])
         self.assertEqual([b["reads"] for b in values],[1,1])
 
+    def test_dynamic_namespace_is_not_a_proof_of_absence(self):
+        for source in ["ns=globals()\nns['memoria']=False\n", "run=exec\nrun('memoria=False')\n"]:
+            self.assertEqual(self.evidence(source)["status"],"unsupported")
+        self.assertEqual(self.evidence("def globals(): return 1\nvalue=globals()\n")["status"],"complete")
+
+    def test_signatures_bind_private_names_but_preserve_literal_contracts(self):
+        one=self.evidence("memoria=False\n")
+        two=self.evidence("possoAbrir=False\n")
+        wrong=self.evidence("possoAbrir=True\n")
+        self.assertEqual(one["symbols"][0]["definitions"],two["symbols"][0]["definitions"])
+        self.assertNotEqual(one["symbols"][0]["definitions"],wrong["symbols"][0]["definitions"])
+        large=self.evidence("texto="+repr("private-source-body"*10000)+"\n")
+        self.assertNotIn("private-source-body",json.dumps(large))
+        self.assertLess(len(json.dumps(large)),2000)
+
     def test_no_import_or_learner_code_executes(self):
         facts=self.evidence("import absent_student_package\nraise RuntimeError('never execute')\nwhile True: pass\n")
         self.assertEqual(facts["status"], "complete")

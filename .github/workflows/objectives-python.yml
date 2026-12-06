@@ -6,6 +6,9 @@ on:
       - .github/workflows/objectives-python.yml
       - packages/studio/src/python/language/**
       - packages/studio/scripts/python/verify-semantic-bindings.py
+      - packages/studio/scripts/verify-python-bindings.ts
+      - packages/studio/scripts/verify-python-structure.ts
+      - packages/studio/src/runtime/python/inspection*
       - packages/core/src/studio/python-*bindings*
       - packages/core/src/studio/python-structure*
   workflow_dispatch:

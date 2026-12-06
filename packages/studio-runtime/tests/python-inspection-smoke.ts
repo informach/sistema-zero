@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, open, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
+import { PYTHON_BINDING_EVIDENCE_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import { buildPythonRuntimeDistribution } from '../../studio/scripts/build-python-runtime'
 import { sha256 } from '../src/artifacts'
@@ -29,6 +30,7 @@ const release = await createStudioRuntimeRelease({
     features: build.manifest.features,
   },
 })
+assert(build.manifest.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE))
 const runId = crypto.randomUUID().replaceAll('-', '')
 const evidenceDirectory = path.join(root, '.cache/studio-python-l0/inspection-docker', runId)
 for (const [scenario, source, expected] of [
@@ -38,13 +40,19 @@ for (const [scenario, source, expected] of [
     'passed',
   ],
   ['return', 'return 1\n', 'failed'],
+  ['bindings', 'memoria=False\ndef local(memoria): return memoria\n', 'passed'],
+  [
+    'native-latin1',
+    new Uint8Array(Buffer.from('# coding: latin-1\nação=False\n', 'latin1')),
+    'passed',
+  ],
   ['encoding', '# coding: ascii\nprint("ação")\n', 'failed'],
   ['bom', '\uFEFF# coding: latin-1\npass\n', 'failed'],
   ['hidden', 'print("dotfile source")\n', 'passed'],
 ] as const) {
   const entrypoint = scenario === 'hidden' ? '.source/.main.py' : 'main.py'
   const files = new Map([
-    [entrypoint, new TextEncoder().encode(source)],
+    [entrypoint, typeof source === 'string' ? new TextEncoder().encode(source) : source],
     ['empty.py', new Uint8Array(0)],
   ])
   const content = {
@@ -191,7 +199,7 @@ for (const [scenario, source, expected] of [
   }
   const started = performance.now()
   const report = await runIsolatedPythonInspection({
-    structure: false,
+    structure: true,
     snapshot,
     approvedDeployment: { release, distribution: build.manifest },
     signal: new AbortController().signal,
@@ -200,6 +208,27 @@ for (const [scenario, source, expected] of [
     readProject: async (file) => new Blob([files.get(file)!]).stream(),
   })
   assert.equal(report.status, expected)
+  for (const file of report.files) {
+    if (file.status === 'passed') {
+      assert.equal(file.structure?.version, 2)
+      assert.equal(file.structure.bindings.status, 'complete')
+    } else assert.equal(file.structure, undefined)
+  }
+  if (scenario === 'bindings') {
+    const facts = report.files.find((file) => file.path === entrypoint)?.structure?.bindings
+    assert(facts)
+    const memories = facts.symbols.filter((symbol) => symbol.name === 'memoria')
+    assert.equal(memories.length, 2)
+    assert.equal(memories.find((symbol) => symbol.scope === 's0')?.reads, 0)
+    assert.equal(memories.find((symbol) => symbol.scope !== 's0')?.reads, 1)
+    assert.equal(new Set(memories.map((symbol) => symbol.id)).size, 2)
+  }
+  if (scenario === 'native-latin1')
+    assert(
+      report.files
+        .find((file) => file.path === entrypoint)
+        ?.structure?.bindings.symbols.some((symbol) => symbol.name === 'ação'),
+    )
   assert.equal(report.files.find((file) => file.path === 'empty.py')?.status, 'passed')
   assert.equal(report.revision, snapshot.revision)
   assert.equal(disposed, true)
