@@ -15,13 +15,18 @@ on:
         description: 'Somente provas focais; não substitui a qualificação completa'
         type: boolean
         default: false
+      private_witness_only:
+        description: 'Somente PostgreSQL; tem precedência sobre contracts_only e não substitui a matriz completa'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: objectives-semantic-${{ github.ref }}-${{ inputs.contracts_only || false }}
+  group: objectives-semantic-${{ github.ref }}-${{ inputs.contracts_only || false }}-${{ inputs.private_witness_only || false }}
   cancel-in-progress: false
 jobs:
   structure:
+    if: inputs.private_witness_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -50,7 +55,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/members tests/unit/section-objectives-analysis-limit.test.ts tests/integration/section-objectives.test.ts tests/integration/section-objectives-execution.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/arquipelago-internal.routes.test.ts tests/unit/arquipelago-objectives.service.test.ts tests/unit/arquipelago-objectives-c02.test.ts tests/unit/activity-studio-objective-rules.test.ts
   types:
-    if: inputs.contracts_only != true
+    if: inputs.contracts_only != true && inputs.private_witness_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -76,7 +81,7 @@ jobs:
       - name: Compilador fixo do Estúdio, sem processos locais
         run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/${{ matrix.package }}/tsconfig.json
   inventory:
-    if: inputs.contracts_only != true
+    if: inputs.contracts_only != true && inputs.private_witness_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -105,7 +110,7 @@ jobs:
           path: output/objectives-audit.json
 
   private-witness-postgres:
-    if: inputs.contracts_only != true
+    if: inputs.contracts_only != true || inputs.private_witness_only == true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     services:
