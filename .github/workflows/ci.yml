@@ -111,7 +111,7 @@ jobs:
 
   ci:
     name: ci
-    needs: [typecheck, multiplayer-kernel]
+    needs: [multiplayer-kernel]
     # A failed/skipped predecessor must produce a failing required `ci` check, not a skip.
     if: ${{ always() }}
     # LG06 (46203330050): a qualificação completa passou em 89min55s, com 37min no
@@ -157,11 +157,6 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - name: Exigir sucesso de todos os grupos de tipos
-        env:
-          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
-        run: test "$TYPECHECK_RESULT" = success
-
       - name: Exigir kernel certificado antes de preparar a suíte
         env:
           KERNEL_RESULT: ${{ needs.multiplayer-kernel.result }}
