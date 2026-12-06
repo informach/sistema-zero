@@ -504,8 +504,19 @@ test.each([
           if (rule.type !== 'behavior' || rule.expect.target.kind !== 'value')
             throw new Error('Wrong test criterion')
           observed.push(rule.expect.target.path)
+          const captured = input.project
+          if (
+            typeof captured !== 'object' ||
+            captured === null ||
+            !('files' in captured) ||
+            typeof captured.files !== 'object' ||
+            captured.files === null ||
+            !('script.js' in captured.files) ||
+            typeof captured.files['script.js'] !== 'string'
+          )
+            throw new Error('Missing captured source')
           const passed = new Function(
-            `let possoAbrir = false; try { return ${rule.expect.target.path} === false } catch { return false }`,
+            `${captured.files['script.js']}\ntry { return ${rule.expect.target.path} === false } catch { return false }`,
           )()
           return { id: objective.id, passed }
         }),
