@@ -60,7 +60,6 @@ const student: KidsSessionClaim = {
   deviceId: randomUUID(),
   grantId: randomUUID(),
 }
-const parent: KidsSessionClaim = { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 }
 
 describe('C4: o mural da escola na borda', () => {
   test('cada caminho resolve na sua rota, com o seu método, e nenhum outro método passa', () => {
@@ -130,13 +129,12 @@ describe('C4: o mural da escola na borda', () => {
       expect(kidsMayAccess(school, concrete(path), other, randomUUID())).toBe(false)
       // O aluno de casa e o responsável nunca chegam ao mural da escola.
       expect(kidsMayAccess(student, concrete(path), method, randomUUID())).toBe(false)
-      expect(kidsMayAccess(parent, concrete(path), method, randomUUID())).toBe(false)
     }
     for (const [, method, path] of SCHOOL_WALL_SPACE_ROUTES)
-      for (const claim of [school, student, parent])
+      for (const claim of [school, student])
         expect(kidsMayAccess(claim, concrete(path), method, randomUUID())).toBe(false)
     for (const [, path] of [...SCHOOL_WALL_HUB_ROUTES, ...SCHOOL_WALL_MEMBERS_ROUTES])
-      for (const claim of [school, student, parent])
+      for (const claim of [school, student])
         expect(kidsMayAccess(claim, path, 'POST', randomUUID())).toBe(false)
     // Caminhos parecidos, mas fora da lista exata.
     for (const [method, path] of [

@@ -11,12 +11,7 @@ const { createStudioSealedWrites } = await import('../src/routes/studio-sealed-w
 type Dependencies = Parameters<typeof createStudioSealedWrites>[0]
 
 async function fixture(
-  options: {
-    parent?: boolean
-    readonly?: boolean
-    infrastructure?: boolean
-    storageOutage?: boolean
-  } = {},
+  options: { readonly?: boolean; infrastructure?: boolean; storageOutage?: boolean } = {},
 ) {
   const bytes = await studioSealedFixture({ regional: true })
   const owner = bytes.ticket.scope
@@ -29,9 +24,7 @@ async function fixture(
     role: 'customer',
     status: 'active',
     activeProfile: { accountId: owner.accountId },
-    kids: options.parent
-      ? { kind: 'parent', sessionId, authenticatedAt: Date.now() }
-      : { kind: 'student', sessionId, deviceId: randomUUID(), grantId: randomUUID() },
+    kids: { kind: 'student', sessionId, deviceId: randomUUID(), grantId: randomUUID() },
     ...(options.readonly ? { act: { sub: randomUUID(), mode: 'readonly' as const } } : {}),
   }
   const calls: Array<{ action: string; body: unknown }> = []
@@ -197,7 +190,7 @@ test('deriva ator da sessão, assina apenas staging condicional e confirma os by
   expect(f.created).toHaveLength(2)
 })
 
-test('recusa perfil, público, sessão infantil, responsável e suporte readonly antes de assinar', async () => {
+test('recusa perfil, público, sessão infantil e suporte readonly antes de assinar', async () => {
   const f = await fixture()
   expect((await f.invoke('reserve', f.command, { 'x-sz-viewer': randomUUID() })).status).toBe(409)
   expect((await f.invoke('reserve', f.command, { 'x-sz-viewer-audience': 'adult' })).status).toBe(
@@ -206,11 +199,9 @@ test('recusa perfil, público, sessão infantil, responsável e suporte readonly
   expect((await f.invoke('reserve', f.command, { 'x-sz-session': randomUUID() })).status).toBe(409)
   expect(f.calls).toHaveLength(0)
   expect(f.signatures).toHaveLength(0)
-  for (const flags of [{ parent: true }, { readonly: true }]) {
-    const blocked = await fixture(flags)
-    expect((await blocked.invoke('reserve', blocked.command)).status).toBe(403)
-    expect(blocked.calls).toHaveLength(0)
-  }
+  const blocked = await fixture({ readonly: true })
+  expect((await blocked.invoke('reserve', blocked.command)).status).toBe(403)
+  expect(blocked.calls).toHaveLength(0)
 })
 
 test('mantém identificação e formato estritos, sem aceitar ator ou item alternativo no corpo', async () => {

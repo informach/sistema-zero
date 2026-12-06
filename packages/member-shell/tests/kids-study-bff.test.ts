@@ -36,6 +36,7 @@ const profileId = '22222222-2222-4222-8222-222222222222'
 const parentSession = '33333333-3333-4333-8333-333333333333'
 const deviceId = '44444444-4444-4444-8444-444444444444'
 const grantId = '55555555-5555-4555-8555-555555555555'
+const studentSession = '77777777-7777-4777-8777-777777777777'
 let valid = true
 let logoutFails = false
 let validationUnavailable = false
@@ -69,7 +70,9 @@ async function token(
   if (env.JWT_AUDIENCE) jwt = jwt.setAudience(env.JWT_AUDIENCE)
   return jwt.sign(new TextEncoder().encode(env.JWT_HS256_SECRET))
 }
-async function parent() {
+// A claim adulta antiga do Kids (`kids.parent`) saiu no corte da área dos pais (camada 3): só
+// aparece aqui para provar que não vale mais como sessão no Kids.
+async function legacyParent() {
   jar.set(
     shell.cookies.accessCookie,
     await token({
@@ -80,6 +83,14 @@ async function parent() {
   )
   jar.set(shell.cookies.refreshCookie, crypto.randomUUID())
   requestHeaders.set('x-sz-session', parentSession)
+}
+async function student() {
+  jar.set(
+    shell.cookies.accessCookie,
+    await token({ kind: 'student', sessionId: studentSession, deviceId, grantId }, true),
+  )
+  jar.set(shell.cookies.refreshCookie, crypto.randomUUID())
+  requestHeaders.set('x-sz-session', studentSession)
 }
 
 describe('sessão do crachá da escola (E5)', () => {
@@ -266,49 +277,22 @@ afterEach(() => {
 })
 
 describe('BFF Kids: autorização e entrega do aparelho', () => {
-  test('entrada da criança encerra a sessão parental antiga do Kids antes de preparar o aparelho', async () => {
-    await parent()
+  test('preparar a entrada da criança não encerra sessão: só prepara o aparelho', async () => {
+    await legacyParent()
+    const previous = jar.get(shell.cookies.accessCookie)
     const response = await shell.routes.studyPrepare.POST()
     expect(response.status).toBe(200)
-    expect(jar.has(shell.cookies.accessCookie)).toBe(false)
-    expect(jar.has(shell.cookies.refreshCookie)).toBe(false)
-    expect(await shell.session.getSession()).toBeNull()
-    expect(await response.json()).toEqual({ ok: true, sessionEnded: true })
-    expect(calls).toContain('/auth/logout')
-    expect(JSON.parse(sent.get('/auth/logout')?.body ?? '{}').allSessions).toBe(false)
+    expect(await response.json()).toEqual({ ok: true })
+    expect(calls).not.toContain('/auth/logout')
+    expect(jar.get(shell.cookies.accessCookie)).toBe(previous)
     expect(await shell.study.getDeviceToken()).toHaveLength(43)
-    const device = await shell.study.getDeviceToken()
-    calls.length = 0
-    const repeated = await shell.routes.studyPrepare.POST()
-    expect(await repeated.json()).toEqual({ ok: true, sessionEnded: false })
-    expect(await shell.study.getDeviceToken()).toBe(device)
-    expect(calls).not.toContain('/auth/logout')
   })
-  test('entrada da criança não fica pronta se o Auth não confirmar o encerramento parental', async () => {
-    await parent()
-    const previous = jar.get(shell.cookies.accessCookie)
-    logoutFails = true
-    const response = await shell.routes.studyPrepare.POST()
-    expect(response.status).toBe(503)
-    expect(await response.json()).toEqual({ error: { code: 'SESSION_REVOKE_FAILED' } })
-    expect(jar.get(shell.cookies.accessCookie)).toBe(previous)
-    expect(await shell.study.getDeviceToken()).toBeNull()
-  })
-  test('entrada da criança conserva a sessão parental quando a conferência do Auth está indisponível', async () => {
-    await parent()
-    const previous = jar.get(shell.cookies.accessCookie)
-    validationUnavailable = true
-    const response = await shell.routes.studyPrepare.POST()
-    expect(response.status).toBe(503)
-    expect(await response.json()).toEqual({ error: { code: 'SERVICE_UNAVAILABLE' } })
-    expect(jar.get(shell.cookies.accessCookie)).toBe(previous)
-    expect(calls).not.toContain('/auth/logout')
-    expect(await shell.study.getDeviceToken()).toBeNull()
-  })
-  test('não aceita sessão legada e consulta revogação mesmo com JWT válido', async () => {
+  test('não aceita sessão legada nem a claim antiga do responsável e consulta revogação mesmo com JWT válido', async () => {
     expect((await shell.session.verifyAccessToken(await token())).ok).toBe(false)
-    await parent()
-    expect(await shell.session.getSession()).toMatchObject({ kids: { kind: 'parent' } })
+    await legacyParent()
+    expect(await shell.session.getSession()).toBeNull()
+    await student()
+    expect(await shell.session.getSession()).toMatchObject({ kids: { kind: 'student' } })
     valid = false
     expect(await shell.session.getSession()).toBeNull()
   })
@@ -326,8 +310,8 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
   })
   test('só entrega a sessão infantil depois de revogar a sessão adulta', async () => {
     await shell.routes.studyPrepare.POST()
-    // Outro login parental pode acontecer entre a preparação e a seleção do perfil.
-    await parent()
+    // Outra sessão (de um perfil) pode existir entre a preparação e a seleção do perfil.
+    await student()
     const result = await shell.routes.studyEnter.POST(request('enter', { profileId }))
     expect(result.status).toBe(200)
     expect(calls.indexOf('/auth/logout')).toBeLessThan(calls.indexOf('/auth/kids/enter'))
@@ -335,7 +319,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(await shell.study.getDeviceToken()).toHaveLength(43)
   })
   test('consulta de sessão distingue indisponibilidade de encerramento confirmado', async () => {
-    await parent()
+    await student()
     validationUnavailable = true
     expect((await shell.routes.studySession.GET()).status).toBe(503)
     calls.length = 0
@@ -345,7 +329,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     const upload = await shell.media.requireUploadSession(
       new Request('http://kids.test/api/members/avatar/snapshot', {
         method: 'POST',
-        headers: { 'sec-fetch-site': 'same-origin', 'x-sz-session': parentSession },
+        headers: { 'sec-fetch-site': 'same-origin', 'x-sz-session': studentSession },
       }),
     )
     expect(upload instanceof Response && upload.status).toBe(503)
@@ -361,9 +345,9 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(revoked.status).toBe(200)
     expect(await revoked.json()).toEqual({ sessionId: null })
   })
-  test('falha ao encerrar adulto impede emissão e mantém os cookies antigos', async () => {
+  test('falha ao encerrar a sessão anterior impede emissão e mantém os cookies antigos', async () => {
     await shell.routes.studyPrepare.POST()
-    await parent()
+    await student()
     logoutFails = true
     const old = jar.get(shell.cookies.accessCookie)
     const result = await shell.routes.studyEnter.POST(request('enter', { profileId }))
@@ -372,7 +356,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(jar.get(shell.cookies.accessCookie)).toBe(old)
   })
   test('página antiga não grava depois de troca, inclusive upload local', async () => {
-    await parent()
+    await student()
     requestHeaders.set('x-sz-session', 'old-session')
     const result = await shell.gateway.gatewayFetch('/auth/profiles', {
       method: 'POST',
@@ -406,9 +390,9 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(calls).not.toContain('/auth/kids/grants/list')
   })
   test('conferência da sessão vai assinada como member-shell, sem o IP da criança', async () => {
-    await parent()
+    await student()
     requestHeaders.set('x-forwarded-for', '203.0.113.50')
-    expect(await shell.session.getSession()).toMatchObject({ kids: { kind: 'parent' } })
+    expect(await shell.session.getSession()).toMatchObject({ kids: { kind: 'student' } })
     const validate = sent.get('/auth/kids/session/validate')
     expect(validate?.headers.get('x-consumer-id')).toBe('member-shell')
     expect(validate?.headers.get('x-signature')).toMatch(/^t=\d+,v1=[0-9a-f]+$/)
@@ -447,7 +431,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(own.status).toBe(200)
     expect(JSON.parse(sent.get('/auth/kids/disconnect')?.body ?? '{}').profileId).toBe(profileId)
   })
-  test('esquecer o navegador inteiro exige responsável e não encerra a sessão adulta', async () => {
+  test('esquecer o navegador inteiro exige o responsável: nem a criança nem a claim antiga esquecem', async () => {
     const sessionId = crypto.randomUUID()
     jar.set(
       shell.cookies.accessCookie,
@@ -461,14 +445,11 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(calls).not.toContain('/auth/kids/forget')
     expect(await shell.study.getDeviceToken()).toHaveLength(43)
 
-    await parent()
-    const access = jar.get(shell.cookies.accessCookie)
-    const result = await shell.routes.studyForget.POST(request('forget', { confirm: true }))
-    expect(result.status).toBe(200)
-    expect(sent.get('/auth/kids/forget')?.headers.get('authorization')).toBe(`Bearer ${access}`)
-    expect(await shell.study.getDeviceToken()).toBeNull()
-    expect(calls).not.toContain('/auth/logout')
-    expect(jar.get(shell.cookies.accessCookie)).toBe(access)
+    await legacyParent()
+    const legacy = await shell.routes.studyForget.POST(request('forget', { confirm: true }))
+    expect(legacy.status).toBe(403)
+    expect(calls).not.toContain('/auth/kids/forget')
+    expect(await shell.study.getDeviceToken()).toHaveLength(43)
   })
   test('a criança lê o próprio perfil pelo /auth/me, sem a lista da família', async () => {
     const sessionId = crypto.randomUUID()
@@ -493,11 +474,11 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
       },
     })
     expect(calls).not.toContain('/auth/profiles')
-    await parent()
+    await legacyParent()
     expect((await shell.auth.getMyProfileReadonly()).body.profile).toBeNull()
   })
   test('401 do Gateway (assinatura recusada) não desloga a criança: vira indisponível', async () => {
-    await parent()
+    await student()
     gatewayRejectsSignature = true
     const failure = await shell.session.getSession().then(
       () => null,
@@ -509,7 +490,7 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
   })
   test('seleção antiga fica fechada para a família e disponível somente ao suporte identificado', async () => {
     const ctx = { params: Promise.resolve({ id: profileId }) }
-    await parent()
+    await legacyParent()
     expect((await shell.routes.profileSelect.POST(request('select', {}), ctx)).status).toBe(410)
     jar.set(
       shell.cookies.accessCookie,

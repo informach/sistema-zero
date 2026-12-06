@@ -79,7 +79,12 @@ import {
   canonicalHistoryIdentityRecords,
 } from '@sistemazero/core/learning-identity'
 import { createLogger } from '@sistemazero/core/logging'
-import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_AUTH_TIME_HEADER,
+  REGULAR_SESSION_HEADER,
+  sha256Hex,
+} from '@sistemazero/core/security'
 import {
   canonicalStaffRecipientDirectorySnapshot,
   StaffAccessRightsRequestSchema,
@@ -134,7 +139,6 @@ import { FamilyAccountAggregate } from '../../src/domain/family/family-account'
 import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
-import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { AdultAuthDetachmentUnavailableError } from '../../src/domain/user/adult-auth-detachment.errors'
 import {
   AdultRemovalCaseConflictError,
@@ -1467,9 +1471,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent' as const,
+          kind: 'student' as const,
           sessionId: f.request.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
       {
@@ -4538,9 +4543,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .set({
         impersonatorUserId: null,
         kidsContext: {
-          kind: 'parent',
+          kind: 'student',
           sessionId: staff.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       })
       .where(eq(refreshTokenFamilies.id, staff.actor.sessionId))
@@ -5056,9 +5062,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       .set({
         revokedAt: null,
         kidsContext: {
-          kind: 'parent',
+          kind: 'student',
           sessionId: inspector.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       })
       .where(eq(refreshTokenFamilies.id, inspector.actor.sessionId))
@@ -5161,7 +5168,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
   })
 
-  test('sessão parental própria permite conteúdo antes do primeiro perfil e não vira identidade regular', async () => {
+  test('sessão parental própria permite conteúdo antes do primeiro perfil', async () => {
     const userId = await newUser(),
       sessionId = parentSessions.get(userId)
     if (!sessionId) throw new Error('Sessão parental factual ausente.')
@@ -5173,14 +5180,6 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       accountId: userId,
       authorizationVersion: 1,
     })
-    expect(
-      (
-        await new DrizzleOwnRegularSessionRepository(current().db, () => now).read({
-          purpose: 'own_regular_session',
-          actor: request.actor,
-        })
-      ).state,
-    ).toBe('denied')
     const other = await parentSession(await newUser())
     expect(
       (
@@ -5190,11 +5189,6 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         })
       ).state,
     ).toBe('denied')
-    await current()
-      .db.update(refreshTokenFamilies)
-      .set({ kidsContext: null })
-      .where(eq(refreshTokenFamilies.id, sessionId))
-    expect((await repository.read(request)).state).toBe('denied')
   })
 
   test('sessão parental própria respeita vencimento, suporte, autenticação futura e cerca terminal', async () => {
@@ -5202,17 +5196,12 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       sessionId = parentSessions.get(userId)
     if (!sessionId) throw new Error('Sessão parental factual ausente.')
     const request = { purpose: 'own_parent_session' as const, actor: { userId, sessionId } },
-      repository = new DrizzleOwnParentSessionRepository(current().db, () => now),
-      parent = {
-        kind: 'parent' as const,
-        sessionId,
-        authenticatedAt: Math.floor(now.getTime() / 1000),
-      }
+      repository = new DrizzleOwnParentSessionRepository(current().db, () => now)
     for (const change of [
       { revokedAt: now },
       { expiresAt: now },
       { impersonatorUserId: randomUUID() },
-      { kidsContext: { ...parent, authenticatedAt: parent.authenticatedAt + 1 } },
+      { authenticatedAt: new Date(now.getTime() + 1_000) },
     ]) {
       await current()
         .db.update(refreshTokenFamilies)
@@ -5220,7 +5209,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
           revokedAt: null,
           expiresAt: new Date(now.getTime() + 3600_000),
           impersonatorUserId: null,
-          kidsContext: parent,
+          authenticatedAt: now,
           ...change,
         })
         .where(eq(refreshTokenFamilies.id, sessionId))
@@ -5229,7 +5218,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const until = new Date(now.getTime() + 250)
     await current()
       .db.update(refreshTokenFamilies)
-      .set({ kidsContext: parent, expiresAt: until })
+      .set({ authenticatedAt: now, expiresAt: until })
       .where(eq(refreshTokenFamilies.id, sessionId))
     expect(await repository.read(request)).toMatchObject({
       state: 'resolved',
@@ -5359,9 +5348,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent' as const,
+          kind: 'student' as const,
           sessionId: f.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
       {
@@ -5539,9 +5529,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent' as const,
+          kind: 'student' as const,
           sessionId: f.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
       { expiresAt: now },
@@ -5664,9 +5655,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent' as const,
+          kind: 'student' as const,
           sessionId: f.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
       {
@@ -5909,9 +5901,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       { impersonatorUserId: randomUUID() },
       {
         kidsContext: {
-          kind: 'parent',
+          kind: 'student',
           sessionId: request.actor.sessionId,
-          authenticatedAt: Math.floor(now.getTime() / 1000),
+          deviceId: randomUUID(),
+          grantId: randomUUID(),
         },
       },
     ] satisfies Array<Partial<typeof refreshTokenFamilies.$inferInsert>>) {
@@ -6777,7 +6770,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
     const user = await people.findById(userId)
     if (!user) throw new Error('Adulto de teste ausente.')
-    const parent = await tokens.issueForUser(user, newParentKidsSession())
+    const parent = await tokens.issueForUser(user, { authenticatedAt: new Date() })
     const claims = await issuer.verifyAccessToken(parent.accessToken)
     if (!claims) throw new Error('Sessão parental real não foi emitida.')
     return {
@@ -7300,11 +7293,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   test('estudo público revalida a sessão parental no efeito depois da decisão inicial', async () => {
     const home = await household(),
       flow = await publicStudyServices(home.principalId)
-    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    if (!flow.claims.sid) throw new Error('Sessão parental ausente.')
     const readAt = new Date(),
       authority = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
         {
-          actor: { userId: home.principalId, sessionId: flow.claims.kids.sessionId },
+          actor: { userId: home.principalId, sessionId: flow.claims.sid },
           profileId: home.profileId,
           permission: 'organize_activities',
         },
@@ -7315,7 +7308,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     await current()
       .db.update(refreshTokenFamilies)
       .set({ revokedAt: readAt })
-      .where(eq(refreshTokenFamilies.id, flow.claims.kids.sessionId))
+      .where(eq(refreshTokenFamilies.id, flow.claims.sid))
     expect(
       await rejectionOf(() =>
         new DrizzleStudyAccessRepository(current().db).createAsParent(authority, {
@@ -7340,11 +7333,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   test('estudo público cancela toda a gravação se a janela expira dentro do INSERT', async () => {
     const home = await household(),
       flow = await publicStudyServices(home.principalId)
-    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    if (!flow.claims.sid) throw new Error('Sessão parental ausente.')
     const readAt = new Date(),
       authority = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
         {
-          actor: { userId: home.principalId, sessionId: flow.claims.kids.sessionId },
+          actor: { userId: home.principalId, sessionId: flow.claims.sid },
           profileId: home.profileId,
           permission: 'organize_activities',
         },
@@ -7716,7 +7709,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         durationDays: 7,
         label: 'Tablet da prova curta',
       })
-    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    if (!flow.claims.sid) throw new Error('Sessão parental ausente.')
     const ordered = [home.profileId, siblingId].sort(),
       readAt = new Date()
     const [firstGuardian] = await current()
@@ -7751,7 +7744,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const studies = new DrizzleStudyAccessRepository(observedDb, { clock: () => observedAt })
     const error = await rejectionOf(() =>
       studies.forgetAsParent(
-        { userId: home.principalId, sessionId: flow.claims.kids?.sessionId ?? '' },
+        { userId: home.principalId, sessionId: flow.claims.sid ?? '' },
         sha256Hex(deviceToken),
       ),
     )
@@ -7968,8 +7961,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       durationDays: 7,
       label: 'Aparelho vazio',
     })
-    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão ausente.')
-    const sessionId = flow.claims.kids.sessionId,
+    if (!flow.claims.sid) throw new Error('Sessão ausente.')
+    const sessionId = flow.claims.sid,
       readAt = new Date()
     await current().db.delete(studyGrants).where(eq(studyGrants.profileId, home.profileId))
     await current()
@@ -8276,16 +8269,27 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     authenticatedAt = Math.floor(now.getTime() / 1000),
     at = now,
   ) {
+    // Sessão regular própria do responsável: família sem contexto, refresh vivo e a hora do login.
     const sessionId = randomUUID()
     await current()
       .db.insert(refreshTokenFamilies)
       .values({
         id: sessionId,
         userId,
-        kidsContext: { kind: 'parent', sessionId, authenticatedAt },
+        authenticatedAt: new Date(authenticatedAt * 1000),
         expiresAt: new Date(at.getTime() + 3_600_000),
         createdAt: at,
         updatedAt: at,
+      })
+    await current()
+      .db.insert(refreshTokens)
+      .values({
+        id: randomUUID(),
+        userId,
+        familyId: sessionId,
+        tokenHash: sha256Hex(randomUUID()),
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
       })
     return {
       sessionId,
@@ -8294,9 +8298,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         'x-auth-user-id': userId,
         'x-auth-user-role': 'customer',
         'x-auth-user-status': 'active',
-        [KIDS_IDENTITY_HEADERS.context]: 'parent',
-        [KIDS_IDENTITY_HEADERS.authTime]: String(authenticatedAt),
-        [KIDS_IDENTITY_HEADERS.sessionId]: sessionId,
+        [REGULAR_SESSION_HEADER]: sessionId,
+        [REGULAR_SESSION_AUTH_TIME_HEADER]: String(authenticatedAt),
         'content-type': 'application/json',
       },
     }
@@ -10125,7 +10128,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
   })
 
-  test('autoedição não aceita outro perfil, campo parental, suporte ou sessão de responsável', async () => {
+  test('autoedição não aceita outro perfil, campo parental ou suporte', async () => {
     const f = await learnerFixture(),
       sibling = await legacyProfile(f.home.principalId)
     await repository.preserveLegacyOwner(f.home.principalId, sibling, now)
@@ -10148,18 +10151,6 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     }
     expect(
       await rejectionOf(() => f.service.read({ ...f.claims, act: { sub: f.home.principalId } })),
-    ).toBeInstanceOf(ForbiddenError)
-    expect(
-      await rejectionOf(() =>
-        f.service.read({
-          ...f.claims,
-          kids: {
-            kind: 'parent',
-            sessionId: f.opened.claim.sessionId,
-            authenticatedAt: Math.floor(now.getTime() / 1000),
-          },
-        }),
-      ),
     ).toBeInstanceOf(ForbiddenError)
     expect((await f.service.read(f.claims)).detailsVersion).toBe(1)
   })
@@ -10856,7 +10847,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       )
     expect((await read({ 'x-internal-token': 'incorreto' })).status).toBe(401)
     expect((await read({ 'x-auth-user-id': stranger })).status).toBe(401)
-    expect((await read({ [KIDS_IDENTITY_HEADERS.sessionId]: '' })).status).toBe(401)
+    // SID vazio não forma o portador regular: recusa antes de ler a família.
+    expect((await read({ [REGULAR_SESSION_HEADER]: '' })).status).toBe(403)
     expect((await read({ 'x-auth-impersonator-id': stranger })).status).toBe(403)
     await current()
       .db.update(refreshTokenFamilies)
@@ -10869,7 +10861,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const { principalId, profileId } = await household()
     const other = await companion(profileId)
     const { headers } = await parentSession(principalId, Math.floor(now.getTime() / 1000) - 901)
-    headers[KIDS_IDENTITY_HEADERS.authTime] = String(Math.floor(now.getTime() / 1000))
+    headers[REGULAR_SESSION_AUTH_TIME_HEADER] = String(Math.floor(now.getTime() / 1000))
     const response = await httpApp().handle(
       new Request(`http://family.test/auth/profiles/${profileId}/guardians/${other.userId}`, {
         method: 'DELETE',
@@ -13003,7 +12995,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       app.handle(new Request(url, { method: 'POST', headers, body: JSON.stringify(body) }))
     expect((await post(command)).status).toBe(403)
     const patches: Record<string, string>[] = [
-      { [KIDS_IDENTITY_HEADERS.context]: 'parent' },
+      { [KIDS_IDENTITY_HEADERS.context]: 'student' },
       { 'x-auth-account-id': randomUUID() },
       { 'x-auth-desktop-device-id': randomUUID() },
       { 'x-auth-impersonator-id': 'nao-e-uuid' },

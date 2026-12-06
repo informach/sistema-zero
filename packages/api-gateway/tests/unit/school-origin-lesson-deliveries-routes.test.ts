@@ -75,7 +75,6 @@ describe('entrega do desenho do Pinta em casa do perfil da escola na borda (revi
         institutionId: randomUUID(),
         badgeId: randomUUID(),
       },
-      { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 },
     ]
     for (const claim of claims)
       for (const operation of Object.keys(SCHOOL_LESSON_DELIVERY_OPERATIONS))

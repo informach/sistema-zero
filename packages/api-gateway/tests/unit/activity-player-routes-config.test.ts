@@ -15,8 +15,6 @@ const student = () =>
     deviceId: crypto.randomUUID(),
     grantId: crypto.randomUUID(),
   }) as const
-const parent = () =>
-  ({ kind: 'parent', sessionId: crypto.randomUUID(), authenticatedAt: 1 }) as const
 
 test('player (P1-11): rotas da criança com sessão ativa, corpo limitado e fora da área dos pais', () => {
   for (const [method, path, id] of [
@@ -79,7 +77,6 @@ test('dupla: o responsável monta e retira com auditoria; a criança não alcan�
     expect(route?.service).toBe('members')
     expect(route?.authorize).toEqual({ statuses: ['active'] })
     if (method === 'POST') expect(route?.audit).toBeDefined()
-    expect(kidsMayAccess(parent(), bare, method, ID)).toBe(true)
     expect(kidsMayAccess(student(), bare, method, ID)).toBe(false)
   }
 })
@@ -154,7 +151,6 @@ test('experimentar como adulto: demonstração do responsável, escritas auditad
       expect(route?.audit).toBeDefined()
       expect(route?.maxBodyBytes).toBeLessThanOrEqual(8 * 1024)
     }
-    expect(kidsMayAccess(parent(), path, method, ID)).toBe(true)
     expect(kidsMayAccess(student(), path, method, ID)).toBe(false)
   }
   expect(registry.resolve('DELETE', `${demo}/${OTHER}`, 'v1')).toBeUndefined()

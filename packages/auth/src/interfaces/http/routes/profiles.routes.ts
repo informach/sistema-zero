@@ -113,8 +113,8 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
     return actor.id
   }
 
-  // Sessão do RESPONSÁVEL (a adulta do Kids ou a regular própria do adulto, o portador único
-  // de `resolveGatewayGuardianSession`): a autenticação tem até 15 min? Na sessão regular a
+  // Sessão do RESPONSÁVEL (a regular própria do adulto, o portador único de
+  // `resolveGatewayGuardianSession`): a autenticação tem até 15 min? A
   // hora vem de `x-auth-session-auth-time`; ausente ou ilegível vale como login antigo e a
   // pessoa confirma a identidade em `POST /auth/session/step-up`. `undefined` só onde não há
   // responsável declarado: sessão de perfil (a criança edita o próprio perfil), suporte,

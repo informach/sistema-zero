@@ -397,9 +397,15 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
     - o aviso de fim da cortesia do institutions (o serviço sai na staging local da Escola);
     - o link da página de resgate do presente no funil (página, não e-mail);
     - a copy dos e-mails, que ainda fala em "Área dos pais".
-- **Falta (camada 3):** retirar o tipo `parent` do Core (`kids-session`, carrier `kids_parent`),
-  os ramos dos serviços (members, arquipelago-api, institutions, hub, payments, referrals),
-  member-shell (`parent-session`, `kids-bff-policy`, `proxy`, rotas `family-plans` e
-  `guardian-signup`), Gateway (`kids-access-policy`, `header-rules`) e Auth (`validateSession`,
-  `newParentKidsSession`). São uns 110 arquivos; ficam para depois da publicação da staging local da
-  Escola, para não conflitar com ela.
+- **Camada 3 (06/12/2026, depois da publicação da Escola):** o tipo `parent` saiu do Core
+  (`KidsSessionClaim` = `student | school`; portador só `regular`), do Gateway (ramo `parent` da
+  política, `kidsAuthTime`; a claim antiga dá 401), do Auth (`newParentKidsSession`,
+  `PARENT_SESSION_MAX_AGE_MS`, o ramo `parent` do `validateSession` e do predicado do portador; o
+  suporte nos consentimentos recusa qualquer `x-auth-kids-*`), do member-shell (BFF, sessão do
+  responsável, preparo do aparelho, download para pais; apagados `routes/family-plans.ts`,
+  `server/family-plans.ts` e `routes/guardian-signup.ts`) e do app Kids.
+- **Falta (camada 3b):** o ator `parent_account` e o `sessionKind 'parent'` no Core
+  (`learning-identity`), os ramos `x-auth-kids-context: parent` nos serviços (members, arquipelago-api),
+  o comércio do público `kids` no member-shell (lugares `pais-*`, origens `family-plan`/`extra-profile`),
+  as rotas de aparelho (`studyGrants`/`studyForget`) e do OpenRouter que só funcionam no Família, e o
+  onboarding `parent` vestigial do Kids. Tudo isso é código que o Gateway não alcança mais.

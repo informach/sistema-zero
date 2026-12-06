@@ -17,7 +17,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1796000000 },
+  regularSessionId: sessionId,
 }
 type Deps = Parameters<typeof createFamilyProfileCreationRoutes>[0]
 function fixture(user: SessionUser | null = parent, body: unknown = {}, status = 200) {

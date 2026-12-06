@@ -54,7 +54,7 @@ export const resolveGatewayGuardianSession = guardianSessionFromGatewayHeaders
  * A sessão do responsável tem autenticação de até 15 minutos? Para as rotas que só recebem os
  * headers do Gateway (perfis). `undefined` = não há responsável declarado (sessão de perfil,
  * suporte, desktop ou chamada sem SID): essas seguem sem a exigência, como sempre. Headers que
- * DECLARAM o responsável (Kids `parent` ou SID regular) mas não formam um portador válido
+ * DECLARAM o responsável (SID regular) mas não formam um portador válido
  * (os dois juntos, misturados com perfil/suporte, SID ilegível) valem como login ANTIGO.
  */
 export function resolveGatewayGuardianAuthRecent(
@@ -63,10 +63,7 @@ export function resolveGatewayGuardianAuthRecent(
 ): boolean | undefined {
   const session = resolveGatewayGuardianSession(headers)
   if (session) return isRecentParentAuth(session.authenticatedAt, now)
-  const declared =
-    resolveGatewayKidsContext(headers)?.kind === 'parent' ||
-    headers[REGULAR_SESSION_HEADER] !== undefined
-  return declared ? false : undefined
+  return headers[REGULAR_SESSION_HEADER] !== undefined ? false : undefined
 }
 
 /**

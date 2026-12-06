@@ -76,7 +76,6 @@ describe('rascunhos da aula em casa do perfil da escola na borda (C3b)', () => {
         institutionId: randomUUID(),
         badgeId: randomUUID(),
       },
-      { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 },
     ]
     for (const claim of claims)
       for (const tool of SCHOOL_LESSON_CREATION_TOOLS)

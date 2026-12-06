@@ -104,16 +104,21 @@ describe('entrada do Kids pelo proxy', () => {
     )
   })
 
-  test('beacon de erro do cliente passa para os dois públicos sem a prova da sessão', async () => {
-    const parent = access({
-      kids: { kind: 'parent', sessionId: crypto.randomUUID(), authenticatedAt: 1_800_000_000 },
+  test('beacon de erro do cliente passa sem a prova da sessão', async () => {
+    const child = access({
+      kids: {
+        kind: 'student',
+        sessionId: crypto.randomUUID(),
+        deviceId: crypto.randomUUID(),
+        grantId: crypto.randomUUID(),
+      },
     })
     const beacon = (origin: string) =>
       proxy(
         new NextRequest('http://localhost/api/client-error', {
           method: 'POST',
           headers: {
-            cookie: `kids_access=${parent}; kids_refresh=r`,
+            cookie: `kids_access=${child}; kids_refresh=r`,
             origin,
             host: 'localhost',
           },
@@ -126,16 +131,16 @@ describe('entrada do Kids pelo proxy', () => {
 })
 
 describe('Estúdio da equipe no Kids', () => {
-  // O Estúdio (livre e Pro) é área de aprender: só abre num PERFIL. A conta, mesmo da equipe, é
-  // contexto de responsável (o Gateway nem deixa o contexto `parent` ler o Studio). A prévia da
-  // equipe acontece num perfil da própria conta — o mesmo que o Members já admite.
+  // O Estúdio (livre e Pro) é área de aprender: só abre num PERFIL. A prévia da equipe acontece
+  // num perfil da própria conta — o mesmo que o Members já admite. O responsável não tem mais
+  // sessão no Kids (corte da área dos pais, camada 3): a claim antiga dele não vale como contexto.
   const studio = createMemberProxy({
     kidsAccess: true,
     cookies: { accessCookie: 'kids_access', refreshCookie: 'kids_refresh' },
     protectedPrefixes: ['/estudio', '/pais'],
     isRootProtected: true,
   })
-  const accountSession = (role: string) =>
+  const legacyAccountSession = (role: string) =>
     access({
       role,
       kids: { kind: 'parent', sessionId: crypto.randomUUID(), authenticatedAt: 1_800_000_000 },
@@ -158,10 +163,15 @@ describe('Estúdio da equipe no Kids', () => {
       }),
     )
 
-  test('conta sem perfil, de cliente ou da equipe, vai para /pais', async () => {
+  test('a claim antiga do responsável, de cliente ou da equipe, vai para a escolha', async () => {
     for (const role of ['customer', 'staff', 'admin', 'superadmin'])
-      for (const path of ['/estudio', '/estudio/pro/01ABC'])
-        expect(location(await open(path, accountSession(role)))).toBe('/pais')
+      for (const path of ['/estudio', '/estudio/pro/01ABC']) {
+        const target = new URL(
+          (await open(path, legacyAccountSession(role))).headers.get('location') ?? '',
+        )
+        expect(target.pathname).toBe('/login')
+        expect(target.searchParams.get('next')).toBe(path)
+      }
   })
 
   test('perfil (da equipe ou da criança) chega ao Estúdio e ao Pro; as regras ficam na página', async () => {
@@ -172,24 +182,15 @@ describe('Estúdio da equipe no Kids', () => {
         expect(response.status).toBe(200)
       }
   })
-
-  test('a conta não usa as APIs do Estúdio, seja qual for o papel', () => {
-    const parent = { kind: 'parent', sessionId: 's', authenticatedAt: 1 } as const
-    for (const path of ['/api/studio/pro-runtime/dependencies', '/api/members/gamification/me'])
-      expect(kidsMayUseBff(parent, path, 'POST', 'conta')).toBe(false)
-  })
 })
 
 describe('regras puras do BFF Kids', () => {
-  const parent = { kind: 'parent', sessionId: 's', authenticatedAt: 1 } as const
   const child = { kind: 'student', sessionId: 's', deviceId: 'd', grantId: 'g' } as const
 
-  test('beacon de erro vale para os dois; caminho torto não muda de área', () => {
-    expect(kidsMayUseBff(parent, '/api/client-error', 'POST', 'pai')).toBe(true)
+  test('beacon de erro vale para a criança; caminho torto não muda de área', () => {
     expect(kidsMayUseBff(child, '/api/client-error', 'POST', 'ana')).toBe(true)
     for (const path of ['/api//parents/children-stats', '/api/%70arents/x', '/api/x/../parents'])
       expect(kidsMayUseBff(child, path, 'GET', 'ana')).toBe(false)
-    expect(kidsMayUseBff(parent, '/api//pensa/ai/chat', 'POST', 'pai')).toBe(false)
   })
 
   test('destino do aluno é resolvido antes de conferir', () => {

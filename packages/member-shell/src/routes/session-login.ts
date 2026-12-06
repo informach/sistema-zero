@@ -5,8 +5,7 @@ import type { AuthTokens, SessionModule } from '../server/session'
 /**
  * Grava a sessão nova de um login. No Kids, a sessão que já estava neste navegador é revogada
  * ANTES (um aparelho, uma sessão adulta); se a revogação falha, a nova também é revogada e nada é
- * gravado (503). Compartilhada pelo `authLogin`, pelo OTP e pelo cadastro do responsável
- * (`routes/guardian-signup.ts`).
+ * gravado (503). Compartilhada pelo `authLogin` e pelo OTP.
  */
 export async function replaceSessionLogin(
   session: Pick<SessionModule, 'audience' | 'getRefreshToken' | 'setSessionCookies'>,

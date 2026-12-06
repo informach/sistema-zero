@@ -45,7 +45,15 @@ test('FAM90: viewer e SID próprios antes do Gateway; erros no-store e nenhum ef
     { ...user, act: { sub: crypto.randomUUID(), mode: 'readonly' as const } },
     { ...user, activeProfile: { accountId: id } },
     { ...user, status: 'suspended' },
-    { ...user, kids: { kind: 'parent' as const, sessionId: sid, authenticatedAt: 1 } },
+    {
+      ...user,
+      kids: {
+        kind: 'student' as const,
+        sessionId: sid,
+        deviceId: crypto.randomUUID(),
+        grantId: crypto.randomUUID(),
+      },
+    },
   ]) {
     current = account
     expect((await route.GET(request())).status).toBe(403)

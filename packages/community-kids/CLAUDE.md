@@ -252,10 +252,10 @@ ainda não está liberado para você…". Testes em `tests/study-entry.test.tsx`
   confirmada, `StudentEntry` chama `notifySessionChange` para avisar as outras abas do Kids.
   Sessão infantil e autorização do aparelho são preservadas. Isso não remove o fluxo parental
   que continua necessário às páginas restantes abaixo.
-- ⚠️ **Adiado de propósito** ("os caminhos substituídos saem depois do aceite"): a sessão
-  `kids.parent`, o `/login/responsavel`, o `isParentArea` do proxy, o `parentOnly`/`parentLearning`
-  do `kids-bff-policy` e o aceite do convite de responsável continuam aqui até Conta/Planos (Etapa 2)
-  e cursos para pais, certificados e dúvidas (Aprender, 1.8/Etapa 3) chegarem ao Família.
+- **Camada 3 do corte (06/12/2026):** a sessão `kids.parent` saiu (Core, Gateway, Auth, member-shell).
+  O layout, `/perfis`, o hub e as ferramentas do Arquipélago não testam mais o responsável; o
+  `StudentEntry` não lê `sessionEnded`. Ficam o `/login/responsavel` e as páginas `/pais/*`, que só
+  encaminham ao Família.
 
 ## Marca do Sistema Zero Kids (03/12/2026)
 

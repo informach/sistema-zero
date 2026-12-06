@@ -184,7 +184,7 @@ describe('assinatura pela conta: o BFF', () => {
       ],
       [{ activeProfile: 'p' } as unknown as Partial<SessionUser>, 403, 'OWN_ACCOUNT_REQUIRED'],
       [
-        { kids: { kind: 'parent' } } as unknown as Partial<SessionUser>,
+        { kids: { kind: 'student' } } as unknown as Partial<SessionUser>,
         403,
         'OWN_ACCOUNT_REQUIRED',
       ],

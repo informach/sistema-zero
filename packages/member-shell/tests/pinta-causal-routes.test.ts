@@ -261,12 +261,7 @@ test('every active learner reaches only its own namespace; staff privilege comes
       },
     ])
   }
-  const parent = {
-    ...sessionUser,
-    kids: { kind: 'parent' as const, sessionId: nonce, authenticatedAt: 10 },
-  }
   const outsiders = [
-    [parent, 'kids', 403],
     [{ ...sessionUser, status: 'inactive' }, 'kids', 403],
     // Adulto com perfil ativo seria a conta de outra pessoa: a via adulta exige perfil = conta.
     [sessionUser, 'adult', 403],

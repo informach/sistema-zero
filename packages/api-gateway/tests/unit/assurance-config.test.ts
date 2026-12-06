@@ -54,13 +54,10 @@ test('leitura etária privada e comandos inesperados não são publicados por cu
     '/auth/internal/age-qualification',
   ]) {
     const contexts: KidsSessionClaim[] = [
-      { kind: 'parent', sessionId: id, authenticatedAt: 1 },
       { kind: 'student', sessionId: id, deviceId: id, grantId: id },
     ]
     for (const context of contexts)
       for (const method of ['GET', 'POST'])
-        expect(
-          kidsMayAccess(context, path, method, context.kind === 'parent' ? 'responsavel' : 'aluno'),
-        ).toBe(false)
+        expect(kidsMayAccess(context, path, method, 'aluno')).toBe(false)
   }
 })

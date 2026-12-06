@@ -149,7 +149,7 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
   não roda) e lia a conta pelo `sub`. O perfil-padrão antigo tem o id da conta, então o crachá dele
   entregava a ficha do responsável. `auth.routes.ts` recusa `kids.kind === 'school'` com 403
   `KIDS_CONTEXT_FORBIDDEN` no `GET /auth/me` e no `requireBearer` (`PATCH /auth/me`,
-  `/auth/me/password`); a sessão adulta do Kids (`parent`) segue lendo a própria conta. As outras
+  `/auth/me/password`). As outras
   rotas públicas com Bearer já recusavam: desktop e operações da equipe (`claims.kids`), step-up,
   aparelhos do Kids e bilhete (`guardianSessionFromClaims` nulo para `school`), autoedição do aluno
   (só `student`). Rota pública nova que leia a conta pelo `sub` precisa da mesma recusa. Prova:
@@ -249,15 +249,14 @@ Migration `0053_special_scrambler` (gerada; só três tabelas novas, sem índice
 ## Sessão do responsável: dois portadores e confirmação de identidade (03/12/2026)
 
 A área dos responsáveis está saindo do Kids para o app adulto "Família". O adulto passa a agir
-com a **sessão regular** dele; a sessão adulta do Kids continua valendo até ser aposentada. A
+com a **sessão regular** dele; a sessão adulta do Kids saiu (camada 3 do corte, 06/12/2026). A
 **guarda não mudou**: o que cada adulto pode fazer por cada criança segue em `profile_guardians`,
 `guardian_authorities` e custódia. O tipo de sessão e quem pagou nunca concedem nada; o portador
 só prova QUEM age e QUANDO se autenticou.
 
 - **Dois portadores, uma definição.** `resolveGuardianSessionCarrier` mora no **core**
   (`@sistemazero/core/security`, `guardian-session-carrier.ts`, desde 04/12/2026) e é a única
-  regra: perfil, suporte e desktop nunca portam; o contexto Kids só porta quando é do responsável
-  e nunca convive com o SID regular. O `domain/guardian-session/guardian-session-carrier.ts` do
+  regra: perfil, suporte, desktop e qualquer contexto Kids nunca portam; só a sessão regular porta. O `domain/guardian-session/guardian-session-carrier.ts` do
   Auth só reexporta a regra e guarda o leitor das claims. Members (`resolveParentActor`) e
   arquipelago-api (`lerResponsavel`) leem os headers do Gateway pela mesma função. Três leitores
   no Auth usam essa regra e nenhum caminho guarda cópia dela:
@@ -276,10 +275,10 @@ só prova QUEM age e QUANDO se autenticou.
   O prazo é o menor entre a família e o último refresh vivo. Durante a rotação do refresh a
   família fica um instante sem refresh vivo e o portador falha fechado (repetir a chamada).
   Essas expressões só podem entrar em consulta que une `refresh_token_families` a `users`.
-- **Portador Kids** = a regra de sempre (claim `kids.parent` estrita, presa ao id da família,
-  12 h). A claim Kids de um JWT só é sustentada pela família Kids (`validateSession` exige
-  `carrier === 'kids_parent'`). As três leituras de autoridade passaram a recusar também a conta
-  com recibo de exclusão, como `readCurrentParentSession` já fazia.
+- **Portador Kids (`kids_parent`): saiu na camada 3 do corte (06/12/2026).** `validateSession` só
+  valida o aluno; uma família antiga com `kids_context` `parent` é revogada na próxima renovação. As
+  três leituras de autoridade recusam também a conta com recibo de exclusão, como
+  `readCurrentParentSession` já fazia.
 - **`refresh_token_families.authenticated_at`** (migration `0051`, nullable, sem backfill): última
   autenticação REAL do dono na sessão regular. Nasce em "agora" no login por senha, no login por
   código e no cadastro público (produtos que não são o Kids); só a criação da família a grava
@@ -957,16 +956,12 @@ verifica a conta para uma vaga ainda sem perfil.
 - ⚠️ **Desde 06/12/2026 (corte da área dos pais, fase 2, camada 1) nenhum login emite mais esta
   sessão:** login, código e cadastro abrem sempre a sessão REGULAR, e o `platform: 'kids'` do corpo é
   aceito e ignorado (o `RequestOtp`/esqueci-senha ainda o usam para a base do link). O Gateway recusa o
-  token com `kids.parent`. O código que confere as famílias antigas fica até a limpeza (camadas
-  seguintes); `newParentKidsSession` só serve aos testes.
-- **Sessão adulta do Kids** (`kids.parent`, ANTES login com `platform: 'kids'` por senha ou OTP): família de
-  refresh com prazo ABSOLUTO de 12 h (`PARENT_SESSION_MAX_AGE_MS`, `newParentKidsSession`); o refresh
-  não desliza. Outros produtos seguem `REFRESH_TOKEN_TTL_DAYS`.
+  token com `kids.parent`. Na camada 3 (06/12/2026) o tipo saiu do Core e do Auth
+  (`newParentKidsSession`, `PARENT_SESSION_MAX_AGE_MS`, o ramo `parent` do `validateSession` e o
+  `kids_parent` do portador).
 - **Login recente (≤ 15 min)** nas ações de aparelho E em arquivar perfil, mudar `birthDate` e ligar/
   desligar `publicProfileEnabled` (só quando o valor MUDA). Mesmo erro `PARENT_REAUTH_REQUIRED` (403).
-  As rotas de perfis leem o contexto pelos headers do Gateway `x-auth-kids-context` /
-  `x-auth-kids-auth-time` (`KIDS_IDENTITY_HEADERS` do core); hora ilegível vale como login antigo.
-  Desde 03/12/2026 a sessão REGULAR própria também recebe a exigência (ver "Sessão do
+  Desde a camada 3 do corte só a sessão REGULAR própria recebe a exigência (ver "Sessão do
   responsável: dois portadores" no topo); sem responsável declarado (perfil, suporte, desktop,
   chamada sem SID) segue sem ela.
 - **Token do ALUNO mínimo:** sem `email`/`firstName`/`lastName`/`phone`/`signupSource` (o nome da

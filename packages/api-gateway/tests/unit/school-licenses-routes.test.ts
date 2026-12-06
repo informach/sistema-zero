@@ -41,7 +41,6 @@ const student: KidsSessionClaim = {
   deviceId: randomUUID(),
   grantId: randomUUID(),
 }
-const parent: KidsSessionClaim = { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 }
 
 /** C2: o que a sessão do crachá alcança do player comum, cada caminho com o seu método. */
 const OPEN: readonly (readonly [string, string])[] = [
@@ -160,7 +159,7 @@ describe('C2: a sessão do crachá no player comum da aula', () => {
     const subject = randomUUID()
     for (const [method, path] of OPEN)
       expect(kidsMayAccess(student, path, method, subject)).toBe(true)
-    for (const claim of [student, parent])
+    for (const claim of [student])
       for (const [method, path] of [
         ['GET', oldLesson],
         ['POST', `${oldLesson}/complete`],
@@ -194,8 +193,7 @@ describe('a sessão do crachá na atividade da biblioteca (lote K)', () => {
 
   test('a criança da família e o responsável não começam a tentativa da escola', () => {
     const subject = randomUUID()
-    for (const claim of [student, parent])
-      expect(kidsMayAccess(claim, attempt, 'POST', subject)).toBe(false)
+    expect(kidsMayAccess(student, attempt, 'POST', subject)).toBe(false)
   })
 })
 

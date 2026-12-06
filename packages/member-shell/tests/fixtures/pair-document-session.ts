@@ -81,23 +81,13 @@ let server: Server,
   cookie = '',
   tokenA = '',
   tokenB = '',
-  legacy = '',
   support = ''
 beforeAll(async () => {
   // Carriers assinados sintéticos; não atestam Auth/guarda/licença. A borda BFF e o TCP são reais.
-  const token = (sid: string, kind: 'regular' | 'kids_parent' | 'support' = 'regular') =>
+  const token = (sid: string, kind: 'regular' | 'support' = 'regular') =>
     new SignJWT({
       sub: accountId,
       sid,
-      ...(kind === 'kids_parent'
-        ? {
-            kids: {
-              kind: 'parent',
-              sessionId: sid,
-              authenticatedAt: Math.floor(Date.now() / 1000),
-            },
-          }
-        : {}),
       support: kind === 'support',
     })
       .setProtectedHeader({ alg: 'HS256' })
@@ -105,7 +95,6 @@ beforeAll(async () => {
       .sign(secret)
   tokenA = await token(sidA)
   tokenB = await token(sidB)
-  legacy = await token(sidA, 'kids_parent')
   support = await token(sidA, 'support')
   cookie = tokenA
   server = createServer(async (req, res) => {
@@ -122,19 +111,8 @@ beforeAll(async () => {
         role: 'customer',
         status: 'active',
         ...(payload.support === true ? { act: { sub: profileB, mode: 'readonly' } } : {}),
+        regularSessionId: payload.sid,
       }
-      if (
-        payload.kids &&
-        typeof payload.kids === 'object' &&
-        'authenticatedAt' in payload.kids &&
-        typeof payload.kids.authenticatedAt === 'number'
-      )
-        user.kids = {
-          kind: 'parent',
-          sessionId: payload.sid,
-          authenticatedAt: payload.kids.authenticatedAt,
-        }
-      else user.regularSessionId = payload.sid
       const chunks: Buffer[] = []
       for await (const chunk of req) chunks.push(Buffer.from(chunk))
       const headers = new Headers()
@@ -251,12 +229,9 @@ test('87 RED: cookie com SID trocado não chega ao Gateway nos quatro caminhos',
   for (const target of targets) expect((await send(target)).status).toBe(409)
   expect(calls.length).toBe(4)
 })
-test('87: ausência de prova recusa; carrier kids.parent mantém leitura e escrita próprias', async () => {
+test('87: ausência de prova recusa', async () => {
   for (const target of targets) expect((await send(target, false)).status).toBe(409)
   expect(calls.length).toBe(0)
-  cookie = legacy
-  for (const target of targets) expect((await send(target)).status).toBe(200)
-  expect(calls.length).toBe(4)
 })
 test('87: viewer ausente ou de outra conta recusa antes do Gateway', async () => {
   for (const target of targets)

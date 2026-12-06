@@ -17,12 +17,12 @@ export function captureCourseDownloadRead(
     authority = receipt.authority,
     child = user.kids?.kind === 'student' && !!user.activeProfile,
     actorId = child ? user.activeProfile?.accountId : user.id,
-    sessionId = user.kids ? user.kids.sessionId : user.regularSessionId,
+    sessionId = child ? user.kids?.sessionId : user.regularSessionId,
     subjectId =
       authority.subject.kind === 'learner_profile'
         ? authority.subject.profileId
         : authority.subject.accountId,
-    sessionKind = child ? 'study' : user.kids?.kind === 'parent' ? 'parent' : 'regular'
+    sessionKind = child ? 'study' : 'regular'
   if (
     !user.sessionExpiresAt ||
     authority.actor.userId !== actorId ||
