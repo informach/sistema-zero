@@ -147,6 +147,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   // na conta do disjuntor do gateway e uma queda do executor fecharia TODAS as rotas do members.
   PROJECT_CHECK_UNAVAILABLE: 424,
   PROJECT_CHECK_ANALYSIS_LIMIT: 424,
+  PROJECT_CHECK_SYMBOL_UNRESOLVED: 424,
   PROJECT_CHECK_BUSY: 429,
   SECTION_LOCKED: 423,
   SECTION_GATE_INCOMPLETE: 409,

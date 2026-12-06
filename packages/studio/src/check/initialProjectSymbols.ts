@@ -96,7 +96,7 @@ function emittedNames(project: unknown) {
   const parsed = SZIRInputSchema.safeParse(project.ir)
   if (!parsed.success) throw new ProjectSymbolResolutionError()
   const lookup = generatedJavaScriptIdentifierLookup(
-    parsed.data.version === 2 ? { behavior: parsed.data.behavior } : { statements: parsed.data.js },
+    'behavior' in parsed.data ? { behavior: parsed.data.behavior } : { statements: parsed.data.js },
   )
   // Runtime reads the captured source file. A stale IR must not supply an absent binding.
   const observed =

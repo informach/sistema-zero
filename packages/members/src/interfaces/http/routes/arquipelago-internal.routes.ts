@@ -5,7 +5,10 @@ import {
 } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
-import { ProjectStructureAnalysisLimitError } from '@sistemazero/core/learning'
+import {
+  ProjectStructureAnalysisLimitError,
+  ProjectSymbolResolutionError,
+} from '@sistemazero/core/learning'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
@@ -135,6 +138,7 @@ function erroDaVerificacao(error: unknown): { status: number; code: string; mess
   if (
     error instanceof ProjectCheckUnavailableError ||
     error instanceof ProjectStructureAnalysisLimitError ||
+    error instanceof ProjectSymbolResolutionError ||
     error instanceof StudioPythonProjectCheckUnavailableError
   )
     return { status: 424, code: error.code, message: error.message }
