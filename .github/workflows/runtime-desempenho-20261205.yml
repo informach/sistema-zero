@@ -39,16 +39,22 @@ jobs:
           bun tests/validation-smoke.ts
           bun tests/templates-smoke.ts
       - run: bun packages/studio-runtime/tests/three-objectives-smoke.ts
-      - name: Construir baseline com as mesmas camadas e dependências
+      - name: Construir baseline atual com as mesmas camadas e contratos
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin c2daf84abfe12b1d2a76958e01c0cf344b55c596
+          # Baseline anterior às mudanças semânticas; não reutilizar o perfil de uma
+          # imagem antiga com os contratos atuais. Este ensaio não publica imagens.
+          baseline_sha=d9f73b3ce879d4edf67722fd5d3f8dfcfe0dfb5d
+          git fetch --depth=1 origin "$baseline_sha"
           cp packages/studio-runtime/runtime/check-objectives.mjs "$RUNNER_TEMP/check-candidate.mjs"
           cp packages/studio-runtime/runtime/validation-profile.json "$RUNNER_TEMP/profile-candidate.json"
           trap 'cp "$RUNNER_TEMP/check-candidate.mjs" packages/studio-runtime/runtime/check-objectives.mjs; cp "$RUNNER_TEMP/profile-candidate.json" packages/studio-runtime/runtime/validation-profile.json' EXIT
-          git show c2daf84abfe12b1d2a76958e01c0cf344b55c596:packages/studio-runtime/runtime/check-objectives.mjs > packages/studio-runtime/runtime/check-objectives.mjs
-          git show c2daf84abfe12b1d2a76958e01c0cf344b55c596:packages/studio-runtime/runtime/validation-profile.json > packages/studio-runtime/runtime/validation-profile.json
+          git show "$baseline_sha:packages/studio-runtime/runtime/check-objectives.mjs" > packages/studio-runtime/runtime/check-objectives.mjs
+          bun run --cwd packages/studio-runtime gen:validation-profile
           bun run --cwd packages/studio-runtime check:validation-profile
+          mkdir -p .cache/runtime-image
+          cp packages/studio-runtime/runtime/validation-profile.json .cache/runtime-image/baseline-validation-profile.json
+          printf '%s\n' "$baseline_sha" > .cache/runtime-image/baseline-executor-source-sha.txt
           docker build --load --platform linux/amd64 --provenance=false --tag sistemazero-studio-runtime:baseline packages/studio-runtime
       - name: Preservar a imagem exata sem credenciais
         run: |
