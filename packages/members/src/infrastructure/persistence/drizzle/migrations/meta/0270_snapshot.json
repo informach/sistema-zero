@@ -1,6 +1,6 @@
 {
-  "id": "9e2675ea-154f-4a0d-9dc5-3fc99632256b",
-  "prevId": "3d00da2c-801d-42fa-82d6-a54e40fcdc05",
+  "id": "357b0d35-6e6e-4042-b395-09923320ce90",
+  "prevId": "33eeb836-7256-4df5-8857-aecb886797c9",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -3661,23 +3661,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when account_id is null then user_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -3735,33 +3719,11 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "avatar_configs_institution_origin_fk": {
-          "name": "avatar_configs_institution_origin_fk",
-          "tableFrom": "avatar_configs",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "avatar_configs_institution_origin_ck": {
-          "name": "avatar_configs_institution_origin_ck",
-          "value": "(\n      (\"members\".\"avatar_configs\".\"account_id\" is not null and \"members\".\"avatar_configs\".\"institution_profile_id\" is null and \"members\".\"avatar_configs\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"avatar_configs\".\"audience\"='kids' and \"members\".\"avatar_configs\".\"account_id\" is null and\n        \"members\".\"avatar_configs\".\"institution_profile_id\"=\"members\".\"avatar_configs\".\"user_id\" and \"members\".\"avatar_configs\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.avatar_inventory": {
@@ -3869,13 +3831,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "subject_identity": {
-          "name": "subject_identity",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "object_key_sha256": {
           "name": "object_key_sha256",
@@ -3944,7 +3900,7 @@
         },
         "canonical_retirement_receipts_subject_ck": {
           "name": "canonical_retirement_receipts_subject_ck",
-          "value": "((\"members\".\"canonical_creation_retirement_receipts\".\"subject_kind\"='adult_account' and \"members\".\"canonical_creation_retirement_receipts\".\"creator_account_snapshot_id\" is not null and \"members\".\"canonical_creation_retirement_receipts\".\"creator_account_snapshot_id\"=\"members\".\"canonical_creation_retirement_receipts\".\"subject_id\" and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\" is null) or (\"members\".\"canonical_creation_retirement_receipts\".\"subject_kind\"='learner_profile' and ((\"members\".\"canonical_creation_retirement_receipts\".\"creator_account_snapshot_id\" is not null and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\" is null) or (\"members\".\"canonical_creation_retirement_receipts\".\"creator_account_snapshot_id\" is null and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\" is not null and jsonb_typeof(\"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\")='object' and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\"->>'kind'='learner_profile' and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\"->>'profileId'=\"members\".\"canonical_creation_retirement_receipts\".\"subject_id\"::text and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\"->'creatorAccountSnapshotId'='null'::jsonb and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\"->'provenance'->>'kind'='institution' and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\"->'provenance'->>'institutionId' ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' and \"members\".\"canonical_creation_retirement_receipts\".\"subject_identity\"->'provenance'->>'registrationId' ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')))) is true"
+          "value": "(\"members\".\"canonical_creation_retirement_receipts\".\"subject_kind\"='adult_account' and \"members\".\"canonical_creation_retirement_receipts\".\"creator_account_snapshot_id\"=\"members\".\"canonical_creation_retirement_receipts\".\"subject_id\") or \"members\".\"canonical_creation_retirement_receipts\".\"subject_kind\"='learner_profile'"
         },
         "canonical_retirement_receipts_hash_ck": {
           "name": "canonical_retirement_receipts_hash_ck",
@@ -3967,31 +3923,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "origin_institution_id": {
-          "name": "origin_institution_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "origin_registration_id": {
-          "name": "origin_registration_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "origin_auth_created_at": {
-          "name": "origin_auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "created_at": {
           "name": "created_at",
@@ -4025,31 +3957,9 @@
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "canonical_learner_profiles_institution_origin_uq": {
-          "name": "canonical_learner_profiles_institution_origin_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "profile_id",
-            "institution_origin_sha256"
-          ]
-        },
-        "canonical_learner_profiles_institution_generation_uq": {
-          "name": "canonical_learner_profiles_institution_generation_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "profile_id",
-            "institution_origin_sha256",
-            "origin_auth_created_at"
-          ]
-        }
-      },
+      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "canonical_learner_profiles_provenance_ck": {
-          "name": "canonical_learner_profiles_provenance_ck",
-          "value": "(\n      (\"members\".\"canonical_learner_profiles\".\"creator_account_snapshot_id\" is not null and \"members\".\"canonical_learner_profiles\".\"origin_institution_id\" is null and\n        \"members\".\"canonical_learner_profiles\".\"origin_registration_id\" is null and \"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\" is null and \"members\".\"canonical_learner_profiles\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"canonical_learner_profiles\".\"creator_account_snapshot_id\" is null and \"members\".\"canonical_learner_profiles\".\"origin_institution_id\" is not null and\n        \"members\".\"canonical_learner_profiles\".\"origin_registration_id\" is not null and \"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\" is not null and\n        isfinite(\"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\") and \"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\"<=\"members\".\"canonical_learner_profiles\".\"created_at\" and\n        \"members\".\"canonical_learner_profiles\".\"institution_origin_sha256\"=encode(sha256(convert_to(concat_ws(chr(10),'institution-learning-origin-v1',\n          \"members\".\"canonical_learner_profiles\".\"origin_institution_id\"::text,\"members\".\"canonical_learner_profiles\".\"origin_registration_id\"::text,\n          to_char(\"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')),'UTF8')),'hex'))\n    ) is true"
-        },
         "canonical_learner_profiles_dates_ck": {
           "name": "canonical_learner_profiles_dates_ck",
           "value": "\"members\".\"canonical_learner_profiles\".\"deleted_at\" is null or \"members\".\"canonical_learner_profiles\".\"deleted_at\" >= \"members\".\"canonical_learner_profiles\".\"created_at\""
@@ -11058,23 +10968,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "auth_created_at": {
           "name": "auth_created_at",
@@ -11102,26 +10996,7 @@
         }
       },
       "indexes": {},
-      "foreignKeys": {
-        "creation_subject_generations_institution_origin_fk": {
-          "name": "creation_subject_generations_institution_origin_fk",
-          "tableFrom": "creation_subject_generations",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_id",
-            "institution_origin_sha256",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256",
-            "origin_auth_created_at"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {
         "creation_subject_generations_pk": {
           "name": "creation_subject_generations_pk",
@@ -11132,25 +11007,6 @@
         }
       },
       "uniqueConstraints": {
-        "creation_subject_generations_storage_origin_uq": {
-          "name": "creation_subject_generations_storage_origin_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "subject_kind",
-            "subject_id",
-            "storage_origin_key"
-          ]
-        },
-        "creation_subject_generations_storage_generation_uq": {
-          "name": "creation_subject_generations_storage_generation_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "subject_kind",
-            "subject_id",
-            "storage_origin_key",
-            "auth_created_at"
-          ]
-        },
         "creation_subject_generations_origin_uq": {
           "name": "creation_subject_generations_origin_uq",
           "nullsNotDistinct": false,
@@ -11173,17 +11029,13 @@
       },
       "policies": {},
       "checkConstraints": {
-        "creation_subject_generations_origin_ck": {
-          "name": "creation_subject_generations_origin_ck",
-          "value": "(\n      (\"members\".\"creation_subject_generations\".\"creator_account_snapshot_id\" is not null and \"members\".\"creation_subject_generations\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"creation_subject_generations\".\"subject_kind\"='learner_profile' and \"members\".\"creation_subject_generations\".\"creator_account_snapshot_id\" is null and \"members\".\"creation_subject_generations\".\"institution_origin_sha256\" ~ '^[0-9a-f]{64}$')\n    ) is true"
-        },
         "creation_subject_generations_kind_check": {
           "name": "creation_subject_generations_kind_check",
           "value": "((\"members\".\"creation_subject_generations\".\"subject_kind\"='adult_account' and \"members\".\"creation_subject_generations\".\"creator_account_snapshot_id\"=\"members\".\"creation_subject_generations\".\"subject_id\") or \"members\".\"creation_subject_generations\".\"subject_kind\"='learner_profile') is true"
         },
         "creation_subject_generations_hash_check": {
           "name": "creation_subject_generations_hash_check",
-          "value": "(\"members\".\"creation_subject_generations\".\"generation_hash\"=encode(sha256(convert_to(case when \"members\".\"creation_subject_generations\".\"creator_account_snapshot_id\" is null then jsonb_build_array(\n      'creation-subject-generation-institution-v1',\"members\".\"creation_subject_generations\".\"subject_kind\",\"members\".\"creation_subject_generations\".\"subject_id\",\"members\".\"creation_subject_generations\".\"institution_origin_sha256\",\n      to_char(\"members\".\"creation_subject_generations\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')\n      ) else jsonb_build_array(\n      'creation-subject-generation-v1',\"members\".\"creation_subject_generations\".\"subject_kind\",\"members\".\"creation_subject_generations\".\"subject_id\",\"members\".\"creation_subject_generations\".\"creator_account_snapshot_id\",\n      to_char(\"members\".\"creation_subject_generations\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')\n    ) end::text,'UTF8')),'hex') and \"members\".\"creation_subject_generations\".\"source_frame_sha256\" ~ '^[0-9a-f]{64}$') is true"
+          "value": "(\"members\".\"creation_subject_generations\".\"generation_hash\"=encode(sha256(convert_to(jsonb_build_array(\n      'creation-subject-generation-v1',\"members\".\"creation_subject_generations\".\"subject_kind\",\"members\".\"creation_subject_generations\".\"subject_id\",\"members\".\"creation_subject_generations\".\"creator_account_snapshot_id\",\n      to_char(\"members\".\"creation_subject_generations\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')\n    )::text,'UTF8')),'hex') and \"members\".\"creation_subject_generations\".\"source_frame_sha256\" ~ '^[0-9a-f]{64}$') is true"
         }
       },
       "isRLSEnabled": false
@@ -11687,23 +11539,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when account_id is null then user_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -11747,24 +11583,7 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "creator_journey_course_grants_institution_origin_fk": {
-          "name": "creator_journey_course_grants_institution_origin_fk",
-          "tableFrom": "creator_journey_course_grants",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {
         "creator_journey_course_grants_user_id_audience_course_id_pk": {
           "name": "creator_journey_course_grants_user_id_audience_course_id_pk",
@@ -11778,10 +11597,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "creator_journey_course_grants_institution_origin_ck": {
-          "name": "creator_journey_course_grants_institution_origin_ck",
-          "value": "(\n      (\"members\".\"creator_journey_course_grants\".\"account_id\" is not null and \"members\".\"creator_journey_course_grants\".\"institution_profile_id\" is null and \"members\".\"creator_journey_course_grants\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"creator_journey_course_grants\".\"audience\"='kids' and \"members\".\"creator_journey_course_grants\".\"account_id\" is null and\n        \"members\".\"creator_journey_course_grants\".\"institution_profile_id\"=\"members\".\"creator_journey_course_grants\".\"user_id\" and \"members\".\"creator_journey_course_grants\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        },
         "creator_journey_course_grants_audience_check": {
           "name": "creator_journey_course_grants_audience_check",
           "value": "\"members\".\"creator_journey_course_grants\".\"audience\" in ('kids', 'adult')"
@@ -12707,7 +12522,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "user_id": {
           "name": "user_id",
@@ -12839,10 +12654,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "gallery_copy_attempts_adult_creator_ck": {
-          "name": "gallery_copy_attempts_adult_creator_ck",
-          "value": "\"members\".\"gallery_copy_attempts\".\"subject_kind\"<>'adult_account' or \"members\".\"gallery_copy_attempts\".\"account_id\" is not null"
-        },
         "gallery_copy_attempts_subject_kind_check": {
           "name": "gallery_copy_attempts_subject_kind_check",
           "value": "\"members\".\"gallery_copy_attempts\".\"subject_kind\" in ('learner_profile', 'adult_account')"
@@ -12870,23 +12681,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when account_id is null then user_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -13060,33 +12855,11 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "gamification_profiles_institution_origin_fk": {
-          "name": "gamification_profiles_institution_origin_fk",
-          "tableFrom": "gamification_profiles",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "gamification_profiles_institution_origin_ck": {
-          "name": "gamification_profiles_institution_origin_ck",
-          "value": "(\n      (\"members\".\"gamification_profiles\".\"account_id\" is not null and \"members\".\"gamification_profiles\".\"institution_profile_id\" is null and \"members\".\"gamification_profiles\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"gamification_profiles\".\"audience\"='kids' and \"members\".\"gamification_profiles\".\"account_id\" is null and\n        \"members\".\"gamification_profiles\".\"institution_profile_id\"=\"members\".\"gamification_profiles\".\"user_id\" and \"members\".\"gamification_profiles\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.help_collections": {
@@ -14303,23 +14076,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when account_id is null then user_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "level": {
           "name": "level",
@@ -14384,32 +14141,11 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "kids_journey_earned_institution_origin_fk": {
-          "name": "kids_journey_earned_institution_origin_fk",
-          "tableFrom": "kids_journey_earned",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "kids_journey_earned_institution_origin_ck": {
-          "name": "kids_journey_earned_institution_origin_ck",
-          "value": "(\n      (\"members\".\"kids_journey_earned\".\"account_id\" is not null and \"members\".\"kids_journey_earned\".\"institution_profile_id\" is null and \"members\".\"kids_journey_earned\".\"institution_origin_sha256\" is null)\n      or (true and \"members\".\"kids_journey_earned\".\"account_id\" is null and\n        \"members\".\"kids_journey_earned\".\"institution_profile_id\"=\"members\".\"kids_journey_earned\".\"user_id\" and \"members\".\"kids_journey_earned\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        },
         "kids_journey_earned_level_check": {
           "name": "kids_journey_earned_level_check",
           "value": "\"members\".\"kids_journey_earned\".\"level\" in ('noob','coder','hacker','explorer','elite','architect','champion','god')"
@@ -15097,7 +14833,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -15182,10 +14918,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "learning_attempts_adult_creator_ck": {
-          "name": "learning_attempts_adult_creator_ck",
-          "value": "\"members\".\"learning_attempts\".\"subject_kind\"<>'adult_account' or \"members\".\"learning_attempts\".\"account_id\" is not null"
-        },
         "learning_attempts_subject_kind_check": {
           "name": "learning_attempts_subject_kind_check",
           "value": "\"members\".\"learning_attempts\".\"subject_kind\" in ('learner_profile', 'adult_account')"
@@ -15706,23 +15438,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "course_id": {
           "name": "course_id",
@@ -15792,22 +15508,6 @@
           ],
           "onDelete": "cascade",
           "onUpdate": "no action"
-        },
-        "learning_course_ratings_institution_origin_fk": {
-          "name": "learning_course_ratings_institution_origin_fk",
-          "tableFrom": "learning_course_ratings",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -15823,10 +15523,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "learning_course_ratings_institution_origin_ck": {
-          "name": "learning_course_ratings_institution_origin_ck",
-          "value": "(\n      (\"members\".\"learning_course_ratings\".\"creator_account_snapshot_id\" is not null and \"members\".\"learning_course_ratings\".\"institution_profile_id\" is null and \"members\".\"learning_course_ratings\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"learning_course_ratings\".\"subject_kind\"='learner_profile' and \"members\".\"learning_course_ratings\".\"creator_account_snapshot_id\" is null and\n        \"members\".\"learning_course_ratings\".\"institution_profile_id\"=\"members\".\"learning_course_ratings\".\"subject_id\" and \"members\".\"learning_course_ratings\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        },
         "learning_course_ratings_subject_ck": {
           "name": "learning_course_ratings_subject_ck",
           "value": "\"members\".\"learning_course_ratings\".\"subject_kind\" in ('adult_account','learner_profile') and (\"members\".\"learning_course_ratings\".\"subject_kind\"<>'adult_account' or \"members\".\"learning_course_ratings\".\"subject_id\"=\"members\".\"learning_course_ratings\".\"creator_account_snapshot_id\")"
@@ -15860,7 +15556,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -15906,16 +15602,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
         }
       },
       "indexes": {},
@@ -15928,12 +15614,12 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "onDelete": "no action",
           "onUpdate": "no action"
@@ -15986,7 +15672,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "tool": {
           "name": "tool",
@@ -16227,16 +15913,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
         }
       },
       "indexes": {
@@ -16366,12 +16042,12 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "onDelete": "no action",
           "onUpdate": "no action"
@@ -16876,17 +16552,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
+          "notNull": true
         },
         "auth_created_at": {
           "name": "auth_created_at",
@@ -17039,7 +16705,7 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at",
             "operation_id",
             "tool",
@@ -17050,7 +16716,7 @@
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at",
             "operation_id",
             "tool",
@@ -17139,23 +16805,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "created_at": {
           "name": "created_at",
@@ -17165,29 +16815,11 @@
         }
       },
       "indexes": {},
-      "foreignKeys": {
-        "learning_lesson_subjects_institution_origin_fk": {
-          "name": "learning_lesson_subjects_institution_origin_fk",
-          "tableFrom": "learning_lesson_subjects",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {
-        "learning_lesson_subjects_subject_kind_subject_id_lesson_id_pk": {
-          "name": "learning_lesson_subjects_subject_kind_subject_id_lesson_id_pk",
+        "learning_lesson_subjects_subject_id_lesson_id_pk": {
+          "name": "learning_lesson_subjects_subject_id_lesson_id_pk",
           "columns": [
-            "subject_kind",
             "subject_id",
             "lesson_id"
           ]
@@ -17196,10 +16828,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "learning_lesson_subjects_institution_origin_ck": {
-          "name": "learning_lesson_subjects_institution_origin_ck",
-          "value": "(\n      (\"members\".\"learning_lesson_subjects\".\"creator_account_snapshot_id\" is not null and \"members\".\"learning_lesson_subjects\".\"institution_profile_id\" is null and \"members\".\"learning_lesson_subjects\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"learning_lesson_subjects\".\"subject_kind\"='learner_profile' and \"members\".\"learning_lesson_subjects\".\"creator_account_snapshot_id\" is null and\n        \"members\".\"learning_lesson_subjects\".\"institution_profile_id\"=\"members\".\"learning_lesson_subjects\".\"subject_id\" and \"members\".\"learning_lesson_subjects\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        },
         "learning_lesson_subjects_kind_ck": {
           "name": "learning_lesson_subjects_kind_ck",
           "value": "\"members\".\"learning_lesson_subjects\".\"subject_kind\" in ('adult_account','learner_profile')"
@@ -17237,17 +16865,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -17349,12 +16967,12 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "onDelete": "no action",
           "onUpdate": "no action"
@@ -17399,7 +17017,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -17449,16 +17067,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
         }
       },
       "indexes": {
@@ -17523,12 +17131,12 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "onDelete": "no action",
           "onUpdate": "no action"
@@ -17559,7 +17167,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -17614,16 +17222,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
         }
       },
       "indexes": {
@@ -17652,12 +17250,12 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "onDelete": "no action",
           "onUpdate": "no action"
@@ -17757,23 +17355,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when subject_kind='learner_profile' and creator_account_snapshot_id is null then subject_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "course_id": {
           "name": "course_id",
@@ -17837,22 +17419,6 @@
           ],
           "onDelete": "cascade",
           "onUpdate": "no action"
-        },
-        "learning_saved_courses_institution_origin_fk": {
-          "name": "learning_saved_courses_institution_origin_fk",
-          "tableFrom": "learning_saved_courses",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -17868,10 +17434,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "learning_saved_courses_institution_origin_ck": {
-          "name": "learning_saved_courses_institution_origin_ck",
-          "value": "(\n      (\"members\".\"learning_saved_courses\".\"creator_account_snapshot_id\" is not null and \"members\".\"learning_saved_courses\".\"institution_profile_id\" is null and \"members\".\"learning_saved_courses\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"learning_saved_courses\".\"subject_kind\"='learner_profile' and \"members\".\"learning_saved_courses\".\"creator_account_snapshot_id\" is null and\n        \"members\".\"learning_saved_courses\".\"institution_profile_id\"=\"members\".\"learning_saved_courses\".\"subject_id\" and \"members\".\"learning_saved_courses\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        },
         "learning_saved_courses_subject_ck": {
           "name": "learning_saved_courses_subject_ck",
           "value": "\"members\".\"learning_saved_courses\".\"subject_kind\" in ('adult_account','learner_profile') and (\"members\".\"learning_saved_courses\".\"subject_kind\"<>'adult_account' or \"members\".\"learning_saved_courses\".\"subject_id\"=\"members\".\"learning_saved_courses\".\"creator_account_snapshot_id\")"
@@ -17893,7 +17455,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -17918,16 +17480,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
         }
       },
       "indexes": {},
@@ -17940,12 +17492,12 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "onDelete": "no action",
           "onUpdate": "no action"
@@ -17991,7 +17543,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -18047,16 +17599,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
         }
       },
       "indexes": {
@@ -18121,12 +17663,12 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key"
+            "creator_account_snapshot_id"
           ],
           "onDelete": "no action",
           "onUpdate": "no action"
@@ -18263,7 +17805,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -18389,10 +17931,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "lesson_block_progress_adult_creator_ck": {
-          "name": "lesson_block_progress_adult_creator_ck",
-          "value": "\"members\".\"lesson_block_progress\".\"subject_kind\"<>'adult_account' or \"members\".\"lesson_block_progress\".\"account_id\" is not null"
-        },
         "lesson_block_progress_subject_kind_check": {
           "name": "lesson_block_progress_subject_kind_check",
           "value": "\"members\".\"lesson_block_progress\".\"subject_kind\" in ('learner_profile', 'adult_account')"
@@ -18535,12 +18073,6 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true
-        },
-        "last_completed_at": {
-          "name": "last_completed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -18625,17 +18157,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
+          "notNull": true
         },
         "auth_created_at": {
           "name": "auth_created_at",
@@ -18748,13 +18270,13 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at"
           ],
           "onDelete": "no action",
@@ -18783,13 +18305,13 @@
             "revision"
           ]
         },
-        "lesson_creation_intents_storage_object_origin_uq": {
-          "name": "lesson_creation_intents_storage_object_origin_uq",
+        "lesson_creation_intents_object_origin_uq": {
+          "name": "lesson_creation_intents_object_origin_uq",
           "nullsNotDistinct": false,
           "columns": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at",
             "operation_id",
             "tool",
@@ -18819,7 +18341,7 @@
         },
         "lesson_creation_intents_correlation_ck": {
           "name": "lesson_creation_intents_correlation_ck",
-          "value": "(\n    \"members\".\"lesson_creation_intents\".\"ticket\"->>'protocol'='lesson-creation-intent-v1' and \"members\".\"lesson_creation_intents\".\"ticket\"->>'operationId'=\"members\".\"lesson_creation_intents\".\"operation_id\"::text\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->>'tool'=\"members\".\"lesson_creation_intents\".\"tool\" and \"members\".\"lesson_creation_intents\".\"ticket\"->>'blockId'=\"members\".\"lesson_creation_intents\".\"block_id\"::text\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->>'revision'=\"members\".\"lesson_creation_intents\".\"revision\"::text and \"members\".\"lesson_creation_intents\".\"ticket\"->>'requestHash'=\"members\".\"lesson_creation_intents\".\"request_hash\"\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->'curriculum'->>'blockId'=\"members\".\"lesson_creation_intents\".\"block_id\"::text\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->>'generationCreatedAt'=to_char(\"members\".\"lesson_creation_intents\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->>'kind'=\"members\".\"lesson_creation_intents\".\"subject_kind\"\n    and (case when \"members\".\"lesson_creation_intents\".\"subject_kind\"='adult_account' then \"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->>'accountId'=\"members\".\"lesson_creation_intents\".\"subject_id\"::text\n      else \"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->>'profileId'=\"members\".\"lesson_creation_intents\".\"subject_id\"::text and (\"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->>'creatorAccountSnapshotId' is not distinct from \"members\".\"lesson_creation_intents\".\"creator_account_snapshot_id\"::text)\n        and (\"members\".\"lesson_creation_intents\".\"creator_account_snapshot_id\" is not null or (jsonb_typeof(\"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->'provenance')='object' and \"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->'provenance'->>'kind'='institution')) end)\n    and \"members\".\"lesson_creation_intents\".\"request\"->>'operationId'=\"members\".\"lesson_creation_intents\".\"operation_id\"::text and \"members\".\"lesson_creation_intents\".\"request\"->>'tool'=\"members\".\"lesson_creation_intents\".\"tool\"\n    and \"members\".\"lesson_creation_intents\".\"request\"->>'blockId'=\"members\".\"lesson_creation_intents\".\"block_id\"::text\n  ) is true"
+          "value": "(\n    \"members\".\"lesson_creation_intents\".\"ticket\"->>'protocol'='lesson-creation-intent-v1' and \"members\".\"lesson_creation_intents\".\"ticket\"->>'operationId'=\"members\".\"lesson_creation_intents\".\"operation_id\"::text\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->>'tool'=\"members\".\"lesson_creation_intents\".\"tool\" and \"members\".\"lesson_creation_intents\".\"ticket\"->>'blockId'=\"members\".\"lesson_creation_intents\".\"block_id\"::text\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->>'revision'=\"members\".\"lesson_creation_intents\".\"revision\"::text and \"members\".\"lesson_creation_intents\".\"ticket\"->>'requestHash'=\"members\".\"lesson_creation_intents\".\"request_hash\"\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->'curriculum'->>'blockId'=\"members\".\"lesson_creation_intents\".\"block_id\"::text\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->>'generationCreatedAt'=to_char(\"members\".\"lesson_creation_intents\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')\n    and \"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->>'kind'=\"members\".\"lesson_creation_intents\".\"subject_kind\"\n    and (case when \"members\".\"lesson_creation_intents\".\"subject_kind\"='adult_account' then \"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->>'accountId'=\"members\".\"lesson_creation_intents\".\"subject_id\"::text\n      else \"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->>'profileId'=\"members\".\"lesson_creation_intents\".\"subject_id\"::text and \"members\".\"lesson_creation_intents\".\"ticket\"->'identity'->>'creatorAccountSnapshotId'=\"members\".\"lesson_creation_intents\".\"creator_account_snapshot_id\"::text end)\n    and \"members\".\"lesson_creation_intents\".\"request\"->>'operationId'=\"members\".\"lesson_creation_intents\".\"operation_id\"::text and \"members\".\"lesson_creation_intents\".\"request\"->>'tool'=\"members\".\"lesson_creation_intents\".\"tool\"\n    and \"members\".\"lesson_creation_intents\".\"request\"->>'blockId'=\"members\".\"lesson_creation_intents\".\"block_id\"::text\n  ) is true"
         },
         "lesson_creation_intents_ack_ck": {
           "name": "lesson_creation_intents_ack_ck",
@@ -18857,138 +18379,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.lesson_curriculum_refs": {
-      "name": "lesson_curriculum_refs",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "lesson_id": {
-          "name": "lesson_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "code": {
-          "name": "code",
-          "type": "varchar(16)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "text": {
-          "name": "text",
-          "type": "varchar(600)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "position": {
-          "name": "position",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "lesson_curriculum_refs_lesson_code_uq": {
-          "name": "lesson_curriculum_refs_lesson_code_uq",
-          "columns": [
-            {
-              "expression": "lesson_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "code",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "lesson_curriculum_refs_lesson_position_uq": {
-          "name": "lesson_curriculum_refs_lesson_position_uq",
-          "columns": [
-            {
-              "expression": "lesson_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "position",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "lesson_curriculum_refs_lesson_id_lessons_id_fk": {
-          "name": "lesson_curriculum_refs_lesson_id_lessons_id_fk",
-          "tableFrom": "lesson_curriculum_refs",
-          "tableTo": "lessons",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "lesson_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "lesson_curriculum_refs_code_check": {
-          "name": "lesson_curriculum_refs_code_check",
-          "value": "\"members\".\"lesson_curriculum_refs\".\"code\" ~ '^(EI|EF|EM)[0-9]{2}[A-Z]{2,3}[0-9]{2,3}$'"
-        },
-        "lesson_curriculum_refs_text_check": {
-          "name": "lesson_curriculum_refs_text_check",
-          "value": "char_length(btrim(\"members\".\"lesson_curriculum_refs\".\"text\")) between 3 and 600"
-        },
-        "lesson_curriculum_refs_position_check": {
-          "name": "lesson_curriculum_refs_position_check",
-          "value": "\"members\".\"lesson_curriculum_refs\".\"position\" between 0 and 19"
-        }
-      },
       "isRLSEnabled": false
     },
     "members.lesson_draft_operations": {
@@ -19385,7 +18775,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -19452,10 +18842,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "lesson_navigation_adult_creator_ck": {
-          "name": "lesson_navigation_adult_creator_ck",
-          "value": "\"members\".\"lesson_navigation\".\"subject_kind\"<>'adult_account' or \"members\".\"lesson_navigation\".\"account_id\" is not null"
-        },
         "lesson_navigation_subject_kind_check": {
           "name": "lesson_navigation_subject_kind_check",
           "value": "\"members\".\"lesson_navigation\".\"subject_kind\" in ('learner_profile', 'adult_account')"
@@ -19901,7 +19287,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -19988,10 +19374,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "lesson_section_progress_adult_creator_ck": {
-          "name": "lesson_section_progress_adult_creator_ck",
-          "value": "\"members\".\"lesson_section_progress\".\"subject_kind\"<>'adult_account' or \"members\".\"lesson_section_progress\".\"account_id\" is not null"
-        },
         "lesson_section_progress_subject_kind_check": {
           "name": "lesson_section_progress_subject_kind_check",
           "value": "\"members\".\"lesson_section_progress\".\"subject_kind\" in ('learner_profile', 'adult_account')"
@@ -22048,23 +21430,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when account_id is null then user_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -22139,22 +21505,6 @@
           ],
           "onDelete": "cascade",
           "onUpdate": "no action"
-        },
-        "mastery_awards_institution_origin_fk": {
-          "name": "mastery_awards_institution_origin_fk",
-          "tableFrom": "mastery_awards",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -22171,10 +21521,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "mastery_awards_institution_origin_ck": {
-          "name": "mastery_awards_institution_origin_ck",
-          "value": "(\n      (\"members\".\"mastery_awards\".\"account_id\" is not null and \"members\".\"mastery_awards\".\"institution_profile_id\" is null and \"members\".\"mastery_awards\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"mastery_awards\".\"audience\"='kids' and \"members\".\"mastery_awards\".\"account_id\" is null and\n        \"members\".\"mastery_awards\".\"institution_profile_id\"=\"members\".\"mastery_awards\".\"user_id\" and \"members\".\"mastery_awards\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        },
         "mastery_award_level_check": {
           "name": "mastery_award_level_check",
           "value": "\"members\".\"mastery_awards\".\"level\" between 1 and 3"
@@ -22288,23 +21634,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when account_id is null then user_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -22498,32 +21828,11 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "mastery_submissions_institution_origin_fk": {
-          "name": "mastery_submissions_institution_origin_fk",
-          "tableFrom": "mastery_submissions",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "mastery_submissions_institution_origin_ck": {
-          "name": "mastery_submissions_institution_origin_ck",
-          "value": "(\n      (\"members\".\"mastery_submissions\".\"account_id\" is not null and \"members\".\"mastery_submissions\".\"institution_profile_id\" is null and \"members\".\"mastery_submissions\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"mastery_submissions\".\"audience\"='kids' and \"members\".\"mastery_submissions\".\"account_id\" is null and\n        \"members\".\"mastery_submissions\".\"institution_profile_id\"=\"members\".\"mastery_submissions\".\"user_id\" and \"members\".\"mastery_submissions\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        },
         "mastery_submission_level_check": {
           "name": "mastery_submission_level_check",
           "value": "\"members\".\"mastery_submissions\".\"level\" between 1 and 3"
@@ -22772,23 +22081,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when account_id is null then user_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -22846,33 +22139,11 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "morada_houses_institution_origin_fk": {
-          "name": "morada_houses_institution_origin_fk",
-          "tableFrom": "morada_houses",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "morada_houses_institution_origin_ck": {
-          "name": "morada_houses_institution_origin_ck",
-          "value": "(\n      (\"members\".\"morada_houses\".\"account_id\" is not null and \"members\".\"morada_houses\".\"institution_profile_id\" is null and \"members\".\"morada_houses\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"morada_houses\".\"audience\"='kids' and \"members\".\"morada_houses\".\"account_id\" is null and\n        \"members\".\"morada_houses\".\"institution_profile_id\"=\"members\".\"morada_houses\".\"user_id\" and \"members\".\"morada_houses\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.numbered_creation_intents": {
@@ -22895,17 +22166,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
+          "notNull": true
         },
         "auth_created_at": {
           "name": "auth_created_at",
@@ -23018,13 +22279,13 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at"
           ],
           "onDelete": "no action",
@@ -23135,13 +22396,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": true
-        },
-        "share_journey_completions_with_school": {
-          "name": "share_journey_completions_with_school",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
         },
         "updated_by": {
           "name": "updated_by",
@@ -25860,23 +25114,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "institution_profile_id": {
-          "name": "institution_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "as": "case when account_id is null then user_id else null end",
-            "type": "stored"
-          }
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "audience": {
           "name": "audience",
@@ -25928,33 +25166,11 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "room_state_institution_origin_fk": {
-          "name": "room_state_institution_origin_fk",
-          "tableFrom": "room_state",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "institution_profile_id",
-            "institution_origin_sha256"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "room_state_institution_origin_ck": {
-          "name": "room_state_institution_origin_ck",
-          "value": "(\n      (\"members\".\"room_state\".\"account_id\" is not null and \"members\".\"room_state\".\"institution_profile_id\" is null and \"members\".\"room_state\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"room_state\".\"audience\"='kids' and \"members\".\"room_state\".\"account_id\" is null and\n        \"members\".\"room_state\".\"institution_profile_id\"=\"members\".\"room_state\".\"user_id\" and \"members\".\"room_state\".\"institution_origin_sha256\" is not null)\n    ) is true"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.scholarship_award_notes": {
@@ -28550,7 +27766,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "block_id": {
           "name": "block_id",
@@ -28667,10 +27883,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "studio_lesson_bindings_adult_creator_ck": {
-          "name": "studio_lesson_bindings_adult_creator_ck",
-          "value": "\"members\".\"studio_lesson_bindings\".\"subject_kind\"<>'adult_account' or \"members\".\"studio_lesson_bindings\".\"account_id\" is not null"
-        },
         "studio_lesson_bindings_subject_kind_check": {
           "name": "studio_lesson_bindings_subject_kind_check",
           "value": "\"members\".\"studio_lesson_bindings\".\"subject_kind\" in ('learner_profile', 'adult_account')"
@@ -29133,35 +28345,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "storage_origin_key": {
-          "name": "storage_origin_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "generated": {
-            "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')",
-            "type": "stored"
-          }
-        },
-        "origin_institution_id": {
-          "name": "origin_institution_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "origin_registration_id": {
-          "name": "origin_registration_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "auth_created_at": {
           "name": "auth_created_at",
@@ -29246,13 +28430,13 @@
           "columnsFrom": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at"
           ],
           "columnsTo": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at"
           ],
           "onDelete": "restrict",
@@ -29289,24 +28473,6 @@
           ],
           "onDelete": "restrict",
           "onUpdate": "restrict"
-        },
-        "subject_domain_origins_institution_fk": {
-          "name": "subject_domain_origins_institution_fk",
-          "tableFrom": "subject_domain_origins",
-          "tableTo": "canonical_learner_profiles",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_id",
-            "institution_origin_sha256",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "profile_id",
-            "institution_origin_sha256",
-            "origin_auth_created_at"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -29315,7 +28481,7 @@
           "columns": [
             "subject_kind",
             "subject_id",
-            "storage_origin_key",
+            "creator_account_snapshot_id",
             "auth_created_at",
             "domain"
           ]
@@ -29345,10 +28511,6 @@
       },
       "policies": {},
       "checkConstraints": {
-        "subject_domain_origins_institution_ck": {
-          "name": "subject_domain_origins_institution_ck",
-          "value": "(\n      (\"members\".\"subject_domain_origins\".\"creator_account_snapshot_id\" is not null and \"members\".\"subject_domain_origins\".\"origin_institution_id\" is null and \"members\".\"subject_domain_origins\".\"origin_registration_id\" is null and \"members\".\"subject_domain_origins\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"subject_domain_origins\".\"subject_kind\"='learner_profile' and \"members\".\"subject_domain_origins\".\"creator_account_snapshot_id\" is null and \"members\".\"subject_domain_origins\".\"origin_kind\"='empty_initialization'\n        and \"members\".\"subject_domain_origins\".\"origin_institution_id\" is not null and \"members\".\"subject_domain_origins\".\"origin_registration_id\" is not null\n        and \"members\".\"subject_domain_origins\".\"institution_origin_sha256\"=encode(sha256(convert_to(concat_ws(chr(10),'institution-learning-origin-v1',\"members\".\"subject_domain_origins\".\"origin_institution_id\"::text,\"members\".\"subject_domain_origins\".\"origin_registration_id\"::text,to_char(\"members\".\"subject_domain_origins\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')),'UTF8')),'hex'))\n    ) is true"
-        },
         "subject_domain_origins_kind_ck": {
           "name": "subject_domain_origins_kind_ck",
           "value": "\"members\".\"subject_domain_origins\".\"subject_kind\" in ('adult_account','learner_profile') and\n    (\"members\".\"subject_domain_origins\".\"subject_kind\"<>'adult_account' or \"members\".\"subject_domain_origins\".\"creator_account_snapshot_id\"=\"members\".\"subject_domain_origins\".\"subject_id\")"
@@ -29363,15 +28525,15 @@
         },
         "subject_domain_origins_proof_ck": {
           "name": "subject_domain_origins_proof_ck",
-          "value": "(\n    (\"members\".\"subject_domain_origins\".\"origin_kind\"='empty_initialization' and \"members\".\"subject_domain_origins\".\"source_kind\" in ('current_learning_actor','school_learning_scope_v1','guardian_subject_context_v1','learner_materialization_v2','own_parent_learning_v1','own_parent_lesson_creation_v1')\n      and \"members\".\"subject_domain_origins\".\"review_receipt_ref\" is null and \"members\".\"subject_domain_origins\".\"review_receipt_hash\" is null and \"members\".\"subject_domain_origins\".\"review_disposition\" is null)\n    or (\"members\".\"subject_domain_origins\".\"origin_kind\"='historical_review' and \"members\".\"subject_domain_origins\".\"source_kind\"='subject_generation_review_v1'\n      and \"members\".\"subject_domain_origins\".\"review_receipt_ref\" is not null and \"members\".\"subject_domain_origins\".\"review_receipt_hash\" is not null and \"members\".\"subject_domain_origins\".\"review_disposition\"='confirmed_for_generation')\n  ) is true"
+          "value": "(\n    (\"members\".\"subject_domain_origins\".\"origin_kind\"='empty_initialization' and \"members\".\"subject_domain_origins\".\"source_kind\" in ('current_learning_actor','guardian_subject_context_v1','learner_materialization_v2','own_parent_learning_v1','own_parent_lesson_creation_v1')\n      and \"members\".\"subject_domain_origins\".\"review_receipt_ref\" is null and \"members\".\"subject_domain_origins\".\"review_receipt_hash\" is null and \"members\".\"subject_domain_origins\".\"review_disposition\" is null)\n    or (\"members\".\"subject_domain_origins\".\"origin_kind\"='historical_review' and \"members\".\"subject_domain_origins\".\"source_kind\"='subject_generation_review_v1'\n      and \"members\".\"subject_domain_origins\".\"review_receipt_ref\" is not null and \"members\".\"subject_domain_origins\".\"review_receipt_hash\" is not null and \"members\".\"subject_domain_origins\".\"review_disposition\"='confirmed_for_generation')\n  ) is true"
         },
         "subject_domain_origins_purpose_ck": {
           "name": "subject_domain_origins_purpose_ck",
-          "value": "(\"members\".\"subject_domain_origins\".\"source_kind\"<>'guardian_subject_context_v1' or \"members\".\"subject_domain_origins\".\"domain\"='parent_controls')\n    and (\"members\".\"subject_domain_origins\".\"source_kind\"<>'school_learning_scope_v1' or \"members\".\"subject_domain_origins\".\"subject_kind\"='learner_profile')\n    and (\"members\".\"subject_domain_origins\".\"source_kind\"<>'learner_materialization_v2' or \"members\".\"subject_domain_origins\".\"subject_kind\"='learner_profile')\n    and (\"members\".\"subject_domain_origins\".\"source_kind\"<>'own_parent_learning_v1' or (\"members\".\"subject_domain_origins\".\"subject_kind\"='adult_account' and \"members\".\"subject_domain_origins\".\"domain\" in ('curriculum','learning','certificates','gamification')))\n    and (\"members\".\"subject_domain_origins\".\"source_kind\"<>'own_parent_lesson_creation_v1' or (\"members\".\"subject_domain_origins\".\"subject_kind\"='adult_account' and \"members\".\"subject_domain_origins\".\"domain\"='creations'))"
+          "value": "(\"members\".\"subject_domain_origins\".\"source_kind\"<>'guardian_subject_context_v1' or \"members\".\"subject_domain_origins\".\"domain\"='parent_controls')\n    and (\"members\".\"subject_domain_origins\".\"source_kind\"<>'learner_materialization_v2' or \"members\".\"subject_domain_origins\".\"subject_kind\"='learner_profile')\n    and (\"members\".\"subject_domain_origins\".\"source_kind\"<>'own_parent_learning_v1' or (\"members\".\"subject_domain_origins\".\"subject_kind\"='adult_account' and \"members\".\"subject_domain_origins\".\"domain\" in ('curriculum','learning','certificates','gamification')))\n    and (\"members\".\"subject_domain_origins\".\"source_kind\"<>'own_parent_lesson_creation_v1' or (\"members\".\"subject_domain_origins\".\"subject_kind\"='adult_account' and \"members\".\"subject_domain_origins\".\"domain\"='creations'))"
         },
         "subject_domain_origins_hash_ck": {
           "name": "subject_domain_origins_hash_ck",
-          "value": "\"members\".\"subject_domain_origins\".\"source_frame_sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_origins\".\"domain_snapshot_hash\" ~ '^[0-9a-f]{64}$'\n    and \"members\".\"subject_domain_origins\".\"origin_hash\"=encode(sha256(convert_to(concat_ws(chr(10),'subject-domain-origin-v1', \"members\".\"subject_domain_origins\".\"receipt_ref\"::text, \"members\".\"subject_domain_origins\".\"subject_kind\", \"members\".\"subject_domain_origins\".\"subject_id\"::text, case when \"members\".\"subject_domain_origins\".\"creator_account_snapshot_id\" is null then 'institution:' || \"members\".\"subject_domain_origins\".\"origin_institution_id\"::text || ':' || \"members\".\"subject_domain_origins\".\"origin_registration_id\"::text else \"members\".\"subject_domain_origins\".\"creator_account_snapshot_id\"::text end, to_char(\"members\".\"subject_domain_origins\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"'), \"members\".\"subject_domain_origins\".\"domain\", \"members\".\"subject_domain_origins\".\"origin_kind\", \"members\".\"subject_domain_origins\".\"source_kind\", \"members\".\"subject_domain_origins\".\"source_frame_sha256\", \"members\".\"subject_domain_origins\".\"domain_snapshot_hash\", coalesce(\"members\".\"subject_domain_origins\".\"review_receipt_ref\"::text,'-'), coalesce(\"members\".\"subject_domain_origins\".\"review_receipt_hash\",'-'), coalesce(\"members\".\"subject_domain_origins\".\"review_disposition\",'-'), to_char(\"members\".\"subject_domain_origins\".\"accepted_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')),'UTF8')),'hex')"
+          "value": "\"members\".\"subject_domain_origins\".\"source_frame_sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_origins\".\"domain_snapshot_hash\" ~ '^[0-9a-f]{64}$'\n    and \"members\".\"subject_domain_origins\".\"origin_hash\"=encode(sha256(convert_to(concat_ws(chr(10),'subject-domain-origin-v1', \"members\".\"subject_domain_origins\".\"receipt_ref\"::text, \"members\".\"subject_domain_origins\".\"subject_kind\", \"members\".\"subject_domain_origins\".\"subject_id\"::text, \"members\".\"subject_domain_origins\".\"creator_account_snapshot_id\"::text, to_char(\"members\".\"subject_domain_origins\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"'), \"members\".\"subject_domain_origins\".\"domain\", \"members\".\"subject_domain_origins\".\"origin_kind\", \"members\".\"subject_domain_origins\".\"source_kind\", \"members\".\"subject_domain_origins\".\"source_frame_sha256\", \"members\".\"subject_domain_origins\".\"domain_snapshot_hash\", coalesce(\"members\".\"subject_domain_origins\".\"review_receipt_ref\"::text,'-'), coalesce(\"members\".\"subject_domain_origins\".\"review_receipt_hash\",'-'), coalesce(\"members\".\"subject_domain_origins\".\"review_disposition\",'-'), to_char(\"members\".\"subject_domain_origins\".\"accepted_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')),'UTF8')),'hex')"
         }
       },
       "isRLSEnabled": false

@@ -20,7 +20,7 @@ import type { SchoolStudent } from './school-student.service'
 
 /**
  * Lote K (Sistema Zero Escola): a tentativa da escola na atividade da Biblioteca Escolar, pelo
- * tablet (sessão do crachá, perfil sem conta). O gravador que faltava desde o E5 (Members 0260):
+ * tablet (sessão do crachá, perfil sem conta). O gravador que faltava desde o E5 (Members 0270, antes 0260):
  *
  * 1. o serviço das escolas confirma quem recebeu (a matrícula ATIVA do perfil na escola da sessão,
  *    o `recipientId` e a revisão PRESA de quando o aluno recebeu);

@@ -2,14 +2,15 @@
  * Full migration/upgrade tests still replay the entire journal, including all foreign keys. */
 export async function studioMigrationTableStatements(tables: readonly string[]) {
   // A tabela nasce na 0135; a Jornada única acrescenta o dono qualificado e o CHECK dos dois tipos
-  // (0241 e 0244) e a chave com o tipo (0253 e 0255, J2b-1 e J2b-2). Em ordem, filtradas pelas tabelas pedidas.
+  // (0241 e 0244) e a chave com o tipo (0253 e 0265, J2b-1 e J2b-2; a 0265 era a 0255 antes da
+  // junção com a staging remota). Em ordem, filtradas pelas tabelas pedidas.
   const sources = await Promise.all(
     [
       '0135_freezing_madripoor.sql',
       '0241_lesson_fact_subject_kind_expand.sql',
       '0244_lesson_fact_subject_kind_checks.sql',
       '0253_lesson_fact_subject_keys.sql',
-      '0255_lesson_fact_subject_contract.sql',
+      '0265_lesson_fact_subject_contract.sql',
     ].map((file) =>
       Bun.file(
         new URL(`../../src/infrastructure/persistence/drizzle/migrations/${file}`, import.meta.url),
@@ -28,7 +29,7 @@ export async function studioMigrationTableStatements(tables: readonly string[]) 
           sql.startsWith(`CREATE TABLE ${target} `) ||
           sql.startsWith(`ALTER TABLE ${target} `) ||
           (/^CREATE (?:UNIQUE )?INDEX /.test(sql) && sql.includes(` ON ${target} `)) ||
-          // O contrato da J2b-2 (0255) tira índices; o DROP cita só o índice, com o prefixo da tabela.
+          // O contrato da J2b-2 (0265) tira índices; o DROP cita só o índice, com o prefixo da tabela.
           sql.startsWith(`DROP INDEX "members"."${table}_`)
         )
       }),
