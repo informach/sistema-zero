@@ -10,6 +10,7 @@ if (!('AsyncLocalStorage' in globalThis)) Object.assign(globalThis, { AsyncLocal
 
 const { cleanup } = await import('@testing-library/react')
 const { afterEach } = await import('bun:test')
+const { resetPageSessionIdForTests } = await import('@sistemazero/member-shell/lib/session-fetch')
 afterEach(cleanup)
 
 /**
@@ -58,6 +59,9 @@ afterEach(() => {
   // O palpite e o rascunho de uma cena guardados por um teste não podem abrir a cena do seguinte.
   localStorage.clear()
   sessionStorage.clear()
+  // A prova da sessão que o `sessionFetch` guarda na primeira leitura da meta `sz-session` também é
+  // do documento: a de um teste não pode assinar os pedidos do seguinte (run 47655861472).
+  resetPageSessionIdForTests()
 })
 
 /**

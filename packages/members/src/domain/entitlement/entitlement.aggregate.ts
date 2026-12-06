@@ -88,14 +88,19 @@ export class EntitlementAggregate {
    * leem apenas `accessType`/`expiresAt`, mas o snapshot é preenchido com valores
    * neutros REAIS (sem cast) para o agregado permanecer íntegro.
    */
-  static virtualAllCourses(userId: string, now: Date): EntitlementAggregate {
+  static virtualAllCourses(
+    userId: string,
+    now: Date,
+    audience: 'adult' | 'kids' = 'adult',
+  ): EntitlementAggregate {
+    const accessType = audience === 'kids' ? 'all_kids_courses' : 'all_courses'
     return new EntitlementAggregate({
       id: 'virtual-all-courses',
       version: 0,
       userId,
       productId: 'virtual',
       productKind: 'internal',
-      accessType: 'all_courses',
+      accessType,
       courseRef: null,
       offerId: null,
       snapshot: {
@@ -105,7 +110,7 @@ export class EntitlementAggregate {
         sku: 'virtual',
         name: 'Acesso interno (equipe)',
         kind: 'internal',
-        accessType: 'all_courses',
+        accessType,
         courseRef: null,
         fulfillment: null,
         resolvedAt: now.toISOString(),

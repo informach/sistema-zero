@@ -754,10 +754,8 @@ export class ActivityAttemptService {
   ) {
     const objects = this.deps.objects
     // F2: com as licenças ligadas, o commit leva a licença emitida no pedido da chave.
-    // Um `parse` por esquema: com o esquema escolhido no argumento, o tipo da saída virava `{}`.
-    const command = objects
-      ? parse(CommitAttemptProjectWithPermitSchema, raw)
-      : parse(CommitAttemptProjectCommandSchema, raw)
+    const withPermit = objects ? parse(CommitAttemptProjectWithPermitSchema, raw) : null
+    const command = withPermit ?? parse(CommitAttemptProjectCommandSchema, raw)
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     this.projectStep(attempt, stepId)
@@ -765,7 +763,9 @@ export class ActivityAttemptService {
     await this.allowed(learner, attempt.libraryId, 'edit', attempt.id)
     const owner = this.ownerOf(attempt)
     const ownerId = ownerIdOf(owner)
-    const permit = 'permit' in command ? (command.permit ?? null) : null
+    // A licença tipada pela própria régua (já validada no esquema do comando): pelo esquema estendido
+    // o tipo inferido da licença virava `{}` no typecheck.
+    const permit = withPermit?.permit ? AttemptObjectPermitSchema.parse(withPermit.permit) : null
     if (objects && !permit) throw new ValidationError('Projeto inválido.')
     if (
       permit &&
