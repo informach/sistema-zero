@@ -12,6 +12,11 @@ on:
       - packages/core/src/learning/project-execution.ts
       - packages/core/src/learning/execution-observation.ts
   workflow_dispatch:
+    inputs:
+      diagnostic:
+        description: 'Uma amostra por cenário para identificar fases; não é aceite de desempenho'
+        type: boolean
+        default: false
 concurrency:
   group: runtime-performance-${{ github.ref }}
   cancel-in-progress: true
@@ -32,6 +37,17 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run --cwd packages/studio-runtime typecheck
       - run: bun run --cwd packages/studio check:scene3d-runtime
+      - name: Gerar e conferir os contratos exatos da candidata
+        run: |
+          bun run --cwd packages/studio-runtime gen:validation-profile
+          bun run --cwd packages/studio-runtime check:validation-profile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-generated-contracts-${{ github.sha }}
+          path: |
+            packages/studio-runtime/runtime/validation-profile.json
+            packages/studio-runtime/runtime/*.generated.mjs
+          retention-days: 3
       - working-directory: packages/studio-runtime
         run: |
           bun run build:image
@@ -106,7 +122,7 @@ jobs:
         run: |
           export STUDIO_PERFORMANCE_IMAGE="$(cat .cache/runtime-image/image-id.txt)"
           export STUDIO_BASELINE_IMAGE="$(cat .cache/runtime-image/baseline-image-id.txt)"
-          bun packages/studio-runtime/tests/jardim-performance-image.ts '${{ matrix.scenario }}' '${{ matrix.samples }}'
+          bun packages/studio-runtime/tests/jardim-performance-image.ts '${{ matrix.scenario }}' '${{ inputs.diagnostic && 1 || matrix.samples }}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

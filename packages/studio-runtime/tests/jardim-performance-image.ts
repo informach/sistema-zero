@@ -45,7 +45,7 @@ for (let sample = 0; sample < count; sample++) {
   const ordered = sample % 2 === 0 ? pair : [pair[1], pair[0]]
   const runs = paired ? ordered : ([['candidate', image]] as const)
   for (const [policy, activeImage] of runs) {
-    for (const file of ['check-result.json', 'memory-peak.txt'])
+    for (const file of ['check-result.json', 'memory-peak.txt', 'check-timings.json'])
       await rm(resolve(directory, file), { force: true })
     const started = performance.now()
     const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
@@ -61,6 +61,7 @@ for (let sample = 0; sample < count; sample++) {
         '4',
         '--memory',
         '3g',
+        ...(policy === 'candidate' ? ['--env', 'SZ_CHECK_TIMINGS=1'] : []),
         '--mount',
         `type=bind,src=${directory},dst=/workspace`,
         '--workdir',
@@ -80,6 +81,44 @@ for (let sample = 0; sample < count; sample++) {
     ])
     assert.equal(exit, 0, stdout + stderr)
     const output = JSON.parse(await readFile(resolve(directory, 'check-result.json'), 'utf8'))
+    const timings: unknown =
+      policy === 'candidate'
+        ? JSON.parse(await readFile(resolve(directory, 'check-timings.json'), 'utf8'))
+        : undefined
+    if (policy === 'candidate') {
+      assert(Array.isArray(timings) && timings.length > 0 && timings.length <= 1000)
+      assert(
+        timings.every(
+          (row) =>
+            row &&
+            typeof row === 'object' &&
+            Object.keys(row).every((key) => ['stage', 'index', 'elapsedMs'].includes(key)) &&
+            [
+              'browser-start',
+              'browser-close',
+              'objective',
+              'context',
+              'page-load',
+              'probe',
+              'ready',
+              'models-ready',
+              'actions',
+              'observe',
+              'context-close',
+            ].includes(row.stage) &&
+            Number.isSafeInteger(row.index) &&
+            row.index >= 0 &&
+            row.index < options.objectives.length &&
+            Number.isFinite(row.elapsedMs) &&
+            row.elapsedMs >= 0,
+        ),
+        'Host phase diagnostics must be bounded and contain no learner content',
+      )
+      assert.equal(
+        timings.filter((row) => row.stage === 'objective').length,
+        options.objectives.length,
+      )
+    }
     const memoryPeakBytes = Number(await readFile(resolve(directory, 'memory-peak.txt'), 'utf8'))
     assert(
       Number.isSafeInteger(memoryPeakBytes) &&
@@ -113,6 +152,7 @@ for (let sample = 0; sample < count; sample++) {
       pairOrder: runs.map(([name]) => name),
       elapsedMs: Math.round(performance.now() - started),
       memoryPeakBytes,
+      ...(timings ? { timings } : {}),
       verdicts,
     }
     samples.push(result)

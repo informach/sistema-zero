@@ -22,6 +22,18 @@ import { waitForModels } from './check-models-ready.mjs'
 import { createExecutionObservationCodec } from './execution-observation.generated.mjs'
 
 const root = process.cwd()
+// Host-side diagnostics contain stage/index/duration only. They never enter the
+// learner realm, observation payload, cache key or pedagogical decision.
+const timings = process.env.SZ_CHECK_TIMINGS === '1' ? [] : undefined
+async function measure(stage, index, operation) {
+  if (!timings) return operation()
+  const started = performance.now()
+  try {
+    return await operation()
+  } finally {
+    timings.push({ stage, index, elapsedMs: performance.now() - started })
+  }
+}
 const options = JSON.parse(await fs.readFile(path.join(root, 'check-options.json'), 'utf8'))
 const { mode, scope, objectives } = options
 const origin = 'https://studio-game.invalid'
@@ -111,11 +123,15 @@ try {
   // Launch serially: if a later launch fails, finally owns every completed launch.
   for (let worker = 0; worker < processCount; worker++) {
     browsers.push(
-      await chromium.launch({
-        headless: true,
-        timeout: 15_000,
-        ...(process.env.SZ_CHECK_CHROMIUM ? { executablePath: process.env.SZ_CHECK_CHROMIUM } : {}),
-      }),
+      await measure('browser-start', worker, () =>
+        chromium.launch({
+          headless: true,
+          timeout: 15_000,
+          ...(process.env.SZ_CHECK_CHROMIUM
+            ? { executablePath: process.env.SZ_CHECK_CHROMIUM }
+            : {}),
+        }),
+      ),
     )
   }
   const queue = objectives.map((objective, index) => ({ objective, index }))
@@ -127,10 +143,8 @@ try {
       for (;;) {
         const next = queue.shift()
         if (!next) return
-        results[next.index] = await runObjective(
-          next.objective,
-          next.index,
-          browsers[isolated3d ? worker : 0],
+        results[next.index] = await measure('objective', next.index, () =>
+          runObjective(next.objective, next.index, browsers[isolated3d ? worker : 0]),
         ).catch((error) => ({
           id: next.objective.id,
           type: next.objective.rule.type,
@@ -148,26 +162,33 @@ try {
   console.error(`STUDIO_CHECK_FAILED: ${String(error?.message ?? error).slice(0, 4000)}`)
   process.exitCode = 1
 } finally {
-  await Promise.all(browsers.map((browser) => browser.close().catch(() => undefined)))
+  await Promise.all(
+    browsers.map((browser, index) =>
+      measure('browser-close', index, () => browser.close().catch(() => undefined)),
+    ),
+  )
   clearTimeout(deadline)
+  if (timings) await fs.writeFile(path.join(root, 'check-timings.json'), JSON.stringify(timings))
 }
 
 async function runObjective(objective, index, browser) {
-  const context = await browser.newContext({
-    viewport: { width: 1024, height: 640 },
-    // Keep CSS geometry, camera and keyboard behavior; rasterize fewer pixels
-    // for software WebGL. No learner state or game timing is modified.
-    // Classrooms inspect state, not a screenshot: retain CSS geometry and native
-    // simulation clocks while rasterizing fewer software-WebGL pixels. Authoring
-    // screenshots and arbitrary Pro renderers retain their existing density.
-    deviceScaleFactor: renders3d
-      ? mode === 'classic' && options.screenshots !== true
-        ? 0.15
-        : 0.5
-      : 1,
-    acceptDownloads: false,
-    serviceWorkers: 'block',
-  })
+  const context = await measure('context', index, () =>
+    browser.newContext({
+      viewport: { width: 1024, height: 640 },
+      // Keep CSS geometry, camera and keyboard behavior; rasterize fewer pixels
+      // for software WebGL. No learner state or game timing is modified.
+      // Classrooms inspect state, not a screenshot: retain CSS geometry and native
+      // simulation clocks while rasterizing fewer software-WebGL pixels. Authoring
+      // screenshots and arbitrary Pro renderers retain their existing density.
+      deviceScaleFactor: renders3d
+        ? mode === 'classic' && options.screenshots !== true
+          ? 0.15
+          : 0.5
+        : 1,
+      acceptDownloads: false,
+      serviceWorkers: 'block',
+    }),
+  )
   try {
     await context.routeWebSocket('**/*', (socket) => socket.close())
     await context.route('**/*', async (route) => {
@@ -235,9 +256,11 @@ async function runObjective(objective, index, browser) {
     context.on('page', (popup) => {
       if (popup !== page) void popup.close()
     })
-    await page.goto(`${origin}/index.html`, { waitUntil: 'load', timeout: 15_000 })
-    const probe = await openProbe(page)
-    await startGame(page, probe)
+    await measure('page-load', index, () =>
+      page.goto(`${origin}/index.html`, { waitUntil: 'load', timeout: 15_000 }),
+    )
+    const probe = await measure('probe', index, () => openProbe(page))
+    await measure('ready', index, () => startGame(page, probe, index))
     const rule = objective.rule
     if (rule.type === 'behavior' && rule.observation?.type === 'idleBeforeAction') {
       if (mode !== 'classic') throw new Error('Movimento observado exige o Jogo 2D clássico.')
@@ -245,7 +268,7 @@ async function runObjective(objective, index, browser) {
         probe,
         { scope, target: rule.expect.target, idleMs: rule.observation.idleMs },
         (ms) => page.waitForTimeout(ms),
-        () => runSteps(page, rule.steps, probe),
+        () => measure('actions', index, () => runSteps(page, rule.steps, probe)),
       )
       const screenshot = await shoot(page, index)
       return { id: objective.id, type: rule.type, ...outcome, screenshot, errors }
@@ -264,25 +287,33 @@ async function runObjective(objective, index, browser) {
       return { id: objective.id, type: rule.type, ...outcome, errors }
     }
     if (rule.type === 'script') {
-      await runSteps(page, rule.steps, probe)
+      await measure('actions', index, () => runSteps(page, rule.steps, probe))
       const outcome = await runScriptRule(probe, rule.code, lines)
       const screenshot = await shoot(page, index)
       return { id: objective.id, type: rule.type, ...outcome, screenshot, errors }
     }
-    const initial = await readTarget(probe, rule.expect.target, lines)
+    const initial = await measure('observe', index, () =>
+      readTarget(probe, rule.expect.target, lines),
+    )
     const checkpoints = await Promise.all(
       (rule.checkpoints ?? []).map(async (point) => ({
-        initial: await readTarget(probe, point.expect.target, lines),
+        initial: await measure('observe', index, () =>
+          readTarget(probe, point.expect.target, lines),
+        ),
       })),
     )
     const capture = async (afterStep) => {
       for (const [i, point] of (rule.checkpoints ?? []).entries())
         if (point.afterStep === afterStep)
-          checkpoints[i].final = await readTarget(probe, point.expect.target, lines)
+          checkpoints[i].final = await measure('observe', index, () =>
+            readTarget(probe, point.expect.target, lines),
+          )
     }
     await capture(0)
-    await runSteps(page, rule.steps, probe, capture)
-    const final = await readTarget(probe, rule.expect.target, lines)
+    await measure('actions', index, () => runSteps(page, rule.steps, probe, capture))
+    const final = await measure('observe', index, () =>
+      readTarget(probe, rule.expect.target, lines),
+    )
     const screenshot = await shoot(page, index)
     return {
       id: objective.id,
@@ -294,11 +325,11 @@ async function runObjective(objective, index, browser) {
       errors,
     }
   } finally {
-    await context.close().catch(() => undefined)
+    await measure('context-close', index, () => context.close().catch(() => undefined))
   }
 }
 
-async function startGame(page, probe) {
+async function startGame(page, probe, index) {
   // Os kits Pro abrem numa tela de início: o teste aperta "Começar" como a criança faria. Só os
   // kits (o Worker sabe pelo modelo do bloco) esperam: os outros jogos começam no carregamento.
   // A espera pergunta pela sonda (sem o `eval` da página, que o jogo pode ter trocado).
@@ -358,7 +389,7 @@ async function startGame(page, probe) {
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     )
     .catch(() => undefined)
-  await waitForModels(page, probe)
+  await measure('models-ready', index, () => waitForModels(page, probe))
   await page.waitForTimeout(SETTLE_MS)
 }
 
