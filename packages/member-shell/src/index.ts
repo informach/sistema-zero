@@ -30,6 +30,7 @@ import {
 } from './routes/school-lesson-creations'
 import { createSchoolOriginPintaDeliveryRoutes } from './routes/school-origin-pinta-delivery'
 import { createSchoolTabletRoutes } from './routes/school-tablet'
+import { createSchoolWallRoutes } from './routes/school-wall'
 import { createStudioRoutes } from './routes/studio'
 import { createStudioAiReconcileRoutes } from './routes/studio-ai-reconcile'
 import { createStudioBuilderRoutes } from './routes/studio-builder'
@@ -161,6 +162,8 @@ export function createShell(cfg: ShellConfig) {
     ...createSchoolLearningRoutes({ tablet: schoolTablet, gateway }),
     // C2b: a análise da linguagem Python da aula no tablet (só o contexto da aula).
     ...createSchoolPythonLanguageRoutes({ tablet: schoolTablet }),
+    // C4: o mural da escola no tablet (o serviço das escolas decide; o BFF lê e confere os bytes).
+    ...createSchoolWallRoutes({ tablet: schoolTablet, gateway }),
     ...createShellRoutes({
       session,
       gateway,

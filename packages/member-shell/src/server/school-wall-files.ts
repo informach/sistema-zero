@@ -1,0 +1,217 @@
+import 'server-only'
+import { createHash } from 'node:crypto'
+import {
+  creationPartStorageKey,
+  creationStorageKey,
+  studioContentFingerprint,
+} from '@sistemazero/core/creations'
+import { canonicalLearnerLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { StudioSealedManifestSchema } from '@sistemazero/core/creations/studio-sealed-storage'
+import { readVerifiedCreationGzip, UnverifiedGzipContent } from '@sistemazero/core/http/gzip-file'
+import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
+import { admitRegionalProjectAssets } from '@sistemazero/studio/pinta-regional-admission'
+import { z } from 'zod'
+import type { r2GetObjectUgc } from './r2'
+
+/**
+ * C4 (Sistema Zero Escola, S03): abrir o jogo do mural da escola. O serviço das escolas decidiu
+ * quem vê e o Members devolveu a versão confirmada do rascunho da aula (a revisão, as partes e a
+ * geração do autor). Aqui o BFF deriva sozinho os endereços, lê os bytes no servidor (nenhum
+ * endereço assinado vai ao navegador: revogar vale também nos arquivos), monta o projeto e confere a
+ * impressão do conteúdo contra a da versão aprovada. Só jogo de blocos ou JavaScript (o Clássico
+ * roda no navegador); Python e Pro não abrem no mural nesta etapa.
+ */
+
+const LIMITS = { compressedBytes: 24 * 1024 * 1024, jsonBytes: 24 * 1024 * 1024 }
+const hash = z.string().regex(/^[a-f0-9]{64}$/)
+const digest = (value: string) => createHash('sha256').update(value).digest('hex')
+
+export type SchoolWallStorage = { open: typeof r2GetObjectUgc }
+
+/** O jogo guardado não confere com a versão aprovada (ou o arquivo não é o esperado). */
+export class SchoolWallFileInvalidError extends Error {
+  readonly code = 'SCHOOL_WALL_FILE_INVALID'
+  constructor() {
+    super('Não deu para abrir este jogo: ele não confere com a versão aprovada.')
+  }
+}
+
+/** O jogo é de Python, do Pro ou grande demais: não abre no mural nesta etapa. */
+export class SchoolWallProjectUnsupportedError extends Error {
+  readonly code = 'SCHOOL_WALL_ONLY_JAVASCRIPT'
+  constructor() {
+    super('Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.')
+  }
+}
+
+/** O armazenamento não respondeu agora. */
+export class SchoolWallFileUnavailableError extends Error {
+  readonly code = 'SCHOOL_WALL_FILE_UNAVAILABLE'
+  constructor() {
+    super('Não deu para abrir este jogo agora. Tente de novo.')
+  }
+}
+
+/** O que o Members devolve para abrir o jogo (o serviço das escolas repassa como veio). */
+export const SchoolWallDownloadSchema = z.object({
+  profileId: z.uuid(),
+  lessonId: z.uuid(),
+  blockId: z.uuid(),
+  item: z.object({
+    revision: z.number().int().positive(),
+    contentFingerprint: z.string().regex(/^v[12]:[a-f0-9]{64}$/),
+  }),
+  storageRef: z.string().min(1).max(512),
+  parts: z
+    .array(
+      z.strictObject({
+        hash,
+        bytes: z.number().int().positive(),
+        rev: z.number().int().positive(),
+      }),
+    )
+    .max(128),
+  generationCreatedAt: z.string(),
+})
+export type SchoolWallDownload = z.infer<typeof SchoolWallDownloadSchema>
+
+async function readBlob(
+  storage: SchoolWallStorage,
+  key: string,
+  remaining: number,
+  signal: AbortSignal,
+  expectedBytes?: number,
+) {
+  signal.throwIfAborted()
+  const blob = await storage.open(key, signal)
+  if (!blob || blob.contentLength === null || blob.contentLength > LIMITS.compressedBytes)
+    throw new SchoolWallFileInvalidError()
+  if (expectedBytes !== undefined && blob.contentLength !== expectedBytes)
+    throw new SchoolWallFileInvalidError()
+  return readVerifiedCreationGzip(
+    blob,
+    { bytes: blob.contentLength },
+    { compressedBytes: LIMITS.compressedBytes, jsonBytes: remaining },
+    signal,
+  )
+}
+
+/**
+ * Lê e confere o jogo. `expected` (opcional) prende ainda o bloco, a aula, a revisão e a impressão
+ * que a tela recebeu do serviço. Devolve o projeto pronto para o player do Estúdio (JavaScript).
+ */
+export async function readSchoolWallProject(input: {
+  raw: unknown
+  storage: SchoolWallStorage
+  signal: AbortSignal
+  expected?: {
+    profileId?: string
+    lessonId?: string
+    blockId?: string
+    revision?: number
+    contentFingerprint?: string
+  }
+}): Promise<{ project: unknown; revision: number; contentFingerprint: string }> {
+  let download: SchoolWallDownload
+  let main: string
+  let parts: Array<{ hash: string; bytes: number; key: string }>
+  try {
+    download = SchoolWallDownloadSchema.parse(input.raw)
+    const profileId = download.profileId.toLowerCase(),
+      blockId = download.blockId.toLowerCase(),
+      expected = input.expected ?? {}
+    if (
+      (expected.profileId !== undefined && expected.profileId.toLowerCase() !== profileId) ||
+      (expected.lessonId !== undefined &&
+        expected.lessonId.toLowerCase() !== download.lessonId.toLowerCase()) ||
+      (expected.blockId !== undefined && expected.blockId.toLowerCase() !== blockId) ||
+      (expected.revision !== undefined && expected.revision !== download.item.revision) ||
+      (expected.contentFingerprint !== undefined &&
+        expected.contentFingerprint !== download.item.contentFingerprint)
+    )
+      throw new SchoolWallFileInvalidError()
+    // O endereço só sai daqui: o perfil, a geração, o bloco e a revisão.
+    main = canonicalLearnerLessonCreationObjectKey(
+      profileId,
+      download.generationCreatedAt,
+      creationStorageKey(profileId, 'lesson-studio', blockId, download.item.revision, 'kids'),
+    )
+    if (download.storageRef !== main) throw new SchoolWallFileInvalidError()
+    parts = download.parts.map((part) => ({
+      hash: part.hash,
+      bytes: part.bytes,
+      key: canonicalLearnerLessonCreationObjectKey(
+        profileId,
+        download.generationCreatedAt,
+        creationPartStorageKey(profileId, 'lesson-studio', blockId, part.hash, part.rev, 'kids'),
+      ),
+    }))
+  } catch {
+    throw new SchoolWallFileInvalidError()
+  }
+  const signal = AbortSignal.any([input.signal, AbortSignal.timeout(30_000)])
+  try {
+    let remaining = LIMITS.jsonBytes
+    const manifest = await readBlob(input.storage, main, remaining, signal)
+    remaining -= manifest.jsonBytes
+    const document = StudioSealedManifestSchema.parse(JSON.parse(manifest.text))
+    // Só JavaScript (o Clássico e os blocos rodam no navegador); Python e Pro ficam de fora.
+    if ((document.requirements.programmingLanguage ?? 'javascript') !== 'javascript')
+      throw new SchoolWallProjectUnsupportedError()
+    const byHash = new Map(parts.map((part) => [part.hash, part]))
+    if (
+      document.program.id !== download.blockId.toLowerCase() ||
+      document.assets.length !== parts.length ||
+      document.assets.some((partHash) => !byHash.has(partHash))
+    )
+      throw new SchoolWallFileInvalidError()
+    const assets: unknown[] = []
+    for (const partHash of document.assets) {
+      const part = byHash.get(partHash)
+      if (!part) throw new SchoolWallFileInvalidError()
+      const bytes = await readBlob(input.storage, part.key, remaining, signal, part.bytes)
+      remaining -= bytes.jsonBytes
+      if (digest(bytes.text) !== part.hash) throw new SchoolWallFileInvalidError()
+      assets.push(JSON.parse(bytes.text))
+    }
+    const regionalMaterials = await admitRegionalProjectAssets(assets, signal)
+    if (
+      (assets.some(hasRegionalPintaReference) ? 'pinta-region-5' : 'legacy') !==
+      document.requirements.materials
+    )
+      throw new SchoolWallFileInvalidError()
+    const raw = copyStudioProjectJson({ ...document.program, assets })
+    // O documento que o editor não abre inteiro (forma torta, versão nova) é um jogo que não abre.
+    const project = await prepareEditableStudioProject(raw, { regionalMaterials }).catch(() => {
+      throw new SchoolWallFileInvalidError()
+    })
+    if (!project || project.id !== download.blockId.toLowerCase())
+      throw new SchoolWallFileInvalidError()
+    if (
+      (project.kind ?? 'classic') !== 'classic' ||
+      (project.programmingLanguage ?? 'javascript') !== 'javascript'
+    )
+      throw new SchoolWallProjectUnsupportedError()
+    // A impressão do conteúdo é a da versão aprovada: outro jogo nunca abre no lugar dele.
+    if ((await studioContentFingerprint(raw)) !== download.item.contentFingerprint)
+      throw new SchoolWallFileInvalidError()
+    return {
+      project,
+      revision: download.item.revision,
+      contentFingerprint: download.item.contentFingerprint,
+    }
+  } catch (error) {
+    input.signal.throwIfAborted()
+    if (error instanceof SchoolWallProjectUnsupportedError) throw error
+    if (
+      error instanceof SchoolWallFileInvalidError ||
+      error instanceof UnverifiedGzipContent ||
+      error instanceof SyntaxError ||
+      error instanceof z.ZodError
+    )
+      throw new SchoolWallFileInvalidError()
+    throw new SchoolWallFileUnavailableError()
+  }
+}

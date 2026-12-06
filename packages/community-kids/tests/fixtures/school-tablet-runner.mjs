@@ -62,7 +62,7 @@ async function bodyOf(request) {
   return raw ? JSON.parse(raw) : null
 }
 
-/** O BFF falso de sempre; `overrides(path, method)` pode responder antes. */
+/** O BFF falso de sempre; `overrides(path, method, body, search)` pode responder antes. */
 export function schoolTabletApi(posts, overrides = () => null) {
   return async (request, url, send) => {
     const body = request.method === 'GET' ? null : await bodyOf(request)
@@ -72,7 +72,8 @@ export function schoolTabletApi(posts, overrides = () => null) {
       body,
       session: request.headers['x-sz-session'] ?? null,
     })
-    const custom = overrides(url.pathname, request.method, body)
+    // C4: a busca vai junto (o mural lê `?visao=`).
+    const custom = overrides(url.pathname, request.method, body, url.searchParams)
     if (custom) return send(custom.body, custom.status ?? 200)
     if (url.pathname === '/api/escola/tablet')
       return send(
