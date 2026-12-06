@@ -218,8 +218,8 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
   e a distinção entre área pedagógica e escopo léxico.
 - GREEN focal 47675335795: **466 testes**, incluindo os 126 casos de catálogo e seletores, os novos
   casos de nomes/escopos e as regressões de aulas, missões, bibliotecas, persistência e XP.
-  A checagem completa dessa revisão está na rodada 47675335858. A prova adicional de recriação
-  com IDs diferentes está sendo executada junto com as anteriores. Nenhum build ou teste pesado
+  A rodada completa 47675335858 passou. A prova adicional de recriação com IDs diferentes
+  também passou: focal47676098927 e completa47676099459, com467 testes e tipos Core/Studio/Members. Nenhum build ou teste pesado
   foi executado localmente; nenhuma dessas mudanças foi promovida ainda.
 
 ### Limites que ainda impedem encerrar o motor
@@ -232,8 +232,76 @@ não existem no modelo, incluindo variáveis e funções introduzidas pelo aluno
 regra literal e precisam da análise de fluxo e dos novos contratos pedagógicos. Essa lacuna impede
 promover a solução como completa.
 
-Os padrões de blocos já usam o adaptador de referências por ocorrência. Faltam alvos/cenários
-executados, scripts, AST JavaScript completo, evidência Python e funções introduzidas pelo aluno.
+Os padrões de blocos já usam o adaptador de referências por ocorrência. Alvos privados de execução
+que pertencem ao projeto inicial também usam a identidade real do compilador. Faltam papéis que não
+existem no modelo, vínculos semânticos dos scripts, AST JavaScript completo, evidência Python e
+funções introduzidas pelo aluno.
 Também faltam migração dos critérios, autoria/gates, reconciliação das 64 fontes TypeScript e
 materiais locais e desempenho final. A análise de escopos ainda depende dos contratos de blocos;
 não equivale a um analisador geral de JavaScript ou Python.
+
+
+### Alvos de execução e fonte capturada — lote seguinte
+
+- RED47676820392 executou JavaScript nativo e demonstrou a rejeição indevida de dois rótulos
+  distintos que geram a mesma base de identificador. O compilador já reserva sufixos diferentes;
+  o índice não pode fundir rótulos antes dessa alocação. Focal47677219068 passou em469 testes.
+  Um caso de classe homônima na mesma área era recusado pelo schema real e foi substituído por
+  uma classe admitida, em Moldes, com rótulo distinto e base emitida coincidente.
+- `579d7b71ff`: preparação única retorna provas estruturais, critérios privados vinculados e
+  composição final dos resultados. As duas entradas JS do serviço usam os critérios preparados
+  antes de chamar o executor. Funções privadas, raízes de valores/posições, navegação, obstáculos,
+  cliques e checkpoints seguem o vínculo com o modelo. Propriedades, assets, valores esperados,
+  seletores DOM, exports por módulo e textos de scripts permanecem contratos literais.
+- A consulta de identificadores usa a MESMA preparação do compilador, incluindo classes, Canvas,
+  imports e ordenação; não aloca nomes desconhecidos nem avalia o programa. O caso de colisão é
+  conferido executando o JavaScript efetivamente gerado. As 206 provas existentes/ampliadas do
+  gerador também passaram. A preparação comum conserva a guarda de profundidade sem duplicá-la.
+- Uma revisão da Ponte explicitamente mais nova não fornece IR antigo como prova. Se houver
+  arquivo capturado, o identificador vinculado precisa estar visível ao observador desse arquivo.
+  Isso é uma guarda de presença, não prova de equivalência completa entre AST e IR; o analisador
+  de fluxo continua pendente. Documentos do aluno e gabaritos não são reescritos.
+- Falha de vínculo é `PROJECT_CHECK_SYMBOL_UNRESOLVED`, com mensagem sem nomes/gabaritos.
+  RED47678317899 demonstrou retorno400 em aulas Kids/adulto. `55f43b50d7` corrigiu o mapa HTTP
+  e o adaptador do Arquipélago para424. As provas exigem nenhuma execução remota, progresso ou XP
+  quando uma referência conhecida fica inconclusiva. Bibliotecas já distinguem erro técnico de
+  objetivo não cumprido no seu avaliador.
+- GREEN47678488295:707 testes funcionais. GREEN47679268513 e47679358934:713 testes, incluindo
+  seis provas da fronteira dos bundles do servidor, sem Blockly/React/Monaco, além da conferência
+  oficial dos contratos/perfil do runtime. Nenhum teste, build ou compilador pesado rodou localmente.
+- A rodada completa47678489308 aprovou tipos de Core/Members, mas encontrou dois erros de tipos
+  nas fixtures novas de execução do Studio. `a299994880` estreita os testes ao contrato de execução
+  e declara os arquivos/flag da captura, sem alterar o comportamento nem silenciar diagnósticos.
+  A rodada completa47679358036 ainda precisa do resultado final de tipos Studio/Members.
+  Rodadas antigas sabidamente vermelhas foram canceladas; testes funcionais aprovados não são
+  apresentados como substitutos dessa checagem completa.
+
+### Inventário completo das posições de critérios
+
+- `8a509d94e5` amplia o inventário para opções e alternativas completas de campos, padrões aninhados,
+  grupos de clique e todos os obstáculos de navegação. APIs de módulos ficam identificadas como
+  contratos explícitos. O relatório v3 preserva também a regra integral para o confronto posterior.
+- Uma fonte inválida não contribui com objetivos parciais; profundidade excedida falha a leitura,
+  sem produzir uma cobertura de sucesso truncada. Metadados de projetos-exemplo não são contados
+  como critérios de aula. Três testes de ponta a ponta do inventário passaram no GitHub.
+- Inventário47679028361:150 manifestos,1974 objetivos,64 fontes TypeScript indexadas e zero falhas.
+  O total foi preservado; o alcance dos achados aumentou. Há265 contratos de campo NAME em leituras
+  de variável e105 em atribuições, por exemplo. Esses números são ocorrências para revisar,
+  não declarações de que as regras foram migradas ou de que todas exigem grafia indevidamente.
+- Artefato privado preservado em `D:/sz-python-staging-20261206/objectives-inventory-v3/`.
+  Nenhum cadastro ou material de curso foi alterado neste lote.
+
+### Próximo lote e critério de promoção
+
+1. Resolver os papéis introduzidos pelo aluno, que não existem no projeto inicial. Usar provas
+   de fluxo e referências autorais privadas validadas; ambiguidades não viram exigência de grafia.
+2. Completar escopos/fluxo do JavaScript e a evidência nativa Python. Conceitos, funções privadas
+   e vínculos dentro de scripts precisam do mesmo contrato, com controles negativos causais.
+3. Confrontar cada fonte/manifesto/cadastro de todos os status e migrar critérios por CAS, mantendo
+   identidades, permissões, conclusões e recompensas. Autoria e CI precisam impedir a volta da rigidez.
+4. Qualificar a redução de cenários repetidos e prontidão sem compartilhar estado entre provas
+   independentes. A meta de primeira verificação3D permanece não atingida; o diagnóstico está em
+   `docs/qa/2026-12-06-objectives-performance-baseline.md`.
+5. Só então integrar/publicar a solução completa, com matriz e imagem exatas, preservando as outras
+   frentes. Estes lotes continuam na branch de implementação; não foram integrados nem implantados.
+   A correção urgente de acesso da Jornada continua nas stagings local/remota já confirmadas.
