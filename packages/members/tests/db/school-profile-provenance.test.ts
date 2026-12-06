@@ -61,9 +61,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('origem canônica escolar, sem conta s
   const legacyId = randomUUID(),
     legacyCreator = randomUUID()
   beforeAll(async () => {
-    database = await openAccessRightsDatabase(accessRightsDatabaseUrl, async (connection) => {
-      await connection.sql`insert into members.canonical_learner_profiles(profile_id, creator_account_snapshot_id, created_at)
-        values (${legacyId},${legacyCreator},${new Date(base).toISOString()})`
+    // O registro antigo entra antes da 0273, a migration da proveniência escolar que esta prova cobre.
+    database = await openAccessRightsDatabase(accessRightsDatabaseUrl, {
+      beforeTag: '0273_school_profile_provenance',
+      run: async (connection) => {
+        await connection.sql`insert into members.canonical_learner_profiles(profile_id, creator_account_snapshot_id, created_at)
+          values (${legacyId},${legacyCreator},${new Date(base).toISOString()})`
+      },
     })
   }, 60000)
   afterAll(async () => {
