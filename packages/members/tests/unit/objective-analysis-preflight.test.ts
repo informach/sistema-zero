@@ -1,5 +1,8 @@
 import { expect, test } from 'bun:test'
-import { ProjectStructureAnalysisLimitError } from '@sistemazero/core/learning'
+import {
+  ProjectStructureAnalysisLimitError,
+  ProjectSymbolResolutionError,
+} from '@sistemazero/core/learning'
 import { buildApp } from '../helpers'
 
 test('an incomplete structural proof stops before requesting remote execution', async () => {
@@ -86,4 +89,88 @@ test('an ordinary unmet criterion still returns all structural and runtime verdi
     ],
     passed: false,
   })
+})
+
+function model(name: string, include = true) {
+  return {
+    ir: {
+      version: 2,
+      html: [],
+      css: [],
+      extensions: [],
+      behavior: {
+        molds: [],
+        events: [],
+        loops: [],
+        start: include
+          ? [
+              {
+                type: 'funcDecl',
+                __id: 'fn',
+                name,
+                params: [],
+                body: [{ type: 'return', value: { type: 'num', value: 4 } }],
+              },
+            ]
+          : [],
+      },
+    },
+  }
+}
+
+test('the shared service sends the prepared private function binding to the executor', async () => {
+  const names: string[] = []
+  const { sectionProgression } = buildApp({
+    projectExecutor: {
+      async check(input) {
+        for (const objective of input.objectives) {
+          if (objective.rule.type === 'functionReturns') names.push(objective.rule.name)
+        }
+        return {
+          results: input.objectives.map((objective) => ({ id: objective.id, passed: true })),
+        }
+      },
+    },
+  })
+  const result = await sectionProgression.evaluateObjectives({
+    requester: 'synthetic-author',
+    screenshots: false,
+    project: model('responder'),
+    initialProject: model('consultar'),
+    checks: [
+      {
+        id: 'function',
+        rule: { type: 'functionReturns', name: 'consultar', cases: [{ args: [], expected: 4 }] },
+      },
+    ],
+  })
+  expect(names).toEqual(['responder'])
+  expect(result.passed).toBe(true)
+})
+
+test('an unresolved known runtime role is inconclusive before requesting execution', async () => {
+  let requested = 0
+  const { sectionProgression } = buildApp({
+    projectExecutor: {
+      async check() {
+        requested++
+        return { results: [] }
+      },
+    },
+  })
+  await expect(
+    sectionProgression.evaluateObjectives({
+      requester: 'synthetic-author',
+      screenshots: false,
+      project: model('responder', false),
+      initialProject: model('consultar'),
+      checks: [
+        {
+          id: 'function',
+          rule: { type: 'functionReturns', name: 'consultar', cases: [{ args: [], expected: 4 }] },
+        },
+      ],
+    }),
+  ).rejects.toBeInstanceOf(ProjectSymbolResolutionError)
+  expect(requested).toBe(0)
 })

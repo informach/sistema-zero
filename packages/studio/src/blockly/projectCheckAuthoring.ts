@@ -27,6 +27,7 @@ import {
 import { studioProTemplate } from '@sistemazero/core/studio/pro-templates'
 import { bindInitialProjectSymbolNames } from '../check/initialProjectSymbols'
 import {
+  bindExecutionRuleSymbols,
   bindStructureRuleSymbols,
   createBlockSymbolFieldMatcher,
 } from '../check/projectRuleSymbols'
@@ -105,8 +106,11 @@ function structureEvaluation(project: unknown, baseline?: unknown) {
   let symbols: ReturnType<typeof bindInitialProjectSymbolNames> | undefined
   const symbolsFor = () => (symbols ??= bindInitialProjectSymbolNames(project, baseline))
   const fieldMatcher = createBlockSymbolFieldMatcher(readableProject(project), symbolsFor)
-  return (rule: SectionObjectiveRule) =>
-    evaluateStructureWithSymbols(rule, project, baseline, symbolsFor, fieldMatcher)
+  return {
+    evaluate: (rule: SectionObjectiveRule) =>
+      evaluateStructureWithSymbols(rule, project, baseline, symbolsFor, fieldMatcher),
+    bindExecution: (rule: SectionExecutionRule) => bindExecutionRuleSymbols(rule, symbolsFor),
+  }
 }
 
 export function evaluateStudioProjectStructure(
@@ -114,7 +118,7 @@ export function evaluateStudioProjectStructure(
   project: unknown,
   baseline?: unknown,
 ) {
-  return structureEvaluation(project, baseline)(rule)
+  return structureEvaluation(project, baseline).evaluate(rule)
 }
 type ObjectiveCheck = { id: string; rule: SectionObjectiveRule; optional?: true }
 
@@ -123,7 +127,7 @@ export function evaluateStudioSectionProject(
   project: unknown,
   baseline?: unknown,
 ) {
-  const evaluate = structureEvaluation(project, baseline)
+  const { evaluate } = structureEvaluation(project, baseline)
   return checks.map((check) => ({
     checkId: check.id,
     label: check.label,
@@ -140,7 +144,7 @@ export function evaluateStudioSectionObjectives(
   baseline?: unknown,
   executed?: ReadonlyMap<string, boolean>,
 ) {
-  return prepareStudioSectionObjectives(checks, project, baseline)(executed)
+  return prepareStudioSectionObjectives(checks, project, baseline).finish(executed)
 }
 
 /** Prepare the captured source before starting paid execution. Each structural
@@ -152,13 +156,16 @@ export function prepareStudioSectionObjectives(
   project: unknown,
   baseline?: unknown,
 ) {
-  const evaluate = structureEvaluation(project, baseline)
+  const { evaluate, bindExecution } = structureEvaluation(project, baseline)
   const prepared = checks.map((check) => ({
     checkId: check.id,
     passed: isExecutionRule(check.rule) ? undefined : evaluate(check.rule),
     optional: Boolean(check.optional),
   }))
-  return (executed?: ReadonlyMap<string, boolean>) =>
+  const executionChecks = checks.flatMap((check) =>
+    isExecutionRule(check.rule) ? [{ id: check.id, rule: bindExecution(check.rule) }] : [],
+  )
+  const finish = (executed?: ReadonlyMap<string, boolean>) =>
     summarizeSectionObjectives(
       prepared.map((check) => ({
         checkId: check.checkId,
@@ -166,6 +173,7 @@ export function prepareStudioSectionObjectives(
         optional: check.optional,
       })),
     )
+  return { executionChecks, finish }
 }
 
 /** Perfis 3D usam o Three oficial empacotado no executor; não são sprites 2D. */

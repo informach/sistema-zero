@@ -1,4 +1,10 @@
-import type { ProjectBlockFieldMatcher, SectionStructureRule } from '@sistemazero/core/learning'
+import type {
+  ExecutionExpectation,
+  ExecutionStep,
+  ProjectBlockFieldMatcher,
+  SectionExecutionRule,
+  SectionStructureRule,
+} from '@sistemazero/core/learning'
 import { SERVER_BLOCK_CATALOG } from '../blockly/blockCatalog'
 import { createBlockSymbolScopes } from './blockSymbolScopes'
 import type { bindInitialProjectSymbolNames } from './initialProjectSymbols'
@@ -52,5 +58,67 @@ export function createBlockSymbolFieldMatcher(
     return (
       !localAt(block, reference.name) && symbols.currentScope(reference.name) === reference.scope
     )
+  }
+}
+
+/** Bind only compiler-owned private roots. Properties, exports and script text stay literal. */
+export function bindExecutionRuleSymbols(
+  rule: SectionExecutionRule,
+  symbolsFor: () => Symbols,
+): SectionExecutionRule {
+  const path = (value: string) => {
+    const [root, ...properties] = value.split('.')
+    if (!root) return value
+    return [symbolsFor().emittedVariable(root), ...properties].join('.')
+  }
+  const step = (value: ExecutionStep): ExecutionStep => {
+    if (value.action === 'approachSprite' || value.action === 'approachObject3d')
+      return {
+        ...value,
+        actorPath: path(value.actorPath),
+        targetPath: path(value.targetPath),
+        ...(value.avoidPaths ? { avoidPaths: value.avoidPaths.map(path) } : {}),
+      }
+    if (value.action === 'clickTarget' && value.target.kind !== 'lastPoint')
+      return {
+        ...value,
+        target:
+          value.target.kind === 'sprite'
+            ? {
+                ...value.target,
+                path: path(value.target.path),
+                groupPath: path(value.target.groupPath),
+              }
+            : { ...value.target, path: path(value.target.path) },
+      }
+    return value
+  }
+  const expectation = (value: ExecutionExpectation): ExecutionExpectation => {
+    const target = value.target
+    return target.kind === 'value' || target.kind === 'spritePosition'
+      ? { ...value, target: { ...target, path: path(target.path) } }
+      : value
+  }
+  if (rule.type === 'functionReturns')
+    return rule.module
+      ? rule
+      : {
+          ...rule,
+          name: symbolsFor().emittedFunction(rule.name),
+        }
+  const steps = rule.steps.map(step)
+  if (rule.type === 'script') return { ...rule, steps }
+  return {
+    ...rule,
+    steps,
+    expect: expectation(rule.expect),
+    ...(rule.checkpoints
+      ? {
+          checkpoints: rule.checkpoints.map((point) => ({
+            ...point,
+            expect: expectation(point.expect),
+          })),
+        }
+      : {}),
   }
 }

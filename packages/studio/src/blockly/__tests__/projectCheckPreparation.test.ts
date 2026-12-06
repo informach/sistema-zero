@@ -46,7 +46,7 @@ test('prepared results describe the captured source and cannot be overridden by 
     ['variable', false],
     ['function', true],
   ])
-  expect(prepared(executed)).toEqual({
+  expect(prepared.finish(executed)).toEqual({
     results: [
       { checkId: 'variable', passed: true, optional: false },
       { checkId: 'function', passed: true, optional: false },
@@ -64,7 +64,7 @@ test('missing execution stays unfulfilled and cannot turn a structural rejection
   const before = JSON.stringify(source.document)
   const prepared = prepareStudioSectionObjectives(checks(), source.document)
   expect(
-    prepared(
+    prepared.finish(
       new Map([
         ['variable', true],
         ['unrelated', true],

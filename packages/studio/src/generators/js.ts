@@ -324,6 +324,57 @@ function injectedCanvas3DImports(
   return injected
 }
 
+const isImportStatement = (statement: JSStatement): boolean =>
+  statement.type === 'importStar' || statement.type === 'importNamed'
+
+/** The compiler and private objective bindings use exactly the same allocation input. */
+function prepareLegacyStatements(source: JSStatement[]): JSStatement[] {
+  assertJSDepth(source)
+  // O loop de animação ("A cada frame fazer") sempre vai para o nível global,
+  // fora de qualquer bloco: `function frame(){…} frame();`. A chamada precisa do
+  // mesmo escopo da função, então ambos sobem juntos.
+  const hoistedLoops = hoistAnimationLoops(source)
+  // `import * as X` / `import { X }` precisam estar no TOPO do módulo (regra do
+  // JS). Os blocos de import são top-level (na área Ao iniciar); movê-los à
+  // frente garante o código válido mesmo se a criança os arrastar para baixo.
+  const isImport = isImportStatement
+  const injectedImports = injectedCanvas3DImports(hoistedLoops)
+  const imports = [...hoistedLoops.filter(isImport), ...injectedImports]
+  const statements = imports.length
+    ? [...imports, ...hoistedLoops.filter((s) => !isImport(s))]
+    : hoistedLoops
+  return statements
+}
+
+function prepareBehaviorStatements(behavior: BehaviorIR) {
+  const molds = behavior.molds ?? []
+  const ordered = [...molds, ...behavior.start, ...behavior.events, ...behavior.loops]
+  assertJSDepth(ordered)
+  const injectedImports = injectedCanvas3DImports(ordered)
+  const imports = [...ordered.filter(isImportStatement), ...injectedImports]
+  return {
+    molds,
+    ordered,
+    imports,
+    identifierStatements: [
+      ...imports,
+      ...ordered.filter((statement) => !isImportStatement(statement)),
+    ],
+  }
+}
+
+/** No code is evaluated or generated. Unknown labels remain unknown, not new allocations. */
+export function generatedJavaScriptIdentifierLookup(
+  input: { behavior: BehaviorIR } | { statements: JSStatement[] },
+): (name: string) => string | undefined {
+  const statements =
+    'behavior' in input
+      ? prepareBehaviorStatements(input.behavior).identifierStatements
+      : prepareLegacyStatements(input.statements)
+  const identifiers = createPreparedIdentifierScope(statements)
+  return (name) => identifiers.lookup(name)
+}
+
 export function generateJS(opts: GenerateJSOptions): string {
   return generateJSWithMap(opts).code
 }
@@ -340,19 +391,7 @@ export function generateJSWithMap(opts: GenerateJSOptions): GenerateJSWithMapRes
   // Aborta cedo (erro tipado e capturável) numa IR aninhada demais — antes que
   // as recursões abaixo (hoist/escopo/compilação) estourem a pilha do motor.
   assertJSDepth(opts.statements)
-  // O loop de animação ("A cada frame fazer") sempre vai para o nível global,
-  // fora de qualquer bloco: `function frame(){…} frame();`. A chamada precisa do
-  // mesmo escopo da função, então ambos sobem juntos.
-  const hoistedLoops = hoistAnimationLoops(opts.statements)
-  // `import * as X` / `import { X }` precisam estar no TOPO do módulo (regra do
-  // JS). Os blocos de import são top-level (na área Ao iniciar); movê-los à
-  // frente garante o código válido mesmo se a criança os arrastar para baixo.
-  const isImport = (s: JSStatement): boolean => s.type === 'importStar' || s.type === 'importNamed'
-  const injectedImports = injectedCanvas3DImports(hoistedLoops)
-  const imports = [...hoistedLoops.filter(isImport), ...injectedImports]
-  const statements = imports.length
-    ? [...imports, ...hoistedLoops.filter((s) => !isImport(s))]
-    : hoistedLoops
+  const statements = prepareLegacyStatements(opts.statements)
   const identifiers = createPreparedIdentifierScope(statements)
   const canvasImageSources = collectCanvasImageSources(statements)
   const canvasImages =
@@ -365,13 +404,13 @@ export function generateJSWithMap(opts: GenerateJSOptions): GenerateJSWithMapRes
   let physicsLiteInserted = false
   let canvasImagesOpened = false
   for (const stmt of statements) {
-    if (needsPhysicsLite && !physicsLiteInserted && !isImport(stmt)) {
+    if (needsPhysicsLite && !physicsLiteInserted && !isImportStatement(stmt)) {
       const runtime = wrapCanvas3DRuntime(physicsLiteRuntimeSource)
       pieces.push(runtime)
       currentLine += countLines(runtime)
       physicsLiteInserted = true
     }
-    if (canvasImages && !canvasImagesOpened && !isImport(stmt)) {
+    if (canvasImages && !canvasImagesOpened && !isImportStatement(stmt)) {
       const open = canvasImagePreloadOpen(canvasImageSources, canvasImages)
       pieces.push(open)
       currentLine += countLines(open)
@@ -402,15 +441,8 @@ function generateBehaviorJSWithMap(
   lifecycle: ProjectLifecycleTarget | RuntimeLifecycleContract | undefined,
 ): GenerateJSWithMapResult {
   const map = new SourceMapBuilder()
-  const molds = behavior.molds ?? []
-  const ordered = [...molds, ...behavior.start, ...behavior.events, ...behavior.loops]
-  assertJSDepth(ordered)
-
-  const isImport = (statement: JSStatement): boolean =>
-    statement.type === 'importStar' || statement.type === 'importNamed'
-  const injectedImports = injectedCanvas3DImports(ordered)
-
-  const imports = [...ordered.filter(isImport), ...injectedImports]
+  const { molds, ordered, imports, identifierStatements } = prepareBehaviorStatements(behavior)
+  const isImport = isImportStatement
   // 🧩 Meus moldes vem PRIMEIRO e, como as demais, DENTRO do envelope de
   // partida: fora dele os moldes registrados no runtime morreriam no restart e
   // nada aqui enxergaria as variáveis criadas no Ao iniciar. Como o corpo de um
@@ -432,10 +464,7 @@ function generateBehaviorJSWithMap(
     { marker: BEHAVIOR_SECTION_MARKERS.events, statements: behavior.events },
     { marker: BEHAVIOR_SECTION_MARKERS.loops, statements: behavior.loops },
   ]
-  const identifiers = createPreparedIdentifierScope([
-    ...imports,
-    ...ordered.filter((s) => !isImport(s)),
-  ])
+  const identifiers = createPreparedIdentifierScope(identifierStatements)
   const canvasImageSources = collectCanvasImageSources(ordered)
   const canvasImages =
     canvasImageSources.length > 0 ? identifiers.prepareCanvasImageIdentifiers() : undefined

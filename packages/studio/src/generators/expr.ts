@@ -102,6 +102,11 @@ export class IdentifierScope implements IdentifierResolver {
   private readonly nextSuffix = new Map<string, number>()
   private internalCount = 0
 
+  /** Read an already allocated DSL binding without reserving a new identifier. */
+  lookup(name: string): string | undefined {
+    return this.byOriginal.get(name)
+  }
+
   get(name: string): string {
     const existing = this.byOriginal.get(name)
     if (existing) return existing

@@ -2,8 +2,9 @@ import {
   ProjectStructureAnalysisLimitError,
   ProjectSymbolResolutionError,
 } from '@sistemazero/core/learning'
-import { normalizeIdentifier } from '../generators/identifier'
+import { generatedJavaScriptIdentifierLookup } from '../generators/js'
 import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingReferences'
+import { SZIRInputSchema } from '../ir/schema'
 
 type Node = Record<string, unknown>
 type Kind = 'variable' | 'function' | 'class'
@@ -69,6 +70,33 @@ function declarations(project: unknown): Declaration[] {
     }
   }
   return result
+}
+
+/** Parse once, within the same finite analysis budget, before asking the compiler for names. */
+function emittedNames(project: unknown) {
+  if (!record(project) || !record(project.ir)) throw new ProjectSymbolResolutionError()
+  const pending: { value: unknown; depth: number }[] = [{ value: project.ir, depth: 0 }]
+  let remaining = 200_000,
+    chars = 2_000_000
+  while (pending.length) {
+    const entry = pending.pop()
+    if (!entry) continue
+    if (--remaining < 0 || entry.depth > 64) throw new ProjectStructureAnalysisLimitError()
+    if (typeof entry.value === 'string') {
+      chars -= entry.value.length
+      if (chars < 0) throw new ProjectStructureAnalysisLimitError()
+    } else if (typeof entry.value === 'object' && entry.value !== null) {
+      for (const value of Object.values(entry.value)) {
+        if (pending.length >= remaining) throw new ProjectStructureAnalysisLimitError()
+        pending.push({ value, depth: entry.depth + 1 })
+      }
+    }
+  }
+  const parsed = SZIRInputSchema.safeParse(project.ir)
+  if (!parsed.success) throw new ProjectSymbolResolutionError()
+  return generatedJavaScriptIdentifierLookup(
+    parsed.data.version === 2 ? { behavior: parsed.data.behavior } : { statements: parsed.data.js },
+  )
 }
 
 /** Resolve only a declaration whose provenance is unambiguous. No source text,
@@ -188,6 +216,33 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
     const result = referenceFor(name, kind)
     return result.name
   }
+  let originalEmitted: Map<string, Declaration[]> | undefined
+  let currentEmitted: ReturnType<typeof emittedNames> | undefined
+  const emitted = (name: string, kind: 'variable' | 'function') => {
+    if (!original.length) return name
+    if (!originalEmitted) {
+      const lookup = emittedNames(reference)
+      originalEmitted = new Map()
+      for (const declaration of original) {
+        if (declaration.kind === 'class') continue
+        const identifier = lookup(declaration.name)
+        if (!identifier) throw new ProjectSymbolResolutionError()
+        const key = `${declaration.kind}:${identifier}`
+        const entries = originalEmitted.get(key) ?? []
+        entries.push(declaration)
+        originalEmitted.set(key, entries)
+      }
+    }
+    const sources = originalEmitted.get(`${kind}:${name}`) ?? []
+    if (!sources.length) return name // Explicit APIs and bindings absent from the model.
+    if (sources.length !== 1 || !sources[0]) throw new ProjectSymbolResolutionError()
+    const matched = matches.get(sources[0])
+    if (!matched) throw new ProjectSymbolResolutionError()
+    currentEmitted ??= emittedNames(project)
+    const identifier = currentEmitted(matched.name)
+    if (!identifier) throw new ProjectSymbolResolutionError()
+    return identifier
+  }
   return {
     reference: referenceFor,
     currentScope: (name: string): Scope | undefined => {
@@ -197,7 +252,7 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
     },
     variable: (name: string) => resolve(name, 'variable'),
     function: (name: string) => resolve(name, 'function'),
-    emittedVariable: (name: string) => normalizeIdentifier(resolve(name, 'variable')),
-    emittedFunction: (name: string) => normalizeIdentifier(resolve(name, 'function')),
+    emittedVariable: (name: string) => emitted(name, 'variable'),
+    emittedFunction: (name: string) => emitted(name, 'function'),
   }
 }

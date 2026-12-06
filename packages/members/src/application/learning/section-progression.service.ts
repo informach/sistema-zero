@@ -310,13 +310,13 @@ export class SectionProgressionService {
       input.initialProject,
     )
     const executed = await this.runExecution(
-      input.checks,
+      prepared.executionChecks,
       input.project,
       input.initialProject,
       input.requester,
       input.screenshots,
     )
-    const evaluation = prepared(
+    const evaluation = prepared.finish(
       executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
     )
     const details = new Map(executed?.results.map((r) => [r.id, r.detail]) ?? [])
@@ -760,9 +760,9 @@ export class SectionProgressionService {
         initialProject,
       )
       const executed = await owned(() =>
-        this.runExecution(javascriptChecks, capturedProject, initialProject, owner.userId),
+        this.runExecution(prepared.executionChecks, capturedProject, initialProject, owner.userId),
       )
-      evaluation = prepared(
+      evaluation = prepared.finish(
         executed ? new Map(executed.results.map((r) => [r.id, r.passed])) : undefined,
       )
     }
