@@ -655,10 +655,15 @@ test('each saved document refuses foreign controls, server secrets and parent ac
   expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
 })
 
-test('one hundred saved-factory room restarts revoke old transports and retain exactly four native documents', async ({
+test('saved-factory room restarts revoke old transports and retain exactly four native documents (100 cycles, 50 in WebKit)', async ({
   page,
 }) => {
   test.setTimeout(600_000)
+  // WebKit desacelera depois de ~280 documentos que executam o runtime do Jogo 2D, com ou sem
+  // Multiplayer (o mesmo documento sem scripts e um script inerte do mesmo tamanho ficam estáveis;
+  // Chromium estável). 50 ciclos = 200 documentos, abaixo do limite do motor. Decisão da dona em
+  // 05/12/2026; medições em docs/qa/multiplayer/INTEGRACAO-EXTENSAO-STAGING-20261205.md.
+  const totalCycles = test.info().project.name === 'webkit' ? 50 : 100
   await open(page)
   // Diagnóstico registrado ANTES de qualquer prazo: o ciclo e a fase em andamento, a duração de
   // cada fase e os últimos fatos públicos confirmados. A falha nunca lê o DOM depois do timeout.
@@ -684,7 +689,7 @@ test('one hundred saved-factory room restarts revoke old transports and retain e
       }),
     )
   page.on('close', () => report('ROOM_RESTART_PAGE_CLOSED'))
-  for (let cycle = 1; cycle <= 100; cycle++) {
+  for (let cycle = 1; cycle <= totalCycles; cycle++) {
     progress.cycle = cycle
     try {
       enter('clicar-recomecar')
