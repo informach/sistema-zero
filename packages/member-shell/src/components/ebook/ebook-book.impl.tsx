@@ -112,7 +112,12 @@ export default function EbookBookImpl({
         ) : (
           <>
             {/* `flat` = sem tone mapping (ACES lavaria o branco do papel e o contraste do texto). */}
-            <Canvas flat dpr={[1, 2]} camera={{ position: [0, 0.1, 3.1], fov: 40 }}>
+            <Canvas
+              flat
+              frameloop="demand"
+              dpr={[1, 2]}
+              camera={{ position: [0, 0.1, 3.1], fov: 40 }}
+            >
               <ambientLight intensity={AMBIENT_INTENSITY * brightness} />
               <directionalLight
                 position={[1.5, 3, 4]}
