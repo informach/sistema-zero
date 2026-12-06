@@ -11,7 +11,9 @@ import {
   isExecutionRule,
   isFinalProjectSection,
   type ProjectObjectiveResult,
+  ProjectSymbolResolutionError,
   playbackLessonStructure,
+  resolveStudioSectionExamples,
   type SectionProgressView,
   type SectionProjectLiveContext,
   SectionProjectLiveContextSchema,
@@ -301,6 +303,8 @@ export class SectionProgressionService {
     }[]
     project: unknown
     initialProject?: unknown
+    /** Private references selected by the owning server context, never the learner payload. */
+    referenceProjects?: readonly unknown[]
     requester: string
     screenshots: boolean
   }) {
@@ -308,6 +312,7 @@ export class SectionProgressionService {
       input.checks,
       input.project,
       input.initialProject,
+      input.referenceProjects,
     )
     const executed = await this.runExecution(
       prepared.executionChecks,
@@ -339,6 +344,7 @@ export class SectionProgressionService {
     }[]
     project: unknown
     initialProject?: unknown
+    referenceProjects?: readonly unknown[]
     requester: string
   }) {
     // O gabarito precisa ser do mesmo tipo (e do mesmo modelo Pro) que o projeto inicial: a
@@ -754,10 +760,20 @@ export class SectionProgressionService {
       )
     } else {
       const javascriptChecks = checks.filter((check) => check.programmingLanguage !== 'python')
+      const examples =
+        initialWorkspace?.content.kind === 'studio'
+          ? resolveStudioSectionExamples(initialWorkspace.content.projectExamples, section.id)
+          : undefined
+      if (examples?.kind === 'invalid') throw new ProjectSymbolResolutionError()
+      const references =
+        examples?.kind === 'resolved'
+          ? [examples.entry, examples.solution].filter((project) => project !== undefined)
+          : []
       const prepared = prepareStudioSectionObjectives(
         javascriptChecks,
         capturedProject,
         initialProject,
+        references,
       )
       const executed = await owned(() =>
         this.runExecution(prepared.executionChecks, capturedProject, initialProject, owner.userId),
