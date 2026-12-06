@@ -1,0 +1,267 @@
+'use client'
+
+import type { GalleryDeliveryConfig } from '@sistemazero/core/learning'
+import { Button } from '@sistemazero/ui/button'
+import { Dialog } from '@sistemazero/ui/dialog'
+import { Check, Images, Send } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { apiSend } from '../lib/api'
+import type { LessonGalleryWork } from '../lib/lesson-gallery-works'
+import type { LessonBlockView } from '../lib/types'
+import { useLessonCopy } from './lesson-copy-context'
+import { useLessonPlayer } from './lesson-player-context'
+
+/** Um trabalho desta aula na lista: a revisão guardada (`null` = ainda nada guardado). */
+interface WorkChoice extends LessonGalleryWork {
+  name: string
+  revision: number | null
+}
+
+/** Os textos da galeria da aula na escola (o tablet e a casa do perfil que veio da escola). */
+export const LESSON_GALLERY_WORKS_COPY = {
+  instrucaoPinta: 'Escolha os desenhos que você fez nesta aula e envie.',
+  instrucaoEstudio: 'Escolha o projeto que você fez nesta aula e envie.',
+  escolher: 'Escolher nesta aula',
+  janela: 'Meus trabalhos desta aula',
+  vazio: (ferramenta: string) =>
+    `Ainda não há trabalho guardado nesta aula. Faça a parte do ${ferramenta} e volte aqui.`,
+  naoGuardado: 'Ainda não guardado. Termine esta parte para poder escolher.',
+  abrindo: 'Abrindo seus trabalhos…',
+  erroLista: 'Não foi possível abrir seus trabalhos agora. Tente de novo.',
+  atualizar: 'Atualizar lista',
+} as const
+
+/**
+ * D3 (Sistema Zero Escola): a galeria da aula no tablet e em casa do perfil que veio da escola. A
+ * criança escolhe entre os trabalhos DESTA aula: o rascunho guardado de cada editor do Estúdio ou do
+ * Pinta da aula (a nuvem canônica `lessonDrafts`, a mesma do C1 e do C3b), nunca as criações livres.
+ * Antes de listar, os editores abertos guardam o que está na tela. A entrega leva só o bloco e a
+ * revisão de cada trabalho; o servidor confere a aula, o perfil, a revisão e os bytes. Sem o recado
+ * da galeria de casa: na escola, a conversa com a professora é o "Chamar a professora" e os Recados.
+ */
+export function LessonGalleryWorks({
+  block,
+  tool,
+  config,
+  works,
+}: {
+  block: LessonBlockView
+  tool: 'studio' | 'pinta'
+  config: GalleryDeliveryConfig
+  works: readonly LessonGalleryWork[]
+}) {
+  const player = useLessonPlayer()
+  const { galeria, erroDoServidor } = useLessonCopy()
+  const copy = LESSON_GALLERY_WORKS_COPY
+  const [open, setOpen] = useState(false)
+  const [choices, setChoices] = useState<WorkChoice[]>([])
+  const [selected, setSelected] = useState<string[]>([])
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [confirmed, setConfirmed] = useState(false)
+  const busy = useRef(false)
+  const request = useRef<{ key: string; id: string } | null>(null)
+  const submitted =
+    confirmed || (tool === 'studio' ? block.studioState?.submitted : block.pintaState?.submitted)
+  const label = tool === 'pinta' ? 'Pinta' : 'Estúdio'
+  const permitted =
+    player &&
+    (!player.submissionAllowedBlockIds || player.submissionAllowedBlockIds.includes(block.id))
+
+  async function load() {
+    const cloud = player?.lessonDrafts
+    if (busy.current || !player || !cloud) return
+    busy.current = true
+    setLoading(true)
+    setError('')
+    try {
+      // Os editores abertos guardam o que está na tela antes da lista (o servidor só entrega a
+      // revisão confirmada). Se guardar falhar, a lista mostra a última revisão guardada.
+      await cloud.withSavedDrafts(player.lessonId, async () => undefined).catch(() => undefined)
+      const channel = tool === 'studio' ? cloud.studio : cloud.pinta
+      const listed = await Promise.all(
+        works.map(async (work): Promise<WorkChoice> => {
+          const remote = await channel.peek(work.blockId)
+          return {
+            ...work,
+            name: remote?.name ?? work.label,
+            revision: remote ? remote.revision : null,
+          }
+        }),
+      )
+      setChoices(listed)
+      // A escolha que mudou de revisão ou sumiu sai da seleção.
+      setSelected((previous) =>
+        previous.filter((id) => listed.some((item) => item.blockId === id && item.revision)),
+      )
+    } catch (cause) {
+      setError(erroDoServidor(cause, copy.erroLista))
+    } finally {
+      busy.current = false
+      setLoading(false)
+    }
+  }
+
+  async function submit() {
+    if (
+      !player ||
+      !permitted ||
+      busy.current ||
+      selected.length < config.minItems ||
+      selected.length > config.maxItems
+    )
+      return
+    const items = selected.flatMap((id) => {
+      const revision = choices.find((item) => item.blockId === id)?.revision
+      return revision ? [{ itemId: id, revision }] : []
+    })
+    if (items.length !== selected.length) return
+    busy.current = true
+    setSending(true)
+    setError('')
+    const key = JSON.stringify({ items, revision: block.blockRevision })
+    if (request.current?.key !== key) request.current = { key, id: crypto.randomUUID() }
+    try {
+      await apiSend(
+        player.lessonGallery?.url?.(player.lessonId, block.id) ??
+          `/api/members/lessons/${player.lessonId}/blocks/${block.id}/gallery-delivery`,
+        'POST',
+        {
+          requestId: request.current.id,
+          revision: block.blockRevision,
+          items,
+        },
+        { 'x-sz-viewer': player.viewerId ?? '' },
+      )
+      setConfirmed(true)
+      setOpen(false)
+      player.refreshAfterStudio?.()
+      player.refreshAfterLearning?.()
+    } catch (cause) {
+      setError(erroDoServidor(cause, galeria.erro))
+    } finally {
+      busy.current = false
+      setSending(false)
+    }
+  }
+
+  function toggle(choice: WorkChoice) {
+    if (!choice.revision) return
+    setSelected((previous) =>
+      previous.includes(choice.blockId)
+        ? previous.filter((id) => id !== choice.blockId)
+        : config.maxItems === 1
+          ? [choice.blockId]
+          : previous.length < config.maxItems
+            ? [...previous, choice.blockId]
+            : previous,
+    )
+  }
+
+  const instruction = tool === 'pinta' ? copy.instrucaoPinta : copy.instrucaoEstudio
+  const saved = choices.filter((choice) => choice.revision)
+  return (
+    <div className="space-y-4 rounded-2xl border bg-card p-5" data-lesson-gallery-works>
+      {player?.renderInstruction?.(instruction) ?? <p>{instruction}</p>}
+      {submitted && (
+        <p role="status" className="flex items-center gap-2 text-sm">
+          <Check aria-hidden className="size-5" /> {galeria.recebido}
+        </p>
+      )}
+      <Button
+        type="button"
+        disabled={!permitted || !player?.lessonDrafts}
+        onClick={() => {
+          setOpen(true)
+          void load()
+        }}
+      >
+        <Images aria-hidden className="size-5" />{' '}
+        {submitted ? 'Enviar outra versão' : copy.escolher}
+      </Button>
+      <Dialog
+        open={open}
+        onClose={() => {
+          if (!busy.current) setOpen(false)
+        }}
+        title={copy.janela}
+        description={
+          config.maxItems === 1
+            ? 'Escolha um trabalho para enviar.'
+            : `Escolha de ${config.minItems} a ${config.maxItems} trabalhos para enviar.`
+        }
+        className="max-w-3xl"
+        footer={
+          <Button
+            type="button"
+            onClick={submit}
+            disabled={loading || sending || selected.length < config.minItems}
+          >
+            <Send aria-hidden className="size-4" />
+            {sending ? 'Enviando…' : galeria.enviar(selected.length)}
+          </Button>
+        }
+      >
+        <div className="space-y-4">
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={loading || sending}
+              onClick={() => load()}
+            >
+              {copy.atualizar}
+            </Button>
+          </div>
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          {loading && <p role="status">{copy.abrindo}</p>}
+          {!loading && !error && saved.length === 0 && <p>{copy.vazio(label)}</p>}
+          <div className="grid max-h-[45dvh] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2">
+            {choices.map((choice) => {
+              const checked = selected.includes(choice.blockId)
+              const hint = choice.revision
+                ? undefined
+                : `gallery-work-${block.id}-${choice.blockId}`
+              return (
+                <label
+                  key={choice.blockId}
+                  className={`space-y-1 rounded-xl border-2 p-3 ${choice.revision ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'} ${checked ? 'border-primary bg-primary/5' : 'border-border'}`}
+                >
+                  <span className="flex items-start gap-2 text-sm">
+                    <input
+                      type={config.maxItems === 1 ? 'radio' : 'checkbox'}
+                      name={`gallery-works-${block.id}`}
+                      checked={checked}
+                      disabled={
+                        sending ||
+                        loading ||
+                        !choice.revision ||
+                        (!checked && config.maxItems > 1 && selected.length >= config.maxItems)
+                      }
+                      aria-describedby={hint}
+                      onChange={() => toggle(choice)}
+                      className="mt-0.5 size-5 shrink-0 accent-primary"
+                    />
+                    <span className="break-words font-medium">{choice.name}</span>
+                  </span>
+                  <span className="block text-xs text-muted-foreground">{choice.label}</span>
+                  {hint && (
+                    <span id={hint} className="block text-sm text-muted-foreground">
+                      {copy.naoGuardado}
+                    </span>
+                  )}
+                </label>
+              )
+            })}
+          </div>
+        </div>
+      </Dialog>
+    </div>
+  )
+}

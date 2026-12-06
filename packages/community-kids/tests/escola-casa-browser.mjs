@@ -4,6 +4,7 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 import {
   AULA,
   BLOCO_PINTA as BLOCO,
+  BLOCO_GALERIA,
   COURSE_SLUG,
   HOME_LESSON,
   HOME_LESSON_PATH,
@@ -18,9 +19,13 @@ import {
 // conta" não aparece mais na aula. Revisão do C3b: o envio do desenho abriu em casa, do objeto
 // canônico, pelo BFF de casa (`/api/aulas/:aula/entregas/pinta/:bloco`), nunca pela entrega de
 // sempre (`/api/members/lessons/.../pinta-document-delivery`).
+// D3: a galeria da aula escolhe entre os trabalhos DESTA aula (o desenho guardado no bloco do Pinta)
+// e entrega pelo BFF de casa (`/api/aulas/:aula/entregas/galeria/:bloco`), nunca pela galeria de
+// sempre (as criações livres, `/api/members/lessons/.../gallery-delivery`).
 const SESSAO = '44444444-cccc-4444-8444-444444444444'
 const RASCUNHO = `/api/aulas/${AULA}/rascunhos/lesson-pinta/${BLOCO}`
 const ENTREGA = `/api/aulas/${AULA}/entregas/pinta/${BLOCO}`
+const GALERIA = `/api/aulas/${AULA}/entregas/galeria/${BLOCO_GALERIA}`
 const ENVIADO_EM = '2026-12-05T13:00:00.000Z'
 
 async function bodyOf(request) {
@@ -58,6 +63,7 @@ await runKidsComponentBrowser(
             ? {
                 item: {
                   revision,
+                  name: 'Meu farol',
                   formatVersion: 8,
                   syncedAt: new Date().toISOString(),
                   contentFingerprint: fingerprint,
@@ -82,6 +88,7 @@ await runKidsComponentBrowser(
       }
       if (url.pathname === `${RASCUNHO}/confirmar`) return send({ item: { revision } })
       if (url.pathname === ENTREGA) return send({ submittedAt: ENVIADO_EM })
+      if (url.pathname === GALERIA) return send({ submittedAt: ENVIADO_EM })
       if (url.pathname.endsWith('/navigation')) return send({ sectionId: null })
       return send({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
     },
@@ -143,6 +150,29 @@ await runKidsComponentBrowser(
       false,
       'nada vai para a entrega de sempre',
     )
+    // D3: a galeria da aula lista o desenho guardado no bloco do Pinta desta aula e entrega pelo
+    // BFF de casa, só com o bloco e a revisão confirmada.
+    await page.getByRole('button', { name: 'Escolher nesta aula' }).click()
+    const janela = page.getByRole('dialog').filter({ hasText: 'Meus trabalhos desta aula' })
+    await janela.getByText('Meu farol').waitFor({ timeout: 60_000 })
+    await janela.getByRole('radio').first().check()
+    await janela.getByRole('button', { name: 'Enviar (1)' }).click()
+    await page.getByText('Recebido!').waitFor({ timeout: 60_000 })
+    const galeria = posts.find((p) => p.path === GALERIA)
+    assert.ok(galeria, 'a galeria foi entregue pelo BFF de casa do perfil da escola')
+    assert.equal(galeria.method, 'POST')
+    assert.equal(galeria.session, SESSAO)
+    assert.equal(galeria.viewer, PERFIL)
+    assert.equal(galeria.body.revision, 'g'.repeat(32))
+    assert.deepEqual(galeria.body.items, [{ itemId: BLOCO, revision: galeria.revision }])
+    assert.equal(typeof galeria.body.requestId, 'string')
+    assert.equal(
+      posts.some(
+        (p) => p.path.endsWith('/gallery-delivery') || p.path.startsWith('/api/creations'),
+      ),
+      false,
+      'nada vai para a galeria de sempre',
+    )
     // O editor do Pinta é do computador e do tablet (a largura do celular fica fora da prova).
     for (const width of [1440, 1024, 768]) {
       await page.setViewportSize({ width, height: 1000 })
@@ -159,7 +189,7 @@ await runKidsComponentBrowser(
       })
     }
     console.log(
-      'OK: C3b aula de casa do perfil da escola pelo escritor canônico; envio do desenho pelo objeto canônico.',
+      'OK: C3b aula de casa do perfil da escola pelo escritor canônico; envio do desenho e galeria da aula pelo objeto canônico.',
     )
   },
 )
