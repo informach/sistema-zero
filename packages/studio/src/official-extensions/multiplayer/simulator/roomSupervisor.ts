@@ -44,6 +44,11 @@ export function createRoomSupervisor(
   const pending: RoomRequest[] = []
   let active: { request: RoomRequest; cancel(): void } | null = null
   let kernel: { callId: number; limitMs: number; cancel(): void } | null = null
+  const diag = { calls: 0, maxStep: 0, maxSetup: 0, maxWall: 0, wallOver100: 0 }
+  let kernelStartedAt = 0
+  let kernelOperation = ''
+  const diagLog = (label: string, extra: Record<string, unknown> = {}) =>
+    console.log(`${label} ${JSON.stringify({ ...diag, ...extra })}`)
   let ended = false,
     lastId = 0,
     lastKernelId = 0
@@ -98,6 +103,8 @@ export function createRoomSupervisor(
         }
         lastKernelId = message.callId
         const setup = ROOM_KERNEL_SETUP_OPERATIONS.has(message.operation)
+        kernelStartedAt = performance.now()
+        kernelOperation = message.operation
         const entry = {
           callId: message.callId,
           limitMs: setup ? ROOM_SETUP_DEADLINE_MS : MULTIPLAYER_LIMITS_V1.kernelDeadlineMs,
@@ -120,6 +127,18 @@ export function createRoomSupervisor(
           fail('SERVICE_UNAVAILABLE')
           return
         }
+        const wall = performance.now() - kernelStartedAt
+        const isSetup = ROOM_KERNEL_SETUP_OPERATIONS.has(kernelOperation)
+        diag.calls++
+        if (isSetup) diag.maxSetup = Math.max(diag.maxSetup, message.durationMs)
+        else diag.maxStep = Math.max(diag.maxStep, message.durationMs)
+        diag.maxWall = Math.max(diag.maxWall, wall)
+        if (wall > 100) diag.wallOver100++
+        if (message.durationMs > 25 || wall > 50)
+          diagLog('KERNEL_DIAG_SLOW', { operation: kernelOperation, duration: message.durationMs, wall })
+        if (diag.calls % 4000 === 0) diagLog('KERNEL_DIAG_STATS')
+        if (message.durationMs > kernel.limitMs)
+          diagLog('KERNEL_DIAG_OVER', { operation: kernelOperation, duration: message.durationMs })
         if (message.durationMs > kernel.limitMs) {
           fail('RUNTIME_BUDGET_EXCEEDED')
           return
