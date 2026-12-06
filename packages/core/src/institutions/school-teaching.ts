@@ -137,15 +137,19 @@ export interface SchoolFormationView {
  * `false` só quando a aula depende de um caminho que a sessão do crachá não alcança:
  * - o certificado (emitir pede o nome da conta; a borda não abre ao crachá);
  * - o "em breve" (ninguém conclui);
- * - a entrega pela galeria, quando ela é uma entrega obrigatória: a galeria escolhe trabalhos da
- *   ferramenta livre, que o crachá não tem (C2b);
+ * - a entrega pela galeria obrigatória que não tem o que escolher (D3, abaixo);
  * - a parte com ação na plataforma (avatar, tema, quarto) ou com material para baixar (o download
  *   do material não abre ao crachá).
  *
  * C2b: o projeto Python do Estúdio e o desenho do Pinta entregue na aula (do objeto canônico do C1)
  * não fecham mais a conclusão. O Pinta de experimento ou de arte para o Estúdio nunca fecha: só uma
  * entrega obrigatória (`purpose` diferente de `experiment` e listada no critério de uma parte)
- * pode fechar, e só a da galeria ainda fecha.
+ * pode fechar.
+ *
+ * D3: a galeria da aula no tablet escolhe entre os trabalhos DESTA aula (os rascunhos canônicos dos
+ * editores da mesma ferramenta, `schoolLessonGalleryWorks`), nunca as criações livres. A galeria
+ * obrigatória só fecha quando não há como escolher: a aula tem menos editores dessa ferramenta do
+ * que o mínimo da galeria, ou os rascunhos da aula não guardam no tablet (`lessonDrafts: 'closed'`).
  *
  * É o `tabletCompletion` do cartão do professor (A3), da leitura da aula do crachá e do aviso da
  * atividade no tablet (K3).
@@ -194,10 +198,53 @@ export function isSchoolTabletLessonEditor(block: TabletBlock): boolean {
   return Boolean(kind && SCHOOL_TABLET_LESSON_EDITORS.has(kind) && !content?.gallery)
 }
 
+function tabletBlockKind(block: TabletBlock): string | undefined {
+  const content =
+    typeof block.content === 'object' && block.content !== null
+      ? (block.content as { kind?: unknown })
+      : null
+  return typeof content?.kind === 'string' ? content.kind : block.kind
+}
+
+/**
+ * D3 (Sistema Zero Escola): os blocos DESTA aula cujo trabalho a galeria da escola oferece (no
+ * tablet e em casa do perfil que veio da escola): os editores da aula da mesma ferramenta da
+ * galeria (Estúdio ou Pinta), fora da galeria. O trabalho de cada um é o rascunho canônico
+ * confirmado do bloco (C1 no tablet, C3b em casa), nunca uma criação da ferramenta livre. O Molda
+ * não entra: a galeria só recebe Estúdio ou Pinta. A mesma régua serve ao Members (que confere cada
+ * escolha) e ao player (que monta a lista).
+ */
+export function schoolLessonGalleryWorks<Block extends TabletBlock>(
+  blocks: readonly Block[],
+  tool: 'studio' | 'pinta',
+): Block[] {
+  return blocks.filter(
+    (block) => isSchoolTabletLessonEditor(block) && tabletBlockKind(block) === tool,
+  )
+}
+
+/** D3: a galeria tem trabalhos da aula para o mínimo que ela pede. */
+function lessonGalleryReachable(
+  blocks: readonly TabletBlock[],
+  content: { kind?: unknown; gallery?: unknown },
+): boolean {
+  if (content.kind !== 'studio' && content.kind !== 'pinta') return false
+  const gallery =
+    typeof content.gallery === 'object' && content.gallery !== null
+      ? (content.gallery as { minItems?: unknown })
+      : null
+  const minItems =
+    typeof gallery?.minItems === 'number' && Number.isInteger(gallery.minItems)
+      ? Math.max(1, gallery.minItems)
+      : 1
+  return schoolLessonGalleryWorks(blocks, content.kind).length >= minItems
+}
+
 /**
  * `lessonDrafts: 'closed'` (C3): o aluno entrou com o perfil da família (`link_existing`), cuja
  * fonte das criações ainda é a da conta. No tablet o Estúdio, o Pinta e o Molda da aula não guardam
- * nem entregam para esse perfil: a entrega obrigatória de um deles também fecha a conclusão.
+ * nem entregam para esse perfil: a entrega obrigatória de um deles também fecha a conclusão, e a
+ * galeria obrigatória também (não há trabalho da aula guardado para escolher).
  */
 export function schoolTabletCompletion(
   blocks: readonly TabletBlock[],
@@ -209,10 +256,15 @@ export function schoolTabletCompletion(
       typeof block.content === 'object' && block.content !== null
         ? (block.content as { kind?: unknown; gallery?: unknown; purpose?: unknown })
         : null
-    const kind = typeof content?.kind === 'string' ? content.kind : block.kind
+    const kind = tabletBlockKind(block)
     if (kind && SCHOOL_TABLET_CLOSED_BLOCKS.has(kind)) return false
-    // A galeria (Estúdio ou Pinta com `gallery`) segue fechada ao crachá no C2b.
-    if (content?.gallery && requiredDelivery(block, content, sections)) return false
+    // D3: a galeria obrigatória fecha só sem trabalhos da aula para escolher.
+    if (
+      content?.gallery &&
+      requiredDelivery(block, content, sections) &&
+      (options.lessonDrafts === 'closed' || !lessonGalleryReachable(blocks, content))
+    )
+      return false
     if (
       options.lessonDrafts === 'closed' &&
       content &&

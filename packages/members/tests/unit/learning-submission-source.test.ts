@@ -17,7 +17,11 @@ import { isSchoolLearningStorageContext } from '../../src/domain/learning/school
 import { isSchoolOriginLearningStorageContext } from '../../src/domain/learning/school-origin-learning-storage-context'
 import type { LearningSubmissionDeliveryCommand } from '../../src/domain/ports/learning-submission-delivery-repository.port'
 import { assertLearningSubmissionSource } from '../../src/infrastructure/persistence/drizzle/learning-submission-source'
-import { creations, learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  creations,
+  learningCreations,
+  lessonBlocks,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 
 const profileId = randomUUID(),
   creator = randomUUID(),
@@ -182,7 +186,7 @@ describe('fonte da entrega do desenho da aula (revisão do C2b)', () => {
     expect(result.tables[0] === learningCreations).toBe(true)
   })
 
-  test('a galeria segue fechada ao crachá: recusa sem ler nenhuma fonte', async () => {
+  test('D3: a galeria do crachá e a de casa do perfil da escola só leem os editores desta aula e os objetos canônicos, nunca a V1', async () => {
     const gallery = {
       ...pintaDelivery(),
       project: {
@@ -202,8 +206,19 @@ describe('fonte da entrega do desenho da aula (revisão do C2b)', () => {
         ],
       },
     }
-    const result = await lockedTables(badge(familyProfile), gallery)
-    expect(result.conflict).toBe(true)
-    expect(result.tables.length).toBe(0)
+    for (const context of [
+      badge(familyProfile),
+      badge(institutionalProfile),
+      family(institutionalProfile),
+    ]) {
+      const result = await lockedTables(context, gallery)
+      // Nada achado: recusa já nos blocos da aula, sem chegar a nenhuma fonte de criação.
+      expect(result.conflict).toBe(true)
+      expect(result.tables).toEqual([lessonBlocks])
+    }
+    // O perfil criado pela família em casa segue na galeria V1 de sempre.
+    const v1 = await lockedTables(family(familyProfile), gallery)
+    expect(v1.conflict).toBe(true)
+    expect(v1.tables).toEqual([creations])
   })
 })
