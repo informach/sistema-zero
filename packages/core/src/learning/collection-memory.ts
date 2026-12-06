@@ -1,3 +1,5 @@
+import { ProjectStructureAnalysisLimitError } from './project-analysis-limit'
+
 /** Relação estrutural básica; o executor confirma os efeitos reais separadamente. */
 export interface CollectionMemoryRule {
   type: 'collectionMemory'
@@ -52,13 +54,14 @@ const active = (v: unknown): v is Record<string, unknown> =>
  * parâmetro, item de grupo). Um `Se podeAgir` com `podeAgir = falso` para sempre é tão morto quanto
  * um `Se falso`. Código cru desliga a conta.
  */
-function constantBools(b: Record<string, unknown>): ReadonlyMap<string, boolean> | undefined {
+function constantBools(b: Record<string, unknown>): ReadonlyMap<string, boolean> {
   const declared = new Map<string, number>()
   const touched = new Set<string>()
   let raw = false
   let budget = 200_000
   const stack: unknown[] = [b.molds, b.start, b.events, b.loops]
-  while (stack.length && --budget > 0) {
+  while (stack.length) {
+    if (--budget <= 0) throw new ProjectStructureAnalysisLimitError()
     const v = stack.pop()
     if (Array.isArray(v)) {
       for (const item of v) stack.push(item)
@@ -75,7 +78,6 @@ function constantBools(b: Record<string, unknown>): ReadonlyMap<string, boolean>
     for (const value of Object.values(v)) if (typeof value === 'object') stack.push(value)
   }
   const out = new Map<string, boolean>()
-  if (budget <= 0) return undefined
   if (raw || !Array.isArray(b.start)) return out
   for (const s of b.start.filter(active))
     if (
@@ -112,12 +114,9 @@ function withBinding(
 }
 interface BooleanAnalysisBudget {
   remaining: number
-  exhausted: boolean
 }
-function spend(budget: BooleanAnalysisBudget): boolean {
-  if (--budget.remaining > 0) return true
-  budget.exhausted = true
-  return false
+function spend(budget: BooleanAnalysisBudget): void {
+  if (--budget.remaining <= 0) throw new ProjectStructureAnalysisLimitError()
 }
 /** Only the boolean IR fragment, never JavaScript execution or arbitrary predicate evaluation. */
 function booleanCondition(
@@ -126,7 +125,9 @@ function booleanCondition(
   budget: BooleanAnalysisBudget,
   depth = 0,
 ): boolean | undefined {
-  if (!spend(budget) || !record(v) || depth > 8) return undefined
+  spend(budget)
+  if (!record(v)) return undefined
+  if (depth > 8) throw new ProjectStructureAnalysisLimitError()
   if (v.type === 'bool') return typeof v.value === 'boolean' ? v.value : undefined
   if (v.type === 'var' && typeof v.name === 'string') return binding(environment, v.name)
   if (v.type === 'logicalNot') {
@@ -165,7 +166,8 @@ function readsBooleanName(
   budget: BooleanAnalysisBudget,
   depth = 0,
 ): boolean | undefined {
-  if (!spend(budget) || depth > 8) return undefined
+  spend(budget)
+  if (depth > 8) throw new ProjectStructureAnalysisLimitError()
   if (Array.isArray(v)) {
     let unknown = false
     for (const item of v) {
@@ -187,7 +189,7 @@ function readsBooleanName(
   return unknown ? undefined : false
 }
 /** Mutable booleans can vary across events, but must not be mistaken for arbitrary JS values. */
-function mutableBooleanNames(b: Record<string, unknown>): ReadonlySet<string> | undefined {
+function mutableBooleanNames(b: Record<string, unknown>): ReadonlySet<string> {
   const names = new Set<string>()
   if (!Array.isArray(b.start)) return names
   for (const s of b.start.filter(active))
@@ -208,7 +210,8 @@ function mutableBooleanNames(b: Record<string, unknown>): ReadonlySet<string> | 
       (v.type === 'binop' &&
         ['==', '===', '!=', '!==', '<', '<=', '>', '>='].includes(String(v.op))))
   let remaining = 200_000
-  while (stack.length && --remaining > 0) {
+  while (stack.length) {
+    if (--remaining <= 0) throw new ProjectStructureAnalysisLimitError()
     const value = stack.pop()
     if (Array.isArray(value)) {
       for (const child of value) stack.push(child)
@@ -229,7 +232,6 @@ function mutableBooleanNames(b: Record<string, unknown>): ReadonlySet<string> | 
       for (const name of value.params) if (typeof name === 'string') names.delete(name)
     for (const child of Object.values(value)) if (typeof child === 'object') stack.push(child)
   }
-  if (remaining <= 0) return undefined
   for (const [name, count] of declarations) if (count !== 1) names.delete(name)
   return names
 }
@@ -245,7 +247,9 @@ function booleanBranches(
     return { yes: fixed ? [environment] : [], no: fixed ? [] : [environment] }
   const unknown = new Set<string>()
   const supported = (v: unknown, depth = 0): boolean => {
-    if (!spend(budget) || !record(v) || depth > 8) return false
+    spend(budget)
+    if (!record(v)) return false
+    if (depth > 8) throw new ProjectStructureAnalysisLimitError()
     if (v.type === 'bool') return typeof v.value === 'boolean'
     if (v.type === 'var' && typeof v.name === 'string') {
       if (binding(environment, v.name) !== undefined) return true
@@ -261,9 +265,9 @@ function booleanBranches(
       supported(v.right, depth + 1)
     )
   }
-  if (!supported(cond))
-    return budget.exhausted ? undefined : { yes: [environment], no: [environment] }
-  if (unknown.size > 6 || environment.bindings.size + unknown.size > 64) return undefined
+  if (!supported(cond)) return { yes: [environment], no: [environment] }
+  if (unknown.size > 6 || environment.bindings.size + unknown.size > 64)
+    throw new ProjectStructureAnalysisLimitError()
   let environments: BooleanEnvironment[] = [environment]
   for (const name of unknown)
     environments = environments.flatMap((current) => [
@@ -282,13 +286,9 @@ function booleanBranches(
 export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: unknown): boolean {
   if (!record(project) || !record(project.ir) || !record(project.ir.behavior)) return false
   const b = project.ir.behavior
-  if (
-    !Array.isArray(b.start) ||
-    !Array.isArray(b.events) ||
-    b.start.length > 10000 ||
-    b.events.length > 10000
-  )
-    return false
+  if (!Array.isArray(b.start) || !Array.isArray(b.events)) return false
+  if (b.start.length > 10000 || b.events.length > 10000)
+    throw new ProjectStructureAnalysisLimitError()
   const names = b.start
     .filter(active)
     .filter(
@@ -306,7 +306,6 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
         ((s.objVar === rule.actor && s.otherVar === target) ||
           (s.otherVar === rule.actor && s.objVar === target))
   const constants = constantBools(b)
-  if (!constants) return false
   const collected = new Set<string>()
   // A memória pode ser gravada dentro de uma guarda do próprio encontro (26/11/2026, caso real do
   // Jardim Secreto): `Se temRegador = falso` → esconder o regador e `temRegador = verdadeiro`, para
@@ -320,8 +319,7 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
       ? s.type === 'g2d:setImage' && s.spriteVar === rule.destination
       : s.type === 'g3d:modelAnimation' && s.objVar === rule.destination && s.op === 'tocar')
   const booleans = mutableBooleanNames(b)
-  if (!booleans) return false
-  const budget: BooleanAnalysisBudget = { remaining: 200_000, exhausted: false }
+  const budget: BooleanAnalysisBudget = { remaining: 200_000 }
   interface Flow {
     found: boolean
     uncertain: boolean
@@ -332,7 +330,8 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
     let otherwise: unknown = statement.else ?? []
     if (Array.isArray(statement.elseif))
       for (const clause of [...statement.elseif].reverse()) {
-        if (!spend(budget) || !record(clause)) return undefined
+        spend(budget)
+        if (!record(clause)) return undefined
         // biome-ignore lint/suspicious/noThenProperty: SZIR conditional body, not a promise.
         otherwise = [{ type: 'if', cond: clause.cond, then: clause.then, else: otherwise }]
       }
@@ -347,13 +346,15 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
     mode: 'collect' | 'react' | 'seek',
   ): Flow => {
     if (!inputs.length) return { found: false, uncertain: false, environments: [] }
-    if (!Array.isArray(body) || depth > 4 || !spend(budget)) return unknownFlow()
+    if (!Array.isArray(body)) return unknownFlow()
+    if (body.length && depth > 4) throw new ProjectStructureAnalysisLimitError()
+    spend(budget)
     let environments = inputs,
       uncertain = false
     for (const statement of body.filter(active)) {
       const next: BooleanEnvironment[] = []
       for (const environment of environments) {
-        if (!spend(budget)) return unknownFlow()
+        spend(budget)
         if (mode === 'react' && reaction(statement))
           return { found: true, uncertain, environments: [] }
         if (
@@ -374,10 +375,8 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
             uncertain = true
             continue
           }
-          if (!environment.bindings.has(statement.name) && environment.bindings.size >= 64) {
-            uncertain = true
-            continue
-          }
+          if (!environment.bindings.has(statement.name) && environment.bindings.size >= 64)
+            throw new ProjectStructureAnalysisLimitError()
           const value = booleanCondition(statement.value, environment, budget),
             changed = withBinding(environment, statement.name, value)
           next.push(changed)
@@ -424,7 +423,7 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
         uncertain ||= yes.uncertain || no.uncertain
         next.push(...yes.environments, ...no.environments)
       }
-      if (next.length > 64) return unknownFlow()
+      if (next.length > 64) throw new ProjectStructureAnalysisLimitError()
       environments = next
       if (!environments.length) break
     }
@@ -440,24 +439,19 @@ export function evaluatesCollectionMemory(rule: CollectionMemoryRule, project: u
     const success = walk(after ? s.then : otherwise, [afterEnvironment], name, 0, 'react')
     if (!success.found) return false
     const missing = walk(before ? s.then : otherwise, [beforeEnvironment], name, 0, 'react')
-    return !missing.found && !missing.uncertain && !budget.exhausted
+    return !missing.found && !missing.uncertain
   }
   for (const e of b.events.filter(active))
     if (encounter(e, rule.item))
       for (const name of names)
         if (
           walk(e.body, [{ constants, bindings: new Map([[name, false]]) }], name, 0, 'collect')
-            .found &&
-          !budget.exhausted
+            .found
         )
           collected.add(name)
   for (const e of b.events.filter(active))
     if (encounter(e, rule.destination))
       for (const name of collected)
-        if (
-          walk(e.body, [{ constants, bindings: new Map() }], name, 0, 'seek').found &&
-          !budget.exhausted
-        )
-          return true
+        if (walk(e.body, [{ constants, bindings: new Map() }], name, 0, 'seek').found) return true
   return false
 }

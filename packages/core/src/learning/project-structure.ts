@@ -1,6 +1,6 @@
-import { DomainError } from '../errors'
 import { evaluatesChangedGamePosition, evaluatesCollectionMemory } from './collection-memory'
 import { evaluatesGameCausality } from './game-causality'
+import { ProjectStructureAnalysisLimitError } from './project-analysis-limit'
 import { isExecutionRule } from './project-execution'
 import {
   isProjectBlockPattern,
@@ -63,15 +63,7 @@ function literal(node: unknown): unknown {
   return node.fields[key] ?? node.fields.VALUE
 }
 
-/** A bounded reader could not inspect all relevant source; this is never a failed objective. */
-export class ProjectStructureAnalysisLimitError extends DomainError {
-  readonly code = 'PROJECT_CHECK_ANALYSIS_LIMIT'
-  constructor() {
-    super(
-      'Não consegui conferir todo o código deste projeto. Peça ajuda à equipe; nenhum resultado foi guardado.',
-    )
-  }
-}
+export { ProjectStructureAnalysisLimitError } from './project-analysis-limit'
 
 /** Only connected, enabled blocks inside an actual project area count. */
 function matchesBlock(

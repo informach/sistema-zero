@@ -1,4 +1,5 @@
 import { isJavaScriptIdentifier } from '../studio/javascript-identifiers'
+import { ProjectStructureAnalysisLimitError } from './project-analysis-limit'
 
 /**
  * Encontro, lembrança, decisão e recomeço de um jogo 2D AUTORAL, conferidos sem nomes prontos
@@ -69,7 +70,8 @@ type Folded = Value | typeof UNKNOWN
 
 /** O valor de uma expressão com literais e as variáveis de `env`; o resto é desconhecido. */
 function fold(expr: unknown, env: ReadonlyMap<string, Value>, depth = 0): Folded {
-  if (!record(expr) || depth > 16) return UNKNOWN
+  if (!record(expr)) return UNKNOWN
+  if (depth > 16) throw new ProjectStructureAnalysisLimitError()
   switch (expr.type) {
     case 'bool':
       return typeof expr.value === 'boolean' ? expr.value : UNKNOWN
@@ -200,10 +202,14 @@ function walkLive(
   while (stack.length) {
     const { list, depth } = stack.pop() as { list: unknown[]; depth: number }
     for (const s of list) {
-      if (!active(s) || --budget.left < 0) continue
+      if (!active(s)) continue
+      if (--budget.left < 0) throw new ProjectStructureAnalysisLimitError()
       visit(s)
-      if (depth < MAX_DEPTH)
-        for (const child of liveChildren(s, env)) stack.push({ list: child, depth: depth + 1 })
+      for (const child of liveChildren(s, env)) {
+        if (!child.length) continue
+        if (depth >= MAX_DEPTH) throw new ProjectStructureAnalysisLimitError()
+        stack.push({ list: child, depth: depth + 1 })
+      }
     }
   }
 }
@@ -231,7 +237,7 @@ const withoutIds = (body: unknown) =>
   JSON.stringify(body, (key, value) => (key === '__id' ? undefined : value))
 
 function references(expr: unknown, out: Set<string>, depth = 0) {
-  if (depth > 16) return
+  if (depth > 16) throw new ProjectStructureAnalysisLimitError()
   if (Array.isArray(expr)) for (const item of expr) references(item, out, depth + 1)
   else if (record(expr)) {
     if (expr.type === 'var' && typeof expr.name === 'string') out.add(expr.name)
@@ -281,7 +287,8 @@ function constantsOf(b: Behavior): Env {
   let raw = false
   let budget = MAX_NODES
   const stack: unknown[] = [all]
-  while (stack.length && --budget > 0) {
+  while (stack.length) {
+    if (--budget <= 0) throw new ProjectStructureAnalysisLimitError()
     const v = stack.pop()
     if (Array.isArray(v)) {
       for (const item of v) stack.push(item)
