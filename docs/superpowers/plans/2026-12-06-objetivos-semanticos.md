@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 06/12, lote de conceitos e autoria
+## Estado atual — 06/12, fontes JavaScript e proteção do observador
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -24,10 +24,10 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Entrega | Situação comprovada | O que ainda impede encerrar |
 |---|---|---|
 | Inventário |150 manifestos,1974 objetivos,64 fontes TS e zero falhas no inventário v3 | Confronto final com todos os cadastros/status e conteúdo local das outras frentes |
-| Papéis privados JS | Grafo declarativo, identidades reais do compilador e candidatos de entrada/solução qualificados | Fluxo geral, aliases e programas que só oferecem AST |
+| Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Referências de missões/variantes por revisão e evidência Python |
-| Autoria e conceitos deste lote | Completo47691076506 aprovado na fonte `2295396085`:794 testes funcionais,4 PostgreSQL,3 inventário e quatro pacotes tipados | Fluxo geral/AST, demais destinos e critérios ainda impedem promoção do motor |
+| Autoria, fonte e observador | Completo47704047900 aprovado na fonte `53c0e4e5ec`:892 testes funcionais,4 PostgreSQL,3 inventário, quatro pacotes tipados e Chromium remoto | Imagem Linux em qualificação; Python semântico, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
 | Integração/publicação | Não executadas para este motor | Python nativo, contratos de scripts, migração, matriz e imagem exatas |
 
@@ -511,8 +511,98 @@ Nenhuma alteração do pacote foi promovida ou integrada em staging por causa de
 
 ### Continuidade após o lote qualificado
 
-Próxima implementação: evidência nativa Python e fluxo semântico dos programas que só oferecem
-AST, sem reaproveitar o IR antigo. Incluir declarações em `rawJS`: a ausência de um candidato no
-índice de IR não é prova geral de ausência na fonte. Fechar aliases/fluxo, scripts e os provedores
+O lote seguinte abaixo implementa a leitura da fonte capturada e de `rawJS`, sem reaproveitar
+IR explicitamente antigo. A evidência nativa Python permanece pendente. Fechar aliases/fluxo, scripts e os provedores
 privados dos demais destinos antes de migrar os critérios. Os gates de conteúdo/CAS, matriz do
 runtime e desempenho continuam valendo; o novo motor permanece sem integração/deploy.
+
+
+### Fonte JavaScript capturada, aliases e escopos do observador
+
+- RED47696912055 reproduziu a divergência entre o índice léxico e o leitor executável:
+  `var` dentro de um bloco pertence ao escopo da partida/programa, mas não era observado.
+  O observador agora consulta o mesmo índice nativo de vínculos. `let` de bloco e variáveis
+  locais de outra função continuam fora do escopo observável da partida.
+- RED47697421238 isolou12 casos de resolução da fonte. O cache por preparação usa o
+  `script.js` capturado; usa o gerador oficial somente quando esse arquivo não existe.
+  Ponte explicitamente mais nova que o IR continua tecnicamente inconclusiva.
+- O mesmo resolvedor aceita papéis presentes somente na fonte/`rawJS`, declarações por
+  desestruturação e funções nomeadas/expressões/setas. Identidades léxicas normalizam
+  parâmetros e referências privadas; propriedades de APIs, assets e valores literais são
+  preservados. A assinatura apenas escolhe candidatos: valores incorretos e comportamento
+  incorreto continuam reprovando na execução. Não há substituição textual no projeto.
+- RED47699923609 mostrou duplicação de papéis entre entrada/solução sem IDs. O vínculo agora
+  une assinaturas exatas apenas quando os snapshots autorais são disjuntos; duas declarações
+  parecidas no mesmo projeto permanecem distintas. Todas as origens tipadas dos aliases são
+  retidas. Mais de um candidato possível continua sendo falha técnica, inclusive se um deles
+  usa a grafia original do autor.
+- Conceitos com projeto inicial somente em fonte preservam a contagem de base; renomear
+  uma declaração existente ou criar uma sombra local não concede o conceito novamente.
+- As regressões com documento real usam `prepareClassicCheckDocument`, decodificam o
+  script efetivamente emitido e executam a guarda de loop oficial junto do código conhecido
+  da fixture, com controles positivo/negativo. A primeira rodada do harness omitiu a guarda;
+  a correção foi no harness, sem remover a guarda da aplicação.
+
+Qualificação completa [47702781197](https://github.com/informach/sistema-zero/actions/runs/47702781197),
+fonte `4f1650db30`:813 testes funcionais,4 PostgreSQL real,3 inventário, tipos
+Core/Studio/Members/Admin, fronteira de servidor e perfil então vigente aprovados.
+A falha anterior de tipos47701140827 foi corrigida por validação do nó retornado pelo
+parser, sem coerção de tipo. Esse resultado não qualifica automaticamente as mudanças
+adicionais do observador abaixo.
+
+### Observador independente dos nomes do aluno — matriz funcional qualificada
+
+RED47702915357 reproduziu colisões com nomes legais `Object`, `Array` e `globalThis`.
+O bootstrap do leitor passa a ser um script confiável separado, autorizado pelo hash da
+CSP e executado antes de qualquer HTML/código de aluno. O código instrumentado registra
+somente closures no nonce privado; não acrescenta wrapper, import, eval ou declarações
+que alterem os escopos do programa. O caminho de servidor, a fábrica do editor, a aba
+Meus testes e as fixtures de navegador usam esse contrato único. A fábrica exige o nonce.
+O leitor preserva sua proteção contra troca, cópias da lista de nomes e precedência da
+partida mais recente; o índice de nomes deixa de deduplicar com buscas quadráticas.
+
+A prova Chromium47703277908 revelou mais duas causas:
+
+1. As funções de observação por CDP ainda resolviam globais no ambiente léxico do aluno.
+   O executor captura apenas globais da plataforma antes do primeiro script e fornece-os
+   como vínculos léxicos privados às sondas por CDP, inclusive às de alvos. Não recebe
+   soluções/gabaritos nem modifica o estado observado. Probes do mundo isolado continuam
+   isoladas; cada objetivo mantém página/contexto próprios.
+2. A montagem da prévia escolhia módulo por uma expressão de início de linha. Um `export`
+   depois de outra instrução era executado como script clássico. A classificação usa o
+   parser nativo, distinguindo ESM real de comentários/strings e de `import()` dinâmico.
+
+Essas correções estão na fonte `27c5df47e1`; o perfil `53c0e4e5ec` foi produzido no
+GitHub pelo ensaio [47703899618](https://github.com/informach/sistema-zero/actions/runs/47703899618).
+Os cinco módulos gerados permaneceram byte a byte iguais; o fingerprint atualizado é
+`7518e2b91d6327e63db7141980f27126d64673b23f652ea50fe45a51203e39bc`.
+A nova matriz explícita inclui Chromium real sob CSP: nomes padrão usados pelo aluno em
+script clássico/módulo, leitura correta e controle de valor incorreto, além dos contratos
+existentes de teclas, script, função, código hostil e Jogo2D. Não admitir skips por falta
+silenciosa de Chromium; o workflow confere o binário antes da suite.
+
+A rodada completa [47704047900](https://github.com/informach/sistema-zero/actions/runs/47704047900),
+fonte `53c0e4e5ecebf5c1296ca82bf7f3e7853d605ad7`, foi aprovada:892 testes funcionais,4 PostgreSQL
+real,3 inventário, tipos Core/Studio/Members/Admin, fronteira de servidor e perfil vigente.
+O job de observador acrescenta2 contratos em contexto nativo,6 testes com Chromium real sob
+CSP e1 invólucro de CDP que exige7 casos nativos passados sem cancelamento/skip. As contagens
+são separadas para não contar os7 casos internos novamente como7 testes Bun.
+
+A primeira imagem Linux47704186730 detectou uma falha de empacotamento: o novo módulo
+`check-probe-globals.mjs` não estava na lista COPY do Dockerfile. O arquivo foi incluído em
+`da13e57617`. O gerador oficial de perfil agora confere toda a árvore de imports ESM relativos
+contra a lista de módulos copiados; um teste remove intencionalmente essa dependência e exige
+rejeição antes do build. Não executar entrypoints para descobrir os imports.
+
+Os contratos foram regerados remotamente em47705129291; os cinco módulos gerados continuam
+idênticos. O perfil corrigido0fefa3133e é
+`5569348fe2a05e9bb6e84db40551d8555310bae9b8674ddd3a8066db56d16ea0`.
+A qualificação completa47705262430 acrescenta tipos do studio-runtime e seus testes à matriz
+anterior, incluindo a declaração ESM do helper nativo. Nova imagem Linux:47705265852.
+Registrar os resultados reais antes de fechar a qualificação da imagem.
+Não publicar o consumidor com o executor antigo: a alteração nas sondas exige imagem exata
+qualificada e coordenada com o consumidor antes de qualquer promoção do motor.
+
+Python nativo, scripts/aliases gerais, provedores privados dos demais destinos, migração
+CAS de todos os critérios e alvo de15s continuam abertos. Nenhum curso, projeto, progresso,
+XP ou banco staging/produção foi alterado neste lote. Não integrar este motor parcialmente.

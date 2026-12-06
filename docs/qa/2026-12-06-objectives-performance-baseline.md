@@ -158,3 +158,44 @@ nem o tamanho total do Estúdio. O ensaio mede bytes de código e compressão; n
 de abertura, parse no dispositivo da criança, uso de CPU, fila de hospedagem ou o alvo de15s.
 Portanto, ele evita uma regressão de peso neste componente, mas não declara resolvida a
 lentidão da plataforma nem substitui a matriz remota do executor.
+
+
+## Ampliação para papéis na fonte JavaScript
+
+Ensaio [47702387479](https://github.com/informach/sistema-zero/actions/runs/47702387479),
+fonte `9934bb4f2e`, mesmas dependências/Bun/Node/referência e contrato da tabela anterior.
+
+| Versão | Bytes minificados | Bytes gzip | Bytes Brotli |
+|---|---:|---:|---:|
+| Referência58af7ce9b5 |2.843.302 |683.554 |505.483 |
+| Papéis da fonte9934bb4f2e |2.863.524 |690.225 |511.166 |
+
+Acréscimo de6.671 bytes gzip (0,98%) e5.683 Brotli (1,12%) sobre a referência.
+SHA256 da candidata `f6659eb18939b9eefe387c21fe23f7b31d4c6c98b3b5880fd3f4385dc4ca836e`;
+JSON privado em `D:/sz-python-staging-20261206/objectives-bundle-source-roles/` e no artefato.
+Não é bundle de página/Estúdio inteiro, não mede carregamento/latência e não demonstra que
+as verificações3D atendem15s. O workflow agora observa todos os módulos do verificador.
+
+O lote também separa a inicialização confiável do leitor de variáveis do código do aluno.
+Com isso, a instrumentação da guarda de loops não atravessa os laços internos desse leitor;
+a guarda continua cobrindo o programa do aluno. Isso é uma alteração de organização/custo,
+não uma alegação de ganho medido. O executor acrescenta captura inicial de globais de sonda,
+com novo perfil gerado remotamente; imagem e medições precisam usar esse perfil exato.
+Os tempos da baseline anterior não foram reaproveitados como prova desta nova versão.
+
+
+## Regressão do observador após a separação do bootstrap
+
+Matriz [47704047900](https://github.com/informach/sistema-zero/actions/runs/47704047900),
+fonte `53c0e4e5ec`, aprovada:892 testes funcionais,4 PostgreSQL,3 inventário,
+tipos Core/Studio/Members/Admin e gates de fronteira/perfil. O job nativo acrescenta2 testes
+de globais capturados,6 testes Chromium reais sob CSP e1 harness que exige7 casos CDP
+aprovados, sem skips. Cobre nomes padrão da linguagem usados pelo aluno, módulos com
+export na mesma linha, controles de resultado incorreto, eval/then/innerText hostis,
+funções, teclas e Jogo2D. As provas de colisão falharam antes da correção nos ensaios
+47702915357 e47703277908; não são apenas testes que já eram verdes.
+
+As sondas capturam os vínculos de globais da plataforma antes dos scripts de aluno e
+continuam por CDP; não passam a usar eval/then do jogo. Preparação, cenários, relógios,
+isolamento entre objetivos e respostas esperadas permanecem sob autoridade do host.
+Esses testes comprovam correção funcional; não medem ganho de latência ou a meta de15s.
