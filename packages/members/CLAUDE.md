@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/members
 
+## O aceite conjunto da Escola (06/12/2026, lote C5)
+
+`tests/db/school-acceptance.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`, banco novo) encadeia num
+banco só, com os MESMOS ids, as composições de produção do aluno da escola: a vaga real do E6
+(`SchoolAccessService` + `SchoolSeatAccess`), o rascunho do tablet (C1), o player do crachá (C2),
+o Python (C2b), a admissão do resgate (C3), os rascunhos em casa (C3b) e a fonte do mural (C4). O
+Auth (a fonte do crachá por sessão e a sessão do perfil em casa) é dublê rotulado; os bytes são do
+BFF. ⚠️ Na aula sem estrutura (layout legado) o quiz é a parte seguinte à do Estúdio: responder
+antes da entrega dá `SECTION_LOCKED`. ⚠️ Duas reservas na mesma base: uma vence, a outra recebe o
+conflito, e a revisão confirmada pode pular um número (a reserva abandonada gasta o dela). Detalhes:
+`docs/implantacao/escola/README.md`, seção C5.
+
 ## A fonte do jogo do mural da escola (06/12/2026, lote C4)
 
 `SchoolWallSourceService` (`application/school-access/school-wall-source.service.ts`) atesta a fonte
@@ -237,9 +249,9 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E6).
   `applyAccessSourceInTransaction`). ⚠️ Fonte revogada não volta: a biblioteca tirada e o professor
   que sai NÃO revogam (revisão nova); só o contrato encerrado revoga.
 - **Rotas:** `PUT /members/internal/school-access/{contracts/:contractId,seats,staff}` (só o
-  consumidor `institutions`); `/members/school-student/lessons/:lessonId[/position|/complete]` (só a
-  sessão do crachá, `resolveSchoolStudent`, o ÚNICO lugar que aceita o contexto `school`);
-  `GET|PUT /members/admin/lessons/:id/curriculum-refs` (BNCC).
+  consumidor `institutions`); `GET|PUT /members/admin/lessons/:id/curriculum-refs` (BNCC). As três
+  rotas da aula do E6 (`/members/school-student/lessons/:lessonId[/position|/complete]`) saíram no
+  C2: o crachá usa o player comum pelo despacho nativo (ver as seções C1 a C5 acima).
 - **Professor:** `CheckAccessService` aceita a licença só com `session.app === 'escola'`, vínculo de
   equipe e `schoolStaffInstitutionIds` (de `resolveCourseSession`). Entitlement virtual
   `virtualSchoolStaff` (não persiste). Revisão: antes da conversão (J5) a licença só abre o curso com

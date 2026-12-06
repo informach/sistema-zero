@@ -1,5 +1,12 @@
 # Continuidade da Escola — passagem para outra frente
 
+> **Estado atual (06/12, depois do C5):** a frente Escola fechou os cinco itens de "Trabalho
+> restante" (C1 a C5, abaixo), na staging **local**. O aceite conjunto está nas provas por pacote
+> (seção C5 de `docs/implantacao/escola/README.md`, com a tabela do que é real e do que é dublê).
+> O tablet e o mural da escola **não estão no ar**: falta o CI da junção, a implantação na ordem do
+> C4 e a conferência na staging. O que segue contido, com o motivo, está na mesma seção C5. As
+> frases de 05/12 abaixo ("não está concluída") são histórico.
+
 ## Escopo do encerramento
 
 Em 05/12, Helena pediu encerrar o lote técnico em andamento, atualizar a documentação,
@@ -268,6 +275,22 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    funcionalidade já disponível às crianças.
    - **C2:** o gravador E6 antigo já saiu (não há mais o que retirar dele no C5). As contenções que
      ficam estão nos limites do C2.
+   - **C5 (frente Escola, 06/12):** fechado o aceite conjunto. Members
+     `tests/db/school-acceptance.test.ts` (PostgreSQL real, um banco, os mesmos ids): criar, salvar,
+     reabrir noutra sessão, quiz, concluir, resgatar e continuar em casa, em JavaScript e em Python,
+     com a vaga real do E6, a troca de aluno no tablet, a licença e a sessão vencidas, a origem
+     divergente, a concorrência, as regressões Família/adulto e a fonte do mural mudando com a
+     edição de casa. O caminho do mural (mandar, aprovar, jogar, editar, mandar de novo, tirar e
+     retirar) no caso C5 do serviço das escolas, com o hub e o Members dublês. Retirada a contenção
+     do texto do K3; o resto que fica contido está listado com o motivo na seção C5 do README.
+     Achados: a prova `escola-casa-browser.mjs` usava um bloco do Pinta não publicável
+     (`f467f84474`), e o parser dos blocos da aula sumia com o bloco do Pinta com o modelo da
+     professora (`6942a6db25`, defeito real em casa e no tablet).
+   - **Ainda em aberto (limites do C5), para a coordenação:** nenhuma prova junta Auth, borda,
+     Members, Hub e serviço das escolas por HTTP (a estrutura P1-02 não tem as rotas da escola);
+     o executor e o contêiner Python ficam para o CI e a staging; o corte global da fonte das
+     criações (ferramentas livres do perfil assumido e o rascunho do perfil da família no tablet);
+     Python e Pro no mural; a galeria; e a implantação.
 
 ## Onde continuar
 
@@ -281,6 +304,7 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
 | Arquivos | Members `application/creations/lesson-creation-access.service.ts`, `native-lesson-creations.service.ts`, `learning-lesson-creations.repository.ts`; Core `creations/lesson-creation-intent.ts` |
 | Clientes/BFF | member-shell `server/session.ts`, `routes/creations.ts`, `routes/learning.ts`, `lib/lesson-draft-transport.ts`; Kids `src/proxy.ts` e player em `cursos/[slug]/aulas/[lessonId]` |
 | Resgate | Auth `school-access.repository.ts`, admissão/learner-storage; Members fontes/alocações e seus consumidores |
+| Aceite conjunto (C5) | Members `tests/db/school-acceptance.test.ts`; Institutions o caso C5 de `tests/application/institution-school-wall.service.test.ts` |
 | Mural | Hub `application/access/access-resolution.service.ts`, `application/institution-walls/institution-wall.service.ts`; Institutions serviço de mural e matrícula/turma/equipe. Mural da escola (C4): Institutions `application/institution-school-wall.service.ts`, Hub `application/institution-walls/school-wall.service.ts` e `school-wall.repository.ts`, Members `application/school-access/school-wall-source.service.ts`, member-shell `routes/school-wall.ts` e `server/school-wall-files.ts` |
 
 ## Verificação e fechamento

@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O aceite conjunto da Escola (06/12/2026, lote C5)
+
+O K3 (`components/escola/school-activity-view.tsx`) diz "A turma só vê se você mandar para o mural
+da escola e a professora aprovar." (o canvas, com a aprovação do C4; antes, a contenção dizia que a
+turma não via). ⚠️ O fixture da aula de casa (`tests/fixtures/school-origin-lesson-data.mjs`) usa
+um desenho do Pinta publicável (`PINTA_INITIAL_ASSET`): com `initialAsset: null` fora da galeria o
+parser do member-shell descarta o bloco e a aula fica sem o editor (CI 47626703953). A prova
+`escola-casa-browser.mjs` espera o botão do bloco, o GET do rascunho e a confirmação gravados pelo
+BFF falso; o caso da página em `school-origin-lesson-player.test.tsx` confere o mesmo GET com as duas
+provas da sessão. Detalhes: `docs/implantacao/escola/README.md`, seção C5.
+
 ## O mural da escola no tablet (06/12/2026, lote C4)
 
 K5 (`components/escola/school-mural-view.tsx`): Todos, Minha turma e Meus, jogar (o projeto do BFF,
