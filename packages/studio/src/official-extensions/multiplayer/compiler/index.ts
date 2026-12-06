@@ -89,7 +89,8 @@ function sources(project: StudioProjectDocument) {
   )
   if (
     selected.length > compilerLimits.files ||
-    selected.reduce((n, [, text]) => n + Buffer.byteLength(text), 0) > compilerLimits.sourceBytes
+    selected.reduce((n, [, text]) => n + utf8.encode(text).byteLength, 0) >
+      compilerLimits.sourceBytes
   )
     throw new CompilerProblem('O projeto excede o limite de análise Multiplayer.')
   return selected.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))

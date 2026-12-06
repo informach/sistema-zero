@@ -44,6 +44,7 @@ function resolveSpecifier(specifier: string, from: string): string | undefined {
 function walk(entry: string) {
   const seen = new Set<string>()
   const nodeImports: string[] = []
+  const nodeGlobals: string[] = []
   const stack = [entry]
   while (stack.length) {
     const file = stack.pop()!
@@ -52,21 +53,28 @@ function walk(entry: string) {
     const loader = file.endsWith('.tsx') ? 'tsx' : file.endsWith('.ts') ? 'ts' : null
     // JSON e outros dados importados não trazem código; o scanImports já ignora imports só de tipo.
     if (!loader) continue
-    for (const { path } of transpilers[loader].scanImports(readFileSync(file, 'utf8'))) {
+    const text = readFileSync(file, 'utf8')
+    // Globais do Node não aparecem como import: `Buffer` e `process` quebram só no navegador.
+    const code = transpilers[loader].transformSync(text)
+    for (const global of ['Buffer', 'process', '__dirname', 'require'])
+      if (new RegExp(String.raw`(?<![.\w$])${global}\s*[.(]`).test(code))
+        nodeGlobals.push(`${file.slice(packages.length + 1)} -> ${global}`)
+    for (const { path } of transpilers[loader].scanImports(text)) {
       if (path.startsWith('node:') || ['fs', 'path', 'crypto', 'child_process'].includes(path))
         nodeImports.push(`${file.slice(packages.length + 1)} -> ${path}`)
       const next = resolveSpecifier(path, file)
       if (next) stack.push(next)
     }
   }
-  return { seen, nodeImports }
+  return { seen, nodeImports, nodeGlobals }
 }
 
 describe('compilador de regras no navegador', () => {
   it('não alcança módulos do Node nem o parser Python do servidor', () => {
-    const { seen, nodeImports } = walk(resolve(import.meta.dir, 'index.ts'))
+    const { seen, nodeImports, nodeGlobals } = walk(resolve(import.meta.dir, 'index.ts'))
     expect(seen.size).toBeGreaterThan(20)
     expect(nodeImports).toEqual([])
+    expect(nodeGlobals).toEqual([])
     expect([...seen].some((file) => /python[\\/]language[\\/]server\.ts$/.test(file))).toBe(false)
   })
 })
