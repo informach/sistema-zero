@@ -58,14 +58,15 @@ describe('compiler-owned identifier lookup', () => {
 
   it('shares the compiler Canvas element reservation without evaluating the DOM', () => {
     const statements: JSStatement[] = [
-      { type: 'canvasSetup', canvasId: 'game', varName: 'canvas' },
+      { type: 'canvasSetup', canvasId: 'game', varName: 'contexto' },
       { type: 'consoleLog', value: { type: 'var', name: 'canvas' } },
     ]
     const lookup = generatedJavaScriptIdentifierLookup({ statements })
-    const identifier = lookup('canvas')
+    const identifier = lookup('contexto')
     expect(identifier).toBeDefined()
-    expect(generateJS({ statements })).toContain(
-      `const ${identifier} = canvas?.getContext?.('2d');`,
-    )
+    const code = generateJS({ statements })
+    expect(code).toContain(`const ${identifier} = canvas?.getContext?.('2d');`)
+    expect(lookup('canvas')).toBe('canvas')
+    expect(() => new Function(code)).not.toThrow()
   })
 })

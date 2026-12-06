@@ -2,6 +2,10 @@ import { describe, expect, mock, test } from 'bun:test'
 import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
+import {
+  ProjectStructureAnalysisLimitError,
+  ProjectSymbolResolutionError,
+} from '@sistemazero/core/learning'
 import { Elysia } from 'elysia'
 import { AccessDeniedError } from '../src/domain/entitlement/entitlement.errors'
 import { KidsJourneyUnavailableError } from '../src/domain/kids-journey/kids-journey.errors'
@@ -218,6 +222,8 @@ test('verificar traduz os erros do verificador (400, 409, 424, 429)', async () =
     [new ProjectCheckRejectedError('regra impossível'), 400, 'PROJECT_CHECK_REJECTED'],
     [new StudioProjectSyncingError(), 409, 'STUDIO_PROJECT_SYNCING'],
     [new ProjectCheckUnavailableError(), 424, 'PROJECT_CHECK_UNAVAILABLE'],
+    [new ProjectSymbolResolutionError(), 424, 'PROJECT_CHECK_SYMBOL_UNRESOLVED'],
+    [new ProjectStructureAnalysisLimitError(), 424, 'PROJECT_CHECK_ANALYSIS_LIMIT'],
     [new ProjectCheckBusyError(), 429, 'PROJECT_CHECK_BUSY'],
   ]
   for (const [erro, status, code] of casos) {

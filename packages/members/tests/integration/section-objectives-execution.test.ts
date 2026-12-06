@@ -461,3 +461,32 @@ describe('o aquecimento do contêiner ao abrir a parte (23/11/2026)', () => {
     expect(fake.warmed).toEqual([])
   })
 })
+
+test.each([
+  'kids',
+  'adult',
+] as const)('an unresolved model role returns a technical response for %s without progress or rewards', async (audience) => {
+  const model = classico()
+  const initial = {
+    ...model,
+    ir: {
+      ...model.ir,
+      behavior: {
+        ...model.ir.behavior,
+        start: [
+          { type: 'var', __id: 'actor', name: 'heroi', value: { type: 'bool', value: false } },
+        ],
+      },
+    },
+  }
+  const fake = fakeExecutor(() => true)
+  const ctx = setup(fake.executor, initial, audience)
+  const response = await ctx.check(COM_LACO)
+  expect(response.status).toBe(424)
+  expect(await response.json()).toMatchObject({
+    error: { code: 'PROJECT_CHECK_SYMBOL_UNRESOLVED' },
+  })
+  expect(fake.calls).toHaveLength(0)
+  expect((await ctx.read()).sectionProgress.sections[0]?.objectives).toBeUndefined()
+  expect(ctx.gamification.events).toHaveLength(0)
+})
