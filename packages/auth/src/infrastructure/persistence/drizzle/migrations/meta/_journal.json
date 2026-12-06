@@ -400,6 +400,13 @@
       "when": 1796443912382,
       "tag": "0056_e5_revisao_fim_da_matricula",
       "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1796562242960,
+      "tag": "0057_new_synch",
+      "breakpoints": true
     }
   ]
 }

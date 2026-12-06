@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/auth
 
+
+## Exclusão definitiva do perfil da criança, lote 2 (06/12/2026)
+
+Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano.md`.
+
+- **Operação:** tabela `learner_removal_operations` (migration 0057, sem FK para o perfil: é o
+  registro mínimo que fica). Só uma operação viva por criança.
+- **Repositório:** `learner-removal.repository.ts`.
+  - `request`: o responsável PRINCIPAL (`readGuardianAuthority('manage_consents')`, papel
+    `principal`), com login recente (`withCurrentParentCommand(requireRecent)`).
+    - Recusa a criança com vínculo escolar ativo (`LEARNER_REMOVAL_SCHOOL_LINKED`).
+    - Arquiva o perfil (a cerca), revoga as licenças e os códigos de estudo e agenda o apagamento
+      para daqui a 7 dias.
+  - `cancel`: só o principal, só `scheduled` e só no prazo; devolve o perfil a `active`.
+  - `read`: qualquer guarda ativa.
+  - `purpose`: lido pelos pares com janela de 2 s. Confirma só depois do prazo e com a operação
+    viva.
+- **Por que `archived` é a cerca:** a criança canônica não pode ser arquivada por outro caminho
+  (`archiveOwned` só aceita perfil legado), e os esquemas do core aceitam só `active` ou
+  `archived`. Não houve enum novo.
+- **Rotas:**
+  - `GET` e `POST /auth/parents/profiles/:id/removal`;
+  - `POST /auth/parents/profiles/:id/removal/:operationId/cancel` (no gateway);
+  - `POST /auth/internal/learner-removal-purpose` (S2S).
+- **Chave `LEARNER_REMOVAL_ENABLED`:** desligada por padrão. Só liga com o trabalhador e os pares
+  (lotes 3 e 4); sem eles, o perfil ficaria arquivado sem ninguém apagar.
 ## Admissão do perfil assumido da escola (05/12/2026, lote C3)
 
 O claim da fila `profile_admissions` (`DrizzleProfileAdmissionRepository`) lê a origem da matrícula

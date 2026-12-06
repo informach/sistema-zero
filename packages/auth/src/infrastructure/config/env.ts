@@ -121,6 +121,9 @@ const EnvSchema = z
     // Corte operacional separado de credenciais reutilizadas. Manter false até
     // qualificar os namespaces, cercas de escrita e política de retenção V2.
     ADULT_REMOVAL_V2_ENABLED: optionalBool(false),
+    // Exclusão definitiva do perfil da criança (06/12/2026). Desligada até existirem o trabalhador e
+    // os pares: sem eles, o perfil ficaria arquivado depois do prazo sem ninguém apagar.
+    LEARNER_REMOVAL_ENABLED: optionalBool(false),
     HUB_BASE_URL: z.string().url().optional(),
     HUB_INTERNAL_TOKEN: z
       .string()

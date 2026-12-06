@@ -154,6 +154,7 @@ import { DrizzleLearnerCertificateIdentityRepository } from './infrastructure/pe
 import { DrizzleLearnerLegacyAccessOriginRepository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
 import { DrizzleLearnerLegacyAccessOriginV2Repository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
+import { DrizzleLearnerRemovalRepository } from './infrastructure/persistence/drizzle/learner-removal.repository'
 import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLearningEventDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistence/drizzle/legacy-family-bridge.repository'
@@ -672,6 +673,9 @@ export async function createApplication(env: Env): Promise<Application> {
     parentProfileDetails: new ParentProfileDetailsService(
       new DrizzleProfileAdministrationRepository(db, () => crypto.randomUUID()),
     ),
+    ...(env.LEARNER_REMOVAL_ENABLED
+      ? { learnerRemoval: new DrizzleLearnerRemovalRepository(db) }
+      : {}),
     parentAgeDeclarations: new ParentAgeDeclarationService(
       new DrizzleParentAgeDeclarationRepository(db, () => crypto.randomUUID()),
     ),
