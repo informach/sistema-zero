@@ -46,7 +46,7 @@ exigiu observações completas, sem erros de página/execução, antes de compar
 ## Pendências
 
 - O alvo de primeira verificação 3D em até 15 segundos permanece não atingido.
-- Medir fases internas: inicialização, carregamento/modelos, ações, observações e encerramento.
+- Ampliar as medições por fase já feitas no diagnóstico para a matriz frio/quente e a espera total do aluno.
 - Otimizar a fase dominante e repetir a matriz preservando os resultados e o isolamento.
 - Qualificar novamente a imagem que incorporará os contratos semânticos; esta fonte é anterior
   ao novo núcleo de identificadores e análise. Não promover um perfil antigo com código novo.
@@ -89,3 +89,72 @@ não troca relógios, passos, sorteios, quantidade de processos ou isolamento. O
 Python que incorpora a validação comum de nomes foram gerados no GitHub, transportados sem
 alteração e confrontados com o fingerprint local de 180 arquivos:
 `193e4ae7ff1f58caca711490a3640c70522048c173fd9570106115afa126a02d`.
+
+
+## Telemetria de produção — consulta de 06/12
+
+Consultas somente de leitura no Sentry dos projetos `sistema-zero-community-kids` e
+`sistema-zero-members` não retornaram spans: filtro `environment:production`, sete dias,
+agregações por transação com contagem/mediana/P95; o confronto sem filtro de ambiente,
+por trinta dias, também não trouxe amostras. A tentativa inicial de query em linguagem
+natural com filtro misturado foi descartada: o serviço a interpretou literalmente.
+Só as consultas corrigidas em sintaxe de busca sustentam este registro.
+
+Isso não comprova que a plataforma está rápida, que não há uso ou que um curso está sem
+problemas. A ausência é compatível com o código consultado: o Members configura
+`tracesSampleRate: 0`, e o BFF compartilhado pelo Kids envia somente eventos de erro via
+envelope. Portanto, os percentis de abertura de aula, Estúdio e livro não estão disponíveis
+nessa fonte para comparar com o ensaio do executor. Nenhuma taxa de tracing ou configuração
+remota foi alterada.
+
+A consulta pode ser aberta nos painéis de
+[Kids](https://informach-nucleo-de-aprendizag.sentry.io/explore/traces/?query=environment%3Aproduction&project=4511543589535744&statsPeriod=7d&table=span) e
+[Members](https://informach-nucleo-de-aprendizag.sentry.io/explore/traces/?query=environment%3Aproduction&project=4511514626031616&statsPeriod=7d&table=span).
+
+O gate de desempenho continua exigindo medidas por etapa na hospedagem/BFF, transporte,
+preparação, executor e retorno, com amostragem limitada e sem fonte, respostas esperadas,
+identificadores de crianças ou URLs resolvidas nas métricas. A métrica atual do gateway agrega
+latência média por réplica; ela não substitui P95 por operação nem mede carregamento do livro
+no navegador. Preservar as medidas controladas e o requisito de não executar cargas locais.
+
+
+## Peso da biblioteca de conferência no navegador
+
+Dois ensaios no GitHub, sem subir o produto nem executar código de aluno:
+[47690764475](https://github.com/informach/sistema-zero/actions/runs/47690764475) e
+[47691076870](https://github.com/informach/sistema-zero/actions/runs/47691076870).
+Bun1.3.11, Node24.3.0, mesma instalação imutável; o harness exige que Core, lockfile e manifests
+não tenham mudado. Cada comparação usa árvores de código distintas e rejeita bundles idênticos.
+Alvo `browser`, ESM, minificado, sem splitting; compressão gzip nível9 e Brotli do mesmo Node.
+
+| Versão | Bytes minificados | Bytes gzip | Bytes Brotli |
+|---|---:|---:|---:|
+| Referência antes deste lote,58af7ce9b5 |2.843.302 |683.554 |505.483 |
+| Conceitos antes da redução,7cb3c9f4a1 |3.134.053 |741.563 |546.970 |
+| Conceitos com travessia compartilhada,2295396085 |2.854.586 |686.721 |508.384 |
+
+A referência gerou exatamente o mesmo SHA256 nos dois ensaios:
+`54af9aefefdc0f26a1131d281d6842906791c1bda92fdb90109bdf2aa61adaad`.
+A versão otimizada gerou
+`ed2728b44ad1cd53e9621980730b8c6e387c301b3aeb96c001f6bc46c147231d`.
+Os JSONs completos estão nos artefatos e, privadamente, em
+`D:/sz-python-staging-20261206/objectives-bundle-before/` e `objectives-bundle-after/`.
+
+O diagnóstico apontou um import novo da tabela de tipos do Babel: a biblioteca cresceu58.009
+bytes gzip. `2295396085` remove esse import e compartilha a travessia de filhos do AST já usada
+pelo leitor de conceitos, excluindo os mesmos metadados, posições e comentários. O acréscimo
+sobre a referência caiu para3.167 bytes gzip (0,46%) e2.901 bytes Brotli (0,57%). A redução frente
+à candidata anterior é54.842 bytes gzip. A travessia coleta contagens e vínculos para a análise estática; não executa o programa.
+A redução de dependências não modifica passos, valores, sementes ou execução do jogo.
+
+Prova de preservação: a suite existente de `codeIdeas` entrou na qualificação e a matriz
+completa [47691076506](https://github.com/informach/sistema-zero/actions/runs/47691076506)
+passou na fonte2295396085:794 testes funcionais,4 PostgreSQL,3 de inventário, tipos dos quatro
+pacotes afetados, fronteiras de servidor e perfil do runtime. A aprovação funcional vem dessa
+matriz, não da redução de tamanho.
+
+Esta é a biblioteca completa exportada pelo verificador, não um bundle real de página Next
+nem o tamanho total do Estúdio. O ensaio mede bytes de código e compressão; não mede tempo
+de abertura, parse no dispositivo da criança, uso de CPU, fila de hospedagem ou o alvo de15s.
+Portanto, ele evita uma regressão de peso neste componente, mas não declara resolvida a
+lentidão da plataforma nem substitui a matriz remota do executor.

@@ -15,6 +15,25 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
+## Estado atual — 06/12, lote de conceitos e autoria
+
+**Ainda não integrar nem promover o motor completo.** A branch de implementação continua
+`feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
+acesso da Jornada já está nas stagings; estes lotes semânticos continuam isolados.
+
+| Entrega | Situação comprovada | O que ainda impede encerrar |
+|---|---|---|
+| Inventário |150 manifestos,1974 objetivos,64 fontes TS e zero falhas no inventário v3 | Confronto final com todos os cadastros/status e conteúdo local das outras frentes |
+| Papéis privados JS | Grafo declarativo, identidades reais do compilador e candidatos de entrada/solução qualificados | Fluxo geral, aliases e programas que só oferecem AST |
+| Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
+| Referências de aula | Leitura privada por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Referências de missões/variantes por revisão e evidência Python |
+| Autoria e conceitos deste lote | Completo47691076506 aprovado na fonte `2295396085`:794 testes funcionais,4 PostgreSQL,3 inventário e quatro pacotes tipados | Fluxo geral/AST, demais destinos e critérios ainda impedem promoção do motor |
+| Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
+| Integração/publicação | Não executadas para este motor | Python nativo, contratos de scripts, migração, matriz e imagem exatas |
+
+A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
+Core/Studio/Members. Ela não substitui a qualificação das alterações posteriores de autoria.
+
 ## Restrições
 
 - Nenhum teste, build, navegador automatizado ou compilador pesado na máquina local.
@@ -369,10 +388,131 @@ por revisão. Não usar o projeto do aluno como gabarito ou ampliar a projeção
 Fórmulas declarativas sem escopo local e dependências tipadas já fornecem candidatos coerentes.
 Isso não equivale a fluxo geral: callbacks/locais, múltiplos candidatos indistinguíveis, construtores
 alternativos, imports renomeados e programas que só têm AST ainda precisam da análise completa.
-Os nomes de conceitos e os vínculos de scripts continuam pendentes. Python continua exigindo
+Conceitos sem papel privado identificado e vínculos de scripts continuam pendentes; o lote
+léxico abaixo cobre os conceitos ligados a raízes privadas JS. Python continua exigindo
 prova nativa e o contrato comum; o adaptador JavaScript não o substitui.
 
 Nenhum critério de curso foi migrado neste lote. O confronto das64 fontes e dos cadastros de todos
 os status, gates de autoria, redução de custo dos cenários e qualificação final continuam impedindo
 encerrar/promover o motor inteiro. A meta de primeira verificação3D continua não atingida. A branch
 segue isolada; as stagings mantêm a correção de acesso já publicada, sem receber um motor parcial.
+
+
+### Conceitos ligados ao vínculo léxico real — lote de 06/12
+
+- RED47687311103, fonte `1a734a7201`: seis falhas reproduziram nomes privados recusados,
+  métodos/parâmetros locais aceitos como chamada da função do jogo e ambiguidade tratada como
+  resultado pedagógico. A primeira rodada47687122212 também revelou fixtures `rawJS` sem
+  `advanced: true`; elas foram corrigidas sem mudar o contrato de produção.
+- `9042e27e91` acrescenta a prova de conceitos pelo AST do JavaScript capturado. O mesmo contrato
+  de corpos observáveis usado pelo leitor do executor fornece as raízes; nenhuma outra lista
+  de nomes do jogo é inventada. Declarações e chamadas se ligam a identidades léxicas, incluindo
+  closures, parâmetros, desestruturação, laços, `catch`, métodos, `var` e parâmetros default.
+  `call`/`apply` e chamada opcional da função privada são reconhecidas; propriedade homônima,
+  texto e chamada de outro vínculo não a substituem. Isso prova sintaxe, não que um caminho
+  executou: os critérios comportamentais continuam usando a execução real.
+- A análise é preparada uma vez por conferência, com limites de caracteres, nós e profundidade.
+  Fonte capturada diferente do IR não é regenerada para obter aprovação. Projetos que só têm
+  IR usam a geração oficial para a prova sintática. Escopo dinâmico e raízes observáveis
+  homônimas continuam tecnicamente inconclusivos. Não há reescrita do projeto ou dos critérios.
+- RED47687594026 encontrou uma regressão de integração: um conceito ainda não criado,
+  inclusive extra opcional, não pode tornar a parte inteira indisponível. `319d6bea58` diferencia
+  ausência comprovada de candidatos ambíguos. As fixtures antigas de HTTP tinham fonte vazia
+  e um `repeat` numa área não admitida; `e55e8e89fd` as torna projetos nativos com código gerado,
+  mantendo as asserções de persistência, XP único, autoria sem progresso e isolamento de conta.
+- Focal47688095837 passou. A checagem completa da fonte `e55e8e89fd` (47688093959) também passou: tipos
+  Core/Studio/Members, PostgreSQL, inventário, fronteiras de servidor e contrato do runtime.
+  Este resultado não cobre as mudanças posteriores na autoria; elas têm qualificação própria.
+- Contratos explicitamente literais fora dos papéis privados preservam a contagem relativa ao
+  projeto inicial. O novo vínculo não transforma o checkpoint na base de comparação do curso.
+  Fluxo por aliases mutáveis, papéis que só existem em AST e scripts privados ainda não estão
+  completos. O lote não é uma prova geral de equivalência de programas.
+
+### Autoria e Python — investigação seguinte
+
+O relatório nativo Python atual compila os bytes exatos (BOM/PEP263 incluídos), em worker
+isolado, e coleta `assignedNames`, `definedFunctions` e `callTargets`. Ele ainda não traz
+identidades/escopos; essas listas não sustentam renomeação semântica segura. A expansão precisa
+acontecer no analisador nativo e no relatório verificado por revisão, junto da distribuição
+Python admitida. O observador da execução recebe somente sondas, sem respostas esperadas:
+não enviar soluções privadas para o programa do aluno para tentar resolver essa pendência.
+Não foi adicionado parser de Python em JavaScript nem execução de autor/estudante no host.
+
+A revisão encontrou também uma lacuna na autoria: a seleção de exemplos por parte existe no
+Admin, mas ainda não é passada ao teste estrutural e ao endpoint privado de execução. O lote
+RED `9bffe23acb` acrescenta provas do relatório, transporte, autorização e ausência de progresso.
+O transporte deve ficar restrito à autoria autenticada e aos dois snapshots selecionados;
+a requisição do aluno continua usando exclusivamente o leitor privado do servidor.
+
+Para evitar recompilar todos os tipos em cada commit intermediário desta branch, os tipos do
+workflow focal passam a rodar apenas na chamada completa explícita. Ela inclui também o Admin
+após esta alteração de autoria. Uma rodada de push ou `contracts_only` não substitui esse gate.
+Todos os testes/builds/typechecks continuam remotos; nenhuma carga pesada foi movida ao Windows.
+
+
+### Referências privadas na autoria — implementação e regressão
+
+- RED47688541710 confirmou que o endpoint de autoria ignorava os snapshots privados: o executor
+  recebeu o nome antigo e o programa nativo não oferecia esse vínculo. `feb8ddff1d` admite somente
+  os dois exemplos selecionados, na rota protegida por equipe, e valida formato, tamanho,
+  sincronização e continuidade do ambiente antes do executor. Nenhuma rota de aluno passou a
+  aceitar referências autorais; a leitura privada por parte/revisão continua responsável por elas.
+- RED47688773264, após corrigir o endpoint, isolou as três falhas da interface: aliases de entrada/
+  solução ignorados no relatório, IR/fonte incoerentes aceitos e snapshots omitidos no transporte.
+  `c73352281e` liga as referências selecionadas ao mesmo avaliador usado na aula; trata vínculo
+  inconclusivo como diagnóstico e preserva a conferência de revisão/parte e cancelamento de ACKs
+  antigos. A simulação e o relatório local avaliam somente critérios estáticos; preparar nomes
+  de execução antes do pedido remoto não pode ocultar o resultado estrutural do projeto inicial.
+- Push47688977775 passou nos testes funcionais, inventário e PostgreSQL. A chamada completa
+  explícita47688976872 também passou:772 testes funcionais,4 PostgreSQL real,3 de inventário
+  e tipos Core/Studio/Members/Admin. O push (que não roda tipos) não foi usado como gate completo.
+- O teste de HTTP executa o JavaScript efetivamente capturado e mantém o controle de valor
+  incorreto; também rejeita referências inválidas/excessivas e conta sem papel de equipe.
+  Não há progresso, XP ou resposta privada gravados/entregues por esses ensaios de autoria.
+
+O código desses lotes continua sem implantação. Critérios/cursos, projetos de aluno e bancos
+staging/produção não foram alterados. A distribuição nativa Python, o desempenho e as demais
+pendências de promoção continuam abertas; não usar estes resultados para declarar a solução
+completa ou uma melhora de latência que ainda não foi medida.
+
+
+### Evidência ausente ou da Ponte mais nova
+
+RED47689534394 mostrou que a distinção de ausência precisava preservar outro limite:
+IR ausente ou Ponte explicitamente mais nova não comprova que o aluno deixou de criar o conceito.
+`2dfe751c65` mantém esses casos tecnicamente inconclusivos. Um projeto com IR atual e nenhum
+candidato continua recebendo objetivo incompleto; o teste de ambiguidade continua exigindo
+resposta técnica. Qualificação completa47689667715 aprovada:773 testes funcionais,4 PostgreSQL real,3 de
+inventário, tipos Core/Studio/Members/Admin, fronteiras e perfil do runtime. A proteção está
+qualificada; a redução posterior de dependência tem a própria chamada completa47691076506.
+
+A consulta de desempenho no Sentry não trouxe spans de Kids/Members, mesmo sem filtro de
+ambiente por30 dias. O código mantém apenas erros nessas integrações; não usar a ausência de
+amostras para alegar melhora. Investigação documentada na baseline de desempenho, sem ativar
+tracing ou modificar configurações de produção.
+
+
+### Prevenção de regressão de peso na análise JS
+
+A nova leitura léxica introduziu um import da tabela de tipos do Babel, medido como58.009 bytes
+extras gzip no bundle minificado da biblioteca. A fonte `2295396085` reutiliza a travessia de AST
+existente e os mesmos descartes de metadados: o acréscimo caiu para3.167 bytes gzip sobre a
+referência. Ensaios47690764475/47691076870 com baseline e dependências idênticas, sem cargas
+locais; detalhes e limites na baseline de desempenho. Não apresentar bytes como ganho de tempo.
+
+A qualificação funcional inclui agora também a suite existente de conceitos em código,
+`codeIdeas.test.ts`. A chamada completa [47691076506](https://github.com/informach/sistema-zero/actions/runs/47691076506),
+fonte `2295396085a575a2c9da78aa218f1f12d212c07b`, passou em794 testes funcionais,4 testes
+PostgreSQL real,3 testes do inventário, tipos Core/Studio/Members/Admin, fronteiras de servidor
+e perfil do runtime. Nenhum gate ficou pendente para este lote; isso não fecha os demais itens
+da solução completa.
+Nenhuma alteração do pacote foi promovida ou integrada em staging por causa desses ensaios.
+
+
+### Continuidade após o lote qualificado
+
+Próxima implementação: evidência nativa Python e fluxo semântico dos programas que só oferecem
+AST, sem reaproveitar o IR antigo. Incluir declarações em `rawJS`: a ausência de um candidato no
+índice de IR não é prova geral de ausência na fonte. Fechar aliases/fluxo, scripts e os provedores
+privados dos demais destinos antes de migrar os critérios. Os gates de conteúdo/CAS, matriz do
+runtime e desempenho continuam valendo; o novo motor permanece sem integração/deploy.
