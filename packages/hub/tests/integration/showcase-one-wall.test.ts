@@ -384,13 +384,21 @@ describe('um jogo fica em um mural só', () => {
     const { thread } = await json<{ thread: ThreadOut }>(publish)
     expect(thread.channelId).toBe(channelOf(ctx, 'mural-dos-criadores', 'parede').id)
     expect(thread.authorGrade).toBeNull()
-    // Jornada (seção 6): a mesma notificação `course_showcased`, com o curso.
+    // Jornada (seção 6): a mesma notificação `course_showcased`, com o curso, e o fato da publicação
+    // (`learningPublicationNotification`) com o sujeito do perfil e o tópico criado.
     expect(ctx.members.showcaseNotifications).toEqual([
       {
         userId: profileId,
         accountId,
         courseId: '90000000-0000-4000-8000-000000000001',
         audience: 'kids',
+        publication: expect.objectContaining({
+          protocol: 'hub-showcase-publication-v1',
+          audience: 'kids',
+          courseId: '90000000-0000-4000-8000-000000000001',
+          threadId: thread.id,
+          subject: expect.objectContaining({ subjectKind: 'learner_profile', subjectId: profileId }),
+        }),
       },
     ])
     expect(await json(await prepareLesson('mural-dos-criadores'))).toMatchObject({
