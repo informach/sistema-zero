@@ -145,12 +145,12 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
   pelo schema real. GREEN47664378824:60 casos Core,14 do observador e4 de renomeação/controle
   negativo passaram. A revisão de lógica da memória continua obrigatória; ID não é prova de acerto.
 - Regressões adicionais de autoria/IR/memória e tipos Core/Studio em qualificação remota a partir
-  de fa7d72e585. Não considerar a implementação tipada/inteira aprovada antes dos resultados.
+  de fa7d72e585. A qualificação posterior e seus limites estão registrados abaixo.
 - Desempenho: a primeira tentativa47661033274 não mediu gameplay: o harness tentou aplicar
   perfil antigo sobre contratos novos e recusou corretamente a baseline. O ensaio47662553654
   usa o executor atual de d9f73b3ce8 com contratos/camadas comuns e perfil gerado oficialmente;
-  não representa uma imagem antiga implantada. Imagem e quatro cenários de controle passaram;
-  a série principal de20 amostras ainda está em acompanhamento. Nenhum ganho foi declarado.
+  não representa uma imagem antiga implantada. Imagem, controles e série principal de20 amostras
+  passaram. Os dois rótulos produziram a mesma imagem; nenhum ganho foi declarado.
 
 ### Qualificação seguinte
 
@@ -162,14 +162,24 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
   A análise truncada de constantes, listas extensas, profundidade e estados booleanos limitados
   agora lança o mesmo erro técnico, sem fabricar reprovação pedagógica. A classe foi extraída
   para módulo compartilhado para evitar dependência circular entre os avaliadores.
-  GREEN focal47666229078 em `e0958454a1`:173 testes passaram. Tipos dessa revisão em andamento
-  na rodada completa47666204596; acrescentadas também as suites históricas de memória/causalidade.
+  GREEN focal47666229078 em `e0958454a1`:173 testes passaram. Rodada completa47666204596
+  aprovada, incluindo tipos Core/Studio. As suites históricas adicionais tinham duas expectativas
+  de reprovação por profundidade; elas agora exigem o erro técnico, mantendo o controle negativo
+  de reação em objeto errado. Focal47666746161 e completa47666746196 em `8620b98902` passaram:
+  244 testes, tipos Core/Studio e inventário. Nenhum controle de lógica incorreta foi removido.
 - Desempenho47662553654 concluído:20 primeiras verificações do projeto correto, mediana30,773s,
   P95 31,094s; controles de renomeação, ausência de memória/decisão/movimento preservados.
   Os rótulos de referência/candidata produziram a mesma imagem; não há ganho demonstrado.
   Condições e limites em `docs/qa/2026-12-06-objectives-performance-baseline.md`.
 - A correção urgente de acesso continua nas duas stagings. Estas mudanças semânticas continuam
   somente na branch de implementação; não foram anunciadas ou publicadas como solução completa.
+- Instrumentação de fases: imagem e testes 3D clássico/Pro aprovados na rodada47666662941.
+  No primeiro par correto, a candidata instrumentada levou29,600s; os outros controles continuam
+  em acompanhamento. Prontidão por objetivo de2,967–3,261s; ações de2,990–9,343s. É uma amostra
+  diagnóstica, não prova de ganho. Próximo passo: reduzir repetição de cenários e custo de
+  prontidão com provas de comportamento, sem compartilhar mundos/estado ou antecipar aprovação.
+- Perfil e contrato gerados oficialmente no GitHub já preservados em `d9e1d8ce31`, com
+  fingerprint dos180 arquivos conferido; nenhuma compilação foi executada na máquina local.
 
 ### Limites que ainda impedem encerrar o motor
 
@@ -179,4 +189,4 @@ virar exigência pedagógica. A versão de desenvolvimento ainda mantém o nome 
 resolve o vínculo: esse comportamento não é o contrato final e não deve ser promovido como
 solução completa. Falta integrar o mesmo índice aos padrões de blocos, alvos/cenários executados,
 AST JavaScript, evidência Python e funções introduzidas pelo aluno. Também faltam migração de
-critérios, autoria/gates, reconciliação dos64 geradores e materiais locais, e desempenho final.
+critérios, autoria/gates, reconciliação das64 fontes TypeScript e materiais locais, e desempenho final.

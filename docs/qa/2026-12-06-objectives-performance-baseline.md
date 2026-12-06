@@ -52,3 +52,39 @@ exigiu observações completas, sem erros de página/execução, antes de compar
   ao novo núcleo de identificadores e análise. Não promover um perfil antigo com código novo.
 - Os arquivos de amostras estão preservados nos artefatos do workflow e, privadamente, em
   `D:/sz-python-staging-20261206/performance-*`. Nenhum projeto de aluno foi usado.
+
+## Diagnóstico por etapas
+
+Rodada [47666662941](https://github.com/informach/sistema-zero/actions/runs/47666662941),
+fonte `5fb47ac9d312c72508cfd3a36b0eaf34b6c2e315`, **modo diagnóstico: um par por cenário**.
+O nome antigo do job ainda mostra o tamanho da matriz completa; a execução usa explicitamente
+uma amostra. Isso não equivale à série de vinte amostras nem demonstra melhora estatística.
+
+A imagem passou por tipos do runtime, validações da imagem e testes 3D clássico/Pro, incluindo
+retorno incorreto, erro de página e rede bloqueada. No par correto, a referência levou34,523s
+e a candidata instrumentada29,600s, com os cinco resultados corretos. As outras famílias de
+controle continuam sendo acompanhadas nesta rodada.
+
+Na candidata correta, os tempos por objetivo foram:
+
+| Objetivo | Prontidão | Ações, incluindo seus checkpoints | Total do objetivo |
+|---|---:|---:|---:|
+| Andar | 3,168 s | 2,990 s | 6,896 s |
+| Coletar | 3,147 s | 3,316 s | 7,192 s |
+| Sem regador | 2,967 s | 5,826 s | 9,464 s |
+| Com regador | 3,261 s | 9,343 s | 13,233 s |
+| Uma vez | 3,159 s | 8,827 s | 12,611 s |
+
+Os objetivos se sobrepõem em dois processos: não somar os totais como se fossem tempo de parede.
+A espera dos modelos está incluída em prontidão; as leituras de checkpoints estão incluídas
+nas ações. O início de cada navegador ficou abaixo de0,101s; carregar a página ficou entre
+0,300 e0,427s. Nesta amostra, a maior parcela está nas ações reais repetidas e na prontidão de
+cinco mundos novos. Isso orienta a investigação seguinte; ainda não é uma conclusão sobre todas
+as aulas ou sobre os outros trechos da plataforma.
+
+Os registros de tempo são optativos, feitos no host, e contêm somente etapa, índice e duração.
+Não entram na página da criança, na resposta pedagógica ou na chave do cache. O instrumento
+não troca relógios, passos, sorteios, quantidade de processos ou isolamento. O perfil e o contrato
+Python que incorpora a validação comum de nomes foram gerados no GitHub, transportados sem
+alteração e confrontados com o fingerprint local de180 arquivos:
+`193e4ae7ff1f58caca711490a3640c70522048c173fd9570106115afa126a02d`.

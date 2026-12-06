@@ -88,6 +88,7 @@ jobs:
           compression-level: 0
           retention-days: 3
   gameplay:
+    name: gameplay (${{ matrix.scenario }}, ${{ inputs.diagnostic && 1 || matrix.samples }})
     needs: image
     runs-on: ubuntu-24.04
     timeout-minutes: 30
