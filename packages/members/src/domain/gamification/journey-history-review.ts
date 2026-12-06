@@ -177,7 +177,7 @@ export class JourneyHistoryReviewContext {
       snapshot.tables.some((table) =>
         table.origins.some(
           (origin) =>
-            origin.subjectId !== this.subjectId ||
+            (origin.subjectId !== null && origin.subjectId !== this.subjectId) ||
             (origin.namespace !== 'unclassified' && origin.namespace !== this.identity.kind) ||
             (origin.creatorAccountSnapshotId !== null &&
               origin.creatorAccountSnapshotId !== this.creatorAccountId) ||
@@ -185,6 +185,31 @@ export class JourneyHistoryReviewContext {
               origin.authCreatedAtUTC6 !== this.authCreatedAtUTC6),
         ),
       )
+    )
+      throw new JourneyHistoryReviewError()
+    const requiredOrigin = new Set([
+      'members.gamification_profiles',
+      'members.creator_journey_course_grants',
+      'members.mastery_submissions',
+      'members.mastery_awards',
+      'members.kids_journey_earned',
+      'members.avatar_configs',
+      'members.room_state',
+      'members.morada_houses',
+    ])
+    if (
+      snapshot.tables.some(
+        (table) =>
+          requiredOrigin.has(table.table) &&
+          table.origins.some((origin) => origin.creatorAccountSnapshotId !== this.creatorAccountId),
+      )
+    )
+      throw new JourneyHistoryReviewError()
+    if (
+      domain === 'gamification' &&
+      snapshot.tables.find((table) => table.table === 'members.gamification_profiles')?.rowCount ===
+        0 &&
+      snapshot.tables.some((table) => table.rowCount > 0)
     )
       throw new JourneyHistoryReviewError()
     this.assertCurrent()

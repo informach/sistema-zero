@@ -75,4 +75,4 @@ jobs:
           node-version: '24'
       - run: bun install --frozen-lockfile
       - name: Tipos da implementação, compilador do workspace e heap remoto de 8 GiB
-        run: node --max-old-space-size=8192 node_modules/typescript/bin/tsc --noEmit -p packages/members/tsconfig.json
+        run: node --max-old-space-size=8192 packages/members/node_modules/typescript/bin/tsc --noEmit -p packages/members/tsconfig.json
