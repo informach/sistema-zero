@@ -222,7 +222,9 @@ describe('player da atividade', () => {
           ? Response.json({ recorded: 1 })
           : Response.json(completed),
     )
-    const monotonic = { at: performance.now() }
+    // Um começo inteiro: com o `performance.now()` real (fracionário), somar e subtrair os
+    // milissegundos às vezes dá 9.999,999… e o `Math.floor` do cronômetro perde um segundo.
+    const monotonic = { at: 1_000_000 }
     const clock = spyOn(performance, 'now').mockImplementation(() => monotonic.at)
     const intervals = spyOn(globalThis, 'setInterval')
     const visibility = Object.getOwnPropertyDescriptor(document, 'visibilityState')
