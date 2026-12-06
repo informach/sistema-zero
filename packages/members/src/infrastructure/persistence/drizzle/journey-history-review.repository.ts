@@ -111,7 +111,10 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
           .where(eq(subjectDomainReviewReceipts.operationId, command.operationId))
         if (existing.length) {
           if (existing.length !== command.domains.length) throw new JourneyHistoryReviewError()
-          const receipts = existing.map(({ row, accepted }) => {
+          const receipts = command.domains.map((selectedDomain) => {
+            const found = existing.find(({ row }) => row.domain === selectedDomain)
+            if (!found) throw new JourneyHistoryReviewError()
+            const { row, accepted } = found
             const domain = JourneyReviewDomainSchema.parse(row.domain)
             const record = SubjectDomainReviewRecordSchema.parse(row.record)
             const receipt = parseSubjectDomainReviewRecord({

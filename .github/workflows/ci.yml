@@ -36,6 +36,17 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Reproduzir o bloqueio por ranking opcional
         run: bun --no-env-file test --cwd packages/members tests/integration/journey-ranking-independence.test.ts
+      - name: Diagnóstico privado apenas no banco sintético deste runner
+        if: inputs.phase == 'completa'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('packages/members/src/infrastructure/persistence/drizzle/private-learning-storage.ts')
+          s=p.read_text()
+          marker='  } catch (error) {\n'
+          assert marker in s
+          p.write_text(s.replace(marker, marker+"    console.error('QA_PRIVATE_CAUSE', error)\n",1))
+          PY
       - name: Qualificar histórico e regressões
         if: inputs.phase == 'completa'
         env:
@@ -50,6 +61,18 @@ jobs:
           ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
           ACCESS_RIGHTS_TEST_REQUIRED: '1'
         run: bun --no-env-file test --cwd packages/members tests/db/native-own-gamification.test.ts tests/db/native-own-persona.test.ts
-      - name: Tipos da implementação
-        if: always() && inputs.phase == 'completa'
-        run: bun --no-env-file run --cwd packages/members typecheck
+  types:
+    if: inputs.phase == 'completa'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Tipos da implementação, compilador do workspace e heap remoto de 8 GiB
+        run: node --max-old-space-size=8192 node_modules/typescript/bin/tsc --noEmit -p packages/members/tsconfig.json

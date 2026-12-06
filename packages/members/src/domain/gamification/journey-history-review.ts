@@ -1,4 +1,5 @@
 import { canonicalJson } from '@sistemazero/core/creations'
+import { DomainError } from '@sistemazero/core/errors'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   type HistoryIdentityInspection,
@@ -42,7 +43,8 @@ export const JourneyReviewApplySchema = JourneyReviewSelectionSchema.safeExtend(
     .max(4),
 })
 
-export class JourneyHistoryReviewError extends Error {
+export class JourneyHistoryReviewError extends DomainError {
+  readonly code = 'JOURNEY_HISTORY_REVIEW_REQUIRED'
   constructor() {
     super('O histórico exige nova conferência antes da regularização.')
   }
