@@ -50,6 +50,7 @@ export function prepareStudioPythonRoleResolution(input: {
   }
   const current = detach(input.current)
   const references = input.references.map(detach)
+  const referencePaths = new Set(references.flatMap((files) => files.map((file) => file.path)))
   const indices = new Map<StudioPythonRoleFile, Map<string, Symbol>>()
   const importIndices = new Map<StudioPythonRoleFile, Map<string, Import[]>>()
   for (const file of [...current, ...references.flat()]) {
@@ -334,8 +335,10 @@ export function prepareStudioPythonRoleResolution(input: {
     }
   }
   return (request: StudioPythonRoleRequest): StudioPythonRoleTarget => {
+    spend()
     const path = StudioPortablePathSchema.parse(request.file)
     if (
+      !referencePaths.has(path) ||
       !path.endsWith('.py') ||
       !request.name ||
       request.name.length > limits.nameChars ||
