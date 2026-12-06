@@ -3289,3 +3289,22 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
   dos pais, e os endereços antigos levam ao Família. A fase 2 (tipo de sessão `parent`) vem depois
   das 12 h.
 - **Railway:** `STUDIO_AI_CALLBACK_ORIGINS` (members) precisa incluir a origem do Família.
+
+## Junção da origin/staging na staging local (06/12/2026, frente Família final, com autorização dela)
+
+- A `staging` local avançou por fast-forward até `6efc49f122`. O merge `91eb61c528` traz a
+  `origin/staging` até `c00ce7c39e`; o commit seguinte renumera as migrations da Escola.
+- **Migrations renumeradas** (o número publicado na remota fica; o SQL não mudou):
+  - members: as locais 0254 a 0275 viraram 0264 a 0285;
+  - hub: as 0033 e 0034 `school_hub_origin` viraram 0034 e 0035.
+  - Os `when` ficaram acima do maior remoto.
+  - A tabela está em `docs/implantacao/escola/README.md`, seção "Renumeração na junção".
+- **Provas:** `db:generate` não gera nada; o Postgres do zero aplica tudo (286 no members, 36 no
+  hub); na ordem de produção (remota primeiro) nenhuma migration é pulada e o schema fica igual ao
+  do zero.
+- **Pontos para revisão:**
+  - a regra de público da aula combinada (Jornada única J4c com o curso dos pais do Família);
+  - a F6 (fonte Escola por perfil na Conta dos pais do Kids) não foi levada ao Família;
+  - `live-review-round2` tem 1 falha que já existia na remota.
+- O CI completo da staging local não rodou (ela não vai à remota). Typecheck e suítes ficam para
+  a próxima publicação pela coordenação.
