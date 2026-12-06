@@ -1,11 +1,12 @@
 import { z } from 'zod'
 
-export const GalleryCopyGenerationSchema = z.uuid()
+export {
+  type GalleryDeliveryConfig,
+  isGalleryBlock,
+  isGalleryDeliveryConfig,
+} from './gallery-config'
 
-export interface GalleryDeliveryConfig {
-  minItems: number
-  maxItems: number
-}
+export const GalleryCopyGenerationSchema = z.uuid()
 /** Standalone drawings include their pixels/vectors/palettes. Maps reference a separate tileset. */
 export const GALLERY_DRAWING_KINDS: readonly string[] = [
   'pixel-sprite',
@@ -25,11 +26,17 @@ export interface GallerySelection {
   causalSha256?: string
 }
 const SHA256 = /^[0-9a-f]{64}$/
+const CONTENT_FINGERPRINT = /^v[12]:[0-9a-f]{64}$/
 export interface GallerySubmissionItem extends GallerySelection {
   name: string
   kind: string
   storageKey: string
   parts: { hash: string; storageKey: string }[]
+  /**
+   * D3 (revisão): a impressão do trabalho da aula que o BFF conferiu nos bytes da cópia. Só na
+   * galeria da aula da escola; o SQL compara com a linha canônica do trabalho antes de gravar.
+   */
+  contentFingerprint?: string
 }
 export interface GallerySubmission {
   kind: 'gallery-delivery'
@@ -79,7 +86,7 @@ export const SchoolLessonGalleryVerifiedSchema = z
     z.strictObject({
       itemId: galleryUuid,
       revision: galleryRevision,
-      contentFingerprint: z.string().regex(/^v[12]:[0-9a-f]{64}$/),
+      contentFingerprint: z.string().regex(CONTENT_FINGERPRINT),
     }),
   )
   .min(1)
@@ -128,27 +135,6 @@ export type GalleryDeliveryPlan =
     }
 const record = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
-export function isGalleryDeliveryConfig(v: unknown, kind: string): v is GalleryDeliveryConfig {
-  return (
-    record(v) &&
-    typeof v.minItems === 'number' &&
-    Number.isInteger(v.minItems) &&
-    typeof v.maxItems === 'number' &&
-    Number.isInteger(v.maxItems) &&
-    v.minItems >= 1 &&
-    v.maxItems >= v.minItems &&
-    v.maxItems <= (kind === 'studio' ? 1 : 12)
-  )
-}
-export function isGalleryBlock(
-  content: unknown,
-): content is { kind: 'studio' | 'pinta'; gallery: GalleryDeliveryConfig } {
-  return (
-    record(content) &&
-    (content.kind === 'studio' || content.kind === 'pinta') &&
-    isGalleryDeliveryConfig(content.gallery, content.kind)
-  )
-}
 export function isGallerySubmission(v: unknown): v is GallerySubmission {
   return (
     record(v) &&
@@ -170,6 +156,9 @@ export function isGallerySubmission(v: unknown): v is GallerySubmission {
         typeof i.revision === 'number' &&
         (i.causalSha256 === undefined ||
           (typeof i.causalSha256 === 'string' && SHA256.test(i.causalSha256))) &&
+        (i.contentFingerprint === undefined ||
+          (typeof i.contentFingerprint === 'string' &&
+            CONTENT_FINGERPRINT.test(i.contentFingerprint))) &&
         typeof i.storageKey === 'string' &&
         Array.isArray(i.parts) &&
         i.parts.every(

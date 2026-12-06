@@ -3,6 +3,8 @@ import {
   GALLERY_STUDIO_SOURCE_LIMITS,
   materializeStudioGallerySnapshot,
 } from '@sistemazero/core/learning'
+import { assetFromJson, type PintaAsset } from '@sistemazero/pinta/assets'
+import { type PintaWorkshopAsset, readPintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
 
 /** Private URLs are supplied only after the teacher's access to the submission is checked. */
 export interface GallerySnapshotTicket {
@@ -10,7 +12,11 @@ export interface GallerySnapshotTicket {
   parts: { hash: string; url: string }[]
 }
 
-/** Uses the same exact-byte materializer as Python correction; JS/Pinta remain readable. */
+/**
+ * Uses the same exact-byte materializer as Python correction; JS/Pinta remain readable. D3
+ * (revisão): the copies of the school's lesson gallery are the sealed Studio manifest (v2, with its
+ * parts) and the complete Pinta lesson document (format 8), both read here too.
+ */
 export async function readGallerySnapshot(
   ticket: GallerySnapshotTicket,
   ownerSignal?: AbortSignal,
@@ -83,4 +89,25 @@ export async function readGallerySnapshot(
       return readGzip(url, readingSignal)
     },
   })
+}
+
+/**
+ * A Pinta gallery copy opened for review: a drawing of the free tool (the asset file) or, D3
+ * (revisão), the work of a lesson chosen in the school's gallery (the complete lesson document,
+ * format 8, decoded by the same native codec the lesson delivery uses).
+ */
+export type GalleryPintaCopy =
+  | { format: 'asset'; asset: PintaAsset }
+  | { format: 'lesson'; json: string; root: PintaWorkshopAsset; assets: PintaWorkshopAsset[] }
+
+export async function readGalleryPintaCopy(raw: unknown): Promise<GalleryPintaCopy> {
+  if (raw !== null && typeof raw === 'object' && 'format' in raw && raw.format === 'pinta-lesson') {
+    const json = JSON.stringify(raw)
+    const document = await readPintaLessonDocument(json)
+    if (!document.ok) throw new Error('Este desenho não pôde ser aberto.')
+    return { format: 'lesson', json, root: document.root, assets: document.assets }
+  }
+  const asset = assetFromJson(JSON.stringify(raw)).asset
+  if (!asset) throw new Error('Este desenho não pôde ser aberto.')
+  return { format: 'asset', asset }
 }

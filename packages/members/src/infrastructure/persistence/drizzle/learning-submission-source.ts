@@ -28,7 +28,8 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
  * em casa o perfil que veio da escola). Cada item é um editor DESTA aula da ferramenta da galeria
  * (a régua do core, `schoolLessonGalleryWorks`), e a fonte é o objeto canônico confirmado do bloco
  * em `learning_creations`, na revisão escolhida, do próprio perfil (a conta de origem dele), vivo,
- * com a impressão e o endereço derivado. Nada da ferramenta livre nem da V1.
+ * com o endereço derivado e a mesma impressão que a entrega grava em cada item (a que o BFF conferiu
+ * nos bytes da cópia; revisão do D3). Nada da ferramenta livre nem da V1.
  */
 async function assertLessonGallerySource(
   tx: Transaction,
@@ -92,6 +93,9 @@ async function assertLessonGallerySource(
       row.revision !== item.revision ||
       (lessonTool === 'lesson-pinta' && row.formatVersion !== 8) ||
       !isContentFingerprint(row.contentFingerprint) ||
+      // Revisão do D3: a impressão que o BFF conferiu nos bytes da cópia (gravada na entrega) é a
+      // da linha canônica do trabalho, sob a trava.
+      row.contentFingerprint !== item.contentFingerprint ||
       !row.storageRef?.startsWith('subject-lesson-creations/v1/learner_profile/') ||
       !row.storageRef.endsWith(`/${physical}`)
     )

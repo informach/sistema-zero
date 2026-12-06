@@ -75,6 +75,28 @@ describe('C2b: concluir no tablet da escola', () => {
     ).toBe(false)
   })
 
+  test('revisão do D3: a galeria que o Members não aceita entregar (limites tortos) fecha no tablet', () => {
+    const project = block('s', 'studio'),
+      drawing = block('p', 'pinta')
+    // O Estúdio recebe um trabalho só; o mínimo acima do máximo ou sem máximo também é torto.
+    for (const gallery of [
+      block('g', 'studio', { gallery: { minItems: 1, maxItems: 2 } }),
+      block('g', 'pinta', { gallery: { minItems: 1 } }),
+      block('g', 'pinta', { gallery: { minItems: 3, maxItems: 2 } }),
+      block('g', 'pinta', { gallery: { minItems: 0, maxItems: 1 } }),
+    ])
+      expect(
+        schoolTabletCompletion([project, drawing, gallery], [part(['s', 'p', 'g'], ['g'])]),
+      ).toBe(false)
+    // Os mesmos editores com limites que o Members aceita: conclui.
+    expect(
+      schoolTabletCompletion(
+        [project, drawing, block('g', 'pinta', { gallery: { minItems: 1, maxItems: 12 } })],
+        [part(['s', 'p', 'g'], ['g'])],
+      ),
+    ).toBe(true)
+  })
+
   test('D3: os trabalhos que a galeria oferece são os editores da mesma ferramenta', () => {
     const blocks = [
       block('s', 'studio'),

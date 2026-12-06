@@ -9,6 +9,7 @@
  */
 
 import type { CreatorPostLevel } from '../journey/creator-curriculum'
+import { isGalleryBlock } from '../learning/gallery-config'
 
 /** Até quantas aulas cabem num pedido do cartão da aula (`POST /members/school/lessons`). */
 export const SCHOOL_TEACHING_LESSONS_MAX = 20
@@ -223,21 +224,17 @@ export function schoolLessonGalleryWorks<Block extends TabletBlock>(
   )
 }
 
-/** D3: a galeria tem trabalhos da aula para o mínimo que ela pede. */
-function lessonGalleryReachable(
-  blocks: readonly TabletBlock[],
-  content: { kind?: unknown; gallery?: unknown },
-): boolean {
-  if (content.kind !== 'studio' && content.kind !== 'pinta') return false
-  const gallery =
-    typeof content.gallery === 'object' && content.gallery !== null
-      ? (content.gallery as { minItems?: unknown })
-      : null
-  const minItems =
-    typeof gallery?.minItems === 'number' && Number.isInteger(gallery.minItems)
-      ? Math.max(1, gallery.minItems)
-      : 1
-  return schoolLessonGalleryWorks(blocks, content.kind).length >= minItems
+/**
+ * D3: a galeria tem trabalhos da aula para o mínimo que ela pede. Revisão do D3: só a galeria que o
+ * Members aceita entregar (`isGalleryBlock`, os mesmos limites; a configuração torta não é
+ * alcançável). A galeria de experimento não é obrigatória e nunca chega aqui. A régua é a da
+ * estrutura da aula: o cartão da professora não sabe o que cada aluno guardou. Quem diz a cada aluno
+ * o que falta é a lista do player (`LessonGalleryWorks`, que só deixa escolher o trabalho guardado
+ * que o Members aceita e diz quantos ainda faltam).
+ */
+function lessonGalleryReachable(blocks: readonly TabletBlock[], content: unknown): boolean {
+  if (!isGalleryBlock(content)) return false
+  return schoolLessonGalleryWorks(blocks, content.kind).length >= content.gallery.minItems
 }
 
 /**

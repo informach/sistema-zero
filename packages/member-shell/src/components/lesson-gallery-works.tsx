@@ -6,15 +6,36 @@ import { Dialog } from '@sistemazero/ui/dialog'
 import { Check, Images, Send } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { apiSend } from '../lib/api'
-import type { LessonGalleryWork } from '../lib/lesson-gallery-works'
+import { LessonDraftOutdatedError } from '../lib/lesson-draft-cloud'
+import { type LessonGalleryWork, lessonGalleryWorkDeliverable } from '../lib/lesson-gallery-works'
 import type { LessonBlockView } from '../lib/types'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 
-/** Um trabalho desta aula na lista: a revisão guardada (`null` = ainda nada guardado). */
+/**
+ * Um trabalho desta aula na lista: a revisão guardada (`null` = ainda nada guardado) e se ela pode
+ * ser escolhida (revisão do D3: a régua do Members, `lessonGalleryWorkDeliverable`).
+ */
 interface WorkChoice extends LessonGalleryWork {
   name: string
   revision: number | null
+  deliverable: boolean
+}
+
+/** Revisão do D3: a escolha guarda a revisão vista; se ela mudar, a escolha sai e a criança confirma. */
+interface WorkSelection {
+  blockId: string
+  revision: number
+}
+
+/** A escolha ainda vale: a lista mostra o mesmo trabalho, na mesma revisão, pronto para entregar. */
+function current(choices: readonly WorkChoice[], selection: WorkSelection): boolean {
+  return choices.some(
+    (choice) =>
+      choice.blockId === selection.blockId &&
+      choice.deliverable &&
+      choice.revision === selection.revision,
+  )
 }
 
 /** Os textos da galeria da aula na escola (o tablet e a casa do perfil que veio da escola). */
@@ -25,6 +46,9 @@ export const LESSON_GALLERY_WORKS_COPY = {
   janela: 'Meus trabalhos desta aula',
   vazio: (ferramenta: string) =>
     `Ainda não há trabalho guardado nesta aula. Faça a parte do ${ferramenta} e volte aqui.`,
+  /** Revisão do D3: menos trabalhos guardados do que a galeria pede. */
+  faltam: (pedidos: number, guardados: number, ferramenta: string) =>
+    `Esta entrega pede ${pedidos} trabalhos guardados nesta aula. Você tem ${guardados}. Faça as outras partes do ${ferramenta} e volte aqui.`,
   naoGuardado: 'Ainda não guardado. Termine esta parte para poder escolher.',
   abrindo: 'Abrindo seus trabalhos…',
   erroLista: 'Não foi possível abrir seus trabalhos agora. Tente de novo.',
@@ -55,7 +79,7 @@ export function LessonGalleryWorks({
   const copy = LESSON_GALLERY_WORKS_COPY
   const [open, setOpen] = useState(false)
   const [choices, setChoices] = useState<WorkChoice[]>([])
-  const [selected, setSelected] = useState<string[]>([])
+  const [selected, setSelected] = useState<WorkSelection[]>([])
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [sending, setSending] = useState(false)
@@ -82,19 +106,24 @@ export function LessonGalleryWorks({
       const channel = tool === 'studio' ? cloud.studio : cloud.pinta
       const listed = await Promise.all(
         works.map(async (work): Promise<WorkChoice> => {
-          const remote = await channel.peek(work.blockId)
+          // Revisão do D3: o rascunho de um editor de outra versão (o transporte recusa ler) não
+          // derruba a lista: aquele trabalho aparece sem poder ser escolhido.
+          const remote = await channel.peek(work.blockId).catch((cause: unknown) => {
+            if (cause instanceof LessonDraftOutdatedError) return null
+            throw cause
+          })
           return {
             ...work,
             name: remote?.name ?? work.label,
             revision: remote ? remote.revision : null,
+            deliverable: lessonGalleryWorkDeliverable(tool, remote),
           }
         }),
       )
       setChoices(listed)
-      // A escolha que mudou de revisão ou sumiu sai da seleção.
-      setSelected((previous) =>
-        previous.filter((id) => listed.some((item) => item.blockId === id && item.revision)),
-      )
+      // A escolha que mudou de revisão, sumiu ou não pode mais ser entregue sai da seleção: a
+      // criança confirma de novo a revisão nova.
+      setSelected((previous) => previous.filter((choice) => current(listed, choice)))
     } catch (cause) {
       setError(erroDoServidor(cause, copy.erroLista))
     } finally {
@@ -112,11 +141,9 @@ export function LessonGalleryWorks({
       selected.length > config.maxItems
     )
       return
-    const items = selected.flatMap((id) => {
-      const revision = choices.find((item) => item.blockId === id)?.revision
-      return revision ? [{ itemId: id, revision }] : []
-    })
-    if (items.length !== selected.length) return
+    // Só vai a revisão que a criança escolheu, e só se a lista ainda mostra essa mesma revisão.
+    if (!selected.every((choice) => current(choices, choice))) return
+    const items = selected.map((choice) => ({ itemId: choice.blockId, revision: choice.revision }))
     busy.current = true
     setSending(true)
     setError('')
@@ -147,20 +174,22 @@ export function LessonGalleryWorks({
   }
 
   function toggle(choice: WorkChoice) {
-    if (!choice.revision) return
+    const revision = choice.revision
+    if (!choice.deliverable || !revision) return
+    const picked: WorkSelection = { blockId: choice.blockId, revision }
     setSelected((previous) =>
-      previous.includes(choice.blockId)
-        ? previous.filter((id) => id !== choice.blockId)
+      previous.some((item) => item.blockId === choice.blockId)
+        ? previous.filter((item) => item.blockId !== choice.blockId)
         : config.maxItems === 1
-          ? [choice.blockId]
+          ? [picked]
           : previous.length < config.maxItems
-            ? [...previous, choice.blockId]
+            ? [...previous, picked]
             : previous,
     )
   }
 
   const instruction = tool === 'pinta' ? copy.instrucaoPinta : copy.instrucaoEstudio
-  const saved = choices.filter((choice) => choice.revision)
+  const saved = choices.filter((choice) => choice.deliverable)
   return (
     <div className="space-y-4 rounded-2xl border bg-card p-5" data-lesson-gallery-works>
       {player?.renderInstruction?.(instruction) ?? <p>{instruction}</p>}
@@ -222,16 +251,19 @@ export function LessonGalleryWorks({
           )}
           {loading && <p role="status">{copy.abrindo}</p>}
           {!loading && !error && saved.length === 0 && <p>{copy.vazio(label)}</p>}
+          {!loading && !error && saved.length > 0 && saved.length < config.minItems && (
+            <p>{copy.faltam(config.minItems, saved.length, label)}</p>
+          )}
           <div className="grid max-h-[45dvh] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2">
             {choices.map((choice) => {
-              const checked = selected.includes(choice.blockId)
-              const hint = choice.revision
+              const checked = selected.some((item) => item.blockId === choice.blockId)
+              const hint = choice.deliverable
                 ? undefined
                 : `gallery-work-${block.id}-${choice.blockId}`
               return (
                 <label
                   key={choice.blockId}
-                  className={`space-y-1 rounded-xl border-2 p-3 ${choice.revision ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'} ${checked ? 'border-primary bg-primary/5' : 'border-border'}`}
+                  className={`space-y-1 rounded-xl border-2 p-3 ${choice.deliverable ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'} ${checked ? 'border-primary bg-primary/5' : 'border-border'}`}
                 >
                   <span className="flex items-start gap-2 text-sm">
                     <input
@@ -241,7 +273,7 @@ export function LessonGalleryWorks({
                       disabled={
                         sending ||
                         loading ||
-                        !choice.revision ||
+                        !choice.deliverable ||
                         (!checked && config.maxItems > 1 && selected.length >= config.maxItems)
                       }
                       aria-describedby={hint}

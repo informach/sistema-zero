@@ -38,6 +38,12 @@ import type { AuthorizedLearningLesson } from '../learning/learning-lesson-autho
 import type { SchoolLessonCreationsService } from './school-lesson-creations.service'
 
 type Receipt = { submittedAt: string; passed?: boolean; score?: number }
+/**
+ * Revisão do D3: quantos objetos confirmados dos trabalhos escolhidos são lidos ao mesmo tempo.
+ * Cada leitura é uma autorização inteira (a fonte atual no Auth, a aula e a sequência), presa ao
+ * bloco dela; 12 em fila passariam do prazo da borda (15 s).
+ */
+export const SCHOOL_GALLERY_DOWNLOADS_AT_ONCE = 4
 /** The lesson object tool that holds the work of each editor the gallery offers. */
 export type SchoolLessonGalleryTool = 'lesson-studio' | 'lesson-pinta'
 
@@ -67,6 +73,43 @@ class AlreadyDelivered extends DomainError {
   constructor(readonly result: Receipt) {
     super('This lesson gallery request is already delivered.')
   }
+}
+
+/**
+ * Revisão do D3: lê cada escolha com no máximo `limit` leituras ao mesmo tempo, guardando o
+ * resultado na posição da escolha. A primeira falha cancela as leituras em andamento e as que
+ * faltam, e é ela que sobe.
+ */
+async function readConcurrently<Input, Output>(
+  inputs: readonly Input[],
+  limit: number,
+  owner: AbortSignal,
+  read: (input: Input, signal: AbortSignal) => Promise<Output>,
+): Promise<Output[]> {
+  const results = new Array<Output>(inputs.length)
+  const stop = new AbortController()
+  const signal = AbortSignal.any([owner, stop.signal])
+  let cursor = 0
+  const worker = async () => {
+    while (cursor < inputs.length) {
+      signal.throwIfAborted()
+      const index = cursor++
+      const input = inputs[index]
+      if (input === undefined) return
+      try {
+        results[index] = await read(input, signal)
+      } catch (error) {
+        stop.abort(error)
+        throw error
+      }
+    }
+  }
+  try {
+    await Promise.all(Array.from({ length: Math.min(limit, inputs.length) }, worker))
+  } finally {
+    stop.abort()
+  }
+  return results
 }
 
 const NOT_SAVED =
@@ -153,7 +196,9 @@ export class CanonicalGalleryLessonDelivery {
     principal.assertScope?.(scope)
     const block = scope.lesson.blocks.find((item) => item.id === blockId)
     if (hasComingSoonBlock(scope.lesson.blocks) || !block) throw new LessonNotFoundError()
-    if (!isGalleryBlock(block.content))
+    // Revisão do D3: a galeria de experimento não entrega (como o Pinta de experimento), e recusa
+    // antes de ler os trabalhos, de admitir e de reservar a cópia.
+    if (!isGalleryBlock(block.content) || block.content.purpose === 'experiment')
       throw new ValidationError('Esta atividade não recebe trabalhos da galeria.')
     const tool = block.content.kind,
       config = block.content.gallery
@@ -205,8 +250,20 @@ export class CanonicalGalleryLessonDelivery {
       storageRef: string
       key: (revision: number, part?: string) => string
     }> = []
-    for (const selected of selection) {
-      const draft = await owned(() => principal.download(lessonTool, lessonId, selected.itemId))
+    // Revisão do D3: os objetos confirmados são lidos em paralelo, no máximo 4 por vez, e conferidos
+    // na ordem da escolha. Cada leitura é a autorização própria do bloco (a do serviço dos rascunhos
+    // é presa à seleção e vale 2 s; reaproveitar entre blocos não é seguro). A primeira falha para
+    // as outras.
+    const drafts = await readConcurrently(
+      selection,
+      SCHOOL_GALLERY_DOWNLOADS_AT_ONCE,
+      signal,
+      (selected, reading) =>
+        awaitWithSignal(() => principal.download(lessonTool, lessonId, selected.itemId), reading),
+    )
+    for (const [index, selected] of selection.entries()) {
+      const draft = drafts[index]
+      if (!draft) throw new ValidationError(NOT_SAVED)
       const identity = LearningStorageIdentitySchema.parse(draft.source.identity),
         generationCreatedAt = draft.source.generationCreatedAt,
         item = draft.item,
@@ -281,6 +338,9 @@ export class CanonicalGalleryLessonDelivery {
           hash: part.hash,
           storageKey: `${prefix}/parts/${part.hash}.gz`,
         })),
+        // Revisão do D3: a impressão que o BFF confere nos bytes da cópia fica na entrega, e o SQL
+        // (`assertLearningSubmissionSource`) compara com a linha canônica do trabalho, sob a trava.
+        contentFingerprint: work.contentFingerprint,
       }
       copies.push({ source: storageRef, destination: item.storageKey })
       for (const part of work.parts)
@@ -344,22 +404,32 @@ export class CanonicalGalleryLessonDelivery {
       copyGeneration: generation,
     })
     if (plan.completed) return plan.result
-    // The BFF read the copies: what it checked must be exactly the confirmed works of the plan.
+    // The BFF read the copies: what it checked must be exactly the confirmed works of the plan and
+    // the fingerprints the snapshot records (the SQL compares those with the canonical rows).
+    const checked = stableJson(
+      verified.map(({ itemId, revision, contentFingerprint }) => ({
+        itemId: itemId.toLowerCase(),
+        revision,
+        contentFingerprint,
+      })),
+    )
     if (
-      stableJson(
-        verified.map(({ itemId, revision, contentFingerprint }) => ({
-          itemId: itemId.toLowerCase(),
-          revision,
-          contentFingerprint,
-        })),
-      ) !==
-      stableJson(
-        plan.works.map(({ itemId, revision, contentFingerprint }) => ({
-          itemId,
-          revision,
-          contentFingerprint,
-        })),
-      )
+      checked !==
+        stableJson(
+          plan.works.map(({ itemId, revision, contentFingerprint }) => ({
+            itemId,
+            revision,
+            contentFingerprint,
+          })),
+        ) ||
+      checked !==
+        stableJson(
+          plan.snapshot.items.map(({ itemId, revision, contentFingerprint }) => ({
+            itemId,
+            revision,
+            contentFingerprint,
+          })),
+        )
     )
       throw new LearningConflictError()
     const authorize = async (checkSignal: AbortSignal) => {

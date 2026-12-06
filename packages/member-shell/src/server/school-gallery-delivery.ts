@@ -183,6 +183,8 @@ function checkPlan(
       item.revision !== asked.revision ||
       work.revision !== item.revision ||
       item.causalSha256 !== undefined ||
+      // Revisão do D3: a entrega grava a impressão do trabalho que este BFF confere nos bytes.
+      item.contentFingerprint !== work.contentFingerprint ||
       item.parts.length !== work.parts.length ||
       (lessonTool === 'lesson-pinta' && work.parts.length !== 0)
     )
@@ -242,15 +244,18 @@ async function openCopy(
   return { body: blob.body, contentType: blob.contentType, contentLength: blob.contentLength }
 }
 
-/** O desenho copiado é o documento completo da aula com a impressão do objeto confirmado. */
+/**
+ * O desenho copiado é o documento completo da aula com a impressão do objeto confirmado. Devolve a
+ * impressão calculada nos bytes da cópia (a que vai ao Members como conferida).
+ */
 async function verifyPintaCopy(
   storage: SchoolGalleryStorage,
   item: GallerySubmission['items'][number],
   work: Work,
   signal: AbortSignal,
-) {
+): Promise<string> {
   const blob = await openCopy(storage, item.storageKey, signal)
-  await readVerifiedPintaLessonGzip(
+  const verified = await readVerifiedPintaLessonGzip(
     blob,
     {
       bytes: blob.contentLength,
@@ -260,15 +265,19 @@ async function verifyPintaCopy(
     },
     signal,
   )
+  return verified.fingerprint
 }
 
-/** O projeto copiado: o manifesto selado, cada parte, os materiais, o programa e a impressão. */
+/**
+ * O projeto copiado: o manifesto selado, cada parte, os materiais, o programa e a impressão. Devolve
+ * a impressão calculada nos bytes da cópia (a que vai ao Members como conferida).
+ */
 async function verifyStudioCopy(
   storage: SchoolGalleryStorage,
   item: GallerySubmission['items'][number],
   work: Work,
   signal: AbortSignal,
-) {
+): Promise<string> {
   let remaining = LIMITS.jsonBytes
   const main = await openCopy(storage, item.storageKey, signal)
   const manifest = await readVerifiedCreationGzip(
@@ -320,7 +329,9 @@ async function verifyStudioCopy(
     invalid(),
   )
   if (!project || project.id !== item.itemId) invalid()
-  if ((await studioContentFingerprint(raw)) !== work.contentFingerprint) invalid()
+  const fingerprint = await studioContentFingerprint(raw)
+  if (!fingerprint || fingerprint !== work.contentFingerprint) invalid()
+  return fingerprint
 }
 
 /**
@@ -417,19 +428,17 @@ export function createSchoolGalleryDelivery(deps: {
         }
       }
       await Promise.all(Array.from({ length: Math.min(4, copies.length) }, worker))
-      // Os bytes copiados são o trabalho confirmado: confere cada cópia, nunca a origem.
+      // Os bytes copiados são o trabalho confirmado: confere cada cópia, nunca a origem. O que vai
+      // ao Members é a impressão calculada aqui nos bytes (o SQL compara com a linha canônica).
+      verified = []
       for (const [index, item] of snapshot.items.entries()) {
         const work = works[index]
         if (!work) invalid()
-        await (snapshot.tool === 'pinta'
+        const contentFingerprint = await (snapshot.tool === 'pinta'
           ? verifyPintaCopy(storage, item, work, lifetime)
           : verifyStudioCopy(storage, item, work, lifetime))
+        verified.push({ itemId: work.itemId, revision: work.revision, contentFingerprint })
       }
-      verified = works.map(({ itemId, revision, contentFingerprint }) => ({
-        itemId,
-        revision,
-        contentFingerprint,
-      }))
       copyGeneration = plan.data.copyGeneration
     } catch (cause) {
       if (req.signal.aborted) return error(499, 'REQUEST_CANCELLED')
