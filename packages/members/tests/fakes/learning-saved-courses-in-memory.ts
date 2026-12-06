@@ -35,15 +35,21 @@ function coordinates(context: LearningStorageContext) {
       }
 }
 
-function originalSubject(context: LearningStorageContext) {
-  return context.kind === 'adult_account'
-    ? canonicalCreationViewerForIdentity({ kind: 'adult_account', accountId: context.accountId })
-    : canonicalCreationViewerForIdentity(
-        context.scope.identity,
-        'generationCreatedAt' in context.scope
-          ? context.scope.generationCreatedAt
-          : context.scope.authCreatedAtUTC6,
-      )
+/**
+ * A origem do sujeito institucional (perfil sem conta criadora), o único caso em que o SQL guarda a
+ * origem na linha (`institutionalSubjectOriginOn`). Adulto e perfil de família conferem só a conta
+ * criadora, como no SQL: não passam pelo visualizador canônico, cujo uuid RFC recusaria ids no
+ * formato da identidade (`IDENTITY_UUID_PATTERN`, sem versão nem variante), aceitos pelo SQL.
+ */
+function institutionalOrigin(context: LearningStorageContext): CanonicalCreationViewer | null {
+  if (context.kind === 'adult_account' || context.scope.identity.creatorAccountSnapshotId !== null)
+    return null
+  return canonicalCreationViewerForIdentity(
+    context.scope.identity,
+    'generationCreatedAt' in context.scope
+      ? context.scope.generationCreatedAt
+      : context.scope.authCreatedAtUTC6,
+  )
 }
 
 /** Espelho em memória do SQL: PK (kind, sujeito, curso), ordem `saved_at desc, course_id`. */
@@ -64,7 +70,7 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
       row.creatorAccountSnapshotId !== coordinates(context).accountId ||
       (row.creatorAccountSnapshotId === null &&
         (!row.originalSubject ||
-          canonicalJson(row.originalSubject) !== canonicalJson(originalSubject(context))))
+          canonicalJson(row.originalSubject) !== canonicalJson(institutionalOrigin(context))))
     )
       throw new LearningConflictError()
     return { courseId: row.courseId, savedAt: row.savedAt } satisfies LearningSavedCourse
@@ -84,11 +90,12 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
     const existing = this.owned(context).find((row) => row.courseId === courseId)
     if (existing) return this.project(existing, context)
     const owner = coordinates(context),
-      row = {
+      origin = institutionalOrigin(context),
+      row: InMemorySavedCourseRow = {
         subjectKind: owner.kind,
         subjectId: owner.userId,
         creatorAccountSnapshotId: owner.accountId,
-        originalSubject: originalSubject(context),
+        ...(origin ? { originalSubject: origin } : {}),
         courseId,
         savedAt: this.clock(),
       }

@@ -101,19 +101,23 @@ export class AccessCheckService {
    * chave dos pais daquele perfil. Falha ao ler as chaves SOBE (5xx): o hub trata como "não
    * consegui verificar", nunca como ligada. Sem `profileId`, ou sem a ref do Clube, a resposta não
    * tem o campo e as chaves nem são lidas: a posse do Estúdio de um perfil não depende delas.
+   * `options` como no `executeQualified`.
    */
   async execute(
     userId: string,
     courseRefs: string[],
     profileId?: string,
+    options: { clube?: boolean } = {},
   ): Promise<AccessCheckResult> {
-    return (await this.executeQualified(userId, courseRefs, profileId)).access
+    return (await this.executeQualified(userId, courseRefs, profileId, options)).access
   }
 
   /**
    * Same V1 decision, with the next real entitlement boundary for a short private lease. A chave
    * dos pais (`clube`) só é lida com `profileId` e a ref do Clube pedida, ou com `options.clube`
-   * (a consulta do hub por espaço, que precisa da chave para todo perfil).
+   * `true` (a consulta do hub por espaço, que precisa da chave para todo perfil). `options.clube`
+   * `false` pede só a posse, mesmo com a ref do Clube: quem decide pelos grants e pelas comunidades
+   * (as missões) não lê nem depende da chave, como a posse simples da revisão do C4.
    */
   async executeQualified(
     userId: string,
@@ -121,7 +125,7 @@ export class AccessCheckService {
     profileId?: string,
     options: { clube?: boolean } = {},
   ) {
-    const asksClube = options.clube === true || courseRefs.some((ref) => CLUB_REFS.has(ref))
+    const asksClube = options.clube ?? courseRefs.some((ref) => CLUB_REFS.has(ref))
     const clube = profileId === undefined || !asksClube ? undefined : await this.clubeOf(profileId)
     if (profileId && this.profiles) {
       const scoped = await this.profiles.read(profileId, courseRefs)

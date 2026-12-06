@@ -107,16 +107,19 @@ export class LessonDraftAccessService {
     // `shared_journey` também no adulto) ou pelo tipo do curso (Família: curso dos pais é da conta
     // adulta). O tipo do sujeito vem da sessão (J4c); a prévia da equipe mantém o tipo do curso até a
     // J2b-3 (vínculos antigos da equipe). Rascunho de conta adulta só com o próprio usuário.
+    // A Jornada só ESTENDE o canônico ao adulto: no Kids vale o tipo do curso, então o curso dos
+    // pais (vitrine Kids, aluno `parents`) nunca guarda rascunho de perfil infantil, nem com a
+    // sessão de perfil nem com o UUID do perfil igual ao da conta.
     const audience = input.audience ?? 'kids'
     const courseKind = legacyLessonFactKind(course)
     const sessionKind = input.privileged || !input.subjectKind ? null : input.subjectKind
     const subjectKind = sessionKind ?? courseKind
+    const servesAudience =
+      lessonFactAudience(courseKind) === audience ||
+      (audience === 'adult' && courseMatchesAudience(course, audience))
     if (
-      !(sessionKind
-        ? lessonFactAudience(sessionKind) === audience &&
-          (courseMatchesAudience(course, audience) || lessonFactAudience(courseKind) === audience)
-        : lessonFactAudience(courseKind) === audience ||
-          (audience === 'adult' && courseMatchesAudience(course, audience))) ||
+      !servesAudience ||
+      (sessionKind !== null && lessonFactAudience(sessionKind) !== audience) ||
       (subjectKind === 'adult_account' && input.userId !== input.accountId)
     )
       throw new LessonNotFoundError()
