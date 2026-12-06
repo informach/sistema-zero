@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       phase:
-        description: 'ranking-red ou completa'
+        description: 'ranking-red, completa ou deploy-staging'
         default: ranking-red
         required: true
 permissions:
@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    if: inputs.phase != 'deploy-staging'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     services:
@@ -67,3 +68,26 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Tipos da implementação, compilador do workspace e heap remoto de 8 GiB
         run: node --max-old-space-size=8192 packages/members/node_modules/typescript/bin/tsc --noEmit -p packages/members/tsconfig.json
+
+  deploy-manual:
+    if: inputs.phase == 'deploy-staging'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Publicar somente a candidata qualificada na staging
+        run: node scripts/ci/manual-jornada-staging.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manual-jornada-staging
+          path: ${{ runner.temp }}/manual-jornada-staging.json

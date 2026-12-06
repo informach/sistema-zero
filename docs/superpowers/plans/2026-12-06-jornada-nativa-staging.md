@@ -6,7 +6,9 @@ manualmente na staging e integrar o mesmo ajuste nas stagings local/remota. Prod
 **Objetivo:** abrir Jornada e Estúdio com a identidade atual e o histórico preservado, sem depender
 da qualificação do ranking e sem reativar leitores antigos.
 
-**Arquitetura:** os consumidores que precisam da Jornada pedem `gamification/me` sem ranking.
+**Arquitetura:** `gamification/me` entrega a Jornada qualificada mesmo quando o caller pede
+ranking. Enquanto a coorte não estiver qualificada, somente a posição recebe
+`rankingUnavailable: true`, sem número fictício. As rotas próprias de ranking mantêm suas guardas.
 O leitor nativo continua qualificando identidade, geração e proveniência. Um operador real revisa
 explicitamente os metadados históricos por domínio, com Auth atual, snapshots completos, hashes,
 prazo original, travas e recibos imutáveis já previstos no modelo. GET nunca classifica ou adota.
@@ -27,23 +29,24 @@ prazo original, travas e recibos imutáveis já previstos no modelo. GET nunca c
 
 ## 1. Separar Jornada e ranking
 
-- [ ] Acrescentar prova que responde200 com Jornada válida sem ranking e503 para o ranking pendente.
-- [ ] Alterar somente consumidores da Jornada (`community-kids` páginas/servidores e seus comentários
-  de cache) para `getGamificationReadonly()`; posição indisponível permanece explícita no perfil.
-- [ ] Rodar RED/GREEN remoto e regressão das permissões do Estúdio. Não afrouxar o endpoint de ranking.
+- [x] Reproduzir RED remoto: a mesma Jornada válida responde200 sem ranking e503 ao pedi-lo.
+- [x] Manter o leitor nativo e separar a indisponibilidade da posição; perfil exibe mensagem própria.
+  Falhas de Auth, geração e origem continuam recusadas. Nenhum dado parcial de identidade é aceito.
+- [x] GREEN remoto do contrato novo:2 testes; SQL real de histórico5 e leitores existentes28.
+- [ ] Concluir regressões HTTP afetadas e checagem de tipos na candidata final.
 
 ## 2. Regularização histórica qualificada
 
-- [ ] Criar `application/gamification/journey-history-review.service.ts`: comando estrito de
+- [x] Criar `application/gamification/journey-history-review.service.ts`: comando estrito de
   preview/apply por sujeito/domínio; obter `HistoryIdentityInspection` e lifecycle factual Auth
   antes da transação. Reutilizar produtores/gateways existentes e o prazo mínimo das duas fontes.
-- [ ] Criar `infrastructure/persistence/drizzle/journey-history-review.repository.ts`: inventário
+- [x] Criar `infrastructure/persistence/drizzle/journey-history-review.repository.ts`: inventário
   versionado, verificação de origens, confirmação explícita, snapshot/hash esperado, contas/perfil/
   quota antes das travas de gamificação/catálogo; recibos `subject_domain_review_receipts` e
   `subject_domain_origins`, sem alterar registros de atividade. Geração vem do Auth UTC6.
-- [ ] Vincular a qualificação nativa aos recibos do próprio domínio. Uma revisão da Jornada não
+- [x] Vincular a qualificação nativa aos recibos do próprio domínio. Uma revisão da Jornada não
   autoriza adoção de persona/criações antigas sem sua revisão correspondente.
-- [ ] Criar operador `packages/members/scripts/review-journey-history.ts`, entrada JSON sem segredo,
+- [x] Criar operador `packages/members/scripts/review-journey-history.ts`, entrada JSON sem segredo,
   preview readonly por padrão; apply exige comando revisado/hash/nonce e conta/SID reais.
 - [ ] Provar SQL real: positivo preserva valores/hashes; replay; origem divergente; UUID duplo;
   Auth indisponível; prazo/rollback; snapshot alterado; âncora de outro domínio não basta.
@@ -66,3 +69,17 @@ prazo original, travas e recibos imutáveis já previstos no modelo. GET nunca c
   existente, sem conceder conquistas no ensaio. Registrar o que foi de fato conferido.
 - [ ] Integrar código/documentação nas stagings local e remota preservando o trabalho das outras
   frentes. Deixar SHA/recibo manual explícitos para a implantação canônica posterior.
+
+## Evidência e estado operacional
+
+- A candidata parte da versão61c448e efetivamente ativa na staging; não agrega a onda incompleta.
+- Run47646597213: prova RED do acoplamento ao ranking; run47647103420:2/2 GREEN.
+- Run47648753008:2 testes de contrato,5 de contexto,5 SQL de revisão e28 SQL dos leitores passaram.
+  O job de tipos apontou duas atribuições readonly nos testes, corrigidas na rodada seguinte.
+  Esse run tinha diagnóstico privado no checkout sintético; a instrumentação foi retirada.
+- A qualificação final fica no run47649661304. O resultado deve ser conferido antes de publicar.
+- A revisão factual readonly do Auth encontrou a conta da Helena e seus três perfis ativos,
+  sem colisão adulto/perfil nem divergência de geração/criador. Isso não substitui o preview SQL.
+- A integração local preserva as guardas de proveniência institucional C3b. O workflow isolado
+  desta branch NÃO substitui o CI canônico na staging. Testes/builds só no GitHub/remoto.
+- Até este registro, nenhum deploy manual nem classificação de histórico foi executado.
