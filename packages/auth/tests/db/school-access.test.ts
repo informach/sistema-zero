@@ -224,7 +224,8 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     }
   }
 
-  async function learner(registrationId = randomUUID(), institutionId = SCHOOL_A) {
+  // A escola aceita qualquer id que o Postgres aceita (a revisão do C3 usa um fora do RFC).
+  async function learner(registrationId = randomUUID(), institutionId: string = SCHOOL_A) {
     const receipt = await service().ensureLearnerProfile({
       requestId: registrationId,
       institutionId,
@@ -235,7 +236,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     return { registrationId, institutionId, profileId: receipt.profileId }
   }
 
-  async function ticket(registrationId: string, institutionId = SCHOOL_A) {
+  async function ticket(registrationId: string, institutionId: string = SCHOOL_A) {
     const { tickets } = await service().issueTickets({
       institutionId,
       institutionName: 'Escola Ipê Amarelo',

@@ -784,7 +784,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     })
 
     test('revisão do C2: a aula que a professora mandou abre fora da ordem; a outra fica trancada (423)', async () => {
-      const sent = new Set([pintaLessonId, actionLessonId, materialLessonId])
+      const sent = new Set<string>([pintaLessonId, actionLessonId, materialLessonId])
       const { f, execution, request, asked } = compose({ assigned: (id) => sent.has(id) })
       // A primeira aula abre pela sequência, sem perguntar ao serviço das escolas.
       const first = await execution.open(request(), slug(), lessonId, 'kids')

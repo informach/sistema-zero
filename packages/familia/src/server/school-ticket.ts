@@ -8,7 +8,7 @@ import {
   parentSessionOf,
 } from '@sistemazero/member-shell/lib/parent-session'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
-import type { GatewayResponse } from '@sistemazero/member-shell/server/gateway'
+import type { CallOpts, GatewayResponse } from '@sistemazero/member-shell/server/gateway'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 
@@ -38,7 +38,7 @@ export type SchoolTicketDeps = {
   getSession: () => Promise<SessionUser | null>
   gatewayFetch: <T = unknown>(
     path: string,
-    opts?: { method?: string; body?: unknown },
+    opts?: Pick<CallOpts, 'method' | 'body'>,
   ) => Promise<GatewayResponse<T>>
 }
 

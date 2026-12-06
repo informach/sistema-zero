@@ -3578,3 +3578,41 @@ cheia da conta. Não é decisão nova de produto: é o item 3 da passagem.
     já no `dd11678379`, sem estas mudanças. É a prova do serviço semanal V1
     (`SendParentReportsService` com `GetChildrenStatsService`), que não está montado. Não foi mexido.
   - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador ficam com o CI.
+
+### Tipos (CI 47600256225) (commit local)
+
+O CI da staging em `b4e1f91fe5` (esta frente até o C2b) reprovou o `typecheck` de members,
+member-shell, institutions, community-kids, familia e api-gateway, e o `next build` do e2e do Kids.
+Eram 80 erros de tipo. O comportamento não muda.
+
+- **Rotas do tablet no member-shell.** O guarda e o `deviceOr409` devolviam dois objetos literais.
+  O TypeScript juntava os dois com `denied?: undefined`: o `'denied' in x` não separava e o handler
+  parecia devolver `undefined`. Agora o retorno é explícito (o `deviceOr409` com a assinatura que a
+  outra frente já pôs na staging).
+- **O curso do tablet no Kids.** `readSchoolPlayer` lia `viewMode` num `CourseDetailView`. Agora lê
+  a vista nativa que o `schoolDetail` devolve (`NativeCourseDetailView`) e entrega a de estudo. Era o
+  mesmo erro do `next build`.
+- **As partes do rascunho no Members.** A parte guardada é a numerada (`rev`) ou a selada. O
+  `download` da escola só aceita a numerada. A selada (só do Estúdio livre) recusa com conflito. O
+  `read` ganhou o tipo explícito, com o selo do Pinta opcional.
+- **Família.** O `gatewayFetch` do bilhete usa os campos do `CallOpts`.
+- **Testes.** O `toEqual` do Bun confere o tipo do esperado: o esperado agora tem o tipo do valor (a
+  trava da aula, o recibo do commit, a identidade da escola com a matrícula). Listas de cabeçalhos
+  são `Record<string, string>`. Conjuntos com ids do `randomUUID()` são `Set<string>`. O bloco da
+  galeria no banco tem `initialAsset: null`. Os bytes do gzip são `Uint8Array<ArrayBuffer>`. O
+  `fetch` falso leva o `preconnect`.
+- **O mesmo padrão no C3, antes do CI.** `kids-profile-admission` (cabeçalhos),
+  `profile-commercial-origin-gateway` (a origem tipada), `guardian-progress-taken-profile`
+  (conjunto de ids) e, no Auth, `school-access` (o `learner` e o `ticket` aceitam o id da escola fora
+  do RFC).
+- Provas locais, um arquivo por vez, todas verdes: api-gateway `school-licenses-routes` (11); Kids
+  `school-tablet-pages` (1, processo próprio, com o fixture de 2); Família `school-ticket` (12);
+  member-shell `school-learning-c2b-bff` (15), `school-lesson-creations-bff` (13) e
+  `school-tablet-bff` (13); members `school-lesson-creations.service` (6),
+  `learning-submission-source` (4), `kids-profile-admission` (11),
+  `profile-commercial-origin-gateway` (1) e `school-lesson-deliveries-routes` (5); members no
+  Postgres local `school-lesson-c2b` (4), `school-lesson-player` (5),
+  `guardian-progress-taken-profile` (2) e `school-lesson-creations` (5); institutions `isolation`
+  (66) e Auth `school-access` (27), cada um num banco novo; Biome nos arquivos mexidos.
+- O fixture de navegador `school-tablet-browser.tsx` só roda no CI. A prova dos tipos é a próxima
+  rodada do CI: o `typecheck` e o `next build` não rodam na máquina.

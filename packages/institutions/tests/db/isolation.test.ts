@@ -5,6 +5,7 @@ import path from 'node:path'
 import {
   ENROLLMENT_AUTHORIZATION_VERSION,
   type SchoolStaffRole,
+  type SchoolStudentLessonAssignmentView,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_PRICE_BANDS } from '@sistemazero/core/school-pricing'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -4612,15 +4613,12 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     outra.gateway.owners.set(outra.PERFIL, FAMILIA)
     const daOutra = await outra.activities.familySchool(FAMILIA, outra.PERFIL)
-    expect(daOutra.enrollments.map((e) => e.institutionName)).toEqual([
-      (
-        await withStaff(connection.db, (tx) =>
-          tx.execute<{ name: string }>(
-            sql`select name from institutions.institutions where id = ${outra.C}`,
-          ),
-        )
-      )[0]?.name,
-    ])
+    const [outraEscola] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ name: string }>(
+        sql`select name from institutions.institutions where id = ${outra.C}`,
+      ),
+    )
+    expect(daOutra.enrollments.map((e) => e.institutionName)).toEqual([outraEscola?.name ?? ''])
     expect(daOutra.enrollments[0]?.activities.every((a) => a.activityId !== aberta.id)).toBe(true)
     // A matrícula encerrada some da leitura da família.
     await withStaff(connection.db, (tx) =>
@@ -4636,7 +4634,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const { C, quinto, PERFIL, paula, activities } = await escolaE4('escola-c2-aula')
     const outra = await escolaE4('escola-c2-aula-outra')
     const jornada = { kind: 'jornada_aula', lessonId: AULA }
-    const nao = { assigned: false, assignmentId: null }
+    const nao: SchoolStudentLessonAssignmentView = { assigned: false, assignmentId: null }
     const pergunta = (escola: { C: string; activities: typeof activities }, profileId = PERFIL) =>
       escola.activities.studentLessonAssignment({
         institutionId: escola.C,

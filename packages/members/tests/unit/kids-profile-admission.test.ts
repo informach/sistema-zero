@@ -208,12 +208,13 @@ describe('C3: admissão do perfil assumido da escola', () => {
 
   test('só a credencial dedicada do Auth, sem contexto humano, e nunca pela materialização da conta', async () => {
     const f = app()
-    for (const headers of [
+    const attempts: Record<string, string>[] = [
       {},
       { 'x-internal-token': 'general-members-token' },
       { 'x-internal-token': token, authorization: 'Bearer fixture' },
       { 'x-internal-token': token, 'x-auth-user-id': owner.userId },
-    ])
+    ]
+    for (const headers of attempts)
       expect((await f.request(command, headers, path)).status).toBe(401)
     expect(f.institutionalCalls).toEqual([])
     const response = await f.request(command, { 'x-internal-token': token }, path)

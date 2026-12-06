@@ -7,12 +7,17 @@ import {
   SchoolLearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
-import { type CreationRecord, toCreationSummary } from '../../domain/creations/creation'
+import {
+  type CreationRecord,
+  type CreationSummary,
+  toCreationSummary,
+} from '../../domain/creations/creation'
 import {
   type LessonCreationAccessRequest,
   LessonCreationAccessRequestSchema,
   type LessonCreationSelection,
 } from '../../domain/creations/lesson-creation-context'
+import { LearningConflictError } from '../../domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { NativeLessonCreationsService } from '../creations/native-lesson-creations.service'
 import type { SchoolLearningExecutionRequest } from '../learning/learning-execution-request'
@@ -66,6 +71,12 @@ export const SchoolLessonCreationTargetSchema = z
   .readonly()
 export type SchoolLessonCreationTarget = z.infer<typeof SchoolLessonCreationTargetSchema>
 
+/** The tablet read: the public summary and, only for the sealed lesson drawing, the seal. */
+export interface SchoolLessonCreationRead {
+  item: CreationSummary | null
+  pintaLessonStorage?: typeof PINTA_LESSON_STORAGE_PROTOCOL
+}
+
 /**
  * C1 (Sistema Zero Escola): the school lesson drafts over the canonical writer. Only the badge
  * actor reaches this service; it never accepts an account, parental or support actor, a FREE
@@ -110,7 +121,7 @@ export class SchoolLessonCreationsService {
    * Summary of the current revision, or `null` when nothing was stored. Never admits. A lesson
    * drawing says whether the stored object is the sealed one (`pintaLessonStorage`).
    */
-  async read(target: SchoolLessonCreationTarget) {
+  async read(target: SchoolLessonCreationTarget): Promise<SchoolLessonCreationRead> {
     const result = await this.deps.creations.get(this.request(target, 'read_own'))
     const record = stored(result.result)
     if (!record) return { item: null }
@@ -137,7 +148,14 @@ export class SchoolLessonCreationsService {
     return {
       item: record ? toCreationSummary(record) : null,
       storageRef: record ? record.storageRef : null,
-      parts: record ? record.parts.map(({ hash, bytes, rev }) => ({ hash, bytes, rev })) : [],
+      // Os rascunhos da aula só têm partes numeradas (a parte selada é só do Estúdio livre): uma
+      // parte sem revisão aqui é defeito do registro, nunca um endereço a assinar.
+      parts: record
+        ? record.parts.map((part) => {
+            if (!('rev' in part)) throw new LearningConflictError()
+            return { hash: part.hash, bytes: part.bytes, rev: part.rev }
+          })
+        : [],
       source: {
         identity: structuredClone(context.identity),
         generationCreatedAt: context.generationCreatedAt,

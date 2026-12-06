@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib'
 import {
   CREATION_LIMITS,
   CREATION_UPLOAD_URL_TTL_SECONDS,
+  type CreationStorageTool,
   canonicalJson,
   creationStorageKey,
 } from '@sistemazero/core/creations'
@@ -42,7 +43,7 @@ const identity = {
 }
 const sha = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
 const objectHash = (value: unknown) => sha(canonicalJson(value))
-const key = (revision: number, subject = PROFILE, tool = 'lesson-molda') =>
+const key = (revision: number, subject = PROFILE, tool: CreationStorageTool = 'lesson-molda') =>
   canonicalLessonCreationObjectKey(
     { ...identity, profileId: subject },
     BIRTH,

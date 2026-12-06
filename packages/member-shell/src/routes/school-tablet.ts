@@ -9,7 +9,7 @@ import { z } from 'zod'
 import type { SchoolBadgePreviewView, SchoolTabletDeviceView } from '../lib/school-tablet'
 import { bearerGatewayFetch, type GatewayResponse, publicAuthPost } from '../server/gateway'
 import type { SchoolTabletModule } from '../server/school-tablet'
-import { verifySchoolAccessToken } from '../server/session'
+import { type SchoolTabletClaims, verifySchoolAccessToken } from '../server/session'
 
 const NO_STORE = { 'cache-control': 'no-store' }
 const id = z.string().uuid()
@@ -99,7 +99,10 @@ async function bodyOf(req: Request): Promise<unknown> {
  */
 export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModule }) {
   /** A sessão do crachá de agora e a prova da página (mutação: obrigatória e igual). */
-  async function guard(req: Request, write: boolean) {
+  async function guard(
+    req: Request,
+    write: boolean,
+  ): Promise<{ session: SchoolTabletClaims } | { denied: ReturnType<typeof error> }> {
     const session = await tablet.readSession()
     if (!session) return { denied: error('SCHOOL_SESSION_REQUIRED', 401) } as const
     const expected = req.headers.get('x-sz-session')
@@ -107,7 +110,9 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
       return { denied: error('SESSION_CHANGED', 409) } as const
     return { session } as const
   }
-  async function deviceOr409() {
+  async function deviceOr409(): Promise<
+    { deviceToken: string } | { denied: ReturnType<typeof error> }
+  > {
     const deviceToken = await tablet.getDeviceToken()
     return deviceToken ? { deviceToken } : { denied: error('SCHOOL_DEVICE_REQUIRED', 409) }
   }

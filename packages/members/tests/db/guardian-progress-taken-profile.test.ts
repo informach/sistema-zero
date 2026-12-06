@@ -145,7 +145,7 @@ describe.skipIf(!configured)('revisão do C3: o Progresso do Família com o perf
       parent = { userId: family, sessionId: randomUUID() }
     const taken = await takenFromSchool(40),
       sibling = await createdByFamily(family, 15)
-    const mine = new Set([taken, sibling])
+    const mine = new Set<string>([taken, sibling])
     const { children } = await service(
       (request) =>
         request.actor.userId === family &&

@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { ProfileCommercialOrigin } from '@sistemazero/core/profile-admission'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { createProfileCommercialOriginGateway } from '../../src/infrastructure/gateways/profile-commercial-origin.gateway'
 
@@ -41,7 +42,7 @@ test('revisão do C3: rede, prazo e resposta torta do Auth viram a indisponibili
     LearningIdentityUnavailableError,
   )
   const now = Date.now()
-  const proof = {
+  const proof: ProfileCommercialOrigin = {
     profileId,
     model: 'profile_allocation',
     checkedAt: new Date(now).toISOString(),
