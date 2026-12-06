@@ -3328,3 +3328,6 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
 - **E-3 (escolha do conteúdo), em `f62ad0538b`:** migrations Institutions `0028_e3_workshop_offerings`
   (gerada) e `0029_e3_workshop_offerings_rls` (custom). Rotas internas novas no Members, só do HMAC
   `institutions`: `GET /members/internal/school-content/workshop-courses[/:courseId]`.
+- **E-4 (agenda com reserva), em `c21a98a229`:** migrations Institutions `0030_e4_workshop_offerings_institution`
+  (índice único, gerado à parte porque no mesmo arquivo a FK vinha antes do índice),
+  `0031_e4_workshop_schedules` (gerada) e `0032_e4_workshop_schedules_rls` (custom).
