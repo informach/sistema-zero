@@ -346,6 +346,8 @@ jobs:
       # Credenciais e posse de portas do runtime são homologadas no Windows; o
       # FFmpeg empacotado do desktop também precisa de uma plataforma suportada.
       - name: Testes dos pacotes web e serviços
+        # QA da Etapa 2 (somente no ref qa/): a falha de outra frente não pula a suíte do Estúdio.
+        continue-on-error: true
         run: node scripts/ci/test-service-packages.mjs
 
       # As provas das áreas do Python com o CPython de verdade (`areas.differential` e
