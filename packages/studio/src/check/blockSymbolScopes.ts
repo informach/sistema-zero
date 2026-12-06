@@ -28,6 +28,7 @@ type Node = Record<string, unknown>
 interface Scope {
   parent?: Scope
   names: ReadonlySet<string>
+  uncertain?: boolean
 }
 const record = (value: unknown): value is Node =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -147,7 +148,10 @@ export function createBlockSymbolScopes(project: unknown) {
               if (record(parameter)) add(names, parameter.name)
           pending.push({
             head,
-            scope: statement || names.size ? { parent: current.scope, names } : current.scope,
+            scope:
+              !definition || statement || names.size
+                ? { parent: current.scope, names, ...(!definition ? { uncertain: true } : {}) }
+                : current.scope,
             depth: current.depth + 1,
           })
         }
@@ -160,6 +164,7 @@ export function createBlockSymbolScopes(project: unknown) {
     if (!scope) throw new ProjectSymbolResolutionError()
     const emitted = normalizeIdentifier(name)
     while (scope) {
+      if (scope.uncertain) throw new ProjectSymbolResolutionError()
       if (scope.names.has(emitted)) return true
       scope = scope.parent
     }

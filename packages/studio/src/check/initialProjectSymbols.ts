@@ -7,13 +7,12 @@ import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingRefere
 
 type Node = Record<string, unknown>
 type Kind = 'variable' | 'function' | 'class'
-type Scope = 'global' | 'game'
+type Scope = 'project'
 type Reference =
   | { source: 'literal'; name: string }
-  | { source: 'inaccessible' }
   | { source: 'model'; name: string; scope: Scope }
 interface Declaration {
-  scope: 'global' | 'game'
+  scope: Scope
   kind: Kind
   type: string
   name: string
@@ -33,10 +32,10 @@ function declarations(project: unknown): Declaration[] {
   const ir = project.ir
   const roots: { scope: Declaration['scope']; body: unknown }[] = record(ir.behavior)
     ? [
-        { scope: 'global', body: ir.behavior.molds },
-        { scope: 'game', body: ir.behavior.start },
+        { scope: 'project', body: ir.behavior.molds },
+        { scope: 'project', body: ir.behavior.start },
       ]
-    : [{ scope: 'global', body: ir.js }]
+    : [{ scope: 'project', body: ir.js }]
   const result: Declaration[] = []
   let budget = 200_000
   for (const root of roots) {
@@ -174,38 +173,27 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
     if (sources.length === 1 && sources[0] && candidates?.length === 1 && candidates[0])
       matches.set(sources[0], candidates[0])
   }
-  const referenceFor = (name: string, kind: Kind, scope: Scope = 'game'): Reference => {
+  const referenceFor = (name: string, kind: Kind): Reference => {
     const available = originalByName.get(`${kind}:${name}`) ?? []
     if (!available.length) return { source: 'literal', name }
-    // The game's binding shadows a global binding exactly as in the generated run scope.
-    const scoped =
-      scope === 'global'
-        ? available.filter((item) => item.scope === 'global')
-        : available.some((item) => item.scope === 'game')
-          ? available.filter((item) => item.scope === 'game')
-          : available
-    if (!scoped.length) return { source: 'inaccessible' }
-    if (scoped.length !== 1) throw new ProjectSymbolResolutionError()
-    const source = scoped[0]
+    // Molds and start share the same generated project-run lexical scope.
+    // Editing areas are provenance, not separate JavaScript namespaces.
+    if (available.length !== 1) throw new ProjectSymbolResolutionError()
+    const source = available[0]
     const matched = source && matches.get(source)
     if (!matched) throw new ProjectSymbolResolutionError()
     return { source: 'model', name: matched.name, scope: matched.scope }
   }
   const resolve = (name: string, kind: Kind) => {
     const result = referenceFor(name, kind)
-    if (result.source === 'inaccessible') throw new ProjectSymbolResolutionError()
     return result.name
   }
   return {
     reference: referenceFor,
-    currentScope: (name: string, scope: Scope): Scope | undefined => {
+    currentScope: (name: string): Scope | undefined => {
       const available = currentByName.get(normalizeIdentifier(name)) ?? []
-      const scoped =
-        scope === 'game' && available.some((item) => item.scope === 'game')
-          ? available.filter((item) => item.scope === 'game')
-          : available.filter((item) => item.scope === 'global')
-      if (scoped.length > 1) throw new ProjectSymbolResolutionError()
-      return scoped[0]?.scope
+      if (available.length > 1) throw new ProjectSymbolResolutionError()
+      return available[0]?.scope
     },
     variable: (name: string) => resolve(name, 'variable'),
     function: (name: string) => resolve(name, 'function'),

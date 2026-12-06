@@ -41,18 +41,16 @@ export function createBlockSymbolFieldMatcher(
   symbolsFor: () => Symbols,
 ): ProjectBlockFieldMatcher {
   let localAt: ReturnType<typeof createBlockSymbolScopes> | undefined
-  return ({ block, blockType, field, expected, actual, area }) => {
+  return ({ block, blockType, field, expected, actual }) => {
     const kind = fields.get(blockType)?.get(field)
     if (!kind || typeof expected !== 'string') return undefined
-    const symbols = symbolsFor(),
-      scope = area === 'molds' ? 'global' : 'game'
-    const reference = symbols.reference(expected, kind, scope)
+    const symbols = symbolsFor()
+    const reference = symbols.reference(expected, kind)
     if (reference.source === 'literal') return undefined
-    if (reference.source === 'inaccessible' || String(actual) !== reference.name) return false
+    if (String(actual) !== reference.name) return false
     localAt ??= createBlockSymbolScopes(project)
     return (
-      !localAt(block, reference.name) &&
-      symbols.currentScope(reference.name, scope) === reference.scope
+      !localAt(block, reference.name) && symbols.currentScope(reference.name) === reference.scope
     )
   }
 }
