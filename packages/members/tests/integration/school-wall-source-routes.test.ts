@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import type { SchoolWallSourceKey } from '@sistemazero/core/institutions'
 import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
+import { SchoolWallRuntimeService } from '../../src/application/school-access/school-wall-runtime.service'
 import { SchoolWallSourceService } from '../../src/application/school-access/school-wall-source.service'
 import type { SchoolWallSourceRecord } from '../../src/domain/ports/school-wall-source.port'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
@@ -27,7 +28,7 @@ const record: SchoolWallSourceRecord = {
   title: 'O farol que pisca',
 }
 
-function server(withService = true) {
+function server(withService = true, withRuntime = true) {
   const asked: SchoolWallSourceKey[][] = []
   const app = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
@@ -48,6 +49,15 @@ function server(withService = true) {
               }),
             }
           : {}),
+        // D2: sem a política do ambiente montada, o serviço recusa depois de conferir o pedido.
+        ...(withRuntime
+          ? {
+              runtime: new SchoolWallRuntimeService(
+                { read: async (keys) => keys.map(() => record) },
+                undefined,
+              ),
+            }
+          : {}),
       }),
     )
   return { app, asked }
@@ -55,7 +65,7 @@ function server(withService = true) {
 
 function post(
   app: ReturnType<typeof server>['app'],
-  op: 'sources' | 'download',
+  op: 'sources' | 'download' | 'runtime' | 'runtime/student' | 'runtime/staff',
   body: unknown,
   headers: Record<string, string> = {},
 ) {
@@ -128,5 +138,36 @@ describe('C4: a fonte do jogo do mural da escola no Members', () => {
         })
       ).status,
     ).toBe(409)
+  })
+
+  test('D2: o ambiente do jogo só para o BFF (member-shell), com o token, sem pessoa', async () => {
+    const { app } = server()
+    const body = { viewer: { kind: 'school_staff', userId: profileId }, source: key, request: {} }
+    const shell = { 'x-consumer-id': 'member-shell' }
+    // Revisão do D2: uma rota por quem joga (o crachá e a equipe); o caminho sem ela não existe.
+    expect((await post(app, 'runtime', body, shell)).status).toBe(404)
+    for (const op of ['runtime/student', 'runtime/staff'] as const) {
+      expect((await post(app, op, body)).status).toBe(403)
+      const torto = await post(app, op, body, shell)
+      expect(torto.status).toBe(400)
+      expect(torto.headers.get('cache-control')).toBe('private, no-store')
+    }
+    // O serviço das escolas não pede o ambiente; o BFF não lê as fontes.
+    expect((await post(app, 'runtime/staff', body)).status).toBe(403)
+    expect((await post(app, 'sources', { items: [key] }, shell)).status).toBe(403)
+    expect(
+      (await post(app, 'runtime/staff', body, { ...shell, 'x-internal-token': 'outro' })).status,
+    ).toBe(401)
+    expect(
+      (await post(app, 'runtime/staff', body, { ...shell, authorization: 'Bearer x' })).status,
+    ).toBe(403)
+    expect(
+      (await post(app, 'runtime/staff', body, { ...shell, 'x-auth-user-id': profileId })).status,
+    ).toBe(403)
+    expect((await post(server(true, false).app, 'runtime/staff', body, shell)).status).toBe(424)
+    // O pedido torto chega ao serviço e volta 400, sem ler a fonte.
+    const torto = await post(app, 'runtime/staff', body, shell)
+    expect(torto.status).toBe(400)
+    expect(torto.headers.get('cache-control')).toBe('private, no-store')
   })
 })

@@ -1,5 +1,9 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
-import { PintaLessonDeliveryInputSchema } from '@sistemazero/core/learning'
+import {
+  PintaLessonDeliveryInputSchema,
+  SchoolLessonGalleryDeliveryInputSchema,
+  SchoolLessonGalleryVerifiedSchema,
+} from '@sistemazero/core/learning'
 import { SchoolLearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
@@ -14,11 +18,17 @@ const UNAVAILABLE = {
 }
 const Params = z.strictObject({ lessonId: z.uuid(), blockId: z.uuid() })
 const Target = { actor: SchoolLearningDeliveryActorSchema, input: PintaLessonDeliveryInputSchema }
+const GalleryTarget = {
+  actor: SchoolLearningDeliveryActorSchema,
+  input: SchoolLessonGalleryDeliveryInputSchema,
+}
 
 export interface SchoolLessonDeliveriesRoutesDeps {
   internalToken?: string
   /** Sem o serviço montado, as rotas respondem 424. */
-  service?: Pick<SchoolLessonDeliveryService, 'preparePinta' | 'commitPinta'>
+  service?: Pick<SchoolLessonDeliveryService, 'preparePinta' | 'commitPinta'> &
+    /** D3: a galeria da aula; sem ela montada, as rotas da galeria respondem 424. */
+    Partial<Pick<SchoolLessonDeliveryService, 'prepareGallery' | 'commitGallery'>>
 }
 
 /**
@@ -31,10 +41,14 @@ export interface SchoolLessonDeliveriesRoutesDeps {
  *   reserva a cópia. Devolve a cópia a fazer e a fonte privada, de onde o BFF deriva o endereço.
  * - `commit`: relê a cópia feita, confere os bytes e grava a entrega pelo gravador canônico.
  *
- * A entrega pela galeria não tem rota aqui: segue fechada ao crachá.
+ * D3: a galeria da aula (`gallery/.../prepare` e `/commit`) escolhe entre os trabalhos DESTA aula:
+ *   o plano traz as cópias, a fonte privada e a impressão de cada trabalho; o BFF copia, confere os
+ *   bytes e manda o que conferiu (`verified`), e o Members grava pelo gravador canônico.
  */
 export function schoolLessonDeliveriesRoutes(deps: SchoolLessonDeliveriesRoutesDeps) {
   const base = '/members/internal/school-student/lesson-deliveries/pinta/:lessonId/:blockId'
+  const galleryBase =
+    '/members/internal/school-student/lesson-deliveries/gallery/:lessonId/:blockId'
   return new Elysia({ name: 'school-lesson-deliveries' })
     .onRequest(({ set }) => {
       set.headers['cache-control'] = 'private, no-store'
@@ -84,6 +98,42 @@ export function schoolLessonDeliveriesRoutes(deps: SchoolLessonDeliveriesRoutesD
             storageKey: z.string().min(1).max(512),
             url: z.string().min(1).max(8192),
           }),
+        }),
+      },
+    )
+    .post(
+      `${galleryBase}/prepare`,
+      ({ params, body, set, request }) => {
+        const service = deps.service
+        if (!service?.prepareGallery) {
+          set.status = 424
+          return UNAVAILABLE
+        }
+        return service.prepareGallery({ actor: body.actor, ...params }, body.input, {
+          signal: request.signal,
+        })
+      },
+      { params: Params, body: z.strictObject(GalleryTarget) },
+    )
+    .post(
+      `${galleryBase}/commit`,
+      ({ params, body, set, request }) => {
+        const service = deps.service
+        if (!service?.commitGallery) {
+          set.status = 424
+          return UNAVAILABLE
+        }
+        return service.commitGallery({ actor: body.actor, ...params }, body.input, body.verified, {
+          signal: request.signal,
+          copyGeneration: body.copyGeneration,
+        })
+      },
+      {
+        params: Params,
+        body: z.strictObject({
+          ...GalleryTarget,
+          copyGeneration: z.uuid(),
+          verified: SchoolLessonGalleryVerifiedSchema,
         }),
       },
     )

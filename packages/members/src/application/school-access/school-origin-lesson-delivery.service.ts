@@ -1,4 +1,7 @@
-import type { PintaLessonDeliveryInput } from '@sistemazero/core/learning'
+import type {
+  PintaLessonDeliveryInput,
+  SchoolLessonGalleryDeliveryInput,
+} from '@sistemazero/core/learning'
 import {
   type LearningDeliveryActor,
   LearningDeliveryActorSchema,
@@ -18,6 +21,11 @@ import {
   CanonicalPintaLessonDelivery,
   type SchoolPintaDeliveryPlan,
 } from './school-lesson-delivery.service'
+import {
+  type CanonicalGalleryDeliveryPrincipal,
+  CanonicalGalleryLessonDelivery,
+  type SchoolGalleryDeliveryPlan,
+} from './school-lesson-gallery-delivery.service'
 import type { SchoolOriginLessonCreationsService } from './school-origin-lesson-creations.service'
 
 /** The lesson block that the profile session at home delivers. The browser never chooses it. */
@@ -51,6 +59,7 @@ export type SchoolOriginLessonDeliveryTarget = z.infer<
  */
 export class SchoolOriginLessonDeliveryService {
   private readonly delivery: CanonicalPintaLessonDelivery
+  private readonly gallery: CanonicalGalleryLessonDelivery
   constructor(
     private readonly deps: CanonicalPintaDeliveryDeps & {
       admission: Pick<SchoolOriginAdmissionReader, 'admitted'>
@@ -60,6 +69,54 @@ export class SchoolOriginLessonDeliveryService {
     },
   ) {
     this.delivery = new CanonicalPintaLessonDelivery(deps)
+    this.gallery = new CanonicalGalleryLessonDelivery(deps)
+  }
+
+  /**
+   * D3: em casa, o perfil que veio da escola escolhe entre os trabalhos DESTA aula (os rascunhos do
+   * C3b dos editores da ferramenta da galeria). A mesma régua do Pinta: só a origem da escola, já
+   * admitida, nunca admite.
+   */
+  private galleryPrincipal(
+    target: SchoolOriginLessonDeliveryTarget,
+  ): CanonicalGalleryDeliveryPrincipal {
+    const pinta = this.principal(target),
+      actor = target.actor
+    if (actor.kind !== 'learner_profile') throw new LearningIdentityUnavailableError()
+    return {
+      profileId: pinta.profileId,
+      request: pinta.request,
+      ...(pinta.assertScope ? { assertScope: pinta.assertScope } : {}),
+      admit: pinta.admit,
+      download: (tool, lessonId, blockId) =>
+        this.deps.drafts.download({ actor, tool, blockId, lessonId }),
+    }
+  }
+
+  prepareGallery(
+    targetInput: SchoolOriginLessonDeliveryTarget,
+    commandInput: SchoolLessonGalleryDeliveryInput,
+    options: { signal?: AbortSignal; copyGeneration?: string } = {},
+  ): Promise<SchoolGalleryDeliveryPlan> {
+    const target = SchoolOriginLessonDeliveryTargetSchema.parse(targetInput)
+    return this.gallery.prepareGallery(this.galleryPrincipal(target), target, commandInput, options)
+  }
+
+  /** Private transport only: the BFF has copied this generation and checked the copied bytes. */
+  commitGallery(
+    targetInput: SchoolOriginLessonDeliveryTarget,
+    commandInput: SchoolLessonGalleryDeliveryInput,
+    verified: unknown,
+    options: { signal?: AbortSignal; copyGeneration: string },
+  ) {
+    const target = SchoolOriginLessonDeliveryTargetSchema.parse(targetInput)
+    return this.gallery.commitGallery(
+      this.galleryPrincipal(target),
+      target,
+      commandInput,
+      verified,
+      options,
+    )
   }
 
   private principal(target: SchoolOriginLessonDeliveryTarget): CanonicalPintaDeliveryPrincipal {

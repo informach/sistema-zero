@@ -52,8 +52,9 @@ await runSchoolTabletBrowser(
 
 // C2b: a aula com o projeto Python do Estúdio no tablet. O ambiente Python sai pelo BFF do crachá
 // (`/api/escola/membros/.../studio-runtime`, com a prova da sessão) e o bloco fica pronto, sem o
-// "Não foi possível preparar o ambiente Python". O projeto é guardado pela sessão do crachá. O
-// bloco não oferece o mural (o texto fica no lugar) e a galeria de casa continua fora do tablet.
+// "Não foi possível preparar o ambiente Python". O projeto é guardado pela sessão do crachá. D3: a
+// galeria da aula escolhe entre os trabalhos desta aula (aqui não há editor do Pinta, então ela diz
+// que não há trabalho guardado) e nada vai para a galeria de casa.
 // A aula, o vínculo do projeto, a decisão do ambiente, os rascunhos e a análise da linguagem são
 // respondidos na página (`fixtures/school-tablet-python-lesson.ts`, o mesmo módulo da montagem em
 // happy-dom de `school-lesson-player.test.tsx`). O servidor da prova só grava esses pedidos: a
@@ -77,13 +78,10 @@ await runSchoolTabletBrowser(
   },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
     await page.goto(`${origin}/escola/aula/${AULA_PYTHON}`)
-    await page
-      .getByText('Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.')
-      .waitFor()
-    // C4: o Python não vai ao mural da escola nesta etapa (o texto no lugar do botão).
-    await page
-      .getByText('Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.')
-      .waitFor()
+    // D3: a galeria da aula no lugar da galeria de casa.
+    await page.getByRole('button', { name: 'Escolher nesta aula' }).waitFor({ timeout: 60_000 })
+    // D2: o Python vai ao mural da escola com a mesma régua do Clássico (o botão no bloco).
+    await page.getByRole('button', { name: 'Mandar para o mural da escola' }).waitFor()
     const runtimePath = `/api/escola/membros/lessons/${AULA_PYTHON}/blocks/${BLOCO_PYTHON}/studio-runtime`
     // O Estúdio carrega antes de pedir o ambiente. No CI o "Carregando o Estúdio..." pode durar mais
     // que a espera, e o texto do ambiente ainda não apareceu, então ele sozinho não é sinal: esperar
@@ -108,6 +106,21 @@ await runSchoolTabletBrowser(
     assert.equal(await page.getByText(/Não foi possível preparar o ambiente Python/).count(), 0)
     assert.equal(await page.getByText(/Seu acesso mudou/).count(), 0)
     assert.equal(await page.getByRole('button', { name: /Compartilhar/ }).count(), 0)
+    // D3: a galeria abre a lista DESTA aula; a aula não tem editor do Pinta, então não há o que
+    // escolher, e nada vai para a galeria de casa nem para a entrega.
+    await page.getByRole('button', { name: 'Escolher nesta aula' }).click()
+    await page
+      .getByText('Ainda não há trabalho guardado nesta aula. Faça a parte do Pinta e volte aqui.')
+      .waitFor({ timeout: 30_000 })
+    assert.equal(await page.getByRole('button', { name: /Escolher no/ }).count(), 0)
+    assert.equal(
+      posts.some(
+        (p) => p.path.endsWith('/gallery-delivery') || p.path.startsWith('/api/creations'),
+      ),
+      false,
+      'a galeria do tablet não vai à galeria de casa',
+    )
+    await page.keyboard.press('Escape')
     assert.equal(
       posts.some((p) => p.path.startsWith('/api/members/') || p.path.startsWith('/api/studio/')),
       false,
@@ -128,6 +141,8 @@ await runSchoolTabletBrowser(
         animations: 'disabled',
       })
     }
-    console.log('OK: C2b Python pronto no tablet pelo BFF do crachá; mural e galeria fora.')
+    console.log(
+      'OK: C2b Python pronto no tablet pelo BFF do crachá; D3 galeria com os trabalhos da aula.',
+    )
   },
 )

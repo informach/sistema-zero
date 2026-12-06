@@ -11,6 +11,9 @@ import { randomUUID } from 'node:crypto'
 import { CREATION_LIMITS } from '@sistemazero/core/creations'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
+  defaultLessonSection,
+  type GallerySubmission,
+  galleryCopyItemPrefix,
   type PintaLessonDelivery,
   pintaLessonDeliveryForOwner,
   pintaLessonDeliveryKey,
@@ -50,6 +53,7 @@ import {
   creations,
   galleryCopyAttempts,
   lessonBlocks,
+  lessonStructures,
   lessons,
   modules,
   studioSubmissions,
@@ -101,6 +105,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       nextPintaId = randomUUID(),
       galleryLessonId = randomUUID(),
       galleryId = randomUUID(),
+      // D3: a aula com um desenho e a galeria que escolhe entre os trabalhos dela.
+      worksLessonId = randomUUID(),
+      worksPintaId = randomUUID(),
+      worksGalleryId = randomUUID(),
+      worksGalleryRevision = '3'.repeat(32),
       pintaRevision = '7'.repeat(32),
       chain = 'farol-de-casa'
     beforeAll(async () => {
@@ -143,6 +152,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           lesson(pintaLessonId, 'O farol em casa', 0),
           lesson(nextLessonId, 'O farol continua', 1),
           lesson(galleryLessonId, 'A galeria em casa', 2),
+          lesson(worksLessonId, 'A galeria com os trabalhos da aula', 3),
         ])
       await db.insert(lessonBlocks).values([
         {
@@ -169,7 +179,38 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           contentRevision: '5'.repeat(32),
           content: { kind: 'pinta', initialAsset: null, gallery: { minItems: 1, maxItems: 2 } },
         },
+        {
+          id: worksPintaId,
+          lessonId: worksLessonId,
+          kind: 'pinta',
+          sortOrder: 0,
+          contentRevision: '2'.repeat(32),
+          content: { kind: 'pinta', initialAsset: null, purpose: 'experiment' },
+        },
+        {
+          id: worksGalleryId,
+          lessonId: worksLessonId,
+          kind: 'pinta',
+          sortOrder: 1,
+          contentRevision: worksGalleryRevision,
+          content: { kind: 'pinta', initialAsset: null, gallery: { minItems: 1, maxItems: 1 } },
+        },
       ])
+      // D3: uma parte de entrega com o desenho e a galeria; só a galeria é obrigatória.
+      await db.insert(lessonStructures).values({
+        lessonId: worksLessonId,
+        revision: randomUUID(),
+        sections: [
+          {
+            ...defaultLessonSection(randomUUID(), 'Desenhe e entregue', [
+              worksPintaId,
+              worksGalleryId,
+            ]),
+            intent: 'delivery',
+            completion: { version: 1, blockIds: [worksGalleryId] },
+          },
+        ],
+      })
     }, 60000)
     afterAll(async () => {
       await database?.close()
@@ -188,7 +229,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     }
 
     /** O tablet (C1): admite o perfil e guarda o desenho da aula no objeto canônico. */
-    async function drawOnTablet(f: Badge) {
+    async function drawOnTablet(
+      f: Badge,
+      at: { blockId: string; lessonId: string } = { blockId: pintaId, lessonId: pintaLessonId },
+    ) {
       const db = database.connection.db,
         clock = f.options.clock,
         catalogue = new DrizzleCourseRepository(db),
@@ -218,13 +262,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           sessionExpiresAt: new Date(f.base + 10 * 60_000).toISOString(),
         },
         tool: 'lesson-pinta' as const,
-        blockId: pintaId,
-        lessonId: pintaLessonId,
+        blockId: at.blockId,
+        lessonId: at.lessonId,
       }
       const reserved = await drafts.reserve(target, {
         operationId: randomUUID(),
         tool: 'lesson-pinta',
-        blockId: pintaId,
+        blockId: at.blockId,
         baseRevision: 0,
         name: 'Meu farol',
         kind: 'pixel-sprite',
@@ -661,6 +705,151 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(
         (await factsOf(profileId)).submissions.map((row) => [row.blockId, row.accountId]),
       ).toEqual([[pintaId, creator]])
+    }, 60_000)
+
+    test('D3: em casa, o perfil da escola entrega pela galeria um trabalho da própria aula (o guardado no tablet); a conclusão aceita', async () => {
+      const f = schoolExecutionRequestFixture(),
+        ticket = await drawOnTablet(f, { blockId: worksPintaId, lessonId: worksLessonId }),
+        family = home(f)
+      const target = { actor: family.actor, lessonId: worksLessonId, blockId: worksGalleryId }
+      // Sem a entrega, a galeria obrigatória recusa a conclusão.
+      expect(
+        code(await failure(family.execution.complete(await family.request(), worksLessonId))),
+      ).not.toBeNull()
+      // O desenho de outra aula (o farol) não é um trabalho desta aula.
+      const elsewhere = await drawOnTablet(f)
+      expect(
+        code(
+          await failure(
+            family.deliveries.prepareGallery(target, {
+              requestId: randomUUID(),
+              revision: worksGalleryRevision,
+              items: [{ itemId: pintaId, revision: elsewhere.revision }],
+            }),
+          ),
+        ),
+      ).toBe('VALIDATION_ERROR')
+      const input = {
+        requestId: randomUUID(),
+        revision: worksGalleryRevision,
+        items: [{ itemId: worksPintaId, revision: ticket.revision }],
+      }
+      const plan = await family.deliveries.prepareGallery(target, input)
+      if (plan.completed) throw new Error('Plano de cópia esperado.')
+      // A fonte é o objeto canônico que o tablet confirmou (o mesmo item), nunca a V1.
+      expect(plan.copies).toEqual([
+        {
+          source: ticket.storageKey,
+          destination: `${galleryCopyItemPrefix({
+            userId: f.profileId,
+            blockId: worksGalleryId,
+            requestId: input.requestId,
+            generation: plan.copyGeneration,
+            itemId: worksPintaId,
+            revision: ticket.revision,
+          })}/project.gz`,
+        },
+      ])
+      expect(plan.source.identity).toMatchObject({
+        kind: 'learner_profile',
+        profileId: f.profileId,
+        creatorAccountSnapshotId: null,
+      })
+      const receipt = await family.deliveries.commitGallery(
+        target,
+        input,
+        [{ itemId: worksPintaId, revision: ticket.revision, contentFingerprint: FIRST }],
+        { copyGeneration: plan.copyGeneration },
+      )
+      expect(typeof receipt.submittedAt).toBe('string')
+      expect(
+        (await family.execution.complete(await family.request(), worksLessonId)).completedLessons,
+      ).toBeGreaterThan(0)
+      // O dono é o perfil, sem a conta da família em nenhuma linha (o Progresso conta esta entrega).
+      const facts = await factsOf(f.profileId)
+      expect(
+        facts.submissions
+          .filter((row) => row.blockId === worksGalleryId)
+          .map((row) => [row.subjectKind, row.accountId]),
+      ).toEqual([['learner_profile', null]])
+      // A galeria de sempre (as criações livres) segue fechada para esse perfil.
+      expect(
+        await failure(
+          family.gallery.prepare(await family.request(), worksLessonId, worksGalleryId, {
+            requestId: randomUUID(),
+            revision: worksGalleryRevision,
+            items: [{ itemId: 'meu-desenho', revision: 1 }],
+          }),
+        ),
+      ).toBeInstanceOf(SchoolOriginGalleryDeliveryClosedError)
+    }, 60_000)
+
+    test('D3: o perfil criado pela família recusa a galeria da escola e segue na galeria V1 de sempre', async () => {
+      const f = schoolExecutionRequestFixture(),
+        family = home(f, { origin: 'family' })
+      const target = { actor: family.actor, lessonId: worksLessonId, blockId: worksGalleryId }
+      expect(
+        await failure(
+          family.deliveries.prepareGallery(target, {
+            requestId: randomUUID(),
+            revision: worksGalleryRevision,
+            items: [{ itemId: worksPintaId, revision: 1 }],
+          }),
+        ),
+      ).toBeInstanceOf(SchoolOriginCreationSourceRequiredError)
+      expect((await factsOf(f.profileId)).copies).toEqual([])
+      // A galeria V1 do mesmo perfil continua igual: escolhe um desenho guardado na conta.
+      const db = database.connection.db,
+        at = f.options.clock(),
+        creator = family.authorizerAccountId,
+        profileId = f.profileId
+      await db.insert(creations).values({
+        id: randomUUID(),
+        audience: 'kids',
+        userId: profileId,
+        accountId: creator,
+        tool: 'pinta',
+        itemId: 'meu-desenho',
+        name: 'Desenho da galeria',
+        kind: 'pixel-sprite',
+        itemUpdatedAt: at,
+        revision: 1,
+        formatVersion: 1,
+        storageRef: `creations/${profileId}/pinta/meu-desenho/1.json.gz`,
+        createdAt: at,
+        syncedAt: at,
+      })
+      const input = {
+        requestId: randomUUID(),
+        revision: worksGalleryRevision,
+        items: [{ itemId: 'meu-desenho', revision: 1 }],
+      }
+      const plan = await family.gallery.prepare(
+        await family.request(),
+        worksLessonId,
+        worksGalleryId,
+        input,
+      )
+      if (plan.completed) throw new Error('Plano de cópia esperado.')
+      expect(plan.copies.map((copy) => copy.source)).toEqual([
+        `creations/${profileId}/pinta/meu-desenho/1.json.gz`,
+      ])
+      const receipt = await family.gallery.commit(
+        family.actor,
+        worksLessonId,
+        worksGalleryId,
+        input,
+        null,
+        { copyGeneration: plan.copyGeneration },
+      )
+      expect(typeof receipt.submittedAt).toBe('string')
+      const submitted = (await factsOf(profileId)).submissions.filter(
+        (row) => row.blockId === worksGalleryId,
+      )
+      expect(submitted.map((row) => row.accountId)).toEqual([creator])
+      expect((submitted[0]?.project as GallerySubmission).items.map((item) => item.itemId)).toEqual(
+        ['meu-desenho'],
+      )
     }, 60_000)
   },
 )

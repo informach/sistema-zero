@@ -42,6 +42,14 @@ escolas decide o que cada um faz). Página `app/(escola)/oficinas/page.tsx`, vis
 - Testes: `tests/oficinas-tela.test.tsx`, `tests/school-workshops-view.test.ts` e o bloco E-9 de
   `tests/escola-bff.test.ts`.
 
+## Python e Pro no mural da turma (lote D2, 06/12/2026)
+
+Jogar devolve `version` e `viewerId` (a pessoa da equipe); o `SchoolWallPlayer` do member-shell
+recebe o `runtime` e pede o ambiente Python a `api/escola/mural/[postId]/ambiente` e o Pro a
+`.../pro` (`createWallRuntime` em `server/school-wall-play.ts`, sobre os mesmos auxiliares do
+member-shell). O envio é confirmado de novo e os bytes conferidos em cada pedido. Provas:
+`mural-telas`, `professor-bff` e os passos novos de `tests/mural-turma-browser.mjs`.
+
 ## O mural da turma (lote C4, 06/12/2026)
 
 P2 ganha a aba "Mural da turma · N" (`?parte=mural`, `components/screens/mural-turma.tsx` e
@@ -54,6 +62,13 @@ pode ser não aprovado (`wallItemActions` com `approve` e `reject`); o número d
 do hub, com o que mudou, e a lista diz isso em texto (`wallPendingNotes`). Provas: `tests/mural-telas.test.tsx`,
 os casos C4 de `professor-bff` e `professor-paginas` e `tests/mural-turma-browser.mjs` (CI).
 Detalhes: `docs/implantacao/escola/README.md`, seção C4.
+
+## Concluir no tablet com a galeria (lote D3, 06/12/2026)
+
+A galeria da aula abriu no tablet (escolhe entre os trabalhos desta aula). O texto da aula que não
+conclui no tablet (P4 e P7) cita "uma galeria sem trabalhos desta aula para escolher", não mais "a
+entrega pela galeria". A entrega aparece onde a professora já vê a aula: a conclusão no P7 e no P8.
+Provas: `professor-telas-1` e `professor-telas-2`.
 
 ## Concluir no tablet (lote C2b, 05/12/2026)
 

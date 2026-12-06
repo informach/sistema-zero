@@ -92,6 +92,51 @@ antes da entrega dá `SECTION_LOCKED`. ⚠️ Duas reservas na mesma base: uma v
 conflito, e a revisão confirmada pode pular um número (a reserva abandonada gasta o dela). Detalhes:
 `docs/implantacao/escola/README.md`, seção C5.
 
+## A galeria da aula na escola (06/12/2026, lote D3)
+
+`CanonicalGalleryLessonDelivery` (`application/school-access/school-lesson-gallery-delivery.service.ts`)
+entrega o bloco da galeria escolhendo entre os trabalhos DESTA aula: os objetos canônicos
+confirmados (C1 no tablet, C3b em casa) dos editores da aula da ferramenta da galeria
+(`schoolLessonGalleryWorks`, core), nunca uma criação livre. `SchoolLessonDeliveryService` (o crachá,
+admite antes da cópia) e `SchoolOriginLessonDeliveryService` (a casa do perfil de origem
+institucional, nunca admite) ganharam `prepareGallery` e `commitGallery`; rotas privadas
+`POST /members/internal/{school-student,school-origin}/lesson-deliveries/gallery/:lessonId/:blockId/{prepare,commit}`,
+com as guardas da entrega do Pinta. O plano traz as cópias, a fonte privada e a impressão de cada
+trabalho (`works`); o BFF confere os bytes e manda a impressão que calculou em cada cópia
+(`verified`), que tem de ser igual ao plano e à impressão que a cópia grava em cada item
+(`contentFingerprint`, revisão do D3). A gravação é o gravador canônico
+(`LearningExecutionService.submit` com `gallery`). ⚠️ `assertLearningSubmissionSource`, pelo contexto
+de quem entrega, confere no SQL que cada item é um editor desta aula da mesma ferramenta (o bloco
+travado em `share`) e que a fonte é a linha viva de `learning_creations` do próprio perfil, na
+revisão, com o endereço derivado e a MESMA impressão gravada no item (até a revisão do D3 o SQL só
+conferia que a impressão da linha era bem formada). Revisão do D3: a galeria de experimento recusa
+antes de ler, admitir e reservar; os objetos dos trabalhos são lidos de 4 em 4
+(`SCHOOL_GALLERY_DOWNLOADS_AT_ONCE`; a autorização do serviço dos rascunhos é presa ao bloco e não é
+reaproveitada); `StudioGallerySourceService` lê a cópia selada v2 pelo materializador do core. A galeria
+de sempre segue recusando o crachá e o perfil da escola em casa (`SCHOOL_GALLERY_DELIVERY_CLOSED`,
+`SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`); o perfil criado pela família segue na V1. Sem migration.
+Provas: os casos D3 de `tests/db/school-lesson-c2b.test.ts` e `tests/db/school-origin-lesson-delivery.test.ts`,
+`tests/unit/school-lesson-gallery-delivery.service.test.ts`, `tests/unit/studio-gallery-source.test.ts`,
+`tests/integration/school-lesson-deliveries-routes.test.ts`,
+`tests/integration/school-origin-lesson-deliveries-routes.test.ts` e
+`tests/unit/learning-submission-source.test.ts`.
+
+## O ambiente Python do jogo do mural da escola (06/12/2026, lote D2)
+
+`SchoolWallRuntimeService` (`application/school-access/school-wall-runtime.service.ts`), em
+`POST /members/internal/school-wall/runtime/student` e `/runtime/staff` (no mesmo plugin das
+fontes, só do consumidor `member-shell`; desde a revisão do D2, uma rota por quem joga, porque a
+borda limita cada uma pela sessão do crachá ou pela pessoa, e o corpo de outro tipo é 400). O BFF já confirmou o envio no serviço das escolas e leu os bytes; aqui a fonte de
+agora precisa ser a mesma revisão e impressão (`SCHOOL_WALL_SOURCE_CHANGED`), o projeto é o do bloco,
+o sujeito é Python e não usa extensão em construção (`SCHOOL_WALL_UNRELEASED_EXTENSION`, 409). A
+decisão só executa e pausa (contexto `school-wall` do core), com quem joga no ator (o escopo do
+crachá ou a conta da equipe). A fonte (`school-wall-source.reader.ts`) vale para o Clássico, o Python
+e o Pro. Para o bloco do mural cujo projeto inicial usa a extensão em construção, ela devolve a
+recusa com motivo (`{ refused: 'unreleased_extension' }`, revisão do D2): o ambiente responde
+`SCHOOL_WALL_UNRELEASED_EXTENSION`, e as fontes e o download seguem como `null` e "mudou" para o
+serviço das escolas (`isSchoolWallSourceRecord`). Sem migration. Provas: `tests/unit/school-wall-runtime.service.test.ts`, a rota em
+`tests/integration/school-wall-source-routes.test.ts` e `tests/db/school-wall-source.test.ts`.
+
 ## A fonte do jogo do mural da escola (06/12/2026, lote C4)
 
 `SchoolWallSourceService` (`application/school-access/school-wall-source.service.ts`) atesta a fonte
@@ -170,8 +215,9 @@ recusa esse contexto com `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`. Provas:
   `assertLearningSubmissionSource` confere o perfil de origem institucional em `learning_creations`
   (nunca na fonte V1).
 - **Fechado ao crachá, com recusa explícita:** a publicação (`showcase`/`showcaseSource`,
-  `SCHOOL_PUBLICATION_CLOSED`, 403), a galeria (`gallery-prepare`, `SCHOOL_GALLERY_DELIVERY_CLOSED`,
-  403) e a análise Python fora da aula (`/members/studio/python-analysis` com outro contexto).
+  `SCHOOL_PUBLICATION_CLOSED`, 403), a galeria de sempre (`gallery-prepare`,
+  `SCHOOL_GALLERY_DELIVERY_CLOSED`, 403; desde o D3 a galeria da aula tem o caminho próprio) e a
+  análise Python fora da aula (`/members/studio/python-analysis` com outro contexto).
 - `schoolTabletCompletion` (core): o Python e o Pinta da aula concluem no tablet; só a galeria
   obrigatória fecha. Testes: `tests/db/school-lesson-c2b.test.ts`,
   `tests/integration/school-lesson-deliveries-routes.test.ts`, `school-e6` e `studio-python-analysis`.

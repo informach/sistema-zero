@@ -806,7 +806,6 @@ export const SCHOOL_WALL_TEXTS = {
   alreadyWaiting: 'Este jogo já está esperando a professora.',
   sendSaveFirst:
     'Guarde o jogo antes de mandar. O que vai para a professora é a última versão guardada.',
-  sendOnlyJavascript: 'Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.',
   sendFailed: 'Não deu para mandar agora. Tente de novo.',
   sendClosed: 'O mural da escola não está recebendo jogos agora.',
 } as const

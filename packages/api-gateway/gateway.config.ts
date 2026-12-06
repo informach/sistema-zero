@@ -59,6 +59,7 @@ import {
 import { lessonCurriculumRefsGatewayRoutes } from './src/infrastructure/config/school-licenses-routes'
 import { schoolOriginLessonCreationsGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-creations-routes'
 import { schoolOriginLessonDeliveriesGatewayRoutes } from './src/infrastructure/config/school-origin-lesson-deliveries-routes'
+import { schoolWallRuntimeGatewayRoutes } from './src/infrastructure/config/school-wall-routes'
 import { subscriptionRecoveryRoutes } from './src/infrastructure/config/subscription-recovery-routes'
 import {
   supportChannelsHelpdeskRoutes,
@@ -3640,6 +3641,9 @@ const config: GatewayConfigInput = {
     ...schoolOriginLessonCreationsGatewayRoutes(membersInternalTransforms),
     // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (só o BFF, por HMAC).
     ...schoolOriginLessonDeliveriesGatewayRoutes(membersInternalTransforms),
+    // D2: o ambiente Python do jogo do mural da escola (só o BFF, por HMAC; o Members confere a
+    // fonte de agora). As outras rotas do mural ficam com o módulo do serviço das escolas.
+    ...schoolWallRuntimeGatewayRoutes(membersInternalTransforms),
     {
       id: 'members-gallery-prepare',
       methods: ['POST'],

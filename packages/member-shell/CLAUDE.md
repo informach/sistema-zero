@@ -21,14 +21,69 @@ legado (`id`, `name`, `kind`) e `null` só na galeria (desenhada antes, por `Les
 Formato novo de bloco entra aqui pela régua do core, com teste (`tests/lesson-block-content-pinta.test.ts`).
 Fixture de prova usa só forma publicável (o `null` fora da galeria derrubou `escola-casa-browser.mjs`).
 
+## A galeria da aula na escola (06/12/2026, lote D3)
+
+- `server/school-gallery-delivery.ts` (`createSchoolGalleryDelivery`): prepara pelo HMAC, confere o
+  plano contra o pedido e o perfil (cada item é o bloco escolhido na revisão escolhida; as origens
+  derivadas com `schoolLessonObjectKey`, os destinos com `galleryCopyItemPrefix`; em casa, a conta
+  criadora nula), copia, lê os bytes de cada CÓPIA (o documento do Pinta com
+  `readVerifiedPintaLessonGzip`; o manifesto selado, as partes, os materiais, o programa e a
+  impressão do Estúdio) e confirma só com o que conferiu (`verified`). Sem resposta do confirmar,
+  503 `GALLERY_DELIVERY_UNCERTAIN`. Nenhum endereço assinado sai do BFF.
+- Tablet: `POST .../gallery-delivery` em `routes/school-learning.ts` vai a esse módulo (o 403 saiu).
+  Casa: `routes/school-origin-gallery-delivery.ts` (`/api/aulas/:aula/entregas/galeria/:bloco` no
+  Kids), só a sessão do perfil, com `x-sz-session` e `x-sz-viewer`.
+- Player: `lessonGallery` no contexto troca a galeria de sempre por
+  `components/lesson-gallery-works.tsx`, que lista os trabalhos desta aula (`lib/lesson-gallery-works.ts`,
+  a régua do core) pela nuvem `lessonDrafts` (`peek`, depois de `withSavedDrafts`), sem o recado.
+  `LessonDraftRemote.name` (opcional) vem do índice da nuvem da escola.
+- Testes: `school-gallery-delivery-bff`, `school-learning-c2b-bff`, `kids-bff-policy` e, no Kids,
+  `school-lesson-gallery`.
+- Revisão do D3: cada item da cópia grava `contentFingerprint`; `checkPlan` exige que seja a do
+  trabalho, e `verified` leva a impressão calculada nos bytes de cada cópia. A lista só deixa escolher
+  o que o Members aceita (`lessonGalleryWorkDeliverable` em `lib/lesson-gallery-works.ts`: a impressão
+  e, no Pinta, formato 8 com `pintaLessonStorage`), guarda a revisão escolhida (a que muda sai da
+  escolha), diz quantos faltam e não cai inteira com o rascunho de um editor de outra versão
+  (`LessonDraftOutdatedError` só naquele trabalho). `lib/gallery-snapshot.ts` ganhou
+  `readGalleryPintaCopy` (o documento da aula do Pinta pelo codec nativo ou o desenho de sempre), que
+  o visualizador da equipe no Admin usa. Testes: `gallery-snapshot`, `school-gallery-delivery-bff` e,
+  no Kids, `school-lesson-gallery`.
+
+## Python e Pro no mural da escola (06/12/2026, lote D2)
+
+- `server/school-wall-files.ts` abre o Clássico, o Python (versão 3, Clássico e árvore do Pro) e o
+  Pro com a mesma régua e devolve `source` (autor, aula e bloco). O programa do manifesto com a
+  extensão em construção (`studioProjectUsesUnreleasedExtension`, hoje o Multiplayer escondido) é
+  `SCHOOL_WALL_UNRELEASED_EXTENSION` (409, `STUDIO_UNRELEASED_EXTENSION_REFUSAL`), em mandar e
+  jogar.
+- `server/school-wall-runtime.ts`: `schoolWallPythonRun` (o primeiro início faz o caminho inteiro;
+  os reinícios usam a leitura conferida guardada por 5 minutos, por quem joga e pelo envio, e só
+  pedem a `POST /members/internal/school-wall/runtime/{student,staff}` pelo HMAC, que confere a
+  fonte de agora; a decisão é conferida inteira contra o jogo lido e quem joga),
+  `schoolWallTabletDecision` (a vista do tablet, `school_tablet_session_v1`),
+  `schoolWallProArtifact` (o compilador do Pro sobre o projeto lido no servidor, `executionId`
+  `school-wall-…`, com o artefato guardado por envio, impressão e origem e a compilação dividida)
+  e `withSchoolWallDeadline` (o prazo da cadeia inteira, 504 `SCHOOL_WALL_TIMEOUT`). Os prazos do
+  BFF e da página ficam em `lib/school-wall-runtime-limits.ts` (o da página sempre acima). O app
+  Escola usa os mesmos (revisão do D2).
+- `routes/school-wall.ts`: `schoolWallRuntime` (`/ambiente`) e `schoolWallPro` (`/pro`), sempre
+  com o envio confirmado de novo no serviço das escolas; jogar devolve `version`.
+- `lib/school-wall-runtime-host.ts` e `components/studio/school-wall-player.tsx`: o player do mural
+  do tablet e do Escola. O host manda só o envio (corpo vazio); sem `runtime`, o Python e o Pro não
+  rodam (nunca pelo player do JavaScript). O `send` do host precisa ser estável (`useCallback`).
+- `schoolWallRuntimeFailureText` (no host): a frase que o K5 e o P2 mostram quando o jogo não
+  abre (o prazo e a regra da extensão); o `onError` do `SchoolWallPlayer` recebe a falha.
+- Testes: `school-wall-runtime-bff.test.ts`, `school-wall-runtime-host.test.ts` e o fixture de
+  `school-wall-send.test.ts`.
+
 ## O mural da escola no tablet e no Escola (06/12/2026, lote C4)
 
 - `routes/school-wall.ts` (`createSchoolWallRoutes`, montado no `createShell`): o BFF do mural do
   tablet (`schoolWall`, `schoolWallPost`, `schoolWallPlay`, `schoolWallSubmit`,
   `schoolWallWithdraw`). Toda chamada pede a sessão do crachá e o `x-sz-session` igual.
 - `server/school-wall-files.ts` (`readSchoolWallProject`): deriva os endereços do perfil, da geração,
-  do bloco e da revisão, lê o manifesto selado e as partes no servidor, recusa Python e Pro
-  (`SCHOOL_WALL_ONLY_JAVASCRIPT`) e confere a impressão. Nenhum endereço assinado vai ao navegador.
+  do bloco e da revisão, lê o manifesto selado e as partes no servidor e confere a impressão (desde
+  o D2, também Python e Pro). Nenhum endereço assinado vai ao navegador.
   O app Escola usa o mesmo leitor (`@sistemazero/member-shell/server/school-wall-files`).
 - `components/studio/school-wall-send.tsx`: o botão do bloco do Estúdio com vitrine quando o player
   traz `schoolWall` (`LessonPlayerContextValue`); confirma o rascunho antes (`withSavedDrafts`).
@@ -79,7 +134,8 @@ Kids liga quando a leitura da aula do crachá diz `tabletLessonDrafts: 'family_p
   desenho lido e conferido aqui (a página não recebe o perfil para conferir a chave). O modelo da
   professora (`pinta-model`) vai com o `downloadUrl` assinado pelo hash (achado do C2: sem ele o
   bloco do Pinta semeado pelo modelo não abria no tablet).
-- `POST .../gallery-delivery` responde 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF.
+- `POST .../gallery-delivery` respondia 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF (até o
+  D3; agora vai à galeria da aula, ver acima).
 - `routes/studio-python-language.ts`: o principal virou injetável; `createSchoolPythonLanguageRoutes`
   (`/api/escola/python-language*` no Kids) atende só o contexto `lesson`, com a prova da página, e
   `validatePythonAnalysisDecision` confere o ator escolar completo. O `sessionFetch` desvia

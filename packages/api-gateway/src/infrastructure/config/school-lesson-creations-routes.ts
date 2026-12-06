@@ -65,30 +65,43 @@ export const SCHOOL_LESSON_DELIVERY_OPERATIONS = {
   commit: 16 * 1024,
 } as const
 
+/** As entregas da aula com transporte privado: o desenho do Pinta (C2b) e a galeria da aula (D3). */
+export const SCHOOL_LESSON_DELIVERY_KINDS = ['pinta', 'gallery'] as const
+
 /**
  * C2b (Sistema Zero Escola): o transporte privado da entrega do desenho do Pinta da sessão do
  * crachá, do objeto canônico do C1. As mesmas guardas dos rascunhos: só o HMAC do `member-shell`,
  * o token interno do Members, nenhum JWT (a política do Kids não alcança) e o limite por perfil do
- * crachá. A entrega pela galeria não tem rota: segue fechada ao crachá.
+ * crachá. D3: a galeria da aula tem as mesmas duas operações e as mesmas guardas, no caminho literal
+ * `gallery` (escolhe entre os trabalhos da própria aula, nunca as criações livres).
  */
 export function schoolLessonDeliveriesGatewayRoutes(
   membersTransforms: Route['transforms'],
 ): Route[] {
-  return Object.entries(SCHOOL_LESSON_DELIVERY_OPERATIONS).map(([operation, maxBodyBytes]) => ({
-    id: `members-internal-school-lesson-delivery-pinta-${operation}`,
-    methods: ['POST'],
-    pathPattern: `/members/internal/school-student/lesson-deliveries/pinta/:lessonId/:blockId/${operation}`,
-    service: 'members',
-    auth: {
-      required: true,
-      mode: 'any',
-      strategies: ['hmac'],
-      allowedConsumers: ['member-shell'],
-    },
-    transforms: membersTransforms,
-    // A confirmação relê a cópia inteira no Members (como a entrega da conta, 55 s).
-    timeoutMs: operation === 'commit' ? 55_000 : 15_000,
-    rateLimit: { max: 20, windowMs: 60_000, by: 'json-field', field: 'actor.school.profileId' },
-    maxBodyBytes,
-  }))
+  return SCHOOL_LESSON_DELIVERY_KINDS.flatMap((kind) =>
+    Object.entries(SCHOOL_LESSON_DELIVERY_OPERATIONS).map(
+      ([operation, maxBodyBytes]): Route => ({
+        id: `members-internal-school-lesson-delivery-${kind}-${operation}`,
+        methods: ['POST'],
+        pathPattern: `/members/internal/school-student/lesson-deliveries/${kind}/:lessonId/:blockId/${operation}`,
+        service: 'members',
+        auth: {
+          required: true,
+          mode: 'any',
+          strategies: ['hmac'],
+          allowedConsumers: ['member-shell'],
+        },
+        transforms: membersTransforms,
+        // A confirmação relê a cópia (o Pinta) ou confere de novo cada trabalho (a galeria), 55 s.
+        timeoutMs: operation === 'commit' ? 55_000 : 15_000,
+        rateLimit: {
+          max: 20,
+          windowMs: 60_000,
+          by: 'json-field',
+          field: 'actor.school.profileId',
+        },
+        maxBodyBytes,
+      }),
+    ),
+  )
 }

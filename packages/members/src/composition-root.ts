@@ -142,6 +142,7 @@ import { SchoolAccessService } from './application/school-access/school-access.s
 import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
 import { SchoolSeatAccess } from './application/school-access/school-student.service'
 import { SchoolStudentActivityService } from './application/school-access/school-student-activity.service'
+import { SchoolWallRuntimeService } from './application/school-access/school-wall-runtime.service'
 import { SchoolWallSourceService } from './application/school-access/school-wall-source.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
@@ -2328,9 +2329,15 @@ export async function createApplication(env: Env): Promise<Application> {
     // régua da execução da Jornada) e as tentativas com origem `institution_assignment`.
     // C4: a fonte do jogo do mural da escola (o objeto canônico confirmado do rascunho da aula),
     // só para o serviço das escolas, que já resolveu a autoridade de agora.
+    // D2: o ambiente Python do jogo do mural, só para o BFF (consumidor `member-shell`), com a
+    // mesma fonte de agora (editar invalida) e a régua de jogar a versão pronta.
     schoolWallSource: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolWallSourceService(new DrizzleSchoolWallSourceReader(db)),
+      runtime: new SchoolWallRuntimeService(
+        new DrizzleSchoolWallSourceReader(db),
+        studioRuntimePolicy,
+      ),
     },
     schoolWorkshops: { internalToken: env.INTERNAL_API_TOKEN, live: liveService },
     schoolContent: {

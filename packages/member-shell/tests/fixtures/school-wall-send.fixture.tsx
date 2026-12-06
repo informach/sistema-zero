@@ -1,15 +1,17 @@
 import { afterEach, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { SCHOOL_WALL_TEXTS } from '@sistemazero/core/institutions'
+import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import type { ReactNode } from 'react'
 import type { LessonDraftCoordinator } from '../../src/lib/lesson-draft-cloud'
 
 /**
  * C4 (tablet da escola): "Mandar para o mural da escola" no bloco do Estúdio. O rascunho do bloco
  * sobe e é confirmado antes (`withSavedDrafts` com o bloco em `confirm`); sem a nuvem confirmar,
- * nada vai. A resposta do servidor aparece em texto; Python e Pro mostram o texto no lugar do botão.
- * O jogo do mural no Escola (`SchoolWallPlayer`): o projeto que não passa na régua do host do
- * Estúdio (torto ou do Pro) não roda e vira `onError`. Roda num processo próprio
+ * nada vai. A resposta do servidor aparece em texto. D2: Python e Pro mandam como o Clássico; o
+ * bloco com a extensão em construção mostra a frase no lugar do botão. O jogo do mural
+ * (`SchoolWallPlayer`): o projeto que não passa na régua do host do Estúdio não roda e vira
+ * `onError`; o Python e o Pro sem o ambiente do mural (`runtime`) também não. Roda num processo próprio
  * (`school-wall-send.test.ts`) por causa do happy-dom global.
  */
 GlobalRegistrator.register()
@@ -128,24 +130,33 @@ test('a recusa do servidor em texto, com o botão para tentar de novo', async ()
   expect(sendButtons(host).length).toBe(1)
 })
 
-test('Python e Pro: o texto no lugar do botão', async () => {
+test('D2: a extensão em construção (o Multiplayer escondido): a frase no lugar do botão', async () => {
   const { coordinator, saved } = drafts()
   const host = await mount(
     <SchoolWallSend
       lessonId={LESSON}
       blockId={BLOCK}
       drafts={coordinator}
-      unsupported
+      refusal={STUDIO_UNRELEASED_EXTENSION_REFUSAL}
       wall={{ submit: async () => ({ ok: true, message: 'x' }) }}
     />,
   )
-  expect(host.textContent).toBe(SCHOOL_WALL_TEXTS.sendOnlyJavascript)
+  expect(host.textContent).toBe(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
   expect(host.querySelectorAll('button').length).toBe(0)
   expect(saved.length).toBe(0)
 })
 
-test('o jogo do mural: o projeto torto ou do Pro não roda e vira onError', async () => {
-  for (const project of [null, { id: 'x' }, { kind: 'pro', id: BLOCK }]) {
+test('o jogo do mural: o torto, e o Python ou o Pro sem o ambiente do mural, não rodam', async () => {
+  const { pythonEnvironmentFixture } = await import(
+    '../../../studio/src/state/fixtures/pythonEnvironment'
+  )
+  const python = (await pythonEnvironmentFixture('classic')).project
+  for (const project of [
+    null,
+    { id: 'x' },
+    { kind: 'pro', id: BLOCK },
+    { ...python, id: BLOCK, assets: [], coverAssetName: undefined },
+  ]) {
     let errors = 0
     const host = await mount(
       <SchoolWallPlayer
@@ -154,6 +165,11 @@ test('o jogo do mural: o projeto torto ou do Pro não roda e vira onError', asyn
         onError={() => (errors += 1)}
       />,
     )
+    // A régua do host é assíncrona (D2: a mesma do Clássico, do Python e do Pro).
+    for (let tries = 0; errors === 0 && tries < 60; tries += 1)
+      await act(async () => {
+        await new Promise((done) => setTimeout(done, 50))
+      })
     expect(errors).toBe(1)
     expect(host.querySelectorAll('iframe').length).toBe(0)
     await act(async () => root?.unmount())

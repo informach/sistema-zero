@@ -15,7 +15,7 @@ import { authoringFixture } from '../../members/tests/fakes/studio-authoring-pol
 /**
  * C2b (Sistema Zero Escola): o BFF do tablet para o Python do Estúdio (a decisão do ambiente sem o
  * perfil, o aquecimento e a análise da linguagem), a entrega do desenho do Pinta pelo transporte
- * privado, a leitura do desenho entregue e a galeria fechada. Borda, Members e armazenamento são
+ * privado, a leitura do desenho entregue e (D3) a galeria pelo transporte dela. Borda, Members e armazenamento são
  * fakes rotulados; a decisão do ambiente sai do serviço real do Members.
  */
 mock.module('server-only', () => ({}))
@@ -428,17 +428,61 @@ describe('C2b: a entrega do desenho do Pinta pelo transporte privado', () => {
     expect(h.hmac).toEqual([])
   })
 
-  test('a galeria fica fechada ao crachá: recusa explícita, sem sair do BFF', async () => {
-    const h = harness()
-    const response = await h.call(`lessons/${AULA}/blocks/${BLOCO}/gallery-delivery`, {
-      method: 'POST',
-      body: { requestId, revision: 'r', items: [{ itemId: 'x', revision: 1 }] },
-    })
-    expect([response.status, (await response.json()).error.code]).toEqual([
-      403,
-      'SCHOOL_GALLERY_DELIVERY_CLOSED',
+  test('D3: a galeria da aula vai ao transporte privado da galeria (os trabalhos desta aula), nunca à borda do player', async () => {
+    const delivered: unknown[] = []
+    const edge: unknown[] = []
+    const build = (withGallery: boolean) =>
+      createSchoolLearningRoutes({
+        tablet: {
+          readSession: async () => claims,
+          gatewayFetch: async (path: string) => {
+            edge.push(path)
+            return { status: 500, body: null } as never
+          },
+        },
+        ...(withGallery
+          ? {
+              gallery: {
+                deliver: async (
+                  _req: Request,
+                  session: typeof claims,
+                  lessonId: string,
+                  blockId: string,
+                ) => {
+                  delivered.push({ profileId: session.profileId, lessonId, blockId })
+                  return Response.json({ submittedAt: '2026-12-06T10:00:00.000Z' })
+                },
+              },
+            }
+          : {}),
+      })
+    const path = `lessons/${AULA.toUpperCase()}/blocks/${BLOCO}/gallery-delivery`
+    const post = (routes: ReturnType<typeof build>, session: string) =>
+      routes.schoolLearning.POST(
+        new Request(`http://kids.test/api/escola/membros/${path}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-sz-session': session },
+          body: JSON.stringify({
+            requestId,
+            revision: 'r',
+            items: [{ itemId: BLOCO, revision: 1 }],
+          }),
+        }),
+        { params: Promise.resolve({ path: path.split('/') }) },
+      )
+    const response = await post(build(true), SESSAO)
+    expect(response.status).toBe(200)
+    expect(delivered).toEqual([{ profileId: PERFIL, lessonId: AULA, blockId: BLOCO }])
+    // A página de outro aluno não entrega pelo crachá de agora.
+    expect((await post(build(true), OUTRA)).status).toBe(409)
+    // Sem o transporte da galeria montado, recusa sem ir à borda do player.
+    const without = await post(build(false), SESSAO)
+    expect([without.status, (await without.json()).error.code]).toEqual([
+      503,
+      'GALLERY_DELIVERY_FAILED',
     ])
-    expect([h.edge, h.hmac]).toEqual([[], []])
+    expect(delivered).toHaveLength(1)
+    expect(edge).toEqual([])
   })
 
   test('a leitura do desenho entregue volta como o desenho; a cópia de outro perfil recusa', async () => {

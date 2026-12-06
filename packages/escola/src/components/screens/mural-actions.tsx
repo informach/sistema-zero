@@ -6,6 +6,10 @@ import {
   type SchoolWallDecision,
   type SchoolWallReviewItemView,
 } from '@sistemazero/core/institutions'
+import {
+  type SchoolWallRuntimeSend,
+  schoolWallRuntimeFailureText,
+} from '@sistemazero/member-shell/lib/school-wall-runtime-host'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { useCallback, useState } from 'react'
@@ -30,17 +34,26 @@ const SchoolWallPlayer = dynamic(
 type Message = { tone: 'ok' | 'error'; text: string } | null
 type Playing =
   | { kind: 'loading' }
-  | { kind: 'ready'; project: unknown }
+  | {
+      kind: 'ready'
+      project: unknown
+      /** D2: quem joga (a pessoa da equipe) e a versão do envio, para o Python e o Pro. */
+      viewerId: string | null
+    }
   | { kind: 'error'; text: string }
   | null
 
 const FAILED = 'Não deu certo agora. Tente de novo.'
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 /**
  * C4, P2 Mural da turma: jogar, aprovar, não aprovar (com o motivo que o aluno lê) e tirar do mural.
  * A decisão leva a revisão e a impressão do envio que a pessoa vê: se o aluno mudou o jogo depois,
  * o serviço recusa aprovar e a tela diz em texto. Revisão do C4: o jogo que mudou pode ser não
  * aprovado (ou tirado do mural, se estava lá). Depois de decidir, a página lê de novo.
+ *
+ * D2: o jogo de Python roda no ambiente que o BFF pede ao Members para esta pessoa (`/ambiente`) e
+ * o do Pro no artefato que o BFF compila da versão do envio (`/pro`), no quadro isolado da aula.
  */
 export function WallPostActions({
   item,
@@ -56,9 +69,26 @@ export function WallPostActions({
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<Message>(null)
   const [playing, setPlaying] = useState<Playing>(null)
+  // Revisão do D2: o jogo que demorou demais pede para tentar de novo, e a extensão em construção
+  // diz a regra; o resto fica com a frase da equipe.
   const onPlayError = useCallback(
-    () => setPlaying({ kind: 'error', text: SCHOOL_WALL_STAFF_TEXTS.playUnavailable }),
+    (cause?: Error) =>
+      setPlaying({
+        kind: 'error',
+        text: schoolWallRuntimeFailureText(cause) ?? SCHOOL_WALL_STAFF_TEXTS.playUnavailable,
+      }),
     [],
+  )
+  // D2: o pedido do ambiente (Python) e do jogo do Pro deste envio, sempre com o corpo vazio.
+  const send = useCallback<SchoolWallRuntimeSend>(
+    async (operation, signal) => {
+      const result = await escolaFetch(`/api/escola/mural/${item.id}/${operation}`, {
+        body: {},
+        signal,
+      })
+      return { status: result.status, body: result.body }
+    },
+    [item.id],
   )
 
   async function decide(decision: SchoolWallDecision) {
@@ -84,15 +114,21 @@ export function WallPostActions({
 
   async function play() {
     setPlaying({ kind: 'loading' })
-    const result = await escolaFetch<{ project?: unknown }>(`/api/escola/mural/${item.id}/jogar`, {
-      body: {},
-    })
+    const result = await escolaFetch<{ project?: unknown; viewerId?: unknown }>(
+      `/api/escola/mural/${item.id}/jogar`,
+      { body: {} },
+    )
     if (!result.ok || !result.body?.project)
       return setPlaying({
         kind: 'error',
         text: wallErrorText(result, SCHOOL_WALL_STAFF_TEXTS.playUnavailable),
       })
-    setPlaying({ kind: 'ready', project: result.body.project })
+    const viewerId = result.body.viewerId
+    setPlaying({
+      kind: 'ready',
+      project: result.body.project,
+      viewerId: typeof viewerId === 'string' && UUID.test(viewerId) ? viewerId : null,
+    })
   }
 
   const reasonId = `mural-motivo-${item.id}`
@@ -203,6 +239,20 @@ export function WallPostActions({
               title={item.title}
               className="h-full w-full"
               onError={onPlayError}
+              runtime={
+                playing.viewerId
+                  ? {
+                      postId: item.id,
+                      userId: playing.viewerId,
+                      // A versão da linha é a que o BFF confere (o jogo que mudou não abre).
+                      version: {
+                        revision: item.revision,
+                        contentFingerprint: item.contentFingerprint,
+                      },
+                      send,
+                    }
+                  : undefined
+              }
             />
           </div>
           <button type="button" className="escola-link" onClick={() => setPlaying(null)}>

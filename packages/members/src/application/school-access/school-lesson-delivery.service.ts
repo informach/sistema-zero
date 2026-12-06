@@ -10,6 +10,7 @@ import {
   PintaLessonDeliveryInputSchema,
   pintaLessonDeliveryForOwner,
   pintaLessonDeliveryKey,
+  type SchoolLessonGalleryDeliveryInput,
 } from '@sistemazero/core/learning'
 import {
   type LearningStorageIdentity,
@@ -36,6 +37,11 @@ import type { AuthorizedLearningLesson } from '../learning/learning-lesson-autho
 import type { PintaLessonSourceService } from '../learning/pinta-lesson-source.service'
 import type { SchoolLearningAdmissionService } from './school-learning-admission.service'
 import type { SchoolLessonCreationsService } from './school-lesson-creations.service'
+import {
+  type CanonicalGalleryDeliveryPrincipal,
+  CanonicalGalleryLessonDelivery,
+  type SchoolGalleryDeliveryPlan,
+} from './school-lesson-gallery-delivery.service'
 
 /** The lesson block that a badge session delivers. The browser never chooses the subject. */
 export const SchoolLessonDeliveryTargetSchema = z
@@ -330,6 +336,7 @@ export class CanonicalPintaLessonDelivery {
  */
 export class SchoolLessonDeliveryService {
   private readonly delivery: CanonicalPintaLessonDelivery
+  private readonly gallery: CanonicalGalleryLessonDelivery
   constructor(
     private readonly deps: CanonicalPintaDeliveryDeps & {
       admission: Pick<SchoolLearningAdmissionService, 'prepare'>
@@ -339,6 +346,50 @@ export class SchoolLessonDeliveryService {
     },
   ) {
     this.delivery = new CanonicalPintaLessonDelivery(deps)
+    this.gallery = new CanonicalGalleryLessonDelivery(deps)
+  }
+
+  /**
+   * D3: the badge chooses among the works of THE SAME LESSON (the C1 objects of the lesson's
+   * editors of the gallery's tool), with the explicit admission before the copy reservation.
+   */
+  private galleryPrincipal(
+    target: SchoolLessonDeliveryTarget,
+  ): CanonicalGalleryDeliveryPrincipal<SchoolLearningExecutionRequest> {
+    const pinta = this.principal(target)
+    return {
+      profileId: pinta.profileId,
+      request: pinta.request,
+      admit: pinta.admit,
+      download: (tool, lessonId, blockId) =>
+        this.deps.drafts.download({ actor: target.actor, tool, blockId, lessonId }),
+    }
+  }
+
+  prepareGallery(
+    targetInput: SchoolLessonDeliveryTarget,
+    commandInput: SchoolLessonGalleryDeliveryInput,
+    options: { signal?: AbortSignal; copyGeneration?: string } = {},
+  ): Promise<SchoolGalleryDeliveryPlan> {
+    const target = SchoolLessonDeliveryTargetSchema.parse(targetInput)
+    return this.gallery.prepareGallery(this.galleryPrincipal(target), target, commandInput, options)
+  }
+
+  /** Private transport only: the BFF has copied this generation and checked the copied bytes. */
+  commitGallery(
+    targetInput: SchoolLessonDeliveryTarget,
+    commandInput: SchoolLessonGalleryDeliveryInput,
+    verified: unknown,
+    options: { signal?: AbortSignal; copyGeneration: string },
+  ): Promise<Receipt> {
+    const target = SchoolLessonDeliveryTargetSchema.parse(targetInput)
+    return this.gallery.commitGallery(
+      this.galleryPrincipal(target),
+      target,
+      commandInput,
+      verified,
+      options,
+    )
   }
 
   private principal(

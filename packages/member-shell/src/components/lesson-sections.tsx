@@ -39,6 +39,7 @@ import { apiSend } from '../lib/api'
 import { cn } from '../lib/cn'
 import { useAnyActivityExpanded } from '../lib/lesson-activity-expansion'
 import { LessonDraftSaveError, upToDateWorkspaceIds } from '../lib/lesson-draft-cloud'
+import { lessonGalleryWorks } from '../lib/lesson-gallery-works'
 import {
   ehEditorDeSecao,
   ehPreviaDeLivro,
@@ -61,6 +62,7 @@ import { MaterialsBookPreview } from './ebook/materials-book-preview'
 import { InteractiveLessonBlock } from './learning-activity'
 import { useLessonCopy } from './lesson-copy-context'
 import { LessonGalleryDelivery } from './lesson-gallery-delivery'
+import { LessonGalleryWorks } from './lesson-gallery-works'
 import {
   LessonPlayerProvider,
   type LessonVideoControls,
@@ -1060,6 +1062,14 @@ function LessonSectionsContent({
             >
               {player.editorUnavailable}
             </p>
+          ) : isGalleryBlock(block.content) && player?.lessonGallery ? (
+            // D3: na escola (tablet e casa do perfil que veio dela), os trabalhos desta aula.
+            <LessonGalleryWorks
+              block={block}
+              tool={block.content.kind}
+              config={block.content.gallery}
+              works={lessonGalleryWorks(lesson, block.content.kind)}
+            />
           ) : isGalleryBlock(block.content) ? (
             <LessonGalleryDelivery
               block={block}

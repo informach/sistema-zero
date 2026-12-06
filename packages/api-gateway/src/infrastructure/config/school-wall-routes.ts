@@ -36,6 +36,28 @@ export const SCHOOL_WALL_MEMBERS_ROUTES = [
   ['members-internal-school-wall-download', '/members/internal/school-wall/download'],
 ] as const
 
+/**
+ * D2: o ambiente Python do jogo do mural, só do consumidor HMAC `member-shell` (o BFF do tablet e
+ * o do Escola, que acabaram de confirmar o envio no serviço das escolas e conferiram os bytes).
+ * Revisão do D2: uma rota para o crachá e outra para a equipe, cada uma com o campo de quem joga
+ * (a sessão do crachá, a pessoa da equipe) como chave do limite.
+ */
+export const SCHOOL_WALL_RUNTIME_ROUTES = [
+  [
+    'members-internal-school-wall-runtime-student',
+    '/members/internal/school-wall/runtime/student',
+    'viewer.sessionId',
+  ],
+  [
+    'members-internal-school-wall-runtime-staff',
+    '/members/internal/school-wall/runtime/staff',
+    'viewer.userId',
+  ],
+] as const
+
+/** Revisão do D2: quantos pedidos do ambiente cada um que joga faz por minuto (cada início pede um). */
+export const SCHOOL_WALL_RUNTIME_VIEWER_LIMIT = 60
+
 /** O que o consumidor HMAC `institutions` alcança do mural (o hub e o Members), e nada mais. */
 export const SCHOOL_WALL_CONSUMER_ROUTE_IDS = [
   ...SCHOOL_WALL_HUB_ROUTES.map(([id]) => id),
@@ -136,4 +158,42 @@ export function schoolWallGatewayRoutes(opts: {
       }),
     ),
   ]
+}
+
+/**
+ * D2 (Sistema Zero Escola): o ambiente Python de um jogo do mural da escola. Só o HMAC do
+ * consumidor `member-shell`, com o token interno do Members; nenhum JWT (a política do Kids não
+ * alcança). O corpo leva o sujeito do projeto (o `requirements` vai a 1,5 MB), como o ambiente da
+ * página pública.
+ *
+ * Revisão do D2: o limite é de quem joga, nunca do envio. Com a chave no envio, a turma inteira
+ * jogando o mesmo jogo de Python dividia um limite só e todos recebiam "indisponível". O crachá
+ * conta pela sessão (`viewer.sessionId`) e a equipe pela pessoa (`viewer.userId`); o Members recusa
+ * o corpo cujo `viewer.kind` não é o da rota. A borda tem uma regra de limite por rota: não há teto
+ * por envio aqui.
+ */
+export function schoolWallRuntimeGatewayRoutes(membersTransforms: Route['transforms']): Route[] {
+  return SCHOOL_WALL_RUNTIME_ROUTES.map(
+    ([id, pathPattern, field]): Route => ({
+      id,
+      methods: ['POST'],
+      pathPattern,
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersTransforms,
+      timeoutMs: 10_000,
+      maxBodyBytes: 2_000_000,
+      rateLimit: {
+        max: SCHOOL_WALL_RUNTIME_VIEWER_LIMIT,
+        windowMs: 60_000,
+        by: 'json-field',
+        field,
+      },
+    }),
+  )
 }

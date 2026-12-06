@@ -1,6 +1,11 @@
-import { creationStorageKey } from '@sistemazero/core/creations'
+import { creationStorageKey, isContentFingerprint } from '@sistemazero/core/creations'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
-import { isGallerySubmission, isPintaLessonDelivery } from '@sistemazero/core/learning'
+import { schoolLessonGalleryWorks } from '@sistemazero/core/institutions'
+import {
+  type GallerySubmission,
+  isGallerySubmission,
+  isPintaLessonDelivery,
+} from '@sistemazero/core/learning'
 import type {
   LearningStorageContext,
   LearningStorageIdentity,
@@ -14,9 +19,90 @@ import { readCreationRecord } from './creations.repository'
 import type { Database } from './db'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { readCommittedPintaItem } from './pinta-causal-store'
-import { creations, learningCreations } from './schema'
+import { creations, learningCreations, lessonBlocks } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/**
+ * D3 (Sistema Zero Escola): a entrega da galeria da aula de quem entrega pela escola (o crachá, ou
+ * em casa o perfil que veio da escola). Cada item é um editor DESTA aula da ferramenta da galeria
+ * (a régua do core, `schoolLessonGalleryWorks`), e a fonte é o objeto canônico confirmado do bloco
+ * em `learning_creations`, na revisão escolhida, do próprio perfil (a conta de origem dele), vivo,
+ * com o endereço derivado e a mesma impressão que a entrega grava em cada item (a que o BFF conferiu
+ * nos bytes da cópia; revisão do D3). Nada da ferramenta livre nem da V1.
+ */
+async function assertLessonGallerySource(
+  tx: Transaction,
+  owner: { userId: string; accountId: string | null },
+  lessonId: string,
+  project: GallerySubmission,
+) {
+  const ids = project.items.map((item) => item.itemId).sort(),
+    lessonTool = project.tool === 'studio' ? 'lesson-studio' : 'lesson-pinta'
+  if (!ids.length || new Set(ids).size !== ids.length) throw new LearningConflictError()
+  const blocks = await tx
+    .select({
+      id: lessonBlocks.id,
+      lessonId: lessonBlocks.lessonId,
+      kind: lessonBlocks.kind,
+      content: lessonBlocks.content,
+      archivedAt: lessonBlocks.archivedAt,
+    })
+    .from(lessonBlocks)
+    .where(inArray(lessonBlocks.id, ids))
+    // A mesma trava do bloco da entrega: a aula de cada trabalho não muda até gravar.
+    .for('share')
+  if (
+    blocks.length !== ids.length ||
+    blocks.some(
+      (block) =>
+        block.lessonId !== lessonId ||
+        block.archivedAt ||
+        block.kind !== project.tool ||
+        schoolLessonGalleryWorks([block], project.tool).length !== 1,
+    )
+  )
+    throw new LearningConflictError()
+  const rows = await tx
+    .select({
+      itemId: learningCreations.itemId,
+      revision: learningCreations.revision,
+      formatVersion: learningCreations.formatVersion,
+      storageRef: learningCreations.storageRef,
+      contentFingerprint: learningCreations.contentFingerprint,
+      deletedAt: learningCreations.deletedAt,
+      accountId: learningCreations.accountId,
+    })
+    .from(learningCreations)
+    .where(
+      and(
+        eq(learningCreations.subjectKind, 'learner_profile'),
+        eq(learningCreations.userId, owner.userId),
+        eq(learningCreations.tool, lessonTool),
+        inArray(learningCreations.itemId, ids),
+      ),
+    )
+    .for('share')
+  for (const item of project.items) {
+    const row = rows.find((candidate) => candidate.itemId === item.itemId),
+      physical = creationStorageKey(owner.userId, lessonTool, item.itemId, item.revision, 'kids')
+    if (
+      !row ||
+      row.accountId !== owner.accountId ||
+      row.deletedAt ||
+      row.revision !== item.revision ||
+      (lessonTool === 'lesson-pinta' && row.formatVersion !== 8) ||
+      !isContentFingerprint(row.contentFingerprint) ||
+      // Revisão do D3: a impressão que o BFF conferiu nos bytes da cópia (gravada na entrega) é a
+      // da linha canônica do trabalho, sob a trava.
+      row.contentFingerprint !== item.contentFingerprint ||
+      !row.storageRef?.startsWith('subject-lesson-creations/v1/learner_profile/') ||
+      !row.storageRef.endsWith(`/${physical}`)
+    )
+      throw new LearningConflictError()
+  }
+}
+
 /** A fonte atual é conferida sob as mesmas travas da entrega; o arquivo copiado não é uma autorização. */
 export async function assertLearningSubmissionSource(
   tx: Transaction,
@@ -37,8 +123,14 @@ export async function assertLearningSubmissionSource(
   // na fonte antiga (V1) de sempre. A galeria segue fechada ao crachá.
   // Revisão do C3b: a sessão do próprio perfil em casa, quando o perfil veio da escola, entrega do
   // mesmo objeto canônico (o rascunho da aula do C3b): o V1 nunca guarda esse perfil. O perfil
-  // criado pela família segue na V1, e a galeria segue fechada também em casa.
+  // criado pela família segue na V1, com a galeria de sempre.
   if (isSchoolLearningStorageContext(context) || isSchoolOriginLearningStorageContext(context)) {
+    // D3: a galeria da aula, no tablet e em casa desse perfil, entrega só os objetos canônicos
+    // confirmados dos editores DESTA aula (nunca a ferramenta livre nem a V1).
+    if (isGallerySubmission(project)) {
+      await assertLessonGallerySource(tx, owner, command.lessonId, project)
+      return
+    }
     if (!isPintaLessonDelivery(project)) throw new LearningConflictError()
     const physical = creationStorageKey(
       owner.userId,

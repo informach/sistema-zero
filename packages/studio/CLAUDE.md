@@ -759,6 +759,8 @@ Ficam com "IA" só os prompts do modelo (`ai.ts`) e o módulo legado `src/ai/` (
 
 Os módulos Python, a paleta de Programação e a extensão Turtle são carregados conforme a linguagem do projeto. `StudioProjectPlayer` escolhe o player antes de carregar a cadeia de execução, inclusive na página pública. O ambiente Python vem da autorização do contexto (autoria, aula, sala, Estúdio livre ou publicação); nome de perfil e URL enviados pelo navegador não concedem acesso.
 
+D2 (Sistema Zero Escola, 06/12/2026): `@sistemazero/studio/school-wall-runtime` (`createSchoolWallPythonRuntimeEnvironment`) é o ambiente de jogar do mural da escola: contexto `school-wall` do core (o envio, a revisão e a impressão), só execução (como a página pública), mas com quem joga no ator (`userId` da página). O host manda só o envio; nenhuma análise, exportação, terminal ou paleta.
+
 Os objetivos da parte substituem a antiga atividade do bloco nas duas linguagens. `src/activity/python.ts` permanece como avaliador interno da simulação formativa do Admin; sua existência não restaura nota, atividade do bloco ou aprovação reportada pelo cliente. O estado e os gates restantes da implementação estão em `docs/superpowers/plans/2026-10-16-studio-python-execution-state.md`; testes funcionais isolados não aprovam desempenho.
 
 ## Pygame-ce no Estúdio (25/10/2026)

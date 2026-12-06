@@ -33,12 +33,16 @@ import type { CourseDetailView, LessonDetailView } from '@/lib/types'
 import { useSchoolActivity, useSchoolApi } from './school-session'
 
 /**
- * O que o tablet ainda não envia: o texto aparece no lugar do botão de enviar. C2b: o desenho do
- * Pinta feito na aula já vai para a professora; a galeria de casa continua fora do tablet.
+ * D3: a galeria da aula escolhe entre os trabalhos DESTA aula guardados no tablet (`lessonGallery`).
+ * Com o perfil da família nada da aula fica guardado no tablet, então a galeria mostra este texto no
+ * lugar do envio.
  */
-const DELIVERY_UNAVAILABLE = {
-  gallery: 'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+const FAMILY_PROFILE_DELIVERY_UNAVAILABLE = {
+  gallery:
+    'Com o seu perfil da família, os trabalhos desta aula ainda não ficam guardados no tablet. Faça esta entrega em casa ou chame a professora.',
 }
+/** D3: a galeria da aula no tablet vai pelo caminho de sempre da aula (o BFF do crachá). */
+const SCHOOL_LESSON_GALLERY = {}
 /**
  * C2b: no tablet nada vai para o Mural dos Criadores nem para a galeria pública. C4: o bloco do
  * Estúdio com vitrine manda o jogo ao mural DA ESCOLA (a professora aprova antes); este texto só
@@ -62,11 +66,12 @@ type Done = { kind: 'idle' | 'busy' } | { kind: 'ok' | 'error'; text: string }
  * fala com `/api/escola/membros/*` e com os rascunhos do C1, nunca com a sessão do Kids. O Members
  * decide pela vaga da escola e pela regra real da aula; o que falta continua recusado, com o recado
  * de sempre. Fora do tablet: certificado, mural, ajuda da aula ("Chamar a professora" é o recado da
- * atividade), Zappy e a entrega pela galeria. C2b: o Python do Estúdio e o envio do desenho do Pinta
- * abriram; publicar (Mural dos Criadores, galeria pública, links de jogar) segue fechado. C4: o
- * bloco do Estúdio com vitrine manda o jogo ao mural da escola (`schoolWall`).
+ * atividade) e Zappy. C2b: o Python do Estúdio e o envio do desenho do Pinta abriram; publicar
+ * (Mural dos Criadores, galeria pública, links de jogar) segue fechado. C4: o bloco do Estúdio com
+ * vitrine manda o jogo ao mural da escola (`schoolWall`). D3: a galeria da aula escolhe entre os
+ * trabalhos desta aula (`lessonGallery`), nunca as criações livres.
  * C3: com o perfil da família (`tabletLessonDrafts: 'family_profile'`), o Estúdio, o Pinta e o
- * Molda da aula mostram o texto no lugar do editor.
+ * Molda da aula mostram o texto no lugar do editor, e a galeria também.
  */
 export function SchoolLessonPlayer(props: {
   course: CourseDetailView
@@ -210,12 +215,16 @@ function ResumedSchoolLessonPlayer({
       refreshAfterStudio: refreshLesson,
       lessonDrafts,
       onLearnerActivity: markActivity,
-      deliveryUnavailable: DELIVERY_UNAVAILABLE,
       publicationUnavailable: PUBLICATION_UNAVAILABLE,
       ...(lesson.tabletLessonDrafts === 'family_profile'
-        ? { editorUnavailable: EDITOR_UNAVAILABLE }
-        : // C4: o jogo da aula vai ao mural da escola; a professora aprova antes.
-          { schoolWall }),
+        ? {
+            editorUnavailable: EDITOR_UNAVAILABLE,
+            deliveryUnavailable: FAMILY_PROFILE_DELIVERY_UNAVAILABLE,
+          }
+        : // C4: o jogo da aula vai ao mural da escola; a professora aprova antes. D3: a galeria
+          // escolhe entre os trabalhos desta aula pelo BFF do crachá (o caminho de sempre da aula,
+          // que o documento do tablet desvia).
+          { schoolWall, lessonGallery: SCHOOL_LESSON_GALLERY }),
       videoGateMascot: <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />,
       renderInstruction: (text, pose = 'speaking', speech) => (
         <DialogueBlockView

@@ -1,5 +1,8 @@
 import 'server-only'
+import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import { createChildrenSchoolAccessReader } from '@/lib/children-school-access-reader'
 import { createChildSchoolRoutes, readChildrenSchools, readChildSchool } from './child-school'
+import { readParentLearnerDirectory } from './parent-learner-directory'
 import { createSchoolTicketRoutes } from './school-ticket'
 import { shell } from './shell'
 
@@ -24,4 +27,20 @@ export function readChildSchoolReadonly(profileId: string) {
 /** A escola de cada filho no Server Component (só leitura). */
 export function readChildrenSchoolsReadonly(profileIds: readonly string[]) {
   return readChildrenSchools((path) => shell.gateway.gatewayFetchReadonly(path), profileIds)
+}
+
+const readChildrenSchoolAccess = createChildrenSchoolAccessReader({
+  directory: () => readParentLearnerDirectory(),
+  read: (path) => shell.gateway.gatewayFetchReadonly(path),
+  familyPlan: () => shell.familyPlans.readFamilyPlan(),
+})
+
+/**
+ * Lote D1 (F6 no Família): a fonte Escola dos filhos em Conta › Compras (só leitura). Só a sessão
+ * própria do responsável; os filhos são os de Minha família (os da conta e os acompanhados, pelo
+ * diretório dos pais); a vaga de cada um vem do Members (as chaves dos pais). A fábrica pura mora em
+ * `lib/children-school-access-reader.ts`; `null` = nada da escola para mostrar.
+ */
+export function readChildrenSchoolAccessReadonly(session: SessionUser | null) {
+  return readChildrenSchoolAccess(session)
 }

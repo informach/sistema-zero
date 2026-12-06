@@ -53,13 +53,19 @@ export function escolaErrorMessage(body: unknown, status: number, fallback: stri
 /** Uma chamada ao BFF do Escola, com JSON (ou sem corpo). Nunca lança: rede caída vira status 0. */
 export async function escolaFetch<T = unknown>(
   path: string,
-  init: { method?: 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown } = {},
+  init: {
+    method?: 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+    body?: unknown
+    /** D2: o player do mural cancela o pedido do ambiente e do Pro quando o jogo fecha. */
+    signal?: AbortSignal
+  } = {},
 ): Promise<EscolaResult<T>> {
   try {
     const res = await fetch(path, {
       method: init.method ?? 'POST',
       headers: init.body === undefined ? undefined : { 'content-type': 'application/json' },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
+      ...(init.signal ? { signal: init.signal } : {}),
     })
     const body = (await res.json().catch(() => null)) as T | null
     return { ok: res.ok, status: res.status, body }
