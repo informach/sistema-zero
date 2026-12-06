@@ -147,3 +147,13 @@ describe('o leitor de variáveis do teste', () => {
     expect(() => instrumentCheckScript('let a = 1', 'window')).toThrow()
   })
 })
+
+test('observes var bindings hoisted from blocks without exposing block let or function locals', () => {
+  const source =
+    'function __szProjectRun() { if (true) { var pontos = 3; let segredo = 9 } function local() { var escondido = 4 } } __szProjectRun()'
+  const reader = run(source)
+  expect(reader.get('pontos')).toEqual({ v: 3 })
+  expect(reader.get('segredo')).toBeNull()
+  expect(reader.get('escondido')).toBeNull()
+  expect(checkScriptNames(source)).toEqual(['pontos', 'local'])
+})
