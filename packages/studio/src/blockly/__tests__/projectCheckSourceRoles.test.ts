@@ -5,6 +5,7 @@ import { prepareClassicCheckDocument } from '../../check/serverCheck'
 import { createEmptyProject } from '../../core/project'
 import { generateJS } from '../../generators/js'
 import { type JSStatement, SZIRV2Schema } from '../../ir/schema'
+import { buildLoopGuardRuntime } from '../../preview/loopGuard'
 import {
   evaluateStudioProjectStructure,
   prepareStudioSectionObjectives,
