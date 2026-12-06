@@ -693,7 +693,11 @@ test('saved-factory room restarts revoke old transports and retain exactly four 
     progress.cycle = cycle
     try {
       enter('clicar-recomecar')
-      await page.getByRole('button', { name: 'Recomeçar a sala', exact: true }).click()
+      const restartButton = page.getByRole('button', { name: 'Recomeçar a sala', exact: true })
+      // Só ativo na fase "jogando": se a sala falhar entre ciclos, a asserção vence com a página viva
+      // e o erro da fixture é registrado (o clique sozinho esperaria até o prazo do teste).
+      await expect(restartButton).toBeEnabled({ timeout: 30_000 })
+      await restartButton.click()
       enter('esperar-jogando')
       await expect(page.locator('[data-phase="jogando"]')).toBeVisible({ timeout: 30_000 })
       enter('contar-quadros')
