@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { CollectionMemoryRule } from '@sistemazero/core/learning'
+import { SZIRV2Schema } from '../../ir/schema'
 import { evaluateStudioProjectStructure } from '../projectCheckAuthoring'
 
 function fixture(
@@ -8,6 +9,10 @@ function fixture(
   memory = 'pegou',
 ) {
   const [actor, item, destination] = names
+  const scene =
+    dimension === '3d'
+      ? [{ type: 'g3d:createFullscreenScene', __id: 'world', varName: 'mundo', bg: '#ffffff' }]
+      : []
   const objects = names.map((varName, index) =>
     dimension === '2d'
       ? {
@@ -42,15 +47,28 @@ function fixture(
     dimension === '2d'
       ? { type: 'g2d:onOverlap', aVar: actor, bVar: target, body }
       : { type: 'g3d:onTouch', objVar: actor, otherVar: target, body }
+  const header = {
+    version: 2,
+    html: [],
+    css: [],
+    extensions: [{ extensionId: dimension === '2d' ? 'game-2d' : 'game-3d' }],
+  }
   const initial = {
-    ir: { version: 2, behavior: { molds: [], start: objects, events: [], loops: [] } },
+    ir: {
+      ...header,
+      behavior: { molds: [], start: [...scene, ...objects], events: [], loops: [] },
+    },
   }
   const project = {
     ir: {
-      version: 2,
+      ...header,
       behavior: {
         molds: [],
-        start: [{ type: 'var', name: memory, value: { type: 'bool', value: false } }, ...objects],
+        start: [
+          { type: 'var', name: memory, value: { type: 'bool', value: false } },
+          ...scene,
+          ...objects,
+        ],
         events: [
           encounter(item, [{ type: 'assign', name: memory, value: { type: 'bool', value: true } }]),
           encounter(destination, [
@@ -69,6 +87,10 @@ function fixture(
         loops: [],
       },
     },
+  }
+  for (const example of [initial, project]) {
+    const parsed = SZIRV2Schema.safeParse(example.ir)
+    expect(parsed.success, parsed.success ? '' : parsed.error.message).toBe(true)
   }
   return { initial, project }
 }
@@ -94,7 +116,8 @@ for (const dimension of ['2d', '3d'] as const) {
     const reference = fixture(dimension, ['personagem', 'regador', 'flor'])
     const actual = fixture(dimension, ['herói', 'ferramenta', 'jardim'], 'possoCuidar')
     const decision = actual.project.ir.behavior.events[1]?.body[0]
-    if (!decision || !('cond' in decision)) throw Error('Decisão da fixture ausente')
+    if (typeof decision !== 'object' || decision === null || !('cond' in decision))
+      throw Error('Decisão da fixture ausente')
     decision.cond = { type: 'var', name: 'outraMemória' }
     expect(evaluateStudioProjectStructure(rule, actual.project, reference.initial)).toBe(false)
   })
