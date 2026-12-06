@@ -2,6 +2,13 @@ name: Objetivos — lógica, nomes livres e desempenho
 on:
   push:
     branches: [feat/objectives-complete-20261206]
+    paths:
+      - packages/**
+      - scripts/ci/audit-project-objectives.mjs
+      - .github/workflows/objectives-semantic.yml
+      - docs/aulas-interativas/**
+      - docs/desafios-do-jogo/**
+      - docs/aulas-interativas-tecnico/qa/**
   workflow_dispatch:
 permissions:
   contents: read
