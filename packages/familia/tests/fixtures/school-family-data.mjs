@@ -4,6 +4,8 @@
 export const SESSION = '66666666-aaaa-4666-8666-666666666666'
 export const THEO = '44444444-aaaa-4444-8444-444444444444'
 export const SOFIA = '55555555-aaaa-4555-8555-555555555555'
+// D1, revisão: a filha acompanhada (o perfil de outra conta que a família acompanha pela guarda).
+export const LIA = '77777777-aaaa-4777-8777-777777777777'
 
 export const school = {
   enrollments: [
