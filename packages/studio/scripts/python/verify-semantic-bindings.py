@@ -99,6 +99,25 @@ class BindingEvidence(unittest.TestCase):
         self.assertNotIn("private-source-body",json.dumps(large))
         self.assertLess(len(json.dumps(large)),2000)
 
+    def test_generator_and_walrus_bindings_use_native_storage(self):
+        facts=self.evidence("x=[1,2]\nvalues=(x for x in x)\nafter=x\n")
+        self.assertEqual(facts["status"],"complete")
+        memories=[b for b in facts["symbols"] if b["name"]=="x"]
+        self.assertEqual(len(memories),2)
+        self.assertEqual(next(b for b in memories if b["scope"]=="s0")["reads"],2)
+        facts=self.evidence("def run():\n    values=[(seen:=x) for x in range(3)]\n    return seen\n")
+        self.assertEqual(facts["status"],"complete")
+        seen=next(b for b in facts["symbols"] if b["name"]=="seen")
+        self.assertEqual(next(scope for scope in facts["scopes"] if scope["id"]==seen["scope"])["kind"],"function")
+        self.assertEqual(seen["reads"],1)
+
+    def test_function_and_parameter_alpha_names_preserve_compact_syntax(self):
+        one=self.evidence("def calcular(valor): return valor*2\n")
+        two=self.evidence("def dobrar(numero): return numero*2\n")
+        left=next(b for b in one["symbols"] if b["name"]=="calcular")
+        right=next(b for b in two["symbols"] if b["name"]=="dobrar")
+        self.assertEqual(left["definitions"],right["definitions"])
+
     def test_no_import_or_learner_code_executes(self):
         facts=self.evidence("import absent_student_package\nraise RuntimeError('never execute')\nwhile True: pass\n")
         self.assertEqual(facts["status"], "complete")
