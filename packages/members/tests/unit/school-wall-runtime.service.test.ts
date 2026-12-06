@@ -79,7 +79,7 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
       operation: 'execute',
       subject,
       revision: 'e'.repeat(64),
-      context: { kind: 'school-wall', postId, revision: 3, contentFingerprint: FP },
+      context: { kind: 'school-wall' as const, postId, revision: 3, contentFingerprint: FP },
     },
     ...patch,
   })

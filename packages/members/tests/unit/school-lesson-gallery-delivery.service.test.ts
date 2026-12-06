@@ -24,7 +24,7 @@ function fixture(options: { works: number; purpose?: 'experiment'; delayMs?: num
     blockRevision = 'a'.repeat(32),
     generation = '2026-12-05T12:00:00.123456Z',
     calls: string[] = []
-  const editors = Array.from({ length: options.works }, () => randomUUID())
+  const editors: string[] = Array.from({ length: options.works }, () => randomUUID())
   const identity = {
     kind: 'learner_profile' as const,
     profileId,

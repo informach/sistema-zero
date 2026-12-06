@@ -21,6 +21,7 @@ import {
   SchoolWallSourceChangedError,
   SchoolWallSourceService,
 } from '../../src/application/school-access/school-wall-source.service'
+import { isSchoolWallSourceRecord } from '../../src/domain/ports/school-wall-source.port'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
@@ -391,7 +392,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         { profileId: a.profileId, lessonId, blockId: showcaseBlock },
       ])
       expect(records.slice(0, 4)).toEqual([null, null, null, null])
-      expect(records[4]?.revision).toBe(saved.revision)
+      const real = records[4]
+      expect(isSchoolWallSourceRecord(real)).toBe(true)
+      expect(isSchoolWallSourceRecord(real) ? real.revision : null).toBe(saved.revision)
       // Apagar o rascunho tira o jogo da fonte.
       await shown.service.remove(shown.target, {
         baseRevision: saved.revision,
