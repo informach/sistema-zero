@@ -66,6 +66,20 @@ describe.skipIf(!serverUrl)('parent_controls: migração real e estado por perfi
     ).text()
     for (const statement of live.split('--> statement-breakpoint'))
       if (statement.trim()) await connection.sql.unsafe(statement)
+    // 0271 (E6, "Feita antes"): só o comando que expande `parent_controls`; o resto da migration
+    // monta as referências da BNCC sobre `lessons`, que esta prova não cria.
+    const e6 = (
+      await Bun.file(
+        new URL(
+          '../../src/infrastructure/persistence/drizzle/migrations/0271_e6_bncc_e_feita_antes.sql',
+          import.meta.url,
+        ),
+      ).text()
+    )
+      .split('--> statement-breakpoint')
+      .filter((statement) => statement.includes('ALTER TABLE "members"."parent_controls"'))
+    if (e6.length !== 1) throw new Error('A 0271 mudou: ajuste a expansão de parent_controls.')
+    for (const statement of e6) await connection.sql.unsafe(statement)
   })
   afterAll(async () => {
     if (connection) await connection.close()

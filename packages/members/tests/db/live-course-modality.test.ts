@@ -80,8 +80,12 @@ describe.skipIf(!url)('Cursos ao vivo — PostgreSQL', () => {
     // arquivo que migra do zero começa limpando o que o anterior deixou.
     await sql.unsafe('drop schema if exists members cascade')
     await sql.unsafe('drop schema if exists drizzle cascade')
+    // Uma transação por migration, como o migrador oficial: a 0285 trava as tabelas com
+    // `LOCK ... NOWAIT`, que o Postgres só aceita dentro de um bloco de transação.
     for (const migration of readMigrationFiles({ migrationsFolder: MIGRATIONS }))
-      for (const statement of migration.sql) if (statement.trim()) await sql.unsafe(statement)
+      await sql.begin(async (tx) => {
+        for (const statement of migration.sql) if (statement.trim()) await tx.unsafe(statement)
+      })
   }, 60_000)
   afterAll(async () => {
     await connection?.close()
