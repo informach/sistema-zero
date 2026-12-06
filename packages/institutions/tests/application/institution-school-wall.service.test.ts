@@ -525,6 +525,90 @@ describe('C4: o mural da escola no serviço das escolas', () => {
     expect(quintoB.pending.filter((item) => item.state === 'mudou').length).toBe(1)
   })
 
+  test('C5, aceite do mural: mandar pela aula, a professora aprovar, o colega jogar, editar tirar do mural, mandar de novo, tirar e retirar', async () => {
+    const game = { profileId: ANA, lessonId: LESSON, blockId: BLOCK }
+    const source = (revision: number, contentFingerprint: string) =>
+      gateway.setSource(game, { revision, contentFingerprint, title: 'O farol que pisca' })
+    const send = (revision: number, contentFingerprint: string) =>
+      wall.studentSubmit(A, ANA, {
+        lessonId: LESSON,
+        blockId: BLOCK,
+        revision,
+        contentFingerprint,
+        requestId: crypto.randomUUID(),
+      })
+    const colleagues = async () =>
+      (await wall.studentWall(A, BRUNO, { view: 'todos' })).items.map((item) => item.id)
+    const mine = async () =>
+      (await wall.studentWall(A, ANA, { view: 'meus' })).items.map((item) => [
+        item.state,
+        item.reason,
+      ])
+
+    // 1. A Ana manda o jogo confirmado da aula (revisão 1): espera a professora.
+    source(1, FP1)
+    const first = await send(1, FP1)
+    expect([first.created, first.post.state]).toEqual([true, 'esperando'])
+    expect(await colleagues()).toEqual([])
+    // Mandar de novo a mesma versão devolve o mesmo envio.
+    expect((await send(1, FP1)).created).toBe(false)
+    // 2. A professora do 5º B vê o jogo esperando, e a conta da aba é a da atenção do P1.
+    const review = await wall.review(A, paula, { classId: QUINTO_B })
+    expect(review.pending.map((item) => item.studentName)).toEqual(['Ana Clara Ferreira'])
+    expect(review.pendingCount).toBe((await wall.attention(A, paula)).pending)
+    // 3. Aprovar prende a revisão e a impressão que ela viu.
+    const approved = await wall.decide(A, paula, first.post.id, {
+      decision: 'aprovar',
+      revision: 1,
+      contentFingerprint: FP1,
+    })
+    expect(approved.post.state).toBe('no_mural')
+    expect((await wall.attention(A, paula)).pending).toBe(0)
+    // 4. O colega do segmento vê e joga a versão aprovada; os anos finais não veem.
+    expect(await colleagues()).toEqual([first.post.id])
+    const played = await wall.studentPlay(A, BRUNO, first.post.id)
+    expect((played.download as { item: { revision: number } }).item.revision).toBe(1)
+    expect((await wall.studentWall(A, CAIO, { view: 'todos' })).items.length).toBe(1)
+    expect((await wall.studentWall(A, DUDA, { view: 'todos' })).items).toEqual([])
+    // 5. A Ana edita o jogo (no tablet ou em casa: a fonte é a mesma): ele sai do mural.
+    source(2, FP2)
+    expect(await colleagues()).toEqual([])
+    expect(code(await failure(wall.studentPlay(A, BRUNO, first.post.id)))).toBe(
+      'SCHOOL_WALL_POST_NOT_FOUND',
+    )
+    expect(await mine()).toEqual([['mudou', null]])
+    // 6. Ela manda a versão nova: substitui a antiga, que não herda a aprovação.
+    const second = await send(2, FP2)
+    expect([second.created, second.post.state]).toEqual([true, 'esperando'])
+    expect(gateway.posts.find((item) => item.id === first.post.id)?.status).toBe('substituido')
+    expect(await mine()).toEqual([['esperando', null]])
+    expect(await colleagues()).toEqual([])
+    await wall.decide(A, paula, second.post.id, {
+      decision: 'aprovar',
+      revision: 2,
+      contentFingerprint: FP2,
+    })
+    expect(await colleagues()).toEqual([second.post.id])
+    // 7. A professora tira do mural, com o motivo que a Ana lê.
+    await wall.decide(A, paula, second.post.id, {
+      decision: 'retirar',
+      revision: 2,
+      contentFingerprint: FP2,
+      reason: 'Vamos ver juntos o placar.',
+    })
+    expect(await colleagues()).toEqual([])
+    expect(await mine()).toEqual([['retirado', 'Vamos ver juntos o placar.']])
+    expect(code(await failure(wall.studentPlay(A, BRUNO, second.post.id)))).toBe(
+      'SCHOOL_WALL_POST_NOT_FOUND',
+    )
+    // 8. A Ana manda de novo e desiste: ela mesma retira o envio que espera.
+    source(3, FP1)
+    const third = await send(3, FP1)
+    expect(await wall.studentWithdraw(A, ANA, third.post.id)).toEqual({ withdrawn: true })
+    expect(await colleagues()).toEqual([])
+    expect((await wall.attention(A, paula)).pending).toBe(0)
+  })
+
   test('o aluno tira o próprio envio; o de outro aluno não', async () => {
     const mine = post(ANA, {
       status: 'esperando',
