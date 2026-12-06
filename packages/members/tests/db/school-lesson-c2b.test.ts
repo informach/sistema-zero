@@ -7,8 +7,14 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { CREATION_LIMITS } from '@sistemazero/core/creations'
-import { pintaLessonDeliveryForOwner, pintaLessonDeliveryKey } from '@sistemazero/core/learning'
+import { CREATION_LIMITS, creationStorageKey } from '@sistemazero/core/creations'
+import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
+import {
+  type PintaLessonDelivery,
+  pintaLessonDeliveryForOwner,
+  pintaLessonDeliveryKey,
+} from '@sistemazero/core/learning'
 import type { PintaLessonModel } from '@sistemazero/core/learning/pinta-lesson-model'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { studioProjectContinuityReference } from '@sistemazero/core/studio/project-continuity'
@@ -18,6 +24,7 @@ import { eq } from 'drizzle-orm'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import { SectionProgressionService } from '../../src/application/learning/section-progression.service'
 import { SchoolLearningAdmissionService } from '../../src/application/school-access/school-learning-admission.service'
+import type { SchoolLessonCreationsService } from '../../src/application/school-access/school-lesson-creations.service'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import {
   SchoolPublicationClosedError,
@@ -30,16 +37,20 @@ import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/dr
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
+import { DrizzleLearningGalleryCopyRepository } from '../../src/infrastructure/persistence/drizzle/learning-gallery-copy.repository'
 import { DrizzleLearningPlatformActionRepository } from '../../src/infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningSectionFactsReader } from '../../src/infrastructure/persistence/drizzle/learning-section-facts.reader'
 import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructure/persistence/drizzle/learning-section-progress.repository'
+import { DrizzleLearningSubmissionDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission-delivery.repository'
 import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/quiz-attempt.repository'
 import {
   canonicalLearnerProfiles,
   courses,
+  creations,
   galleryCopyAttempts,
+  learningCreations,
   lessonBlocks,
   lessons,
   modules,
@@ -98,6 +109,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       pintaRevision = '9'.repeat(32),
       galleryLessonId = randomUUID(),
       galleryId = randomUUID(),
+      familyLessonId = randomUUID(),
+      familyPintaId = randomUUID(),
       slug = `jornada-c2b-${courseId}`
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
@@ -141,6 +154,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           lesson(pythonLessonId, 'Aula C2b do Python', 0),
           lesson(pintaLessonId, 'Aula C2b do Pinta', 1),
           lesson(galleryLessonId, 'Aula C2b da galeria', 2),
+          lesson(familyLessonId, 'Aula C2b do Pinta feita em casa', 3),
         ])
       await db.insert(lessonBlocks).values([
         {
@@ -171,14 +185,32 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           contentRevision: '8'.repeat(32),
           content: { kind: 'pinta', gallery: { minItems: 1, maxItems: 2 } },
         },
+        {
+          id: familyPintaId,
+          lessonId: familyLessonId,
+          kind: 'pinta',
+          sortOrder: 0,
+          contentRevision: pintaRevision,
+          content: { kind: 'pinta', initialAsset: null },
+        },
       ])
     }, 60000)
     afterAll(async () => {
       await database?.close()
     })
 
-    async function compose(options: { seat?: () => boolean } = {}) {
-      const f = schoolExecutionRequestFixture(),
+    async function compose(
+      options: {
+        seat?: () => boolean
+        /** The family account that created the profile (the family-linked badge). */
+        creator?: string
+        /** Labelled replacement of the C1 download that the delivery reads. */
+        download?: SchoolLessonCreationsService['download']
+      } = {},
+    ) {
+      const f = schoolExecutionRequestFixture(
+          options.creator ? { creatorAccountSnapshotId: options.creator } : {},
+        ),
         db = database.connection.db,
         clock = f.options.clock,
         catalogue = new DrizzleCourseRepository(db),
@@ -246,7 +278,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         school: f.options.authority,
         seats,
         execution,
-        drafts,
+        drafts: options.download ? { download: options.download } : drafts,
         sections,
         source: {
           load: async (raw, snapshot, owner) => {
@@ -275,6 +307,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       return {
         f,
         db,
+        seats,
+        sections,
         execution,
         drafts,
         deliveries,
@@ -479,6 +513,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ),
       ).toBe('VALIDATION_ERROR')
       const ticket = await confirmDrawing(env, 0, FIRST)
+      // Revisão do C2b: a leitura do C1 diz que o desenho guardado é o selado (o tablet não supõe).
+      expect(
+        await env.drafts.read({
+          actor,
+          tool: 'lesson-pinta',
+          blockId: pintaId,
+          lessonId: pintaLessonId,
+        }),
+      ).toMatchObject({
+        item: { revision: ticket.revision, contentFingerprint: FIRST },
+        pintaLessonStorage: 'pinta-lesson-sealed-v1',
+      })
       // A revisão que não é a confirmada (vencida ou futura) não entrega.
       expect(
         code(
@@ -565,6 +611,247 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       // Concluir no tablet: o Pinta abriu; a galeria obrigatória segue fechada.
       expect(tablet(await execution.open(request(), slug, pintaLessonId, 'kids'))).toBe(true)
       expect(tablet(await execution.open(request(), slug, galleryLessonId, 'kids'))).toBe(false)
+    }, 60_000)
+
+    test('Pinta: no crachá do perfil criado pela família, a fonte é o objeto do C1 (nunca a V1); a família do mesmo perfil segue na V1', async () => {
+      // Revisão do C2b: a família resgatou o bilhete com `link_existing` e o crachá aponta para o
+      // perfil dela (`creatorAccountSnapshotId` da conta). A fonte da entrega sai de quem entrega (a
+      // sessão do crachá), nunca da origem do perfil.
+      const creator = randomUUID()
+      const objects = new Map<
+        string,
+        Awaited<ReturnType<SchoolLessonCreationsService['download']>>
+      >()
+      const env = await compose({
+        creator,
+        // A leitura do C1 que a entrega faz: hoje o C1 recusa este perfil (abaixo), então a prova
+        // usa o retrato do que ele devolve depois da ativação da fonte canônica.
+        download: async (target) => {
+          const object = objects.get(target.blockId)
+          if (!object) throw new Error('Objeto do C1 ausente na prova.')
+          return structuredClone(object)
+        },
+      })
+      const { db, execution, request, actor, deliveries } = env
+      const clock = env.f.options.clock,
+        profileId = env.f.profileId
+      // Hoje a fonte global das criações é a V1: o C1 não guarda nem lê o desenho deste perfil
+      // (só o perfil de origem institucional escreve na fonte canônica antes da ativação).
+      expect(code(await failure(confirmDrawing(env, 0, FIRST)))).toBe(
+        'CREATION_HISTORY_UNAVAILABLE',
+      )
+      const admitted = await new SchoolLearningAdmissionService({
+        seats: env.seats,
+        store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
+      }).prepare(request())
+      expect(admitted).toMatchObject({ profileId, creationSource: 'legacy_bound' })
+      const scope = await execution.authorizeLesson(request(), pintaLessonId, 'execute')
+      if (scope.privileged || scope.context.kind !== 'learner_profile')
+        throw new Error('Contexto do crachá esperado.')
+      const identity = scope.context.scope.identity
+      expect(identity).toEqual({
+        kind: 'learner_profile',
+        profileId,
+        creatorAccountSnapshotId: creator,
+      })
+      const generation = '2026-12-05T12:00:00.123456Z',
+        at = clock()
+      // O objeto que o C1 grava para este perfil: a mesma tabela canônica, com a conta da família.
+      const lessonObject = (blockId: string) => ({
+        id: randomUUID(),
+        audience: 'kids' as const,
+        subjectKind: 'learner_profile' as const,
+        userId: profileId,
+        accountId: creator,
+        tool: 'lesson-pinta' as const,
+        itemId: blockId,
+        name: 'Meu desenho',
+        kind: 'pixel-sprite',
+        itemUpdatedAt: at,
+        revision: 1,
+        lastReservedRevision: 1,
+        formatVersion: 8,
+        bytes: 64,
+        contentFingerprint: FIRST,
+        storageRef: canonicalLessonCreationObjectKey(
+          identity,
+          generation,
+          creationStorageKey(profileId, 'lesson-pinta', blockId, 1, 'kids'),
+        ),
+        createdAt: at,
+        syncedAt: at,
+      })
+      const downloaded = (row: ReturnType<typeof lessonObject>) => ({
+        item: {
+          tool: row.tool,
+          itemId: row.itemId,
+          name: row.name,
+          kind: row.kind,
+          itemUpdatedAt: at,
+          revision: row.revision,
+          formatVersion: row.formatVersion,
+          bytes: row.bytes,
+          thumb: null,
+          syncedAt: at,
+          contentFingerprint: row.contentFingerprint,
+        },
+        storageRef: row.storageRef,
+        parts: [],
+        source: { identity, generationCreatedAt: generation },
+      })
+      const badgeObject = lessonObject(pintaId)
+      await db.insert(learningCreations).values(badgeObject)
+      objects.set(pintaId, downloaded(badgeObject))
+      // O desenho da família do mesmo perfil, guardado em casa: a fonte V1.
+      await db.insert(creations).values({
+        id: randomUUID(),
+        audience: 'kids',
+        userId: profileId,
+        accountId: creator,
+        tool: 'lesson-pinta',
+        itemId: familyPintaId,
+        name: 'Desenho de casa',
+        kind: 'pixel-sprite',
+        itemUpdatedAt: at,
+        revision: 1,
+        formatVersion: 8,
+        contentFingerprint: FIRST,
+        storageRef: pintaLessonDraftSealedKey(profileId, familyPintaId, 1, 'kids'),
+        createdAt: at,
+        syncedAt: at,
+      })
+
+      // O crachá entrega do objeto do C1, pelo gravador canônico.
+      const target = { actor, lessonId: pintaLessonId, blockId: pintaId }
+      const input = { requestId: randomUUID(), revision: pintaRevision, sourceRevision: 1 }
+      const plan = await deliveries.preparePinta(target, input)
+      if (plan.completed) throw new Error('Plano de cópia esperado.')
+      expect(plan.copies).toEqual([
+        {
+          source: badgeObject.storageRef,
+          destination: pintaLessonDeliveryKey(
+            profileId,
+            pintaId,
+            input.requestId,
+            plan.copyGeneration,
+          ),
+        },
+      ])
+      const receipt = await deliveries.commitPinta(
+        target,
+        input,
+        { storageKey: plan.snapshot.source.storageKey, url: 'https://ugc.test/familia' },
+        { copyGeneration: plan.copyGeneration },
+      )
+      expect(typeof receipt.submittedAt).toBe('string')
+      expect(
+        (
+          await db.select().from(studioSubmissions).where(eq(studioSubmissions.userId, profileId))
+        ).map((row) => [row.blockId, row.subjectKind, row.accountId]),
+      ).toEqual([[pintaId, 'learner_profile', creator]])
+
+      // O crachá nunca entrega da V1, nem do desenho de casa do mesmo perfil.
+      objects.set(familyPintaId, downloaded(lessonObject(familyPintaId)))
+      const fromHome = { actor, lessonId: familyLessonId, blockId: familyPintaId }
+      const homeInput = { requestId: randomUUID(), revision: pintaRevision, sourceRevision: 1 }
+      const homePlan = await deliveries.preparePinta(fromHome, homeInput)
+      if (homePlan.completed) throw new Error('Plano de cópia esperado.')
+      expect(
+        await failure(
+          deliveries.commitPinta(
+            fromHome,
+            homeInput,
+            { storageKey: homePlan.snapshot.source.storageKey, url: 'https://ugc.test/casa' },
+            { copyGeneration: homePlan.copyGeneration },
+          ),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
+
+      // A família do mesmo perfil entrega pela fonte V1, como sempre (o caminho da conta não muda).
+      const familyUser = randomUUID(),
+        familySession = randomUUID()
+      const family = {
+        kind: 'learner_profile' as const,
+        scope: {
+          state: 'resolved' as const,
+          actor: { userId: familyUser, profileId, sessionId: familySession },
+          verifiedActor: {
+            kind: 'learner' as const,
+            actorId: familyUser,
+            sessionId: familySession,
+            effectiveProfileId: profileId,
+            familyId: randomUUID(),
+            supportCaseId: null,
+            authorizationVersion: 1,
+          },
+          identity: {
+            kind: 'learner_profile' as const,
+            profileId,
+            creatorAccountSnapshotId: creator,
+          },
+          authorizationVersion: 1,
+          checkedAt: at.toISOString(),
+          validUntil: new Date(at.getTime() + 2000).toISOString(),
+        },
+      }
+      const lesson = await new DrizzleCourseRepository(db).findLessonWithContent(familyLessonId)
+      if (!lesson) throw new Error('Aula da família ausente.')
+      const { publication } = (await env.sections.assertBlock(family, lesson, familyPintaId)).facts
+      const familyRequest = randomUUID(),
+        familyGeneration = randomUUID()
+      const snapshot: PintaLessonDelivery = {
+        kind: 'pinta-lesson-delivery',
+        version: 1,
+        requestId: familyRequest,
+        copyGeneration: familyGeneration,
+        blockRevision: pintaRevision,
+        source: {
+          itemId: familyPintaId,
+          revision: 1,
+          formatVersion: 8,
+          storageKey: pintaLessonDeliveryKey(
+            profileId,
+            familyPintaId,
+            familyRequest,
+            familyGeneration,
+          ),
+        },
+      }
+      await new DrizzleLearningGalleryCopyRepository(db, clock).reserve(
+        family,
+        {
+          lessonId: familyLessonId,
+          blockId: familyPintaId,
+          revision: pintaRevision,
+          generation: familyGeneration,
+          snapshot,
+        },
+        publication,
+      )
+      const familyReceipt = await new DrizzleLearningSubmissionDeliveryRepository(
+        db,
+        clock,
+      ).deliver(
+        family,
+        {
+          id: familyRequest,
+          lessonId: familyLessonId,
+          blockId: familyPintaId,
+          kind: 'pinta',
+          revision: pintaRevision,
+          project: snapshot,
+          message: null,
+          messageSpoken: false,
+          contentFingerprint: FIRST,
+        },
+        publication,
+      )
+      expect(familyReceipt.submittedAt).toEqual(at)
+      expect(
+        (await db.select().from(studioSubmissions).where(eq(studioSubmissions.userId, profileId)))
+          .map((row) => `${row.blockId}:${row.accountId}`)
+          .sort(),
+      ).toEqual([`${familyPintaId}:${creator}`, `${pintaId}:${creator}`].sort())
     }, 60_000)
 
     test('Pinta: desenho vencido, outro aluno ou sem vaga não entregam, e nada é gravado', async () => {

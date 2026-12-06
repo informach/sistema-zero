@@ -347,6 +347,29 @@ describe('rascunho da aula no tablet da escola', () => {
     expect(request.kind).toBe('k'.repeat(CREATION_LIMITS.maxKindChars - 1))
   })
 
+  test('revisão do C2b: o desenho da aula só é selado quando o servidor diz', async () => {
+    const server = fakeServer(),
+      { cloud } = cloudWith(server)
+    const item = {
+      revision: 4,
+      formatVersion: 8,
+      syncedAt: '2026-12-05T13:00:00.000Z',
+      contentFingerprint: `v1:${'a'.repeat(64)}`,
+    }
+    let sealed = false
+    server.answer((call) =>
+      call.url === `${base}/lesson-pinta/${BLOCK}`
+        ? Response.json({
+            item,
+            ...(sealed ? { pintaLessonStorage: 'pinta-lesson-sealed-v1' } : {}),
+          })
+        : undefined,
+    )
+    expect((await cloud.pinta?.peek(BLOCK))?.pintaLessonStorage).toBeUndefined()
+    sealed = true
+    expect((await cloud.pinta?.peek(BLOCK))?.pintaLessonStorage).toBe('pinta-lesson-sealed-v1')
+  })
+
   test('Molda guardado por um editor mais novo: a leitura pede a página nova', async () => {
     const server = fakeServer(),
       { cloud } = cloudWith(server)

@@ -221,13 +221,16 @@ function canalEscola(
     },
     blockId: string,
     serverNow: number,
+    sealed: boolean,
   ): LessonDraftRemote {
     return {
       revision: item.revision,
       ...(item.formatVersion !== undefined ? { formatVersion: item.formatVersion } : {}),
-      // C2b: o desenho da aula do crachá só é confirmado selado (o BFF sela antes de o Members
-      // confirmar, no C1); é a mesma forma que a entrega do desenho confere antes de enviar.
-      ...(ferramenta === 'pinta' ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL } : {}),
+      // Revisão do C2b: selado só quando o servidor diz (o Members confere o objeto guardado). A
+      // entrega do desenho confere esse estado antes de enviar.
+      ...(ferramenta === 'pinta' && sealed
+        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+        : {}),
       syncedAt: Date.parse(item.syncedAt),
       fingerprint: item.contentFingerprint ?? null,
       serverNow,
@@ -275,6 +278,7 @@ function canalEscola(
     })
     const body = (await response.json().catch(() => null)) as {
       item?: Parameters<typeof remote>[0] | null
+      pintaLessonStorage?: unknown
       error?: { code?: string }
     } | null
     if (!response.ok)
@@ -287,7 +291,12 @@ function canalEscola(
     if (ferramenta === 'molda' && (item.formatVersion ?? 1) > LESSON_MOLDA_FORMAT_VERSION)
       throw new LessonDraftOutdatedError()
     const date = Date.parse(response.headers.get('date') ?? '')
-    return remote(item, blockId, Number.isFinite(date) ? date : Date.now())
+    return remote(
+      item,
+      blockId,
+      Number.isFinite(date) ? date : Date.now(),
+      body?.pintaLessonStorage === PINTA_LESSON_STORAGE_PROTOCOL,
+    )
   }
 
   async function upload(blockId: string, subida: LessonDraftUpload) {

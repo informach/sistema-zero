@@ -111,6 +111,9 @@ export async function loadLessonArt(
   for (const slot of view.slots) {
     options.signal?.throwIfAborted()
     if (slot.asset == null) {
+      // Revisão do C2b: a cópia entregue que o BFF do tablet não conseguiu abrir deixa só esta
+      // vaga vazia, com o aviso; as outras vagas abrem.
+      if (slot.unavailable === true) failed = true
       slots.push({ ...base(slot), image: null })
       continue
     }

@@ -253,6 +253,25 @@ describe('BFF dos rascunhos da aula do tablet', () => {
     expect(await refused.json()).toEqual({ error: { code: 'LEARNING_IDENTITY_UNAVAILABLE' } })
   })
 
+  test('revisão do C2b: o selo do desenho da aula vem do Members e só no Pinta', async () => {
+    const h = harness()
+    const item = { revision: 3, itemId: BLOCK, formatVersion: 8 }
+    h.answer(() => ({ status: 200, body: { item, pintaLessonStorage: 'pinta-lesson-sealed-v1' } }))
+    const pinta = await h.routes.schoolLessonDraft.GET(req(''), ctx({ tool: 'lesson-pinta' }))
+    expect(await pinta.json()).toEqual({ item, pintaLessonStorage: 'pinta-lesson-sealed-v1' })
+    // Sem o selo do Members, a página não recebe selo; no Molda, nunca.
+    const molda = await h.routes.schoolLessonDraft.GET(req(''), ctx())
+    expect(await molda.json()).toEqual({ item })
+    h.answer(() => ({ status: 200, body: { item } }))
+    const unsealed = await h.routes.schoolLessonDraft.GET(req(''), ctx({ tool: 'lesson-pinta' }))
+    expect(await unsealed.json()).toEqual({ item })
+    // Um selo de outro protocolo é defeito do Members.
+    h.answer(() => ({ status: 200, body: { item, pintaLessonStorage: 'outro' } }))
+    expect(
+      (await h.routes.schoolLessonDraft.GET(req(''), ctx({ tool: 'lesson-pinta' }))).status,
+    ).toBe(502)
+  })
+
   test('reservar: o tíquete conferido vira PUT único, com tamanho e SHA-256 do gzip assinados', async () => {
     const file = await moldaFile(),
       request = lessonRequest(file),

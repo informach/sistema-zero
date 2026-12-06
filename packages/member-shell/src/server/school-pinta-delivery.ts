@@ -1,8 +1,10 @@
 import 'server-only'
-import { gunzipSync } from 'node:zlib'
+import { promisify } from 'node:util'
+import { gunzip } from 'node:zlib'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
   isPintaLessonDelivery,
+  type PintaLessonDelivery,
   PintaLessonDeliveryInputSchema,
   pintaLessonDeliveryForOwner,
 } from '@sistemazero/core/learning'
@@ -39,11 +41,71 @@ const SCHOOL_403 = new Set([
   'SCHOOL_GALLERY_DELIVERY_CLOSED',
 ])
 const COMPRESSED_LIMIT = 40 * 1024 * 1024
+/** Preparar, conferir o plano, copiar e assinar (o prazo de sempre da entrega). */
+const DELIVERY_BUDGET_MS = 50_000
+/**
+ * Revisão do C2b: o confirmar tem prazo próprio, contado do começo dele e ao menos o da borda (55 s
+ * na rota do confirmar), para a resposta da borda chegar antes de o BFF desistir.
+ */
+export const SCHOOL_PINTA_COMMIT_BUDGET_MS = 60_000
+/**
+ * Revisão do C2b: quantas cópias entregues o processo do Next.js lê e descomprime ao mesmo tempo
+ * (cada uma pode ter até o teto do documento do Pinta). Vale para todas as leituras juntas.
+ */
+export const SCHOOL_PINTA_READS_AT_ONCE = 2
+const gunzipAsync = promisify(gunzip)
+
+/** Teto de trabalhos ao mesmo tempo. A espera na fila respeita o sinal de quem pediu. */
+function createLimiter(max: number) {
+  let active = 0
+  const queue: Array<() => void> = []
+  return async <T>(work: () => Promise<T>, signal: AbortSignal): Promise<T> => {
+    signal.throwIfAborted()
+    if (active < max) active++
+    else
+      await new Promise<void>((resolve, reject) => {
+        const onAbort = () => {
+          const index = queue.indexOf(granted)
+          if (index >= 0) queue.splice(index, 1)
+          reject(signal.reason)
+        }
+        const granted = () => {
+          signal.removeEventListener('abort', onAbort)
+          resolve()
+        }
+        queue.push(granted)
+        signal.addEventListener('abort', onAbort, { once: true })
+      })
+    try {
+      return await work()
+    } finally {
+      const next = queue.shift()
+      if (next) next()
+      else active--
+    }
+  }
+}
 
 function error(status: number, code: string, message?: string) {
   return NextResponse.json(
     { error: { code, ...(message ? { message } : {}) } },
     { status, headers: NO_STORE },
+  )
+}
+/**
+ * Revisão do C2b: o confirmar foi enviado e a resposta não veio (prazo, borda que desistiu ou
+ * Members indisponível). O recibo pode existir: o cliente repete o MESMO pedido, e o Members
+ * devolve o recibo guardado (o pedido é idempotente) ou faz a entrega de novo.
+ */
+function uncertain() {
+  return NextResponse.json(
+    {
+      error: {
+        code: 'PINTA_DELIVERY_UNCERTAIN',
+        message: 'O envio pode já ter chegado. Conferindo de novo; seu desenho continua guardado.',
+      },
+    },
+    { status: 503, headers: { ...NO_STORE, 'retry-after': '1' } },
   )
 }
 /** A recusa do Members vai só com o código e a frase; 401/403 estranhos no HMAC são defeito (502). */
@@ -106,6 +168,8 @@ export interface SchoolPintaStorage {
 export function createSchoolPintaDelivery(deps: {
   gateway: { gatewayFetchHmac: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
   storage?: SchoolPintaStorage
+  /** Só testes: o relógio dos prazos (`AbortSignal.timeout`). */
+  timeout?: (ms: number) => AbortSignal
 }) {
   const storage: SchoolPintaStorage = deps.storage ?? {
     copy: r2CopyObjectUgc,
@@ -113,6 +177,8 @@ export function createSchoolPintaDelivery(deps: {
     open: r2GetObjectUgc,
     signModel: r2PresignGetPrivate,
   }
+  const timeout = deps.timeout ?? ((ms: number) => AbortSignal.timeout(ms))
+  const reads = createLimiter(SCHOOL_PINTA_READS_AT_ONCE)
 
   async function deliver(
     req: Request,
@@ -120,7 +186,7 @@ export function createSchoolPintaDelivery(deps: {
     lessonId: string,
     blockId: string,
   ): Promise<Response> {
-    const lifetime = AbortSignal.any([req.signal, AbortSignal.timeout(50_000)])
+    const lifetime = AbortSignal.any([req.signal, timeout(DELIVERY_BUDGET_MS)])
     const owned = <T>(work: () => Promise<T>) => awaitWithSignal(work, lifetime)
     let raw: unknown
     try {
@@ -133,6 +199,7 @@ export function createSchoolPintaDelivery(deps: {
     if (!input.success) return error(400, 'VALIDATION_ERROR')
     const actor = schoolLessonActor(session),
       path = `/members/internal/school-student/lesson-deliveries/pinta/${lessonId}/${blockId}`
+    let commit: { copyGeneration: string; storageKey: string; url: string }
     try {
       const prepared = await owned(() =>
         deps.gateway.gatewayFetchHmac(`${path}/prepare`, {
@@ -183,23 +250,11 @@ export function createSchoolPintaDelivery(deps: {
         )
       await owned(() => storage.copy(copy.source, copy.destination))
       const url = await owned(() => storage.sign(snapshot.source.storageKey))
-      const committed = await owned(() =>
-        deps.gateway.gatewayFetchHmac(`${path}/commit`, {
-          method: 'POST',
-          signal: lifetime,
-          body: {
-            actor,
-            input: input.data,
-            copyGeneration: plan.data.copyGeneration,
-            source: { storageKey: snapshot.source.storageKey, url },
-          },
-        }),
-      )
-      if (committed.status !== 200) return refusal(committed)
-      const receipt = z.object({ submittedAt: z.string() }).passthrough().safeParse(committed.body)
-      return receipt.success
-        ? NextResponse.json(receipt.data, { status: 200, headers: NO_STORE })
-        : error(502, 'UPSTREAM_ERROR')
+      commit = {
+        copyGeneration: plan.data.copyGeneration,
+        storageKey: snapshot.source.storageKey,
+        url,
+      }
     } catch {
       if (req.signal.aborted) return error(499, 'REQUEST_CANCELLED')
       // Nunca apaga uma geração incerta nem devolve endereço assinado ou erro do provedor.
@@ -209,37 +264,84 @@ export function createSchoolPintaDelivery(deps: {
         'Não foi possível confirmar o envio. Seu desenho continua guardado; tente novamente.',
       )
     }
+    // Revisão do C2b: o confirmar tem o prazo próprio, contado daqui (o Members relê a cópia
+    // inteira). Depois de enviado, a falta de resposta não é recusa: o recibo pode existir.
+    const confirming = AbortSignal.any([req.signal, timeout(SCHOOL_PINTA_COMMIT_BUDGET_MS)])
+    let committed: GatewayResponse
+    try {
+      committed = await awaitWithSignal(
+        () =>
+          deps.gateway.gatewayFetchHmac(`${path}/commit`, {
+            method: 'POST',
+            signal: confirming,
+            timeoutMs: SCHOOL_PINTA_COMMIT_BUDGET_MS,
+            body: {
+              actor,
+              input: input.data,
+              copyGeneration: commit.copyGeneration,
+              source: { storageKey: commit.storageKey, url: commit.url },
+            },
+          }),
+        confirming,
+      )
+    } catch {
+      if (req.signal.aborted) return error(499, 'REQUEST_CANCELLED')
+      return uncertain()
+    }
+    if (committed.status >= 500) return uncertain()
+    if (committed.status !== 200) return refusal(committed)
+    const receipt = z.object({ submittedAt: z.string() }).passthrough().safeParse(committed.body)
+    return receipt.success
+      ? NextResponse.json(receipt.data, { status: 200, headers: NO_STORE })
+      : error(502, 'UPSTREAM_ERROR')
   }
 
-  /** O documento completo de uma cópia entregue pelo perfil do crachá, lido e conferido aqui. */
-  async function readDelivered(
-    raw: unknown,
-    owner: { userId: string; blockId: string },
-    signal: AbortSignal,
-  ) {
-    const snapshot = pintaLessonDeliveryForOwner(raw, owner)
+  /**
+   * O documento completo de uma cópia entregue pelo perfil do crachá, lido e conferido aqui.
+   * Revisão do C2b: no teto de leituras do processo, com a descompressão assíncrona (fora do laço
+   * de eventos do Next.js). O trabalho de CPU segura a vaga até acabar; a espera na fila e a
+   * leitura do armazenamento respeitam o sinal.
+   */
+  function readDelivered(snapshot: PintaLessonDelivery, signal: AbortSignal) {
+    return reads(async () => {
+      const object = await awaitWithSignal(
+        () => storage.open(snapshot.source.storageKey, signal),
+        signal,
+      )
+      if (!object) throw Error('A cópia entregue não está guardada.')
+      if (object.contentLength !== null && object.contentLength > COMPRESSED_LIMIT) {
+        await object.body.cancel().catch(() => {})
+        throw Error('A cópia entregue passa do teto.')
+      }
+      const compressed = await bufferFromStream(object.body, COMPRESSED_LIMIT)
+      signal.throwIfAborted()
+      const text = (
+        await gunzipAsync(compressed, { maxOutputLength: MAX_PINTA_LESSON_DOCUMENT_BYTES })
+      ).toString('utf8')
+      signal.throwIfAborted()
+      const document = await readPintaLessonDocument(text)
+      if (!document.ok) throw Error('O desenho entregue está incompleto.')
+      signal.throwIfAborted()
+      return JSON.parse(text) as unknown
+    }, signal)
+  }
+
+  /** A referência entregue tem de ser a cópia do perfil do crachá; outra é defeito da origem. */
+  function ownCopy(value: unknown, owner: { userId: string; blockId?: string }) {
+    if (!isPintaLessonDelivery(value)) throw Error('Cópia torta.')
+    const snapshot = pintaLessonDeliveryForOwner(value, {
+      userId: owner.userId,
+      blockId: owner.blockId ?? value.source.itemId,
+    })
     if (!snapshot) throw Error('A cópia não é do perfil do crachá.')
-    const object = await awaitWithSignal(
-      () => storage.open(snapshot.source.storageKey, signal),
-      signal,
-    )
-    if (!object) throw Error('A cópia entregue não está guardada.')
-    const compressed = await awaitWithSignal(
-      () => bufferFromStream(object.body, COMPRESSED_LIMIT),
-      signal,
-    )
-    const text = gunzipSync(compressed, {
-      maxOutputLength: MAX_PINTA_LESSON_DOCUMENT_BYTES,
-    }).toString('utf8')
-    const document = await awaitWithSignal(() => readPintaLessonDocument(text), signal)
-    if (!document.ok) throw Error('O desenho entregue está incompleto.')
-    return JSON.parse(text) as unknown
+    return snapshot
   }
 
   /**
    * A leitura do Pinta no tablet (`pinta-submission`, `pinta-carryover` e `art-slots`): cada cópia
-   * entregue vira o desenho que ela guarda. Uma cópia de outro perfil, torta ou que não abre recusa
-   * a leitura inteira (o chamador responde 502).
+   * entregue vira o desenho que ela guarda. Uma referência de outro perfil ou torta recusa a
+   * leitura inteira (o chamador responde 502). Revisão do C2b: nas vagas de arte, a cópia que
+   * falta ou não abre deixa só a vaga dela vazia, com `unavailable`; as outras chegam.
    */
   async function inline(
     kind: 'own' | 'chain' | 'art',
@@ -257,33 +359,33 @@ export function createSchoolPintaDelivery(deps: {
       (value as { kind?: unknown }).kind === 'pinta-lesson-delivery'
     if (kind === 'art') {
       if (!Array.isArray(record.slots)) throw Error('Vagas tortas.')
-      const slots: unknown[] = []
-      for (const slot of record.slots as Record<string, unknown>[]) {
-        if (!delivered(slot?.asset)) {
-          slots.push(slot)
-          continue
-        }
-        if (!isPintaLessonDelivery(slot.asset)) throw Error('Cópia torta.')
-        const { document: _document, downloadUrl: _url, ...rest } = slot
-        slots.push({
-          ...rest,
-          asset: await readDelivered(
-            slot.asset,
-            { userId: session.profileId, blockId: slot.asset.source.itemId },
-            signal,
-          ),
-        })
-      }
+      // Primeiro todas as referências (sem ler nada); depois as cópias, no teto do processo.
+      const planned = (record.slots as unknown[]).map((value) => {
+        const slot = value as Record<string, unknown> | null
+        if (!slot || typeof slot !== 'object' || !delivered(slot.asset)) return { slot }
+        return { slot, snapshot: ownCopy(slot.asset, { userId: session.profileId }) }
+      })
+      const slots = await Promise.all(
+        planned.map(async ({ slot, snapshot }) => {
+          if (!slot || !snapshot) return slot
+          const { document: _document, downloadUrl: _url, ...rest } = slot
+          try {
+            return { ...rest, asset: await readDelivered(snapshot, signal) }
+          } catch (cause) {
+            if (signal.aborted) throw cause
+            return { ...rest, asset: null, unavailable: true }
+          }
+        }),
+      )
       return { ...record, slots }
     }
     if (!delivered(record.asset)) return record
-    if (!isPintaLessonDelivery(record.asset)) throw Error('Cópia torta.')
     // Na própria entrega, o bloco é o desta aula; na cadeia, o anterior que o Members escolheu.
-    const owner = {
+    const snapshot = ownCopy(record.asset, {
       userId: session.profileId,
-      blockId: kind === 'own' ? blockId : record.asset.source.itemId,
-    }
-    return { asset: await readDelivered(record.asset, owner, signal) }
+      ...(kind === 'own' ? { blockId } : {}),
+    })
+    return { asset: await readDelivered(snapshot, signal) }
   }
 
   /**

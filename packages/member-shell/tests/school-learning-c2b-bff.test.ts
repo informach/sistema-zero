@@ -19,6 +19,18 @@ import { authoringFixture } from '../../members/tests/fakes/studio-authoring-pol
  * fakes rotulados; a decisão do ambiente sai do serviço real do Members.
  */
 mock.module('server-only', () => ({}))
+// Revisão do C2b: a leitura do desenho entregue nunca descomprime de forma síncrona no processo do
+// Next.js. O espião conta as chamadas síncronas; o módulo do BFF só é importado depois dele.
+const realZlib = { ...(await import('node:zlib')) }
+const realGunzipSync = realZlib.gunzipSync
+let syncGunzips = 0
+mock.module('node:zlib', () => ({
+  ...realZlib,
+  gunzipSync: (...args: Parameters<typeof realGunzipSync>) => {
+    syncGunzips++
+    return realGunzipSync(...args)
+  },
+}))
 const { createSchoolLearningRoutes } = await import('../src/routes/school-learning')
 const { createSchoolPintaDelivery } = await import('../src/server/school-pinta-delivery')
 const { schoolLessonObjectKey } = await import('../src/server/school-lesson-creation-files')
@@ -52,8 +64,13 @@ type Upstream = { path: string; method?: string; body?: unknown }
 function harness(
   options: {
     edge?: (call: Upstream) => { status: number; body: unknown }
-    hmac?: (call: Upstream) => { status: number; body: unknown }
+    hmac?: (
+      call: Upstream & { signal?: AbortSignal; timeoutMs?: number },
+    ) => { status: number; body: unknown } | Promise<{ status: number; body: unknown }>
     objects?: Map<string, Uint8Array>
+    /** Antes de abrir cada cópia (a prova do teto de leituras ao mesmo tempo). */
+    beforeOpen?: (key: string) => Promise<void>
+    timeout?: (ms: number) => AbortSignal
   } = {},
 ) {
   const edge: Upstream[] = [],
@@ -68,10 +85,17 @@ function harness(
     },
   }
   const gateway = {
-    gatewayFetchHmac: async (path: string, opts: { method?: string; body?: unknown } = {}) => {
+    gatewayFetchHmac: async (
+      path: string,
+      opts: { method?: string; body?: unknown; signal?: AbortSignal; timeoutMs?: number } = {},
+    ) => {
       const call = { path, method: opts.method, body: opts.body }
       hmac.push(call)
-      return (options.hmac ?? (() => ({ status: 500, body: null })))(call) as never
+      return (await (options.hmac ?? (() => ({ status: 500, body: null })))({
+        ...call,
+        ...(opts.signal ? { signal: opts.signal } : {}),
+        ...(opts.timeoutMs !== undefined ? { timeoutMs: opts.timeoutMs } : {}),
+      })) as never
     },
   }
   const delivery = createSchoolPintaDelivery({
@@ -83,6 +107,7 @@ function harness(
       sign: async (key: string) => `https://ugc.test/${key}?assinado=1`,
       signModel: async (key: string) => `https://privado.test/${key}?assinado=1`,
       open: async (key: string) => {
+        await options.beforeOpen?.(key)
         const bytes = options.objects?.get(key)
         if (!bytes) return null
         return {
@@ -92,6 +117,7 @@ function harness(
         }
       },
     },
+    ...(options.timeout ? { timeout: options.timeout } : {}),
   })
   const routes = createSchoolLearningRoutes({ tablet, delivery })
   function call(path: string, init: { method?: string; body?: unknown; session?: string } = {}) {
@@ -464,6 +490,213 @@ describe('C2b: a entrega do desenho do Pinta pelo transporte privado', () => {
       const h = harness({ edge: () => ({ status: 200, body }), objects })
       expect((await h.call(`lessons/${AULA}/blocks/${BLOCO}/${route}`)).status).toBe(502)
     }
+  })
+  test('revisão do C2b: uma cópia que não abre deixa só a vaga dela vazia; as outras chegam, sem descompressão síncrona', async () => {
+    const { automapFixture } = await import('../../pinta/src/testing/automapFixture')
+    const { prepareMapRegions } = await import('../../pinta/src/tiles/regionMap')
+    const { writePintaLessonDocument } = await import('@sistemazero/pinta/assets/lesson')
+    const { map, sheet, book } = await automapFixture(),
+      region = prepareMapRegions(map)
+    if (!region.ok) throw Error(region.reason)
+    const file = await writePintaLessonDocument(
+      { ...region.map, schema: 9 as const, automapping: book },
+      [sheet],
+    )
+    if (!file.ok) throw Error(file.reason)
+    const copy = (blockId: string) => {
+      const request = randomUUID(),
+        generation = randomUUID(),
+        storageKey = pintaLessonDeliveryKey(PERFIL, blockId, request, generation)
+      return {
+        kind: 'pinta-lesson-delivery',
+        version: 1,
+        requestId: request,
+        copyGeneration: generation,
+        blockRevision: 'r'.repeat(32),
+        source: { itemId: blockId, revision: 1, formatVersion: 8, storageKey },
+      }
+    }
+    const good = copy(randomUUID()),
+      missing = copy(randomUUID()),
+      broken = copy(randomUUID())
+    const objects = new Map([
+      [good.source.storageKey, new Uint8Array(gzipSync(file.json))],
+      [broken.source.storageKey, new Uint8Array(gzipSync('{"format":"pinta-lesson"'))],
+    ])
+    const slots = [
+      { name: 'nave', mode: 'sprite', replaces: null, asset: good },
+      { name: 'fundo', mode: 'background', replaces: null, asset: missing },
+      { name: 'chao', mode: 'sprite', replaces: null, asset: broken },
+      { name: 'ceu', mode: 'background', replaces: null, asset: null },
+    ]
+    syncGunzips = 0
+    const h = harness({ edge: () => ({ status: 200, body: { slots } }), objects })
+    const response = await h.call(`lessons/${AULA}/blocks/${PARTE}/art-slots`)
+    expect(response.status).toBe(200)
+    expect((await response.json()).slots).toEqual([
+      { name: 'nave', mode: 'sprite', replaces: null, asset: JSON.parse(file.json) },
+      { name: 'fundo', mode: 'background', replaces: null, asset: null, unavailable: true },
+      { name: 'chao', mode: 'sprite', replaces: null, asset: null, unavailable: true },
+      { name: 'ceu', mode: 'background', replaces: null, asset: null },
+    ])
+    expect(syncGunzips).toBe(0)
+    // A cópia de outro perfil numa vaga é defeito da origem: a leitura inteira recusa.
+    const foreign = {
+      ...good,
+      source: {
+        ...good.source,
+        storageKey: pintaLessonDeliveryKey(
+          randomUUID(),
+          good.source.itemId,
+          good.requestId,
+          good.copyGeneration,
+        ),
+      },
+    }
+    const refused = harness({
+      edge: () => ({
+        status: 200,
+        body: {
+          slots: [slots[0], { name: 'outro', mode: 'sprite', replaces: null, asset: foreign }],
+        },
+      }),
+      objects,
+    })
+    expect((await refused.call(`lessons/${AULA}/blocks/${PARTE}/art-slots`)).status).toBe(502)
+  })
+
+  test('revisão do C2b: no máximo duas cópias abertas ao mesmo tempo, também entre leituras', async () => {
+    const bytes = new Uint8Array(gzipSync('{}'))
+    const objects = new Map<string, Uint8Array>()
+    const slotsFor = (count: number) =>
+      Array.from({ length: count }, (_, index) => {
+        const request = randomUUID(),
+          generation = randomUUID(),
+          itemId = randomUUID(),
+          storageKey = pintaLessonDeliveryKey(PERFIL, itemId, request, generation)
+        objects.set(storageKey, bytes)
+        return {
+          name: `vaga-${index}`,
+          mode: 'sprite',
+          replaces: null,
+          asset: {
+            kind: 'pinta-lesson-delivery',
+            version: 1,
+            requestId: request,
+            copyGeneration: generation,
+            blockRevision: 'r'.repeat(32),
+            source: { itemId, revision: 1, formatVersion: 8, storageKey },
+          },
+        }
+      })
+    let open = 0,
+      most = 0
+    const first = slotsFor(5),
+      second = slotsFor(3)
+    const h = harness({
+      edge: (call) => ({
+        status: 200,
+        body: { slots: call.path.includes(PARTE) ? first : second },
+      }),
+      objects,
+      beforeOpen: async () => {
+        open++
+        most = Math.max(most, open)
+        await new Promise((resolve) => setTimeout(resolve, 15))
+        open--
+      },
+    })
+    const responses = await Promise.all([
+      h.call(`lessons/${AULA}/blocks/${PARTE}/art-slots`),
+      h.call(`lessons/${AULA}/blocks/${BLOCO}/art-slots`),
+    ])
+    expect(responses.map((response) => response.status)).toEqual([200, 200])
+    // As vagas leem em paralelo, mas o teto do processo é de duas cópias por vez.
+    expect(most).toBe(2)
+  })
+
+  test('revisão do C2b: o confirmar tem o prazo próprio, contado do começo dele', async () => {
+    const timers: { ms: number; controller: AbortController; after: number }[] = []
+    const h = harness({
+      timeout: (ms) => {
+        const controller = new AbortController()
+        timers.push({ ms, controller, after: h.copies.length })
+        return controller.signal
+      },
+      hmac: (call) => {
+        if (call.path.endsWith('/prepare')) return { status: 200, body: plan() }
+        // O prazo da preparação e da cópia acaba enquanto o Members confirma: o confirmar segue.
+        timers[0]?.controller.abort()
+        return { status: 200, body: { submittedAt: '2026-12-05T13:00:00.000Z' } }
+      },
+    })
+    const response = await h.call(path, { method: 'POST', body: input })
+    expect([response.status, await response.json()]).toEqual([
+      200,
+      { submittedAt: '2026-12-05T13:00:00.000Z' },
+    ])
+    // Um prazo para preparar e copiar, outro criado depois da cópia, ao menos o da borda (55 s).
+    expect(timers.map((timer) => [timer.ms >= 55_000, timer.after])).toEqual([
+      [false, 0],
+      [true, 1],
+    ])
+  })
+
+  test('revisão do C2b: o tempo esgotado depois de enviar o confirmar pede a releitura do recibo', async () => {
+    const commit = async (
+      answer: (
+        call: Upstream & { signal?: AbortSignal; timeoutMs?: number },
+        timers: AbortController[],
+      ) => unknown,
+    ) => {
+      const timers: AbortController[] = []
+      let timeoutMs: number | undefined
+      const h = harness({
+        timeout: () => {
+          const controller = new AbortController()
+          timers.push(controller)
+          return controller.signal
+        },
+        hmac: async (call) => {
+          if (call.path.endsWith('/prepare')) return { status: 200, body: plan() }
+          timeoutMs = call.timeoutMs
+          return (await answer(call, timers)) as never
+        },
+      })
+      const response = await h.call(path, { method: 'POST', body: input })
+      return { response, body: await response.json(), timers, timeoutMs }
+    }
+    // O prazo do confirmar acaba sem resposta do Members.
+    const hung = await commit(
+      (call, timers) =>
+        new Promise((resolve) => {
+          call.signal?.addEventListener('abort', () =>
+            resolve({ status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } }),
+          )
+          // O prazo do confirmar (o segundo, criado depois da cópia) acaba agora.
+          timers[1]?.abort()
+        }),
+    )
+    expect([hung.response.status, hung.body.error.code]).toEqual([503, 'PINTA_DELIVERY_UNCERTAIN'])
+    expect(hung.response.headers.get('retry-after')).toBe('1')
+    expect((hung.timeoutMs ?? 0) >= 55_000).toBe(true)
+    // A borda desistiu (504) ou o Members ficou indisponível: o recibo pode existir.
+    for (const status of [504, 502, 503]) {
+      const result = await commit(() => ({
+        status,
+        body: { error: { code: 'SERVICE_UNAVAILABLE' } },
+      }))
+      expect([result.response.status, result.body.error.code]).toEqual([
+        503,
+        'PINTA_DELIVERY_UNCERTAIN',
+      ])
+    }
+    // A recusa do Members segue definitiva.
+    const refused = await commit(() => ({
+      status: 409,
+      body: { error: { code: 'LEARNING_CONFLICT', message: 'Mudou.' } },
+    }))
+    expect([refused.response.status, refused.body.error.code]).toEqual([409, 'LEARNING_CONFLICT'])
   })
 })
 

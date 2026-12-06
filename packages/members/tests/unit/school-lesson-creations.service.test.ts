@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { CREATION_LIMITS } from '@sistemazero/core/creations'
+import { CREATION_LIMITS, creationStorageKey } from '@sistemazero/core/creations'
+import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { NativeLessonCreationsService } from '../../src/application/creations/native-lesson-creations.service'
 import { SchoolLessonCreationsService } from '../../src/application/school-access/school-lesson-creations.service'
 import { LessonNotFoundError } from '../../src/domain/course/course.errors'
@@ -249,6 +251,53 @@ describe('SchoolLessonCreationsService', () => {
     expect(download.item).not.toHaveProperty('accountId')
     // O efeito de retirada fica no Members (o BFF não apaga nada).
     expect(confirmed).toEqual({ result: { ok: true }, intent: null })
+  })
+
+  test('revisão do C2b: a leitura diz que o desenho da aula está selado só pelo objeto guardado', async () => {
+    const f = fixture()
+    const identity = {
+        ...f.identity,
+        provenance: { ...f.identity.provenance, registrationId: randomUUID() },
+      },
+      generationCreatedAt = '2026-12-05T12:00:00.123456Z',
+      blockId = randomUUID()
+    const sealedKey = (revision: number) =>
+      canonicalLessonCreationObjectKey(
+        identity as never,
+        generationCreatedAt,
+        creationStorageKey(f.actor.school.profileId, 'lesson-pinta', blockId, revision, 'kids'),
+      )
+    const read = async (record: Record<string, unknown>) =>
+      new SchoolLessonCreationsService({
+        creations: {
+          get: async () =>
+            ({
+              result: { ...f.record, ...record },
+              privateAuthority: () => ({ identity, generationCreatedAt }),
+            }) as never,
+        } as never,
+        admission: { prepare: async () => ({}) as never },
+        schoolRequest: () => ({}) as never,
+      }).read({ ...f.target, tool: 'lesson-pinta', blockId })
+    const pinta = {
+      tool: 'lesson-pinta',
+      itemId: blockId,
+      formatVersion: 8,
+      revision: 3,
+      parts: [],
+      storageRef: sealedKey(3),
+    }
+    expect((await read(pinta)).pintaLessonStorage).toBe(PINTA_LESSON_STORAGE_PROTOCOL)
+    // Outra revisão, outro formato, com partes ou sem o objeto definitivo: o servidor não diz.
+    for (const other of [
+      { storageRef: sealedKey(2) },
+      { formatVersion: 7 },
+      { parts: [{ hash: 'b'.repeat(64), bytes: 9, rev: 2 }] },
+      { storageRef: sealedKey(3).replace('/3.json.gz', '/3.upload.gz') },
+    ])
+      expect(await read({ ...pinta, ...other })).not.toHaveProperty('pintaLessonStorage')
+    // O Molda nunca leva a marca do Pinta.
+    expect(await f.service.read(f.target)).not.toHaveProperty('pintaLessonStorage')
   })
 
   test('o alvo só aceita o ator do crachá e a aula de origem', async () => {

@@ -1,4 +1,5 @@
 import 'server-only'
+import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -169,9 +170,19 @@ export function createSchoolLessonCreationRoutes(deps: {
           const response = await awaitWithSignal(() => call(target, 'read', {}, signal), signal)
           if (response.status !== 200) return upstream(response)
           const parsed = z
-            .object({ item: z.object({ revision: z.number() }).passthrough().nullable() })
+            .object({
+              item: z.object({ revision: z.number() }).passthrough().nullable(),
+              // Revisão do C2b: o selo do desenho da aula é o que o Members diz do objeto guardado.
+              pintaLessonStorage: z.literal(PINTA_LESSON_STORAGE_PROTOCOL).optional(),
+            })
             .safeParse(response.body)
-          return parsed.success ? ok({ item: parsed.data.item }) : error(502, 'UPSTREAM_ERROR')
+          if (!parsed.success) return error(502, 'UPSTREAM_ERROR')
+          const sealed =
+            target.tool === 'lesson-pinta' && parsed.data.item && parsed.data.pintaLessonStorage
+          return ok({
+            item: parsed.data.item,
+            ...(sealed ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL } : {}),
+          })
         } catch (cause) {
           return failure(req, cause)
         }

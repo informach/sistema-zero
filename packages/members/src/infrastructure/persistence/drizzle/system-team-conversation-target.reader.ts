@@ -54,7 +54,12 @@ export async function readQualifiedConversationSubmissionTarget(
   const [row] = rows
   if (!row) throw new ContentNotFoundError('Entrega não encontrada.')
   const { binding, submission, lesson, course } = row
-  if (!binding) throw new LearningSubjectClassificationRequiredError()
+  // Revisão do C2b: a entrega sem a conta (linha antiga, de antes da coluna) com um vínculo de conta
+  // concreta pede a classificação, que preenche a conta pelo vínculo. A continuidade (7e8323c82f)
+  // tirou essa guarda para aceitar o NULL da origem institucional, mas esse NULL tem o vínculo
+  // também NULL e segue para a conferência institucional abaixo.
+  if (!binding || (submission.accountId === null && binding.creatorAccountSnapshotId !== null))
+    throw new LearningSubjectClassificationRequiredError()
   if (
     binding.creatorAccountSnapshotId !== submission.accountId ||
     lesson.courseId !== submission.courseId ||

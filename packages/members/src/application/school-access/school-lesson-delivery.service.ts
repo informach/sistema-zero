@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { creationStorageKey } from '@sistemazero/core/creations'
+import { creationStorageKey, isContentFingerprint } from '@sistemazero/core/creations'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { DomainError, ValidationError } from '@sistemazero/core/errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
@@ -167,6 +167,9 @@ export class SchoolLessonDeliveryService {
       item.itemId !== blockId ||
       item.revision !== command.sourceRevision ||
       item.formatVersion !== 8 ||
+      // Revisão do C2b: sem a impressão do objeto confirmado não há o que conferir depois da
+      // cópia (o SQL recusa). Recusa aqui, antes da admissão e de qualquer cópia.
+      !isContentFingerprint(item.contentFingerprint) ||
       draft.parts.length !== 0 ||
       !draft.storageRef ||
       draft.storageRef !== expectedSource
@@ -240,8 +243,8 @@ export class SchoolLessonDeliveryService {
     )
     if (
       confirmed.item?.revision !== plan.snapshot.source.revision ||
-      (confirmed.item.contentFingerprint &&
-        confirmed.item.contentFingerprint !== inspected.fingerprint)
+      !isContentFingerprint(confirmed.item.contentFingerprint) ||
+      confirmed.item.contentFingerprint !== inspected.fingerprint
     )
       throw new LearningConflictError()
     const authorize = async (checkSignal: AbortSignal) => {

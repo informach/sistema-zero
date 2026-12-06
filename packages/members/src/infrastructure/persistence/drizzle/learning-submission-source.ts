@@ -1,9 +1,13 @@
 import { creationStorageKey } from '@sistemazero/core/creations'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { isGallerySubmission, isPintaLessonDelivery } from '@sistemazero/core/learning'
-import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import type {
+  LearningStorageContext,
+  LearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import { and, eq, inArray } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { isSchoolLearningStorageContext } from '../../../domain/learning/school-learning-storage-context'
 import type { LearningSubmissionDeliveryCommand } from '../../../domain/ports/learning-submission-delivery-repository.port'
 import { readCreationRecord } from './creations.repository'
 import type { Database } from './db'
@@ -15,16 +19,22 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** A fonte atual é conferida sob as mesmas travas da entrega; o arquivo copiado não é uma autorização. */
 export async function assertLearningSubmissionSource(
   tx: Transaction,
-  identity: LearningStorageIdentity,
+  context: LearningStorageContext,
   command: LearningSubmissionDeliveryCommand,
 ) {
-  const project = command.project,
+  const identity: LearningStorageIdentity =
+      context.kind === 'adult_account'
+        ? { kind: 'adult_account', accountId: context.accountId }
+        : context.scope.identity,
+    project = command.project,
     owner = learningSubjectCoordinates(identity),
     audience = learningAudience(identity.kind)
   if (!isGallerySubmission(project) && !isPintaLessonDelivery(project)) return
-  // C2b: o perfil de origem institucional (o crachá da escola) não tem a fonte antiga (V1): o
-  // desenho da aula é o objeto canônico confirmado no C1. A galeria segue fechada para ele.
-  if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null) {
+  // C2b (revisão): quem entrega escolhe a fonte, nunca a origem do perfil. A sessão do crachá
+  // entrega só o objeto canônico confirmado no C1, tanto do perfil de origem institucional quanto
+  // do perfil criado pela família e ligado à escola (`link_existing`); a conta e a família seguem
+  // na fonte antiga (V1) de sempre. A galeria segue fechada ao crachá.
+  if (isSchoolLearningStorageContext(context)) {
     if (!isPintaLessonDelivery(project)) throw new LearningConflictError()
     const physical = creationStorageKey(
       owner.userId,
@@ -54,7 +64,7 @@ export async function assertLearningSubmissionSource(
       .for('share')
     if (
       !row ||
-      row.accountId !== null ||
+      row.accountId !== owner.accountId ||
       row.deletedAt ||
       row.formatVersion !== 8 ||
       row.revision !== project.source.revision ||

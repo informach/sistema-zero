@@ -900,6 +900,11 @@ export interface ArtSlotView {
   asset: unknown | null
   /** O que preenche a vaga (29/11/2026). Ausente (members antigo) = imagem do Pinta. */
   assetKind?: import('@sistemazero/core/learning').ArtSlotAssetKind | null
+  /**
+   * Revisão do C2b (tablet da escola): a entrega existe, mas o BFF não conseguiu abrir a cópia.
+   * Vem com `asset: null`; a vaga fica vazia com o aviso, e as outras abrem.
+   */
+  unavailable?: true
 }
 
 export interface ArtSlotsView {

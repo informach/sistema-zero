@@ -1,4 +1,8 @@
+import { creationStorageKey } from '@sistemazero/core/creations'
+import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
+  type LearningStorageIdentity,
   type SchoolLearningDeliveryActor,
   SchoolLearningDeliveryActorSchema,
 } from '@sistemazero/core/learning-identity'
@@ -17,6 +21,38 @@ import type { SchoolLearningAdmissionService } from './school-learning-admission
 /** Only a confirmed, live revision is a stored draft (a reservation alone is not). */
 function stored(record: CreationRecord | null): CreationRecord | null {
   return record && !record.deletedAt && record.revision > 0 && record.storageRef ? record : null
+}
+
+/**
+ * Revisão do C2b: the lesson drawing is sealed when the stored object is the definitive key of its
+ * revision (the BFF seals it from the upload address before Members confirms, in C1). The tablet
+ * takes this state from the server, never assumes it.
+ */
+function sealedLessonPinta(
+  record: CreationRecord,
+  source: { identity: LearningStorageIdentity; generationCreatedAt: string },
+) {
+  if (
+    record.tool !== 'lesson-pinta' ||
+    record.formatVersion !== 8 ||
+    record.parts.length !== 0 ||
+    source.identity.kind !== 'learner_profile'
+  )
+    return false
+  return (
+    record.storageRef ===
+    canonicalLessonCreationObjectKey(
+      source.identity,
+      source.generationCreatedAt,
+      creationStorageKey(
+        source.identity.profileId,
+        'lesson-pinta',
+        record.itemId,
+        record.revision,
+        'kids',
+      ),
+    )
+  )
 }
 
 /** The lesson draft that a badge session addresses. The browser never chooses the subject. */
@@ -70,11 +106,24 @@ export class SchoolLessonCreationsService {
     })
   }
 
-  /** Summary of the current revision, or `null` when nothing was stored. Never admits. */
+  /**
+   * Summary of the current revision, or `null` when nothing was stored. Never admits. A lesson
+   * drawing says whether the stored object is the sealed one (`pintaLessonStorage`).
+   */
   async read(target: SchoolLessonCreationTarget) {
     const result = await this.deps.creations.get(this.request(target, 'read_own'))
     const record = stored(result.result)
-    return { item: record ? toCreationSummary(record) : null }
+    if (!record) return { item: null }
+    const context = result.privateAuthority()
+    return {
+      item: toCreationSummary(record),
+      ...(sealedLessonPinta(record, {
+        identity: context.identity,
+        generationCreatedAt: context.generationCreatedAt,
+      })
+        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+        : {}),
+    }
   }
 
   /**

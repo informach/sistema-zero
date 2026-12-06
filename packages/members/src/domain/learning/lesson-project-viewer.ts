@@ -1,4 +1,5 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { isSchoolLearningStorageContext } from './school-learning-storage-context'
 
 /**
  * C2b (Sistema Zero Escola): who the Studio lesson editor keys its local project with
@@ -15,8 +16,6 @@ import type { LearningStorageContext } from '@sistemazero/core/learning-identity
  */
 export function lessonProjectViewerId(context: LearningStorageContext): string {
   if (context.kind === 'adult_account') return context.accountId
-  const scope = context.scope
-  if ('request' in scope && scope.request.purpose === 'school_learning_scope_v1')
-    return scope.request.sessionId
-  return scope.identity.profileId
+  if (isSchoolLearningStorageContext(context)) return context.scope.request.sessionId
+  return context.scope.identity.profileId
 }
