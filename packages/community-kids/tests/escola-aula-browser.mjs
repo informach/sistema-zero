@@ -54,10 +54,27 @@ await runSchoolTabletBrowser(
 // (`/api/escola/membros/.../studio-runtime`, com a prova da sessão) e o bloco fica pronto, sem o
 // "Não foi possível preparar o ambiente Python". O projeto é guardado pela sessão do crachá. O
 // bloco não oferece o mural (o texto fica no lugar) e a galeria de casa continua fora do tablet.
+// A aula, o vínculo do projeto, a decisão do ambiente, os rascunhos e a análise da linguagem são
+// respondidos na página (`fixtures/school-tablet-python-lesson.ts`, o mesmo módulo da montagem em
+// happy-dom de `school-lesson-player.test.tsx`). O servidor da prova só grava esses pedidos: a
+// resposta dele é descartada e não é o 503 de fora da prova (o diagnóstico lista só o que falta).
 const AULA_PYTHON = 'd2d2d2d2-d2d2-4d2d-8d2d-d2d2d2d2d2d2'
 const BLOCO_PYTHON = 'e2e2e2e2-e2e2-4e2e-8e2e-e2e2e2e2e2e2'
+const ANSWERED_ON_PAGE = [
+  `/api/escola/membros/courses/a-chave-do-farol/lessons/${AULA_PYTHON}`,
+  `/api/escola/membros/lessons/${AULA_PYTHON}/blocks/${BLOCO_PYTHON}/studio-context`,
+  `/api/escola/membros/lessons/${AULA_PYTHON}/blocks/${BLOCO_PYTHON}/studio-runtime`,
+  `/api/escola/aulas/${AULA_PYTHON}/rascunhos/`,
+  '/api/escola/python-language',
+]
 await runSchoolTabletBrowser(
-  { artifacts: 'escola-c2b-python', overrides: () => null },
+  {
+    artifacts: 'escola-c2b-python',
+    overrides: (path) =>
+      ANSWERED_ON_PAGE.some((prefix) => path === prefix || path.startsWith(prefix))
+        ? { body: { answeredOnPage: true } }
+        : null,
+  },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
     await page.goto(`${origin}/escola/aula/${AULA_PYTHON}`)
     await page

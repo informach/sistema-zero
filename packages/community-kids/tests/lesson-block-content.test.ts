@@ -120,3 +120,25 @@ describe('validação de conteúdo dos blocos de aula', () => {
     ).toBeNull()
   })
 })
+
+describe('o bloco do Estúdio com Python (achado na prova de navegador do C2b)', () => {
+  it('aceita o documento Python da versão 3 (sem os arquivos do JavaScript) e recusa o torto', async () => {
+    const { pythonEnvironmentFixture } = await import(
+      '../../studio/src/state/fixtures/pythonEnvironment'
+    )
+    const { project } = await pythonEnvironmentFixture('classic')
+    const block = (initialProject: unknown) =>
+      parseLessonBlock({
+        id: 'py-1',
+        kind: 'studio',
+        sortOrder: 1,
+        content: { kind: 'studio', initialProject, pythonLevel: 2 },
+      })
+    expect(block(project)?.content.kind).toBe('studio')
+    // Sem o `main.py` o documento não passa na régua do core: o bloco some (fail-closed).
+    if (!('files' in project)) throw new Error('Projeto clássico esperado.')
+    const { 'main.py': _main, ...semMain } = project.files
+    expect(block({ ...project, files: semMain })).toBeNull()
+    expect(block({ ...project, programmingLanguage: 'ruby' })).toBeNull()
+  })
+})
