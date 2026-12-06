@@ -2,15 +2,27 @@ import assert from 'node:assert/strict'
 import { chmod, mkdir, open, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
-import { PYTHON_BINDING_EVIDENCE_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  PYTHON_BINDING_EVIDENCE_FEATURE,
+  PYTHON_PINTA_REGIONS_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
-import { buildPythonRuntimeDistribution } from '../../studio/scripts/build-python-runtime'
+import {
+  buildPythonRuntimeDistribution,
+  PYTHON_RELEASE_BUILD_OPTIONS,
+} from '../../studio/scripts/build-python-runtime'
 import { sha256 } from '../src/artifacts'
 import { type PythonInspectionSandbox, runIsolatedPythonInspection } from '../src/python-inspection'
 
 // Explicit Docker integration command; the fixtures are controlled and never grant catalog approval.
 const root = path.resolve(import.meta.dirname, '../../..')
-const build = await buildPythonRuntimeDistribution()
+const cache =
+  process.env.STUDIO_PYTHON_TEST_CACHE ?? path.join(root, '.cache/studio-python-runtime')
+const build = await buildPythonRuntimeDistribution({
+  ...PYTHON_RELEASE_BUILD_OPTIONS,
+  vendorDirectory: path.join(cache, 'vendor'),
+  outputDirectory: path.join(cache, 'distributions'),
+})
 const release = await createStudioRuntimeRelease({
   manifestVersion: 1,
   profileId: 'python-inspection-verify',
@@ -31,6 +43,7 @@ const release = await createStudioRuntimeRelease({
   },
 })
 assert(build.manifest.features.includes(PYTHON_BINDING_EVIDENCE_FEATURE))
+assert(build.manifest.features.includes(PYTHON_PINTA_REGIONS_FEATURE))
 const runId = crypto.randomUUID().replaceAll('-', '')
 const evidenceDirectory = path.join(root, '.cache/studio-python-l0/inspection-docker', runId)
 for (const [scenario, source, expected] of [
