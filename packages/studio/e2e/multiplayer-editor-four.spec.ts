@@ -664,6 +664,11 @@ test('saved-factory room restarts revoke old transports and retain exactly four 
   // Chromium estável). 50 ciclos = 200 documentos, abaixo do limite do motor. Decisão da dona em
   // 05/12/2026; medições em docs/qa/multiplayer/INTEGRACAO-EXTENSAO-STAGING-20261205.md.
   const totalCycles = test.info().project.name === 'webkit' ? 50 : 100
+  // QA: repassa as linhas de diagnóstico do kernel (console dos Workers).
+  page.on('console', (message) => {
+    const text = message.text()
+    if (text.startsWith('KERNEL_DIAG_')) console.log(`[${test.info().project.name}] ${text}`)
+  })
   await open(page)
   // Diagnóstico registrado ANTES de qualquer prazo: o ciclo e a fase em andamento, a duração de
   // cada fase e os últimos fatos públicos confirmados. A falha nunca lê o DOM depois do timeout.

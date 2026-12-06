@@ -37,6 +37,11 @@ export function createRoomSupervisor(
   let ended = false,
     lastId = 0,
     lastKernelId = 0
+  // QA: durações dos passos do kernel.
+  const diag = { calls: 0, max: 0, maxWall: 0, over25: 0, over50: 0, over100: 0, wallOver100: 0 }
+  let kernelStartedAt = 0
+  const diagLog = (label: string, extra: Record<string, unknown> = {}) =>
+    console.log(`${label} ${JSON.stringify({ ...diag, ...extra })}`)
   function dispose() {
     if (ended) return
     ended = true
@@ -64,7 +69,14 @@ export function createRoomSupervisor(
     const entry = { request, cancel() {} }
     active = entry
     entry.cancel = scheduler.after(duration, () => {
-      if (active === entry) fail(kernel ? 'RUNTIME_BUDGET_EXCEEDED' : 'SERVICE_UNAVAILABLE')
+      if (active === entry) {
+        diagLog('KERNEL_DIAG_CONTROL_DEADLINE', {
+          method: request.method,
+          kernelRunning: Boolean(kernel),
+          sinceKernelStart: kernel ? performance.now() - kernelStartedAt : null,
+        })
+        fail(kernel ? 'RUNTIME_BUDGET_EXCEEDED' : 'SERVICE_UNAVAILABLE')
+      }
     })
     try {
       worker.postMessage(request)
@@ -88,8 +100,12 @@ export function createRoomSupervisor(
         lastKernelId = message.callId
         const entry = { callId: message.callId, cancel() {} }
         kernel = entry
+        kernelStartedAt = performance.now()
         entry.cancel = scheduler.after(MULTIPLAYER_LIMITS_V1.kernelDeadlineMs, () => {
-          if (kernel === entry) fail('RUNTIME_BUDGET_EXCEEDED')
+          if (kernel === entry) {
+            diagLog('KERNEL_DIAG_WALL_TIMER', { elapsed: performance.now() - kernelStartedAt })
+            fail('RUNTIME_BUDGET_EXCEEDED')
+          }
         })
       } else if (message.type === 'room-kernel-finished') {
         if (
@@ -101,7 +117,19 @@ export function createRoomSupervisor(
           fail('SERVICE_UNAVAILABLE')
           return
         }
+        const wall = performance.now() - kernelStartedAt
+        diag.calls++
+        diag.max = Math.max(diag.max, message.durationMs)
+        diag.maxWall = Math.max(diag.maxWall, wall)
+        if (message.durationMs > 25) diag.over25++
+        if (message.durationMs > 50) diag.over50++
+        if (message.durationMs > 100) diag.over100++
+        if (wall > 100) diag.wallOver100++
+        if (message.durationMs > 25 || wall > 50)
+          diagLog('KERNEL_DIAG_SLOW', { duration: message.durationMs, wall })
+        if (diag.calls % 2000 === 0) diagLog('KERNEL_DIAG_STATS')
         if (message.durationMs > MULTIPLAYER_LIMITS_V1.kernelDeadlineMs) {
+          diagLog('KERNEL_DIAG_DURATION_OVER', { duration: message.durationMs, wall })
           fail('RUNTIME_BUDGET_EXCEEDED')
           return
         }

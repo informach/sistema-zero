@@ -1,0 +1,70 @@
+name: Multiplayer — duração dos passos do kernel nos cem recomeços (somente QA)
+on:
+  push:
+    branches:
+      - 'qa/multiplayer-kernel-diag-*'
+permissions:
+  contents: read
+concurrency:
+  group: mp-kernel-diag-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Construir o kernel duas vezes a partir da fonte
+        run: bun --no-env-file run --cwd packages/multiplayer-sim verify:reproducibility
+      - run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+  restart:
+    needs: [kernel]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: webkit
+            os: macos-latest
+          - browser: chromium
+            os: ubuntu-24.04
+          - browser: firefox
+            os: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: kernel
+          path: .cache/multiplayer-sim
+      - run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+      - name: Instalar o navegador
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps ${{ matrix.browser }}
+      - name: Cem recomeços, com fases e tempos registrados
+        working-directory: packages/studio
+        run: bunx playwright test --project=${{ matrix.browser }} e2e/multiplayer-editor-four.spec.ts -g "saved-factory room restarts" --repeat-each=2 --retries=0 --reporter=list
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-${{ matrix.browser }}
+          path: packages/studio/.cache/playwright-results
+          include-hidden-files: true
+          retention-days: 3
