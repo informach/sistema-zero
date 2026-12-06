@@ -7,16 +7,18 @@ const project = '415d5a1c-5f75-432c-8445-b395d0977ce3'
 const environment = 'f634cff6-aafb-4804-8b69-172fad4e946e'
 const source = process.env.RELEASE_SOURCE
 const qualification = process.env.QUALIFICATION_RUN
-const baseline = '5740fa1a348b0b2ec794554083221f383ce13ca3'
+const baseline = 'febb49de057019dc75f59676e61cb24b25cd0e73'
 const services = [
-  { name: 'auth', id: '8c57d71d-3a8e-48f1-9627-63f1528b9a48', previous: '1836c43a-a857-4f50-acc0-39ffc09313a4' },
-  { name: 'members', id: 'aa282801-ffba-477c-af6d-394b2f4f9af9', previous: 'bd852c3f-4e89-4c49-b43d-23cd9bef5a57' },
+  { name: 'members', id: 'aa282801-ffba-477c-af6d-394b2f4f9af9', previous: '0fcf533c-7839-4a32-af25-9065fdc1dcc1' },
 ]
-const gateway = { id: '2b7748bc-d3e3-4aff-bd94-3f514b53c44f', deployment: '93418888-97f3-4c47-a94c-7a4792b3520f' }
+const dependencies = [
+  { id: '2b7748bc-d3e3-4aff-bd94-3f514b53c44f', deployment: '93418888-97f3-4c47-a94c-7a4792b3520f', source: '5740fa1a348b0b2ec794554083221f383ce13ca3' },
+  { id: '8c57d71d-3a8e-48f1-9627-63f1528b9a48', deployment: '8e7f7456-550d-4bcc-b31c-027b9dfedbbc', source: baseline },
+]
 const deadline = performance.now() + 35 * 60_000
 const token = process.env.RAILWAY_TOKEN
 const receipt = { kind: 'manual-team-courses-staging', project, environment, source,
-  qualification, fullCi: false, state: 'PREPARING', deployments: [] }
+  qualification, dependencies, fullCi: false, state: 'PREPARING', deployments: [] }
 const file = join(process.env.RUNNER_TEMP ?? '.', 'manual-team-courses-staging.json')
 const save = () => writeFileSync(file, `${JSON.stringify(receipt, null, 2)}\n`)
 const read = (query, variables) => railwayReadQuery(query, variables, { token, deadline })
@@ -89,14 +91,23 @@ try {
   if (run.head_sha !== source || run.status !== 'completed' || run.conclusion !== 'success' ||
     run.path !== '.github/workflows/staging-team-courses.yml' || run.head_branch !== 'fix/staging-team-courses-20261206')
     throw Error('Fonte exata ainda não qualificada')
-  await stable(gateway.id, gateway.deployment, baseline)
+  const jobsResponse = await fetch(`https://api.github.com/repos/informach/sistema-zero/actions/runs/${qualification}/jobs?per_page=100`, {
+    headers: { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: 'application/vnd.github+json' },
+    redirect: 'error', signal: AbortSignal.timeout(15_000),
+  })
+  if (!jobsResponse.ok) throw Error('Jobs de qualificação indisponíveis')
+  const jobs = (await jobsResponse.json()).jobs
+  if (!Array.isArray(jobs) || !['verify', 'types (auth)', 'types (members)'].every(name =>
+    jobs.some(job => job.name === name && job.status === 'completed' && job.conclusion === 'success')))
+    throw Error('A qualificação exige testes e tipos de ambos os serviços, sem jobs omitidos')
+  for (const dependency of dependencies) await stable(dependency.id, dependency.deployment, dependency.source)
   for (const service of services) await stable(service.id, service.previous, baseline)
   receipt.state = 'BASELINE_VERIFIED'
   save()
-  // Auth emits the extra proof ONLY to opted-in requests. Existing clients remain unchanged.
-  // Members opts in only after this producer has succeeded, then uses native current authority.
+  // Auth's opt-in producer already succeeded in the previous wave. This wave changes
+  // only the Members route dispatch and commercial-source projection, retaining that producer.
   for (const service of services) {
-    await stable(gateway.id, gateway.deployment, baseline)
+    for (const dependency of dependencies) await stable(dependency.id, dependency.deployment, dependency.source)
     for (const prior of receipt.deployments) await stable(prior.service, prior.id, source)
     await stable(service.id, service.previous, baseline)
     const entry = { name: service.name, service: service.id, previous: service.previous, outcome: 'UNKNOWN' }
