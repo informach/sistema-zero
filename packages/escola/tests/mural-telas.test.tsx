@@ -1,5 +1,6 @@
 import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
 import { SCHOOL_WALL_STAFF_TEXTS } from '@sistemazero/core/institutions'
+import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 /**
@@ -215,10 +216,10 @@ describe('C4: P2 Mural da turma', () => {
         ? {
             status: 409,
             body: {
+              // D2: o jogo com a extensão em construção (o Multiplayer escondido) não abre.
               error: {
-                code: 'SCHOOL_WALL_ONLY_JAVASCRIPT',
-                message:
-                  'Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.',
+                code: 'SCHOOL_WALL_UNRELEASED_EXTENSION',
+                message: STUDIO_UNRELEASED_EXTENSION_REFUSAL,
               },
             },
           }
@@ -226,17 +227,56 @@ describe('C4: P2 Mural da turma', () => {
     )
     mountTurma(wall.review)
     fireEvent.click(buttonOf('O farol que pisca', 'Jogar'))
-    await waitFor(() =>
-      expect(has('Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.')).toBe(
-        true,
-      ),
-    )
+    await waitFor(() => expect(has(STUDIO_UNRELEASED_EXTENSION_REFUSAL)).toBe(true))
     expect(calls[0]?.path).toBe(`/api/escola/mural/${wall.POST_FAROL}/jogar`)
     refuse = false
     fireEvent.click(buttonOf('O farol que pisca', 'Jogar'))
     await waitFor(() => expect(has('Fechar o jogo')).toBe(true))
     fireEvent.click(screen.getByText('Fechar o jogo'))
     expect(has('Fechar o jogo')).toBe(false)
+  })
+
+  test('D2: o jogo de Python pede o ambiente ao BFF do mural, com quem joga e a versão da linha', async () => {
+    const calls = install((call) =>
+      call.path.endsWith('/jogar')
+        ? {
+            status: 200,
+            body: { post: wall.TARTARUGA, project: wall.PYTHON_GAME, viewerId: wall.VIEWER },
+          }
+        : { status: 503, body: { error: { code: 'SCHOOL_WALL_RUNTIME_UNAVAILABLE' } } },
+    )
+    mountTurma(wall.review)
+    fireEvent.click(buttonOf('A tartaruga que desenha', 'Jogar'))
+    await waitFor(() => expect(has(SCHOOL_WALL_STAFF_TEXTS.playUnavailable)).toBe(true))
+    const runtime = calls.find(
+      (call) => call.path === `/api/escola/mural/${wall.POST_TARTARUGA}/ambiente`,
+    )
+    expect(runtime?.method).toBe('POST')
+    // Só o envio (no endereço): nenhum projeto no corpo; nunca o ambiente da aula.
+    expect(runtime?.body).toEqual({})
+    expect(calls.some((call) => call.path.startsWith('/api/members/'))).toBe(false)
+  })
+
+  test('D2: o jogo do Pro abre o artefato que o BFF compilou, no quadro isolado', async () => {
+    const artifact = wall.proArtifact('http://127.0.0.1')
+    const calls = install((call) =>
+      call.path.endsWith('/jogar')
+        ? {
+            status: 200,
+            body: { post: wall.CORRIDA, project: wall.PRO_GAME, viewerId: wall.VIEWER },
+          }
+        : { status: 200, body: { artifact } },
+    )
+    mountTurma(wall.review)
+    fireEvent.click(buttonOf('A corrida no Pro', 'Jogar'))
+    await waitFor(() =>
+      expect(document.querySelector(`iframe[src="${artifact.url}"]`) !== null).toBe(true),
+    )
+    expect(document.querySelector(`iframe[src="${artifact.url}"]`)?.getAttribute('sandbox')).toBe(
+      'allow-scripts allow-pointer-lock',
+    )
+    const pro = calls.find((call) => call.path === `/api/escola/mural/${wall.POST_CORRIDA}/pro`)
+    expect([pro?.method, pro?.body]).toEqual(['POST', {}])
   })
 
   test('o mural que não carregou diz em texto; a aba fica sem número', () => {

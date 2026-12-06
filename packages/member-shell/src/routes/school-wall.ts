@@ -16,9 +16,18 @@ import type { SchoolTabletModule } from '../server/school-tablet'
 import {
   readSchoolWallProject,
   SchoolWallFileInvalidError,
-  SchoolWallProjectUnsupportedError,
+  type SchoolWallProject,
   type SchoolWallStorage,
+  SchoolWallUnreleasedExtensionError,
 } from '../server/school-wall-files'
+import {
+  type SchoolWallProBuild,
+  SchoolWallRuntimeError,
+  schoolWallProArtifact,
+  schoolWallPythonDecision,
+  schoolWallStudentViewer,
+  schoolWallTabletDecision,
+} from '../server/school-wall-runtime'
 import type { SchoolTabletClaims } from '../server/session'
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
@@ -60,8 +69,9 @@ function upstream(response: GatewayResponse<unknown>) {
 
 function fileFailure(req: Request, cause: unknown) {
   if (req.signal.aborted) return error(499, 'REQUEST_CANCELLED')
-  if (cause instanceof SchoolWallProjectUnsupportedError) return error(409, cause.code)
   if (cause instanceof SchoolWallFileInvalidError) return error(409, cause.code)
+  if (cause instanceof SchoolWallUnreleasedExtensionError) return error(409, cause.code)
+  if (cause instanceof SchoolWallRuntimeError) return error(cause.status, cause.code)
   return error(503, 'SCHOOL_WALL_FILE_UNAVAILABLE')
 }
 
@@ -69,6 +79,10 @@ type WallDeps = {
   tablet: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>
   gateway: { gatewayFetchHmac: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
   storage?: SchoolWallStorage
+  /** D2: o compilador remoto do Pro (dublê nos testes). */
+  proBuild?: SchoolWallProBuild
+  /** D2: o endereço e o token do compilador do Pro (nos testes; em produção, as variáveis do app). */
+  proEnv?: { url?: string; token?: string }
 }
 
 /**
@@ -84,6 +98,11 @@ type WallDeps = {
  * - Mandar: o BFF lê a versão confirmada do rascunho da aula pelo transporte privado do C1 (a aula
  *   e o bloco autorizados pela sessão do crachá), confere os bytes e a impressão (só blocos e
  *   JavaScript) e manda a revisão e a impressão; o serviço confere de novo no Members.
+ * - D2: Python e Pro vão ao mural com a mesma régua. Jogar devolve também a versão do envio
+ *   (`version`). O ambiente Python (`/ambiente`) e o jogo do Pro (`/pro`) perguntam de novo ao
+ *   serviço das escolas, leem e conferem os bytes da versão do envio e só então pedem a decisão ao
+ *   Members (trocada pela vista do tablet) ou compilam no compilador do Pro. A página nunca manda o
+ *   projeto nem recebe o perfil.
  */
 export function createSchoolWallRoutes(deps: WallDeps) {
   const storage: SchoolWallStorage = deps.storage ?? { open: r2GetObjectUgc }
@@ -106,6 +125,31 @@ export function createSchoolWallRoutes(deps: WallDeps) {
   async function postId(ctx: PostCtx) {
     const parsed = Id.safeParse((await ctx.params).postId)
     return parsed.success ? parsed.data.toLowerCase() : null
+  }
+
+  /**
+   * D2: o jogo do envio, de novo e agora: o serviço das escolas confirma para o crachá (a borda
+   * confere a sessão no Auth) e o BFF lê e confere os bytes da versão do envio.
+   */
+  async function confirmedGame(
+    req: Request,
+    id: string,
+  ): Promise<{ game: SchoolWallProject } | { denied: Response }> {
+    const response = await deps.tablet.gatewayFetch(
+      `/institutions/school-student/wall/posts/${id}/play`,
+      { method: 'POST', body: {}, signal: req.signal, timeoutMs: 20_000 },
+    )
+    if (response.status !== 200) return { denied: upstream(response) }
+    const body = response.body as { post?: unknown; download?: unknown } | null
+    const post = parseSchoolWallPostView(body?.post)
+    if (!post || post.id !== id) return { denied: error(502, 'UPSTREAM_ERROR') }
+    try {
+      return {
+        game: await readSchoolWallProject({ raw: body?.download, storage, signal: req.signal }),
+      }
+    } catch (cause) {
+      return { denied: fileFailure(req, cause) }
+    }
   }
 
   return {
@@ -174,7 +218,11 @@ export function createSchoolWallRoutes(deps: WallDeps) {
             storage,
             signal: req.signal,
           })
-          return ok({ post, project: game.project })
+          return ok({
+            post,
+            project: game.project,
+            version: { revision: game.revision, contentFingerprint: game.contentFingerprint },
+          })
         } catch (cause) {
           return fileFailure(req, cause)
         }
@@ -260,6 +308,64 @@ export function createSchoolWallRoutes(deps: WallDeps) {
         const post = parseSchoolWallPostView(body?.post)
         if (!post?.mine) return error(502, 'UPSTREAM_ERROR')
         return ok({ post, created: body?.created === true }, response.status)
+      },
+    },
+    /**
+     * D2: o ambiente Python do jogo do mural (`POST /api/escola/mural/:postId/ambiente`, corpo
+     * vazio). A decisão do Members, conferida contra o jogo lido e o crachá de agora, vai com a
+     * vista do tablet no ator (só a sessão).
+     */
+    schoolWallRuntime: {
+      POST: async (req: Request, ctx: PostCtx) => {
+        const checked = await guard(req)
+        if ('denied' in checked) return checked.denied
+        const id = await postId(ctx)
+        if (!id) return error(400, 'VALIDATION_ERROR')
+        const confirmed = await confirmedGame(req, id)
+        if ('denied' in confirmed) return confirmed.denied
+        const { game } = confirmed
+        try {
+          const decision = await schoolWallPythonDecision({
+            project: game.project,
+            post: { id, revision: game.revision, contentFingerprint: game.contentFingerprint },
+            source: game.source,
+            viewer: schoolWallStudentViewer(checked.session),
+            gateway: deps.gateway,
+            signal: req.signal,
+          })
+          return ok(schoolWallTabletDecision(decision, checked.session))
+        } catch (cause) {
+          return fileFailure(req, cause)
+        }
+      },
+    },
+    /**
+     * D2: o jogo do Pro (`POST /api/escola/mural/:postId/pro`, corpo vazio): o artefato isolado que
+     * o compilador do Pro fez do projeto lido e conferido aqui.
+     */
+    schoolWallPro: {
+      POST: async (req: Request, ctx: PostCtx) => {
+        const checked = await guard(req)
+        if ('denied' in checked) return checked.denied
+        const id = await postId(ctx)
+        if (!id) return error(400, 'VALIDATION_ERROR')
+        const confirmed = await confirmedGame(req, id)
+        if ('denied' in confirmed) return confirmed.denied
+        try {
+          return ok(
+            await schoolWallProArtifact({
+              project: confirmed.game.project,
+              postId: id,
+              viewerKey: checked.session.sessionId.toLowerCase(),
+              origin: new URL(req.url).origin,
+              signal: AbortSignal.any([req.signal, AbortSignal.timeout(55_000)]),
+              env: deps.proEnv,
+              build: deps.proBuild,
+            }),
+          )
+        } catch (cause) {
+          return fileFailure(req, cause)
+        }
       },
     },
     /** Tirar o próprio envio (esperando ou no mural). */

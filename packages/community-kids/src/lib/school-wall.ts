@@ -1,4 +1,5 @@
 import { parseSchoolWallPostView, SCHOOL_WALL_TEXTS } from '@sistemazero/core/institutions'
+import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 
 /**
  * C4 (Sistema Zero Escola, S03): as frases do mural da escola no tablet para cada recusa do BFF. O
@@ -7,7 +8,8 @@ import { parseSchoolWallPostView, SCHOOL_WALL_TEXTS } from '@sistemazero/core/in
 export function schoolWallSendText(status: number, code: string | null): string {
   if (code === 'SCHOOL_WALL_PAUSED' || code === 'SCHOOL_WALL_CLOSED')
     return SCHOOL_WALL_TEXTS.sendClosed
-  if (code === 'SCHOOL_WALL_ONLY_JAVASCRIPT') return SCHOOL_WALL_TEXTS.sendOnlyJavascript
+  // D2: o jogo que usa uma extensão ainda em construção (o Multiplayer escondido) não vai ao mural.
+  if (code === 'SCHOOL_WALL_UNRELEASED_EXTENSION') return STUDIO_UNRELEASED_EXTENSION_REFUSAL
   if (
     code === 'SCHOOL_WALL_NOT_SAVED' ||
     code === 'SCHOOL_WALL_SOURCE_CHANGED' ||

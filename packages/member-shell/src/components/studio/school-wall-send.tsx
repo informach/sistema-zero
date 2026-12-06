@@ -13,22 +13,22 @@ import type { SchoolWallPlayerAdapter } from '../lesson-player-context'
  * para a professora é sempre a última versão guardada. O servidor confere de novo a revisão e a
  * impressão; nada aparece no mural antes de a professora aprovar. Revisão do C4: depois de mandar,
  * o botão fica como "Mandar de novo" (o jogo que mudou volta pela aula, como o mural diz); a mesma
- * versão mandada de novo não cria outro envio.
+ * versão mandada de novo não cria outro envio. D2: o Clássico, o Python e o Pro vão com a mesma régua.
  */
 export function SchoolWallSend(props: {
   lessonId: string
   blockId: string
   wall: SchoolWallPlayerAdapter
   drafts: LessonDraftCoordinator | null
-  /** O jogo é de Python ou do Pro: não vai ao mural nesta etapa (o texto no lugar do botão). */
-  unsupported?: boolean
+  /**
+   * D2: o jogo não vai ao mural (hoje, o bloco com a extensão em construção, o Multiplayer
+   * escondido): a frase no lugar do botão. O BFF recusa de novo, pelos bytes.
+   */
+  refusal?: string
 }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'refused'>('idle')
   const [message, setMessage] = useState<string | null>(null)
-  if (props.unsupported)
-    return (
-      <p className="px-3 text-sm text-muted-foreground">{SCHOOL_WALL_TEXTS.sendOnlyJavascript}</p>
-    )
+  if (props.refusal) return <p className="px-3 text-sm text-muted-foreground">{props.refusal}</p>
   async function send() {
     setState('sending')
     setMessage(null)
