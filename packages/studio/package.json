@@ -34,6 +34,7 @@
     "./public-runtime": "./src/runtime/publicEnvironment.ts",
     "./mastery-review-runtime": "./src/runtime/masteryReviewEnvironment.ts",
     "./challenge-runtime": "./src/runtime/challengeEnvironment.ts",
+    "./school-wall-runtime": "./src/runtime/schoolWallEnvironment.ts",
     "./project-factory": "./src/core/projectFactory.ts",
     "./pinta-game": "./src/projects/tilemapGame.ts",
     "./authoring-options": "./src/core/authoringOptions.ts",

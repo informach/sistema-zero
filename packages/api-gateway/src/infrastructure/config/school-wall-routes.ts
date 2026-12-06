@@ -36,6 +36,14 @@ export const SCHOOL_WALL_MEMBERS_ROUTES = [
   ['members-internal-school-wall-download', '/members/internal/school-wall/download'],
 ] as const
 
+/**
+ * D2: o ambiente Python do jogo do mural, só do consumidor HMAC `member-shell` (o BFF do tablet e
+ * o do Escola, que acabaram de confirmar o envio no serviço das escolas e conferiram os bytes).
+ */
+export const SCHOOL_WALL_RUNTIME_ROUTES = [
+  ['members-internal-school-wall-runtime', '/members/internal/school-wall/runtime'],
+] as const
+
 /** O que o consumidor HMAC `institutions` alcança do mural (o hub e o Members), e nada mais. */
 export const SCHOOL_WALL_CONSUMER_ROUTE_IDS = [
   ...SCHOOL_WALL_HUB_ROUTES.map(([id]) => id),
@@ -136,4 +144,31 @@ export function schoolWallGatewayRoutes(opts: {
       }),
     ),
   ]
+}
+
+/**
+ * D2 (Sistema Zero Escola): o ambiente Python de um jogo do mural da escola. Só o HMAC do
+ * consumidor `member-shell`, com o token interno do Members; nenhum JWT (a política do Kids não
+ * alcança). O corpo leva o sujeito do projeto (o `requirements` vai a 1,5 MB), como o ambiente da
+ * página pública. O limite é por envio do mural, como o da página pública é por jogo.
+ */
+export function schoolWallRuntimeGatewayRoutes(membersTransforms: Route['transforms']): Route[] {
+  return SCHOOL_WALL_RUNTIME_ROUTES.map(
+    ([id, pathPattern]): Route => ({
+      id,
+      methods: ['POST'],
+      pathPattern,
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersTransforms,
+      timeoutMs: 10_000,
+      maxBodyBytes: 2_000_000,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'request.context.postId' },
+    }),
+  )
 }

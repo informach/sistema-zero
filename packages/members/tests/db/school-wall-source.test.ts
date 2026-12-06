@@ -7,15 +7,22 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { CREATION_LIMITS } from '@sistemazero/core/creations'
-import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
+import {
+  STUDIO_PROJECT_FORMAT_VERSION,
+  STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION,
+} from '@sistemazero/core/studio/project-format'
+import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import type { SchoolLearningExecutionRequest } from '../../src/application/learning/learning-execution-request'
 import { SchoolLessonAuthorization } from '../../src/application/school-access/school-lesson-authorization'
+import { SchoolWallRuntimeService } from '../../src/application/school-access/school-wall-runtime.service'
 import {
   SchoolWallSourceChangedError,
   SchoolWallSourceService,
 } from '../../src/application/school-access/school-wall-source.service'
+import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
+import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningPlatformActionRepository } from '../../src/infrastructure/persistence/drizzle/learning-platform-action.repository'
@@ -30,6 +37,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolWallSourceReader } from '../../src/infrastructure/persistence/drizzle/school-wall-source.reader'
 import { createSchoolLessonCreations } from '../../src/school-lesson-creations.composition'
+import { authoringFixture } from '../fakes/studio-authoring-policy'
 import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
@@ -57,7 +65,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       draftLessonId = randomUUID(),
       showcaseBlock = randomUUID(),
       plainBlock = randomUUID(),
-      draftBlock = randomUUID()
+      draftBlock = randomUUID(),
+      // D2: um bloco de Python (o Clássico) e um do Pro (JavaScript), os dois com a vitrine.
+      pythonBlock = randomUUID(),
+      proBlock = randomUUID(),
+      // D2: o bloco cujo projeto inicial usa a extensão escondida (o Multiplayer).
+      multiplayerBlock = randomUUID()
+    let python: Awaited<ReturnType<typeof authoringFixture>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
       const db = database.connection.db,
@@ -103,6 +117,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         },
       ])
       const project = createBlankProjectSnapshot(showcaseBlock, 'Projeto da escola')
+      python = await authoringFixture('python', 'classic')
+      const pro = await authoringFixture('javascript', 'pro')
       await db.insert(lessonBlocks).values([
         {
           id: showcaseBlock,
@@ -134,6 +150,46 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             kind: 'studio',
             initialProject: { ...project, id: draftBlock },
             showcase: { enabled: true },
+          },
+        },
+        {
+          id: pythonBlock,
+          lessonId,
+          kind: 'studio',
+          sortOrder: 2,
+          contentRevision: 'd'.repeat(32),
+          content: {
+            kind: 'studio',
+            initialProject: { ...python.project, id: pythonBlock },
+            showcase: { enabled: true, title: 'A tartaruga que desenha' },
+          },
+        },
+        {
+          id: proBlock,
+          lessonId,
+          kind: 'studio',
+          sortOrder: 3,
+          contentRevision: 'e'.repeat(32),
+          content: {
+            kind: 'studio',
+            initialProject: { ...pro.project, id: proBlock },
+            showcase: { enabled: true, title: 'O jogo do Pro' },
+          },
+        },
+        {
+          id: multiplayerBlock,
+          lessonId,
+          kind: 'studio',
+          sortOrder: 4,
+          contentRevision: 'f'.repeat(32),
+          content: {
+            kind: 'studio',
+            initialProject: {
+              ...project,
+              id: multiplayerBlock,
+              installedExtensions: [{ id: 'multiplayer', version: '0.1.0', installedAt: 1 }],
+            },
+            showcase: { enabled: true, title: 'Corrida em dupla' },
           },
         },
       ])
@@ -186,17 +242,27 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       return { service, target: { actor, tool: 'lesson-studio' as const, blockId, lessonId } }
     }
 
-    function studioRequest(blockId: string, baseRevision: number, contentFingerprint: string) {
+    type Shape = { language: 'javascript' | 'python'; kind: 'classic' | 'pro' }
+    function studioRequest(
+      blockId: string,
+      baseRevision: number,
+      contentFingerprint: string,
+      shape: Shape = { language: 'javascript', kind: 'classic' },
+    ) {
+      const format =
+        shape.language === 'python'
+          ? STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION
+          : STUDIO_PROJECT_FORMAT_VERSION
       return {
         operationId: randomUUID(),
         tool: 'lesson-studio',
         blockId,
         baseRevision,
         name: 'Meu jogo',
-        kind: 'classic',
+        kind: shape.kind,
         itemUpdatedAt: '2026-12-05T12:30:00.000Z',
         bytes: 256,
-        formatVersion: STUDIO_PROJECT_FORMAT_VERSION,
+        formatVersion: format,
         maxReadFormatVersion: null,
         thumb: null,
         contentFingerprint,
@@ -205,8 +271,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           kind: 'studio_parts',
           requirements: {
             envelopeVersion: 2,
-            projectFormat: STUDIO_PROJECT_FORMAT_VERSION,
+            projectFormat: format,
             materials: 'legacy',
+            ...(shape.language === 'python' ? { programmingLanguage: 'python' } : {}),
           },
         },
         parts: [],
@@ -235,10 +302,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       school: ReturnType<typeof tablet>,
       baseRevision: number,
       contentFingerprint: string,
+      shape?: Shape,
     ) {
       const reserved = await school.service.reserve(
         school.target,
-        studioRequest(school.target.blockId, baseRevision, contentFingerprint),
+        studioRequest(school.target.blockId, baseRevision, contentFingerprint, shape),
       )
       const view = reserved.intent as Pending | null
       if (view?.state !== 'pending') throw new Error('Intenção pendente esperada.')
@@ -248,7 +316,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         gzipSha256: view.ticket.gzipSha256,
         jsonSha256: 'd'.repeat(64),
         manifestBytes: view.ticket.manifestBytes,
-        verifiedFormatVersion: STUDIO_PROJECT_FORMAT_VERSION,
+        verifiedFormatVersion:
+          shape?.language === 'python'
+            ? STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION
+            : STUDIO_PROJECT_FORMAT_VERSION,
         parts: [],
       })
       expect(confirmed.result.ok).toBe(true)
@@ -343,6 +414,117 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           }),
         ),
       ).not.toBeNull()
+    })
+
+    test('D2: o Python e o Pro do rascunho da aula vão ao mural com a mesma régua; o ambiente fica preso à versão', async () => {
+      const a = schoolExecutionRequestFixture(),
+        reader = new DrizzleSchoolWallSourceReader(database.connection.db),
+        service = new SchoolWallSourceService(reader)
+      const firstPython = await save(tablet(a, pythonBlock), 0, FP1, {
+        language: 'python',
+        kind: 'classic',
+      })
+      const firstPro = await save(tablet(a, proBlock), 0, FP1, {
+        language: 'javascript',
+        kind: 'pro',
+      })
+      const pythonKey = { profileId: a.profileId, lessonId, blockId: pythonBlock }
+      const proKey = { profileId: a.profileId, lessonId, blockId: proBlock }
+      const view = await service.sources({ items: [pythonKey, proKey] })
+      expect(view.items.map((item) => item.source)).toEqual([
+        {
+          revision: firstPython.revision,
+          contentFingerprint: FP1,
+          title: 'A tartaruga que desenha',
+        },
+        { revision: firstPro.revision, contentFingerprint: FP1, title: 'O jogo do Pro' },
+      ])
+      const downloaded = await service.download({
+        ...pythonKey,
+        revision: firstPython.revision,
+        contentFingerprint: FP1,
+      })
+      expect(downloaded.item).toMatchObject({
+        formatVersion: STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION,
+        kind: 'classic',
+      })
+      expect(downloaded.storageRef).toBe(firstPython.storageKey)
+      const pro = await service.download({
+        ...proKey,
+        revision: firstPro.revision,
+        contentFingerprint: FP1,
+      })
+      expect(pro.item.kind).toBe('pro')
+
+      // O ambiente Python pela fonte real: a versão do envio abre, só para executar.
+      const policy = await createStudioRuntimePolicy(
+        python.configuration,
+        createStudioRuntimeHosts(python.configuration.catalog, [
+          { runtime: python.project.runtime, origin: 'https://runtime.example.test' },
+        ]),
+      )
+      const runtime = new SchoolWallRuntimeService(reader, policy)
+      const postId = randomUUID()
+      const ask = (revision: number, contentFingerprint: string) => ({
+        viewer: { kind: 'school_staff', userId: randomUUID() },
+        source: pythonKey,
+        request: {
+          operation: 'execute',
+          subject: studioRuntimeSubject({ ...python.project, id: pythonBlock }),
+          revision: 'e'.repeat(64),
+          context: { kind: 'school-wall', postId, revision, contentFingerprint },
+        },
+      })
+      const decision = await runtime.execute(ask(firstPython.revision, FP1))
+      expect(decision.context).toMatchObject({ postId, revision: firstPython.revision })
+      expect(decision.capabilities.includes('execute')).toBe(true)
+      expect(decision.blockIds).toEqual([])
+
+      // Editar na aula (outra revisão confirmada) tira a versão antiga: nem o ambiente abre.
+      const second = await save(tablet(a, pythonBlock), firstPython.revision, FP2, {
+        language: 'python',
+        kind: 'classic',
+      })
+      expect(await failure(runtime.execute(ask(firstPython.revision, FP1)))).toBeInstanceOf(
+        SchoolWallSourceChangedError,
+      )
+      expect(await failure(runtime.execute(ask(second.revision, FP1)))).toBeInstanceOf(
+        SchoolWallSourceChangedError,
+      )
+      expect((await runtime.execute(ask(second.revision, FP2))).context.revision).toBe(
+        second.revision,
+      )
+      // O Pro (JavaScript) nunca pede ambiente Python: ele vai ao compilador do Pro no BFF.
+      const proAsk = ask(firstPro.revision, FP1)
+      const js = await authoringFixture('javascript', 'pro')
+      expect(
+        await failure(
+          runtime.execute({
+            ...proAsk,
+            source: proKey,
+            request: {
+              ...proAsk.request,
+              subject: studioRuntimeSubject({ ...js.project, id: proBlock }),
+            },
+          }),
+        ),
+      ).not.toBeNull()
+    })
+
+    test('D2: o bloco com a extensão em construção (o Multiplayer escondido) não vai ao mural', async () => {
+      const a = schoolExecutionRequestFixture(),
+        reader = new DrizzleSchoolWallSourceReader(database.connection.db),
+        service = new SchoolWallSourceService(reader)
+      const saved = await save(tablet(a, multiplayerBlock), 0, FP1)
+      const key = { profileId: a.profileId, lessonId, blockId: multiplayerBlock }
+      // O rascunho está guardado, mas a fonte do mural não atesta: mandar, aprovar e jogar recusam.
+      expect(await reader.read([key])).toEqual([null])
+      expect((await service.sources({ items: [key] })).items[0]?.source).toBeNull()
+      expect(
+        await failure(
+          service.download({ ...key, revision: saved.revision, contentFingerprint: FP1 }),
+        ),
+      ).toBeInstanceOf(SchoolWallSourceChangedError)
     })
   },
 )

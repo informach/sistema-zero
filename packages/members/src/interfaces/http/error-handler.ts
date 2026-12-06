@@ -159,6 +159,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED: 403,
   // C4: o jogo do mural da escola mudou depois do envio (ou não está mais guardado).
   SCHOOL_WALL_SOURCE_CHANGED: 409,
+  // D2: o jogo do mural que usa uma extensão ainda em construção (o Multiplayer escondido).
+  SCHOOL_WALL_UNRELEASED_EXTENSION: 409,
   // Lote K: a atividade da biblioteca no tablet da escola.
   SCHOOL_ACTIVITY_NOT_FOUND: 404,
   SCHOOL_ACTIVITY_UNAVAILABLE: 409,
