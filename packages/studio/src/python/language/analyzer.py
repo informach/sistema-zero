@@ -378,6 +378,7 @@ class PythonBindingEvidence:
         self.scopes, self.symbols, self.calls = [], [], []
         self.scope_tables, self.parents, self.locals = {}, {}, {}
         self.used_tables, self.node_bindings, self.definitions = set(), {}, []
+        self.name_references = {}
         self.status = "complete"
         self.visits, self.tokens = 0, 0
         self.scope_limit = limits.get("bindingScopes", 512)
@@ -631,6 +632,9 @@ class PythonBindingEvidence:
                 item = self.bind(alias, scope, name, "import")
                 self.definition(item, "import", node, "import")
             return
+        if isinstance(node, (ast.Global, ast.Nonlocal)):
+            self.name_references[id(node)] = [self.resolve(scope, name) for name in node.names]
+            return
         if isinstance(node, ast.Call):
             target, parts = node.func, []
             while isinstance(target, ast.Attribute):
@@ -678,34 +682,34 @@ class PythonBindingEvidence:
     def syntax(self, node, depth=0):
         self.spend(depth)
         def token(kind, value):
-            self.tokens += 1
-            if self.tokens > self.token_limit:
-                raise AnalysisLimitError("A assinatura Python excede o limite de tokens.")
-            if kind == "binding":
-                return [kind, value]
+            if kind == "binding": return [kind, value]
             text = json.dumps(value, ensure_ascii=True, separators=(",", ":"))
-            # Large literal bodies are identities, not a second copy of source.
             if len(text) > 128:
                 return ["hash", hashlib.sha256(text.encode("utf-8")).hexdigest()]
             return [kind, text]
         if isinstance(node, list):
-            result = [token("syntax", ["list", len(node)])]
-            for child in node: result.extend(self.syntax(child, depth + 1))
-            return result
+            yield token("syntax", ["list", len(node)])
+            for child in node: yield from self.syntax(child, depth + 1)
+            return
         if isinstance(node, ast.AST):
-            result = [token("syntax", type(node).__name__)]
+            yield token("syntax", type(node).__name__)
             binding = self.node_bindings.get(id(node))
             if isinstance(node, ast.Name):
-                return result + ([token("binding", binding)] if binding else [token("external", node.id)])
+                yield token("binding", binding) if binding else token("external", node.id)
+                return
             for field, value in ast.iter_fields(node):
                 if field in ("ctx", "type_comment", "type_ignores", "annotation", "returns"):
                     continue
-                result.append(token("field", field))
-                if binding and ((field == "name" and isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.ExceptHandler, ast.MatchAs, ast.MatchStar))) or (field == "arg" and isinstance(node, ast.arg)) or (field == "asname" and isinstance(node, ast.alias)) or (field == "rest" and isinstance(node, ast.MatchMapping))):
-                    result.append(token("binding", binding))
+                yield token("field", field)
+                if field == "names" and isinstance(node, (ast.Global, ast.Nonlocal)):
+                    yield token("syntax", ["list", len(node.names)])
+                    for name, item in zip(node.names, self.name_references.get(id(node), [None] * len(node.names))):
+                        yield token("binding", item["id"]) if item else token("external", name)
+                elif binding and ((field == "name" and isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.ExceptHandler, ast.MatchAs, ast.MatchStar))) or (field == "arg" and isinstance(node, ast.arg)) or (field == "asname" and isinstance(node, ast.alias)) or (field == "rest" and isinstance(node, ast.MatchMapping))):
+                    yield token("binding", binding)
                 else:
-                    result.extend(self.syntax(value, depth + 1))
-            return result
+                    yield from self.syntax(value, depth + 1)
+            return
         if isinstance(node, bytes): value = ["bytes", node.hex()]
         elif node is Ellipsis: value = ["ellipsis"]
         elif isinstance(node, bool) or node is None or isinstance(node, str): value = [type(node).__name__, node]
@@ -713,12 +717,35 @@ class PythonBindingEvidence:
         elif isinstance(node, float): value = ["float", node.hex()]
         elif isinstance(node, complex): value = ["complex", node.real.hex(), node.imag.hex()]
         else: raise ValueError("Valor de assinatura Python desconhecido.")
-        return [token("literal", value)]
+        yield token("literal", value)
+
+    def signature(self, node):
+        # Stream static syntax into hashes between exact binding references. The
+        # receiver can alpha-bind identities without copying literal/source bodies.
+        # Do not build a full serialized AST per declaration (quadratic nesting).
+        result, digest = [], None
+        def append(value):
+            self.tokens += 1
+            if self.tokens > self.token_limit:
+                raise AnalysisLimitError("A assinatura Python excede o limite de tokens.")
+            result.append(value)
+        for kind, value in self.syntax(node):
+            if kind == "binding":
+                if digest is not None:
+                    append(["shape", digest.hexdigest()])
+                    digest = None
+                append([kind, value])
+            else:
+                if digest is None: digest = hashlib.sha256()
+                digest.update(json.dumps([kind, value], ensure_ascii=True, separators=(",", ":")).encode("ascii"))
+                digest.update(b"\0")
+        if digest is not None: append(["shape", digest.hexdigest()])
+        return result
 
     def extract(self):
         self.visit(self.tree, self.root)
         for item, kind, node, category in self.definitions:
-            item["definitions"].append({"kind": kind, "category": category, "tokens": self.syntax(node)})
+            item["definitions"].append({"kind": kind, "category": category, "tokens": self.signature(node)})
         for item in self.symbols: item["kinds"].sort()
         return {"version": 1, "status": self.status, "scopes": self.scopes,
                 "symbols": self.symbols, "calls": self.calls}

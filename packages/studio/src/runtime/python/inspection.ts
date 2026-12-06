@@ -60,6 +60,7 @@ export async function inspectPythonSnapshot(options: {
         'O analisador não confirmou a versão efetiva e a compilação dos bytes Python.',
       )
     const files: StudioPythonInspectionReport['files'] = []
+    let reportBytes = 0
     const instanceId = crypto.randomUUID()
     for (const [generation, file] of sources.entries()) {
       const identity = {
@@ -77,13 +78,17 @@ export async function inspectPythonSnapshot(options: {
         throw new Error('A análise não corresponde à fonte Python desta inspeção.')
       if (structureRequested && !parsed.diagnostics.length && !parsed.structure)
         throw new Error('A análise não oferece a estrutura completa desta fonte Python.')
-      files.push({
+      const fileReport = {
         path: file.path,
         sha256: file.sha256,
-        status: parsed.diagnostics.length ? 'failed' : 'passed',
+        status: parsed.diagnostics.length ? ('failed' as const) : ('passed' as const),
         diagnostics: parsed.diagnostics.map(({ message }) => ({ message })),
         ...(structureRequested && parsed.structure ? { structure: parsed.structure } : {}),
-      })
+      }
+      reportBytes += new TextEncoder().encode(JSON.stringify(fileReport)).byteLength
+      if (reportBytes > STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes)
+        throw new Error('O relatório de compilação excede o limite do perfil.')
+      files.push(fileReport)
     }
     const report = await verifyStudioPythonInspectionReport(
       {

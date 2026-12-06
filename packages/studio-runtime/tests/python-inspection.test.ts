@@ -340,7 +340,14 @@ test('explicit structure inspection stages the capability and refuses a compile-
   const complete = await fixture()
   for (const file of complete.report.files)
     file.structure = {
-      version: 1,
+      version: 2,
+      bindings: {
+        version: 1 as const,
+        status: 'complete' as const,
+        scopes: [{ id: 's0', parent: null, kind: 'module' as const, name: 'top', line: 0 }],
+        symbols: [],
+        calls: [],
+      },
       nodesVisited: 1,
       usesLoop: false,
       usesConditional: false,

@@ -1,0 +1,191 @@
+import { z } from 'zod'
+import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
+
+const scopeId = z.string().regex(/^s(?:0|[1-9]\d{0,4})$/)
+const bindingId = z.string().regex(/^b(?:0|[1-9]\d{0,4})$/)
+const name = z.string().min(1).max(limits.nameChars)
+const kind = z.enum(['variable', 'function', 'class', 'import', 'parameter'])
+const count = z
+  .number()
+  .int()
+  .nonnegative()
+  .max(limits.nodes * 8)
+const token = z.tuple([z.enum(['shape', 'binding']), z.string().min(1).max(256)])
+const definition = z.strictObject({
+  kind,
+  category: z.enum([
+    'none',
+    'boolean',
+    'number',
+    'string',
+    'bytes',
+    'function',
+    'class',
+    'collection',
+    'mapping',
+    'import',
+    'parameter',
+    'expression',
+    'unknown',
+  ]),
+  tokens: z.array(token).min(1).max(limits.bindingTokens),
+})
+
+/** Compiler-owned facts, never execution evidence or an authorization grant.
+ * IDs are local to this exact file/revision. Names/literals are not rewritten.
+ */
+const bindingFacts = z
+  .strictObject({
+    version: z.literal(1),
+    status: z.enum(['complete', 'unsupported']),
+    scopes: z
+      .array(
+        z.strictObject({
+          id: scopeId,
+          parent: scopeId.nullable(),
+          kind: z.enum(['module', 'function', 'class', 'comprehension', 'annotation']),
+          name,
+          line: z.number().int().nonnegative(),
+        }),
+      )
+      .min(1)
+      .max(limits.bindingScopes),
+    symbols: z
+      .array(
+        z.strictObject({
+          id: bindingId,
+          scope: scopeId,
+          name,
+          kinds: z
+            .array(kind)
+            .max(5)
+            .refine((values) => new Set(values).size === values.length),
+          reads: count,
+          writes: count,
+          definitions: z.array(definition).max(limits.bindingDefinitions),
+        }),
+      )
+      .max(limits.bindings),
+    calls: z
+      .array(
+        z.strictObject({
+          scope: scopeId,
+          binding: bindingId.nullable(),
+          name,
+          path: z.array(name).max(limits.bindingDepth),
+        }),
+      )
+      .max(limits.bindingCalls),
+  })
+  .superRefine((facts, ctx) => {
+    const fail = (message: string) => ctx.addIssue({ code: 'custom', message })
+    const scopes = new Map<string, (typeof facts.scopes)[number]>()
+    for (const [index, scope] of facts.scopes.entries()) {
+      if (scopes.has(scope.id)) fail('A evidência Python repete um escopo.')
+      if (index === 0) {
+        if (scope.id !== 's0' || scope.kind !== 'module' || scope.parent !== null)
+          fail('A raiz da evidência Python é inválida.')
+      } else if (scope.parent === null || !scopes.has(scope.parent) || scope.kind === 'module')
+        fail('O escopo Python não pertence à árvore verificada.')
+      scopes.set(scope.id, scope)
+    }
+    const symbols = new Map<string, (typeof facts.symbols)[number]>()
+    const names = new Set<string>()
+    let definitions = 0,
+      tokens = 0
+    for (const symbol of facts.symbols) {
+      const key = JSON.stringify([symbol.scope, symbol.name])
+      if (symbols.has(symbol.id) || names.has(key)) fail('A evidência Python repete um vínculo.')
+      if (!scopes.has(symbol.scope) || symbol.name.normalize('NFKC') !== symbol.name)
+        fail('O vínculo Python não corresponde ao escopo nativo.')
+      symbols.set(symbol.id, symbol)
+      names.add(key)
+      definitions += symbol.definitions.length
+      for (const item of symbol.definitions) tokens += item.tokens.length
+    }
+    if (definitions > limits.bindingDefinitions || tokens > limits.bindingTokens)
+      fail('A evidência Python excede o orçamento de assinaturas.')
+    for (const symbol of facts.symbols)
+      for (const item of symbol.definitions)
+        for (const [kind, value] of item.tokens)
+          if (
+            (kind === 'binding' && !symbols.has(value)) ||
+            (kind === 'shape' && !/^[a-f0-9]{64}$/.test(value))
+          )
+            fail('A assinatura Python contém uma referência inválida.')
+    for (const call of facts.calls) {
+      if (
+        !scopes.has(call.scope) ||
+        call.name.normalize('NFKC') !== call.name ||
+        call.path.some((part) => part.normalize('NFKC') !== part) ||
+        [call.name, ...call.path].join('.').length > limits.callTargetChars
+      )
+        fail('A chamada Python não corresponde ao escopo nativo.')
+      if (call.binding !== null) {
+        const symbol = symbols.get(call.binding)
+        if (!symbol || symbol.name !== call.name)
+          fail('A chamada Python não corresponde ao vínculo nativo.')
+        let scope = scopes.get(call.scope)
+        let accessible = false
+        for (let remaining = limits.bindingScopes; scope && remaining-- > 0; ) {
+          if (scope.id === symbol?.scope) {
+            accessible = true
+            break
+          }
+          scope = scope.parent === null ? undefined : scopes.get(scope.parent)
+        }
+        if (!accessible) fail('A chamada Python aponta para outro escopo.')
+      }
+    }
+    if (new TextEncoder().encode(JSON.stringify(facts)).byteLength > limits.evidenceBytes)
+      fail('A evidência de vínculos Python excede o limite.')
+  })
+
+// Reject oversized/cyclic detached graphs before recursive schema decoding allocates
+// per-token results. The graph is a JSON document, not arbitrary host objects.
+export const StudioPythonBindingsSchema = z.preprocess((raw, ctx) => {
+  const pending: { value: unknown; depth: number }[] = [{ value: raw, depth: 0 }]
+  const seen = new WeakSet<object>()
+  let nodes = limits.nodes * 2,
+    chars = limits.evidenceBytes
+  while (pending.length) {
+    const entry = pending.pop()
+    if (!entry) continue
+    if (--nodes < 0 || entry.depth > limits.bindingDepth) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'A evidência de vínculos Python excede o orçamento.',
+      })
+      return z.NEVER
+    }
+    if (typeof entry.value === 'string') {
+      chars -= entry.value.length
+      if (chars < 0) {
+        ctx.addIssue({ code: 'custom', message: 'A evidência de vínculos Python excede o limite.' })
+        return z.NEVER
+      }
+    } else if (typeof entry.value === 'object' && entry.value !== null) {
+      if (seen.has(entry.value)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'A evidência de vínculos Python não é uma árvore JSON.',
+        })
+        return z.NEVER
+      }
+      seen.add(entry.value)
+      for (const value of Object.values(entry.value)) {
+        if (pending.length >= nodes) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'A evidência de vínculos Python excede o orçamento.',
+          })
+          return z.NEVER
+        }
+        pending.push({ value, depth: entry.depth + 1 })
+      }
+    }
+  }
+  return raw
+}, bindingFacts)
+
+export type StudioPythonBindings = z.infer<typeof StudioPythonBindingsSchema>

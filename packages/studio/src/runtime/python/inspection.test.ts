@@ -70,7 +70,14 @@ async function fixture() {
 test('structure is explicitly requested, preserved for all modules and cannot silently fall back to compile-only', async () => {
   const f = await fixture()
   const structure = {
-    version: 1 as const,
+    version: 2 as const,
+    bindings: {
+      version: 1 as const,
+      status: 'complete' as const,
+      scopes: [{ id: 's0', parent: null, kind: 'module' as const, name: 'top', line: 0 }],
+      symbols: [],
+      calls: [],
+    },
     nodesVisited: 1,
     usesLoop: false,
     usesConditional: false,

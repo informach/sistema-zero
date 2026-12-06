@@ -6,7 +6,14 @@ import {
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 
 const empty = (): StudioPythonStructureFacts => ({
-  version: 1,
+  version: 2,
+  bindings: {
+    version: 1 as const,
+    status: 'complete' as const,
+    scopes: [{ id: 's0', parent: null, kind: 'module' as const, name: 'top', line: 0 }],
+    symbols: [],
+    calls: [],
+  },
   nodesVisited: 1,
   usesLoop: false,
   usesConditional: false,
@@ -32,7 +39,7 @@ test('structure preserves explicit empty facts and detached syntax; it does not 
 test('structure rejects partial, duplicated, unbounded and authority-bearing evidence', () => {
   for (const raw of [
     {},
-    { ...empty(), version: 2 },
+    { ...empty(), version: 1 },
     { ...empty(), nodesVisited: 0 },
     { ...empty(), nodesVisited: limits.nodes + 1 },
     { ...empty(), assignedNames: ['a', 'a'] },
@@ -46,7 +53,7 @@ test('structure rejects partial, duplicated, unbounded and authority-bearing evi
       ...empty(),
       assignedNames: Array.from({ length: limits.namesPerCategory + 1 }, (_, i) => `v${i}`),
     },
-    { ...empty(), assignedNames: Array.from({ length: 1000 }, (_, i) => 'ação'.repeat(40) + i) },
+    { ...empty(), assignedNames: Array.from({ length: 1600 }, (_, i) => 'ação'.repeat(60) + i) },
   ])
     expect(StudioPythonStructureFactsSchema.safeParse(raw).success).toBe(false)
 })

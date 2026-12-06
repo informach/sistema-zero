@@ -10,7 +10,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 NAMESPACE = {}
 exec(compile((ROOT / "src/python/language/analyzer.py").read_text(encoding="utf-8"), "analyzer.py", "exec"), NAMESPACE)
 LIMITS = json.loads((ROOT / "src/python/language/limits.json").read_text())
-LIMITS["structure"] = {"nodes": 100000, "depth": 512, "namesPerCategory": 2048, "names": 4096, "nameChars": 256, "callTargetChars": 1024, "evidenceBytes": 65536}
+LIMITS["structure"] = {"nodes": 100000, "depth": 512, "namesPerCategory": 2048, "names": 4096, "nameChars": 256, "callTargetChars": 1024, "evidenceBytes": 524288, "bindingScopes":512,"bindings":4096,"bindingCalls":4096,"bindingTokens":20000,"bindingDefinitions":4096,"bindingDepth":128}
+
+OUTCOMES = []
 
 class BindingEvidence(unittest.TestCase):
     def evidence(self, source):
@@ -19,6 +21,7 @@ class BindingEvidence(unittest.TestCase):
         self.assertTrue(result["ok"], result)
         self.assertEqual(result["diagnostics"], [])
         self.assertIn("bindings", result["structure"])
+        OUTCOMES.append(result)
         return result["structure"]["bindings"]
 
     def test_module_and_local_memories_are_distinct(self):
@@ -46,6 +49,41 @@ class BindingEvidence(unittest.TestCase):
         calls = [c for c in facts["calls"] if c["binding"] == imported["id"]]
         self.assertEqual([c["path"] for c in calls], [["forward"]])
 
+    def test_comprehensions_keep_virtual_bindings_and_outer_iterator_scope(self):
+        facts=self.evidence("x=[1,2]\nvalues=[x for x in x]\nafter=x\n")
+        self.assertEqual(facts["status"],"complete")
+        symbols=[b for b in facts["symbols"] if b["name"]=="x"]
+        self.assertEqual(len(symbols),2)
+        self.assertEqual(next(b for b in symbols if b["scope"]=="s0")["reads"],2)
+        self.assertEqual(next(b for b in symbols if b["scope"]!="s0")["reads"],1)
+
+    def test_method_free_variable_skips_same_named_class_attribute(self):
+        facts=self.evidence("def outer():\n    x=1\n    class C:\n        x=2\n        def method(self): return x\n    return C\n")
+        self.assertEqual(facts["status"],"complete")
+        values=[b for b in facts["symbols"] if b["name"]=="x"]
+        self.assertEqual(len(values),2)
+        class_ids={scope["id"] for scope in facts["scopes"] if scope["kind"]=="class"}
+        self.assertEqual(next(b for b in values if b["scope"] in class_ids)["reads"],0)
+        self.assertEqual(next(b for b in values if b["scope"] not in class_ids)["reads"],1)
+
+    def test_annotation_metadata_is_not_counted_as_game_calls(self):
+        facts=self.evidence("def chamada(): return int\ndef f(x:chamada())->int: return x\n")
+        self.assertEqual(facts["status"],"complete")
+        target=next(b for b in facts["symbols"] if b["name"]=="chamada")
+        self.assertEqual([c for c in facts["calls"] if c["binding"]==target["id"]],[])
+
+    def test_unsupported_dynamic_namespace_is_explicit(self):
+        facts=self.evidence("from another import *\ndef f[T](x:T)->T: return x\n")
+        self.assertEqual(facts["status"],"unsupported")
+
+    def test_same_line_lambdas_keep_distinct_parameter_identities(self):
+        facts=self.evidence("a=lambda n:n*2; b=lambda n:n*3\n")
+        self.assertEqual(facts["status"],"complete")
+        values=[b for b in facts["symbols"] if b["name"]=="n"]
+        self.assertEqual(len(values),2)
+        self.assertNotEqual(values[0]["id"],values[1]["id"])
+        self.assertEqual([b["reads"] for b in values],[1,1])
+
     def test_no_import_or_learner_code_executes(self):
         facts=self.evidence("import absent_student_package\nraise RuntimeError('never execute')\nwhile True: pass\n")
         self.assertEqual(facts["status"], "complete")
@@ -64,4 +102,7 @@ if __name__ == "__main__":
         return {"kind":table.get_type().value,"name":table.get_name(),"line":table.get_lineno(),"symbols":[{"name":s.get_name(),"local":s.is_local(),"global":s.is_global(),"free":s.is_free(),"parameter":s.is_parameter(),"comp_iter":s.is_comp_iter(),"comp_cell":s.is_comp_cell()} for s in table.get_symbols()],"children":[describe(c) for c in table.get_children()]}
     fixtures={"comprehension":"x=9\nitems=[x for x in range(3)]\n", "annotations":"x=1\ndef f(y:int)->int: return y+x\n", "class":"def outer():\n    x=1\n    class C:\n        x=2\n        def method(self): return x\n    return C\n", "lambda":"a=lambda x:x; b=lambda y:y+1\n", "generic":"def f[T](x:T)->T: return x\n"}
     pathlib.Path("python-scope-layouts.json").write_text(json.dumps({k:describe(symtable.symtable(v,"main.py","exec")) for k,v in fixtures.items()},ensure_ascii=False,indent=2),encoding="utf-8")
-    unittest.main()
+    try:
+        unittest.main()
+    finally:
+        pathlib.Path("python-bindings-fixtures.json").write_text(json.dumps(OUTCOMES,ensure_ascii=True,separators=(",",":")),encoding="utf-8")
