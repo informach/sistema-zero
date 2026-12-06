@@ -3,6 +3,7 @@ import {
   type ProjectEntryReport,
   type ProjectObjectiveVerdict,
   ProjectStructureAnalysisLimitError,
+  ProjectSymbolResolutionError,
   projectEntryReport,
   readStudioProjectExamples,
   resolveStudioSectionExamples,
@@ -64,6 +65,15 @@ export interface SectionObjectiveProjects {
   checkpoint?: unknown
   solution?: unknown
   problems: string[]
+}
+
+/** Private snapshots already selected for this exact authoring part, never a global solution. */
+export function sectionObjectiveReferenceProjects(
+  projects: SectionObjectiveProjects,
+): readonly unknown[] {
+  return [projects.checkpoint, projects.solution].filter(
+    (project) => project !== undefined && project !== null,
+  )
 }
 
 /** Resolve once per workspace/part change, rather than recopying a large registry per result. */
@@ -135,6 +145,8 @@ export function testResolvedSectionObjectives(
   const { initial, solution, checkpoint } = projects
   const syncing = (project: unknown) => record(project) && project.bridgeCodeAhead === true
   let analysisLimited = false
+  let symbolsUnresolved = false
+  const referenceProjects = sectionObjectiveReferenceProjects(projects)
   // No código só conta o que mudou em relação ao projeto inicial (o mesmo critério do servidor).
   const passedBy = (project: unknown): Map<string, boolean> | null | 'inconclusive' => {
     if (project === undefined || project === null) return null
@@ -142,14 +154,24 @@ export function testResolvedSectionObjectives(
     try {
       return new Map(
         evaluateStudioSectionObjectives(
-          checks.filter((check) => !syncing(initial) || check.rule.type === 'usesBlock'),
+          checks.filter(
+            (check) =>
+              !isExecutionRule(check.rule) &&
+              (!syncing(initial) || check.rule.type === 'usesBlock'),
+          ),
           project,
           initial ?? undefined,
+          undefined,
+          referenceProjects,
         ).results.map((r) => [r.checkId, r.passed]),
       )
     } catch (error) {
       if (error instanceof ProjectStructureAnalysisLimitError) {
         analysisLimited = true
+        return 'inconclusive'
+      }
+      if (error instanceof ProjectSymbolResolutionError) {
+        symbolsUnresolved = true
         return 'inconclusive'
       }
       throw error
@@ -213,6 +235,10 @@ export function testResolvedSectionObjectives(
   if (analysisLimited)
     notes.push(
       'Não consegui conferir todo o código dentro dos limites do teste. A análise ficou inconclusiva; peça ajuda à equipe.',
+    )
+  if (symbolsUnresolved)
+    notes.push(
+      'Não consegui relacionar com segurança os nomes privados do projeto aos exemplos desta parte. A análise ficou inconclusiva; confira se os snapshots estão atualizados.',
     )
   if (OBJECTIVE_PROJECT_ROLES.some((role) => unavailable(executed[role])))
     notes.push(
@@ -279,6 +305,7 @@ export async function runExecutionTest(
   /** O projeto inicial do bloco: o servidor confere que o gabarito é do mesmo tipo e modelo. */
   initialProject?: unknown,
   signal?: AbortSignal,
+  referenceProjects: readonly unknown[] = [],
 ): Promise<ExecutionTestOutcome> {
   const response = await fetchImpl('/api/members/project-checks/test', {
     method: 'POST',
@@ -286,6 +313,7 @@ export async function runExecutionTest(
     signal,
     body: JSON.stringify({
       project,
+      ...(referenceProjects.length ? { referenceProjects } : {}),
       ...(initialProject === undefined || initialProject === project ? {} : { initialProject }),
       checks: executionChecksOf(checks).map(({ id, rule, optional }) => ({
         id,

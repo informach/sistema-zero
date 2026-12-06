@@ -12,6 +12,7 @@ import {
   PLATFORM_ACTIONS,
   PROJECT_CHECK_HINT_MAX,
   ProjectStructureAnalysisLimitError,
+  ProjectSymbolResolutionError,
 } from '@sistemazero/core/learning'
 import { studioProTemplate } from '@sistemazero/core/studio/pro-templates'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
@@ -33,6 +34,7 @@ import {
   type ObjectiveVerdict,
   resolveSectionObjectiveProjects,
   runExecutionTest,
+  sectionObjectiveReferenceProjects,
   testResolvedSectionObjectives,
 } from '@/lib/objectives-test'
 import type { StudioAuthoringRuntimeScope } from '../studio/use-studio-authoring-runtime'
@@ -164,6 +166,10 @@ export function SectionCompletionEditor({
     () => projectCheckAuthoring(workspace ?? { allowBlocks: fallbackAllowBlocks }),
     [workspace, fallbackAllowBlocks],
   )
+  const references = useMemo(
+    () => resolveSectionObjectiveProjects(workspace, sectionId),
+    [workspace, sectionId],
+  )
   const [simulationProject, setSimulationProject] = useState<unknown>(null)
   const [simulationMessage, setSimulationMessage] = useState('')
   const simulationRequest = useRef(0)
@@ -206,32 +212,32 @@ export function SectionCompletionEditor({
           : ''
     if (mismatched || simulationProject === null) return simulationMessage
     try {
-      return evaluateStudioSectionObjectives(
-        checks,
+      const results = evaluateStudioSectionObjectives(
+        checks.filter((check) => !isExecutionRule(check.rule)),
         simulationProject,
-        typeof workspace === 'object' && workspace !== null && 'initialProject' in workspace
-          ? workspace.initialProject
-          : undefined,
-      )
-        .results.map((result, index) => {
-          const check = checks.find((c) => c.id === result.checkId)
-          const name = check?.label.trim() || `Objetivo ${index + 1}`
-          if (check && isExecutionRule(check.rule))
-            return `Roda o jogo (use "Testar agora"): ${name}`
-          return `${result.passed ? 'Cumprido' : 'Falta'}: ${name}${result.optional ? ' (extra)' : ''}`
+        references.initial,
+        undefined,
+        sectionObjectiveReferenceProjects(references),
+      ).results
+      return checks
+        .map((check, index) => {
+          const name = check.label.trim() || `Objetivo ${index + 1}`
+          if (isExecutionRule(check.rule)) return `Roda o jogo (use "Testar agora"): ${name}`
+          const result = results.find((result) => result.checkId === check.id)
+          return `${result?.passed ? 'Cumprido' : 'Falta'}: ${name}${check.optional ? ' (extra)' : ''}`
         })
         .join('\n')
     } catch (error) {
-      if (error instanceof ProjectStructureAnalysisLimitError) return error.message
+      if (
+        error instanceof ProjectStructureAnalysisLimitError ||
+        error instanceof ProjectSymbolResolutionError
+      )
+        return error.message
       throw error
     }
   })()
   // Structure updates immediately. Execution belongs to one captured part/revision/context.
   const [tested, setTested] = useState(false)
-  const references = useMemo(
-    () => resolveSectionObjectiveProjects(workspace, sectionId),
-    [workspace, sectionId],
-  )
   const executionOwner = useMemo(
     () => ({ sectionId, workspaceBlockId, references, criteriaKey, scopeKey }),
     [sectionId, workspaceBlockId, references, criteriaKey, scopeKey],
@@ -289,6 +295,7 @@ export function SectionCompletionEditor({
             fetch,
             projects.initial,
             controller.signal,
+            sectionObjectiveReferenceProjects(projects),
           )
         } catch (error) {
           if (!current()) return

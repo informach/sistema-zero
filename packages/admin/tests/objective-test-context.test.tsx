@@ -22,7 +22,7 @@ test('Testar agora cancela a parte/revisão antiga e ignora o ACK mesmo se o tra
   const root = createRoot(container)
   const realFetch = globalThis.fetch
   const calls: {
-    body: { project: { name: string } }
+    body: { project: { name: string }; referenceProjects?: { name: string }[] }
     signal: AbortSignal | null | undefined
     reply: ReturnType<typeof Promise.withResolvers<Response>>
   }[] = []
@@ -88,6 +88,10 @@ test('Testar agora cancela a parte/revisão antiga e ignora o ACK mesmo se o tra
     await act(async () => click())
     expect(calls).toHaveLength(1)
     expect(calls[0]?.body.project.name).toBe('initial')
+    expect(calls[0]?.body.referenceProjects?.map((project) => project.name)).toEqual([
+      'checkpoint',
+      'solution',
+    ])
     await act(async () => {
       sectionId = otherObjectiveSectionId
       render()

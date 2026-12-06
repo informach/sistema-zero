@@ -93,3 +93,23 @@ test('execution authoring sends only the explicitly selected private references'
   expect(outcome.results[0]?.passed).toBe(true)
   expect(sent?.referenceProjects).toEqual([entry, solution])
 })
+
+test('a pending execution cannot hide the ordinary structural result of the initial project', () => {
+  const execution: SectionJavaScriptProjectCheck = {
+    ...check,
+    id: 'run',
+    rule: {
+      type: 'behavior',
+      steps: [],
+      expect: { target: { kind: 'value', path: 'temChave' }, compare: 'equals', value: false },
+    },
+  }
+  const report = testSectionObjectives(
+    [check, execution],
+    objectiveWorkspace(objectiveProject(), memory('temChave')),
+    {},
+    objectiveSectionId,
+  )
+  expect(report.rows[0]).toMatchObject({ initial: false, solution: true })
+  expect(report.rows[1]).toMatchObject({ initial: 'pending', solution: 'pending' })
+})
