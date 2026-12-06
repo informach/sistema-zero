@@ -134,7 +134,7 @@ describe.skipIf(!databaseUrl)('Autoria da oficina no PostgreSQL real', () => {
         bytes: 10,
         acceptedBy: randomUUID(),
         acceptedAt: '2026-11-07T16:00:00.000Z',
-        termsVersion: LIVE_HOME_COPY_TERMS_VERSION,
+        termsVersion: LIVE_HOME_COPY_TERMS_VERSION as typeof LIVE_HOME_COPY_TERMS_VERSION,
       },
     ]
     await connection.db
