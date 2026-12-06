@@ -244,6 +244,39 @@ test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre
   expect(result.access.expiresAt).toBe('2027-12-02T00:00:00.000Z')
   expect(result.context?.executionWindow?.validUntil).toBe('2026-12-02T12:00:02.000Z')
 })
+test('papel da equipe na Study não transforma o perfil em prévia nem substitui a prova atual', async () => {
+  const h = setup()
+  h.request.actor.privileged = true
+  // The real issuer preserves the admin role in a Study token. It has no regular SID.
+  h.deps.preview.read = async () => {
+    throw new Error('Study não é prévia da equipe.')
+  }
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+  h.deps.recorded.read = async (context, course) => ({
+    course,
+    entitlement: EntitlementAggregate.virtualAllCourses(h.accountId, new Date(h.base), 'kids'),
+    teamAccess: { accountId: h.accountId, role: 'admin', userVersion: 1 },
+    accessReason: 'staff',
+    curriculum: undefined,
+    context,
+    checkedAt: new Date(h.base).toISOString(),
+    validUntil: new Date(h.base + 1000).toISOString(),
+    assertCurrent: () => h.base,
+  })
+  const result = await h.service().course(h.request, { kind: 'slug', slug: 'curso' })
+  expect(result.mode).toBe('study')
+  expect(result.context).toMatchObject({
+    kind: 'learner_profile',
+    scope: { identity: { profileId: h.profileId } },
+  })
+  expect(result.commerceAccessSource).toBeNull()
+  expect(result.access.expiresAt).toBeNull()
+  expect(result.window.validUntil).toBe(new Date(h.base + 1000).toISOString())
+  expect(h.legacyCalls()).toBe(0)
+})
+
 test('Journey não abre oficina ao vivo e assento não substitui grant positivo', async () => {
   const h = setup()
   h.course.modality = 'live'
