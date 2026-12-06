@@ -603,3 +603,84 @@ describe('E6: as vagas e as licenças da escola no Members', () => {
     ).toBe(502)
   })
 })
+
+describe('C4: o mural da escola pela borda (o hub e o Members)', () => {
+  const POST_ID = '44444444-4444-4444-8444-444444444444'
+  const PROFILE = '55555555-5555-4555-8555-555555555555'
+  const LESSON = '66666666-6666-4666-8666-666666666666'
+  const BLOCK = '77777777-7777-4777-8777-777777777777'
+  const FP = `v2:${'a'.repeat(64)}`
+
+  test('cada operação vai ao seu caminho exato, assinada pelo consumidor institutions', async () => {
+    const { client, pedidos } = cliente(async () => Response.json({}, { status: 200 }))
+    await client.submitSchoolWall({
+      institutionId: INSTITUTION,
+      profileId: PROFILE,
+      classId: USER,
+      lessonId: LESSON,
+      blockId: BLOCK,
+      revision: 2,
+      contentFingerprint: FP,
+      title: 'O farol que pisca',
+      requestId: POST_ID,
+    })
+    await client.querySchoolWall({
+      institutionId: INSTITUTION,
+      authors: [PROFILE],
+      statuses: ['aprovado'],
+      limit: 24,
+    })
+    await client.decideSchoolWall({
+      institutionId: INSTITUTION,
+      postId: POST_ID,
+      authors: [PROFILE],
+      decision: 'aprovar',
+      revision: 2,
+      contentFingerprint: FP,
+      reason: null,
+      actor: { accountId: USER, role: 'professor' },
+    })
+    await client.withdrawSchoolWall({
+      institutionId: INSTITUTION,
+      postId: POST_ID,
+      profileId: PROFILE,
+    })
+    await client.schoolWallSources({
+      items: [{ profileId: PROFILE, lessonId: LESSON, blockId: BLOCK }],
+    })
+    await client.schoolWallDownload({
+      profileId: PROFILE,
+      lessonId: LESSON,
+      blockId: BLOCK,
+      revision: 2,
+      contentFingerprint: FP,
+    })
+    expect(pedidos.map((p) => new URL(p.url).pathname)).toEqual([
+      '/hub/internal/school-wall/submit',
+      '/hub/internal/school-wall/query',
+      '/hub/internal/school-wall/decide',
+      '/hub/internal/school-wall/withdraw',
+      '/members/internal/school-wall/sources',
+      '/members/internal/school-wall/download',
+    ])
+    for (const pedido of pedidos) {
+      expect(pedido.headers['x-consumer-id']).toBe('institutions')
+      expect(assinaturaValida(pedido)).toBe(true)
+    }
+    expect(JSON.parse(pedidos[2]?.body ?? '{}')).toMatchObject({
+      decision: 'aprovar',
+      actor: { accountId: USER, role: 'professor' },
+    })
+    const nulo = createNullInstitutionsGateway()
+    expect(
+      (
+        await nulo.querySchoolWall({
+          institutionId: INSTITUTION,
+          authors: [],
+          statuses: ['aprovado'],
+          limit: 1,
+        })
+      ).status,
+    ).toBe(502)
+  })
+})

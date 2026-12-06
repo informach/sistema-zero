@@ -5,6 +5,7 @@ import {
   SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
   schoolLicensesGatewayRoutes,
 } from './school-licenses-routes'
+import { SCHOOL_WALL_CONSUMER_ROUTE_IDS, schoolWallGatewayRoutes } from './school-wall-routes'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
 type Consumer = NonNullable<GatewayConfigInput['consumers']>[number]
@@ -60,6 +61,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   // Revisão do lote F: a guarda de agora de quem acompanha o perfil (a escola do filho e a correção
   // depois do bilhete), a mesma consulta do Members e do resgate no Auth.
   'auth-internal-guardian-authorization',
+  // C4: o mural da escola (o envio e a decisão no hub; a fonte do jogo no Members).
+  ...SCHOOL_WALL_CONSUMER_ROUTE_IDS,
 ] as const
 
 /**
@@ -1295,6 +1298,12 @@ export function institutionsGateway(opts: {
       // E6: as vagas e as licenças no Members (HMAC do `institutions`) e a aula da Jornada no
       // tablet da escola (sessão do crachá). Só existem com o serviço das escolas.
       ...schoolLicensesGatewayRoutes(opts.membersTransforms ?? []),
+      // C4: o mural da escola (o aluno no tablet, a equipe no app Escola, o hub e o Members).
+      ...schoolWallGatewayRoutes({
+        transforms: opts.transforms,
+        hubTransforms: opts.hubTransforms ?? [],
+        membersTransforms: opts.membersTransforms ?? [],
+      }),
     ],
   }
 }
