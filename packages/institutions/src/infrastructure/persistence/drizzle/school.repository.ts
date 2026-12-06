@@ -37,6 +37,7 @@ import {
   type NewSchoolClass,
   type NewSchoolYear,
   type NewWorkshopOffering,
+  type NewWorkshopSchedule,
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
@@ -54,6 +55,7 @@ import {
   type SchoolYearRecord,
   type WorkshopOfferingChange,
   type WorkshopOfferingRecord,
+  type WorkshopScheduleRecord,
 } from '../../../domain/school'
 import type {
   ClassEnrollmentPatch,
@@ -86,6 +88,7 @@ import {
   invitations,
   schoolYears,
   workshopOfferings,
+  workshopSchedules,
 } from './schema'
 import * as students from './school-students.repository'
 import { type Transaction, withInstitution, withStaff } from './tenant'
@@ -140,6 +143,26 @@ export async function withConflicts<T>(work: () => Promise<T>): Promise<T> {
 
 function iso(value: Date | null): string | null {
   return value ? value.toISOString() : null
+}
+
+function scheduleRecord(row: typeof workshopSchedules.$inferSelect): WorkshopScheduleRecord {
+  return {
+    id: row.id,
+    offeringId: row.offeringId,
+    offeringVersion: row.offeringVersion,
+    offeringTitle: row.offeringTitle,
+    format: row.format,
+    classId: row.classId,
+    conductorUserIds: [...row.conductorUserIds],
+    encounters: row.encounters.map((encounter) => ({ ...encounter })),
+    status: row.status,
+    version: row.version,
+    previousId: row.previousId,
+    replacedById: row.replacedById,
+    createdBy: row.createdBy,
+    createdAt: row.createdAt.toISOString(),
+    cancelledAt: iso(row.cancelledAt),
+  }
 }
 
 function offeringRecord(row: typeof workshopOfferings.$inferSelect): WorkshopOfferingRecord {
@@ -1110,6 +1133,72 @@ export class DrizzleSchoolTx implements SchoolTenantTx {
       .where(and(eq(workshopOfferings.id, id), eq(workshopOfferings.version, version)))
       .returning()
     return row ? offeringRecord(row) : null
+  }
+
+  async lockSchedules(): Promise<void> {
+    await this.tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`institutions:workshop-schedules:${this.institutionId}`}, 0))`,
+    )
+  }
+
+  async schedules(): Promise<WorkshopScheduleRecord[]> {
+    const rows = await this.tx
+      .select()
+      .from(workshopSchedules)
+      .orderBy(desc(workshopSchedules.createdAt), desc(workshopSchedules.id))
+    return rows.map(scheduleRecord)
+  }
+
+  async findSchedule(id: string): Promise<WorkshopScheduleRecord | null> {
+    const [row] = await this.tx
+      .select()
+      .from(workshopSchedules)
+      .where(eq(workshopSchedules.id, id))
+      .limit(1)
+    return row ? scheduleRecord(row) : null
+  }
+
+  async createSchedule(input: NewWorkshopSchedule): Promise<WorkshopScheduleRecord> {
+    const starts = input.encounters.map((encounter) => Date.parse(encounter.startsAt))
+    const ends = input.encounters.map((encounter) => Date.parse(encounter.endsAt))
+    const [row] = await this.tx
+      .insert(workshopSchedules)
+      .values({
+        institutionId: this.institutionId,
+        offeringId: input.offeringId,
+        offeringVersion: input.offeringVersion,
+        offeringTitle: input.offeringTitle,
+        format: input.format,
+        classId: input.classId,
+        conductorUserIds: [...input.conductorUserIds],
+        encounters: input.encounters.map((encounter) => ({ ...encounter })),
+        startsAt: new Date(Math.min(...starts)),
+        endsAt: new Date(Math.max(...ends)),
+        version: input.version,
+        previousId: input.previousId,
+        createdBy: input.createdBy,
+      })
+      .returning()
+    if (!row) throw new Error('workshop_schedules: insert sem linha')
+    return scheduleRecord(row)
+  }
+
+  async markRescheduled(id: string, replacedById: string): Promise<boolean> {
+    const rows = await this.tx
+      .update(workshopSchedules)
+      .set({ status: 'reagendada', replacedById })
+      .where(and(eq(workshopSchedules.id, id), eq(workshopSchedules.status, 'agendada')))
+      .returning({ id: workshopSchedules.id })
+    return rows.length === 1
+  }
+
+  async cancelSchedule(id: string, by: string, at: Date): Promise<WorkshopScheduleRecord | null> {
+    const [row] = await this.tx
+      .update(workshopSchedules)
+      .set({ status: 'cancelada', cancelledAt: at, cancelledBy: by })
+      .where(and(eq(workshopSchedules.id, id), eq(workshopSchedules.status, 'agendada')))
+      .returning()
+    return row ? scheduleRecord(row) : null
   }
 
   async revokeDelegation(

@@ -1307,6 +1307,36 @@ describe('Instituições no gateway', () => {
     expect(
       registry.resolve('DELETE', `${espaco}/workshop-offerings/${OFERTA}`, 'v1'),
     ).toBeUndefined()
+    // E-4: a agenda no espaço; nunca apagada.
+    for (const [metodo, caminho, id, corpo] of [
+      ['GET', `${espaco}/workshop-schedules`, 'institutions-space-school-workshop-schedules', null],
+      [
+        'POST',
+        `${espaco}/workshop-schedules`,
+        'institutions-space-school-workshop-schedule-create',
+        16 * 1024,
+      ],
+      [
+        'POST',
+        `${espaco}/workshop-schedules/${OFERTA}/reschedule`,
+        'institutions-space-school-workshop-schedule-reschedule',
+        16 * 1024,
+      ],
+      [
+        'POST',
+        `${espaco}/workshop-schedules/${OFERTA}/cancel`,
+        'institutions-space-school-workshop-schedule-cancel',
+        4096,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, id: rota?.id }).toEqual({ caminho, id })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      if (corpo !== null) expect(rota?.maxBodyBytes).toBe(corpo)
+    }
+    expect(
+      registry.resolve('DELETE', `${espaco}/workshop-schedules/${OFERTA}`, 'v1'),
+    ).toBeUndefined()
     for (const [caminho, id] of [
       [
         '/members/internal/school-content/workshop-courses',

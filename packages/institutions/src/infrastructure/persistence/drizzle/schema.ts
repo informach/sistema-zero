@@ -62,6 +62,7 @@ import {
   SCHOOL_WORKSHOP_OFFERING_LOGISTICS_MAX,
   SCHOOL_WORKSHOP_OFFERING_STATUSES,
   SCHOOL_WORKSHOP_OFFERING_TITLE_MAX,
+  SCHOOL_WORKSHOP_SCHEDULE_STATUSES,
   SCHOOL_YEAR_STATUSES,
   SCHOOL_ZAPPY_RULES,
   type SchoolActivityAudience,
@@ -81,9 +82,11 @@ import {
   type SchoolModule,
   type SchoolRegistrationStatus,
   type SchoolWorkshopAction,
+  type SchoolWorkshopEncounter,
   type SchoolWorkshopFormat,
   type SchoolWorkshopLimits,
   type SchoolWorkshopOfferingStatus,
+  type SchoolWorkshopScheduleStatus,
   type SchoolYearStatus,
   type SchoolZappyRule,
 } from '@sistemazero/core/institutions'
@@ -1050,6 +1053,8 @@ export const workshopOfferings = institutionsSchema.table(
   },
   (t) => [
     index('workshop_offerings_institution_idx').on(t.institutionId, t.status),
+    // A agenda (E-4) aponta a oferta DA MESMA escola.
+    uniqueIndex('workshop_offerings_institution_uq').on(t.id, t.institutionId),
     check(
       'workshop_offerings_format_check',
       sql`${t.format} in (${sqlList(SCHOOL_WORKSHOP_FORMATS)})`,
@@ -1064,6 +1069,75 @@ export const workshopOfferings = institutionsSchema.table(
     ),
     check('workshop_offerings_version_check', sql`${t.version} >= 1`),
     check('workshop_offerings_title_check', sql`length(btrim(${t.title})) >= 3`),
+  ],
+)
+
+/**
+ * A agenda das oficinas da escola (oficinas da escola E-4, régua no Core,
+ * `school-workshop-schedules.ts`): a oferta na versão agendada, a turma, quem conduz e um encontro
+ * por aula. A reserva (teto de salas, turma e pessoas) é conferida pelo serviço sob a trava da
+ * escola. Reagendar cria uma linha nova (`previous_id`) e marca a anterior `reagendada`
+ * (`replaced_by_id`); cancelar marca `cancelada`. Nunca é apagada. `starts_at`/`ends_at` são o
+ * primeiro começo e o último fim, para a busca do choque.
+ */
+export const workshopSchedules = institutionsSchema.table(
+  'workshop_schedules',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    offeringId: uuid().notNull(),
+    offeringVersion: integer().notNull(),
+    offeringTitle: varchar({ length: SCHOOL_WORKSHOP_OFFERING_TITLE_MAX }).notNull(),
+    format: text().$type<SchoolWorkshopFormat>().notNull(),
+    classId: uuid().notNull(),
+    conductorUserIds: jsonb().$type<string[]>().notNull(),
+    encounters: jsonb().$type<SchoolWorkshopEncounter[]>().notNull(),
+    startsAt: timestamp({ withTimezone: true }).notNull(),
+    endsAt: timestamp({ withTimezone: true }).notNull(),
+    status: text().$type<SchoolWorkshopScheduleStatus>().notNull().default('agendada'),
+    version: integer().notNull().default(1),
+    previousId: uuid(),
+    replacedById: uuid(),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    cancelledAt: timestamp({ withTimezone: true }),
+    cancelledBy: uuid(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'workshop_schedules_offering_fk',
+      columns: [t.offeringId, t.institutionId],
+      foreignColumns: [workshopOfferings.id, workshopOfferings.institutionId],
+    }),
+    foreignKey({
+      name: 'workshop_schedules_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }),
+    index('workshop_schedules_period_idx').on(t.institutionId, t.status, t.startsAt, t.endsAt),
+    check(
+      'workshop_schedules_status_check',
+      sql`${t.status} in (${sqlList(SCHOOL_WORKSHOP_SCHEDULE_STATUSES)})`,
+    ),
+    check(
+      'workshop_schedules_format_check',
+      sql`${t.format} in (${sqlList(SCHOOL_WORKSHOP_FORMATS)})`,
+    ),
+    check(
+      'workshop_schedules_lists_check',
+      sql`jsonb_typeof(${t.conductorUserIds}) = 'array' and jsonb_array_length(${t.conductorUserIds}) between 1 and 4 and jsonb_typeof(${t.encounters}) = 'array' and jsonb_array_length(${t.encounters}) between 1 and ${sql.raw(String(SCHOOL_WORKSHOP_MAX_LESSONS))}`,
+    ),
+    check('workshop_schedules_period_check', sql`${t.endsAt} > ${t.startsAt}`),
+    check('workshop_schedules_version_check', sql`${t.version} >= 1`),
+    // Reagendada aponta a nova; cancelada tem quando e quem.
+    check(
+      'workshop_schedules_replaced_check',
+      sql`(${t.status} = 'reagendada') = (${t.replacedById} is not null)`,
+    ),
+    check(
+      'workshop_schedules_cancelled_check',
+      sql`(${t.status} = 'cancelada') = (${t.cancelledAt} is not null and ${t.cancelledBy} is not null)`,
+    ),
   ],
 )
 
@@ -1618,6 +1692,7 @@ export const schema = {
   contractModules,
   educatorDelegations,
   workshopOfferings,
+  workshopSchedules,
   charges,
   implantationSteps,
   importBatches,

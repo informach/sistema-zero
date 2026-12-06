@@ -13,6 +13,9 @@ const offeringParams = t.Object({ institutionId: uuid, offeringId: uuid })
 // A régua da oferta é do Core: um campo a mais (blocos, partes) chega até ela e vira a frase.
 const offeringBody = t.Record(t.String({ maxLength: 40 }), t.Unknown(), { maxProperties: 10 })
 const archiveBody = t.Object({ version: t.Integer({ minimum: 1 }) })
+const scheduleParams = t.Object({ institutionId: uuid, scheduleId: uuid })
+// A agenda inteira é conferida pelo Core (até 24 encontros): aqui só que é um objeto pequeno.
+const scheduleBody = t.Record(t.String({ maxLength: 40 }), t.Unknown(), { maxProperties: 8 })
 const authorityBody = t.Object({
   institutionId: uuid,
   userId: uuid,
@@ -35,6 +38,10 @@ const authorityBody = t.Object({
  *   formatos do contrato), `GET|POST /workshop-offerings`, `PATCH /workshop-offerings/:offeringId`
  *   (na versão vista) e `POST …/:offeringId/archive` `{version}`. Gestão, coordenação ou quem tem a
  *   delegação `select_content`. A oferta recusa blocos e partes: o conteúdo é o publicado.
+ * - E-4: `GET|POST /workshop-schedules`, `POST /workshop-schedules/:scheduleId/reschedule` (uma
+ *   agenda nova; a anterior fica `reagendada`) e `…/cancel` `{version}`. Gestão, coordenação ou a
+ *   delegação `schedule` na turma; quem conduz precisa da delegação `conduct`. A reserva (salas,
+ *   turma e pessoas) vence uma de cada vez sob a trava da escola.
  *
  * Fora do espaço: `POST /institutions/internal/school-workshops/authority` (só o consumidor HMAC
  * `members`): a autoridade atual de uma pessoa numa oficina da escola, sempre 200 com sim ou não.
@@ -131,6 +138,54 @@ export function schoolWorkshopsRoutes(deps: {
         )
       },
       { params: offeringParams, body: archiveBody },
+    )
+    // ── E-4: a agenda e a reserva ─────────────────────────────────────────────────────────
+    .get(
+      '/:institutionId/school/workshop-schedules',
+      ({ params, headers }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        return deps.workshops.schedules(institutionId, schoolActor(headers, institutionId))
+      },
+      { params: spaceParams },
+    )
+    .post(
+      '/:institutionId/school/workshop-schedules',
+      async ({ params, headers, body, set }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        const actor = schoolActor(headers, institutionId, { write: true })
+        const result = await deps.workshops.createSchedule(institutionId, body, actor)
+        set.status = 201
+        return result
+      },
+      { params: spaceParams, body: scheduleBody },
+    )
+    .post(
+      '/:institutionId/school/workshop-schedules/:scheduleId/reschedule',
+      ({ params, headers, body }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        const actor = schoolActor(headers, institutionId, { write: true })
+        return deps.workshops.reschedule(
+          institutionId,
+          params.scheduleId.toLowerCase(),
+          body,
+          actor,
+        )
+      },
+      { params: scheduleParams, body: scheduleBody },
+    )
+    .post(
+      '/:institutionId/school/workshop-schedules/:scheduleId/cancel',
+      ({ params, headers, body }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        const actor = schoolActor(headers, institutionId, { write: true })
+        return deps.workshops.cancelSchedule(
+          institutionId,
+          params.scheduleId.toLowerCase(),
+          body.version,
+          actor,
+        )
+      },
+      { params: scheduleParams, body: archiveBody },
     )
   const internal = new Elysia({ prefix: '/institutions/internal/school-workshops' })
     .onTransform(({ headers, set }) => {

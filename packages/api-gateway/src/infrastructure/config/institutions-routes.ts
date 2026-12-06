@@ -841,6 +841,34 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/workshop-offerings/:offeringId/archive`,
       },
+      // ── A agenda das oficinas (oficinas E-4) ──────────────────────────────────────────────
+      // Até 24 encontros no corpo; a reserva corre sob a trava da escola (sem chamada fora).
+      {
+        ...espaco,
+        id: 'institutions-space-school-workshop-schedules',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/workshop-schedules`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-schedule-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-schedules`,
+        maxBodyBytes: 16 * 1024,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-schedule-reschedule',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-schedules/:scheduleId/reschedule`,
+        maxBodyBytes: 16 * 1024,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-schedule-cancel',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-schedules/:scheduleId/cancel`,
+      },
       // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
       // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e
       // lê a escola inteira para decidir cada linha.

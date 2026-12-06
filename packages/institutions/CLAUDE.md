@@ -46,7 +46,21 @@ tabela à parte). O módulo não empresta licença: cada aluno precisa da própr
   roda SEMPRE fora da transação. Rotas: `GET …/school/workshop-courses`,
   `GET|POST …/school/workshop-offerings`, `PATCH …/:offeringId`, `POST …/:offeringId/archive`.
   **Ainda não:** atividade da biblioteca como conteúdo de oficina (a turma ao vivo é de curso).
-- **Ainda não feito (E-4 em diante):** agenda com reserva,
+- **E-4, a agenda e a reserva (06/12/2026):** régua no Core (`school-workshop-schedules.ts`): um
+  encontro por aula do recorte, na ordem, de 1 min a 4 h, no futuro, dentro do contrato e do período
+  das Oficinas (dia de São Paulo), 1 a 4 pessoas conduzindo. Banco: `0030` (índice único
+  `workshop_offerings (id, institution_id)`, gerado À PARTE: no mesmo arquivo o drizzle-kit criava a
+  FK antes do índice), `0031_e4_workshop_schedules` (gerada; FKs compostas da oferta e da turma da
+  mesma escola) e `0032_…_rls` (custom: o espaço muda só a situação). O serviço confere quem agenda
+  (gestão, coordenação ou a delegação `schedule` na turma), a turma ativa com a lotação dentro do
+  teto do formato e a delegação `conduct` de cada pessoa até o dia do último encontro; sob a trava
+  `lockSchedules`, o choque (`schoolWorkshopScheduleClash`: a mesma turma, a mesma pessoa, o teto de
+  salas simultâneas) tem um vencedor. Reagendar cria uma linha nova (`previous_id`, versão + 1) e
+  marca a anterior `reagendada`; cancelar marca `cancelada`; nunca apaga. Rotas:
+  `GET|POST …/school/workshop-schedules`, `POST …/:scheduleId/reschedule` e `/cancel`.
+  **Ainda não:** o choque com outra escola ou com as oficinas oficiais (a mesma pessoa em dois
+  lugares) é do Members, no E-5; o aviso às famílias e o ICS também.
+- **Ainda não feito (E-5 em diante):**
   a turma da escola no Members, condução por formato, projetos e ajuda pelo contexto, gravação, telas
   do app Escola e carga de 40 alunos.
 

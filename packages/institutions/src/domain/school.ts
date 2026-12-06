@@ -22,9 +22,11 @@ import {
   type SchoolModule,
   type SchoolStaffRole,
   type SchoolWorkshopAction,
+  type SchoolWorkshopEncounter,
   type SchoolWorkshopFormat,
   type SchoolWorkshopLimits,
   type SchoolWorkshopOfferingStatus,
+  type SchoolWorkshopScheduleStatus,
   type SchoolYearStatus,
   type SchoolYearView,
   type SchoolZappyRule,
@@ -491,6 +493,30 @@ export interface NewWorkshopOffering {
   createdBy: string
 }
 
+/** Oficinas da escola E-4: a agenda gravada (régua no Core). */
+export interface WorkshopScheduleRecord {
+  id: string
+  offeringId: string
+  offeringVersion: number
+  offeringTitle: string
+  format: SchoolWorkshopFormat
+  classId: string
+  conductorUserIds: string[]
+  encounters: SchoolWorkshopEncounter[]
+  status: SchoolWorkshopScheduleStatus
+  version: number
+  previousId: string | null
+  replacedById: string | null
+  createdBy: string
+  createdAt: string
+  cancelledAt: string | null
+}
+
+export type NewWorkshopSchedule = Omit<
+  WorkshopScheduleRecord,
+  'id' | 'status' | 'replacedById' | 'createdAt' | 'cancelledAt'
+>
+
 export interface WorkshopOfferingChange {
   format?: SchoolWorkshopFormat
   title?: string
@@ -557,6 +583,16 @@ export interface SchoolTenantTx extends SchoolStudentsTx {
     version: number,
     change: WorkshopOfferingChange,
   ): Promise<WorkshopOfferingRecord | null>
+  /** E-4: trava a agenda da escola até o fim da transação (uma reserva vence de cada vez). */
+  lockSchedules(): Promise<void>
+  /** As agendas da escola, das mais novas às mais antigas (com as reagendadas e canceladas). */
+  schedules(): Promise<WorkshopScheduleRecord[]>
+  findSchedule(id: string): Promise<WorkshopScheduleRecord | null>
+  createSchedule(input: NewWorkshopSchedule): Promise<WorkshopScheduleRecord>
+  /** Marca a agenda em vigor como reagendada para a nova (`false` quando já não estava em vigor). */
+  markRescheduled(id: string, replacedById: string): Promise<boolean>
+  /** Cancela a agenda em vigor (`null` quando não estava em vigor). */
+  cancelSchedule(id: string, by: string, at: Date): Promise<WorkshopScheduleRecord | null>
 }
 
 export type SchoolRun<T> = { ok: true; value: T } | { ok: false }

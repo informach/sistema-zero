@@ -144,6 +144,11 @@ async function montar(opcoes: { oficinas?: boolean } = {}) {
     { schoolYearId: ano.id, name: '5º ano B', grade: 'ef5', shift: 'tarde', capacity: 30 },
     gestora,
   )
+  const sexto = await schools.createClass(
+    A,
+    { schoolYearId: ano.id, name: '6º ano A', grade: 'ef6', shift: 'tarde', capacity: 30 },
+    gestora,
+  )
   const contrato = await admin.createContract(
     A,
     { seats: 20, startsOn: '2027-02-01', endsOn: '2027-12-31' },
@@ -157,7 +162,7 @@ async function montar(opcoes: { oficinas?: boolean } = {}) {
       EQUIPE,
     )
   await admin.activate(A, contrato.id, EQUIPE)
-  return { server, store, relogio, membros, A, B, quinto: quinto.id }
+  return { server, store, relogio, membros, A, B, quinto: quinto.id, sexto: sexto.id }
 }
 
 type Server = Awaited<ReturnType<typeof montar>>['server']
@@ -499,5 +504,189 @@ describe('E-2: a delegação de educador das oficinas da escola', () => {
       format: 'classroom',
     })
     expect(online.status).toBe(201)
+  })
+
+  test('E-4: agendar reserva sala, turma e quem conduz; o choque tem um vencedor', async () => {
+    const { server, A, quinto, sexto } = await montar()
+    const espaco = `/institutions/space/${A}/school`
+    const gestao = espaco_(RENATA, A, 'gestao')
+    const oferta = await call(server, 'POST', `${espaco}/workshop-offerings`, gestao, {
+      courseId: CURSO,
+      format: 'onsite',
+      title: 'Jogos do 5º ano',
+      logistics: '',
+      lessonIds: [AULA(1), AULA(2)],
+    })
+    const { id: offeringId, version: offeringVersion } = oferta.body?.offering as {
+      id: string
+      version: number
+    }
+    const encontros = (dia: number, hora = 13) => [
+      {
+        lessonId: AULA(1),
+        startsAt: `2027-03-${dia}T${hora}:00:00-03:00`,
+        endsAt: `2027-03-${dia}T${hora + 1}:00:00-03:00`,
+      },
+      {
+        lessonId: AULA(2),
+        startsAt: `2027-03-${dia + 7}T${hora}:00:00-03:00`,
+        endsAt: `2027-03-${dia + 7}T${hora + 1}:00:00-03:00`,
+      },
+    ]
+    const agenda = (extra: Record<string, unknown> = {}) => ({
+      offeringId,
+      offeringVersion,
+      classId: quinto,
+      conductorUserIds: [PAULA],
+      encounters: encontros(10),
+      ...extra,
+    })
+    // Sem a delegação de conduzir, ninguém conduz.
+    const semDelegacao = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules`,
+      gestao,
+      agenda(),
+    )
+    expect([semDelegacao.status, mensagem(semDelegacao)]).toEqual([
+      400,
+      'Quem conduz precisa da delegação para conduzir esta turma neste formato até o último encontro.',
+    ])
+    for (const userId of [PAULA, BETO])
+      await call(
+        server,
+        'POST',
+        `${espaco}/educator-delegations`,
+        gestao,
+        delegacao(userId, { actions: ['conduct'], formats: ['onsite'] }),
+      )
+    const criada = await call(server, 'POST', `${espaco}/workshop-schedules`, gestao, agenda())
+    expect(criada.status).toBe(201)
+    expect(criada.body?.schedule).toMatchObject({
+      offeringTitle: 'Jogos do 5º ano',
+      format: 'onsite',
+      status: 'agendada',
+      version: 1,
+    })
+    const id = (criada.body?.schedule as { id: string }).id
+    // A mesma turma, a mesma pessoa e a única sala no mesmo horário: recusados.
+    const mesmaTurma = await call(server, 'POST', `${espaco}/workshop-schedules`, gestao, {
+      ...agenda({ conductorUserIds: [BETO] }),
+      encounters: encontros(10, 13),
+    })
+    expect([mesmaTurma.status, mensagem(mesmaTurma)]).toEqual([
+      409,
+      'Esta turma já tem uma oficina neste horário.',
+    ])
+    const sala = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules`,
+      gestao,
+      agenda({ classId: sexto, conductorUserIds: [BETO] }),
+    )
+    expect([sala.status, mensagem(sala)]).toEqual([
+      409,
+      'O contrato tem uma sala por vez, e ela já está reservada neste horário.',
+    ])
+    // Em outro horário, cabe.
+    const outra = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules`,
+      gestao,
+      agenda({ classId: sexto, conductorUserIds: [BETO], encounters: encontros(10, 15) }),
+    )
+    expect(outra.status).toBe(201)
+    // Reagendar: uma agenda nova; a anterior fica reagendada, apontando a nova.
+    const reagendada = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules/${id}/reschedule`,
+      gestao,
+      { version: 1, conductorUserIds: [PAULA], encounters: encontros(11) },
+    )
+    expect(reagendada.status).toBe(200)
+    const nova = reagendada.body?.schedule as { id: string; previousId: string; version: number }
+    expect([nova.previousId, nova.version]).toEqual([id, 2])
+    const lista = await call(server, 'GET', `${espaco}/workshop-schedules`, gestao)
+    const anterior = (
+      lista.body?.schedules as { id: string; status: string; replacedById: string }[]
+    ).find((item) => item.id === id)
+    expect(anterior).toMatchObject({ status: 'reagendada', replacedById: nova.id })
+    // A versão velha não muda mais nada; cancelar a nova vale uma vez.
+    expect(
+      (
+        await call(server, 'POST', `${espaco}/workshop-schedules/${id}/reschedule`, gestao, {
+          version: 1,
+          conductorUserIds: [PAULA],
+          encounters: encontros(12),
+        })
+      ).status,
+    ).toBe(409)
+    const cancelada = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules/${nova.id}/cancel`,
+      gestao,
+      { version: 2 },
+    )
+    expect(cancelada.body?.schedule).toMatchObject({ status: 'cancelada' })
+    expect(
+      (
+        await call(server, 'POST', `${espaco}/workshop-schedules/${nova.id}/cancel`, gestao, {
+          version: 2,
+        })
+      ).status,
+    ).toBe(409)
+  })
+
+  test('E-4: o professor agenda só com a delegação de agendar na turma; quem conduz vê as suas', async () => {
+    const { server, A, quinto } = await montar()
+    const espaco = `/institutions/space/${A}/school`
+    const gestao = espaco_(RENATA, A, 'gestao')
+    const professora = espaco_(PAULA, A, 'professor')
+    const oferta = await call(server, 'POST', `${espaco}/workshop-offerings`, gestao, {
+      courseId: CURSO,
+      format: 'onsite',
+      title: 'Jogos do 5º ano',
+      logistics: '',
+      lessonIds: [AULA(1)],
+    })
+    const { id: offeringId } = oferta.body?.offering as { id: string }
+    const agenda = {
+      offeringId,
+      offeringVersion: 1,
+      classId: quinto,
+      conductorUserIds: [PAULA],
+      encounters: [
+        {
+          lessonId: AULA(1),
+          startsAt: '2027-03-10T13:00:00-03:00',
+          endsAt: '2027-03-10T14:00:00-03:00',
+        },
+      ],
+    }
+    await call(
+      server,
+      'POST',
+      `${espaco}/educator-delegations`,
+      gestao,
+      delegacao(PAULA, { actions: ['conduct'], formats: ['onsite'] }),
+    )
+    expect(
+      (await call(server, 'POST', `${espaco}/workshop-schedules`, professora, agenda)).status,
+    ).toBe(403)
+    // Quem só conduz vê as agendas em que conduz.
+    expect(
+      (await call(server, 'POST', `${espaco}/workshop-schedules`, gestao, agenda)).status,
+    ).toBe(201)
+    const vista = await call(server, 'GET', `${espaco}/workshop-schedules`, professora)
+    expect((vista.body?.schedules as unknown[]).length).toBe(1)
+    expect(
+      (await call(server, 'GET', `${espaco}/workshop-schedules`, espaco_(BETO, A, 'professor')))
+        .body?.schedules,
+    ).toEqual([])
   })
 })

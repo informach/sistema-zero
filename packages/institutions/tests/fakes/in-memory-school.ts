@@ -25,6 +25,7 @@ import {
   type NewSchoolClass,
   type NewSchoolYear,
   type NewWorkshopOffering,
+  type NewWorkshopSchedule,
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
@@ -42,6 +43,7 @@ import {
   type SchoolYearRecord,
   type WorkshopOfferingChange,
   type WorkshopOfferingRecord,
+  type WorkshopScheduleRecord,
 } from '../../src/domain/school'
 import {
   type ClassEnrollmentPatch,
@@ -72,6 +74,7 @@ type StoredEnrollment = ClassEnrollmentRecord & { institutionId: string }
 type StoredBatch = ImportBatchRecord & { institutionId: string }
 type StoredDelegation = EducatorDelegationRecord & { institutionId: string }
 type StoredOffering = WorkshopOfferingRecord & { institutionId: string }
+type StoredSchedule = WorkshopScheduleRecord & { institutionId: string }
 
 interface SchoolState {
   years: StoredYear[]
@@ -88,6 +91,8 @@ interface SchoolState {
   delegations: StoredDelegation[]
   /** E-3 das oficinas: as ofertas (com as arquivadas). */
   offerings: StoredOffering[]
+  /** E-4 das oficinas: as agendas (com as reagendadas e canceladas). */
+  schedules: StoredSchedule[]
 }
 
 function conflict(constraint: string): SchoolConflictError {
@@ -115,6 +120,7 @@ export class InMemorySchoolWorld {
     batches: [],
     delegations: [],
     offerings: [],
+    schedules: [],
   }
   /**
    * Matrículas ativas A MAIS por escola, somadas às de verdade (os testes do E2, de antes da
@@ -577,6 +583,62 @@ class InMemorySchoolTx implements SchoolTenantTx {
       version: row.version + 1,
       updatedAt: new Date().toISOString(),
     })
+    const { institutionId: _, ...record } = row
+    return structuredClone(record)
+  }
+
+  async lockSchedules(): Promise<void> {}
+
+  async schedules(): Promise<WorkshopScheduleRecord[]> {
+    return this.s.schedules
+      .filter((row) => row.institutionId === this.institutionId)
+      .map(({ institutionId: _, ...record }) => structuredClone(record))
+      .reverse()
+  }
+
+  async findSchedule(id: string): Promise<WorkshopScheduleRecord | null> {
+    const row = this.s.schedules.find((s) => s.institutionId === this.institutionId && s.id === id)
+    if (!row) return null
+    const { institutionId: _, ...record } = row
+    return structuredClone(record)
+  }
+
+  async createSchedule(input: NewWorkshopSchedule): Promise<WorkshopScheduleRecord> {
+    // As FKs compostas: a oferta e a turma DA MESMA escola.
+    if (
+      !this.s.offerings.some(
+        (o) => o.institutionId === this.institutionId && o.id === input.offeringId,
+      ) ||
+      !this.s.classes.some((c) => c.institutionId === this.institutionId && c.id === input.classId)
+    )
+      throw new Error('workshop_schedules: oferta ou turma de outra escola')
+    const record: WorkshopScheduleRecord = {
+      ...structuredClone(input),
+      id: crypto.randomUUID(),
+      status: 'agendada',
+      replacedById: null,
+      createdAt: new Date().toISOString(),
+      cancelledAt: null,
+    }
+    this.s.schedules.push({ ...record, institutionId: this.institutionId })
+    return structuredClone(record)
+  }
+
+  async markRescheduled(id: string, replacedById: string): Promise<boolean> {
+    const row = this.s.schedules.find(
+      (s) => s.institutionId === this.institutionId && s.id === id && s.status === 'agendada',
+    )
+    if (!row) return false
+    Object.assign(row, { status: 'reagendada', replacedById })
+    return true
+  }
+
+  async cancelSchedule(id: string, _by: string, at: Date): Promise<WorkshopScheduleRecord | null> {
+    const row = this.s.schedules.find(
+      (s) => s.institutionId === this.institutionId && s.id === id && s.status === 'agendada',
+    )
+    if (!row) return null
+    Object.assign(row, { status: 'cancelada', cancelledAt: at.toISOString() })
     const { institutionId: _, ...record } = row
     return structuredClone(record)
   }
