@@ -1216,6 +1216,65 @@ describe('Instituições no gateway', () => {
     }
   })
 
+  test('E-2 das oficinas: a delegação de educador no espaço e a autoridade só do HMAC do members', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/school`
+    const DELEGACAO = '88888888-8888-4888-8888-888888888888'
+    for (const [metodo, caminho, id] of [
+      ['GET', `${espaco}/educator-delegations`, 'institutions-space-school-educator-delegations'],
+      [
+        'POST',
+        `${espaco}/educator-delegations`,
+        'institutions-space-school-educator-delegation-grant',
+      ],
+      [
+        'POST',
+        `${espaco}/educator-delegations/${DELEGACAO}/revoke`,
+        'institutions-space-school-educator-delegation-revoke',
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else expect(rota?.audit).toBeDefined()
+    }
+    // Nada a mais: a delegação não é apagada nem mudada (revogar e conceder outra).
+    for (const [metodo, caminho] of [
+      ['DELETE', `${espaco}/educator-delegations/${DELEGACAO}`],
+      ['PATCH', `${espaco}/educator-delegations/${DELEGACAO}`],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+    const autoridade = registry.resolve(
+      'POST',
+      '/institutions/internal/school-workshops/authority',
+      'v1',
+    )?.route
+    expect(autoridade).toMatchObject({
+      id: 'institutions-internal-school-workshops-authority',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+      transforms: tokenInterno,
+      maxBodyBytes: 4096,
+    })
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/educator-delegations`],
+      ['POST', '/institutions/internal/school-workshops/authority'],
+    ] as const)
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
+  })
+
   test('A3: as telas do professor, com a auth do espaço e do Members; o Kids não alcança', () => {
     const registry = registroComReais()
     const tokenInterno = [

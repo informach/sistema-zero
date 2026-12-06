@@ -18,7 +18,22 @@ tabela à parte). O módulo não empresta licença: cada aluno precisa da própr
   Por isso o Admin manda os outros módulos como estão (`otherModulesPayload`), tanto na aba Oficinas
   quanto na das Bibliotecas: antes, salvar a biblioteca apagaria as oficinas.
 - **Admin:** aba "Oficinas" no bloco da escola (`school-workshops.tsx`).
-- **Ainda não feito (E-2 em diante):** delegação de educador, escolha do conteúdo, agenda com reserva,
+- **E-2, a delegação de educador (06/12/2026):** régua no Core (`school-workshop-delegations.ts`:
+  ações `select_content`/`schedule`/`conduct`/`assist`/`review_recording`, rótulo professor, tutor
+  ou monitor, turmas, formatos dentro dos contratados, vigência dentro das Oficinas; sem fim vale até o
+  fim delas). Banco: `0026_e2_educator_delegations` (gerada; CHECKs das listas e das datas, um único
+  parcial de uma delegação em aberto por pessoa) e `0027_e2_educator_delegations_rls` (custom: o
+  espaço lê, concede e muda SÓ `revoked_at`/`revoked_by`; nunca apaga). Serviço
+  `InstitutionSchoolWorkshopsService` (gestão e coordenação, pela porta `SchoolAccess.write`): a
+  pessoa precisa ter o convite aceito; o teto de educadores conta quem tem delegação ativa ou
+  agendada, sob a trava `lockDelegations`. Rotas em `school-workshops.routes.ts`:
+  `GET|POST …/school/educator-delegations` e `POST …/:delegationId/revoke`. A rota interna
+  `POST /institutions/internal/school-workshops/authority` (só o HMAC `members`) responde sim ou não
+  à autoridade de hoje (delegação ativa, ação, turma ativa, formato contratado, pessoa ainda na
+  equipe, Oficinas em vigor). O Members passa a perguntar a cada operação no E-5. **Ainda não:** o
+  aviso imediato ao Members na revogação (encerrar lease e mídia pelo `onPermissionsChanged`) entra
+  com a turma da escola no E-5; até lá não há turma da escola para encerrar.
+- **Ainda não feito (E-3 em diante):** escolha do conteúdo, agenda com reserva,
   a turma da escola no Members, condução por formato, projetos e ajuda pelo contexto, gravação, telas
   do app Escola e carga de 40 alunos.
 

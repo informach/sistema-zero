@@ -121,6 +121,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  * - A equipe da escola pelo app Escola (A2, 05/12/2026), no mesmo espaço e com a mesma regra:
  *   `…/school/people` (gestão e coordenação) e `…/school/invitations*` (convidar, reenviar e tirar,
  *   só a gestão; o serviço confere).
+ * - A delegação de educador das oficinas da escola (oficinas E-2, 06/12/2026), no mesmo espaço:
+ *   `…/school/educator-delegations*` (gestão e coordenação). A autoridade atual
+ *   (`POST /institutions/internal/school-workshops/authority`) é só do consumidor HMAC `members`.
  * - O aluno da escola, o bilhete, o tablet e o crachá (E5, 04/12/2026): no espaço, os bilhetes e os
  *   crachás da turma (`…/school/classes/:classId/tickets|badges`) e os tablets (`…/school/devices`,
  *   `…/devices/codes`, `…/devices/:deviceId/revoke`); as rotas do aluno no tablet
@@ -774,6 +777,27 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/invitations/:invitationId/revoke`,
       },
+      // ── A delegação de educador das oficinas da escola (oficinas E-2) ──────────────────────
+      // A gestão e a coordenação leem, concedem e revogam (o serviço confere). A régua é do Core.
+      {
+        ...espaco,
+        id: 'institutions-space-school-educator-delegations',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/educator-delegations`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-educator-delegation-grant',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/educator-delegations`,
+        maxBodyBytes: 8 * 1024,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-educator-delegation-revoke',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/educator-delegations/:delegationId/revoke`,
+      },
       // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
       // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e
       // lê a escola inteira para decidir cada linha.
@@ -1010,6 +1034,18 @@ export function institutionsGateway(opts: {
         transforms: opts.transforms,
         maxBodyBytes: 4 * 1024,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // Oficinas da escola E-2: o Members confere a autoridade atual do educador a cada operação de
+      // uma oficina da escola (a delegação ativa hoje, na turma e no formato). Só o HMAC do members.
+      {
+        id: 'institutions-internal-school-workshops-authority',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/school-workshops/authority',
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+        transforms: opts.transforms,
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
       },
       // Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência no tablet
       // (o Members pergunta antes de manter a trava). Só o HMAC do members.

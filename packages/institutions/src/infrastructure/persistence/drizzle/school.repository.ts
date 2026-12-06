@@ -14,6 +14,7 @@ import {
   desc,
   eq,
   inArray,
+  isNull,
   ne,
   notInArray,
   type SQL,
@@ -26,10 +27,12 @@ import {
   type ContractModuleRecord,
   type ContractPlan,
   type ContractRecord,
+  type EducatorDelegationRecord,
   type ImplantationStepChange,
   type ImplantationStepRecord,
   type NewCharge,
   type NewContract,
+  type NewEducatorDelegation,
   type NewImplantationStep,
   type NewSchoolClass,
   type NewSchoolYear,
@@ -74,6 +77,7 @@ import {
   classTeachers,
   contractModules,
   contracts,
+  educatorDelegations,
   implantationSteps,
   institutions,
   invitations,
@@ -110,6 +114,9 @@ export const SCHOOL_CONFLICT_MESSAGES: Readonly<Record<string, string>> = {
   assignments_request_uq: 'Esta atividade já foi criada. Abra a lista de novo.',
   class_sessions_open_uq:
     'Esta turma já está em aula. Encerre a aula de agora antes de começar outra.',
+  // E-2 das oficinas: uma delegação em aberto por pessoa (a trava faz a conta antes).
+  educator_delegations_open_uq:
+    'Esta pessoa já tem uma delegação das oficinas. Revogue a atual antes de conceder outra.',
 }
 
 /** Roda e troca a violação de único pela frase da regra (a transação já caiu inteira). */
@@ -129,6 +136,24 @@ export async function withConflicts<T>(work: () => Promise<T>): Promise<T> {
 
 function iso(value: Date | null): string | null {
   return value ? value.toISOString() : null
+}
+
+function delegationRecord(row: typeof educatorDelegations.$inferSelect): EducatorDelegationRecord {
+  return {
+    id: row.id,
+    userId: row.userId,
+    label: row.label,
+    actions: [...row.actions],
+    allClasses: row.allClasses,
+    classIds: [...row.classIds],
+    formats: [...row.formats],
+    startsOn: row.startsOn,
+    endsOn: row.endsOn,
+    createdBy: row.createdBy,
+    createdAt: row.createdAt.toISOString(),
+    revokedAt: iso(row.revokedAt),
+    revokedBy: row.revokedBy,
+  }
 }
 
 function contractRecord(row: ContractRow, modules: ContractModuleRecord[]): ContractRecord {
@@ -969,6 +994,53 @@ export class DrizzleSchoolTx implements SchoolTenantTx {
 
   lockTeachers(): Promise<void> {
     return lockSchoolTeachers(this.tx, this.institutionId)
+  }
+
+  async delegations(): Promise<EducatorDelegationRecord[]> {
+    const rows = await this.tx
+      .select()
+      .from(educatorDelegations)
+      .orderBy(desc(educatorDelegations.createdAt), desc(educatorDelegations.id))
+    return rows.map(delegationRecord)
+  }
+
+  async lockDelegations(): Promise<void> {
+    await this.tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`institutions:delegations:${this.institutionId}`}, 0))`,
+    )
+  }
+
+  async createDelegation(input: NewEducatorDelegation): Promise<EducatorDelegationRecord> {
+    const [row] = await this.tx
+      .insert(educatorDelegations)
+      .values({
+        institutionId: this.institutionId,
+        userId: input.userId,
+        label: input.label,
+        actions: [...input.actions],
+        allClasses: input.allClasses,
+        classIds: [...input.classIds],
+        formats: [...input.formats],
+        startsOn: input.startsOn,
+        endsOn: input.endsOn,
+        createdBy: input.createdBy,
+      })
+      .returning()
+    if (!row) throw new Error('educator_delegations: insert sem linha')
+    return delegationRecord(row)
+  }
+
+  async revokeDelegation(
+    id: string,
+    by: string,
+    at: Date,
+  ): Promise<EducatorDelegationRecord | null> {
+    const [row] = await this.tx
+      .update(educatorDelegations)
+      .set({ revokedAt: at, revokedBy: by })
+      .where(and(eq(educatorDelegations.id, id), isNull(educatorDelegations.revokedAt)))
+      .returning()
+    return row ? delegationRecord(row) : null
   }
 
   async teachingProfessors(): Promise<string[]> {

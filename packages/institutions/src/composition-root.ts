@@ -16,6 +16,7 @@ import { InstitutionSchoolActivitiesService } from './application/institution-sc
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
 import { InstitutionSchoolPeopleService } from './application/institution-school-people.service'
 import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
+import { InstitutionSchoolWorkshopsService } from './application/institution-school-workshops.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
 import { SchoolLicenseSyncService } from './application/school-license-sync.service'
 import type { Env } from './infrastructure/config/env'
@@ -179,6 +180,13 @@ export function createApplication(env: Env): Application {
     logger,
     people,
   })
+  // Oficinas da escola E-2: a delegação de educador (o mesmo espaço da escola) e a autoridade que o
+  // Members confere a cada operação.
+  const schoolWorkshops = new InstitutionSchoolWorkshopsService({
+    tenant: schoolTenantFactory(connection.db),
+    gateway,
+    logger,
+  })
   const students = new InstitutionSchoolStudentsService({
     tenant: schoolTenantFactory(connection.db),
     gateway,
@@ -212,6 +220,7 @@ export function createApplication(env: Env): Application {
     activities,
     schoolAccess,
     schoolPeople,
+    schoolWorkshops,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

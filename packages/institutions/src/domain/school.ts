@@ -15,10 +15,14 @@ import {
   type SchoolContractModuleView,
   type SchoolContractStatus,
   type SchoolContractView,
+  type SchoolEducatorDelegationInput,
+  type SchoolEducatorLabel,
   type SchoolImplantationStepKind,
   type SchoolImplantationStepView,
   type SchoolModule,
   type SchoolStaffRole,
+  type SchoolWorkshopAction,
+  type SchoolWorkshopFormat,
   type SchoolWorkshopLimits,
   type SchoolYearStatus,
   type SchoolYearView,
@@ -440,6 +444,25 @@ export interface SchoolStaffRepository {
  * AUTORIZAÇÃO. E3: o aluno, a matrícula na turma e a planilha (`SchoolStudentsTx`) na mesma
  * transação.
  */
+/** Oficinas da escola E-2: a delegação de educador gravada (régua no Core). */
+export interface EducatorDelegationRecord {
+  id: string
+  userId: string
+  label: SchoolEducatorLabel
+  actions: SchoolWorkshopAction[]
+  allClasses: boolean
+  classIds: string[]
+  formats: SchoolWorkshopFormat[]
+  startsOn: string
+  endsOn: string | null
+  createdBy: string
+  createdAt: string
+  revokedAt: string | null
+  revokedBy: string | null
+}
+
+export type NewEducatorDelegation = SchoolEducatorDelegationInput & { createdBy: string }
+
 export interface SchoolTenantTx extends SchoolStudentsTx {
   institution(): Promise<SchoolInstitution | null>
   /** A pessoa com convite aceito nesta escola (`null` quando não está na equipe). */
@@ -477,6 +500,13 @@ export interface SchoolTenantTx extends SchoolStudentsTx {
   classesTaughtBy(userId: string): Promise<(SchoolClassRecord & { schoolYearLabel: string })[]>
   /** Alunos por turma: as matrículas abertas (solicitadas e ativas), as que contam no limite. */
   studentsByClass(classIds: readonly string[]): Promise<Map<string, number>>
+  /** E-2: as delegações de educador da escola, das mais novas às mais antigas (com as revogadas). */
+  delegations(): Promise<EducatorDelegationRecord[]>
+  /** Trava as delegações da escola até o fim da transação (o teto de educadores, uma por pessoa). */
+  lockDelegations(): Promise<void>
+  createDelegation(input: NewEducatorDelegation): Promise<EducatorDelegationRecord>
+  /** Revoga a delegação em aberto (`null` quando não achou ou já estava revogada). */
+  revokeDelegation(id: string, by: string, at: Date): Promise<EducatorDelegationRecord | null>
 }
 
 export type SchoolRun<T> = { ok: true; value: T } | { ok: false }

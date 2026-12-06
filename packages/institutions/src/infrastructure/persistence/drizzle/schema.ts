@@ -36,6 +36,7 @@ import {
   SCHOOL_CLASS_STATUSES,
   SCHOOL_CONTRACT_IN_FORCE_STATUSES,
   SCHOOL_CONTRACT_STATUSES,
+  SCHOOL_EDUCATOR_LABELS,
   SCHOOL_ENROLLMENT_END_REASONS,
   SCHOOL_ENROLLMENT_OPEN_STATUSES,
   SCHOOL_ENROLLMENT_STATUSES,
@@ -55,6 +56,8 @@ import {
   SCHOOL_REGISTRATION_STATUSES,
   SCHOOL_SESSION_MAX_MINUTES,
   SCHOOL_STEP_DETAIL_MAX,
+  SCHOOL_WORKSHOP_ACTIONS,
+  SCHOOL_WORKSHOP_FORMATS,
   SCHOOL_YEAR_STATUSES,
   SCHOOL_ZAPPY_RULES,
   type SchoolActivityAudience,
@@ -64,6 +67,7 @@ import {
   type SchoolClassShift,
   type SchoolClassStatus,
   type SchoolContractStatus,
+  type SchoolEducatorLabel,
   type SchoolEnrollmentEndReason,
   type SchoolEnrollmentStatus,
   type SchoolImplantationStepKind,
@@ -72,6 +76,8 @@ import {
   type SchoolMessageKind,
   type SchoolModule,
   type SchoolRegistrationStatus,
+  type SchoolWorkshopAction,
+  type SchoolWorkshopFormat,
   type SchoolWorkshopLimits,
   type SchoolYearStatus,
   type SchoolZappyRule,
@@ -949,6 +955,67 @@ export const contractModules = institutionsSchema.table(
 )
 
 /**
+ * A delegação de educador das oficinas da escola (oficinas da escola E-2, régua no Core,
+ * `school-workshop-delegations.ts`). A gestão ou a coordenação concede a uma pessoa da equipe
+ * (convite aceito; o serviço confere) as AÇÕES, as turmas, os formatos e a vigência. Mudar é revogar
+ * e conceder outra: a linha revogada fica como histórico e nunca é apagada. Uma delegação em aberto
+ * por pessoa na escola.
+ */
+export const educatorDelegations = institutionsSchema.table(
+  'educator_delegations',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    userId: uuid().notNull(),
+    label: text().$type<SchoolEducatorLabel>().notNull(),
+    actions: jsonb().$type<SchoolWorkshopAction[]>().notNull(),
+    allClasses: boolean().notNull().default(false),
+    /** As turmas permitidas, quando não são todas (o serviço confere que são da escola). */
+    classIds: jsonb().$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    formats: jsonb().$type<SchoolWorkshopFormat[]>().notNull(),
+    startsOn: date({ mode: 'string' }).notNull(),
+    endsOn: date({ mode: 'string' }),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    revokedAt: timestamp({ withTimezone: true }),
+    revokedBy: uuid(),
+  },
+  (t) => [
+    uniqueIndex('educator_delegations_open_uq')
+      .on(t.institutionId, t.userId)
+      .where(sql`${t.revokedAt} is null`),
+    index('educator_delegations_user_idx').on(t.userId),
+    check(
+      'educator_delegations_label_check',
+      sql`${t.label} in (${sqlList(SCHOOL_EDUCATOR_LABELS)})`,
+    ),
+    // Listas não vazias de valores conhecidos (a régua do Core repete e dá a frase).
+    check(
+      'educator_delegations_actions_check',
+      sql`jsonb_typeof(${t.actions}) = 'array' and jsonb_array_length(${t.actions}) > 0 and ${t.actions} <@ ${sql.raw(`'${JSON.stringify(SCHOOL_WORKSHOP_ACTIONS)}'::jsonb`)}`,
+    ),
+    check(
+      'educator_delegations_formats_check',
+      sql`jsonb_typeof(${t.formats}) = 'array' and jsonb_array_length(${t.formats}) > 0 and ${t.formats} <@ ${sql.raw(`'${JSON.stringify(SCHOOL_WORKSHOP_FORMATS)}'::jsonb`)}`,
+    ),
+    check(
+      'educator_delegations_class_ids_check',
+      sql`jsonb_typeof(${t.classIds}) = 'array' and (${t.allClasses} = (jsonb_array_length(${t.classIds}) = 0))`,
+    ),
+    check(
+      'educator_delegations_dates_check',
+      sql`${t.endsOn} is null or ${t.endsOn} >= ${t.startsOn}`,
+    ),
+    check(
+      'educator_delegations_revoked_check',
+      sql`(${t.revokedAt} is null) = (${t.revokedBy} is null)`,
+    ),
+  ],
+)
+
+/**
  * As cobranças: a mensalidade de cada mês (o valor sai das faixas congeladas e das vagas do contrato
  * na hora de cobrar) e a implantação, cobrada uma vez. Pix com nota fiscal: o texto do Pix e a chave
  * do arquivo da nota são gravados à mão pela equipe. Uma cobrança não cancelada por tipo e mês; uma
@@ -1497,6 +1564,7 @@ export const schema = {
   classTeachers,
   contracts,
   contractModules,
+  educatorDelegations,
   charges,
   implantationSteps,
   importBatches,
