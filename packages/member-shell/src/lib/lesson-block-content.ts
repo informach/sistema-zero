@@ -1,6 +1,7 @@
 import { type CommerceBlock, CommerceBlockSchema } from '@sistemazero/core/commerce'
 import { isCertificateSignatureRole } from '@sistemazero/core/course/certificate'
 import { isMoldaLessonBlock } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import type { Project } from '@sistemazero/studio'
 import type {
@@ -285,10 +286,22 @@ function isStudioBlock(value: unknown): value is StudioBlock {
  * ⚠️ O `initialAsset` é validado só na FORMA MÍNIMA (objeto com `id`/`name`/`kind` texto): o
  * formato interno do desenho é do Pinta, que o sanea ao abrir, e reimplementá-lo aqui daria uma
  * segunda régua para manter em dia — a primeira que drifasse faria o bloco SUMIR da aula.
+ *
+ * O modelo completo da professora (`pinta-lesson-model`, a forma que o Admin publica desde 30/11)
+ * passa pela régua do core (`PintaLessonModelSchema`), a mesma do Members e do manifesto, e só
+ * fora da galeria. Antes o modelo não tinha `id`/`name` no topo e o bloco sumia da aula em casa e
+ * no tablet (achado do aceite C5 da Escola).
  */
 function isPintaBlock(value: unknown): value is PintaBlock {
   if (!isRecord(value) || value.kind !== 'pinta' || !isRecord(value.initialAsset)) return false
   const asset = value.initialAsset
+  if (asset.kind === 'pinta-lesson-model')
+    return (
+      value.gallery === undefined &&
+      PintaLessonModelSchema.safeParse(asset).success &&
+      optionalStringArray(value, 'allowTools') &&
+      optionalString(value, 'chain')
+    )
   if (
     typeof asset.id !== 'string' ||
     typeof asset.name !== 'string' ||
