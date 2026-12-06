@@ -5,6 +5,7 @@ import {
 import { generatedJavaScriptIdentifierLookup } from '../generators/js'
 import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingReferences'
 import { SZIRInputSchema } from '../ir/schema'
+import { checkScriptNames } from './instrumentCheckScript'
 
 type Node = Record<string, unknown>
 type Kind = 'variable' | 'function' | 'class'
@@ -29,7 +30,7 @@ const record = (value: unknown): value is Node =>
  * Functions' locals cannot replace the enclosing game's objects through a matching ID.
  */
 function declarations(project: unknown): Declaration[] {
-  if (!record(project) || !record(project.ir)) return []
+  if (!record(project) || project.bridgeCodeAhead === true || !record(project.ir)) return []
   const ir = project.ir
   const roots: { scope: Declaration['scope']; body: unknown }[] = record(ir.behavior)
     ? [
@@ -94,9 +95,20 @@ function emittedNames(project: unknown) {
   }
   const parsed = SZIRInputSchema.safeParse(project.ir)
   if (!parsed.success) throw new ProjectSymbolResolutionError()
-  return generatedJavaScriptIdentifierLookup(
+  const lookup = generatedJavaScriptIdentifierLookup(
     parsed.data.version === 2 ? { behavior: parsed.data.behavior } : { statements: parsed.data.js },
   )
+  // Runtime reads the captured source file. A stale IR must not supply an absent binding.
+  const observed =
+    record(project.files) && typeof project.files['script.js'] === 'string'
+      ? new Set(checkScriptNames(project.files['script.js']))
+      : undefined
+  return (name: string) => {
+    const identifier = lookup(name)
+    if (identifier && observed && !observed.has(identifier))
+      throw new ProjectSymbolResolutionError()
+    return identifier
+  }
 }
 
 /** Resolve only a declaration whose provenance is unambiguous. No source text,

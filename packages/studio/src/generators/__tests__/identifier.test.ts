@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { JSStatement } from '../../ir'
 import { normalizeIdentifier, safeIdent } from '../identifier'
+import { generatedJavaScriptIdentifierLookup, generateJS } from '../js'
 
 describe('normalizeIdentifier', () => {
   it('preserva identificadores pt-BR válidos (acentos) sem mutilar', () => {
@@ -37,5 +39,33 @@ describe('normalizeIdentifier', () => {
   it('safeIdent é alias de normalizeIdentifier', () => {
     expect(safeIdent('número')).toBe('número')
     expect(safeIdent('class')).toBe('class_')
+  })
+})
+
+describe('compiler-owned identifier lookup', () => {
+  it('preserves class reservations and reads without allocating unknown labels', () => {
+    const statements: JSStatement[] = [
+      { type: 'classDecl', __id: 'class', name: 'a_b', ctorParams: [], ctorBody: [], methods: [] },
+      { type: 'var', name: 'a b', value: { type: 'bool', value: false } },
+    ]
+    const lookup = generatedJavaScriptIdentifierLookup({ statements })
+    const identifier = lookup('a b')
+    expect(identifier).toBeDefined()
+    expect(lookup('a b_2')).toBeUndefined()
+    expect(lookup('a b')).toBe(identifier)
+    expect(new Function(`${generateJS({ statements })}\nreturn ${identifier}`)()).toBe(false)
+  })
+
+  it('shares the compiler Canvas element reservation without evaluating the DOM', () => {
+    const statements: JSStatement[] = [
+      { type: 'canvasSetup', canvasId: 'game', varName: 'canvas' },
+      { type: 'consoleLog', value: { type: 'var', name: 'canvas' } },
+    ]
+    const lookup = generatedJavaScriptIdentifierLookup({ statements })
+    const identifier = lookup('canvas')
+    expect(identifier).toBeDefined()
+    expect(generateJS({ statements })).toContain(
+      `const ${identifier} = canvas?.getContext?.('2d');`,
+    )
   })
 })

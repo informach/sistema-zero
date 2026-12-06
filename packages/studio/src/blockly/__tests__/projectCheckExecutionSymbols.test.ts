@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { SectionObjectiveRule } from '@sistemazero/core/learning'
+import { ProjectSymbolResolutionError, type SectionObjectiveRule } from '@sistemazero/core/learning'
 import { generateJS } from '../../generators/js'
 import { SZIRV2Schema } from '../../ir/schema'
 import { prepareStudioSectionObjectives } from '../projectCheckAuthoring'
@@ -192,4 +192,29 @@ test('runtime paths can identify a model label through its emitted compiler name
   if (rule.type !== 'behavior' || rule.expect.target.kind !== 'value') throw new Error('Wrong rule')
   expect(rule.expect.target.path).toBe('outro_nome')
   expect(evaluateGenerated(actual, rule.expect.target.path)).toBe(false)
+})
+
+test('an explicit newer Bridge revision never supplies stale model bindings', () => {
+  const actual = { ...project('lembrança', 'responder'), bridgeCodeAhead: true }
+  expect(() =>
+    prepare(
+      { type: 'functionReturns', name: 'consultar', cases: [{ args: [], expected: false }] },
+      actual,
+    ),
+  ).toThrow(ProjectSymbolResolutionError)
+})
+
+test('a captured source file must expose the resolved runtime binding', () => {
+  const base = project('lembrança', 'responder')
+  const actual = { ...base, files: { 'script.js': generateJS({ behavior: base.ir.behavior }) } }
+  const rule = {
+    type: 'functionReturns',
+    name: 'consultar',
+    cases: [{ args: [], expected: false }],
+  } as const
+  const check = { ...rule, cases: [{ args: [], expected: false }] }
+  expect(firstRule(prepare(check, actual)).type).toBe('functionReturns')
+  expect(() =>
+    prepare(check, { ...actual, files: { 'script.js': 'function antigo() { return false }' } }),
+  ).toThrow(ProjectSymbolResolutionError)
 })
