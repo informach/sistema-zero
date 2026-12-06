@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { parseLessonBlock } from '@sistemazero/member-shell/lib/lesson-block-content'
+import type { LessonBlockView } from '@sistemazero/member-shell/lib/types'
 import { documentFixture } from '../../studio/src/state/fixtures/projectDocuments'
 import { schoolLessonSendsToWall } from '../src/lib/school-wall-lesson'
 
@@ -23,7 +24,10 @@ const blocks = {
   blocksState: { blocks: { languageVersion: 0, blocks: [] } },
   installedExtensions: [],
 }
-function studio(initialProject: Record<string, unknown>, showcase?: { enabled: boolean }) {
+function studio(
+  initialProject: Record<string, unknown>,
+  showcase?: { enabled: boolean },
+): LessonBlockView {
   return {
     id: crypto.randomUUID(),
     kind: 'studio',
@@ -74,12 +78,10 @@ describe('o jogo da aula que vai ao mural da escola', () => {
       ...blocks,
       installedExtensions: [{ id: 'multiplayer', version: '0.1.0', installedAt: 1 }],
     }
-    const lesson = {
-      tabletLessonDrafts: 'available' as const,
-      blocks: [studio(multiplayer, { enabled: true })],
-    }
+    const block = studio(multiplayer, { enabled: true })
+    const lesson = { tabletLessonDrafts: 'available' as const, blocks: [block] }
     // O parser monta o bloco (ele existe na aula); quem recusa é a régua da extensão escondida.
-    expect(parseLessonBlock(lesson.blocks[0]) !== null).toBe(true)
+    expect(parseLessonBlock(block) !== null).toBe(true)
     expect(schoolLessonSendsToWall(lesson)).toBe(false)
   })
 
