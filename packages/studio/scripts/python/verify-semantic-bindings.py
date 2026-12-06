@@ -13,11 +13,12 @@ LIMITS = json.loads((ROOT / "src/python/language/limits.json").read_text())
 LIMITS["structure"] = {"nodes": 100000, "depth": 512, "namesPerCategory": 2048, "names": 4096, "nameChars": 256, "callTargetChars": 1024, "evidenceBytes": 524288, "bindingScopes":512,"bindings":4096,"bindingCalls":4096,"bindingTokens":20000,"bindingDefinitions":4096,"bindingDepth":128}
 
 OUTCOMES = []
+ROLE_CASES = []
 
 class BindingEvidence(unittest.TestCase):
-    def evidence(self, source):
+    def evidence(self, source, path="main.py"):
         encoded = source if isinstance(source, bytes) else source.encode("utf-8")
-        result = json.loads(NAMESPACE["PythonLanguageService"](json.dumps(LIMITS)).request(json.dumps({"operation":"structure","path":"main.py","bytesBase64":base64.b64encode(encoded).decode("ascii")})))
+        result = json.loads(NAMESPACE["PythonLanguageService"](json.dumps(LIMITS)).request(json.dumps({"operation":"structure","path":path,"bytesBase64":base64.b64encode(encoded).decode("ascii")})))
         self.assertTrue(result["ok"], result)
         self.assertEqual(result["diagnostics"], [])
         self.assertIn("bindings", result["structure"])
@@ -118,6 +119,51 @@ class BindingEvidence(unittest.TestCase):
         right=next(b for b in two["symbols"] if b["name"]=="dobrar")
         self.assertEqual(left["definitions"],right["definitions"])
 
+    def test_import_origins_and_definition_occurrence_scopes_are_explicit(self):
+        facts=self.evidence("import package.child, turtle as art\nfrom turtle import forward as walk\nfrom . import owned\nfrom turtle import *\ndef run(value):\n    global memory\n    memory=value\n")
+        self.assertEqual(facts["version"],2)
+        self.assertEqual(facts["issues"],["star-import"])
+        self.assertEqual([item["kind"] for item in facts["imports"]],["module","module","member","member","star"])
+        self.assertEqual(facts["imports"][0]["bound"],"root")
+        self.assertEqual(facts["imports"][1]["bound"],"module")
+        self.assertEqual(facts["imports"][2]["imported"],"forward")
+        self.assertIsNone(facts["imports"][3]["module"])
+        self.assertEqual(facts["imports"][3]["level"],1)
+        memory=next(item for item in facts["symbols"] if item["name"]=="memory")
+        self.assertEqual(memory["scope"],"s0")
+        self.assertNotEqual(memory["definitions"][0]["scope"],"s0")
+
+    def test_role_resolver_native_fixtures(self):
+        def case(identity, models, source, name, kind="variable", target=None, status="mapped", observed=None, args=None, path="main.py", extra=None):
+            current=[{"path":path,"bindings":self.evidence(source,path)}]
+            if extra:
+                current.extend({"path":p,"bindings":self.evidence(code,p)} for p,code in extra.items())
+            ROLE_CASES.append({"id":identity,"current":current,"references":[[{"path":path,"bindings":self.evidence(model,path)}] for model in models],"source":source,"request":{"file":path,"name":name,"kind":kind},"expected":{"status":status,"name":target,"observed":observed,"args":args}})
+        case("renamed-memory",["hasKey=False\n"],"canOpen=False\n","hasKey",target="canOpen",observed=False)
+        case("incorrect-value-is-still-only-a-target",["hasKey=False\n"],"canOpen=True\n","hasKey",target="canOpen",observed=True)
+        case("different-correct-algorithm",["def double(n): return n*2\n"],"def twice(x): return x+x\n","double","function","twice",observed=8,args=[4])
+        case("different-wrong-algorithm",["def double(n): return n*2\n"],"def twice(x): return x*3\n","double","function","twice",observed=12,args=[4])
+        case("distinct-function-literals",["def double(n): return n*2\ndef triple(n): return n*3\n"],"def three(x): return x*3\ndef two(x): return x*2\n","double","function","two",observed=8,args=[4])
+        case("local-shadow-is-not-module-storage",["hasKey=False\n"],"def run(hasKey): return hasKey\n","hasKey",status="absent")
+        case("ambiguous-memories",["hasKey=False\n"],"one=False\ntwo=False\n","hasKey",status="unresolved")
+        case("original-name-is-not-a-tiebreaker",["hasKey=False\n"],"hasKey=False\nother=False\n","hasKey",status="unresolved")
+        case("literal-anchor",["hasKey=False\n"],"score=1\nready=False\n","hasKey",target="ready",observed=False)
+        case("alpha-parameter",["def calculate(value): return value*2\n"],"def compute(number): return number*2\n","calculate","function","compute",observed=6,args=[3])
+        case("captured-definition-is-not-a-local-alpha-signature",["def setup(x):\n    global memory\n    memory=x\n"],"def setup(x):\n    global left,right\n    left=x\n    right=x\n","memory",status="unresolved")
+        case("author-rename-between-snapshots",["hasKey=False\n","canOpen=False\n"],"ready=False\n","hasKey",target="ready",observed=False)
+        case("coexisting-author-roles-never-collapse",["hasKey=False\nflower=False\n","hasKey=False\nflower=False\n"],"ready=False\n","hasKey",status="unresolved")
+        case("public-module-alias",["import turtle as drawing\n"],"import turtle as art\n","drawing","import","art")
+        case("public-member-alias",["from turtle import forward as move\n"],"from turtle import forward as walk\n","move","import","walk")
+        case("multi-import-alias",["import turtle as drawing, math as numbers\n"],"import math as maths, turtle as art\n","drawing","import","art")
+        case("nfkc-identifiers",["K=False\n"],"ready=False\n","K",target="ready",observed=False)
+        case("dependency-binds-two-identical-memories",["key=False\nflower=False\ndef read(): return key\n"],"b=False\na=False\ndef look(): return a\n","key",target="a",observed=False)
+        case("missing-author-role-is-inconclusive",["other=False\n"],"ready=False\n","hasKey",status="unresolved")
+        case("dynamic-namespace-is-inconclusive",["hasKey=False\n"],"globals()['ready']=False\n","hasKey",status="unresolved")
+        case("unknown-star-is-inconclusive",["hasKey=False\n"],"from unknown import *\nready=False\n","hasKey",status="unresolved")
+        case("stub-does-not-impersonate-runtime-module",["hasKey=False\n"],"pass\n","hasKey",status="absent",extra={"main.pyi":"hasKey: bool=False\n"})
+        case("empty-program-has-no-memory",["hasKey=False\n"],"","hasKey",status="absent")
+        case("recursive-private-function",["def count(n): return 0 if n==0 else count(n-1)+1\n"],"def steps(value): return 0 if value==0 else steps(value-1)+1\n","count","function","steps",observed=4,args=[4])
+
     def test_no_import_or_learner_code_executes(self):
         facts=self.evidence("import absent_student_package\nraise RuntimeError('never execute')\nwhile True: pass\n")
         self.assertEqual(facts["status"], "complete")
@@ -140,3 +186,4 @@ if __name__ == "__main__":
         unittest.main()
     finally:
         pathlib.Path("python-bindings-fixtures.json").write_text(json.dumps(OUTCOMES,ensure_ascii=True,separators=(",",":")),encoding="utf-8")
+        pathlib.Path("python-role-fixtures.json").write_text(json.dumps(ROLE_CASES,ensure_ascii=True,separators=(",",":")),encoding="utf-8")

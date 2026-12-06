@@ -18,6 +18,7 @@ for (const result of results) {
   )
   const facts = StudioPythonStructureFactsSchema.parse(read.structure)
   assert.equal(facts.version, 2)
+  assert.equal(facts.bindings.version, 2)
   assert(facts.bindings.scopes.length > 0)
 }
 console.log(JSON.stringify({ verified: true, nativeReports: results.length, format: 2 }))

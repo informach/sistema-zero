@@ -767,3 +767,36 @@ separada da execução, compatibilidade com os ambientes dos projetos salvos, in
 Members/Admin e demais destinos, com fonte/revisão/autoridade conferidas no retorno. Depois
 seguem a migração dos critérios de todos os status e a qualificação de desempenho/implantação.
 Nenhum desses resultados comprova15s ou melhora da espera percebida pelo aluno.
+
+
+#### Lote em qualificação — resolução privada de papéis Python
+
+Em 06/12, a candidata evolui o grafo interno para versão2/capacidade
+`python-scoped-evidence-v2`: definições registram seu escopo de ocorrência;
+imports registram módulo/membro/alias e nível relativo, e limitações têm motivos
+explícitos. Não confundir essa evolução ainda não publicada com a distribuição
+v1 qualificada acima. O envelope de inspeção e os fatos estruturais externos
+mantêm suas versões; o leitor exige a nova versão do grafo, sem fallback silencioso.
+
+O novo `python-symbol-roles.ts` é um resolvedor puro e limitado, por arquivo `.py`,
+sem concessão de autoridade e sem julgamento positivo. Recebe fatos nativos
+previamente vinculados pelo chamador à fonte/revisão e até duas referências privadas.
+Desacopla as estruturas do chamador, ignora nomes como desempate e distingue
+armazenamento de módulo de parâmetros/locais. Usa assinaturas compactas, relações
+entre funções e memórias e aliases autorais exatos de snapshots que não coexistem.
+Uma única alternativa de tipo compatível pode ser alvo de sonda mesmo com algoritmo
+ou valor errado: o valor/resultado real continua tendo de ser julgado na execução.
+Duas alternativas indistinguíveis são falha técnica, não erro do aluno. Atribuição
+global originada dentro de uma função não é normalizada como um local autoral livre.
+
+A prova focal está sendo enviada ao GitHub: relatórios produzidos por CPython3.14.2
+alimentam o resolvedor TypeScript, incluindo positivos, negativos, dependências,
+recursão, nomes NFKC, imports e separação de `.pyi`. Observações de valores/funções
+usam apenas programas de fixture do repositório, em processo nativo separado; nunca
+executam o projeto do autor. Ainda não há resultado de CI deste lote.
+
+Este lote NÃO liga o resolvedor ao grading/API nem admite `import *` ou imports de
+módulos próprios como se fossem um único armazenamento compartilhado. Ainda faltam
+namespace público curado/fluxo de imports, análise privada de fontes em lote,
+compatibilidade com SDKs fixados, integração dos destinos e todos os critérios.
+Nenhuma implantação/integração parcial e nenhuma alegação de ganho de desempenho.

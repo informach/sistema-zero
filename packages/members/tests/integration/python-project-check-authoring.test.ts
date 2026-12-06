@@ -42,8 +42,10 @@ test('Admin objective rehearsal checks the exact current draft, active staff and
             structure: {
               version: 2,
               bindings: {
-                version: 1 as const,
+                version: 2 as const,
                 status: 'complete' as const,
+                issues: [],
+                imports: [],
                 scopes: [{ id: 's0', parent: null, kind: 'module' as const, name: 'top', line: 0 }],
                 symbols: [],
                 calls: [],

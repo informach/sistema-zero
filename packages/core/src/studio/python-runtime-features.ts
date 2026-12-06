@@ -3,7 +3,7 @@ import { z } from 'zod'
 /** Implemented APIs, distinct from per-user permissions and browser requirements. */
 export const PYTHON_PROJECT_MISSION_FEATURE = 'project-missions-v1' as const
 /** Native v2 structure reports with compiler/AST-owned scoped binding identities. */
-export const PYTHON_BINDING_EVIDENCE_FEATURE = 'python-scoped-evidence-v1' as const
+export const PYTHON_BINDING_EVIDENCE_FEATURE = 'python-scoped-evidence-v2' as const
 export const PYTHON_PINTA_WORLD_FEATURE = 'pinta-map-world-v1' as const
 /** Complete PNG-4 reader, including the earlier map/world formats and scene-3 physics. */
 export const PYTHON_PINTA_PHYSICS_FEATURE = 'pinta-scene-physics-v1' as const

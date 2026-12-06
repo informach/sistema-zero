@@ -13,6 +13,7 @@ const count = z
 const token = z.tuple([z.enum(['shape', 'binding']), z.string().min(1).max(256)])
 const definition = z.strictObject({
   kind,
+  scope: scopeId,
   category: z.enum([
     'none',
     'boolean',
@@ -34,9 +35,57 @@ const definition = z.strictObject({
 /** Compiler-owned facts, never execution evidence or an authorization grant.
  * IDs are local to this exact file/revision. Names/literals are not rewritten.
  */
+const moduleName = z
+  .string()
+  .min(1)
+  .max(limits.callTargetChars)
+  .refine(
+    (value) =>
+      value.normalize('NFKC') === value && value.split('.').every((part) => part.length > 0),
+  )
+const importSource = {
+  scope: scopeId,
+  module: moduleName.nullable(),
+  level: z.number().int().min(0).max(limits.bindingDepth),
+}
 const bindingFacts = z
   .strictObject({
-    version: z.literal(1),
+    version: z.literal(2),
+    issues: z
+      .array(
+        z.enum([
+          'star-import',
+          'dynamic-namespace',
+          'compiler-scope',
+          'generic-scope',
+          'class-lookup',
+          'class-cell',
+          'type-alias',
+          'binding-scope',
+        ]),
+      )
+      .max(8)
+      .refine((values) => new Set(values).size === values.length),
+    imports: z
+      .array(
+        z.discriminatedUnion('kind', [
+          z.strictObject({
+            kind: z.literal('module'),
+            scope: scopeId,
+            binding: bindingId,
+            module: moduleName,
+            bound: z.enum(['root', 'module']),
+          }),
+          z.strictObject({
+            kind: z.literal('member'),
+            ...importSource,
+            binding: bindingId,
+            imported: name,
+          }),
+          z.strictObject({ kind: z.literal('star'), ...importSource }),
+        ]),
+      )
+      .max(limits.bindings),
     status: z.enum(['complete', 'unsupported']),
     scopes: z
       .array(
@@ -79,6 +128,10 @@ const bindingFacts = z
   })
   .superRefine((facts, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: 'custom', message })
+    if ((facts.status === 'complete') !== (facts.issues.length === 0))
+      fail('O estado Python não corresponde às limitações declaradas.')
+    if (facts.issues.includes('star-import') !== facts.imports.some((item) => item.kind === 'star'))
+      fail('A importação aberta não corresponde às limitações declaradas.')
     const scopes = new Map<string, (typeof facts.scopes)[number]>()
     for (const [index, scope] of facts.scopes.entries()) {
       if (scopes.has(scope.id)) fail('A evidência Python repete um escopo.')
@@ -101,7 +154,10 @@ const bindingFacts = z
       symbols.set(symbol.id, symbol)
       names.add(key)
       definitions += symbol.definitions.length
-      for (const item of symbol.definitions) tokens += item.tokens.length
+      for (const item of symbol.definitions) {
+        tokens += item.tokens.length
+        if (!scopes.has(item.scope)) fail('A definição Python aponta para um escopo inexistente.')
+      }
     }
     if (definitions > limits.bindingDefinitions || tokens > limits.bindingTokens)
       fail('A evidência Python excede o orçamento de assinaturas.')
@@ -113,6 +169,32 @@ const bindingFacts = z
             (kind === 'shape' && !/^[a-f0-9]{64}$/.test(value))
           )
             fail('A assinatura Python contém uma referência inválida.')
+    const accessible = (from: string, owner: string) => {
+      let scope = scopes.get(from)
+      for (let remaining = limits.bindingScopes; scope && remaining-- > 0; ) {
+        if (scope.id === owner) return true
+        scope = scope.parent === null ? undefined : scopes.get(scope.parent)
+      }
+      return false
+    }
+    for (const symbol of facts.symbols)
+      for (const item of symbol.definitions)
+        if (!accessible(item.scope, symbol.scope))
+          fail('A definição Python aponta para outro escopo.')
+    for (const item of facts.imports) {
+      if (
+        !scopes.has(item.scope) ||
+        (item.kind !== 'module' && item.module === null && item.level === 0)
+      )
+        fail('A origem da importação Python é inválida.')
+      if (item.kind !== 'star') {
+        const symbol = symbols.get(item.binding)
+        if (!symbol?.kinds.includes('import') || !accessible(item.scope, symbol.scope))
+          fail('A importação Python não corresponde ao vínculo nativo.')
+      }
+      if (item.kind === 'member' && item.imported.normalize('NFKC') !== item.imported)
+        fail('O membro Python não corresponde ao nome nativo.')
+    }
     for (const call of facts.calls) {
       if (
         !scopes.has(call.scope) ||

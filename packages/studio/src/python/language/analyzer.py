@@ -375,11 +375,11 @@ class PythonBindingEvidence:
         self.limits = limits
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         self.table = symtable.symtable(source.decode(encoding), path, "exec")
-        self.scopes, self.symbols, self.calls = [], [], []
+        self.scopes, self.symbols, self.calls, self.imports = [], [], [], []
         self.scope_tables, self.parents, self.locals = {}, {}, {}
         self.used_tables, self.node_bindings, self.definitions = set(), {}, []
         self.name_references = {}
-        self.status = "complete"
+        self.issues = set()
         self.visits, self.tokens = 0, 0
         self.scope_limit = limits.get("bindingScopes", 512)
         self.binding_limit = limits.get("bindings", 4096)
@@ -452,7 +452,7 @@ class PythonBindingEvidence:
             return self.resolve(parent, name, write) if parent else None
         table = self.scope_tables.get(scope)
         if table is None:
-            self.status = "unsupported"
+            self.issues.add("binding-scope")
             return None
         try:
             symbol = table.lookup(name)
@@ -464,7 +464,7 @@ class PythonBindingEvidence:
                     return self.locals[parent][name]
                 parent = self.parents[parent]
             if write:
-                self.status = "unsupported"
+                self.issues.add("binding-scope")
             return None
         if scope == self.root or symbol.is_global():
             return self.ensure(self.root, name) if write else self.locals[self.root].get(name)
@@ -480,15 +480,15 @@ class PythonBindingEvidence:
                         return candidate
                 parent = self.parents[parent]
             if name == "__class__":
-                self.status = "unsupported"
+                self.issues.add("class-cell")
                 return None
-            self.status = "unsupported"
+            self.issues.add("binding-scope")
         return None
 
     def bind(self, node, scope, name, kind, write=True):
         item = self.resolve(scope, name, write=write)
         if item is None:
-            self.status = "unsupported"
+            self.issues.add("binding-scope")
             return None
         self.node_bindings[id(node)] = item["id"]
         if kind not in item["kinds"]:
@@ -506,17 +506,17 @@ class PythonBindingEvidence:
             if child.get_id() not in self.used_tables and child.get_type().value == kind
             and child.get_name() == name and child.get_lineno() == line]
         if not candidates:
-            self.status = "unsupported"
+            self.issues.add("compiler-scope")
             return self.new_scope(scope, kind, name, line)
         # Multiple lambdas on one line follow AST/compiler source order.
         return self.new_scope(scope, kind, name, line, candidates[0])
 
-    def definition(self, item, kind, node, category):
+    def definition(self, item, kind, node, category, scope):
         if item is None:
             return
         if len(self.definitions) >= self.definition_limit:
             raise AnalysisLimitError("Há definições demais na evidência Python.")
-        self.definitions.append((item, kind, node, category))
+        self.definitions.append((item, kind, node, category, scope))
 
     def category(self, node):
         if isinstance(node, ast.Constant):
@@ -560,7 +560,7 @@ class PythonBindingEvidence:
         if isinstance(node, ast.Name):
             item = self.resolve(scope, node.id, write=isinstance(node.ctx, ast.Store))
             if item is None and isinstance(node.ctx, ast.Load) and node.id in ("exec", "eval", "globals", "locals", "vars", "__import__", "compile"):
-                self.status = "unsupported"
+                self.issues.add("dynamic-namespace")
             if item is not None:
                 self.node_bindings[id(node)] = item["id"]
                 if isinstance(node.ctx, ast.Store):
@@ -569,15 +569,15 @@ class PythonBindingEvidence:
                 elif isinstance(node.ctx, ast.Load):
                     item["reads"] += 1
                     if self.descriptor(scope)["kind"] == "class" and item["scope"] == scope:
-                        self.status = "unsupported"  # LOAD_NAME can fall back to globals.
+                        self.issues.add("class-lookup")  # LOAD_NAME can fall back to globals.
             return
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             kind = "class" if isinstance(node, ast.ClassDef) else "function"
             item = self.bind(node, scope, node.name, kind)
-            self.definition(item, kind, node, kind)
+            self.definition(item, kind, node, kind, scope)
             for decorator in node.decorator_list: self.visit(decorator, scope, depth + 1)
             if node.type_params:
-                self.status = "unsupported"  # Do not guess annotation/type-parameter scopes.
+                self.issues.add("generic-scope")  # Do not guess annotation/type-parameter scopes.
                 return
             if kind == "class":
                 self.visit(node.bases, scope, depth + 1)
@@ -622,17 +622,30 @@ class PythonBindingEvidence:
                 self.node_bindings[id(node.target)] = item["id"]
                 item["writes"] += 1
                 if "variable" not in item["kinds"]: item["kinds"].append("variable")
-                self.definition(item, "variable", node, self.category(node.value))
+                self.definition(item, "variable", node, self.category(node.value), scope)
             self.visit(node.value, scope, depth + 1)
             return
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             for alias in node.names:
+                if len(self.imports) >= self.binding_limit:
+                    raise AnalysisLimitError("Há importações demais na evidência Python.")
                 if alias.name == "*":
-                    self.status = "unsupported"
+                    self.issues.add("star-import")
+                    self.imports.append({"kind": "star", "scope": scope,
+                                         "module": node.module, "level": node.level})
                     continue
                 name = alias.asname or (alias.name.split('.')[0] if isinstance(node, ast.Import) else alias.name)
                 item = self.bind(alias, scope, name, "import")
-                self.definition(item, "import", node, "import")
+                self.definition(item, "import", node, "import", scope)
+                if item:
+                    record = {"scope": scope, "binding": item["id"]}
+                    if isinstance(node, ast.Import):
+                        record.update({"kind": "module", "module": alias.name,
+                                       "bound": "module" if alias.asname else "root"})
+                    else:
+                        record.update({"kind": "member", "module": node.module,
+                                       "level": node.level, "imported": alias.name})
+                    self.imports.append(record)
             return
         if isinstance(node, (ast.Global, ast.Nonlocal)):
             self.name_references[id(node)] = [self.resolve(scope, name) for name in node.names]
@@ -655,7 +668,7 @@ class PythonBindingEvidence:
             for target in targets:
                 for name in self.targets(target):
                     item = self.resolve(scope, name.id)
-                    self.definition(item, "variable", node, self.category(node.value))
+                    self.definition(item, "variable", node, self.category(node.value), scope)
                     if isinstance(node.value, ast.Lambda) and item and "function" not in item["kinds"]:
                         item["kinds"].append("function")
             return
@@ -669,7 +682,7 @@ class PythonBindingEvidence:
         if isinstance(node, ast.MatchMapping) and node.rest:
             self.bind(node, scope, node.rest, "variable")
         if isinstance(node, ast.TypeAlias):
-            self.status = "unsupported"
+            self.issues.add("type-alias")
             return
         for child in ast.iter_child_nodes(node):
             self.visit(child, scope, depth + 1)
@@ -679,7 +692,7 @@ class PythonBindingEvidence:
                           *([args.vararg] if args.vararg else []),
                           *([args.kwarg] if args.kwarg else [])]:
             item = self.bind(parameter, scope, parameter.arg, "parameter")
-            self.definition(item, "parameter", parameter, "parameter")
+            self.definition(item, "parameter", parameter, "parameter", scope)
 
     def syntax(self, node, depth=0):
         self.spend(depth)
@@ -746,11 +759,12 @@ class PythonBindingEvidence:
 
     def extract(self):
         self.visit(self.tree, self.root)
-        for item, kind, node, category in self.definitions:
-            item["definitions"].append({"kind": kind, "category": category, "tokens": self.signature(node)})
+        for item, kind, node, category, scope in self.definitions:
+            item["definitions"].append({"kind": kind, "category": category, "scope": scope, "tokens": self.signature(node)})
         for item in self.symbols: item["kinds"].sort()
-        return {"version": 1, "status": self.status, "scopes": self.scopes,
-                "symbols": self.symbols, "calls": self.calls}
+        return {"version": 2, "status": "unsupported" if self.issues else "complete",
+                "issues": sorted(self.issues), "scopes": self.scopes,
+                "symbols": self.symbols, "calls": self.calls, "imports": self.imports}
 
 
 PythonLanguageService

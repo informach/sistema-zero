@@ -3,8 +3,10 @@ import { StudioPythonBindingsSchema } from './python-bindings'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 
 const empty = () => ({
-  version: 1,
+  version: 2,
   status: 'complete',
+  issues: [],
+  imports: [],
   scopes: [{ id: 's0', parent: null, kind: 'module', name: 'top', line: 0 }],
   symbols: [],
   calls: [],
@@ -16,7 +18,9 @@ const symbol = () => ({
   kinds: ['variable'],
   reads: 0,
   writes: 1,
-  definitions: [{ kind: 'variable', category: 'boolean', tokens: [['binding', 'b0']] }],
+  definitions: [
+    { scope: 's0', kind: 'variable', category: 'boolean', tokens: [['binding', 'b0']] },
+  ],
 })
 
 test('binding facts detach scopes, identities and syntax without granting authority', () => {
@@ -27,15 +31,19 @@ test('binding facts detach scopes, identities and syntax without granting author
   expect(parsed.symbols[0]?.name).toBe('memoria')
   expect(parsed.symbols[0]?.definitions[0]?.tokens).toEqual([['binding', 'b0']])
   expect(parsed).not.toHaveProperty('verifiedBy')
-  expect(StudioPythonBindingsSchema.safeParse({ ...empty(), status: 'unsupported' }).success).toBe(
-    true,
-  )
+  expect(
+    StudioPythonBindingsSchema.safeParse({
+      ...empty(),
+      status: 'unsupported',
+      issues: ['dynamic-namespace'],
+    }).success,
+  ).toBe(true)
 })
 
 test('graphs reject cycles, duplicate identities, invalid names and dangling references', () => {
   const root = empty().scopes[0]!
   for (const raw of [
-    { ...empty(), version: 2 },
+    { ...empty(), version: 1 },
     { ...empty(), scopes: [{ ...root, parent: 's0' }] },
     { ...empty(), scopes: [root, root] },
     { ...empty(), scopes: [root, { ...root, id: 's1', kind: 'function', parent: 's2' }] },
@@ -47,7 +55,9 @@ test('graphs reject cycles, duplicate identities, invalid names and dangling ref
       symbols: [
         {
           ...symbol(),
-          definitions: [{ kind: 'variable', category: 'boolean', tokens: [['binding', 'b4']] }],
+          definitions: [
+            { scope: 's0', kind: 'variable', category: 'boolean', tokens: [['binding', 'b4']] },
+          ],
         },
       ],
     },
@@ -73,7 +83,7 @@ test('a call cannot refer to another function local, and total signature budgets
       { id: 's1', parent: 's0', kind: 'function', name: 'one', line: 1 },
       { id: 's2', parent: 's0', kind: 'function', name: 'two', line: 2 },
     ],
-    symbols: [{ ...symbol(), scope: 's1' }],
+    symbols: [{ ...symbol(), scope: 's1', definitions: [] }],
     calls: [{ scope: 's2', binding: 'b0', name: 'memoria', path: [] }],
   }
   expect(StudioPythonBindingsSchema.safeParse(raw).success).toBe(false)
@@ -88,11 +98,66 @@ test('a call cannot refer to another function local, and total signature budgets
         {
           ...symbol(),
           definitions: [
-            { kind: 'variable', category: 'number', tokens },
-            { kind: 'variable', category: 'number', tokens: tokens.map((value) => [...value]) },
+            { scope: 's0', kind: 'variable', category: 'number', tokens },
+            {
+              scope: 's0',
+              kind: 'variable',
+              category: 'number',
+              tokens: tokens.map((value) => [...value]),
+            },
           ],
         },
       ],
     }).success,
   ).toBe(false)
+})
+
+test('native issue reasons, import origins and definition scopes cannot be omitted or forged', () => {
+  const imported = {
+    ...symbol(),
+    kinds: ['import'],
+    definitions: [{ scope: 's0', kind: 'import', category: 'import', tokens: [['binding', 'b0']] }],
+  }
+  const origin = { kind: 'module', scope: 's0', binding: 'b0', module: 'turtle', bound: 'module' }
+  expect(
+    StudioPythonBindingsSchema.safeParse({ ...empty(), symbols: [imported], imports: [origin] })
+      .success,
+  ).toBe(true)
+  const star = { kind: 'star', scope: 's0', module: 'turtle', level: 0 }
+  expect(
+    StudioPythonBindingsSchema.safeParse({
+      ...empty(),
+      status: 'unsupported',
+      issues: ['star-import'],
+      imports: [star],
+    }).success,
+  ).toBe(true)
+  for (const raw of [
+    { ...empty(), status: 'unsupported' },
+    { ...empty(), issues: ['dynamic-namespace'] },
+    { ...empty(), status: 'unsupported', issues: ['star-import'] },
+    { ...empty(), imports: [star] },
+    { ...empty(), symbols: [imported], imports: [{ ...origin, binding: 'b5' }] },
+    { ...empty(), symbols: [symbol()], imports: [origin] },
+    { ...empty(), symbols: [imported], imports: [{ ...origin, scope: 's5' }] },
+    {
+      ...empty(),
+      symbols: [imported],
+      imports: [
+        { kind: 'member', scope: 's0', binding: 'b0', module: null, level: 0, imported: 'forward' },
+      ],
+    },
+    {
+      ...empty(),
+      symbols: [
+        {
+          ...symbol(),
+          definitions: [
+            { scope: 's5', kind: 'variable', category: 'boolean', tokens: [['binding', 'b0']] },
+          ],
+        },
+      ],
+    },
+  ])
+    expect(StudioPythonBindingsSchema.safeParse(raw).success).toBe(false)
 })
