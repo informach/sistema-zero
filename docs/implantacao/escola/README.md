@@ -4545,3 +4545,127 @@ regras do Clássico. Antes, o BFF recusava com `SCHOOL_WALL_ONLY_JAVASCRIPT`. Es
     artefato do Pro compilado para uma pessoa serve a outra da mesma origem, e o limite do
     compilador conta para quem compilou. A borda tem uma regra de limite por rota: não há teto por
     envio.
+
+### D3. Galeria da aula no tablet (commit local)
+
+Decisão da Helena (06/12): no tablet da escola, e em casa para o perfil que a família assumiu da
+escola, o bloco da galeria da aula escolhe entre os trabalhos DA MESMA AULA. Antes, a galeria ficava
+fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
+(`SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`), porque ela escolhia criações das ferramentas livres.
+
+- **Os trabalhos da aula.** São os editores da aula da mesma ferramenta da galeria (o Estúdio para a
+  galeria do Estúdio, o Pinta para a do Pinta), fora da galeria, de propósito ou de experimento. O
+  trabalho de cada um é o rascunho canônico confirmado do bloco: o do C1 no tablet e o do C3b em casa
+  (o mesmo item). A régua é uma só, no core (`schoolLessonGalleryWorks`): o Members confere cada
+  escolha com ela e o player monta a lista com ela. Nunca entra uma criação da ferramenta livre. O
+  Molda não entra: a galeria só recebe Estúdio ou Pinta.
+- **Members.** `CanonicalGalleryLessonDelivery`
+  (`application/school-access/school-lesson-gallery-delivery.service.ts`), com o crachá
+  (`SchoolLessonDeliveryService`, admite antes da cópia) e a casa (`SchoolOriginLessonDeliveryService`,
+  só a origem da escola já admitida, nunca admite).
+  - Ordem: autoriza a aula sem gravar (a vaga ou a licença, a trava e a parte final), confere que o
+    bloco é uma galeria na revisão pedida, que cada escolha é um trabalho desta aula e lê o objeto
+    canônico confirmado de cada uma (a revisão escolhida, a impressão e o endereço derivado). Só então
+    admite (o crachá) ou confere a admissão (a casa) e reserva a cópia.
+  - O plano traz as cópias (das origens canônicas para a pasta da entrega, a mesma régua da galeria
+    da conta), a fonte privada e a impressão de cada trabalho.
+  - Confirmar: o BFF manda só o que conferiu nos bytes copiados (o trabalho, a revisão e a impressão).
+    Tem de ser igual ao plano. A entrega vai pelo gravador canônico (`LearningExecutionService.submit`,
+    com a galeria), e a conclusão segue a regra real da aula.
+  - SQL: `assertLearningSubmissionSource` escolhe pelo contexto de quem entrega (o crachá ou a casa do
+    perfil da escola). Cada item tem de ser um editor desta aula da ferramenta da galeria (o bloco fica
+    travado em `share`) e a fonte tem de ser a linha de `learning_creations` do próprio perfil, viva, na
+    revisão, com a impressão e o endereço derivado. A V1 e a ferramenta livre nunca entram.
+  - Rotas privadas `POST /members/internal/school-student/lesson-deliveries/gallery/:lessonId/:blockId/{prepare,commit}`
+    e `POST /members/internal/school-origin/lesson-deliveries/gallery/:lessonId/:blockId/{prepare,commit}`,
+    com as guardas da entrega do Pinta (só HMAC do `member-shell`, sem `authorization` nem `x-auth-*`).
+  - A galeria de sempre (as criações livres) segue recusando o crachá e o perfil da escola em casa. O
+    perfil criado pela família segue na galeria V1, igual.
+- **Borda.** Quatro rotas exatas (`members-internal-school-lesson-delivery-gallery-{prepare,commit}` e
+  `members-internal-school-origin-lesson-delivery-gallery-{prepare,commit}`): só HMAC do
+  `member-shell`, limite por perfil do corpo, 55 s no confirmar. Nenhuma sessão do Kids alcança.
+- **member-shell: o BFF** (`server/school-gallery-delivery.ts`).
+  - Prepara pelo transporte privado, confere o plano contra o pedido e o perfil (cada item é o bloco
+    escolhido na revisão escolhida; em casa, a conta criadora nula), deriva ele mesmo as origens e os
+    destinos e só copia o que bate.
+  - Lê os bytes de cada CÓPIA: o documento completo da aula do Pinta (nome, tipo e impressão) ou o
+    manifesto selado do Estúdio (as partes, os materiais, o programa e a impressão). Só então confirma.
+  - Sem resposta do confirmar, 503 `GALLERY_DELIVERY_UNCERTAIN`: repetir o mesmo pedido devolve o
+    recibo guardado. Nenhum endereço assinado sai do BFF, nem para o navegador nem para o Members.
+  - Tablet: `POST /api/escola/membros/lessons/:aula/blocks/:bloco/gallery-delivery` (o 403 de antes
+    saiu). Casa: `POST /api/aulas/:aula/entregas/galeria/:bloco` no Kids, só a sessão do perfil, com
+    `x-sz-session` e `x-sz-viewer`.
+- **O player.** O contexto ganhou `lessonGallery`. Com ele, o bloco da galeria é o
+  `LessonGalleryWorks`: "Escolher nesta aula" abre "Meus trabalhos desta aula", com cada editor da
+  aula, o nome guardado e a parte. Antes de listar, os editores abertos guardam o que está na tela. O
+  que ainda não foi guardado aparece sem poder ser escolhido. Não há o recado da galeria de casa: na
+  escola, a conversa com a professora é o "Chamar a professora" e os Recados.
+- **Kids.** O tablet passa a galeria da aula. Com o perfil da família no tablet, a galeria diz "Com o
+  seu perfil da família, os trabalhos desta aula ainda não ficam guardados no tablet. Faça esta
+  entrega em casa ou chame a professora.". Em casa, o perfil da escola entrega pelo BFF de casa; o
+  texto da galeria fica só enquanto o perfil é preparado.
+- **Concluir no tablet.** `schoolTabletCompletion` (core): a galeria obrigatória só fecha quando a
+  aula tem menos trabalhos da ferramenta do que o mínimo da galeria, ou quando os rascunhos da aula não
+  guardam no tablet (o perfil da família). Vale para o cartão da professora e para a leitura da aula do
+  crachá.
+- **Quem vê a entrega.** A professora vê onde já vê a aula: a conclusão no P7 e no P8 (a entrega
+  cumpre o critério e a aula conclui). O texto do P4 e do P7 diz "uma galeria sem trabalhos desta aula
+  para escolher", não mais "a entrega pela galeria". A família vê no Progresso do Família ("Entregas
+  enviadas", que conta as entregas do perfil). Nenhum caminho novo de publicação.
+- Nenhuma migration. O perfil de validação do studio-runtime não muda (nada em `core/src/studio`).
+- **Implantação.** O Members e a borda (as quatro rotas) antes do Kids. Sem eles, o BFF não acha a
+  rota e a galeria mostra o erro em texto; o resto da aula segue.
+- **Provas locais** (um arquivo por vez; Biome nos arquivos mexidos):
+  - core: `institution-school-tablet-completion` (7);
+  - members no Postgres local, cada um num banco novo: `tests/db/school-lesson-c2b.test.ts` (6 de 6,
+    com os dois casos D3: o crachá entrega da galeria um desenho da própria aula, a conclusão aceita,
+    repetir devolve o mesmo recibo, o desenho de outra aula e a revisão errada recusam sem reservar, a
+    impressão que o BFF não conferiu recusa sem gravar, o SQL recusa sozinho um item de outra aula,
+    outro aluno recusa sem cópia, e o crachá do perfil da família não conclui no tablet) e
+    `tests/db/school-origin-lesson-delivery.test.ts` (6 de 6, com os dois casos D3: em casa o perfil da
+    escola entrega da galeria o desenho que o tablet guardou e conclui; a galeria de sempre segue
+    fechada para ele; o perfil criado pela família recusa o caminho da escola e entrega pela galeria
+    V1 de sempre);
+  - members: `school-lesson-deliveries-routes` (8), `school-origin-lesson-deliveries-routes` (6),
+    `learning-submission-source` (5), `school-e6` (18), `school-lesson-sequence` (10) e
+    `school-lesson-delivery.service` (3);
+  - gateway: `school-lesson-creations-routes` (6), `school-origin-lesson-deliveries-routes` (3),
+    `config` (64), `route-registry` (41), `assurance-config` (2), `protected-route-telemetry` (10),
+    `kids-access-policy` (25) e `school-licenses-routes` (11);
+  - member-shell: `school-gallery-delivery-bff` (8: o plano, a cópia da origem derivada, os bytes e a
+    confirmação no Pinta e no Estúdio; o plano de outra origem, outro perfil, outro destino ou outro
+    trabalho não copia; os bytes que não batem não confirmam; as recusas do Members; o pedido torto não
+    sai; em casa, só a sessão do perfil e a conta criadora nula), `school-learning-c2b-bff` (15),
+    `kids-bff-policy` (11), `school-learning-bff` (6), `school-lesson-draft-transport` (14),
+    `school-origin-lesson-draft-transport` (4) e `school-origin-pinta-delivery-bff` (4);
+  - Kids: `school-lesson-gallery` (4: a lista desta aula, a entrega do tablet e a de casa, a lista
+    vazia), `school-lesson-player` (8), `school-origin-lesson-player` (4), `lesson-sections` (59),
+    `school-activity` (6), `lesson-gallery-delivery` (1), `copy-sem-travessao` (3),
+    `copy-vocabulario` (7) e `copy-sem-ia` (3); os fixtures `school-tablet-browser.tsx` e
+    `school-origin-lesson-browser.tsx` empacotados com o mesmo `bun build` do executor; `node --check`
+    nas provas;
+  - Escola: `professor-telas-1` (15) e `professor-telas-2` (18).
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as provas de navegador.
+  `escola-casa-browser.mjs` (passo "Kids com escola no tablet") ganhou a galeria da aula: a lista com
+  o desenho guardado no bloco do Pinta, a escolha e a entrega pelo BFF de casa com as duas provas da
+  sessão, só com o bloco e a revisão, e nada na galeria de sempre. `escola-aula-browser.mjs` espera o
+  "Escolher nesta aula" na aula com Python e a lista desta aula (sem editor do Pinta, "Ainda não há
+  trabalho guardado nesta aula"), sem nada na galeria de casa.
+- **Limites.**
+  - O Members não relê os bytes da galeria: o BFF lê e confere cada cópia, e o Members confere que o
+    conferido é o plano e prende a revisão e o endereço no SQL (a régua do mural do C4). A entrega do
+    desenho do Pinta (C2b) continua relendo a cópia no Members.
+  - A professora vê a situação e a conclusão no P7 e no P8, não os trabalhos escolhidos (como na
+    entrega do Pinta). A aba Escola do Família continua mostrando a atividade, não o que o filho fez.
+  - O visualizador de entregas da equipe no Admin abre as cópias da galeria de casa (o desenho ou o
+    projeto). A cópia de um trabalho da aula (o documento da aula do Pinta ou o manifesto selado do
+    Estúdio) ainda não tem leitor lá. A galeria da escola não manda recado, então não abre conversa
+    com a equipe.
+  - A lista lê cada editor da aula na nuvem canônica (uma leitura por bloco) e mostra a última revisão
+    confirmada. Se guardar o editor aberto falha, a lista mostra a revisão anterior.
+  - O perfil da família no tablet segue sem a galeria (nenhum trabalho da aula guardado lá), até o
+    corte global da fonte das criações.
+  - A prova com o patch desfeito (a correção tirada por um momento) foi recusada pela permissão da
+    sessão. Os casos positivos do D3 em banco real só passam com o ramo novo do SQL: o de antes
+    recusava toda galeria desses contextos.
+  - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
