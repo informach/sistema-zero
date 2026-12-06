@@ -27,7 +27,7 @@ const memory = (name: string, id: string): JSStatement => ({
   name,
   value: { type: 'bool', value: false },
 })
-const code = (value: string): JSStatement => ({ type: 'rawJS', code: value })
+const code = (value: string): JSStatement => ({ type: 'rawJS', code: value, advanced: true })
 const initial = project([])
 const witness = project([fn('consultar', 'author-function')])
 const checkCall = (actual: unknown) =>
