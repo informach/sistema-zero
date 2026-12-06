@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { ProjectSymbolResolutionError } from '@sistemazero/core/learning/project-symbol-resolution'
+import { ProjectSymbolResolutionError } from '@sistemazero/core/learning'
 import {
   prepareStudioPythonRoleResolution,
   type StudioPythonRoleFile,
