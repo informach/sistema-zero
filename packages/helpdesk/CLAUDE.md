@@ -46,8 +46,8 @@ Guia operacional deste package. Leia antes de editar.
   - `safety_reports`: o relato de segurança e a denúncia de conteúdo do Mural (P1-14, decisão de
     06/12/2026);
   - `adult_tickets_about_profile`: o chamado de um adulto sobre a criança, que é do adulto.
-- **Atenção:** hoje todo relato da criança nasce `safety` (`protectedTicketDraft`). Na prática, o
-  par só conta e guarda. Apagar o relato de segurança depende de decisão da dona.
+- **Decisão (06/12/2026):** todo relato da criança nasce `safety` (`protectedTicketDraft`) e fica
+  guardado como denúncia. Na prática, o par só conta e guarda.
 - **Recibo:** `learner_removal_peer_receipts` (migration `0029_sudden_wolf_cub`), política
   `helpdesk-learner-v1`.
 - **Testes:** `tests/integration/drizzle-learner-removal-peer.test.ts` (Postgres real, com

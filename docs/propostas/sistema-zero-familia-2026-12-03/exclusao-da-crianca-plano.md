@@ -77,6 +77,13 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 - **Arquivos dos jogos publicados:** vão para `studio_artifact_cleanups`. As reservas vão para
   `studio_reservation_cleanups`.
 
+## Decisões de 06/12/2026 (lote 7)
+
+- **Relato da criança ao atendimento:** todo relato nasce como caso de segurança e fica guardado
+  como denúncia, contado em `held`. Não segura a exclusão.
+- **Registros da escola:** não há par das escolas. O Auth recusa o pedido com vínculo escolar
+  ativo; depois, a criança com histórico escolar vai à revisão da equipe, que confere com a escola.
+
 ## Lotes
 
 | Lote | O quê | Onde | Banco |
@@ -87,7 +94,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 | 4 ✅ | Trabalhador e finalização no Auth, com os pares ligados por variável | Auth | — |
 | 5 ✅ | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
 | 6 ✅ | Par do hub: posts, jogos publicados (com os comentários de outros neles), comentários, reações, leituras, recursos, mural da escola, anexos (prefixo `hub/<perfil>/` numa fila que o member-shell apaga); denúncias e decisões de moderação guardadas sem apagar e contadas em `held` | hub, member-shell, gateway | migration nova (recibos e fila) |
-| 7 (helpdesk e jogo ✅; institutions falta) | Pares do arquipelago-api, institutions e helpdesk | cada um | migrations (helpdesk 0029, arquipelago 0031) |
+| 7 ✅ (helpdesk e jogo; escolas pela revisão) | Pares do arquipelago-api, institutions e helpdesk | cada um | migrations (helpdesk 0029, arquipelago 0031) |
 
 - **Liberação em produção:** a finalização só apaga o perfil no Auth quando TODOS os pares
   ligados devolvem recibo. Enquanto faltar par, a operação fica em revisão e o perfil fica
@@ -114,10 +121,4 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
     mas o perfil fica arquivado esperando a equipe.
 - **Faltam:**
   - criações (função da frente Escola);
-  - o par institutions. Hoje o Auth já recusa o pedido com vínculo escolar ativo e manda à revisão a
-    criança com qualquer histórico escolar no Auth. Os registros da escola (tarefas, resultados,
-    inscrições) são da escola: o que sai deles depende de decisão. Lê-los exige o papel
-    `institutions_staff` (RLS forçado).
-  - decidir se o relato de segurança da criança no helpdesk some (hoje fica guardado, contado em
-    `held`; todo relato dela nasce `safety`);
   - lotes retomáveis para a criança com muitos dados.
