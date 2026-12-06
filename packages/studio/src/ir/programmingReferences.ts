@@ -34,7 +34,7 @@ export interface ProgrammingReferenceIssue {
   message: string
 }
 
-const VARIABLE_DECLARATION_FIELDS: Readonly<Record<string, string>> = {
+export const PROGRAMMING_VARIABLE_DECLARATION_FIELDS: Readonly<Record<string, string>> = {
   ...TEXT_SPRITE_DECLARATION_FIELDS,
   var: 'name',
   declareVar: 'name',
@@ -871,7 +871,7 @@ function hoistFunctions(statements: readonly JSStatement[], symbols: Programming
 
 function addStatementDeclarations(statement: JSStatement, symbols: ProgrammingSymbols): void {
   const record = statement as unknown as Record<string, unknown>
-  const field = VARIABLE_DECLARATION_FIELDS[statement.type]
+  const field = PROGRAMMING_VARIABLE_DECLARATION_FIELDS[statement.type]
   if (field) {
     addName(symbols.variables, record[field])
     if (typeof record[field] === 'string') symbols.instances.delete(record[field].trim())
@@ -1140,7 +1140,7 @@ interface StatementDeclaration {
 
 function statementDeclarations(statement: JSStatement): StatementDeclaration[] {
   const record = statement as unknown as Record<string, unknown>
-  const field = VARIABLE_DECLARATION_FIELDS[statement.type]
+  const field = PROGRAMMING_VARIABLE_DECLARATION_FIELDS[statement.type]
   const declarations: StatementDeclaration[] = []
   if (field && typeof record[field] === 'string' && record[field].trim()) {
     declarations.push({ name: record[field].trim(), path: [field] })

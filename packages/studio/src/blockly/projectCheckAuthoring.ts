@@ -24,6 +24,7 @@ import {
   summarizeSectionObjectives,
 } from '@sistemazero/core/learning'
 import { studioProTemplate } from '@sistemazero/core/studio/pro-templates'
+import { bindInitialProjectSymbolNames } from '../check/initialProjectSymbols'
 import { isBlockTypeAllowed, MAX_BLOCK_LEVEL, normalizeBlockLevel } from '../core/levels'
 import { isHTMLBlockChildAllowed } from '../html/catalog'
 import { sceneNamesAsText } from '../official-extensions/scene-2d/catalog'
@@ -67,10 +68,11 @@ const readableProjects = new WeakMap<object, unknown>()
  * `baseline` é o projeto INICIAL da autora: no código, só conta o que a criança acrescentou. Sem
  * ele, um modelo Pro (que já traz laços e funções) cumpriria o objetivo antes de qualquer gesto.
  */
-export function evaluateStudioProjectStructure(
+function evaluateStructureWithSymbols(
   rule: SectionObjectiveRule,
   project: unknown,
-  baseline?: unknown,
+  baseline: unknown,
+  symbolsFor: () => ReturnType<typeof bindInitialProjectSymbolNames>,
 ) {
   // O que o jogo FAZ não se lê na estrutura: quem responde é o executor (`executed`, abaixo).
   if (isExecutionRule(rule)) return false
@@ -78,8 +80,21 @@ export function evaluateStudioProjectStructure(
     rule.type === 'collectionMemory' ||
     rule.type === 'changedGamePosition' ||
     rule.type === 'gameCausality'
-  )
-    return evaluateProjectStructure(rule, project)
+  ) {
+    const symbols = symbolsFor()
+    const resolved =
+      rule.type === 'collectionMemory'
+        ? {
+            ...rule,
+            actor: symbols.variable(rule.actor),
+            item: symbols.variable(rule.item),
+            destination: symbols.variable(rule.destination),
+          }
+        : rule.type === 'changedGamePosition'
+          ? { ...rule, object: symbols.variable(rule.object) }
+          : { ...rule, actor: symbols.variable(rule.actor) }
+    return evaluateProjectStructure(resolved, project)
+  }
   if (
     rule.type !== 'usesBlock' &&
     codeIdeasPass(
@@ -91,6 +106,21 @@ export function evaluateStudioProjectStructure(
     return true
   return evaluateProjectStructure(rule, readableProject(project), valueBlockTypes)
 }
+
+function structureEvaluation(project: unknown, baseline?: unknown) {
+  let symbols: ReturnType<typeof bindInitialProjectSymbolNames> | undefined
+  const symbolsFor = () => (symbols ??= bindInitialProjectSymbolNames(project, baseline))
+  return (rule: SectionObjectiveRule) =>
+    evaluateStructureWithSymbols(rule, project, baseline, symbolsFor)
+}
+
+export function evaluateStudioProjectStructure(
+  rule: SectionObjectiveRule,
+  project: unknown,
+  baseline?: unknown,
+) {
+  return structureEvaluation(project, baseline)(rule)
+}
 type ObjectiveCheck = { id: string; rule: SectionObjectiveRule; optional?: true }
 
 export function evaluateStudioSectionProject(
@@ -98,10 +128,11 @@ export function evaluateStudioSectionProject(
   project: unknown,
   baseline?: unknown,
 ) {
+  const evaluate = structureEvaluation(project, baseline)
   return checks.map((check) => ({
     checkId: check.id,
     label: check.label,
-    passed: evaluateStudioProjectStructure(check.rule, project, baseline),
+    passed: evaluate(check.rule),
   }))
 }
 /**
@@ -114,12 +145,11 @@ export function evaluateStudioSectionObjectives(
   baseline?: unknown,
   executed?: ReadonlyMap<string, boolean>,
 ) {
+  const evaluate = structureEvaluation(project, baseline)
   return summarizeSectionObjectives(
     checks.map((check) => ({
       checkId: check.id,
-      passed: isExecutionRule(check.rule)
-        ? executed?.get(check.id) === true
-        : evaluateStudioProjectStructure(check.rule, project, baseline),
+      passed: isExecutionRule(check.rule) ? executed?.get(check.id) === true : evaluate(check.rule),
       optional: Boolean(check.optional),
     })),
   )
