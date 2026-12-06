@@ -1,3 +1,4 @@
+import { liveTurnActive } from '@sistemazero/core/live'
 import type { LiveMediaAuthorization, LiveService } from '../../application/live/live.service'
 import type { Database } from '../persistence/drizzle/db'
 import { CloudflareSfuClient } from './cloudflare-sfu.client'
@@ -27,7 +28,9 @@ export function toMediaAccess(access: LiveMediaAuthorization): LiveMediaAccess {
       (!!participation &&
         !participation.microphoneLocked &&
         (access.occurrence.speakingMode === 'open' ||
-          (access.occurrence.speakingMode === 'turns' && participation.turnGranted))),
+          (access.occurrence.speakingMode === 'turns' &&
+            // A vez com prazo (sala de aula online da escola) vence sozinha.
+            liveTurnActive(participation, Date.now())))),
     canPublishVideo: teacher || (!!participation && !participation.cameraLocked),
     muteEpoch: participation?.muteEpoch ?? 0,
     hardEndsAt: access.occurrence.hardEndsAt,

@@ -94,3 +94,26 @@ export function liveDeliveryOfSchoolFormat(
 /** O teto de alunos por encontro de cada formato da escola. */
 export const LIVE_SCHOOL_WORKSHOP_CAPACITY: Readonly<Record<LiveSchoolWorkshopFormat, number>> =
   Object.freeze({ onsite: 40, guided_group: 8, classroom: 40 })
+
+/**
+ * A sala de aula online da escola (E-6): até 40 alunos acompanham UM palco (a professora e o
+ * material), cada um no próprio editor. A câmera dos alunos fica desligada; a fala é na vez, uma
+ * pessoa por vez, com prazo curto: conceder a vez a alguém tira a de quem falava, e ela vence
+ * sozinha. O servidor recusa o microfone fora da vez (o SFU recebe a revogação).
+ */
+export const LIVE_CLASSROOM_TURN_MS = 2 * 60_000
+
+/** A turma é a sala de aula online de uma escola. */
+export function liveIsClassroom(cohort: { owner?: LiveCohortOwner | null }): boolean {
+  return cohort.owner?.kind === 'institution' && cohort.owner.format === 'classroom'
+}
+
+/** A vez de falar vale agora (concedida e dentro do prazo, quando há prazo). */
+export function liveTurnActive(
+  participant: { turnGranted: boolean; turnUntil?: string | null },
+  now: number,
+): boolean {
+  if (!participant.turnGranted) return false
+  if (!participant.turnUntil) return true
+  return Date.parse(participant.turnUntil) > now
+}

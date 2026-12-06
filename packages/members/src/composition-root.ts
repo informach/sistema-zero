@@ -200,6 +200,7 @@ import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/s
 import { createSchoolLearningScopeHttpGateway } from './infrastructure/gateways/school-learning-scope-http.gateway'
 import { createSchoolLessonAssignmentHttpGateway } from './infrastructure/gateways/school-lesson-assignment-http.gateway'
 import { createSchoolRecipientHttpGateway } from './infrastructure/gateways/school-recipient-http.gateway'
+import { createSchoolWorkshopAuthorityHttpGateway } from './infrastructure/gateways/school-workshop-authority-http.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
@@ -1017,6 +1018,15 @@ export async function createApplication(env: Env): Promise<Application> {
       },
       // Oficinas da escola E-5: só entra na turma da escola quem tem a vaga da escola.
       schoolSeats: schoolAccessRepository,
+      // E-6: quem vem do app Escola conduz só com a delegação de agora no serviço das escolas.
+      ...(env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
+        ? {
+            schoolAuthority: createSchoolWorkshopAuthorityHttpGateway({
+              gatewayUrl: env.GATEWAY_URL,
+              hmacSecret: env.MEMBERS_HMAC_SECRET,
+            }),
+          }
+        : {}),
     },
   )
   if (liveConfigurationComplete) {

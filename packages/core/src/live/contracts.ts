@@ -210,6 +210,11 @@ export interface LiveParticipation {
   parentVoiceOff?: boolean
   cameraLocked: boolean
   turnGranted: boolean
+  /**
+   * Oficinas da escola E-6, sala de aula online: até quando vale a vez de falar (uma pessoa por
+   * vez, com prazo). Ausente = sem prazo (as outras turmas).
+   */
+  turnUntil?: string | null
   muteEpoch: number
   activity?: LiveActivityReport & { reportedAt: string }
 }

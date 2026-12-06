@@ -2,7 +2,11 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LiveSchoolWorkshopCommand } from '@sistemazero/core/live'
 import { LiveService } from '../../src/application/live/live.service'
-import { LiveNotFoundError, LiveUnavailableError } from '../../src/domain/live/live.errors'
+import {
+  LiveAccessError,
+  LiveNotFoundError,
+  LiveUnavailableError,
+} from '../../src/domain/live/live.errors'
 import { schoolWorkshopCohortId } from '../../src/domain/live/school-workshop-cohort-id'
 import type { LiveActor } from '../../src/domain/ports/live-repository.port'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
@@ -27,7 +31,7 @@ const falha = (operation: Promise<unknown>) =>
     (error: unknown) => error,
   )
 
-function setup(options: { seats?: boolean } = {}) {
+function setup(options: { seats?: boolean; authority?: Map<string, boolean> } = {}) {
   let now = new Date('2027-03-01T12:00:00.000Z')
   const repository = new InMemoryLiveRepository()
   const courses = new InMemoryLiveCourses()
@@ -49,6 +53,14 @@ function setup(options: { seats?: boolean } = {}) {
       onPermissionsChanged: async (id) => {
         changed.push(id)
       },
+      ...(options.authority
+        ? {
+            schoolAuthority: {
+              allows: async (institutionId: string, query: { userId: string; action: string }) =>
+                options.authority?.get(`${institutionId}:${query.userId}:${query.action}`) ?? false,
+            },
+          }
+        : {}),
       ...(options.seats === false
         ? {}
         : {
@@ -247,5 +259,131 @@ describe('E-5: a turma da oficina da escola no live', () => {
     expect(
       await falha(setup({ seats: false }).live.materializeSchoolWorkshop(f.command())),
     ).toBeInstanceOf(LiveUnavailableError)
+  })
+
+  test('E-6: quem vem do app Escola conduz só na turma da escola, com a delegação de agora', async () => {
+    const autoridade = new Map<string, boolean>([
+      [`${ESCOLA}:${PAULA}:conduct`, true],
+      [`${ESCOLA}:${PAULA}:assist`, true],
+    ])
+    const f = setup({ authority: autoridade })
+    const result = await f.live.materializeSchoolWorkshop(f.command())
+    if (result.kind !== 'materialized') throw new Error('materializar')
+    const stored = await f.repository.findCohort(result.cohortId)
+    const sessionId = stored!.sessions[0]!.id
+    const paula: LiveActor = {
+      id: PAULA,
+      accountId: PAULA,
+      name: 'Paula',
+      staff: false,
+      schoolStaffInstitutionIds: [ESCOLA],
+    }
+    const qualificada = await f.live.qualifySchoolEducator(paula, sessionId, ['conduct', 'assist'])
+    expect(qualificada.educator).toBe(true)
+    expect((await f.live.room(qualificada, sessionId)).role).toBe('teacher')
+    // Vínculo de outra escola: não vira educadora; a sala não a reconhece.
+    const deOutra = await f.live.qualifySchoolEducator(
+      { ...paula, schoolStaffInstitutionIds: [OUTRA_ESCOLA] },
+      sessionId,
+      ['conduct'],
+    )
+    expect(deOutra.educator).toBeUndefined()
+    expect(await falha(f.live.room(deOutra, sessionId))).toBeInstanceOf(LiveNotFoundError)
+    // Só ajudar não conduz a sala.
+    autoridade.set(`${ESCOLA}:${PAULA}:conduct`, false)
+    f.setTime('2027-03-01T12:00:06.000Z')
+    expect(
+      (await f.live.qualifySchoolEducator(paula, sessionId, ['conduct'])).educator,
+    ).toBeUndefined()
+    expect(
+      (await f.live.qualifySchoolEducator(paula, sessionId, ['conduct', 'assist'])).educator,
+    ).toBe(true)
+    // Revogada a delegação no serviço das escolas: em até 5 s ela sai.
+    autoridade.set(`${ESCOLA}:${PAULA}:assist`, false)
+    expect((await f.live.qualifySchoolEducator(paula, sessionId, ['assist'])).educator).toBe(true)
+    f.setTime('2027-03-01T12:00:12.000Z')
+    expect(
+      (await f.live.qualifySchoolEducator(paula, sessionId, ['assist'])).educator,
+    ).toBeUndefined()
+    // A equipe do Sistema Zero e quem não vem do app Escola passam como vieram.
+    expect(await f.live.qualifySchoolEducator(admin, sessionId, ['conduct'])).toBe(admin)
+  })
+
+  test('E-6: sala de aula online, câmera dos alunos desligada e a fala uma pessoa por vez, com prazo', async () => {
+    const f = setup({
+      authority: new Map([
+        [`${ESCOLA}:${PAULA}:conduct`, true],
+        [`${ESCOLA}:${PAULA}:assist`, true],
+      ]),
+    })
+    const result = await f.live.materializeSchoolWorkshop(
+      f.command({
+        format: 'classroom',
+        participants: [
+          { profileId: BIA, name: 'Bia' },
+          { profileId: DUDA, name: 'Duda' },
+        ],
+      }),
+    )
+    if (result.kind !== 'materialized') throw new Error('materializar')
+    const sessionId = (await f.repository.findCohort(result.cohortId))!.sessions[0]!.id
+    f.setTime('2027-03-10T15:55:00.000Z')
+    const paula = await f.live.qualifySchoolEducator(
+      {
+        id: PAULA,
+        accountId: PAULA,
+        name: 'Paula',
+        staff: false,
+        schoolStaffInstitutionIds: [ESCOLA],
+      },
+      sessionId,
+      ['conduct'],
+    )
+    const versao = async () => (await f.live.room(paula, sessionId)).occurrence.version
+    await f.live.control(paula, sessionId, await versao(), { kind: 'open-lobby' })
+    // Os alunos entram pelo crachá: a sessão sem conta (a conta é o próprio perfil).
+    const aluno = (id: string, nome: string): LiveActor => ({
+      id,
+      accountId: id,
+      name: nome,
+      staff: false,
+    })
+    await f.live.join(aluno(BIA, 'Bia'), sessionId, { deviceId: randomUUID(), takeover: false })
+    await f.live.join(aluno(DUDA, 'Duda'), sessionId, { deviceId: randomUUID(), takeover: false })
+    await f.live.control(paula, sessionId, undefined, { kind: 'admit-all' })
+    f.setTime('2027-03-10T16:00:00.000Z')
+    await f.live.control(paula, sessionId, await versao(), { kind: 'start' })
+    const participantes = async () => {
+      const turma = (await f.repository.findCohort(result.cohortId))!
+      const encontro = turma.sessions.find((item) => item.id === sessionId)!
+      return turma.occurrences.find((item) => item.id === encontro.occurrenceId)!.participants
+    }
+    expect((await participantes()).every((item) => item.cameraLocked)).toBe(true)
+    expect(
+      await falha(
+        f.live.control(paula, sessionId, undefined, { kind: 'unlock-camera', learnerId: BIA }),
+      ),
+    ).toBeInstanceOf(LiveAccessError)
+    expect(
+      await falha(
+        f.live.control(paula, sessionId, undefined, { kind: 'speaking-mode', mode: 'open' }),
+      ),
+    ).toBeInstanceOf(LiveAccessError)
+    await f.live.control(paula, sessionId, undefined, { kind: 'grant-turn', learnerId: BIA })
+    expect((await participantes()).find((item) => item.learnerId === BIA)).toMatchObject({
+      turnGranted: true,
+      turnUntil: '2027-03-10T16:02:00.000Z',
+    })
+    // Dar a vez à Duda tira a da Bia.
+    await f.live.control(paula, sessionId, undefined, { kind: 'grant-turn', learnerId: DUDA })
+    const depois = await participantes()
+    expect(depois.find((item) => item.learnerId === BIA)?.turnGranted).toBe(false)
+    expect(depois.find((item) => item.learnerId === DUDA)?.turnGranted).toBe(true)
+    // A vez vence sozinha: o próximo heartbeat da professora a tira (e o SFU recebe a revogação).
+    f.setTime('2027-03-10T16:02:30.000Z')
+    const antes = f.changed.length
+    await f.live.heartbeat(paula, sessionId, randomUUID())
+    expect((await participantes()).find((item) => item.learnerId === DUDA)?.turnGranted).toBe(false)
+    expect(f.changed.length).toBeGreaterThan(antes)
   })
 })

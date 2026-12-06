@@ -5,6 +5,7 @@ import {
   addCalendarDays,
   isLiveDeliveryMode,
   isLiveSaveState,
+  LIVE_CLASSROOM_TURN_MS,
   LIVE_RECORDING_TERMS_VERSION,
   LIVE_SCHOOL_WORKSHOP_CAPACITY,
   LIVE_SEAT_HOLD_DEFAULT_MS,
@@ -17,6 +18,7 @@ import {
   type LiveControl,
   type LiveCourseSummary,
   type LiveCreateCohort,
+  type LiveEducatorAction,
   type LiveEnrollment,
   type LiveGroupHoldView,
   type LiveJoinRequest,
@@ -58,6 +60,7 @@ import {
   liveGroupCurrent,
   liveGroupHoldExpiry,
   liveGroupSlotState,
+  liveIsClassroom,
   liveOccupiedSeats,
   liveOnsiteQualificationIssue,
   liveRecordingGate,
@@ -70,6 +73,7 @@ import {
   liveSeatConfirmation,
   liveSeatHoldCurrent,
   liveSeatHoldExpiry,
+  liveTurnActive,
   occurrenceIsOpen,
   sameLiveRecordingPolicy,
   supervisionStatus,
@@ -109,6 +113,7 @@ import type {
   LiveRepository,
 } from '../../domain/ports/live-repository.port'
 import type { LiveRewardsPort } from '../../domain/ports/live-rewards.port'
+import type { SchoolWorkshopAuthoritySource } from '../../domain/ports/school-workshop-authority.port'
 import type { LiveParentAuthority } from './live-parent-authority'
 import { PublicLiveIdentities } from './public-live-identities'
 
@@ -148,6 +153,11 @@ export interface LiveServiceOptions {
    * ela, a turma da escola não nasce.
    */
   schoolSeats?: { seatInstitutions(profileId: string, now: Date): Promise<string[]> }
+  /**
+   * Oficinas da escola E-6: a delegação de agora no serviço das escolas. Sem ela, ninguém do app
+   * Escola conduz (a sessão sozinha não basta).
+   */
+  schoolAuthority?: SchoolWorkshopAuthoritySource
   /**
    * Achievements and missions when a child is received in a `live` encounter. Best effort,
    * outside the transaction: a failure never undoes nor fails the teacher's command.
@@ -229,6 +239,8 @@ const SCHOOL_ACTOR: LiveActor = {
 /** A turma da escola: o fuso da agenda e os dias de acesso de cada encontro. */
 const SCHOOL_WORKSHOP_TIME_ZONE = 'America/Sao_Paulo'
 const SCHOOL_WORKSHOP_ACCESS_DAYS = 30
+/** A delegação de agora fica guardada por 5 s (a meta de revogação da proposta técnica 08). */
+const SCHOOL_AUTHORITY_CACHE_MS = 5_000
 /** Pessoa da equipe interna, ou educadora com escopo por turma (Etapa 4, decisão 11). */
 const isLiveTeam = (actor: LiveActor) => actor.staff || actor.educator === true
 const recordingPublished = (aggregate: LiveCohortAggregate, sessionId: string, now: number) =>
@@ -826,6 +838,58 @@ export class LiveService {
       for (const occurrence of existing.occurrences)
         await this.options.onPermissionsChanged?.(occurrence.id)
     return result
+  }
+
+  private readonly schoolAuthorityCache = new Map<string, { allowed: boolean; until: number }>()
+
+  /** A delegação de agora, guardada por 5 s (revogar vale em segundos); indisponível = não. */
+  private async schoolAllows(
+    owner: LiveCohortOwner,
+    userId: string,
+    action: LiveEducatorAction,
+  ): Promise<boolean> {
+    const authority = this.options.schoolAuthority
+    if (!authority) return false
+    const key = `${owner.institutionId}:${userId}:${action}:${owner.classId}:${owner.format}`
+    const now = this.clock().getTime()
+    const cached = this.schoolAuthorityCache.get(key)
+    if (cached && cached.until > now) return cached.allowed
+    const allowed =
+      (await authority.allows(owner.institutionId, {
+        userId,
+        action,
+        classId: owner.classId,
+        format: owner.format,
+      })) === true
+    if (this.schoolAuthorityCache.size > 5_000) this.schoolAuthorityCache.clear()
+    this.schoolAuthorityCache.set(key, { allowed, until: now + SCHOOL_AUTHORITY_CACHE_MS })
+    return allowed
+  }
+
+  /**
+   * Oficinas da escola E-6: quem vem do app Escola entra como educadora desta turma só se (1) a
+   * turma é da escola do vínculo dela, (2) ela está na turma com o escopo vigente e (3) o serviço
+   * das escolas confirma AGORA a delegação para uma das ações pedidas, na turma e no formato. Lido
+   * antes de qualquer trava, sem I/O depois. Qualquer outra coisa devolve o ator como veio (e a sala
+   * a trata como quem não está na turma).
+   */
+  async qualifySchoolEducator(
+    actor: LiveActor,
+    sessionId: string,
+    actions: readonly LiveEducatorAction[],
+  ): Promise<LiveActor> {
+    const schools = actor.schoolStaffInstitutionIds
+    if (!schools?.length || actor.staff || actor.support) return actor
+    const aggregate = await this.repository.findBySession(sessionId)
+    const owner = aggregate?.cohort.owner
+    if (!aggregate || owner?.kind !== 'institution' || !schools.includes(owner.institutionId))
+      return actor
+    const now = this.clock().getTime()
+    for (const action of actions) {
+      if (!liveEducatorCan(aggregate.cohort, actor.id, action, now)) continue
+      if (await this.schoolAllows(owner, actor.id, action)) return { ...actor, educator: true }
+    }
+    return actor
   }
 
   /** A agenda cancelada: a turma fecha e as vagas saem (nada é apagado). Repetir não muda nada. */
@@ -2036,7 +2100,9 @@ export class LiveService {
       return { aggregate, session, occurrence, enrollment: null, grant: null, role: 'teacher' }
     const enrollment = aggregate.enrollments.find(
       (item) =>
-        item.accountId === actor.accountId &&
+        // A vaga da escola (E-5) é do PERFIL: a conta dela é a escola, e o aluno entra pelo crachá
+        // (sessão sem conta) ou pelo perfil de casa. O perfil autenticado é que casa.
+        (item.accountId === actor.accountId || item.source === 'institution') &&
         item.learnerId === actor.id &&
         item.status === 'active',
     )
@@ -2456,6 +2522,8 @@ export class LiveService {
           }
           occurrence.participants.push(participant)
         }
+        // Sala de aula online da escola (E-6): a câmera dos alunos fica desligada.
+        if (liveIsClassroom(context.aggregate.cohort)) participant.cameraLocked = true
         if (context.aggregate.cohort.course?.audience !== 'adult')
           participant.displayName = actor.name.trim() || 'Criador(a)'
         participant.seenAt = this.clock().toISOString()
@@ -2514,6 +2582,25 @@ export class LiveService {
           at: now,
         })
       occurrence.teachers[actor.id] = at
+      // Sala de aula online da escola (E-6): a vez de falar vencida sai, e o SFU recebe a revogação.
+      if (
+        occurrence.participants.some(
+          (item) => item.turnGranted && !liveTurnActive(item, now.getTime()),
+        )
+      ) {
+        const room = await this.mutateRoomView(actor, sessionId, (locked) => {
+          for (const item of locked.occurrence.participants)
+            if (item.turnGranted && !liveTurnActive(item, this.clock().getTime())) {
+              item.turnGranted = false
+              item.turnUntil = null
+              item.muteEpoch++
+            }
+          locked.occurrence.version++
+          return this.view(actor, locked)
+        })
+        await this.options.onPermissionsChanged?.(occurrence.id)
+        return room
+      }
       return this.publicIdentities.room(this.view(actor, context))
     }
     const participant = this.participation(actor, context, deviceId)
@@ -2816,6 +2903,8 @@ export class LiveService {
         }
         break
       case 'speaking-mode':
+        if (liveIsClassroom(context.aggregate.cohort) && command.mode === 'open')
+          throw new LiveAccessError('Na sala de aula online, cada aluno fala na sua vez.')
         occurrence.speakingMode = command.mode
         for (const participant of occurrence.participants) {
           participant.turnGranted = false
@@ -2895,7 +2984,21 @@ export class LiveService {
                 throw new LiveAccessError(
                   'O responsável desta criança desligou a voz nas oficinas.',
                 )
-              if (participant.admission === 'admitted') participant.turnGranted = true
+              if (participant.admission === 'admitted') {
+                // Sala de aula online da escola (E-6): uma pessoa por vez, com prazo.
+                if (liveIsClassroom(context.aggregate.cohort)) {
+                  for (const other of occurrence.participants)
+                    if (other !== participant && other.turnGranted) {
+                      other.turnGranted = false
+                      other.turnUntil = null
+                      other.muteEpoch++
+                    }
+                  participant.turnUntil = new Date(
+                    this.clock().getTime() + LIVE_CLASSROOM_TURN_MS,
+                  ).toISOString()
+                }
+                participant.turnGranted = true
+              }
               break
             case 'revoke-turn':
               participant.turnGranted = false
@@ -2929,6 +3032,10 @@ export class LiveService {
               participant.cameraLocked = true
               break
             case 'unlock-camera':
+              if (liveIsClassroom(context.aggregate.cohort))
+                throw new LiveAccessError(
+                  'Na sala de aula online, a câmera dos alunos fica desligada.',
+                )
               participant.cameraLocked = false
               break
           }

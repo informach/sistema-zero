@@ -16,8 +16,27 @@ encontro que cruza o horário em outra turma em rascunho ou aberta de QUALQUER d
 Os alunos: só quem tem a vaga da escola agora (`schoolSeats.seatInstitutions`, o
 `schoolAccessRepository`) vira vaga `source: 'institution'` com `accountId` = a escola; quem não tem
 volta em `excluded`. Formatos: presencial e sala de aula online até 40, grupo guiado online até 8
-(`LIVE_SCHOOL_WORKSHOP_CAPACITY`). Sem migration (documento da turma). ⚠️ Ainda não: quem conduz
-pela sessão do app Escola (a autoridade atual no Institutions) e a sala de 40 (E-6). Testes:
+(`LIVE_SCHOOL_WORKSHOP_CAPACITY`). Sem migration (documento da turma).
+
+**E-6, a condução (06/12/2026):**
+- *Quem conduz pelo app Escola:* `resolveLiveActor` leva `schoolStaffInstitutionIds` só da sessão
+  do app Escola da conta adulta com vínculo de equipe (sem suporte nem Kids). Nas rotas da sala
+  (`/members/live/sessions/:id[...]`), `qualifySchoolEducator` faz dela educadora SÓ na turma da
+  escola do vínculo, com o escopo vigente e a delegação de agora confirmada pelo serviço das escolas
+  (`schoolAuthority`, `POST /institutions/internal/school-workshops/authority`, guardada 5 s;
+  indisponível = não). Conduzir pede `conduct`; entrar, acompanhar, pedir e conversar, `conduct` ou
+  `assist`; a gravação, `review_recording`. A leitura vem antes de qualquer trava.
+- *A vaga da escola na sala:* `contextFor` casa a vaga `institution` pelo perfil autenticado (o
+  crachá não tem conta; a conta da vaga é a escola).
+- *Sala de aula online (`classroom`):* câmera dos alunos trancada na entrada e `unlock-camera`
+  recusado; `speaking-mode: open` recusado; `grant-turn` tira a vez de quem falava e dá
+  `turnUntil` (`LIVE_CLASSROOM_TURN_MS`, 2 min). A vez vencida não publica áudio
+  (`liveTurnActive` em `toMediaAccess`) e sai no próximo heartbeat da professora, com
+  `onPermissionsChanged` (a revogação no SFU).
+- ⚠️ Ainda não: a ajuda no projeto da criança pela educadora da escola (rotas do workspace), a
+  medição de 40 conexões (E-10) e as telas do app Escola (E-9).
+
+Testes:
 `tests/unit/live-school-workshop.test.ts`, `tests/integration/school-workshops-routes.test.ts` e o
 caso E-5 de `tests/db/live-seat-hold.test.ts`.
 

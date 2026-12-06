@@ -19,6 +19,12 @@ export interface LiveActor {
    * em que está, pelas ações do escopo (`educatorScopes`). Nunca vira `staff`.
    */
   educator?: boolean
+  /**
+   * Oficinas da escola E-6: as escolas do vínculo de equipe da sessão do app Escola (conta adulta,
+   * sem suporte). Sozinho não dá nada: o Members confere, a cada pedido da sala, a delegação de
+   * agora no serviço das escolas (`qualifySchoolEducator`).
+   */
+  schoolStaffInstitutionIds?: string[]
   /** Verified Gateway carrier; the Auth sources still requalify the SID for each protected action. */
   subjectKind?: 'adult_account' | 'learner_profile'
   sessionId?: string

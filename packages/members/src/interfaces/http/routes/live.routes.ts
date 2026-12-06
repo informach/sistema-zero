@@ -10,6 +10,7 @@ import {
   isPrivilegedActor,
   requireAdmin,
   resolveAccountId,
+  resolveCourseSession,
   resolveLearnerSubjectKind,
   resolveStudentName,
   resolveUserId,
@@ -144,8 +145,30 @@ export function resolveLiveActor(headers: Record<string, string | undefined>): L
         : headers[REGULAR_SESSION_HEADER],
     sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
     support: Boolean(headers['x-auth-impersonator-id'] || headers['x-auth-impersonation-mode']),
+    ...schoolStaffOf(headers),
   }
 }
+
+/**
+ * Oficinas da escola E-6: a sessão do app Escola da conta adulta com vínculo de equipe (sem suporte
+ * nem Kids) leva as escolas do vínculo. Só a conferência da sala (`qualifySchoolEducator`) faz dela
+ * educadora, e só na turma da escola, com a delegação de agora.
+ */
+function schoolStaffOf(
+  headers: Record<string, string | undefined>,
+): Pick<LiveActor, 'schoolStaffInstitutionIds'> {
+  if (headers['x-auth-impersonator-id'] || headers['x-auth-impersonation-mode']) return {}
+  if (headers['x-auth-kids-context']) return {}
+  const session = resolveCourseSession(headers)
+  if (session.app !== 'escola' || session.subjectKind !== 'adult_account') return {}
+  return session.schoolStaffInstitutionIds?.length
+    ? { schoolStaffInstitutionIds: [...session.schoolStaffInstitutionIds] }
+    : {}
+}
+
+/** Entrar, acompanhar e falar na sala: conduzir ou ajudar. Conduzir a sala: só conduzir. */
+const ROOM_ACTIONS = ['conduct', 'assist'] as const
+const CONDUCT_ACTIONS = ['conduct'] as const
 
 export function liveRoutes(deps: LiveRoutesDeps) {
   const guard = ({
@@ -165,6 +188,12 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     headers: Record<string, string | undefined>
     request: Request
   }) => assertNoLiveSupportWrite(headers, request.method)
+  // O ator da sala: quem vem do app Escola é conferido na turma da escola (E-6).
+  const roomActor = (
+    headers: Record<string, string | undefined>,
+    sessionId: string,
+    actions: readonly ('conduct' | 'assist' | 'review_recording')[] = ROOM_ACTIONS,
+  ) => deps.live.qualifySchoolEducator(resolveLiveActor(headers), sessionId, actions)
   const student = new Elysia({ prefix: '/members/live' })
     .onTransform(guard)
     .onBeforeHandle(support)
@@ -198,7 +227,7 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     )
     .get(
       '/sessions/:id',
-      ({ headers, params }) => deps.live.room(resolveLiveActor(headers), params.id),
+      async ({ headers, params }) => deps.live.room(await roomActor(headers, params.id), params.id),
       {
         params: idParams,
         // `planRevision` was the old script cache key: still accepted from older rooms, ignored.
@@ -207,14 +236,15 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     )
     .post(
       '/sessions/:id/join',
-      ({ headers, params, body }) => deps.live.join(resolveLiveActor(headers), params.id, body),
+      async ({ headers, params, body }) =>
+        deps.live.join(await roomActor(headers, params.id), params.id, body),
       { params: idParams, body: t.Object({ deviceId: uuid(), takeover: t.Boolean() }) },
     )
     .post(
       '/sessions/:id/heartbeat',
-      ({ headers, params, body }) =>
+      async ({ headers, params, body }) =>
         deps.live.heartbeat(
-          resolveLiveActor(headers),
+          await roomActor(headers, params.id),
           params.id,
           body.deviceId,
           body.activity && { ...body.activity, stepId: body.activity.stepId ?? null },
@@ -246,9 +276,9 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     )
     .post(
       '/sessions/:id/requests',
-      ({ headers, params, body }) =>
+      async ({ headers, params, body }) =>
         deps.live.request(
-          resolveLiveActor(headers),
+          await roomActor(headers, params.id),
           params.id,
           body.deviceId,
           body.kind,
@@ -265,8 +295,8 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     )
     .post(
       '/sessions/:id/chat',
-      ({ headers, params, body }) =>
-        deps.live.chat(resolveLiveActor(headers), params.id, body.deviceId, body.text),
+      async ({ headers, params, body }) =>
+        deps.live.chat(await roomActor(headers, params.id), params.id, body.deviceId, body.text),
       {
         params: idParams,
         body: t.Object({ deviceId: uuid(), text: t.String({ minLength: 1, maxLength: 500 }) }),
@@ -274,8 +304,13 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     )
     .post(
       '/sessions/:id/control',
-      ({ headers, params, body }) =>
-        deps.live.control(resolveLiveActor(headers), params.id, body.expectedVersion, body.command),
+      async ({ headers, params, body }) =>
+        deps.live.control(
+          await roomActor(headers, params.id, CONDUCT_ACTIONS),
+          params.id,
+          body.expectedVersion,
+          body.command,
+        ),
       {
         params: idParams,
         // The version is checked only for state transitions (start/end/open-lobby/cancel).
@@ -287,9 +322,12 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     )
     .get(
       '/sessions/:id/recording',
-      ({ headers, params, query }) =>
+      async ({ headers, params, query }) =>
         deps.live.recording(
-          { ...resolveLiveActor(headers), deliveryActor: ownPersonaActor(headers) },
+          {
+            ...(await roomActor(headers, params.id, ['review_recording'])),
+            deliveryActor: ownPersonaActor(headers),
+          },
           params.id,
           query.occurrenceId,
         ),
