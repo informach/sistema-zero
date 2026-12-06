@@ -60,7 +60,11 @@ export const CreationCleanupClaimBody = t.Optional(
 export const CreationCleanupFailureBody = t.Object({
   error: t.String({ minLength: 1, maxLength: 1000 }),
   attempts: t.Integer({ minimum: 1, maximum: 1000 }),
+  /** A ficha do claim do apagamento de um sujeito (`subject-erasure`); os outros jobs não têm. */
+  leaseToken: t.Optional(UUID),
 })
+/** Corpo OPCIONAL da confirmação: só o job `subject-erasure` manda a ficha do claim. */
+export const CreationCleanupCompleteBody = t.Optional(t.Object({ leaseToken: t.Optional(UUID) }))
 
 export const AccountDeletionFinalizeBody = t.Object({
   accountId: UUID,

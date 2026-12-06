@@ -4757,17 +4757,30 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `creations/adult/<conta>/`) e das duas pastas canônicas, com recibo durável. A retirada começa 20
   minutos depois, quando as URLs de envio já venceram. O trabalhador de limpeza do member-shell faz
   isso pelo escopo novo `subject-erasure`, sem finalizar a conta.
+- **Ficha do claim.** Cada claim da retirada leva uma ficha nova (`lease_token`). O trabalhador
+  devolve a ficha ao confirmar ou falhar. Repetir o apagamento apaga a ficha, e um claim depois do
+  prazo troca a ficha. Assim, o aviso de um claim velho não fecha um registro cujos prefixos mudaram:
+  ele não muda nada e não conta como falha. O próximo claim recebe a lista unida.
 - **Perfil antigo com o UUID da conta.** A pasta `creations/<id>/` também tem coisas do adulto. Aí só
   saem as pastas das ferramentas Kids e as cópias exatas da galeria da criança.
 - **O que fica pendente.** Com a fonte das criações pausada (`frozen`) ou virada (`canonical`), o V1
   não pode ser apagado: as linhas são contadas e voltam como pendência, com o motivo, sem erro. A
   intenção que apaga o V1 pausado é um lote posterior. Uma cópia de galeria sem pasta conhecida
   também fica pendente.
+- **Limites registrados.**
+  - Com a fonte pausada, os arquivos V1 saem e as linhas V1 ficam pendentes. A importação da virada
+    tem de pular o sujeito cercado.
+  - No perfil antigo com o UUID da conta, o Pensa e a voz da criança em `creations/<id>/` ficam. As
+    cópias de galeria anteriores a `gallery_copy_attempts` também ficam.
+  - A conferência do UUID igual é cuidadosa demais de propósito: qualquer sinal de uma conta com esse
+    UUID estreita a varredura.
 - **Migrations.** Members 0289 (gerada, a tabela `creation_subject_erasures`: autorização, prefixos com
-  CHECK, recibo e fila) e 0290 (custom: as cinco cercas de permanência aceitam o DELETE do sujeito
+  CHECK, recibo, fila e ficha do claim) e 0290 (custom: as cinco cercas de permanência aceitam o DELETE do sujeito
   cujo apagamento a mesma transação gravou; o resto fica igual à 0220).
-- **Testes.** `creation-subject-erasure` (11: prefixos tirados das funções de chave, o caso do UUID
-  igual, a ordem das travas, o registro antes de apagar e o V1 pendente fora do `legacy`),
+- **Testes.** `creation-subject-erasure` (13: prefixos tirados das funções de chave, o caso do UUID
+  igual, a ordem das travas, o registro antes de apagar, o V1 pendente fora do `legacy` e a ficha:
+  claim, repetição com prefixo a mais, aviso velho sem efeito, novo claim fecha),
   `creation-subject-erasure-fences` (7: cada cerca é a 0220 mais um bloco), `creation-cleanup.service`
-  (2), `learner-removal-coverage` (1) e, no member-shell, `creation-cleanup-routes` (18: só os
-  prefixos do sujeito, sem finalizar a conta).
+  (2), `creation-cleanup-routes` do Members (8: a ficha chega ao serviço), `learner-removal-coverage`
+  (1) e, no member-shell, `creation-cleanup-routes` (22: só os prefixos do sujeito, a ficha de volta,
+  aviso velho sem falha, sem finalizar a conta).

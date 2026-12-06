@@ -319,10 +319,54 @@ test.each([
 })
 
 // Virada, peça 1: o apagamento das criações de UM sujeito agenda só prefixos daquele sujeito. O
-// worker apaga e confirma, nunca finaliza a conta; um prefixo largo ou de outro sujeito vira falha.
+// worker apaga e confirma com a ficha do claim, nunca finaliza a conta; um prefixo largo ou de outro
+// sujeito vira falha; o ack de um claim velho (ficha trocada) não conta nem vira falha.
 const P = '11111111-1111-4111-8111-111111111111'
 const OTHER = '33333333-3333-4333-8333-333333333333'
+const TOKEN = '77777777-7777-4777-8777-777777777777'
 const COPY = `creations/${P}/lesson-submissions/44444444-4444-4444-8444-444444444444/55555555-5555-4555-8555-555555555555/66666666-6666-4666-8666-666666666666/`
+
+async function runErasureJob(job: Record<string, unknown>, ack: unknown = { completed: true }) {
+  const calls: { path: string; body?: unknown }[] = []
+  const deleted: (readonly string[])[] = []
+  let claimed = false
+  const gateway = {
+    async gatewayFetchHmac(path: string, options?: { body?: unknown }) {
+      if (
+        path === '/members/internal/creation-retirements/claim' ||
+        path === '/members/internal/activity-demo-private/claim' ||
+        path === '/members/internal/activity-attempt-objects/claim' ||
+        path === '/hub/internal/learner-attachment-cleanups/claim' ||
+        path === '/hub/internal/attachment-object-cleanups/claim'
+      )
+        return { status: 204, body: null }
+      calls.push({ path, body: options?.body })
+      if (path.endsWith('/complete')) return { status: 200, body: ack }
+      if (!path.endsWith('/claim')) return { status: 200, body: {} }
+      if (claimed) return { status: 204, body: null }
+      claimed = true
+      return { status: 200, body: { job: { id: 'erasure', scope: 'subject-erasure', ...job } } }
+    },
+  } as unknown as GatewayModule
+  const route = createCreationCleanupWorkerRoutes({
+    gateway,
+    deletePrefixes: async (list) => {
+      deleted.push(list)
+    },
+    deleteObjects: async () => {
+      throw new Error('A prova não entrega chaves soltas')
+    },
+  }).creationCleanupWorker
+  const response = await route.POST(request())
+  return {
+    status: response.status,
+    json: (await response.json()) as { completed: number; failed: number },
+    calls,
+    paths: calls.map((call) => call.path),
+    deleted,
+  }
+}
+
 test.each([
   [
     'whole',
@@ -349,95 +393,52 @@ test.each([
   ['all-submissions', [`creations/${P}/lesson-submissions/`], false],
   ['empty', [], false],
 ] as const)('subject erasure deletes only that subject prefixes, without finalize (%s)', async (_shape, prefixes, valid) => {
-  const paths: string[] = []
-  const deleted: (readonly string[])[] = []
-  let claimed = false
-  const gateway = {
-    async gatewayFetchHmac(path: string) {
-      if (
-        path === '/members/internal/creation-retirements/claim' ||
-        path === '/members/internal/activity-demo-private/claim' ||
-        path === '/members/internal/activity-attempt-objects/claim' ||
-        path === '/hub/internal/learner-attachment-cleanups/claim' ||
-        path === '/hub/internal/attachment-object-cleanups/claim'
-      )
-        return { status: 204, body: null }
-      paths.push(path)
-      if (!path.endsWith('/claim')) return { status: 200, body: {} }
-      if (claimed) return { status: 204, body: null }
-      claimed = true
-      return {
-        status: 200,
-        body: {
-          job: {
-            id: 'erasure',
-            scope: 'subject-erasure',
-            accountId: null,
-            attempts: 1,
-            userIds: [],
-            prefixes,
-          },
-        },
-      }
-    },
-  } as unknown as GatewayModule
-  const route = createCreationCleanupWorkerRoutes({
-    gateway,
-    deletePrefixes: async (list) => {
-      deleted.push(list)
-    },
-    deleteObjects: async () => {
-      throw new Error('A prova não entrega chaves soltas')
-    },
-  }).creationCleanupWorker
-  expect((await route.POST(request())).status).toBe(200)
-  expect(deleted).toEqual(valid ? [prefixes] : [])
-  expect(paths.includes('/members/internal/creation-cleanups/erasure/complete')).toBe(valid)
-  expect(paths.includes('/members/internal/creation-cleanups/erasure/fail')).toBe(!valid)
-  expect(paths.some((path) => path.includes('account-deletion'))).toBe(false)
+  const run = await runErasureJob({
+    accountId: null,
+    attempts: 1,
+    userIds: [],
+    prefixes,
+    leaseToken: TOKEN,
+  })
+  expect(run.status).toBe(200)
+  expect(run.deleted).toEqual(valid ? [prefixes] : [])
+  const complete = run.calls.find(
+    (call) => call.path === '/members/internal/creation-cleanups/erasure/complete',
+  )
+  const fail = run.calls.find(
+    (call) => call.path === '/members/internal/creation-cleanups/erasure/fail',
+  )
+  // A ficha do claim volta no complete e no fail.
+  expect(complete?.body ?? null).toEqual(valid ? { leaseToken: TOKEN } : null)
+  expect(fail?.body ?? null).toEqual(
+    valid
+      ? null
+      : { error: 'Job de apagamento do sujeito inválido', attempts: 1, leaseToken: TOKEN },
+  )
+  expect(run.paths.some((path) => path.includes('account-deletion'))).toBe(false)
 })
 
-test('subject erasure job carrying an account or profiles is refused', async () => {
-  const paths: string[] = []
-  const deleted: (readonly string[])[] = []
-  let claimed = false
-  const gateway = {
-    async gatewayFetchHmac(path: string) {
-      if (
-        path === '/members/internal/creation-retirements/claim' ||
-        path === '/members/internal/activity-demo-private/claim' ||
-        path === '/members/internal/activity-attempt-objects/claim' ||
-        path === '/hub/internal/learner-attachment-cleanups/claim' ||
-        path === '/hub/internal/attachment-object-cleanups/claim'
-      )
-        return { status: 204, body: null }
-      paths.push(path)
-      if (!path.endsWith('/claim')) return { status: 200, body: {} }
-      if (claimed) return { status: 204, body: null }
-      claimed = true
-      return {
-        status: 200,
-        body: {
-          job: {
-            id: 'erasure',
-            scope: 'subject-erasure',
-            accountId: P,
-            attempts: 1,
-            userIds: [P],
-            prefixes: [`creations/${P}/`],
-          },
-        },
-      }
-    },
-  } as unknown as GatewayModule
-  const route = createCreationCleanupWorkerRoutes({
-    gateway,
-    deletePrefixes: async (list) => {
-      deleted.push(list)
-    },
-  }).creationCleanupWorker
-  expect((await route.POST(request())).status).toBe(200)
-  expect(deleted).toEqual([])
-  expect(paths).toContain('/members/internal/creation-cleanups/erasure/fail')
-  expect(paths.some((path) => path.includes('account-deletion'))).toBe(false)
+test.each([
+  ['with an account', { accountId: P, userIds: [], leaseToken: TOKEN }],
+  ['with profiles', { accountId: null, userIds: [P], leaseToken: TOKEN }],
+  ['without the lease token', { accountId: null, userIds: [] }],
+  ['with a malformed lease token', { accountId: null, userIds: [], leaseToken: 'ficha' }],
+] as const)('subject erasure job %s is refused before any deletion', async (_shape, fields) => {
+  const run = await runErasureJob({ ...fields, attempts: 2, prefixes: [`creations/${P}/`] })
+  expect(run.deleted).toEqual([])
+  expect(run.paths).toContain('/members/internal/creation-cleanups/erasure/fail')
+  expect(run.paths).not.toContain('/members/internal/creation-cleanups/erasure/complete')
+  expect(run.paths.some((path) => path.includes('account-deletion'))).toBe(false)
+})
+
+test('a stale subject erasure ack (token replaced) is a no-op, not a failure', async () => {
+  const run = await runErasureJob(
+    { accountId: null, attempts: 1, userIds: [], prefixes: [`creations/${P}/`], leaseToken: TOKEN },
+    { completed: false },
+  )
+  expect(run.status).toBe(200)
+  expect(run.json.completed).toBe(0)
+  expect(run.json.failed).toBe(0)
+  expect(run.deleted).toEqual([[`creations/${P}/`]])
+  expect(run.paths).not.toContain('/members/internal/creation-cleanups/erasure/fail')
 })

@@ -7,7 +7,7 @@ import {
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, asc, eq, inArray, isNotNull, isNull, lt, lte, or, type SQL, sql } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull, lt, lte, or, type SQL, sql } from 'drizzle-orm'
 import { CreationHistoryUnavailableError } from '../../../domain/creations/creation-history'
 import {
   CANONICAL_CREATION_ERASURE_TABLES,
@@ -314,6 +314,8 @@ export async function eraseCanonicalSubjectCreationsOn(
   const erasureId = existing?.id ?? randomUUID()
   await beforeSql()
   if (existing)
+    // A repetição solta o arrendamento e apaga a ficha: o ack de um claim anterior (que recebeu a
+    // lista velha de prefixos) não confirma mais nada; o próximo claim recebe a lista unida.
     await tx
       .update(creationSubjectErasures)
       .set({
@@ -321,6 +323,7 @@ export async function eraseCanonicalSubjectCreationsOn(
         prefixes,
         notBefore,
         lockedAt: null,
+        leaseToken: null,
         lastError: null,
         completedAt: null,
         updatedAt: now,
@@ -442,6 +445,9 @@ export async function eraseCanonicalSubjectCreationsOn(
 /**
  * A fila da retirada dos prefixos (escopo `subject-erasure` da limpeza do member-shell). O job
  * nunca carrega conta nem perfis: o trabalhador só apaga os prefixos e confirma, sem finalizar.
+ * Cada claim leva uma ficha nova (`lease_token`); confirmar e falhar exigem a ficha atual. Uma
+ * repetição do apagamento (prefixos novos) ou um claim depois do prazo apaga ou troca a ficha: o
+ * ack do claim velho muda zero linhas e devolve `false`, sem erro.
  */
 export class DrizzleCreationSubjectErasureQueue {
   constructor(private readonly db: Database) {}
@@ -465,10 +471,11 @@ export class DrizzleCreationSubjectErasureQueue {
         .limit(1)
         .for('update', { skipLocked: true })
       if (!row) return null
-      const attempts = row.attempts + 1
+      const attempts = row.attempts + 1,
+        leaseToken = randomUUID()
       await tx
         .update(creationSubjectErasures)
-        .set({ lockedAt: now, attempts, updatedAt: now })
+        .set({ lockedAt: now, leaseToken, attempts, updatedAt: now })
         .where(eq(creationSubjectErasures.id, row.id))
       return {
         id: row.id,
@@ -477,31 +484,52 @@ export class DrizzleCreationSubjectErasureQueue {
         userIds: [],
         prefixes: row.prefixes,
         attempts,
+        leaseToken,
       }
     })
   }
 
-  /** Só a tentativa arrendada confirma: uma repetição do apagamento solta o arrendamento. */
-  async complete(id: string, now: Date): Promise<boolean> {
+  /** Só a ficha do claim atual confirma (a lista de prefixos que esse claim recebeu). */
+  async complete(id: string, now: Date, leaseToken: string): Promise<boolean> {
+    if (!UUID.test(leaseToken)) return false
     const rows = await this.db
       .update(creationSubjectErasures)
-      .set({ completedAt: now, lockedAt: null, lastError: null, updatedAt: now })
+      .set({ completedAt: now, lockedAt: null, leaseToken: null, lastError: null, updatedAt: now })
       .where(
         and(
           eq(creationSubjectErasures.id, id),
+          eq(creationSubjectErasures.leaseToken, leaseToken),
           isNull(creationSubjectErasures.completedAt),
-          isNotNull(creationSubjectErasures.lockedAt),
         ),
       )
       .returning({ id: creationSubjectErasures.id })
     return rows.length === 1
   }
 
-  async fail(id: string, error: string, now: Date, retryAt: Date): Promise<boolean> {
+  async fail(
+    id: string,
+    error: string,
+    now: Date,
+    retryAt: Date,
+    leaseToken: string,
+  ): Promise<boolean> {
+    if (!UUID.test(leaseToken)) return false
     const rows = await this.db
       .update(creationSubjectErasures)
-      .set({ lockedAt: null, lastError: error.slice(0, 1000), notBefore: retryAt, updatedAt: now })
-      .where(and(eq(creationSubjectErasures.id, id), isNull(creationSubjectErasures.completedAt)))
+      .set({
+        lockedAt: null,
+        leaseToken: null,
+        lastError: error.slice(0, 1000),
+        notBefore: retryAt,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(creationSubjectErasures.id, id),
+          eq(creationSubjectErasures.leaseToken, leaseToken),
+          isNull(creationSubjectErasures.completedAt),
+        ),
+      )
       .returning({ id: creationSubjectErasures.id })
     return rows.length === 1
   }

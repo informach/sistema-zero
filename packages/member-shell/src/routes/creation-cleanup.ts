@@ -20,9 +20,12 @@ interface CleanupJob {
   prefixes: string[]
   objectKeys?: string[]
   attempts: number
+  /** Só no `subject-erasure`: a ficha deste claim, devolvida no complete e no fail. */
+  leaseToken?: string
 }
 
 const uuid = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+const leaseTokenShape = new RegExp(`^${uuid}$`)
 const generation = '\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z'
 /**
  * Virada, peça 1: os prefixos das criações de UM sujeito (`creation_subject_erasures` no Members).
@@ -158,6 +161,13 @@ export function createCreationCleanupWorkerRoutes(deps: {
               { status: 502 },
             )
           }
+          // A ficha do apagamento de um sujeito volta no complete e no fail (cerca de claim velho).
+          const lease =
+            job.scope === 'subject-erasure' &&
+            typeof job.leaseToken === 'string' &&
+            leaseTokenShape.test(job.leaseToken)
+              ? { leaseToken: job.leaseToken }
+              : null
           try {
             if (
               job.accountId === null &&
@@ -168,6 +178,7 @@ export function createCreationCleanupWorkerRoutes(deps: {
             if (job.scope === 'subject-erasure') {
               // Só os prefixos do sujeito: sem conta, sem perfis, sem chaves soltas, sem finalize.
               if (
+                !lease ||
                 job.accountId !== null ||
                 job.userIds.length !== 0 ||
                 job.objectKeys !== undefined ||
@@ -201,18 +212,24 @@ export function createCreationCleanupWorkerRoutes(deps: {
               })
               if (finalized.status >= 400) throw new Error(`finalize ${path} ${finalized.status}`)
             }
-            const ack = await deps.gateway.gatewayFetchHmac(
+            const ack = await deps.gateway.gatewayFetchHmac<{ completed?: boolean }>(
               `/members/internal/creation-cleanups/${encodeURIComponent(job.id)}/complete`,
-              { method: 'POST' },
+              lease ? { method: 'POST', body: lease } : { method: 'POST' },
             )
             if (ack.status >= 400) throw new Error(`ack ${ack.status}`)
+            // Claim velho (o apagamento foi repetido ou reivindicado de novo): o Members não
+            // confirma nada. Não é falha: o próximo claim recebe a lista atual.
+            if (lease && ack.body?.completed === false) continue
             completed += 1
           } catch (error) {
             failed += 1
             const message = error instanceof Error ? error.message : 'Falha desconhecida'
             await deps.gateway.gatewayFetchHmac(
               `/members/internal/creation-cleanups/${encodeURIComponent(job.id)}/fail`,
-              { method: 'POST', body: { error: message, attempts: job.attempts } },
+              {
+                method: 'POST',
+                body: { error: message, attempts: job.attempts, ...(lease ?? {}) },
+              },
             )
           }
         }

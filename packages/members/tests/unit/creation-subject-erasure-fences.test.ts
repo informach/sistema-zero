@@ -122,6 +122,7 @@ describe('0289: creation_subject_erasures no esquema do Drizzle', () => {
         'creator_account_snapshot_id',
         'id',
         'last_error',
+        'lease_token',
         'locked_at',
         'not_before',
         'prefixes',

@@ -119,7 +119,10 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       : null
   }
 
-  async complete(id: string, now: Date): Promise<boolean> {
+  async complete(id: string, now: Date, leaseToken?: string): Promise<boolean> {
+    // Só o apagamento de um sujeito tem ficha; sem ela, essa fila nunca confirma.
+    if (leaseToken !== undefined)
+      return new DrizzleCreationSubjectErasureQueue(this.db).complete(id, now, leaseToken)
     const rows = await this.db
       .update(creationCleanupJobs)
       .set({ completedAt: now, lockedAt: null, lastError: null, updatedAt: now })
@@ -135,12 +138,25 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       plans.length === 1 ||
       (await new DrizzleGalleryCopyRepository(this.db).complete(id, now)) ||
       (await new DrizzlePintaRetirementRepository(this.db).complete(id)) ||
-      (await new DrizzleStudioSealedRetirementRepository(this.db).complete(id)) ||
-      new DrizzleCreationSubjectErasureQueue(this.db).complete(id, now)
+      new DrizzleStudioSealedRetirementRepository(this.db).complete(id)
     )
   }
 
-  async fail(id: string, error: string, now: Date, retryAt: Date): Promise<boolean> {
+  async fail(
+    id: string,
+    error: string,
+    now: Date,
+    retryAt: Date,
+    leaseToken?: string,
+  ): Promise<boolean> {
+    if (leaseToken !== undefined)
+      return new DrizzleCreationSubjectErasureQueue(this.db).fail(
+        id,
+        error,
+        now,
+        retryAt,
+        leaseToken,
+      )
     const rows = await this.db
       .update(creationCleanupJobs)
       .set({ lockedAt: null, lastError: error, notBefore: retryAt, updatedAt: now })
@@ -156,8 +172,7 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       plans.length === 1 ||
       (await new DrizzleGalleryCopyRepository(this.db).fail(id, error, now, retryAt)) ||
       (await new DrizzlePintaRetirementRepository(this.db).fail(id, retryAt)) ||
-      (await new DrizzleStudioSealedRetirementRepository(this.db).fail(id, retryAt)) ||
-      new DrizzleCreationSubjectErasureQueue(this.db).fail(id, error, now, retryAt)
+      new DrizzleStudioSealedRetirementRepository(this.db).fail(id, retryAt)
     )
   }
 }

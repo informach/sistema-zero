@@ -88,6 +88,57 @@ describe('claim da fila de limpeza', () => {
   })
 })
 
+describe('ficha do apagamento de um sujeito no complete e no fail', () => {
+  function tokenApp() {
+    const completes: Array<{ id: string; leaseToken?: string }> = []
+    const fails: Array<{ id: string; leaseToken?: string }> = []
+    const service = new CreationCleanupService({
+      claimDue: async () => null,
+      complete: async (id, _now, leaseToken) => {
+        completes.push({ id, leaseToken })
+        return leaseToken === LEASE
+      },
+      fail: async (id, _error, _now, _retryAt, leaseToken) => {
+        fails.push({ id, leaseToken })
+        return leaseToken === LEASE
+      },
+    })
+    const app = withErrors().use(creationCleanupRoutes({ cleanup: service, internalToken: TOKEN }))
+    return { app, completes, fails }
+  }
+  const LEASE = '77777777-7777-4777-8777-777777777777'
+  const post = (path: string, body?: unknown) =>
+    new Request(`http://localhost/members/internal/creation-cleanups/${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-internal-token': TOKEN },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+
+  test('a ficha chega ao serviço; sem corpo, o complete de sempre continua valendo', async () => {
+    const { app, completes, fails } = tokenApp()
+    const id = randomUUID()
+    const done = await app.handle(post(`${id}/complete`, { leaseToken: LEASE }))
+    expect(await done.json()).toEqual({ completed: true })
+    const stale = await app.handle(post(`${id}/complete`, { leaseToken: randomUUID() }))
+    expect(await stale.json()).toEqual({ completed: false })
+    const legacy = await app.handle(post(`${id}/complete`))
+    expect(legacy.status).toBe(200)
+    const failed = await app.handle(
+      post(`${id}/fail`, { error: 'R2 fora', attempts: 1, leaseToken: LEASE }),
+    )
+    expect(await failed.json()).toEqual({ released: true })
+    expect(completes.map((call) => call.leaseToken)).toEqual([LEASE, expect.any(String), undefined])
+    expect(fails).toEqual([{ id, leaseToken: LEASE }])
+  })
+
+  test('ficha fora do formato é recusada na borda', async () => {
+    const { app, completes } = tokenApp()
+    const response = await app.handle(post(`${randomUUID()}/complete`, { leaseToken: 'ficha' }))
+    expect(response.status).toBe(400)
+    expect(completes).toEqual([])
+  })
+})
+
 describe('finalize da exclusão de conta', () => {
   function finalizeApp(fenced: boolean) {
     const purged: Array<{ userIds: string[]; accountId: string }> = []

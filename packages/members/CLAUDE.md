@@ -52,13 +52,27 @@
   - Em `frozen`, os prefixos V1 também são agendados: os bytes saem e as linhas ficam pendentes.
 - **Retirada:** `DrizzleCreationSubjectErasureQueue` atende o escopo `subject-erasure` da fila de
   limpeza (`CREATION_CLEANUP_SCOPES`). O job vai sem conta e sem perfis; o worker do member-shell
-  confere os prefixos, apaga e confirma, sem finalizar a conta. Só a tentativa arrendada confirma.
+  confere os prefixos, apaga e confirma, sem finalizar a conta.
+  - **Ficha do claim (`lease_token`):** cada claim grava uma ficha nova e manda no job
+    (`leaseToken`). O worker devolve a ficha no corpo do complete e do fail
+    (`CreationCleanupCompleteBody`, `CreationCleanupFailureBody`), e a fila só muda a linha com
+    `id`, a ficha atual e `completed_at` nulo. Toda repetição do apagamento apaga a ficha; um claim
+    depois do prazo troca a ficha. O ack de um claim velho muda zero linhas e volta
+    `{ completed: false }`: o worker trata como nada a fazer (não conta, não falha) e o próximo claim
+    recebe a lista unida. Sem ficha, essa fila nunca confirma. Os outros jobs ignoram a ficha.
+  - CHECK: `lease_token` e `locked_at` andam juntos.
+- **Limites registrados (06/12):**
+  - Em `frozen`, os bytes V1 saem e as linhas V1 ficam pendentes: a importação da virada tem de
+    pular o sujeito cercado.
+  - No perfil com o UUID da conta, o Pensa e a voz da criança em `creations/<id>/` e as cópias de
+    galeria anteriores a `gallery_copy_attempts` não são varridos.
+  - A sonda do UUID igual é conservadora: qualquer sinal de conta com esse UUID estreita a varredura.
 - **Recibo** (`CreationSubjectErasureReceipt`, também guardado na linha): `policy`
   (`members-creation-subject-erasure-v1`), `erasureId`, `subject`, `sourceMode`, `deleted` por
   tabela, `scheduled` (`prefixes`, `legacySweep`, `notBefore`), `pending` e `erasedAt`.
-- **Testes:** `tests/unit/creation-subject-erasure.test.ts` (prefixos e a ordem dos comandos num
-  banco de mentira) e `tests/unit/creation-subject-erasure-fences.test.ts`. A prova no banco real
-  entra junto com as migrations geradas.
+- **Testes:** `tests/unit/creation-subject-erasure.test.ts` (prefixos, a ordem dos comandos e a
+  ficha da fila num banco de mentira) e `tests/unit/creation-subject-erasure-fences.test.ts`. A
+  prova no banco real entra junto com as migrations geradas.
 
 ## Gravação das turmas online da escola (06/12/2026, oficinas da escola E-8)
 

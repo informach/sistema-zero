@@ -21,12 +21,16 @@ interface CreationCleanupFields {
   attempts: number
 }
 
-/** An institutional copy or a subject erasure can never be interpreted as deletion of an account. */
+/**
+ * An institutional copy or a subject erasure can never be interpreted as deletion of an account.
+ * A subject erasure carries the lease token of this claim: complete/fail must send it back, and a
+ * stale token (the erasure was repeated or re-claimed since) changes nothing.
+ */
 export type CreationCleanupJob = CreationCleanupFields &
   (
-    | { scope?: CreationCleanupScope; accountId: string }
+    | { scope?: Exclude<CreationCleanupScope, 'subject-erasure'>; accountId: string }
     | { scope: 'gallery'; accountId: null }
-    | { scope: 'subject-erasure'; accountId: null }
+    | { scope: 'subject-erasure'; accountId: null; leaseToken: string }
   )
 
 /** Fila durável da limpeza R2 posterior ao vencimento das URLs pré-assinadas. */
@@ -40,6 +44,7 @@ export interface CreationCleanupRepository {
     leaseExpiredBefore: Date,
     scopes: readonly CreationCleanupScope[],
   ): Promise<CreationCleanupJob | null>
-  complete(id: string, now: Date): Promise<boolean>
-  fail(id: string, error: string, now: Date, retryAt: Date): Promise<boolean>
+  /** `leaseToken`: required by the subject-erasure queue (fencing); ignored by the others. */
+  complete(id: string, now: Date, leaseToken?: string): Promise<boolean>
+  fail(id: string, error: string, now: Date, retryAt: Date, leaseToken?: string): Promise<boolean>
 }

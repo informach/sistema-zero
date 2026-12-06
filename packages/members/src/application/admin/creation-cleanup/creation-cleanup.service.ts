@@ -32,13 +32,14 @@ export class CreationCleanupService {
     return this.repo.claimDue(now, new Date(now.getTime() - LEASE_MS), known)
   }
 
-  complete(id: string): Promise<boolean> {
-    return this.repo.complete(id, this.clock())
+  /** `leaseToken`: a ficha do claim do apagamento de um sujeito; a ficha velha não confirma. */
+  complete(id: string, leaseToken?: string): Promise<boolean> {
+    return this.repo.complete(id, this.clock(), leaseToken)
   }
 
-  fail(id: string, error: string, attempts: number): Promise<boolean> {
+  fail(id: string, error: string, attempts: number, leaseToken?: string): Promise<boolean> {
     const now = this.clock()
     const retryAt = new Date(now.getTime() + creationCleanupRetryDelayMs(attempts))
-    return this.repo.fail(id, error.slice(0, 1000), now, retryAt)
+    return this.repo.fail(id, error.slice(0, 1000), now, retryAt, leaseToken)
   }
 }

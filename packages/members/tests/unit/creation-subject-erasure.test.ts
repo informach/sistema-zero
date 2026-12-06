@@ -13,6 +13,7 @@ import {
   canonicalSubjectLessonCreationPrefix,
   creationSubjectErasurePrefixes,
   creationSubjectErasurePrefixesValid,
+  DrizzleCreationSubjectErasureQueue,
   eraseCanonicalSubjectCreationsOn,
   legacySubjectCreationPrefix,
 } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure'
@@ -202,12 +203,14 @@ type Scenario = {
   copies?: { generation: string; block_id: string; request_id: string | null }[]
   rows?: Record<string, number>
 }
-function fakeDatabase(scenario: Scenario) {
+function fakeDatabase(scenario: Scenario, store?: ErasureStore) {
   const log: { sql: string; params: unknown[] }[] = []
   const tableOf = (text: string) => /"members"\."([a-z_]+)"/.exec(text)?.[1] ?? ''
   const db = drizzle(
     async (text, params) => {
       log.push({ sql: text, params })
+      const stored = store?.handle(text, params)
+      if (stored) return stored
       const rows = scenario.rows ?? {}
       if (text.includes('as shared')) return { rows: [{ shared: scenario.sharedProbe === true }] }
       if (text.includes('from "members"."creation_subject_generations" where subject_kind='))
@@ -226,7 +229,126 @@ function fakeDatabase(scenario: Scenario) {
     },
     { casing: 'snake_case' },
   )
-  return { tx: db as unknown as Parameters<typeof eraseCanonicalSubjectCreationsOn>[0], log }
+  // O pg-proxy não abre transação: a fila roda o trabalho direto (cada comando é atômico aqui).
+  const queueDb = Object.assign(db, {
+    transaction: async (work: (tx: typeof db) => Promise<unknown>) => work(db),
+  })
+  return {
+    tx: db as unknown as Parameters<typeof eraseCanonicalSubjectCreationsOn>[0],
+    db: queueDb as unknown as ConstructorParameters<typeof DrizzleCreationSubjectErasureQueue>[0],
+    log,
+  }
+}
+
+/**
+ * Uma tabela `creation_subject_erasures` em memória que interpreta o SQL que o Drizzle gera para
+ * ela (select/insert/update com `=`, `<`, `<=`, `is null`, `is not null`, `and`, `or`). Só para
+ * provar a ficha da fila sem banco; o banco real prova o mesmo em `tests/db/`.
+ */
+type ErasureStore = ReturnType<typeof erasureStore>
+function erasureStore() {
+  const TABLE = '"members"."creation_subject_erasures"'
+  const rows: Record<string, unknown>[] = []
+  let transactionId = 1000
+  const column = (name: string) => `${TABLE}."${name}"`
+  const value = (token: string, params: unknown[]) =>
+    token === 'pg_current_xact_id()::text'
+      ? String(transactionId)
+      : params[Number(token.slice(1)) - 1]
+  function matches(where: string, row: Record<string, unknown>, params: unknown[]): boolean {
+    const tokens =
+      where.match(
+        /\(|\)|\band\b|\bor\b|"[^"]+"\."[^"]+"\."[a-z_]+" (?:= \$\d+|<= \$\d+|< \$\d+|is not null|is null)/g,
+      ) ?? []
+    let at = 0
+    const atom = (token: string) => {
+      const [, name, op, param] =
+        /\."([a-z_]+)" (=|<=|<|is not null|is null)(?: (\$\d+))?$/.exec(token) ?? []
+      const left = row[name as string] ?? null
+      if (op === 'is null') return left === null
+      if (op === 'is not null') return left !== null
+      const right = value(param as string, params)
+      if (op === '=') return left === right
+      if (left === null || right === null) return false
+      return op === '<' ? String(left) < String(right) : String(left) <= String(right)
+    }
+    const factor = (): boolean => {
+      const token = tokens[at++] as string
+      if (token !== '(') return atom(token)
+      const inner = expression()
+      at++
+      return inner
+    }
+    const term = (): boolean => {
+      let result = factor()
+      while (tokens[at] === 'and') {
+        at++
+        result = factor() && result
+      }
+      return result
+    }
+    const expression = (): boolean => {
+      let result = term()
+      while (tokens[at] === 'or') {
+        at++
+        result = term() || result
+      }
+      return result
+    }
+    return expression()
+  }
+  const whereOf = (text: string) =>
+    / where (.*?)(?: order by | limit | for update| returning |$)/.exec(text)?.[1] ?? ''
+  function handle(text: string, params: unknown[]): { rows: unknown[] } | null {
+    if (text.startsWith(`insert into ${TABLE} `)) {
+      const [, names = '', values = ''] = /\(([^)]*)\) values \((.*)\)$/.exec(text) ?? []
+      const defaults: Record<string, unknown> = {
+        transaction_id: String(transactionId),
+        attempts: 0,
+      }
+      const row: Record<string, unknown> = {}
+      const valueTokens = values.split(', ')
+      names.split(', ').forEach((quoted, index) => {
+        const name = quoted.replaceAll('"', '')
+        const token = valueTokens[index] as string
+        row[name] = token === 'default' ? (defaults[name] ?? null) : value(token, params)
+      })
+      rows.push(row)
+      return { rows: [] }
+    }
+    if (text.startsWith(`update ${TABLE} set `)) {
+      const assignments = [
+        ...(/ set (.*?) where /.exec(text)?.[1] ?? '').matchAll(
+          /"([a-z_]+)" = (\$\d+|pg_current_xact_id\(\)::text)/g,
+        ),
+      ]
+      const hit = rows.filter((row) => matches(whereOf(text), row, params))
+      for (const row of hit)
+        for (const [, name, token] of assignments)
+          row[name as string] = value(token as string, params)
+      return { rows: text.includes(' returning "id"') ? hit.map((row) => [row.id]) : [] }
+    }
+    if (text.startsWith('select ') && text.includes(` from ${TABLE} `)) {
+      const names = (/^select (.*?) from /.exec(text)?.[1] ?? '')
+        .split(', ')
+        .map((quoted) => quoted.replaceAll('"', ''))
+      let hit = rows.filter((row) => matches(whereOf(text), row, params))
+      if (text.includes(`order by ${column('not_before')} asc`))
+        hit = [...hit].sort((a, b) => String(a.not_before).localeCompare(String(b.not_before)))
+      const limit = / limit (\$\d+)/.exec(text)?.[1]
+      if (limit) hit = hit.slice(0, Number(value(limit, params)))
+      return { rows: hit.map((row) => names.map((name) => row[name] ?? null)) }
+    }
+    return null
+  }
+  return {
+    handle,
+    rows,
+    /** Cada chamada do apagamento roda numa transação nova. */
+    nextTransaction: () => {
+      transactionId += 1
+    },
+  }
 }
 const now = new Date('2026-12-06T12:00:00.000Z')
 const lockKeys = (log: { sql: string; params: unknown[] }[]) =>
@@ -434,5 +556,93 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
         false,
       )
     }
+  })
+})
+
+describe('fila da retirada: a ficha do claim cerca o ack velho', () => {
+  const minutes = (n: number) => new Date(now.getTime() + n * 60_000)
+  const lease = (at: Date) => new Date(at.getTime() - 10 * 60_000)
+
+  test('claim, repetição com prefixo a mais, ack velho não fecha; novo claim fecha', async () => {
+    const store = erasureStore()
+    const profile = { creator: A, fenced: true }
+    // 1º apagamento, ainda sem âncora: dois prefixos.
+    const first = fakeDatabase({ profile, mode: 'legacy' }, store)
+    await eraseCanonicalSubjectCreationsOn(first.tx, learner, async () => {}, { now })
+    expect(store.rows).toHaveLength(1)
+    const id = store.rows[0]?.id as string
+    const queue = new DrizzleCreationSubjectErasureQueue(first.db)
+    // Antes do prazo das URLs, nada sai.
+    expect(await queue.claim(minutes(5), lease(minutes(5)))).toBeNull()
+    const stale = await queue.claim(minutes(21), lease(minutes(21)))
+    expect(stale).toMatchObject({
+      id,
+      scope: 'subject-erasure',
+      accountId: null,
+      userIds: [],
+      attempts: 1,
+      prefixes: [`creations/${P}/`, `subject-creations/v1/learner_profile/creations/${P}/`],
+    })
+    const staleToken = (stale as { leaseToken: string }).leaseToken
+    expect(staleToken).toMatch(/^[0-9a-f-]{36}$/)
+
+    // Repetição em outra transação, agora com a âncora: o prefixo da aula entra.
+    store.nextTransaction()
+    const second = fakeDatabase(
+      { anchor: { creator: A, generation: BIRTH }, profile, mode: 'legacy' },
+      store,
+    )
+    await eraseCanonicalSubjectCreationsOn(second.tx, learner, async () => {}, { now: minutes(22) })
+    const merged = [
+      `creations/${P}/`,
+      `subject-creations/v1/learner_profile/creations/${P}/`,
+      `subject-lesson-creations/v1/learner_profile/${BIRTH}/creations/${P}/`,
+    ]
+    expect(store.rows).toHaveLength(1)
+    expect(store.rows[0]?.transaction_id).toBe('1001')
+    expect(store.rows[0]?.lease_token).toBeNull()
+
+    // O ack e a falha do claim velho não mudam nada: a linha segue aberta com a lista unida.
+    expect(await queue.complete(id, minutes(23), staleToken)).toBe(false)
+    expect(await queue.fail(id, 'R2 fora', minutes(23), minutes(24), staleToken)).toBe(false)
+    expect(store.rows[0]?.completed_at).toBeNull()
+    expect(JSON.parse(store.rows[0]?.prefixes as string)).toEqual(merged)
+
+    // A retirada foi reagendada: só depois do novo prazo.
+    expect(await queue.claim(minutes(30), lease(minutes(30)))).toBeNull()
+    const current = await queue.claim(minutes(43), lease(minutes(43)))
+    expect(current).toMatchObject({ id, prefixes: merged, attempts: 2 })
+    const token = (current as { leaseToken: string }).leaseToken
+    expect(token).not.toBe(staleToken)
+    expect(await queue.complete(id, minutes(44), staleToken)).toBe(false)
+    expect(await queue.complete(id, minutes(44), token)).toBe(true)
+    expect(store.rows[0]?.completed_at).toBe(minutes(44).toISOString())
+    expect(store.rows[0]?.lease_token).toBeNull()
+    expect(await queue.claim(minutes(60), lease(minutes(60)))).toBeNull()
+    // Sem ficha (um worker antigo), a fila nunca confirma.
+    expect(await queue.complete(id, minutes(61), '')).toBe(false)
+  })
+
+  test('claim depois do prazo do arrendamento troca a ficha: o primeiro worker não confirma', async () => {
+    const store = erasureStore()
+    const { tx, db } = fakeDatabase(
+      { profile: { creator: A, fenced: true }, mode: 'legacy' },
+      store,
+    )
+    await eraseCanonicalSubjectCreationsOn(tx, learner, async () => {}, { now })
+    const queue = new DrizzleCreationSubjectErasureQueue(db)
+    const first = (await queue.claim(minutes(21), lease(minutes(21)))) as {
+      id: string
+      leaseToken: string
+    }
+    expect(await queue.claim(minutes(25), lease(minutes(25)))).toBeNull()
+    const second = (await queue.claim(minutes(32), lease(minutes(32)))) as { leaseToken: string }
+    expect(second.leaseToken).not.toBe(first.leaseToken)
+    expect(await queue.complete(first.id, minutes(33), first.leaseToken)).toBe(false)
+    expect(await queue.fail(first.id, 'R2 fora', minutes(33), minutes(34), second.leaseToken)).toBe(
+      true,
+    )
+    expect(store.rows[0]?.last_error).toBe('R2 fora')
+    expect(store.rows[0]?.completed_at).toBeNull()
   })
 })
