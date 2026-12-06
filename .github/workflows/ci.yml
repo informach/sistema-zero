@@ -39,6 +39,12 @@ jobs:
         run: bun --no-env-file test --cwd packages/members tests/integration/journey-ranking-independence.test.ts
       - name: Regressões HTTP afetadas
         run: bun --no-env-file test --cwd packages/members tests/integration/native-own-gamification.test.ts tests/integration/profile-access.test.ts tests/integration/ranking-not-in-plan.test.ts tests/integration/ranking-hidden-by-parent.test.ts tests/integration/adult-staff-creative-tools.test.ts
+      - name: Proveniência escolar preservada na integração local
+        if: inputs.phase == 'c3'
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        run: bun --no-env-file test --cwd packages/members tests/db/school-origin-free-creations.test.ts tests/db/school-profile-provenance.test.ts tests/db/school-legacy-creation-fence.test.ts
       - name: Qualificar histórico e regressões
         if: inputs.phase == 'completa'
         env:
