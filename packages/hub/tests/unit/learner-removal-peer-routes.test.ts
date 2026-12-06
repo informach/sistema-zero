@@ -41,6 +41,7 @@ function setup() {
           },
           fail: async () => true,
         },
+        objects: { claim: async () => null, complete: async () => true, fail: async () => true },
         internalToken: token,
       }),
     )

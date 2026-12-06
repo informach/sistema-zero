@@ -281,6 +281,13 @@
       "when": 1796564051999,
       "tag": "0039_loving_raider",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796573233564,
+      "tag": "0040_fine_brood",
+      "breakpoints": true
     }
   ]
 }

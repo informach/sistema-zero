@@ -9,11 +9,13 @@ import { schoolWallPosts } from './school-wall.schema'
 export { schoolWallPosts } from './school-wall.schema'
 
 import {
+  attachmentObjectCleanups,
   learnerAttachmentCleanups,
   learnerRemovalPeerReceipts,
 } from './learner-removal-peer.schema'
 
 export {
+  attachmentObjectCleanups,
   learnerAttachmentCleanups,
   learnerRemovalPeerReceipts,
 } from './learner-removal-peer.schema'
@@ -776,6 +778,7 @@ export const learningPublicationSubjects = hub.table(
 )
 
 export const schema = {
+  attachmentObjectCleanups,
   learnerAttachmentCleanups,
   learnerRemovalPeerReceipts,
   communityAgreementReceipts,

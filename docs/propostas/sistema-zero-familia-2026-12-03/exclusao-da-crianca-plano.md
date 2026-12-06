@@ -104,10 +104,11 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 
 ## Estado (06/12/2026, noite)
 
-- **Lotes 1 a 6 feitos.**
+- **Lotes 1 a 7 feitos.**
   - O lote 1 está na origin (`f5ae7379be`).
-  - Os lotes 2 a 6 estão na branch `feat/familia-exclusao-20261206`, sobre a staging local da
-    Escola, com Auth 0057, members 0287 e hub 0039, helpdesk 0029 e arquipelago 0031. Sobem depois da publicação da Escola.
+  - Os lotes 2 a 7 estão na branch `feat/familia-exclusao-20261206`, sobre a staging local da
+    Escola. Migrations: Auth 0057, members 0287 e 0288, hub 0039 e 0040, helpdesk 0029 e arquipelago
+    0031. Sobem depois da publicação da Escola.
 - **Tela:**
   - Na aba Perfil da criança, o cartão "Excluir o perfil definitivamente" aparece só ao principal
     com `manage_consents`.
@@ -130,8 +131,8 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
   - a revisão por histórico escolar, que só acontecia depois de os pares apagarem;
   - o perfil legado com o UUID de quem pediu no par Members (agora nada sai e vai à revisão).
   Ficam anotados, de baixa gravidade: no hub, as reservas finalizadas viram `retired` mas a linha
-    fica, as filas de arquivos guardam o `author_id` depois de entregues, e os anexos de OUTRAS
-    pessoas nos comentários dos jogos da criança saem do banco, mas o arquivo fica no R2.
+    fica e as filas de arquivos guardam o `author_id` depois de entregues. Os anexos de OUTRAS
+    pessoas nos jogos da criança passaram a sair também do R2 (fila por chave exata, hub 0040).
 - **Faltam:**
   - criações (função da frente Escola);
   - lotes retomáveis para a criança com muitos dados.

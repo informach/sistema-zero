@@ -29,7 +29,8 @@ describe('worker durável de limpeza das criações', () => {
           path === '/members/internal/creation-retirements/claim' ||
           path === '/members/internal/activity-demo-private/claim' ||
           path === '/members/internal/activity-attempt-objects/claim' ||
-          path === '/hub/internal/learner-attachment-cleanups/claim'
+          path === '/hub/internal/learner-attachment-cleanups/claim' ||
+          path === '/hub/internal/attachment-object-cleanups/claim'
         )
           return { status: 204, body: null }
         paths.push(path)
@@ -91,7 +92,8 @@ describe('worker durável de limpeza das criações', () => {
           path === '/members/internal/creation-retirements/claim' ||
           path === '/members/internal/activity-demo-private/claim' ||
           path === '/members/internal/activity-attempt-objects/claim' ||
-          path === '/hub/internal/learner-attachment-cleanups/claim'
+          path === '/hub/internal/learner-attachment-cleanups/claim' ||
+          path === '/hub/internal/attachment-object-cleanups/claim'
         )
           return { status: 204, body: null }
         calls.push(path)
@@ -133,6 +135,7 @@ describe('worker durável de limpeza das criações', () => {
       privateDemos: { completed: 0, failed: 0, unavailable: false },
       attemptObjects: { completed: 0, failed: 0, unavailable: false },
       learnerAttachments: { completed: 0, failed: 0, unavailable: false },
+      otherAttachments: { completed: 0, failed: 0, unavailable: false },
       compacted: 7,
       tombstoneCompactionFailed: false,
       rewardsFailed: false,
@@ -159,7 +162,8 @@ describe('worker durável de limpeza das criações', () => {
           path === '/members/internal/creation-retirements/claim' ||
           path === '/members/internal/activity-demo-private/claim' ||
           path === '/members/internal/activity-attempt-objects/claim' ||
-          path === '/hub/internal/learner-attachment-cleanups/claim'
+          path === '/hub/internal/learner-attachment-cleanups/claim' ||
+          path === '/hub/internal/attachment-object-cleanups/claim'
         )
           return { status: 204, body: null }
         calls.push({ path, body: options?.body })
@@ -199,6 +203,7 @@ describe('worker durável de limpeza das criações', () => {
       privateDemos: { completed: 0, failed: 0, unavailable: false },
       attemptObjects: { completed: 0, failed: 0, unavailable: false },
       learnerAttachments: { completed: 0, failed: 0, unavailable: false },
+      otherAttachments: { completed: 0, failed: 0, unavailable: false },
       compacted: 0,
       tombstoneCompactionFailed: false,
       rewardsFailed: false,
@@ -217,7 +222,8 @@ describe('worker durável de limpeza das criações', () => {
           path === '/members/internal/creation-retirements/claim' ||
           path === '/members/internal/activity-demo-private/claim' ||
           path === '/members/internal/activity-attempt-objects/claim' ||
-          path === '/hub/internal/learner-attachment-cleanups/claim'
+          path === '/hub/internal/learner-attachment-cleanups/claim' ||
+          path === '/hub/internal/attachment-object-cleanups/claim'
         )
           return { status: 204, body: null as T }
         paths.push(path)
@@ -236,6 +242,7 @@ describe('worker durável de limpeza das criações', () => {
       privateDemos: { completed: 0, failed: 0, unavailable: false },
       attemptObjects: { completed: 0, failed: 0, unavailable: false },
       learnerAttachments: { completed: 0, failed: 0, unavailable: false },
+      otherAttachments: { completed: 0, failed: 0, unavailable: false },
       compacted: 2,
       tombstoneCompactionFailed: false,
       rewardsFailed: true,
@@ -267,7 +274,8 @@ test.each([
         path === '/members/internal/creation-retirements/claim' ||
         path === '/members/internal/activity-demo-private/claim' ||
         path === '/members/internal/activity-attempt-objects/claim' ||
-        path === '/hub/internal/learner-attachment-cleanups/claim'
+        path === '/hub/internal/learner-attachment-cleanups/claim' ||
+        path === '/hub/internal/attachment-object-cleanups/claim'
       )
         return { status: 204, body: null }
       paths.push(path)

@@ -6,7 +6,10 @@ import { drainAttemptObjectRetirements } from '../server/activity-attempt-object
 import { drainDemoPrivateRetirements } from '../server/activity-demo-private-retirement'
 import { drainCanonicalCreationRetirements } from '../server/canonical-creation-retirement'
 import type { GatewayModule } from '../server/gateway'
-import { drainLearnerAttachmentCleanups } from '../server/learner-attachment-cleanup'
+import {
+  drainAttachmentObjectCleanups,
+  drainLearnerAttachmentCleanups,
+} from '../server/learner-attachment-cleanup'
 import { r2DeleteObjectsUgc, r2DeleteUgcPrefixes } from '../server/r2'
 
 interface CleanupJob {
@@ -71,6 +74,10 @@ export function createCreationCleanupWorkerRoutes(deps: {
         const learnerAttachments = await drainLearnerAttachmentCleanups({
           gateway: deps.gateway,
           deletePrefixes: deps.deletePrefixes,
+        })
+        const otherAttachments = await drainAttachmentObjectCleanups({
+          gateway: deps.gateway,
+          deleteObjects: deps.deleteObjects,
         })
         let rewardsFailed = false
         try {
@@ -165,6 +172,7 @@ export function createCreationCleanupWorkerRoutes(deps: {
             privateDemos,
             attemptObjects,
             learnerAttachments,
+            otherAttachments,
             compacted,
             tombstoneCompactionFailed,
             rewardsFailed,
@@ -174,7 +182,8 @@ export function createCreationCleanupWorkerRoutes(deps: {
               canonical.unavailable ||
               privateDemos.unavailable ||
               attemptObjects.unavailable ||
-              learnerAttachments.unavailable
+              learnerAttachments.unavailable ||
+              otherAttachments.unavailable
                 ? 502
                 : 200,
           },

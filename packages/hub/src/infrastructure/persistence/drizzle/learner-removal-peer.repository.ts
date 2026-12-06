@@ -12,6 +12,7 @@ import {
 } from '../../../domain/account-removal/learner-removal'
 import type { Database } from './db'
 import {
+  attachmentObjectCleanups,
   learnerAttachmentCleanups,
   learnerRemovalPeerReceipts,
 } from './learner-removal-peer.schema'
@@ -250,6 +251,18 @@ export class DrizzleLearnerRemovalPeerRepository {
       deleted.comments = await count(
         tx,
         sql`delete from ${comments} where ${ids(sql`id`, elsewhere)} returning 1`,
+      )
+      // Os anexos de OUTRAS pessoas nos jogos e comentários dela caem em cascata no banco; o arquivo
+      // no R2 vai para a fila pela chave exata (o da criança sai pelo prefixo dela).
+      await budget()
+      queued.other_attachments = await count(
+        tx,
+        sql`insert into ${attachmentObjectCleanups} (storage_key, created_at, next_attempt_at)
+          select substring(storage_ref from 7), ${now.toISOString()}::timestamptz, ${now.toISOString()}::timestamptz
+          from ${attachments}
+          where (${ids(sql`thread_id`, T)} or ${ids(sql`comment_id`, Call)}) and owner_id <> ${P}::uuid
+            and substring(storage_ref from 7) ~ '^hub/[0-9a-f-]{36}/[0-9a-f-]{36}[.][a-z0-9]{1,8}$'
+          on conflict (storage_key) do nothing returning 1`,
       )
       // Os jogos e posts da criança: comentários, anexos e entregas caem em cascata.
       await budget()

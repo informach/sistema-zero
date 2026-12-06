@@ -19,6 +19,7 @@ import {
 import { DrizzleLearnerAttachmentCleanupRepository } from '../../src/infrastructure/persistence/drizzle/learner-attachment-cleanup.repository'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import {
+  attachmentObjectCleanups,
   attachments,
   channels,
   comments,
@@ -191,7 +192,20 @@ describe.skipIf(!databaseUrl)('par Hub da exclusão da criança (PostgreSQL)', (
       originalName: 'desenho.png',
       createdAt: now,
     })
-    return { mine, theirs, onMine, onTheirs, report, attachment }
+    // O anexo que OUTRA pessoa pôs no comentário dela no jogo da criança.
+    const otherAttachment = randomUUID()
+    await connection.db.insert(attachments).values({
+      id: otherAttachment,
+      ownerId: other,
+      commentId: onMine,
+      kind: 'image',
+      storageRef: `r2ugc:hub/${other}/${otherAttachment}.png`,
+      mime: 'image/png',
+      sizeBytes: 10,
+      originalName: 'foto.png',
+      createdAt: now,
+    })
+    return { mine, theirs, onMine, onTheirs, report, attachment, other, otherAttachment }
   }
 
   test('some o que a criança fez; a denúncia fica sem conteúdo apagado; o prefixo vai à fila', async () => {
@@ -203,7 +217,13 @@ describe.skipIf(!databaseUrl)('par Hub da exclusão da criança (PostgreSQL)', (
     expect(receipt.policy).toBe('hub-learner-v1')
     expect(receipt.retained).toEqual({})
     expect(receipt.held).toEqual({ reports: 1 })
-    expect(receipt.queued).toEqual({ attachment_prefix: 1 })
+    expect(receipt.queued).toEqual({ attachment_prefix: 1, other_attachments: 1 })
+    expect(
+      await connection.db
+        .select({ key: attachmentObjectCleanups.storageKey })
+        .from(attachmentObjectCleanups)
+        .where(eq(attachmentObjectCleanups.storageKey, `hub/${s.other}/${s.otherAttachment}.png`)),
+    ).toHaveLength(1)
     expect(receipt.deleted).toMatchObject({
       threads: 1,
       comments: 1,

@@ -22,6 +22,11 @@
   - O member-shell drena pelo `creation-cleanup`, com as rotas
     `/hub/internal/learner-attachment-cleanups/{claim,complete,fail}` (HMAC `member-shell`).
   - O `attempts` é o arrendamento: confirmar ou falhar uma tentativa velha não vale.
+- **Anexos de OUTRAS pessoas nos jogos e comentários da criança:** as linhas caem em cascata com o
+  jogo; antes disso, a chave exata (`hub/<dono>/<uuid>.<ext>`) vai para `attachment_object_cleanups`
+  (migration `0040_fine_brood`). O member-shell drena por
+  `/hub/internal/attachment-object-cleanups/{claim,complete,fail}` (HMAC `member-shell`) e apaga o
+  objeto no R2 UGC. O recibo conta em `queued.other_attachments`.
 - **Testes:** `tests/db/learner-removal-peer.test.ts` (Postgres real) e
   `tests/unit/learner-removal-peer-routes.test.ts`.
 

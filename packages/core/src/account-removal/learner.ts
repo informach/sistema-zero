@@ -271,3 +271,13 @@ export const LearnerAttachmentCleanupJobSchema = z
   })
   .refine((job) => job.prefix === `hub/${job.profileId}/`, { message: 'Prefixo de outro perfil.' })
 export type LearnerAttachmentCleanupJob = z.infer<typeof LearnerAttachmentCleanupJobSchema>
+
+/**
+ * A chave exata de um anexo de OUTRA pessoa no jogo ou comentário da criança excluída
+ * (`hub/<dono>/<uuid>.<ext>`): o hub enfileira, o trabalhador do member-shell apaga no R2 UGC.
+ */
+export const AttachmentObjectCleanupJobSchema = z.strictObject({
+  storageKey: z.string().regex(/^hub\/[0-9a-f-]{36}\/[0-9a-f-]{36}[.][a-z0-9]{1,8}$/),
+  attempts: z.number().int().min(1).max(10_000),
+})
+export type AttachmentObjectCleanupJob = z.infer<typeof AttachmentObjectCleanupJobSchema>

@@ -56,6 +56,7 @@ import { createHubSubjectReportAuthority } from './infrastructure/gateways/subje
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleAttachmentRepository } from './infrastructure/persistence/drizzle/attachment.repository'
+import { DrizzleAttachmentObjectCleanupRepository } from './infrastructure/persistence/drizzle/attachment-object-cleanup.repository'
 import { DrizzleCommunityAdminRepository } from './infrastructure/persistence/drizzle/community-admin.repository'
 import { DrizzleCommunityAgreementsRepository } from './infrastructure/persistence/drizzle/community-agreements.repository'
 import { DrizzleCommunityReadRepository } from './infrastructure/persistence/drizzle/community-read.repository'
@@ -364,6 +365,7 @@ export async function createApplication(env: Env): Promise<Application> {
     learnerRemoval: {
       ...(learnerRemovalPeer ? { service: learnerRemovalPeer } : {}),
       attachments: new DrizzleLearnerAttachmentCleanupRepository(db, () => new Date()),
+      objects: new DrizzleAttachmentObjectCleanupRepository(db, () => new Date()),
       internalToken: env.INTERNAL_API_TOKEN,
     },
     ...(adultRemovalPeer

@@ -48,3 +48,25 @@ export const learnerAttachmentCleanups = hub.table(
     ),
   ],
 )
+
+/**
+ * Os arquivos de anexos que OUTRAS pessoas puseram nos jogos e comentários da criança excluída:
+ * as linhas saem em cascata com o jogo, e a chave exata vai para esta fila (revisão do lote 6). O
+ * trabalhador do member-shell apaga o objeto no R2 UGC e confirma a tentativa arrendada.
+ */
+export const attachmentObjectCleanups = hub.table(
+  'attachment_object_cleanups',
+  {
+    storageKey: text('storage_key').primaryKey(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    deliveredAt: timestamp('delivered_at', { withTimezone: true }),
+  },
+  (t) => [
+    check(
+      'hub_attachment_object_cleanups_ck',
+      sql`${t.storageKey} ~ '^hub/[0-9a-f-]{36}/[0-9a-f-]{36}[.][a-z0-9]{1,8}$' and ${t.attempts} >= 0`,
+    ),
+  ],
+)

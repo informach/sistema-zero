@@ -1,4 +1,5 @@
 import {
+  AttachmentObjectCleanupJobSchema,
   LearnerAttachmentCleanupJobSchema,
   LearnerRemovalPeerRequestSchema,
 } from '@sistemazero/core/account-removal/learner'
@@ -6,6 +7,7 @@ import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { LearnerRemovalPeerService } from '../../../application/account-removal/learner-removal-peer.service'
 import { ValidationError } from '../../../domain/shared/errors'
+import type { DrizzleAttachmentObjectCleanupRepository } from '../../../infrastructure/persistence/drizzle/attachment-object-cleanup.repository'
 import type { DrizzleLearnerAttachmentCleanupRepository } from '../../../infrastructure/persistence/drizzle/learner-attachment-cleanup.repository'
 import { assertInternalCaller } from '../auth'
 
@@ -26,6 +28,7 @@ const JobBody = t.Object(
 export function learnerRemovalPeerRoutes(deps: {
   service?: LearnerRemovalPeerService
   attachments: Pick<DrizzleLearnerAttachmentCleanupRepository, 'claim' | 'complete' | 'fail'>
+  objects: Pick<DrizzleAttachmentObjectCleanupRepository, 'claim' | 'complete' | 'fail'>
   internalToken: string
 }) {
   const job = (body: unknown) => {
@@ -58,10 +61,41 @@ export function learnerRemovalPeerRoutes(deps: {
       async ({ body }) => ({ ok: await deps.attachments.fail(job(body)) }),
       { body: JobBody },
     )
+  const objectJob = (body: unknown) => {
+    const parsed = AttachmentObjectCleanupJobSchema.safeParse(body)
+    if (!parsed.success) throw new ValidationError('Pedido da fila inválido.')
+    return parsed.data
+  }
+  const ObjectBodyDef = t.Object(
+    {
+      storageKey: t.String({ maxLength: 200 }),
+      attempts: t.Integer({ minimum: 1, maximum: 10_000 }),
+    },
+    { additionalProperties: false },
+  )
+  const routes = app
+    .post('/hub/internal/attachment-object-cleanups/claim', async ({ set }) => {
+      const claimed = await deps.objects.claim()
+      if (!claimed) {
+        set.status = 204
+        return null
+      }
+      return { job: claimed }
+    })
+    .post(
+      '/hub/internal/attachment-object-cleanups/complete',
+      async ({ body }) => ({ ok: await deps.objects.complete(objectJob(body)) }),
+      { body: ObjectBodyDef },
+    )
+    .post(
+      '/hub/internal/attachment-object-cleanups/fail',
+      async ({ body }) => ({ ok: await deps.objects.fail(objectJob(body)) }),
+      { body: ObjectBodyDef },
+    )
   const service = deps.service
   return service
-    ? app.post('/hub/internal/learner-removal/peer', ({ body }) => service.purge(body), {
+    ? routes.post('/hub/internal/learner-removal/peer', ({ body }) => service.purge(body), {
         body: LearnerRemovalPeerRequestSchema.unwrap(),
       })
-    : app
+    : routes
 }
