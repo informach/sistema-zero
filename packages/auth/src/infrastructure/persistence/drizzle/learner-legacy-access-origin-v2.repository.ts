@@ -74,13 +74,14 @@ export class DrizzleLearnerLegacyAccessOriginV2Repository
               financialOrigin = { kind: 'legacy_private', accountId: request.actor.userId }
           }
           await beforeRead()
-          const [account] = facts
-            ? await tx
-                .select({ id: users.id, role: users.role, version: users.version })
-                .from(users)
-                .where(and(eq(users.id, request.actor.userId), activeAccountPredicate()))
-                .limit(1)
-            : []
+          const [account] =
+            facts && request.includeTeamAccess === true
+              ? await tx
+                  .select({ id: users.id, role: users.role, version: users.version })
+                  .from(users)
+                  .where(and(eq(users.id, request.actor.userId), activeAccountPredicate()))
+                  .limit(1)
+              : []
           assertCurrent()
           return LearnerLegacyAccessOriginV2ScopeSchema.parse(
             facts && financialOrigin
@@ -91,7 +92,7 @@ export class DrizzleLearnerLegacyAccessOriginV2Repository
                   authorizationVersion: facts.authorizationVersion,
                   family: facts.family,
                   financialOrigin,
-                  ...(account && isTeamRole(account.role)
+                  ...(request.includeTeamAccess === true && account && isTeamRole(account.role)
                     ? {
                         teamAccess: {
                           accountId: account.id,

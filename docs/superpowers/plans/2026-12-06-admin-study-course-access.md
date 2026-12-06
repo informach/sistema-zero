@@ -15,7 +15,7 @@ perdeu a permissão administrativa ao passar a exigir origem comercial para todo
 ## Desenho
 
 O produtor Auth já verifica a Study atual, custódia, ator e janela. Acrescentar nesse contrato
-privado `teamAccess` opcional com conta do ator, papel atual e versão do usuário, lidos na mesma
+privado `teamAccess` opcional, somente quando a autoridade de cursos pede `includeTeamAccess:true`, com conta do ator, papel atual e versão do usuário, lidos na mesma
 RR. Não derivar do pagador, criador, UUID do perfil ou claim do browser. Excluir conta em remoção.
 O consumidor novo usa essa prova para o acesso interno sem prazo. A identidade/perfil, progresso,
 origem financeira e geração não mudam. A permissão vale só na janela curta atual do Auth.
@@ -29,8 +29,9 @@ origem financeira e geração não mudam. A permissão vale só na janela curta 
   acesso interno. Não materializar matrícula, pagamento ou licença em banco.
 - [ ] Testes positivos, papel revogado, outro ator/pagador, expiração, fonte indisponível e
   ausência de privilégio por claim; SQL/HTTP Auth real e leitores Members com fatos de perfil.
-- [ ] Checagem de tipos e builds remotos; publicar consumidor Members antes do produtor Auth,
-  para que o consumidor estrito anterior não receba o campo novo durante a transição.
+- [ ] Checagem de tipos e builds remotos; publicar produtor Auth antes do consumidor Members. O produtor só devolve o fato extra
+  quando solicitado explicitamente: demais consumidores estritos continuam recebendo sua resposta
+  anterior sem o campo, inclusive no caso de conta da equipe.
 - [ ] Conferir não só200: coleção contém cursos, detalhe contém módulos/aulas e aula abre,
   nas duas contas afetadas. Regularização adicional de histórico exige preview específico.
 - [ ] Integrar local/remoto preservando outras frentes; atualizar registro do aceite real.

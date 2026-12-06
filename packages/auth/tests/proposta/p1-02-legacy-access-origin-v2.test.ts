@@ -48,8 +48,14 @@ describe.skipIf(!configured)('D3: origem financeira V2 aditiva, Auth/SQL/HTTP re
       purpose: 'learner_legacy_access_origin_v2',
       actor,
     })
-  const read = async (actor: { userId: string; profileId: string; sessionId: string }) => {
-    const response = await current().authPost(path, request(actor))
+  const read = async (
+    actor: { userId: string; profileId: string; sessionId: string },
+    includeTeamAccess = false,
+  ) => {
+    const response = await current().authPost(path, {
+      ...request(actor),
+      ...(includeTeamAccess ? { includeTeamAccess: true } : {}),
+    })
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     return LearnerLegacyAccessOriginV2ScopeSchema.parse(await response.json())
@@ -78,17 +84,18 @@ describe.skipIf(!configured)('D3: origem financeira V2 aditiva, Auth/SQL/HTTP re
     const f = await privateProfile()
     const s = current()
     await s.db.update(users).set({ role: 'admin' }).where(eq(users.id, f.creator))
-    expect(await read(f.study)).toMatchObject({
+    expect(await read(f.study, true)).toMatchObject({
       state: 'resolved',
       identity: { kind: 'learner_profile', profileId: f.profileId },
       teamAccess: { accountId: f.creator, role: 'admin' },
     })
-    await s.db.update(users).set({ role: 'customer' }).where(eq(users.id, f.creator))
     expect(await read(f.study)).not.toHaveProperty('teamAccess')
+    await s.db.update(users).set({ role: 'customer' }).where(eq(users.id, f.creator))
+    expect(await read(f.study, true)).not.toHaveProperty('teamAccess')
     await s.db.update(users).set({ role: 'admin' }).where(eq(users.id, f.creator))
     const other = await privateProfile()
-    expect(await read(other.study)).not.toHaveProperty('teamAccess')
-    expect((await read({ ...other.study, userId: f.creator })).state).toBe('denied')
+    expect(await read(other.study, true)).not.toHaveProperty('teamAccess')
+    expect((await read({ ...other.study, userId: f.creator }, true)).state).toBe('denied')
   })
 
   test('privado atual produz C=A explicitamente, inclusive UUIDigual; V1 fica literal familyNULL', async () => {

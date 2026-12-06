@@ -9,6 +9,8 @@ export const LearnerLegacyAccessOriginV2RequestSchema = z
   .strictObject({
     purpose: z.literal('learner_legacy_access_origin_v2'),
     actor: LearnerProfileActorSchema,
+    /** Only the course authority requests current team permission. Other consumers keep provenance only. */
+    includeTeamAccess: z.literal(true).optional(),
   })
   .readonly()
 export type LearnerLegacyAccessOriginV2Request = z.infer<
@@ -60,7 +62,11 @@ export const LearnerLegacyAccessOriginV2ScopeSchema = z
         const start = Date.parse(proof.checkedAt),
           end = Date.parse(proof.validUntil),
           origin = proof.financialOrigin
-        if (proof.teamAccess && proof.teamAccess.accountId !== proof.request.actor.userId)
+        if (
+          proof.teamAccess &&
+          (proof.request.includeTeamAccess !== true ||
+            proof.teamAccess.accountId !== proof.request.actor.userId)
+        )
           ctx.addIssue({ code: 'custom', message: 'Acesso da equipe exige o ator atual da Study.' })
         if (
           proof.identity.profileId !== proof.request.actor.profileId ||

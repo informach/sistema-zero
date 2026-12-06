@@ -31,6 +31,7 @@ export async function resolveRecordedLearningOrigin(
     await authority.read({
       purpose: 'learner_legacy_access_origin_v2',
       actor: context.scope.actor,
+      includeTeamAccess: true,
     }),
   )
   assertCurrent()
