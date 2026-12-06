@@ -64,7 +64,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 | 2 ✅ | Operação no Auth: confirmar (principal, login recente, `manage_consents`), cancelar em 7 dias, bloquear o perfil, revogar sessões, ler o propósito | Auth | migration nova |
 | 3 ✅ (criações e oficinas ao vivo retidas) | Par do members: cerca `deleted_at`, tentativas (F2b) com `retireOwner`, fatos de lição `learner_profile`, criações (fila canônica), gamificação, live, recibo | members | migration nova (recibos) |
 | 4 ✅ | Trabalhador e finalização no Auth, com os pares ligados por variável | Auth | — |
-| 5 | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
+| 5 ✅ | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
 | 6 | Par do hub | hub | migration |
 | 7 | Pares do arquipelago-api, institutions e helpdesk | cada um | migrations |
 
@@ -73,3 +73,26 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
   bloqueado e arquivado.
 - **Base:** os lotes 2 em diante saem da origin DEPOIS da publicação da staging local da
   Escola, para não colidirem nas migrations do Auth e do members.
+
+## Estado (06/12/2026, noite)
+
+- **Lotes 1 a 5 feitos.**
+  - O lote 1 está na origin (`f5ae7379be`).
+  - Os lotes 2 a 5 estão na branch `feat/familia-exclusao-20261206`, sobre a staging local da
+    Escola, com Auth 0057 e members 0287. Sobem depois da publicação da Escola.
+- **Tela:**
+  - Na aba Perfil da criança, o cartão "Excluir o perfil definitivamente" aparece só ao principal
+    com `manage_consents`.
+  - Na página da família, "Exclusões marcadas" lista o que foi pedido, com o botão de desistir.
+    O perfil arquivado some da lista de filhos.
+- **Para ligar na staging:**
+  - `LEARNER_REMOVAL_ENABLED=true` no Auth (com `LEARNER_REMOVAL_PEERS=members`);
+  - as migrations aplicadas.
+  - A finalização SÓ apaga o perfil quando nada ficou retido. Hoje as criações e as oficinas ao
+    vivo ficam retidas, e a operação vai à revisão. Logo, ligar agora bloqueia e apaga o progresso,
+    mas o perfil fica arquivado esperando a equipe.
+- **Faltam:**
+  - criações (função da frente Escola);
+  - oficinas ao vivo;
+  - os pares hub, arquipelago-api, institutions e helpdesk;
+  - lotes retomáveis para a criança com muitos dados.

@@ -103,6 +103,7 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
     ),
     // Exclusão definitiva do perfil da criança (06/12/2026): o Auth confere o principal, o SID e
     // o login recente; o pedido e o cancelamento têm teto baixo.
+    route('auth-learner-removal-list', 'GET', '/auth/parents/removals', 60),
     route('auth-learner-removal-read', 'GET', '/auth/parents/profiles/:id/removal', 60),
     route('auth-learner-removal-request', 'POST', '/auth/parents/profiles/:id/removal', 5),
     route(

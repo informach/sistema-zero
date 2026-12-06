@@ -248,6 +248,35 @@ export class DrizzleLearnerRemovalRepository {
     })
   }
 
+  /**
+   * As exclusões em andamento das crianças de quem pede (qualquer guarda ativa), com o nome: o
+   * perfil está arquivado e some da lista da família; é daqui que a família desiste.
+   */
+  async listMine(input: VerifiedActor): Promise<{ removal: LearnerRemovalView; name: string }[]> {
+    const actor = parentActor(input)
+    return readForCurrentParent(this.db, this.clock, actor, this.clock(), async (tx, userId) => {
+      const rows = await tx
+        .select({ operation: operations, name: profiles.name })
+        .from(operations)
+        .innerJoin(
+          profileGuardians,
+          and(
+            eq(profileGuardians.profileId, operations.profileId),
+            eq(profileGuardians.userId, userId),
+            eq(profileGuardians.state, 'active'),
+          ),
+        )
+        .innerJoin(profiles, eq(profiles.id, operations.profileId))
+        .where(inArray(operations.state, [...LIVE]))
+        .orderBy(asc(operations.eraseAfter))
+        .limit(20)
+      return {
+        value: rows.map((row) => ({ removal: viewOf(row.operation), name: row.name })),
+        validUntil: Number.POSITIVE_INFINITY,
+      }
+    })
+  }
+
   /** A exclusão mais recente do perfil, para quem tem a guarda (qualquer papel). */
   async read(input: VerifiedActor, profileId: string): Promise<LearnerRemovalView | null> {
     const actor = parentActor(input)

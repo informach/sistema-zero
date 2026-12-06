@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/familia
 
+
+## Exclusão definitiva do perfil da criança (06/12/2026)
+
+- **Cartão:** `_components/learner-removal.tsx` tem o `LearnerRemovalCard`, na aba Perfil da criança
+  com guarda (só para o principal com `manage_consents`), e o `PendingRemovals`, na página da
+  família.
+- **Rotas:**
+  - `api/familia/children/[id]/exclusao` (GET e POST);
+  - `.../exclusao/[operationId]/cancelar`;
+  - `api/familia/exclusoes`.
+
+  Todas pela rota do member-shell `parent-learner-removal`.
+- **Regras:** quem decide é o Auth. Só o principal, com login recente (`PARENT_REAUTH_REQUIRED`
+  leva ao "Entrar de novo"). Há 7 dias para desistir, e depois tudo some. A chave
+  `LEARNER_REMOVAL_ENABLED` do Auth liga.
 ## Família com escola (Sistema Zero Escola, lote F, 05/12/2026)
 
 Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção F.

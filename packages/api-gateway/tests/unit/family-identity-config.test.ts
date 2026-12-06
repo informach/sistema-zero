@@ -67,6 +67,7 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
       `/auth/parents/profiles/${profileId}/age-declaration`,
       'auth-parent-age-declaration-record',
     ],
+    ['GET', '/auth/parents/removals', 'auth-learner-removal-list'],
     ['GET', `/auth/parents/profiles/${profileId}/removal`, 'auth-learner-removal-read'],
     ['POST', `/auth/parents/profiles/${profileId}/removal`, 'auth-learner-removal-request'],
     [

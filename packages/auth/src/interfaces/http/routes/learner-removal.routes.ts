@@ -9,7 +9,7 @@ import type { DrizzleLearnerRemovalRepository } from '../../../infrastructure/pe
 import { requireInternalFactSource } from '../internal-auth'
 import { resolveParentGatewaySession } from './parent-session'
 
-type Removal = Pick<DrizzleLearnerRemovalRepository, 'request' | 'cancel' | 'read'>
+type Removal = Pick<DrizzleLearnerRemovalRepository, 'request' | 'cancel' | 'read' | 'listMine'>
 
 /**
  * Exclusão definitiva do perfil da criança, pela área dos responsáveis (Família). Pedir e cancelar
@@ -26,6 +26,11 @@ export function learnerRemovalRoutes(deps: {
     operationId: t.String({ pattern: IDENTITY_UUID_PATTERN }),
   })
   return new Elysia()
+    .get('/auth/parents/removals', async ({ headers, set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+      const { actor } = await resolveParentGatewaySession(headers, deps)
+      return { removals: await deps.removal.listMine(actor) }
+    })
     .get(
       '/auth/parents/profiles/:id/removal',
       async ({ headers, params, set }) => {

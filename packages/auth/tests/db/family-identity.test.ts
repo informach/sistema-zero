@@ -14208,6 +14208,10 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         ),
       ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
       expect(await removal().read(actor(home.principalId), home.profileId)).toEqual(view)
+      // O perfil arquivado some da lista da família; a exclusão em andamento aparece aqui.
+      const mine = await removal().listMine(actor(home.principalId))
+      expect(mine.find((item) => item.removal.operationId === operationId)?.removal).toEqual(view)
+      expect(await removal().listMine(actor(await newUser()))).toEqual([])
     })
 
     test('quem não tem a guarda não pede nem lê; login antigo pede de novo a senha', async () => {
