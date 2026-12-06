@@ -1,4 +1,5 @@
 import { parse } from '@babel/parser'
+import { normalizeIdentifier } from '../generators/identifier'
 
 /**
  * Objetivos que RODAM o jogo (etapa 3, 18/10/2026): o teste precisa LER as variáveis e chamar as
@@ -75,7 +76,7 @@ function declaredNames(statements: unknown[]): string[] {
   }
   // Os nomes internos do motor (`__szProjectRunContext`…) não são da criança.
   return [...new Set(names)].filter(
-    (name) => /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name) && !name.startsWith('__sz'),
+    (name) => normalizeIdentifier(name) === name && !name.startsWith('__sz'),
   )
 }
 
