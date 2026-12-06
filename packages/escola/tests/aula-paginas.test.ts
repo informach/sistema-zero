@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
 
 /**
  * A4: as páginas do curso e da aula no Escola, chamadas como função (sem Next). A borda é dublê (o
@@ -52,7 +52,13 @@ mock.module('../src/server/escola', () => escolaMock)
 mock.module('next/headers', () => ({
   headers: async () => new Headers({ 'user-agent': 'Mozilla/5.0 Chrome/131.0' }),
 }))
+// O `mock.module` de um arquivo vale no processo inteiro do `bun test`, e o registro do módulo
+// guarda os nomes do primeiro dublê: um dublê sem `notFound` e `redirect` quebrava o arquivo
+// seguinte que os importa. Por isso o dublê leva todos os nomes do módulo de verdade e é
+// devolvido ao terminar (a receita do community-kids).
+const previousNavigation = { ...(await import('next/navigation')) }
 mock.module('next/navigation', () => ({
+  ...previousNavigation,
   notFound: () => {
     throw new Error('NEXT_NOT_FOUND')
   },
@@ -62,6 +68,9 @@ mock.module('next/navigation', () => ({
   useRouter: () => ({ refresh() {}, push() {}, replace() {} }),
   usePathname: () => '/jornada',
 }))
+afterAll(() => {
+  mock.module('next/navigation', () => previousNavigation)
+})
 
 const { default: JornadaCursoPage } = await import('../src/app/(escola)/jornada/cursos/[slug]/page')
 const { default: FormacaoCursoPage } = await import(
