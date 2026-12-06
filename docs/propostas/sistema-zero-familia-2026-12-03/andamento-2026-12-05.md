@@ -357,8 +357,9 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
     members (desafio, fim do acesso, lembretes de curso, renovação, relatório dos pais, bolsas),
     referrals (presente), institutions (cortesia), funnel (boas-vindas, troca de plano) e helpdesk
     (resposta do portal).
-- **Variável no Railway (pendente):** `STUDIO_AI_CALLBACK_ORIGINS` do members precisa incluir a
-  origem do Família (`COMMUNITY_URL`), senão a conexão do OpenRouter na Conta do Família é recusada.
+- **Variável no Railway:** `STUDIO_AI_CALLBACK_ORIGINS` do members na staging passou a incluir a
+  origem do Família (`COMMUNITY_URL`), além da do Kids (06/12/2026, sem deploy: vale no próximo).
+  Falta a de produção.
 - **Revisão independente da venda das oficinas:** grave e médios corrigidos em `767cf701`.
   Pendentes:
   - devolução da turma exclusiva dentro dos 7 dias;
