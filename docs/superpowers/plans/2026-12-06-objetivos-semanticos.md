@@ -800,3 +800,17 @@ módulos próprios como se fossem um único armazenamento compartilhado. Ainda f
 namespace público curado/fluxo de imports, análise privada de fontes em lote,
 compatibilidade com SDKs fixados, integração dos destinos e todos os critérios.
 Nenhuma implantação/integração parcial e nenhuma alegação de ganho de desempenho.
+
+
+Revisão do lote: a prova focal47716717716 passou com16 testes CPython,74 relatórios
+nativos,24 cenários de resolução e11 observações reais. A matriz ampliada está em
+qualificação. O ensaio é reforçado com o julgamento canônico no host de dois casos
+corretos e dois incorretos; respostas esperadas não são enviadas ao processo da fixture.
+
+A revisão de custo encontrou que o fallback cruzava todas as raízes, mesmo quando
+ambiguidade de memórias não afetava uma função já identificada. Ele passa a contar
+candidatos/demanda por tipo, sem matriz quadrática. Uma fixture nativa nova tem700
+memórias ambíguas e uma função clara, e precisa resolver essa função sem estourar o
+orçamento. Continua inconclusivo escolher uma daquelas memórias sem outra evidência.
+Os perfis/imagem precisam ser regenerados remotamente após esse ajuste; não reutilizar
+o fingerprint anterior como se correspondesse aos novos bytes do Core.

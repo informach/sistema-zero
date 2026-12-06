@@ -30,7 +30,7 @@ const fixtures = JSON.parse(await readFile(source, 'utf8')) as {
     args?: unknown[] | null
   }
 }[]
-assert(fixtures.length >= 24, 'Native role cases required, no empty or skipped run.')
+assert(fixtures.length >= 25, 'Native role cases required, no empty or skipped run.')
 const hostControls = new Map<string, { answer: number | boolean; passed: boolean }>([
   ['renamed-memory', { answer: false, passed: true }],
   ['incorrect-value-is-still-only-a-target', { answer: false, passed: false }],

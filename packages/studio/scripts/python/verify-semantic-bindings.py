@@ -162,6 +162,9 @@ class BindingEvidence(unittest.TestCase):
         case("unknown-star-is-inconclusive",["hasKey=False\n"],"from unknown import *\nready=False\n","hasKey",status="unresolved")
         case("stub-does-not-impersonate-runtime-module",["hasKey=False\n"],"pass\n","hasKey",status="absent",extra={"main.pyi":"hasKey: bool=False\n"})
         case("empty-program-has-no-memory",["hasKey=False\n"],"","hasKey",status="absent")
+        private="".join("a"+str(i)+"=False\n" for i in range(700))
+        child="".join("b"+str(i)+"=False\n" for i in range(700))
+        case("ambiguous-unrelated-memories-stay-linear",[private+"def calculate(n): return n*2\n"],child+"def twice(x): return x*2\n","calculate","function","twice",observed=8,args=[4])
         case("recursive-private-function",["def count(n): return 0 if n==0 else count(n-1)+1\n"],"def steps(value): return 0 if value==0 else steps(value-1)+1\n","count","function","steps",observed=4,args=[4])
 
     def test_no_import_or_learner_code_executes(self):

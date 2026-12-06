@@ -304,18 +304,50 @@ export function prepareStudioPythonRoleResolution(input: {
       if (changed) continue
       // Different, correct algorithms need not share syntax. A sole remaining
       // compatible binding is a probe target, NEVER a positive correctness result.
-      const compatible = new Map<Role, Set<Symbol>>()
-      for (const role of roles)
-        if (role.witnesses.length && !mapped.has(role)) {
-          const kinds = new Set(role.witnesses.map((witness) => primary(witness.symbol)))
-          const values = new Set<Symbol>()
-          for (const candidate of candidates) {
-            spend()
-            if (!claimed.has(candidate.id) && kinds.has(primary(candidate))) values.add(candidate)
-          }
-          if (values.size) compatible.set(role, values)
+      const available = new Map<Kind, Symbol[]>()
+      for (const candidate of candidates) {
+        spend()
+        const kind = primary(candidate)
+        if (claimed.has(candidate.id) || !kind) continue
+        let group = available.get(kind)
+        if (!group) {
+          group = []
+          available.set(kind, group)
         }
-      accept(compatible)
+        group.push(candidate)
+      }
+      const pending = roles
+        .filter((role) => role.witnesses.length && !mapped.has(role))
+        .map((role) => ({
+          role,
+          kinds: new Set(role.witnesses.map((witness) => primary(witness.symbol))),
+        }))
+      const demand = new Map<Kind, number>()
+      for (const item of pending)
+        for (const kind of item.kinds)
+          if (kind) {
+            spend()
+            demand.set(kind, (demand.get(kind) ?? 0) + 1)
+          }
+      // Count ambiguity by kind. Do not allocate/scan a roots x roots matrix:
+      // unrelated ambiguous memories must not consume the analysis budget of a
+      // uniquely identified function. Multi-kind roles still claim all candidates.
+      for (const { role, kinds } of pending) {
+        let count = 0,
+          sole: Symbol | undefined
+        for (const kind of kinds)
+          if (kind) {
+            spend()
+            const values = available.get(kind)
+            count += values?.length ?? 0
+            if (values?.length === 1) sole = values[0]
+          }
+        if (count === 1 && sole && demand.get(primary(sole)!) === 1) {
+          mapped.set(role, sole)
+          claimed.set(sole.id, role)
+          changed = true
+        }
+      }
     }
     return (request: StudioPythonRoleRequest): StudioPythonRoleTarget => {
       const role = byName.get(request.name.normalize('NFKC'))
