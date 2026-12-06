@@ -157,3 +157,18 @@ test('observes var bindings hoisted from blocks without exposing block let or fu
   expect(reader.get('escondido')).toBeNull()
   expect(checkScriptNames(source)).toEqual(['pontos', 'local'])
 })
+
+test('learner bindings named Object and Array do not shadow the observer intrinsics', () => {
+  const reader = run('let Object = 5; const Array = 2; let total = Object + Array;')
+  expect(reader.get('Object')).toEqual({ v: 5 })
+  expect(reader.get('Array')).toEqual({ v: 2 })
+  expect(reader.get('total')).toEqual({ v: 7 })
+})
+
+test('a run binding named globalThis does not shadow the observer realm', () => {
+  const reader = run(
+    'function __szProjectRun() {let globalThis = 9; let Object = 2} __szProjectRun()',
+  )
+  expect(reader.get('globalThis')).toEqual({ v: 9 })
+  expect(reader.get('Object')).toEqual({ v: 2 })
+})
