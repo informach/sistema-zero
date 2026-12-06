@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
 
 /**
  * Revisão da A3: as páginas do servidor das telas do professor, chamadas como função (sem Next). A
@@ -39,7 +39,13 @@ mock.module('@/server/shell', () => shellMock)
 mock.module('../src/server/shell', () => shellMock)
 mock.module('@/server/escola', () => escolaMock)
 mock.module('../src/server/escola', () => escolaMock)
+// O `mock.module` de um arquivo vale no processo inteiro do `bun test`, e o registro do módulo
+// guarda os nomes do primeiro dublê: um dublê sem `notFound` e `redirect` quebrava o arquivo
+// seguinte que os importa. Por isso o dublê leva todos os nomes do módulo de verdade e é
+// devolvido ao terminar (a receita do community-kids).
+const previousNavigation = { ...(await import('next/navigation')) }
 mock.module('next/navigation', () => ({
+  ...previousNavigation,
   notFound: () => {
     throw new Error('NEXT_NOT_FOUND')
   },
@@ -49,6 +55,9 @@ mock.module('next/navigation', () => ({
   useRouter: () => ({ refresh() {}, push() {}, replace() {} }),
   usePathname: () => '/turmas',
 }))
+afterAll(() => {
+  mock.module('next/navigation', () => previousNavigation)
+})
 
 const data = await import('./fixtures/professor-data')
 const { default: TurmasPage } = await import('../src/app/(escola)/turmas/page')
@@ -84,6 +93,8 @@ describe('revisão da A3: as páginas das telas do professor', () => {
     }
     const lida = viewData<{ attention: unknown; attentionPartial: boolean }>(await TurmasPage())
     expect(lida.attention).toEqual({
+      // Lote K: os chamados ("Chamar a professora") vêm à parte; o fixture não tem nenhum.
+      help: [],
       toLook: [{ count: 1, activityId: data.ATIVIDADE_5A, label: 'Grupos que multiplicam, 5º A.' }],
       unread: [
         { count: 1, activityId: data.ATIVIDADE_5B, label: 'A luz do farol, 5º B.' },

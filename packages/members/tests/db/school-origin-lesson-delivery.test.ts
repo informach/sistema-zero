@@ -71,6 +71,8 @@ import { schoolExecutionRequestFixture } from '../support/school-execution-reque
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
+type ProfileDeliveryActor = Extract<LearningDeliveryActor, { kind: 'learner_profile' }>
+
 /** O erro de uma promessa, ou `null` (nunca `expect(promise).rejects` com o postgres.js). */
 async function failure(work: PromiseLike<unknown>) {
   try {
@@ -303,10 +305,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               financialOriginAccountId: authorizerAccountId,
               deliveryActor: actor,
             })
-      const actor: LearningDeliveryActor = {
+      const actor: ProfileDeliveryActor = {
         kind: 'learner_profile',
         actor: { userId: authorizerAccountId, profileId: f.profileId, sessionId: randomUUID() },
         sessionExpiresAt: new Date(f.base + 10 * 60_000).toISOString(),
+      }
+      // Só a variante do perfil da sessão da conta tem o escopo (a do adulto não).
+      const profileScope = () => {
+        const storage = LearningCreationContext.capture(current(actor), clock).accountSessionStorage
+        if (storage.kind !== 'learner_profile') throw new Error('Sessão do perfil esperada.')
+        return storage.scope
       }
       // A licença gravada da conta não é o assunto desta prova: concede, rotulada.
       const recorded = {
@@ -352,9 +360,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       // A sessão do perfil como o Auth a resolve para a entrega (o mesmo quadro da fixture).
       const resolver = new ResolveLearningDeliveryActorService({
         learner: {
-          resolve: async () =>
-            LearningCreationContext.capture(current(actor), clock).accountSessionStorage
-              .scope as never,
+          resolve: async () => profileScope() as never,
         },
         regular: { read: refuse('a sessão da conta') },
         clock,
@@ -387,9 +393,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         execution,
         sections: learnerSections,
         learner: {
-          resolve: async () =>
-            LearningCreationContext.capture(current(actor), clock).accountSessionStorage
-              .scope as never,
+          resolve: async () => profileScope() as never,
         },
         regular: { read: refuse('a sessão da conta') },
         studioSource: { load: refuse('o projeto da galeria') },
@@ -513,7 +517,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const b = schoolExecutionRequestFixture()
       await drawOnTablet(b)
       const bFacts = await factsOf(b.profileId)
-      const target = (f: Badge, actor: LearningDeliveryActor) => ({
+      const target = (f: Badge, actor: ProfileDeliveryActor) => ({
         actor,
         lessonId: pintaLessonId,
         blockId: pintaId,

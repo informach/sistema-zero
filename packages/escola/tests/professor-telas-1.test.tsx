@@ -5,10 +5,19 @@ import { cleanup, render, screen } from '@testing-library/react'
  * A3, telas P1 a P4 (happy-dom): Minhas turmas, A turma, Atividades e Jornada, com os estados
  * vazios e de erro em texto. Compara textos e booleanos (nunca o elemento num `expect` que falha).
  */
+// O `mock.module` de um arquivo vale no processo inteiro do `bun test`, e o registro do módulo
+// guarda os nomes do primeiro dublê: um dublê sem `notFound` e `redirect` quebrava o arquivo
+// seguinte que os importa. Por isso o dublê leva todos os nomes do módulo de verdade e é
+// devolvido ao terminar (a receita do community-kids).
+const previousNavigation = { ...(await import('next/navigation')) }
 mock.module('next/navigation', () => ({
+  ...previousNavigation,
   useRouter: () => ({ refresh() {}, push() {}, replace() {} }),
   usePathname: () => '/turmas',
 }))
+afterAll(() => {
+  mock.module('next/navigation', () => previousNavigation)
+})
 const realFetch = globalThis.fetch
 afterAll(() => {
   globalThis.fetch = realFetch

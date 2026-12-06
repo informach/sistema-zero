@@ -156,4 +156,66 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
       ),
     ).toBe(false)
   })
+
+  test('a página da prova de casa: a releitura da aula ao montar recebe a mesma aula e o player abre', async () => {
+    const { FocusModeProvider } = await import(
+      '@sistemazero/member-shell/components/creator/focus-mode'
+    )
+    const { LessonParityPreview } = await import(
+      '../../member-shell/tests/browser/lesson-parity-context'
+    )
+    const { course: page } = await import('../../member-shell/tests/browser/lesson-parity-data')
+    const data = await import('./fixtures/school-origin-lesson-data.mjs')
+    // O curso da página é o da aula compartilhada (a releitura vai ao slug dele).
+    expect(page.slug).toBe(data.COURSE_SLUG)
+    expect(data.HOME_LESSON.courseSlug).toBe(page.slug)
+    expect(data.HOME_LESSON.lessonDraftSource).toBe('canonical')
+    const tree = () => (
+      <LessonParityPreview>
+        <FocusModeProvider viewerId={data.PERFIL}>
+          <LessonCompletionRefreshProvider>
+            <LessonPlayer
+              course={page}
+              lesson={data.HOME_LESSON}
+              nextLessonHref={null}
+              viewerWatermark={null}
+              viewerId={data.PERFIL}
+              ratingViewer={{ name: 'Raio Azul', age: null, avatarUrl: null }}
+              shareUrl={null}
+              lessonDraftsEnabled
+            />
+          </LessonCompletionRefreshProvider>
+        </FocusModeProvider>
+      </LessonParityPreview>
+    )
+    /** O BFF falso da prova de navegador: a releitura só é respondida com `answerRead`. */
+    const stub = (answerRead: boolean) =>
+      Object.assign(
+        mock(async (input: RequestInfo | URL) => {
+          const url = String(input)
+          calls.push(url)
+          if (answerRead && url === data.HOME_LESSON_PATH) return Response.json(data.HOME_LESSON)
+          if (url.endsWith('/navigation')) return Response.json({ sectionId: null })
+          if (url.includes('/rascunhos/')) return Response.json({ item: null })
+          return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+        }),
+        { preconnect: originalFetch.preconnect },
+      )
+    // Sem a releitura respondida, o player cai no recado de recuperar o progresso (o que o CI viu).
+    globalThis.fetch = stub(false)
+    const broken = render(tree())
+    await waitFor(() =>
+      expect(screen.queryAllByText(/Não conseguimos recuperar de onde você parou/).length).toBe(1),
+    )
+    broken.unmount()
+    calls.length = 0
+    // Com a mesma aula na releitura, a aula abre.
+    globalThis.fetch = stub(true)
+    render(tree())
+    await waitFor(() =>
+      expect(screen.queryAllByText('Desenhe a luz do farol do seu jeito.').length).toBe(1),
+    )
+    expect(calls.includes(data.HOME_LESSON_PATH)).toBe(true)
+    expect(screen.queryAllByText(/Não conseguimos recuperar de onde você parou/).length).toBe(0)
+  })
 })

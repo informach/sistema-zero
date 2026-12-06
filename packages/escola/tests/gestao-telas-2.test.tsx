@@ -7,7 +7,13 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
  */
 const pushes: string[] = []
 const refreshes: number[] = []
+// O `mock.module` de um arquivo vale no processo inteiro do `bun test`, e o registro do módulo
+// guarda os nomes do primeiro dublê: um dublê sem `notFound` e `redirect` quebrava o arquivo
+// seguinte que os importa. Por isso o dublê leva todos os nomes do módulo de verdade e é
+// devolvido ao terminar (a receita do community-kids).
+const previousNavigation = { ...(await import('next/navigation')) }
 mock.module('next/navigation', () => ({
+  ...previousNavigation,
   useRouter: () => ({
     refresh: () => refreshes.push(1),
     push: (href: string) => pushes.push(href),
@@ -15,6 +21,9 @@ mock.module('next/navigation', () => ({
   }),
   usePathname: () => '/alunos',
 }))
+afterAll(() => {
+  mock.module('next/navigation', () => previousNavigation)
+})
 const posts: Array<{ url: string; body: unknown }> = []
 let replies: Array<{ status: number; body: unknown }> = []
 const realFetch = globalThis.fetch
