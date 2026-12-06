@@ -405,10 +405,13 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
     - `journey_executions` e `activity_suggestions`.
   - **Recibo:** fica em `learner_removal_peer_receipts` (migration 0287), com as contagens `deleted`,
     `queued` e `retained`.
-- **Retido (a operação vai à revisão):**
-  - as criações (`learning_creations`), que esperam o `eraseCanonicalSubjectCreationsOn` da frente
-    Escola;
-  - os projetos das oficinas ao vivo (`live_workspaces`).
+- **Oficinas ao vivo (política `members-learner-v2`):** `purgeLiveLearner` (`live-purge.ts`) é o
+  mesmo apagamento da conta (`purgeLiveAccount`), só com o perfil e sem a conta, para não levar os
+  irmãos. Apaga a vaga, os acessos, os projetos da sala e as revisões, o progresso, as tentativas,
+  a presença, a mídia, o replay e o registro. Tira a criança dos participantes, das falas e da
+  orientação de cada encontro. As gravações seguem o próprio prazo (`retainUntil`).
+- **Retido (a operação vai à revisão):** as criações (`learning_creations`), que esperam o
+  `eraseCanonicalSubjectCreationsOn` da frente Escola.
 - **Ainda não coberto:** a janela de 2 s limita a criança com muitos dados. Lotes retomáveis
   ficam para depois.
 

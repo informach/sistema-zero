@@ -10,9 +10,11 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLiveRepository } from '../../src/infrastructure/persistence/drizzle/live.repository'
+import { purgeLiveLearner } from '../../src/infrastructure/persistence/drizzle/live-purge'
 import { DrizzleLiveWorkspaceRepository } from '../../src/infrastructure/persistence/drizzle/live-workspace.repository'
 import {
   accountDeletionFences,
+  liveEnrollments,
   liveWorkspaces,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { InMemoryLiveCourses } from '../fakes/live-in-memory'
@@ -81,11 +83,38 @@ describe.skipIf(!databaseUrl)('Autoria da oficina no PostgreSQL real', () => {
       repository,
       teacher,
       child,
+      cohortId: cohort.id,
       session,
       blockId: block.blockId,
       deviceId: randomUUID(),
     }
   }
+
+  test('exclusão de uma criança: some a vaga e o projeto dela; o irmão da mesma conta fica', async () => {
+    const f = await setup()
+    const sibling: LiveActor = { ...f.child, id: randomUUID(), name: 'Bia' }
+    await f.live.enroll(f.teacher, f.cohortId, {
+      accountId: sibling.accountId,
+      learnerId: sibling.id,
+      learnerName: sibling.name,
+    })
+    const mine = await f.service.openForBlock(f.child, f.session.id, f.blockId)
+    const theirs = await f.service.openForBlock(sibling, f.session.id, f.blockId)
+    const counts = await connection.db.transaction((tx) => purgeLiveLearner(tx, f.child.id))
+    expect(counts.live_workspaces).toBe(1)
+    expect(counts.live_enrollments).toBe(1)
+    const left = await connection.db
+      .select({ id: liveWorkspaces.id })
+      .from(liveWorkspaces)
+      .where(eq(liveWorkspaces.accountId, f.child.accountId))
+    expect(left.map((row) => row.id)).toEqual([theirs.id])
+    expect(left.some((row) => row.id === mine.id)).toBe(false)
+    const enrolled = await connection.db
+      .select({ learnerId: liveEnrollments.learnerId })
+      .from(liveEnrollments)
+      .where(eq(liveEnrollments.accountId, f.child.accountId))
+    expect(enrolled.map((row) => row.learnerId)).toEqual([sibling.id])
+  })
 
   test('runtime metadata reads the original binding without source, media or writes, even during a save lock', async () => {
     const f = await setup()

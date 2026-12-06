@@ -15,6 +15,7 @@ import { DrizzleActivityAttemptObjectsRepository } from './activity-attempt-obje
 import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import type { Database } from './db'
 import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
+import { purgeLiveLearner } from './live-purge'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityAttemptOperations,
@@ -40,7 +41,6 @@ import {
   lessonNavigation,
   lessonProgress,
   lessonSectionProgress,
-  liveWorkspaces,
   masteryAwards,
   masterySubmissions,
   missionClaims,
@@ -60,7 +60,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v1'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v2'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -355,15 +355,13 @@ export class DrizzleLearnerRemovalPeerRepository {
         const [creations] = await tx.execute<{ count: number }>(
           sql`select count(*)::int as count from ${learningCreations} where subject_kind='learner_profile' and subject_id=${profileId}::uuid and deleted_at is null`,
         )
+        // As oficinas ao vivo: vaga, projetos da sala, presença, progresso e falas dela no encontro.
         await budget()
-        const [workspaces] = await tx.execute<{ count: number }>(
-          sql`select count(*)::int as count from ${liveWorkspaces} where learner_id=${profileId}::uuid`,
-        )
+        Object.assign(deleted, await purgeLiveLearner(tx, profileId))
         const retained = Object.fromEntries(
-          Object.entries({
-            learning_creations: creations?.count ?? 0,
-            live_workspaces: workspaces?.count ?? 0,
-          }).filter(([, value]) => value > 0),
+          Object.entries({ learning_creations: creations?.count ?? 0 }).filter(
+            ([, value]) => value > 0,
+          ),
         )
         const base = {
           namespace: 'members' as const,
