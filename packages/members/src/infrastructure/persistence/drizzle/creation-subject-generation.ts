@@ -1,3 +1,5 @@
+import type { SubjectDomain } from '@sistemazero/core/subject-domain-origin'
+import { sql } from 'drizzle-orm'
 import { SchoolOriginProfileNotAdmittedError } from '../../../domain/creations/creation.errors'
 import { CreationSubjectGenerationConflictError } from '../../../domain/creations/creation-subject-generation.errors'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
@@ -9,6 +11,7 @@ import type { Database } from './db'
 import { institutionalProfileProvenance } from './institutional-profile-provenance'
 import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
+import { requireSubjectDomainOriginOn } from './subject-domain-origin'
 import {
   hasLegacyInstitutionalCreationHistoryOn,
   hasUnanchoredSubjectHistoryOn,
@@ -16,10 +19,11 @@ import {
 
 /** Chamar depois de conta/perfil/quota em escrita; leitura não cria/adota âncoras ou perfis. */
 export async function qualifyCreationSubjectGeneration(
-  tx: Pick<Database, 'execute'>,
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
   context: LearningCreationContext,
   write: boolean,
   budget: LearningStorageSqlBudget,
+  domain: SubjectDomain = 'creations',
 ) {
   context.assertCurrent()
   const identity = context.identity,
@@ -50,7 +54,17 @@ export async function qualifyCreationSubjectGeneration(
     )
       throw new CreationSubjectGenerationConflictError()
     context.assertCurrent()
-    return
+    await beforeSql()
+    const [review] = await tx.execute<{ present: boolean }>(sql`select exists(
+      select 1 from members.subject_domain_review_receipts
+      where subject_kind=${identity.kind} and subject_id=${owner.userId}::uuid
+        and disposition='confirmed_for_generation') as present`)
+    if (review?.present) {
+      // A revisão de um domínio não adota silenciosamente o histórico dos demais.
+      await requireSubjectDomainOriginOn(tx, context, domain, budget)
+      return true
+    }
+    return false
   }
   // Revisão do C3b: o contexto que nunca admite (a casa do perfil assumido da escola) só grava
   // sobre a âncora que já existe. Sem ela, recusa como sem admissão; este caminho segue como
@@ -82,4 +96,5 @@ export async function qualifyCreationSubjectGeneration(
       throw new CreationSubjectGenerationConflictError()
   }
   context.assertCurrent()
+  return false
 }

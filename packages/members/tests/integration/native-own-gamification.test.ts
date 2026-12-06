@@ -192,8 +192,10 @@ test('ranking ordinário tem indisponibilidade explícita; equipe real não tran
         headers: studyHeaders,
       }),
     )
-  expect(ordinary.status).toBe(503)
-  expect(await ordinary.json()).toMatchObject({ error: { code: 'OWN_GAMIFICATION_UNAVAILABLE' } })
+  expect(ordinary.status).toBe(200)
+  const ordinaryBody = await ordinary.json()
+  expect(ordinaryBody.rankingUnavailable).toBe(true)
+  expect(ordinaryBody.ranking).toBeUndefined()
   const staff = buildApp({ ownGamificationAuthority: actual('admin') }),
     sample = seedSampleCourse(staff.courses, 'preview-qa', 'published', 'kids'),
     headers = {
