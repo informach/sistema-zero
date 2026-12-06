@@ -34,6 +34,7 @@ import { nativeFreeCreationsBodyLimit } from './native-free-creations-body-limit
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accessRightsAdminRoutes } from './routes/access-rights-admin.routes'
 import { accessRightsInternalRoutes } from './routes/access-rights-internal.routes'
+import { activityAttemptObjectsRoutes } from './routes/activity-attempt-objects.routes'
 import { activityDemoPrivateRoutes } from './routes/activity-demo-private.routes'
 import { activityGuidanceRoutes } from './routes/activity-guidance.routes'
 import {
@@ -175,6 +176,8 @@ export interface HttpDeps {
   adminLearningHistory?: Parameters<typeof adminLearningHistoryRoutes>[0]
   hubAccessCheck?: Parameters<typeof hubAccessCheckRoutes>[0]
   activityDemoPrivate?: Parameters<typeof activityDemoPrivateRoutes>[0]
+  /** P1-11 F2: a fila de retirada dos arquivos das tentativas. */
+  activityAttemptObjects?: Parameters<typeof activityAttemptObjectsRoutes>[0]
   canonicalCreationRetirement?: Parameters<typeof canonicalCreationRetirementRoutes>[0]
   hubModerationDelivery?: Parameters<typeof hubModerationDeliveryRoutes>[0]
   conversationHistory?: Parameters<typeof conversationHistoryAdminRoutes>[0]
@@ -599,6 +602,11 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.hubAccessCheck ? hubAccessCheckRoutes(deps.hubAccessCheck) : new Elysia())
   app.use(
     deps.activityDemoPrivate ? activityDemoPrivateRoutes(deps.activityDemoPrivate) : new Elysia(),
+  )
+  app.use(
+    deps.activityAttemptObjects
+      ? activityAttemptObjectsRoutes(deps.activityAttemptObjects)
+      : new Elysia(),
   )
   app.use(
     deps.canonicalCreationRetirement

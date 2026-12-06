@@ -8,6 +8,8 @@ import {
   ActivityMeasurementsReceiptSchema,
   ActivityPlayerViewSchema,
   ATTEMPT_PROJECT_MAX_BYTES,
+  type AttemptObjectPermit,
+  AttemptObjectPermitSchema,
   AttemptProjectSourceSchema,
   GuardianCataloguePageSchema,
   GuardianCatalogueQuerySchema,
@@ -197,6 +199,7 @@ async function projectSaveOf(request: Request): Promise<ProjectSave | Response> 
  * demonstração do responsável; `base` é o caminho dele). O Members autoriza e diz a chave; o BFF
  * lê ou grava no bucket privado e confere o SHA-256. Regra única dos dois donos.
  */
+
 const storedProject = {
   /** A revisão salva mais recente ou o ponto de partida publicado, com o hash conferido. */
   async read(send: Send, storage: ActivityStorage, base: string, stepId: string) {
@@ -223,7 +226,7 @@ const storedProject = {
     const keyResult = await send(`${base}/projects/${stepId}/key/${save.sha}`, 'GET')
     if (keyResult.status >= 400) return upstreamError(keyResult)
     let storageKey: string
-    let permit: z.infer<typeof DemoPrivatePermitSchema> | undefined
+    let permit: z.infer<typeof DemoPrivatePermitSchema> | AttemptObjectPermit | undefined
     if (demoPrivateId) {
       const key = DemoPrivatePermitSchema.safeParse(keyResult.body)
       if (
@@ -236,9 +239,19 @@ const storedProject = {
       permit = key.data
       storageKey = key.data.storageKey
     } else {
-      const key = KeySchema.safeParse(keyResult.body)
-      if (!key.success) return UNAVAILABLE()
-      storageKey = key.data.storageKey
+      // P1-11 F2: a licença do arquivo (endereço novo, ligado ao dono, à etapa e ao conteúdo).
+      // Sem licença (Members anterior à F2), a chave antiga pelo conteúdo.
+      const licensed = AttemptObjectPermitSchema.safeParse(keyResult.body)
+      if (licensed.success) {
+        if (licensed.data.stepId !== stepId || licensed.data.sha256 !== save.sha)
+          return UNAVAILABLE()
+        permit = licensed.data
+        storageKey = licensed.data.storageKey
+      } else {
+        const key = KeySchema.safeParse(keyResult.body)
+        if (!key.success) return UNAVAILABLE()
+        storageKey = key.data.storageKey
+      }
     }
     await storage.create(storageKey, save.bytes, PROJECT_CONTENT_TYPE)
     const commit = await send(`${base}/projects/${stepId}`, 'POST', {

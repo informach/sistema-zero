@@ -1,3 +1,4 @@
+import { activityAttemptObjects } from './activity-attempt-objects.schema'
 import {
   activityDemoPrivateObjects,
   activityDemoPrivateOperations,
@@ -5,6 +6,7 @@ import {
 import { creationToolEnum } from './creation-tool.schema'
 import { editorialItems } from './editorial.schema'
 
+export { activityAttemptObjects } from './activity-attempt-objects.schema'
 export {
   activityDemoPrivateObjects,
   activityDemoPrivateOperations,
@@ -7093,6 +7095,7 @@ export const journeyExecutions = members.table(
 )
 
 export const schema = {
+  activityAttemptObjects,
   activityDemoPrivateObjects,
   activityDemoPrivateOperations,
   activityGuardianDemos,

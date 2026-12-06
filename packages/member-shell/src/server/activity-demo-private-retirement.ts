@@ -48,16 +48,36 @@ export async function fenceDemoPrivateObject(
   storage: DemoPrivateTombstoneStorage,
   clock: () => Date = () => new Date(),
 ) {
-  const job = DemoPrivateJobSchema.parse(input),
-    key = job.permit.storageKey,
-    body = new TextEncoder().encode(demoPrivateTombstone(job)),
+  const job = DemoPrivateJobSchema.parse(input)
+  const proof = await fencePrivateKey(
+    job.permit.storageKey,
+    demoPrivateTombstone(job),
+    job.lease,
+    storage,
+    clock,
+  )
+  return { job, ...proof }
+}
+
+/**
+ * A lápide ocupa o MESMO endereço para sempre, por CAS, dentro do lease (a demonstração privada
+ * e os arquivos das tentativas, F2). Nunca apaga: um PUT atrasado perde para o `If-None-Match`.
+ */
+export async function fencePrivateKey(
+  key: string,
+  tombstone: string,
+  lease: { claimedAt: string; expiresAt: string },
+  storage: DemoPrivateTombstoneStorage,
+  clock: () => Date = () => new Date(),
+) {
+  const body = new TextEncoder().encode(tombstone),
     hash = createHash('sha256').update(body).digest('hex')
   const current = () => {
     const now = clock().getTime()
     if (
       !Number.isFinite(now) ||
-      now < Date.parse(job.lease.claimedAt) ||
-      now >= Date.parse(job.lease.expiresAt)
+      now < Date.parse(lease.claimedAt) ||
+      now >= Date.parse(lease.expiresAt)
     )
       throw new Error('A tentativa de remoção privada venceu.')
   }
@@ -83,7 +103,7 @@ export async function fenceDemoPrivateObject(
     current()
     if (finalHead?.etag !== head.etag || finalHead.contentLength !== body.byteLength)
       throw new Error('Tombstone alterado durante a verificação.')
-    return { job, tombstoneSha256: hash, etag: head.etag }
+    return { tombstoneSha256: hash, etag: head.etag }
   }
   throw new Error('O arquivo ainda está mudando; a remoção será repetida.')
 }

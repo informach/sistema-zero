@@ -368,6 +368,38 @@ Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só d
   possíveis (o presencial só com a matriz de qualificação no tablet). Só leitura, sem migration.
   Teste: `tests/integration/school-workshop-content.test.ts`.
 
+## Arquivos das tentativas: licença por arquivo e retirada (P1-11 F2a, 06/12/2026)
+
+- **Pedido da chave** (`GET /members/activity-attempts/:id/projects/:step/key/:sha`): agora é uma
+  ESCRITA.
+  - Roda em `inLearnerOperation`, com `kind 'attempt.project-key'` e operação nova a cada pedido.
+  - `DrizzleActivityAttemptObjectsRepository.issue` cria a licença: dono (tentativa ou sessão da
+    dupla), quem escreve, etapa e conteúdo.
+  - O endereço v2 é `activity-attempts/v2/<dono>/<licença>/<etapa>/<sha>.json` (core
+    `attemptObjectKey`).
+  - O pedido repetido do mesmo conteúdo reaproveita a licença viva (até 30 minutos).
+- **Commit:** exige `permit` no corpo (`CommitAttemptProjectWithPermitSchema`). Confere dono, etapa,
+  sha e quem escreve. `requireIssued` recusa a licença alterada, na fila ou já tentada, e grava
+  `committed_at`. O `storage_key` da revisão é o da licença.
+  - Sem `objects` no serviço (testes antigos), vale a chave antiga.
+  - O BFF aceita as duas respostas da chave (licença ou `{storageKey}`).
+- **Fila:** é a própria tabela `activity_attempt_objects`, com `retire_reason` `abandoned` ou
+  `removal`.
+  - `sweepAbandoned`, chamado pelo `claim`, põe na fila a licença não confirmada há mais de 1 hora.
+  - `retireOwner(tx, dono)` põe todos os endereços do dono na fila (para a F2b).
+  - O `claim`, `confirm` e `fail` seguem a demonstração privada: lease de 10 minutos, espera de 60 s
+    na falha e janela de manutenção de 2 s.
+- **Rotas:** `/members/internal/activity-attempt-objects/{claim,confirm,fail}`, só para o
+  `member-shell` via HMAC no gateway.
+  - O trabalhador é `drainAttemptObjectRetirements`, no member-shell, chamado pelo
+    `/api/internal/creation-cleanups` (cron de 5 minutos).
+  - Ele sobrescreve o MESMO endereço com a lápide (`fencePrivateKey`, comum com a demonstração),
+    nunca apaga.
+- **Pendente:**
+  - F2b: a remoção de conta ou perfil ainda não apaga tentativas (nem SQL nem R2). Hoje nenhum
+    fluxo apaga `activity_attempts`.
+  - F2c: limpeza dos objetos v1 (`activity-attempts/<dono>/...`).
+
 ## Projeto de casa na oficina (proposta Família, Etapa 4, item 10, 06/12/2026)
 
 - **O que é:** o responsável traz um projeto do Estúdio da criança para a oficina.

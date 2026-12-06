@@ -27,7 +27,8 @@ describe('worker durável de limpeza das criações', () => {
         // Fila canônica vazia: este recorte confere as filas anteriores.
         if (
           path === '/members/internal/creation-retirements/claim' ||
-          path === '/members/internal/activity-demo-private/claim'
+          path === '/members/internal/activity-demo-private/claim' ||
+          path === '/members/internal/activity-attempt-objects/claim'
         )
           return { status: 204, body: null }
         paths.push(path)
@@ -87,7 +88,8 @@ describe('worker durável de limpeza das criações', () => {
         // Fila canônica vazia: este recorte confere as filas anteriores.
         if (
           path === '/members/internal/creation-retirements/claim' ||
-          path === '/members/internal/activity-demo-private/claim'
+          path === '/members/internal/activity-demo-private/claim' ||
+          path === '/members/internal/activity-attempt-objects/claim'
         )
           return { status: 204, body: null }
         calls.push(path)
@@ -127,6 +129,7 @@ describe('worker durável de limpeza das criações', () => {
       failed: 0,
       canonical: { completed: 0, failed: 0, unavailable: false },
       privateDemos: { completed: 0, failed: 0, unavailable: false },
+      attemptObjects: { completed: 0, failed: 0, unavailable: false },
       compacted: 7,
       tombstoneCompactionFailed: false,
       rewardsFailed: false,
@@ -151,7 +154,8 @@ describe('worker durável de limpeza das criações', () => {
         // Fila canônica vazia: este recorte confere as filas anteriores.
         if (
           path === '/members/internal/creation-retirements/claim' ||
-          path === '/members/internal/activity-demo-private/claim'
+          path === '/members/internal/activity-demo-private/claim' ||
+          path === '/members/internal/activity-attempt-objects/claim'
         )
           return { status: 204, body: null }
         calls.push({ path, body: options?.body })
@@ -189,6 +193,7 @@ describe('worker durável de limpeza das criações', () => {
       failed: 1,
       canonical: { completed: 0, failed: 0, unavailable: false },
       privateDemos: { completed: 0, failed: 0, unavailable: false },
+      attemptObjects: { completed: 0, failed: 0, unavailable: false },
       compacted: 0,
       tombstoneCompactionFailed: false,
       rewardsFailed: false,
@@ -205,7 +210,8 @@ describe('worker durável de limpeza das criações', () => {
         // Fila canônica vazia: este recorte confere as filas anteriores.
         if (
           path === '/members/internal/creation-retirements/claim' ||
-          path === '/members/internal/activity-demo-private/claim'
+          path === '/members/internal/activity-demo-private/claim' ||
+          path === '/members/internal/activity-attempt-objects/claim'
         )
           return { status: 204, body: null as T }
         paths.push(path)
@@ -222,6 +228,7 @@ describe('worker durável de limpeza das criações', () => {
       failed: 0,
       canonical: { completed: 0, failed: 0, unavailable: false },
       privateDemos: { completed: 0, failed: 0, unavailable: false },
+      attemptObjects: { completed: 0, failed: 0, unavailable: false },
       compacted: 2,
       tombstoneCompactionFailed: false,
       rewardsFailed: true,
@@ -251,7 +258,8 @@ test.each([
     async gatewayFetchHmac(path: string, options?: { body?: unknown }) {
       if (
         path === '/members/internal/creation-retirements/claim' ||
-        path === '/members/internal/activity-demo-private/claim'
+        path === '/members/internal/activity-demo-private/claim' ||
+        path === '/members/internal/activity-attempt-objects/claim'
       )
         return { status: 204, body: null }
       paths.push(path)
