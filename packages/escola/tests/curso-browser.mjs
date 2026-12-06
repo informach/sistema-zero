@@ -20,9 +20,10 @@ await runEscolaScreenBrowser(
       '/formacao/cursos/mediador-de-criacao/aulas/aaaaaaaa-aaaa-4aaa-8aaa-000000000002',
     )
     assert.equal(await page.getByRole('link', { name: 'Testar com a turma' }).count(), 0)
-    // O menu marca a Formação: o curso mora dentro da área.
+    // O menu marca a Formação: o curso mora dentro da área. Nome exato: os dois "Voltar para a
+    // Formação" da tela também contêm a palavra.
     assert.equal(
-      await page.getByRole('link', { name: 'Formação' }).getAttribute('aria-current'),
+      await page.getByRole('link', { name: 'Formação', exact: true }).getAttribute('aria-current'),
       'page',
     )
     await capture('curso')
