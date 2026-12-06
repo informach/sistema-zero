@@ -6,6 +6,13 @@
 > O tablet e o mural da escola **não estão no ar**: falta o CI da junção, a implantação na ordem do
 > C4 e a conferência na staging. O que segue contido, com o motivo, está na mesma seção C5. As
 > frases de 05/12 abaixo ("não está concluída") são histórico.
+>
+> **Revisão final (06/12):** os achados da revisão de código e de segurança estão corrigidos na
+> staging local (seção "Revisão final" do README da Escola): o crachá não lê nem escreve a conta
+> pelo `/auth/me`; ligar o perfil da família só sem trabalho da escola; o mural pausado tira e não
+> aprova; lotes de autores no hub; a frase do K3; as CHECKs NOT VALID do Hub com a 0037; a origem
+> escolar por escola; a busca longa. Implantação: Members antes do Auth e a 0037 do Hub num deploy
+> depois da 0034 a 0036.
 
 ## Escopo do encerramento
 
@@ -89,6 +96,9 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
 
 - Members `0263` a `0274` e Hub `0033`/`0034`: expansões oficiais já incluídas, com origem da
   geração registrada nos planos. Não regenerar o histórico ou editar snapshots/journal.
+- Revisão final (06/12): as CHECKs da Hub `0034`/`0035` (não publicadas, números de depois da junção)
+  passaram a `NOT VALID` no próprio SQL, e a nova `0037_school_hub_origin_validate` (custom do gerador)
+  valida cada uma com `lock_timeout`. Subir a 0037 num deploy depois da 0034 a 0036.
 - Members `0274_school_storage_origin`: marcador dos gravadores, gerado oficialmente no run
   [47538007035](https://github.com/informach/sistema-zero/actions/runs/47538007035), base
   `1694b3d0c1e5eb8d3130c25a2d5433e52c15ee66`.
@@ -291,6 +301,15 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
      o executor e o contêiner Python ficam para o CI e a staging; o corte global da fonte das
      criações (ferramentas livres do perfil assumido e o rascunho do perfil da família no tablet);
      Python e Pro no mural; a galeria; e a implantação.
+6. **Junção qualificada do perfil da escola no perfil da família (decidida pela Helena em 06/12,
+   depois do corte global da fonte das criações).** Desde a revisão final, ligar o perfil da família
+   no bilhete só vale enquanto o perfil da escola não tem trabalho; com trabalho, a família usa o
+   perfil da escola (`SCHOOL_PROVISIONAL_HAS_WORK`) e pode ficar com dois perfis. A escola evita o
+   caso entregando o bilhete antes da primeira aula no tablet (G2, G10 e o papel). O próximo passo é
+   uma junção no modelo da conversão do histórico da Jornada (J5): prévia, recibos, idempotente e
+   reversível, sem apagar nada; leva o progresso, os rascunhos, as entregas e os jogos do mural com
+   a aprovação mantida (a mesma revisão); resolve também as famílias que ficaram com dois perfis.
+   Não implementada. Detalhes: "Revisão final" em `docs/implantacao/escola/README.md`.
 
 ## Onde continuar
 

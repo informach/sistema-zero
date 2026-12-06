@@ -177,6 +177,9 @@ limites: `docs/implantacao/escola/README.md`, seção A3.
 ## As telas da gestão (A2, 05/12/2026)
 
 G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A2.
+Revisão final: o bilhete vai para casa antes da primeira aula no tablet (`TICKET_BEFORE_TABLET` no
+G2 e no G10, `TICKET_USE_ONCE` no papel e na prévia, `lib/ticket-copy.ts`); a linha do prazo do
+bilhete cabe ao lado do QR (`ticketValidityLine`, provado em `impressos-pdf`).
 
 - **Onde mora cada tela.** A página (`src/app/(escola)/<área>/page.tsx`, Server Component) faz o
   portão (`requireEscolaSection`), lê o espaço da escola (`server/school-reads.ts`, cada leitura

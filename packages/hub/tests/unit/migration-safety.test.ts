@@ -82,4 +82,26 @@ describe('segurança das CHECKs nas migrations do Hub', () => {
       .flatMap(({ file, sql }) => blockingChecks(sql).map((name) => `${file}: ${name}`))
     expect(violations).toEqual([])
   })
+
+  it('toda CHECK NOT VALID é validada depois, com lock_timeout', () => {
+    const files = migrationFiles().filter(({ number }) => number > HISTORICAL_CUTOFF)
+    const pending = files.flatMap(({ number, sql }) =>
+      [
+        ...sql.matchAll(
+          new RegExp(`ADD\\s+CONSTRAINT\\s+(${IDENTIFIER})\\s+CHECK\\b[^;]*\\bNOT\\s+VALID`, 'gi'),
+        ),
+      ].map((match) => ({ number, name: bare(match[1] ?? '') })),
+    )
+    expect(pending.length).toBeGreaterThan(0)
+    const unvalidated = pending.filter(
+      ({ number, name }) =>
+        !files.some(
+          (later) =>
+            later.number > number &&
+            /\bSET\s+LOCAL\s+lock_timeout\b/i.test(later.sql) &&
+            new RegExp(`VALIDATE\\s+CONSTRAINT\\s+"?${name}"?`, 'i').test(later.sql),
+        ),
+    )
+    expect(unvalidated).toEqual([])
+  })
 })

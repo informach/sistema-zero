@@ -10,7 +10,9 @@
 > tablet e o mural da escola **não estão no ar**: falta o CI desta junção, a implantação na ordem
 > da seção C4 e a conferência na staging pelas contas de teste. Nenhuma criança usa o tablet ou o
 > mural antes disso. O que segue só preparado (ferramentas livres do perfil assumido, galeria,
-> Python no mural) está na seção C5, "O que fica".
+> Python no mural) está na seção C5, "O que fica". A revisão final (código e segurança) está na
+> seção "Revisão final", no fim: a implantação pede o Members antes do Auth e a 0037 do Hub num
+> deploy depois da 0034 a 0036.
 
 Frente aberta em 04/12/2026 pela direção (Helena). Duas fontes:
 
@@ -87,6 +89,9 @@ foram geradas de novo depois delas, com `when` posterior.
 
 Uso no Institutions: 0014 a 0016 (E1), 0017 e 0018 (E2), 0019 e 0020 (E3), 0021 a 0023 (E4) e 0024
 (K).
+
+Uso no Hub: 0034 e 0035 (renumeradas na junção, as CHECKs NOT VALID desde a revisão final), 0036
+(C4) e 0037 (revisão final, a validação das CHECKs).
 
 Uso no Auth: 0054 (J4b), 0055 (E5) e 0056 (revisão do E5). Uso no Members pelo E5: 0260; pelo E6:
 0261.
@@ -1519,7 +1524,10 @@ crachá, K6 Sair e F1 a F3. Nenhuma tela entra neste lote.
     vale só na criação de perfis. Fecha com a alocação por perfil (a fonte `institution_contract` do
     E6, ou a reserva de acesso da coordenação);
   - a vaga da tentativa é reservada antes de conferir. Mais de 10 tablets preparados no mesmo
-    instante, do mesmo IP, podem receber 429 num código certo enquanto as vagas não voltam.
+    instante, do mesmo IP, podem receber 429 num código certo enquanto as vagas não voltam;
+  - revisão final: ligar o perfil da família só vale enquanto o provisório não tem trabalho da
+    escola (`SCHOOL_PROVISIONAL_HAS_WORK`); com trabalho, a família usa o perfil da escola. Ver
+    "Revisão final".
 - **Revisão** (05/12/2026, por cima da E5c):
   - tentativas ao mesmo tempo: a vaga da tentativa é reservada no banco antes de conferir o código
     (`INSERT ... ON CONFLICT DO UPDATE ... RETURNING`, contar e ler numa instrução só). Só o código
@@ -2868,6 +2876,14 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
   - O `copy-sem-ia` do Família passou do prazo de 5 s aqui (a varredura dos arquivos no Windows); os
     arquivos novos não têm "IA" nem travessão (conferido com `grep`). Fica com o CI.
   - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
+  - **Revisão final: o perfil da escola com trabalho.** Ligar o perfil que a família já tem só vale
+    enquanto o perfil da escola não tem atividades. Depois disso, a tela explica e oferece usar o
+    perfil da escola, e a família pode ficar com dois perfis (o de casa e o da escola). A escola
+    evita isso entregando o bilhete antes da primeira aula no tablet (G2, G10 e o papel). Próximo
+    passo decidido pela Helena: depois do corte global da fonte das criações, a junção qualificada
+    do perfil da escola no da família, no modelo da J5 (prévia, recibos, idempotente e reversível,
+    sem apagar nada; leva progresso, rascunhos, entregas e jogos do mural com a aprovação mantida;
+    resolve as famílias com dois perfis). Não implementada.
 - **Revisão** (correções da revisão de código do lote F):
   - Os filhos que não deu para ler no `/bilhete` viram um estado próprio ("Não deu para carregar os
     seus filhos agora. Tente de novo."), sem perfil da escola marcado nem oferecido. Prova:
@@ -3509,6 +3525,11 @@ cheia da conta. Não é decisão nova de produto: é o item 3 da passagem.
     indisponível; o que já foi conquistado não some, mas não aparece até o Auth responder.
   - A tentativa da admissão chama o Members uma vez por job; o Auth reconfere conta, perfil e lease
     antes de marcar pronto, como antes.
+  - **Revisão final: migrar o trabalho para o perfil da família.** Levar o trabalho do perfil da
+    escola para um perfil que a família já tem não existe: o resgate recusa ligar quando o
+    provisório tem trabalho (`SCHOOL_PROVISIONAL_HAS_WORK`) e a família usa o perfil da escola. A
+    Helena decidiu o próximo passo: a junção qualificada depois do corte global da fonte das
+    criações, no modelo da J5 (detalhes em "Revisão final"). Não implementada.
   - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
 - **Revisão** (correções da revisão de código do C3 e das lacunas do relato):
   - **Maestrias pela licença do perfil.** O perfil de alocação decide pela Jornada Kids coberta para
@@ -3846,7 +3867,8 @@ pública, o Hub, o remix e os links de jogar seguem fechados ao crachá.
     apelido do crachá ("Bruno T."), nunca o nome.
   - A equipe: o professor só nas turmas dele (`class_teachers`), a coordenação e a gestão na escola
     inteira. Ler confere o convite aceito no banco. Decidir confere o vínculo no Auth na hora e pede
-    a escola em uso (pausada: lê e joga, não decide nem publica).
+    a escola em uso (pausada: lê e joga, não publica; desde a revisão final, tira do mural e recusa,
+    mas não aprova).
   - Clínica e parceira ficam fechadas (`SCHOOL_WALL_CLOSED`).
   - Quem saiu da escola some do mural com a matrícula: a lista só pede ao hub os autores que a
     autoridade de agora alcança.
@@ -3942,6 +3964,8 @@ pública, o Hub, o remix e os links de jogar seguem fechados ao crachá.
 - **Limites.**
   - Comentários, reações, anexos e notificações não existem no mural da escola. As rotas genéricas
     de mural de instituição do hub seguem em 503.
+  - Revisão final: com a escola pausada, a equipe tira do mural e recusa ("Não aprovar"), mas não
+    aprova. A escola com mais de 2000 alunos no segmento manda os autores ao hub em lotes.
   - Só jogos de blocos e JavaScript (o Clássico) vão ao mural. Python e Pro recusam com
     `SCHOOL_WALL_ONLY_JAVASCRIPT`, com o texto no bloco.
   - O título vem da vitrine do admin ou da aula; a criança não escreve título.
@@ -4047,9 +4071,10 @@ cuja prova agora existe. Não é decisão nova de produto: é o item 5 da passag
     reservar recusam com `SCHOOL_SEAT_REQUIRED`, sem gravar nem apagar. A família segue em casa no
     mesmo rascunho. A sessão encerrada recusa. A vaga de volta, numa sessão nova, reabre o mesmo
     trabalho.
-  - **Origem divergente.** O resgate com outra matrícula, outra escola ou outro nascimento, a casa
-    com outra matrícula atestada e o mesmo perfil num crachá de outra escola recusam com
-    `LEARNER_PROFILE_CONFLICT`, também na leitura. Nada muda.
+  - **Origem divergente.** O resgate com outra matrícula, outra escola ou outro nascimento e a casa
+    com outra matrícula atestada recusam com `LEARNER_PROFILE_CONFLICT`, também na leitura. O mesmo
+    perfil num crachá de outra escola é recusado já na fonte do Auth (`denied`, a origem é da
+    escola em que o perfil nasceu; revisão final), e o Members nega o acesso. Nada muda.
   - **Concorrência.** Duas primeiras escritas ao mesmo tempo: um perfil, uma âncora, cinco recibos.
     O tablet e a casa salvando sobre a mesma revisão: um vence e o outro recebe o conflito (o
     trabalho dele fica no aparelho). Duas conclusões ao mesmo tempo: uma conclusão gravada.
@@ -4089,8 +4114,9 @@ cuja prova agora existe. Não é decisão nova de produto: é o item 5 da passag
 
 - **Contenções retiradas** (a prova agora existe):
   - O K3 dizia "A turma não vê este trabalho." pela contenção do mural. Agora segue o canvas, com a
-    aprovação: "A turma só vê se você mandar para o mural da escola e a professora aprovar." Prova:
-    `community-kids/tests/school-activity.test.tsx`.
+    aprovação. Na revisão final, a frase ficou "Os colegas da escola só veem o jogo depois que você
+    mandar para o mural da escola e a professora aprovar." (o segmento vê, não só a turma), só na
+    aula com um jogo que vai ao mural. Prova: `community-kids/tests/school-activity.test.tsx`.
   - O aviso do topo deste documento e o da passagem diziam que o tablet e o mural não estavam
     concluídos. Agora dizem o estado de verdade (implementado na staging local, sem implantação).
   - O gravador antigo do E6 já tinha saído no C2. Nenhum outro portão, cerca ou resposta 503 desta
@@ -4149,3 +4175,109 @@ cuja prova agora existe. Não é decisão nova de produto: é o item 5 da passag
   envio do Pinta em casa do perfil assumido, e o mural da escola com a aprovação da professora.
   Nada disso está no ar. Só preparado, sem rota: as ferramentas livres do perfil assumido. Nenhum
   texto do Kids, do Família ou do Escola anuncia o que está só preparado.
+
+### Revisão final (06/12/2026: revisão de código xhigh e revisão de segurança)
+
+Correções dos achados da revisão final da frente, na staging local, sem push. Cada correção tem uma
+prova que falhou sem ela (o teste escrito antes, ou a correção desfeita por um patch e refeita).
+Commits: `33640d1bff` (S1), `f7ffe7ceff` (achado 1 e o bilhete antes do tablet), `d917e575be`
+(achados 2, 3, 4, 6 e 7 e as CHECKs NOT VALID do Hub) e o commit desta documentação, com a 0037.
+
+- **S1, segurança (média).** O `GET /auth/me` é público na borda, então a política do Kids não
+  roda nele. O Auth mandava a sessão do crachá para a conta pelo `sub`. O perfil-padrão antigo tem o
+  mesmo id da conta, e a equipe da escola consegue o crachá dele (o código do tablet e o do crachá
+  impresso). Ela lia a ficha do responsável. Agora o `GET /auth/me` e as escritas da conta
+  (`PATCH /auth/me` e `/auth/me/password`, pelo `requireBearer`) recusam a sessão `school` com 403
+  `KIDS_CONTEXT_FORBIDDEN`. A sessão adulta do Kids (`parent`) segue lendo a própria conta.
+  Auditoria das outras rotas públicas com Bearer: desktop e operações da equipe já recusavam
+  qualquer sessão Kids; step-up, aparelhos do Kids e bilhete recusam pelo portador do responsável
+  (nulo para `school`); a autoedição do aluno só aceita `student`; as demais não usam o Bearer.
+  Prova: auth `tests/integration/http-server.test.ts` (153, os dois casos novos) e
+  `tests/unit/guardian-session-carrier.test.ts` (7, o crachá na lista dos recusados).
+- **1. Ligar o perfil da família só sem trabalho da escola.** Desde o C1 ao C4 o provisório guarda
+  rascunhos, progresso, conclusões e jogos no mural. Ligar o perfil da família arquivava o
+  provisório sem levar nada, e a matrícula, os relatórios e o mural leem o perfil de agora: o
+  trabalho ficava preso. Agora, dentro da transação do resgate (aluno e bilhete travados), o Auth
+  pergunta ao Members (`POST /members/internal/kids-journey/school-provisional-work`, a credencial
+  da admissão). A fonte escolhida é o Members: ele admite o perfil do crachá antes de toda escrita
+  canônica e nunca numa leitura, e o mural exige o objeto canônico da aula. O leitor olha o registro
+  canônico do perfil e a tentativa da Biblioteca Escolar. Com trabalho, 409
+  `SCHOOL_PROVISIONAL_HAS_WORK` e nada muda (provisório, matrícula, crachá, bilhete e sessão). Sem
+  resposta do Members, 503, nunca "sem trabalho". O Família explica e oferece "Usar o perfil da
+  escola" (`take_provisional`). A frase do ligar não diz mais que o trabalho fica guardado com a
+  escola. Provas: auth `tests/unit/school-access.test.ts` (15),
+  `tests/unit/members-school-provisional-work-gateway.test.ts` (3) e `tests/db/school-access.test.ts`
+  (o caso "revisão final"); members `tests/unit/kids-profile-admission.test.ts` (15) e
+  `tests/db/school-provisional-work.test.ts` (2); Família `school-screens` (13) e `school-ticket`
+  (13).
+- **O bilhete antes da primeira aula no tablet (pedido da Helena).** Para o caso não acontecer, a
+  escola entrega o bilhete às famílias antes do primeiro uso do tablet. Assim, "ligar o perfil que
+  já temos" funciona sem perder nada. O texto está no guia dos primeiros passos da unidade (G2), na
+  tela Bilhetes e crachás (G10), ao lado de imprimir, e no próprio bilhete impresso ("Use uma vez
+  só, de preferência antes da primeira aula no tablet."). Provas: escola `gestao-telas-1` (12),
+  `gestao-telas-3` (10) e `impressos-pdf` (13, a linha cabe ao lado do QR); as provas de navegador
+  `passos-browser.mjs` e `impressos-browser.mjs` esperam o texto.
+- **2. O mural com a escola pausada.** A equipe não conseguia tirar um jogo do mural, e os alunos
+  ainda viam e jogavam os aprovados. Agora tirar do mural e não aprovar valem com a escola pausada;
+  só aprovar pede a escola em uso. O vínculo no Auth, o convite aceito, o papel e as turmas do
+  professor seguem conferidos (`SchoolAccess.teach` com `whilePaused`). Sem SQL novo. Prova:
+  institutions `institution-school-wall.service` (18, o caso "escola pausada").
+- **3. Mais alunos que o teto do hub.** A lista do mural parava em 2000 alunos pelo nome. Depois
+  disso, o próprio aluno ia como o 2001º autor e o hub recusava, e a coordenação perdia os alunos do
+  fim da lista. Agora a lista vem inteira, os autores vão ao hub em lotes de 2000, as páginas se
+  juntam na ordem do hub (o cursor seguinte é o do último jogo entregue) e as contas somam exatas.
+  Decidir manda só o autor do envio. O hub não mudou. Provas: institutions
+  `institution-school-wall.service` (o caso com 2100 alunos) e `tests/db/isolation.test.ts` (70 de
+  70, o caso com 2001 matrículas); core `institution-school-wall` (10).
+- **4. A frase do K3.** O jogo aprovado aparece para o segmento inteiro (o "Todos" do mural), não só
+  para a turma, e a frase aparecia em toda atividade. Agora: "Os colegas da escola só veem o jogo
+  depois que você mandar para o mural da escola e a professora aprovar.", só quando a aula tem um
+  jogo do Estúdio que vai ao mural (blocos ou JavaScript, com a vitrine; a régua do botão do bloco,
+  `schoolLessonSendsToWall`). Provas: Kids `school-activity` (6) e `school-wall-lesson` (2); o fixture
+  do tablet empacota.
+- **5. As CHECKs do Hub.** A 0034 e a 0035 (não publicadas) trocavam CHECKs inteiras em seis tabelas
+  existentes, `reactions` e `read_state` entre elas, com varredura sob ACCESS EXCLUSIVE no preDeploy.
+  Agora as CHECKs entram `NOT VALID` (corrigidas no lugar) e a nova
+  `0037_school_hub_origin_validate` (custom, do gerador oficial) faz `SET LOCAL lock_timeout = '5s'` e
+  `VALIDATE CONSTRAINT` de cada uma. Snapshots e `when` vieram do gerador; o `db:generate` seguinte
+  não gerou nada. Provas: hub `tests/unit/migration-safety.test.ts` (3, novo: nenhuma CHECK que
+  varre tabela existente da 0034 em diante e toda NOT VALID validada depois),
+  `migrations-journal` (2) e `tests/db/school-wall.test.ts` (11 de 11: num banco novo, as 38
+  migrations aplicam do zero e as sete CHECKs ficam com `convalidated = true`).
+- **6. A origem escolar por escola.** O Auth real lia a origem só pelo perfil, sem olhar a escola do
+  crachá. O perfil de A que a família ligou em B aprendia pelo crachá de B com a origem de A. Regra
+  (a mais restritiva): o crachá de B para um perfil de origem A é recusado na fonte (`denied`; o
+  Members responde acesso negado). A prova C5 do Members segue a forma real da consulta. Provas: auth
+  `tests/db/school-access.test.ts` (29 de 29, o caso "crachá de outra escola") e members
+  `tests/db/school-acceptance.test.ts` (7 de 7).
+- **7. A busca longa no mural.** O BFF descartava a busca com mais de 120 letras e devolvia o mural
+  sem filtro como resultado. Agora a busca vai normalizada e cortada em 60 letras, como no serviço e
+  no hub. Prova: member-shell `school-wall-bff` (7).
+- **Próximo passo decidido (Helena, 06/12/2026).** Depois do corte global da fonte das criações, uma
+  junção qualificada do perfil da escola no perfil da família, no modelo da conversão do histórico
+  da Jornada (J5): prévia, recibos, idempotente e reversível, sem apagar nada. Leva o progresso, os
+  rascunhos, as entregas e os jogos do mural com a aprovação mantida (a mesma revisão). Resolve
+  também as famílias que ficaram com dois perfis. Não foi implementada agora.
+- **Implantação.** Members antes do Auth (sem a rota nova, o Auth recusa ligar com 503, o resgate
+  pode ser repetido). O Hub sobe com a 0034 a 0036 num deploy e a 0037 num deploy seguinte: o
+  `db:migrate` aplica as pendentes numa transação só, e a VALIDATE junto com a 0034 rodaria ainda com
+  as travas dela. Juntas, não ficam piores que antes.
+- **Limites.**
+  - A pergunta ao Members vem dentro da transação do resgate, mas a escrita do crachá não espera a
+    trava do Auth: uma escrita do crachá já em voo no mesmo instante do resgate ainda pode cair no
+    provisório. O resgate encerra a sessão do provisório na mesma transação.
+  - O registro canônico conta como trabalho mesmo quando a única escrita foi recusada depois da
+    admissão (a escolha mais restritiva).
+  - Escrita nova do crachá que não passe pela admissão do Members precisa entrar no leitor do
+    trabalho do provisório (`DrizzleSchoolProvisionalWorkReader`).
+  - O crachá de outra escola para o perfil de origem escolar diferente não aprende no tablet até a
+    junção decidida acima.
+  - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+- **Provas locais** (um arquivo por vez, cada banco novo; Biome nos arquivos mexidos): as listadas em
+  cada item. Bancos: auth `school-access` (29 de 29), members `school-provisional-work` (2 de 2) e
+  `school-acceptance` (7 de 7), institutions `isolation` (70 de 70) e hub `school-wall` (11 de 11).
+  Também verdes: Kids `copy-sem-travessao` (3), `copy-vocabulario` (7), `copy-sem-ia` (3) e
+  `copy-jornada` (3); Família `copy-sem-ia` (3); institutions `school-wall-routes` (4) e
+  `institution-school-activities.service` (23); auth `school-learning-scope` (2). Os fixtures de
+  navegador `bilhete-browser.tsx` (Família), `school-tablet-browser.tsx` (Kids), `passos-browser.tsx`
+  e `impressos-browser.tsx` (Escola) empacotam com o mesmo `bun build` dos executores.

@@ -112,7 +112,8 @@ function authorBatches(authors: readonly string[]): string[][] {
  *   o apelido do crachá. A escola em uso recebe envios; pausada, só ver e jogar.
  * - **A equipe** (app Escola): o professor só nas turmas em que dá aula (`class_teachers`), a
  *   coordenação e a gestão na escola inteira, pelo convite aceito no banco; decidir confere ainda o
- *   vínculo no Auth na hora (`SchoolAccess.teach`) e pede a escola em uso.
+ *   vínculo no Auth na hora (`SchoolAccess.teach`). Aprovar pede a escola em uso; tirar do mural e
+ *   não aprovar valem também com ela pausada (revisão final).
  * - **A aprovação** prende a revisão e a impressão do jogo (o objeto canônico confirmado do rascunho
  *   da aula). Toda leitura confere a fonte de agora no Members: o jogo editado sai do mural (`mudou`)
  *   até uma nova aprovação. O jogo de quem saiu da escola some com a matrícula.

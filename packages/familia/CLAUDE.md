@@ -3,6 +3,10 @@
 ## Família com escola (Sistema Zero Escola, lote F, 05/12/2026)
 
 Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção F.
+- **Revisão final:** ligar o perfil da família recusa com `SCHOOL_PROVISIONAL_HAS_WORK` quando o perfil
+  da escola já tem atividades (o código passa no BFF, `server/school-ticket.ts`). O `BilheteFlow`
+  explica e oferece "Usar o perfil da escola" (`take_provisional`); os perfis da família ficam
+  desligados. Nenhuma frase promete que o trabalho fica guardado com a escola. Prova: `school-screens`.
 - **Bilhete (F1 a F3):** `/bilhete` (`app/bilhete/page.tsx`, fora do `(app)` e dos prefixos do
   proxy). O QR traz o código depois de `#` (`/bilhete#codigo=…`), lido no navegador e tirado do
   endereço na hora (`lib/school-ticket.ts`). Sem sessão, a página pede para entrar e guarda o código

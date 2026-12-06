@@ -464,6 +464,31 @@ describe.skipIf(!databaseUrl)('mural da escola no hub (PostgreSQL)', () => {
     expect(await failure(() => insert('recusado', true, 'Falta terminar.'))).toBeNull()
   })
 
+  test('revisão final: do zero, as CHECKs da origem escolar ficam validadas (0034, 0035 e 0037)', async () => {
+    const rows = await connection.sql<{ conname: string; convalidated: boolean }[]>`
+      select c.conname, c.convalidated from pg_constraint c
+      join pg_namespace n on n.oid = c.connamespace
+      where n.nspname = 'hub' and c.contype = 'c' and c.conname in (
+        'general_content_subjects_owner_ck', 'general_moderation_seen_owner_ck',
+        'learning_publication_subjects_owner_ck', 'mutes_bans_subject_ck',
+        'reactions_subject_ck', 'read_state_subject_ck', 'showcase_deliveries_origin_ck')
+      order by c.conname`
+    expect(rows.map((row) => [row.conname, row.convalidated])).toEqual([
+      ['general_content_subjects_owner_ck', true],
+      ['general_moderation_seen_owner_ck', true],
+      ['learning_publication_subjects_owner_ck', true],
+      ['mutes_bans_subject_ck', true],
+      ['reactions_subject_ck', true],
+      ['read_state_subject_ck', true],
+      ['showcase_deliveries_origin_ck', true],
+    ])
+    // Nenhuma CHECK do Hub ficou sem validar.
+    const pending = await connection.sql<{ conname: string }[]>`
+      select c.conname from pg_constraint c join pg_namespace n on n.oid = c.connamespace
+      where n.nspname = 'hub' and c.contype = 'c' and not c.convalidated`
+    expect(pending.map((row) => row.conname)).toEqual([])
+  })
+
   test('as linhas devolvidas têm a forma do core (instantes com microssegundos)', async () => {
     const { post } = await walls.submit(submitInput({}))
     const parsed: SchoolWallHubPost = post

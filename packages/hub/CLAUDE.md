@@ -16,6 +16,18 @@ do Estúdio livre (`showcase.service.ts`, `checkAccess`) passa o `profileId` na 
 Sem a ref do Clube (publicação sem desafio), o Members não lê a chave dos pais (revisão do C4).
 Detalhes: `docs/implantacao/escola/README.md`, seção C4.
 
+## ⚠️ CHECK em tabela existente: NOT VALID e VALIDATE depois (revisão final da Escola, 06/12/2026)
+
+`ADD CONSTRAINT ... CHECK` numa tabela que já existe varre a tabela inteira sob ACCESS EXCLUSIVE, no
+preDeploy (o `db:migrate` roda todas as pendentes numa transação só). Em `reactions` e `read_state`
+isso para o Hub. Regra: a CHECK entra `NOT VALID` e uma migration custom seguinte
+(`db:generate --custom`) faz `SET LOCAL lock_timeout` e `VALIDATE CONSTRAINT` (SHARE UPDATE
+EXCLUSIVE: leituras e escritas seguem). Assim são a 0034 e a 0035 (`subject_provenance`,
+`showcase_deliveries_origin_ck`) com a `0037_school_hub_origin_validate`. ⚠️ Na mesma rodada do
+`db:migrate`, a VALIDATE ainda roda dentro da transação que já tem as travas da 0034: o ganho vale
+quando a 0037 sobe num deploy depois do Hub com a 0034 a 0036. Provas: `tests/unit/migration-safety.test.ts`
+(da 0034 em diante) e o caso "revisão final" de `tests/db/school-wall.test.ts` (`convalidated`).
+
 ## Mural da família: paginação e identidade atuais (FAM-90, 05/12/2026)
 
 `GET /hub/showcase/family` aceita `limit` de 1 a 48 e `after` JSON fechado. A sessão é
