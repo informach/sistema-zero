@@ -3,16 +3,10 @@ import { isAbsolute } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PYTHON_VERSION } from '../../runtime/python/versions'
 import { readPythonAnalysisResult } from './readResult'
+import { ServerPythonSyntaxError } from './serverSyntaxError'
 import { PYTHON_ANALYSIS_LIMITS, type PythonNode } from './types'
 
-export class ServerPythonSyntaxError extends Error {
-  constructor(
-    message: string,
-    readonly location: { path: string; start: number; end: number },
-  ) {
-    super(message)
-  }
-}
+export { ServerPythonSyntaxError }
 
 export interface ServerPythonParser {
   parse(source: string, path: string, signal?: AbortSignal): Promise<PythonNode>
