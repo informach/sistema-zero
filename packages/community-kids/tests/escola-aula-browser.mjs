@@ -80,10 +80,8 @@ await runSchoolTabletBrowser(
     await page
       .getByText('Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.')
       .waitFor()
-    // C4: o Python não vai ao mural da escola nesta etapa (o texto no lugar do botão).
-    await page
-      .getByText('Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.')
-      .waitFor()
+    // D2: o Python vai ao mural da escola com a mesma régua do Clássico (o botão no bloco).
+    await page.getByRole('button', { name: 'Mandar para o mural da escola' }).waitFor()
     const runtimePath = `/api/escola/membros/lessons/${AULA_PYTHON}/blocks/${BLOCO_PYTHON}/studio-runtime`
     // O Estúdio carrega antes de pedir o ambiente. No CI o "Carregando o Estúdio..." pode durar mais
     // que a espera, e o texto do ambiente ainda não apareceu, então ele sozinho não é sinal: esperar

@@ -10,6 +10,11 @@ import { StudioSealedManifestSchema } from '@sistemazero/core/creations/studio-s
 import { readVerifiedCreationGzip, UnverifiedGzipContent } from '@sistemazero/core/http/gzip-file'
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
+import type { EditableStudioProject } from '@sistemazero/studio'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { admitRegionalProjectAssets } from '@sistemazero/studio/pinta-regional-admission'
 import { z } from 'zod'
@@ -20,8 +25,12 @@ import type { r2GetObjectUgc } from './r2'
  * quem vê e o Members devolveu a versão confirmada do rascunho da aula (a revisão, as partes e a
  * geração do autor). Aqui o BFF deriva sozinho os endereços, lê os bytes no servidor (nenhum
  * endereço assinado vai ao navegador: revogar vale também nos arquivos), monta o projeto e confere a
- * impressão do conteúdo contra a da versão aprovada. Só jogo de blocos ou JavaScript (o Clássico
- * roda no navegador); Python e Pro não abrem no mural nesta etapa.
+ * impressão do conteúdo contra a da versão aprovada.
+ *
+ * D2: o mural abre os jogos de blocos e JavaScript (o Clássico), de Python (o documento da versão 3,
+ * Clássico ou árvore do Pro) e do Estúdio Pro, com a mesma régua. O projeto montado aqui é o que o
+ * player recebe; o Python roda no ambiente da aula (`school-wall-runtime.ts` pede a decisão) e o Pro
+ * pelo compilador remoto do Pro, nunca fora do quadro isolado que a aula usa.
  */
 
 const LIMITS = { compressedBytes: 24 * 1024 * 1024, jsonBytes: 24 * 1024 * 1024 }
@@ -38,11 +47,14 @@ export class SchoolWallFileInvalidError extends Error {
   }
 }
 
-/** O jogo é de Python, do Pro ou grande demais: não abre no mural nesta etapa. */
-export class SchoolWallProjectUnsupportedError extends Error {
-  readonly code = 'SCHOOL_WALL_ONLY_JAVASCRIPT'
+/**
+ * D2: o jogo usa uma extensão ainda em construção (hoje, o Multiplayer escondido, que só a equipe
+ * instala). Não vai ao mural nem abre nele enquanto ela estiver escondida.
+ */
+export class SchoolWallUnreleasedExtensionError extends Error {
+  readonly code = 'SCHOOL_WALL_UNRELEASED_EXTENSION'
   constructor() {
-    super('Por enquanto, só jogos de blocos e JavaScript vão para o mural da escola.')
+    super(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
   }
 }
 
@@ -98,9 +110,17 @@ async function readBlob(
   )
 }
 
+/** O jogo conferido: o projeto, a versão do envio e de onde ele veio (o autor, a aula e o bloco). */
+export interface SchoolWallProject {
+  project: EditableStudioProject
+  revision: number
+  contentFingerprint: string
+  source: { profileId: string; lessonId: string; blockId: string }
+}
+
 /**
  * Lê e confere o jogo. `expected` (opcional) prende ainda o bloco, a aula, a revisão e a impressão
- * que a tela recebeu do serviço. Devolve o projeto pronto para o player do Estúdio (JavaScript).
+ * que a tela recebeu do serviço. Devolve o projeto pronto para o player do Estúdio (qualquer linguagem).
  */
 export async function readSchoolWallProject(input: {
   raw: unknown
@@ -113,7 +133,7 @@ export async function readSchoolWallProject(input: {
     revision?: number
     contentFingerprint?: string
   }
-}): Promise<{ project: unknown; revision: number; contentFingerprint: string }> {
+}): Promise<SchoolWallProject> {
   let download: SchoolWallDownload
   let main: string
   let parts: Array<{ hash: string; bytes: number; key: string }>
@@ -157,9 +177,9 @@ export async function readSchoolWallProject(input: {
     const manifest = await readBlob(input.storage, main, remaining, signal)
     remaining -= manifest.jsonBytes
     const document = StudioSealedManifestSchema.parse(JSON.parse(manifest.text))
-    // Só JavaScript (o Clássico e os blocos rodam no navegador); Python e Pro ficam de fora.
-    if ((document.requirements.programmingLanguage ?? 'javascript') !== 'javascript')
-      throw new SchoolWallProjectUnsupportedError()
+    // D2: as extensões instaladas estão no programa do manifesto; a extensão escondida não vai.
+    if (studioProjectUsesUnreleasedExtension(document.program))
+      throw new SchoolWallUnreleasedExtensionError()
     const byHash = new Map(parts.map((part) => [part.hash, part]))
     if (
       document.program.id !== download.blockId.toLowerCase() ||
@@ -189,11 +209,12 @@ export async function readSchoolWallProject(input: {
     })
     if (!project || project.id !== download.blockId.toLowerCase())
       throw new SchoolWallFileInvalidError()
+    // A linguagem do projeto é a que o manifesto selado declarou (Python sempre explícito).
     if (
-      (project.kind ?? 'classic') !== 'classic' ||
-      (project.programmingLanguage ?? 'javascript') !== 'javascript'
+      (project.programmingLanguage ?? 'javascript') !==
+      (document.requirements.programmingLanguage ?? 'javascript')
     )
-      throw new SchoolWallProjectUnsupportedError()
+      throw new SchoolWallFileInvalidError()
     // A impressão do conteúdo é a da versão aprovada: outro jogo nunca abre no lugar dele.
     if ((await studioContentFingerprint(raw)) !== download.item.contentFingerprint)
       throw new SchoolWallFileInvalidError()
@@ -201,10 +222,15 @@ export async function readSchoolWallProject(input: {
       project,
       revision: download.item.revision,
       contentFingerprint: download.item.contentFingerprint,
+      source: {
+        profileId: download.profileId.toLowerCase(),
+        lessonId: download.lessonId.toLowerCase(),
+        blockId: download.blockId.toLowerCase(),
+      },
     }
   } catch (error) {
     input.signal.throwIfAborted()
-    if (error instanceof SchoolWallProjectUnsupportedError) throw error
+    if (error instanceof SchoolWallUnreleasedExtensionError) throw error
     if (
       error instanceof SchoolWallFileInvalidError ||
       error instanceof UnverifiedGzipContent ||

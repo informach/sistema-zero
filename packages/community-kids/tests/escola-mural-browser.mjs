@@ -1,21 +1,33 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { captureWidths, runSchoolTabletBrowser, SESSAO } from './fixtures/school-tablet-runner.mjs'
-import { POST_FAROL, POST_MEU_MUDOU, POST_NAVE, wallApi } from './fixtures/school-wall-data.mjs'
+import {
+  POST_FAROL,
+  POST_MEU_MUDOU,
+  POST_NAVE,
+  POST_PRO,
+  POST_TARTARUGA,
+  wallApi,
+  wallProArtifact,
+} from './fixtures/school-wall-data.mjs'
 
 // C4 (K5): o Mural da escola no tablet com o BFF do mural (transporte controlado: NÃO é aceite do
 // serviço das escolas, do hub nem do Members, que têm provas próprias). Os jogos aprovados com o
 // apelido do crachá, as abas Todos, Minha turma e Meus (com a situação), "Publicar meu jogo" leva à
 // aula, jogar abre o jogo conferido pelo BFF e a recusa aparece em texto. Toda chamada leva a prova
 // da sessão do crachá. Revisão do C4: "Ver mais" traz a segunda página com o cursor e o próprio
-// envio que mudou depois do envio também pode sair.
+// envio que mudou depois do envio também pode sair. D2: o jogo de Python pede o ambiente ao BFF do
+// mural (só o envio, com a prova da sessão) e o do Pro abre o artefato isolado que o BFF compilou.
+/** A origem da prova (o artefato do Pro é servido por ela); conhecida só depois de subir. */
+let proofOrigin = 'http://127.0.0.1'
 await runSchoolTabletBrowser(
   {
     artifacts: 'escola-k5-mural',
     // O executor chama `overrides(path, method, body, search)`; o BFF falso do mural lê a busca.
-    overrides: (path, method, _body, search) => wallApi(path, method, search),
+    overrides: (path, method, _body, search) => wallApi(path, method, search, proofOrigin),
   },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
+    proofOrigin = origin
     await page.goto(`${origin}/escola/mural`)
     await page.getByRole('heading', { name: 'Mural da Escola Ipê Amarelo' }).waitFor()
     await page.getByText('O farol que pisca').waitFor()
@@ -30,7 +42,10 @@ await runSchoolTabletBrowser(
     await page.setViewportSize({ width: 1024, height: 1000 })
     await page.getByRole('button', { name: 'Ver mais' }).click()
     await page.getByText('O robô que dança').waitFor()
-    assert.equal(await page.getByRole('button', { name: 'Jogar' }).count(), 3)
+    // D2: a segunda página traz também o jogo de Python e o do Pro.
+    await page.getByText('A tartaruga que desenha').waitFor()
+    await page.getByText('A corrida no Pro').waitFor()
+    assert.equal(await page.getByRole('button', { name: 'Jogar' }).count(), 5)
     assert.equal(await page.getByRole('button', { name: 'Ver mais' }).count(), 0)
 
     // "Publicar meu jogo" explica o caminho pela aula (a professora olha antes).
@@ -80,6 +95,44 @@ await runSchoolTabletBrowser(
     assert.equal(play?.method, 'POST')
     assert.equal(play?.session, SESSAO)
     await captureWidths(page, artifacts, assertFonts, 'mural-jogo')
-    console.log('OK: K5 mural da escola com os jogos aprovados, as abas e o jogo aberto.')
+
+    // D2: o Python. O BFF falso não tem os bytes do catálogo do ambiente (responde 503): a prova
+    // confere que o player pediu o ambiente ao BFF do mural, só com o envio e a prova da sessão,
+    // nunca à aula nem à página pública, e que a recusa aparece em texto.
+    await page.getByRole('button', { name: 'Voltar ao mural' }).click()
+    await page.getByRole('button', { name: 'Ver mais' }).click()
+    await page.locator('li', { hasText: 'A tartaruga que desenha' }).getByRole('button').click()
+    const runtimePath = `/api/escola/mural/${POST_TARTARUGA}/ambiente`
+    // A recusa só aparece depois da resposta do BFF ao pedido do ambiente (gravado antes dela).
+    await page.getByText(/Não deu para abrir este jogo agora/).waitFor({ timeout: 60_000 })
+    const runtime = posts.find((p) => p.path === runtimePath)
+    assert.equal(runtime?.method, 'POST')
+    assert.equal(runtime?.session, SESSAO)
+    assert.deepEqual(runtime?.body, {})
+    assert.ok(posts.some((p) => p.path === `/api/escola/mural/${POST_TARTARUGA}/jogar`))
+    assert.equal(
+      posts.some((p) => p.path.startsWith('/api/members/') || p.path.includes('public-runtime')),
+      false,
+      'o mural nunca pede o ambiente da aula nem o da página pública',
+    )
+
+    // D2: o Pro abre no quadro isolado, com o artefato que o BFF compilou da versão do envio.
+    await page.getByRole('button', { name: 'Voltar ao mural' }).click()
+    await page.getByRole('button', { name: 'Ver mais' }).click()
+    await page.locator('li', { hasText: 'A corrida no Pro' }).getByRole('button').click()
+    const artifact = wallProArtifact(origin).url
+    await page.locator(`iframe[src="${artifact}"]`).waitFor({ timeout: 60_000 })
+    assert.equal(
+      await page.locator(`iframe[src="${artifact}"]`).getAttribute('sandbox'),
+      'allow-scripts allow-pointer-lock',
+    )
+    const pro = posts.find((p) => p.path === `/api/escola/mural/${POST_PRO}/pro`)
+    assert.equal(pro?.method, 'POST')
+    assert.equal(pro?.session, SESSAO)
+    assert.deepEqual(pro?.body, {})
+    await captureWidths(page, artifacts, assertFonts, 'mural-jogo-pro')
+    console.log(
+      'OK: K5 mural da escola com os jogos aprovados, as abas, o jogo aberto, o Python e o Pro.',
+    )
   },
 )
