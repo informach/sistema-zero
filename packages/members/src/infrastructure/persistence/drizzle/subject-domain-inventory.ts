@@ -209,7 +209,7 @@ export async function readSubjectDomainInventoryOn(
       case when record ? 'auth_created_at' then to_char((record->>'auth_created_at')::timestamptz at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') else null end as birth,
       count(*)::integer as count,encode(sha256(convert_to(string_agg(record::text,chr(10) order by record::text),'UTF8')),'hex') as digest
       from bounded group by 1,2,3,4)
-    select jsonb_build_object('table',${`members.${source.table}`},'rowCount',(select count(*)::integer from bounded),
+    select jsonb_build_object('table',${`members.${source.table}`}::text,'rowCount',(select count(*)::integer from bounded),
       'rowsDigest',encode(sha256(convert_to(coalesce((select string_agg(record::text,chr(10) order by record::text) from bounded),''),'UTF8')),'hex'),
       'origins',coalesce((select jsonb_agg(jsonb_build_object('namespace',namespace,'subjectId',subject,'creatorAccountSnapshotId',origin,
         'authCreatedAtUTC6',birth,'rowCount',count,'rowsDigest',digest) order by namespace,subject,origin,birth) from grouped),'[]'::jsonb)) as metadata)`,

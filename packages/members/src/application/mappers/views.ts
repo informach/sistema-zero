@@ -274,6 +274,8 @@ export interface GamificationMeView {
    * lote 12): a conta só tem a instituição e/ou o plano pelo código. Ausente nos outros casos.
    */
   rankingNotInPlan?: true
+  /** Jornada válida; posição não calculada enquanto a coorte nativa não está qualificada. */
+  rankingUnavailable?: true
 }
 
 /**

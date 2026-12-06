@@ -136,10 +136,10 @@ describe('ranking e liga gerais fora do acesso da conta (lote 12)', () => {
   })
 
   // ⚠️ Corte G3 (03/12/2026): a gamificação própria nativa ainda não confere a coorte do ranking.
-  // Até lá, pedir a posição em "Meu perfil" responde 503 EXPLÍCITO para quem não é da equipe:
+  // Até lá, pedir a posição em "Meu perfil" preserva a Jornada com rankingUnavailable explícito:
   // a indisponibilidade nunca vira posição zero/nula nem um `rankingNotInPlan` inventado. O motivo
   // "fora do plano" segue provado acima, nas rotas da liga e do ranking (403 RANKING_NOT_IN_PLAN).
-  test('Meu perfil: pedir a posição responde 503 explícito enquanto a coorte não é conferida, com ou sem o plano completo', async () => {
+  test('Meu perfil: Jornada permanece disponível sem posição enquanto a coorte não é conferida', async () => {
     for (const planoCompleto of [false, true]) {
       const ctx = buildApp({ now: NOW })
       grantCodePlan(ctx.entitlements)
@@ -149,13 +149,13 @@ describe('ranking e liga gerais fora do acesso da conta (lote 12)', () => {
       }
       ctx.kidsJourneySnapshots.owners.set(PROFILE, ACCOUNT)
       const res = await get(ctx.app, '/members/gamification/me?audience=kids&ranking=true')
-      expect(res.status).toBe(503)
+      expect(res.status).toBe(200)
       const body = (await res.json()) as {
-        error?: { code: string }
+        rankingUnavailable?: boolean
         ranking?: unknown
         rankingNotInPlan?: boolean
       }
-      expect(body.error?.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+      expect(body.rankingUnavailable).toBe(true)
       expect(body.ranking).toBeUndefined()
       expect(body.rankingNotInPlan).toBeUndefined()
 
@@ -175,12 +175,12 @@ describe('ranking e liga gerais fora do acesso da conta (lote 12)', () => {
       const adult = await get(ctx.app, '/members/gamification/me?audience=adult&ranking=true', {
         'x-auth-user-id': ACCOUNT,
       })
-      expect(adult.status).toBe(503)
+      expect(adult.status).toBe(200)
       const adultBody = (await adult.json()) as {
-        error?: { code: string }
+        rankingUnavailable?: boolean
         rankingNotInPlan?: boolean
       }
-      expect(adultBody.error?.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+      expect(adultBody.rankingUnavailable).toBe(true)
       expect(adultBody.rankingNotInPlan).toBeUndefined()
     }
   })
