@@ -138,8 +138,9 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
 - Identificadores Unicode: REDs47662553953 e47663376205. O observador, o gerador e os contratos
   agora compartilham a mesma grafia JS; nomes acentuados e formas Unicode distintas não são
   confundidos. As guardas de caminho/propriedades e os limites continuam nos seus validadores.
-- Vínculo inicial de símbolos: usa o contrato de declarações já existente na IR, com os escopos
-  observáveis global/partida e IDs estáveis apenas para selecionar candidatos. Não altera projeto,
+- Vínculo inicial de símbolos: usa o contrato de declarações já existente na IR e IDs estáveis
+  apenas para selecionar candidatos. A revisão posterior corrigiu a distinção entre área de edição
+  e escopo: Moldes e Ao iniciar pertencem ao mesmo escopo gerado do projeto. Não altera projeto,
   literais, materiais ou propriedades. O índice é preparado uma vez por avaliação da seção.
   RED47663969441 mostrou rejeição de renomeação coerente em2D/3D, com as fixtures conferidas
   pelo schema real. GREEN47664378824:60 casos Core,14 do observador e4 de renomeação/controle
@@ -195,12 +196,44 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
   A árvore de `packages/` não mudou após o código qualificado `cc44e032b8`; as revisões posteriores
   acrescentaram somente provas no workflow e documentação. Não foram executados testes pesados locais.
 
+### Referências tipadas e escopos — lote seguinte
+
+- RED 47672115265: cinco casos novos falharam no verificador anterior. Em `42cd1373b1`, o catálogo
+  passou a identificar campos de referências, separando-os de imagens, textos, propriedades e
+  valores literais. A leitura de padrões cobre campos, alternativas completas, opções, soquetes
+  recursivos e relações com blocos posteriores. Rodada completa 47672634546 aprovada: 335 testes
+  e tipos Core/Studio/Members. O índice é compartilhado entre os objetivos da seção.
+- O vínculo admite uma declaração simples equivalente sem os IDs originais. O orçamento inclui
+  quantidade, profundidade e tamanho dos valores. Corpos com escopos próprios não são tratados
+  como declarações equivalentes apenas pela aparência. Papéis do modelo sem correspondência
+  unívoca geram `PROJECT_CHECK_SYMBOL_UNRESOLVED`, sem reprovar nem gravar resultado.
+- A revisão de escopos reproduziu a aprovação indevida de um parâmetro local com a grafia de uma
+  referência do modelo, além de sua contagem indevida em outro contexto. O adaptador agora confere
+  a ocorrência real, usando os mesmos contratos de declarações e callbacks dos seletores. Os dados
+  foram extraídos para módulo puro compartilhado; não foi criado outro catálogo de nomes.
+- Um caso inicial dessa bateria usava duas declarações raiz com o mesmo nome, rejeitadas pelo
+  schema real. A fixture foi corrigida, sem flexibilizar o schema. O gerador comprovou que Moldes
+  e Ao iniciar compartilham o envelope do projeto. RED 47675204310: uma declaração movida de área
+  ainda perdia seu vínculo. `4a5cfed41d` corrigiu a identidade do escopo, preservando sombras locais
+  e a distinção entre área pedagógica e escopo léxico.
+- GREEN focal 47675335795: **466 testes**, incluindo os 126 casos de catálogo e seletores, os novos
+  casos de nomes/escopos e as regressões de aulas, missões, bibliotecas, persistência e XP.
+  A checagem completa dessa revisão está na rodada 47675335858. A prova adicional de recriação
+  com IDs diferentes está sendo executada junto com as anteriores. Nenhum build ou teste pesado
+  foi executado localmente; nenhuma dessas mudanças foi promovida ainda.
+
 ### Limites que ainda impedem encerrar o motor
 
-O vínculo inicial é apenas a primeira fonte de candidatos. Ausência, ambiguidade, mudança de
-construtor ou recriação precisam do solucionador por papel/fluxo; a identidade de um nó não pode
-virar exigência pedagógica. A versão de desenvolvimento ainda mantém o nome literal quando não
-resolve o vínculo: esse comportamento não é o contrato final e não deve ser promovido como
-solução completa. Falta integrar o mesmo índice aos padrões de blocos, alvos/cenários executados,
-AST JavaScript, evidência Python e funções introduzidas pelo aluno. Também faltam migração de
-critérios, autoria/gates, reconciliação das 64 fontes TypeScript e materiais locais, e desempenho final.
+O vínculo com o modelo ainda é apenas uma fonte de candidatos. Recriações com declaração simples
+equivalente já são admitidas; mudanças de construtor, dependências renomeadas e alternativas
+estruturais precisam do solucionador por papel/fluxo. A identidade de um nó não é exigência
+pedagógica. Referências conhecidas do modelo sem vínculo unívoco ficam inconclusivas. Nomes que
+não existem no modelo, incluindo variáveis e funções introduzidas pelo aluno, ainda conservam a
+regra literal e precisam da análise de fluxo e dos novos contratos pedagógicos. Essa lacuna impede
+promover a solução como completa.
+
+Os padrões de blocos já usam o adaptador de referências por ocorrência. Faltam alvos/cenários
+executados, scripts, AST JavaScript completo, evidência Python e funções introduzidas pelo aluno.
+Também faltam migração dos critérios, autoria/gates, reconciliação das 64 fontes TypeScript e
+materiais locais e desempenho final. A análise de escopos ainda depende dos contratos de blocos;
+não equivale a um analisador geral de JavaScript ou Python.

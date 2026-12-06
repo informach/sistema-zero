@@ -128,12 +128,20 @@ test('field options and complete alternatives resolve only reference fields', ()
   for (const rule of rules) expect(evaluateStudioProjectStructure(rule, actual, initial)).toBe(true)
 })
 
-test('recreating equivalent declarations with new IDs does not prescribe model node IDs', () => {
+test('equivalent declarations without IDs do not prescribe model node IDs', () => {
   const initial = fixture('personagem', 'temChave', false)
   const actual = fixture('herói', 'possoAbrir', false)
   const symbols = bindInitialProjectSymbolNames(actual, initial)
   expect(symbols.variable('personagem')).toBe('herói')
   expect(symbols.variable('temChave')).toBe('possoAbrir')
+  expect(evaluateStudioProjectStructure(imageRule, actual, initial)).toBe(true)
+})
+
+test('recreating equivalent declarations with different IDs keeps the model reference', () => {
+  const initial = fixture('personagem', 'temChave')
+  const actual = fixture('herói', 'possoAbrir')
+  for (const [index, node] of actual.ir.behavior.start.entries()) node.__id = `new-${index}`
+  expect(SZIRV2Schema.safeParse(actual.ir).success).toBe(true)
   expect(evaluateStudioProjectStructure(imageRule, actual, initial)).toBe(true)
 })
 
