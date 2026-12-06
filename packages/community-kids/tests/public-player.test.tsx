@@ -1,9 +1,12 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
 import type { StudioProjectPlayerProps } from '@sistemazero/studio/player'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { forwardRef } from 'react'
 import { pythonEnvironmentFixture } from '../../studio/src/state/fixtures/pythonEnvironment'
 
+// O `mock.module` do bun:test vale para o processo inteiro: sem devolver o player de verdade no
+// fim, os arquivos que rodam depois (o Mural da escola, que abre Python e Pro) recebem o falso.
+const realStudioPlayer = { ...(await import('@sistemazero/studio/player')) }
 let reportFailure: StudioProjectPlayerProps['onError']
 const MockPlayer = forwardRef<HTMLIFrameElement, Pick<StudioProjectPlayerProps, 'onError'>>(
   function MockPlayer(props, ref) {
@@ -12,6 +15,9 @@ const MockPlayer = forwardRef<HTMLIFrameElement, Pick<StudioProjectPlayerProps, 
   },
 )
 mock.module('@sistemazero/studio/player', () => ({ StudioProjectPlayer: MockPlayer }))
+afterAll(() => {
+  mock.module('@sistemazero/studio/player', () => realStudioPlayer)
+})
 
 const { PublicPlayer } = await import('../src/components/kids/public-player')
 const originalFetch = globalThis.fetch
