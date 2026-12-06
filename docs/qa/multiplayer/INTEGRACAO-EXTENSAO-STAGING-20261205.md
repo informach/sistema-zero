@@ -44,7 +44,17 @@ O financeiro Família (Members, Payments, Funil, Hub, Admin, Gateway, Auth, Cata
 - Composição, Jogo de Treino (codec, exemplos, revisão, runtime), lifecycle, loja Python, Jogo 3D (regras, lifecycle, runtime), runtime regional e desenho de cena do Pinta, workflows de CI e Railway.
 - Grafo de imports do Members a partir das entradas do Estúdio (1.089 arquivos): não alcança `multiplayer-client`/`multiplayer-sim`, então o Dockerfile do Members não muda.
 - [Revisão R3](REVISAO-R3-estudio-regressoes-20261205.md): nenhum documento salvo antigo passa a ser recusado e a impressão digital não muda para projetos sem Multiplayer.
-- CI completo do commit da extensão: run `47553579550` (resultado registrado abaixo quando terminar).
+- CI completo do commit da extensão `44c6258464`, run `47553579550`: kernel, Chromium (três grupos), Firefox, extensões Python, Molda, macOS, Windows e imagem do Members aprovados. Reprovaram e foram corrigidos depois: os quatro grupos de typecheck e o `next build` do Kids (união complexa demais em `parsers/js.ts`, tipos dos testes da Escola/Admin) e a fronteira do Arquipélago (barril `core/creations` com zod). O job `ci` não chegou às suítes, porque depende do typecheck. O WebKit reprovou nos cem recomeços (ver abaixo).
+
+## WebKit: cem recomeços
+
+Instrumentação com fase e tempo antes do prazo (`b9028c3ca7`). No Chromium, cerca de 2,25 s por ciclo, constante. No WebKit, cada ciclo fica mais lento (cerca de 3 s nos primeiros, 12 a 15 s perto do 90º), em todas as fases, inclusive o clique na página.
+
+- Reaproveitar instâncias do kernel não mudou a curva (run `47562052395`); a mudança foi revertida (`299c5264fe`).
+- Contadores por ciclo (run `47577590784`): quadros, Workers, DOM, listeners, portas e documentos filhos constantes nos dois navegadores.
+- Troca de quatro iframes com o documento salvo, sem sala nem kernel (runs `47580633741` e `47581708744`), por 10 ciclos: com scripts, 7 s no início e 23 a 25 s no fim; sem scripts, 3,5 s estável; script inerte do mesmo tamanho (1,26 MB), estável; Chromium estável em todos.
+
+Conclusão: o WebKit desacelera depois de cerca de 280 documentos que executam o runtime do Jogo 2D, com ou sem Multiplayer. A falha "A partida desta execução não está disponível" que apareceu em alguns ciclos é consequência da lentidão (o prazo do vínculo vence). Decisão da dona: 50 ciclos no WebKit (200 documentos) e 100 nos demais (`6f4c453f5b`). Numa criança jogando, o limite exigiria uns 70 recomeços seguidos da sala sem recarregar a página.
 
 ## Pendências e alertas
 
