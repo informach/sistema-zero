@@ -8,6 +8,7 @@ on:
       - packages/studio/scripts/python/verify-semantic-bindings.py
       - packages/studio/scripts/verify-python-bindings.ts
       - packages/studio/scripts/verify-python-structure.ts
+      - scripts/ci/verify-inspection-bind-mount.mjs
       - packages/studio/src/runtime/python/inspection*
       - packages/core/src/studio/python-*bindings*
       - packages/core/src/studio/python-structure*
@@ -27,12 +28,17 @@ jobs:
           sparse-checkout: |
             packages
             patches
+            scripts/ci
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14.2'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/ci/verify-inspection-bind-mount.mjs
       - run: bun install --frozen-lockfile
       - run: python -I -B packages/studio/scripts/python/verify-semantic-bindings.py
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-bindings-fixtures.json

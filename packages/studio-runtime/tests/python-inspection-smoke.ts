@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdir, open, readFile, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, open, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import { PYTHON_BINDING_EVIDENCE_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
@@ -93,6 +93,10 @@ for (const [scenario, source, expected] of [
   }
   const directory = path.join(evidenceDirectory, scenario)
   await mkdir(directory, { recursive: true })
+  // Match the writable job workspace of the real sandbox while retaining UID1000.
+  // Only this owned fixture directory is shared; trusted image files stay read-only.
+  const directoryGroup = (await stat(directory)).gid
+  if (process.platform !== 'win32') await chmod(directory, 0o775)
   const containerName = `sz-python-inspect-${runId}-${scenario}`
   let running = false,
     disposed = false,
@@ -139,7 +143,7 @@ for (const [scenario, source, expected] of [
       assert.equal(command, 'node /opt/sz-runtime/python-inspect.mjs')
       if (disposed) throw new Error('Job already retired')
       containerCwd = options.cwd
-      const guard = `const fs = require('node:fs'); if(process.getuid()===0)throw Error('Root is forbidden'); let denied=false; try {fs.writeFileSync('/opt/sz-runtime/write-probe','bad')}catch(e){if(!['EACCES','EROFS'].includes(e.code))throw e; denied=true} if(!denied)throw Error('Trusted runtime is writable');`
+      const guard = `const fs = require('node:fs'); if(process.getuid()!==1000)throw Error('Production UID1000 required');fs.accessSync(process.cwd(),fs.constants.W_OK); let denied=false; try {fs.writeFileSync('/opt/sz-runtime/write-probe','bad')}catch(e){if(!['EACCES','EROFS'].includes(e.code))throw e; denied=true} if(!denied)throw Error('Trusted runtime is writable');`
       await writeFile(path.join(directory, 'trusted-guard.cjs'), guard)
       running = true
       const child = Bun.spawn(
@@ -149,6 +153,7 @@ for (const [scenario, source, expected] of [
           '--rm',
           '--name',
           containerName,
+          ...(process.platform === 'win32' ? [] : ['--group-add', String(directoryGroup)]),
           '--network',
           'none',
           '--memory',
@@ -179,6 +184,7 @@ for (const [scenario, source, expected] of [
         new Response(child.stderr).text(),
       ])
       running = false
+      if (exitCode !== 0) console.error('Owned inspection fixture failed:', stderr.slice(-8000))
       await writeFile(
         path.join(directory, 'docker-output.json'),
         JSON.stringify({ exitCode, stdout, stderr }),
