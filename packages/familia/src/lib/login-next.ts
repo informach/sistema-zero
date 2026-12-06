@@ -1,17 +1,74 @@
 /**
- * Para onde o login do Família volta (`/login?next=`). O login leva ao Início; a única volta aceita
- * é o bilhete da escola (revisão do lote F), que a família abre pelo QR antes de entrar. A lista é
- * fechada: nada de outro site, `//`, barra invertida, query ou outro caminho do app. Puro.
+ * O retorno depois de entrar (ou de criar a conta): só a entrada das portas do funil
+ * (`/conta/assinar`, com `plano` e `porta` conhecidos), remontada aqui. Qualquer outro destino,
+ * outra origem ou outro parâmetro cai fora (sem redirecionamento aberto). O login do Família
+ * continua levando ao Início no resto dos casos.
  */
-export const LOGIN_NEXT_PATHS = ['/bilhete'] as const
-export type LoginNextPath = (typeof LOGIN_NEXT_PATHS)[number]
+const SUBSCRIBE = '/conta/assinar'
+/** O aceite do convite de outro responsável (#32): volta sem parâmetros, o convite fica na aba. */
+export const GUARDIAN_INVITATION_ACCEPT = '/minha-familia/responsaveis/convite'
+/**
+ * Os destinos da área dos pais que saiu do Kids (#32): os e-mails antigos e o login de responsável
+ * do Kids chegam com eles. Só caminho, sem parâmetros.
+ */
+const FAMILY_RETURNS: readonly string[] = [
+  '/minha-familia',
+  '/minha-familia/criancas',
+  '/minha-familia/recados',
+  '/aprender',
+  '/aprender/certificados',
+  '/conta',
+  '/conta/compras',
+  '/recados',
+  '/ajuda',
+  // Revisão do lote F: o bilhete da escola, aberto pelo QR antes de entrar. Só o caminho: o código
+  // fica depois do `#` e nunca vai no endereço da volta.
+  '/bilhete',
+]
+const COURSE_RETURN = /^\/cursos\/[a-z0-9][a-z0-9-]{0,159}$/
+const BASE = 'https://familia.invalid'
 
-/** O destino depois de entrar, se for um dos aceitos; senão `null` (o Início). */
-export function safeLoginNext(value: unknown): LoginNextPath | null {
-  return (LOGIN_NEXT_PATHS as readonly unknown[]).includes(value) ? (value as LoginNextPath) : null
+export function safeLoginNext(raw: unknown): string | null {
+  const value = Array.isArray(raw) ? raw[0] : raw
+  if (typeof value !== 'string' || value.length > 200) return null
+  if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return null
+  let url: URL
+  try {
+    url = new URL(value, BASE)
+  } catch {
+    return null
+  }
+  if (url.origin !== BASE) return null
+  if (url.pathname === GUARDIAN_INVITATION_ACCEPT) return GUARDIAN_INVITATION_ACCEPT
+  if (FAMILY_RETURNS.includes(url.pathname) || COURSE_RETURN.test(url.pathname)) return url.pathname
+  if (url.pathname !== SUBSCRIBE) return null
+  const query = new URLSearchParams()
+  const plano = url.searchParams.get('plano')
+  if (plano === 'mensal' || plano === 'anual') query.set('plano', plano)
+  const porta = url.searchParams.get('porta')
+  if (porta === 'pais' || porta === 'kids') query.set('porta', porta)
+  const search = query.toString()
+  return search ? `${SUBSCRIBE}?${search}` : SUBSCRIBE
 }
 
-/** O endereço do login com a volta (`/login?next=%2Fbilhete`). */
-export function loginWithNext(next: LoginNextPath): string {
-  return `/login?next=${encodeURIComponent(next)}`
+/**
+ * Para onde ir depois de entrar: com retorno, pelas boas-vindas (quem ainda não escolheu o
+ * apelido passa por elas; quem já escolheu segue direto ao retorno); sem retorno, o Início.
+ */
+export function afterLoginHref(next: string | null): string {
+  return next ? `/boas-vindas?next=${encodeURIComponent(next)}` : '/'
+}
+
+/** O link para criar a conta, levando o mesmo retorno. */
+export function signupHref(next: string | null): string {
+  return next ? `/criar-conta?next=${encodeURIComponent(next)}` : '/criar-conta'
+}
+
+export function loginHref(next: string | null): string {
+  return next ? `/login?next=${encodeURIComponent(next)}` : '/login'
+}
+
+/** O endereço do login com a volta ao bilhete da escola (`/login?next=%2Fbilhete`, lote F). */
+export function loginWithNext(next: '/bilhete'): string {
+  return loginHref(next)
 }

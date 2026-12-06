@@ -15,7 +15,12 @@ const originalSession = { ...(await import('../src/server/session')) }
 const originalLocalSession = { ...(await import('../src/server/local-admin-session')) }
 const { NextResponse } = await import('next/server')
 
-type Call = { path: string; method: string; body: unknown }
+type Call = {
+  path: string
+  method: string
+  body: unknown
+  query?: Record<string, string | number | undefined | null>
+}
 const calls: Call[] = []
 const signed: Call[] = []
 const presigned: unknown[] = []
@@ -29,8 +34,16 @@ let signedReply: { status: number; body: unknown } = { status: 200, body: { conf
 
 mock.module('../src/server/gateway', () => ({
   ...originalGateway,
-  gatewayFetch: async (path: string, opts: { method?: string; body?: unknown } = {}) => {
-    const call = { path, method: opts.method ?? 'GET', body: opts.body }
+  gatewayFetch: async (
+    path: string,
+    opts: { method?: string; body?: unknown; query?: Call['query'] } = {},
+  ) => {
+    const call = {
+      path,
+      method: opts.method ?? 'GET',
+      body: opts.body,
+      ...(opts.query ? { query: opts.query } : {}),
+    }
     calls.push(call)
     return gatewayReply(call)
   },
@@ -137,8 +150,16 @@ beforeEach(() => {
 
 test('cada rota válida segue ao caminho certo do Members, sem cache', async () => {
   const request = { requestId: OTHER }
+  gatewayReply = (call) => ({
+    status: 200,
+    body:
+      call.method === 'GET' &&
+      /\/activity-libraries$|\/activities$|\/activity-materials$/.test(call.path)
+        ? { items: [], hasMore: false, nextCursor: null }
+        : { ok: true },
+  })
   const responses = [
-    await libraries.GET(),
+    await libraries.GET(get()),
     await libraries.POST(
       send('POST', {
         ...request,
@@ -165,7 +186,7 @@ test('cada rota válida segue ao caminho certo do Members, sem cache', async () 
       ctx('libraryId', ID),
     ),
     await libraryActivities.GET(get(), ctx('libraryId', ID)),
-    await materials.GET(),
+    await materials.GET(get()),
     await drafts.POST(send('POST', { ...request, libraryId: ID, title: 'Regra nova' })),
     await draft.GET(get(), ctx('draftId', ID)),
     await draft.PUT(
@@ -456,4 +477,97 @@ test('digestStream soma o SHA-256 em pedaços e para no teto', async () => {
     (error: unknown) => error,
   )
   expect(failure).toBeInstanceOf(ObjectTooLargeError)
+})
+
+for (const kind of ['libraries', 'activities', 'materials'] as const) {
+  test(`FAM27 ${kind}: BFF forwards the cursor to reach item201`, async () => {
+    const cursor = {
+      kind,
+      libraryId: kind === 'activities' ? ID : null,
+      createdAt: '2026-12-04T12:00:00.000001Z',
+      id: OTHER,
+    }
+    const row =
+      kind === 'libraries'
+        ? {
+            id: ID,
+            slug: 'biblioteca201',
+            title: 'Biblioteca 201',
+            description: '',
+            curriculumFramework: null,
+            state: 'draft',
+            version: 1,
+            publishedAt: null,
+            activityCount: 0,
+            publishedActivityCount: 0,
+            updatedAt: '2026-12-04T12:00:00.000Z',
+          }
+        : kind === 'materials'
+          ? record('confirmed')
+          : {
+              activityId: OTHER,
+              libraryId: ID,
+              draftId: ID,
+              draftVersion: 2,
+              title: 'Atividade 201',
+              currentRevisionId: null,
+              currentRevisionNumber: null,
+              updatedAt: '2026-12-04T12:00:00.000Z',
+            }
+    gatewayReply = (call) => ({
+      status: 200,
+      body:
+        call.query?.after === JSON.stringify(cursor)
+          ? { items: [row], nextCursor: null, hasMore: false }
+          : { items: [], nextCursor: cursor, hasMore: true },
+    })
+    const request = new Request(
+      `http://admin.test/list?limit=20&after=${encodeURIComponent(JSON.stringify(cursor))}`,
+    )
+    const response =
+      kind === 'libraries'
+        ? await libraries.GET(request)
+        : kind === 'materials'
+          ? await materials.GET(request)
+          : await libraryActivities.GET(request, ctx('libraryId', ID))
+    expect(response.status).toBe(200)
+    const body = await response.json()
+    expect(body.items).toHaveLength(1)
+    expect(body.items[0]).toEqual(row)
+    expect(calls[0]?.query).toEqual({ limit: 20, after: JSON.stringify(cursor) })
+  })
+}
+
+test('FAM27 malformed/cross-library navigation is refused before the gateway; no partial arrays', async () => {
+  const cursor = {
+    kind: 'activities',
+    libraryId: OTHER,
+    id: OTHER,
+    createdAt: '2026-12-04T12:00:00.000001Z',
+  }
+  for (const query of [
+    'limit=21',
+    'role=admin',
+    'after=not-json',
+    `after=${encodeURIComponent(JSON.stringify(cursor))}`,
+  ]) {
+    expect(
+      (
+        await libraryActivities.GET(
+          new Request(`http://admin.test/x?${query}`),
+          ctx('libraryId', ID),
+        )
+      ).status,
+    ).toBe(400)
+  }
+  expect(calls.length).toBe(0)
+  gatewayReply = () => ({ status: 200, body: [] })
+  expect((await libraries.GET(get())).status).toBe(502)
+  gatewayReply = () => ({
+    status: 503,
+    body: { error: { code: 'SERVICE_UNAVAILABLE', message: 'Fonte indisponível.' } },
+  })
+  const failed = await materials.GET(get())
+  expect(failed.status).toBe(503)
+  expect(failed.headers.get('cache-control')).toBe('private, no-store')
 })

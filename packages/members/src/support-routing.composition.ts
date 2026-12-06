@@ -4,6 +4,7 @@ import { GuardianHelpService } from './application/support-routing/guardian-help
 import {
   type HelpLessonOriginReader,
   HelpRequestService,
+  type HelpWorkshopOriginReader,
 } from './application/support-routing/help-request.service'
 import {
   HelpRoutingCycleService,
@@ -44,6 +45,7 @@ export function createSupportRouting(input: {
   clock: () => Date
   logger: Logger
   lessons: HelpLessonOriginReader
+  workshops?: HelpWorkshopOriginReader
   activities?: Pick<ActivityLearnerService, 'read'>
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
@@ -72,6 +74,7 @@ export function createSupportRouting(input: {
     }),
     writer: createHelpConversationWriter({ db: input.db, lifecycle, clock }),
     lessons: input.lessons,
+    workshops: input.workshops,
     activities: input.activities,
     clock,
     logger,

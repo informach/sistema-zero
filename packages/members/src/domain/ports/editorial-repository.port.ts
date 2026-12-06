@@ -56,6 +56,8 @@ export interface EditorialRepository {
     key: string,
     value: { done: true; by: EditorialPerson; note: string | null } | { done: false },
     now: Date,
+    /** Conferência de aparelho: vale também depois de publicado (não muda o conteúdo). */
+    options?: { allowPublished?: boolean },
   ): Promise<EditorialItemView | null>
   /** Itens ainda abertos (não publicados) que apontam para o conteúdo. */
   openByTarget(kind: EditorialTargetKind, id: string): Promise<EditorialItemView[]>

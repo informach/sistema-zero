@@ -130,8 +130,23 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
     HISTORICAL_ADULT_REMOVAL_RETENTION_POLICIES[receipt.namespace],
     VERSION3_ADULT_REMOVAL_RETENTION_POLICIES[receipt.namespace],
     ADULT_REMOVAL_RETENTION_POLICIES[receipt.namespace],
+    ...(receipt.namespace === 'members'
+      ? [
+          {
+            policy: 'members-adult-namespace-v5',
+            dispositions: ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions,
+          },
+        ]
+      : []),
   ].find((policy) => policy.policy === receipt.policy)
   if (!policy) return { state: 'review_required', reason: 'unknown_policy' }
+  if (
+    receipt.policy === 'members-adult-namespace-v5' &&
+    (!receipt.privateCleanup ||
+      receipt.privateCleanup.operationId !== receipt.operationId ||
+      receipt.privateCleanup.accountId !== receipt.target.accountId)
+  )
+    return { state: 'review_required', reason: 'incomplete_inventory' }
   const entries = Object.entries(policy.dispositions)
   if (
     Object.keys(receipt.retained).length !== entries.length ||

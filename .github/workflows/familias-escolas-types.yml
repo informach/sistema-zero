@@ -7,6 +7,8 @@ on:
     branches: [staging]
     paths:
       - 'packages/core/**'
+      - 'packages/ai/**'
+      - 'packages/ai-contracts/**'
       - 'packages/api-gateway/**'
       - 'packages/auth/**'
       - 'packages/institutions/**'
@@ -16,6 +18,7 @@ on:
       - 'packages/helpdesk/**'
       - 'packages/catalog/**'
       - 'packages/payments/**'
+      - 'packages/referrals/**'
       - 'packages/fiscal/**'
       - 'packages/funnel/**'
       - 'packages/member-shell/**'
@@ -46,7 +49,7 @@ jobs:
           - grupo: aprendizagem
             pacotes: members
           - grupo: financeiro
-            pacotes: catalog payments fiscal funnel messaging
+            pacotes: catalog payments fiscal funnel messaging referrals ai-contracts ai
           - grupo: operacao
             pacotes: helpdesk
           - grupo: interfaces

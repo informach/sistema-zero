@@ -16,8 +16,14 @@ import { DomainError, ValidationError } from '../shared/errors'
  *   `SOURCE_REFUNDED`). Uma reserva liberada vai para `courseCreditHistory` quando outra nasce.
  */
 export const COURSE_CREDIT_TARGET_LIMIT = 10
-/** Depois de iniciar, quanto esperar até tratar uma cobrança AUSENTE como nunca enviada. */
-export const COURSE_CREDIT_EXECUTION_WINDOW_MS = 120_000
+
+/**
+ * Até quando, depois de iniciar, a primeira cobrança reduzida de uma assinatura financiada pelo
+ * crédito ainda pode ser preparada e ativada. O pedido do funil despacha logo depois de iniciar;
+ * uma criação atrasada além disso é recusada antes de qualquer efeito, e a reserva segue a régua
+ * de devolução (ausência nunca libera pelo tempo).
+ */
+export const COURSE_CREDIT_CHARGE_AUTHORITY_MS = 60_000
 
 export type CourseCreditReleaseReason =
   | 'BEFORE_TARGET_EXECUTION'
@@ -86,6 +92,31 @@ export class CourseCreditInUseError extends DomainError {
       'O crédito deste curso está financiando a assinatura de uma família. Confira o pedido antes de estornar o curso.',
     )
   }
+}
+
+export class CourseCreditRefundAcknowledgmentRequiredError extends DomainError {
+  readonly code = 'COURSE_CREDIT_REFUND_ACK_REQUIRED'
+  constructor() {
+    super(
+      'O crédito deste curso já abateu a assinatura de uma família. Confira o pedido ligado e confirme que viu antes de estornar o curso.',
+    )
+  }
+}
+
+/**
+ * Estorno de um curso cujo crédito JÁ foi aplicado (proposta Família: "Se já houve uso, vincular
+ * os pedidos para conciliação e tratamento dos direitos aplicáveis, sem criar cobrança automática
+ * de surpresa"). A equipe confere o pedido que usou o crédito; o registro liga o estorno ao pedido
+ * e diz quem conferiu. A reserva continua APPLIED: o desconto aconteceu, e nenhuma cobrança nova
+ * nasce daqui.
+ */
+export interface CourseCreditRefundAcknowledgment {
+  claimId: string
+  orderId: string
+  familyId: string
+  amountInCents: string
+  actorId: string
+  acknowledgedAt: string
 }
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -205,4 +236,82 @@ export function readCourseCreditHistory(value: unknown): CourseCreditClaim[] {
       throw new ValidationError('Histórico do crédito do curso incoerente')
     return claim
   })
+}
+
+/** A cobrança do pedido que o crédito financia (plano mensal: a primeira cobrança da base). */
+export interface CourseCreditFundedCharge {
+  consumerId: string
+  orderId: string
+  idempotencyKey: string
+  chargeId: string
+  creditInCents: bigint
+}
+
+/**
+ * O crédito autoriza uma primeira cobrança reduzida só quando está EXECUTING para o mesmo pedido,
+ * com esta cobrança entre as registradas, o valor exato do desconto e dentro do prazo de autoridade.
+ */
+export function courseCreditAuthorizesCharge(
+  claim: CourseCreditClaim | null,
+  charge: CourseCreditFundedCharge,
+  now: Date,
+): boolean {
+  if (
+    !claim ||
+    claim.state !== 'EXECUTING' ||
+    claim.consumerId !== charge.consumerId ||
+    claim.orderId !== charge.orderId ||
+    BigInt(claim.amountInCents) !== charge.creditInCents ||
+    !claim.targets.some(
+      (target) =>
+        target.idempotencyKey === charge.idempotencyKey && target.chargeId === charge.chargeId,
+    )
+  )
+    return false
+  const elapsed = now.getTime() - Date.parse(claim.startedAt ?? '')
+  return Number.isFinite(elapsed) && elapsed >= 0 && elapsed < COURSE_CREDIT_CHARGE_AUTHORITY_MS
+}
+
+export function readCourseCreditRefundAcknowledgment(
+  value: unknown,
+): CourseCreditRefundAcknowledgment | null {
+  if (value === undefined) return null
+  if (
+    !record(value) ||
+    Object.keys(value).length !== 6 ||
+    !id(value.claimId) ||
+    !id(value.orderId) ||
+    !id(value.familyId) ||
+    !cents(value.amountInCents) ||
+    !text(value.actorId) ||
+    !instant(value.acknowledgedAt)
+  )
+    throw new ValidationError('Conferência do estorno do curso persistida inválida')
+  return {
+    claimId: value.claimId,
+    orderId: value.orderId,
+    familyId: value.familyId,
+    amountInCents: value.amountInCents,
+    actorId: value.actorId,
+    acknowledgedAt: value.acknowledgedAt,
+  }
+}
+
+/** Uma operação e um id de reserva continuam únicos quando o recibo vira histórico. */
+export function readCourseCreditClaims(
+  metadata: Readonly<Record<string, unknown>>,
+): CourseCreditClaim[] {
+  const current = readCourseCreditClaim(metadata.courseCredit)
+  const claims = [
+    ...readCourseCreditHistory(metadata.courseCreditHistory),
+    ...(current ? [current] : []),
+  ]
+  if (
+    new Set(claims.map((claim) => claim.id.toLowerCase())).size !== claims.length ||
+    new Set(
+      claims.map((claim) => JSON.stringify([claim.consumerId, claim.operationId.toLowerCase()])),
+    ).size !== claims.length
+  )
+    throw new ValidationError('Chaves históricas do crédito do curso são ambíguas')
+  return claims
 }

@@ -1,8 +1,19 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
 // 1.8 (proposta Família, tela "Comunidade"): o fórum dos adultos como a página da Comunidade, com
 // os quatro canais do seed do Hub, os combinados e a Ajuda. Dados fictícios.
+const COMMUNITY_AGREEMENT = JSON.parse(
+  execFileSync(
+    'bun',
+    [
+      '-e',
+      "import { COMMUNITY_AGREEMENT } from '../core/src/community-agreements/index.ts';process.stdout.write(JSON.stringify(COMMUNITY_AGREEMENT))",
+    ],
+    { cwd: new URL('../', import.meta.url), encoding: 'utf8' },
+  ),
+)
 const SPACE = 'clube-dos-criadores-adulto'
 const space = (locked) => ({
   id: 's1',
@@ -72,6 +83,7 @@ const thread = (id, channelId, title, author, commentCount) => ({
   editedAt: null,
 })
 let locked = false
+let acceptedReceipt = null
 
 await runFamiliaComponentBrowser(
   {
@@ -79,6 +91,18 @@ await runFamiliaComponentBrowser(
     artifacts: 'comunidade',
     sessionId: '66666666-aaaa-4666-8666-666666666666',
     async api(_request, url, send) {
+      if (url.pathname === '/api/hub/community-agreements') {
+        if (_request.method === 'POST') {
+          const chunks = []
+          for await (const chunk of _request) chunks.push(chunk)
+          const command = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+          assert.deepEqual(Object.keys(command).sort(), ['documentHash', 'operationId', 'version'])
+          assert.equal(command.version, COMMUNITY_AGREEMENT.version)
+          assert.equal(command.documentHash, COMMUNITY_AGREEMENT.documentHash)
+          acceptedReceipt = { ...command, acceptedAt: new Date().toISOString() }
+        }
+        return send({ document: COMMUNITY_AGREEMENT, receipt: acceptedReceipt })
+      }
       if (url.pathname === `/api/hub/spaces/${SPACE}`) return send(space(locked))
       if (url.pathname === `/api/hub/spaces/${SPACE}/channels`) {
         assert.equal(locked, false, 'fechado, os canais não são pedidos')
@@ -125,9 +149,20 @@ await runFamiliaComponentBrowser(
     await page.getByRole('heading', { level: 2, name: 'Telas e aparelhos' }).waitFor()
     await page.getByText('Controle parental no videogame: como vocês fazem?').waitFor()
     await page.getByText('Pessoa A').first().waitFor()
-    await page.getByRole('note').filter({ hasText: 'Combinados: sem fotos de crianças' }).waitFor()
+    await page.getByRole('note').filter({ hasText: 'Combinados da Comunidade' }).waitFor()
     assert.equal(await page.getByRole('link', { name: 'Ajuda' }).getAttribute('href'), '/ajuda')
-    await page.getByRole('button', { name: 'Novo tópico' }).waitFor()
+    const newTopic = page.getByRole('button', { name: 'Novo tópico' })
+    await newTopic.waitFor()
+    assert.equal(await newTopic.isDisabled(), true)
+    await page
+      .getByRole('checkbox', { name: 'Li e concordo com os combinados da Comunidade.' })
+      .check()
+    await page.getByRole('button', { name: 'Aceitar os combinados' }).click()
+    await page
+      .getByRole('status')
+      .filter({ hasText: 'Você aceitou os combinados atuais.' })
+      .waitFor()
+    assert.equal(await newTopic.isEnabled(), true)
     // Nenhum "voltar" na página da Comunidade.
     assert.equal(await page.getByRole('link', { name: /Comunidade/ }).count(), 0)
     await assertFonts()
@@ -166,8 +201,8 @@ await runFamiliaComponentBrowser(
       .getByRole('heading', { name: 'A Comunidade ainda não está aberta para a sua conta' })
       .waitFor()
     assert.equal(
-      await page.getByRole('link', { name: 'Ver a minha conta' }).getAttribute('href'),
-      '/conta',
+      await page.getByRole('link', { name: 'Ver o pacote da família' }).getAttribute('href'),
+      '/pacote?de=comunidade',
     )
     await page.screenshot({ path: `${artifacts}/comunidade-fechada-1280.png` })
   },

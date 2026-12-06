@@ -19,6 +19,7 @@ import { DesktopSessionService } from './application/desktop/desktop-session.ser
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
 import { FamilyMembershipService } from './application/family/family-membership.service'
 import { FamilyShowcaseRosterService } from './application/family/family-showcase-roster.service'
+import { ReadFamilyShowcaseRosterV2Service } from './application/family/read-family-showcase-roster-v2.service'
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
 import { GuardianService } from './application/guardians/guardian.service'
@@ -113,6 +114,7 @@ import {
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleActivityDemoNoticeRecipientReader } from './infrastructure/persistence/drizzle/activity-demo-notice-recipient.reader'
 import { DrizzleAdultAuthDetachmentRepository } from './infrastructure/persistence/drizzle/adult-auth-detachment.repository'
 import { DrizzleAdultRemovalCaseRepository } from './infrastructure/persistence/drizzle/adult-removal-case.repository'
 import { DrizzleAdultRemovalFinalizationRepository } from './infrastructure/persistence/drizzle/adult-removal-finalization.repository'
@@ -139,6 +141,7 @@ import { DrizzleFamilyMembershipRepository } from './infrastructure/persistence/
 import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleFamilyProfileDirectory } from './infrastructure/persistence/drizzle/family-profile-directory.repository'
 import { DrizzleFamilyProfileRequestRepository } from './infrastructure/persistence/drizzle/family-profile-request.repository'
+import { DrizzleFamilyShowcaseRosterV2Repository } from './infrastructure/persistence/drizzle/family-showcase-roster-v2.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from './infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianSubjectContextRepository } from './infrastructure/persistence/drizzle/guardian-subject-context.repository'
@@ -659,6 +662,9 @@ export async function createApplication(env: Env): Promise<Application> {
       new DrizzleParentAgeDeclarationRepository(db, () => crypto.randomUUID()),
     ),
     parentLearnerDirectory,
+    familyShowcaseRosterV2: new ReadFamilyShowcaseRosterV2Service(
+      new DrizzleFamilyShowcaseRosterV2Repository(db),
+    ),
     familyShowcaseRoster: new FamilyShowcaseRosterService(
       familyGuardians,
       parentLearnerDirectory,
@@ -672,6 +678,7 @@ export async function createApplication(env: Env): Promise<Application> {
       ),
     ),
     familyAuthority: new DrizzleFamilyAuthorityRepository(db),
+    activityDemoNoticeRecipient: new DrizzleActivityDemoNoticeRecipientReader(db),
     familyCommerceAuthority: new DrizzleFamilyCommerceAuthorityRepository(db, () => new Date()),
     legacyFamilyBridge: new DrizzleLegacyFamilyBridgeRepository(db),
     readGuardianAuthorization: new ReadGuardianAuthorizationService(

@@ -49,6 +49,12 @@ export function lessonCompletionRequirements(input: {
   sectionProgress?: SectionProgressView
   /** Vídeos selecionados como critério da parte. */
   videoBlockIds?: string[]
+  /**
+   * Vídeos cuja explicação foi MEDIADA pela professora num encontro ao vivo (a parte aberta por
+   * ela com a criança na sala; proposta Família, Etapa 4, decisão preservada 4). Só substitui a
+   * trava de vídeo: nunca quiz, construção ou objetivo, e nunca inventa segundos assistidos.
+   */
+  mediatedBlockIds?: string[]
   materialBlockIds?: string[]
   materialItems?: { blockId: string; itemIds: string[] }[]
 }): LessonRequirement[] {
@@ -122,6 +128,15 @@ export function lessonCompletionRequirements(input: {
       }
       case 'video': {
         if (!input.videoBlockIds?.includes(block.id)) break
+        if (input.mediatedBlockIds?.includes(block.id)) {
+          add(
+            'VIDEO_GATE_NOT_WATCHED',
+            'Explicação feita pela professora no encontro',
+            true,
+            'Vídeo da aula',
+          )
+          break
+        }
         const saved = input.learningProgress?.blocks.find(
           (p) => p.blockId === block.id && p.revision === block.blockRevision,
         )

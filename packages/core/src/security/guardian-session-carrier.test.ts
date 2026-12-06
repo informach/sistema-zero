@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS,
   type GuardianSessionFacts,
   gatewayKidsContextFromHeaders,
   guardianSessionFromGatewayHeaders,
+  isRecentGuardianAuth,
   resolveGuardianSessionCarrier,
 } from './guardian-session-carrier'
 import { KIDS_IDENTITY_HEADERS } from './kids-session'
@@ -190,5 +192,19 @@ describe('contexto Kids dos headers do Gateway', () => {
         [REGULAR_SESSION_HEADER]: sid,
       }),
     ).toBeNull()
+  })
+})
+
+describe('login recente do responsável', () => {
+  test('15 minutos, nunca a hora desconhecida nem o futuro distante', () => {
+    const now = new Date('2026-12-04T12:00:00.000Z')
+    const at = (seconds: number) => Math.floor(now.getTime() / 1000) - seconds
+    expect(GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS).toBe(900)
+    expect(isRecentGuardianAuth(at(0), now)).toBe(true)
+    expect(isRecentGuardianAuth(at(900), now)).toBe(true)
+    expect(isRecentGuardianAuth(at(901), now)).toBe(false)
+    expect(isRecentGuardianAuth(0, now)).toBe(false)
+    expect(isRecentGuardianAuth(at(-30), now)).toBe(true)
+    expect(isRecentGuardianAuth(at(-120), now)).toBe(false)
   })
 })

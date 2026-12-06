@@ -7,6 +7,11 @@ export interface LessonFactOwner {
   subjectKind: LessonFactKind
 }
 
+/** Namespace do trabalho do sujeito já autorizado, independente da vitrine do curso. */
+export function lessonFactAudience(kind: LessonFactKind): 'kids' | 'adult' {
+  return kind === 'learner_profile' ? 'kids' : 'adult'
+}
+
 /**
  * Jornada única: dono dos fatos de aula nos caminhos ANTIGOS (serviços que recebem só o `userId`).
  * Esses caminhos sempre recusaram a leitura cruzada pelo público do curso, então o tipo de sujeito

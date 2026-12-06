@@ -183,3 +183,19 @@ test('prova de biblioteca faltante, extra ou de outra seleção não é cobertur
       ),
     ).toBeInstanceOf(OrderDependencyUnavailableError)
 })
+
+test('FAM43: orçamento SQL usa validUntil mais curto, sem renovar a fonte Auth', async () => {
+  const accountId = randomUUID(),
+    familyId = randomUUID()
+  const f = fixture({
+    op: 'checkout_scope',
+    accountId,
+    checkedAt: at,
+    validUntil: '2026-12-02T12:00:00.200Z',
+    family: { familyId, familyVersion: 2, legacyAccountIds: [accountId], profileIds: [] },
+  })
+  const scope = await f.port.buyerFamily(accountId, familyId)
+  expect(scope.remainingMs()).toBe(200)
+  f.advance()
+  expect(() => scope.remainingMs()).toThrow(OrderDependencyUnavailableError)
+})

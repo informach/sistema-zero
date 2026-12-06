@@ -3,10 +3,10 @@ import { SZ_AUDIO_MODULE_DESCRIPTOR } from '@sistemazero/core/studio/python-prov
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import { providedPythonRelease } from '../../core/tests/fixtures/python-provided-release'
 import { describePythonCatalog } from '../../studio/src/python/blocks/selection'
+import { aiJson, aiSuccess } from './support/ai-service'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
-process.env.OPENROUTER_API_KEY ??= 'test-openrouter-key'
 const { buildStudioZappyPrompt } = await import('../src/server/zappy-ai')
 const { resolveStudioTier } = await import('./fixtures/legacy-studio-tier')
 
@@ -18,23 +18,19 @@ test('HTTP assistance uses the approved exact-release audio descriptor and ignor
   globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
     const body = JSON.parse(String(init?.body))
     prompts.push(JSON.parse(body.messages[1].content))
-    return Response.json({
-      choices: [
-        {
-          message: {
-            content: JSON.stringify({
-              text: 'Confira os comandos e o caminho do som no seu projeto.',
-              scope: 'concept',
-              blockReferences: [],
-              fileReferences: [],
-              lessonReferences: [],
-              helpReferences: [],
-              suggestions: [],
-            }),
-          },
-        },
-      ],
-    })
+    return aiJson(
+      aiSuccess(
+        JSON.stringify({
+          text: 'Confira os comandos e o caminho do som no seu projeto.',
+          scope: 'concept',
+          blockReferences: [],
+          fileReferences: [],
+          lessonReferences: [],
+          helpReferences: [],
+          suggestions: [],
+        }),
+      ),
+    )
   }) as typeof fetch
   try {
     const audioRelease = await providedPythonRelease()
@@ -253,23 +249,19 @@ test('Python Classic and contextual Pro answer through their language prompt wit
       system: body.messages[0].content,
       project: JSON.parse(body.messages[1].content).project,
     })
-    return Response.json({
-      choices: [
-        {
-          message: {
-            content: JSON.stringify({
-              text: 'Observe a ordem dos comandos e confira o nome usado.',
-              scope: 'concept',
-              blockReferences: [],
-              fileReferences: [],
-              lessonReferences: [],
-              helpReferences: [],
-              suggestions: [],
-            }),
-          },
-        },
-      ],
-    })
+    return aiJson(
+      aiSuccess(
+        JSON.stringify({
+          text: 'Observe a ordem dos comandos e confira o nome usado.',
+          scope: 'concept',
+          blockReferences: [],
+          fileReferences: [],
+          lessonReferences: [],
+          helpReferences: [],
+          suggestions: [],
+        }),
+      ),
+    )
   }) as typeof fetch
   try {
     for (const kind of ['classic', 'pro'] as const) {
@@ -392,23 +384,19 @@ test('Python Zappy requires the exact release to declare assist; history deletio
   let modelCalls = 0
   globalThis.fetch = (async (_url: unknown, _init?: RequestInit) => {
     modelCalls++
-    return Response.json({
-      choices: [
-        {
-          message: {
-            content: JSON.stringify({
-              text: 'Confira o comando print no seu projeto.',
-              scope: 'concept',
-              blockReferences: [],
-              fileReferences: [],
-              lessonReferences: [],
-              helpReferences: [],
-              suggestions: [],
-            }),
-          },
-        },
-      ],
-    })
+    return aiJson(
+      aiSuccess(
+        JSON.stringify({
+          text: 'Confira o comando print no seu projeto.',
+          scope: 'concept',
+          blockReferences: [],
+          fileReferences: [],
+          lessonReferences: [],
+          helpReferences: [],
+          suggestions: [],
+        }),
+      ),
+    )
   }) as typeof fetch
   try {
     const pilot = ['edit', 'export-source', 'execute', 'python-repl'] as const
@@ -449,23 +437,19 @@ test('lote 5: no Python as abas chegam ao modelo, e o Pro não sugere a aba Inve
   globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
     const body = JSON.parse(String(init?.body))
     prompts.push({ system: body.messages[0].content, user: body.messages[1].content })
-    return Response.json({
-      choices: [
-        {
-          message: {
-            content: JSON.stringify({
-              text: 'Vamos conferir os números juntos.',
-              scope: 'concept',
-              blockReferences: [],
-              fileReferences: [],
-              lessonReferences: [],
-              helpReferences: [],
-              suggestions: [],
-            }),
-          },
-        },
-      ],
-    })
+    return aiJson(
+      aiSuccess(
+        JSON.stringify({
+          text: 'Vamos conferir os números juntos.',
+          scope: 'concept',
+          blockReferences: [],
+          fileReferences: [],
+          lessonReferences: [],
+          helpReferences: [],
+          suggestions: [],
+        }),
+      ),
+    )
   }) as typeof fetch
   try {
     for (const kind of ['classic', 'pro'] as const) {

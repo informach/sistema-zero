@@ -2,18 +2,40 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import {
   ActivityAttemptCardSchema,
+  ActivityCataloguePageSchema,
+  ActivityCatalogueQuerySchema,
+  ActivityMeasurementsCommandSchema,
+  ActivityMeasurementsReceiptSchema,
   ActivityPlayerViewSchema,
   ATTEMPT_PROJECT_MAX_BYTES,
   AttemptProjectSourceSchema,
-  LearnerLibraryCardSchema,
+  GuardianCataloguePageSchema,
+  GuardianCatalogueQuerySchema,
+  LearnerLibraryAccessSchema,
+  LearnerLibraryPageSchema,
+  SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
+import { DemoPrivatePermitSchema } from '@sistemazero/core/activity-demo-private'
+import {
+  OwnedActivityDemoCursorSchema,
+  OwnedActivityDemoPageQuerySchema,
+  OwnedActivityDemoPageSchema,
+} from '@sistemazero/core/activity-demos-list'
+import {
+  ActivityMediationGuideSchema,
+  GuardianActivityDemoSchema,
+  GuardianActivitySuggestionListSchema,
+  GuardianActivitySuggestionSchema,
+  LearnerActivitySuggestionListSchema,
+  OpenGuardianActivityDemoCommandSchema,
+} from '@sistemazero/core/activity-guidance'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import { readParentSession } from '../lib/parent-session'
+import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
 import type { SessionUser } from '../lib/types'
 
 const logger = createLogger({ level: 'error' })
@@ -89,11 +111,13 @@ const ATTEMPT_ACTIONS = new Set([
   'verifications',
   'participation-records',
   'complete',
+  'measurements',
 ])
 const SaveBodySchema = z.strictObject({
   operationId: IdentityUuidSchema,
   expectedRevision: z.number().int().min(0).max(100_000),
-  project: z.unknown(),
+  /** Ausente não é projeto vazio: sem isto o corpo sem `project` virava 413. */
+  project: z.unknown().refine((value) => value !== undefined),
 })
 const MaterialSchema = z.object({
   materialId: z.string().min(1).max(200),
@@ -108,6 +132,149 @@ const CommitSchema = z.object({
   revision: z.number().int().min(1),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
 })
+
+function pageQuery(request: Request): Record<string, string> | Response {
+  const params = new URL(request.url).searchParams
+  let repeated = false
+  params.forEach((_value, key) => {
+    if (params.getAll(key).length > 1) repeated = true
+  })
+  const parsed = ActivityCatalogueQuerySchema.safeParse(Object.fromEntries(params))
+  if (repeated || !parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
+  const data = parsed.data
+  return { limit: String(data.limit), ...(data.after === undefined ? {} : { after: data.after }) }
+}
+
+function parentPageQuery(request: Request): Record<string, string> | Response {
+  const values = Object.fromEntries(new URL(request.url).searchParams)
+  delete values.profileIds
+  const parsed = GuardianCatalogueQuerySchema.safeParse(values)
+  if (!parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
+  const data = parsed.data
+  return {
+    limit: String(data.limit),
+    ...(data.after === undefined ? {} : { after: data.after }),
+    ...(data.libraryId === undefined ? {} : { libraryId: data.libraryId }),
+  }
+}
+
+/** Chamada ao Members já presa ao pedido (sinal e prazo de quem a monta). */
+type Send = (
+  path: string,
+  method: Method,
+  body?: unknown,
+) => Promise<{ status: number; body: unknown }>
+type ProjectSave = {
+  operationId: string
+  expectedRevision: number
+  text: string
+  bytes: Uint8Array
+  sha: string
+}
+const validMaterialId = (value: string) => /^\S{1,200}$/.test(value)
+
+/** O corpo do salvar, conferido antes de qualquer rede: o projeto vira os bytes e o hash. */
+async function projectSaveOf(request: Request): Promise<ProjectSave | Response> {
+  const raw = await bodyOf(request, ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024)
+  if (raw instanceof Response) return raw
+  const body = SaveBodySchema.safeParse(raw)
+  if (!body.success) return failure('INVALID_BODY', 'Projeto inválido.', 400)
+  const text = JSON.stringify(body.data.project)
+  const bytes = new TextEncoder().encode(text)
+  if (bytes.byteLength < 2 || bytes.byteLength > ATTEMPT_PROJECT_MAX_BYTES)
+    return failure('PAYLOAD_TOO_LARGE', 'O projeto passou do tamanho que dá para salvar.', 413)
+  return {
+    operationId: body.data.operationId,
+    expectedRevision: body.data.expectedRevision,
+    text,
+    bytes,
+    sha: sha256(bytes),
+  }
+}
+
+/**
+ * Projeto e materiais de quem é dono do projeto no Members (a tentativa da criança ou a
+ * demonstração do responsável; `base` é o caminho dele). O Members autoriza e diz a chave; o BFF
+ * lê ou grava no bucket privado e confere o SHA-256. Regra única dos dois donos.
+ */
+const storedProject = {
+  /** A revisão salva mais recente ou o ponto de partida publicado, com o hash conferido. */
+  async read(send: Send, storage: ActivityStorage, base: string, stepId: string) {
+    const result = await send(`${base}/projects/${stepId}`, 'GET')
+    if (result.status >= 400) return upstreamError(result)
+    const source = AttemptProjectSourceSchema.safeParse(result.body)
+    if (!source.success) return UNAVAILABLE()
+    const key =
+      source.data.kind === 'saved' ? source.data.storageKey : materialKey(source.data.sha256)
+    const object = await storage.read(key, ATTEMPT_PROJECT_MAX_BYTES)
+    if (sha256(object.bytes) !== source.data.sha256) return UNAVAILABLE()
+    const text = new TextDecoder().decode(object.bytes)
+    return reply({ revision: source.data.revision, project: JSON.parse(text), text })
+  },
+  /** Salva: o Members deriva a chave; o BFF grava os bytes e só então confirma. */
+  async save(
+    send: Send,
+    storage: ActivityStorage,
+    base: string,
+    stepId: string,
+    save: ProjectSave,
+    demoPrivateId?: string,
+  ) {
+    const keyResult = await send(`${base}/projects/${stepId}/key/${save.sha}`, 'GET')
+    if (keyResult.status >= 400) return upstreamError(keyResult)
+    let storageKey: string
+    let permit: z.infer<typeof DemoPrivatePermitSchema> | undefined
+    if (demoPrivateId) {
+      const key = DemoPrivatePermitSchema.safeParse(keyResult.body)
+      if (
+        !key.success ||
+        key.data.demoId !== demoPrivateId ||
+        key.data.stepId !== stepId ||
+        key.data.sha256 !== save.sha
+      )
+        return UNAVAILABLE()
+      permit = key.data
+      storageKey = key.data.storageKey
+    } else {
+      const key = KeySchema.safeParse(keyResult.body)
+      if (!key.success) return UNAVAILABLE()
+      storageKey = key.data.storageKey
+    }
+    await storage.create(storageKey, save.bytes, PROJECT_CONTENT_TYPE)
+    const commit = await send(`${base}/projects/${stepId}`, 'POST', {
+      operationId: save.operationId,
+      expectedRevision: save.expectedRevision,
+      sha256: save.sha,
+      bytes: save.bytes.byteLength,
+      ...(permit ? { permit } : {}),
+    })
+    if (commit.status >= 400) return upstreamError(commit)
+    const parsed = CommitSchema.safeParse(commit.body)
+    return parsed.success && parsed.data.stepId === stepId
+      ? reply({ ...parsed.data, text: save.text })
+      : UNAVAILABLE()
+  },
+  /** Documento da etapa ou recurso da criança (nunca solução nem guia), com o hash conferido. */
+  async material(send: Send, storage: ActivityStorage, base: string, materialId: string) {
+    const result = await send(`${base}/materials/${encodeURIComponent(materialId)}`, 'GET')
+    if (result.status >= 400) return upstreamError(result)
+    const material = MaterialSchema.safeParse(result.body)
+    if (!material.success || material.data.bytes > MATERIAL_MAX_BYTES) return UNAVAILABLE()
+    const object = await storage.read(materialKey(material.data.sha256), MATERIAL_MAX_BYTES)
+    if (sha256(object.bytes) !== material.data.sha256) return UNAVAILABLE()
+    return new NextResponse(object.bytes as unknown as BodyInit, {
+      status: 200,
+      headers: {
+        'content-type': material.data.mime,
+        'cache-control': 'private, no-store',
+        'content-disposition': 'inline',
+        'x-content-type-options': 'nosniff',
+        'content-security-policy':
+          "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
+      },
+    })
+  },
+}
 
 /**
  * Player de atividades da criança (P1-11), com o JWT da própria sessão de estudo. Os corpos vão
@@ -129,13 +296,25 @@ export function createActivityPlayerRoutes(deps: {
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
     return null
   }
-  const call = (request: Request, path: string, method: Method, body?: unknown) =>
+  const call = (
+    request: Request,
+    path: string,
+    method: Method,
+    body?: unknown,
+    query?: Record<string, string>,
+  ) =>
     deps.gateway(path, {
       method,
       signal: request.signal,
       timeoutMs: method === 'GET' ? 8_000 : 20_000,
       ...(body === undefined ? {} : { body }),
+      ...(query === undefined ? {} : { query }),
     })
+  const sender =
+    (request: Request): Send =>
+    (path, method, body) =>
+      call(request, path, method, body)
+  const attempt = (attemptId: string) => `/members/activity-attempts/${attemptId}`
   /** Lê do Members e devolve pelo schema; fora do contrato, indisponível. */
   async function forward<T>(
     request: Request,
@@ -143,8 +322,9 @@ export function createActivityPlayerRoutes(deps: {
     method: Method,
     schema: z.ZodType<T>,
     body?: unknown,
+    query?: Record<string, string>,
   ) {
-    const result = await call(request, path, method, body)
+    const result = await call(request, path, method, body, query)
     if (result.status >= 400) return upstreamError(result)
     const parsed = schema.safeParse(result.body)
     if (!parsed.success) return UNAVAILABLE()
@@ -157,26 +337,70 @@ export function createActivityPlayerRoutes(deps: {
       async GET(request: Request) {
         const denied = await child(false)
         if (denied) return denied
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           async () => {
-            const [libraries, attempts, pairs] = await Promise.all([
-              call(request, '/members/activity-libraries', 'GET'),
+            const [libraries, attempts] = await Promise.all([
+              call(request, '/members/activity-libraries', 'GET', undefined, query),
               call(request, '/members/activity-attempts', 'GET'),
-              call(request, '/members/shared-learning-sessions/mine', 'GET'),
             ])
-            for (const result of [libraries, attempts, pairs])
+            for (const result of [libraries, attempts])
               if (result.status >= 400) return upstreamError(result)
             const parsed = z
               .object({
-                libraries: z.array(LearnerLibraryCardSchema),
+                libraries: LearnerLibraryPageSchema,
                 attempts: z.array(ActivityAttemptCardSchema),
-                pairs: z.array(SharedLearningSessionViewSchema),
               })
-              .safeParse({ libraries: libraries.body, attempts: attempts.body, pairs: pairs.body })
+              .safeParse({ libraries: libraries.body, attempts: attempts.body })
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()
           },
           'activity.home_failed',
+        )
+      },
+    },
+    /** Convites atuais, com continuação independente do catálogo de bibliotecas. */
+    pairs: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/shared-learning-sessions/mine',
+              'GET',
+              SharedLearningSessionListSchema,
+              undefined,
+              query,
+            ),
+          'activity.pairs_failed',
+        )
+      },
+    },
+    /** "Para fazer": o que os responsáveis sugeriram e a licença atual ainda cobre. */
+    suggestions: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/activity-suggestions/mine',
+              'GET',
+              LearnerActivitySuggestionListSchema,
+              undefined,
+              query,
+            ),
+          'activity.suggestions_failed',
         )
       },
     },
@@ -186,6 +410,8 @@ export function createActivityPlayerRoutes(deps: {
         if (denied) return denied
         const { libraryId } = await params
         if (!uuid(libraryId)) return failure('NOT_FOUND', 'Biblioteca não encontrada.', 404)
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -193,17 +419,34 @@ export function createActivityPlayerRoutes(deps: {
               request,
               `/members/activity-libraries/${libraryId}/activities`,
               'GET',
-              z.array(
-                z.object({
-                  activityId: IdentityUuidSchema,
-                  revisionId: IdentityUuidSchema,
-                  number: z.number(),
-                  title: z.string(),
-                  publishedAt: z.string(),
-                }),
-              ),
+              ActivityCataloguePageSchema,
+              undefined,
+              query,
             ),
           'activity.library_failed',
+        )
+      },
+    },
+    access: {
+      async GET(request: Request, { params }: Params<{ libraryId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { libraryId } = await params
+        if (!uuid(libraryId)) return failure('NOT_FOUND', 'Biblioteca não encontrada.', 404)
+        return guarded(
+          request,
+          async () => {
+            const result = await call(
+              request,
+              `/members/activity-libraries/${libraryId}/access`,
+              'GET',
+            )
+            if (result.status >= 400) return upstreamError(result)
+            const parsed = LearnerLibraryAccessSchema.safeParse(result.body)
+            if (!parsed.success || parsed.data.libraryId !== libraryId) return UNAVAILABLE()
+            return reply(parsed.data)
+          },
+          'activity.access_failed',
         )
       },
     },
@@ -240,13 +483,46 @@ export function createActivityPlayerRoutes(deps: {
                 content: LearnerActivityContentSchema,
               })
               .safeParse(result.body)
-            return parsed.success ? reply(parsed.data) : UNAVAILABLE()
+            if (!parsed.success) return UNAVAILABLE()
+            const access = await call(
+              request,
+              `/members/activity-libraries/${parsed.data.libraryId}/access`,
+              'GET',
+            )
+            if (access.status !== 200 && ![403, 404].includes(access.status))
+              return upstreamError(access)
+            const license =
+              access.status === 200 ? LearnerLibraryAccessSchema.safeParse(access.body) : null
+            if (license && (!license.success || license.data.libraryId !== parsed.data.libraryId))
+              return UNAVAILABLE()
+            return reply({ ...parsed.data, libraryAccess: license?.success ? license.data : null })
           },
           'activity.sheet_failed',
         )
       },
     },
     attempts: {
+      async GET(request: Request) {
+        const denied = await child(false)
+        if (denied) return denied
+        const query = z
+          .strictObject({ activityId: IdentityUuidSchema.optional() })
+          .safeParse(Object.fromEntries(new URL(request.url).searchParams))
+        if (!query.success) return failure('INVALID_PAGE', 'Atividade inválida.', 400)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              '/members/activity-attempts',
+              'GET',
+              z.array(ActivityAttemptCardSchema),
+              undefined,
+              query.data,
+            ),
+          'activity.attempts_failed',
+        )
+      },
       async POST(request: Request) {
         const denied = await child(true)
         if (denied) return denied
@@ -291,6 +567,23 @@ export function createActivityPlayerRoutes(deps: {
           action === 'verifications' ? ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024 : 16 * 1024,
         )
         if (body instanceof Response) return body
+        if (action === 'measurements') {
+          // Medição agregada do Jogo de Treino: corpo pelo contrato do Core, recibo próprio.
+          const command = ActivityMeasurementsCommandSchema.safeParse(body)
+          if (!command.success) return failure('INVALID_BODY', 'Medição inválida.', 400)
+          return guarded(
+            request,
+            () =>
+              forward(
+                request,
+                `/members/activity-attempts/${attemptId}/measurements`,
+                'POST',
+                ActivityMeasurementsReceiptSchema,
+                command.data,
+              ),
+            'activity.measurements_failed',
+          )
+        }
         return guarded(
           request,
           () =>
@@ -318,74 +611,21 @@ export function createActivityPlayerRoutes(deps: {
           return failure('NOT_FOUND', 'Projeto não encontrado.', 404)
         return guarded(
           request,
-          async () => {
-            const result = await call(
-              request,
-              `/members/activity-attempts/${attemptId}/projects/${stepId}`,
-              'GET',
-            )
-            if (result.status >= 400) return upstreamError(result)
-            const source = AttemptProjectSourceSchema.safeParse(result.body)
-            if (!source.success) return UNAVAILABLE()
-            const key =
-              source.data.kind === 'saved'
-                ? source.data.storageKey
-                : materialKey(source.data.sha256)
-            const object = await deps.storage.read(key, ATTEMPT_PROJECT_MAX_BYTES)
-            if (sha256(object.bytes) !== source.data.sha256) return UNAVAILABLE()
-            const text = new TextDecoder().decode(object.bytes)
-            return reply({ revision: source.data.revision, project: JSON.parse(text), text })
-          },
+          () => storedProject.read(sender(request), deps.storage, attempt(attemptId), stepId),
           'activity.project_read_failed',
         )
       },
-      /** Salva: o Members autoriza e deriva a chave; o BFF grava os bytes e só então confirma. */
       async POST(request: Request, { params }: Params<{ attemptId: string; stepId: string }>) {
         const denied = await child(true)
         if (denied) return denied
         const { attemptId, stepId } = await params
         if (!uuid(attemptId) || !uuid(stepId))
           return failure('NOT_FOUND', 'Projeto não encontrado.', 404)
-        const raw = await bodyOf(request, ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024)
-        if (raw instanceof Response) return raw
-        const body = SaveBodySchema.safeParse(raw)
-        if (!body.success) return failure('INVALID_BODY', 'Projeto inválido.', 400)
-        const text = JSON.stringify(body.data.project)
-        const bytes = new TextEncoder().encode(text)
-        if (bytes.byteLength < 2 || bytes.byteLength > ATTEMPT_PROJECT_MAX_BYTES)
-          return failure(
-            'PAYLOAD_TOO_LARGE',
-            'O projeto passou do tamanho que dá para salvar.',
-            413,
-          )
-        const sha = sha256(bytes)
+        const save = await projectSaveOf(request)
+        if (save instanceof Response) return save
         return guarded(
           request,
-          async () => {
-            const keyResult = await call(
-              request,
-              `/members/activity-attempts/${attemptId}/projects/${stepId}/key/${sha}`,
-              'GET',
-            )
-            if (keyResult.status >= 400) return upstreamError(keyResult)
-            const key = KeySchema.safeParse(keyResult.body)
-            if (!key.success) return UNAVAILABLE()
-            await deps.storage.create(key.data.storageKey, bytes, PROJECT_CONTENT_TYPE)
-            const commit = await call(
-              request,
-              `/members/activity-attempts/${attemptId}/projects/${stepId}`,
-              'POST',
-              {
-                operationId: body.data.operationId,
-                expectedRevision: body.data.expectedRevision,
-                sha256: sha,
-                bytes: bytes.byteLength,
-              },
-            )
-            if (commit.status >= 400) return upstreamError(commit)
-            const parsed = CommitSchema.safeParse(commit.body)
-            return parsed.success ? reply({ ...parsed.data, text }) : UNAVAILABLE()
-          },
+          () => storedProject.save(sender(request), deps.storage, attempt(attemptId), stepId, save),
           'activity.project_save_failed',
         )
       },
@@ -396,36 +636,12 @@ export function createActivityPlayerRoutes(deps: {
         const denied = await child(false)
         if (denied) return denied
         const { attemptId, materialId } = await params
-        if (!uuid(attemptId) || !/^\S{1,200}$/.test(materialId))
+        if (!uuid(attemptId) || !validMaterialId(materialId))
           return failure('NOT_FOUND', 'Material não encontrado.', 404)
         return guarded(
           request,
-          async () => {
-            const result = await call(
-              request,
-              `/members/activity-attempts/${attemptId}/materials/${encodeURIComponent(materialId)}`,
-              'GET',
-            )
-            if (result.status >= 400) return upstreamError(result)
-            const material = MaterialSchema.safeParse(result.body)
-            if (!material.success || material.data.bytes > MATERIAL_MAX_BYTES) return UNAVAILABLE()
-            const object = await deps.storage.read(
-              materialKey(material.data.sha256),
-              MATERIAL_MAX_BYTES,
-            )
-            if (sha256(object.bytes) !== material.data.sha256) return UNAVAILABLE()
-            return new NextResponse(object.bytes as unknown as BodyInit, {
-              status: 200,
-              headers: {
-                'content-type': material.data.mime,
-                'cache-control': 'private, no-store',
-                'content-disposition': 'inline',
-                'x-content-type-options': 'nosniff',
-                'content-security-policy':
-                  "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
-              },
-            })
-          },
+          () =>
+            storedProject.material(sender(request), deps.storage, attempt(attemptId), materialId),
           'activity.material_failed',
         )
       },
@@ -455,37 +671,40 @@ export function createActivityPlayerRoutes(deps: {
   }
 }
 
-/** Dupla na área dos pais: a própria sessão do responsável, nunca a de um perfil. */
-export function createGuardianPairRoutes(deps: {
-  session: ActivitySession
-  gateway: ActivityGateway
-}) {
-  async function parent(write: boolean) {
+/**
+ * Acesso do responsável no BFF: a própria sessão do responsável (nunca a de um perfil; suporte só
+ * lê) e a resposta do Members remontada pelo contrato. Comum à dupla e às bibliotecas.
+ */
+function guardianAccess(deps: { session: ActivitySession; gateway: ActivityGateway }) {
+  async function parent(write: boolean, request: Request) {
     const user = await deps.session.getSession()
     if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+    if (request.headers.get('x-sz-viewer') !== user.id)
+      return failure('VIEWER_CHANGED', 'A conta mudou. Atualize a página antes de continuar.', 403)
     const verdict = readParentSession(user, { allowSupport: true })
     if (!verdict.ok)
       return verdict.reason === 'unauthorized'
         ? failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
         : failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
+    if (!documentMatchesParentSession(request, verdict.parent))
+      return failure('SESSION_CHANGED', 'A sessão mudou. Abra a página novamente.', 409)
     if (write && user.act)
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
     return null
   }
-  const Options = z.array(
-    z.object({
-      libraryId: IdentityUuidSchema,
-      libraryTitle: z.string(),
-      activities: z.array(
-        z.object({
-          activityId: IdentityUuidSchema,
-          revisionId: IdentityUuidSchema,
-          title: z.string(),
-          variants: z.array(z.object({ id: IdentityUuidSchema, title: z.string() })),
-        }),
-      ),
-    }),
-  )
+
+  const call = (
+    request: Request,
+    path: string,
+    method: Method,
+    options: { body?: unknown; query?: Record<string, string> } = {},
+  ) =>
+    deps.gateway(path, {
+      method,
+      signal: request.signal,
+      timeoutMs: method === 'GET' ? 8_000 : 15_000,
+      ...options,
+    })
   async function forward<T>(
     request: Request,
     path: string,
@@ -493,37 +712,53 @@ export function createGuardianPairRoutes(deps: {
     schema: z.ZodType<T>,
     options: { body?: unknown; query?: Record<string, string> } = {},
   ) {
-    const result = await deps.gateway(path, {
-      method,
-      signal: request.signal,
-      timeoutMs: method === 'GET' ? 8_000 : 15_000,
-      ...options,
-    })
+    const result = await call(request, path, method, options)
     if (result.status >= 400) return upstreamError(result)
     const parsed = schema.safeParse(result.body)
     return parsed.success ? reply(parsed.data) : UNAVAILABLE()
   }
+  const sender =
+    (request: Request): Send =>
+    (path, method, body) =>
+      call(request, path, method, body === undefined ? {} : { body })
+  return { parent, call, forward, sender }
+}
+
+/** Dupla na área dos pais: a própria sessão do responsável, nunca a de um perfil. */
+export function createGuardianPairRoutes(deps: {
+  session: ActivitySession
+  gateway: ActivityGateway
+}) {
+  const { parent, forward } = guardianAccess(deps)
   return {
     options: {
       async GET(request: Request) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const ids = (new URL(request.url).searchParams.get('profileIds') ?? '').split(',')
         if (ids.length !== 2 || !ids.every(uuid))
           return failure('INVALID_BODY', 'Escolha duas crianças.', 400)
+        const query = parentPageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
-            forward(request, '/members/parents/shared-learning-options', 'GET', Options, {
-              query: { profileIds: ids.join(',') },
-            }),
+            forward(
+              request,
+              '/members/parents/shared-learning-options',
+              'GET',
+              GuardianCataloguePageSchema,
+              {
+                query: { profileIds: ids.join(','), ...query },
+              },
+            ),
           'pair.options_failed',
         )
       },
     },
     create: {
       async POST(request: Request) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const body = await bodyOf(request)
         if (body instanceof Response) return body
@@ -543,10 +778,12 @@ export function createGuardianPairRoutes(deps: {
     },
     list: {
       async GET(request: Request, { params }: Params<{ profileId: string }>) {
-        const denied = await parent(false)
+        const denied = await parent(false, request)
         if (denied) return denied
         const { profileId } = await params
         if (!uuid(profileId)) return failure('NOT_FOUND', 'Perfil não encontrado.', 404)
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
         return guarded(
           request,
           () =>
@@ -554,7 +791,8 @@ export function createGuardianPairRoutes(deps: {
               request,
               `/members/parents/children/${profileId}/shared-learning-sessions`,
               'GET',
-              z.array(SharedLearningSessionViewSchema),
+              SharedLearningSessionListSchema,
+              { query },
             ),
           'pair.list_failed',
         )
@@ -562,7 +800,7 @@ export function createGuardianPairRoutes(deps: {
     },
     withdraw: {
       async POST(request: Request, { params }: Params<{ sessionId: string; profileId: string }>) {
-        const denied = await parent(true)
+        const denied = await parent(true, request)
         if (denied) return denied
         const { sessionId, profileId } = await params
         if (!uuid(sessionId) || !uuid(profileId))
@@ -580,6 +818,284 @@ export function createGuardianPairRoutes(deps: {
               { body },
             ),
           'pair.withdraw_failed',
+        )
+      },
+    },
+  }
+}
+
+/**
+ * Bibliotecas de atividades no Família (Etapa 3): o catálogo de um filho, o guia de mediação, as
+ * sugestões e o "Experimentar como adulto". O perfil vai na rota e o Members confere no Auth a
+ * permissão atual do responsável. A demonstração usa o mesmo bucket e as mesmas conferências de
+ * projeto e material do player da criança (`storedProject`), com o dono no Members trocado.
+ */
+export function createGuardianLibraryRoutes(deps: {
+  session: ActivitySession
+  gateway: ActivityGateway
+  storage: ActivityStorage
+}) {
+  const { parent, call, forward, sender } = guardianAccess(deps)
+  const child = (profileId: string) => `/members/parents/children/${profileId}`
+  const demoOf = (profileId: string, demoId: string) =>
+    `${child(profileId)}/activity-demos/${demoId}`
+  const notFound = () => failure('NOT_FOUND', 'Não encontramos esta página.', 404)
+  /** A demonstração remontada pelo contrato; outra demonstração que a pedida = indisponível. */
+  async function demoReply(result: { status: number; body: unknown }, demoId?: string) {
+    if (result.status >= 400) return upstreamError(result)
+    const parsed = GuardianActivityDemoSchema.safeParse(result.body)
+    if (!parsed.success || (demoId !== undefined && parsed.data.demoId !== demoId))
+      return UNAVAILABLE()
+    return reply(parsed.data)
+  }
+  return {
+    catalogue: {
+      async GET(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(false, request)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const query = parentPageQuery(request)
+        if (query instanceof Response) return query
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-libraries`,
+              'GET',
+              GuardianCataloguePageSchema,
+              { query },
+            ),
+          'libraries.catalogue_failed',
+        )
+      },
+    },
+    guide: {
+      async GET(
+        request: Request,
+        { params }: Params<{ profileId: string; libraryId: string; activityId: string }>,
+      ) {
+        const denied = await parent(false, request)
+        if (denied) return denied
+        const { profileId, libraryId, activityId } = await params
+        if (![profileId, libraryId, activityId].every(uuid)) return notFound()
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-libraries/${libraryId}/activities/${activityId}/guide`,
+              'GET',
+              ActivityMediationGuideSchema,
+            ),
+          'libraries.guide_failed',
+        )
+      },
+    },
+    suggestions: {
+      async GET(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(false, request)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const query = pageQuery(request)
+        if (query instanceof Response) return query
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-suggestions`,
+              'GET',
+              GuardianActivitySuggestionListSchema,
+              { query },
+            ),
+          'libraries.suggestions_failed',
+        )
+      },
+      async POST(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(true, request)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const body = await bodyOf(request)
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-suggestions`,
+              'POST',
+              GuardianActivitySuggestionSchema,
+              { body },
+            ),
+          'libraries.suggest_failed',
+        )
+      },
+    },
+    withdraw: {
+      async POST(
+        request: Request,
+        { params }: Params<{ profileId: string; suggestionId: string }>,
+      ) {
+        const denied = await parent(true, request)
+        if (denied) return denied
+        const { profileId, suggestionId } = await params
+        if (!uuid(profileId) || !uuid(suggestionId)) return notFound()
+        const body = await bodyOf(request)
+        if (body instanceof Response) return body
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-suggestions/${suggestionId}/withdraw`,
+              'POST',
+              GuardianActivitySuggestionSchema,
+              { body },
+            ),
+          'libraries.withdraw_failed',
+        )
+      },
+    },
+    demoList: {
+      async GET(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(false, request)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const search = new URL(request.url).searchParams
+        if ([...search.keys()].some((key) => search.getAll(key).length !== 1))
+          return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+        const parsed = OwnedActivityDemoPageQuerySchema.safeParse(Object.fromEntries(search))
+        if (!parsed.success)
+          return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+        if (parsed.data.after) {
+          let value: unknown
+          try {
+            value = JSON.parse(parsed.data.after)
+          } catch {
+            return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+          }
+          if (!OwnedActivityDemoCursorSchema.safeParse(value).success)
+            return failure('INVALID_QUERY', 'Página de experimentos inválida.', 400)
+        }
+        const query = {
+          limit: String(parsed.data.limit),
+          ...(parsed.data.after ? { after: parsed.data.after } : {}),
+        }
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `${child(profileId)}/activity-demos`,
+              'GET',
+              OwnedActivityDemoPageSchema,
+              { query },
+            ),
+          'libraries.demo_list_failed',
+        )
+      },
+    },
+    /** "Experimentar como adulto": abrir (ou reabrir) a demonstração da revisão e variante. */
+    demoOpen: {
+      async POST(request: Request, { params }: Params<{ profileId: string }>) {
+        const denied = await parent(true, request)
+        if (denied) return denied
+        const { profileId } = await params
+        if (!uuid(profileId)) return notFound()
+        const raw = await bodyOf(request)
+        if (raw instanceof Response) return raw
+        const body = OpenGuardianActivityDemoCommandSchema.safeParse(raw)
+        if (!body.success) return failure('INVALID_BODY', 'Pedido inválido.', 400)
+        return guarded(
+          request,
+          async () =>
+            demoReply(
+              await call(request, `${child(profileId)}/activity-demos`, 'POST', {
+                body: body.data,
+              }),
+            ),
+          'libraries.demo_open_failed',
+        )
+      },
+    },
+    demo: {
+      async GET(request: Request, { params }: Params<{ profileId: string; demoId: string }>) {
+        const denied = await parent(false, request)
+        if (denied) return denied
+        const { profileId, demoId } = await params
+        if (!uuid(profileId) || !uuid(demoId)) return notFound()
+        return guarded(
+          request,
+          async () => demoReply(await call(request, demoOf(profileId, demoId), 'GET'), demoId),
+          'libraries.demo_failed',
+        )
+      },
+    },
+    demoProject: {
+      async GET(
+        request: Request,
+        { params }: Params<{ profileId: string; demoId: string; stepId: string }>,
+      ) {
+        const denied = await parent(false, request)
+        if (denied) return denied
+        const { profileId, demoId, stepId } = await params
+        if (![profileId, demoId, stepId].every(uuid)) return notFound()
+        return guarded(
+          request,
+          () =>
+            storedProject.read(sender(request), deps.storage, demoOf(profileId, demoId), stepId),
+          'libraries.demo_project_read_failed',
+        )
+      },
+      async POST(
+        request: Request,
+        { params }: Params<{ profileId: string; demoId: string; stepId: string }>,
+      ) {
+        const denied = await parent(true, request)
+        if (denied) return denied
+        const { profileId, demoId, stepId } = await params
+        if (![profileId, demoId, stepId].every(uuid)) return notFound()
+        const save = await projectSaveOf(request)
+        if (save instanceof Response) return save
+        return guarded(
+          request,
+          () =>
+            storedProject.save(
+              sender(request),
+              deps.storage,
+              demoOf(profileId, demoId),
+              stepId,
+              save,
+              demoId,
+            ),
+          'libraries.demo_project_save_failed',
+        )
+      },
+    },
+    demoMaterial: {
+      async GET(
+        request: Request,
+        { params }: Params<{ profileId: string; demoId: string; materialId: string }>,
+      ) {
+        const denied = await parent(false, request)
+        if (denied) return denied
+        const { profileId, demoId, materialId } = await params
+        if (!uuid(profileId) || !uuid(demoId) || !validMaterialId(materialId)) return notFound()
+        return guarded(
+          request,
+          () =>
+            storedProject.material(
+              sender(request),
+              deps.storage,
+              demoOf(profileId, demoId),
+              materialId,
+            ),
+          'libraries.demo_material_failed',
         )
       },
     },

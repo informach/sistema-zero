@@ -33,6 +33,10 @@ export type GuardianRevocationResult =
   | Readonly<{ outcome: 'revoked'; authorizationVersion: number }>
   | Readonly<{ outcome: 'not_found' | 'version_conflict' | 'principal_requires_transfer' }>
 
+export type InitialFamilyPreparation =
+  | Readonly<{ outcome: 'created' | 'existing'; family: FamilyAccount }>
+  | Readonly<{ outcome: 'conflict' }>
+
 export interface FamilyRepository {
   readManagement(
     actor: VerifiedActor,
@@ -50,6 +54,12 @@ export interface FamilyRepository {
     page: FamilyPageRequest,
   ): Promise<GuardedProfilePage>
   createForPrincipal(actor: VerifiedActor, familyId: string): Promise<FamilyAccount | null>
+  /** Setup explícito inicial; ausência e criação são qualificadas sob a MESMA trava da conta. */
+  prepareInitialForPrincipal(
+    actor: VerifiedActor,
+    requestId: string,
+    sessionExpiresAt: string,
+  ): Promise<InitialFamilyPreparation>
   listForUser(actor: VerifiedActor, now: Date, page: FamilyPageRequest): Promise<FamilyPage>
   authorizeMember(
     familyId: string,

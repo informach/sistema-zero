@@ -65,9 +65,7 @@ describe.skipIf(!url)('preferências e desafios adultos (Postgres real)', () => 
     await repo.save(userId, preferences, now)
     expect(await repo.listPublic([userId])).toEqual([])
     await repo.save(userId, { ...preferences, publicEnabled: true }, now)
-    expect(await repo.listPublic([userId, randomUUID()])).toEqual([
-      { userId, displayName: preferences.displayName },
-    ])
+    expect(await repo.listPublic([userId, randomUUID()])).toEqual([{ userId }])
     await conn.sql`insert into members.account_deletion_fences (account_id, created_at) values (${userId}, ${now.toISOString()})`
     let rejected: unknown
     try {

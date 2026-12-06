@@ -13,11 +13,13 @@ import {
 /** Provas privadas sintéticas para SQL: passam pelo capturador real, não são prova Auth. */
 export function hubGeneralIdentityFixture(
   same: string = randomUUID(),
-  options: { allocated?: boolean } = {},
+  /** Junção: `{ allocated }` (Escola) ou a geração da conta como texto (acordos da comunidade). */
+  second: { allocated?: boolean; generation?: string } | string = {},
 ) {
+  const options = typeof second === 'string' ? { generation: second } : second
+  const generation = options.generation ?? '2026-01-01T00:00:00.123456Z'
   let time = Date.now()
   const started = time,
-    generation = '2026-01-01T00:00:00.123456Z',
     creator = randomUUID(),
     authorizer = randomUUID(),
     familyId = randomUUID()

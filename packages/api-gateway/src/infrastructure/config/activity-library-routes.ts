@@ -26,6 +26,14 @@ export function activityLibraryGatewayRoutes(transforms: Route['transforms']): R
     ['library-update', 'PATCH', 'activity-libraries/:libraryId', admin, 30, 8_192],
     ['library-state', 'POST', 'activity-libraries/:libraryId/state', admin, 20, 4_096],
     ['library-activities', 'GET', 'activity-libraries/:libraryId/activities', team, 120, 0],
+    [
+      'library-activity',
+      'GET',
+      'activity-libraries/:libraryId/activities/:activityId',
+      team,
+      120,
+      0,
+    ],
     ['materials', 'GET', 'activity-materials', team, 120, 0],
     ['material-reserve', 'POST', 'activity-materials/reserve', admin, 120, 8_192],
     ['draft-create', 'POST', 'activity-drafts', admin, 30, 4_096],
@@ -52,6 +60,8 @@ export function activityLibraryGatewayRoutes(transforms: Route['transforms']): R
       ACTIVITY_LIBRARY_LARGE_BODY_BYTES,
     ],
     ['revisions', 'GET', 'library-activities/:activityId/revisions', team, 120, 0],
+    // Medição agregada do Jogo de Treino (sem perfil): só leitura da equipe.
+    ['measurements', 'GET', 'library-activities/:activityId/measurements', team, 120, 0],
     ['withdraw', 'POST', 'activity-revisions/:revisionId/withdraw', admin, 20, 8_192],
   ]
   const internal = (id: string, path: string, consumer: string): Route => ({

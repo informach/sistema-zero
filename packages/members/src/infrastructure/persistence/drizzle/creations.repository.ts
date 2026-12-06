@@ -54,6 +54,7 @@ import {
   type CreationTool,
   emptyCountByTool,
   hasStudioSealedStorage,
+  isLessonCreationTool,
   isStudioFormatTool,
 } from '../../../domain/creations/creation'
 import { StudioStorageProtocolError } from '../../../domain/creations/creation.errors'
@@ -131,6 +132,7 @@ import {
   trackLessonCreationTicket,
 } from './lesson-creation-objects'
 import {
+  assertCurrentOwnedLessonCurriculum,
   assertLessonCreationSource,
   assertLessonCreationSqlContext,
 } from './lesson-creation-sql-context'
@@ -454,7 +456,14 @@ class FreeToolCreationStoreOrigin {
 }
 type CreationStoreScope =
   | { kind: 'legacy' }
-  | { kind: 'subject'; context: LearningStorageContext; clock: () => Date; canonical?: false }
+  | {
+      kind: 'subject'
+      context: LearningStorageContext
+      clock: () => Date
+      canonical?: false
+      qualified?: LearningCreationContext
+      ownedLesson?: AuthorizedLessonCreationContext
+    }
   | {
       kind: 'subject'
       context: LearningStorageContext
@@ -493,6 +502,17 @@ class CreationSqlStore implements CreationsRepository {
       : null
   }
   private assertCanonicalTool(tool: CreationTool, itemId?: string) {
+    const scope = this.scope
+    if (scope.kind === 'subject' && !scope.canonical && scope.qualified) {
+      if (!isLessonCreationTool(tool)) throw new LearningConflictError()
+      if (
+        scope.ownedLesson &&
+        (scope.ownedLesson.selection.tool !== tool ||
+          (itemId !== undefined && scope.ownedLesson.selection.blockId !== itemId))
+      )
+        throw new LearningConflictError()
+      scope.qualified.assertCurrent()
+    }
     if (this.selection.kind !== 'canonical') return
     const lesson = this.lessonOrigin()
     if (!lesson) {
@@ -661,12 +681,13 @@ class CreationSqlStore implements CreationsRepository {
 
   private currentBudget(original: LearningStorageSqlBudget): LearningStorageSqlBudget {
     const scope = this.scope
-    if (scope.kind !== 'subject' || !scope.canonical) return original
+    if (scope.kind !== 'subject' || !scope.qualified) return original
+    const qualified = scope.qualified
     return async (validUntil) => {
-      scope.qualified.assertCurrent()
+      qualified.assertCurrent()
       if (validUntil !== undefined) await original(validUntil)
-      await original(scope.qualified.validUntil)
-      scope.qualified.assertCurrent()
+      await original(qualified.validUntil)
+      qualified.assertCurrent()
     }
   }
 
@@ -689,12 +710,13 @@ class CreationSqlStore implements CreationsRepository {
                 scope.qualified.identity.creatorAccountSnapshotId === null))
           )
             await assertLessonCreationSource(tx, budget, false, scope.qualified)
-          if (scope.canonical)
+          if (scope.qualified)
             await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
           await budget()
           await this.provenance(tx, identity)
           const result = await work(tx, budget)
-          if (scope.canonical) scope.qualified.assertCurrent()
+          if (scope.qualified) scope.qualified.assertCurrent()
+          await this.finishCurrentOwned(tx, budget)
           return result
         },
       ),
@@ -719,12 +741,13 @@ class CreationSqlStore implements CreationsRepository {
                 scope.qualified.identity.creatorAccountSnapshotId === null))
           )
             await assertLessonCreationSource(tx, budget, false, scope.qualified)
-          if (scope.canonical)
+          if (scope.qualified)
             await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
           await budget()
           await this.provenance(tx, identity)
           const result = await work(tx, budget)
-          if (scope.canonical) scope.qualified.assertCurrent()
+          if (scope.qualified) scope.qualified.assertCurrent()
+          await this.finishCurrentOwned(tx, budget)
           return result
         },
       ),
@@ -741,6 +764,7 @@ class CreationSqlStore implements CreationsRepository {
   ): Promise<T> {
     const scope = this.scope
     if (scope.kind === 'legacy') return this.db.transaction((tx) => work(tx, async () => {}))
+    if (!scope.canonical && scope.qualified && !scope.ownedLesson) throw new LearningConflictError()
     return withPrivateLearningStorage(() =>
       withLearningStorageWrite(
         this.db,
@@ -748,8 +772,10 @@ class CreationSqlStore implements CreationsRepository {
         scope.clock,
         async (tx, identity, _at, originalBudget) => {
           const budget = this.currentBudget(originalBudget)
-          if (scope.canonical)
+          if (scope.qualified)
             await qualifyCreationSubjectGeneration(tx, scope.qualified, true, budget)
+          if (!scope.canonical && scope.ownedLesson)
+            await assertCurrentOwnedLessonCurriculum(tx, scope.ownedLesson, budget)
           const lesson = this.lessonOrigin()
           if (lesson) await assertLessonCreationSqlContext(tx, lesson, budget)
           else if (
@@ -764,11 +790,25 @@ class CreationSqlStore implements CreationsRepository {
           await after?.(tx, identity, result, budget)
           await budget()
           await this.provenance(tx, identity)
-          if (scope.canonical) scope.qualified.assertCurrent()
+          if (scope.qualified) scope.qualified.assertCurrent()
+          await this.finishCurrentOwned(tx, budget)
           return result
         },
       ),
     )
+  }
+  /** Flush deferred work BEFORE the final original-window check, while rollback is possible. */
+  private async finishCurrentOwned(tx: CreationTransaction, budget: LearningStorageSqlBudget) {
+    const scope = this.scope
+    if (scope.kind !== 'subject' || scope.canonical || !scope.qualified) return
+    await budget()
+    await tx.execute(sql`set constraints all immediate`)
+    await budget()
+    const [window] = await tx.execute<{ current: boolean }>(
+      sql`select clock_timestamp() < ${scope.qualified.validUntil}::timestamptz as current`,
+    )
+    if (!window?.current) throw new LearningIdentityUnavailableError()
+    scope.qualified.assertCurrent()
   }
   private provenance(tx: CreationTransaction, identity: LearningStorageIdentity) {
     return this.selection.kind === 'canonical'
@@ -1209,6 +1249,13 @@ class CreationSqlStore implements CreationsRepository {
 
   async reserveUpload(input: CreationUploadInput): Promise<CreationUploadReservation> {
     this.assertCanonicalTool(input.tool, input.itemId)
+    if (
+      this.scope.kind === 'subject' &&
+      !this.scope.canonical &&
+      this.scope.ownedLesson &&
+      this.scope.ownedLesson.selection.operation !== 'reserve'
+    )
+      throw new LearningConflictError()
     this.coordinates(input.userId, input.accountId)
     const lessonOrigin = this.lessonOrigin(),
       lessonRequest = lessonOrigin?.request
@@ -1717,6 +1764,13 @@ class CreationSqlStore implements CreationsRepository {
     limits: CreationUploadInput['limits']
   }): Promise<CreationCommitResult> {
     this.assertCanonicalTool(input.tool, input.itemId)
+    if (
+      this.scope.kind === 'subject' &&
+      !this.scope.canonical &&
+      this.scope.ownedLesson &&
+      this.scope.ownedLesson.selection.operation !== 'confirm_accepted'
+    )
+      throw new LearningConflictError()
     this.coordinates(input.userId)
     const lessonOrigin = this.lessonOrigin(),
       lessonProof = lessonOrigin?.proof
@@ -2311,6 +2365,13 @@ class CreationSqlStore implements CreationsRepository {
     studioSeal?: StudioSealedBase & { accountId: string | null },
   ): ReturnType<CreationsRepository['softDelete']> {
     this.assertCanonicalTool(tool, itemId)
+    if (
+      this.scope.kind === 'subject' &&
+      !this.scope.canonical &&
+      this.scope.ownedLesson &&
+      this.scope.ownedLesson.selection.operation !== 'remove_own'
+    )
+      throw new LearningConflictError()
     const lessonOrigin = this.lessonOrigin()
     if (lessonOrigin && lessonOrigin.context.selection.operation !== 'remove_own')
       throw new LearningConflictError()
@@ -2593,6 +2654,30 @@ export function learningCreationStore(
     kind: 'subject',
     context,
     clock,
+  })
+}
+
+/** FAM115: nominal adult authority, original SQL budget, SAME legacy engine/keys/quota. */
+export function currentOwnedLessonCreationStore(
+  db: Database,
+  input: LearningCreationContext | AuthorizedLessonCreationContext,
+  clock: () => Date,
+): CreationsRepository {
+  const lesson = input instanceof AuthorizedLessonCreationContext ? input : undefined,
+    qualified = lesson ? lesson.creationContext(lesson.selection.operation) : input
+  if (
+    !(qualified instanceof LearningCreationContext) ||
+    qualified.identity.kind !== 'adult_account'
+  )
+    throw new LearningIdentityUnavailableError()
+  qualified.assertCurrent()
+  const context = qualified.storage
+  return new CreationSqlStore(db, 'adult', {
+    kind: 'subject',
+    context,
+    clock,
+    qualified,
+    ...(lesson ? { ownedLesson: lesson } : {}),
   })
 }
 

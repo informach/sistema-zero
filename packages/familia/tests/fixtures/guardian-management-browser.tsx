@@ -18,7 +18,7 @@ const profile: GuardedProfileSummary = {
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
-// O link do convite abre a entrada do Kids (até o 1.7): na prova, a origem do Kids é a da página.
+// O link do convite abre a entrada do próprio Família (`/convite/responsavel`, #32).
 createRoot(root).render(
   <KidsOriginProvider origin={window.location.origin}>
     <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-8">

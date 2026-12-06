@@ -3,9 +3,10 @@ import {
   type FamilyOrderState,
   type FulfillmentOperationState,
 } from '@sistemazero/core/commerce/family-order'
-import type {
-  PurchasedOfferComponent,
-  PurchasedOfferSnapshotV2,
+import {
+  isFamilyBaseDelivery,
+  type PurchasedOfferComponent,
+  type PurchasedOfferSnapshotV2,
 } from '@sistemazero/core/family-commerce'
 
 /**
@@ -42,6 +43,24 @@ type Component = Readonly<{
   reviewReason: string | null
 }>
 
+/**
+ * Criança extra numa base mensal que entrou na mensalidade (`recurring_riders`): os ciclos pagos
+ * da assinatura da base, com a entrega da base daquele ciclo já concluída (`baseDelivered`).
+ * Só os ciclos pagos depois da entrada confirmada e antes da saída confirmada levam a extra.
+ */
+export type RiderCycle = Readonly<{
+  paymentId: string
+  paidAt: Date
+  period: Period
+  baseDelivered: boolean
+}>
+export type RiderPlan = Readonly<{
+  componentId: string
+  joinedAt: Date
+  leftAt: Date | null
+  cycles: readonly RiderCycle[]
+}>
+
 export type PlannedOperation = Readonly<{
   componentId: string
   generation: number
@@ -66,6 +85,54 @@ function periodOf(
   }
 }
 
+type GroupFunding = Readonly<{ kind: 'ready'; at: Date }> | Readonly<{ kind: 'waiting' | 'review' }>
+
+/** Uma base e as extras da mesma compra têm um calendário, não um por aviso financeiro. */
+function calendarFamilyFunding(
+  components: readonly PurchasedOfferComponent[],
+  rows: ReadonlyMap<string, Component>,
+  operations: readonly Operation[],
+): ReadonlyMap<string, GroupFunding> {
+  const result = new Map<string, GroupFunding>()
+  for (const base of components) {
+    if (
+      !isFamilyBaseDelivery(base.delivery) ||
+      base.duration.kind !== 'calendar_months' ||
+      base.acquisition.kind !== 'new_license'
+    )
+      continue
+    const months = base.duration.months
+    const extras = components.filter(
+      (item) =>
+        item.delivery.kind === 'family_profile_extension' &&
+        item.delivery.parent.kind === 'purchase_component' &&
+        item.delivery.parent.componentId === base.id &&
+        item.duration.kind === 'calendar_months' &&
+        item.duration.months === months &&
+        item.acquisition.kind === 'new_license',
+    )
+    if (!extras.length) continue
+    const group = [base, ...extras]
+    const facts = group.map((item) => rows.get(item.id))
+    let state: GroupFunding = { kind: 'waiting' }
+    if (facts.every((row) => row?.fundingState === 'funded' && row.fundedAt && !row.reviewReason)) {
+      const at = new Date(Math.max(...facts.map((row) => row?.fundedAt?.getTime() ?? NaN)))
+      const expected = periodOf(base, at, null)
+      const existing = operations.filter((op) => group.some((item) => item.id === op.componentId))
+      // Um ACK pode ter se perdido: nem operação pendente autoriza mover vigência já aceita.
+      state =
+        expected &&
+        existing.every(
+          (op) => op.period?.startsAt === expected.startsAt && op.period.endsAt === expected.endsAt,
+        )
+          ? { kind: 'ready', at }
+          : { kind: 'review' }
+    }
+    for (const item of group) result.set(item.id, state)
+  }
+  return result
+}
+
 /** Operações que faltam para o que já foi pago. Geração só é consumida com vigência conhecida. */
 export function planOperations(
   input: Readonly<{
@@ -75,9 +142,11 @@ export function planOperations(
     charges: readonly Charge[]
     cycles: readonly Cycle[]
     operations: readonly Operation[]
+    riders?: readonly RiderPlan[]
   }>,
 ): OperationPlan {
   const rows = new Map(input.components.map((row) => [row.componentId, row]))
+  const familyFunding = calendarFamilyFunding(input.snapshot.components, rows, input.operations)
   const operations: PlannedOperation[] = []
   const reviews: { componentId: string; reason: string }[] = []
   for (const component of input.snapshot.components) {
@@ -102,9 +171,36 @@ export function planOperations(
       }
     }
     const own = input.operations.filter((item) => item.componentId === component.id)
+    // Depois do primeiro ciclo, a extra mensal inicial segue apenas os ciclos em que
+    // sua linha ainda integrava a cobrança. Ausência/revisão da linha nunca autoriza renovar.
+    if (
+      own.length &&
+      component.duration.kind === 'billing_cycle' &&
+      delivery.kind === 'family_profile_extension' &&
+      delivery.parent.kind === 'purchase_component'
+    ) {
+      const rider = input.riders?.find((item) => item.componentId === component.id)
+      if (rider) planRider(component.id, rider, own, operations, reviews)
+      continue
+    }
     if (component.duration.kind !== 'billing_cycle') {
-      if (own.length) continue
-      const period = periodOf(component, row.fundedAt, null)
+      if (own.length) {
+        const rider = input.riders?.find((item) => item.componentId === component.id)
+        if (rider) planRider(component.id, rider, own, operations, reviews)
+        continue
+      }
+      const group = familyFunding.get(component.id)
+      if (group?.kind === 'waiting') continue
+      if (group?.kind === 'review') {
+        reviews.push({
+          componentId: component.id,
+          reason:
+            'O calendário da base e das crianças extras precisa de conferência; o período já aceito foi preservado.',
+        })
+        continue
+      }
+      const fundedAt = group?.kind === 'ready' ? group.at : row.fundedAt
+      const period = periodOf(component, fundedAt, null)
       // Oficina não abre licença por período (P1-16). Para o resto, sem vigência não há entrega.
       if (!period && component.duration.kind !== 'workshop_occurrences') {
         reviews.push({
@@ -116,7 +212,7 @@ export function planOperations(
       operations.push({
         componentId: component.id,
         generation: 1,
-        fundedAt: row.fundedAt,
+        fundedAt,
         period,
         cyclePaymentId: null,
       })
@@ -161,6 +257,56 @@ export function planOperations(
     }
   }
   return { operations, reviews }
+}
+
+/**
+ * A extra renova a cada ciclo da base que a família pagou com ela na mensalidade: geração seguinte
+ * da mesma fonte, com o período do ciclo da base. Espera a base daquele ciclo ser entregue (a
+ * versão da base renovada é o pai da extra). Um ciclo que não começa onde a extra termina vai para
+ * a equipe: a Efí cobrou um período que a extra não emenda.
+ */
+function planRider(
+  componentId: string,
+  rider: RiderPlan,
+  own: readonly Operation[],
+  operations: PlannedOperation[],
+  reviews: { componentId: string; reason: string }[],
+): void {
+  let generation = Math.max(0, ...own.map((item) => item.generation))
+  let coveredUntil = Math.max(
+    0,
+    ...own.map((item) => (item.period?.endsAt ? Date.parse(item.period.endsAt) : 0)),
+  )
+  const cycles = [...rider.cycles].sort(
+    (a, b) =>
+      Date.parse(a.period.startsAt) - Date.parse(b.period.startsAt) ||
+      a.paidAt.getTime() - b.paidAt.getTime(),
+  )
+  for (const cycle of cycles) {
+    if (own.some((item) => item.cyclePaymentId === cycle.paymentId)) continue
+    if (cycle.paidAt.getTime() <= rider.joinedAt.getTime()) continue
+    if (rider.leftAt && cycle.paidAt.getTime() >= rider.leftAt.getTime()) continue
+    const endsAt = Date.parse(cycle.period.endsAt)
+    if (endsAt <= coveredUntil) continue
+    if (!cycle.baseDelivered) return
+    if (Date.parse(cycle.period.startsAt) !== coveredUntil) {
+      reviews.push({
+        componentId,
+        reason:
+          'A mensalidade da base renovou com um período que não emenda no da criança extra; conferir a cobrança.',
+      })
+      return
+    }
+    generation += 1
+    coveredUntil = endsAt
+    operations.push({
+      componentId,
+      generation,
+      fundedAt: cycle.paidAt,
+      period: { startsAt: cycle.period.startsAt, endsAt: cycle.period.endsAt },
+      cyclePaymentId: cycle.paymentId,
+    })
+  }
 }
 
 /** A entrega do componente é a da primeira geração ainda não concluída (renovação inclusive). */

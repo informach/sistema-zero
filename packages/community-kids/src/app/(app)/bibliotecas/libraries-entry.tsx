@@ -1,12 +1,16 @@
 'use client'
 
+import {
+  type ActivityAttemptCard,
+  ActivityAttemptCardSchema,
+  isOpenAttemptState,
+} from '@sistemazero/core/activity-attempts'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Library } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { z } from 'zod'
 import { KidsBand } from '@/components/kids/kids-band'
-
-type Open = { attemptId: string; activityTitle: string; state: string }
-const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 
 /** Entrada das bibliotecas de atividades dentro de Cursos (P1-11). Sem XP, posto ou ranking. */
 export function LibrariesEntry() {
@@ -15,8 +19,10 @@ export function LibrariesEntry() {
       <Link href="/bibliotecas" className="kids-carta flex min-h-11 items-center gap-3 p-5">
         <Library aria-hidden className="size-6" />
         <span className="flex flex-col">
-          <span className="font-semibold">Bibliotecas de atividades</span>
-          <span className="text-sm">Construa, teste e jogue as atividades que a família tem.</span>
+          <span className="font-semibold">Atividades</span>
+          <span className="text-sm">
+            Suas bibliotecas, o que sugeriram para você e o que você começou.
+          </span>
         </span>
       </Link>
     </KidsBand>
@@ -25,23 +31,62 @@ export function LibrariesEntry() {
 
 /**
  * "Continuar atividade" no Início, junto do continuar da Jornada. Só aparece quando há uma
- * tentativa aberta; sem biblioteca ou com falha, não mostra nada (a Jornada vem primeiro).
+ * tentativa aberta; falha de leitura é explícita, sem dizer que não há trabalho.
  */
-export function ContinueActivityCard() {
-  const [open, setOpen] = useState<Open | null>(null)
+export function ContinueActivityCard({ subjectKey }: { subjectKey: string }) {
+  return <SubjectContinueActivity key={subjectKey} />
+}
+function SubjectContinueActivity() {
+  const [read, setRead] = useState<{
+    kind: 'loading' | 'ready' | 'failed' | 'session_changed'
+    open: ActivityAttemptCard | null
+  }>({ kind: 'loading', open: null })
   useEffect(() => {
     let alive = true
-    fetch('/api/bibliotecas', { cache: 'no-store' })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body: { attempts?: Open[] } | null) => {
-        const first = body?.attempts?.find((attempt) => OPEN.has(attempt.state)) ?? null
-        if (alive) setOpen(first)
+    const controller = new AbortController()
+    const cancel = () => {
+      alive = false
+      controller.abort()
+      setRead({ kind: 'session_changed', open: null })
+    }
+    const storage = (event: StorageEvent) => {
+      if (event.key === 'sz:kids:session-change') cancel()
+    }
+    window.addEventListener('sz:session-changed', cancel)
+    window.addEventListener('storage', storage)
+    fetch('/api/bibliotecas?limit=1', { cache: 'no-store', signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('activity-read')
+        return z
+          .object({ attempts: ActivityAttemptCardSchema.array() })
+          .parse(await response.json())
       })
-      .catch(() => {})
+      .then((body) => {
+        const first = body.attempts.find((attempt) => isOpenAttemptState(attempt.state)) ?? null
+        if (alive && !controller.signal.aborted) setRead({ kind: 'ready', open: first })
+      })
+      .catch(() => {
+        if (alive && !controller.signal.aborted) setRead({ kind: 'failed', open: null })
+      })
     return () => {
       alive = false
+      controller.abort()
+      window.removeEventListener('sz:session-changed', cancel)
+      window.removeEventListener('storage', storage)
     }
   }, [])
+  if (read.kind === 'failed' || read.kind === 'session_changed')
+    return (
+      <p role="status" className="kids-carta mt-6 p-5">
+        {read.kind === 'failed'
+          ? 'Não deu para conferir suas atividades agora.'
+          : 'Sua sessão mudou.'}{' '}
+        <Link href="/bibliotecas" className="font-semibold underline">
+          Ver atividades
+        </Link>
+      </p>
+    )
+  const open = read.open
   if (!open) return null
   return (
     <Link

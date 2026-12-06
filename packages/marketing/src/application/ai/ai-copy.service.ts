@@ -36,26 +36,6 @@ const ScriptSchema = z.object({
   notes: z.array(z.string()).default([]),
 })
 
-const CAPTION_JSON_SCHEMA = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['caption', 'hashtags', 'notes'],
-  properties: {
-    caption: { type: 'string' },
-    hashtags: { type: 'array', items: { type: 'string' } },
-    notes: { type: 'array', items: { type: 'string' } },
-  },
-}
-const SCRIPT_JSON_SCHEMA = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['script', 'notes'],
-  properties: {
-    script: { type: 'string' },
-    notes: { type: 'array', items: { type: 'string' } },
-  },
-}
-
 const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
   reels: 'Reels (vídeo curto vertical)',
   video_long: 'vídeo longo',
@@ -75,7 +55,7 @@ Responda SEMPRE um único objeto JSON no formato pedido, sem texto fora do JSON.
 /**
  * Copy assistida por IA (F5): gera e melhora legendas (rede-aware, com
  * hashtags) e roteiros no padrão Light Copy. NÃO escreve no banco — só lê o
- * conteúdo e devolve a sugestão; a pessoa revisa e salva. Sem chave → 503;
+ * conteúdo e devolve a sugestão; a pessoa revisa e salva. IA não configurada → 503;
  * erro do upstream → 502. O `linter` mecânico entra como dica no prompt.
  */
 export class AiCopyService {
@@ -97,7 +77,6 @@ export class AiCopyService {
     system: string
     user: string
     schema: z.ZodType<T>
-    jsonSchema: Record<string, unknown>
     schemaName: string
   }): Promise<T> {
     if (!this.ai.isConfigured()) throw new AiNotConfiguredError()
@@ -167,7 +146,6 @@ No campo "notes", liste em 1 a 3 frases curtas o que você fez (ou corrigiu) e p
       system,
       user: this.clamp(material),
       schema: CaptionSchema,
-      jsonSchema: CAPTION_JSON_SCHEMA,
       schemaName: 'marketing_caption',
     })
     // Normaliza hashtags (tira "#" e vazios) e respeita o teto.
@@ -216,7 +194,6 @@ No campo "notes", liste em 1 a 3 frases curtas o que você fez (ou corrigiu) e p
       system,
       user: this.clamp(material),
       schema: ScriptSchema,
-      jsonSchema: SCRIPT_JSON_SCHEMA,
       schemaName: 'marketing_script',
     })
   }

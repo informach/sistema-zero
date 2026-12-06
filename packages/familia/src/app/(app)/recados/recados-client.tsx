@@ -15,6 +15,7 @@ const CONTEXT_ICON: Record<TeacherThreadContext, { icon: LucideIcon; tile: strin
   mural_publication: { icon: Sparkles, tile: 'bg-(--aviso-tint) text-(--aviso-texto)' },
   general: { icon: Mail, tile: 'bg-muted text-foreground' },
   pinta_recovery: { icon: CircleHelp, tile: 'bg-(--aviso-tint) text-(--aviso-texto)' },
+  workshop_occurrence: { icon: CircleHelp, tile: 'bg-muted text-foreground' },
 }
 
 export const CONTEXT_LABEL: Record<TeacherThreadContext, string> = {
@@ -23,6 +24,7 @@ export const CONTEXT_LABEL: Record<TeacherThreadContext, string> = {
   mural_publication: 'Comunidade',
   general: 'Recado',
   pinta_recovery: 'Ajuda do Pinta',
+  workshop_occurrence: 'Oficina ao vivo',
 }
 
 const DAY = new Intl.DateTimeFormat('en-CA', {
@@ -69,6 +71,11 @@ export function RecadosList({
 }) {
   const [threads, setThreads] = useState(initialThreads)
   const [nextCursor, setNextCursor] = useState(initialNextCursor)
+  // O filtro por contexto (#32: as dúvidas dos cursos para pais vieram do Kids): só os tipos que
+  // aparecem nas conversas carregadas; "Todas" volta à lista inteira.
+  const [context, setContext] = useState<TeacherThreadContext | null>(null)
+  const contexts = [...new Set(threads.map((thread) => thread.contextType))]
+  const visible = context ? threads.filter((thread) => thread.contextType === context) : threads
   const [loadingMore, setLoadingMore] = useState(false)
   const [error, setError] = useState<string | null>(
     loadFailed
@@ -98,6 +105,21 @@ export function RecadosList({
 
   return (
     <section aria-label="Conversas" className="flex min-w-0 flex-col gap-2.5">
+      {contexts.length > 1 ? (
+        <div role="group" aria-label="Mostrar" className="flex flex-wrap gap-2">
+          {[null, ...contexts].map((item) => (
+            <button
+              key={item ?? 'todas'}
+              type="button"
+              aria-pressed={context === item}
+              onClick={() => setContext(item)}
+              className={cn('sz-chip min-h-9', context === item && 'sz-chip-novo')}
+            >
+              {item ? CONTEXT_LABEL[item] : 'Todas'}
+            </button>
+          ))}
+        </div>
+      ) : null}
       {threads.length === 0 && !loadFailed ? (
         <div className="sz-card flex flex-col items-center gap-3 px-6 py-12 text-center">
           <Mail className="size-8 text-muted-foreground" aria-hidden />
@@ -108,7 +130,7 @@ export function RecadosList({
         </div>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-          {threads.map((thread) => {
+          {visible.map((thread) => {
             const selected = thread.id === selectedId
             const unread = thread.unread && !selected
             const context = CONTEXT_ICON[thread.contextType] ?? CONTEXT_ICON.general

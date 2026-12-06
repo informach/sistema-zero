@@ -23,6 +23,7 @@ import { type SubscriptionView, toSubscriptionView } from '../mappers/subscripti
 import { markPaymentNotCreated } from '../payment-creation-outcome'
 import { buildCyclePayment } from '../subscription/cycle-payment'
 import { ConfirmSubscriptionPeriodService } from '../subscription-recovery/confirm-subscription-period.service'
+import { CourseCreditFirstChargeGuard } from './course-credit-first-charge'
 import type { CreateSubscriptionCommand } from './create-subscription.command'
 import type { FirstChargeSetupService } from './first-charge-setup.service'
 import { PlanChangeCreditService } from './plan-change-credit.service'
@@ -60,6 +61,10 @@ export class CreateSubscriptionService {
       payments,
       subscriptions,
       gateway,
+    ),
+    private readonly courseCredits: CourseCreditFirstChargeGuard = new CourseCreditFirstChargeGuard(
+      payments,
+      undefined,
     ),
   ) {
     this.credits = new PlanChangeCreditService(payments, subscriptions, gateway)
@@ -198,6 +203,8 @@ export class CreateSubscriptionService {
     if (!birth) throw new SubscriptionDataIncompleteError('customer.birth')
     if (!command.card) throw new ValidationError('Dados do cartão são obrigatórios')
 
+    // Antes de qualquer efeito: a redução de um pedido da família só com o crédito do curso iniciado.
+    const courseCreditAuthority = await this.courseCredits.authorize(command)
     const credit = await this.credits.reserve(command)
     sideEffects.credit = credit
     if (credit && credit.state !== 'RESERVED') {
@@ -289,7 +296,9 @@ export class CreateSubscriptionService {
           billingAddress: customer.address,
           description: command.description,
         },
-        execution ? () => this.credits.assertExecuting(execution) : undefined,
+        execution
+          ? () => this.credits.assertExecuting(execution)
+          : (courseCreditAuthority ?? undefined),
       )
       if (sideEffects.credit)
         await this.credits.observe(

@@ -1,6 +1,7 @@
 /** Acceptance regressions converted from the 2026-10-14 review reproductions. */
 import { afterAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { LIVE_RECORDING_TERMS_VERSION } from '@sistemazero/core/live'
 import { eq } from 'drizzle-orm'
 import { LiveService } from '../../src/application/live/live.service'
 import { LiveWorkspaceService } from '../../src/application/live/live-workspace.service'
@@ -10,7 +11,10 @@ import { createDbConnection } from '../../src/infrastructure/persistence/drizzle
 import { DrizzleLiveRepository } from '../../src/infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveWorkspaceRepository } from '../../src/infrastructure/persistence/drizzle/live-workspace.repository'
 import { liveRecordingJobs } from '../../src/infrastructure/persistence/drizzle/schema'
+import { liveCurrentActorsFixture, liveReplayActor } from '../fakes/live-current-actors'
 import { InMemoryLiveCourses, InMemoryLiveRepository } from '../fakes/live-in-memory'
+import { liveParentActor, liveParentAuthorityFixture } from '../fakes/live-parent-authority'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 import { persistLiveCourse } from './live-course-rows'
 import { prepareTestDatabase } from './test-database'
 
@@ -31,11 +35,21 @@ async function fixture(repository: LiveRepository = new InMemoryLiveRepository()
   let now = new Date()
   const teacher = { id: randomUUID(), accountId: randomUUID(), name: 'Professora', staff: true }
   const child = { id: randomUUID(), accountId: randomUUID(), name: 'Criança', staff: false }
+  const parent = liveParentActor(child.accountId, randomUUID(), now)
   const live = new LiveService(
     repository,
     () => now,
     { assertOwnership: async () => ({ name: child.name }) },
-    { mediaReady: true, courses: liveCourses },
+    {
+      mediaReady: true,
+      courses: liveCourses,
+      currentActors: liveCurrentActorsFixture(() => now, new Map([[teacher.id, 'professor']])),
+      parentAuthority: liveParentAuthorityFixture(
+        () => now,
+        new Map([[parent.id, parent.sessionId!]]),
+        new Map([[parent.id, new Set([child.id])]]),
+      ),
+    },
   )
   const { course, lessons } = liveCourses.add({ lessons: 1 })
   const block = liveCourses.addStudioBlock(course.id, lessons[0]!.id)
@@ -48,14 +62,21 @@ async function fixture(repository: LiveRepository = new InMemoryLiveRepository()
     capacity: 8,
     accessDays: 30,
     teacherIds: [teacher.id],
+    recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
     schedule: [{ startsAt, endsAt }],
   })
   await live.updateCohort({ ...teacher, admin: true }, cohort.id, { status: 'open' })
-  await live.enroll(teacher, cohort.id, {
+  const enrollment = await live.enroll(teacher, cohort.id, {
     accountId: child.accountId,
     learnerId: child.id,
     learnerName: child.name,
   })
+  await live.decideRecordingConsent(parent, enrollment.id, {
+    granted: true,
+    termsVersion: LIVE_RECORDING_TERMS_VERSION,
+    policy: { purpose: 'cohort_replay', retentionDays: 30 },
+  })
+  await syntheticRecordingAdmission(repository, session!.occurrenceId, now)
   await live.control(teacher, session!.id, 1, { kind: 'start' })
   return {
     repository,
@@ -121,7 +142,9 @@ describe('Regression: lifecycle and replacement', () => {
       false,
       old.occurrenceId,
     )
-    await expect(f.live.recording(f.child, f.session.id, old.occurrenceId)).rejects.toThrow()
+    await expect(
+      f.live.recording(liveReplayActor(f.child, 'learner_profile'), f.session.id, old.occurrenceId),
+    ).rejects.toThrow()
   })
 })
 

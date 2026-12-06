@@ -10,6 +10,7 @@ import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import postgres from 'postgres'
+import { buildFamilyOrder } from '../../../funnel/src/server/family-order/build-order'
 import { CreateOfferService } from '../../src/application/create-offer/create-offer.service'
 import { FamilyPricingService } from '../../src/application/family-pricing/family-pricing.service'
 import { GetOfferService } from '../../src/application/get-offer/get-offer.service'
@@ -257,6 +258,160 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       coverage: noCoverage,
     }
   }
+
+  for (const extras of [2, 3]) {
+    test(`FAM51: cotação, escopo, claim e replay preservam ${extras} extras individuais`, async () => {
+      const base = await active('familia-completa-mensal-v2')
+      const extra = await active('perfil-extra-mensal-v2')
+      const command = {
+        ...selection(base.offerId),
+        items: [
+          { offerId: base.offerId, quantity: 1 },
+          { offerId: extra.offerId, quantity: extras },
+        ],
+      }
+      const quote = await repository.quote(command, now)
+      expect(quote.components).toHaveLength(1 + extras)
+      expect(quote.components.every((item) => item.quantity === 1)).toBe(true)
+      expect(new Set(quote.components.map((item) => item.componentId)).size).toBe(1 + extras)
+      expect(quote.snapshot.saleTotalCents).toBe(29700 + extras * 4990)
+      const scope = await repository.scope({
+        quoteId: command.quoteId,
+        checkoutContextId: command.checkoutContextId,
+      })
+      expect(scope.quoteId).toBe(command.quoteId)
+      const claim = {
+        quoteId: command.quoteId,
+        checkoutContextId: command.checkoutContextId,
+        orderId: randomUUID(),
+      }
+      const accepted = await claimEnabled(claim, now)
+      expect(accepted.quote).toEqual(quote)
+      expect(await claimEnabled(claim, new Date(now.getTime() + 3600000))).toEqual(accepted)
+      const built = buildFamilyOrder({
+        orderId: claim.orderId,
+        accountId: randomUUID(),
+        quote: accepted.quote,
+        acceptances: quote.components.map((item) => ({
+          componentId: item.componentId,
+          termsVersion: item.terms.version,
+          termsSha256: item.terms.sha256,
+          acceptedAt: now.toISOString(),
+        })),
+        libraryIds: {},
+        workshops: [],
+        courseCredit: null,
+        acceptedAt: now.toISOString(),
+      })
+      expect(
+        built.snapshot.components.flatMap((item) =>
+          item.delivery.kind === 'family_profile_extension'
+            ? [item.delivery.additionalProfiles]
+            : [],
+        ),
+      ).toEqual(Array(extras).fill(1))
+    })
+  }
+
+  test('FAM51: compartilhar revisão não permite trocar produto, oferta ou termos de uma extra', async () => {
+    const base = await active('familia-completa-mensal-v2')
+    const extra = await active('perfil-extra-mensal-v2')
+    const command = {
+      ...selection(base.offerId),
+      items: [
+        { offerId: base.offerId, quantity: 1 },
+        { offerId: extra.offerId, quantity: 2 },
+      ],
+    }
+    const quote = await repository.quote(command, now)
+    const component = quote.components.find((item) => item.offerId === extra.offerId)
+    if (!component) throw new Error('Extra ausente.')
+    for (const changed of [
+      { ...component, productId: base.productId },
+      { ...component, priceRevisionId: base.revision.id },
+      {
+        ...component,
+        terms: { ...component.terms, sha256: 'c'.repeat(64) },
+        renewal:
+          component.renewal.kind === 'automatic_cycle'
+            ? { ...component.renewal, terms: { ...component.terms, sha256: 'c'.repeat(64) } }
+            : component.renewal,
+      },
+    ]) {
+      await current()
+        .db.update(familyPricingQuotes)
+        .set({
+          document: {
+            ...quote,
+            components: quote.components.map((item) =>
+              item.componentId === changed.componentId ? changed : item,
+            ),
+          },
+        })
+        .where(eq(familyPricingQuotes.id, quote.snapshot.id))
+      expect(
+        await failureMessage(() =>
+          claimEnabled(
+            {
+              quoteId: command.quoteId,
+              checkoutContextId: command.checkoutContextId,
+              orderId: randomUUID(),
+            },
+            now,
+          ),
+        ),
+      ).toContain('Revisão comercial retirada')
+      const [row] = await current()
+        .db.select()
+        .from(familyPricingQuotes)
+        .where(eq(familyPricingQuotes.id, quote.snapshot.id))
+      expect(row?.claimedOrderId).toBeNull()
+    }
+  })
+
+  test('FAM51: duas extras coterminais congelam preço e arredondamento por criança', async () => {
+    const extra = await active('perfil-extra-mensal-v2')
+    const coverage = {
+      ...noCoverage,
+      admittedProfiles: 2,
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        includesDigitalCatalog: true,
+        base: {
+          licenseId: randomUUID(),
+          licenseVersion: 1,
+          pricingMode: 'subscription' as const,
+          periodStart: '2026-11-09T12:00:00.000Z',
+          periodEnd: '2026-12-09T12:00:00.000Z',
+          extraProfiles: 0,
+        },
+      },
+    }
+    const command = { ...selection(extra.offerId, 2), coverage }
+    const quote = await repository.quote(command, now)
+    expect(quote.components).toHaveLength(2)
+    expect(
+      quote.components.every(
+        (item) =>
+          item.quantity === 1 &&
+          item.coTerm?.proration.referenceCents === 4990 &&
+          item.coTerm.proration.chargedCents === 1663,
+      ),
+    ).toBe(true)
+    expect(quote.snapshot.saleTotalCents).toBe(3326)
+    const claim = {
+      quoteId: command.quoteId,
+      checkoutContextId: command.checkoutContextId,
+      orderId: randomUUID(),
+      coverage,
+    }
+    const accepted = await repository.claim(claim, () => now, true)
+    expect(accepted.quote).toEqual(quote)
+    expect(await repository.claim(claim, () => new Date(now.getTime() + 3600000), true)).toEqual(
+      accepted,
+    )
+  })
 
   test('rascunho é idempotente, provém da fonte e não publica hipótese sozinho', async () => {
     const item = await draftOffer()

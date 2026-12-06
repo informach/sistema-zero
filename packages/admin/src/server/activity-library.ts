@@ -1,8 +1,15 @@
 import 'server-only'
 import {
   ACTIVITY_MATERIAL_MAX_BYTES,
+  ActivityAuthoringActivitiesPageSchema,
+  type ActivityAuthoringCursor,
+  ActivityAuthoringLibrariesPageSchema,
+  ActivityAuthoringMaterialsPageSchema,
+  ActivityAuthoringQuerySchema,
+  ActivityLibraryActivitySummarySchema,
   ActivityMaterialRecordSchema,
   ActivityPublicationIssueSchema,
+  activityAuthoringCursor,
   ChangeActivityLibraryStateCommandSchema,
   CreateActivityDraftCommandSchema,
   CreateActivityLibraryCommandSchema,
@@ -119,7 +126,35 @@ const REVISION_MISSING = 'Não encontramos esta revisão.'
 
 // ── Bibliotecas ─────────────────────────────────────────────────────────────────────────────
 
-export const listActivityLibraries = () => gatewayFetch(`${BASE}/activity-libraries`)
+async function readAuthoringPage<T>(
+  request: Request,
+  path: string,
+  schema: z.ZodType<T>,
+  kind: ActivityAuthoringCursor['kind'],
+  libraryId: string | null = null,
+): Promise<Result> {
+  const parsed = ActivityAuthoringQuerySchema.safeParse(
+    Object.fromEntries(new URL(request.url).searchParams),
+  )
+  if (!parsed.success) return invalid('Página inválida. Abra a lista novamente.')
+  try {
+    activityAuthoringCursor(parsed.data, kind, libraryId)
+  } catch {
+    return invalid('Página inválida. Abra a lista novamente.')
+  }
+  const result = await gatewayFetch(path, { query: parsed.data, signal: request.signal })
+  if (result.status >= 400) return result
+  const page = schema.safeParse(result.body)
+  if (!page.success) return refused(502, 'UPSTREAM_ERROR', 'A lista voltou num formato inesperado.')
+  return { status: result.status, body: page.data }
+}
+export const listActivityLibraries = (request: Request) =>
+  readAuthoringPage(
+    request,
+    `${BASE}/activity-libraries`,
+    ActivityAuthoringLibrariesPageSchema,
+    'libraries',
+  )
 
 export function createActivityLibrary(body: unknown): Promise<Result> {
   const value = command(CreateActivityLibraryCommandSchema, body)
@@ -152,8 +187,40 @@ export const changeActivityLibraryState = (libraryId: string, body: unknown) =>
       gatewayFetch(`${BASE}/activity-libraries/${id}/state`, { method: 'POST', body: value }),
   )
 
-export const listLibraryActivities = (libraryId: string) =>
-  readById(libraryId, LIBRARY_MISSING, (id) => `${BASE}/activity-libraries/${id}/activities`)
+export async function listLibraryActivities(libraryId: string, request: Request): Promise<Result> {
+  const id = uuid(libraryId)
+  if (!id) return notFound(LIBRARY_MISSING)
+  const result = await readAuthoringPage(
+    request,
+    `${BASE}/activity-libraries/${id}/activities`,
+    ActivityAuthoringActivitiesPageSchema,
+    'activities',
+    id,
+  )
+  if (result.status >= 400) return result
+  const page = ActivityAuthoringActivitiesPageSchema.parse(result.body)
+  if (
+    page.items.some((item) => item.libraryId.toLowerCase() !== id.toLowerCase()) ||
+    (page.nextCursor && page.nextCursor.libraryId?.toLowerCase() !== id.toLowerCase())
+  )
+    return refused(502, 'UPSTREAM_ERROR', 'A lista voltou para outra biblioteca.')
+  return result
+}
+export async function getLibraryActivity(libraryId: string, activityId: string): Promise<Result> {
+  const library = uuid(libraryId),
+    activity = uuid(activityId)
+  if (!library || !activity) return notFound(ACTIVITY_MISSING)
+  const result = await gatewayFetch(`${BASE}/activity-libraries/${library}/activities/${activity}`)
+  if (result.status >= 400) return result
+  const parsed = ActivityLibraryActivitySummarySchema.safeParse(result.body)
+  if (
+    !parsed.success ||
+    parsed.data.libraryId.toLowerCase() !== library.toLowerCase() ||
+    parsed.data.activityId.toLowerCase() !== activity.toLowerCase()
+  )
+    return refused(502, 'UPSTREAM_ERROR', 'A atividade voltou num formato inesperado.')
+  return { status: result.status, body: parsed.data }
+}
 
 // ── Materiais ───────────────────────────────────────────────────────────────────────────────
 
@@ -161,7 +228,13 @@ export const listLibraryActivities = (libraryId: string) =>
 export const activityMaterialKey = (sha256: string) => `activity-materials/${sha256}`
 const UPLOAD_SECONDS = 3_600
 
-export const listActivityMaterials = () => gatewayFetch(`${BASE}/activity-materials`)
+export const listActivityMaterials = (request: Request) =>
+  readAuthoringPage(
+    request,
+    `${BASE}/activity-materials`,
+    ActivityAuthoringMaterialsPageSchema,
+    'materials',
+  )
 
 /**
  * Reserva o material (com a licença) e devolve o PUT assinado com tipo, tamanho e SHA-256 presos
@@ -321,6 +394,10 @@ export const recordEditorialReview = (previewId: string, body: unknown) =>
 
 export const listActivityRevisions = (activityId: string) =>
   readById(activityId, ACTIVITY_MISSING, (id) => `${BASE}/library-activities/${id}/revisions`)
+
+/** Medição agregada do Jogo de Treino (sem perfil): só leitura da equipe. */
+export const getActivityMeasurements = (activityId: string) =>
+  readById(activityId, ACTIVITY_MISSING, (id) => `${BASE}/library-activities/${id}/measurements`)
 
 export const withdrawActivityRevision = (revisionId: string, body: unknown) =>
   withPathId(

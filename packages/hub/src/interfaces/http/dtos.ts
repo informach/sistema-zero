@@ -447,20 +447,6 @@ export const ReactBody = t.Object({ emoji: t.String({ minLength: 1, maxLength: 1
 /** DELETE de reação: emoji vai no path (o cliente faz encodeURIComponent). */
 export const EmojiParams = t.Object({ id: UUID, emoji: t.String({ minLength: 1, maxLength: 64 }) })
 
-// ── Webhooks (entrada via gateway) ───────────────────────────────────────────
-/**
- * Concessão/revogação de acesso (funil/members → gateway → hub): invalida o
- * micro-cache de acesso a cursos do usuário. Só o `userId` importa aqui; demais
- * campos do payload são ignorados (contrato tolerante).
- */
-export const GrantWebhookBody = t.Object(
-  {
-    userId: UUID,
-    event: t.Optional(t.String({ maxLength: 100 })),
-  },
-  { additionalProperties: true },
-)
-
 // ── Anexos ───────────────────────────────────────────────────────────────────
 const ATTACHMENT_KIND = t.Union([
   t.Literal('image'),

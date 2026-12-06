@@ -29,6 +29,8 @@ import {
 import { ErrorNote, IssueList } from './activity-fields'
 import { DraftContentEditor } from './draft-content-editor'
 import { EditorialReviewPanel } from './editorial-review-panel'
+import { MeasurementsPanel, measurementLabels } from './measurements-panel'
+import { PageContinuation, type PageContinuationProps } from './page-continuation'
 import { RevisionsPanel } from './revisions-panel'
 
 type Loaded = {
@@ -54,6 +56,7 @@ export function DraftWorkspace({
   draftId,
   library,
   materials,
+  materialContinuation,
   canWrite,
   userId,
   onBack,
@@ -61,6 +64,7 @@ export function DraftWorkspace({
 }: {
   draftId: string
   library: ActivityLibraryView
+  materialContinuation?: PageContinuationProps
   materials: readonly ActivityMaterialRecord[]
   canWrite: boolean
   userId: string
@@ -297,6 +301,15 @@ export function DraftWorkspace({
       ) : null}
       <ErrorNote message={failure?.message ?? null} issues={failure?.issues} />
 
+      {materialContinuation ? (
+        <section aria-label="Materiais disponíveis para o rascunho" className="space-y-2">
+          <p className="text-sm text-muted-foreground">
+            Os seletores usam os materiais já carregados. As referências escolhidas permanecem no
+            rascunho.
+          </p>
+          <PageContinuation {...materialContinuation} />
+        </section>
+      ) : null}
       <DraftContentEditor
         key={editorKey}
         content={content}
@@ -396,6 +409,13 @@ export function DraftWorkspace({
           void load()
         }}
       />
+
+      {loaded.revisions.length > 0 ? (
+        <MeasurementsPanel
+          activityId={loaded.draft.activityId}
+          labels={measurementLabels(loaded.draft.content.variants)}
+        />
+      ) : null}
     </div>
   )
 }

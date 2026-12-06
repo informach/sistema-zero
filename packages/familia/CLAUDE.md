@@ -36,6 +36,373 @@ Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção
   provas `bilhete`, `minha-familia-escola`, `escola-do-filho` e `familia-so-escola` (`*-browser.mjs`,
   passo "Família com escola" do CI).
 
+## Oficinas: o ingresso avulso (proposta Família, Etapa 4, 05/12/2026)
+
+- **Vitrine** (`components/familia/parents/workshop-offers.tsx`): em `/minha-familia/oficinas`, só
+  na sessão regular própria (`isOwnCheckoutSession`), "Turmas abertas" lê `offers` do catálogo dos
+  pais (`/api/familia/live/enrollments`): encontros no fuso da turma, modalidade, preço por
+  encontro e total, e "Comprar o ingresso" (`ingressoDeOficinaHref` → `/conta/oficina?turma=`).
+  Turma cheia fica sem o botão. Sem turma à venda, nada aparece.
+- **Compra** (`app/(app)/conta/oficina/page.tsx` + `WorkshopPurchaseClient`): mesma régua do
+  `/conta/biblioteca` (`readOwnCheckout`, `FamilySubscribeSetup`, `?pedido=` retoma). A família
+  escolhe a criança (diretório da família do member-shell) e "Reservar a vaga" faz a cotação: a
+  vaga fica guardada para aquela criança (o resumo diz até quando). Cada criança tem a própria
+  operação; voltar a ela devolve a MESMA reserva. O texto do ingresso aparece inteiro, com
+  "Li e aceito o ingresso."; reserva vencida no envio é refeita com operação nova e a tela pede
+  para conferir. Pix ou cartão (`tokenize` sem `reuse`). O acompanhamento é o `OrderProgress`
+  com `kind="workshop"` ("Vaga confirmada", "Ver as oficinas").
+- **Envio:** `useCheckoutOrder` aceita `orderPath` (o ingresso pede em
+  `/api/familia/conta/oficinas/pedido`); o estado continua `/api/familia/conta/assinatura/estado`.
+- **BFF:** `POST /api/familia/conta/oficinas/{cotacao,pedido}` (`workshopQuote`/`workshopOrder` de
+  `createFamilySubscribeRoutes`) → `/funnel/internal/family-account/workshop-quote|workshop-order`,
+  com as recusas da assinatura e os corpos estritos do Core (preço, encontros e e-mail nunca vêm do
+  navegador).
+- Testes: `tests/workshop-purchase.test.tsx` e o bloco do ingresso em `tests/family-subscribe.test.ts`.
+
+## Oficinas: a turma exclusiva (proposta Família, Etapa 4, decisão preservada 9, 05/12/2026)
+
+- **Comprar:** na vitrine, turma com preço de grupo e nenhum lugar tomado mostra "Turma inteira
+  para até N crianças" (`turmaInteiraHref` → `/conta/oficina?turma=&inteira=1`).
+  `WorkshopGroupPurchaseClient`: "Reservar a turma inteira" (cotação, sem criança), resumo com a
+  lotação e o preço do grupo, o texto inteiro, "Li e aceito a compra da turma.", Pix ou cartão.
+  `OrderProgress kind="workshop-group"` ("Turma confirmada", convidar em Minha família ›
+  Oficinas). BFF `POST /api/familia/conta/oficinas/turma/{cotacao,pedido}` →
+  `workshop-group-quote|workshop-group-order`.
+- **Os lugares** (`components/familia/parents/workshop-groups.tsx`, em `/minha-familia/oficinas`,
+  sessão regular própria): `GET /api/familia/live/groups`; cada lugar com "Lugar livre", "Convite
+  enviado, vale até…" ou "Criança confirmada" (sem nome). "Gerar convite" mostra o link UMA vez
+  (`conviteDeOficinaHref`: o convite vai no FRAGMENTO, nunca ao servidor); "Liberar o lugar" pede
+  confirmação e avisa que não há devolução. Depois do início, sem ações.
+- **O convite** (`/convite/oficina`, `GroupInvitationClient`): lê o fragmento e o tira da barra,
+  `invitations/preview` (a oficina e os encontros, sem quem comprou), a família escolhe a própria
+  criança (diretório da família; turma adulta = a própria conta) e `invitations/accept`. Convite
+  usado, vencido ou trocado: "Este convite não vale mais…".
+- A política do member-shell (`live-route-policy.ts`, escopo `parent`) libera `GET groups`,
+  `POST groups/:id/slots/:slot/(invite|release)` e `POST invitations/(preview|accept)`.
+- Testes: `tests/workshop-group.test.tsx` (o URL do happy-dom é fixado só no teste do convite e
+  devolvido depois) e o bloco da turma exclusiva em `tests/family-subscribe.test.ts`.
+
+## Oficinas: autorização da gravação (proposta Família, Etapa 4, 05/12/2026)
+
+`/minha-familia/oficinas` monta o catálogo de oficinas do responsável (member-shell) com
+`skin="adult"` e o cartão `LiveRecordingConsents`: a família autoriza ou retira a gravação assento
+por assento, pelo BFF `/api/familia/live/[...path]` (já existente). Corrige também dois restos
+da mudança do 1.6: o catálogo pedia `/api/parents/live/enrollments` (rota que só existia no Kids)
+e era montado com a pele do Kids.
+
+## Estúdio com o OpenRouter na Conta (proposta Família #32, 05/12/2026)
+
+O cartão da conexão do Estúdio com a conta OpenRouter da família veio da Conta dos pais do Kids
+(`components/familia/account/studio-openrouter-card.tsx`, em `/conta`, só a conta adulta própria).
+Rotas `api/familia/openrouter/{,connect,callback}` sobre `createStudioOpenRouterRoutes`; o shell do
+Família passa `studioOpenRouterPaths` (o OAuth volta em `/api/familia/openrouter/callback` e leva a
+`/conta?openrouter=connected|failed`). Testes: `tests/studio-openrouter-card.test.tsx` e o caso do
+Família em `member-shell/tests/studio-openrouter.test.ts`.
+
+## Bolsas e recados vindos do Kids (proposta Família #32, 05/12/2026)
+
+- **Bolsas da família** em Conta › Compras (`components/familia/account/family-scholarships.tsx`,
+  só a sessão regular própria): percorre as famílias gerenciáveis (`/api/familia/familias/criacao`)
+  e lê `/api/familia/familias/<id>/bolsas` (`createFamilyScholarshipsRoute`); os nomes vêm do
+  diretório da família. Sem bolsa, nada aparece; nunca mostra o motivo; o fim da bolsa não apaga
+  projetos nem outras compras. Teste: `tests/family-scholarships-familia.test.tsx`.
+- **Recados por contexto** (`/recados`): com mais de um tipo de conversa carregado, os botões
+  "Todas", "Dúvida na aula", "Oficina ao vivo"… filtram a lista. As dúvidas dos cursos para pais são
+  conversas da própria conta e abrem em `/recados/<id>` (o Kids manda `/pais/ajuda/duvidas/<id>`
+  para cá). Teste: `tests/recados-context-filter.test.tsx`.
+- **Planos antigos do Kids:** não foram portados. A proposta tem um pacote só (`/conta/assinar`);
+  quem tem um plano antigo vê e cancela a assinatura em Conta › Compras.
+
+## Convite de outro responsável no Família (proposta Família #32, 05/12/2026)
+
+- **O link** (`guardianInvitationLink` do member-shell) agora aponta para a origem DESTE app: o
+  painel de responsáveis (`guardian-management-panel.tsx`) usa `window.location.origin`, não mais a
+  origem do Kids.
+- **Entrada pública** `/convite/responsavel` (grupo `(auth)`, `GuardianInvitationEntry`): guarda o
+  segredo do fragmento só na aba (`captureGuardianInvitation`, até 1 h), tira o fragmento da barra
+  e oferece "Continuar com a minha conta" (`/login?next=`) e "Criar a minha conta"
+  (`/criar-conta?next=`, o cadastro de adulto do Família). Nenhum dos dois aceita nada.
+- **Aceite** `/minha-familia/responsaveis/convite` (`GuardianInvitationAcceptCard`, portado do
+  Kids): prévia (quem convidou, a criança, as permissões, o prazo), a confirmação explícita e o
+  aceite; no fim, o convite é esquecido e "Ver meu acesso" leva aos responsáveis. O retorno do
+  login aceita esse caminho (`GUARDIAN_INVITATION_ACCEPT` em `lib/login-next.ts` e
+  `loginReturnPaths` do proxy), sem parâmetros.
+- **BFF:** `POST /api/familia/guardian-invitations/{preview,accept}` (`guardianManagement`).
+- Testes: `tests/guardian-invitation-familia.test.tsx` e o retorno em `tests/account-signup.test.ts`.
+
+## Cursos para pais no Família (proposta Família #32, 05/12/2026)
+
+Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sessão adulta própria.
+- **Aprender:** a página lê também `listParentCatalog()` e `listParentCourses()` (os dois com
+  `audience=kids&learner=parents`). `learnCoursesOf(..., {forParents: true})` junta progresso e
+  "continuar"; `withParentCourses` os põe depois da vitrine adulta sem repetir. Ficam FORA das
+  trilhas 2D/3D (`trackCourses`) e formam a prateleira "Para pais" (`parentShelf`), depois das
+  trilhas editoriais. A busca e "Todos os cursos" incluem os dois. Fontes adulta e parental têm disponibilidade separada. Falha é explícita com repetição;
+  a fonte disponível continua visível. Vazio só quando ambas foram conferidas. Progresso e
+  retomada usam o ID imutável, não o slug.
+- **Curso e aula:** `courseReads` (`server/course-reads.ts`, sobre `createCourseReads` de
+  `course-reads-factory.ts`) lê a vitrine adulta primeiro. Só no 404, e só se o slug estiver no
+  catálogo dos pais (200), relê com `{parents: true}` (sem `?audience=adult`). Catálogo fora =
+  indisponibilidade; nunca transformar desconhecimento em 404 ou oferta de compra. A checagem pelo catálogo impede a prévia da equipe de abrir pelo Família um curso
+  Kids das crianças. Quem decide acesso continua sendo o Members. Com `parents`, a volta é
+  "Aprender" e o rótulo é `PARENTS_COURSE_KICKER` ("Curso para pais", em `courseKicker`).
+- **Cadeado:** `/pacote?curso=` acha o curso também no catálogo dos pais.
+- **Venda do curso para pais aqui (05/12/2026):** o cadeado (`/pacote?curso=`) de um curso do
+  catálogo dos pais com `salesOfferRef` lê a oferta (`getSaleOfferReadonly(ref, 'kids')`: o produto
+  é do Kids) e mostra "Só este curso" com o `CommercePurchaseButton` (origem `offer`, lugar
+  `curso-fechado`, depois "Começar o curso" em `/cursos/<slug>`). O shell do Família liga
+  `parentCourseSales`: a rota `/api/commerce` aceita ESSA oferta no público `kids` com a conta
+  adulta própria (conferida no catálogo dos pais a cada pedido). Sem oferta à venda, só o pacote.
+  ⚠️ A compra pendente desse curso não aparece em `/api/commerce/pending` do Família (a lista é do
+  público adulto). Testes: `tests/package-lock-parent-course.test.tsx` e o bloco "curso para pais
+  vendido no Família" de `member-shell/tests/commerce-routes.test.ts`.
+- **Ficam no Kids até o corte:** os links dos e-mails de lembrete e `/pais/certificados`. O mapa
+  de redirecionamentos vem com o corte do ramo dos pais.
+- Testes: `tests/course-reads.test.ts` e o bloco "os cursos para pais no Aprender" de
+  `tests/learn-shelves.test.tsx`.
+
+## Bibliotecas: a promessa do treino organizado (Jogo de Treino, 05/12/2026)
+
+`LIBRARY_PROMISE` (`components/familia/learn/libraries/library-promise.ts`) entra no `lead` da aba
+Bibliotecas: "Um treino organizado: a criança treina os conceitos da BNCC criando o jogo e jogando
+o que criou." ⚠️ Nada de "aprende mais/melhor" nas bibliotecas antes da comparação justa (estudo de
+04/12/2026, seções 6 e 9): `tests/library-promise.test.ts` varre a copy das bibliotecas no
+Família, no Kids e no player do member-shell com `UNSUPPORTED_LEARNING_CLAIM`.
+
+## Estúdio da variante no "Experimentar como adulto" (Jogo de Treino, 05/12/2026)
+
+O `DemoClient` passa `studio={demo.content.studio}` ao `ActivityStudioEditor`: o adulto experimenta
+com a mesma paleta, as mesmas extensões e o mesmo montador que a criança recebe. Regras e
+armadilhas: `member-shell/CLAUDE.md` e `core/CLAUDE.md` (`allowExtensions` restringe).
+
+## Biblioteca avulsa pela conta: a vitrine e `/conta/biblioteca` (proposta Família, 05/12/2026)
+
+"Avulsos para não assinantes." Na aba Bibliotecas de atividades, depois das bibliotecas da
+criança, `LibraryOffers` (`components/familia/learn/libraries/library-offers.tsx`, só na sessão
+regular própria, `isOwnCheckoutSession` de `server/own-checkout.ts`) lê a vitrine da conta: um
+cartão por biblioteca com um link por condição à venda (`bibliotecaAvulsaHref` →
+`/conta/biblioteca?biblioteca=&slug=&plano=`). Assinante com o catálogo inteiro vê só "Incluído na
+sua assinatura". A busca e o botão "Ver mais bibliotecas" percorrem páginas limitadas, sem teto
+global nem fetch-all. Erro (inclusive venda fechada, `FAMILY_COMMERCE_ENABLED`) aparece com
+repetição explícita; não vira catálogo vazio. Página vazia com continuação mantém o botão.
+Viewer/SID original, busca e instância de leitura isolam páginas e ACKs tardios.
+- **Página** (`app/(app)/conta/biblioteca/page.tsx`): mesma régua de quem compra do `/conta/assinar`
+  (`readOwnCheckout`, que também preenche nome e telefone), `readLibraryPurchase` (UUID, slug pelo
+  `ActivityLibrarySlugSchema`, `mensal|anual`; fora disso, "Escolha a biblioteca"), `?pedido=` retoma
+  e `FamilySubscribeSetup` antes da primeira compra (a frase agora diz "Antes de comprar").
+- **Tela** (`LibraryPurchaseClient`): cotação da escolha, resumo com a garantia, quem paga, Pix ou
+  cartão, "Li e aceito os termos da compra" e "Comprar e pagar R$ X". A recusa da cotação ("Incluído
+  na sua assinatura.", "Esta biblioteca não está à venda nesta condição.") troca o formulário pela
+  frase, "Tentar de novo" e "Voltar às bibliotecas". O pedido vai à MESMA porta da assinatura
+  (`/api/familia/conta/assinatura/pedido|estado`) com `courseCredit: null`; `OrderStatus` com
+  `kind="library"` diz "Biblioteca liberada" e leva às bibliotecas.
+- **Sem duplicar o pagamento:** `components/familia/account/subscribe/checkout.tsx` tem as peças
+  comuns às duas compras (`Section`, `Choice`, `PayerSection`, `PaymentSection`, `TermsAcceptance`,
+  `useEfiCard`, `useCheckoutOrder` com a repetição pela MESMA chave e `OrderProgress`). O
+  `SubscribeClient` só guarda o que é da assinatura (condição, extras, crédito do curso). Nas regras,
+  `acceptancesOf`/`termsDocuments`/`guaranteeText` recebem `CheckoutTerms` (`libraryTerms` adapta a
+  cotação da biblioteca) e `phaseCopy(kind, fase)` substitui o `PHASE_COPY` exportado.
+- **BFF**: `POST /api/familia/conta/bibliotecas/{vitrine,cotacao}` (`libraryOffers`/`libraryQuote`
+  de `createFamilySubscribeRoutes`) → Gateway `/funnel/internal/family-account/library-offers|
+  library-quote`, com as mesmas recusas da assinatura (401, 403, 409 `SESSION_CHANGED`, corpo estrito
+  `{limit?, q?, after?}` e `{libraryId, slug, plano}`, resposta conferida pelo Core). A página
+  é 20 por padrão, até 50; o cursor da conta está vinculado à conta, família e busca atuais.
+- Testes: `tests/library-purchase.test.tsx` (regras, vitrine e compra) e o bloco "biblioteca
+  avulsa" de `tests/family-subscribe.test.ts`; `tests/library-offers-pagination.test.ts` isola a
+  fixture de UI que alcança 103 bibliotecas, preserva as duas condições e recusa ACK de outra vida.
+
+## Bibliotecas: a ficha da atividade (Etapa 3, 05/12/2026)
+
+- **Catálogo** (`LibrariesClient`): com ficha, a atividade mostra "Nível 2 · referência BNCC: 2º
+  ano" (`activityLevelsLabel`/`activityLevelsReference` do Core).
+- **Guia** (`GuideContent`): o bloco "Ficha da atividade" (nível com a referência BNCC, "Idade
+  sugerida: 5 a 7 anos" com "Idade é sugestão: o nível não trava nada, a criança pode avançar ou
+  voltar." e as áreas com a disciplina e a principal marcada) e as referências separadas em
+  "Praticado ao jogar", "Exercitado ao construir" e "Referências" (sem `practice`). Sem ficha, nada
+  disso aparece.
+- Testes: `tests/activity-libraries.test.tsx`.
+
+
+## Aprender › Bibliotecas de atividades (proposta Família, Etapa 3, 05/12/2026)
+
+"Em cada biblioteca incluída ou comprada: escolher o filho com direito, consultar o catálogo e
+sugerir uma atividade sem entrar na conta da criança." `/aprender/bibliotecas`
+(`FAMILIA_ROUTES.bibliotecas`), segunda aba de Aprender (`LearnTabs`: "Cursos e trilhas" |
+"Bibliotecas de atividades"; as abas de página agora são o `PageTabs` genérico, que o
+`CriarTabs` também usa).
+- **Página** (`app/(app)/aprender/bibliotecas/page.tsx`, servidor): só `canViewParentArea`; as
+  crianças vêm do diretório da guarda (`readParentLearnerDirectory`, o mesmo mapeamento da página
+  de duplas); `?crianca=` é só navegação (`chosenLibraryChild`: perfil fora da lista = a
+  primeira). Diretório fora = alerta com "Tentar novamente"; sem criança = "Cadastrar uma criança".
+- **Tela** (`components/familia/learn/libraries/`): `LibrariesClient` (escolha da criança por
+  links com `aria-current`, bibliotecas e atividades pelo `useCataloguePage` do member-shell com o
+  `GuardianCataloguePageSchema`, "Guia de mediação" inline e "Sugerir para <nome>", lista
+  "Sugestões para <nome>" com andamento, autoria e "Retirar sugestão"); `GuidePanel`/`GuideContent`
+  (lido só quando aberto: objetivo, versões para casa com formato, ferramenta, minutos e aparelhos,
+  como acompanhar, o que mostra que foi feito, referências); `libraryFetch` (resposta conferida
+  pelo contrato do Core; recusa vira a frase de `libraryErrorMessage`). Sem biblioteca liberada:
+  explica pacote e avulso e leva a `/pacote`.
+- **Sugerir manda `variantId` ausente (= `null`)**: a criança escolhe a versão no Kids. A
+  sugestão não concede licença, não começa tentativa e não é tarefa obrigatória (a tela diz).
+- **Regras puras** em `lib/activity-libraries.ts`; rótulos de ferramenta, aparelho e formato
+  vêm do Core (`ACTIVITY_*_LABELS`).
+- **BFF**: atalhos em `app/api/familia/children/[id]/bibliotecas/**` sobre
+  `guardianLibraries` (`server/activity-player.ts`, `createGuardianLibraryRoutes` do member-shell):
+  `GET …/bibliotecas` (`?libraryId=` para as atividades), `GET
+  …/bibliotecas/<biblioteca>/atividades/<atividade>/guia`, `GET|POST …/bibliotecas/sugestoes` e
+  `POST …/bibliotecas/sugestoes/<sugestão>/retirar`.
+- **"Experimentar como adulto"** (`FAMILIA_ROUTES.experimentar`,
+  `/aprender/bibliotecas/experimentar?crianca=&revisao=[&variante=]`, link `demoHref` em cada
+  atividade): a página (servidor) só aceita criança do diretório da guarda e UUIDs (`uuidParam`);
+  `DemoClient` (`components/familia/learn/libraries/demo-client.tsx`, `viewerId` da sessão que
+  abriu a página, como nas bibliotecas) abre a demonstração do ADULTO pelo BFF e mostra as etapas
+  (as instruções de cada etapa são BAIXADAS por fetch com a conta, `materialFileName`): construir no Estúdio real (`ActivityStudioEditor` do
+  member-shell, salvando na conta do adulto), jogar a última revisão salva e a reflexão só como
+  explicação. Sem conferir, jogada registrada, concluir nem progresso: a tela diz que nada conta
+  como trabalho da criança. Atalhos `api/familia/children/[id]/bibliotecas/demonstracoes/**`
+  (`demoOpen`, `demo`, `demoProject`, `demoMaterial`); `guardianLibraries` recebe o
+  `privateActivityStorage` (o MESMO `R2_PRIVATE_BUCKET` do Kids).
+- A oferta avulsa está na própria aba (seção abaixo).
+- Testes: `tests/activity-libraries.test.tsx` (regras, guia e a tela com fetch falso) e
+  `tests/demo-client.test.tsx` (a demonstração, com o Estúdio em dublê).
+
+
+## O cadeado que mostra valor: `/pacote` e "Mural do meu curso" (proposta Família, 04/12/2026)
+
+"Cadeado só aparece para recurso realmente não adquirido"; "Para o comprador avulso, o cadeado
+apresenta o pacote e o crédito elegível"; "Um botão para a assinatura e outro para voltar ao
+curso. Cancelamento pela conta, dito ali mesmo."
+- **Todo cadeado leva a `/pacote`** (mesma aba; `lib/package-lock.ts`): curso fechado
+  (`lockedCourseLink(course)` → `?curso=<slug>`, nos cartões de Aprender, trilha e etapa da
+  Jornada), ferramenta fechada pelo plano (`ToolNotice` → `?ferramenta=<chave>`), Mural de
+  visitante (`ReadOnlyNote` → `?de=mural`), Comunidade fechada (`?de=comunidade`) e Compras com a
+  antiga Comunidade adulta encerrada (`/pacote`). Saiu do Família toda a oferta antiga da
+  Comunidade dos Criadores (`comunidadeAdultoContinuarUrl`; o Kids ainda usa até o corte do ramo
+  dos pais). A origem é lida com lista fechada (`readPackageLockOrigin`); o resto vira o geral.
+- **Página** (`app/(app)/pacote/page.tsx`): curso que a conta já tem → `/cursos/<slug>`;
+  ferramenta que já abre → Ferramentas; Mural aberto → Mural (o acesso é do Members e do hub,
+  nunca da URL). Mostra o MESMO quadro das portas do funil (`FAMILY_PACKAGE_BOARD_TEXT`, que subiu
+  do funil para o Core), "Assinar o pacote" (`/conta/assinar`), a volta (`courseBackLink`: o curso
+  avulso, a lista ou Aprender), o cancelamento pela conta, a oferta só do curso quando ele tem
+  página de venda (externa) e, se for o caso, o atalho "Mural do meu curso".
+- **Crédito:** a linha aparece quando a conta tem curso avulso com acesso valendo
+  (`readOwnCourseCredits` → `course-credits` do funil, leitura de Server Component). Diz "pode
+  virar desconto" e nunca um valor: o valor e a elegibilidade são da cotação em `/conta/assinar`.
+- **"Mural do meu curso":** criação livre fechada pelo plano + curso `direct-purchase` + Mural com
+  `canInteract` no hub (`muralOpen`). Aparece no `/pacote` e no atalho de Criar jogos ›
+  Ferramentas, sem liberar o resto de Criar e sem mandar à assinatura.
+- **Compra redundante:** assinante tem o catálogo inteiro (os cursos não chegam fechados) e o
+  Catalog recusa cotar o que já está incluído (`FAMILY_INCLUDED_IN_SUBSCRIPTION`).
+- Testes: `tests/package-lock.test.tsx`, `continuity`, `tool-lock`, `mural-visitor`.
+
+## Das portas à conta: login com retorno e "Criar a conta" (proposta Família, 04/12/2026)
+
+As portas do funil levam a `/conta/assinar?plano=&porta=`. Família: "e-mail e senha, ou e-mail e
+código de uso único".
+- **Retorno:** o `proxy.ts` declara `loginReturnPaths: ['/conta/assinar']` (opção nova do
+  `createMemberProxy`): sem sessão, vai a `/login?next=<caminho e consulta>`. Quem lê o `next` é
+  `safeLoginNext` (`lib/login-next.ts`): só `/conta/assinar`, remontado com `plano`
+  (mensal|anual) e `porta` (pais|kids) conhecidos; outra origem, `//`, `\`, outro caminho ou
+  texto longo = `null` (sem redirecionamento aberto). O resto do login continua indo ao Início.
+- **Depois de entrar** (senha, código ou conta nova): `afterLoginHref(next)` =
+  `/boas-vindas?next=…`. As boas-vindas mandam direto ao retorno quem já tem apelido (ou com o
+  Auth fora, como o layout); quem não tem escolhe e o `returnTo` vence o destino da resposta.
+- **Criar a conta** (`(auth)/criar-conta`, pública, `noindex`; o login mostra "Ainda não tem
+  conta? Criar a conta" só quando há retorno): nome, sobrenome, e-mail e senha (a régua dos 10
+  caracteres do Entrar). `POST /api/auth/criar-conta` (`server/account-signup.ts`, fábrica
+  testável; composta em `account-signup-routes.ts`): suporte 403, sessão já aberta 409, corpo
+  estrito (≤ 4 KiB) → `POST /auth/register` (o cadastro público do Auth, `source: 'familia'`) →
+  encerra a sessão do cadastro (ela não é a do Família: o cadastro não recebe `app`) → entra pelo
+  login do Família (`loginRequest`, com `app: 'familia'`, a sessão regular) → grava os cookies
+  (`replaceSessionLogin`, agora exportado em `@sistemazero/member-shell/routes/session-login`).
+  E-mail em uso 409 (manda entrar, inclusive pelo código), senha fora da política 400 (a frase do
+  Auth só quando é a régua conhecida), 429, Auth fora 503; conta criada sem conseguir entrar = 503
+  `ACCOUNT_CREATED` com o botão Entrar. Criar a conta não assina, não aceita convite e não vincula
+  criança.
+- Testes: `tests/account-signup.test.ts` (retorno e cadastro) e, no member-shell,
+  `tests/proxy-login-return.test.ts`.
+- ⚠️ A atribuição da porta (`porta=`) ainda não é gravada no pedido.
+
+## Assinar o pacote pela conta: `/conta/assinar` (proposta Família, 04/12/2026)
+
+"Um único pacote, vendido por duas portas": as portas do funil (`/familia` e `/kids/familia`)
+levam a `/conta/assinar?plano=mensal|anual&porta=pais|kids`. A porta não muda a tela nem o preço
+(o preço é sempre o da cotação do Catalog); `?pedido=<id>` retoma o acompanhamento.
+- **Página** (`app/(app)/conta/assinar/page.tsx`): só a sessão regular própria (suporte, perfil e
+  Kids veem o recado "A assinatura é feita na conta do próprio adulto"); o nome e o telefone da
+  conta (`getMeReadonly`) preenchem quem paga.
+- **Tela** (`components/familia/account/subscribe/`): `SubscribeClient` (condição, crianças
+  extras até o máximo do `FAMILY_PACKAGE_BOARD`, resumo da cotação com a garantia da cotação,
+  crédito do curso avulso, quem paga, Pix ou cartão, aceite dos termos) e `OrderStatus` (fase do
+  pedido, Pix com QR Code e copia e cola, valores com o crédito, cada parte com o período). Cotação
+  nova a cada mudança de condição ou de extras; cotação vencida é refeita antes do envio e a tela
+  pede para conferir de novo. O cartão é tokenizado na Efí no navegador (`tokenizeEfiCard`, `reuse`
+  quando há parte recorrente; configuração em `/api/payments/my/card-config`) e os campos são
+  limpos logo depois; número e CVV nunca vão ao BFF. O pedido feito vai para a URL
+  (`history.replaceState`) e a tela consulta o estado a cada 5 s enquanto a fase anda sozinha
+  (Pix, em andamento, liberando).
+- **Sem resposta do pedido** (rede, 5xx, 429): o corpo fica SÓ na memória da página e "Conferir o
+  pedido" reenvia o MESMO corpo com a MESMA chave (o funil retoma o pedido, nunca cobra duas
+  vezes). "Mudar o pedido" descarta esse corpo; um pedido já feito recusa o novo pelo pedido aberto.
+  Recarregar a página perde o corpo (o token do cartão nunca é guardado).
+- **Regras puras** em `lib/family-subscribe.ts`: `readSubscribePlan`, `readOrderId`,
+  `payerIssues`/`toPayer` (CPF, telefone com DDD, nascimento no passado, CEP de 8 números, UF),
+  `firstChargeCents` (crédito só sem recusa), `acceptancesOf` (aceite por componente com versão e
+  hash), `termsDocuments`, `orderPhase` (conferência > fim > recusa > Pix > andamento),
+  `keepsPolling`, `subscribeErrorMessage`, `isUncertainFailure`.
+- **BFF** (`server/family-subscribe.ts`, composto em `family-subscribe-routes.ts`):
+  `POST /api/familia/conta/assinatura/{cotacao,pedido,estado}` → Gateway
+  `/funnel/internal/family-account/subscribe-quote|subscribe-order|subscribe-status` (o pedido com
+  prazo de 50 s; o Gateway espera 45 s). Recusas: 401 sem sessão, 403 suporte/perfil/Kids/sem SID,
+  409 `SESSION_CHANGED` sem `x-sz-viewer` da sessão (também na cotação e no estado), corpo estrito
+  pelos contratos do Core (e-mail do pagador e número do cartão não passam), resposta conferida
+  pelo Core (divergente = 503). As recusas do funil chegam com a frase dele quando é curta e sem cara
+  de erro técnico; o 503 do pedido diz para conferir de novo.
+- ⚠️ **Pendente (tarefa própria):** quem chega das portas sem sessão vai a `/login` e volta ao
+  Início (o login do Família não tem retorno), e o Família não tem cadastro de conta nova. A
+  atribuição da porta (`porta=`) ainda não é gravada.
+- Testes: `tests/family-subscribe.test.ts` (BFF e regras) e `tests/subscribe-client.test.tsx`
+  (Pix com crédito, dados faltando, repetição com a mesma chave, recusa, mensal só no cartão,
+  pedido na URL). A tokenização da Efí não roda no happy-dom.
+
+## Crianças extras na mensalidade, em Conta › Compras (proposta Família, 04/12/2026)
+
+"Remover um extra interrompe a renovação daquele componente e mantém o período pago."
+`FamilyExtrasSection` (`components/familia/account/family-extras-section.tsx`), antes das compras
+pendentes, só para a sessão regular própria (sem suporte, perfil ou Kids; `extrasViewer` na
+página). Some enquanto carrega, para quem não cuida da cobrança (`managesBilling: false`) e sem
+extra visível (`visibleExtras`: a encerrada some quando o período pago acabou). Cada linha
+("Criança extra N", `familyExtraLine` em `lib/family-extras.ts`) diz o estado e, entrando ou na
+mensalidade, oferece "Retirar da mensalidade" com diálogo de confirmação.
+- **BFF** (`server/family-extras.ts`, fábrica testável; composta em `family-extras-routes.ts`):
+  `GET /api/familia/conta/extras` e `POST /api/familia/conta/extras/retirar` → Gateway
+  `/funnel/internal/family-account/recurring-riders|recurring-rider-leave`. Recusa sem sessão
+  (401), suporte (403 `IMPERSONATION_FORBIDDEN`), perfil/Kids/sem SID (403 `OWN_ACCOUNT_REQUIRED`);
+  retirar exige `x-sz-viewer` da sessão atual (409 `SESSION_CHANGED`) e corpo estrito; a resposta
+  do funil é conferida pelos contratos do Core (divergente = 503).
+- **Login recente:** o funil responde `PARENT_REAUTH_REQUIRED` depois de 15 min; o aviso leva a
+  `/minha-familia/confirmar?next=/conta/compras` (`safeConfirmNext` agora aceita `/minha-familia`
+  e `/conta`).
+- Testes: `tests/family-extras.test.ts` e `tests/family-extras-section.test.tsx`.
+
+## Crédito do curso para o outro adulto, em Conta › Compras (proposta Família, 04/12/2026)
+
+Passo 7: "Se quem contrata for o outro adulto, o titular autoriza o uso do benefício."
+`CourseCreditsSection` (`components/familia/account/course-credits-section.tsx`), logo depois das
+extras e com a mesma régua de quem vê (`extrasViewer`). Some enquanto carrega e sem curso avulso.
+Cada curso ("Só você usa o crédito" | "Autorizado para o outro adulto", `courseCreditLine` em
+`lib/family-course-credits.ts`) oferece "Autorizar" (com diálogo) ou "Deixar de autorizar"; sem o
+outro adulto confirmado (`otherAdult: false`) não há botão e a seção diz quando poderá.
+- **BFF** (`server/family-course-credits.ts`, composta em `family-course-credits-routes.ts`):
+  `GET /api/familia/conta/creditos-de-curso`, `POST .../autorizar` e `.../deixar-de-autorizar` →
+  Gateway `/funnel/internal/family-account/course-credits|course-credit-authorize|
+  course-credit-authorization-revoke`. Mesmas recusas das extras (401, 403 suporte/perfil/Kids,
+  409 `SESSION_CHANGED`, corpo estrito `{sourcePaymentId}`); as respostas são conferidas por
+  `FamilyAccountCourseCreditsViewSchema`. As recusas da regra (422/409 do funil) chegam com a
+  frase do funil, que já é para a família, se for curta e sem cara de erro técnico.
+- Login recente: `PARENT_REAUTH_REQUIRED` leva a `/minha-familia/confirmar?next=/conta/compras`.
+- Testes: `tests/family-course-credits.test.ts` e `tests/course-credits-section.test.tsx`.
+
 ## Pausa mensal em Conta › Compras (proposta Família, 04/12/2026)
 
 `SubscriptionsSection` (`conta/compras/purchases-client.tsx`): com `pause.available`, o botão
@@ -95,19 +462,34 @@ Tela de referência: `docs/propostas/sistema-zero-familia-2026-12-03/telas/apren
   sem a trava da Jornada), "Minha lista" (`savedShelf`, na ordem da lista, casada por `courseId`;
   salvo que o catálogo não mostra mais fica de fora), uma prateleira por trilha ("Ver trilha" →
   `/aprender/trilhas/<eixo>`) e "Todos os cursos" com os cartões deitados de sempre. Aba de trilha:
-  uma prateleira por nível. ⚠️ Nada de duração, professor ou trilha temática: o catálogo ainda não
-  tem (as trilhas editoriais chegam na Etapa 3). Não inventar.
+  uma prateleira por nível. ⚠️ Nada de duração ou professor: o catálogo ainda não tem. Não inventar.
+- **Trilhas editoriais (Etapa 3, 05/12/2026)**: a página lê também `listPublishedTracksReadonly()`
+  (member-shell, `GET /members/tracks?audience=adult`, corpo conferido com
+  `publishedTrackListSchema` de `@sistemazero/core/editorial`; falha = `null` = as prateleiras
+  editoriais somem e o resto segue). `editorialShelves` (`lib/learn-shelves.ts`) casa cada curso da
+  trilha com o catálogo por `courseId` NA ORDEM DA TRILHA, descarta o que o catálogo não mostra e
+  a trilha que fica vazia, e põe as em destaque (`featured`) primeiro, sem mudar a ordem entre elas.
+  Na aba de todas, elas entram depois de "Minha lista" e antes das trilhas 2D/3D, com "Ver trilha"
+  → `/aprender/trilhas/<uuid>`. As trilhas 2D/3D (campo `track` do curso, a escada de níveis da
+  criação de jogos) continuam como estavam; não confundir as duas coisas.
+- **Página da trilha editorial**: `app/(app)/aprender/trilhas/[track]/page.tsx` aceita `2d`/`3d`
+  (como antes) ou um UUID (`EditorialTrackPage`, `components/familia/learn/editorial-track-page.tsx`);
+  qualquer outra coisa é 404, e trilha que não está publicada para o adulto também. Mostra nome,
+  objetivo, "Cursos concluídos X de Y" e a "Sequência sugerida" (lista numerada, sem calendário: a
+  ordem é sugestão). Em prévia de conteúdo vira `CourseCollectionPreview` com os cursos da trilha.
+  Leitura indisponível = aviso "Trilha indisponível agora", nunca 404.
 - **`ShelfCourseCard`**: capa com o título por cima e o estado embaixo (`shelfCourseState`). O botão
   `SaveCourseButton` fica SOBRE a capa mas é irmão do link (botão dentro de link não vale). Curso
-  fora do acesso abre a oferta (`lockedCourseLink`) em outra aba, com o aviso; travado pela Jornada
+  fora do acesso leva à página do pacote na mesma aba (`lockedCourseLink` → `/pacote?curso=`), com o aviso; travado pela Jornada
   leva ao que falta (`creatorCourseLockPresentation`).
 - **`SaveCourseButton`**: `PUT`/`DELETE /api/members/courses/:slug/saved` (atalhos para
   `shell.routes.savedCourse`; a lista é `shell.routes.savedCourses`). Muda na hora e volta atrás na
   recusa, com a frase no `role="status"`. Guardar é PRIVADO: não matricula nem libera nada.
 - A lista que não pôde ser lida vira `saved: null`: só a lista some (aviso na aba), o resto segue.
 - Saíram `CourseCatalogClient` e `TrackCard` (sem uso depois das prateleiras).
-- Testes: `tests/learn-shelves.test.tsx` (réguas e o botão) e `tests/learn-browser.mjs` (fixture
-  `tests/fixtures/learn-browser.tsx` com roteador de prova; abas, guardar, busca, 1280 e 390 px).
+- Testes: `tests/learn-shelves.test.tsx` (réguas, trilhas editoriais e o botão) e
+  `tests/learn-browser.mjs` (fixture `tests/fixtures/learn-browser.tsx` com roteador de prova; abas,
+  guardar, busca, prateleira editorial, 1280 e 390 px).
 
 ## Início com "A semana de <filho>" (proposta Família 1.8, 04/12/2026)
 
@@ -241,17 +623,17 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
   (`api/study/{device,enter,redeem,prepare,profile,session,leave}`) ficaram no Kids.
 - **Confirmar a identidade (step-up):** ação sensível que recebe `PARENT_REAUTH_REQUIRED` leva a
   `/minha-familia/confirmar?next=` (senha ou código por e-mail; `safeConfirmNext` só aceita caminho de
-  `/minha-familia`, nunca o próprio confirmar). Rotas `api/familia/confirmar` e `/codigo` (`server/session-step-up.ts`, factory
+  `/minha-familia` ou `/conta`, nunca o próprio confirmar). Rotas `api/familia/confirmar` e `/codigo` (`server/session-step-up.ts`, factory
   `createSessionStepUpRoutes` do member-shell → `POST /auth/session/step-up[/request]`), que
   regravam os tokens da MESMA sessão.
 - **Sessão do documento:** o layout de `minha-familia` emite `<meta name="sz-session">` e monta
   `FamilySessionBoundary` (a aba aberta com outra conta para de gravar) e `KidsOriginProvider`.
-- **Ponte para o Kids** (`lib/kids-bridge.ts`, `kidsHref`; página `app/(app)/kids/[...destino]`):
-  o que ainda mora lá (planos e compras da família até a Etapa 2, cursos para pais até a Etapa 3 e
-  o aceite do convite de responsável) abre por `/kids/<caminho>`; a entrada da criança NÃO passa
-  pela ponte (é a entrega do aparelho, seção 1.7),
-  só destinos da lista (`isKidsBridgePath`). O endereço vem de `server/kids-url.ts`
-  (`KIDS_COMMUNITY_URL`, opcional): sem ele a ponte explica onde fica, nunca monta link quebrado.
+- **Ponte para o Kids: saiu (#32, 05/12/2026).** Os cursos para pais, a assinatura e o aceite do
+  convite moram aqui; `PARENT_COURSES_HREF` = `/aprender`, `parentCourseHref` = `/cursos/<slug>`,
+  `FAMILY_PLANS_HREF` = `/conta/assinar`. A página `app/(app)/kids/[...destino]` só leva links
+  antigos `/kids/pais/...` ao lugar novo (`lib/kids-bridge-redirect.ts`, teste
+  `tests/kids-bridge-redirect.test.ts`). O endereço do Kids (`server/kids-url.ts`,
+  `KIDS_COMMUNITY_URL`) continua para a entrada da criança e o jogo publicado.
   `useKidsOrigin`/`kidsPlayUrl` dão o jogo publicado da criança no Kids.
 - **Cartão do jogo:** o `GameCardDialog` (member-shell, `brand` = a logo do Família, link absoluto do jogo no Kids)
   imprime só o cartão
@@ -259,8 +641,8 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
 - ⚠️ **Pendências registradas:** a variável `KIDS_COMMUNITY_URL` precisa ser criada no serviço
   `community` do Railway (e o `COMMUNITY_URL` no `community-kids`) antes de entrar em
   `.railway/variables.ts`; sem visão de suporte na área dos pais do Família (a sessão de suporte é
-  recusada); o aparelho da criança por código (Aparelhos) ou pela entrega do aparelho (1.7); o convite de responsável ainda é aceito no Kids; planos e cursos para pais
-  seguem no Kids.
+  recusada); o aparelho da criança por código (Aparelhos) ou pela entrega do aparelho (1.7); o convite de responsável ainda é aceito no Kids; planos seguem no Kids, e os
+  cursos para pais já abrem no Família (seção do alto), com a venda ainda no Kids.
 - Testes: `tests/` do pacote (os da área dos pais vieram do Kids; `test-setup.ts` é o preload do
   happy-dom, ligado no `bunfig.toml`).
 
@@ -1454,3 +1836,53 @@ As rotas GET /api/arquipelago/minijogos e /:id usam o mesmo repasse do member-sh
   `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
   São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
   Não representam aceite/deploy de P1-02 nem substituem os checks remotos.
+
+
+## Bibliotecas parentais — revisão de composição (05/12/2026)
+
+`/aprender/bibliotecas` tem layout próprio com `sz-session` e `FamilySessionBoundary`, além do
+isolamento por adulto+filho no cliente. Usar `libraryFetch`/`sessionFetch`, com `x-sz-viewer`.
+O BFF compara viewer e SID com a sessão parental atual, e o Members continua decidindo guarda,
+permissão e cobertura. Sugestões são paginadas pelo contrato Core, com botão para continuar e
+preservação da lista se uma página falhar. Não voltar ao prefixo fixo de200 nem usar cookie novo
+para intenção de uma página antiga. Prova visual `tests/library-browser.mjs` usa CSS/fontes reais
+com API controlada; não prova o serviço Auth nem o pagamento.
+
+
+## Histórico das duplas (FAM89,05/12/2026)
+
+O histórico tem filtro explícito por filho e paginação20; o vazio é dessa criança. A criação
+continua escolhendo duas. Viewer/roster/filtro definem vidas distintas: trocar A→B→A cancela a
+operação visual antiga e não permite um ACK recarregar o filtro anterior. O cleanup ocorre no
+commit(useLayoutEffect), sem esperar efeito passivo. Preservar sessionFetch/prova do documento.
+
+## Continuação do Mural da família (FAM-90, 05/12/2026)
+
+`/criar/mural?aba=familia` usa `FamilyShowcaseFeed` e a BFF `/api/hub/showcase/family`.
+SSR sem sessão regular local não consulta nem fornece seed familiar. O documento fornece
+viewer/SID originais e boundary próprio. O cliente valida cada página, acumula jogos e
+preserva retry; 409 de mudança do roster limpa tudo e busca de novo sem o seed antigo.
+Viewer, SID ou nova referência de seed SSR iniciam outra vida, mesmo com conteúdo idêntico.
+Cleanup de layout, abort e guard pós-JSON impedem ACKs da vida anterior. Não recolocar mocks
+parciais globais de Next nos testes para simplificar essa borda.
+
+
+## Demos próprias e sessão da loja (05/12/2026)
+
+Meus experimentos aparece fora do catálogo de novos inícios, com páginas privadas
+e requalificação na abertura. Demo fecha callbacks de sessão antiga; prazos já
+vencidos exigem refresh antes de renderizar edição/jogo. Exportação usa o projeto
+salvo no formato nativo. As cinco ações de assinatura/biblioteca no BFF exigem
+viewer e SID do documento, inclusive quando a conta é a mesma e só o cookie mudou.
+
+
+## Rascunhos adultos com sessão atual (revisão Família115,05/12/2026)
+
+Cursos e oficinas usam LearningDocument nos layouts: SID regular verificado e
+DocumentSessionBoundary. O player normal captura viewer+SID+lesson por montagem,
+sem reutilizar a cloud de outra vida; fechamento é terminal, flush conserva a origem,
+ACK/erro/sucesso tardios não alteram a próxima tela. Concluir envia viewer e o BFF
+confere também o SID documental. Preview/suporte seguem política própria.
+O BFF adulto lesson-* passa pela fachada privada atual; não usa fallback JWT.
+Histórico não classificado fica em hold. V1 não implementa30/90 de novos cursos
+adultos: esse encadeamento permanece gate comercial, não usar perfil infantil falso.

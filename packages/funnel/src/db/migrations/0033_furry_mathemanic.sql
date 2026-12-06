@@ -1,0 +1,2 @@
+ALTER TABLE "funil"."order_charges" ADD COLUMN "first_charge_cents" integer;--> statement-breakpoint
+ALTER TABLE "funil"."order_charges" ADD CONSTRAINT "order_charges_first_charge_check" CHECK ("funil"."order_charges"."first_charge_cents" is null or ("funil"."order_charges"."kind" = 'subscription' and "funil"."order_charges"."first_charge_cents" >= 300 and "funil"."order_charges"."first_charge_cents" < "funil"."order_charges"."amount_cents"));

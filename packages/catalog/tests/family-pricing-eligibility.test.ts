@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import {
   CommercialTermsSchema,
   FAMILY_EXTRA_PROFILES_MAX,
+  FAMILY_PACKAGE_BOARD,
   FAMILY_SUBSCRIPTION_RULES,
   FamilyPricingQuoteSchema,
   type FamilyQuoteCoverage,
@@ -322,10 +323,12 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     // Mensal: faltam 10 dos 30 dias do ciclo; R$ 49,90 × 10/30 = R$ 16,63.
     const monthly = withBase('subscription', '2026-11-11T03:00:00.000Z', '2026-12-11T03:00:00.000Z')
     expect(quote([['perfil-extra-mensal-v2', 1]], monthly).snapshot.saleTotalCents).toBe(1663)
-    expect(quote([['perfil-extra-mensal-v2', 2]], monthly).snapshot.lines[0]).toMatchObject({
-      grossCents: 9980,
-      netCents: 3327,
-    })
+    const two = quote([['perfil-extra-mensal-v2', 2]], monthly)
+    expect(two.snapshot.lines).toHaveLength(2)
+    for (const line of two.snapshot.lines)
+      expect(line).toMatchObject({ grossCents: 4990, netCents: 1663, billableQuantity: 1 })
+    // Cada criança tem sua própria contratação/arredondamento (não o antigo agregado 3327).
+    expect(two.snapshot.saleTotalCents).toBe(3326)
   })
 
   test('criança extra numa base vigente: forma de pagamento, teto e base encerrada', () => {
@@ -441,6 +444,28 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     const monthly = withBase('subscription', '2026-11-20T15:00:00.000Z', '2026-12-20T15:00:00.000Z')
     expect(refusal(() => quote([['familia-completa-12-meses-v2', 1]], monthly)).message).toContain(
       'troca de plano',
+    )
+  })
+
+  // Proposta Família, "base R$ 0": o primeiro mês do mensal pago inteiro pelo crédito do curso é
+  // uma base avulsa de um mês, sem cobrança recorrente. Não é o plano de 12 meses.
+  test('mês sem cobrança do crédito do curso: não renova como 12 meses e recebe a extra mensal', () => {
+    // 20/11 a 20/12 em São Paulo; em 01/12 faltam 19 dos 30 dias.
+    const zeroMonth = withBase('one_time', '2026-11-20T15:00:00.000Z', '2026-12-20T15:00:00.000Z')
+    for (const code of ['familia-completa-12-meses-v2', 'familia-completa-mensal-v2'])
+      expect(refusal(() => quote([[code, 1]], zeroMonth)).message).toBe(
+        'O primeiro mês, pago com o crédito do curso, vai até 20/12/2026. A mensalidade pode ser contratada a partir desse dia.',
+      )
+    const [component] = quote([['perfil-extra-mensal-v2', 1]], zeroMonth).components
+    expect(component?.coTerm?.proration).toMatchObject({
+      referenceCents: 4990,
+      referenceEnd: '2026-12-20T15:00:00.000Z',
+      referenceDays: 30,
+      remainingDays: 19,
+      chargedCents: 3160,
+    })
+    expect(refusal(() => quote([['perfil-extra-12-meses-v2', 1]], zeroMonth)).message).toBe(
+      'A criança extra acompanha a forma de pagamento do plano atual.',
     )
   })
 
@@ -562,6 +587,30 @@ test('biblioteca sem cobertura medida explicitamente não é tratada como zero p
 
 test('proposta Família: o teto de crianças extras da tabela oficial é o mesmo que o Members confere', () => {
   expect(familyPricingSource().prices.extra_profile.max_per_family).toBe(FAMILY_EXTRA_PROFILES_MAX)
+})
+
+test('proposta Família: o quadro do pacote das duas portas mostra os números da tabela oficial', () => {
+  const prices = familyPricingSource().prices
+  const pkg = prices.family_package
+  const extra = prices.extra_profile
+  expect({
+    monthlyCents: pkg.monthly_cents,
+    annualCents: pkg.annual_cents,
+    adults: pkg.adults,
+    children: pkg.profiles,
+    extraChildren: {
+      max: extra.max_per_family,
+      monthlyCents: extra.monthly_cents,
+      annualCents: extra.annual_cents,
+    },
+    includes: {
+      digitalCatalog: pkg.digital_catalog === 'all_published_during_term',
+      libraries: pkg.libraries_included,
+      freeTools: pkg.free_tools_included,
+      arquipelago: pkg.arquipelago_included,
+    },
+    workshopsIncluded: pkg.workshops_included,
+  }).toEqual(FAMILY_PACKAGE_BOARD)
 })
 
 test('proposta Família: o bônus de embaixador da tabela oficial é o mesmo do serviço de indicações', () => {

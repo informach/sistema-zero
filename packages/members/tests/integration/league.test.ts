@@ -244,7 +244,15 @@ describe('Liga — board e resolução de tier', () => {
 
 describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
   test('quem não mostra o perfil fica sem foto e sem etapa; a própria pessoa vê as dela', async () => {
-    const ctx = buildApp() // semana corrente w:2026-06-01
+    const ctx = buildApp({
+      authGateway: {
+        getAccountIdentities: async () => [],
+        getProfileNames: async () => new Map(),
+        getProfileIdentities: async () => new Map(),
+        getAdultPublicIdentities: async (ids) =>
+          new Map(ids.map((id) => [id, { nickname: 'Lua Criadora', moderated: false }])),
+      },
+    }) // semana corrente w:2026-06-01
     const { app, gamification, avatar, adultJourney } = ctx
     const PUB = '22222222-2222-2222-2222-222222222222'
     const PRIV = '33333333-3333-3333-3333-333333333333'
@@ -312,6 +320,7 @@ describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
       journey: stage,
     })
     expect(pub).toMatchObject({
+      firstName: 'Lua Criadora',
       profileId: PUB,
       photoUrl: `https://cdn.example/${PUB}.png`,
       journey: stage,

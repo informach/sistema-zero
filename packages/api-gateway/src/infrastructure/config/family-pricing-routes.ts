@@ -43,5 +43,19 @@ export function familyPricingGatewayRoutes(transforms: Route['transforms']): Rou
       maxBodyBytes: 32768,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     })),
+    // Bounded signed query and exact lookup; neither action creates a quote/order.
+    ...['libraries', 'libraries/lookup'].map<Route>((path) => ({
+      id:
+        path === 'libraries'
+          ? 'catalog-family-price-libraries'
+          : 'catalog-family-price-library-lookup',
+      methods: ['POST'],
+      pathPattern: `/catalog/internal/family-prices/${path}`,
+      service: 'catalog',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      transforms,
+      maxBodyBytes: 2048,
+      rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+    })),
   ]
 }

@@ -12,6 +12,7 @@ import { createCenariosRoutes } from './routes/cenarios'
 import { createCertificateRoutes } from './routes/certificate'
 import { createCreationCleanupWorkerRoutes } from './routes/creation-cleanup'
 import { createCreationsRoutes } from './routes/creations'
+import { createCurrentOwnedLessonAccess } from './routes/current-owned-lesson-creations'
 import { createFamilyPlanRoutes } from './routes/family-plans'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
@@ -70,6 +71,13 @@ export interface ShellConfig {
    * Escola). Ausente = Família. O Kids não usa (a sessão dele é do Kids pelo contexto).
    */
   app?: RegularSessionApp
+  /**
+   * Família (#32): vende os cursos para pais (produto do Kids) pela própria conta adulta, pela
+   * oferta de venda de cada curso do catálogo dos pais. Só o Família liga.
+   */
+  parentCourseSales?: boolean
+  /** A conexão do Estúdio com o OpenRouter neste app (#32: o Família); ausente = a do Kids. */
+  studioOpenRouterPaths?: { callback: string; returnTo: string }
 }
 
 export type Shell = ReturnType<typeof createShell>
@@ -109,9 +117,30 @@ export function createShell(cfg: ShellConfig) {
     ...createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience }),
     ...createFamilyPlanAccountReads({ gateway }),
   }
+  const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
   const routes = {
     learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
-    ...createCommerceRoutes({ session, gateway, auth, members, payments, audience: cfg.audience }),
+    ...createCommerceRoutes({
+      session,
+      gateway,
+      auth,
+      members,
+      payments,
+      audience: cfg.audience,
+      ...(cfg.parentCourseSales
+        ? {
+            // A oferta precisa ser o `salesOfferRef` de um curso do catálogo dos pais, agora.
+            parentCourseOffer: async (offerRef: string) => {
+              const catalog = await members.listParentCatalog().catch(() => null)
+              return (
+                catalog?.status === 200 &&
+                Array.isArray(catalog.body?.courses) &&
+                catalog.body.courses.some((course) => course.salesOfferRef === offerRef)
+              )
+            },
+          }
+        : {}),
+    }),
     ...createFamilyPlanRoutes({ session, gateway, auth, audience: cfg.audience }),
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),
@@ -143,7 +172,12 @@ export function createShell(cfg: ShellConfig) {
     ...createStudioZappyRoutes({ members, session, audience: cfg.audience }),
     ...createStudioBuilderRoutes({ members, session, audience: cfg.audience }),
     ...createStudioBuilderExecutorRoutes({ members, audience: cfg.audience }),
-    ...createStudioOpenRouterRoutes({ members, session, cookieBase: cfg.cookieBase }),
+    ...createStudioOpenRouterRoutes({
+      members,
+      session,
+      cookieBase: cfg.cookieBase,
+      ...(cfg.studioOpenRouterPaths ? { paths: cfg.studioOpenRouterPaths } : {}),
+    }),
     ...createStudioAiReconcileRoutes({ members }),
     ...createCertificateRoutes({ members, session }),
     ...createPensaRoutes({ members, session, audience: cfg.audience }),
@@ -152,7 +186,12 @@ export function createShell(cfg: ShellConfig) {
       members,
       session,
       palette: createPintaPaletteWrites({ gateway, session }),
-      pintaLessonDraftCommit: createPintaLessonDraftCommit({ gateway, session }),
+      currentOwnedLesson,
+      pintaLessonDraftCommit: createPintaLessonDraftCommit({
+        gateway,
+        session,
+        currentOwnedLesson,
+      }),
     }),
     ...createPintaCausalRoutes({ gateway, session }),
     ...createStudioSealedWrites({ gateway, session }),

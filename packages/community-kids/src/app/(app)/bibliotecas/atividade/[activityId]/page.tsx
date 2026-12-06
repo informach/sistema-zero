@@ -13,18 +13,19 @@ export default async function AtividadePage({
   searchParams,
 }: {
   params: Promise<{ activityId: string }>
-  searchParams: Promise<{ revisao?: string; biblioteca?: string }>
+  searchParams: Promise<{ revisao?: string; biblioteca?: string; variante?: string }>
 }) {
   const session = await getSession()
   if (!session) redirect('/login')
   const { activityId } = await params
-  const { revisao, biblioteca } = await searchParams
+  const { revisao, biblioteca, variante } = await searchParams
   if (
     !UUID.test(activityId) ||
     !revisao ||
     !UUID.test(revisao) ||
     !biblioteca ||
-    !UUID.test(biblioteca)
+    !UUID.test(biblioteca) ||
+    (variante !== undefined && !UUID.test(variante))
   )
     notFound()
   return (
@@ -38,7 +39,14 @@ export default async function AtividadePage({
         />
       </KidsBand>
       <KidsBand tone="ceu">
-        <ActivitySheet activityId={activityId} revisionId={revisao} libraryId={biblioteca} />
+        <ActivitySheet
+          key={`${session.id}:${activityId}:${revisao}`}
+          subjectKey={session.id}
+          activityId={activityId}
+          revisionId={revisao}
+          libraryId={biblioteca}
+          initialVariantId={variante ?? null}
+        />
       </KidsBand>
     </>
   )

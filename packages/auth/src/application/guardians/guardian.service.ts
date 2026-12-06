@@ -1,4 +1,4 @@
-import { VersionSchema } from '@sistemazero/core/contracts'
+import { InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
 import {
   type FamilyPageRequest,
   FamilyPageRequestSchema,
@@ -71,6 +71,17 @@ export class GuardianService {
     const family = await this.families.createForPrincipal(actor, familyId)
     if (!family) throw new ForbiddenError('Não foi possível criar a família com estas informações.')
     return { family }
+  }
+
+  async prepareInitialFamily(actor: VerifiedActor, requestId: string, sessionExpiresAt: string) {
+    this.assertParent(actor)
+    const id = IdentityUuidSchema.parse(requestId)
+    const expiration = InstantSchema.safeParse(sessionExpiresAt)
+    if (!expiration.success || Date.parse(expiration.data) <= this.clock().getTime())
+      throw new UnauthorizedError('Entre novamente na sua conta.')
+    const result = await this.families.prepareInitialForPrincipal(actor, id, expiration.data)
+    if (result.outcome === 'conflict') throw new FamilyStateConflictError()
+    return { requestId: id, ...result }
   }
 
   async revokeCompanion(

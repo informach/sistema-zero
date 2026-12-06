@@ -22,9 +22,11 @@ import {
   DuplicateSlugError,
   PostingNotAllowedError,
 } from '../../src/domain/hub-errors'
+import type { HubActorIdentityContext } from '../../src/domain/identity/hub-actor-identity'
 import {
   type HubSubjectSnapshot,
   hubSubjectSnapshot,
+  sameHubSubject,
 } from '../../src/domain/identity/hub-general-context'
 import type { MuteBan, MuteBanKind } from '../../src/domain/moderation/mute-ban'
 import { isActiveMuteBan } from '../../src/domain/moderation/mute-ban'
@@ -99,6 +101,7 @@ import type {
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
+import type { FamilyShowcaseReadContext } from '../../src/domain/showcase/family-showcase-read-context'
 import { learningPublicationNotification } from '../../src/domain/showcase/learning-publication-authority'
 import type { Audience, Channel, Space } from '../../src/domain/space/space'
 import type { Comment, Thread } from '../../src/domain/thread/thread'
@@ -419,6 +422,10 @@ function ltPos(aT: Date, aId: string, bT: Date, bId: string): boolean {
 
 /** Fake in-memory de `ThreadRepository`. */
 export class InMemoryThreadRepository implements ThreadRepository {
+  beforeParticipation?: (
+    context: HubActorIdentityContext | undefined,
+    channelId: string,
+  ) => Promise<void>
   scopeForChannel?: (channelId: string) => Pick<Space, 'id' | 'institution'> | undefined
   readonly movedWhileModerated = new Set<string>()
 
@@ -452,6 +459,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
   attachments: InMemoryAttachmentRepository | null = null
 
   async createThread(input: CreateThreadInput): Promise<Thread> {
+    await this.beforeParticipation?.(input.context, input.channelId)
     const thread: Thread = {
       id: input.id,
       version: 0,
@@ -893,26 +901,24 @@ export class InMemoryThreadRepository implements ThreadRepository {
       }))
   }
 
-  async listFamilyShowcase(input: {
-    adults: readonly string[]
-    children: readonly string[]
-    limit: number
-  }) {
-    const adults = new Set(input.adults)
-    const children = new Set(input.children)
-    const audienceOf = (channelId: string) =>
-      this.audienceForChannel ? this.audienceForChannel(channelId) : 'kids'
-    return this.threads
+  async listFamilyShowcase(
+    context: FamilyShowcaseReadContext,
+    limit: number,
+    cursor?: import('@sistemazero/core/family-membership').FamilyShowcaseCursor | null,
+  ) {
+    context.assertCurrent()
+    const seen = new Set<string>()
+    const rows = this.threads
       .flatMap((t) => {
         if (!t.isShowcase || t.status !== 'visible' || !t.playId) return []
         if (this.institutionForChannel?.(t.channelId)) return []
-        const audience = audienceOf(t.channelId)
+        const bound = t.authorSubject
         const kind =
-          audience === 'adult' && adults.has(t.authorId)
-            ? ('adult' as const)
-            : audience === 'kids' && children.has(t.authorId)
-              ? ('child' as const)
-              : null
+          bound && context.subjects.some((s) => sameHubSubject(s, bound))
+            ? bound.subjectKind === 'adult_account'
+              ? ('adult' as const)
+              : ('child' as const)
+            : null
         if (!kind) return []
         return [
           {
@@ -930,7 +936,35 @@ export class InMemoryThreadRepository implements ThreadRepository {
         (a, b) =>
           b.createdAt.getTime() - a.createdAt.getTime() || b.threadId.localeCompare(a.threadId),
       )
-      .slice(0, Math.max(0, input.limit))
+      .filter((row) => {
+        if (seen.has(row.playId)) return false
+        seen.add(row.playId)
+        return true
+      })
+      .filter(
+        (row) =>
+          !cursor ||
+          row.createdAt.toISOString().replace('Z', '000Z') < cursor.createdAt ||
+          (row.createdAt.toISOString().replace('Z', '000Z') === cursor.createdAt &&
+            row.threadId < cursor.threadId),
+      )
+      .slice(0, limit + 1)
+    const items = rows.slice(0, limit),
+      last = items.at(-1),
+      hasMore = rows.length > limit
+    return {
+      items,
+      hasMore,
+      nextCursor:
+        hasMore && last
+          ? {
+              viewerId: context.viewerId,
+              rosterHash: context.rosterHash,
+              createdAt: last.createdAt.toISOString().replace('Z', '000Z'),
+              threadId: last.threadId,
+            }
+          : null,
+    }
   }
 
   async listShowcaseByAuthor(
@@ -1078,7 +1112,13 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return map
   }
 
-  async updateThread(thread: Thread): Promise<boolean> {
+  async updateThread(thread: Thread, context?: HubActorIdentityContext): Promise<boolean> {
+    if (
+      context &&
+      thread.authorSubject &&
+      sameHubSubject(hubSubjectSnapshot(context), thread.authorSubject)
+    )
+      await this.beforeParticipation?.(context, thread.channelId)
     const idx = this.threads.findIndex(
       (t) => t.id === thread.id && t.version === thread.version && t.channelId === thread.channelId,
     )
@@ -1156,6 +1196,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       (parent.isLocked && !input.allowLocked)
     )
       throw new ConcurrencyConflictError()
+    await this.beforeParticipation?.(input.context, parent.channelId)
     const comment: Comment = {
       id: input.id,
       version: 0,
@@ -1218,7 +1259,17 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return { items: slice.slice(0, opts.limit), hasMore }
   }
 
-  async updateComment(comment: Comment, expectedChannelId: string): Promise<boolean> {
+  async updateComment(
+    comment: Comment,
+    expectedChannelId: string,
+    context?: HubActorIdentityContext,
+  ): Promise<boolean> {
+    if (
+      context &&
+      comment.authorSubject &&
+      sameHubSubject(hubSubjectSnapshot(context), comment.authorSubject)
+    )
+      await this.beforeParticipation?.(context, expectedChannelId)
     const thread = this.threads.find((t) => t.id === comment.threadId)
     if (!thread || thread.channelId !== expectedChannelId) return false
     const idx = this.comments.findIndex((c) => c.id === comment.id && c.version === comment.version)
@@ -1307,6 +1358,10 @@ export class InMemoryAttachmentRepository implements AttachmentRepository {
 
 /** Fake in-memory de `ReactionRepository`. */
 export class InMemoryReactionRepository implements ReactionRepository {
+  beforeParticipation?: (
+    context: HubActorIdentityContext | undefined,
+    channelId: string,
+  ) => Promise<void>
   scopeAllowed?: (target: ReactionTarget, targetId: string, scope: ContentMutationScope) => boolean
   rows: Array<{
     target: ReactionTarget
@@ -1322,7 +1377,9 @@ export class InMemoryReactionRepository implements ReactionRepository {
     emoji: string,
     _now?: Date,
     scope?: ContentMutationScope,
+    context?: HubActorIdentityContext,
   ): Promise<void> {
+    if (scope && 'channelId' in scope) await this.beforeParticipation?.(context, scope.channelId)
     if (scope && !this.scopeAllowed?.(target, targetId, scope)) throw new ConcurrencyConflictError()
     const exists = this.rows.some(
       (r) =>

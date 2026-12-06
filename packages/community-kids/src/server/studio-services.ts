@@ -5,7 +5,7 @@ import {
   hasKidsCapability,
   type KidsJourneyAccess,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { getEnv } from '../lib/env'
 import { checkChallengeAccessReadonly, getAiCreditsReadonly, getChallengeReadonly } from './members'
 import type { getSession } from './session'

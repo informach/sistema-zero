@@ -25,6 +25,10 @@ export interface ParentControls {
    * receber a atividade. O projeto de casa continua só da família.
    */
   readonly shareJourneyCompletionsWithSchool: boolean
+  /** Falar (microfone) nas oficinas ao vivo. Desligada, o microfone fica trancado pelo responsável. */
+  readonly liveVoice: boolean
+  /** Escrever no chat das oficinas ao vivo. */
+  readonly liveChat: boolean
 }
 
 export type ParentControlsPatch = Partial<ParentControls>
@@ -37,6 +41,8 @@ export const DEFAULT_PARENT_CONTROLS: ParentControls = Object.freeze({
   dailyLimitMinutes: null,
   limitWarning: true,
   shareJourneyCompletionsWithSchool: false,
+  liveVoice: true,
+  liveChat: true,
 })
 
 /** Faixa do limite por dia, em minutos (de 15 em 15). */
@@ -58,6 +64,8 @@ const BOOLEAN_KEYS = [
   'ranking',
   'limitWarning',
   'shareJourneyCompletionsWithSchool',
+  'liveVoice',
+  'liveChat',
 ] as const
 
 export function isParentDailyLimit(value: unknown): value is number | null {
@@ -111,3 +119,9 @@ export function parentShowsStreak(
 ): boolean {
   return body?.parentControls?.streak !== false
 }
+
+/** Frases da recusa na oficina ao vivo (o servidor confere a chave dos pais). */
+export const LIVE_VOICE_OFF_BY_PARENT_MESSAGE =
+  'Seus responsáveis desligaram o microfone nas oficinas ao vivo.'
+export const LIVE_CHAT_OFF_BY_PARENT_MESSAGE =
+  'Seus responsáveis desligaram o chat nas oficinas ao vivo.'

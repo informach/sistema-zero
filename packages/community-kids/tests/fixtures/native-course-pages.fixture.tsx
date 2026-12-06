@@ -81,7 +81,6 @@ mock.module('@/server/members', () => ({
   getLesson: async () => ({ status: 200, body: lesson }),
   getAvatarReadonly: noPrivate,
   getGamificationReadonly: noPrivate,
-  listParentCatalog: noPrivate,
 }))
 mock.module('@/server/session', () => ({
   getSession: async () => ({
@@ -98,11 +97,10 @@ mock.module('@/server/shell', () => ({
   },
 }))
 mock.module('@/server/hub', () => ({ getMyWallsReadonly: noPrivate }))
-mock.module('@/server/parent-course-offers', () => ({ loadParentSaleOffers: noPrivate }))
 mock.module('@/lib/env', () => ({
   getEnv: () => ({ FUNNEL_URL: null, LESSON_DRAFTS_ENABLED: true }),
 }))
-mock.module('@sistemazero/member-shell/server/openrouter-transcribe', () => ({
+mock.module('@sistemazero/member-shell/server/voice-transcribe', () => ({
   isVoiceInputConfigured: () => false,
 }))
 const coursePage = (await import('../../src/app/(app)/cursos/[slug]/page')).default,
@@ -129,24 +127,6 @@ test('página da aula mantém conteúdo sem instalar uma sessão de estudo para 
   expect(html).toContain('Texto público da aula')
   expect(html).not.toContain('Concluir aula')
   expect(html).not.toContain('Progresso do curso')
-  expect(privateReads).toEqual([])
-})
-
-const parentCoursePage = (await import('../../src/app/pais/cursos/[slug]/page')).default,
-  parentLessonPage = (await import('../../src/app/pais/cursos/[slug]/aulas/[lessonId]/page'))
-    .default
-
-test('curso e aula para pais preservam a moldura e não criam progresso de aluno na prévia', async () => {
-  const html = renderToStaticMarkup(
-      await parentCoursePage({ params: Promise.resolve({ slug: 'curso' }) }),
-    ),
-    lessonHtml = renderToStaticMarkup(
-      await parentLessonPage({ params: Promise.resolve({ slug: 'curso', lessonId: 'aula' }) }),
-    )
-  expect(html).toContain('Prévia de conteúdo da equipe')
-  expect(html).toContain('/pais/cursos/curso/aulas/aula')
-  expect(lessonHtml).toContain('Texto público da aula')
-  expect(lessonHtml).not.toContain('Concluir aula')
   expect(privateReads).toEqual([])
 })
 

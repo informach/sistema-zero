@@ -264,7 +264,7 @@ export default async function StagePage({ params }: { params: Promise<{ id: stri
                   progress={progress}
                   state={state}
                   showcase={requirement.milestone === 'showcase'}
-                  locked={lockedCourseLink(course?.salesPageUrl)}
+                  locked={lockedCourseLink(course)}
                 />
               </li>
             ))}
@@ -331,15 +331,10 @@ function StageCourseRow({
       </div>
       <div className="flex-none">
         {state === 'sem-acesso' ? (
-          <a
-            href={locked.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="sz-btn-outline"
-          >
+          <Link href={locked.href} prefetch={false} className="sz-btn-outline">
             {locked.label}
             <ArrowRight aria-hidden />
-          </a>
+          </Link>
         ) : (
           <Link
             href={href}

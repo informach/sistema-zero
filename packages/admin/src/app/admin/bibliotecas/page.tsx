@@ -11,7 +11,7 @@ export default async function ActivityLibrariesPage() {
   if (!session) redirect('/login')
   return (
     <ActivityLibrariesClient
-      key={session.id}
+      key={`${session.id}:${session.role}:${session.status}`}
       canWrite={canWriteRole(session.role)}
       userId={session.id}
     />

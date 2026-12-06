@@ -55,8 +55,9 @@ próximas fases) e **métricas** (snapshots por publicação/conta). Runtime: **
 > (`GET /metrics/best-times` — bucket dia×hora EM SP). SEM migration. 220 testes.
 > **F5 COMPLETA (08/07/2026):** **IA da copy** (OpenRouter) — gera/melhora legenda (rede-aware,
 > com hashtags) e roteiro no padrão **Light Copy** (as 12 proibições do VTSD); a chamada LLM vive
-> no BACKEND (fail-soft: sem `OPENROUTER_API_KEY` os botões somem e a rota responde 503; o linter
-> mecânico segue). `response_format json_schema` strict + Zod + 1 retry só no JSON cortado. As
+> no BACKEND (fail-soft: sem IA configurada os botões somem e a rota responde 503; o linter
+> mecânico segue). Desde 05/12/2026 a chamada passa pelo **serviço de IA** (`@sistemazero/ai`, via
+> gateway com o HMAC do marketing): Zod → JSON Schema + 1 reparo (`completeJson`). As
 > rotas `/marketing/ai/*` NÃO escrevem no banco (compute-only: leem o conteúdo, devolvem
 > sugestão; a pessoa revisa e salva). Rota `marketing-ai` no gateway (staff+, 20/min, 64KB).
 > SEM migration. 238 testes. **Roadmap COMPLETO (F0–F5).**
@@ -298,10 +299,10 @@ SELF_ONLY), `TT_UPLOAD_CHUNK_BYTES` (16MiB, clampado 5..64MB). **Arquivador (F4)
 escopo `drive.file` entrou no GOOGLE_SCOPES (conta conectada antes da F4 → reconectar).
 **Metrics-worker:** `METRICS_WORKER_INTERVAL_MS`/`METRICS_MAX_AGE_DAYS` (fallback
 nos `YT_METRICS_*`), `METRICS_BATCH_SIZE` (50). **IA da copy (F5, grupo fail-soft):**
-`OPENROUTER_API_KEY` (pode reusar a do Pensa/member-shell), `OPENROUTER_MODEL` (genérico,
-default gpt-4o-mini), `OPENROUTER_MARKETING_MODEL` (PREFERIDO — modelo capaz p/ copy, o service
-usa este ?? o genérico), `OPENROUTER_REFERER`, `AI_COPY_MAX_TOKENS` (1200)/`AI_COPY_TIMEOUT_MS`
-(60s)/`AI_COPY_MAX_INPUT_CHARS` (8000). Sem a chave, a IA fica desligada (linter passivo segue).
+pelo serviço de IA (`@sistemazero/ai`) com `GATEWAY_URL` + `MARKETING_HMAC_SECRET`; fornecedor,
+modelo (`AI_MODEL_MARKETING` lá) e chaves ficam no serviço de IA e na página IA do Admin.
+`AI_COPY_MAX_TOKENS` (1200)/`AI_COPY_TIMEOUT_MS` (60s)/`AI_COPY_MAX_INPUT_CHARS` (8000). Sem o
+HMAC, a IA fica desligada (linter passivo segue).
 ⚠️ Toda copy gerada segue a VOZ da marca: humana/fluida, SEM travessão, SEM jargão de IA, no
 padrão Light Copy (as 12 proibições vivem em `domain/copy/light-copy-rules.ts`, fonte única do
 prompt e do linter).

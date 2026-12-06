@@ -18,7 +18,7 @@ import {
   TranscribeError,
   type TranscribeInput,
   transcribeSpeech,
-} from '../server/openrouter-transcribe'
+} from '../server/voice-transcribe'
 
 /**
  * `POST /api/voice/transcribe` (14/10/2026): a fala da criança vira texto para a equipe.

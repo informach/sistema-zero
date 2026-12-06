@@ -3,6 +3,7 @@ import {
   readSubscriptionCycleAccess,
   type SubscriptionCycleAccess,
 } from '@sistemazero/core/billing'
+import type { FamilyRefundScope } from '@sistemazero/core/commerce/family-refund-attribution'
 import { type PlanChangeCreditInput, planChangeCredit } from '@sistemazero/core/family-plan'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
@@ -20,17 +21,38 @@ import {
   CourseCreditInUseError,
   CourseCreditNotEligibleError,
   CourseCreditNotFoundError,
+  type CourseCreditRefundAcknowledgment,
+  CourseCreditRefundAcknowledgmentRequiredError,
   CourseCreditSourceBusyError,
   type CourseCreditTarget,
   readCourseCreditClaim,
+  readCourseCreditClaims,
   readCourseCreditHistory,
+  readCourseCreditRefundAcknowledgment,
   readCourseCreditTargets,
 } from './course-credit-claim'
+import {
+  assertFamilyRefundBounds,
+  resolveFamilyRefundAttribution,
+  sameRefundAttribution,
+} from './family-refund-attribution'
+import {
+  PARTIAL_REFUND_LIMIT,
+  type PartialRefund,
+  PartialRefundConflictError,
+  PartialRefundNotSupportedError,
+  partialRefundCommittedCents,
+  partialRefundSettledCents,
+  partialRefundTerminal,
+  readPartialRefunds,
+} from './partial-refund'
 import {
   PaymentCreatedEvent,
   PaymentExpiredEvent,
   PaymentFailedEvent,
   PaymentPaidEvent,
+  PaymentPartiallyRefundedEvent,
+  PaymentPartialRefundUpdatedEvent,
   PaymentRefundedEvent,
   PaymentSubscriptionPeriodConfirmedEvent,
 } from './payment.events'
@@ -191,6 +213,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       throw new ValidationError('consumerId é obrigatório')
     }
     assertRefundMetadataNotSupplied(input.metadata)
+    assertFamilyRefundBounds(input.metadata ?? {}, input.amount.amountInCents, [])
 
     const id = input.id ?? crypto.randomUUID()
     const now = new Date()
@@ -264,11 +287,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
         claim.sourcePeriod.endsAt !== snapshot.cycleAccess.period.endsAt
       )
         throw new ValidationError('Fonte financeira da reserva de crédito foi alterada')
-    const courseCredit = readCourseCreditClaim(snapshot.metadata.courseCredit)
-    for (const claim of [
-      ...readCourseCreditHistory(snapshot.metadata.courseCreditHistory),
-      ...(courseCredit ? [courseCredit] : []),
-    ])
+    for (const claim of readCourseCreditClaims(snapshot.metadata))
       if (
         claim.sourcePaymentId !== snapshot.id ||
         claim.consumerId !== snapshot.consumerId ||
@@ -293,6 +312,20 @@ export class PaymentAggregate extends AggregateRoot<string> {
         operation.currency !== snapshot.currency
       )
         throw new ValidationError('Fonte financeira da operação de estorno foi alterada')
+    const partials = readPartialRefunds(snapshot.metadata.partialRefunds)
+    assertFamilyRefundBounds(snapshot.metadata, snapshot.amountInCents, partials)
+    if (
+      partials.some(
+        (item) =>
+          item.paymentId !== snapshot.id ||
+          item.consumerId !== snapshot.consumerId ||
+          item.txid !== snapshot.txid ||
+          snapshot.methodType !== 'PIX',
+      ) ||
+      partialRefundCommittedCents(partials) > snapshot.amountInCents ||
+      (partialRefundCommittedCents(partials) > 0n && refund !== null && refund.state !== 'REJECTED')
+    )
+      throw new ValidationError('Fonte financeira da devolução parcial foi alterada')
     const amount = Money.fromCents(snapshot.amountInCents, snapshot.currency)
     let method: PaymentMethod
     if (snapshot.methodType === 'CREDIT_CARD') {
@@ -525,10 +558,23 @@ export class PaymentAggregate extends AggregateRoot<string> {
     return readRefundOperation(this.state.metadata.refundOperation)
   }
 
-  /** Reserva integral exclusiva. Nova tentativa só após recusa comprovada, nunca UNKNOWN. */
-  requestRefund(now: Date): RefundOperation | null {
+  /**
+   * Reserva integral exclusiva. Nova tentativa só após recusa comprovada, nunca UNKNOWN. Curso
+   * cujo crédito já foi aplicado só é estornado com a conferência da equipe sobre o pedido ligado
+   * (`courseCreditAcknowledgment`), gravada no mesmo CAS.
+   */
+  requestRefund(
+    now: Date,
+    courseCreditAcknowledgment?: Readonly<{ claimId: string; orderId: string; actorId: string }>,
+  ): RefundOperation | null {
     const prior = this.refundOperation
     if (prior && prior.state !== 'REJECTED') return null
+    // Depois de uma devolução por componente, o resto também sai por componente: o estorno
+    // integral devolveria de novo o que já saiu.
+    if (partialRefundCommittedCents(this.partialRefunds) > 0n)
+      throw new PartialRefundConflictError(
+        'Este pagamento já teve devolução por componente; continue pela devolução por componente.',
+      )
     const credit = this.planChangeCredit
     if (credit && credit.state !== 'RELEASED') {
       if (credit.state !== 'RESERVED') throw new CreditInUseError()
@@ -536,8 +582,32 @@ export class PaymentAggregate extends AggregateRoot<string> {
       this.releaseUnstartedPlanChangeCredit(credit.changeId, credit.targetSubscriptionId, now)
     }
     const course = this.courseCredit
-    if (course && course.state !== 'RELEASED') {
-      // Estorno do curso invalida o crédito NÃO usado; em uso, espera a conferência do pedido.
+    if (
+      courseCreditAcknowledgment &&
+      (course?.state !== 'APPLIED' ||
+        course.id !== courseCreditAcknowledgment.claimId ||
+        course.orderId !== courseCreditAcknowledgment.orderId)
+    )
+      throw new CourseCreditConflictError(
+        'O crédito do curso mudou desde a conferência. Abra a venda de novo antes de estornar.',
+      )
+    if (course?.state === 'APPLIED') {
+      if (!courseCreditAcknowledgment) throw new CourseCreditRefundAcknowledgmentRequiredError()
+      // Conferido com o mesmo leitor estrito ANTES de gravar: o que entra sempre volta a ler.
+      const acknowledgment = readCourseCreditRefundAcknowledgment({
+        claimId: course.id,
+        orderId: course.orderId,
+        familyId: course.familyId,
+        amountInCents: course.amountInCents,
+        actorId: courseCreditAcknowledgment.actorId,
+        acknowledgedAt: now.toISOString(),
+      })
+      this.state.metadata = {
+        ...this.state.metadata,
+        courseCreditRefundAcknowledgment: acknowledgment,
+      }
+    } else if (course && course.state !== 'RELEASED') {
+      // Estorno do curso invalida o crédito NÃO usado; com o pedido em andamento, espera.
       if (course.state !== 'RESERVED') throw new CourseCreditInUseError()
       this.state.metadata = {
         ...this.state.metadata,
@@ -620,6 +690,157 @@ export class PaymentAggregate extends AggregateRoot<string> {
     return true
   }
 
+  get partialRefunds(): PartialRefund[] {
+    return readPartialRefunds(this.state.metadata.partialRefunds)
+  }
+
+  /**
+   * Pede uma devolução parcial (só Pix) pela chave de quem pede: a mesma chave devolve a operação
+   * já registrada, e outro valor com ela é conflito. Uma por vez, a soma nunca passa do pago, e
+   * nunca junto do estorno integral nem de um crédito vivo financiado por este pagamento. A
+   * execução identificada fica durável antes do efeito externo, como no estorno integral.
+   */
+  requestPartialRefund(
+    input: Readonly<{
+      consumerId: string
+      key: string
+      amountInCents: bigint
+      reason: string
+      attribution?: FamilyRefundScope
+    }>,
+    now: Date,
+  ): { refund: PartialRefund; created: boolean } {
+    const refunds = this.partialRefunds
+    const same = refunds.find(
+      (item) => item.consumerId === input.consumerId && item.key === input.key,
+    )
+    if (same) {
+      if (
+        same.amountInCents !== input.amountInCents.toString() ||
+        same.reason !== input.reason ||
+        !sameRefundAttribution(same.attribution, input.attribution)
+      )
+        throw new PartialRefundConflictError('Esta devolução já foi pedida com outro valor.')
+      return { refund: same, created: false }
+    }
+    if (input.consumerId !== this.state.consumerId)
+      throw new PartialRefundConflictError('O pagamento é de outro consumidor.')
+    if (this.state.status !== 'PAID')
+      throw new PartialRefundConflictError('Só um pagamento pago recebe devolução parcial.')
+    const txid = this.state.txid
+    if (this.state.method.type !== 'PIX' || !txid)
+      throw new PartialRefundNotSupportedError(
+        'A devolução parcial no cartão ainda não tem prova do valor devolvido pela operadora; trate com a equipe financeira.',
+      )
+    const integral = this.refundOperation
+    if (integral && integral.state !== 'REJECTED')
+      throw new PartialRefundConflictError('O pagamento tem um estorno integral em andamento.')
+    const plan = this.planChangeCredit
+    const course = this.courseCredit
+    if ((plan && plan.state !== 'RELEASED') || (course && course.state !== 'RELEASED'))
+      throw new PartialRefundConflictError(
+        'O pagamento financia um crédito; confira o crédito antes de devolver.',
+      )
+    if (refunds.some((item) => !partialRefundTerminal(item)))
+      throw new PartialRefundConflictError(
+        'Outra devolução deste pagamento ainda não terminou. Tente de novo em instantes.',
+      )
+    if (refunds.length >= PARTIAL_REFUND_LIMIT)
+      throw new PartialRefundConflictError('Devoluções demais neste pagamento; fale com a equipe.')
+    if (
+      input.amountInCents <= 0n ||
+      partialRefundCommittedCents(refunds) + input.amountInCents > this.state.amount.amountInCents
+    )
+      throw new PartialRefundConflictError('A devolução passa do que resta deste pagamento.')
+    const id = crypto.randomUUID()
+    const attribution = resolveFamilyRefundAttribution(
+      this.state.metadata,
+      this.state.amount.amountInCents,
+      input.attribution,
+    )
+    const refund = readPartialRefunds([
+      {
+        ...(attribution ? { version: 2, attribution } : {}),
+        id,
+        key: input.key,
+        consumerId: input.consumerId,
+        paymentId: this.id,
+        txid,
+        amountInCents: input.amountInCents.toString(),
+        reason: input.reason,
+        state: 'EXECUTING',
+        requestedAt: now.toISOString(),
+        executionId: crypto.randomUUID(),
+        startedAt: now.toISOString(),
+        observedAt: null,
+        completedAt: null,
+        providerRefundId: id.replaceAll('-', ''),
+        providerStatus: null,
+      },
+    ])[0] as PartialRefund
+    assertFamilyRefundBounds(this.state.metadata, this.state.amount.amountInCents, [
+      ...refunds,
+      refund,
+    ])
+    this.state.metadata = { ...this.state.metadata, partialRefunds: [...refunds, refund] }
+    this.state.updatedAt = new Date(now)
+    this.addEvent(
+      new PaymentPartialRefundUpdatedEvent(this.id, {
+        consumerId: this.state.consumerId,
+        partialRefundId: refund.id,
+      }),
+    )
+    return { refund, created: true }
+  }
+
+  /** Observação do provedor sobre a devolução parcial da execução dada; terminal não muda. */
+  observePartialRefund(
+    executionId: string,
+    state: 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED',
+    providerStatus: string,
+    now: Date,
+  ): boolean {
+    const refunds = this.partialRefunds
+    const index = refunds.findIndex((item) => item.executionId === executionId)
+    const current = refunds[index]
+    if (!current || partialRefundTerminal(current)) return false
+    const terminal = state === 'SUCCEEDED' || state === 'REJECTED'
+    const next = refunds.map((item, position) =>
+      position === index
+        ? {
+            ...item,
+            state,
+            observedAt: now.toISOString(),
+            providerStatus,
+            completedAt: terminal ? now.toISOString() : null,
+          }
+        : item,
+    )
+    const stored = readPartialRefunds(next)
+    this.state.metadata = { ...this.state.metadata, partialRefunds: stored }
+    this.state.updatedAt = new Date(now)
+    this.addEvent(
+      new PaymentPartialRefundUpdatedEvent(this.id, {
+        consumerId: this.state.consumerId,
+        partialRefundId: current.id,
+      }),
+    )
+    // Só a liquidação provada vira evento: bônus e nota fiscal se ajustam pelo dinheiro que saiu.
+    if (state === 'SUCCEEDED') {
+      this.addEvent(
+        new PaymentPartiallyRefundedEvent(this.id, {
+          consumerId: this.state.consumerId,
+          partialRefundId: current.id,
+          amountInCents: current.amountInCents,
+          settledRefundedInCents: partialRefundSettledCents(stored).toString(),
+          paidAmountInCents: this.state.amount.amountInCents.toString(),
+          completedAt: now.toISOString(),
+        }),
+      )
+    }
+    return true
+  }
+
   get planChangeCredit(): PlanChangeCreditClaim | null {
     return readPlanChangeCredit(this.state.metadata.planChangeCredit)
   }
@@ -651,6 +872,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     if (
       this.state.status !== 'PAID' ||
       (refund && refund.state !== 'REJECTED') ||
+      partialRefundCommittedCents(this.partialRefunds) > 0n ||
       (course && course.state !== 'RELEASED') ||
       input.sourcePaymentId !== this.id ||
       input.consumerId !== this.consumerId
@@ -819,8 +1041,35 @@ export class PaymentAggregate extends AggregateRoot<string> {
     return true
   }
 
+  get courseCreditRefundAcknowledgment(): CourseCreditRefundAcknowledgment | null {
+    return readCourseCreditRefundAcknowledgment(
+      this.state.metadata.courseCreditRefundAcknowledgment,
+    )
+  }
+
   get courseCredit(): CourseCreditClaim | null {
     return readCourseCreditClaim(this.state.metadata.courseCredit)
+  }
+
+  get courseCreditClaims(): readonly CourseCreditClaim[] {
+    return readCourseCreditClaims(this.state.metadata)
+  }
+
+  courseCreditById(claimId: string): CourseCreditClaim | null {
+    return (
+      this.courseCreditClaims.find((claim) => claim.id.toLowerCase() === claimId.toLowerCase()) ??
+      null
+    )
+  }
+
+  courseCreditByOperation(consumerId: string, operationId: string): CourseCreditClaim | null {
+    return (
+      this.courseCreditClaims.find(
+        (claim) =>
+          claim.consumerId === consumerId &&
+          claim.operationId.toLowerCase() === operationId.toLowerCase(),
+      ) ?? null
+    )
   }
 
   /**
@@ -839,17 +1088,19 @@ export class PaymentAggregate extends AggregateRoot<string> {
     },
     now: Date,
   ): { claim: CourseCreditClaim; created: boolean } {
+    const replay = this.courseCreditByOperation(input.consumerId, input.operationId)
+    if (replay) {
+      if (
+        replay.orderId !== input.orderId ||
+        replay.familyId !== input.familyId ||
+        replay.buyerAccountId !== input.buyerAccountId ||
+        replay.amountInCents !== String(input.amountCents)
+      )
+        throw new CourseCreditConflictError('Esta operação já foi usada com outro pedido.')
+      return { claim: replay, created: false }
+    }
     const prior = this.courseCredit
     if (prior && prior.state !== 'RELEASED') {
-      if (
-        prior.operationId === input.operationId &&
-        prior.consumerId === input.consumerId &&
-        prior.orderId === input.orderId &&
-        prior.familyId === input.familyId &&
-        prior.buyerAccountId === input.buyerAccountId &&
-        prior.amountInCents === String(input.amountCents)
-      )
-        return { claim: prior, created: false }
       throw new CourseCreditSourceBusyError()
     }
     const plan = this.planChangeCredit
@@ -858,7 +1109,8 @@ export class PaymentAggregate extends AggregateRoot<string> {
     if (
       input.consumerId !== this.consumerId ||
       this.state.status !== 'PAID' ||
-      (refund && refund.state !== 'REJECTED')
+      (refund && refund.state !== 'REJECTED') ||
+      partialRefundCommittedCents(this.partialRefunds) > 0n
     )
       throw new CourseCreditNotEligibleError(
         'O pagamento do curso não está liquidado, está em estorno ou é de outra origem.',
@@ -919,7 +1171,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     targets: readonly CourseCreditTarget[],
     now: Date,
   ): { claim: CourseCreditClaim; changed: boolean } {
-    const claim = this.courseCredit
+    const claim = this.courseCreditById(claimId)
     if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
     const fixed = readCourseCreditTargets(targets)
     if (fixed.length === 0)
@@ -959,7 +1211,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     proof: { zeroCharge: true } | { targetPaymentIds: readonly string[] },
     now: Date,
   ): { claim: CourseCreditClaim; changed: boolean } {
-    const claim = this.courseCredit
+    const claim = this.courseCreditById(claimId)
     if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
     if (claim.state === 'APPLIED') return { claim, changed: false }
     const zero = 'zeroCharge' in proof
@@ -990,7 +1242,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     reason: 'BEFORE_TARGET_EXECUTION' | 'TARGETS_UNPAID',
     now: Date,
   ): { claim: CourseCreditClaim; changed: boolean } {
-    const claim = this.courseCredit
+    const claim = this.courseCreditById(claimId)
     if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
     if (claim.state === 'RELEASED') return { claim, changed: false }
     if (

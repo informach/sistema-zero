@@ -12,6 +12,7 @@ import type {
   ReactionTarget,
 } from '../../../domain/ports/reaction-repository.port'
 import type { ContentMutationScope } from '../../../domain/ports/thread-repository.port'
+import { assertCommunityAgreementOn } from './community-agreements.repository'
 import { lockContentTarget } from './content-lock'
 import type { Database } from './db'
 import { assertGeneralTargetVisible } from './general-content-visibility'
@@ -45,6 +46,7 @@ export class DrizzleReactionRepository implements ReactionRepository {
       if (!thread) throw new ThreadNotFoundError()
       await assertGeneralTargetVisible(work, current, thread, target, targetId)
       await assertGeneralParticipation(work, current, thread.channelId, 'react')
+      await assertCommunityAgreementOn(work, current, thread.channelId)
       await budget()
       await tx
         .insert(reactions)

@@ -39,6 +39,7 @@ export function createCourseExecutionHttpFixture(input: {
   certificates: CertificateRepository
   clock: () => Date
   materialActors: MembersRoutesDeps['courseExecution']['materialActors']
+  parentCatalog: MembersRoutesDeps['courseExecution']['parentCatalog']
   downloads?: MembersRoutesDeps['courseExecution']['downloads']
   /** "Minha lista": o serviço real com identidade própria sintética e repositório em memória. */
   saved: MembersRoutesDeps['courseExecution']['saved']
@@ -100,6 +101,7 @@ export function createCourseExecutionHttpFixture(input: {
     return { lesson, config: block.content }
   }
   return {
+    parentCatalog: input.parentCatalog,
     collection: {
       list: async (request, audience = 'adult', learner = 'child') => {
         if (request.actor.privileged) {

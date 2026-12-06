@@ -1,0 +1,204 @@
+import {
+  type ActivityCatalogueCursor,
+  ActivityCatalogueCursorSchema,
+  ActivityCatalogueLibraryPageSchema,
+  ActivityCataloguePageSchema,
+  type ActivityCatalogueQuery,
+} from '@sistemazero/core/activity-attempts'
+import { ValidationError } from '@sistemazero/core/errors'
+import { type SQL, sql } from 'drizzle-orm'
+import { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import type {
+  ActivityCatalogueAuthority,
+  ActivityCatalogueReader,
+} from '../../../domain/ports/activity-catalogue.port'
+import type { Database } from './db'
+import { withLearningStorageRead } from './learning-storage-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import { transientSqlFailure } from './transient-sql-failure'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+type LibraryRow = { libraryId: string; title: string; description: string; createdAt: string }
+type ActivityRow = {
+  activityId: string
+  revisionId: string
+  number: number
+  title: string
+  publishedAt: string
+  variants: { id: string; title: string }[]
+  levels: { from: number; to: number } | null
+  createdAt: string
+}
+const exact = (column: SQL) =>
+  sql<string>`to_char(${column} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
+const homeVariant = sql`exists(select 1 from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home')`
+const active = sql`r.id=a.current_revision_id and w.revision_id is null and ${homeVariant}`
+
+function after(
+  query: ActivityCatalogueQuery,
+  kind: ActivityCatalogueCursor['kind'],
+  libraryId: string | null,
+) {
+  if (query.after === undefined) return null
+  let raw: unknown
+  try {
+    raw = JSON.parse(query.after)
+  } catch {
+    throw new ValidationError('Página inválida. Abra a lista novamente.')
+  }
+  const parsed = ActivityCatalogueCursorSchema.safeParse(raw)
+  if (!parsed.success || parsed.data.kind !== kind || parsed.data.libraryId !== libraryId)
+    throw new ValidationError('Página inválida. Abra a lista novamente.')
+  return parsed.data
+}
+function lower(cursor: ActivityCatalogueCursor | null, alias: SQL) {
+  return cursor
+    ? sql`(${alias}.created_at,${alias}.id)>(${cursor.createdAt}::timestamptz,${cursor.id}::uuid)`
+    : sql`true`
+}
+
+/** One bounded candidate page per original authority window. No catalogue-wide expansion. */
+export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date,
+  ) {}
+  private read<T>(
+    current: ActivityCatalogueAuthority,
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
+  ) {
+    current.assertCurrent()
+    if (current instanceof CurrentActivityLearner)
+      return withPrivateLearningStorage(() =>
+        withLearningStorageRead(
+          this.db,
+          current.storage,
+          this.clock,
+          async (tx, _identity, budget) => {
+            const beforeSql = async () => {
+              current.assertCurrent()
+              await budget(current.validUntil)
+              current.assertCurrent()
+            }
+            const result = await work(tx, beforeSql)
+            current.assertCurrent()
+            return result
+          },
+        ),
+      )
+    return withPrivateLearningStorage(() =>
+      this.db
+        .transaction(
+          async (tx) => {
+            const beforeSql = async () => {
+              const remaining = Math.max(
+                1,
+                Date.parse(current.validUntil) - current.assertCurrent(),
+              )
+              await tx.execute(
+                sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
+              )
+              current.assertCurrent()
+            }
+            const result = await work(tx, beforeSql)
+            current.assertCurrent()
+            return result
+          },
+          { isolationLevel: 'repeatable read', accessMode: 'read only' },
+        )
+        .then((result) => {
+          current.assertCurrent()
+          return result
+        })
+        .catch((cause: unknown) => {
+          if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+          throw cause
+        }),
+    )
+  }
+  async libraries(current: ActivityCatalogueAuthority, query: ActivityCatalogueQuery) {
+    const cursor = after(query, 'libraries', null)
+    return this.read(current, async (tx, budget) => {
+      await budget()
+      const rows = await tx.execute<LibraryRow>(sql`
+        select l.id as "libraryId",l.title,l.description,${exact(sql`l.created_at`)} as "createdAt"
+        from members.activity_libraries l where l.state='published' and ${lower(cursor, sql`l`)}
+        and exists(select 1 from members.activities a join members.activity_revisions r on r.id=a.current_revision_id
+          left join members.activity_revision_withdrawals w on w.revision_id=r.id
+          where a.library_id=l.id and ${active})
+        order by l.created_at,l.id limit ${query.limit + 1}`)
+      const items = Array.from(rows).slice(0, query.limit),
+        last = items.at(-1)
+      const hasMore = rows.length > query.limit
+      return ActivityCatalogueLibraryPageSchema.parse({
+        items: items.map(({ createdAt: _at, ...item }) => item),
+        hasMore,
+        nextCursor:
+          hasMore && last
+            ? { kind: 'libraries', libraryId: null, createdAt: last.createdAt, id: last.libraryId }
+            : null,
+      })
+    })
+  }
+  async library(current: ActivityCatalogueAuthority, libraryId: string) {
+    return this.read(current, async (tx, budget) => {
+      await budget()
+      const [row] = await tx.execute<
+        Omit<LibraryRow, 'createdAt'>
+      >(sql`select l.id as "libraryId",l.title,l.description
+        from members.activity_libraries l where l.id=${libraryId}::uuid and l.state='published'
+        and exists(select 1 from members.activities a join members.activity_revisions r on r.id=a.current_revision_id
+          left join members.activity_revision_withdrawals w on w.revision_id=r.id
+          where a.library_id=l.id and ${active})`)
+      return row ?? null
+    })
+  }
+  async currentRevision(
+    current: ActivityCatalogueAuthority,
+    libraryId: string,
+    activityId: string,
+  ) {
+    return this.read(current, async (tx, budget) => {
+      await budget()
+      const [row] = await tx.execute<{ revisionId: string }>(sql`
+        select r.id as "revisionId" from members.activities a
+        join members.activity_libraries l on l.id=a.library_id
+        join members.activity_revisions r on r.id=a.current_revision_id
+        left join members.activity_revision_withdrawals w on w.revision_id=r.id
+        where a.id=${activityId}::uuid and l.id=${libraryId}::uuid and l.state='published' and ${active}`)
+      return row?.revisionId ?? null
+    })
+  }
+  async activities(
+    current: ActivityCatalogueAuthority,
+    libraryId: string,
+    query: ActivityCatalogueQuery,
+  ) {
+    const cursor = after(query, 'activities', libraryId)
+    return this.read(current, async (tx, budget) => {
+      await budget()
+      const rows = await tx.execute<ActivityRow>(sql`
+        select a.id as "activityId",r.id as "revisionId",r.number,r.title,${exact(sql`r.published_at`)} as "publishedAt",
+          ${exact(sql`a.created_at`)} as "createdAt",coalesce((select jsonb_agg(jsonb_build_object('id',v->>'id','title',v->>'title'))
+            from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home'),'[]'::jsonb) as variants,
+          r.content->'record'->'levels' as levels
+        from members.activities a join members.activity_libraries l on l.id=a.library_id
+        join members.activity_revisions r on r.id=a.current_revision_id
+        left join members.activity_revision_withdrawals w on w.revision_id=r.id
+        where l.id=${libraryId}::uuid and l.state='published' and ${active} and ${lower(cursor, sql`a`)}
+        order by a.created_at,a.id limit ${query.limit + 1}`)
+      const items = Array.from(rows).slice(0, query.limit),
+        last = items.at(-1),
+        hasMore = rows.length > query.limit
+      return ActivityCataloguePageSchema.parse({
+        items: items.map(({ createdAt: _at, ...item }) => item),
+        hasMore,
+        nextCursor:
+          hasMore && last
+            ? { kind: 'activities', libraryId, createdAt: last.createdAt, id: last.activityId }
+            : null,
+      })
+    })
+  }
+}

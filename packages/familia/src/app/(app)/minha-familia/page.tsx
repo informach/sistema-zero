@@ -1,7 +1,7 @@
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import { resolveProfileAllowance } from '@sistemazero/member-shell/lib/profile-allowance'
 import { requestedStudyDestination } from '@sistemazero/member-shell/lib/study-access'
-import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { redirect } from 'next/navigation'
 import { ProfilesUnavailable } from '@/components/familia/parents/profiles-unavailable'
 import { canViewParentArea } from '@/lib/parent-view-session'

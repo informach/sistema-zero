@@ -12,6 +12,7 @@ import type {
   ListCreationsService,
   ReserveCreationUploadService,
 } from '../../../application/creations/creations.service'
+import { isLessonCreationTool } from '../../../domain/creations/creation'
 import {
   assertInternalCaller,
   isPrivilegedActor,
@@ -93,7 +94,13 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
   function services(
     audience: 'adult' | 'kids' | undefined,
     headers: Record<string, string | undefined>,
+    tool: Parameters<typeof isLessonCreationTool>[0],
   ) {
+    if (
+      isLessonCreationTool(tool) &&
+      (audience === 'adult' || resolveLearnerSubjectKind(headers) === 'adult_account')
+    )
+      throw new ForbiddenError('Use o transporte atual dos rascunhos adultos.')
     if (audience !== 'adult') return deps
     resolveAdultLearnerId(headers)
     if (!deps.adult) throw new ForbiddenError('Biblioteca adulta indisponível.')
@@ -108,10 +115,14 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .get(
         '/:tool',
         async ({ headers, params, query }) =>
-          services(query.audience, headers).list.execute(resolveUserId(headers), params.tool, {
-            ...(query.cursor ? { cursor: query.cursor } : {}),
-            ...(query.limit !== undefined ? { limit: query.limit } : {}),
-          }),
+          services(query.audience, headers, params.tool).list.execute(
+            resolveUserId(headers),
+            params.tool,
+            {
+              ...(query.cursor ? { cursor: query.cursor } : {}),
+              ...(query.limit !== undefined ? { limit: query.limit } : {}),
+            },
+          ),
         { params: CreationToolParams, query: CreationListQuery },
       )
       // Chamado pelo cron autenticado: remove no máximo um lote de lápides fora da retenção.
@@ -120,7 +131,7 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .post(
         '/:tool/:itemId/upload',
         async ({ headers, params, body, query }) =>
-          services(query.audience, headers).reserveUpload.execute({
+          services(query.audience, headers, params.tool).reserveUpload.execute({
             userId: resolveUserId(headers),
             accountId: resolveAccountId(headers),
             privileged: isPrivilegedActor(headers),
@@ -147,7 +158,7 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .post(
         '/:tool/:itemId/commit',
         async ({ headers, params, body, query }) =>
-          services(query.audience, headers).commitUpload.execute({
+          services(query.audience, headers, params.tool).commitUpload.execute({
             userId: resolveUserId(headers),
             tool: params.tool,
             itemId: params.itemId,
@@ -164,7 +175,7 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .get(
         '/:tool/:itemId/download',
         async ({ headers, params, query }) =>
-          services(query.audience, headers).getDownload.execute(
+          services(query.audience, headers, params.tool).getDownload.execute(
             resolveUserId(headers),
             params.tool,
             params.itemId,
@@ -178,7 +189,7 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .delete(
         '/:tool/:itemId',
         async ({ headers, params, body, query }) =>
-          services(query.audience, headers).remove.execute(
+          services(query.audience, headers, params.tool).remove.execute(
             resolveUserId(headers),
             params.tool,
             params.itemId,

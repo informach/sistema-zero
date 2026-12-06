@@ -45,8 +45,8 @@ export const proxy = createMemberProxy({
     '/ranking',
     // "Como fazer" (biblioteca de ajuda): de todo perfil, mas só logado.
     '/como-fazer',
-    '/pais',
-    '/responsavel',
+    // `/pais` e `/responsavel` saíram (proposta Família #32, fase 1): são só redirecionamentos
+    // para o Sistema Zero Família e valem para qualquer pessoa, com ou sem sessão.
     // ⚠️ `/escola/*` (o tablet da escola, lote K) fica FORA de propósito: a página confere a sessão
     // do crachá nos cookies próprios do tablet e volta ao `/escola/entrar` sem ela.
   ],

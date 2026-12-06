@@ -272,6 +272,26 @@ describe('attachAuthorAvatars', () => {
   })
 })
 
+test('apelido público qualificado não é substituído pelo nome legado do Members', () => {
+  const row = {
+    authorId: OTHER,
+    authorKind: 'adult_account',
+    authorPublic: true,
+    authorDisplayName: 'Lua Criadora',
+  }
+  const metadata = {
+    nickname: 'Lua Atual',
+    displayName: 'Mariana Costa Nome Privado',
+    photoUrl: 'https://cdn/avatar.png',
+  }
+  const result = attachAdultPublicIdentities(row, new Map([[OTHER, metadata]]))
+  expect(result).toMatchObject({ authorDisplayName: 'Lua Atual', authorPublic: true })
+  expect(JSON.stringify(result)).not.toContain(metadata.displayName)
+  expect(
+    attachAdultPublicIdentities(row, new Map([[OTHER, { ...metadata, nickname: null }]])),
+  ).toMatchObject({ authorDisplayName: 'Criador(a)' })
+})
+
 test('perfil adulto privado não volta a ser público por snapshot antigo do Hub', () => {
   const snapshot = {
     authorId: OTHER,
@@ -287,7 +307,7 @@ test('perfil adulto privado não volta a ser público por snapshot antigo do Hub
   })
   expect(
     redactAuthors(
-      attachAdultPublicIdentities(snapshot, new Map([[OTHER, { displayName: 'Nome escolhido' }]])),
+      attachAdultPublicIdentities(snapshot, new Map([[OTHER, { nickname: 'Nome escolhido' }]])),
       ME,
       false,
       'adult_account',
@@ -317,7 +337,7 @@ test('adulto: foto e etapa só de quem mostra o perfil, nunca de um retrato anti
   }
   const out = attachAdultPublicIdentities(
     page,
-    new Map([['user-public', { displayName: 'Ana', photoUrl: 'https://cdn/ana.png', journey }]]),
+    new Map([['user-public', { nickname: 'Ana', photoUrl: 'https://cdn/ana.png', journey }]]),
   ) as { items: Record<string, unknown>[] }
   expect(out.items[0]).toMatchObject({
     authorPublic: false,
@@ -346,7 +366,7 @@ test('UUID igual sozinho não marca posse e os diretórios não atravessam names
   const enriched = attachAuthorAvatars(
     attachAdultPublicIdentities(
       both,
-      new Map([[ME, { displayName: 'Adulto público', photoUrl: 'https://adult.test/photo' }]]),
+      new Map([[ME, { nickname: 'Adulto público', photoUrl: 'https://adult.test/photo' }]]),
     ),
     { [ME]: { photoUrl: 'https://child.test/avatar', level: 'noob' } },
   )

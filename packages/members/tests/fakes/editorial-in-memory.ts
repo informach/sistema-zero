@@ -128,9 +128,10 @@ export class InMemoryEditorialRepository implements EditorialRepository {
     key: string,
     value: { done: true; by: EditorialPerson; note: string | null } | { done: false },
     now: Date,
+    options: { allowPublished?: boolean } = {},
   ) {
     const item = this.items.find((candidate) => candidate.id === id)
-    if (!item || item.stage === 'publicado') return null
+    if (!item || (item.stage === 'publicado' && !options.allowPublished)) return null
     if (value.done && key === FINAL_REVIEW_CHECK) {
       if (!item.author) throw finalReviewNeedsAuthor()
       if (item.author.userId === value.by.userId) throw finalReviewSamePerson()

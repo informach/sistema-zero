@@ -1,20 +1,24 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { z } from 'zod'
 import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   FamilyOrderConflictError,
+  FamilyOrderNotFoundError,
   OrderDependencyUnavailableError,
   pendingFamilyAuthority,
 } from '../../src/server/family-order/ports'
 
 const TOKEN = 'funnel-internal-token-p105-http'
 type Orders = Parameters<typeof handleFamilyOrderAction>[2]['orders']
+type Riders = Parameters<typeof handleFamilyOrderAction>[2]['riders']
 
 function call(
   action: string,
   body: unknown,
   orders: Partial<Orders>,
   token: string | null = TOKEN,
+  riders: Partial<Riders> = {},
 ) {
   const headers: Record<string, string> = { 'content-type': 'application/json' }
   if (token) headers['x-internal-token'] = token
@@ -25,7 +29,7 @@ function call(
       body: JSON.stringify(body),
     }),
     action,
-    { internalToken: TOKEN, orders: orders as Orders },
+    { internalToken: TOKEN, orders: orders as Orders, riders: riders as Riders },
   )
 }
 
@@ -73,6 +77,43 @@ describe('P1-05: rota interna do pedido familiar', () => {
     expect(await response.json()).toEqual({ orders: [], nextCursor: cursor })
   })
 
+  test('opções do crédito do curso: encaminha o corpo e recusa inválido com 422', async () => {
+    const input = { accountId: randomUUID(), baseNetCents: 319000 }
+    let seen: unknown
+    const option = {
+      paymentId: randomUUID(),
+      ownerAccountId: input.accountId,
+      name: 'Curso',
+      accessEndsAt: null,
+      paidCents: 19700,
+      creditCents: 19700,
+      unusedCents: 0,
+      coversFirstMonth: false,
+      refusal: null,
+    }
+    const response = await call('course-credit-options', input, {
+      courseCreditOptions: async (body) => {
+        seen = body
+        return { options: [option] }
+      },
+    })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(seen).toEqual(input)
+    expect(await response.json()).toEqual({ options: [option] })
+    const invalid = await call(
+      'course-credit-options',
+      {},
+      {
+        courseCreditOptions: async (body) => {
+          z.strictObject({ accountId: z.uuid() }).parse(body)
+          return { options: [] }
+        },
+      },
+    )
+    expect(invalid.status).toBe(422)
+  })
+
   test('ação desconhecida, corpo inválido, conflito e consulta sem cache', async () => {
     expect((await call('pagar', {}, {})).status).toBe(404)
     expect((await call('status', { accountId: 'x' }, {})).status).toBe(422)
@@ -101,5 +142,32 @@ describe('P1-05: rota interna do pedido familiar', () => {
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(seen).toEqual([accountId, orderId])
+  })
+
+  test('extras na mensalidade: listar e retirar chegam à fila com o corpo inteiro', async () => {
+    const seen: [string, unknown][] = []
+    const riders = {
+      list: async (body: unknown) => {
+        seen.push(['list', body])
+        return { riders: [] }
+      },
+      leave: async (body: unknown) => {
+        seen.push(['leave', body])
+        throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
+      },
+    }
+    const listBody = { accountId: randomUUID(), familyId: randomUUID() }
+    const listed = await call('recurring-riders', listBody, {}, TOKEN, riders)
+    expect(listed.status).toBe(200)
+    expect(listed.headers.get('cache-control')).toBe('private, no-store')
+    expect(await listed.json()).toEqual({ riders: [] })
+    const leaveBody = { ...listBody, orderId: randomUUID(), componentId: randomUUID() }
+    const left = await call('recurring-rider-leave', leaveBody, {}, TOKEN, riders)
+    expect(left.status).toBe(404)
+    expect(seen).toEqual([
+      ['list', listBody],
+      ['leave', leaveBody],
+    ])
+    expect((await call('recurring-riders', listBody, {}, null, riders)).status).toBe(401)
   })
 })

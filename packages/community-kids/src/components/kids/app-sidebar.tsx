@@ -164,6 +164,7 @@ export function AppSidebar({
   tools = null,
   arquipelagoLiberado = false,
   walls = null,
+  parentAreaHref,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
@@ -174,6 +175,8 @@ export function AppSidebar({
   arquipelagoLiberado?: boolean
   /** Os murais da criança (lote 17); `null` (leitura falha ou sem perfil) = o menu de hoje. */
   walls?: NavWalls | null
+  /** A "Área dos pais" do menu do avatar: o login do Sistema Zero Família. */
+  parentAreaHref?: string
 }) {
   const pathname = usePathname()
   // Modo foco da aula: o aluno pode esconder o menu p/ ganhar área útil (só em
@@ -248,6 +251,7 @@ export function AppSidebar({
           avatarPhotoUrl={avatarPhotoUrl}
           direction="up"
           variant="card"
+          parentAreaHref={parentAreaHref}
         />
       </div>
     </aside>

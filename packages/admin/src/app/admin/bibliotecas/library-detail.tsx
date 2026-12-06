@@ -1,6 +1,10 @@
 'use client'
 
-import type { ActivityDraftView, ActivityLibraryView } from '@sistemazero/core/activity-library'
+import type {
+  ActivityDraftView,
+  ActivityLibraryActivitySummary,
+  ActivityLibraryView,
+} from '@sistemazero/core/activity-library'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@sistemazero/ui/card'
@@ -27,7 +31,6 @@ import {
   curriculumFrameworkProblem,
   formatDateTime,
   LIBRARY_STATE_LABELS,
-  type LibraryActivitySummary,
   pendingRequestIds,
 } from '@/lib/activity-library'
 import { ErrorNote } from './activity-fields'
@@ -43,16 +46,18 @@ const failureOf = (error: unknown): Failure => ({
 export function LibraryDetail({
   library,
   activities,
+  hasMore,
   canWrite,
   onBack,
   onOpenDraft,
   onLibraryChanged,
 }: {
   library: ActivityLibraryView
-  activities: readonly LibraryActivitySummary[] | null
+  activities: readonly ActivityLibraryActivitySummary[] | null
+  hasMore: boolean
   canWrite: boolean
   onBack: () => void
-  onOpenDraft: (draftId: string) => void
+  onOpenDraft: (draftId: string, activityId: string) => void
   onLibraryChanged: (library: ActivityLibraryView) => void
 }) {
   const [title, setTitle] = useState(library.title)
@@ -148,7 +153,7 @@ export function LibraryDetail({
         ...body,
       })
       draftIds.current.settle()
-      onOpenDraft(draft.id)
+      onOpenDraft(draft.id, draft.activityId)
     } catch (error) {
       setFailure(failureOf(error))
     } finally {
@@ -280,6 +285,10 @@ export function LibraryDetail({
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <Spinner /> Carregando as atividades…
             </p>
+          ) : activities.length === 0 && hasMore ? (
+            <p role="status" className="text-sm text-muted-foreground">
+              Ainda há atividades para consultar.
+            </p>
           ) : activities.length === 0 ? (
             <EmptyState title="Nenhuma atividade ainda" />
           ) : (
@@ -298,7 +307,7 @@ export function LibraryDetail({
                       <button
                         type="button"
                         className="text-left font-medium text-primary hover:underline"
-                        onClick={() => onOpenDraft(activity.draftId)}
+                        onClick={() => onOpenDraft(activity.draftId, activity.activityId)}
                       >
                         {activity.title || 'Sem título'}
                       </button>

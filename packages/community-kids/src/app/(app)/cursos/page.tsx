@@ -7,6 +7,7 @@ import {
 import { Sparkles } from 'lucide-react'
 import { CatalogCourseCard } from '@/components/kids/catalog-course-card'
 import { KidsCreatorCatalog } from '@/components/kids/creator-curriculum-page'
+import { KidsEditorialTracks } from '@/components/kids/editorial-tracks'
 import { JourneyMap } from '@/components/kids/journey-map'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
@@ -21,6 +22,7 @@ import {
   getStudioUnlocksReadonly,
   listCatalog,
   listMyCourses,
+  listPublishedTracksReadonly,
 } from '@/server/members'
 import { LibrariesEntry } from '../bibliotecas/libraries-entry'
 
@@ -34,18 +36,21 @@ export default async function CatalogPage() {
   if (collection.body?.viewMode === 'content_preview')
     return <CourseCollectionPreview courses={collection.body.courses} skin="kids" />
   const nativeCourses = requireStudyCourses(collection.body)
-  const [{ status, body }, gamification, studioRes, mineRes, unlocksRes] = await Promise.all([
-    listCatalog(),
-    getGamificationReadonly(),
-    // Posse do Estúdio Completo (produto vendido à parte): só com ela o estado
-    // "em dia" oferece criar um jogo. Best-effort — soluço só esconde o atalho.
-    checkStudioAccessReadonly().catch(() => null),
-    // O progresso das aventuras (aulas feitas) mora em "Meus cursos"; o catálogo é vitrine.
-    // Best-effort: sem ele, o cartão cai no "Liberado" + "Acessar aventura".
-    Promise.resolve(collection),
-    // Os blocos conquistados: sem nenhum, o Estúdio livre está trancado e o atalho some.
-    getStudioUnlocksReadonly().catch(() => null),
-  ])
+  const [{ status, body }, gamification, studioRes, mineRes, unlocksRes, tracks] =
+    await Promise.all([
+      listCatalog(),
+      getGamificationReadonly(),
+      // Posse do Estúdio Completo (produto vendido à parte): só com ela o estado
+      // "em dia" oferece criar um jogo. Best-effort — soluço só esconde o atalho.
+      checkStudioAccessReadonly().catch(() => null),
+      // O progresso das aventuras (aulas feitas) mora em "Meus cursos"; o catálogo é vitrine.
+      // Best-effort: sem ele, o cartão cai no "Liberado" + "Acessar aventura".
+      Promise.resolve(collection),
+      // Os blocos conquistados: sem nenhum, o Estúdio livre está trancado e o atalho some.
+      getStudioUnlocksReadonly().catch(() => null),
+      // As trilhas editoriais (Etapa 3): falha só esconde a prateleira.
+      listPublishedTracksReadonly().catch(() => null),
+    ])
   if (status !== 200) throw new Error('Falha ao carregar o catálogo')
   const courses = body?.courses ?? []
   /**
@@ -74,6 +79,7 @@ export default async function CatalogPage() {
           mine={mineRes?.status === 200 ? nativeCourses : []}
         />
         <LibrariesEntry />
+        <KidsEditorialTracks tracks={tracks} courses={courses} />
       </>
     )
   const completionByLevel = tierCompletionByLevel(courses, journey)
@@ -127,6 +133,7 @@ export default async function CatalogPage() {
           </div>
         </KidsBand>
         <LibrariesEntry />
+        <KidsEditorialTracks tracks={tracks} courses={courses} />
         {/* O mapa é a tela inteira: faixa azul-céu do começo ao fim, como na
             referência, com a fita e os medalhões por cima dela. */}
         <KidsBand tone={aventuras.length > 0 ? 'ceu' : 'lilas'}>

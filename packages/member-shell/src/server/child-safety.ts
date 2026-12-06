@@ -3,7 +3,7 @@ import 'server-only'
 /**
  * Cláusula de segurança infantil do Pensa — SEMPRE presente no system de TODO
  * prompt do modo kids (chat e sínteses). Espelha o espírito do SYSTEM_PROMPT do
- * `server/openrouter.ts` (describe do Mural) e do CHILD_SAFETY_CLAUSE do studio,
+ * `server/studio-description.ts` (describe do Mural) e do CHILD_SAFETY_CLAUSE do studio,
  * com as regras específicas de uma CONVERSA com criança.
  */
 export const PENSA_CHILD_SAFETY_CLAUSE = [

@@ -1,3 +1,4 @@
+import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import type { InstitutionGrade } from '@sistemazero/core/institutions'
 import type { Attachment, AttachmentLimits } from '../../domain/attachment/attachment'
 import {
@@ -46,6 +47,13 @@ import { threadSlug } from '../slug'
 
 const MAX_TITLE = 300
 const MAX_BODY = 50_000
+
+function assertCommunityAttachments(space: Space, attachmentIds: readonly string[] | undefined) {
+  if (space.slug === CREATOR_CLUB_SLUGS.adult && attachmentIds?.length)
+    throw new PostingNotAllowedError(
+      'Nesta comunidade, compartilhe texto e links internos, sem anexos.',
+    )
+}
 
 export interface CreateThreadCommand {
   title: string
@@ -251,6 +259,7 @@ export class ThreadService {
     if (!title || title.length > MAX_TITLE || body.length > MAX_BODY) {
       throw new PostingNotAllowedError('Título ou conteúdo inválido')
     }
+    assertCommunityAttachments(space, cmd.attachmentIds)
     const owned = await this.validateOwnedPending(actor, cmd.attachmentIds ?? [])
     // Referência a um jogo do Mural ("Mostrar meu jogo no Clube"): VALIDA que é um post
     // de vitrine ainda visível — a criança só liga um /jogar público de verdade, nunca
@@ -445,6 +454,7 @@ export class ThreadService {
     }
     const body = cmd.body.trim()
     if (!body || body.length > MAX_BODY) throw new PostingNotAllowedError('Conteúdo inválido')
+    assertCommunityAttachments(space, cmd.attachmentIds)
     const owned = await this.validateOwnedPending(actor, cmd.attachmentIds ?? [])
     const status =
       !actor.privileged && effectiveRequiresApproval(space, channel) ? 'pending' : 'visible'

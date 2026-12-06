@@ -25,6 +25,14 @@ describe('BFF das oficinas no painel: a lista do que passa', () => {
     expect(path('POST', `sessions/${ID}/recording/publish`)).not.toBeNull()
     expect(path('POST', `sessions/${ID}/occurrences`)).not.toBeNull()
     expect(path('POST', `workspaces/${ID}/return`)).not.toBeNull()
+    // Plano de conteúdo do encontro: a equipe lê, a administração revisa.
+    expect(path('GET', `sessions/${ID}/content-plan`)).toBe(
+      `/members/admin/live/sessions/${ID}/content-plan`,
+    )
+    expect(path('POST', `sessions/${ID}/content-plan`)).toBe(
+      `/members/admin/live/sessions/${ID}/content-plan`,
+    )
+    expect(path('PATCH', `sessions/${ID}/content-plan`)).toBeNull()
   })
 
   test('o roteiro antigo saiu, e a gravação do Vimeo nunca passa por aqui', () => {

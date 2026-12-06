@@ -1,6 +1,7 @@
 import { eq, sql } from 'drizzle-orm'
 import { CreationHistoryUnavailableError } from '../../../domain/creations/creation-history'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
+import type { AuthorizedLessonCreationContext } from '../../../domain/creations/lesson-creation-context'
 import type { LessonCreationStoreOrigin } from '../../../domain/creations/lesson-creation-protocol'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { readCreationSourceState } from './creation-source-control'
@@ -52,10 +53,21 @@ export async function assertLessonCreationSqlContext(
     true,
     origin.context.creationContext(origin.context.selection.operation),
   )
-  const curriculum = origin.context.curriculum
+  await assertCurrentOwnedLessonCurriculum(tx, origin.context, beforeSql)
+  origin.assertCurrent()
+}
+
+/** Same curriculum locks/publication, without activating the global canonical storage cut. */
+export async function assertCurrentOwnedLessonCurriculum(
+  tx: Tx,
+  context: AuthorizedLessonCreationContext,
+  beforeSql: () => Promise<void>,
+) {
+  context.assertCurrent()
+  const curriculum = context.curriculum
   if (curriculum) {
     const course = await lockLessonCourse(tx, curriculum.lessonId, beforeSql)
-    assertLessonSubject(origin.context.identity, course)
+    assertLessonSubject(context.identity, course)
     await beforeSql()
     const [version] = await tx
       .select({ version: courses.version })
@@ -71,5 +83,5 @@ export async function assertLessonCreationSqlContext(
       beforeSql,
     )
   }
-  origin.assertCurrent()
+  context.assertCurrent()
 }

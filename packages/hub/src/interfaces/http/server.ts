@@ -13,6 +13,7 @@ import { accountDeletionRoutes } from './routes/account-deletion.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { type AttachmentsRoutesDeps, attachmentsRoutes } from './routes/attachments.routes'
+import { communityAgreementsRoutes } from './routes/community-agreements.routes'
 import { familyShowcaseRoutes } from './routes/family-showcase.routes'
 import { generalModerationDeliveryRoutes } from './routes/general-moderation-delivery.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
@@ -25,7 +26,6 @@ import { type ShowcaseRoutesDeps, showcaseRoutes } from './routes/showcase.route
 import { type SpacesRoutesDeps, spacesRoutes } from './routes/spaces.routes'
 import { subjectReportRoutes } from './routes/subject-report.routes'
 import { type ThreadsRoutesDeps, threadsRoutes } from './routes/threads.routes'
-import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
 import { weeklyParentReportGamesRoutes } from './routes/weekly-parent-report-games.routes'
 
 export interface HttpDeps {
@@ -35,6 +35,7 @@ export interface HttpDeps {
   /** P1-02/A6: par Hub da remoção adulta V2 (só com o Auth configurado). */
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** Probe de readiness (`/readyz`): banco alcançável. */
+  communityAgreements: Parameters<typeof communityAgreementsRoutes>[0]
   readiness: ReadinessProbe
   spaces: SpacesRoutesDeps
   threads: ThreadsRoutesDeps
@@ -46,7 +47,6 @@ export interface HttpDeps {
   familyShowcase: Parameters<typeof familyShowcaseRoutes>[0]
   admin: AdminRoutesDeps
   moderation: ModerationRoutesDeps
-  webhooks: WebhooksRoutesDeps
   /** S2S direto members→hub (HMAC) — report dos pais. */
   internal: InternalRoutesDeps
   subjectReport?: Parameters<typeof subjectReportRoutes>[0]
@@ -121,6 +121,7 @@ export function createServer(deps: HttpDeps) {
 
   return app
     .use(healthRoutes(deps.readiness))
+    .use(communityAgreementsRoutes(deps.communityAgreements))
     .use(spacesRoutes(deps.spaces))
     .use(threadsRoutes(deps.threads))
     .use(attachmentsRoutes(deps.attachments))
@@ -137,7 +138,6 @@ export function createServer(deps: HttpDeps) {
     .use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
     .use(adminRoutes(deps.admin))
     .use(moderationRoutes(deps.moderation))
-    .use(webhooksRoutes(deps.webhooks))
     .use(internalRoutes(deps.internal))
     .use(deps.subjectReport ? subjectReportRoutes(deps.subjectReport) : new Elysia())
     .use(

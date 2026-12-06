@@ -22,6 +22,10 @@ export interface ProfileIdentity {
  * decide o fallback — o report pula a conta, a liga degrada p/ "Colega").
  */
 export interface AuthGateway {
+  /** Apelidos atuais do Auth; nunca nome completo nem preferência legada do Members. */
+  getAdultPublicIdentities?(
+    ids: string[],
+  ): Promise<ReadonlyMap<string, { nickname: string | null; moderated: boolean }>>
   /** Active staff accounts only; never infer staff from a missing child profile. */
   getPublicStaffNames?(ids: string[]): Promise<Map<string, string>>
   /** Identidade privada da própria família, exclusivamente para emissão. */

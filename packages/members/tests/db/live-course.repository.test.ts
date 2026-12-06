@@ -17,6 +17,7 @@ import {
   liveRecordingJobs,
   liveWorkspaces,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { syntheticRecordingAdmission } from '../support/live-recording-admission-fixture'
 import { ensureCourseTables } from './live-course-rows'
 import { prepareTestDatabase } from './test-database'
 
@@ -153,15 +154,22 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     // Parts: the published structure, or the single default part (the lesson id).
     const sections: string[] = [randomUUID(), randomUUID()]
     await structure(live.lessons[0]!, sections)
+    const [stored] = await connection.sql<{ revision: string }[]>`
+      select revision from members.lesson_structures where lesson_id = ${live.lessons[0]!}`
+    const revision = stored?.revision ?? null
     expect(await repository.lessonSections(live.lessons[0]!)).toEqual({
       lessonId: live.lessons[0]!,
       courseId: live.id,
       published: true,
       sectionIds: sections,
+      // O plano de conteúdo do encontro fixa esta revisão e mostra os títulos.
+      structureRevision: revision,
+      sectionTitles: ['Parte', 'Parte'],
     })
-    expect((await repository.lessonSections(live.lessons[1]!))?.sectionIds).toEqual([
-      live.lessons[1]!,
-    ])
+    const single = await repository.lessonSections(live.lessons[1]!)
+    expect(single?.sectionIds).toEqual([live.lessons[1]!])
+    expect(single?.structureRevision).toBeNull()
+    expect(single?.sectionTitles).toHaveLength(1)
     expect((await repository.lessonSections(live.draft))?.published).toBe(false)
     expect(await repository.lessonSections(randomUUID())).toBeNull()
     // Studio blocks: seed, trimmed chain and curation; nothing else counts.
@@ -607,6 +615,11 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
         .where(eq(liveRecordingJobs.occurrenceId, session.occurrenceId))
       expect(job?.segments).toHaveLength(2)
       expect(JSON.stringify(job?.segments)).not.toContain('"key"')
+      await syntheticRecordingAdmission(
+        repository,
+        session.occurrenceId,
+        new Date('2026-11-07T17:00:00Z'),
+      )
       const recording = await service.setRecordingState(session.occurrenceId, {
         state: 'review',
         storageKey: `live/recordings/${session.occurrenceId}/${jobId}/1/replay.mp4`,

@@ -36,7 +36,7 @@ export class DrizzleAdultProfileRepository implements AdultProfileRepository {
   async listPublic(userIds: string[]) {
     if (!userIds.length) return []
     return this.db
-      .select({ userId: adultProfiles.userId, displayName: adultProfiles.displayName })
+      .select({ userId: adultProfiles.userId })
       .from(adultProfiles)
       .where(and(inArray(adultProfiles.userId, userIds), eq(adultProfiles.publicEnabled, true)))
   }

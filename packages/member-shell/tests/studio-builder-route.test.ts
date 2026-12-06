@@ -36,7 +36,6 @@ beforeEach(() =>
     STUDIO_PRO_RUNTIME_URL: 'https://runtime.test',
     STUDIO_PRO_RUNTIME_TOKEN: 'runtime-test-token',
     STUDIO_BUILDER_EXECUTOR_SECRET: 'executor-test-secret-with-32-characters',
-    OPENROUTER_STUDIO_BUILDER_MODEL: 'provider/builder',
   }),
 )
 afterEach(() => mock.restore())
@@ -94,7 +93,7 @@ async function fixture(
     projectId: base.projectId,
     base,
     objective: 'Adicionar pontuação',
-    model: 'provider/builder',
+    model: 'ai:studio-builder',
     phase: 'queued',
     version: 0,
     modelCalls: 0,
@@ -500,7 +499,7 @@ describe('Studio builder browser boundary', () => {
       actor: { accountId: user.activeProfile.accountId, userId: user.id, privileged: true },
       command: {
         operation: 'create',
-        model: 'provider/builder',
+        model: 'ai:studio-builder',
         parentOrigin: 'https://kids.test',
       },
     })

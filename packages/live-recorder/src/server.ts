@@ -5,6 +5,7 @@ import { S3Client } from '@aws-sdk/client-s3'
 import { type RecordingManifest, recordingCommand } from './contracts'
 import { recordingBrowserFactory } from './recording-browser'
 import { RecordingJob } from './recording-job'
+import { purgeRecordingPrefix } from './recording-purge'
 import { RecordingSegmentStore } from './segment-store'
 
 const required = (key: string) => {
@@ -97,6 +98,29 @@ async function handleRequest(request: Request): Promise<Response> {
   if (url.pathname === '/health' && request.method === 'GET')
     return Response.json({ ok: true, activeJobs: active.size })
   if (!(await authorize(request))) return new Response('Unauthorized', { status: 401 })
+  // Past the retention of its policy, members asks for every file of the occurrence to go.
+  const purge = /^\/occurrences\/([\da-f-]{36})\/recordings$/.exec(url.pathname)
+  if (purge) {
+    if (request.method !== 'DELETE') return new Response('Method not allowed', { status: 405 })
+    const occurrenceId = purge[1]!
+    const capturing = [...active.values()].some(
+      (item) => item.manifest.occurrenceId === occurrenceId && !item.status().captureStopped,
+    )
+    if (capturing) return new Response('Recording still capturing', { status: 409 })
+    try {
+      const deleted = await purgeRecordingPrefix(storage, bucket, occurrenceId)
+      for (const [jobId, item] of active)
+        if (item.manifest.occurrenceId === occurrenceId) active.delete(jobId)
+      database.query('DELETE FROM jobs WHERE occurrence_id = ?').run(occurrenceId)
+      return Response.json({ deleted })
+    } catch (error) {
+      console.error('[live-recorder] Purge failed', {
+        occurrenceId,
+        error: error instanceof Error ? error.message : String(error),
+      })
+      return new Response('Purge failed', { status: 502 })
+    }
+  }
   const match = /^\/occurrences\/([\da-f-]{36})$/.exec(url.pathname)
   if (!match) return new Response('Not found', { status: 404 })
   if (request.method === 'GET') {

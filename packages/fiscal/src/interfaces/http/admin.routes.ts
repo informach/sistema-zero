@@ -4,6 +4,7 @@ import { Elysia, t } from 'elysia'
 import { toInvoiceEventView, toInvoiceView } from '../../application/mappers/invoice-view'
 import { composeServiceDescription } from '../../domain/dps/emitter-profile'
 import { InvoiceStatus } from '../../domain/invoice/invoice.status'
+import { netPaidCents } from '../../domain/money'
 import type { CatalogClient, PaymentsClient } from '../../domain/ports/clients.port'
 import type { InvoiceRepository } from '../../domain/ports/invoice-repository.port'
 import { applyStatusStamp, stampForStatus } from '../../infrastructure/danfse/status-stamp'
@@ -214,7 +215,12 @@ export function adminRoutes(deps: AdminRoutesDeps) {
               `Já existe uma substituta em andamento para esta nota (${inFlight.id})`,
             )
           }
-          if (!body.customerName && !body.customerDocument && !body.serviceDescription) {
+          if (
+            !body.customerName &&
+            !body.customerDocument &&
+            !body.serviceDescription &&
+            !body.adjustToNetPaid
+          ) {
             set.status = 400
             return envelope('NOTHING_TO_FIX', 'Informe ao menos um campo a corrigir')
           }
@@ -232,11 +238,22 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             set.status = 502
             return envelope('PAYMENTS_UNAVAILABLE', 'Payments indisponível — tente de novo')
           }
-          if (snapshot?.status !== 'PAID' || snapshot.refundedAt) {
+          if (snapshot?.status !== 'PAID' || snapshot.refundedAt || netPaidCents(snapshot) <= 0n) {
             set.status = 409
             return envelope(
               'PAYMENT_NOT_PAID',
               `Pagamento está ${snapshot?.status ?? 'NOT_FOUND'} — não é possível substituir`,
+            )
+          }
+          if (
+            body.adjustToNetPaid &&
+            (snapshot.partialRefundedInCents <= 0n ||
+              netPaidCents(snapshot) >= original.amountInCents)
+          ) {
+            set.status = 409
+            return envelope(
+              'NET_ADJUSTMENT_NOT_REQUIRED',
+              'Não há devolução parcial liquidada que reduza o valor desta nota.',
             )
           }
 
@@ -251,7 +268,8 @@ export function adminRoutes(deps: AdminRoutesDeps) {
               email: original.customer.email,
               document: body.customerDocument ?? original.customer.document,
             },
-            amountInCents: original.amountInCents,
+            // Substituir é a conciliação da devolução parcial: a nova sai pelo valor líquido.
+            amountInCents: netPaidCents(snapshot),
             serviceDescription: body.serviceDescription ?? original.serviceDescription,
             offerId: original.offerId,
             guaranteeDays: original.guaranteeDays,
@@ -283,6 +301,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         {
           params: t.Object({ id: t.String({ pattern: UUID_RE.source }) }),
           body: t.Object({
+            adjustToNetPaid: t.Optional(t.Boolean()),
             customerName: t.Optional(t.String({ minLength: 2, maxLength: 200 })),
             customerDocument: t.Optional(t.String({ maxLength: 14 })),
             serviceDescription: t.Optional(t.String({ minLength: 3, maxLength: 1900 })),
@@ -335,7 +354,12 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             set.status = 404
             return envelope('PAYMENT_NOT_FOUND', 'Pagamento não encontrado')
           }
-          if (snapshot.status !== 'PAID' || !snapshot.paidAt || snapshot.refundedAt) {
+          if (
+            snapshot.status !== 'PAID' ||
+            !snapshot.paidAt ||
+            snapshot.refundedAt ||
+            netPaidCents(snapshot) <= 0n
+          ) {
             set.status = 409
             return envelope(
               'PAYMENT_NOT_PAID',
@@ -385,7 +409,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
               email: snapshot.customer?.email ?? '',
               document,
             },
-            amountInCents: snapshot.amountInCents,
+            amountInCents: netPaidCents(snapshot),
             serviceDescription,
             offerId,
             guaranteeDays,

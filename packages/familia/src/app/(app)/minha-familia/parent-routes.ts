@@ -1,11 +1,9 @@
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
-import { kidsHref } from '@/lib/kids-bridge'
 
 /**
  * Os endereços da área dos pais no Família (proposta de 03/12/2026, 1.6): "Minha família" junta as
- * crianças, os responsáveis, os recados das crianças com a equipe, o acompanhamento, as duplas e as oficinas. O que ainda mora no Kids
- * (planos e compras da família até a Etapa 2, cursos para pais até a Etapa 3) abre pela ponte
- * `/kids/<caminho>` (`lib/kids-bridge.ts`), nunca por um endereço escrito à mão.
+ * crianças, os responsáveis, os recados das crianças com a equipe, o acompanhamento, as duplas e as oficinas. Os cursos
+ * para pais e a assinatura também moram aqui (#32): nada da área adulta abre mais no Kids.
  */
 export type ParentSectionId =
   | 'inicio'
@@ -51,11 +49,11 @@ export function childTabOf(value: string | null | undefined): ChildTab {
   return CHILD_TABS.find((tab) => tab === value) ?? 'progresso'
 }
 
-/** Os cursos para pais ainda moram no Kids (Etapa 3 os traz para o Aprender). */
-export const PARENT_COURSES_HREF = kidsHref('pais/cursos')
+/** Os cursos para pais: a prateleira "Para pais" do Aprender e o curso pelo endereço de conteúdo. */
+export const PARENT_COURSES_HREF = FAMILIA_ROUTES.aprender
 export function parentCourseHref(slug: string, lessonId?: string | null): string {
-  const base = `pais/cursos/${encodeURIComponent(slug)}`
-  return kidsHref(lessonId ? `${base}/aulas/${encodeURIComponent(lessonId)}` : base)
+  const base = `/cursos/${encodeURIComponent(slug)}`
+  return lessonId ? `${base}/aulas/${encodeURIComponent(lessonId)}` : base
 }
 
 export const NEW_CHILD_HREF = `${BASE}/nova-crianca`
@@ -63,8 +61,11 @@ export const NEW_CHILD_HREF = `${BASE}/nova-crianca`
 /** A conversa com a equipe: a Ajuda do Família. */
 export const PARENT_SUPPORT_HREF = FAMILIA_ROUTES.ajuda
 
-/** Planos e compras da família, ainda no Kids até a Etapa 2. */
-export const FAMILY_PLANS_HREF = kidsHref('pais/conta/planos')
+/**
+ * Mais uma criança: a assinatura do pacote pela conta (as crianças extras entram nela). Os planos
+ * antigos do Kids não são vendidos aqui (#32: um pacote só).
+ */
+export const FAMILY_PLANS_HREF = '/conta/assinar'
 
 /**
  * A página do filho; `aba` escolhe a aba (sem ela, o Progresso). `aluno` é a aula do link que

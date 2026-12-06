@@ -7,7 +7,13 @@ import {
   DrizzleEditorialTargetStatus,
 } from '../../src/infrastructure/persistence/drizzle/editorial.repository'
 import { DrizzleLessonDraftRepository } from '../../src/infrastructure/persistence/drizzle/lesson-draft.repository'
-import { courses, lessons, modules } from '../../src/infrastructure/persistence/drizzle/schema'
+import { readLiveQualificationMatrix } from '../../src/infrastructure/persistence/drizzle/live-qualification.reader'
+import {
+  courses,
+  lessonBlocks,
+  lessons,
+  modules,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -111,6 +117,89 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
       limit: 50,
     })
     expect(items.some((candidate) => candidate.id === item.id)).toBe(true)
+  })
+
+  test('aparelho depois de publicado e a matriz da oficina presencial (Etapa 4)', async () => {
+    const db = database.connection.db
+    const courseId = randomUUID(),
+      moduleId = randomUUID(),
+      lessonId = randomUUID()
+    await db.insert(courses).values({
+      id: courseId,
+      slug: `oficina-tablet-${courseId}`,
+      title: 'Oficina no tablet',
+      audience: 'kids',
+      status: 'published',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db.insert(modules).values({
+      id: moduleId,
+      courseId,
+      title: 'Módulo',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db.insert(lessons).values({
+      id: lessonId,
+      courseId,
+      moduleId,
+      slug: `aula-${lessonId}`,
+      title: 'Aula com Estúdio',
+      isPublished: true,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db.insert(lessonBlocks).values({
+      id: randomUUID(),
+      lessonId,
+      kind: 'studio',
+      sortOrder: 0,
+      content: { kind: 'studio', initialProject: null } as never,
+    })
+    const item = await repository.create(
+      {
+        kind: 'curso',
+        title: 'Oficina no tablet',
+        audience: 'kids',
+        target: { kind: 'course', id: courseId, parentId: null },
+        author: helena,
+        reviewer: julio,
+        dueOn: null,
+        origin: null,
+        notes: null,
+      },
+      helena,
+      now,
+    )
+    expect((await readLiveQualificationMatrix(db, courseId)).studio).toEqual({
+      used: true,
+      tablet: false,
+    })
+    for (const check of QUALIFICATION_CHECKS.curso)
+      await repository.setCheck(
+        item.id,
+        check.key,
+        { done: true, by: check.key === 'revisao_final' ? julio : helena, note: null },
+        now,
+      )
+    await repository.update(item.id, { version: item.version, stage: 'publicado' }, { now })
+    // Publicado: a lista trava, a conferência de aparelho ainda entra.
+    expect(await repository.setCheck(item.id, 'materiais', { done: false }, now)).toBeNull()
+    expect(
+      (
+        await repository.setCheck(
+          item.id,
+          'tablet_estudio',
+          { done: true, by: helena, note: null },
+          now,
+          { allowPublished: true },
+        )
+      )?.checks.some((check) => check.key === 'tablet_estudio'),
+    ).toBe(true)
+    const matrix = await readLiveQualificationMatrix(db, courseId)
+    expect(matrix.studio).toEqual({ used: true, tablet: true })
+    expect(matrix.pinta).toEqual({ used: false, tablet: false })
   })
 
   test('o banco recusa alvo sem pai, autor sem nome e publicado sem data', async () => {

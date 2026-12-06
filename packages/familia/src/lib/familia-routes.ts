@@ -8,6 +8,8 @@ export const FAMILIA_ROUTES = {
   inicio: '/',
   aprender: '/aprender',
   certificados: '/aprender/certificados',
+  bibliotecas: '/aprender/bibliotecas',
+  experimentar: '/aprender/bibliotecas/experimentar',
   comunidade: '/comunidade',
   criar: '/criar',
   jornada: '/criar/jornada',
@@ -15,8 +17,12 @@ export const FAMILIA_ROUTES = {
   ferramentas: '/criar/ferramentas',
   mural: '/criar/mural',
   minhaFamilia: '/minha-familia',
+  oficinasDaFamilia: '/minha-familia/oficinas',
   conta: '/conta',
   compras: '/conta/compras',
+  bibliotecaAvulsa: '/conta/biblioteca',
+  ingressoDeOficina: '/conta/oficina',
+  conviteDeOficina: '/convite/oficina',
   ajuda: '/ajuda',
 } as const
 
@@ -27,6 +33,22 @@ export const trilhaHref = (track: string) => `${FAMILIA_ROUTES.aprender}/trilhas
 
 /** A página de uma etapa da Jornada do Criador (o `level` estável do posto). */
 export const etapaHref = (level: string) => `${FAMILIA_ROUTES.jornada}/etapa/${segment(level)}`
+
+/** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
+export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>
+  `${FAMILIA_ROUTES.bibliotecaAvulsa}?${new URLSearchParams({ biblioteca: item.libraryId, slug: item.slug, plano })}`
+
+/** O ingresso de uma turma à venda (a vaga é reservada na cotação, não aqui). */
+export const ingressoDeOficinaHref = (cohortId: string) =>
+  `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId })}`
+
+/** A turma inteira (exclusiva), para convidar outras famílias. */
+export const turmaInteiraHref = (cohortId: string) =>
+  `${FAMILIA_ROUTES.ingressoDeOficina}?${new URLSearchParams({ turma: cohortId, inteira: '1' })}`
+
+/** O convite de um lugar na turma exclusiva: o segredo vai no fragmento, nunca ao servidor. */
+export const conviteDeOficinaHref = (token: string) =>
+  `${FAMILIA_ROUTES.conviteDeOficina}#${encodeURIComponent(token)}`
 
 /** Uma área de Maestria. */
 export const maestriaHref = (areaId: string) => `${FAMILIA_ROUTES.maestrias}/${segment(areaId)}`

@@ -68,7 +68,8 @@ export function redactAuthors<T>(
 }
 
 export interface AdultPublicIdentity {
-  displayName: string
+  /** Apelido qualificado pelo Auth, ausente/nulo com fonte antiga ou indisponível. */
+  nickname?: string | null
   /** A foto do avatar 3D (ausente sem foto). */
   photoUrl?: string
   /** A etapa da jornada adulta, para o anel da cor (ausente sem jornada). */
@@ -109,7 +110,7 @@ export function attachAdultPublicIdentities(
     return {
       ...body,
       authorPublic: true,
-      authorDisplayName: identity.displayName,
+      authorDisplayName: identity.nickname?.trim() || 'Criador(a)',
       authorAvatarUrl: identity.photoUrl ?? null,
       authorJourney: identity.journey ?? null,
     }

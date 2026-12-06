@@ -22,6 +22,8 @@ function toControls(row: Row): ParentControls {
     dailyLimitMinutes: row.dailyLimitMinutes,
     limitWarning: row.limitWarning,
     shareJourneyCompletionsWithSchool: row.shareJourneyCompletionsWithSchool,
+    liveVoice: row.liveVoice,
+    liveChat: row.liveChat,
   }
 }
 

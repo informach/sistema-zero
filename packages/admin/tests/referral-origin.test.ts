@@ -33,7 +33,12 @@ import {
   placeLabel,
   toCsv,
 } from '../src/lib/referral-origin'
-import type { ConversionAdminView, OfferListItem, ProductView } from '../src/lib/types'
+import type {
+  ConversionAdminView,
+  ConversionStatus,
+  OfferListItem,
+  ProductView,
+} from '../src/lib/types'
 
 /** As réguas das telas de origem do Admin (Lote 7, 25/11/2026). */
 
@@ -230,8 +235,39 @@ describe('as abas e a lista de campanhas', () => {
 
 describe('embaixadores', () => {
   test('soma os bônus por e-mail e ordena', () => {
-    const conv = (status: string, bonusCents: number, email = 'm@x.com') =>
-      ({ status, bonusCents, ambassadorEmail: email }) as ConversionAdminView
+    const conv = (
+      status: ConversionStatus,
+      bonusCents: number,
+      email = 'm@x.com',
+    ): ConversionAdminView => ({
+      id: crypto.randomUUID(),
+      status,
+      bonusCents,
+      ambassadorEmail: email,
+      offerSlug: 'test',
+      amountCents: '319000',
+      subscribedAt: '2026-12-01T12:00:00Z',
+      maturesAt: '2026-12-08T12:00:00Z',
+      eligibleAt: null,
+      paidMarkedAt: null,
+      paidMarkedBy: null,
+      note: null,
+      ambassadorName: 'Embaixador',
+      ambassadorPixKey: null,
+      redemptionName: 'Conta teste',
+      redemptionEmail: 'account@example.test',
+      reconciliation: {
+        originalBonusCents: bonusCents,
+        effectiveBonusCents: bonusCents,
+        paidBonusCents: status === 'paid' ? bonusCents : null,
+        contractualOutstandingCents: 0,
+        settledCents: 0,
+        reviewState: 'ready',
+        paidAmountKind: status === 'paid' ? 'recorded' : 'none',
+        ledgerVersion: '1',
+        asOf: new Date().toISOString(),
+      },
+    })
     const totals = bonusTotalsByEmail([
       conv('eligible', 3000),
       conv('pending', 8000),
@@ -239,6 +275,10 @@ describe('embaixadores', () => {
       conv('canceled', 3000),
     ])
     expect(totals.get('m@x.com')).toEqual({ toPay: 3000, pending: 8000, paid: 3000 })
+    expect(
+      bonusTotalsByEmail([{ ...conv('eligible', 3000), reconciliation: null }]).get('m@x.com')
+        ?.toPay,
+    ).toBeNull()
     const list = [
       { id: 'a', createdAt: '2026-10-01', results: { subscriptions: 1, revenueCents: '9700' } },
       { id: 'b', createdAt: '2026-11-01', results: { subscriptions: 9, revenueCents: '100' } },

@@ -5,6 +5,7 @@
     "watchPatterns": [
       "/packages/marketing/**",
       "/packages/core/**",
+      "/packages/ai-contracts/**",
       "/bun.lock",
       "/package.json",
       "/.dockerignore",

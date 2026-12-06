@@ -77,6 +77,30 @@ function methodLabel(method: string): string {
 }
 
 /** Estorno disponível só para Pix/cartão pagos (boleto não tem estorno programático). */
+const REFUSED_BEFORE_EFFECT = new Set([
+  'CREDIT_IN_USE',
+  'COURSE_CREDIT_IN_USE',
+  'COURSE_CREDIT_REFUND_ACK_REQUIRED',
+  'COURSE_CREDIT_CONFLICT',
+])
+
+/** Crédito do curso que já abateu a assinatura de uma família (o estorno pede a conferência). */
+function appliedCourseCredit(p: PaymentRow): NonNullable<PaymentRow['courseCredit']> | null {
+  return p.courseCredit?.state === 'APPLIED' ? p.courseCredit : null
+}
+
+function courseCreditText(credit: NonNullable<PaymentRow['courseCredit']>, currency: string) {
+  const value = formatCentsStr(credit.amountInCents, currency)
+  if (credit.state === 'RESERVED')
+    return `${value} reservados num pedido da família ainda sem cobrança; o estorno devolve a reserva.`
+  if (credit.state === 'EXECUTING')
+    return `${value} num pedido da família em andamento (${credit.orderId}). Aguarde o pedido terminar antes de estornar.`
+  const acknowledgment = credit.refundAcknowledgment
+  return acknowledgment
+    ? `${value} abateram o pedido ${credit.orderId}. Estorno conferido pela equipe em ${formatDate(acknowledgment.acknowledgedAt)}; o pedido fica para a conciliação.`
+    : `${value} abateram o pedido ${credit.orderId}. O estorno pede a conferência desse pedido.`
+}
+
 function canRefund(p: PaymentRow): boolean {
   const operation = p.refundOperation
   return (
@@ -160,6 +184,8 @@ function TransactionsContent({
   const [stats, setStats] = useState<PaymentStats | null>(null)
   const [selected, setSelected] = useState<PaymentRow | null>(null)
   const [confirmingRefund, setConfirmingRefund] = useState(false)
+  // Curso cujo crédito já abateu a assinatura de uma família: a equipe confere o pedido ligado.
+  const [courseCreditChecked, setCourseCreditChecked] = useState(false)
   const [refunding, setRefunding] = useState(false)
   const [refundRequests, setRefundRequests] = useState<ReadonlySet<string>>(() => new Set())
   const [refundCheckError, setRefundCheckError] = useState<string | null>(null)
@@ -309,10 +335,18 @@ function TransactionsContent({
   function openDetail(p: PaymentRow) {
     setSelected(p)
     setConfirmingRefund(false)
+    setCourseCreditChecked(false)
+  }
+
+  function startRefundConfirmation() {
+    setCourseCreditChecked(false)
+    setConfirmingRefund(true)
   }
 
   async function doRefund() {
     if (!selected || !selectedCanRefund || refunding) return
+    const usedCourseCredit = appliedCourseCredit(selected)
+    if (usedCourseCredit && !courseCreditChecked) return
     const paymentId = selected.id
     setRefundRequests((current) => new Set(current).add(paymentId))
     setRefunding(true)
@@ -320,6 +354,14 @@ function TransactionsContent({
       const updated = await apiSend<PaymentRow>(
         `/api/payments/transactions/${selected.id}/refund`,
         'POST',
+        usedCourseCredit
+          ? {
+              courseCreditAcknowledgment: {
+                claimId: usedCourseCredit.id,
+                orderId: usedCourseCredit.orderId,
+              },
+            }
+          : undefined,
       )
       if (updated.status === 'REFUNDED') toast.success('O provedor confirmou a devolução do valor.')
       else
@@ -342,8 +384,14 @@ function TransactionsContent({
       await Promise.all([load(), loadStats()])
     } catch (err) {
       if (isCanceledCommunityRequest(err)) return
+      // Recusa comprovada antes de qualquer efeito: crédito da troca em uso, curso ainda em
+      // pedido em andamento, ou a tela velha (o crédito do curso mudou desde a conferência).
       const creditInUse =
-        typeof err === 'object' && err !== null && 'code' in err && err.code === 'CREDIT_IN_USE'
+        typeof err === 'object' &&
+        err !== null &&
+        'code' in err &&
+        typeof err.code === 'string' &&
+        REFUSED_BEFORE_EFFECT.has(err.code)
       if (creditInUse) setConfirmingRefund(false)
       if (creditInUse)
         setRefundRequests((current) => {
@@ -566,6 +614,17 @@ function TransactionsContent({
                       {formatDate(selected.guarantee.until)}.
                     </p>
                   ) : null}
+                  {appliedCourseCredit(selected) ? (
+                    <CourseCreditRefundCheck
+                      credit={
+                        appliedCourseCredit(selected) as NonNullable<PaymentRow['courseCredit']>
+                      }
+                      currency={selected.currency}
+                      checked={courseCreditChecked}
+                      disabled={refunding}
+                      onChange={setCourseCreditChecked}
+                    />
+                  ) : null}
                 </div>
               ) : null}
               <div className="flex flex-wrap justify-end gap-2">
@@ -592,13 +651,20 @@ function TransactionsContent({
                       >
                         Não estornar
                       </Button>
-                      <Button variant="destructive" onClick={doRefund} disabled={refunding}>
+                      <Button
+                        variant="destructive"
+                        onClick={doRefund}
+                        disabled={
+                          refunding ||
+                          (appliedCourseCredit(selected) !== null && !courseCreditChecked)
+                        }
+                      >
                         {refunding ? <Spinner /> : <RotateCcw className="size-4" aria-hidden />}
                         Sim, estornar
                       </Button>
                     </>
                   ) : (
-                    <Button variant="destructive" onClick={() => setConfirmingRefund(true)}>
+                    <Button variant="destructive" onClick={startRefundConfirmation}>
                       <Undo2 className="size-4" aria-hidden /> Estornar
                     </Button>
                   )
@@ -728,6 +794,9 @@ function PaymentDetail({ payment: p, invoice }: { payment: PaymentRow; invoice: 
             }
           />
         ) : null}
+        {p.courseCredit && p.courseCredit.state !== 'RELEASED' ? (
+          <Row label="Crédito do curso" value={courseCreditText(p.courseCredit, p.currency)} />
+        ) : null}
         <Row
           label="Forma"
           value={
@@ -787,6 +856,46 @@ function PaymentDetail({ payment: p, invoice }: { payment: PaymentRow; invoice: 
           <Row label="Atualizada em" value={formatDate(p.updatedAt)} />
         </div>
       </details>
+    </div>
+  )
+}
+
+/**
+ * Proposta Família: "Se já houve uso, vincular os pedidos para conciliação e tratamento dos
+ * direitos aplicáveis, sem criar cobrança automática de surpresa." A equipe vê o pedido que usou o
+ * crédito e confirma que conferiu; o Payments grava quem conferiu junto do estorno.
+ */
+function CourseCreditRefundCheck({
+  credit,
+  currency,
+  checked,
+  disabled,
+  onChange,
+}: {
+  credit: NonNullable<PaymentRow['courseCredit']>
+  currency: string
+  checked: boolean
+  disabled: boolean
+  onChange: (checked: boolean) => void
+}) {
+  return (
+    <div className="mt-3 space-y-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-foreground">
+      <p className="font-semibold">Este curso já virou crédito numa assinatura da família</p>
+      <p>
+        {formatCentsStr(credit.amountInCents, currency)} abateram o pedido{' '}
+        <span className="font-mono text-xs">{credit.orderId}</span>. Estornar o curso não cria
+        cobrança nova para a família: o pedido fica ligado a este estorno para a conciliação.
+      </p>
+      <label className="flex items-start gap-2">
+        <input
+          type="checkbox"
+          className="mt-1 size-4"
+          checked={checked}
+          disabled={disabled}
+          onChange={(event) => onChange(event.target.checked)}
+        />
+        <span>Conferi o pedido ligado e quero estornar o curso.</span>
+      </label>
     </div>
   )
 }

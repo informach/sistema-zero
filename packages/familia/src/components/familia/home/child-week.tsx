@@ -1,6 +1,6 @@
 'use client'
 
-import type { ParentControls } from '@sistemazero/core/parent-controls'
+import { isParentDailyLimit, type ParentControls } from '@sistemazero/core/parent-controls'
 import type { ChildUsageView } from '@sistemazero/core/usage-time'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
@@ -41,33 +41,44 @@ export function ChildWeekSection({ profiles }: { profiles: readonly ChildWeekPro
   )
 }
 
-type Read<T> = T | null | false
+type Read<T> = { state: 'loading' } | { state: 'failed' } | { state: 'ready'; value: T }
 
 function useChildToday(profileId: string) {
-  const [usage, setUsage] = useState<Read<ChildUsageView>>(null)
-  const [limit, setLimit] = useState<Read<number | null>>(null)
+  const [usage, setUsage] = useState<Read<ChildUsageView>>({ state: 'loading' })
+  const [limit, setLimit] = useState<Read<number | null>>({ state: 'loading' })
   useEffect(() => {
     let alive = true
+    setUsage({ state: 'loading' })
+    setLimit({ state: 'loading' })
     const id = encodeURIComponent(profileId)
     fetch(`/api/familia/children/${id}/usage`)
       .then(async (res) => {
         if (!res.ok) throw new Error(`tempo ${res.status}`)
         const body = (await res.json()) as { usage?: ChildUsageView }
-        if (alive) setUsage(body.usage ?? false)
+        if (alive)
+          setUsage(body.usage ? { state: 'ready', value: body.usage } : { state: 'failed' })
       })
-      .catch(() => alive && setUsage(false))
+      .catch(() => alive && setUsage({ state: 'failed' }))
     fetch(`/api/familia/children/${id}/controls`)
       .then(async (res) => {
         if (!res.ok) throw new Error(`limites ${res.status}`)
         const body = (await res.json()) as { controls?: ParentControls }
-        if (alive) setLimit(body.controls?.dailyLimitMinutes ?? null)
+        const minutes = body.controls?.dailyLimitMinutes
+        if (alive)
+          setLimit(
+            isParentDailyLimit(minutes) ? { state: 'ready', value: minutes } : { state: 'failed' },
+          )
       })
-      .catch(() => alive && setLimit(false))
+      .catch(() => alive && setLimit({ state: 'failed' }))
     return () => {
       alive = false
     }
   }, [profileId])
-  return { usage: usage || null, limit: limit === false ? null : limit, loading: usage === null }
+  return {
+    usage: usage.state === 'ready' ? usage.value : null,
+    limit,
+    loading: usage.state === 'loading',
+  }
 }
 
 function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: ChildrenStats }) {
@@ -75,7 +86,7 @@ function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: C
   const { usage, limit, loading } = useChildToday(profile.id)
   const line = childWeekLine(dashboard, usage)
   const practiced = practicedThisWeek(dashboard)
-  const today = todayUsage(usage, limit ?? null)
+  const today = todayUsage(usage, limit.state === 'ready' ? limit.value : null)
   const inProgress = dashboard?.counts.coursesInProgress ?? 0
   const titleId = `semana-${profile.id}`
   return (
@@ -91,7 +102,9 @@ function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: C
               {line ??
                 (stats.state === 'loading' || loading
                   ? 'Lendo a semana…'
-                  : `${profile.name} ainda não praticou nesta semana.`)}
+                  : dashboard && usage
+                    ? `${profile.name} ainda não praticou nesta semana.`
+                    : 'Semana indisponível agora.')}
             </p>
           </div>
         </div>
@@ -135,7 +148,11 @@ function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: C
             </ul>
           ) : (
             <p className="text-[0.9rem] text-muted-foreground">
-              {stats.state === 'loading' ? 'Lendo…' : 'Nenhuma habilidade marcada nesta semana.'}
+              {stats.state === 'loading'
+                ? 'Lendo…'
+                : dashboard
+                  ? 'Nenhuma habilidade marcada nesta semana.'
+                  : 'Habilidades indisponíveis agora.'}
             </p>
           )}
           <p className="text-[0.85rem] text-muted-foreground">
@@ -193,7 +210,13 @@ function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: C
                   />
                 </div>
               ) : (
-                <span className="text-[0.85rem] text-muted-foreground">Sem limite por dia.</span>
+                <span className="text-[0.85rem] text-muted-foreground">
+                  {limit.state === 'ready'
+                    ? 'Sem limite por dia.'
+                    : limit.state === 'loading'
+                      ? 'Lendo limite…'
+                      : 'Limite indisponível agora.'}
+                </span>
               )}
             </>
           ) : (

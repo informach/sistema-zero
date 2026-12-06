@@ -26,6 +26,7 @@ export type ManualRevokeCommand = Readonly<{
 export type WorkStartRow = Readonly<{
   id: string
   profileId: string
+  owner?: Readonly<{ kind: 'adult_account'; accountId: string }> | null
   work: ResourceRef
   licensedResource: ResourceRef
   sourceKind: string
@@ -47,6 +48,7 @@ export type ContinuityCandidate = Readonly<{
   sourceId: string
   sourceState: string
   grant: Readonly<{
+    resource: ResourceRef
     id: string
     sourceVersion: number
     beneficiaryKind: string

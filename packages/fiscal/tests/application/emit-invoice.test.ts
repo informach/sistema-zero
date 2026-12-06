@@ -496,3 +496,126 @@ describe('buildDpsId', () => {
     expect(id).toBe('DPS310620024358875800010300002000000000000001')
   })
 })
+
+describe('emissão após devolução parcial', () => {
+  test('liquidada depois do agendamento: reduz sob o claim e emite pelo líquido', async () => {
+    const { invoices, payments, sefin, service } = build()
+    payments.set(paidSnapshot({ partialRefundedInCents: 1200n }))
+    const invoice = await scheduledInvoice(invoices)
+
+    await service.execute(structuredClone(invoice), invoice.claimToken!)
+
+    const after = await invoices.findById(invoice.id)
+    expect(after?.status).toBe('EMITTED')
+    expect(after?.amountInCents).toBe(2500n)
+    expect(sefin.emitted[0]?.valor).toBe('25.00')
+    expect(invoices.events.some((e) => e.type === 'PARTIAL_REFUND_RECONCILIATION_REQUIRED')).toBe(
+      false,
+    )
+    expect(invoices.events.some((e) => e.type === 'AMOUNT_REDUCED')).toBe(true)
+  })
+
+  test('devolvido inteiro em partes: SKIPPED sem chamar a Sefin', async () => {
+    const { invoices, payments, sefin, service } = build()
+    payments.set(paidSnapshot({ partialRefundedInCents: 3700n }))
+    const invoice = await scheduledInvoice(invoices)
+
+    await service.execute(invoice, invoice.claimToken!)
+
+    expect((await invoices.findById(invoice.id))?.status).toBe('SKIPPED')
+    expect(sefin.emitted).toHaveLength(0)
+  })
+})
+
+describe('FAM70: an allocated DPS cannot change its accepted amount after a partial refund', () => {
+  test('lost ACK then duplicate keeps original value and records explicit partial reconciliation', async () => {
+    const { invoices, payments, sefin, service } = build()
+    payments.set(paidSnapshot())
+    const first = await scheduledInvoice(invoices)
+    sefin.emitError = new Error('Synthetic lost ACK after original authorization')
+    await service.execute(structuredClone(first), first.claimToken!)
+    const stored = await invoices.findById(first.id)
+    if (!stored) throw new Error('Missing scheduled retry')
+    const originalDps = stored.dpsId
+    const originalXml = stored.dpsXml
+    // Make the synthetic backoff due; this is not an authority/financial clock.
+    stored.nextAttemptAt = new Date(Date.now() - 1)
+    payments.set(paidSnapshot({ partialRefundedInCents: 1200n }))
+    sefin.emitError = null
+    sefin.nextResults.push({
+      kind: 'duplicate',
+      accessKey: '7'.repeat(50),
+      dpsXml: '<original-DPS-37/>',
+    })
+    const [retry] = await invoices.claimDueForEmission({
+      batchSize: 1,
+      staleMs: 0,
+      maxAttempts: 10,
+    })
+    if (!retry) throw new Error('Missing retry claim')
+    await service.execute(structuredClone(retry), retry.claimToken!)
+    const after = await invoices.findById(first.id)
+    expect(after?.status).toBe('EMITTED')
+    expect(after?.dpsId).toBe(originalDps)
+    expect(after?.amountInCents).toBe(3700n)
+    if (!originalXml) throw new Error('No signed XML committed before the first POST')
+    expect(sefin.payloads).toEqual([originalXml, originalXml])
+    expect(after?.dpsXml).toBe(originalXml)
+    expect(
+      invoices.events.some(
+        (e) => e.type === 'PARTIAL_REFUND_RECONCILIATION_REQUIRED' && e.detail.netCents === '2500',
+      ),
+    ).toBe(true)
+  })
+})
+
+describe('FAM70: legacy allocations and failed preparation', () => {
+  test('legacy ID without durable XML recovers only by GET and holds synthetic delivery', async () => {
+    const { invoices, payments, sefin, service } = build()
+    const first = await scheduledInvoice(invoices)
+    await invoices.allocateDpsNumber(
+      first.id,
+      '2',
+      (n) => buildDpsId(profile, '2', n),
+      first.claimToken!,
+    )
+    payments.set(paidSnapshot({ partialRefundedInCents: 1200n }))
+    sefin.lookupResult = { accessKey: '8'.repeat(50) }
+    await service.execute(structuredClone(first), first.claimToken!)
+    const after = await invoices.findById(first.id)
+    expect(sefin.emitted).toHaveLength(0)
+    expect(after?.status).toBe('EMITTED')
+    expect(after?.amountInCents).toBe(3700n)
+    expect(invoices.pdfs.has(first.id)).toBe(false)
+    expect(invoices.events.some((e) => e.type === 'DPS_PAYLOAD_RECONCILIATION_REQUIRED')).toBe(true)
+    expect(invoices.events.some((e) => e.type === 'PARTIAL_REFUND_RECONCILIATION_REQUIRED')).toBe(
+      true,
+    )
+  })
+  test('legacy GET absence does not prove non-send or authorize a newly rebuilt POST', async () => {
+    const { invoices, payments, sefin, service } = build(),
+      first = await scheduledInvoice(invoices)
+    await invoices.allocateDpsNumber(
+      first.id,
+      '2',
+      (n) => buildDpsId(profile, '2', n),
+      first.claimToken!,
+    )
+    payments.set(paidSnapshot({ partialRefundedInCents: 1200n }))
+    await service.execute(structuredClone(first), first.claimToken!)
+    expect(sefin.emitted).toHaveLength(0)
+    expect((await invoices.findById(first.id))?.status).toBe('FAILED')
+    expect((await invoices.findById(first.id))?.lastError).toContain(
+      'DPS_PAYLOAD_RECONCILIATION_REQUIRED',
+    )
+  })
+  test('lost claim before durable preparation prevents any provider POST', async () => {
+    const { invoices, payments, sefin, service } = build(),
+      first = await scheduledInvoice(invoices)
+    payments.set(paidSnapshot())
+    invoices.freezeDpsPayload = async () => false
+    await service.execute(first, first.claimToken!)
+    expect(sefin.emitted).toHaveLength(0)
+    expect((await invoices.findById(first.id))?.status).toBe('SCHEDULED')
+  })
+})

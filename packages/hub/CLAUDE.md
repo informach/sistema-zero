@@ -1,27 +1,24 @@
 # CLAUDE.md — @sistemazero/hub
 
-## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+## Mural da família: paginação e identidade atuais (FAM-90, 05/12/2026)
 
-`GET /hub/showcase/family` (`routes/family-showcase.routes.ts`, `FamilyShowcaseService` em
-`application/showcase/`): leitura POR REFERÊNCIA dos jogos já publicados por quem é da família
-AGORA. Não copia post, não muda visibilidade e não grava nada.
-- **Quem lê:** só a sessão REGULAR própria do adulto (`guardianSessionFromGatewayHeaders` do core,
-  `carrier === 'regular'`); perfil, Kids, suporte e desktop recebem 403. `private, no-store`.
-- **Quem é da família:** porta `FamilyShowcaseRosterSource` +
-  `createFamilyShowcaseRosterHttpGateway` (`POST ${AUTH_BASE_URL}/auth/internal/family-showcase-roster`,
-  `x-internal-token`, corpo `{actor:{userId,sessionId}}`, resposta validada pelo
-  `FamilyShowcaseRosterSchema` do core). Sem `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN`, aviso no boot e
-  a rota responde indisponível; falha do Auth também é indisponível (nunca lista vazia).
-- **O que lista:** `ThreadRepository.listFamilyShowcase` = posts de vitrine (`is_showcase`) com
-  jogo, dos adultos do roster no Mural ADULTO e das crianças do roster no Mural KIDS (o público
-  separa o perfil-padrão antigo, que tem o id da conta), mais novos primeiro. Lê o dobro do limite
-  e fica com o post mais novo de cada jogo, até `FAMILY_SHOWCASE_LIMIT` (48).
-- **Nome:** adulto = apelido atual do Auth (`adultDisplayName`); criança = apelido público do
-  Members (`getPublicProfileIdentities`; quem pede é o responsável, então vale com o perfil público
-  desligado). Sem nome, "Criador(a)". Capa só http(s). `isViewer` = o próprio adulto.
-- ⚠️ O SQL de `listFamilyShowcase` está provado só pelo falso em memória
-  (`tests/fakes/in-memory.ts`); falta um caso em Postgres real.
-- Testes: `tests/integration/family-showcase.test.ts` e `tests/unit/family-showcase-roster-gateway.test.ts`.
+`GET /hub/showcase/family` aceita `limit` de 1 a 48 e `after` JSON fechado. A sessão é
+regular própria, sem perfil, suporte ou desktop. Toda página captura um roster Auth V2 novo,
+com a janela original limitada pelo JWT, e responde `private, no-store`.
+
+- O reader escolhe a publicação mais recente por `playId` ANTES do keyset e do limite,
+  depois busca página + sentinela. Cursor usa viewer, hash estável das tuplas de visibilidade,
+  timestamp UTC6 original do PostgreSQL e ID. Não é prova de autoridade.
+- Roster diferente produz 409 `FAMILY_SHOWCASE_CHANGED`; não misturar páginas de guardas
+  diferentes. O hash exclui nonce, clocks e validade do atestado; é calculado somente no servidor.
+- Mesmo RR e orçamento para SQL/projeção; guard também depois da transação, nomes e resposta.
+  Namespaces distinguem adulto/criança com UUID igual. Nome privado nunca substitui apelido.
+- Contrato de página tem `items`, `hasMore`, `nextCursor`; o acervo não tem teto de 48 jogos.
+  Nenhuma nova tabela ou migration foi necessária.
+- Provas: `tests/db/family-showcase-pagination.test.ts` e `family-showcase-v2.test.ts` usam
+  PostgreSQL real e fonte Auth de protocolo declarada. `tests/integration/family-showcase-v2-actual.test.ts`
+  usa Auth/Hub/TCP e dois bancos próprios; não confundir esse recorte com paginação totalmente
+  integrada ao login humano ou com a conferência de nomes, cuja fonte é dublê nesse probe.
 
 ## Nome público adulto = apelido do Auth (04/12/2026, proposta Família)
 
@@ -66,9 +63,13 @@ AGORA. Não copia post, não muda visibilidade e não grava nada.
   projetam o vínculo da prova da aula. ⚠️ O Estúdio livre e a oficina não gravam vínculo nenhum:
   esses jogos aparecem como `Criador(a)` e o autor não consegue pedir revisão deles
   (`ownsGeneralContent`). O fake (`publicationRow`) espelha isso; não "consertar" no teste.
-- **Sem cache de permissão:** `resolveCourseAccess` consulta a fonte qualificada a cada leitura; o
-  `MicroCache` e o `invalidate` do webhook de grant ficaram sem efeito (o webhook segue aceito). A
-  licença e a chave dos pais do Clube vêm da MESMA consulta: com ela fora, a lista fecha tudo.
+- **Sem cache de permissão:** `resolveCourseAccess` consulta a fonte qualificada a cada leitura. O
+  cache de acesso a cursos da `AccessResolutionService`, o `invalidate` e o webhook de concessão
+  (`POST /hub/webhooks/grant`) SAÍRAM (05/12/2026, achado 5), junto com as chamadas do members
+  (`notifyAccessChanged`). Fica o cache do participante do mural de instituição (`wallCache`,
+  contido; é da frente da Escola, lote S03). A tabela `processed_webhooks` só é drenada pela
+  retenção. A licença e a chave dos pais do Clube vêm da MESMA consulta: com ela fora, a lista
+  fecha tudo.
 - **Papel da equipe** vem da conta adulta atestada, não do cabeçalho numa sessão de perfil (a
   chave dos pais vale para a equipe dentro do perfil). Mute/ban pedem `subject` qualificado.
 - **Mostra adulta:** o `ShowcaseService` qualifica o ator (`qualifyActor`, composição) antes do

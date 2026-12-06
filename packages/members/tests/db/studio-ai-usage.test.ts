@@ -103,7 +103,9 @@ describe.skipIf(!url)('Studio AI ledger — real PostgreSQL', () => {
         attempt: n,
         status: 'confirmed' as const,
         actualMicroUsd: 3,
-        generationId: `gen-${randomUUID()}`,
+        ...(n === 3
+          ? { provider: 'openai' as const, model: 'gpt-4.1' }
+          : { generationId: `gen-${randomUUID()}` }),
       }
       await repo.settle(i.actor, i.request.runId, settlement, now)
       await repo.settle(i.actor, i.request.runId, settlement, now)
@@ -125,8 +127,15 @@ describe.skipIf(!url)('Studio AI ledger — real PostgreSQL', () => {
     const stats = await repo.stats('2026-10', now)
     expect(
       stats.some(
+        // The factual last attempt owns only its own cost; the first two have legacy metadata.
         (row) =>
-          row.source === 'platform' && row.model === 'test/model' && row.confirmedMicroUsd >= 9,
+          row.source === 'platform' && row.model === 'openai:gpt-4.1' && row.confirmedMicroUsd >= 3,
+      ),
+    ).toBe(true)
+    expect(
+      stats.some(
+        (row) =>
+          row.source === 'platform' && row.model === 'test/model' && row.confirmedMicroUsd >= 6,
       ),
     ).toBe(true)
   })

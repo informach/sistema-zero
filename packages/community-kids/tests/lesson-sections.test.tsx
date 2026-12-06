@@ -1554,4 +1554,59 @@ describe('P1-14: ajuda da criança passa pelo roteamento', () => {
     // O caminho antigo da aula não é usado pela criança.
     expect(requests.some((item) => item.url.endsWith('/section-help'))).toBe(false)
   })
+
+  test('na sala da oficina, a dúvida vai à equipe do encontro (origem do encontro)', async () => {
+    const requests: Array<{ url: string; body: unknown }> = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push({ url: String(input), body: JSON.parse(String(init?.body)) })
+      return Response.json({ state: 'delivered', conversationId: 'c-1' })
+    }) as unknown as typeof fetch
+    const occurrenceId = '11111111-1111-4111-8111-111111111111'
+    render(
+      <LessonPlayerProvider
+        value={{
+          ...player,
+          helpRouting: true,
+          helpOrigin: { kind: 'workshop_occurrence', occurrenceId },
+        }}
+      >
+        <LessonSections
+          lesson={{ ...lesson, learningProgress: { sectionId: 'second', blocks: [] } }}
+          renderBlocks={() => null}
+        />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Travou o pulo' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar para a equipe' }))
+    await waitFor(() =>
+      expect(requests.some((item) => item.url === '/api/members/help-requests')).toBe(true),
+    )
+    const help = requests.find((item) => item.url === '/api/members/help-requests')
+    expect((help?.body as { origin: unknown }).origin).toEqual({
+      kind: 'workshop_occurrence',
+      occurrenceId,
+    })
+  })
+})
+
+test('presencial usa aviso compacto sem moldura de transmissão, e conserva a ferramenta', () => {
+  const view = render(
+    <LessonPlayerProvider value={player}>
+      <LessonSections
+        lesson={lesson}
+        stageLayout="compact"
+        stage={<p>Encontro presencial</p>}
+        renderBlocks={(blocks) =>
+          blocks.map((block) => <p key={block.id}>Ferramenta {block.id}</p>)
+        }
+      />
+    </LessonPlayerProvider>,
+  )
+  const stage = view.container.querySelector('.sz-lesson-stage')
+  expect(stage !== null).toBe(true)
+  expect(stage?.classList.contains('sticky')).toBe(false)
+  expect(stage?.querySelector('.sz-lesson-video-slot') === null).toBe(true)
+  expect(view.container.querySelector('.sz-lesson-stage-content') !== null).toBe(true)
+  expect(screen.queryAllByText('Ferramenta project').length > 0).toBe(true)
 })

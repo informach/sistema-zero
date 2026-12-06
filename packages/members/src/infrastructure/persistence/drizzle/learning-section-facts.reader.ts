@@ -25,6 +25,7 @@ import { withLearningStorageRead } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { readLessonCompletion, readLessonVideoPosition } from './lesson-state-store'
 import { readLessonStructure } from './lesson-structure'
+import { readLiveMediatedSections } from './live-mediation-store'
 import { readQuizSummaries } from './quiz-attempt-store'
 import { courses, activeLessonBlocks as lessonBlocks, lessons } from './schema'
 import { readSectionProgress } from './section-progress-store'
@@ -135,6 +136,11 @@ export async function readQualifiedLearningSectionFacts(
         })
     }
   }
+  // Curso ao vivo: a parte aberta pela professora com a criança na sala dispensa o vídeo dela.
+  const mediatedSectionIds =
+    metadata.course.modality === 'live' && !completedAt
+      ? await readLiveMediatedSections(tx, owner.userId, lesson.id)
+      : undefined
   return {
     publication: {
       courseId: metadata.course.id,
@@ -152,6 +158,7 @@ export async function readQualifiedLearningSectionFacts(
     certificateIssued: certificate !== null,
     drafts,
     freeOrder: metadata.course.modality === 'live',
+    ...(mediatedSectionIds?.size ? { mediatedSectionIds } : {}),
   }
 }
 

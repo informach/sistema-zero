@@ -1,9 +1,11 @@
 import { randomInt, randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
+import { GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS } from '@sistemazero/core/security'
 
 export const STUDY_CODE_TTL_MS = 10 * 60 * 1000
 export const STUDY_DEVICE_TTL_MS = 365 * 24 * 60 * 60 * 1000
-export const PARENT_AUTH_MAX_AGE_SECONDS = 15 * 60
+/** A janela do login recente do responsável mora no Core (régua única com os serviços). */
+export const PARENT_AUTH_MAX_AGE_SECONDS = GUARDIAN_RECENT_AUTH_MAX_AGE_SECONDS
 /**
  * A sessão ADULTA do Kids (`kids.parent`) tem prazo ABSOLUTO: o refresh não desliza além
  * disso, e a família da sessão nasce com este deadline. O responsável costuma entregar o

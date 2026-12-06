@@ -375,7 +375,7 @@ describe('Members HTTP — webhooks', () => {
   })
 
   test('compra do Desafio de 30 dias concede Mural pleno temporário e visitante permanente', async () => {
-    const { app, catalog, entitlements, hubCalls } = buildApp()
+    const { app, catalog, entitlements } = buildApp()
     const offerSlug = 'desafio-primeiro-jogo-30-dias'
     catalog.set(offerSlug, offerWithMural(offerSlug, 'desafio-primeiro-jogo'))
     const body = JSON.stringify({
@@ -405,11 +405,10 @@ describe('Members HTTP — webhooks', () => {
         (e) => e.courseRef,
       ),
     ).toEqual([MURAL_VISITOR_REF])
-    expect(hubCalls).toEqual([{ userId: USER, event: 'grant' }])
   })
 
   test('grant assinado concede acesso; reentrega (mesmo delivery) deduplica', async () => {
-    const { app, courses, catalog, hubCalls } = buildApp()
+    const { app, courses, catalog } = buildApp()
     const course = seedSampleCourse(courses)
     catalog.set('offer-x', offerWithCourse('offer-x', course.slug))
     const body = JSON.stringify({ userId: USER, offerRef: 'offer-x', paymentId: 'pay-1' })
@@ -437,7 +436,6 @@ describe('Members HTTP — webhooks', () => {
     expect((await readJson(r2)).deduped).toBe(true)
 
     // O hub é notificado UMA vez (no grant); a reentrega deduplicada sai antes do notify.
-    expect(hubCalls).toEqual([{ userId: USER, event: 'grant' }])
   })
 
   test('grant de oferta não resolvida → 502 e NÃO deduplica (retry re-tenta)', async () => {
@@ -525,7 +523,7 @@ describe('Members HTTP — webhooks', () => {
   })
 
   test('cancelamento de assinatura revoga o acesso do aluno', async () => {
-    const { app, courses, catalog, hubCalls } = buildApp()
+    const { app, courses, catalog } = buildApp()
     const course = seedSampleCourse(courses)
     catalog.set('offer-sub', offerWithCourse('offer-sub', course.slug))
 
@@ -556,6 +554,5 @@ describe('Members HTTP — webhooks', () => {
     expect((await readJson(cancel)).affected).toBe(1)
 
     expect((await get(app, `/members/courses/${course.slug}`, authHeaders())).status).toBe(403)
-    expect(hubCalls).toContainEqual({ userId: USER, event: 'canceled' })
   })
 })

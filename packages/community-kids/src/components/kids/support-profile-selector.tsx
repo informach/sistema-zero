@@ -2,7 +2,6 @@
 
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
-import Link from 'next/link'
 import { useState } from 'react'
 import { studyRequest } from '@/lib/study-access-client'
 
@@ -39,19 +38,8 @@ export function SupportProfileSelector({
         Você está em uma sessão de suporte. Escolher um perfil não autoriza este aparelho para a
         família.
       </p>
-      {mode === 'readonly' ? (
-        <Link
-          href="/pais"
-          className="kid-pop flex min-h-24 flex-col justify-center gap-2 rounded-2xl border-2 border-primary bg-primary/10 p-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          <strong className="sz-display text-xl">Área dos pais</strong>
-          <span>Conferir os cursos e o acesso da conta em modo de leitura.</span>
-        </Link>
-      ) : (
-        <p>Desative a edição na faixa de suporte para conferir a área dos pais.</p>
-      )}
       {profiles.length === 0 ? (
-        <p>Esta família ainda não tem perfis de criança. A área dos pais continua disponível.</p>
+        <p>Esta família ainda não tem perfis de criança.</p>
       ) : (
         <h2 className="sz-display text-xl">Perfis das crianças</h2>
       )}

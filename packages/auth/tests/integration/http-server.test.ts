@@ -128,6 +128,7 @@ function familyHttpManagement(
         resolveParentSessionActor,
         listGuardedProfiles: unexpectedFamilyHttpCall,
         createForPrincipal: unexpectedFamilyHttpCall,
+        prepareInitialForPrincipal: unexpectedFamilyHttpCall,
         listForUser: unexpectedFamilyHttpCall,
         authorizeMember: unexpectedFamilyHttpCall,
         authorizeGuardian: unexpectedFamilyHttpCall,

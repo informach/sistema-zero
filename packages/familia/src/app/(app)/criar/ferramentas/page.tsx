@@ -1,4 +1,6 @@
+import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import {
   BookOpen,
   Box,
@@ -17,6 +19,7 @@ import { challengeMonthName } from '@/components/community/community/challenge-m
 import { PageBand, PageBody } from '@/components/community/page'
 import { CriarTabs } from '@/components/familia/criar-tabs'
 import { cn } from '@/lib/cn'
+import { muralOpen } from '@/lib/package-lock'
 import { type CreativeToolKey, type ToolLockReason, toolLockReason } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { listMyCourses } from '@/server/members'
@@ -110,7 +113,7 @@ function toolStatus(tool: Tool, state: CreativeToolsState): ToolStatus {
 }
 
 const LOCK_REASON = {
-  plan: 'faz parte de outro plano.',
+  plan: 'criar à vontade faz parte do pacote da família.',
   journey: 'abre conforme você avança nas etapas da jornada.',
   advanced: 'pede um curso avançado concluído.',
 } as const
@@ -252,10 +255,11 @@ function ToolCardCompact({ tool, status }: { tool: Tool; status: ToolStatus }) {
 
 export default async function CreatePage() {
   // O próximo passo da Jornada mora na aba Jornada (`criar/jornada`), não se repete aqui.
-  const [state, challengeResult, mine] = await Promise.all([
+  const [state, challengeResult, mine, mural] = await Promise.all([
     getCreativeToolsState(),
     shell.members.getChallengeReadonly().catch(() => null),
     listMyCourses().catch(() => null),
+    shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
   ])
   const challenge =
     challengeResult?.status === 200 && challengeResult.body?.audience === 'adult'
@@ -263,6 +267,16 @@ export default async function CreatePage() {
       : null
   const challengeMonth = challenge ? challengeMonthName(challenge.key) : null
   const aiUnlocked = state.kind === 'ready' && state.journey.capabilities.includes('ai')
+  // "Se um avulso já inclui Mural, oferecer um atalho direto 'Mural do meu curso', inclusive sem
+  // liberar o restante de Criar jogos": criação livre fechada pelo plano, curso comprado avulso e o
+  // Mural aberto no hub.
+  const muralOfCourse =
+    state.kind === 'ready' &&
+    toolLockReason('estudio', state) === 'plan' &&
+    (studyCoursesOf(mine?.status === 200 ? mine.body : null) ?? []).some(
+      (course) => course.accessReason === 'direct-purchase',
+    ) &&
+    muralOpen(mural)
   const tools = aiUnlocked
     ? AI_ORDER.map((capability) => TOOLS.find((tool) => tool.capability === capability) as Tool)
     : TOOLS
@@ -326,8 +340,12 @@ export default async function CreatePage() {
               href="/criar/mural"
               icon={Play}
               color="var(--link)"
-              title="Mural dos Criadores"
-              text="Jogue o que a comunidade publicou e publique os seus."
+              title={muralOfCourse ? 'Mural do meu curso' : 'Mural dos Criadores'}
+              text={
+                muralOfCourse
+                  ? 'O Mural incluído no seu curso: jogue o que a comunidade publicou.'
+                  : 'Jogue o que a comunidade publicou e publique os seus.'
+              }
             />
             <ShortcutCard
               href="/desafios"

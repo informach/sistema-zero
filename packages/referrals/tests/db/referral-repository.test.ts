@@ -21,6 +21,7 @@ import { isUniqueViolation } from '../../src/infrastructure/persistence/drizzle/
 import { DrizzleReferralRepository } from '../../src/infrastructure/persistence/drizzle/referral.repository'
 import { codes } from '../../src/infrastructure/persistence/drizzle/schema'
 import { FakeGiftOfferCatalog, KIDS_GIFT_OFFER } from '../fakes/in-memory'
+import { fixtureOperatorId, qualifiedBonusRepository } from '../support/qualified-bonus-repository'
 
 /**
  * Invariantes que SÓ o Postgres real prova — o fake em memória é single-thread:
@@ -344,7 +345,7 @@ describe.skipIf(!testDatabaseUrl)('DrizzleReferralRepository — Postgres real',
     await acquisition({
       email: 'family@example.com',
       kind: 'subscription',
-      paymentId: 'campaign-pay',
+      paymentId: '00000000-0000-4000-8000-000000000805',
       offerSlug: 'comunidade-dos-criadores-mensal',
       amountCents: 9700n,
     })
@@ -356,7 +357,7 @@ describe.skipIf(!testDatabaseUrl)('DrizzleReferralRepository — Postgres real',
       audience: 'kids',
       codeId: code!.id,
       ambassadorId: ambassador.id,
-      paymentId: 'campaign-pay',
+      paymentId: '00000000-0000-4000-8000-000000000805',
       subscriptionId: null,
       offerSlug: 'comunidade-dos-criadores-mensal',
       amountCents: 9700n,
@@ -385,12 +386,23 @@ describe.skipIf(!testDatabaseUrl)('DrizzleReferralRepository — Postgres real',
     })
     expect((await repo.listConversions({ audience: 'adult', limit: 25, offset: 0 })).total).toBe(0)
     const conversionId = pending.items[0]!.id
-    expect(await repo.markConversionPaid(conversionId, 'Operador', null)).toBe(false)
+    expect(
+      await qualifiedBonusRepository(connection.db).markConversionPaid(
+        conversionId,
+        'Operador',
+        null,
+      ),
+    ).toBe(false)
     await repo.setConversionMaturesNow(conversionId)
     const [stored] = await repo.listConversionsByRedemptions([first.redemption.id])
     // O Postgres guarda microssegundos; Date trunca para milissegundos. Avançar 1 ms
     // a partir do valor persistido evita depender da precisão ou do relógio do runner.
-    expect(await repo.matureConversions(new Date(stored!.maturesAt.getTime() + 1), 25)).toBe(1)
+    expect(
+      await qualifiedBonusRepository(connection.db).matureConversions(
+        new Date(stored!.maturesAt.getTime() + 1),
+        25,
+      ),
+    ).toBe(1)
     const payable = await repo.listConversions({
       audience: 'kids',
       status: 'eligible',
@@ -399,8 +411,20 @@ describe.skipIf(!testDatabaseUrl)('DrizzleReferralRepository — Postgres real',
     })
     expect(payable.total).toBe(1)
     expect(payable.items[0]?.id).toBe(conversionId)
-    expect(await repo.markConversionPaid(conversionId, 'Operador', 'Pix confirmado')).toBe(true)
-    expect(await repo.markConversionPaid(conversionId, 'Operador', null)).toBe(false)
+    expect(
+      await qualifiedBonusRepository(connection.db).markConversionPaid(
+        conversionId,
+        'Operador',
+        'Pix confirmado',
+      ),
+    ).toBe(true)
+    expect(
+      await qualifiedBonusRepository(connection.db).markConversionPaid(
+        conversionId,
+        'Operador',
+        null,
+      ),
+    ).toBe(false)
     const paid = await repo.listConversions({
       audience: 'kids',
       status: 'paid',
@@ -408,7 +432,7 @@ describe.skipIf(!testDatabaseUrl)('DrizzleReferralRepository — Postgres real',
       offset: 0,
     })
     expect(paid.total).toBe(1)
-    expect(paid.items[0]).toMatchObject({ paidMarkedBy: 'Operador', note: 'Pix confirmado' })
+    expect(paid.items[0]).toMatchObject({ paidMarkedBy: fixtureOperatorId, note: 'Pix confirmado' })
   })
 
   test('atualização de convites antigos: simula, exige concessão confirmada e preserva prazo e e-mail', async () => {
@@ -629,7 +653,7 @@ describe.skipIf(!testDatabaseUrl)('DrizzleReferralRepository — Postgres real',
     await acquisition({
       email: 'familia@example.com',
       kind: 'subscription',
-      paymentId: 'campanha-local-payment',
+      paymentId: '00000000-0000-4000-8000-000000000806',
       originKind: 'campaign',
       codeId: code.id,
       campaignId: campaign.id,
@@ -641,7 +665,7 @@ describe.skipIf(!testDatabaseUrl)('DrizzleReferralRepository — Postgres real',
       audience: 'kids',
       codeId: code.id,
       ambassadorId: null,
-      paymentId: 'campanha-local-payment',
+      paymentId: '00000000-0000-4000-8000-000000000806',
       subscriptionId: null,
       offerSlug: 'comunidade-dos-criadores-anual',
       amountCents: 10000n,
@@ -651,13 +675,15 @@ describe.skipIf(!testDatabaseUrl)('DrizzleReferralRepository — Postgres real',
       maturesAt: new Date(0),
     })
     expect((await campaigns.stats(campaign.id)).conversions).toBe(1)
-    expect(await repo.matureConversions(new Date(), 50)).toBe(0)
+    expect(await qualifiedBonusRepository(connection.db).matureConversions(new Date(), 50)).toBe(0)
     expect((await repo.listConversions({ limit: 25, offset: 0 })).total).toBe(0)
-    expect(await repo.cancelPendingConversionByPayment('campanha-local-payment')).toEqual({
+    expect(
+      await repo.cancelPendingConversionByPayment('00000000-0000-4000-8000-000000000806'),
+    ).toEqual({
       kind: 'canceled',
     })
     await new DrizzleAcquisitionRepository(connection.db).markRefundedByPayment(
-      'campanha-local-payment',
+      '00000000-0000-4000-8000-000000000806',
     )
     expect((await campaigns.stats(campaign.id)).conversions).toBe(0)
     expect((await repo.listConversions({ limit: 25, offset: 0 })).total).toBe(0)

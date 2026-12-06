@@ -30,6 +30,7 @@ import type {
   PaymentsClient,
 } from '../../domain/ports/clients.port'
 import type { ReferralRepository } from '../../domain/ports/referral-repository.port'
+import type { BonusReconciliationService } from './bonus-reconciliation.service'
 
 export interface WebhookDelivery {
   deliveryId: string
@@ -87,6 +88,7 @@ export class RecordConversionService {
     private readonly giftRepair?: {
       repairGifts(limit?: number, email?: string): Promise<number>
     },
+    private readonly bonus?: BonusReconciliationService,
   ) {}
 
   private get defaults(): BonusDefaults {
@@ -111,6 +113,9 @@ export class RecordConversionService {
         return this.onPaid(paymentId)
       case 'payment.refunded':
         return this.onRefunded(paymentId)
+      case 'payment.partially_refunded':
+      case 'payment.partial_refund_updated':
+        return this.reconcileBonus(paymentId)
       default:
         // Evento não-assinado/futuro: consumir sem efeito.
         return { kind: 'ok' }
@@ -344,13 +349,42 @@ export class RecordConversionService {
       a.acquiredAt.getTime() < input.paidAt.getTime()
     if (input.history.some((a) => before(a) && a.offerSlug !== null && slugs.includes(a.offerSlug)))
       return { kind: 'ok', found: true }
+    // Família v2 é classificada pela base factual do pagamento, fora da allowlist da
+    // Comunidade. Só `kind: subscription` não basta: bibliotecas também podem ser recorrentes.
+    for (const acquisition of input.history.filter(
+      (a) => before(a) && a.kind === 'subscription' && a.paymentId !== null,
+    )) {
+      const paymentId = acquisition.paymentId
+      if (paymentId === null) continue
+      let payment: PaymentSnapshot | null
+      try {
+        payment = await this.payments.getPayment(paymentId)
+      } catch {
+        return { kind: 'retryable', reason: 'Histórico da assinatura familiar indisponível.' }
+      }
+      if (!payment || payment.id !== paymentId)
+        return { kind: 'retryable', reason: 'Pagamento histórico da assinatura não confirmado.' }
+      if (payment.status === 'REFUNDED') continue
+      if (payment.status !== 'PAID' || !payment.paidAt)
+        return { kind: 'retryable', reason: 'Liquidação histórica da assinatura não confirmada.' }
+      const basis = readFamilyBonusBasis(payment.metadata)
+      if (!basis) continue
+      if (
+        basis.offerId !== acquisition.offerId ||
+        normalizeEmail(payment.customer?.email ?? '') !== acquisition.email
+      )
+        return { kind: 'retryable', reason: 'Origem histórica da assinatura familiar divergente.' }
+      if (payment.paidAt.getTime() < input.paidAt.getTime()) return { kind: 'ok', found: true }
+    }
     let offerIds: string[]
     try {
-      offerIds = await this.payments.listPaidOfferIds({
+      const history = await this.payments.readPaidHistory({
         email: input.email,
         before: input.paidAt,
         excludePaymentId: input.paymentId,
       })
+      if (history.hasFamilyBase) return { kind: 'ok', found: true }
+      offerIds = history.offerIds
     } catch (error) {
       return { kind: 'retryable', reason: `histórico de compras indisponível: ${msg(error)}` }
     }
@@ -460,6 +494,10 @@ export class RecordConversionService {
   }
 
   private async cancelIfNoLongerPaid(paymentId: string): Promise<HandleResult> {
+    if (this.bonus) {
+      const reconciled = await this.reconcileBonus(paymentId)
+      if (reconciled.kind !== 'ok') return reconciled
+    }
     let fresh: Awaited<ReturnType<PaymentsClient['getPayment']>>
     try {
       fresh = await this.payments.getPayment(paymentId)
@@ -468,7 +506,9 @@ export class RecordConversionService {
       this.logger.warn('referrals.conversion_recheck_failed', { paymentId, error: msg(error) })
       return { kind: 'retryable', reason: `conferência do pagamento indisponível: ${msg(error)}` }
     }
-    if (fresh && fresh.status === 'PAID') return { kind: 'ok' }
+    if (fresh?.status === 'PAID') return { kind: 'ok' }
+    if (fresh?.status !== 'REFUNDED')
+      return { kind: 'retryable', reason: 'Liquidação do pagamento não confirmada.' }
     await this.acquisitions.markRefundedByPayment(paymentId)
     const outcome = await this.repo.cancelPendingConversionByPayment(paymentId)
     this.logger.error('referrals.conversion_canceled_refund_race', {
@@ -480,6 +520,19 @@ export class RecordConversionService {
   }
 
   private async onRefunded(paymentId: string): Promise<HandleResult> {
+    if (this.bonus) {
+      const result = await this.reconcileBonus(paymentId)
+      if (result.kind !== 'ok') return result
+      // Webhook order is not authority: only the current whole-payment fact cancels acquisition.
+      let current: PaymentSnapshot | null
+      try {
+        current = await this.payments.getPayment(paymentId)
+      } catch {
+        return { kind: 'retryable', reason: 'Conferência financeira indisponível.' }
+      }
+      if (current?.status !== 'REFUNDED')
+        return { kind: 'retryable', reason: 'Estorno integral não confirmado.' }
+    }
     // A compra estornada deixa de contar (resultados, entrada da pessoa e bônus futuros).
     await this.acquisitions.markRefundedByPayment(paymentId)
     const outcome = await this.repo.cancelPendingConversionByPayment(paymentId)
@@ -503,6 +556,16 @@ export class RecordConversionService {
       })
     }
     return { kind: 'ok' }
+  }
+
+  private async reconcileBonus(paymentId: string): Promise<HandleResult> {
+    if (!this.bonus) return { kind: 'retryable', reason: 'Conferência financeira não configurada.' }
+    try {
+      await this.bonus.reconcilePayment(paymentId)
+      return { kind: 'ok' }
+    } catch {
+      return { kind: 'retryable', reason: 'Conferência financeira indisponível.' }
+    }
   }
 }
 

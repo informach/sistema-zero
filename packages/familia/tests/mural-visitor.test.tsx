@@ -27,7 +27,7 @@ const thread = {
   createdAt: '2026-10-20T12:00:00.000Z',
 } as unknown as HubThreadView
 
-const render = (canInteract: boolean) =>
+const render = (canInteract: boolean, attachmentsAllowed = true) =>
   renderToStaticMarkup(
     <ThreadDetail
       thread={thread}
@@ -49,11 +49,19 @@ const render = (canInteract: boolean) =>
       onReport={() => {}}
       authorLabel={() => 'Ana'}
       canInteract={canInteract}
+      attachmentsAllowed={attachmentsAllowed}
     />,
   )
 
 describe('conversa do Mural para o visitante', () => {
-  test('sem interação: nada de comentar ou reagir, e o recado leva à continuidade', () => {
+  test('comunidade parental preserva a conversa e retira o envio de arquivos', () => {
+    const html = render(true, false)
+    expect(html).toContain('Escreva um comentário')
+    expect(html).toContain('Compartilhe texto e links internos, sem anexos.')
+    expect(html).not.toContain('Anexar arquivo')
+    expect(render(true)).toContain('Anexar arquivo')
+  })
+  test('sem interação: nada de comentar ou reagir, e o recado leva ao pacote da família', () => {
     const html = render(false)
     expect(html).not.toContain('Escreva um comentário')
     expect(html).not.toContain('Comentar')
@@ -61,8 +69,8 @@ describe('conversa do Mural para o visitante', () => {
     // As contagens seguem à vista, só para ler.
     expect(html).toContain('aria-label="Reações"')
     expect(html).toContain(MURAL_VISITOR_NOTE)
-    expect(html).toContain('/pro/comunidade-dos-criadores/oferta/continuar')
-    expect(html).toContain('utm_content=mural-visitante')
+    expect(html).toContain('href="/pacote?de=mural"')
+    expect(html).not.toContain('comunidade-dos-criadores')
   })
 
   test('com interação: o comentário e as reações voltam', () => {

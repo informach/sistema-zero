@@ -10,6 +10,7 @@ const CONTEXT_LABELS: Record<TeacherThreadContext, string> = {
   mural_publication: 'Comunidade',
   general: 'Recado',
   pinta_recovery: 'Ajuda do Pinta',
+  workshop_occurrence: 'Oficina ao vivo',
 }
 
 /**

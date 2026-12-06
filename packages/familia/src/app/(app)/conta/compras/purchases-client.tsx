@@ -12,17 +12,18 @@ import {
 } from '@sistemazero/member-shell/components/billing/subscription-card-update'
 import { useMySubscriptions } from '@sistemazero/member-shell/components/billing/use-my-subscriptions'
 
-import { comunidadeAdultoContinuarUrl } from '@sistemazero/member-shell/lib/adult-links'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { Check, Receipt } from 'lucide-react'
+import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { comebackSubscriptionId } from '@/lib/continuity'
 import { formatCentsStr, formatDate } from '@/lib/format'
+import { PACKAGE_LOCK_PATH } from '@/lib/package-lock'
 import {
   type MySubscriptionView,
   nextChargeDate,
@@ -237,15 +238,10 @@ export function SubscriptionsSection() {
                 </button>
               ) : null}
               {sub.id === comebackId ? (
-                // A oferta de continuidade é página EXTERNA (funil): outra aba.
-                <a
-                  href={comunidadeAdultoContinuarUrl('compras-assinatura')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sz-btn sz-btn-sm"
-                >
-                  Voltar para a Comunidade
-                </a>
+                // A antiga Comunidade adulta encerrada: a volta agora é o pacote da família.
+                <Link href={PACKAGE_LOCK_PATH} prefetch={false} className="sz-btn sz-btn-sm">
+                  Conhecer o pacote da família
+                </Link>
               ) : null}
             </li>
           )

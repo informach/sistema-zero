@@ -50,6 +50,8 @@ function build(opts: { env?: typeof env; readinessOk?: boolean } = {}) {
     quote: sqlOnlyOperation,
     claim: sqlOnlyOperation,
     scope: sqlOnlyOperation,
+    libraryOffers: sqlOnlyOperation,
+    libraryOffer: sqlOnlyOperation,
   }
   const readinessOk = opts.readinessOk ?? true
   const products = new InMemoryProductRepository()

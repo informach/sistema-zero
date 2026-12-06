@@ -94,6 +94,87 @@ alcançam `/members/school-student`. Teste: `tests/unit/school-licenses-routes.t
   (`auth-internal-school-*`, HMAC só do `institutions`, em `INSTITUTIONS_CONSUMER_ROUTE_IDS`).
 - Teste: `tests/unit/school-session.test.ts` (política caminho por caminho, introspecção, resolvedor,
   cabeçalhos, moldes e colisões).
+## Descoberta de perfis para consentimento (revisão117,05/12/2026)
+
+`auth-guarded-profile-discovery`: POST privado no path do Core, HMAC exclusivamente
+Members, até4096bytes. Remove identidade humana antes de encaminhar ao Auth. Limite
+600/min por `identity.actor.userId`, não por consumidor compartilhado. A resposta
+enumera perfis; não concede guarda nem permissão de consentimento.
+Prova da borda em `tests/integration/guarded-profile-discovery-consumers.test.ts`.
+
+
+## Bibliotecas do responsável e "Para fazer" (proposta Família, Etapa 3, 05/12/2026)
+
+Em `activity-player-routes.ts`: leituras `members-parents-child-activity-libraries` e
+`-activity-guide` (60/min), `-activity-suggestions`, escritas auditadas
+`members-parents-child-activity-suggest` e `-activity-suggestion-withdraw` (30/min, corpo do
+comando) e a leitura da criança `members-activity-suggestions-mine`. Teste:
+`tests/unit/activity-player-routes-config.test.ts`.
+- **Experimentar como adulto** (`/members/parents/children/:profileId/activity-demos`): abrir
+  `members-parents-child-activity-demo-open` (POST, 30/min, corpo do comando, auditada), ler
+  `-activity-demo` (GET `/:demoId`), o projeto `-activity-demo-project` (GET
+  `/:demoId/projects/:stepId`, 240/min), a chave `-activity-demo-project-key` (GET
+  `…/key/:sha256`, 240/min), salvar `-activity-demo-project-commit` (POST, 120/min, auditada) e o
+  material `-activity-demo-material` (GET `/:demoId/materials/:materialId`, 240/min). JWT de conta
+  ativa; o responsável alcança pelo `/members/parents/*` e a criança nunca. Sem DELETE.
+
+
+## Extra em conferência pela equipe (proposta Família, 04/12/2026)
+
+`family-rider-review-routes.ts` (`familyRiderReviewGatewayRoutes`, logo depois de
+`familyEarlyExitGatewayRoutes`): `POST /funnel/internal/family-rider-reviews/<ação>` com JWT
+`active`, token interno do funil injetado e caminho reescrito para
+`/api/internal/family-rider-reviews/<ação>`. `funnel-family-rider-reviews-read` (`rider-reviews`,
+`TEAM_ROLES`, 1 KiB, 120/min); `funnel-family-rider-review-retry` e `-end` (`TEAM_ADMIN_ROLES`,
+2 KiB, 30/min, auditadas, `timeoutMs: 35_000`: conferir de novo chama o Payments). Teste:
+`tests/unit/family-order-config.test.ts`.
+
+## Mensalidade da família em revisão (proposta Família, 04/12/2026)
+
+Em `subscription-recovery-routes.ts`: `payments-admin-recurring-amount-review` (GET
+`/payments/admin/recurring-amount-review`, 120/min) e `-detail` (GET `…/:id`, 30/min, o Payments
+lê a Efí na hora), papéis da equipe; `-resolve` (POST `…/:id/resolve`, só `superadmin`/`admin`,
+2 KiB, auditada, 30/min). Todas JWT `active`. Teste: `tests/unit/recovery-route-completeness.test.ts`.
+
+## Valor recorrente da base mensal (proposta Família, 04/12/2026)
+
+`payments-subscription-recurring-amount` (`POST /payments/subscriptions/:id/recurring-amount`) em
+`familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, `upstreamAuth: 'resign'`, corpo até
+1 KiB, 120/min, `timeoutMs: 35_000` (o Payments lê, troca e relê a assinatura na Efí). Teste:
+`tests/unit/family-order-config.test.ts`.
+
+## Crianças extras na Conta do Família (proposta Família, 04/12/2026)
+
+`family-account-routes.ts` (`familyAccountGatewayRoutes`, registrada logo depois das rotas da
+saída antecipada): `funnel-family-account-recurring-riders` (120/min) e
+`funnel-family-account-recurring-rider-leave` (20/min, auditada), `POST
+/funnel/internal/family-account/<ação>` com JWT de usuário `active`, 2 KiB, token interno do funil
+injetado e caminho reescrito para `/api/internal/family-account/<ação>`. Crédito do curso (passo 7):
+`funnel-family-account-course-credits` (120/min), `-course-credit-authorize` e
+`-course-credit-authorization-revoke` (20/min, auditadas), no mesmo molde. Assinatura do pacote
+pela conta: `funnel-family-account-subscribe-quote` (30/min, `timeoutMs: 20_000`: Auth, Members e
+Catalog na mesma chamada; sem auditoria, não cobra), `-subscribe-order` (10/min, auditada,
+`maxBodyBytes: 8192` para pagador e cartão tokenizado, `timeoutMs: 45_000`: Catalog, Members,
+Auth e Payments) e `-subscribe-status` (120/min, a tela acompanha o pedido e o Pix). Biblioteca
+avulsa para quem não assina (05/12/2026): `funnel-family-account-library-offers` (120/min) e
+`-library-quote` (30/min), as duas com `timeoutMs: 20_000` e sem auditoria (não cobram); o funil lê
+a vitrine em `catalog-family-price-libraries` (`POST /catalog/internal/family-prices/libraries`)
+e a identidade exata em `catalog-family-price-library-lookup` (`POST .../libraries/lookup`), HMAC
+só do `funnel`, corpo assinado estrito de até 2 KiB, `catalogInternalTransforms`, 600/min e
+`private, no-store`. Não há GET equivalente. A primeira recebe página/busca/cursor; a segunda,
+ID+slug exatos. Teste em `family-pricing-config.test.ts`. O funil confere o
+portador regular e o login recente pelos headers de identidade. Token Kids (pai ou aluno) não
+alcança (segmento `internal`). Testes: `tests/unit/family-order-config.test.ts` e
+`tests/unit/kids-access-policy.test.ts`.
+
+## Saída antecipada e devolução por componente (proposta Família, 04/12/2026)
+
+`family-order-routes.ts`: `members-commerce-license-early-ends` e `payments-partial-refunds`
+(`POST /payments/partial-refunds`, só o consumer `funnel` por HMAC, re-assinado, 4 KiB).
+`family-early-exit-routes.ts`: Admin → funil em `/funnel/internal/family-early-exits/:action`
+com JWT da equipe; `early-exits` para `TEAM_ROLES`, `early-exit` e `early-exit-resume` só para
+`TEAM_ADMIN_ROLES`, auditadas e com 45 s (Members + Payments na mesma chamada). Token interno
+do funil injetado e caminho reescrito para `/api/internal/family-early-exits/:action`.
 
 ## Crédito do curso avulso no Payments (proposta Família, 04/12/2026)
 
@@ -1041,3 +1122,12 @@ indica e retira a indicação; programa, orçamento, aprovar, recusar, revogar, 
 justificativa (`/restricted`) são `TEAM_ADMIN_ROLES`, com auditoria nas escritas. A leitura da
 família usa `/members/parents/families/:familyId/scholarships`, já coberta pela política do Kids
 para a sessão do responsável. Teste: `tests/unit/scholarship-routes-config.test.ts`.
+
+
+## Compactação do worker de criações (FAM105,05/12/2026)
+
+POST /members/creations/tombstones/compact é literal e HMAC exclusivo
+member-shell. O worker já chamava a rota nativa do Members; sem este registro
+a borda devolvia404 e o cron reportava tombstoneCompactionFailed. Não usar
+JWT, curinga de edição ou consumidor genérico. Compactação legada não remove
+os tombstones privados activity-demo-private, que precisam impedir PUT tardio.

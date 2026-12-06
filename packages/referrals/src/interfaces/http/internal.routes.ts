@@ -9,6 +9,7 @@ import type { AcquisitionReportsService } from '../../application/acquisitions/a
 import type { AmbassadorOffersService } from '../../application/ambassador-offers/ambassador-offers.service'
 import type { AmbassadorAdminService } from '../../application/ambassadors/ambassador-admin.service'
 import type { CampaignAdminService } from '../../application/campaigns/campaign-admin.service'
+import type { BonusReconciliationService } from '../../application/conversions/bonus-reconciliation.service'
 import type { CreateInviteService } from '../../application/invites/create-invite.service'
 import type { ReferralLinkService } from '../../application/links/referral-link.service'
 import type { RedeemScholarshipService } from '../../application/redeem-scholarship/redeem-scholarship.service'
@@ -23,6 +24,7 @@ const TOKEN_PATTERN = '^[A-Za-z0-9_-]{16,64}$'
 const AUDIENCE = t.Union([t.Literal('kids'), t.Literal('adult')])
 
 export interface InternalRoutesDeps {
+  bonusReconciliation?: BonusReconciliationService
   benefits?: Pick<CourseBenefitRepository, 'findById'>
   repo: ReferralRepository
   redeem: RedeemScholarshipService
@@ -287,6 +289,7 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           ambassadorOfferLinks(deps, ambassador),
           deps.reports?.ambassadorResults([ambassador.id]),
         ])
+        const reconciliation = await deps.bonusReconciliation?.views(visible.map((c) => c.id))
         return {
           name: ambassador.name,
           code: ambassador.code,
@@ -312,6 +315,7 @@ export function internalRoutes(deps: InternalRoutesDeps) {
               id: c.id,
               status: c.status,
               bonusCents: c.bonusCents,
+              reconciliation: reconciliation?.get(c.id) ?? null,
               subscribedAt: c.paidAt.toISOString(),
               paidMarkedAt: c.paidMarkedAt?.toISOString() ?? null,
             })),

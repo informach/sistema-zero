@@ -193,6 +193,7 @@ describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () 
     expect(receipt.policy).toBe('hub-adult-namespace-v3')
     expect(receipt.deleted).toEqual({
       appeals: 1,
+      community_agreement_receipts: 0,
       native_reactions: 0,
       native_read_state: 0,
       native_mutes_bans: 0,

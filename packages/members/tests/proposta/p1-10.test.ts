@@ -33,6 +33,7 @@ import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/p
 import {
   accessGrants,
   activities,
+  activityMaterials,
   activityRevisions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUsageTimeRepository } from '../../src/infrastructure/persistence/drizzle/usage-time.repository'
@@ -432,7 +433,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-10: bibliotecas de atividades', ()
       }),
     )
     expect(error?.code).toBe('ASSET_LICENSE_REQUIRED')
-    expect((await repo.listMaterials()).some((m) => m.sha256 === sha256)).toBe(false)
+    expect(
+      await database.connection.db
+        .select({ id: activityMaterials.id })
+        .from(activityMaterials)
+        .where(eq(activityMaterials.sha256, sha256)),
+    ).toHaveLength(0)
   }, 30_000)
 
   test('material citado sem confirmação deixa a prévia com MATERIAL_UNVERIFIED', async () => {

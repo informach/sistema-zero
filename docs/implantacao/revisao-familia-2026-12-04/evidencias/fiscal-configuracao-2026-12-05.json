@@ -1,0 +1,25 @@
+{
+  "scope": "staging_fiscal_certificate_configuration_read_only",
+  "observedAt": "2026-12-05T06:29:12.777357+00:00",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "serviceId": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e",
+  "deploymentId": "09ed55bd-68ff-474a-a379-1f928b929490",
+  "sha": "d7b33ee025dc7004732e1d87f43a9e424829dd4c",
+  "result": {
+    "identity": true,
+    "restricted": true,
+    "series902": true,
+    "certificateReadable": true,
+    "certificateCurrent": true,
+    "daysLeft": 297,
+    "noProviderCall": true,
+    "noSecretExport": true
+  },
+  "limits": [
+    "No Sefin request",
+    "No worker stop or deployment",
+    "No private key/certificate content/password/subject exported",
+    "Validity check is a point-in-time observation"
+  ]
+}

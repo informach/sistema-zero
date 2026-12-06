@@ -2,20 +2,41 @@ import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
-  CreditApplicationReceipt,
+  EarlyExitAcceptanceRecord,
+  FamilyLibraryOfferList,
+  FamilyLibraryOfferLookupRequest,
+  FamilyLibraryOfferLookupView,
+  FamilyLibraryOfferPageQuery,
+  LicenseEarlyEndCommand,
+  LicenseEarlyEndReceipt,
+  PartialRefundCommand,
+  PartialRefundReceipt,
   ProfileSelectionCommand,
   ProfileSelectionReceipt,
-  ReserveCreditCommand,
+  RecurringAmountCommand,
+  RecurringAmountReceipt,
   SubscriptionEndCommand,
   SubscriptionEndReceipt,
 } from '@sistemazero/core/commerce/family-order'
 import type {
+  CourseCreditAuthorizationFact,
+  CourseCreditReceipt,
+  CourseCreditReserveCommand,
+  CourseCreditSourceFact,
+  CourseCreditTargetInput,
   FamilyPricingQuote,
   FamilyQuoteCoverage,
   FamilyQuoteLibraryScope,
   PricingQuoteSnapshot,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
+import type {
+  LiveGroupHoldCommand,
+  LiveGroupHoldView,
+  LiveSeatHoldCommand,
+  LiveSeatHoldView,
+} from '@sistemazero/core/live'
+import type { CurrentFamilyAccountAuthority } from './account-authority'
 
 /** Dependência de outra etapa ou serviço: o pedido para sem simular autorização nem catálogo. */
 export class OrderDependencyUnavailableError extends Error {
@@ -26,6 +47,8 @@ export class OrderDependencyUnavailableError extends Error {
     super(message)
   }
 }
+export class FamilyOrderInventoryUnavailableError extends Error {}
+
 export class FamilyOrderConflictError extends Error {
   readonly code = 'FAMILY_ORDER_CONFLICT'
 }
@@ -36,6 +59,27 @@ export class FamilyOrderNotFoundError extends Error {
   readonly code = 'FAMILY_ORDER_NOT_FOUND'
 }
 /** O Members recusou a entrega de forma definitiva (409/422): repetir não muda o resultado. */
+/** O Payments recusou a devolução parcial (cartão, saldo, outro estorno): a equipe decide. */
+export class PartialRefundRefusedError extends Error {
+  readonly code = 'PARTIAL_REFUND_REFUSED'
+}
+/** Devolução parcial de um pagamento do pedido (Payments, só o funil). Repetir a chave consulta. */
+export interface PartialRefunds {
+  request(command: PartialRefundCommand): Promise<PartialRefundReceipt>
+}
+/**
+ * Valor das próximas cobranças da assinatura da base (Payments, só o funil). Repetir a chave
+ * consulta. Só código canônico do Payments vira `conflict`, `unavailable` ou `not_found`; o resto
+ * (rede, 5xx, resposta torta) lança `OrderDependencyUnavailableError` e a fila repete a chave.
+ */
+export type RecurringAmountResult =
+  | Readonly<{ kind: 'receipt'; receipt: RecurringAmountReceipt }>
+  | Readonly<{ kind: 'conflict'; message: string }>
+  | Readonly<{ kind: 'unavailable'; message: string }>
+  | Readonly<{ kind: 'not_found' }>
+export interface RecurringAmounts {
+  change(subscriptionId: string, command: RecurringAmountCommand): Promise<RecurringAmountResult>
+}
 export class DeliveryRefusedError extends Error {
   readonly code = 'DELIVERY_REFUSED'
 }
@@ -58,7 +102,7 @@ export interface FamilyAuthority {
   buyerFamily(
     accountId: string,
     familyId?: string,
-  ): Promise<{ familyId: string; assertCurrent(): void }>
+  ): Promise<{ familyId: string; assertCurrent(): void; remainingMs(): number }>
   /** Precisa conferir a autoridade **e** que todos os perfis escolhidos são desta família. */
   canSelectProfiles(
     accountId: string,
@@ -72,10 +116,26 @@ export interface FamilyAuthority {
       libraries: readonly ActivityLibrarySlug[]
     }>,
   ): Promise<FamilyQuoteCoverage>
+  /**
+   * Adultos atuais da família, só para quem cobra (`course_credit_scope` do Auth). `null` = a conta
+   * não administra a cobrança desta família.
+   */
+  courseCreditAdults(accountId: string, familyId: string): Promise<readonly string[] | null>
 }
 /** P1-10 (L1): id da biblioteca publicada com esse slug; nunca inventado pelo checkout. */
 export interface LibraryDirectory {
   publishedLibraryId(slug: ActivityLibrarySlug): Promise<string | null>
+}
+/**
+ * Reserva da vaga da oficina oficial no Members (proposta Família, Etapa 4): a cotação reserva, a
+ * mesma operação relê a reserva (idempotente), e a compra abandonada desfaz.
+ */
+export interface WorkshopHolds {
+  hold(input: Readonly<LiveSeatHoldCommand>): Promise<LiveSeatHoldView>
+  release(holdId: string, operationId: string): Promise<LiveSeatHoldView>
+  /** A turma exclusiva: a turma inteira reservada para quem compra. */
+  holdGroup(input: Readonly<LiveGroupHoldCommand>): Promise<LiveGroupHoldView>
+  releaseGroup(cohortId: string, operationId: string): Promise<LiveGroupHoldView>
 }
 /** P1-16 (W1): ingresso de oficina já precificado, com a linha da cotação e o componente V2. */
 export interface WorkshopQuotes {
@@ -91,6 +151,43 @@ export interface CatalogQuotes {
     quoteId: string,
     input: Readonly<{ checkoutContextId: string; orderId: string; coverage: FamilyQuoteCoverage }>,
   ): Promise<FamilyPricingQuote>
+}
+/** A assinatura pela conta ainda fechada (venda desligada, oferta não publicada ou fora do ar). */
+export const FAMILY_PACKAGE_UNAVAILABLE = 'A assinatura da família ainda não está disponível.'
+
+/**
+ * O pacote da família no Catalog (proposta Família): o id de cada oferta pelo código do pacote
+ * (`FAMILY_PACKAGE_OFFER_CODES` do core, nunca vindo do navegador) e a cotação nova. Oferta ainda
+ * não publicada ou fora do ar = `FamilyOrderConflictError`; Catalog fora = indisponível.
+ */
+export interface FamilyPackageCatalog {
+  /** O id da oferta ATIVA com esse código (um de `FAMILY_PACKAGE_OFFER_CODES`). */
+  offerId(code: string): Promise<string>
+  quote(
+    input: Readonly<{
+      quoteId: string
+      checkoutContextId: string
+      items: readonly Readonly<{ offerId: string; quantity: number }>[]
+      coverage: FamilyQuoteCoverage
+    }>,
+  ): Promise<FamilyPricingQuote>
+  /**
+   * A vitrine das bibliotecas avulsas (ofertas `family_v2` ativas de cada biblioteca selecionada,
+   * com mensal e 12 meses). Lista vazia é resposta de verdade; Catalog fora = indisponível.
+   */
+  libraryOffers(query: FamilyLibraryOfferPageQuery): Promise<FamilyLibraryOfferList>
+  libraryOffer(input: FamilyLibraryOfferLookupRequest): Promise<FamilyLibraryOfferLookupView>
+}
+/**
+ * O Pix de uma cobrança única do pedido, lido do Payments para a família pagar pela conta
+ * (`null` = o Payments não tem Pix aberto para ela: pago, encerrado ou ainda sem QR).
+ */
+export interface PixCharges {
+  pix(paymentId: string): Promise<Readonly<{
+    copiaECola: string
+    qrCodeBase64: string | null
+    expiresAt: string | null
+  }> | null>
 }
 /** Pagador como o Payments exige (endereço completo: é obrigatório na assinatura de cartão). */
 export type PayerData = Readonly<{
@@ -159,20 +256,85 @@ export interface PaymentsPort {
       payer: PayerData
       card: Readonly<{ token: string; brand: string; last4: string }>
       metadata: Readonly<Record<string, string>>
+      /**
+       * Mensal com o crédito do curso: a primeira cobrança reduzida e a reserva que a financia
+       * (já iniciada com esta cobrança). `amountCents` continua o preço de cada ciclo.
+       */
+      courseCredit: Readonly<{ firstChargeCents: number; courseCreditId: string }> | null
     }>,
   ): Promise<ChargeResult>
   /** Pagamento que o pedido não conhece: `null` = não é de um pedido familiar. */
   origin(paymentId: string): Promise<PaymentOrigin | null>
 }
+/**
+ * Crédito do curso avulso (proposta Família), reservado no próprio pagamento do curso pelo Payments
+ * (`/payments/course-credits*`). `start` registra as cobranças do pedido antes de criá-las; com
+ * cobrança, aplicar exige todas pagas, e devolver depois de iniciar exige a prova de que nenhuma foi.
+ */
 export interface CreditsPort {
-  reserve(command: ReserveCreditCommand): Promise<CreditApplicationReceipt>
-  apply(applicationId: string): Promise<CreditApplicationReceipt>
-  release(applicationId: string): Promise<CreditApplicationReceipt>
+  reserve(command: CourseCreditReserveCommand): Promise<CourseCreditReceipt>
+  start(claimId: string, targets: readonly CourseCreditTargetInput[]): Promise<CourseCreditReceipt>
+  apply(claimId: string, zeroCharge: boolean): Promise<CourseCreditReceipt>
+  release(claimId: string): Promise<CourseCreditReceipt>
+}
+/** Curso avulso comprado por um adulto da família, como o Members o conhece. */
+export type CourseCreditPurchase = Readonly<{
+  paymentId: string
+  accountId: string
+  name: string
+  accessEndsAt: string | null
+}>
+/** Fatos de quem é dono de cada um: Members (curso e prazo) e Payments (dinheiro e reserva). */
+export interface CourseCreditFacts {
+  purchases(accountIds: readonly string[]): Promise<readonly CourseCreditPurchase[]>
+  sources(
+    accountIds: readonly string[],
+    paymentIds: readonly string[],
+  ): Promise<readonly CourseCreditSourceFact[]>
+}
+/** Autorização do titular de um curso para o outro adulto (proposta Família). */
+export type CourseCreditAuthorization = CourseCreditAuthorizationFact &
+  Readonly<{ id: string; grantedAt: string }>
+export interface CourseCreditAuthorizations {
+  /** A porta JWT da conta sempre fornece a capacidade nominal; chamadas internas antigas não a fabricam. */
+  /** As vivas desta família para estes pagamentos. */
+  live(
+    familyId: string,
+    paymentIds: readonly string[],
+  ): Promise<readonly CourseCreditAuthorization[]>
+  /** As vivas dadas por este titular (até 50, as mais novas primeiro). */
+  ofOwner(
+    ownerAccountId: string,
+    authority?: CurrentFamilyAccountAuthority,
+  ): Promise<readonly CourseCreditAuthorization[]>
+  /**
+   * Dá (ou troca o adulto de) a autorização viva da família para o curso. Repetir com o mesmo
+   * adulto devolve a mesma (`created: false`). Viva de outro titular → `FamilyOrderConflictError`.
+   */
+  grant(
+    input: CourseCreditAuthorizationFact & Readonly<{ now: Date }>,
+    authority?: CurrentFamilyAccountAuthority,
+  ): Promise<Readonly<{ authorization: CourseCreditAuthorization; created: boolean }>>
+  /** Revoga a viva do titular; `false` quando não havia. */
+  revoke(
+    input: Readonly<{
+      familyId: string
+      sourcePaymentId: string
+      ownerAccountId: string
+      now: Date
+    }>,
+    authority?: CurrentFamilyAccountAuthority,
+  ): Promise<boolean>
 }
 export interface MembersDelivery {
   fulfill(command: ComponentFulfillmentCommand): Promise<ComponentFulfillmentReceipt>
   /** Assinatura da base encerrada a pedido: o acesso volta a terminar no fim pago. */
   endSubscription(command: SubscriptionEndCommand): Promise<SubscriptionEndReceipt>
+  /** Saída antecipada do anual: a base leva as extras vinculadas; a extra sozinha, só ela. */
+  endLicenseEarly(
+    command: LicenseEarlyEndCommand,
+    acceptance: EarlyExitAcceptanceRecord,
+  ): Promise<LicenseEarlyEndReceipt>
   selectProfiles(
     command: ProfileSelectionCommand,
     accountId: string,
@@ -197,6 +359,12 @@ export const pendingFamilyAuthority: FamilyAuthority = {
     throw new OrderDependencyUnavailableError(
       'P1-02',
       'Os perfis admitidos da família ainda não são lidos do Auth (P1-02).',
+    )
+  },
+  async courseCreditAdults() {
+    throw new OrderDependencyUnavailableError(
+      'P1-02',
+      'Os adultos da família ainda não são lidos do Auth (P1-02).',
     )
   },
 }

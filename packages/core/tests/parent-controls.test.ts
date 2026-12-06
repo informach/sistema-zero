@@ -18,6 +18,9 @@ describe('chaves dos pais', () => {
       limitWarning: true,
       // E6: o "Feita antes" da escola nasce desligado (compartilhar é escolha da família).
       shareJourneyCompletionsWithSchool: false,
+      // Oficinas ao vivo: voz e chat ligados, como antes.
+      liveVoice: true,
+      liveChat: true,
     })
     expect(Object.isFrozen(DEFAULT_PARENT_CONTROLS)).toBe(true)
   })

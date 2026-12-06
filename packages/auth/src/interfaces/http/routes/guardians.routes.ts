@@ -1,6 +1,10 @@
+import { InstantSchema } from '@sistemazero/core/contracts'
+import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
+import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { GuardianService } from '../../../application/guardians/guardian.service'
+import { resolveGatewayGuardianSession } from '../auth'
 import { resolveParentGatewaySession } from './parent-session'
 
 const id = t.String({ pattern: IDENTITY_UUID_PATTERN })
@@ -21,6 +25,31 @@ export function guardiansRoutes(deps: {
   const parentSession = (headers: Record<string, string | undefined>) =>
     resolveParentGatewaySession(headers, deps)
   return new Elysia()
+    .post(
+      '/auth/families/initial',
+      async ({ headers, body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        const expiration = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
+        if (!expiration.success) throw new UnauthorizedError('Entre novamente na sua conta.')
+        const { actor } = await parentSession(headers)
+        if (resolveGatewayGuardianSession(headers)?.carrier !== 'regular')
+          throw new ForbiddenError('Use a sessão regular própria do Família.')
+        const result = await deps.service.prepareInitialFamily(
+          actor,
+          body.requestId,
+          expiration.data,
+        )
+        set.status = result.outcome === 'created' ? 201 : 200
+        return result
+      },
+      {
+        body: t.Object({ requestId: id }),
+        response: {
+          200: t.Object({ requestId: id, outcome: t.Literal('existing'), family: familyView }),
+          201: t.Object({ requestId: id, outcome: t.Literal('created'), family: familyView }),
+        },
+      },
+    )
     .get(
       '/auth/families',
       async ({ headers, query, set }) => {

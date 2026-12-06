@@ -13,8 +13,8 @@ export default async function LoginPage({
   searchParams: Promise<{ erro?: string; next?: string | string[] }>
 }) {
   const { erro, next: rawNext } = await searchParams
-  // Revisão do lote F: a única volta aceita é o bilhete da escola (`safeLoginNext`); o resto vai ao
-  // Início, como sempre.
+  // Só as voltas da lista fechada em `login-next` (entrada das portas do funil, destinos da área
+  // dos pais e, pela revisão do lote F, o bilhete da escola); o resto vai ao Início.
   const next = safeLoginNext(rawNext)
   const user = await getSession()
   if (user) redirect(next ?? '/')

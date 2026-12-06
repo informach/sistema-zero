@@ -4,6 +4,7 @@ import { AcquisitionReportsService } from './application/acquisitions/acquisitio
 import { AmbassadorOffersService } from './application/ambassador-offers/ambassador-offers.service'
 import { AmbassadorAdminService } from './application/ambassadors/ambassador-admin.service'
 import { CampaignAdminService } from './application/campaigns/campaign-admin.service'
+import { BonusReconciliationService } from './application/conversions/bonus-reconciliation.service'
 import { RecordConversionService } from './application/conversions/record-conversion.service'
 import { SweepConversionsService } from './application/conversions/sweep-conversions.service'
 import { CourseBenefitAdminService } from './application/course-benefits/course-benefit-admin.service'
@@ -11,6 +12,8 @@ import { CreateInviteService } from './application/invites/create-invite.service
 import { ReferralLinkService } from './application/links/referral-link.service'
 import { RedeemScholarshipService } from './application/redeem-scholarship/redeem-scholarship.service'
 import type { Env } from './infrastructure/config/env'
+import { BonusAdminAuthorityClient } from './infrastructure/gateways/bonus-admin-authority.client'
+import { BonusFinancialSourceClient } from './infrastructure/gateways/bonus-financial-source.client'
 import { CampaignCouponCatalogHttpClient } from './infrastructure/gateways/campaign-coupon-catalog.client'
 import { CatalogHttpClient } from './infrastructure/gateways/catalog-http.client'
 import {
@@ -22,6 +25,7 @@ import { PaymentsHttpClient } from './infrastructure/gateways/payments-http.clie
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAcquisitionRepository } from './infrastructure/persistence/drizzle/acquisition.repository'
 import { DrizzleAmbassadorOfferRepository } from './infrastructure/persistence/drizzle/ambassador-offer.repository'
+import { DrizzleBonusReconciliationRepository } from './infrastructure/persistence/drizzle/bonus-reconciliation.repository'
 import { DrizzleCampaignRepository } from './infrastructure/persistence/drizzle/campaign.repository'
 import { DrizzleCourseBenefitRepository } from './infrastructure/persistence/drizzle/course-benefit.repository'
 import { createDbConnection } from './infrastructure/persistence/drizzle/db'
@@ -139,6 +143,15 @@ export function createApplication(env: Env): Application {
     timeoutMs: env.S2S_TIMEOUT_MS,
   })
   const bonusAmounts = { monthly: env.BONUS_AMOUNT_CENTS, annual: env.BONUS_ANNUAL_AMOUNT_CENTS }
+  const bonusReconciliation = new BonusReconciliationService(
+    new DrizzleBonusReconciliationRepository(connection.db),
+    new BonusFinancialSourceClient({
+      baseUrl: env.PAYMENTS_BASE_URL,
+      internalToken: env.PAYMENTS_INTERNAL_TOKEN,
+      hmacSecret: env.PAYMENTS_WEBHOOK_HMAC_SECRET,
+    }),
+    logger,
+  )
   const maintenance = new AcquisitionMaintenanceService(
     acquisitionRepo,
     catalog,
@@ -176,18 +189,26 @@ export function createApplication(env: Env): Application {
     logger,
     // Antes de escolher o embaixador, os presentes da pessoa que ainda não viraram aquisição.
     maintenance,
+    bonusReconciliation,
   )
   const sweep = new SweepConversionsService(
     repo,
     gateway,
     { funnelPublicUrl: env.FUNNEL_PUBLIC_URL, batchSize: 50 },
     logger,
+    undefined,
+    bonusReconciliation,
   )
   if (!consumerEnabled) logger.warn('referrals.payments_consumer_disabled', {})
 
   const processedWebhooks = new DrizzleProcessedWebhookStore(connection.db)
 
   const app = createServer({
+    bonusAdminAuthority: new BonusAdminAuthorityClient({
+      baseUrl: env.GATEWAY_URL,
+      hmacSecret: env.REFERRALS_HMAC_SECRET,
+    }),
+    bonusReconciliation,
     benefits,
     logger,
     repo,

@@ -33,6 +33,32 @@ export function subscriptionRecoveryRoutes(transforms: Route['transforms']): Rou
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     })),
   ]
+  // Mensalidade da família em revisão (proposta Família): ler é da equipe; fechar, de quem opera.
+  const recurringReview: Route[] = [
+    ...['', '/:id'].map<Route>((suffix) => ({
+      id: `payments-admin-recurring-amount-review${suffix ? '-detail' : ''}`,
+      methods: ['GET'],
+      pathPattern: `/payments/admin/recurring-amount-review${suffix}`,
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms,
+      // O detalhe lê a Efí na hora.
+      rateLimit: { max: suffix ? 30 : 120, windowMs: 60_000, by: 'principal' },
+    })),
+    {
+      id: 'payments-admin-recurring-amount-review-resolve',
+      methods: ['POST'],
+      pathPattern: '/payments/admin/recurring-amount-review/:id/resolve',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms,
+      maxBodyBytes: 2048,
+      audit: {},
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+  ]
   const purchaser = ['retry-intents', 'retry-intents/:intentId'].flatMap((suffix, index) =>
     ['GET', 'POST'].map<Route>((method) => ({
       id: `payments-my-retry-${index ? 'intent' : 'active'}-${method.toLowerCase()}`,
@@ -46,5 +72,5 @@ export function subscriptionRecoveryRoutes(transforms: Route['transforms']): Rou
       ...(method === 'POST' ? { maxBodyBytes: 1024, audit: {} } : {}),
     })),
   )
-  return [...admin, ...purchaser]
+  return [...admin, ...recurringReview, ...purchaser]
 }

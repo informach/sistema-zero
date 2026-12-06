@@ -1,5 +1,6 @@
 import {
   type FamilyPauseReminderDays,
+  familyPauseReminderAt,
   isFamilyPauseReminderDays,
 } from '@sistemazero/core/family-commerce'
 import { and, asc, eq, inArray, isNull, lte, or } from 'drizzle-orm'
@@ -77,17 +78,24 @@ export class DrizzlePauseReminderRepository implements PauseReminderRepository {
         current.state !== 'PENDING' ||
         current.attempts > 0 ||
         (current.leaseUntil && current.leaseUntil > input.now) ||
-        (current.days === input.days && current.remindAt.getTime() === input.remindAt.getTime())
+        current.days === input.days
       )
         return toReminder(current)
+      const remindAt = new Date(
+        familyPauseReminderAt({
+          paidEndsAt: current.pausedFrom.toISOString(),
+          requestedAt: current.createdAt.toISOString(),
+          days: input.days,
+        }),
+      )
       const [updated] = await tx
         .update(reminders)
         .set({
           actorId: input.actorId,
           days: input.days,
-          pausedFrom: input.pausedFrom,
-          remindAt: input.remindAt,
-          nextAttemptAt: input.remindAt,
+          // Repetir ou trocar de dias não reinicia uma pausa já aceita.
+          remindAt,
+          nextAttemptAt: remindAt,
           updatedAt: input.now,
         })
         .where(eq(reminders.subscriptionId, input.subscriptionId))

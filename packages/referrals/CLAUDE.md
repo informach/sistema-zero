@@ -18,6 +18,22 @@ O funil grava na cobrança que leva a base da família a base do bônus
   e `conversions_subscriber_uq` são os de sempre (renovação não converte).
 - Teste: `tests/application/family-bonus.test.ts`.
 
+## Devolução parcial e conciliação financeira (05/12/2026)
+
+Os eventos `payment.partially_refunded` (liquidação) e `payment.partial_refund_updated`
+(atualização de estado) entram na mesma `BonusReconciliationService`. O payload apenas aponta
+pagamento; a fonte qualificada Payments confirma alocação, base, extras e executor. Não escalar
+o bônus pelo valor bruto de uma cobrança que agrega extras. A devolução de um extra não reduz
+o bônus da base; devolução da base altera o valor efetivo cumulativo. Original e pago são imutáveis;
+conciliações entram no ledger, inclusive depois da elegibilidade/pagamento. Sem débito automático.
+
+A migration remota0017 foi preservada integralmente. A coluna `bonus_before_refund_cents` fica
+histórica e não alimenta o domínio atual. A expansão/guard da revisão, ainda não implantada,
+foi regenerada oficialmente após ela como0018/0019, sem editar a migration já publicada nem
+carimbar `when` à mão. Não executar os antigos0017/0018 da branch de revisão em ambiente.
+Teste integrado: `tests/db/bonus-reconciliation.test.ts`, evento real da aplicação e ledger SQL,
+com fonte financeira controlada; não é operação na Efí.
+
 ## Presente com prazo em meses (27/11/2026)
 
 Decisão da dona: cada curso avulso tem uma oferta só, de 6 meses, e o presente é essa mesma
@@ -732,3 +748,22 @@ somente IDs; o Catálogo valida desconto, oferta e público. O endpoint interno 
 exige token e usa o estado persistido da campanha, sem encerrar o cupom junto com o presente.
 `CATALOG_INTERNAL_TOKEN` permite consultar os termos para cartões e painel somente leitura.
 A migração 0009 acrescenta JSONB nullable; campanhas legadas mantêm datas manuais.
+
+
+### Revisão Família de04/12: bônus proporcional e conciliação
+
+A implementação nova está em `application/conversions/bonus-reconciliation.service.ts` e no
+ledger append-only próprio; consultar `docs/implantacao/revisao-familia-2026-12-04/bonus-e-devolucoes.md`.
+B0 e valor nominal marcado pago são imutáveis. Líquido/receipts/acerto não são transferência ou
+saldo bancário. A base paga usa fatos qualificados do Payments; extras não reduzem o bônus da base.
+Parcial incerta e legado sem prova ficam em hold, nunca viram zero. Os acordos antigos continuam
+históricos; não reclassificar por nome/motivo.
+
+0017/0018 são migrations oficiais. Todo writer novo passa fonte financeira atual e guarda até
+constraints/final da transação. Atos humanos exigem CurrentBonusAdminAuthority (Auth OwnRegular
+atual, admin/superadmin, ator/SID/JWT/op/corpo), sem fallback por papel do JWT. Fonte ausente503.
+Consumidor Referrals deve assinar também `payment.partial_refund_updated`; não reexecutar o seed
+genérico omitindo segredo/URL/CIDRs. Nenhuma variável ou inscrição remota foi alterada pela revisão.
+Os dois novos arquivos tests/db/bonus-reconciliation*.test.ts criam/drop GUID próprio; não remover
+o isolamento para interpretar dados nativos com o dublê legado de testes. Fiscal/efí e parcial de
+cartão/recorrência mantêm gate explícito. Não chamar prova de protocolo dublada de Auth/Efí reais.

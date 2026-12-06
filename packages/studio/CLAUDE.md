@@ -17,6 +17,10 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   Os tipos seguem `sz_frame_<ext>_<área>` (`ExtensionAreaFrameType`) para a
   conferência de estrutura do core contar os blocos sem mexer no core. Outra extensão que precise de
   áreas próprias entra em `EXTENSION_AREA_SETS`.
+- **Caminho na paleta:** `blockly/paletteMap.ts` percorre a mesma `trainingGameToolboxCategory`
+  oficial que o catálogo e o editor. O Zappy recebe o caminho completo de cada `sz_jt_*`;
+  as molduras `sz_frame_jt_*` continuam em Áreas do projeto. A prova de conformidade
+  `paletteMap.test.ts` inclui essa extensão na toolbox real, sem afrouxar os níveis da aula.
 - **IR em poucos nós** (padrão catálogo + codec do `scene-2d`): `jt:command`, `jt:event`, `jt:value`
   e `jt:game`. O catálogo (`catalog.ts`) é a fonte única de método, bloco, argumentos e família; as
   fachadas (`ir/schema.ts`, `parsers/js.ts`, `blockly/buildIR.ts`, `generators`) só têm ganchos de
@@ -48,6 +52,15 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   `scripts/qa/training-game-browser.ts` nos três motores. Nenhuma suíte/build pesado local.
   Relatório: `docs/qa/2026-12-04-jogo-de-treino.md`; não confundir as 16 peças atuais com todas as
   representações da proposta, nem o motor com a conclusão das integrações P1-10/P1-11.
+
+## Executor dos testes isolados (05/12/2026)
+
+`bun run test` primeiro confere o executor com quatro testes Node, depois mantém os
+mesmos arquivos, grupos, ordem e processos Bun de `scripts/test-isolated.mjs`.
+`test-group-runner.mjs` reúne falhas de todos os grupos para expô-las numa rodada,
+sem encerrar na primeira asserção. Qualquer exit não zero ou sinal reprova a suíte;
+falha ao iniciar o processo continua lançando erro imediatamente. `--list` não executa
+as suítes e mantém a descoberta original. Não substituir o CI obrigatório por essa lista.
 
 ## O canvas descartado não escreve no projeto (04/12/2026)
 

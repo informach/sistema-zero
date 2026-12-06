@@ -1,0 +1,179 @@
+import { expect, test } from 'bun:test'
+import { createAdultLessonDraftScope } from '../src/lib/adult-lesson-draft-scope'
+import { createMemorySyncedMarks } from '../src/lib/creations-sync'
+import type { LessonDraftChannel, LessonDraftRemote } from '../src/lib/lesson-draft-cloud'
+import type { createLessonDraftCloud } from '../src/lib/lesson-draft-transport'
+
+function deferred<T>() {
+  let resolve!: (value: T) => void
+  const promise = new Promise<T>((done) => {
+    resolve = done
+  })
+  return { promise, resolve }
+}
+
+function fixture() {
+  const marks = createMemorySyncedMarks()
+  const read = deferred<LessonDraftRemote | null>()
+  const confirmation = deferred<void>()
+  const flushing = deferred<void>()
+  let configuration!: Parameters<typeof createLessonDraftCloud>[0]
+  let disposalCount = 0
+  let conflict: Parameters<LessonDraftChannel['enqueue']>[2]
+  const channel: LessonDraftChannel = {
+    supported: true,
+    mark: (id) => {
+      const revision = marks.revision(id)
+      const updatedAt = marks.get(id)
+      return revision === undefined || updatedAt === undefined ? null : { revision, updatedAt }
+    },
+    setMark: (id, mark) => configuration.marks?.studio?.set(id, mark.updatedAt, mark.revision),
+    peek: () => read.promise,
+    enqueue: (_id, _produce, onConflict) => {
+      conflict = onConflict
+    },
+    flush: async () => {},
+    confirm: () => confirmation.promise,
+    getState: () => ({ status: 'saved', message: null }),
+    subscribe: () => () => {},
+  }
+  const createCloud: typeof createLessonDraftCloud = (config) => {
+    configuration = config
+    return {
+      studio: channel,
+      pinta: channel,
+      molda: channel,
+      registerEditor: () => () => {},
+      isSaving: () => false,
+      subscribeSaving: () => () => {},
+      withSavedDrafts: async (_id, action) => {
+        await confirmation.promise
+        return action()
+      },
+      flushAll: async () => {},
+      dispose: () => {
+        disposalCount++
+        return flushing.promise
+      },
+    }
+  }
+  const requests: Headers[] = []
+  const scope = createAdultLessonDraftScope({
+    viewerId: 'adult-A',
+    sessionId: 'sid-A',
+    lessonId: 'lesson-A',
+    marks: { studio: marks, pinta: marks, molda: marks },
+    createCloud,
+    fetch: async (_input, init) => {
+      requests.push(new Headers(init?.headers))
+      return new Response()
+    },
+  })
+  return {
+    scope,
+    marks,
+    read,
+    confirmation,
+    flushing,
+    requests,
+    configuration: () => configuration,
+    conflict: () => conflict,
+    disposalCount: () => disposalCount,
+  }
+}
+
+const remote: LessonDraftRemote = {
+  revision: 1,
+  syncedAt: 1,
+  fingerprint: null,
+  serverNow: 1,
+  load: async () => ({ old: true }),
+}
+
+test('ACK da montagem A não marca salvo depois do fechamento, mesmo que A seja aberto novamente', async () => {
+  const old = fixture()
+  old.scope.cloud.studio.setMark('block', { revision: 1, updatedAt: 10 })
+  const closing = old.scope.close()
+  const reopened = fixture()
+  reopened.scope.cloud.studio.setMark('block', { revision: 3, updatedAt: 30 })
+  old.configuration().marks?.studio?.set('block', 20, 2)
+  expect(old.marks.revision('block')).toBe(1)
+  expect(reopened.marks.revision('block')).toBe(3)
+  expect(old.scope.cloud.studio.getState('block').status).toBe('error')
+  expect(() => old.scope.assertCurrent()).toThrow('A sessão mudou')
+  old.flushing.resolve()
+  await closing
+})
+
+test('leitura iniciada antes da troca não entrega um projeto depois dela', async () => {
+  const f = fixture()
+  const pending = f.scope.cloud.studio.peek('block')
+  const closing = f.scope.close()
+  f.read.resolve(remote)
+  await expect(pending).rejects.toMatchObject({ code: 'VIEWER_MISMATCH' })
+  f.flushing.resolve()
+  await closing
+})
+
+test('download já autorizado não aplica bytes tardios na nova montagem', async () => {
+  const f = fixture()
+  const bytes = deferred<unknown>()
+  f.read.resolve({ ...remote, load: () => bytes.promise })
+  const result = await f.scope.cloud.studio.peek('block')
+  const pending = result!.load()
+  const closing = f.scope.close()
+  bytes.resolve({ old: true })
+  await expect(pending).rejects.toMatchObject({ code: 'VIEWER_MISMATCH' })
+  f.flushing.resolve()
+  await closing
+})
+
+test('conflito tardio não executa callback que pode substituir o rascunho local', async () => {
+  const f = fixture()
+  let replaced = false
+  f.scope.cloud.studio.enqueue(
+    'block',
+    async () => null,
+    async () => {
+      replaced = true
+      return undefined
+    },
+  )
+  const closing = f.scope.close()
+  await expect(f.conflict()!(remote, { firstContact: false })).rejects.toMatchObject({
+    code: 'VIEWER_MISMATCH',
+  })
+  expect(replaced).toBe(false)
+  f.flushing.resolve()
+  await closing
+})
+
+test('conclusão aguardando salvamento não executa ação após desmontar ou trocar SID', async () => {
+  const f = fixture()
+  let completed = false
+  const pending = f.scope.cloud.withSavedDrafts('lesson-A', async () => {
+    completed = true
+  })
+  const closing = f.scope.close()
+  f.confirmation.resolve()
+  await expect(pending).rejects.toMatchObject({ code: 'VIEWER_MISMATCH' })
+  expect(completed).toBe(false)
+  f.flushing.resolve()
+  await closing
+})
+
+test('flush final usa somente viewer e SID capturados, sem enviar headers privados ao R2', async () => {
+  const f = fixture()
+  const closing = f.scope.close()
+  await f.configuration().fetch!('/api/creations/lesson-studio/upload', {
+    headers: { 'x-sz-session': 'sid-B' },
+  })
+  await f.configuration().fetch!('https://storage.example/put')
+  expect(f.requests[0]?.get('x-sz-session')).toBe('sid-A')
+  expect(f.requests[0]?.get('x-sz-viewer')).toBe('adult-A')
+  expect(f.requests[1]?.has('x-sz-session')).toBe(false)
+  expect(f.scope.close()).toBe(closing)
+  expect(f.disposalCount()).toBe(1)
+  f.flushing.resolve()
+  await closing
+})

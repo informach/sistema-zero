@@ -1,33 +1,73 @@
 'use client'
 
+import type { ActivityVariantStudio } from '@sistemazero/core/activity-library'
 import { StudioProjectPlayer } from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
-import { type ComponentType, useEffect, useMemo, useRef, useState } from 'react'
+import { type ComponentType, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createTrainingRoundTracker, readTrainingRound } from '../../lib/training-round'
 import type { ActivityPlayStageProps, ActivityWorkspaceProps } from './activity-player'
-import { ActivityRequestError } from './activity-player-api'
+import { ActivityRequestError, type LoadedProject, type SavedProject } from './activity-player-api'
 
 type StudioModule = typeof import('@sistemazero/studio')
 type Project = Parameters<StudioModule['StudioLesson']>[0]['initialProject']
 
+/** De onde vem e para onde vai o projeto da etapa (a tentativa da criança ou a demonstração). */
+export type ActivityProjectSource = Readonly<{
+  /** Muda quando o projeto é outro (dono ou etapa): abre de novo. */
+  key: string
+  load: () => Promise<LoadedProject>
+  save: (expectedRevision: number, project: unknown, operationId: string) => Promise<SavedProject>
+}>
+
 /**
- * Construir com o Estúdio real (P1-11). O projeto abre da revisão salva mais recente ou do ponto
- * de partida publicado; cada salvamento vai ao BFF com a revisão esperada (duas abas: a segunda
+ * Construir com o Estúdio real. O projeto abre da revisão salva mais recente ou do ponto de
+ * partida publicado; cada salvamento vai ao BFF com a revisão esperada (duas abas: a segunda
  * recebe conflito e a tela pede para recarregar, sem sobrescrever). Mesmo conteúdo não salva de
- * novo. Renderizar só no navegador (Blockly e Monaco).
+ * novo. Renderizar só no navegador (Blockly e Monaco). Comum à tentativa da criança (P1-11) e ao
+ * "Experimentar como adulto" do responsável (Família).
  */
-export function ActivityStudioWorkspace({
-  attemptId,
-  stepId,
-  api,
+type ActivityStudioEditorProps = Readonly<{
+  source: ActivityProjectSource
+  readOnly: boolean
+  /** O Estúdio da variante: degrau, blocos e extensões permitidos, montador por cartões. */
+  studio?: ActivityVariantStudio
+  readOnlyText?: string
+  idleText?: string
+  onRevision: (saved: SavedProject) => void
+  onConflict: () => void
+}>
+
+export function ActivityStudioEditor(props: ActivityStudioEditorProps) {
+  const [retry, setRetry] = useState(0)
+  const owner = useRef({ key: props.source.key, writable: !props.readOnly })
+  if (owner.current.key !== props.source.key || (!props.readOnly && !owner.current.writable))
+    owner.current = { key: props.source.key, writable: !props.readOnly }
+  else if (props.readOnly) owner.current.writable = false
+  return (
+    <CurrentActivityStudioEditor
+      key={`${props.source.key}:${props.readOnly ? 'readonly' : 'edit'}:${retry}`}
+      {...props}
+      owner={owner.current}
+      onRetry={() => setRetry((value) => value + 1)}
+    />
+  )
+}
+
+function CurrentActivityStudioEditor({
+  source,
   readOnly,
+  studio,
+  readOnlyText = 'Só para ver: esta tentativa já foi encerrada.',
+  idleText = 'Seu projeto é salvo enquanto você trabalha.',
   onRevision,
   onConflict,
-}: ActivityWorkspaceProps) {
+  onRetry,
+  owner,
+}: ActivityStudioEditorProps & { onRetry(): void; owner: { key: string; writable: boolean } }) {
   const [Studio, setStudio] = useState<StudioModule['StudioLesson'] | null>(null)
   const [initial, setInitial] = useState<Project | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
-  const [attempt, setAttempt] = useState(0)
   const [saving, setSaving] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle')
   const revision = useRef(0)
   const lastText = useRef('')
@@ -35,22 +75,35 @@ export function ActivityStudioWorkspace({
   const pending = useRef<{ revision: number; text: string; operationId: string } | null>(null)
   const callbacks = useRef({ onRevision, onConflict })
   callbacks.current = { onRevision, onConflict }
+  // A discarded editor cannot retarget its autosave or deliver an ACK to its successor.
+  const active = useRef(false)
+  const ownedSource = useRef(source).current
+  const key = ownedSource.key
+  useLayoutEffect(() => {
+    active.current = true
+    return () => {
+      active.current = false
+    }
+  }, [])
 
   useEffect(() => {
     let alive = true
-    // `attempt` é o contador do "Tentar novamente": cada clique abre o projeto de novo.
-    setFailure(attempt >= 0 ? null : 'Tentativa inválida.')
-    Promise.all([import('@sistemazero/studio'), api.loadProject(attemptId, stepId)])
+    if (!key) {
+      setFailure('Tentativa inválida.')
+      return
+    }
+    Promise.all([import('@sistemazero/studio'), ownedSource.load()])
       .then(([mod, loaded]) => {
-        if (!alive) return
+        if (!alive || !active.current) return
         revision.current = loaded.revision
         lastText.current = loaded.text
+        pending.current = null
         setStudio(() => mod.StudioLesson)
         setInitial(loaded.project as Project)
         callbacks.current.onRevision({ revision: loaded.revision, sha256: '', text: loaded.text })
       })
       .catch((error) => {
-        if (!alive) return
+        if (!alive || !active.current) return
         setFailure(
           error instanceof ActivityRequestError
             ? error.message
@@ -60,7 +113,7 @@ export function ActivityStudioWorkspace({
     return () => {
       alive = false
     }
-  }, [api, attemptId, stepId, attempt])
+  }, [key, ownedSource])
 
   const persistence = useMemo(
     () => ({
@@ -68,7 +121,10 @@ export function ActivityStudioWorkspace({
         return null
       },
       async save(project: Project) {
-        if (readOnly) return
+        // Studio detach flushes its last edit after unmount. Keep that write on this
+        // captured source; only its owner transport can close document authorization.
+        // A read-only transition of this target still fences already-issued adapters.
+        if (!owner.writable || readOnly || !key) return
         const text = JSON.stringify(project)
         if (text === lastText.current) return
         setSaving('saving')
@@ -77,19 +133,16 @@ export function ActivityStudioWorkspace({
           same && pending.current ? pending.current.operationId : crypto.randomUUID()
         pending.current = { revision: revision.current, text, operationId: operation }
         try {
-          const saved = await api.saveProject(
-            attemptId,
-            stepId,
-            revision.current,
-            project,
-            operation,
-          )
+          const saved = await ownedSource.save(revision.current, project, operation)
           pending.current = null
           revision.current = saved.revision
           lastText.current = saved.text
-          setSaving('saved')
+          // The owning target may still have a live parent while this editor flushes on exit.
+          // Its callback stays on this keyed instance; it can never notify the next target.
           callbacks.current.onRevision(saved)
+          if (active.current) setSaving('saved')
         } catch (error) {
+          if (!active.current) throw error
           setSaving('failed')
           if (error instanceof ActivityRequestError && error.code === 'ATTEMPT_PROJECT_CONFLICT')
             callbacks.current.onConflict()
@@ -97,7 +150,7 @@ export function ActivityStudioWorkspace({
         }
       },
     }),
-    [api, attemptId, stepId, readOnly],
+    [key, readOnly, ownedSource, owner],
   )
 
   if (failure)
@@ -106,7 +159,7 @@ export function ActivityStudioWorkspace({
         <p role="alert" className="text-sm">
           {failure}
         </p>
-        <Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>
+        <Button variant="outline" onClick={onRetry}>
           Tentar novamente
         </Button>
       </div>
@@ -127,13 +180,15 @@ export function ActivityStudioWorkspace({
             : saving === 'failed'
               ? 'Não deu para salvar agora. Seu trabalho continua na tela; tente de novo.'
               : readOnly
-                ? 'Só para ver: esta tentativa já foi encerrada.'
-                : 'Seu projeto é salvo enquanto você trabalha.'}
+                ? readOnlyText
+                : idleText}
       </p>
       <div className="h-[36rem] min-h-[min(24rem,50dvh)] overflow-hidden rounded-2xl border border-border">
         <Studio
           initialProject={initial}
-          features={{ extensions: false, professional: false, terminal: false }}
+          editingAccess={readOnly ? 'observer' : 'author'}
+          autoRun={!readOnly}
+          {...studioCuration(studio, readOnly)}
           persistence={persistence}
           blockUnloadWhenDirty={false}
         />
@@ -142,18 +197,95 @@ export function ActivityStudioWorkspace({
   )
 }
 
-/** Jogar a revisão salva, no player isolado do Estúdio (sem editar). */
+/**
+ * O que a variante fixa no Estúdio (Jogo de Treino). Sem configuração, o Estúdio de sempre: paleta
+ * inteira e só as extensões que o projeto já traz. Com `allowExtensions`, o painel de extensões
+ * abre só com elas (o Estúdio recusa abrir projeto com extensão fora da lista).
+ */
+export function studioCuration(studio: ActivityVariantStudio | undefined, readOnly = false) {
+  return {
+    features: {
+      preview: !readOnly,
+      extensions: Boolean(studio?.allowExtensions?.length),
+      professional: false,
+      terminal: false,
+    },
+    ...(studio?.level ? { level: studio.level } : {}),
+    ...(studio?.allowBlocks ? { allowBlocks: studio.allowBlocks } : {}),
+    ...(studio?.allowExtensions ? { allowExtensions: studio.allowExtensions } : {}),
+    assembler: studio?.assembler === true,
+  } as const
+}
+
+/** O Estúdio da tentativa da criança (P1-11), pelo cliente do player. */
+export function ActivityStudioWorkspace({
+  attemptId,
+  stepId,
+  api,
+  readOnly,
+  studio,
+  onRevision,
+  onConflict,
+}: ActivityWorkspaceProps) {
+  const source = useMemo<ActivityProjectSource>(
+    () => ({
+      key: `${attemptId}:${stepId}`,
+      load: () => api.loadProject(attemptId, stepId),
+      save: (expectedRevision, project, operationId) =>
+        api.saveProject(attemptId, stepId, expectedRevision, project, operationId),
+    }),
+    [api, attemptId, stepId],
+  )
+  return (
+    <ActivityStudioEditor
+      source={source}
+      readOnly={readOnly}
+      studio={studio}
+      onRevision={onRevision}
+      onConflict={onConflict}
+    />
+  )
+}
+
+/**
+ * Jogar a revisão salva, no player isolado do Estúdio (sem editar). Com `onRoundPlayed`, ouve o
+ * aviso `sz:round-played` do Jogo de Treino: só da janela deste player (a origem da prévia pode
+ * ser opaca, então a origem sozinha não identifica a janela), validado e sem repetir rodadas.
+ */
 export const ActivityStudioPlayStage: ComponentType<ActivityPlayStageProps> = ({
   project,
   title,
+  onRoundPlayed,
 }) => {
   const [failed, setFailed] = useState(false)
   const safe = useMemo(() => sanitizeProjectForHost(project as never), [project])
+  const frame = useRef<HTMLIFrameElement>(null)
+  const report = useRef(onRoundPlayed)
+  useLayoutEffect(() => {
+    report.current = onRoundPlayed
+  })
+  useEffect(() => {
+    if (!safe) return
+    const accept = createTrainingRoundTracker()
+    const listen = (event: MessageEvent) => {
+      const player = frame.current?.contentWindow
+      if (!player || event.source !== player) return
+      const round = readTrainingRound(event.data)
+      if (round && accept(round)) report.current?.(round)
+    }
+    window.addEventListener('message', listen)
+    return () => window.removeEventListener('message', listen)
+  }, [safe])
   return (
     <div className="flex flex-col gap-2">
       {safe ? (
         <div className="aspect-video overflow-hidden rounded-2xl border border-border bg-card">
-          <StudioProjectPlayer project={safe} title={title} onError={() => setFailed(true)} />
+          <StudioProjectPlayer
+            ref={frame}
+            project={safe}
+            title={title}
+            onError={() => setFailed(true)}
+          />
         </div>
       ) : null}
       {failed || !safe ? (

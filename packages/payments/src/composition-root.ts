@@ -4,6 +4,7 @@ import {
 } from './application/business-metrics/business-metrics.service'
 import { CancelSubscriptionService } from './application/cancel-subscription/cancel-subscription.service'
 import { CourseCreditService } from './application/course-credit/course-credit.service'
+import { CourseCreditFirstChargeGuard } from './application/create-subscription/course-credit-first-charge'
 import { CreateSubscriptionService } from './application/create-subscription/create-subscription.service'
 import { FirstChargeSetupService } from './application/create-subscription/first-charge-setup.service'
 import { PlanChangeCreditService } from './application/create-subscription/plan-change-credit.service'
@@ -20,12 +21,15 @@ import { ListMyPaymentsService } from './application/list-my-payments/list-my-pa
 import { ListMySubscriptionsService } from './application/list-my-subscriptions/list-my-subscriptions.service'
 import { ListPaymentsService } from './application/list-payments/list-payments.service'
 import { ListSubscriptionsService } from './application/list-subscriptions/list-subscriptions.service'
+import { PartialRefundService } from './application/partial-refund/partial-refund.service'
 import { GetPaymentsOpsService } from './application/payments-ops/get-payments-ops.service'
 import { GetDailyPaymentsStatsService } from './application/payments-stats/get-daily-payments-stats.service'
 import { GetPaymentsStatsService } from './application/payments-stats/get-payments-stats.service'
 import { GetSubscriptionStatsService } from './application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from './application/process-payment/process-payment.service'
 import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
+import { RecurringAmountService } from './application/subscription/recurring-amount.service'
+import { RecurringAmountReviewService } from './application/subscription/recurring-amount-review.service'
 import { RetrySubscriptionChargeService } from './application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from './application/subscription-card/update-subscription-card.service'
 import { PauseSubscriptionService } from './application/subscription-pause/pause-subscription.service'
@@ -48,6 +52,7 @@ import { EfiClient } from './infrastructure/gateways/efi/efi.client'
 import { EfiPaymentGateway } from './infrastructure/gateways/efi/efi.gateway'
 import { EfiCobrancasClient } from './infrastructure/gateways/efi/efi-cobrancas.client'
 import { createRecoveryMessagingGateway } from './infrastructure/gateways/recovery-messaging.gateway'
+import { RecurringReviewAuthorityClient } from './infrastructure/gateways/recurring-review-authority.client'
 import { createLogger, type Logger } from './infrastructure/logging/logger'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { OutboxPoller } from './infrastructure/outbox/outbox-poller'
@@ -69,6 +74,8 @@ import { DrizzleRecoveryNoticeRepository } from './infrastructure/persistence/dr
 import { DrizzleRecoveryPolicyRepository } from './infrastructure/persistence/drizzle/recovery-policy.repository'
 import { DrizzleRecoveryResolutionRepository } from './infrastructure/persistence/drizzle/recovery-resolution.repository'
 import { DrizzleRecoveryReviewRepository } from './infrastructure/persistence/drizzle/recovery-review.repository'
+import { DrizzleRecurringAmountLookupReader } from './infrastructure/persistence/drizzle/recurring-amount-lookup.reader'
+import { DrizzleRecurringAmountReviewRepository } from './infrastructure/persistence/drizzle/recurring-amount-review.repository'
 import { DrizzleReviewedAdmissionRepository } from './infrastructure/persistence/drizzle/reviewed-admission.repository'
 import { DrizzleSubscriptionRepository } from './infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionAdminReadRepository } from './infrastructure/persistence/drizzle/subscription-admin-read.repository'
@@ -143,6 +150,13 @@ export function createApplication(env: Env): Application {
   const recoveryMessaging =
     env.GATEWAY_URL && env.PAYMENTS_HMAC_SECRET
       ? createRecoveryMessagingGateway({
+          gatewayUrl: env.GATEWAY_URL,
+          hmacSecret: env.PAYMENTS_HMAC_SECRET,
+        })
+      : null
+  const familyPauseReturn =
+    env.GATEWAY_URL && env.PAYMENTS_HMAC_SECRET
+      ? createFamilyPauseReturnSource({
           gatewayUrl: env.GATEWAY_URL,
           hmacSecret: env.PAYMENTS_HMAC_SECRET,
         })
@@ -288,6 +302,7 @@ export function createApplication(env: Env): Application {
     logger,
     { intervalMs: env.RECONCILE_INTERVAL_MS, batchSize: env.RECONCILE_BATCH_SIZE },
   )
+  const courseCreditLookup = new DrizzleCourseCreditLookup(db)
   const firstChargeSetup = new FirstChargeSetupService(
     subscriptions,
     payments,
@@ -309,6 +324,7 @@ export function createApplication(env: Env): Application {
     logger,
     firstChargeSetup,
     confirmSubscriptionPeriod,
+    new CourseCreditFirstChargeGuard(payments, courseCreditLookup),
   )
   // A leitura por e-mail habilita o cancelamento SELF-SERVICE do
   // assinante (executeForEmail — "minhas assinaturas").
@@ -503,7 +519,7 @@ export function createApplication(env: Env): Application {
           new SendPauseReminderService(
             pauseReminders,
             subscriptions,
-            subscriptionsMyRead,
+            familyPauseReturn,
             recoveryMessaging,
             env.RECOVERY_ADULT_BILLING_URL,
             logger,
@@ -546,7 +562,24 @@ export function createApplication(env: Env): Application {
     businessMetrics: new BusinessMetricsService(businessMetricsRepository),
     recordExitReason: new RecordExitReasonService(subscriptionsMyRead, businessMetricsRepository),
     credits: new DrizzleCreditApplicationRepository(db),
-    courseCredits: new CourseCreditService(payments, new DrizzleCourseCreditLookup(db)),
+    courseCredits: new CourseCreditService(payments, courseCreditLookup, subscriptions),
+    partialRefunds: new PartialRefundService(payments, gateway, logger),
+    recurringAmounts: new RecurringAmountService(
+      subscriptions,
+      subscriptionOperations,
+      gateway,
+      logger,
+    ),
+    recurringAmountLookup: new DrizzleRecurringAmountLookupReader(db, subscriptions),
+    recurringAmountReview: new RecurringAmountReviewService(
+      new DrizzleRecurringAmountReviewRepository(db, subscriptions),
+      gateway,
+      logger,
+    ),
+    recurringReviewAuthority: new RecurringReviewAuthorityClient({
+      baseUrl: env.GATEWAY_URL,
+      hmacSecret: env.PAYMENTS_HMAC_SECRET,
+    }),
     recoveryPolicy,
     env,
     logger,
@@ -599,6 +632,8 @@ export function createApplication(env: Env): Application {
     listSubscriptions,
     getAdminSubscription,
     paidOffers: paymentsMyRead,
+    familyFundingFacts: new DrizzleFamilyFundingFactsReader(db),
+    referralBonusFacts: new DrizzleReferralBonusFactsReader(db),
     getPaymentsStats,
     getDailyPaymentsStats,
     getSubscriptionStats,
@@ -743,5 +778,8 @@ export function createApplication(env: Env): Application {
   }
 }
 
+import { createFamilyPauseReturnSource } from './infrastructure/gateways/family-return.gateway'
 import { DrizzleCourseCreditLookup } from './infrastructure/persistence/drizzle/course-credit-lookup.repository'
 import { DrizzleCreditApplicationRepository } from './infrastructure/persistence/drizzle/credit-application.repository'
+import { DrizzleFamilyFundingFactsReader } from './infrastructure/persistence/drizzle/family-funding-facts.repository'
+import { DrizzleReferralBonusFactsReader } from './infrastructure/persistence/drizzle/referral-bonus-facts.repository'

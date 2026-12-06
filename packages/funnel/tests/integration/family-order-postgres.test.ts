@@ -2,11 +2,18 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import {
-  type CreditApplicationReceipt,
-  ReserveCreditCommandSchema,
+  addCalendarMonths,
+  FamilyRiderReviewListSchema,
 } from '@sistemazero/core/commerce/family-order'
-import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
-import { eq, inArray, sql } from 'drizzle-orm'
+import {
+  type CourseCreditReceipt,
+  CourseCreditReserveCommandSchema,
+  FamilyPricingQuoteSchema,
+  familyQuoteLibraryScope,
+  PurchasedOfferSnapshotV2Schema,
+} from '@sistemazero/core/family-commerce'
+import { FAMILY_BONUS_BASIS_KEYS } from '@sistemazero/core/referrals'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
@@ -14,12 +21,15 @@ import { z } from 'zod'
 import { createFunnelRepo } from '../../src/db/repo'
 import {
   componentAcceptances,
+  componentEarlyExits,
+  courseCreditAuthorizations,
   familyOrders,
   fulfillmentOperations,
   orderCharges,
   orderCycles,
   orderFundings,
   purchasedComponents,
+  recurringRiders,
   schema,
 } from '../../src/db/schema'
 import { createGatewayClient } from '../../src/lib/gateway-client'
@@ -27,19 +37,39 @@ import {
   type CreateFamilyOrderInput,
   createFamilyOrderService,
 } from '../../src/server/checkout-components'
+import { createCourseCreditAuthorizationStore } from '../../src/server/family-order/course-credit-authorization-store'
+import { createEarlyExits } from '../../src/server/family-order/early-exit'
+import { createEarlyExitStore } from '../../src/server/family-order/early-exit-store'
 import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
 import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   type CreditsPort,
   FamilyOrderConflictError,
+  FamilyOrderInventoryUnavailableError,
+  FamilyOrderNotFoundError,
+  FamilyOrderValidationError,
   OrderDependencyUnavailableError,
+  type RecurringAmountResult,
 } from '../../src/server/family-order/ports'
+import { createRecurringRiderStore } from '../../src/server/family-order/recurring-rider-store'
+import {
+  createRecurringRiders,
+  recurringItemName,
+  recurringRiderKey,
+} from '../../src/server/family-order/recurring-riders'
+import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
+import { EARLY_EXIT_ADMIN, syntheticEarlyExitAuthority } from '../fixtures/early-exit-authority'
 import {
+  ANNUAL_EXTRA,
   ANNUAL_LIBRARY,
+  ANNUAL_PLAN,
   acceptancesFor,
   CARD,
+  COURSE_PAYMENT_ID,
+  cotermQuote,
+  courseCreditFacts,
   familyQuote,
   inMemoryCredits,
   MONTHLY_EXTRA,
@@ -48,15 +78,28 @@ import {
   PAYER,
   paymentEvents,
   pendingStageDoubles,
+  QUOTED_AT,
   recordingPayments,
   verifiedPeriod,
 } from '../fixtures/family-order'
+import {
+  syntheticRiderReviewAuthority,
+  unusedRiderReviewReceipts,
+} from '../fixtures/rider-review-authority'
 
 /** Banco isolado fornecido explicitamente (cria um banco novo por bateria). */
 const url = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
 if (process.env.FAMILY_ORDERS_TEST_REQUIRED === '1' && !url)
   throw new Error('FAMILY_ORDERS_TEST_DATABASE_URL obrigatória nesta bateria.')
 const TOKEN = 'funnel-internal-token-p105'
+const NO_RIDERS = {
+  list: async () => {
+    throw new Error('as extras na mensalidade não entram neste teste')
+  },
+  leave: async () => {
+    throw new Error('as extras na mensalidade não entram neste teste')
+  },
+}
 const PAID_AT = '2026-12-01T12:05:00.000Z'
 /** Período explicitamente conferido pelo produtor de teste; o consumidor não o calcula. */
 const FIRST_PERIOD = { startsAt: PAID_AT, endsAt: '2027-01-01T12:05:00.000Z' }
@@ -108,18 +151,32 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const stages = pendingStageDoubles()
     const payments = recordingPayments()
     const credits = inMemoryCredits(balance)
+    const facts = courseCreditFacts()
     const members = membersDouble()
     const store = createFamilyOrderStore(db)
+    const authorizations = createCourseCreditAuthorizationStore(db)
     const logs: string[] = []
     let quote = familyQuote(items)
+    const quotes = new Map([[quote.snapshot.id, quote]])
+    const storedQuote = (id: string) => {
+      const found = quotes.get(id)
+      if (!found) throw new Error('Cotação de teste ausente.')
+      return found
+    }
+    const catalog = {
+      scope: async (id: string) => familyQuoteLibraryScope(storedQuote(id)),
+      claim: async (id: string) => storedQuote(id),
+    }
     const service = createFamilyOrderService({
       store,
-      catalog: { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote },
+      catalog,
       family: stages.family,
       libraries: stages.libraries,
       workshops: stages.workshops,
       payments: payments.port,
       credits: creditPort ?? credits.port,
+      courseCredits: facts.port,
+      courseCreditAuthorizations: authorizations,
       members: members.port,
       clock: () => now,
       log: (message) => {
@@ -141,6 +198,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     return {
       service,
       store,
+      catalog,
       stages,
       payments,
       credits,
@@ -148,6 +206,15 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       accountId,
       input,
       logs,
+      facts,
+      authorizations,
+      /** Crédito de um curso do comprador que abate exatamente `cents` da base de 12 meses. */
+      credit: (cents: number): Partial<CreateFamilyOrderInput> => {
+        facts.state.paidCents = cents
+        return cents > 0
+          ? { courseCredit: { sourcePaymentId: COURSE_PAYMENT_ID, expectedCreditCents: cents } }
+          : {}
+      },
       cycle: async () => {
         await service.runPaymentRecoveryCycle()
         await service.runFinancialCycle()
@@ -156,8 +223,14 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       create: (extra: Partial<CreateFamilyOrderInput> = {}) => service.create(input(extra)),
       status: (orderId: string) => service.status(accountId, orderId),
       /** Cotação nova, para uma segunda compra da mesma família. */
-      requote: (next: Parameters<typeof familyQuote>[0]) => {
-        quote = familyQuote(next)
+      requote: (
+        next: Parameters<typeof familyQuote>[0],
+        revise?: (value: ReturnType<typeof familyQuote>) => ReturnType<typeof familyQuote>,
+      ) => {
+        const nextQuote = familyQuote(next)
+        quote = revise ? revise(nextQuote) : nextQuote
+        quotes.set(quote.snapshot.id, quote)
+        return quote
       },
       attention: async () => (await service.attention()).orders.map((item) => item.orderId),
       /** Entrega pelo webhook real; sem `deliveryId`, cada chamada é uma reentrega diferente. */
@@ -213,10 +286,665 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     })
   }
 
+  test('saída anual: fila guarda tentativa antes do RPC e alcança o item21 mesmo após reiniciar', async () => {
+    const exits = createEarlyExitStore(db)
+    const familyId = randomUUID()
+    const ids: string[] = []
+    for (let i = 0; i < 21; i++) {
+      const operationId = randomUUID()
+      ids.push(operationId)
+      await db.insert(componentEarlyExits).values({
+        operationId,
+        familyId,
+        orderId: randomUUID(),
+        componentId: randomUUID(),
+        actorId: 'review-queue',
+        reason: 'Tentativa sem resposta.',
+        endsAt: new Date('2000-01-01T00:00:00Z'),
+        createdAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        updatedAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        state: 'requested',
+        lines: [],
+        note: null,
+        attemptedAt: new Date(Date.UTC(2000, 0, 1, 0, i)),
+        acceptanceRecord: null,
+      })
+    }
+    const cutoff = new Date('2001-01-01T00:00:00Z')
+    const attempt = new Date('2002-01-01T00:00:00Z')
+    const first = await exits.due(cutoff, 20, attempt)
+    expect(first).toEqual(ids.slice(0, 20))
+    // Nenhum RPC/settle/ACK: simula queda logo após obter a fila.
+    const restarted = createEarlyExitStore(db)
+    expect(await restarted.due(cutoff, 20, attempt)).toEqual(ids.slice(20))
+    expect(await restarted.due(cutoff, 20, attempt)).toEqual([])
+    const persisted = await restarted.get(ids[0]!)
+    expect(persisted?.state).toBe('requested')
+    expect(persisted?.lines).toEqual([])
+    expect(persisted?.updatedAt).toBe(attempt.toISOString())
+    expect(persisted?.endsAt).toBe('2000-01-01T00:00:00.000Z')
+    const waves = await Promise.all(
+      [exits, restarted].map((store) =>
+        store.due(new Date('2003-01-01T00:00:00Z'), 10, new Date('2004-01-01T00:00:00Z')),
+      ),
+    )
+    expect(waves.map((wave) => wave.length)).toEqual([10, 10])
+    expect(new Set(waves.flat()).size).toBe(20)
+    // Limpeza só das linhas desta prova no banco GUID descartável.
+    await db.delete(componentEarlyExits).where(eq(componentEarlyExits.familyId, familyId))
+  })
+
+  test('saída: extra coterminal exige o contrato anual factual da fonte, não preço ou fim restante', async () => {
+    for (const term of ['annual', 'monthly', 'zero-month'] as const) {
+      const ctx = setup([ANNUAL_PLAN, ANNUAL_EXTRA])
+      const created = await ctx.create()
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      const [order] = await db
+        .select()
+        .from(familyOrders)
+        .where(eq(familyOrders.id, created.orderId))
+      const operations = await operationsOf(created.orderId)
+      if (!order) throw new Error('Pedido ausente.')
+      const base = order.snapshot.components.find(
+        (c) => c.delivery.kind !== 'family_profile_extension',
+      )
+      const extra = order.snapshot.components.find(
+        (c) => c.delivery.kind === 'family_profile_extension',
+      )
+      const nativeBase = operations.find((op) => op.componentId === base?.id)
+      if (!base || !extra || nativeBase?.receipt?.status !== 'completed')
+        throw new Error('Fonte ausente.')
+      const endsAt = term === 'annual' ? '2027-12-01T12:05:00.000Z' : '2027-01-01T12:05:00.000Z'
+      // Fixture explícita de contratos já confirmados: não exercita aqui o produtor da cotação.
+      // Mantém inclusive o mesmo preço, para impedir inferência de anual por valor cobrado.
+      const baseSourceId = nativeBase.receipt.source.id
+      const snapshot = {
+        ...order.snapshot,
+        pricingMode: term === 'monthly' ? 'mixed' : 'one_time',
+        components: order.snapshot.components.map((c) => {
+          if (c.id === base.id)
+            return {
+              ...c,
+              duration:
+                term === 'monthly'
+                  ? { kind: 'billing_cycle', intervalMonths: 1 }
+                  : { kind: 'calendar_months', months: term === 'annual' ? 12 : 1 },
+              billingAgreementRef: term === 'monthly' ? randomUUID() : null,
+              autoRenew: term === 'monthly',
+            }
+          return {
+            ...c,
+            delivery: {
+              ...extra.delivery,
+              parent: {
+                kind: 'existing_family_license',
+                licenseId: baseSourceId,
+                expectedLicenseVersion: 1,
+              },
+            },
+            duration: {
+              kind: 'co_termed',
+              parentComponentId: baseSourceId,
+              parentContractVersion: 1,
+              endsAt,
+            },
+            billingAgreementRef: null,
+            autoRenew: false,
+          }
+        }),
+      }
+      await db
+        .update(familyOrders)
+        .set({
+          snapshot: PurchasedOfferSnapshotV2Schema.parse(snapshot),
+          snapshotSha256: snapshotSha256(snapshot),
+        })
+        .where(eq(familyOrders.id, order.id))
+      await db
+        .update(purchasedComponents)
+        .set({ fundingKind: term === 'monthly' ? 'recurring' : 'one_time' })
+        .where(eq(purchasedComponents.componentId, base.id))
+      await db
+        .update(fulfillmentOperations)
+        .set({ period: { startsAt: PAID_AT, endsAt } })
+        .where(eq(fulfillmentOperations.orderId, order.id))
+      const store = createEarlyExitStore(db)
+      const facts = await store.componentFacts(
+        order.id,
+        extra.id,
+        await syntheticEarlyExitAuthority(
+          'early-exit',
+          {
+            operationId: randomUUID(),
+            orderId: order.id,
+            componentId: extra.id,
+            reason: 'Prova do contrato anual.',
+          },
+          () => now,
+        ),
+      )
+      expect(facts).not.toBeNull()
+      expect(facts?.annualParent).toBe(term === 'annual')
+      const candidates = await store.candidates(order.familyId, new Date('2026-12-15T12:00:00Z'))
+      const candidate = candidates.find((c) => c.componentId === extra.id)
+      if (term === 'annual') expect(candidate?.annualParent).toBe(true)
+      else expect(candidate).toBeUndefined()
+      const { earlyExitRole } = await import('../../src/server/family-order/early-exit')
+      if (!facts) throw new Error('Fatos ausentes.')
+      expect(earlyExitRole(facts.component, facts.fundingKind, facts.annualParent)).toBe(
+        term === 'annual' ? 'extra' : null,
+      )
+    }
+  })
+
+  test('proposta Família: saída antecipada do anual grava a memória e devolve por componente uma vez', async () => {
+    const ctx = setup([ANNUAL_PLAN, ANNUAL_EXTRA])
+    const created = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    const operations = (await operationsOf(created.orderId)).filter(
+      (item) => item.state === 'completed',
+    )
+    expect(operations).toHaveLength(2)
+    const [order] = await db.select().from(familyOrders).where(eq(familyOrders.id, created.orderId))
+    if (!order) throw new Error('Pedido ausente.')
+    const snapshot = order.snapshot.components
+    const roleOf = (componentId: string) =>
+      snapshot.find((item) => item.id === componentId)?.delivery.kind === 'family_profile_extension'
+        ? ('extra' as const)
+        : ('base' as const)
+    const baseOperation = operations.find((item) => roleOf(item.componentId) === 'base')
+    if (!baseOperation) throw new Error('Base ausente.')
+    const sources = operations.map((item) => {
+      if (item.receipt?.status !== 'completed' || !item.period?.endsAt)
+        throw new Error('Entrega sem fonte.')
+      return {
+        id: item.receipt.source.id,
+        version: item.receipt.source.version + 1,
+        role: roleOf(item.componentId),
+        purchasedStart: item.period.startsAt,
+        purchasedEnd: item.period.endsAt,
+      }
+    })
+    const ends: string[] = []
+    const refunds: { key: string; paymentId: string; amountCents: number }[] = []
+    const exitNow = new Date('2027-06-01T12:05:00.000Z')
+    const exits = createEarlyExits({
+      store: createEarlyExitStore(db),
+      members: {
+        async endLicenseEarly(command) {
+          ends.push(command.componentId)
+          return {
+            status: 'completed',
+            operationId: command.operationId,
+            endsAt: command.endsAt,
+            sources,
+          }
+        },
+      },
+      refunds: {
+        async request(command) {
+          refunds.push(command)
+          return {
+            refund: {
+              id: randomUUID(),
+              paymentId: command.paymentId,
+              key: command.key,
+              amountCents: command.amountCents,
+              state: 'succeeded',
+              providerStatus: 'DEVOLVIDO',
+              requestedAt: exitNow.toISOString(),
+              completedAt: exitNow.toISOString(),
+            },
+            refundedCents: command.amountCents,
+          }
+        },
+      },
+      clock: () => exitNow,
+      log: () => {},
+    })
+    const before = await exits.overview(
+      { familyId: order.familyId },
+      await syntheticEarlyExitAuthority('early-exits', { familyId: order.familyId }, () => exitNow),
+    )
+    expect(before.candidates.map((item) => [item.role, item.paidCents]).sort()).toEqual([
+      ['base', 319_000],
+      ['extra', 53_900],
+    ])
+    const operationId = randomUUID()
+    const request = {
+      operationId,
+      orderId: created.orderId,
+      componentId: baseOperation.componentId,
+      reason: 'A família pediu para sair do plano.',
+    }
+    const accepted = await exits.request(
+      request,
+      EARLY_EXIT_ADMIN,
+      await syntheticEarlyExitAuthority('early-exit', request, () => exitNow),
+    )
+    expect(accepted.state).toBe('requested')
+    expect(ends).toHaveLength(0)
+    await exits.cycle()
+    const exit = await createEarlyExitStore(db).get(operationId)
+    if (!exit) throw new Error('Saída ausente')
+    expect(exit.state).toBe('completed')
+    expect(exit.endsAt).toBe(exitNow.toISOString())
+    // Um pagamento financia os dois componentes: duas devoluções parciais dele, cada uma com a sua parte.
+    const paymentId = ctx.payments.oneTime()
+    expect(refunds.map((item) => item.paymentId)).toEqual([paymentId, paymentId])
+    expect(exit.lines.map((line) => line.memory?.paidCents).sort()).toEqual(
+      [319_000, 53_900].sort(),
+    )
+    expect(
+      exit.lines.every(
+        (line) =>
+          line.refundState === 'succeeded' &&
+          line.memory?.exitAt === exitNow.toISOString() &&
+          line.refundCents === line.memory.refundCents &&
+          line.refundCents > 0,
+      ),
+    ).toBe(true)
+    // Repetir retoma a mesma operação: nada é encerrado ou devolvido de novo.
+    expect(
+      await exits.request(
+        request,
+        EARLY_EXIT_ADMIN,
+        await syntheticEarlyExitAuthority('early-exit', request, () => exitNow),
+      ),
+    ).toEqual(exit)
+    expect(ends).toHaveLength(1)
+    expect(refunds).toHaveLength(2)
+    const after = await exits.overview(
+      { familyId: order.familyId },
+      await syntheticEarlyExitAuthority('early-exits', { familyId: order.familyId }, () => exitNow),
+    )
+    expect(after.candidates).toEqual([])
+    expect(after.exits.map((item) => item.operationId)).toEqual([operationId])
+    expect(
+      await createEarlyExitStore(db).due(
+        new Date('2030-01-01T00:00:00.000Z'),
+        10,
+        new Date('2030-01-01T00:02:00.000Z'),
+      ),
+    ).toEqual([])
+    // O banco recusa linhas de devolução antes da resposta do Members.
+    const invalid = await db
+      .execute(sql`
+        insert into funil.component_early_exits (operation_id, family_id, order_id, component_id,
+          actor_id, reason, ends_at, state, note, lines, created_at, updated_at)
+        values (${randomUUID()}::uuid, ${order.familyId}::uuid, ${order.id}::uuid,
+          ${baseOperation.componentId}::uuid, 'admin-1', 'x', now(), 'requested', null,
+          '[{"sourceId":"x"}]'::jsonb, now(), now())`)
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect(invalid).toBeInstanceOf(Error)
+  })
+
+  test('saída em aceite impede compra concorrente, inclusive se já existia antes de conferir a cotação', async () => {
+    const previous = now
+    try {
+      for (const moment of ['before', 'during'] as const) {
+        now = new Date('2026-12-01T12:03:00Z')
+        const ctx = setup([ANNUAL_PLAN])
+        const base = await ctx.create()
+        await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+        const detail = await ctx.store.detail(base.orderId)
+        if (!detail) throw new Error('Pedido ausente.')
+        const componentId = detail.order.snapshot.components[0]!.id
+        now = new Date('2026-12-01T12:07:00Z')
+        const priorState = await ctx.store.captureFamilyState(detail.order.familyId)
+        const begin = async () => {
+          const command = {
+            operationId: randomUUID(),
+            orderId: base.orderId,
+            componentId,
+            reason: 'Saída aguardando confirmação nativa.',
+          }
+          const authority = await syntheticEarlyExitAuthority('early-exit', command, () => now)
+          const exitStore = createEarlyExitStore(db),
+            facts = await exitStore.componentFacts(base.orderId, componentId, authority)
+          if (!facts?.basis) throw new Error('Fatos entregues ausentes')
+          const result = await exitStore.begin(
+            {
+              ...command,
+              familyId: facts.familyId,
+              actorId: EARLY_EXIT_ADMIN,
+              endsAt: now,
+              now,
+              expectedState: facts.expectedState,
+              basis: facts.basis,
+            },
+            authority,
+          )
+          expect(await ctx.store.captureFamilyState(detail.order.familyId)).not.toBe(priorState)
+          return result
+        }
+        ctx.requote([ANNUAL_LIBRARY])
+        const claim = ctx.catalog.claim
+        if (moment === 'before') await begin()
+        else
+          ctx.catalog.claim = async (id) => {
+            const quote = await claim(id)
+            await begin()
+            return quote
+          }
+        const calls = ctx.payments.calls.length
+        expect(await failure(ctx.create())).toBeInstanceOf(FamilyOrderConflictError)
+        expect(ctx.payments.calls.length).toBe(calls)
+      }
+    } finally {
+      now = previous
+    }
+  })
+
+  test('FAM36B: pedido aceito entre snapshot e begin recusa saída; pendência anterior também recusa', async () => {
+    const previous = now
+    const ids: string[] = []
+    try {
+      const ctx = setup([ANNUAL_PLAN]),
+        base = await ctx.create()
+      ids.push(base.orderId)
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      const detail = await ctx.store.detail(base.orderId),
+        componentId = detail?.order.snapshot.components[0]?.id
+      if (!detail || !componentId) throw new Error('Pedido entregue ausente')
+      now = new Date('2026-12-01T12:07:00Z')
+      const command = {
+          operationId: randomUUID(),
+          orderId: base.orderId,
+          componentId,
+          reason: 'Conferência concorrente da saída.',
+        },
+        store = createEarlyExitStore(db)
+      const authority = await syntheticEarlyExitAuthority('early-exit', command, () => now),
+        facts = await store.componentFacts(base.orderId, componentId, authority)
+      if (!facts?.basis) throw new Error('Fatos entregues ausentes')
+      ctx.requote([ANNUAL_LIBRARY])
+      ids.push((await ctx.create()).orderId)
+      const begin = (f: NonNullable<typeof facts>) => {
+        if (!f.basis) throw new Error('Período ausente')
+        return store.begin(
+          {
+            ...command,
+            familyId: f.familyId,
+            actorId: EARLY_EXIT_ADMIN,
+            endsAt: now,
+            now,
+            expectedState: f.expectedState,
+            basis: f.basis,
+          },
+          authority,
+        )
+      }
+      expect(await failure(begin(facts))).toBeInstanceOf(FamilyOrderConflictError)
+      const fresh = await store.componentFacts(base.orderId, componentId, authority)
+      if (!fresh) throw new Error('Fatos ausentes')
+      expect(await failure(begin(fresh))).toBeInstanceOf(FamilyOrderConflictError)
+      expect(await store.get(command.operationId)).toBeNull()
+    } finally {
+      await removeOrders(ids)
+      now = previous
+    }
+  })
+
+  test('FAM33 budget: expiração depois de INSERT reverte aceite; trava anterior não renova janela', async () => {
+    const ctx = setup([ANNUAL_PLAN]),
+      base = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    const detail = await ctx.store.detail(base.orderId),
+      componentId = detail?.order.snapshot.components[0]?.id
+    if (!detail || !componentId) throw new Error('Pedido entregue ausente')
+    for (const point of ['family_lock', 'after_insert', 'deferred_insert'] as const) {
+      let observed = new Date('2026-12-01T12:07:00Z')
+      const command = {
+          operationId: randomUUID(),
+          orderId: base.orderId,
+          componentId,
+          reason: 'Teste da janela original.',
+        },
+        store = createEarlyExitStore(db),
+        authority = await syntheticEarlyExitAuthority('early-exit', command, () => observed),
+        facts = await store.componentFacts(base.orderId, componentId, authority)
+      if (!facts?.basis) throw new Error('Fatos ausentes')
+      const key =
+        point === 'family_lock'
+          ? `family-order:${facts.familyId}`
+          : `fam33-insert:${command.operationId}`
+      let release = () => {},
+        ready = () => {}
+      const gate = new Promise<void>((resolve) => {
+          release = resolve
+        }),
+        arrived = new Promise<void>((resolve) => {
+          ready = resolve
+        })
+      const triggerDefinition =
+        point === 'deferred_insert'
+          ? 'create constraint trigger fam33_wait_insert after insert on funil.component_early_exits deferrable initially deferred'
+          : 'create trigger fam33_wait_insert before insert on funil.component_early_exits'
+      if (point !== 'family_lock')
+        await client.unsafe(
+          `create function funil.fam33_wait_insert() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('${key}',0)); return NEW; end $$; ${triggerDefinition} for each row when (NEW.operation_id='${command.operationId}'::uuid) execute function funil.fam33_wait_insert()`,
+        )
+      const blocker = client.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${key},0))`
+        ready()
+        await gate
+      })
+      await arrived
+      const pending = failure(
+        store.begin(
+          {
+            ...command,
+            familyId: facts.familyId,
+            actorId: EARLY_EXIT_ADMIN,
+            endsAt: observed,
+            now: observed,
+            expectedState: facts.expectedState,
+            basis: facts.basis,
+          },
+          authority,
+        ),
+      )
+      try {
+        let witnessed = false
+        for (let i = 0; i < 200; i++) {
+          const [row] =
+            await client`select exists(select 1 from pg_locks where locktype='advisory' and not granted and database=(select oid from pg_database where datname=current_database())) as blocked`
+          if (row?.blocked) {
+            witnessed = true
+            break
+          }
+          await Bun.sleep(5)
+        }
+        expect(witnessed).toBe(true)
+        observed = new Date(observed.getTime() + 2001)
+        release()
+        await blocker
+        expect(await pending).toMatchObject({ code: 'EARLY_EXIT_AUTHORITY_UNAVAILABLE' })
+        expect(await store.get(command.operationId)).toBeNull()
+      } finally {
+        release()
+        await blocker
+        await pending
+        if (point !== 'family_lock')
+          await client.unsafe(
+            'drop trigger fam33_wait_insert on funil.component_early_exits; drop function funil.fam33_wait_insert()',
+          )
+      }
+    }
+  }, 15000)
+
+  test('FAM-11: base entregue depois do claim impede segunda cobrança com cobertura antiga', async () => {
+    const ctx = setup([MONTHLY_PLAN])
+    const originalClaim = ctx.catalog.claim
+    let release = () => {}
+    let claimed = () => {}
+    const held = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const arrived = new Promise<void>((resolve) => {
+      claimed = resolve
+    })
+    let first = true
+    ctx.catalog.claim = async (id) => {
+      const quote = await originalClaim(id)
+      if (first) {
+        first = false
+        claimed()
+        await held
+      }
+      return quote
+    }
+    const secondInput = ctx.input()
+    const second = failure(ctx.service.create(secondInput))
+    try {
+      await arrived
+      ctx.requote([MONTHLY_PLAN])
+      const winnerInput = ctx.input()
+      const winner = await ctx.service.create(winnerInput)
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect((await ctx.status(winner.orderId)).state).toBe('fulfilled')
+      release()
+      expect(await second).toBeInstanceOf(FamilyOrderConflictError)
+      expect(ctx.payments.calls).toHaveLength(1)
+      // O Catalog pode reentregar o mesmo claim antigo: a cobertura atual não o promove.
+      ctx.stages.family.coverage = async () => ({
+        asOf: now.toISOString(),
+        activeFamilyPlan: {
+          includesGame: true,
+          includesFreeTools: true,
+          includesDigitalCatalog: true,
+        },
+        admittedProfiles: 0,
+        gameCoveredProfiles: 0,
+        freeToolsCoveredProfiles: 0,
+        libraries: [],
+      })
+      expect(await failure(ctx.service.create(secondInput))).toBeInstanceOf(
+        FamilyOrderConflictError,
+      )
+      expect(
+        await ctx.store.findByIdempotency(ctx.accountId, secondInput.idempotencyKey),
+      ).toBeNull()
+      expect(ctx.payments.calls).toHaveLength(1)
+      // O replay do vencedor atravessa a cerca sem novo efeito nem nova cotação.
+      expect((await ctx.service.create(winnerInput)).orderId).toBe(winner.orderId)
+      expect(ctx.payments.calls).toHaveLength(1)
+    } finally {
+      release()
+      await second
+    }
+  }, 60_000)
+
+  test('FAM-11: captura nova permite renovação anual explícita e contratação após o fim', async () => {
+    const ctx = setup([ANNUAL_PLAN])
+    const first = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    expect((await ctx.status(first.orderId)).state).toBe('fulfilled')
+    const receipt = [...ctx.members.receipts.values()][0]
+    const operation = (await operationsOf(first.orderId))[0]
+    if (receipt?.status !== 'completed' || !operation?.period?.endsAt)
+      throw new Error('Entrega ausente.')
+    const base = {
+      licenseId: receipt.source.id,
+      licenseVersion: receipt.source.version,
+      pricingMode: 'one_time' as const,
+      periodStart: PAID_AT,
+      periodEnd: operation.period.endsAt,
+      extraProfiles: 0,
+      renewed: false,
+    }
+    const startsAt = base.periodEnd
+    const endsAt = '2028-12-01T12:05:00.000Z'
+    now = new Date('2027-11-15T12:00:00.000Z')
+    ctx.stages.family.coverage = async () => ({
+      asOf: now.toISOString(),
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        includesDigitalCatalog: true,
+        base,
+      },
+      admittedProfiles: 0,
+      gameCoveredProfiles: 0,
+      freeToolsCoveredProfiles: 0,
+      libraries: [],
+    })
+    const renewalQuote = ctx.requote([ANNUAL_PLAN], (quote) =>
+      FamilyPricingQuoteSchema.parse({
+        ...quote,
+        snapshot: {
+          ...quote.snapshot,
+          quotedAt: now.toISOString(),
+          expiresAt: new Date(now.getTime() + 3600000).toISOString(),
+        },
+        eligibility: {
+          ...quote.eligibility,
+          coverage: {
+            ...quote.eligibility.coverage,
+            asOf: now.toISOString(),
+            activeFamilyPlan: {
+              includesGame: true,
+              includesFreeTools: true,
+              includesDigitalCatalog: true,
+              base,
+            },
+          },
+        },
+        components: quote.components.map((item) => ({
+          ...item,
+          renewsLicense: {
+            licenseId: base.licenseId,
+            licenseVersion: base.licenseVersion,
+            startsAt,
+            endsAt,
+          },
+        })),
+      }),
+    )
+    const renewalInput = ctx.input({ acceptances: acceptancesFor(renewalQuote, now.toISOString()) })
+    const renewal = await ctx.service.create(renewalInput)
+    expect(ctx.payments.calls).toHaveLength(2)
+    expect((await ctx.service.create(renewalInput)).orderId).toBe(renewal.orderId)
+    expect(ctx.payments.calls).toHaveLength(2)
+    const renewalPayment = ctx.payments.created.find((item) => item.orderId === renewal.orderId)
+    if (!renewalPayment) throw new Error('Cobrança da renovação ausente.')
+    await ctx.webhook(paymentEvents.oneTimePaid(renewalPayment.paymentId, now.toISOString()))
+    expect((await ctx.status(renewal.orderId)).state).toBe('fulfilled')
+    now = new Date('2029-01-01T12:00:00.000Z')
+    ctx.stages.family.coverage = async () => ({
+      asOf: now.toISOString(),
+      activeFamilyPlan: null,
+      admittedProfiles: 0,
+      gameCoveredProfiles: 0,
+      freeToolsCoveredProfiles: 0,
+      libraries: [],
+    })
+    const freshQuote = ctx.requote([MONTHLY_PLAN], (quote) =>
+      FamilyPricingQuoteSchema.parse({
+        ...quote,
+        snapshot: {
+          ...quote.snapshot,
+          quotedAt: now.toISOString(),
+          expiresAt: new Date(now.getTime() + 3600000).toISOString(),
+        },
+        eligibility: {
+          ...quote.eligibility,
+          coverage: { ...quote.eligibility.coverage, asOf: now.toISOString() },
+        },
+      }),
+    )
+    await ctx.create({ acceptances: acceptancesFor(freshQuote, now.toISOString()) })
+    expect(ctx.payments.calls).toHaveLength(3)
+  }, 60_000)
+
   test('autoridade revogada não retoma cobrança de pedido conhecido antes sem efeito financeiro', async () => {
     const source = inMemoryCredits(10000)
     let unavailable = true
-    const ctx = setup([ANNUAL_LIBRARY], 10000, {
+    const ctx = setup([ANNUAL_PLAN], 10000, {
       ...source.port,
       async reserve(command) {
         if (unavailable)
@@ -227,7 +955,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         return source.port.reserve(command)
       },
     })
-    const input = ctx.input({ creditCents: 5000 })
+    const input = ctx.input(ctx.credit(5000))
     try {
       expect(await failure(ctx.service.create(input))).toBeInstanceOf(
         OrderDependencyUnavailableError,
@@ -239,6 +967,34 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(await failure(ctx.service.create(input))).toBeInstanceOf(FamilyOrderConflictError)
       expect(ctx.payments.calls).toHaveLength(0)
       expect(source.applications.size).toBe(0)
+    } finally {
+      const stored = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (stored) await removeOrders([stored.id])
+    }
+  })
+
+  test('assinatura pela conta: o aceite gravado é o que a mesma chave repete', async () => {
+    const ctx = setup([ANNUAL_PLAN])
+    const input = ctx.input()
+    try {
+      expect(await ctx.service.acceptedAt(ctx.accountId, input.idempotencyKey)).toBeNull()
+      const order = await ctx.service.create(input)
+      const stored = await ctx.service.acceptedAt(ctx.accountId, input.idempotencyKey)
+      expect(stored).toBe(input.acceptances[0]?.acceptedAt ?? null)
+      // Outra conta com a mesma chave não enxerga o aceite.
+      expect(await ctx.service.acceptedAt(randomUUID(), input.idempotencyKey)).toBeNull()
+      // Com o instante gravado, a repetição é o mesmo pedido; com outro, outra compra recusada.
+      expect((await ctx.service.create(input)).orderId).toBe(order.orderId)
+      const later = new Date(Date.parse(stored ?? '') + 1000).toISOString()
+      expect(
+        await failure(
+          ctx.service.create({
+            ...input,
+            acceptances: input.acceptances.map((item) => ({ ...item, acceptedAt: later })),
+          }),
+        ),
+      ).toBeInstanceOf(FamilyOrderConflictError)
+      expect(ctx.payments.calls).toHaveLength(1)
     } finally {
       const stored = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
       if (stored) await removeOrders([stored.id])
@@ -269,13 +1025,14 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   test('janela original vencida aguardando a trava familiar desfaz a criação antes de crédito/cobrança', async () => {
-    const ctx = setup([ANNUAL_LIBRARY], 5000),
+    const ctx = setup([ANNUAL_PLAN], 5000),
       held = Promise.withResolvers<number>(),
       release = Promise.withResolvers<void>()
     ctx.stages.family.buyerFamily = async () => {
       const startedAt = now.getTime()
       return {
         familyId: ctx.stages.familyId,
+        remainingMs: () => 2_000,
         assertCurrent() {
           if (now.getTime() - startedAt >= 2000)
             throw new OrderDependencyUnavailableError('P1-02', 'Janela original vencida.')
@@ -292,7 +1049,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       await release.promise
     })
     const pid = await held.promise
-    const attempt = failure(ctx.create({ creditCents: 5000 }))
+    const attempt = failure(ctx.create(ctx.credit(5000)))
     try {
       const deadline = performance.now() + 3000
       let blocked = false
@@ -354,14 +1111,14 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const ids: string[] = []
     try {
       for (let count = 0; count < 6; count++) {
-        const ctx = setup([ANNUAL_LIBRARY], 10000, {
+        const ctx = setup([ANNUAL_PLAN], 10000, {
           ...source.port,
           reserve: async (command) => {
             attempts.push(command.orderId)
             throw new OrderDependencyUnavailableError('payments', 'Payments indisponível.')
           },
         })
-        const input = ctx.input({ creditCents: 5000 })
+        const input = ctx.input(ctx.credit(5000))
         expect(await failure(ctx.service.create(input))).toBeInstanceOf(
           OrderDependencyUnavailableError,
         )
@@ -408,9 +1165,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   ] as const)(
     'avulso pago sem webhook, criação %s e crédito %d, é recuperado uma vez',
     async (creation, creditCents) => {
-      const ctx = setup([ANNUAL_LIBRARY], creditCents)
+      const ctx = setup([ANNUAL_PLAN], creditCents)
       ctx.payments.behavior.one_time = creation
-      const order = await ctx.create({ creditCents })
+      const order = await ctx.create(ctx.credit(creditCents))
       const payment = ctx.payments.created.find((item) => item.kind === 'one_time')
       const call = ctx.payments.calls.find((item) => item.kind === 'one_time')
       if (!payment || !call) throw new Error('Cobrança original ausente.')
@@ -618,9 +1375,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('5: 100% crédito entrega sem cobrança externa nem payment.paid', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 30_000)
+      const ctx = setup([ANNUAL_PLAN], 330_000)
       const order = await ctx.create({
-        creditCents: 19_900,
+        ...ctx.credit(319_000),
         payer: null,
         oneTimeMethod: null,
         recurringCard: null,
@@ -628,12 +1385,12 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(ctx.payments.calls).toHaveLength(0)
       expect(order).toMatchObject({
         state: 'fulfilled',
-        appliedCreditCents: 19_900,
+        appliedCreditCents: 319_000,
         newMoneyCents: 0,
         charges: [],
       })
       expect(ctx.credits.states()).toEqual(['applied'])
-      expect(ctx.credits.available()).toBe(10_100)
+      expect(ctx.credits.available()).toBe(11_000)
     }, 60_000)
   })
 
@@ -686,7 +1443,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         randomUUID(),
         subscriptionId,
         '2027-01-01T12:05:00.000Z',
-        JANUARY,
+        verifiedPeriod(FIRST_PERIOD.endsAt, '2027-02-01T12:05:00.000Z'),
       )
       now = new Date('2027-01-01T12:06:00.000Z')
       for (let time = 0; time < 3; time++) expect(await ctx.webhook(renewal)).toBe(200)
@@ -701,8 +1458,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const view = await ctx.status(order.orderId)
       expect(view.state).toBe('fulfilled')
       expect(view.components[0]?.period).toEqual({
-        startsAt: '2027-01-01T12:00:00.000Z',
-        endsAt: '2027-02-01T12:00:00.000Z',
+        startsAt: FIRST_PERIOD.endsAt,
+        endsAt: '2027-02-01T12:05:00.000Z',
       })
       for (const component of view.components)
         expect(ctx.members.versionOf(order.orderId, component.componentId)).toBe(2)
@@ -844,9 +1601,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           { call: 'apply', mode: 'down' },
           { call: 'apply', mode: 'lost' },
         ] as const) {
-          const ctx = setup([ANNUAL_LIBRARY], 30_000)
+          const ctx = setup([ANNUAL_PLAN], 330_000)
           const input = ctx.input({
-            creditCents: 19_900,
+            ...ctx.credit(319_000),
             payer: null,
             oneTimeMethod: null,
             recurringCard: null,
@@ -861,7 +1618,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           }
           expect((await ctx.service.create(input)).state).toBe('fulfilled')
           expect(ctx.credits.states()).toEqual(['applied'])
-          expect(ctx.credits.available()).toBe(10_100)
+          expect(ctx.credits.available()).toBe(11_000)
           expect(ctx.members.receipts.size).toBe(1)
         }
       }
@@ -1014,7 +1771,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           body: JSON.stringify(body),
         }),
         'attention',
-        { internalToken: TOKEN, orders: ctx.service },
+        { internalToken: TOKEN, orders: ctx.service, riders: NO_RIDERS },
       )
       expect(response.status).toBe(422)
     }
@@ -1048,7 +1805,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
             body: JSON.stringify({ limit: 100, ...(after ? { after } : {}) }),
           }),
           'attention',
-          { internalToken: TOKEN, orders: ctx.service },
+          { internalToken: TOKEN, orders: ctx.service, riders: NO_RIDERS },
         )
         expect(response.status).toBe(200)
         expect(response.headers.get('cache-control')).toBe('private, no-store')
@@ -1086,11 +1843,43 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   }, 120000)
 
   describe('recusa, vencimento e compras paralelas', () => {
+    test('proposta Família: crédito do curso só na primeira base; a base cancelada não conta, a financiada sim', async () => {
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      ctx.facts.state.paidCents = 5_000
+      const options = async () =>
+        (
+          await ctx.service.courseCreditOptions({
+            accountId: ctx.accountId,
+            baseNetCents: 319_000,
+            baseRecurring: false,
+          })
+        ).options
+      expect((await options()).map((item) => [item.creditCents, item.unusedCents])).toEqual([
+        [5_000, 0],
+      ])
+      const canceled = await ctx.create()
+      expect(await ctx.webhook(paymentEvents.expired(ctx.payments.oneTime()))).toBe(200)
+      expect((await ctx.status(canceled.orderId)).state).toBe('canceled')
+      expect((await options())[0]?.creditCents).toBe(5_000)
+      ctx.requote([ANNUAL_PLAN])
+      const paid = await ctx.create()
+      const latest = ctx.payments.created.filter((item) => item.kind === 'one_time').at(-1)
+      if (!latest) throw new Error('Cobrança da segunda base ausente.')
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(latest.paymentId, PAID_AT))).toBe(200)
+      expect((await ctx.status(paid.orderId)).state).toBe('fulfilled')
+      expect((await options())[0]?.refusal?.reason).toBe('not_first_subscription')
+      ctx.requote([ANNUAL_PLAN])
+      expect(await failureMessage(ctx.create(ctx.credit(5_000)))).toBe(
+        'O crédito do curso vale só na primeira assinatura da família.',
+      )
+      expect(ctx.credits.calls).toEqual([])
+    }, 60_000)
+
     test('recusa durável sem cobrança encerra crédito e pedido sem bloquear nova compra', async () => {
-      const ctx = setup([ANNUAL_LIBRARY])
-      const input = ctx.input({ creditCents: 5000 })
+      const ctx = setup([ANNUAL_PLAN])
+      const input = ctx.input(ctx.credit(5000))
       expect(await failureMessage(ctx.service.create(input))).toBe(
-        'Crédito insuficiente para este pedido.',
+        'O pagamento do curso não pode mais gerar crédito.',
       )
       const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
       if (!order) throw new Error('Pedido não encontrado.')
@@ -1110,7 +1899,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     test('recusa durável após expiração conclui a liberação local sem revisão falsa', async () => {
       const source = inMemoryCredits(0)
       let expire = async (_orderId: string) => {}
-      const ctx = setup([ANNUAL_LIBRARY], 0, {
+      const ctx = setup([ANNUAL_PLAN], 0, {
         ...source.port,
         reserve: async (command) => {
           await expire(command.orderId)
@@ -1120,9 +1909,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expire = async (orderId) => {
         await ctx.store.closeUncharged(orderId, 'expired', now)
       }
-      const input = ctx.input({ creditCents: 5000 })
+      const input = ctx.input(ctx.credit(5000))
       expect(await failureMessage(ctx.service.create(input))).toBe(
-        'Crédito insuficiente para este pedido.',
+        'O pagamento do curso não pode mais gerar crédito.',
       )
       const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
       expect(order).toMatchObject({ state: 'expired', creditState: 'released' })
@@ -1130,14 +1919,12 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(await ctx.attention()).not.toContain(order?.id)
     }, 60000)
 
-    test('assinatura que nem chega a ser criada encerra tudo: avulso não é cobrado e o crédito volta', async () => {
-      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY], 10_000)
+    test('assinatura que nem chega a ser criada encerra tudo: o avulso não é cobrado', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY])
       ctx.payments.behavior.subscription = 'rejected'
-      const order = await ctx.create({ creditCents: 5_000 })
+      const order = await ctx.create()
       expect(order.state).toBe('canceled')
       expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['subscription'])
-      expect(ctx.credits.states()).toEqual(['released'])
-      expect(ctx.credits.available()).toBe(10_000)
       ctx.payments.behavior.subscription = 'open'
       ctx.requote([MONTHLY_PLAN])
       expect((await ctx.create()).state).toBe('awaiting_payment')
@@ -1145,11 +1932,12 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
 
     test('cartão avulso recusado ou PIX vencido devolve o crédito e libera a família', async () => {
       for (const how of ['cartão recusado', 'PIX vencido'] as const) {
-        const ctx = setup([ANNUAL_LIBRARY], 10_000)
+        const ctx = setup([ANNUAL_PLAN], 10_000)
         if (how === 'cartão recusado') ctx.payments.behavior.one_time = 'closed'
-        const order = await ctx.create({ creditCents: 5_000 })
+        const order = await ctx.create(ctx.credit(5_000))
         if (how === 'PIX vencido') {
-          expect(ctx.credits.states()).toEqual(['reserved'])
+          // A cobrança já foi criada: a reserva está em execução até o PIX vencer.
+          expect(ctx.credits.states()).toEqual(['executing'])
           const expired = paymentEvents.expired(ctx.payments.oneTime())
           for (let time = 0; time < 2; time++) expect(await ctx.webhook(expired)).toBe(200)
         }
@@ -1164,10 +1952,10 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('crédito recusado por falta de saldo encerra o pedido sem cobrar nada', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 1_000)
-      const input = ctx.input({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 1_000)
+      const input = ctx.input(ctx.credit(5_000))
       expect(await failureMessage(ctx.service.create(input))).toBe(
-        'Crédito insuficiente para este pedido.',
+        'O pagamento do curso não pode mais gerar crédito.',
       )
       expect(ctx.payments.calls).toHaveLength(0)
       expect((await ctx.service.create(input)).state).toBe('canceled')
@@ -1177,8 +1965,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('devolução do crédito interrompida é concluída pelo ciclo', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      await ctx.create({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      await ctx.create(ctx.credit(5_000))
       ctx.credits.fail({ call: 'release', mode: 'down' })
       expect(await ctx.webhook(paymentEvents.expired(ctx.payments.oneTime()))).toBe(502)
       ctx.credits.fail(null)
@@ -1291,9 +2079,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('tentativa com resposta perdida mantém pedido e crédito além de24h e concilia pagamento tardio', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      const ctx = setup([ANNUAL_PLAN], 10_000)
       ctx.payments.behavior.one_time = 'lost'
-      const order = await ctx.create({ creditCents: 5_000 })
+      const order = await ctx.create(ctx.credit(5_000))
       now = new Date('2026-12-02T12:00:00.000Z')
       await ctx.cycle()
       expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
@@ -1302,7 +2090,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
       now = new Date('2026-12-02T12:15:00.000Z')
       await ctx.cycle()
-      expect(ctx.credits.states()).toEqual(['reserved'])
+      expect(ctx.credits.states()).toEqual(['executing'])
       ctx.requote([ANNUAL_LIBRARY])
       expect(await failure(ctx.create())).not.toBeNull()
       ctx.payments.behavior.one_time = 'open'
@@ -1316,8 +2104,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('intenção nunca tentada pode expirar e devolver crédito sem liberar uma cobrança incerta', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      const input = ctx.input({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      const input = ctx.input(ctx.credit(5_000))
       ctx.credits.fail({ call: 'reserve', mode: 'lost' })
       expect(await failure(ctx.service.create(input))).not.toBeNull()
       const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
@@ -1334,8 +2122,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('crédito que o Payments recusa depois do pagamento para em revisão, sem repetir para sempre', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      const input = ctx.input({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      const input = ctx.input(ctx.credit(5_000))
       const order = await ctx.service.create(input)
       const [application] = [...ctx.credits.applications.keys()]
       if (!application) throw new Error('Reserva de ensaio ausente.')
@@ -1361,13 +2149,22 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const credits = inMemoryCredits(10000)
       let outage = true
       const fetchImpl: typeof fetch = Object.assign(
-        async (_target: string | URL | Request, init?: RequestInit) => {
+        async (target: string | URL | Request, init?: RequestInit) => {
           if (outage)
             return Response.json(
               { error: { code: 'NOT_FOUND', message: 'Rota temporariamente ausente.' } },
               { status: 404 },
             )
-          const command = ReserveCreditCommandSchema.parse(JSON.parse(String(init?.body)))
+          const body = JSON.parse(String(init?.body))
+          const [, claimId, action] =
+            new URL(String(target)).pathname.match(/course-credits\/([^/]+)\/(\w+)$/) ?? []
+          if (claimId && action === 'start')
+            return Response.json(await credits.port.start(claimId, body.targets))
+          if (claimId && action === 'apply')
+            return Response.json(await credits.port.apply(claimId, body.zeroCharge))
+          if (claimId && action === 'release')
+            return Response.json(await credits.port.release(claimId))
+          const command = CourseCreditReserveCommandSchema.parse(body)
           return Response.json(await credits.port.reserve(command), { status: 201 })
         },
         { preconnect() {} },
@@ -1380,8 +2177,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           fetchImpl,
         }),
       )
-      const ctx = setup([ANNUAL_LIBRARY], 10000, port)
-      const input = ctx.input({ creditCents: 5000 })
+      const ctx = setup([ANNUAL_PLAN], 10000, port)
+      const input = ctx.input(ctx.credit(5000))
       expect(await failure(ctx.service.create(input))).toBeInstanceOf(
         OrderDependencyUnavailableError,
       )
@@ -1393,12 +2190,12 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       outage = false
       await ctx.service.create(input)
       expect(ctx.payments.calls).toHaveLength(1)
-      expect(credits.states()).toEqual(['reserved'])
+      expect(credits.states()).toEqual(['executing'])
     })
 
     test('dinheiro confirmado com crédito temporariamente indisponível aparece após cinco minutos', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10000)
-      const order = await ctx.create({ creditCents: 5000 })
+      const ctx = setup([ANNUAL_PLAN], 10000)
+      const order = await ctx.create(ctx.credit(5000))
       ctx.credits.fail({ call: 'apply', mode: 'down' })
       expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
         502,
@@ -1417,18 +2214,151 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(attention?.credit).toEqual({ state: 'reserved', requiresReview: false })
     })
 
-    test('outro componente que aguarda pagamento não vira alerta de crédito por um plano já entregue', async () => {
-      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY], 10000)
-      const order = await ctx.create({ creditCents: 5000 })
+    test('proposta Família, mensal: a primeira cobrança sai de R$ 100 com a reserva iniciada e as seguintes são de R$ 297', async () => {
+      const monthly = { ...MONTHLY_PLAN, cents: 29_700 }
+      const ctx = setup([monthly, ANNUAL_LIBRARY], 19_700)
+      const order = await ctx.create(ctx.credit(19_700))
+      const subscription = ctx.payments.calls.find((call) => call.kind === 'subscription')
+      const detail = await ctx.store.detail(order.orderId)
+      const claimId = detail?.order.creditApplicationId
+      if (typeof claimId !== 'string') throw new Error('o pedido não guardou a reserva do crédito')
+      // A recorrência é o preço cheio; só a primeira cobrança leva o crédito, com a reserva.
+      expect(subscription?.amountCents).toBe(29_700)
+      expect(subscription?.courseCredit).toEqual({
+        firstChargeCents: 10_000,
+        courseCreditId: claimId,
+      })
+      expect(ctx.credits.calls.slice(0, 2)).toEqual(['reserve', 'start'])
+      const base = detail?.charges.find((charge) => charge.kind === 'subscription')
+      expect(base).toMatchObject({ amountCents: 29_700, firstChargeCents: 10_000 })
+      // A biblioteca de 12 meses é cobrada inteira, sem crédito.
+      const library = detail?.charges.find((charge) => charge.kind === 'one_time')
+      expect(library?.firstChargeCents).toBeNull()
+      expect(library?.amountCents).toBe(ANNUAL_LIBRARY.cents)
+      const credited = detail?.fundings.filter((item) => item.componentId === base?.componentIds[0])
+      expect(credited?.map((item) => [item.sourceKind, item.amountCents]).sort()).toEqual([
+        ['credit', 19_700],
+        ['payment', 10_000],
+      ])
       expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
-      now = new Date(Date.parse(PAID_AT) + 6 * 60000)
-      expect(await ctx.attention()).not.toContain(order.orderId)
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      const after = await ctx.store.detail(order.orderId)
+      expect(after?.order.creditState).toBe('applied')
+      expect(after?.components.every((item) => item.fundingState === 'funded')).toBe(true)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    }, 60_000)
+
+    test('mensal com crédito: resposta perdida da primeira cobrança é adotada pelo valor reduzido', async () => {
+      const ctx = setup([{ ...MONTHLY_PLAN, cents: 29_700 }], 19_700)
+      ctx.payments.behavior.subscription = 'lost'
+      const order = await ctx.create(ctx.credit(19_700))
+      const lost = ctx.payments.created.find((item) => item.kind === 'subscription')
+      expect(lost?.amountCents).toBe(10_000)
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.charges[0]?.paymentId).toBe(lost?.paymentId)
+      expect(detail?.order.creditState).toBe('applied')
+    }, 60_000)
+
+    test('mensal: crédito que deixaria a primeira cobrança abaixo de R$ 3 é recusado antes de reservar', async () => {
+      const ctx = setup([{ ...MONTHLY_PLAN, cents: 29_700 }], 29_500)
+      const input = ctx.input(ctx.credit(29_500))
+      expect(await failureMessage(ctx.service.create(input))).toBe(
+        'O valor do crédito do curso mudou. Confira o novo valor antes de continuar.',
+      )
+      expect(await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)).toBeNull()
+      expect(ctx.credits.calls).toEqual([])
+      expect(ctx.payments.calls).toHaveLength(0)
+    })
+
+    // Proposta Família, "base R$ 0 ativa por benefício sem pagamento fictício".
+    test('proposta Família, mensal: crédito que cobre a mensalidade zera o primeiro mês sem cartão nem cobrança', async () => {
+      const ctx = setup([{ ...MONTHLY_PLAN, cents: 29_700 }], 29_700)
+      const order = await ctx.create({
+        ...ctx.credit(29_700),
+        payer: null,
+        oneTimeMethod: null,
+        recurringCard: null,
+      })
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(order).toMatchObject({
+        state: 'fulfilled',
+        appliedCreditCents: 29_700,
+        newMoneyCents: 0,
+        charges: [],
+      })
+      expect(ctx.credits.states()).toEqual(['applied'])
+      const detail = await ctx.store.detail(order.orderId)
+      const snapshot = detail?.order.snapshot
+      // Um mês registrado, sem acordo recorrente: continuar é uma nova contratação.
+      expect(snapshot?.pricingMode).toBe('one_time')
+      expect(snapshot?.components[0]).toMatchObject({
+        duration: { kind: 'calendar_months', months: 1 },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
       expect(ctx.members.commands).toHaveLength(1)
+      // O período conta da confirmação do crédito e dura um mês civil.
+      const period = ctx.members.commands[0]?.period
+      expect(period?.endsAt).toBe(addCalendarMonths(period?.startsAt ?? '', 1))
+    }, 60_000)
+
+    test('proposta Família, mensal: no primeiro mês zerado as extras continuam cobradas à parte', async () => {
+      const ctx = setup(
+        [
+          { ...MONTHLY_PLAN, cents: 29_700 },
+          { ...MONTHLY_EXTRA, cents: 4_990 },
+        ],
+        29_700,
+      )
+      const order = await ctx.create({ ...ctx.credit(29_700), recurringCard: null })
+      // Nenhuma assinatura: só a extra do mês, numa cobrança única, com a reserva iniciada.
+      expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['one_time'])
+      expect(ctx.payments.calls[0]?.amountCents).toBe(4_990)
+      // A base R$ 0 não leva base de bônus: o bônus da aquisição é R$ 0.
+      expect(
+        Object.keys(ctx.payments.calls[0]?.metadata ?? {}).filter((key) =>
+          Object.values(FAMILY_BONUS_BASIS_KEYS).includes(key as never),
+        ),
+      ).toEqual([])
+      expect(ctx.credits.calls.slice(0, 2)).toEqual(['reserve', 'start'])
+      const detail = await ctx.store.detail(order.orderId)
+      for (const component of detail?.order.snapshot.components ?? [])
+        expect(component).toMatchObject({
+          duration: { kind: 'calendar_months', months: 1 },
+          billingAgreementRef: null,
+        })
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      const after = await ctx.store.detail(order.orderId)
+      expect(after?.order.creditState).toBe('applied')
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      const base = after?.order.snapshot.components.find(
+        (item) => item.delivery.kind === 'resource_access',
+      )
+      const extra = after?.order.snapshot.components.find(
+        (item) => item.delivery.kind === 'family_profile_extension',
+      )
+      if (!base || !extra || !after) throw new Error('Base ou extra ausentes na prova')
+      expect(after.operations.find((item) => item.componentId === extra.id)?.period).toEqual(
+        after.operations.find((item) => item.componentId === base.id)?.period,
+      )
+    }, 60_000)
+
+    test('crédito do curso fora da base de 12 meses é recusado (biblioteca avulsa)', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10000)
+      expect(await failureMessage(ctx.create(ctx.credit(5000)))).toBe(
+        'O crédito do curso vale na assinatura familiar.',
+      )
+      expect(ctx.credits.calls).toEqual([])
     })
 
     test('erro tardio não põe em revisão o crédito cuja aplicação já foi confirmada', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10000)
-      const order = await ctx.create({ creditCents: 5000 })
+      const ctx = setup([ANNUAL_PLAN], 10000)
+      const order = await ctx.create(ctx.credit(5000))
       expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
         200,
       )
@@ -1439,30 +2369,14 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(detail?.components[0]?.reviewReason).toBeNull()
     })
 
-    const changedReceipts: Record<
-      string,
-      (receipt: CreditApplicationReceipt) => CreditApplicationReceipt
-    > = {
-      operation: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, operationId: randomUUID() },
-      }),
-      account: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, accountId: randomUUID() },
-      }),
-      order: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, orderId: randomUUID() },
-      }),
-      amount: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, amountCents: 1 },
-      }),
-      application: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, id: randomUUID() },
-      }),
+    const changedReceipts: Record<string, (receipt: CourseCreditReceipt) => CourseCreditReceipt> = {
+      operation: (receipt) => ({ claim: { ...receipt.claim, operationId: randomUUID() } }),
+      buyer: (receipt) => ({ claim: { ...receipt.claim, buyerAccountId: randomUUID() } }),
+      order: (receipt) => ({ claim: { ...receipt.claim, orderId: randomUUID() } }),
+      family: (receipt) => ({ claim: { ...receipt.claim, familyId: randomUUID() } }),
+      source: (receipt) => ({ claim: { ...receipt.claim, sourcePaymentId: randomUUID() } }),
+      amount: (receipt) => ({ claim: { ...receipt.claim, amountCents: 1 } }),
+      claim: (receipt) => ({ claim: { ...receipt.claim, id: randomUUID() } }),
     }
     for (const [field, change] of Object.entries(changedReceipts))
       test(`serviço recusa recibo de apply com ${field} divergente e recupera sem cobrar de novo`, async () => {
@@ -1470,13 +2384,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         let divergent = true
         const port: CreditsPort = {
           ...source.port,
-          async apply(id) {
-            const receipt = await source.port.apply(id)
+          async apply(id, zeroCharge) {
+            const receipt = await source.port.apply(id, zeroCharge)
             return divergent ? change(receipt) : receipt
           },
         }
-        const ctx = setup([ANNUAL_LIBRARY], 10000, port)
-        const order = await ctx.create({ creditCents: 5000 })
+        const ctx = setup([ANNUAL_PLAN], 10000, port)
+        const order = await ctx.create(ctx.credit(5000))
         const event = paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT)
         expect(await ctx.webhook(event)).toBe(502)
         expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
@@ -1492,8 +2406,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
 
   describe('integridade da entrega', () => {
     test('snapshot adulterado antes do dispatch não reserva mais crédito nem cria cobrança', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      const input = ctx.input({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      const input = ctx.input(ctx.credit(5_000))
       ctx.credits.fail({ call: 'reserve', mode: 'down' })
       expect(await failure(ctx.service.create(input))).not.toBeNull()
       const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
@@ -1626,6 +2540,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         workshops: ctx.stages.workshops,
         payments: ctx.payments.port,
         credits: ctx.credits.port,
+        courseCredits: ctx.facts.port,
+        courseCreditAuthorizations: ctx.authorizations,
         members: ctx.members.port,
         clock: () => now,
         log: () => {},
@@ -1644,4 +2560,1006 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(stored).toHaveLength(0)
     }, 60_000)
   })
+
+  describe('autorização do titular do curso (proposta Família)', () => {
+    test('FAM-21: revogação espera a mesma trava da aceitação financeira', async () => {
+      const ctx = setup([ANNUAL_PLAN])
+      const fact = {
+        familyId: randomUUID(),
+        sourcePaymentId: randomUUID(),
+        ownerAccountId: randomUUID(),
+      }
+      await ctx.authorizations.grant({ ...fact, granteeAccountId: randomUUID(), now })
+      const held = Promise.withResolvers<number>(),
+        release = Promise.withResolvers<void>()
+      const gate = client.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`family-order:${fact.familyId}`},0))`
+        const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+        if (!row) throw new Error('Backend de teste ausente')
+        held.resolve(row.pid)
+        await release.promise
+      })
+      const pid = await held.promise
+      const pending = ctx.authorizations.revoke({ ...fact, now })
+      try {
+        const deadline = Date.now() + 5000
+        while (true) {
+          const [row] = await client<
+            { blocked: boolean }[]
+          >`select exists(select 1 from pg_locks where locktype='advisory' and not granted and ${pid}::integer = any(pg_blocking_pids(pid))) as blocked`
+          if (row?.blocked) break
+          if (Date.now() >= deadline) throw new Error('Revogação não esperou a trava da família')
+          await new Promise<void>((resolve) => setImmediate(resolve))
+        }
+        expect(await ctx.authorizations.live(fact.familyId, [fact.sourcePaymentId])).toHaveLength(1)
+      } finally {
+        release.resolve()
+        await gate
+        await pending
+      }
+      expect(await pending).toBe(true)
+      expect(await ctx.authorizations.live(fact.familyId, [fact.sourcePaymentId])).toHaveLength(0)
+    })
+
+    test('FAM-21: relógio capturado antes da fila não impede revogar ou trocar consentimento posterior', async () => {
+      const ctx = setup([ANNUAL_PLAN])
+      const fact = {
+        familyId: randomUUID(),
+        sourcePaymentId: randomUUID(),
+        ownerAccountId: randomUUID(),
+      }
+      const future = new Date(now.getTime() + 1000)
+      await ctx.authorizations.grant({ ...fact, granteeAccountId: randomUUID(), now: future })
+      expect(await ctx.authorizations.revoke({ ...fact, now })).toBe(true)
+      const latest = await ctx.authorizations.grant({
+        ...fact,
+        granteeAccountId: randomUUID(),
+        now: future,
+      })
+      const replacement = await ctx.authorizations.grant({
+        ...fact,
+        granteeAccountId: randomUUID(),
+        now,
+      })
+      expect(replacement.created).toBe(true)
+      expect(Date.parse(replacement.authorization.grantedAt)).toBeGreaterThanOrEqual(
+        Date.parse(latest.authorization.grantedAt),
+      )
+      const history = await db
+        .select()
+        .from(courseCreditAuthorizations)
+        .where(eq(courseCreditAuthorizations.sourcePaymentId, fact.sourcePaymentId))
+      expect(history.filter((row) => row.revokedAt === null)).toHaveLength(1)
+      expect(history.every((row) => !row.revokedAt || row.revokedAt >= row.grantedAt)).toBe(true)
+    })
+
+    test('FAM-21: autorização revogada depois da leitura não aceita pedido nem reserva crédito', async () => {
+      const ctx = setup([ANNUAL_PLAN], 19_700)
+      const owner = randomUUID()
+      ctx.stages.family.courseCreditAdults = async (accountId) => [accountId, owner]
+      const purchases = ctx.facts.port.purchases,
+        sources = ctx.facts.port.sources
+      ctx.facts.port.purchases = async () => purchases([owner])
+      ctx.facts.port.sources = async (_ids, paymentIds) => sources([owner], paymentIds)
+      const credit = ctx.credit(19_700)
+      const { familyId } = await ctx.stages.family.buyerFamily(ctx.accountId)
+      await ctx.service.authorizeCourseCredit({
+        accountId: owner,
+        familyId,
+        sourcePaymentId: COURSE_PAYMENT_ID,
+        granteeAccountId: ctx.accountId,
+      })
+      const live = ctx.authorizations.live
+      let revoked = false
+      ctx.authorizations.live = async (...args) => {
+        const observed = await live(...args)
+        revoked = await ctx.authorizations.revoke({
+          familyId,
+          sourcePaymentId: COURSE_PAYMENT_ID,
+          ownerAccountId: owner,
+          now,
+        })
+        return observed
+      }
+      expect(await failure(ctx.service.create(ctx.input(credit)))).toBeInstanceOf(
+        FamilyOrderConflictError,
+      )
+      expect(revoked).toBe(true)
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(
+        await db.select().from(familyOrders).where(eq(familyOrders.accountId, ctx.accountId)),
+      ).toHaveLength(0)
+    })
+
+    test('uma viva por família e curso: repetir devolve a mesma, trocar o adulto revoga a anterior', async () => {
+      const ctx = setup([ANNUAL_PLAN])
+      const family = randomUUID()
+      const course = randomUUID()
+      const owner = randomUUID()
+      const first = randomUUID()
+      const second = randomUUID()
+      const fact = { familyId: family, sourcePaymentId: course, ownerAccountId: owner }
+      const granted = await ctx.authorizations.grant({ ...fact, granteeAccountId: first, now })
+      expect(granted.created).toBe(true)
+      const again = await ctx.authorizations.grant({ ...fact, granteeAccountId: first, now })
+      expect(again).toEqual({ authorization: granted.authorization, created: false })
+      const swapped = await ctx.authorizations.grant({ ...fact, granteeAccountId: second, now })
+      expect(swapped.created).toBe(true)
+      expect(
+        (await ctx.authorizations.live(family, [course])).map((row) => row.granteeAccountId),
+      ).toEqual([second])
+      // Outro titular não sobrescreve a autorização viva do curso.
+      expect(
+        await failure(
+          ctx.authorizations.grant({
+            ...fact,
+            ownerAccountId: first,
+            granteeAccountId: owner,
+            now,
+          }),
+        ),
+      ).toBeInstanceOf(FamilyOrderConflictError)
+      expect(await ctx.authorizations.revoke({ ...fact, now })).toBe(true)
+      expect(await ctx.authorizations.revoke({ ...fact, now })).toBe(false)
+      expect(await ctx.authorizations.live(family, [course])).toEqual([])
+      expect(await ctx.authorizations.ofOwner(owner)).toEqual([])
+      const history = await db
+        .select()
+        .from(courseCreditAuthorizations)
+        .where(eq(courseCreditAuthorizations.sourcePaymentId, course))
+      expect(history).toHaveLength(2)
+      expect(history.every((row) => row.revokedAt !== null)).toBe(true)
+    })
+
+    test('duas abas do titular ao mesmo tempo gravam uma só, e o banco recusa a segunda viva', async () => {
+      const ctx = setup([ANNUAL_PLAN])
+      const fact = {
+        familyId: randomUUID(),
+        sourcePaymentId: randomUUID(),
+        ownerAccountId: randomUUID(),
+        granteeAccountId: randomUUID(),
+        now,
+      }
+      const both = await Promise.all([
+        ctx.authorizations.grant(fact),
+        ctx.authorizations.grant(fact),
+      ])
+      expect(both.filter((item) => item.created)).toHaveLength(1)
+      expect(both[0]?.authorization.id).toBe(both[1]?.authorization.id)
+      const error = await db
+        .insert(courseCreditAuthorizations)
+        .values({
+          id: randomUUID(),
+          familyId: fact.familyId,
+          sourcePaymentId: fact.sourcePaymentId,
+          ownerAccountId: fact.ownerAccountId,
+          granteeAccountId: randomUUID(),
+          grantedAt: now,
+        })
+        .then(
+          () => null,
+          (e) => e,
+        )
+      expect(error).not.toBeNull()
+      const self = await db
+        .insert(courseCreditAuthorizations)
+        .values({
+          ...fact,
+          id: randomUUID(),
+          granteeAccountId: fact.ownerAccountId,
+          grantedAt: now,
+        })
+        .then(
+          () => null,
+          (e) => e,
+        )
+      expect(self).not.toBeNull()
+    })
+
+    test('o outro adulto contrata com o crédito do curso do titular só com a autorização viva', async () => {
+      const ctx = setup([ANNUAL_PLAN], 19_700)
+      const owner = randomUUID()
+      // Os adultos atuais da família de quem compra: ele e o titular do curso.
+      ctx.stages.family.courseCreditAdults = async (accountId) => [accountId, owner]
+      const purchases = ctx.facts.port.purchases
+      const sources = ctx.facts.port.sources
+      ctx.facts.port.purchases = async () => purchases([owner])
+      ctx.facts.port.sources = async (_ids, paymentIds) => sources([owner], paymentIds)
+      const credit = ctx.credit(19_700)
+      const { familyId } = await ctx.stages.family.buyerFamily(ctx.accountId)
+      expect(await failure(ctx.service.create(ctx.input(credit)))).toBeInstanceOf(
+        FamilyOrderValidationError,
+      )
+      await ctx.service.authorizeCourseCredit({
+        accountId: owner,
+        familyId,
+        sourcePaymentId: COURSE_PAYMENT_ID,
+        granteeAccountId: ctx.accountId,
+      })
+      // Pela ação interna: a lista do titular mostra a autorização; campo a mais é 422.
+      const call = (action: string, body: unknown) =>
+        handleFamilyOrderAction(
+          new Request(`http://funnel.test/api/internal/family-orders/${action}`, {
+            method: 'POST',
+            headers: { 'x-internal-token': TOKEN },
+            body: JSON.stringify(body),
+          }),
+          action,
+          { internalToken: TOKEN, orders: ctx.service, riders: NO_RIDERS },
+        )
+      const listed = await call('course-credit-authorizations', { accountId: owner })
+      expect(listed.status).toBe(200)
+      expect(listed.headers.get('cache-control')).toBe('private, no-store')
+      expect(await listed.json()).toMatchObject({
+        courses: [
+          {
+            paymentId: COURSE_PAYMENT_ID,
+            authorizations: [{ familyId, granteeAccountId: ctx.accountId }],
+          },
+        ],
+      })
+      expect(
+        (await call('course-credit-authorization-revoke', { accountId: owner, familyId, extra: 1 }))
+          .status,
+      ).toBe(422)
+      const command = ctx.input(credit)
+      const order = await ctx.service.create(command)
+      expect(order.appliedCreditCents).toBe(19_700)
+      expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
+      expect(ctx.logs).toContain('family_order.course_credit_authorized')
+      await ctx.service.revokeCourseCreditAuthorization({
+        accountId: owner,
+        familyId,
+        sourcePaymentId: COURSE_PAYMENT_ID,
+      })
+      const calls = ctx.payments.calls.length
+      expect((await ctx.service.create(command)).orderId).toBe(order.orderId)
+      expect(ctx.payments.calls).toHaveLength(calls)
+    })
+  })
+
+  test('FAM24 producer: only the factual monthly base offers pause; recurring library does not', async () => {
+    const { SubscriptionAggregate } = await import(
+      '../../../payments/src/domain/subscription/subscription.aggregate'
+    )
+    const { Money } = await import('../../../payments/src/domain/value-objects/money')
+    const { IdempotencyKey } = await import(
+      '../../../payments/src/domain/value-objects/idempotency-key'
+    )
+    const { isPausableSubscription } = await import(
+      '../../../payments/src/domain/subscription-pause/pause-reminder'
+    )
+    for (const [item, expected] of [
+      [MONTHLY_PLAN, true],
+      [{ ...ANNUAL_LIBRARY, monthly: true }, false],
+    ] as const) {
+      const ctx = setup([item])
+      const result = await ctx.create()
+      const detail = await ctx.store.detail(result.orderId)
+      const charge = ctx.payments.calls.find((call) => call.kind === 'subscription')
+      if (!charge || !detail) throw new Error('No recurring source produced')
+      expect(charge.metadata.familyId).toBe(detail.order.familyId)
+      expect(charge.metadata).not.toHaveProperty('offerId')
+      const sub = SubscriptionAggregate.create({
+        consumerId: 'financial-owner-fam24',
+        amount: Money.fromCents(charge.amountCents),
+        card: { brand: 'visa', last4: '4242' },
+        providerPlanId: 'plan-proof',
+        intervalMonths: 1,
+        idempotencyKey: IdempotencyKey.create(charge.idempotencyKey),
+        metadata: charge.metadata,
+      })
+      sub.registerProviderSubscription(randomUUID())
+      sub.activate()
+      expect(isPausableSubscription(sub)).toBe(expected)
+    }
+  })
+  /**
+   * Base MENSAL entregue e `extras` crianças extras coterminais (cada uma num pedido da mesma
+   * família) pagas e entregues. A extra termina onde a mensalidade de janeiro começa.
+   */
+  async function riderFamily(extras: number) {
+    const ctx = setup([MONTHLY_PLAN])
+    const base = await ctx.create()
+    now = new Date('2026-12-01T12:06:00.000Z')
+    expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+    expect((await ctx.status(base.orderId)).state).toBe('fulfilled')
+    const [baseOperation] = await operationsOf(base.orderId)
+    if (baseOperation?.receipt?.status !== 'completed') throw new Error('Base não entregue.')
+    const source = baseOperation.receipt.source
+    const orders = []
+    for (let index = 0; index < extras; index += 1) {
+      ctx.requote(
+        [MONTHLY_EXTRA],
+        () =>
+          cotermQuote({
+            licenseId: source.id,
+            licenseVersion: source.version,
+            periodStart: QUOTED_AT,
+            periodEnd: JANUARY.period.startsAt,
+          }).quote,
+      )
+      const order = await ctx.create()
+      const payment = ctx.payments.created.find((item) => item.orderId === order.orderId)
+      if (!payment) throw new Error('Cobrança da extra ausente.')
+      now = new Date(now.getTime() + 60_000)
+      expect(
+        await ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, now.toISOString())),
+      ).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      const componentId = order.components[0]?.componentId
+      if (!componentId) throw new Error('Extra sem componente.')
+      orders.push({ orderId: order.orderId, componentId })
+    }
+    const [baseCharge] = await db
+      .select()
+      .from(orderCharges)
+      .where(eq(orderCharges.orderId, base.orderId))
+    if (!baseCharge) throw new Error('Cobrança da base ausente.')
+    /** Valor que o Payments diz que as próximas cobranças levam. */
+    let current = baseCharge.amountCents
+    let mode: 'confirm' | 'requested' | 'conflict' = 'confirm'
+    let receiptAbandoned = false
+    const sent: { subscriptionId: string; key: string; amountCents: number; itemName: string }[] =
+      []
+    const riders = createRecurringRiders({
+      reviewReceipts: {
+        async read(subscriptionId, command) {
+          return {
+            request: { subscriptionId, command },
+            checkedAt: now.toISOString(),
+            validUntil: new Date(+now + 2000).toISOString(),
+            result: receiptAbandoned
+              ? {
+                  state: 'found',
+                  executionOutcome: 'NOT_SENT',
+                  receipt: {
+                    subscriptionId,
+                    key: command.key,
+                    previousCents: current,
+                    amountCents: command.amountCents,
+                    state: 'abandoned',
+                    requestedAt: now.toISOString(),
+                    resolvedAt: now.toISOString(),
+                    currentCents: current,
+                  },
+                }
+              : { state: 'missing' },
+          }
+        },
+      },
+      store: createRecurringRiderStore(db),
+      payments: {
+        async change(subscriptionId, command): Promise<RecurringAmountResult> {
+          sent.push({ subscriptionId, ...command })
+          if (mode === 'conflict') return { kind: 'conflict', message: 'Outra mudança na Efí.' }
+          const resolved = mode === 'confirm'
+          const receipt = {
+            subscriptionId,
+            key: command.key,
+            previousCents: current,
+            amountCents: command.amountCents,
+            state: resolved ? ('confirmed' as const) : ('requested' as const),
+            requestedAt: now.toISOString(),
+            resolvedAt: resolved ? now.toISOString() : null,
+            currentCents: resolved ? command.amountCents : current,
+          }
+          if (resolved) current = command.amountCents
+          return { kind: 'receipt', receipt }
+        },
+      },
+      family: ctx.stages.family,
+      clock: () => now,
+      log: () => {},
+    })
+    const rider = async (extra: { orderId: string; componentId: string }) => {
+      const [row] = await db
+        .select()
+        .from(recurringRiders)
+        .where(
+          and(
+            eq(recurringRiders.orderId, extra.orderId),
+            eq(recurringRiders.componentId, extra.componentId),
+          ),
+        )
+      if (!row) throw new Error('Extra sem linha na mensalidade.')
+      return row
+    }
+    const leave = (extra: { orderId: string; componentId: string }) =>
+      riders.leave({ accountId: ctx.accountId, familyId: ctx.stages.familyId, ...extra })
+    const later = (minutes: number) => {
+      now = new Date(now.getTime() + minutes * 60_000)
+    }
+    return {
+      ctx,
+      base,
+      baseCharge,
+      orders,
+      riders,
+      sent,
+      rider,
+      leave,
+      later,
+      reviewList: async () => {
+        const query = { limit: 100, after: null }
+        return riders.reviews(
+          query,
+          await syntheticRiderReviewAuthority('rider-reviews', query, () => now),
+        )
+      },
+      retry: async (body: { orderId: string; componentId: string; key: string }) =>
+        riders.retryReview(
+          body,
+          await syntheticRiderReviewAuthority('rider-review-retry', body, () => now),
+        ),
+      end: async (body: { orderId: string; componentId: string; key: string; note: string }) =>
+        riders.endReview(
+          body,
+          await syntheticRiderReviewAuthority('rider-review-end', body, () => now),
+        ),
+      allowAbandonedReceipt: () => {
+        receiptAbandoned = true
+      },
+      setMode: (value: typeof mode) => {
+        mode = value
+      },
+    }
+  }
+
+  for (const extraCount of [2, 3]) {
+    test(`FAM51: ${extraCount} extras mensais iniciais permitem retirar só uma e renovar as demais`, async () => {
+      const ctx = setup([MONTHLY_PLAN, ...Array.from({ length: extraCount }, () => MONTHLY_EXTRA)])
+      const order = await ctx.create()
+      now = new Date('2026-12-01T12:06:00.000Z')
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      const rows = await db
+        .select()
+        .from(recurringRiders)
+        .where(eq(recurringRiders.orderId, order.orderId))
+      expect(rows).toHaveLength(extraCount)
+      expect(
+        rows.every(
+          (row) =>
+            row.state === 'active' &&
+            row.monthlyCents === MONTHLY_EXTRA.cents &&
+            row.joinedAt?.toISOString() === PAID_AT,
+        ),
+      ).toBe(true)
+      const [removed] = rows
+      if (!removed) throw new Error('Extra inicial ausente.')
+      const sent: { amountCents: number; key: string }[] = []
+      const total = MONTHLY_PLAN.cents + extraCount * MONTHLY_EXTRA.cents
+      const riders = createRecurringRiders({
+        reviewReceipts: unusedRiderReviewReceipts,
+        store: createRecurringRiderStore(db),
+        family: ctx.stages.family,
+        clock: () => now,
+        log: () => {},
+        payments: {
+          async change(subscriptionId, command) {
+            sent.push(command)
+            return {
+              kind: 'receipt',
+              receipt: {
+                subscriptionId,
+                key: command.key,
+                previousCents: total,
+                amountCents: command.amountCents,
+                state: 'confirmed',
+                requestedAt: now.toISOString(),
+                resolvedAt: now.toISOString(),
+                currentCents: command.amountCents,
+              },
+            }
+          },
+        },
+      })
+      const input = { accountId: ctx.accountId, familyId: ctx.stages.familyId }
+      expect((await riders.list(input)).riders).toHaveLength(extraCount)
+      now = new Date('2026-12-02T12:06:00.000Z')
+      expect(
+        await riders.leave({ ...input, orderId: order.orderId, componentId: removed.componentId }),
+      ).toMatchObject({ state: 'leaving', coveredUntil: FIRST_PERIOD.endsAt })
+      expect(await riders.cycle()).toBe(1)
+      expect(sent[0]?.amountCents).toBe(MONTHLY_PLAN.cents + (extraCount - 1) * MONTHLY_EXTRA.cents)
+      const after = await db
+        .select()
+        .from(recurringRiders)
+        .where(eq(recurringRiders.orderId, order.orderId))
+      expect(after.find((item) => item.componentId === removed.componentId)?.state).toBe('ended')
+      expect(after.filter((item) => item.state === 'active')).toHaveLength(extraCount - 1)
+      // O pedido pago mantém seu período; o próximo ciclo só renova base e extras ainda dentro.
+      const { subscriptionId } = ctx.payments.subscription()
+      now = new Date('2027-01-01T12:07:00.000Z')
+      const cycle = verifiedPeriod(FIRST_PERIOD.endsAt, '2027-02-01T12:05:00.000Z')
+      const paymentId = randomUUID()
+      expect(
+        await ctx.webhook(
+          paymentEvents.renewalPaid(paymentId, subscriptionId, '2027-01-01T12:06:00.000Z', cycle),
+        ),
+      ).toBe(200)
+      await ctx.cycle()
+      const operations = await operationsOf(order.orderId)
+      expect(operations.filter((item) => item.componentId === removed.componentId)).toHaveLength(1)
+      expect(operations.find((item) => item.componentId === removed.componentId)?.period).toEqual(
+        FIRST_PERIOD,
+      )
+      for (const active of after.filter((item) => item.state === 'active'))
+        expect(
+          operations
+            .filter((item) => item.componentId === active.componentId)
+            .map((item) => item.generation),
+        ).toEqual([1, 2])
+      expect(operations.filter((item) => item.generation === 2)).toHaveLength(extraCount)
+    })
+  }
+
+  test('FAM51: extra coterminal soma ao valor original que já incluía duas extras iniciais', async () => {
+    const ctx = setup([MONTHLY_PLAN, MONTHLY_EXTRA, MONTHLY_EXTRA])
+    const original = await ctx.create()
+    now = new Date('2026-12-01T12:06:00.000Z')
+    expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+    const [baseOperation] = await operationsOf(original.orderId)
+    const base = (await ctx.status(original.orderId)).components.find(
+      (item) => item.description === MONTHLY_PLAN.description,
+    )
+    const delivered = (await operationsOf(original.orderId)).find(
+      (item) => item.componentId === base?.componentId,
+    )
+    if (!baseOperation || delivered?.receipt?.status !== 'completed')
+      throw new Error('Base não entregue.')
+    const source = delivered.receipt.source
+    ctx.requote(
+      [MONTHLY_EXTRA],
+      () =>
+        cotermQuote({
+          licenseId: source.id,
+          licenseVersion: source.version,
+          periodStart: QUOTED_AT,
+          periodEnd: FIRST_PERIOD.endsAt,
+        }).quote,
+    )
+    const extra = await ctx.create()
+    const payment = ctx.payments.created.find((item) => item.orderId === extra.orderId)
+    if (!payment) throw new Error('Cobrança da extra ausente.')
+    now = new Date('2026-12-01T12:10:00.000Z')
+    expect(await ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, now.toISOString()))).toBe(
+      200,
+    )
+    const sent: { amountCents: number }[] = []
+    let confirmed = false
+    const riders = createRecurringRiders({
+      reviewReceipts: unusedRiderReviewReceipts,
+      store: createRecurringRiderStore(db),
+      family: ctx.stages.family,
+      clock: () => now,
+      log: () => {},
+      payments: {
+        async change(subscriptionId, command) {
+          sent.push(command)
+          if (!confirmed)
+            return { kind: 'conflict', message: 'Conferir o valor atual antes de repetir.' }
+          return {
+            kind: 'receipt',
+            receipt: {
+              subscriptionId,
+              key: command.key,
+              previousCents: MONTHLY_PLAN.cents + 2 * MONTHLY_EXTRA.cents,
+              amountCents: command.amountCents,
+              state: 'confirmed',
+              requestedAt: now.toISOString(),
+              resolvedAt: now.toISOString(),
+              currentCents: command.amountCents,
+            },
+          }
+        },
+      },
+    })
+    expect(await riders.cycle()).toBe(1)
+    expect(sent[0]?.amountCents).toBe(MONTHLY_PLAN.cents + 3 * MONTHLY_EXTRA.cents)
+    const componentId = extra.components[0]?.componentId
+    if (!componentId) throw new Error('Componente extra ausente')
+    const command = {
+      orderId: extra.orderId,
+      componentId,
+      key: recurringRiderKey(extra.orderId, componentId, 'join', 0),
+    }
+    confirmed = true
+    expect(
+      await riders.retryReview(
+        command,
+        await syntheticRiderReviewAuthority('rider-review-retry', command, () => now),
+      ),
+    ).toMatchObject({ state: 'joining' })
+    expect(await riders.cycle()).toBe(1)
+    expect(sent).toHaveLength(2)
+    expect(sent[1]).toEqual(sent[0])
+    const listed = await riders.list({ accountId: ctx.accountId, familyId: ctx.stages.familyId })
+    expect(listed.riders).toHaveLength(3)
+    expect(listed.riders.every((item) => item.state === 'active')).toBe(true)
+  })
+
+  test('proposta Família: a equipe confere de novo ou encerra a extra em conferência', async () => {
+    const family = await riderFamily(1),
+      [first] = family.orders
+    if (!first) throw new Error('Extra ausente')
+    family.setMode('conflict')
+    await family.riders.cycle()
+    const initial = await family.rider(first),
+      key = recurringRiderKey(first.orderId, first.componentId, 'join', 0)
+    expect(initial).toMatchObject({ state: 'review', pendingChange: { key } })
+    const page = await family.reviewList()
+    expect(page.items).toContainEqual(expect.objectContaining({ ...first, key, direction: 'join' }))
+    expect(FamilyRiderReviewListSchema.safeParse(page).success).toBe(true)
+    expect(await failure(family.retry({ ...first, key: 'old-key' }))).toBeInstanceOf(
+      FamilyOrderConflictError,
+    )
+    expect(
+      await failure(family.retry({ orderId: randomUUID(), componentId: randomUUID(), key })),
+    ).toBeInstanceOf(FamilyOrderNotFoundError)
+    family.setMode('confirm')
+    family.later(10)
+    const before = family.sent.length
+    expect(await family.retry({ ...first, key })).toMatchObject({ state: 'joining' })
+    expect(family.sent).toHaveLength(before)
+    await family.riders.cycle()
+    expect(await family.rider(first)).toMatchObject({ state: 'active' })
+    expect(family.sent.at(-1)).toMatchObject({
+      key,
+      amountCents: initial.pendingChange?.amountCents,
+      itemName: initial.pendingChange?.itemName,
+    })
+    expect(await family.retry({ ...first, key })).toMatchObject({ state: 'active' })
+    await family.leave(first)
+    family.setMode('conflict')
+    family.later(10)
+    await family.riders.cycle()
+    const leaveKey = recurringRiderKey(first.orderId, first.componentId, 'leave', 1)
+    expect(
+      await failure(
+        family.end({ ...first, key: leaveKey, note: 'A família pediu para encerrar.' }),
+      ),
+    ).toBeInstanceOf(FamilyOrderConflictError)
+    family.setMode('confirm')
+    family.later(10)
+    expect(await family.retry({ ...first, key: leaveKey })).toMatchObject({ state: 'leaving' })
+    await family.riders.cycle()
+    expect(await family.rider(first)).toMatchObject({ state: 'ended' })
+    const other = await riderFamily(1),
+      [second] = other.orders
+    if (!second) throw new Error('Segunda extra ausente')
+    other.setMode('conflict')
+    await other.riders.cycle()
+    const body = {
+      ...second,
+      key: recurringRiderKey(second.orderId, second.componentId, 'join', 0),
+      note: 'Fonte financeira comprovou abandono sem execução.',
+    }
+    const paidBefore = await operationsOf(second.orderId)
+    expect(paidBefore.length).toBeGreaterThan(0)
+    expect(await failure(other.end(body))).toBeInstanceOf(FamilyOrderConflictError)
+    expect(await other.rider(second)).toMatchObject({ state: 'review', joinedAt: null })
+    other.allowAbandonedReceipt()
+    expect(await other.end(body)).toMatchObject({ state: 'ended' })
+    expect(await other.end(body)).toMatchObject({ state: 'ended' })
+    expect(await operationsOf(second.orderId)).toEqual(paidBefore)
+  }, 90000)
+
+  test('proposta Família: base encerrada também termina a extra em conferência', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    family.setMode('conflict')
+    await family.riders.cycle()
+    expect(await family.rider(extra)).toMatchObject({ state: 'review' })
+    const subscriptionId = family.baseCharge.subscriptionId
+    if (!subscriptionId) throw new Error('Base sem assinatura.')
+    expect(
+      await family.ctx.webhook(paymentEvents.subscriptionCanceled(subscriptionId, 'CUSTOMER')),
+    ).toBe(200)
+    expect(await family.rider(extra)).toMatchObject({ state: 'ended' })
+    expect((await family.reviewList()).items).toEqual([])
+  }, 90_000)
+
+  test('FAM44: histórico encerrado não esconde a extra vigente e período pago continua visível', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    const active = await family.rider(extra)
+    // Native historical projections without any remaining paid fulfillment.
+    await db.insert(recurringRiders).values(
+      Array.from({ length: 50 }, (_, index) => ({
+        ...active,
+        orderId: randomUUID(),
+        componentId: randomUUID(),
+        state: 'ended' as const,
+        leftAt: new Date('2026-11-01T00:00:00.000Z'),
+        createdAt: new Date(Date.parse('2026-10-01T00:00:00.000Z') + index),
+      })),
+    )
+    const input = { accountId: family.ctx.accountId, familyId: family.ctx.stages.familyId }
+    expect((await family.riders.list(input)).riders.map((row) => row.componentId)).toEqual([
+      extra.componentId,
+    ])
+    await db
+      .update(recurringRiders)
+      .set({ state: 'ended', leftAt: now })
+      .where(
+        and(
+          eq(recurringRiders.orderId, extra.orderId),
+          eq(recurringRiders.componentId, extra.componentId),
+        ),
+      )
+    const [paid] = (await family.riders.list(input)).riders
+    expect(paid).toMatchObject({
+      componentId: extra.componentId,
+      state: 'ended',
+      coveredUntil: JANUARY.period.startsAt,
+    })
+    // An inconsistent native inventory is unavailable, never a plausible truncated list.
+    await db
+      .update(recurringRiders)
+      .set({ state: 'active', leftAt: null })
+      .where(
+        and(
+          eq(recurringRiders.familyId, family.ctx.stages.familyId),
+          sql`${recurringRiders.componentId} <> ${extra.componentId}`,
+        ),
+      )
+    expect(await failure(family.riders.list(input))).toBeInstanceOf(
+      FamilyOrderInventoryUnavailableError,
+    )
+  })
+
+  test('FAM43: o COMMIT respeita a janela menor da fonte Auth e reverte a retirada', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    family.ctx.stages.family.buyerFamily = async () => {
+      const until = performance.now() + 1_000
+      return {
+        familyId: family.ctx.stages.familyId,
+        assertCurrent() {
+          if (performance.now() >= until)
+            throw new OrderDependencyUnavailableError('P1-02', 'Vínculo terminou.')
+        },
+        remainingMs: () => Math.max(0, until - performance.now()),
+      }
+    }
+    // Only this disposable database: delay the actual COMMIT past the shorter source window.
+    await client.unsafe(
+      `create function funil.fam43_commit_delay() returns trigger language plpgsql as $$ begin perform pg_sleep(1.1); return NEW; end $$`,
+    )
+    await client.unsafe(
+      `create constraint trigger fam43_commit_delay after update on funil.recurring_riders deferrable initially deferred for each row execute function funil.fam43_commit_delay()`,
+    )
+    try {
+      expect(await failure(family.leave(extra))).toBeInstanceOf(OrderDependencyUnavailableError)
+      const row = await family.rider(extra)
+      expect(row.state).toBe('active')
+      expect(row.leaveRequestedAt).toBeNull()
+    } finally {
+      await client.unsafe(`drop trigger fam43_commit_delay on funil.recurring_riders`)
+      await client.unsafe(`drop function funil.fam43_commit_delay()`)
+    }
+  })
+
+  test('FAM43: autoridade expirada durante a trava da família não retira a extra', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    let current = true
+    family.ctx.stages.family.buyerFamily = async () => ({
+      familyId: family.ctx.stages.familyId,
+      remainingMs: () => 2_000,
+      assertCurrent() {
+        if (!current) throw new OrderDependencyUnavailableError('P1-02', 'Autoridade encerrada.')
+      },
+    })
+    const held = Promise.withResolvers<number>()
+    const release = Promise.withResolvers<void>()
+    const blocker = client.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(hashtextextended(${`family-order:${family.ctx.stages.familyId}`},0))`
+      const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+      if (!row) throw new Error('PID ausente.')
+      held.resolve(row.pid)
+      await release.promise
+    })
+    const pid = await held.promise
+    const leaving = failure(family.leave(extra))
+    try {
+      let blocked = false
+      const deadline = performance.now() + 1_500
+      while (!blocked && performance.now() < deadline) {
+        const [row] = await client<
+          { blocked: boolean }[]
+        >`select exists(select 1 from pg_locks where locktype='advisory' and not granted and ${pid}::integer = any(pg_blocking_pids(pid))) as blocked`
+        blocked = row?.blocked === true
+        if (!blocked) await new Promise<void>((resolve) => setImmediate(resolve))
+      }
+      expect(blocked).toBe(true)
+      current = false
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    const error = await leaving
+    expect(error).toBeInstanceOf(OrderDependencyUnavailableError)
+    const row = await family.rider(extra)
+    expect(row.state).toBe('active')
+    expect(row.leaveRequestedAt).toBeNull()
+  })
+
+  test('proposta Família: a extra entra na mensalidade, renova com a base e sai mantendo o pago', async () => {
+    const family = await riderFamily(2)
+    const { ctx, base, baseCharge, riders, sent, rider, later } = family
+    const [first, second] = family.orders
+    if (!first || !second) throw new Error('Extras ausentes.')
+    const firstRow = await rider(first)
+    expect(firstRow).toMatchObject({
+      state: 'joining',
+      baseOrderId: base.orderId,
+      baseChargeId: baseCharge.id,
+      monthlyCents: MONTHLY_EXTRA.cents,
+      joinedAt: null,
+    })
+    expect((await rider(second)).state).toBe('joining')
+
+    // Efí ainda sem o valor novo: só a primeira extra pede; a segunda espera a vez.
+    family.setMode('requested')
+    expect(await riders.cycle()).toBe(2)
+    const plan = baseCharge.amountCents
+    expect(sent).toEqual([
+      {
+        subscriptionId: baseCharge.subscriptionId as string,
+        key: `rider:${first.orderId}:${first.componentId}:join:0`,
+        amountCents: plan + MONTHLY_EXTRA.cents,
+        itemName: recurringItemName(1),
+      },
+    ])
+    expect((await rider(first)).pendingChange?.key).toBe(sent[0]?.key)
+    expect((await rider(second)).pendingChange).toBeNull()
+
+    // Confirmada pela mesma chave; a segunda soma sobre a primeira.
+    family.setMode('confirm')
+    later(6)
+    await riders.cycle()
+    const joinKey = sent[0]?.key as string
+    expect(sent.slice(1).map((item) => [item.key, item.amountCents, item.itemName])).toEqual([
+      [joinKey, plan + MONTHLY_EXTRA.cents, recurringItemName(1)],
+      [
+        `rider:${second.orderId}:${second.componentId}:join:0`,
+        plan + 2 * MONTHLY_EXTRA.cents,
+        recurringItemName(2),
+      ],
+    ])
+    const listed = await riders.list({ accountId: ctx.accountId, familyId: ctx.stages.familyId })
+    expect(listed.riders.map((item) => [item.orderId, item.state, item.coveredUntil])).toEqual([
+      [first.orderId, 'active', JANUARY.period.startsAt],
+      [second.orderId, 'active', JANUARY.period.startsAt],
+    ])
+    expect(listed.riders.every((item) => item.joinedAt === now.toISOString())).toBe(true)
+
+    // Janeiro pago com as duas na mensalidade: a base e cada extra ganham a geração do ciclo.
+    const { subscriptionId } = ctx.payments.subscription()
+    now = new Date('2027-01-01T12:03:00.000Z')
+    const january = randomUUID()
+    expect(
+      await ctx.webhook(
+        paymentEvents.renewalPaid(january, subscriptionId, '2027-01-01T12:02:00.000Z', JANUARY),
+      ),
+    ).toBe(200)
+    await ctx.cycle()
+    expect(await generations(base.orderId)).toEqual(['1:completed', '2:completed'])
+    for (const extra of family.orders) {
+      expect(await generations(extra.orderId)).toEqual(['1:completed', '2:completed'])
+      const renewal = (await operationsOf(extra.orderId)).find((item) => item.generation === 2)
+      expect(renewal).toMatchObject({ cyclePaymentId: january, period: JANUARY.period })
+      const command = ctx.members.commands.find(
+        (item) => item.orderId === extra.orderId && item.generation === 2,
+      )
+      expect(command).toMatchObject({ fundedAt: JANUARY.period.startsAt, period: JANUARY.period })
+      expect(command?.component).toMatchObject({
+        netCents: MONTHLY_EXTRA.cents,
+        discountCents: 0,
+        duration: { endsAt: JANUARY.period.endsAt, parentContractVersion: 2 },
+        delivery: { parent: { kind: 'existing_family_license', expectedLicenseVersion: 2 } },
+      })
+    }
+
+    // Retirar a primeira: o valor baixa; o período pago (até fevereiro) continua.
+    later(1)
+    expect(await family.leave(first)).toMatchObject({
+      state: 'leaving',
+      coveredUntil: JANUARY.period.endsAt,
+    })
+    later(1)
+    await riders.cycle()
+    expect(sent.at(-1)).toMatchObject({
+      key: `rider:${first.orderId}:${first.componentId}:leave:1`,
+      amountCents: plan + MONTHLY_EXTRA.cents,
+      itemName: recurringItemName(1),
+    })
+    expect(await rider(first)).toMatchObject({ state: 'ended', leftAt: now })
+
+    // Fevereiro pago depois da saída: só a extra que ficou renova.
+    now = new Date('2027-02-01T12:03:00.000Z')
+    expect(
+      await ctx.webhook(
+        paymentEvents.renewalPaid(
+          randomUUID(),
+          subscriptionId,
+          '2027-02-01T12:02:00.000Z',
+          FEBRUARY,
+        ),
+      ),
+    ).toBe(200)
+    await ctx.cycle()
+    expect(await generations(first.orderId)).toEqual(['1:completed', '2:completed'])
+    expect(await generations(second.orderId)).toEqual(['1:completed', '2:completed', '3:completed'])
+
+    // A família cancela a mensalidade: a extra que ficou não renova nem muda valor.
+    later(5)
+    expect(await ctx.webhook(paymentEvents.subscriptionCanceled(subscriptionId, 'CUSTOMER'))).toBe(
+      200,
+    )
+    expect(await rider(second)).toMatchObject({
+      state: 'ended',
+      note: 'A assinatura da base não está mais ativa.',
+    })
+    const calls = sent.length
+    later(60)
+    expect(await riders.cycle()).toBe(0)
+    expect(sent).toHaveLength(calls)
+  }, 90_000)
+
+  test('proposta Família: base renovada antes de a extra entrar encerra a extra; retirar antes não muda a mensalidade', async () => {
+    const family = await riderFamily(2)
+    const { ctx, riders, sent, rider } = family
+    const [first, second] = family.orders
+    if (!first || !second) throw new Error('Extras ausentes.')
+
+    // Ainda fora da mensalidade e sem mudança pedida: só não entra.
+    expect(await family.leave(second)).toMatchObject({ state: 'ended', leftAt: now.toISOString() })
+
+    // A base renovou antes do pedido de valor novo: a extra termina com o período pago.
+    const { subscriptionId } = ctx.payments.subscription()
+    now = new Date('2027-01-01T12:03:00.000Z')
+    expect(
+      await ctx.webhook(
+        paymentEvents.renewalPaid(
+          randomUUID(),
+          subscriptionId,
+          '2027-01-01T12:02:00.000Z',
+          JANUARY,
+        ),
+      ),
+    ).toBe(200)
+    await ctx.cycle()
+    expect(await riders.cycle()).toBe(1)
+    expect(sent).toEqual([])
+    expect(await rider(first)).toMatchObject({ state: 'ended', joinedAt: null })
+    expect((await rider(first)).note).toContain('renovou antes')
+    expect(await generations(first.orderId)).toEqual(['1:completed'])
+
+    // Em conferência, a família não retira sozinha.
+    await db
+      .update(recurringRiders)
+      .set({ state: 'review', leftAt: null })
+      .where(
+        and(
+          eq(recurringRiders.orderId, first.orderId),
+          eq(recurringRiders.componentId, first.componentId),
+        ),
+      )
+    expect(await failure(family.leave(first))).toBeInstanceOf(FamilyOrderConflictError)
+    // De outra família, a extra não existe.
+    expect(
+      await failure(riders.leave({ accountId: ctx.accountId, familyId: randomUUID(), ...first })),
+    ).toBeInstanceOf(Error)
+  }, 90_000)
 })

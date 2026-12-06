@@ -22,6 +22,7 @@ import {
   subscriptionRecoveryCases,
   subscriptions,
 } from './schema'
+import { assertRefundProjectionValid, settledRefundsSql } from './settled-refunds.sql'
 
 const SP = 'America/Sao_Paulo'
 const DAY = 86_400_000
@@ -212,11 +213,18 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
           group by 1, 2 order by families desc`),
       prepaid.length === 0
         ? Promise.resolve([])
-        : this.db.execute<{ offerId: string; families: number; monthly: string }>(sql`
+        : this.db.execute<{
+            offerId: string
+            families: number
+            monthly: string
+            invalid: boolean
+          }>(sql`
           select p.metadata->>'offerId' as "offerId",
             count(distinct lower(p.customer->>'email'))::int as families,
-            (coalesce(sum(p.amount_in_cents), 0) / 12)::bigint as monthly
-          from ${payments} p
+            -- Aproximação líquida de caixa por mês; não é reconhecimento contábil ou direito.
+            (coalesce(sum(p.amount_in_cents-refunds.settled), 0) / 12)::bigint as monthly,
+            coalesce(bool_or(not refunds.valid),false) as invalid
+          from ${payments} p cross join lateral ${settledRefundsSql(sql.raw('p'))} refunds
           where p.subscription_id is null and p.status = 'PAID' and p.paid_at >= ${yearAgo}
             and p.metadata->>'offerId' in (${textList(prepaid)}) and ${paymentIsReal}
           group by 1`),
@@ -247,18 +255,17 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
               and ${subscriptionIsReal}
           ) as exits
           group by 1, 2`),
-      this.db.execute<{ failed: number; expired: number; refunded: number }>(sql`
+      this.db.execute<{ failed: number; expired: number; refunded: number; invalid: boolean }>(sql`
           select
             count(*) filter (where p.status = 'FAILED' and p.created_at between ${from} and ${to})::int as failed,
             count(*) filter (where p.status = 'EXPIRED' and p.created_at between ${from} and ${to})::int as expired,
-            count(*) filter (
-              where p.status = 'REFUNDED' and coalesce(
-                case when p.metadata->>'refundedAt' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T'
-                  then (p.metadata->>'refundedAt')::timestamptz end,
-                p.updated_at) between ${from} and ${to}
-            )::int as refunded
-          from ${payments} p
-          where (p.created_at >= ${from} or p.status = 'REFUNDED') and ${paymentIsReal}`),
+            count(*) filter (where exists (
+              select 1 from jsonb_to_recordset(refunds.events) as event(amount bigint,at timestamptz)
+              where event.at between ${from} and ${to}
+            ))::int as refunded,
+            coalesce(bool_or(not refunds.valid),false) as invalid
+          from ${payments} p cross join lateral ${settledRefundsSql(sql.raw('p'))} refunds
+          where (p.created_at >= ${from} or p.status = 'REFUNDED' or p.metadata?'partialRefunds') and ${paymentIsReal}`),
       this.db.execute<{ count: number }>(sql`
           select count(*)::int as count
           from ${subscriptionRecoveryCases} rc join ${subscriptions} s on s.id = rc.subscription_id
@@ -328,6 +335,8 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
     }
     const byCohort = new Map([...cohortRows].map((row) => [String(row.month), row]))
     const charges = [...chargeRows][0]
+    assertRefundProjectionValid(charges?.invalid)
+    for (const row of prepaidRows) assertRefundProjectionValid(row.invalid)
 
     return {
       window: { from: input.from.toISOString(), to: input.to.toISOString() },

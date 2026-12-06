@@ -5,11 +5,11 @@ import {
   type KidsJourneyStaffPreview,
 } from '@sistemazero/core/journey'
 import { pensaKidsJourney } from './pensa-fixtures'
+import { aiJson, aiSuccess } from './support/ai-service'
 
 mock.module('server-only', () => ({}))
 
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
-process.env.OPENROUTER_API_KEY ??= 'test-openrouter-key'
 
 const { createStudioZappyRoutes } = await import('../src/routes/studio-zappy')
 const {
@@ -104,27 +104,23 @@ describe('adendo Pro — seleção e intenção atravessam cliente, rota e respo
       const file = prompt.project.code.find(
         (entry: { excerpt: { startLine: number } }) => entry.excerpt.startLine > 1,
       )
-      return Response.json({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                text: 'Observe como a posição é atualizada neste trecho.',
-                scope: 'error',
-                blockReferences: [],
-                lessonReferences: [],
-                suggestions: [],
-                fileReferences: [
-                  { path, startLine: 301, endLine: 301, excerptId: file.excerpt.id },
-                  { path, startLine: 1, endLine: 1, excerptId: file.excerpt.id },
-                  { path, startLine: 301, endLine: 301, excerptId: 'forged' },
-                  { path: 'invented.ts', startLine: 1, endLine: 1, excerptId: null },
-                ],
-              }),
-            },
-          },
-        ],
-      })
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Observe como a posição é atualizada neste trecho.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+            fileReferences: [
+              { path, startLine: 301, endLine: 301, excerptId: file.excerpt.id },
+              { path, startLine: 1, endLine: 1, excerptId: file.excerpt.id },
+              { path, startLine: 301, endLine: 301, excerptId: 'forged' },
+              { path: 'invented.ts', startLine: 1, endLine: 1, excerptId: null },
+            ],
+          }),
+        ),
+      )
     }) as typeof fetch
     try {
       const routes = createStudioZappyRoutes({
@@ -1791,22 +1787,18 @@ describe('review: o contexto do projeto atravessa a borda da rota', () => {
     globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? '{}')) as { messages?: { content: string }[] }
       userPrompt = body.messages?.[1]?.content ?? ''
-      return Response.json({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                text: 'Confira o tipo no arquivo indicado.',
-                scope: 'error',
-                blockReferences: [],
-                lessonReferences: [],
-                suggestions: [],
-                fileReferences: [{ path: 'src/main.ts', startLine: 1, endLine: 1 }],
-              }),
-            },
-          },
-        ],
-      })
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Confira o tipo no arquivo indicado.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+            fileReferences: [{ path: 'src/main.ts', startLine: 1, endLine: 1 }],
+          }),
+        ),
+      )
     }) as typeof fetch
     try {
       const routes = createStudioZappyRoutes({
@@ -1873,23 +1865,16 @@ describe('review: o contexto do projeto atravessa a borda da rota', () => {
     globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? '{}')) as { messages?: { content: string }[] }
       userPrompt = body.messages?.[1]?.content ?? ''
-      return new Response(
-        JSON.stringify({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  text: 'Vamos conferir juntos.',
-                  scope: 'error',
-                  blockReferences: [],
-                  lessonReferences: [],
-                  suggestions: [],
-                }),
-              },
-            },
-          ],
-        }),
-        { status: 200 },
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Vamos conferir juntos.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+          }),
+        ),
       )
     }) as typeof fetch
 
@@ -1952,23 +1937,16 @@ describe('lote 5 da missão (seção 15): as abas Investigar e Desempenho chegam
       const body = JSON.parse(String(init?.body ?? '{}')) as { messages?: { content: string }[] }
       systemPrompt = body.messages?.[0]?.content ?? ''
       userPrompt = body.messages?.[1]?.content ?? ''
-      return new Response(
-        JSON.stringify({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  text: 'Vamos conferir juntos.',
-                  scope: 'error',
-                  blockReferences: [],
-                  lessonReferences: [],
-                  suggestions: [],
-                }),
-              },
-            },
-          ],
-        }),
-        { status: 200 },
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Vamos conferir juntos.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+          }),
+        ),
       )
     }) as typeof fetch
 
@@ -2041,23 +2019,16 @@ describe('lote 5 da missão (seção 15): as abas Investigar e Desempenho chegam
       const body = JSON.parse(String(init?.body ?? '{}')) as { messages?: { content: string }[] }
       systemPrompt = body.messages?.[0]?.content ?? ''
       userPrompt = body.messages?.[1]?.content ?? ''
-      return new Response(
-        JSON.stringify({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({
-                  text: 'Vamos conferir juntos.',
-                  scope: 'error',
-                  blockReferences: [],
-                  lessonReferences: [],
-                  suggestions: [],
-                }),
-              },
-            },
-          ],
-        }),
-        { status: 200 },
+      return aiJson(
+        aiSuccess(
+          JSON.stringify({
+            text: 'Vamos conferir juntos.',
+            scope: 'error',
+            blockReferences: [],
+            lessonReferences: [],
+            suggestions: [],
+          }),
+        ),
       )
     }) as typeof fetch
     try {

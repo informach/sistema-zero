@@ -7,6 +7,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { parentsLessonIssues } from '@sistemazero/core/course/learner'
+import { REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { buildApp, grantAllKidsCourses, grantLifetime, seedSampleCourse } from '../helpers'
 
@@ -17,7 +18,12 @@ const NOW = new Date('2026-11-14T17:00:00.000Z')
 const ACCOUNT = '77777777-7777-7777-7777-777777777777'
 const CHILD = '88888888-8888-8888-8888-888888888888'
 
-const parentHeaders = { 'x-auth-user-id': ACCOUNT }
+// Autoridade sintética explícita do buildApp; o probe separado qualifica Auth/PG reais.
+const parentHeaders = {
+  'x-auth-user-id': ACCOUNT,
+  [REGULAR_SESSION_HEADER]: randomUUID(),
+  [SESSION_EXPIRATION_HEADER]: new Date(NOW.getTime() + 60000).toISOString(),
+}
 const childHeaders = { 'x-auth-user-id': CHILD, 'x-auth-account-id': ACCOUNT }
 
 const request = (

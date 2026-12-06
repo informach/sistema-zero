@@ -575,7 +575,7 @@ describe('presente adulto: conversões', () => {
       {
         getPayment: async () => payment,
         getSubscriptionCreatedAt: async () => null,
-        listPaidOfferIds: async () => [],
+        readPaidHistory: async () => ({ offerIds: [], hasFamilyBase: false }),
       },
       {
         getOfferById: async () => ({

@@ -6,7 +6,8 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
-import { getAvatarReadonly, getLesson, getMyCourse } from '@/server/members'
+import { courseReads } from '@/server/course-reads'
+import { getAvatarReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 import { LessonPlayer } from './lesson-player-client'
 
@@ -58,9 +59,8 @@ export default async function LessonPage({
   params: Promise<{ slug: string; lessonId: string }>
 }) {
   const { slug, lessonId } = await params
-  const [courseRes, lessonRes, session] = await Promise.all([
-    getMyCourse(slug),
-    getLesson(slug, lessonId),
+  const [{ course: courseRes, lesson: lessonRes }, session] = await Promise.all([
+    courseReads.lesson(slug, lessonId),
     getSession(),
   ])
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
@@ -121,14 +121,19 @@ export default async function LessonPage({
 
   return (
     <LessonPlayer
-      key={`${session?.id ?? 'anonymous'}:${lesson.id}`}
+      key={`${session?.id ?? 'anonymous'}:${session?.regularSessionId ?? 'no-session'}:${lesson.id}`}
       course={course}
       lesson={lesson}
       nextLessonHref={nextLessonHref}
       viewerWatermark={session?.email ?? null}
       viewerId={session?.id ?? null}
+      viewerSessionId={session?.regularSessionId ?? null}
       lessonDraftsEnabled={
-        getEnv().LESSON_DRAFTS_ENABLED && session?.act?.mode !== 'readonly' && Boolean(session?.id)
+        getEnv().LESSON_DRAFTS_ENABLED &&
+        !session?.act &&
+        !session?.kids &&
+        !session?.activeProfile &&
+        Boolean(session?.regularSessionId)
       }
       creationSharingEnabled={Boolean(session?.id) && session?.act?.mode !== 'readonly'}
       viewer={{

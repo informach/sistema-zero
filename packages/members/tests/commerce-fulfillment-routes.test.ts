@@ -1,8 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import {
+  canonicalEarlyExitAcceptance,
+  canonicalEarlyExitIntentSource,
+  EarlyExitAcceptanceRecordSchema,
+} from '@sistemazero/core/commerce/family-order'
 import { createLogger } from '@sistemazero/core/logging'
+import { sha256Hex } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import { FulfillPurchasedComponentsService } from '../src/application/commerce/fulfill-purchased-components.service'
+import type { EarlyExitIntentReader } from '../src/domain/commerce/accepted-early-exit'
 import { buildErrorResponse } from '../src/interfaces/http/error-handler'
 import { commerceFulfillmentRoutes } from '../src/interfaces/http/routes/commerce-fulfillment.routes'
 
@@ -10,9 +17,14 @@ const TOKEN = 'commercial-delivery-only-test-token-0123456789'
 const GENERAL_TOKEN = 'members-generic-test-token-0123456789'
 const logger = createLogger({ level: 'error' })
 
-function app(calls: unknown[], token: string | null = TOKEN) {
+function app(
+  calls: unknown[],
+  token: string | null = TOKEN,
+  earlyExitIntents?: EarlyExitIntentReader,
+) {
   const service = new FulfillPurchasedComponentsService({
     clock: () => new Date(),
+    earlyExitIntents,
     // Dublê só desta borda HTTP; a autoridade SQL/HTTP integrada tem bateria própria.
     authority: {
       async checkoutScope() {
@@ -39,6 +51,12 @@ function app(calls: unknown[], token: string | null = TOKEN) {
       endSubscription: async (body) => {
         calls.push(body)
         return { status: 'not_delivered' as const, operationId: body.operationId }
+      },
+      endLicenseEarly: async (body, _now, accepted) => {
+        if (!accepted) throw new Error('Saída sem prova aceita.')
+        accepted.assertCommand(body)
+        calls.push(body)
+        return { status: 'not_active' as const, operationId: body.operationId, reason: 'teste' }
       },
       selectProfiles: async (body) => {
         calls.push(body)
@@ -89,7 +107,12 @@ describe('P1-05: rotas internas da entrega', () => {
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel', authorization: 'Bearer forged' },
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel', 'x-auth-user-id': randomUUID() },
     ]
-    for (const path of ['fulfillments', 'profile-selections', 'subscription-ends']) {
+    for (const path of [
+      'fulfillments',
+      'profile-selections',
+      'subscription-ends',
+      'license-early-ends',
+    ]) {
       for (const headers of rejectedHeaders)
         expect((await post(app(calls), headers, path)).status).toBe(401)
       for (const provided of [TOKEN, GENERAL_TOKEN]) {
@@ -105,6 +128,95 @@ describe('P1-05: rotas internas da entrega', () => {
         expect(absent.headers.get('cache-control')).toBe('private, no-store')
       }
     }
+    expect(calls).toHaveLength(1)
+  })
+
+  test('saída antecipada: só o funil, com o comando estrito', async () => {
+    const calls: unknown[] = []
+    const at = Date.now()
+    const command = {
+      operationId: randomUUID(),
+      orderId: randomUUID(),
+      componentId: randomUUID(),
+      endsAt: new Date(at).toISOString(),
+    }
+    // Fonte sintética apenas desta borda; aceite durável e dinheiro têm provas SQL próprias.
+    const raw = EarlyExitAcceptanceRecordSchema.parse({
+      kind: 'family_early_exit_acceptance_v2',
+      command: {
+        operationId: command.operationId,
+        orderId: command.orderId,
+        componentId: command.componentId,
+        reason: 'Saída sintética para conferir a borda HTTP.',
+      },
+      familyId: randomUUID(),
+      endsAt: command.endsAt,
+      acceptedAt: command.endsAt,
+      basis: {
+        sourceId: randomUUID(),
+        sourceVersion: 1,
+        fulfillmentOperationId: randomUUID(),
+        componentHash: 'a'.repeat(64),
+        period: {
+          startsAt: new Date(at - 86_400_000).toISOString(),
+          endsAt: new Date(at + 86_400_000).toISOString(),
+        },
+      },
+      operator: {
+        accountId: randomUUID(),
+        role: 'admin',
+        userVersion: 1,
+        checkedAt: command.endsAt,
+        validUntil: new Date(at + 2000).toISOString(),
+        sourceHash: 'b'.repeat(64),
+      },
+      recordHash: '0'.repeat(64),
+    })
+    const record = { ...raw, recordHash: sha256Hex(canonicalEarlyExitAcceptance(raw)) }
+    const delivery = {
+      protocol: 'family_early_exit_v2',
+      command,
+      acceptanceHash: record.recordHash,
+    }
+    const target = app(calls, TOKEN, {
+      async read(request) {
+        const source = {
+          source: 'funnel-family-early-exit-intent-v2' as const,
+          request,
+          decision: { state: 'accepted' as const, record },
+          checkedAt: new Date().toISOString(),
+          validUntil: request.window.validUntil,
+        }
+        return { ...source, snapshotHash: sha256Hex(canonicalEarlyExitIntentSource(source)) }
+      },
+    })
+    const send = (body: unknown) =>
+      target.handle(
+        new Request('http://members.test/members/internal/commerce/license-early-ends', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-internal-token': TOKEN,
+            'x-consumer-id': 'funnel',
+          },
+          body: JSON.stringify(body),
+        }),
+      )
+    const ok = await send(delivery)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({
+      status: 'not_active',
+      operationId: command.operationId,
+      reason: 'teste',
+    })
+    expect(calls).toEqual([command])
+    expect((await send(command)).status).toBe(400)
+    expect((await send({ ...delivery, extra: true })).status).toBe(400)
+    expect((await send({ ...delivery, command: { ...command, extra: true } })).status).toBe(400)
+    expect((await send({ ...delivery, command: { ...command, endsAt: 'amanhã' } })).status).toBe(
+      400,
+    )
+    expect((await send({ ...delivery, acceptanceHash: 'c'.repeat(64) })).status).toBe(503)
     expect(calls).toHaveLength(1)
   })
 })
@@ -127,6 +239,9 @@ describe('proposta Família: cursos avulsos dos adultos para o crédito do curso
           throw new Error('Fora deste cenário.')
         },
         endSubscription: async () => {
+          throw new Error('Fora deste cenário.')
+        },
+        endLicenseEarly: async () => {
           throw new Error('Fora deste cenário.')
         },
         selectProfiles: async () => {

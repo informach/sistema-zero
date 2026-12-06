@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
-import { deriveCompletionPolicy } from '@sistemazero/core/activity-attempts'
+import {
+  deriveCompletionPolicy,
+  LearnerLibraryPageSchema,
+} from '@sistemazero/core/activity-attempts'
 import { ActivityDraftContentSchema } from '@sistemazero/core/activity-library'
 import { eq } from 'drizzle-orm'
 import { attemptIdFor } from '../../src/domain/activity-attempts/attempt'
@@ -62,7 +65,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     await h.grantLibrary(library, kid.profileId)
     const listed = await h.call(h.studentHeaders(kid), 'GET', '/members/activity-libraries')
     expect(listed.status).toBe(200)
-    const card = (listed.body as unknown as { libraryId: string; libraryLicenseId: string }[]).find(
+    const card = LearnerLibraryPageSchema.parse(listed.body).items.find(
       (item) => item.libraryId === library,
     )
     if (!card) throw new Error('biblioteca não listada')
@@ -657,7 +660,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       `/members/parents/shared-learning-options?profileIds=${pair}`,
     )
     expect(options.status).toBe(200)
-    expect(JSON.stringify(options.body)).toContain(revisionId())
+    expect(JSON.stringify(options.body)).toContain(libraryId())
+    const activityOptions = await h.call(
+      h.parentHeaders(parent),
+      'GET',
+      `/members/parents/shared-learning-options?profileIds=${pair}&libraryId=${libraryId()}`,
+    )
+    expect(activityOptions.status).toBe(200)
+    expect(JSON.stringify(activityOptions.body)).toContain(revisionId())
     // Irmã sem a biblioteca: a atividade não aparece para a dupla com ela.
     const caio = h.child(family)
     const parentOfThree = h.parentOf(ana, caio)

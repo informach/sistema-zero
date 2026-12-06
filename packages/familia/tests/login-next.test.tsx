@@ -4,8 +4,9 @@ import { LoginForm } from '../src/app/(auth)/login/login-form'
 import { loginWithNext, safeLoginNext } from '../src/lib/login-next'
 
 /**
- * Revisão do lote F: o login do Família volta ao bilhete da escola (`/login?next=%2Fbilhete`), a
- * única volta aceita; o resto continua indo ao Início. O código do bilhete nunca vai no endereço.
+ * Revisão do lote F: o login do Família volta ao bilhete da escola (`/login?next=%2Fbilhete`), uma
+ * das voltas da lista fechada de `login-next` (na junção com a frente Família, que trouxe as portas do
+ * funil e os destinos da área dos pais). O código do bilhete nunca vai no endereço da volta.
  */
 const originalFetch = globalThis.fetch
 const originalReplace = window.location.replace
@@ -16,21 +17,20 @@ afterEach(() => {
 })
 
 describe('a volta do login', () => {
-  test('só o bilhete passa; outro site, outro caminho ou query vão ao Início', () => {
+  test('o bilhete passa sem o código; outro site ou caminho fora da lista vão ao Início', () => {
     expect(safeLoginNext('/bilhete')).toBe('/bilhete')
+    // A consulta e o fragmento caem: só o caminho volta, nunca o código.
+    expect(safeLoginNext('/bilhete?codigo=K7QM4P2X')).toBe('/bilhete')
+    expect(safeLoginNext('/bilhete#codigo=K7QM4P2X')).toBe('/bilhete')
     for (const value of [
       undefined,
       null,
       '',
       '/',
-      '/conta',
       '/bilhete/',
-      '/bilhete?codigo=K7QM4P2X',
-      '/bilhete#codigo=K7QM4P2X',
       '//evil.example/bilhete',
       'https://evil.example/bilhete',
       '\\bilhete',
-      ['/bilhete'],
     ])
       expect({ value, next: safeLoginNext(value) }).toEqual({ value, next: null })
     expect(loginWithNext('/bilhete')).toBe('/login?next=%2Fbilhete')
@@ -38,7 +38,7 @@ describe('a volta do login', () => {
 
   test('entrar com a volta aceita leva ao bilhete; com uma volta torta, ao Início', async () => {
     for (const [next, destination] of [
-      ['/bilhete', '/bilhete'],
+      ['/bilhete', '/boas-vindas?next=%2Fbilhete'],
       ['//evil.example', '/'],
       [null, '/'],
     ] as const) {

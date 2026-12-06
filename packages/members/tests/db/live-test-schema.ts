@@ -32,6 +32,21 @@ export async function prepareLiveTestSchema(database: ReturnType<typeof postgres
       for (const statement of migration.split('--> statement-breakpoint'))
         if (statement.trim()) await sql.unsafe(statement)
     }
+    // 0261 (vaga reservada na compra): não é idempotente; aplica uma vez, pelo índice que cria.
+    const [hold] =
+      await sql`select to_regclass('members.live_enrollments_hold_operation_uq') as name`
+    if (!hold?.name) {
+      const migration = await Bun.file(
+        new URL(
+          '../../src/infrastructure/persistence/drizzle/migrations/0261_watery_lightspeed.sql',
+          import.meta.url,
+        ),
+      ).text()
+      for (const statement of migration.split('--> statement-breakpoint'))
+        if (statement.trim()) await sql.unsafe(statement)
+    }
+    // 0262 (histórico das ajudas no projeto): uma coluna, aplicada se ainda não existir.
+    await sql`alter table members.live_workspaces add column if not exists assistance_log jsonb default '[]'::jsonb not null`
     await sql`create table if not exists members.account_deletion_fences (account_id uuid primary key, created_at timestamptz not null)`
   })
 }

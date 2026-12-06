@@ -137,6 +137,191 @@ chave dos pais. O tipo `ParentControls` ganhou `shareJourneyCompletionsWithSchoo
 desligado por padrão; o PUT dos controles aceita pela régua do core). Revisão: o consumo de IA
 recusado pela escola chega com `scope:'school'` e `message` (a frase do Members);
 `consumeAiQuota[Strict]` devolve os dois e `aiQuotaMessage('school', message)` diz que foi a escola.
+## Prazo único dos reparos estruturados (revisão121,05/12/2026)
+
+`createPensaLlmBudget` prende tempo monotônico e cancelamento desde a operação
+original. `completePensaJson` leva `timeoutMs` restante no corpo neutro; transporte
+desconhecido não é prova para repetir. Só JSON inválido recebido autoriza reparo.
+Resposta tardia/abortada não é aceita e erros de parse não levam texto privado.
+Zappy compartilha o orçamento também com seu reparo semântico. O único ajuste no
+StudioAiTransport é usar o prazo restante; reserva/financiamento/settlement permanecem.
+
+
+## IA pelo serviço de IA (05/12/2026) — vale acima de qualquer menção antiga a OpenRouter abaixo
+
+- **Nenhuma chamada direta a fornecedor.** Zappy, montador, descrição do Mural, Pensa, voz e a
+  conferência de custo do Estúdio pedem ao `@sistemazero/ai` pelo gateway (`server/ai.ts`,
+  `aiClient()`, consumidor HMAC `member-shell` com `MEMBER_SHELL_HMAC_SECRET`). Fornecedor, modelo,
+  fila, teto e chaves ficam no serviço de IA e na página IA do Admin; as `OPENROUTER_*` saíram da
+  env deste pacote.
+- **`server/pensa-llm.ts`:** `PensaJsonTransport` devolve o TEXTO do modelo; o corpo é neutro
+  (`{ model, use, messages, temperature, maxOutputTokens, output }`). Sem transporte, vai direto ao
+  serviço (`serviceTransport`); falha do serviço não repara (a fila de reserva já roda lá), só JSON
+  ruim repara uma vez.
+- **`server/studio-ai-transport.ts`:** o protocolo com o Members é o mesmo (reserve → dispatch →
+  chamada → settle → finish). A chamada leva `priceCaps` da reserva, `fallbackOnUncertain: false` e,
+  com a chave do responsável, `credential`. `settlementFrom` grava custo (do OpenRouter ou da tabela
+  de preços do serviço), `gen-…` só do OpenRouter, e o fornecedor e o modelo que responderam. Rótulo
+  da reserva: `STUDIO_AI_RUN_MODEL` (`ai:zappy`, `ai:studio-builder`, `ai:studio-description`).
+- **Arquivos renomeados:** `server/openrouter.ts` → `server/studio-description.ts`;
+  `server/openrouter-transcribe.ts` → `server/voice-transcribe.ts` (os apps importam
+  `@sistemazero/member-shell/server/voice-transcribe`).
+- **Conferência** (`routes/studio-ai-reconcile.ts`): a consulta da geração do OpenRouter mora no
+  serviço (`lookupGeneration`), com a chave da plataforma lá ou a do responsável no pedido.
+
+
+## Gravação do encontro: autorização da família e o motivo para a professora (Etapa 4, 05/12/2026)
+
+- **Família**: `LiveRecordingConsents` (`components/live/live-recording-consent.tsx`) mostra um
+  cartão por assento ativo de turma online com política (`recordingConsentItems`), o texto do Core
+  (`liveRecordingConsentText`) e "Autorizar a gravação" / "Retirar a autorização"; manda
+  `{granted, termsVersion}` a `parentLiveEnrollmentPath(id, 'recording-consent')`
+  (`lib/live/parent-endpoints.ts`, BFF `/api/familia/live/*`). Autorização de outro prazo ou texto
+  volta a pedir. Quem decide de verdade é o Members. A escolha da criança
+  (`live-parent-reservations.tsx`) também usa os endereços do Família.
+- **BFF** (`lib/live-route-policy.ts`): `POST enrollments/:id/recording-consent` só no escopo
+  `parent` (GET e outros escopos = `null`).
+- **Professora**: `LiveRecordingStatus` troca "A gravação ainda não começou." pelo motivo
+  (`recordingGateText`: turma sem gravação, presencial, ou quantas famílias faltam); a criança segue
+  vendo a frase de sempre.
+- Testes: `tests/live-parent-recording.test.tsx` (com a fixture
+  `tests/fixtures/live-parent-recording.fixture.tsx`, 4 casos em processo próprio) e
+  `tests/live-route-policy.test.ts`.
+
+## Sala ao vivo presencial (proposta Família, Etapa 4, 05/12/2026)
+
+A régua é `liveRoomIsOnsite(room)` (`lib/live/onsite.ts`, sobre `liveDeliveryUsesMedia` do Core;
+turma sem `deliveryMode`, ou sala sem a turma lida, é online). A tela só esconde: quem recusa
+mídia, voz e gravação é o Members (CLAUDE.md de lá).
+- **Criança** (`live-learner-room.tsx`): antes do encontro, o cartão `OnsitePrepare` no lugar do
+  `DeviceChecklist`; a porta diz "O encontro é presencial: sem câmera nem microfone" e não mostra
+  o teste do computador; dentro, o palco é o `OnsiteStage` ("conduz a turma aí com você"),
+  `useLiveMedia` recebe `enabled: false`, a `ControlBar` (`onsite`) fica só com a ajuda (sem
+  microfone, câmera, mão, prévia da câmera nem "Mostrar tela"); o encerrado diz que não tem
+  gravação ("Sem gravação", sem "Assistir").
+- **Professora**: `LiveTeacherControls` sem "Silenciar todos agora", "Abaixar todas as mãos" e
+  "Como a turma fala" (e o guia sem o alvo `room-hand`); `teacherRoadmapSteps(onsite)` tira
+  "Revisar a gravação"; `LiveParticipants` sem vez de falar, silenciar, travas e "Abaixar mão"
+  (ficam "Ver projeto" e "Retirar da sala"), e `participantPrimaryAction(p, onsite)` nunca dá
+  "Dar a vez de falar"; `LiveClassroom` troca o `LivePreflight` por um aviso, esconde a revisão
+  da gravação e o `TeacherStageSlot` mostra "Encontro presencial" no lugar da transmissão.
+- Testes: no Kids, `tests/live-onsite-room.test.tsx` (fixture `live-onsite-room.tsx`, o
+  componente real com a mídia de mentira) e o bloco presencial de `tests/live-lesson-room.test.tsx`;
+  no Admin, o caso presencial de `tests/live-teacher-room.test.tsx`.
+
+## Leitura do curso para pais pelo app adulto (proposta Família #32, 05/12/2026)
+
+Cliente do members (`src/server/clients.ts`): `getMyCourse`, `getMyCourseReadonly` e `getLesson`
+aceitam `CourseReadOptions {parents?}`. No app adulto, `{parents: true}` tira o
+`?audience=adult` (o Members abre o curso para pais na sessão adulta própria e recusa o resto da
+vitrine Kids). `listParentCourses` e `listParentCatalog` sempre pedem
+`audience=kids&learner=parents`. No Kids nada muda. Quem usa: o Família (`courseReads`). Teste:
+`tests/native-course-client.test.ts`.
+
+## Medição agregada do Jogo de Treino no player (Etapa 3, 05/12/2026)
+
+- **BFF**: a ação `measurements` do `action.POST` (`routes/activity-player.ts`) confere o corpo pelo
+  `ActivityMeasurementsCommandSchema` do Core (fora dele, 400 sem rede) e a resposta pelo
+  `ActivityMeasurementsReceiptSchema`. Mesmo atalho do Kids (`/api/bibliotecas/tentativas/:id/:action`).
+- **Player**: `useActivityMeasurement` (`activity-player.tsx`) sobre `lib/activity-measurement.ts`
+  (`createMeasurementQueue`, lotes de até 60; `createStepTimer`, fatias de 1 s a 30 min). Conta o
+  tempo À VISTA na etapa atual e cada rodada nova que o palco entrega em `onRoundPlayed` (também
+  depois de concluir). Manda a cada 10 s, ao trocar de etapa, ao esconder a aba, no `pagehide` e
+  ao desmontar (`api.measure(..., {keepalive: true})`); erro some calado e não volta para a fila.
+  Cada item prende `afterCompletion` na coleta. O relógio é `performance.now`, preserva frações
+  entre fatias e não conta aba oculta. Troca da fase de conclusão assenta a fatia anterior.
+  É tempo visível registrado, não média por visita nem prova de atenção/aprendizagem.
+  A demonstração do adulto não mede.
+- Testes: `tests/activity-measurement.test.ts`, `tests/activity-measurement-routes.test.ts` e, no
+  Kids, o caso "as rodadas do jogo entram na medição agregada" de `activity-player.test.tsx`.
+
+## Player: etapas da criança, faixa do Zappy e Contar (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`activity-player.tsx`, pelo canvas do Jogo de Treino, sem copy nova de promessa:
+- **Alto**: `ACTIVITY_FORMAT_LABELS[format]` e `activityLevelsLabel(levels)` (sem ficha, só o formato).
+- **Etapas**: as cinco `stage` do progresso viram quatro (`PHASE_OF`: explorar e construir são
+  "Construir"; depois Conferir, Jogar, Fechar). Só aparecem as que têm passo; o botão leva ao primeiro
+  passo pendente da etapa. Etapa com um passo só leva o título no nome ("2. Jogar: Jogar o que
+  criou"); com mais de um, a lista "Passos de <etapa>" aparece embaixo.
+- **Faixa do Zappy** (`data-activity-guidance`): o primeiro item de `view.missing` da etapa, com a
+  MESMA frase do "Ainda falta" (`missingText`), ou "Esta etapa já está feita."; "Ouvir" é o
+  `ZappyOuvirButton` (some sem voz). Só com a tentativa aberta.
+- **Contar**: com `workspace.statements`, cartões `aria-pressed` e "Ou conte com as suas palavras";
+  o relato junta as escolhidas NA ORDEM DA AUTORIA e o texto, uma por linha. O texto livre cai para
+  `REFLECTION_TEXT_WITH_STATEMENTS_MAX` para tudo caber no `PARTICIPATION_STATEMENT_MAX`.
+
+## Partida contada pelo jogo (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`ActivityStudioPlayStage` ouve `sz:round-played` (a prévia manda por `window.__szReportRound`)
+SÓ da janela do próprio player (`event.source === iframe.contentWindow`: a origem da prévia pode
+ser opaca e não identifica a janela). A regra pura é `lib/training-round.ts`: `readTrainingRound`
+(inteiros, `1 <= round <= total <= 50`, booleanos estritos) e `createTrainingRoundTracker` (cada
+rodada nova uma vez; repetida, atrasada ou de outro total fica de fora; a rodada 1 é um recomeço).
+O palco remonta por revisão (`key`), e o player chama `onRoundPlayed`: na primeira rodada da
+revisão atual, com o `playtest` da etapa ainda faltando, registra a partida pelo MESMO
+`api.declare` (`criterionId: null`, `statement: 'Partida registrada pelo jogo'`, `withSupport`
+da caixa), uma vez por (tentativa, etapa, revisão); falhou, a próxima rodada tenta. Nunca conclui,
+nunca concede acesso. O "Joguei esta versão" segue para jogos sem a extensão. A demonstração do
+adulto não passa `onRoundPlayed`. Testes: `tests/training-round.test.ts` e, no Kids,
+`activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de `activity-player.test.tsx`.
+
+## Estúdio da variante no player (Jogo de Treino, Etapa 3, 05/12/2026)
+
+`ActivityStudioEditor` e `ActivityStudioWorkspace` recebem `studio?: ActivityVariantStudio` (o player
+passa `view.content.studio`; o "Experimentar como adulto" do Família, `demo.content.studio`).
+`studioCuration(studio, readOnly)` monta as props do `<Studio>`: `features` (prévia só fora do modo
+leitura, painel de extensões só com `allowExtensions`, nunca profissional nem terminal), `level`,
+`allowBlocks`, `allowExtensions` e `assembler`. Sem `studio`, o Estúdio de sempre. `editingAccess` e
+`autoRun` continuam fora do `studioCuration`. Prova: os dois casos novos em
+`tests/fixtures/activity-studio-editor-source.fixture.tsx` (a contagem do
+`activity-studio-editor-source.test.ts` sobe junto com a fixture).
+
+## "Experimentar como adulto" no BFF e no Estúdio (proposta Família, Etapa 3, 05/12/2026)
+
+- **BFF** (`createGuardianLibraryRoutes({session, gateway, storage})`, agora com o bucket):
+  `demoOpen.POST` (corpo estrito `OpenGuardianActivityDemoCommandSchema`), `demo.GET`,
+  `demoProject.GET|POST` e `demoMaterial.GET` → `/members/parents/children/:id/activity-demos…`.
+  Ids conferidos como UUID (senão 404 sem rede), a demonstração remontada pelo contrato (outra
+  `demoId` que a pedida = 503), suporte só lê.
+- **Uma regra de projeto e material para os dois donos** (`storedProject.read|save|material` e
+  `projectSaveOf` em `routes/activity-player.ts`): o Members autoriza e deriva a chave; o BFF lê ou
+  grava no R2 privado e confere o SHA-256; o commit precisa ser da etapa pedida. A tentativa da
+  criança e a demonstração do adulto passam pela mesma. Corpo sem `project` = 400.
+- **Bucket**: `server/activity-storage.ts` (`privateActivityStorage`, `private, no-store`), o mesmo
+  adaptador no Kids e no Família. ⚠️ Os dois apps precisam do MESMO `R2_PRIVATE_BUCKET`.
+- **Estúdio**: `ActivityStudioEditor({source, readOnly, idleText?, onRevision, onConflict})`
+  (`components/activity-library/activity-studio-workspace.tsx`) recebe um `ActivityProjectSource`
+  (`key`, `load`, `save`); o `ActivityStudioWorkspace` da criança virou um invólucro dele.
+- **Cliente**: `createGuardianDemoApi(base, viewerId)` (`activity-player-api.tsx`: `open`, `get`,
+  `loadProject`, `saveProject`, `material`), sobre os mesmos `loadProjectAt`/`saveProjectAt`
+  do player da criança. Toda chamada leva `x-sz-viewer` (o `parent(write, request)` do BFF recusa
+  sem ele com 403 `VIEWER_CHANGED`, e o `sessionFetch` põe o `x-sz-session`). Por isso o material
+  não é link: `material()` devolve o `Blob` e a tela o BAIXA (`download`); aberto como página da
+  mesma origem, um HTML de autoria sairia da caixa de areia que o BFF põe na resposta.
+- Teste: `tests/guardian-library-routes.test.ts` (bloco "Experimentar como adulto").
+
+## Bibliotecas do responsável no Família (proposta Família, Etapa 3, 05/12/2026)
+
+`createGuardianLibraryRoutes({session, gateway})` (`routes/activity-player.ts`, ao lado de
+`createGuardianPairRoutes`, com o mesmo `guardianAccess`: sem sessão 401, fora da régua do
+responsável 403, escrita em sessão de suporte 403 `READ_ONLY_SESSION`): `catalogue.GET`
+(`parentPageQuery`, com `libraryId` opcional) → `/members/parents/children/:id/activity-libraries`;
+`guide.GET` → `…/activity-libraries/:biblioteca/activities/:atividade/guide`; `suggestions.GET|POST`
+→ `…/activity-suggestions`; `withdraw.POST` → `…/activity-suggestions/:id/withdraw`. Ids
+conferidos como UUID (senão 404 sem rede), corpos pelos schemas estritos do Core
+(`@sistemazero/core/activity-guidance`) e respostas remontadas pelo contrato (divergente = 503).
+O player da criança ganhou `suggestions.GET` → `/members/activity-suggestions/mine` (o "Para
+fazer"; no Kids, `GET /api/bibliotecas/para-fazer`). Só o Família monta as rotas do responsável. Teste: `tests/guardian-library-routes.test.ts`.
+
+
+## Login com retorno para caminhos declarados (proposta Família, 04/12/2026)
+
+- `createMemberProxy({ loginReturnPaths })`: fora do Kids, sem sessão, um caminho listado vai a
+  `/login?next=<caminho e consulta>` (`loginRedirect`); os demais continuam em `/login` sem
+  retorno. Quem lê o `next` é o app, com validação própria (no Família, `safeLoginNext`, que só
+  aceita `/conta/assinar`). Teste: `tests/proxy-login-return.test.ts`.
+- `replaceSessionLogin` (gravar os cookies a partir de tokens já emitidos) agora é exportado em
+  `@sistemazero/member-shell/routes/session-login`; o "Criar a conta" do Família usa.
 
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 
@@ -151,6 +336,14 @@ antigo). Teste: `tests/subscription-pause-routes.test.ts`.
 Cliente do hub (`src/server/clients.ts`): `familyShowcaseReadonly()` → `GET /hub/showcase/family`
 (`gatewayFetchReadonly`, Server Components; o corpo é conferido pela tela com o
 `FamilyShowcaseViewSchema`). Só o Família usa.
+
+## Trilhas editoriais publicadas (proposta Família, Etapa 3, 05/12/2026)
+
+Cliente do members (`src/server/clients.ts`): `listPublishedTracksReadonly()` →
+`GET /members/tracks?audience=<público do app>` (`gatewayFetchReadonly`, Server Components). O
+corpo é conferido com `publishedTrackListSchema` (`@sistemazero/core/editorial`); status diferente
+de 200 ou corpo fora do contrato = `null` (a tela esconde as trilhas e segue). O público vem da
+configuração do app, nunca do navegador. Hoje só o Família lê; o Kids ainda não mostra trilhas.
 
 ## Minha lista (proposta Família 1.8, 04/12/2026)
 
@@ -755,6 +948,15 @@ CLAUDE.md de lá); aqui fica a tela, só na pele Kids (a adulta segue o editor d
   (compilar para Node no Windows: `bun build --target=node --external @playwright/test
   --external playwright-core`); põe a janela na parede, confere o vão, uma janela só, MOVE a mesma
   janela duas vezes (um vão só no fim), desfazer e refazer gravados. Não roda no CI (as peças da Morada não estão no git).
+
+## Curso para pais vendido no Família (proposta Família #32, 05/12/2026)
+
+`createShell({ parentCourseSales: true })` (só o Família) passa `parentCourseOffer` à rota de
+compra: quando a origem é `offer` e o `offerRef` é o `salesOfferRef` de um curso do catálogo dos
+pais (lido a cada pedido), a compra corre no público `kids` (o do produto) com a conta adulta
+própria: `buyer.audience = 'kids'` no funil e na conferência da oferta; os endereços do app (onde
+gerenciar, presentes) continuam os do Família. Qualquer outra oferta do Kids continua fora do app
+adulto. `getSaleOfferReadonly(ref, productAudience)` lê a oferta de outro público.
 
 ## Janela de compra aberta segura o cartão (25/11/2026, revisão do Lote 7)
 
@@ -5282,3 +5484,58 @@ Assim a API não manda campos novos para um jogo ou uma página antiga com schem
   `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
   São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
   Não representam aceite/deploy de P1-02 nem substituem os checks remotos.
+
+
+## Bibliotecas e sessão do documento — revisão Família (05/12/2026)
+
+- O player compartilhado usa `sessionFetch`: salvamento e leitura levam a prova da sessão
+  que abriu o documento. Não trocar por `fetch` global; o proxy Kids recusa os comandos sem ela.
+- As rotas NOVAS de bibliotecas parentais exigem `x-sz-viewer` e a sessão original do documento,
+  comparadas ao responsável autenticado. Esses campos não concedem guarda nem licença.
+- Sugestões usam paginação Core (`limit`/`after`, cursor UTC6 por perfil). Encaminhar a consulta
+  também na rota infantil; no port infantil a consulta é o sexto argumento, depois do body ausente.
+- `useCataloguePage<T, M, C>` compartilha cancelamento/epoch e conserva os itens se a continuação
+  falha. Não descartar uma página vazia com `hasMore`: a varredura pode ter filtrado todos os itens.
+- As provas HTTP com DOM rodam em processos isolados a partir da raiz, para não herdar o preload
+  de outro app nem misturar mocks de navegação. Backend controlado não representa Auth implantado.
+
+
+## Duplas paginadas no BFF (FAM89,05/12/2026)
+
+A lista parental exige viewer e SID do documento e repassa apenas limit/after estritos.
+A folha infantil pairs usa a própria sessão Study e o envelope SharedLearningSessionListSchema;
+home não carrega outro inventário de convites. Não reconstruir fonte/licença a partir do cursor
+nem usar o primeiro catálogo como lookup para join.
+
+## BFF do Mural da família (FAM-90, 05/12/2026)
+
+`routes/family-showcase.ts`, exposta por `createHubRoutes().hubFamilyShowcase`, recebe
+somente sessão própria regular com viewer e SID originais do documento. Recusa contextos
+Kids/perfil/suporte antes do Gateway; valida query fechada e repetição de parâmetros; mantém
+sinal e `private, no-store` nos resultados. `FAMILY_SHOWCASE_CHANGED` é distinto de outage.
+O client tem leitura SSR sem refresh e leitura BFF com sinal; a autoridade/roster atuais
+continuam no Hub/Auth, nunca no cursor ou nos headers de interface.
+
+
+## Demos adultas: dono do editor e fila privada (05/12/2026)
+
+Cada editor captura sua fonte; flush final salva somente essa obra. Readonly
+fecha adapters anteriores e uma nova permissão cria novo owner. Não usar ref
+mutável para retarget de persistência. Exportação usa projeto nativo salvo.
+
+creation-cleanup drena também a fila privada activity-demo-private via HMAC
+member-shell. Nunca usar DELETE para essa fila: CAS mantém tombstone na MESMA
+chave contra PUT tardio. ACK exige lease/manifest/hash exatos. Erros privados
+R2 registram apenas operação/status/código permitido, nunca key/cause/SDK cru.
+
+
+## Fachada current-owned dos rascunhos adultos (revisão115,05/12/2026)
+
+Adult lesson-studio/pinta/molda usam os oito POST privados do Core current-owned-lesson,
+com ator da sessão verificada, documento viewer/SID obrigatório, eco/hash e receipt
+privados. Janela original até2s/JWT antes/depois dos signers; nenhum URL parcial.
+Bytes podem demorar: confirmar exige RPC atual novo com o mesmo ator, não rearmar
+recibo. Codecs/formato Studio+partes, Molda e Pinta8 selado são preservados.
+Kids Pinta S2S agora leva subjectKind factual da sessão/perfil; ticket não o escolhe.
+Guards de aula não liberam editor FREE nem ativam canonical global. V1 e gate30/90
+adultlesson são distintos; a fachada não fabrica histórico/binding em GET.

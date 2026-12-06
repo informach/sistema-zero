@@ -16,6 +16,15 @@ import {
 } from './cancellation-record'
 import type { FirstChargePricing } from './first-charge-pricing'
 import {
+  planRecurringAmountChange,
+  RECURRING_AMOUNT_METADATA_KEY,
+  type RecurringAmountChange,
+  RecurringAmountConflictError,
+  type RecurringAmountTeamResolution,
+  RecurringAmountUnavailableError,
+  readRecurringAmountChanges,
+} from './recurring-amount'
+import {
   SubscriptionActivatedEvent,
   SubscriptionCanceledEvent,
   SubscriptionCancellationRecordedEvent,
@@ -348,6 +357,229 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       throw new ValidationError('Primeira cobrança ainda não identificada')
     this.state.firstChargePricing.renewalPriceConfirmed = true
     this.touch()
+  }
+
+  /** Mudanças do valor recorrente (proposta Família); leitor estrito. */
+  get recurringAmountChanges(): RecurringAmountChange[] {
+    return readRecurringAmountChanges(this.state.metadata[RECURRING_AMOUNT_METADATA_KEY])
+  }
+
+  /**
+   * Pede a mudança do valor das PRÓXIMAS cobranças. Repetir a mesma chave devolve a mesma
+   * mudança, mesmo depois de a assinatura mudar de estado; mudança nova só com a assinatura
+   * ativa, sem cancelamento pedido e com a primeira cobrança já configurada.
+   */
+  requestRecurringAmount(
+    input: Readonly<{
+      consumerId: string
+      key: string
+      toCents: bigint
+      itemName: string
+      knownChargeIds: readonly string[]
+    }>,
+    now: Date,
+  ): { change: RecurringAmountChange; created: boolean } {
+    if (input.consumerId !== this.state.consumerId)
+      throw new ValidationError('Mudança de valor de outro consumidor')
+    const changes = this.recurringAmountChanges
+    const same = changes.find(
+      (item) => item.consumerId === input.consumerId && item.key === input.key,
+    )
+    if (!same) {
+      if (
+        this.state.status !== SubscriptionStatus.ACTIVE ||
+        this.state.cancelRequestedAt ||
+        !this.state.providerSubscriptionId
+      )
+        throw new RecurringAmountUnavailableError('A assinatura não está ativa para mudar o valor.')
+      const first = this.state.firstChargePricing
+      if (first && !first.renewalPriceConfirmed)
+        throw new RecurringAmountUnavailableError(
+          'A primeira cobrança da assinatura ainda está sendo configurada.',
+        )
+    }
+    const result = planRecurringAmountChange(changes, {
+      ...input,
+      currentCents: this.state.amount.amountInCents,
+      now,
+    })
+    if (!result.created) return result
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: [...changes, result.change],
+    }
+    this.touch()
+    return result
+  }
+
+  /** O CAS do agregado elege um executor. Uma execução existente jamais é tomada por tempo. */
+  claimRecurringAmountExecution(
+    key: string,
+    consumerId: string,
+    executionId: string,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges,
+      index = changes.findIndex((item) => item.key === key && item.consumerId === consumerId),
+      change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state !== 'REQUESTED' || change.execution) return false
+    changes[index] = {
+      ...change,
+      execution: {
+        id: executionId,
+        startedAt: now.toISOString(),
+        outcome: 'EXECUTING',
+        settledAt: null,
+      },
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(changes),
+    }
+    this.touch()
+    return true
+  }
+
+  /** ACK vem antes de GET. UNKNOWN bloqueia novas intenções; NOT_SENT prova nenhum PUT. */
+  settleRecurringAmountExecution(
+    key: string,
+    consumerId: string,
+    executionId: string,
+    outcome: 'ACKNOWLEDGED' | 'UNKNOWN' | 'NOT_SENT',
+    note: string | null,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges,
+      index = changes.findIndex((item) => item.key === key && item.consumerId === consumerId),
+      change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (
+      change.state !== 'REQUESTED' ||
+      change.execution?.id !== executionId ||
+      change.execution.outcome !== 'EXECUTING'
+    )
+      return false
+    changes[index] = {
+      ...change,
+      execution: { ...change.execution, outcome, settledAt: now.toISOString() },
+      state: outcome === 'UNKNOWN' ? 'REVIEW' : outcome === 'NOT_SENT' ? 'ABANDONED' : 'REQUESTED',
+      resolvedAt: outcome === 'ACKNOWLEDGED' ? null : now.toISOString(),
+      note: note ? note.slice(0, 500) : null,
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(changes),
+    }
+    this.touch()
+    return true
+  }
+
+  /**
+   * Resolve após a execução: CONFIRMED exige ACK e observação do valor; ABANDONED exige
+   * NOT_SENT comprovado. REVIEW conserva incerteza/cobrança nova para conciliação.
+   * Devolve `false` quando não há o que mudar (já resolvida).
+   */
+  resolveRecurringAmount(
+    key: string,
+    consumerId: string,
+    outcome: 'CONFIRMED' | 'ABANDONED' | 'REVIEW',
+    note: string | null,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges
+    const index = changes.findIndex((item) => item.consumerId === consumerId && item.key === key)
+    const change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state !== 'REQUESTED') return false
+    if (
+      !Number.isFinite(now.getTime()) ||
+      now.getTime() < Date.parse(change.execution?.settledAt ?? change.requestedAt)
+    )
+      throw new ValidationError('Relógio da resolução anterior à prova da execução')
+    if (outcome === 'CONFIRMED' && change.execution?.outcome !== 'ACKNOWLEDGED')
+      throw new ValidationError('A confirmação exige ACK da execução única')
+    if (outcome === 'ABANDONED' && change.execution?.outcome !== 'NOT_SENT')
+      throw new ValidationError('Só uma execução comprovadamente não enviada pode ser abandonada')
+    if (outcome === 'REVIEW' && (!change.execution || change.execution.outcome === 'EXECUTING'))
+      throw new ValidationError('Executor em voo ainda não pode ser resolvido')
+    if (outcome === 'CONFIRMED') {
+      if (BigInt(change.fromCents) !== this.state.amount.amountInCents)
+        throw new ValidationError('O valor recorrente mudou por outro caminho')
+      this.state.amount = Money.fromCents(BigInt(change.toCents), this.state.amount.currency)
+    }
+    const next = [...changes]
+    next[index] = {
+      ...change,
+      state: outcome,
+      resolvedAt: now.toISOString(),
+      note: note ? note.slice(0, 500) : null,
+    }
+    this.state.metadata = { ...this.state.metadata, [RECURRING_AMOUNT_METADATA_KEY]: next }
+    this.touch()
+    return true
+  }
+
+  /**
+   * A equipe fecha uma mudança em `REVIEW` depois de conferir a Efí de novo: `TEAM_CONFIRMED`
+   * (a Efí cobra o valor novo; o agregado passa a esperá-lo) ou `TEAM_RESTORED` (a Efí continua
+   * com o valor anterior). Quem confere a Efí é o serviço; aqui ficam as regras do agregado.
+   * Repetir a mesma resolução devolve `false`; outra resolução sobre a já fechada é conflito.
+   */
+  resolveRecurringAmountByTeam(
+    input: Readonly<{
+      key: string
+      consumerId: string
+      outcome: RecurringAmountTeamResolution
+      actorId: string
+      note: string
+    }>,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges
+    const index = changes.findIndex(
+      (item) => item.consumerId === input.consumerId && item.key === input.key,
+    )
+    const change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state === input.outcome) {
+      if (change.resolvedBy !== input.actorId || change.note !== input.note.trim())
+        throw new RecurringAmountConflictError('Resolução já gravada com outro corpo ou operador.')
+      return false
+    }
+    if (change.state !== 'REVIEW')
+      throw new RecurringAmountConflictError('Esta mudança não está em revisão.')
+    if (
+      !Number.isFinite(now.getTime()) ||
+      now.getTime() < Date.parse(change.resolvedAt ?? change.requestedAt)
+    )
+      throw new ValidationError('Relógio da resolução anterior à revisão')
+    if (BigInt(change.fromCents) !== this.state.amount.amountInCents)
+      throw new RecurringAmountConflictError('O valor recorrente mudou por outro caminho.')
+    if (
+      input.outcome === 'TEAM_CONFIRMED'
+        ? change.execution?.outcome !== 'ACKNOWLEDGED'
+        : change.execution?.outcome !== 'NOT_SENT'
+    )
+      throw new RecurringAmountConflictError(
+        'A execução original não tem a prova terminal necessária.',
+      )
+    if (input.outcome === 'TEAM_CONFIRMED')
+      this.state.amount = Money.fromCents(BigInt(change.toCents), this.state.amount.currency)
+    const next = [...changes]
+    next[index] = {
+      ...change,
+      state: input.outcome,
+      resolvedAt: now.toISOString(),
+      note: input.note.trim().slice(0, 500),
+      resolvedBy: input.actorId,
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: readRecurringAmountChanges(next),
+    }
+    this.touch()
+    return true
   }
 
   chargeAmount(chargeId: string): Money {

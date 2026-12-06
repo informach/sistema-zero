@@ -16,20 +16,33 @@ export function sourceKey(source: { kind: string; id: string }) {
 export async function lockSource(
   tx: AccessSourceTransaction,
   source: { kind: string; id: string },
+  beforeSql: () => Promise<void> = async () => {},
 ) {
+  await beforeSql()
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`access-source:${source.kind}:${source.id}`}, 0))`,
   )
 }
 /** Commands spanning more than one operation share a total order before taking a source lock. */
-export async function lockAccessOperations(tx: AccessSourceTransaction, ids: readonly string[]) {
-  for (const id of [...new Set(ids)].sort())
+export async function lockAccessOperations(
+  tx: AccessSourceTransaction,
+  ids: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  for (const id of [...new Set(ids)].sort()) {
+    await beforeSql()
     await tx.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${`access-operation:${id}`}, 0))`,
     )
+  }
 }
 /** Historical read under the caller's operation fence, including a cancelled reservation. */
-export async function readAccessOperation(tx: AccessSourceTransaction, operationId: string) {
+export async function readAccessOperation(
+  tx: AccessSourceTransaction,
+  operationId: string,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  await beforeSql()
   const [row] = await tx
     .select()
     .from(accessRightsOperations)
@@ -41,8 +54,10 @@ export async function replay(
   operationId: string,
   requestHash: string,
   onConflict?: () => Error,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
-  await lockAccessOperations(tx, [operationId])
+  await lockAccessOperations(tx, [operationId], beforeSql)
+  await beforeSql()
   const [terminal] = await tx
     .select({ id: profileReservationCancellations.reservationOperationId })
     .from(profileReservationCancellations)
@@ -52,7 +67,7 @@ export async function replay(
       onConflict?.() ??
       new EntitlementConflictError('Operação de admissão cancelada; identidade terminal.')
     )
-  const previous = await readAccessOperation(tx, operationId)
+  const previous = await readAccessOperation(tx, operationId, beforeSql)
   if (!previous) return null
   if (previous.requestHash !== requestHash)
     throw (
@@ -67,7 +82,9 @@ export async function finish(
   requestHash: string,
   version: number,
   now: Date,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<AccessWriteReceipt> {
+  await beforeSql()
   await tx
     .insert(accessRightsOperations)
     .values({ id: operationId, requestHash, resultVersion: version, createdAt: now })

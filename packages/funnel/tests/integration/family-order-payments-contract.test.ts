@@ -227,10 +227,24 @@ describe('P1-05: contrato com o Payments', () => {
     const { port, accepted } = adapter(() => ({ status: 201, body: { id, status: 'PENDING' } }))
     await port.createOneTime({ ...common, method: { kind: 'pix' } })
     await port.createOneTime({ ...common, method: { kind: 'card', ...CARD } })
-    await port.createSubscription({ ...common, intervalMonths: 1, card: CARD })
+    await port.createSubscription({ ...common, intervalMonths: 1, card: CARD, courseCredit: null })
     const payer = { ...PAYER, address: { ...PAYER.address, complement: 'Casa 2' } }
-    await port.createSubscription({ ...common, payer, intervalMonths: 1, card: CARD })
-    expect(accepted).toEqual([200, 200, 200, 200])
+    await port.createSubscription({
+      ...common,
+      payer,
+      intervalMonths: 1,
+      card: CARD,
+      courseCredit: null,
+    })
+    // Mensal com o crédito do curso: primeira cobrança reduzida e a reserva que a financia.
+    await port.createSubscription({
+      ...common,
+      amountCents: 29_700,
+      intervalMonths: 1,
+      card: CARD,
+      courseCredit: { firstChargeCents: 10_000, courseCreditId: randomUUID() },
+    })
+    expect(accepted).toEqual([200, 200, 200, 200, 200])
   })
 
   test('o pedido recusa, antes de cobrar, o endereço incompleto que o Payments recusaria', async () => {
@@ -241,6 +255,7 @@ describe('P1-05: contrato com o Payments', () => {
       payer: { ...PAYER, address },
       intervalMonths: 1,
       card: CARD,
+      courseCredit: null,
     })
     expect(accepted).toEqual([422])
     const payer = CreateFamilyOrderInputSchema.shape.payer
@@ -264,6 +279,7 @@ describe('P1-05: contrato com o Payments', () => {
           ...common,
           intervalMonths: 1,
           card: CARD,
+          courseCredit: null,
         }),
       ).toEqual({ state: 'recorded', subscriptionId: id, paymentId, outcome })
     const oneTime = (status: number, body: unknown) =>

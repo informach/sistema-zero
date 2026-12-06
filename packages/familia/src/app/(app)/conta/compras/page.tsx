@@ -1,10 +1,21 @@
 import { PendingPurchases } from '@sistemazero/member-shell/components/commerce/pending-purchases'
 import { PageBand, PageBody } from '@/components/community/page'
+import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
+import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
+import { FamilyScholarships } from '@/components/familia/account/family-scholarships'
+import { getSession } from '@/server/session'
 import { PurchasesClient, SubscriptionsSection } from './purchases-client'
 
 export const dynamic = 'force-dynamic'
 
-export default function PurchasesPage() {
+export default async function PurchasesPage() {
+  // As extras da mensalidade e o crédito do curso são da conta adulta própria com a sessão regular do Família; o
+  // servidor confere de novo e recusa suporte, perfil e Kids.
+  const session = await getSession()
+  const extrasViewer =
+    session && !session.act && !session.kids && !session.activeProfile && session.regularSessionId
+      ? session.id
+      : null
   return (
     <>
       <PageBand
@@ -18,6 +29,10 @@ export default function PurchasesPage() {
         </div>
       </PageBand>
       <PageBody className="gap-10">
+        {extrasViewer ? <FamilyExtrasSection viewerId={extrasViewer} /> : null}
+        {extrasViewer ? <CourseCreditsSection viewerId={extrasViewer} /> : null}
+        {/* As bolsas da família (P1-09, vindas do Kids com o #32): sem bolsa, nada aparece. */}
+        {extrasViewer ? <FamilyScholarships /> : null}
         <PendingPurchases />
         <PurchasesClient />
       </PageBody>

@@ -202,9 +202,11 @@ import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-run
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
 import { createLiveMediaInfrastructure } from './infrastructure/live/create-live-media'
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
+import { createVimeoVideoDeleter } from './infrastructure/live/vimeo-video-deleter'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
+import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleAdultJourneyRepository } from './infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleAdultProfileRepository } from './infrastructure/persistence/drizzle/adult-profile.repository'
@@ -254,6 +256,7 @@ import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/driz
 import { DrizzleLiveCourseRepository } from './infrastructure/persistence/drizzle/live-course.repository'
 import { DrizzleLiveLessonAccessRepository } from './infrastructure/persistence/drizzle/live-lesson-access.repository'
 import { DrizzleLiveMaterialsRepository } from './infrastructure/persistence/drizzle/live-materials.repository'
+import { readLiveQualificationMatrix } from './infrastructure/persistence/drizzle/live-qualification.reader'
 import { DrizzleLiveWorkspaceRepository } from './infrastructure/persistence/drizzle/live-workspace.repository'
 import { DrizzleMasteryRepository } from './infrastructure/persistence/drizzle/mastery.repository'
 import { readMasteryJourneyFacts } from './infrastructure/persistence/drizzle/mastery-journey-facts'
@@ -299,6 +302,7 @@ import { parsePublicationSource } from './interfaces/http/course-publication-sou
 import { parsePublishedLessonBlock } from './interfaces/http/lesson-draft.dtos'
 import { createSchoolLearningExecutionRequest } from './interfaces/http/school-learning-execution-request'
 import { createServer } from './interfaces/http/server'
+import { createLiveAuthorities } from './live-authorities.composition'
 import { createNativeOwnGamification } from './native-own-gamification.composition'
 import { createNativeOwnPersona } from './native-own-persona.composition'
 import {
@@ -933,6 +937,7 @@ export async function createApplication(env: Env): Promise<Application> {
   let liveRecording: OwnRecordingProvider | undefined
   let stopLiveRecording: (() => Promise<void>) | undefined
   const liveRepository = new DrizzleLiveRepository(db)
+  const liveAuthorities = createLiveAuthorities(env, clock)
   const liveMaterials = new LiveMaterialsService(new DrizzleLiveMaterialsRepository(db), clock)
   const liveConfigurationComplete = Boolean(
     env.LIVE_SFU_APP_ID &&
@@ -949,6 +954,8 @@ export async function createApplication(env: Env): Promise<Application> {
   // As recompensas dos encontros dependem da gamificação, montada mais abaixo: o LiveService
   // recebe um delegado que passa a valer quando ela existe (antes disso, nada a premiar).
   let liveRewardsImpl: LiveRewardsPort | undefined
+  // As chaves dos pais nas oficinas: o serviço de controles é montado mais abaixo.
+  let liveParentControls: ParentControlsService | undefined
   const liveService = new LiveService(
     liveRepository,
     clock,
@@ -958,6 +965,7 @@ export async function createApplication(env: Env): Promise<Application> {
       timeoutMs: env.AUTH_REQUEST_TIMEOUT_MS,
     }),
     {
+      ...liveAuthorities,
       mediaReady: env.LIVE_MEDIA_READY,
       publicIdentities: authGateway ?? undefined,
       onIdentityError: () => logger.warn('live.public_identity_unavailable'),
@@ -984,6 +992,15 @@ export async function createApplication(env: Env): Promise<Application> {
       onRewardsError(error) {
         logger.warn('live.rewards_failed', { error: serializeError(error) })
       },
+      qualification: {
+        forCourse: (courseId) => readLiveQualificationMatrix(db, courseId),
+      },
+      parentControls: {
+        liveControls: async (learnerId) => {
+          if (!liveParentControls) throw new Error('Controles dos pais ainda não montados.')
+          return liveParentControls.liveControls(learnerId)
+        },
+      },
     },
   )
   if (liveConfigurationComplete) {
@@ -1002,6 +1019,7 @@ export async function createApplication(env: Env): Promise<Application> {
     liveRecording = new OwnRecordingProvider(db, liveRepository, liveService, {
       url: env.LIVE_RECORDER_URL!,
       token: env.LIVE_RECORDER_TOKEN!,
+      ...(env.VIMEO_ACCESS_TOKEN ? { vimeo: createVimeoVideoDeleter(env.VIMEO_ACCESS_TOKEN) } : {}),
     })
   }
   const liveWorkspace = new LiveWorkspaceService(
@@ -1082,6 +1100,7 @@ export async function createApplication(env: Env): Promise<Application> {
     // E6: a escola só desliga o Zappy; os pais nunca ligam além da regra da escola.
     schoolZappy,
   )
+  liveParentControls = parentControls
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
   const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
   // "Guardado na sua conta" (índice das criações do Estúdio Completo/Pinta; blob no R2 via BFF).
@@ -1156,6 +1175,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     avatarRepo,
     adultJourney,
+    authGateway,
   )
   const getGamification = new GetGamificationService(
     gamificationRepo,
@@ -1220,6 +1240,7 @@ export async function createApplication(env: Env): Promise<Application> {
     adultProfileRepository,
     adultJourney,
     moradaHouse,
+    authGateway,
   )
   const getChallenge = new GetChallengeService(gamificationRepo, challengeConfigRepo, clock)
   const challengeAdmin = new ChallengeAdminService(challengeConfigRepo, clock)
@@ -1604,6 +1625,14 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
   })
+  const currentOwnedLesson = createCurrentOwnedLesson({
+    db,
+    env,
+    clock,
+    courses,
+    lessons: learningExecution,
+    sections: learnerSections,
+  })
   // P1-09: bolsas próprias (módulo próprio; ver scholarships.composition.ts).
   const scholarships = createScholarships({
     db,
@@ -1626,6 +1655,7 @@ export async function createApplication(env: Env): Promise<Application> {
   const adminLearningHistory = createAdminLearningHistory({ db, env, clock })
   const hubAccessCheck = createHubAccessCheck({ env, clock, db })
   const canonicalCreationRetirement = createCanonicalCreationRetirement({ env, clock, db })
+  const activityDemoPrivate = new DrizzleActivityDemoPrivateRepository(db, clock)
   const hubModerationDelivery = createHubModerationDeliveryService(env, db)
   const conversationHistory = createConversationHistory({ db, env, clock })
   const conversations = createConversations({
@@ -1654,6 +1684,8 @@ export async function createApplication(env: Env): Promise<Application> {
       helpOrigin: (actor, subject, lessonId, sectionId) =>
         learningExecution.helpOrigin({ actor, storage: subject.storage }, lessonId, sectionId),
     },
+    // Ajuda de oficina ao vivo: vaga e acesso atuais, para a equipe do encontro (Etapa 4).
+    workshops: liveService,
     activities: activityLibrary.learner,
     guardianAuthority,
     learnerSubject,
@@ -1733,7 +1765,7 @@ export async function createApplication(env: Env): Promise<Application> {
       games: guardianGames,
       internalToken: env.INTERNAL_API_TOKEN,
     },
-    ...commerceFulfillmentHttpDeps({ db, clock, env }),
+    ...commerceFulfillmentHttpDeps({ db, clock, env, live: liveService }),
     ...scholarships.httpDeps,
     ...supportRouting.httpDeps,
     editorial: {
@@ -1759,6 +1791,7 @@ export async function createApplication(env: Env): Promise<Application> {
     ...adminLearningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
     ...canonicalCreationRetirement.httpDeps,
+    activityDemoPrivate: { repository: activityDemoPrivate, internalToken: env.INTERNAL_API_TOKEN },
     hubModerationDelivery: {
       service: hubModerationDelivery,
       internalToken: env.INTERNAL_API_TOKEN,
@@ -1987,6 +2020,7 @@ export async function createApplication(env: Env): Promise<Application> {
       publicacoes: publicacoesDeCenarios,
       internalToken: env.INTERNAL_API_TOKEN,
     },
+    currentOwnedLesson,
     creations: {
       pintaLessonSeal: {
         kids: new PintaLessonDraftService(
@@ -2283,7 +2317,8 @@ export async function createApplication(env: Env): Promise<Application> {
       !renewalReminderSender &&
       !challengeLifecycleSender &&
       !accessEndedSender &&
-      !courseRemindersSender
+      !courseRemindersSender &&
+      !activityPlayer.noticeEnabled
     )
       return
     // `false` = outra réplica (ou um ciclo anterior desta) está enviando agora.
@@ -2292,10 +2327,15 @@ export async function createApplication(env: Env): Promise<Application> {
       await challengeLifecycleSender?.runCycle()
       await accessEndedSender?.runCycle()
       await courseRemindersSender?.runCycle()
+      await activityPlayer.runNoticeCycle()
     })
   }
   const hasLifecycleSenders = Boolean(
-    renewalReminderSender || challengeLifecycleSender || accessEndedSender || courseRemindersSender,
+    renewalReminderSender ||
+      challengeLifecycleSender ||
+      accessEndedSender ||
+      courseRemindersSender ||
+      activityPlayer.noticeEnabled,
   )
 
   // Disparos sem lançar, um por vez nesta réplica (o boot e o timer podem coincidir); `stop()`
@@ -2449,6 +2489,7 @@ import { createCanonicalCreationRetirement } from './canonical-creation-retireme
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
+import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'
 import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/gateways/learner-certificate-identity-http.gateway'

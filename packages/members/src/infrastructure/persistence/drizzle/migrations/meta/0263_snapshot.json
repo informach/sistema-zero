@@ -1,6 +1,6 @@
 {
-  "id": "768009bd-937d-4e5d-95cd-d03168e44788",
-  "prevId": "b41df623-8163-45ef-9973-8dfc9f97177f",
+  "id": "ba969199-6635-4700-b81b-94452596221e",
+  "prevId": "ac05f0bb-d72a-40fb-af24-d31c58bf87ef",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -879,6 +879,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "owner": {
+          "name": "owner",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
         "work": {
           "name": "work",
           "type": "jsonb",
@@ -1008,7 +1014,11 @@
       "checkConstraints": {
         "access_work_starts_work_check": {
           "name": "access_work_starts_work_check",
-          "value": "(jsonb_typeof(\"members\".\"access_work_starts\".\"work\") = 'object' and \"members\".\"access_work_starts\".\"work\"->>'kind' in ('created_work', 'activity_attempt', 'journey_execution', 'assignment_variation_response')) is true"
+          "value": "(jsonb_typeof(\"members\".\"access_work_starts\".\"work\") = 'object' and \"members\".\"access_work_starts\".\"work\"->>'kind' in ('created_work', 'activity_attempt', 'activity_demo', 'journey_execution', 'assignment_variation_response')) is true"
+        },
+        "access_work_starts_owner_check": {
+          "name": "access_work_starts_owner_check",
+          "value": "(\n      (\"members\".\"access_work_starts\".\"owner\" is null and \"members\".\"access_work_starts\".\"work\"->>'kind' <> 'activity_demo') or\n      (jsonb_typeof(\"members\".\"access_work_starts\".\"owner\") = 'object' and \"members\".\"access_work_starts\".\"owner\"->>'kind' = 'adult_account'\n       and \"members\".\"access_work_starts\".\"owner\"->>'accountId' ~ '^[0-9a-fA-F-]{36}$'\n       and \"members\".\"access_work_starts\".\"work\"->>'kind' = 'activity_demo' and \"members\".\"access_work_starts\".\"work\"->>'accountId' = \"members\".\"access_work_starts\".\"owner\"->>'accountId')\n    ) is true"
         },
         "access_work_starts_source_check": {
           "name": "access_work_starts_source_check",
@@ -1222,13 +1232,13 @@
           "name": "creator_account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "family_id": {
           "name": "family_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "library_id": {
           "name": "library_id",
@@ -1453,10 +1463,6 @@
           "name": "activity_attempts_origin_check",
           "value": "\"members\".\"activity_attempts\".\"origin_kind\" in ('family_library', 'workshop', 'institution_assignment') and \"members\".\"activity_attempts\".\"origin\" ->> 'kind' = \"members\".\"activity_attempts\".\"origin_kind\""
         },
-        "activity_attempts_owner_check": {
-          "name": "activity_attempts_owner_check",
-          "value": "\"members\".\"activity_attempts\".\"origin_kind\" = 'institution_assignment' or (\"members\".\"activity_attempts\".\"family_id\" is not null and \"members\".\"activity_attempts\".\"creator_account_id\" is not null)"
-        },
         "activity_attempts_closed_check": {
           "name": "activity_attempts_closed_check",
           "value": "(\"members\".\"activity_attempts\".\"state\" in ('abandoned', 'blocked_by_policy', 'closed_pending_validation')) = (\"members\".\"activity_attempts\".\"closed_reason\" is not null)"
@@ -1468,6 +1474,313 @@
         "activity_attempts_predecessor_check": {
           "name": "activity_attempts_predecessor_check",
           "value": "\"members\".\"activity_attempts\".\"predecessor_attempt_id\" is null or \"members\".\"activity_attempts\".\"predecessor_attempt_id\" <> \"members\".\"activity_attempts\".\"id\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.activity_demo_private_objects": {
+      "name": "activity_demo_private_objects",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "demo_id": {
+          "name": "demo_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "step_id": {
+          "name": "step_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "storage_key": {
+          "name": "storage_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "issued_at": {
+          "name": "issued_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "committed_at": {
+          "name": "committed_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "intent_hash": {
+          "name": "intent_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "claim_token": {
+          "name": "claim_token",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "claimed_at": {
+          "name": "claimed_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "not_before": {
+          "name": "not_before",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tombstone_sha256": {
+          "name": "tombstone_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tombstone_etag": {
+          "name": "tombstone_etag",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "demo_private_object_owner_idx": {
+          "name": "demo_private_object_owner_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "demo_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "demo_private_object_queue_idx": {
+          "name": "demo_private_object_queue_idx",
+          "columns": [
+            {
+              "expression": "not_before",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "demo_private_object_operation_owner_fk": {
+          "name": "demo_private_object_operation_owner_fk",
+          "tableFrom": "activity_demo_private_objects",
+          "tableTo": "activity_demo_private_operations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "operation_id",
+            "account_id"
+          ],
+          "columnsTo": [
+            "id",
+            "account_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "demo_private_object_key_uq": {
+          "name": "demo_private_object_key_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "storage_key"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "demo_private_object_key_ck": {
+          "name": "demo_private_object_key_ck",
+          "value": "\"members\".\"activity_demo_private_objects\".\"storage_key\"=concat('activity-demos/v2/',\"members\".\"activity_demo_private_objects\".\"account_id\"::text,'/',\"members\".\"activity_demo_private_objects\".\"demo_id\"::text,'/',\"members\".\"activity_demo_private_objects\".\"id\"::text,'/',\"members\".\"activity_demo_private_objects\".\"step_id\"::text,'/',\"members\".\"activity_demo_private_objects\".\"sha256\",'.json') and \"members\".\"activity_demo_private_objects\".\"sha256\" ~ '^[0-9a-f]{64}$'"
+        },
+        "demo_private_object_state_ck": {
+          "name": "demo_private_object_state_ck",
+          "value": "\"members\".\"activity_demo_private_objects\".\"attempts\">=0 and (\"members\".\"activity_demo_private_objects\".\"operation_id\" is null)=(\"members\".\"activity_demo_private_objects\".\"intent_hash\" is null) and (\"members\".\"activity_demo_private_objects\".\"claim_token\" is null)=(\"members\".\"activity_demo_private_objects\".\"claimed_at\" is null) and (\"members\".\"activity_demo_private_objects\".\"claim_token\" is null)=(\"members\".\"activity_demo_private_objects\".\"lease_until\" is null) and (\"members\".\"activity_demo_private_objects\".\"completed_at\" is null)=(\"members\".\"activity_demo_private_objects\".\"tombstone_sha256\" is null) and (\"members\".\"activity_demo_private_objects\".\"completed_at\" is null)=(\"members\".\"activity_demo_private_objects\".\"tombstone_etag\" is null) and (\"members\".\"activity_demo_private_objects\".\"attempts\"=0 or \"members\".\"activity_demo_private_objects\".\"operation_id\" is not null) and (\"members\".\"activity_demo_private_objects\".\"completed_at\" is null or \"members\".\"activity_demo_private_objects\".\"attempts\">0)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.activity_demo_private_operations": {
+      "name": "activity_demo_private_operations",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest_hash": {
+          "name": "manifest_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest": {
+          "name": "manifest",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "emission_evidence": {
+          "name": "emission_evidence",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "legacy_hold": {
+          "name": "legacy_hold",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "sql_record": {
+          "name": "sql_record",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sql_removed_at": {
+          "name": "sql_removed_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "confirmed_at": {
+          "name": "confirmed_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "demo_private_operation_owner_uq": {
+          "name": "demo_private_operation_owner_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "account_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "demo_private_operation_kind_ck": {
+          "name": "demo_private_operation_kind_ck",
+          "value": "\"members\".\"activity_demo_private_operations\".\"kind\" in ('emission_cut','adult_removal','legacy_account','retention') and (\"members\".\"activity_demo_private_operations\".\"kind\"='emission_cut')=(\"members\".\"activity_demo_private_operations\".\"account_id\" is null) and (\"members\".\"activity_demo_private_operations\".\"kind\"='emission_cut')=(\"members\".\"activity_demo_private_operations\".\"emission_evidence\" is not null) and (\"members\".\"activity_demo_private_operations\".\"kind\"<>'emission_cut' or (\"members\".\"activity_demo_private_operations\".\"id\"='d36c047e-1b55-4e88-b8d3-b77e44d8a777'::uuid and \"members\".\"activity_demo_private_operations\".\"state\"='confirmed' and \"members\".\"activity_demo_private_operations\".\"manifest\"='[]'::jsonb))"
+        },
+        "demo_private_operation_state_ck": {
+          "name": "demo_private_operation_state_ck",
+          "value": "\"members\".\"activity_demo_private_operations\".\"state\" in ('private_pending','confirmed') and (\"members\".\"activity_demo_private_operations\".\"state\"='confirmed')=(\"members\".\"activity_demo_private_operations\".\"confirmed_at\" is not null) and \"members\".\"activity_demo_private_operations\".\"legacy_hold\">=0 and (\"members\".\"activity_demo_private_operations\".\"state\"<>'confirmed' or \"members\".\"activity_demo_private_operations\".\"legacy_hold\"=0)"
+        },
+        "demo_private_operation_hash_ck": {
+          "name": "demo_private_operation_hash_ck",
+          "value": "\"members\".\"activity_demo_private_operations\".\"request_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"activity_demo_private_operations\".\"manifest_hash\" ~ '^[0-9a-f]{64}$'"
         }
       },
       "isRLSEnabled": false
@@ -1727,6 +2040,174 @@
           "value": "\"members\".\"activity_editorial_reviews\".\"decision\" <> 'approved' or \"members\".\"activity_editorial_reviews\".\"qualification\" = '[]'::jsonb"
         }
       },
+      "isRLSEnabled": false
+    },
+    "members.activity_guardian_demo_revisions": {
+      "name": "activity_guardian_demo_revisions",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "demo_id": {
+          "name": "demo_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "step_id": {
+          "name": "step_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision": {
+          "name": "revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "storage_key": {
+          "name": "storage_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "activity_guardian_demo_revisions_demo_id_activity_guardian_demos_id_fk": {
+          "name": "activity_guardian_demo_revisions_demo_id_activity_guardian_demos_id_fk",
+          "tableFrom": "activity_guardian_demo_revisions",
+          "tableTo": "activity_guardian_demos",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "demo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "activity_guardian_demo_revisions_step_uq": {
+          "name": "activity_guardian_demo_revisions_step_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "demo_id",
+            "step_id",
+            "revision"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "activity_guardian_demo_revisions_values_check": {
+          "name": "activity_guardian_demo_revisions_values_check",
+          "value": "\"members\".\"activity_guardian_demo_revisions\".\"revision\" >= 1 and \"members\".\"activity_guardian_demo_revisions\".\"sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"activity_guardian_demo_revisions\".\"bytes\" between 2 and 2097152"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.activity_guardian_demos": {
+      "name": "activity_guardian_demos",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "library_id": {
+          "name": "library_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activity_id": {
+          "name": "activity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision_id": {
+          "name": "revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "variant_id": {
+          "name": "variant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "activity_guardian_demos_target_uq": {
+          "name": "activity_guardian_demos_target_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "account_id",
+            "revision_id",
+            "variant_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.activity_libraries": {
@@ -2013,6 +2494,133 @@
         "activity_materials_state_check": {
           "name": "activity_materials_state_check",
           "value": "(\"members\".\"activity_materials\".\"state\" = 'reserved' and \"members\".\"activity_materials\".\"confirmed_at\" is null) or (\"members\".\"activity_materials\".\"state\" = 'confirmed' and \"members\".\"activity_materials\".\"confirmed_at\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.activity_measurements": {
+      "name": "activity_measurements",
+      "schema": "members",
+      "columns": {
+        "activity_id": {
+          "name": "activity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision_id": {
+          "name": "revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "variant_id": {
+          "name": "variant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "step_id": {
+          "name": "step_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage": {
+          "name": "stage",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "after_completion": {
+          "name": "after_completion",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rounds": {
+          "name": "rounds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correct_rounds": {
+          "name": "correct_rounds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "first_try_rounds": {
+          "name": "first_try_rounds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seconds": {
+          "name": "seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "time_reports": {
+          "name": "time_reports",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "activity_measurements_activity_idx": {
+          "name": "activity_measurements_activity_idx",
+          "columns": [
+            {
+              "expression": "activity_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "day",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "activity_measurements_pk": {
+          "name": "activity_measurements_pk",
+          "columns": [
+            "revision_id",
+            "variant_id",
+            "step_id",
+            "day",
+            "after_completion"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "activity_measurements_counts_check": {
+          "name": "activity_measurements_counts_check",
+          "value": "\"members\".\"activity_measurements\".\"first_try_rounds\" >= 0 and \"members\".\"activity_measurements\".\"first_try_rounds\" <= \"members\".\"activity_measurements\".\"correct_rounds\" and \"members\".\"activity_measurements\".\"correct_rounds\" <= \"members\".\"activity_measurements\".\"rounds\" and \"members\".\"activity_measurements\".\"seconds\" >= 0 and \"members\".\"activity_measurements\".\"time_reports\" >= 0"
+        },
+        "activity_measurements_stage_check": {
+          "name": "activity_measurements_stage_check",
+          "value": "\"members\".\"activity_measurements\".\"stage\" in ('explore', 'create', 'test', 'play', 'close')"
         }
       },
       "isRLSEnabled": false
@@ -2408,6 +3016,171 @@
         "activity_revisions_sha_check": {
           "name": "activity_revisions_sha_check",
           "value": "\"members\".\"activity_revisions\".\"content_sha256\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.activity_suggestions": {
+      "name": "activity_suggestions",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "library_id": {
+          "name": "library_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activity_id": {
+          "name": "activity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision_id": {
+          "name": "revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "variant_id": {
+          "name": "variant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "suggested_by_account_id": {
+          "name": "suggested_by_account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "authorization_version": {
+          "name": "authorization_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "withdrawn_at": {
+          "name": "withdrawn_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "withdrawn_by_account_id": {
+          "name": "withdrawn_by_account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "activity_suggestions_open_uq": {
+          "name": "activity_suggestions_open_uq",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "activity_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"members\".\"activity_suggestions\".\"state\" = 'open'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "activity_suggestions_profile_idx": {
+          "name": "activity_suggestions_profile_idx",
+          "columns": [
+            {
+              "expression": "profile_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "state",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "activity_suggestions_operation_uq": {
+          "name": "activity_suggestions_operation_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "suggested_by_account_id",
+            "operation_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "activity_suggestions_state_check": {
+          "name": "activity_suggestions_state_check",
+          "value": "\"members\".\"activity_suggestions\".\"state\" in ('open', 'withdrawn') and (\"members\".\"activity_suggestions\".\"state\" = 'withdrawn') = (\"members\".\"activity_suggestions\".\"withdrawn_at\" is not null) and (\"members\".\"activity_suggestions\".\"withdrawn_at\" is null) = (\"members\".\"activity_suggestions\".\"withdrawn_by_account_id\" is null)"
+        },
+        "activity_suggestions_hash_check": {
+          "name": "activity_suggestions_hash_check",
+          "value": "\"members\".\"activity_suggestions\".\"request_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"activity_suggestions\".\"authorization_version\" >= 1"
         }
       },
       "isRLSEnabled": false
@@ -3923,31 +4696,7 @@
           "name": "creator_account_snapshot_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "origin_institution_id": {
-          "name": "origin_institution_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "origin_registration_id": {
-          "name": "origin_registration_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "origin_auth_created_at": {
-          "name": "origin_auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "institution_origin_sha256": {
-          "name": "institution_origin_sha256",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "created_at": {
           "name": "created_at",
@@ -3981,22 +4730,9 @@
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "canonical_learner_profiles_institution_origin_uq": {
-          "name": "canonical_learner_profiles_institution_origin_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "profile_id",
-            "institution_origin_sha256"
-          ]
-        }
-      },
+      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "canonical_learner_profiles_provenance_ck": {
-          "name": "canonical_learner_profiles_provenance_ck",
-          "value": "(\n      (\"members\".\"canonical_learner_profiles\".\"creator_account_snapshot_id\" is not null and \"members\".\"canonical_learner_profiles\".\"origin_institution_id\" is null and\n        \"members\".\"canonical_learner_profiles\".\"origin_registration_id\" is null and \"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\" is null and \"members\".\"canonical_learner_profiles\".\"institution_origin_sha256\" is null)\n      or (\"members\".\"canonical_learner_profiles\".\"creator_account_snapshot_id\" is null and \"members\".\"canonical_learner_profiles\".\"origin_institution_id\" is not null and\n        \"members\".\"canonical_learner_profiles\".\"origin_registration_id\" is not null and \"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\" is not null and\n        isfinite(\"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\") and \"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\"<=\"members\".\"canonical_learner_profiles\".\"created_at\" and\n        \"members\".\"canonical_learner_profiles\".\"institution_origin_sha256\"=encode(sha256(convert_to(concat_ws(chr(10),'institution-learning-origin-v1',\n          \"members\".\"canonical_learner_profiles\".\"origin_institution_id\"::text,\"members\".\"canonical_learner_profiles\".\"origin_registration_id\"::text,\n          to_char(\"members\".\"canonical_learner_profiles\".\"origin_auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')),'UTF8')),'hex'))\n    ) is true"
-        },
         "canonical_learner_profiles_dates_ck": {
           "name": "canonical_learner_profiles_dates_ck",
           "value": "\"members\".\"canonical_learner_profiles\".\"deleted_at\" is null or \"members\".\"canonical_learner_profiles\".\"deleted_at\" >= \"members\".\"canonical_learner_profiles\".\"created_at\""
@@ -8565,7 +9301,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "course_id": {
           "name": "course_id",
@@ -8605,9 +9341,15 @@
         }
       },
       "indexes": {
-        "course_ratings_user_subject_course_uq": {
-          "name": "course_ratings_user_subject_course_uq",
+        "course_ratings_subject_key_uq": {
+          "name": "course_ratings_subject_key_uq",
           "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
             {
               "expression": "user_id",
               "isExpression": false,
@@ -8615,7 +9357,22 @@
               "nulls": "last"
             },
             {
-              "expression": "subject_kind",
+              "expression": "course_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "course_ratings_user_course_uq": {
+          "name": "course_ratings_user_course_uq",
+          "columns": [
+            {
+              "expression": "user_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -12571,7 +13328,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "block_id": {
           "name": "block_id",
@@ -13916,189 +14673,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.journey_history_conversion_rows": {
-      "name": "journey_history_conversion_rows",
-      "schema": "members",
-      "columns": {
-        "run_id": {
-          "name": "run_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "seq": {
-          "name": "seq",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "table_name": {
-          "name": "table_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "key_before": {
-          "name": "key_before",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "key_after": {
-          "name": "key_after",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "original": {
-          "name": "original",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "journey_history_conversion_rows_subject_idx": {
-          "name": "journey_history_conversion_rows_subject_idx",
-          "columns": [
-            {
-              "expression": "subject_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "journey_history_conversion_rows_run_id_journey_history_conversion_runs_id_fk": {
-          "name": "journey_history_conversion_rows_run_id_journey_history_conversion_runs_id_fk",
-          "tableFrom": "journey_history_conversion_rows",
-          "tableTo": "journey_history_conversion_runs",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "run_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "journey_history_conversion_rows_pk": {
-          "name": "journey_history_conversion_rows_pk",
-          "columns": [
-            "run_id",
-            "seq"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.journey_history_conversion_runs": {
-      "name": "journey_history_conversion_runs",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "state": {
-          "name": "state",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "equivalences": {
-          "name": "equivalences",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "counts": {
-          "name": "counts",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "pending": {
-          "name": "pending",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "actor": {
-          "name": "actor",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "curriculum_switched": {
-          "name": "curriculum_switched",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "adult_curriculum_before": {
-          "name": "adult_curriculum_before",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "applied_at": {
-          "name": "applied_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "reverted_at": {
-          "name": "reverted_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "revert_counts": {
-          "name": "revert_counts",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "journey_history_conversion_runs_state_check": {
-          "name": "journey_history_conversion_runs_state_check",
-          "value": "\"members\".\"journey_history_conversion_runs\".\"state\" in ('applied', 'reverted')"
-        },
-        "journey_history_conversion_runs_revert_check": {
-          "name": "journey_history_conversion_runs_revert_check",
-          "value": "(\"members\".\"journey_history_conversion_runs\".\"state\" = 'reverted') = (\"members\".\"journey_history_conversion_runs\".\"reverted_at\" is not null)"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.kids_journey_earned": {
       "name": "kids_journey_earned",
       "schema": "members",
@@ -14864,7 +15438,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -17836,7 +18410,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -17903,6 +18477,33 @@
         }
       },
       "indexes": {
+        "lesson_block_progress_subject_key_uq": {
+          "name": "lesson_block_progress_subject_key_uq",
+          "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "block_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "lesson_block_progress_account_lesson_idx": {
           "name": "lesson_block_progress_account_lesson_idx",
           "columns": [
@@ -17956,11 +18557,10 @@
         }
       },
       "compositePrimaryKeys": {
-        "lesson_block_progress_subject_pk": {
-          "name": "lesson_block_progress_subject_pk",
+        "lesson_block_progress_user_id_block_id_pk": {
+          "name": "lesson_block_progress_user_id_block_id_pk",
           "columns": [
             "user_id",
-            "subject_kind",
             "block_id"
           ]
         }
@@ -18091,7 +18691,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -18110,18 +18710,18 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true
-        },
-        "last_completed_at": {
-          "name": "last_completed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
-        "lesson_completions_user_subject_lesson_uq": {
-          "name": "lesson_completions_user_subject_lesson_uq",
+        "lesson_completions_subject_key_uq": {
+          "name": "lesson_completions_subject_key_uq",
           "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
             {
               "expression": "user_id",
               "isExpression": false,
@@ -18129,7 +18729,22 @@
               "nulls": "last"
             },
             {
-              "expression": "subject_kind",
+              "expression": "lesson_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "lesson_completions_user_lesson_uq": {
+          "name": "lesson_completions_user_lesson_uq",
+          "columns": [
+            {
+              "expression": "user_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -18424,138 +19039,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "members.lesson_curriculum_refs": {
-      "name": "lesson_curriculum_refs",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "lesson_id": {
-          "name": "lesson_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "code": {
-          "name": "code",
-          "type": "varchar(16)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "text": {
-          "name": "text",
-          "type": "varchar(600)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "position": {
-          "name": "position",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "lesson_curriculum_refs_lesson_code_uq": {
-          "name": "lesson_curriculum_refs_lesson_code_uq",
-          "columns": [
-            {
-              "expression": "lesson_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "code",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "lesson_curriculum_refs_lesson_position_uq": {
-          "name": "lesson_curriculum_refs_lesson_position_uq",
-          "columns": [
-            {
-              "expression": "lesson_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "position",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "lesson_curriculum_refs_lesson_id_lessons_id_fk": {
-          "name": "lesson_curriculum_refs_lesson_id_lessons_id_fk",
-          "tableFrom": "lesson_curriculum_refs",
-          "tableTo": "lessons",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "lesson_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "lesson_curriculum_refs_code_check": {
-          "name": "lesson_curriculum_refs_code_check",
-          "value": "\"members\".\"lesson_curriculum_refs\".\"code\" ~ '^(EI|EF|EM)[0-9]{2}[A-Z]{2,3}[0-9]{2,3}$'"
-        },
-        "lesson_curriculum_refs_text_check": {
-          "name": "lesson_curriculum_refs_text_check",
-          "value": "char_length(btrim(\"members\".\"lesson_curriculum_refs\".\"text\")) between 3 and 600"
-        },
-        "lesson_curriculum_refs_position_check": {
-          "name": "lesson_curriculum_refs_position_check",
-          "value": "\"members\".\"lesson_curriculum_refs\".\"position\" between 0 and 19"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.lesson_draft_operations": {
       "name": "lesson_draft_operations",
       "schema": "members",
@@ -18720,7 +19203,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -18844,7 +19327,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "first_at": {
           "name": "first_at",
@@ -18867,6 +19350,39 @@
         }
       },
       "indexes": {
+        "lesson_material_downloads_subject_key_uq": {
+          "name": "lesson_material_downloads_subject_key_uq",
+          "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lesson_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "attachment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "lesson_material_downloads_course_idx": {
           "name": "lesson_material_downloads_course_idx",
           "columns": [
@@ -18906,13 +19422,12 @@
         }
       },
       "compositePrimaryKeys": {
-        "lesson_material_downloads_subject_pk": {
-          "name": "lesson_material_downloads_subject_pk",
+        "lesson_material_downloads_lesson_id_attachment_id_user_id_pk": {
+          "name": "lesson_material_downloads_lesson_id_attachment_id_user_id_pk",
           "columns": [
             "lesson_id",
             "attachment_id",
-            "user_id",
-            "subject_kind"
+            "user_id"
           ]
         }
       },
@@ -18944,7 +19459,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -18972,6 +19487,33 @@
         }
       },
       "indexes": {
+        "lesson_navigation_subject_key_uq": {
+          "name": "lesson_navigation_subject_key_uq",
+          "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lesson_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "lesson_navigation_account_idx": {
           "name": "lesson_navigation_account_idx",
           "columns": [
@@ -19005,11 +19547,10 @@
         }
       },
       "compositePrimaryKeys": {
-        "lesson_navigation_subject_pk": {
-          "name": "lesson_navigation_subject_pk",
+        "lesson_navigation_user_id_lesson_id_pk": {
+          "name": "lesson_navigation_user_id_lesson_id_pk",
           "columns": [
             "user_id",
-            "subject_kind",
             "lesson_id"
           ]
         }
@@ -19044,7 +19585,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -19073,9 +19614,15 @@
         }
       },
       "indexes": {
-        "lesson_progress_user_subject_lesson_uq": {
-          "name": "lesson_progress_user_subject_lesson_uq",
+        "lesson_progress_subject_key_uq": {
+          "name": "lesson_progress_subject_key_uq",
           "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
             {
               "expression": "user_id",
               "isExpression": false,
@@ -19083,7 +19630,22 @@
               "nulls": "last"
             },
             {
-              "expression": "subject_kind",
+              "expression": "lesson_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "lesson_progress_user_lesson_uq": {
+          "name": "lesson_progress_user_lesson_uq",
+          "columns": [
+            {
+              "expression": "user_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -19456,7 +20018,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -19503,6 +20065,39 @@
         }
       },
       "indexes": {
+        "lesson_section_progress_subject_key_uq": {
+          "name": "lesson_section_progress_subject_key_uq",
+          "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lesson_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "section_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "lesson_section_progress_account_idx": {
           "name": "lesson_section_progress_account_idx",
           "columns": [
@@ -19536,11 +20131,10 @@
         }
       },
       "compositePrimaryKeys": {
-        "lesson_section_progress_subject_pk": {
-          "name": "lesson_section_progress_subject_pk",
+        "lesson_section_progress_user_id_lesson_id_section_id_pk": {
+          "name": "lesson_section_progress_user_id_lesson_id_section_id_pk",
           "columns": [
             "user_id",
-            "subject_kind",
             "lesson_id",
             "section_id"
           ]
@@ -20370,6 +20964,22 @@
           "concurrently": false,
           "method": "btree",
           "with": {}
+        },
+        "live_enrollments_hold_operation_uq": {
+          "name": "live_enrollments_hold_operation_uq",
+          "columns": [
+            {
+              "expression": "(\"document\"->'hold'->>'operationId')",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"members\".\"live_enrollments\".\"document\"->'hold'->>'operationId' is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
@@ -20394,7 +21004,7 @@
       "checkConstraints": {
         "live_enrollments_status_check": {
           "name": "live_enrollments_status_check",
-          "value": "\"members\".\"live_enrollments\".\"status\" in ('active', 'revoked')"
+          "value": "\"members\".\"live_enrollments\".\"status\" in ('active', 'revoked', 'held', 'released')"
         }
       },
       "isRLSEnabled": false
@@ -21488,6 +22098,13 @@
           "primaryKey": false,
           "notNull": false
         },
+        "assistance_log": {
+          "name": "assistance_log",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp with time zone",
@@ -22572,12 +23189,19 @@
           "notNull": true,
           "default": true
         },
-        "share_journey_completions_with_school": {
-          "name": "share_journey_completions_with_school",
+        "live_voice": {
+          "name": "live_voice",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
-          "default": false
+          "default": true
+        },
+        "live_chat": {
+          "name": "live_chat",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
         },
         "updated_by": {
           "name": "updated_by",
@@ -25034,7 +25658,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -26881,6 +27505,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "provider": {
+          "name": "provider",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "model": {
+          "name": "model",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": false
+        },
         "reconcile_attempts": {
           "name": "reconcile_attempts",
           "type": "smallint",
@@ -26987,6 +27623,10 @@
         "studio_ai_attempt_cost": {
           "name": "studio_ai_attempt_cost",
           "value": "(\"members\".\"studio_ai_attempts\".\"status\" = 'confirmed' and \"members\".\"studio_ai_attempts\".\"actual_micro_usd\" is not null and \"members\".\"studio_ai_attempts\".\"actual_micro_usd\" between 0 and 1000000000) or (\"members\".\"studio_ai_attempts\".\"status\" <> 'confirmed' and \"members\".\"studio_ai_attempts\".\"actual_micro_usd\" is null)"
+        },
+        "studio_ai_attempt_provider": {
+          "name": "studio_ai_attempt_provider",
+          "value": "\"members\".\"studio_ai_attempts\".\"provider\" is null or \"members\".\"studio_ai_attempts\".\"provider\" in ('openai', 'anthropic', 'openrouter')"
         },
         "studio_ai_attempt_bounds": {
           "name": "studio_ai_attempt_bounds",
@@ -27942,7 +28582,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -27977,6 +28617,33 @@
         }
       },
       "indexes": {
+        "studio_lesson_bindings_subject_key_uq": {
+          "name": "studio_lesson_bindings_subject_key_uq",
+          "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "block_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "studio_lesson_bindings_account_idx": {
           "name": "studio_lesson_bindings_account_idx",
           "columns": [
@@ -28053,11 +28720,10 @@
         }
       },
       "compositePrimaryKeys": {
-        "studio_lesson_bindings_subject_pk": {
-          "name": "studio_lesson_bindings_subject_pk",
+        "studio_lesson_bindings_user_id_block_id_pk": {
+          "name": "studio_lesson_bindings_user_id_block_id_pk",
           "columns": [
             "user_id",
-            "subject_kind",
             "block_id"
           ]
         }
@@ -28296,7 +28962,7 @@
           "name": "subject_kind",
           "type": "text",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -28403,9 +29069,15 @@
         }
       },
       "indexes": {
-        "studio_submissions_user_subject_block_uq": {
-          "name": "studio_submissions_user_subject_block_uq",
+        "studio_submissions_subject_key_uq": {
+          "name": "studio_submissions_subject_key_uq",
           "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
             {
               "expression": "user_id",
               "isExpression": false,
@@ -28413,7 +29085,22 @@
               "nulls": "last"
             },
             {
-              "expression": "subject_kind",
+              "expression": "block_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "studio_submissions_user_block_uq": {
+          "name": "studio_submissions_user_block_uq",
+          "columns": [
+            {
+              "expression": "user_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -29712,17 +30399,11 @@
         }
       },
       "indexes": {
-        "teacher_threads_audience_context_uq": {
-          "name": "teacher_threads_audience_context_uq",
+        "teacher_threads_context_uq": {
+          "name": "teacher_threads_context_uq",
           "columns": [
             {
               "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "audience",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -30094,17 +30775,11 @@
         }
       },
       "indexes": {
-        "xp_events_user_audience_source_uq": {
-          "name": "xp_events_user_audience_source_uq",
+        "xp_events_user_source_uq": {
+          "name": "xp_events_user_source_uq",
           "columns": [
             {
               "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "audience",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -33292,7 +33967,8 @@
         "mural_publication",
         "general",
         "lesson_section",
-        "pinta_recovery"
+        "pinta_recovery",
+        "workshop_occurrence"
       ]
     },
     "members.xp_source_type": {

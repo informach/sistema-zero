@@ -18,7 +18,9 @@ import {
   AUTOMATION_MAX_CLARIFICATIONS,
   AUTOMATION_MAX_RESPONSES,
   commandHash,
+  type ModelSource,
   pilotEvaluationValid,
+  resolveModel,
 } from '../../../domain/ticket/automation'
 import type { Ticket } from '../../../domain/ticket/ticket'
 import { automationDiagnostics } from './automation-diagnostics'
@@ -57,9 +59,12 @@ export class DrizzleAutomationRepository implements AutomationRepository {
   }
   constructor(
     private readonly db: Database,
-    private readonly model: string | null,
+    private readonly modelSource: ModelSource,
   ) {}
 
+  private currentModel(): string | null {
+    return resolveModel(this.modelSource)
+  }
   private async policyReady(
     tx: HelpdeskTx,
     policy: typeof automationPolicy.$inferSelect,
@@ -71,7 +76,7 @@ export class DrizzleAutomationRepository implements AutomationRepository {
       .select()
       .from(automationEvaluations)
       .where(eq(automationEvaluations.id, policy.policy.evaluationId))
-    return pilotEvaluationValid(evaluation?.detail, this.model, at, policy.policy)
+    return pilotEvaluationValid(evaluation?.detail, this.currentModel(), at, policy.policy)
   }
   async policy(at: Date): Promise<AutomationPolicyView> {
     const [row] = await this.db
@@ -217,6 +222,10 @@ export class DrizzleAutomationRepository implements AutomationRepository {
           .where(eq(automationJobs.id, job.id))
         return null
       }
+      // A fila do serviço de IA ainda não foi lida (boot, serviço de IA fora do ar): o modelo
+      // avaliado é desconhecido, não diferente. O job espera o próximo ciclo, sem ir para humano.
+      if (policy.policy.mode === 'pilot' && this.currentModel() === null && job.deadlineAt > at)
+        return null
       if (
         !(await this.policyReady(tx, policy, at)) ||
         job.policyVersion !== policy.version ||
@@ -397,6 +406,11 @@ export class DrizzleAutomationRepository implements AutomationRepository {
         await handoffTicket(tx, ticket, reason, commitAt)
         return 'handoff' as const
       }
+      // A refreshed queue may change and return while inference is in flight. The
+      // evaluated CURRENT model alone does not prove which model wrote this reply.
+      const completedAttempts = run.attempts.filter((attempt) => attempt.outcome === 'completed')
+      const responseModelCurrent = () =>
+        completedAttempts.length === 1 && completedAttempts[0]?.model === this.currentModel()
       if (
         run.status !== 'completed' ||
         run.coverage !== 'covered' ||
@@ -416,6 +430,9 @@ export class DrizzleAutomationRepository implements AutomationRepository {
       )
         return fail('invalid_evidence')
       if (!(await this.sourcesValid(tx, run, ticket, commitAt))) return fail('sources_changed')
+      commitAt.setTime(Math.max(commitAt.getTime(), Date.now()))
+      if (!(await this.policyReady(tx, policy, commitAt)) || !responseModelCurrent())
+        return fail('policy_changed')
       commitAt.setTime(Math.max(commitAt.getTime(), Date.now()))
       if (
         !stored.leaseExpiresAt ||

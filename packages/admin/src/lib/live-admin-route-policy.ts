@@ -24,6 +24,8 @@ const PATTERNS: Record<AdminLiveMethod, readonly string[]> = {
     `cohorts/${UUID}/enrollments`,
     // Anotações da professora da aula PUBLICADA (equipe, ou professora da turma do curso).
     `lessons/${UUID}/teacher-notes`,
+    // Plano de conteúdo do encontro (proposta Família, Etapa 4): equipe da turma lê.
+    `${SESSION}/content-plan`,
   ],
   POST: [
     // Turma nova de um curso ao vivo: corpo `LiveCreateCohort` sem `courseId`.
@@ -32,6 +34,8 @@ const PATTERNS: Record<AdminLiveMethod, readonly string[]> = {
     `enrollments/${UUID}/(?:revoke|assign)`,
     `${SESSION}/recording/(?:publish|pause|resume|stop)`,
     `${SESSION}/occurrences`,
+    // Revisão explícita do plano (só a administração, conferida no gateway e no members).
+    `${SESSION}/content-plan`,
     `workspaces/${UUID}/(?:assistance|cancel-assistance|attach|return|cursor)`,
   ],
   PATCH: [`cohorts/${UUID}`],

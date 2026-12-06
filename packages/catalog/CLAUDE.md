@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/catalog
 
+
+## Vitrine das bibliotecas avulsas (proposta Família, 05/12/2026)
+
+"Avulsos para não assinantes": `POST /catalog/internal/family-prices/libraries` (consumidor de
+checkout, `private, no-store`; borda `catalog-family-price-libraries`, HMAC só do `funnel`) recebe
+o corpo estrito `{limit?, q?, after?}` e devolve `FamilyLibraryOfferListSchema` do Core
+(`{items, hasMore, nextCursor}`, itens com `libraryId, slug, title, mensal, anual`, preço por
+condição ou `null`). `limit` 1..50, padrão 20, limita a página, não o catálogo; `q` é uma busca
+normalizada de título. Cursor por UUID imutável e hash da busca, nunca autoridade. A SQL
+readonly/RR filtra vendabilidade ANTES de selecionar `limit+1` grupos de bibliotecas; depois
+lê as duas condições desses grupos. O cursor avança pelo último candidato examinado, inclusive
+quando a página não contém metadados qualificados. Regra pura em `domain/pricing/family-library-offers.ts`
+(`familyLibraryOfferList`): só entra a oferta `family_v2` vendável (`isSellable`, a mesma régua do
+`assertSellable` da cotação) cujo código é EXATAMENTE uma das duas condições da biblioteca congelada
+no produto (`familyLibraryOfferCodes` da identidade com a impressão certa); o resto fica de fora, a
+vitrine nunca adivinha. Não há teto global de 100 bibliotecas/200 ofertas. A vitrine
+não sabe da família: quem esconde de quem já assina é o funil (cobertura do Members), e a cotação
+continua recusando o que já está incluído. `POST /libraries/lookup` no mesmo prefixo recebe
+`{libraryId, slug}` e devolve `{request, item|null}` com eco exato, sem varrer a primeira página.
+Identidade presente corrompida é indisponibilidade; ausência qualificada é `null`. As duas rotas
+assinam o corpo completo e não criam cotações/pedidos. O GET recém-preparado não foi implantado
+e foi substituído, sem compatibilidade paralela. Testes: `tests/family-library-offers.test.ts`,
+`tests/db/family-library-offers-pagination.test.ts`, `tests/integration/server.test.ts` e
+`tests/db/family-library-quotes.test.ts`.
+
 ## Renovação do plano de 12 meses na cotação (proposta Família, 04/12/2026)
 
 `family-quote-eligibility.ts` (`renewalIneligibility`): com uma base vigente, o pacote só passa
@@ -10,6 +35,12 @@ renovação as extras do período atual não contam no teto e as novas não têm
 `buildFamilyQuote` (`family-price-revision.ts`) põe `renewsLicense` na base e limita o `expiresAt`
 ao início do período novo. Teste: "renovação do plano de 12 meses…" em
 `tests/family-pricing-eligibility.test.ts`.
+**Mês zerado pelo crédito do curso (proposta "base R$ 0"):** a base `one_time` que não cobre 12 meses
+civis (`familyBaseIsAnnual` do core) é o primeiro mês do mensal pago só pelo crédito. Com ela
+vigente, qualquer pacote é recusado com a data do fim ("O primeiro mês, pago com o crédito do curso,
+vai até DD/MM/AAAA. A mensalidade pode ser contratada a partir desse dia."), e a criança extra
+coterminal é a mensal (`familyBaseOfferMode`), cobrada pelos dias que faltam do mês. Teste: "mês sem
+cobrança do crédito do curso…".
 
 ## Regras da assinatura conferidas contra a tabela (proposta Família, 04/12/2026)
 
@@ -28,7 +59,10 @@ Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS
   extra"). Nomes neutros enquanto a marca é decidida: "Assinatura familiar" e "Criança extra".
   Bibliotecas selecionadas geram `biblioteca-<uuid>-{mensal,12-meses}-v2` (avulsas para quem não
   assina). Os avulsos de jogo e criação livre não são mais gerados; os códigos `-v1` e
-  documentos antigos continuam legíveis (`FamilyDraftOfferSchema` aceita 6 meses).
+  documentos antigos continuam legíveis (`FamilyDraftOfferSchema` aceita 6 meses). Os códigos
+  das quatro gerais vêm de `FAMILY_PACKAGE_OFFER_CODES` do Core e o slug da preparação, de
+  `familyOfferSlug` (o funil procura a oferta por ele para a assinatura pela conta); teste "os
+  códigos do pacote no Core…" em `tests/family-pricing-source.test.ts`.
 - **Schema da fonte:** `family_package`, `extra_profile` (`max_per_family` 3, termo
   `co_termed_prorata_by_days`), `standalone_course_credit`, `pause_reminder_days` [30, 60],
   `grace` (7 dias, tentativas D0/D3/D7), `referral_bonus`, `withdrawal_days` 7. Os blocos
@@ -43,7 +77,7 @@ Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS
   `activeFamilyPlan.base` (`licenseId`, `licenseVersion`, `pricingMode`, período vigente e
   `extraProfiles`, lido pelo Members de `purchase_source_periods`). `familyQuoteIneligibility`
   recusa: plano sem base ("não recebe criança extra por aqui; fale com a equipe": parceria e
-  legado), forma de pagamento diferente da base, período que termina hoje em São Paulo
+  legado), forma de pagamento diferente da base (`familyBaseOfferMode`), período que termina hoje em São Paulo
   (`contractDaysBetween` = 0) e extras da base + carrinho acima do teto. `buildFamilyQuote` aplica
   `prorateByRemainingDays` (referência = preço cheio da linha, período = o da base, entrada =
   `quotedAt`): bruto = cheio, desconto = cheio − cobrado, líquido = cobrado; o componente leva

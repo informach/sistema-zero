@@ -1,5 +1,114 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Valor recorrente da base mensal: a extra entra na mensalidade (proposta Família, 04/12/2026)
+
+`POST /payments/subscriptions/:id/recurring-amount` `{key, amountCents, itemName}` (só o funil pela
+borda, `payments-subscription-recurring-amount`): muda o valor das PRÓXIMAS cobranças da base
+mensal ("No mensal, o próximo período cobra R$ 297 e os extras ativos pelo preço previamente
+aceito"). Domínio em `domain/subscription/recurring-amount.ts`, serviço em
+`application/subscription/recurring-amount.service.ts`.
+- Cada mudança fica em `metadata.recurringAmountChanges` da assinatura (chave reservada: o
+  reembolso recusa, o ciclo não copia, a visão não mostra). Leitor estrito: 10 campos exatos,
+  chave única por consumidor, no máximo UMA aberta (`REQUESTED` ou `REVIEW`), 60 no histórico.
+- Fluxo: confere operação ativa (cartão/nova tentativa/cancelamento), lê a assinatura na Efí
+  (ativa, mesmo valor do agregado, próxima cobrança depois de amanhã em São Paulo, nenhuma
+  PENDING, última não FAILED), grava `REQUESTED` com as cobranças conhecidas, troca os itens
+  (`updateSubscriptionAmount`, estado absoluto: repetir é seguro) e lê de novo. Só confirma quando
+  a Efí mostra o valor novo; aí `amount` do agregado muda e a conferência do ciclo
+  (`chargeAmount`) passa a esperar o valor novo.
+- Repetir a chave nunca cria outra: devolve o estado ou retoma a conferência. Mesma chave com
+  outro valor/nome é 409 `RECURRING_AMOUNT_CONFLICT`; fora das condições, 409
+  `RECURRING_AMOUNT_UNAVAILABLE` sem gravar nada.
+- `ABANDONED` exige prova original NOT_SENT. Valor anterior observado ou tempo não provam não
+  envio. `REVIEW` preserva executor UNKNOWN/ACK e impede outra mudança concorrente; mesmo valor
+  sem execução nasce `CONFIRMED`. Sem prova terminal, manter conferência e acionar operação.
+- Rollout: Payments antes do Funil. Testes: `tests/application/recurring-amount.test.ts`,
+  `tests/unit/recurring-amount.test.ts` e o bloco "valor recorrente da base" em
+  `tests/integration/http-server.test.ts`.
+
+## A equipe fecha a mensalidade em revisão (proposta Família, 04/12/2026)
+
+A mudança em `REVIEW` não se resolve sozinha. `RecurringAmountReviewService`
+(`application/subscription/recurring-amount-review.service.ts`) + rotas
+`recurring-amount-review.routes.ts` (contratos `RecurringAmountReview*` e
+`RecurringAmountTeamResolutionRequestSchema` no core `commerce/family-order`):
+- `GET /payments/admin/recurring-amount-review?limit=50&cursor=...` (equipe regular atual):
+  páginas de até100 assinaturas em `REVIEW`, com `nextCursor` (`DrizzleRecurringAmountReviewRepository`,
+  containment do jsonb; cada agregado passa pelo leitor estrito). `GET …/:id`: a mudança e a Efí lida AGORA (valor, próxima execução,
+  cobranças fora das conhecidas) com `canConfirm`/`canRestore`.
+- `POST …/:id/resolve` `{consumerId, key, resolution: new_amount|previous_amount, note 10..500}`
+  (`requireAdminWrite`, acesso assistido e conta de responsável recusados, ator = uuid do
+  `x-auth-user-id`, nunca do corpo): lê a Efí de novo e só aceita o que ela já mostra
+  (`new_amount` com ACK original e Efí no valor novo; `previous_amount` com NOT_SENT original e
+  Efí no anterior) e com o agregado ainda no valor anterior. UNKNOWN nunca é promovido por preço. Nenhuma escrita na Efí. Grava `TEAM_CONFIRMED` (o `amount` passa ao
+  novo) ou `TEAM_RESTORED`, com `resolvedBy` e a nota da equipe; repetir a mesma resolução devolve
+  o estado sem ler a Efí; a outra é 409. Efí fora → 409 `RECURRING_AMOUNT_UNAVAILABLE`.
+- O recibo do funil continua com quatro estados: `TEAM_CONFIRMED` → `confirmed`,
+  `TEAM_RESTORED` → `abandoned` (o funil pede de novo com outra chave).
+- Leitor: os estados da equipe têm 12 campos (`resolvedBy` uuid, nota obrigatória, execução
+  `ACKNOWLEDGED` para TEAM_CONFIRMED ou `NOT_SENT` para TEAM_RESTORED); recibos históricos
+  incompatíveis exigem inventário e disposição operacional protegida, sem backfill inventado.
+- ⚠️ Rollout: **Payments antes de qualquer leitor novo** e sem voltar a versão depois que a equipe
+  fechar uma revisão: um Payments antigo recusa o registro de 12 campos (falha fechado na assinatura
+  inteira). Borda: `payments-admin-recurring-amount-review[-detail|-resolve]`.
+- Testes: `tests/application/recurring-amount-review.test.ts`, os casos da equipe em
+  `tests/unit/recurring-amount.test.ts` e "mensalidade em revisão" em
+  `tests/integration/http-server.test.ts`.
+
+## Revisão Família — crédito e pausa (04/12/2026)
+
+- Payments0040/0041 projetam apenas chaves imutáveis de claim/operação→pagamento, na MESMA TX
+  do CAS/outbox. Recibo/estado/valor ficam no agregado; consultar também o histórico. Backfill
+  ambíguo aborta e writer antigo sem projeção falha no COMMIT. Não apagar chave para liberar crédito.
+- Ausência de cobrança, qualquer que seja a idade, e FAILED recuperável de assinatura não
+  liberam reserva. A primeira mensalidade exige fonte PAID sem estorno ativo em cada rechecagem;
+  assinatura já criada mantém replay. Fonte do curso estornada após APPLIED exige conferência
+  do pedido ligado; não gera dívida/estorno da base automaticamente.
+- A primeira cobrança com crédito usa o consumidor FINANCEIRO autenticado (inclusive Gateway
+  re-assinante), não o nome lógico `funnel`. Ownership/exato pedido/charge/key/valor/prazo vêm
+  da reserva iniciada. O Gateway continua limitando as rotas do crédito ao Funnel na borda.
+- Devoluções parciais não recusadas impedem oferecer/reservar crédito integral do curso ou
+  troca de plano. PAID sozinho não comprova dinheiro disponível. Rechecagens mantêm a cerca.
+- Retomada da devolução parcial compara valor E motivo mesmo após perder CAS; chave do
+  vencedor não autoriza outro comando. Repetição exata consulta, nunca reenvia o PUT.
+- O histórico interno de compras expõe `hasFamilyBase` factual sem offerId fiscal genérico.
+  Campo ausente/legado ou histórico truncado não é prova de primeira assinatura.
+- Retry da pausa mantém `pausedFrom` original; trocar30/60 usa a mesma âncora. A revisão do
+  retorno factual (FAM-24) consulta a família/pedidos/funding; email+assinatura avulsa não é base.
+
+
+## Devolução parcial por componente (proposta Família, 04/12/2026)
+
+"Na saída antecipada do anual, encerrar os componentes vinculados e devolver individualmente a
+parcela cabível." `POST /payments/partial-refunds` (só o funil, `PartialRefundCommandSchema`:
+`paymentId`, `key`, `amountCents`, `reason`) devolve PARTE de um pagamento Pix pago. Cada
+devolução mora no próprio pagamento (`metadata.partialRefunds`, chave reservada; leitor estrito
+`readPartialRefunds` com 15 campos) e segue a disciplina do estorno integral: execução
+identificada durável ANTES do PUT, 2xx só prova a solicitação, liquidação pela consulta da
+devolução pelo id com o valor conferido (`getPixRefund`), resposta perdida fica `UNKNOWN` e a
+mesma chave nunca reenvia (consulta). Regras do agregado (`requestPartialRefund`): mesma chave
+com outro valor/motivo → 409; só PAID, só Pix com txid (cartão → 422
+`PARTIAL_REFUND_NOT_SUPPORTED`: a consulta disponível só mostra a cobrança inteira, sem prova
+do valor devolvido); uma em andamento por vez; até 20; a soma das não recusadas nunca passa do
+pago; não convive com estorno integral em andamento nem com crédito (troca de plano ou curso)
+vivo. Depois de qualquer devolução parcial, o estorno integral recusa
+(`PARTIAL_REFUND_CONFLICT`): devolveria de novo o que já saiu.
+
+**Evento `payment.partially_refunded` (05/12/2026).** Quando uma devolução parcial LIQUIDA
+(`observePartialRefund` → `SUCCEEDED`), o agregado emite `PaymentPartiallyRefundedEvent` no outbox
+da mesma transação: `{paymentId, consumerId, partialRefundId, amountInCents (desta devolução),
+settledRefundedInCents (soma liquidada), paidAmountInCents, completedAt}`, valores em string. O
+fan-out (`registerPaymentEventHandlers`) usa o dedup `<paymentId>:partial:<refundId>` (uma entrega
+por devolução e consumidor) e envia a quem assina `payment.partially_refunded` **ou**
+`payment.refunded` (`alsoSubscribedTo`): os consumidores já registrados com `payment.refunded`
+(fiscal, referrals, funil) recebem sem rodar de novo o seed, que rotacionaria o segredo. Quem não
+trata o evento responde ok. A leitura interna e a do Admin trazem
+`partialRefundedAmountInCents` (soma liquidada, string); os consumidores leem o total dali, nunca
+somam payloads, então ordem e repetição não importam. Quem consome: referrals (bônus proporcional)
+e fiscal (nota pelo valor líquido). As leituras de negócio já descontam a parcial liquidada
+(`settledRefundsSql`). ⚠️ Deploy: Payments ANTES de referrals e fiscal (os dois leem o campo novo;
+ausente vale zero).
+
 ## Crédito do curso avulso: reserva no pagamento do curso (proposta Família, 04/12/2026)
 
 A reserva mora no PRÓPRIO pagamento do curso, em `metadata.courseCredit` (+ `courseCreditHistory`
@@ -21,20 +130,55 @@ estados RESERVED → EXECUTING → APPLIED | RELEASED), métodos no `PaymentAggr
 - **Aplicar**: sem cobrança, `zeroCharge: true` direto da reserva; com cobrança, só EXECUTING e
   cada chave com pagamento PAID deste pedido (`metadata.familyOrderId` e `chargeId` conferidos).
 - **Devolver**: da reserva, `BEFORE_TARGET_EXECUTION`; depois de iniciar, só com prova
-  (`TARGETS_UNPAID`): cada cobrança FAILED/EXPIRED/CANCELED, ou ausente depois de 120 s do
-  início. PENDING ou ainda na janela → 503 `COURSE_CREDIT_RELEASE_PENDING` (repetir); paga → 409.
+  (`TARGETS_UNPAID`): cada cobrança terminal sem pagamento (FAILED avulsa, EXPIRED ou CANCELED).
+  Ausente, PENDING ou FAILED de assinatura recuperável → 503 `COURSE_CREDIT_RELEASE_PENDING`;
+  paga → 409. Tempo decorrido não é prova de não execução: nunca liberar pela idade da tentativa.
   Aplicado nunca volta por aqui.
-- **Estorno do curso**: reserva não usada é devolvida no mesmo CAS (`SOURCE_REFUNDED`); iniciada
-  ou aplicada → `COURSE_CREDIT_IN_USE` (409). A conferência da equipe para estornar curso já usado
-  é o incremento seguinte.
+- **Primeira mensalidade com o crédito** (passo 6): `POST /subscriptions` aceita `courseCreditId`
+  (uuid). `CourseCreditFirstChargeGuard` (`application/create-subscription/course-credit-first-charge.ts`)
+  roda ANTES de qualquer efeito: num pedido da família (`metadata.familyOrderId`), primeira
+  cobrança reduzida sem `planChangeCredit` exige o `courseCreditId` (400); com ele, só o consumidor
+  `funnel`, com `orderId`/`chargeId` na metadata e `firstChargeAmountInCents`. A reserva precisa
+  estar EXECUTING, do mesmo consumidor e pedido, com `{idempotencyKey, chargeId}` desta assinatura
+  entre os alvos, crédito exato (`amountInCents − firstChargeAmountInCents`) e dentro de
+  `COURSE_CREDIT_CHARGE_AUTHORITY_MS` (60 s; o funil despacha logo depois de iniciar) desde
+  o início (`courseCreditAuthorizesCharge`, domínio). Fora disso → 409 `COURSE_CREDIT_CONFLICT`,
+  "Nenhuma cobrança foi feita". A mesma conferência é o `assertAuthority` do
+  `FirstChargeSetupService` (antes de preparar e antes de ativar na Efí). As seguintes cobram o
+  preço cheio (fluxo do cupom na primeira cobrança).
+- **Aplicar/devolver com assinatura**: `CourseCreditService.targetPayment` cai, sem pagamento pela
+  chave do pedido, na assinatura da chave de idempotência (`metadata.familyOrderId` e `chargeId`
+  conferidos, divergência → conflito) e acha a primeira cobrança pela chave sintética
+  `sub:<id>:charge:<chargeId da origem confirmada>`. Teste: `tests/application/course-credit-first-charge.test.ts`.
+- Rollout: **Payments antes de Funnel**. O corpo de `POST /subscriptions` não é estrito: um Payments
+  antigo descartaria o `courseCreditId` e cobraria a primeira mensalidade reduzida sem conferir a reserva.
+- **Estorno do curso** ("Estorno do avulso invalida crédito ainda não usado. Se já houve uso,
+  vincular os pedidos para conciliação… sem criar cobrança automática de surpresa"): reserva não
+  usada é devolvida no mesmo CAS (`SOURCE_REFUNDED`); iniciada (pedido em andamento) →
+  `COURSE_CREDIT_IN_USE` (409, espera). **Aplicada** (passo 8) só com a conferência da equipe:
+  `POST /payments/admin/payments/:id/refund` aceita o corpo OPCIONAL e estrito
+  `{courseCreditAcknowledgment: {claimId, orderId}}` (sem corpo = o estorno de sempre; corpo fora
+  do contrato → 400). Sem ela → 409 `COURSE_CREDIT_REFUND_ACK_REQUIRED`; reserva ou pedido
+  diferentes do que a tela mostrou (ou conferência sem crédito aplicado) → 409
+  `COURSE_CREDIT_CONFLICT`. O ator vem do `x-auth-user-id` e acesso assistido
+  (`x-auth-impersonator-id`) é recusado (403). `PaymentAggregate.requestRefund(now, ack)` grava
+  `metadata.courseCreditRefundAcknowledgment` `{claimId, orderId, familyId, amountInCents,
+  actorId, acknowledgedAt}` NO MESMO CAS da operação de estorno, conferido pelo leitor estrito
+  ANTES de gravar (ator fora do registro → 400, nada gravado). A reserva continua APPLIED (o
+  desconto aconteceu) e nenhuma cobrança nasce daqui: o pedido ligado fica para a conciliação.
+  `AdminPaymentView.courseCredit` (`id`, `orderId`, `familyId`, `buyerAccountId`,
+  `amountInCents`, `state`, `refundAcknowledgment`) leva isso ao Admin. Borda:
+  `payments-admin-refund` ganhou `maxBodyBytes: 1024`.
 - **Banco** (migration `0039_bizarre_abomination`, só três índices únicos parciais em `payments`):
   id da reserva, (consumidor, operação) e **uma reserva viva por família** (`state <> 'RELEASED'`).
   A recusa do índice da família vira `COURSE_CREDIT_FAMILY_TAKEN` (409).
-- `courseCredit*` é reservado ao sistema (`assertRefundMetadataNotSupplied`) e sai das leituras
-  públicas (`payment-view.ts`).
-- Provas: `tests/application/course-credit.test.ts`, `tests/db/course-credit.test.ts` (duas abas
-  no mesmo curso, uma família um crédito, repetição pelo índice) e o bloco "crédito do curso
-  avulso" de `tests/integration/http-server.test.ts`.
+- `courseCredit*` (incl. `courseCreditRefundAcknowledgment`) é reservado ao sistema
+  (`assertRefundMetadataNotSupplied`) e sai das leituras públicas (`payment-view.ts`).
+- Provas: `tests/application/course-credit.test.ts` (inclui o estorno do curso já usado: sem
+  conferência, tela velha, ator inválido e a conferência gravada), `tests/db/course-credit.test.ts`
+  (duas abas no mesmo curso, uma família um crédito, repetição pelo índice) e o bloco "crédito do
+  curso avulso" de `tests/integration/http-server.test.ts` (rota do estorno com e sem corpo,
+  corpo extra, acesso assistido, sem ator, tela velha).
 
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 
@@ -44,7 +188,7 @@ automática." Não existe estado PAUSED: a pausa é o MESMO `CancelSubscriptionS
 - **Rota** `POST /payments/my/subscriptions/:id/pause` `{reminderDays: 30|60}` (estrito; borda
   `payments-my-subscription-pause`, 1 KB). Exige `x-auth-user-id` (o ator do lembrete). Resposta
   `{subscription, reminder: {days, remindAt}}`. 409 `SUBSCRIPTION_PAUSE_UNAVAILABLE` fora do mensal
-  familiar ativo (`isPausableSubscription`: `intervalMonths === 1` e `isFamilyOrderSubscription`);
+  familiar ativo (`isPausableSubscription`: ciclo mensal + origem familiar + base canônica);
   409 `SUBSCRIPTION_CANCELLATION_PENDING` quando a operadora ainda não confirmou (o lembrete JÁ
   ficou guardado). Pausa sem lembrete é o cancelamento comum.
 - **`PauseSubscriptionService`** (`application/subscription-pause`): escopa pelo e-mail, cancela,
@@ -57,8 +201,12 @@ automática." Não existe estado PAUSED: a pausa é o MESMO `CancelSubscriptionS
   assinatura; pedir de novo só troca os dias enquanto PENDING, sem tentativas e sem posse viva.
   CHECKs de dias, estado, motivo, datas, tentativas e resolução.
 - **Envio** (`SendPauseReminderService` + `PauseReminderWorker`, 300 s, lote 10, posse 120 s,
-  `FOR UPDATE SKIP LOCKED`): só manda com a assinatura CANCELED/EXPIRED e sem outra assinatura
-  familiar ACTIVE do mesmo e-mail (`RETURNED`); cancelamento ainda pendente espera 1 h sem contar
+  `FOR UPDATE SKIP LOCKED`): só manda com a assinatura CANCELED/EXPIRED e prova privada atual de
+  ausência de outra base financiada da MESMA família. Inclui anual à vista, mês por crédito,
+  entrega pendente e cortes antecipados; assinatura avulsa de biblioteca não é base. Inventário
+  completo, família qualificada e janela original de2s são obrigatórios; legado sem familyId
+  ou fonte incerta fica WAIT. `not_active` de saída não comprova corte de acesso.
+  Cancelamento ainda pendente espera 1 h sem contar
   tentativa; falhas 15 min / 1 h / 6 h / 24 h e então FAILED. Messaging `family-pause-reminder`
   (`nome`, `dias`, `link`), idempotência `pause-reminder:<assinatura>`. O link reusa
   `RECOVERY_ADULT_BILLING_URL` (validado no construtor); sem Messaging ou sem essa URL o worker
@@ -830,3 +978,22 @@ consumer e `operationId`).
 - Nada aqui cria `payment.paid` nem cobrança de valor zero.
 - Prova: `tests/db/credit-applications.test.ts` (corrida pelo último saldo, retry, liberar depois de
   aplicar).
+
+
+## Revisão da composição Família (05/12/2026)
+
+Conciliação manual exige fonte própria regular Auth atual (`RecurringReviewAuthorityClient`),
+ator/SID/JWT originais e papel atual (TEAM para ler, ADMIN para resolver), até a transação final.
+UNKNOWN/EXECUTING não viram prova por preço observado. Confirmar requer ACK original; restaurar
+requer NOT_SENT original; sem novoPUT. As constraints diferidas executam antes da guarda final.
+
+Lista74: `GET /payments/admin/recurring-amount-review?limit=50&cursor=...` responde `{items,nextCursor}`.
+`RecurringAmountReviewListQuerySchema` no Core normaliza consulta estrita (máximo100). Cursor
+opaco/canônico por created_at/id imutáveis, com6dígitos de microssegundo do Postgres. Leitura
+singleRR, sem N+1 e com o orçamento original de2s; cada página exige autoridade atual vinculada
+à sua consulta. O Admin precisa consumir nextCursor, não descartar os casos depois de100.
+
+Consulta66: `POST /payments/subscriptions/:id/recurring-amount/receipt`, HMAC do consumidor dono e
+comando original inteiro. É somente leitura, com janela2s desdeonRequest (Auth/pool/SQL incluídos).
+Retorna missing ou recibo+executor originais; não chama request/reconcile, operadora ou writer.
+Missing não prova que um request anterior não está em voo; consumidor deve manter conferência.

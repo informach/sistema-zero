@@ -281,6 +281,27 @@
       "when": 1796408449712,
       "tag": "0039_bizarre_abomination",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796411812620,
+      "tag": "0040_parched_gravity",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796411821564,
+      "tag": "0041_course_credit_keys_backfill_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796422008848,
+      "tag": "0042_family_refund_attribution_guard",
+      "breakpoints": true
     }
   ]
 }

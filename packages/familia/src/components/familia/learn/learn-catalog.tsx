@@ -17,11 +17,14 @@ import {
 } from '@/lib/course-levels'
 import {
   continueWatching,
+  type EditorialShelf,
   type LearnCourse,
   type LearnTab,
+  parentShelf,
   readLearnTab,
   type SavedCourseRef,
   savedShelf,
+  trackCourses,
 } from '@/lib/learn-shelves'
 import { type CatalogFilters, useCatalogFilters } from '@/lib/use-catalog-filters'
 import { Shelf, ShelfItem } from './shelf'
@@ -39,18 +42,22 @@ const trackHref = (track: string) => `/aprender/trilhas/${track}`
 /**
  * O Aprender em prateleiras (proposta Família 1.8, tela "Aprender"): a busca no alto, as abas
  * (todas as trilhas, uma por trilha que tem curso e Minha lista) e as prateleiras. Na aba de todas:
- * "Continue assistindo", "Minha lista", uma prateleira por trilha e "Todos os cursos" com os
- * filtros. Com uma busca, as prateleiras saem e ficam os resultados. A busca, o acesso e a ordem
- * são do MESMO hook (`?q=&acesso=&ordem=`); a aba é `?aba=`. Só dados do catálogo, de Meus cursos
- * e da lista: nada de duração, professor ou trilha temática que o catálogo ainda não tem.
+ * "Continue assistindo", "Minha lista", as trilhas editoriais (uma prateleira por trilha da
+ * autoria, "Ver trilha" abre o objetivo e a sequência sugerida), as trilhas 2D e 3D e "Todos os
+ * cursos" com os filtros. Com uma busca, as prateleiras saem e ficam os resultados. A busca, o
+ * acesso e a ordem são do MESMO hook (`?q=&acesso=&ordem=`); a aba é `?aba=`. Só dados do
+ * catálogo, de Meus cursos, da lista e das trilhas publicadas: nada de duração ou professor.
  */
 export function LearnCatalog({
   courses,
   saved,
+  editorial = [],
 }: {
   courses: LearnCourse[]
   /** Os salvos, do mais novo ao mais antigo; `null` quando a lista não pôde ser lida agora. */
   saved: readonly SavedCourseRef[] | null
+  /** As trilhas editoriais já casadas com o catálogo (`editorialShelves`); vazia sem leitura. */
+  editorial?: readonly EditorialShelf[]
 }) {
   const searchParams = useSearchParams()
   const tab = readLearnTab(searchParams.get('aba'))
@@ -67,11 +74,12 @@ export function LearnCatalog({
 
   const tracks = useMemo(
     () =>
-      TRACKS.map((track) => summarizeTrack(courses, track)).filter(
+      TRACKS.map((track) => summarizeTrack(trackCourses(courses), track)).filter(
         (summary) => summary.courses.length > 0,
       ),
     [courses],
   )
+  const forParents = useMemo(() => parentShelf(courses), [courses])
   const tabs: LearnTab[] = [
     'todas',
     ...tracks.map((summary) => `trilha-${summary.track}` as LearnTab),
@@ -213,6 +221,22 @@ export function LearnCatalog({
               {shelfItems(mine)}
             </Shelf>
           ) : null}
+          {editorial.map((shelf) => (
+            <Shelf
+              key={shelf.id}
+              id={`trilha-editorial-${shelf.id}`}
+              title={shelf.name}
+              count={shelf.courses.length}
+              action={<ShelfLink href={trackHref(shelf.id)}>Ver trilha</ShelfLink>}
+            >
+              {shelfItems(shelf.courses)}
+            </Shelf>
+          ))}
+          {forParents.length > 0 ? (
+            <Shelf id="para-pais" title="Para pais" count={forParents.length}>
+              {shelfItems(forParents)}
+            </Shelf>
+          ) : null}
           {tracks.map((summary) => (
             <Shelf
               key={summary.track}
@@ -332,7 +356,7 @@ function AllCourses({
               <CatalogCourseCard
                 course={course}
                 progress={course.progress}
-                locked={lockedCourseLink(course.salesPageUrl)}
+                locked={lockedCourseLink(course)}
               />
             </li>
           ))}

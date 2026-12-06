@@ -28,7 +28,7 @@ export default async function DuplasPage() {
         text="Escolha duas crianças e uma atividade de biblioteca. Cada uma entra pelo próprio perfil e faz a sua parte."
       />
       {directory?.kind === 'ok' ? (
-        <PairsClient kids={kids} />
+        <PairsClient kids={kids} viewerId={session.id} />
       ) : (
         <p role="alert">Não deu para carregar as crianças da família agora. Tente de novo.</p>
       )}

@@ -10,7 +10,9 @@ import {
   VersionSchema,
 } from '@sistemazero/core/contracts'
 import {
+  FAMILY_PACKAGE_OFFER_CODES,
   FamilyOfferBenefitsSchema,
+  familyLibraryOfferCodes,
   type PriceSchedule,
   PriceScheduleSchema,
 } from '@sistemazero/core/family-commerce'
@@ -247,6 +249,14 @@ export const FamilyDraftOfferSchema = z
         code: 'custom',
         message: 'Proveniência incompatível com o estado de aprovação.',
       })
+    if (
+      draft.schedule.unit === 'additional_profile' &&
+      (draft.schedule.calculation !== 'fixed' || draft.benefits.additionalProfileCapacity !== 1)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Cada criança extra familiar exige preço fixo e capacidade de um perfil.',
+      })
     if (draft.schedule.buyer !== 'family')
       ctx.addIssue({
         code: 'custom',
@@ -378,20 +388,9 @@ function draftsFromParameters(
       library: library.slug,
       includesNewLibraryPublications: true,
     }
-    add(
-      `biblioteca-${library.libraryId}-mensal-v2`,
-      prices.library.family_monthly_cents,
-      1,
-      'library_family_license',
-      benefits,
-    )
-    add(
-      `biblioteca-${library.libraryId}-12-meses-v2`,
-      prices.library.family_annual_cents,
-      12,
-      'library_family_license',
-      benefits,
-    )
+    const codes = familyLibraryOfferCodes(library.libraryId)
+    add(codes.mensal, prices.library.family_monthly_cents, 1, 'library_family_license', benefits)
+    add(codes.anual, prices.library.family_annual_cents, 12, 'library_family_license', benefits)
     if (new Set(drafts.map((draft) => draft.schedule.id)).size !== drafts.length)
       throw new Error('Cada tabela comercial exige uma identidade distinta.')
     return Object.freeze(drafts)
@@ -407,14 +406,14 @@ function draftsFromParameters(
     digitalCatalog: true,
   }
   add(
-    'familia-completa-mensal-v2',
+    FAMILY_PACKAGE_OFFER_CODES.mensal.base,
     prices.family_package.monthly_cents,
     1,
     'family_contract',
     familyPackage,
   )
   add(
-    'familia-completa-12-meses-v2',
+    FAMILY_PACKAGE_OFFER_CODES.anual.base,
     prices.family_package.annual_cents,
     12,
     'family_contract',
@@ -423,9 +422,15 @@ function draftsFromParameters(
   // A criança extra acompanha a periodicidade e o término da base; a fração por dias restantes
   // é calculada na entrada em base existente (`prorateByRemainingDays`).
   const extra = { ...empty, additionalProfileCapacity: 1 }
-  add('perfil-extra-mensal-v2', prices.extra_profile.monthly_cents, 1, 'additional_profile', extra)
   add(
-    'perfil-extra-12-meses-v2',
+    FAMILY_PACKAGE_OFFER_CODES.mensal.extra,
+    prices.extra_profile.monthly_cents,
+    1,
+    'additional_profile',
+    extra,
+  )
+  add(
+    FAMILY_PACKAGE_OFFER_CODES.anual.extra,
     prices.extra_profile.annual_cents,
     12,
     'additional_profile',

@@ -33,6 +33,7 @@ import {
   GallerySourceUnavailableError,
 } from '../../domain/learning/gallery-source.errors'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { lessonFactAudience } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { GalleryCopyRepository } from '../../domain/ports/gallery-copy-repository.port'
@@ -123,6 +124,7 @@ export class GalleryDeliveryService {
         lessonId,
       }),
     )
+    const ownerAudience = lessonFactAudience(actor.subjectKind)
     await owned(() =>
       assertLessonUnlocked(
         this.courses,
@@ -187,8 +189,8 @@ export class GalleryDeliveryService {
       const { causalSha256 } = selection
       const source = await owned(() =>
         causalSha256 === undefined
-          ? this.readSelection(actor, tool, selection, course.audience)
-          : this.readCausalHead(actor, tool, selection, causalSha256, course.audience),
+          ? this.readSelection(actor, tool, selection, ownerAudience)
+          : this.readCausalHead(actor, tool, selection, causalSha256, ownerAudience),
       )
       const prefix = `creations/${actor.userId}/lesson-submissions/${blockId}/${input.requestId}/${generation}/${source.itemId}-${source.revision}`
       const item: GallerySubmissionItem = {
@@ -207,7 +209,7 @@ export class GalleryDeliveryService {
       for (const part of source.parts)
         copies.push({
           source: resolveCreationPartKey(
-            { userId: actor.userId, tool, itemId: source.itemId, audience: course.audience },
+            { userId: actor.userId, tool, itemId: source.itemId, audience: ownerAudience },
             part,
           ),
           destination: `${prefix}/parts/${part.hash}.gz`,

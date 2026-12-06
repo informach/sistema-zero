@@ -18,7 +18,10 @@ import {
   decideAttemptCompletion,
   deriveCompletionPolicy,
   isOpenAttemptState,
+  LearnerLibraryAccessSchema,
   type LearnerLibraryCard,
+  type LearnerLibraryPage,
+  LearnerLibraryPageSchema,
   OPEN_ATTEMPT_STATES,
   RecordParticipationCommandSchema,
   RestartAttemptCommandSchema,
@@ -28,9 +31,9 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
-import { ForbiddenError } from '@sistemazero/core/http'
 import type { SectionObjectiveRule } from '@sistemazero/core/learning'
 import type { Logger } from '@sistemazero/core/logging'
+import { CurrentActivityLearner } from '../../domain/activity-attempts/activity-operation-context'
 import {
   attemptErrors,
   attemptIdFor,
@@ -40,10 +43,17 @@ import {
   sha256Hex,
 } from '../../domain/activity-attempts/attempt'
 import {
+  citedLearnerMaterial,
+  latestRevisionOf,
+  projectStepOf,
+  resolveProjectSource,
+} from '../../domain/activity-attempts/project-source'
+import {
   ActivityAccessDeniedError,
   ActivityAccessUnavailableError,
   ActivityRevisionWithdrawnError,
 } from '../../domain/activity-library/errors'
+import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalogue.port'
 import type {
   AttemptRecord,
   DrizzleActivityAttemptRepository,
@@ -56,19 +66,20 @@ import type {
   DrizzleActivityLibraryRepository,
   PinnedActivityRevision,
 } from '../../infrastructure/persistence/drizzle/activity-library.repository'
+import type { WorkContinuityService } from '../access-rights/work-continuity.service'
 import type { LearnerGateSubject } from '../learning/lesson-section-gate'
+import { activityCatalogueQuery, qualifyCataloguePage } from './catalogue-page'
 
-type Actor = LearnerAccessDecisionRequest['actor']
-type Library = Pick<
-  DrizzleActivityLibraryRepository,
-  'pinnedRevision' | 'listLibraries' | 'listPublishedActivities'
->
+type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
 type Repository = Pick<
   DrizzleActivityAttemptRepository,
-  | 'inOperation'
+  | 'inLearnerOperation'
+  | 'insertOriginalWorkStart'
+  | 'workStartEvidence'
   | 'findAttempt'
   | 'findOpenSolo'
   | 'listAttempts'
+  | 'openForLearner'
   | 'insertAttempt'
   | 'casAttempt'
   | 'touchWorking'
@@ -80,7 +91,7 @@ type Repository = Pick<
   | 'setOperator'
   | 'lockAttempt'
   | 'lockSession'
-  | 'blockAttempt'
+  | 'blockWithdrawnAttempt'
   | 'hasSuccessor'
 >
 
@@ -90,13 +101,19 @@ export type ActivityRuleCheck = Readonly<{
   optional?: true
 }>
 /**
- * Regra executável de um critério `native_check` na revisão fixada. `null` = não há regra
- * resolvível (a convenção do `ruleRef` é pedido F3 à coordenação): a conferência fica
- * "indisponível" e nunca aprova.
+ * Regra executável de um critério `native_check` na variante da revisão fixada
+ * (`studio-objective:<id>`, `PinnedRevisionActivityRules`). `null` = não há regra resolvível
+ * (revisão antiga sem objetivo, convenção quebrada): a conferência fica "indisponível" e nunca
+ * aprova.
  */
 export interface ActivityRuleSource {
   resolve(
-    input: Readonly<{ revisionId: string; criterionId: string; ruleRef: string }>,
+    input: Readonly<{
+      revisionId: string
+      variantId: string
+      criterionId: string
+      ruleRef: string
+    }>,
   ): Promise<readonly ActivityRuleCheck[] | null>
 }
 /** Avaliador real do Estúdio (estrutura no Members, execução no studio-runtime). */
@@ -118,16 +135,10 @@ export const NO_CONFIRMER_IN_F1: ActivityConfirmerDirectory = {
 
 export type ActivityLearnerInput = Readonly<{
   subject: LearnerGateSubject
-  actor: Readonly<{ userId: string }>
+  actor: Readonly<{ userId: string; sessionExpiresAt?: string }>
 }>
-export type ActivityLearner = Readonly<{
-  profileId: string
-  accountId: string | null
-  familyId: string | null
-  actor: Actor
-}>
+export type ActivityLearner = CurrentActivityLearner
 
-const MAX_LIBRARIES = 24
 export const ACTIVITY_EVALUATOR_RELEASE = 'members-section-objectives-v1'
 
 const iso = (value: Date | null) => (value ? value.toISOString() : null)
@@ -173,18 +184,9 @@ export class ActivityAttemptService {
     private readonly deps: {
       repository: Repository
       library: Library
+      catalogue: ActivityCatalogueReader
       access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
-      continuity?: {
-        recordStart(input: {
-          profileId: string
-          work: { kind: 'activity_attempt'; attemptId: string }
-          licensedResource: {
-            kind: 'activity_library'
-            libraryId: string
-            catalogAudience: 'family'
-          }
-        }): Promise<unknown>
-      }
+      continuity?: Pick<WorkContinuityService, 'prepareStart'>
       rules: ActivityRuleSource
       evaluator: ActivityObjectiveEvaluator | null
       confirmers: ActivityConfirmerDirectory
@@ -197,17 +199,12 @@ export class ActivityAttemptService {
 
   /** Só a sessão de estudo atestada pelo Auth trabalha numa atividade. */
   async learner(input: ActivityLearnerInput): Promise<ActivityLearner> {
-    const context = await input.subject.storage.resolve()
-    if (context.kind !== 'learner_profile')
-      throw new ForbiddenError('A atividade é feita pela criança, na sessão de estudo.')
-    const profileId = context.scope.identity.profileId
-    if (profileId !== input.actor.userId) throw new ActivityAccessUnavailableError()
-    return {
-      profileId,
-      accountId: context.scope.identity.creatorAccountSnapshotId,
-      familyId: context.scope.verifiedActor.familyId,
-      actor: context.scope.actor,
-    }
+    return CurrentActivityLearner.capture(
+      input.subject.storage,
+      input.actor.userId,
+      input.actor.sessionExpiresAt,
+      this.deps.clock,
+    )
   }
 
   /**
@@ -225,14 +222,20 @@ export class ActivityAttemptService {
       resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
       action,
     })
-    if (library.status === 'allowed') return library
+    if (library.status === 'allowed') {
+      if (!library.actions.includes(action)) throw new ActivityAccessUnavailableError()
+      return learner.admit(library)
+    }
     if (attemptId && action !== 'start') {
       const work = await this.deps.access.decide({
         actor: learner.actor,
         resource: { kind: 'activity_attempt', attemptId },
         action,
       })
-      if (work.status === 'allowed') return work
+      if (work.status === 'allowed') {
+        if (!work.actions.includes(action)) throw new ActivityAccessUnavailableError()
+        return learner.admit(work)
+      }
       if (work.status === 'temporarily_unavailable') throw new ActivityAccessUnavailableError()
     }
     if (library.status === 'temporarily_unavailable') throw new ActivityAccessUnavailableError()
@@ -249,7 +252,12 @@ export class ActivityAttemptService {
     if (isOpenAttemptState(attempt.state)) {
       const pinned = await this.deps.library.pinnedRevision(attempt.revisionId)
       if (pinned?.revision.withdrawal?.blocksExecution) {
-        await this.deps.repository.blockAttempt(attempt.id, this.deps.clock())
+        await this.deps.repository.blockWithdrawnAttempt(
+          learner,
+          this.deps.library,
+          attempt,
+          this.deps.clock(),
+        )
         throw new ActivityRevisionWithdrawnError()
       }
     }
@@ -265,46 +273,78 @@ export class ActivityAttemptService {
   // ── Leituras ───────────────────────────────────────────────────────────────────────────
 
   /** Bibliotecas publicadas que a licença atual da família cobre para esta criança. */
-  async libraries(input: ActivityLearnerInput): Promise<readonly LearnerLibraryCard[]> {
+  async libraries(
+    input: ActivityLearnerInput,
+    rawQuery: unknown = {},
+  ): Promise<LearnerLibraryPage> {
     const learner = await this.learner(input)
-    const published = (await this.deps.library.listLibraries())
-      .filter((library) => library.state === 'published' && library.publishedActivityCount > 0)
-      .slice(0, MAX_LIBRARIES)
-    const decisions = await Promise.all(
-      published.map((library) =>
-        this.deps.access.decide({
-          actor: learner.actor,
-          resource: { kind: 'activity_library', libraryId: library.id, catalogAudience: 'family' },
-          action: 'read',
-        }),
-      ),
+    const page = await this.deps.catalogue.libraries(learner, activityCatalogueQuery(rawQuery))
+    const cards = await qualifyCataloguePage(
+      page.items,
+      async (library): Promise<LearnerLibraryCard | null> => {
+        const license = await this.readLicense(learner, library.libraryId)
+        return license ? { ...library, libraryLicenseId: license } : null
+      },
     )
-    if (decisions.some((decision) => decision.status === 'temporarily_unavailable'))
-      throw new ActivityAccessUnavailableError()
-    const cards: LearnerLibraryCard[] = []
-    for (const [index, library] of published.entries()) {
-      const decision = decisions[index]
-      const licenseId = decision?.status === 'allowed' ? decision.sourceGrantIds[0] : undefined
-      if (licenseId)
-        cards.push({
-          libraryId: library.id,
-          title: library.title,
-          description: library.description,
-          libraryLicenseId: licenseId,
-        })
-    }
-    return cards
+    learner.assertCurrent()
+    return LearnerLibraryPageSchema.parse({ ...page, items: cards.filter((card) => card !== null) })
   }
 
-  async activities(input: ActivityLearnerInput, libraryId: string) {
+  /**
+   * Licença atual de leitura da biblioteca para a criança: o grant que a sustenta, ou `null` sem
+   * licença. Indisponível nunca vira "sem licença". Serve ao catálogo e ao "Para fazer".
+   */
+  async readLicense(learner: ActivityLearner, libraryId: string): Promise<string | null> {
+    learner.assertCurrent()
+    const decision = await this.deps.access.decide({
+      actor: learner.actor,
+      resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+      action: 'read',
+    })
+    if (decision.status === 'temporarily_unavailable') throw new ActivityAccessUnavailableError()
+    if (decision.status !== 'allowed') return null
+    if (!decision.actions.includes('read')) throw new ActivityAccessUnavailableError()
+    learner.admit(decision)
+    const license = decision.sourceGrantIds[0]
+    if (!license) throw new ActivityAccessUnavailableError()
+    return license
+  }
+
+  /** Point admission: sheet/invitation never depends on the first catalogue page. */
+  async libraryAccess(input: ActivityLearnerInput, libraryId: string) {
+    const learner = await this.learner(input)
+    const library = await this.deps.catalogue.library(learner, libraryId)
+    if (!library) throw attemptErrors.notFound()
+    const decision = await this.allowed(learner, libraryId, 'start', null)
+    const license = decision.sourceGrantIds[0]
+    if (!license) throw new ActivityAccessUnavailableError()
+    learner.assertCurrent()
+    return LearnerLibraryAccessSchema.parse({ ...library, libraryLicenseId: license })
+  }
+
+  async activities(input: ActivityLearnerInput, libraryId: string, rawQuery: unknown = {}) {
     const learner = await this.learner(input)
     await this.allowed(learner, libraryId, 'read', null)
-    return this.deps.library.listPublishedActivities(libraryId)
+    const page = await this.deps.catalogue.activities(
+      learner,
+      libraryId,
+      activityCatalogueQuery(rawQuery),
+    )
+    learner.assertCurrent()
+    return page
   }
 
-  async list(input: ActivityLearnerInput): Promise<readonly ActivityAttemptCard[]> {
+  async list(
+    input: ActivityLearnerInput,
+    activityId?: string,
+  ): Promise<readonly ActivityAttemptCard[]> {
     const learner = await this.learner(input)
-    const attempts = await this.deps.repository.listAttempts(learner.profileId)
+    const open = activityId ? await this.deps.repository.openForLearner(learner, activityId) : null
+    const attempts = activityId
+      ? open
+        ? [open]
+        : []
+      : await this.deps.repository.listAttempts(learner.profileId)
     const titles = new Map<string, string>()
     const cards: ActivityAttemptCard[] = []
     for (const attempt of attempts) {
@@ -323,14 +363,22 @@ export class ActivityAttemptService {
         updatedAt: attempt.updatedAt.toISOString(),
       })
     }
+    learner.assertCurrent()
     return cards
   }
 
   async get(input: ActivityLearnerInput, attemptId: string): Promise<ActivityPlayerView> {
+    return (await this.readAuthorized(input, attemptId)).view
+  }
+
+  /** Same original Study/access window for consumers that must persist after the read. */
+  async readAuthorized(input: ActivityLearnerInput, attemptId: string) {
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
-    return this.view(attempt)
+    const view = await this.view(learner, attempt)
+    learner.assertCurrent()
+    return { learner, view }
   }
 
   // ── Começar, recomeçar, trocar variante ─────────────────────────────────────────────────
@@ -346,8 +394,17 @@ export class ActivityAttemptService {
       throw new ActivityAccessDeniedError()
     const familyId = learner.familyId
     const policy = this.policy(pinned, command.variantId)
-    const now = this.deps.clock()
-    const { response } = await this.deps.repository.inOperation(
+    const originalStart = await this.prepareStart(
+      learner,
+      pinned.revision.libraryId,
+      attemptIdFor(learner.profileId, command.operationId),
+      decision,
+    )
+    const now = originalStart.startedAt
+    const { response } = await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: pinned.revision.id, requireCurrent: true },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -387,13 +444,15 @@ export class ActivityAttemptService {
           sharedSessionId: null,
           startedAt: now,
         })
-        if (attempt) return { attemptId: attempt.id }
+        if (attempt) {
+          await this.deps.repository.insertOriginalWorkStart(tx, originalStart, learner.profileId)
+          return { attemptId: attempt.id }
+        }
         throw attemptErrors.version()
       },
     )
     const attemptId = String(response.attemptId)
-    await this.recordStart(learner, pinned.revision.libraryId, attemptId)
-    return this.view(await this.own(learner, attemptId))
+    return this.view(learner, await this.own(learner, attemptId))
   }
 
   /** Recomeçar: nova tentativa na revisão atual; a anterior fica preservada. */
@@ -424,7 +483,7 @@ export class ActivityAttemptService {
     const current = await this.deps.library.pinnedRevision(previous.revisionId)
     const currentId = current?.revision.current
       ? current.revision.id
-      : await this.currentRevisionId(previous)
+      : await this.currentRevisionId(learner, previous)
     const nextVariant = variantId ?? previous.variantId
     const pinned = await this.startable(currentId, nextVariant)
     const decision = await this.allowed(learner, pinned.revision.libraryId, 'start', null)
@@ -434,8 +493,17 @@ export class ActivityAttemptService {
     if (!licenseId || !learner.familyId) throw new ActivityAccessDeniedError()
     const familyId = learner.familyId
     const policy = this.policy(pinned, nextVariant)
-    const now = this.deps.clock()
-    const { response } = await this.deps.repository.inOperation(
+    const originalStart = await this.prepareStart(
+      learner,
+      pinned.revision.libraryId,
+      attemptIdFor(learner.profileId, command.operationId),
+      decision,
+    )
+    const now = originalStart.startedAt
+    const { response } = await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: pinned.revision.id, requireCurrent: true },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -481,19 +549,23 @@ export class ActivityAttemptService {
           startedAt: now,
         })
         if (!next) throw attemptErrors.version()
+        await this.deps.repository.insertOriginalWorkStart(tx, originalStart, learner.profileId)
         return { attemptId: next.id }
       },
     )
     const nextId = String(response.attemptId)
-    await this.recordStart(learner, pinned.revision.libraryId, nextId)
-    return this.view(await this.own(learner, nextId))
+    return this.view(learner, await this.own(learner, nextId))
   }
 
-  private async currentRevisionId(previous: AttemptRecord) {
-    const listed = await this.deps.library.listPublishedActivities(previous.libraryId)
-    const current = listed.find((item) => item.activityId === previous.activityId)
+  private async currentRevisionId(learner: ActivityLearner, previous: AttemptRecord) {
+    const current = await this.deps.catalogue.currentRevision(
+      learner,
+      previous.libraryId,
+      previous.activityId,
+    )
+    learner.assertCurrent()
     if (!current) throw attemptErrors.notCurrent()
-    return current.revisionId
+    return current
   }
 
   /** Só a revisão vigente, não retirada, e variante doméstica começam. */
@@ -524,21 +596,27 @@ export class ActivityAttemptService {
     return policy
   }
 
-  /** Recibo da continuidade 30/90 (P1-03); idempotente. Falha não desfaz o início já coberto. */
-  async recordStart(learner: ActivityLearner, libraryId: string, attemptId: string) {
-    if (!this.deps.continuity) return
-    try {
-      await this.deps.continuity.recordStart({
+  /** Prepare the same actual grant evidence before SQL; native writers persist it atomically. */
+  async prepareStart(
+    learner: ActivityLearner,
+    libraryId: string,
+    attemptId: string,
+    decision: Extract<AccessDecision, { status: 'allowed' }>,
+  ) {
+    learner.assertCurrent()
+    if (!this.deps.continuity) throw new ActivityAccessUnavailableError()
+    const prepared = await this.deps.continuity.prepareStart(
+      {
         profileId: learner.profileId,
         work: { kind: 'activity_attempt', attemptId },
         licensedResource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
-      })
-    } catch (error) {
-      this.deps.logger.error('activity_attempt.continuity_failed', {
-        attemptId,
-        error: error instanceof Error ? error.name : 'unknown',
-      })
-    }
+      },
+      this.deps.clock(),
+      decision.sourceGrantIds,
+      { evidence: (selection) => this.deps.repository.workStartEvidence(learner, selection) },
+    )
+    learner.assertCurrent()
+    return prepared
   }
 
   // ── Pausar e retomar ───────────────────────────────────────────────────────────────────
@@ -562,7 +640,10 @@ export class ActivityAttemptService {
     await this.allowed(learner, attempt.libraryId, 'continue', attempt.id)
     const from: readonly ActivityAttemptState[] =
       to === 'paused' ? ['created', 'in_progress', 'ready_for_review'] : ['paused']
-    await this.deps.repository.inOperation(
+    await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -582,7 +663,7 @@ export class ActivityAttemptService {
         return { attemptId: next.id }
       },
     )
-    return this.view(await this.own(learner, attemptId))
+    return this.view(learner, await this.own(learner, attemptId))
   }
 
   // ── Projeto ────────────────────────────────────────────────────────────────────────────
@@ -594,9 +675,7 @@ export class ActivityAttemptService {
   }
 
   private projectStep(attempt: AttemptRecord, stepId: string) {
-    const step = attempt.policy.steps.find((item) => item.stepId === stepId)
-    if (step?.workspace !== 'project') throw attemptErrors.stepInvalid()
-    return step
+    return projectStepOf(attempt.policy.steps, stepId)
   }
 
   /**
@@ -617,43 +696,13 @@ export class ActivityAttemptService {
     const pinned = await this.pinned(attempt.revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     const revisions = await this.deps.repository.revisions(this.ownerOf(attempt))
-    return this.sourceOf(attempt, pinned, revisions, stepId, 0)
-  }
-
-  private sourceOf(
-    attempt: AttemptRecord,
-    pinned: PinnedActivityRevision,
-    revisions: readonly ProjectRevisionRecord[],
-    stepId: string,
-    depth: number,
-  ): AttemptProjectSource {
-    if (depth > 64) throw attemptErrors.stepInvalid()
-    const step = this.projectStep(attempt, stepId)
-    const latest = latestOf(revisions, stepId)
-    if (latest)
-      return {
-        kind: 'saved',
-        storageKey: latest.storageKey,
-        sha256: latest.sha256,
-        revision: latest.revision,
-      }
-    if (!step.start) throw attemptErrors.stepInvalid()
-    if (step.start.kind === 'previous_step')
-      return this.sourceOf(attempt, pinned, revisions, step.start.stepId, depth + 1)
-    const start = step.start
-    const material = pinned.materials.find(
-      (item) =>
-        item.materialId === start.materialId &&
-        item.sha256 === start.sha256 &&
-        item.audience === 'learner',
-    )
-    if (!material) throw new ActivityAccessDeniedError()
-    return {
-      kind: 'material',
-      materialId: material.materialId,
-      sha256: material.sha256,
-      revision: 0,
-    }
+    learner.assertCurrent()
+    return resolveProjectSource({
+      steps: attempt.policy.steps,
+      materials: pinned.materials,
+      latest: (id) => latestRevisionOf(revisions, id),
+      stepId,
+    })
   }
 
   /** Material da criança citado pela variante (documento da etapa ou recurso), com o tipo. */
@@ -663,24 +712,14 @@ export class ActivityAttemptService {
     await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
     const pinned = await this.pinned(attempt.revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
-    const content = toLearnerActivityContent(pinned.content, attempt.variantId)
-    const cited = new Set(
-      content?.steps.flatMap((step) => [
-        step.learnerDocument.materialId,
-        ...step.assets.map((asset) => asset.materialId),
-      ]) ?? [],
-    )
-    const material = pinned.materials.find(
-      (item) => item.materialId === materialId && item.audience === 'learner',
-    )
-    if (!material || !cited.has(materialId)) throw attemptErrors.notFound()
-    return {
-      materialId: material.materialId,
-      sha256: material.sha256,
-      mime: material.mime,
-      bytes: material.bytes,
-      title: material.title,
-    }
+    const material = citedLearnerMaterial({
+      content: pinned.content,
+      variantId: attempt.variantId,
+      materials: pinned.materials,
+      materialId,
+    })
+    learner.assertCurrent()
+    return material
   }
 
   /**
@@ -702,7 +741,10 @@ export class ActivityAttemptService {
     const owner = this.ownerOf(attempt)
     const ownerId = ownerIdOf(owner)
     const now = this.deps.clock()
-    const { response } = await this.deps.repository.inOperation(
+    const { response } = await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -762,12 +804,12 @@ export class ActivityAttemptService {
    */
   async verify(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
     const command = parse(VerifyAttemptCommandSchema, raw)
-    const learner = await this.learner(input)
+    let learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     this.projectStep(attempt, command.stepId)
     if (!isOpenAttemptState(attempt.state)) throw attemptErrors.closed()
     await this.allowed(learner, attempt.libraryId, 'execute', attempt.id)
-    const latest = latestOf(
+    const latest = latestRevisionOf(
       await this.deps.repository.revisions(this.ownerOf(attempt)),
       command.stepId,
     )
@@ -788,8 +830,13 @@ export class ActivityAttemptService {
         criterionId,
         result: await this.evaluate(attempt, learner, criterionId, ruleRef, project),
       })
+    learner = await learner.requalifyAfterEvaluation()
+    await this.allowed(learner, attempt.libraryId, 'execute', attempt.id)
     const now = this.deps.clock()
-    await this.deps.repository.inOperation(
+    await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -802,6 +849,12 @@ export class ActivityAttemptService {
       },
       now,
       async (tx) => {
+        const current = latestRevisionOf(
+          await this.deps.repository.revisions(this.ownerOf(attempt), tx),
+          command.stepId,
+        )
+        if (!current || current.revision !== latest.revision || current.sha256 !== latest.sha256)
+          throw attemptErrors.projectMismatch()
         await this.deps.repository.touchWorking(tx, attempt.id, now)
         await this.deps.repository.insertEvidence(
           tx,
@@ -826,7 +879,7 @@ export class ActivityAttemptService {
         return { checked: results.length }
       },
     )
-    return this.view(await this.own(learner, attemptId))
+    return this.view(learner, await this.own(learner, attemptId))
   }
 
   private async evaluate(
@@ -840,6 +893,7 @@ export class ActivityAttemptService {
     try {
       checks = await this.deps.rules.resolve({
         revisionId: attempt.revisionId,
+        variantId: attempt.variantId,
         criterionId,
         ruleRef,
       })
@@ -887,7 +941,7 @@ export class ActivityAttemptService {
         : null
     let projectSha256: string | null = null
     if (projectStepId) {
-      const latest = latestOf(
+      const latest = latestRevisionOf(
         await this.deps.repository.revisions(this.ownerOf(attempt)),
         projectStepId,
       )
@@ -896,7 +950,10 @@ export class ActivityAttemptService {
       projectSha256 = latest.sha256
     } else if (command.projectRevision !== null) throw attemptErrors.stepInvalid()
     const now = this.deps.clock()
-    await this.deps.repository.inOperation(
+    await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -905,6 +962,18 @@ export class ActivityAttemptService {
       },
       now,
       async (tx) => {
+        if (projectStepId) {
+          const current = latestRevisionOf(
+            await this.deps.repository.revisions(this.ownerOf(attempt), tx),
+            projectStepId,
+          )
+          if (
+            !current ||
+            current.revision !== command.projectRevision ||
+            current.sha256 !== projectSha256
+          )
+            throw attemptErrors.projectMismatch()
+        }
         await this.deps.repository.touchWorking(tx, attempt.id, now)
         await this.deps.repository.insertEvidence(
           tx,
@@ -931,7 +1000,7 @@ export class ActivityAttemptService {
         return { recorded: true }
       },
     )
-    return this.view(await this.own(learner, attemptId))
+    return this.view(learner, await this.own(learner, attemptId))
   }
 
   /**
@@ -946,7 +1015,10 @@ export class ActivityAttemptService {
     await this.allowed(learner, attempt.libraryId, 'continue', attempt.id)
     const confirmerAvailable = await this.deps.confirmers.available(attempt)
     const now = this.deps.clock()
-    await this.deps.repository.inOperation(
+    await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -980,7 +1052,7 @@ export class ActivityAttemptService {
     )
     const done = await this.own(learner, attemptId)
     this.deps.logger.info('activity_attempt.closed', { attemptId: done.id, state: done.state })
-    return this.view(done)
+    return this.view(learner, done)
   }
 
   // ── Fatos e visão ──────────────────────────────────────────────────────────────────────
@@ -1015,7 +1087,7 @@ export class ActivityAttemptService {
         step.start?.kind === 'material'
           ? step.start.sha256
           : step.start
-            ? (latestOf(revisions, step.start.stepId)?.sha256 ?? null)
+            ? (latestRevisionOf(revisions, step.start.stepId)?.sha256 ?? null)
             : null
     }
     return {
@@ -1062,7 +1134,9 @@ export class ActivityAttemptService {
     }
   }
 
-  async view(attempt: AttemptRecord): Promise<ActivityPlayerView> {
+  async view(learner: ActivityLearner, attempt: AttemptRecord): Promise<ActivityPlayerView> {
+    learner.assertCurrent()
+    if (attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
     const pinned = await this.pinned(attempt.revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     const content = toLearnerActivityContent(pinned.content, attempt.variantId)
@@ -1074,6 +1148,7 @@ export class ActivityAttemptService {
     for (const item of evidence)
       if (item.kind === 'project_check' && item.criterionId)
         latestChecks.set(`${item.stepId}:${item.criterionId}`, item)
+    learner.assertCurrent()
     return ActivityPlayerViewSchema.parse({
       attempt: toAttemptView(attempt),
       activityTitle: pinned.content.title,
@@ -1084,7 +1159,7 @@ export class ActivityAttemptService {
         stepId: step.stepId,
         stage: step.stage,
         latestRevision: step.projectStepId
-          ? (latestOf(revisions, step.projectStepId)?.revision ?? 0)
+          ? (latestRevisionOf(revisions, step.projectStepId)?.revision ?? 0)
           : 0,
         done: !missing.some((item) => item.stepId === step.stepId),
       })),
@@ -1105,13 +1180,6 @@ export class ActivityAttemptService {
       },
     })
   }
-}
-
-function latestOf(revisions: readonly ProjectRevisionRecord[], stepId: string) {
-  let latest: ProjectRevisionRecord | null = null
-  for (const item of revisions)
-    if (item.stepId === stepId && (!latest || item.revision > latest.revision)) latest = item
-  return latest
 }
 
 function parse<T>(

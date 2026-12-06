@@ -14,6 +14,12 @@ export interface CreateSubscriptionCommand {
   amountInCents: number
   /** First charge only; amountInCents remains the full recurring price. */
   firstChargeAmountInCents?: number
+  /**
+   * Reserva do crédito do curso avulso que financia a redução da primeira cobrança (plano mensal
+   * da família). Exige `firstChargeAmountInCents` e reserva iniciada para o pedido, do mesmo consumidor
+   * financeiro autenticado; o Gateway controla separadamente o cliente lógico da borda.
+   */
+  courseCreditId?: string
   /** Intervalo entre cobranças, em meses (≥ 1). */
   intervalMonths: number
   /** Total de cobranças; ausente/null = ilimitado. */

@@ -2089,6 +2089,8 @@ export type TeacherThreadContext =
   | 'lesson_section'
   /** Ajuda do Pinta: o pedido do aviso de recuperação de desenhos, sem aula. */
   | 'pinta_recovery'
+  /** Ajuda pedida numa oficina ao vivo (a equipe do encontro responde). */
+  | 'workshop_occurrence'
 export type TeacherMessageRole = 'teacher' | 'student'
 
 /** Um turno da conversa (mirror do members). */

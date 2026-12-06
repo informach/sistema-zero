@@ -5,53 +5,125 @@ import type {
   LearnerLibraryCard,
   SharedLearningSessionView,
 } from '@sistemazero/core/activity-attempts'
+import {
+  ActivityAttemptCardSchema,
+  type ActivityCatalogueCursor,
+  LearnerLibraryAccessSchema,
+  LearnerLibraryPageSchema,
+  type SharedLearningSessionCursor,
+  SharedLearningSessionListSchema,
+} from '@sistemazero/core/activity-attempts'
+import {
+  cataloguePageQuery,
+  useCataloguePage,
+} from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
 import { BookOpen, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { z } from 'zod'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
+import { ToDoList } from './to-do-list'
 
 type Home = {
-  libraries: LearnerLibraryCard[]
   attempts: ActivityAttemptCard[]
-  pairs: SharedLearningSessionView[]
 }
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 
-/** Bibliotecas que a família tem, atividades para continuar e convites de dupla. */
-export function LibrariesHome() {
+/**
+ * Kids → Atividades (proposta Família, Etapa 3): Minhas bibliotecas, Para fazer (o que os
+ * responsáveis sugeriram), Continuar e os convites de dupla.
+ */
+const libraryKey = (item: LearnerLibraryCard) => item.libraryId
+const pairKey = (item: SharedLearningSessionView) => item.id
+export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   const router = useRouter()
-  const [home, setHome] = useState<Home | null>(null)
-  const [failed, setFailed] = useState(false)
-  const [joining, setJoining] = useState<string | null>(null)
-  const [message, setMessage] = useState<string | null>(null)
-  const load = useCallback(async () => {
-    setFailed(false)
-    try {
-      const response = await fetch('/api/bibliotecas', { cache: 'no-store' })
-      if (!response.ok) throw new Error(String(response.status))
-      setHome((await response.json()) as Home)
-    } catch {
-      setFailed(true)
+  const current = useRef<{
+    subjectKey: string
+    epoch: number
+    mounted: boolean
+    request: AbortController | null
+  }>({ subjectKey, epoch: 0, mounted: false, request: null })
+  // Close the old operation during render, before even layout/passive effects can run (A→B→A too).
+  if (current.current.subjectKey !== subjectKey) {
+    current.current.subjectKey = subjectKey
+    current.current.epoch++
+  }
+  const [mutation, setMutation] = useState<{
+    subjectKey: string
+    joining: string | null
+    message: string | null
+  }>({ subjectKey, joining: null, message: null })
+  const joining = mutation.subjectKey === subjectKey ? mutation.joining : null
+  const message = mutation.subjectKey === subjectKey ? mutation.message : null
+  useLayoutEffect(() => {
+    current.current.mounted = true
+    return () => {
+      current.current.mounted = false
+      current.current.epoch++
+      current.current.request?.abort()
     }
   }, [])
-  useEffect(() => {
-    void load()
-  }, [load])
+  useLayoutEffect(() => {
+    current.current.request?.abort()
+    current.current.request = null
+    setMutation({ subjectKey, joining: null, message: null })
+  }, [subjectKey])
+  const loadPage = useCallback(
+    async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
+      const response = await fetch(`/api/bibliotecas?${cataloguePageQuery(cursor)}`, {
+        cache: 'no-store',
+        signal,
+      })
+      if (!response.ok) throw new Error('Não deu para abrir as bibliotecas agora.')
+      const body: unknown = await response.json()
+      const parsed = z
+        .object({
+          libraries: LearnerLibraryPageSchema,
+          attempts: ActivityAttemptCardSchema.array(),
+        })
+        .parse(body)
+      return { ...parsed.libraries, metadata: { attempts: parsed.attempts } }
+    },
+    [],
+  )
+  const catalog = useCataloguePage<LearnerLibraryCard, Home>(subjectKey, loadPage, libraryKey)
+  const home = catalog.page?.metadata
+  const load = catalog.reload
 
   async function join(pair: SharedLearningSessionView) {
-    const license = home?.libraries.find((library) => library.libraryId === pair.libraryId)
-    if (!license) {
-      setMessage('A biblioteca desta dupla não está liberada para você.')
-      return
-    }
-    setJoining(pair.id)
-    setMessage(null)
+    if (!current.current.mounted || current.current.subjectKey !== subjectKey) return
+    const subject = subjectKey,
+      epoch = ++current.current.epoch,
+      request = new AbortController()
+    current.current.request?.abort()
+    current.current.request = request
+    const isCurrent = () =>
+      current.current.mounted &&
+      current.current.subjectKey === subject &&
+      current.current.epoch === epoch &&
+      !request.signal.aborted
+    setMutation({ subjectKey: subject, joining: pair.id, message: null })
     try {
+      const access = await fetch(`/api/bibliotecas/acesso/${pair.libraryId}`, {
+        cache: 'no-store',
+        signal: request.signal,
+      })
+      if (!isCurrent()) return
+      if (!access.ok)
+        throw new Error(
+          access.status === 403
+            ? 'A biblioteca desta dupla não está liberada para você.'
+            : 'Não deu para conferir o acesso agora.',
+        )
+      const license = LearnerLibraryAccessSchema.parse(await access.json())
+      if (!isCurrent()) return
       const response = await fetch(`/api/bibliotecas/duplas/${pair.id}/entrar`, {
         method: 'POST',
+        signal: request.signal,
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           operationId: crypto.randomUUID(),
@@ -62,19 +134,25 @@ export function LibrariesHome() {
         attempt?: { id: string }
         error?: { message?: string }
       } | null
+      if (!isCurrent()) return
       if (!response.ok || !body?.attempt)
         throw new Error(body?.error?.message ?? 'Não deu para entrar na dupla agora.')
       router.push(`/bibliotecas/tentativa/${body.attempt.id}`)
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Não deu para entrar na dupla agora.')
+      if (isCurrent())
+        setMutation({
+          subjectKey: subject,
+          joining: pair.id,
+          message: error instanceof Error ? error.message : 'Não deu para entrar na dupla agora.',
+        })
     } finally {
-      setJoining(null)
+      if (isCurrent()) setMutation((old) => ({ ...old, joining: null }))
     }
   }
 
-  if (failed)
+  if (catalog.error && !catalog.page)
     return <KidsAccessUnavailable title="Não deu para abrir as bibliotecas" onRetry={load} />
-  if (!home)
+  if (!home || !catalog.page)
     return (
       <p role="status" aria-busy="true">
         Carregando as bibliotecas...
@@ -88,30 +166,48 @@ export function LibrariesHome() {
           {message}
         </p>
       ) : null}
-      {home.pairs.length ? (
-        <section aria-labelledby="duplas-titulo" className="flex flex-col gap-3">
-          <h2 id="duplas-titulo" className="text-xl font-semibold">
-            Atividades em dupla
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {home.pairs.map((pair) => (
-              <li key={pair.id} className="kids-carta flex flex-col gap-2 p-4">
-                <span className="font-semibold">{pair.activityTitle}</span>
-                <span className="text-sm">
-                  Cada um tem a sua parte. Quem estiver mexendo no projeto fica registrado.
-                </span>
-                <Button disabled={joining === pair.id} onClick={() => join(pair)}>
-                  <Users aria-hidden className="size-4" /> Fazer em dupla
-                </Button>
+      <section aria-labelledby="acervo-titulo" className="flex flex-col gap-3">
+        <h2 id="acervo-titulo" className="text-xl font-semibold">
+          Minhas bibliotecas
+        </h2>
+        {catalog.page.items.length ? (
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {catalog.page.items.map((library) => (
+              <li key={library.libraryId}>
+                <Link
+                  href={`/bibliotecas/${library.libraryId}`}
+                  className="kids-carta flex min-h-11 flex-col gap-1 p-4"
+                >
+                  <span className="font-semibold">{library.title}</span>
+                  {library.description ? (
+                    <span className="text-sm">{library.description}</span>
+                  ) : null}
+                </Link>
               </li>
             ))}
           </ul>
-        </section>
-      ) : null}
+        ) : catalog.page.hasMore ? (
+          <p role="status">Ainda há bibliotecas para conferir.</p>
+        ) : (
+          <KidsEmptyState
+            icon={BookOpen}
+            title="Ainda não há biblioteca por aqui"
+            description="Quando houver bibliotecas disponíveis para você, elas aparecem nesta página."
+            tone="pausa"
+          />
+        )}
+        {catalog.error ? <p role="alert">{catalog.error}</p> : null}
+        {catalog.page.hasMore ? (
+          <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
+            Ver mais bibliotecas
+          </Button>
+        ) : null}
+      </section>
+      <ToDoList subjectKey={subjectKey} />
       {continuing.length ? (
         <section aria-labelledby="continuar-titulo" className="flex flex-col gap-3">
           <h2 id="continuar-titulo" className="text-xl font-semibold">
-            Continuar de onde parou
+            Continuar
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {continuing.map((attempt) => (
@@ -130,35 +226,71 @@ export function LibrariesHome() {
           </ul>
         </section>
       ) : null}
-      <section aria-labelledby="acervo-titulo" className="flex flex-col gap-3">
-        <h2 id="acervo-titulo" className="text-xl font-semibold">
-          Bibliotecas da família
-        </h2>
-        {home.libraries.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {home.libraries.map((library) => (
-              <li key={library.libraryId}>
-                <Link
-                  href={`/bibliotecas/${library.libraryId}`}
-                  className="kids-carta flex min-h-11 flex-col gap-1 p-4"
-                >
-                  <span className="font-semibold">{library.title}</span>
-                  {library.description ? (
-                    <span className="text-sm">{library.description}</span>
-                  ) : null}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <KidsEmptyState
-            icon={BookOpen}
-            title="Ainda não há biblioteca por aqui"
-            description="Quando a família tiver uma biblioteca de atividades, ela aparece nesta página."
-            tone="pausa"
-          />
-        )}
-      </section>
+      <PairInvitations key={subjectKey} subjectKey={subjectKey} joining={joining} onJoin={join} />
     </div>
+  )
+}
+
+function PairInvitations({
+  subjectKey,
+  joining,
+  onJoin,
+}: {
+  subjectKey: string
+  joining: string | null
+  onJoin: (pair: SharedLearningSessionView) => Promise<void>
+}) {
+  const loadPairs = useCallback(
+    async (cursor: SharedLearningSessionCursor | null, signal: AbortSignal) => {
+      const response = await fetch(`/api/bibliotecas/duplas?${cataloguePageQuery(cursor)}`, {
+        cache: 'no-store',
+        signal,
+      })
+      if (!response.ok) throw new Error('Não deu para conferir os convites de dupla agora.')
+      const page = SharedLearningSessionListSchema.parse(await response.json())
+      return { ...page, items: page.sessions }
+    },
+    [],
+  )
+  const pairs = useCataloguePage<SharedLearningSessionView, undefined, SharedLearningSessionCursor>(
+    subjectKey,
+    loadPairs,
+    pairKey,
+  )
+
+  return (
+    <section aria-labelledby="duplas-titulo" className="flex flex-col gap-3">
+      <h2 id="duplas-titulo" className="text-xl font-semibold">
+        Atividades em dupla
+      </h2>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {pairs.page?.items.map((pair) => (
+          <li key={pair.id} className="kids-carta flex flex-col gap-2 p-4">
+            <span className="font-semibold">{pair.activityTitle}</span>
+            <span className="text-sm">
+              Cada um tem a sua parte. Quem estiver mexendo no projeto fica registrado.
+            </span>
+            <Button disabled={joining === pair.id} onClick={() => onJoin(pair)}>
+              <Users aria-hidden className="size-4" /> Fazer em dupla
+            </Button>
+          </li>
+        ))}
+      </ul>
+      {pairs.error ? (
+        <div role="alert">
+          <p>{pairs.error}</p>
+          <Button onClick={() => void pairs.reload()}>Tentar ver as duplas novamente</Button>
+        </div>
+      ) : null}
+      {!pairs.page && !pairs.error ? <p role="status">Conferindo os convites de dupla...</p> : null}
+      {pairs.page && !pairs.page.items.length && !pairs.page.hasMore ? (
+        <p>Nenhum convite de dupla por aqui.</p>
+      ) : null}
+      {pairs.page?.hasMore ? (
+        <Button disabled={pairs.loading} onClick={() => void pairs.more()}>
+          Ver mais duplas
+        </Button>
+      ) : null}
+    </section>
   )
 }

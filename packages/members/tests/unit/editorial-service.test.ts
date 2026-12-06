@@ -115,6 +115,27 @@ describe('esteira de publicação', () => {
     ).rejects.toMatchObject({ code: 'EDITORIAL_LOCKED' })
   })
 
+  test('aparelho (tablet por ferramenta): marca depois de publicado e não entra na lista', async () => {
+    const { service } = setup()
+    const item = await service.create(helena, {
+      kind: 'curso',
+      title: 'Oficina de jogos',
+      author: { userId: helena.userId, name: helena.name },
+    })
+    await markAll(service, item.id, 'curso')
+    const fresh = await service.get(item.id)
+    // A lista da publicação não exige o tablet.
+    await service.update(helena, item.id, { version: fresh.version, stage: 'publicado' })
+    const marked = await service.setCheck(helena, item.id, 'tablet_estudio', { done: true })
+    expect(marked.checks.some((check) => check.key === 'tablet_estudio')).toBe(true)
+    await expect(
+      service.setCheck(helena, item.id, 'testado_celular', { done: false }),
+    ).rejects.toMatchObject({ code: 'EDITORIAL_LOCKED' })
+    await expect(
+      service.setCheck(helena, item.id, 'tablet_qualquer', { done: true }),
+    ).rejects.toMatchObject({ code: 'EDITORIAL_LOCKED' })
+  })
+
   test('versão velha vira conflito', async () => {
     const { service } = setup()
     const item = await service.create(helena, { kind: 'aula', title: 'Aula do farol' })

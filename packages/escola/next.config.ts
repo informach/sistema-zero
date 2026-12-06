@@ -91,6 +91,7 @@ const nextConfig: NextConfig = {
   // O `createShell` do member-shell monta TODAS as rotas do BFF compartilhado, e elas importam os
   // pacotes de TS cru abaixo. A lista é a do Família, para o Escola compilar o mesmo grafo.
   transpilePackages: [
+    '@sistemazero/ai-contracts',
     '@sistemazero/ui',
     '@sistemazero/member-shell',
     '@sistemazero/avatar-quarto',

@@ -355,7 +355,7 @@ describe('Members HTTP — admin: gestão de matrícula', () => {
   }
 
   test('revogar/expirar mudam o status', async () => {
-    const { app, courses, hubCalls } = buildApp()
+    const { app, courses } = buildApp()
     const course = seedSampleCourse(courses, 'curso-x')
     const ent = await grantOne(app, course.slug)
 
@@ -364,7 +364,6 @@ describe('Members HTTP — admin: gestão de matrícula', () => {
     })
     expect(revoked.status).toBe(200)
     expect((await readJson(revoked)).status).toBe('revoked')
-    expect(hubCalls).toContainEqual({ userId: A, event: 'revoke' })
   })
 
   test('estender exige expiresAt → 400 sem ele; com ele move a validade', async () => {

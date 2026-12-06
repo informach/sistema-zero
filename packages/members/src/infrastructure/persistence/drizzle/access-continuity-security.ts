@@ -13,7 +13,9 @@ export async function revokeDerivedContinuity(
   tx: AccessSourceTransaction,
   source: { kind: string; id: string },
   now: Date,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
+  await beforeSql()
   const receipts = await tx
     .select({ id: accessWorkContinuity.receiptId })
     .from(accessWorkContinuity)
@@ -24,7 +26,8 @@ export async function revokeDerivedContinuity(
     .orderBy(accessWorkContinuity.receiptId)
   for (const receipt of receipts) {
     const derived = { kind: 'work_continuity', id: receipt.id }
-    await lockSource(tx, derived)
+    await lockSource(tx, derived, beforeSql)
+    await beforeSql()
     const [revoked] = await tx
       .update(accessGrantSources)
       .set({
@@ -35,6 +38,7 @@ export async function revokeDerivedContinuity(
       .where(and(eq(accessGrantSources.kind, derived.kind), eq(accessGrantSources.id, derived.id)))
       .returning({ version: accessGrantSources.version })
     if (!revoked) continue // A security-denied receipt legitimately has no derived source.
+    await beforeSql()
     await tx
       .update(accessGrants)
       .set({ status: 'revoked', revokedAt: now })
@@ -45,6 +49,7 @@ export async function revokeDerivedContinuity(
           eq(accessGrants.status, 'active'),
         ),
       )
+    await beforeSql()
     await tx
       .insert(accessSourceEndings)
       .values({

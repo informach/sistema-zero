@@ -107,6 +107,33 @@ describe('Famílias', () => {
 
   test('a ficha junta pessoas, aparelho, o que aconteceu, acesso, crédito e atendimento', async () => {
     stub({
+      [`/api/familias/${FAMILY}/saidas`]: {
+        candidates: [
+          {
+            orderId: '66666666-6666-4666-8666-666666666666',
+            componentId: '77777777-7777-4777-8777-777777777777',
+            role: 'extra',
+            title: 'Criança extra por 12 meses',
+            periodStartsAt: '2026-12-03T15:00:00.000Z',
+            periodEndsAt: '2027-06-01T15:00:00.000Z',
+            paidCents: 26_581,
+            preview: {
+              kind: 'unused_days',
+              timeZone: 'America/Sao_Paulo',
+              paidCents: 26_581,
+              alreadyRefundedCents: 0,
+              purchasedStart: '2026-12-03T15:00:00.000Z',
+              purchasedEnd: '2027-06-01T15:00:00.000Z',
+              exitAt: '2027-03-03T15:00:00.000Z',
+              purchasedDays: 180,
+              unusedDays: 90,
+              proportionalCents: 13_291,
+              refundCents: 13_291,
+            },
+          },
+        ],
+        exits: [],
+      },
       [`/api/familias/${FAMILY}/acesso`]: {
         truncated: false,
         sources: [
@@ -165,11 +192,33 @@ describe('Famílias', () => {
     // Conceder e revogar ficam na ficha (por criança, dentro do "fontes e concessões").
     expect(text).toContain('Raio Azul: fontes e concessões')
     expect(text).toContain('Linha do tempo')
+    // Saída antecipada: a prévia do exemplo da proposta (R$ 132,91 de R$ 265,81).
+    expect(text).toContain('Criança extra · Criança extra por 12 meses')
+    expect(text).toContain('Se sair agora: R$ 132,91 (90 de 180 dias não usados)')
+    const exit = [...container.querySelectorAll('button')].find(
+      (button) => button.textContent === 'Encerrar com devolução',
+    )
+    expect(exit?.disabled).toBe(false)
     await act(async () => root.unmount())
   })
 
   test('quem só lê vê a faixa e o "Conceder curso" apagado', async () => {
     stub({
+      [`/api/familias/${FAMILY}/saidas`]: {
+        candidates: [
+          {
+            orderId: '66666666-6666-4666-8666-666666666666',
+            componentId: '77777777-7777-4777-8777-777777777777',
+            role: 'base',
+            title: 'Família completa por 12 meses',
+            periodStartsAt: '2026-12-03T15:00:00.000Z',
+            periodEndsAt: '2027-12-03T15:00:00.000Z',
+            paidCents: 319_000,
+            preview: null,
+          },
+        ],
+        exits: [],
+      },
       [`/api/familias/${FAMILY}/acesso`]: { truncated: false, sources: [], allocations: [] },
       [`/api/familias/${FAMILY}`]: { ...detail, devices: [] },
       '/api/payments/transactions': { items: [], total: 0, limit: 10, offset: 0 },
@@ -185,6 +234,14 @@ describe('Famílias', () => {
       (button) => button.textContent?.trim() === 'Conceder curso',
     ) as HTMLButtonElement
     expect(conceder.disabled).toBe(true)
+    // Devolver dinheiro é da administração: quem só lê vê o plano, mas não encerra.
+    const encerrar = [...container.querySelectorAll('button')].find(
+      (button) => button.textContent === 'Encerrar com devolução',
+    ) as HTMLButtonElement
+    expect(encerrar.disabled).toBe(true)
+    expect(container.textContent).toContain(
+      'Sem pagamento conferível: a equipe financeira confere a devolução.',
+    )
     await act(async () => root.unmount())
   })
 })

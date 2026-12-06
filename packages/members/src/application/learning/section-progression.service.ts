@@ -43,6 +43,7 @@ import {
   SectionLockedError,
   StudioProjectSyncingError,
 } from '../../domain/learning/learning.errors'
+import { lessonFactAudience } from '../../domain/learning/legacy-lesson-fact-kind'
 import {
   accessibleSectionBlockIds,
   calculateSectionProgress,
@@ -451,7 +452,7 @@ export class SectionProgressionService {
           this.draftStates(
             owner.userId,
             [...upToDateWorkspaces.values()],
-            (await this.courseAudience?.(lesson.courseId)) ?? 'kids',
+            lessonFactAudience(owner.subjectKind),
           ),
         )
     const { view } = calculateSectionProgress({

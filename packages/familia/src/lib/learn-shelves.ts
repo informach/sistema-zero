@@ -1,3 +1,4 @@
+import type { PublishedTrack } from '@sistemazero/core/editorial'
 import type { SavedCourseView } from '@sistemazero/core/learning-identity'
 import { isCourseDone } from '@/lib/course-levels'
 import type { CatalogCourseView, CourseProgress } from '@/lib/types'
@@ -6,7 +7,61 @@ import type { CatalogCourseView, CourseProgress } from '@/lib/types'
  * As prateleiras do Aprender (proposta Família 1.8, 04/12/2026), puras: quem decide acesso,
  * progresso e o que está salvo é o servidor (Members); aqui só se escolhe o que vai em cada uma.
  */
-export type LearnCourse = CatalogCourseView & { progress: CourseProgress | null }
+export type LearnCourse = CatalogCourseView & {
+  progress: CourseProgress | null
+  /** Última aula efetivamente acessada, vinda de Meus cursos; o catálogo não inventa início. */
+  continueLessonId?: string | null
+  /**
+   * Curso para pais (catálogo Kids, `learner: parents`): fica fora das trilhas 2D/3D e ganha a
+   * prateleira "Para pais" (proposta Família, #32: os cursos para pais saem do Kids).
+   */
+  forParents?: boolean
+}
+
+/** O que Meus cursos traz de cada curso para o Aprender: as aulas feitas e onde continuar. */
+export interface LearnCourseStudy {
+  courseId: string
+  courseSlug: string
+  progress: CourseProgress
+  continueLessonId?: string | null
+}
+
+/**
+ * Junta o catálogo com Meus cursos pelo ID imutável. Slugs podem mudar ou ser reutilizados.
+ * `forParents` marca os cursos para pais do catálogo Kids.
+ */
+export function learnCoursesOf(
+  catalog: readonly CatalogCourseView[],
+  mine: readonly LearnCourseStudy[],
+  options: { forParents?: boolean } = {},
+): LearnCourse[] {
+  const byId = new Map(mine.map((course) => [course.courseId, course]))
+  return catalog.map((course) => ({
+    ...course,
+    progress: byId.get(course.courseId)?.progress ?? null,
+    continueLessonId: byId.get(course.courseId)?.continueLessonId ?? null,
+    ...(options.forParents ? { forParents: true } : {}),
+  }))
+}
+
+/** Acrescenta os cursos para pais depois dos da vitrine adulta, sem repetir curso. */
+export function withParentCourses(
+  courses: readonly LearnCourse[],
+  parents: readonly LearnCourse[],
+): LearnCourse[] {
+  const ids = new Set(courses.map((course) => course.courseId))
+  return [...courses, ...parents.filter((course) => !ids.has(course.courseId))]
+}
+
+/** Os cursos das trilhas 2D/3D: o curso para pais não é da escada de criação de jogos. */
+export function trackCourses(courses: readonly LearnCourse[]): LearnCourse[] {
+  return courses.filter((course) => !course.forParents)
+}
+
+/** A prateleira "Para pais": os cursos para pais, na ordem do catálogo. */
+export function parentShelf(courses: readonly LearnCourse[]): LearnCourse[] {
+  return courses.filter((course) => course.forParents === true)
+}
 
 /** Um curso salvo em "Minha lista" (`GET /members/courses/saved`, contrato do core). */
 export type SavedCourseRef = Pick<SavedCourseView, 'courseId'>
@@ -27,7 +82,7 @@ export function continueWatching(courses: readonly LearnCourse[]): LearnCourse[]
     (course) =>
       course.hasAccess &&
       course.careerLock?.locked !== true &&
-      (course.progress?.completedLessons ?? 0) > 0 &&
+      ((course.progress?.completedLessons ?? 0) > 0 || !!course.continueLessonId) &&
       !isCourseDone(course),
   )
 }
@@ -54,6 +109,49 @@ export function shelfCourseState(course: LearnCourse): ShelfCourseState {
   if (!course.hasAccess) return 'locked'
   if (course.careerLock?.locked === true) return 'journey-locked'
   if (isCourseDone(course)) return 'done'
-  if ((course.progress?.completedLessons ?? 0) > 0) return 'progress'
+  if ((course.progress?.completedLessons ?? 0) > 0 || course.continueLessonId) return 'progress'
   return 'start'
+}
+
+/** Uma trilha editorial pronta para a prateleira: os cursos já casados com o catálogo. */
+export type EditorialShelf = {
+  id: string
+  name: string
+  objective: string
+  featured: boolean
+  courses: LearnCourse[]
+}
+
+/**
+ * As trilhas editoriais do Aprender (proposta Família: "Trilhas referenciam cursos; um curso
+ * mantém ID, conteúdo, matrícula, autoria e progresso próprios"). Cada curso da trilha é o MESMO
+ * do catálogo, casado pelo `courseId` e na ordem sugerida pela autoria; curso que o catálogo
+ * desta pessoa não mostra fica de fora ("vitrine mostra somente o que pode ser utilizado"), e
+ * trilha sem curso não vira prateleira. Destacadas primeiro, sem mudar a ordem entre as demais.
+ */
+export function editorialShelves(
+  tracks: readonly PublishedTrack[],
+  courses: readonly LearnCourse[],
+): EditorialShelf[] {
+  const byId = new Map(courses.map((course) => [course.courseId, course]))
+  const shelves = tracks.flatMap((track) => {
+    const matched = track.courses.flatMap((ref) => {
+      const course = byId.get(ref.courseId)
+      return course ? [course] : []
+    })
+    if (matched.length === 0) return []
+    return [
+      {
+        id: track.id,
+        name: track.name,
+        objective: track.objective,
+        featured: track.featured,
+        courses: matched,
+      },
+    ]
+  })
+  return [
+    ...shelves.filter((shelf) => shelf.featured),
+    ...shelves.filter((shelf) => !shelf.featured),
+  ]
 }

@@ -1,0 +1,53 @@
+{
+  "status": "protocol_qualified_not_fullstack_acceptance",
+  "recordedAt": "2026-12-05T12:49:22.347096+00:00",
+  "executedOn": "2026-12-05",
+  "projectId": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "service": "admin",
+  "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+  "deploymentId": "e5d8fa26-fcdb-4b21-b3b9-44849fa39feb",
+  "sha": "61c448e45d8eaed45b75999d35e0cade13493e77",
+  "bucket": "testes-privado",
+  "bundleSha256": "18e4bc927ed671feaf14750c6e0297cf5f75a86bb8b3870bd6e2ea99fb33ca68",
+  "result": {
+    "identity": true,
+    "sdkAvailable": true,
+    "objectKey": "qa/review-family-demo-cas/e3fe79b3-2e1c-4c7b-8e95-42d1e7e5ebc3.json",
+    "cloudWrite": true,
+    "created": true,
+    "duplicateCreateRejected": true,
+    "wrongVersionRejected": true,
+    "replaced": true,
+    "lateCreateRejected": true,
+    "tombstoneConfirmed": true,
+    "cleaned": true
+  },
+  "namespaceAlignment": {
+    "identity": true,
+    "configured": true,
+    "samePrivateNamespace": true,
+    "fieldsCompared": [
+      "R2_ACCOUNT_ID",
+      "R2_PRIVATE_BUCKET",
+      "R2_S3_ENDPOINT or canonical_cloudflare"
+    ],
+    "services": ["admin", "familia", "kids"],
+    "tagsComparedOnlyInOperatorMemory": true,
+    "noStorageCredentialsExported": true
+  },
+  "schedulerRead": {
+    "worker": "sistemazero-creation-cleanup-cron",
+    "activeVersion": "0aa6a315-b29b-4deb-a840-9a0bab7c471a",
+    "cron": "*/5 * * * *",
+    "cloudflareScheduleReadHttpStatus": 200,
+    "noWrite": true,
+    "stagingUrl": "https://community-kids-staging.up.railway.app",
+    "limits": "Schedule and published bindings verified read-only; not a claim of new private queue end-to-end execution before deployment."
+  },
+  "boundaries": [
+    "Actual SDK CAS against shared private staging bucket with one owned synthetic object; removed and HEAD404 verified.",
+    "Application ledger/worker proofs use declared storage/HTTP doubles. This probe does not qualify browser/Auth/Gateway/Members/R2 as one fullstack flow.",
+    "No production mutation, provider billing, invoice, customer record or real email."
+  ]
+}

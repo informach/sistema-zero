@@ -87,6 +87,7 @@ export const CreateSubscriptionBody = t.Object({
     }),
   ),
   firstChargeAmountInCents: t.Optional(t.Integer({ minimum: 300, maximum: 1_000_000_000 })),
+  courseCreditId: t.Optional(UUID_STRING),
   amountInCents: t.Integer({
     minimum: 1,
     maximum: 1_000_000_000,

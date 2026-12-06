@@ -5,6 +5,7 @@
     "watchPatterns": [
       "/packages/admin/**",
       "/packages/core/**",
+      "/packages/ai-contracts/**",
       "/packages/molda-cenarios-core/**",
       "/packages/molda-cenarios/**",
       "/packages/molda-cenarios-motor/**",

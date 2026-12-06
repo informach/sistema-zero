@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
+import { familyBonusBasisMetadata, readFamilyBonusBasis } from '@sistemazero/core/referrals'
 import { AcquisitionMaintenanceService } from '../../src/application/acquisitions/acquisition-maintenance.service'
 import { RecordConversionService } from '../../src/application/conversions/record-conversion.service'
 import { familyBaseBonusCents } from '../../src/domain/family-bonus'
@@ -53,8 +53,28 @@ function setup() {
     new InMemoryCampaignRepository(repo),
     {
       getPayment: async (id) => payments.get(id) ?? null,
-      getSubscriptionCreatedAt: async () => new Date(PAID_AT.getTime() - 60_000),
-      listPaidOfferIds: async () => [],
+      getSubscriptionCreatedAt: async (subscriptionId) => {
+        const payment = [...payments.values()].find(
+          (item) => item.subscriptionId === subscriptionId,
+        )
+        return payment?.paidAt ? new Date(payment.paidAt.getTime() - 60_000) : null
+      },
+      readPaidHistory: async ({ email, before, excludePaymentId }) => {
+        const earlier = [...payments.values()].filter(
+          (p) =>
+            p.id !== excludePaymentId &&
+            p.status === 'PAID' &&
+            p.paidAt &&
+            p.paidAt < before &&
+            p.customer?.email?.toLowerCase() === email.toLowerCase(),
+        )
+        return {
+          offerIds: earlier.flatMap((p) =>
+            typeof p.metadata.offerId === 'string' ? [p.metadata.offerId] : [],
+          ),
+          hasFamilyBase: earlier.some((p) => readFamilyBonusBasis(p.metadata) !== null),
+        }
+      },
     },
     catalog,
     {
@@ -67,16 +87,17 @@ function setup() {
     silentLogger,
     maintenance,
   )
-  const payFamily = (
+  const seedFamilyPayment = (
     id: string,
     basis: { listPriceCents: number; eligiblePaidCents: number; cycleMonths: 1 | 12 },
     email = 'paula@example.com',
+    paidAt = PAID_AT,
   ) => {
     payments.set(id, {
       id,
       status: 'PAID',
       amountInCents: BigInt(basis.eligiblePaidCents),
-      paidAt: PAID_AT,
+      paidAt,
       customer: { email },
       // O pedido familiar não grava `offerId` (o Fiscal emite por ele): a oferta vem da base.
       metadata: {
@@ -86,13 +107,21 @@ function setup() {
       },
       subscriptionId: `sub-${id}`,
     })
+  }
+  const payFamily = (
+    id: string,
+    basis: { listPriceCents: number; eligiblePaidCents: number; cycleMonths: 1 | 12 },
+    email = 'paula@example.com',
+    paidAt = PAID_AT,
+  ) => {
+    seedFamilyPayment(id, basis, email, paidAt)
     return service.execute({
       deliveryId: `d-${id}`,
       eventName: 'payment.paid',
       payload: { paymentId: id },
     })
   }
-  return { repo, acquisitions, payFamily }
+  return { repo, acquisitions, payFamily, seedFamilyPayment, payments, offers, service }
 }
 
 async function ambassadorGift(repo: InMemoryReferralRepository, email = 'paula@example.com') {
@@ -121,6 +150,91 @@ async function ambassadorGift(repo: InMemoryReferralRepository, email = 'paula@e
 }
 
 describe('proposta Família: bônus do embaixador proporcional ao dinheiro elegível da base', () => {
+  test('FAM-19: evento do retorno entregue antes da primeira compra não recebe bônus', async () => {
+    const ctx = setup()
+    const basis = { listPriceCents: 29700, eligiblePaidCents: 29700, cycleMonths: 1 as const }
+    ctx.seedFamilyPayment(
+      'primeira-paga',
+      basis,
+      'paula@example.com',
+      new Date(PAID_AT.getTime() - 20 * DAY),
+    )
+    await ambassadorGift(ctx.repo)
+    expect((await ctx.payFamily('retorno-pago', basis)).kind).toBe('ok')
+    expect(ctx.repo.conversions).toHaveLength(0)
+    await ctx.service.execute({
+      deliveryId: 'd-primeira-atrasada',
+      eventName: 'payment.paid',
+      payload: { paymentId: 'primeira-paga' },
+    })
+    expect(ctx.repo.conversions).toHaveLength(0)
+  })
+  test('FAM-13: primeira base sem indicação impede bônus no retorno por embaixador', async () => {
+    const ctx = setup()
+    const basis = { listPriceCents: 29700, eligiblePaidCents: 29700, cycleMonths: 1 as const }
+    await ctx.payFamily(
+      'primeira',
+      basis,
+      'paula@example.com',
+      new Date(PAID_AT.getTime() - 20 * DAY),
+    )
+    expect(ctx.repo.conversions).toHaveLength(0)
+    expect(ctx.acquisitions.items.find((item) => item.paymentId === 'primeira')?.kind).toBe(
+      'subscription',
+    )
+    await ambassadorGift(ctx.repo)
+    await ctx.payFamily('retorno', basis)
+    expect(ctx.repo.conversions).toHaveLength(0)
+    expect(ctx.acquisitions.items.filter((item) => item.kind === 'subscription')).toHaveLength(2)
+  })
+
+  test('FAM-13: assinatura anterior de outro produto não ocupa a primeira base familiar', async () => {
+    const ctx = setup()
+    const other = {
+      ...FAMILY,
+      id: '0ffe0000-0000-4000-8000-0000000000f2',
+      slug: 'biblioteca-mensal',
+    }
+    ctx.offers.set(other.id, other)
+    ctx.payments.set('biblioteca', {
+      id: 'biblioteca',
+      status: 'PAID',
+      amountInCents: 5000n,
+      paidAt: new Date(PAID_AT.getTime() - 20 * DAY),
+      customer: { email: 'paula@example.com' },
+      metadata: { offerId: other.id },
+      subscriptionId: 'sub-biblioteca',
+    })
+    await ctx.service.execute({
+      deliveryId: 'd-biblioteca',
+      eventName: 'payment.paid',
+      payload: { paymentId: 'biblioteca' },
+    })
+    await ambassadorGift(ctx.repo)
+    await ctx.payFamily('primeira-base', {
+      listPriceCents: 29700,
+      eligiblePaidCents: 29700,
+      cycleMonths: 1,
+    })
+    expect(ctx.repo.conversions).toHaveLength(1)
+    expect(ctx.repo.conversions[0]?.bonusCents).toBe(9000)
+  })
+
+  test('FAM-13: pagamento histórico indisponível retém o bônus em vez de presumir primeira base', async () => {
+    const ctx = setup()
+    const basis = { listPriceCents: 29700, eligiblePaidCents: 29700, cycleMonths: 1 as const }
+    await ctx.payFamily(
+      'primeira',
+      basis,
+      'paula@example.com',
+      new Date(PAID_AT.getTime() - 20 * DAY),
+    )
+    ctx.payments.delete('primeira')
+    await ambassadorGift(ctx.repo)
+    expect((await ctx.payFamily('retorno', basis)).kind).toBe('retryable')
+    expect(ctx.repo.conversions).toHaveLength(0)
+  })
+
   test('base mensal paga inteira rende o bônus revisto da tabela familiar', async () => {
     const ctx = setup()
     const seller = await ambassadorGift(ctx.repo)

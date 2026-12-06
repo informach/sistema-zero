@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { createAiClient, createGatewaySender } from '@sistemazero/ai-contracts/client'
 import { z } from 'zod'
 import {
   artifactHash,
@@ -12,7 +13,7 @@ import {
   automationPolicyHash,
   ineligibleReason,
 } from '../src/domain/ticket/automation'
-import { OpenRouterClient } from '../src/infrastructure/gateways/openrouter/openrouter-client'
+import { ServiceLlmClient } from '../src/infrastructure/gateways/ai/service-llm-client'
 import { DrizzleAiRunRepository } from '../src/infrastructure/persistence/drizzle/ai-run.repository'
 import { DrizzleAutomationRepository } from '../src/infrastructure/persistence/drizzle/automation.repository'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
@@ -46,8 +47,9 @@ if (mode === 'score') {
   const config = z
     .object({
       DATABASE_URL: z.string().min(1),
-      OPENROUTER_API_KEY: z.string().min(1),
-      OPENROUTER_HELPDESK_MODEL: z.string().min(1),
+      // A avaliação usa a MESMA fila do helpdesk no serviço de IA (gateway + HMAC do helpdesk).
+      GATEWAY_URL: z.string().url(),
+      HELPDESK_HMAC_SECRET: z.string().min(16),
       EVALUATION_MAX_COST_USD: z.coerce.number().positive(),
       EVALUATION_ATTEMPT_RESERVE_USD: z.coerce.number().positive(),
     })
@@ -57,23 +59,29 @@ if (mode === 'score') {
     ssl: process.env.DATABASE_SSL === 'true',
   })
   try {
-    const repo = new DrizzleAutomationRepository(db.db, config.OPENROUTER_HELPDESK_MODEL),
+    const llm = new ServiceLlmClient(
+      createAiClient(
+        createGatewaySender({
+          gatewayUrl: config.GATEWAY_URL,
+          consumerId: 'helpdesk',
+          hmacSecret: config.HELPDESK_HMAC_SECRET,
+        }),
+      ),
+      { maxTokens: 1500, timeoutMs: 29000 },
+    )
+    // O modelo avaliado é o 1º elo da fila do helpdesk agora (o piloto confere o mesmo valor).
+    const model = await llm.loadIdentity()
+    if (!model) throw new Error('A fila do helpdesk no serviço de IA está vazia')
+    const repo = new DrizzleAutomationRepository(db.db, model),
       policy = (await repo.policy(new Date())).policy
-    const kb = new DrizzleKbRepository(db.db),
-      llm = new OpenRouterClient({
-        apiKey: config.OPENROUTER_API_KEY,
-        model: config.OPENROUTER_HELPDESK_MODEL,
-        referer: null,
-        maxTokens: 1500,
-        timeoutMs: 29000,
-      })
+    const kb = new DrizzleKbRepository(db.db)
     let spent = 0
     const output = {
       evaluatedAt: new Date().toISOString(),
       datasetHash: artifactHash(datasetText),
       bindingsHash: artifactHash(bindingsText),
       context: {
-        model: config.OPENROUTER_HELPDESK_MODEL,
+        model,
         promptVersion: AUTOMATION_PROMPT_VERSION,
         indexVersion: KNOWLEDGE_INDEX_VERSION,
         policyHash: automationPolicyHash(policy),

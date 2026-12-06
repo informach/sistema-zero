@@ -159,7 +159,7 @@ describe('ToolNotice por motivo', () => {
     expect(html).not.toContain('quando você chega à etapa')
     expect(html).toContain('href="/criar/jornada/etapa/noob"')
     const noPlan = notice('pinta', state({ journey: view, access: {} }))
-    expect(noPlan).toContain('Ver como continuar')
+    expect(noPlan).toContain('Ver o pacote da família')
     expect(noPlan).not.toContain('quando você chega à etapa')
   })
 
@@ -189,35 +189,34 @@ describe('ToolNotice por motivo', () => {
   test('plano com a ferramenta já conquistada: volta a abrir com a assinatura', () => {
     const html = notice('estudio', state({ access: {} }))
     expect(html).toContain(
-      'O Estúdio faz parte da Comunidade dos Criadores. Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.',
+      'Criar à vontade no Estúdio faz parte do pacote da família. Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.',
     )
-    expect(html).toContain('Ver como continuar')
+    expect(html).toContain('Ver o pacote da família')
   })
 
-  test('plano sem a capacidade: a etapa da jornada e o botão para a oferta de continuidade', () => {
+  test('plano sem a capacidade: a etapa da jornada e o botão para o cadeado do pacote', () => {
     const html = notice('pinta', state({ access: {} }))
     expect(html).toContain(
-      'O Pinta faz parte da Comunidade dos Criadores. Na Comunidade, ele abre quando você chega à etapa Construtor(a) da jornada.',
+      'Criar à vontade no Pinta faz parte do pacote da família. Com ele, a ferramenta abre quando você chega à etapa Construtor(a) da jornada.',
     )
     expect(html).not.toContain('Com a assinatura, ele')
-    expect(html).toContain('Ver como continuar')
-    expect(html).toContain(
-      'href="https://sistemazero.com.br/pro/comunidade-dos-criadores/oferta/continuar?utm_source=plataforma&amp;utm_medium=app&amp;utm_content=ferramenta-pinta"',
-    )
-    expect(html).toContain('target="_blank"')
+    expect(html).toContain('Ver o pacote da família')
+    expect(html).toContain('href="/pacote?ferramenta=pinta"')
+    expect(html).not.toContain('target="_blank"')
+    expect(html).not.toContain('comunidade-dos-criadores')
   })
 
   test('plano sem etapa conhecida: abre conforme a pessoa avança', () => {
     const html = notice('pinta', state({ access: {}, journey: journey([]) }))
     expect(html).toContain(
-      'O Pinta faz parte da Comunidade dos Criadores. Na Comunidade, ele abre conforme você avança nas etapas da jornada.',
+      'Criar à vontade no Pinta faz parte do pacote da família. Com ele, a ferramenta abre conforme você avança nas etapas da jornada.',
     )
-    expect(html).toContain('Ver como continuar')
+    expect(html).toContain('Ver o pacote da família')
   })
 
-  test('plano do Estúdio Pro marca a origem com o slug da ferramenta', () => {
+  test('plano do Estúdio Pro leva ao cadeado com a própria ferramenta', () => {
     expect(notice('estudio-pro', state({ access: {} }))).toContain(
-      'utm_content=ferramenta-estudio-pro',
+      'href="/pacote?ferramenta=estudio-pro"',
     )
   })
 
@@ -228,7 +227,7 @@ describe('ToolNotice por motivo', () => {
     )
     expect(html).toContain('href="/criar/jornada/etapa/etapa-2"')
     expect(html).toContain('Ver os cursos da etapa')
-    expect(html).not.toContain('Ver como continuar')
+    expect(html).not.toContain('Ver o pacote da família')
   })
 
   test('jornada a mais de uma etapa: o nome da etapa mais distante', () => {
@@ -266,13 +265,13 @@ describe('ToolNotice por motivo', () => {
     expect(html).toContain('O Pensa abre depois que você conclui um curso avançado da jornada.')
     expect(html).toContain('href="/criar/jornada/etapa/etapa-2"')
     expect(html).toContain('Ver os cursos da etapa')
-    expect(html).not.toContain('Ver como continuar')
+    expect(html).not.toContain('Ver o pacote da família')
   })
 
   test('sem motivo fica no recado genérico, sem botão de oferta', () => {
     const html = renderToStaticMarkup(<ToolNotice tool="molda" />)
     expect(html).toContain('Esta ferramenta ainda não está liberada para sua conta.')
-    expect(html).not.toContain('Ver como continuar')
+    expect(html).not.toContain('Ver o pacote da família')
     expect(html).toContain('href="/criar/ferramentas"')
   })
 
@@ -280,9 +279,9 @@ describe('ToolNotice por motivo', () => {
     const lock = toolLock('pinta', state({ access: {} }))
     const unavailable = renderToStaticMarkup(<ToolNotice tool="pinta" lock={lock} unavailable />)
     expect(unavailable).toContain('Não foi possível conferir seu acesso agora.')
-    expect(unavailable).not.toContain('Ver como continuar')
+    expect(unavailable).not.toContain('Ver o pacote da família')
     const readOnly = renderToStaticMarkup(<ToolNotice tool="pinta" lock={lock} readOnly />)
     expect(readOnly).toContain('modo de consulta')
-    expect(readOnly).not.toContain('Ver como continuar')
+    expect(readOnly).not.toContain('Ver o pacote da família')
   })
 })
