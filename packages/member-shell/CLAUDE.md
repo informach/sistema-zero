@@ -28,17 +28,25 @@ Fixture de prova usa só forma publicável (o `null` fora da galeria derrubou `e
   extensão em construção (`studioProjectUsesUnreleasedExtension`, hoje o Multiplayer escondido) é
   `SCHOOL_WALL_UNRELEASED_EXTENSION` (409, `STUDIO_UNRELEASED_EXTENSION_REFUSAL`), em mandar e
   jogar.
-- `server/school-wall-runtime.ts`: `schoolWallPythonDecision` (pede a
-  `POST /members/internal/school-wall/runtime` pelo HMAC, confere a decisão inteira contra o jogo
-  lido e quem joga), `schoolWallTabletDecision` (a vista do tablet, `school_tablet_session_v1`) e
+- `server/school-wall-runtime.ts`: `schoolWallPythonRun` (o primeiro início faz o caminho inteiro;
+  os reinícios usam a leitura conferida guardada por 5 minutos, por quem joga e pelo envio, e só
+  pedem a `POST /members/internal/school-wall/runtime/{student,staff}` pelo HMAC, que confere a
+  fonte de agora; a decisão é conferida inteira contra o jogo lido e quem joga),
+  `schoolWallTabletDecision` (a vista do tablet, `school_tablet_session_v1`),
   `schoolWallProArtifact` (o compilador do Pro sobre o projeto lido no servidor, `executionId`
-  `school-wall-…`). O app Escola usa os mesmos.
+  `school-wall-…`, com o artefato guardado por envio, impressão e origem e a compilação dividida)
+  e `withSchoolWallDeadline` (o prazo da cadeia inteira, 504 `SCHOOL_WALL_TIMEOUT`). Os prazos do
+  BFF e da página ficam em `lib/school-wall-runtime-limits.ts` (o da página sempre acima). O app
+  Escola usa os mesmos (revisão do D2).
 - `routes/school-wall.ts`: `schoolWallRuntime` (`/ambiente`) e `schoolWallPro` (`/pro`), sempre
   com o envio confirmado de novo no serviço das escolas; jogar devolve `version`.
 - `lib/school-wall-runtime-host.ts` e `components/studio/school-wall-player.tsx`: o player do mural
   do tablet e do Escola. O host manda só o envio (corpo vazio); sem `runtime`, o Python e o Pro não
   rodam (nunca pelo player do JavaScript). O `send` do host precisa ser estável (`useCallback`).
-- Testes: `school-wall-runtime-bff.test.ts` e o fixture de `school-wall-send.test.ts`.
+- `schoolWallRuntimeFailureText` (no host): a frase que o K5 e o P2 mostram quando o jogo não
+  abre (o prazo e a regra da extensão); o `onError` do `SchoolWallPlayer` recebe a falha.
+- Testes: `school-wall-runtime-bff.test.ts`, `school-wall-runtime-host.test.ts` e o fixture de
+  `school-wall-send.test.ts`.
 
 ## O mural da escola no tablet e no Escola (06/12/2026, lote C4)
 
