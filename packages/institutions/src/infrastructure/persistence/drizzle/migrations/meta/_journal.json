@@ -232,6 +232,20 @@
       "when": 1796548495659,
       "tag": "0032_e4_workshop_schedules_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796550305170,
+      "tag": "0033_e5_schedule_materialization",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796550306559,
+      "tag": "0034_e5_schedule_materialization_rls",
+      "breakpoints": true
     }
   ]
 }

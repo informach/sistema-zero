@@ -6,11 +6,13 @@ import {
   isLiveDeliveryMode,
   isLiveSaveState,
   LIVE_RECORDING_TERMS_VERSION,
+  LIVE_SCHOOL_WORKSHOP_CAPACITY,
   LIVE_SEAT_HOLD_DEFAULT_MS,
   type LiveActivityReport,
   type LiveCatalogView,
   type LiveCohort,
   type LiveCohortOffer,
+  type LiveCohortOwner,
   type LiveContentPlanChoice,
   type LiveControl,
   type LiveCourseSummary,
@@ -29,6 +31,11 @@ import {
   type LiveRecordingSummary,
   type LiveRecordingVimeo,
   type LiveRoomView,
+  type LiveSchoolWorkshopCancel,
+  LiveSchoolWorkshopCancelSchema,
+  type LiveSchoolWorkshopCommand,
+  LiveSchoolWorkshopCommandSchema,
+  type LiveSchoolWorkshopResult,
   type LiveSeatPurchase,
   type LiveSession,
   type LiveSessionContentPlan,
@@ -42,6 +49,7 @@ import {
   liveContentPlanSectionIds,
   liveContentPlanStale,
   liveDeliveryModeOf,
+  liveDeliveryOfSchoolFormat,
   liveDeliveryUsesMedia,
   liveEducatorCan,
   liveEducatorScope,
@@ -85,6 +93,7 @@ import {
   type LiveRecordingSegmentTime,
   recordingChapters,
 } from '../../domain/live/recording-chapters'
+import { schoolWorkshopCohortId } from '../../domain/live/school-workshop-cohort-id'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type {
@@ -134,6 +143,11 @@ export interface LiveServiceOptions {
    * presencial só nasce com as ferramentas usadas qualificadas no tablet. Ausente = sem conferência.
    */
   qualification?: { forCourse(courseId: string): Promise<LiveQualificationMatrix> }
+  /**
+   * Oficinas da escola E-5: as escolas em que o perfil tem a vaga agora (a fonte da escola). Sem
+   * ela, a turma da escola não nasce.
+   */
+  schoolSeats?: { seatInstitutions(profileId: string, now: Date): Promise<string[]> }
   /**
    * Achievements and missions when a child is received in a `live` encounter. Best effort,
    * outside the transaction: a failure never undoes nor fails the teacher's command.
@@ -205,6 +219,16 @@ const COMMERCE_ACTOR: LiveActor = {
   name: 'Compra',
   staff: false,
 }
+/** Quem age nas turmas da escola: o serviço das escolas (S2S), nunca uma pessoa. */
+const SCHOOL_ACTOR: LiveActor = {
+  id: '00000000-0000-4000-8000-0000000e5c01',
+  accountId: '00000000-0000-4000-8000-0000000e5c01',
+  name: 'Escola',
+  staff: false,
+}
+/** A turma da escola: o fuso da agenda e os dias de acesso de cada encontro. */
+const SCHOOL_WORKSHOP_TIME_ZONE = 'America/Sao_Paulo'
+const SCHOOL_WORKSHOP_ACCESS_DAYS = 30
 /** Pessoa da equipe interna, ou educadora com escopo por turma (Etapa 4, decisão 11). */
 const isLiveTeam = (actor: LiveActor) => actor.staff || actor.educator === true
 const recordingPublished = (aggregate: LiveCohortAggregate, sessionId: string, now: number) =>
@@ -560,6 +584,272 @@ export class LiveService {
     this.audit(aggregate, actor, 'cohort.created', cohort.id)
     await this.repository.createCohort(aggregate)
     return { cohort, sessions }
+  }
+
+  // ── Oficinas da escola (E-5): a turma da agenda da escola ──────────────────────────────────
+
+  /**
+   * Materializa a agenda da escola numa turma do live, por comando idempotente do serviço das
+   * escolas (S2S). A turma é derivada da primeira agenda da cadeia: o mesmo comando devolve a mesma
+   * turma; uma versão nova da agenda (reagendamento) refaz as datas, quem conduz e os alunos da
+   * MESMA turma, antes do primeiro encontro. Quem conduz não pode estar em outro encontro no
+   * horário (em qualquer turma, de qualquer dono), e a resposta não diz qual. Só entra quem tem a
+   * vaga da escola; quem não tem volta em `excluded`, para a coordenação, sem cobrar a família.
+   */
+  async materializeSchoolWorkshop(
+    input: LiveSchoolWorkshopCommand,
+  ): Promise<LiveSchoolWorkshopResult> {
+    const command = LiveSchoolWorkshopCommandSchema.parse(input)
+    const seats = this.options.schoolSeats
+    if (!seats) throw new LiveUnavailableError()
+    const cohortId = schoolWorkshopCohortId(command.institutionId, command.rootScheduleId)
+    const existing = await this.repository.findCohort(cohortId)
+    if (
+      existing?.cohort.owner?.institutionId &&
+      existing.cohort.owner.institutionId !== command.institutionId
+    )
+      return { kind: 'refused', reason: 'Esta agenda não é desta escola.' }
+    const course = await this.requireCourses().findCourse(command.courseId)
+    if (course?.modality !== 'live' || course.status !== 'published' || course.audience !== 'kids')
+      return { kind: 'refused', reason: 'O curso desta oficina não está mais disponível.' }
+    const order = course.lessons.map((lesson) => lesson.id)
+    const positions = command.encounters.map((encounter) => order.indexOf(encounter.lessonId))
+    if (
+      positions.some(
+        (position, i) => position < 0 || (i > 0 && position <= (positions[i - 1] ?? 0)),
+      )
+    )
+      return { kind: 'refused', reason: 'As aulas da oficina não são mais as do curso publicado.' }
+    const conductorIds = command.conductors.map((conductor) => conductor.userId)
+    if (await this.repository.teacherBusy(conductorIds, command.encounters, cohortId))
+      return {
+        kind: 'refused',
+        reason: 'Uma das pessoas que conduzem já tem outro compromisso neste horário.',
+      }
+    const now = this.clock()
+    const covered: { profileId: string; name: string }[] = []
+    const excluded: { profileId: string; reason: 'sem_vaga' }[] = []
+    for (const participant of command.participants) {
+      const institutions = await seats.seatInstitutions(participant.profileId, now)
+      if (institutions.includes(command.institutionId)) covered.push(participant)
+      else excluded.push({ profileId: participant.profileId, reason: 'sem_vaga' })
+    }
+    const plans: LiveSessionContentPlan[] = []
+    for (const encounter of command.encounters)
+      plans.push(await this.pinContentPlan(encounter.lessonId, null))
+    const owner: LiveCohortOwner = {
+      kind: 'institution',
+      institutionId: command.institutionId,
+      classId: command.classId,
+      offeringId: command.offeringId,
+      rootScheduleId: command.rootScheduleId,
+      scheduleId: command.scheduleId,
+      scheduleVersion: command.scheduleVersion,
+      format: command.format,
+    }
+    const lastEnd = Math.max(...command.encounters.map((encounter) => validDate(encounter.endsAt)))
+    const accessUntil = (startsAt: string) =>
+      addCalendarDays(startsAt, SCHOOL_WORKSHOP_ACCESS_DAYS, SCHOOL_WORKSHOP_TIME_ZONE)
+    const scopes = Object.fromEntries(
+      command.conductors.map((conductor) => [
+        conductor.userId,
+        {
+          role: conductor.role,
+          actions: [...conductor.actions],
+          // Quem conduz vale até o fim do acesso do último encontro (a revisão vem depois dele).
+          validUntil: accessUntil(new Date(lastEnd).toISOString()),
+        },
+      ]),
+    )
+    const names = Object.fromEntries(
+      command.conductors
+        .filter((conductor) => conductor.name)
+        .map((conductor) => [conductor.userId, conductor.name]),
+    )
+    const enroll = (
+      aggregate: LiveCohortAggregate,
+      participant: { profileId: string; name: string },
+    ) => {
+      const enrollment: LiveEnrollment = {
+        id: this.id(),
+        cohortId,
+        // A vaga é da escola: a "conta" desta matrícula é a escola.
+        accountId: command.institutionId,
+        learnerId: participant.profileId,
+        learnerName: participant.name,
+        status: 'active',
+        source: 'institution',
+        createdAt: now.toISOString(),
+      }
+      aggregate.enrollments.push(enrollment)
+      for (const session of aggregate.sessions)
+        aggregate.grants.push({
+          id: this.id(),
+          enrollmentId: enrollment.id,
+          sessionId: session.id,
+          startsAt: session.startsAt,
+          endsAt: session.accessEndsAt,
+          revokedAt: null,
+        })
+    }
+
+    if (!existing) {
+      const deliveryMode = liveDeliveryOfSchoolFormat(command.format)
+      const cohort: LiveCohort = {
+        id: cohortId,
+        programId: '',
+        courseId: course.id,
+        course: {
+          id: course.id,
+          slug: course.slug,
+          title: course.title,
+          audience: course.audience,
+        },
+        title: command.title,
+        timeZone: SCHOOL_WORKSHOP_TIME_ZONE,
+        deliveryMode,
+        capacity: LIVE_SCHOOL_WORKSHOP_CAPACITY[command.format],
+        accessDays: SCHOOL_WORKSHOP_ACCESS_DAYS,
+        teacherIds: conductorIds,
+        ...(Object.keys(names).length ? { teacherNames: names } : {}),
+        educatorScopes: scopes,
+        owner,
+        status: 'open',
+        createdAt: now.toISOString(),
+      }
+      const occurrences: LiveOccurrence[] = []
+      const sessions = command.encounters.map((encounter, index): LiveSession => {
+        const sessionId = this.id()
+        const occurrence = this.newOccurrence(
+          sessionId,
+          new Date(validDate(encounter.startsAt)).toISOString(),
+          new Date(validDate(encounter.endsAt)).toISOString(),
+        )
+        occurrences.push(occurrence)
+        const lesson = course.lessons[order.indexOf(encounter.lessonId)]!
+        return {
+          id: sessionId,
+          cohortId,
+          order: index,
+          lessonId: lesson.id,
+          plan: { title: lesson.title, instructions: '', starterProjectId: null, materials: [] },
+          contentPlan: plans[index]!,
+          startsAt: occurrence.startsAt,
+          endsAt: occurrence.endsAt,
+          accessEndsAt: accessUntil(occurrence.startsAt),
+          occurrenceId: occurrence.id,
+        }
+      })
+      const aggregate: LiveCohortAggregate = {
+        cohort,
+        sessions,
+        occurrences,
+        enrollments: [],
+        grants: [],
+        audit: [],
+      }
+      for (const participant of covered) enroll(aggregate, participant)
+      this.audit(aggregate, SCHOOL_ACTOR, 'cohort.materialized-from-school', command.scheduleId)
+      await this.repository.createCohort(aggregate)
+      return { kind: 'materialized', cohortId, excluded }
+    }
+
+    const result = await this.repository.transaction(
+      cohortId,
+      (aggregate): LiveSchoolWorkshopResult => {
+        const current = aggregate.cohort.owner
+        if (current?.kind !== 'institution')
+          return { kind: 'refused', reason: 'Esta turma não é da escola.' }
+        if (current.scheduleId === command.scheduleId)
+          return { kind: 'materialized', cohortId, excluded }
+        if (command.scheduleVersion <= current.scheduleVersion)
+          return { kind: 'refused', reason: 'Esta agenda já foi substituída por outra.' }
+        if (aggregate.cohort.status !== 'open')
+          return { kind: 'refused', reason: 'A oficina foi cancelada: agende de novo.' }
+        if (aggregate.sessions.some((session) => validDate(session.startsAt) <= now.getTime()))
+          return {
+            kind: 'refused',
+            reason: 'A oficina já começou: as datas não mudam mais por aqui.',
+          }
+        if (
+          aggregate.sessions.length !== command.encounters.length ||
+          aggregate.sessions.some(
+            (session, index) => session.lessonId !== command.encounters[index]?.lessonId,
+          )
+        )
+          return { kind: 'refused', reason: 'O reagendamento muda as datas, não as aulas.' }
+        // As datas novas nos mesmos encontros (o plano fixado e os ids ficam).
+        for (const [index, session] of aggregate.sessions.entries()) {
+          const encounter = command.encounters[index]!
+          session.startsAt = new Date(validDate(encounter.startsAt)).toISOString()
+          session.endsAt = new Date(validDate(encounter.endsAt)).toISOString()
+          session.accessEndsAt = accessUntil(session.startsAt)
+          const occurrence = aggregate.occurrences.find((item) => item.id === session.occurrenceId)
+          if (occurrence) {
+            occurrence.startsAt = session.startsAt
+            occurrence.endsAt = session.endsAt
+            occurrence.hardEndsAt = session.endsAt
+            occurrence.version++
+          }
+          for (const grant of aggregate.grants.filter((item) => item.sessionId === session.id)) {
+            grant.startsAt = session.startsAt
+            grant.endsAt = session.accessEndsAt
+          }
+        }
+        aggregate.cohort.teacherIds = conductorIds
+        aggregate.cohort.teacherNames = names
+        aggregate.cohort.educatorScopes = scopes
+        aggregate.cohort.owner = owner
+        // Os alunos: quem saiu da lista (ou perdeu a vaga) sai; quem chegou com a vaga entra.
+        const keep = new Set(covered.map((participant) => participant.profileId))
+        for (const enrollment of aggregate.enrollments) {
+          if (enrollment.source !== 'institution' || enrollment.status !== 'active') continue
+          if (enrollment.learnerId && keep.has(enrollment.learnerId)) continue
+          enrollment.status = 'revoked'
+          for (const grant of aggregate.grants.filter(
+            (item) => item.enrollmentId === enrollment.id,
+          ))
+            grant.revokedAt ??= now.toISOString()
+        }
+        const present = new Set(
+          aggregate.enrollments
+            .filter((enrollment) => enrollment.status === 'active')
+            .map((enrollment) => enrollment.learnerId),
+        )
+        for (const participant of covered)
+          if (!present.has(participant.profileId)) enroll(aggregate, participant)
+        this.audit(aggregate, SCHOOL_ACTOR, 'cohort.rescheduled-from-school', command.scheduleId)
+        return { kind: 'materialized', cohortId, excluded }
+      },
+    )
+    if (result.kind === 'materialized')
+      for (const occurrence of existing.occurrences)
+        await this.options.onPermissionsChanged?.(occurrence.id)
+    return result
+  }
+
+  /** A agenda cancelada: a turma fecha e as vagas saem (nada é apagado). Repetir não muda nada. */
+  async cancelSchoolWorkshop(input: LiveSchoolWorkshopCancel): Promise<{ cohortId: string }> {
+    const command = LiveSchoolWorkshopCancelSchema.parse(input)
+    const cohortId = schoolWorkshopCohortId(command.institutionId, command.rootScheduleId)
+    const found = await this.repository.findCohort(cohortId)
+    if (!found || found.cohort.owner?.institutionId !== command.institutionId)
+      throw new LiveNotFoundError()
+    await this.repository.transaction(cohortId, (aggregate) => {
+      if (aggregate.cohort.owner?.scheduleId !== command.scheduleId) return
+      if (aggregate.cohort.status === 'closed') return
+      const now = this.clock().toISOString()
+      aggregate.cohort.status = 'closed'
+      for (const enrollment of aggregate.enrollments.filter((item) => item.status === 'active')) {
+        enrollment.status = 'revoked'
+        for (const grant of aggregate.grants.filter((item) => item.enrollmentId === enrollment.id))
+          grant.revokedAt ??= now
+      }
+      this.audit(aggregate, SCHOOL_ACTOR, 'cohort.cancelled-by-school', command.scheduleId)
+    })
+    for (const occurrence of found.occurrences)
+      await this.options.onPermissionsChanged?.(occurrence.id)
+    return { cohortId }
   }
 
   private newOccurrence(sessionId: string, startsAt: string, endsAt: string): LiveOccurrence {

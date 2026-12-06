@@ -1015,6 +1015,8 @@ export async function createApplication(env: Env): Promise<Application> {
           return liveParentControls.liveControls(learnerId)
         },
       },
+      // Oficinas da escola E-5: só entra na turma da escola quem tem a vaga da escola.
+      schoolSeats: schoolAccessRepository,
     },
   )
   if (liveConfigurationComplete) {
@@ -2244,6 +2246,7 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolWallSourceService(new DrizzleSchoolWallSourceReader(db)),
     },
+    schoolWorkshops: { internalToken: env.INTERNAL_API_TOKEN, live: liveService },
     schoolContent: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolContentService({

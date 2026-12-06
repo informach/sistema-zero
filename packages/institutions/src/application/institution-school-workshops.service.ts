@@ -7,6 +7,7 @@ import {
   type SchoolWorkshopCourseView,
   type SchoolWorkshopFormat,
   type SchoolWorkshopLimits,
+  type SchoolWorkshopMaterialization,
   type SchoolWorkshopOfferingInput,
   type SchoolWorkshopOfferingPatch,
   type SchoolWorkshopOfferingView,
@@ -28,6 +29,12 @@ import {
   schoolWorkshopScheduleIssue,
   schoolWorkshopStudentsFor,
 } from '@sistemazero/core/institutions'
+import {
+  LIVE_EDUCATOR_ACTIONS,
+  type LiveEducatorAction,
+  type LiveSchoolWorkshopCommand,
+  LiveSchoolWorkshopResultSchema,
+} from '@sistemazero/core/live'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { UpstreamUnavailableError } from '../domain/invitation'
 import {
@@ -41,7 +48,10 @@ import {
   type WorkshopOfferingRecord,
   type WorkshopScheduleRecord,
 } from '../domain/school'
-import type { SchoolWorkshopContentGateway } from '../domain/school-workshops'
+import type {
+  SchoolWorkshopContentGateway,
+  SchoolWorkshopLiveGateway,
+} from '../domain/school-workshops'
 import { EVERYONE, ORGANIZERS, SchoolAccess, type SchoolAccessDeps } from './school-access'
 
 export const SCHOOL_WORKSHOPS_MESSAGES = {
@@ -60,6 +70,7 @@ export const SCHOOL_WORKSHOPS_MESSAGES = {
   schedule: 'Não encontramos esta agenda nesta escola.',
   notInForce: 'Esta agenda não está mais em vigor.',
   staleSchedule: 'A agenda mudou enquanto você editava. Abra de novo para ver a versão de agora.',
+  livePending: 'Não conseguimos montar a turma da oficina agora. Tente de novo em instantes.',
   conductor:
     'Quem conduz precisa da delegação para conduzir esta turma neste formato até o último encontro.',
   scheduleClass: 'Escolha uma turma ativa desta escola.',
@@ -71,6 +82,8 @@ export interface SchoolWorkshopsServiceDeps extends SchoolAccessDeps {
   clock?: () => Date
   /** E-3: os cursos que a escola pode escolher, no Members (sem ele, a escolha responde 502). */
   content?: SchoolWorkshopContentGateway
+  /** E-5: a turma do live da agenda, no Members (sem ele, a agenda fica sem turma). */
+  live?: SchoolWorkshopLiveGateway
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -91,6 +104,7 @@ function scheduleView(record: WorkshopScheduleRecord): SchoolWorkshopScheduleVie
     replacedById: record.replacedById,
     createdAt: record.createdAt,
     cancelledAt: record.cancelledAt,
+    materialization: record.materialization ? structuredClone(record.materialization) : null,
   }
 }
 
@@ -529,56 +543,62 @@ export class InstitutionSchoolWorkshopsService {
     const offeringId = (input as { offeringId?: unknown } | null)?.offeringId
     if (typeof offeringId !== 'string' || !UUID.test(offeringId))
       throw new SchoolInvalidError('Escolha a oficina.')
-    return this.access.teach(institutionId, actor, async (tx, _, role) => {
-      const workshops = workshopsOf(await tx.contractInForce())
-      if (!workshops) throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notContracted)
-      const offering = await tx.findOffering(offeringId.toLowerCase())
-      if (!offering) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.offering)
-      const issue = schoolWorkshopScheduleIssue(input, {
-        offering: { status: offering.status, version: offering.version, lessons: offering.lessons },
-        maxConductors: workshops.limits.educatorsPerUnit,
-        firstDay: workshops.contract.startsOn,
-        lastDay: workshops.limits.endsOn ?? workshops.contract.endsOn,
-        now: this.clock().getTime(),
+    return this.access
+      .teach(institutionId, actor, async (tx, _, role) => {
+        const workshops = workshopsOf(await tx.contractInForce())
+        if (!workshops) throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notContracted)
+        const offering = await tx.findOffering(offeringId.toLowerCase())
+        if (!offering) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.offering)
+        const issue = schoolWorkshopScheduleIssue(input, {
+          offering: {
+            status: offering.status,
+            version: offering.version,
+            lessons: offering.lessons,
+          },
+          maxConductors: workshops.limits.educatorsPerUnit,
+          firstDay: workshops.contract.startsOn,
+          lastDay: workshops.limits.endsOn ?? workshops.contract.endsOn,
+          now: this.clock().getTime(),
+        })
+        if (issue) throw new SchoolInvalidError(issue)
+        const schedule = input as SchoolWorkshopScheduleInput
+        const classId = schedule.classId.toLowerCase()
+        const conductors = schedule.conductorUserIds.map((id) => id.toLowerCase())
+        await this.requireScheduler(tx, role, actor, classId, offering.format)
+        await this.requireClassFits(tx, classId, offering.format, workshops.limits)
+        await this.requireConductors(
+          tx,
+          conductors,
+          classId,
+          offering.format,
+          this.lastDayOf(schedule.encounters),
+        )
+        // Uma de cada vez por escola: o choque é lido e a reserva gravada sob a mesma trava.
+        await tx.lockSchedules()
+        const booked = (await tx.schedules()).filter((record) =>
+          schoolWorkshopScheduleHolds(record.status),
+        )
+        const clash = schoolWorkshopScheduleClash(
+          { classId, conductorUserIds: conductors, encounters: schedule.encounters },
+          booked,
+          workshops.limits.simultaneousRooms,
+        )
+        if (clash) throw new SchoolConflictError(clash)
+        const record = await tx.createSchedule({
+          offeringId: offering.id,
+          offeringVersion: offering.version,
+          offeringTitle: offering.title,
+          format: offering.format,
+          classId,
+          conductorUserIds: conductors,
+          encounters: schedule.encounters.map((encounter) => ({ ...encounter })),
+          version: 1,
+          previousId: null,
+          createdBy: actor.userId,
+        })
+        return { schedule: scheduleView(record) }
       })
-      if (issue) throw new SchoolInvalidError(issue)
-      const schedule = input as SchoolWorkshopScheduleInput
-      const classId = schedule.classId.toLowerCase()
-      const conductors = schedule.conductorUserIds.map((id) => id.toLowerCase())
-      await this.requireScheduler(tx, role, actor, classId, offering.format)
-      await this.requireClassFits(tx, classId, offering.format, workshops.limits)
-      await this.requireConductors(
-        tx,
-        conductors,
-        classId,
-        offering.format,
-        this.lastDayOf(schedule.encounters),
-      )
-      // Uma de cada vez por escola: o choque é lido e a reserva gravada sob a mesma trava.
-      await tx.lockSchedules()
-      const booked = (await tx.schedules()).filter((record) =>
-        schoolWorkshopScheduleHolds(record.status),
-      )
-      const clash = schoolWorkshopScheduleClash(
-        { classId, conductorUserIds: conductors, encounters: schedule.encounters },
-        booked,
-        workshops.limits.simultaneousRooms,
-      )
-      if (clash) throw new SchoolConflictError(clash)
-      const record = await tx.createSchedule({
-        offeringId: offering.id,
-        offeringVersion: offering.version,
-        offeringTitle: offering.title,
-        format: offering.format,
-        classId,
-        conductorUserIds: conductors,
-        encounters: schedule.encounters.map((encounter) => ({ ...encounter })),
-        version: 1,
-        previousId: null,
-        createdBy: actor.userId,
-      })
-      return { schedule: scheduleView(record) }
-    })
+      .then((result) => this.afterWrite(institutionId, result))
   }
 
   /** Reagenda: uma agenda nova (datas ou quem conduz) e a anterior fica no histórico. */
@@ -588,61 +608,63 @@ export class InstitutionSchoolWorkshopsService {
     input: unknown,
     actor: SchoolActor,
   ): Promise<{ schedule: SchoolWorkshopScheduleView }> {
-    return this.access.teach(institutionId, actor, async (tx, _, role) => {
-      const workshops = workshopsOf(await tx.contractInForce())
-      if (!workshops) throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notContracted)
-      const current = await tx.findSchedule(scheduleId)
-      if (!current) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.schedule)
-      await this.requireScheduler(tx, role, actor, current.classId, current.format)
-      if (!schoolWorkshopScheduleHolds(current.status))
-        throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notInForce)
-      const issue = schoolWorkshopRescheduleIssue(input, {
-        lessonIds: current.encounters.map((encounter) => encounter.lessonId),
-        maxConductors: workshops.limits.educatorsPerUnit,
-        firstDay: workshops.contract.startsOn,
-        lastDay: workshops.limits.endsOn ?? workshops.contract.endsOn,
-        now: this.clock().getTime(),
+    return this.access
+      .teach(institutionId, actor, async (tx, _, role) => {
+        const workshops = workshopsOf(await tx.contractInForce())
+        if (!workshops) throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notContracted)
+        const current = await tx.findSchedule(scheduleId)
+        if (!current) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.schedule)
+        await this.requireScheduler(tx, role, actor, current.classId, current.format)
+        if (!schoolWorkshopScheduleHolds(current.status))
+          throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notInForce)
+        const issue = schoolWorkshopRescheduleIssue(input, {
+          lessonIds: current.encounters.map((encounter) => encounter.lessonId),
+          maxConductors: workshops.limits.educatorsPerUnit,
+          firstDay: workshops.contract.startsOn,
+          lastDay: workshops.limits.endsOn ?? workshops.contract.endsOn,
+          now: this.clock().getTime(),
+        })
+        if (issue) throw new SchoolInvalidError(issue)
+        const change = input as SchoolWorkshopRescheduleInput
+        if (change.version !== current.version)
+          throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.staleSchedule)
+        const conductors = change.conductorUserIds.map((id) => id.toLowerCase())
+        await this.requireClassFits(tx, current.classId, current.format, workshops.limits)
+        await this.requireConductors(
+          tx,
+          conductors,
+          current.classId,
+          current.format,
+          this.lastDayOf(change.encounters),
+        )
+        await tx.lockSchedules()
+        const booked = (await tx.schedules()).filter((record) =>
+          schoolWorkshopScheduleHolds(record.status),
+        )
+        const clash = schoolWorkshopScheduleClash(
+          { classId: current.classId, conductorUserIds: conductors, encounters: change.encounters },
+          booked,
+          workshops.limits.simultaneousRooms,
+          current.id,
+        )
+        if (clash) throw new SchoolConflictError(clash)
+        const record = await tx.createSchedule({
+          offeringId: current.offeringId,
+          offeringVersion: current.offeringVersion,
+          offeringTitle: current.offeringTitle,
+          format: current.format,
+          classId: current.classId,
+          conductorUserIds: conductors,
+          encounters: change.encounters.map((encounter) => ({ ...encounter })),
+          version: current.version + 1,
+          previousId: current.id,
+          createdBy: actor.userId,
+        })
+        if (!(await tx.markRescheduled(current.id, record.id)))
+          throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.staleSchedule)
+        return { schedule: scheduleView(record) }
       })
-      if (issue) throw new SchoolInvalidError(issue)
-      const change = input as SchoolWorkshopRescheduleInput
-      if (change.version !== current.version)
-        throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.staleSchedule)
-      const conductors = change.conductorUserIds.map((id) => id.toLowerCase())
-      await this.requireClassFits(tx, current.classId, current.format, workshops.limits)
-      await this.requireConductors(
-        tx,
-        conductors,
-        current.classId,
-        current.format,
-        this.lastDayOf(change.encounters),
-      )
-      await tx.lockSchedules()
-      const booked = (await tx.schedules()).filter((record) =>
-        schoolWorkshopScheduleHolds(record.status),
-      )
-      const clash = schoolWorkshopScheduleClash(
-        { classId: current.classId, conductorUserIds: conductors, encounters: change.encounters },
-        booked,
-        workshops.limits.simultaneousRooms,
-        current.id,
-      )
-      if (clash) throw new SchoolConflictError(clash)
-      const record = await tx.createSchedule({
-        offeringId: current.offeringId,
-        offeringVersion: current.offeringVersion,
-        offeringTitle: current.offeringTitle,
-        format: current.format,
-        classId: current.classId,
-        conductorUserIds: conductors,
-        encounters: change.encounters.map((encounter) => ({ ...encounter })),
-        version: current.version + 1,
-        previousId: current.id,
-        createdBy: actor.userId,
-      })
-      if (!(await tx.markRescheduled(current.id, record.id)))
-        throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.staleSchedule)
-      return { schedule: scheduleView(record) }
-    })
+      .then((result) => this.afterWrite(institutionId, result))
   }
 
   /** Cancela a agenda em vigor na versão vista (nunca apaga). */
@@ -654,16 +676,170 @@ export class InstitutionSchoolWorkshopsService {
   ): Promise<{ schedule: SchoolWorkshopScheduleView }> {
     if (typeof version !== 'number' || !Number.isInteger(version) || version < 1)
       throw new SchoolInvalidError('Abra a agenda de novo antes de cancelar.')
-    return this.access.teach(institutionId, actor, async (tx, _, role) => {
+    return this.access
+      .teach(institutionId, actor, async (tx, _, role) => {
+        const current = await tx.findSchedule(scheduleId)
+        if (!current) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.schedule)
+        await this.requireScheduler(tx, role, actor, current.classId, current.format)
+        if (current.version !== version)
+          throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.staleSchedule)
+        const cancelled = await tx.cancelSchedule(scheduleId, actor.userId, this.clock())
+        if (!cancelled) throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notInForce)
+        return { schedule: scheduleView(cancelled) }
+      })
+      .then((result) => this.afterWrite(institutionId, result))
+  }
+
+  // ── E-5: a turma do live da agenda ─────────────────────────────────────────────────────────
+
+  /** Depois de gravar a agenda (fora da transação): a turma do live. Sem o Members, fica como está. */
+  private async afterWrite(
+    institutionId: string,
+    result: { schedule: SchoolWorkshopScheduleView },
+  ): Promise<{ schedule: SchoolWorkshopScheduleView }> {
+    if (!this.deps.live) return result
+    return { schedule: await this.syncSchedule(institutionId, result.schedule.id) }
+  }
+
+  /**
+   * Leva a agenda ao Members: a agenda em vigor materializa (ou reagenda) a turma; a cancelada a
+   * fecha. A leitura e a gravação do resultado são transações curtas; a chamada fica entre elas.
+   * Members fora: `pending`, e a coordenação tenta de novo (`sync`).
+   */
+  private async syncSchedule(
+    institutionId: string,
+    scheduleId: string,
+  ): Promise<SchoolWorkshopScheduleView> {
+    const live = this.deps.live
+    if (!live) throw new UpstreamUnavailableError()
+    const read = await this.deps.tenant(institutionId).run(null, async (tx) => {
+      const record = await tx.findSchedule(scheduleId)
+      if (!record) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.schedule)
+      // A primeira agenda da cadeia dá o id da turma no Members.
+      const byId = new Map((await tx.schedules()).map((item) => [item.id, item]))
+      let root = record
+      for (
+        let previous = byId.get(root.previousId ?? '');
+        previous;
+        previous = byId.get(previous.previousId ?? '')
+      )
+        root = previous
+      if (record.status !== 'agendada') return { record, root, command: null }
+      const offering = await tx.findOffering(record.offeringId)
+      if (!offering) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.offering)
+      const delegations = await tx.delegations()
+      const people = await tx.staffPeople(record.conductorUserIds)
+      const today = this.today()
+      const conductors = record.conductorUserIds.map((userId) => {
+        const grant = delegations.find(
+          (item) => item.userId === userId && schoolDelegationStatus(item, today) === 'ativa',
+        )
+        const actions = (grant?.actions ?? ['conduct']).filter(
+          (action): action is LiveEducatorAction =>
+            (LIVE_EDUCATOR_ACTIONS as readonly string[]).includes(action),
+        )
+        return {
+          userId,
+          name: (people.find((person) => person.userId === userId)?.name ?? '').slice(0, 80),
+          role: grant?.label ?? 'professor',
+          actions: actions.length ? actions : (['conduct'] as LiveEducatorAction[]),
+        }
+      })
+      const participants = (await tx.classStudentProfiles(record.classId)).map((student) => ({
+        profileId: student.profileId,
+        name: student.name.slice(0, 80),
+      }))
+      const command: LiveSchoolWorkshopCommand = {
+        institutionId,
+        classId: record.classId,
+        offeringId: record.offeringId,
+        rootScheduleId: root.id,
+        scheduleId: record.id,
+        scheduleVersion: record.version,
+        courseId: offering.courseId,
+        title: record.offeringTitle,
+        format: record.format,
+        conductors,
+        encounters: record.encounters.map((encounter) => ({ ...encounter })),
+        participants,
+      }
+      return { record, root, command }
+    })
+    if (!read.ok) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.schedule)
+    const { record, root, command } = read.value
+    const at = this.clock().toISOString()
+    let value: SchoolWorkshopMaterialization
+    if (record.status === 'reagendada') return scheduleView(record)
+    if (!command) {
+      // A agenda cancelada: a turma fecha (404 = a turma nunca existiu).
+      const result = await live.cancelSchoolWorkshop({
+        institutionId,
+        rootScheduleId: root.id,
+        scheduleId: record.id,
+      })
+      value =
+        result.status === 200 || result.status === 404
+          ? {
+              state: 'done',
+              cohortId: record.materialization?.cohortId ?? null,
+              reason: null,
+              excludedProfileIds: [],
+              at,
+            }
+          : {
+              state: 'pending',
+              cohortId: record.materialization?.cohortId ?? null,
+              reason: SCHOOL_WORKSHOPS_MESSAGES.livePending,
+              excludedProfileIds: [],
+              at,
+            }
+    } else {
+      const result = await live.materializeSchoolWorkshop(command)
+      const parsed =
+        result.status === 200 ? LiveSchoolWorkshopResultSchema.safeParse(result.body) : null
+      value = !parsed?.success
+        ? {
+            state: 'pending',
+            cohortId: null,
+            reason: SCHOOL_WORKSHOPS_MESSAGES.livePending,
+            excludedProfileIds: [],
+            at,
+          }
+        : parsed.data.kind === 'materialized'
+          ? {
+              state: 'done',
+              cohortId: parsed.data.cohortId,
+              reason: null,
+              excludedProfileIds: parsed.data.excluded.map((item) => item.profileId),
+              at,
+            }
+          : {
+              state: 'refused',
+              cohortId: null,
+              reason: parsed.data.reason,
+              excludedProfileIds: [],
+              at,
+            }
+    }
+    const saved = await this.deps
+      .tenant(institutionId)
+      .run(null, (tx) => tx.setMaterialization(record.id, value))
+    const updated = saved.ok ? saved.value : null
+    return scheduleView(updated ?? { ...record, materialization: value })
+  }
+
+  /** Tenta de novo levar a agenda ao Members (a coordenação, depois de `pending`). */
+  async sync(
+    institutionId: string,
+    scheduleId: string,
+    actor: SchoolActor,
+  ): Promise<{ schedule: SchoolWorkshopScheduleView }> {
+    await this.access.teach(institutionId, actor, async (tx, _, role) => {
       const current = await tx.findSchedule(scheduleId)
       if (!current) throw new SchoolNotFoundError(SCHOOL_WORKSHOPS_MESSAGES.schedule)
       await this.requireScheduler(tx, role, actor, current.classId, current.format)
-      if (current.version !== version)
-        throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.staleSchedule)
-      const cancelled = await tx.cancelSchedule(scheduleId, actor.userId, this.clock())
-      if (!cancelled) throw new SchoolConflictError(SCHOOL_WORKSHOPS_MESSAGES.notInForce)
-      return { schedule: scheduleView(cancelled) }
     })
+    return { schedule: await this.syncSchedule(institutionId, scheduleId) }
   }
 
   /**

@@ -173,4 +173,64 @@ describe.skipIf(!databaseUrl)('Vaga reservada na compra no PostgreSQL (0261)', (
     const stored = await f.repository.findCohort(f.cohort.id)
     expect(stored?.cohort.group).toMatchObject({ id: held.groupBookingId, status: 'released' })
   })
+
+  test('E-5: a turma da escola gravada e a pessoa ocupada em outra turma (só sim ou não)', async () => {
+    const f = await setup(4)
+    const repository = f.repository
+    const teacher = (await repository.findCohort(f.cohort.id))!.cohort.teacherIds[0]!
+    const cruza = [{ startsAt: '2026-11-14T17:30:00.000Z', endsAt: '2026-11-14T18:30:00.000Z' }]
+    const encosta = [{ startsAt: '2026-11-14T18:00:00.000Z', endsAt: '2026-11-14T19:00:00.000Z' }]
+    expect(await repository.teacherBusy([teacher], cruza, randomUUID())).toBe(true)
+    expect(await repository.teacherBusy([teacher], encosta, randomUUID())).toBe(false)
+    expect(await repository.teacherBusy([randomUUID()], cruza, randomUUID())).toBe(false)
+    // A própria turma não conta.
+    expect(await repository.teacherBusy([teacher], cruza, f.cohort.id)).toBe(false)
+    // A turma da escola nasce com o dono e a vaga da escola, no Postgres.
+    const escola = randomUUID()
+    const aluno = randomUUID()
+    const root = randomUUID()
+    const { course } = liveCourses.add({ lessons: 1 })
+    const live = new LiveService(
+      repository,
+      () => new Date('2026-11-07T12:00:00.000Z'),
+      { assertOwnership: async () => ({ name: 'Bia' }) },
+      {
+        mediaReady: true,
+        courses: liveCourses,
+        schoolSeats: { seatInstitutions: async () => [escola] },
+      },
+    )
+    const result = await live.materializeSchoolWorkshop({
+      institutionId: escola,
+      classId: randomUUID(),
+      offeringId: randomUUID(),
+      rootScheduleId: root,
+      scheduleId: root,
+      scheduleVersion: 1,
+      courseId: course.id,
+      title: 'Oficina da escola',
+      format: 'classroom',
+      conductors: [
+        { userId: randomUUID(), name: 'Paula', role: 'professor', actions: ['conduct'] },
+      ],
+      encounters: [
+        {
+          lessonId: course.lessons[0]!.id,
+          startsAt: '2026-11-20T16:00:00.000Z',
+          endsAt: '2026-11-20T17:00:00.000Z',
+        },
+      ],
+      participants: [{ profileId: aluno, name: 'Bia' }],
+    })
+    if (result.kind !== 'materialized') throw new Error(JSON.stringify(result))
+    const gravada = await repository.findCohort(result.cohortId)
+    expect(gravada?.cohort).toMatchObject({
+      deliveryMode: 'online_live',
+      capacity: 40,
+      owner: { kind: 'institution', institutionId: escola, format: 'classroom' },
+    })
+    expect(gravada?.enrollments).toEqual([
+      expect.objectContaining({ accountId: escola, learnerId: aluno, source: 'institution' }),
+    ])
+  })
 })

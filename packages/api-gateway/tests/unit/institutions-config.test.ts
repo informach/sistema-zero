@@ -153,6 +153,8 @@ describe('Instituições no gateway', () => {
         'members-internal-school-content-attempts',
         'members-internal-school-workshop-courses',
         'members-internal-school-workshop-course',
+        'members-internal-school-workshops-materialize',
+        'members-internal-school-workshops-cancel',
         'auth-internal-school-profiles',
         'auth-internal-school-profiles-resolve',
         'auth-internal-school-tickets',
@@ -1326,6 +1328,12 @@ describe('Instituições no gateway', () => {
         'POST',
         `${espaco}/workshop-schedules/${OFERTA}/cancel`,
         'institutions-space-school-workshop-schedule-cancel',
+        4096,
+      ],
+      [
+        'POST',
+        `${espaco}/workshop-schedules/${OFERTA}/sync`,
+        'institutions-space-school-workshop-schedule-sync',
         4096,
       ],
     ] as const) {

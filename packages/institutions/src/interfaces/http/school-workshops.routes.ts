@@ -42,6 +42,8 @@ const authorityBody = t.Object({
  *   agenda nova; a anterior fica `reagendada`) e `…/cancel` `{version}`. Gestão, coordenação ou a
  *   delegação `schedule` na turma; quem conduz precisa da delegação `conduct`. A reserva (salas,
  *   turma e pessoas) vence uma de cada vez sob a trava da escola.
+ * - E-5: depois de gravar, a agenda vai ao Members (a turma do live; fora da transação) e o
+ *   resultado fica em `materialization`; `POST …/:scheduleId/sync` tenta de novo.
  *
  * Fora do espaço: `POST /institutions/internal/school-workshops/authority` (só o consumidor HMAC
  * `members`): a autoridade atual de uma pessoa numa oficina da escola, sempre 200 com sim ou não.
@@ -186,6 +188,16 @@ export function schoolWorkshopsRoutes(deps: {
         )
       },
       { params: scheduleParams, body: archiveBody },
+    )
+    // E-5: tentar de novo levar a agenda ao Members (a turma do live).
+    .post(
+      '/:institutionId/school/workshop-schedules/:scheduleId/sync',
+      ({ params, headers }) => {
+        const institutionId = params.institutionId.toLowerCase()
+        const actor = schoolActor(headers, institutionId, { write: true })
+        return deps.workshops.sync(institutionId, params.scheduleId.toLowerCase(), actor)
+      },
+      { params: scheduleParams, body: emptyBody },
     )
   const internal = new Elysia({ prefix: '/institutions/internal/school-workshops' })
     .onTransform(({ headers, set }) => {

@@ -85,6 +85,7 @@ import {
   type SchoolWorkshopEncounter,
   type SchoolWorkshopFormat,
   type SchoolWorkshopLimits,
+  type SchoolWorkshopMaterialization,
   type SchoolWorkshopOfferingStatus,
   type SchoolWorkshopScheduleStatus,
   type SchoolYearStatus,
@@ -1102,6 +1103,8 @@ export const workshopSchedules = institutionsSchema.table(
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     cancelledAt: timestamp({ withTimezone: true }),
     cancelledBy: uuid(),
+    /** E-5: a turma do live desta agenda (o resultado do Members, gravado depois da chamada). */
+    materialization: jsonb().$type<SchoolWorkshopMaterialization>(),
   },
   (t) => [
     foreignKey({

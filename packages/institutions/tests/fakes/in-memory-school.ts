@@ -7,6 +7,7 @@ import {
   type SchoolContractStatus,
   type SchoolEnrollmentStatus,
   type SchoolStaffRole,
+  type SchoolWorkshopMaterialization,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
 import {
@@ -619,6 +620,7 @@ class InMemorySchoolTx implements SchoolTenantTx {
       replacedById: null,
       createdAt: new Date().toISOString(),
       cancelledAt: null,
+      materialization: null,
     }
     this.s.schedules.push({ ...record, institutionId: this.institutionId })
     return structuredClone(record)
@@ -631,6 +633,33 @@ class InMemorySchoolTx implements SchoolTenantTx {
     if (!row) return false
     Object.assign(row, { status: 'reagendada', replacedById })
     return true
+  }
+
+  async setMaterialization(
+    id: string,
+    value: SchoolWorkshopMaterialization,
+  ): Promise<WorkshopScheduleRecord | null> {
+    const row = this.s.schedules.find((s) => s.institutionId === this.institutionId && s.id === id)
+    if (!row) return null
+    row.materialization = structuredClone(value)
+    const { institutionId: _, ...record } = row
+    return structuredClone(record)
+  }
+
+  async classStudentProfiles(classId: string): Promise<{ profileId: string; name: string }[]> {
+    return this.s.enrollments
+      .filter(
+        (e) =>
+          e.institutionId === this.institutionId &&
+          e.classId === classId &&
+          e.status === 'ativa' &&
+          e.profileId,
+      )
+      .map((e) => ({
+        profileId: e.profileId as string,
+        name: this.s.registrations.find((r) => r.id === e.registrationId)?.fullName ?? '',
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
   }
 
   async cancelSchedule(id: string, _by: string, at: Date): Promise<WorkshopScheduleRecord | null> {

@@ -5011,6 +5011,30 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       tx.cancelSchedule(reagendar.value.nova.id, ACTOR.id, new Date()),
     )
     expect(cancelar.ok && cancelar.value?.status).toBe('cancelada')
+    // E-5: o espaço grava o resultado do Members (só esta coluna a mais) e lê os alunos com perfil.
+    const materializada = await espacoB.run(null, (tx) =>
+      tx.setMaterialization(semente.B.agenda, {
+        state: 'done',
+        cohortId: randomUUID(),
+        reason: null,
+        excludedProfileIds: [],
+        at: new Date().toISOString(),
+      }),
+    )
+    expect(materializada.ok && materializada.value?.materialization?.state).toBe('done')
+    const alunos = await espacoB.run(null, (tx) => tx.classStudentProfiles(semente.B.turma))
+    expect(alunos.ok && alunos.value.every((aluno) => typeof aluno.profileId === 'string')).toBe(
+      true,
+    )
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, B, (tx) =>
+          tx.execute(
+            sql`update institutions.workshop_schedules set offering_title = 'Outro' where institution_id = ${B}`,
+          ),
+        ),
+      ),
+    ).toBe('42501')
   })
 
   test('C2 (revisão): a atividade da aula para a trava do tablet: só a aberta, recebida na matrícula ativa, na escola da sessão', async () => {

@@ -5,6 +5,7 @@ import {
   type SchoolContractStatus,
   type SchoolEnrollmentStatus,
   type SchoolStaffRole,
+  type SchoolWorkshopMaterialization,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
 import {
@@ -14,6 +15,7 @@ import {
   desc,
   eq,
   inArray,
+  isNotNull,
   isNull,
   ne,
   notInArray,
@@ -78,6 +80,7 @@ import type { Database } from './db'
 import { isUniqueViolation, uniqueConstraintName } from './pg-errors'
 import {
   charges,
+  classEnrollments,
   classes,
   classTeachers,
   contractModules,
@@ -86,6 +89,7 @@ import {
   implantationSteps,
   institutions,
   invitations,
+  learnerRegistrations,
   schoolYears,
   workshopOfferings,
   workshopSchedules,
@@ -162,6 +166,7 @@ function scheduleRecord(row: typeof workshopSchedules.$inferSelect): WorkshopSch
     createdBy: row.createdBy,
     createdAt: row.createdAt.toISOString(),
     cancelledAt: iso(row.cancelledAt),
+    materialization: row.materialization ?? null,
   }
 }
 
@@ -1199,6 +1204,36 @@ export class DrizzleSchoolTx implements SchoolTenantTx {
       .where(and(eq(workshopSchedules.id, id), eq(workshopSchedules.status, 'agendada')))
       .returning()
     return row ? scheduleRecord(row) : null
+  }
+
+  async setMaterialization(
+    id: string,
+    value: SchoolWorkshopMaterialization,
+  ): Promise<WorkshopScheduleRecord | null> {
+    const [row] = await this.tx
+      .update(workshopSchedules)
+      .set({ materialization: value })
+      .where(eq(workshopSchedules.id, id))
+      .returning()
+    return row ? scheduleRecord(row) : null
+  }
+
+  async classStudentProfiles(classId: string): Promise<{ profileId: string; name: string }[]> {
+    const rows = await this.tx
+      .select({ profileId: classEnrollments.profileId, name: learnerRegistrations.fullName })
+      .from(classEnrollments)
+      .innerJoin(learnerRegistrations, eq(learnerRegistrations.id, classEnrollments.registrationId))
+      .where(
+        and(
+          eq(classEnrollments.classId, classId),
+          eq(classEnrollments.status, 'ativa'),
+          isNotNull(classEnrollments.profileId),
+        ),
+      )
+      .orderBy(asc(learnerRegistrations.fullName), asc(classEnrollments.id))
+    return rows.flatMap((row) =>
+      row.profileId ? [{ profileId: row.profileId, name: row.name }] : [],
+    )
   }
 
   async revokeDelegation(

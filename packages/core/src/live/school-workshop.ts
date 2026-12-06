@@ -1,0 +1,96 @@
+import { z } from 'zod'
+import { IdentityUuidSchema } from '../identity'
+import { LIVE_EDUCATOR_ACTIONS, LIVE_EDUCATOR_ROLES } from './educator-scope'
+
+/**
+ * A turma da oficina da escola no live (proposta Família, oficinas da escola E-5; desenho em
+ * `docs/familias-e-escolas/proposta-tecnica/08-oficinas-institucionais.md`, seções 3 e 6).
+ *
+ * A agenda da escola (serviço das escolas, E-4) vira UMA turma do live com dono `institution`: os
+ * encontros da agenda, o plano de conteúdo fixado de cada aula, quem conduz com escopo e vigência, e
+ * os alunos da turma da escola que têm a vaga da escola. O comando é idempotente pela primeira agenda
+ * da cadeia (`rootScheduleId`): reagendar refaz as datas da MESMA turma, sem perder o histórico.
+ * Dono institucional não concede autoria do curso. Os formatos da escola: presencial até 40, grupo
+ * guiado online até 8 e sala de aula online até 40.
+ */
+export const LIVE_SCHOOL_WORKSHOP_FORMATS = ['onsite', 'guided_group', 'classroom'] as const
+export type LiveSchoolWorkshopFormat = (typeof LIVE_SCHOOL_WORKSHOP_FORMATS)[number]
+
+/** Quem é dono da turma. Ausente = a equipe do Sistema Zero (as oficinas oficiais). */
+export interface LiveCohortOwner {
+  kind: 'institution'
+  institutionId: string
+  classId: string
+  offeringId: string
+  rootScheduleId: string
+  scheduleId: string
+  scheduleVersion: number
+  format: LiveSchoolWorkshopFormat
+}
+
+const Instant = z.iso.datetime({ offset: true })
+
+export const LiveSchoolWorkshopCommandSchema = z.strictObject({
+  institutionId: IdentityUuidSchema,
+  classId: IdentityUuidSchema,
+  offeringId: IdentityUuidSchema,
+  rootScheduleId: IdentityUuidSchema,
+  scheduleId: IdentityUuidSchema,
+  scheduleVersion: z.number().int().min(1),
+  courseId: IdentityUuidSchema,
+  title: z.string().trim().min(1).max(160),
+  format: z.enum(LIVE_SCHOOL_WORKSHOP_FORMATS),
+  conductors: z
+    .array(
+      z.strictObject({
+        userId: IdentityUuidSchema,
+        name: z.string().trim().max(80),
+        role: z.enum(LIVE_EDUCATOR_ROLES),
+        actions: z.array(z.enum(LIVE_EDUCATOR_ACTIONS)).min(1).max(3),
+      }),
+    )
+    .min(1)
+    .max(4),
+  encounters: z
+    .array(z.strictObject({ lessonId: IdentityUuidSchema, startsAt: Instant, endsAt: Instant }))
+    .min(1)
+    .max(24),
+  participants: z
+    .array(z.strictObject({ profileId: IdentityUuidSchema, name: z.string().trim().max(80) }))
+    .max(40),
+})
+export type LiveSchoolWorkshopCommand = z.infer<typeof LiveSchoolWorkshopCommandSchema>
+
+/**
+ * `materialized`: a turma e quem ficou de fora (sem a vaga da escola: a escola avisa a
+ * coordenação, sem cobrar a família); `refused`: a frase (uma pessoa já conduz outra coisa no
+ * horário, o curso saiu do ar), sem dizer qual evento ocupa o horário.
+ */
+export const LiveSchoolWorkshopResultSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('materialized'),
+    cohortId: IdentityUuidSchema,
+    excluded: z.array(z.object({ profileId: IdentityUuidSchema, reason: z.literal('sem_vaga') })),
+  }),
+  z.object({ kind: z.literal('refused'), reason: z.string().min(1).max(300) }),
+])
+export type LiveSchoolWorkshopResult = z.infer<typeof LiveSchoolWorkshopResultSchema>
+
+/** O cancelamento da agenda: a turma fecha (sem apagar). */
+export const LiveSchoolWorkshopCancelSchema = z.strictObject({
+  institutionId: IdentityUuidSchema,
+  rootScheduleId: IdentityUuidSchema,
+  scheduleId: IdentityUuidSchema,
+})
+export type LiveSchoolWorkshopCancel = z.infer<typeof LiveSchoolWorkshopCancelSchema>
+
+/** A modalidade do live para o formato da escola. */
+export function liveDeliveryOfSchoolFormat(
+  format: LiveSchoolWorkshopFormat,
+): 'onsite' | 'online_live' {
+  return format === 'onsite' ? 'onsite' : 'online_live'
+}
+
+/** O teto de alunos por encontro de cada formato da escola. */
+export const LIVE_SCHOOL_WORKSHOP_CAPACITY: Readonly<Record<LiveSchoolWorkshopFormat, number>> =
+  Object.freeze({ onsite: 40, guided_group: 8, classroom: 40 })

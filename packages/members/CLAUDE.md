@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/members
 
+## A turma da oficina da escola no live (06/12/2026, oficinas da escola E-5)
+
+`LiveService.materializeSchoolWorkshop` / `cancelSchoolWorkshop` (rotas
+`POST /members/internal/school-workshops/materialize|cancel`, só o consumidor `institutions`,
+`school-workshops.routes.ts`). A agenda da escola vira UMA turma com `owner.kind = 'institution'`
+(Core `live/school-workshop.ts`), id derivado da escola e da primeira agenda da cadeia
+(`domain/live/school-workshop-cohort-id.ts`, sha256 → uuid v8): repetir devolve a mesma turma;
+versão maior da agenda refaz as datas, quem conduz e os alunos da MESMA turma, antes do primeiro
+encontro (os ids dos encontros e o plano fixado ficam; as concessões acompanham as datas); versão
+menor é recusada. Recusa (sempre 200 `refused`, sem dizer qual evento): quem conduz ocupado num
+encontro que cruza o horário em outra turma em rascunho ou aberta de QUALQUER dono
+(`LiveRepository.teacherBusy`), curso fora do ar, aulas fora da ordem publicada. Quem conduz entra em
+`teacherIds` com `educatorScopes` (rótulo, ações, vigência até o fim do acesso do último encontro).
+Os alunos: só quem tem a vaga da escola agora (`schoolSeats.seatInstitutions`, o
+`schoolAccessRepository`) vira vaga `source: 'institution'` com `accountId` = a escola; quem não tem
+volta em `excluded`. Formatos: presencial e sala de aula online até 40, grupo guiado online até 8
+(`LIVE_SCHOOL_WORKSHOP_CAPACITY`). Sem migration (documento da turma). ⚠️ Ainda não: quem conduz
+pela sessão do app Escola (a autoridade atual no Institutions) e a sala de 40 (E-6). Testes:
+`tests/unit/live-school-workshop.test.ts`, `tests/integration/school-workshops-routes.test.ts` e o
+caso E-5 de `tests/db/live-seat-hold.test.ts`.
+
 ## O aceite conjunto da Escola (06/12/2026, lote C5)
 
 `tests/db/school-acceptance.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`, banco novo) encadeia num

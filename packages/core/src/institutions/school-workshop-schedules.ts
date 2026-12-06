@@ -43,6 +43,20 @@ export interface SchoolWorkshopRescheduleInput {
 export const SCHOOL_WORKSHOP_SCHEDULE_STATUSES = ['agendada', 'reagendada', 'cancelada'] as const
 export type SchoolWorkshopScheduleStatus = (typeof SCHOOL_WORKSHOP_SCHEDULE_STATUSES)[number]
 
+/**
+ * A turma do live da agenda (E-5): `pending` = o Members ainda não respondeu (tentar de novo);
+ * `done` = a turma existe (`cohortId`), com quem ficou de fora por não ter a vaga da escola;
+ * `refused` = o Members recusou (`reason`: quem conduz já ocupado em outro lugar, curso fora do ar).
+ */
+export interface SchoolWorkshopMaterialization {
+  state: 'pending' | 'done' | 'refused'
+  cohortId: string | null
+  reason: string | null
+  /** Os perfis da turma sem a vaga da escola (a coordenação resolve; ninguém cobra a família). */
+  excludedProfileIds: string[]
+  at: string
+}
+
 export interface SchoolWorkshopScheduleView {
   id: string
   offeringId: string
@@ -60,6 +74,8 @@ export interface SchoolWorkshopScheduleView {
   replacedById: string | null
   createdAt: string
   cancelledAt: string | null
+  /** A turma do live (E-5); `null` antes da primeira tentativa. */
+  materialization: SchoolWorkshopMaterialization | null
 }
 
 /** O mínimo da oferta para conferir a agenda. */

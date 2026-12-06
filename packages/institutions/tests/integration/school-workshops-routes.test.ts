@@ -72,8 +72,40 @@ async function montar(opcoes: { oficinas?: boolean } = {}) {
     clock,
   })
   const membros = { fora: false, pedidos: 0 }
+  // E-5: o Members da turma do live (os comandos recebidos e o modo de resposta).
+  const turmas = {
+    modo: 'ok' as 'ok' | 'fora' | 'ocupado',
+    comandos: [] as Record<string, unknown>[],
+    cancelados: [] as Record<string, unknown>[],
+  }
   const workshops = new InstitutionSchoolWorkshopsService({
     ...deps,
+    live: {
+      async materializeSchoolWorkshop(command) {
+        turmas.comandos.push(command as unknown as Record<string, unknown>)
+        if (turmas.modo === 'fora') return { status: 502, body: null }
+        if (turmas.modo === 'ocupado')
+          return {
+            status: 200,
+            body: {
+              kind: 'refused',
+              reason: 'Uma das pessoas que conduzem já tem outro compromisso neste horário.',
+            },
+          }
+        return {
+          status: 200,
+          body: {
+            kind: 'materialized',
+            cohortId: '55555555-5555-4555-8555-000000000001',
+            excluded: [],
+          },
+        }
+      },
+      async cancelSchoolWorkshop(command) {
+        turmas.cancelados.push(command as unknown as Record<string, unknown>)
+        return { status: 200, body: { cohortId: '55555555-5555-4555-8555-000000000001' } }
+      },
+    },
     content: {
       async workshopCourses() {
         membros.pedidos++
@@ -162,7 +194,7 @@ async function montar(opcoes: { oficinas?: boolean } = {}) {
       EQUIPE,
     )
   await admin.activate(A, contrato.id, EQUIPE)
-  return { server, store, relogio, membros, A, B, quinto: quinto.id, sexto: sexto.id }
+  return { server, store, relogio, membros, turmas, A, B, quinto: quinto.id, sexto: sexto.id }
 }
 
 type Server = Awaited<ReturnType<typeof montar>>['server']
@@ -688,5 +720,126 @@ describe('E-2: a delegação de educador das oficinas da escola', () => {
       (await call(server, 'GET', `${espaco}/workshop-schedules`, espaco_(BETO, A, 'professor')))
         .body?.schedules,
     ).toEqual([])
+  })
+
+  test('E-5: a agenda vira a turma do live; reagendar leva a mesma raiz; fora do ar fica pendente', async () => {
+    const { server, A, quinto, turmas } = await montar()
+    const espaco = `/institutions/space/${A}/school`
+    const gestao = espaco_(RENATA, A, 'gestao')
+    const oferta = await call(server, 'POST', `${espaco}/workshop-offerings`, gestao, {
+      courseId: CURSO,
+      format: 'onsite',
+      title: 'Jogos do 5º ano',
+      logistics: '',
+      lessonIds: [AULA(1)],
+    })
+    const { id: offeringId } = oferta.body?.offering as { id: string }
+    await call(
+      server,
+      'POST',
+      `${espaco}/educator-delegations`,
+      gestao,
+      delegacao(PAULA, {
+        label: 'monitor',
+        actions: ['conduct', 'assist', 'schedule'],
+        formats: ['onsite'],
+      }),
+    )
+    const encontro = (dia: number) => [
+      {
+        lessonId: AULA(1),
+        startsAt: `2027-03-${dia}T13:00:00-03:00`,
+        endsAt: `2027-03-${dia}T14:00:00-03:00`,
+      },
+    ]
+    const criada = await call(server, 'POST', `${espaco}/workshop-schedules`, gestao, {
+      offeringId,
+      offeringVersion: 1,
+      classId: quinto,
+      conductorUserIds: [PAULA],
+      encounters: encontro(10),
+    })
+    const agenda = criada.body?.schedule as { id: string; materialization: Record<string, unknown> }
+    expect(agenda.materialization).toMatchObject({
+      state: 'done',
+      cohortId: '55555555-5555-4555-8555-000000000001',
+    })
+    // O comando: a raiz é a própria agenda; quem conduz com o rótulo e só as ações do live.
+    expect(turmas.comandos[0]).toMatchObject({
+      institutionId: A,
+      rootScheduleId: agenda.id,
+      scheduleId: agenda.id,
+      scheduleVersion: 1,
+      courseId: CURSO,
+      format: 'onsite',
+      conductors: [
+        { userId: PAULA, name: 'Paula', role: 'monitor', actions: ['conduct', 'assist'] },
+      ],
+      participants: [],
+    })
+    // Reagendar com o Members fora: a agenda nova fica pendente; tentar de novo leva a mesma raiz.
+    turmas.modo = 'fora'
+    const reagendada = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules/${agenda.id}/reschedule`,
+      gestao,
+      { version: 1, conductorUserIds: [PAULA], encounters: encontro(11) },
+    )
+    const nova = reagendada.body?.schedule as {
+      id: string
+      materialization: Record<string, unknown>
+    }
+    expect(nova.materialization).toMatchObject({ state: 'pending' })
+    turmas.modo = 'ok'
+    const sincronizada = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules/${nova.id}/sync`,
+      gestao,
+    )
+    expect(
+      (sincronizada.body?.schedule as { materialization: unknown }).materialization,
+    ).toMatchObject({
+      state: 'done',
+    })
+    expect(turmas.comandos.at(-1)).toMatchObject({
+      rootScheduleId: agenda.id,
+      scheduleId: nova.id,
+      scheduleVersion: 2,
+    })
+    // O Members recusa (quem conduz ocupado em outro lugar): a frase fica na agenda.
+    turmas.modo = 'ocupado'
+    const recusada = await call(
+      server,
+      'POST',
+      `${espaco}/workshop-schedules/${nova.id}/sync`,
+      gestao,
+    )
+    expect((recusada.body?.schedule as { materialization: unknown }).materialization).toMatchObject(
+      {
+        state: 'refused',
+        reason: 'Uma das pessoas que conduzem já tem outro compromisso neste horário.',
+      },
+    )
+    // Cancelar fecha a turma pela mesma raiz.
+    turmas.modo = 'ok'
+    await call(server, 'POST', `${espaco}/workshop-schedules/${nova.id}/cancel`, gestao, {
+      version: 2,
+    })
+    expect(turmas.cancelados).toEqual([
+      { institutionId: A, rootScheduleId: agenda.id, scheduleId: nova.id },
+    ])
+    // Quem não agenda não força a sincronização.
+    expect(
+      (
+        await call(
+          server,
+          'POST',
+          `${espaco}/workshop-schedules/${nova.id}/sync`,
+          espaco_(BETO, A, 'professor'),
+        )
+      ).status,
+    ).toBe(403)
   })
 })

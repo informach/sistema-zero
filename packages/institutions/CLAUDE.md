@@ -60,7 +60,16 @@ tabela à parte). O módulo não empresta licença: cada aluno precisa da própr
   `GET|POST …/school/workshop-schedules`, `POST …/:scheduleId/reschedule` e `/cancel`.
   **Ainda não:** o choque com outra escola ou com as oficinas oficiais (a mesma pessoa em dois
   lugares) é do Members, no E-5; o aviso às famílias e o ICS também.
-- **Ainda não feito (E-5 em diante):**
+- **E-5, a turma do live (06/12/2026):** depois de gravar a agenda (criar, reagendar, cancelar), FORA
+  da transação, o serviço monta o comando (`LiveSchoolWorkshopCommand` do Core `live`: a primeira
+  agenda da cadeia como `rootScheduleId`, a versão, o curso da oferta, quem conduz com o rótulo e só as
+  ações do live da delegação, os alunos ATIVOS da turma com perfil) e chama o Members
+  (`POST /members/internal/school-workshops/materialize|cancel`, HMAC `institutions`). O resultado
+  fica na agenda (`materialization`: `pending` com o Members fora, `done` com a turma e quem ficou sem
+  vaga, `refused` com a frase), coluna da `0033` (gerada) com a permissão da `0034` (custom).
+  `POST …/workshop-schedules/:scheduleId/sync` tenta de novo (quem agenda). **Ainda não:** um ciclo
+  que retome as pendentes sozinho; o aviso às famílias e o ICS.
+- **Ainda não feito (E-6 em diante):**
   a turma da escola no Members, condução por formato, projetos e ajuda pelo contexto, gravação, telas
   do app Escola e carga de 40 alunos.
 

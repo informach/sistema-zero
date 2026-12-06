@@ -25,6 +25,7 @@ import {
   type SchoolWorkshopEncounter,
   type SchoolWorkshopFormat,
   type SchoolWorkshopLimits,
+  type SchoolWorkshopMaterialization,
   type SchoolWorkshopOfferingStatus,
   type SchoolWorkshopScheduleStatus,
   type SchoolYearStatus,
@@ -510,11 +511,12 @@ export interface WorkshopScheduleRecord {
   createdBy: string
   createdAt: string
   cancelledAt: string | null
+  materialization: SchoolWorkshopMaterialization | null
 }
 
 export type NewWorkshopSchedule = Omit<
   WorkshopScheduleRecord,
-  'id' | 'status' | 'replacedById' | 'createdAt' | 'cancelledAt'
+  'id' | 'status' | 'replacedById' | 'createdAt' | 'cancelledAt' | 'materialization'
 >
 
 export interface WorkshopOfferingChange {
@@ -593,6 +595,13 @@ export interface SchoolTenantTx extends SchoolStudentsTx {
   markRescheduled(id: string, replacedById: string): Promise<boolean>
   /** Cancela a agenda em vigor (`null` quando não estava em vigor). */
   cancelSchedule(id: string, by: string, at: Date): Promise<WorkshopScheduleRecord | null>
+  /** E-5: grava o resultado do Members na agenda (`null` quando a agenda não existe). */
+  setMaterialization(
+    id: string,
+    value: SchoolWorkshopMaterialization,
+  ): Promise<WorkshopScheduleRecord | null>
+  /** E-5: os alunos com matrícula ATIVA na turma e perfil, pelo nome. */
+  classStudentProfiles(classId: string): Promise<{ profileId: string; name: string }[]>
 }
 
 export type SchoolRun<T> = { ok: true; value: T } | { ok: false }

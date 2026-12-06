@@ -180,6 +180,26 @@ export class InMemoryLiveRepository implements LiveRepository {
       .map((item) => structuredClone(item))
   }
 
+  async teacherBusy(
+    userIds: readonly string[],
+    ranges: readonly { startsAt: string; endsAt: string }[],
+    excludeCohortId: string,
+  ) {
+    return [...this.cohorts.values()].some(
+      (item) =>
+        item.cohort.id !== excludeCohortId &&
+        (item.cohort.status === 'draft' || item.cohort.status === 'open') &&
+        item.cohort.teacherIds.some((id) => userIds.includes(id)) &&
+        item.sessions.some((session) =>
+          ranges.some(
+            (range) =>
+              Date.parse(session.startsAt) < Date.parse(range.endsAt) &&
+              Date.parse(session.endsAt) > Date.parse(range.startsAt),
+          ),
+        ),
+    )
+  }
+
   async cohortsWithExpiredHolds(now: Date) {
     return [...this.cohorts.values()]
       .filter(
