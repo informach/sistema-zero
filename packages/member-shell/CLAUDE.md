@@ -12,6 +12,14 @@ Cliente: `createSchoolOriginLessonDraftCloud`/`schoolOriginLessonDraftCloudFor` 
 `lib/school-lesson-draft-transport.ts` (o mesmo `LessonDraftCloud`, marcas em
 `sz:creations-synced:canonical-lesson-*`). `LessonDetailView.lessonDraftSource` diz quando usar.
 Testes: `school-origin-lesson-creations-bff.test.ts` e `school-origin-lesson-draft-transport.test.ts`.
+**Revisão do C3b.** O BFF de casa diz `VIEWER_CHANGED` e lê a sessão dentro do tratamento de erro
+(503 `SESSION_UNAVAILABLE`); o `DraftTransport` tem `refusals` (o recado próprio de `UNAUTHORIZED` e de
+`CREATION_PROFILE_NOT_ADMITTED`), e o coordenador trata `VIEWER_CHANGED` como troca de perfil. A
+entrega do Pinta em casa: `routes/school-origin-pinta-delivery.ts`
+(`shell.routes.schoolOriginPintaDelivery`) sobre `createSchoolPintaDelivery().deliverAs` (o mesmo
+protocolo do tablet, com `schoolOrigin: true`); o bloco do Pinta envia por
+`LessonPlayerContextValue.pintaDeliveryUrl` quando o player passa. Teste:
+`school-origin-pinta-delivery-bff.test.ts`.
 
 ## O perfil da família no tablet da escola (05/12/2026, lote C3)
 

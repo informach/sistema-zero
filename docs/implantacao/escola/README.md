@@ -3724,12 +3724,11 @@ montá-lo em casa não cria dois gravadores.
     corte global da fonte das criações para esses perfis, com risco no caminho V1 da família. Nenhum
     transporte das ferramentas livres foi montado. Nenhum texto do Kids ou do Família promete guardar
     criação livre desse perfil.
-  - **O envio do desenho do Pinta e a galeria, em casa, para esse perfil.** O envio copia o rascunho
-    da nuvem de sempre (`pintaLessonDraftSealedKey`) e o Members confere a fonte V1 na conta e na
-    família (regra do C2b: quem entrega escolhe a fonte). A galeria escolhe criações livres, que esse
-    perfil não guarda. Os dois falhariam: o bloco mostra o texto no lugar do botão, e a aula que exige
-    um deles não conclui em casa. As vagas de arte do Estúdio dependem do desenho entregue. Corrigir
-    pede o ramo de casa da entrega sobre o objeto canônico, como o C2b fez no tablet.
+  - **A galeria em casa, para esse perfil (atualizado na revisão).** O envio do desenho do Pinta abriu
+    em casa (ver a Revisão). A galeria segue fechada: ela escolhe criações das ferramentas livres, que
+    esse perfil não guarda. O Members recusa com `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED` (403) e o
+    bloco mostra o texto no lugar do botão. A aula com galeria obrigatória não conclui em casa para
+    esse perfil (o mesmo motivo do C2b no tablet).
   - **A conferência "envio em dia" lê o índice V1** (`readCreationDraftStateRows`), para todo sujeito,
     em casa e no tablet (já era assim desde o C2). Para esse perfil ela não vê o rascunho canônico e
     não pede o reenvio depois de uma mudança. Não trava nada.
@@ -3741,3 +3740,88 @@ montá-lo em casa não cria dois gravadores.
     antigos sem o trabalhador ligado, sem lista de rascunhos. Cada operação de casa pergunta ao Auth
     pela sessão do perfil (três leituras paralelas) e lê a admissão no Members.
   - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
+- **Revisão** (correções da revisão de código do C3b e a entrega do Pinta em casa):
+  - **Perfil ainda sem admissão.** A leitura da aula só diz `canonical` quando o perfil já foi
+    admitido (`SchoolOriginAdmissionReader.admitted`, só leitura). Antes disso diz
+    `school_origin_preparing`: o player não abre o Estúdio, o Pinta e o Molda e mostra "Este perfil
+    ainda está sendo preparado. Volte daqui a pouco para fazer esta parte.". Sem nuvem e sem V1. O
+    cliente trata `CREATION_PROFILE_NOT_ADMITTED` como estado conhecido, com o recado do domínio.
+    Provas: `school-origin-lesson-creations` (unidade), o caso novo de
+    `tests/db/school-origin-lesson-creations.test.ts`, `school-origin-lesson-draft-transport` e
+    `school-origin-lesson-player` (Kids).
+  - **Casa nunca admite, dentro do gravador.** O contexto de casa sai marcado
+    (`LearningCreationContext.requirePriorAdmission`). Na transação do gravador, sob as travas dele,
+    `qualifyCreationSubjectGeneration` nunca cria a âncora (sem ela, recusa) e
+    `assertLessonCreationSqlContext` confere de novo o registro vivo, a âncora e o recibo das
+    criações (`readSchoolOriginAdmissionOn`). Prova no Postgres local: o recibo que some entre a
+    conferência e a escrita, o perfil apagado nesse meio e a conferência velha sem admissão recusam,
+    sem âncora, intenção ou item. Dois desses casos falharam sem a correção.
+  - **`VIEWER_CHANGED`.** O BFF de casa diz `VIEWER_CHANGED` (como as rotas irmãs da entrega) e o
+    cliente e o coordenador dos rascunhos tratam esse código como troca de perfil. Provas:
+    `school-origin-lesson-creations-bff`, `school-origin-lesson-draft-transport` e
+    `lesson-draft-coordinator`.
+  - **Sessão vencida.** `UNAUTHORIZED` tem o recado próprio ("Entre de novo para continuar
+    guardando.") e não diz mais que o perfil mudou. Prova: `school-origin-lesson-draft-transport`.
+  - **Falha ao ler a sessão.** O BFF lê a sessão dentro do tratamento de erro: a falha vira 503
+    `SESSION_UNAVAILABLE` em JSON, sem cache (antes, um 500 cru do Next). Prova:
+    `school-origin-lesson-creations-bff`.
+  - **A entrega do Pinta em casa (lacuna fechada).** O padrão do C2b na sessão do perfil:
+    `SchoolOriginLessonDeliveryService` sobre o mesmo núcleo do crachá
+    (`CanonicalPintaLessonDelivery`). Ordem: autorização sem gravar, o objeto canônico confirmado do
+    mesmo bloco (os rascunhos do C3b, a chave rederivada), a admissão que já existe (nunca admite),
+    a reserva da cópia e o gravador canônico. No SQL, `assertLearningSubmissionSource` escolhe o
+    objeto canônico pelo contexto de quem entrega (`isSchoolOriginLearningStorageContext`, a sessão
+    do próprio perfil de origem institucional), nunca pela origem sozinha. Rotas privadas
+    `POST /members/internal/school-origin/lesson-deliveries/pinta/:lessonId/:blockId/{prepare,commit}`
+    (só HMAC do member-shell), as duas rotas exatas na borda
+    (`school-origin-lesson-deliveries-routes.ts`), o BFF `POST /api/aulas/:lessonId/entregas/pinta/:blockId`
+    no Kids, com as duas provas da sessão. O player de casa troca o envio pela leitura da aula
+    (`pintaDeliveryUrl`). O desenho entregue volta pelas leituras de sempre de casa
+    (`pinta-submission`, a cadeia e as vagas de arte), porque a página de casa tem o perfil. A galeria
+    segue fechada, com recusa explícita. O perfil criado pela família segue no V1 igual. Provas:
+    `tests/db/school-origin-lesson-delivery.test.ts` (4 de 4), `school-origin-lesson-deliveries-routes`
+    (Members e borda), `school-origin-pinta-delivery-bff`, `kids-bff-policy`,
+    `school-origin-lesson-player` (Kids) e o passo novo de `escola-casa-browser.mjs` (o clique
+    "Enviar meu desenho" pelo BFF de casa, no CI).
+  - **Premissa velha do C2b.** `learning-submission-source` dizia que a família segue na V1 "qualquer
+    que seja a origem do perfil". Para o perfil de origem institucional em casa isso mudou no C3b (o
+    V1 recusa esse perfil). O teste foi acertado; o perfil criado pela família segue na V1.
+  - Provas locais da revisão, um arquivo por vez (cada prova nova falhou sem a correção):
+    - members: `school-origin-lesson-creations` (8), `school-origin-lesson-creations-routes` (4),
+      `school-origin-lesson-deliveries-routes` (4), `school-lesson-delivery.service` (3),
+      `school-lesson-deliveries-routes` (5), `learning-submission-source` (5),
+      `school-lesson-creations.service` (6), `school-lesson-creations-routes` (4),
+      `lesson-creation-access` (11), `school-lesson-sequence` (10), `learning-execution-window` (6),
+      `school-e6` (18), `c3-review-error-codes` (2), `native-lesson-creations.service` (3),
+      `lesson-creation-protocol` (12), `pinta-lesson-delivery` (9) e `school-learning-admission` (2);
+    - members no Postgres local, banco novo em cada arquivo: `school-origin-lesson-creations`
+      (8 de 8), `school-origin-lesson-delivery` (4 de 4), `school-lesson-c2b` (4),
+      `school-lesson-creations` (5), `school-lesson-player` (5), `learning-lesson-creations` (3),
+      `school-learning-admission` (2), `institutional-family-admission` (6),
+      `conversation-submission-target` (3), `school-origin-free-creations` (4) e
+      `learning-storage-context` (295);
+    - gateway: `school-origin-lesson-deliveries-routes` (3), `school-origin-lesson-creations-routes`
+      (3), `config` (64), `route-registry` (41), `assurance-config` (2), `protected-route-telemetry`
+      (10), `native-free-creations-routes-config` (4), `school-lesson-creations-routes` (6) e
+      `kids-access-policy` (25);
+    - member-shell: `school-origin-lesson-creations-bff` (7), `school-origin-lesson-draft-transport`
+      (4), `school-origin-pinta-delivery-bff` (4), `school-lesson-creations-bff` (13),
+      `school-lesson-draft-transport` (14), `school-learning-c2b-bff` (15), `pinta-delivery-send` (3),
+      `pinta-lesson-delivery` (7), `lesson-draft-coordinator` (12), `kids-bff-policy` (10),
+      `lesson-art` (18), `pinta-lesson-read` (10), `session-fetch-lesson-api` (3) e
+      `adult-lesson-draft-scope` (6). `school-learning-bff` e `school-tablet-bff` não carregam nesta
+      cópia (o `@sistemazero/ai-contracts` não está ligado no `node_modules` da worktree): ficam com
+      o CI;
+    - Kids: `school-origin-lesson-player` (2), `school-lesson-player` (8), `copy-sem-travessao` (3),
+      `copy-vocabulario` (7), `copy-sem-ia` (3), `lesson-completion-refresh` (10),
+      `lesson-refresh` (6), `lesson-footer-layout` (4) e `lesson-gallery-delivery` (1); o fixture de
+      `escola-casa-browser.mjs` empacotado com o mesmo `bun build` do executor;
+    - Biome nos arquivos mexidos.
+  - **Achado na conferência (commit próprio, antes desta revisão).** A prova de navegador do Python
+    do C2b (`escola-aula-browser.mjs`) falhava no CI porque o parser dos blocos da aula do
+    member-shell recusava o documento Python da versão 3 e o bloco do Estúdio sumia da aula, em casa
+    e no tablet. Corrigido à parte, sem tocar arquivo do C3b.
+  - **Limites da revisão.** A leitura da aula de casa do perfil da escola faz mais uma leitura no
+    Members (a admissão), em paralelo com a da aula. O caminho V1 de entrega do Pinta não recusa esse
+    perfil de forma explícita (o player nunca o chama; ele falharia na leitura da fonte V1). O clique
+    "Enviar" pelo navegador e o `typecheck` ficam com o CI.

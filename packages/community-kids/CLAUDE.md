@@ -9,6 +9,11 @@ desenho do Pinta e a galeria ainda leem a nuvem de sempre. Atalhos novos:
 `/api/aulas/[lessonId]/rascunhos/[tool]/[blockId]` (+ `/baixar`, `/reservar`, `/confirmar`). Prova de
 navegador: `tests/escola-casa-browser.mjs` (fixture `school-origin-lesson-browser.tsx`), no passo do
 Kids com escola.
+**Revisão do C3b.** `schoolOriginLessonPlayer(lessonDraftSource)` (`lib/school-origin-lesson.ts`):
+`canonical` envia o desenho do Pinta pelo BFF de casa (`/api/aulas/[lessonId]/entregas/pinta/[blockId]`,
+`pintaDeliveryUrl`) e só a galeria fica com o texto; `school_origin_preparing` (perfil ainda sem
+admissão) não monta nuvem e mostra o recado do preparo no lugar do editor. Testes:
+`school-origin-lesson-player.test.tsx` e o passo do envio em `escola-casa-browser.mjs`.
 
 ## Python, Pinta e o que segue fechado no tablet (05/12/2026, lote C2b)
 

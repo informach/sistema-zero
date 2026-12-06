@@ -7,7 +7,10 @@
 (`/members/internal/school-origin/lesson-creations/<ferramenta>/:blockId/<operação>`), só HMAC do
 `member-shell`, limite por `actor.actor.profileId`; nenhuma sessão do Kids alcança. As rotas preparadas
 das ferramentas livres (`native-free-creations-routes.ts`) seguem fora do registro. Teste:
-`school-origin-lesson-creations-routes`.
+`school-origin-lesson-creations-routes`. Revisão do C3b: a entrega do desenho do Pinta em casa
+desse perfil, `members-internal-school-origin-lesson-delivery-pinta-{prepare,commit}`
+(`school-origin-lesson-deliveries-routes.ts`), só HMAC do `member-shell`, limite por
+`actor.actor.profileId`; a galeria não tem rota. Teste: `school-origin-lesson-deliveries-routes`.
 
 ## Python e entrega do Pinta do crachá (05/12/2026, Sistema Zero Escola C2b)
 

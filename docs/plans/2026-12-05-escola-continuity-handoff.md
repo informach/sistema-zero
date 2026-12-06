@@ -217,10 +217,23 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
        grafo causal e das intenções numeradas, hoje só preparados (`NativeFreeCreationsService`,
        `/members/internal/free-creations/*`, `native-free-creations-routes.ts`, o cliente nativo
        do member-shell). Nenhum transporte foi montado.
-     - **Envio do desenho do Pinta e galeria em casa desse perfil:** ainda leem a fonte V1 (quem
-       entrega escolhe a fonte, regra do C2b); o bloco mostra o texto no lugar do botão e a aula
-       que exige um deles não conclui em casa. Pré-requisito do aceite do C5 quando a aula pedir o
-       envio do Pinta: falta o ramo de casa da entrega sobre o objeto canônico.
+     - **Galeria em casa desse perfil:** segue fechada, com recusa explícita
+       (`SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`) e o texto no bloco, pelo mesmo motivo do C2b (a
+       galeria escolhe criações das ferramentas livres). A aula com galeria obrigatória não conclui
+       em casa para esse perfil.
+   - **Revisão do C3b (frente Escola, 06/12):** o perfil ainda sem admissão recebe
+     `lessonDraftSource: 'school_origin_preparing'` (o editor não abre, o recado do preparo) e o
+     cliente trata `CREATION_PROFILE_NOT_ADMITTED`; dentro da transação do gravador de casa a
+     admissão é conferida de novo e a âncora nunca é criada (`requirePriorAdmission`); o BFF de casa
+     diz `VIEWER_CHANGED`, a sessão vencida tem o recado próprio e a falha ao ler a sessão vira 503
+     `SESSION_UNAVAILABLE`. **O envio do desenho do Pinta em casa desse perfil fechou:**
+     `SchoolOriginLessonDeliveryService` (o padrão do C2b na sessão do perfil, do objeto canônico do
+     rascunho da aula, nunca admite), rotas privadas
+     `POST /members/internal/school-origin/lesson-deliveries/pinta/:lessonId/:blockId/{prepare,commit}`,
+     duas rotas exatas na borda, o BFF `POST /api/aulas/:lessonId/entregas/pinta/:blockId` no Kids e
+     o player de casa trocando o envio pela leitura da aula. Prova SQL real em
+     `members/tests/db/school-origin-lesson-delivery.test.ts`. Detalhes na "Revisão" da seção C3b de
+     `docs/implantacao/escola/README.md`.
 4. **Implementar o S03.** Fonte privada atual Auth + Institutions para escola/turma/aluno/equipe;
    professor limitado às turmas atribuídas, coordenação/gestão conforme sua função. Claims e
    projeção velha não substituem essa fonte. Aprovação prende revisão/hash específicos do jogo;

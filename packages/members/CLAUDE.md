@@ -18,6 +18,19 @@ institucional. As ferramentas livres desse perfil seguem no V1 com a recusa tipa
 Provas: `tests/db/school-origin-lesson-creations.test.ts`, `tests/unit/school-origin-lesson-creations.test.ts`
 e `tests/integration/school-origin-lesson-creations-routes.test.ts`; a fixture da sessão do perfil
 institucional é `institutionalLearningActorFixture`.
+**Revisão do C3b.** ⚠️ O contexto de casa sai com `LearningCreationContext.requirePriorAdmission()`:
+`qualifyCreationSubjectGeneration` nunca cria a âncora para ele e `assertLessonCreationSqlContext`
+confere de novo a admissão na transação do gravador (`readSchoolOriginAdmissionOn`,
+`school-origin-admission-sql.ts`; o recibo pela chave em `readSubjectDomainOriginByKeyOn`). `open()`
+só diz `canonical` com a admissão (`SchoolOriginAdmissionReader.admitted`); antes,
+`school_origin_preparing`. A entrega do desenho do Pinta em casa: `SchoolOriginLessonDeliveryService`
+(`createSchoolOriginLessonDeliveries`), sobre o núcleo `CanonicalPintaLessonDelivery` do crachá
+(`school-lesson-delivery.service.ts`), rotas privadas
+`POST /members/internal/school-origin/lesson-deliveries/pinta/:lessonId/:blockId/{prepare,commit}`. ⚠️
+`assertLearningSubmissionSource` escolhe o objeto canônico também para
+`isSchoolOriginLearningStorageContext` (a sessão do próprio perfil de origem institucional); a galeria
+recusa esse contexto com `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`. Provas:
+`tests/db/school-origin-lesson-delivery.test.ts` e `tests/integration/school-origin-lesson-deliveries-routes.test.ts`.
 
 ## Admissão do perfil assumido da escola e o perfil da família no tablet (05/12/2026, lote C3)
 
