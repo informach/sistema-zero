@@ -167,7 +167,7 @@ test('admin factual na Study acessa curso e coleção sem matrícula, conservand
   f.deps.entitlements.listActiveByUser = async () => []
   f.deps.entitlements.findById = async () => null
   const result = await f.service().read(f.context, f.course)
-  expect(result.context.scope.identity.profileId).toBe(f.profileId)
+  expect(result.context).toMatchObject({ kind: 'learner_profile', scope: { identity: { profileId: f.profileId } } })
   expect(result.entitlement.expiresAt).toBeNull()
   expect(result.context.executionWindow?.validUntil).toBe(new Date(f.base + 1000).toISOString())
   const collection = await f.service().collection(f.context)
