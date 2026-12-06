@@ -46,26 +46,31 @@ describe('a forma das regras que rodam o jogo', () => {
     }
   })
 
-  test('nomes acentuados dos atores não tornam a memória causal uma regra inválida', () => {
-    expect(
-      isSectionCompletion({
-        version: 1,
-        blockIds: [],
-        projectChecks: [
-          {
-            id: 'memoria',
-            label: 'Lembre a coleta antes de abrir o destino',
-            rule: {
-              type: 'collectionMemory',
-              dimension: '2d',
-              actor: 'herói',
-              item: 'baú',
-              destination: 'portão',
+  test('nomes acentuados dos atores são válidos nos contratos estruturais e causais', () => {
+    for (const rule of [
+      {
+        type: 'collectionMemory',
+        dimension: '2d',
+        actor: 'herói',
+        item: 'baú',
+        destination: 'portão',
+      },
+      { type: 'changedGamePosition', dimension: '2d', object: 'herói', initial: [0, 0] },
+      { type: 'gameCausality', actor: 'herói', step: 'memory' },
+    ])
+      expect(
+        isSectionCompletion({
+          version: 1,
+          blockIds: [],
+          projectChecks: [
+            {
+              id: 'memoria',
+              label: 'Lembre a coleta antes de abrir o destino',
+              rule,
             },
-          },
-        ],
-      }),
-    ).toBe(true)
+          ],
+        }),
+      ).toBe(true)
   })
 
   test('cliques em alvos usam caminhos fechados e só repetem um ponto anterior', () => {

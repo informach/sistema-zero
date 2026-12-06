@@ -1,5 +1,6 @@
 import { compareContentFingerprints } from '../creations/content-fingerprint'
 import { isSkillList, type SkillId } from '../skills'
+import { isJavaScriptIdentifier } from '../studio/javascript-identifiers'
 import type { ChangedGamePositionRule, CollectionMemoryRule } from './collection-memory'
 import { type GameCausalityRule, isGameCausalityRule } from './game-causality'
 import { isInteractiveBlock, type LessonSection } from './index'
@@ -504,8 +505,8 @@ export function isSectionCompletion(v: unknown): v is SectionCompletion {
         case 'changedGamePosition':
           return (
             ['2d', '3d'].includes(String(c.rule.dimension)) &&
-            typeof c.rule.object === 'string' &&
-            /^[A-Za-z_$][A-Za-z0-9_$]{0,99}$/.test(c.rule.object) &&
+            isJavaScriptIdentifier(c.rule.object) &&
+            c.rule.object.length <= 100 &&
             Array.isArray(c.rule.initial) &&
             c.rule.initial.length === 2 &&
             c.rule.initial.every((v) => typeof v === 'number' && Number.isFinite(v))
@@ -514,7 +515,7 @@ export function isSectionCompletion(v: unknown): v is SectionCompletion {
           return (
             ['2d', '3d'].includes(String(c.rule.dimension)) &&
             [c.rule.actor, c.rule.item, c.rule.destination].every(
-              (v) => typeof v === 'string' && /^[A-Za-z_$][A-Za-z0-9_$]{0,99}$/.test(v),
+              (v) => isJavaScriptIdentifier(v) && v.length <= 100,
             )
           )
         case 'gameCausality':

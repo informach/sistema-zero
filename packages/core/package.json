@@ -32,6 +32,7 @@
     "./commerce/family-refund-attribution": "./src/commerce/family-refund-attribution.ts",
     "./referrals/bonus-reconciliation": "./src/referrals/bonus-reconciliation.ts",
     "./identity": "./src/identity/index.ts",
+    "./studio/javascript-identifiers": "./src/studio/javascript-identifiers.ts",
     "./account-session": "./src/account-session/index.ts",
     "./account-removal": "./src/account-removal/index.ts",
     "./account-removal/case": "./src/account-removal/case.ts",

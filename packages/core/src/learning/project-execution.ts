@@ -1,3 +1,4 @@
+import { isJavaScriptIdentifier } from '../studio/javascript-identifiers'
 import {
   createExecutionObservationCodec,
   isEncodedExecutionObservation,
@@ -203,7 +204,6 @@ export function executionNeeds3dNavigation(
 const record = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
-const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/
 const PYTHON_IDENTIFIER = /^[\p{ID_Start}_][\p{ID_Continue}]*$/u
 /** `src/regras.ts`: caminho relativo de arquivo de código, sem subir pastas. */
 const MODULE_PATH = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:m?js|jsx|ts|tsx)$/
@@ -218,7 +218,9 @@ export function isExecutionValuePath(
   return (
     parts.length >= 1 &&
     parts.length <= EXECUTION_LIMITS.maxPathSegments &&
-    parts.every((part) => (language === 'python' ? PYTHON_IDENTIFIER : IDENTIFIER).test(part))
+    parts.every((part) =>
+      language === 'python' ? PYTHON_IDENTIFIER.test(part) : isJavaScriptIdentifier(part),
+    )
   )
 }
 
@@ -562,7 +564,9 @@ export function isSectionExecutionRule(
       return (
         Object.keys(rule).every((key) => ['type', 'name', 'module', 'cases'].includes(key)) &&
         typeof rule.name === 'string' &&
-        (language === 'python' ? PYTHON_IDENTIFIER : IDENTIFIER).test(rule.name) &&
+        (language === 'python'
+          ? PYTHON_IDENTIFIER.test(rule.name)
+          : isJavaScriptIdentifier(rule.name)) &&
         rule.name.length <= 100 &&
         (rule.module === undefined || isExecutionModulePath(rule.module, language)) &&
         Array.isArray(rule.cases) &&

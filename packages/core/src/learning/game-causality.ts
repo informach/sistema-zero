@@ -1,3 +1,5 @@
+import { isJavaScriptIdentifier } from '../studio/javascript-identifiers'
+
 /**
  * Encontro, lembrança, decisão e recomeço de um jogo 2D AUTORAL, conferidos sem nomes prontos
  * (C03b, 30/10/2026). O projeto autoral do Farol deixa a criança escolher desenhos, nomes e
@@ -675,8 +677,8 @@ export function evaluatesGameCausality(rule: GameCausalityRule, project: unknown
 export function isGameCausalityRule(rule: Record<string, unknown>): boolean {
   return (
     rule.type === 'gameCausality' &&
-    typeof rule.actor === 'string' &&
-    /^[A-Za-z_$][A-Za-z0-9_$]{0,99}$/.test(rule.actor) &&
+    isJavaScriptIdentifier(rule.actor) &&
+    rule.actor.length <= 100 &&
     GAME_CAUSALITY_STEPS.includes(rule.step as GameCausalityStep)
   )
 }
