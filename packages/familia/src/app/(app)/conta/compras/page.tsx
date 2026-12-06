@@ -3,6 +3,11 @@ import { PageBand, PageBody } from '@/components/community/page'
 import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
 import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
 import { FamilyScholarships } from '@/components/familia/account/family-scholarships'
+import {
+  ChildrenSchoolAccess,
+  SchoolIfSomethingChanges,
+} from '@/components/familia/school/children-school-access'
+import { readChildrenSchoolAccessReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
 import { PurchasesClient, SubscriptionsSection } from './purchases-client'
 
@@ -16,6 +21,9 @@ export default async function PurchasesPage() {
     session && !session.act && !session.kids && !session.activeProfile && session.regularSessionId
       ? session.id
       : null
+  // Lote D1 (F6 do canvas): a fonte Escola de cada filho, POR PERFIL (a vaga lida no Members). Sem
+  // filho com a vaga lida, nada da escola aparece e a página fica como antes.
+  const schoolAccess = await readChildrenSchoolAccessReadonly(session).catch(() => null)
   return (
     <>
       <PageBand
@@ -29,12 +37,14 @@ export default async function PurchasesPage() {
         </div>
       </PageBand>
       <PageBody className="gap-10">
+        {schoolAccess ? <ChildrenSchoolAccess view={schoolAccess} /> : null}
         {extrasViewer ? <FamilyExtrasSection viewerId={extrasViewer} /> : null}
         {extrasViewer ? <CourseCreditsSection viewerId={extrasViewer} /> : null}
         {/* As bolsas da família (P1-09, vindas do Kids com o #32): sem bolsa, nada aparece. */}
         {extrasViewer ? <FamilyScholarships /> : null}
         <PendingPurchases />
         <PurchasesClient />
+        {schoolAccess ? <SchoolIfSomethingChanges familyPlan={schoolAccess.familyPlan} /> : null}
       </PageBody>
     </>
   )
