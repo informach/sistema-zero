@@ -186,6 +186,7 @@ export function createApplication(env: Env): Application {
     tenant: schoolTenantFactory(connection.db),
     gateway,
     logger,
+    content: gateway,
   })
   const students = new InstitutionSchoolStudentsService({
     tenant: schoolTenantFactory(connection.db),

@@ -273,6 +273,11 @@ Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só d
 - Nenhuma migration: a origem `institution_assignment` já estava no CHECK de `activity_attempts`. Sem o
   serviço montado, 424. Testes: `tests/integration/school-content.test.ts` e o SQL em
   `tests/db/school-content.test.ts`.
+- Oficinas da escola E-3 (06/12/2026): `GET /members/internal/school-content/workshop-courses` e
+  `…/workshop-courses/:courseId` (`SchoolWorkshopContentService`): os cursos AO VIVO das crianças,
+  publicados, com 1 a 24 aulas, que a escola pode escolher para as oficinas, com os formatos
+  possíveis (o presencial só com a matriz de qualificação no tablet). Só leitura, sem migration.
+  Teste: `tests/integration/school-workshop-content.test.ts`.
 
 ## Gravação do encontro online: política e autorização por assento (proposta Família, Etapa 4, 05/12/2026)
 

@@ -3,6 +3,7 @@ import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../d
 import type { SchoolAccessGateway } from '../../domain/school-access'
 import type { FamilyGuardianGateway, SchoolContentGateway } from '../../domain/school-activities'
 import type { SchoolLicenseGateway } from '../../domain/school-licenses'
+import type { SchoolWorkshopContentGateway } from '../../domain/school-workshops'
 
 /**
  * E4: a borda inteira do serviço, com a leitura do conteúdo e das tentativas no Members. E5: o
@@ -12,7 +13,8 @@ export type InstitutionsGatewayClient = InstitutionsGateway &
   SchoolContentGateway &
   FamilyGuardianGateway &
   SchoolAccessGateway &
-  SchoolLicenseGateway
+  SchoolLicenseGateway &
+  SchoolWorkshopContentGateway
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
@@ -219,6 +221,18 @@ export function createInstitutionsGatewayClient(
       )
     },
 
+    // ── Oficinas da escola E-3: os cursos que a escola pode escolher (só leitura) ──────────────
+    workshopCourses() {
+      return get('/members/internal/school-content/workshop-courses', {})
+    },
+
+    workshopCourse(courseId) {
+      return get(
+        `/members/internal/school-content/workshop-courses/${encodeURIComponent(courseId)}`,
+        {},
+      )
+    },
+
     // ── E4: o conteúdo da atividade da escola e as tentativas da biblioteca (só leitura) ──────
     resolveSchoolContent(ref) {
       return post(
@@ -369,6 +383,8 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     lessonSet: async () => unavailable,
     lessonEvidence: async () => unavailable,
     resolveSchoolContent: async () => unavailable,
+    workshopCourses: async () => unavailable,
+    workshopCourse: async () => unavailable,
     schoolAttempts: async () => unavailable,
     ensureLearnerProfile: async () => unavailable,
     resolveSchoolProfiles: async () => unavailable,

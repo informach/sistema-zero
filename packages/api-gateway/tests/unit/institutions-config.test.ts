@@ -151,6 +151,8 @@ describe('Instituições no gateway', () => {
         'members-internal-lesson-evidence',
         'members-internal-school-content-resolve',
         'members-internal-school-content-attempts',
+        'members-internal-school-workshop-courses',
+        'members-internal-school-workshop-course',
         'auth-internal-school-profiles',
         'auth-internal-school-profiles-resolve',
         'auth-internal-school-tickets',
@@ -1267,6 +1269,55 @@ describe('Instituições no gateway', () => {
       transforms: tokenInterno,
       maxBodyBytes: 4096,
     })
+    // E-3: os cursos aptos e as ofertas no espaço; as leituras do Members só do HMAC institutions.
+    const OFERTA = '99999999-9999-4999-8999-999999999999'
+    for (const [metodo, caminho, id] of [
+      ['GET', `${espaco}/workshop-courses`, 'institutions-space-school-workshop-courses'],
+      ['GET', `${espaco}/workshop-offerings`, 'institutions-space-school-workshop-offerings'],
+      [
+        'POST',
+        `${espaco}/workshop-offerings`,
+        'institutions-space-school-workshop-offering-create',
+      ],
+      [
+        'PATCH',
+        `${espaco}/workshop-offerings/${OFERTA}`,
+        'institutions-space-school-workshop-offering-update',
+      ],
+      [
+        'POST',
+        `${espaco}/workshop-offerings/${OFERTA}/archive`,
+        'institutions-space-school-workshop-offering-archive',
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.transforms).toEqual(tokenInterno)
+    }
+    expect(
+      registry.resolve('DELETE', `${espaco}/workshop-offerings/${OFERTA}`, 'v1'),
+    ).toBeUndefined()
+    for (const [caminho, id] of [
+      [
+        '/members/internal/school-content/workshop-courses',
+        'members-internal-school-workshop-courses',
+      ],
+      [
+        `/members/internal/school-content/workshop-courses/${OFERTA}`,
+        'members-internal-school-workshop-course',
+      ],
+    ] as const)
+      expect(registry.resolve('GET', caminho, 'v1')?.route).toMatchObject({
+        id,
+        service: 'members',
+        auth: {
+          required: true,
+          mode: 'any',
+          strategies: ['hmac'],
+          allowedConsumers: ['institutions'],
+        },
+      })
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     for (const [metodo, caminho] of [
       ['GET', `${espaco}/educator-delegations`],

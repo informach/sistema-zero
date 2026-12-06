@@ -251,6 +251,8 @@ export function buildApp(
     >
     /** Sistema Zero Escola (E4): o conteúdo da atividade da escola; sem ele, as rotas respondem 424. */
     schoolContent?: import('../src/application/school-content/school-content.service').SchoolContentService
+    /** Oficinas da escola E-3: os cursos que a escola pode escolher. */
+    schoolWorkshopContent?: import('../src/application/school-content/school-workshop-content.service').SchoolWorkshopContentService
     /** Sistema Zero Escola (E6): a regra do Zappy da escola nas chaves dos pais (sem ela, só os pais). */
     schoolZappy?: Pick<
       import('../src/application/school-access/school-zappy.service').SchoolZappyService,
@@ -1501,7 +1503,11 @@ export function buildApp(
       internalToken: opts.internalToken,
       ...opts.lessonSets,
     },
-    schoolContent: { internalToken: opts.internalToken, service: opts.schoolContent },
+    schoolContent: {
+      internalToken: opts.internalToken,
+      service: opts.schoolContent,
+      workshops: opts.schoolWorkshopContent,
+    },
     content: {
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken: opts.internalToken,

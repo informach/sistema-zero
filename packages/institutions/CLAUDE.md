@@ -33,7 +33,20 @@ tabela à parte). O módulo não empresta licença: cada aluno precisa da própr
   equipe, Oficinas em vigor). O Members passa a perguntar a cada operação no E-5. **Ainda não:** o
   aviso imediato ao Members na revogação (encerrar lease e mídia pelo `onPermissionsChanged`) entra
   com a turma da escola no E-5; até lá não há turma da escola para encerrar.
-- **Ainda não feito (E-3 em diante):** escolha do conteúdo, agenda com reserva,
+- **E-3, a escolha do conteúdo (06/12/2026):** régua no Core (`school-workshop-offerings.ts`). Os
+  cursos aptos vêm do Members (`GET /members/internal/school-content/workshop-courses[/:courseId]`,
+  só o HMAC `institutions`): cursos AO VIVO das crianças, publicados, com 1 a 24 aulas; o presencial
+  só com a qualificação no tablet. O serviço corta os formatos que o contrato não tem. A oferta
+  (`workshop_offerings`, migrations `0028_e3_workshop_offerings` gerada e `0029_…_rls` custom) guarda
+  o curso, o formato, o título, as orientações e o recorte das aulas NA ORDEM do curso, com os
+  títulos do momento. Campo a mais (blocos, partes, regras) é recusado com
+  `SCHOOL_WORKSHOP_CONTENT_ONLY_PUBLISHED`. O curso não muda (o RLS nem deixa); cada mudança sobe a
+  versão (`PATCH` na versão vista, 409 na velha); arquivar, nunca apagar. Quem escolhe: gestão,
+  coordenação ou o professor com a delegação `select_content` ativa no formato. A leitura do Members
+  roda SEMPRE fora da transação. Rotas: `GET …/school/workshop-courses`,
+  `GET|POST …/school/workshop-offerings`, `PATCH …/:offeringId`, `POST …/:offeringId/archive`.
+  **Ainda não:** atividade da biblioteca como conteúdo de oficina (a turma ao vivo é de curso).
+- **Ainda não feito (E-4 em diante):** agenda com reserva,
   a turma da escola no Members, condução por formato, projetos e ajuda pelo contexto, gravação, telas
   do app Escola e carga de 40 alunos.
 

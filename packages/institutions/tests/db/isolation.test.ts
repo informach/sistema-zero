@@ -144,6 +144,7 @@ const TABLES = [
   'assignment_messages',
   'class_sessions',
   'educator_delegations',
+  'workshop_offerings',
 ] as const
 /**
  * Tabelas que o espaço da instituição NÃO lê: sem permissão, ler dá 42501 também na própria
@@ -222,6 +223,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     | 'contrato'
     | 'conversa'
     | 'delegacao'
+    | 'oferta'
     | 'matricula'
     | 'passo'
     | 'planilha'
@@ -253,7 +255,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
+    await connection.sql`truncate institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
     // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
     const a = await staff.createInstitution({
       kind: 'escola',
@@ -436,6 +438,13 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           values (${institutionId}, ${user}, 'professor', '["conduct"]'::jsonb, true,
             '["onsite"]'::jsonb, '2027-02-01', '2027-06-30', ${ACTOR.id})
           returning id`)
+        // E-3: a oferta da escola (um curso publicado, o recorte das aulas).
+        const [oferta] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.workshop_offerings (institution_id, course_id, course_title, format,
+            title, lessons, created_by, updated_by)
+          values (${institutionId}, ${CURSO}, 'Curso', 'onsite', 'Oficina semente',
+            ${JSON.stringify([{ id: AULA, title: 'Aula' }])}::jsonb, ${user}, ${user})
+          returning id`)
         if (
           !ano ||
           !atividade ||
@@ -445,6 +454,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           !contrato ||
           !conversa ||
           !delegacao ||
+          !oferta ||
           !matricula ||
           !passo ||
           !planilha ||
@@ -466,6 +476,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           recebido: recebido.id,
           conversa: conversa.id,
           delegacao: delegacao.id,
+          oferta: oferta.id,
           recado: recado.id,
           aula: aula.id,
         }
@@ -662,6 +673,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         assignment_messages: 0,
         class_sessions: 0,
         educator_delegations: 0,
+        workshop_offerings: 0,
       })
     } finally {
       await single.close()
@@ -4803,6 +4815,86 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(primeira.ok && primeira.value?.revokedBy).toBe(ACTOR.id)
     const segunda = await revogar()
     expect(segunda.ok && segunda.value).toBeNull()
+  })
+
+  test('E-3 das oficinas: a oferta de A fora do alcance de B; o espaço não troca o curso nem apaga', async () => {
+    await withInstitution(connection.db, B, async (tx) => {
+      const [visto] = await tx.execute<{ n: number }>(
+        sql`select count(*)::int as n from institutions.workshop_offerings where institution_id = ${A}`,
+      )
+      expect(visto?.n).toBe(0)
+      const mudadas = await tx.execute(
+        sql`update institutions.workshop_offerings set title = 'Invadida' where id = ${semente.A.oferta} returning id`,
+      )
+      expect(mudadas.length).toBe(0)
+    })
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, B, (tx) =>
+          tx.execute(sql`
+            insert into institutions.workshop_offerings (institution_id, course_id, course_title, format,
+              title, lessons, created_by, updated_by)
+            values (${A}, ${CURSO}, 'Curso', 'onsite', 'Oficina de A',
+              ${JSON.stringify([{ id: AULA, title: 'Aula' }])}::jsonb, ${ACTOR.id}, ${ACTOR.id})`),
+        ),
+      ),
+    ).toBe('42501')
+    for (const statement of [
+      sql`delete from institutions.workshop_offerings where institution_id = ${B}`,
+      sql`update institutions.workshop_offerings set course_id = ${randomUUID()} where institution_id = ${B}`,
+      sql`update institutions.workshop_offerings set course_title = 'Outro' where institution_id = ${B}`,
+      sql`update institutions.workshop_offerings set created_by = ${ACTOR.id} where institution_id = ${B}`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    for (const [caso, statement] of [
+      [
+        'o formato desconhecido',
+        sql`update institutions.workshop_offerings set format = 'auditorio' where id = ${semente.B.oferta}`,
+      ],
+      [
+        'a situação desconhecida',
+        sql`update institutions.workshop_offerings set status = 'apagada' where id = ${semente.B.oferta}`,
+      ],
+      [
+        'o recorte vazio',
+        sql`update institutions.workshop_offerings set lessons = '[]'::jsonb where id = ${semente.B.oferta}`,
+      ],
+      [
+        'a versão zero',
+        sql`update institutions.workshop_offerings set version = 0 where id = ${semente.B.oferta}`,
+      ],
+      [
+        'o título curto',
+        sql`update institutions.workshop_offerings set title = ' a ' where id = ${semente.B.oferta}`,
+      ],
+    ] as const)
+      expect({
+        caso,
+        code: await sqlState(() => withStaff(connection.db, (tx) => tx.execute(statement))),
+      }).toEqual({ caso, code: '23514' })
+    // A porta do espaço (o repositório Drizzle): mudar na versão vista sobe a versão; a velha não muda.
+    const espacoB = schoolTenantFactory(connection.db)(B)
+    const mudar = (version: number) =>
+      espacoB.run(null, (tx) =>
+        tx.updateOffering(semente.B.oferta, version, {
+          title: 'Oficina mudada',
+          format: 'classroom',
+          updatedBy: PROF_SEMENTE_B,
+        }),
+      )
+    const primeira = await mudar(1)
+    expect(primeira.ok && primeira.value).toMatchObject({
+      title: 'Oficina mudada',
+      format: 'classroom',
+      version: 2,
+      courseId: CURSO,
+    })
+    const velha = await mudar(1)
+    expect(velha.ok && velha.value).toBeNull()
+    const lidas = await espacoB.run(null, (tx) => tx.offerings())
+    expect(lidas.ok && lidas.value.map((o) => o.id)).toEqual([semente.B.oferta])
   })
 
   test('C2 (revisão): a atividade da aula para a trava do tablet: só a aberta, recebida na matrícula ativa, na escola da sessão', async () => {

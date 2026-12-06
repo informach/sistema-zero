@@ -141,6 +141,7 @@ import { SchoolSeatAccess } from './application/school-access/school-student.ser
 import { SchoolStudentActivityService } from './application/school-access/school-student-activity.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
+import { SchoolWorkshopContentService } from './application/school-content/school-workshop-content.service'
 import { SchoolTeachingService } from './application/school-teaching/school-teaching.service'
 import { AuthorizeAuthoringRuntimeService } from './application/studio/authorize-authoring-runtime.service'
 import { AuthorizeFreeRuntimeService } from './application/studio/authorize-free-runtime.service'
@@ -2241,6 +2242,11 @@ export async function createApplication(env: Env): Promise<Application> {
         reader: new DrizzleSchoolContentRepository(db),
         courses,
         logger,
+      }),
+      // Oficinas da escola E-3: os cursos ao vivo que a escola pode escolher.
+      workshops: new SchoolWorkshopContentService({
+        courses: new DrizzleLiveCourseRepository(db),
+        qualification: { forCourse: (courseId) => readLiveQualificationMatrix(db, courseId) },
       }),
     },
     content: {

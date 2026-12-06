@@ -36,6 +36,7 @@ import {
   type NewImplantationStep,
   type NewSchoolClass,
   type NewSchoolYear,
+  type NewWorkshopOffering,
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
@@ -51,6 +52,8 @@ import {
   type SchoolTenantTx,
   type SchoolYearPatch,
   type SchoolYearRecord,
+  type WorkshopOfferingChange,
+  type WorkshopOfferingRecord,
 } from '../../../domain/school'
 import type {
   ClassEnrollmentPatch,
@@ -82,6 +85,7 @@ import {
   institutions,
   invitations,
   schoolYears,
+  workshopOfferings,
 } from './schema'
 import * as students from './school-students.repository'
 import { type Transaction, withInstitution, withStaff } from './tenant'
@@ -136,6 +140,24 @@ export async function withConflicts<T>(work: () => Promise<T>): Promise<T> {
 
 function iso(value: Date | null): string | null {
   return value ? value.toISOString() : null
+}
+
+function offeringRecord(row: typeof workshopOfferings.$inferSelect): WorkshopOfferingRecord {
+  return {
+    id: row.id,
+    courseId: row.courseId,
+    courseTitle: row.courseTitle,
+    format: row.format,
+    title: row.title,
+    logistics: row.logistics,
+    lessons: row.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title })),
+    version: row.version,
+    status: row.status,
+    createdBy: row.createdBy,
+    updatedBy: row.updatedBy,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  }
 }
 
 function delegationRecord(row: typeof educatorDelegations.$inferSelect): EducatorDelegationRecord {
@@ -1028,6 +1050,66 @@ export class DrizzleSchoolTx implements SchoolTenantTx {
       .returning()
     if (!row) throw new Error('educator_delegations: insert sem linha')
     return delegationRecord(row)
+  }
+
+  async offerings(): Promise<WorkshopOfferingRecord[]> {
+    const rows = await this.tx
+      .select()
+      .from(workshopOfferings)
+      .orderBy(desc(workshopOfferings.createdAt), desc(workshopOfferings.id))
+    return rows.map(offeringRecord)
+  }
+
+  async findOffering(id: string): Promise<WorkshopOfferingRecord | null> {
+    const [row] = await this.tx
+      .select()
+      .from(workshopOfferings)
+      .where(eq(workshopOfferings.id, id))
+      .limit(1)
+    return row ? offeringRecord(row) : null
+  }
+
+  async createOffering(input: NewWorkshopOffering): Promise<WorkshopOfferingRecord> {
+    const [row] = await this.tx
+      .insert(workshopOfferings)
+      .values({
+        institutionId: this.institutionId,
+        courseId: input.courseId,
+        courseTitle: input.courseTitle,
+        format: input.format,
+        title: input.title,
+        logistics: input.logistics,
+        lessons: input.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title })),
+        createdBy: input.createdBy,
+        updatedBy: input.createdBy,
+      })
+      .returning()
+    if (!row) throw new Error('workshop_offerings: insert sem linha')
+    return offeringRecord(row)
+  }
+
+  async updateOffering(
+    id: string,
+    version: number,
+    change: WorkshopOfferingChange,
+  ): Promise<WorkshopOfferingRecord | null> {
+    const [row] = await this.tx
+      .update(workshopOfferings)
+      .set({
+        ...(change.format !== undefined ? { format: change.format } : {}),
+        ...(change.title !== undefined ? { title: change.title } : {}),
+        ...(change.logistics !== undefined ? { logistics: change.logistics } : {}),
+        ...(change.lessons !== undefined
+          ? { lessons: change.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title })) }
+          : {}),
+        ...(change.status !== undefined ? { status: change.status } : {}),
+        updatedBy: change.updatedBy,
+        version: sql`${workshopOfferings.version} + 1`,
+        updatedAt: sql`now()`,
+      })
+      .where(and(eq(workshopOfferings.id, id), eq(workshopOfferings.version, version)))
+      .returning()
+    return row ? offeringRecord(row) : null
   }
 
   async revokeDelegation(

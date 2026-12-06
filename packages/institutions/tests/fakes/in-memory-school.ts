@@ -24,6 +24,7 @@ import {
   type NewImplantationStep,
   type NewSchoolClass,
   type NewSchoolYear,
+  type NewWorkshopOffering,
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
@@ -39,6 +40,8 @@ import {
   type SchoolTenantTx,
   type SchoolYearPatch,
   type SchoolYearRecord,
+  type WorkshopOfferingChange,
+  type WorkshopOfferingRecord,
 } from '../../src/domain/school'
 import {
   type ClassEnrollmentPatch,
@@ -68,6 +71,7 @@ type StoredRegistration = LearnerRegistrationRecord & { institutionId: string }
 type StoredEnrollment = ClassEnrollmentRecord & { institutionId: string }
 type StoredBatch = ImportBatchRecord & { institutionId: string }
 type StoredDelegation = EducatorDelegationRecord & { institutionId: string }
+type StoredOffering = WorkshopOfferingRecord & { institutionId: string }
 
 interface SchoolState {
   years: StoredYear[]
@@ -82,6 +86,8 @@ interface SchoolState {
   batches: StoredBatch[]
   /** E-2 das oficinas: as delegações de educador (com as revogadas). */
   delegations: StoredDelegation[]
+  /** E-3 das oficinas: as ofertas (com as arquivadas). */
+  offerings: StoredOffering[]
 }
 
 function conflict(constraint: string): SchoolConflictError {
@@ -108,6 +114,7 @@ export class InMemorySchoolWorld {
     enrollments: [],
     batches: [],
     delegations: [],
+    offerings: [],
   }
   /**
    * Matrículas ativas A MAIS por escola, somadas às de verdade (os testes do E2, de antes da
@@ -517,6 +524,60 @@ class InMemorySchoolTx implements SchoolTenantTx {
       revokedBy: null,
     }
     this.s.delegations.push({ ...record, institutionId: this.institutionId })
+    return structuredClone(record)
+  }
+
+  async offerings(): Promise<WorkshopOfferingRecord[]> {
+    return this.s.offerings
+      .filter((o) => o.institutionId === this.institutionId)
+      .map(({ institutionId: _, ...record }) => structuredClone(record))
+      .reverse()
+  }
+
+  async findOffering(id: string): Promise<WorkshopOfferingRecord | null> {
+    const row = this.s.offerings.find((o) => o.institutionId === this.institutionId && o.id === id)
+    if (!row) return null
+    const { institutionId: _, ...record } = row
+    return structuredClone(record)
+  }
+
+  async createOffering(input: NewWorkshopOffering): Promise<WorkshopOfferingRecord> {
+    const at = new Date().toISOString()
+    const record: WorkshopOfferingRecord = {
+      id: crypto.randomUUID(),
+      courseId: input.courseId,
+      courseTitle: input.courseTitle,
+      format: input.format,
+      title: input.title,
+      logistics: input.logistics,
+      lessons: structuredClone(input.lessons),
+      version: 1,
+      status: 'ativa',
+      createdBy: input.createdBy,
+      updatedBy: input.createdBy,
+      createdAt: at,
+      updatedAt: at,
+    }
+    this.s.offerings.push({ ...record, institutionId: this.institutionId })
+    return structuredClone(record)
+  }
+
+  async updateOffering(
+    id: string,
+    version: number,
+    change: WorkshopOfferingChange,
+  ): Promise<WorkshopOfferingRecord | null> {
+    const row = this.s.offerings.find(
+      (o) => o.institutionId === this.institutionId && o.id === id && o.version === version,
+    )
+    if (!row) return null
+    const { updatedBy, ...rest } = change
+    Object.assign(row, structuredClone(rest), {
+      updatedBy,
+      version: row.version + 1,
+      updatedAt: new Date().toISOString(),
+    })
+    const { institutionId: _, ...record } = row
     return structuredClone(record)
   }
 

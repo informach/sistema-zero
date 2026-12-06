@@ -46,6 +46,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   // E4: o conteúdo da atividade da escola (a revisão publicada) e as tentativas da biblioteca.
   'members-internal-school-content-resolve',
   'members-internal-school-content-attempts',
+  // Oficinas da escola E-3: os cursos ao vivo que a escola pode escolher (só leitura).
+  'members-internal-school-workshop-courses',
+  'members-internal-school-workshop-course',
   // E5: o acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet).
   'auth-internal-school-profiles',
   'auth-internal-school-profiles-resolve',
@@ -798,6 +801,43 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/educator-delegations/:delegationId/revoke`,
       },
+      // ── A escolha do conteúdo das oficinas (oficinas E-3) ──────────────────────────────────
+      // Os cursos aptos e as ofertas leem o Members fora da transação (o prazo maior da leitura).
+      {
+        ...espaco,
+        id: 'institutions-space-school-workshop-courses',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/workshop-courses`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-workshop-offerings',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/workshop-offerings`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-offering-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-offerings`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 15_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-offering-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/workshop-offerings/:offeringId`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 15_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-offering-archive',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-offerings/:offeringId/archive`,
+      },
       // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
       // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e
       // lê a escola inteira para decidir cada linha.
@@ -1281,6 +1321,21 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: '/members/internal/school-content/resolve',
         maxBodyBytes: 4 * 1024,
+        timeoutMs: 10_000,
+      },
+      // Oficinas da escola E-3: os cursos ao vivo que a escola pode escolher (só leitura).
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-school-workshop-courses',
+        methods: ['GET'],
+        pathPattern: '/members/internal/school-content/workshop-courses',
+        timeoutMs: 10_000,
+      },
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-school-workshop-course',
+        methods: ['GET'],
+        pathPattern: '/members/internal/school-content/workshop-courses/:courseId',
         timeoutMs: 10_000,
       },
       {
