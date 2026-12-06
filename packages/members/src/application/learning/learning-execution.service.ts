@@ -757,6 +757,14 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       return { ...result, tabletCompletion, tabletLessonDrafts }
     }
     scope.assertCurrent()
+    // C3b: o perfil de origem institucional (o que a família assumiu da escola) guarda os rascunhos
+    // da aula em casa no escritor canônico, o mesmo do tablet. A decisão é do servidor, pela
+    // proveniência que o Auth atesta; o perfil criado pela família segue no V1 (sem o campo).
+    if (
+      scope.context.kind === 'learner_profile' &&
+      scope.context.scope.identity.creatorAccountSnapshotId === null
+    )
+      return { ...result, lessonDraftSource: 'canonical' as const }
     return result
   }
 

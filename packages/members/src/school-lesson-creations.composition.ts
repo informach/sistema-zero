@@ -1,5 +1,6 @@
 import { LessonCreationAccessService } from './application/creations/lesson-creation-access.service'
 import { NativeLessonCreationsService } from './application/creations/native-lesson-creations.service'
+import { SchoolOriginLessonCreationAccess } from './application/creations/school-origin-lesson-creation-access'
 import type { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
 import type { LearningExecutionService } from './application/learning/learning-execution.service'
 import type { LearningLessonExecutionAuthorization } from './application/learning/learning-execution-request'
@@ -7,8 +8,10 @@ import type { PintaLessonSourceService } from './application/learning/pinta-less
 import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
 import { SchoolLessonCreationsService } from './application/school-access/school-lesson-creations.service'
 import { SchoolLessonDeliveryService } from './application/school-access/school-lesson-delivery.service'
+import { SchoolOriginLessonCreationsService } from './application/school-access/school-origin-lesson-creations.service'
 import { LearningIdentityUnavailableError } from './domain/learning/learning-identity.errors'
 import type { CourseRepository } from './domain/ports/course-repository.port'
+import type { CurrentLearningActorAuthority } from './domain/ports/current-learning-actor-authority.port'
 import type { SchoolLearningScopeAuthority } from './domain/ports/school-learning-scope-authority.port'
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { Database } from './infrastructure/persistence/drizzle/db'
@@ -16,6 +19,7 @@ import { DrizzleLearningGalleryCopyRepository } from './infrastructure/persisten
 import { DrizzleLearningLessonCreationsRepository } from './infrastructure/persistence/drizzle/learning-lesson-creations.repository'
 import { DrizzleLearningSubmissionRepository } from './infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
+import { DrizzleSchoolOriginAdmissionReader } from './infrastructure/persistence/drizzle/school-origin-admission.reader'
 import { schoolLearningExecutionRequest } from './interfaces/http/school-learning-execution-request'
 
 const refuse = async (): Promise<never> => {
@@ -90,5 +94,41 @@ export function createSchoolLessonDeliveries(input: {
     source: input.source,
     schoolRequest: (actor) =>
       schoolLearningExecutionRequest({ school: actor.school, authority: input.school, clock }),
+  })
+}
+
+/**
+ * C3b (Sistema Zero Escola): os rascunhos da aula em casa do perfil que a família assumiu da escola,
+ * pelo mesmo escritor canônico do tablet. A autorização só tem a autoridade da sessão do perfil
+ * (`actors`, a fonte atual do Auth): a do crachá, a de responsável e o ciclo de vida da conta
+ * recusam. O `SchoolOriginLessonCreationAccess` só deixa passar a origem institucional já admitida
+ * (o perfil criado pela família segue no V1) e nunca admite.
+ */
+export function createSchoolOriginLessonCreations(input: {
+  db: Database
+  clock: () => Date
+  actors: CurrentLearningActorAuthority
+  courses: Pick<CourseRepository, 'findBlockLessonId'>
+  lessons: LearningLessonExecutionAuthorization
+  sections: Pick<LearnerSectionProgressionService, 'assertBlockReadOnly'>
+}) {
+  const { db, clock } = input
+  const access = new SchoolOriginLessonCreationAccess({
+    inner: new LessonCreationAccessService({
+      actors: input.actors,
+      parent: { read: refuse },
+      lifecycle: { read: refuse },
+      courses: input.courses,
+      lessons: input.lessons,
+      sections: input.sections,
+      clock,
+    }),
+    admission: new DrizzleSchoolOriginAdmissionReader(db, clock),
+  })
+  return new SchoolOriginLessonCreationsService({
+    creations: new NativeLessonCreationsService({
+      access,
+      creations: new DrizzleLearningLessonCreationsRepository(db, clock),
+    }),
   })
 }

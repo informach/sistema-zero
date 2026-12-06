@@ -19,7 +19,10 @@ import {
 } from '../../domain/creations/lesson-creation-context'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
-import type { NativeLessonCreationsService } from '../creations/native-lesson-creations.service'
+import type {
+  AuthorizedLessonCreationResult,
+  NativeLessonCreationsService,
+} from '../creations/native-lesson-creations.service'
 import type { SchoolLearningExecutionRequest } from '../learning/learning-execution-request'
 import type { SchoolLearningAdmissionService } from './school-learning-admission.service'
 
@@ -58,6 +61,54 @@ function sealedLessonPinta(
       ),
     )
   )
+}
+
+/**
+ * The read projection shared by the badge (C1) and the taken profile at home (C3b): the public
+ * summary of the confirmed revision and, only for the sealed lesson drawing, the seal.
+ */
+export function projectLessonCreationRead(
+  result: AuthorizedLessonCreationResult<CreationRecord | null>,
+): SchoolLessonCreationRead {
+  const record = stored(result.result)
+  if (!record) return { item: null }
+  const context = result.privateAuthority()
+  return {
+    item: toCreationSummary(record),
+    ...(sealedLessonPinta(record, {
+      identity: context.identity,
+      generationCreatedAt: context.generationCreatedAt,
+    })
+      ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+      : {}),
+  }
+}
+
+/**
+ * The download projection shared by C1 and C3b: the record of the confirmed revision plus the
+ * private source (identity and generation) that the BFF uses to derive the only addresses it signs.
+ */
+export function projectLessonCreationDownload(
+  result: AuthorizedLessonCreationResult<CreationRecord | null>,
+) {
+  const context = result.privateAuthority(),
+    record = stored(result.result)
+  return {
+    item: record ? toCreationSummary(record) : null,
+    storageRef: record ? record.storageRef : null,
+    // Os rascunhos da aula só têm partes numeradas (a parte selada é só do Estúdio livre): uma
+    // parte sem revisão aqui é defeito do registro, nunca um endereço a assinar.
+    parts: record
+      ? record.parts.map((part) => {
+          if (!('rev' in part)) throw new LearningConflictError()
+          return { hash: part.hash, bytes: part.bytes, rev: part.rev }
+        })
+      : [],
+    source: {
+      identity: structuredClone(context.identity),
+      generationCreatedAt: context.generationCreatedAt,
+    },
+  }
 }
 
 /** The lesson draft that a badge session addresses. The browser never chooses the subject. */
@@ -122,19 +173,9 @@ export class SchoolLessonCreationsService {
    * drawing says whether the stored object is the sealed one (`pintaLessonStorage`).
    */
   async read(target: SchoolLessonCreationTarget): Promise<SchoolLessonCreationRead> {
-    const result = await this.deps.creations.get(this.request(target, 'read_own'))
-    const record = stored(result.result)
-    if (!record) return { item: null }
-    const context = result.privateAuthority()
-    return {
-      item: toCreationSummary(record),
-      ...(sealedLessonPinta(record, {
-        identity: context.identity,
-        generationCreatedAt: context.generationCreatedAt,
-      })
-        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
-        : {}),
-    }
+    return projectLessonCreationRead(
+      await this.deps.creations.get(this.request(target, 'read_own')),
+    )
   }
 
   /**
@@ -142,25 +183,9 @@ export class SchoolLessonCreationsService {
    * the BFF uses to derive and sign the only addresses it may read. Never admits.
    */
   async download(target: SchoolLessonCreationTarget) {
-    const result = await this.deps.creations.download(this.request(target, 'export_own'))
-    const context = result.privateAuthority(),
-      record = stored(result.result)
-    return {
-      item: record ? toCreationSummary(record) : null,
-      storageRef: record ? record.storageRef : null,
-      // Os rascunhos da aula só têm partes numeradas (a parte selada é só do Estúdio livre): uma
-      // parte sem revisão aqui é defeito do registro, nunca um endereço a assinar.
-      parts: record
-        ? record.parts.map((part) => {
-            if (!('rev' in part)) throw new LearningConflictError()
-            return { hash: part.hash, bytes: part.bytes, rev: part.rev }
-          })
-        : [],
-      source: {
-        identity: structuredClone(context.identity),
-        generationCreatedAt: context.generationCreatedAt,
-      },
-    }
+    return projectLessonCreationDownload(
+      await this.deps.creations.download(this.request(target, 'export_own')),
+    )
   }
 
   /**

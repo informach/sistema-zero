@@ -181,6 +181,7 @@ import {
 import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { createAuthHttpGateway } from './infrastructure/gateways/auth-http.gateway'
 import { createCatalogHttpGateway } from './infrastructure/gateways/catalog-http.gateway'
+import { createCurrentLearningActorHttpGateway } from './infrastructure/gateways/current-learning-actor-http.gateway'
 import { createFamilyAuthorityHttpGateway } from './infrastructure/gateways/family-authority-http.gateway'
 import { FunnelChallengeAnalyticsGateway } from './infrastructure/gateways/funnel-challenge-analytics.gateway'
 import { createGatewayMessagingClient } from './infrastructure/gateways/gateway-messaging-client'
@@ -310,6 +311,7 @@ import { createNativeOwnPersona } from './native-own-persona.composition'
 import {
   createSchoolLessonCreations,
   createSchoolLessonDeliveries,
+  createSchoolOriginLessonCreations,
 } from './school-lesson-creations.composition'
 import { createSubjectToolUsage } from './subject-tool-usage.composition'
 
@@ -1589,6 +1591,20 @@ export async function createApplication(env: Env): Promise<Application> {
     lessons: learningExecution,
     sections: learnerSections,
   })
+  // C3b (Sistema Zero Escola): os rascunhos da aula em casa do perfil assumido da escola, pelo
+  // mesmo escritor canônico do tablet. Só a origem institucional já admitida; os outros seguem no V1.
+  const schoolOriginLessonDrafts = createSchoolOriginLessonCreations({
+    db,
+    clock,
+    actors: createCurrentLearningActorHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    courses,
+    lessons: learningExecution,
+    sections: learnerSections,
+  })
   const learningDeliveryActors = new ResolveLearningDeliveryActorService({
     learner,
     regular: createOwnRegularSessionHttpGateway({
@@ -2153,6 +2169,11 @@ export async function createApplication(env: Env): Promise<Application> {
         sections: learnerSections,
         source: pintaLessonSource,
       }),
+    },
+    // C3b: os rascunhos da aula em casa do perfil assumido da escola (só o transporte privado do BFF).
+    schoolOriginLessonCreations: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: schoolOriginLessonDrafts,
     },
     // C2: a aula do tablet passou ao player comum pelos caminhos nativos (o despachante do
     // crachá); aqui ficou só a tentativa da biblioteca do lote K.
