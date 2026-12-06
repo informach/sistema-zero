@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeEach, expect, mock, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { useContext } from 'react'
@@ -305,4 +306,94 @@ test('C2: a aula da prova do navegador, com o mesmo BFF falso, vai da parte do t
   ).toBe(true)
   expect(posts.every((post) => post.session === SESSAO)).toBe(true)
   expect(posts.some((post) => post.path.startsWith('/api/members/'))).toBe(false)
+})
+
+test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, sem o mural, e a galeria fica fechada', async () => {
+  // A aula e as respostas da página de `tests/escola-aula-browser.mjs` (o módulo compartilhado com
+  // o fixture do navegador) na frente do mesmo BFF falso. Antes da correção, o parser dos blocos
+  // recusava o documento Python (sem `index.html`) e o bloco do Estúdio sumia da aula.
+  const { schoolTabletApi } = await import('./fixtures/school-tablet-runner.mjs')
+  const { BLOCO_PYTHON, schoolPythonLesson } = await import(
+    './fixtures/school-tablet-python-lesson'
+  )
+  const { lesson: python, answer } = await schoolPythonLesson(SESSAO)
+  const posts: {
+    method: string
+    path: string
+    session: string | null
+    body?: { subject?: { id?: string } } | null
+  }[] = []
+  const api = schoolTabletApi(posts)
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), 'http://kids.test')
+      const raw = typeof init?.body === 'string' ? init.body : ''
+      const request = {
+        method: init?.method ?? 'GET',
+        headers: { 'x-sz-session': new Headers(init?.headers).get('x-sz-session') ?? undefined },
+        async *[Symbol.asyncIterator]() {
+          if (raw) yield raw
+        },
+      }
+      // Como no navegador: o servidor da prova grava (e responde), e a página responde antes.
+      const recorded = await new Promise<Response>((resolve) => {
+        void api(request, url, (body: unknown, status = 200) =>
+          resolve(Response.json(body, { status })),
+        )
+      })
+      // O endereço do executor como no navegador da prova (`127.0.0.1`): só `https` ou o local.
+      return (await answer(url.pathname, init, 'http://localhost')) ?? recorded
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  // O rascunho local do Estúdio vive no IndexedDB do navegador (aqui, o de mentira).
+  const idb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB'),
+    keyRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange')
+  Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
+  Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
+  try {
+    mount(python)
+    await waitFor(() =>
+      expect(
+        screen.queryAllByText(
+          'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+        ).length > 0,
+      ).toBe(true),
+    )
+    // O bloco do Estúdio está na aula: o texto do mural no lugar do "Compartilhar".
+    await waitFor(() =>
+      expect(
+        screen.queryAllByText('No tablet da escola o jogo não vai para o mural.').length > 0,
+      ).toBe(true),
+    )
+    expect(screen.queryAllByRole('button', { name: /Compartilhar/ }).length).toBe(0)
+    expect(
+      posts.some(
+        (post) =>
+          post.path ===
+            `/api/escola/membros/lessons/${python.id}/blocks/${BLOCO_PYTHON}/studio-context` &&
+          post.session === SESSAO,
+      ),
+    ).toBe(true)
+    expect(posts.every((post) => post.session === SESSAO)).toBe(true)
+    // O ambiente Python sai pelo BFF do crachá e o bloco fica pronto (a mesma régua da prova).
+    const runtime = `/api/escola/membros/lessons/${python.id}/blocks/${BLOCO_PYTHON}/studio-runtime`
+    await waitFor(() => expect(posts.some((post) => post.path === runtime)).toBe(true))
+    const block = () => document.getElementById(`lesson-block-${BLOCO_PYTHON}`)?.textContent ?? ''
+    await waitFor(() => expect(block().includes('Preparando o ambiente Python')).toBe(false))
+    expect(
+      /Não foi possível preparar o ambiente Python|Seu acesso mudou|O ambiente Python mudou/.test(
+        block(),
+      ),
+    ).toBe(false)
+    const asked = posts.find((post) => post.path === runtime)
+    expect(asked?.session).toBe(SESSAO)
+    expect(asked?.body?.subject?.id).toBe(`sz-lesson-studio-${SESSAO}-${BLOCO_PYTHON}`)
+    expect(posts.some((post) => post.path.startsWith('/api/members/'))).toBe(false)
+  } finally {
+    if (idb) Object.defineProperty(globalThis, 'indexedDB', idb)
+    else Reflect.deleteProperty(globalThis, 'indexedDB')
+    if (keyRange) Object.defineProperty(globalThis, 'IDBKeyRange', keyRange)
+    else Reflect.deleteProperty(globalThis, 'IDBKeyRange')
+  }
 })
