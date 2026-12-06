@@ -590,3 +590,86 @@ test.each([
   expect(JSON.stringify(body)).not.toContain('temChave')
   expect(JSON.stringify(body)).not.toContain('outroPapel')
 })
+
+test('admin execution tests bind private section references without granting learner progress', async () => {
+  const executor: ProjectExecutionChecker = {
+    async check(input) {
+      const captured = input.project as { files: { 'script.js': string } }
+      return {
+        results: input.objectives.map(({ id, rule }) => {
+          if (rule.type !== 'behavior' || rule.expect.target.kind !== 'value')
+            throw new Error('Wrong criterion')
+          return {
+            id,
+            passed:
+              new Function(
+                `${captured.files['script.js']}\nreturn ${rule.expect.target.path} === false`,
+              )() === true,
+          }
+        }),
+      }
+    },
+  }
+  const ctx = setup(executor)
+  const memory = (name: string, value: boolean) => ({
+    formatVersion: 2,
+    name: 'Referência privada',
+    installedExtensions: [],
+    files: { 'index.html': '', 'style.css': '', 'script.js': `let ${name} = ${value};` },
+    ir: {
+      version: 2,
+      html: [],
+      css: [],
+      extensions: [],
+      behavior: {
+        molds: [],
+        events: [],
+        loops: [],
+        start: [{ type: 'var', name, value: { type: 'bool', value } }],
+      },
+    },
+  })
+  const reference = memory('temChave', false)
+  const body = {
+    initialProject: classico(),
+    referenceProjects: [reference],
+    project: memory('possoAbrir', false),
+    checks: [
+      {
+        id: 'memory',
+        rule: {
+          type: 'behavior',
+          steps: [],
+          expect: { target: { kind: 'value', path: 'temChave' }, compare: 'equals', value: false },
+        },
+      },
+    ],
+  }
+  const admin = { 'x-auth-user-role': 'admin', 'x-auth-user-status': 'active' }
+  const response = await ctx.request('/admin/project-checks/test', 'POST', body, admin)
+  expect(response.status).toBe(200)
+  const result = await response.json()
+  expect(result.passed).toBe(true)
+  expect(JSON.stringify(result)).not.toContain('temChave')
+  const wrong = await ctx.request(
+    '/admin/project-checks/test',
+    'POST',
+    { ...body, project: memory('possoAbrir', true) },
+    admin,
+  )
+  expect((await wrong.json()).passed).toBe(false)
+  for (const referenceProjects of [[{}], [reference, reference, reference]]) {
+    const invalid = await ctx.request(
+      '/admin/project-checks/test',
+      'POST',
+      { ...body, referenceProjects },
+      admin,
+    )
+    expect([400, 422]).toContain(invalid.status)
+  }
+  expect([401, 403]).toContain(
+    (await ctx.request('/admin/project-checks/test', 'POST', body)).status,
+  )
+  expect(ctx.learningRepository.sectionProgress.size).toBe(0)
+  expect(ctx.gamification.events).toHaveLength(0)
+})

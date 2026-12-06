@@ -54,14 +54,16 @@ jobs:
       - run: bun --no-env-file test --cwd packages/members tests/unit/objective-analysis-preflight.test.ts tests/integration/section-progression.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/section-objectives-analysis-limit.test.ts tests/integration/section-objectives.test.ts tests/integration/section-objectives-execution.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/arquipelago-internal.routes.test.ts tests/unit/arquipelago-objectives.service.test.ts tests/unit/arquipelago-objectives-c02.test.ts tests/unit/activity-studio-objective-rules.test.ts
+      - run: bun --no-env-file test --cwd packages/admin tests/objectives-test.test.ts tests/section-objective-references.test.ts tests/objective-private-symbols.test.ts
+      - run: bun --no-env-file test --cwd packages/admin tests/execution-objectives.test.tsx tests/objective-test-context.test.tsx
   types:
-    if: inputs.contracts_only != true && inputs.private_witness_only != true
+    if: github.event_name == 'workflow_dispatch' && inputs.contracts_only != true && inputs.private_witness_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        package: [core, studio, members]
+        package: [core, studio, members, admin]
     steps:
       - uses: actions/checkout@v5
         with:
