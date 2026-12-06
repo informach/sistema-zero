@@ -490,3 +490,92 @@ test.each([
   expect((await ctx.read()).sectionProgress.sections[0]?.objectives).toBeUndefined()
   expect(ctx.gamification.events).toHaveLength(0)
 })
+
+test.each([
+  'kids',
+  'adult',
+] as const)('learner-created roles use only this section private examples for %s', async (audience) => {
+  const observed: string[] = []
+  const executor: ProjectExecutionChecker = {
+    async check(input) {
+      return {
+        results: input.objectives.map((objective) => {
+          const rule = objective.rule
+          if (rule.type !== 'behavior' || rule.expect.target.kind !== 'value')
+            throw new Error('Wrong test criterion')
+          observed.push(rule.expect.target.path)
+          const passed = new Function(
+            `let possoAbrir = false; try { return ${rule.expect.target.path} === false } catch { return false }`,
+          )()
+          return { id: objective.id, passed }
+        }),
+      }
+    },
+  }
+  const ctx = setup(executor, classico(), audience)
+  const structure = ctx.learningRepository.structures.get(ctx.lessonId)
+  const section = structure?.sections[0]
+  const workspace = ctx.courses.blocks.find(
+    (block) => block.lessonId === ctx.lessonId && block.kind === 'studio',
+  )
+  if (!structure || !section || !workspace || workspace.content.kind !== 'studio')
+    throw new Error('Missing fixture workspace')
+  const author = (name: string, id: string) => ({
+    formatVersion: 2 as const,
+    name: 'Referência privada',
+    installedExtensions: [],
+    files: { 'index.html': '', 'style.css': '', 'script.js': `let ${name} = false;` },
+    ir: {
+      version: 2,
+      html: [],
+      css: [],
+      extensions: [],
+      behavior: {
+        molds: [],
+        loops: [],
+        events: [],
+        start: [{ type: 'var', __id: id, name, value: { type: 'bool', value: false } }],
+      },
+    },
+  })
+  const solutionId = randomUUID(),
+    otherId = randomUUID(),
+    otherSection = randomUUID()
+  workspace.content.projectExamples = {
+    version: 1,
+    examples: {
+      [solutionId]: author('temChave', 'author-memory'),
+      [otherId]: author('outroPapel', 'other-memory'),
+    },
+    sections: {
+      [section.id]: { solutionExampleId: solutionId },
+      [otherSection]: { solutionExampleId: otherId },
+    },
+  }
+  structure.sections.push({
+    ...defaultLessonSection(otherSection, 'Outra parte', []),
+    workspaceBlockId: workspace.id,
+  })
+  section.completion = {
+    version: 1,
+    blockIds: [],
+    projectChecks: [
+      {
+        id: 'memory',
+        label: 'Crie a lembrança',
+        rule: {
+          type: 'behavior',
+          steps: [],
+          expect: { target: { kind: 'value', path: 'temChave' }, compare: 'equals', value: false },
+        },
+      },
+    ],
+  }
+  const response = await ctx.check(author('possoAbrir', 'learner-memory'))
+  expect(response.status).toBe(200)
+  const body = await response.json()
+  expect(body.passed).toBe(true)
+  expect(observed).toEqual(['possoAbrir'])
+  expect(JSON.stringify(body)).not.toContain('temChave')
+  expect(JSON.stringify(body)).not.toContain('outroPapel')
+})
