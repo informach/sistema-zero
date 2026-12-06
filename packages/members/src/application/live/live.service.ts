@@ -229,6 +229,11 @@ const COMMERCE_ACTOR: LiveActor = {
   name: 'Compra',
   staff: false,
 }
+/** O encontro de cada aula da turma, na ordem (a sala do professor da escola abre por ele). */
+const sessionsOf = (aggregate: LiveCohortAggregate) =>
+  [...aggregate.sessions]
+    .sort((a, b) => a.order - b.order)
+    .map((session) => ({ lessonId: session.lessonId ?? '', sessionId: session.id }))
 /** Quem age nas turmas da escola: o serviço das escolas (S2S), nunca uma pessoa. */
 const SCHOOL_ACTOR: LiveActor = {
   id: '00000000-0000-4000-8000-0000000e5c01',
@@ -763,7 +768,7 @@ export class LiveService {
       for (const participant of covered) enroll(aggregate, participant)
       this.audit(aggregate, SCHOOL_ACTOR, 'cohort.materialized-from-school', command.scheduleId)
       await this.repository.createCohort(aggregate)
-      return { kind: 'materialized', cohortId, excluded }
+      return { kind: 'materialized', cohortId, excluded, sessions: sessionsOf(aggregate) }
     }
 
     const result = await this.repository.transaction(
@@ -773,7 +778,7 @@ export class LiveService {
         if (current?.kind !== 'institution')
           return { kind: 'refused', reason: 'Esta turma não é da escola.' }
         if (current.scheduleId === command.scheduleId)
-          return { kind: 'materialized', cohortId, excluded }
+          return { kind: 'materialized', cohortId, excluded, sessions: sessionsOf(aggregate) }
         if (command.scheduleVersion <= current.scheduleVersion)
           return { kind: 'refused', reason: 'Esta agenda já foi substituída por outra.' }
         if (aggregate.cohort.status !== 'open')
@@ -831,7 +836,7 @@ export class LiveService {
         for (const participant of covered)
           if (!present.has(participant.profileId)) enroll(aggregate, participant)
         this.audit(aggregate, SCHOOL_ACTOR, 'cohort.rescheduled-from-school', command.scheduleId)
-        return { kind: 'materialized', cohortId, excluded }
+        return { kind: 'materialized', cohortId, excluded, sessions: sessionsOf(aggregate) }
       },
     )
     if (result.kind === 'materialized')

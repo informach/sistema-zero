@@ -122,7 +122,7 @@ describe('E-5: a turma da oficina da escola no live', () => {
     const f = setup()
     const result = await f.live.materializeSchoolWorkshop(f.command())
     const cohortId = schoolWorkshopCohortId(ESCOLA, f.root)
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       kind: 'materialized',
       cohortId,
       excluded: [{ profileId: CAIO, reason: 'sem_vaga' }],
@@ -153,6 +153,10 @@ describe('E-5: a turma da oficina da escola no live', () => {
       }),
     ])
     expect(stored?.grants).toHaveLength(2)
+    // O encontro de cada aula volta na ordem (a sala do professor abre por ele).
+    expect(result.kind === 'materialized' && result.sessions).toEqual(
+      stored?.sessions.map((session) => ({ lessonId: session.lessonId, sessionId: session.id })),
+    )
     // Repetir o mesmo comando devolve a mesma turma, sem duplicar.
     expect((await f.live.materializeSchoolWorkshop(f.command())).kind).toBe('materialized')
     expect((await f.repository.findCohort(cohortId))?.enrollments).toHaveLength(1)
@@ -203,7 +207,7 @@ describe('E-5: a turma da oficina da escola no live', () => {
         participants: [{ profileId: DUDA, name: 'Duda' }],
       }),
     )
-    expect(result).toEqual({ kind: 'materialized', cohortId: first.cohortId, excluded: [] })
+    expect(result).toMatchObject({ kind: 'materialized', cohortId: first.cohortId, excluded: [] })
     const after = await f.repository.findCohort(first.cohortId)
     expect(after?.sessions.map((session) => session.id)).toEqual(
       before?.sessions.map((session) => session.id),

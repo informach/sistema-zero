@@ -811,6 +811,7 @@ export class InstitutionSchoolWorkshopsService {
               cohortId: parsed.data.cohortId,
               reason: null,
               excludedProfileIds: parsed.data.excluded.map((item) => item.profileId),
+              sessions: parsed.data.sessions.map((item) => ({ ...item })),
               at,
             }
           : {

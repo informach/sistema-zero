@@ -142,4 +142,35 @@ describe('E-9: a área Oficinas do app Escola', () => {
     expect(screen.queryByRole('heading', { name: 'Quem conduz' }) === null).toBe(true)
     expect(screen.getByText('Agenda')).toBeTruthy()
   })
+
+  test('com a turma pronta, cada encontro abre a sala de quem conduz', () => {
+    const base = dados()
+    const [agenda] = base.schedules
+    render(
+      <OficinasView
+        data={{
+          ...base,
+          schedules: [
+            {
+              ...agenda,
+              materialization: {
+                state: 'done' as const,
+                cohortId: U(8),
+                reason: null,
+                excludedProfileIds: [U(9)],
+                sessions: [{ lessonId: U(6), sessionId: U(9) }],
+                at,
+              },
+            },
+          ] as never,
+        }}
+      />,
+    )
+    expect(screen.getByText('Turma pronta')).toBeTruthy()
+    expect(screen.getByText('1 aluno ficou de fora: falta a vaga da escola para ele.')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Abrir a sala' }).getAttribute('href')).toBe(
+      `/oficinas/sala/${U(9)}`,
+    )
+    expect(screen.queryByText('Tentar de novo') === null).toBe(true)
+  })
 })

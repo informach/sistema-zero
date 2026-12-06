@@ -98,6 +98,7 @@ async function montar(opcoes: { oficinas?: boolean } = {}) {
             kind: 'materialized',
             cohortId: '55555555-5555-4555-8555-000000000001',
             excluded: [],
+            sessions: [{ lessonId: AULA(1), sessionId: '66666666-6666-4666-8666-000000000001' }],
           },
         }
       },
@@ -763,6 +764,7 @@ describe('E-2: a delegação de educador das oficinas da escola', () => {
     expect(agenda.materialization).toMatchObject({
       state: 'done',
       cohortId: '55555555-5555-4555-8555-000000000001',
+      sessions: [{ lessonId: AULA(1), sessionId: '66666666-6666-4666-8666-000000000001' }],
     })
     // O comando: a raiz é a própria agenda; quem conduz com o rótulo e só as ações do live.
     expect(turmas.comandos[0]).toMatchObject({

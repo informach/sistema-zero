@@ -71,6 +71,11 @@ export const LiveSchoolWorkshopResultSchema = z.discriminatedUnion('kind', [
     kind: z.literal('materialized'),
     cohortId: IdentityUuidSchema,
     excluded: z.array(z.object({ profileId: IdentityUuidSchema, reason: z.literal('sem_vaga') })),
+    /** O encontro de cada aula, na ordem (a sala do professor abre por ele; E-9). */
+    sessions: z
+      .array(z.object({ lessonId: IdentityUuidSchema, sessionId: IdentityUuidSchema }))
+      .max(24)
+      .default([]),
   }),
   z.object({ kind: z.literal('refused'), reason: z.string().min(1).max(300) }),
 ])

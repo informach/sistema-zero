@@ -92,4 +92,18 @@ describe('live BFF allowlist', () => {
       `/members/live/sessions/${id}/materials/${id}/download`,
     )
   })
+  test('E-9: a educadora do app Escola conduz e ajuda pelas rotas da escola, e só por elas', () => {
+    expect(liveUpstreamPath('school', 'POST', ['sessions', id, 'control'])).toBe(
+      `/members/live/sessions/${id}/control`,
+    )
+    expect(liveUpstreamPath('school', 'POST', ['school', 'workspaces', id, 'assistance'])).toBe(
+      `/members/live/school/workspaces/${id}/assistance`,
+    )
+    // A ajuda da equipe interna (Admin) não passa por aqui; a criança não conduz nem ajuda.
+    expect(liveUpstreamPath('school', 'POST', ['workspaces', id, 'assistance'])).toBeNull()
+    expect(
+      liveUpstreamPath('learner', 'POST', ['school', 'workspaces', id, 'assistance']),
+    ).toBeNull()
+    expect(liveUpstreamPath('learner', 'POST', ['sessions', id, 'control'])).toBeNull()
+  })
 })

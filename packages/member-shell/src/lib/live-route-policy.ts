@@ -1,5 +1,9 @@
 /** An explicit BFF allowlist: neither a browser-selected upstream nor a generic SFU proxy. */
-export type LiveRouteScope = 'learner' | 'parent' | 'admin' | 'teacher'
+/**
+ * `school`: a educadora do app Escola (oficinas da escola E-9): as rotas da sala de sempre, conduzir
+ * e a ajuda no projeto pelas rotas da escola. O Members confere a delegação a cada pedido.
+ */
+export type LiveRouteScope = 'learner' | 'parent' | 'admin' | 'teacher' | 'school'
 
 const UUID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
 const session = `sessions/${UUID}`
@@ -73,10 +77,14 @@ export function liveUpstreamPath(
     ],
     PUT: [`${session}/replay-progress`],
   }
-  if (scope === 'teacher') {
+  if (scope === 'teacher' || scope === 'school') {
     patterns.POST?.push(`${session}/control`)
     patterns.GET?.push(`${session}/demonstration`)
   }
+  if (scope === 'school')
+    patterns.POST?.push(
+      `school/workspaces/${UUID}/(?:assistance|cancel-assistance|attach|return|cursor)`,
+    )
   return patterns[method]?.some((pattern) => new RegExp(`^${pattern}$`).test(path))
     ? `/members/live/${path}`
     : null

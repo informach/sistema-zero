@@ -23,8 +23,14 @@ escolas decide o que cada um faz). Página `app/(escola)/oficinas/page.tsx`, vis
   `revogar`, `arquivar`, `cancelar`, `sincronizar`), com os campos da régua e 25 s nas que vão ao
   Members. Leituras em `school-reads.ts` (`readDelegations`, `readWorkshopOfferings`,
   `readWorkshopCourses`, `readWorkshopSchedules`).
-- **Ainda não:** a sala do professor no Escola (conduzir, a fila de mãos e a vez de falar da sala de
-  aula online). As rotas da sala já aceitam a sessão do Escola no Members (E-6), falta a tela.
+- **A sala de quem conduz (E-9b):** cada encontro com a turma pronta tem "Abrir a sala"
+  (`/oficinas/sala/[sessionId]`, os encontros vêm na `materialization.sessions` da agenda). A página
+  mostra o `LiveClassroom` do member-shell em modo professora (`oficina-sala.tsx`): recepção, admitir,
+  começar, encerrar, a fila de mãos e a vez de falar. O BFF é `app/api/live/[...path]` com o
+  `shell.routes.schoolLive` (escopo `school` do `live-route-policy`). O Members confere a delegação
+  de agora a cada pedido. **Ainda não:** o conteúdo da aula dentro da sala (a professora usa a aula da
+  Jornada da A4) e o botão de ajudar no projeto da criança (as rotas `school/workspaces` já passam
+  pelo BFF; falta o `LiveClassroom` apontar para elas no Escola).
 - Testes: `tests/oficinas-tela.test.tsx`, `tests/school-workshops-view.test.ts` e o bloco E-9 de
   `tests/escola-bff.test.ts`.
 

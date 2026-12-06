@@ -8,6 +8,7 @@ import {
   type SchoolWorkshopOfferingView,
   type SchoolWorkshopScheduleView,
 } from '@sistemazero/core/institutions'
+import Link from 'next/link'
 import { formatMeeting, formatShortDay, joinNames, plural } from '@/lib/escola-format'
 import {
   delegationChip,
@@ -195,9 +196,22 @@ function SchedulesCard({ data }: { data: OficinasData }) {
                     )}`}
                   </span>
                   <ul className="escola-sm">
-                    {schedule.encounters.map((encounter) => (
-                      <li key={encounter.lessonId}>{formatMeeting(encounter.startsAt)}</li>
-                    ))}
+                    {schedule.encounters.map((encounter) => {
+                      const room = schedule.materialization?.sessions?.find(
+                        (item) => item.lessonId === encounter.lessonId,
+                      )
+                      return (
+                        <li key={encounter.lessonId}>
+                          {formatMeeting(encounter.startsAt)}
+                          {room && schedule.status === 'agendada' ? (
+                            <>
+                              {' · '}
+                              <Link href={`/oficinas/sala/${room.sessionId}`}>Abrir a sala</Link>
+                            </>
+                          ) : null}
+                        </li>
+                      )
+                    })}
                   </ul>
                   {schedule.materialization?.state === 'refused' &&
                   schedule.materialization.reason ? (

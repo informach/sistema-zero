@@ -54,6 +54,8 @@ export interface SchoolWorkshopMaterialization {
   reason: string | null
   /** Os perfis da turma sem a vaga da escola (a coordenação resolve; ninguém cobra a família). */
   excludedProfileIds: string[]
+  /** O encontro de cada aula na turma do live, na ordem (a sala do professor abre por ele). */
+  sessions?: { lessonId: string; sessionId: string }[]
   at: string
 }
 
