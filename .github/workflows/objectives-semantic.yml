@@ -1,0 +1,25 @@
+name: Objetivos — lógica, nomes livres e desempenho
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-semantic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/ci/audit-project-objectives.mjs . output/objectives-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: objectives-inventory
+          path: output/objectives-audit.json
