@@ -7,9 +7,10 @@ import { generatedJavaScriptIdentifierLookup } from '../generators/js'
 import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingReferences'
 import { SZIRInputSchema } from '../ir/schema'
 import { checkScriptNames } from './instrumentCheckScript'
+import { type ProjectSymbolKind, projectSymbolReferenceFields } from './projectSymbolReferences'
 
 type Node = Record<string, unknown>
-type Kind = 'variable' | 'function' | 'class'
+type Kind = ProjectSymbolKind
 type Scope = 'project'
 type Reference =
   | { source: 'literal'; name: string }
@@ -209,12 +210,23 @@ export function bindInitialProjectSymbolNames(
       claimed.add(candidates[0])
     }
   }
-  // This fallback proves declaration equivalence only. Bodies with their own scopes
-  // need the data-flow solver; neither their local names nor literals are rewritten.
+  // Resolve typed declaration dependencies to model roles, never by replacing text.
+  // This fragment has no local scopes; callbacks/functions still need flow proofs.
   let remaining = 200_000,
     remainingChars = 2_000_000
-  const signature = (declaration: Declaration): string | undefined => {
-    if (declaration.kind === 'function') return undefined
+  const roleIds = new Map(original.map((declaration, index) => [declaration, index]))
+  const currentByKindName = new Map<string, Declaration[]>()
+  for (const item of current) append(currentByKindName, `${item.kind}:${item.name}`, item)
+  const sourceSignatures = new Map<Declaration, string | undefined>()
+  const currentSignatures = new Map<Declaration, string>()
+  const signature = (
+    declaration: Declaration,
+    source: boolean,
+    reverse: ReadonlyMap<Declaration, Declaration>,
+  ): string | undefined => {
+    if (declaration.kind !== 'variable') return undefined
+    const cache = source ? sourceSignatures : currentSignatures
+    if (cache.has(declaration)) return cache.get(declaration)
     let supported = true
     const canonical = (value: unknown, depth: number): unknown => {
       if (--remaining < 0 || depth > 64) throw new ProjectStructureAnalysisLimitError()
@@ -224,68 +236,108 @@ export function bindInitialProjectSymbolNames(
       }
       if (Array.isArray(value)) return ['array', value.map((item) => canonical(item, depth + 1))]
       if (!record(value)) return [typeof value, value]
-      if (Array.isArray(value.body)) {
+      if (
+        Array.isArray(value.body) ||
+        Array.isArray(value.params) ||
+        typeof value.itemName === 'string' ||
+        typeof value.indexName === 'string'
+      ) {
         supported = false
         return undefined
       }
+      const references = projectSymbolReferenceFields(value)
       return [
         'object',
         Object.entries(value)
           .filter(
             ([key, item]) =>
-              key !== '__id' && item !== undefined && !(depth === 0 && key === declaration.field),
+              !(key === '__id' && typeof item === 'string' && typeof value.type === 'string') &&
+              item !== undefined &&
+              !(depth === 0 && key === declaration.field),
           )
           .sort(([a], [b]) => a.localeCompare(b))
-          .map(([key, item]) => [key, canonical(item, depth + 1)]),
+          .map(([key, item]) => {
+            const kind = references.get(key)
+            if (kind && typeof item === 'string') {
+              if (--remaining < 0 || depth + 1 > 64) throw new ProjectStructureAnalysisLimitError()
+              remainingChars -= item.length
+              if (remainingChars < 0) throw new ProjectStructureAnalysisLimitError()
+              let role: Declaration | undefined
+              if (source) {
+                const roles = originalByName.get(`${kind}:${item}`)
+                if (roles?.size === 1) role = roles.values().next().value
+                else if (roles?.size) supported = false
+              } else {
+                const candidates = currentByKindName.get(`${kind}:${item}`) ?? []
+                if (candidates.length) {
+                  role =
+                    candidates.length === 1 && candidates[0]
+                      ? reverse.get(candidates[0])
+                      : undefined
+                  if (!role) supported = false
+                }
+              }
+              if (role) return [key, ['role', kind, roleIds.get(role)]]
+              return [key, ['string', item]]
+            }
+            return [key, canonical(item, depth + 1)]
+          }),
       ]
     }
     const value = canonical(declaration.node, 0)
-    return supported
+    const result = supported
       ? JSON.stringify([declaration.scope, declaration.kind, declaration.type, value])
       : undefined
+    if (source) sourceSignatures.set(declaration, result)
+    else if (result !== undefined) currentSignatures.set(declaration, result)
+    return result
   }
-  const unresolved = original.filter((item) => !matches.has(item))
-  const sourcesBySignature = new Map<string, Declaration[]>()
-  const candidatesBySignature = new Map<string, Declaration[]>()
-  for (const [items, index] of [
-    [unresolved, sourcesBySignature],
-    [current.filter((item) => !claimed.has(item)), candidatesBySignature],
-  ] as const) {
-    if (!unresolved.length) break
-    for (const item of items) {
-      const key = signature(item)
-      if (!key) continue
-      const entries = index.get(key) ?? []
-      entries.push(item)
-      index.set(key, entries)
-    }
-  }
-  for (const [key, sources] of sourcesBySignature) {
-    const candidates = candidatesBySignature.get(key)
-    if (sources.length === 1 && sources[0] && candidates?.length === 1 && candidates[0]) {
+  let advanced = true
+  while (advanced) {
+    advanced = false
+    const reverse = new Map([...matches].map(([source, current]) => [current, source]))
+    const unresolved = original.filter((item) => !matches.has(item))
+    const candidates = current.filter((item) => !claimed.has(item))
+    const sourcesBySignature = new Map<string, Declaration[]>()
+    const candidatesBySignature = new Map<string, Declaration[]>()
+    for (const [items, index, source] of [
+      [unresolved, sourcesBySignature, true],
+      [candidates, candidatesBySignature, false],
+    ] as const)
+      for (const item of items) {
+        const key = signature(item, source, reverse)
+        if (key) append(index, key, item)
+      }
+    const bindUnique = (
+      sources: readonly Declaration[],
+      candidates: readonly Declaration[] | undefined,
+    ) => {
+      if (
+        sources.length !== 1 ||
+        !sources[0] ||
+        candidates?.length !== 1 ||
+        !candidates[0] ||
+        matches.has(sources[0]) ||
+        claimed.has(candidates[0])
+      )
+        return
       matches.set(sources[0], candidates[0])
       claimed.add(candidates[0])
+      advanced = true
     }
-  }
-  // A unique remaining declaration is a role candidate even with a different
-  // initializer/function body. The authored structural/behavioral proof still decides.
-  const roleKey = (item: Declaration) => JSON.stringify([item.scope, item.kind, item.type])
-  const remainingSources = new Map<string, Declaration[]>()
-  const remainingCandidates = new Map<string, Declaration[]>()
-  for (const [items, index] of [
-    [original.filter((item) => !matches.has(item)), remainingSources],
-    [current.filter((item) => !claimed.has(item)), remainingCandidates],
-  ] as const)
-    for (const item of items) {
-      const key = roleKey(item)
-      append(index, key, item)
+    for (const [key, sources] of sourcesBySignature)
+      bindUnique(sources, candidatesBySignature.get(key))
+    // A unique remaining kind/type is only a candidate, including another function
+    // implementation. The authored structure and actual execution still decide.
+    const byType = (items: readonly Declaration[]) => {
+      const index = new Map<string, Declaration[]>()
+      for (const item of items)
+        append(index, JSON.stringify([item.scope, item.kind, item.type]), item)
+      return index
     }
-  for (const [key, sources] of remainingSources) {
-    const candidates = remainingCandidates.get(key)
-    if (sources.length === 1 && sources[0] && candidates?.length === 1 && candidates[0]) {
-      matches.set(sources[0], candidates[0])
-      claimed.add(candidates[0])
-    }
+    const bySourceType = byType(original.filter((item) => !matches.has(item)))
+    const byCurrentType = byType(current.filter((item) => !claimed.has(item)))
+    for (const [key, sources] of bySourceType) bindUnique(sources, byCurrentType.get(key))
   }
   const referenceFor = (name: string, kind: Kind): Reference => {
     const available = originalByName.get(`${kind}:${name}`)
