@@ -24,6 +24,8 @@ type Scope = 'project'
 type Reference =
   | { source: 'literal'; name: string }
   | { source: 'model'; name: string; scope: Scope }
+const declarationOrigin = (item: Declaration) =>
+  item.id ? JSON.stringify([item.scope, item.kind, item.type, item.id]) : undefined
 const record = (value: unknown): value is Node =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
@@ -117,6 +119,7 @@ export function bindInitialProjectSymbolNames(
     current = declarations(project, syntax)
   const aliases: ProjectRoleAlias[] = original.map((declaration) => ({
     declaration,
+    origin: declarationOrigin(declaration),
     name: declaration.name,
     project: reference,
     native: declaration.native,
@@ -155,6 +158,7 @@ export function bindInitialProjectSymbolNames(
       if (role) {
         aliases.push({
           declaration: role,
+          origin: declarationOrigin(declaration),
           name: declaration.name,
           project: witness,
           native: declaration.native,
@@ -165,6 +169,7 @@ export function bindInitialProjectSymbolNames(
         addRole(declaration)
         aliases.push({
           declaration,
+          origin: declarationOrigin(declaration),
           name: declaration.name,
           project: witness,
           native: declaration.native,
@@ -177,17 +182,16 @@ export function bindInitialProjectSymbolNames(
   const currentByName = new Map<string, Declaration[]>()
   const currentByRoleType = new Map<string, Declaration[]>()
   const currentByOrigin = new Map<string, Declaration[]>()
-  const originalByOrigin = new Map<string, Declaration[]>()
+  const originalByOrigin = new Map<string, Set<Declaration>>()
   const matches = new Map<Declaration, Declaration>()
   const claimed = new Set<Declaration>()
   const originKey = (item: Declaration) =>
     JSON.stringify([item.scope, item.kind, item.type, item.id])
-  for (const item of original) {
-    if (item.id) {
-      const origins = originalByOrigin.get(originKey(item)) ?? []
-      origins.push(item)
-      originalByOrigin.set(originKey(item), origins)
-    }
+  for (const alias of aliases) {
+    if (!alias.origin) continue
+    const origins = originalByOrigin.get(alias.origin) ?? new Set<Declaration>()
+    origins.add(alias.declaration)
+    originalByOrigin.set(alias.origin, origins)
   }
   for (const alias of aliases) {
     for (const kind of alias.native?.kinds ?? projectRoleKinds(alias.declaration)) {
@@ -210,13 +214,19 @@ export function bindInitialProjectSymbolNames(
     entries.push(item)
     currentByOrigin.set(key, entries)
   }
-  for (const source of original) {
-    if (!source.id || originalByOrigin.get(originKey(source))?.length !== 1) continue
-    const candidates = currentByOrigin.get(originKey(source)) ?? []
-    if (candidates.length === 1 && candidates[0]) {
-      matches.set(source, candidates[0])
-      claimed.add(candidates[0])
-    }
+  const originCandidates = new Map<Declaration, Set<Declaration>>()
+  for (const alias of aliases) {
+    if (!alias.origin || originalByOrigin.get(alias.origin)?.size !== 1) continue
+    const candidates = currentByOrigin.get(alias.origin) ?? []
+    const available = originCandidates.get(alias.declaration) ?? new Set<Declaration>()
+    for (const candidate of candidates) available.add(candidate)
+    originCandidates.set(alias.declaration, available)
+  }
+  for (const [source, candidates] of originCandidates) {
+    const candidate = candidates.size === 1 ? candidates.values().next().value : undefined
+    if (!candidate || claimed.has(candidate)) continue
+    matches.set(source, candidate)
+    claimed.add(candidate)
   }
   // Resolve typed declaration dependencies to model roles, never by replacing text.
   // This fragment has no local scopes; callbacks/functions still need flow proofs.
@@ -500,9 +510,9 @@ export function bindInitialProjectSymbolNames(
       throw new ProjectSymbolResolutionError()
     }
     const identifier = syntax.identifier(project, matched.name, matched.native)
-    const baselineAlias = source.native
-      ? aliases.find((alias) => alias.declaration === source && alias.project === reference)
-      : undefined
+    const baselineAlias = aliases.find(
+      (alias) => alias.native && alias.declaration === source && alias.project === reference,
+    )
     const baseline = baselineAlias
       ? syntax.root(reference, baselineAlias.name, baselineAlias.native)
       : undefined

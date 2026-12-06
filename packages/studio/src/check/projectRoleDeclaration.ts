@@ -16,6 +16,8 @@ export const projectRoleKinds = (
 ): readonly ProjectSymbolKind[] => declaration.native?.kinds ?? [declaration.kind]
 
 export interface ProjectRoleAlias {
+  /** Author provenance only; selecting a candidate never proves correctness. */
+  origin?: string
   declaration: ProjectRoleDeclaration
   name: string
   project: unknown

@@ -47,12 +47,14 @@ function reader(scope: string, names: string[]): string {
 function parseProgram(source: string): Node | null {
   if (source.length > CODE_IDEAS_MAX_CHARS) throw new ProjectStructureAnalysisLimitError()
   try {
-    return parse(source, {
+    const program = parse(source, {
       sourceType: 'unambiguous',
       allowReturnOutsideFunction: true,
       allowAwaitOutsideFunction: true,
       errorRecovery: false,
     }).program
+    if (!isNode(program)) throw new ProjectStructureAnalysisLimitError()
+    return program
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw new ProjectStructureAnalysisLimitError()
     return null

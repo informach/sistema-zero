@@ -52,6 +52,7 @@ export function sourceRoleSignature(
   declaration: ProjectRoleDeclaration,
   context: SourceSignatureContext,
 ): string | undefined {
+  context.spend(0)
   const index = context.syntax.index(declaration.project)
   const root = definition(declaration, context)
   const node = root.definition?.node

@@ -43,11 +43,14 @@ const valueRule = (path: string, value: boolean | number | string): SectionExecu
   steps: [],
   expect: { target: { kind: 'value', path }, compare: 'equals', value },
 })
-function grade(current: ReturnType<typeof source>, reference: unknown, rule: SectionExecutionRule) {
+function grade(
+  current: ReturnType<typeof source>,
+  reference: unknown,
+  rule: SectionExecutionRule,
+  references: readonly unknown[] = [reference],
+) {
   const before = JSON.stringify({ current, reference, rule })
-  const prepared = prepareStudioSectionObjectives([{ id: 'one', rule }], current, empty, [
-    reference,
-  ])
+  const prepared = prepareStudioSectionObjectives([{ id: 'one', rule }], current, empty, references)
   const bound = prepared.executionChecks[0]?.rule
   if (!bound) throw new Error('Missing bound criterion')
   const scope = createCheckScope()
@@ -272,4 +275,24 @@ test('a value path may observe a private function while its public properties re
       valueRule('consultar.length', 1),
     ).result.passed,
   ).toBe(true)
+})
+
+test('coalescing a source alias retains every typed author origin as candidate evidence', () => {
+  const entry = source('let memoria = false;')
+  const solution = blocks([
+    { type: 'var', __id: 'saved-memory', name: 'chave', value: { type: 'bool', value: false } },
+    { type: 'var', __id: 'old-helper', name: 'apoio', value: { type: 'bool', value: true } },
+  ])
+  const current = blocks([
+    {
+      type: 'var',
+      __id: 'saved-memory',
+      name: 'possoAbrir',
+      value: { type: 'bool', value: false },
+    },
+    { type: 'var', __id: 'rebuilt-helper', name: 'outro', value: { type: 'bool', value: false } },
+  ])
+  expect(grade(current, entry, valueRule('memoria', false), [entry, solution]).result.passed).toBe(
+    true,
+  )
 })

@@ -93,5 +93,5 @@ export function coalesceSourceRoleAliases(
   for (const alias of aliases) alias.declaration = representative(alias.declaration)
   const retained = original.filter((item) => representative(item) === item)
   original.length = 0
-  original.push(...retained)
+  for (const item of retained) original.push(item)
 }
