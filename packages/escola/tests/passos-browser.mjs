@@ -16,6 +16,10 @@ await runEscolaScreenBrowser(
       '/alunos/importar',
     )
     await page.getByText('Na primeira aula ninguém precisa de e-mail nem senha').waitFor()
+    // Revisão final: o bilhete vai para casa antes da primeira aula no tablet.
+    await page
+      .getByText('Entregue os bilhetes às famílias antes da primeira aula no tablet')
+      .waitFor()
     await capture('passos')
   },
 )

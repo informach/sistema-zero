@@ -1017,14 +1017,15 @@ describe('vitrine (Mural dos Criadores)', () => {
           headers: { 'x-internal-token': INTERNAL },
         }),
       )
-    // O Estúdio livre não grava vínculo de sujeito na publicação: sem vínculo, o `/jogar` não
-    // consulta o apelido do perfil ('Sofia' na fonte) nem devolve o nome do snapshot.
-    const generic = { visible: true, authorDisplayName: 'Criador(a)' }
+    // Desde os achados 1 e 2 do Hub (aec64adb11), a publicação do Estúdio livre grava o vínculo do
+    // sujeito na mesma transação do tópico: com o vínculo, o `/jogar` devolve o apelido público do
+    // perfil ('Sofia' na fonte), nunca o nome do snapshot.
+    const named = { visible: true, authorDisplayName: 'Sofia' }
     expect(ctx.members.publicIdentities.get(accountId)?.publicNickname).toBe('Sofia')
-    expect(await (await resolve('?count=1')).json()).toEqual(generic)
-    expect(await (await resolve('?count=1')).json()).toEqual(generic)
+    expect(await (await resolve('?count=1')).json()).toEqual(named)
+    expect(await (await resolve('?count=1')).json()).toEqual(named)
     // Sem `count` (revalidações/refetches) NÃO infla o contador.
-    expect(await (await resolve()).json()).toEqual(generic)
+    expect(await (await resolve()).json()).toEqual(named)
     const t = ctx.threadRepo.threads.find((x) => x.playId === playId)
     expect(t?.playsCount).toBe(2)
   })

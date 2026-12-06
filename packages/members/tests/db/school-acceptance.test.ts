@@ -15,7 +15,6 @@ import { randomUUID } from 'node:crypto'
 import { CREATION_LIMITS } from '@sistemazero/core/creations'
 import {
   type LearningDeliveryActor,
-  type SchoolLearningScopeAuthority,
   type SchoolLearningScopeRequest,
   SchoolLearningScopeSchema,
 } from '@sistemazero/core/learning-identity'
@@ -47,6 +46,7 @@ import { SchoolOriginCreationSourceRequiredError } from '../../src/domain/creati
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
+import type { SchoolLearningScopeAuthority } from '../../src/domain/ports/school-learning-scope-authority.port'
 import { SchoolSeatRequiredError } from '../../src/domain/school-access/school-access.errors'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
@@ -284,14 +284,23 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     type Student = { profileId: string; institutionId: string; registrationId: string }
     /** As sessões abertas no Auth: sessão → aluno. Encerrar a sessão fecha a fonte. */
     const sessions = new Map<string, { student: Student; ended: boolean }>()
+    /**
+     * A matrícula em que cada perfil nasceu (`institution_learner_profiles.provisional_profile_id`
+     * no Auth). Revisão final: a forma da consulta real. A origem atestada é sempre a do nascimento,
+     * e o crachá de outra escola para esse perfil é recusado (`denied`).
+     */
+    const origins = new Map<string, { institutionId: string; registrationId: string }>()
     const school: SchoolLearningScopeAuthority = {
       read: async (request: SchoolLearningScopeRequest) => {
         const open = sessions.get(request.sessionId)
+        const origin = origins.get(request.profileId)
         if (
           !open ||
           open.ended ||
           open.student.profileId !== request.profileId ||
-          open.student.institutionId !== request.institutionId
+          open.student.institutionId !== request.institutionId ||
+          !origin ||
+          origin.institutionId !== request.institutionId
         )
           return SchoolLearningScopeSchema.parse({ state: 'denied', request })
         const at = clock().getTime()
@@ -304,8 +313,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             creatorAccountSnapshotId: null,
             provenance: {
               kind: 'institution',
-              institutionId: open.student.institutionId,
-              registrationId: open.student.registrationId,
+              institutionId: origin.institutionId,
+              registrationId: origin.registrationId,
             },
           },
           principal: { kind: 'learner_profile', profileId: open.student.profileId },
@@ -339,6 +348,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         })
       }
       const student = { profileId: randomUUID(), institutionId, registrationId: randomUUID() }
+      origins.set(student.profileId, {
+        institutionId: student.institutionId,
+        registrationId: student.registrationId,
+      })
       await schools.seats({
         institutionId,
         contractId,
@@ -1312,7 +1325,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(
         await failure(forgedHome.drafts.reserve(target, studioDraft(studioId, 1, JS2))),
       ).toBeInstanceOf(LearnerProfileConflictError)
-      // O mesmo perfil num crachá de outra escola (outra vaga, outra origem): a admissão recusa.
+      // O mesmo perfil num crachá de outra escola (outra vaga): a origem dele é a da escola A, e o
+      // Auth real recusa a fonte (revisão final, `school-learning-scope.repository.ts`). Nada abre.
       const elsewhere = await enrolledStudent()
       const moved = {
         ...student,
@@ -1330,7 +1344,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         () => other.drafts.read(other.target('lesson-studio', jsLessonId, studioId)),
         () => other.execution.open(other.request(), slug, jsLessonId, 'kids'),
       ])
-        expect(await failure(work())).toBeInstanceOf(LearnerProfileConflictError)
+        expect(await failure(work())).toBeInstanceOf(AccessDeniedError)
       const after = await rows(student.profileId)
       expect(after.profiles).toEqual(before.profiles)
       expect(after.anchors).toEqual(before.anchors)

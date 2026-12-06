@@ -105,6 +105,12 @@ export interface SchoolTicketRedeemInput {
    * nada fica gravado). Só em `link_existing`; `null` em `take_provisional`, que não escolhe perfil.
    */
   authorizationCurrent: (() => boolean) | null
+  /**
+   * Revisão final: o provisório já tem trabalho da escola? Perguntado dentro da transação, com o
+   * aluno e o bilhete travados, só em `link_existing` (verdadeiro: nada muda e o resgate recusa).
+   * `null` em `take_provisional`, que leva o trabalho junto. Ausente no ligar: recusa.
+   */
+  provisionalHasWork: ((profileId: string) => Promise<boolean>) | null
   now: Date
 }
 
@@ -123,7 +129,15 @@ export type SchoolTicketRedeemOutcome =
       registrationId: string
       replay: boolean
     }
-  | { outcome: 'invalid' | 'locked' | 'used' | 'link_conflict' | 'link_unavailable' }
+  | {
+      outcome:
+        | 'invalid'
+        | 'locked'
+        | 'used'
+        | 'link_conflict'
+        | 'link_unavailable'
+        | 'provisional_has_work'
+    }
 
 export interface SchoolAccessRepository {
   ensureLearnerProfile(input: {

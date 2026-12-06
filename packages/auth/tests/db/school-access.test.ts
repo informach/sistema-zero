@@ -22,6 +22,7 @@ import {
   SchoolDeviceCodeInvalidError,
   SchoolDeviceRequiredError,
   SchoolLinkConflictError,
+  SchoolProvisionalHasWorkError,
   SchoolSessionInvalidError,
   SchoolTicketInvalidError,
   SchoolTicketLockedError,
@@ -93,6 +94,9 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
   let adult: UserAggregate
   let otherAdult: UserAggregate
   let allowLink = true
+  // Revisão final: o trabalho do provisório no Members (dublê: a leitura real é provada no Members).
+  let provisionalHasWork = false
+  let askedWork: string[] = []
   // Cada teste com as suas escolas: o banco é compartilhado entre os testes, sem truncar.
   let SCHOOL_A = randomUUID()
   let SCHOOL_B = randomUUID()
@@ -128,6 +132,12 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
           validUntil: new Date(Date.now() + 1500).toISOString(),
         }),
       },
+      provisionalWork: {
+        hasWork: async (profileId) => {
+          askedWork.push(profileId)
+          return provisionalHasWork
+        },
+      },
     })
 
   beforeAll(async () => {
@@ -152,6 +162,8 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
   })
   beforeEach(async () => {
     allowLink = true
+    provisionalHasWork = false
+    askedWork = []
     SCHOOL_A = randomUUID()
     SCHOOL_B = randomUUID()
     adult = UserAggregate.register({
@@ -255,7 +267,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     return issued.code
   }
 
-  async function badge(registrationId: string, institutionId = SCHOOL_A) {
+  async function badge(registrationId: string, institutionId: string = SCHOOL_A) {
     const { badges } = await service().issueBadges({
       institutionId,
       institutionName: 'Escola Ipê Amarelo',
@@ -268,7 +280,7 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
     return issued
   }
 
-  async function tablet(institutionId = SCHOOL_A) {
+  async function tablet(institutionId: string = SCHOOL_A) {
     const { code } = await service().createDeviceCode({
       institutionId,
       institutionName: 'Escola Ipê Amarelo',
@@ -596,6 +608,88 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       .from(institutionAccessTickets)
       .where(eq(institutionAccessTickets.registrationId, sibling.registrationId))
     expect(siblingTicket?.state).toBe('pending')
+  })
+
+  test('revisão final: o provisório com trabalho da escola não é ligado; nada é arquivado e assumir segue', async () => {
+    const student = await learner()
+    const code = await ticket(student.registrationId)
+    const issued = await badge(student.registrationId)
+    const device = await tablet()
+    const entered = await service().enter({ deviceToken: device, code: issued.code })
+    const target = await legacyChild(adult)
+    provisionalHasWork = true
+    expect(
+      await failure(
+        service().redeemTicket(claimsOf(adult), {
+          code,
+          birthDate: '2016-03-14',
+          mode: 'link_existing',
+          profileId: target,
+        }),
+      ),
+    ).toBeInstanceOf(SchoolProvisionalHasWorkError)
+    expect(askedWork).toEqual([student.profileId])
+    // Nada mudou: o provisório ativo, a matrícula nele, o crachá nele, o bilhete aberto e a sessão viva.
+    const [provisional] = await conn.db
+      .select()
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    expect([provisional?.status, provisional?.accountUserId]).toEqual(['active', null])
+    expect(
+      (
+        await service().resolve({
+          institutionId: SCHOOL_A,
+          registrationIds: [student.registrationId],
+        })
+      ).links,
+    ).toEqual([
+      {
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+        profileId: student.profileId,
+        provisional: true,
+      },
+    ])
+    const [kept] = await conn.db
+      .select({ profileId: institutionBadges.profileId })
+      .from(institutionBadges)
+      .where(eq(institutionBadges.id, issued.badgeId))
+    expect(kept?.profileId).toBe(student.profileId)
+    const [open] = await conn.db
+      .select({ state: institutionAccessTickets.state })
+      .from(institutionAccessTickets)
+      .where(eq(institutionAccessTickets.registrationId, student.registrationId))
+    expect(open?.state).toBe('pending')
+    expect(await issuer().verifyAccessToken(entered.tokens.accessToken)).not.toBeNull()
+    // A família usa o perfil da escola: o mesmo bilhete, o mesmo perfil, com o trabalho dele.
+    askedWork = []
+    expect(
+      await service().redeemTicket(claimsOf(adult), {
+        code,
+        birthDate: '2016-03-14',
+        mode: 'take_provisional',
+      }),
+    ).toEqual({ mode: 'take_provisional', profileId: student.profileId, replay: false })
+    expect(askedWork).toEqual([])
+    // Sem trabalho, ligar segue como antes (o provisório arquiva).
+    provisionalHasWork = false
+    const fresh = await learner()
+    const freshCode = await ticket(fresh.registrationId)
+    const freshTarget = await legacyChild(adult)
+    expect(
+      await service().redeemTicket(claimsOf(adult), {
+        code: freshCode,
+        birthDate: '2016-03-14',
+        mode: 'link_existing',
+        profileId: freshTarget,
+      }),
+    ).toEqual({ mode: 'link_existing', profileId: freshTarget, replay: false })
+    expect(askedWork).toEqual([fresh.profileId])
+    const [archived] = await conn.db
+      .select({ status: profiles.status })
+      .from(profiles)
+      .where(eq(profiles.id, fresh.profileId))
+    expect(archived?.status).toBe('archived')
   })
 
   test('dois resgates ao mesmo tempo: um vence, o outro vê o bilhete usado', async () => {
@@ -1133,6 +1227,63 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       registrationId: student.registrationId,
     })
     expect((await reader.read(next)).state).toBe('denied')
+  })
+
+  test('revisão final: o crachá de outra escola para um perfil que veio da escola A é recusado', async () => {
+    const reader = new DrizzleSchoolLearningScopeRepository(conn.db, () => new Date())
+    const enterAt = async (
+      institutionId: string,
+      registrationId: string,
+      profileId: string,
+    ): Promise<{
+      purpose: 'school_learning_scope_v1'
+      profileId: string
+      institutionId: string
+      sessionId: string
+    }> => {
+      const issued = await badge(registrationId, institutionId)
+      const session = await service().enter({
+        deviceToken: await tablet(institutionId),
+        code: issued.code,
+      })
+      const claims = await issuer().verifyAccessToken(session.tokens.accessToken)
+      const school = parseKidsSessionClaim(claims?.kids)
+      if (school?.kind !== 'school') throw new Error('Sessão escolar de prova ausente.')
+      expect(claims?.sub).toBe(profileId)
+      return {
+        purpose: 'school_learning_scope_v1',
+        profileId,
+        institutionId,
+        sessionId: school.sessionId,
+      }
+    }
+    // O aluno nasce na escola A; a família assume o perfil.
+    const fromA = await learner()
+    await service().redeemTicket(claimsOf(adult), {
+      code: await ticket(fromA.registrationId),
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    await conn.db
+      .update(profiles)
+      .set({ admissionState: 'ready' })
+      .where(eq(profiles.id, fromA.profileId))
+    // Na escola B, a família liga esse mesmo perfil pelo bilhete de B.
+    const atB = await learner(randomUUID(), SCHOOL_B)
+    expect(
+      await service().redeemTicket(claimsOf(adult), {
+        code: await ticket(atB.registrationId, SCHOOL_B),
+        birthDate: '2016-03-14',
+        mode: 'link_existing',
+        profileId: fromA.profileId,
+      }),
+    ).toEqual({ mode: 'link_existing', profileId: fromA.profileId, replay: false })
+    // Na escola A, a origem segue a de A.
+    const inA = await reader.read(await enterAt(SCHOOL_A, fromA.registrationId, fromA.profileId))
+    expect(inA.state).toBe('resolved')
+    // Na escola B, o crachá abre a sessão, mas a origem escolar do perfil é A: a fonte recusa.
+    const inB = await reader.read(await enterAt(SCHOOL_B, atB.registrationId, fromA.profileId))
+    expect(inB.state).toBe('denied')
   })
 
   test('C3: a admissão do perfil assumido leva a origem da matrícula; o filho criado pela conta não', async () => {

@@ -40,7 +40,11 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       '/adult-community-access',
       async ({ body }) => ({
         audience: 'adult' as const,
-        available: await deps.showcase.adultCommunityAvailable(body.userId, body.accountId),
+        available: await deps.showcase.adultCommunityAvailable(
+          body.userId,
+          body.accountId,
+          body.learningActor,
+        ),
       }),
       { body: AdultCommunityAccessBody },
     )

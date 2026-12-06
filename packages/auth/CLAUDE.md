@@ -67,13 +67,36 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
 - **Prazo da guarda** no resgate: só em `link_existing` (`authorizationCurrent`, conferido no fim do
   SQL pelo relógio do serviço). O tablet vencido aparece `vencido` na lista. A vaga reservada antes
   de conferir: mais de 10 tablets preparados no mesmo instante do mesmo IP podem receber 429.
+- **⚠️ Ligar só sem trabalho da escola (revisão final):** em `link_existing`, dentro da transação do
+  resgate (aluno e bilhete travados), o Auth pergunta ao Members se o provisório já tem trabalho
+  (`POST /members/internal/kids-journey/school-provisional-work`, credencial da admissão,
+  `createMembersSchoolProvisionalWorkGateway`, prazo de até 1,5 s). Com trabalho: 409
+  `SCHOOL_PROVISIONAL_HAS_WORK`, nada muda (provisório ativo, matrícula, crachá, bilhete e sessão),
+  e o Família oferece usar o perfil da escola (`take_provisional`). Falha da leitura: 503
+  `SCHOOL_ACCESS_UNAVAILABLE`, nunca "sem trabalho". Juntar os dois perfis fica para depois do corte
+  global da fonte das criações. Provas: `tests/unit/school-access.test.ts`,
+  `members-school-provisional-work-gateway` e o caso "revisão final" de `tests/db/school-access.test.ts`.
 - **Quem o resgate aceita** em `link_existing`: o adulto com `organize_activities` na guarda de agora
   (`guardianAuthority.authorize`, a ponte do dono antigo incluída). O Família oferece no bilhete os
   perfis sob guarda com essa permissão, e o serviço das escolas segue a mesma regra na correção da
   matrícula, perguntando a `/auth/internal/guardian-authorization` pela borda (lote F, revisão).
+- **A origem escolar não troca de escola (revisão final):** `DrizzleSchoolLearningScopeRepository`
+  lê a origem pelo `provisional_profile_id` e responde `denied` quando a escola dela não é a do
+  crachá (o perfil de A que a família ligou em B não aprende pelo crachá de B). Prova: o caso
+  "crachá de outra escola" de `tests/db/school-access.test.ts`.
 - **A sessão do crachá nas rotas de perfil:** `gatewayKidsContextFromHeaders` devolve
   `{kind:'school'}`; `profiles.routes.ts` recusa esse contexto em todas as rotas
   (`KIDS_CONTEXT_FORBIDDEN`), porque o `x-auth-user-id` dele é o perfil do aluno, sem conta.
+- **⚠️ O crachá e a conta (revisão final):** `GET /auth/me` é público na borda (a política do Kids
+  não roda) e lia a conta pelo `sub`. O perfil-padrão antigo tem o id da conta, então o crachá dele
+  entregava a ficha do responsável. `auth.routes.ts` recusa `kids.kind === 'school'` com 403
+  `KIDS_CONTEXT_FORBIDDEN` no `GET /auth/me` e no `requireBearer` (`PATCH /auth/me`,
+  `/auth/me/password`); a sessão adulta do Kids (`parent`) segue lendo a própria conta. As outras
+  rotas públicas com Bearer já recusavam: desktop e operações da equipe (`claims.kids`), step-up,
+  aparelhos do Kids e bilhete (`guardianSessionFromClaims` nulo para `school`), autoedição do aluno
+  (só `student`). Rota pública nova que leia a conta pelo `sub` precisa da mesma recusa. Prova:
+  `tests/integration/http-server.test.ts` ("a sessão do crachá da escola nunca lê nem escreve a
+  conta").
 - Provas: `tests/db/school-access.test.ts` (`TEST_DATABASE_URL`, banco com "test"; inclui as
   corridas das tentativas, o teto do plano, o arquivamento, a volta e a purga) e
   `tests/unit/school-access.test.ts`.
@@ -873,7 +896,12 @@ verifica a conta para uma vaga ainda sem perfil.
 
 ## Acesso infantil por aparelho — correções do review (10/10/2026)
 
-- **Sessão adulta do Kids** (`kids.parent`, login com `platform: 'kids'` por senha ou OTP): família de
+- ⚠️ **Desde 06/12/2026 (corte da área dos pais, fase 2, camada 1) nenhum login emite mais esta
+  sessão:** login, código e cadastro abrem sempre a sessão REGULAR, e o `platform: 'kids'` do corpo é
+  aceito e ignorado (o `RequestOtp`/esqueci-senha ainda o usam para a base do link). O Gateway recusa o
+  token com `kids.parent`. O código que confere as famílias antigas fica até a limpeza (camadas
+  seguintes); `newParentKidsSession` só serve aos testes.
+- **Sessão adulta do Kids** (`kids.parent`, ANTES login com `platform: 'kids'` por senha ou OTP): família de
   refresh com prazo ABSOLUTO de 12 h (`PARENT_SESSION_MAX_AGE_MS`, `newParentKidsSession`); o refresh
   não desliza. Outros produtos seguem `REFRESH_TOKEN_TTL_DAYS`.
 - **Login recente (≤ 15 min)** nas ações de aparelho E em arquivar perfil, mudar `birthDate` e ligar/

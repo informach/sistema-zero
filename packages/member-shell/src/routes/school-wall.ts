@@ -2,6 +2,7 @@ import 'server-only'
 import {
   isSchoolWallCursor,
   isSchoolWallView,
+  normalizeSchoolWallQuery,
   parseSchoolWallListView,
   parseSchoolWallPostView,
 } from '@sistemazero/core/institutions'
@@ -125,7 +126,9 @@ export function createSchoolWallRoutes(deps: WallDeps) {
           signal: req.signal,
           query: {
             view: isSchoolWallView(view) ? view : undefined,
-            q: q && q.length <= 120 ? q : undefined,
+            // Revisão final: a busca longa vai normalizada e cortada como no serviço e no hub (60
+            // letras), nunca descartada (a lista sem filtro não é o resultado da busca).
+            q: normalizeSchoolWallQuery(q) ?? undefined,
             cursor: cursor || undefined,
           },
         })

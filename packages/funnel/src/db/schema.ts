@@ -49,6 +49,11 @@ import type { LeadAttributionV1 } from '../lib/lead-attribution'
 import type { LeadOriginV1 } from '../lib/lead-origin'
 import type { QuizAnswers } from '../lib/quiz-types'
 import type { CheckoutPlan } from '../server/checkout-plan'
+import {
+  WORKSHOP_WITHDRAWAL_STATES,
+  type WorkshopWithdrawalLine,
+  type WorkshopWithdrawalState,
+} from '../server/family-order/workshop-withdrawal-types'
 import type { MemberCheckoutPresentation, PreparedMemberCharge } from './member-commerce-types'
 
 export interface MemberCheckoutContext {
@@ -882,6 +887,56 @@ export const componentEarlyExits = funil.table(
       'component_early_exits_lines_check',
       sql`jsonb_typeof(${t.lines}) = 'array' and (${t.state} <> 'requested' or jsonb_array_length(${t.lines}) = 0)`,
     ),
+  ],
+)
+
+/**
+ * Desistência da turma exclusiva no prazo (CDC, art. 49; proposta Família, Etapa 4): a conta que
+ * comprou desiste em até 7 dias do pagamento e antes do primeiro encontro. Uma operação por
+ * componente comprado. `requested`: o Members ainda não liberou a turma; `refunding`: liberada,
+ * as devoluções no Payments seguem por `lines` (uma por pagamento, com a chave reaproveitada até
+ * o desfecho); `refunded`: o provedor confirmou tudo; `review`: a equipe confere (devolução
+ * recusada ou pagamento sem id).
+ */
+export const workshopWithdrawals = funil.table(
+  'workshop_withdrawals',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    accountId: uuid('account_id').notNull(),
+    familyId: uuid('family_id').notNull(),
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    cohortId: uuid('cohort_id').notNull(),
+    groupBookingId: uuid('group_booking_id').notNull(),
+    state: text('state').$type<WorkshopWithdrawalState>().notNull(),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
+    lines: jsonb('lines').$type<WorkshopWithdrawalLine[]>().notNull(),
+    note: text('note'),
+    attempts: integer('attempts').notNull().default(0),
+    retryAt: timestamp('retry_at', { withTimezone: true }),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('workshop_withdrawals_component_uq').on(t.orderId, t.componentId),
+    index('workshop_withdrawals_account_idx').on(t.accountId, t.createdAt),
+    index('workshop_withdrawals_due_idx')
+      .on(t.retryAt)
+      .where(sql`${t.state} in ('requested', 'refunding')`),
+    check(
+      'workshop_withdrawals_state_check',
+      sql`${t.state} in (${sqlList(WORKSHOP_WITHDRAWAL_STATES)})`,
+    ),
+    check(
+      'workshop_withdrawals_lines_check',
+      sql`jsonb_typeof(${t.lines}) = 'array' and (${t.state} <> 'requested' or jsonb_array_length(${t.lines}) = 0)`,
+    ),
+    check(
+      'workshop_withdrawals_released_check',
+      sql`(${t.state} = 'requested') = (${t.withdrawnAt} is null)`,
+    ),
+    check('workshop_withdrawals_attempts_check', sql`${t.attempts} >= 0`),
   ],
 )
 

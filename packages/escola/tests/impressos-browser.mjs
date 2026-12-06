@@ -26,6 +26,13 @@ await runEscolaScreenBrowser(
   async ({ page, origin, capture }) => {
     await page.getByRole('heading', { name: 'Bilhetes e crachás' }).waitFor()
     await page.getByText('Prévia do bilhete · folha A4, 4 por página').waitFor()
+    // Revisão final: ao lado de imprimir, o bilhete vai para casa antes da primeira aula no tablet.
+    await page
+      .getByText('Entregue os bilhetes às famílias antes da primeira aula no tablet')
+      .waitFor()
+    await page
+      .getByText('Use uma vez só, de preferência antes da primeira aula no tablet.')
+      .waitFor()
     await capture('impressos')
     const download = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Gerar PDF para imprimir' }).click()

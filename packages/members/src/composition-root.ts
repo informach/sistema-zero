@@ -105,6 +105,7 @@ import { ListCatalogService } from './application/list-catalog/list-catalog.serv
 import { ListMembersService } from './application/list-members/list-members.service'
 import { ListMyCoursesService } from './application/list-my-courses/list-my-courses.service'
 import { LiveService } from './application/live/live.service'
+import { LiveHomeCopyService } from './application/live/live-home-copy.service'
 import { LiveMaterialsService } from './application/live/live-materials.service'
 import { LivePublicationService } from './application/live/live-publication.service'
 import { LiveWorkspaceService } from './application/live/live-workspace.service'
@@ -200,10 +201,15 @@ import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/s
 import { createSchoolLearningScopeHttpGateway } from './infrastructure/gateways/school-learning-scope-http.gateway'
 import { createSchoolLessonAssignmentHttpGateway } from './infrastructure/gateways/school-lesson-assignment-http.gateway'
 import { createSchoolRecipientHttpGateway } from './infrastructure/gateways/school-recipient-http.gateway'
+import { createSchoolWorkshopAuthorityHttpGateway } from './infrastructure/gateways/school-workshop-authority-http.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
 import { createLiveMediaInfrastructure } from './infrastructure/live/create-live-media'
+import {
+  DrizzleLiveHomeCreationIndex,
+  R2LiveHomeProjectStorage,
+} from './infrastructure/live/live-home-projects'
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
 import { createVimeoVideoDeleter } from './infrastructure/live/vimeo-video-deleter'
 import { withSentryMirror } from './infrastructure/observability/sentry'
@@ -286,6 +292,7 @@ import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
 import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
+import { DrizzleSchoolProvisionalWorkReader } from './infrastructure/persistence/drizzle/school-provisional-work.reader'
 import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
 import { DrizzleSchoolWallSourceReader } from './infrastructure/persistence/drizzle/school-wall-source.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
@@ -749,6 +756,7 @@ export async function createApplication(env: Env): Promise<Application> {
           authority: parentReportAuthority,
           facts: parentReportFacts,
           kidsUrl: env.KIDS_COMMUNITY_URL,
+          familiaUrl: env.COMMUNITY_URL,
           clock,
         })
       : undefined
@@ -799,6 +807,7 @@ export async function createApplication(env: Env): Promise<Application> {
             hour: env.PARENT_REPORT_HOUR,
             batchLimit: env.PARENT_REPORT_BATCH_LIMIT,
             kidsUrl: env.KIDS_COMMUNITY_URL,
+            familiaUrl: env.COMMUNITY_URL,
           },
         })
       : null
@@ -1015,6 +1024,17 @@ export async function createApplication(env: Env): Promise<Application> {
           return liveParentControls.liveControls(learnerId)
         },
       },
+      // Oficinas da escola E-5: só entra na turma da escola quem tem a vaga da escola.
+      schoolSeats: schoolAccessRepository,
+      // E-6: quem vem do app Escola conduz só com a delegação de agora no serviço das escolas.
+      ...(env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
+        ? {
+            schoolAuthority: createSchoolWorkshopAuthorityHttpGateway({
+              gatewayUrl: env.GATEWAY_URL,
+              hmacSecret: env.MEMBERS_HMAC_SECRET,
+            }),
+          }
+        : {}),
     },
   )
   if (liveConfigurationComplete) {
@@ -1036,8 +1056,33 @@ export async function createApplication(env: Env): Promise<Application> {
       ...(env.VIMEO_ACCESS_TOKEN ? { vimeo: createVimeoVideoDeleter(env.VIMEO_ACCESS_TOKEN) } : {}),
     })
   }
+  const liveWorkspaceRepository = new DrizzleLiveWorkspaceRepository(db)
+  // Item 10: o projeto de casa que a família traz para a oficina (lê no R2, guarda a cópia).
+  const liveHomeCopies = new LiveHomeCopyService({
+    repository: liveRepository,
+    courses: new DrizzleLiveCourseRepository(db),
+    workspaces: liveWorkspaceRepository,
+    parentAuthority: liveAuthorities.parentAuthority,
+    index: new DrizzleLiveHomeCreationIndex(db),
+    storage:
+      env.R2_ACCOUNT_ID &&
+      env.R2_ACCESS_KEY_ID &&
+      env.R2_SECRET_ACCESS_KEY &&
+      env.R2_UGC_BUCKET &&
+      env.R2_PRIVATE_BUCKET
+        ? new R2LiveHomeProjectStorage({
+            accountId: env.R2_ACCOUNT_ID,
+            accessKeyId: env.R2_ACCESS_KEY_ID,
+            secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+            creationsBucket: env.R2_UGC_BUCKET,
+            copiesBucket: env.R2_PRIVATE_BUCKET,
+          })
+        : undefined,
+    clock,
+    id: randomUUID,
+  })
   const liveWorkspace = new LiveWorkspaceService(
-    new DrizzleLiveWorkspaceRepository(db),
+    liveWorkspaceRepository,
     liveService,
     clock,
     {
@@ -1051,6 +1096,9 @@ export async function createApplication(env: Env): Promise<Application> {
         return (await accessCheck.execute(accountId, [])).communities.includes('estudio-completo')
       },
     },
+    undefined,
+    undefined,
+    liveHomeCopies,
   )
   const livePublication = new LivePublicationService(liveWorkspace, env.INTERNAL_API_TOKEN, clock)
   const zappyKnowledge = new ZappyKnowledgeService(
@@ -2019,6 +2067,7 @@ export async function createApplication(env: Env): Promise<Application> {
     kidsProfileAdmission: {
       service: kidsProfileAdmission,
       admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+      schoolProvisionalWork: new DrizzleSchoolProvisionalWorkReader(db),
     },
     profileCapacity: {
       service: profileCapacity,
@@ -2244,6 +2293,7 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolWallSourceService(new DrizzleSchoolWallSourceReader(db)),
     },
+    schoolWorkshops: { internalToken: env.INTERNAL_API_TOKEN, live: liveService },
     schoolContent: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolContentService({
@@ -2296,6 +2346,7 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     live: {
       live: liveService,
+      homeCopies: liveHomeCopies,
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },

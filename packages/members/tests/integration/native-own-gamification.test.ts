@@ -274,10 +274,12 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
         },
       },
       community: {
-        canUseAdultShowcase: async (user, origin, window) => {
+        canUseAdultShowcase: async (user, origin, window, session) => {
           networkCalls++
           expect([user, origin]).toEqual([accountId, accountId])
           expect(window?.signal).toBeInstanceOf(AbortSignal)
+          // Achado 3 do Hub: a sessão da conta vai junto, para a Mostra fechada resolver a licença.
+          expect(session).toEqual(actor)
           if (mode === 'throw') throw new Error('Falha de transporte restrita.')
           if (mode === 'expire') at += 2001
           if (mode === 'rollback') at--

@@ -31,6 +31,7 @@ import {
   liveScheduleState,
 } from '../../lib/live/schedule'
 import { LiveContentPlanParts } from './live-content-plan-notice'
+import { LiveHomeCopies } from './live-home-copies'
 import {
   AddToCalendarButton,
   LiveTimeline,
@@ -270,6 +271,7 @@ function Catalog({
           onDecided={() => setReload((value) => value + 1)}
         />
       ) : null}
+      {parent ? <LiveHomeCopies catalog={data} cardClassName={cardSkin} /> : null}
       {next && !parent ? (
         <NextHero
           session={next.session}

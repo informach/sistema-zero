@@ -13,7 +13,8 @@ import type { ForgotPasswordService } from '../../../application/password-reset/
 import type { ResetPasswordService } from '../../../application/password-reset/reset-password.service'
 import type { RefreshService } from '../../../application/refresh/refresh.service'
 import type { RegisterService } from '../../../application/register/register.service'
-import type { TokenIssuer } from '../../../domain/ports/token-issuer.port'
+import type { AccessTokenClaims, TokenIssuer } from '../../../domain/ports/token-issuer.port'
+import { KidsContextForbiddenError } from '../../../domain/study-access/errors'
 import { type AuthContext, extractBearer, resolveClientIp } from '../auth'
 import {
   ChangeMyPasswordBody,
@@ -61,8 +62,9 @@ export function authRoutes(deps: AuthRoutesDeps) {
     .post(
       '/register',
       async ({ body, request, server, headers, set }) => {
+        // `platform` segue aceito no corpo e é ignorado: desde o corte da área dos pais do Kids
+        // toda sessão adulta é regular.
         const result = await deps.register.execute({
-          platform: body.platform,
           email: body.email,
           password: body.password,
           firstName: body.firstName,
@@ -81,7 +83,6 @@ export function authRoutes(deps: AuthRoutesDeps) {
       '/login',
       async ({ body, request, server, headers }) => {
         return deps.login.execute({
-          platform: body.platform,
           app: body.app,
           email: body.email,
           password: body.password,
@@ -149,7 +150,6 @@ export function authRoutes(deps: AuthRoutesDeps) {
       async ({ body, request, server, headers }) => {
         // Login por código → mesmo retorno do `/auth/login` (`{ user, tokens }`).
         return deps.verifyOtp.execute({
-          platform: body.platform,
           app: body.app,
           email: body.email,
           code: body.code,
@@ -175,6 +175,7 @@ export function authRoutes(deps: AuthRoutesDeps) {
       if (!token) throw new UnauthorizedError('Token de acesso ausente')
       const claims = await deps.tokenIssuer.verifyAccessToken(token)
       if (!claims) throw new UnauthorizedError('Token inválido ou expirado')
+      refuseSchoolSession(claims)
       // Sessão de PERFIL (aluno do Kids ou suporte dentro de um perfil): só o próprio perfil,
       // nunca a ficha do responsável (`{ profile }` no lugar de `{ user }`).
       if (claims.pfl) {
@@ -226,6 +227,18 @@ export function authRoutes(deps: AuthRoutesDeps) {
 }
 
 /**
+ * A sessão do crachá da escola (E5) não tem conta: o `sub` é o perfil do aluno. O perfil-padrão
+ * antigo tem o mesmo id da conta (`profiles.id = users.id`) e pode ser ligado à escola pelo
+ * bilhete, então ler a conta pelo `sub` entregaria a ficha do responsável a quem tem o crachá. O
+ * `GET /auth/me` é público na borda (a política do Kids não roda) e as escritas da conta não podem
+ * depender só da borda, por isso a recusa mora aqui. A sessão adulta do Kids (`parent`) é da
+ * própria conta e continua passando.
+ */
+function refuseSchoolSession(claims: AccessTokenClaims): void {
+  if (claims.kids?.kind === 'school') throw new KidsContextForbiddenError()
+}
+
+/**
  * Exige um Bearer válido de SESSÃO DA CONTA e devolve as claims (self-service /me*).
  * RECUSA sessão de PERFIL (claim `pfl`): /me é da CONTA, e a criança edita o PRÓPRIO
  * perfil em `/auth/profiles/:id`, nunca a conta do responsável. Sem este guard, no
@@ -243,6 +256,7 @@ async function requireBearer(
   if (!token) throw new UnauthorizedError('Token de acesso ausente')
   const claims = await tokenIssuer.verifyAccessToken(token)
   if (!claims) throw new UnauthorizedError('Token inválido ou expirado')
+  refuseSchoolSession(claims)
   if (claims.pfl) throw new ForbiddenError('Saia do perfil para gerenciar a conta')
   if (claims.act) {
     if (mutation === 'credentials') {

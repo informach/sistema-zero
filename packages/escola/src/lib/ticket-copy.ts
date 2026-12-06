@@ -17,3 +17,13 @@ export function ticketSteps(address: string | null, birthDateOf: string): [strin
     `2. Digite o código e a data de nascimento ${birthDateOf}.`,
   ]
 }
+
+/**
+ * Revisão final: o bilhete vai para casa antes da primeira aula no tablet. Depois que o aluno já fez
+ * atividades no perfil da escola, o Família não liga outro perfil (o trabalho ficaria preso), e a
+ * família usa o perfil da escola. Antes disso, o perfil de casa segue sem perder nada.
+ * `TICKET_USE_ONCE` vai no papel e na prévia; `TICKET_BEFORE_TABLET` é para a escola (G2 e G10).
+ */
+export const TICKET_USE_ONCE = 'Use uma vez só, de preferência antes da primeira aula no tablet.'
+export const TICKET_BEFORE_TABLET =
+  'Entregue os bilhetes às famílias antes da primeira aula no tablet. Assim, a família que já tem um perfil do aluno em casa pode ligar esse perfil sem perder nada.'

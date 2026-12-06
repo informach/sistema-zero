@@ -1,8 +1,4 @@
-import {
-  type InstitutionGrade,
-  SCHOOL_WALL_AUTHORS_MAX,
-  type SchoolStaffRole,
-} from '@sistemazero/core/institutions'
+import type { InstitutionGrade, SchoolStaffRole } from '@sistemazero/core/institutions'
 import { and, asc, desc, eq, inArray, isNotNull } from 'drizzle-orm'
 import type { SchoolMemberRef, SchoolRun, SchoolSpaceRepository } from '../../../domain/school'
 import type { SchoolWallStudent, SchoolWallTx } from '../../../domain/school-wall'
@@ -91,10 +87,11 @@ export class DrizzleSchoolWallTx implements SchoolWallTx {
     const where = [eq(classEnrollments.status, 'ativa'), isNotNull(classEnrollments.profileId)]
     if (filter.classIds) where.push(inArray(classEnrollments.classId, [...filter.classIds]))
     if (filter.grades) where.push(inArray(classes.grade, [...filter.grades]))
+    // Revisão final: sem teto. A lista é a autoridade de agora inteira (o aluno do fim do alfabeto
+    // também abre o mural e conta na revisão); o serviço divide os autores em lotes para o hub.
     const rows = await this.students()
       .where(and(...where))
       .orderBy(asc(learnerRegistrations.fullName), asc(classEnrollments.id))
-      .limit(SCHOOL_WALL_AUTHORS_MAX)
     const out: SchoolWallStudent[] = []
     const seen = new Set<string>()
     for (const row of rows) {

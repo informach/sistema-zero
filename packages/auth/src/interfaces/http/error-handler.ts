@@ -110,6 +110,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_TICKET_LOCKED: 409,
   SCHOOL_TICKET_USED: 409,
   SCHOOL_LINK_CONFLICT: 409,
+  SCHOOL_PROVISIONAL_HAS_WORK: 409,
   SCHOOL_LINK_PROFILE_UNAVAILABLE: 403,
   SCHOOL_ACCESS_UNAVAILABLE: 503,
   // Pertença adulta à família, apelido e saídas (proposta Família, 1.5).

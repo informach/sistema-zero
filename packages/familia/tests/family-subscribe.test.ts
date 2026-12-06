@@ -82,6 +82,20 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
   const workshopGroupOrder = mock(
     async (_body: unknown) => over.result ?? { status: 200, body: orderView() },
   )
+  const workshopGroupWithdraw = mock(
+    async (_body: unknown) =>
+      over.result ?? {
+        status: 200,
+        body: {
+          cohortId,
+          state: 'refunded',
+          withdrawnAt: '2026-11-10T09:00:00.000Z',
+          totalCents: 79_800,
+          refundedCents: 79_800,
+          note: null,
+        },
+      },
+  )
   const routes = createFamilySubscribeRoutes({
     getSession: async () => (over.session === undefined ? adult : over.session),
     quote,
@@ -93,6 +107,7 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
     workshopOrder,
     workshopGroupQuote,
     workshopGroupOrder,
+    workshopGroupWithdraw,
   })
   return {
     routes,
@@ -105,6 +120,7 @@ function setup(over: Partial<{ session: SessionUser | null; result: Result }> = 
     workshopOrder,
     workshopGroupQuote,
     workshopGroupOrder,
+    workshopGroupWithdraw,
   }
 }
 
@@ -350,6 +366,18 @@ describe('turma exclusiva pela conta: o BFF', () => {
       (await routes.workshopGroupOrder.POST(post({ ...order, profileId: childId }))).status,
     ).toBe(400)
     expect(workshopGroupOrder).toHaveBeenCalledTimes(1)
+  })
+
+  test('a desistência em até 7 dias: só a turma no corpo e a resposta conferida pelo Core', async () => {
+    const { routes, workshopGroupWithdraw } = setup()
+    const desistida = await routes.workshopGroupWithdraw.POST(post({ cohortId }))
+    expect(desistida.status).toBe(200)
+    expect(await desistida.json()).toMatchObject({ state: 'refunded', refundedCents: 79_800 })
+    expect(workshopGroupWithdraw.mock.calls[0]?.[0]).toEqual({ cohortId })
+    expect(
+      (await routes.workshopGroupWithdraw.POST(post({ cohortId, amountCents: 1 }))).status,
+    ).toBe(400)
+    expect(workshopGroupWithdraw).toHaveBeenCalledTimes(1)
   })
 })
 

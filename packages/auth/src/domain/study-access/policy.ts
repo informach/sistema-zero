@@ -44,7 +44,11 @@ export function studyAccessExpiresAt(days: number, now = new Date()): Date {
   return new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + 1, 3))
 }
 
-/** Contexto e deadline de uma sessão NOVA de responsável no Kids (senha ou código por e-mail). */
+/**
+ * Contexto e deadline da sessão ADULTA antiga do Kids. Nenhum login a emite desde o corte da
+ * área dos pais (proposta Família, fase 2): fica só para os testes conferirem que as famílias que
+ * sobraram continuam passando pela mesma régua, até a limpeza que retira o tipo `parent`.
+ */
 export function newParentKidsSession(now = new Date()) {
   return {
     kids: {

@@ -50,6 +50,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   // Oficinas da escola E-3: os cursos ao vivo que a escola pode escolher (só leitura).
   'members-internal-school-workshop-courses',
   'members-internal-school-workshop-course',
+  // Oficinas da escola E-5: a turma do live materializada da agenda (e o cancelamento).
+  'members-internal-school-workshops-materialize',
+  'members-internal-school-workshops-cancel',
   // E5: o acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet).
   'auth-internal-school-profiles',
   'auth-internal-school-profiles-resolve',
@@ -841,6 +844,47 @@ export function institutionsGateway(opts: {
         methods: ['POST'],
         pathPattern: `${espacoBase}/school/workshop-offerings/:offeringId/archive`,
       },
+      // ── A agenda das oficinas (oficinas E-4) ──────────────────────────────────────────────
+      // Até 24 encontros no corpo; a reserva corre sob a trava da escola (sem chamada fora).
+      {
+        ...espaco,
+        id: 'institutions-space-school-workshop-schedules',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/workshop-schedules`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-schedule-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-schedules`,
+        maxBodyBytes: 16 * 1024,
+        // A agenda vai ao Members depois de gravar (a turma do live).
+        timeoutMs: 20_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-schedule-reschedule',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-schedules/:scheduleId/reschedule`,
+        maxBodyBytes: 16 * 1024,
+        // A agenda vai ao Members depois de gravar (a turma do live).
+        timeoutMs: 20_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-schedule-cancel',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-schedules/:scheduleId/cancel`,
+        timeoutMs: 20_000,
+      },
+      // E-5: a agenda vai ao Members depois de gravar (a turma do live); tentar de novo.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-workshop-schedule-sync',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/workshop-schedules/:scheduleId/sync`,
+        timeoutMs: 20_000,
+      },
       // ── Os alunos, a planilha e a matrícula na turma (E3) ──────────────────────────────────
       // A prévia leva o CSV da secretaria no corpo (até 500 alunos; o serviço tem o mesmo teto) e
       // lê a escola inteira para decidir cada linha.
@@ -1340,6 +1384,22 @@ export function institutionsGateway(opts: {
         methods: ['GET'],
         pathPattern: '/members/internal/school-content/workshop-courses/:courseId',
         timeoutMs: 10_000,
+      },
+      // Oficinas da escola E-5: a agenda vira a turma do live (até 24 encontros e 40 alunos).
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-school-workshops-materialize',
+        methods: ['POST'],
+        pathPattern: '/members/internal/school-workshops/materialize',
+        maxBodyBytes: 32 * 1024,
+        timeoutMs: 15_000,
+      },
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-school-workshops-cancel',
+        methods: ['POST'],
+        pathPattern: '/members/internal/school-workshops/cancel',
+        maxBodyBytes: 4 * 1024,
       },
       {
         ...leituraDoMembers,

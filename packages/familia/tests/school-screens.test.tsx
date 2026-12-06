@@ -234,6 +234,32 @@ describe('o bilhete: revisão do lote F', () => {
     ])
   })
 
+  test('revisão final: o perfil da escola com atividades não é trocado; a tela oferece usar o perfil da escola', async () => {
+    on('POST', '/api/familia/bilhete/conferir', okCheck)
+    on(
+      'POST',
+      '/api/familia/bilhete/resgatar',
+      () => Response.json({ error: { code: 'SCHOOL_PROVISIONAL_HAS_WORK' } }, { status: 409 }),
+      () => Response.json({ mode: 'take_provisional', profileId: child, schoolSynced: true }),
+    )
+    on('GET', `/api/familia/children/${child}/controls`, () => Response.json({ controls }))
+    render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+    await conferir()
+    // Antes de escolher, a tela não promete que o trabalho da escola fica guardado no perfil arquivado.
+    expect(screen.queryByText(/continua guardado com a escola/) === null).toBe(true)
+    fireEvent.click(await screen.findByRole('button', { name: 'Continuar com Raio Azul' }))
+    const notice = await screen.findByText(/já tem atividades feitas na escola/)
+    expect(notice.textContent).toContain('Para não perder nada, use o perfil da escola.')
+    fireEvent.click(screen.getByRole('button', { name: 'Usar o perfil da escola' }))
+    await screen.findByRole('heading', { name: 'Pronto: Theo está na escola' })
+    const redeems = sent.filter((s) => s.key === 'POST /api/familia/bilhete/resgatar')
+    expect(redeems.map((r) => r.body)).toEqual([
+      { code: 'T4HX-9RZ2', birthDate: '2016-03-14', mode: 'link_existing', profileId: child },
+      { code: 'T4HX-9RZ2', birthDate: '2016-03-14', mode: 'take_provisional' },
+    ])
+    expect(screen.getByText(/O perfil que a escola criou agora é da sua família/)).toBeTruthy()
+  })
+
   test('o bilhete já usado por você mostra se a escola ainda vai atualizar (o resultado da correção)', async () => {
     const redeemed = (schoolSynced: boolean) => () =>
       Response.json({

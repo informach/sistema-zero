@@ -484,6 +484,37 @@ export class DrizzleLiveRepository implements LiveRepository {
     return found.flatMap((item) => (item ? [item] : []))
   }
 
+  async teacherBusy(
+    userIds: readonly string[],
+    ranges: readonly { startsAt: string; endsAt: string }[],
+    excludeCohortId: string,
+  ) {
+    if (!userIds.length || !ranges.length) return false
+    const teaches = sql.join(
+      userIds.map(
+        (userId) =>
+          sql`${liveCohorts.document}->'teacherIds' @> ${JSON.stringify([userId])}::jsonb`,
+      ),
+      sql` or `,
+    )
+    const crosses = sql.join(
+      ranges.map(
+        (range) =>
+          sql`((${liveSessions.document}->>'startsAt')::timestamptz < ${range.endsAt}::timestamptz and (${liveSessions.document}->>'endsAt')::timestamptz > ${range.startsAt}::timestamptz)`,
+      ),
+      sql` or `,
+    )
+    const [row] = await this.db
+      .select({ id: liveSessions.id })
+      .from(liveSessions)
+      .innerJoin(liveCohorts, eq(liveCohorts.id, liveSessions.cohortId))
+      .where(
+        sql`${liveCohorts.id} <> ${excludeCohortId} and ${liveCohorts.document}->>'status' in ('draft', 'open') and (${teaches}) and (${crosses})`,
+      )
+      .limit(1)
+    return Boolean(row)
+  }
+
   async transaction<T>(
     id: string,
     mutate: (aggregate: LiveCohortAggregate) => T | Promise<T>,

@@ -3,7 +3,7 @@ import { PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from '@ca
 import { formatSchoolBadgeCode, formatSchoolTicketCode } from '@sistemazero/core/institutions'
 import { toBuffer as qrToBuffer } from 'qrcode'
 import { formatLongDay } from '@/lib/escola-format'
-import { ticketSteps } from '@/lib/ticket-copy'
+import { TICKET_USE_ONCE, ticketSteps } from '@/lib/ticket-copy'
 
 /**
  * G10: o PDF dos bilhetes (4 por folha A4) e dos crachás (8 por folha), com QR, montado no próprio
@@ -160,6 +160,11 @@ export function ticketAddress(familiaUrl: string | null): { shown: string; base:
   }
 }
 
+/** A linha do prazo do bilhete: até quando vale e quando usar (revisão final, numa linha só). */
+export function ticketValidityLine(expiresAt: string): string {
+  return `Vale até ${formatLongDay(expiresAt)}. ${TICKET_USE_ONCE}`
+}
+
 /** O conteúdo do QR do bilhete: o endereço com o código depois de `#`, que não vai ao servidor. */
 export function ticketQrContent(familiaUrl: string | null, code: string): string | null {
   const address = ticketAddress(familiaUrl)
@@ -226,15 +231,7 @@ async function drawTicket(
   y -= 16
   draw(page, fonts.mono, formatSchoolTicketCode(ticket.code), x + pad, y, 20)
   y -= 13
-  draw(
-    page,
-    fonts.regular,
-    `Vale até ${formatLongDay(ticket.expiresAt)}. Use uma vez só.`,
-    x + pad,
-    y,
-    8,
-    MUTED,
-  )
+  draw(page, fonts.regular, ticketValidityLine(ticket.expiresAt), x + pad, y, 8, MUTED)
   paragraph(
     page,
     fonts.regular,

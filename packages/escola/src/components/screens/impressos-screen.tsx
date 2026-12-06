@@ -1,5 +1,5 @@
 import type { SchoolClassView } from '@sistemazero/core/institutions'
-import { ticketSteps } from '@/lib/ticket-copy'
+import { TICKET_BEFORE_TABLET, TICKET_USE_ONCE, ticketSteps } from '@/lib/ticket-copy'
 import { EmptyCard, ErrorCard, PageHead, Tip } from '../escola-ui'
 import { ImpressosForm } from './impressos-form'
 
@@ -63,6 +63,9 @@ export function ImpressosView({ data }: { data: PrintData }) {
         classId={selected?.id ?? null}
         enrollmentIds={selected ? data.enrollmentIds : []}
       />
+      <Tip tone="action" icon="check">
+        {TICKET_BEFORE_TABLET}
+      </Tip>
       <div className="escola-cols">
         <div className="escola-wide">
           <p className="escola-cap">Prévia do bilhete · folha A4, 4 por página</p>
@@ -84,7 +87,7 @@ export function ImpressosView({ data }: { data: PrintData }) {
                 <p className="escola-sm">{stepOne}</p>
                 <p className="escola-sm">{stepTwo}</p>
                 <span className="escola-code">XXXX-XXXX</span>
-                <p className="escola-xs escola-sub">Vale 30 dias. Use uma vez só.</p>
+                <p className="escola-xs escola-sub">Vale 30 dias. {TICKET_USE_ONCE}</p>
               </div>
               {ticketAddress ? (
                 <div

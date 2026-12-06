@@ -22,6 +22,8 @@ export interface BuildParentReportCommand {
   facts: readonly GuardianDashboardFacts[]
   games?: ParentReportGamesSnapshot
   kidsUrl: string
+  /** O app Família (`COMMUNITY_URL`): o link do resumo abre a família lá. */
+  familiaUrl?: string
 }
 const MAX_SUMMARY = 40000
 const PARTIAL = 'Resumo parcial: alguns detalhes não couberam neste e-mail.'
@@ -63,7 +65,11 @@ export function buildParentReportCommand(
     ),
     facts = new Map(input.facts.map((row) => [row.profileId, row])),
     bounds = parentReportWeekBounds(input.weekKey),
-    link = new URL('/pais/familia', input.kidsUrl).href
+    // A família no Família (corte da área dos pais, fase 2); sem a URL dele, o endereço antigo do
+    // Kids, que redireciona. `new URL`: só a origem da base conta.
+    link = input.familiaUrl
+      ? new URL('/minha-familia/criancas', input.familiaUrl).href
+      : new URL('/pais/familia', input.kidsUrl).href
   if (
     !children.length ||
     children.length > 100 ||

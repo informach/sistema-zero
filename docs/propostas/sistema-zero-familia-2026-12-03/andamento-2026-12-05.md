@@ -255,7 +255,20 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Pendente:** recuperação excepcional auditada de um lugar depois do início (a proposta prevê,
   com caso e autoridade).
 
-## Fase 1, item 10: cópia de projeto de casa (NÃO FEITO, decisão pendente)
+## Fase 1, item 10: cópia de projeto de casa (FEITO em 06/12/2026, ver `packages/members/CLAUDE.md`)
+
+- **Decisão dela:** dar ao Members a leitura do R2. As variáveis foram copiadas do `community` para
+  o `members` na staging, sem deploy.
+- **Feito:**
+  - a família escolhe e aceita no catálogo das oficinas;
+  - o Members lê e remonta a criação, confere o ambiente e guarda a cópia no bucket privado;
+  - a sala semeia o primeiro projeto do Estúdio da oficina a partir da cópia e mostra a origem.
+- **Pendente:**
+  - retirar as cópias quando a vaga sai ou a conta é apagada;
+  - aceitar o armazenamento selado (cenário regional);
+  - levar as variáveis para produção.
+
+### Registro anterior
 
 - **O que a proposta pede** (técnica 08): a família escolhe a criação e aceita; o Members confere
   cobertura, compatibilidade e ativos e cria a cópia privada; a construção anterior fica marcada.
@@ -341,3 +354,41 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   - devolução da turma exclusiva dentro dos 7 dias;
   - a reserva da vaga avulsa pelo segundo responsável que não é titular do perfil.
 
+
+## Fase 2 do corte da área dos pais (06/12/2026)
+
+- **CI da remota:** os 12 testes do members que reprovavam desde `1f0585101c` (Jornada única: a
+  audiência segue o sujeito) foram corrigidos nos testes, sem mudar o código (`4c0be1f177`).
+- **Camada 1 (`1865fec6a7`):** o Auth não emite mais a sessão adulta do Kids (login, código e
+  cadastro abrem a regular; `platform: 'kids'` aceito e ignorado). O Gateway recusa token com
+  `kids.parent` e claim `kids` ilegível; aluno e escola (`kids.kind 'school'`, da staging local)
+  seguem.
+- **E-mails direto para o Família (camada 2):**
+  - members: Desafio, relatório semanal, fim do acesso, lembretes do curso, renovação, bolsas;
+  - referrals: o presente Kids;
+  - funnel: boas-vindas Kids e troca de plano;
+  - helpdesk: a resposta do portal;
+  - Auth: senha e convite com `platform: 'kids'`.
+
+  Sem a URL do Família, o e-mail mantém o endereço antigo, que redireciona.
+  - **Mapa:**
+
+    | Antigo | Novo |
+    |---|---|
+    | `/login/responsavel` | `/login` ou `/minha-familia` |
+    | `/pais` | `/minha-familia` |
+    | `/pais/familia` | `/minha-familia/criancas` |
+    | `/pais/conta` | `/conta` |
+    | `/pais/conta/planos` | `/conta/compras` |
+    | `/pais/cursos/<slug>` | `/cursos/<slug>` |
+    | `/pais/ajuda/atendimento` | `/ajuda` |
+  - **Fora:**
+    - o aviso de fim da cortesia do institutions (o serviço sai na staging local da Escola);
+    - o link da página de resgate do presente no funil (página, não e-mail);
+    - a copy dos e-mails, que ainda fala em "Área dos pais".
+- **Falta (camada 3):** retirar o tipo `parent` do Core (`kids-session`, carrier `kids_parent`),
+  os ramos dos serviços (members, arquipelago-api, institutions, hub, payments, referrals),
+  member-shell (`parent-session`, `kids-bff-policy`, `proxy`, rotas `family-plans` e
+  `guardian-signup`), Gateway (`kids-access-policy`, `header-rules`) e Auth (`validateSession`,
+  `newParentKidsSession`). São uns 110 arquivos; ficam para depois da publicação da staging local da
+  Escola, para não conflitar com ela.

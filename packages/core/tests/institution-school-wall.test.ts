@@ -22,6 +22,7 @@ import {
   SCHOOL_WALL_TEXTS,
   type SchoolWallHubPost,
   sameSchoolWallSource,
+  schoolWallCursorAfter,
   schoolWallSegmentGrades,
   schoolWallState,
 } from '../src/institutions'
@@ -207,6 +208,16 @@ describe('C4: o mural da escola no core', () => {
     ).toBeNull()
     expect(parseSchoolWallAttention({ pending: 1 })).toBeNull()
     expect(parseSchoolWallReviewItem({ id: 'x' })).toBeNull()
+  })
+
+  test('revisão final: o cursor logo depois de um envio, para juntar os lotes de autores', () => {
+    expect(schoolWallCursorAfter({ createdAt: '2026-12-06T12:00:00.123456Z', id: id(1) })).toBe(
+      `2026-12-06T12:00:00.123456Z|${id(1)}`,
+    )
+    expect(schoolWallCursorAfter({ createdAt: '2026-12-06T12:00:00Z', id: id(1) })).toBeNull()
+    expect(
+      schoolWallCursorAfter({ createdAt: '2026-12-06T12:00:00.123456Z', id: 'nao-e-uuid' }),
+    ).toBeNull()
   })
 
   test('revisão do C4: o cursor do mural tem uma forma só; o torto é recusado, nunca ignorado', () => {

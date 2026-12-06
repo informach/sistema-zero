@@ -125,7 +125,11 @@ describe('turma exclusiva: a compra', () => {
 })
 
 describe('turma exclusiva: os lugares de quem comprou', () => {
-  const groups = (slots: ReturnType<typeof slot>[], started = false) => ({
+  const groups = (
+    slots: ReturnType<typeof slot>[],
+    started = false,
+    extra: Record<string, unknown> = {},
+  ) => ({
     groups: [
       {
         groupBookingId: workshopGroupQuoteView().groupBookingId,
@@ -144,6 +148,7 @@ describe('turma exclusiva: os lugares de quem comprou', () => {
         })),
         started,
         slots,
+        ...extra,
       },
     ],
   })
@@ -161,7 +166,7 @@ describe('turma exclusiva: os lugares de quem comprou', () => {
       },
       '/api/familia/live/groups': () => Response.json(groups(current)),
     })
-    render(<WorkshopGroups />)
+    render(<WorkshopGroups viewerId={viewerId} />)
     expect(await screen.findByText('Lugar 1: Lugar livre')).toBeTruthy()
     expect(screen.getByText('Lugar 2: Criança confirmada')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Gerar convite' }))
@@ -177,7 +182,7 @@ describe('turma exclusiva: os lugares de quem comprou', () => {
       '/api/familia/live/groups': () =>
         Response.json(groups([slot(SLOT_A, 'empty'), slot(SLOT_B, 'accepted')])),
     })
-    const view = render(<WorkshopGroups />)
+    const view = render(<WorkshopGroups viewerId={viewerId} />)
     fireEvent.click(await screen.findByRole('button', { name: 'Liberar o lugar' }))
     expect(screen.getByText(/o valor não é devolvido/)).toBeTruthy()
     expect(posts('/api/familia/live/groups')).toHaveLength(0)
@@ -190,10 +195,62 @@ describe('turma exclusiva: os lugares de quem comprou', () => {
       '/api/familia/live/groups': () =>
         Response.json(groups([slot(SLOT_A, 'empty'), slot(SLOT_B, 'accepted')], true)),
     })
-    render(<WorkshopGroups />)
+    render(<WorkshopGroups viewerId={viewerId} />)
     expect(await screen.findByText(/Os encontros começaram/)).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Gerar convite' }) === null).toBe(true)
     expect(screen.queryByRole('button', { name: 'Liberar o lugar' }) === null).toBe(true)
+  })
+
+  test('a desistência em até 7 dias: pede confirmação, cancela a turma e mostra a devolução', async () => {
+    let desistiu = false
+    install({
+      '/api/familia/conta/oficinas/turma/desistir': () => {
+        desistiu = true
+        return Response.json({
+          cohortId,
+          state: 'refunded',
+          withdrawnAt: '2026-11-10T09:00:00.000Z',
+          totalCents: 79_800,
+          refundedCents: 79_800,
+          note: null,
+        })
+      },
+      '/api/familia/live/groups': () =>
+        Response.json(
+          desistiu
+            ? groups([slot(SLOT_A, 'empty')], false, {
+                status: 'withdrawn',
+                withdrawUntil: null,
+                withdrawnAt: '2026-11-10T09:00:00.000Z',
+              })
+            : groups([slot(SLOT_A, 'accepted')], false, {
+                withdrawUntil: '2099-12-12T12:00:00.000Z',
+              }),
+        ),
+    })
+    render(<WorkshopGroups viewerId={viewerId} />)
+    expect(await screen.findByText(/receber o valor de volta até/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Desistir da turma' }))
+    expect(screen.getByText(/as crianças convidadas saem/)).toBeTruthy()
+    expect(posts('/api/familia/conta/oficinas/turma/desistir')).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar a desistência' }))
+    expect(
+      await screen.findByText(/o valor foi devolvido pela mesma forma de pagamento/),
+    ).toBeTruthy()
+    expect(posts('/api/familia/conta/oficinas/turma/desistir')[0]?.body).toEqual({ cohortId })
+    expect(await screen.findByText(/Você desistiu desta turma/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Desistir da turma' }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Gerar convite' }) === null).toBe(true)
+  })
+
+  test('sem prazo (passou dos 7 dias ou começou), não há botão de desistir', async () => {
+    install({
+      '/api/familia/live/groups': () =>
+        Response.json(groups([slot(SLOT_A, 'empty')], false, { withdrawUntil: null })),
+    })
+    render(<WorkshopGroups viewerId={viewerId} />)
+    expect(await screen.findByText('Lugar 1: Lugar livre')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Desistir da turma' }) === null).toBe(true)
   })
 })
 

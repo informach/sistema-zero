@@ -13,6 +13,7 @@ import {
 import {
   accountDeletionFences,
   channels,
+  generalContentSubjects,
   spaces,
   studioArtifactCleanups,
   studioPublicationEvents,
@@ -204,6 +205,98 @@ describe.skipIf(!databaseUrl)('Studio reservations in PostgreSQL', () => {
     await worker.acknowledge(events[0]!.eventId, now)
     expect(await worker.claim(new Date('1900-01-04'))).toBeNull()
   })
+  test('achados 1 e 2: a finalização do Estúdio livre grava quem publicou, uma vez', async () => {
+    const { input, candidate } = await fixture()
+    const reserved = await repository.prepareStudioPublication(input)
+    if (reserved.state !== 'reserved') throw new Error('Expected a private reservation')
+    const subject = {
+      subjectKind: 'learner_profile' as const,
+      subjectId: input.authorId,
+      creatorAccountSnapshotId: input.accountId,
+      subjectCreatedAt: '2019-12-01T00:00:00.000000Z',
+    }
+    const withSubject = { ...candidate, playId: reserved.playId, generalSubject: subject }
+    const [first, second] = await Promise.all([
+      repository.finalizeStudioPublication(reserved.reservationId, input, withSubject),
+      repository.finalizeStudioPublication(reserved.reservationId, input, {
+        ...withSubject,
+        id: randomUUID(),
+      }),
+    ])
+    expect(first.thread.id).toBe(second.thread.id)
+    const rows = await connection.db
+      .select()
+      .from(generalContentSubjects)
+      .where(eq(generalContentSubjects.targetId, first.thread.id))
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      targetKind: 'thread',
+      subjectKind: 'learner_profile',
+      subjectId: input.authorId,
+      creatorAccountSnapshotId: input.accountId,
+    })
+    await connection.db
+      .delete(generalContentSubjects)
+      .where(eq(generalContentSubjects.targetId, first.thread.id))
+  })
+
+  test('o retroativo dos adultos grava o vínculo com o MESMO hash do serviço; criança fica sem', async () => {
+    const adulto = await fixture()
+    const crianca = await fixture()
+    for (const item of [adulto, crianca]) {
+      if (item === adulto) {
+        // Publicação adulta: autor = conta (a prova que o retroativo usa).
+        item.input.accountId = item.input.authorId
+        item.input.audience = 'adult'
+        item.candidate.authorAccountId = item.input.authorId
+      }
+      const reserved = await repository.prepareStudioPublication(item.input)
+      if (reserved.state !== 'reserved') throw new Error('Expected a private reservation')
+      await repository.finalizeStudioPublication(reserved.reservationId, item.input, {
+        ...item.candidate,
+        playId: reserved.playId,
+      })
+    }
+    const sql = await Bun.file(
+      path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations/0034_general_subjects_studio_backfill.sql',
+      ),
+    ).text()
+    await connection.sql.unsafe(sql)
+    const [adultThread] = await connection.db
+      .select()
+      .from(threads)
+      .where(eq(threads.authorId, adulto.input.authorId))
+    const rows = await connection.db
+      .select()
+      .from(generalContentSubjects)
+      .where(eq(generalContentSubjects.targetId, adultThread!.id))
+    const subject = {
+      creatorAccountSnapshotId: adulto.input.authorId,
+      subjectCreatedAt: null,
+      subjectId: adulto.input.authorId,
+      subjectKind: 'adult_account',
+    }
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.subjectHash).toBe(
+      createHash('sha256').update(JSON.stringify(subject)).digest('hex'),
+    )
+    const [childThread] = await connection.db
+      .select()
+      .from(threads)
+      .where(eq(threads.authorId, crianca.input.authorId))
+    expect(
+      await connection.db
+        .select()
+        .from(generalContentSubjects)
+        .where(eq(generalContentSubjects.targetId, childThread!.id)),
+    ).toHaveLength(0)
+    await connection.db
+      .delete(generalContentSubjects)
+      .where(eq(generalContentSubjects.targetId, adultThread!.id))
+  })
+
   test('notification insert failure rolls back thread, reservation phase and delivery atomically', async () => {
     const { input, candidate } = await fixture()
     const reserved = await repository.prepareStudioPublication(input)

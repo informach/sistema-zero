@@ -136,6 +136,10 @@ import {
   type SchoolWallSourceRoutesDeps,
   schoolWallSourceRoutes,
 } from './routes/school-wall-source.routes'
+import {
+  type SchoolWorkshopsRoutesDeps,
+  schoolWorkshopsRoutes,
+} from './routes/school-workshops.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
 import { studioAiUsageRoutes } from './routes/studio-ai-usage.routes'
 import { studioBuilderRoutes } from './routes/studio-builder.routes'
@@ -223,6 +227,8 @@ export interface HttpDeps {
    * para o serviço das escolas. Sem ele, as rotas respondem 424 (com as mesmas guardas).
    */
   schoolContent?: SchoolContentRoutesDeps
+  /** Oficinas da escola E-5: a turma do live materializada da agenda da escola. */
+  schoolWorkshops?: SchoolWorkshopsRoutesDeps
   /**
    * Sistema Zero Escola, lote E6: as vagas e as licenças que o serviço das escolas grava, e a aula
    * da Jornada no tablet da escola. Sem eles, as rotas respondem 424 (com as mesmas guardas).
@@ -548,6 +554,9 @@ export function createServer(deps: HttpDeps) {
     ),
   )
   app.use(schoolContentRoutes(deps.schoolContent ?? { internalToken: deps.admin.internalToken }))
+  app.use(
+    schoolWorkshopsRoutes(deps.schoolWorkshops ?? { internalToken: deps.admin.internalToken }),
+  )
   app.use(schoolAccessRoutes(deps.schoolAccess ?? { internalToken: deps.admin.internalToken }))
   app.use(schoolStudentRoutes(deps.schoolStudent ?? { internalToken: deps.admin.internalToken }))
   app.use(
@@ -659,6 +668,8 @@ export function createServer(deps: HttpDeps) {
       ? liveWorkspaceRoutes({
           workspace: deps.liveWorkspace,
           runtime: deps.liveRuntime,
+          // E-7: a educadora do app Escola ajuda pela conferência da delegação de agora.
+          ...(deps.live ? { live: deps.live.live } : {}),
           internalToken: deps.env.INTERNAL_API_TOKEN,
           requireAdminEnabled: deps.env.REQUIRE_ADMIN,
         })

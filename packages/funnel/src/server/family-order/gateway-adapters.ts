@@ -21,7 +21,11 @@ import {
   familyOfferSlug,
   StandaloneCoursePurchasesResponseSchema,
 } from '@sistemazero/core/family-commerce'
-import { LiveGroupHoldViewSchema, LiveSeatHoldViewSchema } from '@sistemazero/core/live'
+import {
+  LiveGroupHoldViewSchema,
+  LiveGroupWithdrawalResultSchema,
+  LiveSeatHoldViewSchema,
+} from '@sistemazero/core/live'
 import { sha256Hex } from '@sistemazero/core/security'
 import { z } from 'zod'
 
@@ -49,6 +53,7 @@ import {
   type PaymentsPort,
   type PixCharges,
   type RecurringAmounts,
+  type WorkshopGroupWithdrawals,
   type WorkshopHolds,
 } from './ports'
 
@@ -236,6 +241,21 @@ export function gatewayWorkshopHolds(gateway: GatewayClient): WorkshopHolds {
     holdGroup: (input) => group('/members/internal/commerce/workshop-groups', input),
     releaseGroup: (cohortId, operationId) =>
       group(`/members/internal/commerce/workshop-groups/${cohortId}/release`, { operationId }),
+  }
+}
+
+/** A desistência da turma exclusiva no Members (o 404 é a turma que não existe mais). */
+export function gatewayWorkshopGroupWithdrawals(gateway: GatewayClient): WorkshopGroupWithdrawals {
+  return {
+    async withdraw(cohortId, command) {
+      const result = await gateway.postSigned(
+        `/members/internal/commerce/workshop-groups/${cohortId}/withdraw`,
+        command,
+      )
+      if (result.status === 404)
+        return { kind: 'refused', reason: 'A turma desta compra não foi encontrada.' }
+      return read('members', result, LiveGroupWithdrawalResultSchema)
+    },
   }
 }
 

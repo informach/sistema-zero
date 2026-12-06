@@ -1,5 +1,71 @@
 # CLAUDE.md — @sistemazero/members
 
+## A turma da oficina da escola no live (06/12/2026, oficinas da escola E-5)
+
+`LiveService.materializeSchoolWorkshop` / `cancelSchoolWorkshop` (rotas
+`POST /members/internal/school-workshops/materialize|cancel`, só o consumidor `institutions`,
+`school-workshops.routes.ts`). A agenda da escola vira UMA turma com `owner.kind = 'institution'`
+(Core `live/school-workshop.ts`), id derivado da escola e da primeira agenda da cadeia
+(`domain/live/school-workshop-cohort-id.ts`, sha256 → uuid v8): repetir devolve a mesma turma;
+versão maior da agenda refaz as datas, quem conduz e os alunos da MESMA turma, antes do primeiro
+encontro (os ids dos encontros e o plano fixado ficam; as concessões acompanham as datas); versão
+menor é recusada. Recusa (sempre 200 `refused`, sem dizer qual evento): quem conduz ocupado num
+encontro que cruza o horário em outra turma em rascunho ou aberta de QUALQUER dono
+(`LiveRepository.teacherBusy`), curso fora do ar, aulas fora da ordem publicada. Quem conduz entra em
+`teacherIds` com `educatorScopes` (rótulo, ações, vigência até o fim do acesso do último encontro).
+Os alunos: só quem tem a vaga da escola agora (`schoolSeats.seatInstitutions`, o
+`schoolAccessRepository`) vira vaga `source: 'institution'` com `accountId` = a escola; quem não tem
+volta em `excluded`. Formatos: presencial e sala de aula online até 40, grupo guiado online até 8
+(`LIVE_SCHOOL_WORKSHOP_CAPACITY`). Sem migration (documento da turma).
+
+**E-6, a condução (06/12/2026):**
+- *Quem conduz pelo app Escola:* `resolveLiveActor` leva `schoolStaffInstitutionIds` só da sessão
+  do app Escola da conta adulta com vínculo de equipe (sem suporte nem Kids). Nas rotas da sala
+  (`/members/live/sessions/:id[...]`), `qualifySchoolEducator` faz dela educadora SÓ na turma da
+  escola do vínculo, com o escopo vigente e a delegação de agora confirmada pelo serviço das escolas
+  (`schoolAuthority`, `POST /institutions/internal/school-workshops/authority`, guardada 5 s;
+  indisponível = não). Conduzir pede `conduct`; entrar, acompanhar, pedir e conversar, `conduct` ou
+  `assist`; a gravação, `review_recording`. A leitura vem antes de qualquer trava.
+- *A vaga da escola na sala:* `contextFor` casa a vaga `institution` pelo perfil autenticado (o
+  crachá não tem conta; a conta da vaga é a escola).
+- *Sala de aula online (`classroom`):* câmera dos alunos trancada na entrada e `unlock-camera`
+  recusado; `speaking-mode: open` recusado; `grant-turn` tira a vez de quem falava e dá
+  `turnUntil` (`LIVE_CLASSROOM_TURN_MS`, 2 min). A vez vencida não publica áudio
+  (`liveTurnActive` em `toMediaAccess`) e sai no próximo heartbeat da professora, com
+  `onPermissionsChanged` (a revogação no SFU).
+**E-7, projetos e ajuda pelo contexto (06/12/2026):**
+- *O projeto é da escola e da turma:* `liveProjectKey(curso, bloco, turma)` prefixa
+  `school:<escola>:cohort:<turma>:` na turma com dono `institution`. A mesma criança no mesmo curso
+  tem projetos separados em casa, na oficina oficial e em cada escola; as turmas oficiais seguem com
+  a chave de antes (nada migra).
+- *A ajuda da educadora do app Escola:* `POST /members/live/school/workspaces/:id/{assistance,
+  cancel-assistance,attach,cursor,return}?sessionId=` (passam pelo curinga `/members/live/*` da
+  borda), com `qualifySchoolEducator(['assist'])` a cada pedido; sem a delegação ou sem o encontro,
+  nada chega ao serviço. O serviço do workspace segue o mesmo (escopo `assist` da turma). A ajuda que
+  a criança pede vai a quem está na turma (`teacherIds`), como nas oficinas oficiais.
+- ⚠️ Ainda não: a ajuda visível ao responsável na turma da escola.
+
+**E-10, a carga de 40 (06/12/2026):** `tests/unit/live-school-classroom-load.test.ts` prova no serviço
+a sala de aula online com 40 alunos: entram juntos, a professora vê os 40, cada aluno só a si, a
+primeira rodada de batimentos grava a ocorrência 40 vezes e as seguintes só a presença (nenhuma
+releitura da turma). ⚠️ Não é a medição de 40 conexões reais (rede da escola, SFU, aparelhos,
+salvamentos simultâneos no workspace): essa fica para a homologação, com tablet físico e sala real.
+
+Testes:
+`tests/unit/live-school-workshop.test.ts`, `tests/integration/school-workshops-routes.test.ts` e o
+caso E-5 de `tests/db/live-seat-hold.test.ts`.
+
+## O trabalho da escola do perfil provisório (06/12/2026, revisão final da Escola)
+
+`POST /members/internal/kids-journey/school-provisional-work` (`kids-profile-admission.routes.ts`, a
+credencial da admissão do Auth, sem contexto humano; contrato `SchoolProvisionalWorkRequestSchema`
+no core) responde se o perfil provisório já tem trabalho da escola
+(`DrizzleSchoolProvisionalWorkReader`): o registro canônico do perfil (a admissão do crachá vem antes
+de toda escrita canônica, e o mural exige o objeto canônico da aula) ou a tentativa da Biblioteca
+Escolar (`institution_assignment`). O Auth recusa ligar o perfil da família quando há trabalho. ⚠️
+Escrita nova do crachá fora da admissão precisa entrar nesse leitor. Provas:
+`tests/unit/kids-profile-admission.test.ts` e `tests/db/school-provisional-work.test.ts`.
+
 ## O aceite conjunto da Escola (06/12/2026, lote C5)
 
 `tests/db/school-acceptance.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`, banco novo) encadeia num
@@ -302,6 +368,46 @@ Detalhe em `docs/implantacao/escola/README.md` (seção E4). Duas leituras só d
   possíveis (o presencial só com a matriz de qualificação no tablet). Só leitura, sem migration.
   Teste: `tests/integration/school-workshop-content.test.ts`.
 
+## Projeto de casa na oficina (proposta Família, Etapa 4, item 10, 06/12/2026)
+
+- **O que é:** o responsável traz um projeto do Estúdio da criança para a oficina.
+  - A tela é `LiveHomeCopies`, no member-shell, no catálogo da família.
+  - As rotas são `GET` e `POST /members/parents/live/enrollments/:id/home-copy`.
+  - O serviço é `application/live/live-home-copy.service.ts`.
+- **Regras:**
+  - só o responsável com a sessão atual e a guarda da criança (`LiveParentAuthority`), numa vaga
+    ativa de oficina Kids;
+  - o projeto vai para o PRIMEIRO bloco Estúdio na ordem dos encontros (onde a cadeia começa);
+  - projeto já começado na sala (revisão maior que zero) não é trocado;
+  - o aceite leva `LIVE_HOME_COPY_TERMS_VERSION`.
+- **Leitura:**
+  - `DrizzleLiveHomeCreationIndex` lê o índice da criança: o canônico `learning_creations` manda, e
+    o antigo `creations` vale para o item que não passou;
+  - `R2LiveHomeProjectStorage` usa o `Bun.S3Client` e lê o arquivo principal e as partes no bucket
+    UGC (gzip);
+  - `assembleStudioHomeProject`, no core, remonta o `sz-studio-parts` v1 conferindo o hash de cada
+    parte;
+  - o SELADO (cenário regional, v2) é recusado e nem aparece na lista.
+- **Conferência e cópia:**
+  - o ambiente é conferido contra o bloco com `studioProjectContinuityIssue`;
+  - a cópia vai para o bucket PRIVADO, em `live-home-copies/v1/<vaga>/<bloco>/<sha>.json`;
+  - o registro fica em `LiveEnrollment.homeCopies`, no `document` da vaga, sem migration.
+- **Na sala:** `LiveWorkspaceService.openForBlock` semeia o projeto NOVO a partir da cópia.
+  - Antes, confere o hash, o ambiente e `validateLiveSnapshot`. Qualquer falha cai na semente do
+    bloco.
+  - A resposta leva `homeCopy`, com nome e data. O educador vê só isso e nunca lista as criações
+    de casa.
+- **Variáveis:** `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_UGC_BUCKET` e
+  `R2_PRIVATE_BUCKET`, a mesma credencial do `community`. Sem as cinco, a porta responde
+  indisponível.
+  - Estão na staging desde 06/12. Produção recebe na promoção.
+- **Pendente:**
+  - a retirada das cópias quando a vaga sai ou a conta é apagada (o Members ainda não entra na
+    fila de retirada do R2);
+  - a cópia antiga fica quando a família troca de projeto antes de a criança começar;
+  - "partida, nova contribuição e fechamento exigem evidência própria" vale pela régua de sempre
+    (o que conta é a revisão escrita na sala), sem marcação extra.
+
 ## Gravação do encontro online: política e autorização por assento (proposta Família, Etapa 4, 05/12/2026)
 
 Decisão preservada 14 da proposta. Sem migration: a política mora no `document` da turma
@@ -535,6 +641,15 @@ não cota `workshop_participation`. Régua no Core (`live/workshop-sale.ts`). Se
   Core `live-workshop-sale.test.ts`.
 
 ## Turma exclusiva com convidados de outras famílias (proposta Família, Etapa 4, 05/12/2026)
+
+**Desistência no prazo (06/12/2026, CDC art. 49, decisão da direção):** `withdrawGroupBooking`
+(`POST /members/internal/commerce/workshop-groups/:cohortId/withdraw`, só o funil) libera a turma
+inteira em até 7 dias do pagamento e antes do primeiro encontro (régua `liveGroupWithdrawalIssue`
+no Core): todos os lugares se esvaziam (`emptyGroupSlot`: convite, vaga, acesso e sala), o grupo
+vira `withdrawn` com a marca `withdrawal`, a turma volta à venda e `onPermissionsChanged` roda em
+cada encontro. Repetir devolve o mesmo resultado; outra compra, prazo vencido ou turma começada
+respondem `refused` com a frase (sempre 200). A devolução do dinheiro é do funil. `groupsOfBuyer`
+traz `withdrawUntil` (o prazo, ou `null`) e lista também as turmas desistidas.
 
 Decisão preservada 9; proposta técnica 08. Régua no Core (`live/group-booking.ts`); o segredo do
 convite e o hash ficam no members (`domain/live/group-invitation.ts`, `node:crypto` não entra no

@@ -13,6 +13,11 @@ provas da sessão. Detalhes: `docs/implantacao/escola/README.md`, seção C5.
 
 ## O mural da escola no tablet (06/12/2026, lote C4)
 
+Revisão final: o K3 diz "Os colegas da escola só veem o jogo depois que você mandar para o mural da
+escola e a professora aprovar." só quando a aula tem um jogo que vai ao mural
+(`lib/school-wall-lesson.ts`, `schoolLessonSendsToWall`, a régua do botão do bloco do Estúdio: vitrine
+ligada, blocos ou JavaScript, perfil da escola). Prova: `school-activity` e `school-wall-lesson`.
+
 K5 (`components/escola/school-mural-view.tsx`): Todos, Minha turma e Meus, jogar (o projeto do BFF,
 pela régua do host) e tirar o envio. Revisão do C4: "Ver mais" com o cursor (a página vazia com
 cursor nunca mostra "Ainda não há jogos"), cada pedido com o seu número (a resposta velha de lista

@@ -4,6 +4,7 @@ import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-pl
 import type { LiveEducatorScope } from './educator-scope'
 import type { LiveEnrollmentEvidence } from './evidence'
 import type { LiveGroupBooking } from './group-booking'
+import type { LiveHomeCopyRecord } from './home-copy'
 import type {
   LiveRecordingConsent,
   LiveRecordingGate,
@@ -11,6 +12,7 @@ import type {
 } from './recording-policy'
 import type { LiveRecordingPurge } from './recording-purge'
 import type { LiveSaveState } from './save-state'
+import type { LiveCohortOwner } from './school-workshop'
 import type { LiveSeatHold, LiveSeatPurchase } from './seat-hold'
 import type { LiveCohortSale } from './workshop-sale'
 
@@ -126,6 +128,11 @@ export interface LiveCohort {
   sale?: LiveCohortSale | null
   /** A turma comprada inteira por um grupo (`group-booking.ts`). */
   group?: LiveGroupBooking | null
+  /**
+   * Quem é dono da turma (`school-workshop.ts`). Ausente = a equipe do Sistema Zero; `institution` =
+   * a oficina de uma escola, materializada da agenda dela. Nunca concede autoria do curso.
+   */
+  owner?: LiveCohortOwner | null
   status: 'draft' | 'open' | 'closed' | 'archived'
   createdAt: string
   /** O curso ao vivo da turma. Ausente só em turma antiga do roteiro (`programId`). */
@@ -172,8 +179,11 @@ export interface LiveEnrollment {
    * `released` = reserva que venceu ou foi desfeita; `revoked` = retirada pela equipe.
    */
   status: 'active' | 'revoked' | 'held' | 'released'
-  /** `group` = convidada da turma exclusiva (aceitou o convite de um slot). */
-  source: 'manual' | 'purchase' | 'group'
+  /**
+   * `group` = convidada da turma exclusiva (aceitou o convite de um slot); `institution` = aluna da
+   * turma da escola com a vaga da escola (a conta é a escola: `accountId` = id da escola).
+   */
+  source: 'manual' | 'purchase' | 'group' | 'institution'
   /** O slot da turma exclusiva desta vaga. */
   groupSlotId?: string | null
   createdAt: string
@@ -183,6 +193,8 @@ export interface LiveEnrollment {
   purchase?: LiveSeatPurchase | null
   /** A decisão da família sobre a gravação. Ausente = ainda não decidiu (não grava). */
   recordingConsent?: LiveRecordingConsent | null
+  /** Projetos de casa que a família trouxe para a oficina, um por projeto do bloco (`home-copy.ts`). */
+  homeCopies?: LiveHomeCopyRecord[]
 }
 export interface LiveParticipation {
   learnerId: string
@@ -201,6 +213,11 @@ export interface LiveParticipation {
   parentVoiceOff?: boolean
   cameraLocked: boolean
   turnGranted: boolean
+  /**
+   * Oficinas da escola E-6, sala de aula online: até quando vale a vez de falar (uma pessoa por
+   * vez, com prazo). Ausente = sem prazo (as outras turmas).
+   */
+  turnUntil?: string | null
   muteEpoch: number
   activity?: LiveActivityReport & { reportedAt: string }
 }

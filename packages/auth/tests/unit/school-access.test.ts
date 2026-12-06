@@ -15,8 +15,10 @@ import type {
 } from '../../src/domain/ports/school-access-repository.port'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import {
+  SchoolAccessUnavailableError,
   SchoolBadgeInvalidError,
   SchoolDeviceRequiredError,
+  SchoolProvisionalHasWorkError,
   SchoolTicketInvalidError,
   SchoolTicketLockedError,
   SchoolTicketUsedError,
@@ -164,6 +166,7 @@ describe('SchoolAccessService sem banco (E5)', () => {
         request: GuardianAuthorizationRequest,
         now: Date,
       ) => Promise<GuardianAuthorizationDecision>
+      provisionalWork?: (profileId: string) => Promise<boolean>
     } = {},
   ) {
     const calls: string[] = []
@@ -190,6 +193,12 @@ describe('SchoolAccessService sem banco (E5)', () => {
         authorize: async (request, now) => {
           if (!options.authorize) throw new Error('não deveria autorizar')
           return options.authorize(request, now)
+        },
+      },
+      provisionalWork: {
+        hasWork: async (profileId) => {
+          if (!options.provisionalWork) throw new Error('não deveria perguntar o trabalho')
+          return options.provisionalWork(profileId)
         },
       },
       clock: options.clock,
@@ -461,5 +470,72 @@ describe('SchoolAccessService sem banco (E5)', () => {
       await service.redeemTicket(claims, { ...base, mode: 'link_existing', profileId: target }),
     ).toEqual({ mode: 'link_existing', profileId: target, replay: false })
     expect(inputs[1]?.authorizationCurrent?.()).toBe(true)
+  })
+
+  test('revisão final: o provisório com trabalho da escola não é ligado ao perfil da família', async () => {
+    const provisional = randomUUID()
+    const inputs: SchoolTicketRedeemInput[] = []
+    const asked: string[] = []
+    let hasWork: boolean | Error = true
+    // O repositório falso faz o que o SQL faz: pergunta o trabalho do provisório só no ligar.
+    const redeemTicket = async (input: SchoolTicketRedeemInput) => {
+      inputs.push(input)
+      if (input.mode === 'link_existing') {
+        if (!input.provisionalHasWork) return { outcome: 'link_unavailable' as const }
+        if (await input.provisionalHasWork(provisional))
+          return { outcome: 'provisional_has_work' as const }
+      }
+      return {
+        outcome: 'redeemed' as const,
+        mode: input.mode,
+        profileId: input.targetProfileId ?? provisional,
+        institutionId: randomUUID(),
+        registrationId: randomUUID(),
+        replay: false,
+      }
+    }
+    const { service } = stub(
+      { redeemTicket },
+      {
+        recent: true,
+        authorize: async (request, now) => ({
+          actor: request.actor,
+          profileId: request.profileId,
+          permission: request.permission,
+          allowed: true,
+          authorizationVersion: 1,
+          validUntil: new Date(now.getTime() + 1500).toISOString(),
+        }),
+        provisionalWork: async (profileId) => {
+          asked.push(profileId)
+          if (hasWork instanceof Error) throw hasWork
+          return hasWork
+        },
+      },
+    )
+    const claims = adult({ app: 'familia' })
+    const base = { code: 'K7QM-4P2X', birthDate: '2016-03-14' }
+    const target = randomUUID()
+    const link = () =>
+      service.redeemTicket(claims, { ...base, mode: 'link_existing', profileId: target })
+    const refused = await failure(link())
+    expect(refused).toBeInstanceOf(SchoolProvisionalHasWorkError)
+    expect((refused as SchoolProvisionalHasWorkError).code).toBe('SCHOOL_PROVISIONAL_HAS_WORK')
+    expect(asked).toEqual([provisional])
+    // O Members fora do ar nunca vira "sem trabalho": recusa com a frase de tentar de novo.
+    hasWork = new Error('members fora do ar')
+    expect(await failure(link())).toBeInstanceOf(SchoolAccessUnavailableError)
+    // Sem trabalho, ligar segue como antes.
+    hasWork = false
+    expect(await link()).toEqual({ mode: 'link_existing', profileId: target, replay: false })
+    // Assumir o provisório não pergunta nada: o trabalho segue com ele.
+    asked.length = 0
+    expect(await service.redeemTicket(claims, { ...base, mode: 'take_provisional' })).toEqual({
+      mode: 'take_provisional',
+      profileId: provisional,
+      replay: false,
+    })
+    expect(inputs.at(-1)?.provisionalHasWork).toBeNull()
+    expect(asked).toEqual([])
   })
 })

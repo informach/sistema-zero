@@ -12,7 +12,7 @@ const otherSecret = 'test-only-unrelated-hmac-secret'
 
 test('configuração comercial recusa segredo curto, vazio e reutilizado, sem fallback', () => {
   // Seis rotas da entrega comercial, a reserva da vaga e a da turma exclusiva (duas cada).
-  expect(familyOrderGatewayRoutes().filter((route) => route.service === 'members')).toHaveLength(10)
+  expect(familyOrderGatewayRoutes().filter((route) => route.service === 'members')).toHaveLength(11)
   for (const deliveryToken of ['', 'short', ' '.repeat(40), general]) {
     expect(() =>
       familyOrderGatewayRoutes({ deliveryToken, membersInternalToken: general }),

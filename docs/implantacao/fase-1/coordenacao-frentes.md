@@ -3328,3 +3328,25 @@ pela coordenação. Outras frentes continuam trabalhando nessa branch separadame
 - **E-3 (escolha do conteúdo), em `f62ad0538b`:** migrations Institutions `0028_e3_workshop_offerings`
   (gerada) e `0029_e3_workshop_offerings_rls` (custom). Rotas internas novas no Members, só do HMAC
   `institutions`: `GET /members/internal/school-content/workshop-courses[/:courseId]`.
+- **E-4 (agenda com reserva), em `c21a98a229`:** migrations Institutions `0030_e4_workshop_offerings_institution`
+  (índice único, gerado à parte porque no mesmo arquivo a FK vinha antes do índice),
+  `0031_e4_workshop_schedules` (gerada) e `0032_e4_workshop_schedules_rls` (custom).
+- **E-5 (turma do live da escola), em `89536363c1`:** migrations Institutions
+  `0033_e5_schedule_materialization` (gerada) e `0034_e5_schedule_materialization_rls` (custom).
+  Members sem migration (o dono mora no documento da turma). Rotas internas novas no Members, só do
+  HMAC `institutions`: `POST /members/internal/school-workshops/materialize|cancel`.
+- **E-6 a E-10 (06/12/2026), até `1b416402a7` e o teste de carga:** sem migration nova. Members:
+  quem conduz pelo app Escola (delegação conferida no Institutions, 5 s), a vaga da escola pelo
+  perfil, a sala de aula online (câmera trancada, vez com prazo), o projeto por escola e turma e a
+  ajuda por `/members/live/school/workspaces`. member-shell: o escopo `school` da sala. Escola: a
+  área Oficinas e a sala de quem conduz. Gravação nas turmas da escola: desligada até a decisão de
+  quem autoriza (a família, recomendada, ou a escola).
+
+## Hub, achados 1 e 2 (06/12/2026, frente Família final, origin/staging)
+
+- O Estúdio livre e a oficina gravam quem publicou (`general_content_subjects`, na transação do
+  tópico); o autor do jogo escondido volta a pedir revisão. Detalhe no `packages/hub/CLAUDE.md`.
+- **Migration Hub `0034_general_subjects_studio_backfill` (custom, só dados): COLIDE em número com
+  as Hub 0034 e 0035 `school_hub_origin` da Escola na staging local** (renumeradas na junção de
+  06/12). Vale quem publicou primeiro: na próxima junção, as da Escola passam a 0035 e 0036, com o
+  `when` acima do maior remoto, como na junção anterior.

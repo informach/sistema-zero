@@ -26,6 +26,7 @@ describe('menu lateral do Escola', () => {
       { name: 'Turmas', href: '/turmas' },
       { name: 'Alunos e famílias', href: '/alunos' },
       { name: 'Atividades', href: '/atividades' },
+      { name: 'Oficinas', href: '/oficinas' },
       { name: 'Jornada', href: '/jornada' },
       { name: 'Formação', href: '/formacao' },
       { name: 'Equipe', href: '/equipe' },
@@ -57,7 +58,7 @@ describe('menu lateral do Escola', () => {
     )
   })
 
-  test('o professor vê só Turmas, Atividades, Jornada e Formação, sem o grupo UNIDADE', () => {
+  test('o professor vê só Turmas, Atividades, Oficinas, Jornada e Formação, sem o grupo UNIDADE', () => {
     const { container } = render(
       <EscolaSidebarView
         staffRole="professor"
@@ -69,6 +70,7 @@ describe('menu lateral do Escola', () => {
     expect(menuOf(container)).toEqual([
       { name: 'Turmas', href: '/turmas' },
       { name: 'Atividades', href: '/atividades' },
+      { name: 'Oficinas', href: '/oficinas' },
       { name: 'Jornada', href: '/jornada' },
       { name: 'Formação', href: '/formacao' },
     ])
@@ -97,7 +99,7 @@ describe('menu lateral do Escola', () => {
     const { container } = render(
       <EscolaSidebarView staffRole="gestao" pathname="/ajuda" personName="  " unit={null} />,
     )
-    expect(menuOf(container).length).toBe(10)
+    expect(menuOf(container).length).toBe(11)
     expect(container.textContent?.includes('Escola Ipê Amarelo')).toBe(false)
     expect(container.textContent?.includes('Sua conta')).toBe(true)
     const help = screen.getByRole('navigation', { name: 'Ajuda' })

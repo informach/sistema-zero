@@ -182,6 +182,13 @@ describe('A2: G10, G11 e G12 na tela', () => {
     )
     expect(bilhete).toContain('2. Digite o código e a data de nascimento do aluno.')
     expect(screen.queryByRole('img', { name: 'Lugar do código QR do bilhete' }) === null).toBe(true)
+    // Revisão final: o bilhete vai para casa antes da primeira aula no tablet (a tela e o papel).
+    expect(bilhete).toContain('Use uma vez só, de preferência antes da primeira aula no tablet.')
+    expect(
+      screen.getByText(
+        'Entregue os bilhetes às famílias antes da primeira aula no tablet. Assim, a família que já tem um perfil do aluno em casa pode ligar esse perfil sem perder nada.',
+      ),
+    ).toBeTruthy()
     cleanup()
     render(
       <ImpressosView

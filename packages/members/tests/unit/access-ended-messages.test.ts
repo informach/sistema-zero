@@ -329,7 +329,7 @@ describe('SendAccessEndedMessagesService', () => {
         curso: 'Cadê Todo Mundo?',
         dias: '8 dias',
         data: '28/10/2026',
-        link: 'https://kids.test/login/responsavel',
+        link: 'https://app.test/minha-familia',
       },
     })
     expect(messaging.sent[1]).toMatchObject({

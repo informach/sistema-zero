@@ -14,7 +14,7 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import { createFunnelRepo } from '../../src/db/repo'
 import * as schema from '../../src/db/schema'
-import { componentAcceptances, familyOrders } from '../../src/db/schema'
+import { componentAcceptances, familyOrders, workshopWithdrawals } from '../../src/db/schema'
 import { createFamilyOrderService } from '../../src/server/checkout-components'
 import { createAccountSubscribe } from '../../src/server/family-order/account-subscribe'
 import { createCourseCreditAuthorizationStore } from '../../src/server/family-order/course-credit-authorization-store'
@@ -23,6 +23,8 @@ import {
   FamilyOrderValidationError,
 } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
+import { createWorkshopWithdrawals } from '../../src/server/family-order/workshop-withdrawal'
+import { createWorkshopWithdrawalStore } from '../../src/server/family-order/workshop-withdrawal-store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 import {
@@ -388,5 +390,68 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
       ],
       profileCapacity: 6,
     })
+    // A desistência no prazo: a compra é achada pelo pedido gravado; o Members libera; o Payments
+    // devolve o pagamento confirmado com a chave da operação. Repetir não devolve de novo.
+    const store = createWorkshopWithdrawalStore(db)
+    const compra = await store.groupPurchase(ctx.accountId, ctx.cohortId)
+    expect(compra).toMatchObject({
+      orderId: view.orderId,
+      groupBookingId: quote.groupBookingId,
+      funded: true,
+    })
+    expect(await store.groupPurchase(randomUUID(), ctx.cohortId)).toBeNull()
+    const devolvidos: { paymentId: string; key: string; amountCents: number }[] = []
+    const withdrawals = createWorkshopWithdrawals({
+      store,
+      members: {
+        withdraw: async (_cohortId, command) => ({
+          kind: 'withdrawn',
+          groupBookingId: command.groupBookingId,
+          withdrawnAt: '2026-12-06T10:00:00.000Z',
+        }),
+      },
+      refunds: {
+        async request(command) {
+          devolvidos.push(command)
+          return {
+            refund: {
+              id: randomUUID(),
+              paymentId: command.paymentId,
+              key: command.key,
+              amountCents: command.amountCents,
+              state: 'succeeded',
+              providerStatus: 'REFUNDED',
+              requestedAt: '2026-12-06T10:00:00.000Z',
+              completedAt: '2026-12-06T10:00:01.000Z',
+            },
+            refundedCents: command.amountCents,
+          }
+        },
+      },
+      clock: () => new Date('2026-12-06T10:00:00.000Z'),
+      enabled: true,
+    })
+    const pedido = { cohortId: ctx.cohortId }
+    const desistir = async () =>
+      withdrawals.withdrawForAccount(
+        ctx.accountId,
+        pedido,
+        await syntheticFamilyAccountAuthority(
+          'workshop-group-withdraw',
+          ctx.accountId,
+          pedido,
+          () => new Date('2026-12-06T10:00:00.000Z'),
+        ),
+      )
+    expect(await desistir()).toMatchObject({
+      state: 'refunded',
+      totalCents: 79800,
+      refundedCents: 79800,
+    })
+    expect(devolvidos.map((item) => item.amountCents)).toEqual([79800])
+    expect((await desistir()).state).toBe('refunded')
+    expect(devolvidos).toHaveLength(1)
+    const [gravada] = await db.select().from(workshopWithdrawals)
+    expect(gravada).toMatchObject({ state: 'refunded', orderId: view.orderId, leaseUntil: null })
   }, 60_000)
 })

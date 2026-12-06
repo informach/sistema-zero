@@ -1046,7 +1046,13 @@ export class RedeemScholarshipService {
                 : { indicador: publicGiftSourceName(source) }),
               ...giftVariables,
               // Conta nova: primeiro acesso de sempre (definir a senha), até no curso para pais.
-              link: giftWelcomeLink(redemption.audience, appUrl, token),
+              link: giftWelcomeLink(
+                redemption.audience,
+                appUrl,
+                token,
+                null,
+                this.opts.communityUrl,
+              ),
             },
           },
           idempotencyKey,
@@ -1081,7 +1087,13 @@ export class RedeemScholarshipService {
                 : { indicador: publicGiftSourceName(source) }),
               ...giftVariables,
               // Curso para pais: direto na página do curso na área dos pais.
-              link: giftWelcomeLink(redemption.audience, appUrl, null, parentsCourseSlug),
+              link: giftWelcomeLink(
+                redemption.audience,
+                appUrl,
+                null,
+                parentsCourseSlug,
+                this.opts.communityUrl,
+              ),
             },
           },
           idempotencyKey,

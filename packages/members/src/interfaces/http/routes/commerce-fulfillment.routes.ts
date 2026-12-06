@@ -12,6 +12,7 @@ import { UnauthorizedError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   LiveGroupHoldCommandSchema,
+  LiveGroupWithdrawalCommandSchema,
   LiveSeatHoldCommandSchema,
   LiveSeatHoldReleaseCommandSchema,
 } from '@sistemazero/core/live'
@@ -38,7 +39,7 @@ export function commerceFulfillmentRoutes(deps: {
   /** Reserva da vaga de oficina durante a compra (Etapa 4). */
   workshopHolds?: Pick<
     LiveService,
-    'holdSeat' | 'releaseSeatHold' | 'holdGroup' | 'releaseGroupHold'
+    'holdSeat' | 'releaseSeatHold' | 'holdGroup' | 'releaseGroupHold' | 'withdrawGroupBooking'
   >
 }) {
   return (
@@ -109,6 +110,18 @@ export function commerceFulfillmentRoutes(deps: {
         },
         {
           body: LiveSeatHoldReleaseCommandSchema,
+          params: z.strictObject({ cohortId: IdentityUuidSchema }),
+        },
+      )
+      // A desistência da turma exclusiva no prazo (CDC, art. 49): o funil pede antes de devolver.
+      .post(
+        '/workshop-groups/:cohortId/withdraw',
+        ({ body, params }) => {
+          if (!deps.workshopHolds) throw new LiveUnavailableError('Oficinas indisponíveis agora.')
+          return deps.workshopHolds.withdrawGroupBooking(params.cohortId, body)
+        },
+        {
+          body: LiveGroupWithdrawalCommandSchema,
           params: z.strictObject({ cohortId: IdentityUuidSchema }),
         },
       )

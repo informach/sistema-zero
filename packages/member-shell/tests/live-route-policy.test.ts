@@ -24,6 +24,13 @@ describe('live BFF allowlist', () => {
       `/members/parents/live/enrollments/${id}/recording-consent`,
     )
     expect(liveUpstreamPath('parent', 'GET', ['enrollments', id, 'recording-consent'])).toBeNull()
+    // Item 10: o projeto de casa, só pelo responsável (lista e aceite).
+    for (const method of ['GET', 'POST'] as const)
+      expect(liveUpstreamPath('parent', method, ['enrollments', id, 'home-copy'])).toBe(
+        `/members/parents/live/enrollments/${id}/home-copy`,
+      )
+    expect(liveUpstreamPath('learner', 'GET', ['enrollments', id, 'home-copy'])).toBeNull()
+    expect(liveUpstreamPath('teacher', 'GET', ['enrollments', id, 'home-copy'])).toBeNull()
     expect(liveUpstreamPath('learner', 'POST', ['enrollments', id, 'recording-consent'])).toBeNull()
     expect(liveUpstreamPath('parent', 'POST', ['sessions', id, 'join'])).toBeNull()
     // Turma exclusiva: os lugares do comprador e o convite da família, só pelo responsável.
@@ -91,5 +98,19 @@ describe('live BFF allowlist', () => {
     expect(liveUpstreamPath('learner', 'GET', ['sessions', id, 'materials', id, 'download'])).toBe(
       `/members/live/sessions/${id}/materials/${id}/download`,
     )
+  })
+  test('E-9: a educadora do app Escola conduz e ajuda pelas rotas da escola, e só por elas', () => {
+    expect(liveUpstreamPath('school', 'POST', ['sessions', id, 'control'])).toBe(
+      `/members/live/sessions/${id}/control`,
+    )
+    expect(liveUpstreamPath('school', 'POST', ['school', 'workspaces', id, 'assistance'])).toBe(
+      `/members/live/school/workspaces/${id}/assistance`,
+    )
+    // A ajuda da equipe interna (Admin) não passa por aqui; a criança não conduz nem ajuda.
+    expect(liveUpstreamPath('school', 'POST', ['workspaces', id, 'assistance'])).toBeNull()
+    expect(
+      liveUpstreamPath('learner', 'POST', ['school', 'workspaces', id, 'assistance']),
+    ).toBeNull()
+    expect(liveUpstreamPath('learner', 'POST', ['sessions', id, 'control'])).toBeNull()
   })
 })

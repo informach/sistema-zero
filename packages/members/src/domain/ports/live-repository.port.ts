@@ -19,6 +19,12 @@ export interface LiveActor {
    * em que está, pelas ações do escopo (`educatorScopes`). Nunca vira `staff`.
    */
   educator?: boolean
+  /**
+   * Oficinas da escola E-6: as escolas do vínculo de equipe da sessão do app Escola (conta adulta,
+   * sem suporte). Sozinho não dá nada: o Members confere, a cada pedido da sala, a delegação de
+   * agora no serviço das escolas (`qualifySchoolEducator`).
+   */
+  schoolStaffInstitutionIds?: string[]
   /** Verified Gateway carrier; the Auth sources still requalify the SID for each protected action. */
   subjectKind?: 'adult_account' | 'learner_profile'
   sessionId?: string
@@ -89,6 +95,16 @@ export interface LiveRepository {
   cohortsWithExpiredHolds(now: Date): Promise<string[]>
   /** As turmas exclusivas compradas por esta conta (poucas; o comprador vê os lugares). */
   cohortsWithGroupOf(accountId: string): Promise<LiveCohortAggregate[]>
+  /**
+   * Oficinas da escola E-5: alguma destas pessoas já conduz um encontro que cruza um destes
+   * horários, em outra turma em rascunho ou aberta (de qualquer dono)? Só sim ou não: quem pergunta
+   * nunca sabe qual turma ocupa o horário.
+   */
+  teacherBusy(
+    userIds: readonly string[],
+    ranges: readonly { startsAt: string; endsAt: string }[],
+    excludeCohortId: string,
+  ): Promise<boolean>
   findCohort(id: string): Promise<LiveCohortAggregate | null>
   findBySession(id: string): Promise<LiveCohortAggregate | null>
   findByOccurrence(id: string): Promise<LiveCohortAggregate | null>

@@ -22,6 +22,7 @@ export const ESCOLA_SECTIONS = [
   'turmas',
   'alunos',
   'atividades',
+  'oficinas',
   'jornada',
   'formacao',
   'equipe',
@@ -79,6 +80,16 @@ const SECTIONS: Record<EscolaSection, SectionDefinition> = {
     title: () => 'Atividades',
     summary: () =>
       'Aqui vão aparecer as atividades das bibliotecas que a escola contratou, para atribuir às turmas.',
+    roles: ALL,
+  },
+  // Oficinas da escola E-9: quem conduz, o que a escola escolheu e a agenda. O serviço das escolas
+  // decide o que cada um faz (a gestão e a coordenação organizam; o professor, pela delegação).
+  oficinas: {
+    href: '/oficinas',
+    label: 'Oficinas',
+    title: () => 'Oficinas',
+    summary: () =>
+      'Aqui vão aparecer as oficinas do contrato: quem conduz, o curso escolhido e a agenda de cada turma.',
     roles: ALL,
   },
   jornada: {
@@ -145,6 +156,7 @@ const MAIN_SECTIONS: readonly EscolaSection[] = [
   'turmas',
   'alunos',
   'atividades',
+  'oficinas',
   'jornada',
   'formacao',
 ]

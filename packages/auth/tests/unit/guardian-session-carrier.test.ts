@@ -63,6 +63,9 @@ describe('portador a partir das claims do access token', () => {
         pfl: { accountId: id },
       },
       { kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime }, act: { sub: id } },
+      // A sessão do crachá da escola (E5): o `sub` é o perfil do aluno, nunca a conta. Por esta
+      // régua o step-up, os aparelhos do Kids e o bilhete recusam o crachá no próprio Auth.
+      { kids: { kind: 'school', sessionId: sid, deviceId: id, institutionId: id, badgeId: id } },
     ]
     for (const patch of refused) expect(guardianSessionFromClaims({ ...base, ...patch })).toBeNull()
   })

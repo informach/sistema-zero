@@ -116,9 +116,19 @@ export class SchoolAccess<Tx extends SchoolAccessTx = SchoolTenantTx> {
    * papéis de escola do cabeçalho conferidos NA HORA no auth; dentro da transação, vale o mais alto
    * confirmado que ainda tem o convite aceito. Quem é professor só age nas turmas em que dá aula: o
    * serviço confere `class_teachers` na mesma transação.
+   *
+   * Revisão final: `whilePaused` deixa a escola pausada passar (o vínculo no Auth, o convite aceito
+   * e o papel continuam conferidos). Só para o que tira ou recusa, nunca para o que publica: o
+   * serviço decide, na transação, o que a escola pausada ainda faz (o mural da escola tira e recusa,
+   * não aprova).
    */
-  teach<T>(institutionId: string, actor: SchoolActor, work: SchoolWork<T, Tx>): Promise<T> {
-    return this.writeAs(institutionId, actor, EVERYONE, work)
+  teach<T>(
+    institutionId: string,
+    actor: SchoolActor,
+    work: SchoolWork<T, Tx>,
+    options: { whilePaused?: boolean } = {},
+  ): Promise<T> {
+    return this.writeAs(institutionId, actor, EVERYONE, work, options)
   }
 
   /**
@@ -135,12 +145,15 @@ export class SchoolAccess<Tx extends SchoolAccessTx = SchoolTenantTx> {
     actor: SchoolActor,
     allowed: readonly SchoolStaffRole[],
     work: SchoolWork<T, Tx>,
+    options: { whilePaused?: boolean } = {},
   ): Promise<T> {
     const candidates = actor.roles.filter((role) => allowed.includes(role))
     if (!candidates.length) throw this.forbidden(allowed)
     const confirmed = await this.linksInForce(institutionId, actor, candidates, allowed)
     return this.run(institutionId, actor, confirmed, allowed, async (tx, institution, role) => {
-      if (!institutionReceivesPeople(institution.status)) throw new SchoolUnavailableError()
+      const paused = options.whilePaused === true && institution.status === 'pausada'
+      if (!institutionReceivesPeople(institution.status) && !paused)
+        throw new SchoolUnavailableError()
       return work(tx, institution, role)
     })
   }

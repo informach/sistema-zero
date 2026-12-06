@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
@@ -8,10 +8,16 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
  * rascunho entra na conferência do "Sair"). C2: a aula em si mora no player comum
  * (`school-lesson-player.test.tsx`). Compara textos e booleanos.
  */
+// O dublê espalha o módulo de verdade e é devolvido no fim (não vaza para outro arquivo).
+const realNavigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
+  ...realNavigation,
   usePathname: () => '/escola/atividades/x',
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
 }))
+afterAll(() => {
+  mock.module('next/navigation', () => realNavigation)
+})
 const { SchoolActivityView } = await import('../src/components/escola/school-activity-view')
 const { SchoolMessagesView } = await import('../src/components/escola/school-messages-view')
 const { SchoolSessionProvider } = await import('../src/components/escola/school-session')
@@ -110,18 +116,21 @@ describe('a atividade da escola (K3)', () => {
             ],
             completed: false,
             completionAvailable: false,
+            sendsToWall: true,
           }}
         />,
       ),
     )
     await waitFor(() => expect(has('Versão nova.')).toBe(true))
     expect(has('Da escola · Professora Paula')).toBe(true)
-    // C5: o mural da escola abriu (aceite do C4 e do C5); quem vê segue o canvas do K3.
+    // Revisão final: o jogo aprovado aparece para os colegas da escola (o segmento, como o "Todos"
+    // do mural), não só para a turma.
     expect(
       has(
-        'A professora Paula. A turma só vê se você mandar para o mural da escola e a professora aprovar.',
+        'A professora Paula. Os colegas da escola só veem o jogo depois que você mandar para o mural da escola e a professora aprovar.',
       ),
     ).toBe(true)
+    expect(has(/A turma só vê/)).toBe(false)
     expect(has('Testar com e sem a chave')).toBe(true)
     expect(has('Essa aula você termina com a professora: algumas partes só abrem com ela.')).toBe(
       true,
@@ -147,6 +156,32 @@ describe('a atividade da escola (K3)', () => {
       ['POST', `/api/escola/atividades/${farol.id}/ajuda`, SESSAO],
       ['POST', `/api/escola/atividades/${farol.id}/ajuda`, SESSAO],
     ])
+  })
+
+  test('revisão final: sem bloco do Estúdio que vai ao mural, a frase do mural não aparece', async () => {
+    install(() => Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 }))
+    const view = render(
+      wrap(
+        <SchoolActivityView
+          activity={farol}
+          lesson={{
+            parts: [{ id: 's1', title: 'Assistir: o farol que decide' }],
+            completed: false,
+            completionAvailable: true,
+            sendsToWall: false,
+          }}
+        />,
+      ),
+    )
+    await settle()
+    expect(has('Quem vê este trabalho')).toBe(true)
+    expect(has('A professora Paula.')).toBe(true)
+    expect(has(/mural da escola/)).toBe(false)
+    view.unmount()
+    // A atividade da biblioteca não tem jogo para o mural.
+    render(wrap(<SchoolActivityView activity={grupos} lesson={null} />))
+    await settle()
+    expect(has(/mural da escola/)).toBe(false)
   })
 
   test('a biblioteca: "Começar a atividade" grava a tentativa da escola; a recusa diz em texto', async () => {

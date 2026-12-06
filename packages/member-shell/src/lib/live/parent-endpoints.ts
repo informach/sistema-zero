@@ -10,7 +10,7 @@ export const PARENT_NEW_CHILD_HREF = '/minha-familia/nova-crianca'
 
 export function parentLiveEnrollmentPath(
   enrollmentId: string,
-  action: 'assign' | 'recording-consent',
+  action: 'assign' | 'recording-consent' | 'home-copy',
 ): string {
   return `${PARENT_LIVE_ENROLLMENTS}/${encodeURIComponent(enrollmentId)}/${action}`
 }

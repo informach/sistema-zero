@@ -26,6 +26,7 @@ import { SessionStepUpService } from '../../src/application/session/session-step
 import { StudyAccessService } from '../../src/application/study-access/study-access.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
+import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
@@ -283,13 +284,15 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     return { sid: claims.sid, claims, tokens }
   }
 
-  /** Login REAL no Kids: família adulta com a claim `kids.parent` (12 h). */
+  /**
+   * Sessão adulta ANTIGA do Kids (claim `kids.parent`, 12 h). O login não a emite mais desde o
+   * corte da área dos pais; as famílias que sobraram ainda passam pela mesma conferência.
+   */
   async function kidsParentSession(person: { email: string }) {
-    const { tokens } = await stack().login.execute({
-      platform: 'kids',
-      email: person.email,
-      password: PASSWORD,
-    })
+    const s = stack(),
+      user = await s.people.findByEmail(person.email)
+    if (!user) throw new Error('Responsável ausente.')
+    const tokens = await s.tokens.issueForUser(user, newParentKidsSession())
     const claims = await verified(tokens.accessToken)
     if (claims.kids?.kind !== 'parent') throw new Error('Sessão Kids do responsável ausente.')
     return { sid: claims.kids.sessionId, claims, tokens }

@@ -6,6 +6,34 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## As oficinas da escola (E-9, 06/12/2026)
+
+Área **Oficinas** (`/oficinas`, no menu depois de Atividades, para os três papéis; o serviço das
+escolas decide o que cada um faz). Página `app/(escola)/oficinas/page.tsx`, vista
+`components/screens/oficinas-screen.tsx`, ações `oficinas-actions.tsx`, regras puras
+`lib/school-workshops-view.ts`.
+- **Quem conduz** (gestão e coordenação): as delegações com o rótulo, as ações, os formatos, o
+  período e a situação; conceder e revogar. Sem as Oficinas no contrato, o aviso.
+- **Oficinas escolhidas:** a oferta (curso ao vivo publicado, formato, título, orientações e as
+  aulas na ordem do curso); arquivar.
+- **Agenda:** cada oficina com a turma, quem conduz, os encontros e a turma do live em texto
+  ("Turma pronta", "Montando a turma", "Não montou" com o motivo, quem ficou sem vaga); "Tentar de
+  novo" e cancelar. O formulário monta um encontro por aula no mesmo horário (São Paulo, -03:00).
+- **BFF:** as rotas `oficinas/*` da tabela `space-routes.ts` (delegações, ofertas, agendas,
+  `revogar`, `arquivar`, `cancelar`, `sincronizar`), com os campos da régua e 25 s nas que vão ao
+  Members. Leituras em `school-reads.ts` (`readDelegations`, `readWorkshopOfferings`,
+  `readWorkshopCourses`, `readWorkshopSchedules`).
+- **A sala de quem conduz (E-9b):** cada encontro com a turma pronta tem "Abrir a sala"
+  (`/oficinas/sala/[sessionId]`, os encontros vêm na `materialization.sessions` da agenda). A página
+  mostra o `LiveClassroom` do member-shell em modo professora (`oficina-sala.tsx`): recepção, admitir,
+  começar, encerrar, a fila de mãos e a vez de falar. O BFF é `app/api/live/[...path]` com o
+  `shell.routes.schoolLive` (escopo `school` do `live-route-policy`). O Members confere a delegação
+  de agora a cada pedido. **Ainda não:** o conteúdo da aula dentro da sala (a professora usa a aula da
+  Jornada da A4) e o botão de ajudar no projeto da criança (as rotas `school/workspaces` já passam
+  pelo BFF; falta o `LiveClassroom` apontar para elas no Escola).
+- Testes: `tests/oficinas-tela.test.tsx`, `tests/school-workshops-view.test.ts` e o bloco E-9 de
+  `tests/escola-bff.test.ts`.
+
 ## O mural da turma (lote C4, 06/12/2026)
 
 P2 ganha a aba "Mural da turma · N" (`?parte=mural`, `components/screens/mural-turma.tsx` e
@@ -149,6 +177,9 @@ limites: `docs/implantacao/escola/README.md`, seção A3.
 ## As telas da gestão (A2, 05/12/2026)
 
 G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A2.
+Revisão final: o bilhete vai para casa antes da primeira aula no tablet (`TICKET_BEFORE_TABLET` no
+G2 e no G10, `TICKET_USE_ONCE` no papel e na prévia, `lib/ticket-copy.ts`); a linha do prazo do
+bilhete cabe ao lado do QR (`ticketValidityLine`, provado em `impressos-pdf`).
 
 - **Onde mora cada tela.** A página (`src/app/(escola)/<área>/page.tsx`, Server Component) faz o
   portão (`requireEscolaSection`), lê o espaço da escola (`server/school-reads.ts`, cada leitura

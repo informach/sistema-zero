@@ -42,6 +42,7 @@ import type {
   SchoolBadgeSecret,
   SchoolDeviceRecord,
 } from '../../domain/ports/school-access-repository.port'
+import type { SchoolProvisionalWorkReader } from '../../domain/ports/school-provisional-work.port'
 import type { AccessTokenClaims, TokenIssuer } from '../../domain/ports/token-issuer.port'
 import {
   SchoolAccessUnavailableError,
@@ -50,6 +51,7 @@ import {
   SchoolDeviceRequiredError,
   SchoolLinkConflictError,
   SchoolLinkProfileUnavailableError,
+  SchoolProvisionalHasWorkError,
   SchoolSessionInvalidError,
   SchoolTicketInvalidError,
   SchoolTicketLockedError,
@@ -88,6 +90,8 @@ export interface SchoolAccessServiceDeps {
     ): Promise<{ actor: { actorId: string; sessionId: string }; recentAuthentication: boolean }>
   }
   guardianAuthority: GuardianAuthorizationRepository
+  /** Revisão final: o trabalho da escola do provisório (Members), perguntado no ligar. */
+  provisionalWork: SchoolProvisionalWorkReader
   clock?: () => Date
 }
 
@@ -524,7 +528,16 @@ export class SchoolAccessService {
       // fim do SQL (pelo relógio do serviço). Assumir o provisório não escolhe perfil: sem prazo.
       let authorizationCurrent: (() => boolean) | null = null
       let targetProfileId: string | null = null
+      let provisionalHasWork: ((profileId: string) => Promise<boolean>) | null = null
       if (input.mode === 'link_existing') {
+        // A falha da leitura no Members nunca vira "sem trabalho": o resgate recusa e pode repetir.
+        provisionalHasWork = async (profileId) => {
+          try {
+            return await this.deps.provisionalWork.hasWork(profileId)
+          } catch {
+            throw new SchoolAccessUnavailableError()
+          }
+        }
         if (!input.profileId || !UUID.test(input.profileId))
           throw new SchoolLinkProfileUnavailableError()
         targetProfileId = input.profileId.toLowerCase()
@@ -538,6 +551,7 @@ export class SchoolAccessService {
         mode: input.mode,
         targetProfileId,
         authorizationCurrent,
+        provisionalHasWork,
         now,
       })
       switch (redeemed.outcome) {
@@ -551,6 +565,8 @@ export class SchoolAccessService {
           throw new SchoolTicketUsedError()
         case 'link_conflict':
           throw new SchoolLinkConflictError()
+        case 'provisional_has_work':
+          throw new SchoolProvisionalHasWorkError()
         default:
           throw new SchoolLinkProfileUnavailableError()
       }

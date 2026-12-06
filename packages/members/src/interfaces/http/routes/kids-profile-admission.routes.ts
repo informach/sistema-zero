@@ -4,13 +4,21 @@ import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 
 import { FamilyLearnerMaterializationCommandSchema } from '@sistemazero/core/profile-admission'
 
-import { InstitutionalProfileAdmissionCommandSchema } from '@sistemazero/core/profile-admission/institutional-admission'
+import {
+  InstitutionalProfileAdmissionCommandSchema,
+  SchoolProvisionalWorkReceiptSchema,
+  SchoolProvisionalWorkRequestSchema,
+} from '@sistemazero/core/profile-admission/institutional-admission'
 
 import { LearnerMaterializationV2CommandSchema } from '@sistemazero/core/profile-admission/materialization-v2'
 
 import { Elysia, t } from 'elysia'
 
 import type { KidsProfileAdmissionService } from '../../../application/kids-journey/kids-profile-admission.service'
+
+import type { SchoolProvisionalWorkReader } from '../../../domain/ports/school-provisional-work.port'
+
+import { SchoolAccessUnavailableError } from '../../../domain/school-access/school-access.errors'
 
 import { assertInternalCaller } from '../auth'
 
@@ -20,7 +28,12 @@ export function kidsProfileAdmissionRoutes(deps: {
   service: KidsProfileAdmissionService
 
   admissionToken: string | undefined
+
+  /** Revisão final da Escola: sem o leitor, a rota responde 503 e o Auth recusa ligar o perfil. */
+  schoolProvisionalWork?: SchoolProvisionalWorkReader
 }) {
+  const provisionalWork = deps.schoolProvisionalWork
+
   return (
     new Elysia({ prefix: '/members/internal/kids-journey' })
 
@@ -89,6 +102,22 @@ export function kidsProfileAdmissionRoutes(deps: {
           return receipt
         },
         { body: InstitutionalProfileAdmissionCommandSchema },
+      )
+
+      // Revisão final da Escola: o perfil provisório já tem trabalho da escola? O Auth pergunta antes
+      // de ligar o perfil da família no resgate do bilhete (`link_existing`).
+      .post(
+        '/school-provisional-work',
+        async ({ body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!provisionalWork) throw new SchoolAccessUnavailableError()
+          return SchoolProvisionalWorkReceiptSchema.parse({
+            purpose: body.purpose,
+            profileId: body.profileId,
+            hasWork: await provisionalWork.hasWork(body.profileId),
+          })
+        },
+        { body: SchoolProvisionalWorkRequestSchema },
       )
 
       .post(

@@ -505,15 +505,15 @@ export class InMemoryThreadRepository implements ThreadRepository {
   /**
    * Espelho do repositório de PUBLICAÇÃO (Drizzle): a linha que ele devolve não leva o vínculo de
    * sujeito. Quem o projeta são as leituras gerais e o `/jogar` (`projectGeneralSubjects`), a
-   * partir do vínculo gravado com a prova da aula (`learning_publication_subjects`). O Estúdio
-   * livre e a oficina não gravam vínculo: a identidade pública deles fica genérica.
+   * partir do vínculo gravado com a prova da aula (`learning_publication_subjects`) ou, no Estúdio
+   * livre e na oficina (achados 1 e 2), com a sessão de quem publicou (`general_content_subjects`).
    */
   private publicationRow(thread: Thread): Thread {
     const { authorSubject: _binding, ...row } = thread
     return row
   }
   private publicationSubject(input: CreateShowcaseThreadInput): HubSubjectSnapshot | null {
-    if (!input.learningAuthority) return null
+    if (!input.learningAuthority) return input.generalSubject ?? null
     const source = LearningShowcaseSourceSchema.parse(input.learningAuthority.source),
       identity = source.identity
     return hubSubjectSnapshotForIdentity(identity, source.learnerProfileCreatedAt)

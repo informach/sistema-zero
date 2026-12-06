@@ -30,6 +30,7 @@ describe('menu do Escola por função (canvas G3 e P1)', () => {
           'Turmas',
           'Alunos e famílias',
           'Atividades',
+          'Oficinas',
           'Jornada',
           'Formação',
         ],
@@ -41,9 +42,9 @@ describe('menu do Escola por função (canvas G3 e P1)', () => {
     ])
   })
 
-  test('o professor vê só Turmas, Atividades, Jornada e Formação, sem o grupo da unidade', () => {
+  test('o professor vê só Turmas, Atividades, Oficinas, Jornada e Formação, sem o grupo da unidade', () => {
     expect(labels('professor')).toEqual([
-      { label: null, items: ['Turmas', 'Atividades', 'Jornada', 'Formação'] },
+      { label: null, items: ['Turmas', 'Atividades', 'Oficinas', 'Jornada', 'Formação'] },
     ])
   })
 
@@ -56,6 +57,7 @@ describe('menu do Escola por função (canvas G3 e P1)', () => {
           'Turmas',
           'Alunos e famílias',
           'Atividades',
+          'Oficinas',
           'Jornada',
           'Formação',
         ],

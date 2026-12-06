@@ -22,9 +22,12 @@ import {
   type SchoolModule,
   type SchoolStaffRole,
   type SchoolWorkshopAction,
+  type SchoolWorkshopEncounter,
   type SchoolWorkshopFormat,
   type SchoolWorkshopLimits,
+  type SchoolWorkshopMaterialization,
   type SchoolWorkshopOfferingStatus,
+  type SchoolWorkshopScheduleStatus,
   type SchoolYearStatus,
   type SchoolYearView,
   type SchoolZappyRule,
@@ -491,6 +494,31 @@ export interface NewWorkshopOffering {
   createdBy: string
 }
 
+/** Oficinas da escola E-4: a agenda gravada (régua no Core). */
+export interface WorkshopScheduleRecord {
+  id: string
+  offeringId: string
+  offeringVersion: number
+  offeringTitle: string
+  format: SchoolWorkshopFormat
+  classId: string
+  conductorUserIds: string[]
+  encounters: SchoolWorkshopEncounter[]
+  status: SchoolWorkshopScheduleStatus
+  version: number
+  previousId: string | null
+  replacedById: string | null
+  createdBy: string
+  createdAt: string
+  cancelledAt: string | null
+  materialization: SchoolWorkshopMaterialization | null
+}
+
+export type NewWorkshopSchedule = Omit<
+  WorkshopScheduleRecord,
+  'id' | 'status' | 'replacedById' | 'createdAt' | 'cancelledAt' | 'materialization'
+>
+
 export interface WorkshopOfferingChange {
   format?: SchoolWorkshopFormat
   title?: string
@@ -557,6 +585,23 @@ export interface SchoolTenantTx extends SchoolStudentsTx {
     version: number,
     change: WorkshopOfferingChange,
   ): Promise<WorkshopOfferingRecord | null>
+  /** E-4: trava a agenda da escola até o fim da transação (uma reserva vence de cada vez). */
+  lockSchedules(): Promise<void>
+  /** As agendas da escola, das mais novas às mais antigas (com as reagendadas e canceladas). */
+  schedules(): Promise<WorkshopScheduleRecord[]>
+  findSchedule(id: string): Promise<WorkshopScheduleRecord | null>
+  createSchedule(input: NewWorkshopSchedule): Promise<WorkshopScheduleRecord>
+  /** Marca a agenda em vigor como reagendada para a nova (`false` quando já não estava em vigor). */
+  markRescheduled(id: string, replacedById: string): Promise<boolean>
+  /** Cancela a agenda em vigor (`null` quando não estava em vigor). */
+  cancelSchedule(id: string, by: string, at: Date): Promise<WorkshopScheduleRecord | null>
+  /** E-5: grava o resultado do Members na agenda (`null` quando a agenda não existe). */
+  setMaterialization(
+    id: string,
+    value: SchoolWorkshopMaterialization,
+  ): Promise<WorkshopScheduleRecord | null>
+  /** E-5: os alunos com matrícula ATIVA na turma e perfil, pelo nome. */
+  classStudentProfiles(classId: string): Promise<{ profileId: string; name: string }[]>
 }
 
 export type SchoolRun<T> = { ok: true; value: T } | { ok: false }

@@ -1,13 +1,14 @@
-import type {
-  SchoolStaffRole,
-  SchoolWallHubCount,
-  SchoolWallHubDecide,
-  SchoolWallHubPost,
-  SchoolWallHubQuery,
-  SchoolWallHubSubmit,
-  SchoolWallHubWithdraw,
-  SchoolWallSource,
-  SchoolWallSourceKey,
+import {
+  SCHOOL_WALL_AUTHORS_MAX,
+  type SchoolStaffRole,
+  type SchoolWallHubCount,
+  type SchoolWallHubDecide,
+  type SchoolWallHubPost,
+  type SchoolWallHubQuery,
+  type SchoolWallHubSubmit,
+  type SchoolWallHubWithdraw,
+  type SchoolWallSource,
+  type SchoolWallSourceKey,
 } from '@sistemazero/core/institutions'
 import type { GatewayResult } from '../../src/domain/invitation'
 import type { SchoolInstitution, SchoolSpaceRepository } from '../../src/domain/school'
@@ -99,6 +100,11 @@ export class InMemorySchoolWallWorld {
 const sourceKey = (key: SchoolWallSourceKey) => `${key.profileId}:${key.lessonId}:${key.blockId}`
 /** A ordem do hub: o mais novo primeiro (o instante e o id). */
 const order = (post: SchoolWallHubPost) => `${post.createdAt}|${post.id}`
+/** Revisão final: o hub recusa mais autores que o teto num pedido (`Authors.max`), como o real. */
+const tooManyAuthors = (): GatewayResult => ({
+  status: 400,
+  body: { error: { code: 'VALIDATION_ERROR', message: 'Autores demais.' } },
+})
 
 export class FakeSchoolWallGateway implements SchoolWallGateway {
   posts: SchoolWallHubPost[] = []
@@ -189,6 +195,7 @@ export class FakeSchoolWallGateway implements SchoolWallGateway {
   async querySchoolWall(input: SchoolWallHubQuery): Promise<GatewayResult> {
     if (this.hubDown) return { status: 503, body: null }
     this.queries.push(structuredClone(input))
+    if (input.authors.length > SCHOOL_WALL_AUTHORS_MAX) return tooManyAuthors()
     const newer = (p: SchoolWallHubPost) =>
       this.posts.some(
         (other) =>
@@ -221,6 +228,7 @@ export class FakeSchoolWallGateway implements SchoolWallGateway {
   async countSchoolWall(input: SchoolWallHubCount): Promise<GatewayResult> {
     if (this.hubDown) return { status: 503, body: null }
     this.counts.push(structuredClone(input))
+    if (input.authors.length > SCHOOL_WALL_AUTHORS_MAX) return tooManyAuthors()
     const counts = new Map<string, number>()
     for (const p of this.posts)
       if (
@@ -238,6 +246,7 @@ export class FakeSchoolWallGateway implements SchoolWallGateway {
   async decideSchoolWall(input: SchoolWallHubDecide): Promise<GatewayResult> {
     if (this.hubDown) return { status: 503, body: null }
     this.decisions.push(structuredClone(input))
+    if (input.authors.length > SCHOOL_WALL_AUTHORS_MAX) return tooManyAuthors()
     const post = this.posts.find(
       (p) => p.id === input.postId && p.institutionId === input.institutionId,
     )

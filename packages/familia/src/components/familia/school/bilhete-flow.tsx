@@ -90,7 +90,9 @@ export function TicketSteps({ current }: { current: Step }) {
  * 1. o código (do papel ou do QR, que traz o código depois de `#`) e a data de nascimento: só depois
  *    de os dois conferirem aparecem o nome, a turma e a escola;
  * 2. qual perfil segue: ligar um perfil que a família já tem (o da escola é arquivado, sem somar) ou
- *    assumir o perfil que a escola criou, como mais um filho. Nada se junta sozinho;
+ *    assumir o perfil que a escola criou, como mais um filho. Nada se junta sozinho. Revisão final:
+ *    se o perfil da escola já tem atividades, o Auth recusa ligar (`SCHOOL_PROVISIONAL_HAS_WORK`) e a
+ *    tela oferece usar o perfil da escola;
  * 3. pronto: o que a escola vê e não vê e os combinados com a escola ("Feita antes" desligado até a
  *    família ligar; a conversa com o Zappy pela regra da escola).
  * O resgate pede login recente: o "entre de novo" abre a confirmação aqui mesmo e refaz o pedido sem
@@ -116,6 +118,8 @@ export function BilheteFlow({
   const [checked, setChecked] = useState<Checked | null>(null)
   const [choice, setChoice] = useState<string | null>(null)
   const [reauth, setReauth] = useState(false)
+  /** Revisão final: o perfil da escola já tem atividades; só ele pode seguir (nada se perde). */
+  const [schoolHasWork, setSchoolHasWork] = useState(false)
   const [done, setDone] = useState<Done | null>(null)
   const [live, setLive] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -230,12 +234,13 @@ export function BilheteFlow({
     }
   }
 
-  async function redeem() {
-    if (!checked || !birthIso || !choice || profiles === null) return
+  /** `chosen` vem do botão "Usar o perfil da escola" (a escolha nova ainda não está no estado). */
+  async function redeem(chosen: string | null = choice) {
+    if (!checked || !birthIso || !chosen || profiles === null) return
     setError('')
     setBusy(true)
     try {
-      const linking = choice !== 'novo'
+      const linking = chosen !== 'novo'
       const res = await fetch('/api/familia/bilhete/resgatar', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -243,7 +248,7 @@ export function BilheteFlow({
           code,
           birthDate: birthIso,
           mode: linking ? 'link_existing' : 'take_provisional',
-          ...(linking ? { profileId: choice } : {}),
+          ...(linking ? { profileId: chosen } : {}),
         }),
       })
       const body = (await res.json().catch(() => null)) as Record<string, unknown> | null
@@ -253,6 +258,15 @@ export function BilheteFlow({
         if (errorCode === 'PARENT_REAUTH_REQUIRED') {
           setReauth(true)
           setLive('Para fazer o primeiro acesso, confirme que é você.')
+          return
+        }
+        // O perfil da escola já tem atividades: ligar outro perfil deixaria o trabalho preso a ele.
+        // A tela explica e oferece usar o perfil da escola (a escolha passa para ele).
+        if (errorCode === 'SCHOOL_PROVISIONAL_HAS_WORK') {
+          setReauth(false)
+          setSchoolHasWork(true)
+          setChoice('novo')
+          setLive(`O perfil da escola já tem atividades de ${student}. Use o perfil da escola.`)
           return
         }
         // Qualquer outra recusa (também depois de confirmar que é você): a confirmação sai e a frase
@@ -269,7 +283,7 @@ export function BilheteFlow({
         replay: false,
         className: checked.className,
         institutionName: checked.institutionName,
-        profileName: linking ? (profiles.find((p) => p.id === choice)?.name ?? null) : null,
+        profileName: linking ? (profiles.find((p) => p.id === chosen)?.name ?? null) : null,
       })
       setStep(3)
       setLive(`Pronto: ${student} está na escola.`)
@@ -287,6 +301,7 @@ export function BilheteFlow({
     setBirth('')
     setChecked(null)
     setChoice(null)
+    setSchoolHasWork(false)
     setDone(null)
     setError('')
     setLive('Pronto para outro bilhete.')
@@ -433,10 +448,29 @@ export function BilheteFlow({
               <fieldset className="sz-card m-0 flex flex-col gap-3 p-5 sm:p-6">
                 <legend className="sr-only">Qual perfil a escola deve usar</legend>
                 {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
+                {schoolHasWork ? (
+                  <div className="flex flex-col items-start gap-3">
+                    <AuthAlert tone="info">
+                      O perfil que a escola criou para {student} já tem atividades feitas na escola.
+                      Se outro perfil seguir, essas atividades ficam presas no perfil da escola.
+                      Para não perder nada, use o perfil da escola.
+                    </AuthAlert>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      aria-busy={busy || undefined}
+                      onClick={() => void redeem('novo')}
+                      className="sz-btn min-h-12 px-6"
+                    >
+                      Usar o perfil da escola
+                    </button>
+                  </div>
+                ) : null}
                 {options.map((option) => (
                   <ProfileRadio
                     key={option.id}
                     id={option.id}
+                    disabled={schoolHasWork}
                     checked={choice === option.id}
                     onChange={setChoice}
                     title={`${option.nickname ?? option.name} · perfil ${option.sameBirthDate ? `de ${student} ` : ''}na família`}
@@ -470,6 +504,7 @@ export function BilheteFlow({
                 onClick={() => {
                   setStep(1)
                   setReauth(false)
+                  setSchoolHasWork(false)
                   setError('')
                 }}
                 className="sz-btn-outline min-h-12 px-6"
@@ -508,7 +543,7 @@ export function BilheteFlow({
                       ]
                     : [
                         `${student} fica com um perfil só, na escola e em casa`,
-                        `O perfil que a escola criou é arquivado, sem somar. O que ${student} já fez nele para a escola continua guardado com a escola`,
+                        `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, avisamos antes e você usa o perfil da escola, para não perder nada`,
                         'Você continua responsável pelo perfil. A escola não passa a mandar nele',
                         'Cursos, conquistas e projetos de casa continuam como estão',
                       ]
@@ -580,6 +615,7 @@ function ProfileRadio({
   title,
   text,
   initial,
+  disabled = false,
 }: {
   id: string
   checked: boolean
@@ -587,11 +623,13 @@ function ProfileRadio({
   title: string
   text: string
   initial: string
+  disabled?: boolean
 }) {
   return (
     <label
       className={cn(
-        'flex cursor-pointer items-start gap-4 rounded-2xl border-2 p-4',
+        'flex items-start gap-4 rounded-2xl border-2 p-4',
+        disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
         checked ? 'border-primary bg-(--acao-tint)' : 'border-border',
       )}
     >
@@ -600,6 +638,7 @@ function ProfileRadio({
         name="perfil-da-escola"
         value={id}
         checked={checked}
+        disabled={disabled}
         onChange={() => onChange(id)}
         className="mt-1 size-5 shrink-0 accent-(--primary)"
       />

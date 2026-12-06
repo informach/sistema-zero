@@ -316,6 +316,28 @@ describe('resgatar o bilhete', () => {
     }
   })
 
+  test('revisão final: o perfil da escola com atividades passa com o código, sem correção', async () => {
+    const { routes, calls } = setup({
+      [redeemPath]: {
+        status: 409,
+        body: {
+          error: { code: 'SCHOOL_PROVISIONAL_HAS_WORK', message: 'Use o perfil da escola.' },
+        },
+      },
+    })
+    const res = await routes.redeem.POST(
+      request({
+        code: 'T4HX9RZ2',
+        birthDate: '2016-03-14',
+        mode: 'link_existing',
+        profileId: child,
+      }),
+    )
+    expect(res.status).toBe(409)
+    expect((await json(res)).error?.code).toBe('SCHOOL_PROVISIONAL_HAS_WORK')
+    expect(calls.map((c) => c.path)).toEqual([redeemPath])
+  })
+
   test('assumir o perfil da escola: sem correção (a matrícula já aponta para ele)', async () => {
     const { routes, calls } = setup({
       [redeemPath]: { status: 200, body: { mode: 'take_provisional', profileId: child } },

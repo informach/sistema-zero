@@ -1,6 +1,6 @@
 {
-  "id": "09890c37-a0a9-43cf-a61b-2bda44499b5e",
-  "prevId": "fcee04d4-83e5-45e6-910c-e281e5b7d969",
+  "id": "fcee04d4-83e5-45e6-910c-e281e5b7d969",
+  "prevId": "8b350adf-d17d-4a08-84b4-cd5abbf6e8bc",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -806,122 +806,6 @@
         "comments_moderation_source_check": {
           "name": "comments_moderation_source_check",
           "value": "\"hub\".\"comments\".\"moderation_source\" is null or \"hub\".\"comments\".\"moderation_source\" in ('equipe', 'instituicao', 'troca')"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "hub.community_agreement_receipts": {
-      "name": "community_agreement_receipts",
-      "schema": "hub",
-      "columns": {
-        "operation_id": {
-          "name": "operation_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at_utc6": {
-          "name": "auth_created_at_utc6",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "version": {
-          "name": "version",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "document_hash": {
-          "name": "document_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "request_hash": {
-          "name": "request_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt_hash": {
-          "name": "receipt_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "accepted_at": {
-          "name": "accepted_at",
-          "type": "timestamp (6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "community_agreement_subject_idx": {
-          "name": "community_agreement_subject_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "auth_created_at_utc6",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "version",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "community_agreement_adult_ck": {
-          "name": "community_agreement_adult_ck",
-          "value": "\"hub\".\"community_agreement_receipts\".\"subject_kind\"='adult_account'"
-        },
-        "community_agreement_generation_ck": {
-          "name": "community_agreement_generation_ck",
-          "value": "\"hub\".\"community_agreement_receipts\".\"auth_created_at_utc6\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z$' and isfinite(\"hub\".\"community_agreement_receipts\".\"auth_created_at_utc6\"::timestamptz)"
-        },
-        "community_agreement_hashes_ck": {
-          "name": "community_agreement_hashes_ck",
-          "value": "\"hub\".\"community_agreement_receipts\".\"document_hash\" ~ '^[0-9a-f]{64}$' and \"hub\".\"community_agreement_receipts\".\"request_hash\" ~ '^[0-9a-f]{64}$' and \"hub\".\"community_agreement_receipts\".\"receipt_hash\" ~ '^[0-9a-f]{64}$'"
-        },
-        "community_agreement_date_ck": {
-          "name": "community_agreement_date_ck",
-          "value": "isfinite(\"hub\".\"community_agreement_receipts\".\"accepted_at\") and \"hub\".\"community_agreement_receipts\".\"accepted_at\" >= \"hub\".\"community_agreement_receipts\".\"auth_created_at_utc6\"::timestamptz"
-        },
-        "community_agreement_version_ck": {
-          "name": "community_agreement_version_ck",
-          "value": "length(\"hub\".\"community_agreement_receipts\".\"version\") between 1 and 120"
         }
       },
       "isRLSEnabled": false
@@ -2240,13 +2124,7 @@
           "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
-          "notNull": false
-        },
-        "publication": {
-          "name": "publication",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "course_id": {
           "name": "course_id",
@@ -2346,12 +2224,7 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "showcase_deliveries_origin_ck": {
-          "name": "showcase_deliveries_origin_ck",
-          "value": "(\"hub\".\"showcase_deliveries\".\"account_id\" is not null or (\"hub\".\"showcase_deliveries\".\"publication\" is not null and \"hub\".\"showcase_deliveries\".\"audience\"='kids' and \"hub\".\"showcase_deliveries\".\"publication\"->>'protocol'='hub-showcase-publication-v1' and \"hub\".\"showcase_deliveries\".\"publication\"->>'threadId'=\"hub\".\"showcase_deliveries\".\"thread_id\"::text and \"hub\".\"showcase_deliveries\".\"publication\"->'subject'->>'subjectId'=\"hub\".\"showcase_deliveries\".\"user_id\"::text and \"hub\".\"showcase_deliveries\".\"publication\"->'subject'->'creatorAccountSnapshotId'='null'::jsonb and \"hub\".\"showcase_deliveries\".\"publication\"->>'courseId'=\"hub\".\"showcase_deliveries\".\"course_id\"::text)) is true"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "hub.spaces": {

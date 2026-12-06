@@ -77,6 +77,14 @@ export class DrizzleSchoolLearningScopeRepository implements SchoolLearningScope
             .from(institutionLearnerProfiles)
             .where(eq(institutionLearnerProfiles.provisionalProfileId, request.profileId))
             .limit(1)
+          // Revisão final: o perfil que nasceu numa escola só aprende pelo crachá dessa escola. O
+          // crachá da escola B para um perfil de origem A (a família assumiu o perfil de A e o ligou
+          // em B) é recusado: a origem escolar nunca troca de escola nem vira a da conta.
+          if (
+            original &&
+            original.institutionId.toLowerCase() !== request.institutionId.toLowerCase()
+          )
+            return denied()
           if (!original && !session.creatorAccountId) throw new StudyAuthorityUnavailableError()
           current()
           return SchoolLearningScopeSchema.parse({

@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+
+## O escopo `school` da sala ao vivo (06/12/2026, oficinas da escola E-9)
+
+`liveUpstreamPath('school', …)` (`lib/live-route-policy.ts`) e `routes.schoolLive`: a educadora do app
+Escola usa as rotas da sala de sempre, conduz (`sessions/:id/control`, `demonstration`) e ajuda no
+projeto pelas rotas da escola (`school/workspaces/:id/{assistance,cancel-assistance,attach,return,
+cursor}`, que vão a `/members/live/school/...`). A ajuda do Admin (`workspaces/:id/assistance`) não
+passa por este escopo. Quem decide é o Members (`qualifySchoolEducator`, a delegação de agora). Teste:
+`tests/live-route-policy.test.ts`.
+
 ## O parser dos blocos da aula não pode sumir com um bloco válido (06/12/2026, C5)
 
 ⚠️ `lib/lesson-block-content.ts` (`parseLessonBlock`) devolve `null` para o conteúdo que não

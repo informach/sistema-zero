@@ -76,3 +76,29 @@ export function institutionalProfileAdmissionReceiptMatches(
     receipt.requestHash === institutionalProfileAdmissionRequestHash(command)
   )
 }
+
+/**
+ * Revisão final da Escola: antes de ligar o perfil da família (`link_existing`), o Auth pergunta ao
+ * Members se o perfil provisório da escola já tem trabalho da escola. A fonte é o Members: ele
+ * admite o perfil do crachá logo antes da primeira escrita canônica (rascunho da aula, progresso,
+ * quiz, conclusão, entrega), nunca numa leitura, e o envio ao mural da escola exige o objeto
+ * canônico da aula. Com a tentativa da Biblioteca Escolar (origem `institution_assignment`), isso
+ * cobre todo o trabalho que ficaria preso ao provisório. Só a credencial da admissão do Auth pede.
+ */
+export const SchoolProvisionalWorkRequestSchema = z
+  .strictObject({
+    purpose: z.literal('school_provisional_work_v1'),
+    profileId: IdentityUuidSchema,
+  })
+  .readonly()
+export type SchoolProvisionalWorkRequest = z.infer<typeof SchoolProvisionalWorkRequestSchema>
+
+/** A resposta repete o perfil perguntado: o Auth só aceita a do mesmo perfil. */
+export const SchoolProvisionalWorkReceiptSchema = z
+  .strictObject({
+    purpose: z.literal('school_provisional_work_v1'),
+    profileId: IdentityUuidSchema,
+    hasWork: z.boolean(),
+  })
+  .readonly()
+export type SchoolProvisionalWorkReceipt = z.infer<typeof SchoolProvisionalWorkReceiptSchema>

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { z } from 'zod'
 import { SchoolActivityView } from '@/components/escola/school-activity-view'
+import { schoolLessonSendsToWall } from '@/lib/school-wall-lesson'
 import { readSchoolActivities, readSchoolPlayer } from '@/server/school-tablet'
 
 export const dynamic = 'force-dynamic'
@@ -12,6 +13,7 @@ export const dynamic = 'force-dynamic'
  * C2: o aviso de que a aula não conclui no tablet vem só do `tabletCompletion` do Members (a régua
  * `schoolTabletCompletion` sobre a estrutura guardada, a mesma do cartão da professora); sem o
  * campo, o tablet não promete concluir. A aula trancada pela sequência tem o texto próprio.
+ * Revisão final: "quem vê pelo mural" só quando a aula tem um jogo que vai ao mural.
  */
 export default async function SchoolActivityPage({ params }: { params: Promise<{ id: string }> }) {
   const id = z
@@ -38,6 +40,7 @@ export default async function SchoolActivityPage({ params }: { params: Promise<{
               ).map((part) => ({ id: part.id, title: part.title })),
               completed: lesson.completed,
               completionAvailable: lesson.tabletCompletion === true,
+              sendsToWall: schoolLessonSendsToWall(lesson),
             }
           : null
       }

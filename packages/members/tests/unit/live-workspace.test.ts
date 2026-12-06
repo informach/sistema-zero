@@ -245,6 +245,7 @@ test('even the current writer cannot change the workspace language, kind or runt
 function setup(
   continuation = false,
   recording?: { confirmPaused(occurrenceId: string): Promise<void> },
+  homeCopies?: ConstructorParameters<typeof LiveWorkspaceService>[7],
 ) {
   let now = new Date('2026-11-07T17:30:00Z')
   const child: LiveActor = { id: ids.child, accountId: ids.account, name: 'Alice', staff: false }
@@ -437,6 +438,9 @@ function setup(
         return continuation
       },
     },
+    undefined,
+    undefined,
+    homeCopies,
   )
   return {
     service,
@@ -937,4 +941,42 @@ test('the chain of the block makes one project across lessons, each with its own
   await expect(
     service.openForBlock({ ...child, accountId: crypto.randomUUID() }, second.id, block.blockId),
   ).rejects.toThrow()
+})
+
+describe('item 10: projeto de casa', () => {
+  test('a primeira abertura parte da cópia de casa no mesmo ambiente, com a origem; depois o trabalho manda', async () => {
+    const base = { ...documentFixture('javascript', 'classic'), assets: [] }
+    const home = { ...base, name: 'Meu jogo de casa', assets: [] }
+    const keys: string[] = []
+    const { service, child, blocks } = setup(false, undefined, {
+      seed: async (_enrollment, projectKey) => {
+        keys.push(projectKey)
+        return { project: home, provenance: { name: 'Meu jogo de casa', acceptedAt: 'ontem' } }
+      },
+      provenanceFor: () => ({ name: 'Meu jogo de casa', acceptedAt: 'ontem' }),
+    })
+    blocks.get(`${ids.lesson}:${ids.block}`)!.initialProject = base
+    const opened = await service.openForBlock(child, ids.session, ids.block)
+    expect(opened.project).toEqual({ ...home, id: opened.id })
+    expect(opened.homeCopy).toEqual({ name: 'Meu jogo de casa', acceptedAt: 'ontem' })
+    expect(keys).toEqual([`course:${ids.course}:block:${ids.block}`])
+    // Reaberto, o projeto já existe: a cópia não é lida de novo.
+    await service.openForBlock(child, ids.session, ids.block)
+    expect(keys).toHaveLength(1)
+  })
+
+  test('cópia de outro ambiente nunca vira projeto: a sala usa a semente do bloco', async () => {
+    const base = { ...documentFixture('javascript', 'classic'), assets: [] }
+    const { service, child, blocks } = setup(false, undefined, {
+      seed: async () => ({
+        project: { ...documentFixture('python', 'pro'), assets: [] },
+        provenance: { name: 'Python', acceptedAt: 'ontem' },
+      }),
+      provenanceFor: () => null,
+    })
+    blocks.get(`${ids.lesson}:${ids.block}`)!.initialProject = base
+    const opened = await service.openForBlock(child, ids.session, ids.block)
+    expect(opened.project).toEqual({ ...base, id: opened.id })
+    expect(opened.homeCopy).toBeNull()
+  })
 })

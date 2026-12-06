@@ -4,7 +4,10 @@ import type { SchoolAccessGateway } from '../../domain/school-access'
 import type { FamilyGuardianGateway, SchoolContentGateway } from '../../domain/school-activities'
 import type { SchoolLicenseGateway } from '../../domain/school-licenses'
 import type { SchoolWallGateway } from '../../domain/school-wall'
-import type { SchoolWorkshopContentGateway } from '../../domain/school-workshops'
+import type {
+  SchoolWorkshopContentGateway,
+  SchoolWorkshopLiveGateway,
+} from '../../domain/school-workshops'
 
 /**
  * E4: a borda inteira do serviço, com a leitura do conteúdo e das tentativas no Members. E5: o
@@ -16,7 +19,8 @@ export type InstitutionsGatewayClient = InstitutionsGateway &
   SchoolAccessGateway &
   SchoolLicenseGateway &
   SchoolWallGateway &
-  SchoolWorkshopContentGateway
+  SchoolWorkshopContentGateway &
+  SchoolWorkshopLiveGateway
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
@@ -228,6 +232,14 @@ export function createInstitutionsGatewayClient(
       return get('/members/internal/school-content/workshop-courses', {})
     },
 
+    materializeSchoolWorkshop(command) {
+      return post('/members/internal/school-workshops/materialize', command, membersRead)
+    },
+
+    cancelSchoolWorkshop(command) {
+      return post('/members/internal/school-workshops/cancel', command, membersRead)
+    },
+
     workshopCourse(courseId) {
       return get(
         `/members/internal/school-content/workshop-courses/${encodeURIComponent(courseId)}`,
@@ -427,6 +439,8 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     lessonEvidence: async () => unavailable,
     resolveSchoolContent: async () => unavailable,
     workshopCourses: async () => unavailable,
+    materializeSchoolWorkshop: async () => unavailable,
+    cancelSchoolWorkshop: async () => unavailable,
     workshopCourse: async () => unavailable,
     schoolAttempts: async () => unavailable,
     ensureLearnerProfile: async () => unavailable,
