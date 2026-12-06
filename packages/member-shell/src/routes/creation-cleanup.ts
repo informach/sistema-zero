@@ -2,6 +2,7 @@ import 'server-only'
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { getEnv } from '../lib/env'
+import { drainAttemptObjectRetirements } from '../server/activity-attempt-object-retirement'
 import { drainDemoPrivateRetirements } from '../server/activity-demo-private-retirement'
 import { drainCanonicalCreationRetirements } from '../server/canonical-creation-retirement'
 import type { GatewayModule } from '../server/gateway'
@@ -63,6 +64,8 @@ export function createCreationCleanupWorkerRoutes(deps: {
           deleteObjects: deps.deleteObjects,
         })
         const privateDemos = await drainDemoPrivateRetirements({ gateway: deps.gateway })
+        // P1-11 F2: arquivos das tentativas (licenças abandonadas e remoções).
+        const attemptObjects = await drainAttemptObjectRetirements({ gateway: deps.gateway })
         let rewardsFailed = false
         try {
           const drained = await deps.gateway.gatewayFetchHmac(
@@ -154,11 +157,17 @@ export function createCreationCleanupWorkerRoutes(deps: {
             failed,
             canonical,
             privateDemos,
+            attemptObjects,
             compacted,
             tombstoneCompactionFailed,
             rewardsFailed,
           },
-          { status: canonical.unavailable || privateDemos.unavailable ? 502 : 200 },
+          {
+            status:
+              canonical.unavailable || privateDemos.unavailable || attemptObjects.unavailable
+                ? 502
+                : 200,
+          },
         )
       },
     },

@@ -45,7 +45,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U2: limpeza canônica com recib
       members.learning_molda_objects,
       members.learning_creations,members.learning_creation_inventory_floors,
       members.learning_studio_sealed_heads,members.learning_pinta_causal_units,
-      members.canonical_learner_profiles,members.pinta_causal_objects cascade`)
+      members.pinta_causal_objects cascade`)
+    // Perfis por DELETE, não TRUNCATE: desde a 0275, `creation_subject_generations` referencia
+    // `canonical_learner_profiles`, e o TRUNCATE ... CASCADE alcançaria a geração imutável (o
+    // gatilho da 0223 recusa). As gerações destes perfis familiares não prendem a linha.
+    await db().execute(sql`delete from members.canonical_learner_profiles`)
   })
   function child(profileId = randomUUID()): LearningStorageIdentity {
     return { kind: 'learner_profile', profileId, creatorAccountSnapshotId: randomUUID() }

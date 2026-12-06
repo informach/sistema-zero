@@ -99,12 +99,12 @@ describe('Sessão de perfil — acesso pela CONTA, dados pelo PERFIL', () => {
     expect(denied.body.error.code).toBe('ACCESS_DENIED')
 
     // ⚠️ Corte G3 (03/12/2026): a posição embutida no "Meu perfil" (`me?ranking=true`) aguarda a
-    // conferência da coorte nativa e responde 503 explícito: nunca uma posição zero ou nula.
+    // conferência da coorte nativa: a Jornada responde com posição explicitamente indisponível.
     for (const session of [prof(PROFILE_A), prof(PROFILE_B), other]) {
       const me = await get(app, '/members/gamification/me?audience=kids&ranking=true', session)
-      expect(me.status).toBe(503)
+      expect(me.status).toBe(200)
       const body = await readJson(me)
-      expect(body.error.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+      expect(body.rankingUnavailable).toBe(true)
       expect(body.ranking).toBeUndefined()
     }
   })

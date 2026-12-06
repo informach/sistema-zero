@@ -214,6 +214,7 @@ import { OwnRecordingProvider } from './infrastructure/live/own-recording.provid
 import { createVimeoVideoDeleter } from './infrastructure/live/vimeo-video-deleter'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessRightsRepository } from './infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
@@ -1732,6 +1733,7 @@ export async function createApplication(env: Env): Promise<Application> {
   const hubAccessCheck = createHubAccessCheck({ env, clock, db })
   const canonicalCreationRetirement = createCanonicalCreationRetirement({ env, clock, db })
   const activityDemoPrivate = new DrizzleActivityDemoPrivateRepository(db, clock)
+  const activityAttemptObjects = new DrizzleActivityAttemptObjectsRepository(db, clock)
   const hubModerationDelivery = createHubModerationDeliveryService(env, db)
   const conversationHistory = createConversationHistory({ db, env, clock })
   const conversations = createConversations({
@@ -1868,6 +1870,10 @@ export async function createApplication(env: Env): Promise<Application> {
     ...hubAccessCheck.httpDeps,
     ...canonicalCreationRetirement.httpDeps,
     activityDemoPrivate: { repository: activityDemoPrivate, internalToken: env.INTERNAL_API_TOKEN },
+    activityAttemptObjects: {
+      repository: activityAttemptObjects,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     hubModerationDelivery: {
       service: hubModerationDelivery,
       internalToken: env.INTERNAL_API_TOKEN,

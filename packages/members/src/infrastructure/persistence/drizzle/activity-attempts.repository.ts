@@ -226,7 +226,8 @@ export class DrizzleActivityAttemptRepository {
       requestHash: string
     }>,
     now: Date,
-    work: (tx: Tx) => Promise<T>,
+    /** `beforeSql`: o orçamento da transação da criança (a licença do arquivo o usa, F2). */
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
   ) {
     if (operation.actorId !== learner.profileId) throw attemptErrors.notFound()
     return this.inLearnerTransaction(learner, async (tx, beforeSql) => {
@@ -245,7 +246,9 @@ export class DrizzleActivityAttemptRepository {
         if (attempt.sharedSessionId) await this.lockSession(tx, attempt.sharedSessionId)
         await this.lockAttempt(tx, attempt.id)
       }
-      return this.operationInTransaction(tx, operation, now, work)
+      return this.operationInTransaction(tx, operation, now, (inner) =>
+        work(inner, () => this.beforeSql(inner)),
+      )
     })
   }
 

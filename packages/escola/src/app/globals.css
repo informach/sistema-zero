@@ -432,6 +432,8 @@
     padding: 14px 16px;
     font-size: 15px;
     background: var(--sz-escola-page);
+    /* O recado repete o e-mail digitado ("Convite enviado para ..."): quebra no celular. */
+    overflow-wrap: anywhere;
   }
   .escola-alert[data-tone="error"] {
     background: var(--sz-escola-cta-surface);
@@ -710,7 +712,12 @@
   .escola-link[data-tone="danger"] {
     color: var(--sz-escola-danger);
   }
+  /* `position: relative`: quem rola a tabela é também o bloco de contenção do que é absoluto lá
+     dentro (o `escola-sr` do cabeçalho "O que fazer"). Sem isso, a etiqueta de 1 px fica na posição
+     estática, à direita da tabela que passa do cartão, escapa do recorte e alarga a página inteira
+     no celular (G6 Equipe a 390 px). */
   .escola-scroll {
+    position: relative;
     overflow-x: auto;
     max-width: 100%;
   }

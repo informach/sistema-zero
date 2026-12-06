@@ -114,7 +114,9 @@ export default async function ProfilePage() {
                 ? 'not-in-plan'
                 : gamification?.parentControls?.ranking === false
                   ? 'hidden-by-parent'
-                  : null
+                  : gamification?.rankingUnavailable
+                    ? 'unavailable'
+                    : null
             }
             level={gamification?.level ?? null}
             levelHint={levelHint}
