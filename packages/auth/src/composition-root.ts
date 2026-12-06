@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import {
-  LEARNER_REMOVAL_NAMESPACES,
+  LEARNER_REMOVAL_REQUIRED_PEERS,
   type LearnerRemovalNamespace,
 } from '@sistemazero/core/account-removal/learner'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
@@ -614,24 +614,24 @@ export async function createApplication(env: Env): Promise<Application> {
         }
       : {}),
   }
-  const learnerRemovalPeers = env.LEARNER_REMOVAL_PEERS.split(',')
-    .map((name) => name.trim())
-    .filter((name): name is LearnerRemovalNamespace =>
-      (LEARNER_REMOVAL_NAMESPACES as readonly string[]).includes(name),
+  // Ligada, a exclusão exige todos os pares: sem um deles, a finalização deixaria dados para trás.
+  const missingLearnerRemovalPeers = LEARNER_REMOVAL_REQUIRED_PEERS.filter(
+    (name) => !learnerRemovalPeerUrls[name],
+  )
+  if (learnerRemoval && missingLearnerRemovalPeers.length > 0)
+    throw new Error(
+      `LEARNER_REMOVAL_ENABLED exige a URL e o token de todos os pares; faltam: ${missingLearnerRemovalPeers.join(', ')}`,
     )
-  const learnerRemovalWorker =
-    learnerRemoval &&
-    learnerRemovalPeers.length > 0 &&
-    learnerRemovalPeers.every((name) => learnerRemovalPeerUrls[name])
-      ? new LearnerRemovalWorker(
-          learnerRemoval,
-          learnerRemovalPeers.map((namespace) => {
-            const [baseUrl, internalToken] = learnerRemovalPeerUrls[namespace]!
-            return createLearnerRemovalPeerHttpGateway({ namespace, baseUrl, internalToken })
-          }),
-          logger,
-        )
-      : null
+  const learnerRemovalWorker = learnerRemoval
+    ? new LearnerRemovalWorker(
+        learnerRemoval,
+        LEARNER_REMOVAL_REQUIRED_PEERS.map((namespace) => {
+          const [baseUrl, internalToken] = learnerRemovalPeerUrls[namespace]!
+          return createLearnerRemovalPeerHttpGateway({ namespace, baseUrl, internalToken })
+        }),
+        logger,
+      )
+    : null
   const listProfiles = new ListProfilesService(profilesRepo)
   const createProfile = new CreateProfileService(
     profilesRepo,

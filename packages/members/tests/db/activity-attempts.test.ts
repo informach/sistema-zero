@@ -375,7 +375,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     }
     const window = () => {
       const at = h.now().getTime()
-      return { validUntil: at + 2000, assertCurrent: () => at + 1 }
+      return { validUntil: at + 2000, assertCurrent: () => at + 1, requestedBy: kid.userId }
     }
     const receipt = await repository.purge(request, window())
     expect(receipt).toMatchObject({ namespace: 'members', state: 'peer_purged', retained: {} })
@@ -403,6 +403,25 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       .purge({ ...request, target: { ...request.target, profileId: other.profileId } }, window())
       .catch((error: unknown) => error)
     expect(conflict instanceof Error).toBe(true)
+  })
+
+  test('exclusão da criança: perfil-padrão com o UUID de quem pediu não apaga nada e vai à revisão', async () => {
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    const at = h.now().getTime()
+    const receipt = await new DrizzleLearnerRemovalPeerRepository(h.db, h.now).purge(
+      {
+        purpose: 'learner_removal_peer_v1',
+        namespace: 'members',
+        operationId: randomUUID(),
+        target: { kind: 'learner_profile', profileId: kid.profileId },
+        expectedPurposeHash: 'a'.repeat(64),
+      },
+      { validUntil: at + 2000, assertCurrent: () => at + 1, requestedBy: kid.profileId },
+    )
+    expect(receipt.deleted).toEqual({})
+    expect(receipt.retained).toEqual({ ambiguous_legacy_profile: 1 })
+    expect((await get(kid, attempt.id)).status).toBe(200)
   })
 
   test('repetir a operação devolve a mesma tentativa; outro pedido com a mesma chave é conflito', async () => {

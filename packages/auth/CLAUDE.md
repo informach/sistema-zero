@@ -28,16 +28,20 @@ Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-cria
   (lotes 3 e 4); sem eles, o perfil ficaria arquivado sem ninguém apagar.
 - **Trabalhador (lote 4):** `LearnerRemovalWorker`, um ciclo por minuto.
   - Pega as operações vencidas com lease de 2 minutos.
-  - Chama em ordem os pares de `LEARNER_REMOVAL_PEERS` (padrão `members`) que ainda não devolveram
-    recibo, e guarda cada recibo em `receipts`.
-  - O par `hub` existe desde o lote 6 (`/hub/internal/learner-removal/peer`). Para ligar:
-    `LEARNER_REMOVAL_PEERS=members,hub`.
-  - O par `helpdesk` (lote 7) precisa de `HELPDESK_BASE_URL` e `HELPDESK_INTERNAL_TOKEN` (o
-    `INTERNAL_API_TOKEN` do helpdesk). Para ligar: `LEARNER_REMOVAL_PEERS=members,hub,helpdesk`.
-  - O par `arquipelago` (lote 7) precisa de `ARQUIPELAGO_BASE_URL` e `ARQUIPELAGO_INTERNAL_TOKEN`
-    (o `INTERNAL_API_TOKEN` do jogo).
+  - **Histórico escolar antes de tudo:** com vínculo escolar (mesmo encerrado), perfil da escola,
+    ingresso, crachá ou sessão escolar no Auth, a operação vai a `review` na hora de pegar, antes
+    de qualquer par apagar (`schoolHistory`). A equipe confere com a escola.
+  - **Pares fixos:** `LEARNER_REMOVAL_REQUIRED_PEERS` do core (members, hub, helpdesk, arquipelago),
+    nessa ordem. Não há variável de lista. Com `LEARNER_REMOVAL_ENABLED=true`, o Auth NÃO sobe sem
+    a URL e o token de todos: `MEMBERS_BASE_URL`/`MEMBERS_INTERNAL_TOKEN`, `HUB_BASE_URL`/
+    `HUB_INTERNAL_TOKEN`, `HELPDESK_BASE_URL`/`HELPDESK_INTERNAL_TOKEN` e `ARQUIPELAGO_BASE_URL`/
+    `ARQUIPELAGO_INTERNAL_TOKEN` (cada token é o `INTERNAL_API_TOKEN` do serviço). Motivo: um
+    par esquecido deixaria dados para trás depois da finalização, sem volta.
+  - Chama os pares que ainda não devolveram recibo e guarda cada recibo em `receipts`.
   - Na falha, espera de 1 minuto, dobrando, até 1 hora.
 - **Finalização:** com todos os recibos, apaga, nesta ordem:
+  - o histórico de mudanças e a admissão (as duas apontam para a tentativa com RESTRICT; sem
+    isso, todo perfil criado pelo fluxo da família travava a finalização para sempre);
   - tentativas de admissão;
   - guarda;
   - convites;

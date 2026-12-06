@@ -46,6 +46,10 @@ export class LearnerRemovalPeerService {
       return at
     }
     assertCurrent()
-    return this.repository.purge(command, { validUntil, assertCurrent })
+    return this.repository.purge(command, {
+      validUntil,
+      assertCurrent,
+      requestedBy: confirmation.record.requestedBy,
+    })
   }
 }

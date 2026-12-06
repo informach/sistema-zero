@@ -154,6 +154,12 @@ export const LEARNER_REMOVAL_NAMESPACES = [
   'institutions',
   'helpdesk',
 ] as const
+/**
+ * Os pares que TODA exclusão exige, na ordem em que o Auth os chama (decisões de 06/12/2026). As
+ * escolas não têm par: o Auth manda à revisão quem tem histórico escolar. Não é configurável: um
+ * par esquecido deixaria dados da criança para trás depois da finalização, sem volta.
+ */
+export const LEARNER_REMOVAL_REQUIRED_PEERS = ['members', 'hub', 'helpdesk', 'arquipelago'] as const
 export const LearnerRemovalNamespaceSchema = z.enum(LEARNER_REMOVAL_NAMESPACES)
 export type LearnerRemovalNamespace = z.infer<typeof LearnerRemovalNamespaceSchema>
 

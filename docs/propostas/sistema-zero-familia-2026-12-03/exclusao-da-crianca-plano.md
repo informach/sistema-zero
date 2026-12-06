@@ -114,11 +114,25 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
   - Na página da família, "Exclusões marcadas" lista o que foi pedido, com o botão de desistir.
     O perfil arquivado some da lista de filhos.
 - **Para ligar na staging:**
-  - `LEARNER_REMOVAL_ENABLED=true` no Auth (com `LEARNER_REMOVAL_PEERS=members,hub`);
+  - `LEARNER_REMOVAL_ENABLED=true` no Auth, com a URL e o token dos quatro pares (members, hub,
+    helpdesk e arquipelago). Sem algum deles, o Auth não sobe;
+  - `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN` no hub, no helpdesk e no arquipelago-api;
   - as migrations aplicadas.
-  - A finalização SÓ apaga o perfil quando nada ficou retido. Hoje as criações ficam retidas, e a
-    operação vai à revisão. Logo, ligar agora bloqueia e apaga o progresso,
-    mas o perfil fica arquivado esperando a equipe.
+  - A finalização SÓ apaga o perfil quando nada ficou retido. Hoje as criações e o Pensa ficam
+    retidos, e a operação vai à revisão. Logo, ligar agora bloqueia e apaga o resto, mas o perfil
+    de quem tem criações fica arquivado esperando a equipe.
+- **Revisão independente (06/12/2026, noite):** corrigidos
+  - o par Members, que deixava recados, conversas, ajuda, tempo de uso, controles e mais para trás
+    sem declarar. Agora cada tabela do members com coluna de pessoa está classificada em
+    `learner-removal-coverage.ts`, e um teste reprova tabela nova sem classificação;
+  - a finalização no Auth, que travava por FK em todo perfil criado pelo fluxo da família;
+  - a lista de pares configurável, que deixava finalizar sem todos (agora fixa no core);
+  - a revisão por histórico escolar, que só acontecia depois de os pares apagarem;
+  - o perfil legado com o UUID de quem pediu no par Members (agora nada sai e vai à revisão).
+  Ficam anotados, de baixa gravidade: no hub, as reservas finalizadas viram `retired` mas a linha
+    fica, as filas de arquivos guardam o `author_id` depois de entregues, e os anexos de OUTRAS
+    pessoas nos comentários dos jogos da criança saem do banco, mas o arquivo fica no R2.
 - **Faltam:**
   - criações (função da frente Escola);
+  - o Pensa da criança (trava de conta, cota e arquivos próprios): hoje retido;
   - lotes retomáveis para a criança com muitos dados.

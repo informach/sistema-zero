@@ -410,8 +410,20 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
   irmãos. Apaga a vaga, os acessos, os projetos da sala e as revisões, o progresso, as tentativas,
   a presença, a mídia, o replay e o registro. Tira a criança dos participantes, das falas e da
   orientação de cada encontro. As gravações seguem o próprio prazo (`retainUntil`).
-- **Retido (a operação vai à revisão):** as criações (`learning_creations`), que esperam o
-  `eraseCanonicalSubjectCreationsOn` da frente Escola.
+- **Cobertura (política `members-learner-v3`, revisão de 06/12/2026):** cada tabela do
+  `schema.ts` com coluna de pessoa está em `learner-removal-coverage.ts`, como `deleted`, `retained`
+  (contada e manda à revisão), `held` (fica de propósito: acesso, cobrança, migração, recibos) ou
+  `not_child` (conta adulta ou equipe). `tests/unit/learner-removal-coverage.test.ts` reprova tabela
+  nova sem classificação, tabela classificada que não existe e retida sem a coluna da contagem.
+  ⚠️ Tabela nova com perfil: classifique lá e, se for `deleted`, ponha o passo no repositório.
+- **Apagados além das lições:** perfil e controles, tempo de uso, direitos, vínculos do Estúdio,
+  downloads de materiais, recados (e mensagens em cascata), avisos recebidos, conversas (idem),
+  Zappy, jornada kids, execuções de IA e a ajuda (eventos e rotas antes do pedido, por FK).
+- **Retido (a operação vai à revisão):** as criações (`learning_creations` e as tabelas de
+  armazenamento), que esperam o `eraseCanonicalSubjectCreationsOn` da frente Escola, e o Pensa
+  (trava de conta, cota e arquivos próprios).
+- **Perfil legado com o UUID de quem pediu:** o serviço passa `requestedBy`; com `P === requestedBy`
+  nada sai, nem a cerca, e o recibo traz `retained.ambiguous_legacy_profile`.
 - **Ainda não coberto:** a janela de 2 s limita a criança com muitos dados. Lotes retomáveis
   ficam para depois.
 

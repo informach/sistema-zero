@@ -14352,6 +14352,41 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       expect((await worker.runCycle(50))[operationId]).toBeUndefined()
     })
 
+    test('com histórico escolar (vínculo já encerrado), vai à revisão antes de qualquer par apagar', async () => {
+      const home = await household()
+      const operationId = randomUUID()
+      await removal().request(actor(home.principalId), home.profileId, operationId)
+      await current()
+        .db.insert(institutionLinks)
+        .values({
+          id: randomUUID(),
+          subjectId: home.profileId,
+          subjectKind: 'profile',
+          institutionId: randomUUID(),
+          institutionKind: 'escola',
+          role: 'aluno',
+          status: 'ended',
+          startsAt: new Date(now.getTime() - 86_400_000),
+          endsAt: now,
+          createdAt: now,
+          updatedAt: now,
+        })
+      const later = new Date(now.getTime() + 7 * 86_400_000 + 1000)
+      const f = fakePeer()
+      const worker = new LearnerRemovalWorker(
+        removal(() => later),
+        [f.peer],
+        createLogger({ level: 'error' }),
+      )
+      expect((await worker.runCycle(50))[operationId]).toBeUndefined()
+      expect(f.calls).not.toContain(operationId)
+      const [operation] = await current()
+        .db.select()
+        .from(learnerRemovalOperations)
+        .where(eq(learnerRemovalOperations.id, operationId))
+      expect(operation?.state).toBe('review')
+    })
+
     test('par fora do ar espera; recibo com algo retido vai à revisão e o perfil fica', async () => {
       const down = await household()
       const downOperation = randomUUID()

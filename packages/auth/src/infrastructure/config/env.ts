@@ -124,9 +124,8 @@ const EnvSchema = z
     // Exclusão definitiva do perfil da criança (06/12/2026). Desligada até existirem o trabalhador e
     // os pares: sem eles, o perfil ficaria arquivado depois do prazo sem ninguém apagar.
     LEARNER_REMOVAL_ENABLED: optionalBool(false),
-    // Os serviços que apagam a criança, na ordem (`members,hub,...`). A finalização exige o recibo
-    // de TODOS os listados; os que ainda não têm par ficam de fora até existirem.
-    LEARNER_REMOVAL_PEERS: z.string().default('members'),
+    // Os pares são fixos (`LEARNER_REMOVAL_REQUIRED_PEERS` do core): ligada, o Auth exige a URL e o
+    // token de cada um (members, hub, helpdesk e arquipelago) e não sobe sem eles.
     HUB_BASE_URL: z.string().url().optional(),
     HUB_INTERNAL_TOKEN: z
       .string()

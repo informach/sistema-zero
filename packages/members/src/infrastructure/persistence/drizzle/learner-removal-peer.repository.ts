@@ -14,6 +14,7 @@ import {
 import { DrizzleActivityAttemptObjectsRepository } from './activity-attempt-objects.repository'
 import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import type { Database } from './db'
+import { MEMBERS_LEARNER_COVERAGE } from './learner-removal-coverage'
 import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
 import { purgeLiveLearner } from './live-purge'
 import { withPrivateLearningStorage } from './private-learning-storage'
@@ -32,7 +33,6 @@ import {
   leagueMembership,
   learningAttempts,
   learningCourseRatings,
-  learningCreations,
   learningPreferences,
   learningSavedCourses,
   lessonBlockProgress,
@@ -60,7 +60,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v2'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v3'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -144,6 +144,65 @@ const DELETE_STEPS: Step[] = [
     where: (p) => eq(activitySuggestions.profileId, p),
   },
 ]
+
+const T = (table: string) => sql`${sql.identifier('members')}.${sql.identifier(table)}`
+const byUser = (p: string) => sql`user_id=${p}::uuid`
+const byProfile = (p: string) => sql`profile_id=${p}::uuid`
+const bySubject = (p: string) => sql`subject_kind='learner_profile' and subject_id=${p}::uuid`
+const byLessonFact = (p: string) => sql`subject_kind='learner_profile' and user_id=${p}::uuid`
+
+/**
+ * O resto do que é da criança (revisão do lote 3): perfil, controles, tempo de uso, recados,
+ * conversas, ajuda, jornada kids e IA. Em SQL direto, na ordem das FKs (os eventos e as rotas da
+ * ajuda apontam para o pedido com RESTRICT). As mensagens dos recados e das conversas caem em
+ * cascata. A lista completa por tabela está em `learner-removal-coverage.ts`.
+ */
+const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
+  { key: 'course_ratings', where: byLessonFact },
+  { key: 'studio_lesson_bindings', where: byLessonFact },
+  { key: 'lesson_material_downloads', where: byLessonFact },
+  { key: 'learning_lesson_subjects', where: bySubject },
+  { key: 'profile_preferences', where: byUser },
+  { key: 'parent_controls', where: byUser },
+  { key: 'usage_time_days', where: byUser },
+  { key: 'usage_time_clocks', where: byUser },
+  { key: 'entitlements', where: byUser },
+  { key: 'teacher_threads', where: byUser },
+  { key: 'teacher_broadcast_recipients', where: byProfile },
+  { key: 'system_team_broadcast_recipients', where: byProfile },
+  { key: 'learning_conversations', where: bySubject },
+  { key: 'zappy_conversations', where: byUser },
+  { key: 'kids_journey_earned', where: byUser },
+  { key: 'kids_journey_preparation_owners', where: byUser },
+  { key: 'studio_ai_runs', where: byUser },
+  {
+    key: 'help_route_events',
+    where: (p) =>
+      sql`request_id in (select id from ${T('help_requests')} where profile_id=${p}::uuid) or conversation_id in (select conversation_id from ${T('help_routes')} where subject_kind='profile' and subject_id=${p}::uuid)`,
+  },
+  { key: 'help_routes', where: (p) => sql`subject_kind='profile' and subject_id=${p}::uuid` },
+  { key: 'help_requests', where: byProfile },
+]
+
+/** O que fica e vai à revisão, contado pela coluna da classificação. */
+async function countRetained(tx: Tx, profileId: string, beforeSql: Budget) {
+  const retained: Record<string, number> = {}
+  for (const [table, rule] of Object.entries(MEMBERS_LEARNER_COVERAGE)) {
+    if (rule.action !== 'retained') continue
+    const where =
+      rule.by !== 'subject'
+        ? sql`${sql.identifier(rule.by)}=${profileId}::uuid`
+        : table === 'learning_creations'
+          ? sql`${bySubject(profileId)} and deleted_at is null`
+          : bySubject(profileId)
+    await beforeSql()
+    const [row] = await tx.execute<{ count: number }>(
+      sql`select count(*)::int as count from ${T(table)} where ${where}`,
+    )
+    if (row?.count) retained[table] = row.count
+  }
+  return retained
+}
 
 async function count(tx: Tx, query: SQL) {
   const [row] = await tx.execute<{ count: number }>(
@@ -285,7 +344,7 @@ export class DrizzleLearnerRemovalPeerRepository {
 
   async purge(
     input: LearnerRemovalPeerRequest,
-    window: { validUntil: number; assertCurrent: () => number },
+    window: { validUntil: number; assertCurrent: () => number; requestedBy: string },
   ): Promise<LearnerRemovalPeerReceipt> {
     const command = LearnerRemovalPeerRequestSchema.parse(input)
     if (command.namespace !== 'members') throw new LearnerRemovalPeerConflictError()
@@ -334,35 +393,42 @@ export class DrizzleLearnerRemovalPeerRepository {
           await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key},0))`)
         }
         const now = this.clock()
-        // A cerca: nenhum escritor grava mais para esta criança.
-        if (canonical && !canonical.deletedAt) {
+        // Perfil-padrão legado com o UUID da conta de quem pediu: o que é do adulto tem a mesma
+        // chave em várias tabelas e não se distingue. Nada sai; a equipe confere.
+        const deleted: Record<string, number> = {},
+          queued: Record<string, number> = {}
+        let retained: Record<string, number> = { ambiguous_legacy_profile: 1 }
+        if (profileId !== window.requestedBy) {
+          // A cerca: nenhum escritor grava mais para esta criança.
+          if (canonical && !canonical.deletedAt) {
+            await budget()
+            await tx
+              .update(canonicalLearnerProfiles)
+              .set({ deletedAt: now })
+              .where(eq(canonicalLearnerProfiles.profileId, profileId))
+          }
+          const attempts = await eraseLearnerAttemptsOn(tx, profileId, budget, objects)
+          Object.assign(deleted, attempts.deleted)
+          Object.assign(queued, attempts.queued)
+          for (const step of DELETE_STEPS) {
+            await budget()
+            deleted[step.key] = await count(
+              tx,
+              sql`delete from ${step.table} where ${step.where(profileId)} returning 1`,
+            )
+          }
+          // As oficinas ao vivo: vaga, projetos da sala, presença, progresso e falas dela no encontro.
           await budget()
-          await tx
-            .update(canonicalLearnerProfiles)
-            .set({ deletedAt: now })
-            .where(eq(canonicalLearnerProfiles.profileId, profileId))
+          Object.assign(deleted, await purgeLiveLearner(tx, profileId))
+          for (const step of MORE_DELETE_STEPS) {
+            await budget()
+            deleted[step.key] = await count(
+              tx,
+              sql`delete from ${T(step.key)} where ${step.where(profileId)} returning 1`,
+            )
+          }
+          retained = await countRetained(tx, profileId, budget)
         }
-        const attempts = await eraseLearnerAttemptsOn(tx, profileId, budget, objects)
-        const deleted: Record<string, number> = { ...attempts.deleted }
-        for (const step of DELETE_STEPS) {
-          await budget()
-          deleted[step.key] = await count(
-            tx,
-            sql`delete from ${step.table} where ${step.where(profileId)} returning 1`,
-          )
-        }
-        await budget()
-        const [creations] = await tx.execute<{ count: number }>(
-          sql`select count(*)::int as count from ${learningCreations} where subject_kind='learner_profile' and subject_id=${profileId}::uuid and deleted_at is null`,
-        )
-        // As oficinas ao vivo: vaga, projetos da sala, presença, progresso e falas dela no encontro.
-        await budget()
-        Object.assign(deleted, await purgeLiveLearner(tx, profileId))
-        const retained = Object.fromEntries(
-          Object.entries({ learning_creations: creations?.count ?? 0 }).filter(
-            ([, value]) => value > 0,
-          ),
-        )
         const base = {
           namespace: 'members' as const,
           operationId: command.operationId,
@@ -372,9 +438,7 @@ export class DrizzleLearnerRemovalPeerRepository {
           policy: MEMBERS_LEARNER_POLICY,
           completedAt: now.toISOString(),
           deleted: Object.fromEntries(Object.entries(deleted).filter(([, value]) => value > 0)),
-          queued: Object.fromEntries(
-            Object.entries(attempts.queued).filter(([, value]) => value > 0),
-          ),
+          queued: Object.fromEntries(Object.entries(queued).filter(([, value]) => value > 0)),
           retained,
         }
         const receipt: LearnerRemovalPeerReceipt = {

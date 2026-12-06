@@ -93,6 +93,18 @@ async function principalOf(tx: Tx, userId: string, profileId: string) {
  * perfil a `active`. Os aparelhos e códigos de estudo são revogados na hora (desistindo, a família
  * autoriza de novo).
  */
+/**
+ * Histórico escolar da criança no Auth (vínculo, perfil da escola, ingresso, crachá, sessão). Os
+ * registros da escola não são apagados (decisão de 06/12/2026): com histórico, a operação vai à
+ * revisão da equipe ANTES de qualquer par apagar, para a equipe conferir com a escola.
+ */
+async function schoolHistory(tx: Tx, profileId: string) {
+  const [row] = await tx.execute<{ count: number }>(
+    sql`select (select count(*) from ${institutionLinks} where subject_kind='profile' and subject_id=${profileId}::uuid) + (select count(*) from ${institutionLearnerProfiles} where profile_id=${profileId}::uuid or provisional_profile_id=${profileId}::uuid) + (select count(*) from ${institutionAccessTickets} where profile_id=${profileId}::uuid or redeemed_profile_id=${profileId}::uuid) + (select count(*) from ${institutionBadges} where profile_id=${profileId}::uuid) + (select count(*) from ${institutionSchoolSessions} where profile_id=${profileId}::uuid) as count`,
+  )
+  return Number(row?.count ?? 0)
+}
+
 export class DrizzleLearnerRemovalRepository {
   constructor(
     private readonly db: Database,
@@ -395,12 +407,23 @@ export class DrizzleLearnerRemovalRepository {
         .orderBy(asc(operations.eraseAfter), asc(operations.id))
         .limit(limit)
         .for('update', { skipLocked: true })
-      for (const row of rows)
+      const due: typeof rows = []
+      for (const row of rows) {
+        // Com histórico escolar, nada é apagado: vai à revisão antes dos pares.
+        if ((await schoolHistory(tx, row.profileId)) > 0) {
+          await tx
+            .update(operations)
+            .set({ state: 'review', leaseUntil: null })
+            .where(eq(operations.id, row.id))
+          continue
+        }
         await tx
           .update(operations)
           .set({ state: 'erasing', leaseUntil: new Date(now.getTime() + 120_000) })
           .where(eq(operations.id, row.id))
-      return rows.map((row) => ({
+        due.push(row)
+      }
+      return due.map((row) => ({
         operationId: row.id,
         profileId: row.profileId,
         purposeHash: row.purposeHash,
@@ -454,10 +477,7 @@ export class DrizzleLearnerRemovalRepository {
       if (decision === 'incomplete') return 'incomplete'
       const now = this.clock()
       const profileId = row.profileId
-      const school = await tx.execute<{ count: number }>(
-        sql`select (select count(*) from ${institutionLearnerProfiles} where profile_id=${profileId}::uuid or provisional_profile_id=${profileId}::uuid) + (select count(*) from ${institutionAccessTickets} where profile_id=${profileId}::uuid or redeemed_profile_id=${profileId}::uuid) + (select count(*) from ${institutionBadges} where profile_id=${profileId}::uuid) + (select count(*) from ${institutionSchoolSessions} where profile_id=${profileId}::uuid) as count`,
-      )
-      if (decision === 'review' || Number(school[0]?.count ?? 0) > 0) {
+      if (decision === 'review' || (await schoolHistory(tx, profileId)) > 0) {
         await tx
           .update(operations)
           .set({ state: 'review', leaseUntil: null })
@@ -478,6 +498,12 @@ export class DrizzleLearnerRemovalRepository {
       const plain = async (query: SQL) => {
         await tx.execute(query)
       }
+      // A admissão aponta para a tentativa atual e o histórico de mudanças para cada tentativa, as
+      // duas com RESTRICT: saem antes das tentativas (a admissão cairia só com o perfil, no fim).
+      await plain(
+        sql`delete from auth.profile_admission_changes where profile_id=${profileId}::uuid`,
+      )
+      await plain(sql`delete from auth.profile_admissions where profile_id=${profileId}::uuid`)
       await chain('auth.profile_admission_attempts', 'predecessor_id')
       await plain(sql`delete from ${profileGuardians} where profile_id=${profileId}::uuid`)
       await plain(sql`delete from ${guardianInvitations} where profile_id=${profileId}::uuid`)
