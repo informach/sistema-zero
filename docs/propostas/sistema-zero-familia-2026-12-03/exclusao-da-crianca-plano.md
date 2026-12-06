@@ -114,7 +114,10 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
     mas o perfil fica arquivado esperando a equipe.
 - **Faltam:**
   - criações (função da frente Escola);
-  - o par institutions;
+  - o par institutions. Hoje o Auth já recusa o pedido com vínculo escolar ativo e manda à revisão a
+    criança com qualquer histórico escolar no Auth. Os registros da escola (tarefas, resultados,
+    inscrições) são da escola: o que sai deles depende de decisão. Lê-los exige o papel
+    `institutions_staff` (RLS forçado).
   - decidir se o relato de segurança da criança no helpdesk some (hoje fica guardado, contado em
     `held`; todo relato dela nasce `safety`);
   - lotes retomáveis para a criança com muitos dados.
