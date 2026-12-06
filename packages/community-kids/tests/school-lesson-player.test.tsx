@@ -185,7 +185,7 @@ test('"Chamar a professora" manda o recado da atividade, com a prova da sessão'
   expect(help?.session).toBe(SESSAO)
 })
 
-test('C2b: a entrega pela galeria segue fora do tablet, com o texto no lugar do envio', async () => {
+test('D3: a galeria da aula no tablet escolhe entre os trabalhos desta aula, nunca a galeria de casa', async () => {
   mount({
     ...lesson,
     blocks: [
@@ -194,21 +194,24 @@ test('C2b: a entrega pela galeria segue fora do tablet, com o texto no lugar do 
         kind: 'pinta',
         sortOrder: 1,
         blockRevision: 'g'.repeat(32),
-        content: { kind: 'pinta', gallery: { minItems: 1, maxItems: 2 } },
+        content: { kind: 'pinta', initialAsset: null, gallery: { minItems: 1, maxItems: 2 } },
       },
     ],
-  } as unknown as LessonDetailView)
+  })
+  fireEvent.click(await screen.findByRole('button', { name: 'Escolher nesta aula' }))
+  // A aula não tem editor do Pinta: não há trabalho desta aula para escolher.
   await waitFor(() =>
     expect(
       screen.queryAllByText(
-        'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
-      ).length > 0,
-    ).toBe(true),
+        'Ainda não há trabalho guardado nesta aula. Faça a parte do Pinta e volte aqui.',
+      ).length,
+    ).toBe(1),
   )
-  // Nenhum seletor da galeria de casa, e o texto antigo do Pinta (o envio fechado) sumiu.
+  // Nenhum seletor da galeria de casa e nenhum texto da galeria fechada.
   expect(screen.queryAllByRole('button', { name: /Escolher no/ }).length).toBe(0)
-  expect(screen.queryAllByText(/O envio do desenho ainda não abre/).length).toBe(0)
+  expect(screen.queryAllByText(/galeria de casa/).length).toBe(0)
   expect(calls.some((call) => call.url.endsWith('/gallery-delivery'))).toBe(false)
+  expect(calls.some((call) => call.url.startsWith('/api/creations'))).toBe(false)
 })
 
 test('C3: com o perfil da família, o Estúdio, o Pinta e o Molda da aula mostram o texto no lugar do editor', async () => {
@@ -233,12 +236,13 @@ test('C3: com o perfil da família, o Estúdio, o Pinta e o Molda da aula mostra
   const texto =
     'Com o seu perfil da família, este trabalho ainda não fica guardado no tablet da escola. Faça esta parte em casa ou chame a professora.'
   await waitFor(() => expect(screen.queryAllByText(texto).length).toBe(2))
-  // A galeria segue com o texto dela.
+  // D3: sem trabalho da aula guardado no tablet, a galeria diz isso no lugar do envio.
   expect(
     screen.queryAllByText(
-      'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+      'Com o seu perfil da família, os trabalhos desta aula ainda não ficam guardados no tablet. Faça esta entrega em casa ou chame a professora.',
     ).length,
   ).toBe(1)
+  expect(screen.queryAllByRole('button', { name: 'Escolher nesta aula' }).length).toBe(0)
   // Nenhum rascunho da aula foi pedido.
   expect(calls.some((call) => call.url.startsWith('/api/escola/aulas/'))).toBe(false)
 })
@@ -313,7 +317,7 @@ test('C2: a aula da prova do navegador, com o mesmo BFF falso, vai da parte do t
   expect(posts.some((post) => post.path.startsWith('/api/members/'))).toBe(false)
 })
 
-test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, sem o mural, e a galeria fica fechada', async () => {
+test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, com o mural e a galeria da aula', async () => {
   // A aula e as respostas da página de `tests/escola-aula-browser.mjs` (o módulo compartilhado com
   // o fixture do navegador) na frente do mesmo BFF falso. Antes da correção, o parser dos blocos
   // recusava o documento Python (sem `index.html`) e o bloco do Estúdio sumia da aula.
@@ -358,13 +362,12 @@ test('C2b: a aula com Python da prova do navegador monta o bloco do Estúdio, se
   Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
   try {
     mount(python)
-    await waitFor(() =>
-      expect(
-        screen.queryAllByText(
-          'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
-        ).length > 0,
-      ).toBe(true),
+    // D3: a galeria da aula escolhe entre os trabalhos desta aula (nunca a galeria de casa).
+    await waitFor(
+      () => expect(screen.queryAllByRole('button', { name: 'Escolher nesta aula' }).length).toBe(1),
+      { timeout: 10_000 },
     )
+    expect(screen.queryAllByText(/galeria de casa/).length).toBe(0)
     // O bloco do Estúdio está na aula, no lugar do "Compartilhar": D2, o Python vai ao mural da
     // escola com a mesma régua do Clássico ("Mandar para o mural da escola").
     await waitFor(() =>

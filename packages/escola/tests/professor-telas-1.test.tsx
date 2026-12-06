@@ -344,8 +344,13 @@ describe('A3: P4 Jornada', () => {
     )
     expect(has('EF05CO04')).toBe(true)
     expect(has('Não conclui no tablet')).toBe(true)
-    // C2b: o envio do desenho do Pinta e o Python abriram no tablet; a galeria segue fora.
-    expect(has(/a entrega pela galeria, o certificado/)).toBe(true)
+    // D3: a galeria da aula abriu no tablet; só fecha sem trabalhos desta aula para escolher.
+    expect(
+      has(
+        /o certificado, um material para baixar, uma ação na plataforma ou uma galeria sem trabalhos desta aula/,
+      ),
+    ).toBe(true)
+    expect(has(/a entrega pela galeria/)).toBe(false)
     expect(has(/desenho do Pinta/)).toBe(false)
     expect(has(/a conclusão fica para casa/)).toBe(true)
     expect(has('2 de 4 aulas de Faísca')).toBe(true)

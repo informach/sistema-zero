@@ -14,8 +14,8 @@ import type { CourseDetailView, LessonDetailView } from '../src/lib/types'
 /**
  * Revisão do C3b (Sistema Zero Escola): o player da aula EM CASA do perfil que a família assumiu
  * da escola segue a leitura da aula (o servidor decide). `canonical`: o envio do desenho do Pinta
- * vai ao BFF do objeto canônico (`/api/aulas/:aula/entregas/pinta/:bloco`) e só a galeria mostra o
- * texto. `school_origin_preparing`: o perfil ainda não foi admitido, nenhum escritor guardaria, então
+ * vai ao BFF do objeto canônico (`/api/aulas/:aula/entregas/pinta/:bloco`) e, desde o D3, a galeria
+ * da aula também (`/api/aulas/:aula/entregas/galeria/:bloco`). `school_origin_preparing`: o perfil ainda não foi admitido, nenhum escritor guardaria, então
  * o Estúdio, o Pinta e o Molda mostram o texto do preparo no lugar do editor e nenhum rascunho é
  * pedido. Compara textos e booleanos.
  */
@@ -114,13 +114,14 @@ function mount(lesson: LessonDetailView) {
 }
 
 describe('revisão do C3b: o player de casa do perfil assumido da escola', () => {
-  test('canonical: o desenho do Pinta vai ao BFF do objeto canônico; só a galeria fica com o texto', () => {
+  test('canonical: o desenho do Pinta e a galeria da aula vão aos BFFs do objeto canônico', () => {
     const options = schoolOriginLessonPlayer('canonical')
     expect(options.pintaDeliveryUrl?.(AULA, 'b/1')).toBe(`/api/aulas/${AULA}/entregas/pinta/b%2F1`)
-    expect(options.deliveryUnavailable).toEqual({
-      gallery: SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE.gallery,
-    })
-    expect('pinta' in (options.deliveryUnavailable ?? {})).toBe(false)
+    // D3: a galeria escolhe entre os trabalhos desta aula, pelo BFF de casa.
+    expect(options.lessonGallery?.url?.(AULA, 'g/1')).toBe(
+      `/api/aulas/${AULA}/entregas/galeria/g%2F1`,
+    )
+    expect(options.deliveryUnavailable === undefined).toBe(true)
     expect(options.editorUnavailable === undefined).toBe(true)
     // O perfil criado pela família (sem o campo) segue com o player de sempre.
     expect(schoolOriginLessonPlayer(undefined)).toEqual({})

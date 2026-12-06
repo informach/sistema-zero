@@ -124,10 +124,19 @@ export interface LessonPlayerContextValue {
   onLearnerActivity?: () => void
   /**
    * C2 (tablet da escola): a entrega que esta sessão não alcança. O bloco mostra o texto no lugar do
-   * botão de enviar. C2b: o desenho do Pinta abriu ao crachá; a entrega pela galeria ainda só vale
-   * na conta. Ausente = as entregas de sempre.
+   * botão de enviar. C2b: o desenho do Pinta abriu ao crachá. D3: a galeria também (`lessonGallery`);
+   * o texto da galeria fica só para quem não guarda os trabalhos da aula (o perfil da família no
+   * tablet, o perfil da escola ainda em preparo em casa). Ausente = as entregas de sempre.
    */
   deliveryUnavailable?: { pinta?: string; gallery?: string }
+  /**
+   * D3 (tablet da escola e casa do perfil que veio da escola): a galeria da aula escolhe entre os
+   * trabalhos DESTA aula (o rascunho guardado de cada editor do Estúdio ou do Pinta da aula, na
+   * nuvem `lessonDrafts`), nunca as criações livres. `url` é onde a entrega vai; ausente, o caminho
+   * de sempre da aula (o documento do tablet desvia ao BFF do crachá). Ausente = a galeria de
+   * sempre (as criações guardadas na conta).
+   */
+  lessonGallery?: { url?: (lessonId: string, blockId: string) => string }
   /**
    * Revisão do C3b: onde o bloco do Pinta envia o desenho da aula. Ausente = a rota de sempre
    * (`/api/members/lessons/:aula/blocks/:bloco/pinta-document-delivery`). Em casa, o perfil que a

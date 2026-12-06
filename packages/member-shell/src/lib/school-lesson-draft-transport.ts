@@ -283,6 +283,7 @@ function canalEscola(
       formatVersion?: number
       syncedAt: string
       contentFingerprint?: string | null
+      name?: unknown
     },
     blockId: string,
     serverNow: number,
@@ -291,6 +292,10 @@ function canalEscola(
     return {
       revision: item.revision,
       ...(item.formatVersion !== undefined ? { formatVersion: item.formatVersion } : {}),
+      // D3: o nome do índice, para a galeria da aula mostrar os trabalhos desta aula.
+      ...(typeof item.name === 'string' && item.name.trim()
+        ? { name: item.name.trim().slice(0, 120) }
+        : {}),
       // Revisão do C2b: selado só quando o servidor diz (o Members confere o objeto guardado). A
       // entrega do desenho confere esse estado antes de enviar.
       ...(ferramenta === 'pinta' && sealed

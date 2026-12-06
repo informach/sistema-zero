@@ -7,6 +7,7 @@ import {
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import type { CallOpts, GatewayResponse } from '../server/gateway'
+import { createSchoolGalleryDelivery } from '../server/school-gallery-delivery'
 import { createSchoolPintaDelivery } from '../server/school-pinta-delivery'
 import type { SchoolTabletModule } from '../server/school-tablet'
 import type { SchoolTabletClaims } from '../server/session'
@@ -153,9 +154,12 @@ const ROUTES: readonly Route[] = [
     body: 'project-check-warm',
   },
 ]
-/** C2b: a entrega do desenho do Pinta (transporte privado) e a galeria (fechada ao crachá). */
+/**
+ * C2b: a entrega do desenho do Pinta (transporte privado). D3: a galeria da aula, também pelo
+ * transporte privado, escolhendo entre os trabalhos desta aula (nunca as criações livres).
+ */
 const PINTA_DELIVERY = new RegExp(`^lessons/(${UUID})/blocks/(${UUID})/pinta-document-delivery$`)
-const GALLERY_DELIVERY = new RegExp(`^lessons/${UUID}/blocks/${UUID}/gallery-delivery$`)
+const GALLERY_DELIVERY = new RegExp(`^lessons/(${UUID})/blocks/(${UUID})/gallery-delivery$`)
 const RUNTIME_PATH = new RegExp(`^lessons/(${UUID})/blocks/(${UUID})/studio-runtime$`)
 const SMALL = 64_000
 const LARGE = 2 * 1024 * 1024
@@ -308,13 +312,17 @@ export function createSchoolLearningRoutes({
   tablet,
   gateway,
   delivery: injected,
+  gallery: injectedGallery,
 }: {
   tablet: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>
-  /** C2b: o transporte privado da entrega do Pinta (HMAC do member-shell). */
+  /** C2b: o transporte privado da entrega do Pinta (HMAC do member-shell). D3: e o da galeria. */
   gateway?: { gatewayFetchHmac: (path: string, opts: CallOpts) => Promise<GatewayResponse> }
   delivery?: ReturnType<typeof createSchoolPintaDelivery>
+  /** D3: a galeria da aula com os trabalhos desta aula (transporte privado). */
+  gallery?: Pick<ReturnType<typeof createSchoolGalleryDelivery>, 'deliver'>
 }) {
   const delivery = injected ?? (gateway ? createSchoolPintaDelivery({ gateway }) : null)
+  const gallery = injectedGallery ?? (gateway ? createSchoolGalleryDelivery({ gateway }) : null)
   async function handle(req: Request, ctx: { params: Promise<{ path?: string[] }> }) {
     const session = await tablet.readSession()
     if (!session) return error(401, 'SCHOOL_SESSION_REQUIRED')
@@ -327,14 +335,18 @@ export function createSchoolLearningRoutes({
     if (!segments.length || segments.some((segment) => !segment || segment.includes('/')))
       return error(404, 'NOT_FOUND')
     const path = segments.join('/')
-    // C2b: a galeria escolhe trabalhos da ferramenta livre, que o crachá não tem. Fica fechada, com
-    // a recusa explícita (o tablet mostra o texto no lugar do envio).
-    if (req.method === 'POST' && GALLERY_DELIVERY.test(path))
-      return error(
-        403,
-        'SCHOOL_GALLERY_DELIVERY_CLOSED',
-        'Esta entrega usa a galeria de casa e não abre no tablet da escola.',
+    // D3: a galeria da aula escolhe entre os trabalhos DESTA aula (os rascunhos do C1 dos editores
+    // da ferramenta dela), pelo transporte privado. Nunca as criações livres, que o crachá não tem.
+    const galleryPath = req.method === 'POST' ? GALLERY_DELIVERY.exec(path) : null
+    if (galleryPath?.[1] && galleryPath[2]) {
+      if (!gallery) return error(503, 'GALLERY_DELIVERY_FAILED')
+      return gallery.deliver(
+        req,
+        session,
+        galleryPath[1].toLowerCase(),
+        galleryPath[2].toLowerCase(),
       )
+    }
     const pinta = req.method === 'POST' ? PINTA_DELIVERY.exec(path) : null
     if (pinta?.[1] && pinta[2]) {
       if (!delivery) return error(503, 'PINTA_DELIVERY_FAILED')
