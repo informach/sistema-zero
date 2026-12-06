@@ -24,6 +24,7 @@ import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
+import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
 import { DrizzleActivityDemoNoticeRepository } from './infrastructure/persistence/drizzle/activity-demo-notice.repository'
@@ -107,6 +108,8 @@ export function createActivityPlayer(input: {
     confirmers: NO_CONFIRMER_IN_F1,
     clock: input.clock,
     logger: input.logger,
+    // P1-11 F2: licença por arquivo no pedido da chave; o commit só aceita a emitida.
+    objects: new DrizzleActivityAttemptObjectsRepository(input.db, input.clock),
   })
   const journeys = new JourneyExecutionService({
     repository,

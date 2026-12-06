@@ -2003,6 +2003,13 @@
       "when": 1796526688931,
       "tag": "0285_school_legacy_creation_fence",
       "breakpoints": true
+    },
+    {
+      "idx": 286,
+      "version": "7",
+      "when": 1796557520326,
+      "tag": "0286_bouncy_stepford_cuckoos",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type {
   AccessAction,
   AccessDecision,
@@ -11,6 +12,7 @@ import {
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
   type AttemptCompletionFacts,
+  AttemptObjectPermitSchema,
   type AttemptProjectSource,
   AttemptVersionCommandSchema,
   attemptProjectKey,
@@ -53,6 +55,7 @@ import {
   ActivityAccessUnavailableError,
   ActivityRevisionWithdrawnError,
 } from '../../domain/activity-library/errors'
+import type { AttemptObjectLicenses } from '../../domain/ports/activity-attempt-objects.port'
 import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalogue.port'
 import type {
   AttemptRecord,
@@ -71,6 +74,10 @@ import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 import { activityCatalogueQuery, qualifyCataloguePage } from './catalogue-page'
 
 type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
+/** A transação da operação da criança (a mesma que `inLearnerOperation` entrega). */
+type AttemptTx = Parameters<
+  Parameters<DrizzleActivityAttemptRepository['inLearnerOperation']>[5]
+>[0]
 type Repository = Pick<
   DrizzleActivityAttemptRepository,
   | 'inLearnerOperation'
@@ -179,6 +186,14 @@ function deniedMessage(decision: Extract<AccessDecision, { status: 'denied' }>) 
  * variante e das evidências gravadas; o navegador nunca envia resultado. Biblioteca não chama a
  * gamificação: nenhum XP, moeda, posto ou ranking.
  */
+/**
+ * O commit com a licença emitida no pedido da chave (F2). Opcional no esquema para que a
+ * tentativa de outra criança continue recebendo 404 (dono conferido antes); exigida logo depois.
+ */
+const CommitAttemptProjectWithPermitSchema = CommitAttemptProjectCommandSchema.unwrap()
+  .extend({ permit: AttemptObjectPermitSchema.optional() })
+  .readonly()
+
 export class ActivityAttemptService {
   constructor(
     private readonly deps: {
@@ -192,6 +207,11 @@ export class ActivityAttemptService {
       confirmers: ActivityConfirmerDirectory
       clock: () => Date
       logger: Logger
+      /**
+       * P1-11 F2: as licenças dos arquivos. Sem ela (testes antigos, ambiente sem a migration),
+       * vale a chave antiga derivada do conteúdo.
+       */
+      objects?: AttemptObjectLicenses<AttemptTx>
     },
   ) {}
 
@@ -732,7 +752,12 @@ export class ActivityAttemptService {
     stepId: string,
     raw: unknown,
   ) {
-    const command = parse(CommitAttemptProjectCommandSchema, raw)
+    const objects = this.deps.objects
+    // F2: com as licenças ligadas, o commit leva a licença emitida no pedido da chave.
+    const command = parse(
+      objects ? CommitAttemptProjectWithPermitSchema : CommitAttemptProjectCommandSchema,
+      raw,
+    )
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     this.projectStep(attempt, stepId)
@@ -740,6 +765,17 @@ export class ActivityAttemptService {
     await this.allowed(learner, attempt.libraryId, 'edit', attempt.id)
     const owner = this.ownerOf(attempt)
     const ownerId = ownerIdOf(owner)
+    const permit = 'permit' in command ? (command.permit ?? null) : null
+    if (objects && !permit) throw new ValidationError('Projeto inválido.')
+    if (
+      permit &&
+      (permit.ownerKind !== owner.kind ||
+        permit.ownerId !== ownerId ||
+        permit.stepId !== stepId ||
+        permit.sha256 !== command.sha256 ||
+        permit.writerProfileId !== learner.profileId)
+    )
+      throw new ActivityAccessDeniedError()
     const now = this.deps.clock()
     const { response } = await this.deps.repository.inLearnerOperation(
       learner,
@@ -752,7 +788,7 @@ export class ActivityAttemptService {
         requestHash: requestHashOf('attempt.project', `${attemptId}:${stepId}`, command),
       },
       now,
-      async (tx) => {
+      async (tx, beforeSql) => {
         if (attempt.sharedSessionId) {
           await this.deps.repository.lockSession(tx, attempt.sharedSessionId)
           await this.deps.repository.setOperator(
@@ -763,6 +799,10 @@ export class ActivityAttemptService {
           )
         }
         await this.deps.repository.touchWorking(tx, attempt.id, now)
+        const storageKey =
+          objects && permit
+            ? await objects.requireIssued(tx, permit, beforeSql)
+            : attemptProjectKey(ownerId, stepId, command.sha256)
         const revision = await this.deps.repository.insertRevision(
           tx,
           owner,
@@ -772,7 +812,7 @@ export class ActivityAttemptService {
             expectedRevision: command.expectedRevision,
             sha256: command.sha256,
             bytes: command.bytes,
-            storageKey: attemptProjectKey(ownerId, stepId, command.sha256),
+            storageKey,
             writerProfileId: learner.profileId,
             operationId: command.operationId,
           },
@@ -792,7 +832,35 @@ export class ActivityAttemptService {
     if (!isOpenAttemptState(attempt.state)) throw attemptErrors.closed()
     await this.allowed(learner, attempt.libraryId, 'edit', attempt.id)
     if (!/^[0-9a-f]{64}$/.test(sha256)) throw new ValidationError('Projeto inválido.')
-    return { storageKey: attemptProjectKey(ownerIdOf(this.ownerOf(attempt)), stepId, sha256) }
+    const owner = this.ownerOf(attempt)
+    const objects = this.deps.objects
+    if (!objects) return { storageKey: attemptProjectKey(ownerIdOf(owner), stepId, sha256) }
+    // F2: a intenção é registrada ANTES do PUT: uma licença por arquivo, com endereço novo.
+    const { response } = await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
+      {
+        actorId: learner.profileId,
+        operationId: randomUUID(),
+        kind: 'attempt.project-key',
+        requestHash: requestHashOf('attempt.project-key', `${attemptId}:${stepId}`, { sha256 }),
+      },
+      this.deps.clock(),
+      async (tx, beforeSql) => ({
+        ...(await objects.issue(
+          tx,
+          {
+            owner: { kind: owner.kind, id: ownerIdOf(owner) },
+            writerProfileId: learner.profileId,
+            stepId,
+            sha256,
+          },
+          beforeSql,
+        )),
+      }),
+    )
+    return AttemptObjectPermitSchema.parse(response)
   }
 
   // ── Conferir, declarar e concluir ──────────────────────────────────────────────────────

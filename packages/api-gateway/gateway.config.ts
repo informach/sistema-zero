@@ -4786,6 +4786,54 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-claim',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/claim',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-confirm',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/confirm',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // P1-11 F2: a fila de retirada dos arquivos das tentativas (só o trabalhador do member-shell).
+    {
+      id: 'members-activity-attempt-objects-fail',
+      methods: ['POST'],
+      pathPattern: '/members/internal/activity-attempt-objects/fail',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'members-canonical-retirement-claim',
       methods: ['POST'],

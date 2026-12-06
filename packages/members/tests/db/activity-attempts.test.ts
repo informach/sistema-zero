@@ -327,6 +327,33 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(source.body).toMatchObject({ kind: 'material' })
   })
 
+  test('F2: o commit sem a licença do pedido da chave é recusado; com ela, o endereço é o da licença', async () => {
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    const text = JSON.stringify(PASSING_PROJECT)
+    const path = `/members/activity-attempts/${attempt.id}/projects/${projectStep}`
+    const command = {
+      operationId: randomUUID(),
+      expectedRevision: 0,
+      sha256: sha(text),
+      bytes: Buffer.byteLength(text),
+    }
+    // `permit` presente e indefinido: o harness não pede a chave, e o corpo vai sem licença.
+    const bare = await h.call(h.studentHeaders(kid), 'POST', path, {
+      ...command,
+      permit: undefined,
+    })
+    expect(bare.status).toBe(400)
+    const key = await h.call(h.studentHeaders(kid), 'GET', `${path}/key/${sha(text)}`)
+    expect(key.status).toBe(200)
+    expect(String(key.body.storageKey)).toStartWith(`activity-attempts/v2/${attempt.id}/`)
+    const saved = await h.call(h.studentHeaders(kid), 'POST', path, {
+      ...command,
+      permit: key.body,
+    })
+    expect(saved.status).toBe(200)
+  })
+
   test('repetir a operação devolve a mesma tentativa; outro pedido com a mesma chave é conflito', async () => {
     const kid = h.child()
     const license = await licensed(kid)

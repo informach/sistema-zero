@@ -371,6 +371,25 @@ export async function openActivityPlayerHarness(
       error?: { code: string; message: string }
     }
   }> {
+    // P1-11 F2: como o BFF, o commit do projeto da tentativa leva a licença do pedido da chave.
+    // Os testes que mandam o próprio `permit` (ou nenhum hash) passam direto.
+    if (
+      method === 'POST' &&
+      /^\/members\/activity-attempts\/[0-9a-f-]{36}\/projects\/[0-9a-f-]{36}$/.test(path) &&
+      body &&
+      typeof body === 'object' &&
+      !('permit' in body) &&
+      typeof (body as { sha256?: unknown }).sha256 === 'string'
+    ) {
+      const key = await app.handle(
+        new Request(`http://members.test${path}/key/${(body as { sha256: string }).sha256}`, {
+          method: 'GET',
+          headers,
+        }),
+      )
+      const permit = key.status === 200 ? ((await key.json()) as Record<string, unknown>) : null
+      if (permit && typeof permit.permitId === 'string') body = { ...body, permit }
+    }
     const response = await app.handle(
       new Request(`http://members.test${path}`, {
         method,

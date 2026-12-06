@@ -11,6 +11,9 @@ const operationIds = [
   'members-activity-demo-private-claim',
   'members-activity-demo-private-confirm',
   'members-activity-demo-private-fail',
+  'members-activity-attempt-objects-claim',
+  'members-activity-attempt-objects-confirm',
+  'members-activity-attempt-objects-fail',
 ]
 
 test('private demo operations accept only their named native HMAC consumer and discard caller identity', async () => {
@@ -20,7 +23,7 @@ test('private demo operations accept only their named native HMAC consumer and d
     other: 'other-synthetic-demo-private-key',
   }
   const selected = config.routes.filter((route) => operationIds.includes(route.id))
-  expect(selected).toHaveLength(5)
+  expect(selected).toHaveLength(8)
   const seen: Array<{ consumer: string | null; actor: string | null; bearer: string | null }> = []
   const app = await createApplication(loadEnv({ TRUST_PROXY: 'true', TRUSTED_PROXY_HOPS: '1' }), {
     rawConfig: {

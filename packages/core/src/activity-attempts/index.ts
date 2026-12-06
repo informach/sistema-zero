@@ -698,3 +698,4 @@ export type ActivityAttemptErrorCode = keyof typeof ACTIVITY_ATTEMPT_ERROR_STATU
 
 export * from './catalogue-page'
 export * from './measurements'
+export * from './private-objects'
