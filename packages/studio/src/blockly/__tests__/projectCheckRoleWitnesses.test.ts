@@ -120,3 +120,16 @@ test('two indistinguishable learner memories remain inconclusive instead of requ
     ProjectSymbolResolutionError,
   )
 })
+
+test('a witness cannot change the lesson environment or use an older Bridge representation', () => {
+  const baseline = initial()
+  const current = project([variable('possoAbrir', 'learner-memory')])
+  const witness = project([variable('temChave', 'author-memory')])
+  for (const invalid of [
+    { ...witness, kind: 'pro', proMeta: { templateId: 'vanilla-js' } },
+    { ...witness, bridgeCodeAhead: true },
+  ])
+    expect(() => bound(check('temChave'), current, baseline, [invalid])).toThrow(
+      ProjectSymbolResolutionError,
+    )
+})

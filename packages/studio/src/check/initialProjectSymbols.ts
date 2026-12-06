@@ -2,6 +2,7 @@ import {
   ProjectStructureAnalysisLimitError,
   ProjectSymbolResolutionError,
 } from '@sistemazero/core/learning'
+import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import { generatedJavaScriptIdentifierLookup } from '../generators/js'
 import { PROGRAMMING_VARIABLE_DECLARATION_FIELDS } from '../ir/programmingReferences'
 import { SZIRInputSchema } from '../ir/schema'
@@ -144,6 +145,11 @@ export function bindInitialProjectSymbolNames(
   // These are private entry/solution references belonging to this exact section.
   // A witness adds role candidates; it never supplies a verdict about the learner.
   for (const witness of witnesses) {
+    if (
+      studioProjectContinuityIssue(witness, reference ?? project) ||
+      (record(witness) && witness.bridgeCodeAhead === true)
+    )
+      throw new ProjectSymbolResolutionError()
     for (const declaration of declarations(witness)) {
       const named = rolesByName.get(`${declaration.kind}:${declaration.name}`) ?? []
       const origins = declaration.id ? (rolesByOrigin.get(identity(declaration)) ?? []) : []
