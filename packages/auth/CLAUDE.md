@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Admissão do perfil assumido da escola (05/12/2026, lote C3)
+
+O claim da fila `profile_admissions` (`DrizzleProfileAdmissionRepository`) lê a origem da matrícula
+original e o nascimento (`readLearnerStorageProvenance`) e põe `institution` no job. Com ela, o
+gateway chama `/members/internal/kids-journey/admission/institutional` (contrato no core
+`profile-admission/institutional-admission`) e só aceita o recibo que repete o pedido inteiro
+(`institutionalProfileAdmissionReceiptMatches`). ⚠️ Nunca mandar o perfil de origem escolar pela
+rota da conta (`/admission`): o Members gravaria a Jornada na conta da família. Provas:
+`tests/unit/members-profile-journey-gateway.test.ts`, `profile-admission-worker` e o caso C3 de
+`tests/db/school-access.test.ts`.
+
 ## Aluno da escola, bilhete, tablet e crachá (04/12/2026, Sistema Zero Escola E5)
 
 Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas no core

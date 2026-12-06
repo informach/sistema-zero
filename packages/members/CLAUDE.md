@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/members
 
+## Admissão do perfil assumido da escola e o perfil da família no tablet (05/12/2026, lote C3)
+
+- **Admissão institucional.** O resgate `take_provisional` vai pela rota privada
+  `POST /members/internal/kids-journey/admission/institutional` (credencial dedicada do Auth),
+  `KidsProfileAdmissionService.initializeInstitutional` → `DrizzleInstitutionalFamilyAdmissionRepository`
+  (`institutional-family-admission.ts`): registro com conta criadora nula, âncora, os cinco recibos
+  (`learner_materialization_v2`, via `InstitutionalFamilyAdmissionContext` no `SubjectDomainAuthority`)
+  e a Jornada Kids, na ordem de travas da admissão do crachá. ⚠️ A rota `/admission` (só a conta)
+  NUNCA serve a esse perfil: grava a Jornada na conta e envenena toda escrita canônica dele
+  (`LearnerProfileConflictError`). Prova: `tests/db/institutional-family-admission.test.ts`.
+- **Perfil da família no tablet.** `schoolTabletLessonDrafts(identity)` (`domain/school-access/school-lesson.ts`):
+  conta criadora presente = `family_profile` (sem rascunhos da aula no tablet, sem ativação por
+  perfil). A leitura da aula do crachá devolve `tabletLessonDrafts` e o `tabletCompletion` com
+  `lessonDrafts: 'closed'`; o cartão da professora tem `familyProfileTabletCompletion`.
+- **Maestrias:** no Kids, `ProfileScopedAccessService` decide antes da chave-mestra da conta.
+  Consumidores ainda pela conta: ver os Limites do C3 no README da Escola.
+
 ## Python e a entrega do Pinta do crachá (05/12/2026, lote C2b)
 
 - **Projeto da aula pela sessão do crachá.** O editor do tablet guarda o projeto do Estúdio como

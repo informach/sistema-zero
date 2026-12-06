@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O perfil da família no tablet da escola (05/12/2026, lote C3)
+
+`LessonPlayerContextValue.editorUnavailable`: com o texto, o `LessonSections` mostra o texto no lugar
+do bloco do Estúdio, do Pinta e do Molda fora da galeria (`isSchoolTabletLessonEditor` do core). O
+Kids liga quando a leitura da aula do crachá diz `tabletLessonDrafts: 'family_profile'` (tipo em
+`lib/types.ts`). Prova: `community-kids/tests/school-lesson-player.test.tsx`.
+
 ## Python e entrega do Pinta no tablet da escola (05/12/2026, lote C2b)
 
 - `routes/school-learning.ts` ganhou `POST .../blocks/:blockId/studio-runtime` e

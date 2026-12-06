@@ -167,6 +167,23 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    existem. Ainda conferir o corte de todos os consumidores e a admissão familiar da origem
    institucional. Preservar avulsos, bolsas e contrato escolar em seus próprios recursos/ações.
    Não marcar admissão como pronta sem a materialização correspondente.
+   - **C3 (frente Escola, 05/12):** fechada a admissão do perfil assumido da escola. O claim da fila
+     de admissão do Auth lê a origem da matrícula original e o nascimento; o worker chama a rota
+     privada `POST /members/internal/kids-journey/admission/institutional`, que faz a mesma admissão
+     do crachá (registro com conta criadora nula, âncora, cinco recibos e Jornada Kids), repetível,
+     sem adotar histórico V1 nem a Jornada gravada na conta. O Auth só marca pronto com o recibo do
+     mesmo pedido. Antes, o perfil ficava pendente para sempre ou com a Jornada na conta da família.
+     O crachá do perfil criado pela família (`link_existing`) segue sem rascunhos no tablet (sem
+     ativar a fonte canônica por perfil, pelo desenho): o tablet, o cartão da professora e o Família
+     agora dizem a verdade. As Maestrias saíram da chave-mestra da conta para o perfil de alocação.
+     Prova SQL real em `members/tests/db/institutional-family-admission.test.ts` e no caso C3 de
+     `auth/tests/db/school-access.test.ts`. Detalhes e limites na seção C3 de
+     `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C3):** o resumo do Progresso no Família ainda autoriza
+     pela conta gravada (o perfil assumido não aparece); os gravadores V1 das ferramentas livres não
+     conferem o marcador de origem (500 sem gravar); catálogo, missões e Zappy, liga e ranking, oficina
+     ao vivo, equipe do Pensa, publicação do Estúdio livre no Hub e o público dos recados ainda leem a
+     conta. O rascunho no tablet do perfil da família espera o corte global da fonte das criações.
 4. **Implementar o S03.** Fonte privada atual Auth + Institutions para escola/turma/aluno/equipe;
    professor limitado às turmas atribuídas, coordenação/gestão conforme sua função. Claims e
    projeção velha não substituem essa fonte. Aprovação prende revisão/hash específicos do jogo;
