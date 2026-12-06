@@ -160,24 +160,31 @@ test('distinct DSL names remain distinct when the generator allocates a collisio
   expect(evaluateStudioProjectStructure(rule, actual, fixture('memoria', 'outro'))).toBe(true)
 })
 
-test('the generator keeps class and variable namespaces distinct even with the same label', () => {
-  const base = fixture('lembrança', 'outro')
+test('class name allocation does not merge distinct DSL labels', () => {
+  const base = fixture('lembranca viva', 'outro')
   const actual = {
     ...base,
     ir: {
       ...base.ir,
       behavior: {
         ...base.ir.behavior,
-        start: [
+        molds: [
           {
             type: 'classDecl',
             __id: 'class',
-            name: 'lembrança',
+            name: 'lembranca_viva',
             ctorParams: [],
             ctorBody: [],
             methods: [],
           },
-          ...base.ir.behavior.start,
+        ],
+      },
+    },
+    blocksState: {
+      blocks: {
+        blocks: [
+          frame('molds', { type: 'sz_js_class', fields: { NAME: 'lembranca_viva' } }),
+          ...base.blocksState.blocks.blocks,
         ],
       },
     },

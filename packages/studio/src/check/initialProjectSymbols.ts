@@ -99,7 +99,7 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
     }
   }
   for (const item of current) {
-    const nameKey = normalizeIdentifier(item.name)
+    const nameKey = item.name
     const named = currentByName.get(nameKey) ?? []
     named.push(item)
     currentByName.set(nameKey, named)
@@ -191,7 +191,7 @@ export function bindInitialProjectSymbolNames(project: unknown, reference: unkno
   return {
     reference: referenceFor,
     currentScope: (name: string): Scope | undefined => {
-      const available = currentByName.get(normalizeIdentifier(name)) ?? []
+      const available = currentByName.get(name) ?? []
       if (available.length > 1) throw new ProjectSymbolResolutionError()
       return available[0]?.scope
     },

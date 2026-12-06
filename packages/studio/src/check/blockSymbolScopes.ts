@@ -22,7 +22,6 @@ import {
   VARIABLE_DECL_BLOCKS,
   VARIABLE_LOOP_BINDERS,
 } from '../blockly/fields/symbolBindingContracts'
-import { normalizeIdentifier } from '../generators/identifier'
 
 type Node = Record<string, unknown>
 interface Scope {
@@ -69,7 +68,7 @@ export function createBlockSymbolScopes(project: unknown) {
   const inputChild = (input: unknown): unknown =>
     record(input) ? (input.block ?? input.shadow) : undefined
   const add = (into: Set<string>, value: unknown) => {
-    if (typeof value === 'string' && value) into.add(normalizeIdentifier(value))
+    if (typeof value === 'string' && value) into.add(value)
   }
   const namesInChain = (head: unknown): Set<string> => {
     const names = new Set<string>()
@@ -162,10 +161,10 @@ export function createBlockSymbolScopes(project: unknown) {
   return (node: object, name: string): boolean => {
     let scope = contexts.get(node)
     if (!scope) throw new ProjectSymbolResolutionError()
-    const emitted = normalizeIdentifier(name)
+    // The generator allocates distinct identifiers for different DSL labels.
     while (scope) {
       if (scope.uncertain) throw new ProjectSymbolResolutionError()
-      if (scope.names.has(emitted)) return true
+      if (scope.names.has(name)) return true
       scope = scope.parent
     }
     return false
