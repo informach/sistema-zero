@@ -14,7 +14,7 @@ import { InMemoryLessonObjectiveReferenceReader } from '../fakes/lesson-objectiv
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const snapshot = (name: string, code = '') => ({
-  formatVersion: 2,
+  formatVersion: 2 as const,
   name,
   installedExtensions: [],
   files: { 'index.html': '', 'style.css': '', 'script.js': code },
