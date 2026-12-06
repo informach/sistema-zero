@@ -148,12 +148,14 @@ export class LearningLessonAuthorization {
           source = access.entitlement.toSnapshot()
         access.assertCurrent()
         grantDeadline = Math.min(grantDeadline, Date.parse(access.validUntil))
-        commerceAccessSource = {
-          entitlementId: source.id,
-          sourceKind: source.sourceKind,
-          sourceId: source.sourceId,
-          subscriptionId: source.subscriptionId,
-        }
+        commerceAccessSource = access.teamAccess
+          ? null
+          : {
+              entitlementId: source.id,
+              sourceKind: source.sourceKind,
+              sourceId: source.sourceId,
+              subscriptionId: source.subscriptionId,
+            }
       } else {
         const decision: AccessDecision = await this.deps.decisions.decide(
           context.scope.verifiedActor,

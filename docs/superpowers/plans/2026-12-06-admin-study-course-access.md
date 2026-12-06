@@ -24,16 +24,37 @@ origem financeira e geração não mudam. A permissão vale só na janela curta 
 
 - [x] Reproduzir no serviço ativo; guardar diagnóstico privado sem projeto de aluno no GitHub.
 - [x] Prova RED remota47656130706:10 regressões passam, novo caso administrativo falha.
-- [ ] Acrescentar fato do papel no produtor/schema, conservando contratos antigos sem o campo.
-- [ ] Coleção e detalhe usam a mesma regra administrativa; fonte comercial permanece nula para
+- [x] Acrescentar fato do papel no produtor/schema, conservando contratos sem o campo por padrão.
+- [x] Coleção e detalhe usam a mesma regra administrativa; fonte comercial permanece nula para
   acesso interno. Não materializar matrícula, pagamento ou licença em banco.
-- [ ] Testes positivos, papel revogado, outro ator/pagador, expiração, fonte indisponível e
+- [x] Testes positivos, papel revogado, outro ator/pagador, expiração, fonte indisponível e
   ausência de privilégio por claim; SQL/HTTP Auth real e leitores Members com fatos de perfil.
-- [ ] Checagem de tipos e builds remotos; publicar produtor Auth antes do consumidor Members. O produtor só devolve o fato extra
+- [x] Checagem de tipos remota e primeira publicação Auth→Members, run47658183998. O produtor só devolve o fato extra
   quando solicitado explicitamente: demais consumidores estritos continuam recebendo sua resposta
   anterior sem o campo, inclusive no caso de conta da equipe.
-- [ ] Conferir não só200: coleção contém cursos, detalhe contém módulos/aulas e aula abre,
+- [x] Conferir não só200: coleção contém cursos, detalhe contém módulos/aulas e aula abre,
   nas duas contas afetadas. Regularização adicional de histórico exige preview específico.
-- [ ] Integrar local/remoto preservando outras frentes; atualizar registro do aceite real.
+- [x] Integrar local/remoto preservando outras frentes; atualizar registro do aceite API real.
 
 Produção fora deste incidente. Objetivos completos continuam no plano2026-12-06-objetivos-semanticos.
+
+## Seguimento do aceite real
+
+A primeira publicação desobstruiu a coleção, mas não encerrou o incidente: o emissor mantém
+intencionalmente o papel da equipe na Study. O detalhe tratava esse papel como pedido de prévia
+regular e devolvia403 ao perfil. A primeira consulta direta usou papel comum de aluno e não
+capturou essa condição; o teste novo reproduziu a falha no run47659399245.
+
+A candidata `dbbf780bbaf02ac6b61340ae7cbad221496356c0` exige SID regular para o caminho de prévia.
+Study conserva o sujeito e consulta sua permissão factual, mesmo com papel administrativo no token.
+Na aula, o acesso da equipe também conserva origem comercial nula. Qualificação47659739081:
+96 testes e tipos Auth/Members passaram. Segunda publicação manual somente Members:47660187073.
+Auth já contém o produtor compatível e não precisa de outra implantação.
+Essa publicação terminouSUCCESS; aceite API com papel real confirmou12 consultas200 em três
+Study disponíveis. Aceite visual solicitado separadamente. A árvore local integrada passou98
+testes e ambos os typechecks no run47659884227; merge781c6d6e72 conserva a mesma árvore de produto.
+
+O segundo perfil tinha ainda uma aula com três fatos tipados e sem vínculo de sujeito/aula.
+A classificação oficial, precedida de prévia lida, criou o vínculo e a decisão de revisão;
+hashes dos fatos antes/depois idênticos. Coleções de ambas as contas retornaram oito cursos.
+Aceite final e recibos em `docs/qa/2026-12-06-admin-study-courses-staging.md`.
