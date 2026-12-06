@@ -139,11 +139,11 @@ describe.skipIf(!databaseUrl)('mural da escola no hub (PostgreSQL)', () => {
       expect(
         (result as PromiseRejectedResult).reason instanceof SchoolWallRequestConflictError,
       ).toBe(true)
-    const [{ live }] = await connection.sql<{ live: number }[]>`
+    const [row] = await connection.sql<{ live: number }[]>`
       select count(*)::int as live from hub.school_wall_posts
       where institution_id = ${school} and profile_id = ${bruno} and block_id = ${block}
         and status in ('esperando', 'aprovado')`
-    expect(live).toBe(1)
+    expect(row?.live).toBe(1)
   })
 
   test('a consulta filtra pela escola e pelos autores, busca literal e cursor estável', async () => {
@@ -189,7 +189,7 @@ describe.skipIf(!databaseUrl)('mural da escola no hub (PostgreSQL)', () => {
       limit: 2,
       cursor: first.nextCursor ?? undefined,
     })
-    expect(second.items.map((post) => post.title)).toEqual([titles[0]])
+    expect(second.items.map((post) => post.title)).toEqual(titles.slice(0, 1))
     expect(second.nextCursor).toBeNull()
     // Sem autores ou sem situação: nada.
     expect(

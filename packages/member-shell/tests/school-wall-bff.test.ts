@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/creations'
 import { canonicalLearnerLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 
 /**
  * C4 (Sistema Zero Escola, S03): o BFF do mural da escola no tablet. A sessão do crachá e a prova da
@@ -145,14 +146,18 @@ function harness(
   const routes = createSchoolWallRoutes({
     tablet: {
       readSession: async () => (options.session === undefined ? claims : options.session),
-      gatewayFetch: async (path, opts = {}) => {
+      gatewayFetch: async <T = unknown>(
+        path: string,
+        opts: CallOpts = {},
+      ): Promise<GatewayResponse<T>> => {
         tabletCalls.push({
           path,
           method: opts.method ?? 'GET',
           body: opts.body,
           query: opts.query,
         })
-        return tabletReply(path)
+        const reply = tabletReply(path)
+        return { status: reply.status, body: reply.body as T }
       },
     },
     gateway: {
