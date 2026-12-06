@@ -3,6 +3,9 @@ import {
   LEARNER_REMOVAL_GRACE_MS,
   type LearnerRemovalConfirmationRecord,
   LearnerRemovalConfirmationRecordSchema,
+  type LearnerRemovalNamespace,
+  type LearnerRemovalPeerReceipt,
+  LearnerRemovalPeerReceiptSchema,
   type LearnerRemovalPurpose,
   type LearnerRemovalPurposeRequest,
   LearnerRemovalPurposeRequestSchema,
@@ -10,11 +13,12 @@ import {
   type LearnerRemovalView,
   LearnerRemovalViewSchema,
   learnerRemovalCancelable,
+  learnerRemovalFinalizable,
   learnerRemovalPurposeHash,
 } from '@sistemazero/core/account-removal/learner'
 import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
 import {
   LearnerRemovalConflictError,
   LearnerRemovalPrincipalRequiredError,
@@ -26,8 +30,15 @@ import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
+  guardianCreationDeclarations,
+  guardianInvitations,
+  institutionAccessTickets,
+  institutionBadges,
+  institutionLearnerProfiles,
   institutionLinks,
+  institutionSchoolSessions,
   learnerRemovalOperations as operations,
+  profileCreationIntents,
   profileGuardians,
   profiles,
   studyCodes,
@@ -326,5 +337,133 @@ export class DrizzleLearnerRemovalRepository {
       if (isSqlWindowFailure(cause)) throw new LearnerRemovalPurposeUnavailableError()
       throw cause
     }
+  }
+
+  // ── Lote 4: o trabalhador ───────────────────────────────────────────────────────────────────
+
+  /** As operações vencidas e livres, com lease de 2 minutos (uma réplica de cada vez). */
+  async claimDue(limit: number): Promise<
+    {
+      operationId: string
+      profileId: string
+      purposeHash: string
+      receipts: Record<string, LearnerRemovalPeerReceipt>
+    }[]
+  > {
+    const now = this.clock()
+    return this.db.transaction(async (tx) => {
+      const rows = await tx
+        .select()
+        .from(operations)
+        .where(
+          and(
+            inArray(operations.state, ['scheduled', 'erasing']),
+            lte(operations.eraseAfter, now),
+            or(isNull(operations.leaseUntil), lte(operations.leaseUntil, now)),
+            or(isNull(operations.nextAttemptAt), lte(operations.nextAttemptAt, now)),
+          ),
+        )
+        .orderBy(asc(operations.eraseAfter), asc(operations.id))
+        .limit(limit)
+        .for('update', { skipLocked: true })
+      for (const row of rows)
+        await tx
+          .update(operations)
+          .set({ state: 'erasing', leaseUntil: new Date(now.getTime() + 120_000) })
+          .where(eq(operations.id, row.id))
+      return rows.map((row) => ({
+        operationId: row.id,
+        profileId: row.profileId,
+        purposeHash: row.purposeHash,
+        receipts: row.receipts as Record<string, LearnerRemovalPeerReceipt>,
+      }))
+    })
+  }
+
+  async recordReceipt(operationId: string, receipt: LearnerRemovalPeerReceipt) {
+    const parsed = LearnerRemovalPeerReceiptSchema.parse(receipt)
+    await this.db
+      .update(operations)
+      .set({
+        receipts: sql`${operations.receipts} || ${JSON.stringify({ [parsed.namespace]: parsed })}::jsonb`,
+      })
+      .where(and(eq(operations.id, operationId), eq(operations.state, 'erasing')))
+  }
+
+  /** Espera crescente (1 min, dobrando, até 1 h). O lease cai para a próxima volta. */
+  async fail(operationId: string, error: string) {
+    const now = this.clock()
+    await this.db
+      .update(operations)
+      .set({
+        attempts: sql`${operations.attempts} + 1`,
+        lastError: error.slice(0, 200),
+        leaseUntil: null,
+        nextAttemptAt: sql`${now.toISOString()}::timestamptz + least(interval '1 hour', interval '1 minute' * power(2, least(${operations.attempts}, 6)))`,
+      })
+      .where(eq(operations.id, operationId))
+  }
+
+  /**
+   * Com os recibos de todos os pares ligados: apaga o que o Auth guarda da criança (guarda,
+   * autoridades, convites, consentimentos, declarações e o perfil; o resto cai em cascata) e
+   * finaliza. Recibo com algo retido, ou vínculo escolar no Auth, leva à revisão da equipe.
+   */
+  async finalize(
+    operationId: string,
+    enabled: readonly LearnerRemovalNamespace[],
+  ): Promise<'finalized' | 'review' | 'incomplete'> {
+    return this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .select()
+        .from(operations)
+        .where(eq(operations.id, operationId))
+        .for('update')
+      if (row?.state !== 'erasing') return 'incomplete'
+      const receipts = Object.values(row.receipts as Record<string, LearnerRemovalPeerReceipt>)
+      const decision = learnerRemovalFinalizable(receipts, enabled)
+      if (decision === 'incomplete') return 'incomplete'
+      const now = this.clock()
+      const profileId = row.profileId
+      const school = await tx.execute<{ count: number }>(
+        sql`select (select count(*) from ${institutionLearnerProfiles} where profile_id=${profileId}::uuid or provisional_profile_id=${profileId}::uuid) + (select count(*) from ${institutionAccessTickets} where profile_id=${profileId}::uuid or redeemed_profile_id=${profileId}::uuid) + (select count(*) from ${institutionBadges} where profile_id=${profileId}::uuid) + (select count(*) from ${institutionSchoolSessions} where profile_id=${profileId}::uuid) as count`,
+      )
+      if (decision === 'review' || Number(school[0]?.count ?? 0) > 0) {
+        await tx
+          .update(operations)
+          .set({ state: 'review', leaseUntil: null })
+          .where(eq(operations.id, operationId))
+        return 'review'
+      }
+      // As cadeias (autoridade anterior, decisão substituída, tentativa anterior) saem do fim para
+      // o começo: a FK é RESTRICT, então cada volta tira só quem ninguém mais aponta.
+      const chain = async (table: string, self: string) => {
+        for (let round = 0; round < 200; round++) {
+          const deleted = await tx.execute<{ id: string }>(
+            sql`delete from ${sql.raw(table)} t where t.profile_id=${profileId}::uuid and not exists (select 1 from ${sql.raw(table)} r where r.profile_id=${profileId}::uuid and r.${sql.raw(self)}=t.id) returning t.id`,
+          )
+          if (deleted.length === 0) return
+        }
+        throw new LearnerRemovalConflictError('A cadeia de registros da criança não fechou.')
+      }
+      const plain = async (query: SQL) => {
+        await tx.execute(query)
+      }
+      await chain('auth.profile_admission_attempts', 'predecessor_id')
+      await plain(sql`delete from ${profileGuardians} where profile_id=${profileId}::uuid`)
+      await plain(sql`delete from ${guardianInvitations} where profile_id=${profileId}::uuid`)
+      await chain('auth.profile_consent_decisions', 'replaces_decision_id')
+      await plain(sql`delete from ${profileCreationIntents} where profile_id=${profileId}::uuid`)
+      await chain('auth.guardian_authorities', 'parent_authority_id')
+      await plain(
+        sql`delete from ${guardianCreationDeclarations} where profile_id=${profileId}::uuid`,
+      )
+      await plain(sql`delete from ${profiles} where id=${profileId}::uuid`)
+      await tx
+        .update(operations)
+        .set({ state: 'finalized', finalizedAt: now, leaseUntil: null })
+        .where(eq(operations.id, operationId))
+      return 'finalized'
+    })
   }
 }

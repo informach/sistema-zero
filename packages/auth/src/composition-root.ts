@@ -1,4 +1,8 @@
 import { randomUUID } from 'node:crypto'
+import {
+  LEARNER_REMOVAL_NAMESPACES,
+  type LearnerRemovalNamespace,
+} from '@sistemazero/core/account-removal/learner'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { BatchGetProfilesService } from './application/admin/batch-get-profiles/batch-get-profiles.service'
 import { BatchGetUsersService } from './application/admin/batch-get-users/batch-get-users.service'
@@ -67,6 +71,7 @@ import { WriteAuditLogService } from './application/internal/write-audit-log/wri
 import { LoginService } from './application/login/login.service'
 import { LogoutService } from './application/logout/logout.service'
 import { AdultRemovalWorker } from './application/maintenance/adult-removal-worker'
+import { LearnerRemovalWorker } from './application/maintenance/learner-removal-worker'
 import {
   adultNoticeJobState,
   NotifyAdultProfilesService,
@@ -103,6 +108,7 @@ import { StudyAccessService } from './application/study-access/study-access.serv
 import { AuthTokenService } from './application/tokens/auth-token.service'
 import type { Env } from './infrastructure/config/env'
 import { createAdultRemovalPeerHttpGateway } from './infrastructure/gateways/adult-removal-peer-http.gateway'
+import { createLearnerRemovalPeerHttpGateway } from './infrastructure/gateways/learner-removal-peer-http.gateway'
 import { createMembersAllowanceGateway } from './infrastructure/gateways/members-allowance.gateway'
 import { createMembersLearnerMaterializationGateway } from './infrastructure/gateways/members-learner-materialization.gateway'
 import { createMembersProfileCapacityGateway } from './infrastructure/gateways/members-profile-capacity.gateway'
@@ -589,6 +595,32 @@ export async function createApplication(env: Env): Promise<Application> {
           )
         })()
       : null
+  // Exclusão definitiva do perfil da criança (lotes 2 e 4): as rotas e o trabalhador.
+  const learnerRemoval = env.LEARNER_REMOVAL_ENABLED
+    ? new DrizzleLearnerRemovalRepository(db)
+    : null
+  const learnerRemovalPeerUrls: Partial<Record<LearnerRemovalNamespace, [string, string]>> = {
+    ...(membersToken ? { members: [env.MEMBERS_BASE_URL, membersToken] as [string, string] } : {}),
+    ...(hubBaseUrl && hubToken ? { hub: [hubBaseUrl, hubToken] as [string, string] } : {}),
+  }
+  const learnerRemovalPeers = env.LEARNER_REMOVAL_PEERS.split(',')
+    .map((name) => name.trim())
+    .filter((name): name is LearnerRemovalNamespace =>
+      (LEARNER_REMOVAL_NAMESPACES as readonly string[]).includes(name),
+    )
+  const learnerRemovalWorker =
+    learnerRemoval &&
+    learnerRemovalPeers.length > 0 &&
+    learnerRemovalPeers.every((name) => learnerRemovalPeerUrls[name])
+      ? new LearnerRemovalWorker(
+          learnerRemoval,
+          learnerRemovalPeers.map((namespace) => {
+            const [baseUrl, internalToken] = learnerRemovalPeerUrls[namespace]!
+            return createLearnerRemovalPeerHttpGateway({ namespace, baseUrl, internalToken })
+          }),
+          logger,
+        )
+      : null
   const listProfiles = new ListProfilesService(profilesRepo)
   const createProfile = new CreateProfileService(
     profilesRepo,
@@ -673,9 +705,7 @@ export async function createApplication(env: Env): Promise<Application> {
     parentProfileDetails: new ParentProfileDetailsService(
       new DrizzleProfileAdministrationRepository(db, () => crypto.randomUUID()),
     ),
-    ...(env.LEARNER_REMOVAL_ENABLED
-      ? { learnerRemoval: new DrizzleLearnerRemovalRepository(db) }
-      : {}),
+    ...(learnerRemoval ? { learnerRemoval } : {}),
     parentAgeDeclarations: new ParentAgeDeclarationService(
       new DrizzleParentAgeDeclarationRepository(db, () => crypto.randomUUID()),
     ),
@@ -960,6 +990,7 @@ export async function createApplication(env: Env): Promise<Application> {
     async start() {
       profileAdmissionWorker.start()
       adultRemovalWorker?.start()
+      learnerRemovalWorker?.start()
       if (adultNoticeState === 'enabled') {
         // Boot + intervalo (deploys frequentes não deixam o job sem rodar).
         runAdultNoticeCycle()
@@ -987,6 +1018,7 @@ export async function createApplication(env: Env): Promise<Application> {
       await adultNoticeCycle
       await profileAdmissionWorker.stop()
       await adultRemovalWorker?.stop()
+      await learnerRemovalWorker?.stop()
       await purgeCycle
       await connection.close()
       logger.info('app.stopped')

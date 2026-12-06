@@ -26,6 +26,25 @@ Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-cria
   - `POST /auth/internal/learner-removal-purpose` (S2S).
 - **Chave `LEARNER_REMOVAL_ENABLED`:** desligada por padrão. Só liga com o trabalhador e os pares
   (lotes 3 e 4); sem eles, o perfil ficaria arquivado sem ninguém apagar.
+- **Trabalhador (lote 4):** `LearnerRemovalWorker`, um ciclo por minuto.
+  - Pega as operações vencidas com lease de 2 minutos.
+  - Chama em ordem os pares de `LEARNER_REMOVAL_PEERS` (padrão `members`) que ainda não devolveram
+    recibo, e guarda cada recibo em `receipts`.
+  - Na falha, espera de 1 minuto, dobrando, até 1 hora.
+- **Finalização:** com todos os recibos, apaga, nesta ordem:
+  - tentativas de admissão;
+  - guarda;
+  - convites;
+  - consentimentos;
+  - intenções;
+  - autoridades;
+  - declarações;
+  - o perfil (o resto cai em cascata).
+
+  As cadeias com FK RESTRICT saem do fim para o começo. Vai para `review`, sem apagar o perfil,
+  quando há recibo com algo retido ou vínculo escolar no Auth.
+- **Lição dos testes:** dentro de `expect(...).rejects`, a transação recusada do Drizzle travava
+  neste ambiente. Os testes de banco conferem com `.catch`.
 ## Admissão do perfil assumido da escola (05/12/2026, lote C3)
 
 O claim da fila `profile_admissions` (`DrizzleProfileAdmissionRepository`) lê a origem da matrícula
