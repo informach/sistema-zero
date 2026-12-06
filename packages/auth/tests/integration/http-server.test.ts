@@ -874,7 +874,10 @@ describe('Auth HTTP server', () => {
     ).toBe(200)
   })
 
-  test('a sessão adulta do Kids (responsável) continua lendo a própria conta no /auth/me', async () => {
+  // Corte da área dos pais, fase 2 (1865fec6a7): o login com `platform: 'kids'` abre a sessão
+  // regular (sem a claim `kids`); o responsável continua lendo a própria conta, e só o crachá da
+  // escola é recusado no /auth/me.
+  test('o responsável que entra pelo Kids recebe a sessão regular e lê a própria conta no /auth/me', async () => {
     const { app } = buildApp({ validateKidsSession: async () => true })
     await app.handle(post('/auth/register', REGISTER_BODY))
     const login = await app.handle(
@@ -886,7 +889,7 @@ describe('Auth HTTP server', () => {
     )
     expect(login.status).toBe(200)
     const { tokens } = (await login.json()) as { tokens: Tokens }
-    expect(decodeJwt(tokens.accessToken).kids).toMatchObject({ kind: 'parent' })
+    expect(decodeJwt(tokens.accessToken).kids).toBeUndefined()
     const me = await app.handle(
       new Request('http://localhost/auth/me', {
         headers: { authorization: `Bearer ${tokens.accessToken}` },
