@@ -232,7 +232,6 @@ test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre
     return {
       ...source,
       license: null,
-      teamAccess: null,
       accessReason: 'journey',
       teamAccess: null,
       curriculum: undefined,
@@ -385,6 +384,7 @@ test('execução da Jornada usa a decisão da aula e conserva a origem instituci
       ...source,
       license: null,
       accessReason: 'journey',
+      teamAccess: null,
       curriculum: undefined,
       context,
       checkedAt: new Date(h.base).toISOString(),
