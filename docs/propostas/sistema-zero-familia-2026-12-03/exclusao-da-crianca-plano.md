@@ -87,7 +87,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 | 4 ✅ | Trabalhador e finalização no Auth, com os pares ligados por variável | Auth | — |
 | 5 ✅ | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
 | 6 ✅ | Par do hub: posts, jogos publicados (com os comentários de outros neles), comentários, reações, leituras, recursos, mural da escola, anexos (prefixo `hub/<perfil>/` numa fila que o member-shell apaga); denúncias e decisões de moderação guardadas sem apagar e contadas em `held` | hub, member-shell, gateway | migration nova (recibos e fila) |
-| 7 | Pares do arquipelago-api, institutions e helpdesk | cada um | migrations |
+| 7 (helpdesk ✅) | Pares do arquipelago-api, institutions e helpdesk | cada um | migrations (helpdesk 0029) |
 
 - **Liberação em produção:** a finalização só apaga o perfil no Auth quando TODOS os pares
   ligados devolvem recibo. Enquanto faltar par, a operação fica em revisão e o perfil fica
@@ -100,7 +100,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 - **Lotes 1 a 6 feitos.**
   - O lote 1 está na origin (`f5ae7379be`).
   - Os lotes 2 a 6 estão na branch `feat/familia-exclusao-20261206`, sobre a staging local da
-    Escola, com Auth 0057, members 0287 e hub 0039. Sobem depois da publicação da Escola.
+    Escola, com Auth 0057, members 0287 e hub 0039 e helpdesk 0029. Sobem depois da publicação da Escola.
 - **Tela:**
   - Na aba Perfil da criança, o cartão "Excluir o perfil definitivamente" aparece só ao principal
     com `manage_consents`.
@@ -114,5 +114,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
     mas o perfil fica arquivado esperando a equipe.
 - **Faltam:**
   - criações (função da frente Escola);
-  - os pares arquipelago-api, institutions e helpdesk;
+  - os pares arquipelago-api e institutions;
+  - decidir se o relato de segurança da criança no helpdesk some (hoje fica guardado, contado em
+    `held`; todo relato dela nasce `safety`);
   - lotes retomáveis para a criança com muitos dados.

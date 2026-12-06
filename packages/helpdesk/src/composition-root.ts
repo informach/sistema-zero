@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { createAiClient, createGatewaySender } from '@sistemazero/ai-contracts/client'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
+import { LearnerRemovalPeerService } from './application/account-removal/learner-removal-peer.service'
 import { AutomationService } from './application/ai/automation.service'
 import { KnowledgeAnswerService } from './application/ai/knowledge-answer.service'
 import { TicketAiService } from './application/ai/ticket-ai.service'
@@ -28,6 +29,7 @@ import { ServiceLlmClient } from './infrastructure/gateways/ai/service-llm-clien
 import { GoogleGmailClient } from './infrastructure/gateways/google/gmail-client'
 import { GmailOAuthProvider } from './infrastructure/gateways/google/gmail-oauth-provider'
 import { createHubProtectedTargetClient } from './infrastructure/gateways/hub-protected-target.client'
+import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
 import { createGatewayMessagingClient } from './infrastructure/gateways/messaging/gateway-messaging-client'
 import { createTeamAuthorityClient } from './infrastructure/gateways/team-authority.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
@@ -38,6 +40,7 @@ import { DrizzleConnectionRepository } from './infrastructure/persistence/drizzl
 import { DrizzleCustomerTicketRepository } from './infrastructure/persistence/drizzle/customer-ticket.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleKbRepository } from './infrastructure/persistence/drizzle/kb.repository'
+import { DrizzleLearnerRemovalPeerRepository } from './infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { DrizzleMessageRepository } from './infrastructure/persistence/drizzle/message.repository'
 import { DrizzleOAuthStateRepository } from './infrastructure/persistence/drizzle/oauth-state.repository'
 import { DrizzlePortalNotificationOutboxRepository } from './infrastructure/persistence/drizzle/portal-notification-outbox.repository'
@@ -331,7 +334,27 @@ export function createApplication(env: Env): Application {
     idGen,
   )
 
+  // Exclusão definitiva do perfil da criança (lote 7): o par helpdesk. Sem Auth, a rota não existe.
+  const learnerRemovalPeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new LearnerRemovalPeerService(
+          createLearnerRemovalPurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+          }),
+          new DrizzleLearnerRemovalPeerRepository(db, now),
+          now,
+        )
+      : undefined
   const server = createServer({
+    ...(learnerRemovalPeer
+      ? {
+          learnerRemovalPeer: {
+            service: learnerRemovalPeer,
+            internalToken: env.INTERNAL_API_TOKEN,
+          },
+        }
+      : {}),
     protectedHubReports: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new ProtectedHubReportService(

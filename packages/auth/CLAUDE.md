@@ -32,6 +32,8 @@ Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-cria
     recibo, e guarda cada recibo em `receipts`.
   - O par `hub` existe desde o lote 6 (`/hub/internal/learner-removal/peer`). Para ligar:
     `LEARNER_REMOVAL_PEERS=members,hub`.
+  - O par `helpdesk` (lote 7) precisa de `HELPDESK_BASE_URL` e `HELPDESK_INTERNAL_TOKEN` (o
+    `INTERNAL_API_TOKEN` do helpdesk). Para ligar: `LEARNER_REMOVAL_PEERS=members,hub,helpdesk`.
   - Na falha, espera de 1 minuto, dobrando, até 1 hora.
 - **Finalização:** com todos os recibos, apaga, nesta ordem:
   - tentativas de admissão;

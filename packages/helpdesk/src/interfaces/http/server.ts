@@ -11,6 +11,7 @@ import {
 } from './routes/customer-tickets.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type KbRoutesDeps, kbRoutes } from './routes/kb.routes'
+import { learnerRemovalPeerRoutes } from './routes/learner-removal-peer.routes'
 import { learnerReportsRoutes } from './routes/learner-reports.routes'
 import { type OAuthRoutesDeps, oauthRoutes } from './routes/oauth.routes'
 import { protectedHubReportsRoutes } from './routes/protected-hub-reports.routes'
@@ -27,6 +28,8 @@ export interface HttpDeps {
   tickets: TicketsRoutesDeps
   customerTickets: CustomerTicketsRoutesDeps
   protectedHubReports?: Parameters<typeof protectedHubReportsRoutes>[0]
+  /** Exclusão do perfil da criança: o par (só com o Auth configurado). */
+  learnerRemovalPeer?: Parameters<typeof learnerRemovalPeerRoutes>[0]
   kb: KbRoutesDeps
   settings: SettingsRoutesDeps
   /** Operação da equipe: filas da Caixa, ausências e "Passar para". */
@@ -95,6 +98,7 @@ export function createServer(deps: HttpDeps) {
     .use(ticketsRoutes(deps.tickets))
     .use(customerTicketsRoutes(deps.customerTickets))
     .use(learnerReportsRoutes(deps.customerTickets))
+    .use(deps.learnerRemovalPeer ? learnerRemovalPeerRoutes(deps.learnerRemovalPeer) : new Elysia())
     .use(
       deps.protectedHubReports ? protectedHubReportsRoutes(deps.protectedHubReports) : new Elysia(),
     )

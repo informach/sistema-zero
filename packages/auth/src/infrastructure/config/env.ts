@@ -132,6 +132,12 @@ const EnvSchema = z
       .string()
       .min(16, 'HUB_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
+    // Par helpdesk da exclusão da criança (S2S direto; o token é o INTERNAL_API_TOKEN do helpdesk).
+    HELPDESK_BASE_URL: z.string().url().optional(),
+    HELPDESK_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'HELPDESK_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
 
     // Envio de e-mail via gateway → messaging (HMAC de borda, consumer `auth`).
     // Sem GATEWAY_URL + AUTH_HMAC_SECRET, o cliente vira no-op (envio desligado).

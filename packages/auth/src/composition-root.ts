@@ -602,6 +602,9 @@ export async function createApplication(env: Env): Promise<Application> {
   const learnerRemovalPeerUrls: Partial<Record<LearnerRemovalNamespace, [string, string]>> = {
     ...(membersToken ? { members: [env.MEMBERS_BASE_URL, membersToken] as [string, string] } : {}),
     ...(hubBaseUrl && hubToken ? { hub: [hubBaseUrl, hubToken] as [string, string] } : {}),
+    ...(env.HELPDESK_BASE_URL && env.HELPDESK_INTERNAL_TOKEN
+      ? { helpdesk: [env.HELPDESK_BASE_URL, env.HELPDESK_INTERNAL_TOKEN] as [string, string] }
+      : {}),
   }
   const learnerRemovalPeers = env.LEARNER_REMOVAL_PEERS.split(',')
     .map((name) => name.trim())
