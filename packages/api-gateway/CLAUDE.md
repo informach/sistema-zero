@@ -11,6 +11,12 @@ só para o consumidor HMAC `institutions` (`SCHOOL_WALL_CONSUMER_ROUTE_IDS`). Pr
 caminho em `tests/unit/school-wall-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`,
 seção C4.
 
+D2 e a revisão dele: o ambiente Python do jogo do mural fica na borda de sempre
+(`schoolWallRuntimeGatewayRoutes` em `gateway.config.ts`), só HMAC do `member-shell`, em duas rotas
+com o limite de quem joga: `/members/internal/school-wall/runtime/student` (`viewer.sessionId`) e
+`/runtime/staff` (`viewer.userId`), `SCHOOL_WALL_RUNTIME_VIEWER_LIMIT` por minuto. Nunca pelo envio:
+a turma inteira joga o mesmo envio. O teste passa pelo limitador de verdade.
+
 ## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, Sistema Zero Escola C3b)
 
 `school-origin-lesson-creations-routes.ts`: as 18 rotas exatas

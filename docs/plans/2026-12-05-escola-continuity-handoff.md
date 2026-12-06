@@ -329,16 +329,21 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    - **D2 (frente Escola, 06/12):** Python (versão 3, Clássico e árvore do Pro) e Pro no mural da
      escola, com a régua do Clássico (a fonte do C1, a aprovação presa à versão, editar invalida, o
      recorte do C4, os bytes no BFF). Jogar o Python: o contexto `school-wall` do core, a decisão do
-     Members em `POST /members/internal/school-wall/runtime` (só HMAC do `member-shell`, a fonte de
-     agora conferida) e, no tablet, a vista `school_tablet_session_v1`; no Escola, a conta da equipe.
+     Members em `POST /members/internal/school-wall/runtime/{student,staff}` (só HMAC do
+     `member-shell`, a fonte de agora conferida, o limite da borda por quem joga desde a revisão) e, no tablet, a vista `school_tablet_session_v1`; no Escola, a conta da equipe.
      Jogar o Pro: o compilador do Pro sobre o projeto lido no servidor. O projeto com a extensão em
      construção (o Multiplayer escondido) não vai ao mural (`SCHOOL_WALL_UNRELEASED_EXTENSION`, o
      predicado do core trazido por cherry-pick de `a093d4cf8e`). Hub e serviço das escolas sem
      mudança. Perfil de validação do studio-runtime regenerado. Detalhes e limites na seção D2.
+   - **Revisão do D2:** o limite da borda por quem joga (duas rotas no Members), a extensão em
+     construção do bloco com a recusa dela, um prazo só para a cadeia do BFF (504
+     `SCHOOL_WALL_TIMEOUT`, "Demorou demais"), o reinício do Python só pelo Members (leitura guardada
+     por 5 minutos) e o artefato do Pro guardado por envio e impressão. Seção D2, "Revisão".
    - **Ainda em aberto do D2:** o executor Python não roda nas provas de navegador (fica para a
-     staging); o Pro compila a cada "Jogar"; o Pro da aula no tablet ainda não compila no player da
-     aula (a rota pede a sessão do Kids); as vagas de arte no mural; a implantação (Members e borda
-     antes do Kids e do Escola; o Worker do studio-runtime com o perfil novo).
+     staging); o Pro da aula no tablet ainda não compila no player da aula (a rota pede a sessão do
+     Kids); as vagas de arte no mural; tirar do mural vale no reinício do Python em até 5 minutos;
+     a implantação (Members e borda antes do Kids e do Escola; o Worker do studio-runtime com o
+     perfil novo).
 
 ## Onde continuar
 

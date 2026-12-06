@@ -4508,3 +4508,40 @@ regras do Clássico. Antes, o BFF recusava com `SCHOOL_WALL_ONLY_JAVASCRIPT`. Es
   - A prova SQL rodou no banco local `sistemazero` já migrado, não num banco recém-criado (apagar e
     recriar o banco foi recusado pela permissão da sessão).
   - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+- **Revisão (achados do code-review, um commit próprio).**
+  - Limite da borda (importante): o ambiente do Python contava por envio (`request.context.postId`).
+    A turma jogando o mesmo jogo dividia 120 pedidos por minuto e todos viam "indisponível". Agora
+    são duas rotas: `members-internal-school-wall-runtime-student` (`/runtime/student`, pela sessão
+    do crachá) e `members-internal-school-wall-runtime-staff` (`/runtime/staff`, pela pessoa da
+    equipe), com 60 por minuto para cada um que joga. O Members recusa o corpo de outro tipo (400).
+  - A extensão em construção no Members: a fonte devolve a recusa com motivo
+    (`{ refused: 'unreleased_extension' }`) para o bloco do mural com o Multiplayer no projeto
+    inicial. O ambiente responde `SCHOOL_WALL_UNRELEASED_EXTENSION` (409), não "mudou". O BFF do
+    tablet e o do Escola passam o 409 com a frase do core, e a tela mostra essa frase. Para o
+    serviço das escolas, as fontes e o download seguem iguais.
+  - Prazos: `/ambiente` e `/pro` têm um prazo só para a cadeia inteira, contado da chegada do
+    pedido (30 s e 80 s), abaixo do prazo da página (40 s e 90 s, `school-wall-runtime-limits.ts`).
+    No fim, o BFF responde 504 `SCHOOL_WALL_TIMEOUT`. A tela diz "Demorou demais para abrir o jogo.
+    Tente de novo.", também quando acaba o prazo da página.
+  - Reiniciar o Python: a primeira leitura conferida fica guardada na memória do processo por 5
+    minutos, por quem joga e pelo envio, com a revisão e a impressão lidas (até 200 entradas,
+    sujeito até 256 KB). O reinício só pede ao Members, que confere a fonte de agora. Qualquer
+    recusa tira a entrada. Jogar (`/jogar`) segue o caminho inteiro.
+  - O Pro: o artefato fica guardado por envio, impressão e origem da página, por até 10 minutos (e
+    sai um minuto antes de vencer no compilador; até 200 entradas). Quem abre junto espera a mesma
+    compilação, que tem o próprio prazo. A falha não fica guardada. O envio é confirmado sempre.
+  - Provas, um arquivo por vez (testemunhas vermelhas antes da correção, por arquivo ou por patch
+    desfeito): gateway `school-wall-routes` (6, com o limitador de verdade: 40 colegas no mesmo
+    envio), `config` (64), `route-registry` (41), `institutions-config` (43), `kids-access-policy`
+    (25) e `assurance-config` (2); members `school-wall-runtime.service` (7),
+    `school-wall-source-routes` (4) e, no Postgres local (`sistemazero`),
+    `tests/db/school-wall-source.test.ts` (5); member-shell `school-wall-runtime-bff` (14, com o
+    relógio falso), `school-wall-runtime-host` (5, novo, com o relógio falso), `school-wall-bff` (6)
+    e `school-wall-send` (1); Kids `school-mural` (12), `school-lesson-player` (8) e
+    `school-wall-lesson` (4); Escola `professor-bff` (16), `mural-telas` (14) e `professor-paginas`
+    (9); os fixtures do K5 e do P2 empacotados com o `bun build` dos executores; Biome nos arquivos.
+  - Limites: tirar do mural, recusar ou sair da turma vale no reinício do Python em até 5 minutos
+    (abrir de novo vale na hora). Os caches são de cada processo (cada réplica tem o seu). O
+    artefato do Pro compilado para uma pessoa serve a outra da mesma origem, e o limite do
+    compilador conta para quem compilou. A borda tem uma regra de limite por rota: não há teto por
+    envio.
