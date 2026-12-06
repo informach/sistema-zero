@@ -252,8 +252,9 @@ export function SchoolActivityView({
             <h3 id="k3-quem-ve" className="font-bold text-lg">
               Quem vê este trabalho
             </h3>
+            {/* C5: o mural da escola abriu (C4, a aprovação presa à versão do jogo): o texto do K3. */}
             <p className="text-sm">
-              {`${activity.teacherName ? `A professora ${activity.teacherName}` : 'A sua professora'}. A turma não vê este trabalho.`}
+              {`${activity.teacherName ? `A professora ${activity.teacherName}` : 'A sua professora'}. A turma só vê se você mandar para o mural da escola e a professora aprovar.`}
             </p>
           </section>
           {activity.mayContinueAtHome ? (
