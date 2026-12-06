@@ -513,6 +513,8 @@ export async function createApplication(env: Env): Promise<Application> {
     entitlements,
     clock,
     randomUUID,
+    // C3: montado mais abaixo; só é chamado depois da composição.
+    { read: (profileId, refs) => profileScopedAccess.read(profileId, refs) },
   )
   // Sistema Zero Escola, lote E6: as vagas e as licenças da escola (contrato, Biblioteca Escolar e
   // Jornada do professor).

@@ -19,6 +19,7 @@ import type {
   MasteryReviewRecord,
   MasterySubmissionProgressRecord,
 } from '../../domain/ports/mastery-repository.port'
+import type { ProfileScopedAccessService } from '../access-check/profile-scoped-access.service'
 import {
   masteryDefinitionCourseIds,
   masteryJourneyFacts,
@@ -65,9 +66,18 @@ export class MasteryService {
     private readonly entitlements: Pick<EntitlementRepository, 'listActiveByUser'>,
     private readonly clock: () => Date = () => new Date(),
     private readonly nextId: () => string = () => crypto.randomUUID(),
+    /**
+     * C3: o perfil de alocação (o que a família assumiu da escola) nunca herda a chave-mestra da
+     * conta. Com a classificação do Auth, a decisão é a do perfil; o legado segue a conta.
+     */
+    private readonly profileScope?: Pick<ProfileScopedAccessService, 'read'>,
   ) {}
 
   private async access(owner: MasteryAccountActor) {
+    if (owner.audience === 'kids' && this.profileScope && owner.userId !== owner.accountId) {
+      const scoped = await this.profileScope.read(owner.userId, [])
+      if (scoped) return scoped.access.hasMasterKids
+    }
     const active = await this.entitlements.listActiveByUser(owner.accountId, this.clock())
     const masterType = owner.audience === 'kids' ? 'all_kids_courses' : 'all_courses'
     return active.some((entitlement) => entitlement.accessType === masterType)

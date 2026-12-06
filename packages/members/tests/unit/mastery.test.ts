@@ -121,7 +121,7 @@ class MemoryMasteries implements MasteryRepository {
     return { status: 'saved' as const, award: record }
   }
 }
-function setup() {
+function setup(profileScope?: ConstructorParameters<typeof MasteryService>[5]) {
   const repository = new MemoryMasteries()
   let curriculum = creatorCurriculumFixture()
   let catalog: readonly CreatorJourneyCourseFact[] = creatorCatalogFixture(curriculum, 'adult')
@@ -187,6 +187,7 @@ function setup() {
     { listActiveByUser: async () => (subscribed ? [entitlement] : []) },
     () => new Date(now.getTime() + count++),
     () => `20000000-0000-4000-8000-${String(count++).padStart(12, '0')}`,
+    profileScope,
   )
   const level = curriculum.masteries[0]!.levels[0]!
   const review: MasteryReviewInput = {
@@ -513,5 +514,46 @@ describe('Maestrias: evidence, review and durable achievement', () => {
     f.repository.evidence.id = '20000000-0000-4000-8000-000000000004'
     await f.service.submit(owner, 'python2d', 1, { evidenceId: f.repository.evidence.id })
     await expect(f.service.review(first.id, reviewerId, f.review)).rejects.toThrow('substituída')
+  })
+})
+
+describe('C3: o perfil que a família assumiu da escola', () => {
+  const kids = {
+    userId: '30000000-0000-4000-8000-000000000001',
+    accountId: '30000000-0000-4000-8000-000000000002',
+    audience: 'kids' as const,
+  }
+  const scoped = (hasMasterKids: boolean | null) => ({
+    read: async () =>
+      hasMasterKids === null
+        ? null
+        : {
+            access: {
+              grants: [],
+              communities: [],
+              hasMaster: false,
+              hasMasterKids,
+              fullPlan: false,
+            },
+            nextChangeAt: new Date(Date.now() + 1000),
+          },
+  })
+  test('no perfil de alocação a decisão é a do perfil, nunca a chave-mestra da conta', async () => {
+    expect((await setup(scoped(false)).service.get(kids)).hasAccess).toBe(false)
+    expect((await setup(scoped(true)).service.get(kids)).hasAccess).toBe(true)
+  })
+  test('o perfil legado da conta segue a decisão de antes (a conta)', async () => {
+    expect((await setup(scoped(null)).service.get(kids)).hasAccess).toBe(
+      (await setup().service.get(kids)).hasAccess,
+    )
+    // O adulto nunca consulta a classificação do perfil.
+    let asked = 0
+    await setup({
+      read: async () => {
+        asked++
+        return null
+      },
+    }).service.get(owner)
+    expect(asked).toBe(0)
   })
 })
