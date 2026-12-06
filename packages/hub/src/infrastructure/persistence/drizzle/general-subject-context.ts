@@ -186,6 +186,28 @@ export async function recordGeneralContentSubject(
   scope.assertCurrent()
 }
 
+/**
+ * Achados 1 e 2 do Hub: o vínculo do tópico do Estúdio livre ou da oficina com quem publicou, na
+ * MESMA transação que cria o tópico (a sessão foi qualificada no serviço). Repetir não duplica.
+ */
+export async function recordPublicationGeneralSubject(
+  tx: Pick<GeneralHubTransaction, 'insert'>,
+  subject: HubSubjectSnapshot,
+  threadId: string,
+  at: Date,
+) {
+  await tx
+    .insert(generalContentSubjects)
+    .values({
+      ...subject,
+      targetKind: 'thread',
+      targetId: threadId,
+      subjectHash: subjectHash(subject),
+      acceptedAt: at,
+    })
+    .onConflictDoNothing()
+}
+
 /** Predicado de propriedade antes de LIMIT; nunca compara somente a chave física. */
 export function generalSubjectPredicate(
   kind: HubGeneralTarget['kind'],

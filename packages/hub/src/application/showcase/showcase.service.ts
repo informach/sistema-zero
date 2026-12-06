@@ -29,6 +29,10 @@ import {
   WallClosedError,
   WallGradeMissingError,
 } from '../../domain/hub-errors'
+import {
+  type HubSubjectSnapshot,
+  hubSubjectSnapshot,
+} from '../../domain/identity/hub-general-context'
 import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
 import type { PublicationConsentSource } from '../../domain/ports/publication-consent.port'
@@ -1305,6 +1309,15 @@ export class ShowcaseService {
 
     const coverImageUrl = cmd.coverImageUrl?.startsWith('https://') ? cmd.coverImageUrl : null
 
+    // Achados 1 e 2 do Hub: na finalização, quem publica do Estúdio livre ou da oficina fica
+    // vinculado ao tópico pela sessão de AGORA (o mesmo qualificador das outras publicações). Sem
+    // sessão no pedido (chamada antiga), publica como antes, sem o vínculo.
+    let generalSubject: HubSubjectSnapshot | undefined
+    if (mode === 'finalize') {
+      const qualified = await this.accessActor(actor)
+      if (qualified.currentIdentity) generalSubject = hubSubjectSnapshot(qualified.currentIdentity)
+    }
+
     // Sem curso/cadeia: a idempotência é só `autor:standalone:clientKey` (duplo-clique
     // dedup-a; republicar com clientKey novo = post NOVO, snapshot imutável).
     const idempotencyKey = createHash('sha256')
@@ -1365,6 +1378,7 @@ export class ShowcaseService {
           ? this.freeSourceKey(actor, audience, cmd.sourceProjectId)
           : null,
       authorGrade: destination.authorGrade,
+      ...(generalSubject ? { generalSubject } : {}),
       now: this.clock(),
     }
     const sourceKey = candidate.showcaseSourceKey
@@ -1409,11 +1423,16 @@ export class ShowcaseService {
         audience,
       )
     if (!cmd.reservationId) throw new ValidationError('Prepare a publicação antes de finalizar.')
-    const { thread, deduped } = await this.threads.finalizeStudioPublication(
+    const finalized = await this.threads.finalizeStudioPublication(
       cmd.reservationId,
       reservation,
       candidate,
     )
+    const deduped = finalized.deduped
+    // O vínculo gravado com o tópico entra na resposta: o nome público sai certo (não "Criador(a)").
+    const thread = generalSubject
+      ? { ...finalized.thread, authorSubject: generalSubject }
+      : finalized.thread
     if (thread.status !== 'visible')
       return { thread: toThreadView(await this.identities.one(thread, audience)), deduped }
     // Desafio do mês: avisa o members (XP + badge) SÓ quando a thread nasceu/existe
