@@ -24,10 +24,21 @@ jobs:
           sparse-checkout: |
             packages
             patches
+            scripts/lib
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/studio gen:scene3d-runtime
+      - run: bun run --cwd packages/studio check:scene3d-runtime
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objectives-generated-scene-contracts
+          path: |
+            packages/studio/src/three/scene3dRuntime.generated.ts
+            packages/studio/src/three/scene3dProRuntime.generated.ts
+          if-no-files-found: error
+          retention-days: 3
       - run: bun run --cwd packages/studio-runtime gen:validation-profile
       - run: bun run --cwd packages/studio-runtime check:validation-profile
       - uses: actions/upload-artifact@v4
