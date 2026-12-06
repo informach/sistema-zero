@@ -187,10 +187,13 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
   aceita resultados remotos somente para objetivos de execução; não sobrescreve uma rejeição
   estrutural nem aceita resultado ausente. Preservadas as rechecagens de posse/revisão e a ordem
   de persistência/recompensa. GREEN focal 47668548933: 267 testes, incluindo preparação, chamada
-  remota evitada, controle de objetivo não cumprido e progressão das aulas. Tipos Core/Studio/Members
-  em qualificação completa 47668549036. A matriz ampliada passou na focal 47668766426:
+  remota evitada, controle de objetivo não cumprido e progressão das aulas. A rodada completa
+  47668549036 passou, incluindo tipos Core/Studio/Members e inventário. A matriz ampliada passou
+  na focal 47668766426:
   **330 testes**, incluindo objetivos HTTP, persistência/XP, Arquipélago e regras privadas de
   bibliotecas. Os serviços e critérios continuam sem nova publicação; não é promoção do motor inteiro.
+  A árvore de `packages/` não mudou após o código qualificado `cc44e032b8`; as revisões posteriores
+  acrescentaram somente provas no workflow e documentação. Não foram executados testes pesados locais.
 
 ### Limites que ainda impedem encerrar o motor
 
