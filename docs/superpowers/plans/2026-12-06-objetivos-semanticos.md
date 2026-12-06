@@ -101,3 +101,24 @@ reescrever projetos ou atividade. Após: Jornada e lista de cursos200. Evidênci
 `D:/sz-python-staging-20261206/history-review-julio-*.json` e `julio-diagnostic.json`.
 Demais sujeitos da staging ainda dependem da revisão de coorte da migração. Não atribuir o caso
 a outro computador e não ativar GET que classifica silenciosamente o histórico.
+
+## Retomada após o incidente de acesso
+
+06/12,14:24UTC: o incidente exigiu também restaurar a permissão factual da equipe no fluxo
+nativo de cursos e distinguir a Study com papel administrativo da prévia com SID regular.
+Publicações manuais47658183998 e47660187073 concluídas; fonte Members final
+`dbbf780bbaf02ac6b61340ae7cbad221496356c0`. O código está na staging remota e na local,
+preservando as frentes de vagas por perfil, custódia e Jornada única.
+
+Doze consultas com o papel real de equipe, nas três Study disponíveis, responderam200:
+Jornada, coleção com oito cursos, detalhe do Cadê Todo Mundo e primeira aula. Um vínculo faltante
+do histórico de uma aula do segundo perfil foi revisado e classificado pelo procedimento oficial;
+os hashes dos três fatos existentes ficaram idênticos. Aceite visual solicitado separadamente.
+Registro: `docs/qa/2026-12-06-admin-study-courses-staging.md`.
+
+O inventário ampliado no GitHub47658461634 passou sem falhas de leitura:150 manifestos de aulas
+e missões,1974 objetivos e64 fontes TypeScript indexadas por hash. As regras encontradas incluem
+1018 verificações JS de comportamento,881 padrões de blocos e20 verificações Python de
+comportamento, além dos conceitos/causalidade/funções. As64 fontes ainda precisam de reconciliação
+e o catálogo persistido/local não integrado ainda precisa de confronto. O novo motor semântico
+não está implementado: não marcar a auditoria ou a correção de acesso como entrega dos objetivos.
