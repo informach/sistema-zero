@@ -156,10 +156,8 @@ describe('áreas separadas no servidor', () => {
     expect(kidsMayAccess(student, '/members/usage/heartbeat', 'POST', 'andre')).toBe(true)
     expect(kidsMayAccess(student, '/members/usage/today', 'GET', 'andre')).toBe(true)
   })
-  test('responsável faz os cursos para pais pelos endereços da aula', () => {})
   // Retorno da Helena de 21/11/2026: o gateway recusava as duas leituras (KIDS_CONTEXT_FORBIDDEN)
   // e o Início da área dos pais mostrava "Não foi possível conferir as ofertas agora".
-  test('responsável lê as ofertas do Início e o que a conta já comprou, só lendo', () => {})
 })
 
 describe('Arquipélago Vagalume', () => {
@@ -225,7 +223,6 @@ describe('Arquipélago Vagalume', () => {
     expect(kidsMayAccess(student, '/arquipelago/galeria', 'GET', 'aluno')).toBe(true)
     expect(kidsMayAccess(student, '/arquipelago/galeria/compras', 'POST', 'aluno')).toBe(true)
   })
-  test('o responsável cuida só da família: limite, permissões e a leitura da semana', () => {})
 })
 
 test('sem telas de instituição (03/12/2026): nada de /institutions fica ao alcance da sessão Kids', () => {
@@ -363,7 +360,7 @@ test('Famílias e Escolas, lote 18: a tarefa, o plano e os conjuntos ficam fora 
   expect(kidsMayAccess(student, '/members/courses', 'GET', 'crianca')).toBe(true)
 })
 
-test('Minha lista (Família 1.8): criança e responsável do Kids alcançam como a classificação', () => {
+test('Minha lista (Família 1.8): a criança alcança como a classificação', () => {
   for (const claim of [student]) {
     expect(kidsMayAccess(claim, '/members/courses/saved', 'GET', 'perfil')).toBe(true)
     for (const method of ['PUT', 'DELETE'])
@@ -371,7 +368,7 @@ test('Minha lista (Família 1.8): criança e responsável do Kids alcançam como
   }
 })
 
-test('extras da mensalidade e crédito do curso: token Kids (responsável ou aluno) nunca chega à porta da conta do funil', () => {
+test('extras da mensalidade e crédito do curso: token Kids (aluno) nunca chega à porta da conta do funil', () => {
   for (const action of [
     'recurring-riders',
     'recurring-rider-leave',
