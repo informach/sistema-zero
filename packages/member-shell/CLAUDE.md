@@ -21,14 +21,33 @@ legado (`id`, `name`, `kind`) e `null` só na galeria (desenhada antes, por `Les
 Formato novo de bloco entra aqui pela régua do core, com teste (`tests/lesson-block-content-pinta.test.ts`).
 Fixture de prova usa só forma publicável (o `null` fora da galeria derrubou `escola-casa-browser.mjs`).
 
+## Python e Pro no mural da escola (06/12/2026, lote D2)
+
+- `server/school-wall-files.ts` abre o Clássico, o Python (versão 3, Clássico e árvore do Pro) e o
+  Pro com a mesma régua e devolve `source` (autor, aula e bloco). O programa do manifesto com a
+  extensão em construção (`studioProjectUsesUnreleasedExtension`, hoje o Multiplayer escondido) é
+  `SCHOOL_WALL_UNRELEASED_EXTENSION` (409, `STUDIO_UNRELEASED_EXTENSION_REFUSAL`), em mandar e
+  jogar.
+- `server/school-wall-runtime.ts`: `schoolWallPythonDecision` (pede a
+  `POST /members/internal/school-wall/runtime` pelo HMAC, confere a decisão inteira contra o jogo
+  lido e quem joga), `schoolWallTabletDecision` (a vista do tablet, `school_tablet_session_v1`) e
+  `schoolWallProArtifact` (o compilador do Pro sobre o projeto lido no servidor, `executionId`
+  `school-wall-…`). O app Escola usa os mesmos.
+- `routes/school-wall.ts`: `schoolWallRuntime` (`/ambiente`) e `schoolWallPro` (`/pro`), sempre
+  com o envio confirmado de novo no serviço das escolas; jogar devolve `version`.
+- `lib/school-wall-runtime-host.ts` e `components/studio/school-wall-player.tsx`: o player do mural
+  do tablet e do Escola. O host manda só o envio (corpo vazio); sem `runtime`, o Python e o Pro não
+  rodam (nunca pelo player do JavaScript). O `send` do host precisa ser estável (`useCallback`).
+- Testes: `school-wall-runtime-bff.test.ts` e o fixture de `school-wall-send.test.ts`.
+
 ## O mural da escola no tablet e no Escola (06/12/2026, lote C4)
 
 - `routes/school-wall.ts` (`createSchoolWallRoutes`, montado no `createShell`): o BFF do mural do
   tablet (`schoolWall`, `schoolWallPost`, `schoolWallPlay`, `schoolWallSubmit`,
   `schoolWallWithdraw`). Toda chamada pede a sessão do crachá e o `x-sz-session` igual.
 - `server/school-wall-files.ts` (`readSchoolWallProject`): deriva os endereços do perfil, da geração,
-  do bloco e da revisão, lê o manifesto selado e as partes no servidor, recusa Python e Pro
-  (`SCHOOL_WALL_ONLY_JAVASCRIPT`) e confere a impressão. Nenhum endereço assinado vai ao navegador.
+  do bloco e da revisão, lê o manifesto selado e as partes no servidor e confere a impressão (desde
+  o D2, também Python e Pro). Nenhum endereço assinado vai ao navegador.
   O app Escola usa o mesmo leitor (`@sistemazero/member-shell/server/school-wall-files`).
 - `components/studio/school-wall-send.tsx`: o botão do bloco do Estúdio com vitrine quando o player
   traz `schoolWall` (`LessonPlayerContextValue`); confirma o rascunho antes (`withSavedDrafts`).

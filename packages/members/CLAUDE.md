@@ -78,6 +78,19 @@ antes da entrega dá `SECTION_LOCKED`. ⚠️ Duas reservas na mesma base: uma v
 conflito, e a revisão confirmada pode pular um número (a reserva abandonada gasta o dela). Detalhes:
 `docs/implantacao/escola/README.md`, seção C5.
 
+## O ambiente Python do jogo do mural da escola (06/12/2026, lote D2)
+
+`SchoolWallRuntimeService` (`application/school-access/school-wall-runtime.service.ts`), em
+`POST /members/internal/school-wall/runtime` (no mesmo plugin das fontes, só do consumidor
+`member-shell`). O BFF já confirmou o envio no serviço das escolas e leu os bytes; aqui a fonte de
+agora precisa ser a mesma revisão e impressão (`SCHOOL_WALL_SOURCE_CHANGED`), o projeto é o do bloco,
+o sujeito é Python e não usa extensão em construção (`SCHOOL_WALL_UNRELEASED_EXTENSION`, 409). A
+decisão só executa e pausa (contexto `school-wall` do core), com quem joga no ator (o escopo do
+crachá ou a conta da equipe). A fonte (`school-wall-source.reader.ts`) vale para o Clássico, o Python
+e o Pro e devolve `null` para o bloco cujo projeto inicial usa a extensão em construção. Sem
+migration. Provas: `tests/unit/school-wall-runtime.service.test.ts`, a rota em
+`tests/integration/school-wall-source-routes.test.ts` e `tests/db/school-wall-source.test.ts`.
+
 ## A fonte do jogo do mural da escola (06/12/2026, lote C4)
 
 `SchoolWallSourceService` (`application/school-access/school-wall-source.service.ts`) atesta a fonte

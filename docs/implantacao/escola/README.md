@@ -4364,3 +4364,110 @@ algo mudar" com a escola na Conta dos pais do Kids (`/pais/conta`). Depois a fre
     dos pais no Members. A página espera essas leituras antes de aparecer.
   - O endereço antigo `/pais/conta` do Kids continua levando a `/conta` (Meu perfil), como a frente
     Família deixou. As duas seções estão em Conta › Compras.
+
+### D2. Python e Pro no mural da escola (commit local)
+
+Decisão da Helena (06/12): o mural da escola abre os jogos de Python e do Estúdio Pro com as mesmas
+regras do Clássico. Antes, o BFF recusava com `SCHOOL_WALL_ONLY_JAVASCRIPT`. Esse código saiu.
+
+- **A mesma régua.** A fonte é o rascunho canônico da aula do C1 (o mesmo bloco com a vitrine, numa
+  aula publicada). A aprovação fica presa à aula, ao bloco, à revisão e à impressão. Editar
+  invalida. O recorte por segmento e turma é o do C4. Os bytes são lidos e conferidos no BFF; nenhum
+  endereço assinado do jogo vai ao navegador.
+- **O que abre.** O Python da versão 3 (Clássico e árvore do Pro) e o Pro do JavaScript, além do
+  Clássico. O leitor do BFF (`readSchoolWallProject`) não recusa mais pela linguagem; confere que a
+  linguagem do projeto é a do manifesto selado e devolve de onde o jogo veio (autor, aula e bloco).
+- **Jogar o Python.** Um contexto novo no core, `school-wall` (o envio, a revisão e a impressão), só
+  de execução, com quem joga no ator.
+  - O BFF (`/api/escola/mural/:postId/ambiente` no tablet e no Escola) pergunta de novo ao serviço
+    das escolas se o envio abre para quem joga, lê e confere os bytes, calcula o sujeito e a revisão
+    do projeto lido e pede a decisão ao Members.
+  - Members: `POST /members/internal/school-wall/runtime`, só do consumidor HMAC `member-shell`
+    (`SchoolWallRuntimeService`). A fonte de agora tem de ser a mesma revisão e impressão do envio
+    (senão `SCHOOL_WALL_SOURCE_CHANGED`). O projeto é o do bloco. Só Python. Só executar e pausar, com
+    a régua de jogar a versão pronta (a mesma da página pública). Nenhuma escrita.
+  - O ator: no tablet, o Members dá o escopo do crachá (perfil, escola e sessão); o BFF confere
+    tudo contra o crachá de agora e entrega a vista do tablet (`school_tablet_session_v1`, só a
+    sessão), como o C2b. No Escola, a conta da pessoa da equipe.
+  - Studio: `createSchoolWallPythonRuntimeEnvironment` (`@sistemazero/studio/school-wall-runtime`).
+    O host manda só o envio; sem análise, exportação, terminal ou paleta. Cada início pede ao BFF
+    de novo, e a decisão tem de nomear esta página, este envio e esta versão.
+- **Jogar o Pro.** O BFF (`/pro`) confirma o envio do mesmo jeito e compila o projeto lido no
+  servidor no compilador do Pro de sempre (`buildStudioProProject`, o modelo do próprio projeto, a
+  régua da publicação). A página recebe só o artefato isolado. O projeto do navegador nunca sobe.
+- **O player.** `SchoolWallPlayer` (member-shell) serve ao K5 e ao P2. O Clássico roda no iframe de
+  sempre; o Python no quadro do ambiente aprovado; o Pro no quadro do artefato. Sem o `runtime` do
+  mural, o Python e o Pro não rodam: nunca pelo player do JavaScript. Jogar devolve a versão do envio
+  (`version`) e, no Escola, quem joga (`viewerId`).
+- **Mandar.** O botão do bloco do Estúdio aparece também no Python e no Pro. O K3 diz quem vê pelo
+  mural também nessas aulas (`schoolLessonSendsToWall`).
+- **A extensão em construção (regra da Helena, pela frente Multiplayer).** O projeto com o
+  Multiplayer escondido (hoje só a equipe instala) não vai ao mural. O predicado é o do core,
+  aprovado pela Helena e trazido por cherry-pick (`a093d4cf8e`, `@sistemazero/core/studio/
+  unreleased-extensions`). Código `SCHOOL_WALL_UNRELEASED_EXTENSION` (409), com a frase
+  `STUDIO_UNRELEASED_EXTENSION_REFUSAL`.
+  - BFF: o programa do manifesto com a extensão recusa em mandar, jogar, no ambiente e no Pro (no
+    tablet e no Escola), antes de ler as partes.
+  - Members: a fonte do mural devolve nada para o bloco cujo projeto inicial usa a extensão. O
+    serviço das escolas recusa mandar (`SCHOOL_WALL_NOT_PUBLISHABLE`), não aprova e tira do mural. O
+    ambiente recusa o sujeito com a extensão.
+  - O bloco com a extensão mostra a frase no lugar do botão; o K3 não fala do mural.
+- **Borda.** Uma rota nova, `members-internal-school-wall-runtime`, só HMAC do `member-shell`, limite
+  por envio (`request.context.postId`). Fica na borda de sempre (`gateway.config.ts`), fora do
+  módulo do serviço das escolas. As rotas do hub e do serviço das escolas não mudaram.
+- **Hub e serviço das escolas.** Nenhuma mudança: o download do Members passa como veio.
+- **Studio-runtime.** O perfil de validação foi regenerado (o contexto novo no core e o predicado do
+  cherry-pick estão em `core/src/studio`). Vale no próximo deploy do Worker; nenhum deploy aqui.
+- Nenhuma migration.
+- **Implantação.** O Members e a borda (a rota nova) antes do Kids e do Escola. Sem eles, o ambiente do
+  Python responde indisponível e a tela diz em texto; o Clássico e o Pro seguem. O Worker do
+  studio-runtime sobe com o perfil novo no próximo deploy dele.
+- **Provas locais** (um arquivo por vez):
+  - core: `runtime-school-wall` (4) e `unreleased-extensions` (3, do cherry-pick);
+  - studio: `schoolWallEnvironment` (4), `publicEnvironment` (4), `challengeEnvironment` (2),
+    `lessonEnvironment` (8), `publicEnvironment.architecture` (3) e `unreleasedParity` (1);
+  - studio-runtime: `check:validation-profile` depois de regenerar;
+  - members: `school-wall-runtime.service` (5), `school-wall-source-routes` (4) e, no Postgres local,
+    `tests/db/school-wall-source.test.ts` (5 de 5: o Python e o Pro gravados pelo escritor real do
+    C1 vão à fonte, o ambiente preso à versão, editar recusa a versão antiga, o Pro não pede ambiente
+    Python, o bloco com o Multiplayer fica fora);
+  - gateway: `school-wall-routes` (5), `config` (64), `route-registry` (41), `institutions-config` (43)
+    e `kids-access-policy` (25);
+  - serviço das escolas (sem mudança): `institution-school-wall.service` (18) e `school-wall-routes`
+    (4); hub (sem mudança): `school-wall-routes` (6);
+  - member-shell: `school-wall-runtime-bff` (7: jogar o Python e o Pro sem endereço nem autor; o
+    ambiente com o serviço de novo, os bytes, o Members e a vista do tablet; a decisão de outro
+    crachá, de outra versão ou vencida recusada; sem envio ou com outros bytes nada vai ao Members;
+    o Pro do projeto lido, nunca o da página; mandar o Python e o Pro; o Multiplayer recusado),
+    `school-wall-bff` (6) e `school-wall-send` (o fixture com 5);
+  - Kids: `school-mural` (11), `school-wall-lesson` (4), `school-lesson-player` (8),
+    `school-activity` (6), `copy-sem-travessao` (3), `copy-vocabulario` (7) e `copy-sem-ia` (3);
+  - Escola: `mural-telas` (13), `professor-bff` (13), `professor-paginas` (9) e `professor-telas-2`
+    (18);
+  - os fixtures `school-tablet-browser.tsx` (Kids) e `mural-turma-browser.tsx` (Escola) empacotados
+    com o mesmo `bun build` dos executores; `node --check` nas provas; Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as provas de navegador.
+  `escola-mural-browser.mjs` (passo do tablet) ganhou o Python (o pedido do ambiente ao BFF do mural
+  com a prova da sessão e o corpo vazio, nunca à aula nem à página pública, e a recusa em texto) e o
+  Pro (o quadro isolado com o artefato). `mural-turma-browser.mjs` (passo do professor) ganhou o
+  mesmo para a equipe e a recusa do Multiplayer em texto. `escola-aula-browser.mjs` espera o botão
+  "Mandar para o mural da escola" na aula com Python.
+- **Limites.**
+  - O executor Python não roda nas provas de navegador: o BFF falso não tem os bytes do catálogo do
+    ambiente e responde 503. A prova mostra o pedido certo e a recusa em texto; o jogo rodando fica
+    para a staging.
+  - O Pro do mural compila a cada "Jogar" (o compilador remoto, com o limite por pessoa e por envio).
+  - O modelo do Pro vem do próprio projeto (a régua da publicação), não do conteúdo da aula.
+  - A decisão do Python pede ao Members o ator que o BFF conferiu no mesmo pedido (a sessão do crachá
+    que a borda aceitou na chamada ao serviço das escolas, ou a pessoa da equipe). O Members não
+    pergunta ao Auth de novo: a decisão é só da tela, e o quadro do ambiente é o da página pública.
+  - A fonte do Members não lê os bytes: confere a extensão em construção no projeto inicial do bloco.
+    A extensão instalada só no rascunho da criança é recusada pelo BFF (mandar e jogar) e pelo
+    ambiente.
+  - Pelo código, a aula com o Pro no tablet ainda não compila no player da aula: a rota do Pro da
+    aula (`/api/studio/pro-runtime/build`) pede a sessão do Kids, e o `sessionFetch` do tablet não a
+    desvia. O mural compila pelo próprio BFF. Abrir o Pro da aula ao crachá fica fora do D2.
+  - As vagas de arte da aula (o desenho do Pinta no jogo) seguem sem resolver no mural.
+  - A prova SQL rodou no banco local `sistemazero` já migrado, não num banco recém-criado (apagar e
+    recriar o banco foi recusado pela permissão da sessão).
+  - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
