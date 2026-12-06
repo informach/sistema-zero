@@ -173,23 +173,24 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
   Condições e limites em `docs/qa/2026-12-06-objectives-performance-baseline.md`.
 - A correção urgente de acesso continua nas duas stagings. Estas mudanças semânticas continuam
   somente na branch de implementação; não foram anunciadas ou publicadas como solução completa.
-- Instrumentação de fases: rodada47666662941 aprovada, incluindo imagem, testes 3D clássico/Pro
-  e todos os controles. No único par correto diagnóstico, a candidata instrumentada levou29,600s.
-  Prontidão por objetivo de2,967–3,261s; ações de2,990–9,343s. É uma amostra
+- Instrumentação de fases: rodada 47666662941 aprovada, incluindo imagem, testes 3D clássico/Pro
+  e todos os controles. No único par correto diagnóstico, a candidata instrumentada levou 29,600 s.
+  Prontidão por objetivo de 2,967–3,261 s; ações de 2,990–9,343 s. É uma amostra
   diagnóstica, não prova de ganho. Próximo passo: reduzir repetição de cenários e custo de
   prontidão com provas de comportamento, sem compartilhar mundos/estado ou antecipar aprovação.
 - Perfil e contrato gerados oficialmente no GitHub já preservados em `d9e1d8ce31`, com
-  fingerprint dos180 arquivos conferido; nenhuma compilação foi executada na máquina local.
-  A rodada completa47667537070 também passou:244 testes, tipos Core/Studio e inventário.
-- Preparação estrutural antes do executor: RED47668230838 demonstrou uma chamada remota mesmo
+  fingerprint dos 180 arquivos conferido; nenhuma compilação foi executada na máquina local.
+  A rodada completa 47667537070 também passou: 244 testes, tipos Core/Studio e inventário.
+- Preparação estrutural antes do executor: RED 47668230838 demonstrou uma chamada remota mesmo
   quando a prova estrutural acabaria inconclusiva. Em `cc44e032b8`, as duas entradas JS do serviço
   agora preparam uma única vez os resultados estruturais antes da execução. A composição posterior
   aceita resultados remotos somente para objetivos de execução; não sobrescreve uma rejeição
   estrutural nem aceita resultado ausente. Preservadas as rechecagens de posse/revisão e a ordem
-  de persistência/recompensa. GREEN focal47668548933:267 testes, incluindo preparação, chamada
+  de persistência/recompensa. GREEN focal 47668548933: 267 testes, incluindo preparação, chamada
   remota evitada, controle de objetivo não cumprido e progressão das aulas. Tipos Core/Studio/Members
-  em qualificação completa47668549036; ampliada a matriz para os testes de objetivos HTTP,
-  persistência/XP, Arquipélago e regras privadas de bibliotecas. Ainda não é promoção do motor inteiro.
+  em qualificação completa 47668549036. A matriz ampliada passou na focal 47668766426:
+  **330 testes**, incluindo objetivos HTTP, persistência/XP, Arquipélago e regras privadas de
+  bibliotecas. Os serviços e critérios continuam sem nova publicação; não é promoção do motor inteiro.
 
 ### Limites que ainda impedem encerrar o motor
 
@@ -199,4 +200,4 @@ virar exigência pedagógica. A versão de desenvolvimento ainda mantém o nome 
 resolve o vínculo: esse comportamento não é o contrato final e não deve ser promovido como
 solução completa. Falta integrar o mesmo índice aos padrões de blocos, alvos/cenários executados,
 AST JavaScript, evidência Python e funções introduzidas pelo aluno. Também faltam migração de
-critérios, autoria/gates, reconciliação das64 fontes TypeScript e materiais locais, e desempenho final.
+critérios, autoria/gates, reconciliação das 64 fontes TypeScript e materiais locais, e desempenho final.

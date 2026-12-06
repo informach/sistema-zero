@@ -61,8 +61,8 @@ O nome antigo do job ainda mostra o tamanho da matriz completa; a execução usa
 uma amostra. Isso não equivale à série de vinte amostras nem demonstra melhora estatística.
 
 A imagem passou por tipos do runtime, validações da imagem e testes 3D clássico/Pro, incluindo
-retorno incorreto, erro de página e rede bloqueada. No par correto, a referência levou34,523s
-e a candidata instrumentada29,600s, com os cinco resultados corretos. A rodada terminou aprovada:
+retorno incorreto, erro de página e rede bloqueada. No par correto, a referência levou 34,523 s
+e a candidata instrumentada 29,600 s, com os cinco resultados corretos. A rodada terminou aprovada:
 renomeação coerente e os controles sem memória, sem decisão e sem movimento mantiveram os
 resultados esperados. Cada cenário executou um par, não vinte amostras.
 
@@ -78,8 +78,8 @@ Na candidata correta, os tempos por objetivo foram:
 
 Os objetivos se sobrepõem em dois processos: não somar os totais como se fossem tempo de parede.
 A espera dos modelos está incluída em prontidão; as leituras de checkpoints estão incluídas
-nas ações. O início de cada navegador ficou abaixo de0,101s; carregar a página ficou entre
-0,300 e0,427s. Nesta amostra, a maior parcela está nas ações reais repetidas e na prontidão de
+nas ações. O início de cada navegador ficou abaixo de 0,101 s; carregar a página ficou entre
+0,300 e 0,427 s. Nesta amostra, a maior parcela está nas ações reais repetidas e na prontidão de
 cinco mundos novos. Isso orienta a investigação seguinte; ainda não é uma conclusão sobre todas
 as aulas ou sobre os outros trechos da plataforma.
 
@@ -87,5 +87,5 @@ Os registros de tempo são optativos, feitos no host, e contêm somente etapa, �
 Não entram na página da criança, na resposta pedagógica ou na chave do cache. O instrumento
 não troca relógios, passos, sorteios, quantidade de processos ou isolamento. O perfil e o contrato
 Python que incorpora a validação comum de nomes foram gerados no GitHub, transportados sem
-alteração e confrontados com o fingerprint local de180 arquivos:
+alteração e confrontados com o fingerprint local de 180 arquivos:
 `193e4ae7ff1f58caca711490a3640c70522048c173fd9570106115afa126a02d`.
