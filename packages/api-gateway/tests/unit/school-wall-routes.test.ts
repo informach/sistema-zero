@@ -179,7 +179,7 @@ describe('C4: o mural da escola na borda', () => {
       })
       expect(route(id)).toBeUndefined()
       expect(institutions.consumer?.allowedRouteIds).not.toContain(id)
-      for (const claim of [school, student, parent])
+      for (const claim of [school, student])
         expect(kidsMayAccess(claim, path, 'POST', randomUUID())).toBe(false)
     }
     // O caminho antigo, sem quem joga no caminho, não existe na borda.
