@@ -1,0 +1,26 @@
+name: Staging — acesso factual da equipe aos cursos
+on:
+  push:
+    branches: [fix/staging-team-courses-20261206]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: team-courses-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            scripts/ci
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Reprodução e regressões da autorização atual
+        run: bun --no-env-file test --cwd packages/members tests/unit/learner-legacy-recorded-access.test.ts tests/unit/learner-courses.test.ts
