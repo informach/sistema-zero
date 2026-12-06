@@ -14,7 +14,9 @@ await runEscolaScreenBrowser(
     await page.getByText('Jornada · A Chave do Farol · aula 1').waitFor()
     await page.getByText('Tablet 08 sem uso há 12 dias').waitFor()
     assert.equal(
-      await page.getByRole('link', { name: 'Visão da unidade' }).getAttribute('aria-current'),
+      await page
+        .getByRole('link', { name: 'Visão da unidade', exact: true })
+        .getAttribute('aria-current'),
       'page',
     )
     await capture('unidade')

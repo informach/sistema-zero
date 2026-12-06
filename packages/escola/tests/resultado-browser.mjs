@@ -38,7 +38,8 @@ await runEscolaScreenBrowser(
     ])
     assert.equal(download.suggestedFilename(), 'resultado-da-atividade.csv')
     const csv = readFileSync(await download.path(), 'utf8')
-    assert.match(csv, /"Theo Almeida Costa";"Para você olhar"/)
+    // A planilha usa a célula segura do core (`schoolCsvCell`): aspas só quando o valor precisa.
+    assert.match(csv, /(^|\n)Theo Almeida Costa;Para você olhar;1 de 3;;1\r?(\n|$)/)
     await page.goto(`${origin}/?filtro=olhar`)
     await page.getByRole('link', { name: 'Para você olhar · 1' }).waitFor()
     assert.equal(await page.getByText('Ana Clara Ferreira').count(), 0)

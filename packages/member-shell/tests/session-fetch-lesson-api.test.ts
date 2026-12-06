@@ -32,14 +32,20 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 }) as typeof fetch
 const SESSION = '33333333-3333-4333-8333-333333333333'
 metas.set('sz-session', SESSION)
-const { sessionFetch, pageLessonApiBase } = await import('../src/lib/session-fetch')
+const { sessionFetch, pageLessonApiBase, resetPageSessionIdForTests } = await import(
+  '../src/lib/session-fetch'
+)
 
+// A prova da sessão fica guardada no módulo, que o bun compartilha entre os arquivos: cada teste lê
+// a meta deste documento, e a prova daqui não segue para o arquivo seguinte (run 47664514443).
 afterAll(() => {
   Object.assign(globalThis, original)
+  resetPageSessionIdForTests()
 })
 beforeEach(() => {
   sent.length = 0
   metas.delete('sz-lesson-api')
+  resetPageSessionIdForTests()
 })
 
 describe('C2: o player do tablet fala com o BFF do crachá', () => {

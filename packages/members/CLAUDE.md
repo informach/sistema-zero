@@ -2211,6 +2211,10 @@ Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 7 e 10.
   (`hub-access-check.service.ts`) passa para todo perfil. Sem a ref do Clube, a resposta não tem o
   campo e uma falha das chaves não derruba a posse simples (a publicação do Estúdio livre na sessão
   de perfil Kids, as ferramentas, as estatísticas dos filhos).
+- As missões pedem a ref do Clube como POSSE do produto (`resolveMissionAccess`, com o perfil Kids
+  desde o acesso por perfil): passam `execute(..., profileId, { clube: false })`, que nunca lê a
+  chave (o `options.clube` vale `true` = lê sempre, `false` = nunca, ausente = pela ref). Sem isso
+  a lista e o resgate das missões dependiam das chaves dos pais, que eles não usam (run 47664514443).
 
 ## O plano de cortesia: a origem da matrícula e os pagantes pelo código (29/11/2026, Famílias e Escolas, lote 16)
 
