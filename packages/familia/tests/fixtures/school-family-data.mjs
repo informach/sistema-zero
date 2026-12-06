@@ -107,11 +107,35 @@ export async function bodyOf(request) {
   return raw ? JSON.parse(raw) : null
 }
 
-/** Página sem rolagem para o lado (o canvas pede 390 px sem empurrar a tela). */
+/**
+ * Página sem rolagem para o lado (o canvas pede 390 px sem empurrar a tela). Se rolar, a mensagem
+ * diz QUEM passou da tela: os primeiros elementos, em ordem do documento, cuja borda direita vai
+ * além da janela (os de fora vêm antes dos de dentro).
+ */
 export async function assertNoSideScroll(page, assert, what) {
+  const { fits, scrollWidth, innerWidth, wider } = await page.evaluate(() => {
+    const viewport = window.innerWidth
+    const wider = []
+    for (const element of document.body.querySelectorAll('*')) {
+      const box = element.getBoundingClientRect()
+      if (box.width === 0 || box.right <= viewport + 0.5) continue
+      const classes = [...element.classList].slice(0, 4).join('.')
+      const text = (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40)
+      wider.push(
+        `${element.tagName.toLowerCase()}${classes ? `.${classes}` : ''} (largura ${Math.round(box.width)}, até ${Math.round(box.right)} px${text ? `, "${text}"` : ''})`,
+      )
+      if (wider.length === 6) break
+    }
+    return {
+      fits: document.documentElement.scrollWidth <= viewport,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: viewport,
+      wider,
+    }
+  })
   assert.equal(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    fits,
     true,
-    `${what}: a página não pode rolar para o lado a 390 px`,
+    `${what}: a página não pode rolar para o lado a 390 px (largura ${scrollWidth} numa janela de ${innerWidth} px). Passam da tela: ${wider.join('; ') || 'nenhum elemento visível (confira margens e transformações)'}`,
   )
 }
