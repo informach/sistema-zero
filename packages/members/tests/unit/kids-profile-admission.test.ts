@@ -1,6 +1,10 @@
-import { expect, test } from 'bun:test'
+import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
+import {
+  type InstitutionalProfileAdmissionCommand,
+  institutionalProfileAdmissionRequestHash,
+} from '@sistemazero/core/profile-admission/institutional-admission'
 import type { LearnerMaterializationV2Command } from '@sistemazero/core/profile-admission/materialization-v2'
 import { Elysia } from 'elysia'
 import { KidsProfileAdmissionService } from '../../src/application/kids-journey/kids-profile-admission.service'
@@ -16,29 +20,44 @@ import { learnerMaterializationV2Fixture } from '../support/learner-materializat
 
 const token = 'profile-admission-test-credential'
 const owner = { userId: randomUUID(), accountId: randomUUID() }
-function app(expected: string | undefined = token, published = true) {
+function app(
+  expected: string | undefined = token,
+  published = true,
+  institutional: 'mounted' | 'absent' = 'mounted',
+) {
   const calls: KidsJourneyOwner[] = []
   const v2Calls: LearnerMaterializationV2Command[] = []
-  const service = new KidsProfileAdmissionService({
-    async initializeLearnerV2(input) {
-      v2Calls.push(input)
-      return { policyVersion: 1 }
+  const institutionalCalls: InstitutionalProfileAdmissionCommand[] = []
+  const service = new KidsProfileAdmissionService(
+    {
+      async initializeLearnerV2(input) {
+        v2Calls.push(input)
+        return { policyVersion: 1 }
+      },
+      async initializeLearner() {
+        throw new Error('Fixture dedicada ao contrato legado.')
+      },
+      async initializeProfile(input): Promise<KidsJourneyPolicyRecord | null> {
+        calls.push({ ...input })
+        return published
+          ? {
+              phase: 'published',
+              version: 1,
+              policy: initialKidsJourneyPolicy(),
+              updatedAt: new Date(),
+            }
+          : null
+      },
     },
-    async initializeLearner() {
-      throw new Error('Fixture dedicada ao contrato legado.')
-    },
-    async initializeProfile(input): Promise<KidsJourneyPolicyRecord | null> {
-      calls.push({ ...input })
-      return published
-        ? {
-            phase: 'published',
-            version: 1,
-            policy: initialKidsJourneyPolicy(),
-            updatedAt: new Date(),
-          }
-        : null
-    },
-  })
+    institutional === 'mounted'
+      ? {
+          async initialize(command) {
+            institutionalCalls.push(command)
+            return published ? { policyVersion: 2 } : null
+          },
+        }
+      : undefined,
+  )
   const server = new Elysia()
     .onError(({ code, error, set }) => {
       const response = buildErrorResponse({ code, error, logger: silentLogger })
@@ -49,6 +68,7 @@ function app(expected: string | undefined = token, published = true) {
   return {
     calls,
     v2Calls,
+    institutionalCalls,
     request(body: unknown = owner, headers: Record<string, string> = {}, path = '/admission') {
       return server.handle(
         new Request(`http://localhost/members/internal/kids-journey${path}`, {
@@ -161,4 +181,61 @@ test('Members production boot requires the separate admission binding', () => {
   }
   expect(() => loadEnv(base)).toThrow(/MEMBERS_PROFILE_ADMISSION_TOKEN/)
   expect(() => loadEnv({ ...base, MEMBERS_PROFILE_ADMISSION_TOKEN: token })).not.toThrow()
+})
+
+describe('C3: admissão do perfil assumido da escola', () => {
+  const command: InstitutionalProfileAdmissionCommand = {
+    purpose: 'institutional_profile_admission_v1',
+    profileId: owner.userId,
+    accountUserId: owner.accountId,
+    institutionId: randomUUID(),
+    registrationId: randomUUID(),
+    authProfileCreatedAtUTC6: '2026-11-02T10:00:00.123456Z',
+  }
+  const path = '/admission/institutional'
+
+  test('só a credencial dedicada do Auth, sem contexto humano, e nunca pela materialização da conta', async () => {
+    const f = app()
+    for (const headers of [
+      {},
+      { 'x-internal-token': 'general-members-token' },
+      { 'x-internal-token': token, authorization: 'Bearer fixture' },
+      { 'x-internal-token': token, 'x-auth-user-id': owner.userId },
+    ])
+      expect((await f.request(command, headers, path)).status).toBe(401)
+    expect(f.institutionalCalls).toEqual([])
+    const response = await f.request(command, { 'x-internal-token': token }, path)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual({
+      ...command,
+      requestHash: institutionalProfileAdmissionRequestHash(command),
+      policyVersion: 2,
+      status: 'materialized',
+    })
+    expect(f.institutionalCalls).toEqual([command])
+    expect(f.calls).toEqual([])
+  })
+
+  test('pedido torto não chega ao armazenamento', async () => {
+    const f = app()
+    for (const body of [
+      { ...command, purpose: 'other' },
+      { ...command, authProfileCreatedAtUTC6: '2026-11-02T10:00:00Z' },
+      { ...command, accountUserId: command.profileId },
+      { ...command, creatorAccountSnapshotId: owner.accountId },
+    ])
+      expect((await f.request(body, { 'x-internal-token': token }, path)).status).toBe(400)
+    expect(f.institutionalCalls).toEqual([])
+  })
+
+  test('política em preparação ou porta ausente: 202, o perfil continua pendente no Auth', async () => {
+    const preparing = app(token, false)
+    const pending = await preparing.request(command, { 'x-internal-token': token }, path)
+    expect(pending.status).toBe(202)
+    expect(await pending.json()).toEqual({ status: 'not_ready' })
+    const absent = app(token, true, 'absent')
+    expect((await absent.request(command, { 'x-internal-token': token }, path)).status).toBe(202)
+    expect(absent.calls).toEqual([])
+  })
 })

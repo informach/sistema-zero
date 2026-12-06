@@ -10,16 +10,23 @@ import type {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
+import { readLearnerStorageProvenance } from './learner-storage-provenance'
 import { profileAdmissions, profiles, users } from './schema'
 
 // PostgreSQL FOR UPDATE OF accepts a relation alias, never a schema-qualified name.
 const claimAdmissions = alias(profileAdmissions, 'admission_claim')
 
+const InstitutionSchema = z.strictObject({
+  institutionId: z.uuid(),
+  registrationId: z.uuid(),
+  authCreatedAtUTC6: z.iso.datetime({ precision: 6 }),
+})
 const JobSchema = z.strictObject({
   profileId: z.uuid(),
   accountUserId: z.uuid(),
   leaseId: z.uuid(),
   attempts: z.number().int().positive(),
+  institution: InstitutionSchema.optional(),
 })
 const OwnerSchema = z.strictObject({ profileId: z.uuid(), accountUserId: z.uuid() })
 const FailureSchema = z.enum(['MEMBERS_UNAVAILABLE', 'JOURNEY_NOT_READY'])
@@ -108,7 +115,31 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
             leaseId: profileAdmissions.leaseId,
             attempts: profileAdmissions.attempts,
           })
-        jobs.push(JobSchema.parse(claimed))
+        const job = JobSchema.parse(claimed)
+        // C3: o perfil que veio da escola (`take_provisional`) leva a origem da matrícula original e
+        // o nascimento do perfil, os mesmos fatos que a sessão do crachá e o estudo leem. A
+        // admissão dele nunca vai pela materialização da conta.
+        const provenance = await readLearnerStorageProvenance(
+          tx,
+          job.profileId,
+          job.accountUserId,
+          async () => {},
+        )
+        const identity = provenance.identity
+        jobs.push(
+          JobSchema.parse(
+            identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null
+              ? {
+                  ...job,
+                  institution: {
+                    institutionId: identity.provenance.institutionId,
+                    registrationId: identity.provenance.registrationId,
+                    authCreatedAtUTC6: provenance.authCreatedAtUTC6,
+                  },
+                }
+              : job,
+          ),
+        )
       }
       return jobs
     })

@@ -200,3 +200,48 @@ test('worker starts at boot, schedules another cycle and drains its active cycle
     await worker.stop()
   }
 })
+
+test('C3: o perfil assumido da escola leva a origem da matrícula ao Members, nunca só a conta', async () => {
+  const { port, completed } = repository()
+  const institution = {
+    institutionId: randomUUID(),
+    registrationId: randomUUID(),
+    authCreatedAtUTC6: '2026-11-02T10:00:00.123456Z',
+  }
+  port.claimProfile = async () => ({ ...job, institution })
+  const seen: unknown[] = []
+  const admission = new ProfileAdmissionService(
+    port,
+    {
+      async initialize(owner) {
+        seen.push(owner)
+        return 'admitted'
+      },
+    },
+    () => now,
+    logger,
+  )
+  await admission.tryProfile(job.profileId, job.accountUserId)
+  expect(seen).toEqual([
+    { profileId: job.profileId, accountUserId: job.accountUserId, institution },
+  ])
+  expect(completed).toEqual([{ ...job, institution }])
+})
+
+test('C3: o perfil da conta continua sem origem da escola no pedido', async () => {
+  const { port } = repository()
+  const seen: unknown[] = []
+  const admission = new ProfileAdmissionService(
+    port,
+    {
+      async initialize(owner) {
+        seen.push(owner)
+        return 'admitted'
+      },
+    },
+    () => now,
+    logger,
+  )
+  await admission.tryProfile(job.profileId, job.accountUserId)
+  expect(seen).toEqual([{ profileId: job.profileId, accountUserId: job.accountUserId }])
+})

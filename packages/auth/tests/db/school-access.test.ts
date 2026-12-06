@@ -37,6 +37,7 @@ import {
 import { readLearnerProfileLifecycleFacts } from '../../src/infrastructure/persistence/drizzle/learner-profile-lifecycle'
 import { readLearnerStorageProvenance } from '../../src/infrastructure/persistence/drizzle/learner-storage-provenance'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
+import { DrizzleProfileAdmissionRepository } from '../../src/infrastructure/persistence/drizzle/profile-admission.repository'
 import {
   institutionAccessTickets,
   institutionBadges,
@@ -1130,6 +1131,55 @@ describe.skipIf(!databaseUrl)('Acesso da escola no PostgreSQL real (E5)', () => 
       registrationId: student.registrationId,
     })
     expect((await reader.read(next)).state).toBe('denied')
+  })
+
+  test('C3: a admissão do perfil assumido leva a origem da matrícula; o filho criado pela conta não', async () => {
+    const student = await learner()
+    await service().redeemTicket(claimsOf(adult), {
+      code: await ticket(student.registrationId),
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    const admissions = new DrizzleProfileAdmissionRepository(conn.db)
+    const now = new Date()
+    const job = await admissions.claimProfile(
+      student.profileId,
+      adult.id,
+      now,
+      new Date(now.getTime() + 30_000),
+    )
+    const retained = await readLearnerStorageProvenance(
+      conn.db,
+      student.profileId,
+      adult.id,
+      async () => {},
+    )
+    expect(job).toMatchObject({
+      profileId: student.profileId,
+      accountUserId: adult.id,
+      institution: {
+        institutionId: SCHOOL_A,
+        registrationId: student.registrationId,
+        authCreatedAtUTC6: retained.authCreatedAtUTC6,
+      },
+    })
+    if (!job) throw new Error('A admissão do perfil assumido não foi reclamada.')
+    // Pronto só depois do recibo; o worker é quem chama o `complete` com ele.
+    const [pending] = await conn.db
+      .select({ admissionState: profiles.admissionState })
+      .from(profiles)
+      .where(eq(profiles.id, student.profileId))
+    expect(pending?.admissionState).toBe('pending')
+    expect(await admissions.complete(job, new Date())).toBe('ready')
+    const own = await createOwn(10, otherAdult)
+    const ownJob = await admissions.claimProfile(
+      own.id,
+      otherAdult.id,
+      new Date(),
+      new Date(Date.now() + 30_000),
+    )
+    expect(ownJob).toMatchObject({ profileId: own.id, accountUserId: otherAdult.id })
+    expect(ownJob && 'institution' in ownJob).toBe(false)
   })
 
   test('família só com a escola (teto 0) assume o provisório; depois ele conta no teto do plano', async () => {

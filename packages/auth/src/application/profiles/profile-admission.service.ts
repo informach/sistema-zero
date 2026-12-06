@@ -73,6 +73,7 @@ export class ProfileAdmissionService {
       const result = await this.journey.initialize({
         profileId: job.profileId,
         accountUserId: job.accountUserId,
+        ...(job.institution ? { institution: job.institution } : {}),
       })
       if (result === 'not_ready') {
         await this.reschedule(job, 'JOURNEY_NOT_READY')

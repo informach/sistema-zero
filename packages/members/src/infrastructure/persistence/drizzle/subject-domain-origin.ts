@@ -14,6 +14,10 @@ import { LearningSubjectClassificationRequiredError } from '../../../domain/lear
 import { OwnParentLearningContext } from '../../../domain/learning/own-parent-learning-context'
 import { GuardianSubjectContext } from '../../../domain/parent-controls/guardian-subject-context'
 import {
+  INSTITUTIONAL_ADMISSION_DOMAINS,
+  InstitutionalFamilyAdmissionContext,
+} from '../../../domain/school-access/institutional-family-admission-context'
+import {
   insertCreationSubjectGenerationOn,
   readCreationSubjectGenerationOn,
 } from './creation-subject-generation-sql'
@@ -39,17 +43,25 @@ export type SubjectDomainAuthority =
   | LearningCreationContext
   | GuardianSubjectContext
   | OwnParentLearningContext
+  | InstitutionalFamilyAdmissionContext
 function scope(context: SubjectDomainAuthority, domain: SubjectDomain) {
   if (
     !(
       context instanceof LearningCreationContext ||
       context instanceof GuardianSubjectContext ||
-      context instanceof OwnParentLearningContext
+      context instanceof OwnParentLearningContext ||
+      context instanceof InstitutionalFamilyAdmissionContext
     )
   )
     throw new SubjectDomainOriginIntegrityError()
   context.assertCurrent()
   const source = context.originSourceKind
+  // A admissão do perfil assumido da escola (C3) só prepara os cinco domínios do crachá.
+  if (
+    context instanceof InstitutionalFamilyAdmissionContext &&
+    !(INSTITUTIONAL_ADMISSION_DOMAINS as readonly string[]).includes(domain)
+  )
+    throw new SubjectDomainOriginIntegrityError()
   if (
     (source === 'school_learning_scope_v1' &&
       !['learning', 'curriculum', 'gamification', 'creations', 'persona'].includes(domain)) ||

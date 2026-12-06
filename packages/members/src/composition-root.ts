@@ -245,6 +245,7 @@ import {
   DrizzleHelpCollectionRepository,
   DrizzleHelpTutorialRepository,
 } from './infrastructure/persistence/drizzle/help.repository'
+import { DrizzleInstitutionalFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/institutional-family-admission'
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
@@ -586,7 +587,11 @@ export async function createApplication(env: Env): Promise<Application> {
     cenariosService,
     clock,
   )
-  const kidsProfileAdmission = new KidsProfileAdmissionService(kidsJourneyRepo)
+  const kidsProfileAdmission = new KidsProfileAdmissionService(
+    kidsJourneyRepo,
+    // C3: o perfil que a família assumiu da escola (origem institucional, conta criadora nula).
+    new DrizzleInstitutionalFamilyAdmissionRepository(db, clock),
+  )
   const profileCapacity = new ProfileCapacityService(
     new DrizzleProfileCapacityRepository(db, clock),
   )
