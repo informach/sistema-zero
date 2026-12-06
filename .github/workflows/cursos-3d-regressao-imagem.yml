@@ -1,0 +1,41 @@
+name: Aulas — regressão de outros projetos 3D
+on:
+  push:
+    branches: [qa/cursos-3d-regressao-20261205]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [moedas, ilha, ilha-personalizada]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime-performance-image-022d9ad5176310d3c4c6afeb21731a65276312fd
+          run-id: 47580191294
+          github-token: ${{ github.token }}
+          path: .cache/runtime-image
+      - name: Carregar imagem aprovada sem construir novamente
+        run: |
+          set -euo pipefail
+          sha256sum --check .cache/runtime-image/SHA256SUMS
+          gzip -dc .cache/runtime-image/image.tar.gz | docker image load
+          test "$(docker image inspect sistemazero-studio-runtime:verify --format '{{.Id}}')" = "$(cat .cache/runtime-image/image-id.txt)"
+      - name: Conferir critérios reais e memória na mesma máquina
+        run: bun packages/community-kids/e2e-lesson-layout/other-navigation.mjs '${{ matrix.kind }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: outros-3d-${{ matrix.kind }}
+          include-hidden-files: true
+          path: .cache/other-navigation/
