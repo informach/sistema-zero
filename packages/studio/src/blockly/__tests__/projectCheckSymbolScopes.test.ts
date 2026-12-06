@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { SectionStructureRule } from '@sistemazero/core/learning'
+import { generateJS } from '../../generators/js'
 import { SZIRV2Schema } from '../../ir/schema'
 import { evaluateStudioProjectStructure } from '../projectCheckAuthoring'
 
@@ -143,4 +144,44 @@ test('moving a declaration between molds and start retains its actual project sc
       initial,
     ),
   ).toBe(true)
+})
+
+function runGenerated(project: { ir: unknown }) {
+  const parsed = SZIRV2Schema.parse(project.ir)
+  const code = generateJS({ behavior: parsed.behavior })
+  const printed: unknown[] = []
+  new Function('console', `${code}\nmostrar(7)`)({ log: (value: unknown) => printed.push(value) })
+  expect(printed).toEqual([false])
+}
+
+test('distinct DSL names remain distinct when the generator allocates a collision suffix', () => {
+  const actual = fixture('lembranca viva', 'lembranca_viva')
+  runGenerated(actual)
+  expect(evaluateStudioProjectStructure(rule, actual, fixture('memoria', 'outro'))).toBe(true)
+})
+
+test('the generator keeps class and variable namespaces distinct even with the same label', () => {
+  const base = fixture('lembrança', 'outro')
+  const actual = {
+    ...base,
+    ir: {
+      ...base.ir,
+      behavior: {
+        ...base.ir.behavior,
+        start: [
+          {
+            type: 'classDecl',
+            __id: 'class',
+            name: 'lembrança',
+            ctorParams: [],
+            ctorBody: [],
+            methods: [],
+          },
+          ...base.ir.behavior.start,
+        ],
+      },
+    },
+  }
+  runGenerated(actual)
+  expect(evaluateStudioProjectStructure(rule, actual, fixture('memoria', 'outro'))).toBe(true)
 })
