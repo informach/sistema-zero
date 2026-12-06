@@ -311,6 +311,19 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    a aprovação mantida (a mesma revisão); resolve também as famílias que ficaram com dois perfis.
    Não implementada. Detalhes: "Revisão final" em `docs/implantacao/escola/README.md`.
 
+7. **Decisões da Helena de 06/12 (lotes D).** Abrir mais coisas da Escola, uma por lote, com as
+   seções D1 a D3 de `docs/implantacao/escola/README.md`.
+   - **D1 (frente Escola, 06/12):** fechada a fonte Escola por perfil no Família. "De onde vem o
+     acesso de cada filho" e "Se algo mudar" com a escola estão em Conta › Compras (`/conta/compras`),
+     com a vaga de cada filho lida no Members pelo servidor da página (as chaves dos pais, campo
+     `school`); o que não deu para ler nunca vira "sem escola". Saiu o código morto do F6 no Kids (a
+     página dos pais do Kids não existe mais). Prova de navegador
+     `familia/tests/conta-escola-browser.mjs` no passo "Família com escola" do CI. Detalhes e limites
+     na seção D1.
+   - **Ainda em aberto do D1:** o nome da escola no cartão (a vaga do Members não diz a escola), o
+     "Bilhete pendente" (limite do F) e a fonte da família de cada filho no cartão (o cartão leva às
+     vagas da família).
+
 ## Onde continuar
 
 | Assunto | Entrada no código |
