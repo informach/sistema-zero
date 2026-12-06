@@ -36,17 +36,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Reproduzir o bloqueio por ranking opcional
         run: bun --no-env-file test --cwd packages/members tests/integration/journey-ranking-independence.test.ts
-      - name: Diagnóstico privado apenas no banco sintético deste runner
-        if: inputs.phase == 'completa'
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('packages/members/src/infrastructure/persistence/drizzle/private-learning-storage.ts')
-          s=p.read_text()
-          marker='  } catch (error) {\n'
-          assert marker in s
-          p.write_text(s.replace(marker, marker+"    console.error('QA_PRIVATE_CAUSE', error)\n",1))
-          PY
+      - name: Regressões HTTP afetadas
+        run: bun --no-env-file test --cwd packages/members tests/integration/native-own-gamification.test.ts tests/integration/profile-access.test.ts tests/integration/ranking-not-in-plan.test.ts tests/integration/ranking-hidden-by-parent.test.ts tests/integration/adult-staff-creative-tools.test.ts
       - name: Qualificar histórico e regressões
         if: inputs.phase == 'completa'
         env:

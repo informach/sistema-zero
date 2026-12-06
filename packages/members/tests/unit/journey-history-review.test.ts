@@ -33,11 +33,13 @@ test('UUID que identifica simultaneamente conta e perfil permanece em revisão',
     status: 'active',
     detailsVersion: 1,
   }
-  inspection.snapshotHash = sha256Hex(canonicalHistoryIdentityRecords(inspection.records))
   expect(() =>
     JourneyHistoryReviewContext.capture({
       ...f,
-      inspection,
+      inspection: {
+        ...inspection,
+        snapshotHash: sha256Hex(canonicalHistoryIdentityRecords(inspection.records)),
+      },
       request: inspection.request,
       clock: f.clock,
     }),
@@ -50,9 +52,15 @@ test('origem contraditória ou geração alterada não são regularizadas pelo p
   const first = lifecycle.records[0]!
   if (first.kind !== 'learner_profile' || !first.profile) throw Error('Fixture do perfil ausente')
   first.profile.creatorAccountSnapshotId = randomUUID()
-  lifecycle.snapshotHash = sha256Hex(canonicalLearningEventDeliveryLifecycle(lifecycle))
   expect(() =>
-    JourneyHistoryReviewContext.capture({ ...f, lifecycle, request: f.inspection.request }),
+    JourneyHistoryReviewContext.capture({
+      ...f,
+      lifecycle: {
+        ...lifecycle,
+        snapshotHash: sha256Hex(canonicalLearningEventDeliveryLifecycle(lifecycle)),
+      },
+      request: f.inspection.request,
+    }),
   ).toThrow(JourneyHistoryReviewError)
 })
 

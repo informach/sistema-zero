@@ -70,14 +70,17 @@ test('privileged adult account opens the creative tools gate with an empty polic
     expect(body).not.toHaveProperty('kidsPreview')
     expect(body).not.toHaveProperty('ranking')
     // The role claim alone (Auth still says customer) is not a team member: with the position
-    // requested, the ordinary answer is the explicit 503 of the pending cohort, never a preview.
+    // requested, only the position is unavailable; the ordinary account never becomes a preview.
     const claimOnly = await get(
       buildApp(),
       '/gamification/me?audience=adult&ranking=true',
       adultAdmin(role),
     )
-    expect(claimOnly.status).toBe(503)
-    expect((await claimOnly.json()).error.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+    expect(claimOnly.status).toBe(200)
+    const claimOnlyBody = await claimOnly.json()
+    expect(claimOnlyBody.rankingUnavailable).toBe(true)
+    expect(claimOnlyBody.ranking).toBeUndefined()
+    expect(claimOnlyBody).not.toHaveProperty('kidsPreview')
     const unlocks = await get(ctx, '/studio/unlocks?audience=adult', adultAdmin(role))
     expect(unlocks.status).toBe(200)
     expect(Array.isArray((await unlocks.json()).blocks)).toBe(true)
