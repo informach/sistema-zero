@@ -7,9 +7,9 @@ import type { Database } from './db'
 type Reader = Pick<Database, 'select'>
 
 /**
- * Revisão do C3: antes de o gravador V1 tocar as seis tabelas cercadas pela 0275, o perfil de origem
+ * Revisão do C3: antes de o gravador V1 tocar as seis tabelas cercadas pela 0285, o perfil de origem
  * institucional (o que a família assumiu da escola) recebe a recusa tipada. Só lê o marcador
- * permanente, sem trava (a 0275 proíbe pegar a trava do perfil depois da trava de quota). A cerca do
+ * permanente, sem trava (a 0285 proíbe pegar a trava do perfil depois da trava de quota). A cerca do
  * banco continua a autoridade: uma admissão que chegue entre esta leitura e o INSERT ainda é barrada
  * por ela. O namespace adulto com o mesmo UUID e o perfil da família seguem como antes.
  */

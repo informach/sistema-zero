@@ -2,7 +2,7 @@
  * Revisão do C3, no PostgreSQL real: o perfil que a família assumiu da escola (origem institucional)
  * não tem gravador canônico das ferramentas livres montado. Os gravadores V1 (Estúdio, Pinta e Molda
  * pelo índice das criações, e o grafo causal do Pinta) recusam com o código tipado antes de gravar,
- * em vez de cair na cerca da 0275 (500). O perfil da família e o namespace adulto seguem como antes.
+ * em vez de cair na cerca da 0285 (500). O perfil da família e o namespace adulto seguem como antes.
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
@@ -38,7 +38,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     afterAll(async () => {
       await database?.close()
     })
-    /** O registro canônico de origem institucional; o gatilho da 0275 grava o marcador. */
+    /** O registro canônico de origem institucional; o gatilho da 0285 grava o marcador. */
     async function institutional() {
       const profileId = randomUUID()
       const identity = InstitutionalLearnerStorageIdentitySchema.parse({
