@@ -263,12 +263,14 @@ export class LearningCourseAuthorization {
                   endsAt: source.expiresAt?.toISOString() ?? null,
                 }
               : null
-          commerceAccessSource = {
-            entitlementId: source.id,
-            sourceKind: source.sourceKind,
-            sourceId: source.sourceId,
-            subscriptionId: source.subscriptionId,
-          }
+          commerceAccessSource = legacy.teamAccess
+            ? null
+            : {
+                entitlementId: source.id,
+                sourceKind: source.sourceKind,
+                sourceId: source.sourceId,
+                subscriptionId: source.subscriptionId,
+              }
         }
         accessReason = legacy.accessReason
         curriculum = legacy.curriculum

@@ -233,6 +233,7 @@ test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre
       ...source,
       license: null,
       accessReason: 'journey',
+      teamAccess: null,
       curriculum: undefined,
       context,
       checkedAt: new Date(h.base).toISOString(),
