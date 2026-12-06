@@ -16,6 +16,34 @@ export const COURSE_SLUG = 'ensaio'
 /** A releitura da aula que o player faz ao montar. */
 export const HOME_LESSON_PATH = `/api/members/courses/${COURSE_SLUG}/lessons/${AULA}`
 
+/**
+ * O desenho inicial do bloco do Pinta numa forma PUBLICÁVEL (a régua do core,
+ * `isLearningManifest`): fora da galeria, `initialAsset` é o modelo completo da professora ou o
+ * desenho legado (id, nome e tipo). `null` só vale na entrega pela galeria; com `null` o player
+ * descarta o bloco e a aula fica sem o editor (o CI 47626703953 viu isso). Um sprite 16x16 vazio,
+ * com ids fixos, na forma de fio do Pinta (`pintaAssetToWire(createLessonAsset('pixel-sprite', 16))`).
+ */
+export const PINTA_INITIAL_ASSET = {
+  id: 'c5c5c5c5-c5c5-4c5c-8c5c-c5c5c5c5c5c5',
+  kind: 'pixel-sprite',
+  name: 'farol',
+  createdAt: 1796547219283,
+  updatedAt: 1796547219283,
+  frameWidth: 16,
+  frameHeight: 16,
+  paletteId: 'arcade',
+  layers: [{ id: 'c6c6c6c6-c6c6-4c6c-8c6c-c6c6c6c6c6c6', name: 'Camada 1', visible: true }],
+  animations: [
+    {
+      id: 'c7c7c7c7-c7c7-4c7c-8c7c-c7c7c7c7c7c7',
+      name: 'parado',
+      fps: 8,
+      loop: true,
+      frames: [[{ width: 16, height: 16, data: new Array(256).fill(0) }]],
+    },
+  ],
+}
+
 /** @type {import('../../src/lib/types').LessonDetailView} */
 export const HOME_LESSON = {
   id: AULA,
@@ -40,7 +68,7 @@ export const HOME_LESSON = {
       kind: 'pinta',
       sortOrder: 1,
       blockRevision: 'p'.repeat(32),
-      content: { kind: 'pinta', initialAsset: null, purpose: 'submission' },
+      content: { kind: 'pinta', initialAsset: PINTA_INITIAL_ASSET, purpose: 'submission' },
     },
   ],
 }

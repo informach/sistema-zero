@@ -1,5 +1,6 @@
 import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
 import { render, screen, waitFor } from '@testing-library/react'
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { useContext } from 'react'
@@ -218,4 +219,97 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
     expect(calls.includes(data.HOME_LESSON_PATH)).toBe(true)
     expect(screen.queryAllByText(/Não conseguimos recuperar de onde você parou/).length).toBe(0)
   })
+
+  test('a página da prova de casa: o bloco do Pinta monta e lê o rascunho no BFF canônico, com as duas provas da sessão', async () => {
+    const { FocusModeProvider } = await import(
+      '@sistemazero/member-shell/components/creator/focus-mode'
+    )
+    const { LessonParityPreview } = await import(
+      '../../member-shell/tests/browser/lesson-parity-context'
+    )
+    const { course: page } = await import('../../member-shell/tests/browser/lesson-parity-data')
+    const data = await import('./fixtures/school-origin-lesson-data.mjs')
+    const { pageSessionId } = await import('@sistemazero/member-shell/lib/session-fetch')
+    const SESSAO = '44444444-cccc-4444-8444-444444444444'
+    const draft = `/api/aulas/${data.AULA}/rascunhos/lesson-pinta/${data.BLOCO_PINTA}`
+    const seen: { url: string; method: string; session: string | null; viewer: string | null }[] =
+      []
+    globalThis.fetch = Object.assign(
+      mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(String(input), location.href)
+        const headers = new Headers(init?.headers)
+        seen.push({
+          url: url.pathname,
+          method: init?.method ?? 'GET',
+          session: headers.get('x-sz-session'),
+          viewer: headers.get('x-sz-viewer'),
+        })
+        if (url.pathname === data.HOME_LESSON_PATH) return Response.json(data.HOME_LESSON)
+        if (url.pathname.endsWith('/navigation')) return Response.json({ sectionId: null })
+        if (url.pathname === draft) return Response.json({ item: null })
+        return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+      }),
+      { preconnect: originalFetch.preconnect },
+    )
+    // A página de casa tem endereço de verdade (o `sessionFetch` resolve o caminho contra ele) e
+    // declara a sessão do perfil (a mesma meta da prova de navegador); o rascunho local do Pinta
+    // vive no IndexedDB (aqui, o de mentira). Tudo volta ao fim.
+    const happy = (window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM,
+      previousUrl = location.href
+    happy.setURL(`http://kids.test/cursos/${page.slug}/aulas/${data.AULA}`)
+    const meta = document.createElement('meta')
+    meta.name = 'sz-session'
+    meta.content = SESSAO
+    document.head.append(meta)
+    const idb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB'),
+      keyRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange')
+    Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
+    Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
+    try {
+      render(
+        <LessonParityPreview>
+          <FocusModeProvider viewerId={data.PERFIL}>
+            <LessonCompletionRefreshProvider>
+              <LessonPlayer
+                course={page}
+                lesson={data.HOME_LESSON}
+                nextLessonHref={null}
+                viewerWatermark={null}
+                viewerId={data.PERFIL}
+                ratingViewer={{ name: 'Raio Azul', age: null, avatarUrl: null }}
+                shareUrl={null}
+                lessonDraftsEnabled
+              />
+            </LessonCompletionRefreshProvider>
+          </FocusModeProvider>
+        </LessonParityPreview>,
+      )
+      // O bloco do Pinta está na aula (com `initialAsset: null` fora da galeria ele sumia).
+      await waitFor(() =>
+        expect(screen.queryAllByRole('button', { name: 'Enviar meu desenho' }).length).toBe(1),
+      )
+      // O sinal de verdade: o pedido do rascunho ao BFF do escritor canônico, com as duas provas.
+      await waitFor(
+        () => expect(seen.some((call) => call.url === draft && call.method === 'GET')).toBe(true),
+        { timeout: 10_000 },
+      )
+      const read = seen.find((call) => call.url === draft && call.method === 'GET')
+      // A prova da página é a sessão que o documento declarou (o `sessionFetch` a guarda na
+      // primeira leitura; noutro arquivo do mesmo processo ela pode ter sido outra meta).
+      expect(read?.session === pageSessionId() && read?.session !== null).toBe(true)
+      expect(read?.viewer).toBe(data.PERFIL)
+      expect(
+        seen.some(
+          (call) => call.url.startsWith('/api/creations') || call.url.startsWith('/api/escola/'),
+        ),
+      ).toBe(false)
+    } finally {
+      meta.remove()
+      happy.setURL(previousUrl)
+      if (idb) Object.defineProperty(globalThis, 'indexedDB', idb)
+      else Reflect.deleteProperty(globalThis, 'indexedDB')
+      if (keyRange) Object.defineProperty(globalThis, 'IDBKeyRange', keyRange)
+      else Reflect.deleteProperty(globalThis, 'IDBKeyRange')
+    }
+  }, 30_000)
 })

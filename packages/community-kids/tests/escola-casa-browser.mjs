@@ -89,10 +89,21 @@ await runKidsComponentBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     await page.goto(`${origin}/cursos/${COURSE_SLUG}/aulas/${AULA}`)
     await page.getByText('Desenhe a luz do farol do seu jeito.').waitFor()
+    /** Espera o sinal de verdade (um pedido gravado pelo BFF falso), com folga para o CI lento. */
+    const waitForCall = async (what, found, timeout = 90_000) => {
+      const deadline = Date.now() + timeout
+      while (!found() && Date.now() < deadline) await page.waitForTimeout(250)
+      assert.ok(found(), what)
+    }
+    // O bloco do Pinta monta (o desenho inicial está numa forma publicável) e lê o rascunho.
+    await page.getByRole('button', { name: 'Enviar meu desenho' }).waitFor({ timeout: 60_000 })
+    await waitForCall('o bloco leu o rascunho no BFF do escritor canônico', () =>
+      posts.some((p) => p.path === RASCUNHO && p.method === 'GET'),
+    )
     // O desenho novo sobe pelo escritor canônico: reservar, PUT e confirmar.
-    const deadline = Date.now() + 45_000
-    while (!posts.some((p) => p.path === `${RASCUNHO}/confirmar`) && Date.now() < deadline)
-      await page.waitForTimeout(250)
+    await waitForCall('a subida foi confirmada no BFF do escritor canônico', () =>
+      posts.some((p) => p.path === `${RASCUNHO}/confirmar`),
+    )
     const leitura = posts.find((p) => p.path === RASCUNHO && p.method === 'GET')
     assert.ok(leitura, 'o bloco leu o rascunho no BFF do escritor canônico')
     assert.equal(leitura.session, SESSAO)
