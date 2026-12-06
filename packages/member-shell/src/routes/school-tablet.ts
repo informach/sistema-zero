@@ -31,7 +31,6 @@ const helpInput = z.strictObject({
     .max(SCHOOL_HELP_CALL_PART_MAX * 2)
     .optional(),
 })
-const positionInput = z.strictObject({ seconds: z.number().int().min(0).max(86_400) })
 // O que o navegador recebe do Auth do tablet: só estes campos (o resto do corpo fica no servidor).
 const deviceView = z.object({
   label: z.string(),
@@ -49,7 +48,6 @@ const badgeView = z.object({
 const ERROR_CODE = /^[A-Z][A-Z0-9_]{0,63}$/
 
 type Params = { params: Promise<{ id: string }> }
-type LessonParams = { params: Promise<{ lessonId: string }> }
 
 function error(code: string, status: number) {
   return NextResponse.json({ error: { code } }, { status, headers: NO_STORE })
@@ -91,9 +89,9 @@ async function bodyOf(req: Request): Promise<unknown> {
 /**
  * Lote K (Sistema Zero Escola): o BFF do tablet da escola no Kids (`/api/escola/*`). As rotas do
  * Auth do tablet (preparar, o "É você?", entrar, renovar e sair) e as rotas do aluno que a borda
- * abre para a sessão do crachá (as quatro do serviço das escolas, as três da aula da Jornada e a
- * tentativa da biblioteca). Nada mais: a sessão do crachá não chega a nenhuma outra rota do app (o
- * `claimsToUser` a recusa) e a borda a prende a estas.
+ * abre para a sessão do crachá (as quatro do serviço das escolas e a tentativa da biblioteca). A aula
+ * mora no player comum, com o BFF próprio (`school-learning.ts`, C2) e os rascunhos do C1. Nada
+ * mais: a sessão do crachá não chega a nenhuma outra rota do app (o `claimsToUser` a recusa).
  *
  * - O token do aparelho nunca sai do servidor (só o cookie HttpOnly).
  * - As mutações exigem a prova da página (`x-sz-session` = a sessão do crachá de agora): a página
@@ -117,10 +115,6 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
   }
   async function activityId(ctx: Params) {
     const parsed = id.safeParse((await ctx.params).id)
-    return parsed.success ? parsed.data.toLowerCase() : null
-  }
-  async function lessonId(ctx: LessonParams) {
-    const parsed = id.safeParse((await ctx.params).lessonId)
     return parsed.success ? parsed.data.toLowerCase() : null
   }
 
@@ -350,46 +344,6 @@ export function createSchoolTabletRoutes({ tablet }: { tablet: SchoolTabletModul
           await tablet.gatewayFetch(`/members/school-student/activities/${activity}/attempt`, {
             method: 'POST',
             timeoutMs: 20_000,
-          }),
-        )
-      },
-    },
-    /** A aula da Jornada pela vaga da escola (ler). */
-    schoolLesson: {
-      GET: async (req: Request, ctx: LessonParams) => {
-        const checked = await guard(req, false)
-        if ('denied' in checked) return checked.denied
-        const lesson = await lessonId(ctx)
-        if (!lesson) return error('INVALID_INPUT', 400)
-        return result(await tablet.gatewayFetch(`/members/school-student/lessons/${lesson}`))
-      },
-    },
-    /** A posição do vídeo da aula. */
-    schoolLessonPosition: {
-      PUT: async (req: Request, ctx: LessonParams) => {
-        const checked = await guard(req, true)
-        if ('denied' in checked) return checked.denied
-        const lesson = await lessonId(ctx)
-        const parsed = positionInput.safeParse(await bodyOf(req))
-        if (!lesson || !parsed.success) return error('INVALID_INPUT', 400)
-        return result(
-          await tablet.gatewayFetch(`/members/school-student/lessons/${lesson}/position`, {
-            method: 'PUT',
-            body: parsed.data,
-          }),
-        )
-      },
-    },
-    /** Concluir a aula (409 `SCHOOL_LESSON_GATED` quando a aula pede o que só a conta guarda). */
-    schoolLessonComplete: {
-      POST: async (req: Request, ctx: LessonParams) => {
-        const checked = await guard(req, true)
-        if ('denied' in checked) return checked.denied
-        const lesson = await lessonId(ctx)
-        if (!lesson) return error('INVALID_INPUT', 400)
-        return result(
-          await tablet.gatewayFetch(`/members/school-student/lessons/${lesson}/complete`, {
-            method: 'POST',
           }),
         )
       },

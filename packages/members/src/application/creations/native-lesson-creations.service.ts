@@ -72,7 +72,8 @@ export class NativeLessonCreationsService {
   download(request: LessonCreationAccessRequest) {
     return this.run(request, 'export_own', (context) => this.deps.creations.get(context))
   }
-  reserve(request: LessonCreationAccessRequest, input: unknown) {
+  /** The reserve command under the canonical upload rules; pure, before any port. */
+  private reserveCommand(input: unknown) {
     const command = LessonCreationRequestSchema.parse(input)
     const prepared = prepareCreationUpload({
       tool: command.tool,
@@ -99,6 +100,19 @@ export class NativeLessonCreationsService {
       canonicalJson(prepared.limits) !== canonicalJson(command.limits)
     )
       throw new LearningConflictError()
+    return command
+  }
+  /**
+   * Write-free gate for a caller that must admit before the first write: the same command checks
+   * and the same current authorization as `reserve`, without the writer. Nothing is kept; the
+   * reservation resolves a fresh source again.
+   */
+  async authorizeReserve(request: LessonCreationAccessRequest, input: unknown): Promise<void> {
+    this.reserveCommand(input)
+    await this.run(request, 'reserve', async () => null)
+  }
+  reserve(request: LessonCreationAccessRequest, input: unknown) {
+    const command = this.reserveCommand(input)
     return this.run(request, 'reserve', (context) => this.deps.creations.reserve(context, command))
   }
   intent(request: LessonCreationAccessRequest, input: { operationId: string }) {

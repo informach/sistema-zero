@@ -1,5 +1,73 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Python e entrega do Pinta no tablet da escola (05/12/2026, lote C2b)
+
+- `routes/school-learning.ts` ganhou `POST .../blocks/:blockId/studio-runtime` e
+  `POST .../sections/:sectionId/project-check/warm`. A decisão do ambiente é conferida contra a
+  sessão do crachá (perfil, escola, sessão, aula, bloco e o projeto guardado pela sessão) e vai à
+  página com o ator `school_tablet_session_v1` (só a sessão; o core tem o tipo). Diferença é 502.
+- `POST .../pinta-document-delivery` vai ao `server/school-pinta-delivery.ts`: prepara pelo HMAC,
+  confere o plano, deriva a origem com `schoolLessonObjectKey`, copia, assina e confirma. As leituras
+  do Pinta (`pinta-submission`, `pinta-carryover`, `art-slots`) trocam a cópia entregue do perfil pelo
+  desenho lido e conferido aqui (a página não recebe o perfil para conferir a chave). O modelo da
+  professora (`pinta-model`) vai com o `downloadUrl` assinado pelo hash (achado do C2: sem ele o
+  bloco do Pinta semeado pelo modelo não abria no tablet).
+- `POST .../gallery-delivery` responde 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF.
+- `routes/studio-python-language.ts`: o principal virou injetável; `createSchoolPythonLanguageRoutes`
+  (`/api/escola/python-language*` no Kids) atende só o contexto `lesson`, com a prova da página, e
+  `validatePythonAnalysisDecision` confere o ator escolar completo. O `sessionFetch` desvia
+  `/api/studio/python-language*` para lá quando o documento é do tablet.
+- Contexto do player: `publicationUnavailable` (o Estúdio não monta o "Compartilhar" e mostra o
+  texto).
+- Testes: `school-learning-c2b-bff.test.ts`, `school-learning-bff`, `session-fetch-lesson-api`.
+- **Revisão do C2b.** A leitura do desenho entregue descomprime com o `gunzip` assíncrono, no teto
+  de `SCHOOL_PINTA_READS_AT_ONCE` (2) cópias por vez no processo, e falha por vaga: a vaga cuja cópia
+  falta ou não abre volta `asset: null, unavailable: true` (o `loadLessonArt` liga o aviso e abre as
+  outras). ⚠️ Nada de `gunzipSync` nesse caminho. O confirmar da entrega tem prazo próprio
+  (`SCHOOL_PINTA_COMMIT_BUDGET_MS`, 60 s, contado do começo dele); sem resposta depois de enviado, o
+  BFF responde 503 `PINTA_DELIVERY_UNCERTAIN`, e o bloco do Pinta repete o MESMO pedido
+  (`lib/pinta-delivery-send.ts`, até 3 vezes). O selo `pintaLessonStorage` do remoto do Pinta do
+  crachá vem só do servidor (a leitura do C1 no Members), nunca suposto. Testes:
+  `school-learning-c2b-bff`, `lesson-art`, `pinta-delivery-send`, `school-lesson-creations-bff` e
+  `school-lesson-draft-transport`.
+
+## O player comum no tablet da escola (05/12/2026, lote C2)
+
+`routes/school-learning.ts` (`shell.routes.schoolLearning`, no Kids `/api/escola/membros/*`): só os
+caminhos do player que a borda abre ao crachá, com a sessão do crachá e a prova da página
+(`x-sz-session` ou `x-sz-viewer`) em toda chamada, o corpo pelos `learningSchemas` de
+`routes/learning.ts` e a recusa só com código e frase. O player não muda de endereço: o documento do
+tablet declara `<meta name="sz-lesson-api" content="/api/escola/membros">`, e o `sessionFetch` desvia
+SÓ `/api/members/lessons/...` e `/api/members/courses/...` para lá (`SCHOOL_LESSON_API_BASE`). O resto
+de `/api/members` vai ao BFF do Kids, que recusa a página do tablet. ⚠️ Chamada nova do player com
+`fetch` cru não passa pelo desvio: use `apiSend`/`apiGet` ou o `sessionFetch`. Contexto do player:
+`onLearnerActivity` e `deliveryUnavailable`. Testes: `school-learning-bff`,
+`session-fetch-lesson-api`.
+Revisão do C2: o BFF abre também `GET .../blocks/:blockId/pinta-model` e passa da recusa só os
+detalhes que o cliente comum lê (`currentRevision`, `requiredVersion`, `hashes` até 64). A nuvem do
+crachá guarda as marcas de sincronia só na memória, por sessão (sem `localStorage`, sem
+`profileId`), e expõe `unsaved()` para o "Sair" do tablet. `LessonDetailView.tabletCompletion` só
+vem na leitura do crachá.
+
+## Rascunhos da aula no tablet da escola (05/12/2026, lote C1)
+
+BFF `routes/school-lesson-creations.ts` (`shell.routes.schoolLessonDraft*`; no Kids,
+`/api/escola/aulas/:lessonId/rascunhos/:tool/:blockId` e `/baixar`, `/reservar`, `/confirmar`): sessão
+do crachá e `x-sz-session` em TODA chamada (leituras também); o Members recebe só as claims do crachá
+pelo HMAC. `server/school-lesson-creation-files.ts` hasheia o pedido, confere o tíquete
+(`lesson-creation-intent-v1`) contra o perfil, assina só endereços derivados da fonte (PUT criado uma
+vez com tamanho e SHA-256 do gzip), lê os bytes antes de confirmar (Estúdio: manifesto selado e
+partes; Pinta: documento completo selado do envio para o definitivo; Molda: cena) e confere a
+impressão digital. Nunca apaga arquivo incerto. Cliente: `lib/school-lesson-draft-transport.ts`
+(`createSchoolLessonDraftCloud`, `schoolLessonDraftCloudFor`), o mesmo contrato `LessonDraftCloud`
+dos blocos; o player do tablet (C2) o monta. Testes: `tests/school-lesson-creations-bff.test.ts` e
+`tests/school-lesson-draft-transport.test.ts`.
+Revisão: o tíquete tem 30 s de folga só no `acceptedAt` (relógio do BFF atrás do Members). Um 401/403
+do upstream que não é `ACCESS_DENIED`/`SCHOOL_SEAT_REQUIRED` vira 502, e o cliente só mostra "outro
+aluno no tablet" para `SESSION_CHANGED`/`SCHOOL_SESSION_REQUIRED`. Base vencida: no máximo 2 novas
+subidas por salvamento.
+
+
 ## O tablet da escola (05/12/2026, Sistema Zero Escola K)
 
 - `verifySchoolAccessToken` (`server/session.ts`) é a ÚNICA porta que aceita a claim `school` (o

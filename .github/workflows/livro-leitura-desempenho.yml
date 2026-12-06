@@ -1,0 +1,74 @@
+name: Livro — leitura e desempenho
+on:
+  push:
+    branches: [fix/aulas-livro-desempenho-20261205]
+    paths:
+      - .github/workflows/livro-leitura-desempenho.yml
+      - packages/member-shell/src/components/ebook/**
+      - packages/community-kids/e2e-lesson-layout/**
+  workflow_dispatch:
+concurrency:
+  group: livro-performance-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  book:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        device: [desktop, retina, mobile]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - working-directory: packages/community-kids
+        run: bunx playwright install --with-deps chromium
+      - name: Intercalar baseline e candidata no mesmo computador remoto
+        env:
+          BOOK_DPR: ${{ matrix.device == 'retina' && '2' || '1' }}
+          BOOK_VIEWPORT: ${{ matrix.device == 'mobile' && '390' || '1280' }}
+          BOOK_PERFORMANCE: '1'
+          BOOK_SAMPLES: '1'
+        run: |
+          set -euo pipefail
+          cp packages/member-shell/src/components/ebook/use-pdf-pages.ts "$RUNNER_TEMP/book-candidate.ts"
+          mkdir -p "$RUNNER_TEMP/book-paired"
+          counter=0
+          for policy in baseline candidate candidate baseline baseline candidate; do
+            export BOOK_POLICY="$policy"
+            python3 - <<'PY'
+          from pathlib import Path
+          import os
+          p=Path('packages/member-shell/src/components/ebook/use-pdf-pages.ts')
+          s=Path(os.environ['RUNNER_TEMP']+'/book-candidate.ts').read_text()
+          a='  const page = await pdf.getPage(num)'
+          assert s.count(a)==1
+          s=s.replace(a,'  const started=performance.now()\n'+a)
+          a='  return tex'
+          assert s.count(a)==1
+          s=s.replace(a,"  console.log('BOOK_TEXTURE:'+JSON.stringify({num,width:targetWidth,elapsedMs:Math.round(performance.now()-started)}))\n"+a)
+          if os.environ['BOOK_POLICY']=='baseline':
+            a='const TEXTURE_WIDTH = Math.min(1536, Math.round(1024 * DPR))'
+            assert s.count(a)==1
+            s=s.replace(a,'const TEXTURE_WIDTH = Math.min(2048, Math.round(1536 * DPR))')
+          p.write_text(s)
+          PY
+            (cd packages/community-kids && bun run e2e:lesson-layout --grep 'Livro 3D:')
+            cp -R packages/community-kids/.cache/lesson-layout-results "$RUNNER_TEMP/book-paired/$counter-$policy"
+            counter=$((counter+1))
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: livro-paired-${{ matrix.device }}
+          include-hidden-files: true
+          path: |
+            ${{ runner.temp }}/book-paired/
+            packages/community-kids/.cache/lesson-layout-results/

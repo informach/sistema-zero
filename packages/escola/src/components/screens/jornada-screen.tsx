@@ -217,7 +217,7 @@ function LessonCard({
           : 'Ainda sem referência'}
       </Line>
       <Line label="No tablet da escola">
-        {lesson.tabletCompletion ? 'Conclui no tablet' : 'Abre para ler'}
+        {lesson.tabletCompletion ? 'Conclui no tablet' : 'Não conclui no tablet'}
       </Line>
       <Line label="Na sua Jornada">{lesson.completedAt ? 'Você fez' : 'Você ainda não fez'}</Line>
       {lesson.refs.length ? (
@@ -225,9 +225,9 @@ function LessonCard({
       ) : null}
       {lesson.tabletCompletion ? null : (
         <p className="escola-sm escola-sub">
-          Esta aula pede o que só a conta da família guarda (quiz, Estúdio, Pinta, Molda ou
-          certificado). No tablet da escola o aluno abre e lê; a conclusão fica para casa, no perfil
-          da família.
+          Esta aula pede o que o tablet da escola ainda não faz (a entrega pela galeria, o
+          certificado, um material para baixar ou uma ação na plataforma). No tablet o aluno faz as
+          outras partes; a conclusão fica para casa, no perfil da família.
         </p>
       )}
       <div className="escola-actions">

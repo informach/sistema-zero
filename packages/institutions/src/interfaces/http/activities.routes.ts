@@ -1,6 +1,14 @@
 import { Elysia, t } from 'elysia'
+import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
-import { assertInternalCaller, familyAccount, requireInternalConsumer, schoolActor } from './auth'
+import { UpstreamUnavailableError } from '../../domain/invitation'
+import {
+  assertInternalCaller,
+  familyAccount,
+  familyGuardianSession,
+  requireInternalConsumer,
+  schoolActor,
+} from './auth'
 
 const uuid = t.String({ format: 'uuid' })
 const id = t.String({ maxLength: 64 })
@@ -89,12 +97,15 @@ const emptyBody = t.Optional(t.Object({}))
  *
  * Fora do espaço: `POST /institutions/internal/class-sessions/status` (só o Members, pelo HMAC da
  * borda: a regra do Zappy do E6) e `GET /institutions/family/children/:profileId/school-messages` (a
- * família lê os recados; o auth confere que o perfil é da conta). As rotas do aluno chegam com a
+ * família lê os recados; o auth confere que o perfil é da conta ou, revisão do lote F, que quem
+ * acompanha tem `read_progress` na guarda de agora). As rotas do aluno chegam com a
  * sessão do crachá (E5): o serviço já tem as costuras (`student*`).
  */
 export function activityRoutes(deps: {
   activities: InstitutionSchoolActivitiesService
   internalToken?: string
+  /** Lote F: a correção das matrículas depois do resgate do bilhete (sem ela, 503). */
+  access?: Pick<InstitutionSchoolAccessService, 'syncProfileLinks'>
 }) {
   const space = new Elysia({ prefix: '/institutions/space' })
     .onTransform(({ headers, set }) => {
@@ -344,7 +355,10 @@ export function activityRoutes(deps: {
       { body: statusBody },
     )
 
-  // A família lê os recados (o perfil conferido no auth pelo serviço). Só leitura.
+  // A família lê os recados e a escola do filho (o perfil conferido no auth pelo serviço: a dona ou,
+  // revisão do lote F, quem acompanha com `read_progress`). Lote F: a única escrita é a correção das
+  // matrículas depois do resgate do bilhete (a dona ou quem acompanha com `organize_activities`, a
+  // mesma regra do resgate no Auth; sem sessão de suporte).
   const family = new Elysia({ prefix: '/institutions/family' })
     .onTransform(({ headers, set }) => {
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
@@ -356,9 +370,35 @@ export function activityRoutes(deps: {
         threads: await deps.activities.familyThreads(
           familyAccount(headers).userId,
           params.profileId.toLowerCase(),
+          familyGuardianSession(headers),
         ),
       }),
       { params: childParams },
+    )
+    .get(
+      '/children/:profileId/school',
+      async ({ params, headers }) => ({
+        school: await deps.activities.familySchool(
+          familyAccount(headers).userId,
+          params.profileId.toLowerCase(),
+          familyGuardianSession(headers),
+        ),
+      }),
+      { params: childParams },
+    )
+    .post(
+      '/children/:profileId/school-sync',
+      async ({ params, headers }) => {
+        const { userId } = familyAccount(headers, { write: true })
+        const profileId = params.profileId.toLowerCase()
+        await deps.activities.assertFamilyChild(userId, profileId, {
+          permission: 'organize_activities',
+          guardianSessionId: familyGuardianSession(headers),
+        })
+        if (!deps.access) throw new UpstreamUnavailableError()
+        return { changed: await deps.access.syncProfileLinks(profileId) }
+      },
+      { params: childParams, body: emptyBody },
     )
 
   return new Elysia().use(space).use(internal).use(family)

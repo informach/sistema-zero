@@ -28,3 +28,26 @@ test('o runtime distingue a sessão escolar sem conta da sessão autenticada por
     StudioLessonRuntimeActorSchema.safeParse({ userId, accountId: randomUUID(), school }).success,
   ).toBe(false)
 })
+
+test('C2b: a vista do tablet leva só a sessão do crachá, nunca o perfil nem a escola', () => {
+  const sessionId = randomUUID(),
+    view = {
+      userId: sessionId,
+      accountId: null,
+      school: { purpose: 'school_tablet_session_v1', sessionId },
+    }
+  expect(StudioLessonRuntimeActorSchema.safeParse(view).success).toBe(true)
+  // Outra sessão no lugar, o perfil ou a escola junto, ou uma conta: nada disso é a vista.
+  for (const forged of [
+    { ...view, userId: randomUUID() },
+    { ...view, school: { ...view.school, profileId: randomUUID() } },
+    { ...view, school: { ...view.school, institutionId: randomUUID() } },
+    { ...view, accountId: randomUUID() },
+    {
+      userId: sessionId,
+      accountId: null,
+      school: { purpose: 'school_learning_scope_v1', sessionId },
+    },
+  ])
+    expect(StudioLessonRuntimeActorSchema.safeParse(forged).success).toBe(false)
+})

@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## A aula mandada abre fora da sequência no tablet (05/12/2026, revisão do C2)
+
+- Rota interna nova `POST /institutions/internal/school-student/lesson-assignment` (só o consumidor
+  `members`, em `school-access.routes.ts`): `studentLessonAssignment` responde só
+  `{assigned, assignmentId}`, sempre 200. Sim só com a atividade ABERTA da Jornada
+  (`jornada_aula`) para a aula, recebida numa matrícula ATIVA do perfil na escola da sessão. O
+  rascunho, a encerrada, o colega e a outra escola dão não. O perfil fora da matrícula é corrigido
+  pelo Auth uma vez. Porta nova do espaço: `receivedLessonActivity` (a política de linha filtra a
+  escola). Provas: `school-student-routes` e o caso C2 de `tests/db/isolation.test.ts`.
+
+## A escola do filho para a família (05/12/2026, lote F)
+
+- `GET /institutions/family/children/:profileId/school` (`familySchool`): as matrículas ATIVAS do
+  perfil, com a escola, a turma, quem dá aula e as atividades que ele recebeu (sem o rascunho, sem
+  os colegas, sem o resultado). O Auth decide antes (`assertFamilyChild`, também nos recados do E4):
+  a dona do perfil (`profileOwnership`) ou, revisão do lote F, quem acompanha com a sessão de
+  responsável de agora (`familyGuardianSession`, o `guardianSessionFromGatewayHeaders` do core) e
+  `read_progress` na guarda de agora (`guardianAuthorization` →
+  `/auth/internal/guardian-authorization`, rota da borda `auth-internal-guardian-authorization`, só
+  do consumidor `institutions`). A decisão é conferida contra o pedido (usuário, sessão, perfil,
+  permissão, validade de até 2 s); fora disso, 502. Sem a sessão de responsável (suporte), só a dona.
+- `POST /institutions/family/children/:profileId/school-sync`: depois do resgate do bilhete, as
+  matrículas passam a apontar o perfil que o Auth diz ser o de agora (`syncProfileLinks`, todas as
+  escolas, com as vagas do E6; repetir não muda nada). A dona ou quem acompanha com
+  `organize_activities` (a mesma permissão que o Auth confere no resgate); a sessão de suporte é
+  recusada.
+- Provas: `institution-school-activities.service`, `activities-routes`,
+  `institution-school-access.service` e o caso F de `tests/db/isolation.test.ts`.
+
 ## O tablet da escola (05/12/2026, lote K)
 
 - `assignment_messages.kind` (`recado` | `ajuda`, migration gerada `0024_k_recado_ajuda`): o

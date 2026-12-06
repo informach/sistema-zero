@@ -6,6 +6,7 @@ import type {
   PlatformActionResult,
   ProjectObjectiveResult,
   ProjectObjectiveView,
+  SectionProgressView,
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
 import { createContext, type ReactNode, useContext } from 'react'
@@ -47,6 +48,8 @@ export interface LessonPlayerContextValue {
   ) => ReactNode
   renderActionEvidence?: (result: PlatformActionResult) => ReactNode
   refreshAfterLearning?: () => void
+  /** Progresso confirmado na resposta da atividade; permite continuar antes do refresh. */
+  onSectionProgress?: (progress: SectionProgressView) => void
   /**
    * Os objetivos da parte cujo projeto é o deste bloco Estúdio: a VISTA (rótulo, dica, extra), o
    * resultado guardado da última verificação (`savedResults`, da mesma revisão) e o que é preciso
@@ -108,6 +111,24 @@ export interface LessonPlayerContextValue {
    * Ausente = link.
    */
   helpLinks?: boolean
+  /**
+   * C2 (tablet da escola): a criança está fazendo algo que a janela não vê (o vídeo é um iframe).
+   * O `LessonSections` chama a cada andamento, pausa e play do vídeo; o tablet renova a sessão do
+   * crachá com isso. Ausente = nada.
+   */
+  onLearnerActivity?: () => void
+  /**
+   * C2 (tablet da escola): a entrega que esta sessão não alcança. O bloco mostra o texto no lugar do
+   * botão de enviar. C2b: o desenho do Pinta abriu ao crachá; a entrega pela galeria ainda só vale
+   * na conta. Ausente = as entregas de sempre.
+   */
+  deliveryUnavailable?: { pinta?: string; gallery?: string }
+  /**
+   * C2b (tablet da escola): a publicação além da entrega da aula (mural, galeria pública, links de
+   * jogar) não abre a esta sessão. O bloco do Estúdio não monta o "Compartilhar" e mostra o texto
+   * onde ele estaria. Ausente = a publicação de sempre.
+   */
+  publicationUnavailable?: string
   /** Posição salva do vídeo (segundos) para retomar de onde parou. */
   initialPositionSeconds: number | null
   /** A cada `timeupdate` do vídeo (o consumidor faz o throttle de persistência). */

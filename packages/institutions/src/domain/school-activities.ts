@@ -1,3 +1,4 @@
+import type { GuardianAuthorizationRequest } from '@sistemazero/core/family-identity'
 import {
   type AssignmentEndReason,
   type AssignmentStatus,
@@ -361,6 +362,11 @@ export interface SchoolActivitiesTx {
     enrollmentIds: readonly string[],
     limit: number,
   ): Promise<ReceivedActivityRecord[]>
+  /**
+   * Revisão do C2: a atividade aberta da Jornada para esta aula que alguma destas matrículas
+   * recebeu (a mais nova), ou `null`. O rascunho e a encerrada não contam.
+   */
+  receivedLessonActivity(enrollmentIds: readonly string[], lessonId: string): Promise<string | null>
   createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord>
   /** Muda só se a situação ainda é uma das esperadas (`null` quando não). */
   updateActivity(
@@ -436,6 +442,29 @@ export interface FamilyThreadRecord {
   messages: (ActivityMessageRecord & { authorName: string | null })[]
 }
 
+/**
+ * Lote F: a matrícula ATIVA do filho numa escola, como a família lê (o perfil já conferido no auth).
+ * Só o que a tela da família mostra: a escola, a turma, quem dá aula, desde quando e as atividades
+ * que ele recebeu (nada do que fez, nada dos colegas).
+ */
+export interface FamilySchoolRecord {
+  institutionName: string
+  unitName: string | null
+  className: string
+  grade: InstitutionGrade
+  teacherNames: string[]
+  activeSince: string | null
+  activities: {
+    activityId: string
+    content: ActivityContentSnapshot
+    status: 'ativa' | 'encerrada'
+    dueAt: string | null
+    mayContinueAtHome: boolean
+    receivedAt: string
+    endedAt: string | null
+  }[]
+}
+
 /** A turma e a aula aberta, para a rota interna do Members (a regra do Zappy, E6). */
 export interface ClassSessionStatusRecord {
   classId: string
@@ -459,6 +488,11 @@ export interface SchoolActivitiesSystemRepository {
     profileId: string,
     limits: { threads: number; messages: number },
   ): Promise<FamilyThreadRecord[]>
+  /**
+   * Lote F: as matrículas ATIVAS do perfil, em todas as escolas, com as atividades abertas e
+   * encerradas que ele recebeu (as abertas primeiro, até `activities` por matrícula).
+   */
+  familySchool(profileId: string, limits: { activities: number }): Promise<FamilySchoolRecord[]>
 }
 
 /**
@@ -473,6 +507,16 @@ export interface SchoolContentGateway {
   resolveSchoolContent(ref: SchoolContentRef): Promise<GatewayResult>
   /** `POST /members/internal/school-content/attempts`: 200 `{attempts}`. */
   schoolAttempts(input: SchoolAttemptsRequest): Promise<GatewayResult>
+}
+
+/**
+ * Revisão do lote F: a guarda de agora no Auth (`POST /auth/internal/guardian-authorization`, a
+ * mesma consulta do Members e do resgate do bilhete): o adulto, com a sessão de responsável de
+ * agora, tem a guarda do perfil com aquela permissão? 200 com a decisão do core
+ * (`GuardianAuthorizationDecisionSchema`).
+ */
+export interface FamilyGuardianGateway {
+  guardianAuthorization(input: GuardianAuthorizationRequest): Promise<GatewayResult>
 }
 
 // ── Vistas ──────────────────────────────────────────────────────────────────────────────────

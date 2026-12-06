@@ -27,6 +27,7 @@ const messageBody = t.Object({
   part: t.Optional(t.String({ maxLength: 400 })),
 })
 const recipientBody = t.Object({ institutionId: uuid, profileId: uuid, activityId: uuid })
+const lessonAssignmentBody = t.Object({ institutionId: uuid, profileId: uuid, lessonId: uuid })
 const emptyBody = t.Optional(t.Object({}))
 
 /**
@@ -219,24 +220,51 @@ export function schoolStudentInternalRoutes(deps: {
   activities: InstitutionSchoolActivitiesService
   internalToken?: string
 }) {
-  return new Elysia({ prefix: '/institutions/internal/school-student' })
-    .onTransform(({ headers, set }) => {
-      requireInternalConsumer(headers, 'members', deps.internalToken)
-      set.headers['cache-control'] = 'private, no-store'
-    })
-    .post(
-      '/recipient',
-      async ({ body }) => {
-        const institutionId = body.institutionId.toLowerCase()
-        const profileId = body.profileId.toLowerCase()
-        try {
-          return await deps.activities.studentRecipient(body)
-        } catch (error) {
-          if (!(error instanceof SchoolNotFoundError)) throw error
-          if (!(await deps.access.syncStudentProfile(institutionId, profileId))) throw error
-          return deps.activities.studentRecipient(body)
-        }
-      },
-      { body: recipientBody },
-    )
+  return (
+    new Elysia({ prefix: '/institutions/internal/school-student' })
+      .onTransform(({ headers, set }) => {
+        requireInternalConsumer(headers, 'members', deps.internalToken)
+        set.headers['cache-control'] = 'private, no-store'
+      })
+      .post(
+        '/recipient',
+        async ({ body }) => {
+          const institutionId = body.institutionId.toLowerCase()
+          const profileId = body.profileId.toLowerCase()
+          try {
+            return await deps.activities.studentRecipient(body)
+          } catch (error) {
+            if (!(error instanceof SchoolNotFoundError)) throw error
+            if (!(await deps.access.syncStudentProfile(institutionId, profileId))) throw error
+            return deps.activities.studentRecipient(body)
+          }
+        },
+        { body: recipientBody },
+      )
+      // Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência no tablet. O
+      // Members pergunta antes de manter a trava; a resposta é só sim (com o id) ou não, sempre 200.
+      // O perfil fora da matrícula é corrigido pelo Auth uma vez, como em quem recebeu.
+      .post(
+        '/lesson-assignment',
+        async ({ body }) => {
+          const institutionId = body.institutionId.toLowerCase()
+          const profileId = body.profileId.toLowerCase()
+          const ask = async () => {
+            try {
+              return await deps.activities.studentLessonAssignment(body)
+            } catch (error) {
+              if (error instanceof SchoolNotFoundError) return null
+              throw error
+            }
+          }
+          const first = await ask()
+          if (first) return first
+          const again = (await deps.access.syncStudentProfile(institutionId, profileId))
+            ? await ask()
+            : null
+          return again ?? { assigned: false, assignmentId: null }
+        },
+        { body: lessonAssignmentBody },
+      )
+  )
 }

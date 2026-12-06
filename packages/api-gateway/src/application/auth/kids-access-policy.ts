@@ -18,7 +18,7 @@ export function kidsMayAccess(
   if (!pathname) return false
   // E5: a sessão do crachá da escola só alcança as rotas do aluno daquela escola (a escola vem da
   // claim, nunca da URL). Nada de área dos pais, compra, Hub, Arquipélago ou outra escola; do Members,
-  // só a aula da Jornada pela vaga da escola (E6).
+  // só o player comum da aula pela vaga da escola, caminho por caminho (C2).
   // O tablet (entrar, renovar, sair) usa as rotas públicas do Auth, que conferem a sessão lá.
   if (claim.kind === 'school') return schoolStudentMayAccess(pathname, method)
   if (pathname.toLowerCase().startsWith('/arquipelago/equipe/')) return false
@@ -101,7 +101,8 @@ export function kidsMayAccess(
     )
   }
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false
-  // E6: a aula da Jornada pela vaga da escola é só da sessão do crachá (o Members também recusa).
+  // Lote K: a tentativa da biblioteca pela vaga da escola é só da sessão do crachá (o Members
+  // também recusa).
   if (/^\/members\/school-student(\/|$)/i.test(pathname)) return false
   // A2: as leituras da equipe da escola no Members (o relatório do app Escola) nunca são da criança
   // (o Members também recusa a sessão do Kids).
@@ -134,29 +135,90 @@ export function kidsMayAccess(
 const SCHOOL_ACTIVITY = '/institutions/school-student/activities'
 const ACTIVITY_ROUTE =
   /^\/institutions\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/(open|thread|messages)$/
-const SCHOOL_LESSON_ROUTE =
-  /^\/members\/school-student\/lessons\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?:\/(position|complete))?$/
+const UUID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+/** O slug do curso como o Members grava (minúsculas, números e hífens). `saved` é a Minha lista. */
+const SLUG = '[a-z0-9](?:[a-z0-9-]{0,198}[a-z0-9])?'
+/**
+ * C2: o player comum da aula no tablet, pelos caminhos nativos que o Members despacha para a
+ * sessão do crachá (`nativeLearningExecutionRequest`, a vaga da escola e a admissão explícita antes
+ * da primeira escrita). Cada caminho com o seu método, provados um a um. Fora: certificado, mural
+ * (`showcase-payload`), ajuda da aula, ação na plataforma, a entrega pela galeria, anexos, e-book,
+ * opinião, progresso, Minha lista e a posição do curso (o player grava o vídeo pelo progresso do
+ * bloco). C2b: o ambiente Python do bloco do Estúdio, o aquecimento dos objetivos e a análise da
+ * linguagem Python (só o contexto da aula, conferido no Members). A entrega do desenho do Pinta vai
+ * pelo transporte privado do BFF (HMAC), nunca por aqui.
+ */
+const SCHOOL_PLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
+  { method: 'GET', pattern: new RegExp(`^/members/courses/(?!saved$)${SLUG}$`) },
+  { method: 'GET', pattern: new RegExp(`^/members/courses/${SLUG}/lessons/${UUID}$`) },
+  { method: 'POST', pattern: new RegExp(`^/members/lessons/${UUID}/complete$`) },
+  { method: 'PUT', pattern: new RegExp(`^/members/lessons/${UUID}/navigation$`) },
+  {
+    method: 'PUT',
+    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/learning-progress$`),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/learning-attempts$`),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/quiz-attempts$`),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/sections/${UUID}/project-check$`),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/studio-context$`),
+  },
+  {
+    method: 'GET',
+    pattern: new RegExp(
+      `^/members/lessons/${UUID}/blocks/${UUID}/(studio|molda|pinta)-submission$`,
+    ),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/(studio|molda)-submission$`),
+  },
+  {
+    method: 'GET',
+    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/(studio|pinta)-carryover$`),
+  },
+  // O modelo da professora no bloco do Pinta: a mesma autorização das outras leituras do player
+  // no Members (a vaga e a trava da aula), sem admitir o perfil.
+  { method: 'GET', pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/pinta-model$`) },
+  { method: 'GET', pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/art-slots$`) },
+  // C2b: o Python do bloco do Estúdio. A decisão do ambiente sai presa ao perfil e à sessão do
+  // crachá; o aquecimento só liga o executor; a análise atende só o contexto da aula.
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/blocks/${UUID}/studio-runtime$`),
+  },
+  {
+    method: 'POST',
+    pattern: new RegExp(`^/members/lessons/${UUID}/sections/${UUID}/project-check/warm$`),
+  },
+  { method: 'POST', pattern: /^\/members\/studio\/python-analysis$/ },
+]
 /** Lote K: a tentativa da escola na atividade da biblioteca (só `POST`). */
 const SCHOOL_ATTEMPT_ROUTE =
   /^\/members\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/attempt$/
 
 /**
  * E5: as rotas do aluno no tablet da escola, exatas: a lista "Da escola", abrir a atividade, ler os
- * recados e mandar um recado. E6: a aula da Jornada no Members pela vaga da escola (ler, guardar a
- * posição do vídeo e concluir). Lote K: a tentativa da escola na atividade da biblioteca. Nada mais
- * do Members (área dos pais, compras, criações, a aula pelo caminho da família) nem do Hub, do
- * Helpdesk ou do Arquipélago.
+ * recados e mandar um recado. Lote K: a tentativa da escola na atividade da biblioteca. C2: o player
+ * comum da aula pelos caminhos nativos da lista acima (as três rotas da aula do E6 saíram). Nada
+ * mais do Members (área dos pais, compras, criações livres, Minha lista) nem do Hub, do Helpdesk ou
+ * do Arquipélago.
  */
 function schoolStudentMayAccess(pathname: string, method: string): boolean {
   if (pathname === SCHOOL_ACTIVITY) return method === 'GET'
   if (SCHOOL_ATTEMPT_ROUTE.test(pathname)) return method === 'POST'
-  const lesson = SCHOOL_LESSON_ROUTE.exec(pathname)
-  if (lesson) {
-    const action = lesson[1]
-    if (action === 'position') return method === 'PUT'
-    if (action === 'complete') return method === 'POST'
-    return method === 'GET'
-  }
+  if (SCHOOL_PLAYER_ROUTES.some((route) => route.method === method && route.pattern.test(pathname)))
+    return true
   const match = ACTIVITY_ROUTE.exec(pathname)
   if (!match) return false
   const action = match[1]

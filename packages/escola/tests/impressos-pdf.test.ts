@@ -298,7 +298,7 @@ describe('A2: a rota que emite e imprime (G10)', () => {
   })
 })
 
-describe('revisão da A2: o bilhete até o /bilhete do Família (lote F)', () => {
+describe('o bilhete sem e com a FAMILIA_URL (o /bilhete do Família chegou no lote F)', () => {
   function pedido(body: unknown) {
     return new Request('http://escola.local/api/escola/impressos', {
       method: 'POST',
@@ -307,7 +307,7 @@ describe('revisão da A2: o bilhete até o /bilhete do Família (lote F)', () =>
     })
   }
 
-  test('sem a FAMILIA_URL, o bilhete diz o caminho da Conta no app, sem endereço nem QR', async () => {
+  test('sem a FAMILIA_URL (antes da ativação), o bilhete diz o caminho da Conta, sem endereço nem QR', async () => {
     const [um, dois] = ticketSteps(null, 'de Bruno')
     expect(um).toBe(
       '1. Abra o app Sistema Zero Família, entre em Conta e toque em "Tenho um código".',
@@ -320,7 +320,7 @@ describe('revisão da A2: o bilhete até o /bilhete do Família (lote F)', () =>
     expect(await imagesOf(new Uint8Array(await res.arrayBuffer()))).toBe(0)
   })
 
-  test('o QR fica atrás da FAMILIA_URL explícita (o F a declara com o /bilhete)', async () => {
+  test('com a FAMILIA_URL (declarada no lote F), o bilhete leva o endereço do /bilhete e o QR', async () => {
     expect(ticketSteps('familia.exemplo.com.br/bilhete', 'de Bruno')[0]).toBe(
       '1. Entre em familia.exemplo.com.br/bilhete ou aponte a câmera para o código ao lado.',
     )

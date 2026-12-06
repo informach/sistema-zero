@@ -1,5 +1,94 @@
 # CLAUDE.md — @sistemazero/members
 
+## Python e a entrega do Pinta do crachá (05/12/2026, lote C2b)
+
+- **Projeto da aula pela sessão do crachá.** O editor do tablet guarda o projeto do Estúdio como
+  `lessonStudioProjectId(blockId, sessionId)` (a página nunca recebe o perfil).
+  `domain/learning/lesson-project-viewer.ts` (`lessonProjectViewerId`) diz quem o servidor compara:
+  a conta, o perfil da família ou, no crachá, a sessão da fonte atual do Auth. Vale no ambiente
+  (`AuthorizeLessonRuntimeService`), na entrega Python (`LearnerSubmissionService`) e nos objetivos
+  Python (`checkProject`, `lessonProjectViewerId`). O dono dos fatos e dos arquivos segue o perfil.
+  A decisão do ambiente sai com o ator escolar completo (perfil, escola e sessão).
+- **Entrega do Pinta do crachá.** `application/school-access/school-lesson-delivery.service.ts`
+  (`createSchoolLessonDeliveries` em `school-lesson-creations.composition.ts`), rotas privadas
+  `POST /members/internal/school-student/lesson-deliveries/pinta/:lessonId/:blockId/{prepare,commit}`
+  (só HMAC do member-shell, como o C1). A fonte é só o objeto canônico confirmado do C1
+  (`SchoolLessonCreationsService.download`, a chave rederivada). A admissão vem antes da reserva da
+  cópia; a entrega vai pelo gravador canônico (`LearningExecutionService.submit`). No SQL,
+  `assertLearningSubmissionSource` confere o perfil de origem institucional em `learning_creations`
+  (nunca na fonte V1).
+- **Fechado ao crachá, com recusa explícita:** a publicação (`showcase`/`showcaseSource`,
+  `SCHOOL_PUBLICATION_CLOSED`, 403), a galeria (`gallery-prepare`, `SCHOOL_GALLERY_DELIVERY_CLOSED`,
+  403) e a análise Python fora da aula (`/members/studio/python-analysis` com outro contexto).
+- `schoolTabletCompletion` (core): o Python e o Pinta da aula concluem no tablet; só a galeria
+  obrigatória fecha. Testes: `tests/db/school-lesson-c2b.test.ts`,
+  `tests/integration/school-lesson-deliveries-routes.test.ts`, `school-e6` e `studio-python-analysis`.
+- **Revisão do C2b.** ⚠️ A fonte da entrega sai de QUEM entrega, nunca da origem do perfil:
+  `assertLearningSubmissionSource` recebe o contexto, e `isSchoolLearningStorageContext`
+  (`domain/learning/school-learning-storage-context.ts`) manda a sessão do crachá ao objeto do C1
+  em `learning_creations` (com a conta de origem do próprio perfil: NULL ou a da família ligada por
+  `link_existing`). A conta e a família seguem na V1. O C1 só grava o perfil criado pela família
+  depois da ativação da fonte canônica (hoje `CREATION_HISTORY_UNAVAILABLE`). A entrega exige a
+  impressão do objeto do C1 no preparar e no confirmar. `SchoolLessonCreationsService.read` diz
+  `pintaLessonStorage` quando o objeto guardado é o definitivo da revisão. O leitor
+  `readQualifiedConversationSubmissionTarget` volta a pedir a classificação para a entrega sem conta
+  com vínculo de conta concreta. Testes: `learning-submission-source`,
+  `school-lesson-delivery.service`, `school-lesson-creations.service`,
+  `tests/db/conversation-submission-target.test.ts` e o caso novo de `school-lesson-c2b`.
+
+## A aula do crachá pelos gravadores nativos (05/12/2026, lote C2)
+
+`LearningExecutionService` admite a sessão do crachá (`schoolAdmission`, o
+`SchoolLearningAdmissionService` composto em `learning-execution.composition.ts`) em toda escrita,
+pelo `writable()`: depois da autorização da aula/vaga/trava e antes do gravador canônico. Leituras
+(abrir, contexto do Estúdio sem confirmação, ambiente, continuação, vagas de arte, entrega guardada)
+nunca admitem. ⚠️ Escrita nova do player que aceite o crachá passa por `writable()`, nunca por
+`authorize()` direto. `GET /members/courses/:slug` despacha o crachá para `schoolDetail` (slug ou
+id do curso). Saíram as rotas da aula do E6, `SchoolStudentLessonService`,
+`DrizzleSchoolStudentLessonFacts` e `SCHOOL_LESSON_GATED`; `tabletCompletion` usa
+`schoolTabletCompletion` (core). Os gravadores dão XP/moedas/conquistas ao perfil da escola (origem
+institucional). Prova: `tests/db/school-lesson-player.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).
+Revisão do C2: a trava de sequência da aula do crachá cede só quando o serviço das escolas confirma
+a atividade da professora (`schoolAssignments`, porta `SchoolLessonAssignmentSource`, gateway
+`school-lesson-assignment-http.gateway.ts`, 1 s). Só pergunta quando a sequência tranca; erro ou
+prazo mantêm o 423; a conta nunca pergunta. `open()` do crachá traz `tabletCompletion` pela
+estrutura guardada (`schoolLessonTabletCompletion`, a mesma do cartão A3). ⚠️ Nas provas SQL, nunca
+`expect(promise).rejects` (pendura com o postgres.js): `try/catch` e a classe do erro. Testes:
+`tests/unit/school-lesson-sequence.test.ts` e o caso novo de `school-lesson-player`.
+
+## Rascunhos da aula do crachá pelo escritor canônico (05/12/2026, lote C1)
+
+`SchoolLessonCreationsService` (`application/school-access/school-lesson-creations.service.ts`,
+composto em `school-lesson-creations.composition.ts`) liga `LessonCreationAccessService`,
+`NativeLessonCreationsService` e `SchoolLearningAdmissionService` só para o ator `school_student`
+(a composição recusa ator de conta, de responsável e o ciclo de vida da conta). Rotas privadas
+`POST /members/internal/school-student/lesson-creations/:tool/:blockId/{read,download,reserve,intent,confirm,remove}`
+(`school-lesson-creations.routes.ts`): só HMAC do `member-shell`, sem `authorization` nem `x-auth-*`.
+A admissão explícita vem antes da reserva, e só depois de `NativeLessonCreationsService.authorizeReserve`
+(o pedido e a aula/bloco autorizados sem gravar: pedido torto ou bloco fora da licença não admite);
+ler e baixar nunca admitem (perfil sem admissão = vazio, sem materializar). Só revisão confirmada
+conta como guardada. `schoolLearningExecutionRequest`
+monta o pedido escolar a partir das claims que o BFF conferiu.
+⚠️ A primeira prova positiva achou dois defeitos do escritor preparado: `FOR UPDATE OF` com tabela
+de `pgSchema` (o Drizzle qualifica, o PostgreSQL recusa: trave a tabela sozinha antes do join) e
+`Date` cru em `sql` (mande `toISOString()` com `::timestamptz`). Prova: `tests/db/school-lesson-creations.test.ts`.
+⚠️ Um `*.schema.ts` não importa o `schema.ts`: o `schema.ts` reexporta esses arquivos e lê tudo no
+objeto `schema` ao carregar, então o ciclo quebra quem começa pelo `*.schema.ts`
+(`lesson-creation-protocol.test.ts` sozinho dava "Cannot access before initialization"). Por isso
+`canonicalLearnerProfiles` fica em `canonical-learner-profile.schema.ts`.
+
+
+## A vaga da escola nas chaves dos pais (05/12/2026, lote F)
+
+`GET /members/parents/children/:profileId/controls` responde `{controls, school}` quando o filho tem
+vaga numa escola (`ParentControlsService.readWithSchool` → `SchoolZappyService.parentView`: a
+concessão efetiva do perfil na fonte `institution_contract` e a regra do Zappy de agora). Sem vaga, só
+`{controls}`. A vaga é lida depois da autorização dos pais; a falha da leitura não derruba as chaves
+e nunca vira "sem escola" (revisão): vem `school: PARENT_CHILD_SCHOOL_UNAVAILABLE` do core
+(`{aiChat: false, reason: 'indisponivel', seatUnavailable: true}`), como a porta do Zappy, que falha
+fechada.
+Provas: `tests/integration/parent-controls.test.ts` e `tests/unit/school-e6.test.ts`.
+
 ## A tentativa da escola no tablet (05/12/2026, lote K)
 
 `SchoolStudentActivityService` (`application/school-access/school-student-activity.service.ts`) e a

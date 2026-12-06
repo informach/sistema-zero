@@ -731,6 +731,142 @@ export interface SchoolFamilyThreadView {
   messages: SchoolMessageView[]
 }
 
+// ── Lote F: a escola do filho, como a família lê ─────────────────────────────────────────────
+
+/** Até quantas atividades da escola a família vê por matrícula (as abertas primeiro). */
+export const SCHOOL_FAMILY_ACTIVITIES_MAX = 20
+
+/** Uma atividade que o filho recebeu, como a família lê (F5, F7). Nada do que ele fez. */
+export interface SchoolFamilyActivityView {
+  activityId: string
+  title: string
+  /** O curso (Jornada) ou a biblioteca. */
+  parentTitle: string
+  kind: SchoolActivityContentKind
+  /** O número da aula no curso (só na Jornada). */
+  number: number | null
+  status: 'ativa' | 'encerrada'
+  dueAt: string | null
+  dueOn: string | null
+  mayContinueAtHome: boolean
+  /** Quando o filho recebeu. */
+  receivedAt: string
+  endedAt: string | null
+}
+
+/** A matrícula ativa do filho numa escola, como a família lê (F4, F5, F7). */
+export interface SchoolFamilyEnrollmentView {
+  institutionName: string
+  unitName: string | null
+  className: string
+  grade: InstitutionGrade
+  /** O nome de quem dá aula na turma (convite aceito). */
+  teacherNames: string[]
+  /** Desde quando a matrícula está ativa. */
+  activeSince: string | null
+  activities: SchoolFamilyActivityView[]
+}
+
+/**
+ * `GET /institutions/family/children/:profileId/school`: as matrículas ativas do filho (o auth
+ * confere que o perfil é da conta). Lista vazia = o filho não está numa escola.
+ */
+export interface SchoolFamilyChildView {
+  enrollments: SchoolFamilyEnrollmentView[]
+}
+
+const FAMILY_GRADE = /^(ef[1-9]|em[1-3])$/
+const FAMILY_DAY = /^\d{4}-\d{2}-\d{2}$/
+
+function familyText(value: unknown, max = 200): value is string {
+  return typeof value === 'string' && value.length > 0 && value.length <= max
+}
+
+function familyInstant(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && Number.isFinite(Date.parse(value)))
+}
+
+function familyActivity(raw: unknown): SchoolFamilyActivityView | null {
+  if (typeof raw !== 'object' || raw === null) return null
+  const { activityId, title, parentTitle, kind, number, status, dueAt, dueOn, endedAt } =
+    raw as Record<string, unknown>
+  const { mayContinueAtHome, receivedAt } = raw as Record<string, unknown>
+  if (!familyText(activityId, 64) || !familyText(title) || !familyText(parentTitle)) return null
+  if (!isSchoolActivityContentKind(kind) || (status !== 'ativa' && status !== 'encerrada'))
+    return null
+  if (number !== null && (typeof number !== 'number' || !Number.isInteger(number))) return null
+  if (dueOn !== null && (typeof dueOn !== 'string' || !FAMILY_DAY.test(dueOn))) return null
+  if (!familyInstant(dueAt) || !familyInstant(endedAt)) return null
+  if (typeof receivedAt !== 'string' || !Number.isFinite(Date.parse(receivedAt))) return null
+  if (typeof mayContinueAtHome !== 'boolean') return null
+  return {
+    activityId,
+    title,
+    parentTitle,
+    kind,
+    number,
+    status,
+    dueAt,
+    dueOn,
+    mayContinueAtHome,
+    receivedAt,
+    endedAt,
+  }
+}
+
+function familyEnrollment(raw: unknown): SchoolFamilyEnrollmentView | null {
+  if (typeof raw !== 'object' || raw === null) return null
+  const { institutionName, unitName, className, grade, teacherNames, activeSince, activities } =
+    raw as Record<string, unknown>
+  if (!familyText(institutionName) || !familyText(className, 80)) return null
+  if (unitName !== null && !familyText(unitName)) return null
+  if (typeof grade !== 'string' || !FAMILY_GRADE.test(grade)) return null
+  if (!familyInstant(activeSince)) return null
+  if (!Array.isArray(teacherNames) || teacherNames.length > 10) return null
+  const teachers: string[] = []
+  for (const name of teacherNames) {
+    if (!familyText(name)) return null
+    teachers.push(name)
+  }
+  if (!Array.isArray(activities) || activities.length > SCHOOL_FAMILY_ACTIVITIES_MAX) return null
+  const list: SchoolFamilyActivityView[] = []
+  for (const item of activities) {
+    const activity = familyActivity(item)
+    if (!activity) return null
+    list.push(activity)
+  }
+  return {
+    institutionName,
+    unitName,
+    className,
+    grade: grade as InstitutionGrade,
+    teacherNames: teachers,
+    activeSince,
+    activities: list,
+  }
+}
+
+/**
+ * Lê a resposta da escola do filho (`{school: {enrollments}}`) para o Família. Fora da forma,
+ * `null`: a tela diz que não deu para ler, nunca que o filho não está numa escola.
+ */
+export function parseSchoolFamilyChild(input: unknown): SchoolFamilyChildView | null {
+  const school =
+    typeof input === 'object' && input !== null ? (input as { school?: unknown }).school : null
+  const list =
+    typeof school === 'object' && school !== null
+      ? (school as { enrollments?: unknown }).enrollments
+      : null
+  if (!Array.isArray(list) || list.length > 10) return null
+  const enrollments: SchoolFamilyEnrollmentView[] = []
+  for (const raw of list) {
+    const enrollment = familyEnrollment(raw)
+    if (!enrollment) return null
+    enrollments.push(enrollment)
+  }
+  return { enrollments }
+}
+
 // ── Lote K: a atividade da biblioteca no tablet (a tentativa sem conta) ─────────────────────
 
 /**
@@ -778,6 +914,42 @@ export function parseSchoolStudentRecipient(raw: unknown): SchoolStudentRecipien
     libraryActivityId: (raw.libraryActivityId as string).toLowerCase(),
     revisionId: (raw.revisionId as string).toLowerCase(),
   }
+}
+
+// ── Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência ────────────
+
+/**
+ * `POST /institutions/internal/school-student/lesson-assignment` (só o consumidor HMAC `members`):
+ * antes de manter a trava de sequência da aula no tablet, o Members pergunta se o perfil da sessão
+ * do crachá recebeu, numa matrícula ativa desta escola, uma atividade aberta da Jornada para esta
+ * aula. Os três ids vêm das claims do crachá que o BFF conferiu e da aula pedida.
+ */
+export interface SchoolStudentLessonAssignmentRequest {
+  institutionId: string
+  profileId: string
+  lessonId: string
+}
+
+/**
+ * A resposta: só se recebeu e o id da atividade (`null` quando não). Nada da turma, da professora
+ * nem dos colegas.
+ */
+export type SchoolStudentLessonAssignmentView =
+  | { assigned: true; assignmentId: string }
+  | { assigned: false; assignmentId: null }
+
+/** Lê a resposta do serviço das escolas (o fio). Fora da forma exata, `null` (nunca libera). */
+export function parseSchoolStudentLessonAssignment(
+  raw: unknown,
+): SchoolStudentLessonAssignmentView | null {
+  if (!isRecord(raw)) return null
+  const keys = Object.keys(raw)
+  if (keys.length !== 2 || !keys.includes('assigned') || !keys.includes('assignmentId')) return null
+  if (raw.assigned === true && isUuid(raw.assignmentId))
+    return { assigned: true, assignmentId: raw.assignmentId.toLowerCase() }
+  if (raw.assigned === false && raw.assignmentId === null)
+    return { assigned: false, assignmentId: null }
+  return null
 }
 
 /**

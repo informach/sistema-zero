@@ -470,6 +470,17 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
     expect(production).not.toContain('institutions')
   })
 
+  // Lote F: o `/bilhete` do Família existe, e o bilhete impresso pelo Escola volta a ter o QR e o
+  // endereço (`<FAMILIA_URL>/bilhete#codigo=…`). A variável mora na lista do `escola`, que só entra
+  // na IaC com o portão aberto: sem o id, nada muda no plano do staging.
+  test('F: com o id, o escola declara a FAMILIA_URL; sem o id, o escola nem entra', async () => {
+    expect(await envOf(escolaId, 'escola')).toContain('FAMILIA_URL')
+    for (const id of [undefined, '']) expect(await envOf(id, 'escola')).toEqual([])
+    // Nenhum outro serviço do staging ganha a FAMILIA_URL.
+    for (const name of ['community', 'institutions', 'community-kids'])
+      expect(await envOf(escolaId, name)).not.toContain('FAMILIA_URL')
+  })
+
   test('A2: a régua das variáveis com portão', async () => {
     const { gatedStagingVariables } = await import('../../.railway/staging-gates.mjs')
     expect(gatedStagingVariables('institutions', {})).toEqual([])
@@ -638,8 +649,8 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
       'PORT',
     ])
       expect(declaration?.[1]).toContain(`'${key}'`)
-    // Revisão da A2: a `FAMILIA_URL` entra com o `/bilhete` do Família (lote F), não antes.
-    expect(declaration?.[1]).not.toContain(`'FAMILIA_URL'`)
+    // Lote F: com o `/bilhete` do Família, a `FAMILIA_URL` (o QR do bilhete) entra na lista.
+    expect(declaration?.[1]).toContain(`'FAMILIA_URL'`)
     const production = source.slice(source.indexOf('  production: {'))
     expect(production).not.toMatch(/\bescola:/)
     // A4: a aula da professora usa as rotas de aula do member-shell (R2 e runtimes do Estúdio) e,

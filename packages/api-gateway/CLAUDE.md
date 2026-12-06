@@ -1,5 +1,47 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Python e entrega do Pinta do crachá (05/12/2026, Sistema Zero Escola C2b)
+
+O ramo `school` do `kidsMayAccess` abre `POST .../blocks/:blockId/studio-runtime`,
+`POST .../sections/:sectionId/project-check/warm` e `POST /members/studio/python-analysis` (as rotas
+de sempre, JWT, limite por principal, que no crachá é o perfil). A entrega do desenho do Pinta usa
+`members-internal-school-lesson-delivery-pinta-{prepare,commit}` (`school-lesson-creations-routes.ts`):
+só HMAC do `member-shell`, limite por `actor.school.profileId`; nenhuma sessão do Kids alcança. A
+galeria e a publicação seguem fora. Testes: `school-licenses-routes` e `school-lesson-creations-routes`.
+
+## O player comum para a sessão do crachá (05/12/2026, Sistema Zero Escola C2)
+
+O ramo `school` do `kidsMayAccess` abre os caminhos NATIVOS do player, um a um
+(`SCHOOL_PLAYER_ROUTES` em `kids-access-policy.ts`), cada um com o seu método: curso (slug ou id,
+nunca `saved`), aula, conclusão, navegação, progresso e tentativa das partes, quiz, objetivos,
+contexto e entrega do Estúdio e do Molda, leituras do Pinta, continuação e vagas de arte. As rotas
+da aula do E6 saíram (`school-licenses-routes.ts`). Fora: certificado, mural, ajuda, ação na
+plataforma, aquecimento, ambiente Python, entregas do Pinta e da galeria, anexos, e-book, opinião,
+progresso, Minha lista e a posição do curso. Caminho novo só entra depois da prova no Members.
+Teste: `tests/unit/school-licenses-routes.test.ts`.
+Revisão do C2: o crachá alcança também `GET .../blocks/:blockId/pinta-model`. Rota interna nova
+`institutions-internal-school-student-lesson-assignment` (`school-lesson-assignment-routes.ts`,
+montada com o serviço das escolas): só o HMAC do `members` (`allowedConsumers`; o consumidor
+`members` não tem lista própria), teto alto por principal. Teste:
+`tests/unit/school-lesson-assignment-routes.test.ts`.
+
+## Rascunhos da aula do tablet: transporte privado (05/12/2026, Sistema Zero Escola C1)
+
+`src/infrastructure/config/school-lesson-creations-routes.ts`: 18 rotas exatas
+`POST /members/internal/school-student/lesson-creations/<lesson-studio|lesson-pinta|lesson-molda>/:blockId/<read|download|reserve|intent|confirm|remove>`,
+só HMAC do `member-shell`, limite por `actor.school.profileId` do corpo. Nenhuma abre por JWT nem pela
+política do Kids. Teste: `tests/unit/school-lesson-creations-routes.test.ts`.
+
+
+## A escola do filho para a família (05/12/2026, Sistema Zero Escola F)
+
+- `institutions-family-school` (GET, conta ativa, sem trilha) e `institutions-family-school-sync`
+  (POST, conta ativa, com trilha, 1 KB) em `institutions-routes.ts`; o Kids não alcança.
+- Revisão: `auth-internal-guardian-authorization` (POST `/auth/internal/guardian-authorization`, só o
+  HMAC do `institutions`, `authTransforms`, 4 KB, 300/min) na lista
+  `INSTITUTIONS_CONSUMER_ROUTE_IDS`: a guarda de agora de quem acompanha o perfil sem ser o dono. O
+  HMAC não injeta `x-auth-*` (a rota do auth recusa qualquer um). Teste: `institutions-config`.
+
 ## O tablet da escola no Kids (05/12/2026, Sistema Zero Escola K)
 
 O ramo `school` do `kidsMayAccess` abre mais uma rota para a sessão do crachá:

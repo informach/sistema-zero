@@ -255,9 +255,18 @@ export function buildApp(
     schoolZappy?: Pick<
       import('../src/application/school-access/school-zappy.service').SchoolZappyService,
       'control'
-    >
+    > &
+      Partial<
+        Pick<
+          import('../src/application/school-access/school-zappy.service').SchoolZappyService,
+          'parentView'
+        >
+      >
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
+    /** C2: o pedido escolar do crachá (o despachante das rotas nativas) e a projeção do curso. */
+    schoolLearningRequest?: import('../src/interfaces/http/learning-execution-request').SchoolLearningRequestFactory
+    schoolCourseDetail?: Parameters<typeof createCourseExecutionHttpFixture>[0]['schoolDetail']
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
     coursePromotionSource?: Parameters<typeof createServer>[0]['coursePromotionSource']
     /** Jornada única (J7): a cópia `-adulto` que mudou para o canônico depois da conversão. */
@@ -1001,6 +1010,7 @@ export function buildApp(
   const savedCourses = new InMemoryLearningSavedCourseRepository(courses, clock)
   const courseHttpExecution = createCourseExecutionHttpFixture({
     downloads: opts.courseDownloads,
+    schoolDetail: opts.schoolCourseDetail,
     saved: new LearnerSavedCoursesService({ own: courseHttpOwn, courses, saved: savedCourses }),
     legacy: courseHttpServices,
     courses,
@@ -1123,6 +1133,7 @@ export function buildApp(
     members: {
       journeyCopies: opts.journeyCopies,
       learnerSubject,
+      schoolLearningRequest: opts.schoolLearningRequest,
       execution: learningExecution,
       adultJourney,
       listCatalog: new ListCatalogService(

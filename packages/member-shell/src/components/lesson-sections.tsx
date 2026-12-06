@@ -13,6 +13,7 @@ import {
   projectObjectiveView,
   publicInteractiveBlock,
   readVideoCoverage,
+  type SectionProgressView,
   type SectionProjectCheck,
   VIDEO_WATCH_THRESHOLD,
   videoCoverageAnswers,
@@ -27,6 +28,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -262,11 +264,13 @@ function BlockScope({
             }
           : undefined,
         onVideoProgress: (position) => {
+          parent.onLearnerActivity?.()
           seconds.current = position
           videoBus?.setTime(block.id, position)
           if (Date.now() - savedAt.current >= 10000) save(position)
         },
         onVideoFlush: (position) => {
+          parent.onLearnerActivity?.()
           seconds.current = position
           videoBus?.setTime(block.id, position)
           save(position)
@@ -287,9 +291,13 @@ function BlockScope({
           )
             save(seconds.current)
         },
-        onVideoPlayingChange: videoBus
-          ? (playing) => videoBus.setPlaying(block.id, playing)
-          : undefined,
+        onVideoPlayingChange:
+          videoBus || parent.onLearnerActivity
+            ? (playing) => {
+                if (playing) parent.onLearnerActivity?.()
+                videoBus?.setPlaying(block.id, playing)
+              }
+            : undefined,
         registerVideoControls: videoBus
           ? (controls) => videoBus.setControls(block.id, controls)
           : undefined,
@@ -444,10 +452,35 @@ function LessonSectionsContent({
         : legacyLessonSections(lesson.id, lesson.title, lesson.blocks),
     [lesson.id, lesson.title, lesson.sections, lesson.blocks, lesson.legacyLayout],
   )
-  const state = lesson.sectionProgress
+  const [confirmedProgress, setConfirmedProgress] = useState<{
+    source: LessonDetailView['sectionProgress']
+    value: SectionProgressView
+  } | null>(null)
+  // A resposta já foi persistida pelo servidor. Uma nova leitura de props volta a ser
+  // autoritativa; o recibo não atravessa perfil/aula (key do contêiner) nem revisão.
+  const state =
+    confirmedProgress !== null &&
+    confirmedProgress.source === lesson.sectionProgress &&
+    confirmedProgress.value.revision === lesson.sectionProgress?.revision
+      ? confirmedProgress.value
+      : lesson.sectionProgress
   // A equipe não tem progresso de aluno; os objetivos publicados continuam tendo
   // uma revisão autoritativa e podem ser conferidos como ensaio.
   const projectCheckRevision = state?.revision ?? lesson.structureRevision
+  const currentProgressOwner = useRef({
+    source: lesson.sectionProgress,
+    revision: projectCheckRevision,
+    sections,
+    notify: player?.onSectionProgress,
+  })
+  useLayoutEffect(() => {
+    currentProgressOwner.current = {
+      source: lesson.sectionProgress,
+      revision: projectCheckRevision,
+      sections,
+      notify: player?.onSectionProgress,
+    }
+  }, [lesson.sectionProgress, projectCheckRevision, sections, player?.onSectionProgress])
   // ⭐ Sala ao vivo (14/10/2026): quem abre as partes é a professora. Com o controle presente, a
   // trava é SÓ "a professora ainda não abriu" (a progressão por conclusão não vale no encontro);
   // sem ele, a régua de sempre.
@@ -1004,7 +1037,11 @@ function LessonSectionsContent({
           </p>
         )}
         <BlockScope block={block} lesson={lesson}>
-          {isGalleryBlock(block.content) ? (
+          {isGalleryBlock(block.content) && player?.deliveryUnavailable?.gallery ? (
+            <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+              {player.deliveryUnavailable.gallery}
+            </p>
+          ) : isGalleryBlock(block.content) ? (
             <LessonGalleryDelivery
               block={block}
               tool={block.content.kind}
@@ -1279,6 +1316,19 @@ function LessonSectionsContent({
         player
           ? {
               ...player,
+              onSectionProgress: (progress) => {
+                // A mesma verificação pode atravessar uma leitura nova da aula. A
+                // confirmação pertence às props atuais, não à closure antes da espera.
+                const owner = currentProgressOwner.current
+                if (
+                  progress.revision !== owner.revision ||
+                  progress.sections.length !== owner.sections.length ||
+                  !owner.sections.every((item, index) => progress.sections[index]?.id === item.id)
+                )
+                  return
+                setConfirmedProgress({ source: owner.source, value: progress })
+                owner.notify?.(progress)
+              },
               videoWatchRequiredBlockIds: sections
                 .filter(
                   (s) =>

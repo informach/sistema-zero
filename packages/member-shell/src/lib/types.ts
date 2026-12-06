@@ -900,6 +900,11 @@ export interface ArtSlotView {
   asset: unknown | null
   /** O que preenche a vaga (29/11/2026). Ausente (members antigo) = imagem do Pinta. */
   assetKind?: import('@sistemazero/core/learning').ArtSlotAssetKind | null
+  /**
+   * Revisão do C2b (tablet da escola): a entrega existe, mas o BFF não conseguiu abrir a cópia.
+   * Vem com `asset: null`; a vaga fica vazia com o aviso, e as outras abrem.
+   */
+  unavailable?: true
 }
 
 export interface ArtSlotsView {
@@ -1850,6 +1855,12 @@ export interface LessonDetailView {
    * equipe. Opcional: members mais antigo que o app não manda o campo, e aí nada tranca.
    */
   videoBeforeActivity?: boolean
+  /**
+   * Revisão do C2 (Sistema Zero Escola): só na leitura da aula pela sessão do crachá. Se a aula
+   * conclui no tablet, pela régua `schoolTabletCompletion` sobre a estrutura GUARDADA (a mesma do
+   * cartão da professora), nunca sobre esta vista. Ausente = o tablet não promete concluir.
+   */
+  tabletCompletion?: boolean
   blocks: LessonBlockView[]
   attachments: LessonAttachmentView[]
 }

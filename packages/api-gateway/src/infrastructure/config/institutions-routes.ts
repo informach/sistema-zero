@@ -1,5 +1,6 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
+import { schoolLessonAssignmentGatewayRoutes } from './school-lesson-assignment-routes'
 import {
   SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
   schoolLicensesGatewayRoutes,
@@ -56,6 +57,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-school-devices-revoke',
   // E6: as vagas e as licenças da escola no Members (contrato, vagas e Jornada do professor).
   ...SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
+  // Revisão do lote F: a guarda de agora de quem acompanha o perfil (a escola do filho e a correção
+  // depois do bilhete), a mesma consulta do Members e do resgate no Auth.
+  'auth-internal-guardian-authorization',
 ] as const
 
 /**
@@ -109,7 +113,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   ou as tentativas. A rota interna da regra do Zappy (`POST /institutions/internal/class-sessions/status`)
  *   é só do consumidor HMAC `members`, com o token interno do serviço. A família lê os recados
  *   (`GET /institutions/family/children/:profileId/school-messages`, JWT de conta ativa; o serviço
- *   confere no auth que o perfil é da conta). As leituras do members para a atividade
+ *   confere no auth que o perfil é da conta). Lote F: a escola do filho (`…/school`, só leitura) e a
+ *   correção das matrículas depois do resgate do bilhete (`POST …/school-sync`, com trilha). As leituras do members para a atividade
  *   (`/members/internal/school-content/*`) são só do consumidor `institutions`. O Kids não alcança
  *   nada disso: `/institutions/*` fica fechado ao responsável e ao aluno, e o segmento `internal` é
  *   sempre negado.
@@ -393,6 +398,17 @@ export function institutionsGateway(opts: {
         id: 'auth-internal-profiles-ownership',
         methods: ['POST'],
         pathPattern: '/auth/internal/profiles/ownership',
+        rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+      },
+      // Revisão do lote F: quem acompanha um perfil sem ser a dona lê a escola do filho com
+      // `read_progress` e corrige a matrícula com `organize_activities`, pela guarda de agora no auth
+      // (a sessão de responsável vem dos `x-auth-*` da família; aqui o HMAC não injeta identidade, e
+      // a rota do auth recusa qualquer `x-auth-*`). Só o consumidor `institutions`.
+      {
+        ...vinculoNoAuth,
+        id: 'auth-internal-guardian-authorization',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/guardian-authorization',
         rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       },
       // ── O mural de cada instituição (lote 17) ──────────────────────────────────────────────
@@ -995,6 +1011,9 @@ export function institutionsGateway(opts: {
         maxBodyBytes: 4 * 1024,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
+      // Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência no tablet
+      // (o Members pergunta antes de manter a trava). Só o HMAC do members.
+      ...schoolLessonAssignmentGatewayRoutes(opts.transforms),
       // ── O aluno da escola, o bilhete, o tablet e o crachá (E5) ────────────────────────────────
       // Bilhetes e crachás da turma: até 40 alunos (uuids); o serviço confere o vínculo, pede ao Auth
       // os perfis que faltam e a emissão. Os códigos voltam só nesta resposta.
@@ -1176,6 +1195,22 @@ export function institutionsGateway(opts: {
         id: 'institutions-family-school-messages',
         methods: ['GET'],
         pathPattern: '/institutions/family/children/:profileId/school-messages',
+      },
+      // Lote F: a escola do filho (as matrículas ativas e as atividades que ele recebeu), só leitura,
+      // e a correção das matrículas depois do resgate do bilhete (o perfil da família no lugar do
+      // provisório; o serviço confere no auth que o perfil é da conta e recusa a sessão de suporte).
+      {
+        ...familia,
+        id: 'institutions-family-school',
+        methods: ['GET'],
+        pathPattern: '/institutions/family/children/:profileId/school',
+      },
+      {
+        ...escritaDaFamilia,
+        id: 'institutions-family-school-sync',
+        methods: ['POST'],
+        pathPattern: '/institutions/family/children/:profileId/school-sync',
+        maxBodyBytes: 1024,
       },
       // As leituras internas do members: os conjuntos usáveis, um conjunto (o retrato da tarefa) e
       // as evidências de vários perfis (POST: a lista de perfis não cabe numa query). A de

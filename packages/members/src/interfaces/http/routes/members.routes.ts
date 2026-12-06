@@ -183,7 +183,7 @@ export interface MembersRoutesDeps {
     collection: Pick<LearningCourseExecution['collection'], 'list'>
     courses: Pick<
       LearningCourseExecution['courses'],
-      'detail' | 'progress' | 'rating' | 'saveRating'
+      'detail' | 'schoolDetail' | 'progress' | 'rating' | 'saveRating'
     >
     certificates: Pick<
       LearningCourseExecution['certificates'],
@@ -1098,15 +1098,19 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: ChildrenStatsQuery },
       )
-      // Controles por criança: sessão parental atual e manage_consents revalidados no Auth.
+      // Controles por criança: sessão parental atual e manage_consents revalidados no Auth. Lote F:
+      // com vaga numa escola, `school` traz a vaga e a regra do Zappy da escola (ausente sem vaga; a
+      // vaga que não deu para ler vem como `seatUnavailable`, nunca ausente).
       .get(
         '/parents/children/:profileId/controls',
         async ({ headers, params, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           const parentControls = requireParentControls()
-          return {
-            controls: await parentControls.read(parentActor(headers), params.profileId),
-          }
+          const { controls, school } = await parentControls.readWithSchool(
+            parentActor(headers),
+            params.profileId,
+          )
+          return school ? { controls, school } : { controls }
         },
         { params: ParentChildParams },
       )
@@ -1165,6 +1169,16 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/courses/:slug',
         async ({ headers, params, query }) => {
+          // C2: the badge projects the course only through the school source (the institution
+          // contract seat), never through an account license. Adult audience is never school.
+          if (headers['x-auth-kids-context'] === 'school') {
+            if (query.audience === 'adult' || !deps.schoolLearningRequest)
+              throw new LearningIdentityUnavailableError()
+            return deps.courseExecution.courses.schoolDetail(
+              deps.schoolLearningRequest(headers),
+              params.slug,
+            )
+          }
           if (query.audience === 'adult') await assertCopyNotMoved(deps, params.slug)
           return deps.courseExecution.courses.detail(
             courseRequest(headers),

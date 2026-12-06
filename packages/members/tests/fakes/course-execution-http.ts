@@ -42,6 +42,8 @@ export function createCourseExecutionHttpFixture(input: {
   downloads?: MembersRoutesDeps['courseExecution']['downloads']
   /** "Minha lista": o serviço real com identidade própria sintética e repositório em memória. */
   saved: MembersRoutesDeps['courseExecution']['saved']
+  /** C2: the badge course projection (`LearnerCourseService.schoolDetail`). */
+  schoolDetail?: MembersRoutesDeps['courseExecution']['courses']['schoolDetail']
 }): MembersRoutesDeps['courseExecution'] {
   const { legacy, courses, certificates, clock } = input
   async function own(request: LearningCourseRequest) {
@@ -141,6 +143,12 @@ export function createCourseExecutionHttpFixture(input: {
     materialActors: input.materialActors,
     saved: input.saved,
     courses: {
+      // C2: the badge projection is a separate school source; tests inject it explicitly.
+      schoolDetail:
+        input.schoolDetail ??
+        (async () => {
+          throw new ForbiddenError('O curso escolar está indisponível.')
+        }),
       detail: async (request, slug, audience) => {
         if (request.actor.privileged) {
           const course = await courses.findCourseBySlug(slug)

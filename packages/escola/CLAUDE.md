@@ -6,6 +6,11 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## Concluir no tablet (lote C2b, 05/12/2026)
+
+O texto da aula que não conclui no tablet (P-Jornada e P7) não cita mais o envio do desenho do Pinta:
+fica a galeria, o certificado, o material e a ação na plataforma (`schoolTabletCompletion`, core).
+
 ## O chamado do tablet (lote K, 05/12/2026)
 
 `SchoolMessageView.kind` (`recado` ou `ajuda`) chega do serviço das escolas: `isHelpCall` lê o campo
@@ -172,7 +177,7 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
     trocados e que é preciso imprimir de novo.
   - O bilhete sai sem QR e diz o caminho da Conta no app ("Tenho um código"), com a mesma frase no
     PDF e na prévia (`lib/ticket-copy.ts`). O QR (`<FAMILIA_URL>/bilhete#codigo=…`, o código depois
-    de `#`) só aparece com a `FAMILIA_URL` explícita, que o lote F declara com o `/bilhete`.
+    de `#`) aparece com a `FAMILIA_URL`: o lote F criou o `/bilhete` no Família e declarou a variável.
 - **G12, baixar.** Os botões da planilha e do PDF baixam com `fetch` (`relatorios-actions.tsx`): a
   recusa (401, 403, 404, com a frase da rota) aparece na página. A leitura segue o cursor das
   atividades até `REPORT_ACTIVITY_PAGES` por situação e fica com as 30 mais recentes do período; se
@@ -180,8 +185,8 @@ G1 a G12 do canvas. Detalhes, provas e limites: `docs/implantacao/escola/README.
 - **Leituras.** `server/school-reads.ts` confere a forma do corpo de cada leitura (a escola com
   `school.institution`, cada lista com o array). Corpo torto é `{ok:false, status: 502}`, e a página
   mostra o cartão de erro daquela parte.
-- **Variáveis.** `FAMILIA_URL` (o QR e o endereço impresso do bilhete) ainda NÃO está declarada no
-  Railway: entra com o `/bilhete` do lote F. No serviço das escolas, `ESCOLA_URL` (o link do convite),
+- **Variáveis.** `FAMILIA_URL` (o QR e o endereço impresso do bilhete, a URL pública do Família) está
+  declarada no `escola` desde o lote F e entra com o portão do serviço (criar no painel na ativação). No serviço das escolas, `ESCOLA_URL` (o link do convite),
   que entra na IaC com o portão do `escola` (`.railway/staging-gates.mjs`).
 - **CSS.** As peças das telas (`escola-cols`, `escola-g2/3/4`, `escola-chip[data-tone]`,
   `escola-line`, `escola-table`, `escola-tip`, `escola-step`, `escola-pill`, `escola-tab`,

@@ -12,6 +12,7 @@ import {
 } from '../src/lib/school-tablet'
 import {
   pendingSchoolWork,
+  registerSchoolFlush,
   resetSchoolWork,
   schoolWorkSnapshot,
   trackSchoolWork,
@@ -321,5 +322,94 @@ describe('revisão do lote K: o "Sair"', () => {
     await waitFor(() => expect(went).toEqual(['/escola/entrar?saiu=fim']))
     expect(pushed).toEqual(['/escola'])
     expect(schoolWorkSnapshot()).toEqual([])
+  })
+})
+
+describe('revisão do C2: o rascunho do editor no "Sair"', () => {
+  const exit = (waitMs = 5_000) =>
+    render(
+      withSession(
+        <SchoolExit
+          nickname="Raio Azul"
+          institutionName={null}
+          deviceLabel={null}
+          waitMs={waitMs}
+          navigate={() => {}}
+        />,
+      ),
+    )
+
+  test('um prazo só para subir o rascunho e esperar as gravações (nunca o dobro)', async () => {
+    jest.useFakeTimers({ now: 1_000_000 })
+    try {
+      // O editor tem rascunho e respeita o prazo; uma gravação da aula nunca volta.
+      registerSchoolFlush(
+        'rascunho:1',
+        'Rascunho de A luz do farol',
+        (limitMs) => new Promise((resolve) => setTimeout(resolve, limitMs)),
+        () => true,
+      )
+      trackSchoolWork('aula:1', 'A luz do farol', 'saving')
+      install(() => Response.json({ ok: true, revoked: true }))
+      exit(5_000)
+      await act(async () => {})
+      expect(has('Conferindo se está tudo salvo')).toBe(true)
+      await act(async () => {
+        jest.advanceTimersByTime(4_000)
+      })
+      expect(has('Conferindo se está tudo salvo')).toBe(true)
+      await act(async () => {
+        jest.advanceTimersByTime(1_000)
+      })
+      for (let i = 0; i < 5 && !has('Ainda não está tudo salvo'); i++) await act(async () => {})
+      expect(has('Ainda não está tudo salvo')).toBe(true)
+      expect(has('Salvando')).toBe(true)
+      expect(has('Não salvou')).toBe(true)
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  test('só o editor com rascunho pendente entra na lista; sem rascunho, nada é marcado', async () => {
+    let flushed = 0
+    registerSchoolFlush(
+      'rascunho:1',
+      'Rascunho de A luz do farol',
+      async () => {
+        flushed++
+      },
+      () => false,
+    )
+    let unsaved = true
+    registerSchoolFlush(
+      'rascunho:2',
+      'Rascunho de O farol que decide',
+      async () => {
+        unsaved = false
+      },
+      () => unsaved,
+    )
+    const calls = install(() => Response.json({ ok: true, revoked: true }))
+    exit()
+    await waitFor(() => expect(has('Tudo salvo, Raio Azul!')).toBe(true))
+    expect(flushed).toBe(0)
+    expect(has('Rascunho de A luz do farol')).toBe(false)
+    expect(has('Rascunho de O farol que decide')).toBe(true)
+    expect(calls.map((c) => c.path)).toEqual(['/api/escola/sair'])
+  })
+
+  test('o rascunho que continua sem subir aparece como "Não salvou"', async () => {
+    registerSchoolFlush(
+      'rascunho:1',
+      'Rascunho de A luz do farol',
+      async () => {},
+      () => true,
+    )
+    const calls = install(() => Response.json({ ok: true, revoked: true }))
+    exit()
+    await waitFor(() => expect(has('Ainda não está tudo salvo')).toBe(true))
+    expect(has('Rascunho de A luz do farol')).toBe(true)
+    expect(has('Não salvou')).toBe(true)
+    expect(calls).toEqual([])
   })
 })

@@ -82,10 +82,64 @@ export function schoolWorkVersion(): number {
   return version
 }
 
-/** Depois de sair: o próximo colega começa do zero (a lista e os rascunhos). */
+/**
+ * C2: o editor da aula (Estúdio, Pinta e Molda) guarda o rascunho sozinho na nuvem da escola. O
+ * player registra aqui como mandar o que falta (`flushAll` da nuvem do crachá) e como saber se
+ * falta alguma coisa (`unsaved`); o "Sair" chama antes de conferir a lista. Fica registrado depois
+ * de sair da aula (a nuvem continua na memória da página) e some no `resetSchoolWork`.
+ *
+ * Revisão do C2: só o editor com rascunho pendente entra na lista ("Salvando", depois "Salvo" ou
+ * "Não salvou" pelo que a nuvem diz depois de subir), e a subida respeita o prazo pedido.
+ */
+const flushers = new Map<
+  string,
+  { label: string; flush: (limitMs: number) => Promise<void>; pending: () => boolean }
+>()
+
+export function registerSchoolFlush(
+  key: string,
+  label: string,
+  flush: (limitMs: number) => Promise<void>,
+  pending: () => boolean,
+): void {
+  flushers.set(key, { label, flush, pending })
+}
+
+/** Sobe o rascunho pendente de cada editor, tudo dentro de `limitMs` (um prazo só). */
+export async function flushSchoolWork(limitMs: number): Promise<void> {
+  const limit = Math.max(0, limitMs)
+  await Promise.all(
+    [...flushers].map(async ([key, { label, flush, pending }]) => {
+      if (!pending()) {
+        // Sem rascunho pendente: nada entra na lista. O que já estava nela (um "Não salvou" de
+        // antes) passa a "Salvo".
+        if (items.has(key)) trackSchoolWork(key, label, 'saved')
+        return
+      }
+      trackSchoolWork(key, label, 'saving')
+      let timer: ReturnType<typeof setTimeout> | undefined
+      try {
+        await Promise.race([
+          flush(limit),
+          new Promise<void>((resolve) => {
+            timer = setTimeout(resolve, limit)
+          }),
+        ])
+      } catch {
+        // O estado vem da nuvem logo abaixo.
+      } finally {
+        clearTimeout(timer)
+      }
+      trackSchoolWork(key, label, pending() ? 'failed' : 'saved')
+    }),
+  )
+}
+
+/** Depois de sair: o próximo colega começa do zero (a lista, os rascunhos e o editor). */
 export function resetSchoolWork(): void {
   items.clear()
   drafts.clear()
+  flushers.clear()
   emit()
 }
 

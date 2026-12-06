@@ -2,7 +2,9 @@ import { PalettePicker } from '@sistemazero/member-shell/components/palette-pick
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { Tag } from 'lucide-react'
 import { cookies } from 'next/headers'
+import Link from 'next/link'
 import { PageBody } from '@/components/community/page'
 import { AmbassadorSection } from '@/components/community/profile/ambassador-section'
 import { AvatarSection } from '@/components/community/profile/avatar-section'
@@ -99,6 +101,14 @@ export default async function ProfilePage() {
               {user.email} · seus dados, sua cor e como você aparece na comunidade.
             </p>
           </div>
+          {/* Lote F: o bilhete da escola (F1). Só a própria conta do responsável faz o primeiro
+              acesso; a página do bilhete confere de novo. */}
+          {isOwnAdultAccountSession(session) ? (
+            <Link href="/bilhete" prefetch={false} className="sz-btn-outline min-h-11 gap-2 px-5">
+              <Tag className="size-4" aria-hidden="true" />
+              Tenho um código
+            </Link>
+          ) : null}
         </div>
       </section>
       <PageBody className="lg:flex-row lg:items-start lg:gap-8">

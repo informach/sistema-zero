@@ -1,26 +1,80 @@
+import { creationStorageKey } from '@sistemazero/core/creations'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { isGallerySubmission, isPintaLessonDelivery } from '@sistemazero/core/learning'
-import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import type {
+  LearningStorageContext,
+  LearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import { and, eq, inArray } from 'drizzle-orm'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { isSchoolLearningStorageContext } from '../../../domain/learning/school-learning-storage-context'
 import type { LearningSubmissionDeliveryCommand } from '../../../domain/ports/learning-submission-delivery-repository.port'
 import { readCreationRecord } from './creations.repository'
 import type { Database } from './db'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { readCommittedPintaItem } from './pinta-causal-store'
-import { creations } from './schema'
+import { creations, learningCreations } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** A fonte atual é conferida sob as mesmas travas da entrega; o arquivo copiado não é uma autorização. */
 export async function assertLearningSubmissionSource(
   tx: Transaction,
-  identity: LearningStorageIdentity,
+  context: LearningStorageContext,
   command: LearningSubmissionDeliveryCommand,
 ) {
-  const project = command.project,
+  const identity: LearningStorageIdentity =
+      context.kind === 'adult_account'
+        ? { kind: 'adult_account', accountId: context.accountId }
+        : context.scope.identity,
+    project = command.project,
     owner = learningSubjectCoordinates(identity),
     audience = learningAudience(identity.kind)
   if (!isGallerySubmission(project) && !isPintaLessonDelivery(project)) return
+  // C2b (revisão): quem entrega escolhe a fonte, nunca a origem do perfil. A sessão do crachá
+  // entrega só o objeto canônico confirmado no C1, tanto do perfil de origem institucional quanto
+  // do perfil criado pela família e ligado à escola (`link_existing`); a conta e a família seguem
+  // na fonte antiga (V1) de sempre. A galeria segue fechada ao crachá.
+  if (isSchoolLearningStorageContext(context)) {
+    if (!isPintaLessonDelivery(project)) throw new LearningConflictError()
+    const physical = creationStorageKey(
+      owner.userId,
+      'lesson-pinta',
+      command.blockId,
+      project.source.revision,
+      'kids',
+    )
+    const [row] = await tx
+      .select({
+        revision: learningCreations.revision,
+        formatVersion: learningCreations.formatVersion,
+        storageRef: learningCreations.storageRef,
+        contentFingerprint: learningCreations.contentFingerprint,
+        deletedAt: learningCreations.deletedAt,
+        accountId: learningCreations.accountId,
+      })
+      .from(learningCreations)
+      .where(
+        and(
+          eq(learningCreations.subjectKind, 'learner_profile'),
+          eq(learningCreations.userId, owner.userId),
+          eq(learningCreations.tool, 'lesson-pinta'),
+          eq(learningCreations.itemId, command.blockId),
+        ),
+      )
+      .for('share')
+    if (
+      !row ||
+      row.accountId !== owner.accountId ||
+      row.deletedAt ||
+      row.formatVersion !== 8 ||
+      row.revision !== project.source.revision ||
+      !row.storageRef?.startsWith('subject-lesson-creations/v1/learner_profile/') ||
+      !row.storageRef.endsWith(`/${physical}`) ||
+      row.contentFingerprint !== command.contentFingerprint
+    )
+      throw new LearningConflictError()
+    return
+  }
   const ids = isGallerySubmission(project)
       ? project.items.map((item) => item.itemId).sort()
       : [command.blockId],

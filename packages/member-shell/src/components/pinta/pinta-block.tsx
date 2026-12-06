@@ -40,6 +40,7 @@ import { cn } from '../../lib/cn'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
+import { sendPintaDelivery } from '../../lib/pinta-delivery-send'
 import {
   decodePintaLessonSeed,
   loadPintaLessonDelivery,
@@ -385,21 +386,27 @@ export function PintaBlockView({
       })
       if (deliveryRequest.current?.key !== key)
         deliveryRequest.current = { key, id: crypto.randomUUID() }
-      const response = await apiSend<PintaSubmissionResultView>(
-        '/api/members/lessons/' +
-          encodeURIComponent(lessonId) +
-          '/blocks/' +
-          encodeURIComponent(blockId) +
-          '/pinta-document-delivery',
-        'POST',
-        {
-          requestId: deliveryRequest.current.id,
-          revision: blockRevision,
-          sourceRevision: confirmed.revision,
-          ...(note ? { message: note } : {}),
-          ...(note && messageSpoken ? { messageSpoken: true } : {}),
-        },
-        { 'x-sz-viewer': player.viewerId },
+      const body = {
+        requestId: deliveryRequest.current.id,
+        revision: blockRevision,
+        sourceRevision: confirmed.revision,
+        ...(note ? { message: note } : {}),
+        ...(note && messageSpoken ? { messageSpoken: true } : {}),
+      }
+      const viewerId = player.viewerId
+      // Revisão do C2b: o resultado incerto (o tablet da escola) repete o MESMO pedido e recebe o
+      // recibo guardado; a família nunca recebe esse estado.
+      const response = await sendPintaDelivery(() =>
+        apiSend<PintaSubmissionResultView>(
+          '/api/members/lessons/' +
+            encodeURIComponent(lessonId) +
+            '/blocks/' +
+            encodeURIComponent(blockId) +
+            '/pinta-document-delivery',
+          'POST',
+          body,
+          { 'x-sz-viewer': viewerId },
+        ),
       )
       setSentFingerprint(fingerprint)
       setCurrentFingerprint(fingerprint)
@@ -575,6 +582,9 @@ export function PintaBlockView({
           {expanded ? 'Reduzir' : 'Expandir'}
         </Button>
         {content.purpose !== 'experiment' &&
+          // C2: a sessão que não alcança o envio do desenho mostra o texto no rodapé (o tablet da
+          // escola envia desde o C2b, pelo BFF do crachá).
+          !player?.deliveryUnavailable?.pinta &&
           (!player?.submissionAllowedBlockIds ||
             player.submissionAllowedBlockIds.includes(blockId)) && (
             <Button
@@ -647,9 +657,12 @@ export function PintaBlockView({
         </div>
       ) : (
         <p className="text-xs text-muted-foreground">
-          {player?.submissionAllowedBlockIds && !player.submissionAllowedBlockIds.includes(blockId)
-            ? pinta.continueDesenhando
-            : pinta.paraConcluir}
+          {player?.deliveryUnavailable?.pinta && content.purpose !== 'experiment'
+            ? player.deliveryUnavailable.pinta
+            : player?.submissionAllowedBlockIds &&
+                !player.submissionAllowedBlockIds.includes(blockId)
+              ? pinta.continueDesenhando
+              : pinta.paraConcluir}
         </p>
       )}
 

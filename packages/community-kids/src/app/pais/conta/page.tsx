@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { offerMaxProfiles } from '@/lib/planos'
 import { getMeReadonly } from '@/server/auth'
+import { readChildrenSchoolSeats } from '@/server/child-school-seats'
 import {
   readCodePlanOffers,
   readCommunityOffer,
@@ -34,6 +35,7 @@ export default async function ContaPage() {
     readCommunityOffer().catch(() => null),
   ])
   const profiles = profilesRes?.status === 200 ? (profilesRes.body?.profiles ?? []) : null
+  const schools = await readChildrenSchoolSeats(profiles?.map((profile) => profile.id) ?? [])
   const allowance = resolveProfileAllowance({
     status: allowanceRes?.status ?? 503,
     maxProfiles: allowanceRes?.body?.maxProfiles,
@@ -47,7 +49,15 @@ export default async function ContaPage() {
         code: offerMaxProfiles(codeOffers?.monthly),
         community: offerMaxProfiles(community),
       }}
-      kids={profiles ? profiles.map((profile) => ({ id: profile.id, name: profile.name })) : null}
+      kids={
+        profiles
+          ? profiles.map((profile) => ({
+              id: profile.id,
+              name: profile.name,
+              ...(schools[profile.id] === undefined ? {} : { school: schools[profile.id] }),
+            }))
+          : null
+      }
       profileLimit={allowance.kind === 'limited' ? allowance.maxProfiles : null}
       me={
         user

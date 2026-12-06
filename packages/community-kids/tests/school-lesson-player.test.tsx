@@ -1,0 +1,206 @@
+import { afterAll, afterEach, beforeEach, expect, mock, test } from 'bun:test'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
+import { useContext } from 'react'
+import type { CourseDetailView, LessonDetailView } from '../src/lib/types'
+
+/**
+ * C2 (Sistema Zero Escola): a aula no tablet com o player comum. A página declara o BFF do crachá
+ * (`sz-lesson-api`) e a prova da sessão (`sz-session`): o player chama os caminhos de sempre e tudo
+ * vai para `/api/escola/membros/*` com a sessão do crachá. Concluir, a recusa da regra real e o
+ * "Chamar a professora" com a parte de agora. Compara textos e booleanos.
+ */
+const previousNavigation = { ...(await import('next/navigation')) }
+mock.module('next/navigation', () => ({
+  ...previousNavigation,
+  usePathname: () => useContext(PathnameContext),
+  useRouter: () => {
+    const router = useContext(AppRouterContext)
+    if (!router) throw new Error('Missing test router')
+    return router
+  },
+}))
+const SESSAO = '33333333-3333-4333-8333-333333333333'
+// A página do tablet tem endereço de verdade (o `sessionFetch` resolve o caminho contra ele).
+;(window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM.setURL(
+  'http://kids.test/escola/aula/b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b1b1',
+)
+document.head.innerHTML = `<meta name="sz-session" content="${SESSAO}"><meta name="sz-lesson-api" content="/api/escola/membros">`
+const { SchoolLessonPlayer } = await import('../src/components/escola/school-lesson-player')
+const { SchoolSessionProvider } = await import('../src/components/escola/school-session')
+const work = await import('../src/lib/school-tablet-work')
+afterAll(() => {
+  mock.module('next/navigation', () => previousNavigation)
+  document.head.innerHTML = ''
+})
+
+const ATIVIDADE = 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a1a1'
+const AULA = 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b1b1'
+const course: CourseDetailView = {
+  slug: 'a-chave-do-farol',
+  title: 'A Chave do Farol',
+  subtitle: null,
+  description: null,
+  coverImageUrl: null,
+  access: { accessType: 'institution_contract', expiresAt: null },
+  progress: { completedLessons: 0, totalLessons: 3, percent: 0, lastCompletedAt: null },
+  continueLessonId: AULA,
+  myRating: null,
+  salesPageUrl: null,
+  modules: [],
+} as unknown as CourseDetailView
+const lesson: LessonDetailView = {
+  id: AULA,
+  slug: AULA,
+  title: 'A luz do farol',
+  courseSlug: course.slug,
+  moduleId: 'unidade',
+  estimatedMinutes: null,
+  completed: false,
+  positionSeconds: null,
+  blocks: [],
+  attachments: [],
+}
+
+type Call = { url: string; method: string; body: unknown; session: string | null }
+const calls: Call[] = []
+let current: LessonDetailView = lesson
+let complete: () => Response = () =>
+  Response.json({ completedLessons: 1, totalLessons: 3, percent: 33, lastCompletedAt: null })
+const originalFetch = globalThis.fetch
+beforeEach(() => {
+  calls.length = 0
+  work.resetSchoolWork()
+  globalThis.fetch = Object.assign(
+    mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), 'http://kids.test')
+      calls.push({
+        url: url.pathname,
+        method: init?.method ?? 'GET',
+        body: typeof init?.body === 'string' && init.body ? JSON.parse(init.body) : null,
+        session: new Headers(init?.headers).get('x-sz-session'),
+      })
+      if (url.pathname === `/api/escola/membros/courses/${course.slug}/lessons/${AULA}`)
+        return Response.json(current)
+      if (url.pathname === `/api/escola/membros/lessons/${AULA}/complete`) return complete()
+      if (url.pathname.endsWith('/ajuda')) return Response.json({ id: 'm1' }, { status: 201 })
+      return Response.json({ error: { code: 'NOT_IN_FIXTURE' } }, { status: 404 })
+    }),
+    { preconnect: originalFetch.preconnect },
+  )
+})
+afterEach(() => {
+  globalThis.fetch = originalFetch
+})
+
+function mount(view: LessonDetailView = lesson) {
+  current = view
+  const router = {
+    back() {},
+    forward() {},
+    push() {},
+    replace() {},
+    prefetch() {},
+    refresh() {},
+    bfcacheId: 'test',
+  }
+  return render(
+    <AppRouterContext.Provider value={router}>
+      <PathnameContext.Provider value={`/escola/aula/${AULA}`}>
+        <SchoolSessionProvider
+          session={{ sessionId: SESSAO, nickname: 'Raio', idleExpiresAt: '2027-03-09T15:10:00Z' }}
+        >
+          <SchoolLessonPlayer
+            course={course}
+            lesson={view}
+            activityId={ATIVIDADE}
+            sessionId={SESSAO}
+          />
+        </SchoolSessionProvider>
+      </PathnameContext.Provider>
+    </AppRouterContext.Provider>,
+  )
+}
+
+test('o player lê e conclui pelo BFF do crachá, com a prova da sessão; o "Sair" vê "Salvo"', async () => {
+  mount()
+  const button = await screen.findByRole('button', { name: 'Concluir aula' })
+  await act(async () => {
+    fireEvent.click(button)
+  })
+  await waitFor(() =>
+    expect(
+      screen.queryAllByText('Aula concluída! A professora vê que você terminou.').length > 0,
+    ).toBe(true),
+  )
+  const lessonCalls = calls.filter((call) => call.url.startsWith('/api/escola/membros/'))
+  expect(lessonCalls.map((call) => [call.method, call.url])).toEqual([
+    ['GET', `/api/escola/membros/courses/${course.slug}/lessons/${AULA}`],
+    // A abertura grava a parte de agora (a navegação nativa) pelo mesmo BFF.
+    ['POST', `/api/escola/membros/lessons/${AULA}/navigation`],
+    ['POST', `/api/escola/membros/lessons/${AULA}/complete`],
+  ])
+  expect(lessonCalls.every((call) => call.session === SESSAO)).toBe(true)
+  // Nada vai para o BFF do Kids de casa.
+  expect(calls.some((call) => call.url.startsWith('/api/members/'))).toBe(false)
+  expect(work.schoolWorkSnapshot().find((item) => item.key === `aula:${AULA}`)?.state).toBe('saved')
+})
+
+test('a regra real recusa: a frase do Members aparece e o "Sair" vê o que falhou', async () => {
+  complete = () =>
+    Response.json(
+      { error: { code: 'QUIZ_GATE_NOT_PASSED', message: 'Passe no quiz da aula para concluir.' } },
+      { status: 409 },
+    )
+  mount()
+  const button = await screen.findByRole('button', { name: 'Concluir aula' })
+  await act(async () => {
+    fireEvent.click(button)
+  })
+  await waitFor(() =>
+    expect(work.schoolWorkSnapshot().find((item) => item.key === `aula:${AULA}`)?.state).toBe(
+      'failed',
+    ),
+  )
+  expect(screen.queryAllByText(/Aula concluída!/).length).toBe(0)
+  // A trava genérica do E6 não existe mais.
+  expect(screen.queryAllByText(/termina com a professora/).length).toBe(0)
+})
+
+test('"Chamar a professora" manda o recado da atividade, com a prova da sessão', async () => {
+  mount()
+  fireEvent.click(await screen.findByRole('button', { name: 'Chamar a professora' }))
+  await waitFor(() =>
+    expect(screen.queryAllByText(/A professora foi chamada/).length > 0).toBe(true),
+  )
+  const help = calls.find((call) => call.url === `/api/escola/atividades/${ATIVIDADE}/ajuda`)
+  expect(help?.method).toBe('POST')
+  expect(help?.session).toBe(SESSAO)
+})
+
+test('C2b: a entrega pela galeria segue fora do tablet, com o texto no lugar do envio', async () => {
+  mount({
+    ...lesson,
+    blocks: [
+      {
+        id: 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1',
+        kind: 'pinta',
+        sortOrder: 1,
+        blockRevision: 'g'.repeat(32),
+        content: { kind: 'pinta', gallery: { minItems: 1, maxItems: 2 } },
+      },
+    ],
+  } as unknown as LessonDetailView)
+  await waitFor(() =>
+    expect(
+      screen.queryAllByText(
+        'Esta entrega usa a galeria de casa e não abre no tablet. Chame a professora.',
+      ).length > 0,
+    ).toBe(true),
+  )
+  // Nenhum seletor da galeria de casa, e o texto antigo do Pinta (o envio fechado) sumiu.
+  expect(screen.queryAllByRole('button', { name: /Escolher no/ }).length).toBe(0)
+  expect(screen.queryAllByText(/O envio do desenho ainda não abre/).length).toBe(0)
+  expect(calls.some((call) => call.url.endsWith('/gallery-delivery'))).toBe(false)
+})

@@ -3,6 +3,7 @@ import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
 import { InstitutionAdminService } from '../../src/application/institution-admin.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { InstitutionSchoolActivitiesService } from '../../src/application/institution-school-activities.service'
+import { activityRoutes } from '../../src/interfaces/http/activities.routes'
 import { createServer } from '../../src/interfaces/http/server'
 import {
   FakeInstitutionsGateway,
@@ -23,7 +24,8 @@ const PERFIL = '33333333-3333-4333-8333-000000000001'
 const AULA = 'd1d1d1d1-d1d1-4d1d-8d1d-d1d1d1d1d1d1'
 const MISSING = '99999999-9999-4999-8999-999999999999'
 
-function montar() {
+/** `schoolAccess`: o dublê da correção das matrículas (lote F), pelo servidor inteiro. */
+function montar(schoolAccess?: { syncProfileLinks: (profileId: string) => Promise<number> }) {
   const staff = new InMemoryStaffRepository()
   const store = new InMemoryInvitationStore(staff)
   const legacy = new FakeInstitutionsGateway()
@@ -69,6 +71,7 @@ function montar() {
     requireAdminEnabled: true,
     internalToken: TOKEN,
     readiness: async () => {},
+    ...(schoolAccess ? { schoolAccess: schoolAccess as never } : {}),
   })
   return { server, world, gateway, activities, sexto, ana }
 }
@@ -379,5 +382,128 @@ describe('rotas da atividade, dos recados e da aula em sala (E4)', () => {
     const encerrada = await call(server, 'POST', `${sessao}/close`, paula)
     expect((encerrada.body?.session as { open: boolean }).open).toBe(false)
     expect((await call(server, 'GET', turma, paula)).body?.session).toBeNull()
+  })
+})
+
+describe('lote F: a escola do filho e a correção depois do bilhete', () => {
+  const conta = {
+    'content-type': 'application/json',
+    'x-internal-token': TOKEN,
+    'x-auth-user-id': FAMILIA,
+    'x-auth-user-status': 'active',
+  }
+
+  test('a família lê a escola do filho; outra conta 404, sessão de perfil 403, sem token 401', async () => {
+    const { server } = montar()
+    const path = `/institutions/family/children/${PERFIL}/school`
+    const lida = await call(server, 'GET', path, conta)
+    expect(lida.status).toBe(200)
+    expect(lida.cache).toBe('private, no-store')
+    const enrollments = (lida.body?.school as { enrollments: { className: string }[] }).enrollments
+    expect(enrollments.map((e) => e.className)).toEqual(['6º A'])
+    expect((await call(server, 'GET', path, { ...conta, 'x-auth-user-id': MISSING })).status).toBe(
+      404,
+    )
+    expect(
+      (await call(server, 'GET', path, { ...conta, 'x-auth-account-id': PERFIL })).status,
+    ).toBe(403)
+    expect(
+      (await call(server, 'GET', path, { ...conta, 'x-internal-token': 'outro' })).status,
+    ).toBe(401)
+  })
+
+  test('a correção: só a conta dona, nunca a sessão de suporte; sem o serviço do acesso, 502', async () => {
+    const { activities, server } = montar()
+    const synced: string[] = []
+    const app = activityRoutes({
+      activities,
+      internalToken: TOKEN,
+      access: {
+        syncProfileLinks: async (profileId: string) => {
+          synced.push(profileId)
+          return 1
+        },
+      },
+    })
+    const post = (headers: Record<string, string>, profileId = PERFIL) =>
+      app.handle(
+        new Request(`http://local/institutions/family/children/${profileId}/school-sync`, {
+          method: 'POST',
+          headers,
+          body: '{}',
+        }),
+      )
+    const ok = await post(conta)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({ changed: 1 })
+    expect(synced).toEqual([PERFIL])
+    // Os erros pela borda do serviço inteiro (o mapa dos erros mora no `createServer`): a conferência
+    // da conta vem antes de qualquer correção.
+    const pelaBorda = (headers: Record<string, string>, profileId = PERFIL) =>
+      call(server, 'POST', `/institutions/family/children/${profileId}/school-sync`, headers, {})
+    expect((await pelaBorda(conta, MISSING)).status).toBe(404)
+    expect((await pelaBorda({ ...conta, 'x-auth-impersonator-id': MISSING })).status).toBe(403)
+    expect((await pelaBorda({ ...conta, 'x-auth-account-id': PERFIL })).status).toBe(403)
+    const semAcesso = await pelaBorda(conta)
+    expect([semAcesso.status, code(semAcesso)]).toEqual([502, 'UPSTREAM_ERROR'])
+    expect(synced).toEqual([PERFIL])
+  })
+
+  test('revisão: quem acompanha o perfil, pela guarda de agora no Auth (read_progress lê, organize_activities corrige)', async () => {
+    const synced: string[] = []
+    // Pelo servidor inteiro: o mapa dos erros (404, 403) mora no `createServer`.
+    const { server, gateway } = montar({
+      syncProfileLinks: async (profileId: string) => {
+        synced.push(profileId)
+        return 1
+      },
+    })
+    gateway.guardianNow = () => new Date('2027-03-09T15:00:00.000Z')
+    const AVO = '22222222-2222-4222-8222-000000000009'
+    const SESSAO = '55555555-5555-4555-8555-555555555555'
+    const guarda = `${AVO}:${SESSAO}:${PERFIL}`
+    const avo = {
+      ...conta,
+      'x-auth-user-id': AVO,
+      // A sessão regular própria do Família que a borda declara (a do responsável).
+      'x-auth-regular-session-id': SESSAO,
+    }
+    const pedir = (method: string, path: string, headers: Record<string, string>) =>
+      call(
+        server,
+        method,
+        `/institutions/family/children/${PERFIL}/${path}`,
+        headers,
+        method === 'POST' ? {} : undefined,
+      )
+    const statuses = async (headers: Record<string, string>) => [
+      (await pedir('GET', 'school', headers)).status,
+      (await pedir('GET', 'school-messages', headers)).status,
+      (await pedir('POST', 'school-sync', headers)).status,
+    ]
+    // Com read_progress e organize_activities: lê a escola e os recados e corrige a matrícula.
+    gateway.guardians.set(guarda, ['read_progress', 'organize_activities'])
+    expect(await statuses(avo)).toEqual([200, 200, 200])
+    expect(synced).toEqual([PERFIL])
+    // Só read_progress: lê, não corrige. Só organize_activities: corrige, não lê.
+    gateway.guardians.set(guarda, ['read_progress'])
+    expect(await statuses(avo)).toEqual([200, 200, 404])
+    gateway.guardians.set(guarda, ['organize_activities'])
+    expect(await statuses(avo)).toEqual([404, 404, 200])
+    // Sem a permissão nenhuma ou ex-responsável (a guarda acabou): 404 em tudo.
+    gateway.guardians.set(guarda, ['communicate'])
+    expect(await statuses(avo)).toEqual([404, 404, 404])
+    gateway.guardians.delete(guarda)
+    expect(await statuses(avo)).toEqual([404, 404, 404])
+    // A sessão de suporte (a borda não declara a sessão de responsável) nunca corrige.
+    gateway.guardians.set(guarda, ['read_progress', 'organize_activities'])
+    const suporte = { ...conta, 'x-auth-user-id': AVO, 'x-auth-impersonator-id': MISSING }
+    expect((await pedir('POST', 'school-sync', suporte)).status).not.toBe(200)
+    expect((await pedir('GET', 'school', suporte)).status).not.toBe(200)
+    // A dona continua como antes, sem perguntar pela guarda.
+    const antes = gateway.calls.length
+    expect((await pedir('GET', 'school', conta)).status).toBe(200)
+    expect(gateway.calls.slice(antes)).toEqual(['ownership'])
+    expect(synced).toEqual([PERFIL, PERFIL])
   })
 })

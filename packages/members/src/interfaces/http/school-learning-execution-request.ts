@@ -16,12 +16,30 @@ export function createSchoolLearningExecutionRequest(options: {
 }): SchoolLearningExecutionRequest {
   const { headers, authority, clock } = options
   assertInternalCaller(headers['x-internal-token'], options.internalToken)
-  const student = resolveSchoolStudent(headers),
-    school = SchoolLearningScopeRequestSchema.parse({
+  const student = resolveSchoolStudent(headers)
+  return schoolLearningExecutionRequest({
+    school: {
       purpose: 'school_learning_scope_v1',
       ...student,
       sessionId: headers['x-auth-kids-session-id'],
-    })
+    },
+    authority,
+    clock,
+  })
+}
+
+/**
+ * C1: the same request built from the badge claims that the trusted lesson BFF forwarded on a
+ * private transport. The claims only select the principal; each effect still resolves the
+ * current Auth source (session, tablet, badge, registration and profile) and closes on drift.
+ */
+export function schoolLearningExecutionRequest(options: {
+  school: unknown
+  authority: SchoolLearningScopeAuthority
+  clock: () => Date
+}): SchoolLearningExecutionRequest {
+  const { authority, clock } = options,
+    school = SchoolLearningScopeRequestSchema.parse(options.school)
   let cached: SchoolLearningContext | null = null,
     cachedUntil = -Infinity,
     pending: Promise<SchoolLearningContext> | null = null,
@@ -65,7 +83,7 @@ export function createSchoolLearningExecutionRequest(options: {
   return {
     actor: {
       kind: 'school_student',
-      userId: student.profileId,
+      userId: school.profileId,
       accountId: null,
       privileged: false,
       school,

@@ -19,17 +19,6 @@ export class SchoolSeatRequiredError extends DomainError {
 }
 
 /**
- * 409 `SCHOOL_LESSON_GATED`: a aula tem partes que pedem projeto, quiz ou entrega. No tablet da
- * escola, sem conta, essas partes ainda não guardam o que a criança fez.
- */
-export class SchoolLessonGatedError extends DomainError {
-  readonly code = 'SCHOOL_LESSON_GATED'
-  constructor(message = 'Esta aula tem partes que ainda não abrem no tablet da escola.') {
-    super(message)
-  }
-}
-
-/**
  * Lote K: 404 `SCHOOL_ACTIVITY_NOT_FOUND`: o aluno do tablet não recebeu esta atividade da biblioteca
  * nesta escola (ou ela não está aberta). Não diz qual.
  */
@@ -55,6 +44,30 @@ export class SchoolActivityUnavailableError extends DomainError {
 export class SchoolAccessUnavailableError extends DomainError {
   readonly code = 'SCHOOL_ACCESS_UNAVAILABLE'
   constructor(message = 'Não deu para conferir a escola agora. Tente de novo daqui a pouco.') {
+    super(message)
+  }
+}
+
+/**
+ * C2b: 403 `SCHOOL_PUBLICATION_CLOSED`: a sessão do crachá não publica além da entrega da aula
+ * (mural, galeria pública, Hub, remix e links de jogar). O mural da escola, com a aprovação da
+ * professora, é o lote C4.
+ */
+export class SchoolPublicationClosedError extends DomainError {
+  readonly code = 'SCHOOL_PUBLICATION_CLOSED'
+  constructor(message = 'No tablet da escola o trabalho não vai para o mural nem para a galeria.') {
+    super(message)
+  }
+}
+
+/**
+ * C2b: 403 `SCHOOL_GALLERY_DELIVERY_CLOSED`: a entrega pela galeria escolhe trabalhos da galeria de
+ * casa (ferramenta livre), que o crachá não tem. A fonte da entrega da escola só pode ser o objeto
+ * canônico da aula, e a galeria ainda não tem esse corte. Fica fechada.
+ */
+export class SchoolGalleryDeliveryClosedError extends DomainError {
+  readonly code = 'SCHOOL_GALLERY_DELIVERY_CLOSED'
+  constructor(message = 'Esta entrega usa a galeria de casa e não abre no tablet da escola.') {
     super(message)
   }
 }

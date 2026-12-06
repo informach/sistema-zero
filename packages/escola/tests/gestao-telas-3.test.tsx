@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 
 /**
  * A2, telas G10, G11 e G12 (happy-dom): gerar o PDF dos bilhetes e crachás, preparar e desligar
@@ -165,14 +165,41 @@ describe('A2: G10, G11 e G12 na tela', () => {
       />,
     )
     expect(screen.getByText('Prévia do bilhete · folha A4, 4 por página')).toBeTruthy()
-    // Revisão da A2: a prévia é o bilhete que sai sem a FAMILIA_URL (até o /bilhete do lote F):
-    // o caminho da Conta no app, sem endereço e sem o lugar do QR.
+    // A prévia segue o PDF: sem a FAMILIA_URL (antes da ativação), o caminho da Conta no app, sem
+    // endereço e sem o lugar do QR. Com ela (declarada no lote F), o endereço do /bilhete e o QR.
     const bilhete = screen.getByRole('region', { name: 'Prévia do bilhete' }).textContent ?? ''
     expect(bilhete).toContain(
       '1. Abra o app Sistema Zero Família, entre em Conta e toque em "Tenho um código".',
     )
     expect(bilhete).toContain('2. Digite o código e a data de nascimento do aluno.')
     expect(screen.queryByRole('img', { name: 'Lugar do código QR do bilhete' }) === null).toBe(true)
+    cleanup()
+    render(
+      <ImpressosView
+        data={{
+          schoolName: 'Escola Ipê Amarelo',
+          classes: data.classes,
+          classId: data.T5B,
+          enrollmentIds: [],
+          ticketAddress: 'familia.exemplo.com.br/bilhete',
+        }}
+      />,
+    )
+    expect(screen.getByRole('region', { name: 'Prévia do bilhete' }).textContent ?? '').toContain(
+      '1. Entre em familia.exemplo.com.br/bilhete ou aponte a câmera para o código ao lado.',
+    )
+    expect(screen.getByRole('img', { name: 'Lugar do código QR do bilhete' })).toBeTruthy()
+    cleanup()
+    render(
+      <ImpressosView
+        data={{
+          schoolName: 'Escola Ipê Amarelo',
+          classes: data.classes,
+          classId: data.T5B,
+          enrollmentIds: [],
+        }}
+      />,
+    )
     replies = [
       () =>
         new Response(new Uint8Array([37, 80, 68, 70]), {

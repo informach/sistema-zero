@@ -6,7 +6,7 @@ import type {
 } from '@sistemazero/core/institutions'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { schoolDueDay, schoolTabletErrorText } from '@/lib/school-tablet'
+import { SCHOOL_LESSON_LOCKED_TEXT, schoolDueDay, schoolTabletErrorText } from '@/lib/school-tablet'
 import { useSchoolApi } from './school-session'
 
 const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 shadow-sm'
@@ -17,7 +17,7 @@ const BUTTON =
 export interface SchoolActivityLesson {
   parts: { id: string; title: string }[]
   completed: boolean
-  /** `false`: a aula pede o que só a conta guarda e termina com a professora. */
+  /** `false`: a aula pede o que o tablet ainda não alcança (C2) e termina com a professora. */
   completionAvailable: boolean
 }
 
@@ -37,10 +37,13 @@ export function SchoolActivityView({
   activity: initial,
   lesson,
   lessonFailed = false,
+  lessonLocked = false,
 }: {
   activity: SchoolStudentActivityView
   lesson: SchoolActivityLesson | null
   lessonFailed?: boolean
+  /** A aula está trancada pela sequência (423): o texto próprio, nunca "não carregou". */
+  lessonLocked?: boolean
 }) {
   const { call } = useSchoolApi()
   const [activity, setActivity] = useState(initial)
@@ -139,7 +142,9 @@ export function SchoolActivityView({
               <h2 id="k3-partes" className="sz-display text-2xl">
                 As partes da aula
               </h2>
-              {lessonFailed ? (
+              {lessonLocked ? (
+                <p className="text-muted-foreground">{SCHOOL_LESSON_LOCKED_TEXT}</p>
+              ) : lessonFailed ? (
                 <p className="text-muted-foreground">A aula não carregou agora.</p>
               ) : lesson ? (
                 <>

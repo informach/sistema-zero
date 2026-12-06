@@ -416,4 +416,54 @@ describe('o tablet da escola (K)', () => {
     ])
       expect((await call(server, 'POST', path, members, body)).status).toBe(404)
   })
+
+  test('revisão do C2: a atividade da aula da Jornada para a trava do tablet, só ao Members, só sim ou não', async () => {
+    const { server, sexto } = montar()
+    const path = '/institutions/internal/school-student/lesson-assignment'
+    const pedido = { institutionId: A, profileId: PERFIL, lessonId: AULA }
+    const nao = { assigned: false, assignmentId: null }
+    // Antes de a professora mandar a aula: não.
+    const antes = await call(server, 'POST', path, members, pedido)
+    expect([antes.status, antes.body]).toEqual([200, nao])
+    const aulaId = await atribuir(server, sexto)
+    // Sem o consumidor `members`, sem o token, ou com uma pessoa nos cabeçalhos: recusado.
+    expect((await call(server, 'POST', path, { 'x-internal-token': TOKEN }, pedido)).status).toBe(
+      403,
+    )
+    expect(
+      (await call(server, 'POST', path, { ...members, 'x-internal-token': 'x' }, pedido)).status,
+    ).toBe(401)
+    expect((await call(server, 'POST', path, cracha(PERFIL), pedido)).status).toBe(403)
+    const ok = await call(server, 'POST', path, members, {
+      ...pedido,
+      lessonId: AULA.toUpperCase(),
+    })
+    expect([ok.status, ok.body]).toEqual([200, { assigned: true, assignmentId: aulaId }])
+    // Outra aula, o Bruno (outra turma, não recebeu) e outra escola: não, sem dizer por quê.
+    for (const body of [
+      { ...pedido, lessonId: ATIVIDADE },
+      { ...pedido, profileId: BRUNO },
+      { ...pedido, institutionId: B },
+    ]) {
+      const res = await call(server, 'POST', path, members, body)
+      expect([res.status, res.body]).toEqual([200, nao])
+    }
+    // A atividade da biblioteca não abre aula; a encerrada também não.
+    await atribuir(server, sexto, { kind: 'biblioteca_atividade', activityId: ATIVIDADE })
+    expect(
+      (await call(server, 'POST', path, members, { ...pedido, lessonId: ATIVIDADE })).body,
+    ).toEqual(nao)
+    await call(
+      server,
+      'POST',
+      `/institutions/space/${A}/school/activities/${aulaId}/close`,
+      paula,
+      {},
+    )
+    expect((await call(server, 'POST', path, members, pedido)).body).toEqual(nao)
+    // Corpo torto para na forma.
+    expect(
+      (await call(server, 'POST', path, members, { ...pedido, lessonId: 'nao-e-uuid' })).status,
+    ).toBe(400)
+  })
 })

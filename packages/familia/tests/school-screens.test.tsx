@@ -1,0 +1,451 @@
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { BilheteFlow } from '../src/components/familia/school/bilhete-flow'
+import { ChildSchoolPanel } from '../src/components/familia/school/child-school-panel'
+import { SchoolAgreements } from '../src/components/familia/school/school-agreements'
+import { SchoolFamilySection } from '../src/components/familia/school/school-family-home'
+import { SchoolProgressFilter } from '../src/components/familia/school/school-progress-filter'
+import { TICKET_STORAGE_KEY } from '../src/lib/school-ticket'
+
+/**
+ * As telas do lote F (Família com escola) no happy-dom: o bilhete (F1 a F3, com o "entre de novo"
+ * sem perder o que foi digitado), a aba Escola (F5), os combinados, o filtro do Progresso (F4) e o
+ * Início da família só com a escola (F7). A borda é de mentira; o Auth e o serviço das escolas de
+ * verdade ficam com as provas deles.
+ */
+const originalFetch = globalThis.fetch
+const originalReplace = window.location.replace
+const child = '44444444-aaaa-4444-8444-444444444444'
+const sofia = '55555555-aaaa-4555-8555-555555555555'
+type Reply = (body: Record<string, unknown>) => Response
+let routes: Record<string, Reply[]> = {}
+let sent: { key: string; body: Record<string, unknown> }[] = []
+
+function on(method: string, path: string, ...replies: Reply[]) {
+  routes[`${method} ${path}`] = [...(routes[`${method} ${path}`] ?? []), ...replies]
+}
+
+beforeEach(() => {
+  routes = {}
+  sent = []
+  window.location.replace = (() => {}) as typeof window.location.replace
+  globalThis.fetch = Object.assign(
+    mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), 'http://localhost')
+      const key = `${init?.method ?? 'GET'} ${url.pathname}`
+      const body = typeof init?.body === 'string' ? JSON.parse(init.body) : {}
+      sent.push({ key, body })
+      const queue = routes[key]
+      const reply = queue && queue.length > 1 ? queue.shift() : queue?.[0]
+      return reply ? reply(body) : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+    }),
+    { preconnect: originalFetch.preconnect },
+  )
+})
+afterEach(() => {
+  globalThis.fetch = originalFetch
+  window.location.replace = originalReplace
+  window.history.replaceState(null, '', '/')
+})
+
+const controls = {
+  dailyLimitMinutes: null,
+  limitWarning: true,
+  aiChat: true,
+  streak: true,
+  ranking: true,
+  clube: true,
+  shareJourneyCompletionsWithSchool: false,
+}
+
+describe('o bilhete (F1 a F3)', () => {
+  test('o código do QR, a conferência, o perfil que segue, o "entre de novo" e o pronto', async () => {
+    ;(window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM.setURL(
+      'http://localhost/bilhete#codigo=t4hx9rz2',
+    )
+    on('POST', '/api/familia/bilhete/conferir', () =>
+      Response.json({
+        status: 'ok',
+        student: {
+          name: 'Theo Almeida Costa',
+          className: '5º ano B',
+          institutionName: 'Escola Ipê',
+        },
+        expiresAt: '2027-04-02T15:00:00.000Z',
+      }),
+    )
+    on(
+      'POST',
+      '/api/familia/bilhete/resgatar',
+      () =>
+        Response.json(
+          { error: { code: 'PARENT_REAUTH_REQUIRED', message: 'Entre de novo.' } },
+          { status: 403 },
+        ),
+      () => Response.json({ mode: 'link_existing', profileId: child, schoolSynced: true }),
+    )
+    on('POST', '/api/familia/confirmar', () => Response.json({ ok: true }))
+    on('GET', `/api/familia/children/${child}/controls`, () =>
+      Response.json({ controls, school: { aiChat: false, reason: 'ano' } }),
+    )
+    render(
+      <BilheteFlow
+        parentName="Mariana Costa"
+        profiles={[
+          { id: sofia, name: 'Sofia', nickname: 'Estrela Rosa', age: 9, birthDate: '2017-05-01' },
+          { id: child, name: 'Theo', nickname: 'Raio Azul', age: 10, birthDate: '2016-03-14' },
+        ]}
+      />,
+    )
+    const code = screen.getByLabelText('Código do bilhete') as HTMLInputElement
+    await waitFor(() => expect(code.value).toBe('T4HX-9RZ2'))
+    // O código sai do endereço na hora.
+    expect(window.location.hash).toBe('')
+    fireEvent.change(screen.getByLabelText('Data de nascimento do aluno'), {
+      target: { value: '14032016' },
+    })
+    expect((screen.getByLabelText('Data de nascimento do aluno') as HTMLInputElement).value).toBe(
+      '14/03/2016',
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    await screen.findByRole('heading', { name: 'Bilhete de Theo Almeida Costa' })
+    expect(sent[0]).toEqual({
+      key: 'POST /api/familia/bilhete/conferir',
+      body: { code: 'T4HX-9RZ2', birthDate: '2016-03-14' },
+    })
+    expect(
+      screen.getByText(/Na sua família já existe um perfil que pode ser o de Theo/),
+    ).toBeTruthy()
+    // O perfil com o mesmo nascimento vem primeiro e já marcado; nada se junta sem a família tocar.
+    const radios = screen.getAllByRole('radio') as HTMLInputElement[]
+    expect(radios.map((r) => r.value)).toEqual([child, sofia, 'novo'])
+    expect(radios[0]?.checked).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar com Raio Azul' }))
+    await screen.findByRole('heading', { name: 'Confirme que é você' })
+    fireEvent.change(screen.getByLabelText('Sua senha'), { target: { value: 'senha-forte-123' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar e continuar' }))
+    await screen.findByRole('heading', { name: 'Pronto: Theo está na escola' })
+    const redeems = sent.filter((s) => s.key === 'POST /api/familia/bilhete/resgatar')
+    expect(redeems).toHaveLength(2)
+    expect(redeems[1]?.body).toEqual({
+      code: 'T4HX-9RZ2',
+      birthDate: '2016-03-14',
+      mode: 'link_existing',
+      profileId: child,
+    })
+    expect(screen.getByText(/Theo agora faz as atividades da Escola Ipê, 5º ano B/)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'A escola não vê' })).toBeTruthy()
+    await screen.findByText('Desligada pela escola')
+    expect(screen.getByRole('link', { name: 'Ir para Minha família' }).getAttribute('href')).toBe(
+      `/minha-familia/crianca/${child}?aba=escola`,
+    )
+  })
+
+  test('a recusa do Auth fica na tela, em texto; o código guardado na aba volta preenchido', async () => {
+    sessionStorage.setItem(TICKET_STORAGE_KEY, 'K7QM-4P2X')
+    on('POST', '/api/familia/bilhete/conferir', () =>
+      Response.json({ error: { code: 'SCHOOL_TICKET_LOCKED' } }, { status: 409 }),
+    )
+    render(<BilheteFlow parentName="Mariana" profiles={[]} />)
+    const code = screen.getByLabelText('Código do bilhete') as HTMLInputElement
+    await waitFor(() => expect(code.value).toBe('K7QM-4P2X'))
+    expect(sessionStorage.getItem(TICKET_STORAGE_KEY)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    expect(await screen.findByText(/Digite a data como está no cadastro/)).toBeTruthy()
+    expect(sent).toHaveLength(0)
+    fireEvent.change(screen.getByLabelText('Data de nascimento do aluno'), {
+      target: { value: '14/03/2016' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('travado depois de muitas tentativas')
+  })
+})
+
+describe('o bilhete: revisão do lote F', () => {
+  const okCheck = () =>
+    Response.json({
+      status: 'ok',
+      student: { name: 'Theo Almeida Costa', className: '5º ano B', institutionName: 'Escola Ipê' },
+      expiresAt: '2027-04-02T15:00:00.000Z',
+    })
+  const theo = { id: child, name: 'Theo', nickname: 'Raio Azul', age: 10, birthDate: '2016-03-14' }
+
+  async function conferir(code = 'T4HX-9RZ2') {
+    fireEvent.change(screen.getByLabelText('Código do bilhete'), { target: { value: code } })
+    fireEvent.change(screen.getByLabelText('Data de nascimento do aluno'), {
+      target: { value: '14/03/2016' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+  }
+
+  test('os filhos que não deu para ler são um estado próprio: tentar de novo, nunca o perfil da escola', async () => {
+    const reloads: string[] = []
+    const originalReload = window.location.reload
+    window.location.reload = (() => reloads.push('reload')) as typeof window.location.reload
+    try {
+      on('POST', '/api/familia/bilhete/conferir', okCheck)
+      render(<BilheteFlow parentName="Mariana" profiles={null} />)
+      await conferir()
+      await screen.findByRole('heading', { name: 'Bilhete de Theo Almeida Costa' })
+      const alert = await screen.findByRole('alert')
+      expect(alert.textContent).toContain(
+        'Não deu para carregar os seus filhos agora. Tente de novo.',
+      )
+      // Nenhuma escolha: nem os perfis, nem assumir o perfil da escola, nem o botão de continuar.
+      expect(screen.queryAllByRole('radio')).toHaveLength(0)
+      expect(screen.queryByText(/perfil que a escola criou/) === null).toBe(true)
+      expect(screen.queryByRole('button', { name: /Continuar com/ }) === null).toBe(true)
+      // Tentar de novo guarda o código só nesta aba e lê a página outra vez.
+      fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+      expect(sessionStorage.getItem(TICKET_STORAGE_KEY)).toBe('T4HX-9RZ2')
+      expect(reloads).toEqual(['reload'])
+      expect(sent.filter((s) => s.key.includes('resgatar'))).toHaveLength(0)
+    } finally {
+      window.location.reload = originalReload
+      sessionStorage.removeItem(TICKET_STORAGE_KEY)
+    }
+  })
+
+  test('depois de confirmar que é você, a recusa do resgate aparece onde a família está, com a escolha mantida', async () => {
+    on('POST', '/api/familia/bilhete/conferir', okCheck)
+    on(
+      'POST',
+      '/api/familia/bilhete/resgatar',
+      () => Response.json({ error: { code: 'PARENT_REAUTH_REQUIRED' } }, { status: 403 }),
+      () => Response.json({ error: { code: 'SCHOOL_LINK_CONFLICT' } }, { status: 409 }),
+    )
+    on('POST', '/api/familia/confirmar', () => Response.json({ ok: true }))
+    render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+    await conferir()
+    fireEvent.click(await screen.findByRole('button', { name: 'Continuar com Raio Azul' }))
+    await screen.findByRole('heading', { name: 'Confirme que é você' })
+    fireEvent.change(screen.getByLabelText('Sua senha'), { target: { value: 'senha-forte-123' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar e continuar' }))
+    const alert = await screen.findByText(/Este perfil já está nesta escola com outro bilhete/)
+    expect(alert.textContent).toContain('Escolha outro perfil')
+    // A confirmação sai; a escolha e o que foi digitado continuam.
+    expect(screen.queryByRole('heading', { name: 'Confirme que é você' }) === null).toBe(true)
+    const radios = screen.getAllByRole('radio') as HTMLInputElement[]
+    expect(radios.find((r) => r.value === child)?.checked).toBe(true)
+    expect(sent.filter((s) => s.key.includes('resgatar')).map((s) => s.body.profileId)).toEqual([
+      child,
+      child,
+    ])
+  })
+
+  test('o bilhete já usado por você mostra se a escola ainda vai atualizar (o resultado da correção)', async () => {
+    const redeemed = (schoolSynced: boolean) => () =>
+      Response.json({
+        status: 'redeemed',
+        mode: 'link_existing',
+        profileId: child,
+        student: { className: '5º ano B', institutionName: 'Escola Ipê' },
+        schoolSynced,
+      })
+    on('POST', '/api/familia/bilhete/conferir', redeemed(false), redeemed(true))
+    on('GET', `/api/familia/children/${child}/controls`, () => Response.json({ controls }))
+    const first = render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+    await conferir()
+    await screen.findByRole('heading', { name: 'Este bilhete já foi usado por você' })
+    expect(screen.getByText(/A escola ainda vai atualizar a matrícula/)).toBeTruthy()
+    first.unmount()
+    render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+    await conferir()
+    await screen.findByRole('heading', { name: 'Este bilhete já foi usado por você' })
+    expect(screen.queryByText(/A escola ainda vai atualizar a matrícula/) === null).toBe(true)
+  })
+
+  test('a sessão que acabou leva ao login com a volta ao bilhete, e o código fica só nesta aba', async () => {
+    const replaced: string[] = []
+    window.location.replace = ((url: string) =>
+      replaced.push(url)) as typeof window.location.replace
+    try {
+      on('POST', '/api/familia/bilhete/conferir', () =>
+        Response.json({ error: { code: 'UNAUTHENTICATED' } }, { status: 401 }),
+      )
+      render(<BilheteFlow parentName="Mariana" profiles={[theo]} />)
+      await conferir('K7QM-4P2X')
+      await waitFor(() => expect(replaced).toEqual(['/login?next=%2Fbilhete']))
+      // O código nunca vai no endereço; fica guardado só nesta aba.
+      expect(replaced[0]?.includes('K7QM')).toBe(false)
+      expect(sessionStorage.getItem(TICKET_STORAGE_KEY)).toBe('K7QM-4P2X')
+    } finally {
+      sessionStorage.removeItem(TICKET_STORAGE_KEY)
+    }
+  })
+})
+
+const school = {
+  enrollments: [
+    {
+      institutionName: 'Escola Ipê Amarelo',
+      unitName: null,
+      className: '5º ano B',
+      grade: 'ef5' as const,
+      teacherNames: ['Paula Ribeiro'],
+      activeSince: '2027-02-02T13:00:00.000Z',
+      activities: [
+        {
+          activityId: 'a1',
+          title: 'A luz do farol',
+          parentTitle: 'A Chave do Farol',
+          kind: 'jornada_aula' as const,
+          number: 3,
+          status: 'ativa' as const,
+          dueAt: '2027-03-17T03:00:00.000Z',
+          dueOn: '2027-03-16',
+          mayContinueAtHome: true,
+          receivedAt: '2027-03-02T13:00:00.000Z',
+          endedAt: null,
+        },
+        {
+          activityId: 'a2',
+          title: 'Pizzaria das frações',
+          parentTitle: 'Biblioteca Escolar',
+          kind: 'biblioteca_atividade' as const,
+          number: null,
+          status: 'encerrada' as const,
+          dueAt: null,
+          dueOn: null,
+          mayContinueAtHome: false,
+          receivedAt: '2027-02-10T13:00:00.000Z',
+          endedAt: '2027-02-20T18:00:00.000Z',
+        },
+      ],
+    },
+  ],
+}
+const thread = {
+  institutionName: 'Escola Ipê Amarelo',
+  className: '5º ano B',
+  activityId: 'a1',
+  activityTitle: 'A luz do farol',
+  messages: [
+    {
+      id: 'm2',
+      author: 'professor',
+      kind: 'recado',
+      authorName: 'Paula Ribeiro',
+      body: 'O que o jogo precisa esquecer quando recomeça?',
+      createdAt: '2027-03-09T14:02:00.000Z',
+      readAt: null,
+    },
+    {
+      id: 'm1',
+      author: 'aluno',
+      kind: 'recado',
+      authorName: 'Theo A.',
+      body: 'O farol não apaga quando eu começo de novo.',
+      createdAt: '2027-03-09T13:38:00.000Z',
+      readAt: null,
+    },
+  ],
+}
+
+describe('a aba Escola (F5) e os combinados', () => {
+  test('as atividades em texto, os recados só para ler, os combinados e o que a escola vê', async () => {
+    on('GET', `/api/familia/children/${child}/escola/recados`, () =>
+      Response.json({ threads: [thread] }),
+    )
+    on('GET', `/api/familia/children/${child}/controls`, () =>
+      Response.json({ controls, school: { aiChat: false, reason: 'ano' } }),
+    )
+    render(<ChildSchoolPanel profileId={child} name="Theo" school={school} />)
+    expect(screen.getByRole('heading', { name: 'Theo na escola' })).toBeTruthy()
+    expect(screen.getByText(/Escola Ipê Amarelo · 5º ano B · professora Paula/)).toBeTruthy()
+    expect(screen.getByText('Aberta')).toBeTruthy()
+    expect(screen.getByText('Até 16/03 · pode continuar em casa')).toBeTruthy()
+    expect(screen.getByText('Encerrada')).toBeTruthy()
+    expect(screen.getByText('Só leitura')).toBeTruthy()
+    await screen.findByText('O que o jogo precisa esquecer quando recomeça?')
+    // A conversa na ordem em que aconteceu: o aluno escreveu primeiro.
+    const bodies = screen
+      .getAllByText(/farol não apaga|jogo precisa esquecer/)
+      .map((node) => node.textContent)
+    expect(bodies[0]).toContain('farol não apaga')
+    // Nenhum campo para escrever: a família só lê.
+    expect(screen.queryByRole('textbox')).toBe(null)
+    await screen.findByText('Desligada pela escola')
+    expect(screen.getByRole('heading', { name: 'Se Theo sair da escola' })).toBeTruthy()
+  })
+
+  test('o "Feita antes" grava só a chave dele; a recusa volta atrás com a frase', async () => {
+    on('GET', `/api/familia/children/${child}/controls`, () => Response.json({ controls }))
+    on(
+      'PUT',
+      `/api/familia/children/${child}/controls`,
+      (body) => Response.json({ controls: { ...controls, ...body } }),
+      () => Response.json({ error: { code: 'FORBIDDEN' } }, { status: 403 }),
+    )
+    render(<SchoolAgreements profileId={child} name="Theo" />)
+    const toggle = (await screen.findByRole('switch')) as HTMLInputElement
+    expect(toggle.checked).toBe(false)
+    // Sem vaga lida, a escola não desliga nada.
+    expect(screen.getByText('Segue os limites da família')).toBeTruthy()
+    fireEvent.click(toggle)
+    await waitFor(() => expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true))
+    expect(sent.find((s) => s.key.startsWith('PUT'))?.body).toEqual({
+      shareJourneyCompletionsWithSchool: true,
+    })
+    await screen.findByText(/a escola vai saber das aulas da Jornada/)
+    fireEvent.click(screen.getByRole('switch'))
+    await screen.findByText('Não foi possível salvar agora. Tente de novo.')
+    expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true)
+  })
+
+  test('revisão: a vaga que não deu para ler não vira "a escola não desliga" nem "desligada pela escola"', async () => {
+    on('GET', `/api/familia/children/${child}/controls`, () =>
+      Response.json({
+        controls,
+        school: { aiChat: false, reason: 'indisponivel', seatUnavailable: true },
+      }),
+    )
+    render(<SchoolAgreements profileId={child} name="Theo" />)
+    await screen.findByText(/Não deu para conferir a regra da escola agora/)
+    expect(screen.getByText('Desligada até conferir')).toBeTruthy()
+    expect(screen.queryByText('Desligada pela escola') === null).toBe(true)
+    expect(screen.queryByText(/A escola não desliga a conversa agora/) === null).toBe(true)
+  })
+
+  test('o filtro do Progresso: Na escola não inventa número e leva à aba Escola', () => {
+    const opened: string[] = []
+    render(
+      <SchoolProgressFilter name="Theo" onOpenSchool={() => opened.push('escola')}>
+        <p>progresso de casa</p>
+      </SchoolProgressFilter>,
+    )
+    expect(screen.getByText('progresso de casa')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Na escola' }))
+    expect(screen.queryByText('progresso de casa')).toBe(null)
+    expect(screen.getByText(/ainda não entram nas habilidades de Theo/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Ver a aba Escola' }))
+    expect(opened).toEqual(['escola'])
+  })
+})
+
+describe('o Início da família só com a escola (F7)', () => {
+  test('a semana na escola, o que ele tem pela escola e o cartão comum, sem nada da escola nele', async () => {
+    on('GET', `/api/familia/children/${child}/escola/recados`, () =>
+      Response.json({ threads: [thread] }),
+    )
+    on('GET', '/api/familia/children-stats', () => Response.json({ children: [] }))
+    render(
+      <SchoolFamilySection
+        items={[{ id: child, name: 'Bruno Tavares', photoUrl: null, school }]}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'A semana de Bruno' })).toBeTruthy()
+    expect(screen.getByText('A Chave do Farol · aula 3: A luz do farol')).toBeTruthy()
+    await screen.findByText('"O que o jogo precisa esquecer quando recomeça?"')
+    expect(screen.getByRole('heading', { name: 'O que Bruno tem pela escola' })).toBeTruthy()
+    const card = screen.getByRole('heading', { name: 'Sistema Zero Família' }).closest('section')
+    if (!card) throw new Error('o cartão do Família não apareceu')
+    // O cartão comum não usa nada do que a escola sabe do aluno.
+    expect(card.textContent?.includes('Bruno')).toBe(false)
+    expect(card.textContent?.includes('Escola Ipê')).toBe(false)
+    expect(within(card).getByRole('link', { name: 'Conhecer' }).getAttribute('href')).toBe(
+      '/aprender',
+    )
+  })
+})

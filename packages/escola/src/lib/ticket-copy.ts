@@ -2,10 +2,10 @@
  * G10: os dois passos do bilhete da família, iguais no PDF (`server/print-pdf.ts`) e na prévia da
  * tela (`impressos-screen.tsx`). Puro.
  *
- * Revisão da A2: o Família ainda não tem o `/bilhete` (lote F). Até lá o bilhete sai sem QR e sem
- * endereço, e diz o caminho que existe: o app, a Conta e "Tenho um código". O caminho do QR
- * (`address`, o endereço do `/bilhete` sem o protocolo) só vale com a `FAMILIA_URL` explícita no
- * ambiente, que o F declara junto com o `/bilhete`.
+ * Lote F: o Família tem o `/bilhete` (ele lê o código depois de `#`, que não chega ao servidor). Com
+ * a `FAMILIA_URL` no ambiente (declarada no `escola`, entra na ativação), o bilhete leva o endereço
+ * (`address`, sem o protocolo) e o QR. Sem ela, sai sem QR e diz o caminho que também existe: o app,
+ * a Conta e "Tenho um código".
  *
  * `birthDateOf` completa "a data de nascimento": "de Bruno" no PDF, "do aluno" na prévia.
  */

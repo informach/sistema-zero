@@ -5,6 +5,7 @@ import { LearningStorageContextSchema } from '@sistemazero/core/learning-identit
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { learningStoragePrincipalKey } from '../../domain/learning/learning-storage-principal'
+import { lessonProjectViewerId } from '../../domain/learning/lesson-project-viewer'
 import type { AwardResult } from '../../domain/ports/gamification-repository.port'
 import type { LearningActivityRepository } from '../../domain/ports/learning-activity-repository.port'
 import type { LearningCertificateRepository } from '../../domain/ports/learning-certificate-repository.port'
@@ -177,6 +178,8 @@ export class LearnerProjectCheckService {
         audience: original.course.audience,
         learner: original.course.learner,
         privileged: original.privileged,
+        // C2b: o projeto Python do tablet da escola é guardado pela sessão do crachá.
+        lessonProjectViewerId: lessonProjectViewerId(original.context),
         authorizeLesson: async (signal) => {
           signal.throwIfAborted()
           const fresh = await authorize()

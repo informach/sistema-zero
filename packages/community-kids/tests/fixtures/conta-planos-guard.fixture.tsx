@@ -42,6 +42,10 @@ mock.module('@/server/members', () => ({
 }))
 mock.module('@/server/profiles', () => ({ listReadonly: record('listReadonly') }))
 mock.module('@/server/auth', () => ({ getMeReadonly: record('getMeReadonly') }))
+// Lote F: a vaga da escola de cada filho (a fonte Escola em "De onde vem o acesso").
+mock.module('@/server/child-school-seats', () => ({
+  readChildrenSchoolSeats: record('readChildrenSchoolSeats'),
+}))
 const nav = await import('next/navigation')
 mock.module('next/navigation', () => ({
   ...nav,

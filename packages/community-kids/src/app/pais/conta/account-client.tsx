@@ -68,7 +68,11 @@ export function AccountClient({
             <ParentSubscriptions />
             <PurchaseHistory />
           </ParentSection>
-          <IfSomethingChanges view={plans} childNames={childNames} />
+          <IfSomethingChanges
+            view={plans}
+            childNames={childNames}
+            withSchool={(kids ?? []).some((child) => child.school)}
+          />
         </div>
         <aside className="flex flex-col gap-6">
           <AccountData me={me} />

@@ -79,9 +79,9 @@ export function parsePrintRequest(raw: unknown): PrintRequest | null {
 }
 
 /**
- * A base do Família no QR do bilhete (env `FAMILIA_URL`). Revisão da A2: a variável não está
- * declarada no Railway até o `/bilhete` do Família (lote F); torta ou ausente, o bilhete sai sem QR
- * e diz o caminho da Conta no app (`lib/ticket-copy.ts`).
+ * A base do Família no QR do bilhete (env `FAMILIA_URL`, a URL pública do Família, que tem o
+ * `/bilhete` desde o lote F). Declarada no `escola` em `.railway/variables.ts`, entra na ativação;
+ * torta ou ausente, o bilhete sai sem QR e diz o caminho da Conta no app (`lib/ticket-copy.ts`).
  */
 export function familiaUrl(): string | null {
   const raw = process.env.FAMILIA_URL?.trim()

@@ -14,6 +14,7 @@ import { PageBody, SectionHeader } from '@/components/community/page'
 import { ChildLaterNotice } from '@/components/familia/home/child-later-notice'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
 import { SavedShelf } from '@/components/familia/home/saved-shelf'
+import { SchoolOnlyHome } from '@/components/familia/school/school-only-home'
 import { greetingFor } from '@/lib/course-levels'
 import { nextLessonOf } from '@/lib/course-outline'
 import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
@@ -28,6 +29,7 @@ import {
 } from '@/server/members'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
+import { readChildrenSchoolsReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 
@@ -91,6 +93,20 @@ export default async function HomePage() {
 
   const firstName = user?.firstName?.trim()
   const greeting = `${greetingFor(new Date())}${firstName ? `, ${firstName}` : ''}`
+
+  // Lote F (F7): a família que só tem o acesso da escola (filho com matrícula ativa, nenhum curso e
+  // nenhum plano da família) vê o Início da escola. Plano que não deu para ler não vira "sem plano".
+  if (children.length > 0 && myCourses.length === 0) {
+    const schools = await readChildrenSchoolsReadonly(children.map((child) => child.id))
+    const items = children.flatMap((child) => {
+      const school = schools[child.id]
+      return school?.enrollments.length ? [{ ...child, school }] : []
+    })
+    if (items.length > 0) {
+      const plan = await shell.familyPlans.readFamilyPlan().catch(() => ({ state: 'unknown' }))
+      if (plan.state === 'none') return <SchoolOnlyHome greeting={greeting} items={items} />
+    }
+  }
 
   return (
     <>

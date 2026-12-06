@@ -819,6 +819,71 @@ describe('os recados por atividade (E4, P8 e K4)', () => {
     )
   })
 
+  test('lote F: a escola do filho para a família, conferida no auth, sem o rascunho nem os colegas', async () => {
+    const { service, gateway, world, quinto } = montar()
+    const { activity: aberta } = await service.create(
+      A,
+      {
+        classId: quinto,
+        content: jornada,
+        dueOn: '2027-03-16',
+        mayContinueAtHome: true,
+        open: true,
+      },
+      paula,
+    )
+    const { activity: encerrada } = await service.create(
+      A,
+      { classId: quinto, content: biblioteca, open: true },
+      paula,
+    )
+    await service.close(A, encerrada.id, paula)
+    // O rascunho e a atividade de outra turma não aparecem para a família.
+    await service.create(A, { classId: quinto, content: jornada }, paula)
+    const sexto = world.state.classes.find((c) => c.name === '6º A')?.id ?? ''
+    await service.create(A, { classId: sexto, content: jornada, open: true }, paula)
+    // A escola B, com outro perfil: nunca aparece na leitura do perfil 1.
+    world.addSchool(B)
+    const turmaB = world.addClass(B, { name: '5º B' }, [SERGIO])
+    world.addStudent(B, turmaB, 'Outro aluno', { profileId: perfil(7) })
+
+    gateway.owners.set(perfil(1), FAMILIA)
+    const escola = await service.familySchool(FAMILIA, perfil(1))
+    expect(escola.enrollments).toHaveLength(1)
+    expect(escola.enrollments[0]).toMatchObject({
+      institutionName: world.state.institutions.get(A)?.name,
+      className: '5º A',
+      grade: 'ef5',
+      teacherNames: ['Paula'],
+    })
+    expect(escola.enrollments[0]?.activities).toEqual([
+      expect.objectContaining({
+        activityId: aberta.id,
+        title: 'A luz do farol',
+        parentTitle: 'A Chave do Farol',
+        kind: 'jornada_aula',
+        number: 3,
+        status: 'ativa',
+        dueOn: '2027-03-16',
+        mayContinueAtHome: true,
+        endedAt: null,
+      }),
+      expect.objectContaining({ activityId: encerrada.id, status: 'encerrada' }),
+    ])
+    // Perfil de outra família, matrícula encerrada ou o auth fora: nada da escola.
+    expect(await falha(() => service.familySchool(FAMILIA, perfil(7)))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    gateway.owners.set(perfil(4), FAMILIA)
+    const theo = world.state.enrollments.find((e) => e.profileId === perfil(4))
+    if (theo) world.setEnrollment(theo.enrollmentId, { status: 'encerrada' })
+    expect((await service.familySchool(FAMILIA, perfil(4))).enrollments).toEqual([])
+    gateway.down = true
+    expect(await falha(() => service.familySchool(FAMILIA, perfil(1)))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+  })
+
   test('revisão: o teto das atividades do aluno vale depois do filtro de quem recebeu', async () => {
     const { service, quinto, bia } = montar()
     // A mais velha vai para a turma toda (a Ana recebe); as 50 mais novas, só para a Bia.
@@ -834,6 +899,63 @@ describe('os recados por atividade (E4, P8 e K4)', () => {
         paula,
       )
     expect((await service.studentActivities(A, perfil(1))).map((a) => a.id)).toEqual([daAna.id])
+  })
+
+  test('revisão do lote F: quem acompanha o perfil lê com read_progress e corrige com organize_activities, pela guarda de agora no Auth', async () => {
+    const { service, gateway, clock, quinto } = montar()
+    gateway.guardianNow = () => clock.now
+    await service.create(A, { classId: quinto, content: jornada, open: true }, paula)
+    const AVO = pessoa(9)
+    const SESSAO = '55555555-5555-4555-8555-555555555555'
+    const guarda = `${AVO}:${SESSAO}:${perfil(1)}`
+    const perguntas = () => gateway.calls.filter((c) => c.startsWith('guardian:'))
+    // A dona continua como antes: o Auth confirma a dona e a guarda nem é perguntada.
+    gateway.owners.set(perfil(1), FAMILIA)
+    expect((await service.familySchool(FAMILIA, perfil(1), SESSAO)).enrollments).toHaveLength(1)
+    expect(perguntas()).toEqual([])
+    // Quem acompanha, com read_progress na guarda de agora: lê a escola e os recados.
+    gateway.guardians.set(guarda, ['read_progress'])
+    expect((await service.familySchool(AVO, perfil(1), SESSAO)).enrollments).toHaveLength(1)
+    expect(Array.isArray(await service.familyThreads(AVO, perfil(1), SESSAO))).toBe(true)
+    expect(perguntas()).toEqual(['guardian:read_progress', 'guardian:read_progress'])
+    // A correção pede organize_activities (a mesma permissão que o Auth confere no resgate).
+    expect(
+      await falha(() =>
+        service.assertFamilyChild(AVO, perfil(1), {
+          permission: 'organize_activities',
+          guardianSessionId: SESSAO,
+        }),
+      ),
+    ).toBeInstanceOf(SchoolNotFoundError)
+    gateway.guardians.set(guarda, ['organize_activities'])
+    await service.assertFamilyChild(AVO, perfil(1), {
+      permission: 'organize_activities',
+      guardianSessionId: SESSAO,
+    })
+    // Sem read_progress, sem a sessão de responsável (suporte, por exemplo) ou ex-responsável: 404.
+    expect(await falha(() => service.familySchool(AVO, perfil(1), SESSAO))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    gateway.guardians.set(guarda, ['read_progress'])
+    expect(await falha(() => service.familySchool(AVO, perfil(1)))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    gateway.guardians.delete(guarda)
+    expect(await falha(() => service.familyThreads(AVO, perfil(1), SESSAO))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    // A resposta do Auth de outra sessão, vencida ou fora da forma: indisponível, nunca liberada.
+    gateway.guardians.set(guarda, ['read_progress'])
+    for (const answer of [
+      (body: Record<string, unknown>) => ({ ...body, actor: { userId: AVO, sessionId: FAMILIA } }),
+      (body: Record<string, unknown>) => ({ ...body, validUntil: clock.now.toISOString() }),
+      () => ({ allowed: true }),
+    ]) {
+      gateway.guardianAnswer = answer
+      expect(await falha(() => service.familySchool(AVO, perfil(1), SESSAO))).toBeInstanceOf(
+        UpstreamUnavailableError,
+      )
+    }
   })
 })
 

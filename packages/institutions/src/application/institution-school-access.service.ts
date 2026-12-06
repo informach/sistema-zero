@@ -178,6 +178,38 @@ export class InstitutionSchoolAccessService {
     return mine.length > 0 && (await this.applyLinks(institutionId, mine)) > 0
   }
 
+  /**
+   * Lote F: depois do resgate do bilhete (a família ligou o perfil que já tinha), as matrículas de
+   * todas as escolas passam a apontar o perfil que o Auth diz ser o de agora, e as vagas acompanham
+   * (E6). Quem chama confere antes que o perfil é da família. Devolve quantas matrículas mudaram;
+   * repetir não muda nada. O Auth fora sobe como indisponível (a tela diz que a escola atualiza
+   * depois), nunca como "nada mudou".
+   */
+  async syncProfileLinks(profileId: string): Promise<number> {
+    const id = profileId.toLowerCase()
+    const result = await this.deps.gateway.resolveSchoolProfiles({ profileId: id })
+    const links = (result.body as { links?: unknown } | null)?.links
+    if (!isSuccess(result) || !Array.isArray(links)) {
+      this.deps.logger.warn('institutions.school_access.family_sync_failed', {
+        status: result.status,
+      })
+      throw new UpstreamUnavailableError()
+    }
+    const byInstitution = new Map<string, SchoolProfileLink[]>()
+    for (const link of links.filter(isLink)) {
+      if (link.profileId.toLowerCase() !== id) continue
+      const institutionId = link.institutionId.toLowerCase()
+      byInstitution.set(institutionId, [
+        ...(byInstitution.get(institutionId) ?? []),
+        { ...link, institutionId, profileId: id },
+      ])
+    }
+    let changed = 0
+    for (const [institutionId, mine] of byInstitution)
+      changed += await this.applyLinks(institutionId, mine)
+    return changed
+  }
+
   /** Grava o perfil nas matrículas e, com o E6, acerta as vagas no Members (de antes e de agora). */
   private applyLinks(institutionId: string, links: readonly SchoolProfileLink[]): Promise<number> {
     const work = () => this.deps.links.apply(links)

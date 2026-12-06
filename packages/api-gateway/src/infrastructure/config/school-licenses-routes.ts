@@ -19,9 +19,8 @@ export const SCHOOL_LICENSES_CONSUMER_ROUTE_IDS = [
  * - As internas das vagas e das licenças no Members (`PUT /members/internal/school-access/*`): HMAC
  *   só do consumidor `institutions`, com o token interno do Members. O Members repete a conferência
  *   do consumidor e recusa o resto.
- * - A aula da Jornada no tablet da escola (`/members/school-student/lessons/:lessonId`, a posição do
- *   vídeo e a conclusão): JWT da sessão do crachá. O `kidsMayAccess` abre estas três para ela (e só
- *   para ela); o Members confere a vaga da escola da sessão a cada pedido.
+ * - C2: as três rotas da aula do E6 (`/members/school-student/lessons/...`) saíram. A aula do tablet
+ *   usa as rotas nativas de sempre, que o `kidsMayAccess` abre ao crachá caminho por caminho.
  * - Lote K: a tentativa da escola na atividade da biblioteca no tablet
  *   (`POST /members/school-student/activities/:activityId/attempt`), também só da sessão do crachá.
  *   O Members confirma quem recebeu no serviço das escolas (a rota interna
@@ -69,28 +68,6 @@ export function schoolLicensesGatewayRoutes(membersTransforms: Route['transforms
       methods: ['PUT'],
       pathPattern: '/members/internal/school-access/staff',
       maxBodyBytes: 2 * 1024,
-    },
-    {
-      ...tablet,
-      id: 'members-school-student-lesson',
-      methods: ['GET'],
-      pathPattern: '/members/school-student/lessons/:lessonId',
-    },
-    {
-      ...tablet,
-      id: 'members-school-student-lesson-position',
-      methods: ['PUT'],
-      pathPattern: '/members/school-student/lessons/:lessonId/position',
-      maxBodyBytes: 1024,
-      rateLimit: { max: 240, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      ...tablet,
-      id: 'members-school-student-lesson-complete',
-      methods: ['POST'],
-      pathPattern: '/members/school-student/lessons/:lessonId/complete',
-      maxBodyBytes: 1024,
-      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
     {
       ...tablet,

@@ -206,7 +206,7 @@ export class DrizzleLearningSubmissionDeliveryRepository
           await assertCanonicalConversationSource(tx)
           const previous = await readDeliveryReceipt(tx, context, command, kind)
           if (previous) return previous
-          await assertLearningSubmissionSource(tx, identity(context), { ...command, kind })
+          await assertLearningSubmissionSource(tx, context, { ...command, kind })
           const receipt = await saveLearningSubmissionInTransaction(
               tx,
               owner,

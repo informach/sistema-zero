@@ -105,12 +105,62 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    derivados da fonte e confirmar com uma fonte atual nova após o trabalho de arquivos.
    Não reutilizar recibo de ferramenta livre, ator de pai ou permissão de outra operação.
    Ligar leitura e escrita nos três clientes de rascunho de aula e na entrega de galeria/Pinta.
+   - **C1 (frente Escola, 05/12):** fechado o caminho dos rascunhos da aula do crachá. Serviço
+     `SchoolLessonCreationsService` com admissão explícita antes da reserva e leituras sem
+     materializar; transporte privado `POST /members/internal/school-student/lesson-creations/`
+     (HMAC do member-shell, 18 rotas exatas na borda); BFF do Kids
+     `/api/escola/aulas/:lessonId/rascunhos/...` com tíquete, assinatura derivada da fonte, byte
+     proof e confirmação com fonte nova; cliente `createSchoolLessonDraftCloud` dos três blocos.
+     Corrigidos dois defeitos do escritor preparado (FOR UPDATE OF qualificado e `Date` cru).
+     Prova SQL real em `members/tests/db/school-lesson-creations.test.ts`. Detalhes e limites na
+     seção C1 de `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item:** a entrega de galeria/Pinta do crachá (vai com as entregas do
+     C2) e o player do tablet montar o cliente (C2). As partes do Estúdio já guardadas dependem do
+     gzip declarado pelo aparelho (limite registrado no C1).
+   - **C2 (05/12):** o player do tablet monta o cliente dos rascunhos. A entrega do desenho do Pinta
+     e a entrega pela galeria do crachá **continuam em aberto** (a entrega privada só aceita ator de
+     conta; a fonte escolar tem de ser o objeto canônico do C1). Ver o limite na seção C2.
+   - **C2b (05/12):** a entrega do desenho do Pinta do crachá fechou, do objeto canônico do C1 (ver
+     o item 2). A entrega pela galeria **continua fechada** ao crachá, com recusa explícita.
 2. **Completar a entrada e o player do crachá.** Auth já dispõe de tablet/crachá/entrada/
    renovação/saída. Faltam cookies HttpOnly, renovação específica da sessão escolar, BFF,
    isolamento da navegação e uso do player comum com sua autoridade real. Sessão escolar não
    possui refresh token de conta nem pai fictício. Ligar a admissão explicitamente antes da
    primeira escrita; não materializar o perfil por um GET. Abrir apenas os caminhos exatos no
    Gateway depois que todas as dependências funcionarem.
+   - **K (frente Escola):** a entrada, os cookies HttpOnly, a renovação da sessão escolar, o BFF do
+     tablet e o isolamento da navegação já estavam prontos.
+   - **C2 (frente Escola, 05/12):** fechado o player comum com a autoridade real. A admissão
+     explícita (`SchoolLearningAdmissionService`) vem antes de toda escrita do crachá no
+     `LearningExecutionService`; leituras nunca admitem. `GET /members/courses/:slug` despacha o
+     crachá para `schoolDetail` (slug ou id da atividade). A borda abre ao crachá só os caminhos
+     nativos provados, caminho por caminho; o BFF `/api/escola/membros/*` (member-shell
+     `routes/school-learning.ts`) leva só esses caminhos, com a sessão e a prova da página; o
+     documento do tablet declara o BFF (`sz-lesson-api`) e o player comum fala com ele, com os
+     rascunhos do C1. Saíram as três rotas da aula do E6, o gravador antigo
+     (`DrizzleSchoolStudentLessonFacts`), `SCHOOL_LESSON_GATED` e a vista de leitura do K3. Prova
+     SQL real em `members/tests/db/school-lesson-player.test.ts`. Detalhes e limites na seção C2
+     de `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C2):** entrega do desenho do Pinta e pela galeria;
+     ambiente Python, aquecimento e análise da linguagem (necessários para a prova Python do C5);
+     certificado, mural, ajuda da aula, ação na plataforma e downloads continuam fechados ao crachá.
+     Os gravadores canônicos dão XP, moedas e conquistas ao perfil da escola (origem
+     institucional); alinhar as telas do Família que dizem o contrário (C3).
+   - **C2b (frente Escola, 05/12):** fechados o Python e a entrega do desenho do Pinta do crachá.
+     O ambiente Python (`studio-runtime`), o aquecimento (`project-check/warm`) e a análise da
+     linguagem abriram na borda e no BFF, caminho por caminho; a decisão sai do Members presa ao
+     perfil e à sessão, e a página recebe só a sessão (`school_tablet_session_v1`). O projeto da aula
+     no tablet é guardado pela sessão do crachá (`lessonProjectViewerId`). A entrega do Pinta vai
+     pelo transporte privado `POST /members/internal/school-student/lesson-deliveries/pinta/...`,
+     só do objeto canônico confirmado do C1, com a admissão antes da cópia e o gravador canônico.
+     A régua `schoolTabletCompletion` não fecha mais por Python nem pelo Pinta da aula. Prova SQL
+     real em `members/tests/db/school-lesson-c2b.test.ts`. Detalhes e limites na seção C2b de
+     `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C2b):** a entrega pela galeria (o formato da galeria
+     não tem o corte para o objeto canônico da aula); certificado, mural e qualquer publicação,
+     ajuda da aula, ação na plataforma e downloads seguem fechados ao crachá, com recusa explícita
+     na publicação e na galeria. O C5 faz a prova JS e Python ponta a ponta; a prova de navegador
+     do clique "Enviar" do Pinta no tablet não entrou no C2b.
 3. **Concluir admissão após o resgate e consumidores do S01.** O resgate deve manter perfil,
    nascimento, origem, geração dos arquivos e progresso, sem herdar assinatura de conta cheia.
    A origem comercial por perfil, a escolha idempotente de vaga e provas de capacidade já
@@ -129,6 +179,8 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    tablet, licença/sessão vencida, origem divergente, concorrência e regressões Família/adulto.
    Só então retirar as contenções e o gravador E6 antigo. Não anunciar a preparação como
    funcionalidade já disponível às crianças.
+   - **C2:** o gravador E6 antigo já saiu (não há mais o que retirar dele no C5). As contenções que
+     ficam estão nos limites do C2.
 
 ## Onde continuar
 

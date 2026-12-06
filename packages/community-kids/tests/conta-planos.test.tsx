@@ -374,6 +374,55 @@ describe('lote 15: "Se algo mudar"', () => {
   })
 })
 
+describe('lote F: a fonte Escola, por filho, e o "Se algo mudar" com a escola', () => {
+  test('o selo Escola só no filho com a vaga; as duas fontes somam; sem leitura, nada da escola', () => {
+    render(
+      <ChildrenAccess
+        view={options()}
+        items={[
+          { id: 'p1', name: 'Theo', school: true },
+          { id: 'p2', name: 'Sofia', school: false },
+          { id: 'p3', name: 'Lia' },
+        ]}
+        maxProfiles={3}
+      />,
+    )
+    const cards = screen.getAllByRole('listitem')
+    expect(cards[0]?.textContent).toContain('Escola')
+    expect(cards[0]?.textContent).toContain(
+      'A escola paga a vaga de Theo nas atividades da escola.',
+    )
+    // A vaga é do perfil, não da conta: a Sofia (sem vaga) e a Lia (sem leitura) ficam sem a linha.
+    expect(cards[1]?.textContent?.includes('A escola paga')).toBe(false)
+    expect(cards[2]?.textContent?.includes('A escola paga')).toBe(false)
+    expect(page()).toContain(
+      'As duas fontes somam, sem cobrar duas vezes nem duplicar o que o filho fez.',
+    )
+    cleanup()
+    render(
+      <ChildrenAccess
+        view={options({ current: { state: 'none' } })}
+        items={[{ id: 'p1', name: 'Bruno', school: true }]}
+        maxProfiles={2}
+      />,
+    )
+    expect(page()).toContain('A escola paga a vaga de Bruno nas atividades da escola.')
+    expect(page().includes('As duas fontes somam')).toBe(false)
+  })
+
+  test('"Se algo mudar" ganha a escola só quando algum filho tem vaga', () => {
+    render(<IfSomethingChanges view={options()} childNames={['Theo']} withSchool />)
+    expect(page()).toContain('Se a escola deixar de pagar, a sua assinatura continua igual.')
+    expect(page()).toContain(
+      'Se a assinatura terminar, os filhos continuam com as atividades da escola na escola.',
+    )
+    expect(page()).toContain('A escola nunca cobra nada da família.')
+    cleanup()
+    render(<IfSomethingChanges view={options()} childNames={['Theo']} />)
+    expect(page().includes('A escola nunca cobra')).toBe(false)
+  })
+})
+
 describe('lote 15: "Seus dados"', () => {
   test('"Alterar" grava nome, sobrenome e celular pelo PATCH de sempre', async () => {
     render(

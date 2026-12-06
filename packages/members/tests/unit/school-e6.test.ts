@@ -15,7 +15,7 @@ import {
   hideFactsBeforeAssignment,
   type LessonEvidenceFacts,
 } from '../../src/domain/lesson-sets/lesson-evidence'
-import { schoolLessonGated } from '../../src/domain/school-access/school-lesson'
+import { schoolTabletCompletion } from '../../src/domain/school-access/school-lesson'
 import {
   schoolContractWindow,
   schoolSourceCapacity,
@@ -70,17 +70,59 @@ describe('as réguas puras do E6', () => {
     )
   })
 
-  test('a aula travada no tablet: blocos que só a conta guarda ou parte com critério', () => {
-    const block = (kind: string) => ({ content: { kind } }) as never
-    expect(schoolLessonGated({ blocks: [block('video'), block('text')] }, [])).toBe(false)
-    expect(schoolLessonGated({ blocks: [block('quiz')] }, [])).toBe(true)
-    expect(schoolLessonGated({ blocks: [block('studio')] }, [])).toBe(true)
+  test('C2: a aula conclui no tablet pela regra real; fora ficam só os caminhos que o crachá não alcança', () => {
+    const block = (kind: string, extra: Record<string, unknown> = {}) =>
+      ({ content: { kind, ...extra } }) as never
+    // Quiz, Estúdio, Molda e parte com critério de blocos ou objetivos: a regra real decide.
     expect(
-      schoolLessonGated({ blocks: [block('video')] }, [{ completion: { blockIds: ['v'] } }]),
+      schoolTabletCompletion(
+        { blocks: [block('video'), block('quiz'), block('studio'), block('molda')] },
+        [{ completion: { blockIds: ['v'] } }],
+      ),
+    ).toBe(true)
+    // O certificado, o "em breve" e a entrega pela galeria não abrem ao crachá.
+    for (const closed of [
+      block('certificate'),
+      block('coming_soon'),
+      block('studio', { gallery: { tool: 'studio' } }),
+      block('pinta', { gallery: { minItems: 1, maxItems: 2 } }),
+    ])
+      expect(schoolTabletCompletion({ blocks: [block('video'), closed] }, [])).toBe(false)
+    // C2b: o desenho do Pinta entregue na aula e o projeto Python do Estúdio concluem no tablet.
+    for (const open of [
+      block('pinta'),
+      block('pinta', { purpose: 'experiment' }),
+      block('studio', { initialProject: { programmingLanguage: 'python' } }),
+    ])
+      expect(schoolTabletCompletion({ blocks: [block('video'), open] }, [])).toBe(true)
+    // A galeria só fecha quando é entrega obrigatória: experimento ou fora do critério das partes
+    // não fecha; listada no critério de uma parte, fecha.
+    const gallery = (purpose?: string) =>
+      ({
+        id: 'g',
+        content: { kind: 'pinta', gallery: { minItems: 1, maxItems: 1 }, purpose },
+      }) as never
+    expect(schoolTabletCompletion({ blocks: [gallery('experiment')] }, [])).toBe(true)
+    expect(
+      schoolTabletCompletion({ blocks: [gallery()] }, [{ completion: { blockIds: ['v'] } }]),
     ).toBe(true)
     expect(
-      schoolLessonGated({ blocks: [block('video')] }, [{ completion: { blockIds: [] } }]),
+      schoolTabletCompletion({ blocks: [gallery()] }, [{ completion: { blockIds: ['g'] } }]),
     ).toBe(false)
+    // A ação na plataforma e o material para baixar também não.
+    expect(
+      schoolTabletCompletion({ blocks: [block('video')] }, [
+        { completion: { platformAction: 'change-theme' } },
+      ]),
+    ).toBe(false)
+    expect(
+      schoolTabletCompletion({ blocks: [block('video')] }, [
+        { completion: { materialItems: [{ blockId: 'm', itemIds: ['a'] }] } },
+      ]),
+    ).toBe(false)
+    expect(schoolTabletCompletion({ blocks: [block('video')] }, [{ intent: 'material' }])).toBe(
+      false,
+    )
   })
 
   test('"Feita antes": sem a família deixar, some o que o aluno fez antes de receber', () => {
@@ -363,6 +405,26 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
     expect(await zappy(true, 'none').control(PERFIL)).toBeNull()
   })
 
+  test('lote F: a vaga para os pais vem da concessão do perfil, com a regra do Zappy junto', async () => {
+    const calls = { n: 0 }
+    expect(await zappy(false, null, calls).parentView(PERFIL)).toBeNull()
+    expect(calls.n).toBe(0)
+    expect(await zappy(true, status('ef4', 'desligado', false)).parentView(PERFIL)).toEqual({
+      aiChat: false,
+      reason: 'ano',
+    })
+    expect(await zappy(true, status('em2', 'livre', true)).parentView(PERFIL)).toEqual({
+      aiChat: true,
+      reason: null,
+    })
+    // A vaga existe, mas o perfil saiu da turma: a escola não desliga nada.
+    expect(await zappy(true, 'none').parentView(PERFIL)).toEqual({ aiChat: true, reason: null })
+    expect(await zappy(true, null).parentView(PERFIL)).toEqual({
+      aiChat: false,
+      reason: 'indisponivel',
+    })
+  })
+
   test('a leitura fica 15 s no processo (a falha não fica presa)', async () => {
     const calls = { n: 0 }
     const service = zappy(true, status('ef7', 'em_aula', true), calls)
@@ -457,21 +519,8 @@ describe('as guardas das rotas novas do Members', () => {
     ).toBe(400)
   })
 
-  test('a aula no tablet: só a sessão do crachá, com a escola da claim', async () => {
-    const reads: unknown[] = []
-    const routes = app(
-      schoolStudentRoutes({
-        internalToken: TOKEN,
-        lessons: {
-          read: async (student: unknown) => {
-            reads.push(student)
-            return { ok: true }
-          },
-          savePosition: async () => ({ ok: true }),
-          complete: async () => ({ ok: true }),
-        } as never,
-      }),
-    )
+  test('C2: as três rotas da aula do E6 saíram; a tentativa da biblioteca continua só do crachá', async () => {
+    const routes = app(schoolStudentRoutes({ internalToken: TOKEN }))
     const school = {
       'x-internal-token': TOKEN,
       'x-auth-user-id': PERFIL,
@@ -480,17 +529,34 @@ describe('as guardas das rotas novas do Members', () => {
       'x-auth-kids-session-id': CONTRATO,
       'x-auth-kids-institution-id': ESCOLA,
     }
-    const get = (headers: Record<string, string>) =>
-      routes.handle(new Request(`http://local/members/school-student/lessons/${AULA}`, { headers }))
-    expect((await get(school)).status).toBe(200)
-    expect(reads).toEqual([{ profileId: PERFIL, institutionId: ESCOLA }])
-    // A criança da família (sessão de estudo), o responsável e a sessão sem a escola: recusados.
-    expect((await get({ ...school, 'x-auth-kids-context': 'student' })).status).toBe(403)
-    expect((await get({ ...school, 'x-auth-kids-context': 'parent' })).status).toBe(403)
+    for (const [method, suffix] of [
+      ['GET', ''],
+      ['PUT', '/position'],
+      ['POST', '/complete'],
+    ] as const)
+      expect(
+        (
+          await routes.handle(
+            new Request(`http://local/members/school-student/lessons/${AULA}${suffix}`, {
+              method,
+              headers: school,
+            }),
+          )
+        ).status,
+      ).toBe(404)
+    const attempt = (headers: Record<string, string>) =>
+      routes.handle(
+        new Request(`http://local/members/school-student/activities/${AULA}/attempt`, {
+          method: 'POST',
+          headers,
+        }),
+      )
+    // Sem o serviço montado: 424 para o crachá; a criança da família e o responsável, recusados.
+    expect((await attempt(school)).status).toBe(424)
+    expect((await attempt({ ...school, 'x-auth-kids-context': 'student' })).status).toBe(403)
+    expect((await attempt({ ...school, 'x-auth-kids-context': 'parent' })).status).toBe(403)
     const { 'x-auth-kids-institution-id': _drop, ...noInstitution } = school
-    expect((await get(noInstitution)).status).toBe(401)
-    expect((await get({ ...school, 'x-auth-account-id': PERFIL })).status).toBe(403)
-    expect((await get({ ...school, 'x-auth-impersonator-id': PERFIL })).status).toBe(403)
-    expect(reads).toHaveLength(1)
+    expect((await attempt(noInstitution)).status).toBe(401)
+    expect((await attempt({ ...school, 'x-auth-account-id': PERFIL })).status).toBe(403)
   })
 })

@@ -163,6 +163,8 @@ describe('Instituições no gateway', () => {
         'members-internal-school-access-contract',
         'members-internal-school-access-seats',
         'members-internal-school-access-staff',
+        // Revisão do lote F: a guarda de agora de quem acompanha o perfil.
+        'auth-internal-guardian-authorization',
       ],
     })
     // Toda rota da lista existe (as daqui e o envio do Messaging da config real). E1: o consumidor
@@ -1581,6 +1583,41 @@ describe('Instituições no gateway', () => {
     expect(familia?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
     expect(familia?.authorize).toEqual({ statuses: ['active'] })
     expect(familia?.audit).toBeUndefined()
+    // Lote F: a escola do filho (só leitura) e a correção depois do bilhete (com trilha).
+    const escolaDoFilho = registry.resolve(
+      'GET',
+      `/institutions/family/children/${MATRICULA}/school`,
+      'v1',
+    )?.route
+    expect(escolaDoFilho?.id).toBe('institutions-family-school')
+    expect(escolaDoFilho?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+    expect(escolaDoFilho?.authorize).toEqual({ statuses: ['active'] })
+    expect(escolaDoFilho?.audit).toBeUndefined()
+    const correcao = registry.resolve(
+      'POST',
+      `/institutions/family/children/${MATRICULA}/school-sync`,
+      'v1',
+    )?.route
+    expect(correcao?.id).toBe('institutions-family-school-sync')
+    expect(correcao?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+    expect(correcao?.authorize).toEqual({ statuses: ['active'] })
+    expect(correcao?.audit).toEqual({})
+    expect(correcao?.maxBodyBytes).toBe(1024)
+    // Revisão do lote F: a guarda de quem acompanha o perfil no auth, só pelo HMAC do institutions,
+    // com o token interno do auth (a rota do auth recusa qualquer `x-auth-*`).
+    const guarda = registry.resolve('POST', '/auth/internal/guardian-authorization', 'v1')?.route
+    expect(guarda?.id).toBe('auth-internal-guardian-authorization')
+    expect(guarda?.service).toBe('auth')
+    expect(guarda?.auth).toEqual({
+      required: true,
+      mode: 'any',
+      strategies: ['hmac'],
+      allowedConsumers: ['institutions'],
+    })
+    expect(guarda?.transforms).toEqual(authTransforms)
+    expect(guarda?.maxBodyBytes).toBe(4 * 1024)
+    expect(guarda?.rateLimit).toMatchObject({ max: 300, by: 'principal' })
+    expect(registry.resolve('GET', '/auth/internal/guardian-authorization', 'v1')).toBeUndefined()
     // As leituras do members: só o HMAC do institutions, com o token do members.
     for (const [caminho, id, corpo] of [
       ['/members/internal/school-content/resolve', 'members-internal-school-content-resolve', 4096],
@@ -1611,6 +1648,9 @@ describe('Instituições no gateway', () => {
       ['DELETE', `${espaco}/sessions/${AULA_EM_SALA}`],
       ['GET', `${espaco}/sessions/${AULA_EM_SALA}`],
       ['POST', `/institutions/family/children/${MATRICULA}/school-messages`],
+      ['POST', `/institutions/family/children/${MATRICULA}/school`],
+      ['DELETE', `/institutions/family/children/${MATRICULA}/school`],
+      ['GET', `/institutions/family/children/${MATRICULA}/school-sync`],
       ['GET', '/institutions/internal/class-sessions/status'],
       ['GET', '/members/internal/school-content/resolve'],
     ] as const)
@@ -1635,6 +1675,9 @@ describe('Instituições no gateway', () => {
       ['POST', `${espaco}/activities/${TAREFA}/threads/${INSCRICAO}/messages`],
       ['POST', `${espaco}/classes/${TAREFA}/session`],
       ['GET', `/institutions/family/children/${INSCRICAO}/school-messages`],
+      ['GET', `/institutions/family/children/${INSCRICAO}/school`],
+      ['POST', `/institutions/family/children/${INSCRICAO}/school-sync`],
+      ['POST', '/auth/internal/guardian-authorization'],
       ['POST', '/institutions/internal/class-sessions/status'],
       ['POST', '/members/internal/school-content/resolve'],
       ['POST', '/members/internal/school-content/attempts'],

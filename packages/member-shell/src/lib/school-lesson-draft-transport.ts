@@ -1,0 +1,726 @@
+import { CREATION_LIMITS, canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
+import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
+import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
+import type { CloudPart, FetchLike } from './creations-cloud'
+import { createMemorySyncedMarks, type SyncedMarks } from './creations-sync'
+import {
+  createLessonDraftCoordinator,
+  LESSON_DRAFT_OUTDATED,
+  LESSON_MOLDA_FORMAT_VERSION,
+  type LessonDraftChannel,
+  type LessonDraftConflictOutcome,
+  LessonDraftOutdatedError,
+  type LessonDraftRemote,
+  type LessonDraftState,
+  type LessonDraftUpload,
+} from './lesson-draft-cloud'
+import type { KidsLessonDraftCloud } from './lesson-draft-transport'
+import { buildStudioCloudSnapshot, type StudioProjectLike } from './studio-cloud'
+
+/**
+ * C1 (Sistema Zero Escola): o rascunho do Estúdio, do Pinta e do Molda dentro da aula no TABLET da
+ * escola. Implementa o mesmo contrato `LessonDraftCloud` dos blocos, mas fala com o BFF do crachá
+ * (`/api/escola/aulas/:lessonId/rascunhos/:tool/:blockId`), que confere tudo e usa o escritor
+ * canônico do perfil da escola. A família que assumir o perfil reabre os mesmos arquivos.
+ *
+ * - Toda chamada leva `x-sz-session` (a sessão do crachá desta página): a página do colega
+ *   anterior recebe 409 e não lê nem grava nada do aluno de agora.
+ * - Cada subida: gzip do documento (e das partes do Estúdio), SHA-256 dos bytes, reserva (o
+ *   Members admite o perfil antes da primeira), PUT direto no armazenamento com tamanho e hash
+ *   assinados, confirmação com o pedido inteiro de novo (o BFF lê os bytes antes).
+ * - Conflito (`CREATION_STALE_BASE`): a regra de sempre do bloco (a versão da conta vira a
+ *   "outra", ou é adotada); a daqui sobe por cima com a base certa.
+ * - Falha de rede espera e tenta de novo; recusa do servidor vira o estado do bloco, sem laço.
+ */
+
+type Ferramenta = 'studio' | 'pinta' | 'molda'
+const TOOL = { studio: 'lesson-studio', pinta: 'lesson-pinta', molda: 'lesson-molda' } as const
+const IDLE_MS: Readonly<Record<Ferramenta, number>> = { studio: 2000, pinta: 1500, molda: 1500 }
+const RETRY_MS = [2000, 5000, 15000] as const
+/** Base vencida: no máximo 2 novas subidas por salvamento, cada uma sobre a revisão da conta. */
+const MAX_CONFLICT_RETRIES = 2
+/** Só estas recusas são da sessão do crachá; outro 401 (borda, token interno) é defeito do servidor. */
+const SESSION_CODES: ReadonlySet<string> = new Set(['SESSION_CHANGED', 'SCHOOL_SESSION_REQUIRED'])
+const MAX_NAME_CHARS = CREATION_LIMITS.maxNameChars
+const MAX_KIND_CHARS = CREATION_LIMITS.maxKindChars
+const MESSAGES = {
+  offline: 'Sem internet agora. O trabalho continua neste tablet e sobe quando a internet voltar.',
+  error: 'Não deu para guardar agora. O trabalho continua neste tablet.',
+  session: 'A vez de outro aluno começou neste tablet. Abra a aula de novo.',
+} as const
+
+class SchoolDraftHttpError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    readonly details: Record<string, unknown> = {},
+  ) {
+    super(code)
+  }
+}
+
+export interface SchoolLessonDraftOptions {
+  lessonId: string
+  /** A sessão do crachá desta página (`x-sz-session`). */
+  sessionId: string
+  fetch?: FetchLike
+  marks?: Partial<Record<Ferramenta, SyncedMarks>>
+  gzip?: (text: string) => Promise<Uint8Array>
+  gunzip?: (bytes: Uint8Array) => Promise<string>
+  /** Só testes: espera entre a edição e a subida, e entre tentativas. */
+  idleMs?: number
+  retryMs?: readonly number[]
+}
+
+async function defaultGzip(text: string): Promise<Uint8Array> {
+  const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))
+  return new Uint8Array(await new Response(stream).arrayBuffer())
+}
+async function defaultGunzip(bytes: Uint8Array): Promise<string> {
+  const stream = new Blob([Uint8Array.from(bytes)])
+    .stream()
+    .pipeThrough(new DecompressionStream('gzip'))
+  return new Response(stream).text()
+}
+async function bytesSha256(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', Uint8Array.from(bytes))
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+}
+/** O texto canônico do pedido (`value === value.trim()`): o corte pode deixar um espaço no fim. */
+const clip = (value: string, max: number) =>
+  Array.from(value.trim()).slice(0, max).join('').trimEnd()
+
+/** O documento do Estúdio no envelope selado (versão 2), com as partes por conteúdo. */
+async function studioDocument(project: StudioProjectLike) {
+  const snapshot = await buildStudioCloudSnapshot(project)
+  const raw = JSON.parse(snapshot.json) as Record<string, unknown>
+  const wrapped = raw.format === 'sz-studio-parts' && raw.version === 1
+  const program = (wrapped ? raw.program : raw) as Record<string, unknown>
+  const hashes = wrapped && Array.isArray(raw.assets) ? (raw.assets as string[]) : []
+  if (!wrapped && Array.isArray(program.assets) && program.assets.length > 0)
+    throw new Error('Este navegador não consegue separar os materiais do projeto.')
+  const parts = new Map<string, CloudPart>((snapshot.parts ?? []).map((part) => [part.hash, part]))
+  const texts: string[] = []
+  for (const hash of hashes) {
+    const part = parts.get(hash)
+    if (!part) throw new Error('Um material do projeto não foi encontrado.')
+    texts.push(await part.text())
+  }
+  const regional = texts.some((text) => hasRegionalPintaReference(JSON.parse(text)))
+  const requirements = {
+    envelopeVersion: 2 as const,
+    projectFormat: program.formatVersion as number,
+    materials: regional ? ('pinta-region-5' as const) : ('legacy' as const),
+    ...(program.programmingLanguage === 'python' ? { programmingLanguage: 'python' as const } : {}),
+  }
+  return {
+    json: JSON.stringify({
+      format: 'sz-studio-parts',
+      version: 2,
+      requirements,
+      program: { ...program, assets: [] },
+      assets: hashes,
+    }),
+    parts: hashes.map((hash, index) => ({ hash, text: texts[index] as string })),
+    encoding: { kind: 'studio_parts' as const, requirements },
+    formatVersion: requirements.projectFormat,
+    // O índice da conta guarda o que o servidor confere no programa (nome, tipo e hora).
+    name: studioProjectIndexName(typeof program.name === 'string' ? program.name : ''),
+    kind: typeof program.kind === 'string' ? program.kind : 'classic',
+    updatedAt: program.updatedAt,
+  }
+}
+
+/** Um salvamento na fila do bloco. */
+type PendingUpload = {
+  produce: () => Promise<LessonDraftUpload | null>
+  onConflict?: (
+    remote: LessonDraftRemote,
+    context: { firstContact: boolean },
+  ) => Promise<LessonDraftConflictOutcome | undefined>
+  attempt: number
+  /** Novas subidas depois de uma base vencida, neste salvamento. */
+  conflicts: number
+  /** Não antes de (ms): a espera entre tentativas de rede. */
+  dueAt: number
+}
+
+function canalEscola(
+  ferramenta: Ferramenta,
+  options: Required<Pick<SchoolLessonDraftOptions, 'lessonId' | 'sessionId'>> & {
+    fetch: FetchLike
+    marks: SyncedMarks
+    gzip: (text: string) => Promise<Uint8Array>
+    gunzip: (bytes: Uint8Array) => Promise<string>
+    idleMs: number
+    retryMs: readonly number[]
+  },
+): LessonDraftChannel & { dispose(): void; unsaved(): boolean } {
+  const tool = TOOL[ferramenta],
+    states = new Map<
+      string,
+      { status: LessonDraftState['status']; message: string | null; code: string | null }
+    >(),
+    listeners = new Set<() => void>(),
+    pending = new Map<string, PendingUpload>(),
+    waiters = new Map<string, Array<{ resolve(): void; reject(error: Error): void }>>(),
+    // Partes já comprimidas nesta página (hash → bytes gzip): a mesma régua da reserva anterior.
+    gzipped = new Map<string, { bytes: Uint8Array; sha256: string }>()
+  let timer: ReturnType<typeof setTimeout> | null = null,
+    running: Promise<void> | null = null,
+    /** O bloco que `runOne` está subindo agora (fora da fila, mas ainda sem desfecho). */
+    active: string | null = null,
+    disposed = false
+
+  const url = (blockId: string, suffix = '') =>
+    `/api/escola/aulas/${encodeURIComponent(options.lessonId)}/rascunhos/${tool}/${encodeURIComponent(blockId)}${suffix}`
+  async function api<T>(blockId: string, suffix: string, init: RequestInit = {}): Promise<T> {
+    const response = await options.fetch(url(blockId, suffix), {
+      ...init,
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: {
+        'x-sz-session': options.sessionId,
+        ...(init.body ? { 'content-type': 'application/json' } : {}),
+      },
+    })
+    const body = (await response.json().catch(() => null)) as {
+      error?: { code?: string }
+      details?: Record<string, unknown>
+    } | null
+    if (!response.ok)
+      throw new SchoolDraftHttpError(
+        response.status,
+        body?.error?.code ?? 'UPSTREAM_ERROR',
+        body?.details ?? {},
+      )
+    return body as T
+  }
+  function setState(
+    blockId: string,
+    status: LessonDraftState['status'],
+    message: string | null,
+    code: string | null = null,
+  ) {
+    states.set(blockId, { status, message, code })
+    for (const listener of listeners) listener()
+  }
+  function settle(blockId: string, error?: Error) {
+    const list = waiters.get(blockId) ?? []
+    waiters.delete(blockId)
+    for (const waiter of list) error ? waiter.reject(error) : waiter.resolve()
+  }
+
+  function remote(
+    item: {
+      revision: number
+      formatVersion?: number
+      syncedAt: string
+      contentFingerprint?: string | null
+    },
+    blockId: string,
+    serverNow: number,
+    sealed: boolean,
+  ): LessonDraftRemote {
+    return {
+      revision: item.revision,
+      ...(item.formatVersion !== undefined ? { formatVersion: item.formatVersion } : {}),
+      // Revisão do C2b: selado só quando o servidor diz (o Members confere o objeto guardado). A
+      // entrega do desenho confere esse estado antes de enviar.
+      ...(ferramenta === 'pinta' && sealed
+        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+        : {}),
+      syncedAt: Date.parse(item.syncedAt),
+      fingerprint: item.contentFingerprint ?? null,
+      serverNow,
+      async load(localAssets = []) {
+        const signed = await api<{ url: string; parts: Array<{ hash: string; url: string }> }>(
+          blockId,
+          '/baixar',
+        )
+        const fetched = await options.fetch(signed.url)
+        if (!fetched.ok) throw new Error('Não foi possível baixar o trabalho guardado.')
+        const text = await options.gunzip(new Uint8Array(await fetched.arrayBuffer()))
+        if (ferramenta === 'pinta') return text
+        if (ferramenta === 'molda') return JSON.parse(text) as unknown
+        const manifest = JSON.parse(text) as { program: Record<string, unknown>; assets: string[] }
+        const local = new Map<string, unknown>()
+        for (const asset of localAssets) local.set(await sha256Hex(canonicalJson(asset)), asset)
+        const assets: unknown[] = []
+        for (const hash of manifest.assets) {
+          const known = local.get(hash)
+          if (known !== undefined) {
+            assets.push(known)
+            continue
+          }
+          const part = signed.parts.find((item) => item.hash === hash)
+          if (!part) throw new Error('Um material do projeto não foi encontrado.')
+          const response = await options.fetch(part.url)
+          if (!response.ok) throw new Error('Não foi possível baixar um material do projeto.')
+          const gzip = new Uint8Array(await response.arrayBuffer())
+          const partText = await options.gunzip(gzip)
+          if ((await sha256Hex(partText)) !== hash)
+            throw new Error('Um material do projeto chegou diferente do guardado.')
+          gzipped.set(hash, { bytes: gzip, sha256: await bytesSha256(gzip) })
+          assets.push(JSON.parse(partText))
+        }
+        return { ...manifest.program, assets }
+      },
+    }
+  }
+
+  async function peek(blockId: string): Promise<LessonDraftRemote | null> {
+    const response = await options.fetch(url(blockId), {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: { 'x-sz-session': options.sessionId },
+    })
+    const body = (await response.json().catch(() => null)) as {
+      item?: Parameters<typeof remote>[0] | null
+      pintaLessonStorage?: unknown
+      error?: { code?: string }
+    } | null
+    if (!response.ok)
+      throw new SchoolDraftHttpError(response.status, body?.error?.code ?? 'UPSTREAM_ERROR')
+    const item = body?.item ?? null
+    if (!item) return null
+    if (ferramenta === 'pinta' && item.formatVersion !== 8) throw new LessonDraftOutdatedError()
+    // O mesmo teto da conta (`maxFormatVersion: LESSON_MOLDA_FORMAT_VERSION`): a cena de um
+    // editor mais novo só abre na página nova.
+    if (ferramenta === 'molda' && (item.formatVersion ?? 1) > LESSON_MOLDA_FORMAT_VERSION)
+      throw new LessonDraftOutdatedError()
+    const date = Date.parse(response.headers.get('date') ?? '')
+    return remote(
+      item,
+      blockId,
+      Number.isFinite(date) ? date : Date.now(),
+      body?.pintaLessonStorage === PINTA_LESSON_STORAGE_PROTOCOL,
+    )
+  }
+
+  async function upload(blockId: string, subida: LessonDraftUpload) {
+    if (!subida.fingerprint) throw new SchoolDraftHttpError(400, 'FINGERPRINT_REQUIRED')
+    let json: string,
+      parts: Array<{ hash: string; text: string }> = [],
+      encoding: Record<string, unknown>,
+      formatVersion: number,
+      name = clip(subida.name, MAX_NAME_CHARS),
+      kind = clip(subida.kind, MAX_KIND_CHARS),
+      itemUpdatedAt = new Date(subida.updatedAt).toISOString()
+    if (ferramenta === 'studio') {
+      const studio = await studioDocument(subida.document as StudioProjectLike)
+      json = studio.json
+      parts = studio.parts
+      encoding = studio.encoding
+      formatVersion = studio.formatVersion
+      name = studio.name
+      kind = studio.kind
+      itemUpdatedAt = new Date(studio.updatedAt as string | number).toISOString()
+    } else if (ferramenta === 'pinta') {
+      json = subida.documentJson ?? JSON.stringify(subida.document)
+      const rootId = (JSON.parse(json) as { rootId?: unknown }).rootId
+      if (subida.formatVersion !== 8 || typeof rootId !== 'string')
+        throw new SchoolDraftHttpError(409, LESSON_DRAFT_OUTDATED)
+      encoding = { kind: 'pinta_lesson_document', envelopeVersion: 1, nativeVersion: 8, rootId }
+      formatVersion = 8
+    } else {
+      json = subida.documentJson ?? JSON.stringify(subida.document)
+      encoding = { kind: 'molda_document' }
+      formatVersion = LESSON_MOLDA_FORMAT_VERSION
+    }
+    const main = await options.gzip(json)
+    const declared = []
+    for (const part of parts) {
+      let known = gzipped.get(part.hash)
+      if (!known) {
+        const bytes = await options.gzip(part.text)
+        known = { bytes, sha256: await bytesSha256(bytes) }
+        gzipped.set(part.hash, known)
+      }
+      declared.push({
+        hash: part.hash,
+        gzipSha256: known.sha256,
+        bytes: known.bytes.byteLength,
+        upload: true,
+      })
+    }
+    const request = {
+      operationId: crypto.randomUUID(),
+      tool,
+      blockId,
+      baseRevision: options.marks.revision(blockId) ?? 0,
+      name: name || 'Trabalho da aula',
+      kind: kind || 'project',
+      itemUpdatedAt,
+      bytes: main.byteLength,
+      formatVersion,
+      maxReadFormatVersion: ferramenta === 'pinta' ? 8 : null,
+      thumb: null,
+      contentFingerprint: subida.fingerprint,
+      gzipSha256: await bytesSha256(main),
+      encoding,
+      parts: declared,
+      limits: {
+        maxItemBytes: CREATION_LIMITS.maxItemBytes,
+        maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
+        maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
+      },
+    }
+    const reserved = await api<{
+      uploadUrl: string
+      method: string
+      headers: Record<string, string>
+      parts: Array<{ hash: string; uploadUrl: string; headers: Record<string, string> }>
+    }>(blockId, '/reservar', { method: 'POST', body: JSON.stringify(request) })
+    const put = async (target: string, headers: Record<string, string>, bytes: Uint8Array) => {
+      const response = await options.fetch(target, {
+        method: reserved.method,
+        headers,
+        body: Uint8Array.from(bytes),
+      })
+      // 412: o mesmo arquivo já subiu nesta reserva (tentativa repetida); o BFF confere os bytes.
+      if (!response.ok && response.status !== 412)
+        throw new SchoolDraftHttpError(response.status >= 500 ? 503 : 409, 'UPLOAD_FAILED')
+    }
+    for (const part of reserved.parts) {
+      const bytes = gzipped.get(part.hash)
+      if (!bytes) throw new SchoolDraftHttpError(409, 'UPLOAD_FAILED')
+      await put(part.uploadUrl, part.headers, bytes.bytes)
+    }
+    await put(reserved.uploadUrl, reserved.headers, main)
+    const confirmed = await api<{ item: { revision: number } }>(blockId, '/confirmar', {
+      method: 'POST',
+      body: JSON.stringify({ request }),
+    })
+    return confirmed.item.revision
+  }
+
+  async function runOne(blockId: string) {
+    const entry = pending.get(blockId)
+    if (!entry) return
+    pending.delete(blockId)
+    active = blockId
+    try {
+      await uploadOne(blockId, entry)
+    } finally {
+      active = null
+    }
+  }
+
+  /** Para no estado de conflito: o trabalho continua neste tablet, sem laço com o servidor. */
+  function stopConflict(blockId: string, error: Error) {
+    setState(blockId, 'error', MESSAGES.error, 'CREATION_STALE_BASE')
+    settle(blockId, error)
+  }
+
+  async function uploadOne(blockId: string, entry: PendingUpload) {
+    setState(blockId, 'saving', null)
+    try {
+      const subida = await entry.produce()
+      if (!subida) {
+        setState(blockId, 'saved', null)
+        settle(blockId)
+        return
+      }
+      const revision = await upload(blockId, subida)
+      options.marks.set(blockId, subida.updatedAt, revision)
+      options.marks.flush?.()
+      if (!pending.has(blockId)) {
+        setState(blockId, 'saved', null)
+        settle(blockId)
+      }
+    } catch (cause) {
+      const error = cause instanceof Error ? cause : new Error(String(cause))
+      if (error instanceof SchoolDraftHttpError && error.code === 'CREATION_STALE_BASE') {
+        const firstContact = options.marks.revision(blockId) === undefined
+        try {
+          const current = await peek(blockId)
+          const revision: unknown = current ? current.revision : error.details.currentRevision
+          // Revisão que não é um inteiro válido não vira base: para sem marcar nada.
+          if (typeof revision !== 'number' || !Number.isInteger(revision) || revision < 0) {
+            stopConflict(blockId, error)
+            return
+          }
+          const outcome =
+            current && entry.onConflict
+              ? await entry.onConflict(current, { firstContact })
+              : undefined
+          if (outcome?.adopted) {
+            options.marks.set(blockId, outcome.adopted.updatedAt, revision)
+            options.marks.flush?.()
+            setState(blockId, 'saved', null)
+            settle(blockId)
+            return
+          }
+          options.marks.set(blockId, options.marks.get(blockId) ?? 0, revision)
+          // Uma edição nova durante a subida já está na fila (com a contagem zerada).
+          if (pending.has(blockId)) {
+            schedule(0)
+            return
+          }
+          if (entry.conflicts >= MAX_CONFLICT_RETRIES) {
+            stopConflict(blockId, error)
+            return
+          }
+          pending.set(blockId, { ...entry, attempt: 0, conflicts: entry.conflicts + 1, dueAt: 0 })
+          schedule(0)
+          return
+        } catch (conflict) {
+          const outdated = conflict instanceof LessonDraftOutdatedError
+          setState(blockId, 'error', MESSAGES.error, outdated ? LESSON_DRAFT_OUTDATED : null)
+          settle(blockId, conflict instanceof Error ? conflict : error)
+          return
+        }
+      }
+      if (error instanceof SchoolDraftHttpError && SESSION_CODES.has(error.code)) {
+        setState(blockId, 'error', MESSAGES.session, error.code)
+        settle(blockId, error)
+        return
+      }
+      const network = !(error instanceof SchoolDraftHttpError) && error.name === 'TypeError'
+      const retryable = network || (error instanceof SchoolDraftHttpError && error.status >= 500)
+      if (retryable && entry.attempt < options.retryMs.length) {
+        setState(blockId, network ? 'offline' : 'saving', network ? MESSAGES.offline : null)
+        const wait = options.retryMs[entry.attempt] ?? 0
+        if (!pending.has(blockId))
+          pending.set(blockId, { ...entry, attempt: entry.attempt + 1, dueAt: Date.now() + wait })
+        schedule(wait)
+        return
+      }
+      const code = error instanceof SchoolDraftHttpError ? error.code : null
+      setState(
+        blockId,
+        network ? 'offline' : 'error',
+        network ? MESSAGES.offline : MESSAGES.error,
+        code,
+      )
+      settle(blockId, error)
+    }
+  }
+
+  function drain(): Promise<void> {
+    running ??= (async () => {
+      try {
+        while (!disposed && pending.size > 0) {
+          const now = Date.now()
+          const due = [...pending].find(([, entry]) => entry.dueAt <= now)
+          if (!due) {
+            // Só tentativas que ainda esperam: o relógio volta quando a primeira vencer.
+            const next = Math.min(...[...pending.values()].map((entry) => entry.dueAt))
+            schedule(Math.max(0, next - now))
+            break
+          }
+          const [blockId] = due
+          await runOne(blockId)
+        }
+      } finally {
+        running = null
+      }
+    })()
+    return running
+  }
+  function schedule(delay: number) {
+    if (disposed) return
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(() => {
+      timer = null
+      void drain()
+    }, delay)
+  }
+
+  return {
+    supported:
+      typeof CompressionStream !== 'undefined' &&
+      typeof DecompressionStream !== 'undefined' &&
+      typeof crypto !== 'undefined' &&
+      typeof crypto.subtle?.digest === 'function',
+    mark(blockId) {
+      const revision = options.marks.revision(blockId),
+        updatedAt = options.marks.get(blockId)
+      return revision === undefined || updatedAt === undefined ? null : { revision, updatedAt }
+    },
+    setMark(blockId, mark) {
+      options.marks.set(blockId, mark.updatedAt, mark.revision)
+      options.marks.flush?.()
+    },
+    peek: (blockId) => peek(blockId),
+    enqueue(blockId, produce, onConflict) {
+      if (states.get(blockId)?.code === LESSON_DRAFT_OUTDATED) return
+      pending.set(blockId, {
+        produce,
+        ...(onConflict ? { onConflict } : {}),
+        attempt: 0,
+        conflicts: 0,
+        dueAt: 0,
+      })
+      setState(blockId, 'saving', null)
+      schedule(options.idleMs)
+    },
+    async flush(timeoutMs) {
+      if (timer) {
+        clearTimeout(timer)
+        timer = null
+      }
+      const work = drain()
+      if (timeoutMs === undefined) return work
+      await Promise.race([work, new Promise<void>((resolve) => setTimeout(resolve, timeoutMs))])
+    },
+    confirm(blockId, timeoutMs = 15_000) {
+      // Só espera o bloco que ainda vai subir (na fila) ou que está subindo agora; outro bloco
+      // subindo não segura este: o desfecho dele já está no estado.
+      if (!pending.has(blockId) && active !== blockId) {
+        const state = states.get(blockId)
+        if (!state || state.status === 'saved' || state.status === 'idle') return Promise.resolve()
+        return Promise.reject(new Error(state.message ?? MESSAGES.error))
+      }
+      return new Promise<void>((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error(MESSAGES.error)), timeoutMs)
+        const list = waiters.get(blockId) ?? []
+        list.push({
+          resolve: () => {
+            clearTimeout(timeout)
+            resolve()
+          },
+          reject: (error) => {
+            clearTimeout(timeout)
+            reject(error)
+          },
+        })
+        waiters.set(blockId, list)
+        if (timer) {
+          clearTimeout(timer)
+          timer = null
+        }
+        void drain()
+      })
+    },
+    getState(blockId) {
+      const state = states.get(blockId)
+      return {
+        status: state?.status ?? 'idle',
+        message: state?.message ?? null,
+        ...(state?.code === LESSON_DRAFT_OUTDATED ? { outdated: true } : {}),
+      }
+    },
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    unsaved() {
+      // O bloco subindo agora está em `saving` até o desfecho (`active` some só depois do aviso).
+      return (
+        pending.size > 0 ||
+        [...states.values()].some((state) => state.status !== 'saved' && state.status !== 'idle')
+      )
+    },
+    dispose() {
+      disposed = true
+      if (timer) clearTimeout(timer)
+      timer = null
+      for (const blockId of waiters.keys()) settle(blockId, new Error(MESSAGES.session))
+      listeners.clear()
+    },
+  }
+}
+
+/**
+ * Revisão do C2: as marcas de sincronia do crachá vivem só na memória da página, uma coleção por
+ * sessão do crachá (as nuvens das aulas da mesma sessão partem da revisão confirmada). O tablet é
+ * compartilhado: nada do aluno vai para o `localStorage`, e a sessão nova (outro aluno) descarta as
+ * marcas da anterior. A volta do mesmo aluno numa sessão nova lê a revisão da nuvem.
+ */
+function sessionMarks(sessionId: string, ferramenta: Ferramenta): SyncedMarks {
+  const KEY = Symbol.for('sz.escola.lesson-draft-marks')
+  const store = globalThis as unknown as Record<
+    symbol,
+    { sessionId: string; marks: Map<Ferramenta, SyncedMarks> } | undefined
+  >
+  let current = store[KEY]
+  if (current?.sessionId !== sessionId) {
+    current = { sessionId, marks: new Map() }
+    store[KEY] = current
+  }
+  let marks = current.marks.get(ferramenta)
+  if (!marks) {
+    marks = createMemorySyncedMarks()
+    current.marks.set(ferramenta, marks)
+  }
+  return marks
+}
+
+/** A nuvem do rascunho da aula no tablet. */
+export interface SchoolLessonDraftCloud extends KidsLessonDraftCloud {
+  /**
+   * Revisão do C2: algum rascunho ainda não está confirmado na nuvem (na fila, subindo, sem
+   * internet ou recusado). O "Sair" do tablet só lista o editor quando isto é `true`.
+   */
+  unsaved(): boolean
+}
+
+/**
+ * A nuvem do rascunho da aula no tablet: uma por sessão do crachá e aula. Trocar de aluno é outra
+ * sessão, e a nuvem anterior é descartada (`dispose` sobe o pendente com teto e desliga).
+ */
+export function createSchoolLessonDraftCloud(
+  options: SchoolLessonDraftOptions,
+): SchoolLessonDraftCloud {
+  const shared = {
+    lessonId: options.lessonId,
+    sessionId: options.sessionId,
+    fetch: options.fetch ?? ((input, init) => globalThis.fetch(input, init)),
+    gzip: options.gzip ?? defaultGzip,
+    gunzip: options.gunzip ?? defaultGunzip,
+    retryMs: options.retryMs ?? RETRY_MS,
+  }
+  const marks = (ferramenta: Ferramenta) =>
+    options.marks?.[ferramenta] ?? sessionMarks(options.sessionId, ferramenta)
+  const channel = (ferramenta: Ferramenta) =>
+    canalEscola(ferramenta, {
+      ...shared,
+      marks: marks(ferramenta),
+      idleMs: options.idleMs ?? IDLE_MS[ferramenta],
+    })
+  const studio = channel('studio'),
+    pinta = channel('pinta'),
+    molda = channel('molda')
+  return {
+    studio,
+    pinta,
+    molda,
+    ...createLessonDraftCoordinator({ studio, pinta, molda }),
+    async flushAll(timeoutMs) {
+      await Promise.all([studio.flush(timeoutMs), pinta.flush(timeoutMs), molda.flush(timeoutMs)])
+    },
+    unsaved: () => studio.unsaved() || pinta.unsaved() || molda.unsaved(),
+    async dispose() {
+      await Promise.all([studio.flush(5000), pinta.flush(5000), molda.flush(5000)]).catch(() => {})
+      studio.dispose()
+      pinta.dispose()
+      molda.dispose()
+    },
+  }
+}
+
+/** Uma nuvem por sessão do crachá e aula, fora do React (StrictMode e troca de página). */
+export function schoolLessonDraftCloudFor(input: {
+  lessonId: string
+  sessionId: string
+}): SchoolLessonDraftCloud {
+  const KEY = Symbol.for('sz.escola.lesson-drafts')
+  const store = globalThis as unknown as Record<symbol, Map<string, SchoolLessonDraftCloud>>
+  store[KEY] ??= new Map()
+  const clouds = store[KEY],
+    id = `${input.sessionId}:${input.lessonId}`
+  for (const [other, old] of clouds) {
+    if (other === id) continue
+    clouds.delete(other)
+    void old.dispose()
+  }
+  let cloud = clouds.get(id)
+  if (!cloud) {
+    cloud = createSchoolLessonDraftCloud(input)
+    clouds.set(id, cloud)
+  }
+  return cloud
+}

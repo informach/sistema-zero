@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
+  flushSchoolWork,
   pendingSchoolWork,
   resetSchoolWork,
   SCHOOL_WORK_LABELS,
@@ -24,11 +25,11 @@ type ExitState =
 
 const CARD = 'flex flex-col gap-5 rounded-3xl border border-border bg-card p-8 shadow-sm'
 
-/** Espera as gravações em andamento voltarem (até `limitMs`). */
+/** Espera as gravações em andamento voltarem (até `limitMs`; sem prazo, decide na hora). */
 function settled(limitMs: number): Promise<void> {
   return new Promise((resolve) => {
     const busy = () => schoolWorkSnapshot().some((item) => item.state === 'saving')
-    if (!busy()) return resolve()
+    if (!busy() || limitMs <= 0) return resolve()
     const timer = setTimeout(finish, limitMs)
     const stop = subscribeSchoolWork(() => {
       if (!busy()) finish()
@@ -100,11 +101,16 @@ export function SchoolExit({
   useEffect(() => {
     if (started.current) return
     started.current = true
-    void settled(waitMs).then(() => {
-      const pending = pendingSchoolWork()
-      if (pending.length) setState({ kind: 'pending', items: pending })
-      else void leave()
-    })
+    // C2: o rascunho do editor da aula sobe antes de conferir. Revisão: um prazo só para subir e
+    // para esperar as gravações em andamento (nunca o dobro).
+    const deadline = Date.now() + waitMs
+    void flushSchoolWork(waitMs)
+      .then(() => settled(Math.max(0, deadline - Date.now())))
+      .then(() => {
+        const pending = pendingSchoolWork()
+        if (pending.length) setState({ kind: 'pending', items: pending })
+        else void leave()
+      })
   }, [leave, waitMs])
 
   return (

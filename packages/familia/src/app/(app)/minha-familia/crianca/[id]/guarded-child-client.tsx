@@ -1,12 +1,17 @@
 'use client'
 
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
+import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
-import { ArrowLeft, Monitor, Pencil, ShieldCheck, Sparkles, UserRound } from 'lucide-react'
+import { ArrowLeft, Monitor, Pencil, School, ShieldCheck, Sparkles, UserRound } from 'lucide-react'
 import Link from 'next/link'
 import { type KeyboardEvent, useRef, useState } from 'react'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
+import { ChildSchoolPanel } from '@/components/familia/school/child-school-panel'
+import { SchoolBadge } from '@/components/familia/school/school-badge'
+import { SchoolTabletsRow } from '@/components/familia/school/school-tablets-row'
+import { mainEnrollment } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
 import { ChildLimits } from '../../_components/child-limits'
 import { GuardedChildProgress } from '../../_components/guarded-child-progress'
@@ -30,11 +35,14 @@ export function GuardedChildClient({
   dashboard,
   initialTab,
   studentDestination,
+  school = null,
 }: {
   accountId: string
   parentName?: string
   profile: GuardedProfileSummary
   dashboard: ParentDashboardRead | null
+  /** Lote F: as matrículas ativas do filho (`null` = sem escola ou sem leitura: sem a aba). */
+  school?: SchoolFamilyChildView | null
   initialTab: ChildTab
   studentDestination?: string
 }) {
@@ -45,6 +53,7 @@ export function GuardedChildClient({
   const editsDetails = organizes && profile.guardian.role === 'principal'
   const tabs: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
     ...(readsProgress ? [{ id: 'progresso' as const, label: 'Progresso', icon: Sparkles }] : []),
+    ...(school ? [{ id: 'escola' as const, label: 'Escola', icon: School }] : []),
     ...(organizes ? [{ id: 'aparelhos' as const, label: 'Aparelhos', icon: Monitor }] : []),
     ...(managesConsents ? [{ id: 'limites' as const, label: 'Limites', icon: ShieldCheck }] : []),
     { id: 'perfil', label: 'Perfil', icon: editsDetails ? Pencil : UserRound },
@@ -101,6 +110,7 @@ export function GuardedChildClient({
               : 'Responsável acompanhante'}
             {profile.admission === 'pending' ? ' · entrada em preparação' : ''}
           </p>
+          <SchoolBadge enrollment={mainEnrollment(school)} className="mt-2" />
         </div>
         {organizes && (
           <Link
@@ -154,12 +164,18 @@ export function GuardedChildClient({
           {item.id === 'progresso' && dashboard ? (
             <GuardedChildProgress name={profile.label} read={dashboard} />
           ) : null}
+          {item.id === 'escola' && school && tab === 'escola' ? (
+            <ChildSchoolPanel profileId={profile.profileId} name={profile.label} school={school} />
+          ) : null}
           {item.id === 'aparelhos' ? (
-            <StudyDeviceManager
-              profileId={profile.profileId}
-              name={profile.label}
-              accountId={accountId}
-            />
+            <>
+              <StudyDeviceManager
+                profileId={profile.profileId}
+                name={profile.label}
+                accountId={accountId}
+              />
+              {school ? <SchoolTabletsRow name={profile.label} /> : null}
+            </>
           ) : null}
           {item.id === 'limites' ? (
             <ChildLimits

@@ -1,12 +1,14 @@
 'use client'
 
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
+import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import {
   canAddProfile,
   type ProfileAllowance,
 } from '@sistemazero/member-shell/lib/profile-allowance'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import Link from 'next/link'
+import { mainEnrollment } from '@/lib/child-school'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoLimitCard } from '../_components/arquipelago-limit-card'
 import { AddChildCard, ChildCard } from '../_components/child-card'
@@ -28,6 +30,7 @@ export function FamilyClient({
   profileAllowance,
   avatarPhotoByProfile,
   access,
+  schoolByProfile = {},
   studentDestination,
   semAreaDaCrianca = false,
   extraProfile = null,
@@ -39,6 +42,8 @@ export function FamilyClient({
   avatarPhotoByProfile: Record<string, string | null>
   /** Autorizações de cada filho lidas no servidor; `null` = a consulta falhou. */
   access: Record<string, StudyGrantView[] | null>
+  /** Lote F: a escola de cada filho (o selo); `null` = sem escola ou sem leitura. */
+  schoolByProfile?: Record<string, SchoolFamilyChildView | null>
   /** A aula do link que trouxe o responsável: segue até a página do filho. */
   studentDestination?: string
   /** Quem comprou só um curso para pais: sem área da criança para abrir. */
@@ -83,6 +88,7 @@ export function FamilyClient({
               profile={profile}
               photoUrl={avatarPhotoByProfile[profile.id] ?? null}
               grants={access[profile.id]}
+              school={mainEnrollment(schoolByProfile[profile.id])}
               stats={stats}
               studentDestination={studentDestination}
             />
@@ -91,6 +97,7 @@ export function FamilyClient({
             <GuardedChildCard
               key={profile.profileId}
               profile={profile}
+              school={mainEnrollment(schoolByProfile[profile.profileId])}
               studentDestination={studentDestination}
             />
           ))}

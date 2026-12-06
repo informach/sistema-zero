@@ -11,6 +11,44 @@ export function pageSessionId(): string | null {
   return documentSessionId
 }
 
+/** C2: o BFF do player comum no tablet da escola (a sessão do crachá). */
+export const SCHOOL_LESSON_API_BASE = '/api/escola/membros'
+/** Os BFFs do player que um documento pode declarar. */
+const LESSON_API_BASES: ReadonlySet<string> = new Set([SCHOOL_LESSON_API_BASE])
+const LESSON_API_PATH = /^\/api\/members\/(lessons|courses)\//
+/**
+ * C2b: a análise da linguagem Python do editor (`/api/studio/python-language*`). No tablet ela vai
+ * ao BFF do crachá (`/api/escola/python-language*`), que só atende o contexto da aula.
+ */
+const PYTHON_LANGUAGE_PATH = /^\/api\/studio\/python-language(\/|$)/
+const SCHOOL_PYTHON_LANGUAGE_BASE = '/api/escola/python-language'
+/**
+ * C2 (Sistema Zero Escola): o documento do tablet declara onde moram as rotas da aula
+ * (`<meta name="sz-lesson-api">`). O player comum chama os caminhos de sempre
+ * (`/api/members/lessons/...` e `/api/members/courses/...`), e só eles vão para o BFF da sessão do
+ * crachá. O resto de `/api/members` continua no BFF do Kids, que recusa a página do tablet. Sem a
+ * meta (todo documento da família), nada muda.
+ */
+export function pageLessonApiBase(): string | null {
+  if (typeof document === 'undefined') return null
+  const value = document.querySelector<HTMLMetaElement>('meta[name="sz-lesson-api"]')?.content
+  return value && LESSON_API_BASES.has(value) ? value : null
+}
+function lessonApiTarget(url: URL): URL | null {
+  const base = pageLessonApiBase()
+  if (!base) return null
+  if (base === SCHOOL_LESSON_API_BASE && PYTHON_LANGUAGE_PATH.test(url.pathname)) {
+    const target = new URL(url.href)
+    target.pathname =
+      SCHOOL_PYTHON_LANGUAGE_BASE + url.pathname.slice('/api/studio/python-language'.length)
+    return target
+  }
+  if (!LESSON_API_PATH.test(url.pathname)) return null
+  const target = new URL(url.href)
+  target.pathname = base + url.pathname.slice('/api/members'.length)
+  return target
+}
+
 export async function sessionFetch(
   input: RequestInfo | URL,
   init?: RequestInit,
@@ -23,7 +61,9 @@ export async function sessionFetch(
     init?.headers ?? (input instanceof Request ? input.headers : undefined),
   )
   headers.set('x-sz-session', sessionId)
-  const response = await fetch(input, { ...init, headers })
+  // Só o endereço em texto é desviado (o player não passa `Request` pronto, com corpo próprio).
+  const target = input instanceof Request ? null : lessonApiTarget(url)
+  const response = await fetch(target ?? input, { ...init, headers })
   if (response.status === 401 || response.status === 409) {
     const body = await response
       .clone()

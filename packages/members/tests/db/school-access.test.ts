@@ -2,10 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { LessonCurriculumRefsService } from '../../src/application/lesson-curriculum/lesson-curriculum-refs.service'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
-import {
-  SchoolSeatAccess,
-  SchoolStudentLessonService,
-} from '../../src/application/school-access/school-student.service'
+import { SchoolSeatAccess } from '../../src/application/school-access/school-student.service'
 import {
   SCHOOL_JOURNEY_RESOURCE,
   schoolLibraryResource,
@@ -14,13 +11,10 @@ import {
 } from '../../src/domain/school-access/school-license'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleActivityAttemptRepository } from '../../src/infrastructure/persistence/drizzle/activity-attempts.repository'
-import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
-import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonCurriculumRefsRepository } from '../../src/infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
 import { DrizzleLessonEvidenceRepository } from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleSchoolAccessRepository } from '../../src/infrastructure/persistence/drizzle/school-access.repository'
-import { DrizzleSchoolStudentLessonFacts } from '../../src/infrastructure/persistence/drizzle/school-student-lessons.repository'
 import { silentLogger } from '../fakes/in-memory'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -285,7 +279,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
     expect(rows[0]?.n).toBe(2)
   }, 30_000)
 
-  test('a aula no tablet: só pela vaga da escola da sessão, e a conclusão só na aula sem trava', async () => {
+  test('a vaga da escola da sessão: só a escola certa e só quem tem vaga (C2: a aula vai pelo player comum)', async () => {
     const seatsAccess = new SchoolSeatAccess({
       grants: new DrizzleAccessRightsRepository(database.connection.db),
       clock,
@@ -312,56 +306,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('as vagas e as licenças da escola no 
           action: 'read',
         }),
       ).toBeNull()
-    const lessons = new SchoolStudentLessonService({
-      courses: new DrizzleCourseRepository(database.connection.db),
-      content: new DrizzleLearningRepository(database.connection.db),
-      seats: seatsAccess,
-      facts: new DrizzleSchoolStudentLessonFacts(database.connection.db),
-      clock,
-    })
-    const ana_ = { profileId: ana, institutionId: ESCOLA }
-    const view = await lessons.read(ana_, aulaLivre)
-    expect(view.school).toEqual({
-      institutionId: ESCOLA,
-      completedAt: null,
-      completionAvailable: true,
-    })
-    await lessons.savePosition(ana_, aulaLivre, 42)
-    const done = await lessons.complete(ana_, aulaLivre)
-    expect(done.completedAt).toBe(now.toISOString())
-    // Concluir de novo devolve a mesma data (sem fato novo).
-    now = new Date(now.getTime() + 60_000)
-    expect((await lessons.complete(ana_, aulaLivre)).completedAt).toBe(done.completedAt)
-    const again = await lessons.read(ana_, aulaLivre)
-    expect(again.school.completedAt).toBe(done.completedAt)
-    // A aula com quiz abre para ler, mas não conclui no tablet.
-    expect((await lessons.read(ana_, aulaComQuiz)).school.completionAvailable).toBe(false)
-    const gated = await lessons.complete(ana_, aulaComQuiz).then(
-      () => null,
-      (error: { code?: string }) => error.code,
-    )
-    expect(gated).toBe('SCHOOL_LESSON_GATED')
-    // Sem vaga: recusa clara.
-    const refused = await lessons.read({ profileId: caio, institutionId: ESCOLA }, aulaLivre).then(
-      () => null,
-      (error: { code?: string }) => error.code,
-    )
-    expect(refused).toBe('SCHOOL_SEAT_REQUIRED')
-    const { sql } = database.connection
-    const facts =
-      await sql`select subject_kind from members.lesson_completions where user_id = ${ana}`
-    expect(facts.map((row) => row.subject_kind)).toEqual(['learner_profile'])
+    // C2: a aula do tablet saiu do gravador do E6. Os gravadores nativos com a vaga e a admissão
+    // explícita têm a prova própria em `tests/db/school-lesson-player.test.ts`.
   }, 30_000)
 
   test('revisão da E6: concluir de novo grava a nova passada, sem mudar a primeira conclusão', async () => {
     const { sql } = database.connection
     const iso = (value: unknown) => new Date(String(value)).toISOString()
-    // O tablet da escola: a Ana concluiu a aula livre no teste de cima e de novo 1 min depois.
-    const [tablet] = await sql<{ completed_at: Date; last_completed_at: Date | null }[]>`
-      select completed_at, last_completed_at from members.lesson_completions
-      where user_id = ${ana} and lesson_id = ${aulaLivre}`
-    expect(iso(tablet?.last_completed_at)).toBe(now.toISOString())
-    expect(Date.parse(iso(tablet?.completed_at))).toBeLessThan(now.getTime())
     // Em casa (o gravador da aula e do certificado): a primeira devolve verdadeiro; a de novo, falso
     // (nenhum prêmio novo). Uma passada com o relógio atrasado não volta a data.
     const progress = new DrizzleProgressRepository(database.connection.db)

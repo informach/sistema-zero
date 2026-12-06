@@ -21892,11 +21892,45 @@
               "expect": {
                 "target": {
                   "kind": "value",
-                  "path": "farol.image.url"
+                  "path": "farol.imageName"
                 },
                 "compare": "contains",
-                "value": "IiB0cmFuc2Zvcm09InJvdGF0ZSgwLjggNzguNjM2MyAxMzguMjEzKSIvPgogICAgCiAgPGVsbGlwc2UgY3g9Ijc1LjA5NzUiIGN5PSIyLjUxNzUiIHJ4PSIyLjQxMDYyIiByeT0iMi40NDYyNSIgZmlsbD0iI2NmM2YzNiIvPgo8L3N2Zz4="
-              }
+                "value": "-aceso"
+              },
+              "checkpoints": [
+                {
+                  "afterStep": 1,
+                  "expect": {
+                    "target": {
+                      "kind": "value",
+                      "path": "temChave"
+                    },
+                    "compare": "equals",
+                    "value": true
+                  }
+                },
+                {
+                  "afterStep": 2,
+                  "expect": {
+                    "target": {
+                      "kind": "value",
+                      "path": "farol.imageName"
+                    },
+                    "compare": "contains",
+                    "value": "farol-"
+                  }
+                },
+                {
+                  "afterStep": 2,
+                  "expect": {
+                    "target": {
+                      "kind": "value",
+                      "path": "farol.image.url"
+                    },
+                    "compare": "truthy"
+                  }
+                }
+              ]
             }
           }
         ],

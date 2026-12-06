@@ -18,7 +18,9 @@ await runEscolaScreenBrowser(
   async ({ page, origin, capture }) => {
     await page.getByRole('heading', { name: 'A luz do farol', level: 1 }).waitFor()
     await page.getByText('fizeram antes, em casa').waitFor()
-    await page.getByText('não é concluída lá', { exact: false }).waitFor()
+    await page
+      .getByText('No tablet da escola esta aula não é concluída', { exact: false })
+      .waitFor()
     await page.getByText('não é nota', { exact: false }).waitFor()
     await capture('resultado')
     await page.getByRole('button', { name: 'Mudar o prazo' }).click()

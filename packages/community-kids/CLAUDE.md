@@ -1,5 +1,42 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Python, Pinta e o que segue fechado no tablet (05/12/2026, lote C2b)
+
+`school-lesson-player.tsx`: o envio do desenho do Pinta abriu (sem `deliveryUnavailable.pinta`); a
+galeria segue com o texto; `publicationUnavailable` e `enableStudioShare={false}` tiram o mural do
+Estúdio. Atalhos novos: `/api/escola/python-language`, `/[id]` e `/[id]/start`
+(`shell.routes.schoolPythonLanguage*`). A prova de navegador `escola-aula-browser.mjs` tem o passo da
+aula com Python (o ambiente pronto pelo BFF do crachá); o fixture responde na página a aula, o
+vínculo e a decisão do ambiente, que dependem dos bytes do catálogo.
+
+## A aula do tablet no player comum (05/12/2026, lote C2)
+
+`/escola/aula/[lessonId]` abre só pela atividade recebida (`?atividade=`) e monta
+`components/escola/school-lesson-player.tsx` (as peças do player de casa) com os rascunhos do C1
+(`schoolLessonDraftCloudFor`, sem o id do perfil no navegador). O layout do tablet declara
+`sz-session` e `sz-lesson-api`: o player fala com `/api/escola/membros/*` (atalho de
+`shell.routes.schoolLearning`). `server/school-tablet.ts` `readSchoolPlayer` lê o curso pelo id da
+atividade e a aula pelo slug. O "Sair" chama `flushSchoolWork` (o rascunho do editor registrado por
+`registerSchoolFlush`). Saíram `school-lesson-view.tsx`, `lib/school-lesson.ts` e os atalhos da aula
+do E6. Testes: `school-lesson-player.test.tsx`; navegador: `escola-aula-browser.mjs`.
+Revisão do C2: `readSchoolPlayer` tem o estado `locked` (423, a trava de sequência: a professora não
+mandou esta aula), com o texto `SCHOOL_LESSON_LOCKED_TEXT` na aula e na atividade. A atividade usa só
+`lesson.tabletCompletion` do Members. `registerSchoolFlush(key, label, flush, pending)`: o "Sair"
+lista só o editor com rascunho pendente, com um prazo só. Teste das páginas com os módulos do
+servidor trocados: `school-tablet-pages.test.ts` (processo próprio). ⚠️ `kids-component-browser.mjs`
+empacota com `--outdir` (o Estúdio importa CSS; `--outfile` recusava).
+
+## A fonte Escola na Conta dos pais (Sistema Zero Escola, lote F, 05/12/2026)
+
+`/pais/conta` (ainda no Kids): "De onde vem o acesso de cada filho" ganha a fonte Escola POR PERFIL
+(`ChildAccess.school`, lida por `server/child-school-seats.ts` no campo `school` de
+`GET /members/parents/children/:id/controls`, a concessão efetiva do perfil na fonte
+`institution_contract`). Leitura que falha não vira "sem escola": `schoolSeatFromControls`
+(`lib/child-school-seat.ts`, puro) dá `undefined` para a leitura que falhou, o campo torto e a vaga
+que o Members não conseguiu ler (`seatUnavailable`). "Se algo mudar" ganha as frases da
+escola (`schoolChanges`). Testes: `conta-planos.test.tsx`, `child-school-seat.test.ts` e
+`conta-escola-browser.mjs`.
+
 ## O tablet da escola e Atividades (Sistema Zero Escola, lote K, 05/12/2026)
 
 Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.
@@ -9,8 +46,9 @@ Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.
   O `/login/aluno` (entrega do aparelho da família) não mudou.
 - O menu do tablet sai de `navItemsForSession('school')` em `components/kids/nav.ts` (Início,
   Atividades, Mural da escola; Recados e Sair). As telas moram em `components/escola/`; as rotas
-  `/api/escola/*` são atalhos de `shell.routes.school*`. Chamada do navegador ao BFF do tablet usa
-  `useSchoolApi` (prova `x-sz-session` da sessão do crachá), nunca o `sessionFetch` do Kids.
+  `/api/escola/*` são atalhos de `shell.routes.school*`. As telas do tablet chamam o BFF com
+  `useSchoolApi` (prova `x-sz-session` da sessão do crachá). C2: o player comum usa o `sessionFetch`,
+  que no tablet leva a prova do crachá (meta `sz-session` do layout do tablet).
 - O "Sair" confere `lib/school-tablet-work.ts` (só memória, nada em storage; o texto de cada
   recado também mora lá, um por conversa) e o relógio `school-tablet-watch.tsx` renova com
   atividade e sai sozinho com 10 minutos parado. ⚠️ O vídeo da aula é iframe: tela nova com

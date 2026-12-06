@@ -1198,8 +1198,10 @@ function LessonStudioBlockView({
   // admin define o resumo (`presetDescription`) — a criança só ajusta, sem IA. A IA
   // (gerar resumo) vive SÓ no Estúdio Completo (`studio-full-client`), onde o projeto
   // é livre. `publish` sobe o projeto inteiro + print por multipart e devolve os links.
+  // C2b: no tablet da escola a publicação não abre (recusa explícita; o texto vai sob o editor).
+  const publicationUnavailable = player?.publicationUnavailable
   const share = useMemo<StudioShareAdapter | undefined>(() => {
-    if (!enableShare || !lessonId) return undefined
+    if (!enableShare || !lessonId || publicationUnavailable) return undefined
     return {
       presetTitle,
       titleEditable: false,
@@ -1273,6 +1275,7 @@ function LessonStudioBlockView({
     }
   }, [
     enableShare,
+    publicationUnavailable,
     lessonId,
     blockId,
     estudio.compartilharIgual,
@@ -1408,6 +1411,9 @@ function LessonStudioBlockView({
         </div>
       </div>
 
+      {publicationUnavailable && content.showcase?.enabled ? (
+        <p className="px-3 text-sm text-muted-foreground">{publicationUnavailable}</p>
+      ) : null}
       {lessonRuntime.loading || lessonRuntime.error ? (
         <div
           role="status"

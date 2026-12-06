@@ -6,6 +6,7 @@ import { canViewParentArea } from '@/lib/parent-view-session'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
 import { getProfileAllowanceReadonly, listChildAvatarsReadonly } from '@/server/members'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
+import { readChildrenSchoolsReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
 import { parentDirectoryGroups } from '../parent-directory-presentation'
 import { FamilyClient } from './family-client'
@@ -40,9 +41,11 @@ export default async function FamilyPage({
   if (!profiles.length && !guarded.length && allowance.kind === 'unavailable')
     return <ProfilesUnavailable reason="allowance" />
   const ids = profiles.map((profile) => profile.id)
-  const [avatars, access] = await Promise.all([
+  // Lote F: a escola de cada filho (o selo do cartão); sem leitura, o cartão segue sem o selo.
+  const [avatars, access, schools] = await Promise.all([
     ids.length ? listChildAvatarsReadonly(ids).catch(() => null) : null,
     listFamilyGrantsReadonly(ids),
+    readChildrenSchoolsReadonly([...ids, ...guarded.map((profile) => profile.profileId)]),
   ])
   const photos = Object.fromEntries(
     Object.entries(avatars?.status === 200 ? (avatars.body?.avatars ?? {}) : {}).map(
@@ -57,6 +60,7 @@ export default async function FamilyPage({
       profileAllowance={allowance}
       avatarPhotoByProfile={photos}
       access={access}
+      schoolByProfile={schools}
       studentDestination={requestedStudyDestination(params.aluno) ?? undefined}
       semAreaDaCrianca={!profiles.length && !guarded.length}
     />

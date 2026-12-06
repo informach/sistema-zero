@@ -136,10 +136,8 @@ import { MoradaHouseService } from './application/room/morada-house.service'
 import { SaveRoomService } from './application/room/save-room.service'
 import { SaveCourseRatingService } from './application/save-course-rating/save-course-rating.service'
 import { SchoolAccessService } from './application/school-access/school-access.service'
-import {
-  SchoolSeatAccess,
-  SchoolStudentLessonService,
-} from './application/school-access/school-student.service'
+import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
+import { SchoolSeatAccess } from './application/school-access/school-student.service'
 import { SchoolStudentActivityService } from './application/school-access/school-student-activity.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
@@ -197,6 +195,7 @@ import { createParentReportGamesGateway } from './infrastructure/gateways/parent
 import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
 import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/school-class-session-http.gateway'
 import { createSchoolLearningScopeHttpGateway } from './infrastructure/gateways/school-learning-scope-http.gateway'
+import { createSchoolLessonAssignmentHttpGateway } from './infrastructure/gateways/school-lesson-assignment-http.gateway'
 import { createSchoolRecipientHttpGateway } from './infrastructure/gateways/school-recipient-http.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
@@ -278,7 +277,7 @@ import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/d
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { DrizzleSchoolAccessRepository } from './infrastructure/persistence/drizzle/school-access.repository'
 import { DrizzleSchoolContentRepository } from './infrastructure/persistence/drizzle/school-content.repository'
-import { DrizzleSchoolStudentLessonFacts } from './infrastructure/persistence/drizzle/school-student-lessons.repository'
+import { DrizzleSchoolLearningAdmissionRepository } from './infrastructure/persistence/drizzle/school-learning-admission.repository'
 import { DrizzleSchoolTeachingReader } from './infrastructure/persistence/drizzle/school-teaching.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleShowcasePublicationRepository } from './infrastructure/persistence/drizzle/showcase-publication-delivery.repository'
@@ -302,6 +301,10 @@ import { createSchoolLearningExecutionRequest } from './interfaces/http/school-l
 import { createServer } from './interfaces/http/server'
 import { createNativeOwnGamification } from './native-own-gamification.composition'
 import { createNativeOwnPersona } from './native-own-persona.composition'
+import {
+  createSchoolLessonCreations,
+  createSchoolLessonDeliveries,
+} from './school-lesson-creations.composition'
 import { createSubjectToolUsage } from './subject-tool-usage.composition'
 
 export interface Application {
@@ -1478,6 +1481,21 @@ export async function createApplication(env: Env): Promise<Application> {
     })
   const learningExecution = createLearningExecution({
     schoolSeats,
+    // C2: the badge is admitted explicitly before its first lesson write (reads never admit).
+    schoolAdmission: new SchoolLearningAdmissionService({
+      seats: schoolSeats,
+      store: new DrizzleSchoolLearningAdmissionRepository(db, clock),
+    }),
+    // C2 review: the teacher's assignment (schools service, through the gateway) lifts only the
+    // sequence lock of a badge lesson. Without the gateway configured, the lock stays.
+    ...(env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
+      ? {
+          schoolAssignments: createSchoolLessonAssignmentHttpGateway({
+            gatewayUrl: env.GATEWAY_URL,
+            hmacSecret: env.MEMBERS_HMAC_SECRET,
+          }),
+        }
+      : {}),
     regular: createOwnRegularSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -1510,6 +1528,10 @@ export async function createApplication(env: Env): Promise<Application> {
     }),
     runtimePolicy: studioRuntimePolicy,
   })
+  const pintaLessonSource = new PintaLessonSourceService({
+    storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
+    allowLoopbackHttp: env.NODE_ENV !== 'production',
+  })
   const learningDeliveries = createLearningGalleryExecution({
     db,
     clock,
@@ -1526,10 +1548,17 @@ export async function createApplication(env: Env): Promise<Application> {
       storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
       allowLoopbackHttp: env.NODE_ENV !== 'production',
     }),
-    pintaSource: new PintaLessonSourceService({
-      storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
-      allowLoopbackHttp: env.NODE_ENV !== 'production',
-    }),
+    pintaSource: pintaLessonSource,
+  })
+  // C1 (Sistema Zero Escola): os rascunhos da aula da sessão do crachá pelo escritor canônico.
+  const schoolLessonDrafts = createSchoolLessonCreations({
+    db,
+    clock,
+    school: schoolLearningAuthority,
+    seats: schoolSeats,
+    courses,
+    lessons: learningExecution,
+    sections: learnerSections,
   })
   const learningDeliveryActors = new ResolveLearningDeliveryActorService({
     learner,
@@ -2062,15 +2091,31 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolAccessService({ repository: schoolAccessRepository, clock, logger }),
     },
+    // C1 (Sistema Zero Escola): os rascunhos da aula da sessão do crachá pelo escritor canônico,
+    // só pelo transporte privado do BFF (HMAC do member-shell), com a admissão antes da reserva.
+    schoolLessonCreations: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: schoolLessonDrafts,
+    },
+    // C2b: a entrega do desenho do Pinta da sessão do crachá, do objeto canônico do C1, pelo
+    // gravador canônico. A galeria e qualquer publicação seguem fechadas ao crachá.
+    schoolLessonDeliveries: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: createSchoolLessonDeliveries({
+        db,
+        clock,
+        school: schoolLearningAuthority,
+        seats: schoolSeats,
+        execution: learningExecution,
+        drafts: schoolLessonDrafts,
+        sections: learnerSections,
+        source: pintaLessonSource,
+      }),
+    },
+    // C2: a aula do tablet passou ao player comum pelos caminhos nativos (o despachante do
+    // crachá); aqui ficou só a tentativa da biblioteca do lote K.
     schoolStudent: {
       internalToken: env.INTERNAL_API_TOKEN,
-      lessons: new SchoolStudentLessonService({
-        courses,
-        content: learningRepository,
-        seats: schoolSeats,
-        facts: new DrizzleSchoolStudentLessonFacts(db),
-        clock,
-      }),
       // Lote K: a tentativa da escola na atividade da biblioteca (o serviço das escolas confirma
       // quem recebeu pela borda). Sem a borda configurada, a rota responde 424.
       activities:

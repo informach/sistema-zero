@@ -1,3 +1,8 @@
+import {
+  GuardianAuthorizationDecisionSchema,
+  GuardianAuthorizationRequestSchema,
+  type ProfileGuardianPermission,
+} from '@sistemazero/core/family-identity'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
   ASSIGNMENT_HORIZON_DAYS,
@@ -21,6 +26,7 @@ import {
   SCHOOL_ACTIVITY_RESULTS_PAGE_SIZE,
   SCHOOL_ATTEMPTS_MAX_PROFILES,
   SCHOOL_ATTENTION_MAX_ACTIVITIES,
+  SCHOOL_FAMILY_ACTIVITIES_MAX,
   SCHOOL_HELP_CALL_TEXT,
   SCHOOL_MESSAGE_MAX,
   SCHOOL_MESSAGES_PAGE_MAX,
@@ -40,10 +46,12 @@ import {
   type SchoolClassSessionView,
   type SchoolClassStudentView,
   type SchoolContentRef,
+  type SchoolFamilyChildView,
   type SchoolFamilyThreadView,
   type SchoolMessageView,
   type SchoolStaffRole,
   type SchoolStudentActivityView,
+  type SchoolStudentLessonAssignmentView,
   type SchoolStudentRecipientView,
   type SchoolTeacherAttentionItemView,
   type SchoolTeacherAttentionView,
@@ -82,6 +90,7 @@ import {
   activityView,
   type ClassSessionRecord,
   contentView,
+  type FamilyGuardianGateway,
   SCHOOL_ACTIVITY_MESSAGES as MSG,
   messageView,
   type SchoolActivitiesSystemRepository,
@@ -123,7 +132,8 @@ export interface SchoolActivitiesServiceDeps {
   tenant: (institutionId: string) => SchoolActivitiesTenantRepository
   system: SchoolActivitiesSystemRepository
   gateway: Pick<InstitutionsGateway, 'checkStaffLink' | 'profileOwnership' | 'lessonEvidence'> &
-    SchoolContentGateway
+    SchoolContentGateway &
+    FamilyGuardianGateway
   logger: Logger
   clock?: () => Date
   /** O teto da aula em sala em minutos (`CLASS_SESSION_MAX_MINUTES`, 120 sem dizer). */
@@ -1613,23 +1623,48 @@ export class InstitutionSchoolActivitiesService {
     })
   }
 
+  /**
+   * Revisão do C2: o Members pergunta, antes de manter a trava de sequência da aula no tablet, se o
+   * perfil da sessão do crachá recebeu, numa matrícula ATIVA desta escola, uma atividade aberta da
+   * Jornada para esta aula. A resposta é só sim (com o id da atividade) ou não. Sem matrícula ativa
+   * do perfil, 404 (a rota corrige o perfil pelo Auth uma vez e responde que não).
+   */
+  async studentLessonAssignment(input: unknown): Promise<SchoolStudentLessonAssignmentView> {
+    const body = bodyOf(input)
+    const institutionId = readUuid(body.institutionId, MSG.invalid)
+    const profileId = readUuid(body.profileId, MSG.invalid)
+    const lessonId = readUuid(body.lessonId, MSG.invalid)
+    return this.asStudent(institutionId, async (tx) => {
+      const enrollments = (await tx.enrollmentsOfProfile(profileId)).filter(
+        (e) => e.status === 'ativa',
+      )
+      if (!enrollments.length) throw new SchoolNotFoundError(MSG.studentEnrollment)
+      const assignmentId = await tx.receivedLessonActivity(
+        enrollments.map((e) => e.enrollmentId),
+        lessonId,
+      )
+      return assignmentId
+        ? { assigned: true, assignmentId }
+        : { assigned: false, assignmentId: null }
+    })
+  }
+
   // ── A família (aba Escola do Família): só lê ─────────────────────────────────────────────────
 
   /**
    * As conversas das atividades da escola do filho, só para ler. O auth confere ANTES que o perfil é
-   * da conta (`profileOwnership`); a leitura filtra pelo perfil (filtro de AUTORIZAÇÃO).
+   * da conta ou que quem acompanha tem `read_progress` (`assertFamilyChild`); a leitura filtra pelo
+   * perfil (filtro de AUTORIZAÇÃO).
    */
-  async familyThreads(accountId: string, profileId: string): Promise<SchoolFamilyThreadView[]> {
-    const ownership = await this.deps.gateway.profileOwnership({ accountId, profileId })
-    const valid = (ownership.body as { valid?: unknown } | null)?.valid
-    if (ownership.status === 404 || (ownership.status === 200 && valid === false))
-      throw new SchoolNotFoundError(MSG.child)
-    if (ownership.status !== 200 || valid !== true) {
-      this.deps.logger.warn('institutions.school_activity.family_check_failed', {
-        status: ownership.status,
-      })
-      throw new UpstreamUnavailableError()
-    }
+  async familyThreads(
+    accountId: string,
+    profileId: string,
+    guardianSessionId: string | null = null,
+  ): Promise<SchoolFamilyThreadView[]> {
+    await this.assertFamilyChild(accountId, profileId, {
+      permission: 'read_progress',
+      guardianSessionId,
+    })
     const threads = await this.deps.system.familyThreads(profileId, {
       threads: FAMILY_THREADS,
       messages: FAMILY_MESSAGES,
@@ -1641,5 +1676,110 @@ export class InstitutionSchoolActivitiesService {
       activityTitle: thread.activityTitle,
       messages: thread.messages.map((m) => messageView(m, m.authorName)),
     }))
+  }
+
+  /**
+   * Lote F: a escola do filho (F4, F5, F7), só para ler: as matrículas ativas, quem dá aula e as
+   * atividades que ele recebeu. O auth confere ANTES que o perfil é da conta ou que quem acompanha
+   * tem `read_progress` (a mesma permissão do progresso do filho no Família).
+   */
+  async familySchool(
+    accountId: string,
+    profileId: string,
+    guardianSessionId: string | null = null,
+  ): Promise<SchoolFamilyChildView> {
+    await this.assertFamilyChild(accountId, profileId, {
+      permission: 'read_progress',
+      guardianSessionId,
+    })
+    const records = await this.deps.system.familySchool(profileId, {
+      activities: SCHOOL_FAMILY_ACTIVITIES_MAX,
+    })
+    return {
+      enrollments: records.map((record) => ({
+        institutionName: record.institutionName,
+        unitName: record.unitName,
+        className: record.className,
+        grade: record.grade,
+        teacherNames: record.teacherNames,
+        activeSince: record.activeSince,
+        activities: record.activities.map((activity) => ({
+          activityId: activity.activityId,
+          title: activity.content.title,
+          parentTitle: activity.content.parentTitle,
+          kind: activity.content.kind,
+          number: activity.content.number,
+          status: activity.status,
+          dueAt: activity.dueAt,
+          dueOn: activity.dueAt ? assignmentDueDay(activity.dueAt) : null,
+          mayContinueAtHome: activity.mayContinueAtHome,
+          receivedAt: activity.receivedAt,
+          endedAt: activity.endedAt,
+        })),
+      })),
+    }
+  }
+
+  /**
+   * O adulto alcança este perfil? Quem decide é o Auth, nunca um campo do navegador:
+   * - a dona do perfil (`profileOwnership`), como no E4;
+   * - revisão do lote F: quem acompanha o perfil, com a sessão de responsável de agora e a
+   *   `permission` na guarda de agora (`guardianAuthorization`, a mesma consulta do resgate do
+   *   bilhete: `organize_activities` na correção, `read_progress` nas leituras). Sem a sessão de
+   *   responsável (suporte, por exemplo), só a dona.
+   * 404 sem dizer se o perfil existe; o auth fora (ou a decisão fora da forma, de outra sessão ou
+   * vencida) é 502, nunca uma lista vazia nem a guarda liberada.
+   */
+  async assertFamilyChild(
+    accountId: string,
+    profileId: string,
+    access: { permission: ProfileGuardianPermission; guardianSessionId: string | null },
+  ): Promise<void> {
+    const ownership = await this.deps.gateway.profileOwnership({ accountId, profileId })
+    const valid = (ownership.body as { valid?: unknown } | null)?.valid
+    if (ownership.status === 200 && valid === true) return
+    if (ownership.status !== 404 && (ownership.status !== 200 || valid !== false)) {
+      this.deps.logger.warn('institutions.school_activity.family_check_failed', {
+        status: ownership.status,
+      })
+      throw new UpstreamUnavailableError()
+    }
+    if (!access.guardianSessionId) throw new SchoolNotFoundError(MSG.child)
+    await this.assertGuardian(accountId, profileId, access.permission, access.guardianSessionId)
+  }
+
+  /** A guarda de agora no Auth, com a resposta conferida contra o pedido (a régua do Members). */
+  private async assertGuardian(
+    userId: string,
+    profileId: string,
+    permission: ProfileGuardianPermission,
+    sessionId: string,
+  ): Promise<void> {
+    const request = GuardianAuthorizationRequestSchema.safeParse({
+      actor: { userId: userId.toLowerCase(), sessionId: sessionId.toLowerCase() },
+      profileId: profileId.toLowerCase(),
+      permission,
+    })
+    if (!request.success) throw new SchoolNotFoundError(MSG.child)
+    const result = await this.deps.gateway.guardianAuthorization(request.data)
+    const decision =
+      result.status === 200 ? GuardianAuthorizationDecisionSchema.safeParse(result.body) : null
+    const now = this.now().getTime()
+    const until = decision?.success ? Date.parse(decision.data.validUntil) : Number.NaN
+    if (
+      !decision?.success ||
+      decision.data.actor.userId !== request.data.actor.userId ||
+      decision.data.actor.sessionId !== request.data.actor.sessionId ||
+      decision.data.profileId !== request.data.profileId ||
+      decision.data.permission !== request.data.permission ||
+      !(until > now) ||
+      until > now + 2_000
+    ) {
+      this.deps.logger.warn('institutions.school_activity.family_guardian_check_failed', {
+        status: result.status,
+      })
+      throw new UpstreamUnavailableError()
+    }
+    if (!decision.data.allowed) throw new SchoolNotFoundError(MSG.child)
   }
 }

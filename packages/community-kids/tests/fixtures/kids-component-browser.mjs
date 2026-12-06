@@ -41,6 +41,9 @@ export async function runKidsComponentBrowser(options, verify) {
   writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
   let server, browser, page
   try {
+    // Revisão do C2: `--outdir` com o nome fixo da entrada. O player do tablet traz o Estúdio, que
+    // importa CSS (Monaco, xterm): com `--outfile` o CSS e o JS caíam no mesmo arquivo e o
+    // `bun build` recusava ("Multiple files share the same output path").
     execFileSync(
       'bun',
       [
@@ -50,12 +53,24 @@ export async function runKidsComponentBrowser(options, verify) {
         'browser',
         '--define',
         'process.env={"NODE_ENV":"production"}',
-        '--outfile',
-        join(temp, 'fixture.js'),
+        '--outdir',
+        temp,
+        '--entry-naming',
+        'fixture.[ext]',
       ],
       { cwd: kidsRoot, stdio: 'pipe' },
     )
-    const js = readFileSync(join(temp, 'fixture.js'))
+    const js = readFileSync(join(temp, 'fixture.js')),
+      bundledCss = existsSync(join(temp, 'fixture.css'))
+        ? readFileSync(join(temp, 'fixture.css'), 'utf8')
+        : '',
+      bundledAssets = {
+        '.ttf': 'font/ttf',
+        '.woff': 'font/woff',
+        '.woff2': 'font/woff2',
+        '.svg': 'image/svg+xml',
+        '.png': 'image/png',
+      }
     server = createServer(async (request, response) => {
       const url = new URL(request.url, 'http://local')
       requests.push(request.url)
@@ -75,7 +90,20 @@ export async function runKidsComponentBrowser(options, verify) {
         }
         if (url.pathname === '/style.css') {
           response.writeHead(200, { 'content-type': 'text/css' })
-          return response.end(fonts.css + css)
+          return response.end(fonts.css + css + bundledCss)
+        }
+        // O que o CSS do pacote referencia (as fontes de ícones do Monaco, por exemplo).
+        const bundled = join(temp, basename(url.pathname)),
+          bundledMime = bundledAssets[extname(bundled)]
+        if (
+          bundledMime &&
+          url.pathname === `/${basename(url.pathname)}` &&
+          basename(url.pathname) !== 'fixture.js' &&
+          existsSync(bundled) &&
+          statSync(bundled).isFile()
+        ) {
+          response.writeHead(200, { 'content-type': bundledMime })
+          return response.end(readFileSync(bundled))
         }
         if (fonts.assets.has(url.pathname)) {
           response.writeHead(200, { 'content-type': 'font/woff2' })

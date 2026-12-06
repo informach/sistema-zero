@@ -1,16 +1,19 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { z } from 'zod'
-import { SchoolLessonView } from '@/components/escola/school-lesson-view'
-import { schoolLessonRead } from '@/lib/school-lesson'
-import { readSchoolActivities, readSchoolLesson } from '@/server/school-tablet'
+import { SchoolLessonPlayer } from '@/components/escola/school-lesson-player'
+import { SCHOOL_LESSON_LOCKED_TEXT } from '@/lib/school-tablet'
+import { readSchoolActivities, readSchoolPlayer, readSchoolSession } from '@/server/school-tablet'
 
 export const dynamic = 'force-dynamic'
 
 const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 shadow-sm'
 
 /**
- * Lote K (K3): a aula da Jornada no tablet, pela vaga da escola da sessão do crachá. A atividade do
- * endereço (`?atividade=`) só vale se o aluno a recebeu (aí entram os "Travei nesta parte").
+ * C2 (Sistema Zero Escola): a aula da Jornada no tablet com o player comum, pela vaga da escola da
+ * sessão do crachá. A aula abre só pela atividade que o aluno recebeu (`?atividade=`): o curso vem
+ * do id da atividade, e o Members confere a vaga e a regra real de cada parte. Revisão: a aula
+ * trancada pela sequência (a professora não mandou esta aula) tem o texto próprio.
  */
 export default async function SchoolLessonPage({
   params,
@@ -22,40 +25,52 @@ export default async function SchoolLessonPage({
   const [{ lessonId }, { atividade }] = await Promise.all([params, searchParams])
   const lesson = z.string().uuid().safeParse(lessonId)
   if (!lesson.success) notFound()
-  const [response, activities] = await Promise.all([
-    readSchoolLesson(lesson.data.toLowerCase()),
-    readSchoolActivities(),
-  ])
+  const [session, activities] = await Promise.all([readSchoolSession(), readSchoolActivities()])
+  if (!session) notFound()
   const activity = (activities ?? []).find(
-    (item) => item.id === atividade?.toLowerCase() && item.content.id === lesson.data.toLowerCase(),
+    (item) =>
+      item.id === atividade?.toLowerCase() &&
+      item.content.kind === 'jornada_aula' &&
+      item.content.id === lesson.data.toLowerCase(),
   )
-  if (response.status === 404) notFound()
-  const read = response.status === 200 ? schoolLessonRead(response.body) : null
-  if (!read)
+  if (!activity)
+    return (
+      <section className={CARD}>
+        <h1 className="sz-display text-3xl">Abra a aula pela atividade</h1>
+        <p className="text-muted-foreground">
+          No tablet da escola, a aula abre pela atividade que a professora mandou.
+        </p>
+        <Link href="/escola/atividades" prefetch={false} className="self-start font-bold underline">
+          Ver as atividades
+        </Link>
+      </section>
+    )
+  const read = await readSchoolPlayer(activity.content.parentId, lesson.data.toLowerCase())
+  if (read.state === 'missing') notFound()
+  if (read.state !== 'ready')
     return (
       <section className={CARD}>
         <h1 className="sz-display text-3xl">
-          {response.status === 403
+          {read.state === 'refused' || read.state === 'locked'
             ? 'Esta aula ainda não abriu para você'
             : 'A aula não abriu agora'}
         </h1>
         <p className="text-muted-foreground">
-          {response.status === 403
+          {read.state === 'refused'
             ? 'Ela ainda não está liberada na sua escola. Chame a professora.'
-            : 'Tente de novo daqui a pouco ou chame a professora.'}
+            : read.state === 'locked'
+              ? SCHOOL_LESSON_LOCKED_TEXT
+              : 'Tente de novo daqui a pouco ou chame a professora.'}
         </p>
       </section>
     )
   return (
-    <SchoolLessonView
-      lessonId={read.id}
-      activityId={activity?.id ?? null}
-      courseSlug={read.courseSlug}
-      title={read.title}
-      parts={read.parts}
-      positionSeconds={read.positionSeconds}
-      completed={read.completed}
-      completionAvailable={read.completionAvailable}
+    <SchoolLessonPlayer
+      key={`${session.sessionId}:${read.lesson.id}`}
+      course={read.course}
+      lesson={read.lesson}
+      activityId={activity.id}
+      sessionId={session.sessionId}
     />
   )
 }

@@ -1,3 +1,4 @@
+import type { GuardianAuthorizationRequest } from '@sistemazero/core/family-identity'
 import type {
   AssignmentStatus,
   InstitutionGrade,
@@ -28,6 +29,7 @@ import type {
   ClassSessionRecord,
   ClassSessionStatusRecord,
   ClassStudentRef,
+  FamilySchoolRecord,
   FamilyThreadRecord,
   MessagePage,
   MessageReader,
@@ -470,6 +472,29 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
             enrollmentId: student.classEnrollmentId,
           })
     return out.slice(0, limit)
+  }
+
+  async receivedLessonActivity(
+    enrollmentIds: readonly string[],
+    lessonId: string,
+  ): Promise<string | null> {
+    const open = this.mine(this.s.activities)
+      .filter(
+        (a) =>
+          a.status === 'ativa' &&
+          a.content.kind === 'jornada_aula' &&
+          a.content.id.toLowerCase() === lessonId.toLowerCase(),
+      )
+      .sort((a, b) => b.cursorAt.localeCompare(a.cursorAt) || b.id.localeCompare(a.id))
+    for (const activity of open)
+      if (
+        this.mine(this.s.students).some(
+          (student) =>
+            student.activityId === activity.id && enrollmentIds.includes(student.classEnrollmentId),
+        )
+      )
+        return activity.id
+    return null
   }
 
   async createActivity(input: NewSchoolActivity): Promise<SchoolActivityRecord> {
@@ -916,6 +941,65 @@ class InMemoryActivitiesSystem implements SchoolActivitiesSystemRepository {
         }
       })
   }
+
+  async familySchool(
+    profileId: string,
+    limits: { activities: number },
+  ): Promise<FamilySchoolRecord[]> {
+    const s = this.world.state
+    return s.enrollments
+      .filter((e) => e.profileId === profileId && e.status === 'ativa')
+      .map((enrollment) => {
+        const klass = s.classes.find(
+          (c) => c.id === enrollment.classId && c.institutionId === enrollment.institutionId,
+        )
+        const school = s.institutions.get(enrollment.institutionId)
+        const activities = s.students
+          .filter(
+            (row) =>
+              row.classEnrollmentId === enrollment.enrollmentId &&
+              row.institutionId === enrollment.institutionId,
+          )
+          .flatMap((row) => {
+            const activity = s.activities.find(
+              (a) => a.id === row.activityId && a.institutionId === row.institutionId,
+            )
+            if (!activity || (activity.status !== 'ativa' && activity.status !== 'encerrada'))
+              return []
+            return [
+              {
+                activityId: activity.id,
+                content: { ...activity.content },
+                status: activity.status === 'ativa' ? ('ativa' as const) : ('encerrada' as const),
+                dueAt: activity.dueAt,
+                mayContinueAtHome: activity.mayContinueAtHome,
+                receivedAt: row.createdAt,
+                endedAt: activity.endedAt,
+              },
+            ]
+          })
+          .sort((a, b) =>
+            a.status === b.status
+              ? (b.endedAt ?? b.receivedAt).localeCompare(a.endedAt ?? a.receivedAt)
+              : a.status === 'ativa'
+                ? -1
+                : 1,
+          )
+          .slice(0, limits.activities)
+        return {
+          institutionName: school?.name ?? '',
+          unitName: school?.unitName ?? null,
+          className: klass?.name ?? '',
+          grade: klass?.grade ?? 'ef5',
+          teacherNames: (klass?.teacherIds ?? []).flatMap((userId) => {
+            const name = s.members.get(`${enrollment.institutionId}:${userId}`)?.name
+            return name ? [name] : []
+          }),
+          activeSince: enrollment.activatedAt,
+          activities,
+        }
+      })
+  }
 }
 
 /**
@@ -943,6 +1027,30 @@ export class FakeActivitiesGateway {
     this.calls.push('ownership')
     if (this.down) return { status: 502, body: null }
     return { status: 200, body: { valid: this.owners.get(input.profileId) === input.accountId } }
+  }
+
+  /**
+   * Revisão do lote F: a guarda de agora no Auth, por `userId:sessionId:profileId` → as permissões.
+   * `guardianNow` é o relógio da decisão (vale 1 s); `guardianAnswer` troca a resposta (o Auth torto).
+   */
+  readonly guardians = new Map<string, readonly string[]>()
+  guardianNow: () => Date = () => new Date()
+  guardianAnswer: ((body: Record<string, unknown>) => unknown) | null = null
+
+  async guardianAuthorization(input: GuardianAuthorizationRequest): Promise<GatewayResult> {
+    this.calls.push(`guardian:${input.permission}`)
+    if (this.down) return { status: 502, body: null }
+    const key = `${input.actor.userId}:${input.actor.sessionId}:${input.profileId}`
+    const allowed = (this.guardians.get(key) ?? []).includes(input.permission)
+    const body = {
+      actor: { userId: input.actor.userId, sessionId: input.actor.sessionId },
+      profileId: input.profileId,
+      permission: input.permission,
+      allowed,
+      authorizationVersion: allowed ? 1 : null,
+      validUntil: new Date(this.guardianNow().getTime() + 1_000).toISOString(),
+    }
+    return { status: 200, body: this.guardianAnswer ? this.guardianAnswer(body) : body }
   }
 
   async resolveSchoolContent(ref: SchoolContentRef): Promise<GatewayResult> {

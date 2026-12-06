@@ -1,9 +1,11 @@
 'use client'
 
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
+import type { SchoolFamilyEnrollmentView } from '@sistemazero/core/institutions'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
+import { SchoolBadge } from '@/components/familia/school/school-badge'
 import { cn } from '@/lib/cn'
 import { childHref } from '../parent-routes'
 import { PRIMARY_ACTION } from './parent-actions'
@@ -13,10 +15,13 @@ export function GuardedChildCard({
   profile,
   studentDestination,
   compact = false,
+  school = null,
 }: {
   profile: GuardedProfileSummary
   studentDestination?: string
   compact?: boolean
+  /** Lote F: a matrícula ativa numa escola (o selo); `null` = sem escola. */
+  school?: SchoolFamilyEnrollmentView | null
 }) {
   return (
     <li
@@ -45,6 +50,7 @@ export function GuardedChildCard({
           {profile.admission === 'pending' ? (
             <span className="text-muted-foreground text-sm">Entrada em preparação</span>
           ) : null}
+          <SchoolBadge enrollment={school} className="self-start" />
         </span>
         {compact ? (
           <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />

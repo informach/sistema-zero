@@ -2,7 +2,12 @@
 import { randomUUID } from 'node:crypto'
 import { ResolvedSchoolLearningScopeSchema } from '@sistemazero/core/learning-identity'
 
-export function schoolExecutionRequestFixture() {
+/**
+ * `creatorAccountSnapshotId`: the badge of a profile created by a family account (the family
+ * redeemed the ticket with `link_existing` or took the provisional profile). Omitted, the profile
+ * has the institutional origin.
+ */
+export function schoolExecutionRequestFixture(origin: { creatorAccountSnapshotId?: string } = {}) {
   const institutionId = randomUUID(),
     profileId = randomUUID(),
     sessionId = randomUUID(),
@@ -36,12 +41,18 @@ export function schoolExecutionRequestFixture() {
         return ResolvedSchoolLearningScopeSchema.parse({
           state: 'resolved',
           request,
-          identity: {
-            kind: 'learner_profile',
-            profileId,
-            creatorAccountSnapshotId: null,
-            provenance: { kind: 'institution', institutionId, registrationId },
-          },
+          identity: origin.creatorAccountSnapshotId
+            ? {
+                kind: 'learner_profile',
+                profileId,
+                creatorAccountSnapshotId: origin.creatorAccountSnapshotId,
+              }
+            : {
+                kind: 'learner_profile',
+                profileId,
+                creatorAccountSnapshotId: null,
+                provenance: { kind: 'institution', institutionId, registrationId },
+              },
           principal: { kind: 'learner_profile', profileId },
           generationCreatedAt: '2026-12-05T12:00:00.123456Z',
           authorizationVersion: version,

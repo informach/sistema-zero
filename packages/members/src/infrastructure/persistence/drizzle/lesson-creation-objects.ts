@@ -172,6 +172,18 @@ export async function assertLessonCreationObjectsPromotable(
       role: 'part',
     })),
   ]
+  const keys = wanted.map((row) => row.key)
+  if (lockRows === 'update') {
+    // PostgreSQL refuses `FOR UPDATE OF "schema"."table"` (Drizzle qualifies a pgSchema table).
+    // Lock only the object rows, in key order, before the joined read below.
+    await beforeSql()
+    await tx
+      .select({ id: objects.id })
+      .from(objects)
+      .where(and(owner(context), inArray(objects.objectKey, keys)))
+      .orderBy(asc(objects.objectKey))
+      .for('update')
+  }
   await beforeSql()
   const query = tx
     .select({
@@ -189,17 +201,9 @@ export async function assertLessonCreationObjectsPromotable(
         eq(intents.ticketHash, objects.ticketHash),
       ),
     )
-    .where(
-      and(
-        owner(context),
-        inArray(
-          objects.objectKey,
-          wanted.map((row) => row.key),
-        ),
-      ),
-    )
+    .where(and(owner(context), inArray(objects.objectKey, keys)))
     .orderBy(asc(objects.objectKey))
-  const found = lockRows === 'update' ? await query.for('update', { of: objects }) : await query
+  const found = await query
   for (const record of found)
     assertLessonCreationObjectRow(record.row, record.ticket, record.authUTC6)
   const rows = found.map((record) => record.row)
@@ -239,7 +243,8 @@ export async function retireLessonCreationReferences(
   const changed = await tx
     .update(objects)
     .set({
-      notBefore: sql`greatest(${objects.notBefore},${new Date(at.getTime() + CREATION_OBJECT_RELEASE_GRACE_MS)})`,
+      // A raw Date parameter breaks postgres.js under Bun: send the ISO instant with its cast.
+      notBefore: sql`greatest(${objects.notBefore},${new Date(at.getTime() + CREATION_OBJECT_RELEASE_GRACE_MS).toISOString()}::timestamptz)`,
     })
     .where(and(owner(context), inArray(objects.objectKey, keys)))
     .returning({ key: objects.objectKey })

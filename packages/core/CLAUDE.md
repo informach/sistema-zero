@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## C2b do Sistema Zero Escola (05/12/2026)
+
+- `studio/runtime-authorization.ts`: terceiro ator da decisão da aula, `school_tablet_session_v1`
+  (só a sessão do crachá, `userId` igual à sessão). É o que a PÁGINA do tablet recebe: o BFF confere
+  o ator escolar completo antes de trocar. O Members nunca emite. Mexer aqui muda o perfil de
+  validação do studio-runtime (`bun run gen:validation-profile` no pacote).
+- `institutions/school-teaching.ts` `schoolTabletCompletion`: o Python e o Pinta da aula concluem no
+  tablet; só fecham o certificado, o "em breve", a galeria obrigatória (não experimento e no critério
+  de uma parte; sem como saber, fecha), a ação na plataforma e o material. Teste:
+  `tests/institution-school-tablet-completion.test.ts`.
+
 ## Crédito do curso avulso: a regra (proposta Família, 04/12/2026)
 
 `family-commerce/course-credit.ts`: `familyCourseCredit` decide o crédito de UM curso avulso na

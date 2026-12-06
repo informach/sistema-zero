@@ -33,6 +33,23 @@ describe('aba Limites', () => {
     expect(calls.some((call) => call.url.endsWith('/usage'))).toBe(false)
     expect(screen.queryByText(/horas nesta semana/) === null).toBe(true)
   })
+  test('revisão do lote F: a regra da escola que não deu para conferir diz isso, sem culpar a escola', async () => {
+    serve((url) =>
+      url.endsWith('/controls')
+        ? Response.json({
+            controls: DEFAULT_PARENT_CONTROLS,
+            school: { aiChat: false, reason: 'indisponivel', seatUnavailable: true },
+          })
+        : Response.json({ error: { code: 'X' } }, { status: 503 }),
+    )
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    await screen.findByText(/Não deu para conferir a regra da escola agora/)
+    expect(screen.getByText('Desligada até conferir')).toBeTruthy()
+    const text = document.body.textContent ?? ''
+    expect(text.includes('Desligada pela escola')).toBe(false)
+    expect(text.includes('A escola não desliga a conversa agora')).toBe(false)
+    expect(text.includes('nunca ligar o que a escola desligou')).toBe(false)
+  })
   test('mostra a chave ligada e desliga ao tocar', async () => {
     const calls = serve((_url, init) =>
       init?.method === 'PUT'

@@ -371,7 +371,13 @@ export function createServer(deps: HttpDeps) {
     app.use(studentRoutes({ students: deps.students, internalToken: deps.internalToken }))
   }
   if (deps.activities) {
-    app.use(activityRoutes({ activities: deps.activities, internalToken: deps.internalToken }))
+    app.use(
+      activityRoutes({
+        activities: deps.activities,
+        internalToken: deps.internalToken,
+        ...(deps.schoolAccess ? { access: deps.schoolAccess } : {}),
+      }),
+    )
   }
   if (deps.schoolAccess) {
     app.use(schoolAccessRoutes({ access: deps.schoolAccess, internalToken: deps.internalToken }))
