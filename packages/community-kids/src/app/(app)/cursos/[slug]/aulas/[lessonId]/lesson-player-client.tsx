@@ -13,6 +13,7 @@ import {
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
+import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { createStudioShareWalls } from '@sistemazero/member-shell/lib/studio-publication-adapter'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
@@ -36,6 +37,7 @@ import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
 import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
+import { SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE } from '@/lib/school-origin-lesson'
 import type {
   CourseDetailView,
   CourseProgressView,
@@ -101,12 +103,17 @@ function ResumedLessonPlayer({
   const learning = useLessonLearning(lesson, viewerId)
   // Uma nuvem por perfil e por aba (ver `lessonDraftCloudFor`): sobrevive à troca de fase e ao
   // StrictMode. No servidor não há nuvem (e o bloco não desenha nada sem ela).
+  // C3b: o perfil que a família assumiu da escola guarda no escritor canônico, o mesmo do tablet
+  // (os rascunhos de lá abrem aqui). Quem decide é o servidor, na leitura da aula.
+  const canonicalDrafts = lesson.lessonDraftSource === 'canonical'
   const lessonDrafts = useMemo(
     () =>
       lessonDraftsEnabled && viewerId && typeof window !== 'undefined'
-        ? lessonDraftCloudFor(viewerId)
+        ? canonicalDrafts
+          ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
+          : lessonDraftCloudFor(viewerId)
         : null,
-    [lessonDraftsEnabled, viewerId],
+    [lessonDraftsEnabled, viewerId, canonicalDrafts, lesson.id],
   )
 
   // A aula termina em festa, e a festa é o Zappy animado. O runtime do Rive são
@@ -236,6 +243,8 @@ function ResumedLessonPlayer({
       refreshAfterQuiz: refreshLesson,
       refreshAfterStudio: refreshLesson,
       lessonDrafts,
+      // C3b: as entregas que leem a nuvem de sempre ainda não abrem ao perfil assumido da escola.
+      ...(canonicalDrafts ? { deliveryUnavailable: SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE } : {}),
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
       // O Zappy do aviso "Primeiro, assista ao vídeo" (curso com a opção ligada). Mudo: é um
       // estado que fica na tela, não um acontecimento.
@@ -264,6 +273,7 @@ function ResumedLessonPlayer({
       voiceInput,
       refreshLesson,
       lessonDrafts,
+      canonicalDrafts,
       streakHidden,
     ],
   )

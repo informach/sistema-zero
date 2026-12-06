@@ -1867,6 +1867,12 @@ export interface LessonDetailView {
    * abrem). Ausente = os rascunhos de sempre.
    */
   tabletLessonDrafts?: 'available' | 'family_profile'
+  /**
+   * C3b: só na leitura da aula da sessão do perfil em casa. `canonical`: o perfil veio da escola
+   * (a família o assumiu) e guarda os rascunhos da aula no escritor canônico, o mesmo do tablet
+   * (`schoolOriginLessonDraftCloudFor`). Ausente = a nuvem de sempre (V1).
+   */
+  lessonDraftSource?: 'canonical'
   blocks: LessonBlockView[]
   attachments: LessonAttachmentView[]
 }
