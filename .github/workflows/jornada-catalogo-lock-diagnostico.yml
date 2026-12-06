@@ -1,0 +1,90 @@
+name: Jornada — diagnóstico de locks do catálogo
+on:
+  push:
+    branches: [qa/jornada-catalogo-lock-20261205]
+permissions:
+  contents: read
+jobs:
+  locks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Instrumentar somente o teste na cópia descartável
+        shell: python
+        run: |
+          from pathlib import Path
+          p=Path('packages/members/tests/db/mastery-journey-retention.test.ts')
+          s=p.read_text()
+          anchor='      const connection = await openKidsJourneyTestDatabase(database.toString())'
+          assert s.count(anchor)==1
+          sampler='''
+                const samplerSql = new Bun.SQL(database.toString(), { max: 1 })
+                let sampling = true
+                const samples: unknown[] = []
+                const sampler = (async () => {
+                  while (sampling) {
+                    try {
+                      const rows = await samplerSql.unsafe(`select l.pid,l.mode,l.granted,c.relname,a.backend_type,a.state,a.wait_event_type,left(a.query,160) as query from pg_locks l join pg_class c on c.oid=l.relation join pg_namespace n on n.oid=c.relnamespace left join pg_stat_activity a on a.pid=l.pid where l.database=(select oid from pg_database where datname=current_database()) and n.nspname='members' and c.relname in ('courses','lessons','lesson_blocks') order by l.pid,c.relname,l.mode`)
+                      if (samples.length >= 2000) samples.shift()
+                      samples.push({ at: Date.now(), rows })
+                    } catch (error) { samples.push({error:String(error)}) }
+                    await Bun.sleep(5)
+                  }
+                })()
+          '''
+          s=s.replace(anchor,anchor+sampler)
+          anchor='        await connection.close()'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,"        sampling=false\n        await sampler\n        await Bun.write(process.env.LOCK_PROBE_OUT+'/'+mode+'.json',JSON.stringify(samples))\n        await samplerSql.close()\n"+anchor)
+          p.write_text(s)
+      - name: Repetir em bancos separados e registrar manutenção de fundo
+        shell: python
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          import os,subprocess,json
+          from pathlib import Path
+          out=Path('.cache/jornada-locks').resolve()
+          out.mkdir(parents=True,exist_ok=True)
+          container=os.environ['POSTGRES_CONTAINER']
+          def sql(command):
+            subprocess.run(['docker','exec',container,'psql','-U','postgres','-c',command],check=True,capture_output=True)
+          sql("alter system set log_autovacuum_min_duration=0")
+          sql('select pg_reload_conf()')
+          results=[]
+          for trial in range(20):
+            if trial==10:
+              sql("alter system set autovacuum_naptime='1s'")
+              sql('select pg_reload_conf()')
+            folder=out/str(trial)
+            folder.mkdir()
+            env={**os.environ,'MASTERY_RETENTION_TEST_DATABASE_URL':f'postgres://postgres:postgres@127.0.0.1:5432/kids_journey_lock_probe_{trial}','LOCK_PROBE_OUT':str(folder)}
+            with (folder/'process.log').open('wb') as log:
+              run=subprocess.run(['bun','test','tests/db/mastery-journey-retention.test.ts'],cwd='packages/members',env=env,stdout=log,stderr=log,timeout=120)
+            row={'trial':trial,'stressMaintenance':trial>=10,'exit':run.returncode}
+            results.append(row)
+            (out/'summary.json').write_text(json.dumps({'diagnosticOnly':True,'results':results},indent=2))
+            print(json.dumps(row),flush=True)
+          logs=subprocess.run(['docker','logs',container],capture_output=True,check=True)
+          (out/'postgres.log').write_bytes(logs.stdout+logs.stderr)
+          assert len(results)==20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jornada-locks-diagnostico
+          include-hidden-files: true
+          path: .cache/jornada-locks/
