@@ -71,20 +71,13 @@ empacota com `--outdir` (o Estúdio importa CSS; `--outfile` recusava).
 
 ## A fonte Escola na Conta dos pais (Sistema Zero Escola, lote F, 05/12/2026)
 
-> ⚠️ **Junção com a staging remota (05/12/2026):** a área dos pais saiu do Kids (proposta Família
-> #32), e com ela `/pais/conta`, `conta-planos.test.tsx` e `conta-escola-browser.mjs`. A fonte
-> Escola por perfil e as frases da escola em "Se algo mudar" ainda NÃO foram levadas à Conta do
-> Família; `server/child-school-seats.ts` e `lib/child-school-seat.ts` ficam para esse porte. O texto
-> abaixo é o histórico do que existia no Kids.
-
-`/pais/conta` (ainda no Kids): "De onde vem o acesso de cada filho" ganha a fonte Escola POR PERFIL
-(`ChildAccess.school`, lida por `server/child-school-seats.ts` no campo `school` de
-`GET /members/parents/children/:id/controls`, a concessão efetiva do perfil na fonte
-`institution_contract`). Leitura que falha não vira "sem escola": `schoolSeatFromControls`
-(`lib/child-school-seat.ts`, puro) dá `undefined` para a leitura que falhou, o campo torto e a vaga
-que o Members não conseguiu ler (`seatUnavailable`). "Se algo mudar" ganha as frases da
-escola (`schoolChanges`). Testes: `conta-planos.test.tsx`, `child-school-seat.test.ts` e
-`conta-escola-browser.mjs`.
+> **Lote D1 (06/12/2026):** a fonte Escola por perfil e as frases da escola em "Se algo mudar" foram
+> para Conta › Compras do Família (`familia/src/components/familia/school/children-school-access.tsx`,
+> `familia/src/server/child-school-seats.ts` e `familia/src/lib/child-school-seat.ts`). Como a área
+> dos pais saiu do Kids (proposta Família #32) e `/pais/conta` só leva ao Família, o código morto do
+> Kids saiu: `server/child-school-seats.ts`, `lib/child-school-seat.ts` e `child-school-seat.test.ts`.
+> Nada do Kids lê mais a vaga da escola pelas chaves dos pais. Detalhes: seção D1 de
+> `docs/implantacao/escola/README.md`.
 
 ## O tablet da escola e Atividades (Sistema Zero Escola, lote K, 05/12/2026)
 
