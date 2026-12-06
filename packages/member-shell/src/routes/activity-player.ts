@@ -33,6 +33,10 @@ import {
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
@@ -209,7 +213,12 @@ const storedProject = {
     const object = await storage.read(key, ATTEMPT_PROJECT_MAX_BYTES)
     if (sha256(object.bytes) !== source.data.sha256) return UNAVAILABLE()
     const text = new TextDecoder().decode(object.bytes)
-    return reply({ revision: source.data.revision, project: JSON.parse(text), text })
+    const project: unknown = JSON.parse(text)
+    // O ponto de partida publicado com extensão ainda em construção (Multiplayer, 06/12/2026) não
+    // chega à criança; o que ela mesma salvou continua abrindo.
+    if (source.data.kind !== 'saved' && studioProjectUsesUnreleasedExtension(project))
+      return failure('STUDIO_UNRELEASED_EXTENSION', STUDIO_UNRELEASED_EXTENSION_REFUSAL, 409)
+    return reply({ revision: source.data.revision, project, text })
   },
   /** Salva: o Members deriva a chave; o BFF grava os bytes e só então confirma. */
   async save(

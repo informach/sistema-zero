@@ -17,6 +17,10 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { StudioPublicProjectMetadataSchema } from '@sistemazero/core/studio/public-metadata'
 import {
+  STUDIO_UNRELEASED_EXTENSION_IDS,
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+} from '@sistemazero/core/studio/unreleased-extensions'
+import {
   AccessUnavailableError,
   ChannelNotFoundError,
   PostingNotAllowedError,
@@ -106,6 +110,10 @@ const MAX_STUDIO_META_EXTENSIONS = 8
  */
 function sanitizeStudioMeta(meta: ThreadStudioMeta | null | undefined): ThreadStudioMeta | null {
   if (!meta) return null
+  // Segunda barreira (a recusa principal é no BFF): extensão ainda em construção (Multiplayer,
+  // 06/12/2026) não vira post. Conferido antes do teto, sobre a lista inteira que chegou.
+  if (meta.extensions.some((id) => STUDIO_UNRELEASED_EXTENSION_IDS.includes(id.trim())))
+    throw new ValidationError(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
   const extensions = [...new Set(meta.extensions.map((id) => id.trim()).filter(Boolean))].slice(
     0,
     MAX_STUDIO_META_EXTENSIONS,

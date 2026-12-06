@@ -342,6 +342,18 @@ describe('analisar', () => {
     expect(chamadas).toHaveLength(0)
   })
 
+  test('extensão ainda em construção (Multiplayer) impede publicar o desafio, sem rodar nada', async () => {
+    const { executor, chamadas } = executorFalso(() => true)
+    const multiplayer = { id: 'multiplayer', version: '1.0.0', installedAt: 1 }
+    const comMultiplayer = await analisar(criar(executor), {
+      gabarito: { ...gabarito, installedExtensions: [multiplayer] },
+    })
+    expect(codigos(comMultiplayer)).toContain('PROJETO_EXTENSAO_EM_CONSTRUCAO')
+    expect(chamadas).toHaveLength(0)
+    const semMultiplayer = await analisar(criar(executor))
+    expect(codigos(semMultiplayer)).not.toContain('PROJETO_EXTENSAO_EM_CONSTRUCAO')
+  })
+
   test('tetos do desafio, regra inválida, repetidos e sem obrigatório', async () => {
     const servico = criar(executorFalso(() => true).executor)
     const muitos = Array.from({ length: 21 }, (_, i) => ({ ...usaRepetir, id: `o${i}` }))

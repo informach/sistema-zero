@@ -488,3 +488,31 @@ describe('publicar no mural escolhido (lote 17)', () => {
     })
   })
 })
+
+describe('extensão ainda em construção (Multiplayer, decisão de 06/12/2026)', () => {
+  function withMultiplayer(f: ReturnType<typeof fixture>) {
+    f.state.project.installedExtensions = [
+      { id: 'game-2d', version: '2.1.0', installedAt: 1 },
+      { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+    ]
+  }
+
+  test('o Estúdio livre e a aula recusam publicar, sem tocar no hub', async () => {
+    for (const publish of ['publishFree', 'publishLesson'] as const) {
+      const f = fixture()
+      withMultiplayer(f)
+      const response = await f[publish]()
+      expect(response.status).toBe(409)
+      const body = (await response.json()) as { error: { code: string; message: string } }
+      expect(body.error.code).toBe('STUDIO_UNRELEASED_EXTENSION')
+      expect(body.error.message).toContain('ainda está em construção')
+      expect(f.calls).toEqual([])
+    }
+  })
+
+  test('sem a extensão, a mesma publicação segue como antes', async () => {
+    const f = fixture()
+    f.state.project.installedExtensions = [{ id: 'game-2d', version: '2.1.0', installedAt: 1 }]
+    expect((await f.publishFree()).status).toBe(200)
+  })
+})
