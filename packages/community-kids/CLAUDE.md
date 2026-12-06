@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
+
+O player da aula (`cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx`) e o da oficina ao vivo
+usam `schoolOriginLessonDraftCloudFor` quando a leitura da aula diz `lessonDraftSource: 'canonical'`
+(decisão do servidor), e passam `deliveryUnavailable` (`lib/school-origin-lesson.ts`): o envio do
+desenho do Pinta e a galeria ainda leem a nuvem de sempre. Atalhos novos:
+`/api/aulas/[lessonId]/rascunhos/[tool]/[blockId]` (+ `/baixar`, `/reservar`, `/confirmar`). Prova de
+navegador: `tests/escola-casa-browser.mjs` (fixture `school-origin-lesson-browser.tsx`), no passo do
+Kids com escola.
+
 ## Python, Pinta e o que segue fechado no tablet (05/12/2026, lote C2b)
 
 `school-lesson-player.tsx`: o envio do desenho do Pinta abriu (sem `deliveryUnavailable.pinta`); a

@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/members
 
+## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
+
+`SchoolOriginLessonCreationsService` (`application/school-access/school-origin-lesson-creations.service.ts`,
+`createSchoolOriginLessonCreations` em `school-lesson-creations.composition.ts`) usa o mesmo
+`NativeLessonCreationsService` e o mesmo repositório canônico do crachá (C1): o tablet e a casa leem e
+gravam o mesmo item. A autorização é `SchoolOriginLessonCreationAccess` sobre o
+`LessonCreationAccessService` com a fonte atual do Auth da sessão do perfil: só a origem institucional
+(conta criadora nula) já admitida (`DrizzleSchoolOriginAdmissionReader`, só leitura: registro canônico,
+âncora e recibo das criações). ⚠️ O caminho de casa NUNCA admite: o `qualifyCreationSubjectGeneration`
+de escrita criaria a âncora, por isso a admissão é conferida antes. Recusas: `CREATION_PROFILE_NOT_SCHOOL_ORIGIN`
+(o perfil da família segue no V1) e `CREATION_PROFILE_NOT_ADMITTED`. Rotas privadas
+`POST /members/internal/school-origin/lesson-creations/:tool/:blockId/{read,download,reserve,intent,confirm,remove}`
+(`school-origin-lesson-creations.routes.ts`, só HMAC do member-shell, ator `learner_profile`).
+`LearningExecutionService.open` diz `lessonDraftSource: 'canonical'` na sessão do perfil de origem
+institucional. As ferramentas livres desse perfil seguem no V1 com a recusa tipada (o corte global).
+Provas: `tests/db/school-origin-lesson-creations.test.ts`, `tests/unit/school-origin-lesson-creations.test.ts`
+e `tests/integration/school-origin-lesson-creations-routes.test.ts`; a fixture da sessão do perfil
+institucional é `institutionalLearningActorFixture`.
+
 ## Admissão do perfil assumido da escola e o perfil da família no tablet (05/12/2026, lote C3)
 
 - **Admissão institucional.** O resgate `take_provisional` vai pela rota privada

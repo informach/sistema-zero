@@ -197,6 +197,30 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
      mesmos ids e arquivos"). Catálogo, missões e Zappy, liga e ranking, oficina ao vivo, equipe do
      Pensa, publicação do Estúdio livre no Hub e o público dos recados ainda leem a conta. O rascunho
      no tablet do perfil da família espera o corte global da fonte das criações.
+   - **C3b (frente Escola, 06/12):** fechados os rascunhos da aula em casa do perfil assumido da
+     escola. O mesmo escritor canônico do tablet (`NativeLessonCreationsService`), com a fonte atual
+     do Auth da sessão do perfil, só para a origem institucional já admitida (sem admitir nem
+     materializar; o perfil da família segue no V1, um gravador por perfil). Transporte privado
+     `POST /members/internal/school-origin/lesson-creations/:tool/:blockId/{read,download,reserve,
+     intent,confirm,remove}` (HMAC do member-shell, 18 rotas exatas na borda); BFF do Kids
+     `/api/aulas/:lessonId/rascunhos/...` com as mesmas conferências de bytes do C1; a leitura da
+     aula diz `lessonDraftSource: 'canonical'` e o player de casa troca de nuvem. O rascunho do
+     tablet abre em casa nos mesmos ids e arquivos. Prova SQL real em
+     `members/tests/db/school-origin-lesson-creations.test.ts`. Detalhes e limites na seção C3b de
+     `docs/implantacao/escola/README.md`.
+   - **Ainda em aberto deste item (limites do C3b), para a coordenação:**
+     - **Ferramentas livres do perfil assumido (Estúdio, Pinta e Molda livres):** seguem no V1, que
+       recusa esse perfil com `CREATION_PROFILE_SCHOOL_ORIGIN` e o texto honesto. Ligar é o corte
+       global da fonte das criações para esses perfis: portar seis pontos de chamada
+       (`studio-full-client`, `studio-pro-client`, `pinta-client`, `molda-client`,
+       `cenarios-client` e `arquipelago-aparencia`) aos protocolos canônicos selado, da paleta, do
+       grafo causal e das intenções numeradas, hoje só preparados (`NativeFreeCreationsService`,
+       `/members/internal/free-creations/*`, `native-free-creations-routes.ts`, o cliente nativo
+       do member-shell). Nenhum transporte foi montado.
+     - **Envio do desenho do Pinta e galeria em casa desse perfil:** ainda leem a fonte V1 (quem
+       entrega escolhe a fonte, regra do C2b); o bloco mostra o texto no lugar do botão e a aula
+       que exige um deles não conclui em casa. Pré-requisito do aceite do C5 quando a aula pedir o
+       envio do Pinta: falta o ramo de casa da entrega sobre o objeto canônico.
 4. **Implementar o S03.** Fonte privada atual Auth + Institutions para escola/turma/aluno/equipe;
    professor limitado às turmas atribuídas, coordenação/gestão conforme sua função. Claims e
    projeção velha não substituem essa fonte. Aprovação prende revisão/hash específicos do jogo;

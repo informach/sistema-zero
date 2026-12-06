@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, lote C3b)
+
+`routes/school-lesson-creations.ts` virou uma fábrica sobre uma autoridade (`createLessonDraftFileRoutes`):
+o tablet segue em `createSchoolLessonCreationRoutes`, e a casa é `createSchoolOriginLessonCreationRoutes`
+(`shell.routes.schoolOriginLessonDraft*`; no Kids, `/api/aulas/:lessonId/rascunhos/:tool/:blockId` e
+`/baixar`, `/reservar`, `/confirmar`). Só a sessão do perfil (`readLearningDeliverySession`), com
+`x-sz-session` e `x-sz-viewer` em toda chamada; os auxiliares de `server/school-lesson-creation-files.ts`
+recebem o `LessonDraftSubject` (`schoolOrigin: true` exige a conta criadora nula no tíquete e na fonte).
+Cliente: `createSchoolOriginLessonDraftCloud`/`schoolOriginLessonDraftCloudFor` em
+`lib/school-lesson-draft-transport.ts` (o mesmo `LessonDraftCloud`, marcas em
+`sz:creations-synced:canonical-lesson-*`). `LessonDetailView.lessonDraftSource` diz quando usar.
+Testes: `school-origin-lesson-creations-bff.test.ts` e `school-origin-lesson-draft-transport.test.ts`.
+
 ## O perfil da família no tablet da escola (05/12/2026, lote C3)
 
 `LessonPlayerContextValue.editorUnavailable`: com o texto, o `LessonSections` mostra o texto no lugar

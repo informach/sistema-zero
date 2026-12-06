@@ -3627,3 +3627,117 @@ Eram 80 erros de tipo. O comportamento não muda.
   arquivo vazava); no menu de casa, Oficinas fica logo depois de Cursos (a regra testada da frente
   das Oficinas) e Atividades vem em seguida, ao contrário do canvas do K7.
 
+
+### C3b. Os rascunhos da aula em casa do perfil assumido da escola (commit local)
+
+Fecha a parte da lacuna do C3 que trava o C5: o perfil que a família assumiu da escola não guardava
+em casa os rascunhos do Estúdio, do Pinta e do Molda da aula, e não via em casa o que guardou no
+tablet. Não é decisão nova de produto. O desenho manda um gravador por perfil, sem adotar o
+histórico V1. Para o perfil de origem institucional, o único gravador permitido é o canônico, então
+montá-lo em casa não cria dois gravadores.
+
+- **Members: o serviço de casa** (`application/school-access/school-origin-lesson-creations.service.ts`,
+  `createSchoolOriginLessonCreations` em `school-lesson-creations.composition.ts`).
+  - Usa o mesmo `NativeLessonCreationsService` e o mesmo repositório canônico do tablet (C1). São os
+    mesmos itens: perfil, ferramenta, bloco e geração. Nada é copiado.
+  - A autorização é o `LessonCreationAccessService` de sempre, só com a fonte atual do Auth da sessão
+    do perfil (`createCurrentLearningActorHttpGateway`). O crachá, o responsável e o ciclo de vida da
+    conta recusam.
+  - `SchoolOriginLessonCreationAccess` decide antes de qualquer leitor ou gravador. Só passa o perfil
+    de origem institucional que o Auth atesta (conta criadora nula). O perfil criado pela família
+    recusa com `CREATION_PROFILE_NOT_SCHOOL_ORIGIN` (409) e segue no V1.
+  - O perfil tem de estar admitido (C3 ou crachá): o registro canônico vivo com a mesma impressão da
+    escola, a âncora da geração e o recibo das criações (`DrizzleSchoolOriginAdmissionReader`, só
+    leitura). Sem isso, `CREATION_PROFILE_NOT_ADMITTED` (409). O caminho de casa nunca admite e nunca
+    materializa o perfil, nem num GET nem numa reserva.
+  - O dono dos fatos é o perfil. A conta da família só autoriza a sessão e nunca entra numa linha.
+- **Members: o transporte privado** (`interfaces/http/routes/school-origin-lesson-creations.routes.ts`).
+  `POST /members/internal/school-origin/lesson-creations/:tool/:blockId/` com `read`, `download`,
+  `reserve`, `intent`, `confirm` e `remove`. Só o HMAC do consumidor `member-shell`, com o token
+  interno. Recusa `authorization` e `x-auth-*`. O corpo só aceita o ator `learner_profile`.
+- **Members: a decisão na leitura da aula.** `LearningExecutionService.open` devolve
+  `lessonDraftSource: 'canonical'` na sessão do perfil de origem institucional. O perfil da família
+  não recebe o campo. Quem decide é o servidor, pela proveniência que o Auth atesta.
+- **Borda** (`api-gateway/src/infrastructure/config/school-origin-lesson-creations-routes.ts`). As 18
+  rotas exatas: cada ferramenta no seu caminho literal, seis operações, só `POST`, só o HMAC do
+  member-shell, limite por perfil (`actor.actor.profileId`). A política do Kids não alcança nenhuma.
+- **member-shell: o BFF** (`routes/school-lesson-creations.ts`). O BFF do C1 virou uma fábrica sobre
+  uma autoridade, e o tablet segue igual. `createSchoolOriginLessonCreationRoutes` é a casa. No Kids,
+  `/api/aulas/:lessonId/rascunhos/:tool/:blockId` (ler e apagar), `/baixar`, `/reservar` e
+  `/confirmar`.
+  - Só a sessão do perfil do Kids (`readLearningDeliverySession`), nunca o responsável, o suporte ou
+    o crachá. Toda chamada pede `x-sz-session` igual à sessão do perfil e `x-sz-viewer` igual ao
+    perfil, inclusive as leituras.
+  - As mesmas conferências do C1, pelos mesmos auxiliares (`server/school-lesson-creation-files.ts`):
+    pedido hasheado no BFF, tíquete conferido, bytes, gzip, formato, impressão digital, partes,
+    intenção imutável, só endereços derivados da fonte, PUT criado uma vez e confirmação com uma fonte
+    nova. Em casa, o tíquete e a fonte também precisam da conta criadora nula.
+  - Do Members passam com o código só os 403 `ACCESS_DENIED`. Outro 401 ou 403 vira 502.
+- **member-shell: o cliente** (`lib/school-lesson-draft-transport.ts`).
+  `createSchoolOriginLessonDraftCloud` e `schoolOriginLessonDraftCloudFor({lessonId, viewerId})`:
+  o mesmo contrato `LessonDraftCloud` e o mesmo protocolo do tablet, com os recados de casa ("neste
+  aparelho"). As marcas de sincronia ficam no aparelho, numa chave própria
+  (`sz:creations-synced:canonical-lesson-*`), sem misturar as revisões do V1.
+- **Kids.** O player da aula e o da oficina ao vivo usam essa nuvem quando a leitura da aula diz
+  `lessonDraftSource: 'canonical'`. O que a criança guardou no tablet abre em casa. O recado do C3
+  "este trabalho ainda não fica guardado na conta" não aparece mais na aula desse perfil. O envio do
+  desenho do Pinta e a entrega pela galeria mostram o texto no lugar do botão (ver Limites).
+- **Provas locais** (um arquivo por vez):
+  - members no Postgres local, banco novo: `tests/db/school-origin-lesson-creations.test.ts` (4 de 4).
+    O rascunho guardado no tablet abre em casa na mesma revisão e no mesmo endereço; a casa grava a
+    próxima revisão e o tablet lê a mesma; apagar em casa vale no tablet; nenhuma linha leva a conta
+    nem a família. Sem admissão, ler e reservar recusam sem perfil, âncora, recibo, intenção ou item.
+    Outro perfil admitido não alcança o rascunho do colega. O perfil criado pela família recusa com
+    o código e o V1 segue gravando. Sem as duas guardas, os dois casos de recusa falharam (patch
+    revertido). Também `school-lesson-creations` (5) e `school-lesson-c2b` (4);
+  - members: `school-origin-lesson-creations` (7), `school-origin-lesson-creations-routes` (4),
+    `school-lesson-creations.service` (6), `school-lesson-creations-routes` (4),
+    `school-lesson-sequence` (10) e `learning-execution-window` (6);
+  - gateway: `school-origin-lesson-creations-routes` (3), `config` (64), `route-registry` (41),
+    `assurance-config` (2), `native-free-creations-routes-config` (4) e
+    `protected-route-telemetry` (10);
+  - member-shell: `school-origin-lesson-creations-bff` (5), `school-origin-lesson-draft-transport`
+    (3), `school-lesson-creations-bff` (13), `school-lesson-draft-transport` (14),
+    `school-learning-c2b-bff` (15) e `kids-bff-policy` (9);
+  - Kids: `copy-sem-travessao` (3), `copy-vocabulario` (7), `copy-sem-ia` (3),
+    `lesson-completion-refresh` (10), `lesson-footer-layout` (4), `lesson-refresh` (6) e
+    `lesson-sections` (59); o fixture novo empacotado com o mesmo `bun build` da prova;
+  - Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as provas de navegador.
+  A prova nova `community-kids/tests/escola-casa-browser.mjs` entrou no passo "Kids com escola no
+  tablet": a aula de casa com o player real do Kids e um bloco do Pinta, o rascunho lido, reservado e
+  confirmado pelo BFF de casa com as duas provas, nada na nuvem de sempre, o texto do envio e
+  nenhum "ainda não fica guardado na conta".
+- **Limites:**
+  - **As ferramentas livres do perfil assumido seguem sem guardar na conta.** O Estúdio, o Pinta e o
+    Molda livres continuam no V1, que recusa esse perfil com `CREATION_PROFILE_SCHOOL_ORIGIN` e o
+    texto honesto ("ainda não fica guardado na conta. Ele continua guardado neste aparelho."). O
+    caminho canônico existe só preparado para o corte global: `NativeFreeCreationsService`, o
+    transporte `/members/internal/free-creations/{learner,adult}/*`, as rotas da borda
+    `native-free-creations-routes.ts`, o cliente `server/native-free-creations-client.ts` e os
+    auxiliares de arquivo do member-shell, e o grafo causal canônico do Pinta. Ligar exige portar
+    seis pontos de chamada a três protocolos canônicos: o Estúdio completo e o Estúdio Pro
+    (`studio-full-client.tsx` e `studio-pro-client.tsx`, o protocolo selado: cabeça, tíquete e prova
+    do selo), o Pinta (`pinta-client.tsx`, a paleta e o grafo causal), o Molda (`molda-client.tsx`,
+    as intenções numeradas e o espelho da paleta do Pinta), os Cenários (`cenarios-client.tsx`, as
+    intenções numeradas do Molda) e a aparência do Arquipélago (`arquipelago-aparencia.ts`). É o
+    corte global da fonte das criações para esses perfis, com risco no caminho V1 da família. Nenhum
+    transporte das ferramentas livres foi montado. Nenhum texto do Kids ou do Família promete guardar
+    criação livre desse perfil.
+  - **O envio do desenho do Pinta e a galeria, em casa, para esse perfil.** O envio copia o rascunho
+    da nuvem de sempre (`pintaLessonDraftSealedKey`) e o Members confere a fonte V1 na conta e na
+    família (regra do C2b: quem entrega escolhe a fonte). A galeria escolhe criações livres, que esse
+    perfil não guarda. Os dois falhariam: o bloco mostra o texto no lugar do botão, e a aula que exige
+    um deles não conclui em casa. As vagas de arte do Estúdio dependem do desenho entregue. Corrigir
+    pede o ramo de casa da entrega sobre o objeto canônico, como o C2b fez no tablet.
+  - **A conferência "envio em dia" lê o índice V1** (`readCreationDraftStateRows`), para todo sujeito,
+    em casa e no tablet (já era assim desde o C2). Para esse perfil ela não vê o rascunho canônico e
+    não pede o reenvio depois de uma mudança. Não trava nada.
+  - **O perfil da família ligado à escola** (`link_existing`) segue no V1 em casa e sem rascunho no
+    tablet, até o corte global (C3).
+  - **Publicação.** Mural, galeria pública, remix e links de jogar desse perfil seguem como estavam. O
+    mural da escola é do C4.
+  - Os limites do C1 continuam: as partes do Estúdio com o gzip do aparelho, a retirada dos objetos
+    antigos sem o trabalhador ligado, sem lista de rascunhos. Cada operação de casa pergunta ao Auth
+    pela sessão do perfil (três leituras paralelas) e lê a admissão no Members.
+  - O `typecheck`, o `next build`, as suítes inteiras e as provas de navegador não rodaram aqui.
