@@ -200,3 +200,19 @@ test('a concept not yet created is incomplete while ambiguous candidates remain 
     ),
   ).toBe(false)
 })
+
+test('a newer Bridge source or missing IR is not evidence that a private concept is absent', () => {
+  const reference = project([memory('temChave', 'author-memory')])
+  for (const actual of [
+    { ...project([memory('possoAbrir', 'learner-memory')]), bridgeCodeAhead: true },
+    { files: { 'script.js': 'let possoAbrir = false' } },
+  ])
+    expect(() =>
+      evaluateStudioProjectStructure(
+        { type: 'declaresVariable', name: 'temChave' },
+        actual,
+        initial,
+        [reference],
+      ),
+    ).toThrow(ProjectSymbolResolutionError)
+})
