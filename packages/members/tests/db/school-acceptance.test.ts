@@ -15,7 +15,6 @@ import { randomUUID } from 'node:crypto'
 import { CREATION_LIMITS } from '@sistemazero/core/creations'
 import {
   type LearningDeliveryActor,
-  type SchoolLearningScopeAuthority,
   type SchoolLearningScopeRequest,
   SchoolLearningScopeSchema,
 } from '@sistemazero/core/learning-identity'
@@ -47,6 +46,7 @@ import { SchoolOriginCreationSourceRequiredError } from '../../src/domain/creati
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
+import type { SchoolLearningScopeAuthority } from '../../src/domain/ports/school-learning-scope-authority.port'
 import { SchoolSeatRequiredError } from '../../src/domain/school-access/school-access.errors'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'

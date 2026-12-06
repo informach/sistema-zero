@@ -10,7 +10,11 @@ import { POST_FAROL, POST_MEU_MUDOU, POST_NAVE, wallApi } from './fixtures/schoo
 // da sessão do crachá. Revisão do C4: "Ver mais" traz a segunda página com o cursor e o próprio
 // envio que mudou depois do envio também pode sair.
 await runSchoolTabletBrowser(
-  { artifacts: 'escola-k5-mural', overrides: wallApi },
+  {
+    artifacts: 'escola-k5-mural',
+    // O executor chama `overrides(path, method, body, search)`; o BFF falso do mural lê a busca.
+    overrides: (path, method, _body, search) => wallApi(path, method, search),
+  },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
     await page.goto(`${origin}/escola/mural`)
     await page.getByRole('heading', { name: 'Mural da Escola Ipê Amarelo' }).waitFor()
