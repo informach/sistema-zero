@@ -1,0 +1,104 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { LearnerRemovalCreationsPendingError } from '../../src/domain/account-removal/learner-removal-errors'
+import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+/**
+ * Exclusão definitiva do perfil da criança, no Postgres real com as migrations do Members: o par
+ * apaga as criações pela função da virada (0289/0290). O perfil sem linha canônica fica cercado
+ * por `learner_profile_erasure_fences`; com a fonte das criações pausada, nada muda e não há recibo.
+ */
+const at = new Date('2026-12-06T12:00:00.000Z')
+const iso = at.toISOString()
+
+describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações (Postgres)', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  const sql = () => database.connection.sql
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase()
+  }, 120_000)
+  afterAll(async () => {
+    await database?.close()
+  })
+
+  /** Um perfil antigo, sem linha canônica, com duas criações V1 e uma narração do Zappy. */
+  async function seed() {
+    const account = randomUUID(),
+      profile = randomUUID()
+    const q = sql()
+    for (const [tool, item] of [
+      ['studio', 'obra-estudio'],
+      ['molda', 'obra-molda'],
+    ] as const)
+      await q`insert into members.creations (id,audience,user_id,account_id,tool,item_id,name,kind,item_updated_at,created_at,synced_at,revision,storage_ref,format_version)
+      values (${randomUUID()},'kids',${profile},${account},${tool},${item},'Obra','pro',${iso},${iso},${iso},1,'r',7)`
+    await q`insert into members.private_narrations (id,profile_id,account_id,chars,attempts,status,lease_id,lease_until,created_at)
+    values (${randomUUID().replaceAll('-', '')},${profile},${account},10,1,'ready',${randomUUID()},${iso},${iso})`
+    return { account, profile }
+  }
+  const purge = (account: string, profile: string, operationId = randomUUID()) =>
+    new DrizzleLearnerRemovalPeerRepository(database.connection.db, () => at).purge(
+      {
+        purpose: 'learner_removal_peer_v1',
+        namespace: 'members',
+        operationId,
+        target: { kind: 'learner_profile', profileId: profile },
+        expectedPurposeHash: 'a'.repeat(64),
+      },
+      { validUntil: Date.now() + 60_000, assertCurrent: () => Date.now(), requestedBy: account },
+    )
+  const rows = async (table: string, column: string, id: string) => {
+    const [row] = await sql().unsafe(
+      `select count(*)::int as n from members.${table} where ${column}=$1`,
+      [id],
+    )
+    return Number(row?.n ?? 0)
+  }
+
+  test('perfil sem linha canônica: cercado, as criações saem e a retirada fica agendada', async () => {
+    const { account, profile } = await seed()
+    const receipt = await purge(account, profile)
+
+    expect(receipt.deleted.creations).toBe(2)
+    expect(receipt.deleted.private_narrations).toBe(1)
+    expect(receipt.queued.creation_prefixes).toBeGreaterThan(0)
+    expect(receipt.retained).toEqual({})
+    expect(await rows('creations', 'user_id', profile)).toBe(0)
+    expect(await rows('private_narrations', 'profile_id', profile)).toBe(0)
+    expect(await rows('learner_profile_erasure_fences', 'profile_id', profile)).toBe(1)
+    const [erasure] =
+      await sql()`select prefixes from members.creation_subject_erasures where subject_kind='learner_profile' and subject_id=${profile}`
+    expect(erasure?.prefixes).toContain(`creations/${profile}/`)
+
+    // Repetir a mesma operação devolve o mesmo recibo.
+    expect(await purge(account, profile, receipt.operationId)).toEqual(receipt)
+  }, 120_000)
+
+  test('fonte das criações pausada: nada muda, sem recibo, e o Auth tenta de novo', async () => {
+    const { account, profile } = await seed()
+    const operation = randomUUID()
+    await sql()`insert into members.creation_source_operations (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
+    values (${operation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},'frozen',1,'{}'::jsonb,${'b'.repeat(64)},${iso})`
+    await sql()`update members.creation_source_controls set mode='frozen',version=1,operation_id=${operation} where id='creations'`
+    const operationId = randomUUID()
+    let error: unknown = null
+    try {
+      await purge(account, profile, operationId)
+    } catch (caught) {
+      error = caught
+    } finally {
+      await sql()`update members.creation_source_controls set mode='legacy',version=0,operation_id=null where id='creations'`
+    }
+    expect(error).toBeInstanceOf(LearnerRemovalCreationsPendingError)
+    expect(await rows('creations', 'user_id', profile)).toBe(2)
+    expect(await rows('private_narrations', 'profile_id', profile)).toBe(1)
+    expect(await rows('learner_profile_erasure_fences', 'profile_id', profile)).toBe(0)
+    expect(await rows('learner_removal_peer_receipts', 'operation_id', operationId)).toBe(0)
+
+    // De volta ao legado, a mesma operação termina.
+    const receipt = await purge(account, profile, operationId)
+    expect(receipt.deleted.creations).toBe(2)
+    expect(await rows('creations', 'user_id', profile)).toBe(0)
+  }, 120_000)
+})

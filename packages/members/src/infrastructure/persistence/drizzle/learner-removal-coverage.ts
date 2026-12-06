@@ -97,21 +97,24 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   help_routes: deleted,
   help_route_events: deleted,
 
-  // Retidos, a operação vai à revisão: as criações (esperam a função da frente Escola), as
-  // narrações e o Pensa canônico (`learning_pensa_*`, ainda sem escritor).
-  learning_creations: retained('subject'),
-  creations: retained('user_id'),
-  creation_subject_bindings: retained('user_id'),
-  creation_inventory_floors: retained('user_id'),
-  studio_sealed_heads: retained('user_id'),
-  studio_sealed_objects: retained('user_id'),
-  pinta_causal_units: retained('user_id'),
-  pinta_causal_objects: retained('user_id'),
-  gallery_copy_attempts: retained('user_id'),
-  studio_builder_jobs: retained('user_id'),
-  studio_builder_project_deletions: retained('user_id'),
-  lesson_creation_intents: retained('subject'),
-  learning_lesson_creation_objects: retained('subject'),
+  // As criações: `eraseCanonicalSubjectCreationsOn` (virada, peça 1, members 0289/0290), na mesma
+  // transação, nos dois armazenamentos. Com a fonte pausada, a operação volta sem recibo e o Auth
+  // tenta de novo (`LEARNER_REMOVAL_CREATIONS_PENDING`).
+  learning_creations: deleted,
+  creations: deleted,
+  creation_subject_bindings: deleted,
+  creation_inventory_floors: deleted,
+  studio_sealed_heads: deleted,
+  studio_sealed_objects: deleted,
+  pinta_causal_units: deleted,
+  pinta_causal_objects: deleted,
+  gallery_copy_attempts: deleted,
+  studio_builder_jobs: deleted,
+  studio_builder_project_deletions: held(
+    'cerca curta do construtor do Estúdio: vence sozinha (`purgeExpired`); apagar ressuscitaria um pedido em voo',
+  ),
+  lesson_creation_intents: deleted,
+  learning_lesson_creation_objects: deleted,
   creation_subject_generations: held(
     'âncora imutável das criações (gatilho); o perfil fica cercado pela `deleted_at`',
   ),
@@ -127,19 +130,19 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   pensa_operations: held('operação de IA cancelada e guardada como registro de uso'),
   pensa_checkpoints: deleted,
   pensa_deletion_jobs: held('a fila de retirada dos arquivos do Pensa'),
-  // O áudio fica em `creations/<perfil>/`, que a função de criações da frente Escola retira.
-  private_narrations: retained('profile_id'),
+  // O áudio fica em `creations/<perfil>/voice/`, retirado com a pasta pelo apagamento das criações.
+  private_narrations: deleted,
   ai_usage_reservations: held('reserva de IA devolvida, guardada como registro de uso'),
   creation_profile_origins: held(
     'âncora imutável das criações (gatilho); o perfil fica cercado pela `deleted_at`',
   ),
-  learning_creation_inventory_floors: retained('subject'),
-  learning_molda_objects: retained('subject'),
-  learning_pinta_causal_objects: retained('subject'),
-  learning_pinta_causal_units: retained('subject'),
-  learning_studio_sealed_heads: retained('subject'),
-  learning_studio_sealed_objects: retained('subject'),
-  numbered_creation_intents: retained('subject'),
+  learning_creation_inventory_floors: deleted,
+  learning_molda_objects: deleted,
+  learning_pinta_causal_objects: deleted,
+  learning_pinta_causal_units: deleted,
+  learning_studio_sealed_heads: deleted,
+  learning_studio_sealed_objects: deleted,
+  numbered_creation_intents: deleted,
   learning_pensa_bindings: retained('subject'),
   learning_pensa_checkpoints: retained('subject'),
   learning_pensa_cleanup_jobs: retained('subject'),
