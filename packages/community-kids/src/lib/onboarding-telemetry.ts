@@ -1,7 +1,8 @@
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { GUIDE_VERSION, PARENT_ACCESS_GUIDE_VERSION } from '@/lib/guide'
+import { GUIDE_VERSION } from '@/lib/guide'
 
-export const ONBOARDING_AUDIENCES = ['parent', 'child'] as const
+/** Só a criança: o guia dos pais saiu do Kids (camada 3 do corte da área dos pais). */
+export const ONBOARDING_AUDIENCES = ['child'] as const
 export const ONBOARDING_ACTIONS = [
   'welcome_opened',
   'welcome_completed',
@@ -41,7 +42,7 @@ export interface OnboardingEvent {
 export function trackOnboardingEvent(event: OnboardingEvent): void {
   if (typeof window === 'undefined') return
   const body = JSON.stringify({
-    version: event.audience === 'parent' ? PARENT_ACCESS_GUIDE_VERSION : GUIDE_VERSION,
+    version: GUIDE_VERSION,
     ...event,
   })
   void fetch('/api/onboarding/events', {

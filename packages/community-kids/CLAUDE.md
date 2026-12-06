@@ -139,10 +139,11 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
   (`parentAreaHref`, encerra a sessão da criança antes) e a Ajuda para entrar usam
   `familiaHref(...)`. A sessão parental antiga que cai na área da criança (`(app)/layout.tsx`) e
   `/perfis?manage=1` vão a `/minha-familia` do Família.
-- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`), o `StudentAreaButton` (mesmo
-  sem uso), os cheques defensivos de `kind === 'parent'` (hub e Arquipélago) e o
-  `PARENT_ACCESS_GUIDE_VERSION` da telemetria. O tipo de sessão `parent` sai na **fase 2**
-  (member-shell, auth, gateway).
+- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`) e o `StudentAreaButton` (mesmo
+  sem uso). Na camada 3 da fase 2 (06/12/2026) saíram o tipo de sessão `parent` (member-shell, auth,
+  gateway), os cheques `kind === 'parent'` (layout, `/perfis`, hub e Arquipélago), o guia dos pais
+  da telemetria (`PARENT_ACCESS_GUIDE_VERSION`, audiência `parent`) e o `api/study/forget`, que no
+  Kids sempre recusava (esquecer o aparelho é do Família).
 - Testes: `tests/familia-redirects.test.tsx` e o `e2e/login.spec.ts` (com `COMMUNITY_URL` no
   `playwright.config.ts`).
 
