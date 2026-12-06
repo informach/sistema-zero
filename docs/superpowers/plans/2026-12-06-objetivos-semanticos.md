@@ -173,13 +173,23 @@ Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de 
   Condições e limites em `docs/qa/2026-12-06-objectives-performance-baseline.md`.
 - A correção urgente de acesso continua nas duas stagings. Estas mudanças semânticas continuam
   somente na branch de implementação; não foram anunciadas ou publicadas como solução completa.
-- Instrumentação de fases: imagem e testes 3D clássico/Pro aprovados na rodada47666662941.
-  No primeiro par correto, a candidata instrumentada levou29,600s; os outros controles continuam
-  em acompanhamento. Prontidão por objetivo de2,967–3,261s; ações de2,990–9,343s. É uma amostra
+- Instrumentação de fases: rodada47666662941 aprovada, incluindo imagem, testes 3D clássico/Pro
+  e todos os controles. No único par correto diagnóstico, a candidata instrumentada levou29,600s.
+  Prontidão por objetivo de2,967–3,261s; ações de2,990–9,343s. É uma amostra
   diagnóstica, não prova de ganho. Próximo passo: reduzir repetição de cenários e custo de
   prontidão com provas de comportamento, sem compartilhar mundos/estado ou antecipar aprovação.
 - Perfil e contrato gerados oficialmente no GitHub já preservados em `d9e1d8ce31`, com
   fingerprint dos180 arquivos conferido; nenhuma compilação foi executada na máquina local.
+  A rodada completa47667537070 também passou:244 testes, tipos Core/Studio e inventário.
+- Preparação estrutural antes do executor: RED47668230838 demonstrou uma chamada remota mesmo
+  quando a prova estrutural acabaria inconclusiva. Em `cc44e032b8`, as duas entradas JS do serviço
+  agora preparam uma única vez os resultados estruturais antes da execução. A composição posterior
+  aceita resultados remotos somente para objetivos de execução; não sobrescreve uma rejeição
+  estrutural nem aceita resultado ausente. Preservadas as rechecagens de posse/revisão e a ordem
+  de persistência/recompensa. GREEN focal47668548933:267 testes, incluindo preparação, chamada
+  remota evitada, controle de objetivo não cumprido e progressão das aulas. Tipos Core/Studio/Members
+  em qualificação completa47668549036; ampliada a matriz para os testes de objetivos HTTP,
+  persistência/XP, Arquipélago e regras privadas de bibliotecas. Ainda não é promoção do motor inteiro.
 
 ### Limites que ainda impedem encerrar o motor
 

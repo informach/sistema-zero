@@ -41,6 +41,8 @@ jobs:
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckPreparation.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckAuthoring.test.ts src/ir/collectionMemoryGuards.test.ts src/ir/__tests__/programmingSymbols.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/objective-analysis-preflight.test.ts tests/integration/section-progression.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/section-objectives-analysis-limit.test.ts tests/integration/section-objectives.test.ts tests/integration/section-objectives-execution.test.ts
+      - run: bun --no-env-file test --cwd packages/members tests/unit/arquipelago-objectives.service.test.ts tests/unit/arquipelago-objectives-c02.test.ts tests/unit/activity-studio-objective-rules.test.ts
   types:
     if: inputs.contracts_only != true
     runs-on: ubuntu-24.04

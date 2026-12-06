@@ -62,8 +62,9 @@ uma amostra. Isso não equivale à série de vinte amostras nem demonstra melhor
 
 A imagem passou por tipos do runtime, validações da imagem e testes 3D clássico/Pro, incluindo
 retorno incorreto, erro de página e rede bloqueada. No par correto, a referência levou34,523s
-e a candidata instrumentada29,600s, com os cinco resultados corretos. As outras famílias de
-controle continuam sendo acompanhadas nesta rodada.
+e a candidata instrumentada29,600s, com os cinco resultados corretos. A rodada terminou aprovada:
+renomeação coerente e os controles sem memória, sem decisão e sem movimento mantiveram os
+resultados esperados. Cada cenário executou um par, não vinte amostras.
 
 Na candidata correta, os tempos por objetivo foram:
 
