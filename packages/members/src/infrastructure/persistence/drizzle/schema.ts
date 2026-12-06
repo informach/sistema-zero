@@ -3,6 +3,7 @@ import {
   activityDemoPrivateObjects,
   activityDemoPrivateOperations,
 } from './activity-demo-private.schema'
+import { creationSubjectErasures } from './creation-subject-erasure.schema'
 import { creationToolEnum } from './creation-tool.schema'
 import { editorialItems } from './editorial.schema'
 import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
@@ -13,6 +14,7 @@ export {
   activityDemoPrivateObjects,
   activityDemoPrivateOperations,
 } from './activity-demo-private.schema'
+export { creationSubjectErasures } from './creation-subject-erasure.schema'
 export { creationToolEnum } from './creation-tool.schema'
 export { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
 export { liveHomeCopyRetirements } from './live-home-copy-retirement.schema'
@@ -7099,6 +7101,7 @@ export const journeyExecutions = members.table(
 
 export const schema = {
   activityAttemptObjects,
+  creationSubjectErasures,
   learnerRemovalPeerReceipts,
   liveHomeCopyRetirements,
   activityDemoPrivateObjects,

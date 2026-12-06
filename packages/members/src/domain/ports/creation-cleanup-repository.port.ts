@@ -1,8 +1,16 @@
 /**
  * Tipos de job que um worker pode DECLARAR que entende, além da limpeza de conta (sempre
  * entendida). `pensa` = apagar só os arquivos de um plano, SEM finalizar exclusão de conta.
+ * `subject-erasure` = os prefixos das criações de UM sujeito (`creation_subject_erasures`), também
+ * sem finalizar a conta: o job não leva conta nem perfis.
  */
-export const CREATION_CLEANUP_SCOPES = ['pensa', 'gallery', 'pinta', 'studio-seal'] as const
+export const CREATION_CLEANUP_SCOPES = [
+  'pensa',
+  'gallery',
+  'pinta',
+  'studio-seal',
+  'subject-erasure',
+] as const
 export type CreationCleanupScope = (typeof CREATION_CLEANUP_SCOPES)[number]
 
 interface CreationCleanupFields {
@@ -13,9 +21,13 @@ interface CreationCleanupFields {
   attempts: number
 }
 
-/** An institutional copy can never be interpreted as deletion of an account. */
+/** An institutional copy or a subject erasure can never be interpreted as deletion of an account. */
 export type CreationCleanupJob = CreationCleanupFields &
-  ({ scope?: CreationCleanupScope; accountId: string } | { scope: 'gallery'; accountId: null })
+  (
+    | { scope?: CreationCleanupScope; accountId: string }
+    | { scope: 'gallery'; accountId: null }
+    | { scope: 'subject-erasure'; accountId: null }
+  )
 
 /** Fila durável da limpeza R2 posterior ao vencimento das URLs pré-assinadas. */
 export interface CreationCleanupRepository {

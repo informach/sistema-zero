@@ -1,0 +1,508 @@
+import { randomUUID } from 'node:crypto'
+import {
+  CREATION_OBJECT_RELEASE_GRACE_MS,
+  CREATION_STORAGE_TOOLS,
+  creationStorageKey,
+} from '@sistemazero/core/creations'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import { and, asc, eq, inArray, isNotNull, isNull, lt, lte, or, type SQL, sql } from 'drizzle-orm'
+import { CreationHistoryUnavailableError } from '../../../domain/creations/creation-history'
+import {
+  CANONICAL_CREATION_ERASURE_TABLES,
+  CREATION_SUBJECT_ERASURE_POLICY,
+  type CreationErasureSubject,
+  CreationErasureSubjectSchema,
+  type CreationErasureTable,
+  type CreationSourceMode,
+  CreationSubjectErasureConflictError,
+  type CreationSubjectErasurePending,
+  type CreationSubjectErasureReceipt,
+  LEGACY_CREATION_ERASURE_TABLES,
+  type ParsedCreationErasureSubject,
+} from '../../../domain/creations/creation-subject-erasure'
+import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
+import { lockCanonicalSubject } from './canonical-subject-lock'
+import {
+  creationSubjectErasurePrefixListPattern,
+  creationSubjectErasures,
+} from './creation-subject-erasure.schema'
+import type { Database } from './db'
+import { galleryCopyAttemptPrefix } from './gallery-copy.repository'
+import { galleryCopyAttempts } from './schema'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+type Budget = () => Promise<void>
+
+const T = (table: string) => sql`${sql.identifier('members')}.${sql.identifier(table)}`
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+/** Sondas só para derivar os prefixos das funções de chave existentes (nada é gravado nelas). */
+const PROBE_ITEM = 'sz-erasure-probe'
+const PROBE_BLOCK = '00000000-0000-4000-8000-000000000000'
+const FREE_PROBE_TAIL = `studio/${PROBE_ITEM}/1.json.gz`
+const LESSON_PROBE_TAIL = `lesson-studio/${PROBE_BLOCK}/1.json.gz`
+/** Teto da lista de prefixos (as cópias exatas da galeria entram uma a uma no caso do UUID igual). */
+const MAX_PREFIXES = 4096
+
+function subjectIdOf(subject: ParsedCreationErasureSubject) {
+  return subject.kind === 'adult_account' ? subject.accountId : subject.profileId
+}
+function legacyAudienceOf(subject: ParsedCreationErasureSubject) {
+  return subject.kind === 'adult_account' ? ('adult' as const) : ('kids' as const)
+}
+function stripProbe(key: string, tail: string) {
+  if (!key.endsWith(tail)) throw new Error('A régua de endereço das criações mudou.')
+  return key.slice(0, -tail.length)
+}
+/**
+ * As chaves canônicas dependem só do tipo e do id do sujeito (o criador e a proveniência não
+ * entram no endereço). A sonda usa um criador qualquer só para passar no esquema da identidade.
+ */
+function probeIdentity(subject: ParsedCreationErasureSubject): LearningStorageIdentity {
+  return subject.kind === 'adult_account'
+    ? { kind: 'adult_account', accountId: subject.accountId }
+    : {
+        kind: 'learner_profile',
+        profileId: subject.profileId,
+        creatorAccountSnapshotId: subject.creatorAccountSnapshotId ?? subject.profileId,
+      }
+}
+
+/** `creations/<perfil>/` ou `creations/adult/<conta>/`, pela régua das chaves V1. */
+export function legacySubjectCreationPrefix(input: CreationErasureSubject): string {
+  const subject = CreationErasureSubjectSchema.parse(input)
+  return stripProbe(
+    creationStorageKey(subjectIdOf(subject), 'studio', PROBE_ITEM, 1, legacyAudienceOf(subject)),
+    FREE_PROBE_TAIL,
+  )
+}
+
+/** `subject-creations/v1/<tipo>/creations/[adult/]<id>/`, por `canonicalCreationObjectKey`. */
+export function canonicalSubjectCreationPrefix(input: CreationErasureSubject): string {
+  const subject = CreationErasureSubjectSchema.parse(input)
+  return stripProbe(
+    canonicalCreationObjectKey(
+      probeIdentity(subject),
+      legacySubjectCreationPrefix(subject) + FREE_PROBE_TAIL,
+    ),
+    FREE_PROBE_TAIL,
+  )
+}
+
+/**
+ * `subject-lesson-creations/v1/<tipo>/<geração>/creations/[adult/]<id>/`, por
+ * `canonicalLessonCreationObjectKey` e a âncora do sujeito (`creation_subject_generations`).
+ */
+export function canonicalSubjectLessonCreationPrefix(
+  input: CreationErasureSubject,
+  generation: string,
+): string {
+  const subject = CreationErasureSubjectSchema.parse(input)
+  return stripProbe(
+    canonicalLessonCreationObjectKey(
+      probeIdentity(subject),
+      generation,
+      legacySubjectCreationPrefix(subject) + LESSON_PROBE_TAIL,
+    ),
+    LESSON_PROBE_TAIL,
+  )
+}
+
+/** O texto do jsonb (`["a", "b"]`), como o CHECK da tabela o lê. */
+function jsonbArrayText(values: readonly string[]) {
+  return `[${values.map((value) => JSON.stringify(value)).join(', ')}]`
+}
+
+/** A mesma régua do CHECK `creation_subject_erasures_prefixes_ck`. */
+export function creationSubjectErasurePrefixesValid(
+  input: CreationErasureSubject,
+  prefixes: readonly string[],
+): boolean {
+  const subject = CreationErasureSubjectSchema.parse(input)
+  if (prefixes.length === 0 || prefixes.length > MAX_PREFIXES) return false
+  const text = jsonbArrayText(prefixes)
+  if (text.includes('@')) return false
+  return new RegExp(creationSubjectErasurePrefixListPattern(subject.kind)).test(
+    text.replaceAll(subjectIdOf(subject), '@'),
+  )
+}
+
+/**
+ * Os prefixos que o apagamento agenda. O perfil leva `creations/<perfil>/` inteiro, como a
+ * limpeza da conta. No perfil-padrão legado com o UUID de uma conta (`sharedLegacyPrefix`), a mesma
+ * pasta tem as cópias de galeria, o Pensa e a voz do adulto: só saem as pastas das ferramentas Kids
+ * e as cópias exatas da galeria da criança. O adulto leva `creations/adult/<conta>/` e as cópias
+ * exatas dele (que ficam em `creations/<conta>/`). Mais os dois prefixos canônicos.
+ */
+export function creationSubjectErasurePrefixes(input: {
+  subject: CreationErasureSubject
+  generation: string | null
+  sharedLegacyPrefix: boolean
+  galleryCopies: readonly string[]
+}): { prefixes: string[]; legacySweep: 'whole_prefix' | 'kids_tools_only' } {
+  const subject = CreationErasureSubjectSchema.parse(input.subject)
+  const legacy = legacySubjectCreationPrefix(subject)
+  const narrowed = subject.kind === 'learner_profile' && input.sharedLegacyPrefix
+  const prefixes = new Set<string>([canonicalSubjectCreationPrefix(subject)])
+  if (input.generation)
+    prefixes.add(canonicalSubjectLessonCreationPrefix(subject, input.generation))
+  if (narrowed) for (const tool of CREATION_STORAGE_TOOLS) prefixes.add(`${legacy}${tool}/`)
+  else prefixes.add(legacy)
+  if (narrowed || subject.kind === 'adult_account')
+    for (const copy of input.galleryCopies) prefixes.add(copy)
+  const sorted = [...prefixes].sort()
+  if (!creationSubjectErasurePrefixesValid(subject, sorted))
+    throw new Error('Prefixos do apagamento fora da régua do sujeito.')
+  return { prefixes: sorted, legacySweep: narrowed ? 'kids_tools_only' : 'whole_prefix' }
+}
+
+async function count(tx: Tx, query: SQL) {
+  const [row] = await tx.execute<{ count: number }>(
+    sql`with changed as(${query}) select count(*)::int as count from changed`,
+  )
+  return row?.count ?? 0
+}
+
+/**
+ * O perfil-padrão legado com o UUID de uma conta: a pasta `creations/<id>/` também é do adulto.
+ * Conservador: qualquer sinal de conta com este UUID estreita a varredura.
+ */
+async function sharesAccountUuid(
+  tx: Tx,
+  subject: Extract<ParsedCreationErasureSubject, { kind: 'learner_profile' }>,
+  accountIds: readonly string[],
+  beforeSql: Budget,
+) {
+  const id = subject.profileId
+  if (id === subject.creatorAccountSnapshotId || accountIds.some((a) => a.toLowerCase() === id))
+    return true
+  await beforeSql()
+  const [row] = await tx.execute<{ shared: boolean }>(sql`select (
+      exists(select 1 from ${T('adult_profiles')} where user_id=${id}::uuid)
+      or exists(select 1 from ${T('canonical_learner_profiles')} where creator_account_snapshot_id=${id}::uuid)
+      or exists(select 1 from ${T('creation_subject_generations')} where subject_kind='adult_account' and subject_id=${id}::uuid)
+      or exists(select 1 from ${T('account_deletion_fences')} where account_id=${id}::uuid)
+      or exists(select 1 from ${T('creations')} where user_id=${id}::uuid and audience='adult')
+      or exists(select 1 from ${T('creation_inventory_floors')} where account_id=${id}::uuid)
+      or exists(select 1 from ${T('studio_sealed_heads')} where account_id=${id}::uuid)
+      or exists(select 1 from ${T('gallery_copy_attempts')} where user_id=${id}::uuid and subject_kind='adult_account')
+    ) as shared`)
+  return row?.shared === true
+}
+
+/**
+ * Virada, peça 1: apaga TODAS as criações de UM sujeito (`learner_profile` ou `adult_account`) nos
+ * dois armazenamentos, dentro da transação de quem chama (o par da exclusão da criança chama na
+ * mesma transação, depois de gravar a cerca `canonical_learner_profiles.deleted_at`).
+ *
+ * - Travas: `members-account:<criador>` → `learner-profile:<id>` → `creation-quota:<id>`
+ *   (`lockCanonicalSubject`), depois a fonte das criações em modo compartilhado. Só SQL: nada de
+ *   R2 nem RPC aqui dentro. `beforeSql` (o orçamento de quem chama) roda antes de cada comando.
+ * - Grava (ou repete) `creation_subject_erasures` ANTES dos DELETEs: as cercas da 0290 só aceitam o
+ *   DELETE das linhas deste sujeito nesta transação. A linha também agenda a retirada dos
+ *   prefixos no R2 (escopo `subject-erasure`, sem finalizar a conta) depois do prazo das URLs.
+ * - Canônico (`learning_*`, intenções e filas): apagado em qualquer modo da fonte.
+ * - Antigo (V1): com a fonte em `legacy`, DELETE simples; em `frozen`/`canonical` o gatilho 0219
+ *   recusaria, então as linhas são contadas e voltam como pendência tipada.
+ * - Não apaga as âncoras (`creation_subject_generations`, `subject_domain_origins`,
+ *   `creation_profile_origins`), o livro da virada (`creation_source_cut_items`) nem o Pensa.
+ * - Repetir é idempotente: a mesma linha, os mesmos prefixos (união) e zero linhas na segunda vez.
+ */
+export async function eraseCanonicalSubjectCreationsOn(
+  tx: Tx,
+  input: CreationErasureSubject,
+  beforeSql: Budget,
+  options: {
+    now?: Date
+    /** Contas que quem chama conhece (quem pediu, a criadora): o perfil com um desses UUIDs estreita. */
+    accountIds?: readonly string[]
+  } = {},
+): Promise<CreationSubjectErasureReceipt> {
+  const subject = CreationErasureSubjectSchema.parse(input)
+  const now = options.now ?? new Date()
+  if (!Number.isFinite(now.getTime())) throw new Error('Relógio inválido.')
+  const id = subjectIdOf(subject),
+    kind = subject.kind,
+    audience = legacyAudienceOf(subject),
+    creator =
+      subject.kind === 'adult_account' ? subject.accountId : subject.creatorAccountSnapshotId
+
+  await lockCanonicalSubject(tx, subject, beforeSql)
+
+  // A âncora dá a geração dos endereços da aula e confere o criador; o perfil tem de estar cercado.
+  await beforeSql()
+  const [anchor] = await tx.execute<{ creator: string | null; generation: string }>(
+    sql`select creator_account_snapshot_id::text as creator, to_char(auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as generation from ${T('creation_subject_generations')} where subject_kind=${kind} and subject_id=${id}::uuid`,
+  )
+  if (anchor && anchor.creator !== creator) throw new CreationSubjectErasureConflictError()
+  if (subject.kind === 'learner_profile') {
+    await beforeSql()
+    const [profile] = await tx.execute<{ creator: string | null; fenced: boolean }>(
+      sql`select creator_account_snapshot_id::text as creator, deleted_at is not null as fenced from ${T('canonical_learner_profiles')} where profile_id=${id}::uuid`,
+    )
+    if (profile && (!profile.fenced || profile.creator !== creator))
+      throw new CreationSubjectErasureConflictError()
+  }
+  const shared =
+    subject.kind === 'learner_profile' &&
+    (await sharesAccountUuid(tx, subject, options.accountIds ?? [], beforeSql))
+
+  // A fonte das criações: a mesma trava e a mesma leitura do gatilho 0219 (o freeze não passa).
+  await beforeSql()
+  await tx.execute(
+    sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
+  )
+  await beforeSql()
+  const [control] = await tx.execute<{ mode: string }>(
+    sql`select mode from ${T('creation_source_controls')} where id='creations' for share`,
+  )
+  const mode = control?.mode
+  if (mode !== 'legacy' && mode !== 'frozen' && mode !== 'canonical')
+    throw new CreationHistoryUnavailableError()
+  const sourceMode: CreationSourceMode = mode
+
+  // As cópias da galeria: a pasta exata de cada tentativa (precisa quando a pasta inteira não sai).
+  const exactCopies = shared || subject.kind === 'adult_account'
+  await beforeSql()
+  const copies = await tx.execute<{
+    generation: string
+    block_id: string
+    request_id: string | null
+  }>(
+    sql`select generation::text as generation, block_id::text as block_id, snapshot->>'requestId' as request_id from ${T('gallery_copy_attempts')} where user_id=${id}::uuid and subject_kind=${kind} order by generation`,
+  )
+  const resolved: string[] = [],
+    copyPrefixes: string[] = []
+  let unresolved = 0
+  for (const copy of copies) {
+    if (copy.request_id && UUID.test(copy.request_id)) {
+      resolved.push(copy.generation)
+      copyPrefixes.push(
+        galleryCopyAttemptPrefix({
+          userId: id,
+          blockId: copy.block_id,
+          requestId: copy.request_id,
+          generation: copy.generation,
+        }),
+      )
+    } else unresolved += 1
+  }
+  const plan = creationSubjectErasurePrefixes({
+    subject,
+    generation: anchor?.generation ?? null,
+    sharedLegacyPrefix: shared,
+    galleryCopies: copyPrefixes,
+  })
+
+  // O registro durável e a autorização desta transação, antes de qualquer DELETE.
+  await beforeSql()
+  const [existing] = await tx
+    .select()
+    .from(creationSubjectErasures)
+    .where(
+      and(eq(creationSubjectErasures.subjectKind, kind), eq(creationSubjectErasures.subjectId, id)),
+    )
+    .for('update')
+  if (existing && existing.creatorAccountSnapshotId !== creator)
+    throw new CreationSubjectErasureConflictError()
+  const prefixes = [...new Set([...(existing?.prefixes ?? []), ...plan.prefixes])].sort()
+  if (prefixes.length > MAX_PREFIXES || !creationSubjectErasurePrefixesValid(subject, prefixes))
+    throw new CreationSubjectErasureConflictError()
+  const due = new Date(now.getTime() + CREATION_OBJECT_RELEASE_GRACE_MS)
+  const notBefore = existing && existing.notBefore > due ? existing.notBefore : due
+  const erasureId = existing?.id ?? randomUUID()
+  await beforeSql()
+  if (existing)
+    await tx
+      .update(creationSubjectErasures)
+      .set({
+        transactionId: sql`pg_current_xact_id()::text`,
+        prefixes,
+        notBefore,
+        lockedAt: null,
+        lastError: null,
+        completedAt: null,
+        updatedAt: now,
+      })
+      .where(eq(creationSubjectErasures.id, erasureId))
+  else
+    await tx.insert(creationSubjectErasures).values({
+      id: erasureId,
+      subjectKind: kind,
+      subjectId: id,
+      creatorAccountSnapshotId: creator,
+      prefixes,
+      receipt: {},
+      notBefore,
+      createdAt: now,
+      updatedAt: now,
+    })
+
+  const deleted: Partial<Record<CreationErasureTable, number>> = {}
+  const pending: CreationSubjectErasurePending[] = []
+  const bySubject = sql`subject_kind=${kind} and subject_id=${id}::uuid`
+  // Filas e intenções antes das linhas (a FK dos objetos da aula aponta para a intenção).
+  for (const table of CANONICAL_CREATION_ERASURE_TABLES) {
+    await beforeSql()
+    deleted[table] = await count(tx, sql`delete from ${T(table)} where ${bySubject} returning 1`)
+  }
+
+  const legacyWhere = (table: (typeof LEGACY_CREATION_ERASURE_TABLES)[number]) =>
+    table === 'creation_subject_bindings'
+      ? sql`user_id=${id}::uuid and subject_kind=${kind}`
+      : sql`user_id=${id}::uuid and audience=${audience}`
+  if (sourceMode === 'legacy')
+    // As linhas antes dos pisos e das cabeças (o gatilho do grafo do Pinta lê o piso).
+    for (const table of LEGACY_CREATION_ERASURE_TABLES) {
+      await beforeSql()
+      deleted[table] = await count(
+        tx,
+        sql`delete from ${T(table)} where ${legacyWhere(table)} returning 1`,
+      )
+    }
+  else {
+    const counts: Partial<Record<CreationErasureTable, number>> = {}
+    for (const table of LEGACY_CREATION_ERASURE_TABLES) {
+      await beforeSql()
+      const [row] = await tx.execute<{ count: number }>(
+        sql`select count(*)::int as count from ${T(table)} where ${legacyWhere(table)}`,
+      )
+      if (row?.count) counts[table] = row.count
+    }
+    if (Object.keys(counts).length)
+      pending.push({ part: 'legacy_rows', reason: 'creation_source_paused', sourceMode, counts })
+  }
+
+  // As cópias da galeria: todas quando a pasta inteira sai; só as de pasta conhecida no outro caso.
+  await beforeSql()
+  if (!exactCopies)
+    deleted.gallery_copy_attempts = await count(
+      tx,
+      sql`delete from ${T('gallery_copy_attempts')} where user_id=${id}::uuid and subject_kind=${kind} returning 1`,
+    )
+  else {
+    deleted.gallery_copy_attempts = resolved.length
+      ? (
+          await tx
+            .delete(galleryCopyAttempts)
+            .where(
+              and(
+                eq(galleryCopyAttempts.userId, id),
+                eq(galleryCopyAttempts.subjectKind, kind),
+                inArray(galleryCopyAttempts.generation, resolved),
+              ),
+            )
+            .returning({ generation: galleryCopyAttempts.generation })
+        ).length
+      : 0
+    if (unresolved)
+      pending.push({
+        part: 'gallery_copies',
+        reason: 'gallery_copy_unresolved',
+        counts: { gallery_copy_attempts: unresolved },
+      })
+  }
+  await beforeSql()
+  deleted.studio_builder_jobs = await count(
+    tx,
+    sql`delete from ${T('studio_builder_jobs')} where user_id=${id}::uuid and audience=${audience} returning 1`,
+  )
+  const deletions =
+    subject.kind === 'adult_account'
+      ? ('adult_studio_builder_project_deletions' as const)
+      : ('studio_builder_project_deletions' as const)
+  await beforeSql()
+  deleted[deletions] = await count(
+    tx,
+    sql`delete from ${T(deletions)} where user_id=${id}::uuid returning 1`,
+  )
+
+  const receipt: CreationSubjectErasureReceipt = {
+    policy: CREATION_SUBJECT_ERASURE_POLICY,
+    erasureId,
+    subject:
+      subject.kind === 'adult_account'
+        ? { kind: 'adult_account', accountId: subject.accountId }
+        : { kind: 'learner_profile', profileId: subject.profileId },
+    sourceMode,
+    deleted,
+    scheduled: { prefixes, legacySweep: plan.legacySweep, notBefore: notBefore.toISOString() },
+    pending,
+    erasedAt: now.toISOString(),
+  }
+  await beforeSql()
+  await tx
+    .update(creationSubjectErasures)
+    .set({ receipt, updatedAt: now })
+    .where(eq(creationSubjectErasures.id, erasureId))
+  return receipt
+}
+
+/**
+ * A fila da retirada dos prefixos (escopo `subject-erasure` da limpeza do member-shell). O job
+ * nunca carrega conta nem perfis: o trabalhador só apaga os prefixos e confirma, sem finalizar.
+ */
+export class DrizzleCreationSubjectErasureQueue {
+  constructor(private readonly db: Database) {}
+
+  claim(now: Date, leaseExpiredBefore: Date): Promise<CreationCleanupJob | null> {
+    return this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .select()
+        .from(creationSubjectErasures)
+        .where(
+          and(
+            isNull(creationSubjectErasures.completedAt),
+            lte(creationSubjectErasures.notBefore, now),
+            or(
+              isNull(creationSubjectErasures.lockedAt),
+              lt(creationSubjectErasures.lockedAt, leaseExpiredBefore),
+            ),
+          ),
+        )
+        .orderBy(asc(creationSubjectErasures.notBefore))
+        .limit(1)
+        .for('update', { skipLocked: true })
+      if (!row) return null
+      const attempts = row.attempts + 1
+      await tx
+        .update(creationSubjectErasures)
+        .set({ lockedAt: now, attempts, updatedAt: now })
+        .where(eq(creationSubjectErasures.id, row.id))
+      return {
+        id: row.id,
+        scope: 'subject-erasure' as const,
+        accountId: null,
+        userIds: [],
+        prefixes: row.prefixes,
+        attempts,
+      }
+    })
+  }
+
+  /** Só a tentativa arrendada confirma: uma repetição do apagamento solta o arrendamento. */
+  async complete(id: string, now: Date): Promise<boolean> {
+    const rows = await this.db
+      .update(creationSubjectErasures)
+      .set({ completedAt: now, lockedAt: null, lastError: null, updatedAt: now })
+      .where(
+        and(
+          eq(creationSubjectErasures.id, id),
+          isNull(creationSubjectErasures.completedAt),
+          isNotNull(creationSubjectErasures.lockedAt),
+        ),
+      )
+      .returning({ id: creationSubjectErasures.id })
+    return rows.length === 1
+  }
+
+  async fail(id: string, error: string, now: Date, retryAt: Date): Promise<boolean> {
+    const rows = await this.db
+      .update(creationSubjectErasures)
+      .set({ lockedAt: null, lastError: error.slice(0, 1000), notBefore: retryAt, updatedAt: now })
+      .where(and(eq(creationSubjectErasures.id, id), isNull(creationSubjectErasures.completedAt)))
+      .returning({ id: creationSubjectErasures.id })
+    return rows.length === 1
+  }
+}

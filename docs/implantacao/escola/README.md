@@ -4739,3 +4739,35 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
       gravador e dentro dele): com cerca de 1 s por leitura, 12 trabalhos ficam perto de 3 s em cada
       preparar.
     - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+
+### Virada, peça 1: apagar as criações de um sujeito (commit local)
+
+- **O que é.** A função `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql)` do Members apaga
+  todas as criações de UM sujeito (perfil ou conta adulta) nos dois armazenamentos. Ela roda dentro da
+  transação de quem chama. O par da exclusão da criança (frente Família) vai chamar na mesma
+  transação, depois de gravar a cerca do perfil.
+- **O que apaga.** As criações, os vínculos, os pisos, as cabeças e os objetos selados do Estúdio, as
+  unidades e os objetos do Pinta, os objetos do Molda, as intenções numeradas e as da aula, os objetos
+  da aula, as cópias da galeria e os trabalhos do construtor do Estúdio. Vale para o antigo (V1) e
+  para o canônico.
+- **O que fica.** As âncoras e os marcadores (`creation_subject_generations`,
+  `subject_domain_origins`, `creation_profile_origins`), o livro da virada
+  (`creation_source_cut_items`) e o Pensa. A cerca do perfil é a `deleted_at`, que quem chama grava.
+- **O que agenda.** A retirada no R2 da pasta antiga do sujeito (`creations/<perfil>/` ou
+  `creations/adult/<conta>/`) e das duas pastas canônicas, com recibo durável. A retirada começa 20
+  minutos depois, quando as URLs de envio já venceram. O trabalhador de limpeza do member-shell faz
+  isso pelo escopo novo `subject-erasure`, sem finalizar a conta.
+- **Perfil antigo com o UUID da conta.** A pasta `creations/<id>/` também tem coisas do adulto. Aí só
+  saem as pastas das ferramentas Kids e as cópias exatas da galeria da criança.
+- **O que fica pendente.** Com a fonte das criações pausada (`frozen`) ou virada (`canonical`), o V1
+  não pode ser apagado: as linhas são contadas e voltam como pendência, com o motivo, sem erro. A
+  intenção que apaga o V1 pausado é um lote posterior. Uma cópia de galeria sem pasta conhecida
+  também fica pendente.
+- **Migrations.** Members 0289 (gerada, a tabela `creation_subject_erasures`: autorização, prefixos com
+  CHECK, recibo e fila) e 0290 (custom: as cinco cercas de permanência aceitam o DELETE do sujeito
+  cujo apagamento a mesma transação gravou; o resto fica igual à 0220).
+- **Testes.** `creation-subject-erasure` (11: prefixos tirados das funções de chave, o caso do UUID
+  igual, a ordem das travas, o registro antes de apagar e o V1 pendente fora do `legacy`),
+  `creation-subject-erasure-fences` (7: cada cerca é a 0220 mais um bloco), `creation-cleanup.service`
+  (2), `learner-removal-coverage` (1) e, no member-shell, `creation-cleanup-routes` (18: só os
+  prefixos do sujeito, sem finalizar a conta).

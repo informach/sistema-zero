@@ -4,6 +4,7 @@ import type {
   CreationCleanupRepository,
   CreationCleanupScope,
 } from '../../../domain/ports/creation-cleanup-repository.port'
+import { DrizzleCreationSubjectErasureQueue } from './creation-subject-erasure'
 import type { Database } from './db'
 import { DrizzleGalleryCopyRepository } from './gallery-copy.repository'
 import { DrizzlePintaRetirementRepository } from './pinta-causal-retirement'
@@ -105,8 +106,16 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       )
       if (pinta) return pinta
     }
-    return scopes.includes('studio-seal')
-      ? new DrizzleStudioSealedRetirementRepository(this.db).claim(now, leaseExpiredBefore)
+    if (scopes.includes('studio-seal')) {
+      const studio = await new DrizzleStudioSealedRetirementRepository(this.db).claim(
+        now,
+        leaseExpiredBefore,
+      )
+      if (studio) return studio
+    }
+    // Apagamento das criações de UM sujeito: só os prefixos, nunca a finalização da conta.
+    return scopes.includes('subject-erasure')
+      ? new DrizzleCreationSubjectErasureQueue(this.db).claim(now, leaseExpiredBefore)
       : null
   }
 
@@ -126,7 +135,8 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       plans.length === 1 ||
       (await new DrizzleGalleryCopyRepository(this.db).complete(id, now)) ||
       (await new DrizzlePintaRetirementRepository(this.db).complete(id)) ||
-      new DrizzleStudioSealedRetirementRepository(this.db).complete(id)
+      (await new DrizzleStudioSealedRetirementRepository(this.db).complete(id)) ||
+      new DrizzleCreationSubjectErasureQueue(this.db).complete(id, now)
     )
   }
 
@@ -146,7 +156,8 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       plans.length === 1 ||
       (await new DrizzleGalleryCopyRepository(this.db).fail(id, error, now, retryAt)) ||
       (await new DrizzlePintaRetirementRepository(this.db).fail(id, retryAt)) ||
-      new DrizzleStudioSealedRetirementRepository(this.db).fail(id, retryAt)
+      (await new DrizzleStudioSealedRetirementRepository(this.db).fail(id, retryAt)) ||
+      new DrizzleCreationSubjectErasureQueue(this.db).fail(id, error, now, retryAt)
     )
   }
 }

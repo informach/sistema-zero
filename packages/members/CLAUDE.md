@@ -1,5 +1,65 @@
 # CLAUDE.md — @sistemazero/members
 
+## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
+
+- **Função:** `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql, { now?, accountIds? })`, em
+  `infrastructure/persistence/drizzle/creation-subject-erasure.ts` (ao lado do `user-data-purge`).
+  Roda DENTRO da transação de quem chama: o par da exclusão da criança chama na mesma transação,
+  depois de gravar a cerca `canonical_learner_profiles.deleted_at`.
+  - `subject`: `{ kind: 'learner_profile', profileId, creatorAccountSnapshotId }` ou
+    `{ kind: 'adult_account', accountId }`. `accountIds`: contas que quem chama conhece (quem
+    pediu); um perfil com um desses UUIDs estreita a varredura.
+  - Recusa (`CREATION_SUBJECT_ERASURE_CONFLICT`, 409) o perfil sem a cerca e o criador diferente
+    da âncora ou do perfil guardado. Sem SQL de escrita antes da recusa.
+  - Travas: `members-account:<criador>` → `learner-profile:<id>` → `creation-quota:<id>`
+    (`lockCanonicalSubject`, que agora aceita o sujeito mínimo), depois a fonte das criações em
+    modo compartilhado (a mesma leitura do gatilho 0219). Só SQL; nada de R2 nem RPC.
+    `beforeSql` roda antes de cada comando.
+- **Apaga, nos dois armazenamentos:** `learning_creations`/`creations`,
+  `creation_subject_bindings`, os dois `creation_inventory_floors`, `studio_sealed_*` e
+  `learning_studio_sealed_*`, `pinta_causal_*` e `learning_pinta_causal_*`,
+  `learning_molda_objects`, `numbered_creation_intents`, `lesson_creation_intents`,
+  `learning_lesson_creation_objects`, `gallery_copy_attempts`, `studio_builder_jobs` e
+  `studio_builder_project_deletions` (no adulto, `adult_studio_builder_project_deletions`).
+  - O V1 é o público da linha: `kids` para o perfil, `adult` para a conta.
+  - **Fica:** `creation_subject_generations`, `subject_domain_origins`, `creation_profile_origins`,
+    `creation_source_cut_items` e o Pensa (a Família cuida).
+- **Fonte das criações:** em `legacy`, DELETE simples no V1. Em `frozen`/`canonical` o gatilho 0219
+  recusaria: as linhas V1 (e os vínculos) são contadas e voltam em `pending` com
+  `reason: 'creation_source_paused'`. O canônico sai em qualquer modo. A intenção de apagamento do
+  V1 congelado (`legacy_creation_erasure_intents`) é lote posterior.
+- **Registro e autorização:** `creation_subject_erasures` (0289), uma linha por sujeito, gravada
+  ANTES dos DELETEs com `transaction_id = pg_current_xact_id()::text`. A 0290 (custom) reescreve as
+  cinco cercas (`studio_sealed_head_fence`, `pinta_palette_generation_fence`,
+  `studio_sealed_creation_fence`, `pinta_palette_write_fence`, `pinta_graph_individual_write`) com
+  um bloco a mais: aceitam o DELETE de uma linha desse sujeito quando
+  `members.creation_subject_erasure_open(tipo, id)` acha a linha da MESMA transação. O resto é a
+  0220 byte a byte (`tests/unit/creation-subject-erasure-fences.test.ts` confere).
+  - Repetir reaproveita a linha: nova transação, prefixos unidos, retirada reagendada. Na segunda
+    vez, zero linhas apagadas.
+  - O CHECK dos prefixos troca o id do sujeito por `@` no texto do jsonb e exige uma das formas de
+    `CREATION_SUBJECT_ERASURE_PREFIX_SHAPES`. O código usa a mesma régua antes de gravar.
+- **Prefixos agendados (R2 UGC, depois de 20 minutos):** `creations/<perfil>/` inteiro (ou
+  `creations/adult/<conta>/`), `subject-creations/v1/<tipo>/creations/[adult/]<id>/` e, com âncora,
+  `subject-lesson-creations/v1/<tipo>/<geração>/creations/[adult/]<id>/`. Derivados das funções de
+  chave (`creationStorageKey`, `canonicalCreationObjectKey`, `canonicalLessonCreationObjectKey`).
+  - ⚠️ **Perfil-padrão legado com o UUID de uma conta:** `creations/<id>/` também guarda as cópias de
+    galeria, o Pensa e a voz do adulto. Aí só saem as pastas das ferramentas Kids
+    (`creations/<id>/<ferramenta>/`) e as cópias exatas de `gallery_copy_attempts` da criança
+    (`legacySweep: 'kids_tools_only'`). A cópia sem pasta derivável fica, com `pending`
+    `gallery_copy_unresolved`. O adulto também agenda as cópias exatas dele (ficam fora de
+    `creations/adult/`).
+  - Em `frozen`, os prefixos V1 também são agendados: os bytes saem e as linhas ficam pendentes.
+- **Retirada:** `DrizzleCreationSubjectErasureQueue` atende o escopo `subject-erasure` da fila de
+  limpeza (`CREATION_CLEANUP_SCOPES`). O job vai sem conta e sem perfis; o worker do member-shell
+  confere os prefixos, apaga e confirma, sem finalizar a conta. Só a tentativa arrendada confirma.
+- **Recibo** (`CreationSubjectErasureReceipt`, também guardado na linha): `policy`
+  (`members-creation-subject-erasure-v1`), `erasureId`, `subject`, `sourceMode`, `deleted` por
+  tabela, `scheduled` (`prefixes`, `legacySweep`, `notBefore`), `pending` e `erasedAt`.
+- **Testes:** `tests/unit/creation-subject-erasure.test.ts` (prefixos e a ordem dos comandos num
+  banco de mentira) e `tests/unit/creation-subject-erasure-fences.test.ts`. A prova no banco real
+  entra junto com as migrations geradas.
+
 ## Gravação das turmas online da escola (06/12/2026, oficinas da escola E-8)
 
 - **Decisão dela:** quem autoriza é a FAMÍLIA, criança por criança.
