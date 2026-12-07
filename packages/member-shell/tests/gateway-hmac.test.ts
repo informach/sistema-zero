@@ -201,8 +201,10 @@ describe('gatewayFetchHmac: retry-after', () => {
     const migrating = {
       error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Estamos organizando as criações.' },
     }
-    globalThis.fetch = (async () =>
-      Response.json(migrating, { status: 503, headers: { 'retry-after': '30' } })) as typeof fetch
+    globalThis.fetch = Object.assign(
+      async () => Response.json(migrating, { status: 503, headers: { 'retry-after': '30' } }),
+      { preconnect: realFetch.preconnect },
+    )
     try {
       const gateway = createGatewayModule({} as never)
       expect(
