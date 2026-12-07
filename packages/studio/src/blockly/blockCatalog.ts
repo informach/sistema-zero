@@ -75,6 +75,11 @@ export interface ServerBlockCatalogEntry extends BlockCatalogEntry {
   contract: ReturnType<typeof inferBlockContract>
   connections: {
     previous?: string[] | null
+    /**
+     * O encaixe de baixo. Só os chapéus de extensão o usam na conferência de autoria: os
+     * comandos de um "Quando" da Cena Viva encaixam embaixo dele, não dentro.
+     */
+    next?: string[] | null
     output?: string[] | null
     children: { name: string; kind: 'statement' | 'value'; checks: string[] | null }[]
   }
@@ -350,6 +355,8 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
               block.previousStatement === undefined
                 ? undefined
                 : connectionChecks(block.previousStatement),
+            next:
+              block.nextStatement === undefined ? undefined : connectionChecks(block.nextStatement),
             output: block.output === undefined ? undefined : connectionChecks(block.output),
             children: args.flatMap((arg) => {
               if (
