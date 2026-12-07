@@ -34,6 +34,8 @@ describe('cursor cifrado do ranking', () => {
       snapshot: '31337:31337:',
       xp: 10,
       userId: 'last',
+      monthKey: 'm:2026-12',
+      band: null,
     })
     const at = Math.floor(token.length / 2)
     const tampered = `${token.slice(0, at)}${token[at] === 'a' ? 'b' : 'a'}${token.slice(at + 1)}`

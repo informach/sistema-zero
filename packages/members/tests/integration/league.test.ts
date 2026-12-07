@@ -117,6 +117,7 @@ describe('Liga — board e resolução de tier', () => {
         audience: 'kids',
         weekKey: 'w:2026-05-25',
         tier: 'bronze',
+        band: null,
       })
     }
     // XP na janela da semana anterior — USER bem na frente.
@@ -150,6 +151,7 @@ describe('Liga — board e resolução de tier', () => {
         audience: 'kids',
         weekKey: 'w:2026-05-25',
         tier: 'ouro',
+        band: null,
       })
     }
     // USER com o MENOR XP da semana anterior → lanterna.
@@ -176,6 +178,7 @@ describe('Liga — board e resolução de tier', () => {
         audience: 'kids',
         weekKey: 'w:2026-06-01',
         tier: 'bronze',
+        band: null,
       })
     }
     // USER e O1 empatam em 50; O2 tem 10.
@@ -202,6 +205,7 @@ describe('Liga — board e resolução de tier', () => {
         audience: 'kids',
         weekKey: 'w:2026-06-01',
         tier: 'bronze',
+        band: null,
       })
     }
     // USER 30 · PUB 20 · PRIV 10 → posições 1/2/3.
@@ -283,6 +287,7 @@ describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
         audience: 'adult',
         weekKey: 'w:2026-06-01',
         tier: 'bronze',
+        band: null,
       })
       gamification.events.push({
         userId: u,

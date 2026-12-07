@@ -1193,7 +1193,8 @@ export async function createApplication(env: Env): Promise<Application> {
     // Trilhas por faixa (G1): a faixa da criança para o padrão do ranking.
     {
       bandOf: async (profileId) =>
-        (await learnerBands.ofProfiles([profileId])).get(profileId.toLowerCase())?.band ?? null,
+        (await learnerBands.service.ofProfiles([profileId])).get(profileId.toLowerCase())?.band ??
+        null,
     },
   )
   liveParentControls = parentControls
@@ -1300,7 +1301,7 @@ export async function createApplication(env: Env): Promise<Application> {
       const deadline = new AbortController()
       const timer = setTimeout(() => deadline.abort(), RANKING_BAND_TIMEOUT_MS)
       const view = (
-        await learnerBands
+        await learnerBands.service
           .ofProfiles([userId], { signal: deadline.signal })
           .finally(() => clearTimeout(timer))
       ).get(userId.toLowerCase())

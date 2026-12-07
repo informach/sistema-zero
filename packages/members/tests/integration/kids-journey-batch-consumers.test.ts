@@ -146,6 +146,7 @@ test('League keeps a registered offline rank and explicitly marks an unregistere
       audience: 'kids',
       weekKey: 'w:2026-06-01',
       tier: 'bronze',
+      band: null,
     })
   }
   const response = await ctx.app.handle(
