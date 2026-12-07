@@ -434,7 +434,12 @@ describe('o jogo das três estrelas (trilha da Faísca, item 7)', () => {
       scene(
         [
           script('comecar', 'pronta:gato', '', 'eu.andar("direita", 4);'),
-          script('encostar', 'pronta:estrela', '"pronta:gato"', 'eu.estrela(); eu.andar("direita", 2);'),
+          script(
+            'encostar',
+            'pronta:estrela',
+            '"pronta:gato"',
+            'eu.estrela(); eu.andar("direita", 2);',
+          ),
           script('juntar', 'pronta:gato', '"3"', 'eu.cara("feliz"); eu.fim();'),
         ].join(','),
         '{ quem: "pronta:gato", coluna: 0, linha: 1 }, { quem: "pronta:estrela", coluna: 1, linha: 1 }',
