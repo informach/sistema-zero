@@ -424,10 +424,10 @@ for (const scenario of [
         runtimeManifestSha256: input.snapshot.configuration.runtime.manifestSha256,
         compilerFeatures: build.manifest.features,
         entrypoint: input.snapshot.configuration.python.entrypoint,
-        files: input.snapshot.files.map((file) => ({
-          path: file.path,
-          ...(bindings.has(file.path) ? { bindings: bindings.get(file.path) } : {}),
-        })),
+        files: input.snapshot.files.map((file) => {
+          const facts = bindings.get(file.path)
+          return facts ? { path: file.path, bindings: facts } : { path: file.path }
+        }),
         directories: input.snapshot.directories,
         sdk: {
           runtimeManifestSha256: input.snapshot.configuration.runtime.manifestSha256,

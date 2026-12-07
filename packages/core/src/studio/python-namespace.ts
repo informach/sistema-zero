@@ -158,7 +158,11 @@ export function prepareStudioPythonNamespace(input: {
     directories.add(path)
     addParents(path)
   }
-  if ([...directories].some((path) => files.has(path))) unresolved()
+  if (
+    studioPortableFileConflict([...files.keys()], [...explicit]) ||
+    [...directories].some((path) => files.has(path))
+  )
+    unresolved()
   const root = entrypoint.includes('/') ? entrypoint.slice(0, entrypoint.lastIndexOf('/') + 1) : ''
   const sdkModules = new Map(sdk.modules.map((module) => [module.name, module]))
   const builtinNames = new Map(sdk.builtins.map((entry) => [entry.name, entry]))

@@ -36,7 +36,7 @@ jobs:
           sparse-checkout: |
             packages
             patches
-            docs
+            docs/aulas-interativas-tecnico/qa
             scripts/ci
       - uses: oven-sh/setup-bun@v2
         with:
