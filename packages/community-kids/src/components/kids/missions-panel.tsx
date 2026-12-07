@@ -5,12 +5,15 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import {
   BookOpen,
   Brain,
+  Flag,
   Gamepad2,
   Gift,
   MessageCircle,
   MessagesSquare,
+  Mountain,
   Radio,
   Rocket,
+  Route,
   Send,
   Shirt,
   Shuffle,
@@ -62,6 +65,13 @@ function missionIcon(m: MissionView): ComponentType<{ className?: string }> {
       return Shuffle
     case 'live_encounter':
       return Radio
+    // Trilhas por faixa (G2): item de trilha, desafio e trilha completa.
+    case 'track_item':
+      return Route
+    case 'challenge_bonus':
+      return Mountain
+    case 'track_complete':
+      return Flag
     default:
       return Sparkles
   }
@@ -101,6 +111,13 @@ function missionLabel(m: MissionView): string {
     // Oficinas ao vivo (14/10/2026): só aparece para quem tem vaga numa turma.
     case 'live_encounter':
       return n === 1 ? 'Participe de um encontro ao vivo' : `Participe de ${n} encontros ao vivo`
+    // Trilhas por faixa (G2).
+    case 'track_item':
+      return n === 1 ? 'Faça um item de uma trilha' : `Faça ${n} itens de trilhas`
+    case 'challenge_bonus':
+      return n === 1 ? 'Experimente um desafio' : `Experimente ${n} desafios`
+    case 'track_complete':
+      return n === 1 ? 'Complete uma trilha' : `Complete ${n} trilhas`
     default:
       return 'Complete a missão'
   }

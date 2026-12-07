@@ -5,6 +5,7 @@ import {
   type ItemYield,
   type RewardTrack,
   type TrackItemRef,
+  trackMissionOpportunities,
   trackRewardEvents,
 } from '../../../domain/gamification/track-rewards'
 import type { AwardXpEventInput } from '../../../domain/ports/gamification-repository.port'
@@ -12,7 +13,8 @@ import type { Database } from './db'
 import { learnerBandSnapshots } from './learner-band.schema'
 import { DrizzleLearnerTrackReader } from './learner-track.reader'
 
-type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+/** A transação do award ou a conexão da leitura das missões (a transação serve onde a conexão serve). */
+type Tx = Database
 
 // Tipo (não interface): `db.execute<T>` exige um registro com índice.
 type YieldRow = { xp: number | string | null; coins: number | string | null }
@@ -47,42 +49,14 @@ export async function trackRewardFollowUps(
   },
 ): Promise<AwardXpEventInput[]> {
   if (input.completed.length === 0) return []
-  const band = await bandOf(tx, input)
-  await input.beforeSql()
-  const reader = new DrizzleLearnerTrackReader(tx)
-  const published = await reader.published(input.audience)
-  const session = {
-    app: input.audience === 'kids' ? ('kids' as const) : ('familia' as const),
-    subjectKind:
-      input.audience === 'kids' ? ('learner_profile' as const) : ('adult_account' as const),
-    schoolStaff: false,
-  }
-  const tracks: RewardTrack[] = published.map((track) => ({
-    id: track.id,
-    ageBand: track.ageBand,
-    nextTrackId: track.nextTrackId,
-    items: track.items
-      .filter(
-        (item) => item.distribution === null || courseServesSession(item.distribution, session),
-      )
-      .map((item) => ({ kind: item.kind, id: item.id, challenge: item.challenge })),
-  }))
+  const { band, tracks } = await rewardTracks(tx, input)
   const touched = tracks.filter((track) =>
     track.items.some((entry) =>
       input.completed.some((item) => item.kind === entry.kind && item.id === entry.id),
     ),
   )
   if (touched.length === 0) return []
-  const items = touched.flatMap((track) => track.items)
-  const courseIds = [...new Set(items.filter((i) => i.kind === 'course').map((i) => i.id))]
-  const activityIds = [...new Set(items.filter((i) => i.kind === 'activity').map((i) => i.id))]
-  await input.beforeSql()
-  const doneCourses = await reader.completedCourses(input.userId, input.audience, courseIds)
-  await input.beforeSql()
-  const doneActivities =
-    input.audience === 'kids'
-      ? await reader.completedActivities(input.userId, activityIds)
-      : new Set<string>()
+  const isDone = await doneItems(tx, input, touched)
   const yields = new Map<string, ItemYield>()
   for (const item of input.completed) {
     await input.beforeSql()
@@ -92,10 +66,70 @@ export async function trackRewardFollowUps(
     band,
     tracks,
     completed: input.completed,
-    isDone: (item) =>
-      item.kind === 'course' ? doneCourses.has(item.id) : doneActivities.has(item.id),
+    isDone,
     yieldOf: (item) => yields.get(`${item.kind}:${item.id}`) ?? { xp: 0, coins: 0 },
   })
+}
+
+/**
+ * Trilhas por faixa (G2): o que ainda dá para fazer nas trilhas, para as missões de trilha (as que
+ * não dão para cumprir somem, como as de aula). Mesma faixa, trilhas e régua dos prêmios.
+ */
+export async function trackMissionOpportunitiesOn(
+  db: Tx,
+  input: { userId: string; audience: 'kids' | 'adult'; beforeSql: () => Promise<void> },
+): Promise<{ trackItems: number; challenges: number; tracks: number }> {
+  const { band, tracks } = await rewardTracks(db, input)
+  return trackMissionOpportunities({ band, tracks, isDone: await doneItems(db, input, tracks) })
+}
+
+/** A faixa guardada e as trilhas publicadas do público, só com os itens que a sessão do app abre. */
+async function rewardTracks(
+  tx: Tx,
+  input: { userId: string; audience: 'kids' | 'adult'; beforeSql: () => Promise<void> },
+): Promise<{ band: AgeBand | null; tracks: RewardTrack[] }> {
+  const band = await bandOf(tx, input)
+  await input.beforeSql()
+  const published = await new DrizzleLearnerTrackReader(tx).published(input.audience)
+  const session = {
+    app: input.audience === 'kids' ? ('kids' as const) : ('familia' as const),
+    subjectKind:
+      input.audience === 'kids' ? ('learner_profile' as const) : ('adult_account' as const),
+    schoolStaff: false,
+  }
+  return {
+    band,
+    tracks: published.map((track) => ({
+      id: track.id,
+      ageBand: track.ageBand,
+      nextTrackId: track.nextTrackId,
+      items: track.items
+        .filter(
+          (item) => item.distribution === null || courseServesSession(item.distribution, session),
+        )
+        .map((item) => ({ kind: item.kind, id: item.id, challenge: item.challenge })),
+    })),
+  }
+}
+
+/** Dos itens das trilhas dadas, os que a pessoa concluiu (o mesmo leitor da tela de trilhas). */
+async function doneItems(
+  tx: Tx,
+  input: { userId: string; audience: 'kids' | 'adult'; beforeSql: () => Promise<void> },
+  tracks: readonly RewardTrack[],
+): Promise<(item: TrackItemRef) => boolean> {
+  const items = tracks.flatMap((track) => track.items)
+  const courseIds = [...new Set(items.filter((i) => i.kind === 'course').map((i) => i.id))]
+  const activityIds = [...new Set(items.filter((i) => i.kind === 'activity').map((i) => i.id))]
+  const reader = new DrizzleLearnerTrackReader(tx)
+  await input.beforeSql()
+  const courses = await reader.completedCourses(input.userId, input.audience, courseIds)
+  await input.beforeSql()
+  const activities =
+    input.audience === 'kids'
+      ? await reader.completedActivities(input.userId, activityIds)
+      : new Set<string>()
+  return (item) => (item.kind === 'course' ? courses.has(item.id) : activities.has(item.id))
 }
 
 async function bandOf(

@@ -1,6 +1,5 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { GetMissionsService } from '../../src/application/gamification/get-missions.service'
 import { ListMyCoursesService } from '../../src/application/list-my-courses/list-my-courses.service'
@@ -16,7 +15,7 @@ import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 const today = '2026-06-02'
 const now = new Date(`${today}T12:00:00Z`)
 
-test('free-creation missions wait for the Studio tool of the band without reshuffling or hiding completed work', async () => {
+test('free-creation missions depend only on the Estúdio Completo, whatever the band tools', async () => {
   const ctx = buildApp()
   const ownsStudio = (ref: string) => ref === 'estudio-completo'
   const assigned = (id: string) => [
@@ -28,8 +27,6 @@ test('free-creation missions wait for the Studio tool of the band without reshuf
   )
   if (!userId) throw new Error('No remix mission in fixture cohort')
   const accountId = randomUUID()
-  grantLifetime(ctx.entitlements, { userId: accountId, courseRef: 'estudio-completo' })
-  const tools: CreatorCapability[] = []
   const service = new GetMissionsService(
     ctx.gamification,
     new AccessCheckService(ctx.entitlements, () => now),
@@ -43,39 +40,19 @@ test('free-creation missions wait for the Studio tool of the band without reshuf
       () => now,
       ctx.kidsJourneyQuery,
     ),
-    // Trilhas por faixa (T8): a criação livre espera a ferramenta Estúdio da faixa.
-    { capabilitiesOf: async () => [...tools] },
   )
   const read = async () => {
     const view = await service.execute(userId, accountId, 'kids')
     return [...view.daily, ...view.weekly, ...view.monthly]
   }
-  const before = await read()
+  // Sem o Estúdio Completo, nenhuma missão de criação livre.
   expect(
-    before.some((m) => m.goalType === 'studio_remix' || m.goalType === 'studio_published'),
+    (await read()).some((m) => m.goalType === 'studio_remix' || m.goalType === 'studio_published'),
   ).toBe(false)
+  // Trilhas por faixa (G2): com o produto, entram, sem esperar ferramenta da faixa.
+  grantLifetime(ctx.entitlements, { userId: accountId, courseRef: 'estudio-completo' })
   const remix = assigned(userId).find((m) => m.goalType === 'studio_remix')
-  if (!remix) throw new Error('Missing assigned remix')
-  await ctx.gamification.award({
-    userId,
-    accountId,
-    audience: 'kids',
-    today,
-    now,
-    privileged: false,
-    events: Array.from({ length: remix.target }, () => ({
-      sourceType: 'studio_remix' as const,
-      sourceId: randomUUID(),
-      amount: 0,
-    })),
-  })
-  expect((await read()).find((m) => m.slug === remix.slug)?.completed).toBe(true)
-  tools.push('studio')
-  const after = await read()
-  expect(after.some((m) => m.slug === remix.slug)).toBe(true)
-  expect(
-    before.every((old) => after.some((m) => m.slug === old.slug && m.periodKey === old.periodKey)),
-  ).toBe(true)
+  expect((await read()).some((m) => m.slug === remix?.slug)).toBe(true)
 })
 
 test('content missions use the learner access and remaining events, preserving earned rewards', async () => {
@@ -124,7 +101,6 @@ test('content missions use the learner access and remaining events, preserving e
       () => now,
       ctx.kidsJourneyQuery,
     ),
-    { capabilitiesOf: async () => ['studio', 'pinta', 'molda'] },
   )
   const read = async (learner = userId) => {
     const view = await service.execute(learner, accountId, 'kids')
@@ -170,7 +146,7 @@ test('content missions use the learner access and remaining events, preserving e
   expect((await read()).find((m) => m.slug === 'daily-quiz')).toEqual(done)
 })
 
-test('creation missions use frozen capabilities independently of rank and propagate unavailable registration', async () => {
+test('creation missions do not depend on rank and propagate unavailable registration', async () => {
   const ctx = buildApp(),
     accountId = randomUUID()
   const ownsStudio = (ref: string) => ref === 'estudio-completo'
@@ -200,7 +176,6 @@ test('creation missions use frozen capabilities independently of rank and propag
       () => now,
       ctx.kidsJourneyQuery,
     ),
-    { capabilitiesOf: async () => ['studio', 'pinta', 'molda'] },
   )
   const result = await service.execute(userId, accountId, 'kids')
   expect(

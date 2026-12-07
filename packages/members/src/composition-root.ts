@@ -1382,7 +1382,6 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     clock,
     listMyCourses,
-    toolAccess,
     liveLessonAccess,
     hub,
   )

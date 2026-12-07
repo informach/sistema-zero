@@ -115,7 +115,7 @@ export default async function AdultShowcasePage({
               className={filterClass(Boolean(challengeKey))}
             >
               <Trophy aria-hidden className="size-[1.1rem]" />
-              Desafio: {challenge.title}
+              Tema: {challenge.title}
             </Link>
           ) : null}
           <Link
@@ -123,7 +123,7 @@ export default async function AdultShowcasePage({
             prefetch={false}
             className="sz-link ml-1 inline-flex min-h-[2.4rem] items-center text-[0.9rem]"
           >
-            Ver o desafio do mês
+            Ver o Tema do mês
           </Link>
         </nav>
       </PageBand>

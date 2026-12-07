@@ -12,10 +12,12 @@ import {
   Medal,
   MessageCircle,
   MessagesSquare,
+  Mountain,
   PiggyBank,
   Play,
   Radio,
   Rocket,
+  Route,
   Shirt,
   Shuffle,
   Sparkles,
@@ -152,8 +154,8 @@ export const BADGE_INFO: Record<BadgeSlug, BadgeInfo> = {
     icon: BrainCircuit,
   },
   'challenge-first': {
-    title: 'Desafiante do mês',
-    description: 'Você topou o Desafio do mês e mostrou o seu jogo!',
+    title: 'Criador do tema',
+    description: 'Você topou o Tema do mês e mostrou o seu jogo!',
     icon: Swords,
   },
   'clube-primeiro-post': {
@@ -162,8 +164,8 @@ export const BADGE_INFO: Record<BadgeSlug, BadgeInfo> = {
     icon: MessagesSquare,
   },
   'challenge-3': {
-    title: 'Desafiante',
-    description: 'Você participou de 3 Desafios do mês. Que garra!',
+    title: 'Criador de temas',
+    description: 'Você participou de 3 Temas do mês. Que garra!',
     icon: Swords,
   },
   'remix-first': {
@@ -196,6 +198,32 @@ export const BADGE_INFO: Record<BadgeSlug, BadgeInfo> = {
     description:
       'Você terminou todas as aulas de uma oficina ao vivo! Tem até troféu no seu quarto.',
     icon: Award,
+  },
+  // Trilhas por faixa (G2).
+  'track-complete': {
+    title: 'Trilha completa',
+    description: 'Você fez todos os itens de uma trilha!',
+    icon: Route,
+  },
+  'track-complete-3': {
+    title: 'Três trilhas',
+    description: 'Três trilhas completas. Que caminhada!',
+    icon: Route,
+  },
+  'went-beyond': {
+    title: 'Foi além',
+    description: 'Você fez o seu primeiro desafio da faixa seguinte!',
+    icon: Mountain,
+  },
+  'went-beyond-3': {
+    title: 'Foi além 3',
+    description: 'Três desafios feitos. Você não para!',
+    icon: Mountain,
+  },
+  'went-beyond-10': {
+    title: 'Foi além 10',
+    description: 'Dez desafios feitos. Que coragem!',
+    icon: Mountain,
   },
 }
 

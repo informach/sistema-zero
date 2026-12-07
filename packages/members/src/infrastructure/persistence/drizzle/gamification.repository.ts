@@ -50,6 +50,8 @@ import {
   showcaseBadgeSlugs,
   streakBadgeSlugs,
   studioMasteryBadgeSlugs,
+  trackBadgeSlugs,
+  wentBeyondBadgeSlugs,
 } from '../../../domain/gamification/gamification'
 import {
   courseTier,
@@ -57,7 +59,6 @@ import {
   type QualifyingByTier,
 } from '../../../domain/gamification/levels'
 import {
-  type MissionGoalType,
   monthBoundsUtc,
   monthlyPeriodKey,
   weeklyPeriodKey,
@@ -505,6 +506,17 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       }
       if (newEvents.some((e) => e.sourceType === 'live_course_complete')) {
         for (const slug of liveCourseBadgeSlugs(await countByType('live_course_complete'))) {
+          badgeCandidates.add(slug)
+        }
+      }
+      // Trilhas por faixa (G2): trilhas completas e "Foi além" (itens feitos como desafio).
+      if (newEvents.some((e) => e.sourceType === 'track_complete')) {
+        for (const slug of trackBadgeSlugs(await countByType('track_complete'))) {
+          badgeCandidates.add(slug)
+        }
+      }
+      if (newEvents.some((e) => e.sourceType === 'challenge_bonus')) {
+        for (const slug of wentBeyondBadgeSlugs(await countByType('challenge_bonus'))) {
           badgeCandidates.add(slug)
         }
       }
@@ -1577,7 +1589,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   async countEventsInPeriod(
     userId: string,
     audience: CourseAudience,
-    sourceTypes: MissionGoalType[],
+    sourceTypes: XpSourceType[],
     from: Date,
     to: Date,
   ): Promise<number> {

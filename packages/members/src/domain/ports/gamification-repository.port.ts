@@ -450,7 +450,7 @@ export interface GamificationRepository {
   countEventsInPeriod(
     userId: string,
     audience: CourseAudience,
-    sourceTypes: MissionGoalType[],
+    sourceTypes: XpSourceType[],
     from: Date,
     to: Date,
   ): Promise<number>

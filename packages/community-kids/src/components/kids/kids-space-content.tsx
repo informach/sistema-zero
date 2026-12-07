@@ -526,9 +526,9 @@ function WallFeed({
   return (
     <div className="space-y-8">
       {challenge && shelf.length > 0 ? (
-        <section aria-label="Desafio do mês">
+        <section aria-label="Tema do mês">
           <h2 className="sz-display mb-4 flex items-center gap-2 text-2xl">
-            <span aria-hidden="true">{challenge.emoji}</span>🏆 Desafio do mês: {challenge.title}
+            <span aria-hidden="true">{challenge.emoji}</span>🏆 Tema do mês: {challenge.title}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">{shelf.map(card)}</div>
         </section>

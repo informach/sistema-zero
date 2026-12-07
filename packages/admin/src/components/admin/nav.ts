@@ -323,7 +323,7 @@ export const CURSOS_TABS: readonly SectionTab[] = [
 
 export const JORNADA_TABS: readonly SectionTab[] = [
   { label: 'Jornada', href: '/admin/professor/jornada' },
-  { label: 'Desafio do mês', href: '/admin/professor/desafio' },
+  { label: 'Tema do mês', href: '/admin/professor/desafio' },
 ]
 
 export const COMUNIDADE_TABS: readonly SectionTab[] = [

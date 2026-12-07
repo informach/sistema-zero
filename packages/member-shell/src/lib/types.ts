@@ -1060,6 +1060,12 @@ export type BadgeSlug =
   // Cursos ao vivo (14/10/2026): 1º encontro recebido e "Oficina completa" (com troféu).
   | 'live-first-encounter'
   | 'live-course-complete'
+  // Trilhas por faixa (G2): trilhas completas e "Foi além" (itens feitos como desafio).
+  | 'track-complete'
+  | 'track-complete-3'
+  | 'went-beyond'
+  | 'went-beyond-3'
+  | 'went-beyond-10'
 
 /**
  * Delta de UMA ação (complete/quiz aprovado) — vem NA resposta da ação (a UI

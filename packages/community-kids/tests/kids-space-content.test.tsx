@@ -326,7 +326,7 @@ describe('KidsSpaceContent — comportamento do boundary de apresentação', () 
       />,
     )
 
-    expect(screen.getByRole('region', { name: 'Desafio do mês' })).toBeTruthy()
+    expect(screen.getByRole('region', { name: 'Tema do mês' })).toBeTruthy()
     fireEvent.click(screen.getByText('Meu jogo espacial').closest('button') as HTMLButtonElement)
     fireEvent.click(screen.getByRole('button', { name: 'Fazer a minha versão' }))
 

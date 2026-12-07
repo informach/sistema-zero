@@ -85,6 +85,8 @@ import {
   showcaseBadgeSlugs,
   streakBadgeSlugs,
   studioMasteryBadgeSlugs,
+  trackBadgeSlugs,
+  wentBeyondBadgeSlugs,
 } from '../../src/domain/gamification/gamification'
 import {
   courseTier,
@@ -148,6 +150,7 @@ import {
   type SpendCoinsInput,
   type SpendCoinsResult,
   type XpEventInput,
+  type XpSourceType,
 } from '../../src/domain/ports/gamification-repository.port'
 import type { LearningOwner } from '../../src/domain/ports/learning-repository.port'
 import type { ParentReportRepository } from '../../src/domain/ports/parent-report-repository.port'
@@ -2876,6 +2879,13 @@ export class InMemoryGamificationRepository implements GamificationRepository {
         badgeCandidates.add(slug)
       }
     }
+    if (newEvents.some((e) => e.sourceType === 'track_complete')) {
+      for (const slug of trackBadgeSlugs(countByType('track_complete'))) badgeCandidates.add(slug)
+    }
+    if (newEvents.some((e) => e.sourceType === 'challenge_bonus')) {
+      for (const slug of wentBeyondBadgeSlugs(countByType('challenge_bonus')))
+        badgeCandidates.add(slug)
+    }
 
     const key = this.profileKey(input.userId, input.audience)
     const profile = this.profiles.get(key)
@@ -3516,7 +3526,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
   async countEventsInPeriod(
     userId: string,
     audience: CourseAudience,
-    sourceTypes: MissionGoalType[],
+    sourceTypes: XpSourceType[],
     from: Date,
     to: Date,
   ): Promise<number> {

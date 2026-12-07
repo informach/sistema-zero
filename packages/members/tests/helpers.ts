@@ -927,7 +927,6 @@ export function buildApp(
       kidsJourneyQuery,
       adultJourney,
     ),
-    toolAccessFake,
     liveLessonAccess,
     hub,
   )

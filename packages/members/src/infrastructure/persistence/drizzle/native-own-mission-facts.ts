@@ -19,7 +19,6 @@ import {
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { readParentControls } from './parent-controls.repository'
 import { courses, liveAccessGrants, liveCohorts, liveEnrollments } from './schema'
-import { learnerToolCapabilitiesOn } from './tool-access.repository'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** Fatos V1 de C e progresso de A; nenhum recurso positivo decide estas missões. */
@@ -107,7 +106,6 @@ export async function readNativeOwnMissionFacts(
     active,
     hasAccess,
     courses: catalogue,
-    capabilities: await learnerToolCapabilitiesOn(tx, context.identity, privileged),
   })
   context.assertCurrent()
   return {

@@ -120,14 +120,6 @@ export function nativeOwnGamificationFixture(input: {
         hasAccess,
         active,
         courses: input.courses,
-        // Trilhas por faixa (T8): a criança sem faixa tem as da primeira faixa; o adulto e a equipe,
-        // as do Realizador.
-        capabilities: learnerToolsView({
-          band: s.audience === 'adult' || s.privileged ? 'realizador' : null,
-          policy: new Map(),
-          retained: [],
-          legacyJourney: [],
-        }).capabilities,
       }),
       today = localDateSaoPaulo(input.clock()),
       view = await readMissionShelf({

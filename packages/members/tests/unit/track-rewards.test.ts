@@ -1,10 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { trackBadgeSlugs, wentBeyondBadgeSlugs } from '../../src/domain/gamification/gamification'
+import { MISSIONS_BY_SLUG, missionSourceTypes } from '../../src/domain/gamification/missions'
 import {
   activityCompletionEvents,
   completedTrackItems,
   type RewardTrack,
   type TrackItemRef,
+  trackMissionOpportunities,
   trackRewardEvents,
 } from '../../src/domain/gamification/track-rewards'
 import {
@@ -141,5 +144,52 @@ describe('faixa nova', () => {
     ).toBeNull()
     expect(bandGiftSourceId('inventor')).toBe(bandGiftSourceId('inventor'))
     expect(bandGiftSourceId('inventor')).not.toBe(bandGiftSourceId('arquiteto'))
+  })
+})
+
+describe('missões e medalhas das trilhas', () => {
+  test('as três missões da proposta, com o que cada uma conta no ledger', () => {
+    expect(
+      ['daily-item-trilha', 'weekly-desafio', 'monthly-trilha'].map((slug) => {
+        const m = MISSIONS_BY_SLUG.get(slug)
+        return [m?.cadence, m?.target, m?.rewardXp, m?.rewardCoins, m?.requiresAccess]
+      }),
+    ).toEqual([
+      ['daily', 1, 10, 10, undefined],
+      ['weekly', 1, 40, 45, undefined],
+      ['monthly', 1, 150, 100, undefined],
+    ])
+    expect(missionSourceTypes('track_item')).toEqual(['course_complete', 'activity_complete'])
+    expect(missionSourceTypes('challenge_bonus')).toEqual(['challenge_bonus'])
+  })
+
+  test('o que ainda dá para fazer nas trilhas que a pessoa vê', () => {
+    const isDone = (done: string[]) => (item: TrackItemRef) => done.includes(item.id)
+    // Explorador: a, b (trilha dele), a (livre), f (Faísca), d (desafio marcado); e e g não contam.
+    expect(trackMissionOpportunities({ band: 'explorador', tracks, isDone: isDone([]) })).toEqual({
+      trackItems: 4,
+      challenges: 1,
+      tracks: 3,
+    })
+    expect(
+      trackMissionOpportunities({
+        band: 'explorador',
+        tracks,
+        isDone: isDone(['a', 'b', 'f', 'd']),
+      }),
+    ).toEqual({ trackItems: 0, challenges: 0, tracks: 0 })
+    // Sem faixa: só a livre, e nenhum desafio.
+    expect(trackMissionOpportunities({ band: null, tracks, isDone: isDone([]) })).toEqual({
+      trackItems: 1,
+      challenges: 0,
+      tracks: 1,
+    })
+  })
+
+  test('as medalhas: trilha completa (1 e 3) e Foi além (1, 3 e 10)', () => {
+    expect(trackBadgeSlugs(0)).toEqual([])
+    expect(trackBadgeSlugs(3)).toEqual(['track-complete', 'track-complete-3'])
+    expect(wentBeyondBadgeSlugs(1)).toEqual(['went-beyond'])
+    expect(wentBeyondBadgeSlugs(10)).toEqual(['went-beyond', 'went-beyond-3', 'went-beyond-10'])
   })
 })

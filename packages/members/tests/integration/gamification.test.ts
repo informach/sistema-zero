@@ -951,9 +951,15 @@ const seedCoins = (gamification: ReturnType<typeof buildApp>['gamification'], co
     privileged: false,
   })
 
+/**
+ * Um dia em que o sorteio diário do USER traz a missão de quiz (o sorteio é determinístico por
+ * pessoa e dia; o pool diário mudou com a missão de trilha, G2).
+ */
+const QUIZ_DAY = new Date('2026-06-04T12:00:00.000Z')
+
 describe('Missões — progresso derivado + claim', () => {
   test('passar 1 quiz conclui a missão diária de quiz; claim concede e é idempotente', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements } = buildApp({ now: QUIZ_DAY })
     const course = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
 
@@ -1012,7 +1018,7 @@ describe('Missões — progresso derivado + claim', () => {
   })
 
   test('claim de missão que cruza lifetime coins destrava badge de poupador', async () => {
-    const { app, courses, entitlements, gamification } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp({ now: QUIZ_DAY })
     const course = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
 
@@ -1051,7 +1057,7 @@ describe('Missões — progresso derivado + claim', () => {
   })
 
   test('claim de missão NÃO concluída → 409; inexistente → 404', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements } = buildApp({ now: QUIZ_DAY })
     const course = seedSampleCourse(courses)
     seedQuizBlock(courses, course.lessonIds[0])
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })

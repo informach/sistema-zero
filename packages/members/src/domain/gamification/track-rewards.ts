@@ -118,3 +118,34 @@ export function trackRewardEvents(input: {
   }
   return events
 }
+
+/**
+ * O que ainda dá para fazer nas trilhas (as missões de trilha somem de quem não tem como cumpri-las,
+ * como as de aula): itens por concluir nas trilhas que a pessoa vê (as da faixa, as livres, as
+ * anteriores e os itens da trilha desafio), desafios por fazer e trilhas por completar.
+ */
+export function trackMissionOpportunities(input: {
+  band: AgeBand | null
+  tracks: readonly RewardTrack[]
+  isDone: (item: TrackItemRef) => boolean
+}): { trackItems: number; challenges: number; tracks: number } {
+  const sections = learnerTrackSections(input.band, input.tracks)
+  const byId = new Map(input.tracks.map((track) => [track.id, track]))
+  const pick = (ids: readonly string[]) =>
+    [...new Set(ids)].flatMap((id) => {
+      const track = byId.get(id)
+      return track && track.items.length > 0 ? [track] : []
+    })
+  const visible = pick([...sections.official, ...sections.review, ...sections.free])
+  const challengeItems = pick(sections.challengeFrom)
+    .filter((track) => track.ageBand && previousAgeBand(track.ageBand) === input.band)
+    .flatMap((track) => track.items.filter((item) => item.challenge))
+  const key = (item: TrackItemRef) => `${item.kind}:${item.id}`
+  const pending = (items: readonly TrackItemRef[]) =>
+    new Set(items.filter((item) => !input.isDone(item)).map(key)).size
+  return {
+    trackItems: pending([...visible.flatMap((track) => track.items), ...challengeItems]),
+    challenges: pending(challengeItems),
+    tracks: visible.filter((track) => !track.items.every((item) => input.isDone(item))).length,
+  }
+}

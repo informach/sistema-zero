@@ -1,4 +1,3 @@
-import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import type { CourseAudience } from '../../domain/course/course'
 import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { ESTUDIO_ACCESS_REF, type MissionAccessPredicate } from '../../domain/gamification/missions'
@@ -20,10 +19,8 @@ export async function readMissionCatalogue(input: {
     CourseRepository,
     'listPublishedCourses' | 'findAccessibleCoursesBySlugs' | 'adultJourneyReading'
   >
-  /** Trilhas por faixa (T8): as ferramentas de quem aprende (a faixa, o guardado e a Jornada). */
-  capabilities: readonly CreatorCapability[]
 }) {
-  const { audience, privileged, active, courses, capabilities } = input,
+  const { audience, privileged, active, courses } = input,
     // Jornada única (J7): depois da conversão, o adulto tem o curso da Jornada no lugar da cópia.
     reading = audience === 'adult' ? await courses.adultJourneyReading() : NO_ADULT_JOURNEY_READING,
     selected = courseEnrollments(active, audience, reading.aliases),
@@ -51,6 +48,7 @@ export async function readMissionCatalogue(input: {
     courseSlugs = matching.map((course) => course.slug)
   return {
     courseSlugs,
-    freeCreation: capabilities.includes('studio') && input.hasAccess(ESTUDIO_ACCESS_REF),
+    // Trilhas por faixa (G2): a criação livre depende só do Estúdio Completo (sem trava de faixa).
+    freeCreation: input.hasAccess(ESTUDIO_ACCESS_REF),
   }
 }

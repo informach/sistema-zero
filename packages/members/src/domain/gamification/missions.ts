@@ -1,3 +1,4 @@
+import type { XpSourceType } from '../ports/gamification-repository.port'
 import type { BadgeSlug } from './badges'
 
 /**
@@ -43,6 +44,12 @@ export type MissionGoalType =
   // Oficinas AO VIVO (14/10/2026): foi recebida num encontro (MARCO amount 0 por ocorrência).
   // GATED pela vaga ativa numa turma (ver `LIVE_ACCESS_REF`).
   | 'live_encounter'
+  // Trilhas por faixa (G2, 07/12/2026): um item de trilha concluído (curso ou atividade da
+  // biblioteca: `course_complete` + `activity_complete`, ver `missionSourceTypes`), um item feito
+  // como desafio (`challenge_bonus`) e uma trilha completa (`track_complete`).
+  | 'track_item'
+  | 'challenge_bonus'
+  | 'track_complete'
 
 export interface MissionDef {
   slug: string
@@ -74,6 +81,14 @@ export const ESTUDIO_ACCESS_REF = 'estudio-completo'
  * refs de produto.
  */
 export const LIVE_ACCESS_REF = 'oficina-ao-vivo'
+
+/**
+ * Os tipos do ledger que contam para cada objetivo de missão. Quase sempre o próprio objetivo; o
+ * item de trilha conta o curso concluído e a atividade concluída.
+ */
+export function missionSourceTypes(goalType: MissionGoalType): XpSourceType[] {
+  return goalType === 'track_item' ? ['course_complete', 'activity_complete'] : [goalType]
+}
 
 export const DAILY_MISSIONS: readonly MissionDef[] = [
   {
@@ -120,6 +135,15 @@ export const DAILY_MISSIONS: readonly MissionDef[] = [
     rewardXp: 10,
     rewardCoins: 10,
     requiresAccess: CLUBE_ACCESS_REF,
+  },
+  {
+    // Trilhas por faixa (G2): "Faça um item de uma trilha" (um curso ou uma atividade concluídos).
+    slug: 'daily-item-trilha',
+    cadence: 'daily',
+    goalType: 'track_item',
+    target: 1,
+    rewardXp: 10,
+    rewardCoins: 10,
   },
 ]
 
@@ -223,6 +247,16 @@ export const WEEKLY_MISSIONS: readonly MissionDef[] = [
     rewardCoins: 35,
     requiresAccess: LIVE_ACCESS_REF,
   },
+  {
+    // Trilhas por faixa (G2): "Experimente um desafio" (um item da trilha desafio). Some de quem não
+    // tem desafio por fazer (`track-rewards.reader`, as oportunidades das missões).
+    slug: 'weekly-desafio',
+    cadence: 'weekly',
+    goalType: 'challenge_bonus',
+    target: 1,
+    rewardXp: 40,
+    rewardCoins: 45,
+  },
 ]
 
 export const MONTHLY_MISSIONS: readonly MissionDef[] = [
@@ -301,6 +335,15 @@ export const MONTHLY_MISSIONS: readonly MissionDef[] = [
     rewardXp: 100,
     rewardCoins: 80,
     requiresAccess: ESTUDIO_ACCESS_REF,
+  },
+  {
+    // Trilhas por faixa (G2): "Complete uma trilha".
+    slug: 'monthly-trilha',
+    cadence: 'monthly',
+    goalType: 'track_complete',
+    target: 1,
+    rewardXp: 150,
+    rewardCoins: 100,
   },
 ]
 

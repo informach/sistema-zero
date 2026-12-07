@@ -162,7 +162,7 @@ export function ShowcaseCard({
             {thread.challengeKey ? (
               <span className="sz-chip sz-chip-aviso">
                 <Trophy aria-hidden />
-                {challengeMonth ? `Desafio de ${challengeMonth}` : 'Desafio do mês'}
+                {challengeMonth ? `Tema de ${challengeMonth}` : 'Tema do mês'}
               </span>
             ) : null}
             {/* O jogo foi trocado por uma versão nova; a data e a ordem do Mural não mudam. */}

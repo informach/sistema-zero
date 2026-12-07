@@ -1021,8 +1021,15 @@ const BADGE_LABELS: Record<string, string> = {
   'pensa-first-idea': 'Ideia brilhante',
   'pensa-first-launch': 'Grande lançamento',
   'pensa-creator-3': 'Cabeça de criador',
-  'challenge-first': 'Desafiante do mês',
+  'challenge-first': 'Criador do tema',
+  'challenge-3': 'Criador de temas',
   'clube-primeiro-post': 'Voz da turma',
+  // Trilhas por faixa (G2).
+  'track-complete': 'Trilha completa',
+  'track-complete-3': 'Três trilhas',
+  'went-beyond': 'Foi além',
+  'went-beyond-3': 'Foi além 3',
+  'went-beyond-10': 'Foi além 10',
 }
 
 const ACTIVITY_LABELS: Record<MemberActivityItemView['kind'], string> = {

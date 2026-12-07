@@ -61,7 +61,7 @@ function DesafioForPlatform({ platform }: { platform: 'kids' | 'adult' }) {
     } catch (err) {
       // Sem dados ainda, a tela mostra o LoadError; com dados, eles ficam e o toast avisa.
       setLoadFailed(true)
-      toast.error((err as ApiError).message ?? 'Não consegui carregar o desafio.')
+      toast.error((err as ApiError).message ?? 'Não consegui carregar o tema do mês.')
     }
   }, [platform])
 
@@ -114,14 +114,14 @@ function DesafioForPlatform({ platform }: { platform: 'kids' | 'adult' }) {
   return (
     <div className="space-y-8">
       <AdminHeader
-        title="Desafio do mês"
+        title="Tema do mês"
         description="Todo mês tem um tema. Se ninguém escolher, o sorteio escolhe sozinho. Escolha quando quiser dirigir a game jam."
       />
       <JornadaTabs />
 
       {!months || !themes ? (
         loadFailed ? (
-          <LoadError what="o desafio do mês" onRetry={() => void reload()} />
+          <LoadError what="o tema do mês" onRetry={() => void reload()} />
         ) : (
           <div className="flex justify-center py-16">
             <Spinner className="size-6" />

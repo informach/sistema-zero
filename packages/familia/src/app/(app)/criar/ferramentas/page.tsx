@@ -351,7 +351,7 @@ export default async function CreatePage() {
               href="/desafios"
               icon={Trophy}
               color="var(--sz-community-orange)"
-              title="Desafio do mês"
+              title="Tema do mês"
               text={
                 challenge
                   ? `Tema ${challengeMonth ? `de ${challengeMonth}` : 'do mês'}: ${challenge.title}. Crie e participe até o fim do mês.`
