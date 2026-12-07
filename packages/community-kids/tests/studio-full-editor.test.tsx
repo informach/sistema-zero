@@ -276,7 +276,8 @@ async function editorPropsFor(project: Record<string, unknown>, faixa: StudioTie
     />,
   )
   await waitFor(() => expect(lastEditorProps).toBeDefined())
-  const props = lastEditorProps
+  // O TypeScript estreita para `undefined` (não vê o callback do editor gravar a variável).
+  const props = lastEditorProps as Record<string, unknown> | undefined
   view.unmount()
   return props
 }

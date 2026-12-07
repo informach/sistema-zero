@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, beforeEach, test as bunTest, describe, expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { KidsJourneyOwner } from '../../src/domain/ports/kids-journey-repository.port'
+import { KIDS_PROFILE_REGISTRY_VERSION } from '../../src/domain/ports/kids-journey-repository.port'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
@@ -133,8 +134,12 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
     const [policy] = await conn.sql`select count(*)::int as count from members.kids_journey_policy`
     expect(policy!.count).toBe(0)
     const subject = owner()
-    expect(await repo.initializeProfile(subject)).toEqual({ version: 1 })
-    expect(await repo.initializeProfile(subject)).toEqual({ version: 1 })
+    expect(await repo.initializeProfile(subject)).toEqual({
+      version: KIDS_PROFILE_REGISTRY_VERSION,
+    })
+    expect(await repo.initializeProfile(subject)).toEqual({
+      version: KIDS_PROFILE_REGISTRY_VERSION,
+    })
     expect(await registered(subject)).toEqual([
       {
         account_id: subject.accountId,
@@ -156,7 +161,9 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
       values (${subject.userId}, ${subject.accountId}, 'hacker', '["pinta","studio"]'::jsonb,
         array['primeiros-passos-2d']::text[], 3, now())`
     const before = await registered(subject)
-    expect(await repo.initializeProfile(subject)).toEqual({ version: 1 })
+    expect(await repo.initializeProfile(subject)).toEqual({
+      version: KIDS_PROFILE_REGISTRY_VERSION,
+    })
     expect(await registered(subject)).toEqual(before)
   })
 
@@ -177,7 +184,7 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
       OTHER_ACCOUNT,
     )
     expect(await registered(bound)).toEqual([])
-    expect(await repo.initializeProfile(bound)).toEqual({ version: 1 })
+    expect(await repo.initializeProfile(bound)).toEqual({ version: KIDS_PROFILE_REGISTRY_VERSION })
     expect(await repo.listOwners([bound.userId])).toEqual([bound])
   })
 
@@ -190,7 +197,7 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
       await waitForBlockedAdvisory()
       Object.assign(input, second)
       release()
-      expect(await pending).toEqual({ version: 1 })
+      expect(await pending).toEqual({ version: KIDS_PROFILE_REGISTRY_VERSION })
     })
     expect(await registered(second)).toEqual([])
     expect(await repo.listOwners([first.userId])).toEqual([first])
