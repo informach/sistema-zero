@@ -80,7 +80,7 @@ describe('as prateleiras', () => {
     expect(readLearnTab('trilha-3d')).toBe('todas')
   })
 
-  test('Continue assistindo: só o começado, não concluído, com acesso e sem a trava da Jornada', () => {
+  test('Continue assistindo: só o começado, não concluído e com acesso', () => {
     const started = course({ progress: progress(1) })
     const list = [
       course(),
@@ -91,10 +91,6 @@ describe('as prateleiras', () => {
         milestones: { completed: true } as LearnCourse['milestones'],
       }),
       course({ progress: progress(2), hasAccess: false }),
-      course({
-        progress: progress(2),
-        careerLock: { locked: true } as LearnCourse['careerLock'],
-      }),
     ]
     expect(continueWatching(list)).toEqual([started])
   })
@@ -122,11 +118,8 @@ describe('as prateleiras', () => {
     expect(firstLesson.progress?.completedLessons).toBe(0)
   })
 
-  test('estado do cartão: cadeado, trava da Jornada, concluído, em andamento, começar', () => {
+  test('estado do cartão: cadeado, concluído, em andamento, começar', () => {
     expect(shelfCourseState(course({ hasAccess: false }))).toBe('locked')
-    expect(
-      shelfCourseState(course({ careerLock: { locked: true } as LearnCourse['careerLock'] })),
-    ).toBe('journey-locked')
     expect(shelfCourseState(course({ progress: progress(4) }))).toBe('done')
     expect(shelfCourseState(course({ progress: progress(1) }))).toBe('progress')
     expect(shelfCourseState(course())).toBe('start')

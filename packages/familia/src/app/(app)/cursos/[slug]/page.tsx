@@ -4,13 +4,12 @@ import {
   courseAccessPeriodText,
   movedCourseFromBody,
 } from '@sistemazero/member-shell/lib/course-view'
-import { creatorCourseLockFromBody } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { Check, ChevronRight, Clock, FileText, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { CourseRatingFlow } from '@/components/community/course-rating-flow'
 import { CourseCover, ProgressBar } from '@/components/community/courses/course-cover'
-import { BackLink, PageBand, PageBody } from '@/components/community/page'
+import { BackLink } from '@/components/community/page'
 import { cn } from '@/lib/cn'
 import { courseKicker } from '@/lib/course-levels'
 import {
@@ -42,23 +41,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso da Jornada.
   const moved = result.status === 409 ? movedCourseFromBody(result.body) : null
   if (moved) redirect(`/cursos/${moved.courseSlug}`)
-  if (result.status === 423) {
-    const lock = creatorCourseLockFromBody(result.body, 'adult')
-    return (
-      <>
-        <PageBand
-          title={lock.title}
-          lead={lock.message}
-          back={{ href: lock.href, label: 'Voltar ao meu caminho' }}
-        />
-        <PageBody>
-          <Link href={lock.href} className="sz-btn self-start">
-            {lock.cta}
-          </Link>
-        </PageBody>
-      </>
-    )
-  }
   if (result.status !== 200 || !result.body) throw new Error('Falha ao carregar o curso')
   const course = result.body
   if (course.viewMode === 'content_preview') return <CourseContentPreview course={course} />

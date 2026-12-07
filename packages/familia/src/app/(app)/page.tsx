@@ -9,7 +9,6 @@ import { ContinueCard, CurrentModuleCard } from '@/components/community/home/con
 import { RecadosCard } from '@/components/community/home/recados-card'
 import { RhythmCard } from '@/components/community/home/rhythm-card'
 import { ShowcaseNews } from '@/components/community/home/showcase-news'
-import { AdultCreatorNextStep } from '@/components/community/journey/creator'
 import { PageBody, SectionHeader } from '@/components/community/page'
 import { ChildLaterNotice } from '@/components/familia/home/child-later-notice'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
@@ -50,23 +49,18 @@ export default async function HomePage() {
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const nativeCourses = requireStudyCourses(collection.body)
   const user = await getSession()
-  const [courses, threads, unread, gamification, catalog, saved, children, identity] =
-    await Promise.all([
-      Promise.resolve(collection),
-      listTeacherThreadsReadonly().catch(() => null),
-      getTeacherThreadsUnreadReadonly().catch(() => null),
-      shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
-      // O catálogo dá ao próximo passo da jornada o curso que ainda não está em Meus cursos.
-      listCatalog().catch(() => null),
-      listSavedCoursesReadonly().catch(() => null),
-      readFamilyChildren(user),
-      user && isOwnAdultAccountSession(user) ? readPublicIdentityReadonly() : null,
-    ])
+  const [courses, threads, unread, catalog, saved, children, identity] = await Promise.all([
+    Promise.resolve(collection),
+    listTeacherThreadsReadonly().catch(() => null),
+    getTeacherThreadsUnreadReadonly().catch(() => null),
+    listCatalog().catch(() => null),
+    listSavedCoursesReadonly().catch(() => null),
+    readFamilyChildren(user),
+    user && isOwnAdultAccountSession(user) ? readPublicIdentityReadonly() : null,
+  ])
   if (courses.status !== 200)
     throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
   const myCourses = nativeCourses
-  const curriculum =
-    gamification?.status === 200 ? gamification.body?.journey?.curriculum : undefined
   const nextCourse = nextJourneyCourse(myCourses)
   const detail = nextCourse ? await getMyCourse(nextCourse.courseSlug).catch(() => null) : null
   const course = studyCourseOf(detail?.status === 200 ? detail.body : null)
@@ -182,9 +176,6 @@ export default async function HomePage() {
       <PageBody>
         <ChildWeekSection profiles={children} />
         {childLater ? <ChildLaterNotice /> : null}
-        {curriculum ? (
-          <AdultCreatorNextStep view={curriculum} catalog={catalogCourses} mine={myCourses} />
-        ) : null}
         {next && course ? (
           <div className="flex flex-col items-start gap-7 lg:flex-row">
             <div className="w-full min-w-0 flex-1">
@@ -214,7 +205,7 @@ export default async function HomePage() {
               </Link>
             }
           />
-          {myCourses.filter((item) => item.careerLock?.locked !== true).length === 0 ? (
+          {myCourses.length === 0 ? (
             <div className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center">
               <BookOpen className="size-10 text-muted-foreground" aria-hidden />
               <p className="font-bold">Nenhum curso liberado ainda</p>
@@ -224,13 +215,11 @@ export default async function HomePage() {
             </div>
           ) : (
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {myCourses
-                .filter((item) => item.careerLock?.locked !== true)
-                .map((item) => (
-                  <li key={item.courseSlug}>
-                    <CourseCard course={item} />
-                  </li>
-                ))}
+              {myCourses.map((item) => (
+                <li key={item.courseSlug}>
+                  <CourseCard course={item} />
+                </li>
+              ))}
             </ul>
           )}
         </section>

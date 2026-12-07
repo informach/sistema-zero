@@ -11,7 +11,6 @@ import Link from 'next/link'
 import type { HubPage, HubThreadView } from '@/lib/types'
 import { shell } from '@/server/shell'
 import { CourseCover } from '../courses/course-cover'
-import { StageLine } from '../journey/stage'
 import { SectionHeader } from '../page'
 
 const SHOWN = 3
@@ -94,7 +93,6 @@ export async function ShowcaseNews({ viewerId }: { viewerId: string | null }) {
                       {showcaseUpdatedLabel(game)}
                     </span>
                   ) : null}
-                  {game.authorJourney ? <StageLine badge={game.authorJourney} /> : null}
                   <div className="mt-auto pt-2.5">
                     {game.playId ? (
                       <a

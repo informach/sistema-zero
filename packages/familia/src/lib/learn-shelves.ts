@@ -61,8 +61,10 @@ export function parentShelf(courses: readonly LearnCourse[]): LearnCourse[] {
 /** Um curso salvo em "Minha lista" (`GET /members/courses/saved`, contrato do core). */
 export type SavedCourseRef = Pick<SavedCourseView, 'courseId'>
 
-/** As abas do Aprender, na URL como `?aba=`. Sem aba (ou desconhecida) = todas as trilhas. */
-/** As abas do Aprender (prancha Fam-Aprender): todas as trilhas e Minha lista. */
+/**
+ * As abas do Aprender (prancha Fam-Aprender), na URL como `?aba=`: todas as trilhas e Minha lista.
+ * Sem aba (ou desconhecida) = todas.
+ */
 export type LearnTab = 'todas' | 'minha-lista'
 
 export function readLearnTab(value: string | null | undefined): LearnTab {
@@ -77,7 +79,6 @@ export function continueWatching(courses: readonly LearnCourse[]): LearnCourse[]
   return courses.filter(
     (course) =>
       course.hasAccess &&
-      course.careerLock?.locked !== true &&
       ((course.progress?.completedLessons ?? 0) > 0 || !!course.continueLessonId) &&
       !isCourseDone(course),
   )
@@ -99,11 +100,10 @@ export function savedShelf(
 }
 
 /** O estado que o cartão da prateleira mostra. */
-export type ShelfCourseState = 'locked' | 'journey-locked' | 'done' | 'progress' | 'start'
+export type ShelfCourseState = 'locked' | 'done' | 'progress' | 'start'
 
 export function shelfCourseState(course: LearnCourse): ShelfCourseState {
   if (!course.hasAccess) return 'locked'
-  if (course.careerLock?.locked === true) return 'journey-locked'
   if (isCourseDone(course)) return 'done'
   if ((course.progress?.completedLessons ?? 0) > 0 || course.continueLessonId) return 'progress'
   return 'start'
