@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 07/12, referências/preparação Python qualificadas; julgamento pendente
+## Estado atual — 07/12, produtor do namespace Python qualificado; julgamento pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -27,9 +27,9 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
-| Evidência Python | Grafo interno v2, imports/escopo de ocorrência; nativo47723446168 e imagem47723920255 aprovados | Admissão do compilador privado e aceites de projetos reais no fluxo integrado |
-| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias, agregado alinhado ao lote e matriz1028 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios e ligação ao grading ainda pendentes |
-| Análise privada Python | Kernel/SDK/CLI e adaptador de materialização para até3 projetos, uma sessão e cache de compilação; cinco cenários reais na imagem47779635167 aprovados | Provedores, namespace/imports, coordenação com execução e consumidores pendentes |
+| Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
+| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias; matriz1034 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios e ligação ao grading ainda pendentes |
+| Análise privada Python | Kernel/SDK/CLI, 3 projetos/15 fontes, uma sessão, cache e cinco cenários reais na imagem47798035615 aprovados | Leitores dos demais destinos, resolução de imports, coordenação com execução/julgamento pendentes |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
@@ -125,7 +125,7 @@ em projetos, progresso ou prêmios de alunos. A meta de desempenho integral cont
 medir também custo de autorização/materialização, frio e repetição. Conferência local: Biome leve
 em10 arquivos de código, sem ajustes/avisos e diff sem whitespace.
 
-### Lote em qualificação — produtor do namespace público Python
+### Lote qualificado — produtor do namespace público Python (07/12)
 
 Implementada a evidência nativa opcional `bindings.namespace.version:1`: ordem das declarações,
 imports e aliases diretos, exportação literal `__all__`, raízes reservadas do compilador, slots
@@ -157,14 +157,77 @@ O resolvedor precisa exigir a capacidade e o campo nativo antes de consumi-los.
   por ocorrência, não apenas arquivo/nome. Escritas globais em funções não podem descartar uma
   memória legítima; os efeitos e valores continuam dependentes da observação real.
 - Confrontar raízes/APIs do SDK de EXECUÇÃO de cada projeto, incluindo módulos fornecidos, não
-  presumir os do compilador novo. A lista nativa reservada ajuda a detectar colisões; não é um
-  catálogo completo das APIs instaladas. Imports externos sem contrato/exports, colisões, ciclos
-  parciais e mutações não resolvidas permanecem inconclusivos.
+  presumir os do compilador novo. A lista nativa reservada indica candidatos da stdlib/bridge,
+  incluindo nomes que podem não estar disponíveis neste ambiente; não prova instalação,
+  precedência ou API no SDK original. Imports externos sem contrato/exports, precedência não
+  demonstrada, ciclos parciais e mutações não resolvidas permanecem inconclusivos.
+- O SDK atual declara em `providedModules` somente a família de áudio portátil; esse campo não
+  inventaria stdlib, Turtle, Pygame/Pgzero, Raylib ou Pinta. Confrontar artefatos e hooks do SDK
+  fixado, inclusive módulos pré-carregados e ordem de `sys.path`. Em `install_turtle`, por exemplo,
+  o diretório oficial entra na posição1, sem pré-importar Turtle: `turtle.py` autoral tem precedência.
+  `install_pgzero` também chama `runner.prepare_mod` antes do código principal: o namespace
+  inicial pode conter APIs injetadas sem import explícito. `install_pygame` detecta o módulo
+  autoral `pygame.py`/pacote e preserva sua precedência, sem instalar a bridge sobre ele.
+  Só uma colisão de precedência não demonstrada deve ficar inconclusiva; não proibir módulos
+  próprios válidos nem fabricar globais a partir de uma lista genérica do compilador.
 - Respeitar `__all__`, nomes privados e ordem de sobrescrita no `import *`. Não importar um módulo
   só para inspecioná-lo nem executar a solução autoral. A API propõe alvos de observação sobre o
   programa original; não aprova objetivos por uma previsão de estado.
+- Conferir a sonda antes de ligá-la ao resolvedor: `_mission_module` atual põe a raiz do projeto
+  em `sys.path` e importa pelo caminho pontuado; isso pode criar `src.helper` separado de `helper`
+  já carregado pelo entrypoint `src/main.py`. `function_returns` atual busca nome simples no dict,
+  e sondas de valor têm profundidade4. Arquivo físico igual não prova a mesma instância. Resolver
+  seletor/identidade e capacidade do observador do SDK ORIGINAL; não importar módulo não usado,
+  reescrever o programa nem tratar uma segunda instância como evidência do estado original.
 - Compartilhar orçamento/detachment, consultar só módulos necessários e provar a correspondência
   em fixtures nativas com controles de resultado correto/incorreto, seguidos do SDK real.
+
+Focal [47797702909](https://github.com/informach/sistema-zero/actions/runs/47797702909)
+APROVADO na fonte `499309298ee3a4ec5aa504237d4783e6f1606002`: 24 testes novos CPython3.14.2,
+44 relatórios novos lidos pelos contratos Core/Studio, os 16 testes nativos anteriores com 79
+relatórios, 26 cenários de resolução file-local com 13 execuções reais e 4 veredictos canônicos.
+Também 18 testes Core (seis novos) e 25 Studio, zero falhas. As fixtures de análise não executam
+imports, raises, loops ou soluções autorais. Os testes de resolução anteriores observam somente
+as fixtures controladas do aluno em processo separado; não são prova de imports entre módulos.
+
+A revisão corrigiu falsos sinais de exportação por `__all__` local e de mudanças de imports por
+`len`/`sum`, além de conferir mutações por alias de import local sem confundi-lo com parâmetro do
+mesmo nome. A ordem de efeitos de defaults/headers precede o vínculo da função/classe concluída, inclusive
+quando um default escreve no nome anterior da própria função. A matriz ampla
+[47795414735](https://github.com/informach/sistema-zero/actions/runs/47795414735) APROVADA na
+fonte `6c01784511`: 1034 testes funcionais em 24 grupos, 5 PostgreSQL reais, 3 inventário, 10 do
+observador/navegador/lifecycle e tipos Core/Studio/Members/Admin/runtime, inclusive os testes do
+runtime. Os 7 casos CDP internos não são somados novamente. A imagem/SDK final também foi aprovada, conforme o aceite abaixo. A comparação
+`6c01784511..499309298e` altera somente `analyzer.py` e seu ensaio nativo; os contratos/consumidores
+TypeScript e os arquivos gerados são idênticos. Não repetir a mesma checagem de tipos por essas
+duas mudanças Python: usar a matriz `6c01784511`, o focal final e uma imagem nova da fonte `499309298e`.
+
+Imagem [47798035615](https://github.com/informach/sistema-zero/actions/runs/47798035615)
+APROVADA na fonte `499309298ee3a4ec5aa504237d4783e6f1606002`, incluindo todos os ensaios
+anteriores de inspeção/missões/playtest Python, Three clássico/Pro, regiões e isolamento.
+A análise privada no SDK real cobre cinco cenários (válido, sintaxe inválida, compilador errado,
+bytes alterados e adaptador do serviço). Com 3 projetos/15 fontes, os positivos usam uma única
+navegação para análise, 6 compilações/9 reutilizações; o negativo de sintaxe usa 7/8. SDK errado
+e bytes alterados exigem falha pelo motivo exato e nenhum relatório. A fonte adicional prova
+imports próprios/relativos/star, alias, `__all__` e raiz stdlib no CPython/WebAssembly real,
+sem importar/executar essas fontes. Os pins/revisões originais continuam preservados e os
+metadados passam pelos leitores reais. O resolvedor file-local ainda liga `ready` a `ação`.
+
+Distribuição CANDIDATA única com Pinta, lote e `python-public-namespace-v1`, 131 arquivos:
+`a3ace2a997e3f02cdbefbd00520e0947e3c9d7a299d72e4edcfb9ddce4ec3fda`.
+Perfil: `22b13539d1a08d760b94e71ae89201be9b40ae18af4e69797495d7487fbb0343`.
+SDKs de cena/contratos gerados somente no GitHub (47793821089/47794515886) e reconferidos
+pelos workflows/imagem. O perfil da fonte final confere; a distribuição Python nova tem seu
+próprio hash de conteúdo. Nenhum fingerprint ou SDK foi fabricado/gerado localmente.
+Artefato remoto `studio-runtime-image-499309298ee3a4ec5aa504237d4783e6f1606002`,
+510.772.874 bytes; digest do ARQUIVO do artefato, não ID Docker:
+`sha256:411ce4969bc45889f761ef3dcb794cced6fb8a4cdc4769003abcda5d873b1848`.
+A imagem grande permanece no GitHub. Sem deploy, integração em staging, ativação de catálogo,
+reescrita de projetos, mudança de progresso ou recompensa. A imagem não substitui o futuro
+aceite hospedado do coordenador privado com o SDK Cloudflare nem a prova do motor integrado.
+As contagens de cache não comprovam latência integral ou meta de 15s.
+
+Conferência local leve: Biome em 6 arquivos TypeScript, sem ajustes/avisos; diff sem whitespace.
 
 Referências da semântica: [import system](https://docs.python.org/3.14/reference/import.html),
 [import statement](https://docs.python.org/3.14/reference/simple_stmts.html#import) e
@@ -294,7 +357,11 @@ comportamento, além dos conceitos/causalidade/funções. As64 fontes ainda prec
 e os materiais locais não integrados ainda precisam de confronto. O inventário e a correção
 de acesso não representam a entrega dos objetivos completos.
 
-## Implementação em curso — primeiro núcleo
+## Histórico — primeiro núcleo de implementação
+
+Registros abaixo descrevem os lotes na data em que ocorreram. O estado vigente e a próxima
+sequência técnica estão no início deste plano; pendências antigas podem ter sido resolvidas
+nos aceites posteriores, sem alterar os registros originais.
 
 Somente na branch `feat/objectives-complete-20261206`; sem nova publicação de objetivos.
 
@@ -776,7 +843,7 @@ CAS de todos os critérios e alvo de15s continuam abertos. Nenhum curso, projeto
 XP ou banco staging/produção foi alterado neste lote. Não integrar este motor parcialmente.
 
 
-### Evidência nativa Python — implementação em curso
+### Histórico — primeira evidência nativa Python
 
 O RED [47707330566](https://github.com/informach/sistema-zero/actions/runs/47707330566)
 comprovou a ausência de identidades no relatório estrutural. O diagnóstico do compilador
@@ -919,7 +986,7 @@ seguem a migração dos critérios de todos os status e a qualificação de dese
 Nenhum desses resultados comprova15s ou melhora da espera percebida pelo aluno.
 
 
-#### Lote em qualificação — resolução privada de papéis Python
+#### Histórico — qualificação da resolução privada de papéis Python
 
 Em 06/12, a candidata evolui o grafo interno para versão2/capacidade
 `python-scoped-evidence-v2`: definições registram seu escopo de ocorrência;

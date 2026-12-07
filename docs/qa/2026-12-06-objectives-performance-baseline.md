@@ -438,3 +438,64 @@ inspeção fria, leitores concretos dos demais destinos, migração dos critéri
 serviço não foi ligado ao checker/progresso/recompensas, nem integrado ou implantado. Nenhuma
 escrita em projetos/progresso/prêmios reais. Os testes de transporte não comprovam latência integral:
 medir autorização, preparação, compilação, execução e frio/repetição antes de declarar ganho/meta15s.
+
+
+## Produtor do namespace público Python — qualificado (07/12)
+
+Fonte Python final `499309298ee3a4ec5aa504237d4783e6f1606002`. Focal
+[47797702909](https://github.com/informach/sistema-zero/actions/runs/47797702909) APROVADO:
+24 testes novos CPython3.14.2 e 44 relatórios novos nos leitores Core/Studio; 16 testes nativos
+anteriores com 79 relatórios; 26 cenários file-local; 13 execuções de fixtures e 4 veredictos
+canônicos; 18 testes Core (seis novos) e 25 Studio. Sem skips ou execução das soluções autorais.
+
+O produtor acrescenta declarações/imports/aliases em ordem, exportação literal, identidades
+nativas e limitações explícitas. Corrigidos os falsos sinais causados por `__all__` local,
+chamadas normais de builtins e importações locais com nomes iguais a parâmetros. Nomes/caminhos
+públicos excedentes falham na fronteira nativa. A passagem por escritas fora do módulo é linear
+em definições e compartilha o orçamento existente; isto não é benchmark da experiência completa.
+
+`python-public-namespace-v1` entra na distribuição oficial única com Pinta. SDKs fixados antigos
+continuam legíveis sem namespace fabricado. O consumidor semântico novo deve exigir campo e
+capacidade; não pode usar essa compatibilidade como fallback nominal. O serviço Members ainda
+não exige/consome o namespace no julgamento. Estes fatos propõem declarações, não atestam valores,
+presença ou saúde de execução. Resolução entre módulos, SDK original, aliases/fluxo, demais
+destinos, integração do veredicto, critérios e desempenho integral continuam pendentes.
+
+Matriz [47795414735](https://github.com/informach/sistema-zero/actions/runs/47795414735)
+APROVADA na fonte `6c01784511`: 1034 testes funcionais em 24 grupos, 5 PostgreSQL reais, 3 inventário,
+10 do observador/navegador/lifecycle e tipos dos cinco pacotes (incluindo testes do runtime),
+perfil/fronteiras. Os 7 casos internos CDP não são somados novamente. A imagem/SDK final também
+foi aprovada, conforme o aceite abaixo. A ordem de efeitos dos headers/defaults também tem regressão nativa, inclusive
+escrita no nome anterior da função antes de vinculá-la à definição concluída. O diff6c01784511..499309298e contém somente produtor
+Python/ensaio nativo, sem mudanças TypeScript/contratos gerados. A matriz de contratos/tipos da
+fonte `6c01784511` é complementada pelo focal e imagem da fonte Python final, evitando duplicação
+idêntica. Na futura integração do motor inteiro, qualificar novamente a fonte integrada completa.
+Nenhum deploy, catálogo, projeto, progresso ou recompensa alterado; testes/geradores/contêineres
+somente no GitHub, sem download da imagem grande na máquina local.
+
+Imagem [47798035615](https://github.com/informach/sistema-zero/actions/runs/47798035615)
+APROVADA na fonte `499309298ee3a4ec5aa504237d4783e6f1606002`, incluindo todos os ensaios
+anteriores de inspeção/missões/playtest Python, Three clássico/Pro, regiões e isolamento.
+A análise privada no SDK real cobre cinco cenários (válido, sintaxe inválida, compilador errado,
+bytes alterados e adaptador do serviço). Com 3 projetos/15 fontes, os positivos usam uma única
+navegação para análise, 6 compilações/9 reutilizações; o negativo de sintaxe usa 7/8. SDK errado
+e bytes alterados exigem falha pelo motivo exato e nenhum relatório. A fonte adicional prova
+imports próprios/relativos/star, alias, `__all__` e raiz stdlib no CPython/WebAssembly real,
+sem importar/executar essas fontes. Os pins/revisões originais continuam preservados e os
+metadados passam pelos leitores reais. O resolvedor file-local ainda liga `ready` a `ação`.
+
+Distribuição CANDIDATA única com Pinta, lote e `python-public-namespace-v1`, 131 arquivos:
+`a3ace2a997e3f02cdbefbd00520e0947e3c9d7a299d72e4edcfb9ddce4ec3fda`.
+Perfil: `22b13539d1a08d760b94e71ae89201be9b40ae18af4e69797495d7487fbb0343`.
+SDKs de cena/contratos gerados somente no GitHub (47793821089/47794515886) e reconferidos
+pelos workflows/imagem. O perfil da fonte final confere; a distribuição Python nova tem seu
+próprio hash de conteúdo. Nenhum fingerprint ou SDK foi fabricado/gerado localmente.
+Artefato remoto `studio-runtime-image-499309298ee3a4ec5aa504237d4783e6f1606002`,
+510.772.874 bytes; digest do ARQUIVO do artefato, não ID Docker:
+`sha256:411ce4969bc45889f761ef3dcb794cced6fb8a4cdc4769003abcda5d873b1848`.
+A imagem grande permanece no GitHub. Sem deploy, integração em staging, ativação de catálogo,
+reescrita de projetos, mudança de progresso ou recompensa. A imagem não substitui o futuro
+aceite hospedado do coordenador privado com o SDK Cloudflare nem a prova do motor integrado.
+As contagens de cache não comprovam latência integral ou meta de 15s.
+
+Conferência local leve: Biome em 6 arquivos TypeScript, sem ajustes/avisos; diff sem whitespace.
