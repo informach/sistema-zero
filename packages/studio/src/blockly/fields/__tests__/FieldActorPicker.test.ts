@@ -55,6 +55,20 @@ describe('campo de ator (field_actor_picker)', () => {
     expect(options.map(([, value]) => value)).toEqual(['pronta:gato', 'meu-peixe'])
     expect(options[0]?.[0]).toEqual({ src: GATO_SRC, width: 40, height: 40, alt: 'gato' })
     expect(block.getFieldValue('QUEM')).toBe('pronta:gato')
+    // A figura na tela é a do valor (o texto alternativo da opção escolhida).
+    expect(block.getField('QUEM')?.getText()).toBe('gato')
+    block.setFieldValue('meu-peixe', 'QUEM')
+    expect(block.getField('QUEM')?.getText()).toBe('meu-peixe')
+  })
+
+  it('na paleta, a fonte lê os desenhos do workspace do projeto', () => {
+    const main = new Blockly.Workspace() as AssetWs
+    main.__szAssets = () => [DESENHO]
+    const flyout = new Blockly.Workspace() as AssetWs & { targetWorkspace?: Blockly.Workspace }
+    flyout.targetWorkspace = main
+    const block = flyout.newBlock(TEST_BLOCK)
+    block.setFieldValue('meu-peixe', 'QUEM')
+    expect(block.getField('QUEM')?.getText()).toBe('meu-peixe')
   })
 
   it('preserva um ator fora do elenco de agora, com a figura de "quem?"', () => {
@@ -82,6 +96,8 @@ describe('campo de ator (field_actor_picker)', () => {
     )
     const [block] = ws.getTopBlocks(false)
     expect(block?.getFieldValue('QUEM')).toBe('meu-peixe')
+    // Sem os materiais ainda, a figura é a de "quem?", e o valor não muda.
+    expect(block?.getField('QUEM')?.getText()).toBe('quem?')
     expect(Blockly.serialization.workspaces.save(ws).blocks.blocks[0].fields).toEqual({
       QUEM: 'meu-peixe',
     })

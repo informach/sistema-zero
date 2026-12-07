@@ -69,6 +69,7 @@ import { getSuperName } from './blocks/extendsMutator'
 import { GAP_BLOCK_TYPE } from './blocks/gap'
 import { getParamNames } from './blocks/paramsMutator'
 import { collectExtensionRoots } from './extensionAreas'
+import { extensionWorkspaceData } from './extensionWorkspaceStore'
 
 export { SHADOW_PRESETS } from '../codecs/web/cssBlockToIR'
 /** Tipos das seis Áreas do projeto. */
@@ -135,6 +136,7 @@ export function buildIRFromWorkspace(workspace: Blockly.Workspace): SZIRV2 {
       areaChildren: (frame) => getStatementChildren(frame, 'CHILDREN', seen),
       hatFields: namedFieldValues,
       hatBody: (hat) => statementChain(hat.getNextBlock(), seen),
+      extensionData: (set) => set.data && extensionWorkspaceData(workspace, set.data.key),
     }),
   )
 

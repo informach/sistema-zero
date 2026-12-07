@@ -216,15 +216,24 @@ export function buildWorkspaceStateFromIR(
   const extensionAreaStatements: Array<[string, JSStatement[]]> = []
   // Os chapéus de uma extensão (Cena Viva) voltam como pilhas soltas no canvas, cada uma com os
   // campos dela, e os dados do palco voltam para a chave do serializador da extensão.
-  let hatSplit: Extract<ExtensionRootSplit, { kind: 'hats' }> | null = null
-  // O buildIR emite as áreas depois do Ao iniciar. Só podemos separar o statement final:
-  // mover um jogo anterior para o fim inverteria a ordem e até qual jogo fica ativo.
-  // Os demais ficam como código avançado no lugar original, sem perder comportamento.
+  const hatSplits: Extract<ExtensionRootSplit, { kind: 'hats' }>[] = []
+  // O buildIR emite as raízes de extensão depois do Ao iniciar, um statement por conjunto. Só
+  // separamos esses statements FINAIS (um por conjunto): mover um jogo anterior para o fim
+  // inverteria a ordem e até qual jogo fica ativo. Os demais ficam como código avançado no lugar
+  // original, sem perder comportamento.
+  const trailing = new Map<number, ExtensionRootSplit>()
+  const taken = new Set<unknown>()
+  for (let index = normalized.behavior.start.length - 1; index >= 0; index--) {
+    const statement = normalized.behavior.start[index]
+    const split = statement ? extensionAreaChildren(statement) : null
+    if (!split || taken.has(split.set)) break
+    taken.add(split.set)
+    trailing.set(index, split)
+  }
   for (const [index, statement] of normalized.behavior.start.entries()) {
-    const split =
-      index === normalized.behavior.start.length - 1 ? extensionAreaChildren(statement) : null
+    const split = trailing.get(index)
     if (!split) startStatements.push(statement)
-    else if (split.kind === 'hats') hatSplit = split
+    else if (split.kind === 'hats') hatSplits.push(split)
     else {
       for (const [index, frame] of split.set.frames.entries())
         extensionAreaStatements.push([frame, split.children[index] ?? []])
@@ -243,8 +252,9 @@ export function buildWorkspaceStateFromIR(
       frame,
       inExtensionArea(frame, () => statementsToBlocks(statements, true)),
     ])
-    const split = hatSplit
-    if (split) hatBlocks = split.hats.map((hat) => hatToBlock(hat, split.set, statementsToBlocks))
+    hatBlocks = hatSplits.flatMap((split) =>
+      split.hats.map((hat) => hatToBlock(hat, split.set, statementsToBlocks)),
+    )
     eventChildren = statementsToBlocks(normalized.behavior.events, true)
     loopChildren = statementsToBlocks(normalized.behavior.loops, true)
   } finally {
@@ -286,13 +296,19 @@ export function buildWorkspaceStateFromIR(
       ),
     )
   }
-  // Os chapéus ficam abaixo de tudo, em duas colunas (o espaço de blocos de um tablet).
-  const hatsTop = startY + rowGap * (frameSpecs.some(([, c]) => c.length > 0) ? 2 : 0)
+  // Os chapéus ficam abaixo da última fileira de áreas usada, em fileiras de duas pilhas.
+  const usedRows = frameSpecs
+    .filter(([frame, children]) => children.length > 0 || extensionFrames.has(frame))
+    .map(([, , , row]) => row)
+  const hatsTop = startY + rowGap * (usedRows.length > 0 ? Math.max(...usedRows) + 1 : 0)
   blocks.push(...layoutHatStacks(hatBlocks, startX, hatsTop))
 
-  const state: SerializedBlocklyWorkspace = { blocks: { languageVersion: 0, blocks } }
-  const dataKey = hatSplit?.set.data?.key
-  return dataKey && hatSplit?.data !== undefined ? { ...state, [dataKey]: hatSplit.data } : state
+  const data = Object.fromEntries(
+    hatSplits.flatMap((split) =>
+      split.set.data && split.data !== undefined ? [[split.set.data.key, split.data]] : [],
+    ),
+  )
+  return { ...data, blocks: { languageVersion: 0, blocks } }
 }
 
 /**

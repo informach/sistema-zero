@@ -13,7 +13,7 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 
 | Lote | O quê | Estado |
 |---|---|---|
-| C1 | Base do Estúdio: chapéus de extensão que se repetem, menu com imagem no catálogo, campo de ator | feito, em revisão |
+| C1 | Base do Estúdio: chapéus de extensão que se repetem, menu com imagem no catálogo, campo de ator | feito e revisado (correções da revisão aplicadas) |
 | C2 | Extensão `cena-viva`: manifesto, catálogo, blocos, gavetas, codec, IR, exemplos, IA, registros | a fazer |
 | C3 | Palco 2D (`SZCenaViva` compondo o Jogo 2D) | a fazer |
 | C4 | Editor para quem ainda não lê (modo Faísca) | a fazer |
@@ -71,6 +71,12 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
   `validation-profile` (gerar com Bun 1.3.11).
 - `requiredRuntimeExtensions` liga o `game-2d` por qualquer `g2d:` ou `SZGame2D.*`: a Cena Viva usa
   só `cv:` e `SZCenaViva.*`.
+
+## Pendências registradas
+
+- C7: a conferência de autoria dos objetivos (`projectCheckAuthoring.ts`) só percorre as áreas do
+  núcleo por encaixes; precisa chegar embaixo dos chapéus (catálogo do servidor com a conexão
+  `next` do chapéu) para os objetivos das aulas da Cena Viva publicarem.
 
 ## O que a prancha pede e não dá para fazer igual
 

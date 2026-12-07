@@ -27,9 +27,7 @@ function fakeSet(withData = true): HatExtensionAreaSet {
     extensionId: 'teste',
     blockPrefix: 'sz_tst_',
     frames: ['sz_frame_tst_comecar', 'sz_frame_tst_tocar'],
-    ...(withData
-      ? { data: { key: 'szTeste', read: (ws: unknown) => (ws as { d?: unknown }).d } }
-      : {}),
+    ...(withData ? { data: { key: 'szTeste' } } : {}),
     toStatement: (hats, data) =>
       ({ type: 'rawJS', code: JSON.stringify({ hats, data }) }) as FakeScene as JSStatement,
     fromStatement: (statement) => {
@@ -54,7 +52,7 @@ const reader = (data?: unknown) => ({
   areaChildren: () => [],
   hatFields: (b: FakeBlock) => b.fields,
   hatBody: (b: FakeBlock) => b.body,
-  extensionData: (set: HatExtensionAreaSet) => set.data?.read({ d: data }),
+  extensionData: (set: HatExtensionAreaSet) => (set.data ? data : undefined),
 })
 
 describe('raízes de extensão: chapéus que se repetem', () => {

@@ -37,6 +37,8 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
   // ⚠️ `size` e `source` não: o `Blockly.Field` já tem `size` (a medida do campo na tela).
   private readonly actorSource: string | undefined
   private readonly thumbSize: number
+  /** O valor que está entrando (a lista refeita precisa incluí-lo, mesmo fora do elenco). */
+  private incoming: string | undefined
 
   static override fromJson(options: ActorFieldConfig): FieldActorPicker {
     return new FieldActorPicker(
@@ -53,13 +55,43 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
     })
     this.actorSource = source
     this.thumbSize = size
-    if (isActorPickerValue(value)) this.setValue(value)
+    // ⚠️ O `FieldDropdown` gerou e guardou as opções dentro do `super()`, quando ainda não havia
+    // fonte (só a figura de "quem?"). Refaz com a fonte e escolhe o valor: sem nada no JSON, o
+    // primeiro da fonte (nunca um ator inventado).
+    const options = this.getOptions(false)
+    const initial = isActorPickerValue(value) ? value : (options[0]?.[1] ?? '')
+    if (initial === this.getValue()) this.doValueUpdate_(initial)
+    else this.setValue(initial)
+  }
+
+  /**
+   * A figura mostrada é a do valor de AGORA: o elenco pode ter mudado desde a última vez (um
+   * desenho novo do Pinta, o bloco que acabou de sair da paleta), e o Blockly procura a opção
+   * escolhida na lista guardada. Refazer a lista antes mantém figura e valor juntos.
+   */
+  protected override doValueUpdate_(newValue: string): void {
+    if (this.thumbSize !== undefined) {
+      this.incoming = newValue
+      try {
+        this.getOptions(false)
+      } finally {
+        this.incoming = undefined
+      }
+    }
+    super.doValueUpdate_(newValue)
+  }
+
+  /** Preso ao bloco, o campo já enxerga o workspace (e os desenhos do projeto): refaz a figura. */
+  override setSourceBlock(block: Blockly.Block): void {
+    super.setSourceBlock(block)
+    const value = this.getValue()
+    if (typeof value === 'string') this.doValueUpdate_(value)
   }
 
   /** As opções da fonte, sempre com o valor atual entre elas (nada se perde ao abrir). */
   private menuOptions(): Blockly.MenuOption[] {
     const options = this.sourceOptions()
-    const current = this.getValue()
+    const current = this.incoming ?? this.getValue()
     const listed = options.some((option) => option.value === current)
     const all: ActorPickerOption[] =
       isActorPickerValue(current) && !listed
@@ -75,9 +107,13 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
   }
 
   private sourceOptions(): readonly ActorPickerOption[] {
-    const workspace = this.getSourceBlock()?.workspace as unknown as ActorWorkspace | undefined
-    const accessor = workspace?.__szAssets ?? workspace?.targetWorkspace?.__szAssets
-    return actorPickerOptions(this.actorSource, { workspace, assets: accessor?.() ?? [] })
+    const own = this.getSourceBlock()?.workspace as unknown as ActorWorkspace | undefined
+    // Na paleta, o bloco mora no workspace da gaveta: a fonte lê o do projeto (o principal).
+    const workspace = own?.targetWorkspace ?? own
+    return actorPickerOptions(this.actorSource, {
+      workspace,
+      assets: workspace?.__szAssets?.() ?? [],
+    })
   }
 
   /** Aceita qualquer nome de ator bem formado, mesmo fora do elenco de agora. */

@@ -48,16 +48,23 @@ export interface ExtensionHat {
 
 /**
  * Dados do projeto que a extensão guarda FORA dos blocos (o palco: quem está em cena, onde cada
- * um começa). Ficam no estado salvo do Blockly por um serializador registrado
- * (`Blockly.serialization.registry`), na chave `key`, e viajam na IR junto com os chapéus.
+ * um começa). O Estúdio os põe no estado salvo do Blockly com um serializador registrado na chave
+ * `key` (`blockly/extensionWorkspaceData.ts`), e eles viajam na IR junto com os chapéus. A
+ * extensão recebe o valor cru em `toStatement` e é ela quem o valida.
  */
 export interface ExtensionWorkspaceData {
   /** A chave do serializador no estado salvo do workspace. */
   key: string
-  /** Lê os dados do workspace aberto (undefined quando a extensão não guardou nada). */
-  read(workspace: unknown): unknown
 }
 
+/**
+ * ⚠️ Regras dos chapéus:
+ * - só CAMPOS, nenhum encaixe: a guarda de documento recusa um `sz_frame_*` com encaixe além de
+ *   `CHILDREN` (`core/projectDocumentGuards.ts`), e a IR do chapéu (`ExtensionHat`) só leva campos;
+ * - o `nextStatement` do chapéu usa um tipo de conexão PRÓPRIO da extensão: embaixo dele só entram
+ *   os comandos dela. Os escopos de nomes (variáveis, parâmetros) do Estúdio não atravessam a
+ *   pilha de um chapéu, e não precisam: a extensão não tem nomes.
+ */
 export interface HatExtensionAreaSet extends ExtensionRootSetBase {
   kind: 'hats'
   data?: ExtensionWorkspaceData

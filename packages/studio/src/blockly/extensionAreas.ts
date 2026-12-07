@@ -33,6 +33,15 @@ export const EXTENSION_SINGLE_AREA_FRAME_TYPES: ReadonlySet<string> = new Set(
   EXTENSION_AREA_SETS.flatMap((set) => (set.kind === 'areas' ? set.frames : [])),
 )
 
+/** Os chapéus de extensão (os "Quando…" da Cena Viva): raízes com os comandos embaixo. */
+export const EXTENSION_HAT_FRAME_TYPES: ReadonlySet<string> = new Set(
+  EXTENSION_AREA_SETS.flatMap((set) => (set.kind === 'hats' ? set.frames : [])),
+)
+
+export function isExtensionHatFrame(type: string): boolean {
+  return EXTENSION_HAT_FRAME_TYPES.has(type)
+}
+
 export function isExtensionAreaFrame(type: string): boolean {
   return EXTENSION_AREA_FRAME_TYPES.has(type)
 }

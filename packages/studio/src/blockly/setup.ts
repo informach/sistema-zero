@@ -23,6 +23,7 @@ import { registerSafeDomElementExtensions } from './blocks/safeDomElementExtensi
 import { patchContextMenuWords } from './contextMenuWords'
 import { patchDeleteContextMenus } from './deleteContextMenu'
 import { EXTENSION_SINGLE_AREA_FRAME_TYPES } from './extensionAreas'
+import { registerExtensionWorkspaceSerializers } from './extensionWorkspaceData'
 import { registerFieldActorPicker } from './fields/FieldActorPicker'
 import { registerFieldAddonPicker } from './fields/FieldAddonPicker'
 import { registerFieldAnimationPicker } from './fields/FieldAnimationPicker'
@@ -324,6 +325,8 @@ export function ensureBlocklyInitialized(): void {
   registerFieldTileGrid()
   // Campo de ATOR (quem faz, só a miniatura): a Cena Viva usa nos chapéus e no "ir até".
   registerFieldActorPicker()
+  // Dados que extensões de chapéus guardam fora dos blocos (o palco da Cena Viva).
+  registerExtensionWorkspaceSerializers()
   // Campos de seleção do Canvas 3D (three.js): addon (import → caminho auto) e classe
   // three. Mesma exigência de ordem: registrados antes dos blocos que os usam.
   registerFieldAddonPicker()
