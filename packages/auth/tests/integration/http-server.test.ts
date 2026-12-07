@@ -170,6 +170,7 @@ function buildApp(
     parentProfileDetails?: HttpDeps['parentProfileDetails']
     parentLearnerDirectory?: HttpDeps['parentLearnerDirectory']
     adultRemovalFinalizations?: { read(id: string): Promise<null> }
+    adultRemovalExecutionState?: HttpDeps['adultRemovalExecutionState']
     ownRegularSession?: HttpDeps['ownRegularSession']
     ownParentSession?: HttpDeps['ownParentSession']
     learnerCertificateIdentity?: HttpDeps['learnerCertificateIdentity']
@@ -384,6 +385,7 @@ function buildApp(
     parentProfileDetails: opts.parentProfileDetails,
     parentLearnerDirectory: opts.parentLearnerDirectory,
     adultRemovalFinalizations: opts.adultRemovalFinalizations as never,
+    adultRemovalExecutionState: opts.adultRemovalExecutionState,
     adultRemovalRecovery: opts.adultRemovalRecovery,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
@@ -4362,7 +4364,7 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
       seen.push(request.actor)
       throw new AdultRemovalCaseUnavailableError()
     },
-    { app } = buildApp({
+    panel = {
       adultRemovalPreflight: new ReadAdultRemovalPreflightService({ read: record as never }),
       adultRemovalCases: new AdultRemovalCaseService({
         capture: record as never,
@@ -4379,7 +4381,8 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
           throw new Error('Esta prova não deve consultar a recuperação.')
         },
       }),
-    }),
+    },
+    { app } = buildApp(panel),
     userId = randomUUID(),
     sessionId = randomUUID(),
     headers = {
@@ -4419,7 +4422,29 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
       headers,
     ),
   )
-  expect(confirm.status).toBe(503)
+  // Execução pausada (o padrão): a confirmação é recusada antes do serviço, sem bloquear a conta.
+  expect(confirm.status).toBe(409)
+  expect(((await confirm.json()) as { error?: { code?: string } }).error?.code).toBe(
+    'ADULT_REMOVAL_PAUSED',
+  )
+  expect(seen).toEqual([{ userId, sessionId }])
+  // Ligada, a confirmação chega ao serviço com o ator do Gateway.
+  const enabled = buildApp({ ...panel, adultRemovalExecutionState: 'enabled' })
+  const allowed = await enabled.app.handle(
+    post(
+      '/auth/admin/adult-removal/operations',
+      {
+        operationId: randomUUID(),
+        caseId: randomUUID(),
+        accountId: randomUUID(),
+        expectedCaptureHash: 'a'.repeat(64),
+        expectedScopeHash: 'b'.repeat(64),
+        reason: 'Pedido de remoção conferido pela equipe com a família.',
+      },
+      headers,
+    ),
+  )
+  expect(allowed.status).toBe(503)
   expect(seen).toEqual([
     { userId, sessionId },
     { userId, sessionId },

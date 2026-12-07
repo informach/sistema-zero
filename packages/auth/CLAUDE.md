@@ -392,7 +392,10 @@ SQL dirigido11/137; HTTP145/620. Guia diretorio-parental.md. Páginas/progresso 
 ## Remoção adulta V2: corte operacional e ordem de locks
 
 ADULT_REMOVAL_V2_ENABLED é false por padrão; tokens/URLs não são autorização
-de ativação. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
+de ativação. Com a execução pausada (sem o worker), `POST /auth/admin/adult-removal/operations`
+recusa a confirmação com `ADULT_REMOVAL_PAUSED` (409) antes do serviço (07/12/2026): antes, ela
+bloqueava a conta na hora e a operação ficava parada sem quem a executasse. O Admin desabilita o
+botão e explica; preflight, análise e cancelamento seguem disponíveis. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
 Não habilitar nem executar purga enquanto esses critérios estiverem abertos.
 Mitigação não é aceite. Finalizer usa profile:A→users FOR UPDATE→op, igual ao
 detachment; ACK anterior continua válido após login ausente. RED SQL de lock
