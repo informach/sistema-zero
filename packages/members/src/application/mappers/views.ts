@@ -245,6 +245,11 @@ export interface GamificationMeView {
    * e o que a próxima faixa acrescenta. O serviço sempre preenche.
    */
   tools?: import('@sistemazero/core/creator-tools').LearnerToolsView
+  /**
+   * Trilhas por faixa (G2): a última faixa nova da criança (com o presente quando veio do
+   * aniversário); `null` sem faixa nova. A tela celebra uma vez. Só no Kids.
+   */
+  bandCelebration?: import('@sistemazero/core/age-bands').BandCelebrationView | null
   journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview

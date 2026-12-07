@@ -77,6 +77,14 @@ export type XpSourceType =
   // Objetivo EXTRA da parte cumprido pela primeira vez (18/10/2026): XP puro, sem moeda;
   // sourceId = uuid determinístico de aula + parte + objetivo.
   | 'objective_extra'
+  // Trilhas por faixa (G2, 07/12/2026), todas com XP real e moedas no teto diário:
+  // `activity_complete` = atividade da biblioteca concluída (sourceId = atividade; vale como uma
+  // aula); `track_complete` = trilha completa (sourceId = trilha; a da faixa atual, de faixas
+  // anteriores ou livre); `challenge_bonus` = o item feito como desafio (sourceId = o curso ou a
+  // atividade) rende de novo o XP e as moedas que rendeu. Detectados no próprio award.
+  | 'activity_complete'
+  | 'track_complete'
+  | 'challenge_bonus'
 
 export interface XpEventInput {
   sourceType: XpSourceType

@@ -63,6 +63,7 @@ import {
   weeklyPeriodKey,
 } from '../../../domain/gamification/missions'
 import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock-revision'
+import { completedTrackItems } from '../../../domain/gamification/track-rewards'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import {
   type AwardInput,
@@ -115,6 +116,7 @@ import {
 } from './schema'
 import { DrizzleStudioUnlockRepository } from './studio-unlock.repository'
 import { eligibleStudioGrants, studioGrantSourceInAudience } from './studio-unlock-eligibility'
+import { trackRewardFollowUps } from './track-rewards.reader'
 
 type CoinSourceTypeValue = (typeof coinEvents.sourceType.enumValues)[number]
 
@@ -128,6 +130,10 @@ const COIN_TYPE_FOR_XP: Partial<Record<XpSourceType, CoinSourceTypeValue>> = {
   pensa_stage_complete: 'pensa_stage_complete',
   pensa_cycle_complete: 'pensa_cycle_complete',
   studio_publish_day: 'studio_publish_day',
+  // Trilhas por faixa (G2): moedas de rotina, no teto diário.
+  activity_complete: 'activity_complete',
+  track_complete: 'track_complete',
+  challenge_bonus: 'challenge_bonus',
 }
 
 type AwardTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -222,8 +228,32 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     }
   }
 
-  /** Shared SQL primitive. Both entrances hold their own authenticated ownership locks first. */
+  /**
+   * Shared SQL primitive. Both entrances hold their own authenticated ownership locks first.
+   * Trilhas por faixa (G2): quando o award conclui um curso ou uma atividade, os prêmios de trilha
+   * (trilha completa e item feito como desafio) entram na MESMA transação, num segundo award com o
+   * mesmo dono e o mesmo instante. Eles não disparam outro: nenhum conclui item de trilha.
+   */
   private awardLockedOperation(input: AwardInput, beforeSql: () => Promise<void> = async () => {}) {
+    const once = this.awardOnceOperation(input, beforeSql)
+    return async (tx: AwardTransaction): Promise<AwardResult> => {
+      const first = await once(tx)
+      const completed = completedTrackItems(first.newEvents)
+      if (completed.length === 0) return first
+      const followUps = await trackRewardFollowUps(tx, {
+        userId: input.userId,
+        audience: input.audience,
+        completed,
+        beforeSql,
+      })
+      if (followUps.length === 0) return first
+      const { standalonePublicationId: _publication, ...rest } = input
+      const second = await this.awardOnceOperation({ ...rest, events: followUps }, beforeSql)(tx)
+      return mergeAwardResults(first, second)
+    }
+  }
+
+  private awardOnceOperation(input: AwardInput, beforeSql: () => Promise<void> = async () => {}) {
     return async (tx: AwardTransaction) => {
       // Serializa o award POR ALUNO: dois completes simultâneos não correm no
       // read-then-upsert do perfil. Namespace 'gamification:' distinto do lock
@@ -2147,4 +2177,95 @@ export async function setVacationOn(
     })
     .returning({ id: gamificationProfiles.id })
   if (!saved.length) throw new ForbiddenError('A origem deste perfil mudou.')
+}
+
+/**
+ * Trilhas por faixa (G2): o presente da faixa nova (moedas sem XP, fora do teto diário: não mexe no
+ * ganho do dia). Uma vez por faixa pelo ledger; devolve as moedas que entraram agora (0 quando o
+ * presente já tinha sido dado). Origem e lifecycle qualificados pelo chamador, sob o lock do award.
+ */
+export async function grantBandGiftOn(
+  tx: Pick<Database, 'insert' | 'select'>,
+  input: {
+    userId: string
+    accountId: string
+    sourceId: string
+    amount: number
+    now: Date
+  },
+  beforeSql: () => Promise<void> = async () => {},
+): Promise<number> {
+  await beforeSql()
+  const [profile] = await tx
+    .select({ coinBalance: gamificationProfiles.coinBalance })
+    .from(gamificationProfiles)
+    .where(
+      and(eq(gamificationProfiles.userId, input.userId), eq(gamificationProfiles.audience, 'kids')),
+    )
+    .limit(1)
+  const balanceAfter = (profile?.coinBalance ?? 0) + input.amount
+  await beforeSql()
+  const granted = await tx
+    .insert(coinEvents)
+    .values({
+      id: randomUUID(),
+      userId: input.userId,
+      audience: 'kids',
+      sourceType: 'band_gift',
+      sourceId: input.sourceId,
+      amount: input.amount,
+      balanceAfter,
+      createdAt: input.now,
+    })
+    .onConflictDoNothing({
+      target: [coinEvents.userId, coinEvents.audience, coinEvents.sourceType, coinEvents.sourceId],
+    })
+    .returning({ amount: coinEvents.amount })
+  if (!granted.length) return 0
+  // A criança que nunca pontuou ganha o perfil com o presente; `accountId` só no INSERT.
+  await beforeSql()
+  const saved = await tx
+    .insert(gamificationProfiles)
+    .values({
+      id: randomUUID(),
+      userId: input.userId,
+      accountId: input.accountId,
+      ...(await institutionalProfileOriginOn(tx, input.userId, input.accountId)),
+      audience: 'kids',
+      xp: 0,
+      streakCurrent: 0,
+      streakBest: 0,
+      lastActivityDate: null,
+      privileged: false,
+      coinBalance: input.amount,
+      lifetimeCoinsEarned: input.amount,
+      createdAt: input.now,
+      updatedAt: input.now,
+    })
+    .onConflictDoUpdate({
+      target: [gamificationProfiles.userId, gamificationProfiles.audience],
+      set: {
+        coinBalance: sql`${gamificationProfiles.coinBalance} + ${input.amount}`,
+        lifetimeCoinsEarned: sql`${gamificationProfiles.lifetimeCoinsEarned} + ${input.amount}`,
+        updatedAt: sql`greatest(${gamificationProfiles.updatedAt}, ${input.now.toISOString()}::timestamptz)`,
+      },
+      where: sql`${gamificationProfiles.accountId} is not distinct from ${input.accountId}::uuid`,
+    })
+    .returning({ id: gamificationProfiles.id })
+  if (!saved.length) throw new ForbiddenError('A origem deste perfil mudou.')
+  return input.amount
+}
+
+/** Dois awards da mesma operação (o de trilha depois do principal) numa resposta só. */
+function mergeAwardResults(first: AwardResult, second: AwardResult): AwardResult {
+  return {
+    xpAwarded: first.xpAwarded + second.xpAwarded,
+    totalXp: second.totalXp,
+    streak: { ...second.streak, extended: first.streak.extended || second.streak.extended },
+    newEvents: [...first.newEvents, ...second.newEvents],
+    badgesUnlocked: [...first.badgesUnlocked, ...second.badgesUnlocked],
+    coinsAwarded: first.coinsAwarded + second.coinsAwarded,
+    coinBalance: second.coinBalance,
+    coinsCapped: first.coinsCapped || second.coinsCapped,
+  }
 }

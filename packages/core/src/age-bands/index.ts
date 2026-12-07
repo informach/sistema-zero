@@ -331,6 +331,30 @@ export const UNKNOWN_LEARNER_AGE_BAND: LearnerAgeBandView = Object.freeze({
   stale: true,
 })
 
+// ── Faixa nova (gamificação, G2) ─────────────────────────────────────────────────────────────────
+
+/** Por que a faixa nova chegou: `age` = o aniversário (com o presente); `class`/`class-floor` = a turma. */
+export type BandCelebrationSource = Exclude<EffectiveAgeBandSource, 'none'>
+
+/**
+ * A última faixa nova da criança (`/gamification/me`): a tela celebra uma vez (guarda no aparelho
+ * a faixa já vista). `coins` = o presente de aniversário (0 quando a faixa veio da turma).
+ */
+export interface BandCelebrationView {
+  readonly band: AgeBand
+  readonly source: BandCelebrationSource
+  readonly coins: number
+  /** Quando a faixa nova foi reconhecida (ISO). */
+  readonly at: string
+}
+
+export const BandCelebrationViewSchema = z.strictObject({
+  band: AgeBandSchema,
+  source: z.enum(['age', 'class', 'class-floor']),
+  coins: z.number().int().min(0),
+  at: z.iso.datetime({ offset: true }),
+})
+
 // ── Leitura S2S da faixa pela data de nascimento (Auth → members) ──────────────────────────────
 // O Auth guarda a data e nunca a devolve aqui: responde SÓ a faixa pela idade. O dia da próxima
 // mudança fica de fora de propósito: junto com a faixa, ele revelaria a data de nascimento. O members

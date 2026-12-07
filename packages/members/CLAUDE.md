@@ -1654,7 +1654,9 @@ atuais: sessão regular sem guarda recebe 404, sem dado da criança.
   (`docs/implantacao/fase-1/revisao-entrega-p1-11-2026-12-03.md`) entram por migration nova,
   nunca editando a 0234.
 - Toda ação confere a sessão de estudo e a licença atual (`LearnerAccessService.decide`); fora da
-  licença, a continuidade 30/90 (`activity_attempt`). Biblioteca NUNCA chama a gamificação.
+  licença, a continuidade 30/90 (`activity_attempt`). A biblioteca só premia na conclusão:
+  a tentativa `completed` rende `activity_complete` (10 XP e 5 moedas, uma vez por atividade) na
+  mesma transação (`awardCompletion`, trilhas por faixa G2); nenhuma outra ação dela premia.
 - O Members não lê nem grava R2: autoriza e deriva a chave; o BFF grava/lê e confere o SHA-256.
 - **Conferência automática (F3, 05/12/2026):** o `ruleRef` do critério `native_check` é
   `studio-objective:<id>` e aponta para um objetivo de `variant.studioObjectives` da revisão

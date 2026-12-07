@@ -1736,6 +1736,12 @@ export const xpSourceTypeEnum = members.enum('xp_source_type', [
   // Objetivo EXTRA da parte cumprido pela primeira vez (18/10/2026): XP puro (5), sem moeda.
   // sourceId = uuid determinístico de aula + parte + objetivo (1 vez por objetivo).
   'objective_extra',
+  // Trilhas por faixa (G2, 07/12/2026): atividade da biblioteca concluída (sourceId = atividade;
+  // vale como uma aula), trilha completa (sourceId = trilha) e o bônus do item feito como desafio
+  // (sourceId = o curso ou a atividade; o XP e as moedas que o item rendeu, de novo).
+  'activity_complete',
+  'track_complete',
+  'challenge_bonus',
 ])
 
 // Origem de um evento de moeda Zappy (carteira, fatia 06/2026). Faucets (ganho)
@@ -1765,6 +1771,12 @@ export const coinSourceTypeEnum = members.enum('coin_source_type', [
   'arquipelago_debit',
   // Adoção operacional de posse, sempre amount 0. Não é prêmio nem compra nova.
   'arquipelago_gallery_adoption',
+  // Trilhas por faixa (G2, 07/12/2026): as moedas das fontes novas de XP (no teto diário) e o
+  // presente da faixa nova por aniversário (sourceId = a faixa; sem XP e fora do teto).
+  'activity_complete',
+  'track_complete',
+  'challenge_bonus',
+  'band_gift',
 ])
 
 // Perfil agregado (1 linha por aluno POR VITRINE — XP/streak kids e adult são

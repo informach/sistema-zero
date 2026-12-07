@@ -1,3 +1,4 @@
+import type { BandCelebrationView } from '@sistemazero/core/age-bands'
 import { isTeamRole } from '@sistemazero/core/identity'
 import {
   type LearningDeliveryActor,
@@ -42,6 +43,13 @@ export interface NativeOwnGamificationStore {
     authorized: AuthorizedLearningCourse,
     moduleId: string,
   ): Promise<GamificationDeltaView | null>
+  /**
+   * Trilhas por faixa (G2): reconhece a faixa nova do retrato (com o presente de aniversário) e
+   * devolve a última celebração, com as moedas que entraram agora. Só a criança.
+   */
+  celebrateBand(
+    context: LearningCreationContext,
+  ): Promise<{ view: BandCelebrationView | null; coinsGranted: number }>
 }
 
 /** A folga entre o fim da leitura da faixa e o fim da janela da sessão. */
@@ -87,8 +95,21 @@ export class NativeOwnGamificationService {
       this.deps.bands.ofLearner(context.identity, deadline.signal),
     ]).finally(() => clearTimeout(timer))
     const tools = await this.deps.tools.forSession(context.identity, ageBand.band, staff)
+    // A faixa nova sai do retrato que a leitura acima acabou de gravar.
+    const celebration =
+      context.identity.kind === 'learner_profile'
+        ? await this.deps.store.celebrateBand(context)
+        : { view: null, coinsGranted: 0 }
     context.assertCurrent()
-    const view: GamificationMeView = { ...stored, ageBand, tools }
+    const view: GamificationMeView = {
+      ...stored,
+      ...(celebration.coinsGranted > 0
+        ? { coins: { ...stored.coins, balance: stored.coins.balance + celebration.coinsGranted } }
+        : {}),
+      ageBand,
+      tools,
+      ...(context.identity.kind === 'learner_profile' ? { bandCelebration: celebration.view } : {}),
+    }
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
     // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.
     return withRanking && !staff ? { ...view, rankingUnavailable: true as const } : view

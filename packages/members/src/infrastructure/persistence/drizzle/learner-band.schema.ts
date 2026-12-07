@@ -1,4 +1,9 @@
-import { AGE_BANDS, type AgeBand, type EffectiveAgeBandSource } from '@sistemazero/core/age-bands'
+import {
+  AGE_BANDS,
+  type AgeBand,
+  type BandCelebrationSource,
+  type EffectiveAgeBandSource,
+} from '@sistemazero/core/age-bands'
 import { SCHOOL_CLASS_AGE_BANDS, type SchoolClassAgeBand } from '@sistemazero/core/institutions'
 import { sql } from 'drizzle-orm'
 import { check, date, index, pgSchema, text, timestamp, uuid } from 'drizzle-orm/pg-core'
@@ -23,6 +28,13 @@ export const learnerBandSnapshots = pgSchema('members').table(
     activeClassBand: text('active_class_band').$type<SchoolClassAgeBand>(),
     activeClassEndsOn: date('active_class_ends_on', { mode: 'string' }),
     celebratedBand: text('celebrated_band').$type<AgeBand>(),
+    /**
+     * A última faixa nova celebrada (G2): quando e por quê. Nulos enquanto só houve a faixa de
+     * chegada (chegar à plataforma, ou ganhar a data de nascimento, não é faixa nova). `age` = o
+     * aniversário (com o presente de moedas); `class`/`class-floor` = a turma (sem presente).
+     */
+    celebratedAt: timestamp('celebrated_at', { withTimezone: true }),
+    celebratedSource: text('celebrated_source').$type<BandCelebrationSource>(),
     computedOn: date('computed_on', { mode: 'string' }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -43,6 +55,10 @@ export const learnerBandSnapshots = pgSchema('members').table(
     check(
       'learner_band_snapshots_celebrated_check',
       sql`${t.celebratedBand} is null or ${t.celebratedBand} in (${list(AGE_BANDS)})`,
+    ),
+    check(
+      'learner_band_snapshots_celebration_check',
+      sql`(${t.celebratedAt} is null) = (${t.celebratedSource} is null) and (${t.celebratedSource} is null or (${t.celebratedSource} in ('age','class','class-floor') and ${t.celebratedBand} is not null))`,
     ),
     // A turma vigente vem inteira ou não vem; a faixa da turma só com a turma vigente.
     check(

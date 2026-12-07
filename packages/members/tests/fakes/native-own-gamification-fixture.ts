@@ -179,6 +179,9 @@ export function nativeOwnGamificationFixture(input: {
         now: input.clock,
       })
     },
+    // Trilhas por faixa (G2): sem retrato da faixa neste fixture, nenhuma faixa nova (a regra e o
+    // SQL têm prova própria: `tests/unit/track-rewards.test.ts` e `tests/db/track-rewards.test.ts`).
+    celebrateBand: async () => ({ view: null, coinsGranted: 0 }),
     unitChest: async (context, authorized, moduleId) => {
       if (authorized.mode !== 'study') throw new AccessDeniedError()
       const s = own(context),

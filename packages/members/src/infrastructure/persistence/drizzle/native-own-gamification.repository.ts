@@ -1,3 +1,4 @@
+import type { BandCelebrationView } from '@sistemazero/core/age-bands'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
@@ -24,6 +25,11 @@ import {
 import { unitChestEvents } from '../../../domain/gamification/learning-awards'
 import { MISSIONS_BY_SLUG } from '../../../domain/gamification/missions'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
+import {
+  bandCelebrationDecision,
+  bandCelebrationView,
+  bandGiftSourceId,
+} from '../../../domain/learner-band/band-celebration'
 import { courseEnrollments } from '../../../domain/learning/course-enrollment'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import { DrizzleAdultJourneyRepository } from './adult-journey.repository'
@@ -34,9 +40,11 @@ import { readActiveEntitlementsForReservation } from './entitlement.repository'
 import {
   claimMissionInTransaction,
   DrizzleGamificationRepository,
+  grantBandGiftOn,
   setVacationOn,
 } from './gamification.repository'
 import { readKidsJourneySnapshot } from './kids-journey.repository'
+import { learnerBandSnapshots } from './learner-band.schema'
 import { readQualifiedLearningCourseProgress } from './learning-course-progress.reader'
 import {
   type LearningStorageSqlBudget,
@@ -217,6 +225,75 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
       )
         return { ...result, kidsPreview: await journeys.kids.staffPreview() }
       return result
+    })
+  }
+  /**
+   * Trilhas por faixa (G2): a faixa nova. Lê o retrato sem transação; só quando a faixa passou da
+   * última celebrada abre a escrita qualificada (o lock do award e o retrato travado), decide de
+   * novo, grava a celebração e dá o presente (aniversário). Duas leituras ao mesmo tempo dão um
+   * presente só (o retrato travado e o ledger).
+   */
+  async celebrateBand(
+    context: LearningCreationContext,
+  ): Promise<{ view: BandCelebrationView | null; coinsGranted: number }> {
+    if (context.identity.kind !== 'learner_profile') return { view: null, coinsGranted: 0 }
+    const owner = learningSubjectCoordinates(context.identity)
+    const read = (db: Pick<Database, 'select'>) =>
+      db
+        .select({
+          band: learnerBandSnapshots.band,
+          source: learnerBandSnapshots.source,
+          celebrated: learnerBandSnapshots.celebratedBand,
+          celebratedBand: learnerBandSnapshots.celebratedBand,
+          celebratedSource: learnerBandSnapshots.celebratedSource,
+          celebratedAt: learnerBandSnapshots.celebratedAt,
+        })
+        .from(learnerBandSnapshots)
+        .where(eq(learnerBandSnapshots.profileId, owner.userId))
+        .limit(1)
+    context.assertCurrent()
+    const [current] = await read(this.db)
+    if (!current) return { view: null, coinsGranted: 0 }
+    if (bandCelebrationDecision(current).kind === 'none')
+      return { view: bandCelebrationView(current), coinsGranted: 0 }
+    return this.run(context, true, async (tx, budget) => {
+      await budget()
+      const [locked] = await read(tx).for('update')
+      if (!locked) return { view: null, coinsGranted: 0 }
+      const decision = bandCelebrationDecision(locked)
+      if (decision.kind === 'none') return { view: bandCelebrationView(locked), coinsGranted: 0 }
+      const at = new Date(context.assertCurrent())
+      await budget()
+      await tx
+        .update(learnerBandSnapshots)
+        .set({
+          celebratedBand: decision.band,
+          celebratedSource: decision.source,
+          celebratedAt: at,
+        })
+        .where(eq(learnerBandSnapshots.profileId, owner.userId))
+      const coinsGranted =
+        decision.coins > 0 && owner.accountId
+          ? await grantBandGiftOn(
+              tx,
+              {
+                userId: owner.userId,
+                accountId: owner.accountId,
+                sourceId: bandGiftSourceId(decision.band),
+                amount: decision.coins,
+                now: at,
+              },
+              budget,
+            )
+          : 0
+      return {
+        view: bandCelebrationView({
+          celebratedBand: decision.band,
+          celebratedSource: decision.source,
+          celebratedAt: at,
+        }),
+        coinsGranted,
+      }
     })
   }
   vacation(context: LearningCreationContext, from: string | null, to: string | null) {
