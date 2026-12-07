@@ -1,0 +1,368 @@
+/**
+ * A casca dos dois palcos da Cena Viva (pranchas P1 e P2): tudo o que não é desenho. A barra de
+ * cima com Rodar e Parar grandes e o placar de três estrelas; embaixo, a fileira de personagens
+ * (o escolhido com a borda amarela, que é o que nasce nos "Quando") com o + que traz arte do
+ * Pinta (2D) ou do Molda (3D), e a fileira de cenas. Parado, a criança arrasta um personagem para
+ * a casa onde ele começa. Também o som, as falas gravadas e o palco que se apresenta ao motor da
+ * linguagem com `SZCenaViva.usarPalco`.
+ *
+ * O desenho é de uma VISTA, injetada no marcador `__SZ_CENA_VIEW__` dentro do mesmo fecho
+ * (`runtimeView2D.ts` com o canvas do Jogo 2D, `runtimeView3D.ts` com o three). A vista define:
+ * - `VIEW` (`kind`, `title`, `addLabel`, `addAction`);
+ * - `viewBuild(box)`, que devolve o elemento que recebe o toque;
+ * - `viewDraw(t)` (a cada quadro), `viewActorAt(e)` e `viewCellAt(e)` (pelo ponto do toque);
+ * - `viewCelebrate()` e `viewDispose()`.
+ * Ela lê `P` (o estado), `actorCell(a, t)` (a casa de cada um, fracionária durante o passo, e a
+ * altura do pulo) e `P.drag` (quem a criança está arrastando e onde está o dedo).
+ *
+ * Os pedidos ao Estúdio (a casa nova, o escolhido, a cena do começo, trazer arte) saem pelo aviso
+ * `__szCenaVivaReport` da prévia; fora do Estúdio (player, site exportado) ele não existe e o
+ * palco só joga.
+ *
+ * Regras do texto: JS ES5, SEM crase nem interpolação; o DOM nasce em `mount`.
+ */
+export const CENA_VIEW_MARKER = '/*__SZ_CENA_VIEW__*/'
+
+export const cenaStageShellSource = `
+(function () {
+  var CV = window.SZCenaViva, G = window.SZGame2D;
+  if (!CV || !G || CV.__palco) return;
+  var COLS = 6, ROWS = 4;
+  var READY = /*__SZ_CENA_READY_ART__*/ {};
+  var READY2 = /*__SZ_CENA_READY_ART_2__*/ {};
+  var FACES = /*__SZ_CENA_FACES__*/ {};
+  var ASSETS = window.__SZGAME_ASSETS || {};
+  var META = window.__SZGAME_ASSET_META || {};
+  var SOUNDS = window.__SZGAME_SOUNDS || {};
+  var MODELS3D = (window.__SZGAME_ASSETS_3D && typeof window.__SZGAME_ASSETS_3D === 'object') ? window.__SZGAME_ASSETS_3D : {};
+  var FONT = 'Nunito, system-ui, sans-serif';
+
+  var P = null;
+
+  function isName(v) { return typeof v === 'string' && /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/.test(v); }
+  function imageUrl(name) {
+    if (READY[name]) return READY[name];
+    return Object.prototype.hasOwnProperty.call(ASSETS, name) ? ASSETS[name] : null;
+  }
+  /** Uma peça do Molda do projeto (modelo 3D). */
+  function isModel(name) {
+    return Object.prototype.hasOwnProperty.call(MODELS3D, name) && MODELS3D[name] && MODELS3D[name].kind === 'model3d';
+  }
+  function report(info) {
+    if (typeof window.__szCenaVivaReport === 'function') window.__szCenaVivaReport(info);
+  }
+  function el(tag, style, parent) {
+    var node = document.createElement(tag);
+    if (style) node.style.cssText = style;
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function clock() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  /** O tempo das animações: parado durante a pausa de quem hospeda. */
+  function now() { return P && P.pausedAt ? P.pausedAt : clock(); }
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  /** Onde o personagem está agora: a casa (fracionária durante o passo) e a altura do pulo (0 a 1). */
+  function actorCell(a, t) {
+    var k = a.dur > 0 ? Math.min(1, (t - a.t0) / a.dur) : 1;
+    var e = ease(k);
+    var hop = 0;
+    if (a.jumpDur > 0) hop = Math.sin(Math.min(1, (t - a.jump0) / a.jumpDur) * Math.PI);
+    return { col: a.fromCol + (a.col - a.fromCol) * e, row: a.fromRow + (a.row - a.fromRow) * e, hop: hop };
+  }
+  /** Quem está na casa (inteira), menos o próprio. */
+  function occupant(col, row, except) {
+    for (var i = 0; i < P.order.length; i++) {
+      var b = P.actors[P.order[i]];
+      if (b !== except && b.col === col && b.row === row) return b;
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------- figuras (SVG da prancha)
+  var STAR_PATH = 'M24 5l5.8 12 13.2 1.9-9.5 9.3 2.2 13.1L24 35l-11.7 6.3 2.2-13.1L5 18.9 18.2 17z';
+  function svg(body, size, view) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (view || '0 0 48 48') + '" width="' + size + '" height="' + size + '" aria-hidden="true">' + body + '</svg>';
+  }
+  function starSvg(on) {
+    return svg('<path d="' + STAR_PATH + '" fill="' + (on ? '#ffd34d' : 'none') + '" stroke="#ffd34d" stroke-width="3"/>', 44);
+  }
+  var FLAG_SVG = svg('<path d="M14 42V6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 8h20l-5 7 5 7H14" fill="#fff"/>', 40);
+  var STOP_SVG = svg('<rect x="10" y="10" width="28" height="28" rx="5" fill="#fff"/>', 34);
+  var PLUS_SVG = svg('<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5"/>', 34, '0 0 24 24');
+  /** A miniatura de um modelo do Molda na fileira (o modelo não tem imagem pronta). */
+  var CUBE_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#9b7bff"/><path d="M24 6l16 9-16 9-16-9z" fill="#c4b0ff"/><path d="M24 24v18l16-9V15z" fill="#6a4fd0"/></svg>');
+
+  /** A vista do palco: o desenho (2D ou 3D) no mesmo fecho. */
+  /*__SZ_CENA_VIEW__*/
+
+  function thumbUrl(name) { return imageUrl(name) || (isModel(name) ? CUBE_SVG : null); }
+
+  // ---------------------------------------------------------------- montagem
+  function bigButton(parent, label, colour, shadow, icon, onPress) {
+    var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:999px;border:0;cursor:pointer;background:' + colour + ';box-shadow:0 5px 0 ' + shadow + ';touch-action:manipulation', parent);
+    b.type = 'button';
+    b.setAttribute('aria-label', label);
+    b.innerHTML = icon;
+    b.addEventListener('click', onPress);
+    return b;
+  }
+  function thumb(parent, src, label, selected) {
+    var t = el('button', 'width:76px;height:76px;border-radius:16px;background:#1b2540;display:flex;align-items:center;justify-content:center;border:3px solid ' + (selected ? '#ffc02e' : 'transparent') + ';padding:6px;cursor:pointer;touch-action:manipulation', parent);
+    t.type = 'button';
+    t.setAttribute('aria-label', label);
+    t.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    var im = el('img', 'max-width:60px;max-height:60px;object-fit:contain;pointer-events:none', t);
+    im.alt = '';
+    if (src) im.src = src;
+    return t;
+  }
+
+  function mount(info) {
+    if (!P) build();
+    P.info = info;
+    P.scene = info.scene;
+    P.light = info.light !== false;
+    P.actors = {};
+    P.order = [];
+    (info.actors || []).forEach(function (a) {
+      P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, startCol: a.col, startRow: a.row, fromCol: a.col, fromRow: a.row, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1 };
+      P.order.push(a.quem);
+    });
+    P.escolhido = isName(info.escolhido) && P.actors[info.escolhido] ? info.escolhido : (P.order[0] || '');
+    P.parado = info.parado === true;
+    stopSounds();
+    P.celebrate = 0;
+    setStars(info.stars || 0);
+    renderStrip();
+    return 0;
+  }
+
+  function build() {
+    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0 };
+    document.body.style.cssText = 'margin:0;background:#121a30;font-family:' + FONT + ';height:100vh;overflow:hidden';
+    var root = el('div', 'display:flex;flex-direction:column;height:100vh;background:#121a30', document.body);
+    root.setAttribute('data-sz-cena-viva', VIEW.kind);
+    var bar = el('div', 'display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px', root);
+    var buttons = el('div', 'display:flex;gap:14px;align-items:center', bar);
+    bigButton(buttons, 'Rodar', '#0b7a3e', '#075a2d', FLAG_SVG, function () {
+      P.parado = false;
+      report({ acao: 'rodar' });
+      CV.restart();
+    });
+    bigButton(buttons, 'Parar', '#a3271f', '#7a1c16', STOP_SVG, function () {
+      CV.stop();
+      toStart();
+      P.parado = true;
+    });
+    var title = el('span', 'color:#cbd4e8;font-weight:800;font-size:15px', bar);
+    title.textContent = VIEW.title;
+    P.placar = el('div', 'display:flex;gap:8px', bar);
+    P.placar.setAttribute('role', 'img');
+    var stageBox = el('div', 'position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1426', root);
+    P.surface = viewBuild(stageBox);
+    P.strip = el('div', 'display:flex;gap:12px;align-items:center;padding:12px 18px;flex-wrap:wrap', root);
+    P.surface.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+    P.stopLoop = G.gameLoop(function () { if (P) viewDraw(now()); }, '__sz-cena-viva-palco');
+  }
+
+  /**
+   * Parado, o palco mostra o COMEÇO: cada um na casa onde começa, como a criança arruma (as casas
+   * que o projeto guarda), sem as caras e tamanhos do meio da partida.
+   */
+  function toStart() {
+    if (!P) return;
+    P.order.forEach(function (name) {
+      var a = P.actors[name];
+      a.col = a.fromCol = a.startCol;
+      a.row = a.fromRow = a.startRow;
+      a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1;
+    });
+    P.light = P.info ? P.info.light !== false : true;
+    P.celebrate = 0;
+    stopSounds();
+  }
+
+  function setStars(count) {
+    if (!P) return 0;
+    P.stars = count;
+    var html = '';
+    for (var i = 0; i < 3; i++) html += starSvg(i < count);
+    P.placar.innerHTML = html;
+    P.placar.setAttribute('aria-label', 'Placar: ' + count + ' de 3 estrelas');
+    return 0;
+  }
+
+  /** As cenas da fileira: as prontas e as que o programa usa. */
+  function stripScenes() {
+    var list = ['pronta:praia', 'pronta:floresta', 'pronta:noite'];
+    function add(name) { if (isName(name) && list.indexOf(name) < 0 && imageUrl(name)) list.push(name); }
+    add(P.info && P.info.inicio);
+    add(P.scene);
+    ((P.info && P.info.cenas) || []).forEach(add);
+    return list;
+  }
+
+  function renderStrip() {
+    P.strip.innerHTML = '';
+    P.order.forEach(function (name) {
+      var t = thumb(P.strip, thumbUrl(name), name.replace('pronta:', ''), name === P.escolhido);
+      t.addEventListener('click', function () {
+        // Arrumar o palco é com ele parado: durante o jogo, a fileira não troca o escolhido (trocar
+        // grava no projeto e recarregaria a partida).
+        if (!P.parado || P.escolhido === name) return;
+        P.escolhido = name;
+        report({ acao: 'escolhido', quem: name });
+        renderStrip();
+      });
+    });
+    var add = el('button', 'width:76px;height:76px;border-radius:16px;border:3px dashed #74829f;background:transparent;color:#cbd4e8;display:flex;align-items:center;justify-content:center;cursor:pointer', P.strip);
+    add.type = 'button';
+    add.setAttribute('aria-label', VIEW.addLabel);
+    add.innerHTML = PLUS_SVG;
+    add.addEventListener('click', function () { report({ acao: VIEW.addAction }); });
+    // A fileira de cenas é do palco 2D (a prancha P2 da mesa 3D não a tem).
+    if (!VIEW.scenes) return;
+    el('span', 'flex:1 1 auto', P.strip);
+    stripScenes().forEach(function (name) {
+      var t = thumb(P.strip, imageUrl(name), 'cena ' + name.replace('pronta:', ''), name === (P.info && P.info.inicio));
+      t.addEventListener('click', function () {
+        if (P.info) P.info.inicio = name;
+        P.scene = name;
+        report({ acao: 'inicio', cena: name });
+        renderStrip();
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------- toque e arrastar
+  function onPointerDown(e) {
+    var name = viewActorAt(e), a = name ? P.actors[name] : null;
+    if (!a) return;
+    if (!P.parado) { CV.tocar(a.quem); return; }
+    P.drag = { quem: a.quem, id: e.pointerId, clientX: e.clientX, clientY: e.clientY };
+    try { P.surface.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ }
+  }
+  function onPointerMove(e) {
+    if (!P || !P.drag || e.pointerId !== P.drag.id) return;
+    P.drag.clientX = e.clientX;
+    P.drag.clientY = e.clientY;
+  }
+  function onPointerUp(e) {
+    if (!P || !P.drag || e.pointerId !== P.drag.id) return;
+    var drag = P.drag, a = P.actors[drag.quem];
+    P.drag = null;
+    var cell = viewCellAt(drag);
+    if (!a || !cell) return;
+    var col = Math.max(0, Math.min(COLS - 1, cell.col));
+    var row = Math.max(0, Math.min(ROWS - 1, cell.row));
+    if (occupant(col, row, a) || (a.col === col && a.row === row)) return;
+    a.col = a.fromCol = a.startCol = col;
+    a.row = a.fromRow = a.startRow = row;
+    a.dur = 0;
+    P.escolhido = a.quem;
+    report({ acao: 'casa', quem: a.quem, coluna: col, linha: row });
+    report({ acao: 'escolhido', quem: a.quem });
+    renderStrip();
+  }
+
+  // ---------------------------------------------------------------- som
+  var recordings = {};
+  var soundTimers = [];
+  /** A fala gravada já com a duração lida (o motor espera a fala acabar antes do próximo bloco). */
+  function recordingEntry(name) {
+    var url = Object.prototype.hasOwnProperty.call(SOUNDS, name) ? SOUNDS[name] : null;
+    if (!url) return null;
+    var entry = recordings[name];
+    if (!entry) {
+      entry = recordings[name] = { audio: new Audio(url), ms: 0 };
+      entry.audio.preload = 'metadata';
+      entry.audio.addEventListener('loadedmetadata', function () {
+        if (isFinite(entry.audio.duration)) entry.ms = Math.round(entry.audio.duration * 1000);
+      });
+    }
+    return entry;
+  }
+  function recording(name) {
+    var entry = recordingEntry(name);
+    if (!entry) return 0;
+    try { entry.audio.currentTime = 0; entry.audio.play(); } catch (e) { /* sem áudio */ }
+    return entry.ms || 1500;
+  }
+  function stopSounds() {
+    Object.keys(recordings).forEach(function (name) {
+      try { recordings[name].audio.pause(); recordings[name].audio.currentTime = 0; } catch (e) { /* sem áudio */ }
+    });
+    soundTimers.forEach(function (t) { clearTimeout(t); });
+    soundTimers = [];
+  }
+  // As durações das falas do projeto, lidas antes do primeiro "falar".
+  Object.keys(SOUNDS).forEach(function (name) { if (/^fala-[0-9]{1,3}$/.test(name)) recordingEntry(name); });
+  var NOTE_KEY = { 'do': 'C', 'mi': 'E', 'sol': 'G' };
+
+  // ---------------------------------------------------------------- o palco para o motor
+  var stage = {
+    mount: mount,
+    render: function () { return 0; },
+    move: function (name, col, row, ms) {
+      var a = P && P.actors[name];
+      if (!a) return 0;
+      var t = now(), at = actorCell(a, t);
+      a.fromCol = at.col;
+      a.fromRow = at.row;
+      a.col = col; a.row = row; a.t0 = t; a.dur = ms;
+      return 0;
+    },
+    jump: function (name, ms) { var a = P && P.actors[name]; if (a) { a.jump0 = now(); a.jumpDur = ms; } return 0; },
+    face: function (name, face) { var a = P && P.actors[name]; if (a) a.face = face; return 0; },
+    visible: function (name, on) { var a = P && P.actors[name]; if (a) a.visible = !!on; return 0; },
+    size: function (name, size) { var a = P && P.actors[name]; if (a) a.size = size; return 0; },
+    frame: function (name, frame) { var a = P && P.actors[name]; if (a) a.frame = frame; return 0; },
+    light: function (on) { if (P) P.light = !!on; return 0; },
+    scene: function (name) { if (P) P.scene = name; return 0; },
+    stars: setStars,
+    sound: function (name, kind) {
+      if (kind === 'palma') G.playFx('punch');
+      else if (kind === 'sino') G.playFx('gem');
+      else if (kind === 'bicho') { G.playSound(700, 140); soundTimers.push(setTimeout(function () { G.playSound(520, 220); }, 150)); }
+      return 0;
+    },
+    note: function (name, note) { G.playNote(NOTE_KEY[note] || 'C', 380); return 0; },
+    recording: function (name, recordingName) { return recording(recordingName); },
+    celebrate: function () {
+      if (!P) return 0;
+      P.celebrate = now();
+      viewCelebrate();
+      G.playFx('win');
+      return 0;
+    },
+    stop: function () { stopSounds(); return 0; },
+    pause: function () {
+      if (P && !P.pausedAt) P.pausedAt = clock();
+      // A pausa de quem hospeda congela também o laço de quadros e o som do Jogo 2D.
+      if (typeof G.pauseGame === 'function') G.pauseGame();
+      Object.keys(recordings).forEach(function (name) { try { recordings[name].audio.pause(); } catch (e) { /* sem áudio */ } });
+      return 0;
+    },
+    resume: function () {
+      if (!P || !P.pausedAt) return 0;
+      if (typeof G.resumeGame === 'function') G.resumeGame();
+      var delta = clock() - P.pausedAt;
+      P.pausedAt = 0;
+      P.order.forEach(function (name) { var a = P.actors[name]; a.t0 += delta; a.jump0 += delta; });
+      if (P.celebrate) P.celebrate += delta;
+      return 0;
+    },
+    dispose: function () {
+      if (!P) return 0;
+      if (typeof P.stopLoop === 'function') P.stopLoop();
+      viewDispose();
+      return 0;
+    }
+  };
+  CV.__palco = VIEW.kind;
+  CV.usarPalco(stage);
+})();
+`

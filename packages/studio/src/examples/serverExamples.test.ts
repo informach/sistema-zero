@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import { cenaVivaExamples } from '../official-extensions/cena-viva/examples'
 import { trainingGameExamples } from '../official-extensions/training-game/examples'
 import { SERVER_EXAMPLES_INDEX } from './serverExamples'
 import { buildServerExamplesIndex } from './serverExamplesBuilder'
@@ -15,9 +16,15 @@ describe('server-examples (índice distilado p/ o tutor)', () => {
     // 164 → 183: 19 receitas executáveis fecham a cobertura dos blocos 2D.
     // 183 → 185: A Vila e a Floresta nos dois motores.
     // A extensão nova cresce pelo catálogo oficial, sem substituir exemplos anteriores.
+    const newer = new Set(['jogo-de-treino', 'cena-viva'])
+    expect(SERVER_EXAMPLES_INDEX.filter((entry) => !newer.has(entry.extension ?? '')).length).toBe(
+      185,
+    )
     expect(
-      SERVER_EXAMPLES_INDEX.filter((entry) => entry.extension !== 'jogo-de-treino').length,
-    ).toBe(185)
+      SERVER_EXAMPLES_INDEX.filter((entry) => entry.extension === 'cena-viva')
+        .map((entry) => entry.key)
+        .sort(),
+    ).toEqual(cenaVivaExamples.map((example) => `cena-viva:${example.name}`).sort())
     expect(
       SERVER_EXAMPLES_INDEX.filter((entry) => entry.extension === 'jogo-de-treino')
         .map((entry) => entry.key)

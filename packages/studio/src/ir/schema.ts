@@ -8,6 +8,7 @@ import { isCSSKeyframeSelector, isCSSKeyframesName } from '../css/keyframes'
 import { CSS_MEDIA_SIZE_FEATURES, type CSSMediaSizeFeature } from '../css/mediaQueries'
 import { isGuidedDomElementTag } from '../domSafety'
 import { HTML_TAGS, isHTMLElementChildAllowed } from '../html/catalog'
+import * as Cv from '../official-extensions/cena-viva/ir'
 import {
   GAME_TWO_D_ACTION_STATEMENTS,
   type GameTwoDActionExpression,
@@ -2871,6 +2872,7 @@ export type JSStatement =
   | GameTwoDActionStatement
   | SceneStatement
   | Jt.TrainingStatement
+  | Cv.CenaStatement
   | TextSpriteStatement
   | ClassicGameTwoDStatement
   | (JSStatementCommon & {
@@ -6261,6 +6263,7 @@ export const JSStatementSchema: z.ZodType<JSStatement> = z.lazy(() =>
     ...gameTwoDActionStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     ...sceneStatementSchemas(JSExprSchema, JSStatementSchema),
     ...Jt.trainingStatementSchemas(JSExprSchema, JSStatementSchema),
+    ...Cv.cenaStatementSchemas(JSStatementSchema),
     ...textSpriteStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     ...classicGameTwoDStatementSchemas(JSExprSchema, JSStatementSchema, irText, idField),
     z.object({
@@ -12699,5 +12702,6 @@ export function statementIsExtension(stmt: JSStatement, extensionId: string): bo
   if (extensionId === 'game-3d-advanced') return stmt.type.startsWith('g3k:')
   if (extensionId === 'world-3d') return stmt.type.startsWith('w3d:')
   if (extensionId === 'jogo-de-treino') return stmt.type.startsWith('jt:')
+  if (extensionId === 'cena-viva') return stmt.type.startsWith('cv:')
   return false
 }

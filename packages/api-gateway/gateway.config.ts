@@ -1525,6 +1525,19 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
+    // Virada, lote V3b ("exclusão sem trava"): o que o prepare responderia, só lendo (sem bloquear
+    // a conta nem gravar nada). O painel confere aqui primeiro. Mesmo papel do prepare; 5
+    // segmentos, literal `eligibility` (GET) não colide com `prepare` (POST).
+    {
+      id: 'auth-admin-user-deletion-eligibility',
+      methods: ['GET'],
+      pathPattern: '/auth/admin/users/:id/deletion/eligibility',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     // Hidratação de identidade em LOTE (≤100 ids) — usada pelo painel admin (área de
     // membros lista userIds e precisa de nome/email). Leitura → superadmin/admin/staff.
     {
@@ -4758,6 +4771,19 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
+    },
+    // Virada, lote V3b ("exclusão sem trava"): a conferência prévia da purga acima, só leitura.
+    // O Admin chama ANTES de bloquear a conta no Auth; a recusa volta igual. Mesmo papel da purga.
+    // 6 segmentos, literal `deletion-preflight`: não colide com a purga (5 seg, DELETE).
+    {
+      id: 'members-admin-user-purge-preflight',
+      methods: ['GET'],
+      pathPattern: '/members/admin/users/:id/data/deletion-preflight',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-activity-demo-private-claim',

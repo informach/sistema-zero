@@ -1,0 +1,173 @@
+# CI focado das branches de teste (qa/**). Roda só o que a mudança alcança: o lint do monorepo,
+# os tipos e os testes dos pacotes mexidos desde a staging e dos que dependem deles, e os testes
+# de banco do members quando ele entra. Leva minutos em vez de mais de uma hora. NÃO substitui o
+# ci.yml: a bateria completa (navegadores, Estúdio, Multiplayer, deploy) roda no push da staging.
+# Mudança ampla (core e afins) pede o CI completo (`gh workflow run ci.yml --ref <branch>`).
+name: CI focado
+
+on:
+  push:
+    branches: ['qa/**']
+
+concurrency:
+  group: ci-focado-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plano:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      typecheck: ${{ steps.plano.outputs.typecheck }}
+      tests: ${{ steps.plano.outputs.tests }}
+      members_db: ${{ steps.plano.outputs.members_db }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: plano
+        name: Pacotes mexidos desde a staging e os que dependem deles
+        run: node scripts/ci/ci-focado-plano.mjs origin/staging >> "$GITHUB_OUTPUT"
+      - name: Mudança ampla pede o CI completo
+        env:
+          TYPECHECK: ${{ steps.plano.outputs.typecheck }}
+        run: |
+          count=$(node -e 'console.log(JSON.parse(process.env.TYPECHECK).length)')
+          if [ "$count" -gt 10 ]; then
+            echo "::error::A mudança alcança $count pacotes: rode o CI completo (gh workflow run ci.yml --ref <branch>)."
+            exit 1
+          fi
+
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Lint (biome ci)
+        run: bun run ci --diagnostic-level=error --max-diagnostics=none
+
+  tipos:
+    needs: plano
+    if: ${{ needs.plano.outputs.typecheck != '[]' }}
+    name: tipos ${{ matrix.pacote }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        pacote: ${{ fromJSON(needs.plano.outputs.typecheck) }}
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bun run --filter "${{ matrix.pacote }}" typecheck
+
+  testes:
+    needs: plano
+    if: ${{ needs.plano.outputs.tests != '[]' }}
+    name: testes ${{ matrix.pacote }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        pacote: ${{ fromJSON(needs.plano.outputs.tests) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Testes do pacote (os mesmos do ci.yml)
+        run: bun run --filter "${{ matrix.pacote }}" test
+
+  members-db:
+    needs: plano
+    if: ${{ needs.plano.outputs.members_db == 'true' }}
+    name: banco members
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      fiscal-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      # Os bancos que o ci.yml cria antes do passo do members (o teste de paridade confere).
+      - name: Criar bancos descartáveis do passo do members
+        run: |
+          for db in sz_aulas_qa_ci studio_pro_review studio_test_zappy_135; do
+            PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE $db"
+          done
+      # Mesmo comando e mesmas variáveis do passo "Testes DB members (Postgres real)" do ci.yml.
+      # Mudou lá, muda aqui (a conferência em scripts/ci/ci-focado-plano.test.ts compara os dois).
+      - name: Testes DB members (Postgres real)
+        run: |
+          cd packages/members
+          bun test tests/db tests/proposta/p1-03.test.ts tests/proposta/p1-09.test.ts tests/proposta/p1-10.test.ts tests/proposta/p1-14.test.ts tests/proposta/p1-11.test.ts tests/integration/activity-guardian-auth-postgres.test.ts
+          cd ../member-shell
+          bun test tests/canonical-retirement-members.test.ts
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
+          LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
+          PARENTS_LEARNERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_parents_members_ci
+          STUDIO_REVIEW_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_pro_review
+          STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
+          ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
+          KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
+          ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
+          KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
+          CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
+          CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
+          MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
+          MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
+          MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
+          PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
+          PINTA_CAUSAL_HTTP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_http_ci
+          PINTA_CAUSAL_ADOPTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_adoption_ci
+          PINTA_PALETTE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_palette_ci
+          PINTA_RECOVERY_HELP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_recovery_help_ci
+          STUDIO_SEALED_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_studio_sealed_ci
+          COURSE_REMINDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_course_reminders_ci
+          CENARIOS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/cenarios_ci

@@ -36,6 +36,24 @@ export async function readLegacyCreationOwners(
 }
 
 /**
+ * O teto da intenção da purga: a conta mais os donos, sem repetição. Lote V3b: a mesma régua que a
+ * gravação da intenção usa e que a conferência prévia da exclusão chama (sem cópia). Devolve os
+ * ids normalizados e ordenados.
+ */
+export function assertLegacyCreationErasureOwnerLimit(
+  accountIdInput: string,
+  userIdsInput: readonly string[],
+) {
+  const accountId = IdentityUuidSchema.parse(accountIdInput)
+  const userIds = [
+    ...new Set([accountId, ...userIdsInput.map((id) => IdentityUuidSchema.parse(id))]),
+  ].sort()
+  if (userIds.length > LEGACY_CREATION_ERASURE_MAX_USERS)
+    throw new Error('Perfis demais na purga das criações.')
+  return { accountId, userIds }
+}
+
+/**
  * Virada, lote V2: grava (ou repete) a intenção de apagamento V1 da purga da conta NESTA
  * transação. Fora do `legacy`, o gatilho 0219 (por comando) só deixa passar um DELETE V1 com uma
  * intenção da transação atual, e o gatilho por linha da custom `legacy_creation_erasure_guard` só
@@ -48,12 +66,10 @@ export async function recordLegacyCreationErasureIntent(
   input: { operationId: string; accountId: string; userIds: readonly string[]; now: Date },
   beforeSql: Budget,
 ) {
-  const accountId = IdentityUuidSchema.parse(input.accountId)
-  const userIds = [
-    ...new Set([accountId, ...input.userIds.map((id) => IdentityUuidSchema.parse(id))]),
-  ].sort()
-  if (userIds.length > LEGACY_CREATION_ERASURE_MAX_USERS)
-    throw new Error('Perfis demais na purga das criações.')
+  const { accountId, userIds } = assertLegacyCreationErasureOwnerLimit(
+    input.accountId,
+    input.userIds,
+  )
   await beforeSql()
   await tx
     .insert(legacyCreationErasureIntents)

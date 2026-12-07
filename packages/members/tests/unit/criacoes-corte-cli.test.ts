@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import {
   CRIACOES_CORTE_LATER_COMMANDS,
   CriacoesCorteUsageError,
   formatBytes,
+  formatCreationAnchoringPreviewSummary,
+  formatCreationAnchoringResultSummary,
   formatCreationCutInventorySummary,
   parseCriacoesCorteArgs,
 } from '../../scripts/lib/criacoes-corte-cli'
@@ -14,6 +17,14 @@ import {
   type CreationCutInventory,
   CreationCutInventorySchema,
 } from '../../src/domain/creations/creation-cut-inventory'
+import {
+  CREATION_ANCHORING_VERSION,
+  type CreationAnchoringPreview,
+  CreationAnchoringPreviewSchema,
+  type CreationAnchoringResult,
+  CreationAnchoringResultSchema,
+  creationAnchoringOperationId,
+} from '../../src/domain/creations/creation-subject-anchoring'
 
 const URL = 'postgres://u:segredo@127.0.0.1:5432/banco'
 const env = { CRIACOES_CORTE_DATABASE_URL: URL }
@@ -220,13 +231,12 @@ describe('criacoes-corte.ts: argumentos', () => {
     ).toBe('--json e --lista precisam de arquivos diferentes.')
   })
 
-  test('os subcomandos da V3, V4 e V7 ainda não existem e apontam o serviço administrativo', () => {
+  test('os subcomandos da V4 e da V7 ainda não existem e apontam o serviço administrativo', () => {
     for (const command of CRIACOES_CORTE_LATER_COMMANDS)
       expect(usage(() => parseCriacoesCorteArgs([command], env))).toContain(
         'serviço administrativo do Members',
       )
     expect(CRIACOES_CORTE_LATER_COMMANDS).toEqual([
-      'qualify',
       'precopy',
       'freeze',
       'capture',
@@ -296,5 +306,266 @@ describe('criacoes-corte.ts: resumo', () => {
     expect(formatBytes(1536)).toBe('1,5 KB')
     expect(formatBytes(5 * 1024 * 1024)).toBe('5,0 MB')
     expect(formatBytes(3 * 1024 ** 3)).toBe('3,0 GB')
+  })
+})
+
+const operation = randomUUID(),
+  operator = randomUUID(),
+  session = randomUUID()
+const qualifyEnv = {
+  DATABASE_URL: 'postgres://u:segredo@127.0.0.1:15491/descartavel',
+  AUTH_BASE_URL: 'http://127.0.0.1:4100',
+  AUTH_INTERNAL_TOKEN: 'segredo-interno',
+  CRIACOES_CORTE_SESSAO: session,
+}
+const previewArgs = [
+  'qualify',
+  '--previa',
+  'previa.json',
+  '--operacao',
+  operation,
+  '--actor',
+  operator,
+  '--expect-environment',
+  'local',
+]
+const applyArgs = [
+  'qualify',
+  '--aplicar',
+  'previa.json',
+  '--resultado',
+  'resultado.json',
+  '--operacao',
+  operation,
+  '--actor',
+  operator,
+  '--expect-environment',
+  'local',
+  '--confirmar',
+  'ANCORAR',
+]
+
+describe('criacoes-corte.ts qualify: argumentos', () => {
+  test('prévia e aplicação com as fontes explícitas e os padrões da pausa e da espera', () => {
+    expect(parseCriacoesCorteArgs(previewArgs, qualifyEnv)).toEqual({
+      command: 'qualify',
+      step: 'preview',
+      previewFile: 'previa.json',
+      operation,
+      actor: { userId: operator, sessionId: session },
+      environment: 'local',
+      databaseUrl: qualifyEnv.DATABASE_URL,
+      authBaseUrl: qualifyEnv.AUTH_BASE_URL,
+      authInternalToken: qualifyEnv.AUTH_INTERNAL_TOKEN,
+    })
+    expect(parseCriacoesCorteArgs(applyArgs, qualifyEnv)).toMatchObject({
+      step: 'apply',
+      previewFile: 'previa.json',
+      resultFile: 'resultado.json',
+      pauseMs: 200,
+      lockTimeoutMs: 300,
+    })
+    expect(
+      parseCriacoesCorteArgs(
+        [...applyArgs, '--pausa-ms', '0', '--espera-trava-ms', '150'],
+        qualifyEnv,
+      ),
+    ).toMatchObject({ pauseMs: 0, lockTimeoutMs: 150 })
+  })
+
+  test('recusas: passo, fontes, sessão, operação, operador, confirmação e números', () => {
+    expect(usage(() => parseCriacoesCorteArgs(['qualify'], qualifyEnv))).toBe(
+      'Use --previa <arquivo> ou --aplicar <arquivo da prévia>.',
+    )
+    expect(
+      usage(() => parseCriacoesCorteArgs([...previewArgs, '--aplicar', 'x.json'], qualifyEnv)),
+    ).toBe('Use --previa <arquivo> ou --aplicar <arquivo da prévia>.')
+    expect(
+      usage(() => parseCriacoesCorteArgs([...previewArgs, '--confirmar', 'ANCORAR'], qualifyEnv)),
+    ).toBe('--confirmar só vale com --aplicar.')
+    expect(
+      usage(() => parseCriacoesCorteArgs(previewArgs, { ...qualifyEnv, AUTH_BASE_URL: '' })),
+    ).toBe(
+      'Defina DATABASE_URL, AUTH_BASE_URL e AUTH_INTERNAL_TOKEN explicitamente. Nada foi feito.',
+    )
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(previewArgs, { ...qualifyEnv, CRIACOES_CORTE_SESSAO: undefined }),
+      ),
+    ).toBe('Defina CRIACOES_CORTE_SESSAO com a sessão atual do operador. Nada foi feito.')
+    const swap = (flag: string, value: string) =>
+      previewArgs.map((arg, index) => (previewArgs[index - 1] === flag ? value : arg))
+    expect(usage(() => parseCriacoesCorteArgs(swap('--operacao', 'rodada-1'), qualifyEnv))).toBe(
+      '--operacao precisa de um UUID (o número da rodada).',
+    )
+    expect(usage(() => parseCriacoesCorteArgs(swap('--actor', 'helena'), qualifyEnv))).toBe(
+      '--actor precisa do UUID da conta do operador.',
+    )
+    expect(
+      usage(() => parseCriacoesCorteArgs(swap('--expect-environment', 'production'), qualifyEnv)),
+    ).toBe('--expect-environment deve ser staging ou local.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          applyArgs.map((arg) => (arg === 'ANCORAR' ? 'sim' : arg)),
+          qualifyEnv,
+        ),
+      ),
+    ).toBe('Para gravar, confirme com --confirmar ANCORAR. Nada foi feito.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          applyArgs.filter(
+            (arg, index) => arg !== '--resultado' && applyArgs[index - 1] !== '--resultado',
+          ),
+          qualifyEnv,
+        ),
+      ),
+    ).toBe('--aplicar precisa de --resultado <arquivo novo>.')
+    expect(
+      usage(() => parseCriacoesCorteArgs([...applyArgs, '--pausa-ms', '-1'], qualifyEnv)),
+    ).toBe('--pausa-ms deve ser um número inteiro de 0 a 5000.')
+    expect(
+      usage(() => parseCriacoesCorteArgs([...applyArgs, '--espera-trava-ms', '950'], qualifyEnv)),
+    ).toBe('--espera-trava-ms deve ser um número inteiro de 50 a 900.')
+    expect(
+      parseCriacoesCorteArgs([...applyArgs, '--espera-trava-ms', '900'], qualifyEnv),
+    ).toMatchObject({ lockTimeoutMs: 900 })
+  })
+
+  test('o ambiente declarado é conferido com o de verdade', () => {
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(previewArgs, {
+          ...qualifyEnv,
+          DATABASE_URL: 'postgres://u:p@postgres.railway.internal:5432/railway',
+        }),
+      ),
+    ).toContain('O ambiente declarado é local')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(previewArgs, { ...qualifyEnv, RAILWAY_ENVIRONMENT_NAME: 'staging' }),
+      ),
+    ).toContain('O ambiente declarado é local')
+    const staging = previewArgs.map((arg) => (arg === 'local' ? 'staging' : arg))
+    expect(usage(() => parseCriacoesCorteArgs(staging, qualifyEnv))).toBe(
+      'O ambiente declarado é staging, mas RAILWAY_ENVIRONMENT_NAME não é staging. Nada foi feito.',
+    )
+    expect(
+      parseCriacoesCorteArgs(staging, {
+        ...qualifyEnv,
+        DATABASE_URL: 'postgres://u:p@postgres.railway.internal:5432/railway',
+        AUTH_BASE_URL: 'http://auth.railway.internal:8080',
+        RAILWAY_ENVIRONMENT_NAME: 'staging',
+      }),
+    ).toMatchObject({ environment: 'staging' })
+  })
+})
+
+describe('criacoes-corte.ts qualify: resumos sem ids', () => {
+  const kid = { kind: 'learner_profile' as const, profileId: randomUUID() }
+  const adult = { kind: 'adult_account' as const, accountId: randomUUID() }
+  const stats = {
+    subjects: 3,
+    inspections: 2,
+    inspectionSplits: 1,
+    lifecycleReads: 3,
+    elapsedMs: 1200,
+    subjectsPerMinute: 150,
+  }
+  const planned = (
+    subject: typeof kid | typeof adult,
+    domains: ('creations' | 'gamification' | 'curriculum' | 'persona')[],
+  ) => ({
+    subject,
+    operationId: creationAnchoringOperationId(operation, subject),
+    domains,
+    expectedSnapshots: domains.map((domain) => ({ domain, snapshotHash: 'a'.repeat(64) })),
+  })
+  const preview: CreationAnchoringPreview = CreationAnchoringPreviewSchema.parse({
+    version: CREATION_ANCHORING_VERSION,
+    kind: 'previa',
+    operation,
+    environment: 'local',
+    database: 'descartavel',
+    databaseFingerprint: 'c'.repeat(64),
+    takenAt: '2026-12-07T12:00:00.000000Z',
+    sourceMode: 'legacy',
+    policy: { archivedProfiles: 'convert' },
+    owners: { learnerProfile: 4, adultAccount: 2 },
+    alreadyAnchored: { learnerProfile: 1, adultAccount: 0 },
+    skipped: [{ subject: { kind: 'learner_profile', profileId: randomUUID() }, reason: 'fenced' }],
+    needsReview: [
+      { subject: { kind: 'learner_profile', profileId: randomUUID() }, reason: 'auth_conflicting' },
+    ],
+    batches: [
+      [
+        planned(kid, ['creations', 'gamification', 'curriculum', 'persona']),
+        planned(adult, ['creations']),
+      ],
+    ],
+    stats,
+  })
+
+  test('a prévia conta seleção, domínios, pulados e motivos', () => {
+    const text = formatCreationAnchoringPreviewSummary(preview, 'previa.json')
+    expect(text.split('\n')[0]).toBe('Prévia da ancoragem das criações (lote V3, nada foi gravado)')
+    expect(text).toContain('Sujeitos V1 (perfis | adultos): 4 | 2 · já com origem creations 1 | 0')
+    expect(text).toContain('Para ancorar: 1 | 1 em 1 lote(s) de até 200')
+    expect(text).toContain(
+      'domínios a revisar: creations 2 · gamification 1 · curriculum 1 · persona 1',
+    )
+    expect(text).toContain('Pulados:\n  - 1 · perfil ou conta cercados')
+    expect(text).toContain('Não ancorados (só relatório):\n  - 1 · fatos do Auth em conflito')
+    expect(text).toContain(
+      'Auth: 2 inspeção(ões), 1 divisão(ões), 3 leitura(s) do ciclo de vida · 150 sujeitos por minuto',
+    )
+    expect(text).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/)
+    expect(text).not.toContain('segredo')
+  })
+
+  test('o resultado conta os estados, os motivos e as medianas por número de domínios', () => {
+    const [first, second] = preview.batches[0] ?? []
+    if (!first || !second) throw new Error('Prévia incompleta')
+    const result: CreationAnchoringResult = CreationAnchoringResultSchema.parse({
+      version: CREATION_ANCHORING_VERSION,
+      kind: 'resultado',
+      operation,
+      database: 'descartavel',
+      previewSha256: 'b'.repeat(64),
+      startedAt: '2026-12-07T12:00:00.000Z',
+      finishedAt: '2026-12-07T12:00:02.000Z',
+      stoppedBy: null,
+      pauseMs: 200,
+      lockTimeoutMs: 300,
+      outcomes: [
+        {
+          ...first,
+          expectedSnapshots: undefined,
+          state: 'applied',
+          reason: null,
+          transactionMs: 210,
+          shareHeldMs: 120,
+        },
+        {
+          ...second,
+          expectedSnapshots: undefined,
+          state: 'needs_review',
+          reason: 'foreign_rows',
+          transactionMs: null,
+          shareHeldMs: null,
+        },
+      ].map(({ expectedSnapshots: _drop, ...outcome }) => outcome),
+      stats,
+    })
+    const text = formatCreationAnchoringResultSummary(result, 'resultado.json')
+    expect(text).toContain('Sujeitos:\n  - 1 · aplicados\n  - 1 · precisam de revisão')
+    expect(text).toContain('Motivos da revisão:\n    - 1 · linhas de outro dono')
+    expect(text).toContain(
+      'creations e domínios da Jornada: 1 sujeito(s): transação 210 ms, tabelas em SHARE 120 ms (medianas)',
+    )
+    expect(text).not.toContain('Só creations:')
+    expect(text).toContain('Resultado em resultado.json')
+    expect(text).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/)
   })
 })

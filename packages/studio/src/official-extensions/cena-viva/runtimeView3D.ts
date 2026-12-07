@@ -1,0 +1,428 @@
+/**
+ * A vista 3D da Cena Viva (prancha P2), injetada na casca (`runtimeStage.ts`): uma mesa com o
+ * chão em casas (as mesmas 6 × 4 do palco 2D, para o mesmo programa valer nos dois palcos), vista
+ * de um ângulo fixo, como o guia pede para a faixa Faísca (sem câmera livre). Os personagens de
+ * imagem (artes prontas e desenhos do Pinta) ficam em pé na casa, sempre de frente; as peças do
+ * Molda entram pelo carregador de modelos compartilhado dos runtimes 3D (`createSzModels`, no
+ * marcador `__SZ_THREE_MODELS_RUNTIME__`), assentadas no chão da casa.
+ *
+ * Roda dentro do script de MÓDULO da variante 3D: `THREE` vem do `import` no topo do runtime
+ * (`runtime.ts`), resolvido pelo importmap que só esta variante pede (`esmImportsByVariant`).
+ *
+ * Coordenadas: a coluna anda em +x e a linha em +z; a casa (c, l) tem o centro em
+ * (c − 3 + 0,5; 0; l − 2 + 0,5). O chão fica em y = 0.
+ *
+ * Regras do texto: JS ES5, SEM crase nem interpolação. Comentários de linha inteira com //.
+ */
+export const cenaView3DSource = `
+  var W = 1180, H = 600;
+  var VIEW = { kind: '3d', title: 'Cena Viva · palco 3D', addLabel: 'Trazer do Molda', addAction: 'trazer-molda', scenes: false };
+  var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, sceneKey: '', lightKey: '' };
+  var warned = {};
+  function warn(message) { try { console.warn('[Cena Viva] ' + message); } catch (e) { /* sem console */ } }
+  function warnOnce(key, message) { if (warned[key]) return; warned[key] = true; warn(message || key); }
+
+  /*__SZ_THREE_MODELS_RUNTIME__*/
+  var models = createSzModels({
+    THREE: THREE,
+    warn: warn,
+    warnOnce: warnOnce,
+    assets: MODELS3D,
+    fallbackNote: '; a peça fica de fora do palco',
+    isDisposed: function () { return V.disposed; },
+    // Quantos modelos ainda estão chegando: o executor dos objetivos espera chegar a zero.
+    trackPending: function (promise) {
+      window.__szModelosPendentes = (window.__szModelosPendentes || 0) + 1;
+      promise.then(function () { window.__szModelosPendentes -= 1; });
+    },
+    getRenderer: function () { return V.renderer; },
+    getScene: function () { return V.scene; },
+    getCamera: function () { return V.camera; }
+  });
+
+  function cellCenter(col, row) { return { x: col - COLS / 2 + 0.5, z: row - ROWS / 2 + 0.5 }; }
+
+  // As cores das cenas prontas: o céu e as duas cores do chão em casas (a prancha P2 é o campo).
+  var SCENES = {
+    'pronta:praia': { sky: 0xbfe6ff, a: 0xf3d9a0, b: 0xe6c788, edge: 0xcaa865 },
+    'pronta:floresta': { sky: 0xcdeccf, a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a },
+    'pronta:noite': { sky: 0x1b2350, a: 0x3d4f8a, b: 0x334379, edge: 0x24305e }
+  };
+  var FIELD = { sky: 0xbfe6ff, a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a };
+
+  function viewBuild(box) {
+    var canvas = el('canvas', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none', box);
+    canvas.id = 'tela';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Palco 3D da Cena Viva');
+    // A festa do fim (e o escuro sobre um cenário do Pinta) desenha por cima, num canvas 2D que não
+    // recebe toque. Metade do tamanho por dentro: a capa escolhe o maior canvas, que é o do palco.
+    V.overlay = el('canvas', 'position:absolute;pointer-events:none', box);
+    V.overlay.width = W / 2;
+    V.overlay.height = H / 2;
+    V.octx = V.overlay.getContext('2d');
+    V.octx.setTransform(0.5, 0, 0, 0.5, 0, 0);
+    try {
+      V.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    } catch (e) {
+      warn('este aparelho não desenha 3D: ' + e);
+      // Sem WebGL: um aviso para o adulto, em vez de um palco escuro e calado.
+      var notice = el('div', 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbd4e8;font-weight:800;font-size:18px;text-align:center;padding:24px', box);
+      notice.setAttribute('role', 'alert');
+      notice.textContent = 'Este aparelho não mostra a mesa 3D. O programa continua o mesmo no palco 2D.';
+      return canvas;
+    }
+    V.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    V.renderer.setSize(W, H, false);
+    V.scene = new THREE.Scene();
+    // Câmera fixa, de cima e de lado (isométrica): a mesa inteira à vista, sem girar nem aproximar.
+    var viewH = 4.9, viewW = viewH * W / H;
+    V.camera = new THREE.OrthographicCamera(-viewW / 2, viewW / 2, viewH / 2, -viewH / 2, 0.1, 100);
+    var elevation = Math.PI / 6, azimuth = Math.PI / 4, distance = 30;
+    V.camera.position.set(
+      distance * Math.cos(elevation) * Math.sin(azimuth),
+      distance * Math.sin(elevation),
+      distance * Math.cos(elevation) * Math.cos(azimuth)
+    );
+    V.camera.lookAt(0, 0.35, 0);
+    V.ambient = new THREE.AmbientLight(0xffffff, 1.6);
+    V.sun = new THREE.DirectionalLight(0xffffff, 1.5);
+    V.sun.position.set(-4, 10, 6);
+    V.scene.add(V.ambient);
+    V.scene.add(V.sun);
+    buildBoard();
+    // A casa do escolhido (parado): uma moldura amarela chapada no chão, grossa como a do 2D.
+    var frame = new THREE.Shape();
+    frame.moveTo(-0.48, -0.48); frame.lineTo(0.48, -0.48); frame.lineTo(0.48, 0.48); frame.lineTo(-0.48, 0.48); frame.lineTo(-0.48, -0.48);
+    var hole = new THREE.Path();
+    hole.moveTo(-0.39, -0.39); hole.lineTo(-0.39, 0.39); hole.lineTo(0.39, 0.39); hole.lineTo(0.39, -0.39); hole.lineTo(-0.39, -0.39);
+    frame.holes.push(hole);
+    var frameGeometry = new THREE.ShapeGeometry(frame);
+    frameGeometry.rotateX(-Math.PI / 2);
+    V.ring = new THREE.Mesh(frameGeometry, new THREE.MeshBasicMaterial({ color: 0xffc02e, side: THREE.DoubleSide }));
+    V.ring.visible = false;
+    V.scene.add(V.ring);
+    // A camada segue o canvas: a fileira de baixo entra depois e muda o tamanho e o lugar dele.
+    if (typeof ResizeObserver === 'function') {
+      V.observer = new ResizeObserver(placeOverlay);
+      V.observer.observe(canvas);
+      V.observer.observe(box);
+    }
+    window.addEventListener('resize', placeOverlay);
+    return canvas;
+  }
+  function placeOverlay() {
+    if (!V.renderer || !V.overlay) return;
+    var c = V.renderer.domElement, box = c.parentNode.getBoundingClientRect(), r = c.getBoundingClientRect();
+    V.overlay.style.left = (r.left - box.left) + 'px';
+    V.overlay.style.top = (r.top - box.top) + 'px';
+    V.overlay.style.width = r.width + 'px';
+    V.overlay.style.height = r.height + 'px';
+  }
+
+  function buildBoard() {
+    V.board = new THREE.Group();
+    var geometry = new THREE.BoxGeometry(0.98, 0.14, 0.98);
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var tile = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color: 0xffffff }));
+        var at = cellCenter(c, r);
+        tile.position.set(at.x, -0.07, at.z);
+        tile.userData.szCell = { col: c, row: r };
+        V.tiles.push(tile);
+        V.board.add(tile);
+      }
+    }
+    var base = new THREE.Mesh(new THREE.BoxGeometry(COLS + 0.2, 0.2, ROWS + 0.2), new THREE.MeshLambertMaterial({ color: 0xffffff }));
+    base.position.y = -0.2;
+    V.base = base;
+    V.board.add(base);
+    V.scene.add(V.board);
+  }
+
+  /** O céu e o chão da cena atual (as prontas por cor; um desenho do Pinta vira o fundo). */
+  function paintScene() {
+    var key = P.scene + '|' + (P.light ? 1 : 0);
+    if (key === V.sceneKey) return;
+    V.sceneKey = key;
+    var look = SCENES[P.scene] || FIELD;
+    var dim = P.light ? 1 : 0.45;
+    function tint(hex) { return new THREE.Color(hex).multiplyScalar(dim); }
+    V.tiles.forEach(function (tile) {
+      var cell = tile.userData.szCell;
+      tile.material.color.copy(tint((cell.col + cell.row) % 2 === 0 ? look.a : look.b));
+    });
+    V.base.material.color.copy(tint(look.edge));
+    V.ambient.intensity = P.light ? 1.6 : 0.6;
+    V.sun.intensity = P.light ? 1.5 : 0.4;
+    var handle = !SCENES[P.scene] && imageUrl(P.scene) ? picture(P.scene, 1, 1024) : null;
+    V.pictureBackground = false;
+    if (handle && pictureReady(P.scene, 1, handle)) {
+      V.scene.background = handle.texture;
+      V.pictureBackground = true;
+    } else {
+      V.scene.background = tint(look.sky);
+      // O desenho do fundo ainda está chegando: pinta de novo quando chegar.
+      if (handle) V.sceneKey = '';
+    }
+  }
+
+  // ---------------------------------------------------------------- figuras e peças
+  var pictures = {};
+  /** A figura (arte pronta ou desenho do Pinta, no quadro pedido) como textura de um canvas. */
+  function picture(name, frame, side) {
+    var key = name + '#' + frame + '#' + (side || 256);
+    var hit = pictures[key];
+    if (hit) return hit;
+    var url = frame === 2 && READY2[name] ? READY2[name] : imageUrl(name);
+    if (!url) return null;
+    hit = pictures[key] = { handle: G.loadImage(url), texture: null, aspect: 1, side: side || 256 };
+    return hit;
+  }
+  function pictureReady(name, frame, hit) {
+    if (hit.texture || !hit.handle || !hit.handle.loaded || !hit.handle.img) return !!hit.texture;
+    var img = hit.handle.img, meta = META[name] && META[name].sprite;
+    var sx = 0, sy = 0, sw = img.naturalWidth || 256, sh = img.naturalHeight || 256;
+    if (meta && meta.frameW && meta.frameH) {
+      var cols = Math.max(1, Math.floor(sw / meta.frameW)), rows = Math.max(1, Math.floor(sh / meta.frameH));
+      var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
+      sx = (index % cols) * meta.frameW; sy = Math.floor(index / cols) * meta.frameH; sw = meta.frameW; sh = meta.frameH;
+    }
+    var side = hit.side || 256, scale = side / Math.max(sw, sh);
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(sw * scale));
+    canvas.height = Math.max(1, Math.round(sh * scale));
+    canvas.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    hit.texture = new THREE.CanvasTexture(canvas);
+    hit.texture.colorSpace = THREE.SRGBColorSpace;
+    hit.aspect = canvas.width / canvas.height;
+    return true;
+  }
+
+  /** O que representa cada personagem na cena: uma figura em pé ou a peça do Molda. */
+  function item(a) {
+    var it = V.items[a.quem];
+    if (it) return it;
+    it = V.items[a.quem] = { root: new THREE.Group(), sprite: null, frame: 0, model: null, face: null, faceKey: '' };
+    it.root.userData.szActor = a.quem;
+    V.scene.add(it.root);
+    if (isModel(a.quem)) {
+      // Um cubo no lugar enquanto a peça chega (e se ela não chegar), como a miniatura da fileira.
+      it.reserve = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshLambertMaterial({ color: 0x9b7bff, transparent: true, opacity: 0.6 }));
+      it.reserve.position.y = 0.35;
+      it.reserve.userData.szActor = a.quem;
+      it.root.add(it.reserve);
+      var attach = function (hit) {
+        if (V.disposed || !hit || V.items[a.quem] !== it) return;
+        var clone = models.instantiate(hit, { ownMaterials: true, shadows: false });
+        if (!clone) return;
+        models.fit(clone, hit, { mode: 'longest', anchor: 'floor', size: 0.9 });
+        clone.traverse(function (node) { node.userData.szActor = a.quem; });
+        it.model = clone;
+        it.root.add(clone);
+        if (it.reserve) {
+          it.root.remove(it.reserve);
+          it.reserve.geometry.dispose();
+          it.reserve.material.dispose();
+          it.reserve = null;
+        }
+      };
+      var hit = models.load(a.quem, attach);
+      if (hit) attach(hit);
+    } else {
+      var material = new THREE.SpriteMaterial({ transparent: true, alphaTest: 0.05, depthWrite: false });
+      it.sprite = new THREE.Sprite(material);
+      it.sprite.center.set(0.5, 0);
+      it.sprite.userData.szActor = a.quem;
+      it.sprite.visible = false;
+      it.root.add(it.sprite);
+    }
+    return it;
+  }
+  function updateSprite(a, it) {
+    if (!it.sprite) return;
+    var hit = picture(a.quem, a.frame);
+    if (!hit && a.frame === 2) hit = picture(a.quem, 1);
+    if (!hit || !pictureReady(a.quem, a.frame, hit)) return;
+    if (it.sprite.material.map !== hit.texture) {
+      it.sprite.material.map = hit.texture;
+      it.sprite.material.needsUpdate = true;
+    }
+    var tall = 1.1;
+    it.sprite.scale.set(tall * Math.min(1.3, hit.aspect), tall * Math.min(1.3, hit.aspect) / hit.aspect, 1);
+    it.sprite.visible = true;
+  }
+  /** A cara num balão roxo (como no palco 2D), em pé ao lado da cabeça. */
+  function updateFace(a, it) {
+    var key = a.face && FACES[a.face] ? a.face : '';
+    if (key === it.faceKey) return;
+    it.faceKey = key;
+    if (it.face) {
+      it.root.remove(it.face);
+      if (it.face.material.map) it.face.material.map.dispose();
+      it.face.material.dispose();
+      it.face = null;
+    }
+    if (!key) return;
+    var handle = G.loadImage(FACES[key]);
+    var canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 96;
+    var material = new THREE.SpriteMaterial({ transparent: true, depthTest: false });
+    var paint = function () {
+      var c = canvas.getContext('2d');
+      c.clearRect(0, 0, 96, 96);
+      c.fillStyle = '#7b4fd6';
+      c.beginPath();
+      c.arc(48, 48, 46, 0, Math.PI * 2);
+      c.fill();
+      if (handle && handle.loaded && handle.img) c.drawImage(handle.img, 14, 14, 68, 68);
+      if (material.map) material.map.needsUpdate = true;
+      return handle && handle.loaded;
+    };
+    material.map = new THREE.CanvasTexture(canvas);
+    material.map.colorSpace = THREE.SRGBColorSpace;
+    it.face = new THREE.Sprite(material);
+    it.face.scale.set(0.42, 0.42, 1);
+    it.face.position.set(0.42, 1.15, 0);
+    it.face.userData.szPaint = paint;
+    it.face.userData.szPainted = paint();
+    it.root.add(it.face);
+  }
+
+  /** O ponto do chão sob o dedo (ou nada, fora da mesa e do céu). */
+  var raycaster = null;
+  function pointerRay(point) {
+    if (!V.renderer) return null;
+    var r = V.renderer.domElement.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    if (!raycaster) raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(new THREE.Vector2(((point.clientX - r.left) / r.width) * 2 - 1, -((point.clientY - r.top) / r.height) * 2 + 1), V.camera);
+    return raycaster;
+  }
+  function floorPoint(point) {
+    var ray = pointerRay(point);
+    if (!ray) return null;
+    var hit = new THREE.Vector3();
+    return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit) ? hit : null;
+  }
+
+  function viewDraw(t) {
+    if (!V.renderer || V.disposed) return;
+    paintScene();
+    var dark = !P.light;
+    P.order.forEach(function (name) {
+      var a = P.actors[name], it = item(a);
+      var dragging = P.drag && P.drag.quem === name;
+      var pos;
+      if (dragging) {
+        var f = floorPoint(P.drag);
+        pos = f ? { x: f.x, z: f.z, y: 0.25 } : null;
+      }
+      if (!pos) {
+        var at = actorCell(a, t), c = cellCenter(at.col, at.row);
+        pos = { x: c.x, z: c.z, y: at.hop * 0.9 };
+      }
+      it.root.position.set(pos.x, pos.y, pos.z);
+      it.root.scale.setScalar(a.size || 1);
+      it.root.visible = a.visible || P.parado || dragging;
+      updateSprite(a, it);
+      updateFace(a, it);
+      if (it.face && !it.face.userData.szPainted) it.face.userData.szPainted = it.face.userData.szPaint();
+      // Apagada, a cena escurece e as figuras ficam na sombra, ainda à vista; escondido e parado,
+      // a figura aparece clarinha para a criança poder arrastar.
+      var opacity = a.visible ? 1 : 0.35;
+      if (it.sprite) {
+        it.sprite.material.color.setScalar(dark ? 0.55 : 1);
+        it.sprite.material.opacity = opacity;
+      }
+    });
+    var chosen = P.parado && P.actors[P.escolhido];
+    V.ring.visible = !!chosen;
+    if (chosen) {
+      var spot = cellCenter(chosen.col, chosen.row);
+      V.ring.position.set(spot.x, 0.01, spot.z);
+    }
+    V.renderer.render(V.scene, V.camera);
+    drawParticles(t);
+  }
+
+  function viewCelebrate() {
+    V.particles = [];
+    var colours = ['#ffd34d', '#ff5a5a', '#4fc3f7', '#2fbf71', '#7b4fd6'];
+    for (var i = 0; i < 40; i++)
+      V.particles.push({ x: W / 2, y: H / 2, vx: Math.cos(i) * (2 + i % 5), vy: -3 - (i % 7), c: colours[i % colours.length] });
+  }
+  function drawParticles(t) {
+    if (!V.octx) return;
+    V.octx.clearRect(0, 0, W, H);
+    // Luz apagada sobre um cenário do Pinta: o fundo também escurece, como no palco 2D.
+    if (!P.light && V.pictureBackground) {
+      V.octx.fillStyle = 'rgba(5,10,30,0.55)';
+      V.octx.fillRect(0, 0, W, H);
+    }
+    if (!P.celebrate) return;
+    var age = t - P.celebrate;
+    V.particles.forEach(function (q) {
+      var x = q.x + q.vx * age / 16, y = q.y + q.vy * age / 16 + 0.0009 * age * age;
+      V.octx.fillStyle = q.c;
+      V.octx.beginPath();
+      V.octx.arc(x, y, 7, 0, Math.PI * 2);
+      V.octx.fill();
+    });
+  }
+
+  function viewActorAt(e) {
+    var ray = pointerRay(e);
+    if (!ray) return null;
+    var targets = [];
+    P.order.forEach(function (name) {
+      var it = V.items[name];
+      if (it && it.root.visible && (P.actors[name].visible || P.parado)) targets.push(it.root);
+    });
+    var hits = ray.intersectObjects(targets, true);
+    for (var i = 0; i < hits.length; i++) {
+      var name = hits[i].object.userData.szActor;
+      if (name && P.actors[name]) return name;
+    }
+    // Pelo chão: quem está na casa tocada.
+    var cell = viewCellAt(e);
+    if (!cell) return null;
+    var who = occupant(cell.col, cell.row, null);
+    return who && (who.visible || P.parado) ? who.quem : null;
+  }
+  function viewCellAt(point) {
+    var f = floorPoint(point);
+    if (!f) return null;
+    var col = Math.floor(f.x + COLS / 2), row = Math.floor(f.z + ROWS / 2);
+    if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return null;
+    return { col: col, row: row };
+  }
+
+  function viewDispose() {
+    if (V.disposed) return;
+    V.disposed = true;
+    window.removeEventListener('resize', placeOverlay);
+    if (V.observer) V.observer.disconnect();
+    try { models.cancelAll(); models.disposeAll(); } catch (e) { /* já descartado */ }
+    Object.keys(pictures).forEach(function (key) { if (pictures[key].texture) pictures[key].texture.dispose(); });
+    if (V.scene) {
+      V.scene.traverse(function (node) {
+        if (node.geometry && !node.geometry.userData.szCachedModel) node.geometry.dispose();
+        if (node.material) {
+          var list = Array.isArray(node.material) ? node.material : [node.material];
+          list.forEach(function (m) { if (m.map && m.map.isCanvasTexture) m.map.dispose(); m.dispose(); });
+        }
+      });
+    }
+    if (V.renderer) {
+      V.renderer.dispose();
+      if (V.renderer.forceContextLoss) V.renderer.forceContextLoss();
+    }
+  }
+  // Fechar ou recarregar a página libera o contexto WebGL (o navegador limita quantos vivem).
+  // Indo para o bfcache (persisted), a página pode voltar: a cena fica viva, como no Jogo 3D.
+  window.addEventListener('pagehide', function (event) {
+    if (event && event.persisted) return;
+    viewDispose();
+  });
+`

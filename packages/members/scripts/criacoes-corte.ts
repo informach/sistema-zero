@@ -13,17 +13,35 @@
  * por sujeito (ids e estado, nunca nome, e-mail ou conteúdo), sempre em arquivo novo (não
  * sobrescreve), nunca na tela. Nada lista o R2.
  *
- * Sem a URL explícita não roda. Os próximos subcomandos (qualify, precopy, freeze, capture,
- * classify, import, seal, activate) chegam com os lotes V3, V4 e V7 e vão passar pelo serviço
- * administrativo do Members (rotas `/members/admin/creation-source-cut/*`, com
- * `--expect-environment` e `--actor`), nunca pelo banco direto.
+ * Sem a URL explícita não roda.
+ *
+ * `qualify` (lote V3) ancora os sujeitos V1 pela revisão da Jornada (serviço
+ * `CreationSubjectAnchoringService`), em dois passos: `--previa` só lê e grava a seleção, os
+ * pulados e os hashes esperados; `--aplicar` grava âncora, recibo e origem por sujeito e escreve o
+ * resultado. Fontes explícitas (DATABASE_URL, AUTH_BASE_URL, AUTH_INTERNAL_TOKEN e a sessão do
+ * operador em CRIACOES_CORTE_SESSAO), `--expect-environment` conferido com o ambiente de verdade.
+ * Ids só nos arquivos (novos, 0600); a tela recebe contagens. Os próximos subcomandos (precopy,
+ * freeze, capture, classify, import, seal, activate) chegam com os lotes V4 e V7.
  */
-import { existsSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { DomainError } from '@sistemazero/core/errors'
+import { CreationSubjectAnchoringService } from '../src/application/creations/creation-subject-anchoring.service'
+import {
+  type CreationAnchoringPreview,
+  CreationAnchoringPreviewSchema,
+} from '../src/domain/creations/creation-subject-anchoring'
+import { createHistoryIdentitySourceHttpGateway } from '../src/infrastructure/gateways/history-identity-source-http.gateway'
+import { createLearningEventDeliveryLifecycleHttpGateway } from '../src/infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
 import { readCreationCutInventory } from '../src/infrastructure/persistence/drizzle/creation-cut-inventory'
+import { DrizzleCreationSubjectAnchoringStore } from '../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
+import { DrizzleJourneyHistoryReviewRepository } from '../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import {
   CRIACOES_CORTE_USAGE,
+  type CriacoesCorteCommand,
   CriacoesCorteUsageError,
+  formatCreationAnchoringPreviewSummary,
+  formatCreationAnchoringResultSummary,
   formatCreationCutInventorySummary,
   parseCriacoesCorteArgs,
 } from './lib/criacoes-corte-cli'
@@ -46,6 +64,7 @@ async function main(): Promise<number> {
     console.log(CRIACOES_CORTE_USAGE)
     return 0
   }
+  if (options.command === 'qualify') return qualify(options)
   for (const file of [options.json, options.list])
     if (file && existsSync(file)) {
       console.error(`O arquivo ${file} já existe. Escolha um arquivo novo. Nada foi lido.`)
@@ -69,6 +88,116 @@ async function main(): Promise<number> {
       })
     console.log(formatCreationCutInventorySummary(inventory, options))
     return 0
+  } finally {
+    await connection.close()
+  }
+}
+
+type QualifyCommand = Extract<CriacoesCorteCommand, { command: 'qualify' }>
+
+/** Lote V3: prévia ou aplicação. Erro sem ids nem SQL na tela; o resultado parcial fica no arquivo. */
+async function qualify(options: QualifyCommand): Promise<number> {
+  const output = options.step === 'preview' ? options.previewFile : options.resultFile
+  if (existsSync(output)) {
+    console.error(`O arquivo ${output} já existe. Escolha um arquivo novo. Nada foi feito.`)
+    return 2
+  }
+  let preview: CreationAnchoringPreview | null = null
+  if (options.step === 'apply') {
+    try {
+      preview = CreationAnchoringPreviewSchema.parse(
+        JSON.parse(readFileSync(options.previewFile, 'utf8')),
+      )
+    } catch {
+      console.error('A prévia não pôde ser lida ou não é uma prévia do qualify. Nada foi feito.')
+      return 2
+    }
+    // O resultado é reservado antes de conectar: uma falha ao gravar depois nunca some com ele.
+    try {
+      writePrivate(options.resultFile, { reservado: true })
+    } catch {
+      console.error(`O arquivo ${options.resultFile} não pôde ser criado. Nada foi feito.`)
+      return 2
+    }
+  }
+  const connection = createDbConnection(options.databaseUrl, {
+    max: 1,
+    statementTimeoutMs: 120_000,
+  })
+  const clock = () => new Date()
+  const service = new CreationSubjectAnchoringService({
+    identities: createHistoryIdentitySourceHttpGateway({
+      baseUrl: options.authBaseUrl,
+      internalToken: options.authInternalToken,
+      clock,
+    }),
+    lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
+      baseUrl: options.authBaseUrl,
+      internalToken: options.authInternalToken,
+      clock,
+    }),
+    reviews: new DrizzleJourneyHistoryReviewRepository(connection.db, clock),
+    store: new DrizzleCreationSubjectAnchoringStore(connection.db),
+    clock,
+  })
+  try {
+    if (options.step === 'preview' || !preview) {
+      try {
+        const result = await service.preview(options.actor, {
+          operation: options.operation,
+          environment: options.environment,
+        })
+        writePrivate(output, result)
+        console.log(formatCreationAnchoringPreviewSummary(result, output))
+        return 0
+      } catch (error) {
+        console.error(
+          error instanceof DomainError || error instanceof RangeError
+            ? `Nada foi feito: ${error.message}`
+            : 'Nada foi feito: confira as fontes, a sessão do operador e o banco antes de repetir.',
+        )
+        return 1
+      }
+    }
+    const result = CreationSubjectAnchoringService.emptyResult({
+      operation: options.operation,
+      database: preview.database,
+      previewSha256: CreationSubjectAnchoringService.previewSha256(preview),
+      pauseMs: options.pauseMs,
+      lockTimeoutMs: options.lockTimeoutMs,
+      startedAt: clock().toISOString(),
+    })
+    let code = 0
+    try {
+      await service.apply(options.actor, preview, options, result)
+    } catch (error) {
+      code = 1
+      console.error(
+        error instanceof DomainError || error instanceof RangeError
+          ? `A rodada parou: ${error.message}`
+          : 'A rodada parou por um erro inesperado.',
+      )
+    }
+    let saved = true
+    try {
+      writeFileSync(options.resultFile, `${JSON.stringify(result, null, 2)}\n`, {
+        flag: 'w',
+        mode: 0o600,
+      })
+    } catch {
+      saved = false
+      code = 1
+    }
+    console.log(formatCreationAnchoringResultSummary(result, options.resultFile))
+    if (!saved)
+      console.error(
+        `O resultado não pôde ser gravado em ${options.resultFile}. As contagens acima valem; repetir a mesma prévia com a mesma operação devolve os aplicados como repetidos.`,
+      )
+    else if (code !== 0)
+      console.error(
+        'Repetir a mesma prévia com a mesma operação devolve os aplicados como repetidos e continua o resto.',
+      )
+    return code
   } finally {
     await connection.close()
   }

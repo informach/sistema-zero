@@ -385,7 +385,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const behaviors: Partial<Record<StudioMenuItemId, MenuItemBehavior>> = {}
 
   // Abaixo de `STUDIO_BAR_UNDO_MIN_PX` desfazer e refazer não cabem na barra: moram no "⋯".
-  const undoInMenu = width < STUDIO_BAR_UNDO_MIN_PX
+  // Faísca: o Desfazer fica sempre à vista (a faixa não tem o menu ⋯).
+  const undoInMenu = width < STUDIO_BAR_UNDO_MIN_PX && !config.faisca
   if (undoRedo && undoInMenu) {
     for (const item of undoRedoMenuItems(undoRedo, t)) {
       behaviors[item.id] = {
@@ -604,7 +605,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
         ) : null}
 
         <div className="sz-bar__end">
-          {projectKind !== 'pro' && availableModes.length > 0 ? (
+          {/* Faísca: sem Ponte (só Blocos) e sem Zappy, que a faixa não tem; sem o menu ⋯. */}
+          {projectKind !== 'pro' && availableModes.length > 0 && !config.faisca ? (
             <ModeSegment
               modes={availableModes}
               active={projectMode}
@@ -612,7 +614,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
               iconOnly={iconOnly}
             />
           ) : null}
-          {tutor.config ? (
+          {tutor.config && !config.faisca ? (
             <button
               type="button"
               aria-label={tutor.open ? 'Fechar Zappy' : 'Abrir Zappy'}
@@ -627,7 +629,7 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
             </button>
           ) : null}
           {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
-          {sections.length > 0 ? (
+          {sections.length > 0 && !config.faisca ? (
             <Menu
               trigger={<IconMore size={18} />}
               label={t('topbar.more')}

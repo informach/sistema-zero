@@ -14,6 +14,12 @@ FALA = re.compile(r'\*\*Fala para ElevenLabs:\*\*\s*\n```text\r?\n([\s\S]*?)\r?\
 # distinguida para a contagem de manifestos e para recusar travessão na fala.
 PASTA_PAIS = 'pais'
 AULAS_DAS_CRIANCAS = 72
+# Faixa Faísca da Cena Viva (C7, 07/12/2026): os manifestos saem do gerador como rascunhos
+# importáveis no admin, com o vídeo planejado e sem roteiro de produção, porque a narração fica
+# com a equipe. Fora de CURSOS_POR_PREFIXO pelo mesmo motivo. Quando a equipe escrever o roteiro
+# de uma aula, ele passa a ser conferido aqui como os demais.
+PASTA_FAIXA_FAISCA = 'faixa-faisca'
+RASCUNHOS_DA_FAIXA_FAISCA = 7
 TAGS = set(json.loads((Path(__file__).resolve().parent / 'qa/direcoes-voz.json').read_text(encoding='utf-8')))
 NA_TELA = re.compile(r'^\*\*Na tela:\*\*\s*(.+)$', re.M)
 # Como o EdiAula separa as frases do Na tela e acha a fala que cada uma espera (ESPEC-ROTEIRO, seção 9).
@@ -142,9 +148,16 @@ def audit(path):
 if __name__ == '__main__':
     prefix = sys.argv[1] if len(sys.argv) > 1 else ''
     paths = sorted(p for p in ROOT.glob('*/*/*.manifesto.json') if not prefix or p.name.startswith(prefix))
-    criancas = [p for p in paths if p.parent.parent.name != PASTA_PAIS]
+    faixa = [p for p in paths if p.parent.parent.name == PASTA_FAIXA_FAISCA]
+    criancas = [p for p in paths if p.parent.parent.name not in (PASTA_PAIS, PASTA_FAIXA_FAISCA)]
     if not paths or (not prefix and len(criancas) != AULAS_DAS_CRIANCAS):
         raise SystemExit(f'ERRO: quantidade de manifestos inesperada: {len(criancas)} das crianças ({len(paths)} no total)')
+    if not prefix and len(faixa) != RASCUNHOS_DA_FAIXA_FAISCA:
+        raise SystemExit(f'ERRO: quantidade de manifestos inesperada na faixa Faísca: {len(faixa)}')
+    rascunhos = [p for p in faixa if not p.with_name(p.name.replace('.manifesto.json', '.roteiro.md')).exists()]
+    paths = [p for p in paths if p not in rascunhos]
+    if rascunhos:
+        print(len(rascunhos), 'rascunhos da faixa Faísca sem roteiro (narração com a equipe)')
     all_errors = []
     total = 0
     for path in paths:

@@ -6,6 +6,7 @@ import { ProfileScopedAccessService } from './application/access-check/profile-s
 import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
 import { LearnerRemovalPeerService } from './application/account-removal/learner-removal-peer.service'
 import { CreationCleanupService } from './application/admin/creation-cleanup/creation-cleanup.service'
+import { PreflightUserDataPurgeService } from './application/admin/purge-user-data/preflight-user-data-purge.service'
 import { PurgeUserDataService } from './application/admin/purge-user-data/purge-user-data.service'
 import { AdultJourneyService } from './application/adult-journey/adult-journey.service'
 import { runAdultJourneySeedOnce } from './application/adult-journey/adult-journey-seed-once'
@@ -1496,6 +1497,8 @@ export async function createApplication(env: Env): Promise<Application> {
   // Exclusão de usuário (painel): purga TODOS os dados do aluno em transação.
   const userDataPurgeRepository = new DrizzleUserDataPurgeRepository(db)
   const purgeUserData = new PurgeUserDataService(userDataPurgeRepository)
+  // Virada, lote V3b: a conferência prévia da exclusão (só leitura), pelas funções da purga.
+  const preflightUserDataPurge = new PreflightUserDataPurgeService(userDataPurgeRepository)
   const creationCleanup = new CreationCleanupService(
     new DrizzleCreationCleanupRepository(db, logger),
     clock,
@@ -2210,6 +2213,7 @@ export async function createApplication(env: Env): Promise<Application> {
       challengeAdmin,
       revokeCertificate,
       purgeUserData,
+      preflightUserDataPurge,
       creationCleanup,
       hub,
     },

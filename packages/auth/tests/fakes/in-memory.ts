@@ -177,6 +177,14 @@ export class InMemoryUserRepository implements UserRepository {
     return { profileIds: [...profileIds] }
   }
 
+  async readDeletionEligibility(id: string): Promise<{ profileIds: string[] } | null> {
+    if (!this.byId.get(id)) return null
+    const profileIds = this.deletionPreparations.get(id) ?? [
+      ...(this.profileIdsByAccount.get(id) ?? []),
+    ]
+    return { profileIds: [...profileIds] }
+  }
+
   async findDeletionReceipt(id: string): Promise<{ profileIds: string[] } | null> {
     const profileIds = this.deletionReceipts.get(id)
     return profileIds ? { profileIds: [...profileIds] } : null

@@ -44,6 +44,7 @@ export function BlocksMode(): JSX.Element {
   )
   const projectStoreApi = useProjectStoreApi()
   const studioConfig = useStudioConfig()
+  const faisca = studioConfig.faisca
   const showPreview = useUIStore((s) => s.showPreview) && studioConfig.preview
   // No ESTREITO (abas) o olhinho da Topbar não é renderizado, então `showPreview`
   // ali é só uma preferência velha de desktop. Se ela apagasse a aba, quem
@@ -217,7 +218,10 @@ export function BlocksMode(): JSX.Element {
             ]}
             preview={previewAvailable ? stagePreview : undefined}
             previewRequest={stage.previewRequest}
-            dock={<ClassicDock variant="tab" onRevealBlock={stage.revealBlocks} />}
+            // Faísca: sem a aba Mensagens (a barra de baixo não existe na faixa).
+            dock={
+              faisca ? undefined : <ClassicDock variant="tab" onRevealBlock={stage.revealBlocks} />
+            }
             editorRequest={stage.editorRequest}
             dockRequest={stage.dockRequest}
             onActiveChange={stage.setNarrowTab}

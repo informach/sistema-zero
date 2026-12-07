@@ -1,0 +1,114 @@
+{
+  "formatVersion": 2,
+  "projectTools": ["sz_cv_andar", "sz_cv_pular", "sz_frame_cv_comecar"],
+  "id": "toca-que-eu-pulo-inicio",
+  "name": "Toca que eu pulo",
+  "createdAt": 1796644800000,
+  "updatedAt": 1796644800000,
+  "mode": "blocks",
+  "files": {
+    "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Toca que eu pulo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+    "style.css": "",
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 2);\n          eu.pular();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+  },
+  "extraFiles": [],
+  "assets": [],
+  "ir": {
+    "version": 2,
+    "html": [],
+    "css": [],
+    "behavior": {
+      "start": [
+        {
+          "type": "cv:scene",
+          "stage": {
+            "palco": "2d",
+            "inicio": "pronta:praia",
+            "elenco": [
+              {
+                "quem": "pronta:gato",
+                "coluna": 1,
+                "linha": 2
+              }
+            ]
+          },
+          "scripts": [
+            {
+              "quando": "comecar",
+              "quem": "pronta:gato",
+              "com": [],
+              "body": [
+                {
+                  "type": "cv:command",
+                  "method": "andar",
+                  "args": ["direita", "2"]
+                },
+                {
+                  "type": "cv:command",
+                  "method": "pular",
+                  "args": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "loops": []
+    },
+    "extensions": [
+      {
+        "extensionId": "cena-viva"
+      }
+    ]
+  },
+  "blocksState": {
+    "szCenaViva": {
+      "palco": "2d",
+      "inicio": "pronta:praia",
+      "casas": [
+        {
+          "quem": "pronta:gato",
+          "coluna": 1,
+          "linha": 2
+        }
+      ]
+    },
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "sz_frame_cv_comecar",
+          "fields": {
+            "QUEM": "pronta:gato"
+          },
+          "next": {
+            "block": {
+              "type": "sz_cv_andar",
+              "fields": {
+                "SETA": "direita",
+                "CASAS": "2"
+              },
+              "next": {
+                "block": {
+                  "type": "sz_cv_pular",
+                  "fields": {}
+                }
+              }
+            }
+          },
+          "x": 32,
+          "y": 32
+        }
+      ]
+    },
+    "szBehaviorAreasVersion": 7
+  },
+  "installedExtensions": [
+    {
+      "id": "cena-viva",
+      "version": "0.1.0",
+      "installedAt": 1796644800000
+    }
+  ]
+}

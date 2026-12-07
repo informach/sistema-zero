@@ -2139,7 +2139,11 @@ Dockerfile: valida e só então importa o `server.js` standalone).
   Edição com `version` (concorrência otimista → 409 se defasada). Guards de papel/status são do `auth`
   (o client só faz gating de UX por `currentUser.role`).
   **Exclusão EM CASCATA (endurecida em 19/08/2026):** `DELETE /api/admin/users/:id` →
-  `server/users.ts deleteUser` ORQUESTRA: `POST /auth/admin/users/:id/deletion/prepare` bloqueia a
+  `server/users.ts deleteUser` ORQUESTRA: (virada, lote V3b) primeiro duas conferências só de
+  leitura, `GET /auth/admin/users/:id/deletion/eligibility` (a recusa, o `completed` e os perfis que
+  o prepare daria) e `GET /members/admin/users/:id/data/deletion-preflight?profileIds=` com esses
+  perfis; qualquer recusa volta intacta e nada é bloqueado nem apagado (`server/user-deletion.ts`,
+  teste `tests/user-deletion.test.ts`) → `POST /auth/admin/users/:id/deletion/prepare` bloqueia a
   conta e devolve **todos** os perfis, inclusive arquivados → varre no R2 UGC
   `creations/<conta|perfil>/…`
   → `DELETE /members/admin/users/:id/data?profileIds=` → `DELETE /hub/admin/users/:id/data?profileIds=`

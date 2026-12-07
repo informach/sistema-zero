@@ -85,6 +85,26 @@ interface UIStore {
    * cada byte aqui entra no pacote de abertura do modo Blocos, que tem teto.
    */
   investigating: boolean
+  /**
+   * Pedidos do palco da Cena Viva ao editor de blocos (a casa de um personagem, o escolhido, a cena
+   * do começo; `official-extensions/cena-viva/stageRequests.ts`), já conferidos pela prévia, em
+   * fila e com o projeto de cada um. O editor CONSOME a fila: aplica só os do projeto aberto, com
+   * os blocos carregados, e a esvazia. Escrito com `setState` pela prévia, como as chaves acima.
+   */
+  cenaStageRequests: readonly { projectId: string; request: unknown }[]
+  /** O editor de blocos está aberto para receber os pedidos do palco (sem ele, nada é guardado). */
+  cenaStageEditorOpen: boolean
+  /**
+   * Alguém de fora pediu para trazer arte de uma biblioteca (o + do palco da Cena Viva: o Pinta
+   * no palco 2D, o Molda no 3D): a janela dos materiais abre o diálogo dela e limpa o pedido.
+   * Escrito com `setState`.
+   */
+  libraryImportPending: 'pinta' | 'molda' | null
+  /**
+   * O gravador das falas da Cena Viva aberto pelo bloco "falar" (só com a autorização dos
+   * responsáveis): `onSaved` recebe o nome do som guardado. Escrito com `setState`.
+   */
+  speechRecorder: { onSaved: (name: string) => void } | null
   // O Console deriva do modo enquanto `null` (Blocos/Ponte oculto, Código
   // visível). A primeira ação manual grava um boolean que prevalece em qualquer
   // modo/projeto nesta instância. Terminal/IA continuam booleanos porque só
@@ -126,6 +146,10 @@ export function createUIStore(): StoreApi<UIStore> {
     setClassicDock: (classicDock) => set({ classicDock }),
     measuring: false,
     investigating: false,
+    cenaStageRequests: [],
+    cenaStageEditorOpen: false,
+    libraryImportPending: null,
+    speechRecorder: null,
     consoleVisibilityOverride: null,
     setConsoleVisibilityOverride: (consoleVisibilityOverride) => set({ consoleVisibilityOverride }),
     showTerminal: true,

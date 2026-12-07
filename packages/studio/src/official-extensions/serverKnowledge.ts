@@ -1,3 +1,4 @@
+import { cenaVivaPromptContext } from './cena-viva/ai'
 import { gameTwoDPromptSummary } from './game-2d/aiSummary'
 import { gameKitPromptSummary } from './game-2d-advanced/aiSummary'
 import { gameThreeDPromptSummary } from './game-3d/aiSummary'
@@ -40,6 +41,11 @@ const documents: readonly ServerMechanicDocument[] = [
     extension: 'jogo-de-treino',
     title: 'Manual oficial — Jogo de Treino',
     content: trainingGamePromptContext,
+  },
+  {
+    extension: 'cena-viva',
+    title: 'Manual oficial — Cena Viva',
+    content: cenaVivaPromptContext,
   },
 ]
 
