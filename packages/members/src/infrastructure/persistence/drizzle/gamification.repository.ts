@@ -89,7 +89,6 @@ import {
   shownInRanking,
 } from './general-gamification-access.sql'
 import { institutionalProfileOriginOn } from './institutional-subject-origin'
-import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import { lockLearningOwner } from './learning-owner-lock'
 import { withLearningStorageWrite } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
@@ -236,10 +235,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       const requestedMarcoIds = input.events
         .filter((e) => e.sourceType === 'course_complete' || e.sourceType === 'course_showcased')
         .map((e) => e.sourceId)
-      const tierByCourseId = new Map<
-        string,
-        { level: CourseLevel; track: CourseTrack; careerSlot: number | null }
-      >()
+      const tierByCourseId = new Map<string, { level: CourseLevel; track: CourseTrack }>()
       // Curso AO VIVO nunca gera marco da Jornada (14/10/2026): `course_complete` e
       // `course_showcased` de um curso `live` são descartados AQUI, numa régua só para todos os
       // caminhos (conclusão de aula, certificado e o webhook do Mural). O curso ao vivo concluído
@@ -252,7 +248,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
             id: courses.id,
             level: courses.level,
             track: courses.track,
-            careerSlot: courses.careerSlot,
             modality: courses.modality,
           })
           .from(courses)
@@ -262,11 +257,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
             liveCourseIds.add(r.id)
             continue
           }
-          tierByCourseId.set(r.id, {
-            level: r.level,
-            track: r.track,
-            careerSlot: r.careerSlot,
-          })
+          tierByCourseId.set(r.id, { level: r.level, track: r.track })
         }
       }
       await beforeSql()
@@ -301,17 +292,8 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         ]),
       ]
 
-      // Account/owner and gamification locks are already held before every read above.
-      // Add the shared Kids policy only for recorded-course milestones; ordinary XP,
-      // Adult and filtered live milestones remain independent of Kids policy.
-      await beforeSql()
-      const reconcileKidsJourney =
-        input.audience === 'kids' && courseMarcoIds.length > 0
-          ? await beginLockedKidsJourneyMilestone(tx, {
-              userId: input.userId,
-              accountId: input.accountId,
-            })
-          : null
+      // Trilhas por faixa (T7b): o marco do curso não mexe mais na Jornada (nem o posto, nem as
+      // capacidades, nem os cursos liberados por ela); a Jornada fica como histórico.
 
       // Ledger idempotente: só os eventos realmente NOVOS voltam do RETURNING.
       await beforeSql()
@@ -329,7 +311,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
                   amount: e.amount,
                   sourceLevel: tierByCourseId.get(e.sourceId)?.level ?? null,
                   sourceTrack: tierByCourseId.get(e.sourceId)?.track ?? null,
-                  sourceCareerSlot: tierByCourseId.get(e.sourceId)?.careerSlot ?? null,
                   createdAt: input.now,
                 })),
               )
@@ -350,13 +331,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         const grants = await eligibleStudioGrants(tx, input.userId, input.audience, curriculumIds)
         await beforeSql()
         await new DrizzleStudioUnlockRepository(tx).saveGrants(input.userId, input.audience, grants)
-      }
-
-      // Same TX and shared version as the milestone, including a deduplicated replay.
-      // Live milestones were filtered above and must not create Kids journey concessions.
-      if (reconcileKidsJourney && courseMarcoIds.length > 0) {
-        await beforeSql()
-        await reconcileKidsJourney()
       }
 
       // Todas as badges são DERIVADAS do estado (ledger/streak) — sem candidatas

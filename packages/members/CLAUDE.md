@@ -7,6 +7,12 @@
   conferências de trava em `check-access.service.ts` (Kids, adulto e Jornada compartilhada) e em
   `learner-legacy-recorded-access.service.ts`. O acesso segue a matrícula, a chave-mestra, a compra e
   a licença de sempre; o `courseState` ainda é lido para o currículo (`curriculum`) até o T8.
+- **T7b:** o marco do curso (`gamification.repository.ts`) não chama mais
+  `beginLockedKidsJourneyMilestone`: o posto, as capacidades e os cursos da Jornada
+  (`creator_journey_course_grants`) não mudam mais com o XP, e `xp_events.source_career_slot` deixa
+  de ser gravado (o nível e o eixo continuam). A Jornada fica como histórico. ⚠️ As Maestrias
+  (`mastery.repository.ts`) ainda reconciliam a Jornada: saem com as telas delas no U1. As rotas de
+  admin da Jornada saem no U4; o posto no `/gamification/me` sai no T8.
 - ⚠️ `careerLock` continua nas vistas (`CatalogCourseView`, `MyCourseView`, sempre `{ locked: false
   }`), OBSOLETO: as telas do Kids e do Família ainda o leem; elas param nos lotes U1/U2 e o campo sai
   no lote final. Os filtros por `careerLock` nas missões e na busca do Zappy saíram.

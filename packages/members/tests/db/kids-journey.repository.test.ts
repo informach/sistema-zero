@@ -275,23 +275,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     } while (Date.now() < deadline)
     throw new Error('Expected the repository operation to wait on the held advisory lock')
   }
-  async function waitForPolicyPublication() {
-    const deadline = Date.now() + 2000
-    do {
-      const [state] = await conn.sql`select exists(
-        select 1 from pg_locks l join pg_stat_activity a on a.pid=l.pid
-        where l.locktype='advisory' and not l.granted and l.mode='ExclusiveLock'
-          and l.database=(select oid from pg_database where datname=current_database())
-          and l.classid=((hashtextextended('kids-journey-policy',0)>>32)&4294967295)::oid
-          and l.objid=(hashtextextended('kids-journey-policy',0)&4294967295)::oid
-          and a.query like '%pg_advisory_xact_lock(%kids-journey-policy%'
-      ) as blocked`
-      if (state?.blocked) return
-      await Bun.sleep(5)
-    } while (Date.now() < deadline)
-    throw new Error('The policy publication did not reach its exact exclusive advisory lock.')
-  }
-
   test('lifetime: freeze captures owner A before awaits even when the caller changes it to B', async () => {
     const first = owner(),
       second = owner()
@@ -1285,55 +1268,21 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     })
   }
 
-  test('award hook: a milestone after baseline ready freezes the outgoing rank/apps before publication', async () => {
-    const { ids, restrictive } = await milestonePolicy()
-    const subject = owner()
-    await profile(subject)
-    const ready = await baseline(await prepare(2, restrictive))
-    expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned.level).toBe(
-      'noob',
-    )
-    const award = await awardMilestone(subject, ids[0]!)
-    expect(award.newEvents).toHaveLength(1)
-    const earned = (await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned
-    expect(earned.level).toBe('coder')
-    expect(earned.capabilities).toEqual(['studio', 'pinta'])
-    expect((await publish(ready))!.version).toBe(3)
-    expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned).toEqual(
-      earned,
-    )
-  })
-
-  test('award hook: a deduplicated historical milestone replay still reconciles earned without duplicating XP', async () => {
+  test('trilhas por faixa (T7b): o marco do curso grava o XP e não mexe mais na Jornada', async () => {
     const { ids } = await milestonePolicy()
     const subject = owner()
     await profile(subject)
-    await conn.sql`insert into members.xp_events(id,user_id,audience,source_type,source_id,amount,source_level,source_track,created_at)
-      values (${randomUUID()},${subject.userId},'kids','course_complete',${ids[0]!},0,'primeiros-passos','2d',now())`
+    expect((await awardMilestone(subject, ids[0]!)).newEvents).toHaveLength(1)
+    // O posto ganho fica como estava (histórico) e nenhum curso é concedido pela Jornada.
     expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned.level).toBe(
       'noob',
     )
-    expect((await awardMilestone(subject, ids[0]!)).newEvents).toHaveLength(0)
-    const snapshot = await repo.readSnapshot([subject])
-    expect(snapshot.profiles.get(subject.userId)!.earned.level).toBe('coder')
-    const [events] =
-      await conn.sql`select count(*)::int as count from members.xp_events where user_id=${subject.userId}`
-    expect(events!.count).toBe(1)
-  })
-
-  test('award hook: an owner conflict rolls back its newly inserted milestone and every concession', async () => {
-    const { ids } = await milestonePolicy()
-    const subject = owner()
-    await profile(subject)
-    const wrongAccount = randomUUID()
-    await conn.sql`update members.kids_journey_earned set account_id=${wrongAccount} where user_id=${subject.userId}`
-    await refusal(() => awardMilestone(subject, ids[0]!))
-    const [events] =
-      await conn.sql`select count(*)::int as count from members.xp_events where user_id=${subject.userId}`
-    expect(events!.count).toBe(0)
-    const [earned] =
-      await conn.sql`select level,account_id from members.kids_journey_earned where user_id=${subject.userId}`
-    expect(earned).toEqual({ level: 'noob', account_id: wrongAccount })
+    const [grants] =
+      await conn.sql`select count(*)::int as count from members.creator_journey_course_grants where user_id=${subject.userId}`
+    expect(grants!.count).toBe(0)
+    const [event] =
+      await conn.sql`select source_career_slot from members.xp_events where user_id=${subject.userId}`
+    expect(event!.source_career_slot).toBeNull()
   })
 
   test('award hook: publication winning before the account lock evaluates the milestone under the new policy', async () => {
@@ -1357,80 +1306,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     const earned = (await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned
     expect(earned.level).toBe('noob')
     expect(earned.capabilities).toEqual([])
-  })
-
-  test('award hook: an in-flight milestone commits ledger and earned before a waiting publication', async () => {
-    const { ids, restrictive } = await milestonePolicy()
-    const subject = owner()
-    await profile(subject)
-    const ready = await baseline(await prepare(2, restrictive))
-    let acquired!: () => void, failed!: (error: unknown) => void, release!: () => void
-    const held = new Promise<void>((resolve, reject) => {
-      acquired = resolve
-      failed = reject
-    })
-    const released = new Promise<void>((resolve) => {
-      release = resolve
-    })
-    const holder = conn.sql.begin(async (tx) => {
-      await tx`select user_id from members.kids_journey_earned where user_id=${subject.userId} for update`
-      acquired()
-      await released
-    })
-    void holder.catch(failed)
-    let award: ReturnType<typeof awardMilestone> | undefined
-    let publication: ReturnType<typeof publish> | undefined
-    try {
-      await held
-      award = awardMilestone(subject, ids[0]!)
-      void award.catch(() => {})
-      const deadline = Date.now() + 2_000
-      let earnedBlocked = false
-      do {
-        const [state] =
-          await conn.sql`select exists(select 1 from pg_stat_activity where datname=current_database() and wait_event_type='Lock' and ltrim(query) ilike 'insert into %' and query ilike '%kids_journey_earned%') as blocked`
-        if (state!.blocked) {
-          earnedBlocked = true
-          break
-        }
-      } while (Date.now() < deadline)
-      if (!earnedBlocked) throw new Error('Award did not reach the held earned write')
-      const [uncommitted] =
-        await conn.sql`select count(*)::int as count from members.xp_events where user_id=${subject.userId}`
-      expect(uncommitted!.count).toBe(0)
-      publication = publish(ready).catch(async (error: unknown) => {
-        if (error instanceof KidsJourneyCatalogBusyError) {
-          // Only this owned fixture database; preserve evidence instead of guessing why NOWAIT refused.
-          const locks =
-            await conn.sql`select a.pid,a.backend_type,l.mode,l.granted,l.relation::regclass::text as relation,
-            pg_blocking_pids(a.pid) as blockers,left(a.query,256) as query
-            from pg_locks l join pg_stat_activity a on a.pid=l.pid
-            where l.database=(select oid from pg_database where datname=current_database())
-              and l.relation in ('members.courses'::regclass,'members.lessons'::regclass,'members.lesson_blocks'::regclass)`
-          const maintenance =
-            await conn.sql`select relname,last_autovacuum,last_autoanalyze from pg_stat_all_tables
-            where schemaname='members' and relname in ('courses','lessons','lesson_blocks')`
-          console.warn('[kids-policy-catalog-busy-fixture]', JSON.stringify({ locks, maintenance }))
-        }
-        throw error
-      })
-      void publication.catch(() => {})
-      await waitForPolicyPublication()
-      release()
-      await holder
-      expect((await award).newEvents).toHaveLength(1)
-      expect((await publication)!.version).toBe(3)
-      expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned.level).toBe(
-        'coder',
-      )
-    } finally {
-      release()
-      await Promise.allSettled([
-        holder,
-        ...(award ? [award] : []),
-        ...(publication ? [publication] : []),
-      ])
-    }
   })
 
   test('award hook: Adult and filtered live course milestones do not require or recreate Kids policy', async () => {

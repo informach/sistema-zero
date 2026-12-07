@@ -167,3 +167,9 @@ fast-forward, sem push.
   misturam) e o curso para pais conta pelas aulas; desafio só da faixa seguinte; a cobertura separa
   Educação Infantil de Ensino Fundamental.
 
+### T7b · Members: a premiação não mexe mais na Jornada (07/12)
+- Concluir ou mostrar um curso dá o XP de sempre, mas não muda mais o posto, as capacidades nem os
+  cursos liberados pela Jornada; a posição na Jornada deixa de ser gravada no evento.
+- **Decisão (ordem):** as Maestrias saem com as telas delas (U1), as rotas de admin da Jornada com o
+  admin novo (U4) e o posto do `/gamification/me` com o contrato das ferramentas (T8).
+
