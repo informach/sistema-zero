@@ -1,9 +1,5 @@
-import {
-  AGE_BANDS,
-  type AgeBand,
-  type AgeBandsCatalog,
-  nextAgeBand,
-} from '@sistemazero/core/age-bands'
+import { AGE_BANDS, type AgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
+import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { bandColor, bandName } from '@/lib/band-tracks'
 

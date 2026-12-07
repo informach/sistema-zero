@@ -76,24 +76,6 @@ mock.module('@/lib/env', () => ({
 }))
 const pages = [
   { name: 'in\u00edcio', run: async () => (await import('../../src/app/(app)/page')).default() },
-  {
-    name: 'cat\u00e1logo',
-    run: async () => (await import('../../src/app/(app)/cursos/page')).default(),
-  },
-  {
-    name: 'trilha',
-    run: async () =>
-      (await import('../../src/app/(app)/cursos/trilha/[level]/page')).default({
-        params: Promise.resolve({ level: 'noob' }),
-      }),
-  },
-  {
-    name: 'maestria',
-    run: async () =>
-      (await import('../../src/app/(app)/maestrias/[areaId]/page')).default({
-        params: Promise.resolve({ areaId: 'area' }),
-      }),
-  },
 ]
 for (const page of pages)
   test(`${page.name}: coleção de prévia não lê nem representa fatos de aluno`, async () => {

@@ -1,6 +1,7 @@
 'use client'
 
-import type { AgeBand, AgeBandsCatalog } from '@sistemazero/core/age-bands'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Sparkles } from 'lucide-react'
 import Link from 'next/link'

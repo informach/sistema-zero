@@ -1,10 +1,7 @@
 'use client'
 
-import type {
-  AgeBandsCatalog,
-  BandCelebrationView,
-  TrackRewardView,
-} from '@sistemazero/core/age-bands'
+import type { BandCelebrationView, TrackRewardView } from '@sistemazero/core/age-bands'
+import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'

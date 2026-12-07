@@ -1,10 +1,7 @@
 'use client'
 
-import type {
-  AgeBandsCatalog,
-  BandCelebrationView,
-  TrackRewardView,
-} from '@sistemazero/core/age-bands'
+import type { BandCelebrationView, TrackRewardView } from '@sistemazero/core/age-bands'
+import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { badgeInfo } from '@sistemazero/member-shell/lib/badge-info'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
