@@ -8,7 +8,6 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDasVisitas } from '../../src/application/servico-das-visitas'
@@ -49,7 +48,6 @@ function montar() {
       new DesafiosEmMemoria(),
       null,
       new LeiturasDosMembros(null),
-      new ConferenciaDoMapa(null, logger),
       () => AGORA,
     ),
     desafios: desafiosDesligados(politica),

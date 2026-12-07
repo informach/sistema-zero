@@ -7,6 +7,9 @@
   em TODO editor. Antes a curadoria morava no contexto do editor, que o cenário grande
   (`TilemapEditor regional`, `RegionalSetEditor`) e o mapa projetado não montam: lá ela chegava
   vazia e todas as ferramentas apareciam. `useToolCuration()` lê só o contexto novo.
+- O Pinta essencial da faixa etária usa `PINTA_TOOL_PRESETS.essencialDaFaixa` (o essencial das aulas
+  mais o nível "Começar" do mapa: `select`, `pan` e os objetos básicos). ⚠️ Nunca aplique o preset
+  `essencial` ao Pinta livre inteiro: a camada de objetos do mapa ficaria sem caixa.
 
 ## LG05 — oficina única, autoria 9 (27/11/2026)
 

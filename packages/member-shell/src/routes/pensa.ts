@@ -146,7 +146,7 @@ export function createPensaRoutes({
     )
       return error(
         403,
-        'O Pensa será liberado após a formação avançada.',
+        'O Pensa não está liberado para a faixa Realizador agora.',
         'ADULT_CAPABILITY_REQUIRED',
       )
     const { path = [] } = await route.params

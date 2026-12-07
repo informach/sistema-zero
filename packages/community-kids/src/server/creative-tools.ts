@@ -7,7 +7,7 @@ import {
   creativeToolState,
 } from '@sistemazero/core/creator-tools'
 import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
-import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
+import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { cache } from 'react'
 import {
   checkCreativeToolsAccessReadonly,
@@ -15,6 +15,7 @@ import {
   getStudioUnlocksReadonly,
   listMyCourses,
 } from './members'
+import { getSession } from './session'
 import { studioGate } from './studio-gate'
 
 export interface KidsCreativeTool {
@@ -33,12 +34,13 @@ export interface KidsCreativeTool {
  * e do Arquipélago. `journey` segue só para as telas de currículo da Jornada até o lote U1.
  */
 export const getCreativeTools = cache(async () => {
-  const [access, gamification] = await Promise.all([
+  const [access, gamification, session] = await Promise.all([
     checkCreativeToolsAccessReadonly().catch(() => null),
     getGamificationReadonly({ withRanking: true }).catch(() => null),
+    getSession(),
   ])
   const body = gamification?.status === 200 ? gamification.body : null
-  const learner = learnerTools(body)
+  const learner = learnerToolsForSession(body, session)
   const journey = kidsJourneyAccess(body)
   const toolIds: CreativeTool[] = ['estudio-completo', 'pinta', 'pensa', 'molda']
   const tools: KidsCreativeTool[] = toolIds.map((tool) => {
@@ -56,7 +58,8 @@ export const getCreativeTools = cache(async () => {
     studio.studioCurriculum =
       gate.kind === 'open' ? 'ready' : gate.kind === 'unavailable' ? 'unavailable' : 'empty'
   }
-  return { learner, journey, tools }
+  // `gamification`: as chaves dos pais e a regra da escola (E6) para quem abre o Estúdio daqui.
+  return { learner, journey, tools, gamification: body }
 })
 
 /** Creation hub retains globally earned tools and existing works even while curriculum is pending. */

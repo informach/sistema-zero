@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import {
+  POSICOES_DA_JORNADA,
   VERSAO_CONTRATO_PLATAFORMA,
   VERSOES_COMPATIVEIS_DA_PLATAFORMA,
 } from '@sistemazero/arquipelago-contracts'
@@ -8,6 +9,7 @@ import {
   caminhoDoJogo,
   criarPlataformaDoArquipelago,
   lerFerramentasMolda,
+  lerFerramentasPinta,
   pertenceAoPerfil,
   soDoKids,
 } from '../src/components/arquipelago-host'
@@ -241,36 +243,27 @@ describe('a porta da plataforma para o jogo', () => {
       access: { allow: ['basico'] },
     })
   })
-  test('a jornada vira a posição do posto (sem leitura, Faísca)', async () => {
-    servir({
-      'GET /api/members/gamification/me': { status: 200, body: { level: { slug: 'explorer' } } },
+  test('a caixa do Pinta que o app manda (o Pinta essencial da faixa)', () => {
+    expect(lerFerramentasPinta(undefined)).toEqual({ ok: true, allowTools: null })
+    expect(lerFerramentasPinta(null)).toEqual({ ok: true, allowTools: null })
+    expect(lerFerramentasPinta(['pencil', 'eraser'])).toEqual({
+      ok: true,
+      allowTools: ['pencil', 'eraser'],
     })
-    expect(await plataforma().lerJornada()).toEqual({ posicao: 4 })
-    servir({})
-    expect(await plataforma().lerJornada()).toEqual({ posicao: 1 })
+    expect(lerFerramentasPinta(['pencil', 1])).toEqual({ ok: false })
+    expect(lerFerramentasPinta('pencil')).toEqual({ ok: false })
   })
 
-  test('o adulto usa a etapa da sua própria jornada', async () => {
-    servir({
-      'GET /api/members/gamification/me': {
-        status: 200,
-        body: {
-          journey: {
-            configured: true,
-            stages: [
-              { id: 'um', title: 'Um', completed: true },
-              { id: 'dois', title: 'Dois', completed: false },
-            ],
-          },
-        },
-      },
-    })
+  test('tudo aberto (T9): a posição é a máxima nos dois públicos, sem ler a Jornada', async () => {
+    const pedidos = servir({})
+    expect(await plataforma().lerJornada()).toEqual({ posicao: POSICOES_DA_JORNADA })
     const adulto = criarPlataformaDoArquipelago({
       publico: 'adulto',
       perfil: { id: 'a1', primeiroNome: 'Lia' },
       voltarPara: '/',
     })
-    expect(await adulto.lerJornada()).toEqual({ posicao: 2 })
+    expect(await adulto.lerJornada()).toEqual({ posicao: POSICOES_DA_JORNADA })
+    expect(pedidos).toEqual([])
   })
 
   test('avatar e quarto pelas mesmas rotas das telas da plataforma', async () => {

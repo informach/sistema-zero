@@ -1971,11 +1971,7 @@ export async function createApplication(env: Env): Promise<Application> {
       token: env.ARQUIPELAGO_COINS_TOKEN,
     },
     arquipelagoInternal: {
-      kidsJourney: kidsJourneyQuery,
-      adultJourney,
       leituras: new ArquipelagoReadsService({
-        kidsJourney: kidsJourneyQuery,
-        adultJourney,
         unlocks: getStudioUnlocks,
         courses,
       }),

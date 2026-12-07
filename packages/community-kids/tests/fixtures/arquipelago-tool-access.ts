@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'bun:test'
 import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
-import { kidsTools } from '../learner-tools-fixtures'
+import { PINTA_TOOL_PRESETS } from '@sistemazero/pinta/assets'
+import { kidsTools, kidsToolsInBand } from '../learner-tools-fixtures'
 
 let perfil = true
 let suporte = false
@@ -61,11 +62,19 @@ test('respeita as ferramentas da faixa, o produto, a paleta e a indisponibilidad
     { id: 'molda', state: 'band-locked' },
     { id: 'estudio-completo', state: 'available', studioCurriculum: 'empty' },
   ]
+  // Sem a leitura das ferramentas, o Pinta do jogo não abre completo por engano.
+  expect((await requisitar('pinta')).status).toBe(503)
+  // A Faísca recebe o Pinta essencial da faixa; o Construtor, a caixa inteira (`null`).
+  learner = kidsToolsInBand('faisca')
   expect(await (await requisitar('pinta')).json()).toEqual({
     situacao: 'disponivel',
     viewerId: 'crianca',
     studioAvailable: false,
+    pintaAllowTools: [...PINTA_TOOL_PRESETS.essencialDaFaixa],
   })
+  learner = kidsToolsInBand('construtor')
+  expect(await (await requisitar('pinta')).json()).toMatchObject({ pintaAllowTools: null })
+  learner = null
   expect(await (await requisitar('molda')).json()).toEqual({ situacao: 'bloqueada' })
   tools[1]!.state = 'available'
   expect((await requisitar('molda')).status).toBe(503)

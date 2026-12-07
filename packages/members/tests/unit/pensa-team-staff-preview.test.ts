@@ -17,10 +17,19 @@ const kidAccount = randomUUID()
 const kidProfile = randomUUID()
 const projectId = randomUUID()
 
-function fixture(opts: { programmer: string; artists?: string[]; owner?: string }) {
+function fixture(opts: {
+  programmer: string
+  artists?: string[]
+  owner?: string
+  audience?: 'kids' | 'adult'
+}) {
   const calls: Array<{ profileId: string; accountId: string; privileged: boolean }> = []
   const state = {
-    project: { audience: 'kids', userId: opts.owner ?? staffProfile, accountId: staffAccount },
+    project: {
+      audience: opts.audience ?? 'kids',
+      userId: opts.owner ?? staffProfile,
+      accountId: staffAccount,
+    },
     members: [{ profileId: kidProfile, accountId: kidAccount }],
     team: { programmerProfileId: opts.programmer, artistProfileIds: opts.artists ?? [] },
   }
@@ -63,6 +72,8 @@ function fixture(opts: { programmer: string; artists?: string[]; owner?: string 
     studioUnlocks: { execute: async () => ({ blocks: [] }) },
     creations: { list: async () => [], get: async () => null },
     creationDownload: { execute: async () => null },
+    adultCreations: { list: async () => [], get: async () => null },
+    adultCreationDownload: { execute: async () => null },
     authGateway: null,
     avatars: { execute: async () => ({}) },
   }
@@ -122,4 +133,13 @@ test('the staff account itself (no profile) keeps the preview without any vouch'
   )
   expect(facts.code.kidsPreview?.kind).toBe('staff-preview')
   expect(f.calls).toEqual([{ profileId: staffAccount, accountId: staffAccount, privileged: true }])
+})
+
+test('Trilhas por faixa (T8): a equipe na própria conta adulta tem todas as ferramentas no Pensa', async () => {
+  const f = fixture({ programmer: staffAccount, owner: staffAccount, audience: 'adult' })
+  const staff = { profileId: staffAccount, accountId: staffAccount, privileged: true }
+  expect((await f.repository.context(staff, projectId)).code.tools.catalog).toBe('all')
+  // Um adulto que não é da equipe fica com o Realizador (o catálogo conquistado).
+  const customer = { ...staff, privileged: false }
+  expect((await f.repository.context(customer, projectId)).code.tools.catalog).toBe('earned')
 })

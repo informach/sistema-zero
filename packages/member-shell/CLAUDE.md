@@ -1,6 +1,11 @@
 # CLAUDE.md — @sistemazero/member-shell
 
 
+## O host do Arquipélago sem a Jornada (07/12/2026, trilhas por faixa, lote T9)
+
+- `lerJornada` do `components/arquipelago-host.tsx` devolve a posição máxima
+  (`POSICOES_DA_JORNADA`) sem ler nada: o jogo é só da equipe e vê tudo aberto.
+
 ## As ferramentas de criação pela faixa etária (07/12/2026, trilhas por faixa, lote T8b)
 
 - **Fonte única no shell:** `lib/learner-tools.ts`. `learnerTools(body)` lê o `tools` do

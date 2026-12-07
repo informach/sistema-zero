@@ -1,5 +1,8 @@
 import type { ArquipelagoStudioConfig } from '@sistemazero/member-shell/lib/arquipelago-studio'
-import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
+import {
+  moldaToolAccessFromTools,
+  pintaAllowToolsFromTools,
+} from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
 import { NextResponse } from 'next/server'
@@ -26,7 +29,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
       { situacao: 'disponivel', viewerId: session.id },
       { headers: { 'cache-control': 'private, no-store' } },
     )
-  const { tools, learner } = await getCreativeTools()
+  const { tools, learner, gamification } = await getCreativeTools()
   const tool = tools.find((item) => item.id === id)
   if (
     !tool ||
@@ -36,7 +39,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
     return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
   const disponivel =
     tool.state === 'available' && (id !== 'estudio-completo' || tool.studioCurriculum === 'ready')
-  if (id === 'molda' && disponivel && !learner)
+  if ((id === 'molda' || id === 'pinta') && disponivel && !learner)
     return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
   let studioConfig: ArquipelagoStudioConfig | null = null
   if (id === 'estudio-completo' && disponivel) {
@@ -45,7 +48,8 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
     const gate = studioGate(learner, unlocks)
     if (gate.kind !== 'open')
       return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
-    const services = await prepareStudioServices()(session, learner)
+    // A chave dos pais e a regra da escola (E6) também valem para o Zappy do Estúdio do jogo.
+    const services = await prepareStudioServices()(session, learner, gamification)
     studioConfig = {
       viewerId: session.id,
       tier: gate.tier,
@@ -75,6 +79,10 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
         : {}),
       ...(id === 'molda' && disponivel && learner
         ? { toolAccess: moldaToolAccessFromTools(learner) ?? null }
+        : {}),
+      // O Pinta essencial da faixa também no Pinta do jogo (a mesma régua da página /pinta).
+      ...(id === 'pinta' && disponivel && learner
+        ? { pintaAllowTools: pintaAllowToolsFromTools(learner) ?? null }
         : {}),
       ...(studioConfig ? { studioConfig } : {}),
     },

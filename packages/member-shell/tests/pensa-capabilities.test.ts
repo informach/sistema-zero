@@ -12,6 +12,7 @@ import {
 
 mock.module('server-only', () => ({}))
 const { loadPensaContext } = await import('../src/server/pensa/context')
+const { PensaUnavailable } = await import('../src/server/pensa/errors')
 
 test('current capabilities use earned blocks and never borrow the observer staff privilege', async () => {
   const context = pensaContext()
@@ -187,13 +188,13 @@ test('the staff role never widens the catalog: only the tools Members sent decid
     '',
   )
   expect(staff.capabilities.participants[0]).toMatchObject({ studio: false, blockIds: [] })
-  // The whole catalog does not open ownership Members did not release.
+  // The whole catalog does not open ownership Members did not release (a vouched staff profile).
   facts.code.tools = staffToolsFixture()
   facts.code.access = { studio: false, pinta: false, molda: false }
   const notOwned = await loadPensaContext(
     members,
-    PENSA_USER,
-    PENSA_ACTOR,
+    { ...PENSA_USER, role: 'admin' },
+    { ...PENSA_ACTOR, privileged: true },
     context.view.project.id,
     '',
   )
@@ -336,6 +337,35 @@ test('a support session in a staff profile never vouches, so it keeps the real l
     expect(actual.capabilities.participants[0]?.blockIds).toEqual([...real.code.blocks].sort())
   }
   expect(sent).toEqual([undefined, undefined, undefined])
+})
+
+test('defense in depth: the team tools arriving outside a vouched staff session are refused', async () => {
+  const context = pensaContext()
+  const members = pensaContextMembers(context)
+  const preview = staffPreviewFacts(await previewFactsSource(context))
+  // A Members that (wrongly) answers the team tools to anyone.
+  members.pensaTeamCapabilities = async () => ({ status: 200, body: preview })
+  const actor = { ...PENSA_ACTOR, privileged: true }
+  const support = {
+    ...PENSA_USER,
+    role: 'staff',
+    kids: undefined,
+    act: { sub: pensaId(95), mode: 'readonly' as const },
+  }
+  const foreign = { ...PENSA_USER, role: 'staff', activeProfile: { accountId: pensaId(96) } }
+  const inactive = { ...PENSA_USER, role: 'staff', status: 'suspended' }
+  for (const [user, who] of [
+    [support, PENSA_ACTOR],
+    [foreign, actor],
+    [inactive, actor],
+    [PENSA_USER, PENSA_ACTOR],
+  ] as const) {
+    const refused = await loadPensaContext(members, user, who, context.view.project.id, '').then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(refused).toBeInstanceOf(PensaUnavailable)
+  }
 })
 
 test('a customer profile is unchanged: no vouch, real tools, earned palette', async () => {

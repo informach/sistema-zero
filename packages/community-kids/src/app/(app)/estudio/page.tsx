@@ -1,4 +1,4 @@
-import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
+import { learnerTools, learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
 import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
@@ -66,7 +66,7 @@ export default async function EstudioPage({
   // Falha ao ler as ferramentas não pode virar Faísca: isso esconderia ferramentas de uma
   // criança que já as tem. Mantemos o mesmo estado honesto de indisponibilidade.
   if (gam?.status !== 200) return <ToolRouteRecado screen={KidsStudioUnavailable} />
-  const tools = learnerTools(gam.body)
+  const tools = learnerToolsForSession(gam.body, session)
   if (!tools) return <ToolRouteRecado screen={KidsStudioUnavailable} />
   // As ferramentas da faixa decidem livre/Ponte/Pro; a paleta vem do CURRÍCULO e os cursos
   // conquistados decidem os BLOCOS. O produto pode estar comprado pela conta, mas a criação

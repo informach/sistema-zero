@@ -115,8 +115,26 @@ export async function loadPensaContext(
     user.status === 'active' &&
     !user.impersonating &&
     isPrivilegedRole(user.role)
+  const ownAccountPreview =
+    staffSessionBase && actor.profileId === actor.accountId && !user.hasProfile
   const ownProfilePreview =
     staffSessionBase && user.hasProfile && user.profileAccountId === actor.accountId
+  // O adulto da equipe na própria conta (sem suporte): o Members manda as ferramentas da equipe.
+  const ownAdultStaff =
+    actor.audience === 'adult' &&
+    actor.privileged &&
+    actor.profileId === user.id &&
+    actor.profileId === actor.accountId &&
+    user.status === 'active' &&
+    !user.impersonating &&
+    isPrivilegedRole(user.role)
+  /**
+   * Defesa em profundidade: as ferramentas da equipe (`catalog: 'all'`) só valem para a própria
+   * pessoa da equipe, numa sessão que o shell também confere. Em qualquer outro participante ou
+   * sessão (suporte, perfil de outra conta, conta inativa), a resposta é recusada.
+   */
+  const staffToolsAllowed = (profileId: string) =>
+    profileId === actor.profileId && (ownAccountPreview || ownProfilePreview || ownAdultStaff)
   const response = await members
     .pensaTeamCapabilities(
       actor,
@@ -151,7 +169,7 @@ export async function loadPensaContext(
   for (const person of [facts.code, ...facts.art]) {
     if (toolsByProfile.has(person.profileId)) continue
     const tools = learnerTools(person)
-    if (!tools)
+    if (!tools || (tools.catalog === 'all' && !staffToolsAllowed(person.profileId)))
       throw new PensaUnavailable(
         'Não consegui conferir as ferramentas de uma pessoa da equipe. Tente de novo.',
       )

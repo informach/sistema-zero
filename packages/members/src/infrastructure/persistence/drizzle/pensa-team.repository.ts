@@ -126,13 +126,19 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
         (actor.profileId === actor.accountId || ownStaffProfile) &&
         profileId === actor.profileId &&
         accountId === actor.accountId
+      const ownAdultStaff =
+        state.project.audience === 'adult' &&
+        actor.privileged &&
+        actor.profileId === actor.accountId &&
+        profileId === actor.profileId
       const [level, tools, access] = await Promise.all([
         this.deps.gamification.execute(profileId, accountId, {
           audience: state.project.audience,
           privileged: ownPreview,
         }),
-        // A equipe na própria pré-visualização tem tudo; o adulto, o Realizador; a criança, a faixa.
-        ownPreview
+        // A equipe (na própria pré-visualização do Kids ou na própria conta adulta) tem tudo; o
+        // adulto, o Realizador; a criança, a faixa.
+        ownPreview || ownAdultStaff
           ? this.deps.tools.ofStaff()
           : state.project.audience === 'adult'
             ? this.deps.tools.ofAdult()

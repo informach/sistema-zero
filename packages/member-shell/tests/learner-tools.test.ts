@@ -7,6 +7,7 @@ import {
   cenariosToolAccessFromTools,
   hasTool,
   learnerTools,
+  learnerToolsForSession,
   moldaOpenBands,
   moldaToolAccessFromTools,
   opensAtPhrase,
@@ -142,8 +143,10 @@ describe('as faixas do Molda e dos Cenários pelas ferramentas', () => {
 
 describe('o Pinta essencial pela faixa', () => {
   test('Faísca e Explorador: a caixa essencial; Construtor em diante: todas', () => {
-    expect(pintaAllowToolsFromTools(band('faisca'))).toEqual(PINTA_TOOL_PRESETS.essencial)
-    expect(pintaAllowToolsFromTools(band('explorador'))).toEqual(PINTA_TOOL_PRESETS.essencial)
+    expect(pintaAllowToolsFromTools(band('faisca'))).toEqual(PINTA_TOOL_PRESETS.essencialDaFaixa)
+    expect(pintaAllowToolsFromTools(band('explorador'))).toEqual(
+      PINTA_TOOL_PRESETS.essencialDaFaixa,
+    )
     expect(pintaAllowToolsFromTools(band('construtor'))).toBeUndefined()
     expect(pintaAllowToolsFromTools(band('realizador'))).toBeUndefined()
   })
@@ -160,5 +163,25 @@ describe('o Pinta essencial pela faixa', () => {
       ),
     ).toBeUndefined()
     expect(pintaAllowToolsFromTools(staffToolsFixture())).toBeUndefined()
+  })
+})
+
+describe('o catálogo da equipe só para a sessão da equipe (defesa em profundidade)', () => {
+  const equipe = { role: 'admin', status: 'active' }
+  test('a equipe ativa, fora do suporte, recebe o catálogo inteiro', () => {
+    expect(learnerToolsForSession({ tools: staffToolsFixture() }, equipe)?.catalog).toBe('all')
+  })
+  test('outro papel, conta inativa ou sessão de suporte: indisponível', () => {
+    for (const session of [
+      { role: 'customer', status: 'active' },
+      { role: 'admin', status: 'suspended' },
+      { ...equipe, act: { sub: 'x' } },
+      null,
+    ])
+      expect(learnerToolsForSession({ tools: staffToolsFixture() }, session)).toBeNull()
+  })
+  test('quem aprende segue igual em qualquer sessão', () => {
+    const tools = learnerToolsFixture(['studio'])
+    expect(learnerToolsForSession({ tools }, { role: 'customer', status: 'active' })).toEqual(tools)
   })
 })

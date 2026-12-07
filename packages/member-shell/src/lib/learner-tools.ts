@@ -18,6 +18,7 @@ import {
   type AcessoAsFerramentasDosCenarios,
   cenariosToolAccessFromBands,
 } from './cenarios-tool-access'
+import { isPrivilegedRole } from './studio-tier'
 
 /**
  * Trilhas por faixa (T8): as ferramentas de criação vindas do Members (`tools` do
@@ -30,6 +31,22 @@ export function learnerTools(
 ): LearnerToolsView | null {
   const parsed = LearnerToolsViewSchema.safeParse(body?.tools)
   return parsed.success ? parsed.data : null
+}
+
+/**
+ * As ferramentas para ESTA sessão: como `learnerTools`, com a defesa em profundidade do catálogo da
+ * equipe. `catalog: 'all'` só vale com papel de equipe ativo e fora da sessão de suporte; em
+ * qualquer outra sessão a resposta é tratada como indisponível (nunca como a paleta inteira).
+ */
+export function learnerToolsForSession(
+  body: { readonly tools?: unknown } | null | undefined,
+  session: { role: string; status: string; act?: unknown } | null | undefined,
+): LearnerToolsView | null {
+  const tools = learnerTools(body)
+  if (tools?.catalog !== 'all') return tools
+  return session?.status === 'active' && !session.act && isPrivilegedRole(session.role)
+    ? tools
+    : null
 }
 
 export function hasTool(view: LearnerToolsView, capability: CreatorCapability): boolean {
@@ -94,9 +111,12 @@ export function cenariosToolAccessFromTools(
 
 /**
  * As ferramentas da caixa do Pinta: sem o Pinta completo na faixa (Faísca e Explorador), o Pinta
- * essencial (lápis, pincel, caneta, borracha, balde, conta-gotas e enquadrar); com ele, `undefined`
- * (todas). As criações que já existem continuam abrindo: a curadoria só esconde ferramentas.
+ * essencial da faixa (`essencialDaFaixa`: desenhar, apagar, pintar, pegar cor e o começo do mapa);
+ * com ele, `undefined` (todas). As criações que já existem continuam abrindo: a curadoria só
+ * esconde ferramentas.
  */
 export function pintaAllowToolsFromTools(view: LearnerToolsView): readonly string[] | undefined {
-  return pintaEdition(view.capabilities) === 'essential' ? PINTA_TOOL_PRESETS.essencial : undefined
+  return pintaEdition(view.capabilities) === 'essential'
+    ? PINTA_TOOL_PRESETS.essencialDaFaixa
+    : undefined
 }

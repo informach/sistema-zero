@@ -3,7 +3,6 @@ import { SessaoDaProfissaoSchema } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { SomenteLeituraError } from '../../src/application/erros'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import {
@@ -106,12 +105,7 @@ describe.skipIf(!url)('profissões com repositório Postgres real', () => {
       tokenInterno: 'token-profissoes-local',
       servico: new ServicoDoJogo(new RepositorioEmMemoria(), p.deps.politica),
       cartas: new ServicoDasCartas(p.deps.politica, leituras),
-      equipe: new ServicoDaEquipe(
-        new DesafiosEmMemoria(),
-        null,
-        leituras,
-        new ConferenciaDoMapa(null, logger),
-      ),
+      equipe: new ServicoDaEquipe(new DesafiosEmMemoria(), null, leituras),
       desafios: desafiosDesligados(p.deps.politica),
       cliente: { dir: '.', servirMapas: false },
       readiness: async () => {},

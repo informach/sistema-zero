@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/members
 
+## O Arquipélago sem a Jornada (07/12/2026, trilhas por faixa, lote T9)
+
+- `ArquipelagoReadsService` não lê mais a Jornada: `jogador` devolve a posição máxima e todos os
+  cursos-base (o jogo é só da equipe e vê tudo aberto) com os blocos reais; `curriculoDeBlocos` sai
+  dos cursos gravados publicados, com `posto`/`papel` nulos e sem cursos-base (versão 1). A rota
+  interna `GET /members/internal/arquipelago/jornada` (a conferência do mapa das ilhas) saiu, e as
+  rotas do jogador e do currículo não respondem mais 424 `JORNADA_INDISPONIVEL`.
+
 ## As ferramentas por faixa no servidor (07/12/2026, trilhas por faixa, lote T8a, migration 0294)
 
 - **Fonte única:** `ToolAccessService` (`application/creator-tools/`). As ferramentas de quem aprende =
@@ -3407,9 +3415,8 @@ Achado pelo ensaio de ponta a ponta da vaga de arte (`community-kids/e2e-art-slo
 `ARQUIPELAGO_MEMBERS_TOKEN` no `x-arquipelago-token` (quem lê não move moeda; o das moedas não abre
 estas rotas, teste em `tests/arquipelago-internal.routes.test.ts`). Sem o token, recusa tudo.
 
-- `GET /jornada`: `{kids: {versao, postos}, adulto: {versao, configurada, etapas}}`, no formato
-  `JornadaDosMembrosSchema` do contrato do jogo (validado do lado do jogo; o Members não importa o
-  contrato). Política do Kids não publicada = versão 0 sem postos; outra falha sobe como erro.
+- ~~`GET /jornada`~~: saiu em 07/12/2026 (trilhas por faixa, T9), com a conferência do mapa das
+  ilhas do lado do jogo.
 - **Porta de moedas** (`arquipelago-coins.routes.ts`, token `ARQUIPELAGO_COINS_TOKEN`): teto
   SEMANAL de **100** moedas do jogo por pessoa (`ARQUIPELAGO_TETO_SEMANAL_DE_MOEDAS`, segunda a
   domingo em São Paulo, tudo ou nada, `WEEKLY_LIMIT`), separado do teto diário dos cursos. A conta

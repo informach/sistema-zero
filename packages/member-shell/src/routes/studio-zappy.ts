@@ -19,7 +19,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
 import { learnerIdentity } from '../lib/learner-identity'
-import { hasTool, learnerTools } from '../lib/learner-tools'
+import { hasTool, learnerToolsForSession } from '../lib/learner-tools'
 import { RequestBodyTooLargeError, readBoundedJson } from '../lib/read-bounded-json'
 import { isPrivilegedRole } from '../lib/studio-tier'
 import type { AiCreditsView } from '../lib/types'
@@ -512,7 +512,7 @@ export function createStudioZappyRoutes(deps: {
       // Capabilities and curriculum come from Members, never from client rank/role claims.
       if (gamification.status !== 200) return error('ZAPPY_UNAVAILABLE', 503)
       // As ferramentas da faixa (Trilhas por faixa, T8), iguais para a criança e o adulto.
-      const tools = learnerTools(gamification.body)
+      const tools = learnerToolsForSession(gamification.body, user)
       if (!tools) return error('ZAPPY_UNAVAILABLE', 503)
       if (
         audience === 'adult'

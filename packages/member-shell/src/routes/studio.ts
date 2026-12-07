@@ -41,7 +41,7 @@ import { z } from 'zod'
 import { getEnv } from '../lib/env'
 import { UGC_IMAGE_INPUT_MIME } from '../lib/hub-attachments'
 import { readWallFromForm, wallUrl } from '../lib/kids-walls'
-import { hasTool, learnerTools } from '../lib/learner-tools'
+import { hasTool, learnerToolsForSession } from '../lib/learner-tools'
 import { showcaseFailureBody } from '../lib/showcase-failure'
 import { verifyCleanupSignature, verifyReservationCleanupSignature } from '../lib/studio-cleanup'
 import { isPrivilegedRole } from '../lib/studio-tier'
@@ -494,13 +494,17 @@ export function createStudioRoutes(deps: {
     })
   }
 
-  async function proPublicationAccess(user: { role: string }): Promise<NextResponse | null> {
+  async function proPublicationAccess(user: {
+    role: string
+    status: string
+    act?: unknown
+  }): Promise<NextResponse | null> {
     if (audience === 'adult' && isPrivilegedRole(user.role)) return null
     const progress = await members.getGamification()
     if (progress.status !== 200 || !progress.body)
       return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
     // As ferramentas da faixa (Trilhas por faixa, T8), iguais para a criança e o adulto.
-    const tools = learnerTools(progress.body)
+    const tools = learnerToolsForSession(progress.body, user)
     if (!tools)
       return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
     if (!hasTool(tools, 'studio') || !hasTool(tools, 'pro'))
@@ -816,7 +820,7 @@ export function createStudioRoutes(deps: {
       if (sess instanceof NextResponse) return sess
       if (audience === 'adult' && !isPrivilegedRole(sess.role)) {
         const progress = await members.getGamification()
-        const tools = progress.status === 200 ? learnerTools(progress.body) : null
+        const tools = progress.status === 200 ? learnerToolsForSession(progress.body, sess) : null
         if (!tools)
           return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
         if (!hasTool(tools, 'ai'))
@@ -1193,7 +1197,7 @@ export function createStudioRoutes(deps: {
       if (sess instanceof NextResponse) return sess
       if (audience === 'adult' && !isPrivilegedRole(sess.role)) {
         const progress = await members.getGamification()
-        const tools = progress.status === 200 ? learnerTools(progress.body) : null
+        const tools = progress.status === 200 ? learnerToolsForSession(progress.body, sess) : null
         if (!tools)
           return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
         if (!hasTool(tools, 'studio'))

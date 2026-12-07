@@ -1,4 +1,4 @@
-import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
+import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { redirect } from 'next/navigation'
 import { KidsLockedStudio } from '@/components/kids/kids-locked-studio'
 import { KidsStudioUnavailable } from '@/components/kids/kids-studio-unavailable'
@@ -53,7 +53,7 @@ export default async function EstudioProPage({
   if (res.status !== 200 || gam?.status !== 200) {
     return <ToolRouteRecado screen={KidsStudioUnavailable} />
   }
-  const tools = learnerTools(gam.body)
+  const tools = learnerToolsForSession(gam.body, session)
   if (!tools) return <ToolRouteRecado screen={KidsStudioUnavailable} />
   const access = resolveStudioProAccess({
     language: 'any',

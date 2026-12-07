@@ -16,7 +16,6 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -69,13 +68,7 @@ function montar(servirMapas = true) {
     logger: createLogger({ level: 'error' }),
     servico: new ServicoDoJogo(repo, politica, () => AGORA),
     cartas: new ServicoDasCartas(politica, new LeiturasDosMembros(membros)),
-    equipe: new ServicoDaEquipe(
-      desafios,
-      membros,
-      new LeiturasDosMembros(membros),
-      new ConferenciaDoMapa(membros, createLogger({ level: 'error' })),
-      () => AGORA,
-    ),
+    equipe: new ServicoDaEquipe(desafios, membros, new LeiturasDosMembros(membros), () => AGORA),
     desafios: desafiosDesligados(politica),
     cliente: { dir, servirMapas },
     tokenInterno: TOKEN,
@@ -137,10 +130,7 @@ describe('borda', () => {
 
   test('healthz e readyz', async () => {
     expect((await chamar('GET', '/healthz', {})).status).toBe(200)
-    expect((await chamar('GET', '/readyz', {})).json).toEqual({
-      status: 'ready',
-      mapaDasIlhas: 'desligada',
-    })
+    expect((await chamar('GET', '/readyz', {})).json).toEqual({ status: 'ready' })
   })
 })
 

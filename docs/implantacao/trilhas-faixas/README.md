@@ -38,7 +38,7 @@ fast-forward, sem push.
 | T6 | Members: trilhas (itens, desafio, visibilidade, trilha livre da Jornada) | feito |
 | T7 | Members: fim da Jornada no acesso e na premiação | feito |
 | T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | feito |
-| T9 | Arquipélago sem a Jornada | |
+| T9 | Arquipélago sem a Jornada | feito |
 | G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | |
 | G2 | Recompensas, missões, medalhas, troféus, Tema do mês | |
 | U1-U4 | Telas do Kids, do Família, da Escola e do Admin | |
@@ -208,4 +208,22 @@ fast-forward, sem push.
 - **Fica para depois:** o relatório das ferramentas do filho na área dos pais
   (`get-children-stats`) ainda usa a Jornada e é refeito no U2 (faixa e trilhas do filho); os nomes
   de faixa nas frases são os padrões até as telas lerem os nomes editados (U1/U2).
+
+- Revisão do T8b:
+  - o Pinta essencial da faixa ganhou um conjunto próprio (`essencialDaFaixa`): o essencial das aulas
+    mais o começo do mapa, para o mapa e o cenário grande não ficarem sem caixa;
+  - o Pinta do Arquipélago também segue a faixa;
+  - a equipe tem a paleta inteira também no Pensa adulto;
+  - o shell só aceita o catálogo da equipe numa sessão de equipe ativa, fora do suporte (Pensa,
+    Estúdio, Zappy, construtor, publicação e Arquipélago);
+  - a chave dos pais e a regra da escola chegam ao Zappy do Estúdio do jogo;
+  - textos: "não está liberado para a faixa Realizador" no lugar de "formação avançada".
+
+### T9 · Arquipélago sem a Jornada (07/12)
+- O jogo (só da equipe) vê tudo aberto: o members devolve a posição máxima e todos os cursos-base
+  na régua do jogador, e o host da plataforma no member-shell manda a posição máxima ao jogo.
+- O currículo de blocos ("Aprenda isso em") sai dos cursos publicados, sem o lugar na Jornada; a
+  autoria dos desafios continua conferida pelo repertório planejado do serviço do jogo.
+- Saiu a conferência do mapa das ilhas contra a Jornada (a rota interna `/jornada` do members, o
+  contrato, a checagem no serviço do jogo e o aviso no admin do jogo).
 

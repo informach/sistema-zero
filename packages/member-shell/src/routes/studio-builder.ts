@@ -18,7 +18,7 @@ import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
 import { getEnv } from '../lib/env'
 import { learnerIdentity } from '../lib/learner-identity'
-import { hasTool, learnerTools } from '../lib/learner-tools'
+import { hasTool, learnerToolsForSession } from '../lib/learner-tools'
 import { isPrivilegedRole } from '../lib/studio-tier'
 import { STUDIO_AI_RUN_MODEL } from '../server/ai'
 import type { MembersClient } from '../server/clients'
@@ -167,7 +167,7 @@ export function createStudioBuilderRoutes(deps: {
           )
             return error('O Estúdio não está liberado para este perfil.', 403)
           // As ferramentas da faixa (Trilhas por faixa, T8): o Pro e o Zappy.
-          const tools = learnerTools(gamification.body)
+          const tools = learnerToolsForSession(gamification.body, user)
           if (!tools) return error('Não consegui conferir suas ferramentas agora.', 503)
           if (
             deps.audience === 'adult'
