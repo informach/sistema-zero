@@ -3,7 +3,6 @@
 import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import type { SchoolFamilyEnrollmentView } from '@sistemazero/core/institutions'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
-import { levelInfo } from '@sistemazero/member-shell/lib/level-info'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { ChevronRight, Monitor } from 'lucide-react'
 import Link from 'next/link'
@@ -13,7 +12,7 @@ import { ChildAccessStatus } from '../child-access-status'
 import { childHref } from '../parent-routes'
 import { Numbers } from './child-card'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from './parent-actions'
-import { LevelChip } from './parent-ui'
+import { ChildBandChip } from './parent-ui'
 import { type ChildrenStats, statsFor, weekWithPractice } from './use-children-stats'
 
 /**
@@ -43,7 +42,6 @@ export function GuardedChildCard({
   stats?: ChildrenStats
 }) {
   const child = stats ? statsFor(stats, profile.profileId) : null
-  const level = child ? levelInfo(child.journey.level) : null
   const week = weekWithPractice(child)
   const rich = !compact && stats !== undefined
   // Os aparelhos são de quem organiza as atividades (a mesma régua da aba da página da criança).
@@ -75,9 +73,10 @@ export function GuardedChildCard({
           {profile.admission === 'pending' ? (
             <span className="text-muted-foreground text-sm">Entrada em preparação</span>
           ) : null}
-          {rich && level ? (
+          {/* Trilhas por faixa: a faixa da criança no lugar do nível da Jornada (como no cartão antigo). */}
+          {rich && child?.band.band ? (
             <span className="mt-0.5">
-              <LevelChip label={level.label} color={level.colorVar} icon={level.icon} />
+              <ChildBandChip view={child.band} />
             </span>
           ) : null}
           <SchoolBadge enrollment={school} className="self-start" />
