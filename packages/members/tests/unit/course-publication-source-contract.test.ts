@@ -1,12 +1,18 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import {
+  hash,
+  withNeutralLegacyPosition,
+  withoutLegacyPosition,
+} from '../../src/domain/course-publication/course-sync'
 import { readPublicationSource } from '../../src/domain/course-publication/jobs'
 import { parsePublicationSource } from '../../src/interfaces/http/course-publication-source.dtos'
 
 /**
  * Lote FC1 (07/12/2026): a captura entre ambientes (staging → produção) sem a posição na Jornada.
- * O ambiente anterior ainda manda `careerSlot`/`journeyRole`: aceitos e descartados nesta versão
- * (saem do contrato na seguinte). O ambiente novo não manda: também aceito.
+ * Por uma versão os dois campos ainda viajam: o ambiente anterior manda a posição de verdade e exige
+ * os campos; o novo manda o neutro. Quem recebe aceita como veio (a impressão bate com a de quem
+ * mandou) e descarta ao montar o curso (saem do contrato na versão seguinte).
  */
 function capture() {
   const courseId = randomUUID(),
@@ -81,22 +87,40 @@ function capture() {
 }
 
 describe('contrato da captura entre ambientes sem a Jornada (lote FC1)', () => {
-  test('o ambiente anterior manda careerSlot/journeyRole: aceitos e descartados', () => {
+  test('o ambiente anterior manda a posição: a impressão bate e o curso a gravar sai sem ela', () => {
     const raw = capture()
     raw.course.careerSlot = 2
     raw.course.journeyRole = 'positioned'
     const parsed = parsePublicationSource(raw)
-    expect('careerSlot' in parsed.course).toBe(false)
-    expect('journeyRole' in parsed.course).toBe(false)
+    // A impressão de quem mandou (calculada sobre a captura dele) confere com a recebida.
+    expect(hash({ environment: 'staging', source: parsed })).toBe(
+      hash({ environment: 'staging', source: raw }),
+    )
     const source = readPublicationSource(parsed)
-    expect('careerSlot' in source.course).toBe(false)
     expect(source.course.slug).toBe('curso')
+    // Ao montar o curso a gravar (planCourseSync), a posição sai: nada grava posição.
+    const course = withoutLegacyPosition(source.course)
+    expect('careerSlot' in course).toBe(false)
+    expect('journeyRole' in course).toBe(false)
   })
 
-  test('o ambiente novo não manda os campos: a captura vale igual', () => {
+  test('o ambiente novo manda o neutro que o ambiente anterior exige, e a impressão bate', () => {
+    const raw = capture()
+    raw.course = withNeutralLegacyPosition(raw.course)
+    expect([raw.course.careerSlot, raw.course.journeyRole]).toEqual([null, 'reward'])
+    const parsed = parsePublicationSource(raw)
+    expect(hash({ environment: 'staging', source: parsed })).toBe(
+      hash({ environment: 'staging', source: raw }),
+    )
+    expect(withoutLegacyPosition(parsed.course)).toMatchObject({
+      slug: 'curso',
+      level: 'iniciante',
+    })
+  })
+
+  test('sem os campos (a versão seguinte) a captura também vale', () => {
     const parsed = parsePublicationSource(capture())
     expect(parsed.course).toMatchObject({ slug: 'curso', level: 'iniciante', track: '2d' })
-    expect('careerSlot' in parsed.course).toBe(false)
   })
 
   test('valor inválido nos campos antigos ainda é recusado (não vira outro campo)', () => {

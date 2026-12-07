@@ -8,6 +8,33 @@ import { type CoursePromotionMedia, promotedCourseSource } from './promotion'
 
 export type Environment = 'staging' | 'production' | 'local'
 export type CourseRow = Course
+
+/**
+ * Lote FC1 (07/12/2026): a posição antiga na Jornada saiu do curso, mas ainda viaja na captura
+ * entre ambientes por UMA versão. O ambiente anterior ao FC1 exige os dois campos (contrato
+ * estrito): quem manda põe o valor neutro; quem recebe aceita os campos como vieram (a impressão
+ * `sourceHash` é calculada sobre o que chegou) e só os descarta ao montar o curso a gravar. ⚠️ Saem
+ * da captura e do contrato na versão seguinte, quando nenhum ambiente anterior ao FC1 estiver no ar.
+ */
+export interface LegacyJourneyPositionWire {
+  careerSlot?: number | null
+  journeyRole?: 'positioned' | 'reward' | 'extra'
+}
+
+/** A captura com a posição neutra (o que o ambiente anterior ao FC1 aceita e não grava como posição). */
+export function withNeutralLegacyPosition<T extends object>(course: T): T {
+  return { ...course, careerSlot: null, journeyRole: 'reward' }
+}
+
+/** O curso recebido sem a posição antiga: nada mais grava posição na Jornada. */
+export function withoutLegacyPosition<T extends object>(course: T): T {
+  const {
+    careerSlot: _careerSlot,
+    journeyRole: _journeyRole,
+    ...rest
+  } = course as T & LegacyJourneyPositionWire
+  return rest as T
+}
 export type ModuleRow = Required<Module> & {
   archivedAt: Date | null
   createdAt: Date
@@ -379,7 +406,7 @@ export function planCourseSync(snapshot: Snapshot, media?: MediaProof) {
   }
   metadata.contentMirror = maps
   const course: CourseRow = {
-    ...source.course,
+    ...withoutLegacyPosition(source.course),
     id: targetId,
     slug: target.course.slug,
     audience: operation === 'promote-kids' ? 'kids' : 'adult',

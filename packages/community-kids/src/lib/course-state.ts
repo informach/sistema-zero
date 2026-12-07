@@ -31,27 +31,31 @@ export const COURSE_STATE_RANK: Record<CourseState, number> = {
 }
 
 /**
- * O curso do "Continuar" do Início. Com a leitura das trilhas, segue a ORDEM DA TRILHA: o primeiro
- * curso ainda não feito da trilha principal da faixa (`mainTrack`) que a criança tem. Sem trilha
- * (ou sem curso dela entre os da criança), o continuar de sempre: o primeiro curso em andamento,
- * senão o primeiro a começar. Curso concluído ou sem aulas não é alvo.
+ * O curso do "Continuar" do Início (revisão do FC1): o que a criança já começou vem primeiro, e a
+ * trilha principal da faixa (`mainTrack`) ordena — o curso da trilha em andamento, depois qualquer
+ * outro em andamento, depois o próximo curso da trilha a começar, depois o primeiro a começar.
+ * Curso concluído ou sem aulas não é alvo.
  */
 export function pickContinueCourse<T extends CourseStateInput>(
   courses: readonly T[],
   tracks: LearnerTracksView | null,
 ): T | null {
+  // O que a criança já começou vem primeiro ("Continue sua criação"); a trilha ordena: o curso da
+  // trilha em andamento, depois qualquer outro em andamento, depois o próximo da trilha a começar.
   const main = tracks ? mainTrack(tracks) : null
-  if (main) {
-    const bySlug = new Map(courses.map((course) => [course.courseSlug, course]))
-    for (const item of main.items) {
-      if (item.done || item.kind !== 'course' || !item.slug) continue
-      const course = bySlug.get(item.slug)
-      if (course && ['continue', 'start'].includes(courseState(course))) return course
-    }
-  }
+  const bySlug = new Map(courses.map((course) => [course.courseSlug, course]))
+  const inTrack = (main?.items ?? []).flatMap((item) => {
+    if (item.done || item.kind !== 'course' || !item.slug) return []
+    const course = bySlug.get(item.slug)
+    return course ? [course] : []
+  })
+  const first = (list: readonly T[], state: 'continue' | 'start') =>
+    list.find((course) => courseState(course) === state)
   return (
-    courses.find((course) => courseState(course) === 'continue') ??
-    courses.find((course) => courseState(course) === 'start') ??
+    first(inTrack, 'continue') ??
+    first(courses, 'continue') ??
+    first(inTrack, 'start') ??
+    first(courses, 'start') ??
     null
   )
 }

@@ -34,8 +34,7 @@ describe('courseState', () => {
 })
 
 describe('pickContinueCourse', () => {
-  test('segue o primeiro curso não feito da trilha principal que a criança tem', () => {
-    const courses = [course('andamento', 2), course('segundo', 0), course('terceiro', 0)]
+  test('o que já começou vem primeiro; depois o próximo da trilha principal a começar', () => {
     const view = tracks([
       { slug: 'primeiro', done: true },
       { slug: 'atividade', done: false, kind: 'activity' },
@@ -43,7 +42,15 @@ describe('pickContinueCourse', () => {
       { slug: 'terceiro', done: false },
       { slug: 'segundo', done: false },
     ])
-    expect(pickContinueCourse(courses, view)?.courseSlug).toBe('terceiro')
+    // Um curso em andamento fora da trilha ganha do curso da trilha ainda não começado.
+    const courses = [course('andamento', 2), course('segundo', 0), course('terceiro', 0)]
+    expect(pickContinueCourse(courses, view)?.courseSlug).toBe('andamento')
+    // Em andamento na trilha ganha do em andamento fora dela.
+    const both = [course('andamento', 2), course('segundo', 1), course('terceiro', 0)]
+    expect(pickContinueCourse(both, view)?.courseSlug).toBe('segundo')
+    // Nada em andamento: o primeiro da trilha a começar, na ordem da trilha.
+    const fresh = [course('novo', 0), course('segundo', 0), course('terceiro', 0)]
+    expect(pickContinueCourse(fresh, view)?.courseSlug).toBe('terceiro')
   })
 
   test('sem trilha ou sem curso dela, o continuar de sempre', () => {

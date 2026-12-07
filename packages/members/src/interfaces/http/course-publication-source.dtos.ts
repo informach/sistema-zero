@@ -61,36 +61,36 @@ const document = z.strictObject({
 /** Private, bounded teaching capture. It carries no learner progress, conversations or submissions. */
 export const PublicationSourceSchema = z
   .strictObject({
-    course: z
-      .strictObject({
-        ...dates,
-        id: z.uuid(),
-        version: z.number().int().nonnegative(),
-        slug,
-        title,
-        subtitle: z.string().nullable(),
-        description: z.string().nullable(),
-        coverImageUrl: z.string().nullable(),
-        status: z.literal('published'),
-        audience: z.literal('kids'),
-        modality: z.literal('recorded'),
-        // Para quem (14/11/2026). `default` aceita a captura de um ambiente ainda sem o campo.
-        learner: z.enum(['child', 'parents']).default('child'),
-        level: z.enum(COURSE_LEVELS),
-        track: z.enum(COURSE_TRACKS),
-        // Lote FC1 (07/12/2026): a posição na Jornada saiu do contrato. A captura de um ambiente
-        // anterior ainda manda os dois campos: aceitos aqui e DESCARTADOS (não chegam ao banco nem
-        // ao plano). ⚠️ Saem do contrato (deixam de ser aceitos) na versão seguinte, quando nenhum
-        // ambiente anterior ao FC1 estiver no ar nem houver captura antiga guardada para reler.
-        careerSlot: z.number().int().positive().nullable().optional(),
-        journeyRole: z.enum(['positioned', 'reward', 'extra']).optional(),
-        sequentialLock: z.boolean(),
-        videoBeforeActivity: z.boolean(),
-        // Capturas de um ambiente anterior à carga horária (30/11/2026) chegam sem o campo.
-        workloadHours: z.number().int().min(1).max(200).default(1),
-        metadata: z.record(z.string(), z.unknown()).nullable(),
-      })
-      .transform(({ careerSlot: _careerSlot, journeyRole: _journeyRole, ...course }) => course),
+    course: z.strictObject({
+      ...dates,
+      id: z.uuid(),
+      version: z.number().int().nonnegative(),
+      slug,
+      title,
+      subtitle: z.string().nullable(),
+      description: z.string().nullable(),
+      coverImageUrl: z.string().nullable(),
+      status: z.literal('published'),
+      audience: z.literal('kids'),
+      modality: z.literal('recorded'),
+      // Para quem (14/11/2026). `default` aceita a captura de um ambiente ainda sem o campo.
+      learner: z.enum(['child', 'parents']).default('child'),
+      level: z.enum(COURSE_LEVELS),
+      track: z.enum(COURSE_TRACKS),
+      // Lote FC1 (07/12/2026): a posição na Jornada saiu do curso. A captura ainda traz os dois
+      // campos por uma versão (o ambiente anterior ao FC1 os exige; este manda o neutro). Aceitos
+      // como vieram, SEM transformar: a impressão (`sourceHash`) é calculada sobre o que chegou e
+      // precisa bater com a de quem mandou. O plano os descarta ao montar o curso
+      // (`withoutLegacyPosition`), então nada grava posição. ⚠️ Saem do contrato na versão
+      // seguinte, quando nenhum ambiente anterior ao FC1 estiver no ar.
+      careerSlot: z.number().int().positive().nullable().optional(),
+      journeyRole: z.enum(['positioned', 'reward', 'extra']).optional(),
+      sequentialLock: z.boolean(),
+      videoBeforeActivity: z.boolean(),
+      // Capturas de um ambiente anterior à carga horária (30/11/2026) chegam sem o campo.
+      workloadHours: z.number().int().min(1).max(200).default(1),
+      metadata: z.record(z.string(), z.unknown()).nullable(),
+    }),
     modules: z
       .array(
         z.strictObject({
