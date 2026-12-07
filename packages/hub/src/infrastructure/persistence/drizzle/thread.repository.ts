@@ -171,11 +171,18 @@ export class DrizzleThreadRepository implements ThreadRepository {
 
   private publicationTransaction<T>(
     authority: LearningPublicationAuthority | undefined,
-    expected: { authorId: string; accountId?: string | null; courseId?: string },
+    expected: {
+      authorId: string
+      accountId?: string | null
+      courseId?: string
+      /** Sem autoridade, o público declarado decide se o autor é o sujeito adulto (002). */
+      audience?: 'kids' | 'adult'
+    },
     work: (tx: Transaction) => Promise<T>,
   ): Promise<T> {
+    const { audience: declaredAudience, ...authorityExpected } = expected
     const current = authority
-      ? captureLearningPublicationAuthority(authority, expected, this.clock)
+      ? captureLearningPublicationAuthority(authority, authorityExpected, this.clock)
       : null
     return this.db.transaction(async (tx) => {
       current?.assertCurrent()
@@ -184,6 +191,16 @@ export class DrizzleThreadRepository implements ThreadRepository {
         current.assertCurrent()
         await assertLearningSubjectOpen(tx, current.source.identity)
         current.assertCurrent()
+      } else if (
+        declaredAudience === 'adult' &&
+        expected.accountId &&
+        expected.authorId === expected.accountId
+      ) {
+        // Remoção adulta V2 (Reviews046, 002, 07/12/2026): a publicação adulta sem autoridade usa a
+        // mesma trava da purga e recusa depois do recibo, em vez de gravar o adulto de novo.
+        const adult = { kind: 'adult_account' as const, accountId: expected.accountId }
+        await lockLearningSubject(tx, adult)
+        await assertLearningSubjectOpen(tx, adult)
       }
       const result = await work(tx)
       // Inclui a espera por locks e todos os efeitos: expirar aqui desfaz a TX inteira.
@@ -384,7 +401,9 @@ export class DrizzleThreadRepository implements ThreadRepository {
         captured.learningAuthority,
         {
           authorId: captured.authorId,
-          ...(captured.learningAuthority ? {} : { accountId: captured.accountId }),
+          ...(captured.learningAuthority
+            ? {}
+            : { accountId: captured.accountId, audience: captured.audience }),
         },
         async (tx) => {
           await lockStudioPublicationOrigin(tx, captured)
@@ -552,7 +571,9 @@ export class DrizzleThreadRepository implements ThreadRepository {
       captured.learningAuthority,
       {
         authorId: captured.authorId,
-        ...(captured.learningAuthority ? {} : { accountId: captured.accountId }),
+        ...(captured.learningAuthority
+          ? {}
+          : { accountId: captured.accountId, audience: captured.audience }),
         courseId: candidate.coursePublication?.courseId,
       },
       async (tx) => {
