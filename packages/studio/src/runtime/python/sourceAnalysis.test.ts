@@ -80,7 +80,7 @@ async function fixture() {
   })
   const structure = StudioPythonStructureFactsSchema.parse({
     version: 2,
-    nodesVisited: 0,
+    nodesVisited: 1,
     usesLoop: false,
     usesConditional: false,
     assignedNames: [],

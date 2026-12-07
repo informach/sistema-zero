@@ -6,9 +6,14 @@ import {
   studioPythonLogicalFiles,
   verifyStudioPythonDeployment,
 } from './python-playtest.generated.mjs'
+import {
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
+  studioPythonAnalysisSources,
+  verifyStudioPythonSourceBatchRequest,
+} from './python-source-analysis.generated.mjs'
 
 /** Trusted filesystem bytes only. Approval/ownership are checked by the outer coordinator. */
-export async function createPythonBrowserResources(root, options) {
+async function prepareRuntimeResources(root, options) {
   const parent = 'https://studio-python-inspect.invalid'
   const runtime = 'https://studio-python-runtime.invalid'
   const hashPattern = /^[a-f0-9]{64}$/
@@ -20,13 +25,7 @@ export async function createPythonBrowserResources(root, options) {
     options.runtimeContentSecurityPolicy.length > 8000 ||
     !Array.isArray(options.runtimeFiles) ||
     !options.runtimeFiles.length ||
-    options.runtimeFiles.length > 512 ||
-    !options.payload ||
-    options.payload.version !== 1 ||
-    options.payload.snapshot?.configuration?.runtime?.manifestSha256 !==
-      options.runtimeManifestSha256 ||
-    !Array.isArray(options.payload.snapshot.files) ||
-    options.payload.snapshot.files.length > 208
+    options.runtimeFiles.length > 512
   )
     throw new Error('Invalid trusted inspection options')
 
@@ -105,21 +104,70 @@ export async function createPythonBrowserResources(root, options) {
       runtime: true,
     })
   }
-  await readResources(
+  return {
+    readResources,
+    configuration: {
+      resources,
+      parent,
+      runtime,
+      runtimePrefix,
+      runtimeMetadataURL,
+      runtimeContentSecurityPolicy: options.runtimeContentSecurityPolicy,
+    },
+  }
+}
+
+export async function createPythonBrowserResources(root, options) {
+  if (
+    options.payload?.version !== 1 ||
+    options.payload.snapshot?.configuration?.runtime?.manifestSha256 !==
+      options.runtimeManifestSha256 ||
+    !Array.isArray(options.payload.snapshot.files) ||
+    options.payload.snapshot.files.length > 208
+  )
+    throw new Error('Invalid trusted inspection payload')
+  const prepared = await prepareRuntimeResources(root, options)
+  await prepared.readResources(
     'project',
     options.payload.snapshot.files,
-    parent,
+    prepared.configuration.parent,
     '/project/',
     32 * 1024 * 1024,
   )
-  return {
-    resources,
-    parent,
-    runtime,
-    runtimePrefix,
-    runtimeMetadataURL,
-    runtimeContentSecurityPolicy: options.runtimeContentSecurityPolicy,
-  }
+  return prepared.configuration
+}
+
+/** No fake execution snapshot: source metadata and actual compiler have distinct identities. */
+export async function createPythonSourceBrowserResources(root, options) {
+  const request = await verifyStudioPythonSourceBatchRequest(options.sourceBatch)
+  const deployment = await verifyStudioPythonDeployment(options.runtimeDeployment)
+  if (
+    request.compiler.manifestSha256 !== options.runtimeManifestSha256 ||
+    deployment.release.manifestSha256 !== request.compiler.manifestSha256 ||
+    deployment.distribution.pythonVersion !== request.compiler.pythonVersion ||
+    deployment.distribution.pyodideVersion !== request.compiler.pyodideVersion ||
+    !deployment.distribution.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE)
+  )
+    throw new Error('Source batch does not belong to the approved compiler')
+  const prepared = await prepareRuntimeResources(root, options)
+  const { resources, parent, runtime, runtimePrefix } = prepared.configuration
+  if (
+    !resources.has(`${runtime}${runtimePrefix}source-analysis.mjs`) ||
+    !resources.has(`${runtime}${runtimePrefix}analysis.html`)
+  )
+    throw new Error('Approved compiler does not provide private source analysis')
+  const entries = request.inputs.flatMap((input) =>
+    studioPythonAnalysisSources(input.snapshot).map((file) => ({
+      ...file,
+      path: `${input.id}/${file.path}`,
+    })),
+  )
+  await prepared.readResources('sources', entries, parent, '/sources/', 3 * 32 * 1024 * 1024)
+  resources.set(`${parent}/sources.json`, {
+    bytes: Buffer.from(JSON.stringify(request)),
+    type: 'application/json',
+  })
+  return { ...prepared.configuration, request }
 }
 
 export function pythonBrowserParentConnectSources(configuration) {

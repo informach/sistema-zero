@@ -14,6 +14,11 @@ for (const [entry, output, label] of [
   ['../core/src/studio/portable-path.ts', 'portable-path.generated.mjs', 'caminhos portátil'],
   ['scripts/python-playtest-contract.ts', 'python-playtest.generated.mjs', 'playtest Python'],
   [
+    'scripts/python-source-analysis-contract.ts',
+    'python-source-analysis.generated.mjs',
+    'análise privada de fontes Python',
+  ],
+  [
     '../core/src/learning/execution-observation.ts',
     'execution-observation.generated.mjs',
     'observação dos objetivos',

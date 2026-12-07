@@ -21,6 +21,7 @@ COPY runtime/check-models-ready.mjs runtime/check-probe-globals.mjs ./
 COPY runtime/execution-observation.generated.mjs ./
 COPY runtime/click-target.generated.mjs ./
 COPY runtime/python-inspect.mjs ./
+COPY runtime/python-source-analysis.mjs runtime/python-source-analysis.generated.mjs ./
 COPY runtime/python-playtest.mjs runtime/python-playtest.generated.mjs ./
 COPY runtime/python-mission.mjs ./
 COPY runtime/python-browser-resources.mjs ./
