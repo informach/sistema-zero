@@ -115,9 +115,10 @@ describe('percurso parental por guarda', () => {
       '/minha-familia/criancas/nova',
     )
     expect(screen.queryByText(/Seu plano tem|Você usa|Nenhum perfil liberado/) === null).toBe(true)
-    expect(
-      paths.some((path) => path.includes('children-stats') || path.includes('arquipelago')),
-    ).toBe(false)
+    // Quem acompanha o progresso vê os números da criança da guarda nova (07/12/2026); o limite do
+    // Arquipélago e as vagas do plano antigo continuam fora.
+    expect(paths.some((path) => path.includes('children-stats'))).toBe(true)
+    expect(paths.some((path) => path.includes('arquipelago'))).toBe(false)
   })
 
   test('Início mostra a criança guardada sem orientar o convidado a criar um primeiro perfil', () => {
@@ -132,12 +133,35 @@ describe('percurso parental por guarda', () => {
         avatarPhotoByProfile={{}}
       />,
     )
-    expect(
-      screen.getByRole('link', { name: /Sofia Responsável acompanhante/ }).getAttribute('href'),
-    ).toBe(`/minha-familia/crianca/${id}`)
+    // Com o acompanhamento do progresso, a linha é a mesma do formato antigo (nome e semana).
+    expect(screen.getByRole('link', { name: /Sofia/ }).getAttribute('href')).toBe(
+      `/minha-familia/crianca/${id}`,
+    )
     expect(screen.queryByText(/Vamos preparar a primeira entrada|Comece criando/) === null).toBe(
       true,
     )
+    expect(paths.some((path) => path.includes('children-stats'))).toBe(true)
+  })
+
+  test('sem acompanhar o progresso, a criança da guarda nova fica só com a identidade', () => {
+    install()
+    const companion: GuardedProfileSummary = {
+      ...profile,
+      guardian: { ...profile.guardian, permissions: ['organize_activities'] },
+    }
+    render(
+      <ParentsClient
+        accountId={guardianId}
+        parentName="Bia"
+        initialProfiles={[]}
+        guardedProfiles={[companion]}
+        profileAllowance={{ kind: 'none' }}
+        avatarPhotoByProfile={{}}
+      />,
+    )
+    expect(
+      screen.getByRole('link', { name: /Sofia Responsável acompanhante/ }).getAttribute('href'),
+    ).toBe(`/minha-familia/crianca/${id}`)
     expect(paths.some((path) => path.includes('children-stats'))).toBe(false)
   })
 })

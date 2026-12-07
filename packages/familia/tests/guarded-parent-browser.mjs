@@ -81,17 +81,20 @@ await runFamiliaComponentBrowser(
     )
     await capture('permissoes')
     await page.goto(`${origin}/minha-familia`)
-    await page.getByRole('link', { name: /Lua Responsável acompanhante/ }).waitFor()
+    // Quem acompanha o progresso vê a mesma linha do formato antigo (07/12/2026).
+    await page.getByRole('link', { name: /Lua/ }).first().waitFor()
     assert.equal(
       await page.getByText(/Vamos preparar a primeira entrada|Comece criando/).count(),
       0,
     )
     await capture('inicio')
     assert.equal(
-      requests.some((request) =>
-        /children-stats|\/cadastro$|\/usage$|\/grants|arquipelago/.test(request.path),
-      ),
+      requests.some((request) => /\/cadastro$|\/usage$|\/grants|arquipelago/.test(request.path)),
       false,
+    )
+    assert.equal(
+      requests.some((request) => request.path === '/api/familia/children-stats'),
+      true,
     )
     assert.equal(
       requests.some((request) => request.method !== 'GET'),
