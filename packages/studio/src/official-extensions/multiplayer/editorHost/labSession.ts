@@ -29,6 +29,12 @@ import { LabProblem, labAppearance, labSourceKey, labSupport } from './labInputs
 
 export const LAB_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
 
+/**
+ * Quanto o laboratório espera a prévia do editor ficar pronta (os materiais do motor ainda
+ * carregando logo depois de abrir o projeto) antes de dizer que o jogo ainda está carregando.
+ */
+export const LAB_PREVIEW_READY_DEADLINE_MS = 60_000
+
 export type LabPhase =
   | 'idle'
   | 'preparing'
@@ -62,6 +68,8 @@ type LabProject = Parameters<typeof labSourceKey>[0] & {
 export interface LabSessionDeps {
   /** A fábrica do documento da prévia montada (`stores.previewDocument.get`). */
   readonly factory: () => PreviewDocumentFactory | null
+  /** Avisa quando a prévia registra outra fábrica (`stores.previewDocument.subscribe`). */
+  readonly subscribeFactory?: (listener: () => void) => () => void
   readonly currentProject: () => LabProject | null
   readonly subscribeProject: (listener: () => void) => () => void
   readonly loadKernel: (signal: AbortSignal) => Promise<{ bytes: Uint8Array; hash: string }>
@@ -199,7 +207,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
           return {
             execution,
             declarationRules: compiled.declarationRules,
-            appearance: labAppearance(compiled.rules),
+            appearance: labAppearance(compiled.rules, support.engineId),
             controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
           }
         },
@@ -207,14 +215,49 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     }
   }
 
+  /** Espera a próxima fábrica da prévia, até o prazo; sem aviso possível, desiste já. */
+  function nextFactory(signal: AbortSignal, readyBy: number): Promise<void> {
+    const subscribe = deps.subscribeFactory
+    const remaining = readyBy - Date.now()
+    if (!subscribe || remaining <= 0) return Promise.reject(new LabProblem('loading'))
+    return new Promise((resolve, reject) => {
+      let stop: () => void = () => {}
+      const timer = setTimeout(
+        () => finish(new LabProblem('loading', 'A prévia do editor não ficou pronta.')),
+        remaining,
+      )
+      const onAbort = () => finish(signal.reason)
+      function finish(error?: unknown) {
+        clearTimeout(timer)
+        stop()
+        signal.removeEventListener('abort', onAbort)
+        if (error === undefined) resolve()
+        else reject(error)
+      }
+      signal.addEventListener('abort', onAbort, { once: true })
+      stop = subscribe(() => finish())
+    })
+  }
+
   async function mountAll(signal: AbortSignal) {
     for (const slot of LAB_SLOTS) {
       signal.throwIfAborted()
-      const factory = deps.factory()
-      if (!factory) throw new LabProblem('loading')
       const controller = new AbortController()
       slotControllers.push(controller)
-      const result = await factory(request(slot, controller))
+      let readyBy: number | null = null
+      let result: Awaited<ReturnType<PreviewDocumentFactory>> | null = null
+      // A prévia ainda preparando os materiais responde 'loading': espera ela registrar a
+      // fábrica pronta e tenta de novo, em vez de falhar logo depois de abrir o projeto.
+      for (;;) {
+        signal.throwIfAborted()
+        const factory = deps.factory()
+        if (factory) {
+          result = await factory(request(slot, controller))
+          if (!('unavailable' in result) || result.unavailable !== 'loading') break
+        }
+        readyBy ??= Date.now() + LAB_PREVIEW_READY_DEADLINE_MS
+        await nextFactory(signal, readyBy)
+      }
       if ('unavailable' in result)
         throw new LabProblem(result.unavailable === 'unsaved' ? 'unsaved' : 'loading')
       if (!result.execution) throw new LabProblem('failed', 'A prévia recusou a participação.')
