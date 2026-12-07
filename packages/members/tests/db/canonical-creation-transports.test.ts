@@ -15,6 +15,7 @@ import { randomUUID } from 'node:crypto'
 import { canonicalJson, PINTA_INVENTORY_READER_VERSION } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { NumberedCreationProofSchema } from '@sistemazero/core/creations/numbered-intent'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { CanonicalLessonCreationAccess } from '../../src/application/creations/canonical-lesson-creation-access'
@@ -346,6 +347,46 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ),
         await failure(t.lessons.read(lessonTarget)),
         await failure(t.lessons.read(adultLessonTarget)),
+        // As escritas também: apagar, confirmar, a paleta, as cabeças do Estúdio selado e o grafo.
+        await failure(
+          t.free.remove(kid.actor, { ...kidMolda, itemId: 'k-molda', baseRevision: 2 }),
+        ),
+        await failure(
+          t.free.confirm(kid.actor, {
+            ...kidMolda,
+            itemId: 'k-molda',
+            revision: 3,
+            uploadedParts: [],
+            numberedProof: NumberedCreationProofSchema.parse({
+              operationId: randomUUID(),
+              ticketHash: 'a'.repeat(64),
+              gzipSha256: '1'.repeat(64),
+              jsonSha256: '3'.repeat(64),
+              manifestBytes: 20,
+              verifiedFormatVersion: 1,
+              parts: [],
+            }),
+          }),
+        ),
+        await failure(t.free.paletteHead(kid.actor, { catalogAudience: 'kids' })),
+        await failure(
+          t.free.paletteTicket(kid.actor, {
+            catalogAudience: 'kids',
+            nonce: randomUUID(),
+            revision: 1,
+          }),
+        ),
+        await failure(t.free.studioHead(kid.actor, { catalogAudience: 'kids', itemId: 'k-jogo' })),
+        await failure(
+          t.free.studioTicket(kid.actor, {
+            catalogAudience: 'kids',
+            itemId: 'k-jogo',
+            nonce: randomUUID(),
+            revision: 2,
+          }),
+        ),
+        await failure(t.pinta.commit(kid.actor, { catalogAudience: 'kids', opId: randomUUID() })),
+        await failure(t.pinta.abort(kid.actor, { catalogAudience: 'kids', opId: randomUUID() })),
       ])
         expect(refusal).toBeInstanceOf(CreationReopenRequiredError)
       const [canonicalBefore] = await q()<{ count: number }[]>`
@@ -472,6 +513,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           })
         ).kind,
       ).toBe('legacy')
+      // As leituras da paleta e da cabeça do Estúdio selado chegam ao repositório (o comando estrito).
+      expect(await failure(t.free.paletteHead(kid.actor, { catalogAudience: 'kids' }))).toBeNull()
+      expect(
+        await failure(t.free.studioHead(kid.actor, { catalogAudience: 'kids', itemId: 'k-jogo' })),
+      ).toBeNull()
       const downloaded = await t.free.download(kid.actor, { ...kidMolda, itemId: 'k-molda' })
       expect(downloaded.result.storageKey).toBe(
         canonicalCreationObjectKey(kidIdentity, kidMoldaRef),
@@ -569,6 +615,20 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await home.candidates(ids.kid, 10)).find((c) => c.itemId === 'k-jogo')?.name).toBe(
         'Nome canônico',
       )
+      // Apagar no canônico: a obra some da escolha e de `current()`, sem voltar pelo V1 (que ainda
+      // tem a linha antiga).
+      expect(
+        (
+          await t.free.remove(kid.actor, {
+            tool: 'studio',
+            catalogAudience: 'kids',
+            itemId: 'k-jogo',
+            baseRevision: 1,
+          })
+        ).result.deleted,
+      ).toBe(true)
+      expect((await home.candidates(ids.kid, 10)).map((c) => c.itemId)).not.toContain('k-jogo')
+      expect(await home.current(ids.kid, 'k-jogo')).toBeNull()
       await useCreationSourceMode(connection, 'legacy')
       expect((await home.candidates(ids.kid, 10)).find((c) => c.itemId === 'k-jogo')?.name).toBe(
         'Obra',

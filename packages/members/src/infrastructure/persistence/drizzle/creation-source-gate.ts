@@ -21,9 +21,14 @@ import { creationSourceControls } from './schema'
 
 /**
  * Virada, lote V5: a regra dos transportes canônicos da família e do adulto
- * (`canonicalCreationSourceRefusal`) sob a mesma trava compartilhada e a mesma leitura do gatilho 0219 dos gravadores V1
- * (`creation-source:creations` e a linha de controle `FOR SHARE`). Numa transação só de leitura
- * (`snapshot`) o `FOR SHARE` não existe: a trava compartilhada vale e o modo vem da fotografia.
+ * (`canonicalCreationSourceRefusal`).
+ *
+ * - Escrita (`share`): a mesma trava compartilhada e a mesma leitura do gatilho 0219 dos gravadores
+ *   V1 (`creation-source:creations` e a linha de controle `FOR SHARE`); o freeze, a volta e a
+ *   desativação esperam esta transação.
+ * - Leitura (`snapshot`, transação só de leitura): só a linha de controle da fotografia, sem a
+ *   trava. A fotografia REPEATABLE READ já nasceu antes de qualquer trava, então a trava não daria
+ *   segurança, e leituras contínuas em `canonical` atrasariam o laço do freeze e da desativação.
  *
  * Confere a linha de controle (estado e a chave estrangeira da operação, que o banco garante), sem
  * ler o registro da operação: o leitor do registro da ativação (V2) chega com a V7.
@@ -33,10 +38,12 @@ export async function assertCanonicalCreationSource(
   beforeSql: () => Promise<void>,
   access: 'snapshot' | 'share',
 ) {
-  await beforeSql()
-  await tx.execute(
-    sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
-  )
+  if (access === 'share') {
+    await beforeSql()
+    await tx.execute(
+      sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
+    )
+  }
   await beforeSql()
   const query = tx
     .select({

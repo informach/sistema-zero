@@ -46,3 +46,20 @@ export async function useCreationSourceMode(
   await sql`update members.creation_source_controls
     set mode='canonical', version=2, operation_id=${existing.id} where id='creations'`
 }
+
+/** Roda `work` com a fonte no modo pedido e volta ao modo de antes, mesmo se `work` falhar. */
+export async function withCreationSourceMode<T>(
+  connection: DbConnection,
+  mode: 'legacy' | 'canonical',
+  work: () => Promise<T>,
+): Promise<T> {
+  const [current] = await connection.sql<{ mode: string }[]>`
+    select mode from members.creation_source_controls where id='creations'`
+  const previous = current?.mode === 'canonical' ? 'canonical' : 'legacy'
+  await useCreationSourceMode(connection, mode)
+  try {
+    return await work()
+  } finally {
+    await useCreationSourceMode(connection, previous)
+  }
+}

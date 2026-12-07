@@ -129,9 +129,8 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
        */
       schoolOriginAdmission?: Pick<SchoolOriginAdmissionReader, 'admitted'>
       /**
-       * Virada, lote V5: o modo da fonte global para a família e o adulto dizerem onde guardam os
-       * rascunhos da aula (`lessonDraftSource`). Sem a porta, ou com a leitura falhando, nada muda:
-       * o V1 de sempre (que já recusa sozinho fora do `legacy`).
+       * Virada, lote V5: o modo da fonte global para a família e o adulto dizerem a pausa da virada
+       * (`lessonDraftSource: 'migrating'`). Sem a porta, ou com a leitura falhando, nada muda.
        */
       creationSourceGate?: CreationSourceModeReader
       sections: LearnerSectionProgressionService
@@ -784,10 +783,12 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
    * Virada, lote V5: `lessonDraftSource` para todo sujeito de uma sessão de conta.
    *
    * - O perfil de origem institucional: a regra do C3b, igual (abaixo).
-   * - A família e o adulto, pela fonte global: `canonical` guarda no armazenamento canônico (o
-   *   transporte `/members/internal/lesson-creations`), `frozen` é `migrating` (a pausa da
-   *   virada) e `legacy` fica sem o campo, como hoje (o V1 de sempre). A leitura do modo vai junto
-   *   com a da aula; se falha, fica sem o campo (o V1 recusa sozinho fora do `legacy`).
+   * - A família e o adulto: só `migrating` com a fonte em `frozen` (a pausa da virada; o cliente de
+   *   hoje trata como a nuvem de sempre, e o V1 responde 503 com `retry-after`). Em `legacy` e em
+   *   `canonical`, sem o campo, como antes: o cliente de hoje leva `canonical` ao transporte da
+   *   casa da escola, então o valor da família e do adulto vem com a V6, distinto
+   *   (`canonical_subject`), junto com o cliente. A leitura do modo vai junto com a da aula; se
+   *   falha, fica sem o campo.
    */
   private async lessonDraftSource(
     request: LearningExecutionRequest,
@@ -804,9 +805,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     } catch {
       return undefined
     }
-    if (mode === 'canonical') return 'canonical' as const
-    if (mode === 'frozen') return 'migrating' as const
-    return undefined
+    return mode === 'frozen' ? ('migrating' as const) : undefined
   }
 
   /**

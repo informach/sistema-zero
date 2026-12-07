@@ -318,7 +318,7 @@ describe('gravador e leitor canônicos da família e do adulto (Bloqueio A, fech
   test.each([
     ['learner_profile', 'perfil da família'],
     ['adult_account', 'adulto'],
-  ] as const)('%s (%s) em canonical: escreve e lê; a leitura usa a fotografia, sem FOR SHARE', async (kind) => {
+  ] as const)('%s (%s) em canonical: escreve e lê; a leitura usa a fotografia, sem a trava nem FOR SHARE', async (kind) => {
     const context = LearningCreationContext.capture(freeToolActorFixture({ clock, kind }), clock)
     const write = canonicalTx('canonical')
     expect(
@@ -328,9 +328,11 @@ describe('gravador e leitor canônicos da família e do adulto (Bloqueio A, fech
     expect(
       await refusal(() => assertCanonicalCreationRead(read.tx, async () => {}, context)),
     ).toBeNull()
-    expect(read.log).toHaveLength(2)
-    expect(read.log[0]).toContain('pg_advisory_xact_lock_shared')
-    expect(read.log[1]).not.toContain('for share')
+    // A leitura só lê a linha de controle da fotografia: sem a trava e sem FOR SHARE.
+    expect(read.log).toHaveLength(1)
+    expect(read.log[0]).toContain('"creation_source_controls"')
+    expect(read.log[0]).not.toContain('pg_advisory')
+    expect(read.log[0]).not.toContain('for share')
     for (const mode of ['legacy', 'frozen'] as const) {
       const blocked = canonicalTx(mode)
       expect(

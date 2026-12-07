@@ -521,13 +521,21 @@ describe('lessonDraftSource para todo sujeito', () => {
     expect('lessonDraftSource' in adult.view).toBe(false)
   })
 
-  test('canonical: `canonical`; frozen: `migrating`; a leitura que falha fica sem o campo', async () => {
-    expect((await open({ creator: accountId, mode: 'canonical' })).view.lessonDraftSource).toBe(
-      'canonical',
-    )
+  test('canonical também sem o campo (o cliente de hoje levaria ao transporte da escola); frozen: `migrating`', async () => {
+    for (const input of [
+      { creator: accountId, mode: 'canonical' as const },
+      { creator: null, kind: 'adult_account' as const, mode: 'canonical' as const },
+    ]) {
+      const opened = await open(input)
+      expect('lessonDraftSource' in opened.view).toBe(false)
+      expect(opened.reads).toEqual(['mode'])
+    }
     expect(
       (await open({ creator: null, kind: 'adult_account', mode: 'frozen' })).view.lessonDraftSource,
     ).toBe('migrating')
+    expect((await open({ creator: accountId, mode: 'frozen' })).view.lessonDraftSource).toBe(
+      'migrating',
+    )
     const failed = await open({ creator: accountId, mode: 'fails' })
     expect('lessonDraftSource' in failed.view).toBe(false)
     const unmounted = await open({ creator: accountId, gate: false })
