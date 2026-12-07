@@ -74,7 +74,7 @@ beforeAll(() => {
   }
 })
 
-describe('contrato transversal dos 192 exemplos da KitGallery', () => {
+describe('contrato transversal dos 196 exemplos da KitGallery', () => {
   it('Duelo starts with the same block identities used after its first hydration', () => {
     const entry = catalogEntries().find((entry) => entry.key === 'game-2d:Duelo de Heróis')!
     const original = structuredClone(entry.ir)
@@ -100,12 +100,12 @@ describe('contrato transversal dos 192 exemplos da KitGallery', () => {
     const contractKeys = EXAMPLE_QA_CONTRACTS.map((contract) => contract.key).sort()
 
     expect(catalogKeys).toEqual(contractKeys)
-    // 192 desde 04/12/2026: os 6 exemplos do Jogo de Treino.
-    expect(catalogKeys).toHaveLength(192)
-    expect(new Set(catalogKeys).size).toBe(192)
+    // 192 desde 04/12/2026: os 6 exemplos do Jogo de Treino. 196 desde 07/12/2026: os 4 da Cena Viva.
+    expect(catalogKeys).toHaveLength(196)
+    expect(new Set(catalogKeys).size).toBe(196)
   })
 
-  it('mantém a classificação acordada: 151 jogos, 29 demos e 12 explorações', () => {
+  it('mantém a classificação acordada: 155 jogos, 29 demos e 12 explorações', () => {
     // 131 até 13/09/2026: "Chuva de números" e "Quiz de números" entraram como JOGOS.
     // 136 até 24/10/2026: "Pega-Estrelas" e "Meu herói do Molda" (Jogo 3D, review 3D lote 7).
     // 138 até 24/10/2026: "Caça às Estrelas" (Mundo 3D, review 3D lote 10).
@@ -116,8 +116,8 @@ describe('contrato transversal dos 192 exemplos da KitGallery', () => {
     const counts = { game: 0, demo: 0, exploration: 0 }
     for (const contract of EXAMPLE_QA_CONTRACTS) counts[contract.experience] += 1
     // Review 2D: nove receitas básicas e dez avançadas são demonstrações.
-    // 151 desde 04/12/2026: os 6 jogos de treino.
-    expect(counts).toEqual({ game: 151, demo: 29, exploration: 12 })
+    // 151 desde 04/12/2026: os 6 jogos de treino. 155 desde 07/12/2026: os 4 da Cena Viva.
+    expect(counts).toEqual({ game: 155, demo: 29, exploration: 12 })
   })
 
   const contractsByKey = new Map<string, ExampleQAContract>(

@@ -10,6 +10,7 @@ export const ExtensionPermissionSchema = z.enum([
   'audio',
   'storage',
   'network',
+  'microphone',
 ])
 
 // Pré-guarda de profundidade/tamanho do IR de exemplo. O SZIRSchema é recursivo

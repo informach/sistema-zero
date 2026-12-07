@@ -168,6 +168,18 @@ export type BlockDefinition = BlockDefinitionBase &
         migration?: never
       }
     | {
+        /**
+         * Chapéu de extensão (`HatExtensionAreaSet`, os "Quando…" da Cena Viva): uma raiz como as
+         * áreas, mas com os comandos encaixados EMBAIXO e sem nada em cima.
+         */
+        type: ExtensionAreaFrameType
+        previousStatement?: never
+        nextStatement: string | string[]
+        output?: never
+        placement?: never
+        migration?: never
+      }
+    | {
         previousStatement: ContentStatementCheck
         nextStatement: ContentStatementCheck
         output?: never

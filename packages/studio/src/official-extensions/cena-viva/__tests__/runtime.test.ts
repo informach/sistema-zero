@@ -1,0 +1,472 @@
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { extensionEsmImports } from '../../../extensions/runtime'
+import { compileStatements } from '../../../generators/js'
+import { parseJS } from '../../../parsers/js'
+import { gameTwoDRuntime } from '../../game-2d/runtime'
+import { cenaVivaExtension } from '..'
+import {
+  cenaViva3DRuntime,
+  cenaVivaRuntime,
+  cenaVivaRuntimeForVariant,
+  cenaVivaRuntimeSource,
+} from '../runtime'
+import { cenaVivaRuntimeVariant } from '../variant'
+
+/**
+ * O motor da linguagem rodando como na prévia (o texto inteiro, no escopo global), com um relógio
+ * de mentira: o teste avança o tempo e confere onde cada personagem está.
+ */
+type Fn = (...args: unknown[]) => unknown
+interface CenaApi {
+  runProject(fn: Fn): void
+  cena(def: unknown): void
+  restart(): void
+  stop(): void
+  pause(): void
+  resume(): void
+  disposeAll(): void
+  tocar(name: string): void
+  usarPalco(stage: Record<string, Fn>): void
+  estado(): {
+    cena: string
+    luz: boolean
+    estrelas: number
+    fim: boolean
+    rodando: number
+    personagens: {
+      quem: string
+      coluna: number
+      linha: number
+      aparece: boolean
+      tamanho: number
+      cara: string
+      desenho: number
+    }[]
+  }
+}
+type Win = typeof globalThis & { SZCenaViva?: CenaApi; __SZProjectLifecycle?: unknown }
+const win = window as unknown as Win
+
+// ---------------------------------------------------------------- relógio de mentira
+let now = 0
+let queue: { at: number; id: number; fn: () => void }[] = []
+let nextId = 1
+const realSetTimeout = globalThis.setTimeout
+const realClearTimeout = globalThis.clearTimeout
+
+function advance(ms: number) {
+  const until = now + ms
+  for (;;) {
+    queue.sort((a, b) => a.at - b.at || a.id - b.id)
+    const first = queue[0]
+    if (!first || first.at > until) break
+    queue.shift()
+    now = first.at
+    first.fn()
+  }
+  now = until
+}
+
+beforeEach(() => {
+  now = 0
+  queue = []
+  globalThis.setTimeout = ((fn: () => void, ms?: number) => {
+    const id = nextId++
+    queue.push({ at: now + Math.max(0, ms ?? 0), id, fn })
+    return id
+  }) as unknown as typeof setTimeout
+  globalThis.clearTimeout = ((id: number) => {
+    queue = queue.filter((entry) => entry.id !== id)
+  }) as unknown as typeof clearTimeout
+  delete win.SZCenaViva
+  delete win.__SZProjectLifecycle
+})
+afterEach(() => {
+  win.SZCenaViva?.disposeAll()
+  globalThis.setTimeout = realSetTimeout
+  globalThis.clearTimeout = realClearTimeout
+})
+
+/** Roda um programa escrito como a Ponte o escreveria (o código passa pelo parser e o gerador). */
+function boot(source: string): CenaApi {
+  // O mesmo caminho do projeto: código → IR → código gerado (sem a casca do ciclo de vida).
+  const code = compileStatements(parseJS(source), 0)
+  new Function(cenaVivaRuntimeSource)()
+  const api = win.SZCenaViva as CenaApi
+  const program = new Function('SZCenaViva', code)
+  api.runProject(() => program(api))
+  return api
+}
+
+const where = (api: CenaApi, quem: string) => {
+  const actor = api.estado().personagens.find((p) => p.quem === quem)
+  return actor ? [actor.coluna, actor.linha] : null
+}
+
+const scene = (scripts: string, cast = '{ quem: "pronta:gato", coluna: 1, linha: 2 }') => `
+SZCenaViva.cena({
+  palco: "2d",
+  inicio: "pronta:praia",
+  elenco: [${cast}],
+  roteiros: [${scripts}],
+});`
+
+const script = (quando: string, quem: string, com: string, body: string) => `{
+  quando: "${quando}", quem: "${quem}", com: [${com}],
+  fazer: function (eu) { ${body} },
+}`
+
+describe('motor da Cena Viva', () => {
+  test('o texto injetado não tem crase nem interpolação', () => {
+    expect(cenaVivaRuntime.includes('`')).toBe(false)
+    expect(cenaVivaRuntime.includes('${')).toBe(false)
+  })
+
+  test('o motor é o Jogo 2D inteiro mais uma camada pequena (catraca de tamanho)', () => {
+    // ⚠️ Catraca com piso: o teto é o tamanho medido em 07/12/2026 com folga pequena; o piso pega
+    // um motor que sumiu. Subir o teto só com o motivo escrito aqui.
+    // - 35.036: a primeira medida (a maior parte nas figuras SVG das artes prontas e das caras);
+    // - 38.433: a revisão do C3 (o Parar volta ao começo, o som para) e a casca comum aos dois
+    //   palcos (C6), com a vista 2D à parte.
+    expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
+    const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
+    expect(layer).toBeLessThanOrEqual(40_000)
+    expect(layer).toBeGreaterThanOrEqual(19_000)
+  })
+
+  test('a mesa 3D é outra variante: módulo com o three, e só ela pede o importmap', () => {
+    const code3d = 'SZCenaViva.cena({\n  palco: "3d",\n  inicio: "pronta:praia",'
+    const code2d = 'SZCenaViva.cena({\n  palco: "2d",\n  inicio: "pronta:praia",'
+    expect(cenaVivaRuntimeVariant({ code: code3d })).toBe('3d')
+    expect(cenaVivaRuntimeVariant({ code: code2d })).toBe('')
+    expect(cenaVivaRuntimeVariant({ code: '// palco: "3d"' })).toBe('')
+    expect(cenaVivaRuntimeForVariant('3d')).toBe(cenaViva3DRuntime)
+    expect(cenaVivaRuntimeForVariant('')).toBe(cenaVivaRuntime)
+    // O 2D continua script clássico (sem importmap); o 3D pede o three e os addons do carregador.
+    expect(extensionEsmImports(cenaVivaExtension, { code: code2d })).toBeUndefined()
+    const imports3d = extensionEsmImports(cenaVivaExtension, { code: code3d }) ?? {}
+    expect(Object.keys(imports3d).sort()).toEqual([
+      'three',
+      'three/addons/loaders/GLTFLoader.js',
+      'three/addons/utils/SkeletonUtils.js',
+    ])
+    expect(cenaViva3DRuntime.startsWith("import * as THREE from 'three';\n")).toBe(true)
+    expect(cenaViva3DRuntime.includes('`')).toBe(false)
+    expect(cenaViva3DRuntime.includes('${')).toBe(false)
+    expect(cenaViva3DRuntime.split('function createSzModels(').length).toBe(2)
+    expect(cenaViva3DRuntime.includes('__SZ_THREE_MODELS_RUNTIME__')).toBe(false)
+    expect(cenaVivaRuntime.includes('createSzModels')).toBe(false)
+    expect(cenaVivaRuntime.includes('THREE.')).toBe(false)
+  })
+
+  test('começa sozinho e anda casa a casa, um passo de cada vez', () => {
+    const api = boot(
+      scene(script('comecar', 'pronta:gato', '', 'eu.andar("direita", 3); eu.andar("cima", 1);')),
+    )
+    expect(where(api, 'pronta:gato')).toEqual([1, 2])
+    advance(0)
+    expect(where(api, 'pronta:gato')).toEqual([2, 2])
+    advance(360)
+    expect(where(api, 'pronta:gato')).toEqual([3, 2])
+    advance(360 * 2)
+    expect(where(api, 'pronta:gato')).toEqual([4, 1])
+    advance(1000)
+    expect(api.estado().rodando).toBe(0)
+  })
+
+  test('na borda o personagem para (não sai do palco)', () => {
+    const api = boot(scene(script('comecar', 'pronta:gato', '', 'eu.andar("esquerda", 4);')))
+    advance(5000)
+    expect(where(api, 'pronta:gato')).toEqual([0, 2])
+  })
+
+  test('repetir faz de novo; "sempre" não trava a página', () => {
+    const api = boot(
+      scene(
+        script(
+          'comecar',
+          'pronta:gato',
+          '',
+          'eu.repetir(2, function () { eu.andar("direita", 1); });',
+        ) +
+          ',' +
+          script(
+            'tocar',
+            'pronta:gato',
+            '',
+            'eu.repetir("sempre", function () { eu.cara("feliz"); eu.cara("triste"); });',
+          ),
+      ),
+    )
+    advance(2000)
+    expect(where(api, 'pronta:gato')).toEqual([3, 2])
+    api.tocar('pronta:gato')
+    advance(100)
+    expect(api.estado().rodando).toBe(1)
+    expect(['feliz', 'triste']).toContain(api.estado().personagens[0]?.cara ?? '')
+  })
+
+  test('tocar, encostar, juntar estrelas e fim', () => {
+    const api = boot(
+      scene(
+        [
+          script('tocar', 'pronta:gato', '', 'eu.irAte("pronta:estrela");'),
+          script(
+            'encostar',
+            'pronta:estrela',
+            '"pronta:gato"',
+            'eu.estrela(); eu.estrela(); eu.estrela(); eu.mostrar("sumir");',
+          ),
+          script('juntar', 'pronta:gato', '"3"', 'eu.cara("feliz"); eu.fim();'),
+        ].join(','),
+        '{ quem: "pronta:gato", coluna: 1, linha: 2 }, { quem: "pronta:estrela", coluna: 3, linha: 1 }',
+      ),
+    )
+    advance(100)
+    expect(api.estado().estrelas).toBe(0)
+    api.tocar('pronta:gato')
+    advance(5000)
+    const estado = api.estado()
+    expect(where(api, 'pronta:gato')).toEqual([3, 1])
+    expect(estado.estrelas).toBe(3)
+    expect(estado.personagens.find((p) => p.quem === 'pronta:estrela')?.aparece).toBe(false)
+    expect(estado.personagens.find((p) => p.quem === 'pronta:gato')?.cara).toBe('feliz')
+    expect(estado.fim).toBe(true)
+    // Depois do fim, nada mais acontece.
+    api.tocar('pronta:gato')
+    advance(1000)
+    expect(api.estado().rodando).toBe(0)
+    expect(where(api, 'pronta:gato')).toEqual([3, 1])
+  })
+
+  test('luz: "Quando acender" só quando passa de apagada para acesa', () => {
+    const api = boot(
+      scene(
+        [
+          script(
+            'comecar',
+            'pronta:gato',
+            '',
+            'eu.luz("apagar"); eu.esperar(1); eu.luz("acender");',
+          ),
+          script('acender', 'pronta:gato', '', 'eu.tamanho("crescer");'),
+        ].join(','),
+      ),
+    )
+    advance(3000)
+    expect(api.estado().luz).toBe(true)
+    expect(api.estado().personagens[0]?.tamanho).toBe(1.25)
+  })
+
+  test('mudar de cena para o que estava acontecendo e começa a próxima parte', () => {
+    const api = boot(
+      scene(
+        [
+          script(
+            'cena',
+            'pronta:gato',
+            '"pronta:praia"',
+            'eu.mudarCena("pronta:floresta"); eu.andar("direita", 4);',
+          ),
+          script('cena', 'pronta:gato', '"pronta:floresta"', 'eu.pular(); eu.desenho(2);'),
+        ].join(','),
+      ),
+    )
+    advance(3000)
+    expect(api.estado().cena).toBe('pronta:floresta')
+    expect(where(api, 'pronta:gato')).toEqual([1, 2])
+    expect(api.estado().personagens[0]?.desenho).toBe(2)
+  })
+
+  test('rodar de novo volta ao começo; voltar leva à casa onde começou', () => {
+    const api = boot(
+      scene(
+        script('comecar', 'pronta:gato', '', 'eu.andar("direita", 2); eu.estrela(); eu.voltar();'),
+      ),
+    )
+    advance(400)
+    expect(where(api, 'pronta:gato')).not.toEqual([1, 2])
+    advance(3000)
+    expect(where(api, 'pronta:gato')).toEqual([1, 2])
+    expect(api.estado().estrelas).toBe(1)
+    api.restart()
+    expect(api.estado().estrelas).toBe(0)
+    advance(100)
+    expect(where(api, 'pronta:gato')).toEqual([2, 2])
+  })
+
+  test('parar congela; pausar e continuar seguem de onde estavam', () => {
+    const api = boot(scene(script('comecar', 'pronta:gato', '', 'eu.andar("direita", 4);')))
+    advance(400)
+    api.pause()
+    const paused = where(api, 'pronta:gato')
+    advance(2000)
+    expect(where(api, 'pronta:gato')).toEqual(paused)
+    api.resume()
+    advance(2000)
+    expect(where(api, 'pronta:gato')).toEqual([5, 2])
+    api.restart()
+    advance(400)
+    api.stop()
+    const stopped = where(api, 'pronta:gato')
+    advance(2000)
+    expect(where(api, 'pronta:gato')).toEqual(stopped)
+  })
+
+  test('pausar guarda o tempo que faltava (continuar não pula a espera)', () => {
+    const api = boot(
+      scene(script('comecar', 'pronta:gato', '', 'eu.esperar(3); eu.andar("direita", 1);')),
+    )
+    advance(100)
+    api.pause()
+    advance(5000)
+    api.resume()
+    advance(1800)
+    expect(where(api, 'pronta:gato')).toEqual([1, 2])
+    advance(200)
+    expect(where(api, 'pronta:gato')).toEqual([2, 2])
+  })
+
+  test('sumir e aparecer na mesma casa é um encontro novo', () => {
+    const api = boot(
+      scene(
+        [
+          script(
+            'comecar',
+            'pronta:gato',
+            '',
+            'eu.irAte("pronta:estrela"); eu.mostrar("sumir"); eu.esperar(1); eu.mostrar("aparecer");',
+          ),
+          script('encostar', 'pronta:estrela', '"pronta:gato"', 'eu.estrela();'),
+        ].join(','),
+        '{ quem: "pronta:gato", coluna: 1, linha: 2 }, { quem: "pronta:estrela", coluna: 2, linha: 2 }',
+      ),
+    )
+    advance(5000)
+    expect(api.estado().estrelas).toBe(2)
+  })
+
+  test('uma segunda cena substitui a primeira por inteiro', () => {
+    const api = boot(
+      scene(
+        script('comecar', 'pronta:gato', '', 'eu.repetir("sempre", function () { eu.pular(); });'),
+      ),
+    )
+    advance(1000)
+    expect(api.estado().rodando).toBe(1)
+    api.cena({
+      palco: '2d',
+      inicio: 'pronta:praia',
+      elenco: [{ quem: 'pronta:peixe', coluna: 0, linha: 0 }],
+      roteiros: [],
+    })
+    advance(2000)
+    expect(api.estado().rodando).toBe(0)
+    expect(api.estado().personagens.map((p) => p.quem)).toEqual(['pronta:peixe'])
+  })
+
+  test('mudar para a cena em que já se está não vira laço', () => {
+    const calls: string[] = []
+    const api = boot(
+      scene(script('cena', 'pronta:gato', '"pronta:praia"', 'eu.mudarCena("pronta:praia");')),
+    )
+    api.usarPalco({
+      scene: (name: unknown) => {
+        calls.push(String(name))
+      },
+    })
+    advance(2000)
+    expect(calls).toEqual([])
+    expect(api.estado().rodando).toBe(0)
+  })
+
+  test('o palco recebe cada mudança para desenhar', () => {
+    const calls: string[] = []
+    const api = boot(
+      scene(
+        script(
+          'comecar',
+          'pronta:gato',
+          '',
+          'eu.pular(); eu.som("sino"); eu.nota("mi"); eu.estrela();',
+        ),
+      ),
+    )
+    const stage: Record<string, Fn> = {}
+    for (const name of ['mount', 'jump', 'sound', 'note', 'stars'])
+      stage[name] = (...args: unknown[]) => {
+        calls.push(`${name}:${args.map(String).join(',')}`)
+      }
+    api.usarPalco(stage)
+    advance(5000)
+    expect(calls[0]?.startsWith('mount:')).toBe(true)
+    expect(calls.slice(1)).toEqual([
+      'jump:pronta:gato,520',
+      'sound:pronta:gato,sino',
+      'note:pronta:gato,mi',
+      'stars:1',
+    ])
+  })
+
+  test('um palco que falha não derruba o jogo', () => {
+    const api = boot(
+      scene(script('comecar', 'pronta:gato', '', 'eu.pular(); eu.andar("direita", 1);')),
+    )
+    const warn = console.warn
+    console.warn = () => {}
+    try {
+      api.usarPalco({
+        jump: () => {
+          throw new Error('quebrou')
+        },
+      })
+      advance(3000)
+    } finally {
+      console.warn = warn
+    }
+    expect(where(api, 'pronta:gato')).toEqual([2, 2])
+  })
+})
+
+describe('código sem o ciclo de vida (escrito à mão)', () => {
+  test('o Rodar roda de novo a última cena', () => {
+    new Function(cenaVivaRuntimeSource)()
+    const api = win.SZCenaViva as CenaApi
+    new Function(
+      'SZCenaViva',
+      compileStatements(
+        parseJS(scene(script('comecar', 'pronta:gato', '', 'eu.andar("direita", 2);'))),
+        0,
+      ),
+    )(api)
+    advance(5_000)
+    expect(where(api, 'pronta:gato')).toEqual([3, 2])
+    api.restart()
+    expect(where(api, 'pronta:gato')).toEqual([1, 2])
+    advance(5_000)
+    expect(where(api, 'pronta:gato')).toEqual([3, 2])
+  })
+})
+
+describe('o jogo das três estrelas (trilha da Faísca, item 7)', () => {
+  test('a estrela pega pula adiante; o gato a alcança três vezes e comemora', () => {
+    const api = boot(
+      scene(
+        [
+          script('comecar', 'pronta:gato', '', 'eu.andar("direita", 4);'),
+          script(
+            'encostar',
+            'pronta:estrela',
+            '"pronta:gato"',
+            'eu.estrela(); eu.andar("direita", 2);',
+          ),
+          script('juntar', 'pronta:gato', '"3"', 'eu.cara("feliz"); eu.fim();'),
+        ].join(','),
+        '{ quem: "pronta:gato", coluna: 0, linha: 1 }, { quem: "pronta:estrela", coluna: 1, linha: 1 }',
+      ),
+    )
+    advance(20_000)
+    const estado = api.estado()
+    expect({ estrelas: estado.estrelas, fim: estado.fim }).toEqual({ estrelas: 3, fim: true })
+  })
+})

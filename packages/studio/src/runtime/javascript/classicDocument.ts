@@ -1,5 +1,6 @@
 import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import {
+  extensionsEsmImports,
   loadExtensionBootstrapScript,
   loadExtensionBootstrapScripts,
   uniqueExtensionIds,
@@ -13,8 +14,14 @@ import type { PreparedPreviewPrelude } from '../../preview/executionPrelude'
 import { carregarModuloDeCenas3D, type ModuloDeCenas3D } from '../../three/scene3dResources'
 import type { JavaScriptRegionalMaterials } from './pintaRegionalMaterials'
 
-/** Host-owned JavaScript catalog metadata; it does not load extension code. */
-export function resolveJavaScriptClassicExtensions(ids: readonly string[]) {
+/**
+ * Host-owned JavaScript catalog metadata; it does not load extension code. `bootstrapContext`
+ * picks the variant-only ESM imports (`esmImportsByVariant`); without it, only the fixed ones.
+ */
+export function resolveJavaScriptClassicExtensions(
+  ids: readonly string[],
+  bootstrapContext?: ExtensionBootstrapContext,
+) {
   const unique = uniqueExtensionIds(ids)
   const composition = inspectExtensionRoles(unique)
   if (!composition.ok)
@@ -27,10 +34,9 @@ export function resolveJavaScriptClassicExtensions(ids: readonly string[]) {
       )
     return extension
   })
-  const extensionImports: Record<string, string> = {}
+  const extensionImports = extensionsEsmImports(extensions, bootstrapContext)
   const permissions = new Set<ExtensionPermission>()
   for (const extension of extensions) {
-    if (extension.runtime.esmImports) Object.assign(extensionImports, extension.runtime.esmImports)
     for (const permission of extension.manifest.permissions) permissions.add(permission)
   }
   return { extensions, extensionImports, installedPermissions: [...permissions] }
@@ -57,7 +63,7 @@ export async function loadJavaScriptClassicResources(
   comCenas3D = false,
   regional?: JavaScriptRegionalMaterials,
 ): Promise<JavaScriptClassicResources> {
-  const context = resolveJavaScriptClassicExtensions(extensionIds)
+  const context = resolveJavaScriptClassicExtensions(extensionIds, bootstrapContext)
   const [extensionScripts, gameUiFont, cenas3d] = await Promise.all([
     regional
       ? Promise.all(

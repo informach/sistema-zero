@@ -33,6 +33,8 @@ import type { StatementContext } from './blocks/types'
 import { codeIdeasPass, projectCodeIdeas } from './codeIdeas'
 
 type Area = keyof typeof PROJECT_CHECK_AREAS
+/** Área ou chapéu de extensão: a mesma forma que o core conta (`project-structure.ts`). */
+const EXTENSION_FRAME = /^sz_frame_[a-z0-9]+_[a-z0-9]+$/
 type Rule = Extract<SectionStructureRule, { type: 'usesBlock' }>
 const valueBlockTypes = new Set(
   SERVER_BLOCK_CATALOG.filter((block) => block.connections.output !== undefined).map(
@@ -477,6 +479,64 @@ export function projectCheckAuthoring(workspace: unknown) {
     (Object.keys(PROJECT_CHECK_AREAS) as Area[]).filter((area) =>
       reachable(rule.blockType, area, rule.withinBlock),
     )
+  // Áreas e chapéus próprios de uma extensão (`sz_frame_<extensão>_<nome>`, a mesma regra do core
+  // em `project-structure.ts`): o que a criança encaixa DENTRO deles (o Jogo de Treino) ou EMBAIXO
+  // (os "Quando" da Cena Viva) conta para o objetivo SEM área declarada.
+  const extensionFrames = available.filter(
+    (block) => block.contract.domain === 'frame' && EXTENSION_FRAME.test(block.type),
+  )
+  const followersCache = new Map<string, ServerBlockCatalogEntry[]>()
+  /** Quem encaixa embaixo do bloco (a sequência de um chapéu e dos comandos dele). */
+  function followers(block: ServerBlockCatalogEntry) {
+    const below = block.connections.next
+    if (below === undefined) return []
+    let found = followersCache.get(block.type)
+    if (!found) {
+      found = available.filter(
+        (candidate) =>
+          candidate.connections.previous !== undefined &&
+          candidate.contract.domain !== 'frame' &&
+          compatible(below, candidate.connections.previous),
+      )
+      followersCache.set(block.type, found)
+    }
+    return found
+  }
+  const extensionReachCache = new Map<string, boolean>()
+  function reachableInExtension(type: string, within?: string): boolean {
+    const key = `${type}:${within ?? ''}`
+    const cached = extensionReachCache.get(key)
+    if (cached !== undefined) return cached
+    // O próprio chapéu ou área de extensão é um começo de programa que a criança põe na bancada.
+    let found = !within && extensionFrames.some((frame) => frame.type === type)
+    for (const frame of extensionFrames) {
+      if (found || !byType.has(type) || (within && !byType.has(within))) break
+      const queue = [{ block: frame, inside: false }]
+      const visited = new Set<string>()
+      for (let index = 0; index < queue.length && !found; index++) {
+        const state = queue[index]
+        if (!state) continue
+        // Dentro de um bloco vale o "dentro de"; embaixo dele, não (é a mesma sequência).
+        const nested = state.inside || state.block.type === within
+        const steps = [
+          ...children(state.block).map((child) => ({ block: child, inside: nested })),
+          ...followers(state.block).map((child) => ({ block: child, inside: state.inside })),
+        ]
+        for (const step of steps) {
+          if (step.block.type === type && (!within || step.inside)) {
+            found = true
+            break
+          }
+          const stepKey = `${step.block.type}:${step.inside}`
+          if (visited.has(stepKey)) continue
+          visited.add(stepKey)
+          queue.push(step)
+        }
+      }
+    }
+    extensionReachCache.set(key, found)
+    return found
+  }
   const suggestions = new Map<string, Map<Area, Set<string>>>()
   function containers(rule: Rule) {
     let byArea = suggestions.get(rule.blockType)
@@ -563,6 +623,12 @@ export function projectCheckAuthoring(workspace: unknown) {
         'O bloco do objetivo não está disponível neste Estúdio. Confira a lista de blocos, o nível e as extensões instaladas.',
       ]
     const validAreas = areas(rule)
+    const viaExtension = !rule.area && reachableInExtension(rule.blockType, rule.withinBlock)
+    const sameSequence = (following: ServerBlockCatalogEntry) =>
+      areas({ type: 'usesBlock', blockType: following.type }).some(
+        (area) => validAreas.includes(area) && (!rule.area || area === rule.area),
+      ) ||
+      (viaExtension && reachableInExtension(following.type, rule.withinBlock))
     const errors: string[] = []
     if (
       rule.count !== undefined &&
@@ -576,9 +642,7 @@ export function projectCheckAuthoring(workspace: unknown) {
         block.connections.previous === undefined ||
         following.connections.previous === undefined ||
         !compatible(block.connections.previous, following.connections.previous) ||
-        !areas({ type: 'usesBlock', blockType: following.type }).some(
-          (area) => validAreas.includes(area) && (!rule.area || area === rule.area),
-        )
+        !sameSequence(following)
       )
         errors.push('A ordem precisa comparar dois comandos compatíveis na mesma sequência.')
     }
@@ -589,9 +653,7 @@ export function projectCheckAuthoring(workspace: unknown) {
         block.connections.previous === undefined ||
         following.connections.previous === undefined ||
         !compatible(block.connections.previous, following.connections.previous) ||
-        !areas({ type: 'usesBlock', blockType: following.type }).some(
-          (area) => validAreas.includes(area) && (!rule.area || area === rule.area),
-        )
+        !sameSequence(following)
       )
         errors.push('A ordem precisa comparar dois comandos compatíveis na mesma sequência.')
       else
@@ -604,7 +666,7 @@ export function projectCheckAuthoring(workspace: unknown) {
           }).map((error) => `Comando posterior: ${error}`),
         )
     }
-    if (!validAreas.length || (rule.area && !validAreas.includes(rule.area)))
+    if ((!validAreas.length && !viaExtension) || (rule.area && !validAreas.includes(rule.area)))
       errors.push(
         'O bloco não pode ser encaixado na área ou no contêiner escolhido com os blocos disponíveis nesta aula.',
       )

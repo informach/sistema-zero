@@ -62,6 +62,19 @@ export interface StudioFeatures {
    * aula nunca é apagado e as versões ocupariam espaço para sempre (revisão do lote 7).
    */
   projectHistory?: boolean
+  /**
+   * O editor no jeito da faixa Faísca (proposta Cena Viva, 06/12/2026), para quem ainda não lê:
+   * só as gavetas da extensão de blocos com figura, com ícone; sem Pesquisar, Áreas do projeto,
+   * Mais blocos, barra de baixo, Ponte e Zappy; encaixe mais fácil (raio 48), segurar para ouvir,
+   * tocar para encaixar e o aviso para deitar o tablet. Ficam Rodar, Parar, Desfazer e
+   * Compartilhar. Default: false. ⚠️ Fixado na montagem do editor de blocos (opções do Blockly).
+   */
+  faisca?: boolean
+  /**
+   * Palavras ao lado das figuras dos blocos com figura (faixa Explorador): a palavra acompanha a
+   * escolha ("feliz", "sumir"). Default: false.
+   */
+  blockWords?: boolean
 }
 
 /** Timeout default de processos não-interativos do terminal/dev-server (ms). */
@@ -159,6 +172,10 @@ export interface ResolvedStudioConfig {
   firstStepsTour: boolean
   /** O Histórico do projeto do Pro (ver `StudioFeatures.projectHistory`). */
   projectHistory: boolean
+  /** O editor no jeito da faixa Faísca (ver `StudioFeatures.faisca`). */
+  faisca: boolean
+  /** Palavras ao lado das figuras (ver `StudioFeatures.blockWords`). */
+  blockWords: boolean
   aiConfig: { provider?: AIProvider; model?: string; allowUserKey: boolean }
   allowedModes: readonly IDEMode[]
   previewSecurity: PreviewSecurityPolicy
@@ -202,6 +219,8 @@ export function resolveStudioConfig(
     professional,
     firstStepsTour: features?.firstStepsTour ?? false,
     projectHistory: features?.projectHistory ?? true,
+    faisca: features?.faisca ?? false,
+    blockWords: features?.blockWords ?? false,
     aiConfig: {
       provider: aiObject.provider,
       model: aiObject.model,
@@ -224,6 +243,8 @@ export const STANDALONE_CONFIG: ResolvedStudioConfig = {
   professional: false,
   firstStepsTour: false,
   projectHistory: false,
+  faisca: false,
+  blockWords: false,
   aiConfig: { allowUserKey: true },
   allowedModes: IDE_MODES,
   previewSecurity: DEFAULT_PREVIEW_SECURITY,

@@ -21,6 +21,7 @@ import { registerExtensionBlocks } from '../blocks'
 import { FRAME_BLOCKS } from '../blocks/frames'
 import { BEHAVIOR_AREAS_STATE_VERSION } from '../blocksStateVersion'
 import { buildIRFromWorkspace } from '../buildIR'
+import { isExtensionHatFrame } from '../extensionAreas'
 import { ensureBlocklyInitialized } from '../setup'
 import { buildCoreToolbox } from '../toolbox'
 import { buildWorkspaceStateFromIR } from '../workspaceState'
@@ -290,11 +291,12 @@ describe('🧩 Meus moldes — a área de definições', () => {
       // cerca os consumidores visíveis para impedir que um deles deixe de derivar
       // desse contrato numa mudança futura.
       const frames = FRAME_BLOCKS.filter((b) => !b.hidden).map((b) => b.type)
+      // Os chapéus de extensão (`sz_frame_cv_*`, os "Quando…" da Cena Viva) não são áreas: moram
+      // na paleta da extensão e não entram nesta conta.
       const noCatalogo = new Map(
-        SERVER_BLOCK_CATALOG.filter((e) => e.type.startsWith('sz_frame_')).map((e) => [
-          e.type,
-          e.area,
-        ]),
+        SERVER_BLOCK_CATALOG.filter(
+          (e) => e.type.startsWith('sz_frame_') && !isExtensionHatFrame(e.type),
+        ).map((e) => [e.type, e.area]),
       )
       // Nenhum frame sobra de fora, e nenhum é anunciado como área de outro.
       expect([...noCatalogo.keys()].sort()).toEqual([...frames].sort())

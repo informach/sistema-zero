@@ -4,24 +4,27 @@ import { type TrainingMethod, trainingMethod } from './catalog'
 
 /**
  * IR do Jogo de Treino. São poucos nós genéricos (o molde do `scene-2d`): cada um guarda o
- * método do catálogo e os argumentos, e o catálogo diz o que é válido. A união `JSStatement`
- * está perto do limite estrutural do TypeScript (TS2590), então a extensão custa quatro membros,
- * não um por bloco. Interfaces, não interseções, pelo mesmo motivo.
+ * método do catálogo e os argumentos, e o catálogo diz o que é válido.
+ *
+ * ⚠️ A união `JSStatement` está NO limite estrutural do TypeScript (TS2590): cada membro novo
+ * custa em todas as expressões que espalham a união. O comando e o "Quando…" são UM membro só
+ * (`TrainingCall`, com o corpo só no "Quando…"), como o `SceneStatement` do `scene-2d`; foi o que
+ * abriu o lugar da Cena Viva sem estourar o teto (07/12/2026). Interfaces, não interseções.
  */
 interface Common {
   __id?: string
 }
-export interface TrainingCommand extends Common {
-  type: 'jt:command'
+/** Um comando (`jt:command`) ou um "Quando…" (`jt:event`, com `body`): um membro da união. */
+export interface TrainingCall extends Common {
+  type: 'jt:command' | 'jt:event'
   method: string
   args: JSExpr[]
+  /** Só no "Quando…" (`jt:event`). */
+  body?: JSStatement[]
 }
-export interface TrainingEvent extends Common {
-  type: 'jt:event'
-  method: string
-  args: JSExpr[]
-  body: JSStatement[]
-}
+/** Visões estreitas do `TrainingCall` (não são membros próprios da união). */
+export type TrainingCommand = TrainingCall & { type: 'jt:command'; body?: undefined }
+export type TrainingEvent = TrainingCall & { type: 'jt:event'; body: JSStatement[] }
 /**
  * O jogo inteiro: as três áreas da extensão. Vive na seção "start" da IR (roda uma vez ao abrir),
  * e é o motor quem chama a regra a cada rodada.
@@ -41,7 +44,7 @@ export interface TrainingValue extends Common {
   args: JSExpr[]
 }
 
-export type TrainingStatement = TrainingCommand | TrainingEvent | TrainingGame
+export type TrainingStatement = TrainingCall | TrainingGame
 export type TrainingExpression = TrainingValue
 
 export const TRAINING_STATEMENT_TYPES = ['jt:command', 'jt:event', 'jt:game'] as const

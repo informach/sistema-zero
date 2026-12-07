@@ -18,6 +18,7 @@ import {
   storageRemoveCallToIR,
 } from '../codecs/web/nativeRuntimeParserCodec'
 import { isGuidedDomAttributeName, isGuidedDomElementTag, isGuidedDomProperty } from '../domSafety'
+import { cenaCallToIR } from '../official-extensions/cena-viva/codec'
 import { gameTwoDActionCallToIR } from '../official-extensions/game-2d/actionCodec'
 import { gameTwoDAudioCallToIR } from '../official-extensions/game-2d/audioCodec'
 import {
@@ -1987,6 +1988,8 @@ function mapExpressionStatement(
   // Duas checagens em vez de `??`: a união dos dois tipos de IR fica grande demais para o TS.
   const trainingCall = Jt.trainingCallToIR(expr, platformTools(source, ctx))
   if (trainingCall) return trainingCall
+  const cenaCall = cenaCallToIR(expr, platformTools(source, ctx))
+  if (cenaCall) return cenaCall
   const rulesCall = gameRulesCallToIR(expr, platformTools(source, ctx))
   if (rulesCall) return rulesCall
   const g3dCall = tryMatchGame3DCall(expr, source, ctx)

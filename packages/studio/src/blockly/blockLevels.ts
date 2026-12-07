@@ -300,6 +300,8 @@ export function resolveBlockLevel(type: string): BlockLevel {
   // Jogo de Treino: quem decide é o curso que libera os blocos (`studioUnlockBlocks`); o degrau
   // não esconde a extensão de quem está começando.
   if (type.startsWith('sz_jt_')) return 'iniciante-2d'
+  // Cena Viva: a faixa decide (ferramentas por faixa); o degrau não esconde de quem começa.
+  if (type.startsWith('sz_cv_') || type.startsWith('sz_frame_cv_')) return 'iniciante-2d'
   return 'iniciante-2d'
 }
 
