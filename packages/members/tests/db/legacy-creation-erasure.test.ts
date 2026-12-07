@@ -442,7 +442,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           const owners = [account, omitted, profile].sort()
           const intents = await q<{ scope: string; account_id: string; user_ids: string[] }[]>`
           select scope, account_id, user_ids from members.legacy_creation_erasure_intents`
-          expect(intents).toEqual([
+          expect([...intents]).toEqual([
             { scope: 'account_purge', account_id: account, user_ids: owners },
           ])
           const fences = await q<{ profile_id: string }[]>`

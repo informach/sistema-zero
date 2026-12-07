@@ -97,8 +97,8 @@ describe('a purga apaga as criações de cada sujeito sob a intenção dela', ()
       `creation-quota:${A}`,
     ])
     expect(receipts.map((receipt) => receipt.subject)).toEqual([
-      ...sorted.map((profileId) => ({ kind: 'learner_profile', profileId })),
-      { kind: 'adult_account', accountId: A },
+      ...sorted.map((profileId) => ({ kind: 'learner_profile' as const, profileId })),
+      { kind: 'adult_account' as const, accountId: A },
     ])
     for (const receipt of receipts) {
       expect(receipt.sourceMode).toBe('frozen')
