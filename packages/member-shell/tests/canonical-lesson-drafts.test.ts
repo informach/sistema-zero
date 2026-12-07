@@ -6,6 +6,7 @@
  */
 import { afterEach, describe, expect, test } from 'bun:test'
 import { gunzipSync, gzipSync } from 'node:zlib'
+import { canonicalJson } from '@sistemazero/core/creations'
 import {
   createMigratingLessonDraftCloud,
   creationSourceFromServer,
@@ -261,5 +262,79 @@ describe('o valor do servidor e o texto da pausa', () => {
     expect(text).toContain('neste aparelho')
     expect(text.includes('—')).toBe(false)
     expect(text.length).toBeLessThan(80)
+  })
+})
+
+describe('o rascunho do Estúdio importado do V1 abre pela régua da nuvem V1', () => {
+  /** A leitura e a baixa canônicas de um rascunho do Estúdio guardado como `stored`. */
+  function studioServer(stored: unknown, parts: Record<string, unknown> = {}) {
+    const objects = new Map<string, Uint8Array>([
+      ['https://r2.test/get/main', gzipSync(JSON.stringify(stored))],
+    ])
+    const listed: Array<{ hash: string; url: string }> = []
+    for (const [hash, value] of Object.entries(parts)) {
+      // A parte guardada é o JSON canônico do material (o mesmo que o hash cobre).
+      objects.set(`https://r2.test/get/${hash}`, gzipSync(canonicalJson(value)))
+      listed.push({ hash, url: `https://r2.test/get/${hash}` })
+    }
+    const fetch: FetchLike = async (input) => {
+      const url = String(input)
+      const bytes = objects.get(url)
+      if (bytes) return new Response(Uint8Array.from(bytes))
+      if (url.endsWith('/baixar'))
+        return Response.json({ url: 'https://r2.test/get/main', parts: listed })
+      return Response.json({
+        item: {
+          revision: 2,
+          formatVersion: 3,
+          syncedAt: '2026-12-05T13:00:00.000Z',
+          contentFingerprint: fingerprint,
+        },
+      })
+    }
+    return createCanonicalSubjectLessonDraftCloud({
+      lessonId: LESSON,
+      viewerId: VIEWER,
+      fetch,
+      marks: marksFor(),
+      gunzip: async (bytes) => gunzipSync(bytes).toString('utf8'),
+      idleMs: 0,
+    })
+  }
+
+  test('o projeto inteiro importado (sem materiais) passa como está', async () => {
+    const project = { id: BLOCK, name: 'Jogo', kind: 'classic', files: { main: 'x' }, assets: [] }
+    const cloud = studioServer(project)
+    expect(await (await cloud.studio.peek(BLOCK))?.load()).toEqual(project)
+    await cloud.dispose()
+  })
+
+  test('o projeto inteiro antigo com os materiais embutidos passa como está', async () => {
+    const project = {
+      id: BLOCK,
+      name: 'Jogo',
+      kind: 'classic',
+      files: { main: 'x' },
+      assets: [{ id: 'a1', kind: 'sprite', data: 'data:image/png;base64,AAAA' }],
+    }
+    const cloud = studioServer(project)
+    expect(await (await cloud.studio.peek(BLOCK))?.load()).toEqual(project)
+    await cloud.dispose()
+  })
+
+  test('o manifesto de partes v1 importado resolve as partes conferidas pelo hash', async () => {
+    const { sha256Hex } = await import('@sistemazero/core/creations')
+    const asset = { id: 'a1', kind: 'sprite', data: 'data:image/png;base64,BBBB' }
+    const hash = await sha256Hex(canonicalJson(asset))
+    const manifest = {
+      format: 'sz-studio-parts',
+      version: 1,
+      program: { id: BLOCK, name: 'Jogo', kind: 'classic', files: { main: 'x' } },
+      assets: [hash],
+    }
+    const cloud = studioServer(manifest, { [hash]: asset })
+    const loaded = (await (await cloud.studio.peek(BLOCK))?.load()) as { assets: unknown[] }
+    expect(loaded.assets).toEqual([asset])
+    await cloud.dispose()
   })
 })

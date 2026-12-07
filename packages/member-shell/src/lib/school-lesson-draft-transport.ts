@@ -26,7 +26,11 @@ import {
 } from './lesson-draft-cloud'
 import type { KidsLessonDraftCloud } from './lesson-draft-transport'
 import { sessionFetch } from './session-fetch'
-import { buildStudioCloudSnapshot, type StudioProjectLike } from './studio-cloud'
+import {
+  buildStudioCloudSnapshot,
+  resolveStudioCloudDocument,
+  type StudioProjectLike,
+} from './studio-cloud'
 
 /**
  * C1 (Sistema Zero Escola): o rascunho do Estúdio, do Pinta e do Molda dentro da aula no TABLET da
@@ -75,6 +79,12 @@ interface DraftTransport {
    * conhece o formato completo.
    */
   pintaLegacyFormats?: boolean
+  /**
+   * Virada, lote V6: o rascunho do Estúdio importado do V1 abre pelas regras da nuvem V1
+   * (`resolveStudioCloudDocument`): o projeto inteiro passa como está e o manifesto de partes v1
+   * resolve as partes. O envelope v2 (o que este transporte grava) segue a conferência por hash.
+   */
+  v1StudioDocuments?: boolean
 }
 
 /** Virada, lote V6: a pausa da virada sem `retry-after` espera o mesmo do Members (30 s). */
@@ -165,6 +175,7 @@ function canonicalSubjectTransport(lessonId: string, viewerId: string): DraftTra
       ],
     ]),
     pintaLegacyFormats: true,
+    v1StudioDocuments: true,
   }
 }
 
@@ -378,7 +389,41 @@ function canalEscola(
             ? text
             : (JSON.parse(text) as unknown)
         if (ferramenta === 'molda') return JSON.parse(text) as unknown
-        const manifest = JSON.parse(text) as { program: Record<string, unknown>; assets: string[] }
+        const raw = JSON.parse(text) as Record<string, unknown> | null
+        // Lote V6: o que não é o envelope v2 deste transporte (o projeto inteiro ou o manifesto v1,
+        // importados do V1) abre pela régua da nuvem V1, com as partes conferidas pelo hash.
+        if (
+          options.transport.v1StudioDocuments &&
+          !(raw?.format === 'sz-studio-parts' && raw.version === 2)
+        )
+          return resolveStudioCloudDocument(
+            {
+              json: text,
+              summary: {
+                itemId: blockId,
+                name: blockId,
+                kind: 'project',
+                itemUpdatedAt: 0,
+                revision: item.revision,
+                bytes: 0,
+                thumb: null,
+                syncedAt: Date.parse(item.syncedAt),
+              },
+              parts: signed.parts.map((part) => ({ hash: part.hash, bytes: 0 })),
+              fetchPart: async (hash) => {
+                const part = signed.parts.find((entry) => entry.hash === hash)
+                if (!part) throw new Error('Um material do projeto não foi encontrado.')
+                const response = await options.fetch(part.url)
+                if (!response.ok) throw new Error('Não foi possível baixar um material do projeto.')
+                const partText = await options.gunzip(new Uint8Array(await response.arrayBuffer()))
+                if ((await sha256Hex(partText)) !== hash)
+                  throw new Error('Um material do projeto chegou diferente do guardado.')
+                return partText
+              },
+            },
+            localAssets,
+          )
+        const manifest = raw as unknown as { program: Record<string, unknown>; assets: string[] }
         const local = new Map<string, unknown>()
         for (const asset of localAssets) local.set(await sha256Hex(canonicalJson(asset)), asset)
         const assets: unknown[] = []
