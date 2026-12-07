@@ -17,13 +17,9 @@ mock.module('../src/server/gateway', () => ({
 }))
 afterAll(() => mock.module('../src/server/gateway', () => originalGateway))
 
-const {
-  listEditorialItems,
-  setEditorialCheck,
-  getContentRoles,
-  updateEditorialTrack,
-  editorialTrackStats,
-} = await import('../src/server/editorial')
+const { listEditorialItems, setEditorialCheck, getContentRoles } = await import(
+  '../src/server/editorial'
+)
 
 beforeEach(() => {
   calls.length = 0
@@ -48,13 +44,5 @@ describe('Publicação no BFF', () => {
       404,
     )
     expect(calls).toEqual([])
-  })
-
-  test('trilha com id inválido nem chega ao gateway; resposta fora do contrato vira 502', async () => {
-    expect((await updateEditorialTrack('../x', {})).status).toBe(404)
-    expect((await editorialTrackStats('nada')).status).toBe(404)
-    expect(calls).toEqual([])
-    reply = { status: 200, body: { trackId: 'x', started: 3 } }
-    expect((await editorialTrackStats('11111111-1111-4111-8111-111111111111')).status).toBe(502)
   })
 })

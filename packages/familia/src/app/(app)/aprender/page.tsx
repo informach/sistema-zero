@@ -51,7 +51,10 @@ export default async function CatalogPage() {
       listParentCourses().catch(() => null),
       // As faixas (o curso guia de cada uma) e os filhos: "Guias das faixas dos seus filhos".
       shell.members.ageBandsReadonly().catch(() => null),
-      getSession().then((session) => readFamilyChildren(session, { photos: false })),
+      // Melhor esforço como as outras leituras: sem a sessão ou os filhos, só os guias somem.
+      getSession()
+        .then((session) => readFamilyChildren(session, { photos: false }))
+        .catch(() => []),
     ])
   const catalogAvailable = catalog?.status === 200 && Array.isArray(catalog.body?.courses)
   const adultCourses = learnCoursesOf(

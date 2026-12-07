@@ -39,6 +39,27 @@ class MemoryTracks implements BandTrackRepository {
     return []
   }
   coverageFacts: BandTrackRepository['coverageFacts'] = async () => []
+  /** Quem começou cada curso (aluno → cursos), para as contagens de quem já começou. */
+  starts = new Map<string, Set<string>>()
+  startCountsAsked: string[][] = []
+  async startCounts(courseIds: readonly string[]) {
+    this.startCountsAsked.push([...courseIds])
+    let started = 0
+    let continued = 0
+    for (const courses of this.starts.values()) {
+      const inTrack = [...courses].filter((id) => courseIds.includes(id)).length
+      if (inTrack >= 1) started += 1
+      if (inTrack >= 2) continued += 1
+    }
+    return {
+      started,
+      continued,
+      courses: courseIds.map((courseId) => ({
+        courseId,
+        started: [...this.starts.values()].filter((courses) => courses.has(courseId)).length,
+      })),
+    }
+  }
   async itemsWithoutTrack() {
     return []
   }
@@ -336,5 +357,39 @@ describe('a autoria das trilhas por faixa (T6)', () => {
     expect(await recusa(() => service.create(ADMIN, trilha({ name: 'ab' })))).toBe(
       'BAND_TRACK_INVALID: Dê um nome de 3 a 120 letras.',
     )
+  })
+
+  test('quem já começou: só os cursos contam, com o piso de privacidade; a equipe lê', async () => {
+    const { tracks, service, add } = montar()
+    const nave = add(curso('construtor'))
+    const patrulha = add(curso('construtor'))
+    const atividade = add({ kind: 'activity', id: randomUUID(), ageBand: 'construtor' })
+    const track = await service.create(
+      ADMIN,
+      trilha({
+        items: [
+          { kind: 'course', id: nave.id, challenge: false },
+          { kind: 'activity', id: atividade.id, challenge: false },
+          { kind: 'course', id: patrulha.id, challenge: false },
+        ],
+      }),
+    )
+    for (let i = 0; i < 12; i += 1)
+      tracks.starts.set(randomUUID(), new Set(i < 3 ? [nave.id, patrulha.id] : [nave.id]))
+    // A atividade não entra na conta: só os cursos, na ordem da trilha.
+    expect(await service.stats(track.id)).toEqual({
+      trackId: track.id,
+      started: null,
+      continued: null,
+      courses: [
+        { courseId: nave.id, started: 12 },
+        { courseId: patrulha.id, started: null },
+      ],
+    })
+    expect(tracks.startCountsAsked).toEqual([[nave.id, patrulha.id]])
+    for (let i = 0; i < 10; i += 1) tracks.starts.set(randomUUID(), new Set([nave.id, patrulha.id]))
+    for (let i = 0; i < 10; i += 1) tracks.starts.set(randomUUID(), new Set([nave.id]))
+    expect(await service.stats(track.id)).toMatchObject({ started: 32, continued: 13 })
+    expect(await recusa(() => service.stats(randomUUID()))).toStartWith('BAND_TRACK_NOT_FOUND')
   })
 })

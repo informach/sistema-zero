@@ -7757,30 +7757,11 @@ export const editorialTracks = members.table(
   ],
 )
 
-export const editorialTrackCourses = members.table(
-  'editorial_track_courses',
-  {
-    trackId: uuid('track_id')
-      .notNull()
-      .references(() => editorialTracks.id, { onDelete: 'cascade' }),
-    courseId: uuid('course_id')
-      .notNull()
-      .references(() => courses.id, { onDelete: 'cascade' }),
-    position: integer('position').notNull(),
-  },
-  (t) => [
-    primaryKey({ columns: [t.trackId, t.courseId] }),
-    uniqueIndex('editorial_track_courses_position_uq').on(t.trackId, t.position),
-    index('editorial_track_courses_course_idx').on(t.courseId),
-    check('editorial_track_courses_position_check', sql`${t.position} >= 0`),
-  ],
-)
-
 /**
  * Trilhas por faixa (T6, migration 0293): os itens de cada trilha, em ordem: um curso ou uma
  * atividade da biblioteca, por referência (um curso, um progresso em todas as trilhas). `challenge`
- * = o item vale como desafio para a faixa anterior à da trilha. Substitui `editorial_track_courses`
- * (copiada aqui na 0293; a tabela antiga sai no lote final).
+ * = o item vale como desafio para a faixa anterior à da trilha. Substituiu `editorial_track_courses`
+ * (copiada aqui na 0293; a tabela antiga saiu no lote FE).
  */
 export const editorialTrackItems = members.table(
   'editorial_track_items',

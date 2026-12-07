@@ -543,7 +543,8 @@ Tela de referência: `docs/propostas/sistema-zero-familia-2026-12-03/telas/apren
   salvo que o catálogo não mostra mais fica de fora), uma prateleira por trilha ("Ver trilha" →
   `/aprender/trilhas/<eixo>`) e "Todos os cursos" com os cartões deitados de sempre. Aba de trilha:
   uma prateleira por nível. ⚠️ Nada de duração ou professor: o catálogo ainda não tem. Não inventar.
-- **Trilhas editoriais (Etapa 3, 05/12/2026)**: a página lê também `listPublishedTracksReadonly()`
+- **Trilhas editoriais (Etapa 3, 05/12/2026; histórico: a vitrine saiu no lote FE de 07/12, as
+  trilhas vêm de `bandTracksReadonly`)**: a página lia também `listPublishedTracksReadonly()`
   (member-shell, `GET /members/tracks?audience=adult`, corpo conferido com
   `publishedTrackListSchema` de `@sistemazero/core/editorial`; falha = `null` = as prateleiras
   editoriais somem e o resto segue). `editorialShelves` (`lib/learn-shelves.ts`) casa cada curso da

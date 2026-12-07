@@ -11,9 +11,11 @@ import {
   type BandTrackItemInput,
   type BandTrackMatrixView,
   BandTrackPatchSchema,
+  type BandTrackStartStats,
   type BandTrackView,
   bandTrackAudienceIssue,
   bandTrackChallengeIssue,
+  bandTrackStartStats,
 } from '@sistemazero/core/band-tracks'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
@@ -121,6 +123,17 @@ export class BandTrackService {
     const track = await this.deps.tracks.get(id)
     if (!track) throw notFound()
     return track
+  }
+
+  /**
+   * Quem já começou a trilha (veio da tela antiga de trilhas, lote FE): só os itens que são curso
+   * contam (atividade da biblioteca não entra), com o piso de privacidade do core.
+   */
+  async stats(id: string): Promise<BandTrackStartStats> {
+    const track = await this.deps.tracks.get(id)
+    if (!track) throw notFound()
+    const courseIds = track.items.filter((item) => item.kind === 'course').map((item) => item.id)
+    return bandTrackStartStats(track.id, await this.deps.tracks.startCounts(courseIds))
   }
 
   async create(actor: BandTrackActor, input: unknown): Promise<BandTrackView> {

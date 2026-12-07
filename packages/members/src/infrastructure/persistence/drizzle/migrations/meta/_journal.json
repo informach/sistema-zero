@@ -2094,6 +2094,13 @@
       "when": 1796639642313,
       "tag": "0298_parent_recorded_voices",
       "breakpoints": true
+    },
+    {
+      "idx": 299,
+      "version": "7",
+      "when": 1796654812165,
+      "tag": "0299_drop_editorial_track_courses",
+      "breakpoints": true
     }
   ]
 }

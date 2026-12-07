@@ -1957,7 +1957,6 @@ export async function createApplication(env: Env): Promise<Application> {
     ...supportRouting.httpDeps,
     editorial: {
       editorial,
-      tracks: new EditorialTrackService(new DrizzleEditorialTrackRepository(db), clock),
       scope: new TeachingScope(new DrizzleTeachingCourses(db)),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
@@ -2750,7 +2749,6 @@ import { RealizadorToolGate } from './application/creator-tools/adult-tool-gate'
 import { ToolAccessService } from './application/creator-tools/tool-access.service'
 import { CourseHealthService } from './application/editorial/course-health.service'
 import { EditorialService } from './application/editorial/editorial.service'
-import { EditorialTrackService } from './application/editorial/editorial-track.service'
 import { LearningIndicatorsService } from './application/editorial/learning-indicators.service'
 import { LessonQuestionService } from './application/editorial/lesson-question.service'
 import { TeachingScope } from './application/editorial/teaching-scope'
@@ -2781,7 +2779,6 @@ import {
   DrizzleEditorialRepository,
   DrizzleEditorialTargetStatus,
 } from './infrastructure/persistence/drizzle/editorial.repository'
-import { DrizzleEditorialTrackRepository } from './infrastructure/persistence/drizzle/editorial-track.repository'
 import { DrizzleLearnerTrackReader } from './infrastructure/persistence/drizzle/learner-track.reader'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningIndicatorsRepository } from './infrastructure/persistence/drizzle/learning-indicators.repository'

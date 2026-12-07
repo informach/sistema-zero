@@ -20,6 +20,7 @@ import {
   type BandTrackItemInput,
   type BandTrackItemView,
   type BandTrackPatch,
+  type BandTrackStartStats,
   type BandTrackStatus,
   type BandTrackSummary,
   type BandTrackView,
@@ -557,6 +558,19 @@ export function itemMeta(
   if (item.state === 'draft') parts.push(item.kind === 'course' ? 'rascunho' : 'sem revisão no ar')
   if (item.state === 'archived') parts.push('arquivado')
   return parts.join(' · ')
+}
+
+/**
+ * Quem já começou a trilha (lote FE). Conta alunos distintos e só os itens que são curso. Um
+ * número também some para proteger um complemento pequeno: `null` não quer dizer necessariamente
+ * menos de dez.
+ */
+export function trackStatsLine(stats: BandTrackStartStats, audience: BandTrackAudience): string {
+  const who = audience === 'kids' ? 'crianças' : 'pessoas'
+  const started = stats.started === null ? 'não exibido por privacidade' : `${stats.started} ${who}`
+  const continued =
+    stats.continued === null ? 'não exibido por privacidade' : String(stats.continued)
+  return `Começaram: ${started} · Seguiram para outro curso da trilha: ${continued}`
 }
 
 /**

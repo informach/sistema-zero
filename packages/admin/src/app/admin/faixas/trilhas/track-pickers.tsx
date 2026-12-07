@@ -17,7 +17,7 @@ import { useEffect, useState } from 'react'
 import { activityErrorMessage, activityRequest } from '@/lib/activity-library'
 import { apiGet } from '@/lib/api'
 import { courseBandIssue, type TrackFormItem } from '@/lib/band-tracks-admin'
-import { loadTrackCourseOptions, type TrackCourseOption } from '@/lib/editorial-tracks'
+import { loadTrackCourseOptions, type TrackCourseOption } from '@/lib/track-course-options'
 import type { CourseView } from '@/lib/types'
 import { errorMessage, type Load } from '../faixas-shared'
 

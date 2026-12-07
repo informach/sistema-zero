@@ -28,6 +28,8 @@ export function bandAuthoringGatewayRoutes(transforms: Route['transforms']): Rou
     ['band-track-create', 'POST', 'band-tracks', admin, 30, 16_384],
     ['band-track-read', 'GET', 'band-tracks/:id', team, 240, 0],
     ['band-track-update', 'PATCH', 'band-tracks/:id', admin, 60, 16_384],
+    // Quem já começou a trilha (lote FE): só leitura, com o piso de privacidade no Members.
+    ['band-track-stats', 'GET', 'band-tracks/:id/stats', team, 120, 0],
     // A cobertura da BNCC pelas trilhas de uma faixa (T6c).
     ['band-coverage', 'GET', 'band-coverage/:band', team, 60, 0],
   ]

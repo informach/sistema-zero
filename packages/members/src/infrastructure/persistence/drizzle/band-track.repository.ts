@@ -6,6 +6,7 @@ import type {
   BandTrackItemState,
   BandTrackItemView,
   BandTrackMatrixView,
+  BandTrackStartCounts,
   BandTrackSummary,
   BandTrackView,
 } from '@sistemazero/core/band-tracks'
@@ -17,9 +18,17 @@ import type {
   BandTrackRecord,
   BandTrackRepository,
 } from '../../../domain/band-tracks/band-tracks'
+import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import { ACTIVITY_REVISION_ACTIVE } from './activity-catalogue.reader'
 import type { Database } from './db'
-import { courses, editorialTrackItems, editorialTracks } from './schema'
+import {
+  courses,
+  editorialTrackItems,
+  editorialTracks,
+  learningLessonSubjects,
+  lessonCompletions,
+  lessonProgress,
+} from './schema'
 
 type TrackRow = typeof editorialTracks.$inferSelect
 type Executor = Pick<Database, 'select' | 'update' | 'insert' | 'delete' | 'execute'>
@@ -266,6 +275,54 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       bnccCodes: row.codes ?? [],
       socioSkills: row.socio ?? [],
     }))
+  }
+
+  async startCounts(courseIds: readonly string[]): Promise<BandTrackStartCounts> {
+    if (courseIds.length === 0) return { started: 0, continued: 0, courses: [] }
+    const ids = [...courseIds]
+    // Começar um curso = ter aberto (posição guardada) ou concluído alguma aula dele.
+    const rawStarts = sql`
+      select ${lessonProgress.userId} as user_id, ${lessonProgress.lessonId} as lesson_id, ${lessonProgress.courseId} as course_id
+        from ${lessonProgress} where ${inArray(lessonProgress.courseId, ids)}
+      union
+      select ${lessonCompletions.userId} as user_id, ${lessonCompletions.lessonId} as lesson_id, ${lessonCompletions.courseId} as course_id
+        from ${lessonCompletions} where ${inArray(lessonCompletions.courseId, ids)}
+    `
+    // Cada aluno pelo sujeito classificado da aula (a conta adulta ou a criança): sem a
+    // classificação, a leitura recusa em vez de contar a mesma pessoa duas vezes.
+    return this.db.transaction(
+      async (tx) => {
+        const [unclassified] = await tx.execute<{ missing: boolean }>(sql`
+        select exists(select 1 from (${rawStarts}) r left join ${learningLessonSubjects} b
+          on b.subject_id=r.user_id and b.lesson_id=r.lesson_id where b.subject_id is null) as missing`)
+        if (unclassified?.missing) throw new LearningSubjectClassificationRequiredError()
+        const starts = sql`(select distinct b.subject_kind,r.user_id,r.course_id from (${rawStarts}) r
+        join ${learningLessonSubjects} b on b.subject_id=r.user_id and b.lesson_id=r.lesson_id)`
+        const perCourse = [
+          ...(await tx.execute<{ courseId: string; started: number }>(
+            sql`select course_id as "courseId", count(*)::int as started
+            from ${starts} as starts group by course_id`,
+          )),
+        ]
+        const [totals] = [
+          ...(await tx.execute<{ started: number; continued: number }>(
+            sql`select count(*)::int as started, count(*) filter (where courses >= 2)::int as continued
+            from (select subject_kind,user_id, count(*) as courses from ${starts} as starts group by subject_kind,user_id) as people`,
+          )),
+        ]
+        return {
+          started: Number(totals?.started ?? 0),
+          continued: Number(totals?.continued ?? 0),
+          courses: ids.map((courseId) => ({
+            courseId,
+            started: Number(
+              perCourse.find((row) => String(row.courseId) === courseId)?.started ?? 0,
+            ),
+          })),
+        }
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
   }
 
   async itemRefs(

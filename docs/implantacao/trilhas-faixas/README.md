@@ -418,6 +418,14 @@ fast-forward, sem push.
   nomes das faixas da autoria; os endereços antigos da Jornada e das Maestrias no Admin levam a
   Faixas e trilhas (308); os textos do formulário de curso e dos direitos sem a Jornada.
 
+### FE · A tela antiga das trilhas sai (07/12)
+- "Quem já começou" (começaram / seguiram para outro curso, só os cursos, piso de privacidade do
+  core) foi para o editor da trilha por faixa (`GET /members/admin/band-tracks/:id/stats`, borda e
+  BFF `quem-comecou`); saíram a tela "Cursos e trilhas › Trilhas" (308 para a Matriz), as rotas
+  `editorial/tracks*`, `track-order` e a vitrine `/members/tracks`, o `EditorialTrackService`, o
+  `listPublishedTracksReadonly` e os schemas antigos do core; a tabela `editorial_track_courses` caiu
+  na migration `0299_drop_editorial_track_courses`.
+
 ### Integração na staging (para o lote F)
 - Ordem da promoção (revisão do U4): o members sobe ANTES do Admin, do Kids, do Família e do Escola.
   O indicador de aprendizagem trocou `journeyLevels` por `bandCounts` num schema estrito (com o

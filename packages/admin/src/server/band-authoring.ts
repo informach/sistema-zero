@@ -5,9 +5,14 @@ import type {
   CourseBandMarkingsView,
   LearningAreaView,
 } from '@sistemazero/core/band-authoring'
-import type { BandTrackMatrixView, BandTrackView } from '@sistemazero/core/band-tracks'
+import {
+  type BandTrackMatrixView,
+  BandTrackStartStatsSchema,
+  type BandTrackView,
+} from '@sistemazero/core/band-tracks'
 import type { CreatorCapability } from '@sistemazero/core/creator-tools'
-import { gatewayFetch } from './gateway'
+import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
+import { type GatewayResponse, gatewayFetch } from './gateway'
 
 /**
  * Trilhas por faixa (U4): a autoria das faixas, das áreas, das trilhas e das marcações de cada curso
@@ -72,4 +77,30 @@ export function updateBandTrack(id: string, body: unknown) {
 }
 export function getBandCoverage(band: string) {
   return gatewayFetch<BandCoverageView>(`/members/admin/band-coverage/${seg(band)}`)
+}
+
+const UUID = new RegExp(IDENTITY_UUID_PATTERN)
+
+/**
+ * Quem já começou a trilha (lote FE): números com o piso de privacidade do Members. Id que não é
+ * UUID nem chega ao gateway; a resposta passa pelo contrato estrito do core (um campo a mais, um
+ * número quebrado ou a trilha errada viram 502, nunca chegam à tela).
+ */
+export async function getBandTrackStartStats(id: string): Promise<GatewayResponse<unknown>> {
+  if (!UUID.test(id))
+    return { status: 404, body: { error: { code: 'NOT_FOUND', message: 'Não encontrado.' } } }
+  const result = await gatewayFetch<unknown>(`/members/admin/band-tracks/${seg(id)}/stats`)
+  if (result.status >= 400) return result
+  const parsed = BandTrackStartStatsSchema.safeParse(result.body)
+  if (!parsed.success || parsed.data.trackId !== id.toLowerCase())
+    return {
+      status: 502,
+      body: {
+        error: {
+          code: 'UPSTREAM_CONTRACT',
+          message: 'Os números da trilha vieram fora do contrato.',
+        },
+      },
+    }
+  return { status: result.status, body: parsed.data }
 }

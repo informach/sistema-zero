@@ -36,6 +36,7 @@ import {
   trackFormDirty,
   trackFormIssue,
   trackPatchBody,
+  trackStatsLine,
   trackSummaryLine,
   tracksForItem,
   withMoldaLevel,
@@ -531,5 +532,20 @@ describe('cobertura da BNCC', () => {
     expect(coverageRows(view, 'socio', true)).toEqual([
       { code: null, text: 'Rever uma decisão', items: [] },
     ])
+  })
+})
+
+describe('quem já começou a trilha (lote FE)', () => {
+  const trackId = '00000000-0000-4000-8000-000000000001'
+  test('o número com o piso; o escondido diz que é por privacidade', () => {
+    expect(trackStatsLine({ trackId, started: 14, continued: null, courses: [] }, 'adult')).toBe(
+      'Começaram: 14 pessoas · Seguiram para outro curso da trilha: não exibido por privacidade',
+    )
+    expect(trackStatsLine({ trackId, started: 32, continued: 13, courses: [] }, 'kids')).toBe(
+      'Começaram: 32 crianças · Seguiram para outro curso da trilha: 13',
+    )
+    expect(trackStatsLine({ trackId, started: null, continued: null, courses: [] }, 'kids')).toBe(
+      'Começaram: não exibido por privacidade · Seguiram para outro curso da trilha: não exibido por privacidade',
+    )
   })
 })

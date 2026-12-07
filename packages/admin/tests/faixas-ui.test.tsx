@@ -219,6 +219,8 @@ function route(call: Call): Reply {
   if (path.startsWith('/api/members/faixas/cobertura/'))
     return ok(coverage(path.split('/').pop() ?? ''))
   if (path === `/api/members/faixas/trilhas/${TRACK}`) return ok(trackView)
+  if (path === `/api/members/faixas/trilhas/${TRACK}/quem-comecou`)
+    return ok({ trackId: TRACK, started: 32, continued: null, courses: [] })
   if (path === `/api/members/faixas/trilhas/${PREV}`)
     return ok({ ...trackView, id: PREV, ageBand: 'explorador', nextTrackId: TRACK, items: [] })
   if (path === '/api/members/courses') return ok({ items: [], total: 0 })
@@ -466,7 +468,15 @@ describe('Editar trilha', () => {
     expect(byText('label', 'Desafio para Explorador').length).toBe(2)
     expect(text()).toContain('A trilha desafio do Explorador')
     expect(text()).toContain('Criação de Jogos · Explorador aponta para esta como trilha seguinte.')
-    expect(text().includes('Quem já começou')).toBe(false)
+    // Quem já começou (lote FE): a linha com o piso de privacidade, e só os cursos contam.
+    expect(text()).toContain(
+      'Começaram: 32 crianças · Seguiram para outro curso da trilha: não exibido por privacidade',
+    )
+    expect(text()).toContain('só os cursos da trilha: as atividades não entram')
+    const statsReads = () =>
+      calls.filter((call) => call.url === `/api/members/faixas/trilhas/${TRACK}/quem-comecou`)
+        .length
+    expect(statsReads()).toBe(1)
     expect(button('Publicar alterações')?.disabled).toBe(true)
     await click(document.querySelector(`#desafio-course-${PATRULHA}`))
     expect(button('Publicar alterações')?.disabled).toBe(false)
@@ -481,6 +491,19 @@ describe('Editar trilha', () => {
       },
     ])
     expect(button('Publicar alterações')?.disabled).toBe(true)
+    // Os itens mudaram: os números são lidos de novo.
+    expect(statsReads()).toBe(2)
+    await act(async () => root.unmount())
+  })
+
+  test('os números de quem já começou não carregaram: a trilha segue editável', async () => {
+    override = (call) =>
+      call.url.endsWith('/quem-comecou')
+        ? { status: 502, body: { error: { code: 'UPSTREAM_CONTRACT', message: 'Fora.' } } }
+        : undefined
+    const root = await mount(<TrackEditor trackId={TRACK} currentRole="staff" />)
+    expect(text()).toContain('Os números da trilha não carregaram.')
+    expect(input('#trilha-nome')?.value).toBe('Criação de Jogos · Construtor')
     await act(async () => root.unmount())
   })
 
@@ -573,6 +596,9 @@ describe('Editar trilha', () => {
       },
     ])
     expect(replaced).toEqual([`/admin/faixas/trilhas/${NEW_TRACK}`])
+    // A trilha nova ainda não tem números.
+    expect(text().includes('Quem já começou')).toBe(false)
+    expect(calls.some((call) => call.url.endsWith('/quem-comecou'))).toBe(false)
     await act(async () => root.unmount())
   })
 

@@ -208,6 +208,8 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
 
 ## Trilhas editoriais em Cursos (proposta Família, Etapa 3, 05/12/2026)
 
+⚠️ **Histórico (07/12/2026, trilhas por faixa, lote FE):** a vitrine `GET /members/tracks`, o `listPublishedTracksReadonly` e o `publishedTrackListSchema` saíram; as trilhas vêm de `bandTracksReadonly` (as trilhas por faixa). O texto abaixo descreve o que existia.
+
 - **Prateleira "Trilhas"** (`components/kids/editorial-tracks.tsx`, server): depois da entrada das
   Atividades, nas duas versões da página de Cursos. Lê `listPublishedTracksReadonly()` (público
   `kids`) e casa cada curso da trilha com o catálogo da criança pelo `courseId`

@@ -5,6 +5,7 @@ import type {
   BandTrackItemInput,
   BandTrackItemKind,
   BandTrackMatrixView,
+  BandTrackStartCounts,
   BandTrackStatus,
   BandTrackSummary,
   BandTrackView,
@@ -90,6 +91,11 @@ export interface BandTrackRepository {
    * as das aulas no ar; atividade: as da revisão no ar) e as competências socioemocionais.
    */
   coverageFacts(band: AgeBand): Promise<BandCoverageFact[]>
+  /**
+   * Quem começou cada curso pedido (abriu ou concluiu alguma aula) e quem começou dois ou mais,
+   * por aluno (conta adulta ou criança), sem o piso de privacidade (o serviço aplica).
+   */
+  startCounts(courseIds: readonly string[]): Promise<BandTrackStartCounts>
   /** Só os que existem, na ordem pedida. */
   itemRefs(items: readonly { kind: BandTrackItemKind; id: string }[]): Promise<BandTrackItemRef[]>
   create(

@@ -23,6 +23,7 @@ test('trilhas por faixa (T5): a equipe lê a autoria, a administração muda', (
     ['POST', '/members/admin/band-tracks', ADMIN],
     ['GET', `/members/admin/band-tracks/${ID}`, TEAM],
     ['PATCH', `/members/admin/band-tracks/${ID}`, ADMIN],
+    ['GET', `/members/admin/band-tracks/${ID}/stats`, TEAM],
     ['GET', '/members/admin/band-coverage/explorador', TEAM],
   ] as const) {
     const route = registry.resolve(method, path, 'v1')?.route
@@ -36,6 +37,8 @@ test('trilhas por faixa (T5): a equipe lê a autoria, a administração muda', (
   expect(registry.resolve('POST', '/members/admin/age-bands', 'v1')).toBeUndefined()
   // Trilha não se apaga: arquiva.
   expect(registry.resolve('DELETE', `/members/admin/band-tracks/${ID}`, 'v1')).toBeUndefined()
+  // Quem já começou a trilha (lote FE): só leitura.
+  expect(registry.resolve('PUT', `/members/admin/band-tracks/${ID}/stats`, 'v1')).toBeUndefined()
 })
 
 test('as faixas para as telas: qualquer conta ativa, também a criança; a autoria nunca', () => {

@@ -77,7 +77,7 @@ export const ADMINISTRACAO = ['superadmin', 'admin'] as const
  * responde quatro perguntas (o que precisa de mim hoje, quem é esta família, o conteúdo está
  * pronto, estamos indo bem) em cinco partes. As telas que saíram do menu continuam no mesmo
  * endereço e viraram abas de um item (ver as `*_TABS` abaixo); o `alsoMatch` liga cada uma ao
- * item dono. A ambiguidade /admin/membros (Famílias) × /admin/membros/cursos (Cursos e trilhas)
+ * item dono. A ambiguidade /admin/membros (Famílias) × /admin/membros/cursos (Cursos)
  * resolve por longest-prefix (`activeHref`/`sectionForPath`).
  */
 export const NAV_GROUPS: NavGroup[] = [
@@ -158,17 +158,12 @@ export const NAV_GROUPS: NavGroup[] = [
       // não segue o filtro de público. A equipe lê; a administração muda (o Members confere).
       { label: 'Faixas e trilhas', href: '/admin/faixas', icon: ChartColumnBig },
       {
-        label: 'Cursos e trilhas',
+        label: 'Cursos',
         teaching: { href: '/admin/meus-cursos' },
         href: '/admin/membros/cursos',
         icon: BookOpen,
         // Conjuntos ficam guardados para o Escola: fora do menu, a tela ainda acende aqui.
-        alsoMatch: [
-          '/admin/membros/trilhas',
-          '/admin/membros/analises',
-          '/admin/mapa-de-habilidades',
-          '/admin/conjuntos',
-        ],
+        alsoMatch: ['/admin/membros/analises', '/admin/mapa-de-habilidades', '/admin/conjuntos'],
       },
       // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
       { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
@@ -308,8 +303,6 @@ export const FAMILIAS_TABS: readonly SectionTab[] = [
 
 export const CURSOS_TABS: readonly SectionTab[] = [
   { label: 'Cursos', href: '/admin/membros/cursos' },
-  // Lote 9: trilhas editoriais (cursos por referência, com a prévia de como a família vê).
-  { label: 'Trilhas', href: '/admin/membros/trilhas' },
   { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades' },
   { label: 'Cenários 3D', href: '/molda/cenarios', roles: ADMINISTRACAO },
 ]
@@ -432,7 +425,7 @@ interface ResolvedNav {
 
 /**
  * Item dono do path por LONGEST-PREFIX: /admin/membros/cursos/x pertence a
- * "Cursos e trilhas" (conteudo), não a "Famílias" (pessoas): o prefixo mais longo vence.
+ * "Cursos" (conteudo), não a "Famílias" (pessoas): o prefixo mais longo vence.
  */
 function resolveNav(pathname: string): ResolvedNav | null {
   let best: ResolvedNav | null = null

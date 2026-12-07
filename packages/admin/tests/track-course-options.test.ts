@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { loadTrackCourseOptions } from '../src/lib/editorial-tracks'
+import { loadTrackCourseOptions } from '../src/lib/track-course-options'
 
 test('o seletor percorre mais de vinte páginas e avança pela página da fonte, incluindo cursos parentais', async () => {
   const items = Array.from({ length: 2011 }, (_, i) => ({

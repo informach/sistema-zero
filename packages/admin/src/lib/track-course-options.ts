@@ -1,7 +1,7 @@
-import type { EditorialTrackStats } from '@sistemazero/core/editorial'
-import { editorialTrackAudience } from '@sistemazero/core/editorial'
+import { bandTrackCourseAudience } from '@sistemazero/core/band-tracks'
 import type { CourseView } from './types'
 
+/** Um curso que o editor da trilha oferece para acrescentar (Faixas e trilhas › Editar trilha). */
 export interface TrackCourseOption {
   courseId: string
   title: string
@@ -42,7 +42,7 @@ export async function loadTrackCourseOptions(
       for (const course of page.items) {
         if (
           (course.modality ?? 'recorded') !== 'recorded' ||
-          editorialTrackAudience(course) !== audience
+          bandTrackCourseAudience(course) !== audience
         )
           continue
         if (
@@ -58,25 +58,4 @@ export async function loadTrackCourseOptions(
     } while (offset < total)
   }
   return [...options.values()].sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'))
-}
-
-/** O que a família vê da lista: só os publicados, na ordem; o resto conta como escondido. */
-export function trackPreview(courses: readonly TrackCourseOption[]): {
-  visible: TrackCourseOption[]
-  hidden: number
-} {
-  const visible = courses.filter((course) => course.status === 'published')
-  return { visible, hidden: courses.length - visible.length }
-}
-
-/**
- * Conta sujeitos distintos. Um número também pode ser ocultado para proteger um complemento
- * pequeno, portanto null não significa necessariamente que a contagem é menor que dez.
- */
-export function trackStatsLine(stats: EditorialTrackStats, audience: 'kids' | 'adult'): string {
-  const who = audience === 'kids' ? 'crianças' : 'pessoas'
-  const started = stats.started === null ? 'não exibido por privacidade' : `${stats.started} ${who}`
-  const continued =
-    stats.continued === null ? 'não exibido por privacidade' : String(stats.continued)
-  return `Começaram: ${started} · Seguiram para outro curso da trilha: ${continued}`
 }

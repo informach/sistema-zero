@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/members
 
+## As trilhas antigas saíram (07/12/2026, trilhas por faixa, lote FE, migration 0299)
+
+- **Quem já começou** a trilha mora nas trilhas por faixa: `GET /members/admin/band-tracks/:id/stats`
+  (`band-authoring.routes.ts`, a guarda das outras leituras da autoria: token interno + sessão
+  própria da equipe; borda `members-band-band-track-stats`, `TEAM_ROLES`) → `BandTrackService.stats`
+  → `DrizzleBandTrackRepository.startCounts` (o SQL de antes: abriu ou concluiu aula, por sujeito
+  classificado em `learning_lesson_subjects`; fato sem classificação = recusa). Só os itens que são
+  curso contam (atividade não entra). O piso de privacidade é do core
+  (`bandTrackStartStats`/`BandTrackStartStatsSchema` em `@sistemazero/core/band-tracks`, piso 10,
+  complemento pequeno também some, e o total some se algum curso some).
+- **Saíram:** `EditorialTrackService`, `editorial-track.repository.ts`, a porta, as rotas
+  `/members/admin/editorial/tracks*`, `/members/admin/editorial/track-order` e a vitrine
+  `GET /members/tracks` (e a borda delas), o `listPublishedTracksReadonly` do member-shell e os
+  schemas das trilhas antigas em `core/src/editorial` (`editorialTrackAudience` virou
+  `bandTrackCourseAudience` no core das trilhas por faixa).
+- **Migration `0299_drop_editorial_track_courses`** (gerada pelo `db:generate`): `DROP TABLE
+  editorial_track_courses` (ninguém lia nem escrevia desde a cópia da 0293). A prova da cópia em
+  `tests/db/band-tracks.test.ts` continua: a preparação `beforeTag: '0293_band_tracks'` monta o banco
+  com o SQL publicado antes da 0293, quando a tabela existia, insere nela, e o migrador roda a cópia
+  e o drop; o teste confere os itens copiados e que a tabela não existe mais.
+- Testes: `tests/unit/band-tracks.test.ts` (stats), `tests/unit/band-track-stats-route.test.ts`,
+  `tests/db/band-tracks.test.ts` (cópia, drop e `startCounts` no Postgres).
+
 ## O adulto sem a Jornada adulta (07/12/2026, trilhas por faixa, lote FA)
 
 - **Ferramentas:** todo adulto é Realizador. `ToolAccessService.ofAdult(userId)` = a política do
@@ -168,10 +191,8 @@
   faixa (ou "todas as idades"); desafio só com faixa anterior; a trilha seguinte é da mesma área e
   da faixa seguinte, e quem aponta para uma trilha impede mudar a área ou a faixa dela (409).
   Área: estreitar ou arquivar também conta as trilhas (`tracksOutsideArea`).
-- **A tela antiga** (`/members/admin/editorial/tracks`, `EditorialTrackService`) segue funcionando
-  sobre os itens até as telas novas (lotes U), mas recusa trocar os itens de uma trilha da autoria
-  por faixa (`managedByBands`: com área, em rascunho, com atividade ou desafio). A vitrine antiga só
-  lista trilhas publicadas.
+- **A tela antiga** (`/members/admin/editorial/tracks`, `EditorialTrackService`) e a vitrine antiga
+  saíram no lote FE (ver o topo); o que vem abaixo sobre elas é histórico.
 - **Revisão do T6a:** o patch confere só o que mudou (arquivar, despublicar ou renomear sempre
   passa; trilha de adulto migrada sem área segue editável); a trilha seguinte não pode estar
   arquivada (rascunho pode: a leitura só usa as publicadas) e pode ser de outro público (o

@@ -6,7 +6,6 @@ export const {
   listOwnCertificates,
   exportOwnCertificate,
   listCatalog,
-  listPublishedTracksReadonly,
   // Trilhas por faixa (U1): as trilhas de quem está na sessão e as faixas como as telas mostram.
   bandTracksReadonly,
   bandTrackReadonly,

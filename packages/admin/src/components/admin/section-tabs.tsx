@@ -70,7 +70,7 @@ export function FamiliasTabs() {
 }
 
 export function CursosTabs() {
-  return <SectionTabs tabs={CURSOS_TABS} label="Cursos e trilhas" />
+  return <SectionTabs tabs={CURSOS_TABS} label="Cursos" />
 }
 
 export function FaixasTabs() {

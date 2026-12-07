@@ -127,6 +127,16 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
         },
         { params: t.Object({ id: Uuid }), body: Body },
       )
+      // Quem já começou a trilha (lote FE): só leitura da equipe, com o piso de privacidade; só os
+      // itens que são curso contam.
+      .get(
+        '/members/admin/band-tracks/:id/stats',
+        ({ headers, params }) => {
+          actor(headers)
+          return deps.tracks.stats(params.id.toLowerCase())
+        },
+        { params: t.Object({ id: Uuid }) },
+      )
       // Trilhas por faixa (T6c): a cobertura da BNCC pelas trilhas publicadas de uma faixa.
       .get(
         '/members/admin/band-coverage/:band',

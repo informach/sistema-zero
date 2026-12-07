@@ -33,3 +33,27 @@ describe('os endereços antigos da Jornada no Admin', () => {
     expect(existsSync(join(import.meta.dir, '../src/app/admin/faixas/page.tsx'))).toBe(true)
   })
 })
+
+/**
+ * Lote FE: a tela antiga das trilhas (Cursos e trilhas › Trilhas, Lote 9) saiu. A Matriz de Faixas
+ * e trilhas lista todas as trilhas, inclusive as livres, as dos pais e as "outras".
+ */
+describe('o endereço antigo das trilhas no Admin', () => {
+  test('leva à Matriz de trilhas, com 308', async () => {
+    const config = (await import('../next.config')).default as ConfigComRedirects
+    const all = (await config.redirects?.()) ?? []
+    expect(all.filter((entry) => entry.source === '/admin/membros/trilhas')).toEqual([
+      { source: '/admin/membros/trilhas', destination: '/admin/faixas/matriz', permanent: true },
+    ])
+  })
+
+  test('a página antiga e as rotas do BFF dela não existem mais', () => {
+    for (const path of [
+      'admin/membros/trilhas',
+      'api/editorial/tracks',
+      'api/editorial/track-order',
+    ])
+      expect(existsSync(join(import.meta.dir, '../src/app', path))).toBe(false)
+    expect(existsSync(join(import.meta.dir, '../src/app/admin/faixas/matriz/page.tsx'))).toBe(true)
+  })
+})

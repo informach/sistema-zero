@@ -4,6 +4,7 @@ import { AGE_BANDS, type AgeBand, isAgeBand, nextAgeBand } from '@sistemazero/co
 import type { AgeBandSettingsView, LearningAreaView } from '@sistemazero/core/band-authoring'
 import type {
   BandTrackMatrixView,
+  BandTrackStartStats,
   BandTrackStatus,
   BandTrackSummary,
   BandTrackView,
@@ -44,6 +45,7 @@ import {
   trackFormIssue,
   trackHref,
   trackPatchBody,
+  trackStatsLine,
 } from '@/lib/band-tracks-admin'
 import { formatDate } from '@/lib/format'
 import { canWriteRole } from '@/lib/types'
@@ -82,6 +84,10 @@ export function TrackEditor({
   const catalog = useRead<Catalog>('/api/members/faixas')
   const matrix = useRead<BandTrackMatrixView>('/api/members/faixas/trilhas')
   const track = useRead<BandTrackView>(trackId ? `/api/members/faixas/trilhas/${trackId}` : null)
+  // Quem já começou (lote FE): só a trilha salva tem números; relidos depois de cada gravação.
+  const stats = useRead<BandTrackStartStats>(
+    trackId ? `/api/members/faixas/trilhas/${trackId}/quem-comecou` : null,
+  )
   const [form, setForm] = useState<TrackForm | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<{ message: string; conflict: boolean } | null>(null)
@@ -237,6 +243,7 @@ export function TrackEditor({
         body,
       )
       track.replace(updated)
+      stats.reload()
       toast.success(
         archived === true
           ? 'Trilha arquivada.'
@@ -609,6 +616,27 @@ export function TrackEditor({
               Tirar um item não apaga o progresso de ninguém. Quem já fez continua com o item
               concluído.
             </p>
+            {saved ? (
+              <section
+                aria-labelledby="trilha-comecaram"
+                className="space-y-1 rounded-2xl bg-muted px-4 py-3"
+              >
+                <h3 id="trilha-comecaram" className="text-sm font-bold">
+                  Quem já começou
+                </h3>
+                <p className="text-sm">
+                  {stats.load.state === 'ready'
+                    ? trackStatsLine(stats.load.data, saved.audience)
+                    : stats.load.state === 'error'
+                      ? 'Os números da trilha não carregaram.'
+                      : 'Carregando os números…'}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Conta cada aluno uma vez e só os cursos da trilha: as atividades não entram.
+                  Número de grupo pequeno não aparece, para ninguém ser identificado.
+                </p>
+              </section>
+            ) : null}
           </Panel>
           {issue && editable ? (
             <p role="status" className="text-sm text-destructive">

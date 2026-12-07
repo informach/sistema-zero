@@ -485,6 +485,8 @@ Cliente do hub (`src/server/clients.ts`): `familyShowcaseReadonly()` → `GET /h
 
 ## Trilhas editoriais publicadas (proposta Família, Etapa 3, 05/12/2026)
 
+⚠️ **Histórico (07/12/2026, trilhas por faixa, lote FE):** a vitrine `GET /members/tracks`, o `listPublishedTracksReadonly` e o `publishedTrackListSchema` saíram; as trilhas vêm de `bandTracksReadonly` (as trilhas por faixa). O texto abaixo descreve o que existia.
+
 Cliente do members (`src/server/clients.ts`): `listPublishedTracksReadonly()` →
 `GET /members/tracks?audience=<público do app>` (`gatewayFetchReadonly`, Server Components). O
 corpo é conferido com `publishedTrackListSchema` (`@sistemazero/core/editorial`); status diferente

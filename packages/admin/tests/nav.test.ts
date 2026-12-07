@@ -55,7 +55,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       [
         'Publicação',
         'Faixas e trilhas',
-        'Cursos e trilhas',
+        'Cursos',
         'Bibliotecas',
         'Oficinas',
         'Comunidade',
@@ -116,7 +116,6 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/faixas/cobertura', '/admin/faixas'],
       ['/admin/faixas/trilhas/nova', '/admin/faixas'],
       ['/admin/faixas/trilhas/t-1', '/admin/faixas'],
-      ['/admin/membros/trilhas', '/admin/membros/cursos'],
       ['/admin/duvidas', '/admin/caixa'],
     ]
     for (const [path, owner] of casos) expect([path, activeHref(path)]).toEqual([path, owner])
@@ -143,6 +142,18 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
     expect(CAIXA_TABS.some((tab) => tab.href === '/admin/professor/maestrias')).toBe(false)
     expect(COMUNIDADE_TABS.map((tab) => tab.label)).toContain('Tema do mês')
     expect(sectionForPath('/admin/professor/jornada')).toBeNull()
+  })
+
+  test('lote FE: a tela antiga das trilhas saiu das abas de Cursos (as trilhas são da Matriz)', () => {
+    expect(CURSOS_TABS.map((tab) => tab.label)).toEqual([
+      'Cursos',
+      'Mapa de habilidades',
+      'Cenários 3D',
+    ])
+    const cursos = NAV_GROUPS.flatMap((group) => group.items).find(
+      (entry) => entry.href === '/admin/membros/cursos',
+    )
+    expect(cursos?.alsoMatch?.includes('/admin/membros/trilhas')).toBe(false)
   })
 
   test('Hoje é a entrada de todo mundo', () => {
@@ -359,7 +370,7 @@ describe('nav — papel Professor (Lote 16)', () => {
       ['Caixa', '/admin/duvidas'],
       ['Indicadores', '/admin/indicadores'],
       ['Publicação', '/admin/publicacao'],
-      ['Cursos e trilhas', '/admin/meus-cursos'],
+      ['Cursos', '/admin/meus-cursos'],
     ])
   })
 

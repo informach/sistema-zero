@@ -2,14 +2,26 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { DrizzleBandTrackRepository } from '../../src/infrastructure/persistence/drizzle/band-track.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleEditorialTrackRepository } from '../../src/infrastructure/persistence/drizzle/editorial-track.repository'
 import { DrizzleLearnerTrackReader } from '../../src/infrastructure/persistence/drizzle/learner-track.reader'
+import {
+  courses,
+  learningLessonSubjects,
+  lessonCompletions,
+  lessonProgress,
+  lessons,
+  modules,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
  * Trilhas por faixa (T6): a migração 0293 sobre um banco com trilhas e cursos de antes (os itens
  * copiados, as trilhas de adulto no Realizador e a trilha livre da Jornada nos dois públicos) e o
  * repositório das trilhas novas. Opt-in por `ACCESS_RIGHTS_TEST_DATABASE_URL`.
+ *
+ * A tabela antiga `editorial_track_courses` saiu do schema no lote FE (a migration de drop vem
+ * depois da 0293). A preparação `beforeTag` monta o banco com o SQL publicado ATÉ antes da 0293,
+ * quando a tabela ainda existia: o insert cru nela é o estado real de antes, e o migrador oficial
+ * roda depois a cópia (0293) e o drop. A prova da cópia lê os itens; a do drop, o catálogo.
  */
 describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', () => {
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
@@ -107,19 +119,23 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
         jornada.bonus,
       ])
     }
-    // A vista antiga continua lendo os cursos pelos itens.
-    const legado = new DrizzleEditorialTrackRepository(connection.db)
-    expect((await legado.get(legacy.kids))?.courses.map((course) => course.courseId)).toEqual([
-      avulso,
-    ])
-    // A vitrine antiga: o adulto vê a trilha livre da Jornada (cursos da Jornada compartilhada).
-    expect(
-      (await legado.published('adult'))
-        .find((track) => track.name === 'Cursos da Jornada do Criador')
-        ?.courses.map((course) => course.courseId),
-    ).toEqual([jornada.base, jornada.tres, jornada.bonus])
-    expect(await legado.managedByBands(legacy.kids)).toBe(false)
-    expect(await legado.managedByBands(livres[0]?.id ?? '')).toBe(true)
+    // A cópia: cada curso da tabela antiga virou um item de curso, na mesma posição, sem desafio.
+    for (const [trackId, course] of [
+      [legacy.kids, avulso],
+      [legacy.adult, adulto],
+    ] as const)
+      expect(
+        (await tracks.get(trackId))?.items.map(({ kind, id, position, challenge }) => ({
+          kind,
+          id,
+          position,
+          challenge,
+        })),
+      ).toEqual([{ kind: 'course', id: course, position: 0, challenge: false }])
+    // Depois da cópia, a tabela antiga saiu (lote FE).
+    const [tabela] =
+      await connection.sql`select to_regclass('members.editorial_track_courses') as name`
+    expect(tabela?.name ?? null).toBeNull()
   })
 
   test('o repositório: criar, mudar com versão, itens sem trilha e referências', async () => {
@@ -274,8 +290,136 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
       },
     ])
     expect(await tracks.coverageFacts('inventor')).toEqual([])
-    // A vitrine antiga não mostra as trilhas das faixas das crianças.
-    const legado = new DrizzleEditorialTrackRepository(connection.db)
-    expect((await legado.published('kids')).some((item) => item.id === track.id)).toBe(false)
+  })
+
+  test('quem começou: cada aluno pelo sujeito da aula, e recusa o fato sem classificação', async () => {
+    const db = connection.db
+    const now = new Date('2026-12-07T12:00:00.000Z')
+    const curso = async (title: string) => {
+      const id = randomUUID(),
+        moduleId = randomUUID(),
+        lessonId = randomUUID()
+      await db.insert(courses).values({
+        id,
+        slug: `comecou-${id}`,
+        title,
+        status: 'published',
+        audience: 'adult',
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(modules).values({
+        id: moduleId,
+        courseId: id,
+        title: 'Módulo',
+        sortOrder: 0,
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(lessons).values({
+        id: lessonId,
+        moduleId,
+        courseId: id,
+        slug: 'aula',
+        title: 'Aula',
+        sortOrder: 0,
+        isPublished: true,
+        createdAt: now,
+        updatedAt: now,
+      })
+      return { id, lessonId }
+    }
+    const primeiro = await curso('Percurso um')
+    const segundo = await curso('Percurso dois')
+    expect(await tracks.startCounts([])).toEqual({ started: 0, continued: 0, courses: [] })
+    // Quem abriu um e concluiu o outro conta uma vez e seguiu; o mesmo UUID como conta adulta num
+    // curso e como perfil no outro são dois alunos.
+    const ambos = randomUUID(),
+      outro = randomUUID(),
+      dividido = randomUUID()
+    await db.insert(learningLessonSubjects).values([
+      {
+        subjectId: ambos,
+        lessonId: primeiro.lessonId,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: ambos,
+        createdAt: now,
+      },
+      {
+        subjectId: ambos,
+        lessonId: segundo.lessonId,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: ambos,
+        createdAt: now,
+      },
+      {
+        subjectId: outro,
+        lessonId: primeiro.lessonId,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: outro,
+        createdAt: now,
+      },
+      {
+        subjectId: dividido,
+        lessonId: primeiro.lessonId,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: dividido,
+        createdAt: now,
+      },
+      {
+        subjectId: dividido,
+        lessonId: segundo.lessonId,
+        subjectKind: 'learner_profile',
+        creatorAccountSnapshotId: randomUUID(),
+        createdAt: now,
+      },
+    ])
+    await db.insert(lessonProgress).values(
+      (
+        [
+          [ambos, primeiro],
+          [outro, primeiro],
+          [dividido, primeiro],
+          [dividido, segundo],
+        ] as const
+      ).map(([userId, course]) => ({
+        id: randomUUID(),
+        userId,
+        subjectKind: 'learner_profile' as const,
+        lessonId: course.lessonId,
+        courseId: course.id,
+        updatedAt: now,
+      })),
+    )
+    await db.insert(lessonCompletions).values({
+      id: randomUUID(),
+      userId: ambos,
+      subjectKind: 'learner_profile',
+      lessonId: segundo.lessonId,
+      courseId: segundo.id,
+      completedAt: now,
+    })
+    expect(await tracks.startCounts([segundo.id, primeiro.id])).toEqual({
+      started: 4,
+      continued: 1,
+      courses: [
+        { courseId: segundo.id, started: 2 },
+        { courseId: primeiro.id, started: 3 },
+      ],
+    })
+    // Um fato de aula sem a classificação do sujeito: a leitura recusa em vez de adivinhar.
+    await db.insert(lessonProgress).values({
+      id: randomUUID(),
+      userId: randomUUID(),
+      subjectKind: 'learner_profile',
+      lessonId: primeiro.lessonId,
+      courseId: primeiro.id,
+      updatedAt: now,
+    })
+    const failure = await tracks.startCounts([primeiro.id]).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(failure).toMatchObject({ code: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' })
   })
 })

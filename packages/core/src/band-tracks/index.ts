@@ -194,6 +194,78 @@ export interface BandTrackMatrixView {
   }[]
 }
 
+// ── Quem já começou a trilha (lote FE, veio da tela antiga de trilhas) ─────────────────────────
+
+/** Grupos com menos gente que isto não aparecem nos números da trilha. */
+export const BAND_TRACK_PRIVACY_FLOOR = 10
+
+/**
+ * Quem começou os cursos da trilha e quem seguiu para outro curso dela. Conta cada aluno (uma
+ * conta adulta ou uma criança) e só os itens que são curso: atividade da biblioteca não entra.
+ * Abaixo do piso, o número vem `null` ("não exibido por privacidade"). Quando o número de algum
+ * curso some, o total e "seguiram" somem junto, para ninguém deduzir o grupo pequeno pela
+ * diferença.
+ */
+export const BandTrackStartStatsSchema = z.strictObject({
+  trackId: IdentityUuidSchema,
+  started: z.number().int().min(0).nullable(),
+  continued: z.number().int().min(0).nullable(),
+  courses: z.array(
+    z.strictObject({ courseId: IdentityUuidSchema, started: z.number().int().min(0).nullable() }),
+  ),
+})
+export type BandTrackStartStats = z.infer<typeof BandTrackStartStatsSchema>
+
+/** As contagens cruas (sem o piso): o total, quem fez dois cursos ou mais e cada curso. */
+export interface BandTrackStartCounts {
+  readonly started: number
+  readonly continued: number
+  readonly courses: readonly { readonly courseId: string; readonly started: number }[]
+}
+
+function bandTrackCount(value: number): number | null {
+  return value >= BAND_TRACK_PRIVACY_FLOOR ? value : null
+}
+
+/** Um subconjunto do total: some também quando o que sobra dele é um grupo pequeno. */
+function bandTrackSubsetCount(value: number, total: number): number | null {
+  const complement = total - value
+  return complement < 0 || (complement > 0 && bandTrackCount(complement) === null)
+    ? null
+    : bandTrackCount(value)
+}
+
+/** Aplica o piso de privacidade às contagens de quem começou a trilha. */
+export function bandTrackStartStats(
+  trackId: string,
+  counts: BandTrackStartCounts,
+): BandTrackStartStats {
+  const courses = counts.courses.map((course) => ({
+    courseId: course.courseId,
+    started: bandTrackSubsetCount(course.started, counts.started),
+  }))
+  // Com o número de algum curso escondido, o total e "seguiram" somem junto: pela diferença
+  // daria para achar o grupo pequeno.
+  const hidden = courses.some((course) => course.started === null)
+  return {
+    trackId,
+    started: hidden ? null : bandTrackCount(counts.started),
+    continued: hidden ? null : bandTrackSubsetCount(counts.continued, counts.started),
+    courses,
+  }
+}
+
+/**
+ * O aplicativo da trilha em que um curso entra: o curso para pais está no cadastro do Kids, mas a
+ * trilha dele é a dos adultos (o Família).
+ */
+export function bandTrackCourseAudience(course: {
+  audience: 'kids' | 'adult'
+  learner?: 'child' | 'parents'
+}): BandTrackAudience {
+  return course.learner === 'parents' ? 'adult' : course.audience
+}
+
 // ── O que quem aprende vê (T6b) ─────────────────────────────────────────────────────────────────
 
 /** Um item como quem aprende o vê: só os que ela pode abrir (no ar, do app dela). */

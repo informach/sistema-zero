@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/admin
 
+## A tela antiga das trilhas saiu (07/12/2026, trilhas por faixa, lote FE)
+
+- **Saiu:** "Cursos e trilhas › Trilhas" (`app/admin/membros/trilhas`, Lote 9), o BFF
+  `app/api/editorial/tracks/**` e `app/api/editorial/track-order`, as funções de trilha de
+  `server/editorial.ts`, a aba de `CURSOS_TABS` e o `alsoMatch`. `/admin/membros/trilhas` leva à
+  Matriz (`/admin/faixas/matriz`, 308, `redirects()` do `next.config.ts`; teste em
+  `tests/retired-journey-redirects.test.ts`). Toda trilha (livre, dos pais, "outras") é da Matriz.
+- **"Quem já começou"** veio para o editor da trilha (`faixas/trilhas/track-editor.tsx`, só na trilha
+  salva, relido depois de cada gravação): `GET /api/members/faixas/trilhas/[id]/quem-comecou` →
+  `getBandTrackStartStats` (`server/band-authoring.ts`: id não UUID = 404 sem chamar o gateway;
+  contrato estrito `BandTrackStartStatsSchema` do core, trilha errada = 502; sem cache). O texto é o
+  `trackStatsLine` (agora em `lib/band-tracks-admin.ts`). Só os cursos contam; atividade não entra.
+- `lib/editorial-tracks.ts` virou `lib/track-course-options.ts` (só `loadTrackCourseOptions`, usado
+  pelo seletor de cursos do editor; teste `tests/track-course-options.test.ts`).
+- Testes: `tests/band-track-stats-bff.test.ts`, `tests/faixas-ui.test.tsx` (Editar trilha),
+  `tests/band-tracks-admin.test.ts`, `tests/nav.test.ts`.
+
 ## Faixas e trilhas no lugar da Jornada (07/12/2026, trilhas por faixa, lote U4)
 
 As seções mais abaixo sobre a Jornada do Criador (editores Kids e adulto, `creator-curriculum-editor`,
