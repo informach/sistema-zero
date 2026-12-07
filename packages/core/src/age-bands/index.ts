@@ -315,6 +315,13 @@ export interface LearnerAgeBandView {
   readonly stale: boolean
 }
 
+export const LearnerAgeBandViewSchema = z.strictObject({
+  band: AgeBandSchema.nullable(),
+  source: z.enum(['age', 'class', 'class-floor', 'none', 'adult']),
+  classEndsOn: z.string().nullable(),
+  stale: z.boolean(),
+})
+
 /** A vista do adulto: o Realizador, sem turma. */
 export const ADULT_LEARNER_AGE_BAND: LearnerAgeBandView = Object.freeze({
   band: ADULT_AGE_BAND,

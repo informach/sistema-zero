@@ -276,6 +276,9 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
         claimMission: async () => {
           throw new Error('Não deve resgatar missão.')
         },
+        celebrateBand: async () => {
+          throw new Error('Não deve celebrar faixa.')
+        },
         unitChest: async () => {
           throw new Error('Não deve abrir baú.')
         },

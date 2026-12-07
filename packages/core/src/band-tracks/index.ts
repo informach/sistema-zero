@@ -15,6 +15,7 @@ import {
   AgeBandSchema,
   compareAgeBands,
   type LearnerAgeBandView,
+  LearnerAgeBandViewSchema,
   previousAgeBand,
 } from '../age-bands'
 import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
@@ -241,6 +242,49 @@ export interface LearnerTracksView {
   /** As trilhas das faixas anteriores ("para relembrar"). As faixas à frente não aparecem. */
   readonly review: readonly LearnerTrackView[]
 }
+
+// ── Contratos das trilhas de quem aprende (as telas validam a resposta do members) ─────────────
+
+const LearnerTrackItemViewSchema = z.strictObject({
+  kind: z.enum(BAND_TRACK_ITEM_KINDS),
+  id: z.string(),
+  slug: z.string().nullable(),
+  title: z.string(),
+  coverImageUrl: z.string().nullable(),
+  ageBand: AgeBandSchema.nullable(),
+  done: z.boolean(),
+  lessons: z
+    .strictObject({ done: z.number().int().min(0), total: z.number().int().min(0) })
+    .nullable(),
+})
+
+export const LearnerTrackViewSchema = z.strictObject({
+  id: z.string(),
+  name: z.string(),
+  objective: z.string(),
+  areaSlug: z.string().nullable(),
+  ageBand: AgeBandSchema.nullable(),
+  goals: z.array(z.string()),
+  items: z.array(LearnerTrackItemViewSchema),
+  done: z.number().int().min(0),
+  total: z.number().int().min(0),
+})
+
+export const LearnerTracksViewSchema = z.strictObject({
+  band: LearnerAgeBandViewSchema,
+  official: z.array(LearnerTrackViewSchema),
+  challenges: z
+    .strictObject({
+      band: AgeBandSchema,
+      items: z.array(
+        LearnerTrackItemViewSchema.extend({ trackId: z.string(), trackName: z.string() }),
+      ),
+    })
+    .nullable(),
+  free: z.array(LearnerTrackViewSchema),
+  allAges: z.array(LearnerTrackItemViewSchema),
+  review: z.array(LearnerTrackViewSchema),
+})
 
 /** O que a regra de visibilidade precisa de cada trilha publicada. */
 export interface VisibleTrackInput {

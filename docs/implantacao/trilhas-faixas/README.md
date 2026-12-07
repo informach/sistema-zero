@@ -327,3 +327,9 @@ fast-forward, sem push.
   trilha do Realizador, curso para pais fora da trilha completa, conciliação na faixa nova e o `/me`
   que não cai pela celebração. Testes de banco: `tests/db/track-rewards.test.ts` (10 casos).
 
+### Integração na staging (para o lote F)
+- Combinado com a frente da virada das criações (07/12): ela fica com as migrations 0291 a 0293 do
+  members. As desta frente (hoje 0291 a 0297) são geradas de novo, na ordem, pelo gerador oficial em
+  cima da staging (`db:generate --name ...` nas de schema e `db:generate --custom --name ...` nas de
+  dados, colando o SQL escrito à mão no arquivo gerado). Nunca renomear arquivo nem escrever `when`.
+

@@ -640,8 +640,8 @@ describe.skipIf(!testDatabaseUrl)(
       await setRanking(hidden, family, true)
       const ranks = await repo.rankProfiles(family, [hidden, sibling, older], 'kids', now)
       // O Construtor: 100 (hidden) e 60 (sibling), com o colega de 30 atrás. O Inventor: só ela.
-      expect(ranks.get(hidden)).toBe(await positionIn(hidden))
-      expect(ranks.get(sibling)).toBe(await positionIn(sibling))
+      expect<unknown>(ranks.get(hidden)).toBe(await positionIn(hidden))
+      expect<unknown>(ranks.get(sibling)).toBe(await positionIn(sibling))
       expect(ranks.get(older)).toBe(1)
       // A faixa da irmã não conta na posição dos irmãos (e vice-versa).
       expect([ranks.get(hidden), ranks.get(sibling)]).toEqual([1, 2])
