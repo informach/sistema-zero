@@ -71,14 +71,14 @@ function receipt(operation: string) {
   }
 }
 
-function harness() {
+function harness(session: SessionUser = kid) {
   const calls: Array<{ path: string; body: Record<string, unknown> }> = [],
     gets: string[] = [],
     puts: string[] = []
   let reply: (path: string) => GatewayResponse = () => ({ status: 200, body: null })
   const door = createCanonicalPintaCausalDoor({
     session: {
-      getSession: async () => kid,
+      getSession: async () => session,
       verifyAccessToken: async () => ({ ok: false, unavailable: false }) as never,
     },
     refresh: { refreshSession: async () => ({ state: 'expired' }) as never },
@@ -251,5 +251,30 @@ describe('virada, lote V6: a fila causal do Pinta pela porta canônica', () => {
       expect(await response.json()).toEqual({ reason: 'viewer-mismatch' })
     }
     expect(h.calls).toEqual([])
+  })
+
+  test('a sessão de suporte lê o grafo só para ler (como no V1) e nunca grava', async () => {
+    const support = {
+      ...kid,
+      act: { sub: randomUUID(), role: 'support', mode: 'read' },
+    } as unknown as SessionUser
+    const h = harness(support)
+    const page = { protocol: 1, epoch: '0', requiredFormat: 6, entries: [entry], nextCursor: null }
+    h.answer(() => ({ status: 200, body: { result: page, readReceipt: receipt('read_own') } }))
+    const read = await h.routes.pintaCausalGraph.GET(get('/graph?reader=7'))
+    expect(read.status).toBe(200)
+    // A identidade do aluno da sessão, sem o `act`.
+    expect(h.calls[0]?.body).toMatchObject({ actor: learningDeliveryActor(kid) })
+    const opId = randomUUID()
+    const write = await h.routes.pintaCausalAbort.POST(
+      new Request(`http://app.test/api/criacoes/livres/pinta/causal/units/${opId}/abort`, {
+        method: 'POST',
+        headers,
+      }),
+      { params: Promise.resolve({ opId }) },
+    )
+    expect(write.status).toBe(403)
+    expect(await write.json()).toEqual({ reason: 'impersonation-readonly' })
+    expect(h.calls).toHaveLength(1)
   })
 })

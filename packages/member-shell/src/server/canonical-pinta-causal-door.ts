@@ -4,8 +4,14 @@ import {
   FreeToolAccessReadReceiptSchema,
   type FreeToolSelection,
 } from '@sistemazero/core/creations/free-tool-access'
-import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import type {
+  LearningDeliveryActor,
+  LearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
+import { learningDeliveryActor } from '../lib/learning-delivery-actor'
+import { isPrivilegedRole } from '../lib/studio-tier'
+import type { SessionUser } from '../lib/types'
 import type { PintaCausalDoor, PintaCausalStorageAccess } from '../routes/pinta-causal'
 import { captureFreeToolAccessRead } from './free-tool-access-read'
 import type { GatewayModule, GatewayResponse } from './gateway'
@@ -78,19 +84,39 @@ export function createCanonicalPintaCausalDoor(deps: {
 }): PintaCausalDoor {
   const clock = deps.clock ?? Date.now
   return {
-    async authorize(req) {
-      let current: Awaited<ReturnType<typeof readLearningDeliverySession>>
+    async authorize(req, write) {
+      // Revisão: como no V1, a sessão de suporte (`act`, só leitura) lê o grafo e nunca grava.
+      let session: SessionUser | null
       try {
-        current = await readLearningDeliverySession(deps.session, deps.refresh)
+        session = await deps.session.getSession()
       } catch {
         return { status: 503, reason: 'unavailable' }
       }
-      if (current.state === 'denied')
-        return {
-          status: current.status,
-          reason: current.status === 401 ? 'unauthenticated' : 'forbidden',
+      const support = Boolean(session?.act)
+      if (support && write) return { status: 403, reason: 'impersonation-readonly' }
+      let user: SessionUser, delivery: LearningDeliveryActor
+      if (support && session) {
+        // A leitura do suporte usa a identidade do aluno da sessão (sem o `act`), como a porta V1.
+        const { act: _act, ...learner } = session
+        const actorOf = learningDeliveryActor(learner)
+        if (!actorOf || session.status !== 'active') return { status: 403, reason: 'forbidden' }
+        user = learner
+        delivery = actorOf
+      } else {
+        let current: Awaited<ReturnType<typeof readLearningDeliverySession>>
+        try {
+          current = await readLearningDeliverySession(deps.session, deps.refresh)
+        } catch {
+          return { status: 503, reason: 'unavailable' }
         }
-      const { user, actor: delivery } = current
+        if (current.state === 'denied')
+          return {
+            status: current.status,
+            reason: current.status === 401 ? 'unauthenticated' : 'forbidden',
+          }
+        user = current.user
+        delivery = current.actor
+      }
       const learner = delivery.kind === 'learner_profile',
         sessionId = learner ? delivery.actor.sessionId : delivery.sessionId,
         subjectId = learner ? delivery.actor.profileId : delivery.accountId,
@@ -104,6 +130,7 @@ export function createCanonicalPintaCausalDoor(deps: {
         userId: subjectId,
         accountId: learner ? delivery.actor.userId : delivery.accountId,
         audience: catalogAudience,
+        ...(isPrivilegedRole(user.role) ? { privileged: true } : {}),
       })
       if (!actor.success) return { status: 401, reason: 'unauthenticated' }
       let subject: LearningStorageIdentity | null = null
@@ -155,7 +182,7 @@ export function createCanonicalPintaCausalDoor(deps: {
         read.assertCurrent()
         return { status: response.status, body }
       }
-      return { actor: actor.data, readOnly: false, call, storage }
+      return { actor: actor.data, readOnly: support, call, storage }
     },
   }
 }
