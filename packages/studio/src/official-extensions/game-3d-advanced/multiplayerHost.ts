@@ -73,7 +73,7 @@ export const gameKit3DMultiplayerReset = `      if (_multiplayerReset) _multipla
  * de apresentação, então a câmera que o acompanha confere o vínculo no lugar da camada. O `else`
  * encadeia a conferência de sempre, que continua valendo para os objetos da camada.
  */
-export const gameKit3DMultiplayerCamera = `    if (hold.native) { if (!hold.native()) { releaseHostCamera(_hostScene); return false; } } else
+export const gameKit3DMultiplayerCamera = `    if (hold.native) { if (!hold.native()) { if (!releaseHostCamera(_hostScene)) _hostCam = null; return false; } } else
 `
 
 /** A porta, no fim do motor (depois de `window.SZGameKit3D`). */
@@ -335,7 +335,9 @@ export const gameKit3DMultiplayerHostRuntime = `  (function () {
         var target = binding && typeof binding === 'object' ? getBinding(binding) : null;
         if (disposed || !target) unavailable('Use um personagem ligado a esta partida para acompanhar com a câmera.');
         target.live();
-        if (!_hostScene || !camera) unavailable('A câmera não conseguiu acompanhar este personagem.');
+        // Sem exigir a cena de quem hospeda: na partida nova ela só volta depois dos ganchos
+        // "quando o jogo entrar no estado jogando", que é onde a criança liga o personagem.
+        if (!camera) unavailable('A câmera não conseguiu acompanhar este personagem.');
         if (following) following.stop();
         // A câmera de quem hospeda guarda a pose da criança no primeiro quadro e a devolve ao soltar.
         var hold = _hostCam || { position: null, quaternion: null };
@@ -348,7 +350,7 @@ export const gameKit3DMultiplayerHostRuntime = `  (function () {
         selection.stop = function () {
           if (following !== selection) return;
           following = null;
-          if (_hostCam === hold) releaseHostCamera(_hostScene);
+          if (_hostCam === hold && !releaseHostCamera(_hostScene)) _hostCam = null;
         };
         following = selection;
         return selection.stop;

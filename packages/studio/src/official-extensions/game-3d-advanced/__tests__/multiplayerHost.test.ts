@@ -313,6 +313,35 @@ describe('Jogo 3D Avançado · vínculo nativo', () => {
     expect(() => port.follow(binding)).toThrow('vínculo válido')
   })
 
+  test('na partida nova, a criança liga e acompanha o personagem em "quando entrar em jogando"', async () => {
+    const made: Entity[] = []
+    const holder: { port: Game3dAdvancedNativePresentation | null } = { port: null }
+    const { api, port, step, renderers } = await start((kitApi) => {
+      heroMold(kitApi)
+      kitApi.onEnterState('jogando', () => {
+        const hero = kitApi.spawn('heroi', 0, 0, 0) as Entity
+        made.push(hero)
+        const port = holder.port
+        if (!port) return
+        const binding = port.bind(hero)
+        binding.apply(pose(6, 1, -6))
+        port.follow(binding)
+      })
+    })
+    expect(made).toHaveLength(1)
+    // A primeira partida começou antes de a porta chegar ao teste; a partida nova já a usa.
+    holder.port = port
+    expect(api.restart()).toBe(true)
+    await settle()
+    step(2)
+    const camera = renderers[0]?.camera
+    if (!camera) throw new Error('Sem câmera.')
+    expect(made).toHaveLength(2)
+    expect(made[1]!.mesh.position.toArray()).toEqual([6, 0, -6])
+    expect(camera.position.x).toBeCloseTo(6, 6)
+    expect(camera.position.z).toBeCloseTo(1, 6)
+  })
+
   test('recolher o personagem acompanhado devolve a câmera da criança', async () => {
     const { api, port, step, renderers } = await start()
     const hero = spawnHero(api)

@@ -1,58 +1,39 @@
 /**
- * Início oficial da partida do Jogo 3D (Etapa 3). Empacotado num script clássico que roda antes
- * de todo script da criança, como os do Jogo 2D e do 2D Avançado.
- *
- * Diferença de carregamento: o motor do Jogo 3D é um módulo (importa o `three`), que o navegador
- * roda depois de ler a página e antes do script da criança (deferido, na ordem do documento). Por
- * isso o motor entrega a porta nativa por `registerGame3d` no fim do próprio módulo, e é essa
- * entrega que fecha a abertura: o registrador some ali, antes do código da criança. Se o motor não
- * entregar até o `DOMContentLoaded`, a execução acaba com o erro.
+ * Início oficial da partida do Jogo 3D (Etapa 3.2): o início comum dos motores em módulo
+ * (`moduleEngineBootstrap.ts`) com a porta `registerGame3d`, o global `SZGame3D` e a sessão do
+ * Jogo 3D.
  */
-import { MULTIPLAYER_LIMITS_V1, validateRules } from '@sistemazero/core/multiplayer'
-import { captureBridgeContext, observeBridgePromise } from '@sistemazero/multiplayer-client/bridge'
-import {
-  GAME_3D_HOST_API_KEYS,
-  type Game3dHostApi,
-  type Game3dNativePresentation,
-} from '../../game-3d/runtimeContract'
+
+import type { Game3dNativePresentation } from '../../game-3d/runtimeContract'
+import { GAME_3D_HOST_API_KEYS, type Game3dHostApi } from '../../game-3d/runtimeContract'
 import { prepareGame3dAuthoringSession } from '../adapters/game3dAuthoringSession'
 import { GAME_3D_PRESENTATION } from '../adapters/game3dPresentation'
-import type {
-  Game3dEventTarget,
-  Game3dKeyboardLike,
-  Game3dReplicaAppearance,
-} from '../adapters/game3dRuntimeBridge'
-import { receiveMultiplayerFrame } from '../bridge/window'
-import { simulatorControls } from '../simulator/rulesControls'
-import type { Game2dMultiplayerPreludeData } from './game2dBootstrap'
+import {
+  installModuleEngineBootstrap,
+  type ModuleEngineBootstrapSpec,
+  type ModuleEngineMultiplayerPreludeData,
+} from './moduleEngineBootstrap'
 
-/** Os mesmos dados preparados dos outros motores; os controles saem das regras validadas aqui. */
-export type Game3dMultiplayerPreludeData = Game2dMultiplayerPreludeData
+/** Os mesmos dados preparados dos outros motores. */
+export type Game3dMultiplayerPreludeData = ModuleEngineMultiplayerPreludeData
 
-const apply = Reflect.apply
-const bind = Function.prototype.bind
-const own = Object.getOwnPropertyDescriptor
-const hasOwn = Object.hasOwn
-const define = Object.defineProperty
-const remove = Reflect.deleteProperty
-const freeze = Object.freeze
-const BOOTSTRAP = '__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP'
-const HUD_STYLE =
-  'position:fixed;top:8px;right:8px;z-index:2147483647;pointer-events:none;' +
-  'padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;' +
-  'font:600 14px/1.4 system-ui,sans-serif'
-
-/** Os métodos oficiais de quem hospeda, presos antes de o código da criança poder trocá-los. */
-function captureApi(raw: unknown): Game3dHostApi {
-  if (!raw || typeof raw !== 'object') throw new Error('O motor do jogo ainda não está pronto.')
-  const api = Object.create(null) as Record<string, unknown>
-  for (const key of GAME_3D_HOST_API_KEYS) {
-    const descriptor = own(raw, key)
-    if (!descriptor || !hasOwn(descriptor, 'value') || typeof descriptor.value !== 'function')
-      throw new Error('O motor do jogo não corresponde à execução preparada.')
-    api[key] = apply(bind, descriptor.value, [raw])
-  }
-  return freeze(api) as unknown as Game3dHostApi
+const GAME_3D_BOOTSTRAP: ModuleEngineBootstrapSpec<Game3dNativePresentation> = {
+  registration: 'registerGame3d',
+  globalName: 'SZGame3D',
+  hostApiKeys: GAME_3D_HOST_API_KEYS,
+  prepare: ({ api, events, appearance, controls, hud, ...session }) =>
+    prepareGame3dAuthoringSession({
+      ...session,
+      engine: {
+        api: api as Game3dHostApi,
+        events,
+        appearance,
+        descriptor: GAME_3D_PRESENTATION,
+        controls,
+        approvedAsset: () => false,
+        hud,
+      },
+    }),
 }
 
 /** Devolve só o descarte; a abertura fecha quando o motor entrega a porta. */
@@ -60,241 +41,5 @@ export function installGame3dMultiplayerBootstrap(
   data: Game3dMultiplayerPreludeData,
   scope: Window = window,
 ) {
-  const checked = validateRules(data.rules)
-  const declarations = validateRules(data.declarationRules)
-  if (
-    scope !== window ||
-    !checked.ok ||
-    !declarations.ok ||
-    checked.value.dimension !== '3d' ||
-    !Array.isArray(data.appearance) ||
-    data.appearance.length !== checked.value.entities.length ||
-    own(scope, BOOTSTRAP) ||
-    own(scope, 'mp') ||
-    own(scope, 'SZMultiplayer')
-  )
-    throw new Error('A partida precisa ser preparada novamente antes de abrir o jogo.')
-  const appearance: Game3dReplicaAppearance[] = []
-  for (const entry of data.appearance) {
-    if (
-      typeof entry.color !== 'string' ||
-      (entry.ownColor !== undefined && typeof entry.ownColor !== 'string')
-    )
-      throw new Error('Confira a aparência dos personagens da partida.')
-    // O herói do próprio jogador (a definição que tem cor própria) é o que a câmera acompanha
-    // enquanto a criança não liga um objeto dela.
-    appearance.push(
-      entry.ownColor === undefined
-        ? { color: entry.color }
-        : { color: entry.color, ownColor: entry.ownColor, followCamera: true },
-    )
-  }
-  const context = captureBridgeContext(data.context)
-  const rules = checked.value
-  const controls = simulatorControls(rules)
-  const document = scope.document
-  const controller = new AbortController()
-  const logError = console.error.bind(console)
-  const addWindow = scope.addEventListener.bind(scope),
-    removeWindow = scope.removeEventListener.bind(scope)
-  const addDocument = document.addEventListener.bind(document),
-    removeDocument = document.removeEventListener.bind(document)
-  const startInterval = scope.setInterval.bind(scope),
-    stopInterval = scope.clearInterval.bind(scope)
-  const createElement = document.createElement.bind(document)
-  const bodyOf = own(Document.prototype, 'body')?.get
-  const appendChild = Node.prototype.appendChild
-  const removeChild = Node.prototype.removeChild
-  const parentOf = own(Node.prototype, 'parentNode')?.get
-  const setText = own(Node.prototype, 'textContent')?.set
-  const setAttribute = Element.prototype.setAttribute
-  const codeGetter = own(KeyboardEvent.prototype, 'code')?.get
-  const repeatGetter = own(KeyboardEvent.prototype, 'repeat')?.get
-  if (!codeGetter || !repeatGetter || !bodyOf || !parentOf || !setText)
-    throw new Error('Este navegador ainda não oferece os controles da partida.')
-  const listeners: {
-    type: string
-    listener: (event: Game3dKeyboardLike) => void
-    wrapped: EventListener
-  }[] = []
-  const splice = Array.prototype.splice
-  const events: Game3dEventTarget = {
-    addEventListener(type, listener) {
-      const wrapped: EventListener = (event) => {
-        let code: unknown, repeat: unknown
-        if (type === 'keydown' || type === 'keyup') {
-          code = apply(codeGetter, event, [])
-          repeat = apply(repeatGetter, event, [])
-        }
-        listener({ code, repeat })
-      }
-      listeners[listeners.length] = { type, listener, wrapped }
-      if (type === 'visibilitychange') addDocument(type, wrapped)
-      else addWindow(type, wrapped)
-    },
-    removeEventListener(type, listener) {
-      for (let i = 0; i < listeners.length; i++) {
-        const item = listeners[i]
-        if (!item || item.type !== type || item.listener !== listener) continue
-        if (type === 'visibilitychange') removeDocument(type, item.wrapped)
-        else removeWindow(type, item.wrapped)
-        apply(splice, listeners, [i, 1])
-        return
-      }
-    },
-  }
-  /** O placar da partida numa camada de texto de quem hospeda, fora do HUD da criança. */
-  let hudElement: HTMLElement | null = null
-  function hud(text: string) {
-    if (!hudElement) {
-      if (!text) return
-      const body = apply(bodyOf as () => HTMLElement | null, document, [])
-      if (!body) return
-      const element = createElement('div')
-      apply(setAttribute, element, ['role', 'status'])
-      apply(setAttribute, element, ['aria-live', 'polite'])
-      apply(setAttribute, element, ['data-multiplayer-hud', ''])
-      apply(setAttribute, element, ['style', HUD_STYLE])
-      apply(appendChild, body, [element])
-      hudElement = element
-    }
-    apply(setText as (value: string) => void, hudElement, [text])
-  }
-  function removeHud() {
-    const element = hudElement
-    hudElement = null
-    if (!element) return
-    const parent = apply(parentOf as () => Node | null, element, [])
-    if (parent) apply(removeChild, parent, [element])
-  }
-  let owner: ReturnType<typeof prepareGame3dAuthoringSession> | null = null
-  let finalized = false,
-    documentReady = document.readyState !== 'loading',
-    ready = false,
-    ended = false
-  let timer: number | null = null,
-    tick = 0
-  function dispose() {
-    if (ended) return
-    ended = true
-    remove(scope, BOOTSTRAP)
-    removeWindow('pagehide', dispose)
-    removeDocument('DOMContentLoaded', loaded)
-    if (timer !== null) stopInterval(timer)
-    timer = null
-    controller.abort()
-    try {
-      owner?.dispose()
-    } finally {
-      removeHud()
-    }
-  }
-  function fail(error: unknown) {
-    try {
-      logError('[multiplayer] não foi possível continuar esta execução', error)
-    } finally {
-      dispose()
-    }
-  }
-  function start() {
-    if (ended || !finalized || !documentReady || !ready || timer !== null || !owner) return
-    try {
-      owner.start()
-      timer = startInterval(() => {
-        if (ended || !owner) return
-        try {
-          owner.flushInput(++tick)
-        } catch (error) {
-          fail(error)
-        }
-      }, 1000 / MULTIPLAYER_LIMITS_V1.authoritativeHz)
-    } catch (error) {
-      fail(error)
-    }
-  }
-  function loaded() {
-    documentReady = true
-    // O módulo do motor roda antes deste aviso: sem a entrega, ele falhou ao carregar.
-    if (!finalized) {
-      fail(new Error('O motor do jogo não entregou a apresentação da partida.'))
-      return
-    }
-    start()
-  }
-  const waiting = receiveMultiplayerFrame({
-    scope,
-    expectedParentOrigin: data.parentOrigin,
-    context,
-    rules,
-    signal: controller.signal,
-  })
-  // A chegada tardia continua sendo deste dono, mesmo depois de o motor falhar.
-  void observeBridgePromise(
-    waiting,
-    (connection) => {
-      if (ended) apply(connection.dispose, connection, [])
-      void observeBridgePromise(connection.closed, dispose, fail)
-    },
-    fail,
-  )
-  addWindow('pagehide', dispose, { once: true })
-  addDocument('DOMContentLoaded', loaded, { once: true })
-  const registration = Object.create(null)
-  define(registration, 'registerGame3d', {
-    value(native: Game3dNativePresentation) {
-      if (ended || owner || finalized) throw new Error('O motor desta execução já foi entregue.')
-      // O registrador some antes do código da criança, que roda depois deste módulo.
-      if (!remove(scope, BOOTSTRAP)) {
-        fail(new Error('A apresentação do jogo não terminou de abrir.'))
-        throw new Error('A apresentação do jogo não terminou de abrir.')
-      }
-      const exported = own(scope, 'SZGame3D')
-      if (!exported || !hasOwn(exported, 'value')) {
-        fail(new Error('O motor desta execução não foi entregue.'))
-        throw new Error('O motor desta execução não foi entregue.')
-      }
-      try {
-        owner = prepareGame3dAuthoringSession({
-          connection: waiting,
-          context,
-          rules,
-          declarationRules: declarations.value,
-          initial: data.initial,
-          signal: controller.signal,
-          onError: fail,
-          native,
-          engine: {
-            api: captureApi(exported.value),
-            events,
-            appearance,
-            descriptor: GAME_3D_PRESENTATION,
-            controls,
-            approvedAsset: () => false,
-            hud,
-          },
-        })
-        define(scope, 'mp', { value: owner.api, writable: false, configurable: false })
-        define(scope, 'SZMultiplayer', {
-          value: freeze({ attachRun: (run: unknown) => run }),
-          writable: false,
-          configurable: false,
-        })
-      } catch (error) {
-        fail(error)
-        throw error
-      }
-      finalized = true
-      void observeBridgePromise(
-        owner.ready,
-        () => {
-          ready = true
-          start()
-        },
-        fail,
-      )
-      start()
-    },
-  })
-  define(scope, BOOTSTRAP, { value: freeze(registration), configurable: true, writable: false })
-  return freeze({ dispose })
+  return installModuleEngineBootstrap(GAME_3D_BOOTSTRAP, data, scope)
 }

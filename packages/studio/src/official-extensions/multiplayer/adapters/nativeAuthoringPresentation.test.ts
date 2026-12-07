@@ -42,7 +42,7 @@ function participant(entities: ReturnType<typeof entity>[], slot: 1 | 2 = 1) {
 }
 
 /** A ponte de réplicas e a porta do motor, de mentira, só para observar a composição. */
-function setup(ownSlot: 1 | 2 = 1) {
+function setup(ownSlot: 1 | 2 = 1, restartEndsNativeBindings?: boolean) {
   const log: string[] = []
   const replicas = new Map<number, LocalEntityHandle>()
   const lifecycle = new Set<(event: RuntimeLifecycleEvent) => void>()
@@ -116,6 +116,7 @@ function setup(ownSlot: 1 | 2 = 1) {
     ownSlot,
     pose: (view: AuthorizedEntityView) => ({ x: view.position[0] }),
     onControlsActive: (active) => controls.push(active),
+    restartEndsNativeBindings,
   })
   return {
     log,
@@ -248,5 +249,60 @@ describe('vínculo nativo comum aos motores', () => {
     expect(log.filter((line) => line === 'native-dispose')).toHaveLength(1)
     expect(log.filter((line) => line === 'base-dispose')).toHaveLength(1)
     expect(() => composed.presentation.bindPlayer({ name: 'novo' }, 1)).toThrow(/terminou/)
+  })
+
+  test('motor que encerra os vínculos no recomeço: o vínculo da execução nova sobrevive ao aviso atrasado', () => {
+    const { composed, emit, bound, log } = setup(1, true)
+    composed.runtime.validateState?.(participant([entity(1, 1, 1, 5)]))
+    const antigo = { name: 'antigo' }
+    composed.presentation.bindPlayer(antigo, 1)
+    composed.presentation.usePlayerControls(antigo)
+    composed.runtime.createReplica({
+      entityId: 1,
+      ownerSlot: 1,
+      position: [5, 0, 0],
+      rotation: [0, 0, 0, 1],
+      presentation: { kind: 0, owned: true },
+    })
+    // O motor recomeça: a porta solta o vínculo antigo (o aviso de encerramento chega aqui) e o
+    // programa da criança liga o personagem novo antes de o motor avisar `restart`.
+    const old = bound.get(antigo)
+    if (!old) throw new Error('vínculo ausente')
+    old.state = 'released'
+    old.closed()
+    const novo = { name: 'novo' }
+    composed.presentation.bindPlayer(novo, 1)
+    composed.presentation.usePlayerControls(novo)
+    composed.presentation.followPlayer(novo)
+    emit('restart')
+    expect(bound.get(novo)?.state).toBe('bound')
+    expect(log.filter((line) => line === 'unfollow')).toHaveLength(0)
+    // A reconciliação depois do recomeço reivindica o vínculo, sem criar réplica.
+    const handle = composed.runtime.createReplica({
+      entityId: 1,
+      ownerSlot: 1,
+      position: [8, 0, 0],
+      rotation: [0, 0, 0, 1],
+      presentation: { kind: 0, owned: true },
+    })
+    expect(handle.localId).toBeLessThan(0)
+    expect(composed.runtime.findBoundEntity(1)).toBe(handle)
+    expect(bound.get(novo)?.poses.at(-1)).toEqual({ x: 8 })
+    // Um vínculo que já foi reivindicado também volta a ser reivindicado pela reconciliação.
+    emit('restart')
+    expect(composed.runtime.findBoundEntity(1)).toBeNull()
+    expect(
+      composed.runtime.createReplica({
+        entityId: 1,
+        ownerSlot: 1,
+        position: [9, 0, 0],
+        rotation: [0, 0, 0, 1],
+        presentation: { kind: 0, owned: true },
+      }),
+    ).toBe(handle)
+    expect(bound.get(novo)?.state).toBe('bound')
+    // O descarte continua encerrando tudo.
+    emit('dispose')
+    expect(bound.get(novo)?.state).toBe('retired')
   })
 })
