@@ -98,6 +98,11 @@ describe('Minhas faixas', () => {
     ])
   })
 
+  test('a faixa anterior em que ela não fez nada fica de fora', () => {
+    const steps = bandSteps({ ...VIEW, review: [] })
+    expect(steps.map((step) => step.band)).toEqual(['explorador', 'construtor'])
+  })
+
   test('sem faixa (sem data de nascimento), a parte some', () => {
     const { container } = render(
       <MyBands view={{ ...VIEW, band: { ...VIEW.band, band: null } }} catalog={null} />,

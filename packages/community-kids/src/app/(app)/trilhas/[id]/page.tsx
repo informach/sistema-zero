@@ -12,6 +12,7 @@ import {
   itemStatus,
   nextItem,
 } from '@/lib/band-tracks'
+import { fromTrack } from '@/lib/course-return'
 import { ageBandsReadonly, bandTrackReadonly, bandTracksReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 
@@ -79,7 +80,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
           <ol className="kids-carta m-0 flex list-none flex-col px-7 py-4">
             {track.items.map((item, index) => {
               const status = itemStatus(item)
-              const href = itemHref(item, track.id)
+              const href = itemHref(item, fromTrack(track.id))
               const shared = alsoIn(view, item, track.id)
               const isCurrent = current?.id === item.id && current.kind === item.kind
               const extra =
@@ -133,6 +134,8 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
                   {href ? (
                     <Link
                       href={href}
+                      // Na lista de links do leitor de tela, "Começar" sozinho repetiria; vai com o nome do item.
+                      aria-label={`${status.action}: ${item.title}`}
                       className={`sz-btn-gradient shrink-0 px-4 ${isCurrent ? '' : 'sz-btn-contorno'}`}
                     >
                       {status.action}

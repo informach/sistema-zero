@@ -6,7 +6,6 @@ import type {
   LearnerTracksView,
   LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
-import { fromTrack } from './course-return'
 
 /**
  * Trilhas por faixa (U1): como as telas do Kids mostram as trilhas (proposta de 06/12/2026, telas
@@ -36,14 +35,13 @@ export function areaName(slug: string | null, catalog: AgeBandsCatalog | null): 
 }
 
 /**
- * Para onde o item leva: o curso pelo endereço (com `?de=` para a setinha voltar à trilha); a
- * atividade pela biblioteca e a revisão no ar.
+ * Para onde o item leva: o curso pelo endereço (com `?de=`, a origem para a setinha voltar:
+ * `fromTrack(id)` ou `FROM_CHALLENGES`, ver `course-return`); a atividade pela biblioteca e a
+ * revisão no ar.
  */
-export function itemHref(item: LearnerTrackItemView, trackId?: string): string | null {
+export function itemHref(item: LearnerTrackItemView, from?: string): string | null {
   if (item.kind === 'course')
-    return item.slug
-      ? `/cursos/${item.slug}${trackId ? `?de=${encodeURIComponent(fromTrack(trackId))}` : ''}`
-      : null
+    return item.slug ? `/cursos/${item.slug}${from ? `?de=${encodeURIComponent(from)}` : ''}` : null
   if (!item.activity) return null
   const query = new URLSearchParams({
     revisao: item.activity.revisionId,
@@ -108,6 +106,16 @@ export function completedTracks(view: LearnerTracksView): LearnerTrackView[] {
     seen.add(track.id)
     return true
   })
+}
+
+/** As iniciais do selo da trilha ("Criação de Jogos · Faísca" → "CJ"), sem as palavras pequenas. */
+export function trackInitials(name: string): string {
+  return (name.split('·')[0] ?? name)
+    .split(/\s+/)
+    .filter((word) => word.length > 2)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? '')
+    .join('')
 }
 
 export interface ChallengeGroup {

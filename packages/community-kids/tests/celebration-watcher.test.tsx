@@ -202,7 +202,7 @@ describe('CelebrationWatcher — as festas das trilhas', () => {
       expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('Você foi além!'),
     )
     expect(screen.getByText('+35 XP · em dobro')).toBeTruthy()
-    expect(screen.getByText('+17 moedas · em dobro')).toBeTruthy()
+    expect(screen.getByText('+17 moedas')).toBeTruthy()
   })
 
   it('prêmio antigo (fora da janela) não vira festa', async () => {

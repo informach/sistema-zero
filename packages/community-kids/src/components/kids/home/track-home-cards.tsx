@@ -5,6 +5,7 @@ import { Cap, TrackProgressBar } from '@/components/kids/band-tracks/track-parts
 import { areaName, challengeGroups, mainTrack, nextItem } from '@/lib/band-tracks'
 import { tierInfo } from '@/lib/league-info'
 import type { LeagueMeView } from '@/lib/types'
+import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
 
 /**
  * Trilhas por faixa (U1, Início): os cartões das pranchas de trilhas e de gamificação (06/12/2026)
@@ -98,7 +99,10 @@ export function CurrentTrackCard({
 }: {
   view: LearnerTracksView
   catalog: AgeBandsCatalog | null
-  /** "completar dá 100 XP, 60 moedas e um selo" (com a gamificação à mostra). */
+  /**
+   * "completar dá 100 XP, moedas e um selo" (com a gamificação à mostra). As moedas não levam número:
+   * passam pelo teto diário, e a trilha já completa não paga de novo (a frase some).
+   */
   withReward: boolean
 }) {
   const track = mainTrack(view)
@@ -111,8 +115,8 @@ export function CurrentTrackCard({
       <TrackProgressBar done={track.done} total={track.total} />
       <span className="text-muted-foreground text-sm">
         {track.done} de {track.total}
-        {withReward
-          ? ' · completar dá 100 XP, 60 moedas e um selo'
+        {withReward && track.done < track.total
+          ? ` · completar dá ${XP_SOURCE_VALUES.trilha} XP, moedas e um selo`
           : next
             ? ` · agora: ${next.title}`
             : ''}
@@ -138,7 +142,7 @@ export function ChallengeInviteCard({ view }: { view: LearnerTracksView }) {
       <span className="sz-display text-xl">Quer ir além?</span>
       <span className="text-sm">
         {pending === 1 ? '1 desafio esperando' : `${pending} desafios esperando`}. Feito como
-        desafio, o item vale XP e moedas em dobro.
+        desafio, o item vale o XP em dobro e mais moedas.
       </span>
     </Link>
   )

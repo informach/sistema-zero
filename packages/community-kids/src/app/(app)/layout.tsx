@@ -1,3 +1,4 @@
+import { TRACK_REWARD_CELEBRATION_DAYS } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
@@ -20,6 +21,7 @@ import { actorLabel } from '@/lib/act'
 import { bandName } from '@/lib/band-tracks'
 import { getEnv } from '@/lib/env'
 import { rankingShownFor } from '@/lib/gamification-label'
+import type { GamificationMeView } from '@/lib/types'
 import { getMeReadonly } from '@/server/auth'
 import { getCreativeTools } from '@/server/creative-tools'
 import { familiaHref } from '@/server/familia-url'
@@ -172,16 +174,29 @@ async function TopbarChrome({ session }: { session: Session }) {
  * guardado e faria a visita seguinte comemorar gaveta que a criança já tinha.
  * Não comemorar ≠ não ganhar — a conquista fica guardada e aparece quando ela tiver o produto.
  */
+/** O servidor diz que houve faixa nova ou prêmio de trilha dentro da janela de festejar. */
+function mayCelebrate(gamification: GamificationMeView | null, now: number): boolean {
+  const band = gamification?.bandCelebration
+  const recentBand =
+    band != null && now - Date.parse(band.at) <= TRACK_REWARD_CELEBRATION_DAYS * 86_400_000
+  return recentBand || (gamification?.trackRewards?.length ?? 0) > 0
+}
+
 async function CelebrationChrome({ session }: { session: Session }) {
   if (!session.activeProfile) return null
-  const [gam, studioRes, view, catalog] = await Promise.all([
+  const [gam, studioRes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }),
     checkStudioAccessReadonly().catch(() => null),
-    // As trilhas e as faixas (cacheadas por request): os nomes nas festas das trilhas.
-    bandTracksReadonly().catch(() => null),
-    ageBandsReadonly().catch(() => null),
   ])
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
+  // As trilhas e as faixas (os nomes nas festas) só quando há o que festejar nos últimos dias: a
+  // festa é rara, e o layout roda a cada página.
+  const [view, catalog] = mayCelebrate(gamification, Date.now())
+    ? await Promise.all([
+        bandTracksReadonly().catch(() => null),
+        ageBandsReadonly().catch(() => null),
+      ])
+    : [null, null]
   const studioAccess = studioRes?.body?.access?.['estudio-completo']
   const ownsStudio =
     studioRes?.status === 200 && typeof studioAccess === 'boolean' ? studioAccess : null

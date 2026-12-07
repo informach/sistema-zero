@@ -1,6 +1,7 @@
 import type { LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { areaColor } from '@/components/kids/band-tracks/track-parts'
+import { trackInitials } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
 import type { GamificationMeView } from '@/lib/types'
 import { badgeInfo, isStreakBadge } from './badges'
@@ -12,17 +13,6 @@ const MEDAL_COLORS = ['#c98c00', '#1b5cf3', '#c0392b', '#6b3fd1', '#0b7a3e', '#0
 
 /** As próximas medalhas, apagadas, depois das ganhas (a prancha mostra duas). */
 const NEXT_MEDALS = 2
-
-/** As iniciais do selo ("Criação de Jogos" → "CJ"), sem as palavras pequenas. */
-function initials(name: string): string {
-  const area = name.split('·')[0] ?? name
-  return area
-    .split(/\s+/)
-    .filter((word) => word.length > 2)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase() ?? '')
-    .join('')
-}
 
 /**
  * "Minhas conquistas" do perfil (prancha GK-Perfil da proposta de gamificação de 06/12/2026):
@@ -78,7 +68,7 @@ export function BadgeShowcase({
                   className="grid size-12 place-items-center rounded-full font-extrabold text-white"
                   style={{ backgroundColor: areaColor(track.areaSlug) }}
                 >
-                  {initials(track.name)}
+                  {trackInitials(track.name)}
                 </span>
                 <span className="font-extrabold text-sm">{track.name}</span>
               </li>

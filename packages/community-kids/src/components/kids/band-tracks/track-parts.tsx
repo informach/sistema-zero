@@ -100,8 +100,9 @@ export function TrackProgressBar({
     <div
       role="progressbar"
       aria-valuemin={0}
-      aria-valuemax={total}
-      aria-valuenow={done}
+      // Trilha vazia: 0 de 1, e não um máximo zero (que o leitor de tela não lê).
+      aria-valuemax={Math.max(total, 1)}
+      aria-valuenow={Math.min(done, Math.max(total, 1))}
       aria-label={`${done} de ${total}`}
       className={`h-2.5 w-full overflow-hidden rounded-full bg-[#e3e9f2] ${className}`}
     >

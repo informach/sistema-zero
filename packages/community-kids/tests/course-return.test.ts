@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { fromTrack, resolveCourseBack } from '../src/lib/course-return'
+import { FROM_CHALLENGES, fromTrack, resolveCourseBack } from '../src/lib/course-return'
 
 /** A setinha da página do curso (trilhas por faixa, U1): a home, a trilha de onde veio ou Trilhas. */
 describe('volta da página do curso', () => {
@@ -12,6 +12,13 @@ describe('volta da página do curso', () => {
     expect(resolveCourseBack(fromTrack(id))).toEqual({
       href: `/trilhas/${id}`,
       label: 'Voltar à trilha',
+    })
+  })
+
+  it('da trilha desafio volta para os desafios (o item mora na trilha da faixa seguinte)', () => {
+    expect(resolveCourseBack(FROM_CHALLENGES)).toEqual({
+      href: '/trilhas/desafio',
+      label: 'Voltar aos desafios',
     })
   })
 

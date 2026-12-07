@@ -558,8 +558,8 @@ export function createMembersClient(
         },
       }),
   )
-  // A página /molda e a comemoração do layout (nos postos em que o Molda ganha ferramentas)
-  // perguntam a mesma coisa no mesmo render: uma ida só.
+  // Quem pergunta pelo Molda e pelo Estúdio no mesmo render (a página /molda e o menu) faz uma
+  // ida só.
   const moldaAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {

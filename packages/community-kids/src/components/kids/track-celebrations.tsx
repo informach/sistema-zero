@@ -1,6 +1,10 @@
 'use client'
 
-import type { BandCelebrationView, TrackRewardView } from '@sistemazero/core/age-bands'
+import {
+  type BandCelebrationView,
+  compareAgeBands,
+  type TrackRewardView,
+} from '@sistemazero/core/age-bands'
 import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
 import { badgeInfo } from '@sistemazero/member-shell/lib/badge-info'
@@ -8,7 +12,14 @@ import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { areaColor } from '@/components/kids/band-tracks/track-parts'
-import { areaName, bandColor, bandName, challengeGroups, mainTrack } from '@/lib/band-tracks'
+import {
+  areaName,
+  bandColor,
+  bandName,
+  challengeGroups,
+  mainTrack,
+  trackInitials,
+} from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
 import type { GamificationMeView } from '@/lib/types'
 import { KidsConfetti } from './kids-confetti'
@@ -30,29 +41,19 @@ function unlockedWith(badges: Badges, slugs: readonly string[], at: string): str
   )
 }
 
-/** As iniciais do selo ("Criação de Jogos · Faísca" → "CJ"), sem as palavras pequenas. */
-function initials(name: string): string {
-  return (name.split('·')[0] ?? name)
-    .split(/\s+/)
-    .filter((word) => word.length > 2)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase() ?? '')
-    .join('')
-}
-
 function findTrack(view: LearnerTracksView | null, id: string): LearnerTrackView | null {
   if (!view) return null
   return [...view.official, ...view.review, ...view.free].find((track) => track.id === id) ?? null
 }
 
-/** O nome do item feito como desafio: nos desafios ou, depois da faixa nova, na trilha oficial. */
-function challengeTitle(view: LearnerTracksView | null, id: string): string | null {
+/** O item feito como desafio: nos desafios ou, depois da faixa nova, na trilha oficial. */
+function challengeItem(view: LearnerTracksView | null, id: string) {
   if (!view) return null
   const items = [
     ...(view.challenges?.items ?? []),
     ...[...view.official, ...view.review, ...view.free].flatMap((track) => track.items),
   ]
-  return items.find((item) => item.id === id)?.title ?? null
+  return items.find((item) => item.id === id) ?? null
 }
 
 /**
@@ -178,8 +179,9 @@ export function BandNewCelebration({
       <h2 className="sz-display text-[2rem] leading-tight md:text-[2.5rem]">{title}</h2>
       <p className="max-w-xl text-lg text-muted-foreground">
         {birthday
-          ? `Você chegou na faixa ${label}. Tem trilha nova, ferramenta nova e um presente.`
-          : `Você chegou na faixa ${label} com a sua turma. Tem trilha nova e ferramenta nova.`}
+          ? `Você chegou na faixa ${label}.`
+          : `Você chegou na faixa ${label} com a sua turma.`}
+        {band.coins > 0 ? ' Tem trilha nova e um presente.' : ' Tem trilha nova para você.'}
       </p>
       {band.coins > 0 ? <Rewards items={[`Presente: +${band.coins} moedas`]} /> : null}
       {rankingShown ? (
@@ -195,7 +197,7 @@ export function BandNewCelebration({
         <p className="font-extrabold">Nas suas trilhas</p>
         <p className="mt-1 text-sm">
           {track && ready > 0
-            ? `${track.name} já começa com ${ready === 1 ? '1 aventura pronta: o desafio' : `${ready} aventuras prontas: os desafios`} que você fez.`
+            ? `${track.name} já começa com ${ready === 1 ? '1 aventura feita' : `${ready} aventuras feitas`}.`
             : 'As trilhas da sua faixa nova já estão esperando por você.'}
         </p>
       </div>
@@ -267,7 +269,7 @@ export function TrackCompleteCelebration({
       />
       {track ? (
         <Gain
-          mark={initials(track.name)}
+          mark={trackInitials(track.name)}
           color={areaColor(track.areaSlug)}
           title="Selo novo"
           line={track.name}
@@ -329,10 +331,15 @@ export function WentBeyondCelebration({
   badges: Badges
   onClose: () => void
 }) {
-  const title = challengeTitle(view, reward.id)
+  const item = challengeItem(view, reward.id)
+  const title = item?.title ?? null
   const medal = unlockedWith(badges, WENT_BEYOND, reward.at)
   const info = medal ? badgeInfo(medal) : null
-  const next = view?.challenges?.band ?? null
+  // A faixa do próprio item (o desafio feito antes de um aniversário já é da faixa de agora).
+  const current = view?.band.band ?? null
+  const itemBand = item?.ageBand ?? null
+  const next =
+    itemBand && (current === null || compareAgeBands(itemBand, current) > 0) ? itemBand : null
   return (
     <CelebrationCard label="Você foi além!" tone="ambar" onClose={onClose}>
       <span className="rounded-full bg-(--sz-kids-amarelo) px-3 py-1 font-extrabold text-[#0f1a33] text-sm">
@@ -347,7 +354,8 @@ export function WentBeyondCelebration({
       <Rewards
         items={[
           `+${reward.xp} XP · em dobro`,
-          ...(reward.coins > 0 ? [`+${reward.coins} moedas · em dobro`] : []),
+          // As moedas passam pelo teto diário: vale o número que entrou, sem prometer o dobro.
+          ...(reward.coins > 0 ? [`+${reward.coins} moedas`] : []),
         ]}
       />
       {info ? (

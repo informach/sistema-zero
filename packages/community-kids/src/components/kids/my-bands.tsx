@@ -14,12 +14,15 @@ const trilhas = (n: number) => (n === 1 ? '1 trilha' : `${n} trilhas`)
 /**
  * "Minhas faixas" (prancha Kids-Perfil da proposta de trilhas de 06/12/2026): as faixas que a
  * criança já passou (com as trilhas completas de cada uma), a de agora (com as trilhas começadas)
- * e a próxima (com os desafios dela já feitos). As faixas à frente da próxima não aparecem.
+ * e a próxima (com os desafios dela já feitos). As faixas à frente da próxima não aparecem, e a
+ * anterior em que ela não fez nada (quem chegou já no Construtor) também não.
  */
 export function bandSteps(view: LearnerTracksView): BandStep[] {
   const current = view.band.band
   if (!current) return []
-  const past = AGE_BANDS.slice(0, AGE_BANDS.indexOf(current))
+  const past = AGE_BANDS.slice(0, AGE_BANDS.indexOf(current)).filter((band) =>
+    view.review.some((track) => track.ageBand === band && track.done > 0),
+  )
   const completed = (band: AgeBand) =>
     [...view.review, ...view.official].filter(
       (track) => track.ageBand === band && track.total > 0 && track.done === track.total,

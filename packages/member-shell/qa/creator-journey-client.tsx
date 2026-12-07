@@ -3,16 +3,6 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  KidsCreatorCatalog,
-  KidsCreatorPost,
-} from '../../community-kids/src/components/kids/creator-curriculum-page'
-import {
-  KidsMasteryArea,
-  KidsMasteryHub,
-  MasteryHowItWorks,
-} from '../../community-kids/src/components/kids/creator-journey/mastery'
-import { KidsBand } from '../../community-kids/src/components/kids/kids-band'
-import {
   AdultCreatorNextStep,
   AdultCreatorPost,
   AdultCreatorStepper,
@@ -95,47 +85,6 @@ function submissionFor(level: CreatorMasteryView['levels'][number]) {
       }
     />
   )
-}
-
-/** As telas do Kids, montadas com os mesmos componentes das páginas do app. */
-function kidsScreen(): ReactNode {
-  // A entrada da página (com a trava do posto não alcançado), como em `/cursos/trilha/<nível>`.
-  if (screen === 'post')
-    return (
-      <KidsCreatorPost
-        view={view}
-        level={post.level}
-        courses={catalog}
-        mine={mine}
-        capabilities={capabilities}
-      />
-    )
-  if (screen === 'areas')
-    return (
-      <KidsBand tone="creme">
-        <h1 className="sz-display mb-8 text-[clamp(2rem,3.6vw,3rem)]">Maestrias</h1>
-        <KidsMasteryHub areas={view.masteries} view={view} />
-      </KidsBand>
-    )
-  if (screen === 'mastery')
-    return (
-      <>
-        <KidsBand tone="creme">
-          <h1 className="sz-display mb-6 text-[clamp(2rem,3.6vw,3rem)]">{area.title}</h1>
-          <MasteryHowItWorks area={area} />
-        </KidsBand>
-        <KidsBand tone="lilas">
-          <KidsMasteryArea
-            area={area}
-            catalog={catalog}
-            mine={mine}
-            view={view}
-            submission={submissionFor}
-          />
-        </KidsBand>
-      </>
-    )
-  return <KidsCreatorCatalog view={view} courses={catalog} mine={mine} />
 }
 
 /** As telas adultas, montadas com os mesmos componentes das páginas da comunidade. */
@@ -234,12 +183,9 @@ createRoot(document.getElementById('root')!).render(
         ))}
       </nav>
     </aside>
-    {audience === 'adult' ? (
-      <div className="sz-app">
-        <main>{adultScreen()}</main>
-      </div>
-    ) : (
-      <main className="flex min-w-0 flex-1 flex-col bg-(--chao)">{kidsScreen()}</main>
-    )}
+    {/* As telas da Jornada do Kids saíram com as trilhas por faixa (U1): a prévia é só a adulta. */}
+    <div className="sz-app">
+      <main>{adultScreen()}</main>
+    </div>
   </AppRouterContext.Provider>,
 )

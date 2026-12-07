@@ -45,7 +45,11 @@ export default async function CriarPage() {
   const ordered = ORDEM.flatMap((id) => tools.filter((tool) => tool.id === id))
   const earned = tools.filter((tool) => tool.state === 'available')
   const primeira = ordered.find(opens)
-  const aviso = nextBandToolsLine(learner, (band) => bandName(band, catalog))
+  const aviso = nextBandToolsLine(
+    learner,
+    (band) => bandName(band, catalog),
+    (product) => tools.find((tool) => tool.id === product)?.owned !== false,
+  )
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">

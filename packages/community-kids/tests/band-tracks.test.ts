@@ -17,6 +17,7 @@ import {
   trackAction,
   trackProgressLine,
 } from '../src/lib/band-tracks'
+import { fromTrack } from '../src/lib/course-return'
 
 /** Trilhas por faixa (U1): como as telas do Kids mostram as trilhas. */
 
@@ -122,7 +123,7 @@ describe('trilhas no Kids', () => {
   })
 
   test('o link do curso volta para a trilha; a atividade abre pela biblioteca', () => {
-    expect(itemHref(curso('a', false, { done: 0, total: 1 }), TRACK)).toBe(
+    expect(itemHref(curso('a', false, { done: 0, total: 1 }), fromTrack(TRACK))).toBe(
       `/cursos/a?de=trilha-${TRACK}`,
     )
     expect(itemHref(curso('a', false, { done: 0, total: 1 }))).toBe('/cursos/a')

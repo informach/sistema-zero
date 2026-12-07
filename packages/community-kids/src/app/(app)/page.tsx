@@ -1,6 +1,6 @@
 import { creativeToolState } from '@sistemazero/core/creator-tools'
 import { courseJourneyState } from '@sistemazero/core/journey'
-import { parentRankingShown, parentShowsStreak } from '@sistemazero/core/parent-controls'
+import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
@@ -29,7 +29,9 @@ import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import { MissionsPanel } from '@/components/kids/missions-panel'
+import { rankingShownFor } from '@/lib/gamification-label'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
+import { getCreativeTools } from '@/server/creative-tools'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
   ageBandsReadonly,
@@ -77,6 +79,7 @@ export default async function HomePage() {
     walls,
     tracks,
     bandsCatalog,
+    creative,
   ] = await Promise.all([
     Promise.resolve(collection),
     getGamificationReadonly({ withRanking: true }),
@@ -94,6 +97,8 @@ export default async function HomePage() {
     // esforço: sem a leitura, os cartões das trilhas somem e o resto do Início segue.
     bandTracksReadonly().catch(() => null),
     ageBandsReadonly().catch(() => null),
+    // A posse das ferramentas (a mesma do menu, deduplicada): o "Desenhar" da Faísca só com o Pinta.
+    getCreativeTools().catch(() => null),
   ])
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
   const courses = nativeCourses
@@ -110,6 +115,7 @@ export default async function HomePage() {
     return order[courseJourneyState(c)]
   }
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
+  const pintaAvailable = creative?.tools.find((tool) => tool.id === 'pinta')?.state === 'available'
   const missionsData = missions.status === 200 ? (missions.body ?? null) : null
 
   // Avatar é tri-state para o guia: presente, ausente ou desconhecido. Um erro do
@@ -137,8 +143,8 @@ export default async function HomePage() {
   // Trilhas por faixa (U1): a faixa da criança, o placar (só para quem está no ranking: a chave
   // dos pais, com o padrão da faixa) e o fogo (que os pais podem esconder).
   const band = gamification?.ageBand?.band ?? tracks?.band.band ?? null
-  const rankingShown =
-    band !== null && parentRankingShown(gamification?.parentControls ?? null, band)
+  // A mesma régua do menu, do perfil e das festas (a chave dos pais, o padrão da faixa e o acesso).
+  const rankingShown = band !== null && rankingShownFor(gamification)
   const [league, ranking] = rankingShown
     ? await Promise.all([
         getLeagueReadonly().catch(() => null),
@@ -201,6 +207,28 @@ export default async function HomePage() {
     </div>
   )
 
+  const continueCards = (
+    <>
+      {liveToday ? <LiveTodayCard live={liveToday} /> : null}
+      <ContinueHero courses={courses} />
+      {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
+    </>
+  )
+  // Em todas as faixas, inclusive a Faísca: as trilhas não podem esconder um curso dela.
+  const otherCoursesSection =
+    otherCourses.length > 0 ? (
+      <section aria-labelledby="outros-cursos">
+        <KidsSectionHeader id="outros-cursos" title="Outros cursos" />
+        {/* Quatro colunas só a partir de 1280px: com o menu de 268px, a 1024 cada cartão
+            ficaria com 140px. */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {otherCourses.map((course) => (
+            <CourseCard key={course.courseSlug} course={course} />
+          ))}
+        </div>
+      </section>
+    ) : null
+
   // A faixa Faísca (prancha Kids-Faísca e K4): pouco texto, botões grandes e o "Ouvir".
   if (band === 'faisca')
     return (
@@ -213,13 +241,25 @@ export default async function HomePage() {
             gamification={gamification}
             missions={missionsData}
             continueSlot={
-              <>
-                {liveToday ? <LiveTodayCard live={liveToday} /> : null}
-                <ContinueHero courses={courses} />
-                {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
-              </>
+              // O tutorial de boas-vindas vale em todas as faixas (na Faísca, sem o cabeçalho: a
+              // saudação é a da própria tela).
+              childGuideEnabled && user?.id ? (
+                <ChildGuide
+                  profileKey={user.id}
+                  childName={greetName ?? null}
+                  hasAvatar={avatarState === null ? null : avatarPhotoUrl !== null}
+                  hasCourseActivity={hasCourseActivity}
+                  startAvailable={startAvailable}
+                >
+                  {continueCards}
+                </ChildGuide>
+              ) : (
+                continueCards
+              )
             }
+            pintaAvailable={pintaAvailable}
           />
+          {otherCoursesSection ? <div className="mt-6">{otherCoursesSection}</div> : null}
         </KidsBand>
         {familyNotice ? (
           <KidsBand tone="menta">
@@ -299,18 +339,7 @@ export default async function HomePage() {
         {tracks ? <MyTracksList view={tracks} /> : null}
         {courses.length > 0 ? <MissionsPanel initial={missionsData} /> : null}
         {challengeData ? <ChallengeCard data={challengeData} /> : null}
-        {otherCourses.length > 0 ? (
-          <section aria-labelledby="outros-cursos">
-            <KidsSectionHeader id="outros-cursos" title="Outros cursos" />
-            {/* Quatro colunas só a partir de 1280px: com o menu de 268px, a 1024 cada cartão
-                ficaria com 140px. */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {otherCourses.map((course) => (
-                <CourseCard key={course.courseSlug} course={course} />
-              ))}
-            </div>
-          </section>
-        ) : null}
+        {otherCoursesSection}
         {familyNotice ? <FamilyWatchNotice /> : null}
       </KidsBand>
     </>

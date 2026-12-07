@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { KidsBand } from '@/components/kids/kids-band'
 import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
+import { FROM_CHALLENGES } from '@/lib/course-return'
 import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 
@@ -51,7 +52,7 @@ export default async function DesafioPage({
         <div className="flex min-w-0 flex-col gap-6">
           <ul className="m-0 flex list-none flex-col rounded-3xl border-2 border-[#c98c00] border-dashed bg-[#fffaf0] px-6 py-4">
             {current.items.map((item) => {
-              const href = itemHref(item, current.trackId)
+              const href = itemHref(item, FROM_CHALLENGES)
               const status = itemStatus(item)
               return (
                 <li
@@ -75,6 +76,8 @@ export default async function DesafioPage({
                   {href ? (
                     <Link
                       href={href}
+                      // Na lista de links do leitor de tela, "Começar" sozinho repetiria; vai com o nome do item.
+                      aria-label={`${status.action}: ${item.title}`}
                       className="kids-3d kids-3d--sol inline-flex min-h-12 shrink-0 items-center rounded-full bg-(--sz-kids-amarelo) px-5 font-extrabold"
                     >
                       {status.action}

@@ -25,6 +25,7 @@ export function FaiscaHome({
   view,
   gamification,
   missions,
+  pintaAvailable,
 }: {
   greetName: string | null
   /** O "Continuar" da criação em andamento (o mesmo do Início das outras faixas). */
@@ -32,6 +33,8 @@ export function FaiscaHome({
   view: LearnerTracksView | null
   gamification: GamificationMeView | null
   missions: MissionsMeView | null
+  /** O Pinta abre para ela (a ferramenta da faixa e o produto): sem ele, o cartão não aparece. */
+  pintaAvailable: boolean
 }) {
   const track = view ? mainTrack(view) : null
   const hasChallenge = view ? challengeGroups(view).length > 0 : false
@@ -60,12 +63,15 @@ export function FaiscaHome({
   ]
   const saudacao = `Oi${greetName ? `, ${greetName}` : ''}!`
   const cartoes = [
-    { href: '/pinta', title: 'Pinta', label: 'Desenhar', color: '#6b3fd1', track: null },
+    ...(pintaAvailable
+      ? [{ href: '/pinta', title: 'Pinta', label: 'Desenhar', color: '#6b3fd1', track: null }]
+      : []),
     ...(track
       ? [
           {
             href: `/trilhas/${track.id}`,
-            title: 'Jogos',
+            // "Jogos" na trilha de Criação de Jogos (a das pranchas); outra área, o nome dela.
+            title: track.areaSlug === 'criacao-de-jogos' ? 'Jogos' : track.name,
             label: 'Minha trilha',
             color: '#1b5cf3',
             track,
@@ -136,7 +142,12 @@ export function FaiscaHome({
               <span
                 className={`grid size-14 shrink-0 place-items-center rounded-full ${mission.completed ? 'bg-[#0b7a3e] text-white' : 'border-4 border-[#0b7a3e]'}`}
               >
-                {mission.completed ? <Check className="size-7" aria-hidden="true" /> : null}
+                {mission.completed ? (
+                  <>
+                    <Check className="size-7" aria-hidden="true" />
+                    <span className="sr-only">Feita</span>
+                  </>
+                ) : null}
               </span>
               <span className="flex flex-col">
                 <span className="font-extrabold text-xl">Missão de hoje</span>

@@ -4,7 +4,7 @@ import type { BandCelebrationView, TrackRewardView } from '@sistemazero/core/age
 import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   diffDrawerSnapshots,
   isDrawerSnapshotList,
@@ -128,6 +128,9 @@ export function CelebrationWatcher({
   rankingShown?: boolean
 }) {
   const [queue, setQueue] = useState<PendingCelebration[]>([])
+  // O que já foi celebrado nesta aba: com o armazenamento do aparelho bloqueado, a festa fechada
+  // não volta a cada leitura nova do servidor.
+  const seenHere = useRef<Set<string>>(new Set())
   const [toolsGain, setToolsGain] = useState<ToolsGain | null>(null)
   const { noticePending, guideOpen } = useChildOverlayState()
   // Recalcular é idempotente (o que já foi visto fica de fora): a leitura nova do servidor (o
@@ -138,7 +141,7 @@ export function CelebrationWatcher({
       pendingCelebrations({
         bandCelebration,
         trackRewards,
-        seen: readSeen(profileKey),
+        seen: new Set([...readSeen(profileKey), ...seenHere.current]),
         now: Date.now(),
       }),
     )
@@ -167,6 +170,7 @@ export function CelebrationWatcher({
   const current = queue[0]
   if (current) {
     const close = () => {
+      for (const key of current.keys) seenHere.current.add(key)
       markSeen(profileKey, current.keys)
       setQueue((items) => items.slice(1))
     }

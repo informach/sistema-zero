@@ -6,6 +6,7 @@ import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection } from '@/components/kids/nav'
 import { bandName } from '@/lib/band-tracks'
+import { rankingMonthName } from '@/lib/ranking-month'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
@@ -48,7 +49,7 @@ export default async function RankingPage() {
   const gamification = gamRes?.status === 200 ? gamRes.body : null
   const band = ranking?.band ?? league?.band ?? gamification?.ageBand?.band ?? null
   const bandLabel = band ? bandName(band, catalog) : null
-  const month = monthName(ranking?.monthKey)
+  const month = rankingMonthName(ranking?.monthKey)
   const canPublish = canOpenFreeStudio(
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true,
     learnerTools(gamification),
@@ -82,12 +83,4 @@ export default async function RankingPage() {
       />
     </>
   )
-}
-
-/** O nome do mês do ranking (`m:2026-12` → "dezembro"); `null` sem a chave ou fora do formato. */
-function monthName(monthKey: string | undefined): string | null {
-  const match = /^m:(d{4})-(d{2})$/.exec(monthKey ?? '')
-  if (!match) return null
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 15))
-  return new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' }).format(date)
 }

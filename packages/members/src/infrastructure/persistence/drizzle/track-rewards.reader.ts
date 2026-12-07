@@ -279,7 +279,11 @@ export async function recentTrackRewards(
       and(
         eq(coinEvents.userId, xpEvents.userId),
         eq(coinEvents.audience, xpEvents.audience),
-        sql`${coinEvents.sourceType}::text = ${xpEvents.sourceType}::text`,
+        // A coluna de moedas comparada como ela é (sem cast), para o índice único da fonte valer
+        // inteiro; o lado do XP só tem os dois tipos do filtro, levados ao enum das moedas.
+        sql`${coinEvents.sourceType} = case when ${xpEvents.sourceType} = 'track_complete'
+          then 'track_complete'::members.coin_source_type
+          else 'challenge_bonus'::members.coin_source_type end`,
         sql`${coinEvents.sourceId} = ${xpEvents.sourceId}::text`,
       ),
     )

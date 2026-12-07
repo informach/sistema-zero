@@ -35,3 +35,11 @@ describe('o cadeado do "Fazer a minha versão"', () => {
     expect(remixLockMessage({ bandName: null })).not.toContain('faixa')
   })
 })
+
+describe('a faixa do código só quando é o que falta', () => {
+  test('com o código e também um bloco que falta, sem faixa prometida', () => {
+    expect(remixLockOf(tier, req({ pro: true, extensions: ['jogo-3d'] }))).toEqual({
+      bandName: null,
+    })
+  })
+})
