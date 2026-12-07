@@ -169,4 +169,24 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
     ).toEqual([...CREATOR_CAPABILITIES].sort())
     await sql()`delete from members.age_band_tool_policy`
   })
+
+  test('lote FA: o adulto na transação é Realizador ∪ o que a Jornada adulta já tinha dado', async () => {
+    const conta = randomUUID()
+    const leitura = () =>
+      connection.db.transaction((tx) =>
+        learnerToolCapabilitiesOn(tx, { kind: 'adult_account', accountId: conta }, false),
+      )
+    await tools.save('realizador', ['studio'], randomUUID())
+    try {
+      expect([...(await leitura())]).toEqual(['studio'])
+      await sql()`insert into members.adult_journey_grants (user_id, capability, policy_version, granted_at)
+        values (${conta}, 'pinta', 1, now())`
+      expect(await tools.adultGranted(conta)).toEqual(['pinta'])
+      // O Pinta da Jornada antiga era o Pinta inteiro (a regra do `learnerToolsView`).
+      expect([...(await leitura())].sort()).toEqual(['pinta', 'pinta-complete', 'studio'])
+    } finally {
+      await sql()`delete from members.age_band_tool_policy`
+      await sql()`delete from members.adult_journey_grants where user_id = ${conta}`
+    }
+  })
 })

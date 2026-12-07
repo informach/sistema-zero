@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Mostra adulta pela faixa Realizador (07/12/2026, lote FA)
+
+- `getAdultCreatorState` (`GET /members/internal/adult-creator-state`) valida as capacidades pelo
+  vocabulário inteiro (`CreatorCapabilitySchema`, com `pinta-complete`): são as ferramentas da faixa
+  Realizador ∪ o que a conta já tinha ganhado, não mais a Jornada adulta. A identidade continua
+  estrita (`{ publicEnabled }`). Publicar projeto sem a ferramenta: "Sua conta ainda não tem a
+  ferramenta deste projeto". Teste: `tests/unit/members-gateway.test.ts`.
+
 ## Exclusão definitiva do perfil da criança: o par Hub (lote 6, 06/12/2026)
 
 - **Rota:** `POST /hub/internal/learner-removal/peer` (`learner-removal-peer.routes.ts`), S2S do

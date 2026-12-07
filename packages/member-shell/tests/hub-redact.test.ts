@@ -318,12 +318,10 @@ test('perfil adulto privado não volta a ser público por snapshot antigo do Hub
     authorProfileId: OTHER,
     authorDisplayName: 'Nome escolhido',
     authorAvatarUrl: null,
-    authorJourney: null,
   })
 })
 
-test('adulto: foto e etapa só de quem mostra o perfil, nunca de um retrato antigo do Hub', () => {
-  const journey = { position: 3, total: 8, title: 'Inventor(a)' }
+test('adulto: foto só de quem mostra o perfil, nunca de um retrato antigo do Hub; sem etapa', () => {
   const page = {
     items: [
       {
@@ -337,19 +335,16 @@ test('adulto: foto e etapa só de quem mostra o perfil, nunca de um retrato anti
   }
   const out = attachAdultPublicIdentities(
     page,
-    new Map([['user-public', { nickname: 'Ana', photoUrl: 'https://cdn/ana.png', journey }]]),
+    new Map([['user-public', { nickname: 'Ana', photoUrl: 'https://cdn/ana.png' }]]),
   ) as { items: Record<string, unknown>[] }
-  expect(out.items[0]).toMatchObject({
-    authorPublic: false,
-    authorAvatarUrl: null,
-    authorJourney: null,
-  })
+  expect(out.items[0]).toMatchObject({ authorPublic: false, authorAvatarUrl: null })
   expect(out.items[1]).toMatchObject({
     authorPublic: true,
     authorDisplayName: 'Ana',
     authorAvatarUrl: 'https://cdn/ana.png',
-    authorJourney: journey,
   })
+  // O adulto é da faixa Realizador (lote FA): nenhuma etapa da Jornada adulta vai ao Mural.
+  expect(out.items.some((item) => 'authorJourney' in item)).toBe(false)
 })
 
 test('UUID igual sozinho não marca posse e os diretórios não atravessam namespaces', () => {

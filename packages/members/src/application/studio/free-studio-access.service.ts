@@ -32,7 +32,7 @@ export class FreeStudioAccessService {
       throw new AccessDeniedError('A sessão de suporte não pode executar projetos.')
     if (actor.audience === 'adult') {
       if (actor.userId !== actor.accountId) throw new AccessDeniedError('Use sua conta adulta.')
-      const capabilities = await this.tools.capabilitiesOf({ kind: 'adult' })
+      const capabilities = await this.tools.capabilitiesOf({ kind: 'adult', userId: actor.userId })
       if (!actor.privileged && !capabilities.includes('studio'))
         throw new AccessDeniedError('A faixa Realizador não libera o Estúdio Completo.')
       const pro = actor.privileged || capabilities.includes('pro')

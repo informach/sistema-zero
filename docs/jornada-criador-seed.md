@@ -80,7 +80,6 @@ bun run journey:seed-creator prepare-kids --expect-database NOME_DO_BANCO --acto
 bun run journey:seed-creator advance-kids --expect-database NOME_DO_BANCO --preparation UUID_DA_PREPARACAO
 # Repetir advance-kids enquanto houver captura/preparação pendente.
 bun run journey:seed-creator publish-kids --expect-database NOME_DO_BANCO --preparation UUID_DA_PREPARACAO --actor UUID_REAL_DA_EQUIPE
-bun run journey:seed-creator publish-adult --expect-database NOME_DO_BANCO
 ```
 
 A preparação Kids usa captura bounded de coorte, congelamento dos direitos anteriores,
@@ -90,10 +89,9 @@ Se ainda não existe a política Kids publicada, realizar primeiro o bootstrap d
 em `docs/jornada-do-criador-legado.md`, incluindo a admissão de perfis Auth. O seed novo não simula
 esse bootstrap nem fabrica um ator da equipe.
 
-O caminho adulto chama o mesmo `AdultJourneyService.configure` do Admin, com a versão
-atual e preservação da política anterior. Políticas já iguais são no-op. O seed antigo
-`journey:seed-adult` representa a jornada anterior e não deve ser usado para substituir
-este currículo. O boot continua sem sobrescrever uma política existente.
+Lote FA (07/12/2026): não há mais caminho adulto. O adulto é da faixa Realizador (as
+ferramentas vêm da política da faixa); saíram o `publish-adult`, os scripts `journey:seed-adult`
+e `journey:seed-production` e o seed automático da Jornada adulta no boot do Members.
 
 ## Regras de acesso e evidência
 

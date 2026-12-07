@@ -25,9 +25,17 @@ export interface LearnerToolsRepository {
    * (`learner_legacy_journey_capabilities`): a Jornada viva não libera mais nada.
    */
   legacyJourney(profileId: string): Promise<CreatorCapability[]>
+  /**
+   * Lote FA: o que a Jornada adulta tinha dado à conta (`adult_journey_grants`). Nenhuma leitura
+   * grava mais ali: é o "já ganho" do adulto, que nunca é retirado.
+   */
+  adultGranted(userId: string): Promise<CreatorCapability[]>
 }
 
-/** As ferramentas do adulto (a política do Realizador): a fonte do `AdultJourneyService.assert`. */
+/**
+ * Lote FA: o portão das ferramentas do adulto (a faixa Realizador ∪ o que a conta já tinha
+ * ganhado). Recusa com 403 a ferramenta que o adulto não tem; a equipe (`privileged`) tem todas.
+ */
 export interface AdultToolGate {
-  adultCapabilities(): Promise<readonly CreatorCapability[]>
+  assert(userId: string, capability: CreatorCapability, privileged?: boolean): Promise<void>
 }

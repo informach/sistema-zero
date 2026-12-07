@@ -10,7 +10,6 @@ import { LearnerRemovalPeerService } from './application/account-removal/learner
 import { CreationCleanupService } from './application/admin/creation-cleanup/creation-cleanup.service'
 import { PurgeUserDataService } from './application/admin/purge-user-data/purge-user-data.service'
 import { AdultJourneyService } from './application/adult-journey/adult-journey.service'
-import { runAdultJourneySeedOnce } from './application/adult-journey/adult-journey-seed-once'
 import { ConsumeAiUsageService } from './application/ai-usage/consume-ai-usage.service'
 import { GetAiCreditsService } from './application/ai-usage/get-ai-credits.service'
 import { GetAiUsageStatsService } from './application/ai-usage/get-ai-usage-stats.service'
@@ -539,11 +538,13 @@ export async function createApplication(env: Env): Promise<Application> {
     bands: learnerBands.service,
     logger,
   })
+  // Lote FA: o portão das ferramentas do adulto (a faixa Realizador ∪ o que a conta já ganhou).
+  const adultTools = new RealizadorToolGate(toolAccess)
+  // Só leituras da Jornada adulta: o contexto das Maestrias (saem no lote seguinte) e a marcação de
+  // currículo dos cursos que o Família ainda lê.
   const adultJourney = new AdultJourneyService(
     new DrizzleAdultJourneyRepository(db),
     courses,
-    clock,
-    new RealizadorToolGate(toolAccessRepository),
     masteryFactsReader,
   )
   const masteries = new MasteryService(
@@ -1287,7 +1288,6 @@ export async function createApplication(env: Env): Promise<Application> {
     adultProfileRepository,
     clock,
     avatarRepo,
-    adultJourney,
     authGateway,
   )
   const getGamification = new GetGamificationService(
@@ -1295,7 +1295,6 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     kidsJourneyQuery,
     kidsJourneyProfiles,
-    adultJourney,
     parentControls,
     accessCheck,
     // E6: `schoolControls` junto das chaves dos pais (o Kids fecha o Zappy pela regra da escola).
@@ -1336,7 +1335,6 @@ export async function createApplication(env: Env): Promise<Application> {
     authGateway,
     new EncryptedRankingCursorCodec(env.GATEWAY_HMAC_SECRET),
     adultProfileRepository,
-    adultJourney,
     accessCheck,
     parentControls,
     rankingBands,
@@ -1373,7 +1371,6 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     kidsJourneyProfiles,
     adultProfileRepository,
-    adultJourney,
     moradaHouse,
     authGateway,
     // Trilhas por faixa (G1): a criança fora do ranking não vê a posição dos outros. Qualquer
@@ -1417,17 +1414,12 @@ export async function createApplication(env: Env): Promise<Application> {
     awardGamification,
   )
   // Remix do Mural (marco de missão gated) — valida posse + playId no hub (anti-farm).
-  const recordRemix = new RecordStudioRemixService(
-    accessCheck,
-    hub,
-    awardGamification,
-    adultJourney,
-  )
+  const recordRemix = new RecordStudioRemixService(accessCheck, hub, awardGamification, adultTools)
   // XP diário de CRIAR no Estúdio (sem hub/playId — só posse + award do dia).
   const recordStudioActivity = new RecordStudioActivityDayService(
     accessCheck,
     awardGamification,
-    adultJourney,
+    adultTools,
   )
   const setVacation = new SetVacationService(gamificationRepo, clock)
   const getLeague = new GetLeagueService(
@@ -1436,7 +1428,6 @@ export async function createApplication(env: Env): Promise<Application> {
     getAvatarsByProfiles,
     authGateway,
     adultProfileRepository,
-    adultJourney,
     accessCheck,
     parentControls,
     rankingBands,
@@ -2132,7 +2123,7 @@ export async function createApplication(env: Env): Promise<Application> {
       execution: learningExecution,
       courseExecution,
       accessShadow: accessRights.shadow,
-      adultJourney,
+      adultTools,
       listMyCourses,
       listCatalog,
       accessCheck,
@@ -2186,7 +2177,7 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     pensa: {
-      adultJourney,
+      adultTools,
       store: pensaRepo,
       projects: pensaProjects,
       team: pensaTeam,
@@ -2222,11 +2213,10 @@ export async function createApplication(env: Env): Promise<Application> {
       service: profileCapacity,
       admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
     },
-    adultJourney: {
-      service: adultJourney,
+    adultCreatorState: {
+      tools: toolAccess,
       profiles: adultProfile,
       internalToken: env.INTERNAL_API_TOKEN,
-      requireAdminEnabled: env.REQUIRE_ADMIN,
     },
     masteries: {
       service: masteries,
@@ -2277,7 +2267,7 @@ export async function createApplication(env: Env): Promise<Application> {
           accessCheck,
           clock,
           new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
-          adultJourney,
+          adultTools,
         ),
         commitUpload: new CommitCreationUploadService(adultCreationsRepo, clock),
         getDownload: new GetCreationDownloadService(adultCreationsRepo),
@@ -2531,9 +2521,6 @@ export async function createApplication(env: Env): Promise<Application> {
   let liveDeadlineCycle: Promise<void> | null = null
   let liveHomeCopyTimer: ReturnType<typeof setInterval> | null = null
   let liveHomeCopyCycle: Promise<void> | null = null
-  // Seed automático da jornada adulta (decisão da dona, 20/10/2026): uma vez por boot, sem
-  // bloquear a subida; só grava quando ainda não há política e nunca sobrescreve.
-  let adultJourneySeed: Promise<unknown> | null = null
 
   // Retenção do dedupe de webhooks (fora do hot path): apaga `processed_webhooks`
   // antigos para a tabela não crescer sem limite. O advisory lock garante que SÓ
@@ -2647,12 +2634,6 @@ export async function createApplication(env: Env): Promise<Application> {
       if (studioBuilder.executionAvailable || studioBuilder.adultExecutionAvailable)
         studioBuilderCoordinator.start()
       stopLiveRecording = liveRecording?.start()
-      adultJourneySeed = runAdultJourneySeedOnce({
-        service: adultJourney,
-        listCourses: () => courses.listPublishedCourses('adult'),
-        listShowcaseCourseIds: (ids) => content.listCourseIdsWithShowcaseBlock([...ids]),
-        logger,
-      })
       if (liveHomeCopyRetirement)
         liveHomeCopyTimer = setInterval(() => {
           if (liveHomeCopyCycle) return
@@ -2745,7 +2726,6 @@ export async function createApplication(env: Env): Promise<Application> {
       await supportRouting.stop()
       await studioBuilderCoordinator.stop()
       await stopLiveRecording?.()
-      if (adultJourneySeed) await adultJourneySeed
       if (liveDeadlineCycle) await liveDeadlineCycle
       if (broadcastCycle) await broadcastCycle
       if (bootCycle) await bootCycle

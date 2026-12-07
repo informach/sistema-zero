@@ -2467,16 +2467,6 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
-    {
-      id: 'members-adult-journey',
-      methods: ['GET'],
-      pathPattern: '/members/journey/adult',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
     ...['/members/journey/masteries', '/members/journey/masteries/evidence'].map(
       (pathPattern, index): GatewayConfigInput['routes'][number] => ({
         id: `members-masteries-read-${index}`,
@@ -2523,17 +2513,6 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 64 * 1024,
-    },
-    {
-      id: 'members-admin-adult-journey',
-      methods: ['GET', 'PUT'],
-      pathPattern: '/members/admin/journey/adult',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
     },
     // Kids global policy: read/preview by staff; publication only by own Admin account
     // (Members also rejects profile/impersonation/context identities before persistence).

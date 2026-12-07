@@ -2,35 +2,24 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { AdultJourneyService } from '../src/application/adult-journey/adult-journey.service'
 import { creatorJourneyEditorialReviews } from '../src/application/creator-journey/creator-journey-editorial-review'
 import {
   buildCreatorJourneySeed,
   type CreatorEditorialSpec,
 } from '../src/application/creator-journey/creator-journey-seed'
-import {
-  prepareCreatorKidsSeed,
-  publishCreatorAdultSeed,
-} from '../src/application/creator-journey/creator-journey-seed-policy'
-import { RealizadorToolGate } from '../src/application/creator-tools/adult-tool-gate'
+import { prepareCreatorKidsSeed } from '../src/application/creator-journey/creator-journey-seed-policy'
 import { KidsJourneyConfigurationService } from '../src/application/kids-journey/kids-journey-configuration.service'
 import type { Course } from '../src/domain/course/course'
-import { DrizzleAdultJourneyRepository } from '../src/infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleContentAdminRepository } from '../src/infrastructure/persistence/drizzle/content-admin.repository'
-import { DrizzleCourseRepository } from '../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreatorJourneySeedRepository } from '../src/infrastructure/persistence/drizzle/creator-journey-seed.repository'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 import { DrizzleKidsJourneyRepository } from '../src/infrastructure/persistence/drizzle/kids-journey.repository'
-import { DrizzleToolAccessRepository } from '../src/infrastructure/persistence/drizzle/tool-access.repository'
 
 const args = process.argv.slice(2)
 const command = args.shift() ?? 'plan'
-if (
-  !['plan', 'apply', 'prepare-kids', 'advance-kids', 'publish-kids', 'publish-adult'].includes(
-    command,
-  )
-)
-  throw new Error('Use plan | apply | prepare-kids | advance-kids | publish-kids | publish-adult.')
+if (!['plan', 'apply', 'prepare-kids', 'advance-kids', 'publish-kids'].includes(command))
+  // Lote FA (07/12/2026): o adulto é da faixa Realizador; não há mais Jornada adulta a publicar.
+  throw new Error('Use plan | apply | prepare-kids | advance-kids | publish-kids.')
 const options = new Map<string, string>()
 while (args.length) {
   const name = args.shift()!
@@ -153,19 +142,9 @@ if (offline) {
       else {
         if (plan.courses.some((course) => course.action === 'create'))
           throw new Error('Cadastre os rascunhos com apply antes de preparar a política.')
-        if (command === 'prepare-kids')
-          console.log(
-            JSON.stringify(await prepareCreatorKidsSeed(kids, plan.curricula.kids, actorId!)),
-          )
-        else {
-          const adult = new AdultJourneyService(
-            new DrizzleAdultJourneyRepository(connection.db),
-            new DrizzleCourseRepository(connection.db),
-            () => new Date(),
-            new RealizadorToolGate(new DrizzleToolAccessRepository(connection.db)),
-          )
-          console.log(JSON.stringify(await publishCreatorAdultSeed(adult, plan.curricula.adult)))
-        }
+        console.log(
+          JSON.stringify(await prepareCreatorKidsSeed(kids, plan.curricula.kids, actorId!)),
+        )
       }
     }
   } finally {

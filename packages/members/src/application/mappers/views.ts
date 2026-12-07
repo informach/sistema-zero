@@ -252,7 +252,6 @@ export interface GamificationMeView {
   bandCelebration?: import('@sistemazero/core/age-bands').BandCelebrationView | null
   /** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias, para celebrar uma vez. */
   trackRewards?: import('@sistemazero/core/age-bands').TrackRewardView[]
-  journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
   /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
@@ -287,7 +286,10 @@ export interface GamificationMeView {
    * (por dificuldade). Derivado dos cursos qualificados (concluído + publicado no
    * Mural). Rótulo/cor/ícone são apresentação e vivem no app.
    */
-  /** null only for an explicit own-account staff preview, never a missing child policy. */
+  /**
+   * Nulo no adulto (faixa Realizador, sem posto: lote FA) e na pré-visualização da própria equipe;
+   * nunca por falta da política da criança.
+   */
   level: StudentLevel | null
   /**
    * Colocação no ranking de XP da VITRINE pedida (`?ranking=true` junto do
@@ -304,16 +306,6 @@ export interface GamificationMeView {
   rankingUnavailable?: true
 }
 
-/**
- * A etapa da jornada ADULTA de uma pessoa, para as listas (o anel da cor da etapa). `title` nulo =
- * terminou todas as etapas (a interface dá o nome e a cor dessa última posição).
- */
-export interface AdultJourneyBadgeView {
-  position: number
-  total: number
-  title: string | null
-}
-
 /** Linha pública do ranking geral. Nunca carrega ids internos de conta. */
 export interface RankingEntryView {
   position: number
@@ -328,8 +320,6 @@ export interface RankingEntryView {
   journeyUnavailable?: true
   /** Só existe quando o perfil kids aceitou ser público. */
   profileId?: string
-  /** Só no adulto, e só para quem mostra o perfil (ou a própria pessoa). */
-  journey?: AdultJourneyBadgeView
 }
 
 /** Página pública do ranking geral, com a própria linha disponível fora da página. */
@@ -379,12 +369,14 @@ export interface AdminRankingPageView {
 export interface PublicProfileView {
   audience?: 'adult'
   displayName?: string
-  journey?: import('@sistemazero/core/journey').AdultJourneyView
   profileId: string
   xp: number
   ranking: { position: number; totalStudents: number } | null
-  /** Nível do aluno (rank) — derivado dos cursos qualificados (concluído + Mural). */
-  level: StudentLevel
+  /**
+   * Nível do aluno (rank) — derivado da Jornada Kids. Só no Kids: o adulto é da faixa Realizador e
+   * não tem posto (lote FA).
+   */
+  level?: StudentLevel
   /** SÓ as conquistas conquistadas (não o catálogo completo). */
   badges: { slug: string; unlockedAt: string }[]
   /** O avatar equipado (encaixe → peça do pack). */
@@ -448,8 +440,6 @@ export interface LeagueEntryView {
   firstName?: string | null
   /** id do perfil — SÓ quando público (opt-in) → link p/ `/crianca/[id]`. */
   profileId?: string
-  /** Só no adulto, e só para quem mostra o perfil (ou a própria pessoa). */
-  journey?: AdultJourneyBadgeView
 }
 
 /** Liga semanal do aluno (`GET …/league/me`). */

@@ -259,7 +259,6 @@ async function adultSetup(
     userId: ACCOUNT,
     sku: 'adult-estudio-completo',
   })
-  env.adultJourneyRepository.grants.set(ACCOUNT, new Set(['studio']))
   const course = seedSampleCourse(env.courses, 'adult-python-palette', 'published', 'adult')
   env.courses.courses.find(({ id }) => id === course.courseId)!.metadata = {
     studioUnlockBlocks: ['sz_py_pass'],
@@ -302,7 +301,6 @@ test('adult discovery, execution and analysis use the adult product and palette;
   const f = await adultSetup()
   // Trilhas por faixa (T8): o adulto é Realizador, a faixa com todas as ferramentas (a Ponte e o
   // Pro incluídos), sem depender das concessões da Jornada que saiu.
-  f.adultJourneyRepository.grants.delete(ACCOUNT)
   const options = await f.request('free-options')
   expect(options.status).toBe(200)
   const discovery = StudioFreeOptionsSchema.parse(await options.json())
@@ -319,7 +317,6 @@ test('adult discovery, execution and analysis use the adult product and palette;
     expect(decision.actor).toEqual({ userId: ACCOUNT, accountId: ACCOUNT })
     expect(decision.context.audience).toBe('adult')
   }
-  expect(await f.adultJourneyRepository.listGranted(ACCOUNT)).not.toContain('ai')
   f.grant.revoke(NOW)
   f.entitlements.seed(f.grant)
   for (const path of ['free-options', 'free-runtime', 'python-analysis'])
@@ -333,12 +330,10 @@ test('adult discovery, execution and analysis use the adult product and palette;
     ).toBe(403)
 })
 
-test('adult staff opens and runs the free Studio with no license, no grants and an empty policy', async () => {
+test('adult staff opens and runs the free Studio with no license', async () => {
   const f = await adultSetup('pro')
   f.grant.revoke(NOW)
   f.entitlements.seed(f.grant)
-  f.adultJourneyRepository.grants.delete(ACCOUNT)
-  expect(f.adultJourneyRepository.record).toBeNull()
   expect((await f.request('free-options')).status).toBe(403)
   for (const role of ['staff', 'admin', 'superadmin']) {
     const staff = { 'x-auth-user-role': role, 'x-auth-user-status': 'active' }
@@ -370,7 +365,6 @@ test('adult staff opens and runs the free Studio with no license, no grants and 
 
 test('adult Pro comes with the Realizador band: the adult license opens it with no journey grant', async () => {
   const f = await adultSetup('pro')
-  f.adultJourneyRepository.grants.delete(ACCOUNT)
   expect((await f.request()).status).toBe(200)
   expect(
     StudioFreeOptionsSchema.parse(await (await f.request('free-options')).json()).canCreatePro,

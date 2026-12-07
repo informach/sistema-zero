@@ -131,17 +131,21 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
         actor.privileged &&
         actor.profileId === actor.accountId &&
         profileId === actor.profileId
+      const adult = state.project.audience === 'adult'
       const [level, tools, access] = await Promise.all([
-        this.deps.gamification.execute(profileId, accountId, {
-          audience: state.project.audience,
-          privileged: ownPreview,
-        }),
+        // O adulto é Realizador e não tem posto nem etapa (lote FA): só a criança lê a Jornada Kids.
+        adult
+          ? null
+          : this.deps.gamification.execute(profileId, accountId, {
+              audience: 'kids',
+              privileged: ownPreview,
+            }),
         // A equipe (na própria pré-visualização do Kids ou na própria conta adulta) tem tudo; o
         // adulto, o Realizador; a criança, a faixa.
         ownPreview || ownAdultStaff
           ? this.deps.tools.ofStaff()
-          : state.project.audience === 'adult'
-            ? this.deps.tools.ofAdult()
+          : adult
+            ? this.deps.tools.ofAdult(profileId)
             : this.deps.tools.ofProfile(profileId),
         this.deps.accessCheck.execute(
           accountId,
@@ -151,27 +155,24 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
         ),
       ])
       if (
-        state.project.audience === 'adult'
-          ? !level.level
-          : (!level.kidsJourney && !level.kidsPreview) ||
-            (level.kidsPreview && !ownPreview) ||
-            (!level.kidsPreview && !level.level)
+        level &&
+        ((!level.kidsJourney && !level.kidsPreview) ||
+          (level.kidsPreview && !ownPreview) ||
+          (!level.kidsPreview && !level.level))
       )
         pensaError(
           'RESOURCES_UNAVAILABLE',
-          'A jornada deste participante ainda não está disponível.',
+          'O progresso deste participante ainda não está disponível.',
         )
-      const preview = Boolean(level.kidsPreview)
+      const preview = Boolean(level?.kidsPreview)
       const owns = (ref: string) =>
         access.grants.includes(creativeToolAccessRef(ref, state.project.audience)) ||
         access.communities.includes(creativeToolAccessRef(ref, state.project.audience))
       return {
         profileId,
-        level: level.level?.slug ?? null,
+        level: level?.level?.slug ?? null,
         tools,
-        ...(state.project.audience === 'adult'
-          ? { journey: level.journey }
-          : { kidsJourney: level.kidsJourney, kidsPreview: level.kidsPreview }),
+        ...(level ? { kidsJourney: level.kidsJourney, kidsPreview: level.kidsPreview } : {}),
         access: {
           studio: preview || owns('estudio-completo'),
           pinta: preview || owns('pinta'),

@@ -7,8 +7,6 @@ import { isTeamRole } from '@sistemazero/core/identity'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { eq, sql } from 'drizzle-orm'
 import type { AccessShadowService } from '../../../application/access-rights/access-shadow.service'
-import { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
-import { RealizadorToolGate } from '../../../application/creator-tools/adult-tool-gate'
 import { claimAssignedMissionReward } from '../../../application/gamification/claim-mission-reward'
 import { GetGamificationService } from '../../../application/gamification/get-gamification.service'
 import { readMissionShelf } from '../../../application/gamification/mission-shelf'
@@ -35,7 +33,6 @@ import {
 } from '../../../domain/learner-band/band-celebration'
 import { courseEnrollments } from '../../../domain/learning/course-enrollment'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
-import { DrizzleAdultJourneyRepository } from './adult-journey.repository'
 import { DrizzleCourseRepository } from './course.repository'
 import { qualifyCreationSubjectGeneration } from './creation-subject-generation'
 import type { Database } from './db'
@@ -56,7 +53,6 @@ import {
   withLearningStorageWrite,
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
-import { readMasteryJourneyFacts } from './mastery-journey-facts'
 import {
   assertNativeLiveCourseRewardOn,
   assertNativeRecordedCourseRewardOn,
@@ -66,7 +62,6 @@ import { readParentControls } from './parent-controls.repository'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { courses } from './schema'
 import { requireSubjectDomainOriginOn } from './subject-domain-origin'
-import { DrizzleToolAccessRepository } from './tool-access.repository'
 import { recentTrackRewards, trackCompletionReconcile } from './track-rewards.reader'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -180,40 +175,24 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     context.assertCurrent()
     return result
   }
-  private journeys(tx: Tx, context: LearningCreationContext, budget: LearningStorageSqlBudget) {
-    const clock = () => new Date(context.assertCurrent()),
-      catalogue = new DrizzleCourseRepository(tx, budget)
-    return {
-      kids: new KidsJourneyQueryService({
-        readSnapshot: (owners) => readKidsJourneySnapshot(tx, owners, budget),
-      }),
-      adult: new AdultJourneyService(
-        new DrizzleAdultJourneyRepository(tx, budget),
-        catalogue,
-        clock,
-        new RealizadorToolGate(new DrizzleToolAccessRepository(tx)),
-        async (owner) => {
-          const facts = (await readMasteryJourneyFacts(tx, [owner], budget)).get(owner.userId)
-          if (!facts) throw new NativeOwnGamificationUnavailableError()
-          return facts
-        },
-      ),
-    }
+  private kidsJourney(tx: Tx, budget: LearningStorageSqlBudget) {
+    return new KidsJourneyQueryService({
+      readSnapshot: (owners) => readKidsJourneySnapshot(tx, owners, budget),
+    })
   }
   me(context: LearningCreationContext, presentation?: 'kids' | 'adult') {
-    // A leitura adulta já congela conquistas/piso; conserva essa operação na mesma TX qualificada.
-    return this.run(context, context.identity.kind === 'adult_account', async (tx, budget) => {
+    // Só leitura: o adulto não tem mais posto nem etapa (lote FA), e nada é gravado aqui.
+    return this.run(context, false, async (tx, budget) => {
       const owner = learningSubjectCoordinates(context.identity),
         audience = learningAudience(context.identity.kind),
         repo = new DrizzleGamificationRepository(tx, this.clock, budget),
-        journeys = this.journeys(tx, context, budget),
+        kidsJourney = this.kidsJourney(tx, budget),
         revision =
           audience === 'kids' ? await repo.getStudioUnlockRevision(owner.userId, audience) : null,
         reader = new GetGamificationService(
           {
             getProfile: repo.getProfile.bind(repo),
             listBadges: repo.listBadges.bind(repo),
-            listQualifyingJourneySlots: repo.listQualifyingJourneySlots.bind(repo),
             getStudioUnlockRevision: async () => revision ?? '',
             getRanking: async () => {
               throw new NativeOwnGamificationUnavailableError()
@@ -223,9 +202,8 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
             },
           },
           () => new Date(context.assertCurrent()),
-          journeys.kids,
+          kidsJourney,
           undefined,
-          journeys.adult,
           {
             forChild: async (id) => {
               if (context.identity.kind !== 'learner_profile' || id !== owner.userId)
@@ -253,7 +231,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         context.identity.kind === 'adult_account' &&
         isTeamRole(context.currentRole)
       )
-        return { ...result, kidsPreview: await journeys.kids.staffPreview() }
+        return { ...result, kidsPreview: await kidsJourney.staffPreview() }
       return result
     })
   }

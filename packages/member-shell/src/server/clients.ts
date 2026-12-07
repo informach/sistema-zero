@@ -38,7 +38,6 @@ import type {
 import { cache } from 'react'
 import { getEnv } from '../lib/env'
 import type {
-  AdultJourneyBadgeView,
   AiCreditsView,
   AiUsageConsumeView,
   AmbassadorEnrollmentView,
@@ -1027,7 +1026,6 @@ export function createMembersClient(
           userId: string
           nickname: string | null
           photoUrl?: string
-          journey?: AdultJourneyBadgeView
         }[]
       }>
     > {

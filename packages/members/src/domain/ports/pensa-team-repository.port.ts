@@ -14,10 +14,10 @@ export interface PensaTeamFacts {
   base: PensaProjectBase
   code: {
     profileId: string
+    /** O posto da criança; nulo no adulto (faixa Realizador, lote FA) e na prévia da equipe. */
     level: string | null
     /** Trilhas por faixa (T8): as ferramentas da pessoa (a equipe na pré-visualização: todas). */
     tools: import('@sistemazero/core/creator-tools').LearnerToolsView
-    journey?: import('@sistemazero/core/journey').AdultJourneyView
     kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
     kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
     blocks: string[]
@@ -29,7 +29,6 @@ export interface PensaTeamFacts {
     level: string | null
     /** Trilhas por faixa (T8): as ferramentas da pessoa (a equipe na pré-visualização: todas). */
     tools: import('@sistemazero/core/creator-tools').LearnerToolsView
-    journey?: import('@sistemazero/core/journey').AdultJourneyView
     kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
     kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
     access: { studio: boolean; pinta: boolean; molda: boolean }

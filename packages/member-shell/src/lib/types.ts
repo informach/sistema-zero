@@ -1206,7 +1206,6 @@ export interface GamificationMeView {
   bandCelebration?: import('@sistemazero/core/age-bands').BandCelebrationView | null
   /** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias, para celebrar uma vez. */
   trackRewards?: import('@sistemazero/core/age-bands').TrackRewardView[]
-  journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
   /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
@@ -1253,17 +1252,6 @@ export interface GamificationMeView {
   rankingUnavailable?: boolean
 }
 
-/**
- * A etapa da jornada ADULTA de outra pessoa nas listas (ranking, liga, Mural, Clube), para o anel
- * da cor: `position` 1..`total` (`total` = etapas + 1; a última é a Lenda, `title` null). Só vem de
- * quem mostra o perfil ou do próprio viewer; ausente sem jornada configurada.
- */
-export interface AdultJourneyBadgeView {
-  position: number
-  total: number
-  title: string | null
-}
-
 /** Linha pública/redigida do ranking geral acumulado. */
 export interface RankingEntryView {
   position: number
@@ -1276,8 +1264,6 @@ export interface RankingEntryView {
   journeyUnavailable?: true
   /** Presente somente quando o perfil kids é público por opt-in dos pais. */
   profileId?: string
-  /** A etapa da jornada adulta (só no adulto, de quem mostra o perfil ou do próprio viewer). */
-  journey?: AdultJourneyBadgeView
   /** Trilhas por faixa (G1): a divisão da liga da semana (a cor em volta do avatar). */
   division?: string | null
 }
@@ -1365,8 +1351,6 @@ export interface LeagueEntryView {
   firstName?: string | null
   /** id do perfil — SÓ quando público (opt-in) → link p/ `/crianca/[id]`. */
   profileId?: string
-  /** A etapa da jornada adulta (só no adulto, de quem mostra o perfil ou do próprio viewer). */
-  journey?: AdultJourneyBadgeView
   /** Trilhas por faixa (G1): a divisão da liga da semana (a cor em volta do avatar). */
   division?: string | null
 }
@@ -1513,7 +1497,6 @@ export interface PublicProfileIdentity {
 export interface PublicProfileGameView {
   audience?: 'adult'
   displayName?: string
-  journey?: import('@sistemazero/core/journey').AdultJourneyView
   profileId: string
   xp: number
   ranking: { position: number; totalStudents: number } | null
@@ -2081,8 +2064,6 @@ export interface HubThreadView {
    */
   authorAvatarUrl?: string | null
   authorLevel?: StudentLevelSlug | null
-  /** Adulto: a etapa da jornada de quem mostra o perfil (o anel da cor). */
-  authorJourney?: AdultJourneyBadgeView | null
   /** Capa do projeto (URL pública) — só na vitrine. */
   coverImageUrl: string | null
   /**
@@ -2181,8 +2162,6 @@ export interface HubCommentView {
   /** Foto do avatar 3D + slug do nível (aura), em lote pelo BFF — só KIDS. Ver `HubThreadView`. */
   authorAvatarUrl?: string | null
   authorLevel?: StudentLevelSlug | null
-  /** Adulto: a etapa da jornada de quem mostra o perfil (o anel da cor). */
-  authorJourney?: AdultJourneyBadgeView | null
   /** O ano do autor no mural da escola (lote 17); `null` fora da escola. Ver `HubThreadView`. */
   authorGrade?: import('@sistemazero/core/institutions').InstitutionGrade | null
   body: string
@@ -2216,11 +2195,10 @@ export interface PensaTeamCapabilitiesView {
   /** Quem PROGRAMA: o jogo mora no Estúdio dela, então a paleta e o inventário são os dela. */
   code: {
     profileId: string
-    /** Posto do perfil; null somente para preview explícito da própria equipe. */
+    /** Posto da criança; nulo no adulto (faixa Realizador) e na prévia da própria equipe. */
     level: string | null
     /** Trilhas por faixa (T8): as ferramentas da pessoa (a pré-visualização da equipe: todas). */
     tools: import('@sistemazero/core/creator-tools').LearnerToolsView
-    journey?: import('@sistemazero/core/journey').AdultJourneyView
     kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
     kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
     /** Os blocos que ela conquistou nos cursos (a paleta do Estúdio livre dela). */
@@ -2235,7 +2213,6 @@ export interface PensaTeamCapabilitiesView {
     profileId: string
     level: string | null
     tools: import('@sistemazero/core/creator-tools').LearnerToolsView
-    journey?: import('@sistemazero/core/journey').AdultJourneyView
     kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
     kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
     access: { pinta: boolean; molda: boolean }

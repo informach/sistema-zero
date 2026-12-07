@@ -141,5 +141,11 @@ test('Trilhas por faixa (T8): a equipe na própria conta adulta tem todas as fer
   expect((await f.repository.context(staff, projectId)).code.tools.catalog).toBe('all')
   // Um adulto que não é da equipe fica com o Realizador (o catálogo conquistado).
   const customer = { ...staff, privileged: false }
-  expect((await f.repository.context(customer, projectId)).code.tools.catalog).toBe('earned')
+  const facts = await f.repository.context(customer, projectId)
+  expect(facts.code.tools.catalog).toBe('earned')
+  // Lote FA: o adulto não tem posto nem etapa; a Jornada Kids nem é consultada.
+  expect(facts.code.level).toBeNull()
+  expect(facts.code).not.toHaveProperty('journey')
+  expect(facts.code).not.toHaveProperty('kidsJourney')
+  expect(f.calls).toEqual([])
 })

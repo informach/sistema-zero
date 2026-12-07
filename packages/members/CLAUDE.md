@@ -1,5 +1,39 @@
 # CLAUDE.md — @sistemazero/members
 
+## O adulto sem a Jornada adulta (07/12/2026, trilhas por faixa, lote FA)
+
+- **Ferramentas:** todo adulto é Realizador. `ToolAccessService.ofAdult(userId)` = a política do
+  Realizador ∪ o que a Jornada adulta tinha dado à conta (`adult_journey_grants`, lido por
+  `LearnerToolsRepository.adultGranted`, nunca retirado). Dentro de transação, a mesma regra em
+  `learnerToolCapabilitiesOn` (adulto incluído; `beforeSql` rearma o orçamento antes de cada SQL).
+  A reserva da ferramenta livre (`free-tool-access-facts.ts`) usa essa leitura; o campo segue
+  `journeyAllowed` (chave da observação e do `blockedBy: 'journey'` do core).
+- **Portão:** `RealizadorToolGate` (`AdultToolGate.assert(userId, capability, privileged)`, sobre o
+  `ToolAccessService`; a equipe passa). As dependências chamam-se `adultTools`: rotas do members
+  (`/ai-usage/me`), Pensa adulto, Studio AI e builder (`creator-tools/adult-creative-access.ts`),
+  reserva de criação adulta e os marcos de remix e de dia de criação.
+- **S2S do Hub:** `GET /members/internal/adult-creator-state` (`adult-creator-state.routes.ts`)
+  devolve `capabilities` do `ToolAccessService` e `identity: { publicEnabled }` só: o Hub valida a
+  identidade com objeto ESTRITO (o `displayName` de antes fazia o contrato falhar).
+- **Vistas sem posto/etapa do adulto:** `/gamification/me` (adulto: `level: null`, sem `journey`; a
+  faixa vem em `tools`), perfil público (sem `journey`, `level` só no Kids), ranking, liga e
+  identidades públicas (sem `journey`), time do Pensa (adulto sem leitura da Jornada, `level` nulo).
+  A leitura do `/me` nativo deixou de abrir transação de escrita para o adulto.
+- **Saíram:** `GET /members/journey/adult`, `GET/PUT /members/admin/journey/adult` (e a borda), o
+  seed automático no boot, `scripts/seed-adult-journey*.ts`, `adult-journey-production-seed.ts`, o
+  `publish-adult` do `seed-creator-journey.ts` e os scripts do `package.json`.
+- **Ficou (só leitura, nada grava a partir de leitura):** `AdultJourneyService.masteryContext` (as
+  Maestrias do adulto, saem no lote seguinte) e `courseCurriculum` (não decide acesso, mas o Família
+  ainda lê o `curriculum` do curso adulto: a ordem do "próximo curso" no Início, `nextJourneyCourse`,
+  e o aviso de publicar na comemoração da aula). ⚠️ O `DrizzleAdultJourneyRepository` mantém
+  `savePolicy`/`freezeGranted`/`insertPolicyIfAbsent` sem chamador de produção (só os testes de banco
+  da captura e da remoção); a captura na publicação da política Kids (`syncAdultJourneyCurriculum`)
+  ainda grava o histórico adulto. O `levelSlug` do adulto nas listas (`GetAvatarsByProfilesService`,
+  posto legado pelos cursos qualificados) continua.
+- Testes: `tests/unit/adult-realizador-tools.test.ts`, `tests/integration/adult-realizador.test.ts`
+  (substitui o `adult-journey.test.ts`) e o caso adulto de `tests/db/band-tools.test.ts` e de
+  `tests/db/free-tool-access.test.ts`.
+
 ## XP e liga por faixa e a ficha da criança para a equipe (07/12/2026, trilhas por faixa, U4)
 
 - **Rotas** (`admin-gamification-bands.routes.ts`, `requireAdmin` + token interno, só GET; borda em

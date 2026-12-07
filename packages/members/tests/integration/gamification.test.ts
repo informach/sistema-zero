@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { BADGE_SLUGS, HIDDEN_UNTIL_UNLOCKED_BADGES } from '../../src/domain/gamification/badges'
 import { DAILY_COIN_CAP } from '../../src/domain/gamification/coins'
-import type { InMemoryCourseRepository } from '../fakes/in-memory'
+import { computeStudentLevel } from '../../src/domain/gamification/levels'
+import type { InMemoryCourseRepository, InMemoryGamificationRepository } from '../fakes/in-memory'
 import {
   buildApp,
   grantLifetime,
@@ -445,13 +446,6 @@ describe('Gamificação — GET /members/gamification/me', () => {
       },
       xp: 0,
       coins: { balance: 0 },
-      journey: {
-        audience: 'adult',
-        policyVersion: 0,
-        configured: false,
-        capabilities: [],
-        stages: [],
-      },
       streak: {
         current: 0,
         best: 0,
@@ -466,22 +460,8 @@ describe('Gamificação — GET /members/gamification/me', () => {
         slug,
         unlockedAt: null,
       })),
-      // Sem cursos qualificados → Noob; falta 1 curso (concluído + publicado) p/ Coder,
-      // e ele mora no degrau de ENTRADA desde 14/08.
-      level: {
-        slug: 'noob',
-        next: 'coder',
-        remaining: {
-          any: 0,
-          'primeiros-passos-2d': 1,
-          'iniciante-2d': 0,
-          'iniciante-3d': 0,
-          'intermediario-2d': 0,
-          'intermediario-3d': 0,
-          'avancado-2d': 0,
-          'avancado-3d': 0,
-        },
-      },
+      // O adulto é Realizador e não tem posto (lote FA): a faixa vem em `tools`.
+      level: null,
     })
   })
 
@@ -1233,19 +1213,25 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     )
   }
 
+  // O posto legado do adulto (o anel nas listas) derivado do ledger, sem passar pelo
+  // `/gamification/me` (o adulto é Realizador e não tem posto no "meu progresso", lote FA).
+  const adultLevel = async (gamification: InMemoryGamificationRepository) => ({
+    level: computeStudentLevel(await gamification.listQualifyingJourneySlots(USER, 'adult')),
+  })
+
   // Conclui o curso inteiro (todas as aulas publicadas) → marco course_complete.
   const completeCourse = async (app: App, lessonIds: readonly string[]) => {
     for (const id of lessonIds) await complete(app, id)
   }
 
   test('concluir + publicar no Mural → curso qualificado → sobe p/ Coder', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const course = seedJourneyCourse(courses) // curso-base Iniciante 2D
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     await completeCourse(app, course.lessonIds)
 
     // Só concluiu (sem publicar) → ainda Noob.
-    expect((await readJson(await getMe(app))).level.slug).toBe('noob')
+    expect((await adultLevel(gamification)).level.slug).toBe('noob')
 
     const res = await postShowcase(app, {
       userId: USER,
@@ -1255,7 +1241,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     })
     expect(res.status).toBe(200)
 
-    const me = await readJson(await getMe(app))
+    const me = await adultLevel(gamification)
     expect(me.level.slug).toBe('coder')
   })
 
@@ -1352,7 +1338,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
   })
 
   test('rank NÃO regride quando o curso é re-nivelado depois de qualificado', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const course = seedJourneyCourse(courses) // curso-base Iniciante 2D
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     await completeCourse(app, course.lessonIds)
@@ -1364,7 +1350,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     })
 
     // Qualificado o degrau de ENTRADA → Construtor(a); faltam as 8 do Iniciante 2D p/ Inventor(a).
-    const before = await readJson(await getMe(app))
+    const before = await adultLevel(gamification)
     expect(before.level.slug).toBe('coder')
     expect(before.level.remaining['iniciante-2d']).toBe(8)
 
@@ -1377,13 +1363,13 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
 
     // O rank usa os SNAPSHOTS congelados no marco: continua no nível e slot originais.
     // Se seguisse o `courses.level` AO VIVO, o marco mudaria de balde e o posto cairia.
-    const after = await readJson(await getMe(app))
+    const after = await adultLevel(gamification)
     expect(after.level.slug).toBe('coder')
     expect(after.level.remaining['iniciante-2d']).toBe(8)
   })
 
   test('re-taggear o TRACK depois de qualificado também não move o balde (snapshot)', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const course = seedJourneyCourse(courses) // curso-base Iniciante 2D
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     await completeCourse(app, course.lessonIds)
@@ -1399,7 +1385,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     // no eixo original.
     const row = courses.courses.find((c) => c.id === course.courseId)
     if (row) row.track = '3d'
-    const after = await readJson(await getMe(app))
+    const after = await adultLevel(gamification)
     expect(after.level.slug).toBe('coder')
     expect(after.level.remaining['iniciante-2d']).toBe(8)
   })
@@ -1426,13 +1412,13 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     // sai da contagem e o perfil volta a Faísca neste cenário histórico sem snapshot.
     const row = courses.courses.find((c) => c.id === course.courseId)
     if (row) row.track = '3d'
-    const after = await readJson(await getMe(app))
+    const after = await adultLevel(gamification)
     expect(after.level.slug).toBe('noob')
     expect(after.level.remaining['primeiros-passos-2d']).toBe(1)
   })
 
   test('webhook é idempotente por x-delivery-id (replay = no-op)', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const course = seedJourneyCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     await completeCourse(app, course.lessonIds)
@@ -1441,7 +1427,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     expect((await postShowcase(app, body, 'dup-1')).status).toBe(200)
     const replay = await readJson(await postShowcase(app, body, 'dup-1'))
     expect(replay.deduped).toBe(true)
-    expect((await readJson(await getMe(app))).level.slug).toBe('coder')
+    expect((await adultLevel(gamification)).level.slug).toBe('coder')
   })
 
   test('falha ao registrar marco não deduplica a entrega', async () => {
@@ -1465,11 +1451,11 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
     const retry = await postShowcase(app, body, 'retry-me')
     expect(retry.status).toBe(200)
     expect(await processed.isProcessed('retry-me')).toBe(true)
-    expect((await readJson(await getMe(app))).level.slug).toBe('coder')
+    expect((await adultLevel(gamification)).level.slug).toBe('coder')
   })
 
   test('publicar SEM concluir não qualifica (continua Noob)', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, gamification } = buildApp()
     const course = seedJourneyCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
 
@@ -1479,7 +1465,7 @@ describe('Nível do aluno — webhook /showcase + derivação', () => {
       courseId: course.courseId,
       audience: 'adult',
     })
-    expect((await readJson(await getMe(app))).level.slug).toBe('noob')
+    expect((await adultLevel(gamification)).level.slug).toBe('noob')
   })
 
   test('assinatura HMAC inválida → 401', async () => {

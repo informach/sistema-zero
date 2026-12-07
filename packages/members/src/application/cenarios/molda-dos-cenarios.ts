@@ -77,7 +77,9 @@ export function criarConferenciaDoMolda(deps: {
     if (guardada && guardada.ate > agora()) return guardada.faixas
     const desde = toolOwnershipGeneration()
     const capacidades: readonly string[] = await deps.ferramentas.capabilitiesOf(
-      audiencia === 'kids' ? { kind: 'kids', profileId: ator.usuarioId } : { kind: 'adult' },
+      audiencia === 'kids'
+        ? { kind: 'kids', profileId: ator.usuarioId }
+        : { kind: 'adult', userId: ator.usuarioId },
     )
     const faixas = FAIXAS_DA_OFICINA.filter((f) => capacidades.includes(MOLDA_BAND_CAPABILITIES[f]))
     // Só o "pode" fica guardado: sem o básico, a próxima pergunta consulta de novo.

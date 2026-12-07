@@ -3,13 +3,11 @@ import type { KidsJourneyStaffPreview, KidsJourneyView } from '@sistemazero/core
 import type { CourseAudience } from '../../domain/course/course'
 import { BADGE_SLUGS, HIDDEN_UNTIL_UNLOCKED_BADGES } from '../../domain/gamification/badges'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
-import { computeStudentLevel } from '../../domain/gamification/levels'
 import { KidsJourneyUnavailableError } from '../../domain/kids-journey/kids-journey.errors'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
 import type { KidsJourneyProfilesService } from '../kids-journey/kids-journey-profiles.service'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
-import { creatorStudentLevel, kidsStudentLevel } from '../kids-journey/kids-student-level'
+import { kidsStudentLevel } from '../kids-journey/kids-student-level'
 import type { GamificationMeView } from '../mappers/views'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
 import type { SchoolZappyService } from '../school-access/school-zappy.service'
@@ -20,8 +18,9 @@ import { streakView } from './streak-view'
  * Perfil de gamificação do aluno NA VITRINE pedida (XP/streak/badges são
  * segregados por audiência — `?audience=`, default `adult` como nas listagens).
  * Kids exige registro e política persistida; perfil ausente é indisponível. Estatísticas de
- * atividade sem XP seguem zero, sem fabricar posto/conquista. O streak devolvido é o
- * de EXIBIÇÃO (0 quando quebrado) — o valor cru persiste e recomeça na próxima
+ * atividade sem XP seguem zero, sem fabricar posto/conquista. O adulto é da faixa Realizador e não
+ * tem posto (lote FA): `level` nulo e sem `journey`; a faixa e as ferramentas vêm em `tools`. O
+ * streak devolvido é o de EXIBIÇÃO (0 quando quebrado) — o valor cru persiste e recomeça na próxima
  * atividade. `withRanking` → inclui a colocação no ranking de XP da MESMA
  * vitrine (cálculo extra — só a página de perfil pede).
  */
@@ -32,14 +31,12 @@ export class GetGamificationService {
       | 'getProfile'
       | 'listBadges'
       | 'getRanking'
-      | 'listQualifyingJourneySlots'
       | 'getStudioUnlockRevision'
       | 'hasActiveAudienceAccess'
     >,
     private readonly clock: () => Date,
     private readonly kidsJourney: Pick<KidsJourneyQueryService, 'get' | 'staffPreview'>,
     private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getMany'> | undefined,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'get'>,
     /** Chaves dos pais: sem elas (testes antigos), nada é filtrado. */
     private readonly parentControls?: Pick<ParentControlsService, 'forChild'>,
     /** O degrau da família (lote 12): diz `rankingNotInPlan` quando a posição nunca virá. */
@@ -115,16 +112,10 @@ export class GetGamificationService {
       ranking = wantsRanking
         ? await this.repo.getRanking(userId, accountId!, opts.audience, now)
         : null,
-      qualifying =
-        opts.audience === 'adult'
-          ? await this.repo.listQualifyingJourneySlots(userId, 'adult')
-          : null,
       studioUnlockRevision =
         opts.audience === 'kids'
           ? await this.repo.getStudioUnlockRevision(userId, opts.audience).catch(() => null)
-          : null,
-      journey =
-        opts.audience === 'adult' ? await this.adultJourney?.get(userId, opts.privileged) : null
+          : null
     // Sem posição: se é o degrau da família (a conta só com a instituição e/ou o plano pelo código),
     // a tela do perfil diz que o ranking geral não faz parte deste espaço, sem convite a praticar.
     const rankingAccount = wantsRanking && !ranking ? accountId : null
@@ -156,16 +147,9 @@ export class GetGamificationService {
         slug,
         unlockedAt: unlockedBySlug.get(slug)?.toISOString() ?? null,
       })),
-      level: kids
-        ? kidsStudentLevel(kids)
-        : journey?.curriculum
-          ? creatorStudentLevel(journey.curriculum)
-          : qualifying
-            ? computeStudentLevel(qualifying)
-            : null,
+      level: kids ? kidsStudentLevel(kids) : null,
       ...(kids ? { kidsJourney: kids } : {}),
       ...(preview ? { kidsPreview: preview } : {}),
-      ...(journey ? { journey } : {}),
       ...(studioUnlockRevision ? { studioUnlockRevision } : {}),
       ...(ranking ? { ranking } : {}),
       ...(rankingNotInPlan ? { rankingNotInPlan: true as const } : {}),

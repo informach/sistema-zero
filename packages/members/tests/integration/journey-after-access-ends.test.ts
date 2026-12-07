@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { AdultCreatorCapability, AdultJourneyView } from '@sistemazero/core/journey'
+import { CREATOR_CAPABILITIES } from '@sistemazero/core/creator-tools'
 import {
   buildApp,
   grantCommunityProduct,
@@ -11,8 +11,9 @@ import {
 
 /**
  * Fim do acesso (assinatura vencida ou expirada pelo provedor) não leva embora o que a pessoa
- * conquistou: a etapa da jornada, as capacidades congeladas e a paleta do Estúdio ficam. O que
- * para de abrir são as ferramentas, que continuam exigindo a licença.
+ * conquistou: as ferramentas da faixa (o adulto é Realizador, lote FA) e a paleta do Estúdio
+ * ficam; na criança, o posto e as capacidades. O que para de abrir são as ferramentas, que
+ * continuam exigindo a licença.
  */
 
 const NOW = new Date('2026-10-20T12:00:00Z')
@@ -36,27 +37,6 @@ async function adultSetup() {
   const row = ctx.courses.courses.find((item) => item.id === course.courseId)
   if (!row) throw new Error('curso ausente')
   row.metadata = { studioUnlockBlocks: ['sz_bloco_do_curso'] }
-  const next = seedSampleCourse(ctx.courses, `adulto-fim-2-${userId.slice(0, 6)}`)
-  await ctx.adultJourney.configure(
-    {
-      schemaVersion: 1,
-      stages: [
-        {
-          id: 'aprendiz',
-          title: 'Aprendiz',
-          requirements: [{ courseId: course.courseId, milestone: 'showcase' }],
-          capabilities: ['studio', 'pinta'],
-        },
-        {
-          id: 'construtor',
-          title: 'Construtor(a)',
-          requirements: [{ courseId: next.courseId, milestone: 'complete' }],
-          capabilities: [],
-        },
-      ],
-    },
-    0,
-  )
   // A Comunidade adulta por assinatura mensal: curso + Estúdio adulto.
   const offer = offerWithCourse(`oferta-${userId.slice(0, 6)}`, course.slug)
   offer.items.push({
@@ -110,34 +90,30 @@ async function adultSetup() {
     })
   const state = async () => {
     const me = (await (await request('/gamification/me?audience=adult')).json()) as {
-      journey: AdultJourneyView
+      tools: { band: string; capabilities: string[] }
+      level: unknown
     }
     const unlocks = (await (await request('/studio/unlocks?audience=adult')).json()) as {
       blocks: string[]
     }
     return {
-      capabilities: me.journey.capabilities,
-      stages: me.journey.stages.map((stage) => stage.completed),
-      position: (await ctx.adultJourney.positions([userId])).get(userId)?.position,
+      band: me.tools.band,
+      capabilities: me.tools.capabilities,
+      level: me.level,
       blocks: unlocks.blocks,
-      frozen: await ctx.adultJourneyRepository.listGranted(userId),
-      reached: await ctx.adultJourneyRepository.getReached(userId),
     }
   }
   return { ctx, userId, subscriptionId, upload, state }
 }
 
-const earnedCapabilities: AdultCreatorCapability[] = ['studio', 'pinta']
 const expectedAdult = {
-  capabilities: earnedCapabilities,
-  stages: [true, false],
-  position: 2,
+  band: 'realizador',
+  capabilities: [...CREATOR_CAPABILITIES],
+  level: null,
   blocks: ['sz_bloco_do_curso'],
-  frozen: earnedCapabilities,
-  reached: 2,
 }
 
-test('adulto: assinatura vencida pela varredura (expireLapsed) mantém etapa, capacidades e paleta; ferramenta volta a exigir licença', async () => {
+test('adulto: assinatura vencida pela varredura (expireLapsed) mantém a faixa e a paleta; ferramenta volta a exigir licença', async () => {
   const f = await adultSetup()
   expect((await f.upload()).status).toBe(200)
   expect(await f.state()).toEqual(expectedAdult)
@@ -153,7 +129,7 @@ test('adulto: assinatura vencida pela varredura (expireLapsed) mantém etapa, ca
   expect((await f.upload()).status).toBe(403)
 })
 
-test('adulto: assinatura expirada pelo provedor (webhook expired) mantém etapa, capacidades e paleta', async () => {
+test('adulto: assinatura expirada pelo provedor (webhook expired) mantém a faixa e a paleta', async () => {
   const f = await adultSetup()
   expect(await f.state()).toEqual(expectedAdult)
   const expired = { event: 'expired', subscriptionId: f.subscriptionId }

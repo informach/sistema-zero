@@ -6,8 +6,8 @@ import './preflight.mjs'
  *
  *  Adulto: curso `qa-local-primeiros-passos-adulto` (adult, primeiros-passos, 2d, gravado),
  *  uma aula de texto, `studioUnlockBlocks` = blocos `iniciante-2d` do catálogo do Studio.
- *  A jornada adulta vem do seed canônico (`seed-adult-journey.ts --once`): a etapa 1 (aprendiz)
- *  pede concluir o curso e dá `studio` + `pinta`. O cliente conclui a aula.
+ *  O adulto é da faixa Realizador: as ferramentas vêm da política da faixa, sem seed. O cliente
+ *  conclui a aula.
  *
  *  Kids: curso `qa-local-primeiros-passos-kids` (kids, primeiros-passos, 2d, slot 1,
  *  positioned) com uma aula que tem um bloco Estúdio com vitrine (Mural). A política Kids v1
@@ -20,7 +20,7 @@ import './preflight.mjs'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import { join } from 'node:path'
-import { CREDENTIALS_FILE, ROOT, run, url } from './lib'
+import { CREDENTIALS_FILE, ROOT, url } from './lib'
 
 const GATEWAY = url(3000)
 const creds = JSON.parse(fs.readFileSync(CREDENTIALS_FILE, 'utf8'))
@@ -285,12 +285,6 @@ if (step === 'author' || step === 'all') {
   const blocks = await unlockBlocks()
   await authorCourse(admin, ADULT, blocks)
   await authorCourse(admin, KIDS, blocks)
-  // Jornada adulta pelo seed canônico (o mesmo caminho do boot do Members).
-  run(process.execPath, [
-    join(import.meta.dir, 'members-script.ts'),
-    'seed-adult-journey.ts',
-    '--once',
-  ])
 }
 
 async function lessonsOf(token: string, slug: string) {
@@ -308,6 +302,6 @@ if (step === 'progress' || step === 'all') {
     const r = await api('POST', `/members/lessons/${lessonId}/complete`, adult)
     console.log(`${r.status < 300 ? '✓' : '✗'} adulto concluiu a aula ${lessonId} (${r.status})`)
   }
-  const journey = await api<Json>('GET', '/members/journey/adult', adult)
-  console.log(`  jornada adulta: ${JSON.stringify(journey.data).slice(0, 300)}`)
+  const me = await api<{ tools?: unknown }>('GET', '/members/gamification/me?audience=adult', adult)
+  console.log(`  ferramentas do adulto: ${JSON.stringify(me.data.tools ?? null).slice(0, 300)}`)
 }

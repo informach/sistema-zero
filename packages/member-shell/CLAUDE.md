@@ -2149,15 +2149,14 @@ padrão de tudo abaixo continua sendo o Kids, byte por byte.
   que lê tokens do `globals.css` de lá (`community/tests/adult-cosmetics.test.ts` trava as classes
   e os tokens). Sem o avatar carregado, o painel adulto diz "Carregando" em vez das peças.
 
-## A etapa da jornada adulta nas listas (19/10/2026)
+## A etapa da jornada adulta nas listas (19/10/2026; removida no lote FA, 07/12/2026)
 
-- `AdultJourneyBadgeView {position, total, title}` (`lib/types.ts`): `journey?` em
-  `RankingEntryView`/`LeagueEntryView` e `authorJourney?` nos tópicos/comentários do hub. `total`
-  inclui a Lenda (a última posição, `title: null`).
-- **Hub adulto:** `attachAdultPublicIdentities` recebe `{displayName, photoUrl?, journey?}` por
-  autor e grava `authorDisplayName`, `authorAvatarUrl` e `authorJourney` SÓ de quem mostra o
-  perfil; quem não mostra sai com `authorAvatarUrl`/`authorJourney` `null`, mesmo que um registro
-  antigo do Hub trouxesse a foto. `getAdultPublicIdentities` devolve foto e etapa.
+- O `AdultJourneyBadgeView` saiu (lote FA): o adulto é da faixa Realizador e não tem etapa.
+  `RankingEntryView`/`LeagueEntryView` não têm mais `journey`, os tópicos/comentários do hub não têm
+  `authorJourney` e o `GamificationMeView`/`PublicProfileGameView`/time do Pensa não têm `journey`.
+- **Hub adulto:** `attachAdultPublicIdentities` recebe `{nickname, photoUrl?}` por autor e grava
+  `authorDisplayName` e `authorAvatarUrl` SÓ de quem mostra o perfil; quem não mostra sai com
+  `authorAvatarUrl` `null`, mesmo que um registro antigo do Hub trouxesse a foto.
 - `courseId` obrigatório em `CatalogCourseView`/`MyCourseView`: identidade canônica usada pelas jornadas Kids e adulta.
 
 ## Estúdio JS/Python e audiência do host (18/10/2026)

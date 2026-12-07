@@ -4,12 +4,12 @@ import { and, desc, eq, lt, or } from 'drizzle-orm'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { GetAiCreditsService } from '../../../application/ai-usage/get-ai-credits.service'
 import type { ToolAccessService } from '../../../application/creator-tools/tool-access.service'
 import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import type { PensaProjectService } from '../../../application/pensa/project.service'
 import type { PensaTeamService } from '../../../application/pensa/team.service'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { pensaError } from '../../../domain/pensa/project.errors'
 import {
@@ -53,7 +53,8 @@ export interface PensaRoutesDeps {
   /** Trilhas por faixa (T8): as ferramentas da criança (Pensa e Zappy chegam no Construtor). */
   tools: Pick<ToolAccessService, 'capabilitiesOf'>
   credits: GetAiCreditsService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador). */
+  adultTools?: AdultToolGate
   /** Chaves dos pais: com a conversa desligada, o Pensa da criança não gera nada. */
   parentControls?: Pick<ParentControlsService, 'aiChatRefusal'>
   internalToken?: string
@@ -84,10 +85,10 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
   }
   async function canGenerate(who: P.PensaActor) {
     if (audience === 'adult') {
-      if (who.profileId !== who.accountId || !deps.adultJourney)
+      if (who.profileId !== who.accountId || !deps.adultTools)
         throw new AccessDeniedError('Use sua conta adulta.')
-      await deps.adultJourney.assert(who.profileId, 'pensa', who.privileged)
-      await deps.adultJourney.assert(who.profileId, 'ai', who.privileged)
+      await deps.adultTools.assert(who.profileId, 'pensa', who.privileged)
+      await deps.adultTools.assert(who.profileId, 'ai', who.privileged)
       if (who.privileged) return
       const ref = creativeToolAccessRef('pensa', 'adult')
       const access = await deps.accessCheck.execute(who.accountId, [ref])

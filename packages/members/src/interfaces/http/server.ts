@@ -49,7 +49,7 @@ import { activityPlayerRoutes } from './routes/activity-player.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adminGamificationBandsRoutes } from './routes/admin-gamification-bands.routes'
 import { adminLearningHistoryRoutes } from './routes/admin-learning-history.routes'
-import { adultJourneyRoutes } from './routes/adult-journey.routes'
+import { adultCreatorStateRoutes } from './routes/adult-creator-state.routes'
 import { adultProfileRoutes } from './routes/adult-profile.routes'
 import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { arquipelagoCoinsRoutes } from './routes/arquipelago-coins.routes'
@@ -199,7 +199,7 @@ export interface HttpDeps {
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
   kidsJourney?: Parameters<typeof kidsJourneyRoutes>[0]
   kidsProfileAdmission?: Parameters<typeof kidsProfileAdmissionRoutes>[0]
-  adultJourney?: Parameters<typeof adultJourneyRoutes>[0]
+  adultCreatorState?: Parameters<typeof adultCreatorStateRoutes>[0]
   masteries?: Parameters<typeof masteryRoutes>[0]
   adultProfiles?: Parameters<typeof adultProfileRoutes>[0]
   liveMaterials?: LiveMaterialsService
@@ -505,7 +505,7 @@ export function createServer(deps: HttpDeps) {
       service: deps.members.studioAiUsage,
       internalToken: deps.members.internalToken,
       accessCheck: deps.members.accessCheck,
-      adultJourney: deps.members.adultJourney,
+      adultTools: deps.members.adultTools,
       parentControls: deps.members.parentControls,
     }),
   )
@@ -515,7 +515,7 @@ export function createServer(deps: HttpDeps) {
       service: deps.members.studioBuilder,
       internalToken: deps.members.internalToken,
       accessCheck: deps.members.accessCheck,
-      adultJourney: deps.members.adultJourney,
+      adultTools: deps.members.adultTools,
     }),
   )
   app.use(pensaRoutes(deps.pensa))
@@ -544,7 +544,7 @@ export function createServer(deps: HttpDeps) {
   app.use(cenariosRoutes(deps.cenarios))
   app.use(cenariosPublicacoesRoutes(deps.cenarios))
   app.use(deps.adultProfiles ? adultProfileRoutes(deps.adultProfiles) : new Elysia())
-  app.use(deps.adultJourney ? adultJourneyRoutes(deps.adultJourney) : new Elysia())
+  app.use(deps.adultCreatorState ? adultCreatorStateRoutes(deps.adultCreatorState) : new Elysia())
   app.use(deps.masteries ? masteryRoutes(deps.masteries) : new Elysia())
   app.use(deps.kidsJourney ? kidsJourneyRoutes(deps.kidsJourney) : new Elysia())
   app.use(

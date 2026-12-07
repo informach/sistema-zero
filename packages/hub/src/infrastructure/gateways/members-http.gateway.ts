@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
+import { CreatorCapabilitySchema } from '@sistemazero/core/creator-tools'
 import { isFamilyTier } from '@sistemazero/core/family-tier'
-import { ADULT_CREATOR_CAPABILITIES } from '@sistemazero/core/journey'
 import {
   LearningDeliveryActorSchema,
   LearningShowcaseSourceSchema,
@@ -110,16 +110,17 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
         `${base}/members/internal/adult-creator-state?${new URLSearchParams({ userId })}`,
         { headers, signal: AbortSignal.timeout(timeoutMs) },
       )
-      if (!response.ok) throw new Error('Jornada adulta indisponível')
+      if (!response.ok) throw new Error('Estado de criador adulto indisponível')
       const parsed = z
         .object({
           audience: z.literal('adult'),
-          capabilities: z.array(z.enum(ADULT_CREATOR_CAPABILITIES)),
+          // Lote FA: as ferramentas da faixa Realizador (o vocabulário inteiro das capacidades).
+          capabilities: z.array(CreatorCapabilitySchema),
           // O nome público do adulto é o apelido do Auth; daqui só a escolha de aparecer.
           identity: AdultProfilePreferencesSchema.pick({ publicEnabled: true }),
         })
         .safeParse(await response.json())
-      if (!parsed.success) throw new Error('Contrato de jornada adulta inválido')
+      if (!parsed.success) throw new Error('Contrato do estado de criador adulto inválido')
       return {
         capabilities: parsed.data.capabilities,
         publicEnabled: parsed.data.identity.publicEnabled,

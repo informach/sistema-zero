@@ -7,8 +7,8 @@ import {
 } from '../../../core/tests/fixtures/creator-curriculum'
 import { AdultJourneyService } from '../../src/application/adult-journey/adult-journey.service'
 import { masteryJourneyFacts } from '../../src/application/creator-journey/mastery-journey-facts'
-import { DEFAULT_REALIZADOR_TOOL_GATE } from '../../src/application/creator-tools/adult-tool-gate'
 import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
+import { InMemoryAdultJourneyRepository } from '../fakes/adult-journey-in-memory'
 import { buildApp, seedSampleCourse } from '../helpers'
 
 for (const audience of ['kids', 'adult'] as const) {
@@ -93,39 +93,30 @@ for (const audience of ['kids', 'adult'] as const) {
           })),
         )
       ctx.kidsJourneySnapshots.policy = { ...ctx.kidsJourneySnapshots.policy, curriculum }
-      ctx.adultJourneyRepository.record = {
+      const adultRepository = new InMemoryAdultJourneyRepository(ctx.gamification)
+      adultRepository.record = {
         version: 1,
         policy: { schemaVersion: 1, stages: [], curriculum },
       }
       const kids = new KidsJourneyQueryService(ctx.kidsJourneySnapshots, async () => facts)
-      const adult = new AdultJourneyService(
-        ctx.adultJourneyRepository,
-        ctx.courses,
-        () => new Date(),
-        DEFAULT_REALIZADOR_TOOL_GATE,
-        async () => facts,
-      )
+      // Lote FA: do adulto sobra só o contexto das Maestrias (só leitura).
+      const adult = new AdultJourneyService(adultRepository, ctx.courses, async () => facts)
       const owner = { userId, accountId }
       const view =
         audience === 'kids'
           ? (await kids.get(owner)).curriculum!
-          : (await adult.get(userId)).curriculum!
+          : (await adult.masteryContext(userId)).view!
       const level = view.masteries.find((mastery) => mastery.id === area.id)!.levels[1]!
       expect(level.nucleusCompleted).toBe(true)
       expect(level.completed).toBe(false)
       expect(level.earned).toBe(false)
       expect(view.capabilities).toContain('molda-intermediate')
-      if (audience === 'adult')
-        expect((await adult.get(userId)).capabilities).toContain('molda-intermediate')
-      const state =
-        audience === 'kids'
-          ? await kids.courseCurriculum(owner)
-          : await adult.courseCurriculum(userId)
-      expect(state.courseContexts.get(definition.nucleusCourseIds[0]!)).toMatchObject({
-        role: 'mastery-nucleus',
-        masteryId: area.id,
-        masteryLevel: 2,
-      })
+      if (audience === 'kids')
+        expect(
+          (await kids.courseCurriculum(owner)).courseContexts.get(definition.nucleusCourseIds[0]!),
+        ).toMatchObject({ role: 'mastery-nucleus', masteryId: area.id, masteryLevel: 2 })
+      // A leitura das Maestrias do adulto não grava nada da Jornada adulta (lote FA).
+      if (audience === 'adult') expect(adultRepository.grants.size).toBe(0)
       const context =
         audience === 'kids' ? await kids.masteryContext(owner) : await adult.masteryContext(userId)
       expect(

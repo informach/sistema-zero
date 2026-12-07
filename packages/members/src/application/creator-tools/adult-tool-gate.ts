@@ -1,16 +1,19 @@
-import { ADULT_AGE_BAND } from '@sistemazero/core/age-bands'
-import { bandTools, type CreatorCapability } from '@sistemazero/core/creator-tools'
-import type { AdultToolGate, ToolPolicyRepository } from '../../domain/creator-tools/tool-access'
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
+import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
+import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import type { ToolAccessService } from './tool-access.service'
 
-/** Trilhas por faixa (T8): o adulto tem as ferramentas da política do Realizador (gravada ou padrão). */
+/**
+ * Lote FA: o portão das ferramentas do adulto. As capacidades vêm do `ToolAccessService` (a faixa
+ * Realizador ∪ o que a Jornada adulta já tinha dado à conta); a equipe tem todas.
+ */
 export class RealizadorToolGate implements AdultToolGate {
-  constructor(private readonly policy: Pick<ToolPolicyRepository, 'policy'>) {}
-  async adultCapabilities(): Promise<readonly CreatorCapability[]> {
-    return bandTools(await this.policy.policy(), ADULT_AGE_BAND)
+  constructor(private readonly tools: Pick<ToolAccessService, 'capabilitiesOf'>) {}
+
+  async assert(userId: string, capability: CreatorCapability, privileged = false) {
+    if (privileged) return
+    const capabilities = await this.tools.capabilitiesOf({ kind: 'adult', userId })
+    if (!capabilities.includes(capability))
+      throw new AccessDeniedError('Esta ferramenta não está liberada para a faixa Realizador.')
   }
 }
-
-/** A política padrão do Realizador, sem banco (para quem não grava política, como os testes). */
-export const DEFAULT_REALIZADOR_TOOL_GATE: AdultToolGate = new RealizadorToolGate({
-  policy: async () => new Map(),
-})

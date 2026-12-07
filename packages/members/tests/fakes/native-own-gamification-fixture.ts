@@ -7,7 +7,6 @@ import { isTeamRole } from '@sistemazero/core/identity'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { CheckAccessService } from '../../src/application/access/check-access.service'
 import type { AccessCheckService } from '../../src/application/access-check/access-check.service'
-import type { AdultJourneyService } from '../../src/application/adult-journey/adult-journey.service'
 import { claimAssignedMissionReward } from '../../src/application/gamification/claim-mission-reward'
 import { GetGamificationService } from '../../src/application/gamification/get-gamification.service'
 import { resolveMissionAccess } from '../../src/application/gamification/mission-access'
@@ -45,7 +44,6 @@ export function nativeOwnGamificationFixture(input: {
   clock: () => Date
   gamification: GamificationRepository
   kids: KidsJourneyQueryService
-  adult: AdultJourneyService
   parents: ParentControlsService
   courses: CourseRepository
   entitlements: EntitlementRepository
@@ -140,7 +138,6 @@ export function nativeOwnGamificationFixture(input: {
         input.clock,
         input.kids,
         undefined,
-        input.adult,
         input.parents,
       ).execute(s.userId, s.accountId, { audience: s.audience, privileged: s.privileged })
     },

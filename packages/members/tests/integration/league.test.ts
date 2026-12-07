@@ -247,7 +247,7 @@ describe('Liga — board e resolução de tier', () => {
 })
 
 describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
-  test('quem não mostra o perfil fica sem foto e sem etapa; a própria pessoa vê as dela', async () => {
+  test('quem não mostra o perfil fica sem foto; a própria pessoa vê a dela; ninguém tem etapa', async () => {
     const ctx = buildApp({
       authGateway: {
         getAccountIdentities: async () => [],
@@ -257,24 +257,10 @@ describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
           new Map(ids.map((id) => [id, { nickname: 'Lua Criadora', moderated: false }])),
       },
     }) // semana corrente w:2026-06-01
-    const { app, gamification, avatar, adultJourney } = ctx
+    const { app, gamification, avatar } = ctx
     const PUB = '22222222-2222-2222-2222-222222222222'
     const PRIV = '33333333-3333-3333-3333-333333333333'
     const course = seedSampleCourse(ctx.courses, 'curso-adulto-liga', 'published', 'adult')
-    await adultJourney.configure(
-      {
-        schemaVersion: 1,
-        stages: [
-          {
-            id: 'aprendiz',
-            title: 'Aprendiz',
-            requirements: [{ courseId: course.courseId, milestone: 'complete' }],
-            capabilities: [],
-          },
-        ],
-      },
-      0,
-    )
     for (const [u, xp] of [
       [USER, 30],
       [PUB, 20],
@@ -318,20 +304,15 @@ describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
     )
     expect(response.status).toBe(200)
     const [me, pub, priv] = (await readJson(response)).entries
-    const stage = { position: 1, total: 2, title: 'Aprendiz' }
-    expect(me).toMatchObject({
-      isMe: true,
-      photoUrl: `https://cdn.example/${USER}.png`,
-      journey: stage,
-    })
+    expect(me).toMatchObject({ isMe: true, photoUrl: `https://cdn.example/${USER}.png` })
     expect(pub).toMatchObject({
       firstName: 'Lua Criadora',
       profileId: PUB,
       photoUrl: `https://cdn.example/${PUB}.png`,
-      journey: stage,
     })
     expect(priv.photoUrl).toBeNull()
     expect(priv.profileId).toBeUndefined()
-    expect(priv).not.toHaveProperty('journey')
+    // O adulto é Realizador (lote FA): nenhuma linha leva a etapa da Jornada adulta.
+    for (const entry of [me, pub, priv]) expect(entry).not.toHaveProperty('journey')
   })
 })

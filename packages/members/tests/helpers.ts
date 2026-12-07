@@ -48,7 +48,7 @@ import {
 } from '../src/application/creations/creations.service'
 import { LessonDraftAccessService } from '../src/application/creations/lesson-draft-access.service'
 import { PintaLessonDraftService } from '../src/application/creations/pinta-lesson-draft.service'
-import { DEFAULT_REALIZADOR_TOOL_GATE } from '../src/application/creator-tools/adult-tool-gate'
+import { RealizadorToolGate } from '../src/application/creator-tools/adult-tool-gate'
 import type { ToolAccessService } from '../src/application/creator-tools/tool-access.service'
 import { AwardGamificationService } from '../src/application/gamification/award-gamification.service'
 import { ChallengeAdminService } from '../src/application/gamification/challenge-admin.service'
@@ -375,18 +375,13 @@ export function buildApp(
     parentControls: parentControlsRepo,
   })
   const adultProfileRepository = new InMemoryAdultProfileRepository()
+  // Lote FA: da Jornada adulta sobram leituras (a marcação de currículo dos cursos).
   const adultJourneyRepository = new InMemoryAdultJourneyRepository(gamification)
-  const adultJourney = new AdultJourneyService(
-    adultJourneyRepository,
-    courses,
-    clock,
-    DEFAULT_REALIZADOR_TOOL_GATE,
-  )
+  const adultJourney = new AdultJourneyService(adultJourneyRepository, courses)
   const adultProfile = new AdultProfileService(
     adultProfileRepository,
     clock,
     avatar,
-    adultJourney,
     opts.authGateway,
   )
   const processed = new InMemoryProcessedWebhookRepository()
@@ -484,6 +479,8 @@ export function buildApp(
       return realizadorTools
     },
   }
+  // Lote FA: o portão das ferramentas do adulto (a faixa Realizador do fake).
+  const adultTools = new RealizadorToolGate(toolAccessFake)
   const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
   const checkAccess = new CheckAccessService(
     courses,
@@ -585,7 +582,6 @@ export function buildApp(
     authGateway,
     new EncryptedRankingCursorCodec(WEBHOOK_SECRET),
     adultProfileRepository,
-    adultJourney,
     accessCheck,
     parentControls,
     rankingBands,
@@ -1220,7 +1216,7 @@ export function buildApp(
       learnerSubject,
       schoolLearningRequest: opts.schoolLearningRequest,
       execution: learningExecution,
-      adultJourney,
+      adultTools,
       listCatalog: new ListCatalogService(
         courses,
         entitlements,
@@ -1253,7 +1249,6 @@ export function buildApp(
         clock,
         kidsJourneyQuery,
         kidsJourneyProfiles,
-        adultJourney,
         parentControls,
         accessCheck,
       ),
@@ -1268,11 +1263,11 @@ export function buildApp(
         getMissions,
       ),
       claimUnitChest: new ClaimUnitChestService(checkAccess, courses, progress, awardGamification),
-      recordRemix: new RecordStudioRemixService(accessCheck, hub, awardGamification, adultJourney),
+      recordRemix: new RecordStudioRemixService(accessCheck, hub, awardGamification, adultTools),
       recordStudioActivity: new RecordStudioActivityDayService(
         accessCheck,
         awardGamification,
-        adultJourney,
+        adultTools,
       ),
       setVacation: new SetVacationService(gamification, clock),
       getLeague: new GetLeagueService(
@@ -1281,7 +1276,6 @@ export function buildApp(
         avatarsByProfiles,
         authGateway,
         adultProfileRepository,
-        adultJourney,
         accessCheck,
         parentControls,
         rankingBands,
@@ -1307,7 +1301,6 @@ export function buildApp(
         clock,
         gamification,
         kids: kidsJourneyQuery,
-        adult: adultJourney,
         parents: parentControls,
         courses,
         entitlements,
@@ -1342,7 +1335,6 @@ export function buildApp(
         clock,
         kidsJourneyProfiles,
         adultProfileRepository,
-        adultJourney,
         opts.moradaHouse,
         opts.authGateway,
         async (viewerId) =>
@@ -1384,7 +1376,6 @@ export function buildApp(
             clock,
             kidsJourneyQuery,
             kidsJourneyProfiles,
-            adultJourney,
           ),
           tools: toolAccessFake,
           studioUnlocks: new GetStudioUnlocksService(gamification, studioUnlocks, silentLogger),
@@ -1396,7 +1387,7 @@ export function buildApp(
         }),
       )
       return {
-        adultJourney,
+        adultTools,
         store: repo,
         projects,
         team,
@@ -1423,11 +1414,10 @@ export function buildApp(
       }
     })(),
     adultProfiles: { service: adultProfile, internalToken: opts.internalToken },
-    adultJourney: {
-      service: adultJourney,
+    adultCreatorState: {
+      tools: toolAccessFake,
       profiles: adultProfile,
       internalToken: opts.internalToken,
-      requireAdminEnabled: opts.requireAdmin ?? false,
     },
     cenarios: {
       cenarios: cenariosService,
@@ -1461,7 +1451,7 @@ export function buildApp(
           new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression, () =>
             clock().getTime(),
           ),
-          adultJourney,
+          adultTools,
         ),
         commitUpload: new CommitCreationUploadService(adultCreations, clock),
         getDownload: new GetCreationDownloadService(adultCreations),
@@ -1529,7 +1519,6 @@ export function buildApp(
         clock,
         kidsJourneyQuery,
         kidsJourneyProfiles,
-        adultJourney,
       ),
       ranking,
       analytics: new GetCourseAnalyticsService(new InMemoryAnalyticsRepository(courses, progress)),
@@ -1659,6 +1648,7 @@ export function buildApp(
     kidsJourneySnapshots,
     kidsJourneyProfiles,
     kidsJourneyQuery,
+    adultTools,
     adultJourney,
     adultJourneyRepository,
     adultProfile,

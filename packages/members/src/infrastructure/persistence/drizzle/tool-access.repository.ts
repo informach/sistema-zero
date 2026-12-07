@@ -1,6 +1,5 @@
 import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
 import {
-  bandTools,
   CREATOR_CAPABILITIES,
   type CreatorCapability,
   isCreatorCapability,
@@ -15,16 +14,24 @@ import type {
 import type { Database } from './db'
 import { learnerBandSnapshots } from './learner-band.schema'
 import {
+  adultJourneyGrants,
   ageBandToolPolicy,
   learnerLegacyJourneyCapabilities,
   learnerRetainedCapabilities,
 } from './schema'
 
-/** Trilhas por faixa (T8): a política das faixas e o que cada criança já tem. */
+/**
+ * Trilhas por faixa (T8): a política das faixas e o que cada pessoa já tem. `beforeSql` rearma o
+ * orçamento de quem lê dentro de uma transação, imediatamente antes de cada consulta.
+ */
 export class DrizzleToolAccessRepository implements ToolPolicyRepository, LearnerToolsRepository {
-  constructor(private readonly db: Pick<Database, 'select' | 'insert' | 'execute'>) {}
+  constructor(
+    private readonly db: Pick<Database, 'select' | 'insert' | 'execute'>,
+    private readonly beforeSql: () => Promise<void> = async () => {},
+  ) {}
 
   async policy(): Promise<Map<AgeBand, CreatorCapability[]>> {
+    await this.beforeSql()
     const rows = await this.db.select().from(ageBandToolPolicy)
     return new Map(rows.map((row) => [row.band, row.capabilities.filter(isCreatorCapability)]))
   }
@@ -38,6 +45,7 @@ export class DrizzleToolAccessRepository implements ToolPolicyRepository, Learne
   }
 
   async retained(profileId: string): Promise<CreatorCapability[]> {
+    await this.beforeSql()
     const rows = await this.db
       .select({ capability: learnerRetainedCapabilities.capability })
       .from(learnerRetainedCapabilities)
@@ -66,37 +74,56 @@ export class DrizzleToolAccessRepository implements ToolPolicyRepository, Learne
 
   /** O que a Jornada tinha dado, congelado na migração 0295 (nunca o `kids_journey_earned` vivo). */
   async legacyJourney(profileId: string): Promise<CreatorCapability[]> {
+    await this.beforeSql()
     const rows = await this.db
       .select({ capability: learnerLegacyJourneyCapabilities.capability })
       .from(learnerLegacyJourneyCapabilities)
       .where(eq(learnerLegacyJourneyCapabilities.profileId, profileId))
     return rows.map((row) => row.capability).filter(isCreatorCapability)
   }
+
+  /** Lote FA: o que a Jornada adulta deu à conta (só leitura: nada grava mais nesta tabela). */
+  async adultGranted(userId: string): Promise<CreatorCapability[]> {
+    await this.beforeSql()
+    const rows = await this.db
+      .select({ capability: adultJourneyGrants.capability })
+      .from(adultJourneyGrants)
+      .where(eq(adultJourneyGrants.userId, userId))
+    return rows.map((row) => row.capability).filter(isCreatorCapability)
+  }
 }
 
 /**
  * Trilhas por faixa (T8): as ferramentas de quem aprende lidas dentro de uma transação, sem chamar o
- * Auth nem as escolas: a faixa é a do retrato guardado (`learner_band_snapshots`). Para as leituras
- * que não podem sair do banco no meio da transação (as missões). A equipe tem todas.
+ * Auth nem as escolas: a faixa da criança é a do retrato guardado (`learner_band_snapshots`). Para
+ * as leituras que não podem sair do banco no meio da transação (as missões e a reserva da ferramenta
+ * livre). A mesma regra do `ToolAccessService` (`learnerToolsView`): o adulto é Realizador ∪ o que
+ * a Jornada adulta já tinha dado (lote FA). A equipe tem todas.
  */
 export async function learnerToolCapabilitiesOn(
   db: Pick<Database, 'select' | 'insert' | 'execute'>,
   identity: LearningStorageIdentity,
   privileged: boolean,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<readonly CreatorCapability[]> {
   // A equipe vê tudo, sem passar pela política editável do Realizador.
   if (privileged) return CREATOR_CAPABILITIES
-  const repository = new DrizzleToolAccessRepository(db)
+  const repository = new DrizzleToolAccessRepository(db, beforeSql)
   const policy = await repository.policy()
-  if (identity.kind === 'adult_account') return bandTools(policy, ADULT_AGE_BAND)
+  if (identity.kind === 'adult_account')
+    return learnerToolsView({
+      band: ADULT_AGE_BAND,
+      policy,
+      retained: [],
+      legacyJourney: await repository.adultGranted(identity.accountId),
+    }).capabilities
+  await beforeSql()
   const [snapshot] = await db
     .select({ band: learnerBandSnapshots.band })
     .from(learnerBandSnapshots)
     .where(eq(learnerBandSnapshots.profileId, identity.profileId))
-  const [retained, legacyJourney] = await Promise.all([
-    repository.retained(identity.profileId),
-    repository.legacyJourney(identity.profileId),
-  ])
+  const retained = await repository.retained(identity.profileId)
+  const legacyJourney = await repository.legacyJourney(identity.profileId)
   return learnerToolsView({ band: snapshot?.band ?? null, policy, retained, legacyJourney })
     .capabilities
 }

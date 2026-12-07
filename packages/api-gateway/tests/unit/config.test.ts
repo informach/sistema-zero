@@ -162,19 +162,15 @@ describe('loadGatewayConfig', () => {
       expect(registry.resolve('PUT', path!, 'v1')).toBeUndefined()
     }
   })
-  test('jornada adulta tem leitura autenticada e configuração restrita à equipe', () => {
+  test('lote FA: a Jornada adulta saiu da borda (leitura e configuração)', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
     )
-    expect(registry.resolve('GET', '/members/journey/adult', 'v1')?.route).toMatchObject({
-      auth: { strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-    })
+    expect(registry.resolve('GET', '/members/journey/adult', 'v1')).toBeUndefined()
     for (const method of ['GET', 'PUT'])
-      expect(registry.resolve(method, '/members/admin/journey/adult', 'v1')?.route).toMatchObject({
-        auth: { strategies: ['jwt'] },
-        authorize: { statuses: ['active'], roles: ['superadmin', 'admin', 'staff'] },
-      })
+      expect(registry.resolve(method, '/members/admin/journey/adult', 'v1')).toBeUndefined()
+    // O estado de criador adulto é S2S (Hub → members), nunca exposto na borda.
+    expect(registry.resolve('GET', '/members/internal/adult-creator-state', 'v1')).toBeUndefined()
   })
   test('live execution resolves its exact authenticated bounded route before generic room actions', () => {
     const registry = new RouteRegistry(

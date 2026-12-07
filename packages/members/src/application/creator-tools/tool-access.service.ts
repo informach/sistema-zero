@@ -32,7 +32,8 @@ const STAFF_TOOLS: LearnerToolsView = Object.freeze({
 /**
  * Trilhas por faixa (T8): as ferramentas de cada pessoa. Criança: a política da faixa efetiva ∪ o que
  * alguma faixa já liberou ∪ o que a Jornada concedeu (`learnerToolsView` do core); o que a faixa de
- * agora libera fica guardado. Adulto: a política do Realizador. Substitui a Jornada como fonte das
+ * agora libera fica guardado. Adulto (lote FA): a política do Realizador ∪ o que a Jornada adulta
+ * tinha dado à conta (`adult_journey_grants`, nunca retirado). Substitui a Jornada como fonte das
  * capacidades.
  */
 export class ToolAccessService {
@@ -75,13 +76,12 @@ export class ToolAccessService {
     return view
   }
 
-  async ofAdult(): Promise<LearnerToolsView> {
-    return learnerToolsView({
-      band: ADULT_AGE_BAND,
-      policy: await this.deps.policy.policy(),
-      retained: [],
-      legacyJourney: [],
-    })
+  async ofAdult(userId: string): Promise<LearnerToolsView> {
+    const [policy, granted] = await Promise.all([
+      this.deps.policy.policy(),
+      this.deps.learners.adultGranted(userId.toLowerCase()),
+    ])
+    return learnerToolsView({ band: ADULT_AGE_BAND, policy, retained: [], legacyJourney: granted })
   }
 
   /**
@@ -100,17 +100,22 @@ export class ToolAccessService {
   ): Promise<LearnerToolsView> {
     if (staff) return Promise.resolve(this.ofStaff())
     return identity.kind === 'adult_account'
-      ? this.ofAdult()
+      ? this.ofAdult(identity.accountId)
       : this.ofProfileInBand(identity.profileId, band)
   }
 
   /** As capacidades de agora de quem aprende (para as conferências do servidor). */
   async capabilitiesOf(
-    learner: { kind: 'kids'; profileId: string } | { kind: 'adult' } | { kind: 'staff' },
+    learner:
+      | { kind: 'kids'; profileId: string }
+      | { kind: 'adult'; userId: string }
+      | { kind: 'staff' },
   ): Promise<readonly CreatorCapability[]> {
     if (learner.kind === 'staff') return this.ofStaff().capabilities
     return (
-      learner.kind === 'adult' ? await this.ofAdult() : await this.ofProfile(learner.profileId)
+      learner.kind === 'adult'
+        ? await this.ofAdult(learner.userId)
+        : await this.ofProfile(learner.profileId)
     ).capabilities
   }
 
