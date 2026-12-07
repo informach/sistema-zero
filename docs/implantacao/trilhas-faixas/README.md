@@ -125,4 +125,9 @@ fast-forward, sem push.
   `course_socio_skills` e as colunas de faixa no curso; rotas de admin e a leitura das faixas.
 - **Decisão:** a frase padrão de cada faixa entrou no core (a proposta só mostrava a do Explorador);
   a equipe edita no admin. A faixa da atividade é lida da revisão vigente, sem coluna copiada.
+- Revisão: a sincronização de cursos (cópia para o adulto e promoção entre ambientes) não leva as
+  marcações e não reprova mais por elas; área em uso não estreita nem arquiva; faixa do curso não
+  quebra quem o usa como apoio; apoio só gravado, do mesmo app e para a criança; curso para pais não é
+  "todas as idades"; aulas arquivadas e rascunhos fora da posição e da BNCC; faixa campo por campo,
+  com volta ao padrão. Provas SQL: 3 da autoria e 22 da sincronização num Postgres descartável.
 

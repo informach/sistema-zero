@@ -20,7 +20,22 @@
   leitura `GET /members/age-bands` (qualquer conta ativa, também a criança). Borda:
   `api-gateway/src/infrastructure/config/band-authoring-routes.ts`.
 - **BNCC efetiva** do curso = a do curso todo + a das aulas que ainda não apareceram
-  (`effectiveCourseBncc`); a posição da aula conta TODAS as aulas do curso (módulo, aula, id).
+  (`effectiveCourseBncc`); a posição da aula conta as aulas que o aluno vê (publicadas, fora do
+  arquivo, em módulo fora do arquivo), na ordem módulo, aula, id.
+- **Regras que valem depois** (revisão): área com cursos fora da nova cobertura não estreita nem
+  arquiva (409 com a contagem); o curso não muda de faixa se quem o usa como apoio ficaria sem apoio
+  de faixa anterior (409); o apoio é gravado, do mesmo app e para a criança; curso para pais não é
+  "todas as idades"; a área arquivada que o curso já tinha continua (a equipe mexe no resto). Faixa:
+  cada campo muda numa gravação só (`patchBandOverride`, upsert por campo), `null` volta ao padrão;
+  faixa desconhecida na URL = 404. Curso ou área apagados entre a conferência e a gravação = 400.
+- **Sincronização e clone:** as marcações NÃO viajam (`withoutDistribution` em `course-sync.ts`, como
+  a origem e o destino): a área e o apoio podem nem existir no destino, e a cópia nasce sem faixa. O
+  clone do admin também não copia. ⚠️ A prova `tests/db/course-audience-sync.test.ts` roda o migrador
+  oficial numa transação só, que tropeça num enum antigo (55P04) num banco novo: prepare o banco com
+  as migrations uma a uma (como `access-rights-database.ts`) antes de rodá-la.
+- **Ainda não conferido:** a área da ficha da atividade (slug válido, mas não se existe ou cobre a
+  faixa) fica para a autoria da atividade no admin (lote U4); os códigos da BNCC do curso não são
+  conferidos contra a faixa (de propósito: um curso pode trabalhar habilidade de outro ano).
 - **Atividade:** a ficha (`core/src/activity-library/record.ts`) ganhou `ageBand`, `learningArea`
   (slug) e `socioSkills`, opcionais (revisões antigas seguem válidas). Sem coluna à parte em
   `activities`: a faixa é lida da revisão vigente (imutável), sem cópia para manter em dia.
