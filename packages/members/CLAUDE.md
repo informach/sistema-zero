@@ -776,6 +776,20 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
     - `journey_executions` e `activity_suggestions`.
   - **Recibo:** fica em `learner_removal_peer_receipts` (migration 0287), com as contagens `deleted`,
     `queued` e `retained`.
+  - **Em etapas retomáveis (07/12/2026, migration 0295):** `STAGES` divide o trabalho em sete
+    etapas, na ordem de antes: cerca + criações, tentativas, fatos de lição e gamificação, oficinas,
+    Pensa, o resto e, por último, o retido e os recados antigos.
+    - Cada etapa roda numa transação própria, com as travas tomadas de novo e a mesma janela do
+      propósito. A transação grava em `learner_removal_peer_progress` a próxima etapa e as contagens
+      somadas.
+    - A chamada faz quantas etapas couberem. Quando a janela acaba, o que já foi confirmado fica, e
+      o Auth chama de novo e continua da etapa seguinte, sem contar duas vezes.
+    - A última etapa grava o recibo e apaga o andamento. O hash de outro pedido, ou outro perfil na
+      mesma operação, dá conflito, tanto no andamento quanto no recibo.
+    - A cerca só confirma junto com as criações, na etapa 0. A pendência das criações desfaz as
+      duas, como antes. O perfil legado ambíguo vai direto ao recibo, sem etapa.
+    - Uma etapa sozinha maior que a janela ainda não termina. Se aparecer, o passo é dividir a
+      etapa ou apagar em lotes por tabela.
 - **Oficinas ao vivo (política `members-learner-v2`):** `purgeLiveLearner` (`live-purge.ts`) é o
   mesmo apagamento da conta (`purgeLiveAccount`), só com o perfil e sem a conta, para não levar os
   irmãos. Apaga a vaga, os acessos, os projetos da sala e as revisões, o progresso, as tentativas,
@@ -859,10 +873,18 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
   - F2b: a exclusão da criança (par Members, política `members-learner-v4`) já apaga as tentativas
     e põe os endereços v2 na fila (`retireOwner`). Adulto não tem tentativa (a atividade é só da
     criança, na sessão de estudo: `CurrentActivityLearner`).
-  - F2c: limpeza dos objetos v1 (`activity-attempts/<dono>/...`), que a fila não cobre: o CHECK
-    `attempt_object_key_ck` só aceita o endereço v2. Os v1 das revisões de uma criança excluída
-    ficam no R2. Precisa de migration (fila própria ou CHECK mais largo), depois da numeração do
-    V1 da Escola (members 0291).
+- **F2c (07/12/2026, migration 0294):** os arquivos v1 (`activity-attempts/<dono>/<etapa>/<sha>.json`,
+  de antes da licença) das revisões de uma criança excluída também vão para a fila.
+  - `retireLegacyRevisions(tx, dono)` roda no par da exclusão ANTES de as revisões saírem (tentativas
+    e dupla órfã): uma linha por endereço v1 distinto, já `committed_at` e `retire_reason
+    'removal'`, com o `writer_profile_id` da revisão; o endereço que já está na tabela não entra de
+    novo. O recibo conta em `queued.activity_attempt_legacy_objects`.
+  - O CHECK `attempt_object_key_ck` aceita o v2 ou o v1 do mesmo dono, etapa e conteúdo, este só
+    retirado e confirmado (nunca uma licença emitida).
+  - Core: o trabalho da fila usa `AttemptObjectRetirementPermitSchema` (v2 ou v1, o `permitId` do
+    v1 é o id da linha); o commit segue com `AttemptObjectPermitSchema`, só v2.
+  - Fica de fora: um v1 gravado antes da F2 que nunca virou revisão (não há registro dele); sai só
+    listando o bucket.
 
 ## Projeto de casa na oficina (proposta Família, Etapa 4, item 10, 06/12/2026)
 

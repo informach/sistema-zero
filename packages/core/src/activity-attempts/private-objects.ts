@@ -19,21 +19,45 @@ export const ATTEMPT_OBJECT_PURPOSE = 'activity_attempt_object_retirement_v1'
 export const ATTEMPT_OBJECT_ABANDON_MS = 60 * 60 * 1000
 const uuid = IdentityUuidSchema
 
-export const AttemptObjectPermitSchema = z
-  .strictObject({
-    permitId: uuid,
-    ownerKind: z.enum(['attempt', 'shared']),
-    ownerId: uuid,
-    writerProfileId: uuid,
-    stepId: uuid,
-    sha256: Sha256Schema,
-    storageKey: z.string().max(300),
-  })
-  .superRefine((value, ctx) => {
-    if (value.storageKey !== attemptObjectKey(value))
-      ctx.addIssue({ code: 'custom', message: 'Chave fora da licença.' })
-  })
+const PermitFieldsSchema = z.strictObject({
+  permitId: uuid,
+  ownerKind: z.enum(['attempt', 'shared']),
+  ownerId: uuid,
+  writerProfileId: uuid,
+  stepId: uuid,
+  sha256: Sha256Schema,
+  storageKey: z.string().max(300),
+})
+
+/** A licença do commit: só o endereço v2, com o id da licença dentro da chave. */
+export const AttemptObjectPermitSchema = PermitFieldsSchema.superRefine((value, ctx) => {
+  if (value.storageKey !== attemptObjectKey(value))
+    ctx.addIssue({ code: 'custom', message: 'Chave fora da licença.' })
+})
 export type AttemptObjectPermit = z.infer<typeof AttemptObjectPermitSchema>
+
+/**
+ * O endereço v1, de antes da F2 (o mesmo de `attemptProjectKey`): dono, etapa e conteúdo, sem
+ * licença. Só volta à fila na retirada (F2c), nunca num commit.
+ */
+export function attemptObjectLegacyKey(value: { ownerId: string; stepId: string; sha256: string }) {
+  for (const id of [value.ownerId, value.stepId]) uuid.parse(id)
+  Sha256Schema.parse(value.sha256)
+  return `activity-attempts/${value.ownerId}/${value.stepId}/${value.sha256}.json`
+}
+
+/**
+ * A licença de um trabalho da fila de retirada: o endereço v2 ou o v1 do mesmo dono, etapa e
+ * conteúdo (F2c: o arquivo antigo de uma revisão apagada com a criança). O `permitId` do v1 é o
+ * id da linha da fila, que não aparece na chave.
+ */
+export const AttemptObjectRetirementPermitSchema = PermitFieldsSchema.superRefine((value, ctx) => {
+  if (
+    value.storageKey !== attemptObjectKey(value) &&
+    value.storageKey !== attemptObjectLegacyKey(value)
+  )
+    ctx.addIssue({ code: 'custom', message: 'Chave fora da licença.' })
+})
 
 /** O endereço v2: o dono, a licença, a etapa e o conteúdo. */
 export function attemptObjectKey(value: {
@@ -52,7 +76,7 @@ export const AttemptObjectJobSchema = z
     purpose: z.literal(ATTEMPT_OBJECT_PURPOSE),
     reason: z.enum(['abandoned', 'removal']),
     intentHash: Sha256Schema,
-    permit: AttemptObjectPermitSchema,
+    permit: AttemptObjectRetirementPermitSchema,
     lease: z.strictObject({
       attempt: z.number().int().min(1),
       token: uuid,

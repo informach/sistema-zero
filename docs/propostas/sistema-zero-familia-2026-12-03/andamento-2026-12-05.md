@@ -306,7 +306,7 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - A página de Cursos do Kids ganhou a prateleira "Trilhas" e a página `/cursos/trilhas/<id>`, com a
   mesma régua do Aprender do Família (cursos casados pelo id, trilha vazia some).
 
-## Fase 2, 2.4: P1-11 F2 (F2a feita em 06/12/2026; F2b e F2c pendentes)
+## Fase 2, 2.4: P1-11 F2 (F2a feita em 06/12/2026; F2b na exclusão da criança; F2c em 07/12/2026)
 
 - **F2a:** licença por arquivo no pedido da chave, commit só com a licença, varredura dos envios
   abandonados e fila de retirada com lápide pelo cron. Ver `packages/members/CLAUDE.md`. Usa a
@@ -314,7 +314,8 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **F2b (pendente):** a remoção de conta ou perfil não apaga as tentativas da criança, nem no SQL nem
   no R2. Hoje NENHUM fluxo apaga `activity_attempts`. Precisa de desenho junto com a remoção
   canônica do perfil.
-- **F2c (pendente):** limpeza dos objetos v1 (`activity-attempts/<dono>/<etapa>/<sha>.json`).
+- **F2c (feita em 07/12/2026, members 0294):** os objetos v1 (`activity-attempts/<dono>/<etapa>/<sha>.json`)
+  das revisões da criança excluída entram na fila de retirada. Ver `packages/members/CLAUDE.md`.
 
 ### Registro anterior
 
