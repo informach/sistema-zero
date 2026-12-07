@@ -2,13 +2,15 @@
 
 > **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
 
+> **Revisão de 07/12/2026, sem desktop:** não há programa instalado nem binário assinado. O "Baixar fonte" do Python leva um **pacote local** e nunca fala com o servidor da plataforma, que existe só para jogar dentro dela. O pacote tem um servidor pequeno em Python puro (asyncio e biblioteca padrão, sem Flask), a biblioteca do jogo com os mesmos comandos `mp.*` e o mesmo kernel `.wasm` da plataforma, rodando pelo pacote pip `wasmtime`. Até quatro pessoas jogam na mesma rede de casa, pelo endereço mostrado na tela. Não há conta, código de pareamento nem certificado. Essa decisão substitui o broker desktop da MP-49 e a assinatura de binários da MP-53, e o lote entra no fim do plano, depois do online no navegador. Onde um trecho antigo falar em desktop, broker ou binário assinado, vale esta revisão.
+
 > **Para execução por agentes:** aplicar `executing-plans`; usar estes contratos em todas as tarefas, sem criar variantes locais. Marcar evidências no [plano principal](../2026-11-29-multiplayer-completo.md).
 
 **Objetivo:** fixar interfaces e decisões que tornam os subplanos executáveis.
 
 **Arquitetura:** Core define contratos puros; serviços implementam portas; o kernel é a única autoridade semântica da simulação compartilhada.
 
-**Tecnologias:** TypeScript/Zod, Drizzle/Postgres, Colyseus, Rust/WASM/Rapier, Wasmtime e SDK oficial JavaScript.
+**Tecnologias:** TypeScript/Zod, Drizzle/Postgres, Colyseus, Rust/WASM/Rapier, `wasmtime` do pip no pacote local e SDK oficial JavaScript.
 
 **Especificação:** [produto](../../../estudio-evolucao/multiplayer/README.md) e [plano completo](../2026-11-29-multiplayer-completo.md).
 
@@ -21,10 +23,10 @@ Aplicam-se todas as restrições do plano principal. Nomes novos neste documento
 | Tema | Decisão de implementação | Justificativa e prova exigida |
 | --- | --- | --- |
 | Salas | Colyseus dedicado no Railway, transporte Bun WebSockets, Postgres e Redis desde a homologação de duas réplicas. | MP-01 e MP-20 qualificam a combinação pelo gateway real. Não usar Workers de compilação como partidas. |
-| Simulação | Kernel Rust compilado em um WASM idêntico para servidor, browser e Wasmtime nativo. | MP-05/06 comprovam estado canônico igual por tick nas plataformas certificadas. |
+| Simulação | Kernel Rust compilado em um WASM idêntico para servidor, browser e o pacote local do "Baixar fonte" (pelo `wasmtime` do pip). | MP-05/06 comprovam estado canônico igual por tick nas plataformas certificadas. |
 | Física | Rapier 2D/3D com `enhanced-determinism`, serialização e compilação sem paralelismo, `simd8` ou relaxed SIMD. | Restrição nossa para reduzir variáveis de qualificação; não alegar que Rapier proíbe todo paralelismo. |
 | Código do aluno | Regras limitadas compiladas em IR, mais apresentação local. | Compilação rejeita semântica compartilhada não suportada com localização no bloco/código. |
-| Desktop | Broker com SDK JS oficial, binário assinado, mensagens stdio limitadas; previsão Python no mesmo WASM via Wasmtime. | Não manter fork informal de protocolo Colyseus ou API de rede genérica dentro do jogo. |
+| Baixar fonte (Python) | Pacote local: servidor em Python puro (asyncio e biblioteca padrão), biblioteca com os mesmos `mp.*` e o mesmo WASM pelo `wasmtime` do pip; até quatro pessoas na mesma rede de casa. | Sem programa instalado, conta, pareamento ou binário assinado; o pacote nunca fala com o servidor da plataforma, então não reimplementa o protocolo do Colyseus. |
 | Identidade | Auth e permissões contextuais da plataforma, inclusive participação gratuita patrocinada. | Não criar entitlement falso ou emprestar credencial do responsável. |
 | Durabilidade | Journal de comandos confirmáveis + checkpoint + geração de posse. | Estado de física sozinho não garante recuperação consistente de regras, RNG e efeitos. |
 
@@ -37,12 +39,11 @@ packages/core/src/multiplayer/                 tipos, schemas, limites, composi�
 packages/multiplayer-sim/                    kernel, ABI, bindings gerados e vetores canônicos
 packages/multiplayer-client/                 SDK host, transporte, previsão e ponte browser
 packages/multiplayer/                        serviço DDD, aplicação, portas, persistência e Colyseus
-packages/multiplayer-desktop/                broker nativo e empacotamento
-packages/multiplayer-python/                 pacote Python, ponte stdio e Wasmtime
+packages/multiplayer-python/                 pacote local do "Baixar fonte": servidor da sala, biblioteca mp.* e wasmtime
 packages/studio/src/official-extensions/multiplayer/  blocos, codecs, compilador e adaptadores
 ```
 
-Core não importa Colyseus, Rapier, React, Studio ou serviços. `multiplayer-sim` não importa UI nem rede. O serviço importa Core e simulação, nunca o pacote inteiro do Studio para executar código. O compilador roda na publicação e no Estúdio, por entrada de AST/IR estruturada, sem `eval`. O cliente browser e o broker usam o mesmo SDK host; Python não depende de API privada de transporte. Exportações de pacotes em `package.json` são explícitas: Core `/multiplayer`, sim `/abi` e `/bindings`, client `/host`, `/bridge` e `/prediction`.
+Core não importa Colyseus, Rapier, React, Studio ou serviços. `multiplayer-sim` não importa UI nem rede. O serviço importa Core e simulação, nunca o pacote inteiro do Studio para executar código. O compilador roda na publicação e no Estúdio, por entrada de AST/IR estruturada, sem `eval`. O cliente browser usa o SDK host; o pacote local Python tem protocolo próprio e pequeno, só na rede de casa, e não depende de API privada de transporte. Exportações de pacotes em `package.json` são explícitas: Core `/multiplayer`, sim `/abi` e `/bindings`, client `/host`, `/bridge` e `/prediction`.
 
 ## 3. Tipos canônicos
 
@@ -389,7 +390,7 @@ Legado sem prazo contratual claro recebe política de transição versionada: in
 | Multiplayer `room_events`, `reports` | estado/motivo/ator, correlação, minimização e trilha de moderação. |
 | Multiplayer `idempotency_keys`, `event_inbox`, `outbox` | chave+ator+operação unique; resposta estável; evento+versão. |
 | Multiplayer `upgrade_ticket_uses` | jti unique, sala, geração e expiração; consumo único pelo processo dono e coleta após expiração. |
-| Auth perfil/capacidades e desktop | purpose de participação separada, aprovações do responsável, sessão/dispositivo studio-play com escopo e revogação. |
+| Auth perfil/capacidades e dispositivo | purpose de participação separada, aprovações do responsável, sessão/dispositivo studio-play com escopo e revogação. |
 
 Não há foreign key entre bancos de serviços. IDs externos são validados na fronteira e mantidos por eventos/projeções. Transações que combinam slot/host/sala/idempotência usam ordem de locks fixa: perfil autor, perfil anfitrião, slot, sala, participante. Locks de exclusão de conta existentes em Members precedem os novos locks de perfil. Unicidade do banco é a garantia final; Redis é auxiliar.
 

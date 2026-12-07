@@ -27,7 +27,7 @@ Esta matriz não pode ser reduzida para encerrar trabalho parcial. Campos de sup
 | Valores compartilhados tipados e referências | MP-03/04/08/29/30/33 | Número, booleano, escolha fixa e referência de objeto/jogador, sem texto livre. |
 | Mínimo de jogadores, prontidão e entrada segura | MP-18/19/33/45 | Início negado abaixo do mínimo, host transferido e ingresso em fase segura. |
 | Ausência de quinto espectador | MP-17/18/45/57 | Supervisão por API, sem socket de jogo fora das quatro vagas. |
-| Python incluído no browser e desktop | MP-22, MP-30, MP-39 a MP-43, MP-49 | Interpreter, filas, hash do kernel e matriz nativa. |
+| Python incluído no browser e no pacote local do "Baixar fonte" | MP-22, MP-30, MP-39 a MP-43, MP-49 | Interpreter, filas, hash do kernel e quatro pessoas na rede de casa. |
 | Três salas por autor, somadas entre seus jogos | MP-09, MP-17, MP-24 | Vinte requests/hosts concorrentes em duas réplicas; só três slots. |
 | Quatro pessoas por sala | MP-17/18, MP-45/57 | Quinto recusado, host e vaga de reconexão incluídos. |
 | Outra pessoa pode hospedar e autor pode estar ausente | MP-17, MP-19, MP-45 | Sala criada por convidado; cota/direito do autor resolvidos por recibo. |
@@ -46,13 +46,13 @@ Esta matriz não pode ser reduzida para encerrar trabalho parcial. Campos de sup
 | Admin e acompanhamento de custo | MP-48, MP-54 | Listar/filtrar/encerrar/auditar, hora-sala e painel de capacidade. |
 | Conteúdo, Zappy e exemplos | MP-51/52 | 30 projetos de modalidade única e 3 híbridos, catálogo real e avaliações de segurança. |
 | Segurança e privacidade infantis | MP-15/19/21/46/55 | Sem rede livre/chat/PII, antiabuso, consentimento e purge distribuído. |
-| Operação profissional | MP-53 a MP-64 | Artefatos assinados, CI obrigatório, carga, rollback e suporte. |
+| Operação profissional | MP-53 a MP-64 | Artefatos verificáveis por hash, CI obrigatório, carga, rollback e suporte. |
 
 ## 2. Matriz dos dez motores
 
-Todas as células abaixo são **aceites a executar**. `C/T/A` significa cooperação, turnos e ação, sempre os três. Nativo Python tem cinco plataformas-alvo; browser usa a matriz de engines Playwright e amostra física do MP-57.
+Todas as células abaixo são **aceites a executar**. `C/T/A` significa cooperação, turnos e ação, sempre os três. O pacote local do Python é qualificado em Windows, macOS e Linux; browser usa a matriz de engines Playwright e amostra física do MP-57.
 
-| Motor | Blocos/Ponte/Código | Pro | Browser C/T/A | Web export C/T/A | Desktop nativo C/T/A | Tarefas |
+| Motor | Blocos/Ponte/Código | Pro | Browser C/T/A | Web export C/T/A | Pacote local C/T/A | Tarefas |
 | --- | --- | --- | --- | --- | --- | --- |
 | game-2d | Obrigatório | Obrigatório | [ ] | [ ] | Não é alvo Python | MP-34/44/50/57 |
 | game-2d-advanced | Obrigatório | Obrigatório | [ ] | [ ] | Não é alvo Python | MP-35/44/50/57 |
@@ -65,7 +65,7 @@ Todas as células abaixo são **aceites a executar**. `C/T/A` significa coopera�
 | python-raylib-2d | Obrigatório | Não existe modo Pro Python nesta proposta | [ ] | [ ] | [ ] × 5 alvos | MP-42/49/50/57 |
 | python-raylib-3d | Obrigatório | Não existe modo Pro Python nesta proposta | [ ] | [ ] | [ ] × 5 alvos | MP-43/49/50/57 |
 
-São trinta combinações motor/modalidade no browser, trinta no web export, quinze no Pro e setenta e cinco na matriz nativa. Combinações adicionais de browser/público/dispositivo/perfil de rede são selecionadas por risco, com negativos comuns em todos os contratos e amostras físicas; não declarar cobertura de todas as combinações físicas pela contagem de testes automatizados.
+São trinta combinações motor/modalidade no browser, trinta no web export, quinze no Pro e quinze no pacote local (cinco motores Python nos três modos). Combinações adicionais de browser/público/dispositivo/perfil de rede são selecionadas por risco, com negativos comuns em todos os contratos e amostras físicas; não declarar cobertura de todas as combinações físicas pela contagem de testes automatizados.
 
 Para cada combinação homologada, comprovar: propriedade e identidade, regra/placar, colisão quando aplicável, segredo de turno, quarto/quinto jogador, reconexão, descarte, fim de direito e revisão. Uma tartaruga sem física rígida não precisa de controlador de plataforma; precisa de entrada, regra e resultado corretos nos três modos adequados a esse motor.
 
@@ -123,11 +123,11 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-46 | Onboarding patrocinado | 15,19,45 | [ ] |
 | MP-47 | Painéis de supervisão | 14,25,26,45 | [ ] |
 | MP-48 | Admin e moderação | 19,24-27 | [ ] |
-| MP-49 | Desktop Python completo | 16,20,23,39-43 | [ ] |
+| MP-49 | Pacote local do "Baixar fonte" | 22,39-43 | [ ] |
 | MP-50 | Web export/Pro | 21,22,27,31,44,49 | [ ] |
 | MP-51 | Trinta exemplos | 34-44,49,50 | [ ] |
 | MP-52 | Zappy e ajuda | 29,30,51 | [ ] |
-| MP-53 | Artefatos assinados | 01,16,49,50 | [ ] |
+| MP-53 | Artefatos verificáveis | 01,49,50 | [ ] |
 | MP-54 | Métricas/capacidade/custo | 18,24,48 | [ ] |
 | MP-55 | Privacidade e abuso | 15,16,19,23,25 | [ ] |
 | MP-56 | Integração e modelos | 13,17,23,25-28 | [ ] |
@@ -153,7 +153,7 @@ A implementação de infraestrutura de teste começa nos MPs iniciais; MP-59 reg
 | Cancelamento tem semânticas distintas nos métodos inspecionados | Hospedagem terminar cedo ou sobreviver a revoke real. | MP-13, com mapeamento dos consumidores efetivos |
 | `isActiveAt` não considera todos os casos de começo futuro | Compra empilhada cobrir um intervalo vazio incorretamente. | MP-11 |
 | Famílias sem entitlement não podem criar perfil de criação | Convidado depender de compra fictícia. | MP-15 |
-| Desktop atual é restrito a Marketing/staff | Reutilização insegura ou acesso negado a crianças. | MP-16/49 |
+| Pacote local abre porta na rede de casa | Alguém de fora da casa entrar ou mandar dado malformado. | MP-49 |
 | Autorização Python existente não é política comum financeira | JS/Pro/fallback continuar executando após prazo. | MP-26 |
 | Runtime serve activeRevision | Sala antiga quebrar ou histórico ficar aberto a qualquer um. | MP-27 |
 | Reconexão do framework não prova recuperação de processo | Perda de jogada, ponto duplicado e duas salas donas. | MP-23/24 |
