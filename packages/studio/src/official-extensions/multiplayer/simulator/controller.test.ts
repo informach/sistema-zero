@@ -246,6 +246,28 @@ describe('sala local: pausa, reset e descarte', () => {
     }
   }, 30_000)
 
+  test('um movimento que chega com a sala pausada fica para o próximo tick, sem derrubar ninguém', async () => {
+    const room = await opened(SCENARIOS.cooperation2d.rules, [1, 2])
+    try {
+      await room.step(2)
+      const view = room.view(1)
+      const x = () =>
+        view.current().confirmed!.publicState.entities.find((entity) => entity.entityId === 1)!
+          .position[0]
+      room.pause()
+      const before = x()
+      // O "soltar a tecla" ou o último movimento ainda a caminho quando a pausa entra.
+      expect(() => view.sendInput({ action: 'move', values: [1, 0] })).not.toThrow()
+      await expectCode(() => room.step(), 'PAUSED')
+      expect(x()).toBe(before)
+      room.resume()
+      await room.step(3)
+      expect(x()).toBeGreaterThan(before)
+    } finally {
+      await room.dispose()
+    }
+  }, 30_000)
+
   test('reset com mensagens a caminho: nada da rodada anterior chega na nova', async () => {
     const room = await opened(SCENARIOS.cooperation2d.rules, [1, 2], slow(800))
     try {
