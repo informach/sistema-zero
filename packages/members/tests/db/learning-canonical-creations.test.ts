@@ -38,6 +38,7 @@ import {
   learningCreations,
   learningPintaCausalObjects,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { useCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import {
@@ -56,6 +57,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
     new DrizzleCanonicalLearningCreationsRepository(db(), readClock)
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
+    // Virada, lote V5: o gravador canônico da família e do adulto só grava com a fonte virada; a
+    // semente V1 grava com a fonte em `legacy` (o gatilho 0219).
+    await useCreationSourceMode(database.connection, 'canonical')
     await db()
       .insert(adultJourneyPolicy)
       .values({
@@ -166,6 +170,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
     const f = await fixture(),
       legacy = new DrizzleCreationsRepository(db(), 'kids'),
       input = palette()
+    await useCreationSourceMode(database.connection, 'legacy')
     const old = await legacy.reserveUpload({
       ...input,
       userId: f.creator,
@@ -187,6 +192,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
         paletteProof: { accountId: f.creator, ticket: old.paletteTicket, sha256: 'a'.repeat(64) },
       }),
     ).toMatchObject({ ok: true })
+    await useCreationSourceMode(database.connection, 'canonical')
     const oldRows = await db().select().from(creations).where(eq(creations.userId, f.creator)),
       oldFloors = await db()
         .select()
@@ -264,6 +270,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
     const f = await fixture(),
       input = command(),
       legacy = new DrizzleCreationsRepository(db(), 'kids')
+    await useCreationSourceMode(database.connection, 'legacy')
     expect(
       await legacy.reserveUpload({
         ...input,
@@ -272,6 +279,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
         now: clock(),
       }),
     ).toMatchObject({ ok: true })
+    await useCreationSourceMode(database.connection, 'canonical')
     await db().insert(accountDeletionFences).values({ accountId: f.creator, createdAt: clock() })
     expect(await native().get(f.child, { tool: input.tool, itemId: input.itemId })).toBeNull()
     expect(await native().reserve(f.child, input)).toMatchObject({ ok: true })
@@ -474,6 +482,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
   test('a mesma primitiva de época mantém bigint e não incrementa o piso de outro sujeito ou da fonte', async () => {
     const f = await fixture(),
       oldActor = { userId: f.creator, accountId: f.creator, audience: 'kids' as const }
+    // A primitiva grava direto (sem a régua dos transportes): o V1 só com a fonte em `legacy`.
+    await useCreationSourceMode(database.connection, 'legacy')
     expect(await bumpPintaEpoch(db(), oldActor, true, 6)).toBe(1n)
     const advance = (context: LearningCreationContext) =>
       withLearningStorageWrite(db(), context.storage, clock, async (tx, identity, _at, budget) => {
@@ -501,5 +511,6 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
       .where(eq(learningCreationInventoryFloors.userId, f.creator))
     expect(canonical.find((row) => row.subjectKind === 'learner_profile')?.graphEpoch).toBe(2n)
     expect(canonical.find((row) => row.subjectKind === 'adult_account')?.graphEpoch).toBe(1n)
+    await useCreationSourceMode(database.connection, 'canonical')
   })
 })

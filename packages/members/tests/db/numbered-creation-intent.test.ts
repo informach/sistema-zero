@@ -12,6 +12,7 @@ import {
   learningCreations,
   learningMoldaObjects,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { simulateCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import {
@@ -35,6 +36,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('intenção numerada canônica aceita'
   const db = () => database.connection.db
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
+    // Virada, lote V5: o gravador canônico da família e do adulto só grava com a fonte virada.
+    await simulateCanonicalCreationSource(database.connection)
   }, 60_000)
   afterAll(async () => {
     await database?.close()

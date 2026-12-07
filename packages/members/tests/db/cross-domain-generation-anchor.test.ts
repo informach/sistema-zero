@@ -32,6 +32,7 @@ import {
   gamificationProfiles,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
+import { useCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 import { numberedAcceptanceFixture } from '../support/numbered-creation-intent-fixture'
@@ -201,6 +202,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
     })
     test('sujeitos limpos ganham somente sua própria âncora; perfil/adulto UUID igual não compartilham XP ou carteira', async () => {
+      // Virada, lote V5: o gravador canônico da família e do adulto só grava com a fonte virada.
+      await useCreationSourceMode(database.connection, 'canonical')
       const db = database.connection.db,
         id = randomUUID(),
         creator = randomUUID(),
@@ -317,6 +320,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           LearningCreationContext.capture(source(), clock),
         ),
       ).toMatchObject({ balance: 0 })
+      await useCreationSourceMode(database.connection, 'legacy')
     })
     test('V2 recusa ledger de moedas órfão sem222; não cria registry/âncora nem apaga evidência', async () => {
       const db = database.connection.db,

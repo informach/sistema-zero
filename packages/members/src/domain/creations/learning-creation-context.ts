@@ -18,6 +18,7 @@ export class LearningCreationContext {
   #closed = false
   #restrictions: (() => number)[] = []
   #priorAdmission = false
+  #canonicalSource = false
   private constructor(
     source: CurrentLearningActorContext | SchoolLearningContext,
     clock: () => Date,
@@ -85,6 +86,20 @@ export class LearningCreationContext {
   }
   get requiresPriorAdmission() {
     return this.#priorAdmission
+  }
+  /**
+   * Virada, lote V5: este contexto veio de um transporte canônico de um sujeito da família ou
+   * adulto. Os gravadores e leitores canônicos da aula só o atendem com a fonte global em
+   * `canonical` (`assertCanonicalCreationSource`): `legacy` pede para reabrir pelo V1 (409) e
+   * `frozen` é a pausa (503). Sem a marca, as regras de sempre (o crachá, a casa da escola). Só
+   * estreita; não há como desligar.
+   */
+  requireCanonicalSource() {
+    this.assertCurrent()
+    this.#canonicalSource = true
+  }
+  get requiresCanonicalSource() {
+    return this.#canonicalSource
   }
   get identity() {
     return this.#source.identity

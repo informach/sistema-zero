@@ -136,6 +136,7 @@ import {
   trackLessonCreationTicket,
 } from './lesson-creation-objects'
 import {
+  assertCanonicalCreationRead,
   assertCanonicalCreationWrite,
   assertCurrentOwnedLessonCurriculum,
   assertLessonCreationSource,
@@ -774,6 +775,10 @@ class CreationSqlStore implements CreationsRepository {
               scope.qualified.identity.creatorAccountSnapshotId === null))
         )
           await assertLessonCreationSource(tx, budget, false, scope.qualified)
+        // Virada, lote V5 (Bloqueio A fechado): a leitura do store canônico livre da família e do
+        // adulto só com a fonte em `canonical` (o institucional fica na regra acima).
+        else if (scope.canonical)
+          await assertCanonicalCreationRead(tx, () => budget(), scope.qualified)
         if (scope.qualified)
           await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
         await budget()
@@ -831,8 +836,8 @@ class CreationSqlStore implements CreationsRepository {
           scope.qualified.identity.creatorAccountSnapshotId === null
         )
           await assertLessonCreationSource(tx, budget, true, scope.qualified)
-        // Virada, lote V1 (Bloqueio A): a família e o adulto não gravam no canônico com a fonte
-        // global em `frozen` (o institucional fica na regra acima; `legacy` volta com a V5).
+        // Virada, lotes V1 e V5 (Bloqueio A): a família e o adulto só gravam no canônico com a
+        // fonte global em `canonical` (o institucional fica na regra acima).
         else if (scope.canonical)
           await assertCanonicalCreationWrite(tx, () => budget(), scope.qualified)
         await budget()
