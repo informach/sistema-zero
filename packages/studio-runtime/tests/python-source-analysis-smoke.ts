@@ -102,7 +102,7 @@ for (const scenario of [
         [
           'namespace_probe.py',
           encoder.encode(
-            'import helpers as model\nfrom .helpers import work as act\nfrom . import nested\nfrom helpers import *\ncopy=model.work\n__all__=["copy","act"]\nraise RuntimeError("namespace-source-must-not-execute")\n',
+            'import helpers as model\nfrom .helpers import work as act\nfrom . import nested\nfrom helpers import *\nimport sys as runtime_state\ncopy=model.work\n__all__=["copy","act"]\nraise RuntimeError("namespace-source-must-not-execute")\n',
           ),
         ],
         [
@@ -394,11 +394,12 @@ for (const scenario of [
       .bindings
     assert.deepEqual(facts.namespace!.all, ['copy', 'act'])
     assert.deepEqual(facts.namespace!.issues, [])
+    assert.deepEqual(facts.namespace!.reservedImports, [4])
     assert.deepEqual(
       facts
         .namespace!.events.filter((event) => event.kind === 'import')
         .map((event) => event.index),
-      [0, 1, 2, 3],
+      [0, 1, 2, 3, 4],
     )
     assert.deepEqual(
       facts.namespace!.events.find((event) => event.kind === 'alias'),

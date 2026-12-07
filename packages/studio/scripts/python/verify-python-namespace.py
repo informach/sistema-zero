@@ -123,6 +123,13 @@ class NamespaceEvidence(unittest.TestCase):
         self.assertEqual(len(facts["events"]), 700)
         self.assertEqual(len(graph["symbols"]), 700)
 
+    def test_public_name_limits_fail_at_native_boundary(self):
+        for source in ["__all__=["+repr("a"*257)+"]\n", "alias=module."+"a"*257+"\n"]:
+            with self.subTest(source=source):
+                result = json.loads(NAMESPACE["PythonLanguageService"](json.dumps(LIMITS)).request(json.dumps({"operation":"structure","path":"main.py","bytesBase64":base64.b64encode(source.encode("utf-8")).decode("ascii")})))
+                self.assertFalse(result["ok"], result)
+                self.assertIn("nome público", result["message"])
+
     def test_original_byte_decoding_and_nfkc(self):
         graph, facts = self.facts("# coding: latin-1\nação=False\ncópia=ação\n".encode("latin-1"))
         self.assertEqual(facts["events"][1]["source"], ["ação"])

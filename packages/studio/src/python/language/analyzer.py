@@ -782,6 +782,10 @@ class PythonBindingEvidence:
             if item["scope"] == self.root and scope != self.root:
                 unstable.add(item["id"])
         all_nodes, all_value = [], None
+        def public_name(value):
+            if len(value.encode("utf-16-le")) // 2 > self.limits["nameChars"]:
+                raise AnalysisLimitError("Um nome público Python excede o limite.")
+            return value
         def access(node):
             parts = []
             while isinstance(node, ast.Attribute):
@@ -796,6 +800,7 @@ class PythonBindingEvidence:
             result = [node.id, *reversed(parts)]
             if len(result) > self.limits["bindingDepth"]:
                 raise AnalysisLimitError("O caminho público Python excede o limite.")
+            for part in result: public_name(part)
             return result
         def public_ids(node):
             values = set()
@@ -887,7 +892,9 @@ class PythonBindingEvidence:
             declarations = [node for node in self.tree.body if isinstance(node, (ast.Assign, ast.AnnAssign)) and
                             any(isinstance(target, ast.Name) and target.id == "__all__" for target in (node.targets if isinstance(node, ast.Assign) else [node.target]))]
             if len(declarations) == 1 and len(all_nodes) == 1 and isinstance(declarations[0].value, (ast.List, ast.Tuple)) and all(isinstance(item, ast.Constant) and isinstance(item.value, str) and item.value.isidentifier() and item.value == unicodedata.normalize("NFKC", item.value) for item in declarations[0].value.elts):
-                all_value = list(dict.fromkeys(item.value for item in declarations[0].value.elts))
+                all_value = list(dict.fromkeys(public_name(item.value) for item in declarations[0].value.elts))
+                if len(all_value) > self.binding_limit:
+                    raise AnalysisLimitError("Há exportações públicas demais no módulo Python.")
             else: issues.add("dynamic-exports")
         if "dynamic-namespace" in self.issues: issues.add("dynamic-namespace")
         if len(events) > self.definition_limit * 2 or len(mutations) > self.binding_limit:
