@@ -1112,7 +1112,7 @@ describe('gateway.config.ts (configuração real)', () => {
       authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
     }
     const board = registry.resolve('GET', '/members/admin/gamification/band-scoreboard', 'v1')
-    const card = registry.resolve('GET', `/members/admin/learners/${profileId}/scorecard`, 'v1')
+    const card = registry.resolve('GET', `/members/admin/learner-scorecards/${profileId}`, 'v1')
     expect(board?.route).toMatchObject({
       ...expected,
       id: 'members-admin-gamification-band-scoreboard',
@@ -1126,7 +1126,7 @@ describe('gateway.config.ts (configuração real)', () => {
         registry.resolve(method, '/members/admin/gamification/band-scoreboard', 'v1'),
       ).toBeUndefined()
       expect(
-        registry.resolve(method, `/members/admin/learners/${profileId}/scorecard`, 'v1'),
+        registry.resolve(method, `/members/admin/learner-scorecards/${profileId}`, 'v1'),
       ).toBeUndefined()
     }
     // As leituras da ficha por sujeito (6 segmentos) continuam com as rotas delas.
