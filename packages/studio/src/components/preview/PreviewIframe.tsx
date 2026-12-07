@@ -1498,6 +1498,8 @@ export function PreviewIframe(): JSX.Element {
           ui.setState({ showAssets: true, assetsTab: 'models3d', libraryImportPending: 'molda' })
           return
         }
+        // Sem o editor de blocos aberto (modo Código), arrumar não grava nada no projeto.
+        if (!ui.getState().cenaStageEditorOpen) return
         // Arrumar o palco (a casa, o escolhido, a cena do começo) não roda o programa.
         cenaHoldRef.current = true
         ui.setState((state) => ({

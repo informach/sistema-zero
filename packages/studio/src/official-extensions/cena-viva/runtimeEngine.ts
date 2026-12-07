@@ -343,7 +343,7 @@ export const cenaEngineSource = `
   }
 
   function reset(keepProject) {
-    var stage = S.stage, project = S.project;
+    var stage = S.stage, project = S.project, lastDef = S.lastDef;
     S.generation += 1;
     clearTimers();
     stopAll();
@@ -351,7 +351,7 @@ export const cenaEngineSource = `
     var generation = S.generation;
     S = fresh(stage);
     S.generation = generation;
-    if (keepProject) S.project = project;
+    if (keepProject) { S.project = project; S.lastDef = lastDef; }
   }
 
   /** O programa inteiro: o palco e os programas de cada chapéu. Começa sozinho. */
@@ -363,7 +363,9 @@ export const cenaEngineSource = `
       reset(true);
       S.project = project;
     }
-    setup(def || {});
+    // Guardada para o Rodar de um código sem o runProject (escrito à mão no modo Código).
+    S.lastDef = def || {};
+    setup(S.lastDef);
     begin();
   };
   function api_runProject (fn) {
@@ -374,10 +376,14 @@ export const cenaEngineSource = `
   };
   /** Rodar de novo, do começo: as casas, as estrelas e a luz voltam ao início. */
   function api_restart () {
-    var project = S.project;
+    var project = S.project, lastDef = S.lastDef;
     reset(true);
-    if (!project) return;
-    try { project(); } catch (e) { warn('o projeto parou com um erro', e); }
+    if (project) {
+      try { project(); } catch (e) { warn('o projeto parou com um erro', e); }
+      return;
+    }
+    // Sem o runProject (código escrito à mão), roda de novo a última cena.
+    if (lastDef) api_cena(lastDef);
   };
   /** Parar: tudo fica onde está; nada mais acontece até rodar de novo. */
   function api_stop () {

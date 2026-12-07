@@ -90,6 +90,10 @@ describe('palco 2D da Cena Viva', () => {
 
   test('tocar na fileira faz os pedidos ao Estúdio', () => {
     boot()
+    // Com o jogo rodando, a fileira não troca o escolhido (arrumar é com o palco parado).
+    byLabel('gato')?.click()
+    expect(reports).toEqual([])
+    byLabel('Parar')?.click()
     byLabel('gato')?.click()
     byLabel('Trazer do Pinta')?.click()
     byLabel('cena noite')?.click()

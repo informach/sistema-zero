@@ -39,6 +39,8 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
       expect(isStudioAuthoringProject(projeto)).toBe(true)
       expect(projeto.installedExtensions.map((e) => e.id)).toEqual(['cena-viva'])
       expect(projeto.files['script.js']).toContain(`palco: "${curso.palco}"`)
+      // O ciclo de vida da extensão: sem ele, o Rodar do palco não roda o projeto de novo.
+      expect(projeto.files['script.js']).toContain('SZCenaViva.runProject(')
     }
     for (const objetivo of curso.objetivos)
       expect(paleta, objetivo.rule.blockType).toContain(objetivo.rule.blockType)

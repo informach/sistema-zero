@@ -428,6 +428,26 @@ describe('motor da Cena Viva', () => {
   })
 })
 
+describe('código sem o ciclo de vida (escrito à mão)', () => {
+  test('o Rodar roda de novo a última cena', () => {
+    new Function(cenaVivaRuntimeSource)()
+    const api = win.SZCenaViva as CenaApi
+    new Function(
+      'SZCenaViva',
+      compileStatements(
+        parseJS(scene(script('comecar', 'pronta:gato', '', 'eu.andar("direita", 2);'))),
+        0,
+      ),
+    )(api)
+    advance(5_000)
+    expect(where(api, 'pronta:gato')).toEqual([3, 2])
+    api.restart()
+    expect(where(api, 'pronta:gato')).toEqual([1, 2])
+    advance(5_000)
+    expect(where(api, 'pronta:gato')).toEqual([3, 2])
+  })
+})
+
 describe('o jogo das três estrelas (trilha da Faísca, item 7)', () => {
   test('a estrela pega pula adiante; o gato a alcança três vezes e comemora', () => {
     const api = boot(

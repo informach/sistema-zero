@@ -45,7 +45,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"pronta:gato\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"pronta:gato\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -126,7 +126,11 @@
                 "events": [],
                 "loops": []
               },
-              "extensions": []
+              "extensions": [
+                {
+                  "extensionId": "cena-viva"
+                }
+              ]
             },
             "blocksState": {
               "szCenaViva": {
@@ -274,7 +278,7 @@
           "files": {
             "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
             "style.css": "",
-            "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
           },
           "extraFiles": [],
           "assets": [],
@@ -321,7 +325,11 @@
               "events": [],
               "loops": []
             },
-            "extensions": []
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
           },
           "blocksState": {
             "szCenaViva": {
@@ -386,7 +394,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -433,7 +441,11 @@
                   "events": [],
                   "loops": []
                 },
-                "extensions": []
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
               },
               "blocksState": {
                 "szCenaViva": {
@@ -503,7 +515,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Meu jogo na mesa 3D</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"pronta:gato\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"3d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 0, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 1, linha: 1 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:gato\",\n        com: [],\n        fazer: function (eu) {\n          eu.andar(\"direita\", 4);\n        },\n      },\n      {\n        quando: \"encostar\",\n        quem: \"pronta:estrela\",\n        com: [\"pronta:gato\"],\n        fazer: function (eu) {\n          eu.estrela();\n          eu.andar(\"direita\", 2);\n        },\n      },\n      {\n        quando: \"juntar\",\n        quem: \"pronta:gato\",\n        com: [\"3\"],\n        fazer: function (eu) {\n          eu.cara(\"feliz\");\n          eu.fim();\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -584,7 +596,11 @@
                   "events": [],
                   "loops": []
                 },
-                "extensions": []
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
               },
               "blocksState": {
                 "szCenaViva": {

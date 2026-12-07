@@ -9,7 +9,7 @@
   "files": {
     "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Oi, Gato!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
     "style.css": "",
-    "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:praia\",\n    elenco: [\n      { quem: \"pronta:gato\", coluna: 1, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
   },
   "extraFiles": [],
   "assets": [],
@@ -38,7 +38,11 @@
       "events": [],
       "loops": []
     },
-    "extensions": []
+    "extensions": [
+      {
+        "extensionId": "cena-viva"
+      }
+    ]
   },
   "blocksState": {
     "szCenaViva": {

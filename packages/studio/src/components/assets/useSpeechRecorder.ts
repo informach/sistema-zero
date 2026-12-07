@@ -3,8 +3,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 /**
  * O gravador das falas da Cena Viva (C5): grava a voz pelo microfone do aparelho
  * (`MediaRecorder`) e devolve o som como `data:audio/...`, para entrar no projeto como um som.
- * Nada é transcrito nem sai do aparelho: é diferente do "falar em vez de escrever" do
- * member-shell, que manda a voz para virar texto e não guarda o áudio.
+ * A voz não é transcrita: fica no projeto como um som `fala-<n>` (e vai com ele para a nuvem, o
+ * export e quem acompanha o projeto). É diferente do "falar em vez de escrever" do member-shell,
+ * que manda a voz para virar texto e não guarda o áudio.
  */
 export type SpeechRecorderState =
   | { phase: 'idle' }

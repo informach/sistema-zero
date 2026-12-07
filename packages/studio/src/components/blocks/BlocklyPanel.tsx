@@ -13,6 +13,7 @@ import {
   buildIRFromWorkspace,
   ensureBlocklyInitialized,
   HTMLConnectionChecker,
+  isPaletteBlockAllowed,
   type PasteTargetHandlers,
   registerClassesFlyout,
   registerFunctionsFlyout,
@@ -568,10 +569,28 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // (refazê-la fecharia a gaveta aberta a cada bloco novo); os chapéus nascem com o escolhido.
   const cenaInstalled = installedIdsKey.split('\n').includes('cena-viva')
   const chosenActor = useMemo(() => chosenActorOf(blocksState), [blocksState])
+  // Os blocos que a aula e o curso liberam, pela mesma régua da paleta comum. Sem os blocos já
+  // usados no projeto (`currentBlockTypes`): com eles, a paleta se refaria a cada bloco novo.
+  const faiscaProfile = useMemo<LearningProfile>(
+    () => ({
+      level: learning.level,
+      revealed: learning.allowLevelReveal,
+      allowBlocks: learning.allowBlocks,
+      grantedBlockIds: learning.grantedBlockIds,
+      projectTools,
+      allowCategories: learning.allowCategories,
+    }),
+    [learning, projectTools],
+  )
   const faiscaPalette = useMemo(
     () =>
-      faiscaRef.current && cenaInstalled ? faiscaToolbox(chosenActor, { recordedSpeech }) : null,
-    [cenaInstalled, chosenActor, recordedSpeech],
+      faiscaRef.current && cenaInstalled
+        ? faiscaToolbox(chosenActor, {
+            recordedSpeech,
+            allowed: (type) => isPaletteBlockAllowed(type, faiscaProfile),
+          })
+        : null,
+    [cenaInstalled, chosenActor, recordedSpeech, faiscaProfile],
   )
   const regularToolbox = useMemo(() => {
     const ids = installedIdsKey === '' ? [] : installedIdsKey.split('\n')
@@ -978,6 +997,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // durante uma carga ou com a hidratação pendente), e a fila esvazia. Um pedido de outro projeto
   // é descartado, nunca aplicado aqui.
   const cenaStageRequests = useUIStore((s) => s.cenaStageRequests)
+  // Sem o editor de blocos (modo Código), o palco não arruma o projeto: nada fica na fila.
+  useEffect(() => {
+    if (!workspace) return
+    uiStoreApi.setState({ cenaStageEditorOpen: true })
+    return () => uiStoreApi.setState({ cenaStageEditorOpen: false, cenaStageRequests: [] })
+  }, [workspace, uiStoreApi])
   useEffect(() => {
     if (!workspace || cenaStageRequests.length === 0) return
     if (isApplyingStateRef.current || loadPendingRef.current) return

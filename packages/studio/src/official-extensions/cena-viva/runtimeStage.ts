@@ -210,6 +210,9 @@ export const cenaStageShellSource = `
     P.order.forEach(function (name) {
       var t = thumb(P.strip, thumbUrl(name), name.replace('pronta:', ''), name === P.escolhido);
       t.addEventListener('click', function () {
+        // Arrumar o palco é com ele parado: durante o jogo, a fileira não troca o escolhido (trocar
+        // grava no projeto e recarregaria a partida).
+        if (!P.parado || P.escolhido === name) return;
         P.escolhido = name;
         report({ acao: 'escolhido', quem: name });
         renderStrip();

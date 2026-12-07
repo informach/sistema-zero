@@ -26,10 +26,20 @@ const drawerClass = (id: CenaDrawer) => `sz-cv-gaveta--${id}`
  * A paleta da faixa Faísca. Os chapéus nascem com o personagem escolhido na fileira do palco
  * (`escolhido`), como a prancha mostra: "o escolhido é o que aparece nos Quando".
  */
+/** A paleta da Faísca: só gavetas (categorias) da Cena Viva. */
+export interface FaiscaToolbox extends ToolboxConfiguration {
+  kind: 'categoryToolbox'
+  contents: ToolboxCategory[]
+}
+
 export function faiscaToolbox(
   escolhido?: string,
-  options: { recordedSpeech?: boolean } = {},
-): ToolboxConfiguration {
+  options: {
+    recordedSpeech?: boolean
+    /** Os blocos que a aula e o curso liberam (sem a função, todos). */
+    allowed?: (type: string) => boolean
+  } = {},
+): FaiscaToolbox {
   const chosen = isCenaName(escolhido) ? escolhido : undefined
   const contents = cenaVivaToolboxCategory.contents.flatMap((item, index): ToolboxCategory[] => {
     if (item.kind !== 'category') return []
@@ -46,6 +56,7 @@ export function faiscaToolbox(
           if (entry.kind !== 'block') return []
           // Sem a autorização dos responsáveis não há gravador, e o "falar" não teria o que tocar.
           if (entry.type === 'sz_cv_falar' && !options.recordedSpeech) return []
+          if (options.allowed && !options.allowed(entry.type)) return []
           const block: ToolboxBlockEntry = { kind: 'block', type: entry.type }
           return [
             chosen && cenaEntryOfBlock(entry.type)?.hat
@@ -56,7 +67,8 @@ export function faiscaToolbox(
       },
     ]
   })
-  return { kind: 'categoryToolbox', contents }
+  // A gaveta sem nenhum bloco liberado nesta aula não aparece.
+  return { kind: 'categoryToolbox', contents: contents.filter((c) => c.contents.length > 0) }
 }
 
 /**

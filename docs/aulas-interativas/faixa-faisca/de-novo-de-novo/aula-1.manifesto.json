@@ -43,7 +43,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(\"sempre\", function () {\n            eu.andar(\"direita\", 1);\n            eu.esperar(1);\n            eu.andar(\"esquerda\", 1);\n            eu.esperar(1);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.nota(\"do\");\n            eu.nota(\"mi\");\n            eu.nota(\"sol\");\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+              "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(\"sempre\", function () {\n            eu.andar(\"direita\", 1);\n            eu.esperar(1);\n            eu.andar(\"esquerda\", 1);\n            eu.esperar(1);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.nota(\"do\");\n            eu.nota(\"mi\");\n            eu.nota(\"sol\");\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
             },
             "extraFiles": [],
             "assets": [],
@@ -141,7 +141,11 @@
                 "events": [],
                 "loops": []
               },
-              "extensions": []
+              "extensions": [
+                {
+                  "extensionId": "cena-viva"
+                }
+              ]
             },
             "blocksState": {
               "szCenaViva": {
@@ -317,7 +321,7 @@
           "files": {
             "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
             "style.css": "",
-            "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+            "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
           },
           "extraFiles": [],
           "assets": [],
@@ -351,7 +355,11 @@
               "events": [],
               "loops": []
             },
-            "extensions": []
+            "extensions": [
+              {
+                "extensionId": "cena-viva"
+              }
+            ]
           },
           "blocksState": {
             "szCenaViva": {
@@ -398,7 +406,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -432,7 +440,11 @@
                   "events": [],
                   "loops": []
                 },
-                "extensions": []
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
               },
               "blocksState": {
                 "szCenaViva": {
@@ -482,7 +494,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(\"sempre\", function () {\n            eu.andar(\"direita\", 1);\n            eu.esperar(1);\n            eu.andar(\"esquerda\", 1);\n            eu.esperar(1);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.nota(\"do\");\n            eu.nota(\"mi\");\n            eu.nota(\"sol\");\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+                "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(\"sempre\", function () {\n            eu.andar(\"direita\", 1);\n            eu.esperar(1);\n            eu.andar(\"esquerda\", 1);\n            eu.esperar(1);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.nota(\"do\");\n            eu.nota(\"mi\");\n            eu.nota(\"sol\");\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
               },
               "extraFiles": [],
               "assets": [],
@@ -580,7 +592,11 @@
                   "events": [],
                   "loops": []
                 },
-                "extensions": []
+                "extensions": [
+                  {
+                    "extensionId": "cena-viva"
+                  }
+                ]
               },
               "blocksState": {
                 "szCenaViva": {

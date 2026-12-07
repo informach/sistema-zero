@@ -388,6 +388,22 @@ function collectOfferedAreas(contents: readonly unknown[], into: Set<AreaKey>): 
   }
 }
 
+/**
+ * O bloco entra numa paleta com este perfil? A mesma régua da paleta comum: com a lista de blocos
+ * da aula (`allowBlocks`), só os listados, os concedidos e os de edição do projeto; sem ela, o
+ * nível. Usado pela paleta da faixa Faísca (`cena-viva/faisca.ts`), que monta as gavetas à parte.
+ */
+export function isPaletteBlockAllowed(type: string, profile: LearningProfile): boolean {
+  if ((profile.allowBlocks?.length ?? 0) > 0) {
+    const listed =
+      profile.allowBlocks?.includes(type) ||
+      profile.grantedBlockIds?.includes(type) ||
+      projectEditingBlockTypes(profile).includes(type)
+    if (!listed) return false
+  }
+  return isBlockTypeAllowed(type, resolveBlockLevel(type), profile)
+}
+
 export function buildCoreToolbox(
   extraCategories: ToolboxCategory[] = [],
   profile: LearningProfile = FULL_LEARNING_PROFILE,

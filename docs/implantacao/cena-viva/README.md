@@ -105,8 +105,9 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
   ela, nem gravador nem o bloco "falar" nas paletas.
 - Com ela, o menu do "falar" oferece "gravar uma fala": uma opção-ação do campo de ator, que só
   dispara pela escolha no menu e nunca fica no bloco. O gravador (`SpeechRecorderDialog`,
-  MediaRecorder, até 15 s) guarda o som como `fala-<n>` pelo `addAsset`; nada é transcrito nem
-  sai do aparelho. A gravação é sempre `fala-<n>` no codec e na IR.
+  MediaRecorder, até 15 s) guarda o som como `fala-<n>` pelo `addAsset`. A voz não é transcrita;
+  fica no projeto e vai com ele (nuvem, export, quem acompanha). A gravação é sempre `fala-<n>` no
+  codec e na IR.
 - Permissão `microphone` no manifesto: abrir projeto a aceita (`projectValidation.ts`, permissão
   do editor com consentimento próprio); a prévia nunca recebe o microfone.
 
@@ -169,6 +170,17 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
   só `cv:` e `SZCenaViva.*`.
 
 ## Pendências registradas
+
+- **Antes de lançar (tirar `cena-viva` de `STUDIO_UNRELEASED_EXTENSION_IDS`, no C7b):** a voz da
+  criança não pode ir a público sem trava. A publicação (vitrine do hub, publicação do
+  member-shell, mural da escola, remix) precisa recusar ou retirar os sons `fala-*`, ou pedir a
+  autorização dos responsáveis. Enquanto a extensão está em construção, a publicação já recusa
+  projetos com a Cena Viva; a importação dos cursos como rascunho funciona, mas publicar a aula e
+  abrir o ponto de partida no player esperam essa liberação.
+- **Faixa Faísca só no modo Blocos:** o seletor de modo some no modo Faísca; o host passa
+  `allowedModes: ['blocks']` (os cursos do C7 já passam) e a nova criação nasce em Blocos (C7b).
+- **Ida e volta pela Ponte:** o código não guarda quem entrou sozinho no palco (`auto`); depois de
+  editar na Ponte, todo o elenco vira escolha da criança.
 
 - Conferir em tablet de verdade (passo 6 da proposta): a primeira fala do "segurar para ouvir"
   (o Chrome do Android e o iOS podem recusar a voz antes do primeiro gesto completo), o tamanho

@@ -8,8 +8,7 @@ import { nextRecordingName, SpeechRecorderDialog } from './SpeechRecorderDialog'
  * O gravador das falas da Cena Viva (C5) com um microfone e um `MediaRecorder` de mentira: o
  * happy-dom não tem nenhum dos dois, e o que importa aqui é o caminho até o som entrar no projeto.
  */
-type Win = typeof globalThis & { MediaRecorder?: unknown }
-const win = window as unknown as Win
+const win = window as unknown as { MediaRecorder?: unknown }
 const original = { recorder: win.MediaRecorder, devices: navigator.mediaDevices }
 
 class FakeRecorder {

@@ -540,7 +540,16 @@ export const CURSOS: readonly CursoCenaViva[] = [
 /** O projeto do Estúdio a partir do código da Cena Viva (o caminho da Ponte). */
 export function projetoCenaViva(id: string, nome: string, source: string) {
   const ir = JSON.parse(
-    JSON.stringify(normalizeSZIR({ html: [], css: [], js: parseJS(source), extensions: [] })),
+    JSON.stringify(
+      normalizeSZIR({
+        html: [],
+        css: [],
+        js: parseJS(source),
+        // Com a extensão declarada, o código sai com o ciclo de vida dela (SZCenaViva.runProject):
+        // o Rodar do palco roda o projeto de novo.
+        extensions: [{ extensionId: cenaVivaManifest.id }],
+      }),
+    ),
   ) as SZIRV2
   SZIRV2Schema.parse(ir)
   if (!JSON.stringify(ir).includes('"cv:scene"'))

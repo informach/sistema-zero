@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import * as Blockly from 'blockly/core'
 import { registerExtensionBlocks } from '../../../blockly/blocks'
 import { ensureBlocklyInitialized } from '../../../blockly/setup'
+import { isPaletteBlockAllowed } from '../../../blockly/toolbox'
 import { resolveStudioConfig } from '../../../studio/config'
 import { cenaVivaBlocks } from '../blocks'
 import { CENA_DRAWERS } from '../catalog'
@@ -32,9 +33,7 @@ describe('editor no jeito da faixa Faísca', () => {
 
   test('a paleta é só as 6 gavetas, com ícone e sem Pesquisar, Áreas ou Mais blocos', () => {
     const toolbox = faiscaToolbox()
-    expect(toolbox.contents.map((c) => ('name' in c ? c.name : c.kind))).toEqual(
-      CENA_DRAWERS.map((drawer) => drawer.name),
-    )
+    expect(toolbox.contents.map((c) => c.name)).toEqual(CENA_DRAWERS.map((drawer) => drawer.name))
     for (const [index, category] of toolbox.contents.entries()) {
       if (category.kind !== 'category') throw new Error('gaveta esperada')
       expect(category.cssconfig?.row).toContain(`sz-cv-gaveta--${CENA_DRAWERS[index]?.id}`)
@@ -172,5 +171,23 @@ describe('falas gravadas (C5)', () => {
     saveAs?.('fala-2')
     expect(block.getFieldValue('GRAV')).toBe('fala-2')
     workspace.dispose()
+  })
+})
+
+describe('os blocos da aula (C7)', () => {
+  test('só os blocos liberados entram, e a gaveta vazia some', () => {
+    const allowBlocks = ['sz_cv_andar', 'sz_cv_pular', 'sz_frame_cv_comecar']
+    const toolbox = faiscaToolbox(undefined, {
+      allowed: (type) =>
+        isPaletteBlockAllowed(type, { level: 'avancado-3d', revealed: false, allowBlocks }),
+    })
+    expect(toolbox.contents.map((c) => c.name)).toEqual([
+      CENA_DRAWERS[0]?.name,
+      CENA_DRAWERS[1]?.name,
+    ])
+    const types = toolbox.contents.flatMap((c) =>
+      c.contents.map((entry) => ('type' in entry ? entry.type : '')),
+    )
+    expect(types.sort()).toEqual([...allowBlocks].sort())
   })
 })
