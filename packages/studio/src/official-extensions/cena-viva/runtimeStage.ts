@@ -34,6 +34,7 @@ export const cenaStageShellSource = `
   var ASSETS = window.__SZGAME_ASSETS || {};
   var META = window.__SZGAME_ASSET_META || {};
   var SOUNDS = window.__SZGAME_SOUNDS || {};
+  var MODELS3D = (window.__SZGAME_ASSETS_3D && typeof window.__SZGAME_ASSETS_3D === 'object') ? window.__SZGAME_ASSETS_3D : {};
   var FONT = 'Nunito, system-ui, sans-serif';
 
   var P = null;
@@ -42,6 +43,10 @@ export const cenaStageShellSource = `
   function imageUrl(name) {
     if (READY[name]) return READY[name];
     return Object.prototype.hasOwnProperty.call(ASSETS, name) ? ASSETS[name] : null;
+  }
+  /** Uma peça do Molda do projeto (modelo 3D). */
+  function isModel(name) {
+    return Object.prototype.hasOwnProperty.call(MODELS3D, name) && MODELS3D[name] && MODELS3D[name].kind === 'model3d';
   }
   function report(info) {
     if (typeof window.__szCenaVivaReport === 'function') window.__szCenaVivaReport(info);
@@ -90,7 +95,7 @@ export const cenaStageShellSource = `
   /** A vista do palco: o desenho (2D ou 3D) no mesmo fecho. */
   /*__SZ_CENA_VIEW__*/
 
-  function thumbUrl(name) { return imageUrl(name) || (VIEW.models && VIEW.models(name) ? CUBE_SVG : null); }
+  function thumbUrl(name) { return imageUrl(name) || (isModel(name) ? CUBE_SVG : null); }
 
   // ---------------------------------------------------------------- montagem
   function bigButton(parent, label, colour, shadow, icon, onPress) {
@@ -215,6 +220,8 @@ export const cenaStageShellSource = `
     add.setAttribute('aria-label', VIEW.addLabel);
     add.innerHTML = PLUS_SVG;
     add.addEventListener('click', function () { report({ acao: VIEW.addAction }); });
+    // A fileira de cenas é do palco 2D (a prancha P2 da mesa 3D não a tem).
+    if (!VIEW.scenes) return;
     el('span', 'flex:1 1 auto', P.strip);
     stripScenes().forEach(function (name) {
       var t = thumb(P.strip, imageUrl(name), 'cena ' + name.replace('pronta:', ''), name === (P.info && P.info.inicio));

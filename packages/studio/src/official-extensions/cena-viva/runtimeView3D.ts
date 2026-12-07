@@ -16,11 +16,7 @@
  */
 export const cenaView3DSource = `
   var W = 1180, H = 600;
-  var MODELS3D = (window.__SZGAME_ASSETS_3D && typeof window.__SZGAME_ASSETS_3D === 'object') ? window.__SZGAME_ASSETS_3D : {};
-  function isModel(name) {
-    return Object.prototype.hasOwnProperty.call(MODELS3D, name) && MODELS3D[name] && MODELS3D[name].kind === 'model3d';
-  }
-  var VIEW = { kind: '3d', title: 'Cena Viva · palco 3D', addLabel: 'Trazer do Molda', addAction: 'trazer-molda', models: isModel };
+  var VIEW = { kind: '3d', title: 'Cena Viva · palco 3D', addLabel: 'Trazer do Molda', addAction: 'trazer-molda', scenes: false };
   var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, sceneKey: '', lightKey: '' };
   var warned = {};
   function warn(message) { try { console.warn('[Cena Viva] ' + message); } catch (e) { /* sem console */ } }
@@ -59,15 +55,21 @@ export const cenaView3DSource = `
     canvas.id = 'tela';
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Palco 3D da Cena Viva');
-    // A festa do fim desenha por cima, num canvas 2D que não recebe toque.
+    // A festa do fim (e o escuro sobre um cenário do Pinta) desenha por cima, num canvas 2D que não
+    // recebe toque. Metade do tamanho por dentro: a capa escolhe o maior canvas, que é o do palco.
     V.overlay = el('canvas', 'position:absolute;pointer-events:none', box);
-    V.overlay.width = W;
-    V.overlay.height = H;
+    V.overlay.width = W / 2;
+    V.overlay.height = H / 2;
     V.octx = V.overlay.getContext('2d');
+    V.octx.setTransform(0.5, 0, 0, 0.5, 0, 0);
     try {
       V.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
     } catch (e) {
       warn('este aparelho não desenha 3D: ' + e);
+      // Sem WebGL: um aviso para o adulto, em vez de um palco escuro e calado.
+      var notice = el('div', 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbd4e8;font-weight:800;font-size:18px;text-align:center;padding:24px', box);
+      notice.setAttribute('role', 'alert');
+      notice.textContent = 'Este aparelho não mostra a mesa 3D. O programa continua o mesmo no palco 2D.';
       return canvas;
     }
     V.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -100,7 +102,12 @@ export const cenaView3DSource = `
     V.ring = new THREE.Mesh(frameGeometry, new THREE.MeshBasicMaterial({ color: 0xffc02e, side: THREE.DoubleSide }));
     V.ring.visible = false;
     V.scene.add(V.ring);
-    placeOverlay();
+    // A camada segue o canvas: a fileira de baixo entra depois e muda o tamanho e o lugar dele.
+    if (typeof ResizeObserver === 'function') {
+      V.observer = new ResizeObserver(placeOverlay);
+      V.observer.observe(canvas);
+      V.observer.observe(box);
+    }
     window.addEventListener('resize', placeOverlay);
     return canvas;
   }
@@ -148,9 +155,11 @@ export const cenaView3DSource = `
     V.base.material.color.copy(tint(look.edge));
     V.ambient.intensity = P.light ? 1.6 : 0.6;
     V.sun.intensity = P.light ? 1.5 : 0.4;
-    var handle = !SCENES[P.scene] && imageUrl(P.scene) ? picture(P.scene, 1) : null;
+    var handle = !SCENES[P.scene] && imageUrl(P.scene) ? picture(P.scene, 1, 1024) : null;
+    V.pictureBackground = false;
     if (handle && pictureReady(P.scene, 1, handle)) {
       V.scene.background = handle.texture;
+      V.pictureBackground = true;
     } else {
       V.scene.background = tint(look.sky);
       // O desenho do fundo ainda está chegando: pinta de novo quando chegar.
@@ -161,13 +170,13 @@ export const cenaView3DSource = `
   // ---------------------------------------------------------------- figuras e peças
   var pictures = {};
   /** A figura (arte pronta ou desenho do Pinta, no quadro pedido) como textura de um canvas. */
-  function picture(name, frame) {
-    var key = name + '#' + frame;
+  function picture(name, frame, side) {
+    var key = name + '#' + frame + '#' + (side || 256);
     var hit = pictures[key];
     if (hit) return hit;
     var url = frame === 2 && READY2[name] ? READY2[name] : imageUrl(name);
     if (!url) return null;
-    hit = pictures[key] = { handle: G.loadImage(url), texture: null, aspect: 1 };
+    hit = pictures[key] = { handle: G.loadImage(url), texture: null, aspect: 1, side: side || 256 };
     return hit;
   }
   function pictureReady(name, frame, hit) {
@@ -179,7 +188,7 @@ export const cenaView3DSource = `
       var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
       sx = (index % cols) * meta.frameW; sy = Math.floor(index / cols) * meta.frameH; sw = meta.frameW; sh = meta.frameH;
     }
-    var side = 256, scale = side / Math.max(sw, sh);
+    var side = hit.side || 256, scale = side / Math.max(sw, sh);
     var canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(sw * scale));
     canvas.height = Math.max(1, Math.round(sh * scale));
@@ -198,6 +207,11 @@ export const cenaView3DSource = `
     it.root.userData.szActor = a.quem;
     V.scene.add(it.root);
     if (isModel(a.quem)) {
+      // Um cubo no lugar enquanto a peça chega (e se ela não chegar), como a miniatura da fileira.
+      it.reserve = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshLambertMaterial({ color: 0x9b7bff, transparent: true, opacity: 0.6 }));
+      it.reserve.position.y = 0.35;
+      it.reserve.userData.szActor = a.quem;
+      it.root.add(it.reserve);
       var attach = function (hit) {
         if (V.disposed || !hit || V.items[a.quem] !== it) return;
         var clone = models.instantiate(hit, { ownMaterials: true, shadows: false });
@@ -206,6 +220,12 @@ export const cenaView3DSource = `
         clone.traverse(function (node) { node.userData.szActor = a.quem; });
         it.model = clone;
         it.root.add(clone);
+        if (it.reserve) {
+          it.root.remove(it.reserve);
+          it.reserve.geometry.dispose();
+          it.reserve.material.dispose();
+          it.reserve = null;
+        }
       };
       var hit = models.load(a.quem, attach);
       if (hit) attach(hit);
@@ -237,7 +257,12 @@ export const cenaView3DSource = `
     var key = a.face && FACES[a.face] ? a.face : '';
     if (key === it.faceKey) return;
     it.faceKey = key;
-    if (it.face) { it.root.remove(it.face); it.face.material.dispose(); it.face = null; }
+    if (it.face) {
+      it.root.remove(it.face);
+      if (it.face.material.map) it.face.material.map.dispose();
+      it.face.material.dispose();
+      it.face = null;
+    }
     if (!key) return;
     var handle = G.loadImage(FACES[key]);
     var canvas = document.createElement('canvas');
@@ -330,6 +355,11 @@ export const cenaView3DSource = `
   function drawParticles(t) {
     if (!V.octx) return;
     V.octx.clearRect(0, 0, W, H);
+    // Luz apagada sobre um cenário do Pinta: o fundo também escurece, como no palco 2D.
+    if (!P.light && V.pictureBackground) {
+      V.octx.fillStyle = 'rgba(5,10,30,0.55)';
+      V.octx.fillRect(0, 0, W, H);
+    }
     if (!P.celebrate) return;
     var age = t - P.celebrate;
     V.particles.forEach(function (q) {
@@ -372,6 +402,7 @@ export const cenaView3DSource = `
     if (V.disposed) return;
     V.disposed = true;
     window.removeEventListener('resize', placeOverlay);
+    if (V.observer) V.observer.disconnect();
     try { models.cancelAll(); models.disposeAll(); } catch (e) { /* já descartado */ }
     Object.keys(pictures).forEach(function (key) { if (pictures[key].texture) pictures[key].texture.dispose(); });
     if (V.scene) {
@@ -389,5 +420,9 @@ export const cenaView3DSource = `
     }
   }
   // Fechar ou recarregar a página libera o contexto WebGL (o navegador limita quantos vivem).
-  window.addEventListener('pagehide', viewDispose);
+  // Indo para o bfcache (persisted), a página pode voltar: a cena fica viva, como no Jogo 3D.
+  window.addEventListener('pagehide', function (event) {
+    if (event && event.persisted) return;
+    viewDispose();
+  });
 `

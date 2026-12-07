@@ -8,7 +8,7 @@
  */
 export const cenaView2DSource = `
   var W = 1180, H = 600, LEFT = 60, TOP = 40, CELL_W = 176, CELL_H = 130;
-  var VIEW = { kind: '2d', title: 'Cena Viva · palco 2D', addLabel: 'Trazer do Pinta', addAction: 'trazer' };
+  var VIEW = { kind: '2d', title: 'Cena Viva · palco 2D', addLabel: 'Trazer do Pinta', addAction: 'trazer', scenes: true };
   var V = { canvas: null, ctx: null, particles: [] };
 
   function cellX(col) { return LEFT + CELL_W * col + CELL_W / 2; }
@@ -31,7 +31,8 @@ export const cenaView2DSource = `
   function image(name, frame) {
     var key = name + '#' + frame;
     if (images[key]) return images[key];
-    var url = frame === 2 && READY2[name] ? READY2[name] : imageUrl(name);
+    // Uma peça do Molda (de um projeto que voltou ao palco 2D) aparece como o cubo da fileira.
+    var url = frame === 2 && READY2[name] ? READY2[name] : thumbUrl(name);
     images[key] = url ? G.loadImage(url) : null;
     return images[key];
   }

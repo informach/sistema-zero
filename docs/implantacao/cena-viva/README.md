@@ -18,7 +18,7 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 | C3 | Palco 2D (`SZCenaViva` compondo o Jogo 2D) | feito e revisado |
 | C4 | Editor para quem ainda não lê (modo Faísca) e palavras do Explorador | feito e revisado |
 | C5 | Falas gravadas, a parte do Estúdio | feito e revisado |
-| C6 | Palco 3D | feito, em revisão |
+| C6 | Palco 3D | feito e revisado |
 | C7 | Exemplos das 8 aulas e manifestos dos 7 cursos (rascunho no admin) | a conferência de autoria embaixo dos chapéus está feita; o conteúdo, a fazer |
 | C7b | Ligação com a plataforma | espera a frente "trilhas por faixa" |
 
@@ -117,7 +117,9 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
   `runtimeView3D.ts` (three).
 - A mesa (prancha P2): as mesmas casas 6 × 4, câmera ortográfica fixa (isométrica, sem girar nem
   aproximar), figuras em pé de frente para a câmera, peças do Molda pelo carregador compartilhado
-  (`createSzModels`), a moldura amarela do escolhido parado e o + "Trazer do Molda".
+  (`createSzModels`, com um cubo no lugar enquanto a peça chega ou se ela falhar), a moldura
+  amarela do escolhido parado e o + "Trazer do Molda". Como na prancha, a mesa não tem a fileira de
+  cenas (a cena muda pelos blocos). Sem WebGL, um aviso para o adulto no lugar do palco.
 - Variante `'3d'` do motor (`variant.ts`, lida do `palco: "3d"` do código): script de módulo com o
   `import` do three. O registro das extensões ganhou `esmImportsByVariant`: só essa variante pede o
   importmap, em todos os caminhos (prévia, capa, player, export); o palco 2D segue script clássico.
@@ -186,6 +188,10 @@ Registrado aqui e avisado à Helena no fim de cada lote.
   depois (a prancha não diz onde ele nasce).
 - **Arrumar o palco não roda o programa:** a prévia abre parada depois de uma arrumação; o Rodar
   do palco ou do Estúdio roda.
+- **Peças do Molda na fileira da mesa:** na prancha P2 os cubos estão na mesa e a fileira tem só o
+  gato e a estrela. Aqui cada peça trazida do Molda é um personagem (aparece na fileira com um
+  cubo, entra no menu "quem faz" e se arrasta), porque o curso 8 faz "o mesmo jogo com uma peça do
+  Molda" e a proposta não tem peça só de enfeite.
 - **Gravador próprio do Estúdio:** a proposta cita o gravador do member-shell, que transcreve e
   não guarda áudio; a fala gravada precisa do som no projeto.
 
