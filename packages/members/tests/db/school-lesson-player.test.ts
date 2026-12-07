@@ -507,7 +507,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         decisions: { decide: refuse('a decisão de acesso da conta') },
         journey: { courseState: refuse('a Jornada da conta') },
         preview: { read: refuse('a prévia da equipe') },
-        parent: { read: refuse('a sessão dos pais') },
         regular: { read: refuse('a sessão da conta') },
         sections,
         content: new DrizzleLearningRepository(db),

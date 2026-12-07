@@ -22,9 +22,6 @@ export function learningExecutionRequest(
       sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
       // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.
       session: resolveCourseSession(headers),
-      ...(headers['x-auth-kids-context'] === 'parent'
-        ? { parentSessionId: headers['x-auth-kids-session-id'] }
-        : {}),
     },
     storage: subject(headers).storage,
   }

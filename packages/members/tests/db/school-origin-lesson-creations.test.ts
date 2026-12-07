@@ -26,7 +26,6 @@ import {
 } from '../../src/domain/creations/creation.errors'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
-import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
@@ -70,9 +69,6 @@ async function failure(work: PromiseLike<unknown>) {
 }
 
 type Badge = ReturnType<typeof schoolExecutionRequestFixture>
-const refuse = async (): Promise<never> => {
-  throw new LearningIdentityUnavailableError()
-}
 
 describe.skipIf(!accessRightsDatabaseUrl)(
   'C3b: o rascunho da aula do perfil assumido da escola, em casa, no PostgreSQL real',
@@ -292,8 +288,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
               access: new SchoolOriginLessonCreationAccess({
                 inner: new LessonCreationAccessService({
                   actors: { resolve },
-                  parent: { read: refuse },
-                  lifecycle: { read: refuse },
                   courses: catalogue,
                   lessons,
                   sections: sections(clock),

@@ -138,15 +138,9 @@ export function resolveLiveActor(headers: Record<string, string | undefined>): L
     admin: isPrivilegedActor(headers) && ADMIN_ROLES.has(headers['x-auth-user-role'] ?? ''),
     // A professora fora da equipe interna (papel `professor`): só o escopo de cada turma vale.
     educator: !isPrivilegedActor(headers) && headers['x-auth-user-role'] === 'professor',
-    subjectKind:
-      headers['x-auth-kids-context'] === 'parent'
-        ? 'adult_account'
-        : resolveLearnerSubjectKind(headers),
-    sessionKind: headers['x-auth-kids-context'] === 'parent' ? 'parent' : 'regular',
-    sessionId:
-      headers['x-auth-kids-context'] === 'parent'
-        ? headers['x-auth-kids-session-id']
-        : headers[REGULAR_SESSION_HEADER],
+    subjectKind: resolveLearnerSubjectKind(headers),
+    sessionKind: 'regular',
+    sessionId: headers[REGULAR_SESSION_HEADER],
     sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
     support: Boolean(headers['x-auth-impersonator-id'] || headers['x-auth-impersonation-mode']),
     ...schoolStaffOf(headers),

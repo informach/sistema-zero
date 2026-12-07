@@ -27,7 +27,7 @@ export const LearningDeliveryActorSchema = z
   .readonly()
 export type LearningDeliveryActor = z.infer<typeof LearningDeliveryActorSchema>
 
-/** Lesson-specific union; account/parental/general actor consumers stay account authenticated. */
+/** Lesson-specific union; account/general actor consumers stay account authenticated. */
 export const NativeLearningDeliveryActorSchema = z
   .union([LearningDeliveryActorSchema, SchoolLearningDeliveryActorSchema])
   .readonly()

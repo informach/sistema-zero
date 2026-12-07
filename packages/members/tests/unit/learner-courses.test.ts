@@ -24,7 +24,6 @@ function setup() {
     now: number
     originCalls: number
     regularCalls: number
-    parentCalls: number
     entitlementCalls: string[]
     factsCalls: number
     journeyCalls: number
@@ -35,7 +34,6 @@ function setup() {
     now: base,
     originCalls: 0,
     regularCalls: 0,
-    parentCalls: 0,
     entitlementCalls: [],
     factsCalls: 0,
     journeyCalls: 0,
@@ -216,19 +214,6 @@ function setup() {
           }
         },
       },
-      parent: {
-        read: async (body) => {
-          state.parentCalls++
-          return {
-            state: 'resolved',
-            request: body,
-            accountId: body.actor.userId,
-            authorizationVersion: 1,
-            checkedAt: clock().toISOString(),
-            validUntil: new Date(base + 2000).toISOString(),
-          }
-        },
-      },
     })
   let factsContext: LearningStorageContext | null = null
   const service = new LearnerCoursesService({
@@ -292,7 +277,6 @@ test('coleção resolve origem C uma vez, conserva criador A e Study B e lê fat
   expect(f.state.journeyCalls).toBe(1)
   expect(f.state.factsCalls).toBe(1)
   expect(f.state.regularCalls).toBe(0)
-  expect(f.state.parentCalls).toBe(0)
   expect(f.state.entitlementCalls).toEqual([f.owner, f.owner])
   expect(f.factsContext()).toMatchObject({
     kind: 'learner_profile',
@@ -364,7 +348,7 @@ test('equipe atual recebe só metadados, sem consultar matrícula, Jornada ou fa
   )
   expect(ordinary).toEqual({ viewMode: 'study', courses: [] })
 })
-test('responsável sem perfil consulta seus cursos parentais por OwnParent, sem promover sessão a Study ou cobrar em C', async () => {
+test('responsável sem perfil consulta seus cursos parentais pela sessão regular, sem promover sessão a Study ou cobrar em C', async () => {
   const f = setup(),
     accountId = randomUUID(),
     parent = f.courses[0]
@@ -375,7 +359,7 @@ test('responsável sem perfil consulta seus cursos parentais por OwnParent, sem 
       actor: {
         userId: accountId,
         accountId,
-        parentSessionId: f.sessionId,
+        regularSessionId: f.sessionId,
         sessionExpiresAt: new Date(f.base + 3600000).toISOString(),
         privileged: false,
       },
@@ -384,8 +368,7 @@ test('responsável sem perfil consulta seus cursos parentais por OwnParent, sem 
     view = await f.service.list(request, 'kids', 'parents')
   expect(view.viewMode).toBe('study')
   expect(view.courses).toHaveLength(1)
-  expect(f.state.parentCalls).toBe(1)
-  expect(f.state.regularCalls).toBe(0)
+  expect(f.state.regularCalls).toBe(1)
   expect(f.state.originCalls).toBe(0)
   expect(f.state.entitlementCalls).toEqual([accountId, accountId])
   expect(f.factsContext()).toMatchObject({ kind: 'adult_account', accountId })

@@ -10783,11 +10783,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
               throw new Error('Study não consulta sessão adulta.')
             },
           },
-          parent: {
-            read: async () => {
-              throw new Error('Study não consulta sessão parental.')
-            },
-          },
         }),
         courses: coursesRepo,
         decisions,
@@ -11192,11 +11187,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           regular: {
             read: async () => {
               throw new Error('Study não consulta sessão adulta.')
-            },
-          },
-          parent: {
-            read: async () => {
-              throw new Error('Study não consulta sessão parental.')
             },
           },
         }),
@@ -12071,11 +12061,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         regular: {
           read: async () => {
             throw new Error('Study não consulta sessão adulta.')
-          },
-        },
-        parent: {
-          read: async () => {
-            throw new Error('Study não consulta sessão parental.')
           },
         },
         lifecycle: lifecycleFixture,

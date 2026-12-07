@@ -769,11 +769,6 @@ export async function createApplication(env: Env): Promise<Application> {
       : undefined
   const parentReportPrefs = new ParentReportPrefsService({
     identity: new LearningOwnIdentityService({
-      parent: createOwnParentSessionHttpGateway({
-        baseUrl: env.AUTH_BASE_URL,
-        internalToken: env.AUTH_INTERNAL_TOKEN,
-        clock,
-      }),
       regular: createOwnRegularSessionHttpGateway({
         baseUrl: env.AUTH_BASE_URL,
         internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -1599,11 +1594,6 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.AUTH_INTERNAL_TOKEN,
       clock,
     }),
-    parent: createOwnParentSessionHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
     lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -1701,11 +1691,6 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
     regular: createOwnRegularSessionHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
-    parent: createOwnParentSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
       clock,
@@ -2671,7 +2656,6 @@ import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/ga
 import { createLearnerLegacyAccessOriginHttpGateway } from './infrastructure/gateways/learner-legacy-access-origin-http.gateway'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
 import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
-import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
 import { DrizzleCourseHealthRepository } from './infrastructure/persistence/drizzle/course-health.repository'

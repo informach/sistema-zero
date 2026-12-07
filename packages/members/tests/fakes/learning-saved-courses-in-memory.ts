@@ -85,7 +85,7 @@ export class InMemoryLearningSavedCourseRepository implements LearningSavedCours
   }
   async save(context: LearningStorageContext, courseId: string) {
     const course = await this.courses.findCourseById(courseId)
-    if (!course || !isSavedCourseVisible(course, { kind: context.kind, parentSession: false }))
+    if (!course || !isSavedCourseVisible(course, { kind: context.kind }))
       throw new CourseNotFoundError()
     const existing = this.owned(context).find((row) => row.courseId === courseId)
     if (existing) return this.project(existing, context)

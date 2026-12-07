@@ -39,17 +39,13 @@ describe('quem está chamando', () => {
     })
   })
 
-  test('responsável não joga; só ele mexe no limite', () => {
+  test('a antiga sessão adulta do Kids (contexto parent) não joga nem mexe no limite', () => {
     const pai = { ...ativo, 'x-auth-user-id': CONTA, 'x-auth-kids-context': 'parent' }
     expect(() => lerJogador(pai)).toThrow(ForbiddenError)
-    expect(lerResponsavel(pai)).toEqual({
-      contaId: CONTA,
-      equipe: false,
-      somenteLeitura: false,
-      sessaoId: null,
-    })
-    expect(lerResponsavel({ ...pai, 'x-auth-kids-session-id': SESSAO }).sessaoId).toBe(SESSAO)
-    expect(lerResponsavel({ ...pai, 'x-auth-user-role': 'staff' }).equipe).toBe(true)
+    expect(() => lerResponsavel(pai)).toThrow(ForbiddenError)
+    expect(() => lerResponsavel({ ...pai, 'x-auth-kids-session-id': SESSAO })).toThrow(
+      ForbiddenError,
+    )
     expect(() =>
       lerResponsavel({ ...ativo, 'x-auth-user-id': PERFIL, 'x-auth-account-id': CONTA }),
     ).toThrow(ForbiddenError)

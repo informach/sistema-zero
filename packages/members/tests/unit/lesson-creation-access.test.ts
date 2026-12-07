@@ -150,8 +150,6 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
           return source
         },
       },
-      parent: { read: unexpected },
-      lifecycle: { read: unexpected },
       courses: { findBlockLessonId: async (id) => (ids.includes(id) ? lesson.id : null) },
       lessons: {
         authorizeLesson: async (request) => {
