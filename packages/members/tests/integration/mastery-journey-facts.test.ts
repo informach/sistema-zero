@@ -7,6 +7,7 @@ import {
 } from '../../../core/tests/fixtures/creator-curriculum'
 import { AdultJourneyService } from '../../src/application/adult-journey/adult-journey.service'
 import { masteryJourneyFacts } from '../../src/application/creator-journey/mastery-journey-facts'
+import { DEFAULT_REALIZADOR_TOOL_GATE } from '../../src/application/creator-tools/adult-tool-gate'
 import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { buildApp, seedSampleCourse } from '../helpers'
 
@@ -101,6 +102,7 @@ for (const audience of ['kids', 'adult'] as const) {
         ctx.adultJourneyRepository,
         ctx.courses,
         () => new Date(),
+        DEFAULT_REALIZADOR_TOOL_GATE,
         async () => facts,
       )
       const owner = { userId, accountId }

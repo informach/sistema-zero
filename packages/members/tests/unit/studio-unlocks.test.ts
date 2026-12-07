@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
-import { initialKidsJourneyPolicy, projectKidsJourney } from '@sistemazero/core/journey'
 import { FreeStudioAccessService } from '../../src/application/studio/free-studio-access.service'
 import { GetStudioUnlocksService } from '../../src/application/studio-unlocks/get-studio-unlocks.service'
 import type { Course } from '../../src/domain/course/course'
@@ -208,21 +207,9 @@ describe('GetStudioUnlocksService', () => {
       },
       service,
       {
-        async get() {
-          return projectKidsJourney({
-            policy: initialKidsJourneyPolicy(),
-            policyVersion: 1,
-            catalog: [],
-            milestones: [],
-            earned: {
-              level: 'noob',
-              capabilities: journeyAllowsStudio ? ['studio'] : [],
-              courseAccess: { entry: [], expanded: [], reward: [] },
-            },
-          })
-        },
-        async staffPreview() {
-          throw new Error('Student must not use staff preview')
+        // Trilhas por faixa (T8): as ferramentas vêm da faixa.
+        async capabilitiesOf() {
+          return journeyAllowsStudio ? ['studio'] : []
         },
       },
     )
@@ -235,7 +222,7 @@ describe('GetStudioUnlocksService', () => {
     }
     await expect(access.execute(actor)).rejects.toThrow('Você não tem acesso')
     ownsProduct = true
-    await expect(access.execute(actor)).rejects.toThrow('Seu nível ainda não libera')
+    await expect(access.execute(actor)).rejects.toThrow('Sua faixa ainda não libera')
     // Independent existing authorities are now satisfied; this test does not award journey milestones.
     journeyAllowsStudio = true
     expect(await access.execute(actor)).toEqual({

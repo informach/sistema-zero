@@ -1,17 +1,16 @@
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
-import { KIDS_MOLDA_BAND_CAPABILITIES } from '@sistemazero/core/journey'
+import { MOLDA_BAND_CAPABILITIES } from '@sistemazero/core/creator-tools'
 import { FAIXAS_DA_OFICINA, type FaixaDaOficina } from '@sistemazero/molda-cenarios-core/v2'
 import type { Ator } from '../../domain/cenarios/cenarios'
 import { CenariosIndisponiveisError } from '../../domain/cenarios/cenarios.errors'
 import type { AccessCheckService } from '../access-check/access-check.service'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
 import {
   onToolOwnershipInvalidated,
   rememberToolOwned,
   toolOwnershipCached,
   toolOwnershipGeneration,
 } from '../creations/tool-ownership-cache'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import type { ToolAccessService } from '../creator-tools/tool-access.service'
 
 /**
  * O Molda de quem pede, para abrir os cenários fora da equipe (modos `lista` e `aberto`). A mesma
@@ -30,8 +29,8 @@ const JORNADA_TTL_MS = 60_000
 
 export function criarConferenciaDoMolda(deps: {
   accessCheck: Pick<AccessCheckService, 'execute'>
-  kidsJourney: Pick<KidsJourneyQueryService, 'get'>
-  adultJourney: Pick<AdultJourneyService, 'get'>
+  /** Trilhas por faixa (T8): as ferramentas de quem pede (a faixa; o adulto é Realizador). */
+  ferramentas: Pick<ToolAccessService, 'capabilitiesOf'>
   agora?: () => number
 }): {
   /** O Molda de quem pede: o produto e a ferramenta liberada na jornada (o básico). */
@@ -66,9 +65,8 @@ export function criarConferenciaDoMolda(deps: {
   }
 
   /**
-   * As faixas pela jornada, a mesma régua do Molda: no Kids, uma capacidade por faixa; no adulto,
-   * a política antiga (sem currículo) dava todas com o `molda`, e a de currículo é por faixa
-   * (`adultMoldaOpenBands` do member-shell).
+   * As faixas da oficina pelas ferramentas de quem pede (trilhas por faixa, T8): uma capacidade por
+   * faixa da oficina (`MOLDA_BAND_CAPABILITIES`); o adulto é Realizador.
    */
   async function faixasDaJornada(
     ator: Ator,
@@ -78,22 +76,10 @@ export function criarConferenciaDoMolda(deps: {
     const guardada = jornada.get(chave)
     if (guardada && guardada.ate > agora()) return guardada.faixas
     const desde = toolOwnershipGeneration()
-    let faixas: FaixaDaOficina[]
-    if (audiencia === 'kids') {
-      const capacidades: readonly string[] = (
-        await deps.kidsJourney.get({ userId: ator.usuarioId, accountId: ator.contaId })
-      ).earned.capabilities
-      faixas = FAIXAS_DA_OFICINA.filter((f) =>
-        capacidades.includes(KIDS_MOLDA_BAND_CAPABILITIES[f]),
-      )
-    } else {
-      const visao = await deps.adultJourney.get(ator.usuarioId)
-      const capacidades: readonly string[] = visao.capabilities
-      faixas =
-        !visao.curriculum && capacidades.includes('molda')
-          ? [...FAIXAS_DA_OFICINA]
-          : FAIXAS_DA_OFICINA.filter((f) => capacidades.includes(KIDS_MOLDA_BAND_CAPABILITIES[f]))
-    }
+    const capacidades: readonly string[] = await deps.ferramentas.capabilitiesOf(
+      audiencia === 'kids' ? { kind: 'kids', profileId: ator.usuarioId } : { kind: 'adult' },
+    )
+    const faixas = FAIXAS_DA_OFICINA.filter((f) => capacidades.includes(MOLDA_BAND_CAPABILITIES[f]))
     // Só o "pode" fica guardado: sem o básico, a próxima pergunta consulta de novo.
     if (faixas.includes('basic') && desde === toolOwnershipGeneration()) {
       jornada.set(chave, { ate: agora() + JORNADA_TTL_MS, faixas })

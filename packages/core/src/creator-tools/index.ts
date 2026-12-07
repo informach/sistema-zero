@@ -125,3 +125,5 @@ export const CreatorCapabilitySetSchema = z
         message: `${CREATOR_CAPABILITY_LABELS[capability]} precisa de ${CREATOR_CAPABILITY_LABELS[requires]}.`,
       })
   })
+
+export { bandTools, type LearnerToolsView, learnerToolsView } from './learner-tools'

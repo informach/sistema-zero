@@ -4,6 +4,7 @@ import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { eq, sql } from 'drizzle-orm'
 import type { AccessShadowService } from '../../../application/access-rights/access-shadow.service'
 import { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
+import { RealizadorToolGate } from '../../../application/creator-tools/adult-tool-gate'
 import { claimAssignedMissionReward } from '../../../application/gamification/claim-mission-reward'
 import { GetGamificationService } from '../../../application/gamification/get-gamification.service'
 import { readMissionShelf } from '../../../application/gamification/mission-shelf'
@@ -53,6 +54,7 @@ import { readParentControls } from './parent-controls.repository'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { courses } from './schema'
 import { requireSubjectDomainOriginOn } from './subject-domain-origin'
+import { DrizzleToolAccessRepository } from './tool-access.repository'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -160,6 +162,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         new DrizzleAdultJourneyRepository(tx, budget),
         catalogue,
         clock,
+        new RealizadorToolGate(new DrizzleToolAccessRepository(tx)),
         async (owner) => {
           const facts = (await readMasteryJourneyFacts(tx, [owner], budget)).get(owner.userId)
           if (!facts) throw new NativeOwnGamificationUnavailableError()
@@ -242,14 +245,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     const owner = learningSubjectCoordinates(context.identity),
       audience = learningAudience(context.identity.kind),
       privileged = context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
-      facts = await readNativeOwnMissionFacts(
-        tx,
-        context,
-        write,
-        budget,
-        this.journeys(tx, context, budget),
-        privileged,
-      ),
+      facts = await readNativeOwnMissionFacts(tx, context, write, budget, privileged),
       repo = new DrizzleGamificationRepository(tx, this.clock, budget),
       today = localDateSaoPaulo(new Date(context.assertCurrent())),
       shelf = await readMissionShelf({

@@ -2,9 +2,7 @@ import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { and, eq, gt, isNull, sql } from 'drizzle-orm'
 import { AccessCheckService } from '../../../application/access-check/access-check.service'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import { readMissionCatalogue } from '../../../application/gamification/mission-catalogue'
-import type { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import {
   CLUBE_ACCESS_REF,
@@ -21,6 +19,7 @@ import {
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { readParentControls } from './parent-controls.repository'
 import { courses, liveAccessGrants, liveCohorts, liveEnrollments } from './schema'
+import { learnerToolCapabilitiesOn } from './tool-access.repository'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** Fatos V1 de C e progresso de A; nenhum recurso positivo decide estas missões. */
@@ -29,7 +28,6 @@ export async function readNativeOwnMissionFacts(
   context: LearningCreationContext,
   write: boolean,
   beforeSql: () => Promise<void>,
-  journeys: { kids: KidsJourneyQueryService; adult: AdultJourneyService },
   privileged: boolean,
 ) {
   const owner = learningSubjectCoordinates(context.identity),
@@ -109,8 +107,7 @@ export async function readNativeOwnMissionFacts(
     active,
     hasAccess,
     courses: catalogue,
-    kids: journeys.kids,
-    adult: journeys.adult,
+    capabilities: await learnerToolCapabilitiesOn(tx, context.identity, privileged),
   })
   context.assertCurrent()
   return {

@@ -13,6 +13,8 @@ test('trilhas por faixa (T5): a equipe lê a autoria, a administração muda', (
   for (const [method, path, roles] of [
     ['GET', '/members/admin/age-bands', TEAM],
     ['PATCH', '/members/admin/age-bands/explorador', ADMIN],
+    ['GET', '/members/admin/age-band-tools', TEAM],
+    ['PUT', '/members/admin/age-bands/explorador/tools', ADMIN],
     ['POST', '/members/admin/learning-areas', ADMIN],
     ['PATCH', '/members/admin/learning-areas/ciencias', ADMIN],
     ['GET', `/members/admin/courses/${ID}/band-markings`, TEAM],

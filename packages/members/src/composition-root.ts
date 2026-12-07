@@ -519,10 +519,21 @@ export async function createApplication(env: Env): Promise<Application> {
   const kidsJourneyConfiguration = new KidsJourneyConfigurationService(kidsJourneyRepo)
   const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneyRepo, masteryFactsReader)
   const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneyRepo, kidsJourneyQuery)
+  // Trilhas por faixa (T4): a faixa efetiva e a varredura dos retratos (learner-band.composition.ts).
+  const learnerBands = createLearnerBands({ db, sql: connection.sql, env, clock, logger })
+  // Trilhas por faixa (T8): as ferramentas por faixa (política, guardado e a Jornada antiga).
+  const toolAccessRepository = new DrizzleToolAccessRepository(db)
+  const toolAccess = new ToolAccessService({
+    policy: toolAccessRepository,
+    learners: toolAccessRepository,
+    bands: learnerBands.service,
+    logger,
+  })
   const adultJourney = new AdultJourneyService(
     new DrizzleAdultJourneyRepository(db),
     courses,
     clock,
+    new RealizadorToolGate(toolAccessRepository),
     masteryFactsReader,
   )
   const masteries = new MasteryService(
@@ -599,7 +610,7 @@ export async function createApplication(env: Env): Promise<Application> {
         .map((id) => id.trim().toLowerCase())
         .filter(Boolean),
     ),
-    ...criarConferenciaDoMolda({ accessCheck, kidsJourney: kidsJourneyQuery, adultJourney }),
+    ...criarConferenciaDoMolda({ accessCheck, ferramentas: toolAccess }),
     ...(env.CENARIOS_COTA_DA_CONTA_MB
       ? { cotaDaContaBytes: env.CENARIOS_COTA_DA_CONTA_MB * 1024 ** 2 }
       : {}),
@@ -620,12 +631,7 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   const studioUnlockRepo = new DrizzleStudioUnlockRepository(db)
   const getStudioUnlocks = new GetStudioUnlocksService(gamificationRepo, studioUnlockRepo, logger)
-  const freeStudioAccess = new FreeStudioAccessService(
-    accessCheck,
-    getStudioUnlocks,
-    kidsJourneyQuery,
-    adultJourney,
-  )
+  const freeStudioAccess = new FreeStudioAccessService(accessCheck, getStudioUnlocks, toolAccess)
   const authorizeFreeRuntime = new AuthorizeFreeRuntimeService(
     freeStudioAccess,
     studioRuntimePolicy,
@@ -1327,9 +1333,8 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     clock,
     listMyCourses,
-    kidsJourneyQuery,
+    toolAccess,
     liveLessonAccess,
-    adultJourney,
     hub,
   )
   const claimMission = new ClaimMissionService(
@@ -1726,8 +1731,6 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // Trilhas por faixa (T5/T6): faixas, áreas, marcações e trilhas.
   const bandAuthoringRepository = new DrizzleBandAuthoringRepository(db)
-  // Trilhas por faixa (T4): a faixa efetiva e a varredura dos retratos (learner-band.composition.ts).
-  const learnerBands = createLearnerBands({ db, sql: connection.sql, env, clock, logger })
   // P1-09: bolsas próprias (módulo próprio; ver scholarships.composition.ts).
   const scholarships = createScholarships({
     db,
@@ -1899,6 +1902,7 @@ export async function createApplication(env: Env): Promise<Application> {
         areas: bandAuthoringRepository,
         clock,
       }),
+      tools: toolAccess,
       learnerTracks: new LearnerTracksService({
         actors: createCurrentLearningActorHttpGateway({
           baseUrl: env.AUTH_BASE_URL,
@@ -2044,6 +2048,7 @@ export async function createApplication(env: Env): Promise<Application> {
         community: hub,
         shadow: accessRights.shadow,
         bands: learnerBands.service,
+        tools: toolAccess,
       }),
       execution: learningExecution,
       courseExecution,
@@ -2119,7 +2124,7 @@ export async function createApplication(env: Env): Promise<Application> {
           ),
       ),
       accessCheck,
-      getGamification,
+      tools: toolAccess,
       credits: aiCredits,
       parentControls,
       internalToken: env.INTERNAL_API_TOKEN,
@@ -2679,6 +2684,8 @@ import { createAdminLearningHistory } from './admin-learning-history.composition
 import { BandAuthoringService } from './application/band-authoring/band-authoring.service'
 import { BandTrackService } from './application/band-tracks/band-track.service'
 import { LearnerTracksService } from './application/band-tracks/learner-tracks.service'
+import { RealizadorToolGate } from './application/creator-tools/adult-tool-gate'
+import { ToolAccessService } from './application/creator-tools/tool-access.service'
 import { CourseHealthService } from './application/editorial/course-health.service'
 import { EditorialService } from './application/editorial/editorial.service'
 import { EditorialTrackService } from './application/editorial/editorial-track.service'
@@ -2722,6 +2729,7 @@ import { DrizzleLearningSectionProgressRepository } from './infrastructure/persi
 import { DrizzleLessonQuestionRepository } from './infrastructure/persistence/drizzle/lesson-question.repository'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleTeachingCourses } from './infrastructure/persistence/drizzle/teaching-courses.repository'
+import { DrizzleToolAccessRepository } from './infrastructure/persistence/drizzle/tool-access.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
 import { createLearnerSubjectFactory } from './interfaces/http/learner-subject'
 import { createLearnerBands } from './learner-band.composition'

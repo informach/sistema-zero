@@ -3,6 +3,7 @@ import { Elysia, t } from 'elysia'
 import type { BandAuthoringService } from '../../../application/band-authoring/band-authoring.service'
 import type { BandTrackService } from '../../../application/band-tracks/band-track.service'
 import type { LearnerTracksService } from '../../../application/band-tracks/learner-tracks.service'
+import type { ToolAccessService } from '../../../application/creator-tools/tool-access.service'
 import { assertInternalCaller, resolveCourseSession, resolveUserId } from '../auth'
 import { ownPersonaActor } from '../own-persona-actor'
 import { editorialActor, type Headers } from './editorial.routes'
@@ -13,6 +14,8 @@ export interface BandAuthoringRoutesDeps {
   tracks: BandTrackService
   /** Trilhas por faixa (T6b): o que quem aprende vê. */
   learnerTracks: LearnerTracksService
+  /** Trilhas por faixa (T8): as ferramentas que cada faixa libera. */
+  tools: ToolAccessService
   internalToken: string | undefined
   requireAdminEnabled: boolean
 }
@@ -46,6 +49,17 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
         '/members/admin/age-bands/:band',
         ({ headers, params, body }) =>
           deps.bands.updateBand({ userId: actor(headers).userId }, params.band, body),
+        { params: t.Object({ band: t.String({ maxLength: 20 }) }), body: Body },
+      )
+      // Trilhas por faixa (T8): Faixas › Recursos das ferramentas.
+      .get('/members/admin/age-band-tools', async ({ headers }) => {
+        actor(headers)
+        return { bands: await deps.tools.policies() }
+      })
+      .put(
+        '/members/admin/age-bands/:band/tools',
+        ({ headers, params, body }) =>
+          deps.tools.updatePolicy({ userId: actor(headers).userId }, params.band, body),
         { params: t.Object({ band: t.String({ maxLength: 20 }) }), body: Body },
       )
       .post(

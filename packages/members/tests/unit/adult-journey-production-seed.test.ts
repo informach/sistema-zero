@@ -6,6 +6,7 @@ import {
 } from '../../scripts/adult-journey-production-seed'
 import { AdultJourneyService } from '../../src/application/adult-journey/adult-journey.service'
 import type { SeedCourse } from '../../src/application/adult-journey/adult-journey-seed'
+import { DEFAULT_REALIZADOR_TOOL_GATE } from '../../src/application/creator-tools/adult-tool-gate'
 import type { Course } from '../../src/domain/course/course'
 import { InMemoryAdultJourneyRepository } from '../fakes/adult-journey-in-memory'
 
@@ -43,6 +44,7 @@ function fixture(count = 7) {
         courses.filter((course) => ids.includes(course.id)) as Course[],
     },
     () => new Date(),
+    DEFAULT_REALIZADOR_TOOL_GATE,
   )
   const ports = {
     service,

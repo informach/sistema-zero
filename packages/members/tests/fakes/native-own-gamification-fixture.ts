@@ -2,6 +2,7 @@
 import { randomUUID } from 'node:crypto'
 import { ADULT_LEARNER_AGE_BAND, UNKNOWN_LEARNER_AGE_BAND } from '@sistemazero/core/age-bands'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { learnerToolsView } from '@sistemazero/core/creator-tools'
 import { isTeamRole } from '@sistemazero/core/identity'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { CheckAccessService } from '../../src/application/access/check-access.service'
@@ -118,10 +119,15 @@ export function nativeOwnGamificationFixture(input: {
         owner: { userId: s.userId, accountId: s.accountId },
         hasAccess,
         active,
-        now: input.clock,
         courses: input.courses,
-        kids: input.kids,
-        adult: input.adult,
+        // Trilhas por faixa (T8): a criança sem faixa tem as da primeira faixa; o adulto e a equipe,
+        // as do Realizador.
+        capabilities: learnerToolsView({
+          band: s.audience === 'adult' || s.privileged ? 'realizador' : null,
+          policy: new Map(),
+          retained: [],
+          legacyJourney: [],
+        }).capabilities,
       }),
       today = localDateSaoPaulo(input.clock()),
       view = await readMissionShelf({
@@ -205,6 +211,16 @@ export function nativeOwnGamificationFixture(input: {
     bands: {
       ofLearner: async (identity) =>
         identity.kind === 'adult_account' ? ADULT_LEARNER_AGE_BAND : UNKNOWN_LEARNER_AGE_BAND,
+    },
+    // Trilhas por faixa (T8): o adulto é Realizador; a criança sem faixa tem as da primeira faixa.
+    tools: {
+      ofIdentity: async (identity) =>
+        learnerToolsView({
+          band: identity.kind === 'adult_account' ? 'realizador' : null,
+          policy: new Map(),
+          retained: [],
+          legacyJourney: [],
+        }),
     },
     clock: input.clock,
     community: input.community,

@@ -1,4 +1,5 @@
 import type { AccessShadowService } from './application/access-rights/access-shadow.service'
+import type { ToolAccessService } from './application/creator-tools/tool-access.service'
 import { NativeOwnGamificationService } from './application/gamification/native-own-gamification.service'
 import type { LearnerBandService } from './application/learner-band/learner-band.service'
 import type { LearningCourseAuthorization } from './application/learning/learning-course-authorization'
@@ -16,6 +17,7 @@ export function createNativeOwnGamification(input: {
   community: Pick<HubGateway, 'canUseAdultShowcase'>
   shadow: Pick<AccessShadowService, 'observeTools' | 'observeRecordedCourse'>
   bands: Pick<LearnerBandService, 'ofLearner'>
+  tools: Pick<ToolAccessService, 'ofIdentity'>
 }) {
   return new NativeOwnGamificationService({
     actors: createCurrentLearningActorHttpGateway({
@@ -27,6 +29,7 @@ export function createNativeOwnGamification(input: {
     courses: input.courses,
     community: input.community,
     bands: input.bands,
+    tools: input.tools,
     clock: input.clock,
   })
 }

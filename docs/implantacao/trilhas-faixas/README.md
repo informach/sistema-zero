@@ -36,8 +36,8 @@ fast-forward, sem push.
 | T4 | Members: faixa efetiva e retrato da faixa | feito |
 | T5 | Members: áreas, configurações das faixas e marcações de cursos e atividades | feito |
 | T6 | Members: trilhas (itens, desafio, visibilidade, trilha livre da Jornada) | feito |
-| T7 | Members: fim da Jornada no acesso e na premiação | |
-| T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | |
+| T7 | Members: fim da Jornada no acesso e na premiação | feito |
+| T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | em andamento (T8a feito) |
 | T9 | Arquipélago sem a Jornada | |
 | G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | |
 | G2 | Recompensas, missões, medalhas, troféus, Tema do mês | |
@@ -174,4 +174,14 @@ fast-forward, sem push.
   admin novo (U4) e o posto do `/gamification/me` com o contrato das ferramentas (T8).
 - Revisão do T7a: a Jornada também deixou de travar o baú da unidade e o comunicado do professor;
   sobras de código e comentários limpos. A trava sequencial das aulas continua.
+
+### T8a · Members: ferramentas por faixa no servidor (07/12)
+- Uma fonte só das ferramentas: o que a faixa libera (editável pela equipe, com o padrão da proposta)
+  somado ao que a criança já ganhou. Nada ganho é retirado: ao ler, o members guarda as ferramentas
+  da faixa atual. O que a Jornada antiga já tinha liberado continua valendo.
+- Usam a regra nova: `/gamification/me` (campo `tools`, com o que a próxima faixa soma), o Estúdio
+  livre, as missões, o Molda dos Cenários, o Pensa e as ferramentas do adulto (faixa Realizador).
+- Rotas de admin para ler e mudar as ferramentas de cada faixa (a tela vem no U4).
+- Teste de banco (migration 0294, política, guardadas, cerca de exclusão e leitura nas missões) num
+  Postgres descartável: verde. Remoção e purga do perfil também.
 

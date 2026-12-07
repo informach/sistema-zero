@@ -15,6 +15,7 @@ import {
   resolveCreatorJourneyCourseLock,
   withCreatorMasteryDefinitions,
 } from '@sistemazero/core/journey'
+import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { AdultJourneyRepository } from '../../domain/ports/adult-journey-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -38,6 +39,8 @@ export class AdultJourneyService {
     private readonly repository: AdultJourneyRepository,
     private readonly courses: Pick<CourseRepository, 'findCourseById' | 'findCoursesByIds'>,
     private readonly clock: () => Date,
+    /** Trilhas por faixa (T8): a fonte das ferramentas do adulto (a política do Realizador). */
+    private readonly tools: AdultToolGate,
     private readonly readMasteryFacts: MasteryJourneyFactsReader = noMasteryJourneyFacts,
   ) {}
 
@@ -346,10 +349,13 @@ export class AdultJourneyService {
     }
   }
 
-  async assert(userId: string, capability: AdultCreatorCapability, privileged = false) {
+  /**
+   * Trilhas por faixa (T8): a ferramenta do adulto vem da política do Realizador, não mais da etapa
+   * da jornada adulta (que fica como histórico).
+   */
+  async assert(_userId: string, capability: AdultCreatorCapability, privileged = false) {
     if (privileged) return
-    const view = await this.get(userId)
-    if (!view.capabilities.includes(capability))
-      throw new AccessDeniedError('Conclua a etapa que libera esta ferramenta na jornada adulta.')
+    if (!(await this.tools.adultCapabilities()).includes(capability))
+      throw new AccessDeniedError('Esta ferramenta não está liberada para a faixa Realizador.')
   }
 }

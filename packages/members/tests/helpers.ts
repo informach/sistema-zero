@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { bandTools, type CreatorCapability } from '@sistemazero/core/creator-tools'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import {
   canonicalHmacMessage,
@@ -40,6 +41,8 @@ import {
 } from '../src/application/creations/creations.service'
 import { LessonDraftAccessService } from '../src/application/creations/lesson-draft-access.service'
 import { PintaLessonDraftService } from '../src/application/creations/pinta-lesson-draft.service'
+import { DEFAULT_REALIZADOR_TOOL_GATE } from '../src/application/creator-tools/adult-tool-gate'
+import type { ToolAccessService } from '../src/application/creator-tools/tool-access.service'
 import { AwardGamificationService } from '../src/application/gamification/award-gamification.service'
 import { ChallengeAdminService } from '../src/application/gamification/challenge-admin.service'
 import { ClaimMissionService } from '../src/application/gamification/claim-mission.service'
@@ -365,7 +368,12 @@ export function buildApp(
   })
   const adultProfileRepository = new InMemoryAdultProfileRepository()
   const adultJourneyRepository = new InMemoryAdultJourneyRepository(gamification)
-  const adultJourney = new AdultJourneyService(adultJourneyRepository, courses, clock)
+  const adultJourney = new AdultJourneyService(
+    adultJourneyRepository,
+    courses,
+    clock,
+    DEFAULT_REALIZADOR_TOOL_GATE,
+  )
   const adultProfile = new AdultProfileService(
     adultProfileRepository,
     clock,
@@ -430,6 +438,14 @@ export function buildApp(
   const usageTimeRepo = new InMemoryUsageTimeRepository()
   const usageTime = new UsageTimeService(usageTimeRepo, parentControls, clock)
   const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneySnapshots)
+  // Trilhas por faixa (T8): as ferramentas da criança nos testes (a faixa Faísca por padrão; o teste
+  // troca `kidsTools`). O adulto é Realizador.
+  const kidsTools: CreatorCapability[] = [...bandTools(new Map(), 'faisca')]
+  const toolAccessFake: Pick<ToolAccessService, 'capabilitiesOf'> = {
+    async capabilitiesOf(learner) {
+      return learner.kind === 'kids' ? [...kidsTools] : bandTools(new Map(), 'realizador')
+    },
+  }
   const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
   const checkAccess = new CheckAccessService(
     courses,
@@ -834,7 +850,7 @@ export function buildApp(
   )
   const getStudioUnlocks = new GetStudioUnlocksService(gamification, studioUnlocks, silentLogger)
   const authorizeFreeRuntime = new AuthorizeFreeRuntimeService(
-    new FreeStudioAccessService(accessCheck, getStudioUnlocks, kidsJourneyQuery, adultJourney),
+    new FreeStudioAccessService(accessCheck, getStudioUnlocks, toolAccessFake),
     opts.studioRuntimePolicy,
     opts.studioAuthoringPolicy,
     () => clock().getTime(),
@@ -866,9 +882,8 @@ export function buildApp(
       kidsJourneyQuery,
       adultJourney,
     ),
-    kidsJourneyQuery,
+    toolAccessFake,
     liveLessonAccess,
-    adultJourney,
     hub,
   )
   // Synthetic Auth protocol source: SQL/real-Auth acceptance is a separate probe.
@@ -1350,14 +1365,7 @@ export function buildApp(
             ),
         ),
         accessCheck,
-        getGamification: new GetGamificationService(
-          gamification,
-          clock,
-          kidsJourneyQuery,
-          kidsJourneyProfiles,
-          adultJourney,
-          parentControls,
-        ),
+        tools: toolAccessFake,
         credits: aiCredits,
         parentControls,
         internalToken: opts.internalToken,
@@ -1586,6 +1594,7 @@ export function buildApp(
   withLearnerTestHeaders(app, opts.internalToken === undefined ? learnerTestToken : null, clock)
   quizFixtureCourses.set(app, courses)
   return {
+    kidsTools,
     legacyChildrenStats,
     learningExecution,
     learnerSections,

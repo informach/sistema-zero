@@ -16,6 +16,9 @@ export function bandAuthoringGatewayRoutes(transforms: Route['transforms']): Rou
   const routes: [string, Method, string, string[], number, number][] = [
     ['age-bands-read', 'GET', 'age-bands', team, 120, 0],
     ['age-band-update', 'PATCH', 'age-bands/:band', admin, 30, 4_096],
+    // As ferramentas de cada faixa (T8).
+    ['age-band-tools-read', 'GET', 'age-band-tools', team, 120, 0],
+    ['age-band-tools-update', 'PUT', 'age-bands/:band/tools', admin, 30, 2_048],
     ['learning-area-create', 'POST', 'learning-areas', admin, 30, 2_048],
     ['learning-area-update', 'PATCH', 'learning-areas/:slug', admin, 60, 2_048],
     ['course-band-markings-read', 'GET', 'courses/:id/band-markings', team, 240, 0],

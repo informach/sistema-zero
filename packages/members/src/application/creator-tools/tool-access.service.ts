@@ -1,0 +1,111 @@
+import { ADULT_AGE_BAND, AGE_BANDS, type AgeBand, AgeBandSchema } from '@sistemazero/core/age-bands'
+import {
+  bandTools,
+  type CreatorCapability,
+  CreatorCapabilitySetSchema,
+  type LearnerToolsView,
+  learnerToolsView,
+} from '@sistemazero/core/creator-tools'
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import type { Logger } from '@sistemazero/core/logging'
+import { z } from 'zod'
+import {
+  BandAuthoringError,
+  bandAuthoringInvalid,
+  bandAuthoringNotFound,
+} from '../../domain/band-authoring/band-authoring'
+import type {
+  LearnerToolsRepository,
+  ToolPolicyRepository,
+} from '../../domain/creator-tools/tool-access'
+import type { LearnerBandService } from '../learner-band/learner-band.service'
+
+const ToolPolicyInputSchema = z.strictObject({ capabilities: CreatorCapabilitySetSchema })
+
+/**
+ * Trilhas por faixa (T8): as ferramentas de cada pessoa. Criança: a política da faixa efetiva ∪ o que
+ * alguma faixa já liberou ∪ o que a Jornada concedeu (`learnerToolsView` do core); o que a faixa de
+ * agora libera fica guardado. Adulto: a política do Realizador. Substitui a Jornada como fonte das
+ * capacidades.
+ */
+export class ToolAccessService {
+  constructor(
+    private readonly deps: {
+      policy: ToolPolicyRepository
+      learners: LearnerToolsRepository
+      bands: Pick<LearnerBandService, 'ofProfiles'>
+      logger: Pick<Logger, 'warn'>
+    },
+  ) {}
+
+  async ofProfile(profileId: string, signal?: AbortSignal): Promise<LearnerToolsView> {
+    const id = profileId.toLowerCase()
+    const [bands, policy, retained, legacyJourney] = await Promise.all([
+      this.deps.bands.ofProfiles([id], { signal }),
+      this.deps.policy.policy(),
+      this.deps.learners.retained(id),
+      this.deps.learners.legacyJourney(id),
+    ])
+    const band = bands.get(id)?.band ?? null
+    const view = learnerToolsView({ band, policy, retained, legacyJourney })
+    if (band !== null) {
+      const fresh = bandTools(policy, band).filter((capability) => !retained.includes(capability))
+      // Guardar é melhor-esforço: a ferramenta vale agora pela faixa mesmo se a gravação falhar.
+      await this.deps.learners.retain(id, band, fresh).catch((error: unknown) =>
+        this.deps.logger.warn('members.tools.retain_failed', {
+          error: error instanceof Error ? error.name : 'unknown',
+        }),
+      )
+    }
+    return view
+  }
+
+  async ofAdult(): Promise<LearnerToolsView> {
+    return learnerToolsView({
+      band: ADULT_AGE_BAND,
+      policy: await this.deps.policy.policy(),
+      retained: [],
+      legacyJourney: [],
+    })
+  }
+
+  ofIdentity(identity: LearningStorageIdentity, signal?: AbortSignal): Promise<LearnerToolsView> {
+    return identity.kind === 'adult_account'
+      ? this.ofAdult()
+      : this.ofProfile(identity.profileId, signal)
+  }
+
+  /** As capacidades de agora de quem aprende (para as conferências do servidor). */
+  async capabilitiesOf(
+    learner: { kind: 'kids'; profileId: string } | { kind: 'adult' },
+  ): Promise<readonly CreatorCapability[]> {
+    return (
+      learner.kind === 'adult' ? await this.ofAdult() : await this.ofProfile(learner.profileId)
+    ).capabilities
+  }
+
+  // ── Autoria (Faixas › Recursos das ferramentas) ─────────────────────────────────────────────
+
+  async policies(): Promise<{ band: AgeBand; capabilities: readonly CreatorCapability[] }[]> {
+    const policy = await this.deps.policy.policy()
+    return AGE_BANDS.map((band) => ({ band, capabilities: bandTools(policy, band) }))
+  }
+
+  async updatePolicy(
+    actor: { userId: string },
+    rawBand: string,
+    input: unknown,
+  ): Promise<{ band: AgeBand; capabilities: readonly CreatorCapability[] }> {
+    const band = AgeBandSchema.safeParse(rawBand)
+    if (!band.success) throw bandAuthoringNotFound('Não encontramos esta faixa.')
+    const parsed = ToolPolicyInputSchema.safeParse(input)
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0]
+      throw issue?.code === 'custom'
+        ? bandAuthoringInvalid(issue.message)
+        : new BandAuthoringError('BAND_AUTHORING_INVALID', 'Confira as ferramentas da faixa.')
+    }
+    await this.deps.policy.save(band.data, parsed.data.capabilities, actor.userId)
+    return { band: band.data, capabilities: bandTools(await this.deps.policy.policy(), band.data) }
+  }
+}

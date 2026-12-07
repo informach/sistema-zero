@@ -1,3 +1,4 @@
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import type { CourseAudience } from '../../domain/course/course'
 import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { ESTUDIO_ACCESS_REF, type MissionAccessPredicate } from '../../domain/gamification/missions'
@@ -7,8 +8,6 @@ import {
   NO_ADULT_JOURNEY_READING,
 } from '../../domain/learning/course-enrollment'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 
 /** Metadados e pedagogia compartilhados; active é V1 real e owner continua A, nunca C. */
 export async function readMissionCatalogue(input: {
@@ -21,14 +20,10 @@ export async function readMissionCatalogue(input: {
     CourseRepository,
     'listPublishedCourses' | 'findAccessibleCoursesBySlugs' | 'adultJourneyReading'
   >
-  kids: Pick<KidsJourneyQueryService, 'get'>
-  adult: Pick<AdultJourneyService, 'get'>
+  /** Trilhas por faixa (T8): as ferramentas de quem aprende (a faixa, o guardado e a Jornada). */
+  capabilities: readonly CreatorCapability[]
 }) {
-  const { owner, audience, privileged, active, courses } = input,
-    capabilities =
-      audience === 'kids'
-        ? (await input.kids.get(owner)).earned.capabilities
-        : (await input.adult.get(owner.userId, privileged)).capabilities,
+  const { audience, privileged, active, courses, capabilities } = input,
     // Jornada única (J7): depois da conversão, o adulto tem o curso da Jornada no lugar da cópia.
     reading = audience === 'adult' ? await courses.adultJourneyReading() : NO_ADULT_JOURNEY_READING,
     selected = courseEnrollments(active, audience, reading.aliases),

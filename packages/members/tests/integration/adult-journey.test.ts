@@ -63,7 +63,8 @@ test('Admin cadastra etapas planejadas pela API e aluno não recebe ferramentas 
   expect(view.stages).toHaveLength(7)
   expect(view.stages.every((stage) => !stage.completed && !stage.available)).toBe(true)
   expect(view.capabilities).toEqual([])
-  await expect(ctx.adultJourney.assert(userId, 'studio')).rejects.toThrow('Conclua a etapa')
+  // Trilhas por faixa (T8): a ferramenta do adulto vem da política do Realizador, não da etapa.
+  await expect(ctx.adultJourney.assert(userId, 'studio')).resolves.toBeUndefined()
   expect((await ctx.adultJourney.get(userId, true)).capabilities).toContain('pro')
 })
 
@@ -145,7 +146,7 @@ test('depois da conversão do histórico (J5c), a política aceita o curso da Jo
   expect((await ctx.adultJourney.configure(policy(kids.courseId), 0)).version).toBe(1)
 })
 
-test('XP e licença não liberam ferramenta; marco adulto libera e edição futura preserva conquista', async () => {
+test('trilhas por faixa (T8): a licença adulta basta (o adulto é Realizador); a jornada adulta fica como histórico', async () => {
   const ctx = buildApp()
   const course = seedSampleCourse(ctx.courses)
   await ctx.adultJourney.configure(policy(course.courseId), 0)
@@ -159,24 +160,7 @@ test('XP e licença não liberam ferramenta; marco adulto libera e edição futu
   }
   const upload = () =>
     request(ctx, '/creations/studio/meu-jogo/upload?audience=adult', 'POST', body)
-  ctx.gamification.events.push({
-    userId,
-    audience: 'adult',
-    sourceType: 'lesson_complete',
-    sourceId: crypto.randomUUID(),
-    amount: 10000,
-    createdAt: new Date(),
-  })
-  expect((await upload()).status).toBe(403)
-  ctx.gamification.events.push({
-    userId,
-    audience: 'kids',
-    sourceType: 'course_complete',
-    sourceId: course.courseId,
-    amount: 0,
-    createdAt: new Date(),
-  })
-  expect((await upload()).status).toBe(403)
+  expect((await upload()).status).toBe(200)
   ctx.gamification.events.push({
     userId,
     audience: 'adult',
@@ -263,7 +247,7 @@ test('remix adulto não aceita jogo Kids nem gera marco cruzado', async () => {
   ).toEqual(['adult'])
 })
 
-test('IA adulta exige formação avançada e licença própria; perfil infantil não pode consumi-la', async () => {
+test('IA adulta exige a licença própria (a ferramenta vem do Realizador); perfil infantil não pode consumi-la', async () => {
   const ctx = buildApp()
   const course = seedSampleCourse(ctx.courses)
   const row = ctx.courses.courses.find((item) => item.id === course.courseId)
@@ -273,7 +257,7 @@ test('IA adulta exige formação avançada e licença própria; perfil infantil 
   const consume = () =>
     request(ctx, '/ai-usage/consume?audience=adult', 'POST', { feature: 'studio-describe' })
   expect((await consume()).status).toBe(403)
-  expect((await request(ctx, '/ai-usage/me?audience=adult')).status).toBe(403)
+  expect((await request(ctx, '/ai-usage/me?audience=adult')).status).toBe(200)
   expect((await request(ctx, '/adult/pensa/projects')).status).toBe(403)
   grantLifetime(ctx.entitlements, { userId, courseRef: 'estudio-completo' })
   ctx.gamification.events.push({

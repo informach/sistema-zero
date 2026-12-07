@@ -10,6 +10,7 @@ import {
 } from '../../src/application/adult-journey/adult-journey-seed'
 import { parseAdultJourneySeedArgs } from '../../src/application/adult-journey/adult-journey-seed-args'
 import { runAdultJourneySeedOnce } from '../../src/application/adult-journey/adult-journey-seed-once'
+import { DEFAULT_REALIZADOR_TOOL_GATE } from '../../src/application/creator-tools/adult-tool-gate'
 import type { Course } from '../../src/domain/course/course'
 import { InMemoryAdultJourneyRepository } from '../fakes/adult-journey-in-memory'
 
@@ -141,6 +142,7 @@ test('a validação do Admin aceita o plano montado (IA na etapa avançada)', as
         ids.flatMap((id) => (byId.has(id) ? [byId.get(id) as unknown as Course] : [])),
     },
     () => new Date('2026-10-19T12:00:00Z'),
+    DEFAULT_REALIZADOR_TOOL_GATE,
   )
   const plan = buildAdultJourneySeed(fullCatalog)
   const saved = await service.configure(plan.policy, 0)

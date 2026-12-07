@@ -240,6 +240,11 @@ export interface GamificationMeView {
    * serviço sempre preenche; o repositório não a conhece.
    */
   ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
+  /**
+   * Trilhas por faixa (T8): as ferramentas de quem aprende (a faixa, o guardado e a Jornada antiga)
+   * e o que a próxima faixa acrescenta. O serviço sempre preenche.
+   */
+  tools?: import('@sistemazero/core/creator-tools').LearnerToolsView
   journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview

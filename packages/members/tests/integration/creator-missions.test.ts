@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { GetMissionsService } from '../../src/application/gamification/get-missions.service'
 import { ListMyCoursesService } from '../../src/application/list-my-courses/list-my-courses.service'
@@ -15,7 +16,7 @@ import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 const today = '2026-06-02'
 const now = new Date(`${today}T12:00:00Z`)
 
-test('free-creation missions wait for the journey without reshuffling or hiding completed legacy work', async () => {
+test('free-creation missions wait for the Studio tool of the band without reshuffling or hiding completed work', async () => {
   const ctx = buildApp()
   const ownsStudio = (ref: string) => ref === 'estudio-completo'
   const assigned = (id: string) => [
@@ -28,6 +29,7 @@ test('free-creation missions wait for the journey without reshuffling or hiding 
   if (!userId) throw new Error('No remix mission in fixture cohort')
   const accountId = randomUUID()
   grantLifetime(ctx.entitlements, { userId: accountId, courseRef: 'estudio-completo' })
+  const tools: CreatorCapability[] = []
   const service = new GetMissionsService(
     ctx.gamification,
     new AccessCheckService(ctx.entitlements, () => now),
@@ -41,7 +43,8 @@ test('free-creation missions wait for the journey without reshuffling or hiding 
       () => now,
       ctx.kidsJourneyQuery,
     ),
-    ctx.kidsJourneyQuery,
+    // Trilhas por faixa (T8): a criação livre espera a ferramenta Estúdio da faixa.
+    { capabilitiesOf: async () => [...tools] },
   )
   const read = async () => {
     const view = await service.execute(userId, accountId, 'kids')
@@ -67,28 +70,7 @@ test('free-creation missions wait for the journey without reshuffling or hiding 
     })),
   })
   expect((await read()).find((m) => m.slug === remix.slug)?.completed).toBe(true)
-  const foundation = seedSampleCourse(
-    ctx.courses,
-    'mission-foundation',
-    'published',
-    'kids',
-    false,
-    'primeiros-passos',
-    '2d',
-    1,
-  )
-  await ctx.gamification.award({
-    userId,
-    accountId,
-    audience: 'kids',
-    today,
-    now,
-    privileged: false,
-    events: [
-      { sourceType: 'course_complete', sourceId: foundation.courseId, amount: 0 },
-      { sourceType: 'course_showcased', sourceId: foundation.courseId, amount: 0 },
-    ],
-  })
+  tools.push('studio')
   const after = await read()
   expect(after.some((m) => m.slug === remix.slug)).toBe(true)
   expect(
@@ -142,7 +124,7 @@ test('content missions use the learner access and remaining events, preserving e
       () => now,
       ctx.kidsJourneyQuery,
     ),
-    ctx.kidsJourneyQuery,
+    { capabilitiesOf: async () => ['studio', 'pinta', 'molda'] },
   )
   const read = async (learner = userId) => {
     const view = await service.execute(learner, accountId, 'kids')
@@ -218,7 +200,7 @@ test('creation missions use frozen capabilities independently of rank and propag
       () => now,
       ctx.kidsJourneyQuery,
     ),
-    ctx.kidsJourneyQuery,
+    { capabilitiesOf: async () => ['studio', 'pinta', 'molda'] },
   )
   const result = await service.execute(userId, accountId, 'kids')
   expect(

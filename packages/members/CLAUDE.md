@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/members
 
+## As ferramentas por faixa no servidor (07/12/2026, trilhas por faixa, lote T8a, migration 0294)
+
+- **Fonte única:** `ToolAccessService` (`application/creator-tools/`). As ferramentas de quem aprende =
+  a política da faixa efetiva (`age_band_tool_policy`; sem linha, o padrão do core
+  `AGE_BAND_DEFAULT_CAPABILITIES`) ∪ o que a criança já guardou (`learner_retained_capabilities`) ∪
+  as capacidades da Jornada antiga (`kids_journey_earned.capabilities`, só leitura, como histórico).
+  Nada ganho é retirado: cada leitura do perfil guarda as ferramentas da faixa atual (insert com a
+  cerca de exclusão e o `deleted_at` canônico, melhor esforço). Sem faixa (sem data de nascimento),
+  vale a primeira faixa (Faísca). O adulto e a equipe têm a política do Realizador. A regra pura é
+  `learnerToolsView`/`bandTools` em `@sistemazero/core/creator-tools`.
+- **Dentro de transação** (missões, `native-own-mission-facts.ts`): `learnerToolCapabilitiesOn` lê a
+  faixa do retrato guardado (`learner_band_snapshots`), sem chamar Auth nem escolas.
+- **Consumidores migrados:** `/gamification/me` (campo `tools`: faixa, capacidades e o que a próxima
+  faixa soma), Estúdio livre (`free-studio-access.service.ts`; a equipe tem tudo), catálogo de
+  missões (`mission-catalogue.ts` recebe as capacidades), conferência do Molda dos Cenários, Pensa
+  (`pensa.routes.ts`: `tools` no lugar de `getGamification`) e o portão das ferramentas do adulto
+  (`AdultJourneyService` recebe um `AdultToolGate`: a política do Realizador decide).
+- **Admin:** `GET /members/admin/age-band-tools` e `PUT /members/admin/age-bands/:band/tools` (guarda
+  editorial; no gateway em `band-authoring-routes.ts`).
+- Remoção: `learner_retained_capabilities` entra na cobertura (`deleted`), no passo por perfil e na
+  purga de dados.
+- ⚠️ Teste de banco: no Bun 1.3.11, `expect(consulta).rejects` sobre o postgres-js trava até o
+  tempo-limite; confira a recusa com `.then(() => null, (e) => e.message)` (`tests/db/band-tools.test.ts`).
+- Ainda falta (T8b): as telas e o member-shell (`studio-unlocks.ts`, `kids-journey-access.ts`, Zappy,
+  Pensa no shell, Molda do Kids, `tool-lock.ts` do Família, telas `kids-journey-locked-*`), o Pinta
+  essencial e separar o currículo das travas no `courseState`.
+
 ## O fim da trava da Jornada no acesso (07/12/2026, trilhas por faixa, lote T7a)
 
 - A posição na Jornada não trava mais nenhum curso: saíram o `CourseJourneyLockedError` (423

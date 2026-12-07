@@ -107,6 +107,10 @@ import type {
   StudioSealedReceipt,
 } from '@sistemazero/core/creations/studio-sealed-storage'
 import type { StudioSealedTicket } from '@sistemazero/core/creations/studio-sealed-writer'
+import {
+  CREATOR_CAPABILITIES as TOOL_CAPABILITIES,
+  type CreatorCapability as ToolCapability,
+} from '@sistemazero/core/creator-tools'
 import type { HelpTutorialDocument } from '@sistemazero/core/help'
 import { INSTITUTION_GRADES, type InstitutionGrade } from '@sistemazero/core/institutions'
 import type {
@@ -636,6 +640,50 @@ export const ageBandSettings = members.table(
       'age_band_settings_grades_check',
       sql`${t.suggestedGrades} is null or (jsonb_typeof(${t.suggestedGrades}) = 'array' and ${t.suggestedGrades} <@ to_jsonb(array[${sqlList(INSTITUTION_GRADES)}]::text[]))`,
     ),
+  ],
+)
+
+/**
+ * Trilhas por faixa (T8, migration 0294): as ferramentas que cada faixa libera (Faixas › Recursos das
+ * ferramentas). Sem linha, vale o padrão do core (`AGE_BAND_DEFAULT_CAPABILITIES`).
+ */
+export const ageBandToolPolicy = members.table(
+  'age_band_tool_policy',
+  {
+    band: text('band').$type<AgeBand>().primaryKey(),
+    capabilities: jsonb('capabilities').$type<ToolCapability[]>().notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('age_band_tool_policy_band_check', sql`${t.band} in (${sqlList(AGE_BANDS)})`),
+    check(
+      'age_band_tool_policy_capabilities_check',
+      sql`jsonb_typeof(${t.capabilities}) = 'array' and ${t.capabilities} <@ to_jsonb(array[${sqlList(TOOL_CAPABILITIES)}]::text[])`,
+    ),
+  ],
+)
+
+/**
+ * Trilhas por faixa (T8): o que alguma faixa já liberou para a criança. Nada liberado é retirado: se
+ * ela entra numa turma de faixa menor, continua com o que tinha. Apagado com a criança.
+ */
+export const learnerRetainedCapabilities = members.table(
+  'learner_retained_capabilities',
+  {
+    profileId: uuid('profile_id').notNull(),
+    capability: text('capability').$type<ToolCapability>().notNull(),
+    /** A faixa que liberou primeiro. */
+    band: text('band').$type<AgeBand>().notNull(),
+    grantedAt: timestamp('granted_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'learner_retained_capabilities_pk', columns: [t.profileId, t.capability] }),
+    check(
+      'learner_retained_capabilities_capability_check',
+      sql`${t.capability} in (${sqlList(TOOL_CAPABILITIES)})`,
+    ),
+    check('learner_retained_capabilities_band_check', sql`${t.band} in (${sqlList(AGE_BANDS)})`),
   ],
 )
 

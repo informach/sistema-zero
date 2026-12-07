@@ -2,8 +2,7 @@ import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { AccessCheckService } from '../access-check/access-check.service'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import type { ToolAccessService } from '../creator-tools/tool-access.service'
 import type { GetStudioUnlocksService } from '../studio-unlocks/get-studio-unlocks.service'
 
 export interface FreeStudioActor {
@@ -19,8 +18,8 @@ export class FreeStudioAccessService {
   constructor(
     private readonly access: Pick<AccessCheckService, 'execute'>,
     private readonly unlocks: Pick<GetStudioUnlocksService, 'execute'>,
-    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'get' | 'staffPreview'>,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'get'>,
+    /** Trilhas por faixa (T8): as ferramentas vêm da faixa (o adulto é Realizador). */
+    private readonly tools: Pick<ToolAccessService, 'capabilitiesOf'>,
   ) {}
 
   async execute(
@@ -32,14 +31,13 @@ export class FreeStudioAccessService {
     if (actor.readOnly)
       throw new AccessDeniedError('A sessão de suporte não pode executar projetos.')
     if (actor.audience === 'adult') {
-      if (actor.userId !== actor.accountId || !this.adultJourney)
-        throw new AccessDeniedError('Use sua conta adulta.')
-      const journey = await this.adultJourney.get(actor.userId, actor.privileged)
-      if (!journey.capabilities.includes('studio'))
-        throw new AccessDeniedError('A jornada adulta ainda não libera o Estúdio Completo.')
-      const pro = journey.capabilities.includes('pro')
+      if (actor.userId !== actor.accountId) throw new AccessDeniedError('Use sua conta adulta.')
+      const capabilities = await this.tools.capabilitiesOf({ kind: 'adult' })
+      if (!actor.privileged && !capabilities.includes('studio'))
+        throw new AccessDeniedError('A faixa Realizador não libera o Estúdio Completo.')
+      const pro = actor.privileged || capabilities.includes('pro')
       if (purpose === 'existing-pro' && !pro)
-        throw new AccessDeniedError('A jornada adulta ainda não libera projetos Pro.')
+        throw new AccessDeniedError('A faixa Realizador não libera projetos Pro.')
       if (!actor.privileged) {
         const ref = creativeToolAccessRef('estudio-completo', 'adult')
         const owned = await this.access.execute(actor.accountId, [ref])
@@ -47,31 +45,23 @@ export class FreeStudioAccessService {
           throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo adulto.')
       }
       const modes: ('blocks' | 'bridge')[] = ['blocks']
-      if (journey.capabilities.includes('bridge')) modes.push('bridge')
+      if (actor.privileged || capabilities.includes('bridge')) modes.push('bridge')
       return { pro, modes, blocks: await this.palette(actor, purpose, programmingLanguage) }
     }
     if (actor.audience !== 'kids') throw new AccessDeniedError('Público inválido.')
     // Team preview admitted by `resolveStudioFreeActor` → `resolveKidsStaffPreviewActor`: the
     // staff account or a profile of its OWN account. Support sessions were refused above
     // (`readOnly`) and at the HTTP boundary, so they never reach the preview.
-    if (actor.privileged) {
-      const preview = await this.kidsJourney.staffPreview()
-      return {
-        blocks: null,
-        pro: preview.capabilities.includes('pro'),
-        modes: preview.capabilities.includes('bridge')
-          ? ['blocks' as const, 'bridge' as const]
-          : ['blocks' as const],
-      }
-    }
+    // A prévia da equipe tem todas as ferramentas.
+    if (actor.privileged)
+      return { blocks: null, pro: true, modes: ['blocks' as const, 'bridge' as const] }
     const owned = await this.access.execute(actor.accountId, ['estudio-completo'], actor.userId)
     if (
       !owned.grants.includes('estudio-completo') &&
       !owned.communities.includes('estudio-completo')
     )
       throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo.')
-    const journey = await this.kidsJourney.get({ userId: actor.userId, accountId: actor.accountId })
-    const capabilities = journey.earned.capabilities
+    const capabilities = await this.tools.capabilitiesOf({ kind: 'kids', profileId: actor.userId })
     const reward = {
       pro: capabilities.includes('pro'),
       modes: capabilities.includes('bridge')
@@ -79,11 +69,11 @@ export class FreeStudioAccessService {
         : ['blocks' as const],
     }
     if (!capabilities.includes('studio'))
-      throw new AccessDeniedError('Seu nível ainda não libera o Estúdio Completo.')
+      throw new AccessDeniedError('Sua faixa ainda não libera o Estúdio Completo.')
     // Pro capability and an achievement in the selected language are independent requirements.
     if (purpose === 'existing-pro') {
       if (!reward.pro)
-        throw new AccessDeniedError('Seu nível ainda não libera projetos Pro no Estúdio Completo.')
+        throw new AccessDeniedError('Sua faixa ainda não libera projetos Pro no Estúdio Completo.')
       return { ...reward, blocks: await this.palette(actor, purpose, programmingLanguage) }
     }
     return { ...reward, blocks: await this.palette(actor, purpose, programmingLanguage) }

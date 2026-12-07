@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { bandTools } from '@sistemazero/core/creator-tools'
 import * as P from '@sistemazero/core/pensa'
 import { Elysia } from 'elysia'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
@@ -6,6 +7,7 @@ import { AdultJourneyService } from '../../src/application/adult-journey/adult-j
 import { GetAiCreditsService } from '../../src/application/ai-usage/get-ai-credits.service'
 import { GetAvatarsByProfilesService } from '../../src/application/avatar/get-avatars-by-profiles.service'
 import { GetCreationDownloadService } from '../../src/application/creations/creations.service'
+import { DEFAULT_REALIZADOR_TOOL_GATE } from '../../src/application/creator-tools/adult-tool-gate'
 import { AwardGamificationService } from '../../src/application/gamification/award-gamification.service'
 import { GetGamificationService } from '../../src/application/gamification/get-gamification.service'
 import { KidsJourneyProfilesService } from '../../src/application/kids-journey/kids-journey-profiles.service'
@@ -68,6 +70,7 @@ export async function nativePensa(
     new DrizzleAdultJourneyRepository(conn.db),
     new DrizzleCourseRepository(conn.db),
     () => now,
+    DEFAULT_REALIZADOR_TOOL_GATE,
   )
   const kidsJourneyRepository = new DrizzleKidsJourneyRepository(conn.db)
   // Staff preview is own-account only and still requires a real published policy.
@@ -129,7 +132,8 @@ export async function nativePensa(
     rewards,
     narrations: new DrizzlePensaNarrationsRepository(repo),
     accessCheck,
-    getGamification,
+    // Trilhas por faixa (T8): a criança do teste é do Construtor (Pensa e Zappy liberados).
+    tools: { capabilitiesOf: async () => bandTools(new Map(), 'construtor') },
     credits: new GetAiCreditsService({
       aiUsage: new DrizzleAiUsageRepository(conn.db),
       ...limits,

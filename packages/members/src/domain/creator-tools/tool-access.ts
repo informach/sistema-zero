@@ -1,0 +1,30 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
+
+/** Trilhas por faixa (T8): a política de ferramentas de cada faixa (sem linha = padrão do core). */
+export interface ToolPolicyRepository {
+  policy(): Promise<Map<AgeBand, CreatorCapability[]>>
+  save(band: AgeBand, capabilities: readonly CreatorCapability[], actorId: string): Promise<void>
+}
+
+/** O que a criança já tem fora da faixa de agora. */
+export interface LearnerToolsRepository {
+  /** O que alguma faixa já liberou (guardado). */
+  retained(profileId: string): Promise<CreatorCapability[]>
+  /**
+   * Guarda o que a faixa liberou (só acrescenta). Nunca grava para perfil apagado ou cercado para
+   * apagar.
+   */
+  retain(
+    profileId: string,
+    band: AgeBand,
+    capabilities: readonly CreatorCapability[],
+  ): Promise<void>
+  /** O que a Jornada do Criador concedeu (histórico, `kids_journey_earned`). */
+  legacyJourney(profileId: string): Promise<CreatorCapability[]>
+}
+
+/** As ferramentas do adulto (a política do Realizador): a fonte do `AdultJourneyService.assert`. */
+export interface AdultToolGate {
+  adultCapabilities(): Promise<readonly CreatorCapability[]>
+}

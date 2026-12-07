@@ -10,6 +10,7 @@ import { NativeOwnGamificationUnavailableError } from '../../domain/gamification
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
+import type { ToolAccessService } from '../creator-tools/tool-access.service'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
 import type {
   AuthorizedLearningCourse,
@@ -56,6 +57,8 @@ export class NativeOwnGamificationService {
       community: Pick<HubGateway, 'canUseAdultShowcase'>
       /** Trilhas por faixa (T4): a faixa de quem está na sessão. */
       bands: Pick<LearnerBandService, 'ofLearner'>
+      /** Trilhas por faixa (T8): as ferramentas de quem está na sessão. */
+      tools: Pick<ToolAccessService, 'ofIdentity'>
       clock: () => Date
     },
   ) {}
@@ -77,12 +80,13 @@ export class NativeOwnGamificationService {
     const remaining = Math.floor(Date.parse(context.validUntil) - context.assertCurrent())
     const deadline = new AbortController()
     const timer = setTimeout(() => deadline.abort(), Math.max(1, remaining - BAND_WINDOW_MARGIN_MS))
-    const [stored, ageBand] = await Promise.all([
+    const [stored, ageBand, tools] = await Promise.all([
       this.deps.store.me(context, presentation),
       this.deps.bands.ofLearner(context.identity, deadline.signal),
+      this.deps.tools.ofIdentity(context.identity, deadline.signal),
     ]).finally(() => clearTimeout(timer))
     context.assertCurrent()
-    const view: GamificationMeView = { ...stored, ageBand }
+    const view: GamificationMeView = { ...stored, ageBand, tools }
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
     // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.
     return withRanking &&
