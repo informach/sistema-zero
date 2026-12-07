@@ -216,6 +216,29 @@ class ModuleRegistryTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 p.value(['score'])
 
+    def test_file_budget_does_not_break_legacy_execution(self):
+        files = {'src/main.py': 'score = 7'}
+        files.update({f'src/unused{i}.py': '' for i in range(REGISTRY.MAX_FILES)})
+        with Project(files) as p:
+            p.execute()
+            self.assertEqual(p.main.score, 7)
+            with self.assertRaises(RuntimeError):
+                p.value(['score'])
+
+    def test_other_meta_finders_keep_order_and_are_not_called_twice(self):
+        with Project({'src/main.py': 'import helper', 'src/helper.py': 'score = 7'}) as p:
+            calls = []
+            class Finder:
+                def find_spec(self, name, path=None, target=None):
+                    if name == 'helper':
+                        calls.append(name)
+                    return None
+            finder = Finder()
+            sys.meta_path.insert(0, finder)
+            p.execute()
+            self.assertEqual(calls, ['helper'])
+            self.assertIs(sys.meta_path[0], finder)
+
     def test_instance_budget_is_technical_and_does_not_abort_the_program(self):
         with Project({'src/main.py': 'import helper', 'src/helper.py': 'score = 7'}) as p:
             p.execute()

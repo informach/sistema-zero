@@ -57,6 +57,7 @@ class _StudioModuleRegistry:
     def __init__(self, root, main, entrypoint, paths):
         self.root = os.path.realpath(root)
         self.main = main
+        self.entrypoint = entrypoint
         self.sources = set()
         self.records = {}
         self.sequence = 0
@@ -84,7 +85,6 @@ class _StudioModuleRegistry:
             self.sources.add(relative)
         if entrypoint not in self.sources:
             raise _StudioModuleIdentityError('O arquivo inicial não consta do snapshot.')
-        self.entrypoint = entrypoint
         # Adapt exactly the standard filesystem finder at its existing position.
         # Other finders retain their order and are called only once by Python.
         for index, finder in enumerate(sys.meta_path):
