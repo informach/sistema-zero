@@ -6,7 +6,12 @@ const target = kidsJourneyTargets.production
 const sha = 'a'.repeat(40)
 const oldSha = 'b'.repeat(40)
 const ids = {
-  members: ['11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222'],
+  members: [
+    '11111111-1111-4111-8111-111111111111',
+    '22222222-2222-4222-8222-222222222222',
+    // Um deployment de Members que outro operador pôs no ar durante a espera do Auth.
+    '66666666-6666-4666-8666-666666666666',
+  ],
   auth: ['33333333-3333-4333-8333-333333333333', '44444444-4444-4444-8444-444444444444'],
 }
 const localEnv = {
@@ -15,7 +20,12 @@ const localEnv = {
   RAILWAY_ENVIRONMENT_ID: target.environment,
 }
 function fixture(
-  options: { retire?: boolean; wrongContext?: boolean; wrongProjectProbe?: boolean } = {},
+  options: {
+    retire?: boolean
+    wrongContext?: boolean
+    wrongProjectProbe?: boolean
+    membersDrift?: boolean
+  } = {},
 ) {
   const retire = options.retire !== false
   const calls: Array<{ query: string; variables: Record<string, unknown> }> = []
@@ -67,7 +77,10 @@ function fixture(
           serviceInstance: {
             activeDeployments: [
               {
-                id: ids[service][deployed.has(service) ? 1 : 0],
+                id:
+                  options.membersDrift && service === 'members' && deployed.has('auth')
+                    ? ids.members[2]
+                    : ids[service][deployed.has(service) ? 1 : 0],
                 status: 'SUCCESS',
                 meta: { commitHash: deployed.has(service) ? sha : oldSha },
               },
@@ -141,6 +154,13 @@ describe('explicit production canonical backend boundary, without remote I/O', (
       'divergente',
     )
     expect(f.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
+  })
+  test('a Members deployment replaced while Auth retired blocks the production release', async () => {
+    const f = fixture({ membersDrift: true })
+    await expect(runKidsJourneyRollout({ mode: 'deploy', sha }, f.ports)).rejects.toThrow(
+      'Members mudou durante a onda',
+    )
+    expect(f.order).toEqual(['deploy-members', 'deploy-auth'])
   })
   test('old production deployment still blocks the exact same algorithm before the new Auth', async () => {
     const f = fixture({ retire: false })

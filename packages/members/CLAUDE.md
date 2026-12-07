@@ -91,13 +91,16 @@ os pais não escolheram.
   `scripts/release/kids-journey-bootstrap.mjs` (e o teste) e a porta `remote` (migrate/initialize/
   advance/publish/verify por SSH). `stagingJourney`/`uuidPattern` moram em
   `scripts/release/kids-journey-targets.mjs`. A produção registra `backendBarrier` no lugar de
-  `publishedVersion`.
+  `publishedVersion`. Revisão do FC2: depois do Auth retirado, `verifyActive(deadline, membersId)`
+  confere de novo que o Members ativo é o deployment desta onda, no mesmo SHA (senão falha fechado,
+  "Members mudou durante a onda"). A rota da coorte do Auth, que só o bootstrap chamava, saiu.
 - **Órfãos que saíram:** `listQualifyingJourneySlots`/`listJourneyCourseState` (os selos ficam em
   `listCourseMilestones`; `tests/db/course-milestones-sql.test.ts` prova o SQL dele) e o
   `JourneyCourseState`; `domain/gamification/levels.ts` (e o `JourneyCourseLevel`); o leitor dos
   fatos das Maestrias (`mastery-journey-facts.ts`, os dois); o `DrizzleAdultJourneyRepository`
   inteiro e `adult-journey-capture.ts` (sobra `syncAdultJourneyCurriculum`, da conversão J5);
-  `creator-journey-seed.ts` e `config/creator-journey-curriculum.json`; o script
+  `creator-journey-seed.ts` e `config/creator-journey-curriculum.json`; `creator-journey-course-grants.ts`
+  (a tabela `creator_journey_course_grants` fica como histórico: a purga e a classificação a leem); o script
   `finalize-first-steps-rollout.ts` (e o `career:finalize-first-steps`, a linha do Dockerfile) com o
   teste `journey-snapshot-release`; o seed de QA `seed-kids-49.mjs`; o bootstrap da pilha de QA
   (`tests/e2e/adult-parity-stack.mjs`, o manifesto perdeu `policyVersion`) e da pilha local
@@ -163,10 +166,9 @@ os pais não escolheram.
   um dono já conhecido; teste que chama o serviço direto, ou usa a conta como perfil, registra com
   `kidsJourneySnapshots.owners.set(perfil, conta)`. O perfil não admitido é marcado em
   `unavailableProfiles`.
-- O leitor dos fatos das Maestrias (`readMasteryJourneyFacts`) fica: a reconciliação da admissão e
-  a conversão J5 ainda o usam (FC2). `domain/gamification/levels.ts` fica pelos leitores antigos do
-  ledger (FC2). Fica para o FC2 também a recusa de `sharedJourneyAnchor` ("Tire-o do currículo e
-  publique a Jornada"), que cita um editor que não existe mais.
+- (Histórico; resolvido no lote FC2.) O leitor dos fatos das Maestrias (`readMasteryJourneyFacts`)
+  e `domain/gamification/levels.ts` ficavam para o FC2, que os apagou; a recusa de
+  `sharedJourneyAnchor` ganhou a frase de hoje no FC2.
 
 ## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
 
@@ -175,7 +177,7 @@ os pais não escolheram.
   `AuthorizeMasteryReviewRuntimeService`, `DrizzleMasteryRepository`, a porta e
   `ProfileScopedAccessService.kidsJourney()`. As tabelas `mastery_*` ficam como histórico (os envios
   pendentes ficam lá, sem fila nem prêmio). O leitor dos fatos (`mastery-journey-facts.ts`, com
-  `MasteryOwner`) fica para a projeção da admissão (o `courseCurriculum` saiu no FC1). A qualificação
+  `MasteryOwner`) ficou para a projeção da admissão até o lote FC2, que o apagou. A qualificação
   do `/me` nativo (`native-own-gamification.repository.ts`, CTE `pedagogical`) continua lendo
   `mastery_submissions`/`mastery_awards`: é a classificação do histórico do sujeito (fato de outra
   conta recusa), não o posto.
@@ -199,7 +201,7 @@ os pais não escolheram.
   Pensa sem `level`/`kidsJourney`. Saíram `KidsJourneyProfilesService`, `kids-student-level.ts` e
   `get`/`getMany`/`getManyStates`/`staffPreview`/`masteryContext`/`publishedCurriculum` do
   `KidsJourneyQueryService` (sobra o `courseCurriculum`, lote FC). `domain/gamification/levels.ts`
-  fica (a trava do curso `requiredLevel` e os leitores antigos do ledger).
+  ficou até o lote FC2, que o apagou junto com os leitores antigos do ledger.
 - **O registro do perfil continua conferido:** `KidsProfileRegistry` (`get-gamification.service.ts`)
   = a linha da admissão em `kids_journey_earned` (`readKidsRegistryOwners`, também dentro da
   transação do `/me` nativo). O `/me` Kids, a inspeção do Admin, o perfil público, o time do Pensa e
@@ -257,13 +259,12 @@ os pais não escolheram.
 - **Saíram:** `GET /members/journey/adult`, `GET/PUT /members/admin/journey/adult` (e a borda), o
   seed automático no boot, `scripts/seed-adult-journey*.ts`, `adult-journey-production-seed.ts`, o
   `publish-adult` do `seed-creator-journey.ts` e os scripts do `package.json`.
-- **Ficou (só leitura, nada grava a partir de leitura):** `AdultJourneyService.masteryContext` (as
+- **Ficou na época (histórico; o FK e o FC2 tiraram o que segue):** `AdultJourneyService.masteryContext` (as
   Maestrias do adulto, saem no lote seguinte) e `courseCurriculum` (não decide acesso, mas o Família
   ainda lê o `curriculum` do curso adulto: a ordem do "próximo curso" no Início, `nextJourneyCourse`,
-  e o aviso de publicar na comemoração da aula). ⚠️ O `DrizzleAdultJourneyRepository` mantém
-  `savePolicy`/`freezeGranted`/`insertPolicyIfAbsent` sem chamador de produção (só os testes de banco
-  da captura e da remoção); a captura na publicação da política Kids (`syncAdultJourneyCurriculum`)
-  ainda grava o histórico adulto. O `levelSlug` do adulto nas listas (`GetAvatarsByProfilesService`,
+  e o aviso de publicar na comemoração da aula). O `DrizzleAdultJourneyRepository` (com
+  `savePolicy`/`freezeGranted`/`insertPolicyIfAbsent`) e a captura saíram no lote FC2; sobra só
+  `syncAdultJourneyCurriculum`, da conversão J5. O `levelSlug` do adulto nas listas (`GetAvatarsByProfilesService`,
   posto legado pelos cursos qualificados) continua.
 - Testes: `tests/unit/adult-realizador-tools.test.ts`, `tests/integration/adult-realizador.test.ts`
   (substitui o `adult-journey.test.ts`) e o caso adulto de `tests/db/band-tools.test.ts` e de
@@ -330,10 +331,10 @@ os pais não escolheram.
 - **Fonte única:** `ToolAccessService` (`application/creator-tools/`). As ferramentas de quem aprende =
   a política da faixa efetiva (`age_band_tool_policy`; sem linha, o padrão do core
   `AGE_BAND_DEFAULT_CAPABILITIES`) ∪ o que a criança já guardou (`learner_retained_capabilities`) ∪
-  o que a Jornada antiga tinha dado, **congelado** na migration 0295
+  o que a Jornada antiga tinha dado, **congelado** na migration `0300_legacy_journey_tools`
   (`learner_legacy_journey_capabilities`). ⚠️ Nunca leia `kids_journey_earned.capabilities` como
-  fonte de ferramenta: ele ainda é reprojetado (Maestrias, admissão do perfil, publicação da política
-  da Jornada) até esses caminhos saírem (U1/U4), e liberaria Zappy e Pensa a uma criança da Faísca.
+  fonte de ferramenta: é histórico (desde o lote FC2 nenhum caminho o reprojeta; a admissão só grava
+  o registro vazio) e liberaria Zappy e Pensa a uma criança da Faísca.
   Nada ganho é retirado: cada leitura do perfil guarda as ferramentas da faixa atual (insert com a
   cerca de exclusão e o `deleted_at` canônico, melhor esforço) **pela faixa da IDADE** (decisão de
   07/12/2026, proteção do menor; ver a seção da 0304): o que só a turma liberou vale enquanto a faixa
@@ -4320,8 +4321,8 @@ e toda ferramenta caía no "Não consegui verificar agora…". Regra atual, numa
   (Ponte/IA/Pensa/Pro, Molda se parar antes de iniciante-3d) continuam fechadas, e o piso
   (abaixo) segura quem terminou as etapas existentes quando a equipe completar no Admin. O
   pre-deploy do Railway (`.railway/services/members.json`, fora do pacote) roda só `db:migrate`,
-  por isso o gatilho é o boot. Testes: `tests/unit/adult-journey-seed.test.ts` e
-  `tests/db/adult-journey.repository.test.ts` (concorrência e política do Admin intacta).
+  por isso o gatilho é o boot. Testes (histórico; o seed saiu no lote FA e o repositório no FC2):
+  `tests/unit/adult-journey-seed.test.ts` e `tests/db/adult-journey.repository.test.ts`.
 - **Produto avulso fora do seed** (`ADULT_JOURNEY_STANDALONE_COURSE_SLUGS`, hoje
   `no-comando-da-ia`): nunca vira requisito de etapa pelo seed (quem compra só o curso não pode
   travar a etapa, e a assinatura não inclui o curso). Sai em `plan.excluded` e no dry-run como
@@ -5453,8 +5454,9 @@ materializada de "o que o aluno PODE acessar agora") e **conteúdo+progresso**
    em manutenção e depois do commit da `0063`, executar (o script saiu no lote FC2) `career:finalize-first-steps --course-slug
    <slug> --confirm`. O comando move o curso e RECONGELA os dois marcos na mesma transação; não use o
    admin para separar as duas operações. Sem a finalização, o curso-base vira etapa futura e pode dar
-   423, portanto a janela não é cosmética. Provado contra Postgres em
-   `tests/db/journey-snapshot-release.test.ts`; runbook completo em `docs/jornada-do-criador.md`.
+   423, portanto a janela não é cosmética. Era provado contra Postgres em
+   `tests/db/journey-snapshot-release.test.ts` (apagado no lote FC2, com o script); runbook em
+   `docs/jornada-do-criador.md` (histórico).
    Não é contagem genérica: um slot repetido ou fora da jornada não substitui outro.
    🚨 **RETRATO LEGADO É PARCIAL — não teste o trio, teste campo a campo (14/08, achado no banco
    de staging).** Os três campos nasceram em migrations diferentes (`source_level` na `0030`,

@@ -101,7 +101,8 @@ function failureDetails(error, reason = 'operation-failed') {
  * então a onda não roda mais o bootstrap (migrate/initialize/advance/publish/verify por SSH). Sobra
  * a barreira da ordem: Members novo no ar e os antigos retirados (o preDeploy do Railway já rodou o
  * `db:migrate` antes do deployment ficar SUCCESS), depois o Auth novo no ar e os antigos retirados,
- * e só então os apps. No modo `verify` (só apps), depois do preflight readonly, o Members ativo
+ * e o Members conferido de novo (o mesmo deployment desta onda, no mesmo SHA), e só então os apps.
+ * No modo `verify` (só apps), depois do preflight readonly, o Members ativo
  * precisa ser único, saudável e versionado (a mesma régua da leitura remota de antes).
  */
 export async function runKidsJourneyRollout(input, ports) {
@@ -132,6 +133,9 @@ export async function runKidsJourneyRollout(input, ports) {
   ports.log({ stage: 'auth-deploy-and-retire', sha })
   const auth = await bounded(() => ports.deploy('auth', deadline))
   await bounded(() => ports.waitRetired('auth', auth, deadline))
+  // O Members precisa continuar o mesmo deployment (e o mesmo commit) depois da espera do Auth.
+  ports.log({ stage: 'members-still-active', deployment: members })
+  await bounded(() => ports.verifyActive(deadline, members))
   return { status: 'deployed' }
 }
 
@@ -679,13 +683,23 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
         throw rolloutFailure(error, { step, ...failureDetails(error) })
       }
     },
-    /** Readonly: o Members ativo é único, saudável e versionado (o upload sem commit não libera apps). */
-    async verifyActive(deadline = Number.POSITIVE_INFINITY) {
+    /**
+     * Readonly: o Members ativo é único, saudável e versionado (o upload sem commit não libera apps).
+     * Com `expectedId` (fim da onda `deploy`), ele também precisa ser o deployment desta onda, no SHA.
+     */
+    async verifyActive(deadline = Number.POSITIVE_INFINITY, expectedId = undefined) {
       let step = 'members-active-verify'
       try {
         checkTime(deadline)
-        await single('members', deadline)
+        const current = await single('members', deadline)
         checkTime(deadline)
+        if (
+          expectedId !== undefined &&
+          (current.id !== expectedId || current.meta?.commitHash !== sha)
+        ) {
+          step = 'members-active-changed'
+          throw new Error('Members mudou durante a onda')
+        }
         step = 'members-active-verified'
       } catch (error) {
         throw rolloutFailure(error, { step, ...failureDetails(error) })

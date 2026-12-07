@@ -51,7 +51,6 @@ import { ReadOwnParentSessionService } from '../../src/application/internal/read
 import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
 import { ReadPensaParticipantFactsService } from '../../src/application/internal/read-pensa-participant-facts.service'
 import { ReadProfileAgeBandsService } from '../../src/application/internal/read-profile-age-bands.service'
-import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from '../../src/application/login/login.service'
@@ -110,7 +109,6 @@ import {
   InMemoryUserRepository,
   silentLogger,
 } from '../fakes/in-memory'
-import { InMemoryProfileCohortRepository } from '../fakes/profile-cohort'
 import { testTokenIssuer } from '../helpers'
 
 const COMMUNITY_URL = 'http://localhost:3007'
@@ -471,9 +469,6 @@ function buildApp(
     ),
     users,
     profilesRepo,
-    readProfileCohort: new ReadProfileCohortService(
-      new InMemoryProfileCohortRepository(profilesRepo),
-    ),
     readProfileAgeBands: new ReadProfileAgeBandsService(profilesRepo),
     profiles: {
       listSiblings: new ListSiblingsService(profilesRepo),

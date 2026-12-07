@@ -1,5 +1,10 @@
 # Jornada do Criador e Estúdio
 
+> **Histórico (07/12/2026).** A Jornada do Criador foi substituída pelas faixas etárias e trilhas
+> (`docs/implantacao/trilhas-faixas/README.md`). A política, o posto, as Maestrias, o bootstrap e o
+> script `career:finalize-first-steps` saíram do código (lotes FA, FE, FK, FC1 e FC2); as tabelas
+> ficam como histórico. Nada deste documento descreve o sistema de hoje.
+
 Referência do modelo Kids canônico em implementação. A ativação integrada ainda precisa ser
 qualificada em staging; este texto não afirma que houve deploy. Detalhes e evidências ficam em
 [PRD e tarefas](../.compozy/tasks/kids-configurable-journey/README.md).
@@ -187,6 +192,8 @@ própria migration. O rollout deve ocorrer com o Community Kids em manutenção:
    ```sh
    bun run career:finalize-first-steps --course-slug <slug-do-curso-base> --confirm
    ```
+
+   (Histórico: o script saiu no lote FC2, 07/12/2026.)
 
 3. conferir no resultado o `courseId`, a quantidade de eventos e de perfis afetados;
 4. validar um comprador que ainda não concluiu e uma criança que já concluiu: o curso abre para os

@@ -1,6 +1,14 @@
 # CLAUDE.md — @sistemazero/auth
 
 
+## A coorte da Jornada Kids saiu (07/12/2026, trilhas por faixa, lote FC2)
+
+- Saíram `POST /auth/internal/kids-journey/profile-cohort` (`profile-cohort.routes.ts`),
+  `ReadProfileCohortService`, `DrizzleProfileCohortRepository`, a porta, o schema da consulta e os
+  testes só deles. O único chamador era o bootstrap da Jornada Kids do Members, que saiu no mesmo
+  lote: a admissão do perfil (`/members/internal/kids-journey/*`) grava só o registro, sem a
+  política publicada, e o recibo continua com `policyVersion` inteiro positivo (1).
+
 ## Exclusão definitiva do perfil da criança, lote 2 (06/12/2026)
 
 Plano completo: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano.md`.
@@ -80,7 +88,7 @@ Detalhe e limites em `docs/implantacao/escola/README.md` (seção E5). Réguas n
   `institution_badges` e `institution_school_sessions`. Só hashes (sha256 com prefixo por tipo).
   ⚠️ CHECK com coluna que pode ser NULL é escrito com `is not null and` (NULL passa num CHECK).
 - **⚠️ O perfil provisório não tem conta.** `profileFromRow` recusa linha sem conta; `findById`,
-  `listByIds`, `listActiveByIds`, a busca da equipe, a coorte, o backfill da família e o estudo
+  `listByIds`, `listActiveByIds`, a busca da equipe, o backfill da família e o estudo
   filtram `ownedProfilePredicate()` (`owned-profile.ts`). Leitor novo de `profiles` por id precisa
   do mesmo filtro ou tratar `accountUserId: string | null`.
 - **Rotas** (`school-access.routes.ts`, `SchoolAccessService`, `DrizzleSchoolAccessRepository`):

@@ -19,9 +19,10 @@ function fixture(options: { fail?: string } = {}) {
       calls.push(`retired:${service}:${id}`)
       if (options.fail === service) throw new Error('Old deployment has not retired')
     },
-    async verifyActive() {
-      calls.push('verify-active')
+    async verifyActive(_deadline?: number, expectedId?: string) {
+      calls.push(expectedId ? `verify-active:${expectedId}` : 'verify-active')
       if (options.fail === 'verify-active') throw new Error('Members is not versioned')
+      if (expectedId && options.fail === 'members-changed') throw new Error('Members mudou')
     },
     now: () => 0,
     log: () => {},
@@ -42,6 +43,7 @@ describe('staging Auth/Members deployment barrier', () => {
       'retired:members:members-deployment',
       'deploy:auth',
       'retired:auth:auth-deployment',
+      'verify-active:members-deployment',
     ])
   })
 
@@ -94,6 +96,14 @@ describe('staging Auth/Members deployment barrier', () => {
     if (fail === 'preflight') expect(f.calls).toEqual(['preflight'])
     if (fail === 'members' || fail === 'deploy:members')
       expect(f.calls).not.toContain('deploy:auth')
+  })
+
+  test('a Members deployment that changed while Auth retired blocks the release', async () => {
+    const f = fixture({ fail: 'members-changed' })
+    await expect(runKidsJourneyRollout({ sha, mode: 'deploy' }, f.ports)).rejects.toThrow(
+      'Members mudou',
+    )
+    expect(f.calls.at(-1)).toBe('verify-active:members-deployment')
   })
 
   test('app-only mode is readonly and does not redeploy the backend', async () => {

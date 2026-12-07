@@ -247,6 +247,37 @@ describe.skipIf(!target)(
       ).toEqual([completed])
     })
 
+    test('checkpoint pendente deixado por um Members antigo é retomado e completado', async () => {
+      const input = command()
+      // O Members antigo, sem a política publicada, deixava a operação gravada e pendente (âncora e
+      // registro canônico já feitos, sem a linha do registro Kids). Reproduz esse estado.
+      await materialize(input)
+      await current()
+        .db.update(learnerMaterializationOperations)
+        .set({ firstPolicyVersion: null, completedAt: null })
+        .where(eq(learnerMaterializationOperations.id, input.operationId))
+      await current()
+        .db.delete(kidsJourneyEarned)
+        .where(eq(kidsJourneyEarned.userId, input.learner.profileId))
+      expect(await materialize(input)).toMatchObject({
+        operationId: input.operationId,
+        status: 'materialized',
+        policyVersion: 1,
+      })
+      const [resumed] = await current()
+        .db.select()
+        .from(learnerMaterializationOperations)
+        .where(eq(learnerMaterializationOperations.id, input.operationId))
+      expect(resumed?.firstPolicyVersion).toBe(1)
+      expect(resumed?.completedAt instanceof Date).toBe(true)
+      expect(
+        await current()
+          .db.select({ accountId: kidsJourneyEarned.accountId })
+          .from(kidsJourneyEarned)
+          .where(eq(kidsJourneyEarned.userId, input.learner.profileId)),
+      ).toEqual([{ accountId: input.creatorAccountSnapshotId }])
+    })
+
     test('banco recusa checkpoint concluído sem versão pedagógica', async () => {
       const input = command()
       await materialize(input)

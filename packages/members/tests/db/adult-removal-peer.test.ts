@@ -691,6 +691,28 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     test('perfil e concessões individuais adultos não reaparecem depois do recibo', async () => {
       const s = await seed()
+      // O histórico da Jornada adulta (nada de produção grava mais, lote FC2): a purga o apaga.
+      const now = new Date(at)
+      await db()
+        .insert(adultJourneyGrants)
+        .values({ userId: s.accountId, capability: 'studio', policyVersion: 1, grantedAt: now })
+      await db().insert(adultJourneyReached).values({
+        userId: s.accountId,
+        position: 1,
+        policyVersion: 1,
+        reachedAt: now,
+        updatedAt: now,
+      })
+      await db().insert(creatorJourneyCourseGrants).values({
+        userId: s.accountId,
+        accountId: s.accountId,
+        audience: 'adult',
+        courseId: s.adultCourse,
+        policyVersion: 1,
+        grantedAt: now,
+      })
+      expect(await count(adultJourneyGrants, eq(adultJourneyGrants.userId, s.accountId))).toBe(1)
+      expect(await count(adultJourneyReached, eq(adultJourneyReached.userId, s.accountId))).toBe(1)
       await service(({ operationId }) => Response.json(purposeFor(operationId, s.accountId))).purge(
         {
           purpose: 'adult_removal_peer_v2',

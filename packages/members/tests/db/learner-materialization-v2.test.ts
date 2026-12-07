@@ -150,7 +150,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .sql`select to_char(auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as birth,creator_account_snapshot_id as origin from members.creation_subject_generations where subject_kind='learner_profile' and subject_id=${adult}::uuid`
       expect(anchor).toEqual({ birth: command.authProfileCreatedAtUTC6, origin: adult })
       expect(await counts(adult)).toEqual({ anchors: 1, canonical: 1, earned: 1, operations: 1 })
-      expect(await service.initializeLearnerV2(command)).toEqual(first)
+      // A repetição devolve o número gravado na operação concluída, não o número do registro de
+      // agora (lote FC2): um recibo de antes, com a versão da política daquela época, fica igual.
+      await database.connection.db
+        .update(learnerMaterializationOperations)
+        .set({ firstPolicyVersion: 7 })
+        .where(eq(learnerMaterializationOperations.id, command.operationId))
+      expect(await service.initializeLearnerV2(command)).toEqual({ ...first, policyVersion: 7 })
     })
     test('operação e âncora recusam geração divergente, mantendo o ACK original', async () => {
       const command = learnerMaterializationV2Fixture(),

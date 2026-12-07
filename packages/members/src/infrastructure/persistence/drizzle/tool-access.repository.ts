@@ -79,7 +79,7 @@ export class DrizzleToolAccessRepository implements ToolPolicyRepository, Learne
       on conflict (profile_id, capability) do nothing`)
   }
 
-  /** O que a Jornada tinha dado, congelado na migração 0295 (nunca o `kids_journey_earned` vivo). */
+  /** O que a Jornada tinha dado, congelado na `0300_legacy_journey_tools` (nunca o `kids_journey_earned` vivo). */
   async legacyJourney(profileId: string): Promise<CreatorCapability[]> {
     await this.beforeSql()
     const rows = await this.db

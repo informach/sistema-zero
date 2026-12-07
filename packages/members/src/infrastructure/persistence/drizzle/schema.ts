@@ -694,9 +694,9 @@ export const learnerRetainedCapabilities = members.table(
 
 /**
  * Trilhas por faixa (T8): o que a Jornada do Criador tinha dado a cada criança, congelado na migração
- * 0295 a partir de `kids_journey_earned`. É a fonte do "nada ganho é retirado" para a Jornada: o
- * `kids_journey_earned` ainda é reprojetado por caminhos antigos (Maestrias, admissão do perfil,
- * publicação da política) até eles saírem, e não pode mais liberar ferramenta. Só leitura depois da
+ * `0300_legacy_journey_tools` a partir de `kids_journey_earned`. É a fonte do "nada ganho é
+ * retirado" para a Jornada: o `kids_journey_earned` é histórico (lote FC2: nada o reprojeta mais) e
+ * não pode liberar ferramenta. Só leitura depois da
  * migração; a remoção da criança apaga as linhas.
  */
 export const learnerLegacyJourneyCapabilities = members.table(

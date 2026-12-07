@@ -70,7 +70,7 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
     return conn.sql`select account_id, level, capabilities, entry_tiers, expanded_tiers,
       reward_tiers, policy_version from members.kids_journey_earned where user_id=${subject.userId}`
   }
-  async function refusal(operation: () => Promise<unknown>) {
+  async function refusal(operation: () => Promise<unknown>, message?: string) {
     let caught: unknown
     try {
       await operation()
@@ -78,7 +78,9 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
       caught = error
     }
     expect(caught).toBeInstanceOf(Error)
+    if (message !== undefined) expect((caught as Error).message).toBe(message)
   }
+  const OTHER_ACCOUNT = 'Kids journey profile belongs to another account'
   async function purge(subject: KidsJourneyOwner) {
     if (subject.accountId === null)
       throw new Error('A prova de exclusão de conta exige conta real.')
@@ -161,13 +163,19 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
   test('perfil registrado ou com gamificação Kids de outra conta é recusado sem escrita', async () => {
     const taken = owner()
     await repo.initializeProfile(taken)
-    await refusal(() => repo.initializeProfile({ ...taken, accountId: randomUUID() }))
+    await refusal(
+      () => repo.initializeProfile({ ...taken, accountId: randomUUID() }),
+      OTHER_ACCOUNT,
+    )
     expect(await repo.listOwners([taken.userId])).toEqual([taken])
 
     const bound = owner()
     await conn.sql`insert into members.gamification_profiles(id,user_id,account_id,audience,created_at,updated_at)
       values (${randomUUID()},${bound.userId},${bound.accountId},'kids',now(),now())`
-    await refusal(() => repo.initializeProfile({ ...bound, accountId: randomUUID() }))
+    await refusal(
+      () => repo.initializeProfile({ ...bound, accountId: randomUUID() }),
+      OTHER_ACCOUNT,
+    )
     expect(await registered(bound)).toEqual([])
     expect(await repo.initializeProfile(bound)).toEqual({ version: 1 })
     expect(await repo.listOwners([bound.userId])).toEqual([bound])

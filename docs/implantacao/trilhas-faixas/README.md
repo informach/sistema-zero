@@ -495,6 +495,12 @@ fast-forward, sem push.
   smoke e do Dockerfile do members. Saiu o código órfão (leitores antigos do ledger, `levels.ts`,
   repositório adulto, seed do currículo, `finalize-first-steps-rollout`, seed de QA 49). Detalhes no
   `packages/members/CLAUDE.md` (lote FC2).
+- Revisão do FC2: a barreira confere de novo, depois do Auth, que o Members ativo é o mesmo
+  deployment da onda no mesmo SHA; a rota órfã do Auth `POST /auth/internal/kids-journey/profile-cohort`
+  (o bootstrap era o único chamador) saiu com o serviço, o repositório e os testes dela.
+- ⚠️ Pendência: `.railway/README.md` (seção "Primeiro rollout canônico Kids") ainda descreve o
+  bootstrap. Não foi editado porque qualquer mudança em `.railway/*` redeploya todos os serviços de
+  staging; atualizar junto com a próxima mudança de `.railway`.
 
 ### Integração na staging (para o lote F)
 - Ordem da promoção (revisão do U4): o members sobe ANTES do Admin, do Kids, do Família e do Escola.
