@@ -152,7 +152,7 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.problem.not-installed': 'Add Multiplayer to the project to test with four players.',
   'lab.problem.python': 'Python games do not open the four screens in the editor yet.',
   'lab.problem.engine':
-    'This kind of game does not open the four screens in the editor yet. For now, only 2D Game and Advanced 2D Game.',
+    'This kind of game does not open the four screens in the editor yet. For now, only 2D Game, Advanced 2D Game, 3D Game and Advanced 3D Game.',
   'lab.problem.kernel': 'Could not load the Multiplayer engine. Your project was kept.',
   'lab.problem.rules': 'The Multiplayer rules have a problem. Check the rule blocks.',
   'lab.problem.unsaved': 'Could not save the project before the test. Your project was kept.',
