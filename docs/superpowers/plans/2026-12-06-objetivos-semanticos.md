@@ -125,21 +125,50 @@ em projetos, progresso ou prêmios de alunos. A meta de desempenho integral cont
 medir também custo de autorização/materialização, frio e repetição. Conferência local: Biome leve
 em10 arquivos de código, sem ajustes/avisos e diff sem whitespace.
 
-### Lote em execução — namespace público e imports Python
+### Lote em qualificação — produtor do namespace público Python
 
-Acrescentar evidência nativa de ordem das declarações/imports, aliases diretos, exportações e
-limitações dinâmicas. Resolver módulos próprios pelo diretório real de importação do entrypoint,
-com identidade distinta para `__main__` e módulos importados. Preservar armazenamento local de
-`from ... import`/aliases, sem confundi-lo com a memória viva do exportador. A API propõe alvos de
-observação; não prova execução, inicialização saudável ou correção. Imports opacos/dinâmicos,
-colisões com módulos do SDK/stdlib e ciclos não resolvidos continuam inconclusivos. Namespace
-novo exige a capacidade própria no compilador; o leitor de inspeção mantém compatibilidade com
-SDKs já fixados, sem inventar namespace ausente. Provas nativas/SDK/matriz somente no GitHub.
+Implementada a evidência nativa opcional `bindings.namespace.version:1`: ordem das declarações,
+imports e aliases diretos, exportação literal `__all__`, raízes reservadas do compilador, slots
+com escrita fora do módulo e caminhos de mutação. Declarações condicionais, destruturação,
+encadeamento de aliases e definições decoradas permanecem incertas. Importações relativas não
+são rotuladas como stdlib por coincidência de nome. Reflexão, exportações dinâmicas e alterações
+de `sys.path`/`sys.modules`/importlib são limitações explícitas. O produtor não importa fontes,
+não executa callbacks, soluções, decorators ou anotações para descobrir nomes.
+
+A passagem nova é limitada pelo orçamento comum. A classificação de escrita fora do módulo
+percorre definições uma vez, sem cruzar todas as definições com cada símbolo. Caminhos e nomes
+públicos respeitam profundidade/tamanho também na fronteira nativa; eventos e mutações têm
+limites, deduplicação e validação de referências/escopos. O leitor admite relatórios de SDKs
+fixados anteriores sem inventar o campo ausente. A distribuição oficial única acrescenta a
+capacidade `python-public-namespace-v1`, mantendo Pinta e as demais capacidades.
+
+**Este lote entrega o produtor, não o resolvedor entre módulos.** O serviço Members ainda
+seleciona lote/grafo v2; não foi ligado ao julgamento nem passou a aceitar objetivos por esses
+metadados. A declaração não prova presença em runtime, valor, execução saudável ou correção.
+O resolvedor precisa exigir a capacidade e o campo nativo antes de consumi-los.
+
+#### Critérios do próximo consumidor entre módulos
+
+- Usar o diretório de importação real do entrypoint e resolver módulos/pacotes/namespace packages
+  próprios; `.pyi` não é módulo executável. Conservar identidades distintas para `__main__` e
+  módulos importados, mesmo quando o arquivo físico coincide.
+- Distinguir origem do valor de armazenamento local: `from ... import` e aliases preservam seu
+  slot local; não representam a memória viva do exportador. Reatribuições precisam de identidade
+  por ocorrência, não apenas arquivo/nome. Escritas globais em funções não podem descartar uma
+  memória legítima; os efeitos e valores continuam dependentes da observação real.
+- Confrontar raízes/APIs do SDK de EXECUÇÃO de cada projeto, incluindo módulos fornecidos, não
+  presumir os do compilador novo. A lista nativa reservada ajuda a detectar colisões; não é um
+  catálogo completo das APIs instaladas. Imports externos sem contrato/exports, colisões, ciclos
+  parciais e mutações não resolvidas permanecem inconclusivos.
+- Respeitar `__all__`, nomes privados e ordem de sobrescrita no `import *`. Não importar um módulo
+  só para inspecioná-lo nem executar a solução autoral. A API propõe alvos de observação sobre o
+  programa original; não aprova objetivos por uma previsão de estado.
+- Compartilhar orçamento/detachment, consultar só módulos necessários e provar a correspondência
+  em fixtures nativas com controles de resultado correto/incorreto, seguidos do SDK real.
 
 Referências da semântica: [import system](https://docs.python.org/3.14/reference/import.html),
 [import statement](https://docs.python.org/3.14/reference/simple_stmts.html#import) e
-[`__main__`](https://docs.python.org/3.14/library/__main__.html). Não executar soluções autorais
-para obter esse namespace nem importar módulos por inspeção estática.
+[`__main__`](https://docs.python.org/3.14/library/__main__.html).
 
 ### Próxima sequência técnica
 
