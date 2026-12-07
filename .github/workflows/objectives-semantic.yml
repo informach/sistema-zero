@@ -44,7 +44,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/serverProjectChecks.test.ts
       - run: bun --no-env-file test ./packages/studio-runtime/tests/runtime-image-files.test.ts
       - run: bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
-      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-namespace.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/python/language/readResult.test.ts src/python/language/session.test.ts src/runtime/python/inspection.test.ts src/runtime/python/sourceAnalysis.test.ts
       - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-inspection.test.ts
       - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts

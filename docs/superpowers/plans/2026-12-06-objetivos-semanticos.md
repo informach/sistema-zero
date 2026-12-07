@@ -233,6 +233,19 @@ Referências da semântica: [import system](https://docs.python.org/3.14/referen
 [import statement](https://docs.python.org/3.14/reference/simple_stmts.html#import) e
 [`__main__`](https://docs.python.org/3.14/library/__main__.html).
 
+### Lote em execução — projeção de módulos Python (07/12)
+
+Implementar a projeção pura de declarações entre módulos com inventário completo de caminhos,
+entrypoint real, identidade por módulo, ordem de imports, slots locais separados da origem e
+ocorrências de declaração distintas. O contrato SDK é entrada privada explícita do host, vinculado
+ao pin ORIGINAL: módulos pré-carregados/fallback, membros, exports e nomes iniciais/builtins.
+Nenhuma descoberta por execução ou lista genérica de nomes da stdlib. O curador concreto desse
+contrato, as sondas por instância e a ligação ao julgamento permanecem na sequência seguinte.
+
+Qualificar com fatos nativos em projetos de múltiplos arquivos, observações controladas apenas
+do aluno e controles negativos de escopo/identidade; compatibilidade com o SDK real em seguida.
+Não promover este componente como corretor pronto. Nenhum teste pesado local.
+
 ### Próxima sequência técnica
 
 1. Completar namespace/imports próprios e aliases/fluxo de valores; conceitos em escopos locais

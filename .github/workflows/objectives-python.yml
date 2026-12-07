@@ -46,13 +46,14 @@ jobs:
           node-version: '24'
       - run: node scripts/ci/verify-inspection-bind-mount.mjs
       - run: bun install --frozen-lockfile
+      - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/core/tsconfig.json
       - run: python -I -B packages/studio/scripts/python/verify-semantic-bindings.py
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-bindings-fixtures.json
       - run: python -I -B packages/studio/scripts/python/verify-python-namespace.py
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-namespace-fixtures.json
       - run: bun --no-env-file packages/studio/scripts/verify-python-role-resolution.ts python-role-fixtures.json "$(which python)"
       - run: bun --no-env-file packages/studio/scripts/verify-python-structure.ts "$(which python)"
-      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-namespace.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/python/language/readResult.test.ts src/python/language/session.test.ts src/runtime/python/inspection.test.ts src/runtime/python/sourceAnalysis.test.ts
       - uses: actions/upload-artifact@v4
         if: always()

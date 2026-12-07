@@ -1,0 +1,109 @@
+import { z } from 'zod'
+import { StudioSha256Schema } from './project-environment'
+import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
+
+export const StudioPythonPublicNameSchema = z
+  .string()
+  .min(1)
+  .max(limits.nameChars)
+  .refine(
+    (value) =>
+      value.normalize('NFKC') === value && /^[_\p{ID_Start}][_\p{ID_Continue}]*$/u.test(value),
+  )
+export const StudioPythonModuleNameSchema = z
+  .string()
+  .min(1)
+  .max(limits.callTargetChars)
+  .refine(
+    (value) =>
+      value.split('.').length <= limits.bindingDepth &&
+      value.split('.').every((part) => StudioPythonPublicNameSchema.safeParse(part).success),
+  )
+const target = z.strictObject({
+  module: StudioPythonModuleNameSchema,
+  member: StudioPythonPublicNameSchema.nullable(),
+})
+const initial = z.strictObject({ name: StudioPythonPublicNameSchema, target })
+/** Server-owned contract for the ORIGINAL execution SDK. This is declarative input,
+ * not SDK discovery, installation, runtime-state evidence or an authority grant.
+ * A concrete curator must capture/validate it against the selected SDK/configuration.
+ * null member inventory / star exports means unknown, never empty or wildcard.
+ */
+export const StudioPythonNamespaceSdkSchema = z
+  .strictObject({
+    runtimeManifestSha256: StudioSha256Schema,
+    modules: z
+      .array(
+        z.strictObject({
+          name: StudioPythonModuleNameSchema,
+          kind: z.enum(['module', 'package', 'namespace']),
+          preloaded: z.boolean(),
+          members: z
+            .array(
+              z.strictObject({
+                name: StudioPythonPublicNameSchema,
+                module: StudioPythonModuleNameSchema.nullable(),
+              }),
+            )
+            .max(limits.bindings)
+            .nullable(),
+          starExports: z
+            .union([
+              z.literal('public'),
+              z.array(StudioPythonPublicNameSchema).max(limits.bindings),
+            ])
+            .nullable(),
+        }),
+      )
+      .max(limits.bindingScopes),
+    mainGlobals: z.array(initial).max(limits.bindings),
+    builtins: z.array(initial).max(limits.bindings),
+  })
+  .superRefine((sdk, ctx) => {
+    const fail = (message: string) => ctx.addIssue({ code: 'custom', message })
+    const modules = new Map(sdk.modules.map((module) => [module.name, module]))
+    if (modules.size !== sdk.modules.length) fail('O contrato SDK repete um módulo.')
+    let names = sdk.mainGlobals.length + sdk.builtins.length
+    for (const module of sdk.modules) {
+      if (module.name === '__main__') fail('O SDK não pode substituir o módulo do projeto.')
+      names +=
+        (module.members?.length ?? 0) +
+        (Array.isArray(module.starExports) ? module.starExports.length : 0)
+      if (
+        module.members &&
+        new Set(module.members.map((member) => member.name)).size !== module.members.length
+      )
+        fail('O contrato SDK repete um membro.')
+      if (
+        Array.isArray(module.starExports) &&
+        new Set(module.starExports).size !== module.starExports.length
+      )
+        fail('O contrato SDK repete uma exportação.')
+      const parent = module.name.includes('.')
+        ? module.name.slice(0, module.name.lastIndexOf('.'))
+        : undefined
+      if (parent) {
+        const owner = modules.get(parent)
+        if (!owner || owner.kind === 'module' || (module.preloaded && !owner.preloaded))
+          fail('A hierarquia SDK é inconclusiva.')
+      }
+      for (const member of module.members ?? [])
+        if (member.module !== null && !modules.has(member.module))
+          fail('O membro SDK aponta para módulo ausente.')
+    }
+    if (names > limits.bindingTokens) fail('O contrato SDK excede o orçamento público.')
+    for (const entries of [sdk.mainGlobals, sdk.builtins]) {
+      if (new Set(entries.map((entry) => entry.name)).size !== entries.length)
+        fail('O contrato SDK repete um nome inicial.')
+      for (const entry of entries) {
+        const module = modules.get(entry.target.module)
+        if (
+          !module ||
+          (entry.target.member !== null &&
+            !module.members?.some((member) => member.name === entry.target.member))
+        )
+          fail('O nome inicial SDK não possui contrato explícito.')
+      }
+    }
+  })
+export type StudioPythonNamespaceSdk = z.infer<typeof StudioPythonNamespaceSdkSchema>

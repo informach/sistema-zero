@@ -1,0 +1,522 @@
+import { ProjectStructureAnalysisLimitError } from '../learning/project-analysis-limit'
+import { ProjectSymbolResolutionError } from '../learning/project-symbol-resolution'
+import {
+  StudioPortablePathSchema,
+  StudioPythonEntrypointSchema,
+  StudioSha256Schema,
+  studioPortableFileConflict,
+} from './project-environment'
+import { type StudioPythonBindings, StudioPythonBindingsSchema } from './python-bindings'
+import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
+import {
+  StudioPythonModuleNameSchema,
+  type StudioPythonNamespaceSdk,
+  StudioPythonNamespaceSdkSchema,
+  StudioPythonPublicNameSchema,
+} from './python-namespace-sdk'
+import { PYTHON_PUBLIC_NAMESPACE_FEATURE } from './python-runtime-features'
+import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
+
+export type StudioPythonNamespaceFile = { path: string; bindings?: StudioPythonBindings }
+export type StudioPythonNamespaceValue =
+  | {
+      kind: 'declaration'
+      module: string
+      file: string
+      name: string
+      binding: string
+      event: number
+    }
+  | { kind: 'module'; module: string }
+  | { kind: 'external'; module: string; name: string }
+  | { kind: 'unknown' }
+export type StudioPythonNamespaceStorage = {
+  module: string
+  file: string | null
+  name: string
+  binding: string | null
+  event: number | null
+}
+export type StudioPythonNamespaceLookup =
+  | {
+      status: 'candidate'
+      context: { revision: string; runtimeManifestSha256: string }
+      access: { module: string; path: string[] }
+      storage: StudioPythonNamespaceStorage
+      value: StudioPythonNamespaceValue
+    }
+  | {
+      status: 'missing-declaration'
+      context: { revision: string; runtimeManifestSha256: string }
+      access: { module: string; path: string[] }
+    }
+type Slot = { storage: StudioPythonNamespaceStorage; value: StudioPythonNamespaceValue }
+type Source = 'project' | 'sdk' | 'namespace'
+type Module = {
+  id: string
+  file: string | null
+  kind: 'module' | 'package' | 'namespace'
+  source: Source
+  ownPath: string | null
+  packageName: string | null
+  slots: Map<string, Slot>
+  opaque: boolean
+  state: 'initializing' | 'ready'
+  facts: StudioPythonBindings | null
+  history: Map<string, Set<string>>
+}
+const unknown = (): StudioPythonNamespaceValue => ({ kind: 'unknown' })
+const cloneValue = (value: StudioPythonNamespaceValue): StudioPythonNamespaceValue => ({ ...value })
+
+/** Pure declaration/import projection, never an execution or grading proof.
+ * Caller MUST verify source hashes, receipt/compiler, revision, private-reference
+ * ownership and current authorization first. No source, SDK or learner code runs.
+ * The SDK contract belongs to the original execution pin, NOT the new compiler.
+ * Only imports reached by module declarations are projected. lookup never imports.
+ */
+export function prepareStudioPythonNamespace(input: {
+  revision: string
+  runtimeManifestSha256: string
+  compilerFeatures: readonly string[]
+  entrypoint: string
+  files: readonly StudioPythonNamespaceFile[]
+  directories: readonly string[]
+  sdk: StudioPythonNamespaceSdk
+}) {
+  let work = limits.nodes * 8,
+    chars = STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes * 2
+  const spend = (count = 1) => {
+    work -= count
+    if (work < 0) throw new ProjectStructureAnalysisLimitError()
+  }
+  function unresolved(): never {
+    throw new ProjectSymbolResolutionError()
+  }
+  // Closed JSON-tree preflight before per-field schema allocation. Also excludes
+  // caller-owned graph cycles/aliases; emitted native wire evidence is a JSON tree.
+  const stack: { value: unknown; depth: number }[] = [{ value: input, depth: 0 }]
+  const seen = new WeakSet<object>()
+  while (stack.length) {
+    spend()
+    const current = stack.pop()
+    if (!current) continue
+    if (current.depth > limits.bindingDepth) throw new ProjectStructureAnalysisLimitError()
+    if (typeof current.value === 'string') {
+      chars -= current.value.length
+      if (chars < 0) throw new ProjectStructureAnalysisLimitError()
+    } else if (current.value !== null && typeof current.value === 'object') {
+      if (seen.has(current.value)) unresolved()
+      seen.add(current.value)
+      for (const value of Object.values(current.value)) {
+        if (stack.length >= work) throw new ProjectStructureAnalysisLimitError()
+        stack.push({ value, depth: current.depth + 1 })
+      }
+    }
+  }
+  if (!input.compilerFeatures.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE)) unresolved()
+  const revision = StudioSha256Schema.parse(input.revision)
+  const runtimeManifestSha256 = StudioSha256Schema.parse(input.runtimeManifestSha256)
+  const entrypoint = StudioPythonEntrypointSchema.parse(input.entrypoint)
+  const sdk = StudioPythonNamespaceSdkSchema.parse(input.sdk)
+  if (sdk.runtimeManifestSha256 !== runtimeManifestSha256) unresolved()
+  if (input.files.length > limits.bindings || input.directories.length > limits.bindings)
+    throw new ProjectStructureAnalysisLimitError()
+  const files = new Map<string, StudioPythonNamespaceFile>()
+  let sourceCount = 0,
+    sourceBytes = 0
+  for (const file of input.files) {
+    spend()
+    const path = StudioPortablePathSchema.parse(file.path)
+    if (files.has(path)) unresolved()
+    if (file.bindings !== undefined) {
+      if (!/\.pyi?$/.test(path)) unresolved()
+      if (++sourceCount > STUDIO_PYTHON_INSPECTION_LIMITS.files)
+        throw new ProjectStructureAnalysisLimitError()
+      const bindings = StudioPythonBindingsSchema.parse(file.bindings)
+      sourceBytes += new TextEncoder().encode(JSON.stringify(bindings)).byteLength
+      if (sourceBytes > STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes)
+        throw new ProjectStructureAnalysisLimitError()
+      files.set(path, { path, bindings })
+    } else files.set(path, { path })
+  }
+  if (studioPortableFileConflict([...files.keys()]) || !files.has(entrypoint)) unresolved()
+  const directories = new Set<string>()
+  const addParents = (path: string) => {
+    const parts = path.split('/')
+    for (let index = 1; index < parts.length; index++) {
+      spend()
+      directories.add(parts.slice(0, index).join('/'))
+    }
+  }
+  for (const path of files.keys()) addParents(path)
+  const explicit = new Set<string>()
+  for (const raw of input.directories) {
+    const path = StudioPortablePathSchema.parse(raw)
+    if (explicit.has(path) || files.has(path)) unresolved()
+    explicit.add(path)
+    directories.add(path)
+    addParents(path)
+  }
+  if ([...directories].some((path) => files.has(path))) unresolved()
+  const root = entrypoint.includes('/') ? entrypoint.slice(0, entrypoint.lastIndexOf('/') + 1) : ''
+  const sdkModules = new Map(sdk.modules.map((module) => [module.name, module]))
+  const builtinNames = new Map(sdk.builtins.map((entry) => [entry.name, entry]))
+  const modules = new Map<string, Module>()
+  const sourceModules: Module[] = []
+  const maxModules = limits.bindingScopes * 2
+  const setSlot = (
+    module: Module,
+    name: string,
+    value: StudioPythonNamespaceValue,
+    binding: string | null = null,
+    event: number | null = null,
+  ) => {
+    spend()
+    if (!module.slots.has(name) && module.slots.size >= limits.bindings)
+      throw new ProjectStructureAnalysisLimitError()
+    module.slots.set(name, {
+      storage: { module: module.id, file: module.file, name, binding, event },
+      value,
+    })
+    if (value.kind === 'module') {
+      let history = module.history.get(name)
+      if (!history) {
+        history = new Set()
+        module.history.set(name, history)
+      }
+      history.add(value.module)
+    }
+  }
+  const make = (value: Omit<Module, 'slots' | 'history' | 'state'>) => {
+    spend()
+    if (modules.size >= maxModules) throw new ProjectStructureAnalysisLimitError()
+    const module: Module = { ...value, slots: new Map(), history: new Map(), state: 'initializing' }
+    modules.set(module.id, module)
+    return module
+  }
+  const sdkValue = (target: {
+    module: string
+    member: string | null
+  }): StudioPythonNamespaceValue => {
+    const module = loadSdk(target.module)
+    if (target.member === null) return { kind: 'module', module: module.id }
+    return module.slots.get(target.member)?.value ?? unresolved()
+  }
+  const loadSdk = (name: string): Module => {
+    spend()
+    const cached = modules.get(name)
+    if (cached)
+      return cached.source === 'sdk' || cached.source === 'namespace' ? cached : unresolved()
+    const descriptor = sdkModules.get(name) ?? unresolved()
+    const module = make({
+      id: name,
+      file: null,
+      kind: descriptor.kind,
+      source: 'sdk',
+      ownPath: null,
+      packageName:
+        descriptor.kind === 'module'
+          ? name.includes('.')
+            ? name.slice(0, name.lastIndexOf('.'))
+            : null
+          : name,
+      opaque: descriptor.members === null,
+      facts: null,
+    })
+    for (const member of descriptor.members ?? []) {
+      setSlot(
+        module,
+        member.name,
+        member.module === null
+          ? { kind: 'external', module: name, name: member.name }
+          : { kind: 'module', module: loadSdk(member.module).id },
+      )
+    }
+    module.state = 'ready'
+    return module
+  }
+  const own = (name: string, parent: Module | null) => {
+    if (parent?.source === 'sdk' || parent?.kind === 'module') return null
+    const path = parent
+      ? `${parent.ownPath}/${name.slice(name.lastIndexOf('.') + 1)}`
+      : `${root}${name}`
+    if (files.has(`${path}/__init__.py`))
+      return { file: `${path}/__init__.py`, path, kind: 'package' as const }
+    if (files.has(`${path}.py`)) return { file: `${path}.py`, path, kind: 'module' as const }
+    if (directories.has(path)) return { file: null, path, kind: 'namespace' as const }
+    return null
+  }
+  const moduleValue = (module: Module): StudioPythonNamespaceValue => ({
+    kind: 'module',
+    module: module.id,
+  })
+  const read = (module: Module, name: string, allowUnbound = false): Slot | undefined => {
+    spend()
+    if (module.opaque) unresolved()
+    const slot = module.slots.get(name)
+    if (slot) return slot
+    if (module.state === 'initializing' && !allowUnbound) unresolved()
+    return undefined
+  }
+  const member = (module: Module, name: string): StudioPythonNamespaceValue => {
+    const present = read(module, name, module.kind !== 'module')
+    if (present) return present.value
+    if (module.kind !== 'module') return moduleValue(load(`${module.id}.${name}`))
+    return unresolved()
+  }
+  const follow = (module: Module, path: readonly string[], builtin = false): Slot | undefined => {
+    spend(path.length)
+    let slot = read(module, path[0] ?? unresolved(), builtin)
+    if (!slot && builtin) {
+      const initial = builtinNames.get(path[0] ?? '')
+      if (initial)
+        slot = {
+          storage: {
+            module: module.id,
+            file: module.file,
+            name: initial.name,
+            binding: null,
+            event: null,
+          },
+          value: sdkValue(initial.target),
+        }
+    }
+    for (const name of path.slice(1)) {
+      if (!slot) return undefined
+      if (slot.value.kind !== 'module') return unresolved()
+      const owner = modules.get(slot.value.module) ?? unresolved()
+      slot = read(owner, name)
+    }
+    return slot
+  }
+  const baseName = (owner: Module, item: StudioPythonBindings['imports'][number]) => {
+    if (item.kind === 'module') return item.module
+    if (item.level === 0) return item.module ?? unresolved()
+    if (owner.packageName === null) return unresolved()
+    const parts = owner.packageName.split('.')
+    if (item.level > parts.length) return unresolved()
+    return [
+      ...parts.slice(0, parts.length - item.level + 1),
+      ...(item.module?.split('.') ?? []),
+    ].join('.')
+  }
+  const invalidate = (module: Module, path: readonly string[]) => {
+    spend(path.length)
+    if (path.length < 2) return
+    for (const id of module.history.get(path[0] ?? '') ?? []) {
+      let owner = modules.get(id) ?? unresolved()
+      let complete = true
+      for (const name of path.slice(1, -1)) {
+        const value = owner.slots.get(name)?.value
+        if (value?.kind !== 'module') {
+          complete = false
+          break
+        }
+        owner = modules.get(value.module) ?? unresolved()
+      }
+      if (complete) {
+        const name = path.at(-1) ?? unresolved()
+        const old = owner.slots.get(name)
+        setSlot(owner, name, unknown(), old?.storage.binding ?? null, old?.storage.event ?? null)
+      }
+    }
+  }
+  const project = (id: string, file: string | null, path: string, kind: Module['kind']): Module => {
+    const bindings = file === null ? null : (files.get(file)?.bindings ?? unresolved())
+    const namespace = bindings?.namespace
+    if (bindings && !namespace) unresolved()
+    // Changes to the import machinery affect the whole reached graph. No fallback
+    // to today's SDK or guessed search paths is allowed.
+    if (
+      namespace?.issues.includes('import-state') ||
+      bindings?.symbols.some(
+        (symbol) =>
+          symbol.scope === 's0' &&
+          ['__package__', '__path__', '__spec__', '__loader__'].includes(symbol.name) &&
+          symbol.writes > 0,
+      )
+    )
+      unresolved()
+    const module = make({
+      id,
+      file,
+      kind,
+      source: kind === 'namespace' ? 'namespace' : 'project',
+      ownPath: path,
+      packageName:
+        id === '__main__'
+          ? null
+          : kind === 'module'
+            ? id.includes('.')
+              ? id.slice(0, id.lastIndexOf('.'))
+              : null
+            : id,
+      opaque: Boolean(
+        bindings?.issues.some((issue) => issue !== 'star-import') ||
+          namespace?.issues.some((issue) => issue !== 'dynamic-exports'),
+      ),
+      facts: bindings,
+    })
+    sourceModules.push(module)
+    if (id === '__main__')
+      for (const entry of sdk.mainGlobals) setSlot(module, entry.name, sdkValue(entry.target))
+    if (!bindings || !namespace || module.opaque) {
+      module.state = 'ready'
+      return module
+    }
+    const symbols = new Map(bindings.symbols.map((symbol) => [symbol.id, symbol]))
+    const unstable = new Set(namespace.unstable)
+    for (const [event, step] of namespace.events.entries()) {
+      spend()
+      if (step.kind === 'binding' || step.kind === 'alias') {
+        const symbol = symbols.get(step.binding) ?? unresolved()
+        const value = unstable.has(symbol.id)
+          ? unknown()
+          : step.kind === 'binding'
+            ? {
+                kind: 'declaration' as const,
+                module: id,
+                file: file ?? unresolved(),
+                name: symbol.name,
+                binding: symbol.id,
+                event,
+              }
+            : cloneValue(follow(module, step.source, true)?.value ?? unknown())
+        setSlot(module, symbol.name, value, symbol.id, event)
+      } else if (step.kind === 'unknown') {
+        for (const binding of step.bindings) {
+          const symbol = symbols.get(binding) ?? unresolved()
+          setSlot(module, symbol.name, unknown(), binding, event)
+        }
+      } else if (step.kind === 'mutation') invalidate(module, step.path)
+      else {
+        const item = bindings.imports[step.index] ?? unresolved()
+        const loaded = load(baseName(module, item))
+        if (item.kind === 'star') {
+          if (loaded.facts?.namespace?.issues.includes('dynamic-exports')) unresolved()
+          const descriptor = loaded.source !== 'project' ? sdkModules.get(loaded.id) : undefined
+          const policy = descriptor
+            ? descriptor.starExports
+            : (loaded.facts?.namespace?.all ?? 'public')
+          const names =
+            policy === 'public'
+              ? [...loaded.slots.keys()].filter((name) => !name.startsWith('_'))
+              : policy
+          if (
+            names === null ||
+            loaded.state !== 'ready' ||
+            (loaded.opaque && !(descriptor && Array.isArray(policy) && policy.length === 0))
+          )
+            unresolved()
+          for (const name of names)
+            setSlot(module, name, cloneValue(member(loaded, name)), null, event)
+        } else {
+          const symbol = symbols.get(item.binding) ?? unresolved()
+          let value: StudioPythonNamespaceValue
+          if (item.kind === 'member') value = cloneValue(member(loaded, item.imported))
+          else if (item.bound === 'root')
+            value = moduleValue(load(item.module.split('.')[0] ?? unresolved()))
+          else {
+            // CPython dotted-as imports traverse the package's attributes. A
+            // shadowed child must not acquire the cached module's identity.
+            const parts = item.module.split('.')
+            if (parts.length > 1) {
+              let current = load(parts[0] ?? unresolved())
+              for (const part of parts.slice(1)) {
+                const slot = read(current, part)
+                if (slot?.value.kind !== 'module') unresolved()
+                current = modules.get(slot.value.module) ?? unresolved()
+              }
+              if (current !== loaded) unresolved()
+            }
+            value = moduleValue(loaded)
+          }
+          setSlot(module, symbol.name, value, symbol.id, event)
+        }
+      }
+    }
+    for (const binding of unstable) {
+      const symbol = symbols.get(binding) ?? unresolved()
+      const slot = module.slots.get(symbol.name)
+      setSlot(module, symbol.name, unknown(), binding, slot?.storage.event ?? null)
+    }
+    module.state = 'ready'
+    return module
+  }
+  const load = (name: string): Module => {
+    spend()
+    if (!StudioPythonModuleNameSchema.safeParse(name).success) unresolved()
+    const cached = modules.get(name)
+    if (cached) return cached
+    if (name === '__main__') return unresolved()
+    const parentName = name.includes('.') ? name.slice(0, name.lastIndexOf('.')) : null
+    const parent = parentName === null ? null : load(parentName)
+    if (parent?.kind === 'module') unresolved()
+    // Importing the parent may itself load this child. Never project it twice or
+    // restore a package attribute overwritten by its initializer.
+    const afterParent = modules.get(name)
+    if (afterParent) return afterParent
+    const descriptor = sdkModules.get(name)
+    let loaded: Module
+    if (descriptor?.preloaded) loaded = loadSdk(name)
+    else {
+      const local = own(name, parent)
+      const externalAllowed = !parent || parent.source === 'sdk' || parent.kind === 'namespace'
+      if (local && local.kind !== 'namespace')
+        loaded = project(name, local.file, local.path, local.kind)
+      else if (descriptor && externalAllowed && descriptor.kind !== 'namespace')
+        loaded = loadSdk(name)
+      else if (local) {
+        loaded = project(name, null, local.path, 'namespace')
+        if (descriptor && externalAllowed) {
+          loaded.opaque = descriptor.members === null
+          for (const entry of descriptor.members ?? [])
+            setSlot(
+              loaded,
+              entry.name,
+              entry.module === null
+                ? { kind: 'external', module: name, name: entry.name }
+                : moduleValue(loadSdk(entry.module)),
+            )
+        }
+      } else if (descriptor && externalAllowed) loaded = loadSdk(name)
+      else return unresolved()
+    }
+    if (parent) setSlot(parent, name.slice(name.lastIndexOf('.') + 1), moduleValue(loaded))
+    return loaded
+  }
+  // Explicitly preloaded SDK modules outrank project paths; no hardcoded stdlib
+  // list is substituted for this contract. Values are declarations, not state proof.
+  for (const descriptor of sdk.modules) if (descriptor.preloaded) loadSdk(descriptor.name)
+  project('__main__', entrypoint, entrypoint.slice(0, -3), 'module')
+  for (const module of sourceModules)
+    for (const path of module.facts?.namespace?.mutations ?? []) invalidate(module, path)
+  // Resolve only fixed, already-reached records from here onward.
+  return {
+    modules: () =>
+      [...modules.values()].map((module) => ({
+        module: module.id,
+        file: module.file,
+        source: module.source,
+        kind: module.kind,
+      })),
+    lookup: (request: { module: string; path: readonly string[] }): StudioPythonNamespaceLookup => {
+      spend()
+      if (request.path.length < 1 || request.path.length > limits.bindingDepth)
+        throw new ProjectStructureAnalysisLimitError()
+      const path = request.path.map((name) => StudioPythonPublicNameSchema.parse(name))
+      const owner = modules.get(request.module) ?? unresolved()
+      const slot = follow(owner, path)
+      const context = { revision, runtimeManifestSha256 },
+        access = { module: owner.id, path }
+      if (!slot) return { status: 'missing-declaration', context, access }
+      return {
+        status: 'candidate',
+        context,
+        access,
+        storage: { ...slot.storage },
+        value: cloneValue(slot.value),
+      }
+    },
+  }
+}
