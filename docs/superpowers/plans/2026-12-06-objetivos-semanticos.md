@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 07/12, projeção de módulos Python qualificada; julgamento pendente
+## Estado atual — 07/12, projeção e sondas de módulos próprios qualificadas; julgamento pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -28,8 +28,9 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
-| Resolvedor Python | File-local:26 cenários,13 execuções/4 veredictos; projeção multi-arquivo:53 projetos/109 relatórios,50 candidatos/13 técnicos e46 veredictos; matriz1043 testes/cinco pacotes tipados aprovada | Curador SDK/probes por instância, matching entre módulos, fluxo/conceitos locais e julgamento pendentes |
-| Análise privada Python | Kernel/SDK/CLI, 3 projetos/18 fontes, uma sessão, cache e cinco cenários reais na imagem47869360631; projeção de imports sobre os relatórios reais aprovada | Curadoria do SDK original, probes, matcher de papéis, demais destinos e julgamento pendentes |
+| Resolvedor Python | File-local: 26 cenários, 13 execuções/4 veredictos; projeção multi-arquivo: 53 projetos/109 relatórios, 50 candidatos/13 técnicos e 46 veredictos; matriz final com 1060 testes e cinco pacotes tipados aprovada | Curador SDK, matching entre módulos, fluxo/conceitos locais e julgamento pendentes |
+| Sondas Python por instância | 28 testes nativos, 10 observações no SDK real e controles de resultado errado/módulo não carregado; aliases, cópias e cache nativo preservados; imagem47901576939 aprovada | Curadoria SDK, caminhos de objetos/sprites, tradução dos candidatos e ligação ao avaliador/destinos |
+| Análise privada Python | Kernel/SDK/CLI, 3 projetos/18 fontes, uma sessão, cache e cinco cenários reais; projeção de imports aprovada e smokes preservados na imagem47901576939 | Curadoria do SDK original, matching, consumidores/destinos, coordenação da execução e julgamento pendentes |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
@@ -1337,21 +1338,54 @@ sessão privada por lote são trabalho evitado comprovado; não são um benchmar
 verificação inteira, abertura do Estúdio/livro ou promessa de tempo para a criança.
 
 
-#### Lote em andamento — instância de módulo observada (07/12/2026)
+#### Lote qualificado — instância de módulo próprio observada (07/12/2026)
 
 Antes de ligar o curador do SDK original ao avaliador, fechar o endereço das sondas:
 a consulta antiga por arquivo pode importar `src.helper` quando o programa já usa
 `helper`. A sonda nova deve ler a instância carregada, com identidade registrada
-antes da execução de seu código e SHA dos bytes do snapshot; observar nunca importa.
+antes da execução de seu código e SHA dos bytes executados, confrontado com o
+snapshot; observar nunca importa.
 Ausência de identidade verificável é falha técnica, sem reprovação da criança.
 
-- [ ] Registro limitado de módulos reais pelo protocolo oficial de importação;
+- [x] Registro limitado de módulos próprios pelo protocolo oficial de importação;
   preservar aliases, cópias por valor e instâncias distintas do mesmo arquivo.
-- [ ] Contrato estrito de endereço/observação, sem respostas esperadas no worker;
+- [x] Contrato estrito de endereço/observação, sem respostas esperadas no worker;
   funções e valores usam o dono real do armazenamento, sem `getattr` dinâmico.
-- [ ] Provas nativas positivas/negativas e qualificação no SDK WebAssembly real,
+- [x] Provas nativas positivas/negativas e qualificação no SDK WebAssembly real,
   tipos e regressões remotos. Regenerar contratos/perfil remotamente.
-- [ ] Curador concreto do SDK original e conexão ao avaliador (continuação).
+- [ ] Curador concreto do SDK original, caminhos de objetos/sprites e conexão ao
+  avaliador (continuação).
 
 Este lote não muda critérios dos cursos nem ativa o novo motor. Compatibilidade
 de SDKs antigos não autoriza usar a consulta antiga como fallback do motor novo.
+
+Fonte qualificada: `ff3cd979beedc772e14d3dcc75bb280a230b8083`.
+Focal [47901570327](https://github.com/informach/sistema-zero/actions/runs/47901570327)
+aprovado: 28 nativos, contratos Core/Studio e as provas anteriores multi-arquivo.
+Matriz [47901814511](https://github.com/informach/sistema-zero/actions/runs/47901814511)
+aprovada: 1060 funcionais/25 grupos, 5 PostgreSQL, 3 inventário, 10 observador/navegador/
+lifecycle e tipos dos cinco pacotes. Os 7 internos CDP não são somados novamente.
+Imagem [47901576939](https://github.com/informach/sistema-zero/actions/runs/47901576939)
+aprovada com TODOS os smokes anteriores e 10 observações novas no SDK real, cálculo
+errado recusado e módulo não carregado técnico, sem importá-lo. O loader preserva
+imports e cache nativos; os recibos opacos vêm da compilação real, sem reconstruir
+bytecode, chamar `open()` do aluno para importar ou forçar compilação da fonte.
+
+Distribuição oficial candidata única com Pinta, 131 arquivos:
+`3a4cf63302e45ef39fe1dbdf0cf22c5a12c316b1562fb546e1d681467e1926c6`.
+Perfil remoto47896888853, reconferido na fonte final:
+`c57905c6e326682a8f3181a61b45422f5d520f2d5eddb94d51aefee74e523159`.
+Artefato `studio-runtime-image-ff3cd979beedc772e14d3dcc75bb280a230b8083`, 510843853 bytes,
+digest do ARQUIVO (não ID Docker)
+`sha256:57a09167468613667396d130a66636a822d901c97cfa59283565c4b6b736d71c`.
+Só geração/testes/contêineres remotos; Biome/diff leves locais, sem baixar a imagem.
+Relatório detalhado: `docs/qa/2026-12-06-objectives-performance-baseline.md`.
+
+**Próximo lote obrigatório:** curador concreto do SDK original, caminhos de valores/
+objetos/sprites e tradução dos candidatos/fluxos para sondas. Depois: matching JS/
+Python, consumidores/julgamento, coordenação sem compilação fria redundante, migração
+com backup/CAS, desempenho integral e fonte integrada às stagings antes de produção.
+O resolvedor file-local e `python-activity-structure.ts` nominal ainda precisam ser
+substituídos na integração final; não servem como fallback silencioso. Não houve
+ativação de catálogo, mudança de projetos/progresso/recompensas ou implantação neste
+lote. A meta de 15s e o aceite hospedado completo continuam abertos.

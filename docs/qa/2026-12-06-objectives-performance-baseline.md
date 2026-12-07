@@ -549,3 +549,90 @@ Nenhum contrato de produção foi ampliado para acomodar o teste; nenhuma supres
 A matriz anterior47869368155 não é aceite completo porque falhou esse script; a final a sucede.
 O aceite hospedado e a fonte integrada continuam exigindo nova qualificação. Biome local leve
 em seis arquivos, sem ajustes/avisos; diff sem whitespace.
+
+
+### Instâncias de módulos do projeto — lote de 07/12/2026
+
+Fonte: `ff3cd979beedc772e14d3dcc75bb280a230b8083`.
+Focal [47901570327](https://github.com/informach/sistema-zero/actions/runs/47901570327)
+APROVADO: 28 testes nativos do registro; 4 Core dos endereços/contratos e 3 Studio
+(observador anterior + conversão explícita de duas observações reais para o juiz
+canônico, aceitando soma e recusando subtração). Os 7 casos internos do observador
+anterior não são somados novamente. Mantidas as provas anteriores: 53 projetos,
+109 relatórios, 46 veredictos e dois resultados errados recusados; 27 Core/25 Studio.
+
+A capacidade nova `python-project-module-probes-v1` registra as instâncias pelo
+protocolo público `PathFinder`/`SourceFileLoader`, na posição do finder original.
+Outros finders mantêm a ordem e não são chamados duas vezes. Cada carga registra
+objeto, nome lógico, arquivo, SHA dos bytes realmente executados e geração; módulos
+retidos por alias não passam a apontar para uma nova cópia de `sys.modules`. A sonda
+não importa arquivos, não confia em `__file__`/`__name__` mutáveis e não chama
+`__getattr__`. Cópias por valor continuam distintas do armazenamento do exportador.
+Referências da API: [importlib](https://docs.python.org/3.14/library/importlib.html)
+e [protocolo de carga](https://docs.python.org/3.14/reference/import.html#loading).
+
+O carregador original lê os dados e decide entre fonte/cache; o observador não
+chama `open()` alterado pelo programa nem força compilação da fonte. Os hooks públicos
+capturam o SHA da compilação nativa e os bytes opacos do cache produzido por ela.
+Cache reconhecido exige SHA exato do buffer produzido pelo carregador e SHA da fonte
+atual. Não há parsing, serialização própria ou comparação parcial de objetos de
+código; nenhum bytecode é reconstruído pelo observador. Cache preexistente,
+desconhecido, alterado ou com colisão de timestamp continua executando como no Python
+normal, mas sem testemunho de origem. Os testes incluem o resultado real desse cache,
+a recusa do testemunho e a preservação da execução. Não são promessa de desempenho.
+
+O inventário inicial confere caminhos e tamanhos. Limites: 80 fontes, 1MiB por fonte,
+2MiB no inventário, 2MiB no histórico de fontes compiladas, 512 recibos de cache e
+512 instâncias observadas. Excedê-los mantém o programa executando e torna a sonda
+técnica. Bytes escritos pelo aluno antes do import continuam sendo executados segundo
+o carregador original; seu SHA não se passa pelo do snapshot anterior. O registro não
+é sandbox contra introspecção Python arbitrária. Nenhum compilador/teste/contêiner
+local; Biome e diff leves somente. A imagem grande não foi baixada.
+
+`projectValue`/`projectFunctionReturns` recebem endereços/casos, sem esperados. Falta de
+identidade, módulo ainda não carregado, pacote namespace sem identidade própria ou
+loader customizado são técnicos; não viram reprovação nem import automático. O host
+reconfere endereço completo, contagem de instâncias, identidade da função e casos.
+O registro cobre membros finais de módulos próprios e funções; não qualifica sozinho
+caminhos de objetos/sprites, curadoria dos módulos SDK ou matching de papéis. A conexão
+a esses consumidores é continuação obrigatória. SDKs antigos e a consulta antiga por
+arquivo NÃO são fallback do motor novo.
+
+Matriz [47901814511](https://github.com/informach/sistema-zero/actions/runs/47901814511)
+APROVADA na fonte exata: **1060 testes funcionais em 25 grupos**, 5 PostgreSQL reais,
+3 de inventário, 10 do observador/navegador/lifecycle e tipos Core/Studio/Members/Admin/
+studio-runtime, incluindo os testes do executor. Os 7 internos CDP não são somados
+novamente, e os 4 Core deste lote já estão no total funcional. Inventário: 150 manifestos,
+1974 objetivos, nenhuma falha de inventário; isso não é migração nem aceite semântico
+individual desses 1974 objetivos. A fonte anterior c35c8f32de também passou em47899543414.
+As falhas iniciais de tipos eram de fixtures/narrowing e foram corrigidas sem casts.
+
+Imagem [47901576939](https://github.com/informach/sistema-zero/actions/runs/47901576939)
+APROVADA na mesma fonte: mantidos os smokes anteriores de inspeção, missões/playtest
+Python, análise privada em lote, Three clássico/Pro, regiões e isolamento. A prova
+nova retornou **10 observações por instância**, 2 veredictos canônicos (cálculo certo
+aceito e errado recusado),1 resposta técnica para o módulo não carregado e parada
+confirmada. O cache do programa foi efetivamente criado; as instâncias antigas/novas,
+o main importado e as cópias por valor permaneceram distintos no SDK WebAssembly.
+
+SDK candidato oficial ÚNICO com Pinta e a capacidade nova, 131 arquivos:
+`3a4cf63302e45ef39fe1dbdf0cf22c5a12c316b1562fb546e1d681467e1926c6`.
+Perfil gerado remotamente em47896888853 e conferido na fonte final:
+`c57905c6e326682a8f3181a61b45422f5d520f2d5eddb94d51aefee74e523159`.
+Artefato `studio-runtime-image-ff3cd979beedc772e14d3dcc75bb280a230b8083`, 510843853 bytes;
+digest do ARQUIVO de artefato (não ID Docker):
+`sha256:57a09167468613667396d130a66636a822d901c97cfa59283565c4b6b736d71c`.
+O ID Docker, a fonte, o perfil e a distribuição estão no artefato remoto; a imagem
+grande não foi baixada. Rodadas canceladas/intermediárias sem jobs não são aceite.
+
+O smoke novo usa Chromium/Pyodide real, fontes do snapshot verificadas, rede externa
+fechada, a imagem por ID e uma execução para sondas múltiplas. Esperados ficam no
+host Bun. O driver de QA fica fora da imagem de produção; usa player, transporte e
+observador reais. Exige distinção de cópia/duas instâncias/main, cache realmente
+criado e reutilizado, import com `open()` alterado, resposta errada recusada pelo juiz,
+arquivo não importado retornando técnico e parada confirmada.
+
+Continua pendente o curador real do SDK ORIGINAL, matching/fluxos JS/Python,
+coordenação de compilação e execução, consumidores/destinos, migração de critérios,
+desempenho integral e integração/deploy. Estas provas não autorizam declarar o motor
+completo nem prometem tempo de abertura/verificação à criança.
