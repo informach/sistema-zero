@@ -134,13 +134,55 @@ real.
 `packages/studio-runtime/src/python-distributions.ts` (linhas ~281–293, ao lado do CORP). Exige
 promover o studio-runtime e uma prova de regressão no Chromium e no WebKit.
 
+## Revisão independente
+
+Seis achados, todos corrigidos pela causa, cada um com um teste que reprova no código de antes
+(conferido voltando os arquivos de código à versão anterior e restaurando pelo git).
+
+1. **Ação com a sala pausada derrubava o jogador** (`simulator/controller.ts`, `sendAction`). Espaço
+   ou E no último tick antes da pausa saía depois de `pause()`; a sala lançava `WRONG_STATUS`, a
+   execução fechava como transporte e a partida caía com `python-screen`. Agora, pausada, a ação
+   entra na mesma fila de sempre e espera o próximo tick. **Fila, e não só a última:** cada ação é
+   um comando confirmável que conta (marcar, passar), e descartar uma perderia o aperto da criança;
+   o limite é o da sala (`maxPendingCommandsPerRoom`, com `COMMAND_QUEUE_FULL` acima dele). O
+   movimento, ao contrário, é contínuo e vale o último por tick (correção anterior). Teste em
+   `controller.test.ts` com `view.sendAction`: duas ações na pausa, sem lançar; depois de continuar,
+   as duas têm resposta do kernel (a segunda, mandada com a mesma revisão esperada, é recusada como
+   velha, a mesma regra de duas ações no mesmo tick). **Vale para o servidor online (MP-18):** a
+   pausa não pode derrubar quem tinha um movimento ou uma ação a caminho; movimento guarda o
+   último, ação espera em fila limitada.
+2. **Erro de sintaxe Python virava "as regras têm um problema"** e perdia o lugar. Agora vira
+   `python-syntax`: "O arquivo {arquivo} tem um erro de escrita do Python na linha {linha}…", com
+   a linha calculada pelo `start` do analisador. A falha de infraestrutura do analisador (tempo,
+   versão divergente, `compilable !== true`) vira `python-analyzer`, e o compilador deixa de
+   engoli-la como `RULES_INVALID`: ele lança `MultiplayerPythonParserFailure` (o laboratório é o
+   único chamador em produção). Testes em `labCompilePython.test.ts` (CPython 3.14.2 real).
+3. **Frases contraditórias:** o Python Pro tem `python-pro` ("No Python, as quatro telas abrem só
+   no modo Blocos ou Ponte") e o editor sem ambiente Python tem `python-editor`. Testes em
+   `labInputs.test.ts` e `labSessionPython.test.ts`.
+4. **Pré-condição escondida:** a frase clara da execução sobre o projeto (blocos ainda não
+   aplicados ao código, dependências desatualizadas) agora é a própria causa (`python-project`),
+   sem o prefixo `Error:`. Teste em `labSessionPython.test.ts`.
+5. **Teste fraco do recomeço:** o `reset` da sala falsa agora chama os avisos das telas antigas
+   dentro do próprio reset, antes de o recomeço seguir. Sem a guarda `!mine.signal.aborted`, o teste
+   reprova (conferido).
+6. **Confirmado e corrigido:** a execução exige o mesmo objeto do projeto durante a carga
+   (`runtime/python/controller.ts:134`); a store pode trocar o objeto sem mudar a fonte. A
+   reprodução está em `runtime/python/controller.test.ts` (uma cópia igual no meio da autorização
+   cancela a carga). Agora o laboratório guarda o objeto que compilou e mediu e entrega esse mesmo
+   objeto às quatro telas, então "a versão que roda é a compilada" vale por construção. Teste em
+   `labSessionPython.test.ts`: a store troca por um objeto igual durante a preparação, e as quatro
+   telas recebem o objeto compilado.
+
+**Rodada do laboratório depois da revisão:** run 47938662505 (ref `qa/multiplayer-etapa4-1-k`, SHA
+`5b3dc23de5`, `retries: 0`, bancada igual ao `/estudio`): os três casos verdes no Chromium (100
+recomeços em 4,3 min), no Firefox com fission=1 (100 em 5,5 min) e no WebKit (50 em 2,7 min).
+
 ## O que ficou aberto
 
 - **Firefox no Pro e no Arquipélago** (acima): risco medido, correção é decisão dela.
 - **Código (Pro):** no Python, o "Código" é o projeto Pro, que o laboratório recusa (MP-44).
 - **Toque no tablet:** o Turtle comum também não tem controles de toque.
-- **Revisão por agente:** esta cópia não pode abrir agentes; fiz a revisão do diff eu mesma, e o
-  e2e real achou os três defeitos acima. Falta a revisão independente (code-review).
 
 - **A release Python do produto não declara o Multiplayer.** O plano de promoção
   (`studio-runtime/scripts/python-promotion-plan.ts`) lista só os cinco motores. Sem uma release
