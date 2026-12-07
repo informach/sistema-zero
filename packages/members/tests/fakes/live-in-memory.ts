@@ -216,6 +216,27 @@ export class InMemoryLiveRepository implements LiveRepository {
       .map((item) => item.cohort.id)
       .slice(0, 100)
   }
+  async cohortsForming() {
+    return [...this.cohorts.values()]
+      .filter(
+        (item) =>
+          item.cohort.status === 'open' &&
+          !!item.cohort.sale?.minimumPaidSeats &&
+          (item.cohort.formation?.state ?? 'forming') === 'forming',
+      )
+      .map((item) => item.cohort.id)
+      .slice(0, 100)
+  }
+  async cohortsCanceledSince(since: Date) {
+    return [...this.cohorts.values()]
+      .filter(
+        (item) =>
+          item.cohort.formation?.state === 'canceled' &&
+          Date.parse(item.cohort.formation.decidedAt ?? '') >= since.getTime(),
+      )
+      .map((item) => item.cohort.id)
+      .slice(0, 100)
+  }
   async overdueOccurrences(now: Date) {
     return [...this.cohorts.values()]
       .flatMap((item) => item.occurrences)

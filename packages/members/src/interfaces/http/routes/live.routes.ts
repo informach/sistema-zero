@@ -333,10 +333,12 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     )
 
   const invitationToken = t.String({ minLength: 70, maxLength: 160 })
-  // Venda às famílias: o preço por encontro e, se a turma também é vendida inteira, o do grupo.
+  // Venda às famílias: o preço por encontro, o do grupo se a turma também é vendida inteira e o
+  // mínimo de crianças pagas para a turma acontecer (técnica 08, seção 11).
   const saleBody = t.Object({
     occurrencePriceCents: t.Integer(),
     groupOccurrencePriceCents: t.Optional(t.Union([t.Null(), t.Integer()])),
+    minimumPaidSeats: t.Optional(t.Union([t.Null(), t.Integer()])),
   })
   const parents = new Elysia({ prefix: '/members/parents/live' })
     .onTransform(guard)

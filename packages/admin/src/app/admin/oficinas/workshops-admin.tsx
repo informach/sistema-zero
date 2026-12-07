@@ -588,6 +588,7 @@ function CohortCreateDialog({
   const [selling, setSelling] = useState(false)
   const [price, setPrice] = useState(DEFAULT_OCCURRENCE_PRICE)
   const [groupPrice, setGroupPrice] = useState('')
+  const [minimum, setMinimum] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [created, setCreated] = useState<LiveCohort | null>(null)
@@ -650,7 +651,7 @@ function CohortCreateDialog({
       setError(recordingPolicy.error)
       return
     }
-    const sale = saleOf(selling, price, groupPrice)
+    const sale = saleOf(selling, price, groupPrice, minimum)
     if (!sale.ok) {
       setError(sale.error)
       return
@@ -880,6 +881,8 @@ function CohortCreateDialog({
           onPrice={setPrice}
           groupPrice={groupPrice}
           onGroupPrice={setGroupPrice}
+          minimum={minimum}
+          onMinimum={setMinimum}
         />
         {course.lessons.map((lesson, index) => (
           <fieldset
@@ -1006,6 +1009,9 @@ function CohortSettingsDialog({
   const [groupPrice, setGroupPrice] = useState(
     cohort.sale?.groupOccurrencePriceCents ? priceText(cohort.sale.groupOccurrencePriceCents) : '',
   )
+  const [minimum, setMinimum] = useState(
+    cohort.sale?.minimumPaidSeats ? String(cohort.sale.minimumPaidSeats) : '',
+  )
   const [retentionDays, setRetentionDays] = useState(
     String(currentPolicy?.retentionDays ?? DEFAULT_RETENTION_DAYS),
   )
@@ -1032,7 +1038,7 @@ function CohortSettingsDialog({
       }
       recordingPolicy = policy ? policy.policy : null
     }
-    const sale = saleOf(selling, price, groupPrice)
+    const sale = saleOf(selling, price, groupPrice, minimum)
     if (!sale.ok) {
       setError(sale.error)
       return
@@ -1159,6 +1165,8 @@ function CohortSettingsDialog({
           onPrice={setPrice}
           groupPrice={groupPrice}
           onGroupPrice={setGroupPrice}
+          minimum={minimum}
+          onMinimum={setMinimum}
         />
       </form>
       {confirmDialog}

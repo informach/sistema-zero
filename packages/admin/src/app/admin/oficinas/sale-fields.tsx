@@ -23,20 +23,30 @@ export function saleOf(
   text: string,
   /** O preço da turma inteira por encontro; vazio = a turma não é vendida inteira. */
   groupText = '',
+  /** O mínimo de crianças pagas; vazio = a turma não depende de formação. */
+  minimumText = '',
 ): { ok: true; sale: LiveCohortSale | null } | { ok: false; error: string } {
   if (!enabled) return { ok: true, sale: null }
   const cents = priceCents(text)
   const group = groupText.trim() ? priceCents(groupText) : undefined
+  const minimum = minimumText.trim()
+    ? /^\d+$/.test(minimumText.trim())
+      ? Number(minimumText.trim())
+      : null
+    : undefined
   const sale: LiveCohortSale = {
     occurrencePriceCents: cents ?? 0,
     ...(group !== undefined ? { groupOccurrencePriceCents: group ?? 0 } : {}),
+    ...(minimum !== undefined ? { minimumPaidSeats: minimum ?? 0 } : {}),
   }
   const issue =
     cents === null
       ? 'Escreva o preço como 89,90.'
       : group === null
         ? 'Escreva o preço da turma inteira como 399,00, ou deixe em branco.'
-        : liveCohortSaleIssue(sale)
+        : minimum === null
+          ? 'Escreva o mínimo de crianças como um número inteiro, ou deixe em branco.'
+          : liveCohortSaleIssue(sale)
   return issue ? { ok: false, error: issue } : { ok: true, sale }
 }
 
@@ -48,22 +58,28 @@ export function SaleFields({
   enabled,
   price,
   groupPrice,
+  minimum,
   disabled,
   onEnabled,
   onPrice,
   onGroupPrice,
+  onMinimum,
 }: {
   enabled: boolean
   price: string
   /** O preço da turma inteira por encontro (vazio = não vende inteira). */
   groupPrice: string
+  /** O mínimo de crianças pagas (vazio = sem formação). */
+  minimum: string
   disabled?: boolean
   onEnabled(value: boolean): void
   onPrice(value: string): void
   onGroupPrice(value: string): void
+  onMinimum(value: string): void
 }) {
   const id = useId()
   const groupId = useId()
+  const minimumId = useId()
   return (
     <fieldset className="space-y-2 rounded-lg border p-3 text-sm">
       <legend className="px-1 font-medium">Venda às famílias</legend>
@@ -106,6 +122,23 @@ export function SaleFields({
           />
           <span className="text-xs text-muted-foreground">
             Uma família compra a turma toda e convida as outras. Em branco, só por vaga.
+          </span>
+        </label>
+      ) : null}
+      {enabled ? (
+        <label htmlFor={minimumId} className="flex flex-wrap items-center gap-2">
+          Mínimo de crianças pagas (opcional)
+          <input
+            id={minimumId}
+            inputMode="numeric"
+            className="min-h-10 w-20 rounded-lg border bg-background p-2"
+            value={minimum}
+            disabled={disabled}
+            onChange={(event) => onMinimum(event.target.value)}
+          />
+          <span className="text-xs text-muted-foreground">
+            Sem o mínimo pago até 72 horas antes do primeiro encontro, a turma é cancelada e cada
+            família recebe o valor de volta. Em branco, a turma acontece com qualquer número.
           </span>
         </label>
       ) : null}

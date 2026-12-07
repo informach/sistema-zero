@@ -23,6 +23,8 @@ import {
   FamilyOrderValidationError,
 } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
+import { createWorkshopCancellations } from '../../src/server/family-order/workshop-cancellation'
+import { createWorkshopCancellationStore } from '../../src/server/family-order/workshop-cancellation-store'
 import { createWorkshopWithdrawals } from '../../src/server/family-order/workshop-withdrawal'
 import { createWorkshopWithdrawalStore } from '../../src/server/family-order/workshop-withdrawal-store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
@@ -351,6 +353,72 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
       id: ctx.cohortId,
       operationId: group.operationId,
     })
+  }, 60_000)
+
+  test('a turma cancelada por não formar devolve inteira cada compra paga, uma vez', async () => {
+    const ctx = setup()
+    const quote = await ctx.quote()
+    const view = await ctx.order(ctx.orderBody(quote))
+    expect(
+      await ctx.webhook(
+        paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-05T12:10:00.000Z'),
+        'cancelada-1',
+      ),
+    ).toBe(200)
+    await ctx.service.runCycle()
+    const componentId = ctx.members.commands[0]?.component.id ?? ''
+    const devolvidos: { paymentId: string; key: string; amountCents: number }[] = []
+    const cancellations = createWorkshopCancellations({
+      store: createWorkshopCancellationStore(db),
+      source: {
+        canceledPurchases: async () => [
+          {
+            cohortId: ctx.cohortId,
+            orderId: view.orderId,
+            componentId,
+            canceledAt: '2026-12-09T17:00:00.000Z',
+          },
+          // Componente sem pagamento confirmado (outra compra): nada a devolver.
+          {
+            cohortId: ctx.cohortId,
+            orderId: randomUUID(),
+            componentId: randomUUID(),
+            canceledAt: '2026-12-09T17:00:00.000Z',
+          },
+        ],
+      },
+      refunds: {
+        async request(command) {
+          devolvidos.push(command)
+          return {
+            refund: {
+              id: randomUUID(),
+              paymentId: command.paymentId,
+              key: command.key,
+              amountCents: command.amountCents,
+              state: 'succeeded',
+              providerStatus: 'REFUNDED',
+              requestedAt: '2026-12-09T17:01:00.000Z',
+              completedAt: '2026-12-09T17:01:01.000Z',
+            },
+            refundedCents: command.amountCents,
+          }
+        },
+      },
+      clock: () => new Date('2026-12-09T17:01:00.000Z'),
+    })
+    expect(await cancellations.cycle()).toBe(1)
+    expect(devolvidos).toEqual([
+      {
+        paymentId: ctx.payments.oneTime(),
+        key: `workshop-cancellation:${ctx.cohortId}:${componentId}:${ctx.payments.oneTime()}`,
+        amountCents: 17980,
+        reason: 'Turma da oficina cancelada por não juntar o mínimo de crianças.',
+      },
+    ])
+    // A lista repete a compra na próxima volta: a operação já terminou e nada é devolvido de novo.
+    expect(await cancellations.cycle()).toBe(0)
+    expect(devolvidos).toHaveLength(1)
   }, 60_000)
 
   test('texto trocado, criança de outra família ou corpo fora do autorizado: nada é gravado', async () => {

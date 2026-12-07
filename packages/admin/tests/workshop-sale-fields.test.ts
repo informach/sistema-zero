@@ -23,4 +23,24 @@ describe('venda da oficina no Admin', () => {
     expect(saleOf(true, '89,90', '0,05')).toMatchObject({ ok: false })
     expect(saleOf(true, 'oitenta')).toMatchObject({ ok: false })
   })
+
+  test('o mínimo de crianças pagas (formação da turma), opcional, de 1 a 40', () => {
+    expect(saleOf(true, '89,90', '', '4')).toEqual({
+      ok: true,
+      sale: { occurrencePriceCents: 8990, minimumPaidSeats: 4 },
+    })
+    expect(saleOf(true, '89,90', '', ' ')).toEqual({
+      ok: true,
+      sale: { occurrencePriceCents: 8990 },
+    })
+    expect(saleOf(true, '89,90', '', 'quatro')).toEqual({
+      ok: false,
+      error: 'Escreva o mínimo de crianças como um número inteiro, ou deixe em branco.',
+    })
+    expect(saleOf(true, '89,90', '', '0')).toEqual({
+      ok: false,
+      error: 'O mínimo de crianças pagas vai de 1 a 40.',
+    })
+    expect(saleOf(true, '89,90', '', '41')).toMatchObject({ ok: false })
+  })
 })

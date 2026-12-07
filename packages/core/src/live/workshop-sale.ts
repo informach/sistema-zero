@@ -1,4 +1,5 @@
 import { addCalendarDays } from './policy'
+import { liveFormationMinimumIssue } from './workshop-formation'
 
 /**
  * Venda avulsa da oficina oficial do Sistema Zero às famílias (proposta Família, Etapa 4; proposta
@@ -16,6 +17,11 @@ export interface LiveCohortSale {
    * Ausente = a turma não é vendida inteira.
    */
   groupOccurrencePriceCents?: number | null
+  /**
+   * Mínimo de crianças pagas para a turma acontecer (`workshop-formation.ts`). Ausente = a turma
+   * não depende de formação e fica confirmada desde o início.
+   */
+  minimumPaidSeats?: number | null
 }
 
 export const LIVE_TICKET_PRICE_MIN_CENTS = 100
@@ -31,10 +37,13 @@ export function liveCohortSaleIssue(value: unknown): string | null {
   const sale = value as Record<string, unknown>
   if (
     Object.keys(sale).some(
-      (key) => key !== 'occurrencePriceCents' && key !== 'groupOccurrencePriceCents',
+      (key) =>
+        key !== 'occurrencePriceCents' &&
+        key !== 'groupOccurrencePriceCents' &&
+        key !== 'minimumPaidSeats',
     )
   )
-    return 'Informe só o preço de cada encontro.'
+    return 'Informe só o preço de cada encontro e o mínimo da turma.'
   const inRange = (price: unknown) =>
     typeof price === 'number' &&
     Number.isInteger(price) &&
@@ -45,16 +54,17 @@ export function liveCohortSaleIssue(value: unknown): string | null {
   const group = sale.groupOccurrencePriceCents
   if (group !== undefined && group !== null && !inRange(group))
     return 'O preço da turma inteira por encontro vai de R$ 1,00 a R$ 10.000,00.'
-  return null
+  return liveFormationMinimumIssue(sale.minimumPaidSeats)
 }
 
-/** A venda como fica guardada na turma: só os campos conhecidos, sem o preço do grupo vazio. */
+/** A venda como fica guardada na turma: só os campos conhecidos, sem os opcionais vazios. */
 export function liveCohortSaleOf(sale: LiveCohortSale): LiveCohortSale {
   return {
     occurrencePriceCents: sale.occurrencePriceCents,
     ...(sale.groupOccurrencePriceCents
       ? { groupOccurrencePriceCents: sale.groupOccurrencePriceCents }
       : {}),
+    ...(sale.minimumPaidSeats ? { minimumPaidSeats: sale.minimumPaidSeats } : {}),
   }
 }
 

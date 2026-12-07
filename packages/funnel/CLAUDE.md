@@ -194,6 +194,15 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
     (`createWorkshopGroupForAccount` confere o corpo autorizado), montado por
     `buildWorkshopGroupTicket`: um recurso `official_workshop_group`, `profileCapacity` = a lotação,
     preço do grupo por encontro e o texto `liveGroupTermsText`.
+  - **Turma cancelada por não formar (07/12/2026, técnica 08, seção 11):**
+    `workshop-cancellation.ts` + `workshop-cancellation-store.ts` (tabela
+    `workshop_cancellation_refunds`, migration `0042`, uma operação por componente). O ciclo
+    (`family_order.workshop_cancellation_cycle`) lê no Members as compras pagas das turmas
+    canceladas (`workshop-cancellations`), grava a operação de cada componente com pagamento
+    confirmado e devolve cada pagamento inteiro com a chave
+    `workshop-cancellation:<turma>:<componente>:<pagamento>` (repetir consulta). Recusa do Payments
+    ou pagamento sem id = `review` (a equipe); crédito aplicado não volta como dinheiro. Teste: o
+    caso da turma cancelada em `tests/integration/family-workshop-order-postgres.test.ts`.
   - **Compra que fecha sem pagamento (07/12/2026):** com o pedido `canceled` (cobrança recusada,
     vencida ou falha) ou `expired` (pedido parado), `releaseWorkshopHolds` em
     `checkout-components.ts` devolve na hora a vaga (`release`, o `participantId`) ou a turma

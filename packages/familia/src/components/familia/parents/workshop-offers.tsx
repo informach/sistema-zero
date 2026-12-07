@@ -15,6 +15,30 @@ import { occurrenceText } from '@/components/familia/account/subscribe/workshop-
 import { ingressoDeOficinaHref, turmaInteiraHref } from '@/lib/familia-routes'
 import { money } from '@/lib/family-subscribe'
 
+/**
+ * A regra da turma vendida com mínimo (técnica 08, seção 11), junto da data e do preço: quantas
+ * crianças, até quando e o que acontece se não completar. `null` = a turma não depende de formação.
+ */
+export function formationText(
+  offer: Pick<LiveCohortOffer, 'formation' | 'timeZone'>,
+): string | null {
+  const formation = offer.formation
+  if (!formation) return null
+  if (formation.state === 'confirmed') return 'Turma confirmada.'
+  const at = new Date(formation.decisionAt)
+  const day = new Intl.DateTimeFormat('pt-BR', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: offer.timeZone,
+  }).format(at)
+  const hour = new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: offer.timeZone,
+  }).format(at)
+  return `A turma acontece com pelo menos ${formation.minimumPaidSeats} crianças. Se não completar até ${day}, às ${hour}, ela é cancelada e o valor volta inteiro para quem pagou.`
+}
+
 type State =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
@@ -115,6 +139,9 @@ export function WorkshopOffers() {
               {money(offer.occurrencePriceCents)} por encontro ·{' '}
               {money(offer.occurrencePriceCents * offer.occurrences.length)} no total
             </p>
+            {formationText(offer) ? (
+              <p className="text-muted-foreground text-sm">{formationText(offer)}</p>
+            ) : null}
             {offer.full ? (
               <p className="text-muted-foreground text-sm">
                 Turma completa agora. Se uma vaga reservada não for paga, ela volta para cá.

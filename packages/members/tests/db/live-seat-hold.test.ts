@@ -174,6 +174,29 @@ describe.skipIf(!databaseUrl)('Vaga reservada na compra no PostgreSQL (0261)', (
     expect(stored?.cohort.group).toMatchObject({ id: held.groupBookingId, status: 'released' })
   })
 
+  test('formação: a busca acha só a turma aberta com mínimo ainda formando', async () => {
+    const f = await setup(2)
+    // A turma do preparo não tem mínimo: não entra.
+    expect(await f.repository.cohortsForming()).not.toContain(f.cohort.id)
+    const admin: LiveActor = {
+      id: randomUUID(),
+      accountId: randomUUID(),
+      name: 'Clara',
+      staff: true,
+      admin: true,
+    }
+    await f.live.updateCohort(admin, f.cohort.id, {
+      sale: { occurrencePriceCents: 8990, minimumPaidSeats: 2 },
+    })
+    expect(await f.repository.cohortsForming()).toContain(f.cohort.id)
+    // No prazo (72 h antes de 14/11, 17h), sem as duas pagas: cancelada e fora da busca.
+    f.setTime('2026-11-11T17:00:00.000Z')
+    expect(await f.live.reconcileFormations()).toBeGreaterThanOrEqual(1)
+    expect(await f.repository.cohortsForming()).not.toContain(f.cohort.id)
+    const stored = await f.repository.findCohort(f.cohort.id)
+    expect(stored?.cohort.formation?.state).toBe('canceled')
+  })
+
   test('E-5: a turma da escola gravada e a pessoa ocupada em outra turma (só sim ou não)', async () => {
     const f = await setup(4)
     const repository = f.repository

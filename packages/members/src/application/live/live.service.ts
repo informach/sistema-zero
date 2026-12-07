@@ -5,11 +5,13 @@ import {
   addCalendarDays,
   isLiveDeliveryMode,
   isLiveSaveState,
+  LIVE_CANCELED_PURCHASES_DAYS,
   LIVE_CLASSROOM_TURN_MS,
   LIVE_RECORDING_TERMS_VERSION,
   LIVE_SCHOOL_WORKSHOP_CAPACITY,
   LIVE_SEAT_HOLD_DEFAULT_MS,
   type LiveActivityReport,
+  type LiveCanceledPurchase,
   type LiveCatalogView,
   type LiveCohort,
   type LiveCohortOffer,
@@ -20,6 +22,7 @@ import {
   type LiveCreateCohort,
   type LiveEducatorAction,
   type LiveEnrollment,
+  type LiveFormationView,
   type LiveGroupHoldView,
   type LiveGroupSlot,
   type LiveGroupWithdrawalCommand,
@@ -60,6 +63,10 @@ import {
   liveEducatorScope,
   liveEducatorScopesIssue,
   liveEnrollmentEvidence,
+  liveFormationDecision,
+  liveFormationDecisionAt,
+  liveFormationSellable,
+  liveFormationState,
   liveGroupCurrent,
   liveGroupHoldExpiry,
   liveGroupSlotState,
@@ -1313,6 +1320,7 @@ export class LiveService {
         if (aggregate.cohort.status !== 'open')
           throw new LiveConflictError('Esta turma não está aberta para inscrições.')
         if (!aggregate.cohort.sale) throw new LiveConflictError('Esta turma não está à venda.')
+        this.assertFormationSellable(aggregate, now)
         if (this.occupiedSeats(aggregate, now) >= aggregate.cohort.capacity)
           throw new LiveConflictError('Esta turma já está completa.')
         if (aggregate.sessions.every((session) => validDate(session.startsAt) <= now))
@@ -1357,6 +1365,13 @@ export class LiveService {
       aggregate.sessions.every((session) => validDate(session.startsAt) <= now)
     )
       return []
+    const formation = this.formationOf(aggregate)
+    // Depois do prazo de decisão, só a turma confirmada vende (técnica 08, seção 11).
+    if (
+      formation &&
+      !liveFormationSellable({ state: formation.state, decisionAt: formation.decisionAt, now })
+    )
+      return []
     return [
       {
         cohortId: cohort.id,
@@ -1372,8 +1387,126 @@ export class LiveService {
         capacity: cohort.capacity,
         empty: this.occupiedSeats(aggregate, now) === 0,
         full: this.occupiedSeats(aggregate, now) >= cohort.capacity,
+        ...(formation ? { formation } : {}),
       },
     ]
+  }
+
+  /**
+   * A formação da turma vendida com mínimo (técnica 08, seção 11), ou `null` sem mínimo. Pagas =
+   * crianças diferentes com a vaga comprada e confirmada; reservas, convidadas da turma exclusiva,
+   * vagas gratuitas da equipe e outras turmas não contam.
+   */
+  private formationOf(aggregate: LiveCohortAggregate): LiveFormationView | null {
+    const minimum = aggregate.cohort.sale?.minimumPaidSeats
+    if (!minimum || !aggregate.sessions.length) return null
+    const first = aggregate.sessions.reduce((earliest, session) =>
+      validDate(session.startsAt) < validDate(earliest.startsAt) ? session : earliest,
+    )
+    const paid = new Set(
+      aggregate.enrollments
+        .filter((item) => item.status === 'active' && item.source === 'purchase' && item.purchase)
+        .map((item) => item.learnerId ?? item.id),
+    )
+    return {
+      state: liveFormationState({
+        minimumPaidSeats: minimum,
+        formation: aggregate.cohort.formation,
+      }),
+      minimumPaidSeats: minimum,
+      decisionAt: liveFormationDecisionAt(first.startsAt),
+      paidSeats: paid.size,
+    }
+  }
+
+  private assertFormationSellable(aggregate: LiveCohortAggregate, now: number) {
+    const formation = this.formationOf(aggregate)
+    if (!formation) return
+    if (formation.state === 'canceled')
+      throw new LiveConflictError('Esta turma foi cancelada por não juntar o mínimo de crianças.')
+    if (!liveFormationSellable({ state: formation.state, decisionAt: formation.decisionAt, now }))
+      throw new LiveConflictError(
+        'O prazo para formar esta turma acabou. Ela só volta à venda se for confirmada.',
+      )
+  }
+
+  /**
+   * A decisão da formação, sob a trava da turma (técnica 08, seção 11): confirma quando junta o
+   * mínimo de pagas ou quando a turma exclusiva foi paga; no prazo de decisão, sem o mínimo,
+   * cancela. Cancelar tira a turma da venda, libera as reservas e cancela os encontros que não
+   * começaram; as vagas pagas ficam, com a turma `canceled`, para o funil devolver cada pagamento.
+   */
+  /**
+   * As compras pagas das turmas canceladas pela formação (vagas e a turma exclusiva paga), por até
+   * 60 dias depois do cancelamento: o funil grava cada uma e devolve o pagamento inteiro. Repetir a
+   * lista é seguro (o funil não devolve duas vezes o mesmo componente).
+   */
+  async canceledPurchases(): Promise<{ purchases: LiveCanceledPurchase[] }> {
+    const since = new Date(this.clock().getTime() - LIVE_CANCELED_PURCHASES_DAYS * 86_400_000)
+    const purchases: LiveCanceledPurchase[] = []
+    for (const cohortId of await this.repository.cohortsCanceledSince(since)) {
+      const found = await this.repository.findCohort(cohortId)
+      const formation = found?.cohort.formation
+      if (!found || formation?.state !== 'canceled' || !formation.decidedAt) continue
+      const of = (purchase: { orderId: string; componentId: string }) => ({
+        cohortId,
+        orderId: purchase.orderId,
+        componentId: purchase.componentId,
+        canceledAt: formation.decidedAt as string,
+      })
+      for (const item of found.enrollments)
+        if (item.status === 'active' && item.source === 'purchase' && item.purchase)
+          purchases.push(of(item.purchase))
+      const group = found.cohort.group
+      if (group?.status === 'confirmed' && group.purchase) purchases.push(of(group.purchase))
+    }
+    return { purchases: purchases.slice(0, 500) }
+  }
+
+  async reconcileFormations(): Promise<number> {
+    let decided = 0
+    for (const cohortId of await this.repository.cohortsForming())
+      decided += await this.repository.transaction(cohortId, (aggregate) => {
+        const now = this.clock().getTime()
+        const formation = this.formationOf(aggregate)
+        if (!formation) return 0
+        const decision = liveFormationDecision({
+          state: formation.state,
+          minimumPaidSeats: formation.minimumPaidSeats,
+          paidSeats: formation.paidSeats,
+          groupPaid: aggregate.cohort.group?.status === 'confirmed',
+          decisionAt: formation.decisionAt,
+          now,
+        })
+        if (decision !== 'confirm' && decision !== 'cancel') return 0
+        const decidedAt = new Date(now).toISOString()
+        aggregate.cohort.formation = {
+          state: decision === 'confirm' ? 'confirmed' : 'canceled',
+          decidedAt,
+          paidSeats: formation.paidSeats,
+        }
+        if (decision === 'cancel') {
+          for (const item of aggregate.enrollments)
+            if (item.status === 'held') {
+              item.status = 'released'
+              this.audit(aggregate, COMMERCE_ACTOR, 'enrollment.hold-released', item.id)
+            }
+          if (aggregate.cohort.group?.status === 'held') aggregate.cohort.group.status = 'released'
+          for (const occurrence of aggregate.occurrences)
+            if (occurrence.state === 'scheduled') {
+              occurrence.state = 'cancelled'
+              occurrence.version++
+            }
+        }
+        this.audit(
+          aggregate,
+          COMMERCE_ACTOR,
+          decision === 'confirm' ? 'cohort.formation-confirmed' : 'cohort.formation-canceled',
+          aggregate.cohort.id,
+        )
+        return 1
+      })
+    return decided
   }
 
   private holdView(aggregate: LiveCohortAggregate, enrollment: LiveEnrollment) {
@@ -1465,6 +1598,7 @@ export class LiveService {
         throw new LiveConflictError('Esta turma não está aberta para inscrições.')
       if (!cohort.sale?.groupOccurrencePriceCents)
         throw new LiveConflictError('Esta turma não é vendida inteira.')
+      this.assertFormationSellable(aggregate, now)
       // Quem reservou a turma inteira e não pagou não a tira da venda de novo por 24 h: a reserva
       // vencida não vira um bloqueio renovável da venda por vaga.
       if (
@@ -2463,6 +2597,7 @@ export class LiveService {
     if (now - this.lastHoldSweep >= 60_000) {
       this.lastHoldSweep = now
       await this.releaseExpiredHolds()
+      await this.reconcileFormations()
     }
   }
 

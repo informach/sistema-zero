@@ -119,6 +119,30 @@
   (perfil com o UUID da conta, adulto e irmão; recusas sem cerca; perfil só legado com a cerca nova;
   construtor recusando; fonte pausada e repetição; fila com a versão da lista).
 
+## Formação da turma vendida com mínimo (07/12/2026, técnica 08, seção 11)
+
+- **Regra (Core `live/workshop-formation.ts`):** a venda da turma ganha `minimumPaidSeats` (1 a 40,
+  opcional; o Admin preenche em "Venda às famílias"). Com ele, a turma nasce `forming` e o prazo
+  de decisão é 72 horas antes do primeiro encontro. Pagas = crianças diferentes com a vaga
+  comprada e confirmada; reservas, convidadas da turma exclusiva, vagas da equipe e outras turmas
+  não contam. A turma exclusiva paga confirma sem mínimo. Sem mínimo, nada muda (confirmada).
+- **Onde (`LiveService`):** `cohort.formation` no documento da turma. `reconcileFormations` roda
+  no `reconcileDeadlines`, junto da varredura das reservas (uma vez por minuto): confirma ao juntar
+  o mínimo; no prazo sem ele, cancela, libera as reservas `held`, solta o grupo `held` e cancela
+  os encontros `scheduled`. As vagas pagas ficam `active`, com a turma `canceled`.
+  `holdSeat`/`holdGroup` recusam turma cancelada e turma formando depois do prazo; a vitrine
+  (`cohortOffer`) some com elas e leva `formation` (estado, mínimo, prazo, pagas).
+- **Devolução:** `canceledPurchases()` (`POST /members/internal/commerce/workshop-cancellations`,
+  só o funil) lista as compras pagas das turmas canceladas nos últimos 60 dias (vagas e a turma
+  exclusiva paga); o funil devolve (`workshop-cancellation.ts`). Repositório:
+  `cohortsForming()` e `cohortsCanceledSince()`.
+- **Fora:** o texto do ingresso (`liveTicketTermsText`) ainda não cita o mínimo (a vitrine cita);
+  a transferência para outra turma, só com escolha expressa, fica com a equipe; o Família ainda
+  não mostra "aguardando a turma formar" na vaga paga; o Admin não mostra o estado da formação.
+- **Testes:** Core `tests/live-workshop-formation.test.ts`; members
+  `tests/unit/live-workshop-formation.test.ts`, a vitrine em `tests/unit/live-cohort-offers.test.ts`
+  e a busca no Postgres em `tests/db/live-seat-hold.test.ts`.
+
 ## Gravação das turmas online da escola (06/12/2026, oficinas da escola E-8)
 
 - **Decisão dela:** quem autoriza é a FAMÍLIA, criança por criança.

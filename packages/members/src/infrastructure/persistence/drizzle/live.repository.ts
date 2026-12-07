@@ -475,6 +475,28 @@ export class DrizzleLiveRepository implements LiveRepository {
     return [...new Set([...rows, ...groups].map((row) => row.cohortId))].slice(0, 100)
   }
 
+  async cohortsForming() {
+    const rows = await this.db
+      .select({ cohortId: liveCohorts.id })
+      .from(liveCohorts)
+      .where(
+        sql`${liveCohorts.document}->>'status' = 'open' and ${liveCohorts.document}->'sale'->>'minimumPaidSeats' is not null and coalesce(${liveCohorts.document}->'formation'->>'state', 'forming') = 'forming'`,
+      )
+      .limit(100)
+    return rows.map((row) => row.cohortId)
+  }
+
+  async cohortsCanceledSince(since: Date) {
+    const rows = await this.db
+      .select({ cohortId: liveCohorts.id })
+      .from(liveCohorts)
+      .where(
+        sql`${liveCohorts.document}->'formation'->>'state' = 'canceled' and (${liveCohorts.document}->'formation'->>'decidedAt')::timestamptz >= ${since.toISOString()}::timestamptz`,
+      )
+      .limit(100)
+    return rows.map((row) => row.cohortId)
+  }
+
   async cohortsWithGroupOf(accountId: string) {
     const rows = await this.db
       .select({ id: liveCohorts.id })

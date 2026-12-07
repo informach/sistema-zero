@@ -237,7 +237,10 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Pendente:**
   - ~~Desfazer a reserva quando a cobrança fecha sem pagamento~~: feito em 07/12/2026. O funil
     libera a vaga ou a turma assim que o pedido fecha (`releaseWorkshopHolds`).
-  - Formação mínima e cancelamento da ocorrência.
+  - ~~Formação mínima e cancelamento da ocorrência~~: feito em 07/12/2026 (mínimo na venda da
+    turma, decisão 72 h antes, cancelamento com devolução pelo funil). Fica de fora: o texto do
+    ingresso citar o mínimo, a transferência por escolha expressa, o "aguardando a turma formar"
+    na vaga paga e o estado da formação no Admin.
   - A venda segue fechada pelo `FAMILY_COMMERCE_ENABLED`, como a assinatura e a biblioteca.
 
 ## Fase 1, item 4: turma exclusiva com convidados (decisão preservada 9)

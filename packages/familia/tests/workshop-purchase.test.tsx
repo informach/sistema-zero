@@ -2,7 +2,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test'
 import type { LiveCatalogView } from '@sistemazero/core/live'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { WorkshopPurchaseClient } from '../src/components/familia/account/subscribe/workshop-purchase-client'
-import { WorkshopOffers } from '../src/components/familia/parents/workshop-offers'
+import { formationText, WorkshopOffers } from '../src/components/familia/parents/workshop-offers'
 import { ingressoDeOficinaHref } from '../src/lib/familia-routes'
 import { EMPTY_PAYER, phaseCopy, readCohortId } from '../src/lib/family-subscribe'
 import {
@@ -104,6 +104,25 @@ describe('ingresso da oficina: as regras', () => {
 })
 
 describe('ingresso da oficina: a vitrine', () => {
+  test('a turma com mínimo mostra quantas crianças, o prazo e a devolução; a confirmada, só isso', () => {
+    const forming = {
+      timeZone: 'America/Sao_Paulo',
+      formation: {
+        state: 'forming' as const,
+        minimumPaidSeats: 4,
+        decisionAt: '2026-11-11T17:00:00.000Z',
+        paidSeats: 1,
+      },
+    }
+    expect(formationText(forming)).toBe(
+      'A turma acontece com pelo menos 4 crianças. Se não completar até 11 de novembro, às 14:00, ela é cancelada e o valor volta inteiro para quem pagou.',
+    )
+    expect(
+      formationText({ ...forming, formation: { ...forming.formation, state: 'confirmed' } }),
+    ).toBe('Turma confirmada.')
+    expect(formationText({ timeZone: 'America/Sao_Paulo' })).toBeNull()
+  })
+
   const catalog = (over: Partial<LiveCatalogView> = {}): LiveCatalogView => ({
     programs: [],
     cohorts: [],
