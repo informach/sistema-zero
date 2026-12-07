@@ -40,7 +40,10 @@ describe('laboratório do Multiplayer: insumos', () => {
         installedExtensions: [{ id: 'game-2d-advanced', version: '1.0.0' }, multiplayer],
       }),
     ).toEqual({ ok: true, engineId: 'game-2d-advanced' })
-    for (const id of ['game-3d', 'game-3d-advanced', 'world-3d'])
+    expect(
+      labSupport({ installedExtensions: [{ id: 'game-3d', version: '1.0.0' }, multiplayer] }),
+    ).toEqual({ ok: true, engineId: 'game-3d' })
+    for (const id of ['game-3d-advanced', 'world-3d'])
       expect(labSupport({ installedExtensions: [{ id, version: '1.0.0' }, multiplayer] })).toEqual({
         ok: false,
         code: 'engine',
@@ -53,7 +56,9 @@ describe('laboratório do Multiplayer: insumos', () => {
       labSupport({ programmingLanguage: 'python', installedExtensions: [multiplayer] }),
     ).toEqual({ ok: false, code: 'python' })
     expect(
-      labSupport({ installedExtensions: [{ id: 'game-3d', version: '1.0.0' }, multiplayer] }),
+      labSupport({
+        installedExtensions: [{ id: 'game-3d-advanced', version: '1.0.0' }, multiplayer],
+      }),
     ).toEqual({ ok: false, code: 'engine' })
     expect(labSupport({ kind: 'pro', installedExtensions: [game2d, multiplayer] })).toEqual({
       ok: false,

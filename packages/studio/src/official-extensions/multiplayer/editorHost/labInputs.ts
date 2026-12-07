@@ -19,6 +19,7 @@ import { findExtension } from '../../index'
 import { GAME_2D_PRESENTATION } from '../adapters/game2d'
 import { GAME_2D_ADVANCED_PRESENTATION } from '../adapters/game2dAdvancedPhysics'
 import type { Game2dReplicaAppearance } from '../adapters/game2dRuntimeBridge'
+import { GAME_3D_PRESENTATION } from '../adapters/game3dPresentation'
 import type { MultiplayerPreviewEngineId } from '../preview/enginePreludes'
 
 /** Motivos pelos quais o laboratório não abre, cada um com a sua frase em `panelCopy`. */
@@ -49,10 +50,14 @@ export class LabProblem extends Error {
  */
 export type LabEngineId = MultiplayerPreviewEngineId
 
-/** Px do palco por unidade do kernel, como a ponte de cada motor apresenta. */
+/**
+ * Unidades do motor por unidade do kernel, como a ponte de cada motor apresenta (px do palco nos
+ * 2D; blocos no Jogo 3D, onde a aparência só leva a cor e o tamanho fica com o objeto da criança).
+ */
 const LAB_UNITS: Readonly<Record<LabEngineId, number>> = Object.freeze({
   'game-2d': GAME_2D_PRESENTATION.unitsPerKernelUnit,
   'game-2d-advanced': GAME_2D_ADVANCED_PRESENTATION.unitsPerKernelUnit,
+  'game-3d': GAME_3D_PRESENTATION.unitsPerKernelUnit,
 })
 
 function isLabEngine(id: unknown): id is LabEngineId {

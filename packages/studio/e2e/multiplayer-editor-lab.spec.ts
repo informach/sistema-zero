@@ -11,6 +11,7 @@ import { expect, type Page, test } from '@playwright/test'
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 let project = ''
 let advancedProject = ''
+let threeDProject = ''
 
 const fixture = (name: string) =>
   execFileSync('bun', ['--no-env-file', `packages/studio/e2e/fixtures/${name}/project.ts`], {
@@ -23,6 +24,7 @@ const fixture = (name: string) =>
 test.beforeAll(() => {
   project = fixture('multiplayer-editor-lab')
   advancedProject = fixture('multiplayer-editor-lab-advanced')
+  threeDProject = fixture('multiplayer-editor-lab-3d')
 })
 
 async function importProject(page: Page, source = project) {
@@ -112,6 +114,41 @@ test('Jogo 2D Avançado: o personagem da criança vira o jogador nas quatro tela
   })
   expect(await heroX()).toBe(before)
   // O teclado vira entrada da partida; o kernel move e a pose volta ao personagem nativo.
+  await page.locator('iframe[data-player="1"]').click()
+  await page.keyboard.down('ArrowRight')
+  await expect.poll(heroX, { timeout: 15_000 }).toBeGreaterThan(before)
+  await page.keyboard.up('ArrowRight')
+
+  await page.getByRole('button', { name: 'Encerrar' }).click()
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
+})
+
+test('Jogo 3D: o objeto da criança vira o jogador nas quatro telas', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/?multiplayer-lab=1')
+  await importProject(page, threeDProject)
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'playing', { timeout: 90_000 })
+  for (const slot of [1, 2, 3, 4]) {
+    const body = page.frameLocator(`iframe[data-player="${slot}"]`).locator('body')
+    await expect(body).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
+    await expect(body).toHaveAttribute('data-vinculo', 'ok')
+  }
+
+  const element = await page.locator('iframe[data-player="1"]').elementHandle()
+  const frame = await element?.contentFrame()
+  if (!frame) throw new Error('A tela do Jogador 1 não abriu.')
+  type Hero = { heroi: { position: { x: number } } }
+  const heroX = () => frame.evaluate(() => (window as unknown as Hero).heroi.position.x)
+  const before = await heroX()
+  // A escrita local da criança no objeto vinculado não move nada: a partida decide.
+  await frame.evaluate(() => {
+    ;(window as unknown as Hero).heroi.position.x = -500
+  })
+  expect(await heroX()).toBe(before)
+  // O teclado vira entrada da partida; o kernel move e a pose volta ao objeto nativo.
   await page.locator('iframe[data-player="1"]').click()
   await page.keyboard.down('ArrowRight')
   await expect.poll(heroX, { timeout: 15_000 }).toBeGreaterThan(before)

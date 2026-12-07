@@ -72,7 +72,7 @@ const ptBR = {
     'Adicione o Multiplayer ao projeto para testar com quatro jogadores.',
   'lab.problem.python': 'Os jogos em Python ainda não abrem as quatro telas no editor.',
   'lab.problem.engine':
-    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D e o Jogo 2D Avançado.',
+    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D, o Jogo 2D Avançado e o Jogo 3D.',
   'lab.problem.kernel': 'Não deu para carregar o motor do Multiplayer. Seu projeto foi preservado.',
   'lab.problem.rules': 'As regras do Multiplayer têm um problema. Confira os blocos de regra.',
   'lab.problem.unsaved':
