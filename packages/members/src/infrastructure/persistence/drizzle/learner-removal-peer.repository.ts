@@ -568,9 +568,9 @@ export class DrizzleLearnerRemovalPeerRepository {
               .onConflictDoNothing()
           }
           // As criações (Estúdio, Pinta, Molda, entregas da aula, cópias da galeria), nos dois
-          // armazenamentos, com a retirada das pastas no R2 agendada. O que a função não pôde
-          // apagar agora (fonte das criações pausada, cópia sem pasta conhecida) desfaz tudo: o
-          // Auth tenta de novo, sem recibo.
+          // armazenamentos, com a retirada das pastas no R2 agendada. O V1 sai em qualquer modo da
+          // fonte (lote V2 da virada); só a cópia da galeria sem pasta conhecida fica pendente e
+          // desfaz tudo: o Auth tenta de novo, sem recibo.
           const creations = await eraseCanonicalSubjectCreationsOn(
             tx,
             {

@@ -793,9 +793,9 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
   - Recibo: as contagens da função entram em `deleted`, e o número de prefixos agendados no R2, em
     `queued.creation_prefixes`. As narrações (`private_narrations`) saem também; o áudio fica em
     `creations/<perfil>/voice/`, que a retirada da pasta leva.
-  - **Pendência da função** (fonte das criações pausada ou cópia da galeria sem pasta conhecida):
-    `LEARNER_REMOVAL_CREATIONS_PENDING` (503). A transação volta inteira, sem recibo nem cerca, e
-    o Auth tenta de novo.
+  - **Pendência da função** (só a cópia da galeria sem pasta conhecida; desde o lote V2 da virada
+    o V1 sai em qualquer modo da fonte, sem pendência): `LEARNER_REMOVAL_CREATIONS_PENDING` (503).
+    A transação volta inteira, sem recibo nem cerca, e o Auth tenta de novo.
   - **Pasta estreita** (`legacySweep: 'kids_tools_only'`, o UUID do perfil aparece como conta):
     só as pastas das ferramentas Kids saem, e o recibo traz `retained.shared_creation_folder`, que
     manda à revisão.
