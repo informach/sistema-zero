@@ -18,14 +18,14 @@ import {
 /**
  * P7 Resultado da atividade: o que cada aluno fez nesta atividade da escola (não é nota), com o
  * filtro "Para você olhar", os números da turma, a instrução com as versões, quem entrou depois e as
- * ações (prazo, planilha, encerrar). O rascunho mostra atribuir ou descartar. A aula da Jornada que
+ * ações (prazo, planilha, encerrar). O rascunho mostra atribuir ou descartar. A aula de curso que
  * não conclui no tablet da escola diz isso em texto (não é falha do aluno).
  */
 export interface ResultadoData {
   activity: SchoolActivityDetailView
   /** `null` quando o resultado não carregou (ou no rascunho, que não tem resultado). */
   results: SchoolActivityResultsView | null
-  /** O cartão da aula da Jornada (para "conclui no tablet"); `null` na biblioteca ou sem leitura. */
+  /** O cartão da aula do curso (para "conclui no tablet"); `null` na biblioteca ou sem leitura. */
   lesson: SchoolLessonCardView | null
   filter: 'todos' | 'olhar'
   /**

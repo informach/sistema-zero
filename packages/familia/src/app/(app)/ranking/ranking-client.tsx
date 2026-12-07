@@ -9,10 +9,9 @@ import { ArrowDown, ArrowUp, Medal } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { StageFace, StageLine } from '@/components/community/journey/stage'
 import { PageBand, PageBody } from '@/components/community/page'
+import { PersonFace } from '@/components/community/person-face'
 import { cn } from '@/lib/cn'
-import type { StageBadge } from '@/lib/journey-stage'
 
 const leagueNames: Record<string, string> = {
   bronze: 'Bronze',
@@ -39,7 +38,6 @@ function Participant({
     profileId?: string
     firstName?: string | null
     photoUrl?: string | null
-    journey?: StageBadge
   }
   className?: string
 }) {
@@ -57,23 +55,17 @@ function Participant({
   ) : (
     <span>{label}</span>
   )
-  // A foto só a partir de 640px: no celular a linha não comporta foto, nome e etapa lado a lado
-  // (a etapa continua escrita embaixo do nome).
+  // A foto só a partir de 640px: no celular a linha não comporta foto e nome lado a lado.
   return (
     <span className={cn('flex min-w-0 items-center gap-3', className)}>
       <span className="hidden sm:inline-flex">
-        <StageFace
+        <PersonFace
           name={entry.isMe ? (entry.firstName ?? label) : label}
           photoUrl={entry.isMe || entry.profileId ? entry.photoUrl : null}
-          badge={entry.journey}
-          size="p"
           className="size-10 text-[0.85rem]"
         />
       </span>
-      <span className="flex min-w-0 flex-col break-words">
-        {name}
-        {entry.journey ? <StageLine badge={entry.journey} /> : null}
-      </span>
+      <span className="flex min-w-0 flex-col break-words">{name}</span>
     </span>
   )
 }
@@ -102,7 +94,7 @@ export function RankingClient({
       <PageBand
         back={{ href: '/progresso', label: 'Seu progresso' }}
         title="Ranking e liga"
-        lead="O ranking soma todo o seu XP. A liga recomeça toda semana e junta pessoas num ritmo parecido com o seu."
+        lead="O ranking soma o seu XP do mês. A liga recomeça toda semana e junta pessoas num ritmo parecido com o seu."
       >
         {/* A liga da semana é a disputa viva: mora no palco (Estúdio à noite). */}
         <div className="mt-6">

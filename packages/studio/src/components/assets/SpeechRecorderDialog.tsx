@@ -8,7 +8,8 @@ import { SPEECH_MAX_MS, useSpeechRecorder } from './useSpeechRecorder'
  * A janela do gravador das falas da Cena Viva (C5): botões grandes, só com figura (quem ainda não
  * lê entende pela figura; os rótulos servem ao leitor de tela e ao adulto). Gravar, parar, ouvir,
  * guardar ou gravar de novo. Guardar põe o som no projeto como `fala-<n>`, o nome que o bloco
- * "falar" lista com o microfone e o número.
+ * "falar" lista com o microfone e o número, com a marca `capture: 'microphone'` (proteção do
+ * menor, 07/12/2026: um projeto com fala gravada não fica público; `core/studio/recorded-voice`).
  */
 const RECORDING_NAME = /^fala-(\d{1,3})$/
 const MAX_RECORDINGS = 999
@@ -80,6 +81,8 @@ export function SpeechRecorderDialog({ onClose, onSaved }: SpeechRecorderDialogP
       dataUrl: state.dataUrl,
       kind: 'audio',
       source: 'upload',
+      // A marca da voz da criança: o servidor não deixa um projeto com ela ficar público.
+      capture: 'microphone',
     })
     if (error) {
       setProblem(error)

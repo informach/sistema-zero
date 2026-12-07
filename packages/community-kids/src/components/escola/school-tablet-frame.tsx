@@ -16,6 +16,8 @@ export interface SchoolTabletFrameProps {
   institutionName: string | null
   /** Os números do menu: as atividades abertas e os recados novos da professora. */
   counts: { activities: number; unread: number }
+  /** Trilhas por faixa (U3): o Ranking da turma no menu (a escola ligou e o aluno aparece nele). */
+  rankingShown?: boolean
   children: ReactNode
 }
 
@@ -54,7 +56,8 @@ function Item({ item, active, count }: { item: NavItem; active: boolean; count?:
 
 /**
  * Lote K (K2): a moldura do Kids no tablet da escola. O menu escuro do Kids, com só o que a escola
- * oferece no tablet (`navItemsForSession('school')`): Início, Atividades e Mural da escola em cima;
+ * oferece no tablet (`navItemsForSession('school')`): Início, Atividades, Mural da escola e, ligado, o
+ * Ranking da turma em cima;
  * Recados e Sair embaixo; o aluno (o apelido e a turma) no pé. No celular em pé, o mesmo menu vira
  * uma faixa no topo.
  */
@@ -63,10 +66,11 @@ export function SchoolTabletFrame({
   className,
   institutionName,
   counts,
+  rankingShown = false,
   children,
 }: SchoolTabletFrameProps) {
   const pathname = usePathname() ?? '/escola'
-  const { items, footer } = navItemsForSession('school')
+  const { items, footer } = navItemsForSession('school', { rankingShown })
   const countOf = (href: string) =>
     href === '/escola/atividades' ? (
       <Count value={counts.activities} label="atividades para fazer" />

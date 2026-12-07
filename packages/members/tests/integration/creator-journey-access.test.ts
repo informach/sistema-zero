@@ -1,11 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
 import { CourseAdminService } from '../../src/application/content-admin/content-admin.service'
-import {
-  buildCreatorJourneySeed,
-  type CreatorEditorialSpec,
-} from '../../src/application/creator-journey/creator-journey-seed'
 import {
   buildApp,
   grantAllCourses,
@@ -14,41 +9,17 @@ import {
   seedSampleCourse,
 } from '../helpers'
 
-const spec = JSON.parse(
-  readFileSync(
-    new URL('../../src/infrastructure/config/creator-journey-curriculum.json', import.meta.url),
-    'utf8',
-  ),
-) as CreatorEditorialSpec
+/**
+ * Lote FC1 (07/12/2026): os cursos que vieram do seed da Jornada do Criador seguem como cursos
+ * comuns. As aulas planejadas (`metadata.creatorSeed`) não são mais conferidas, e nenhuma resposta
+ * traz o currículo da Jornada nem a trava.
+ */
 function setup(audience: 'kids' | 'adult') {
   const ctx = buildApp()
   const accountId = randomUUID()
   const userId = audience === 'kids' ? randomUUID() : accountId
   const suffix = audience === 'adult' ? '-adulto' : ''
-  const base = seedSampleCourse(
-    ctx.courses,
-    `desafio-primeiro-jogo${suffix}`,
-    'published',
-    audience,
-  )
-  const spatial = seedSampleCourse(
-    ctx.courses,
-    `jornada-faisca-base-3d${suffix}`,
-    'published',
-    audience,
-  )
   const extra = seedSampleCourse(ctx.courses, `cade-todo-mundo${suffix}`, 'published', audience)
-  const plan = buildCreatorJourneySeed(spec, ctx.courses.courses)
-  if (audience === 'kids')
-    ctx.kidsJourneySnapshots.policy = {
-      ...ctx.kidsJourneySnapshots.policy,
-      curriculum: plan.curricula.kids,
-    }
-  else
-    ctx.adultJourneyRepository.record = {
-      version: 1,
-      policy: { schemaVersion: 1, stages: [], curriculum: plan.curricula.adult },
-    }
   const headers: Record<string, string> =
     audience === 'kids'
       ? {
@@ -57,6 +28,7 @@ function setup(audience: 'kids' | 'adult') {
           'x-auth-kids-context': 'student',
         }
       : { 'x-auth-user-id': userId }
+  if (audience === 'kids') ctx.kidsJourneySnapshots.owners.set(userId, accountId)
   const request = (path: string) =>
     ctx.app.handle(
       new Request(
@@ -64,41 +36,12 @@ function setup(audience: 'kids' | 'adult') {
         { headers },
       ),
     )
-  const complete = (courseId: string) =>
-    ctx.gamification.events.push({
-      userId,
-      audience,
-      sourceType: 'course_complete',
-      sourceId: courseId,
-      amount: 0,
-      createdAt: new Date(),
-    })
-  return { ...ctx, accountId, userId, base, spatial, extra, request, complete }
+  return { ...ctx, accountId, userId, extra, request }
 }
 
-test('new curriculum republishes historical positioned courses without requiring Mural; legacy guard remains', async () => {
-  const ctx = setup('kids')
-  const current = ctx.courses.courses.find((course) => course.id === ctx.base.courseId)!
-  current.status = 'draft'
-  current.careerSlot = 1
-  current.journeyRole = 'positioned'
-  const fields = { ...current, salesPageUrl: null, status: 'published' as const }
-  await expect(
-    new CourseAdminService(ctx.courses, ctx.courses).update(current.id, fields),
-  ).rejects.toThrow()
-  const updated = await new CourseAdminService(ctx.courses, ctx.courses, async () => true).update(
-    current.id,
-    fields,
-  )
-  expect(updated.status).toBe('published')
-  expect(updated.careerSlot).toBe(1)
-})
-
-test('a newly seeded mission cannot publish only its 2D half; all planned lesson identities are required', async () => {
-  const ctx = setup('adult')
-  const current = ctx.courses.courses.find((course) => course.id === ctx.spatial.courseId)!
+function seeded(ctx: ReturnType<typeof setup>) {
+  const current = ctx.courses.courses.find((course) => course.id === ctx.extra.courseId)!
   const lessons = ctx.courses.lessons.filter((lesson) => lesson.courseId === current.id)
-  current.status = 'draft'
   current.metadata = {
     creatorSeed: {
       key: 'faisca-missao',
@@ -107,58 +50,64 @@ test('a newly seeded mission cannot publish only its 2D half; all planned lesson
       requiredLessonIds: lessons.map((lesson) => lesson.id),
     },
   }
-  lessons[0]!.title = 'Aplicação 2D'
-  lessons[1]!.title = 'Aplicação 3D'
+  return { current, lessons }
+}
+
+test('as aulas planejadas do seed não travam mais a publicação nem a exclusão', async () => {
+  const ctx = setup('kids')
+  const { current, lessons } = seeded(ctx)
+  current.status = 'draft'
   lessons[1]!.isPublished = false
-  const fields = { ...current, status: 'published' as const, salesPageUrl: null }
   const service = new CourseAdminService(ctx.courses, ctx.courses)
-  await expect(service.update(current.id, fields)).rejects.toThrow('Aplicação 3D')
-  lessons[1]!.isPublished = true
-  expect((await service.update(current.id, fields)).status).toBe('published')
+  const published = await service.update(current.id, {
+    ...current,
+    status: 'published',
+    salesPageUrl: null,
+  })
+  expect(published.status).toBe('published')
+  // O marcador do seed fica no curso (a regra única do banco o lê para a distribuição).
   expect(ctx.courses.courses.find((course) => course.id === current.id)?.metadata).toEqual(
     current.metadata,
   )
+  expect('creatorPlanning' in published).toBe(false)
+  // A aula planejada (em rascunho) pode ser excluída.
+  const removed = await ctx.app.handle(
+    new Request(`http://localhost/members/admin/lessons/${lessons[1]!.id}`, { method: 'DELETE' }),
+  )
+  expect(removed.status).toBe(200)
+  expect(ctx.courses.lessons.some((lesson) => lesson.id === lessons[1]!.id)).toBe(false)
 })
 
 for (const audience of ['kids', 'adult'] as const) {
-  test(`${audience}: subscription gates extra until both bases; catalog and detail agree`, async () => {
+  test(`${audience}: o curso do seed abre pela assinatura sem currículo nem trava`, async () => {
     const ctx = setup(audience)
+    seeded(ctx)
     ;(audience === 'kids' ? grantAllKidsCourses : grantAllCourses)(ctx.entitlements, {
       userId: ctx.accountId,
     })
-    let response = await ctx.request(`courses/${ctx.extra.slug}`)
-    expect(response.status).toBe(423)
-    expect((await response.json()).careerLock.curriculum.role).toBe('extra')
-    const catalog = await (await ctx.request('catalog')).json()
-    expect(
-      catalog.courses.find(
-        (course: { courseSlug: string }) => course.courseSlug === ctx.extra.slug,
-      ),
-    ).toMatchObject({
-      hasAccess: true,
-      careerLock: { locked: true },
-      curriculum: { role: 'extra', level: 'noob' },
-    })
-    ctx.complete(ctx.base.courseId)
-    expect((await ctx.request(`courses/${ctx.extra.slug}`)).status).toBe(423)
-    ctx.complete(ctx.spatial.courseId)
-    response = await ctx.request(`courses/${ctx.extra.slug}`)
+    const response = await ctx.request(`courses/${ctx.extra.slug}`)
     expect(response.status).toBe(200)
-    expect(await response.json()).toMatchObject({
-      curriculum: { role: 'extra' },
-      accessReason: 'journey',
-      careerLock: { locked: false },
-    })
+    const detail = (await response.json()) as Record<string, unknown>
+    expect(detail.accessReason).toBe('journey')
+    expect('curriculum' in detail).toBe(false)
+    expect('careerLock' in detail).toBe(false)
+    const catalog = await (await ctx.request('catalog')).json()
+    const card = catalog.courses.find(
+      (course: { courseSlug: string }) => course.courseSlug === ctx.extra.slug,
+    )
+    expect(card).toMatchObject({ hasAccess: true })
+    expect('curriculum' in card).toBe(false)
+    expect('careerLock' in card).toBe(false)
   })
 
-  test(`${audience}: active specific grant opens Cadê with and without master, subscription-specific does not`, async () => {
+  test(`${audience}: a compra do curso abre o Cadê com e sem chave-mestra; a da assinatura também`, async () => {
     const ctx = setup(audience)
     grantLifetime(ctx.entitlements, {
       userId: ctx.accountId,
       courseRef: ctx.extra.slug,
       subscriptionId: randomUUID(),
     })
-    expect((await ctx.request(`courses/${ctx.extra.slug}`)).status).toBe(423)
+    expect((await ctx.request(`courses/${ctx.extra.slug}`)).status).toBe(200)
     grantLifetime(ctx.entitlements, {
       userId: ctx.accountId,
       courseRef: ctx.extra.slug,
@@ -174,6 +123,6 @@ for (const audience of ['kids', 'adult'] as const) {
       catalog.courses.find(
         (course: { courseSlug: string }) => course.courseSlug === ctx.extra.slug,
       ),
-    ).toMatchObject({ careerLock: { locked: false }, accessReason: 'manual-grant' })
+    ).toMatchObject({ accessReason: 'manual-grant' })
   })
 }

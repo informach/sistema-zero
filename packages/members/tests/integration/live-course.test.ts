@@ -129,24 +129,8 @@ describe('Curso ao vivo — modalidade na autoria', () => {
     expect(live.status).toBe(201)
     const body = await readJson(live)
     expect(body.modality).toBe('live')
-    expect(body).toMatchObject({ careerSlot: null, journeyRole: 'reward' })
+    expect('careerSlot' in body).toBe(false)
     expect(env.courses.courses.find((c) => c.id === body.id)?.modality).toBe('live')
-  })
-
-  test('curso ao vivo recusa posição e papel na Jornada, com recado', async () => {
-    const env = buildApp({ now: NOW })
-    const slot = await create(env, {
-      modality: 'live',
-      level: 'iniciante',
-      careerSlot: 2,
-      journeyRole: 'positioned',
-    })
-    expect(slot.status).toBe(400)
-    expect((await readJson(slot)).error.message).toContain('Curso ao vivo não ocupa posição')
-    const extra = await create(env, { modality: 'live', journeyRole: 'extra' })
-    expect(extra.status).toBe(400)
-    expect((await readJson(extra)).error.message).toContain('fora da Jornada')
-    expect(env.courses.courses).toHaveLength(0)
   })
 
   test('recompensas Live preservam JS/Python e validam dependências no POST e PATCH sem expandir', async () => {
@@ -173,7 +157,7 @@ describe('Curso ao vivo — modalidade na autoria', () => {
     ).toEqual(blocks)
   })
 
-  test('PATCH: ausente preserva; trocar só sem turma; curso da Jornada precisa sair dela antes', async () => {
+  test('PATCH: ausente preserva; trocar só sem turma', async () => {
     const env = buildApp({ now: NOW })
     const created = await readJson(await create(env))
     const toLive = await patch(env, created.id, { modality: 'live' })
@@ -194,47 +178,6 @@ describe('Curso ao vivo — modalidade na autoria', () => {
     // O Admin manda a modalidade em TODO PATCH: o mesmo valor, com turma, não é troca.
     const same = await patch(env, created.id, { modality: 'live', title: 'Com turma' })
     expect(same.status).toBe(200)
-
-    // Curso que ocupa posição na Jornada não vira ao vivo sem antes sair da posição.
-    const positioned = await readJson(
-      await create(env, {
-        slug: 'curso-base',
-        level: 'iniciante',
-        careerSlot: 1,
-        journeyRole: 'positioned',
-      }),
-    )
-    const refused = await patch(env, positioned.id, {
-      slug: 'curso-base',
-      level: 'iniciante',
-      modality: 'live',
-    })
-    expect(refused.status).toBe(400)
-    const cleared = await patch(env, positioned.id, {
-      slug: 'curso-base',
-      level: 'iniciante',
-      careerSlot: null,
-      journeyRole: 'reward',
-      modality: 'live',
-    })
-    expect(cleared.status).toBe(200)
-  })
-
-  test('curso que vira ao vivo sem papel na Jornada tem o papel antigo limpo, não recusado', async () => {
-    const env = buildApp({ now: NOW })
-    const extra = await readJson(
-      await create(env, { slug: 'aventura-extra', level: 'iniciante', journeyRole: 'extra' }),
-    )
-    expect(extra.journeyRole).toBe('extra')
-    // Como o Admin manda um curso ao vivo: posição vazia e SEM `journeyRole`.
-    const toLive = await patch(env, extra.id, {
-      slug: 'aventura-extra',
-      level: 'iniciante',
-      careerSlot: null,
-      modality: 'live',
-    })
-    expect(toLive.status).toBe(200)
-    expect(await readJson(toLive)).toMatchObject({ modality: 'live', journeyRole: 'reward' })
   })
 
   test('a listagem do Admin filtra pela modalidade e o clone preserva a modalidade', async () => {
@@ -273,7 +216,6 @@ describe('Curso ao vivo — modalidade na autoria', () => {
       slug: 'corre-dino-ao-vivo',
       audience: 'kids',
       modality: 'live',
-      careerSlot: null,
       studioUnlockBlocks: ['sz_g2d_create_ship', 'sz_py_pass'],
     })
     // Mesma plataforma E mesma modalidade é só duplicar: recusado.
@@ -543,6 +485,8 @@ describe('Curso ao vivo — recompensas do encontro', () => {
 
   test('as conquistas e o troféu da oficina só aparecem depois de ganhos (sem divulgação)', async () => {
     const env = buildApp({ now: NOW })
+    // O perfil Kids admitido na conta (o registro do members).
+    env.kidsJourneySnapshots.owners.set(CHILD, ACCOUNT)
     const { course, lessonIds } = seedLiveCourse(env)
     const me = async () =>
       (

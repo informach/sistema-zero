@@ -2,9 +2,11 @@ import { notFound } from 'next/navigation'
 import { ErrorCard, PageHead } from '@/components/escola-ui'
 import { TurmaView } from '@/components/screens/turma-screen'
 import { openActivityByClass } from '@/lib/teaching'
+import { readBandCatalog } from '@/server/band-catalog'
 import { readSchoolUnit, requireEscolaSection } from '@/server/escola'
 import {
   readActivities,
+  readClassRanking,
   readClassStudents,
   readResults,
   readWallReview,
@@ -43,14 +45,26 @@ export default async function TurmaPage({
       </>
     )
   }
-  const tab = query.parte === 'alunos' ? 'alunos' : query.parte === 'mural' ? 'mural' : 'atividades'
-  const [opens, drafts, ended, unit, students, wall] = await Promise.all([
+  const tab =
+    query.parte === 'alunos'
+      ? 'alunos'
+      : query.parte === 'mural'
+        ? 'mural'
+        : query.parte === 'combinados'
+          ? 'combinados'
+          : 'atividades'
+  const [opens, drafts, ended, unit, students, wall, ranking, bandCatalog] = await Promise.all([
     readActivities(institutionId, 'abertas', classId),
     readActivities(institutionId, 'rascunhos', classId),
     readActivities(institutionId, 'encerradas', classId, 20),
     readSchoolUnit(institutionId),
     tab === 'alunos' ? readClassStudents(institutionId, classId) : null,
     readWallReview(institutionId, classId),
+    // Trilhas por faixa (U3): o ranking do mês, só na aba Combinados (desligado, `{enabled: false}`).
+    tab === 'combinados' && klass.data.rankingEnabled
+      ? readClassRanking(institutionId, classId)
+      : null,
+    readBandCatalog(),
   ])
   const activity = opens.ok ? (openActivityByClass(opens.data.items).get(classId) ?? null) : null
   const results = activity ? await readResults(institutionId, activity.id) : null
@@ -65,6 +79,8 @@ export default async function TurmaPage({
         ended: ended.ok ? ended.data.items : null,
         students: students?.ok ? students.data.students : null,
         wall: wall.ok ? wall.data : null,
+        ranking: ranking === null ? { enabled: false } : ranking.ok ? ranking.data : null,
+        bandCatalog,
       }}
     />
   )

@@ -42,7 +42,19 @@ test('dashboard recusa alvo errado, propriedades privadas e contadores fictício
     { ...view, profileId: userId },
     { ...view, creatorAccountSnapshotId: userId },
     { ...view, gamification: { state: 'not_recorded', xp: 0 } },
-    { ...view, journey: { ...view.journey, actor: { userId } } },
+    // Campo privado aninhado: na faixa e no item da trilha (os objetos são estritos).
+    { ...view, band: { ...view.band, birthDate: '2018-04-02' } },
+    {
+      ...view,
+      tracks:
+        view.tracks.state === 'read'
+          ? {
+              ...view.tracks,
+              items: view.tracks.items.map((item) => ({ ...item, actor: { userId } })),
+            }
+          : view.tracks,
+    },
+    { ...view, tracks: { state: 'unavailable', items: [] } },
     { ...view, limits: undefined },
   ]) {
     const res = await fixture(body).route.GET(req(), context())

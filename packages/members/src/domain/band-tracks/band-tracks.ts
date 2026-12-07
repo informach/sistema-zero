@@ -1,0 +1,178 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { BandCoverageFact } from '@sistemazero/core/band-authoring'
+import type {
+  BandTrackAudience,
+  BandTrackItemInput,
+  BandTrackItemKind,
+  BandTrackMatrixView,
+  BandTrackStartCounts,
+  BandTrackStatus,
+  BandTrackSummary,
+  BandTrackView,
+} from '@sistemazero/core/band-tracks'
+import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
+import { DomainError } from '../shared/errors'
+
+/** Trilhas por faixa (T6): a autoria das trilhas por área e faixa. */
+export type BandTrackErrorCode =
+  | 'BAND_TRACK_INVALID'
+  | 'BAND_TRACK_NOT_FOUND'
+  | 'BAND_TRACK_CONFLICT'
+
+export const BAND_TRACK_ERROR_STATUS: Readonly<Record<BandTrackErrorCode, number>> = {
+  BAND_TRACK_INVALID: 400,
+  BAND_TRACK_NOT_FOUND: 404,
+  BAND_TRACK_CONFLICT: 409,
+}
+
+export class BandTrackError extends DomainError {
+  constructor(
+    readonly code: BandTrackErrorCode,
+    message: string,
+  ) {
+    super(message)
+  }
+}
+
+export const bandTrackInvalid = (message: string) =>
+  new BandTrackError('BAND_TRACK_INVALID', message)
+
+/** O que a autoria precisa saber de um item para aceitá-lo numa trilha. */
+export type BandTrackItemRef =
+  | {
+      readonly kind: 'course'
+      readonly id: string
+      readonly audience: 'kids' | 'adult'
+      readonly learner: 'child' | 'parents'
+      readonly modality: 'recorded' | 'live'
+      readonly origin: CourseOrigin
+      readonly ageBand: AgeBand | null
+      readonly allAges: boolean
+    }
+  | {
+      readonly kind: 'activity'
+      readonly id: string
+      /** A faixa da revisão no ar; `null` sem revisão no ar ou sem faixa na ficha. */
+      readonly ageBand: AgeBand | null
+    }
+
+export interface BandTrackBrief {
+  readonly id: string
+  readonly audience: BandTrackAudience
+  readonly areaSlug: string | null
+  readonly ageBand: AgeBand | null
+  readonly status: BandTrackStatus
+  readonly archived: boolean
+}
+
+/** A trilha inteira que o repositório grava (os itens na ordem). */
+export interface BandTrackRecord {
+  readonly name: string
+  readonly objective: string
+  readonly areaSlug: string | null
+  readonly ageBand: AgeBand | null
+  readonly nextTrackId: string | null
+  readonly goals: readonly string[]
+  readonly items: readonly BandTrackItemInput[]
+  readonly status: BandTrackStatus
+  readonly featured: boolean
+  readonly archived: boolean
+}
+
+export interface BandTrackRepository {
+  summaries(): Promise<BandTrackSummary[]>
+  itemsWithoutTrack(limit: number): Promise<BandTrackMatrixView['itemsWithoutTrack']>
+  get(id: string): Promise<BandTrackView | null>
+  brief(id: string): Promise<BandTrackBrief | null>
+  /** As trilhas que apontam para esta como trilha seguinte. */
+  pointingTo(id: string): Promise<BandTrackBrief[]>
+  /**
+   * Os itens das trilhas publicadas da faixa com as habilidades que trabalham (curso: as do curso e
+   * as das aulas no ar; atividade: as da revisão no ar) e as competências socioemocionais.
+   */
+  coverageFacts(band: AgeBand): Promise<BandCoverageFact[]>
+  /**
+   * Quem começou cada curso pedido (abriu ou concluiu alguma aula) e quem começou dois ou mais,
+   * por aluno (conta adulta ou criança), sem o piso de privacidade (o serviço aplica).
+   */
+  startCounts(courseIds: readonly string[]): Promise<BandTrackStartCounts>
+  /** Só os que existem, na ordem pedida. */
+  itemRefs(items: readonly { kind: BandTrackItemKind; id: string }[]): Promise<BandTrackItemRef[]>
+  create(
+    audience: BandTrackAudience,
+    record: BandTrackRecord,
+    actorId: string,
+    now: Date,
+  ): Promise<BandTrackView>
+  /** Aplica se `version` ainda for a atual; `null` quando outra pessoa mudou antes. */
+  update(
+    id: string,
+    version: number,
+    record: BandTrackRecord,
+    now: Date,
+  ): Promise<BandTrackView | null>
+}
+
+// ── O que quem aprende vê (T6b) ─────────────────────────────────────────────────────────────────
+
+/** Um item que o público pode abrir (curso no ar e do app; atividade no ar, só no Kids). */
+export interface OpenableTrackItem {
+  readonly kind: BandTrackItemKind
+  readonly id: string
+  /**
+   * A distribuição do curso, para a regra de quem a sessão serve (`courseServesSession`: o app,
+   * a cópia da Jornada, o destino Escola). `null` na atividade.
+   */
+  readonly distribution: {
+    readonly origin: CourseOrigin
+    readonly destination: CourseDestination | null
+    readonly audience: 'kids' | 'adult'
+    readonly learner: 'child' | 'parents'
+  } | null
+  readonly slug: string | null
+  readonly title: string
+  readonly subtitle: string | null
+  readonly coverImageUrl: string | null
+  readonly ageBand: AgeBand | null
+  readonly challenge: boolean
+  /** De onde a atividade abre (a biblioteca e a revisão no ar); `null` no curso. */
+  readonly activity: { readonly libraryId: string; readonly revisionId: string } | null
+}
+
+export interface PublishedBandTrack {
+  readonly id: string
+  readonly name: string
+  readonly objective: string
+  readonly areaSlug: string | null
+  readonly ageBand: AgeBand | null
+  readonly nextTrackId: string | null
+  readonly goals: readonly string[]
+  readonly items: readonly OpenableTrackItem[]
+}
+
+export interface LearnerTrackReader {
+  /** As trilhas publicadas e fora do arquivo do público, na ordem da autoria. */
+  published(audience: BandTrackAudience): Promise<PublishedBandTrack[]>
+  /** As trilhas pedidas (de qualquer público), só com os itens que `viewer` pode abrir. */
+  byIds(ids: readonly string[], viewer: BandTrackAudience): Promise<PublishedBandTrack[]>
+  /** Os cursos "para todas as idades" que o público pode abrir. */
+  allAgesCourses(audience: BandTrackAudience): Promise<OpenableTrackItem[]>
+  /**
+   * Dos cursos pedidos, os que a pessoa concluiu no público dela: o evento de curso concluído (o
+   * perfil antigo pode ter o mesmo UUID da conta); no curso para pais, que não gera XP, todas as
+   * aulas no ar concluídas.
+   */
+  completedCourses(
+    userId: string,
+    audience: BandTrackAudience,
+    courseIds: readonly string[],
+  ): Promise<Set<string>>
+  /** Das atividades pedidas, as que a criança concluiu (uma tentativa concluída). */
+  completedActivities(profileId: string, activityIds: readonly string[]): Promise<Set<string>>
+  /** As aulas no ar de cada curso pedido e quantas a pessoa concluiu no público dela. */
+  courseLessons(
+    userId: string,
+    audience: BandTrackAudience,
+    courseIds: readonly string[],
+  ): Promise<Map<string, { done: number; total: number }>>
+}

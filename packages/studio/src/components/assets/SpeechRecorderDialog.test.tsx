@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
+import { studioProjectHasRecordedVoice } from '@sistemazero/core/studio/recorded-voice'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createEmptyProject, type ProjectAsset } from '#core'
 import { useProjectStore } from '../../state/projectStore'
@@ -65,6 +66,33 @@ describe('gravador das falas da Cena Viva', () => {
     const asset = useProjectStore.getState().project?.assets?.find((a) => a.name === 'fala-1')
     expect(asset?.kind).toBe('audio')
     expect(asset?.dataUrl.startsWith('data:audio/webm')).toBe(true)
+    // A marca da voz da criança (proteção do menor): o servidor não deixa o projeto ficar público.
+    expect(asset?.capture).toBe('microphone')
+    expect(studioProjectHasRecordedVoice(useProjectStore.getState().project)).toBe(true)
+    // Renomear a fala não tira a marca.
+    expect(useProjectStore.getState().renameAsset(asset!.id, 'oi-gato')).toBeNull()
+    const renamed = useProjectStore.getState().project?.assets?.find((a) => a.id === asset!.id)
+    expect(renamed?.name).toBe('oi-gato')
+    expect(renamed?.capture).toBe('microphone')
+    expect(studioProjectHasRecordedVoice(useProjectStore.getState().project)).toBe(true)
+  })
+
+  it('a marca do microfone só entra em som e só pelo pedido do gravador', () => {
+    const MP3 = 'data:audio/mpeg;base64,AAAA'
+    expect(
+      useProjectStore.getState().addAsset({ name: 'musica', dataUrl: MP3, kind: 'audio' }),
+    ).toBe(null)
+    expect(
+      useProjectStore
+        .getState()
+        .addAsset({ name: 'gato', dataUrl: 'data:image/png;base64,AAAA', capture: 'microphone' }),
+    ).toBeNull()
+    const assets = useProjectStore.getState().project?.assets ?? []
+    expect(assets.map((a) => [a.name, a.capture])).toEqual([
+      ['musica', undefined],
+      ['gato', undefined],
+    ])
+    expect(studioProjectHasRecordedVoice(useProjectStore.getState().project)).toBe(false)
   })
 
   it('microfone negado: avisa o adulto e não guarda nada', async () => {

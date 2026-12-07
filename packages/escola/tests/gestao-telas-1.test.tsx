@@ -86,7 +86,7 @@ describe('A2: G3 e G4, a Visão da unidade', () => {
     expect(screen.getByText('Escola Ipê Amarelo · semana de 8 a 12 de março')).toBeTruthy()
     expect(screen.getByText('86 de 88')).toBeTruthy()
     expect(screen.getByText('Para mais alunos, peça vagas no contrato.')).toBeTruthy()
-    expect(screen.getByText('Jornada · A Chave do Farol · aula 1')).toBeTruthy()
+    expect(screen.getByText('Curso · A Chave do Farol · aula 1')).toBeTruthy()
     expect(screen.getByText('2 alunos esperando o acesso')).toBeTruthy()
     expect(screen.getByText('Tablet 08 sem uso há 12 dias')).toBeTruthy()
     expect(screen.getByText('3 de 4 professores. O plano está completo.')).toBeTruthy()
@@ -324,8 +324,72 @@ describe('A2: G5, G6 e G7', () => {
       grade: 'ef6',
       shift: 'manha',
       capacity: 40,
+      // Trilhas por faixa (U3): a faixa segue a sugestão do 6º ano (Inventor, sem a escolha do
+      // Zappy) e o ranking da turma começa desligado.
+      ageBand: 'inventor',
+      rankingEnabled: false,
     })
     expect(screen.getByText('Turma 6º B criada.')).toBeTruthy()
+  })
+
+  test('G7: a faixa da turma só até uma acima da sugerida pelo ano escolar (07/12)', async () => {
+    render(
+      <TurmasView
+        data={{
+          now: data.NOW,
+          year: data.year,
+          yearsRead: true,
+          classes: data.classes,
+          teachers: teacherOptions(data.people),
+        }}
+      />,
+    )
+    const offered = () =>
+      (screen.getAllByRole('radio') as HTMLInputElement[]).map((radio) => radio.value)
+    const checked = () =>
+      (screen.getAllByRole('radio') as HTMLInputElement[]).find((radio) => radio.checked)?.value
+    // O 5º ano (o padrão) sugere Construtor: as de baixo, a sugerida e a Inventor, nunca além.
+    expect(offered()).toEqual(['faisca', 'explorador', 'construtor', 'inventor'])
+    expect(checked()).toBe('construtor')
+    fireEvent.click(screen.getByRole('radio', { name: /Inventor/ }))
+    expect(checked()).toBe('inventor')
+    // No 1º ano, a Inventor não cabe mais: a faixa volta para a sugerida (Faísca).
+    fireEvent.change(screen.getByLabelText('Ano escolar'), { target: { value: 'ef1' } })
+    expect(offered()).toEqual(['faisca', 'explorador'])
+    expect(checked()).toBe('faisca')
+    // A escolhida que ainda cabe no ano novo fica.
+    fireEvent.click(screen.getByRole('radio', { name: /Explorador/ }))
+    fireEvent.change(screen.getByLabelText('Ano escolar'), { target: { value: 'ef3' } })
+    expect(offered()).toEqual(['faisca', 'explorador', 'construtor'])
+    expect(checked()).toBe('explorador')
+    fireEvent.change(screen.getByLabelText('Nome'), { target: { value: '3º C' } })
+    replies = [{ status: 201, body: { class: { id: data.T6A } } }]
+    fireEvent.click(screen.getByRole('button', { name: 'Criar turma' }))
+    await flush()
+    expect(posts[0]?.body).toMatchObject({ grade: 'ef3', ageBand: 'explorador' })
+  })
+
+  test('G7: a recusa da faixa alta mostra a frase do serviço das escolas', async () => {
+    render(
+      <TurmasView
+        data={{
+          now: data.NOW,
+          year: data.year,
+          yearsRead: true,
+          classes: data.classes,
+          teachers: teacherOptions(data.people),
+        }}
+      />,
+    )
+    fireEvent.change(screen.getByLabelText('Nome'), { target: { value: '5º C' } })
+    const message =
+      'Neste ano escolar (5º ano), a faixa da turma vai até Inventor: no máximo uma acima da sugerida (Construtor).'
+    replies = [
+      { status: 400, body: { error: { code: 'SCHOOL_CLASS_AGE_BAND_TOO_HIGH', message } } },
+    ]
+    fireEvent.click(screen.getByRole('button', { name: 'Criar turma' }))
+    await flush()
+    expect(screen.getByRole('alert').textContent).toBe(message)
   })
 
   test('G7 sem ano letivo: criar o ano antes das turmas', () => {

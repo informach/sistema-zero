@@ -1,10 +1,6 @@
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
-import {
-  CourseJourneyLockedError,
-  CourseNotFoundError,
-  LiveLessonClosedError,
-} from '../../domain/course/course.errors'
+import { CourseNotFoundError, LiveLessonClosedError } from '../../domain/course/course.errors'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -12,14 +8,13 @@ import {
   independentCourseAccessReason,
   parentsCourseAccessReason,
 } from '../../domain/entitlement/independent-course-access'
-import { KidsJourneyUnavailableError } from '../../domain/kids-journey/kids-journey.errors'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { LiveLessonAccessPort } from '../../domain/ports/live-lesson-access.port'
 import type { ProfileScopedAccessService } from '../access-check/profile-scoped-access.service'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
-import type { CourseAccessReason, CourseCurriculumView } from '../mappers/views'
+import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
+import type { CourseAccessReason } from '../mappers/views'
+import { assertKidsProfileOfAccount, kidsProfileOfAccount } from './kids-profile-ownership'
 
 /** O curso específico do Escola (as trilhas da formação, destino `escola`). */
 function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean {
@@ -27,7 +22,6 @@ function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean
 }
 
 export interface CourseAccess {
-  curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
   course: Course
   entitlement: EntitlementAggregate
@@ -82,16 +76,18 @@ export interface SchoolStaffJourneyLicenses {
  * abrem nada; a aula abre pela vaga na turma (grant ativo da sessão DAQUELA aula) e a equipe
  * vê tudo, inclusive o curso ainda em rascunho. A professora atribuída à turma é equipe (o
  * `LiveService` exige `staff` para conduzir), então entra pelo mesmo passe. A trava
- * sequencial e a da Jornada não se aplicam: o grant já é por aula e por data.
+ * sequencial não se aplica: o grant já é por aula e por data.
+ *
+ * Lote FC1 (07/12/2026): o currículo da Jornada saiu da resposta e o acesso não lê mais a política
+ * da Jornada Kids. No curso Kids, o perfil precisa estar admitido na conta (`KidsProfileRegistry`).
  */
 export class CheckAccessService {
   constructor(
     private readonly courses: CourseRepository,
     private readonly entitlements: EntitlementRepository,
-    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseState'>,
+    private readonly kidsRegistry: KidsProfileRegistry,
     private readonly clock: () => Date,
     private readonly live: LiveLessonAccessPort,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'courseState'>,
     private readonly adultCopies?: AdultJourneyCopies,
     private readonly schoolStaff?: SchoolStaffJourneyLicenses,
     private readonly profiles?: Pick<ProfileScopedAccessService, 'read'>,
@@ -158,8 +154,8 @@ export class CheckAccessService {
     if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
       return this.assertSharedJourneyAdult(userId, course, session)
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
-    // uma criança não o abre. (O curso da criança pedido pela conta segue a régua de sempre:
-    // a Jornada não acha o perfil e recusa.)
+    // uma criança não o abre. (O curso da criança pedido pela conta é recusado abaixo: a conta não
+    // é um perfil admitido.)
     const parentsCourse = isParentsCourse(course)
     if (parentsCourse && learnerId !== undefined && learnerId !== userId)
       throw new AccessDeniedError()
@@ -177,7 +173,6 @@ export class CheckAccessService {
     )
     if (!entitlement) throw new AccessDeniedError()
     const active = await this.entitlements.listActiveByUser(userId, this.clock())
-    // Curso para pais fica fora da Jornada: sem trava de posto, sem currículo.
     if (parentsCourse)
       return {
         course,
@@ -185,43 +180,26 @@ export class CheckAccessService {
         accessReason: parentsCourseAccessReason(course.slug, active, this.clock()),
       }
     const directAccess = independentCourseAccessReason(course.slug, active, this.clock())
-    const state =
-      course.audience === 'kids'
-        ? await this.kidsJourney
-            .courseState({ userId: learnerId ?? userId, accountId: userId }, [course.id])
-            .catch((error: unknown) => {
-              // A conta do responsável (sessão sem perfil) não estuda o curso da criança: a
-              // Jornada não a reconhece como perfil. Recusa clara (403), e não o 503 de antes.
-              if (
-                error instanceof KidsJourneyUnavailableError &&
-                (learnerId === undefined || learnerId === userId)
-              )
-                throw new AccessDeniedError()
-              throw error
-            })
-        : await this.adultJourney?.courseState(userId, [course.id])
-    const lock = state?.locks.get(course.id)
-    if (!directAccess && lock?.locked && lock.reason)
-      throw new CourseJourneyLockedError(
-        lock.reason,
-        lock.requiredLevel,
-        state?.courseContexts.get(course.id),
-      )
-    return {
-      course,
-      entitlement,
-      curriculum: state?.courseContexts.get(course.id),
-      accessReason: directAccess ?? 'journey',
+    if (course.audience === 'kids') {
+      // A conta do responsável (sessão sem perfil) não estuda o curso da criança: ela não é um
+      // perfil admitido. Recusa clara (403). O perfil não admitido ou de outra conta segue
+      // recusado como antes (`KIDS_JOURNEY_UNAVAILABLE`).
+      if (learnerId === undefined || learnerId === userId) {
+        if (!(await kidsProfileOfAccount(this.kidsRegistry, userId, userId)))
+          throw new AccessDeniedError()
+      } else await assertKidsProfileOfAccount(this.kidsRegistry, learnerId, userId)
     }
+    // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
+    return { course, entitlement, accessReason: directAccess ?? 'journey' }
   }
 
   /**
    * Jornada única (J4c): o adulto no curso canônico da Jornada. Vale a chave-mestra do adulto
    * (`all_courses`) ou a compra antiga da cópia `-adulto` (pela equivalência provada). A compra
    * pelo slug do canônico é a do Kids (para a criança) e não abre o curso para o adulto: os
-   * produtos são vendidos à parte. A trava é a da Jornada adulta, lida pelo curso que o currículo
-   * adulto cita: a cópia que deu o acesso até a conversão da J5, o canônico depois dela. Antes da
-   * conversão, sem cópia provada o curso ainda não está na Jornada adulta e o adulto não o abre;
+   * produtos são vendidos à parte (a posição na Jornada não trava mais o curso, trilhas por
+   * faixa T7). Antes da conversão, sem cópia provada o curso ainda não está na Jornada adulta e o
+   * adulto não o abre;
    * depois dela (J7), a chave-mestra do adulto abre o curso da Jornada mesmo sem cópia (o curso
    * novo da Jornada já nasce sem cópia).
    *
@@ -263,8 +241,7 @@ export class CheckAccessService {
       session.schoolStaffInstitutionIds?.length
     ) {
       // Revisão da E6: a licença do professor segue a régua do adulto. Antes da conversão, sem
-      // cópia provada o curso não está na Jornada adulta (e a trava e o currículo são lidos pela
-      // cópia); depois dela, pelo canônico.
+      // cópia provada o curso não está na Jornada adulta; depois dela, vale o canônico.
       const copy = (await journeyConverted()) ? undefined : copies[0]
       if (
         (copy || converted) &&
@@ -280,15 +257,8 @@ export class CheckAccessService {
     }
     if (!entitlement) throw new AccessDeniedError()
     const directAccess = via ? independentCourseAccessReason(via.slug, active, now) : null
-    const ids = via ? [via.id, course.id] : [course.id]
-    const state = await this.adultJourney?.courseState(userId, ids)
-    // O curso que o currículo adulto cita: a cópia antes da conversão, o canônico depois.
-    const key = via && !state?.courseContexts.has(course.id) ? via.id : course.id
-    const lock = state?.locks.get(key)
-    const curriculum = state?.courseContexts.get(key)
-    if (!directAccess && lock?.locked && lock.reason)
-      throw new CourseJourneyLockedError(lock.reason, lock.requiredLevel, curriculum)
-    return { course, entitlement, curriculum, accessReason: directAccess ?? 'journey' }
+    // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
+    return { course, entitlement, accessReason: directAccess ?? 'journey' }
   }
 
   /**

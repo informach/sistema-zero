@@ -6,7 +6,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
  * e o tema das aulas liga só ali) e o player da professora com as peças do member-shell: sem o
  * "Preciso de ajuda", concluir manda ao BFF do Escola e a celebração leva à próxima aula da área.
  */
-let pathname = '/jornada'
+let pathname = '/trilhas'
 const refreshes: number[] = []
 // O `mock.module` de um arquivo vale no processo inteiro do `bun test`, e o registro do módulo
 // guarda os nomes do primeiro dublê: um dublê sem `notFound` e `redirect` quebrava o arquivo
@@ -112,26 +112,37 @@ const course = {
 beforeEach(() => {
   posts.length = 0
   refreshes.length = 0
-  pathname = '/jornada'
+  pathname = '/trilhas'
   localStorage.clear()
 })
 
 describe('A4: os endereços do curso e da aula', () => {
-  test('o curso e a aula moram na Jornada e na Formação; só a aula é página de aula', () => {
+  test('o curso e a aula moram nas Trilhas e na Formação; só a aula é página de aula', () => {
+    expect(lib.COURSE_SECTIONS).toEqual(['trilhas', 'formacao'])
     expect(lib.escolaCourseHref('formacao', 'mediador-de-criacao')).toBe(
       '/formacao/cursos/mediador-de-criacao',
     )
-    expect(lib.escolaLessonHref('jornada', 'a-chave', AULA_1)).toBe(
-      `/jornada/cursos/a-chave/aulas/${AULA_1}`,
+    expect(lib.escolaLessonHref('trilhas', 'a-chave', AULA_1)).toBe(
+      `/trilhas/cursos/a-chave/aulas/${AULA_1}`,
     )
-    expect(lib.isEscolaLessonPath(`/jornada/cursos/a-chave/aulas/${AULA_1}`)).toBe(true)
+    expect(lib.isEscolaLessonPath(`/trilhas/cursos/a-chave/aulas/${AULA_1}`)).toBe(true)
     expect(lib.isEscolaLessonPath(`/formacao/cursos/trilha/aulas/${AULA_1}/`)).toBe(true)
-    expect(lib.isEscolaLessonPath('/jornada/cursos/a-chave')).toBe(false)
+    expect(lib.isEscolaLessonPath('/trilhas/cursos/a-chave')).toBe(false)
     expect(lib.isEscolaLessonPath('/cursos/a-chave/aulas/x')).toBe(false)
-    expect(lib.isEscolaLessonPath('/jornada')).toBe(false)
+    expect(lib.isEscolaLessonPath('/trilhas')).toBe(false)
+    // O endereço antigo da Jornada não é mais aula do Escola (o next.config leva às Trilhas).
+    expect(lib.isEscolaLessonPath(`/jornada/cursos/a-chave/aulas/${AULA_1}`)).toBe(false)
+    expect(lib.lessonSectionOf(`/trilhas/cursos/a-chave/aulas/${AULA_1}`)).toBe('trilhas')
     expect(lib.lessonSectionOf(`/formacao/cursos/t/aulas/${AULA_1}`)).toBe('formacao')
     expect(lib.lessonSectionOf('/formacao')).toBeNull()
-    expect(lib.sectionBack('jornada')).toEqual({ href: '/jornada', label: 'Voltar para a Jornada' })
+    expect(lib.sectionBack('trilhas')).toEqual({
+      href: '/trilhas',
+      label: 'Voltar para as Trilhas',
+    })
+    expect(lib.sectionKicker('trilhas')).toBe('Trilhas')
+    expect(lib.sectionKicker('formacao')).toBe('Formação')
+    expect(lib.courseSectionOf({ origin: 'shared_journey' })).toBe('trilhas')
+    expect(lib.courseSectionOf({ origin: 'app_specific', destination: 'escola' })).toBe('formacao')
   })
 
   test('o estado de cada aula e o botão do curso, sempre em texto', () => {
@@ -179,28 +190,36 @@ describe('A4: a página do curso', () => {
     expect(has(/certificado de formação com o seu nome/)).toBe(true)
   })
 
-  test('sem a licença, com a trava da Jornada e sem leitura: os recados em texto', () => {
+  test('o curso das Trilhas: o cartão da conta, sem certificado', () => {
+    render(<CursoView data={{ section: 'trilhas', state: 'ok', course: course as never }} />)
+    expect(screen.getByRole('heading', { name: 'Feito com a sua conta' })).toBeTruthy()
+    expect(has(/certificado de formação/)).toBe(false)
+    expect(link('Continuar')).toBe(`/trilhas/cursos/mediador-de-criacao/aulas/${AULA_2}`)
+    expect(
+      screen
+        .getAllByRole('link', { name: 'Voltar para as Trilhas' })
+        .map((a) => a.getAttribute('href')),
+    ).toEqual(['/trilhas', '/trilhas'])
+  })
+
+  test('sem a licença (nas duas áreas) e sem leitura: os recados em texto', () => {
     const { unmount } = render(<CursoView data={{ section: 'formacao', state: 'forbidden' }} />)
     expect(has('Este curso não abre para a sua conta agora')).toBe(true)
     expect(has(/enquanto o contrato estiver em vigor/)).toBe(true)
     unmount()
-    const locked = render(
-      <CursoView
-        data={{
-          section: 'jornada',
-          state: 'locked',
-          lock: { title: 'Um passo antes deste curso', message: 'Conclua o curso 2D.' },
-        }}
-      />,
-    )
-    expect(has('Um passo antes deste curso')).toBe(true)
+    const trilhas = render(<CursoView data={{ section: 'trilhas', state: 'forbidden' }} />)
+    expect(
+      has(
+        'Os cursos das trilhas abrem para a equipe da escola enquanto o contrato estiver em vigor. Se a sua escola tem contrato, fale com a gestão.',
+      ),
+    ).toBe(true)
     expect(
       screen
-        .getAllByRole('link', { name: 'Voltar para a Jornada' })
+        .getAllByRole('link', { name: 'Voltar para as Trilhas' })
         .map((a) => a.getAttribute('href')),
-    ).toEqual(['/jornada', '/jornada'])
-    locked.unmount()
-    render(<CursoView data={{ section: 'jornada', state: 'error' }} />)
+    ).toEqual(['/trilhas', '/trilhas'])
+    trilhas.unmount()
+    render(<CursoView data={{ section: 'trilhas', state: 'error' }} />)
     expect(has('O curso não carregou agora.')).toBe(true)
   })
 })
@@ -208,7 +227,7 @@ describe('A4: a página do curso', () => {
 describe('A4: a moldura da área logada', () => {
   const sidebar = <aside data-testid="menu">Menu do Escola</aside>
   test('nas telas da escola: o menu e a área clara, sem o tema das aulas', () => {
-    pathname = '/jornada/cursos/a-chave'
+    pathname = '/trilhas/cursos/a-chave'
     const { container } = render(
       <EscolaFrame sidebar={sidebar} personName="Paula">
         <p>Conteúdo</p>

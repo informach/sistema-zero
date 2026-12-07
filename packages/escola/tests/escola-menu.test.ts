@@ -31,7 +31,7 @@ describe('menu do Escola por função (canvas G3 e P1)', () => {
           'Alunos e famílias',
           'Atividades',
           'Oficinas',
-          'Jornada',
+          'Trilhas',
           'Formação',
         ],
       },
@@ -42,9 +42,9 @@ describe('menu do Escola por função (canvas G3 e P1)', () => {
     ])
   })
 
-  test('o professor vê só Turmas, Atividades, Oficinas, Jornada e Formação, sem o grupo da unidade', () => {
+  test('o professor vê só Turmas, Atividades, Oficinas, Trilhas e Formação, sem o grupo da unidade', () => {
     expect(labels('professor')).toEqual([
-      { label: null, items: ['Turmas', 'Atividades', 'Oficinas', 'Jornada', 'Formação'] },
+      { label: null, items: ['Turmas', 'Atividades', 'Oficinas', 'Trilhas', 'Formação'] },
     ])
   })
 
@@ -58,7 +58,7 @@ describe('menu do Escola por função (canvas G3 e P1)', () => {
           'Alunos e famílias',
           'Atividades',
           'Oficinas',
-          'Jornada',
+          'Trilhas',
           'Formação',
         ],
       },
@@ -88,6 +88,9 @@ describe('menu do Escola por função (canvas G3 e P1)', () => {
     expect(activeSection('/turmas/5a')).toBe('turmas')
     expect(activeSection('/turmasx')).toBeNull()
     expect(activeSection('/')).toBeNull()
+    // Trilhas por faixa (U3): a área Trilhas tomou o lugar da Jornada.
+    expect(activeSection('/trilhas/cursos/a-chave')).toBe('trilhas')
+    expect(activeSection('/jornada')).toBeNull()
   })
 
   test('cada área tem título, frase em português e página no app', () => {

@@ -1,6 +1,5 @@
 /** Synthetic Auth/facts/receipt fixtures. Real Core projection/canonicalization; no SQL or email delivery. */
 import { randomUUID } from 'node:crypto'
-import { initialKidsJourneyPolicy, projectKidsJourney } from '@sistemazero/core/journey'
 import {
   canonicalParentReportAuthorization,
   type ParentReportAuthorizationRequest,
@@ -44,20 +43,6 @@ export function reportChild(profileId: string = randomUUID()) {
 export function reportFacts(profileId: string): GuardianDashboardFacts {
   return {
     profileId,
-    journey: {
-      journey: projectKidsJourney({
-        policy: initialKidsJourneyPolicy(),
-        policyVersion: 1,
-        catalog: [],
-        milestones: [],
-        earned: {
-          level: 'noob',
-          capabilities: [],
-          courseAccess: { entry: [], expanded: [], reward: [] },
-        },
-      }),
-      milestones: [],
-    },
     gamification: null,
     badgesCount: 0,
     coursesInProgress: 0,

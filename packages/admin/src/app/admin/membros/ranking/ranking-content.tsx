@@ -24,7 +24,6 @@ import { type ApiError, apiGet } from '@/lib/api'
 import { relativeCivilDayLabel } from '@/lib/format'
 import { createForegroundPriority, runLatestForeground } from '@/lib/latest-wins'
 import { COMMUNITY_NAMES, type Platform } from '@/lib/platform'
-import { STUDENT_RANK_LABELS } from '@/lib/student-rank'
 
 const LIMIT = 20
 
@@ -119,23 +118,22 @@ export function RankingContent({ platform }: { platform: Platform }) {
             <TableRow>
               <TableHead className="w-24">Posição</TableHead>
               <TableHead>{platform === 'kids' ? 'Criança' : 'Aluno'}</TableHead>
-              <TableHead>Nível</TableHead>
               <TableHead>XP acumulado</TableHead>
               <TableHead>Última atividade</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableSkeletonRows columns={5} />
+              <TableSkeletonRows columns={4} />
             ) : loadFailed && items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5}>
+                <TableCell colSpan={4}>
                   <LoadError what="o ranking" onRetry={() => void load()} />
                 </TableCell>
               </TableRow>
             ) : items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5}>
+                <TableCell colSpan={4}>
                   {q.trim() ? (
                     <EmptyState
                       title="Ninguém com esse nome no ranking."
@@ -185,11 +183,6 @@ function RankingRow({ item, kids }: { item: RankingListRow; kids: boolean }) {
             </span>
           </span>
         </Link>
-      </TableCell>
-      <TableCell>
-        {item.levelSlug === null
-          ? 'Indisponível'
-          : (STUDENT_RANK_LABELS[item.levelSlug] ?? item.levelSlug)}
       </TableCell>
       <TableCell className="font-medium tabular-nums">
         {item.xp.toLocaleString('pt-BR')} XP

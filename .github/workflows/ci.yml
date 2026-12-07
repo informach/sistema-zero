@@ -98,12 +98,13 @@ jobs:
           node-version: '24'
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
-      - name: Conferir artefatos 3D e perfil antes da compilação de tipos
+      - name: Conferir artefatos 3D, perfil e catálogo da BNCC antes da compilação de tipos
         if: ${{ matrix.shard == 0 }}
         run: |
           bun --no-env-file packages/molda-cenarios/scripts/gerar-runtime.ts --check
           bun --no-env-file packages/studio/scripts/generate-scene3d-runtime.ts --check
           (cd packages/studio-runtime && bun --no-env-file scripts/validation-profile.ts --check)
+          bun --no-env-file packages/core/scripts/gen-bncc-catalog.ts --check
       - name: Conferir reconciliação dos caminhos de build antes da compilação de tipos
         if: ${{ matrix.shard == 0 }}
         run: bun --no-env-file test scripts/ci/staging-build-paths.test.ts
@@ -540,11 +541,7 @@ jobs:
           KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
           ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
           KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
-          CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
           CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
-          MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
-          MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
-          MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
           # Pinta causal, paletas e Estúdio selado: cada arquivo cria e migra o próprio banco
           # `kids_journey_*` e, neste passo, FALHA se a variável sumir (nunca pula calado).
           PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
@@ -977,7 +974,7 @@ jobs:
           done
       - name: Telas do professor do app Escola (A3, P1 a P9)
         run: |
-          for prova in minhas-turmas turma mural-turma atividades jornada atribuir em-sala resultado trabalho formacao; do
+          for prova in minhas-turmas turma mural-turma atividades atribuir em-sala resultado trabalho formacao; do
             node "packages/escola/tests/${prova}-browser.mjs"
           done
       - name: Aula da professora no app Escola (A4, curso e aula)

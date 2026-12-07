@@ -1,6 +1,8 @@
+import { type AgeBandsCatalog, bandNamesFrom } from '@sistemazero/core/band-authoring'
 import type {
   SchoolActivityResultsView,
   SchoolActivityView,
+  SchoolClassRankingStaffView,
   SchoolClassStudentView,
   SchoolClassView,
   SchoolWallReviewView,
@@ -18,6 +20,7 @@ import {
 } from '@/lib/teaching'
 import { Chip, EmptyCard, ErrorCard, IconList, PageHead, ProgressBar } from '../escola-ui'
 import { WallTab } from './mural-turma'
+import { CombinadosTab } from './turma-combinados'
 
 /**
  * P2 A turma: a atividade atribuída com o que cada aluno fez (os primeiros da lista), os rascunhos,
@@ -27,7 +30,7 @@ import { WallTab } from './mural-turma'
 export interface TurmaData {
   klass: SchoolClassView
   schoolName: string | null
-  tab: 'atividades' | 'alunos' | 'mural'
+  tab: 'atividades' | 'alunos' | 'mural' | 'combinados'
   /** A atividade aberta mais nova e o resultado (`results: null` quando não carregou). */
   open: { activity: SchoolActivityView; results: SchoolActivityResultsView | null } | null
   /** `null` quando a lista das atividades não carregou. */
@@ -40,6 +43,10 @@ export interface TurmaData {
    * manda; sem ele, a aba fica sem número e a lista diz que não carregou.
    */
   wall?: SchoolWallReviewView | null
+  /** Trilhas por faixa (U3): o ranking do mês, só na aba Combinados; `null` quando não carregou. */
+  ranking?: SchoolClassRankingStaffView | null
+  /** As faixas como a autoria editou (`null`: os padrões do core). */
+  bandCatalog?: AgeBandsCatalog | null
 }
 
 const FAMILY_ONLY = [
@@ -57,7 +64,7 @@ export function TurmaView({ data }: { data: TurmaData }) {
       <PageHead
         crumb={{ href: '/turmas', label: 'Turmas' }}
         title={`${klass.name} · ${plural(klass.students, 'aluno', 'alunos')}`}
-        subtitle={classSubtitle(klass, data.schoolName)}
+        subtitle={classSubtitle(klass, data.schoolName, bandNamesFrom(data.bandCatalog))}
         actions={
           <a className="escola-btn" href={`${base}/aula`}>
             Começar a aula
@@ -86,11 +93,20 @@ export function TurmaView({ data }: { data: TurmaData }) {
         >
           {wallTabLabel(data.wall ?? null)}
         </a>
+        <a
+          className="escola-tab"
+          href={`${base}?parte=combinados`}
+          aria-current={data.tab === 'combinados' ? 'page' : undefined}
+        >
+          Combinados
+        </a>
       </nav>
       {data.tab === 'alunos' ? (
         <StudentsTab data={data} />
       ) : data.tab === 'mural' ? (
         <WallTab wall={data.wall ?? null} />
+      ) : data.tab === 'combinados' ? (
+        <CombinadosTab klass={klass} ranking={data.ranking ?? null} />
       ) : (
         <ActivitiesTab data={data} />
       )}
@@ -98,8 +114,8 @@ export function TurmaView({ data }: { data: TurmaData }) {
   )
 }
 
-/** Escolher o que atribuir sem perder a turma: a Jornada e a biblioteca levam `turma` até o P5. */
-function assignHref(klass: SchoolClassView, where: 'jornada' | 'atividades') {
+/** Escolher o que atribuir sem perder a turma: as Trilhas e a biblioteca levam `turma` até o P5. */
+function assignHref(klass: SchoolClassView, where: 'trilhas' | 'atividades') {
   return `/${where}?turma=${klass.id}`
 }
 
@@ -118,7 +134,7 @@ function ActivitiesTab({ data }: { data: TurmaData }) {
                 </p>
                 <h2 id="p2-atual">{teacherActivityTitle(open.activity.content)}</h2>
               </div>
-              <a className="escola-btn" data-size="sm" href={assignHref(klass, 'jornada')}>
+              <a className="escola-btn" data-size="sm" href={assignHref(klass, 'trilhas')}>
                 Atribuir nova
               </a>
             </div>
@@ -157,13 +173,13 @@ function ActivitiesTab({ data }: { data: TurmaData }) {
             title="Nenhuma atividade aberta nesta turma"
             text={
               klass.libraryCovered
-                ? 'Escolha uma aula da Jornada ou uma atividade da Biblioteca Escolar para a turma.'
-                : 'Escolha uma aula da Jornada para a turma. Esta turma não tem a Biblioteca Escolar.'
+                ? 'Escolha uma aula das Trilhas ou uma atividade da Biblioteca Escolar para a turma.'
+                : 'Escolha uma aula das Trilhas para a turma. Esta turma não tem a Biblioteca Escolar.'
             }
             action={
               <div className="escola-wrap">
-                <a className="escola-btn" data-size="sm" href={assignHref(klass, 'jornada')}>
-                  Escolher na Jornada
+                <a className="escola-btn" data-size="sm" href={assignHref(klass, 'trilhas')}>
+                  Escolher nas Trilhas
                 </a>
                 {klass.libraryCovered ? (
                   <a className="escola-btn2" data-size="sm" href={assignHref(klass, 'atividades')}>

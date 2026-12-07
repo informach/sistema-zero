@@ -21,7 +21,8 @@ import type {
   MoradaHouseRepository,
 } from '../../domain/ports/morada-house-repository.port'
 import type { RoomRepository } from '../../domain/ports/room-repository.port'
-import { migrateLegacyRoom, PRESERVED_ROOM_TROPHIES } from '../../domain/room/morada-migration'
+import { migrateLegacyRoom } from '../../domain/room/morada-migration'
+import { ROOM_TROPHY_IDS } from '../../domain/room/room-catalog'
 
 export interface MoradaHouseEnvelope extends MoradaHouseRecord {
   owned: string[]
@@ -176,7 +177,7 @@ export class MoradaHouseService {
 export function moradaOwned(inventory: readonly string[], house: MoradaHouse): string[] {
   const owned = new Set<string>()
   for (const id of inventory) {
-    if ((PRESERVED_ROOM_TROPHIES as readonly string[]).includes(id)) owned.add(`trophy/${id}`)
+    if (ROOM_TROPHY_IDS.has(id)) owned.add(`trophy/${id}`)
     else if (id === LEGACY_TROPHY_SHELF) owned.add(MORADA_TROPHY_SHELF)
     else if (MORADA_CATALOG.pieces[id] && !isMoradaFree(id)) owned.add(id)
   }

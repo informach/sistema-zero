@@ -84,13 +84,14 @@ describe('host kids', () => {
 })
 
 describe('member-shell e catálogo', () => {
-  test('portão de jornada e refs de acesso', () => {
-    const gate = read('packages/community-kids/src/lib/molda-tool-access.ts')
-    expect(gate).toContain('KIDS_MOLDA_BAND_CAPABILITIES')
+  test('portão da faixa e refs de acesso', () => {
+    // As ferramentas pela faixa (T8b): o portão do Molda mora no shell.
+    const gate = read('packages/member-shell/src/lib/learner-tools.ts')
+    expect(gate).toContain('moldaToolAccessFromTools')
     expect(gate).not.toContain('journeyLevelAtLeast')
     expect(gate).not.toContain('moldaPreviewLevel')
     expect(read('packages/community-kids/src/app/(app)/molda/page.tsx')).toContain(
-      "hasKidsCapability(journey, 'molda')",
+      "hasTool(tools, 'molda')",
     )
     const clients = read('packages/member-shell/src/server/clients.ts')
     expect(clients).toContain("MOLDA_ACCESS_REF = 'molda'")

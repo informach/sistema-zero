@@ -19,7 +19,6 @@ import type { LearningLiveLessonReader } from '../../domain/ports/learning-live-
 import type { StaffLearningPreviewAuthority } from '../../domain/ports/staff-learning-preview-authority.port'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { AccessDecisionService } from '../access-rights/access-decision.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { LearningStorageProvider } from './learning-storage-provider'
@@ -55,7 +54,6 @@ export class LearningLessonAuthorization {
       legacy: Pick<CheckAccessService, 'requireById'>
       recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
       decisions: Pick<AccessDecisionService, 'decide'>
-      journey: Pick<KidsJourneyQueryService, 'courseState'>
       live: LearningLiveLessonReader
       preview: StaffLearningPreviewAuthority
       clock: () => Date

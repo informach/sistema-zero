@@ -19,7 +19,7 @@ import { Chip, EmptyCard, ErrorCard, IconList, PageHead, ProgressBar } from '../
 
 /**
  * P1 Minhas turmas (o início do professor): as turmas dele com a atividade em andamento e quem já
- * começou e concluiu, o que pede a atenção dele, a aula da Jornada que vale fazer antes e a formação.
+ * começou e concluiu, o que pede a atenção dele, a aula de curso que vale fazer antes e a formação.
  */
 export interface TeacherClassCard {
   klass: SchoolClassView
@@ -52,7 +52,7 @@ export interface MinhasTurmasData {
    * `null` quando a leitura não carregou (a linha diz em texto).
    */
   wall?: SchoolWallAttentionView | null
-  /** A aula da Jornada em andamento numa turma que a pessoa ainda não fez (A4: abre no Escola). */
+  /** A aula de curso em andamento numa turma que a pessoa ainda não fez (A4: abre no Escola). */
   before: {
     lessonId: string
     courseSlug: string
@@ -115,11 +115,11 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
           ) : data.cards.length === 0 ? (
             <EmptyCard
               title="Você ainda não tem turma"
-              text="A gestão ou a coordenação da escola escolhe quem dá aula em cada turma. Enquanto isso, conheça a Jornada e a sua formação."
+              text="A gestão ou a coordenação da escola escolhe quem dá aula em cada turma. Enquanto isso, conheça as Trilhas e a sua formação."
               action={
                 <div className="escola-wrap">
-                  <a className="escola-btn2" href="/jornada">
-                    Ver a Jornada
+                  <a className="escola-btn2" href="/trilhas">
+                    Ver as Trilhas
                   </a>
                   <a className="escola-btn2" href="/formacao">
                     Ver a formação
@@ -178,20 +178,20 @@ export function MinhasTurmasView({ data }: { data: MinhasTurmasData }) {
             <section className="escola-card" aria-labelledby="p1-antes">
               <h2 id="p1-antes">Antes da aula</h2>
               <p className="escola-sm escola-sub">
-                Você ainda não fez a aula {data.before.number} de {data.before.courseTitle} na sua
-                Jornada do professor. Fazer antes ajuda a prever onde a turma vai travar.
+                Você ainda não fez a aula {data.before.number} de {data.before.courseTitle} com a
+                sua conta. Fazer antes ajuda a prever onde a turma vai travar.
               </p>
               {data.before.open ? (
                 <a
                   className="escola-btn2"
-                  href={escolaLessonHref('jornada', data.before.courseSlug, data.before.lessonId)}
+                  href={escolaLessonHref('trilhas', data.before.courseSlug, data.before.lessonId)}
                 >
                   {`Fazer a aula ${data.before.number}${data.before.minutes ? ` (${data.before.minutes} min)` : ''}`}
                 </a>
               ) : (
                 <a
                   className="escola-btn2"
-                  href={escolaCourseHref('jornada', data.before.courseSlug)}
+                  href={escolaCourseHref('trilhas', data.before.courseSlug)}
                 >
                   Ver o curso
                 </a>
@@ -269,7 +269,7 @@ function ClassCard({ card }: { card: TeacherClassCard }) {
         <>
           <p className="escola-cap">Sem atividade aberta</p>
           <p className="escola-sm escola-sub">
-            Atribua uma aula da Jornada
+            Atribua uma aula das Trilhas
             {klass.libraryCovered ? ' ou uma atividade da Biblioteca Escolar' : ''}.
           </p>
         </>

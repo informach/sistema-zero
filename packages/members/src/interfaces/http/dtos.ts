@@ -562,7 +562,8 @@ export const ParentControlsBody = t.Object(
     aiChat: t.Optional(t.Boolean()),
     streak: t.Optional(t.Boolean()),
     clube: t.Optional(t.Boolean()),
-    ranking: t.Optional(t.Boolean()),
+    /** `null` devolve o ranking ao padrão da faixa (trilhas por faixa, G1). */
+    ranking: t.Optional(t.Union([t.Null(), t.Boolean()])),
     dailyLimitMinutes: t.Optional(
       t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
     ),
@@ -571,6 +572,8 @@ export const ParentControlsBody = t.Object(
     shareJourneyCompletionsWithSchool: t.Optional(t.Boolean()),
     liveVoice: t.Optional(t.Boolean()),
     liveChat: t.Optional(t.Boolean()),
+    /** Trilhas por faixa (U2): falas gravadas (Cena Viva), desligada por padrão. */
+    recordedVoices: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )
@@ -911,7 +914,7 @@ export const ManageEntitlementBody = t.Object({
 
 const COURSE_STATUS = t.Union([t.Literal('draft'), t.Literal('published'), t.Literal('archived')])
 // Nível (dificuldade) do curso — espelha o enum `course_level` do schema.
-// `lenda` = categoria fora da jornada (bônus da formatura, sempre careerSlot null).
+// `lenda` = categoria à parte (bônus da formatura).
 const COURSE_LEVEL = t.Union([
   t.Literal('primeiros-passos'),
   t.Literal('iniciante'),
@@ -978,12 +981,8 @@ const CourseBodyProperties = {
   level: t.Optional(t.Union([COURSE_LEVEL, t.Null()])),
   // Eixo 2D/3D. AUSENTE: create → `2d`; update → PRESERVA o atual (mesma régua).
   track: t.Optional(t.Union([COURSE_TRACK, t.Null()])),
-  // Slot da Jornada do Criador: 1 = curso-base; null = bônus/fora da jornada.
-  // Máx 8 por degrau (reforma 07/2026); a faixa fina por etapa é validada no domínio.
-  careerSlot: t.Optional(t.Union([t.Integer({ minimum: 1, maximum: 8 }), t.Null()])),
-  journeyRole: t.Optional(
-    t.Union([t.Literal('positioned'), t.Literal('reward'), t.Literal('extra')]),
-  ),
+  // Lote FC1 (07/12/2026): `careerSlot`/`journeyRole` (a posição na Jornada) saíram. O Admin
+  // anterior que ainda os mande tem os dois descartados pelo `normalize` do Elysia.
   // Gravado ou ao vivo. AUSENTE: create → `recorded`; update → PRESERVA a atual (régua do
   // audience). ⚠️ Declarado aqui de propósito: o `normalize` do Elysia descarta campo que o
   // schema não conhece, e a modalidade nunca chegaria ao serviço.

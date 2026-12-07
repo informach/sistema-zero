@@ -153,14 +153,14 @@ describe('resolveChildGuideStep — fase 2, a criança na home', () => {
     expect(emojis).not.toContain('⭐')
   })
 
-  it('a jornada fala de progresso sem prometer um posto por curso', () => {
+  it('o passo das trilhas fala do que foi feito sem prometer um posto por curso', () => {
     const jornada = childWelcomeSteps({
       hasAvatar: true,
       hasCourseActivity: true,
       startAvailable: true,
     }).find((step) => step.id === 'jornada')
 
-    expect(jornada?.text).toContain('progresso')
+    expect(jornada?.text).toContain('trilha')
     expect(jornada?.text).not.toContain('um posto')
   })
 

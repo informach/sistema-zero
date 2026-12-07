@@ -1,5 +1,475 @@
 # CLAUDE.md — @sistemazero/members
 
+## Conteúdo da equipe sem a voz gravada de uma criança (proteção do menor, 07/12/2026)
+
+- `assertStudioBlockProject` (`content-admin.service.ts`, projeto inicial e cada exemplo da aula)
+  recusa um projeto com som marcado `capture: 'microphone'` (`studioProjectHasRecordedVoice` do
+  core), ao lado da extensão em construção, com `InvalidContentCommandError` (`VALIDATION_ERROR`) e
+  a frase da equipe (`STUDIO_RECORDED_VOICE_TEAM_REFUSAL`). Vale no rascunho, na publicação da aula
+  e no portão da galeria de exemplos (`studio-examples-publication-gate.ts`, que confere por
+  `assertBlockCoherent`).
+- Desafios do Arquipélago (`arquipelago-objectives.service.ts`): o projeto inicial e o gabarito com
+  fala gravada levantam o problema `STUDIO_RECORDED_VOICE` e o desafio não é conferido.
+- Só a marca conta: um som `fala-1` enviado do computador é um som qualquer.
+- Testes: `tests/unit/studio-authoring-policy.test.ts` e `tests/unit/arquipelago-objectives.service.test.ts`.
+
+## Em casa, o Zappy e o padrão do ranking pela faixa da IDADE (07/12/2026, migration 0304)
+
+Decisão da Helena (proteção do menor): a faixa da TURMA decide o conteúdo (trilhas, o que aparece,
+com quem a criança disputa); a faixa da IDADE decide o Zappy e se a criança aparece no ranking quando
+os pais não escolheram.
+- **Retrato:** `learner_band_snapshots.age_band` (migration `0304_learner_age_band`) guarda a faixa
+  pela idade que o Auth respondeu, em qualquer origem; nula sem data de nascimento. CHECKs:
+  `age_band` nas `AGE_BANDS` e, com origem `age`, `age_band` nula ou igual à faixa (a nula é o lado
+  fechado e deixa o members de antes da coluna gravar, na troca ou na volta de versão). A 0304 preenche os retratos com origem
+  `age` (a faixa é a da idade) e apaga de `learner_retained_capabilities` o que foi guardado acima da
+  faixa da idade, e tudo de quem não a tem (as próximas leituras guardam de novo o que a idade dá).
+  Os retratos de turma ficam com a idade nula até a próxima leitura (o pedido do app depois de 15 min
+  ou a varredura dos retratos de antes de hoje).
+- **Leitura:** `LearnerBandService.readings`/`readingOf` devolvem `LearnerBandReading`
+  (`{ view, ageBand }`, `domain/learner-band`); `ofProfiles` continua com a vista publicada. A faixa
+  da idade NUNCA sai numa resposta (com a data da troca diria a idade): só o booleano.
+- **Ferramentas:** `learnerToolsView({ band, ageBand, ... })` do core tira o `ai` (e o `pensa`, que
+  depende dele) que a política da faixa efetiva dá e a da idade não (`AGE_GATED_CAPABILITIES`); sem
+  idade, sem Zappy pela faixa; a política da faixa da idade vale sempre. Vale no `ToolAccessService`
+  e no `learnerToolCapabilitiesOn` (lê o `age_band` do retrato). A retenção guarda a faixa da IDADE,
+  qualquer que seja a origem.
+- **Padrão do ranking pela idade, em todos os lugares:** SQL `shownInRanking` (via
+  `rankingDefaultOn`, que lê `age_band`), `ClassRankingService` (o leitor devolve `ageBand`),
+  `assertShownInRanking` (liga e ranking: `RankingBandReader.bandsOf` devolve `{ band, ageBand }`; a
+  coorte segue `band`), o perfil público (`composition-root`), `ParentControlsService.rankingDefault`
+  (`ageBandOf`), a ficha do Admin (`bandDefault`), o placar do Admin (`rankingDefault` POR CRIANÇA em
+  cada item; saiu o da página) e o `/gamification/me` da criança (`rankingDefault`, que o Kids usa
+  em `rankingShownFor`). Sem idade conhecida, fora.
+- Os testes em memória: `gamification.learnerAgeBands` (sem entrada, a mesma faixa de
+  `learnerBands`). Testes: `tests/unit/band-tools-retention.test.ts`,
+  `tests/integration/band-ranking.test.ts`, `tests/db/band-tools.test.ts`,
+  `tests/db/admin-band-scoreboard.test.ts` e `tests/db/learner-band-snapshots.test.ts` (a 0304 por
+  `beforeTag`).
+- **A escola:** no tablet não há Zappy. A regra do Zappy da turma (`schoolAiChatControl`, pela faixa
+  da turma) continua igual e só desliga; as ferramentas de QUALQUER sessão da criança passam pela
+  régua da idade. Em casa vale a mais restrita entre a idade, os pais e a escola.
+- **Consequência no ranking da turma (tablet e Escola):** o `ClassRankingService` também usa o padrão
+  pela idade, então a criança da Faísca pela idade numa turma Explorador, sem a escolha dos pais, não
+  aparece no ranking da turma (e não vê a posição de ninguém). Mantido de propósito: protege mais.
+- **O guardado também passa pela idade na LEITURA:** `retained(profileId, ageBand)` (repositório e
+  `learnerToolCapabilitiesOn`) só considera o que foi guardado até a faixa da idade de agora, pela
+  ordem das `AGE_BANDS`; nada sem ela. Uma linha gravada acima da idade (um members antigo, depois do
+  DELETE da 0304) nunca libera nada. O que a idade deu não sai: a idade só cresce.
+- **Aba Limites (Família):** o GET das chaves devolve também `zappyInTools` (`boolean | null`: o
+  Zappy está hoje nas ferramentas pelo `ToolAccessService`; `null` = não deu para ler), sem expor a
+  faixa da idade. `ParentControlsService.zappyInTools`.
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- **Contrato do curso:** saíram `careerSlot`, `journeyRole`, `curriculum`, `careerLock` (e
+  `JourneyCourseLockView`/`CourseCurriculumView`) das vistas do aluno (`MyCourseView`,
+  `CatalogCourseView`, `CourseDetailView`, a prévia da coleção) e `careerSlot`, `journeyRole`,
+  `hasShowcaseBlock` e `creatorPlanning` da vista do Admin. O domínio `Course` e `CourseFields` não
+  têm mais a posição; o DTO do Admin não declara mais os dois campos (o Admin anterior que os mande
+  tem os dois descartados pelo `normalize` do Elysia).
+- **Banco (expandir e contrair, sem migration):** as colunas `career_slot`/`journey_role`, os CHECKs
+  e o índice `courses_career_slot_uq` ficam. O curso novo nasce neutro (nulo/`reward`, os padrões);
+  `updateCourse` grava o neutro em todo salvamento (o curso antigo sai da posição ao ser salvo,
+  como o Admin fazia desde o U4), e por isso a edição nunca esbarra nos CHECKs nem no índice
+  (`tests/db/legacy-journey-position-edit.test.ts`). O award já não grava `source_career_slot`
+  (T7b). Ainda leem as colunas só os órfãos do FC2 (reconciliação da admissão Kids, os leitores
+  antigos do ledger `listQualifyingJourneySlots`/`listJourneyCourseState`, o script
+  `finalize-first-steps-rollout` e o seed de QA `seed-kids-49.mjs`) e a migration de dados da
+  trilha livre (ordem por `career_slot`).
+- **Conferências do Admin:** saíram as da Jornada (posição/papel por degrau, curso ao vivo e para
+  pais "fora da Jornada", a trava do Mural `NoShowcaseBlockError`/`CAREER_SLOT_CONFLICT` em todos os
+  caminhos, as aulas planejadas `creatorSeed` e o `creatorCurriculumEnabled`). Ficaram, com nome
+  próprio e teste: `assertParentsCourse` (para pais: só Kids, só gravado, sem blocos do Estúdio) e
+  `assertPrimeirosPassosIn2d`. O marcador `metadata.creatorSeed` fica no curso (a regra única da
+  0250 o lê para a distribuição); o clone não o leva, e a sincronização tira da lista as aulas
+  planejadas sem destino.
+- **Contrato entre ambientes:** a captura (`course-publication-source.dtos.ts`) aceita
+  `careerSlot`/`journeyRole` como opcionais e os DESCARTA (o ambiente anterior ainda manda); o
+  ambiente novo não os manda (`withoutDistribution` tira as duas colunas). ⚠️ Os dois campos saem
+  do contrato na versão seguinte. ⚠️ Ordem: com a staging nova e a produção antiga, a produção
+  antiga recusa a captura sem os campos (o `strictObject` os exige): a promoção de cursos fica
+  parada até a produção subir.
+- **Acesso sem a política da Jornada:** saíram `KidsJourneyQueryService`, `AdultJourneyService`, a
+  porta `AdultJourneyRepository` e `course-context.ts`. O acesso ao curso Kids (`CheckAccessService`,
+  catálogo, meus cursos, coleção nativa, acesso gravado V1) confere só o registro do perfil na conta
+  (`application/access/kids-profile-ownership.ts` sobre o `KidsProfileRegistry`): perfil não
+  admitido ou de outra conta = 503 `KIDS_JOURNEY_UNAVAILABLE` (como antes); a conta sem perfil no
+  curso da criança = 403. A política Kids publicada não importa mais. Os marcos (o selo) vêm de
+  `listCourseMilestones` (ledger) para todos.
+- **Testes:** o fake `InMemoryKidsJourneySnapshots` virou só o registro (`owners`,
+  `unavailableProfiles`, `listOwners`). O `buildApp` admite o perfil de toda sessão de estudo que
+  passa pelo `withLearnerTestHeaders` (como a criação do perfil no Auth faria), sem sobrescrever
+  um dono já conhecido; teste que chama o serviço direto, ou usa a conta como perfil, registra com
+  `kidsJourneySnapshots.owners.set(perfil, conta)`. O perfil não admitido é marcado em
+  `unavailableProfiles`.
+- O leitor dos fatos das Maestrias (`readMasteryJourneyFacts`) fica: a reconciliação da admissão e
+  a conversão J5 ainda o usam (FC2). `domain/gamification/levels.ts` fica pelos leitores antigos do
+  ledger (FC2). Fica para o FC2 também a recusa de `sharedJourneyAnchor` ("Tire-o do currículo e
+  publique a Jornada"), que cita um editor que não existe mais.
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+- **Maestrias saíram inteiras:** `mastery.routes.ts` (as 7 rotas, inclusive
+  `POST /members/admin/studio/mastery-review-runtime`), `MasteryService`,
+  `AuthorizeMasteryReviewRuntimeService`, `DrizzleMasteryRepository`, a porta e
+  `ProfileScopedAccessService.kidsJourney()`. As tabelas `mastery_*` ficam como histórico (os envios
+  pendentes ficam lá, sem fila nem prêmio). O leitor dos fatos (`mastery-journey-facts.ts`, com
+  `MasteryOwner`) fica para a projeção da admissão (o `courseCurriculum` saiu no FC1). A qualificação
+  do `/me` nativo (`native-own-gamification.repository.ts`, CTE `pedagogical`) continua lendo
+  `mastery_submissions`/`mastery_awards`: é a classificação do histórico do sujeito (fato de outra
+  conta recusa), não o posto.
+- **Editores e publicação da Jornada Kids saíram:** `kids-journey.routes.ts`
+  (`/members/admin/journey/kids*`), `kids-journey-staff-preview.routes.ts`,
+  `KidsJourneyConfigurationService`, `createPreparation`/`listHistory` do repositório e a
+  publicação pela equipe (`publishPrepared` só aceita a carga inicial, ator do sistema). Saiu
+  `publishCreatorJourneyCurriculum` (a fonte única não recebe mais revisão) e o
+  `syncAdultJourneyCurriculum` (só a conversão J5 o chama) **não captura mais** o que o adulto tinha:
+  nada de produção grava em `adult_journey_grants` (`savePolicy`/`freezeGranted` seguem sem chamador
+  de produção, só nos testes de banco). Saiu `scripts/seed-creator-journey.ts` (e o script do
+  `package.json`, a linha do Dockerfile e a conferência do `qa/image-smoke.mjs`).
+  ⚠️ **Fica `scripts/bootstrap-kids-journey.ts`**: a onda de deploy (`scripts/ci/kids-journey-rollout.mjs`
+  e `scripts/release/kids-journey-bootstrap.mjs`) roda `migrate`/`initialize`/`verify` por ele, e a
+  admissão dos perfis e o `courseCurriculum` ainda exigem a política Kids publicada num banco novo.
+- **O posto saiu das vistas (Kids e adulto):** `/gamification/me` e a inspeção do Admin sem `level`,
+  `kidsJourney` e `kidsPreview`; perfil público sem `level`; avatares só `{ photoUrl, division }`
+  (saiu o posto do adulto por `listQualifyingJourneySlotsForProfiles`); ranking, liga e lista do
+  Admin sem `levelSlug`/`journeyUnavailable`; a visão geral do Admin traz `ageBand` (a faixa do
+  retrato guardado, sem perguntar às fontes; adulto = Realizador) no lugar do `levelSlug`; o time do
+  Pensa sem `level`/`kidsJourney`. Saíram `KidsJourneyProfilesService`, `kids-student-level.ts` e
+  `get`/`getMany`/`getManyStates`/`staffPreview`/`masteryContext`/`publishedCurriculum` do
+  `KidsJourneyQueryService` (sobra o `courseCurriculum`, lote FC). `domain/gamification/levels.ts`
+  fica (a trava do curso `requiredLevel` e os leitores antigos do ledger).
+- **O registro do perfil continua conferido:** `KidsProfileRegistry` (`get-gamification.service.ts`)
+  = a linha da admissão em `kids_journey_earned` (`readKidsRegistryOwners`, também dentro da
+  transação do `/me` nativo). O `/me` Kids, a inspeção do Admin, o perfil público, o time do Pensa e
+  o resumo dos pais seguem 503 `KIDS_JOURNEY_UNAVAILABLE` para o perfil não admitido (ou de outra
+  conta); a prévia da equipe não depende mais da política publicada.
+- `get-children-stats` sem `career` (posto e ferramentas pela Jornada); o e-mail dos pais perdeu a
+  linha "publicar os projetos dos cursos concluídos".
+- Testes: `tests/integration/kids-batch-consumers.test.ts`, `kids-journey-gamification.test.ts`,
+  `tests/unit/kids-journey-query.test.ts`, `pensa-team-staff-preview.test.ts` e os de banco
+  `kids-journey.repository.test.ts` (só carga inicial, admissão e marco), `journey-history-conversion`.
+
+## As trilhas antigas saíram (07/12/2026, trilhas por faixa, lote FE)
+
+- **Quem já começou** a trilha mora nas trilhas por faixa: `GET /members/admin/band-tracks/:id/stats`
+  (`band-authoring.routes.ts`, a guarda das outras leituras da autoria: token interno + sessão
+  própria da equipe; borda `members-band-band-track-stats`, `TEAM_ROLES`) → `BandTrackService.stats`
+  → `DrizzleBandTrackRepository.startCounts` (o SQL de antes: abriu ou concluiu aula, por sujeito
+  classificado em `learning_lesson_subjects`; fato sem classificação = recusa). Só os itens que são
+  curso contam (atividade não entra). O piso de privacidade é do core
+  (`bandTrackStartStats`/`BandTrackStartStatsSchema` em `@sistemazero/core/band-tracks`, piso 10,
+  complemento pequeno também some, e o total some se algum curso some). Os números de cada curso
+  NÃO saem na resposta (revisão do FE): curso A + curso B − total revelaria quem fez os dois.
+- **Saíram:** `EditorialTrackService`, `editorial-track.repository.ts`, a porta, as rotas
+  `/members/admin/editorial/tracks*`, `/members/admin/editorial/track-order` e a vitrine
+  `GET /members/tracks` (e a borda delas), o `listPublishedTracksReadonly` do member-shell e os
+  schemas das trilhas antigas em `core/src/editorial` (`editorialTrackAudience` virou
+  `bandTrackCourseAudience` no core das trilhas por faixa).
+- ⚠️ **A tabela `editorial_track_courses` fica** (expandir e contrair): ninguém lê nem escreve desde
+  a cópia da 0293, mas o members antigo ainda a lê durante a troca do processo na promoção. Ela sai
+  numa migration própria na promoção SEGUINTE à produção, com uma trava antes do DROP (abortar se
+  houver linha antiga sem o item copiado). A prova da cópia (`tests/db/band-tracks.test.ts`, com
+  `beforeTag: '0298_band_tracks'`) confere os itens copiados na mesma posição.
+- Testes: `tests/unit/band-tracks.test.ts` (stats), `tests/unit/band-track-stats-route.test.ts`,
+  `tests/db/band-tracks.test.ts` (cópia e `startCounts` no Postgres).
+
+## O adulto sem a Jornada adulta (07/12/2026, trilhas por faixa, lote FA)
+
+- **Ferramentas:** todo adulto é Realizador. `ToolAccessService.ofAdult(userId)` = a política do
+  Realizador ∪ o que a Jornada adulta tinha dado à conta (`adult_journey_grants`, lido por
+  `LearnerToolsRepository.adultGranted`, nunca retirado). Dentro de transação, a mesma regra em
+  `learnerToolCapabilitiesOn` (adulto incluído; `beforeSql` rearma o orçamento antes de cada SQL).
+  A reserva da ferramenta livre (`free-tool-access-facts.ts`) usa essa leitura; o campo segue
+  `journeyAllowed` (chave da observação e do `blockedBy: 'journey'` do core).
+- **Portão:** `RealizadorToolGate` (`AdultToolGate.assert(userId, capability, privileged)`, sobre o
+  `ToolAccessService`; a equipe passa). As dependências chamam-se `adultTools`: rotas do members
+  (`/ai-usage/me`), Pensa adulto, Studio AI e builder (`creator-tools/adult-creative-access.ts`),
+  reserva de criação adulta e os marcos de remix e de dia de criação.
+- **S2S do Hub:** `GET /members/internal/adult-creator-state` (`adult-creator-state.routes.ts`)
+  devolve `capabilities` do `ToolAccessService` e `identity: { publicEnabled }` só: o Hub valida a
+  identidade com objeto ESTRITO (o `displayName` de antes fazia o contrato falhar).
+- **Vistas sem posto/etapa do adulto:** `/gamification/me` (adulto: `level: null`, sem `journey`; a
+  faixa vem em `tools`), perfil público (sem `journey`, `level` só no Kids), ranking, liga e
+  identidades públicas (sem `journey`), time do Pensa (adulto sem leitura da Jornada, `level` nulo).
+  A leitura do `/me` nativo deixou de abrir transação de escrita para o adulto.
+- **Saíram:** `GET /members/journey/adult`, `GET/PUT /members/admin/journey/adult` (e a borda), o
+  seed automático no boot, `scripts/seed-adult-journey*.ts`, `adult-journey-production-seed.ts`, o
+  `publish-adult` do `seed-creator-journey.ts` e os scripts do `package.json`.
+- **Ficou (só leitura, nada grava a partir de leitura):** `AdultJourneyService.masteryContext` (as
+  Maestrias do adulto, saem no lote seguinte) e `courseCurriculum` (não decide acesso, mas o Família
+  ainda lê o `curriculum` do curso adulto: a ordem do "próximo curso" no Início, `nextJourneyCourse`,
+  e o aviso de publicar na comemoração da aula). ⚠️ O `DrizzleAdultJourneyRepository` mantém
+  `savePolicy`/`freezeGranted`/`insertPolicyIfAbsent` sem chamador de produção (só os testes de banco
+  da captura e da remoção); a captura na publicação da política Kids (`syncAdultJourneyCurriculum`)
+  ainda grava o histórico adulto. O `levelSlug` do adulto nas listas (`GetAvatarsByProfilesService`,
+  posto legado pelos cursos qualificados) continua.
+- Testes: `tests/unit/adult-realizador-tools.test.ts`, `tests/integration/adult-realizador.test.ts`
+  (substitui o `adult-journey.test.ts`) e o caso adulto de `tests/db/band-tools.test.ts` e de
+  `tests/db/free-tool-access.test.ts`.
+
+## XP e liga por faixa e a ficha da criança para a equipe (07/12/2026, trilhas por faixa, U4)
+
+- **Rotas** (`admin-gamification-bands.routes.ts`, `requireAdmin` + token interno, só GET; borda em
+  `gateway.config.ts`, `TEAM_ROLES`): `GET /members/admin/gamification/band-scoreboard?band=&period=month|week&limit(≤100)&offset`
+  (`AdminBandScoreboardService`) e `GET /members/admin/learners/:profileId/scorecard`
+  (`AdminLearnerScorecardService`).
+- **Placar** (`DrizzleAdminBandScoreboardReader`): a MESMA régua do `listRanking` com `band` e
+  `period` (perfil Kids de cliente, conta com acesso à vitrine, faixa do retrato, `shownInRanking`,
+  `rank()` do XP do período entre quem aparece e ganhou XP), mais quem está fora, sem posição e com
+  o motivo (`parent_controls.ranking = false` = a família; senão o padrão da faixa). A divisão é a
+  da `league_membership` da semana corrente, só de quem aparece. Contagens: na faixa, no ranking,
+  fora pela família, fora pelo padrão, na liga nesta semana e quantas divisões têm alguém da faixa
+  (não existe "grupo de liga" no modelo: a coorte é semana + divisão + faixa). Na semana, a posição
+  é a colocação na faixa pelo XP da semana (as crianças veem a semana pela liga, por divisão). Só
+  entram crianças com `gamification_profiles` (quem nunca ganhou XP não aparece).
+- **Ficha:** 404 sem o registro canônico vivo (`canonical_learner_profiles`). A faixa pelo
+  `LearnerBandService` (1,5 s; faixa desconhecida por falha = `ranking.bandKnown: false`, sem
+  afirmar o padrão nem a posição), XP total e do mês, moedas, sequência (`streakView`, a mesma do
+  `/gamification/me`), a posição no ranking do mês na faixa (`listRanking`), a liga da semana SEM
+  inscrever ninguém (a divisão guardada e a posição na coorte, `leaguePosition`, a régua do
+  `GetLeagueService`), as trilhas pelo `forChild` (melhor esforço, 4 s, `unavailable`) e as
+  conquistas (as das oficinas ao vivo só contam depois de ganhas, como no `/me`; as 6 mais recentes).
+- Testes: `tests/unit/admin-gamification-bands.test.ts` e `tests/db/admin-band-scoreboard.test.ts`
+  (as posições contra o `listRanking`; opt-in por `ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
+## Ranking do mês e liga por faixa (07/12/2026, trilhas por faixa, lote G1a, migration 0296)
+
+- **Chave dos pais:** `parent_controls.ranking` aceita `null` = o padrão pela faixa da IDADE desde a
+  0304 (`parentRankingShown` do core: desligado na Faísca e sem faixa conhecida, ligado nas outras). A
+  0296 virou os `true` guardados em `null` (o "ligado" era o padrão de antes, não uma escolha); o
+  `false` fica. O `shownInRanking` (SQL) lê a faixa da idade do retrato (`age_band`). A leitura e
+  a gravação das chaves dos pais devolvem também `rankingDefault` (o padrão da faixa da criança).
+- **Ranking:** o do aluno é o do MÊS (`m:YYYY-MM`, SP), somado no `xp_events` (índice
+  `xp_events_audience_created_idx`), dentro da faixa de quem vê (`listRanking` com `period` e `band`;
+  sem eles, o XP total de sempre: a lista do admin). O cursor (v3) guarda o mês e a faixa da primeira
+  página; os cursores v2 deixam de valer.
+- **Liga:** `league_membership.band` guarda a faixa de quando a pessoa entrou na liga da semana; a
+  coorte é por faixa (a semana anterior fecha na faixa dela; nula nas semanas de antes das faixas).
+- **Posições** (`getRanking`, `rankProfiles`: perfil público, "Meu perfil", área dos pais) são as do
+  ranking do mês na faixa do perfil (`listRanking` com a linha dele). O perfil público esconde a
+  posição de quem vê fora do ranking. A liga adulta não tem faixa (membership com `band` nula).
+- **G1b:** `POST /members/internal/class-ranking` (só o consumidor `institutions`): o XP do mês dos
+  alunos ativos de uma turma, só de quem pode aparecer (`ClassRankingService`). O `division` (a
+  divisão da liga da semana) vai nos avatares, no ranking e na liga.
+- A faixa de quem vê vem do `RankingBandReader` (o adulto é Realizador); faixa desconhecida por
+  falha das fontes (sem retrato) vira 503 `OWN_GAMIFICATION_UNAVAILABLE`, nunca "desligado". ⚠️ Os testes em memória
+  tratam o perfil sem faixa definida como Construtor (`gamification.learnerBands`).
+
+## O Arquipélago sem a Jornada (07/12/2026, trilhas por faixa, lote T9)
+
+- `ArquipelagoReadsService` não lê mais a Jornada: `jogador` devolve a posição máxima e todos os
+  cursos-base (o jogo é só da equipe e vê tudo aberto) com os blocos reais; `curriculoDeBlocos` sai
+  dos cursos gravados publicados, com `posto`/`papel` nulos e sem cursos-base (versão 1). A rota
+  interna `GET /members/internal/arquipelago/jornada` (a conferência do mapa das ilhas) saiu, e as
+  rotas do jogador e do currículo não respondem mais 424 `JORNADA_INDISPONIVEL`.
+
+## As ferramentas por faixa no servidor (07/12/2026, trilhas por faixa, lote T8a, migration 0294)
+
+- **Fonte única:** `ToolAccessService` (`application/creator-tools/`). As ferramentas de quem aprende =
+  a política da faixa efetiva (`age_band_tool_policy`; sem linha, o padrão do core
+  `AGE_BAND_DEFAULT_CAPABILITIES`) ∪ o que a criança já guardou (`learner_retained_capabilities`) ∪
+  o que a Jornada antiga tinha dado, **congelado** na migration 0295
+  (`learner_legacy_journey_capabilities`). ⚠️ Nunca leia `kids_journey_earned.capabilities` como
+  fonte de ferramenta: ele ainda é reprojetado (Maestrias, admissão do perfil, publicação da política
+  da Jornada) até esses caminhos saírem (U1/U4), e liberaria Zappy e Pensa a uma criança da Faísca.
+  Nada ganho é retirado: cada leitura do perfil guarda as ferramentas da faixa atual (insert com a
+  cerca de exclusão e o `deleted_at` canônico, melhor esforço) **pela faixa da IDADE** (decisão de
+  07/12/2026, proteção do menor; ver a seção da 0304): o que só a turma liberou vale enquanto a faixa
+  da turma vale e não fica guardado. `forSession` e `ofProfileInBand` recebem a `LearnerBandReading`
+  (`{ view, ageBand }`). Sem faixa (sem data de nascimento),
+  vale a primeira faixa (Faísca). O adulto tem a política do Realizador; **a equipe tem todas as
+  capacidades** (`ofStaff`, `capabilitiesOf({ kind: 'staff' })`), sem passar pela política editável.
+  O `/gamification/me` lê a faixa uma vez e calcula as ferramentas dela (`forSession`). A regra pura é
+  `learnerToolsView`/`bandTools` em `@sistemazero/core/creator-tools`.
+- **Dentro de transação** (missões, `native-own-mission-facts.ts`): `learnerToolCapabilitiesOn` lê a
+  faixa do retrato guardado (`learner_band_snapshots`), sem chamar Auth nem escolas.
+- **Consumidores migrados:** `/gamification/me` (campo `tools`: faixa, capacidades e o que a próxima
+  faixa soma), Estúdio livre (`free-studio-access.service.ts`; a equipe tem tudo), catálogo de
+  missões (`mission-catalogue.ts` recebe as capacidades), conferência do Molda dos Cenários, Pensa
+  (`pensa.routes.ts`: `tools` no lugar de `getGamification`) e o portão das ferramentas do adulto
+  (`AdultJourneyService` recebe um `AdultToolGate`: a política do Realizador decide).
+- **Admin:** `GET /members/admin/age-band-tools` e `PUT /members/admin/age-bands/:band/tools` (guarda
+  editorial; no gateway em `band-authoring-routes.ts`).
+- O time do Pensa (`pensa-team.repository.ts`) manda `tools` de cada participante (a própria
+  pré-visualização da equipe: todas).
+- Remoção: `learner_retained_capabilities` e `learner_legacy_journey_capabilities` entram na cobertura (`deleted`), no passo por perfil e na
+  purga de dados.
+- ⚠️ Teste de banco: no Bun 1.3.11, `expect(consulta).rejects` sobre o postgres-js trava até o
+  tempo-limite; confira a recusa com `.then(() => null, (e) => e.message)` (`tests/db/band-tools.test.ts`).
+- **T8b:** a vista `tools` traz `upcoming` (cada faixa à frente e o que ela soma) e `catalog`
+  (`all` só para a equipe: a paleta inteira do Estúdio; nunca deduzida do papel no shell). O time do
+  Pensa usa `ofStaff` na própria pré-visualização. `KidsJourneyQueryService.courseCurriculum` e
+  `AdultJourneyService.courseCurriculum` (antes `courseState`) devolvem só o currículo e os marcos,
+  sem travas; a conta do responsável no curso da criança segue recusada (403) pelo perfil não
+  registrado. ⚠️ `get-children-stats.service.ts` ainda mostra as ferramentas do filho pela Jornada:
+  sai com a área dos pais nova (U2).
+
+## O fim da trava da Jornada no acesso (07/12/2026, trilhas por faixa, lote T7a)
+
+- A posição na Jornada não trava mais nenhum curso: saíram o `CourseJourneyLockedError` (423
+  `COURSE_CAREER_LOCKED`), o `journeyLockViews` (`application/journey-course-locking/`) e as
+  conferências de trava em `check-access.service.ts` (Kids, adulto e Jornada compartilhada) e em
+  `learner-legacy-recorded-access.service.ts`. O acesso segue a matrícula, a chave-mestra, a compra e
+  a licença de sempre; o `courseState` ainda é lido para o currículo (`curriculum`) até o T8.
+- **Revisão do T7a:** saíram também a trava no baú da unidade (`native-own-gamification.repository.ts`:
+  o acesso ao curso já vem conferido) e na lista de quem recebe o comunicado do professor
+  (`broadcast-eligibility.reader.ts`: com a cobertura da Jornada, é `eligible`). ⚠️ O `courseState`
+  ainda calcula as travas e falha fechado sem política publicada; ele é usado hoje só para o
+  `curriculum` e para recusar com 403 a conta do responsável no curso da criança: separar no T8.
+- **T7b:** o marco do curso (`gamification.repository.ts`) não chama mais
+  `beginLockedKidsJourneyMilestone`: o posto, as capacidades e os cursos da Jornada
+  (`creator_journey_course_grants`) não mudam mais com o XP, e `xp_events.source_career_slot` deixa
+  de ser gravado (o nível e o eixo continuam). A Jornada fica como histórico. ⚠️ As Maestrias
+  (`mastery.repository.ts`) ainda reconciliam a Jornada: saem com as telas delas no U1. As rotas de
+  admin da Jornada saem no U4; o posto no `/gamification/me` sai no T8.
+- ⚠️ `careerLock` continua nas vistas (`CatalogCourseView`, `MyCourseView`, sempre `{ locked: false
+  }`), OBSOLETO: as telas do Kids e do Família ainda o leem; elas param nos lotes U1/U2 e o campo sai
+  no lote final. Os filtros por `careerLock` nas missões e na busca do Zappy saíram.
+
+## As trilhas por faixa: modelo e autoria (07/12/2026, trilhas por faixa, lote T6a, migration 0293)
+
+- **Modelo:** `editorial_tracks` ganhou `area_slug`, `age_band` (nula = livre, "para todas as
+  idades"; CHECK: Realizador ⇔ público adulto), `next_track_id` (de onde saem os desafios desta
+  faixa), `goals` e `status` (`draft`/`published`). Itens em `editorial_track_items` (curso OU
+  atividade, posição, `challenge` = vale como desafio para a faixa anterior), por referência.
+- **Migração 0293:** copia `editorial_track_courses` (a tabela antiga sai no lote final), põe as
+  trilhas de adulto no Realizador (as do Kids ficam livres) e cria a trilha livre "Cursos da Jornada
+  do Criador" nos dois públicos (área Criação de Jogos, em destaque, no topo) com os cursos
+  `shared_journey` publicados na ordem da Jornada. Sem curso da Jornada publicado, nada é criado.
+- **Autoria** (`BandTrackService`, rotas `GET/POST /members/admin/band-tracks`, `GET/PATCH
+  /members/admin/band-tracks/:id`, guarda da Publicação, escrita só da administração): nasce em
+  rascunho; publicar exige item; a trilha de faixa tem área em uso que cobre a faixa (a dos pais só
+  nos adultos); o item existe, é gravado e cabe no app (Kids: curso Kids para a criança; adulto:
+  adulto, para pais ou da Jornada compartilhada); na trilha das crianças com faixa, o item é da
+  faixa (ou "todas as idades"); desafio só com faixa anterior; a trilha seguinte é da mesma área e
+  da faixa seguinte, e quem aponta para uma trilha impede mudar a área ou a faixa dela (409).
+  Área: estreitar ou arquivar também conta as trilhas (`tracksOutsideArea`).
+- **A tela antiga** (`/members/admin/editorial/tracks`, `EditorialTrackService`) e a vitrine antiga
+  saíram no lote FE (ver o topo); o que vem abaixo sobre elas é histórico.
+- **Revisão do T6a:** o patch confere só o que mudou (arquivar, despublicar ou renomear sempre
+  passa; trilha de adulto migrada sem área segue editável); a trilha seguinte não pode estar
+  arquivada (rascunho pode: a leitura só usa as publicadas) e pode ser de outro público (o
+  Visionário tira desafio do Realizador, filtrado pelo que a criança abre); atividade não entra em
+  trilha de adulto; a atividade "no ar" usa a régua do catálogo (`ACTIVITY_REVISION_ACTIVE`: vigente,
+  não retirada, variante de casa, biblioteca publicada); a marcação do curso recusa mudar a faixa
+  (sem "todas as idades") se ele está numa trilha do Kids de outra faixa; mensagens próprias em
+  `BAND_TRACK_MESSAGES`. Vitrine antiga: o adulto vê os cursos da Jornada compartilhada; as trilhas
+  das faixas das crianças não aparecem nela; a tela antiga não lista rascunhos e não mexe em trilha
+  da autoria por faixa. Limites conhecidos: a conferência da trilha seguinte roda fora da
+  transação (a versão protege a própria trilha); posição repetida em criações simultâneas só empata
+  a ordem; a trilha livre da Jornada passa de 80 itens se a Jornada tiver mais de 80 cursos (o
+  patch sem itens segue valendo).
+- **O que quem aprende vê** (T6b, `LearnerTracksService`, `GET /members/band-tracks` e
+  `/members/band-tracks/:id`, qualquer conta ativa; a criança pela sessão do perfil): a faixa do
+  `LearnerBandService` (adulto = Realizador) e a regra do core `learnerTrackSections`: oficiais (a
+  faixa dela), livres, "para relembrar" (faixas anteriores) e a trilha desafio (só os itens marcados
+  nas trilhas seguintes às oficiais). As faixas à frente nunca aparecem como trilha; sem faixa, só as
+  livres. Só os itens que a pessoa abre (`DrizzleLearnerTrackReader`: curso no ar, gravado e do app,
+  com a regra da Jornada única no adulto; atividade no ar só no Kids); trilha sem item visível some.
+  "Para todas as idades" = cursos `all_ages` fora das livres. Concluído = o evento `course_complete`
+  do curso (um curso, um progresso em todas as trilhas) ou a tentativa concluída da atividade.
+- **Revisão do T6b/T6c:** quem lê é a sessão própria conferida pela autoridade
+  (`ownPersonaActor` na rota recusa responsável, crachá e atendimento; `CurrentLearningActorAuthority`
+  no serviço, como no `/gamification/me`; a faixa respeita a janela da sessão); o curso passa também
+  pela regra de distribuição da sessão (`courseServesSession`: app, cópia da Jornada, destino
+  Escola); o progresso é do público da pessoa (`xp_events.audience`: o perfil antigo pode ter o UUID
+  da conta) e, no curso para pais (sem XP), é todas as aulas no ar concluídas; a trilha desafio só
+  usa as seguintes da faixa seguinte, na ordem das oficiais; "todas as idades" não repete curso de
+  trilha visível; a cobertura agrupa por etapa e componente (EI ≠ EF na Faísca). Limite conhecido:
+  antes da conversão J7, quem concluiu a cópia `-adulto` vê o canônico como não concluído.
+- **Cobertura da BNCC** (T6c, `GET /members/admin/band-coverage/:band`, equipe): cada habilidade dos
+  anos de referência da faixa (`bnccSkillsForBand`) e cada competência socioemocional com os itens
+  das trilhas PUBLICADAS da faixa que a trabalham (`bandCoverageView` do core). Curso: as do curso e
+  as das aulas no ar; atividade: `curricularReferences` e `record.socioSkills` da revisão no ar.
+- ⚠️ Drizzle: coluna dentro de `sql` no `select({...})` sai SEM o nome da tabela (numa subconsulta,
+  casa com a coluna de dentro). Use junção com contagens agrupadas (`summaries`).
+- Testes: `tests/unit/band-tracks.test.ts`, `tests/db/band-tracks.test.ts` (a 0293 sobre dados de
+  antes, pela preparação `beforeTag` de `openAccessRightsDatabase`) e `core/src/band-tracks`.
+
+## Faixas, áreas e marcações dos cursos (07/12/2026, trilhas por faixa, lote T5, migration 0292)
+
+- **Tabelas** (`schema.ts`, junto de `courses`): `learning_areas` (slug permanente; área não se
+  apaga, arquiva; FK `restrict` dos cursos; as padrão de `DEFAULT_LEARNING_AREAS` entram pela 0292,
+  e um teste confere SQL × core), `age_band_settings` (só o que mudou; o resto vem de
+  `AGE_BAND_DEFINITIONS`), `course_curriculum_refs` (só o código, texto do catálogo do core) e
+  `course_socio_skills`. Em `courses`: `age_band` (nula = sem faixa: fora das trilhas das crianças),
+  `all_ages`, `primary_area_slug` e `support_course_id` (`set null`). Sem dado de pessoa (só
+  `updated_by` da equipe).
+- **`BandAuthoringService`** (`application/band-authoring/`): forma pelo core
+  (`@sistemazero/core/band-authoring`); aqui o que depende do banco: área em uso que cobre a faixa,
+  curso de apoio de faixa ANTERIOR, curso para pais só no Realizador e na área dos pais (e a área dos
+  pais só deles), guia da faixa que existe. Erros `BAND_AUTHORING_*` (400/404/409); a mensagem do zod
+  nunca sai em inglês (só as regras próprias do core falam; as de forma viram "Confira o campo X").
+- **Rotas** (`band-authoring.routes.ts`, guarda da Publicação: token interno configurado e sessão
+  própria da equipe): `GET/PATCH /members/admin/age-bands[/:band]`, `POST/PATCH
+  /members/admin/learning-areas[/:slug]`, `GET/PUT /members/admin/courses/:id/band-markings` e a
+  leitura `GET /members/age-bands` (qualquer conta ativa, também a criança). Borda:
+  `api-gateway/src/infrastructure/config/band-authoring-routes.ts`.
+- **BNCC efetiva** do curso = a do curso todo + a das aulas que ainda não apareceram
+  (`effectiveCourseBncc`); a posição da aula conta as aulas que o aluno vê (publicadas, fora do
+  arquivo, em módulo fora do arquivo), na ordem módulo, aula, id.
+- **Regras que valem depois** (revisão): área com cursos fora da nova cobertura não estreita nem
+  arquiva (409 com a contagem); o curso não muda de faixa se quem o usa como apoio ficaria sem apoio
+  de faixa anterior (409); o apoio é gravado, do mesmo app e para a criança; curso para pais não é
+  "todas as idades"; a área arquivada que o curso já tinha continua (a equipe mexe no resto). Faixa:
+  cada campo muda numa gravação só (`patchBandOverride`, upsert por campo), `null` volta ao padrão;
+  faixa desconhecida na URL = 404. Curso ou área apagados entre a conferência e a gravação = 400.
+- **Sincronização e clone:** as marcações NÃO viajam (`withoutDistribution` em `course-sync.ts`, como
+  a origem e o destino): a área e o apoio podem nem existir no destino, e a cópia nasce sem faixa. O
+  clone do admin também não copia. ⚠️ A prova `tests/db/course-audience-sync.test.ts` roda o migrador
+  oficial numa transação só, que tropeça num enum antigo (55P04) num banco novo: prepare o banco com
+  as migrations uma a uma (como `access-rights-database.ts`) antes de rodá-la.
+- **Ainda não conferido:** a área da ficha da atividade (slug válido, mas não se existe ou cobre a
+  faixa) fica para a autoria da atividade no admin (lote U4); os códigos da BNCC do curso não são
+  conferidos contra a faixa (de propósito: um curso pode trabalhar habilidade de outro ano).
+- **Atividade:** a ficha (`core/src/activity-library/record.ts`) ganhou `ageBand`, `learningArea`
+  (slug) e `socioSkills`, opcionais (revisões antigas seguem válidas). Sem coluna à parte em
+  `activities`: a faixa é lida da revisão vigente (imutável), sem cópia para manter em dia.
+- Testes: `tests/unit/band-authoring.test.ts` e `tests/db/band-authoring.test.ts` (banco novo com
+  as migrations reais, opt-in por `ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
+## A faixa efetiva de quem aprende (07/12/2026, trilhas por faixa, lote T4, migration 0291)
+
+Frente em `docs/implantacao/trilhas-faixas/README.md`.
+- **Fontes:** a faixa pela idade no Auth, S2S direto (`profile-age-bands-http.gateway.ts`,
+  `AUTH_BASE_URL` + `AUTH_INTERNAL_TOKEN`, consumidor `members`), e a turma vigente e o piso no
+  serviço das escolas, pela borda (`profile-class-bands-http.gateway.ts`, HMAC `members`). Lotes de
+  até 100, um item por perfil na ordem pedida; qualquer dúvida = `null`. ⚠️ Sem a borda ou sem o
+  Auth configurados, a fonte é INDISPONÍVEL (`UNAVAILABLE_CLASS_BAND_SOURCE`), nunca "sem escola":
+  inventar que ninguém tem turma faria a faixa da escola sumir e voltar, descendo.
+- **`LearnerBandService`** (`application/learner-band/`): adulto = Realizador sem consulta; criança =
+  o retrato fresco (menos de 15 min, no mesmo dia) sem perguntar às fontes; senão
+  `nextLearnerBandSnapshot` (regra pura em `domain/learner-band/`) gravado em
+  `members.learner_band_snapshots`. ⚠️ Se QUALQUER fonte falha ou o prazo de quem chama acaba
+  (`signal`), vale o retrato guardado (`stale: true`) e nada é gravado. Nada ali lança: banco fora
+  ao ler = sem retrato; ao gravar = a faixa lida vale e o próximo pedido grava. Sem retrato, nenhuma
+  faixa (só os itens livres).
+- **Piso que nunca se perde:** `class_floor_band` = a última turma terminada que a ESCOLA informa;
+  sem informação (a escola esquece a matrícula encerrada em 90 dias), o guardado. A turma que some do
+  retrato sem a escola dizer que terminou (matrícula desfeita antes das aulas) não vira piso.
+- **Gravação:** `updated_at` é o instante em que as fontes responderam; a leitura mais velha nunca
+  desfaz a mais nova. O pedido cria o retrato (`insert ... where not exists` a cerca
+  `learner_profile_erasure_fences` e o perfil canônico apagado); a varredura só atualiza o que existe
+  (o retrato apagado com a criança não volta). A purga antiga da conta (`user-data-purge`) também
+  apaga a tabela.
+- **Faixa celebrada** (`celebrated_band`, para o presente de faixa nova do G2): no primeiro retrato
+  vale a faixa de agora; o `save` só preenche quando está nula (`coalesce`), nunca troca.
+- **`/gamification/me`** ganhou `ageBand: LearnerAgeBandView` (core `age-bands`: `band`, `source`,
+  `classEndsOn`, `stale`), lido junto com o resto, com prazo = o que sobra da janela da sessão menos
+  300 ms (AbortController + clearTimeout: `AbortSignal.timeout` pendura o `bun test`).
+- **Varredura:** `learner-band.composition.ts`, lock de sessão `30792292938117763`, 1 min depois do
+  boot e a cada `LEARNER_BAND_SWEEP_INTERVAL_MS` (30 min): relê (só atualização) até
+  `LEARNER_BAND_SWEEP_LIMIT` (1000) retratos de antes de hoje (São Paulo) e cria os das crianças
+  canônicas vivas que ainda não têm (a carga inicial, para o piso e o ranking valerem a quem não
+  abriu o app).
+- **Apagamento:** `learner_band_snapshots` é `deleted` em `learner-removal-coverage.ts`, com passo
+  `byProfile` no par de remoção.
+- Testes: `tests/unit/learner-band.test.ts`, `tests/unit/profile-band-gateways.test.ts` e
+  `tests/db/learner-band-snapshots.test.ts` (banco novo com as migrations reais, opt-in por
+  `ACCESS_RIGHTS_TEST_DATABASE_URL`).
 ## Apagar nos dois armazenamentos, em qualquer modo (virada, lote V2, 07/12/2026, migrations 0292 e 0293)
 
 > Migrations: a gerada `0292_legacy_creation_erasure_intents` (a tabela da intenção, esquema em
@@ -8,12 +478,14 @@
 
 - **O problema.** Fora do `legacy`, o gatilho 0219 recusava qualquer DELETE V1 (PZ003). A purga da
   conta quebrava, e o apagamento de um sujeito deixava o V1 pendente.
-- **A remoção adulta não muda** (`adult-removal-peer.repository.ts`, igual ao de antes da V2). Ela
-  nunca grava no V1: conta as criações do adulto (V1 e canônicas, `readAdultCreationInventory`) como
-  retidas, então funciona em qualquer modo da fonte. O recibo e a política
-  `members-adult-namespace-v5` são da frente Família, e a revisão da equipe segue quando há
-  criações. Apagar sozinho as criações do adulto seria uma mudança nesse contrato: fica oferecido
-  para depois.
+- **A remoção adulta apaga as criações do adulto (política `members-adult-namespace-v6`, frente
+  Família, 07/12/2026).** `adult-removal-peer.repository.ts` chama `eraseCanonicalSubjectCreationsOn`
+  para o sujeito `adult_account` depois das conversas, nos dois armazenamentos e em qualquer modo da
+  fonte, com o recibo e a retirada dos prefixos no R2 (`creation_subject_erasures`). A pendência da
+  função (cópia de galeria sem pasta) desfaz a purga, e o Auth tenta de novo. As chaves das
+  criações seguem no inventário retido (o contrato exige todas) e contam zero. O perfil de UUID
+  igual é outro sujeito e fica. Antes (v5), as criações eram só contadas como retidas, e qualquer
+  adulto que usou o Estúdio ou o Pinta caía em `review_required` (Reviews046, 003).
 - **A intenção.** Uma transação que apaga no V1 grava antes uma intenção com
   `transaction_id = pg_current_xact_id()::text`:
   - a purga da conta: uma linha em `legacy_creation_erasure_intents` (`scope = 'account_purge'`,
@@ -668,11 +1140,12 @@ Revisão da A4 (05/12/2026):
 com a mesma régua do G12 (`assertSchoolStaffSession`: app Escola, vínculo de equipe, conta adulta, sem
 Kids e sem suporte; a rota da BNCC passou a usar a mesma função):
 
-- `GET /members/school/journey?level=`: os postos do currículo publicado (`publishedCurriculum` do Kids)
-  e o posto pedido, com o curso 2D, o 3D e a missão no ar (só o canônico da Jornada), as aulas
-  publicadas numeradas como na execução e as conclusões da PRÓPRIA conta (`adult_account`). Revisão
-  da A3: a política da Jornada sendo preparada ou não publicada (`KidsJourneyInitializingError`,
-  `KidsJourneyUnavailableError`) é a vista vazia `{stages: [], stage: null}`, não 503.
+- `GET /members/school/band-tracks?band=` (trilhas por faixa, U3; substituiu o `journey`): as trilhas
+  publicadas do Kids na faixa pedida (a Realizador e a faixa torta são 400), só com o curso canônico
+  das crianças publicado e a atividade no ar, as aulas de cada curso (as que a escola atribui), a BNCC
+  do curso e das aulas, as competências do curso, a conclusão da PRÓPRIA conta, os desafios (os itens
+  marcados nas trilhas seguintes, da faixa à frente), as áreas em uso e o guia da faixa (só o curso que
+  abre no Escola). `POST /members/school/curriculum-refs` soma a BNCC do curso e traz `socioSkills`.
 - `POST /members/school/lessons` `{lessonIds}` (até 20): o cartão de cada aula (curso, número, tempo,
   BNCC, a conclusão da conta e `tabletCompletion`, pela régua `schoolLessonGated` do E6).
 - `GET /members/school/library`: a Biblioteca Escolar publicada (`biblioteca-escolar`) com o resumo de
@@ -1680,7 +2153,9 @@ atuais: sessão regular sem guarda recebe 404, sem dado da criança.
   (`docs/implantacao/fase-1/revisao-entrega-p1-11-2026-12-03.md`) entram por migration nova,
   nunca editando a 0234.
 - Toda ação confere a sessão de estudo e a licença atual (`LearnerAccessService.decide`); fora da
-  licença, a continuidade 30/90 (`activity_attempt`). Biblioteca NUNCA chama a gamificação.
+  licença, a continuidade 30/90 (`activity_attempt`). A biblioteca só premia na conclusão:
+  a tentativa `completed` rende `activity_complete` (10 XP e 5 moedas, uma vez por atividade) na
+  mesma transação (`awardCompletion`, trilhas por faixa G2); nenhuma outra ação dela premia.
 - O Members não lê nem grava R2: autoriza e deriva a chave; o BFF grava/lê e confere o SHA-256.
 - **Conferência automática (F3, 05/12/2026):** o `ruleRef` do critério `native_check` é
   `studio-objective:<id>` e aponta para um objetivo de `variant.studioObjectives` da revisão
@@ -2615,6 +3090,10 @@ política, migração/comparação em sombra e a integração dos guards. A cont
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e
 sem escrita: tudo é `select` pelos índices de sempre.
+> ⚠️ HISTÓRICO: a rota `journey-levels` abaixo, o `JourneyLevelsService`, o leitor e o teste
+> `tests/integration/journey-levels.test.ts` saíram junto com a área de clínica e parceira (E1a). As
+> evidências (`timelineSince`, `skillsSince`) seguem valendo.
+
 - **`POST /members/internal/journey-levels`** (`lesson-sets.routes.ts`, a guarda das leituras do
   `institutions`: token interno e `x-consumer-id === 'institutions'`, `private, no-store`; sem o
   serviço, 424): corpo `JourneyLevelsBody`, régua `parseJourneyLevelsRequest` do core (1 a 60 uuids
@@ -3460,9 +3939,8 @@ Achado pelo ensaio de ponta a ponta da vaga de arte (`community-kids/e2e-art-slo
 `ARQUIPELAGO_MEMBERS_TOKEN` no `x-arquipelago-token` (quem lê não move moeda; o das moedas não abre
 estas rotas, teste em `tests/arquipelago-internal.routes.test.ts`). Sem o token, recusa tudo.
 
-- `GET /jornada`: `{kids: {versao, postos}, adulto: {versao, configurada, etapas}}`, no formato
-  `JornadaDosMembrosSchema` do contrato do jogo (validado do lado do jogo; o Members não importa o
-  contrato). Política do Kids não publicada = versão 0 sem postos; outra falha sobe como erro.
+- ~~`GET /jornada`~~: saiu em 07/12/2026 (trilhas por faixa, T9), com a conferência do mapa das
+  ilhas do lado do jogo.
 - **Porta de moedas** (`arquipelago-coins.routes.ts`, token `ARQUIPELAGO_COINS_TOKEN`): teto
   SEMANAL de **100** moedas do jogo por pessoa (`ARQUIPELAGO_TETO_SEMANAL_DE_MOEDAS`, segunda a
   domingo em São Paulo, tudo ou nada, `WEEKLY_LIMIT`), separado do teto diário dos cursos. A conta

@@ -22,10 +22,10 @@ describe('o Pensa com a conversa com o Zappy desligada', () => {
   })
 
   test('pela escola: a frase da regra da escola, sem pôr a culpa nos pais', () => {
-    render(<KidsPensaAiOff schoolReason="ano" />)
+    render(<KidsPensaAiOff schoolReason="faixa" />)
     const text = document.body.textContent ?? ''
     expect(text).toContain('Combinado da escola')
-    expect(text).toContain(SCHOOL_AI_CHAT_REASON_LABELS.ano)
+    expect(text).toContain(SCHOOL_AI_CHAT_REASON_LABELS.faixa)
     expect(text.includes('responsáveis')).toBe(false)
   })
 })

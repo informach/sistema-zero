@@ -9,7 +9,6 @@ mountEscolaScreen(
     data={{
       courses: vazio ? [] : data.formation,
       meetings: data.meetings,
-      journey: { stage: 'Faísca', done: 2, total: 8 },
       certificates: vazio ? [] : (data.certificates as never),
     }}
   />,

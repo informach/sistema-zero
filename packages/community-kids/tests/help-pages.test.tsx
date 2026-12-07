@@ -44,18 +44,16 @@ describe('HelpToolNotice: aviso factual, sem oferta', () => {
     }
   })
 
-  it('abre mais adiante na jornada: idem, com a frase da jornada', () => {
+  it('chega numa próxima faixa: idem, com a faixa pelo nome', () => {
     const { container } = render(
-      <HelpToolNotice tool="molda" state="career-locked" requiredLevel="explorer" />,
+      <HelpToolNotice tool="molda" state="band-locked" opensAt="construtor" />,
     )
-    expect(container.textContent).toContain('abre mais adiante na sua jornada')
+    expect(container.textContent).toContain('O Molda chega na faixa Construtor.')
     expect(screen.queryByRole('link')).toBeNull()
   })
 
   it('não promete posto futuro quando a política não o oferece', () => {
-    const { container } = render(
-      <HelpToolNotice tool="pensa" state="career-locked" requiredLevel={null} />,
-    )
+    const { container } = render(<HelpToolNotice tool="pensa" state="band-locked" opensAt={null} />)
     expect(container.textContent).toContain('ainda não está liberado neste perfil')
     expect(container.textContent).not.toContain('mais adiante')
     expect(screen.queryByRole('link')).toBeNull()
@@ -72,7 +70,7 @@ describe('HelpToolNotice: aviso factual, sem oferta', () => {
         studioCurriculum={studioCurriculum}
       />,
     )
-    expect(container.textContent).toContain('já conquistou o Estúdio')
+    expect(container.textContent).toContain('O Estúdio já faz parte das suas ferramentas')
     expect(container.textContent).toContain(
       studioCurriculum === 'empty' ? 'blocos para criar vêm' : 'Não foi possível consultar',
     )

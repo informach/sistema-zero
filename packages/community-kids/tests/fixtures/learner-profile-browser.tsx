@@ -24,8 +24,6 @@ function Fixture() {
             whatsapp: null,
           }}
           ranking={null}
-          level={null}
-          levelHint={null}
           avatarPhotoUrl={null}
         />
       </main>

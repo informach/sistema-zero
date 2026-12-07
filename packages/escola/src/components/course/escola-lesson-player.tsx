@@ -48,7 +48,7 @@ import { EscolaIcon } from '../escola-icon'
 export interface EscolaLessonPlayerProps {
   course: CourseDetailView
   lesson: LessonDetailView
-  /** A página do curso dentro da área (`/jornada/cursos/<slug>` ou `/formacao/cursos/<slug>`). */
+  /** A página do curso dentro da área (`/trilhas/cursos/<slug>` ou `/formacao/cursos/<slug>`). */
   courseHref: string
   /** A próxima aula na ORDEM (concluir a atual destrava a próxima); `null` na última. */
   nextLessonHref: string | null

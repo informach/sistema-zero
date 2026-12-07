@@ -1,11 +1,13 @@
 import type { GuardianAuthorizationRequest } from '@sistemazero/core/family-identity'
-import type {
-  AssignmentStatus,
-  InstitutionGrade,
-  SchoolContentRef,
-  SchoolEnrollmentStatus,
-  SchoolStaffRole,
-  SchoolZappyRule,
+import {
+  type AssignmentStatus,
+  type InstitutionGrade,
+  type SchoolClassAgeBand,
+  type SchoolContentRef,
+  type SchoolEnrollmentStatus,
+  type SchoolStaffRole,
+  type SchoolZappyRule,
+  suggestedSchoolClassAgeBand,
 } from '@sistemazero/core/institutions'
 import type { GatewayResult, LessonEvidenceCall } from '../../src/domain/invitation'
 import {
@@ -17,6 +19,7 @@ import {
   type SchoolRowLock,
   type SchoolRun,
   type SchoolStaffPerson,
+  type SchoolYearRecord,
 } from '../../src/domain/school'
 import type {
   ActivityInstructionRecord,
@@ -71,6 +74,8 @@ interface ActivitiesState {
   /** Os convites aceitos: `<escola>:<pessoa>` → papéis (com o nome do aceite). */
   members: Map<string, { name: string | null; roles: SchoolStaffRole[] }>
   classes: Stored<SchoolClassRecord>[]
+  /** G1b: o ano letivo de cada turma (`addClass` cria um ativo até 15/12/2027). */
+  years: Stored<SchoolYearRecord>[]
   contracts: ContractRecord[]
   enrollments: Stored<ClassStudentRef>[]
   activities: StoredActivity[]
@@ -86,6 +91,7 @@ function emptyState(): ActivitiesState {
     institutions: new Map(),
     members: new Map(),
     classes: [],
+    years: [],
     contracts: [],
     enrollments: [],
     activities: [],
@@ -102,6 +108,7 @@ function clone(state: ActivitiesState): ActivitiesState {
     institutions: new Map(state.institutions),
     members: new Map(state.members),
     classes: state.classes.map((c) => ({ ...c, teacherIds: [...c.teacherIds] })),
+    years: state.years.map((y) => ({ ...y })),
     contracts: state.contracts.map((c) => ({ ...c, modules: c.modules.map((m) => ({ ...m })) })),
     enrollments: state.enrollments.map((e) => ({ ...e })),
     activities: state.activities.map((a) => ({
@@ -173,20 +180,39 @@ export class InMemoryActivitiesWorld {
 
   addClass(
     institutionId: string,
-    input: { name?: string; grade?: InstitutionGrade; zappyRule?: SchoolZappyRule | null } = {},
+    input: {
+      name?: string
+      grade?: InstitutionGrade
+      zappyRule?: SchoolZappyRule | null
+      ageBand?: SchoolClassAgeBand
+      rankingEnabled?: boolean
+    } = {},
     teacherIds: string[] = [],
   ): string {
     const id = this.id()
     const at = this.stamp()
+    const schoolYearId = this.id()
+    this.state.years.push({
+      institutionId,
+      id: schoolYearId,
+      label: '2027',
+      startsOn: '2027-02-01',
+      endsOn: '2027-12-15',
+      status: 'ativo',
+      createdAt: at,
+      updatedAt: at,
+    })
     this.state.classes.push({
       institutionId,
       id,
-      schoolYearId: this.id(),
+      schoolYearId,
       name: input.name ?? '5º A',
       grade: input.grade ?? 'ef5',
       shift: 'tarde',
       capacity: 40,
       zappyRule: input.zappyRule ?? null,
+      ageBand: input.ageBand ?? suggestedSchoolClassAgeBand(input.grade ?? 'ef5'),
+      rankingEnabled: input.rankingEnabled ?? false,
       status: 'ativa',
       endedAt: null,
       createdAt: at,
@@ -194,6 +220,19 @@ export class InMemoryActivitiesWorld {
       teacherIds,
     })
     return id
+  }
+
+  /** G1b: muda o ano letivo da turma (a situação, o último dia). */
+  setYearOf(classId: string, patch: Partial<Pick<SchoolYearRecord, 'status' | 'endsOn'>>): void {
+    const klass = this.state.classes.find((c) => c.id === classId)
+    const year = this.state.years.find((y) => y.id === klass?.schoolYearId)
+    if (year) Object.assign(year, patch)
+  }
+
+  /** G1b: liga ou desliga o ranking da turma. */
+  setRanking(classId: string, enabled: boolean): void {
+    const klass = this.state.classes.find((c) => c.id === classId)
+    if (klass) klass.rankingEnabled = enabled
   }
 
   closeClass(classId: string): void {
@@ -360,6 +399,13 @@ class InMemoryActivitiesTx implements SchoolActivitiesTx {
     if (!found) return null
     const { institutionId: _, ...record } = found
     return { ...record, teacherIds: [...record.teacherIds] }
+  }
+
+  async findYear(yearId: string): Promise<SchoolYearRecord | null> {
+    const found = this.mine(this.s.years).find((y) => y.id === yearId)
+    if (!found) return null
+    const { institutionId: _, ...record } = found
+    return { ...record }
   }
 
   async contractInForce(): Promise<ContractRecord | null> {
@@ -902,6 +948,7 @@ class InMemoryActivitiesSystem implements SchoolActivitiesSystemRepository {
     return {
       classId: klass.id,
       grade: klass.grade,
+      ageBand: klass.ageBand,
       zappyRule: klass.zappyRule,
       session: session ? (({ institutionId: _, ...rest }) => ({ ...rest }))(session) : null,
     }

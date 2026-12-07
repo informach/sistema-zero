@@ -1,46 +1,52 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import {
-  isKidsStaffPreview,
-  kidsJourneyAccess,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
+import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { drawersForBlocks } from '@sistemazero/member-shell/server/studio-unlocks'
-import { ChevronRight, type LucideIcon, Smile, Sofa, UserRound } from 'lucide-react'
+import { UserRound } from 'lucide-react'
 import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { BadgeShowcase } from '@/components/kids/badge-showcase'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
-import { JourneyTimeline } from '@/components/kids/journey-timeline'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
-import { KidsSectionHeader } from '@/components/kids/kids-section-header'
+import { MyBands } from '@/components/kids/my-bands'
 import { MyTools } from '@/components/kids/my-tools'
 import { StreakProtection } from '@/components/kids/streak-protection'
+import { completedTracks } from '@/lib/band-tracks'
 import { PALETTE_COOKIE } from '@/lib/cookies'
-import { canonicalJourneyProgress } from '@/lib/journey-presentation'
+import { rankingShownFor } from '@/lib/gamification-label'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
+import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
+  ageBandsReadonly,
+  bandTracksReadonly,
   checkStudioAccessReadonly,
   getAvatarReadonly,
   getGamificationReadonly,
+  getLeagueReadonly,
+  getRankingReadonly,
   getStudioUnlocksReadonly,
 } from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
-import { ProfileClient } from './profile-client'
+import { ProfileClient, type RankingOff } from './profile-client'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * "Meu perfil" do kids: a CRIANÇA edita o PRÓPRIO perfil (nome/telefone; a imagem
- * vem só do avatar 3D — clicar no rosto abre o configurador) —
- * nunca a conta do responsável (isso é da Área dos pais, em `/perfis`). A página é
- * sempre uma sessão de perfil (o proxy manda a sessão da CONTA para `/perfis`); o
- * perfil ativo é aquele cujo `id` == `sub` da sessão. Gamificação (ranking/badges)
- * é best-effort: 401/erro → some.
+ * "Meu perfil" do kids (pranchas Kids-Perfil e GK-Perfil das propostas de 06/12/2026): a CRIANÇA
+ * edita o PRÓPRIO perfil (nome/telefone; a imagem vem só do avatar 3D — clicar no rosto abre o
+ * configurador) — nunca a conta do responsável (isso é da Área dos pais). A página é sempre uma
+ * sessão de perfil (o proxy manda a sessão da CONTA para `/perfis`); o perfil ativo é aquele cujo
+ * `id` == `sub` da sessão. O resto é best-effort: cada leitura que falha só tira a parte dela.
+ *
+ * Ordem: o cartão (faixa, liga e posição no ranking do mês), os números (XP desde o começo,
+ * moedas, dias seguidos e trilhas completas), Minhas faixas, Minhas conquistas (selos de trilha e
+ * medalhas), Proteja sua sequência e Meu cantinho.
  */
 export default async function ProfilePage() {
   const session = await getSession()
@@ -53,18 +59,21 @@ export default async function ProfilePage() {
   // com o motivo, em vez de deixar a pessoa clicar num 403.
   const readOnly = isReadonlyImpersonation(session)
 
-  const [profileRes, gam, avatarRes, showcaseRes, unlocksRes, studioRes] = await Promise.all([
-    // O PRÓPRIO perfil pelo `/auth/me` da sessão de perfil: a lista da família
-    // (`/auth/profiles`) é da área dos pais e o Gateway a recusa para o aluno.
-    shell.auth.getMyProfileReadonly(),
-    getGamificationReadonly({ withRanking: true }),
-    getAvatarReadonly(),
-    // Jogos publicados + jogadas (linha da jornada) — best-effort, some no erro.
-    shell.hub.myShowcaseStatsReadonly().catch(() => null),
-    // Ferramentas conquistadas nos cursos (currículo) + posse do Estúdio p/ o atalho.
-    getStudioUnlocksReadonly().catch(() => null),
-    checkStudioAccessReadonly().catch(() => null),
-  ])
+  const [profileRes, gam, avatarRes, unlocksRes, studioRes, tracks, catalog, leagueRes] =
+    await Promise.all([
+      // O PRÓPRIO perfil pelo `/auth/me` da sessão de perfil: a lista da família
+      // (`/auth/profiles`) é da área dos pais e o Gateway a recusa para o aluno.
+      shell.auth.getMyProfileReadonly(),
+      getGamificationReadonly({ withRanking: true }),
+      getAvatarReadonly(),
+      // Ferramentas conquistadas nos cursos (currículo) + posse do Estúdio p/ o atalho.
+      getStudioUnlocksReadonly().catch(() => null),
+      checkStudioAccessReadonly().catch(() => null),
+      bandTracksReadonly().catch(() => null),
+      ageBandsReadonly().catch(() => null),
+      // A divisão da liga (a cor do avatar e a pílula "Liga X").
+      getLeagueReadonly().catch(() => null),
+    ])
   const mine = profileRes.status === 200 ? profileRes.body.profile : null
   const profile = mine?.id === session.id ? mine : null
   // Sessão da conta (sem perfil) ou perfil sumido → volta à grade de seleção.
@@ -74,10 +83,28 @@ export default async function ProfilePage() {
   const showStreak = gamification !== null && parentShowsStreak(gamification)
   const avatarPhotoUrl =
     avatarRes.status === 200 && avatarRes.body ? (avatarRes.body.photoUrl ?? null) : null
-  const showcaseStats = showcaseRes?.status === 200 ? (showcaseRes.body ?? null) : null
-  const journey = kidsJourneyAccess(gamification)
-  const levelHint =
-    journey && !isKidsStaffPreview(journey) ? canonicalJourneyProgress(journey).hint : null
+  const leagueRead = readScoreboard<LeagueMeView>(leagueRes)
+  const division = leagueRead.state === 'ok' ? leagueRead.data.tier : null
+  // A posição do mês só é lida com o ranking ligado para a criança (a régua do menu).
+  const rankingOn = rankingShownFor(gamification)
+  const rankingRead = rankingOn
+    ? readScoreboard<RankingLeaderboardView>(
+        await getRankingReadonly({ limit: 1 }).catch(() => null),
+      )
+    : null
+  const position = rankingRead?.state === 'ok' ? (rankingRead.data.me?.position ?? null) : null
+  const rankingOff: RankingOff | null = !rankingOn
+    ? gamification?.rankingNotInPlan
+      ? 'not-in-plan'
+      : 'hidden-by-parent'
+    : rankingRead?.state === 'not-in-plan'
+      ? 'not-in-plan'
+      : rankingRead?.state === 'hidden-by-parent'
+        ? 'hidden-by-parent'
+        : rankingRead?.state === 'unavailable'
+          ? 'unavailable'
+          : null
+  const completed = tracks ? completedTracks(tracks) : []
   // Gavetas conquistadas: a cara visível do currículo (cada curso concluído + publicado
   // entrega os blocos que ensinou). Sem nenhuma, a parte some.
   const drawers = drawersForBlocks(
@@ -85,176 +112,136 @@ export default async function ProfilePage() {
   )
   // ⚠️ Duas coisas diferentes: TER o produto decide se a parte existe (produtos vendidos
   // à parte — não se mostra superfície de produto a quem não o comprou) e `freeStudio`
-  // decide se o ATALHO aparece (Faísca com o produto ainda não abre o Estúdio livre).
+  // decide se o ATALHO aparece.
   const ownsStudio =
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true
-  const studioFree = canOpenFreeStudio(ownsStudio, kidsJourneyAccess(gamification), unlocksRes)
-
-  // "Minhas ferramentas" some sem gaveta nenhuma (ver `MyTools`), então a faixa menta só
-  // existe quando há jornada OU ferramenta de verdade para mostrar.
+  const studioFree = canOpenFreeStudio(ownsStudio, learnerTools(gamification), unlocksRes)
   const showTools = ownsStudio && drawers.length > 0
 
   return (
     <>
-      {/* Re-sincroniza ranking/nível/foguinho ao voltar pra tela (sem deslogar). */}
+      {/* Re-sincroniza ranking/XP/foguinho ao voltar pra tela (sem deslogar). */}
       <FocusRefresh />
-      <KidsBand tone="creme">
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
         <KidsPageHeader
           eyebrow="Meu espaço"
           eyebrowIcon={UserRound}
           title="Meu perfil"
           subtitle="Seu avatar, seu nome e seu telefone."
         />
-        <div className="mt-7">
-          <ProfileClient
-            profile={{ id: profile.id, name: profile.name, whatsapp: profile.whatsapp }}
-            ranking={gamification?.ranking ?? null}
-            rankingOff={
-              gamification?.rankingNotInPlan
-                ? 'not-in-plan'
-                : gamification?.parentControls?.ranking === false
-                  ? 'hidden-by-parent'
-                  : gamification?.rankingUnavailable
-                    ? 'unavailable'
-                    : null
-            }
-            level={gamification?.level ?? null}
-            levelHint={levelHint}
-            avatarPhotoUrl={avatarPhotoUrl}
-          />
-        </div>
-      </KidsBand>
-
-      {/* A ordem das telas-modelo (11/09/2026): jornada no menta, o cantinho no azul-claro
-          e as conquistas fechando no lilás. */}
-      {gamification || showTools ? (
-        <KidsBand tone="menta">
-          {gamification ? (
-            <JourneyTimeline gamification={gamification} showcaseStats={showcaseStats} />
-          ) : null}
-          {showTools ? (
-            <MyTools
-              drawers={drawers}
-              studioOwned={studioFree}
-              className={gamification ? 'mt-8' : undefined}
-            />
-          ) : null}
-        </KidsBand>
-      ) : null}
-
-      {/* Sem gamificação a vitrine de conquistas some, e o cantinho passa a ser a última
-          faixa da página: a última é sempre a lilás. */}
-      <KidsBand tone={gamification ? 'ceu' : 'lilas'}>
-        <section aria-labelledby="meu-cantinho">
-          <KidsSectionHeader
-            id="meu-cantinho"
-            title="Meu cantinho"
-            // A sequência só é citada quando ela está na tela: sem gamificação, ou com a
-            // sequência escondida pelos pais, o cartão de proteger a sequência não aparece.
-            subtitle={
-              showStreak
-                ? 'Deixe o seu espaço com a sua cara e cuide da sua sequência de dias.'
-                : 'Deixe o seu espaço com a sua cara.'
-            }
-          />
-          <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
-            <li>
-              <CantinhoLink
-                href="/quarto"
-                icon={Sofa}
-                tone={{ fundo: 'var(--tool-molda)', tinta: 'var(--tool-molda-fg)' }}
-                title="Meu quarto"
-                description="Decore seu cantinho com as conquistas da jornada."
-                action="Arrumar o quarto"
+        <ProfileClient
+          profile={{ id: profile.id, name: profile.name, whatsapp: profile.whatsapp }}
+          ranking={position ? { position } : null}
+          rankingOff={position ? null : rankingOff}
+          avatarPhotoUrl={avatarPhotoUrl}
+          division={division}
+          band={gamification?.ageBand?.band ?? null}
+          catalog={catalog}
+        />
+        {gamification ? (
+          <ul
+            aria-label="Meus números"
+            className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]"
+          >
+            <Stat value={gamification.xp.toLocaleString('pt-BR')} label="XP desde o começo" />
+            {gamification.coins ? (
+              <Stat
+                value={
+                  gamification.coins.unlimited
+                    ? '∞'
+                    : gamification.coins.balance.toLocaleString('pt-BR')
+                }
+                label="moedas Zappy"
               />
-            </li>
-            <li>
-              <CantinhoLink
-                href="/meu-avatar"
-                icon={Smile}
-                tone={{ fundo: 'var(--tool-pensa)', tinta: 'var(--tool-pensa-fg)' }}
-                title="Meu avatar"
-                description="Escolha como você aparece para a turma."
-                action="Trocar avatar"
+            ) : null}
+            {showStreak ? (
+              <Stat
+                value={String(gamification.streak.current)}
+                label={`dias seguidos · recorde ${gamification.streak.best}`}
               />
-            </li>
+            ) : null}
+            {tracks ? (
+              <Stat
+                value={String(completed.length)}
+                label={completed.length === 1 ? 'trilha completa' : 'trilhas completas'}
+              />
+            ) : null}
           </ul>
-          {/* As caixinhas de cor: é aqui que a criança escolhe, e é o único lugar que grava. */}
-          <PalettePicker
-            className="mt-4 md:mt-6"
-            viewerId={session.id}
-            initial={paletteEscolhida}
-            readOnly={readOnly}
-          />
+        ) : null}
+        {tracks ? <MyBands view={tracks} catalog={catalog} /> : null}
+        {gamification ? (
+          <BadgeShowcase gamification={gamification} completedTracks={completed} />
+        ) : null}
+        <div className="grid items-start gap-6 md:grid-cols-2">
           {gamification && showStreak ? (
             <StreakProtection
-              className="mt-4 md:mt-6"
               freezesAvailable={gamification.streak.freezesAvailable ?? 0}
               onVacation={gamification.streak.onVacation ?? false}
               vacationUntil={gamification.streak.vacationUntil ?? null}
             />
           ) : null}
-        </section>
+          <section
+            aria-labelledby="meu-cantinho"
+            className={`rounded-[1.75rem] bg-card p-5 md:p-7 ${gamification && showStreak ? '' : 'md:col-span-2'}`}
+          >
+            <h2 id="meu-cantinho" className="sz-display text-xl md:text-[1.375rem]">
+              Meu cantinho
+            </h2>
+            <ul className="mt-4 grid gap-3">
+              <li>
+                <CantinhoLink href="/quarto" title="Meu quarto" description="Arrume do seu jeito" />
+              </li>
+              <li>
+                <CantinhoLink
+                  href="/meu-avatar"
+                  title="Meu avatar"
+                  description="Troque roupa e cabelo"
+                />
+              </li>
+            </ul>
+            {/* As caixinhas de cor: é aqui que a criança escolhe, e é o único lugar que grava. */}
+            <PalettePicker
+              className="mt-4"
+              viewerId={session.id}
+              initial={paletteEscolhida}
+              readOnly={readOnly}
+            />
+          </section>
+        </div>
+        {showTools ? <MyTools drawers={drawers} studioOwned={studioFree} /> : null}
       </KidsBand>
-
-      {gamification ? (
-        <KidsBand tone="lilas">
-          <BadgeShowcase gamification={gamification} />
-        </KidsBand>
-      ) : null}
     </>
   )
 }
 
-/**
- * Cartão-linha do "Meu cantinho" (telas-modelo de 11/09/2026): ladrilho colorido, título e
- * frase, e a pílula creme com a ação à direita. O cartão INTEIRO é o link (alvo grande
- * para mão pequena); a pílula é só o desenho do convite.
- *
- * A pílula só vai para a direita quando o PRÓPRIO cartão tem largura para isso (consulta
- * de contêiner, `@md` = 28rem): a largura dele depende da grade de duas colunas, e não da
- * janela. Numa régua de janela, o texto espremia até uma palavra por linha no celular.
- */
+/** Um dos números do perfil (prancha GK-Perfil): o número grande e a legenda. */
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <li className="rounded-[1.5rem] bg-card px-6 py-5">
+      <p className="sz-display text-[1.75rem] leading-none tabular-nums">{value}</p>
+      <p className="mt-3 font-medium text-muted-foreground text-sm">{label}</p>
+    </li>
+  )
+}
+
+/** Um quadro do "Meu cantinho" (prancha Kids-Perfil): o título e a frase; o quadro inteiro é o link. */
 function CantinhoLink({
   href,
-  icon: Icon,
-  tone,
   title,
   description,
-  action,
 }: {
   href: string
-  icon: LucideIcon
-  tone: { fundo: string; tinta: string }
   title: string
   description: string
-  action: string
 }) {
   return (
     <Link
       href={href}
       prefetch={false}
-      className="kid-pop kids-carta @container block h-full p-5 md:p-7"
+      className="block rounded-[1.25rem] bg-background px-5 py-4 transition-colors hover:bg-(--band-ceu)"
     >
-      <span className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 @md:grid-cols-[auto_minmax(0,1fr)_auto]">
-        <span
-          aria-hidden="true"
-          className="grid size-14 shrink-0 place-items-center rounded-2xl"
-          style={{ backgroundColor: tone.fundo, color: tone.tinta }}
-        >
-          <Icon className="size-7" />
-        </span>
-        <span className="min-w-0">
-          <span className="sz-display block text-xl md:text-[1.375rem]">{title}</span>
-          <span className="mt-1.5 block font-medium text-[0.8125rem] text-muted-foreground leading-relaxed">
-            {description}
-          </span>
-        </span>
-        <span className="sz-btn-gradient sz-btn-suave col-start-2 h-10 w-fit gap-1 px-4 text-[0.8125rem] @md:col-start-auto">
-          {action}
-          <ChevronRight className="size-4" aria-hidden />
-        </span>
-      </span>
+      <span className="block font-extrabold text-base">{title}</span>
+      <span className="mt-1 block font-medium text-muted-foreground text-sm">{description}</span>
     </Link>
   )
 }

@@ -11,6 +11,7 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { JourneyCourseLease } from '../../../application/journey-executions/journey-course-authority'
 import type { AccessSelection } from '../../../domain/access-rights/access-facts'
@@ -22,6 +23,8 @@ import {
   ActivityAccessDeniedError,
   ActivityRevisionWithdrawnError,
 } from '../../../domain/activity-library/errors'
+import { activityCompletionEvents } from '../../../domain/gamification/track-rewards'
+import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { readAccessGrantEvidence } from './access-rights.repository'
 import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
@@ -30,6 +33,7 @@ import { insertActivityWorkStart } from './activity-work-start'
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import { institutionalProfileOriginOn } from './institutional-subject-origin'
+import { awardLearningEvents } from './learning-award'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
@@ -211,6 +215,21 @@ export class DrizzleActivityAttemptRepository {
   ) {}
 
   private readonly budgets = new WeakMap<Tx | Database, () => Promise<void>>()
+  /** A identidade de quem aprende na transação dela (o prêmio da conclusão, G2). */
+  private readonly learners = new WeakMap<Tx, LearningStorageIdentity>()
+
+  /**
+   * Trilhas por faixa (G2): a atividade concluída rende XP e moedas como uma aula, na MESMA
+   * transação da conclusão (o dono, os locks e o orçamento da criança). O award também detecta a
+   * trilha completa e o desafio. Só na transação aberta por `inLearnerOperation`.
+   */
+  async awardCompletion(tx: Tx, activityId: string, at: Date) {
+    const identity = this.learners.get(tx)
+    if (!identity) throw new LearningIdentityUnavailableError()
+    return awardLearningEvents(tx, identity, activityCompletionEvents(activityId), at, () =>
+      this.beforeSql(tx),
+    )
+  }
   private async beforeSql(tx: Tx | Database) {
     await this.budgets.get(tx)?.()
   }
@@ -262,19 +281,21 @@ export class DrizzleActivityAttemptRepository {
         this.db,
         learner.storage,
         this.clock,
-        async (tx, _identity, _at, budget) => {
+        async (tx, identity, _at, budget) => {
           const beforeSql = async () => {
             learner.assertCurrent()
             await budget(learner.validUntil)
             learner.assertCurrent()
           }
           this.budgets.set(tx, beforeSql)
+          this.learners.set(tx, identity)
           try {
             const result = await work(tx, beforeSql)
             await beforeSql()
             return result
           } finally {
             this.budgets.delete(tx)
+            this.learners.delete(tx)
           }
         },
       ),

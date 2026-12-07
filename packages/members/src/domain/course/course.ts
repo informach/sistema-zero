@@ -1,7 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
-import type { CourseJourneyRole } from '@sistemazero/core/journey'
 import type { CourseDestination, CourseOrigin } from './course-distribution'
 import type { LessonBlockContent, LessonBlockKind } from './lesson-block'
 
@@ -30,8 +29,9 @@ export type CourseAudience = (typeof COURSE_AUDIENCES)[number]
  *
  * `lenda` é uma categoria À PARTE, FORA da jornada: cursos bônus "de formatura"
  * que aparecem só na trilha da Lenda (kids). NÃO vira degrau (level×track), NÃO
- * conta para o nível, NÃO recebe trava de curso-base — cursos `lenda` têm sempre
- * `careerSlot = null`. Por isso não entra em `JourneyCourseLevel`/`courseTier`.
+ * conta para o nível, NÃO recebe trava de curso-base. Por isso não entra em
+ * `JourneyCourseLevel`/`courseTier`. Lote FC1 (07/12/2026): a posição na Jornada
+ * (`career_slot`/`journey_role`) saiu do domínio; as colunas ficam no banco como histórico.
  */
 export const COURSE_LEVELS = [
   // Degrau de ENTRADA da jornada (14/08): 1 posicao so, o curso que a Faisca faz.
@@ -87,13 +87,6 @@ export interface Course {
   level: CourseLevel
   /** Eixo 2D/3D (par com `level` = degrau pedagógico). Default `2d`. */
   track: CourseTrack
-  /**
-   * Posição obrigatória na etapa da Jornada do Criador. `1` é o curso-base;
-   * `null` identifica curso bônus/fora da jornada.
-   */
-  careerSlot: number | null
-  /** Posição obrigatória, recompensa da etapa ou curso extra aberto por matrícula. */
-  journeyRole: CourseJourneyRole
   /**
    * Trava sequencial (estilo Duolingo): quando `true`, uma aula só fica acessível
    * depois que TODAS as aulas publicadas anteriores (ordem do curso) estão

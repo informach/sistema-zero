@@ -37,7 +37,7 @@ const silent = {
   },
 } as unknown as Parameters<typeof buildErrorResponse>[0]['logger']
 
-function montar() {
+function montar(opts: { courseMarks?: boolean } = {}) {
   const asked: string[][] = []
   const repository: LessonCurriculumRefsRepository = {
     list: async () => null,
@@ -55,7 +55,36 @@ function montar() {
       set.status = status
       return body
     })
-    .use(schoolCurriculumRefsRoutes({ service, internalToken: TOKEN }))
+    .use(
+      schoolCurriculumRefsRoutes({
+        service,
+        internalToken: TOKEN,
+        // U3: a BNCC do curso (EF05CO04 repete a da aula) e as competências da aula 1.
+        ...(opts.courseMarks
+          ? {
+              courseMarks: {
+                lessonCourseMarks: async (ids: readonly string[]) =>
+                  new Map(
+                    ids.includes(AULA_1)
+                      ? [
+                          [
+                            AULA_1,
+                            {
+                              refs: [
+                                { code: 'EF05CO04', text: 'Do curso.' },
+                                { code: 'EF05MA08', text: 'Multiplicar.' },
+                              ],
+                              socioSkills: ['persistir-diante-do-erro' as const],
+                            },
+                          ],
+                        ]
+                      : [],
+                  ),
+              },
+            }
+          : {}),
+      }),
+    )
   const pedir = (headers: Record<string, string>, body: unknown) =>
     app.handle(
       new Request('http://local/members/school/curriculum-refs', {
@@ -81,11 +110,29 @@ describe('A2: as referências da BNCC para a equipe da escola', () => {
     expect(res.headers.get('cache-control')).toBe('private, no-store')
     expect(await res.json()).toEqual({
       lessons: [
-        { lessonId: AULA_1, refs: REFS.get(AULA_1) },
-        { lessonId: AULA_2, refs: [] },
+        { lessonId: AULA_1, refs: REFS.get(AULA_1), socioSkills: [] },
+        { lessonId: AULA_2, refs: [], socioSkills: [] },
       ],
     })
     expect(asked).toEqual([[AULA_1, AULA_2]])
+  })
+
+  test('U3: a BNCC do curso entra depois da da aula, sem repetir, com as competências do curso', async () => {
+    const { pedir } = montar({ courseMarks: true })
+    const res = await pedir(ESCOLA_APP, { lessonIds: [AULA_1, AULA_2] })
+    expect(await res.json()).toEqual({
+      lessons: [
+        {
+          lessonId: AULA_1,
+          refs: [
+            ...(REFS.get(AULA_1) ?? []),
+            { code: 'EF05MA08', text: 'Multiplicar.', position: 2 },
+          ],
+          socioSkills: ['persistir-diante-do-erro'],
+        },
+        { lessonId: AULA_2, refs: [], socioSkills: [] },
+      ],
+    })
   })
 
   test('outro app, sem vínculo de equipe, aluno, perfil e Kids não leem', async () => {

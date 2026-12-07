@@ -10,7 +10,8 @@ export class KidsJourneyInitializingError extends DomainError {
 export class KidsJourneyUnavailableError extends DomainError {
   readonly code = 'KIDS_JOURNEY_UNAVAILABLE'
   constructor(cause?: unknown) {
-    super('A jornada está temporariamente indisponível. Tente novamente em instantes.')
+    // Lote FK: também o perfil não admitido ou de outra conta (o código fica, os apps o tratam).
+    super('Não conseguimos abrir este perfil agora. Tente de novo em instantes.')
     if (cause !== undefined) this.cause = cause
   }
 }

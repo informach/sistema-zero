@@ -1,35 +1,16 @@
 import { describe, expect, test } from 'bun:test'
-import { render, screen } from '@testing-library/react'
-import { CatalogCourseCard } from '../src/components/kids/catalog-course-card'
+import { render } from '@testing-library/react'
 import { CourseCard } from '../src/components/kids/course-card'
-import { courseBadge } from '../src/lib/course-badge'
-import type { CatalogCourseView, MyCourseView } from '../src/lib/types'
+import { coursePublicationLesson } from '../src/lib/course-badge'
+import type { MyCourseView } from '../src/lib/types'
 
 /**
- * O selo de estado do card — a outra metade do contador "N de M cursos prontos".
- *
- * ⚠️⚠️ O caso que este arquivo existe para travar é o BÔNUS: ele NÃO deve o Mural, e um
- * selo "Publique no Mural" ali inventaria uma dívida inexistente — a mesma mentira que a
- * régua mista foi feita para matar.
+ * A publicação pendente (lote FC1, 07/12/2026): sem a posição na Jornada, a régua vale igual para
+ * todos os cursos. Só o curso com o projeto do Mural pede a publicação, e só depois de concluído.
  */
 
 const PRONTO = { completed: true, showcased: true }
 const SO_CONCLUIDO = { completed: true, showcased: false }
-
-function catalogCourse(over: Partial<CatalogCourseView>): CatalogCourseView {
-  return {
-    courseSlug: 'curso',
-    title: 'Curso',
-    subtitle: null,
-    coverImageUrl: null,
-    salesPageUrl: null,
-    hasAccess: true,
-    level: 'iniciante',
-    track: '2d',
-    createdAt: '2026-01-01T00:00:00.000Z',
-    ...over,
-  } as CatalogCourseView
-}
 
 function myCourse(over: Partial<MyCourseView>): MyCourseView {
   return {
@@ -44,102 +25,37 @@ function myCourse(over: Partial<MyCourseView>): MyCourseView {
   } as MyCourseView
 }
 
-describe('courseBadge (a régua, pura)', () => {
-  test('posição: nada → concluída → pronta', () => {
-    expect(courseBadge({ careerSlot: 1 })).toBeNull()
-    expect(courseBadge({ careerSlot: 1, milestones: SO_CONCLUIDO })).toBe('publicar')
-    expect(courseBadge({ careerSlot: 1, milestones: PRONTO })).toBe('pronta')
-  })
-
-  test('🚨 bônus nunca pede o Mural: concluir já é estar pronto', () => {
-    expect(courseBadge({ careerSlot: null, milestones: SO_CONCLUIDO })).toBe('pronta')
-    expect(courseBadge({ careerSlot: null })).toBeNull()
-  })
-
-  test('publicou sem concluir (estado torto do ledger) não vira selo', () => {
-    // Não existe na prática, mas "showcased sem completed" não pode virar "pronta".
-    expect(courseBadge({ careerSlot: 1, milestones: { completed: false, showcased: true } })).toBe(
-      null,
+describe('coursePublicationLesson (a régua, pura)', () => {
+  test('curso com projeto do Mural: pede só depois de concluir e até publicar', () => {
+    expect(coursePublicationLesson({ showcaseLessonId: 'aula' })).toBeNull()
+    expect(coursePublicationLesson({ showcaseLessonId: 'aula', milestones: SO_CONCLUIDO })).toBe(
+      'aula',
     )
+    expect(coursePublicationLesson({ showcaseLessonId: 'aula', milestones: PRONTO })).toBeNull()
+  })
+
+  test('curso sem projeto do Mural nunca pede a publicação', () => {
+    expect(coursePublicationLesson({ showcaseLessonId: null, milestones: SO_CONCLUIDO })).toBeNull()
+    expect(coursePublicationLesson({ milestones: SO_CONCLUIDO })).toBeNull()
+  })
+
+  test('publicou sem concluir (estado torto do ledger) não pede nada', () => {
+    expect(
+      coursePublicationLesson({
+        showcaseLessonId: 'aula',
+        milestones: { completed: false, showcased: true },
+      }),
+    ).toBeNull()
   })
 })
 
-describe('selo no card da trilha', () => {
-  test('curso de posição concluído sem publicar mostra o que falta', () => {
-    render(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: 2, milestones: SO_CONCLUIDO })}
-        salesUrl={null}
-      />,
-    )
-    expect(screen.getByText('Publique no Mural')).toBeTruthy()
-  })
-
-  test('🚨 curso BÔNUS concluído mostra "Pronta!", NUNCA o pedido de Mural', () => {
-    render(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: null, milestones: SO_CONCLUIDO })}
-        salesUrl={null}
-      />,
-    )
-    expect(screen.getByText('Pronta!')).toBeTruthy()
-    expect(screen.queryByText('Publique no Mural')).toBeNull()
-  })
-
-  test('curso intocado (e members antigo, sem o campo) não ganha selo algum', () => {
-    const { container } = render(
-      <CatalogCourseCard course={catalogCourse({ careerSlot: 1 })} salesUrl={null} />,
-    )
-    expect(container.textContent).not.toContain('Pronta!')
+describe('card da home', () => {
+  test('sem selo nem estado de publicação: a lista não sabe se há projeto do Mural', () => {
+    const { container } = render(<CourseCard course={myCourse({ milestones: SO_CONCLUIDO })} />)
     expect(container.textContent).not.toContain('Publique no Mural')
-  })
-})
-
-describe('selo no card das "Cursos da trilha" (com a barra ao vivo)', () => {
-  test('com o progresso na tela vale só o pendente, como na home', () => {
-    // O marco é congelado e a barra é ao vivo: um curso que ganhou aula nova mostraria
-    // "Pronta!" ao lado de uma barra em 90% (full review de 11/09/2026).
-    const { rerender, container } = render(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: 2, milestones: PRONTO })}
-        salesUrl={null}
-        layout="linha"
-        mine={myCourse({ progress: { completedLessons: 9, totalLessons: 10, percent: 90 } })}
-      />,
-    )
-    expect(container.textContent).not.toContain('Pronta!')
-    expect(container.textContent).toContain('9 de 10 aulas')
-
-    // O que falta continua sendo dito, e sem o progresso o "Pronta!" volta (anti-vácuo).
-    rerender(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: 2, milestones: SO_CONCLUIDO })}
-        salesUrl={null}
-        layout="linha"
-        mine={myCourse({})}
-      />,
-    )
-    expect(screen.getByText('Publique no Mural')).toBeTruthy()
-
-    rerender(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: 2, milestones: PRONTO })}
-        salesUrl={null}
-      />,
-    )
-    expect(screen.getByText('Pronta!')).toBeTruthy()
-  })
-})
-
-describe('selo no card da home', () => {
-  test('mostra só o pendente: "pronta" já é dito pela barra em 100% e pelo CTA', () => {
-    const { rerender, container } = render(
-      <CourseCard course={myCourse({ careerSlot: 2, milestones: SO_CONCLUIDO })} />,
-    )
-    expect(screen.getByText('Publique no Mural')).toBeTruthy()
-
-    rerender(<CourseCard course={myCourse({ careerSlot: 2, milestones: PRONTO })} />)
-    expect(container.textContent).not.toContain('Pronta!')
+    expect(container.textContent).not.toContain('Preparar publicação')
     expect(container.textContent).toContain('Revisar curso')
+    expect(container.textContent).toContain('Curso')
+    expect(container.querySelector('a')?.getAttribute('href')).toBe('/cursos/curso?de=inicio')
   })
 })

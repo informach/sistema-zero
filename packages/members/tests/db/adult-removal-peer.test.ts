@@ -351,7 +351,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         },
         receipt = await peer.purge(command)
       expect(receipt.state).toBe('peer_purged')
-      expect(receipt.policy).toBe('members-adult-namespace-v5')
+      expect(receipt.policy).toBe('members-adult-namespace-v6')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
@@ -963,11 +963,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         'learner_profile',
         'unclassified',
       ])
-      expect(await count(courseRatings, eq(courseRatings.userId, s.accountId))).toBe(1)
+      // v6: a avaliação do sujeito adulto sai com ele (o tipo é obrigatório desde a J2b-2).
+      expect(await count(courseRatings, eq(courseRatings.userId, s.accountId))).toBe(0)
+      expect(receipt.deleted.course_ratings).toBe(1)
       expect(receipt.deleted.lesson_completions).toBe(1)
       expect(receipt.retained.ambiguous_lesson_completions).toBe(1)
       expect(receipt.retained.ambiguous_certificates_issued).toBe(1)
-      expect(receipt.retained.ambiguous_course_ratings).toBe(1)
+      expect(receipt.retained.ambiguous_course_ratings).toBe(0)
       expect(await peer.purge(command)).toEqual(receipt)
     })
 

@@ -1,5 +1,6 @@
 'use client'
 
+import type { BandNames } from '@sistemazero/core/band-authoring'
 import { type ParentChildSchoolView, parseParentChildSchool } from '@sistemazero/core/institutions'
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { useBandNames } from '@/components/familia/band-names-provider'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
 import { ChildConsents } from './child-consents'
@@ -59,7 +61,21 @@ function ChildControlSettings({
   name: string
   readUsage: boolean
 }) {
+  const names = useBandNames()
   const [controls, setControls] = useState<ParentControls | null>(null)
+  /**
+   * Trilhas por faixa (G1): o padrão do ranking pela faixa da IDADE do filho (desligado na Faísca e
+   * sem data de nascimento; a turma da escola não liga, 07/12/2026), que vale enquanto a chave não tem
+   * escolha dos pais (`controls.ranking` nulo). O members manda pronto.
+   */
+  const [rankingDefault, setRankingDefault] = useState(false)
+  /**
+   * Proteção do menor (07/12/2026): o Zappy está hoje nas ferramentas do filho? O members manda
+   * pronto (a faixa com a régua da idade, sem dizer a faixa da idade); `null` = não veio ou não deu
+   * para ler, e a tela não afirma nada.
+   */
+  const [zappyInTools, setZappyInTools] = useState<boolean | null>(null)
+  const zappyNote = zappyArrives(zappyInTools, names)
   /**
    * Lote F: a vaga da escola do filho, na mesma leitura (`null` = sem escola; a vaga que não deu
    * para ler chega como `seatUnavailable` e diz que não deu para conferir a regra).
@@ -78,8 +94,15 @@ function ChildControlSettings({
         if (!alive) return
         if (res.status === 404) return setFailed('missing')
         if (!res.ok) throw new Error(`limites ${res.status}`)
-        const body = (await res.json()) as { controls: ParentControls; school?: unknown }
+        const body = (await res.json()) as {
+          controls: ParentControls
+          rankingDefault?: boolean
+          zappyInTools?: boolean | null
+          school?: unknown
+        }
         setSchool(parseParentChildSchool(body.school))
+        setRankingDefault(body.rankingDefault === true)
+        setZappyInTools(typeof body.zappyInTools === 'boolean' ? body.zappyInTools : null)
         setControls(body.controls)
       })
       .catch(() => {
@@ -115,7 +138,9 @@ function ChildControlSettings({
         body: JSON.stringify(patch),
       })
       if (!res.ok) throw new Error('save failed')
-      setControls(((await res.json()) as { controls: ParentControls }).controls)
+      const body = (await res.json()) as { controls: ParentControls; rankingDefault?: boolean }
+      setRankingDefault(body.rankingDefault === true)
+      setControls(body.controls)
     } catch {
       setControls(before)
       toast.error('Não foi possível salvar. Tente de novo.')
@@ -205,6 +230,7 @@ function ChildControlSettings({
           busy={saving !== null}
           onChange={(on) => void save({ aiChat: on }, 'aiChat')}
         />
+        {zappyNote ? <p className="text-muted-foreground text-sm">{zappyNote}</p> : null}
         {/* Lote F: a regra da escola. A escola só desliga; a chave dos pais continua valendo para
             desligar também, nunca para ligar o que a escola desligou. */}
         {school ? (
@@ -240,8 +266,8 @@ function ChildControlSettings({
         <LimitSwitch
           icon={<Trophy className="size-4" aria-hidden="true" />}
           label={`Deixar ${name} aparecer no ranking`}
-          hint={`Vale para o ranking geral e para a liga da semana. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando na jornada. A posição volta quando você ligar de novo.`}
-          on={controls.ranking}
+          hint={`Vale para o ranking do mês e para a liga da semana, os dois com as crianças da mesma faixa. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando. Enquanto você não escolher, vale o padrão pela idade: desligada até os 6 anos e ligada a partir dos 7, mesmo que a turma da escola seja de outra faixa (sem a data de nascimento, fica desligada).`}
+          on={controls.ranking ?? rankingDefault}
           busy={saving !== null}
           onChange={(on) => void save({ ranking: on }, 'ranking')}
         />
@@ -280,6 +306,20 @@ function ChildControlSettings({
           on={controls.liveChat}
           busy={saving !== null}
           onChange={(on) => void save({ liveChat: on }, 'liveChat')}
+        />
+      </section>
+
+      <section aria-labelledby="limites-falas" className="flex flex-col gap-3">
+        <h2 id="limites-falas" className="sz-display font-extrabold text-lg">
+          Falas gravadas
+        </h2>
+        <LimitSwitch
+          icon={<Mic className="size-4" aria-hidden="true" />}
+          label={`Deixar ${name} gravar a própria voz nos projetos`}
+          hint={`Na Cena Viva, ${name} pode gravar falas para os personagens. As gravações ficam só no projeto de ${name}. Começa desligada.`}
+          on={controls.recordedVoices}
+          busy={saving !== null}
+          onChange={(on) => void save({ recordedVoices: on }, 'recordedVoices')}
         />
       </section>
 
@@ -374,4 +414,17 @@ function LimitSwitch({
       </span>
     </label>
   )
+}
+
+/**
+ * O recado de quando o Zappy chega (prancha GF-Limites), pelo que o members diz das ferramentas do
+ * filho hoje (`zappyInTools`: a faixa com a régua da idade, decisão de 07/12/2026). A faixa da tela
+ * pode ser a da turma, que não traz o Zappy sozinha; por isso o recado não fala da faixa de agora,
+ * e sim da faixa de IDADE em que o Zappy chega (a primeira cuja política o libera, na autoria).
+ * Com o Zappy nas ferramentas, ou sem saber, nada.
+ */
+export function zappyArrives(zappyInTools: boolean | null, names: BandNames): string | null {
+  if (zappyInTools !== false) return null
+  const from = names.firstWith('ai')
+  return `O Zappy ainda não aparece nas ferramentas.${from ? ` Chega com a idade, na faixa ${names.label(from)} (${names.ageLabel(from)}).` : ''}`
 }

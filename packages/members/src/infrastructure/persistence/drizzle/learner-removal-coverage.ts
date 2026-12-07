@@ -92,6 +92,11 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   zappy_conversations: deleted,
   kids_journey_earned: deleted,
   kids_journey_preparation_owners: deleted,
+  // Trilhas por faixa (T4): o retrato da faixa da criança.
+  learner_band_snapshots: deleted,
+  // Trilhas por faixa (T8): o que as faixas já liberaram para a criança.
+  learner_retained_capabilities: deleted,
+  learner_legacy_journey_capabilities: deleted,
   studio_ai_runs: deleted,
   help_requests: deleted,
   help_routes: deleted,

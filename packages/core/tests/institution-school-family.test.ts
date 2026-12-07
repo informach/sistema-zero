@@ -73,9 +73,9 @@ describe('a escola do filho, como a família lê', () => {
 
 describe('a vaga da escola nas chaves dos pais', () => {
   test('a vaga com a regra do Zappy; ausente ou torta, nada', () => {
-    expect(parseParentChildSchool({ aiChat: false, reason: 'ano' })).toEqual({
+    expect(parseParentChildSchool({ aiChat: false, reason: 'faixa' })).toEqual({
       aiChat: false,
-      reason: 'ano',
+      reason: 'faixa',
     })
     expect(parseParentChildSchool({ aiChat: true, reason: null })).toEqual({
       aiChat: true,
@@ -105,7 +105,7 @@ describe('a vaga da escola nas chaves dos pais', () => {
     // A vaga não lida nunca libera a conversa nem diz outro motivo.
     expect(parseParentChildSchool({ aiChat: true, reason: null, seatUnavailable: true })).toBeNull()
     expect(
-      parseParentChildSchool({ aiChat: false, reason: 'ano', seatUnavailable: true }),
+      parseParentChildSchool({ aiChat: false, reason: 'faixa', seatUnavailable: true }),
     ).toBeNull()
     expect(
       parseParentChildSchool({ aiChat: false, reason: 'indisponivel', seatUnavailable: 'sim' }),

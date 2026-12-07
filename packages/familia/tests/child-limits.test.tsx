@@ -26,6 +26,38 @@ function serve(handler: (url: string, init?: RequestInit) => Response | Promise<
 }
 
 describe('aba Limites', () => {
+  test('falas gravadas (Cena Viva): nasce desligada e liga ao tocar', async () => {
+    const calls = serve((_url, init) =>
+      init?.method === 'PUT'
+        ? Response.json({ controls: { ...DEFAULT_PARENT_CONTROLS, recordedVoices: true } })
+        : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
+    )
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    const chave = await screen.findByRole('switch', {
+      name: /Deixar Gabriel gravar a própria voz nos projetos/,
+    })
+    expect((chave as HTMLInputElement).checked === false).toBe(true)
+    fireEvent.click(chave)
+    await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
+    const put = calls.find((call) => call.init?.method === 'PUT')
+    expect(JSON.parse(String(put?.init?.body))).toEqual({ recordedVoices: true })
+  })
+  test('o recado do Zappy pelo que o members diz das ferramentas (proteção do menor, 07/12)', async () => {
+    // A criança de 5 anos numa turma Construtor: a idade segura o Zappy.
+    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS, zappyInTools: false }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    expect(
+      await screen.findByText(
+        'O Zappy ainda não aparece nas ferramentas. Chega com a idade, na faixa Construtor (9 e 10 anos).',
+      ),
+    ).toBeTruthy()
+  })
+  test('com o Zappy nas ferramentas (9 anos numa turma Explorador), nenhum recado de "ainda não"', async () => {
+    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS, zappyInTools: true }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    await screen.findByRole('switch', { name: /conversar com o Zappy/ })
+    expect(screen.queryByText(/O Zappy ainda não aparece/) === null).toBe(true)
+  })
   test('gerenciar limites não busca tempo de uso quando a guarda não permite ler progresso', async () => {
     const calls = serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
     render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
@@ -90,14 +122,16 @@ describe('aba Limites', () => {
         ? new Promise<Response>((resolve) => {
             resolvePut = resolve
           })
-        : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
+        : // Trilhas por faixa (G1): sem escolha dos pais, vale o padrão da faixa (aqui, ligado).
+          Response.json({ controls: DEFAULT_PARENT_CONTROLS, rankingDefault: true }),
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     const ranking = await screen.findByRole('switch', {
       name: /Deixar Gabriel aparecer no ranking/,
     })
     expect((ranking as HTMLInputElement).checked).toBe(true)
-    expect(document.body.textContent).toContain('o XP continua contando na jornada')
+    expect(document.body.textContent).toContain('o XP continua contando')
+    expect(document.body.textContent).toContain('vale o padrão pela idade: desligada até os 6 anos')
 
     fireEvent.click(ranking)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
@@ -145,5 +179,14 @@ describe('aba Limites: perfil não encontrado', () => {
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     await screen.findByText(/ainda não estão disponíveis/)
     expect(document.body.textContent?.includes('Tente de novo')).toBe(false)
+  })
+
+  test('trilhas por faixa (G1): sem escolha, a Faísca aparece com o ranking desligado', async () => {
+    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS, rankingDefault: false }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
+    const ranking = await screen.findByRole('switch', {
+      name: /Deixar Gabriel aparecer no ranking/,
+    })
+    expect((ranking as HTMLInputElement).checked).toBe(false)
   })
 })

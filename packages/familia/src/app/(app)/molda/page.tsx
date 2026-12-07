@@ -1,5 +1,5 @@
 import { MoldaClient } from '@sistemazero/member-shell/components/creator/molda-client'
-import { adultMoldaToolAccess } from '@sistemazero/member-shell/lib/adult-molda-tool-access'
+import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { ToolNotice } from '@/components/community/tool-notice'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
@@ -19,7 +19,7 @@ export default async function MoldaPage() {
         readOnly={state.kind === 'readonly'}
       />
     )
-  if (state.access.molda !== true || !state.journey.capabilities.includes('molda'))
+  if (state.access.molda !== true || !state.tools.capabilities.includes('molda'))
     return <ToolNotice tool="molda" lock={toolLock('molda', state)} />
   return (
     <MoldaClient
@@ -28,7 +28,7 @@ export default async function MoldaPage() {
       viewerId={state.session.id}
       studioAvailable={state.studioAvailable}
       cenariosAvailable={cenarios?.status === 200 && cenarios.body?.aberto === true}
-      toolAccess={adultMoldaToolAccess(state.journey)}
+      toolAccess={moldaToolAccessFromTools(state.tools)}
     />
   )
 }

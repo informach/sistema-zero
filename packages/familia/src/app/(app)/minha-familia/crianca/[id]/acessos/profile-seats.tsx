@@ -37,7 +37,7 @@ const TOOL_NAMES = { studio: 'Estúdio', pinta: 'Pinta', pensa: 'Pensa', molda: 
 function resourceName(resource: ResourceRef, source: FamilyProfileSourceView) {
   if (resource.kind === 'free_tool') return TOOL_NAMES[resource.tool]
   if (resource.kind === 'journey')
-    return resource.audience === 'kids' ? 'Jornada da criança' : 'Jornada do adulto'
+    return resource.audience === 'kids' ? 'Trilhas da criança' : 'Trilhas do adulto'
   if (resource.kind === 'course')
     return (
       source.courseTitles?.find((course) => course.courseId === resource.courseId)?.title ??

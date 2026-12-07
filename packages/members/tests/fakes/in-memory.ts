@@ -1,10 +1,12 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
 import { isPaidCodePlanEntitlement } from '@sistemazero/core/family-tier'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import { type AvatarConfig, defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import type { CertificateRecord } from '../../src/domain/certificate/certificate'
 import { artSlotFillers, lessonArtSlotBlocks } from '../../src/domain/course/art-slot-course'
@@ -27,8 +29,6 @@ import {
   CourseConflictError,
   CourseModalityLockedError,
   DuplicateSlugError,
-  JourneySlotConflictError,
-  NoShowcaseBlockError,
 } from '../../src/domain/course/course.errors'
 import {
   type CourseDistributionChoice,
@@ -83,13 +83,20 @@ import {
   showcaseBadgeSlugs,
   streakBadgeSlugs,
   studioMasteryBadgeSlugs,
+  trackBadgeSlugs,
+  wentBeyondBadgeSlugs,
 } from '../../src/domain/gamification/gamification'
 import {
   courseTier,
   emptyQualifyingByTier,
   type QualifyingByTier,
 } from '../../src/domain/gamification/levels'
-import { type MissionGoalType, weeklyPeriodKey } from '../../src/domain/gamification/missions'
+import {
+  type MissionGoalType,
+  monthBoundsUtc,
+  monthlyPeriodKey,
+  weeklyPeriodKey,
+} from '../../src/domain/gamification/missions'
 import { studioUnlockRevision } from '../../src/domain/gamification/studio-unlock-revision'
 import { captureLearningStorageWindow } from '../../src/domain/learning/learning-storage-window'
 import type { LessonFactKind } from '../../src/domain/learning/legacy-lesson-fact-kind'
@@ -141,6 +148,7 @@ import {
   type SpendCoinsInput,
   type SpendCoinsResult,
   type XpEventInput,
+  type XpSourceType,
 } from '../../src/domain/ports/gamification-repository.port'
 import type { LearningOwner } from '../../src/domain/ports/learning-repository.port'
 import type { ParentReportRepository } from '../../src/domain/ports/parent-report-repository.port'
@@ -609,22 +617,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
   }
 
-  async hasPublishedFoundationCourse(
-    audience: CourseAudience,
-    level: CourseLevel,
-    track: CourseTrack,
-  ): Promise<boolean> {
-    return this.courses.some(
-      (c) =>
-        c.status === 'published' &&
-        c.audience === audience &&
-        c.level === level &&
-        c.track === track &&
-        c.careerSlot === 1 &&
-        c.modality === 'recorded',
-    )
-  }
-
   async findOutline(
     courseId: string,
     opts?: { publishedOnly?: boolean },
@@ -758,33 +750,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     return !this.blocks.some((b) => b.lessonId === lessonId && b.kind === 'coming_soon')
   }
 
-  private assertShowcaseRemains(
-    courseId: string,
-    exclude: { blockId?: string; lessonId?: string; moduleId?: string },
-  ): void {
-    const course = this.courses.find((c) => c.id === courseId)
-    if (course?.status !== 'published' || course.audience !== 'kids' || course.careerSlot === null)
-      return
-    const published = this.lessons.filter((l) => l.courseId === courseId && l.isPublished)
-    const candidates = this.blocks.filter(
-      (b) =>
-        b.content.kind === 'studio' &&
-        b.content.showcase?.enabled &&
-        this.lessonContentAvailable(b.lessonId) &&
-        published.some((l) => l.id === b.lessonId),
-    )
-    if (
-      candidates.length &&
-      !candidates.some(
-        (b) =>
-          b.id !== exclude.blockId &&
-          b.lessonId !== exclude.lessonId &&
-          published.find((l) => l.id === b.lessonId)?.moduleId !== exclude.moduleId,
-      )
-    )
-      throw new NoShowcaseBlockError()
-  }
-
   async listCoursesAdmin(
     filter: ListCoursesAdminFilter,
   ): Promise<{ items: Course[]; total: number }> {
@@ -799,22 +764,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     if (filter.learner) all = all.filter((c) => courseLearnerOf(c.learner) === filter.learner)
     all.sort((a, b) => a.title.localeCompare(b.title))
     return { items: all.slice(filter.offset, filter.offset + filter.limit), total: all.length }
-  }
-
-  async listCourseIdsWithShowcaseBlock(courseIds: string[]): Promise<string[]> {
-    const wanted = new Set(courseIds)
-    const found = new Set<string>()
-    for (const block of this.blocks) {
-      if (block.content.kind !== 'studio' || block.content.showcase?.enabled !== true) continue
-      const lesson = this.lessons.find((l) => l.id === block.lessonId)
-      if (
-        lesson?.isPublished &&
-        wanted.has(lesson.courseId) &&
-        this.lessonContentAvailable(lesson.id)
-      )
-        found.add(lesson.courseId)
-    }
-    return [...found]
   }
 
   async listPublishedLessonTitlesWithChildOnlyBlocks(courseId: string): Promise<string[]> {
@@ -852,7 +801,9 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       throw new CourseConflictError()
     }
     if (this.courses.some((c) => c.slug === overrides.slug)) throw new DuplicateSlugError()
-    const metadata: Record<string, unknown> = { ...(src.metadata ?? {}), clonedFrom: src.slug }
+    // Mirror do Drizzle (lote FC1): o clone não leva o planejamento do seed da Jornada.
+    const { creatorSeed: _creatorSeed, ...sourceMetadata } = src.metadata ?? {}
+    const metadata: Record<string, unknown> = { ...sourceMetadata, clonedFrom: src.slug }
     const now = new Date()
     const clone: Course = {
       ...src,
@@ -864,8 +815,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       audience: overrides.audience,
       modality: overrides.modality,
       learner: overrides.learner,
-      careerSlot: null,
-      journeyRole: 'reward',
       metadata,
       createdAt: now,
       updatedAt: now,
@@ -902,18 +851,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
 
   async createCourse(fields: CourseFields): Promise<Course> {
     if (this.courses.some((c) => c.slug === fields.slug)) throw new DuplicateSlugError()
-    if (
-      fields.careerSlot != null &&
-      this.courses.some(
-        (course) =>
-          course.audience === fields.audience &&
-          course.level === fields.level &&
-          course.track === fields.track &&
-          course.careerSlot === fields.careerSlot,
-      )
-    ) {
-      throw new JourneySlotConflictError()
-    }
     const now = new Date()
     // Mirror do SQL: `salesPageUrl` vira a chave do metadata (jsonb), não coluna;
     // `audience` ausente cai no default da coluna (`adult`).
@@ -928,8 +865,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       workloadHours,
       level,
       track,
-      careerSlot,
-      journeyRole,
       modality,
       learner,
       distribution,
@@ -957,8 +892,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       workloadHours: workloadHours ?? 1,
       level: level ?? 'iniciante',
       track: track ?? '2d',
-      careerSlot: careerSlot ?? null,
-      journeyRole: journeyRole ?? (careerSlot == null ? 'reward' : 'positioned'),
       modality: modality ?? 'recorded',
       learner: learner ?? 'child',
       metadata: Object.keys(metadata).length > 0 ? metadata : null,
@@ -980,19 +913,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     // Mirror do SQL: trocar a modalidade só sem turma das oficinas.
     if (this.courses[idx]?.modality !== course.modality && this.liveCohortCourseIds.has(course.id))
       throw new CourseModalityLockedError()
-    if (
-      course.careerSlot != null &&
-      this.courses.some(
-        (other) =>
-          other.id !== course.id &&
-          other.audience === course.audience &&
-          other.level === course.level &&
-          other.track === course.track &&
-          other.careerSlot === course.careerSlot,
-      )
-    ) {
-      throw new JourneySlotConflictError()
-    }
     this.courses[idx] = {
       ...course,
       ...(distribution ? distributionFromChoice(distribution) : {}),
@@ -1046,7 +966,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const courseId = this.modules.find((m) => m.id === id)?.courseId
     if (!courseId) return false
     return this.withStudioAuthoringLock(courseId, async () => {
-      this.assertShowcaseRemains(courseId, { moduleId: id })
       const lessonIds = new Set(this.lessons.filter((l) => l.moduleId === id).map((l) => l.id))
       await this.claimStudioChains(
         courseId,
@@ -1096,7 +1015,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
   async updateLesson(id: string, fields: LessonFields): Promise<Lesson | null> {
     const l = this.lessons.find((x) => x.id === id)
     if (!l) return null
-    if (!fields.isPublished) this.assertShowcaseRemains(l.courseId, { lessonId: id })
     if (
       this.lessons.some((x) => x.id !== id && x.courseId === l.courseId && x.slug === fields.slug)
     ) {
@@ -1113,7 +1031,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const courseId = this.lessons.find((l) => l.id === id)?.courseId
     if (!courseId) return false
     return this.withStudioAuthoringLock(courseId, async () => {
-      this.assertShowcaseRemains(courseId, { lessonId: id })
       await this.claimStudioChains(
         courseId,
         [],
@@ -1148,8 +1065,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     content: LessonBlockContent,
   ): Promise<LessonBlock> {
     assertNoLegacyStudioExamples(content)
-    const courseId = this.lessons.find((l) => l.id === lessonId)?.courseId
-    if (courseId && kind === 'coming_soon') this.assertShowcaseRemains(courseId, { lessonId })
     const sortOrder = this.blocks
       .filter((b) => b.lessonId === lessonId)
       .reduce((mx, b) => Math.max(mx, b.sortOrder + 1), 0)
@@ -1173,12 +1088,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const b = this.blocks.find((x) => x.id === id)
     if (!b) return null
     content = preserveStudioExamplesForLegacyWrite(content, b.content)
-    const courseId = this.lessons.find((l) => l.id === b.lessonId)?.courseId
-    if (courseId && !(content.kind === 'studio' && content.showcase?.enabled))
-      this.assertShowcaseRemains(
-        courseId,
-        kind === 'coming_soon' ? { lessonId: b.lessonId } : { blockId: id },
-      )
     const quizGateChanged = quizGateFingerprint(b.content) !== quizGateFingerprint(content)
     const sameQuestion =
       b.kind === kind && blockRevisionFingerprint(b.content) === blockRevisionFingerprint(content)
@@ -1190,9 +1099,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
   }
 
   async deleteBlock(id: string): Promise<boolean> {
-    const block = this.blocks.find((b) => b.id === id)
-    const courseId = this.lessons.find((l) => l.id === block?.lessonId)?.courseId
-    if (courseId) this.assertShowcaseRemains(courseId, { blockId: id })
     const exists = this.blocks.some((b) => b.id === id)
     this.blocks = this.blocks.filter((b) => b.id !== id)
     return exists
@@ -2618,7 +2524,28 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     audience: CourseAudience
     weekKey: string
     tier: string
+    band: AgeBand | null
   }[] = []
+  /**
+   * Trilhas por faixa (G1): a faixa do retrato de cada perfil (mirror de `learner_band_snapshots`).
+   * Sem entrada, o perfil é do Construtor (uma faixa em que o ranking aparece por padrão), para os
+   * testes de ranking e liga de antes das faixas seguirem valendo; o teste define a faixa quando ela
+   * importa.
+   */
+  readonly learnerBands = new Map<string, AgeBand | null>()
+  bandOf(userId: string): AgeBand | null {
+    return this.learnerBands.has(userId) ? (this.learnerBands.get(userId) ?? null) : 'construtor'
+  }
+  /**
+   * A faixa pela IDADE do retrato (`learner_band_snapshots.age_band`), que decide o padrão do
+   * ranking (07/12/2026). Sem entrada, a mesma da faixa efetiva (o retrato com origem `age`).
+   */
+  readonly learnerAgeBands = new Map<string, AgeBand | null>()
+  ageBandOf(userId: string): AgeBand | null {
+    return this.learnerAgeBands.has(userId)
+      ? (this.learnerAgeBands.get(userId) ?? null)
+      : this.bandOf(userId)
+  }
   readonly badges: {
     userId: string
     audience: CourseAudience
@@ -2643,13 +2570,18 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       avatar?: InMemoryAvatarRepository
       room?: InMemoryRoomRepository
       /** As chaves dos pais (lote 12): o perfil Kids com `ranking: false` sai do ranking. */
-      parentControls?: { readonly rows: ReadonlyMap<string, { readonly ranking: boolean }> }
+      parentControls?: {
+        readonly rows: ReadonlyMap<string, { readonly ranking: boolean | null }>
+      }
     },
   ) {}
 
-  /** Mirror de `shownInRanking` (SQL): só no Kids, e sem linha o perfil aparece. */
+  /** Mirror de `shownInRanking` (SQL): só no Kids; sem linha, vale o padrão pela idade. */
   private hiddenFromRanking(userId: string, audience: CourseAudience): boolean {
-    return audience === 'kids' && this.sources?.parentControls?.rows.get(userId)?.ranking === false
+    return (
+      audience === 'kids' &&
+      !parentRankingShown(this.sources?.parentControls?.rows.get(userId), this.ageBandOf(userId))
+    )
   }
 
   private profileKey(userId: string, audience: CourseAudience): string {
@@ -2731,7 +2663,6 @@ export class InMemoryGamificationRepository implements GamificationRepository {
         audience: input.audience,
         sourceLevel: marcoCourse?.level ?? null,
         sourceTrack: marcoCourse?.track ?? null,
-        sourceCareerSlot: marcoCourse?.careerSlot ?? null,
         createdAt: input.now,
       })
       newEvents.push(e)
@@ -2852,6 +2783,13 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       for (const slug of liveCourseBadgeSlugs(countByType('live_course_complete'))) {
         badgeCandidates.add(slug)
       }
+    }
+    if (newEvents.some((e) => e.sourceType === 'track_complete')) {
+      for (const slug of trackBadgeSlugs(countByType('track_complete'))) badgeCandidates.add(slug)
+    }
+    if (newEvents.some((e) => e.sourceType === 'challenge_bonus')) {
+      for (const slug of wentBeyondBadgeSlugs(countByType('challenge_bonus')))
+        badgeCandidates.add(slug)
     }
 
     const key = this.profileKey(input.userId, input.audience)
@@ -3221,8 +3159,8 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       const course = this.sources?.courses.courses.find((candidate) => candidate.id === courseId)
       const level = showcased.sourceLevel ?? complete.sourceLevel ?? course?.level
       const track = showcased.sourceTrack ?? complete.sourceTrack ?? course?.track ?? '2d'
-      const careerSlot =
-        showcased.sourceCareerSlot ?? complete.sourceCareerSlot ?? course?.careerSlot
+      // Lote FC1: o domínio do curso não tem mais a posição; só os marcos antigos a carregam.
+      const careerSlot = showcased.sourceCareerSlot ?? complete.sourceCareerSlot
       const tier = level && level !== 'lenda' ? courseTier(level, track) : null
       if (tier && careerSlot != null && !qualified[tier].includes(careerSlot)) {
         qualified[tier].push(careerSlot)
@@ -3303,18 +3241,6 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     )
   }
 
-  async listQualifyingJourneySlotsForProfiles(
-    profileIds: string[],
-    audience: CourseAudience,
-  ): Promise<Map<string, QualifyingByTier>> {
-    const map = new Map<string, QualifyingByTier>()
-    for (const id of new Set(profileIds)) {
-      const q = await this.listQualifyingJourneySlots(id, audience)
-      if (Object.values(q).some((slots) => slots.length > 0)) map.set(id, q)
-    }
-    return map
-  }
-
   /**
    * Mirror do SQL (PR3b): coorte = PERFIS (linhas de gamification_profiles,
    * não-equipe) da audiência cuja CONTA (account_id) tem matrícula na audiência.
@@ -3333,22 +3259,22 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       }
     }
     if (!accountsWithEntitlement.has(accountId)) return null
+    // Mirror do G1: a posição do ranking do mês, dentro da faixa do perfil.
+    const page = await this.monthlyBandRanking(userId, audience, now)
+    const entry = page.entries[0]
+    return entry ? { position: entry.position, totalStudents: page.totalParticipants } : null
+  }
 
-    const cohortXp: number[] = []
-    for (const [key, rec] of this.profiles) {
-      if (key !== this.profileKey(rec.userId, audience)) continue // só da audiência
-      if (this.privilegedUsers.has(rec.userId)) continue // equipe fora
-      const acc = this.accountIds.get(key)
-      if (!acc || !accountsWithEntitlement.has(acc)) continue
-      if (rec.xp <= 0) continue
-      if (this.hiddenFromRanking(rec.userId, audience)) continue
-      cohortXp.push(rec.xp)
-    }
-    if (this.hiddenFromRanking(userId, audience)) return null
-    const myXp = this.profiles.get(this.profileKey(userId, audience))?.xp ?? 0
-    if (myXp <= 0) return null
-    const ahead = cohortXp.filter((xp) => xp > myXp).length
-    return { position: ahead + 1, totalStudents: cohortXp.length }
+  private monthlyBandRanking(userId: string, audience: CourseAudience, now: Date) {
+    return this.listRanking({
+      audience,
+      now,
+      limit: 1,
+      offset: 0,
+      userIds: [userId],
+      period: monthBoundsUtc(monthlyPeriodKey(localDateSaoPaulo(now))),
+      ...(audience === 'kids' ? { band: this.bandOf(userId) } : {}),
+    })
   }
 
   async listRanking(input: ListGamificationRankingInput): Promise<GamificationRankingPage> {
@@ -3375,10 +3301,25 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       if (key !== this.profileKey(profile.userId, input.audience)) continue
       if (this.privilegedUsers.has(profile.userId) || profile.xp <= 0) continue
       if (this.hiddenFromRanking(profile.userId, input.audience)) continue
+      // Mirror do filtro da faixa (G1): só a faixa pedida.
+      if (input.band !== undefined && this.bandOf(profile.userId) !== input.band) continue
       const accountId = this.accountIds.get(key)
       if (!accountId || !accountsWithEntitlement.has(accountId)) continue
-      const snapshotXp =
-        snapshotEventCount !== null
+      const period = input.period
+      // Mirror do ranking do mês (G1): o XP do período no ledger, só o que a fotografia via.
+      const snapshotXp = period
+        ? this.events.reduce(
+            (total, event, index) =>
+              (snapshotEventCount === null || index < snapshotEventCount) &&
+              event.userId === profile.userId &&
+              event.audience === input.audience &&
+              event.createdAt >= period.from &&
+              event.createdAt < period.to
+                ? total + event.amount
+                : total,
+            0,
+          )
+        : snapshotEventCount !== null
           ? profile.xp -
             this.events.reduce(
               (total, event, index) =>
@@ -3453,24 +3394,10 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       }
     }
     if (!accountsWithEntitlement.has(accountId)) return new Map()
-
-    const cohortXp: number[] = []
-    const xpByUser = new Map<string, number>()
-    for (const [key, rec] of this.profiles) {
-      if (key !== this.profileKey(rec.userId, audience)) continue
-      if (this.privilegedUsers.has(rec.userId)) continue
-      const acc = this.accountIds.get(key)
-      if (!acc || !accountsWithEntitlement.has(acc)) continue
-      if (rec.xp <= 0) continue
-      if (this.hiddenFromRanking(rec.userId, audience)) continue
-      cohortXp.push(rec.xp)
-      xpByUser.set(rec.userId, rec.xp)
-    }
     const out = new Map<string, number>()
     for (const profileId of profileIds) {
-      const myXp = xpByUser.get(profileId)
-      if (myXp === undefined || myXp <= 0) continue
-      out.set(profileId, cohortXp.filter((xp) => xp > myXp).length + 1)
+      const entry = (await this.monthlyBandRanking(profileId, audience, now)).entries[0]
+      if (entry) out.set(profileId, entry.position)
     }
     return out
   }
@@ -3492,7 +3419,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
   async countEventsInPeriod(
     userId: string,
     audience: CourseAudience,
-    sourceTypes: MissionGoalType[],
+    sourceTypes: XpSourceType[],
     from: Date,
     to: Date,
   ): Promise<number> {
@@ -3700,7 +3627,26 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     const m = this.leagueMemberships.find(
       (x) => x.userId === userId && x.audience === audience && x.weekKey === weekKey,
     )
-    return m ? { weekKey: m.weekKey, tier: m.tier } : null
+    return m ? { weekKey: m.weekKey, tier: m.tier, band: m.band } : null
+  }
+
+  async leagueTiersOf(
+    userIds: readonly string[],
+    audience: CourseAudience,
+    weekKey: string,
+  ): Promise<Map<string, string>> {
+    const ids = new Set(userIds)
+    return new Map(
+      this.leagueMemberships
+        .filter(
+          (m) =>
+            ids.has(m.userId) &&
+            m.audience === audience &&
+            m.weekKey === weekKey &&
+            !this.hiddenFromRanking(m.userId, audience),
+        )
+        .map((m) => [m.userId, m.tier]),
+    )
   }
 
   async getMostRecentLeagueMembership(
@@ -3712,7 +3658,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       .filter((x) => x.userId === userId && x.audience === audience && x.weekKey < beforeWeekKey)
       .sort((a, b) => (a.weekKey < b.weekKey ? 1 : -1)) // mais recente primeiro
     const m = prior[0]
-    return m ? { weekKey: m.weekKey, tier: m.tier } : null
+    return m ? { weekKey: m.weekKey, tier: m.tier, band: m.band } : null
   }
 
   async createLeagueMembership(
@@ -3722,12 +3668,13 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     weekKey: string,
     tier: string,
     _now: Date,
+    band: AgeBand | null = null,
   ): Promise<void> {
     const dup = this.leagueMemberships.some(
       (x) => x.userId === userId && x.audience === audience && x.weekKey === weekKey,
     )
     if (dup) return
-    this.leagueMemberships.push({ userId, accountId, audience, weekKey, tier })
+    this.leagueMemberships.push({ userId, accountId, audience, weekKey, tier, band })
   }
 
   async listLeagueCohort(
@@ -3735,6 +3682,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    band?: AgeBand | null,
   ): Promise<string[]> {
     return this.leagueMemberships
       .filter(
@@ -3742,6 +3690,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
           x.audience === audience &&
           x.weekKey === weekKey &&
           x.tier === tier &&
+          (band === undefined || x.band === band) &&
           this.accountHasActiveAudienceAccess(x.accountId, audience, now) &&
           // Mirror do SQL: a chave dos pais só vale na semana corrente.
           (weekKey !== weeklyPeriodKey(localDateSaoPaulo(now)) ||

@@ -16,7 +16,7 @@ import { Chip, EmptyCard, ErrorCard, PageHead, Tip } from '../escola-ui'
 /**
  * P3 Atividades: o catálogo da Biblioteca Escolar com o guia de cada atividade, só quando a escola
  * contratou a biblioteca para as turmas de quem lê (a turma sem biblioteca atribui só as aulas da
- * Jornada). O serviço das escolas confere de novo a turma coberta ao atribuir.
+ * Trilhas). O serviço das escolas confere de novo a turma coberta ao atribuir.
  */
 export interface AtividadesData {
   /** `null` quando a biblioteca não carregou. */
@@ -54,10 +54,10 @@ export function AtividadesView({ data }: { data: AtividadesData }) {
         </div>
         <EmptyCard
           title="A Biblioteca Escolar não foi contratada para as suas turmas"
-          text="Turma sem biblioteca atribui só as aulas da Jornada. Para contratar, a gestão fala com a equipe do Sistema Zero."
+          text="Turma sem biblioteca atribui só as aulas dos cursos das Trilhas. Para contratar, a gestão fala com a equipe do Sistema Zero."
           action={
-            <a className="escola-btn" href="/jornada">
-              Ir para a Jornada
+            <a className="escola-btn" href="/trilhas">
+              Ir para as Trilhas
             </a>
           }
         />
@@ -103,10 +103,10 @@ export function AtividadesView({ data }: { data: AtividadesData }) {
       {!data.library.library || data.library.activities.length === 0 ? (
         <EmptyCard
           title="A Biblioteca Escolar ainda não tem atividades publicadas"
-          text="As atividades aparecem aqui assim que a equipe do Sistema Zero publicar. Enquanto isso, atribua as aulas da Jornada."
+          text="As atividades aparecem aqui assim que a equipe do Sistema Zero publicar. Enquanto isso, atribua as aulas dos cursos das Trilhas."
           action={
-            <a className="escola-btn" href="/jornada">
-              Ir para a Jornada
+            <a className="escola-btn" href="/trilhas">
+              Ir para as Trilhas
             </a>
           }
         />
@@ -187,7 +187,7 @@ export function AtividadesView({ data }: { data: AtividadesData }) {
               </section>
             ) : null}
             <Tip>
-              {`A escola contratou a Biblioteca Escolar para ${joinNames(covered.map((name) => `o ${name}`))}. Turma sem biblioteca atribui só as aulas da Jornada.`}
+              {`A escola contratou a Biblioteca Escolar para ${joinNames(covered.map((name) => `o ${name}`))}. Turma sem biblioteca atribui só as aulas dos cursos das Trilhas.`}
             </Tip>
           </div>
         </div>

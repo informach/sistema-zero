@@ -120,6 +120,11 @@ describe('Revisão do D2: o pedido do jogo do mural na página', () => {
         },
         STUDIO_UNRELEASED_EXTENSION_REFUSAL,
       ],
+      // Proteção do menor: o jogo com a voz gravada de outra criança, com a frase neutra de quem vê.
+      [
+        { status: 409, body: { error: { code: 'SCHOOL_WALL_RECORDED_VOICE', message: 'x' } } },
+        'Este jogo não pode ser aberto aqui.',
+      ],
       [{ status: 409, body: { error: { code: 'SCHOOL_WALL_SOURCE_CHANGED' } } }, null],
       [{ status: 504, body: { error: { code: 'SCHOOL_WALL_RUNTIME_UNAVAILABLE' } } }, null],
       [{ status: 503, body: null }, null],

@@ -2073,6 +2073,69 @@
       "when": 1796660128064,
       "tag": "0295_learner_removal_peer_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 296,
+      "version": "7",
+      "when": 1796668403177,
+      "tag": "0296_learner_band_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 297,
+      "version": "7",
+      "when": 1796668441437,
+      "tag": "0297_band_authoring",
+      "breakpoints": true
+    },
+    {
+      "idx": 298,
+      "version": "7",
+      "when": 1796668448480,
+      "tag": "0298_band_tracks",
+      "breakpoints": true
+    },
+    {
+      "idx": 299,
+      "version": "7",
+      "when": 1796668457788,
+      "tag": "0299_band_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 300,
+      "version": "7",
+      "when": 1796668465637,
+      "tag": "0300_legacy_journey_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 301,
+      "version": "7",
+      "when": 1796668473013,
+      "tag": "0301_band_ranking",
+      "breakpoints": true
+    },
+    {
+      "idx": 302,
+      "version": "7",
+      "when": 1796668480260,
+      "tag": "0302_track_rewards",
+      "breakpoints": true
+    },
+    {
+      "idx": 303,
+      "version": "7",
+      "when": 1796668487805,
+      "tag": "0303_parent_recorded_voices",
+      "breakpoints": true
+    },
+    {
+      "idx": 304,
+      "version": "7",
+      "when": 1796674891414,
+      "tag": "0304_learner_age_band",
+      "breakpoints": true
     }
   ]
 }

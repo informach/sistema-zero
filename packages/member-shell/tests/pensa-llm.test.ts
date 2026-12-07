@@ -1,10 +1,6 @@
 import { describe, expect, mock, spyOn, test } from 'bun:test'
-import {
-  analyzeKidsJourneyReadiness,
-  initialKidsJourneyPolicy,
-  KIDS_CREATOR_CAPABILITIES,
-} from '@sistemazero/core/journey'
 import { z } from 'zod'
+import { staffToolsFixture } from './fixtures/learner-tools'
 import {
   aiAttempt,
   aiFailure,
@@ -23,20 +19,8 @@ const { completePensaJson, pensaLlmAvailable, PensaLlmError } = await import(
   '../src/server/pensa-llm'
 )
 const { answerStudioZappy } = await import('../src/server/zappy-ai')
-const { kidsStudioTier } = await import('../src/server/studio-unlocks')
-const policy = initialKidsJourneyPolicy()
-const staffTier = kidsStudioTier(
-  {
-    audience: 'kids',
-    kind: 'staff-preview',
-    policyVersion: 1,
-    mode: policy.mode,
-    tierAccess: policy.tierAccess,
-    capabilities: KIDS_CREATOR_CAPABILITIES,
-    readiness: analyzeKidsJourneyReadiness({ policy, catalog: [] }),
-  },
-  [],
-)
+const { studioTierFromTools } = await import('../src/server/studio-unlocks')
+const staffTier = studioTierFromTools(staffToolsFixture(), [])
 
 const okOptions = {
   system: 'system',

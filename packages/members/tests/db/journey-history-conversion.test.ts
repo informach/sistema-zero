@@ -6,7 +6,6 @@ import {
   curriculumCourseIds,
   translateCreatorCurriculum,
 } from '../../src/domain/journey-unification/curriculum-translation'
-import { publishCreatorJourneyCurriculum } from '../../src/infrastructure/persistence/drizzle/creator-journey-curriculum-store'
 import { DrizzleJourneyHistoryConversionRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-conversion.repository'
 import {
   courseEquivalences,
@@ -179,12 +178,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
     )
     await sql`insert into members.adult_journey_policy (id, version, policy, updated_at)
       values ('adult', 1, ${JSON.stringify({ ...EMPTY_ADULT_JOURNEY_POLICY, curriculum: copiesCurriculum })}::jsonb, now())`
-    const publish = (curriculum: typeof canonicalCurriculum) =>
-      database.connection.db.transaction((tx) =>
-        publishCreatorJourneyCurriculum(tx, { curriculum, kidsPolicyVersion: 1, now }),
-      )
-    // Antes da conversão, sem tradução para todas as cópias, a Jornada adulta não muda.
-    expect((await publish(canonicalCurriculum)).adult.outcome).toBe('pending_equivalence')
+    // A revisão da fonte única (a publicação da Jornada saiu no lote FK; aqui, a carga inicial).
+    const canonicalJson = JSON.stringify(canonicalCurriculum)
+    await sql`insert into members.creator_journey_curriculum_revisions
+        (version, previous_version, curriculum, curriculum_hash, kids_policy_version, source, created_at)
+      values (1, null, ${canonicalJson}::jsonb,
+        encode(sha256(convert_to(${canonicalJson}::jsonb::text, 'UTF8')), 'hex'), 1, 'backfill', now())`
     const adultCurriculum = async () => {
       const [row] = await sql<{ policy: { curriculum: unknown } }[]>`
         select policy from members.adult_journey_policy where id = 'adult'`
@@ -291,15 +290,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
       ].sort(),
     )
 
-    // A publicação seguinte leva o currículo à Jornada adulta como está, sem tradução.
-    const renamed = {
-      ...canonicalCurriculum,
-      stages: canonicalCurriculum.stages.map((stage, index) =>
-        index === 0 ? { ...stage, title: 'Primeira fase' } : stage,
-      ),
-    }
-    expect((await publish(renamed)).adult.outcome).toBe('synced')
-    expect(plain(await adultCurriculum())).toEqual(plain(renamed))
+    expect(plain(await adultCurriculum())).toEqual(plain(canonicalCurriculum))
 
     // Repetir não duplica: nada mais a converter. A execução no mesmo instante é recusada.
     const sameInstant = await repository
@@ -323,7 +314,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
     expect((await repository.revert({ runId: again.runId!, at: later })).curriculum).toBe(
       'unchanged',
     )
-    expect(plain(await adultCurriculum())).toEqual(plain(renamed))
+    expect(plain(await adultCurriculum())).toEqual(plain(canonicalCurriculum))
     const reverted = await repository.revert({ runId: applied.runId!, at: later })
     expect(reverted.counts.lesson_completions).toMatchObject({ reverted: 1 })
     // Sem tradução possível para todas as cópias, a Jornada adulta volta ao currículo de antes.

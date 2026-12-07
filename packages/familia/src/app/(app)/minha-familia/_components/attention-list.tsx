@@ -8,7 +8,8 @@ import { childHref } from '../parent-routes'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from './parent-ui'
 
 export interface AttentionItem {
-  profile: ProfileView
+  /** Só o id e o nome: serve aos dois formatos (o antigo e a guarda nova). */
+  profile: Pick<ProfileView, 'id' | 'name'>
   kind: 'none' | 'expiring' | 'expired'
   title: string
   text: string

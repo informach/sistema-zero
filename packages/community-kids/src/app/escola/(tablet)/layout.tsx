@@ -7,6 +7,7 @@ import { SchoolTabletFrame } from '@/components/escola/school-tablet-frame'
 import { SchoolTabletWatch } from '@/components/escola/school-tablet-watch'
 import {
   readSchoolActivities,
+  readSchoolClassRanking,
   readSchoolDevice,
   readSchoolNickname,
   readSchoolSession,
@@ -23,10 +24,12 @@ export const metadata: Metadata = { title: 'Tablet da escola · Sistema Zero Kid
 export default async function SchoolTabletLayout({ children }: { children: ReactNode }) {
   const session = await readSchoolSession()
   if (!session) redirect('/escola/entrar')
-  const [device, activities, nickname] = await Promise.all([
+  const [device, activities, nickname, ranking] = await Promise.all([
     readSchoolDevice(),
     readSchoolActivities(),
     readSchoolNickname(session.sessionId),
+    // Trilhas por faixa (U3): o Ranking da turma aparece no menu só ligado e com o aluno nele.
+    readSchoolClassRanking(),
   ])
   const name = nickname ?? 'você'
   return (
@@ -40,6 +43,7 @@ export default async function SchoolTabletLayout({ children }: { children: React
         nickname={name}
         className={activities?.[0]?.className ?? null}
         institutionName={device && device !== 'unavailable' ? device.institutionName : null}
+        rankingShown={ranking?.enabled === true}
         counts={{
           activities: activities?.length ?? 0,
           unread: (activities ?? []).reduce((sum, activity) => sum + activity.unreadMessages, 0),

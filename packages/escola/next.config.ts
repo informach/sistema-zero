@@ -20,7 +20,7 @@ const pythonFrameOrigins = studioPythonCspOrigins(process.env.STUDIO_PYTHON_FRAM
 
 /**
  * CSP do app Escola. Na A1 era curta (tudo da própria origem). Desde a A4 a professora faz a aula
- * no Escola (a Jornada do professor e as trilhas da formação), com as MESMAS peças de aula do
+ * no Escola (os cursos das trilhas e os da formação), com as MESMAS peças de aula do
  * Família: vídeo do YouTube (nocookie) e do Vimeo, áudio e imagens da autoria, o bloco interativo
  * em `iframe srcdoc` (que herda esta CSP) e o Estúdio, o Pinta e o Molda embutidos. Por isso a régua
  * é a da aula do Família (`familia/next.config.ts`, a `csp`), com os mesmos motivos:
@@ -104,6 +104,14 @@ const nextConfig: NextConfig = {
     '@sistemazero/pensa',
     'three',
   ],
+  // Trilhas por faixa (U3): a Jornada do Criador saiu; os endereços antigos levam às Trilhas (os
+  // cursos e as aulas com o mesmo slug e o mesmo id). 308: o link salvo segue valendo.
+  async redirects() {
+    return [
+      { source: '/jornada', destination: '/trilhas', permanent: true },
+      { source: '/jornada/:path*', destination: '/trilhas/:path*', permanent: true },
+    ]
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

@@ -1,16 +1,21 @@
 'use client'
 
+import { type AgeBandsCatalog, bandNamesFrom } from '@sistemazero/core/band-authoring'
 import {
+  allowedSchoolClassAgeBands,
   INSTITUTION_GRADE_LABELS,
   INSTITUTION_GRADES,
   type InstitutionGrade,
-  isHighSchoolGrade,
+  isAllowedSchoolClassAgeBand,
   SCHOOL_CLASS_MAX_STUDENTS,
   SCHOOL_CLASS_SHIFT_LABELS,
   SCHOOL_CLASS_SHIFTS,
   SCHOOL_ZAPPY_RULE_LABELS,
   SCHOOL_ZAPPY_RULES,
+  type SchoolClassAgeBand,
   type SchoolClassView,
+  schoolClassChoosesZappy,
+  suggestedSchoolClassAgeBand,
 } from '@sistemazero/core/institutions'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -103,10 +108,14 @@ export function CreateYearForm({ defaultLabel }: { defaultLabel: string }) {
 export function CreateClassForm({
   schoolYearId,
   teachers,
+  bandCatalog = null,
 }: {
   schoolYearId: string
   teachers: TeacherOption[] | null
+  /** As faixas como a autoria editou (`null`: os padrões do core). */
+  bandCatalog?: AgeBandsCatalog | null
 }) {
+  const names = bandNamesFrom(bandCatalog)
   const router = useRouter()
   const [name, setName] = useState('')
   const [grade, setGrade] = useState<InstitutionGrade>('ef5')
@@ -114,6 +123,17 @@ export function CreateClassForm({
   const [teacher, setTeacher] = useState('')
   const [capacity, setCapacity] = useState(String(SCHOOL_CLASS_MAX_STUDENTS))
   const [zappyRule, setZappyRule] = useState('em_aula')
+  // Trilhas por faixa (U3, prancha Esc-CriarTurma): a faixa segue a sugestão do ano escolar até
+  // quem cria escolher outra. Só aparecem as faixas que cabem no ano (até uma acima da sugerida,
+  // decisão de 07/12/2026); ao trocar o ano, a escolhida que não cabe mais volta para a sugerida.
+  const [chosenBand, setChosenBand] = useState<SchoolClassAgeBand | null>(null)
+  const suggested = suggestedSchoolClassAgeBand(grade)
+  const band = chosenBand ?? suggested
+  function chooseGrade(next: InstitutionGrade) {
+    setGrade(next)
+    if (chosenBand !== null && !isAllowedSchoolClassAgeBand(next, chosenBand)) setChosenBand(null)
+  }
+  const [rankingEnabled, setRankingEnabled] = useState(false)
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<Message>(null)
 
@@ -132,7 +152,9 @@ export function CreateClassForm({
         grade,
         shift,
         capacity: max,
-        ...(isHighSchoolGrade(grade) ? { zappyRule } : {}),
+        ageBand: band,
+        rankingEnabled,
+        ...(schoolClassChoosesZappy(band) ? { zappyRule } : {}),
       },
     })
     if (!created.ok || !created.body?.class?.id) {
@@ -159,6 +181,7 @@ export function CreateClassForm({
     setLoading(false)
     setMessage({ tone: 'ok', text: `Turma ${name.trim()} criada.` })
     setName('')
+    setChosenBand(null)
     router.refresh()
   }
 
@@ -182,7 +205,7 @@ export function CreateClassForm({
             id="turma-ano"
             className="escola-input"
             value={grade}
-            onChange={(e) => setGrade(e.target.value as InstitutionGrade)}
+            onChange={(e) => chooseGrade(e.target.value as InstitutionGrade)}
           >
             {INSTITUTION_GRADES.map((g) => (
               <option key={g} value={g}>
@@ -238,7 +261,56 @@ export function CreateClassForm({
             onChange={(e) => setCapacity(e.target.value)}
           />
         </div>
-        {isHighSchoolGrade(grade) ? (
+        <fieldset className="escola-field">
+          <legend>Faixa da turma</legend>
+          <span className="escola-hint">
+            Decide as trilhas, os desafios e os recursos das ferramentas de todos os alunos da
+            turma, em casa e na escola.
+          </span>
+          <div className="escola-band-options">
+            {allowedSchoolClassAgeBands(grade).map((item) => (
+              <label key={item} className="escola-band-option" data-checked={item === band}>
+                <input
+                  type="radio"
+                  name="turma-faixa"
+                  value={item}
+                  checked={item === band}
+                  onChange={() => setChosenBand(item)}
+                />
+                <span>
+                  <strong>{names.label(item)}</strong>
+                  <span className="escola-xs">
+                    {names.ageLabel(item)}
+                    {item === suggested
+                      ? ` · sugerida para o ${INSTITUTION_GRADE_LABELS[grade]}`
+                      : ''}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+          <span className="escola-hint">
+            A sugestão segue a referência escolar de cada faixa: Faísca até o 1º ano, Explorador no
+            2º e 3º, Construtor no 4º e 5º, Inventor no 6º e 7º, Arquiteto no 8º e 9º e Visionário
+            no Ensino Médio. Dá para escolher a sugerida, qualquer faixa abaixo dela ou a logo
+            acima. Vale para cada aluno até o fim do ano letivo; quando a turma termina, a faixa do
+            aluno não volta para trás.
+          </span>
+        </fieldset>
+        <div className="escola-field">
+          <label className="escola-check">
+            <input
+              type="checkbox"
+              checked={rankingEnabled}
+              onChange={(e) => setRankingEnabled(e.target.checked)}
+            />
+            Mostrar o ranking da turma nos tablets
+          </label>
+          <span className="escola-hint">
+            Só com os alunos da turma, pelo XP do mês. Quem a família tirou do ranking não aparece.
+          </span>
+        </div>
+        {schoolClassChoosesZappy(band) ? (
           <div className="escola-field">
             <label htmlFor="turma-zappy">Conversa com o Zappy</label>
             <select
@@ -256,7 +328,7 @@ export function CreateClassForm({
           </div>
         ) : null}
         <div className="escola-tip" data-tone="action">
-          <p className="escola-sm">{zappyTip(grade)}</p>
+          <p className="escola-sm">{zappyTip(band, names)}</p>
         </div>
         <Alert message={message} />
         <button type="submit" className="escola-btn" data-tone="brand" disabled={loading}>

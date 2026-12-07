@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 import {
   CreatorJourneyCurriculumSchema,
   type CreatorMasteryApproval,
-  courseJourneyState,
   creatorJourneyCoursePlacements,
   creatorJourneyOpenCourseIds,
   evaluateCreatorMasteries,
@@ -237,18 +236,6 @@ describe('Creator curriculum progression', () => {
         completedCourseIds: [...completed, first.extras[0]!.courseId],
       }).capabilities,
     ).toContain('molda')
-  })
-
-  test('new curriculum completion sends a positioned legacy course to review without public posting', () => {
-    expect(
-      courseJourneyState({
-        curriculum: { role: 'base2d', level: 'noob' },
-        careerSlot: 1,
-        milestones: { completed: true, showcased: false },
-        progress: { completedLessons: 4, totalLessons: 5 },
-        continueLessonId: 'new-lesson',
-      }),
-    ).toBe('review')
   })
 
   test('schema rejects reuse of the base as a mission or a second Power', () => {

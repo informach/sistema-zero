@@ -1,27 +1,29 @@
 import 'server-only'
-import type { KidsCreatorCapability } from '@sistemazero/core/journey'
-import { aiChatAllowed, hasKidsCapability, kidsJourneyAccess } from '../lib/kids-journey-access'
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
+import { aiChatAllowed } from '../lib/ai-chat-controls'
+import { hasTool, learnerTools } from '../lib/learner-tools'
 import type { MembersClient } from './clients'
 
 export type KidsCapabilityDecision = 'allowed' | 'locked' | 'unavailable'
 
-/** Product ownership and contextual curriculum remain separate gates. Never infer rights from role/rank. */
+/**
+ * As ferramentas da faixa (`tools` do Members) decidem; a posse do produto e o currículo continuam
+ * portões à parte. Nunca deduz direito pelo papel ou pelo posto.
+ */
 export async function readKidsCapabilities(
   members: Pick<MembersClient, 'getGamification'>,
-  capabilities: readonly KidsCreatorCapability[],
+  capabilities: readonly CreatorCapability[],
 ): Promise<KidsCapabilityDecision> {
+  // Copiada antes de esperar o Members: quem chama não pode mudar a régua no meio da conferência.
   const required = [...capabilities]
   try {
     const result = await members.getGamification()
     if (result.status !== 200) return 'unavailable'
-    const journey = kidsJourneyAccess(result.body)
-    if (!journey) return 'unavailable'
-    // A conversa com IA desligada pelos pais ou pela regra da escola (E6) fecha o que pede `ai`,
-    // sem mexer na Jornada.
+    const tools = learnerTools(result.body)
+    if (!tools) return 'unavailable'
+    // A conversa com IA desligada pelos pais ou pela regra da escola (E6) fecha o que pede `ai`.
     if (required.includes('ai') && !aiChatAllowed(result.body)) return 'locked'
-    return required.every((capability) => hasKidsCapability(journey, capability))
-      ? 'allowed'
-      : 'locked'
+    return required.every((capability) => hasTool(tools, capability)) ? 'allowed' : 'locked'
   } catch {
     return 'unavailable'
   }

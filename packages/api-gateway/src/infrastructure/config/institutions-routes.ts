@@ -44,6 +44,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'members-internal-lesson-sets-list',
   'members-internal-lesson-set-get',
   'members-internal-lesson-evidence',
+  // Trilhas por faixa (G1): o ranking do mês dos alunos de uma turma (só leitura).
+  'members-internal-class-ranking',
   // E4: o conteúdo da atividade da escola (a revisão publicada) e as tentativas da biblioteca.
   'members-internal-school-content-resolve',
   'members-internal-school-content-attempts',
@@ -133,6 +135,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  * - A delegação de educador das oficinas da escola (oficinas E-2, 06/12/2026), no mesmo espaço:
  *   `…/school/educator-delegations*` (gestão e coordenação). A autoridade atual
  *   (`POST /institutions/internal/school-workshops/authority`) é só do consumidor HMAC `members`.
+ * - Trilhas por faixa (T3, 07/12/2026): `POST /institutions/internal/profile-class-bands` (a turma
+ *   vigente e a faixa da última turma terminada de cada perfil) é só do consumidor HMAC `members`.
  * - O aluno da escola, o bilhete, o tablet e o crachá (E5, 04/12/2026): no espaço, os bilhetes e os
  *   crachás da turma (`…/school/classes/:classId/tickets|badges`) e os tablets (`…/school/devices`,
  *   `…/devices/codes`, `…/devices/:deviceId/revoke`); as rotas do aluno no tablet
@@ -720,6 +724,14 @@ export function institutionsGateway(opts: {
         methods: ['PATCH'],
         pathPattern: `${espacoBase}/school/classes/:classId`,
       },
+      // Trilhas por faixa (U3): o ranking da turma nos tablets (também quem dá aula na turma; o
+      // serviço confere a turma da professora).
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-ranking-set',
+        methods: ['PUT'],
+        pathPattern: `${espacoBase}/school/classes/:classId/ranking`,
+      },
       {
         ...escritaDoEspaco,
         id: 'institutions-space-school-class-close',
@@ -1063,6 +1075,15 @@ export function institutionsGateway(opts: {
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/classes/:classId/students`,
       },
+      // Trilhas por faixa (G1b): o ranking do mês da turma, pela régua das telas de turma (a
+      // professora só nas turmas dela). Lê o XP no members depois da transação (o prazo dele).
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-ranking',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/ranking`,
+        timeoutMs: 15_000,
+      },
       // Revisão da A3: o que pede a atenção de quem dá aula (P1), só nas turmas da pessoa. Lê as
       // tentativas da biblioteca no members (uma leitura por atividade, juntas), como o resultado.
       {
@@ -1072,13 +1093,13 @@ export function institutionsGateway(opts: {
         pathPattern: `${espacoBase}/school/attention`,
         timeoutMs: 15_000,
       },
-      // O que quem dá aula lê do Members (P1, P3, P4, P7 e P9): o mapa da Jornada, o cartão da aula,
+      // O que quem dá aula lê do Members (P1, P3, P7, P9 e as Trilhas): as trilhas da faixa, o cartão da aula,
       // a Biblioteca Escolar e as trilhas da formação. Qualquer conta ativa chega; o Members só
       // responde à sessão do app Escola com vínculo de equipe (`x-auth-app` e
       // `x-auth-institutions`, que só a borda injeta), sem a sessão de suporte. Só leitura.
       ...(
         [
-          ['members-school-journey', 'GET', '/members/school/journey'],
+          ['members-school-band-tracks', 'GET', '/members/school/band-tracks'],
           ['members-school-lessons', 'POST', '/members/school/lessons'],
           ['members-school-library', 'GET', '/members/school/library'],
           ['members-school-formation', 'GET', '/members/school/formation'],
@@ -1132,6 +1153,18 @@ export function institutionsGateway(opts: {
         auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
         transforms: opts.transforms,
         maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+      },
+      // Trilhas por faixa (T3): a turma vigente e o piso de cada perfil (até 100 uuids), em todas as
+      // escolas, para o members compor a faixa efetiva. Só o HMAC do members.
+      {
+        id: 'institutions-internal-profile-class-bands',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/profile-class-bands',
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+        transforms: opts.transforms,
+        maxBodyBytes: 8 * 1024,
         rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
       },
       // Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência no tablet
@@ -1204,6 +1237,14 @@ export function institutionsGateway(opts: {
         pathPattern: '/institutions/school-student/activities/:activityId/messages',
         maxBodyBytes: 16 * 1024,
         rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
+      // G1b: o ranking da turma do aluno (a da matrícula ativa), sem id de ninguém. Lê o members.
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-class-ranking',
+        methods: ['GET'],
+        pathPattern: '/institutions/school-student/class-ranking',
+        timeoutMs: 15_000,
       },
       // O tablet no Auth: preparar (poucas por IP: o código é de uso único), reconhecer, desligar, o
       // "É você?", entrar, renovar a sessão parada e sair.
@@ -1350,6 +1391,14 @@ export function institutionsGateway(opts: {
         id: 'members-internal-lesson-set-get',
         methods: ['GET'],
         pathPattern: '/members/internal/lesson-sets/:id',
+      },
+      // Trilhas por faixa (G1): o ranking do mês da turma (até 60 alunos no corpo).
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-class-ranking',
+        methods: ['POST'],
+        pathPattern: '/members/internal/class-ranking',
+        maxBodyBytes: 8 * 1024,
       },
       {
         ...leituraDoMembers,

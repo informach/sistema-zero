@@ -1,15 +1,17 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { ageBandSettingsViews } from '@sistemazero/core/band-authoring'
 import type { LessonCurriculumRefView } from '@sistemazero/core/learning/curriculum-refs'
 import { sha256Hex } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import { LessonCurriculumRefsService } from '../../src/application/lesson-curriculum/lesson-curriculum-refs.service'
 import { SchoolTeachingService } from '../../src/application/school-teaching/school-teaching.service'
+import type {
+  OpenableTrackItem,
+  PublishedBandTrack,
+} from '../../src/domain/band-tracks/band-tracks'
 import type { Course, LessonWithContent, ModuleWithLessons } from '../../src/domain/course/course'
-import {
-  KidsJourneyInitializingError,
-  KidsJourneyUnavailableError,
-} from '../../src/domain/kids-journey/kids-journey.errors'
 import type { SchoolTeachingReader } from '../../src/domain/ports/school-teaching-reader.port'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { schoolTeachingRoutes } from '../../src/interfaces/http/routes/school-teaching.routes'
@@ -143,19 +145,59 @@ function lessonWithContent(lessonId: string, kinds: string[]): LessonWithContent
   return null
 }
 
-const stage = (level: string, title: string, base2d: string, base3d: string, mission: string) => ({
-  level,
-  title,
-  genre: 'Blocos',
-  goal: 'Eu faço o jogo lembrar e decidir.',
-  base2dCourseId: base2d,
-  base3dCourseId: base3d,
-  missionCourseId: mission,
-  powers: [],
-  minimumPowers: 1,
-  extras: [],
-  grants: [],
+/** Um item de trilha (o curso pelo id; a atividade da biblioteca pelo id da atividade). */
+function item(kind: 'course' | 'activity', itemId: string, challenge = false): OpenableTrackItem {
+  const found = COURSES.get(itemId)
+  return {
+    kind,
+    id: itemId,
+    distribution: null,
+    slug: found?.slug ?? null,
+    title: found?.title ?? 'A sequência dos símbolos',
+    subtitle: null,
+    coverImageUrl: null,
+    ageBand: null,
+    challenge,
+    activity: kind === 'activity' ? { libraryId: id('c', 1), revisionId: id('c', 3) } : null,
+  }
+}
+const track = (
+  trackId: string,
+  ageBand: AgeBand,
+  items: OpenableTrackItem[],
+  nextTrackId: string | null = null,
+): PublishedBandTrack => ({
+  id: trackId,
+  name: `Criação de Jogos · ${ageBand}`,
+  objective: 'Fazer o primeiro jogo.',
+  areaSlug: 'criacao-de-jogos',
+  ageBand,
+  nextTrackId,
+  goals: ['Usar "se" e "senão".'],
+  items,
 })
+const T_EXPLORADOR = id('d', 1)
+const T_CONSTRUTOR = id('d', 2)
+const T_VAZIA = id('d', 3)
+const TRACKS: PublishedBandTrack[] = [
+  track(
+    T_EXPLORADOR,
+    'explorador',
+    [
+      item('course', CHAVE),
+      // A atividade da Biblioteca Escolar (a escola atribui) e outra de fora dela.
+      item('activity', id('c', 2)),
+      item('activity', id('c', 9)),
+      // A missão em rascunho e o curso de fora da Jornada compartilhada não entram.
+      item('course', JARDIM),
+      item('course', FORA),
+      item('course', ILHA),
+    ],
+    T_CONSTRUTOR,
+  ),
+  track(T_VAZIA, 'explorador', [item('course', JARDIM)]),
+  track(T_CONSTRUTOR, 'construtor', [item('course', ILHA, true), item('course', CHAVE)]),
+]
 
 function variant(audience: 'home' | 'professional', minutes: number, supports: string[]) {
   const ref = () => ({ materialId: randomUUID(), sha256: sha256Hex(randomUUID()) })
@@ -241,8 +283,8 @@ function libraryContent() {
 
 function montar(
   opts: {
-    curriculum?: boolean
-    curriculumError?: Error
+    /** O guia da faixa Explorador (um curso no ar, ou nenhum). */
+    guide?: string | null
     /** Revisão do C3: o modo da fonte global das criações (sem a porta, o antigo). */
     creationSource?: 'legacy' | 'frozen' | 'canonical'
   } = {},
@@ -280,29 +322,47 @@ function montar(
             ]
           : [],
     }),
+    lessonCourses: async (lessonIds) =>
+      new Map(
+        lessonIds.flatMap((lesson) => (lesson === aula(1) ? [[lesson, CHAVE]] : [])) as [
+          string,
+          string,
+        ][],
+      ),
+    courseMarks: async (courseIds) =>
+      new Map(
+        courseIds.includes(CHAVE)
+          ? [
+              [
+                CHAVE,
+                { bnccCodes: ['EF03CO01'], socioSkills: ['persistir-diante-do-erro' as const] },
+              ],
+            ]
+          : [],
+      ),
   }
   const refs = new Map<string, LessonCurriculumRefView[]>([
     [aula(3), [{ code: 'EF05CO04', text: 'Criar e simular algoritmos.', position: 0 }]],
   ])
   const service = new SchoolTeachingService({
-    curriculum: {
-      publishedCurriculum: async () => {
-        if (opts.curriculumError) throw opts.curriculumError
-        return {
-          version: 3,
-          curriculum:
-            opts.curriculum === false
-              ? null
-              : ({
-                  schemaVersion: 1,
-                  stages: [
-                    stage('noob', 'Faísca', CHAVE, ILHA, JARDIM),
-                    stage('coder', 'Construtor', FORA, ILHA, JARDIM),
-                  ],
-                  masteries: [],
-                } as never),
-        }
-      },
+    tracks: {
+      published: async (audience) => (audience === 'kids' ? TRACKS : []),
+      byIds: async (ids) => TRACKS.filter((t) => ids.includes(t.id)),
+    },
+    bands: {
+      bands: async () =>
+        ageBandSettingsViews(
+          new Map(
+            opts.guide === null
+              ? []
+              : [['explorador', { guideCourseId: opts.guide ?? MEDIADOR } as never]],
+          ),
+        ),
+      areas: async () =>
+        [
+          { slug: 'criacao-de-jogos', name: 'Criação de Jogos', archived: false },
+          { slug: 'matematica', name: 'Matemática', archived: false },
+        ] as never,
     },
     courses: {
       findCoursesByIds: async (ids) =>
@@ -385,63 +445,61 @@ const ESCOLA_APP = {
 }
 
 describe('A3: o que quem dá aula lê do Members no app Escola', () => {
-  test('a Jornada: os postos, o posto pedido com a trilha e a missão no ar, e a conclusão da conta', async () => {
+  test('U3: as trilhas da faixa, com as aulas, as marcações, os desafios, o guia e a conclusão da conta', async () => {
     const { pedir, completedAsked } = montar()
-    const res = await pedir('GET', '/journey', ESCOLA_APP)
+    const res = await pedir('GET', '/band-tracks?band=explorador', ESCOLA_APP)
     expect([res.status, res.headers.get('cache-control')]).toEqual([200, 'private, no-store'])
     const body = await res.json()
-    expect(body.stages).toEqual([
-      { level: 'noob', title: 'Faísca' },
-      { level: 'coder', title: 'Construtor' },
+    expect(body.band).toBe('explorador')
+    // Só a área em uso; a trilha sem item que a escola abre não aparece.
+    expect(body.areas).toEqual([{ slug: 'criacao-de-jogos', name: 'Criação de Jogos' }])
+    expect(body.tracks.map((t: { id: string }) => t.id)).toEqual([T_EXPLORADOR])
+    const items = body.tracks[0].items as {
+      kind: string
+      id: string
+      done: boolean
+      schoolLibrary: boolean
+      bnccCodes: string[]
+      socioSkills: string[]
+      lessons: { number: number; title: string; completedAt: string | null }[] | null
+    }[]
+    // O rascunho e o curso de fora da Jornada compartilhada ficam de fora.
+    expect(items.map((i) => [i.kind, i.id])).toEqual([
+      ['course', CHAVE],
+      ['activity', id('c', 2)],
+      ['activity', id('c', 9)],
+      ['course', ILHA],
     ])
-    expect(body.stage.title).toBe('Faísca')
-    // A missão em rascunho não aparece; a aula em rascunho não conta na numeração.
-    expect(
-      body.stage.courses.map((c: { role: string; title: string }) => [c.role, c.title]),
-    ).toEqual([
-      ['base2d', 'A Chave do Farol'],
-      ['base3d', 'A Ilha do Farol'],
-    ])
-    expect(
-      body.stage.courses[0].lessons.map(
-        (l: { number: number; title: string; completedAt: string | null }) => [
-          l.number,
-          l.title,
-          l.completedAt,
-        ],
-      ),
-    ).toEqual([
+    const chave = items[0]
+    expect(chave?.lessons?.map((l) => [l.number, l.title, l.completedAt])).toEqual([
       [1, 'O personagem ganha movimento', '2027-02-01T12:00:00.000Z'],
       [2, 'A chave muda o curso', null],
       [3, 'A luz do farol', null],
     ])
-    // Só a conta de quem pede, só as aulas publicadas dos cursos do posto.
+    expect(chave?.done).toBe(false)
+    // A BNCC do curso e a das aulas, sem repetir; as competências do curso.
+    expect(chave?.bnccCodes).toEqual(['EF03CO01', 'EF05CO04'])
+    expect(chave?.socioSkills).toEqual(['persistir-diante-do-erro'])
+    expect(items.map((i) => i.schoolLibrary)).toEqual([false, true, false, false])
+    // Os desafios: os itens marcados nas trilhas seguintes da faixa à frente.
+    expect(body.challenges.band).toBe('construtor')
+    expect(
+      body.challenges.items.map((i: { id: string; trackId: string }) => [i.id, i.trackId]),
+    ).toEqual([[ILHA, T_CONSTRUTOR]])
+    expect(body.guide).toEqual({ slug: 'mediador-de-criação', title: 'Mediador de criação' })
+    // Só a conta de quem pede, só as aulas publicadas dos cursos que a escola atribui.
     expect(completedAsked).toEqual([
-      { accountId: PESSOA, lessonIds: [aula(1), aula(2), aula(3), aula(4), aula(5)] },
+      { accountId: PESSOA, lessonIds: [aula(1), aula(2), aula(3), aula(4)] },
     ])
-    // Outro posto: o curso que não é da Jornada compartilhada não aparece.
-    const outro = await (await pedir('GET', '/journey?level=coder', ESCOLA_APP)).json()
-    expect(outro.stage.courses.map((c: { courseId: string }) => c.courseId)).toEqual([ILHA])
-    const vazio = montar({ curriculum: false })
-    expect(await (await vazio.pedir('GET', '/journey', ESCOLA_APP)).json()).toEqual({
-      stages: [],
-      stage: null,
-    })
   })
 
-  test('revisão da A3: a Jornada sendo preparada ou fora da publicação é a vista vazia, não 503', async () => {
-    for (const curriculumError of [
-      new KidsJourneyInitializingError(),
-      new KidsJourneyUnavailableError(),
-    ]) {
-      const { pedir, completedAsked } = montar({ curriculumError })
-      const res = await pedir('GET', '/journey', ESCOLA_APP)
-      expect([res.status, await res.json()]).toEqual([200, { stages: [], stage: null }])
-      expect(completedAsked).toEqual([])
-    }
-    // Outra falha continua falha (o cartão de erro da tela, não "ainda não foi publicada").
-    const quebrado = montar({ curriculumError: new Error('banco fora') })
-    expect((await quebrado.pedir('GET', '/journey', ESCOLA_APP)).status).toBe(500)
+  test('U3: a faixa sem trilha, sem desafio e sem guia é a vista vazia; a Realizador e a faixa torta não', async () => {
+    const { pedir } = montar({ guide: null })
+    const vazia = await (await pedir('GET', '/band-tracks?band=faisca', ESCOLA_APP)).json()
+    expect(vazia).toEqual({ band: 'faisca', areas: [], tracks: [], challenges: null, guide: null })
+    for (const band of ['realizador', 'adulto'])
+      expect((await pedir('GET', `/band-tracks?band=${band}`, ESCOLA_APP)).status).toBe(400)
+    expect((await pedir('GET', '/band-tracks', ESCOLA_APP)).status).not.toBe(200)
   })
 
   test('o cartão da aula: número, BNCC, a conclusão da conta e se conclui no tablet da escola', async () => {
@@ -571,7 +629,7 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
       { ...ESCOLA_APP, 'x-auth-impersonation-mode': 'read' },
     ])
       for (const [method, path, body] of [
-        ['GET', '/journey', undefined],
+        ['GET', '/band-tracks?band=explorador', undefined],
         ['POST', '/lessons', { lessonIds: [aula(1)] }],
         ['GET', '/library', undefined],
         ['GET', '/formation', undefined],
@@ -580,11 +638,13 @@ describe('A3: o que quem dá aula lê do Members no app Escola', () => {
           path,
           status: 403,
         })
-    expect((await pedir('GET', '/journey', { 'x-auth-app': 'escola' })).status).toBe(401)
+    expect(
+      (await pedir('GET', '/band-tracks?band=explorador', { 'x-auth-app': 'escola' })).status,
+    ).toBe(401)
     expect(
       (await pedir('GET', '/library', { ...ESCOLA_APP, 'x-internal-token': 'outro' })).status,
     ).not.toBe(200)
-    expect((await pedir('GET', '/journey?level=Faisca!', ESCOLA_APP)).status).not.toBe(200)
+    expect((await pedir('GET', '/band-tracks?band=Faisca!', ESCOLA_APP)).status).not.toBe(200)
     expect(completedAsked).toEqual([])
   })
 })

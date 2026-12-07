@@ -37,6 +37,7 @@ export function MobileTopbar({
   gamification,
   avatarPhotoUrl = null,
   parentAreaHref,
+  bandLabel = null,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
@@ -44,6 +45,8 @@ export function MobileTopbar({
   avatarPhotoUrl?: string | null
   /** A "Área dos pais" do menu do avatar: o login do Sistema Zero Família. */
   parentAreaHref?: string
+  /** O nome da faixa da criança (no menu do avatar). */
+  bandLabel?: string | null
 }) {
   return (
     <LessonMobileTopbar
@@ -61,6 +64,7 @@ export function MobileTopbar({
         gamification={gamification}
         avatarPhotoUrl={avatarPhotoUrl}
         parentAreaHref={parentAreaHref}
+        bandLabel={bandLabel}
       />
     </LessonMobileTopbar>
   )
@@ -147,10 +151,13 @@ function NavDrawer({
 export function MobileTabbar({
   tools = null,
   arquipelagoLiberado = false,
+  rankingShown = true,
   walls = null,
 }: {
   tools?: CreativeToolId[] | null
   arquipelagoLiberado?: boolean
+  /** O ranking está ligado para a criança (`rankingShownFor`); desligado, a aba some. */
+  rankingShown?: boolean
   /** Os murais da criança (lote 17); `null` (leitura falha ou sem perfil) = o menu de hoje. */
   walls?: NavWalls | null
 }) {
@@ -177,7 +184,7 @@ export function MobileTabbar({
     mq.addEventListener('change', fechar)
     return () => mq.removeEventListener('change', fechar)
   }, [])
-  const itens = visibleNavItems(MOBILE_NAV_ITEMS, arquipelagoLiberado)
+  const itens = visibleNavItems(MOBILE_NAV_ITEMS, { arquipelagoLiberado, rankingShown })
   const aberta = itens.find((item) => item.href === gaveta) ?? null
   const filhosAbertos = aberta ? visibleChildren(aberta, tools, walls) : []
 

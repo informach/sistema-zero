@@ -1,5 +1,76 @@
 # CLAUDE.md — @sistemazero/admin
 
+## O padrão do ranking pela idade no placar e na ficha (07/12/2026)
+
+- O placar da faixa (`lib/band-scoreboard.ts`) recebe `rankingDefault` POR CRIANÇA em cada item (saiu
+  o da página: na faixa da turma cabem idades diferentes). "Desligado pelo padrão da idade" e, na
+  ficha, "Ranking ligado/desligado pelo padrão da idade" (`bandDefault` agora é pela faixa da idade).
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- Saiu `lib/course-legacy-journey.ts`: o formulário do curso não manda mais `careerSlot` nem
+  `journeyRole` (o members ignora os campos e ele mesmo tira a posição antiga ao salvar).
+- `CourseView` (`lib/types.ts`) sem `careerSlot`, `journeyRole`, `hasShowcaseBlock` e
+  `creatorPlanning`; saiu o aviso das "aulas planejadas" do formulário (a regra saiu do members).
+- `lib/course-errors.ts`: os 409 `CAREER_SLOT_CONFLICT` e `NO_SHOWCASE_BLOCK` não existem mais no
+  members; código desconhecido mostra o recado do servidor.
+
+## A faixa no lugar do posto (07/12/2026, trilhas por faixa, lote FK)
+
+- Alunos (`membros/children-client.tsx`): a coluna "Nível" virou "Faixa" (`overview.ageBand`, o
+  retrato da faixa que o members manda; nome pela autoria com `bandName`, "Sem faixa" sem retrato).
+- Ficha (`membros/[userId]/member-detail-client.tsx`, aba de XP do adulto): "Faixa: Realizador" no
+  lugar do posto (a criança vê a faixa na aba "Trilhas e conquistas").
+- Ranking da comunidade adulta (`membros/ranking`): saiu a coluna "Nível". Saiu `lib/student-rank.ts`.
+- Saiu o teste órfão `tests/mastery-evidence.test.tsx` (as fixtures já tinham saído no U4).
+
+## A tela antiga das trilhas saiu (07/12/2026, trilhas por faixa, lote FE)
+
+- **Saiu:** "Cursos e trilhas › Trilhas" (`app/admin/membros/trilhas`, Lote 9), o BFF
+  `app/api/editorial/tracks/**` e `app/api/editorial/track-order`, as funções de trilha de
+  `server/editorial.ts`, a aba de `CURSOS_TABS` e o `alsoMatch`. `/admin/membros/trilhas` leva à
+  Matriz (`/admin/faixas/matriz`, 308, `redirects()` do `next.config.ts`; teste em
+  `tests/retired-journey-redirects.test.ts`). Toda trilha (livre, dos pais, "outras") é da Matriz.
+- **"Quem já começou"** veio para o editor da trilha (`faixas/trilhas/track-editor.tsx`, só na trilha
+  salva, relido depois de cada gravação): `GET /api/members/faixas/trilhas/[id]/quem-comecou` →
+  `getBandTrackStartStats` (`server/band-authoring.ts`: id não UUID = 404 sem chamar o gateway;
+  contrato estrito `BandTrackStartStatsSchema` do core, trilha errada = 502; sem cache). O texto é o
+  `trackStatsLine` (agora em `lib/band-tracks-admin.ts`). Só os cursos contam; atividade não entra.
+- `lib/editorial-tracks.ts` virou `lib/track-course-options.ts` (só `loadTrackCourseOptions`, usado
+  pelo seletor de cursos do editor; teste `tests/track-course-options.test.ts`).
+- Testes: `tests/band-track-stats-bff.test.ts`, `tests/faixas-ui.test.tsx` (Editar trilha),
+  `tests/band-tracks-admin.test.ts`, `tests/nav.test.ts`.
+
+## Faixas e trilhas no lugar da Jornada (07/12/2026, trilhas por faixa, lote U4)
+
+As seções mais abaixo sobre a Jornada do Criador (editores Kids e adulto, `creator-curriculum-editor`,
+`course-curriculum-placement`, "Lugar na Jornada", Revisar Maestrias) são histórico: tudo saiu.
+Hoje:
+
+- **Menu "Faixas e trilhas"** (`/admin/faixas`, abas `FAIXAS_TABS` em `components/admin/nav.ts`):
+  Faixas (nome, cor, frase, anos e guia de cada faixa), Matriz de trilhas (área × faixa), Editar
+  trilha (`faixas/trilhas/[id]` e `nova`, itens em ordem com a marca de desafio e a trilha
+  seguinte), Recursos das ferramentas (a política de cada faixa) e Cobertura da BNCC. BFF em
+  `app/api/members/faixas/**`, servidor em `server/band-authoring.ts`, desafios pela `nextTrackId`
+  em `lib/band-tracks-admin.ts`.
+- **Curso:** a aba "Faixa e marcações" (`membros/cursos/[courseId]/course-band-panel.tsx`: faixa ou
+  todas as idades, área principal, curso de apoio, BNCC e competências; rota
+  `api/members/courses/[id]/band-markings`). O formulário e a lista de cursos não mostram mais a
+  posição na Jornada. ⚠️ Até o lote final tirar `careerSlot`/`journeyRole` do contrato do members,
+  o curso antigo que ainda guarda a Jornada manda o neutro (`careerSlot: null`, `journeyRole:
+  'reward'`) ao salvar, para o servidor não recusar a edição (`lib/course-legacy-journey.ts`).
+- **Ficha da atividade** (`bibliotecas/activity-record-editor.tsx`): faixa (sem Realizador), área
+  da trilha e competências socioemocionais.
+- **XP e liga** (`membros/ranking`, aba Kids): o placar da faixa no mês ou na semana, com quem está
+  fora e o motivo (`band-scoreboard-content.tsx`, BFF `api/admin/ranking/faixa`, que acrescenta o
+  nome da criança e do responsável). A comunidade adulta segue com a lista de XP.
+- **Ficha da criança:** a aba "Trilhas e conquistas" (`membros/[userId]/scorecard-tab.tsx`, BFF
+  `api/members/[userId]/scorecard`; `?aba=trilhas` abre direto). O adulto segue com a aba antiga.
+- **Indicadores:** "Em que faixa estão as crianças?" (`lib/indicators.ts`, `orderedBandCounts`).
+- O `toCsv` (`lib/referral-origin.ts`, usado pelos CSVs do Admin) neutraliza fórmula: texto que começa com `= + - @`, tabulação ou retorno ganha `'`.
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U4).
+
 ## A cópia da galeria da aula da escola (revisão do D3, 06/12/2026)
 
 `components/professor/gallery-submission-viewer.tsx` abre as cópias pelos leitores do member-shell
@@ -131,8 +202,8 @@ documento antes de mexer no menu, nas abas, no filtro de público, na Caixa ou n
 **Menu** (`components/admin/nav.ts`, fonte única). São cinco partes:
 - dia a dia, sem título: Hoje, Caixa, Revisão da semana, Indicadores;
 - Pessoas: Famílias;
-- Conteúdo: Publicação, Cursos e trilhas, Bibliotecas, Jornada, Oficinas, Comunidade, Como fazer,
-  Jogo;
+- Conteúdo: Publicação, Faixas e trilhas, Cursos, Bibliotecas, Oficinas, Comunidade, Como fazer,
+  Jogo (07/12/2026: a Jornada saiu e as trilhas ficam em Faixas e trilhas);
 - Negócio: Vendas, Ofertas e preços, Origem das vendas, Custos de uso;
 - Configuração: Equipe e filas, Políticas, Auditoria, Transição.
 

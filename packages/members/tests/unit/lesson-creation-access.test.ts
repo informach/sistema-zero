@@ -48,8 +48,6 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
       audience: 'kids',
       level: 'iniciante',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'reward',
       sequentialLock: true,
       videoBeforeActivity: false,
       workloadHours: 1,

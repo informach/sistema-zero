@@ -3,8 +3,6 @@ import type { ArtSlotFiller } from '../course/art-slot-course'
 import type {
   Course,
   CourseAudience,
-  CourseLevel,
-  CourseTrack,
   Lesson,
   LessonWithContent,
   ModuleWithLessons,
@@ -53,16 +51,6 @@ export interface CourseRepository {
    * segue a mesma troca no banco.
    */
   adultJourneyReading(): Promise<AdultJourneyReading>
-  /**
-   * Existe um curso-base (`careerSlot=1`) PUBLICADO nesta etapa (audiência+nível+
-   * eixo)? A trava `foundation-first` só vale quando há base alcançável — senão a
-   * etapa inteira (e a jornada) ficaria presa. Usado pelo gate em profundidade.
-   */
-  hasPublishedFoundationCourse(
-    audience: CourseAudience,
-    level: CourseLevel,
-    track: CourseTrack,
-  ): Promise<boolean>
   /**
    * Módulos do curso, cada um com suas aulas resumidas (sem o conteúdo dos blocos).
    * `publishedOnly` filtra aulas rascunho (visão do ALUNO); o admin vê tudo.

@@ -6,6 +6,7 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { GuardianAuthorizationRequest } from '@sistemazero/core/family-identity'
 import { GetGuardianChildrenStatsService } from '../../src/application/children-stats/get-guardian-children-stats.service'
 import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
@@ -19,6 +20,16 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
+
+/** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
+const CHILD_TRACKS = {
+  band: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
+  official: [],
+  challenges: null,
+  free: [],
+  allAges: [],
+  review: [],
+} satisfies LearnerTracksView
 
 const configured = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !configured)
@@ -136,6 +147,7 @@ describe.skipIf(!configured)('revisão do C3: o Progresso do Família com o perf
           },
         },
         reader: new DrizzleGuardianDashboardReader(current().db, clock),
+        tracks: { forChild: async () => CHILD_TRACKS },
       }),
     )
   }
@@ -167,7 +179,6 @@ describe.skipIf(!configured)('revisão do C3: o Progresso do Família com o perf
         gamification: { state: 'recorded', xp: 15, streak: { current: 0, best: 0 } },
       },
     ])
-    expect(children[0]?.journey.level).toBe('coder')
   })
 
   test('o filho de outra família nunca aparece, e a guarda sem a leitura não vê nada', async () => {

@@ -51,7 +51,6 @@ async function setup(kind: 'classic' | 'pro' = 'classic', earnedBlocks: string[]
         false,
         'primeiros-passos',
         '2d',
-        slot,
       )
       env.courses.courses.find(({ id }) => id === course.courseId)!.metadata = {
         studioUnlockBlocks: [...earnedBlocks],
@@ -259,7 +258,6 @@ async function adultSetup(
     userId: ACCOUNT,
     sku: 'adult-estudio-completo',
   })
-  env.adultJourneyRepository.grants.set(ACCOUNT, new Set(['studio']))
   const course = seedSampleCourse(env.courses, 'adult-python-palette', 'published', 'adult')
   env.courses.courses.find(({ id }) => id === course.courseId)!.metadata = {
     studioUnlockBlocks: ['sz_py_pass'],
@@ -298,19 +296,16 @@ async function adultSetup(
   return { ...env, fixture, grant, body, request }
 }
 
-test('adult discovery, execution and analysis use adult journey/product/palette without requiring AI', async () => {
+test('adult discovery, execution and analysis use the adult product and palette; the Realizador band has every tool, without requiring AI', async () => {
   const f = await adultSetup()
+  // Trilhas por faixa (T8): o adulto é Realizador, a faixa com todas as ferramentas (a Ponte e o
+  // Pro incluídos), sem depender das concessões da Jornada que saiu.
   const options = await f.request('free-options')
   expect(options.status).toBe(200)
   const discovery = StudioFreeOptionsSchema.parse(await options.json())
   expect(discovery.canCreatePython).toBe(true)
-  expect(discovery.canCreatePro).toBe(false)
-  expect(discovery.pythonCuration.allowedModes).toEqual(['blocks'])
-  f.adultJourneyRepository.grants.get(ACCOUNT)!.add('bridge')
-  expect(
-    StudioFreeOptionsSchema.parse(await (await f.request('free-options')).json()).pythonCuration
-      .allowedModes,
-  ).toEqual(['blocks', 'bridge'])
+  expect(discovery.canCreatePro).toBe(true)
+  expect(discovery.pythonCuration.allowedModes).toEqual(['blocks', 'bridge'])
   for (const path of ['free-runtime', 'python-analysis']) {
     const result = await f.request(path, {
       ...f.body,
@@ -321,7 +316,6 @@ test('adult discovery, execution and analysis use adult journey/product/palette 
     expect(decision.actor).toEqual({ userId: ACCOUNT, accountId: ACCOUNT })
     expect(decision.context.audience).toBe('adult')
   }
-  expect(await f.adultJourneyRepository.listGranted(ACCOUNT)).not.toContain('ai')
   f.grant.revoke(NOW)
   f.entitlements.seed(f.grant)
   for (const path of ['free-options', 'free-runtime', 'python-analysis'])
@@ -335,12 +329,10 @@ test('adult discovery, execution and analysis use adult journey/product/palette 
     ).toBe(403)
 })
 
-test('adult staff opens and runs the free Studio with no license, no grants and an empty policy', async () => {
+test('adult staff opens and runs the free Studio with no license', async () => {
   const f = await adultSetup('pro')
   f.grant.revoke(NOW)
   f.entitlements.seed(f.grant)
-  f.adultJourneyRepository.grants.delete(ACCOUNT)
-  expect(f.adultJourneyRepository.record).toBeNull()
   expect((await f.request('free-options')).status).toBe(403)
   for (const role of ['staff', 'admin', 'superadmin']) {
     const staff = { 'x-auth-user-role': role, 'x-auth-user-status': 'active' }
@@ -370,15 +362,15 @@ test('adult staff opens and runs the free Studio with no license, no grants and 
   }
 })
 
-test('adult Pro follows adult Pro capability, independently of AI and Kids rank', async () => {
+test('adult Pro comes with the Realizador band: the adult license opens it with no journey grant', async () => {
   const f = await adultSetup('pro')
-  expect((await f.request()).status).toBe(403)
-  f.adultJourneyRepository.grants.get(ACCOUNT)!.add('pro')
   expect((await f.request()).status).toBe(200)
   expect(
     StudioFreeOptionsSchema.parse(await (await f.request('free-options')).json()).canCreatePro,
   ).toBe(true)
-  f.adultJourneyRepository.grants.get(ACCOUNT)!.delete('pro')
+  // Sem a licença adulta, nada abre (a faixa não substitui a compra).
+  f.grant.revoke(NOW)
+  f.entitlements.seed(f.grant)
   expect((await f.request()).status).toBe(403)
 })
 

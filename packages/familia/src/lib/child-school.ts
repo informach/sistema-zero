@@ -146,8 +146,8 @@ export function activityState(activity: SchoolFamilyActivityView): {
  */
 export function schoolZappyParentLine(reason: SchoolAiChatReason | null, name: string): string {
   switch (reason) {
-    case 'ano':
-      return `No ano de ${name}, a regra da escola deixa a conversa com o Zappy desligada, também em casa.`
+    case 'faixa':
+      return `Na faixa de ${name}, a regra da escola deixa a conversa com o Zappy desligada, também em casa.`
     case 'aula':
       return `A escola liga a conversa com o Zappy só durante a aula, quando a professora abre. Fora dela, fica desligada, também em casa.`
     case 'turma':

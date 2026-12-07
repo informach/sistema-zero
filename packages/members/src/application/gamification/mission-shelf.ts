@@ -5,6 +5,7 @@ import {
   assignWeeklyMissions,
   type MissionAccessPredicate,
   type MissionDef,
+  missionSourceTypes,
   monthlyPeriodKey,
   periodBoundsFor,
   periodKeyFor,
@@ -48,7 +49,13 @@ export async function readMissionShelf(input: {
   const build = async (m: MissionDef): Promise<MissionView | null> => {
     const { from, to } = periodBoundsFor(m, today)
     const periodKey = periodKeyFor(m, today)
-    const count = await repo.countEventsInPeriod(userId, audience, [m.goalType], from, to)
+    const count = await repo.countEventsInPeriod(
+      userId,
+      audience,
+      missionSourceTypes(m.goalType),
+      from,
+      to,
+    )
     const remaining = opportunities.get(m.goalType)
     // Filter AFTER assignment so earning a rank never reshuffles in-progress missions.
     // Completed/claimed legacy missions remain redeemable even if eligibility changes.

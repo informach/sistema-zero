@@ -735,3 +735,57 @@ describe('Topbar × desfazer e refazer', () => {
     expect(blocos.undo).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('Topbar × fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
+  const VOZ =
+    'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.'
+  const comFala = (asset: Record<string, unknown>) =>
+    useProjectStore.setState({
+      project: {
+        ...createEmptyProject('01J00000000000000000000VOZ', 'Cena'),
+        assets: [
+          {
+            id: 'f1',
+            kind: 'audio',
+            source: 'upload',
+            dataUrl: 'data:audio/webm;base64,AAAA',
+            name: 'fala-1',
+            capture: 'microphone',
+            ...asset,
+          },
+        ],
+      },
+    })
+
+  it('o Compartilhar diz por que não publica antes de a criança tentar, e volta sem as falas', () => {
+    comFala({})
+    mount(1440, null, (node) => <StudioShareProvider value={SHARE}>{node}</StudioShareProvider>)
+    const botao = screen.getByRole('button', { name: VOZ })
+    expect(botao.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(botao)
+    expect(screen.queryByRole('dialog') === null).toBe(true)
+    act(() => {
+      comFala({ name: 'oi-gato' })
+    })
+    expect(screen.getByRole('button', { name: VOZ }).getAttribute('aria-disabled')).toBe('true')
+    // O som `fala-1` enviado do computador, sem a marca do microfone, não trava nada.
+    act(() => {
+      comFala({ capture: undefined })
+    })
+    expect(screen.getByRole('button', { name: 'Compartilhar' }).getAttribute('aria-disabled')).toBe(
+      'false',
+    )
+    act(() => {
+      comFala({})
+    })
+    expect(screen.getByRole('button', { name: VOZ }).getAttribute('aria-disabled')).toBe('true')
+    act(() => {
+      useProjectStore.setState({
+        project: createEmptyProject('01J00000000000000000000VOZ', 'Cena'),
+      })
+    })
+    expect(screen.getByRole('button', { name: 'Compartilhar' }).getAttribute('aria-disabled')).toBe(
+      'false',
+    )
+  })
+})

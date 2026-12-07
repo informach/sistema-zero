@@ -1,4 +1,3 @@
-import type { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
 import { StaffLearningReviewService } from './application/learning/staff-learning-review.service'
 import { LearnerConversationsService } from './application/teacher-threads/learner-conversations.service'
 import { SystemTeamBroadcastService } from './application/teacher-threads/system-team-broadcast.service'
@@ -26,7 +25,6 @@ import type { canonicalConversationRoutes } from './interfaces/http/routes/canon
 export function createConversations(input: {
   db: Database
   courses: Pick<CourseRepository, 'findCourseById' | 'findCoursesByIds'>
-  journey: Pick<KidsJourneyQueryService, 'courseState'>
   env: Readonly<{
     AUTH_BASE_URL?: string
     AUTH_INTERNAL_TOKEN?: string
@@ -67,7 +65,6 @@ export function createConversations(input: {
         db,
         rights: new DrizzleAccessRightsRepository(db),
         courses: input.courses,
-        journey: input.journey,
         live: new DrizzleLearningLiveLessonReader(db),
         eventLifecycle: createLearningEventDeliveryLifecycleHttpGateway({
           baseUrl: env.AUTH_BASE_URL,

@@ -1,7 +1,7 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import { classifyPintaPaletteLibraryCreation } from '@sistemazero/core/creations'
-import { KIDS_MOLDA_BAND_CAPABILITIES } from '@sistemazero/core/journey'
+import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 import {
   type PensaActor,
   type PensaAssetSlot,
@@ -16,18 +16,12 @@ import {
 import type { MoldaAssetKind } from '@sistemazero/molda/assets'
 import { MOLDA_TOOL_FAMILIES } from '@sistemazero/molda/tools'
 import type { PintaAssetKind } from '@sistemazero/pinta/assets'
-import { adultMoldaOpenBands } from '../../lib/adult-molda-tool-access'
-import {
-  hasKidsCapability,
-  isKidsStaffPreview,
-  type KidsJourneyAccess,
-  kidsJourneyAccess,
-} from '../../lib/kids-journey-access'
+import { hasTool, learnerTools, moldaOpenBands } from '../../lib/learner-tools'
 import { isPrivilegedRole } from '../../lib/studio-tier'
 import type { CreationIndexView, SessionUser } from '../../lib/types'
 import type { MembersClient } from '../clients'
 import type { r2ReadCreationJson } from '../r2'
-import { adultStudioTier, kidsStudioTier } from '../studio-unlocks'
+import { studioTierFromTools } from '../studio-unlocks'
 import { PENSA_CATALOG_VERSION, pensaCatalog } from './catalog'
 import { PensaUnavailable } from './errors'
 import { inspectPensaGame } from './inspection'
@@ -109,7 +103,6 @@ export async function loadPensaContext(
     hasProfile: Boolean(inputUser.activeProfile),
     profileAccountId: inputUser.activeProfile?.accountId,
     impersonating: Boolean(inputUser.act),
-    kidsKind: inputUser.kids?.kind,
   }
   // Team preview, same rule as Members' `resolveKidsStaffPreviewActor`: an active privileged
   // role, never in a support session, either on the account itself or in a profile of its OWN
@@ -123,12 +116,25 @@ export async function loadPensaContext(
     !user.impersonating &&
     isPrivilegedRole(user.role)
   const ownAccountPreview =
-    staffSessionBase &&
-    actor.profileId === actor.accountId &&
-    !user.hasProfile &&
-    user.kidsKind !== 'student'
+    staffSessionBase && actor.profileId === actor.accountId && !user.hasProfile
   const ownProfilePreview =
     staffSessionBase && user.hasProfile && user.profileAccountId === actor.accountId
+  // O adulto da equipe na própria conta (sem suporte): o Members manda as ferramentas da equipe.
+  const ownAdultStaff =
+    actor.audience === 'adult' &&
+    actor.privileged &&
+    actor.profileId === user.id &&
+    actor.profileId === actor.accountId &&
+    user.status === 'active' &&
+    !user.impersonating &&
+    isPrivilegedRole(user.role)
+  /**
+   * Defesa em profundidade: as ferramentas da equipe (`catalog: 'all'`) só valem para a própria
+   * pessoa da equipe, numa sessão que o shell também confere. Em qualquer outro participante ou
+   * sessão (suporte, perfil de outra conta, conta inativa), a resposta é recusada.
+   */
+  const staffToolsAllowed = (profileId: string) =>
+    profileId === actor.profileId && (ownAccountPreview || ownProfilePreview || ownAdultStaff)
   const response = await members
     .pensaTeamCapabilities(
       actor,
@@ -149,10 +155,6 @@ export async function loadPensaContext(
   const adult = actor.audience === 'adult'
   if (adult && view.project.audience !== 'adult')
     throw new PensaUnavailable('A plataforma está sendo atualizada. Tente novamente.')
-  const participantJourney = (profileId: string) =>
-    facts.code.profileId === profileId
-      ? facts.code.journey
-      : facts.art.find((p) => p.profileId === profileId)?.journey
   const inspection = facts.gameTicket
     ? await inspectPensaGame(
         facts.gameTicket,
@@ -161,64 +163,38 @@ export async function loadPensaContext(
       )
     : null
   const authoring = inspection?.authoring ?? view.studioAuthoring
-  const isPrivileged = (profileId: string) => profileId === user.id && isPrivilegedRole(user.role)
-  const ownTeamPreview = ownAccountPreview || ownProfilePreview
-  const kidsByProfile = new Map<string, KidsJourneyAccess>()
-  if (!adult) {
-    for (const person of [facts.code, ...facts.art]) {
-      if (kidsByProfile.has(person.profileId)) continue
-      const journey = kidsJourneyAccess(person)
-      if (
-        !journey ||
-        (isKidsStaffPreview(journey)
-          ? !ownTeamPreview || person.profileId !== actor.profileId || person.level !== null
-          : person.level !== journey.earned.level)
+  // Trilhas por faixa (T8): as ferramentas de cada pessoa vêm do Members (a pré-visualização da
+  // equipe já chega com todas e com a posse liberada); falta ou formato errado = indisponível.
+  const toolsByProfile = new Map<string, LearnerToolsView>()
+  for (const person of [facts.code, ...facts.art]) {
+    if (toolsByProfile.has(person.profileId)) continue
+    const tools = learnerTools(person)
+    if (!tools || (tools.catalog === 'all' && !staffToolsAllowed(person.profileId)))
+      throw new PensaUnavailable(
+        'Não consegui conferir as ferramentas de uma pessoa da equipe. Tente de novo.',
       )
-        throw new PensaUnavailable(
-          'Não consegui conferir a jornada de uma pessoa da equipe. Tente de novo.',
-        )
-      kidsByProfile.set(person.profileId, journey)
-    }
+    toolsByProfile.set(person.profileId, tools)
   }
-  const participantKids = (profileId: string) => {
-    const journey = kidsByProfile.get(profileId)
-    if (!journey) throw new PensaUnavailable('A jornada deste participante está indisponível.')
-    return journey
+  const participantTools = (profileId: string) => {
+    const tools = toolsByProfile.get(profileId)
+    if (!tools) throw new PensaUnavailable('As ferramentas deste participante estão indisponíveis.')
+    return tools
   }
   const available = (
     tool: 'pinta' | 'molda' | 'estudio-completo',
     owned: boolean,
     profileId: string,
-  ) => {
-    const capability = tool === 'estudio-completo' ? 'studio' : tool
-    if (adult)
-      return Boolean(owned && participantJourney(profileId)?.capabilities.includes(capability))
-    const journey = participantKids(profileId)
-    return (owned || isKidsStaffPreview(journey)) && hasKidsCapability(journey, capability)
-  }
-  if (adult && (!facts.code.level || !facts.code.journey))
-    throw new PensaUnavailable('A jornada adulta está indisponível.')
-  const tier =
-    adult && facts.code.journey
-      ? adultStudioTier(
-          facts.code.journey,
-          isPrivileged(facts.code.profileId) ? user.role : undefined,
-          facts.code.blocks,
-        )
-      : kidsStudioTier(participantKids(facts.code.profileId), facts.code.blocks)
+  ) => owned && hasTool(participantTools(profileId), tool === 'estudio-completo' ? 'studio' : tool)
+  const tier = studioTierFromTools(participantTools(facts.code.profileId), facts.code.blocks)
   const catalog = pensaCatalog(tier, '3d')
   const moldaTools = (profileId: string) => {
-    const adultJourney = participantJourney(profileId)
-    const adultBands = adultJourney ? adultMoldaOpenBands(adultJourney) : []
-    return MOLDA_TOOL_FAMILIES.filter((tool) =>
-      adult
-        ? adultBands.includes(tool.band)
-        : hasKidsCapability(participantKids(profileId), KIDS_MOLDA_BAND_CAPABILITIES[tool.band]),
-    ).map((tool) => tool.id)
+    const open = moldaOpenBands(participantTools(profileId))
+    return MOLDA_TOOL_FAMILIES.filter((tool) => open.includes(tool.band)).map((tool) => tool.id)
   }
   const code: PensaParticipantCapabilities = {
     profileId: facts.code.profileId,
-    rank: facts.code.level,
+    // Lote FK: sem posto da Jornada. O campo segue no contrato (os retratos antigos guardam texto).
+    rank: null,
     studio:
       available('estudio-completo', facts.code.access.studio, facts.code.profileId) &&
       (authoring === 'code' ? tier.pro : tier.hasPalette),
@@ -235,20 +211,14 @@ export async function loadPensaContext(
     blockIds: catalog.blocks.map((block) => block.type).sort(),
     extensionIds: [...tier.allowedExtensions].sort(),
     moldaTools: moldaTools(facts.code.profileId),
-    tutor: adult
-      ? facts.code.journey?.capabilities.includes('ai') === true
-      : hasKidsCapability(participantKids(facts.code.profileId), 'ai'),
+    tutor: hasTool(participantTools(facts.code.profileId), 'ai'),
   }
   const participants = new Map<string, PensaParticipantCapabilities>([[code.profileId, code]])
   for (const artist of facts.art) {
     if (artist.profileId === code.profileId) continue
-    if (adult && !artist.level)
-      throw new PensaUnavailable(
-        'Não consegui conferir os recursos de uma pessoa das artes. Tente de novo.',
-      )
     participants.set(artist.profileId, {
       profileId: artist.profileId,
-      rank: artist.level,
+      rank: null,
       studio: false,
       studioAuthoring: authoring,
       pinta: available('pinta', artist.access.pinta, artist.profileId),

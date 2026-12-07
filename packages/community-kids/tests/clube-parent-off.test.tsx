@@ -32,7 +32,7 @@ describe('o Clube desligado pelos pais: a tela da criança', () => {
       'comprar',
     ])
       expect(text.includes(proibido)).toBe(false)
-    const link = screen.getByRole('link', { name: /Ver os meus cursos/ }) as HTMLAnchorElement
-    expect(link.getAttribute('href')).toBe('/cursos')
+    const link = screen.getByRole('link', { name: /Ver as minhas trilhas/ }) as HTMLAnchorElement
+    expect(link.getAttribute('href')).toBe('/trilhas')
   })
 })

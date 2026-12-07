@@ -143,11 +143,9 @@ export class LearnerCourseService {
       viewMode: 'study',
       accessPeriod: scope.period,
       ratingState: state.rating.classificationReasons.length ? 'classification_pending' : 'known',
-      ...('curriculum' in scope && scope.curriculum ? { curriculum: scope.curriculum } : {}),
       ...('accessReason' in scope && scope.accessReason
         ? { accessReason: scope.accessReason }
         : {}),
-      careerLock: { locked: false },
       ...(state.milestones ? { milestones: state.milestones } : {}),
       materialLessonIds: state.materialLessonIds.filter((id) => !locked.has(id)),
       showcaseLessonId: state.showcaseLessonIds.find((id) => !locked.has(id)) ?? null,

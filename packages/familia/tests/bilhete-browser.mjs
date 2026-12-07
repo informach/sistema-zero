@@ -101,7 +101,7 @@ await runFamiliaComponentBrowser(
     const share = page.getByRole('switch')
     assert.equal(await share.isChecked(), false)
     await share.check()
-    await page.getByText(/a escola vai saber das aulas da Jornada/).waitFor()
+    await page.getByText(/a escola vai saber das aulas dos cursos/).waitFor()
 
     await page.setViewportSize({ width: 390, height: 844 })
     await assertNoSideScroll(page, assert, 'pronto')

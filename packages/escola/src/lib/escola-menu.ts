@@ -8,11 +8,11 @@ import {
  * As áreas do app Escola e quem vê cada uma (canvas "Sistema Zero Escola", 04/12/2026). Puro: o
  * menu, o proxy (prefixos protegidos), as páginas e os testes leem daqui.
  *
- * - **Gestão:** Visão da unidade, Turmas, Alunos e famílias, Atividades, Jornada, Formação e o
+ * - **Gestão:** Visão da unidade, Turmas, Alunos e famílias, Atividades, Trilhas, Formação e o
  *   grupo UNIDADE (Equipe, Tablets e crachás, Contrato e vagas, Relatórios).
  * - **Coordenação** (tabela "Quem entra no Escola" do canvas): tudo o que a gestão vê, menos o
  *   contrato com as cobranças e a equipe.
- * - **Professor:** Turmas, Atividades, Jornada e Formação.
+ * - **Professor:** Turmas, Atividades, Trilhas e Formação.
  *
  * A Ajuda fica no pé do menu, para todos. As telas de verdade chegam nas etapas A2 (gestão) e A3
  * (professor); até lá cada área mostra o título e o que vem.
@@ -23,7 +23,7 @@ export const ESCOLA_SECTIONS = [
   'alunos',
   'atividades',
   'oficinas',
-  'jornada',
+  'trilhas',
   'formacao',
   'equipe',
   'tablets',
@@ -92,12 +92,13 @@ const SECTIONS: Record<EscolaSection, SectionDefinition> = {
       'Aqui vão aparecer as oficinas do contrato: quem conduz, o curso escolhido e a agenda de cada turma.',
     roles: ALL,
   },
-  jornada: {
-    href: '/jornada',
-    label: 'Jornada',
-    title: () => 'Jornada',
+  // Trilhas por faixa (U3): as trilhas da faixa das turmas, no lugar da Jornada do Criador.
+  trilhas: {
+    href: '/trilhas',
+    label: 'Trilhas',
+    title: () => 'Trilhas',
     summary: () =>
-      'Aqui vai aparecer o mapa da Jornada do Criador, para escolher a aula que a turma vai fazer e acompanhar a sua própria Jornada.',
+      'Aqui vão aparecer as trilhas da faixa das suas turmas, para fazer cada item com a sua conta e atribuir às turmas.',
     roles: ALL,
   },
   formacao: {
@@ -157,7 +158,7 @@ const MAIN_SECTIONS: readonly EscolaSection[] = [
   'alunos',
   'atividades',
   'oficinas',
-  'jornada',
+  'trilhas',
   'formacao',
 ]
 const UNIT_SECTIONS: readonly EscolaSection[] = ['equipe', 'tablets', 'contrato', 'relatorios']

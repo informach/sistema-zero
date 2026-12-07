@@ -10,6 +10,10 @@ import {
 } from '@sistemazero/core/creations'
 import { canonicalLearnerLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import {
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+} from '@sistemazero/core/studio/recorded-voice'
 import { StudioSchoolWallRuntimeDecisionSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { documentFixture } from '../../studio/src/state/fixtures/projectDocuments'
@@ -63,7 +67,14 @@ type Kind = 'python' | 'python-pro' | 'pro'
 /** O jogo como o C1 guarda (o manifesto selado e as partes), de um documento da versão 3. */
 async function sealedGame(
   kind: Kind,
-  options: { name?: string; revision?: number; multiplayer?: boolean; code?: string } = {},
+  options: {
+    name?: string
+    revision?: number
+    multiplayer?: boolean
+    code?: string
+    /** O material guardado no lugar da nave (a fala gravada da criança, por exemplo). */
+    asset?: Record<string, unknown>
+  } = {},
 ) {
   const python =
     kind === 'pro' ? null : await pythonEnvironmentFixture(kind === 'python' ? 'classic' : 'pro')
@@ -88,7 +99,8 @@ async function sealedGame(
   const program: typeof base = options.code
     ? JSON.parse(JSON.stringify(base).replaceAll('console.log(42)', options.code))
     : base
-  const assetText = JSON.stringify(ASSET)
+  const asset = options.asset ?? ASSET
+  const assetText = JSON.stringify(asset)
   const requirements = {
     envelopeVersion: 2,
     projectFormat: 3,
@@ -103,7 +115,7 @@ async function sealedGame(
     assets: [sha(assetText)],
   })
   const fingerprint = await studioContentFingerprint(
-    copyStudioProjectJson({ ...program, assets: [ASSET] }),
+    copyStudioProjectJson({ ...program, assets: [asset] }),
   )
   if (!fingerprint) throw new Error('Impressão ausente')
   const revision = options.revision ?? 3
@@ -615,6 +627,70 @@ describe('D2: a extensão em construção (o Multiplayer escondido) não vai ao 
   })
 })
 
+describe('a voz gravada da criança não vai ao mural da escola (proteção do menor, 07/12/2026)', () => {
+  const voices = [
+    {
+      id: 'fala-1',
+      name: 'fala-1',
+      kind: 'audio',
+      dataUrl: 'data:audio/mpeg;base64,CCCC',
+      capture: 'microphone',
+    },
+    {
+      id: 'oi',
+      name: 'oi-gato',
+      kind: 'audio',
+      dataUrl: 'data:audio/mpeg;base64,CCCC',
+      capture: 'microphone',
+    },
+  ]
+  test('mandar, jogar, o ambiente e o Pro recusam com o código e a frase, sem ir ao Members', async () => {
+    // Quem só joga (o colega) lê a frase neutra; quem manda, a frase com "a sua voz" (abaixo).
+    for (const kind of ['python', 'pro'] as const)
+      for (const asset of voices) {
+        const game = await sealedGame(kind, { asset })
+        const h = harness(game)
+        for (const [route, path] of [
+          [h.routes.schoolWallPlay, 'jogar'],
+          [h.routes.schoolWallRuntime, 'ambiente'],
+          [h.routes.schoolWallPro, 'pro'],
+        ] as const) {
+          const response = await route.POST(req(`/${POST}/${path}`), ctx())
+          const body = (await response.json()) as { error: { code: string; message?: string } }
+          expect([response.status, body.error.code, body.error.message]).toEqual([
+            409,
+            'SCHOOL_WALL_RECORDED_VOICE',
+            STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+          ])
+        }
+        expect([h.hmacCalls.length, h.built.length]).toEqual([0, 0])
+        // Mandar o próprio jogo: o serviço das escolas não é chamado.
+        const mine = await sealedGameFor(PROFILE, kind, { asset })
+        const tabletCalls: string[] = []
+        const routes = createSchoolWallRoutes({
+          tablet: {
+            readSession: async () => claims,
+            gatewayFetch: async <T = unknown>(path: string): Promise<GatewayResponse<T>> => {
+              tabletCalls.push(path)
+              return { status: 201, body: {} as T }
+            },
+          },
+          gateway: { gatewayFetchHmac: async () => ({ status: 200, body: ownDraft(mine) }) },
+          storage: { open: async (objectKey) => blob(mine.objects.get(objectKey)) },
+        })
+        const body = JSON.stringify({ lessonId: LESSON, blockId: BLOCK, requestId: randomUUID() })
+        const sent = await routes.schoolWallSubmit.POST(req('/enviar', SESSION, body))
+        const refusal = (await sent.json()) as { error: { code: string; message?: string } }
+        expect([sent.status, refusal.error.code, refusal.error.message]).toEqual([
+          409,
+          'SCHOOL_WALL_RECORDED_VOICE',
+          STUDIO_RECORDED_VOICE_REFUSAL,
+        ])
+        expect(tabletCalls).toEqual([])
+      }
+  })
+})
+
 function blob(bytes: Uint8Array | undefined) {
   return bytes
     ? {
@@ -644,7 +720,11 @@ function ownDraft(game: Awaited<ReturnType<typeof sealedGame>>) {
 }
 
 /** O mesmo jogo guardado no endereço de outro perfil (o próprio crachá, ao mandar). */
-async function sealedGameFor(owner: string, kind: Kind, options: { multiplayer?: boolean } = {}) {
+async function sealedGameFor(
+  owner: string,
+  kind: Kind,
+  options: { multiplayer?: boolean; asset?: Record<string, unknown> } = {},
+) {
   const game = await sealedGame(kind, options)
   const objects = new Map<string, Uint8Array>()
   const rename = (key: string) => key.replaceAll(AUTHOR, owner)

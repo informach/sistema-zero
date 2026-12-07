@@ -175,7 +175,11 @@ export function GuardedChildClient({
           hidden={tab !== item.id}
         >
           {item.id === 'progresso' && dashboard ? (
-            <GuardedChildProgress name={profile.label} read={dashboard} />
+            <GuardedChildProgress
+              name={profile.label}
+              read={dashboard}
+              canEditDetails={editsDetails}
+            />
           ) : null}
           {item.id === 'escola' && school && tab === 'escola' ? (
             <ChildSchoolPanel profileId={profile.profileId} name={profile.label} school={school} />

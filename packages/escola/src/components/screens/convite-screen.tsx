@@ -32,10 +32,10 @@ const WHAT_YOU_DO: Record<string, readonly string[]> = {
     'Ver o que cada turma praticou, com a BNCC Computação',
   ],
   professor: [
-    'Atribuir aulas da Jornada e atividades às suas turmas',
+    'Atribuir aulas das trilhas e atividades às suas turmas',
     'Acompanhar o que cada aluno fez nas atividades da escola',
     'Conversar com os alunos nos recados de cada atividade',
-    'Fazer a formação e a Jornada do professor',
+    'Fazer a formação e os itens das trilhas com a sua conta',
   ],
 }
 

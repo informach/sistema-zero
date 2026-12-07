@@ -1285,7 +1285,7 @@ export class ShowcaseService {
         !capabilities?.includes('studio') ||
         (cmd.studioMeta?.pro && !capabilities.includes('pro'))
       )
-        throw new PostingNotAllowedError('A jornada adulta ainda não libera este projeto')
+        throw new PostingNotAllowedError('Sua conta ainda não tem a ferramenta deste projeto')
     }
     // Destino (lote 17): a oficina ao vivo só vai ao Mural dos Criadores e não passa pela guarda
     // dele (a vaga da oficina é por criança); o resto, o Mural dos Criadores (com a guarda) ou o

@@ -13,7 +13,7 @@ const one = (value: string | string[] | undefined) => (typeof value === 'string'
 
 /**
  * P3 Atividades (A3): o catálogo da Biblioteca Escolar, só com a biblioteca contratada para as
- * turmas de quem lê. Sem turma coberta, nem lê o catálogo: a tela leva à Jornada.
+ * turmas de quem lê. Sem turma coberta, nem lê o catálogo: a tela leva às Trilhas.
  */
 export default async function AtividadesPage({
   searchParams,

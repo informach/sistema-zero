@@ -11,6 +11,10 @@ import { readVerifiedCreationGzip, UnverifiedGzipContent } from '@sistemazero/co
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import {
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
@@ -55,6 +59,19 @@ export class SchoolWallUnreleasedExtensionError extends Error {
   readonly code = 'SCHOOL_WALL_UNRELEASED_EXTENSION'
   constructor() {
     super(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
+  }
+}
+
+/**
+ * Proteção do menor (07/12/2026): o jogo tem a voz gravada da criança (as falas da Cena Viva). Não
+ * vai ao mural da escola nem abre nele: o mural é visto pela turma. A mensagem é a frase de quem
+ * manda (a do core); quem só joga (o colega, a professora) recebe a frase neutra, escolhida por quem
+ * responde (`STUDIO_RECORDED_VOICE_VIEWER_REFUSAL`).
+ */
+export class SchoolWallRecordedVoiceError extends Error {
+  readonly code = 'SCHOOL_WALL_RECORDED_VOICE'
+  constructor() {
+    super(STUDIO_RECORDED_VOICE_REFUSAL)
   }
 }
 
@@ -218,6 +235,8 @@ export async function readSchoolWallProject(input: {
     // A impressão do conteúdo é a da versão aprovada: outro jogo nunca abre no lugar dele.
     if ((await studioContentFingerprint(raw)) !== download.item.contentFingerprint)
       throw new SchoolWallFileInvalidError()
+    // A voz gravada da criança não vai à turma (mandar e jogar, no Kids e no Escola).
+    if (studioProjectHasRecordedVoice(project)) throw new SchoolWallRecordedVoiceError()
     return {
       project,
       revision: download.item.revision,
@@ -230,7 +249,11 @@ export async function readSchoolWallProject(input: {
     }
   } catch (error) {
     input.signal.throwIfAborted()
-    if (error instanceof SchoolWallUnreleasedExtensionError) throw error
+    if (
+      error instanceof SchoolWallUnreleasedExtensionError ||
+      error instanceof SchoolWallRecordedVoiceError
+    )
+      throw error
     if (
       error instanceof SchoolWallFileInvalidError ||
       error instanceof UnverifiedGzipContent ||

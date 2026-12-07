@@ -8,7 +8,6 @@ import {
 } from '../../src/application/parent-controls/parent-controls.service'
 import { SchoolZappyService } from '../../src/application/school-access/school-zappy.service'
 import type { Course } from '../../src/domain/course/course'
-import { CourseJourneyLockedError } from '../../src/domain/course/course.errors'
 import type { CourseSession } from '../../src/domain/course/course-distribution'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import {
@@ -242,10 +241,9 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
     return new CheckAccessService(
       { findCourseById: async () => canonical, findCourseBySlug: async () => canonical } as never,
       { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
-      { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
+      { owners: async () => [] } as never,
       () => now,
       {} as never,
-      { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
       { adultCopiesOf: async () => [], adultJourneyConverted: async () => true },
       {
         staffJourneyLicensed: async (_user: string, ids: readonly string[]) => {
@@ -294,27 +292,13 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
 
   test('revisão: antes da conversão, a licença abre só pela cópia provada; depois, pelo canônico', async () => {
     const copy = { id: '33333333-3333-4333-8333-333333333333', slug: 'jornada-cade-adulto' }
-    const states: string[][] = []
-    const licenses = (
-      copies: { id: string; slug: string }[],
-      converted: boolean,
-      lockedIds: string[] = [],
-    ) =>
+    const licenses = (copies: { id: string; slug: string }[], converted: boolean) =>
       new CheckAccessService(
         { findCourseById: async () => canonical, findCourseBySlug: async () => canonical } as never,
         { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
-        { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
+        { owners: async () => [] } as never,
         () => now,
         {} as never,
-        {
-          courseState: async (_user: string, ids: readonly string[]) => {
-            states.push([...ids])
-            return {
-              locks: new Map(lockedIds.map((id) => [id, { locked: true, reason: 'stage' }])),
-              courseContexts: new Map(),
-            }
-          },
-        } as never,
         { adultCopiesOf: async () => copies, adultJourneyConverted: async () => converted },
         { staffJourneyLicensed: async () => true },
       )
@@ -327,28 +311,27 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
         (reason: unknown) => reason,
       ),
     ).toBeInstanceOf(AccessDeniedError)
-    expect(states).toEqual([])
-    // Com a cópia provada: abre, e a trava e o currículo são os da cópia.
+    // Com a cópia provada: abre (a posição na Jornada não trava mais, T7; sem currículo, FC1).
     const opened = await open(licenses([copy], false))
     expect(opened.entitlement.toSnapshot().sourceId).toBe('school-staff')
-    expect(states.at(-1)).toEqual([copy.id, canonical.id])
-    expect(
-      await open(licenses([copy], false, [copy.id])).then(
-        () => null,
-        (reason: unknown) => reason,
-      ),
-    ).toBeInstanceOf(CourseJourneyLockedError)
+    expect('curriculum' in opened).toBe(false)
     // Depois da conversão: o canônico, mesmo sem cópia.
-    await open(licenses([], true))
-    expect(states.at(-1)).toEqual([canonical.id])
+    expect((await open(licenses([], true))).entitlement.toSnapshot().sourceId).toBe('school-staff')
   })
 })
 
 describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
+  const BAND: Record<string, string> = {
+    ef4: 'explorador',
+    ef5: 'construtor',
+    ef7: 'inventor',
+    em2: 'visionario',
+  }
   const status = (grade: string, zappy: string, zappyOn: boolean) => ({
     institutionId: ESCOLA,
     classId: CONTRATO,
     grade,
+    ageBand: BAND[grade],
     zappy,
     open: zappyOn,
     sessionId: null,
@@ -376,11 +359,16 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
     expect(calls.n).toBe(0)
   })
 
-  test('até o 5º ano, desligado; do 6º ao 9º, só com a aula aberta; no médio, pela turma', async () => {
+  test('Faísca e Explorador, desligado; Construtor a Arquiteto, só com a aula aberta; Visionário, pela turma', async () => {
     expect(await zappy(true, status('ef4', 'desligado', false)).control(PERFIL)).toEqual({
       aiChat: false,
       rule: 'desligado',
-      reason: 'ano',
+      reason: 'faixa',
+    })
+    // O 5º ano é Construtor: o Zappy vale na aula aberta, não fica desligado pelo ano.
+    expect(await zappy(true, status('ef5', 'em_aula', false)).control(PERFIL)).toMatchObject({
+      aiChat: false,
+      reason: 'aula',
     })
     expect(await zappy(true, status('ef7', 'em_aula', false)).control(PERFIL)).toEqual({
       aiChat: false,
@@ -426,7 +414,7 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
     expect(calls.n).toBe(0)
     expect(await zappy(true, status('ef4', 'desligado', false)).parentView(PERFIL)).toEqual({
       aiChat: false,
-      reason: 'ano',
+      reason: 'faixa',
     })
     expect(await zappy(true, status('em2', 'livre', true)).parentView(PERFIL)).toEqual({
       aiChat: true,
@@ -460,7 +448,7 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
     const school = zappy(true, status('ef4', 'desligado', false))
     const parents = new ParentControlsService(repo, clock, undefined, school)
     expect(await parents.aiChatRefusal(actor)).toBe(
-      'A escola deixa o Zappy desligado até o 5º ano.',
+      'Na sua faixa, a escola deixa o Zappy desligado.',
     )
     expect(await parents.aiChatAllowed(actor)).toBe(false)
     repo.rows.set(PERFIL, {
@@ -473,6 +461,7 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
       shareJourneyCompletionsWithSchool: false,
       liveVoice: true,
       liveChat: true,
+      recordedVoices: false,
       updatedBy: PERFIL,
       updatedAt: clock(),
     })

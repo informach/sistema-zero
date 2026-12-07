@@ -2,11 +2,11 @@ import { studioAiProviderMetadataValid } from '@sistemazero/core/ai-credits'
 import { ValidationError } from '@sistemazero/core/errors'
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { StudioAiUsageService } from '../../../application/ai-usage/studio-ai-usage.service'
+import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import { StudioAiUnavailableError } from '../../../domain/ai-usage/studio-ai.errors'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
 
@@ -17,7 +17,8 @@ export function studioAiUsageRoutes(deps: {
   service?: StudioAiUsageService
   internalToken?: string
   accessCheck: AccessCheckService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador). */
+  adultTools?: AdultToolGate
   /** Chaves dos pais: a conversa desligada recusa reservas novas da criança. */
   parentControls?: Pick<ParentControlsService, 'aiChatRefusal'>
 }) {

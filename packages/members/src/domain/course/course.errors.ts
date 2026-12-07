@@ -26,12 +26,6 @@ export class LessonLockedError extends DomainError {
   }
 }
 
-const JOURNEY_LOCK_MESSAGES = {
-  'foundation-first': 'Conclua e publique o curso-base desta etapa para liberar este curso',
-  'tier-reward': 'Este curso é uma recompensa: complete os cursos da etapa para liberar',
-  'future-tier': 'Continue sua jornada para liberar este curso',
-} as const
-
 /**
  * Jornada única (J7): depois da conversão do histórico, a cópia antiga `-adulto` mudou para o curso
  * canônico da Jornada. O app leva a pessoa ao endereço novo (a aula pelo mapa da equivalência).
@@ -43,26 +37,6 @@ export class CourseMovedError extends DomainError {
     readonly lessonId?: string,
   ) {
     super('Este curso agora fica na Jornada do Criador, no endereço novo.')
-  }
-}
-
-/** Curso futuro na jornada, aguardando o curso-base, ou bônus-recompensa da etapa. → 423. */
-export class CourseJourneyLockedError extends DomainError {
-  readonly code = 'COURSE_CAREER_LOCKED'
-  constructor(
-    readonly reason: keyof typeof JOURNEY_LOCK_MESSAGES,
-    readonly requiredLevel?: string,
-    readonly curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement,
-  ) {
-    super(
-      curriculum && reason === 'foundation-first'
-        ? curriculum.role.startsWith('mastery-')
-          ? 'Conclua o nível anterior ou a entrada desta Maestria para abrir este curso.'
-          : curriculum.role === 'base3d'
-            ? 'Conclua o curso 2D da trilha para começar a versão 3D.'
-            : 'Conclua os cursos 2D e 3D da trilha para abrir a missão, os Poderes e os extras.'
-        : JOURNEY_LOCK_MESSAGES[reason],
-    )
   }
 }
 
@@ -108,14 +82,6 @@ export class CloneSameAudienceError extends DomainError {
   }
 }
 
-/** Já existe outro curso no mesmo slot da etapa da jornada. → 409. */
-export class JourneySlotConflictError extends DomainError {
-  readonly code = 'CAREER_SLOT_CONFLICT'
-  constructor(message = 'Já existe um curso nesta posição da jornada') {
-    super(message)
-  }
-}
-
 /**
  * Trocar a modalidade (gravado ⇄ ao vivo) de um curso que já tem turma das oficinas. A turma é
  * feita das aulas do curso ao vivo: virar gravado deixaria a turma sem curso. → 409.
@@ -157,20 +123,6 @@ export class NoPublishedLessonError extends DomainError {
 export class CourseConflictError extends DomainError {
   readonly code = 'CONCURRENCY_CONFLICT'
   constructor(message = 'Curso alterado por outra operação') {
-    super(message)
-  }
-}
-
-/**
- * Curso obrigatório Kids precisa de uma aula publicada com vitrine. Recusa publicar
- * sem essa oportunidade e remover a última de um curso válido. Legado inválido
- * continua editável para permitir reparo. → 409.
- */
-export class NoShowcaseBlockError extends DomainError {
-  readonly code = 'NO_SHOWCASE_BLOCK'
-  constructor(
-    message = 'Publique uma aula com bloco de Estúdio com vitrine (Publicar no Mural) antes de publicar um curso obrigatório da jornada',
-  ) {
     super(message)
   }
 }

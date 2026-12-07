@@ -127,8 +127,6 @@ describe('P1-03: fronteira privada dos direitos', () => {
 describe('P1-03: direito ao jogo pelo Members', () => {
   const app = withErrors(
     arquipelagoInternalRoutes({
-      kidsJourney: { staffPreview: async () => ({ policyVersion: 1 }) } as never,
-      adultJourney: { policy: async () => ({ version: 0, policy: { stages: [] } }) } as never,
       leituras: {} as never,
       objetivos: {} as never,
       direito: {

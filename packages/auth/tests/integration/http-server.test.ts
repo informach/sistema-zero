@@ -50,6 +50,7 @@ import { ReadLearnerLegacyAccessOriginService } from '../../src/application/inte
 import { ReadOwnParentSessionService } from '../../src/application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
 import { ReadPensaParticipantFactsService } from '../../src/application/internal/read-pensa-participant-facts.service'
+import { ReadProfileAgeBandsService } from '../../src/application/internal/read-profile-age-bands.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
@@ -473,6 +474,7 @@ function buildApp(
     readProfileCohort: new ReadProfileCohortService(
       new InMemoryProfileCohortRepository(profilesRepo),
     ),
+    readProfileAgeBands: new ReadProfileAgeBandsService(profilesRepo),
     profiles: {
       listSiblings: new ListSiblingsService(profilesRepo),
       listProfiles,
@@ -2030,6 +2032,49 @@ describe('Auth admin routes (/auth/admin/users)', () => {
     expect(
       (await app.handle(post(path, { accountId: 'invalid', profileId }, headers))).status,
     ).toBe(400)
+  })
+
+  test('faixa etária interna: só o members com token, sem data, e o filtro de perfis', async () => {
+    const { app, users, profilesRepo } = buildApp()
+    const accountId = seedUser(users, { email: 'faixa@example.com', firstName: 'Ana' })
+    const theo = seedProfile(profilesRepo, { accountUserId: accountId, birthDate: '2018-05-14' })
+    const archived = seedProfile(profilesRepo, {
+      accountUserId: accountId,
+      birthDate: '2018-05-14',
+      status: 'archived',
+    })
+    const path = '/auth/internal/profiles/age-bands'
+    const members = { 'x-internal-token': INTERNAL_TOKEN, 'x-consumer-id': 'members' }
+    const body = { profileIds: [theo, archived] }
+    expect((await app.handle(post(path, body))).status).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { 'x-internal-token': INTERNAL_TOKEN }))).status,
+    ).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { ...members, 'x-internal-token': 'errado' }))).status,
+    ).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { ...members, 'x-auth-user-id': accountId }))).status,
+    ).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { ...members, 'x-consumer-id': 'institutions' }))).status,
+    ).toBe(401)
+    const ok = await app.handle(post(path, body, members))
+    expect(ok.status).toBe(200)
+    expect(ok.headers.get('cache-control')).toBe('private, no-store')
+    const result = (await ok.json()) as { bands: unknown }
+    expect(result.bands).toEqual([
+      { profileId: theo, band: expect.any(String) },
+      { profileId: archived, band: null },
+    ])
+    expect(JSON.stringify(result)).not.toContain('05-14')
+    for (const bad of [
+      { profileIds: [] },
+      { profileIds: Array.from({ length: 101 }, () => crypto.randomUUID()) },
+      { profileIds: [theo], extra: true },
+      { profileIds: ['nao-e-uuid'] },
+    ])
+      expect((await app.handle(post(path, bad, members))).status).toBe(400)
   })
 
   test('vínculo de oficina: o segundo responsável da família também escolhe a criança', async () => {
