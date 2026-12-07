@@ -108,7 +108,6 @@ export async function readNativeOwnMissionFacts(
     privileged,
     active,
     hasAccess,
-    now,
     courses: catalogue,
     kids: journeys.kids,
     adult: journeys.adult,

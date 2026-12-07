@@ -171,7 +171,6 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_ACTIVITY_UNAVAILABLE: 409,
   LESSON_CURRICULUM_REFS_INVALID: 400,
   LESSON_LOCKED: 423,
-  COURSE_CAREER_LOCKED: 423,
   ATTACHMENT_NOT_FOUND: 404,
   CONTENT_NOT_FOUND: 404,
   ENTITLEMENT_NOT_FOUND: 404,
@@ -301,11 +300,6 @@ export function buildErrorResponse(input: {
       | { digests: string[] }
       | { familias: string[] }
       | { issues: readonly ActivityPublicationIssue[] }
-    careerLock?: {
-      reason: 'future-tier' | 'foundation-first' | 'tier-reward'
-      requiredLevel?: string
-      curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement
-    }
   }
 } {
   const { error, code } = input

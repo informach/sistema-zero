@@ -7,6 +7,11 @@
   conferências de trava em `check-access.service.ts` (Kids, adulto e Jornada compartilhada) e em
   `learner-legacy-recorded-access.service.ts`. O acesso segue a matrícula, a chave-mestra, a compra e
   a licença de sempre; o `courseState` ainda é lido para o currículo (`curriculum`) até o T8.
+- **Revisão do T7a:** saíram também a trava no baú da unidade (`native-own-gamification.repository.ts`:
+  o acesso ao curso já vem conferido) e na lista de quem recebe o comunicado do professor
+  (`broadcast-eligibility.reader.ts`: com a cobertura da Jornada, é `eligible`). ⚠️ O `courseState`
+  ainda calcula as travas e falha fechado sem política publicada; ele é usado hoje só para o
+  `curriculum` e para recusar com 403 a conta do responsável no curso da criança: separar no T8.
 - **T7b:** o marco do curso (`gamification.repository.ts`) não chama mais
   `beginLockedKidsJourneyMilestone`: o posto, as capacidades e os cursos da Jornada
   (`creator_journey_course_grants`) não mudam mais com o XP, e `xp_events.source_career_slot` deixa

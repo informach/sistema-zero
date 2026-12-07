@@ -15,7 +15,6 @@ import { toGamificationDeltaView } from '../../../application/mappers/views'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
-import { independentCourseAccessReason } from '../../../domain/entitlement/independent-course-access'
 import { localDateSaoPaulo } from '../../../domain/gamification/gamification'
 import {
   MissionNotFoundError,
@@ -343,8 +342,6 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         ),
         module = outline.get(authorized.course.id)?.find((entry) => entry.id === moduleId)
       if (!module) throw new ContentNotFoundError('Unidade não encontrada neste curso')
-      let active: Awaited<ReturnType<typeof readActiveEntitlementsForReservation>> = []
-      let positiveIndependent = false
       if (authorized.course.modality === 'live') {
         if (authorized.liveLessonIds === null) throw new AccessDeniedError()
         await assertNativeLiveCourseRewardOn(
@@ -355,14 +352,12 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
           budget,
         )
       } else if (context.requiresProfileAllocation) {
-        positiveIndependent = (
-          await assertNativeRecordedCourseRewardOn(tx, context, authorized.course, budget)
-        ).independent
+        await assertNativeRecordedCourseRewardOn(tx, context, authorized.course, budget)
       } else {
         if (!authorized.commerceAccessSource || payer === null)
           throw new AccessDeniedError('O baú exige a autorização atual do curso.')
         await budget()
-        active = await readActiveEntitlementsForReservation(
+        const active = await readActiveEntitlementsForReservation(
           tx,
           payer,
           new Date(context.assertCurrent()),
@@ -393,26 +388,8 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
       )
         throw new UnitNotCompletedError()
       if (isParentsCourse(progress.course)) return null
-      if (
-        authorized.course.modality === 'recorded' &&
-        !positiveIndependent &&
-        !independentCourseAccessReason(
-          progress.course.slug,
-          active,
-          new Date(context.assertCurrent()),
-        )
-      ) {
-        const journeys = this.journeys(tx, context, budget),
-          lock =
-            context.identity.kind === 'learner_profile'
-              ? (await journeys.kids.courseState(owner, [progress.course.id])).locks.get(
-                  progress.course.id,
-                )
-              : (await journeys.adult.courseState(owner.userId, [progress.course.id])).locks.get(
-                  progress.course.id,
-                )
-        if (!lock || lock.locked) throw new AccessDeniedError()
-      }
+      // Trilhas por faixa (T7): o acesso ao curso já foi conferido (`authorized` e a fonte comercial
+      // acima); a posição na Jornada não trava mais o baú.
       const now = new Date(context.assertCurrent()),
         result = await new DrizzleGamificationRepository(
           this.db,

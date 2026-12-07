@@ -1,6 +1,5 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
-import type { JourneyCourseLock } from '@sistemazero/core/journey'
 import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { type CourseAudience, isCourseAccessible } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -197,10 +196,7 @@ export class LearnerCoursesService {
     }
     assertCurrent()
     if (!courses.length) return { viewMode: 'study', courses: [] }
-    let journey: {
-      locks: ReadonlyMap<string, JourneyCourseLock>
-      courseContexts: ReadonlyMap<string, CourseCurriculumView>
-    } | null = null
+    let journey: { courseContexts: ReadonlyMap<string, CourseCurriculumView> } | null = null
     if (child && context.kind === 'learner_profile' && !recorded?.teamAccess)
       journey = await this.deps.journey.courseState(
         {

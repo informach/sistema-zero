@@ -172,4 +172,6 @@ fast-forward, sem push.
   cursos liberados pela Jornada; a posição na Jornada deixa de ser gravada no evento.
 - **Decisão (ordem):** as Maestrias saem com as telas delas (U1), as rotas de admin da Jornada com o
   admin novo (U4) e o posto do `/gamification/me` com o contrato das ferramentas (T8).
+- Revisão do T7a: a Jornada também deixou de travar o baú da unidade e o comunicado do professor;
+  sobras de código e comentários limpos. A trava sequencial das aulas continua.
 

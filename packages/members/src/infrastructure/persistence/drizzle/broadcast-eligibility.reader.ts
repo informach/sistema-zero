@@ -155,12 +155,8 @@ export class DrizzleBroadcastEligibilityReader implements BroadcastEligibilityRe
           !(await coverage(profile.profileId, { kind: 'journey', audience: 'kids' }))
         )
           return 'license_ended'
-        const state = await this.deps.journey.courseState(
-          { userId: profile.profileId, accountId: profile.creatorAccountSnapshotId },
-          [course.id],
-        )
-        assertCurrent()
-        return state.locks.get(course.id)?.locked ? 'learning_locked' : 'eligible'
+        // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
+        return 'eligible'
       }
       const selectedCourse =
         request.audience.kind === 'course'

@@ -17,7 +17,6 @@ export async function readMissionCatalogue(input: {
   privileged: boolean
   active: readonly EntitlementAggregate[]
   hasAccess: MissionAccessPredicate
-  now: () => Date
   courses: Pick<
     CourseRepository,
     'listPublishedCourses' | 'findAccessibleCoursesBySlugs' | 'adultJourneyReading'

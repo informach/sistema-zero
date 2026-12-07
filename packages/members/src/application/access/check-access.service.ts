@@ -173,7 +173,7 @@ export class CheckAccessService {
     )
     if (!entitlement) throw new AccessDeniedError()
     const active = await this.entitlements.listActiveByUser(userId, this.clock())
-    // Curso para pais fica fora da Jornada: sem trava de posto, sem currículo.
+    // Curso para pais fica fora da Jornada: sem currículo.
     if (parentsCourse)
       return {
         course,
@@ -209,8 +209,9 @@ export class CheckAccessService {
    * Jornada única (J4c): o adulto no curso canônico da Jornada. Vale a chave-mestra do adulto
    * (`all_courses`) ou a compra antiga da cópia `-adulto` (pela equivalência provada). A compra
    * pelo slug do canônico é a do Kids (para a criança) e não abre o curso para o adulto: os
-   * produtos são vendidos à parte. A trava é a da Jornada adulta, lida pelo curso que o currículo
-   * adulto cita: a cópia que deu o acesso até a conversão da J5, o canônico depois dela. Antes da
+   * produtos são vendidos à parte. O currículo é lido pelo curso que o currículo adulto cita: a
+   * cópia que deu o acesso até a conversão da J5, o canônico depois dela (a posição na Jornada não
+   * trava mais o curso, trilhas por faixa T7). Antes da
    * conversão, sem cópia provada o curso ainda não está na Jornada adulta e o adulto não o abre;
    * depois dela (J7), a chave-mestra do adulto abre o curso da Jornada mesmo sem cópia (o curso
    * novo da Jornada já nasce sem cópia).
@@ -253,8 +254,7 @@ export class CheckAccessService {
       session.schoolStaffInstitutionIds?.length
     ) {
       // Revisão da E6: a licença do professor segue a régua do adulto. Antes da conversão, sem
-      // cópia provada o curso não está na Jornada adulta (e a trava e o currículo são lidos pela
-      // cópia); depois dela, pelo canônico.
+      // cópia provada o curso não está na Jornada adulta (e o currículo é lido pela cópia); depois dela, pelo canônico.
       const copy = (await journeyConverted()) ? undefined : copies[0]
       if (
         (copy || converted) &&
