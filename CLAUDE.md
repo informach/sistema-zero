@@ -33,9 +33,18 @@ bun run --filter @sistemazero/<servico> db:generate | db:migrate         # Drizz
 Tipos globais são divididos em quatro runners independentes pelo
 `scripts/ci/typecheck-workspaces.mjs`, com um compilador por runner e heap8GB.
 A descoberta inclui todo workspace com script typecheck, mesmo sem duração
-medida. Os custos só balanceiam. O check obrigatório `ci` espera todos os grupos
-e falha explicitamente se algum falhar/cancelar/pular; não transformar isso em
-skip bem-sucedido. Demais suítes/deploy/concurrency permanecem obrigatórios.
+medida. Os custos só balanceiam. As suítes rodam em seis partes paralelas, que
+começam junto com o typecheck: `ci-estudio` (só a suíte do Estúdio, com a CPU do
+runner inteira), `ci-pacotes` (pacotes web e serviços, gravador e kits do Estúdio),
+`ci-banco` (PostgreSQL real, na ordem original), `ci-multiplayer` (espera o kernel
+certificado), `ci-sandbox` (imagem do Studio Pro e objetivos Python/3D sem rede) e
+`ci-demais` (lint, barreira de manutenção, arquivos gerados, Molda, aulas). O check
+obrigatório `ci` só agrega: precisa do typecheck, do kernel e de todas as partes e
+falha explicitamente se algum falhar/cancelar/pular; não transformar isso em skip
+bem-sucedido. Passo novo vai para a parte dos passos de que depende e também entra em
+`scripts/ci/ci-paralelo-passos.json`: `scripts/ci/ci-paralelo.test.ts` reprova passo
+sumido, repetido, fora da parte das suas dependências ou com outro Python.
+Demais suítes/deploy/concurrency permanecem obrigatórios.
 
 Roda em push na `staging` e em PR para a `main`: `biome ci`, `bun test` e `typecheck` de todos os
 pacotes, mais e2e Playwright (Kids, Estúdio em Chromium/Firefox/WebKit, Molda Cenários e outros).

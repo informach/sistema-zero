@@ -69,8 +69,12 @@ test('o deploy depende também da produção do artefato qualificado', () => {
 })
 
 test('a suíte principal recebe a mesma revisão e não prepara serviços após produtor reprovado', () => {
-  const consumer = jobs.ci!
-  expect(consumer.needs).toContain('multiplayer-kernel')
+  // A parte do Multiplayer só começa com o produtor verde (sem `if`, o GitHub a pula); o `ci`
+  // obrigatório também precisa dele e reprova explicitamente em qualquer outro resultado.
+  const consumer = jobs['ci-multiplayer']!
+  expect(consumer.needs).toEqual(['multiplayer-kernel'])
+  expect(consumer.if).toBeUndefined()
+  expect(jobs.ci!.needs).toContain('multiplayer-kernel')
   const download = consumer.steps.findIndex(
     (step) =>
       step.uses === 'actions/download-artifact@v4' &&
@@ -87,7 +91,7 @@ test('a suíte principal recebe a mesma revisão e não prepara serviços após 
     path: '.cache/multiplayer-sim',
   })
   expect(consumer.steps[run]!.env?.MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL).toBe('1')
-  const gate = consumer.steps.find((step) => step.env?.KERNEL_RESULT !== undefined)
+  const gate = jobs.ci!.steps.find((step) => step.env?.KERNEL_RESULT !== undefined)
   if (!gate?.run) throw new Error('Barreira do produtor ausente.')
   const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
   for (const result of ['success', 'failure', 'cancelled', 'skipped', '']) {
