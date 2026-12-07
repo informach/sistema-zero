@@ -21,6 +21,8 @@ export interface MultiplayerPreviewDocumentRequest {
     readonly declarationRules: unknown
     readonly appearance: Game2dMultiplayerPreludeData['appearance']
     readonly controls: Game2dMultiplayerPreludeData['controls']
+    /** Dados do motor fora das regras (o mapa publicado do Mundo 3D). */
+    readonly engineData?: unknown
   }>
 }
 

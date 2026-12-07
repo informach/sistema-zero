@@ -57,6 +57,13 @@ function recorder(handlers: {
 }
 
 describe.skipIf(!databaseUrl)('Gravação com estados finais no PostgreSQL', () => {
+  /**
+   * O encontro começou há meia hora, pelo relógio de verdade: o provedor da gravação usa o relógio
+   * real, e uma data fixa vira bomba-relógio quando a guarda da gravação (30 dias) vence e a
+   * retirada da gravação vencida entra em ação (o que aconteceu em 07/12/2026 às 18h UTC).
+   */
+  const START = new Date(Math.floor(Date.now() / 60_000) * 60_000 - 30 * 60_000).toISOString()
+  const END = new Date(Date.parse(START) + 60 * 60_000).toISOString()
   let connection: DbConnection
   /** The live course is read through the port; its SQL adapter has its own test. */
   const liveCourses = new InMemoryLiveCourses((course, blocks) =>
@@ -73,7 +80,7 @@ describe.skipIf(!databaseUrl)('Gravação com estados finais no PostgreSQL', () 
     const repository = new DrizzleLiveRepository(connection.db)
     const service = new LiveService(
       repository,
-      () => new Date('2026-11-07T17:00:00Z'),
+      () => new Date(START),
       { assertOwnership: async () => ({ name: 'Criador' }) },
       { mediaReady: true, courses: liveCourses },
     )
@@ -92,18 +99,14 @@ describe.skipIf(!databaseUrl)('Gravação com estados finais no PostgreSQL', () 
       accessDays: 30,
       teacherIds: [ana.id, bruna.id],
       recordingPolicy: { purpose: 'cohort_replay', retentionDays: 30 },
-      schedule: [{ startsAt: '2026-11-07T17:00:00Z', endsAt: '2026-11-07T18:00:00Z' }],
+      schedule: [{ startsAt: START, endsAt: END }],
     })
-    await syntheticRecordingAdmission(
-      repository,
-      sessions[0]!.occurrenceId,
-      new Date('2026-11-07T17:00:00Z'),
-    )
+    await syntheticRecordingAdmission(repository, sessions[0]!.occurrenceId, new Date(START))
     await repository.transaction(cohort.id, (aggregate) => {
       const occurrence = aggregate.occurrences[0]!
       occurrence.state = state
       occurrence.conductorId = conducted ? bruna.id : null
-      occurrence.teachers = { [bruna.id]: '2026-11-07T17:00:00.000Z' }
+      occurrence.teachers = { [bruna.id]: START }
       if (state === 'live') occurrence.recording.state = 'recording'
     })
     const session = sessions[0]!
@@ -240,7 +243,7 @@ describe.skipIf(!databaseUrl)('Gravação com estados finais no PostgreSQL', () 
       status: 'active' as const,
       createdAt: new Date().toISOString(),
       leaseEndsAt: new Date(Date.now() + 600_000).toISOString(),
-      hardEndsAt: '2026-11-07T18:00:00.000Z',
+      hardEndsAt: END,
       resources: [
         {
           mid: '0',

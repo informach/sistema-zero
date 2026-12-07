@@ -1,4 +1,8 @@
 import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
+import {
+  EXTENSION_WORKSPACE_DATA_KEYS,
+  isStorableExtensionWorkspaceData,
+} from '../blockly/extensionDataKeys'
 import { projectMetadataSnapshot } from '../core/projectMetadata'
 /** Validação compartilhada de projetos. Sem React, Blockly, disco ou efeitos de gravação. */
 
@@ -513,8 +517,18 @@ const BASELINE_PERMISSIONS = new Set<string>(STUDENT_BASELINE_PERMISSIONS)
 function declaresOnlyBaselinePermissions(id: string): boolean {
   const ext = findExtension(id)
   if (!ext) return false
-  return ext.manifest.permissions.every((p) => BASELINE_PERMISSIONS.has(p))
+  return ext.manifest.permissions.every(
+    (p) => BASELINE_PERMISSIONS.has(p) || EDITOR_CONSENTED_PERMISSIONS.has(p),
+  )
 }
+
+/**
+ * Permissões que valem só no EDITOR e já têm consentimento próprio, então abrir o projeto não
+ * liga nada sensível. `microphone`: o gravador das falas da Cena Viva só aparece com a
+ * autorização dos responsáveis (`recordedSpeechAllowed`, que vem desligada) e a prévia nunca
+ * recebe o microfone (`frame-permissions.ts` não o delega; o `permissionGuard` não o lista).
+ */
+const EDITOR_CONSENTED_PERMISSIONS = new Set<string>(['microphone'])
 
 /** Valida `installedExtensions` vindos de um JSON não confiável. */
 export function sanitizeImportedExtensions(raw: unknown): InstalledExtension[] {
@@ -765,9 +779,17 @@ function describeBlocklyValidationFailure(
   }
   const rootKeys = Object.keys(raw)
   const extraRoot = rootKeys.find(
-    (k) => k !== 'blocks' && k !== 'variables' && k !== BEHAVIOR_AREAS_STATE_KEY,
+    (k) =>
+      k !== 'blocks' &&
+      k !== 'variables' &&
+      k !== BEHAVIOR_AREAS_STATE_KEY &&
+      !EXTENSION_WORKSPACE_DATA_KEYS.has(k),
   )
   if (extraRoot) return `chave de raiz inesperada: "${extraRoot}"`
+  const badData = rootKeys.find(
+    (k) => EXTENSION_WORKSPACE_DATA_KEYS.has(k) && !isStorableExtensionWorkspaceData(raw[k]),
+  )
+  if (badData) return `dados de extensão fora do formato: "${badData}"`
   if (!hasValidBehaviorAreasStateVersion(raw)) {
     return `versão das áreas de comportamento inesperada: ${JSON.stringify(raw[BEHAVIOR_AREAS_STATE_KEY])} (suportadas ${BEHAVIOR_AREAS_MIN_MIGRATABLE_STATE_VERSION}–${BEHAVIOR_AREAS_STATE_VERSION})`
   }
@@ -978,7 +1000,16 @@ function isEmptyWorkspaceState(raw: unknown): boolean {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !isPlainRecord(raw)) return false
   // Sem a seção `blocks` não há bloco nenhum; só as chaves que o Blockly/nós
   // carimbamos por fora podem sobrar. Chave estranha volta a ser motivo de aviso.
-  if (!Object.keys(raw).every((key) => key === 'variables' || key === BEHAVIOR_AREAS_STATE_KEY)) {
+  // Os dados de uma extensão de chapéus (o palco da Cena Viva arrumado antes do primeiro
+  // "Quando") também: o palco viaja na IR, e o modo o reconstrói de lá.
+  if (
+    !Object.keys(raw).every(
+      (key) =>
+        key === 'variables' ||
+        key === BEHAVIOR_AREAS_STATE_KEY ||
+        (EXTENSION_WORKSPACE_DATA_KEYS.has(key) && isStorableExtensionWorkspaceData(raw[key])),
+    )
+  ) {
     return false
   }
   if (!hasValidBehaviorAreasStateVersion(raw)) return false
@@ -1203,11 +1234,23 @@ function isSupportedBlocklyWorkspaceState(
   const rootKeys = Object.keys(raw)
   if (
     rootKeys.some(
-      (key) => key !== 'blocks' && key !== 'variables' && key !== BEHAVIOR_AREAS_STATE_KEY,
+      (key) =>
+        key !== 'blocks' &&
+        key !== 'variables' &&
+        key !== BEHAVIOR_AREAS_STATE_KEY &&
+        !EXTENSION_WORKSPACE_DATA_KEYS.has(key),
     )
   ) {
     return false
   }
+  // Os dados de uma extensão de chapéus (o palco da Cena Viva): objeto plano e pequeno.
+  if (
+    rootKeys.some(
+      (key) =>
+        EXTENSION_WORKSPACE_DATA_KEYS.has(key) && !isStorableExtensionWorkspaceData(raw[key]),
+    )
+  )
+    return false
   if (!hasValidBehaviorAreasStateVersion(raw)) return false
 
   const blocksSection = raw.blocks

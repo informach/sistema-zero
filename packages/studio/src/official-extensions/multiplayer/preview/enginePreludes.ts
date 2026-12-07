@@ -7,7 +7,12 @@
 import type { JavaScriptClassicResources } from '../../../runtime/javascript/classicDocument'
 import type { Game2dMultiplayerPreludeData } from './game2dBootstrap'
 
-export type MultiplayerPreviewEngineId = 'game-2d' | 'game-2d-advanced' | 'game-3d'
+export type MultiplayerPreviewEngineId =
+  | 'game-2d'
+  | 'game-2d-advanced'
+  | 'game-3d'
+  | 'game-3d-advanced'
+  | 'world-3d'
 
 export type PrepareEngineMultiplayerResources = (
   resources: JavaScriptClassicResources,
@@ -22,6 +27,9 @@ const LOADERS: Readonly<
   'game-2d-advanced': async () =>
     (await import('./gameKitPrelude')).prepareGameKitMultiplayerResources,
   'game-3d': async () => (await import('./game3dPrelude')).prepareGame3dMultiplayerResources,
+  'game-3d-advanced': async () =>
+    (await import('./gameKit3DPrelude')).prepareGameKit3DMultiplayerResources,
+  'world-3d': async () => (await import('./world3dPrelude')).prepareWorld3dMultiplayerResources,
 })
 
 /**
@@ -30,7 +38,13 @@ const LOADERS: Readonly<
  */
 export const MULTIPLAYER_PREVIEW_LOADING: Readonly<
   Record<MultiplayerPreviewEngineId, 'classic' | 'module'>
-> = Object.freeze({ 'game-2d': 'classic', 'game-2d-advanced': 'classic', 'game-3d': 'module' })
+> = Object.freeze({
+  'game-2d': 'classic',
+  'game-2d-advanced': 'classic',
+  'game-3d': 'module',
+  'game-3d-advanced': 'module',
+  'world-3d': 'module',
+})
 
 /**
  * A página da criança (index.html e os extras em HTML) roda código ao ser lida: um `<script>` ou

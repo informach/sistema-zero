@@ -25,6 +25,12 @@ export interface Game2dMultiplayerPreludeData {
     import('../simulator/rulesControls').SimulatorControls,
     'movement' | 'buttons'
   >
+  /**
+   * Dados do motor preparados pela execução, fora das regras (o mapa publicado do Mundo 3D, que a
+   * ponte confere contra o hash das regras e contra a foto do próprio mundo). Os outros motores
+   * não usam.
+   */
+  readonly engineData?: unknown
 }
 
 const apply = Reflect.apply

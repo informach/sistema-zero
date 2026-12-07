@@ -43,11 +43,24 @@ describe('laboratório do Multiplayer: insumos', () => {
     expect(
       labSupport({ installedExtensions: [{ id: 'game-3d', version: '1.0.0' }, multiplayer] }),
     ).toEqual({ ok: true, engineId: 'game-3d' })
-    for (const id of ['game-3d-advanced', 'world-3d'])
-      expect(labSupport({ installedExtensions: [{ id, version: '1.0.0' }, multiplayer] })).toEqual({
-        ok: false,
-        code: 'engine',
-      })
+    expect(
+      labSupport({
+        installedExtensions: [{ id: 'game-3d-advanced', version: '1.0.0' }, multiplayer],
+      }),
+    ).toEqual({ ok: true, engineId: 'game-3d-advanced' })
+    expect(
+      labSupport({ installedExtensions: [{ id: 'world-3d', version: '1.0.0' }, multiplayer] }),
+    ).toEqual({ ok: true, engineId: 'world-3d' })
+    // Dois motores principais: nenhum abre as quatro telas.
+    expect(
+      labSupport({
+        installedExtensions: [
+          { id: 'world-3d', version: '1.0.0' },
+          { id: 'game-3d', version: '1.0.0' },
+          multiplayer,
+        ],
+      }),
+    ).toEqual({ ok: false, code: 'engine' })
     expect(labSupport({ installedExtensions: [game2d] })).toEqual({
       ok: false,
       code: 'not-installed',
@@ -55,11 +68,6 @@ describe('laboratório do Multiplayer: insumos', () => {
     expect(
       labSupport({ programmingLanguage: 'python', installedExtensions: [multiplayer] }),
     ).toEqual({ ok: false, code: 'python' })
-    expect(
-      labSupport({
-        installedExtensions: [{ id: 'game-3d-advanced', version: '1.0.0' }, multiplayer],
-      }),
-    ).toEqual({ ok: false, code: 'engine' })
     expect(labSupport({ kind: 'pro', installedExtensions: [game2d, multiplayer] })).toEqual({
       ok: false,
       code: 'engine',

@@ -18,6 +18,7 @@
  *   modelo .glb chega: é por ela que a instância é encaixada no collider das regras.
  */
 import type { Camera, Object3D, Scene, WebGLRenderer } from 'three'
+import type { Game3dConfirmedPose } from '../game-3d/runtimeContract'
 import { MULTIPLAYER_PRESENTATION_MAX_OBJECTS } from '../multiplayer/presentationLimits'
 
 /** A cena vigente: um marcador congelado por execução do mundo. */
@@ -154,3 +155,36 @@ export const GAME_3D_ADVANCED_HOST_API_KEYS = [
 
 /** Teto de objetos de apresentação por cena, somando as camadas (o mesmo do runtime). */
 export const GAME_3D_ADVANCED_PRESENTATION_MAX_OBJECTS = MULTIPLAYER_PRESENTATION_MAX_OBJECTS
+
+/**
+ * Capacidade privada do executor Multiplayer (Etapa 3.3): não faz parte de `SZGameKit3D` nem dos
+ * blocos. A pose confirmada é a mesma do Jogo 3D: o CENTRO (o centro da caixa declarada do molde
+ * vai ao centro da forma das regras) e o quaternion `[x, y, z, w]`, em blocos, y para cima. O
+ * tamanho continua o do molde.
+ */
+export type Game3dAdvancedConfirmedPose = Game3dConfirmedPose
+/** Um personagem que o motor fez nascer (`spawn`); só a porta prova a identidade. */
+export type Game3dAdvancedEntity = object
+export interface Game3dAdvancedNativeEntityBinding {
+  apply(pose: Game3dAdvancedConfirmedPose): void
+  /** Solta o personagem: ele volta a ser local, como era. */
+  release(): void
+  /** Solta e esconde o personagem da partida (a entidade saiu ou mudou de dono). */
+  retire(): void
+}
+export interface Game3dAdvancedNativePresentation {
+  /** Uma fase privada por quadro, antes dos sistemas e dos blocos "a cada quadro" da criança. */
+  present(prepare: () => void, onError: (error: unknown) => void): () => void
+  /** Liga um personagem nascido por "Nascer" nesta execução. */
+  bind(entity: Game3dAdvancedEntity, onClosed?: () => void): Game3dAdvancedNativeEntityBinding
+  /** A câmera de quem hospeda acompanha o personagem vinculado; a função devolvida solta. */
+  follow(binding: Game3dAdvancedNativeEntityBinding): () => void
+  /** Partida nova: encerra os vínculos desta execução. */
+  reset(): void
+  dispose(): void
+}
+
+/** Instalado pelo bootstrap oficial antes do motor; o motor entrega a porta no fim do módulo. */
+export interface Game3dAdvancedNativeHostBootstrap {
+  registerGameKit3D(presentation: Game3dAdvancedNativePresentation): void
+}

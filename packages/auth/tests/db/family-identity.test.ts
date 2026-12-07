@@ -2482,37 +2482,66 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toHaveLength(1)
   })
 
-  test('painel V2 informa execução pausada antes e depois da confirmação, sem executar remoção', async () => {
+  test('irmãos na sessão de estudo: só os outros perfis prontos da mesma família ativa, pelo apelido', async () => {
+    const home = await household()
+    const sibling = await legacyProfile(home.principalId)
+    await current()
+      .db.update(profiles)
+      .set({ publicNickname: 'Raio' })
+      .where(eq(profiles.id, sibling))
+    expect(await repository.preserveLegacyOwner(home.principalId, sibling, now)).toBeTruthy()
+    // Um perfil pendente da mesma família e uma criança de outra família não aparecem.
+    const pending = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, pending, now)
+    await current()
+      .db.update(profiles)
+      .set({ admissionState: 'pending' })
+      .where(eq(profiles.id, pending))
+    const other = await household()
+    const repo = new DrizzleProfileRepository(current().db)
+    expect(await repo.listFamilySiblings(home.profileId)).toEqual([{ id: sibling, name: 'Raio' }])
+    expect(await repo.listFamilySiblings(sibling)).toEqual([
+      { id: home.profileId, name: 'Criador(a)' },
+    ])
+    expect(await repo.listFamilySiblings(other.profileId)).toEqual([])
+    // O perfil antigo (sem a guarda nova) não lê irmãos por este caminho.
+    const legacyOnly = await legacyProfile(await newUser())
+    expect(await repo.listFamilySiblings(legacyOnly)).toEqual([])
+  })
+
+  test('painel V2 com a execução pausada recusa a confirmação sem bloquear; ligada, confirma sem executar', async () => {
     const f = await removalConfirmationFixture(),
-      routes = new Elysia().use(
-        adultRemovalAdminRoutes({
-          recovery: new ReadAdultRemovalRecoveryService(
-            new DrizzleAdultRemovalRecoveryRepository(current().db, () => now),
-          ),
-          preflight: new ReadAdultRemovalPreflightService(
-            new DrizzleAdultRemovalPreflightRepository(current().db, () => now),
-          ),
-          cases: new AdultRemovalCaseService(f.repo),
-          operations: new AdultRemovalOperationService(f.operations),
-          finalizations: new DrizzleAdultRemovalFinalizationRepository(current().db, () => now),
-          executionState: 'paused',
-          internalToken: 'adult-removal-admin-test-token',
-        }),
-      ),
+      panel = (executionState: 'paused' | 'enabled') =>
+        new Elysia().use(
+          adultRemovalAdminRoutes({
+            recovery: new ReadAdultRemovalRecoveryService(
+              new DrizzleAdultRemovalRecoveryRepository(current().db, () => now),
+            ),
+            preflight: new ReadAdultRemovalPreflightService(
+              new DrizzleAdultRemovalPreflightRepository(current().db, () => now),
+            ),
+            cases: new AdultRemovalCaseService(f.repo),
+            operations: new AdultRemovalOperationService(f.operations),
+            finalizations: new DrizzleAdultRemovalFinalizationRepository(current().db, () => now),
+            executionState,
+            internalToken: 'adult-removal-admin-test-token',
+          }),
+        ),
       headers = {
         'content-type': 'application/json',
         'x-internal-token': 'adult-removal-admin-test-token',
         'x-auth-user-id': f.confirmation.actor.userId,
         'x-auth-regular-session-id': f.confirmation.actor.sessionId,
       },
-      send = (path: string, body?: unknown) =>
-        routes.handle(
+      sendTo = (executionState: 'paused' | 'enabled') => (path: string, body?: unknown) =>
+        panel(executionState).handle(
           new Request(`http://auth.test/auth/admin/adult-removal${path}`, {
             method: body ? 'POST' : 'GET',
             headers,
             ...(body ? { body: JSON.stringify(body) } : {}),
           }),
         ),
+      send = sendTo('paused'),
       target = f.confirmation.command.target.accountId,
       preflight = await send('/preflight', { accountId: target })
     expect(preflight.status).toBe(200)
@@ -2529,19 +2558,40 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
     expect((await send(`/targets/${target}/recovery?unexpected=1`)).status).toBe(422)
     const command = f.confirmation.command
-    const confirmed = await send('/operations', {
+    const confirmation = {
       operationId: command.operationId,
       caseId: command.caseId,
       accountId: target,
       expectedCaptureHash: command.expectedCaptureHash,
       expectedScopeHash: command.expectedScopeHash,
       reason: command.reason,
+    }
+    // Pausada: a confirmação é recusada antes do serviço; a conta segue como estava e o caso,
+    // aberto (07/12/2026: antes ela bloqueava a conta sem ninguém para executar).
+    const statusBefore = (await current().db.select().from(users).where(eq(users.id, target)))[0]
+      ?.status
+    const paused = await send('/operations', confirmation)
+    // Sem o tratador de erros do servidor (o 409 `ADULT_REMOVAL_PAUSED` é provado no teste HTTP):
+    // aqui vale que não confirmou e não mexeu na conta.
+    expect(paused.status).not.toBe(200)
+    expect((await current().db.select().from(users).where(eq(users.id, target)))[0]?.status).toBe(
+      statusBefore,
+    )
+    expect(
+      AdultRemovalAdminRecoverySchema.parse(
+        await (await send(`/targets/${target}/recovery`)).json(),
+      ),
+    ).toMatchObject({
+      result: { state: 'cases' },
     })
+    // Ligada: a confirmação cerca a conta, e nada é executado nesta rota.
+    const enabled = sendTo('enabled')
+    const confirmed = await enabled('/operations', confirmation)
     expect(confirmed.status).toBe(200)
-    const response = await send(`/operations/${command.operationId}`)
+    const response = await enabled(`/operations/${command.operationId}`)
     expect(response.status).toBe(200)
     const after = AdultRemovalAdminStatusSchema.parse(await response.json())
-    expect(after.executionState).toBe('paused')
+    expect(after.executionState).toBe('enabled')
     expect(after.operation.target.accountId).toBe(target)
     expect(after.finalization).toBeNull()
     const recovered = await send(`/targets/${target}/recovery`)

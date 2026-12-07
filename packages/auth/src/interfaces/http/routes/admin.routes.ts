@@ -252,6 +252,19 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         },
         { params: UserIdParams },
       )
+      // Virada, lote V3b: o que o prepare responderia, só lendo (sem bloquear a conta nem gravar
+      // nada). O painel confere aqui antes de qualquer efeito. 5 segmentos, literal próprio.
+      .get(
+        '/users/:id/deletion/eligibility',
+        async ({ headers, params }) => {
+          const actor = requireActor(headers, DELETE_ROLES)
+          return deps.deleteUser.eligibility({
+            targetId: params.id,
+            actor: { id: actor.id, role: actor.role },
+          })
+        },
+        { params: UserIdParams },
+      )
       // "Entrar como": emite o token de HANDOFF de impersonação (single-use, ~60s).
       // O serviço re-checa a matriz (admin só customer/staff; superadmin qualquer;
       // nunca a si mesmo) — o RBAC do gateway é só a 1ª camada. A URL devolvida

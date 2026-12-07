@@ -72,7 +72,7 @@ const ptBR = {
     'Adicione o Multiplayer ao projeto para testar com quatro jogadores.',
   'lab.problem.python': 'Os jogos em Python ainda não abrem as quatro telas no editor.',
   'lab.problem.engine':
-    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D, o Jogo 2D Avançado e o Jogo 3D.',
+    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D, o Jogo 2D Avançado, o Jogo 3D, o Jogo 3D Avançado e o Mundo 3D.',
   'lab.problem.kernel': 'Não deu para carregar o motor do Multiplayer. Seu projeto foi preservado.',
   'lab.problem.rules': 'As regras do Multiplayer têm um problema. Confira os blocos de regra.',
   'lab.problem.unsaved':
@@ -81,6 +81,12 @@ const ptBR = {
   'lab.problem.changed': 'O projeto mudou. Abra as quatro telas de novo para testar a versão nova.',
   'lab.problem.screen':
     'Uma das quatro telas não conseguiu abrir o jogo, e a partida de teste parou. Num jogo 3D, confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
+  'lab.problem.world':
+    'O laboratório não conseguiu abrir o mundo do projeto para conferir o mapa da partida. Confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
+  'lab.problem.world-pending':
+    'O mundo do projeto não terminou de se montar antes de a partida começar. O mundo precisa ficar pronto antes dos comandos da partida, e esses comandos ficam no arquivo principal (script.js). Seu projeto foi preservado.',
+  'lab.problem.page':
+    'Este projeto tem código na página (index.html), que ainda não abre a partida com quatro jogadores neste motor. Seu projeto foi preservado.',
   'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
 } as const
 
@@ -152,7 +158,7 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.problem.not-installed': 'Add Multiplayer to the project to test with four players.',
   'lab.problem.python': 'Python games do not open the four screens in the editor yet.',
   'lab.problem.engine':
-    'This kind of game does not open the four screens in the editor yet. For now, only 2D Game and Advanced 2D Game.',
+    'This kind of game does not open the four screens in the editor yet. For now, only 2D Game, Advanced 2D Game, 3D Game and Advanced 3D Game.',
   'lab.problem.kernel': 'Could not load the Multiplayer engine. Your project was kept.',
   'lab.problem.rules': 'The Multiplayer rules have a problem. Check the rule blocks.',
   'lab.problem.unsaved': 'Could not save the project before the test. Your project was kept.',
@@ -161,6 +167,12 @@ const en: Record<SimulatorCopyKey, string> = {
     'The project changed. Open the four screens again to test the new version.',
   'lab.problem.screen':
     'One of the four screens could not open the game, and the test match stopped. For a 3D game, check that WebGL is turned on in the browser. Your project was kept.',
+  'lab.problem.world':
+    'The lab could not open the project world to check the match map. Check that WebGL is turned on in the browser. Your project was kept.',
+  'lab.problem.world-pending':
+    'The project world did not finish building before the match started. The world must be ready before the match commands, and those commands belong in the main file (script.js). Your project was kept.',
+  'lab.problem.page':
+    'This project has code in the page (index.html), which does not open the four-player match in this engine yet. Your project was kept.',
   'lab.problem.failed': 'The test match stopped. Your project was kept.',
 }
 

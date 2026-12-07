@@ -322,7 +322,9 @@ ${needsModules ? "Object.defineProperty(window.__SZSTUDIO_RUNTIME_INSPECTORS, 'g
   // Bridge de entrada: window.__szInput (teclado + ponteiro) — sempre presente,
   // para os blocos "a tecla … está apertada?" e "x/y do mouse/dedo" do caminho
   // "na mão" funcionarem em qualquer projeto, sem a extensão Jogo 2D.
-  const inputBridgeTag = trustedScriptTag(buildInputBridgeRuntime(input.parentOrigin))
+  const inputBridgeTag = trustedScriptTag(
+    buildInputBridgeRuntime(input.parentOrigin, input.storageProjectId),
+  )
   // Guarda das teclas de navegação: as setas do jogo não rolam a página de FORA (a aula rolava
   // junto com o personagem). Só cancela quando não há o que rolar dentro do jogo.
   const scrollKeyGuardTag = trustedScriptTag(buildScrollKeyGuardRuntime())

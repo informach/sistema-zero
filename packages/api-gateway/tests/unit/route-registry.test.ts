@@ -1159,3 +1159,24 @@ test('lote V3b: a conferência prévia da purga é GET só do superadmin e não 
     'members-admin-user-purge',
   )
 })
+
+test('lote V3b: a conferência do Auth é GET só do superadmin e não colide com o prepare', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const eligibility = registry.resolve('GET', `/auth/admin/users/${id}/deletion/eligibility`, 'v1')
+  expect(eligibility?.route).toMatchObject({
+    id: 'auth-admin-user-deletion-eligibility',
+    service: 'auth',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { roles: ['superadmin'], statuses: ['active'] },
+  })
+  expect(eligibility?.params.id).toBe(id)
+  expect(registry.resolve('POST', `/auth/admin/users/${id}/deletion/prepare`, 'v1')?.route.id).toBe(
+    'auth-admin-user-deletion-prepare',
+  )
+  expect(
+    registry.resolve('POST', `/auth/admin/users/${id}/deletion/eligibility`, 'v1')?.route.id,
+  ).not.toBe('auth-admin-user-deletion-eligibility')
+})

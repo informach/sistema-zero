@@ -1,5 +1,6 @@
 import { buildProjectRunContextRuntime } from '#extensions'
 import { withGameRules3DRuntime } from '../game3dRules/runtime'
+import { withNativeHostHooks } from '../nativeHostHooks'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import {
   THREE_INVESTIGATION_VARIANT,
@@ -50,6 +51,7 @@ import { GAME_KIT_3D_WITHOUT_SCENE_VARIANT } from './sceneVariant'
  */
 const gameKit3DRuntimeBeforeModelSource = `import * as THREE from 'three';
 (function () {
+  /*__SZ_GAME_KIT_3D_MULTIPLAYER_DECLARE__*/
   // ---- Config (do bloco "Preparar o jogo 3D") ----
   var config = {
     w: 1280,
@@ -749,7 +751,9 @@ const gameKit3DRuntimeBeforeModelSource = `import * as THREE from 'three';
       _camF = new THREE.Vector3(0, 0, -1);
       _camR = new THREE.Vector3(1, 0, 0);
 
+      /*__SZ_GAME_KIT_3D_MULTIPLAYER_RENDERER_TRY__*/
       renderer = new THREE.WebGLRenderer({ antialias: true, canvas: canvasEl });
+      /*__SZ_GAME_KIT_3D_MULTIPLAYER_RENDERER_CATCH__*/
       var maxTexture = renderer.capabilities && renderer.capabilities.maxTextureSize
         ? renderer.capabilities.maxTextureSize
         : 4096;
@@ -1749,6 +1753,7 @@ const gameKit3DRuntimeAfterModelSource = `
     freshPickMatrix(e);
     // Toda entidade NASCE no estado 'parado' (a FSM do curso): os ganchos de
     // entrar rodam já no nascimento.
+    /*__SZ_GAME_KIT_3D_MULTIPLAYER_CREATED__*/
     e.state = '';
     setEntityState(e, 'parado');
     return e;
@@ -1808,6 +1813,7 @@ const gameKit3DRuntimeAfterModelSource = `
   function recycle(e) {
     if (!e || typeof e !== 'object' || !e._mold) return;
     if (!e._alive) return;
+    /*__SZ_GAME_KIT_3D_MULTIPLAYER_REMOVED__*/
     importedArrivals.delete(e);
     // Para a animação ANTES de baixar o _alive: o stopAnim passa pelo isEntity, que
     // exige entidade viva — invertido, ele saía calado e a ação seguia mexendo nos
@@ -1849,6 +1855,7 @@ const gameKit3DRuntimeAfterModelSource = `
   function releaseAll(pool, disposedResources) {
     for (var i = 0; i < pool.active.length; i++) {
       var e = pool.active[i];
+      /*__SZ_GAME_KIT_3D_MULTIPLAYER_RELEASED__*/
       if (e._alive) {
         totalAlive = Math.max(0, totalAlive - 1);
         releaseActiveModelCost(e);
@@ -3056,6 +3063,7 @@ const gameKit3DRuntimeAfterModelSource = `
     currentDt = dt;
     // Sonda de FPS do orçamento (entre 1,5 s e 4 s; abaixo de 45 passa ao nível leve).
     renderBudget.sample(dt);
+    /*__SZ_GAME_KIT_3D_MULTIPLAYER_FRAME__*/
     var waitingForScene = sceneRequest && sceneRequest.waitForRun;
     /*__SZ_3D_INVESTIGAR_QUADRO__*/
     var running = state === 'jogando' && !_hostPaused;
@@ -3567,6 +3575,7 @@ const gameKit3DRuntimeAfterModelSource = `
   function disposeAll() {
     if (disposed) return;
     disposed = true;
+    /*__SZ_GAME_KIT_3D_MULTIPLAYER_DISPOSED__*/
     stateQueue.length = 0;
     lifecycleGeneration++;
     if (renderer) renderer.setAnimationLoop(null);
@@ -4064,6 +4073,7 @@ const gameKit3DRuntimeAfterModelSource = `
     Object.defineProperty(api, hostKey, { value: guard(hostKey, hostApi[hostKey]), enumerable: false });
   }
   window.SZGameKit3D = api;
+  /*__SZ_GAME_KIT_3D_MULTIPLAYER_HOST__*/
 })();
 `
 
@@ -4084,8 +4094,48 @@ const GAME_KIT_3D_INVESTIGATION: ThreeInvestigationEngine = {
   scene: 'scene',
 }
 
-function composeGameKit3DRuntime(sceneSource: string, investigate = false): string {
-  const source = withGameRules3DRuntime(
+/**
+ * Os ganchos privados da variante Multiplayer (`multiplayerHost.ts`, Etapa 3.3): cada um entra no
+ * lugar do seu marcador (`../nativeHostHooks.ts`). Sem eles (o jogo individual, a exportação, as
+ * cópias Pro), a linha inteira de cada marcador sai e o texto é exatamente o de sempre. Este módulo
+ * não importa os ganchos: quem os passa é a variante (`multiplayerRuntime.ts`).
+ */
+export interface GameKit3DNativeHostHooks {
+  readonly declare: string
+  readonly rendererTry: string
+  readonly rendererCatch: string
+  readonly created: string
+  readonly removed: string
+  readonly released: string
+  readonly frame: string
+  readonly disposed: string
+  readonly host: string
+  readonly reset: string
+  readonly camera: string
+}
+
+export const GAME_KIT_3D_MULTIPLAYER_MARKERS: Readonly<
+  Record<keyof GameKit3DNativeHostHooks, string>
+> = Object.freeze({
+  declare: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_DECLARE__*/',
+  rendererTry: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_RENDERER_TRY__*/',
+  rendererCatch: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_RENDERER_CATCH__*/',
+  created: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_CREATED__*/',
+  removed: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_REMOVED__*/',
+  released: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_RELEASED__*/',
+  frame: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_FRAME__*/',
+  disposed: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_DISPOSED__*/',
+  host: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_HOST__*/',
+  reset: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_RESET__*/',
+  camera: '/*__SZ_GAME_KIT_3D_MULTIPLAYER_CAMERA__*/',
+})
+
+function composeGameKit3DRuntime(
+  sceneSource: string,
+  investigate = false,
+  multiplayer: GameKit3DNativeHostHooks | null = null,
+): string {
+  const assembled = withGameRules3DRuntime(
     withThreeInvestigation(
       gameKit3DRuntimeBeforeModelSource +
         gameKit3DModelAssetsRuntimeSource +
@@ -4100,6 +4150,12 @@ function composeGameKit3DRuntime(sceneSource: string, investigate = false): stri
     .replace('  /*__SZ_GAME_KIT_3D_PROJECT_RUNTIME__*/', () => gameKit3DProjectRuntimeSource)
     .replace('  /*__SZ_GAME_KIT_3D_SCENE_RUNTIME__*/', () => sceneSource)
     .replace('  /*__SZ_GAME_KIT_3D_HOST_RUNTIME__*/', () => gameKit3DHostRuntimeSource)
+  const source = withNativeHostHooks(
+    assembled,
+    GAME_KIT_3D_MULTIPLAYER_MARKERS,
+    multiplayer,
+    'Jogo 3D Avançado',
+  )
   // Sem crase no runtime composto: a indentação sai do payload sem mudar texto nenhum. O
   // contexto da partida entra DEPOIS da compactação: ele é o `toString()` de uma função do
   // pacote, e no build minificado o esbuild escreve template literals ali.
@@ -4129,11 +4185,26 @@ export function gameKit3DRuntimeForVariant(variant: string): string {
   const key = `${withoutScene}+${investigate}`
   let composed = composedByVariant.get(key)
   if (composed === undefined) {
-    composed = composeGameKit3DRuntime(
-      withoutScene ? gameKit3DSceneAbsentRuntimeSource : gameKit3DSceneRuntimeSource,
-      investigate,
-    )
+    composed = composeGameKit3DRuntimeForVariant(variant, null)
     composedByVariant.set(key, composed)
   }
   return composed
+}
+
+/**
+ * A mesma variante com os ganchos da apresentação nativa do Multiplayer (`multiplayerRuntime.ts`,
+ * que guarda o cache). Com `null`, é o runtime individual.
+ */
+export function composeGameKit3DRuntimeForVariant(
+  variant: string,
+  multiplayer: GameKit3DNativeHostHooks | null,
+): string {
+  const parts = new Set(variant.split('+'))
+  return composeGameKit3DRuntime(
+    parts.has(GAME_KIT_3D_WITHOUT_SCENE_VARIANT)
+      ? gameKit3DSceneAbsentRuntimeSource
+      : gameKit3DSceneRuntimeSource,
+    parts.has(THREE_INVESTIGATION_VARIANT),
+    multiplayer,
+  )
 }

@@ -1,13 +1,44 @@
 import { describe, expect, test } from 'bun:test'
+import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 import { executeUserDeletion } from '../src/server/user-deletion'
 
-/** Virada, lote V3b: a conferência prévia do Members vem antes de tudo. */
+/**
+ * Virada, lote V3b ("exclusão sem trava"): antes de qualquer efeito, a conferência do Auth (a
+ * recusa, o `completed` e a lista de perfis que o `prepare` daria) e depois a do Members com essa
+ * lista. Só então o `prepare` bloqueia a conta.
+ */
+const ELIGIBILITY = (id: string) => `GET /auth/admin/users/${id}/deletion/eligibility`
 const PREFLIGHT = (id: string) => `GET /members/admin/users/${id}/data/deletion-preflight`
+const PREPARE = (id: string) => `POST /auth/admin/users/${id}/deletion/prepare`
 const ready = { status: 200, body: { ready: true } }
 
-describe('exclusão de usuário — criações no R2', () => {
-  test('protocolo familiar recusado pelo Auth encerra antes de qualquer purga externa', async () => {
-    const calls: string[] = []
+type Answer = (path: string, options?: CallOpts) => Promise<GatewayResponse<unknown>>
+function harness(answer: Answer) {
+  const calls: string[] = []
+  const queries: Record<string, unknown>[] = []
+  return {
+    calls,
+    queries,
+    deps: {
+      gatewayFetch: async (path: string, options?: CallOpts) => {
+        calls.push(`${options?.method ?? 'GET'} ${path}`)
+        if (options?.query) queries.push({ path, ...options.query })
+        return answer(path, options)
+      },
+      purgeCreationBlobs: async (userIds: readonly string[]) => {
+        calls.push(`R2 ${userIds.join(',')}`)
+      },
+    },
+  }
+}
+const failure = (work: Promise<unknown>) =>
+  work.then(
+    () => null,
+    (error: unknown) => error,
+  )
+
+describe('exclusão de usuário: conferências antes de bloquear e criações no R2', () => {
+  test('a recusa do Auth volta intacta; o Members, o prepare e o R2 nunca são chamados', async () => {
     const conflict = {
       status: 409,
       body: {
@@ -17,65 +48,88 @@ describe('exclusão de usuário — criações no R2', () => {
         },
       },
     }
-    const result = await executeUserDeletion('conta-familiar', {
-      async gatewayFetch(path, options) {
-        calls.push(`${options?.method ?? 'GET'} ${path}`)
-        if (path.endsWith('/deletion-preflight')) return ready
-        return conflict
-      },
-      async purgeCreationBlobs() {
-        throw new Error('Não deve alcançar o R2 neste protocolo.')
-      },
-    })
-    expect(result).toEqual(conflict)
-    expect(calls).toEqual([
-      PREFLIGHT('conta-familiar'),
-      'POST /auth/admin/users/conta-familiar/deletion/prepare',
-    ])
-  })
-  test('retry de uma exclusão concluída encerra sem repetir purgas', async () => {
-    const calls: string[] = []
-    const result = await executeUserDeletion('conta-1', {
-      gatewayFetch: async (path, options) => {
-        calls.push(`${options?.method ?? 'GET'} ${path}`)
-        if (path.endsWith('/deletion-preflight')) return ready
-        return {
-          status: 200,
-          body: { profileIds: ['perfil-a'], completed: true },
-        }
-      },
-      purgeCreationBlobs: async () => {
-        calls.push('R2')
-      },
-    })
-
-    expect(result).toEqual({ status: 200, body: { ok: true } })
-    expect(calls).toEqual([PREFLIGHT('conta-1'), 'POST /auth/admin/users/conta-1/deletion/prepare'])
+    const h = harness(async () => conflict)
+    expect(await executeUserDeletion('conta-familiar', h.deps)).toBe(conflict)
+    expect(h.calls).toEqual([ELIGIBILITY('conta-familiar')])
   })
 
-  test('apaga os prefixos da conta e dos perfis antes de remover o índice no members', async () => {
-    const calls: string[] = []
-    const result = await executeUserDeletion('conta-1', {
-      gatewayFetch: async (path, options) => {
-        calls.push(`${options?.method ?? 'GET'} ${path}`)
-        if (path.endsWith('/deletion-preflight')) return ready
-        if (path.endsWith('/deletion/prepare')) {
-          return {
-            status: 200,
-            body: { profileIds: ['perfil-a', 'perfil-arquivado'] },
-          }
-        }
-        return { status: options?.method === 'DELETE' ? 204 : 200, body: {} }
-      },
-      purgeCreationBlobs: async (userIds) => {
-        calls.push(`R2 ${userIds.join(',')}`)
-      },
+  test('exclusão já concluída: 200 como antes, sem o Members nem o prepare', async () => {
+    const h = harness(async () => ({
+      status: 200,
+      body: { profileIds: ['perfil-a'], completed: true },
+    }))
+    expect(await executeUserDeletion('conta-1', h.deps)).toEqual({
+      status: 200,
+      body: { ok: true },
     })
+    expect(h.calls).toEqual([ELIGIBILITY('conta-1')])
+  })
 
-    expect(result).toEqual({ status: 200, body: { ok: true } })
-    expect(calls).toEqual([
+  test('a recusa do Members, com os perfis do Auth, volta intacta; o prepare nunca é chamado', async () => {
+    for (const refusal of [
+      { status: 409, body: { error: { code: 'ACCOUNT_REMOVAL_REQUIRED' } } },
+      { status: 503, body: { error: { code: 'CONVERSATION_SOURCE_UNAVAILABLE' } } },
+      // Donos demais (perfis que só o Auth conhece somados aos do Members): o erro da purga.
+      { status: 500, body: { error: { code: 'INTERNAL' } } },
+    ]) {
+      const h = harness(async (path) =>
+        path.endsWith('/deletion/eligibility')
+          ? { status: 200, body: { profileIds: ['perfil-escola', 'perfil-arquivado'] } }
+          : refusal,
+      )
+      expect(await executeUserDeletion('conta-legada', h.deps)).toBe(refusal)
+      expect(h.calls).toEqual([ELIGIBILITY('conta-legada'), PREFLIGHT('conta-legada')])
+      expect(h.queries).toEqual([
+        {
+          path: '/members/admin/users/conta-legada/data/deletion-preflight',
+          profileIds: 'perfil-escola,perfil-arquivado',
+        },
+      ])
+    }
+  })
+
+  test('falha do Members (rede ou resposta estranha) ou resposta estranha do Auth param tudo', async () => {
+    const offline = harness(async (path) => {
+      if (path.endsWith('/deletion/eligibility')) return { status: 200, body: { profileIds: [] } }
+      throw new Error('rede fora')
+    })
+    expect(await failure(executeUserDeletion('conta-1', offline.deps))).toBeInstanceOf(Error)
+    expect(offline.calls).toEqual([ELIGIBILITY('conta-1'), PREFLIGHT('conta-1')])
+    const odd = harness(async (path) =>
+      path.endsWith('/deletion/eligibility')
+        ? { status: 200, body: { profileIds: [] } }
+        : { status: 200, body: {} },
+    )
+    expect(await executeUserDeletion('conta-1', odd.deps)).toMatchObject({
+      status: 502,
+      body: { error: { code: 'INVALID_DELETION_PREFLIGHT_RESPONSE' } },
+    })
+    expect(odd.calls).toEqual([ELIGIBILITY('conta-1'), PREFLIGHT('conta-1')])
+    const authOdd = harness(async () => ({ status: 200, body: { perfis: [] } }))
+    expect(await executeUserDeletion('conta-1', authOdd.deps)).toMatchObject({
+      status: 502,
+      body: { error: { code: 'INVALID_PROFILES_RESPONSE' } },
+    })
+    expect(authOdd.calls).toEqual([ELIGIBILITY('conta-1')])
+  })
+
+  test('com as duas conferências liberadas, a sequência de antes: R2, Members, Hub, R2, Auth', async () => {
+    const h = harness(async (path, options) => {
+      if (path.endsWith('/deletion/eligibility'))
+        return { status: 200, body: { profileIds: ['perfil-a', 'perfil-arquivado'] } }
+      if (path.endsWith('/deletion-preflight')) return ready
+      if (path.endsWith('/deletion/prepare'))
+        return { status: 200, body: { profileIds: ['perfil-a', 'perfil-arquivado'] } }
+      return { status: options?.method === 'DELETE' ? 204 : 200, body: {} }
+    })
+    expect(await executeUserDeletion('conta-1', h.deps)).toEqual({
+      status: 200,
+      body: { ok: true },
+    })
+    expect(h.calls).toEqual([
+      ELIGIBILITY('conta-1'),
       PREFLIGHT('conta-1'),
-      'POST /auth/admin/users/conta-1/deletion/prepare',
+      PREPARE('conta-1'),
       'R2 conta-1,perfil-a,perfil-arquivado',
       'DELETE /members/admin/users/conta-1/data',
       'DELETE /hub/admin/users/conta-1/data',
@@ -89,6 +143,7 @@ describe('exclusão de usuário — criações no R2', () => {
     const result = await executeUserDeletion('conta-1', {
       gatewayFetch: async (path, options) => {
         calls.push(`${options?.method ?? 'GET'} ${path}`)
+        if (path.endsWith('/deletion/eligibility')) return { status: 200, body: { profileIds: [] } }
         if (path.endsWith('/deletion-preflight')) return ready
         if (path.endsWith('/deletion/prepare')) return { status: 200, body: { profileIds: [] } }
         return { status: 204, body: {} }
@@ -101,8 +156,9 @@ describe('exclusão de usuário — criações no R2', () => {
 
     expect(result).toEqual({ status: 200, body: { ok: true } })
     expect(calls).toEqual([
+      ELIGIBILITY('conta-1'),
       PREFLIGHT('conta-1'),
-      'POST /auth/admin/users/conta-1/deletion/prepare',
+      PREPARE('conta-1'),
       'R2',
       'DELETE /members/admin/users/conta-1/data',
       'DELETE /hub/admin/users/conta-1/data',
@@ -111,72 +167,14 @@ describe('exclusão de usuário — criações no R2', () => {
     ])
   })
 
-  test('lote V3b: a recusa da conferência prévia volta intacta; nada é bloqueado nem apagado', async () => {
-    const calls: string[] = []
-    const refusal = {
-      status: 409,
-      body: {
-        error: {
-          code: 'ACCOUNT_REMOVAL_REQUIRED',
-          message: 'Esta conta exige remoção com preservação dos perfis infantis.',
-        },
-      },
-    }
-    const result = await executeUserDeletion('conta-legada', {
-      gatewayFetch: async (path, options) => {
-        calls.push(`${options?.method ?? 'GET'} ${path}`)
-        if (path.endsWith('/deletion-preflight')) return refusal
-        throw new Error(`Não deve chamar ${path} depois da recusa.`)
-      },
-      purgeCreationBlobs: async () => {
-        throw new Error('Não deve alcançar o R2 depois da recusa.')
-      },
+  test('o prepare ainda recusa (o que mudou depois das conferências): volta intacto, nada apagado', async () => {
+    const conflict = { status: 409, body: { error: { code: 'ACCOUNT_REMOVAL_REQUIRED' } } }
+    const h = harness(async (path) => {
+      if (path.endsWith('/deletion/eligibility')) return { status: 200, body: { profileIds: [] } }
+      if (path.endsWith('/deletion-preflight')) return ready
+      return conflict
     })
-    expect(result).toBe(refusal)
-    expect(calls).toEqual([PREFLIGHT('conta-legada')])
-  })
-
-  test('lote V3b: falha do Members na conferência (5xx, rede ou resposta estranha) para tudo', async () => {
-    const reached: string[] = []
-    const deps = (preflight: () => Promise<{ status: number; body: unknown }>) => ({
-      gatewayFetch: async (path: string) => {
-        if (path.endsWith('/deletion-preflight')) return preflight()
-        reached.push(path)
-        return { status: 200, body: { profileIds: [] } }
-      },
-      purgeCreationBlobs: async () => {
-        reached.push('R2')
-      },
-    })
-    const unavailable = {
-      status: 503,
-      body: { error: { code: 'CONVERSATION_SOURCE_UNAVAILABLE' } },
-    }
-    expect(
-      await executeUserDeletion(
-        'conta-1',
-        deps(async () => unavailable),
-      ),
-    ).toBe(unavailable)
-    const offline = await executeUserDeletion(
-      'conta-1',
-      deps(async () => {
-        throw new Error('rede fora')
-      }),
-    ).then(
-      () => null,
-      (error: unknown) => error,
-    )
-    expect(offline).toBeInstanceOf(Error)
-    expect(
-      await executeUserDeletion(
-        'conta-1',
-        deps(async () => ({ status: 200, body: {} })),
-      ),
-    ).toMatchObject({
-      status: 502,
-      body: { error: { code: 'INVALID_DELETION_PREFLIGHT_RESPONSE' } },
-    })
-    expect(reached).toEqual([])
+    expect(await executeUserDeletion('conta-1', h.deps)).toBe(conflict)
+    expect(h.calls).toEqual([ELIGIBILITY('conta-1'), PREFLIGHT('conta-1'), PREPARE('conta-1')])
   })
 })

@@ -1,0 +1,22 @@
+# De novo, de novo!
+
+**Título do curso:** De novo, de novo!
+
+**Descrição curta:** Uma dança que se repete e uma música de sinos.
+
+**Descrição longa:** Com o bloco que repete, o peixe dança para um lado e para o outro sem parar, e a estrela toca uma música de sinos. Você inventa o padrão da dança e da música.
+
+## Módulo 1 · De novo, de novo!
+
+**Resumo:** Faz uma dança que se repete e uma música de sinos. Blocos novos: repetir, nota, esperar.
+
+### Aula 1. De novo, de novo!
+
+1. Conheça o jogo (vídeo, recado do Zappy e o jogo pronto).
+2. Monte o seu (vídeo, recado do Zappy, Estúdio com os objetivos e o envio).
+
+## Notas de produção
+
+- Trilha Criação de Jogos · Faísca, item 5 (proposta Cena Viva de 06/12/2026). Referência: EI03CO01. Como observar (do guia): Continua ou inventa o padrão.
+- Extensão inicial: Cena Viva, palco 2D. A aula usa o editor no jeito da faixa Faísca (a plataforma liga, C7b).
+- Gerado por `docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts`; não editar os arquivos gerados à mão.

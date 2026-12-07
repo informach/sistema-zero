@@ -1,7 +1,9 @@
 import { expect, test } from 'bun:test'
 import vm from 'node:vm'
 import { familyProject } from '../../../tests/multiplayer/fixtures'
+import { WORLD_FAMILY_SOURCE } from '../../../tests/multiplayer/world3dProject'
 import type { ProjectAsset } from '../../core/projectAssets'
+import { photographHeadless } from '../../official-extensions/multiplayer/adapters/__fixtures__/world3d/headless'
 import {
   createLocalMultiplayerExecution,
   type LocalMultiplayerExecution,
@@ -107,6 +109,7 @@ test('saved document compilation preserves image metadata and owns the real work
               declarationRules: compiled.declarationRules,
               appearance: compiled.rules.entities.map(() => ({ w: 16, h: 16, color: '#38bdf8' })),
               controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
+              ...(compiled.world3dMap ? { engineData: compiled.world3dMap } : {}),
             }
           },
         },
@@ -142,7 +145,7 @@ test('saved document compilation preserves image metadata and owns the real work
 
 /** Etapa 3: a linha do motor sai da tabela da prévia; o resto da receita é o mesmo. */
 async function buildFor(
-  engine: 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced',
+  engine: 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced' | 'world-3d',
   page?: string,
 ) {
   const source = familyProject('cooperative', engine)
@@ -186,6 +189,9 @@ async function buildFor(
                     throw new Error('No Python parser for a JavaScript project')
                   },
                 },
+                ...(engine === 'world-3d'
+                  ? { captureWorld3dCollisionMap: () => photographHeadless(WORLD_FAMILY_SOURCE) }
+                  : {}),
               },
             )
             if (!compiled.ok) throw new Error(JSON.stringify(compiled.diagnostics))
@@ -214,6 +220,7 @@ async function buildFor(
               declarationRules: compiled.declarationRules,
               appearance: compiled.rules.entities.map(() => ({ w: 16, h: 16, color: '#38bdf8' })),
               controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
+              ...(compiled.world3dMap ? { engineData: compiled.world3dMap } : {}),
             }
           },
         },
@@ -268,12 +275,34 @@ test('the 3D Game document installs the bootstrap first and loads the native-por
   expect(modules[0]?.includes('_multiplayerObjectCreated')).toBe(true)
 }, 20000)
 
+test('the Advanced 3D Game document installs the bootstrap first and loads the native-port engine module', async () => {
+  const { result, captured, prepared } = await buildFor('game-3d-advanced')
+  expect(prepared).toBe(1)
+  if (!('document' in result)) throw new Error('The saved document was not built')
+  expect(result.execution).toBe(captured.execution)
+  const preludes = [...result.document.matchAll(/src="data:text\/javascript;base64,([^"]+)"/g)].map(
+    (match) => Buffer.from(match[1] ?? '', 'base64').toString('utf8'),
+  )
+  const prelude = preludes.find((source) => source.includes('__szInstallMultiplayer'))
+  if (!prelude) throw new Error('The prepared prelude is missing')
+  // O início preparado só instala a partida: o motor em módulo vem depois e entrega a porta.
+  expect(prelude.includes('registerGameKit3D')).toBe(true)
+  expect(prelude.includes('registerGame3d')).toBe(false)
+  expect(prelude.includes('_multiplayerEntityCreated')).toBe(false)
+  const modules = [...result.document.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1] ?? '')
+    .filter((source) => source.includes('window.SZGameKit3D'))
+  expect(modules).toHaveLength(1)
+  expect(modules[0]?.includes('_multiplayerEntityCreated')).toBe(true)
+}, 20000)
+
 test('a module engine refuses a page that runs code before the engine delivers its port', async () => {
-  for (const page of [
-    '<script>window.__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP</script>',
-    '<img src="x" onerror="void 0">',
-  ]) {
-    const { result, prepared } = await buildFor('game-3d', page).then(
+  for (const [engine, page] of [
+    ['game-3d', '<script>window.__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP</script>'],
+    ['game-3d', '<img src="x" onerror="void 0">'],
+    ['game-3d-advanced', '<script>window.__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP</script>'],
+  ] as const) {
+    const { result, prepared } = await buildFor(engine, page).then(
       (built) => ({ result: built.result as unknown, prepared: built.prepared }),
       (error: unknown) => ({ result: error, prepared: 0 }),
     )
@@ -283,8 +312,26 @@ test('a module engine refuses a page that runs code before the engine delivers i
   }
 }, 20000)
 
-test('an engine without a native port is refused before any room is prepared', async () => {
-  const refused = await buildFor('game-3d-advanced').catch((error: unknown) => error)
-  expect(refused).toBeInstanceOf(Error)
-  expect((refused as Error).message).toContain('ainda não abre a partida com quatro jogadores')
-})
+test('the 3D World document carries the published map and loads the native-port engine module', async () => {
+  const { result, captured, prepared } = await buildFor('world-3d')
+  expect(prepared).toBe(1)
+  if (!('document' in result)) throw new Error('The saved document was not built')
+  expect(result.execution).toBe(captured.execution)
+  const preludes = [...result.document.matchAll(/src="data:text\/javascript;base64,([^"]+)"/g)].map(
+    (match) => Buffer.from(match[1] ?? '', 'base64').toString('utf8'),
+  )
+  const prelude = preludes.find((source) => source.includes('__szInstallMultiplayer'))
+  if (!prelude) throw new Error('The prepared prelude is missing')
+  expect(prelude.includes('registerWorld3D')).toBe(true)
+  expect(prelude.includes('registerGameKit3D')).toBe(false)
+  // O mapa publicado vai junto, para a ponte conferir contra as regras e a foto do mundo.
+  expect(prelude.includes('\\"engineData\\":{\\"version\\":1,\\"engineId\\":\\"world-3d\\"')).toBe(
+    true,
+  )
+  expect(prelude.includes('_multiplayerPersonToken')).toBe(false)
+  const modules = [...result.document.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1] ?? '')
+    .filter((source) => source.includes('window.SZWorld3D'))
+  expect(modules).toHaveLength(1)
+  expect(modules[0]?.includes('_multiplayerPersonToken')).toBe(true)
+}, 30000)

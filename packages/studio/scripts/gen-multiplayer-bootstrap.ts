@@ -16,6 +16,12 @@ const ENGINES = [
   { id: 'game2d', module: 'game2dBootstrap', install: 'installGame2dMultiplayerBootstrap' },
   { id: 'gamekit', module: 'gameKitBootstrap', install: 'installGameKitMultiplayerBootstrap' },
   { id: 'game3d', module: 'game3dBootstrap', install: 'installGame3dMultiplayerBootstrap' },
+  {
+    id: 'gamekit3d',
+    module: 'gameKit3DBootstrap',
+    install: 'installGameKit3DMultiplayerBootstrap',
+  },
+  { id: 'world3d', module: 'world3dBootstrap', install: 'installWorld3dMultiplayerBootstrap' },
 ] as const
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
@@ -70,8 +76,11 @@ async function bundleEngine(engine: (typeof ENGINES)[number], entry: string): Pr
           // O índice das línguas vira só o inglês.
           build.onResolve({ filter: /^\.\.\/locales\/index\.js$/ }, (args) => {
             if (!/[/\\]zod[/\\]v4[/\\](?:classic|core)[/\\]/.test(args.importer)) return undefined
+            // O módulo trocado fica no caminho do ÍNDICE, nunca no do `en.js`: com o caminho do
+            // `en.js`, o empacotador pode entregar este reexporte a quem importa o `en.js` direto
+            // (o `schemas.js` do zod importa o padrão dele), e o padrão some (Etapa 3.4).
             return {
-              path: resolvePath(dirname(args.importer), '../locales/en.js'),
+              path: resolvePath(dirname(args.importer), '../locales/index.js'),
               namespace: 'multiplayer-bootstrap-zod-locales',
             }
           })
@@ -79,7 +88,7 @@ async function bundleEngine(engine: (typeof ENGINES)[number], entry: string): Pr
             { filter: /.*/, namespace: 'multiplayer-bootstrap-zod-locales' },
             (args) => ({
               loader: 'js',
-              contents: `export { default as en } from ${JSON.stringify(args.path.replaceAll('\\', '/'))};`,
+              contents: `export { default as en } from ${JSON.stringify(resolvePath(dirname(args.path), 'en.js').replaceAll('\\', '/'))};`,
             }),
           )
         },
@@ -108,7 +117,10 @@ async function bundleEngine(engine: (typeof ENGINES)[number], entry: string): Pr
     typeof metadata.inputs !== 'object'
   )
     throw new Error('O bootstrap precisa conservar o inventário das fontes empacotadas.')
-  const inputs = Object.keys(metadata.inputs)
+  // O índice trocado das línguas do zod (acima) não é arquivo: as fontes reais dele já entram.
+  const inputs = Object.keys(metadata.inputs).filter(
+    (path) => !path.startsWith('multiplayer-bootstrap-zod-locales:'),
+  )
   const forbidden = inputs.find((path) =>
     /(?:packages[/\\](?:members|payments|multiplayer-sim)[/\\]|studio[/\\]src[/\\](?:components|state|studio|blockly)[/\\]|node_modules[/\\](?:react|zustand|blockly|monaco-editor)[/\\])/.test(
       path,

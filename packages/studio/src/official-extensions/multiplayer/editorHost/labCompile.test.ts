@@ -58,12 +58,26 @@ describe('laboratório do Multiplayer: compilação no editor', () => {
     expect((problem as LabProblem).detail?.length).toBeGreaterThan(0)
   })
 
-  test('outro motor é recusado antes de compilar', async () => {
+  test('compila o projeto salvo do Jogo 3D Avançado com as regras em três dimensões', async () => {
     const project = await prepareEditableStudioProject(
       familyProject('cooperative', 'game-3d-advanced'),
     )
-    const problem = await compileForLab(
+    const compiled = await compileForLab(
       project,
+      COMMITTED_KERNEL_HASH,
+      new AbortController().signal,
+    )
+    expect(compiled.rules.dimension).toBe('3d')
+    expect(compiled.rules.entities.length).toBeGreaterThan(0)
+  })
+
+  test('outro motor é recusado antes de compilar', async () => {
+    // Dois motores principais no mesmo projeto (o arquivo nem abre no editor): nenhum deles abre as
+    // quatro telas, e o laboratório recusa antes do compilador.
+    const source = familyProject('cooperative', 'world-3d')
+    source.installedExtensions.push({ id: 'game-3d', version: '1.0.0', installedAt: 1 })
+    const problem = await compileForLab(
+      source,
       COMMITTED_KERNEL_HASH,
       new AbortController().signal,
     ).catch((error) => error)

@@ -6,6 +6,8 @@
  * - a primeira preparação compila as regras do snapshot gravado e abre a sala; as outras três
  *   conferem que o snapshot é o mesmo (fontes iguais) antes de entrar;
  * - trocar de projeto ou mudar as fontes depois de começar encerra a partida (`changed`);
+ * - no Mundo 3D, antes das telas, o mundo gravado é fotografado num quadro escondido
+ *   (`labWorldCapture.ts`): o compilador publica o mapa dessa foto, e cada tela recebe o mapa;
  * - parar, recomeçar e falhar revogam as execuções pela sala e removem os quadros.
  *
  * Nada aqui é gravado no projeto. O DOM (quadros e ponte) fica com quem hospeda (`mount`).
@@ -16,16 +18,19 @@ import type {
   PreviewDocumentFactory,
   PreviewDocumentRequest,
 } from '../../../state/previewDocumentFactory'
+import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import type {
   createLocalMultiplayerExecution,
   LocalMultiplayerExecution,
 } from '../bridge/localExecution'
+import { MULTIPLAYER_PREVIEW_LOADING, pageRunsCodeWhileParsing } from '../preview/enginePreludes'
 import { createRoomClock, type RoomClock } from '../simulator/clock'
 import type { LocalRoomClient } from '../simulator/roomClient'
 import type { RoomSnapshot } from '../simulator/roomProtocol'
 import { simulatorControls } from '../simulator/rulesControls'
 import type { LocalRoomConfig, PlayerSlot } from '../simulator/types'
 import { LabProblem, labAppearance, labSourceKey, labSupport } from './labInputs'
+import { captureWorldPhoto, worldCaptureScript, worldCaptureTransform } from './labWorldCapture'
 
 export const LAB_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
 
@@ -56,6 +61,8 @@ export interface LabCompiled {
   readonly rules: RulesArtifact
   readonly declarationRules: unknown
   readonly rulesHash: string
+  /** O mapa publicado do Mundo 3D, que vai a cada tela (os outros motores não têm). */
+  readonly world3dMap?: unknown
 }
 
 type LabProject = Parameters<typeof labSourceKey>[0] & {
@@ -77,6 +84,8 @@ export interface LabSessionDeps {
     project: unknown,
     kernelHash: string,
     signal: AbortSignal,
+    /** A foto do mundo gravado (só no Mundo 3D). */
+    worldPhoto?: World3dCollisionMapExport,
   ) => Promise<LabCompiled>
   readonly openRoom: (config: LocalRoomConfig) => Promise<LocalRoomClient>
   readonly createExecution: typeof createLocalMultiplayerExecution
@@ -88,6 +97,11 @@ export interface LabSessionDeps {
   ) => Promise<void>
   /** Remove todos os quadros. A execução já foi revogada quando é chamada. */
   readonly unmount: () => void
+  /**
+   * Um quadro escondido para a foto do mundo do Mundo 3D, numa origem opaca como as telas.
+   * Sem ele, o Mundo 3D não abre no laboratório.
+   */
+  readonly captureFrame?: (document: string) => { readonly window: Window | null; remove(): void }
   readonly parentOrigin: string
   readonly onChange: (state: LabState) => void
 }
@@ -112,6 +126,8 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   let storeKey: string | null = null
   let projectId: string | null = null
   let kernel: { bytes: Uint8Array; hash: string } | null = null
+  /** A foto do mundo gravado (Mundo 3D) e a chave das fontes da store quando ela foi tirada. */
+  let worldPhoto: { photo: World3dCollisionMapExport; storeKey: string | null } | null = null
   let runs: LocalMultiplayerExecution[] = []
   let slotControllers: AbortController[] = []
   let unsubscribeProject: (() => void) | null = null
@@ -154,7 +170,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
 
   async function openRoomFor(project: unknown, signal: AbortSignal) {
     if (!kernel) throw new LabProblem('kernel')
-    const result = await deps.compile(project, kernel.hash, signal)
+    const result = await deps.compile(project, kernel.hash, signal, worldPhoto?.photo)
     signal.throwIfAborted()
     compiled = result
     const opened = await deps.openRoom({ rules: result.rules, kernel, minimumPlayers: 2 })
@@ -191,6 +207,8 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
             const stored = deps.currentProject()
             storeKey = stored ? labSourceKey(stored) : null
           } else if (key !== sourceKey) throw new LabProblem('changed')
+          // A foto do mundo é do mesmo projeto gravado que as telas abrem.
+          if (worldPhoto && storeKey !== worldPhoto.storeKey) throw new LabProblem('changed')
           const local = room ?? (await openRoomFor(normalized, signal))
           if (!compiled) throw new LabProblem('failed', 'Regras ausentes.')
           const execution = await deps.createExecution({
@@ -209,6 +227,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
             declarationRules: compiled.declarationRules,
             appearance: labAppearance(compiled.rules, support.engineId),
             controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
+            ...(compiled.world3dMap === undefined ? {} : { engineData: compiled.world3dMap }),
           }
         },
       },
@@ -239,27 +258,93 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     })
   }
 
+  /**
+   * O documento da prévia para o pedido. A prévia ainda preparando os materiais responde
+   * 'loading': espera ela registrar a fábrica pronta e tenta de novo, em vez de falhar logo depois
+   * de abrir o projeto.
+   */
+  async function documentFor(
+    make: () => PreviewDocumentRequest,
+    signal: AbortSignal,
+  ): Promise<Exclude<Awaited<ReturnType<PreviewDocumentFactory>>, { unavailable: unknown }>> {
+    let readyBy: number | null = null
+    let result: Awaited<ReturnType<PreviewDocumentFactory>> | null = null
+    for (;;) {
+      signal.throwIfAborted()
+      const factory = deps.factory()
+      if (factory) {
+        result = await factory(make())
+        if (!('unavailable' in result) || result.unavailable !== 'loading') break
+      }
+      readyBy ??= Date.now() + LAB_PREVIEW_READY_DEADLINE_MS
+      await nextFactory(signal, readyBy)
+    }
+    if ('unavailable' in result)
+      throw new LabProblem(result.unavailable === 'unsaved' ? 'unsaved' : 'loading')
+    return result
+  }
+
+  /** A foto do mundo gravado do Mundo 3D, num quadro escondido, antes das quatro telas. */
+  async function photographWorld(project: LabProject, signal: AbortSignal) {
+    if (!deps.captureFrame)
+      throw new LabProblem('failed', 'O laboratório não tem onde fotografar o mundo.')
+    // A mesma recusa das telas: o código da página rodaria antes do motor e do script da foto.
+    const files = (project as { files?: Record<string, unknown> }).files ?? {}
+    const extra =
+      (project as { extraFiles?: readonly { language?: string; content?: unknown }[] })
+        .extraFiles ?? []
+    if (
+      MULTIPLAYER_PREVIEW_LOADING['world-3d'] === 'module' &&
+      [
+        files['index.html'],
+        ...extra.filter((file) => file.language === 'html').map((file) => file.content),
+      ].some((html) => typeof html === 'string' && pageRunsCodeWhileParsing(html))
+    )
+      throw new LabProblem('page', 'O projeto tem código na página (index.html).')
+    const token = crypto.randomUUID()
+    const keyNow = () => {
+      const stored = deps.currentProject()
+      return stored ? labSourceKey(stored) : null
+    }
+    // A fábrica grava o projeto antes de montar o documento: a foto só vale para um projeto que
+    // não mudou do começo ao fim da montagem (a gravação de edições pendentes muda a chave uma vez,
+    // e a montagem seguinte já é estável).
+    let built: Awaited<ReturnType<typeof documentFor>> | null = null
+    let before: string | null = null
+    for (let attempt = 0; attempt < 3 && !built; attempt++) {
+      const start = keyNow()
+      const candidate = await documentFor(
+        () => ({
+          parentOrigin: deps.parentOrigin,
+          transformScript: worldCaptureTransform,
+          trustedScripts: [worldCaptureScript(token)],
+        }),
+        signal,
+      )
+      if (keyNow() === start) {
+        built = candidate
+        before = start
+      }
+    }
+    if (!built) throw new LabProblem('changed')
+    const photo = await captureWorldPhoto({
+      document: built.document,
+      token,
+      createFrame: deps.captureFrame,
+      signal,
+      deadlineMs: LAB_PREVIEW_READY_DEADLINE_MS,
+    })
+    const after = deps.currentProject()
+    if (!after || labSourceKey(after) !== before) throw new LabProblem('changed')
+    worldPhoto = { photo, storeKey: before }
+  }
+
   async function mountAll(signal: AbortSignal) {
     for (const slot of LAB_SLOTS) {
       signal.throwIfAborted()
       const controller = new AbortController()
       slotControllers.push(controller)
-      let readyBy: number | null = null
-      let result: Awaited<ReturnType<PreviewDocumentFactory>> | null = null
-      // A prévia ainda preparando os materiais responde 'loading': espera ela registrar a
-      // fábrica pronta e tenta de novo, em vez de falhar logo depois de abrir o projeto.
-      for (;;) {
-        signal.throwIfAborted()
-        const factory = deps.factory()
-        if (factory) {
-          result = await factory(request(slot, controller))
-          if (!('unavailable' in result) || result.unavailable !== 'loading') break
-        }
-        readyBy ??= Date.now() + LAB_PREVIEW_READY_DEADLINE_MS
-        await nextFactory(signal, readyBy)
-      }
-      if ('unavailable' in result)
-        throw new LabProblem(result.unavailable === 'unsaved' ? 'unsaved' : 'loading')
+      const result = await documentFor(() => request(slot, controller), signal)
       if (!result.execution) throw new LabProblem('failed', 'A prévia recusou a participação.')
       const execution = result.execution
       runs.push(execution)
@@ -309,6 +394,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       compiled = null
       sourceKey = null
       storeKey = null
+      worldPhoto = null
       if (local) await local.dispose().catch((error) => console.error('[multiplayer]', error))
       set({ phase, problem, snapshot: null })
     })()
@@ -339,6 +425,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       watchProject()
       try {
         kernel ??= await deps.loadKernel(signal)
+        if (support.engineId === 'world-3d') await photographWorld(project, signal)
         await mountAll(signal)
         signal.throwIfAborted()
         if (!room) throw new LabProblem('failed', 'A sala não abriu.')

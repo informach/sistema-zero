@@ -15,7 +15,8 @@ import { childEditHref, childHref, NEW_CHILD_HREF } from '../parent-routes'
 import { LevelChip, OptionsMenu, PRIMARY_ACTION, SECONDARY_ACTION, StatTile } from './parent-ui'
 import { type ChildrenStats, statsFor, weekWithPractice } from './use-children-stats'
 
-function Numbers({ child, stats }: { child: ParentDashboard | null; stats: ChildrenStats }) {
+/** Os números do filho (dias seguidos, XP e medalhas), comuns aos dois formatos de cartão. */
+export function Numbers({ child, stats }: { child: ParentDashboard | null; stats: ChildrenStats }) {
   if (stats.state === 'loading')
     return (
       <div className="grid grid-cols-3 gap-2" aria-hidden="true">
@@ -67,7 +68,8 @@ export function ChildSummaryRow({
   stats,
   studentDestination,
 }: {
-  profile: ProfileView
+  /** Só o id e o nome: serve aos dois formatos (o antigo e a guarda nova). */
+  profile: Pick<ProfileView, 'id' | 'name'>
   photoUrl: string | null
   stats: ChildrenStats
   studentDestination?: string

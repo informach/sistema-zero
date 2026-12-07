@@ -98,11 +98,6 @@ import {
 } from './schema'
 
 /**
- * Purga os dados do aluno numa única transação. Cobre as tabelas keyadas em
- * `user_id` (e as que também têm `account_id`, p/ os dados kids dos perfis sob a
- * conta). `processed_webhooks` e o CONTEÚDO (cursos/aulas/blocos) NÃO são tocados.
- */
-/**
  * Os donos da purga: a conta, a lista do Auth e todo dono de linha V1 da conta, em minúsculas e
  * ordenados. Lote V3b: a mesma leitura na purga e na conferência prévia.
  */
@@ -120,6 +115,11 @@ export async function readLegacyPurgeOwnersOn(
   ].sort()
 }
 
+/**
+ * Purga os dados do aluno numa única transação. Cobre as tabelas keyadas em
+ * `user_id` (e as que também têm `account_id`, p/ os dados kids dos perfis sob a
+ * conta). `processed_webhooks` e o CONTEÚDO (cursos/aulas/blocos) NÃO são tocados.
+ */
 export class DrizzleUserDataPurgeRepository
   implements UserDataPurgeRepository, UserDataPurgePreflightRepository
 {
@@ -130,8 +130,10 @@ export class DrizzleUserDataPurgeRepository
    * numa transação só de leitura e sem trava (nada é gravado, nada é bloqueado):
    * 1. perfil canônico na conta (`ACCOUNT_REMOVAL_REQUIRED`, 409);
    * 2. donos demais para a intenção das criações (o mesmo erro sem código da purga, 500);
-   * 3. a fonte de recados fora do `legacy` (`CONVERSATION_SOURCE_UNAVAILABLE`, 503), a recusa que o
-   *    gatilho daria ao DELETE de `teacher_threads`.
+   * 3. a fonte de recados fora do `legacy` (`CONVERSATION_SOURCE_UNAVAILABLE`, 503): espelha o
+   *    gatilho SQL `guard_legacy_conversation_source`, que recusa o DELETE de `teacher_threads`
+   *    (a paridade está em `tests/db/user-data-purge-preflight.test.ts`).
+   * Os perfis vêm do Auth (a lista que o `prepare` capturaria), como na purga.
    * Uma mudança entre esta conferência e a purga (uma criança que grava no caminho nativo e ganha
    * a linha canônica) ainda é recusada pela própria purga.
    */

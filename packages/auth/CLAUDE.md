@@ -392,7 +392,10 @@ SQL dirigido11/137; HTTP145/620. Guia diretorio-parental.md. Páginas/progresso 
 ## Remoção adulta V2: corte operacional e ordem de locks
 
 ADULT_REMOVAL_V2_ENABLED é false por padrão; tokens/URLs não são autorização
-de ativação. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
+de ativação. Com a execução pausada (sem o worker), `POST /auth/admin/adult-removal/operations`
+recusa a confirmação com `ADULT_REMOVAL_PAUSED` (409) antes do serviço (07/12/2026): antes, ela
+bloqueava a conta na hora e a operação ficava parada sem quem a executasse. O Admin desabilita o
+botão e explica; preflight, análise e cancelamento seguem disponíveis. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
 Não habilitar nem executar purga enquanto esses critérios estiverem abertos.
 Mitigação não é aceite. Finalizer usa profile:A→users FOR UPDATE→op, igual ao
 detachment; ACK anterior continua válido após login ausente. RED SQL de lock
@@ -1495,6 +1498,13 @@ Espelha o padrão do payments (3 camadas, `infrastructure/observability/sentry.t
   chamada via gateway — financeiro/fiscal são RETIDOS. Rotas no gateway:
   `auth-admin-user-deletion-prepare` e `auth-admin-user-delete` (superadmin +
   `authInternalTransforms` + `audit`).
+  **Conferência só de leitura (virada, lote V3b):** `GET …/:id/deletion/eligibility`
+  (`DeleteUserService.eligibility`, `DrizzleUserRepository.readDeletionEligibility`, gateway
+  `auth-admin-user-deletion-eligibility`, superadmin) responde o que o prepare responderia, sem
+  trava, sem bloquear e sem gravar: os mesmos guards (`deletionTarget`), a mesma recusa
+  (`assertLegacyAccountCascadeAllowed`), o `completed` do recibo e a mesma lista de perfis
+  (`readDeletionProfileIds`, que o prepare também usa). O painel confere aqui antes do Members e
+  do prepare. Teste: `tests/db/user-deletion-eligibility.test.ts` e `tests/unit/delete-user.test.ts`.
 - **Criação pelo painel (`POST /auth/admin/users`, fluxo CONVITE):**
   `CreateUserService` cria a conta **`active`** com **senha aleatória** de 32 bytes
   hasheada (impossível de usar; `active` é obrigatório — o token de senha exige
@@ -1601,3 +1611,14 @@ de dois segundos, incluindo espera do pool. Não redirecionar ao principal da
 família. Gateway permite apenas Members, nunca JWT ou identidade do navegador.
 A finalização de remoção valida cleanup V5 de Members por owner/operação/hash,
 e conserva os dois pares originais; recibos históricos continuam válidos.
+
+## Irmãos na sessão de estudo (07/12/2026)
+
+`GET /auth/profile-session/siblings` também atende a sessão de estudo (`x-auth-kids-context:
+student`, sem conta): `ListSiblingsService.executeForStudent` lê `listFamilySiblings`, os outros
+perfis ativos e prontos da mesma família ativa, com o apelido público (o mesmo `displayName` da
+sessão de perfil antiga). A criança fora da guarda nova recebe a lista vazia. Motivo: depois da
+passagem das famílias legadas para o modelo novo, a criança entra pelo código do Família, e os
+nomes dos irmãos no Arquipélago (recordes, visitas) vinham vazios. Prova SQL em
+`tests/db/family-identity.test.ts`.
+
