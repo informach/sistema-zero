@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { SCHOOL_WALL_TEXTS } from '@sistemazero/core/institutions'
+import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
+import { SCHOOL_WALL_TIMEOUT_TEXT } from '@sistemazero/member-shell/lib/school-wall-runtime-limits'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import {
   schoolWallListText,
@@ -19,7 +21,7 @@ const data = await import('./fixtures/school-wall-data.mjs')
 
 const SESSAO = '33333333-3333-4333-8333-333333333333'
 const originalFetch = globalThis.fetch
-type Call = { path: string; method: string; session: string | null }
+type Call = { path: string; method: string; session: string | null; body?: string }
 
 function install(override?: (call: Call) => Response | null | Promise<Response | null>) {
   const calls: Call[] = []
@@ -30,6 +32,7 @@ function install(override?: (call: Call) => Response | null | Promise<Response |
         path: `${url.pathname}${url.search}`,
         method: init?.method ?? 'GET',
         session: new Headers(init?.headers).get('x-sz-session'),
+        body: typeof init?.body === 'string' ? init.body : undefined,
       }
       calls.push(call)
       const custom = await override?.(call)
@@ -205,6 +208,91 @@ describe('C4: o Mural da escola no tablet (K5)', () => {
     expect(screen.queryAllByText(SCHOOL_WALL_TEXTS.playUnavailable).length).toBe(1)
   })
 
+  test('D2: o jogo de Python pede o ambiente ao BFF do mural (só o envio), nunca à aula', async () => {
+    const calls = install()
+    mount()
+    await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(1))
+    fireEvent.click(screen.getByRole('button', { name: SCHOOL_WALL_TEXTS.more }))
+    await waitFor(() => expect(screen.queryAllByText('A tartaruga que desenha').length).toBe(1))
+    fireEvent.click(
+      screen.getAllByRole('button', { name: SCHOOL_WALL_TEXTS.play })[3] as HTMLElement,
+    )
+    // O BFF falso não tem o catálogo do ambiente: responde 503 e a tela diz em texto.
+    await waitFor(() =>
+      expect(screen.queryAllByText(SCHOOL_WALL_TEXTS.playUnavailable).length).toBe(1),
+    )
+    const runtime = calls.find(
+      (c) => c.path === `/api/escola/mural/${data.POST_TARTARUGA}/ambiente`,
+    )
+    expect(runtime?.method).toBe('POST')
+    expect(runtime?.session).toBe(SESSAO)
+    // A página manda só o envio (no endereço): nenhum projeto, sujeito ou perfil no corpo.
+    expect(runtime?.body).toBe('{}')
+    // Nunca pelo ambiente da aula nem pela página pública.
+    expect(
+      calls.some((c) => c.path.startsWith('/api/members/') || c.path.includes('public-runtime')),
+    ).toBe(false)
+  })
+
+  test('D2: o jogo do Pro abre o artefato que o BFF compilou da versão do envio', async () => {
+    const calls = install()
+    mount()
+    await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(1))
+    fireEvent.click(screen.getByRole('button', { name: SCHOOL_WALL_TEXTS.more }))
+    await waitFor(() => expect(screen.queryAllByText('A corrida no Pro').length).toBe(1))
+    fireEvent.click(
+      screen.getAllByRole('button', { name: SCHOOL_WALL_TEXTS.play })[4] as HTMLElement,
+    )
+    const url = data.wallProArtifact('http://127.0.0.1').url
+    await waitFor(() => expect(document.querySelector(`iframe[src="${url}"]`) !== null).toBe(true))
+    const frame = document.querySelector(`iframe[src="${url}"]`)
+    // O quadro isolado do Pro: sem a mesma origem.
+    expect(frame?.getAttribute('sandbox')).toBe('allow-scripts allow-pointer-lock')
+    const pro = calls.find((c) => c.path === `/api/escola/mural/${data.POST_PRO}/pro`)
+    expect(pro?.method).toBe('POST')
+    expect(pro?.session).toBe(SESSAO)
+    expect(pro?.body).toBe('{}')
+    expect(screen.queryAllByText(SCHOOL_WALL_TEXTS.playUnavailable).length).toBe(0)
+  })
+
+  test('revisão do D2: o jogo que demorou demais pede para tentar de novo; a extensão em construção diz a regra', async () => {
+    const ambiente = `/api/escola/mural/${data.POST_TARTARUGA}/ambiente`
+    const pro = `/api/escola/mural/${data.POST_PRO}/pro`
+    const late = () =>
+      Response.json(
+        { error: { code: 'SCHOOL_WALL_TIMEOUT', message: SCHOOL_WALL_TIMEOUT_TEXT } },
+        { status: 504 },
+      )
+    const unreleased = () =>
+      Response.json(
+        {
+          error: {
+            code: 'SCHOOL_WALL_UNRELEASED_EXTENSION',
+            message: STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+          },
+        },
+        { status: 409 },
+      )
+    for (const [path, answer, button, title, text] of [
+      [ambiente, late, 3, 'A tartaruga que desenha', SCHOOL_WALL_TIMEOUT_TEXT],
+      [ambiente, unreleased, 3, 'A tartaruga que desenha', STUDIO_UNRELEASED_EXTENSION_REFUSAL],
+      [pro, late, 4, 'A corrida no Pro', SCHOOL_WALL_TIMEOUT_TEXT],
+    ] as const) {
+      const calls = install((call) => (call.path === path ? answer() : null))
+      const view = mount()
+      await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(1))
+      fireEvent.click(screen.getByRole('button', { name: SCHOOL_WALL_TEXTS.more }))
+      await waitFor(() => expect(screen.queryAllByText(title).length).toBe(1))
+      fireEvent.click(
+        screen.getAllByRole('button', { name: SCHOOL_WALL_TEXTS.play })[button] as HTMLElement,
+      )
+      await waitFor(() => expect(screen.queryAllByText(text).length).toBe(1))
+      expect(screen.queryAllByText(SCHOOL_WALL_TEXTS.playUnavailable).length).toBe(0)
+      expect(calls.some((call) => call.path === path)).toBe(true)
+      view.unmount()
+    }
+  })
+
   test('o mural fechado e a falha dizem em texto, nunca uma lista vazia', async () => {
     install(() => Response.json({ error: { code: 'SCHOOL_WALL_CLOSED' } }, { status: 403 }))
     mount()
@@ -214,8 +302,13 @@ describe('C4: o Mural da escola no tablet (K5)', () => {
   })
 
   test('as frases de cada recusa', () => {
+    // D2: o jogo com a extensão em construção (o Multiplayer escondido) diz a regra em português.
+    expect(schoolWallSendText(409, 'SCHOOL_WALL_UNRELEASED_EXTENSION')).toBe(
+      STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+    )
+    // O código antigo (o mural só com JavaScript) não existe mais: cai na falha genérica.
     expect(schoolWallSendText(409, 'SCHOOL_WALL_ONLY_JAVASCRIPT')).toBe(
-      SCHOOL_WALL_TEXTS.sendOnlyJavascript,
+      SCHOOL_WALL_TEXTS.sendFailed,
     )
     expect(schoolWallSendText(409, 'SCHOOL_WALL_SOURCE_CHANGED')).toBe(
       SCHOOL_WALL_TEXTS.sendSaveFirst,

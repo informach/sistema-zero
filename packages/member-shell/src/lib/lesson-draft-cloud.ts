@@ -62,6 +62,11 @@ export interface LessonDraftRemote {
   syncedAt: number
   /** Impressão digital do conteúdo guardado. */
   fingerprint: string | null
+  /**
+   * D3: o nome que o índice guardou (o do desenho ou do projeto), quando a nuvem diz. A galeria da
+   * aula da escola mostra com ele os trabalhos desta aula.
+   */
+  name?: string
   /** Relógio do servidor (ms) na hora da resposta: corrige o relógio deste aparelho. */
   serverNow: number
   /**

@@ -14,8 +14,6 @@ const student = () =>
     deviceId: crypto.randomUUID(),
     grantId: crypto.randomUUID(),
   }) as const
-const parent = () =>
-  ({ kind: 'parent', sessionId: crypto.randomUUID(), authenticatedAt: 1 }) as const
 
 test('ajuda da criança (P1-14): sessão ativa, corpo limitado e só a criança no Kids', () => {
   for (const [method, path, id] of [
@@ -32,7 +30,6 @@ test('ajuda da criança (P1-14): sessão ativa, corpo limitado e só a criança 
     if (method === 'POST') expect(route?.maxBodyBytes).toBeGreaterThan(0)
     expect(kidsMayAccess(student(), path, method, ID)).toBe(true)
     // A área dos pais não pede ajuda em nome da criança.
-    expect(kidsMayAccess(parent(), path, method, ID)).toBe(false)
   }
   expect(registry.resolve('DELETE', `/members/help-requests/${ID}`, 'v1')).toBeUndefined()
 })
@@ -49,7 +46,6 @@ test('recados do filho: só o responsável na área dos pais, nunca a criança',
     expect(route?.authorize?.roles).toBeUndefined()
     expect(route?.authorize?.statuses).toEqual(['active'])
     if (method === 'POST') expect(route?.audit).toBeDefined()
-    expect(kidsMayAccess(parent(), path, method, ID)).toBe(true)
     expect(kidsMayAccess(student(), path, method, ID)).toBe(false)
   }
 })
@@ -63,7 +59,6 @@ test('equipe: rota do recado no curinga dos recados e resumo da fila só para a 
     const route = registry.resolve('GET', path, 'v1')?.route
     expect(route?.authorize?.roles).toEqual(team)
     expect(kidsMayAccess(student(), path, 'GET', ID)).toBe(false)
-    expect(kidsMayAccess(parent(), path, 'GET', ID)).toBe(false)
   }
 })
 
@@ -85,7 +80,6 @@ test('atendimento: relato protegido só da criança; afastar do caso só a admin
   expect(exclusion?.id).toBe('helpdesk-ticket-exclusions')
   expect(exclusion?.authorize?.roles).toEqual(['superadmin', 'admin'])
   expect(exclusion?.audit).toBeDefined()
-  expect(kidsMayAccess(parent(), `/helpdesk/tickets/${ID}/exclusions`, 'POST', ID)).toBe(false)
 })
 
 test('denúncia de conteúdo segue só para Atendimento; fonte privada não aceita JWT nem outro consumidor', () => {

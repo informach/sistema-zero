@@ -5,7 +5,6 @@ import { LearningIdentityUnavailableError } from '../learning/learning-identity.
 import { LearningLessonPublicationSchema } from '../learning/lesson-publication'
 import type { LessonCreationSqlWindow } from '../ports/lesson-creation-access.port'
 import type { LearningCreationContext } from './learning-creation-context'
-import { OwnParentLessonActorSchema } from './own-parent-lesson-creation-origin'
 
 export const LessonCreationSelectionSchema = z
   .strictObject({
@@ -25,7 +24,7 @@ export const LessonCreationSelectionSchema = z
 export const LessonCreationAccessRequestSchema = z
   .strictObject({
     purpose: z.literal('lesson_creation_access_v1'),
-    actor: z.union([NativeLearningDeliveryActorSchema, OwnParentLessonActorSchema]),
+    actor: NativeLearningDeliveryActorSchema,
     selection: LessonCreationSelectionSchema,
   })
   .superRefine((request, ctx) => {

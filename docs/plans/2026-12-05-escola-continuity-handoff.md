@@ -311,6 +311,59 @@ Na retomada, substituir esse percurso de uma vez depois dos testes, retirando o 
    a aprovação mantida (a mesma revisão); resolve também as famílias que ficaram com dois perfis.
    Não implementada. Detalhes: "Revisão final" em `docs/implantacao/escola/README.md`.
 
+7. **Decisões da Helena de 06/12 (lotes D).** Abrir mais coisas da Escola, uma por lote, com as
+   seções D1 a D3 de `docs/implantacao/escola/README.md`.
+   - **D1 (frente Escola, 06/12):** fechada a fonte Escola por perfil no Família. "De onde vem o
+     acesso de cada filho" e "Se algo mudar" com a escola estão em Conta › Compras (`/conta/compras`),
+     com a vaga de cada filho lida no Members pelo servidor da página (as chaves dos pais, campo
+     `school`); o que não deu para ler nunca vira "sem escola". Saiu o código morto do F6 no Kids (a
+     página dos pais do Kids não existe mais). Prova de navegador
+     `familia/tests/conta-escola-browser.mjs` no passo "Família com escola" do CI. Detalhes e limites
+     na seção D1. Revisão do D1: os acompanhados entram (como em Minha família), as frases da
+     assinatura só com o plano pago pela família, a página não espera as vagas (Suspense) e a leitura
+     testável mora em `lib/children-school-access-reader.ts`.
+   - **Ainda em aberto do D1:** o nome da escola no cartão (a vaga do Members não diz a escola), o
+     "Bilhete pendente" (limite do F) e a fonte da família de cada filho no cartão (o cartão leva às
+     vagas da família). Pelo mesmo motivo, "As duas fontes somam" saiu: voltar exige ler, no
+     servidor, as vagas da família de cada perfil.
+   - **D2 (frente Escola, 06/12):** Python (versão 3, Clássico e árvore do Pro) e Pro no mural da
+     escola, com a régua do Clássico (a fonte do C1, a aprovação presa à versão, editar invalida, o
+     recorte do C4, os bytes no BFF). Jogar o Python: o contexto `school-wall` do core, a decisão do
+     Members em `POST /members/internal/school-wall/runtime/{student,staff}` (só HMAC do
+     `member-shell`, a fonte de agora conferida, o limite da borda por quem joga desde a revisão) e, no tablet, a vista `school_tablet_session_v1`; no Escola, a conta da equipe.
+     Jogar o Pro: o compilador do Pro sobre o projeto lido no servidor. O projeto com a extensão em
+     construção (o Multiplayer escondido) não vai ao mural (`SCHOOL_WALL_UNRELEASED_EXTENSION`, o
+     predicado do core trazido por cherry-pick de `a093d4cf8e`). Hub e serviço das escolas sem
+     mudança. Perfil de validação do studio-runtime regenerado. Detalhes e limites na seção D2.
+   - **Revisão do D2:** o limite da borda por quem joga (duas rotas no Members), a extensão em
+     construção do bloco com a recusa dela, um prazo só para a cadeia do BFF (504
+     `SCHOOL_WALL_TIMEOUT`, "Demorou demais"), o reinício do Python só pelo Members (leitura guardada
+     por 5 minutos) e o artefato do Pro guardado por envio e impressão. Seção D2, "Revisão".
+   - **Ainda em aberto do D2:** o executor Python não roda nas provas de navegador (fica para a
+     staging); o Pro da aula no tablet ainda não compila no player da aula (a rota pede a sessão do
+     Kids); as vagas de arte no mural; tirar do mural vale no reinício do Python em até 5 minutos;
+     a implantação (Members e borda antes do Kids e do Escola; o Worker do studio-runtime com o
+     perfil novo).
+   - **D3 (frente Escola, 06/12):** a galeria da aula no tablet e em casa do perfil que veio da
+     escola escolhe entre os trabalhos DA MESMA AULA (os rascunhos canônicos do C1/C3b dos editores
+     da mesma ferramenta, a régua `schoolLessonGalleryWorks` do core), nunca as criações livres. No
+     Members, `CanonicalGalleryLessonDelivery` (o crachá admite antes da cópia; a casa nunca admite),
+     o gravador canônico e `assertLearningSubmissionSource` pelo contexto de quem entrega; rotas
+     privadas `POST /members/internal/{school-student,school-origin}/lesson-deliveries/gallery/...`
+     e quatro rotas exatas na borda. O BFF confere o plano, copia, lê os bytes de cada cópia e
+     confirma só com o que conferiu. `schoolTabletCompletion`: a galeria obrigatória só fecha sem
+     trabalhos da aula para escolher. A professora vê pela conclusão no P7/P8 e a família pelo
+     Progresso. Sem migration. Detalhes e limites na seção D3.
+   - **Revisão do D3:** o visualizador da equipe no Admin (e a revisão de Maestria e o Python pelo
+     `StudioGallerySourceService`) abre a cópia de um trabalho da aula (o manifesto selado v2 pelo
+     materializador do core; o documento da aula do Pinta por `readGalleryPintaCopy`); a lista só deixa
+     escolher o que o Members aceita e diz quantos faltam; a impressão conferida fica em cada item e o
+     SQL compara com a linha canônica; a galeria de experimento recusa antes da admissão; as leituras
+     dos trabalhos vão de 4 em 4; a escolha guarda a revisão. Detalhes na "Revisão" da seção D3.
+   - **Ainda em aberto do D3:** o Molda não entra na galeria (ela só recebe Estúdio ou Pinta); o
+     Python da revisão de Maestria segue sem os materiais regionais do Pinta; o perfil da família no
+     tablet segue sem a galeria até o corte global; a implantação (Members e borda antes do Kids).
+
 ## Onde continuar
 
 | Assunto | Entrada no código |

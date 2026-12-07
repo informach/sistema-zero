@@ -114,7 +114,6 @@ test('somente aluno ativo Kids com prova do documento alcança a borda', async (
     { ...student, kids: undefined },
     { ...student, activeProfile: undefined },
     { ...student, status: 'blocked' },
-    { ...student, kids: { kind: 'parent' as const, sessionId, authenticatedAt: 1 } },
     { ...student, act: { sub: otherId, mode: 'readonly' as const } },
     { ...student, act: { sub: otherId, mode: 'write' as const } },
   ]) {

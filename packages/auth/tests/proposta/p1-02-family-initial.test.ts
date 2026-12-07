@@ -272,7 +272,7 @@ describe.skipIf(!base)('FAM56 família inicial explícita', () => {
     }
   }, 10000)
 
-  test('SID que virou portador Kids não passa como regular pelos headers antigos', async () => {
+  test('SID com o contexto adulto antigo do Kids (`parent`) não passa como regular', async () => {
     const actor = await f.session()
     const context = {
       kind: 'parent',

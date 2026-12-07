@@ -64,12 +64,16 @@ function app(input: { token?: string; snapshot?: KidsJourneySnapshot; failure?: 
   }
 }
 
-test('the existing active team roles may inspect their own account, including parent context with no profile', async () => {
+test('the existing active team roles may inspect their own account; the old parent context is refused', async () => {
   const fixture = app()
   for (const role of ['staff', 'admin', 'superadmin'])
     for (const parent of [false, true]) {
       const headers: Record<string, string> = { 'x-auth-user-role': role }
-      if (parent) headers['x-auth-kids-context'] = 'parent'
+      if (parent) {
+        headers['x-auth-kids-context'] = 'parent'
+        expect((await fixture.request(headers)).status).toBe(403)
+        continue
+      }
       const response = await fixture.request(headers)
       expect(response.status).toBe(200)
       expect(response.headers.get('cache-control')).toBe('private, no-store')
@@ -86,7 +90,7 @@ test('the existing active team roles may inspect their own account, including pa
       expect(body).not.toHaveProperty('earned')
       expect(body).not.toHaveProperty('level')
     }
-  expect(fixture.reads).toEqual(Array.from({ length: 6 }, () => []))
+  expect(fixture.reads).toEqual(Array.from({ length: 3 }, () => []))
 })
 
 test('parent/customer roles, inactive staff and client flags cannot select the preview', async () => {
@@ -176,7 +180,11 @@ test('Free Studio uses the same own-account team boundary as explicit preview, p
   for (const role of ['staff', 'admin', 'superadmin'])
     for (const parent of [false, true]) {
       const headers: Record<string, string> = { ...own, 'x-auth-user-role': role }
-      if (parent) headers['x-auth-kids-context'] = 'parent'
+      if (parent) {
+        headers['x-auth-kids-context'] = 'parent'
+        expect(() => resolveStudioFreeActor(headers, 'kids')).toThrow()
+        continue
+      }
       expect(resolveStudioFreeActor(headers, 'kids')).toMatchObject({
         userId: id,
         accountId: id,

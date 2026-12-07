@@ -1,5 +1,13 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A galeria da aula na escola (06/12/2026, Sistema Zero Escola D3)
+
+`members-internal-school-lesson-delivery-gallery-{prepare,commit}` e
+`members-internal-school-origin-lesson-delivery-gallery-{prepare,commit}`
+(`SCHOOL_LESSON_DELIVERY_KINDS` em `school-lesson-creations-routes.ts`): as mesmas guardas da entrega
+do Pinta (só HMAC do `member-shell`, limite por perfil do corpo, 55 s no confirmar). Nenhuma sessão do
+Kids alcança. Testes: `school-lesson-creations-routes` e `school-origin-lesson-deliveries-routes`.
+
 ## O mural da escola (06/12/2026, Sistema Zero Escola C4)
 
 `src/infrastructure/config/school-wall-routes.ts`, incluído em `institutions-routes.ts`: as cinco
@@ -10,6 +18,12 @@ e `/members/internal/school-wall/*`),
 só para o consumidor HMAC `institutions` (`SCHOOL_WALL_CONSUMER_ROUTE_IDS`). Prova caminho por
 caminho em `tests/unit/school-wall-routes.test.ts`. Detalhes: `docs/implantacao/escola/README.md`,
 seção C4.
+
+D2 e a revisão dele: o ambiente Python do jogo do mural fica na borda de sempre
+(`schoolWallRuntimeGatewayRoutes` em `gateway.config.ts`), só HMAC do `member-shell`, em duas rotas
+com o limite de quem joga: `/members/internal/school-wall/runtime/student` (`viewer.sessionId`) e
+`/runtime/staff` (`viewer.userId`), `SCHOOL_WALL_RUNTIME_VIEWER_LIMIT` por minuto. Nunca pelo envio:
+a turma inteira joga o mesmo envio. O teste passa pelo limitador de verdade.
 
 ## Os rascunhos da aula em casa do perfil assumido da escola (06/12/2026, Sistema Zero Escola C3b)
 
@@ -122,8 +136,12 @@ alcançam `/members/school-student`. Teste: `tests/unit/school-licenses-routes.t
 
 - `claims-user-resolver.ts` não resolve usuário para token com `kids.parent` nem para claim `kids`
   ilegível (antes a ilegível virava sessão "sem Kids", com app Família). Aluno e escola seguem.
-- O Auth não emite mais `kids.parent`. Os ramos `parent` de `kids-access-policy.ts` e
-  `header-rules.ts` ficaram inalcançáveis; saem na limpeza das camadas seguintes.
+- O Auth não emite mais `kids.parent`.
+- **Camada 3 (06/12/2026):** o tipo saiu do Core (`KidsSessionClaim` = `student | school`), então a
+  claim `kids.parent` é ilegível: `jwt.strategy.ts` responde 401 `INVALID_TOKEN` e o resolvedor devolve
+  `null`. Saíram o ramo `parent` de `kids-access-policy.ts`, o `kidsAuthTime` do `AuthenticatedUser` e
+  a injeção de `x-auth-kids-auth-time` (`header-rules.ts`). O header continua na lista de identidade:
+  é removido da entrada.
 
 ## Descoberta de perfis para consentimento (revisão117,05/12/2026)
 

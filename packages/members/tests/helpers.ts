@@ -1004,16 +1004,6 @@ export function buildApp(
         validUntil: new Date(clock().getTime() + 2000).toISOString(),
       }),
     },
-    parent: {
-      read: async (request) => ({
-        state: 'resolved',
-        request,
-        accountId: request.actor.userId,
-        authorizationVersion: 1,
-        checkedAt: clock().toISOString(),
-        validUntil: new Date(clock().getTime() + 2000).toISOString(),
-      }),
-    },
   })
   const savedCourses = new InMemoryLearningSavedCourseRepository(courses, clock)
   const courseHttpExecution = createCourseExecutionHttpFixture({

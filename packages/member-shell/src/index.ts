@@ -13,7 +13,6 @@ import { createCertificateRoutes } from './routes/certificate'
 import { createCreationCleanupWorkerRoutes } from './routes/creation-cleanup'
 import { createCreationsRoutes } from './routes/creations'
 import { createCurrentOwnedLessonAccess } from './routes/current-owned-lesson-creations'
-import { createFamilyPlanRoutes } from './routes/family-plans'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
 import { createLearnerProfileRoutes } from './routes/learner-profile'
@@ -28,6 +27,7 @@ import {
   createSchoolLessonCreationRoutes,
   createSchoolOriginLessonCreationRoutes,
 } from './routes/school-lesson-creations'
+import { createSchoolOriginGalleryDeliveryRoutes } from './routes/school-origin-gallery-delivery'
 import { createSchoolOriginPintaDeliveryRoutes } from './routes/school-origin-pinta-delivery'
 import { createSchoolTabletRoutes } from './routes/school-tablet'
 import { createSchoolWallRoutes } from './routes/school-wall'
@@ -53,7 +53,6 @@ import {
   type MembersAudience,
 } from './server/clients'
 import { createFamilyPlanAccountReads } from './server/family-plan-reads'
-import { createFamilyPlanReads } from './server/family-plans'
 import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
 import { createSchoolTabletModule } from './server/school-tablet'
@@ -81,7 +80,7 @@ export interface ShellConfig {
    * oferta de venda de cada curso do catálogo dos pais. Só o Família liga.
    */
   parentCourseSales?: boolean
-  /** A conexão do Estúdio com o OpenRouter neste app (#32: o Família); ausente = a do Kids. */
+  /** A conexão do Estúdio com o OpenRouter neste app; ausente = os caminhos do Família (#32). */
   studioOpenRouterPaths?: { callback: string; returnTo: string }
 }
 
@@ -116,12 +115,10 @@ export function createShell(cfg: ShellConfig) {
   const profiles = createProfilesClient(gateway)
   const hub = createHubClient(gateway, { audience: cfg.audience })
   const media = createMediaModule({ session, gateway })
-  // A Conta e a tela Planos (lote 15): os planos da conta pelo funil e as leituras diretas (o plano
-  // da família, as ofertas do plano pelo código e a da Comunidade Kids) para as páginas do Kids.
-  const familyPlans = {
-    ...createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience }),
-    ...createFamilyPlanAccountReads({ gateway }),
-  }
+  // As leituras diretas do plano da família (o plano, as ofertas do plano pelo código e a da
+  // Comunidade Kids). A troca de plano pela sessão do responsável no Kids saiu (corte da área dos
+  // pais, camada 3).
+  const familyPlans = createFamilyPlanAccountReads({ gateway })
   const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
   const routes = {
     learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
@@ -146,7 +143,6 @@ export function createShell(cfg: ShellConfig) {
           }
         : {}),
     }),
-    ...createFamilyPlanRoutes({ session, gateway, auth, audience: cfg.audience }),
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),
     ...createStudyAccessRoutes({ session, gateway, study }),
@@ -157,8 +153,10 @@ export function createShell(cfg: ShellConfig) {
     ...createSchoolOriginLessonCreationRoutes({ session, refresh: gateway, gateway }),
     // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico.
     ...createSchoolOriginPintaDeliveryRoutes({ session, refresh: gateway, gateway }),
+    // D3: a galeria da aula em casa desse perfil, com os trabalhos da própria aula.
+    ...createSchoolOriginGalleryDeliveryRoutes({ session, refresh: gateway, gateway }),
     // C2: o player comum da aula no tablet, pelos caminhos nativos que a borda abre ao crachá.
-    // C2b: com o transporte privado da entrega do desenho do Pinta (HMAC).
+    // C2b: com o transporte privado da entrega do desenho do Pinta (HMAC). D3: e o da galeria.
     ...createSchoolLearningRoutes({ tablet: schoolTablet, gateway }),
     // C2b: a análise da linguagem Python da aula no tablet (só o contexto da aula).
     ...createSchoolPythonLanguageRoutes({ tablet: schoolTablet }),

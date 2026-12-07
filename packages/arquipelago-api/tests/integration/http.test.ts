@@ -102,7 +102,8 @@ const crianca = (id = PERFIL) => ({
 const responsavel = {
   'x-internal-token': TOKEN,
   'x-auth-user-id': CONTA,
-  'x-auth-kids-context': 'parent',
+  'x-auth-regular-session-id': '0d9a4d4e-8c1f-4c5e-9f6a-2b7c3d4e5f60',
+  'x-auth-session-auth-time': '1796300000',
   'x-auth-user-role': 'member',
   'x-auth-user-status': 'active',
 }
@@ -210,8 +211,9 @@ describe('acesso', () => {
     expect(r.json).toMatchObject({ error: { code: 'ACESSO_BLOQUEADO' }, motivo: 'fora-da-lista' })
   })
 
-  test('responsável não abre o jogo', async () => {
-    expect((await chamar('GET', '/arquipelago/acesso', responsavel)).status).toBe(403)
+  test('a antiga sessão adulta do Kids (contexto parent) não abre o jogo', async () => {
+    const pai = { ...responsavel, 'x-auth-kids-context': 'parent' }
+    expect((await chamar('GET', '/arquipelago/acesso', pai)).status).toBe(403)
   })
 })
 

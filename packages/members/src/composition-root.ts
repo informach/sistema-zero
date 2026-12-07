@@ -142,6 +142,7 @@ import { SchoolAccessService } from './application/school-access/school-access.s
 import { SchoolLearningAdmissionService } from './application/school-access/school-learning-admission.service'
 import { SchoolSeatAccess } from './application/school-access/school-student.service'
 import { SchoolStudentActivityService } from './application/school-access/school-student-activity.service'
+import { SchoolWallRuntimeService } from './application/school-access/school-wall-runtime.service'
 import { SchoolWallSourceService } from './application/school-access/school-wall-source.service'
 import { SchoolZappyService } from './application/school-access/school-zappy.service'
 import { SchoolContentService } from './application/school-content/school-content.service'
@@ -768,11 +769,6 @@ export async function createApplication(env: Env): Promise<Application> {
       : undefined
   const parentReportPrefs = new ParentReportPrefsService({
     identity: new LearningOwnIdentityService({
-      parent: createOwnParentSessionHttpGateway({
-        baseUrl: env.AUTH_BASE_URL,
-        internalToken: env.AUTH_INTERNAL_TOKEN,
-        clock,
-      }),
       regular: createOwnRegularSessionHttpGateway({
         baseUrl: env.AUTH_BASE_URL,
         internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -1598,11 +1594,6 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.AUTH_INTERNAL_TOKEN,
       clock,
     }),
-    parent: createOwnParentSessionHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
     lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -1700,11 +1691,6 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
     regular: createOwnRegularSessionHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
-    parent: createOwnParentSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
       clock,
@@ -2328,9 +2314,15 @@ export async function createApplication(env: Env): Promise<Application> {
     // régua da execução da Jornada) e as tentativas com origem `institution_assignment`.
     // C4: a fonte do jogo do mural da escola (o objeto canônico confirmado do rascunho da aula),
     // só para o serviço das escolas, que já resolveu a autoridade de agora.
+    // D2: o ambiente Python do jogo do mural, só para o BFF (consumidor `member-shell`), com a
+    // mesma fonte de agora (editar invalida) e a régua de jogar a versão pronta.
     schoolWallSource: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolWallSourceService(new DrizzleSchoolWallSourceReader(db)),
+      runtime: new SchoolWallRuntimeService(
+        new DrizzleSchoolWallSourceReader(db),
+        studioRuntimePolicy,
+      ),
     },
     schoolWorkshops: { internalToken: env.INTERNAL_API_TOKEN, live: liveService },
     schoolContent: {
@@ -2664,7 +2656,6 @@ import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/ga
 import { createLearnerLegacyAccessOriginHttpGateway } from './infrastructure/gateways/learner-legacy-access-origin-http.gateway'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
 import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
-import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
 import { DrizzleCourseHealthRepository } from './infrastructure/persistence/drizzle/course-health.repository'

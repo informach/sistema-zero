@@ -9,11 +9,6 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
   const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
   const profileId = '11111111-1111-4111-8111-111111111111'
   const userId = '22222222-2222-4222-8222-222222222222'
-  const parent: KidsSessionClaim = {
-    kind: 'parent',
-    sessionId: userId,
-    authenticatedAt: 1_795_968_000,
-  }
   const child: KidsSessionClaim = {
     kind: 'student',
     sessionId: userId,
@@ -80,7 +75,6 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
     expect(route?.id).toBe(routeId)
     expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
     expect(route?.authorize?.statuses).toEqual(['active'])
-    expect(kidsMayAccess(parent, path, method, userId)).toBe(true)
     expect(kidsMayAccess(child, path, method, profileId)).toBe(false)
   }
   expect(
@@ -93,15 +87,6 @@ test('autoridade familiar do comércio: só o funnel, por HMAC, nunca JWT nem cr
   const route = registry.resolve('POST', '/auth/internal/family-commerce-authority', 'v1')?.route
   expect(route?.id).toBe('auth-internal-family-commerce-authority')
   expect(route?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['funnel'] })
-  const userId = '22222222-2222-4222-8222-222222222222'
-  expect(
-    kidsMayAccess(
-      { kind: 'parent', sessionId: userId, authenticatedAt: 1 },
-      '/auth/internal/family-commerce-authority',
-      'POST',
-      userId,
-    ),
-  ).toBe(false)
 })
 
 test('contatos de quem comprou (avisos do plano de 12 meses): só o funnel, por HMAC', () => {
@@ -110,21 +95,11 @@ test('contatos de quem comprou (avisos do plano de 12 meses): só o funnel, por 
   expect(route?.id).toBe('auth-internal-users-emails')
   expect(route?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['funnel'] })
   expect(registry.resolve('GET', '/auth/internal/users/emails', 'v1')).toBeUndefined()
-  const userId = '22222222-2222-4222-8222-222222222222'
-  expect(
-    kidsMayAccess(
-      { kind: 'parent', sessionId: userId, authenticatedAt: 1 },
-      '/auth/internal/users/emails',
-      'POST',
-      userId,
-    ),
-  ).toBe(false)
 })
 
 test('remoção adulta V2 no painel: só superadmin por JWT, escritas auditadas, nunca Kids', () => {
   const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
   const id = '33333333-3333-4333-8333-333333333333'
-  const userId = '22222222-2222-4222-8222-222222222222'
   for (const [method, path, routeId, audited] of [
     ['POST', '/auth/admin/adult-removal/preflight', 'auth-admin-adult-removal-preflight', true],
     [
@@ -154,14 +129,6 @@ test('remoção adulta V2 no painel: só superadmin por JWT, escritas auditadas,
     expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
     expect(route?.authorize).toMatchObject({ roles: ['superadmin'], statuses: ['active'] })
     expect(Boolean(route?.audit)).toBe(audited)
-    expect(
-      kidsMayAccess(
-        { kind: 'parent', sessionId: userId, authenticatedAt: 1 },
-        path,
-        method,
-        userId,
-      ),
-    ).toBe(false)
   }
   // O protocolo interno (sem sessão de navegador) segue fora da borda.
   expect(

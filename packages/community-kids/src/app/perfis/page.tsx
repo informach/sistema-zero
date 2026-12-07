@@ -14,12 +14,11 @@ export default async function ProfilesPage({
 }: {
   searchParams: Promise<{ manage?: string }>
 }) {
-  // Gerenciar os perfis e a sessão parental antiga (inclusive a de um link de e-mail para
-  // `/perfis`) vão para Minha família, no Sistema Zero Família. A grade é só das crianças.
+  // Gerenciar os perfis (inclusive um link de e-mail para `/perfis`) vai para Minha família, no
+  // Sistema Zero Família. A grade é só das crianças.
   const family = familiaHref('/minha-familia') ?? '/pais'
   if ((await searchParams).manage === '1') redirect(family)
   const session = await shell.session.getSession()
-  if (session?.kids?.kind === 'parent') redirect(family)
   if (session?.act) {
     const profiles = await shell.profiles.listReadonly()
     if (profiles.status !== 200) return <ProfilesUnavailable />

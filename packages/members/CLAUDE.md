@@ -1,5 +1,124 @@
 # CLAUDE.md — @sistemazero/members
 
+## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
+
+> Migrations geradas em cima da 0288 da Família: `0289_creation_subject_erasures` (gerada pelo
+> drizzle-kit: `creation_subject_erasures` e `learner_profile_erasure_fences`, esquema em
+> `creation-subject-erasure.schema.ts`) e `0290_creation_subject_erasure_fences` (custom: o
+> auxiliar `creation_subject_erasure_open` e as cinco cercas reescritas).
+
+- **Função:** `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql, { now?, accountIds? })`, em
+  `infrastructure/persistence/drizzle/creation-subject-erasure.ts` (ao lado do `user-data-purge`).
+  Roda DENTRO da transação de quem chama: o par da exclusão da criança chama na mesma transação,
+  depois de gravar a cerca do perfil.
+  - `subject`: `{ kind: 'learner_profile', profileId, creatorAccountSnapshotId }` ou
+    `{ kind: 'adult_account', accountId }`. `accountIds`: contas que quem chama conhece (quem
+    pediu); um perfil com um desses UUIDs estreita a varredura.
+  - **Exige a cerca antes de gravar** (`CREATION_SUBJECT_ERASURE_CONFLICT`, 409, nada muda):
+    - perfil com linha canônica: `deleted_at` e o mesmo criador da linha (e da âncora, se houver);
+    - perfil SEM linha canônica (só legado; a 0273 não aceita a linha sem criador nem a origem da
+      escola, e escrever quem pediu como criador inventaria um fato): a cerca
+      `learner_profile_erasure_fences (profile_id uuid PK, operation_id uuid, fenced_at timestamptz)`,
+      que o par da Família grava na mesma transação, sob `learner-profile` → `creation-quota`, antes
+      de chamar, e `creatorAccountSnapshotId: null`. Uma âncora com criador (fato revisado) só dá a
+      geração dos endereços da aula. Sem linha canônica e sem a cerca: recusa;
+    - adulto: `isAdultNamespaceClosed` (cerca da conta, recibo da remoção adulta ou a operação
+      privada `adult_removal`), a mesma leitura dos escritores.
+  - Travas: `members-account:<criador>` (só com criador) → `learner-profile:<id>` →
+    `creation-quota:<id>` (`lockCanonicalSubject`, que agora aceita o sujeito mínimo), depois a fonte
+    das criações em modo compartilhado (a mesma leitura do gatilho 0219). Só SQL; nada de R2 nem RPC.
+    `beforeSql` roda antes de cada comando.
+  - `readLearnerCreationFence` (`creation-subject-fence.ts`) lê a linha canônica e a cerca do perfil
+    sem linha canônica numa consulta só.
+- **Apaga, nos dois armazenamentos:** `learning_creations`/`creations`,
+  `creation_subject_bindings`, os dois `creation_inventory_floors`, `studio_sealed_*` e
+  `learning_studio_sealed_*`, `pinta_causal_*` e `learning_pinta_causal_*`,
+  `learning_molda_objects`, `numbered_creation_intents`, `lesson_creation_intents`,
+  `learning_lesson_creation_objects`, `gallery_copy_attempts` e `studio_builder_jobs`.
+  - O V1 é o público da linha: `kids` para o perfil, `adult` para a conta.
+  - **Fica:** `creation_subject_generations`, `subject_domain_origins`, `creation_profile_origins`,
+    `creation_source_cut_items`, o Pensa (a Família cuida) e as cercas curtas do construtor
+    (`studio_builder_project_deletions`, `adult_studio_builder_project_deletions`): elas impedem um
+    pedido em voo de ressuscitar os trabalhos de um projeto removido e vencem pelo `purgeExpired`.
+    O recibo conta essas cercas em `kept`.
+- **Construtor do Estúdio:** o `create` de `DrizzleStudioBuilderRepository.execute` chama
+  `assertCreationSubjectOpen` (`creation-subject-fence.ts`) depois de `lockStudioAiAccount`: o perfil
+  toma `learner-profile:<id>` (mesma ordem do apagamento) e recusa com a linha canônica cercada ou
+  com `learner_profile_erasure_fences`; o adulto recusa com o namespace encerrado. Assim nenhum
+  trabalho novo do construtor nasce depois do apagamento.
+- **Fonte das criações:** em `legacy`, DELETE simples no V1. Em `frozen`/`canonical` o gatilho 0219
+  recusaria: as linhas V1 (e os vínculos) são contadas e voltam em `pending` com
+  `reason: 'creation_source_paused'`. O canônico sai em qualquer modo. A intenção de apagamento do
+  V1 congelado (`legacy_creation_erasure_intents`) é lote posterior.
+  - A repetição depois que a fonte volta a `legacy` é limpa: se a transação anterior foi desfeita (a
+    Família devolve 503 sem o próprio recibo), é uma primeira chamada; se ficou gravada, a mesma
+    linha e a mesma lista (mesma versão) e o V1 sai agora, com `pending` vazio.
+- **Registro e autorização:** `creation_subject_erasures` (0289), uma linha por sujeito, gravada
+  ANTES dos DELETEs com `transaction_id = pg_current_xact_id()::text`. A 0290 (custom) reescreve as
+  cinco cercas (`studio_sealed_head_fence`, `pinta_palette_generation_fence`,
+  `studio_sealed_creation_fence`, `pinta_palette_write_fence`, `pinta_graph_individual_write`) com
+  um bloco a mais: aceitam o DELETE de uma linha desse sujeito quando
+  `members.creation_subject_erasure_open(tipo, id)` acha a linha da MESMA transação. O resto é a
+  0220 byte a byte (`tests/unit/creation-subject-erasure-fences.test.ts` confere).
+  - O CHECK dos prefixos troca o id do sujeito por `@` no texto do jsonb e exige uma das formas de
+    `CREATION_SUBJECT_ERASURE_PREFIX_SHAPES`. O código usa a mesma régua antes de gravar.
+- **Repetir:** reaproveita a linha e grava a transação nova; na segunda vez, zero linhas apagadas.
+  A lista é a união com a guardada (`mergeCreationSubjectErasurePrefixes`).
+  - **Estreitar é para sempre:** se esta chamada ou uma anterior viu o UUID de uma conta, a pasta
+    inteira `creations/<id>/` sai da lista guardada (e do recibo) e entram as pastas das ferramentas
+    Kids.
+  - Lista mudou: `revision` sobe, a retirada reabre e é reagendada. Lista igual: a versão e a
+    retirada ficam como estavam (o sujeito está cercado desde o primeiro apagamento).
+- **Prefixos agendados (R2 UGC, depois de 20 minutos):** `creations/<perfil>/` inteiro (ou
+  `creations/adult/<conta>/`), `subject-creations/v1/<tipo>/creations/[adult/]<id>/` e, com âncora,
+  `subject-lesson-creations/v1/<tipo>/<geração>/creations/[adult/]<id>/`. Derivados das funções de
+  chave (`creationStorageKey`, `canonicalCreationObjectKey`, `canonicalLessonCreationObjectKey`).
+  - ⚠️ **Perfil-padrão legado com o UUID de uma conta:** `creations/<id>/` também guarda as cópias de
+    galeria, o Pensa e a voz do adulto. Aí só saem as pastas das ferramentas Kids
+    (`creations/<id>/<ferramenta>/`) e as cópias exatas de `gallery_copy_attempts` da criança
+    (`legacySweep: 'kids_tools_only'`). A cópia sem pasta derivável fica, com `pending`
+    `gallery_copy_unresolved`. O adulto também agenda as cópias exatas dele (ficam fora de
+    `creations/adult/`).
+  - Em `frozen`, os prefixos V1 também são agendados: os bytes saem e as linhas ficam pendentes.
+- **Retirada:** `DrizzleCreationSubjectErasureQueue` atende o escopo `subject-erasure` da fila de
+  limpeza (`CREATION_CLEANUP_SCOPES`), depois de todas as filas antigas no `claimDue`. O job vai sem
+  conta e sem perfis; o worker do member-shell confere os prefixos, apaga e confirma, sem finalizar.
+  - **Versão da lista (`revision`):** o claim manda a versão no job; o worker devolve no corpo do
+    complete e do fail (`CreationCleanupCompleteBody`, `CreationCleanupFailureBody`). O complete só
+    fecha com `id`, a mesma versão e `completed_at` nulo. Um novo claim depois do prazo do
+    arrendamento NÃO muda a versão: o primeiro trabalhador ainda fecha a mesma lista (apagar é
+    idempotente) e o ack seguinte volta `{ completed: false }`, que o worker trata como nada a
+    fazer. Uma repetição com outra lista sobe a versão: o ack velho muda zero linhas.
+  - Sem versão, essa fila nunca confirma. O fail sem versão (job malformado) ainda chega à linha
+    pelo id, no fim da corrente das filas: solta o arrendamento e grava o erro.
+- **Limites registrados (06/12):**
+  - Em `frozen`, os bytes V1 saem e as linhas V1 ficam pendentes: a importação da virada tem de
+    pular o sujeito cercado.
+  - No perfil com o UUID da conta, o Pensa e a voz da criança em `creations/<id>/` e as cópias de
+    galeria anteriores a `gallery_copy_attempts` não são varridos. Se o estreitamento só aparece numa
+    repetição, as cópias das tentativas já apagadas na primeira vez também ficam.
+  - A sonda do UUID igual é conservadora: qualquer sinal de conta com esse UUID estreita a varredura.
+  - ⚠️ Os gravadores V1 de um perfil ainda NÃO leem as cercas do perfil (`deleted_at` nem
+    `learner_profile_erasure_fences`); o escopo legado só olha a cerca da conta
+    (`accountClosed` em `creations.repository.ts`). Não há um ponto único na aplicação: os gravadores
+    estão em `creations.repository.ts`/`creation-sql-store.ts` (reservar, confirmar, apagar, paleta e
+    Estúdio selado), `creation-draft-state-store.ts` (rascunhos da aula), `pinta-causal-store.ts`,
+    `pinta-causal-units.repository.ts`, `pinta-causal-leases.ts`, `pinta-causal-scope.ts`,
+    `pinta-palette-write-state.ts` e `studio-sealed-write-state.ts`. O ponto único seria o gatilho
+    da 0285 (`legacy_creation_profile_fence`, INSERT/UPDATE das seis tabelas V1 do público Kids), que
+    não pode pegar a trava do perfil depois da trava de quota e precisa tratar transações RR. Lote
+    posterior.
+- **Recibo** (`CreationSubjectErasureReceipt`, também guardado na linha): `policy`
+  (`members-creation-subject-erasure-v1`), `erasureId`, `subject`, `sourceMode`, `deleted` por
+  tabela, `kept`, `scheduled` (`prefixes`, `legacySweep`, `notBefore`, `revision`), `pending` e
+  `erasedAt`.
+- **Testes:** `tests/unit/creation-subject-erasure.test.ts` (prefixos, cercas, ordem dos comandos,
+  versão da fila e a cerca do construtor, num banco de mentira) e
+  `tests/unit/creation-subject-erasure-fences.test.ts`. No banco real (opt-in
+  `ACCESS_RIGHTS_TEST_DATABASE_URL`, todas as migrations): `tests/db/creation-subject-erasure.test.ts`
+  (perfil com o UUID da conta, adulto e irmão; recusas sem cerca; perfil só legado com a cerca nova;
+  construtor recusando; fonte pausada e repetição; fila com a versão da lista).
+
 ## Gravação das turmas online da escola (06/12/2026, oficinas da escola E-8)
 
 - **Decisão dela:** quem autoriza é a FAMÍLIA, criança por criança.
@@ -92,6 +211,51 @@ antes da entrega dá `SECTION_LOCKED`. ⚠️ Duas reservas na mesma base: uma v
 conflito, e a revisão confirmada pode pular um número (a reserva abandonada gasta o dela). Detalhes:
 `docs/implantacao/escola/README.md`, seção C5.
 
+## A galeria da aula na escola (06/12/2026, lote D3)
+
+`CanonicalGalleryLessonDelivery` (`application/school-access/school-lesson-gallery-delivery.service.ts`)
+entrega o bloco da galeria escolhendo entre os trabalhos DESTA aula: os objetos canônicos
+confirmados (C1 no tablet, C3b em casa) dos editores da aula da ferramenta da galeria
+(`schoolLessonGalleryWorks`, core), nunca uma criação livre. `SchoolLessonDeliveryService` (o crachá,
+admite antes da cópia) e `SchoolOriginLessonDeliveryService` (a casa do perfil de origem
+institucional, nunca admite) ganharam `prepareGallery` e `commitGallery`; rotas privadas
+`POST /members/internal/{school-student,school-origin}/lesson-deliveries/gallery/:lessonId/:blockId/{prepare,commit}`,
+com as guardas da entrega do Pinta. O plano traz as cópias, a fonte privada e a impressão de cada
+trabalho (`works`); o BFF confere os bytes e manda a impressão que calculou em cada cópia
+(`verified`), que tem de ser igual ao plano e à impressão que a cópia grava em cada item
+(`contentFingerprint`, revisão do D3). A gravação é o gravador canônico
+(`LearningExecutionService.submit` com `gallery`). ⚠️ `assertLearningSubmissionSource`, pelo contexto
+de quem entrega, confere no SQL que cada item é um editor desta aula da mesma ferramenta (o bloco
+travado em `share`) e que a fonte é a linha viva de `learning_creations` do próprio perfil, na
+revisão, com o endereço derivado e a MESMA impressão gravada no item (até a revisão do D3 o SQL só
+conferia que a impressão da linha era bem formada). Revisão do D3: a galeria de experimento recusa
+antes de ler, admitir e reservar; os objetos dos trabalhos são lidos de 4 em 4
+(`SCHOOL_GALLERY_DOWNLOADS_AT_ONCE`; a autorização do serviço dos rascunhos é presa ao bloco e não é
+reaproveitada); `StudioGallerySourceService` lê a cópia selada v2 pelo materializador do core. A galeria
+de sempre segue recusando o crachá e o perfil da escola em casa (`SCHOOL_GALLERY_DELIVERY_CLOSED`,
+`SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`); o perfil criado pela família segue na V1. Sem migration.
+Provas: os casos D3 de `tests/db/school-lesson-c2b.test.ts` e `tests/db/school-origin-lesson-delivery.test.ts`,
+`tests/unit/school-lesson-gallery-delivery.service.test.ts`, `tests/unit/studio-gallery-source.test.ts`,
+`tests/integration/school-lesson-deliveries-routes.test.ts`,
+`tests/integration/school-origin-lesson-deliveries-routes.test.ts` e
+`tests/unit/learning-submission-source.test.ts`.
+
+## O ambiente Python do jogo do mural da escola (06/12/2026, lote D2)
+
+`SchoolWallRuntimeService` (`application/school-access/school-wall-runtime.service.ts`), em
+`POST /members/internal/school-wall/runtime/student` e `/runtime/staff` (no mesmo plugin das
+fontes, só do consumidor `member-shell`; desde a revisão do D2, uma rota por quem joga, porque a
+borda limita cada uma pela sessão do crachá ou pela pessoa, e o corpo de outro tipo é 400). O BFF já confirmou o envio no serviço das escolas e leu os bytes; aqui a fonte de
+agora precisa ser a mesma revisão e impressão (`SCHOOL_WALL_SOURCE_CHANGED`), o projeto é o do bloco,
+o sujeito é Python e não usa extensão em construção (`SCHOOL_WALL_UNRELEASED_EXTENSION`, 409). A
+decisão só executa e pausa (contexto `school-wall` do core), com quem joga no ator (o escopo do
+crachá ou a conta da equipe). A fonte (`school-wall-source.reader.ts`) vale para o Clássico, o Python
+e o Pro. Para o bloco do mural cujo projeto inicial usa a extensão em construção, ela devolve a
+recusa com motivo (`{ refused: 'unreleased_extension' }`, revisão do D2): o ambiente responde
+`SCHOOL_WALL_UNRELEASED_EXTENSION`, e as fontes e o download seguem como `null` e "mudou" para o
+serviço das escolas (`isSchoolWallSourceRecord`). Sem migration. Provas: `tests/unit/school-wall-runtime.service.test.ts`, a rota em
+`tests/integration/school-wall-source-routes.test.ts` e `tests/db/school-wall-source.test.ts`.
+
 ## A fonte do jogo do mural da escola (06/12/2026, lote C4)
 
 `SchoolWallSourceService` (`application/school-access/school-wall-source.service.ts`) atesta a fonte
@@ -170,8 +334,9 @@ recusa esse contexto com `SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`. Provas:
   `assertLearningSubmissionSource` confere o perfil de origem institucional em `learning_creations`
   (nunca na fonte V1).
 - **Fechado ao crachá, com recusa explícita:** a publicação (`showcase`/`showcaseSource`,
-  `SCHOOL_PUBLICATION_CLOSED`, 403), a galeria (`gallery-prepare`, `SCHOOL_GALLERY_DELIVERY_CLOSED`,
-  403) e a análise Python fora da aula (`/members/studio/python-analysis` com outro contexto).
+  `SCHOOL_PUBLICATION_CLOSED`, 403), a galeria de sempre (`gallery-prepare`,
+  `SCHOOL_GALLERY_DELIVERY_CLOSED`, 403; desde o D3 a galeria da aula tem o caminho próprio) e a
+  análise Python fora da aula (`/members/studio/python-analysis` com outro contexto).
 - `schoolTabletCompletion` (core): o Python e o Pinta da aula concluem no tablet; só a galeria
   obrigatória fecha. Testes: `tests/db/school-lesson-c2b.test.ts`,
   `tests/integration/school-lesson-deliveries-routes.test.ts`, `school-e6` e `studio-python-analysis`.
@@ -429,11 +594,23 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
   - As operações abertas dela são canceladas, com a reserva devolvida.
 - **Recados antigos (`teacher_threads`):** só saem no modo `legacy` da fonte de conversas. Fora
   dele, o gatilho da 0213 recusa: ficam retidos e a operação vai à revisão.
-- **Retido (a operação vai à revisão):** as criações (`learning_creations` e as tabelas de
-  armazenamento), as narrações (o áudio fica em `creations/<perfil>/`) e o Pensa canônico
-  (`learning_pensa_*`, ainda sem escritor).
-  - A função `eraseCanonicalSubjectCreationsOn` da frente Escola vai apagar as criações e retirar
-    os prefixos.
+- **Criações (política `members-learner-v4`):** o par chama `eraseCanonicalSubjectCreationsOn`
+  (seção do topo) na mesma transação, logo depois da cerca.
+  - Cerca: com linha canônica, `deleted_at`; sem ela, grava `learner_profile_erasure_fences` (sob
+    as travas do perfil e da quota já tomadas) e passa `creatorAccountSnapshotId: null`.
+  - Recibo: as contagens da função entram em `deleted`, e o número de prefixos agendados no R2, em
+    `queued.creation_prefixes`. As narrações (`private_narrations`) saem também; o áudio fica em
+    `creations/<perfil>/voice/`, que a retirada da pasta leva.
+  - **Pendência da função** (fonte das criações pausada ou cópia da galeria sem pasta conhecida):
+    `LEARNER_REMOVAL_CREATIONS_PENDING` (503). A transação volta inteira, sem recibo nem cerca, e
+    o Auth tenta de novo.
+  - **Pasta estreita** (`legacySweep: 'kids_tools_only'`, o UUID do perfil aparece como conta):
+    só as pastas das ferramentas Kids saem, e o recibo traz `retained.shared_creation_folder`, que
+    manda à revisão.
+  - `studio_builder_project_deletions` fica (`held`): cerca curta do construtor, vence sozinha.
+  - ⚠️ Os escritores V1 ainda não leem a cerca por perfil (`learner_profile_erasure_fences`): fica
+    para um lote próprio da frente Escola.
+- **Retido (a operação vai à revisão):** o Pensa canônico (`learning_pensa_*`, ainda sem escritor).
   - As âncoras imutáveis ficam: `creation_subject_generations`, `subject_domain_origins`,
     `creation_profile_origins` e `creation_source_cut_items`.
 - **Perfil legado com o UUID de uma conta adulta:** o serviço passa `requestedBy`. Quando o perfil
@@ -1223,10 +1400,17 @@ atuais: sessão regular sem guarda recebe 404, sem dado da criança.
 - As três cópias inline (`family-access`, `family-profile-sources`, `scholarship` da família)
   passaram a chamar `resolveParentActor`. ⚠️ Rota nova da área dos pais chama `resolveParentActor`;
   não volte a comparar `x-auth-kids-context === 'parent'`.
-- `ParentReportPrefsService` aceita `sessionKind` `parent` ou `regular` (sempre `adult_account`);
-  a rota já exigiu o portador. A sessão de estudo nunca configura o relatório.
-- A aprendizagem adulta (`learning-*-request.ts`, `courseRequest`) NÃO mudou: o adulto que aprende
-  continua `own_regular_session`, e o `parentSessionId` só vem do contexto Kids.
+- `ParentReportPrefsService` aceita só `sessionKind` `regular` (sempre `adult_account`); a rota já
+  exigiu o portador. A sessão de estudo nunca configura o relatório.
+- A aprendizagem adulta (`learning-*-request.ts`, `courseRequest`) usa só `own_regular_session`.
+  **Camada 3b do corte (07/12/2026):** saíram o `parentSessionId`, o ator `parent_account` do
+  download de material, o ator `own_parent` das criações de aula (`OwnParentLessonCreationOrigin`),
+  o `OwnParentLearningContext` (ninguém o criava) e o `sessionKind 'parent'` (Core
+  `LearningOwnReadAuthority`, live, cursos salvos). O header `x-auth-kids-context: parent` agora é
+  recusado como qualquer contexto desconhecido (armazenamento nativo 401, prévia da equipe 403).
+  A porta `OwnParentSessionAuthority` FICA: o Auth a responde com a sessão regular do responsável
+  (live do responsável). As origens `own_parent_learning_v1`/`own_parent_lesson_creation_v1`
+  ficam no Core e no CHECK de `subject_domain_origins` só para ler linhas antigas.
 - Testes: `tests/parent-actor-carriers.test.ts` (matriz do ator, as três rotas e o 404 sem guarda).
 
 ## Player de atividades, dupla e Jornada (P1-11, 03/12/2026)
@@ -3284,8 +3468,8 @@ e toda ferramenta caía no "Não consegui verificar agora…". Regra atual, numa
   todo `x-auth-*` é stripado da entrada.
 - **Suporte/impersonação continua recusado** (403), também dentro de um perfil: `act` carrega o papel
   do ALVO e pode estar olhando a criança de um cliente, que precisa ver o estado real. Perfil com
-  contexto `parent`, `student` sem `x-auth-account-id`, ou nome/visibilidade de perfil sem conta →
-  403 (cabeçalhos inconsistentes).
+  contexto `parent` (qualquer sessão, desde a camada 3b), `student` sem `x-auth-account-id`, ou
+  nome/visibilidade de perfil sem conta → 403 (cabeçalhos inconsistentes).
 - Os serviços (`GetGamificationService`, `GetMissionsService`, `FreeStudioAccessService`) não recusam
   mais `userId !== accountId` com `privileged`: quem admite é a borda HTTP. XP/streak/badges seguem
   no PERFIL (`userId`), escritas de XP inalteradas (`privileged=true` gravado como antes), ranking

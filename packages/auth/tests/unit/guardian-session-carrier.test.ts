@@ -26,7 +26,7 @@ const base: AccessTokenClaims = {
 }
 
 describe('portador a partir das claims do access token', () => {
-  test('regular (sid) e Kids do responsável portam; cada um com a sua hora', () => {
+  test('regular (sid) porta com a sua hora', () => {
     expect(guardianSessionFromClaims({ ...base, sid, authTime })).toEqual({
       carrier: 'regular',
       sessionId: sid,
@@ -37,12 +37,6 @@ describe('portador a partir das claims do access token', () => {
       sessionId: sid,
       authenticatedAt: 0,
     })
-    expect(
-      guardianSessionFromClaims({
-        ...base,
-        kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime },
-      }),
-    ).toEqual({ carrier: 'kids_parent', sessionId: sid, authenticatedAt: authTime })
   })
 
   test('aluno, perfil, suporte, desktop, token sem SID e mistura de contextos não portam', () => {
@@ -57,12 +51,7 @@ describe('portador a partir das claims do access token', () => {
       { sid, act: { sub: id, mode: 'write' } },
       { sid, act: { sub: id } },
       { sid, desktop: { app: 'marketing', deviceId: id, sessionId: id } },
-      { sid, kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime } },
-      {
-        kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime },
-        pfl: { accountId: id },
-      },
-      { kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime }, act: { sub: id } },
+      { sid, kids: { kind: 'student', sessionId: sid, deviceId: id, grantId: id } },
       // A sessão do crachá da escola (E5): o `sub` é o perfil do aluno, nunca a conta. Por esta
       // régua o step-up, os aparelhos do Kids e o bilhete recusam o crachá no próprio Auth.
       { kids: { kind: 'school', sessionId: sid, deviceId: id, institutionId: id, badgeId: id } },
@@ -74,7 +63,8 @@ describe('portador a partir das claims do access token', () => {
 describe('portador a partir dos headers do Gateway', () => {
   const identity = { 'x-auth-user-id': base.sub, 'x-auth-user-role': 'customer' }
   const regular = { ...identity, [REGULAR_SESSION_HEADER]: sid }
-  const kids = {
+  // Headers da sessão adulta antiga do Kids (o Gateway não os injeta mais): não portam nada.
+  const oldKidsParent = {
     ...identity,
     [KIDS_IDENTITY_HEADERS.context]: 'parent',
     [KIDS_IDENTITY_HEADERS.sessionId]: sid,
@@ -83,22 +73,22 @@ describe('portador a partir dos headers do Gateway', () => {
 
   test('os leitores HTTP do Auth são os do core (uma regra só)', () => {
     expect(resolveGatewayGuardianSession).toBe(guardianSessionFromGatewayHeaders)
-    expect(resolveGatewayGuardianSession(kids)?.carrier).toBe('kids_parent')
+    expect(resolveGatewayGuardianSession(oldKidsParent)).toBeNull()
     expect(resolveGatewayGuardianSession(regular)?.carrier).toBe('regular')
   })
 
-  test('login recente: os dois portadores seguem os 15 minutos; sem responsável declarado não há exigência; declaração inválida falha fechada', () => {
+  test('login recente: o portador regular segue os 15 minutos; sem responsável declarado não há exigência; declaração inválida falha fechada', () => {
     const now = new Date(authTime * 1000 + 60_000)
     const late = new Date(authTime * 1000 + 15 * 60_000 + 1_000)
     const withTime = { ...regular, [REGULAR_SESSION_AUTH_TIME_HEADER]: String(authTime) }
     expect(resolveGatewayGuardianAuthRecent(withTime, now)).toBe(true)
     expect(resolveGatewayGuardianAuthRecent(withTime, late)).toBe(false)
     expect(resolveGatewayGuardianAuthRecent(regular, now)).toBe(false)
-    expect(resolveGatewayGuardianAuthRecent(kids, now)).toBe(true)
-    expect(resolveGatewayGuardianAuthRecent(kids, late)).toBe(false)
-    // Perfil (a criança), suporte, desktop e chamada sem SID: sem exigência, como sempre.
+    // Perfil (a criança), suporte, desktop e chamada sem SID (inclusive os headers antigos do
+    // responsável no Kids, que não declaram mais ninguém): sem exigência, como sempre.
     for (const headers of [
       identity,
+      oldKidsParent,
       { ...identity, 'x-auth-account-id': randomUUID() },
       { ...identity, 'x-auth-impersonator-id': randomUUID() },
       { ...identity, 'x-auth-desktop-device-id': randomUUID() },
@@ -112,10 +102,9 @@ describe('portador a partir dos headers do Gateway', () => {
       expect(resolveGatewayGuardianAuthRecent(headers, now)).toBeUndefined()
     // Declara o responsável mas não forma um portador: vale como login antigo.
     for (const headers of [
-      { ...withTime, ...kids },
+      { ...withTime, ...oldKidsParent },
       { ...withTime, 'x-auth-account-id': randomUUID() },
       { ...withTime, 'x-auth-impersonator-id': randomUUID() },
-      { ...kids, 'x-auth-account-id': randomUUID() },
       { ...identity, [REGULAR_SESSION_HEADER]: 'nao-e-uuid' },
     ])
       expect(resolveGatewayGuardianAuthRecent(headers, now)).toBe(false)
@@ -142,15 +131,9 @@ describe('portador a partir da família lida no banco', () => {
     expect(verifyGuardianSessionRow({ ...row, authenticatedAt: null })?.authenticatedAt).toBe(0)
   })
 
-  test('família Kids: claim estrita e presa ao id; a coluna da hora regular é ignorada', () => {
-    const kidsContext = { kind: 'parent', sessionId: sid, authenticatedAt: authTime - 50 }
-    expect(verifyGuardianSessionRow({ ...row, kidsContext })).toMatchObject({
-      carrier: 'kids_parent',
-      authenticatedAt: authTime - 50,
-    })
+  test('família com qualquer contexto Kids (inclusive a claim antiga `parent`) nunca porta', () => {
     for (const invalid of [
-      { ...kidsContext, sessionId: randomUUID() },
-      { ...kidsContext, authenticatedAt: 0 },
+      { kind: 'parent', sessionId: sid, authenticatedAt: authTime - 50 },
       { kind: 'parent', sessionId: sid },
       { kind: 'student', sessionId: sid, deviceId: randomUUID(), grantId: randomUUID() },
       {},

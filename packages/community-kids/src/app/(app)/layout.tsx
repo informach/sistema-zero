@@ -207,8 +207,6 @@ async function CelebrationChrome({ session }: { session: Session }) {
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession()
   if (!session) redirect('/login/aluno')
-  // Sessão parental antiga (o tipo sai na fase 2): a área do responsável é o Família.
-  if (session.kids?.kind === 'parent') redirect(familiaHref('/minha-familia') ?? '/pais')
   if (session.act && !session.activeProfile) redirect('/perfis')
 
   return (

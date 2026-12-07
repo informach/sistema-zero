@@ -83,7 +83,7 @@ export function useSchoolApi() {
   const call = useCallback(
     async <T = Record<string, unknown>>(
       path: string,
-      init: { method?: 'GET' | 'POST' | 'PUT'; body?: unknown } = {},
+      init: { method?: 'GET' | 'POST' | 'PUT'; body?: unknown; signal?: AbortSignal } = {},
     ): Promise<SchoolApiResult<T>> => {
       try {
         const response = await fetch(path, {
@@ -94,6 +94,8 @@ export function useSchoolApi() {
             ...(sessionId ? { 'x-sz-session': sessionId } : {}),
           },
           ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }),
+          // D2: o player do mural cancela o pedido do ambiente e do Pro quando o jogo fecha.
+          ...(init.signal ? { signal: init.signal } : {}),
         })
         const body = (await response.json().catch(() => null)) as T | null
         const code = (body as { error?: { code?: unknown } } | null)?.error?.code ?? null

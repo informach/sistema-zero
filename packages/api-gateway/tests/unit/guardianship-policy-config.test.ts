@@ -33,13 +33,9 @@ test('política de responsabilidade tem cinco rotas exatas administrativas e nen
       expect(route.audit).toEqual({})
     }
     const contexts: KidsSessionClaim[] = [
-      { kind: 'parent', sessionId: id, authenticatedAt: 1 },
       { kind: 'student', sessionId: id, deviceId: id, grantId: id },
     ]
-    for (const ctx of contexts)
-      expect(
-        kidsMayAccess(ctx, path, method, ctx.kind === 'parent' ? 'responsavel' : 'aluno'),
-      ).toBe(false)
+    for (const ctx of contexts) expect(kidsMayAccess(ctx, path, method, 'aluno')).toBe(false)
   }
   expect(
     registry.resolve('DELETE', `/auth/admin/guardianship-policies/${id}`, 'v1'),

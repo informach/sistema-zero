@@ -94,8 +94,8 @@ export const IDENTITY_HEADERS = {
   // sessão (ex.: selecionar um perfil) — sem ele a impersonação seria "lavada" numa
   // sessão normal. De IDENTIDADE (auto-stripado da entrada + redigido no log).
   impersonatorId: 'x-auth-impersonator-id',
-  // Público da sessão do Kids (claim `kids`) e, só no responsável, a hora do login. O Auth
-  // os usa para exigir login recente nas ações sensíveis e recusar o fluxo antigo de perfis.
+  // Público da sessão do Kids (claim `kids`). A hora do login era só do responsável, que não tem
+  // mais sessão no Kids: o Gateway não a injeta, mas segue removendo-a da entrada.
   // De IDENTIDADE (auto-stripados da entrada + redigidos no log).
   kidsContext: KIDS_IDENTITY_HEADERS.context,
   desktopDeviceId: 'x-auth-desktop-device-id',
@@ -138,10 +138,9 @@ export interface IdentityHeaderInput {
   profileName?: string
   profilePublic?: boolean
   impersonatorId?: string
-  kidsContext?: 'parent' | 'student' | 'school'
+  kidsContext?: 'student' | 'school'
   kidsInstitutionId?: string
   desktopDeviceId?: string
-  kidsAuthTime?: number
   kidsSessionId?: string
   institutions?: readonly InstitutionLinkClaim[]
   app?: SessionApp
@@ -229,8 +228,6 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   if (user.kidsContext && user.kidsSessionId)
     headers.set(IDENTITY_HEADERS.kidsSessionId, user.kidsSessionId)
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)
-  if (user.kidsContext === 'parent' && user.kidsAuthTime !== undefined)
-    headers.set(IDENTITY_HEADERS.kidsAuthTime, String(user.kidsAuthTime))
   if (user.kidsContext === 'school' && user.kidsInstitutionId)
     headers.set(IDENTITY_HEADERS.kidsInstitutionId, user.kidsInstitutionId)
   // Vínculos com instituições: só quando há algum (o formato do core já descarta o inválido).

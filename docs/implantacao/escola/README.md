@@ -2773,7 +2773,7 @@ deixou; o quadro "De onde vem o acesso de cada filho" mudou onde está (`/pais/c
   professora só para ler; os combinados ("Feita antes", a chave `shareJourneyCompletionsWithSchool`,
   desligada até a família ligar; o Zappy pela regra da escola); o que a escola vê e não vê; "Se
   <nome> sair da escola".
-- **F6, a fonte Escola** (Kids, `/pais/conta`). A vaga é POR PERFIL: a concessão efetiva do perfil na
+- **F6, a fonte Escola** (Kids, `/pais/conta`; desde o D1, Conta › Compras do Família). A vaga é POR PERFIL: a concessão efetiva do perfil na
   fonte `institution_contract`, lida no Members, nunca deduzida da conta. O filho com vaga ganha o
   selo "Escola" e "A escola paga a vaga de <nome> nas atividades da escola"; com o plano da família
   ativo, "As duas fontes somam". "Se algo mudar" ganha a escola: a escola deixar de pagar não muda a
@@ -4291,3 +4291,524 @@ Commits: `33640d1bff` (S1), `f7ffe7ceff` (achado 1 e o bilhete antes do tablet),
   `institution-school-activities.service` (23); auth `school-learning-scope` (2). Os fixtures de
   navegador `bilhete-browser.tsx` (Família), `school-tablet-browser.tsx` (Kids), `passos-browser.tsx`
   e `impressos-browser.tsx` (Escola) empacotam com o mesmo `bun build` dos executores.
+
+### D1. A fonte Escola por perfil no Família (commit local)
+
+Decisão da Helena (06/12): levar o F6 para o Família. O lote F pôs a fonte Escola por perfil e o "Se
+algo mudar" com a escola na Conta dos pais do Kids (`/pais/conta`). Depois a frente Família tirou a
+área dos pais do Kids (fase 1 do corte). O `/pais/conta` só leva ao Família, e o F6 não tinha ido junto.
+
+- **Onde.** Em Conta › Compras do Família (`/conta/compras`, "Compras e assinatura"). É a tela
+  equivalente: a assinatura ("Você paga hoje" no canvas), as compras ("Minhas compras") e as bolsas
+  dos filhos, que vieram da mesma Conta do Kids. O `/pais/conta/planos` do Kids já levava para lá.
+- **"De onde vem o acesso de cada filho"**, logo depois da assinatura. Um cartão por filho, os mesmos
+  de Minha família. O filho com a vaga da escola ganha o selo "Escola" e "A escola paga a vaga de
+  <nome> nas atividades da escola.". O cartão leva a "Ver as vagas da família de <nome>"
+  (`/minha-familia/crianca/:id/acessos`, onde o Família mostra as vagas da família de cada perfil)
+  quando quem vê pode abrir essa página. "As duas fontes somam" não aparece (revisão).
+- **"Se algo mudar"**, no fim da página. Com o plano que a família paga ela mesma: "Se a escola deixar
+  de pagar, a sua assinatura continua igual.", "Se a assinatura terminar, <quem tem a vaga> continua
+  com as atividades da escola na escola." e "A escola nunca cobra nada da família.". Sem esse plano, ou
+  sem a leitura dele, só a última: a tela não fala de uma assinatura que não é da família.
+- **A vaga é POR PERFIL e vem do Members**, como no F. O servidor da página lê, para cada filho,
+  `GET /members/parents/children/:id/controls`: o campo `school`, a concessão efetiva do perfil na
+  fonte `institution_contract`, com a autorização dos pais do Members. A vaga nunca é deduzida da
+  conta e nunca vem do navegador.
+- **O que não deu para saber nunca vira "sem escola"** (a regra da revisão do F). A leitura que falha
+  ou lança, o id torto, o campo torto e a vaga que o Members não leu (`seatUnavailable`) ficam sem a
+  linha da escola. Sem filho com a vaga lida, as duas seções não aparecem e a página fica como antes:
+  a família sem escola não vê mudança.
+- **O plano da família** (`readFamilyPlan` do shell, o mesmo do F7) só é lido quando algum filho tem
+  a vaga. Conta como pago pela família só a Comunidade (`selfPaidFamilyPlan`). A falha nunca vira esse
+  plano.
+- **Os filhos** são os do diretório dos pais, como em Minha família: os perfis da conta e os
+  acompanhados, com o rótulo da guarda. Só a sessão própria do responsável lê. A sessão de suporte, a
+  de perfil e a do Kids não veem as duas seções.
+- **A página não espera as vagas** (revisão). A leitura começa no servidor e as duas seções a esperam
+  dentro do `<Suspense>`, sem nada no lugar enquanto isso. A assinatura e as compras aparecem antes.
+- **Código.** Família: `lib/child-school-seat.ts` (puro: `schoolSeatFromControls`,
+  `selfPaidFamilyPlan`, `schoolAccessChildren`, `childrenSchoolAccess` e `schoolChanges`),
+  `lib/children-school-access-reader.ts` (puro: `readChildrenSchoolSeats` e
+  `createChildrenSchoolAccessReader`), `server/school-routes.ts` (`readChildrenSchoolAccessReadonly`,
+  a composição com o shell), `components/familia/school/children-school-access.tsx` e
+  `app/(app)/conta/compras/page.tsx` (só o acréscimo das duas seções).
+- **Kids.** A página dos pais do Kids não existe mais nesta árvore (`/pais` e `/pais/[...movido]` só
+  levam ao Família). Saiu o código morto do F6: `server/child-school-seats.ts`,
+  `lib/child-school-seat.ts` e `tests/child-school-seat.test.ts`. Nada do Kids lê mais as chaves dos
+  pais.
+- Nenhuma migration. Nenhuma rota nova na borda (a das chaves dos pais é a de sempre,
+  `members-parent-child-controls-get`). Nenhum BFF novo.
+- **Provas locais** (um arquivo por vez): Família `child-school-seat` (7: a vaga lida, sem vaga e o
+  que não deu para saber; uma leitura por filho no Members, com o id em minúsculas e o id torto que
+  nem sai; o plano lido só com vaga e `unknown` na falha; as frases) e `children-school-access` (4: o
+  selo só no filho com a vaga, nada de "sem escola", o link das vagas da família, as fontes somam só
+  com o plano ativo, "Se algo mudar" por plano). O fixture `conta-escola-browser.tsx` empacota com o
+  mesmo `bun build` do executor. Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e a prova de navegador
+  `familia/tests/conta-escola-browser.mjs`, no passo "Família com escola" do `ci.yml` (capturas a
+  1440 e 390 px em `.cache/fase1-familias/familia-escola-conta/`). Ela espera os textos, confere o
+  selo no Theo e na Lia e nunca na Sofia, o link da Sofia, a Lia sem link, a ausência de "As duas
+  fontes somam" e que a 390 px a página não rola para o lado. O fixture monta só as peças da tela: a
+  leitura no servidor é provada no `compras-escola`. O `copy-sem-ia` do Família passou do prazo de 5 s
+  aqui, como no F (a varredura no Windows); os arquivos novos não têm "IA" nem travessão (conferido
+  com `grep`).
+- **Limites.**
+  - O nome da escola não aparece no cartão. A vaga vem do Members, que não diz de qual escola ela é;
+    juntar com a matrícula do serviço das escolas seria deduzir. O selo com o nome da escola continua
+    em Minha família (F4).
+  - "Bilhete pendente" (o cartão da Sofia no canvas) não aparece: o sistema não liga um bilhete a uma
+    família antes do resgate (limite do F).
+  - O cartão não diz a fonte da família de cada filho ("Assinatura" no canvas). No Família, a vaga da
+    família é por perfil (as vagas atribuídas do P1-02). O cartão leva às vagas da família em vez de
+    afirmar a fonte sem ler as vagas.
+  - "Projetos guardados e exportáveis por 90 dias depois do fim da última fonte" continua fora: o
+    sistema não garante isso hoje (limite do F).
+  - "As duas fontes somam" não aparece. Para dizer isso de um filho, a página teria de ler as vagas
+    da família de cada perfil (as famílias que o adulto gerencia e as vagas de cada uma, como faz a
+    página de vagas no navegador). Sem essa leitura, a frase afirmaria o que não leu.
+  - Quem acompanha um perfil sem `manage_consents` vê o cartão desse filho sem a linha da escola: o
+    Members não deixa ler as chaves dos pais sem essa permissão. Sem `organize_activities`, o cartão
+    fica sem o link das vagas da família.
+  - A Comunidade liberada à mão pela equipe conta como o plano da família (o core não a separa da
+    paga). O plano pelo código e a cortesia da escola nunca contam.
+  - Uma leitura das chaves dos pais por filho que a guarda deixa ler, em cada abertura de Compras,
+    cada uma com a autorização dos pais no Members. A página não espera essas leituras.
+  - O endereço antigo `/pais/conta` do Kids continua levando a `/conta` (Meu perfil), como a frente
+    Família deixou. As duas seções estão em Conta › Compras.
+- **Revisão** (correções da revisão de código do lote D1):
+  - Os acompanhados entram, com o rótulo da guarda: os filhos são os mesmos de Minha família. A vaga
+    só é pedida com `manage_consents`. O link das vagas só aparece com `organize_activities`. Provas:
+    `child-school-seat` e `compras-escola`.
+  - As frases da assinatura só aparecem com o plano pago pela família (a Comunidade). O plano pelo
+    código e a cortesia ficam com a frase neutra. Provas: `child-school-seat` (pela régua do core) e
+    `compras-escola`.
+  - A página não espera as vagas: as duas seções vêm num `<Suspense>` sem nada no lugar. Prova:
+    `compras-escola` (a página sai com as vagas ainda lendo).
+  - "As duas fontes somam" saiu, porque a vaga da família é de cada filho e a página não a lê. Provas:
+    `children-school-access` e a prova de navegador.
+  - "Se a assinatura terminar" diz quem tem a vaga da escola ("Theo continua", "Theo e Lia
+    continuam"). Provas: `child-school-seat` e `children-school-access`.
+  - A prova de navegador perdeu a conferência de `/api/`, que não provava nada (o fixture não monta a
+    página). A composição do servidor ganhou prova própria com um shell falso, num processo próprio
+    (`compras-escola`: a régua da sessão, uma leitura por filho, os acompanhados).
+  - A leitura testável foi para `lib/children-school-access-reader.ts` (pura, sem segredo). Saiu
+    `server/child-school-seats.ts`, que não tinha `server-only`; `school-routes.ts` só compõe. Prova:
+    `child-school-seat` (onde mora a leitura).
+  - Cada prova falhou sem a sua correção (a correção desfeita por um momento, com um patch) e passou
+    com ela.
+  - Provas locais da revisão, um arquivo por vez: Família `child-school-seat` (12),
+    `children-school-access` (5) e `compras-escola` (1, que roda os 4 casos do
+    `fixtures/compras-escola.fixture.tsx` no processo próprio). O fixture de navegador empacota com o
+    mesmo `bun build` do executor, sem `node:crypto`. Biome nos arquivos mexidos. O `typecheck`, o
+    `next build`, as suítes inteiras e a prova de navegador ficam com o CI.
+
+### D2. Python e Pro no mural da escola (commit local)
+
+Decisão da Helena (06/12): o mural da escola abre os jogos de Python e do Estúdio Pro com as mesmas
+regras do Clássico. Antes, o BFF recusava com `SCHOOL_WALL_ONLY_JAVASCRIPT`. Esse código saiu.
+
+- **A mesma régua.** A fonte é o rascunho canônico da aula do C1 (o mesmo bloco com a vitrine, numa
+  aula publicada). A aprovação fica presa à aula, ao bloco, à revisão e à impressão. Editar
+  invalida. O recorte por segmento e turma é o do C4. Os bytes são lidos e conferidos no BFF; nenhum
+  endereço assinado do jogo vai ao navegador.
+- **O que abre.** O Python da versão 3 (Clássico e árvore do Pro) e o Pro do JavaScript, além do
+  Clássico. O leitor do BFF (`readSchoolWallProject`) não recusa mais pela linguagem; confere que a
+  linguagem do projeto é a do manifesto selado e devolve de onde o jogo veio (autor, aula e bloco).
+- **Jogar o Python.** Um contexto novo no core, `school-wall` (o envio, a revisão e a impressão), só
+  de execução, com quem joga no ator.
+  - O BFF (`/api/escola/mural/:postId/ambiente` no tablet e no Escola) pergunta de novo ao serviço
+    das escolas se o envio abre para quem joga, lê e confere os bytes, calcula o sujeito e a revisão
+    do projeto lido e pede a decisão ao Members.
+  - Members: `POST /members/internal/school-wall/runtime`, só do consumidor HMAC `member-shell`
+    (`SchoolWallRuntimeService`). A fonte de agora tem de ser a mesma revisão e impressão do envio
+    (senão `SCHOOL_WALL_SOURCE_CHANGED`). O projeto é o do bloco. Só Python. Só executar e pausar, com
+    a régua de jogar a versão pronta (a mesma da página pública). Nenhuma escrita.
+  - O ator: no tablet, o Members dá o escopo do crachá (perfil, escola e sessão); o BFF confere
+    tudo contra o crachá de agora e entrega a vista do tablet (`school_tablet_session_v1`, só a
+    sessão), como o C2b. No Escola, a conta da pessoa da equipe.
+  - Studio: `createSchoolWallPythonRuntimeEnvironment` (`@sistemazero/studio/school-wall-runtime`).
+    O host manda só o envio; sem análise, exportação, terminal ou paleta. Cada início pede ao BFF
+    de novo, e a decisão tem de nomear esta página, este envio e esta versão.
+- **Jogar o Pro.** O BFF (`/pro`) confirma o envio do mesmo jeito e compila o projeto lido no
+  servidor no compilador do Pro de sempre (`buildStudioProProject`, o modelo do próprio projeto, a
+  régua da publicação). A página recebe só o artefato isolado. O projeto do navegador nunca sobe.
+- **O player.** `SchoolWallPlayer` (member-shell) serve ao K5 e ao P2. O Clássico roda no iframe de
+  sempre; o Python no quadro do ambiente aprovado; o Pro no quadro do artefato. Sem o `runtime` do
+  mural, o Python e o Pro não rodam: nunca pelo player do JavaScript. Jogar devolve a versão do envio
+  (`version`) e, no Escola, quem joga (`viewerId`).
+- **Mandar.** O botão do bloco do Estúdio aparece também no Python e no Pro. O K3 diz quem vê pelo
+  mural também nessas aulas (`schoolLessonSendsToWall`).
+- **A extensão em construção (regra da Helena, pela frente Multiplayer).** O projeto com o
+  Multiplayer escondido (hoje só a equipe instala) não vai ao mural. O predicado é o do core,
+  aprovado pela Helena e trazido por cherry-pick (`a093d4cf8e`, `@sistemazero/core/studio/
+  unreleased-extensions`). Código `SCHOOL_WALL_UNRELEASED_EXTENSION` (409), com a frase
+  `STUDIO_UNRELEASED_EXTENSION_REFUSAL`.
+  - BFF: o programa do manifesto com a extensão recusa em mandar, jogar, no ambiente e no Pro (no
+    tablet e no Escola), antes de ler as partes.
+  - Members: a fonte do mural devolve nada para o bloco cujo projeto inicial usa a extensão. O
+    serviço das escolas recusa mandar (`SCHOOL_WALL_NOT_PUBLISHABLE`), não aprova e tira do mural. O
+    ambiente recusa o sujeito com a extensão.
+  - O bloco com a extensão mostra a frase no lugar do botão; o K3 não fala do mural.
+- **Borda.** Uma rota nova, `members-internal-school-wall-runtime`, só HMAC do `member-shell`, limite
+  por envio (`request.context.postId`). Fica na borda de sempre (`gateway.config.ts`), fora do
+  módulo do serviço das escolas. As rotas do hub e do serviço das escolas não mudaram.
+- **Hub e serviço das escolas.** Nenhuma mudança: o download do Members passa como veio.
+- **Studio-runtime.** O perfil de validação foi regenerado (o contexto novo no core e o predicado do
+  cherry-pick estão em `core/src/studio`). Vale no próximo deploy do Worker; nenhum deploy aqui.
+- Nenhuma migration.
+- **Implantação.** O Members e a borda (a rota nova) antes do Kids e do Escola. Sem eles, o ambiente do
+  Python responde indisponível e a tela diz em texto; o Clássico e o Pro seguem. O Worker do
+  studio-runtime sobe com o perfil novo no próximo deploy dele.
+- **Provas locais** (um arquivo por vez):
+  - core: `runtime-school-wall` (4) e `unreleased-extensions` (3, do cherry-pick);
+  - studio: `schoolWallEnvironment` (4), `publicEnvironment` (4), `challengeEnvironment` (2),
+    `lessonEnvironment` (8), `publicEnvironment.architecture` (3) e `unreleasedParity` (1);
+  - studio-runtime: `check:validation-profile` depois de regenerar;
+  - members: `school-wall-runtime.service` (5), `school-wall-source-routes` (4) e, no Postgres local,
+    `tests/db/school-wall-source.test.ts` (5 de 5: o Python e o Pro gravados pelo escritor real do
+    C1 vão à fonte, o ambiente preso à versão, editar recusa a versão antiga, o Pro não pede ambiente
+    Python, o bloco com o Multiplayer fica fora);
+  - gateway: `school-wall-routes` (5), `config` (64), `route-registry` (41), `institutions-config` (43)
+    e `kids-access-policy` (25);
+  - serviço das escolas (sem mudança): `institution-school-wall.service` (18) e `school-wall-routes`
+    (4); hub (sem mudança): `school-wall-routes` (6);
+  - member-shell: `school-wall-runtime-bff` (7: jogar o Python e o Pro sem endereço nem autor; o
+    ambiente com o serviço de novo, os bytes, o Members e a vista do tablet; a decisão de outro
+    crachá, de outra versão ou vencida recusada; sem envio ou com outros bytes nada vai ao Members;
+    o Pro do projeto lido, nunca o da página; mandar o Python e o Pro; o Multiplayer recusado),
+    `school-wall-bff` (6) e `school-wall-send` (o fixture com 5);
+  - Kids: `school-mural` (11), `school-wall-lesson` (4), `school-lesson-player` (8),
+    `school-activity` (6), `copy-sem-travessao` (3), `copy-vocabulario` (7) e `copy-sem-ia` (3);
+  - Escola: `mural-telas` (13), `professor-bff` (13), `professor-paginas` (9) e `professor-telas-2`
+    (18);
+  - os fixtures `school-tablet-browser.tsx` (Kids) e `mural-turma-browser.tsx` (Escola) empacotados
+    com o mesmo `bun build` dos executores; `node --check` nas provas; Biome nos arquivos mexidos.
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as provas de navegador.
+  `escola-mural-browser.mjs` (passo do tablet) ganhou o Python (o pedido do ambiente ao BFF do mural
+  com a prova da sessão e o corpo vazio, nunca à aula nem à página pública, e a recusa em texto) e o
+  Pro (o quadro isolado com o artefato). `mural-turma-browser.mjs` (passo do professor) ganhou o
+  mesmo para a equipe e a recusa do Multiplayer em texto. `escola-aula-browser.mjs` espera o botão
+  "Mandar para o mural da escola" na aula com Python.
+- **Limites.**
+  - O executor Python não roda nas provas de navegador: o BFF falso não tem os bytes do catálogo do
+    ambiente e responde 503. A prova mostra o pedido certo e a recusa em texto; o jogo rodando fica
+    para a staging.
+  - O Pro do mural compila a cada "Jogar" (o compilador remoto, com o limite por pessoa e por envio).
+  - O modelo do Pro vem do próprio projeto (a régua da publicação), não do conteúdo da aula.
+  - A decisão do Python pede ao Members o ator que o BFF conferiu no mesmo pedido (a sessão do crachá
+    que a borda aceitou na chamada ao serviço das escolas, ou a pessoa da equipe). O Members não
+    pergunta ao Auth de novo: a decisão é só da tela, e o quadro do ambiente é o da página pública.
+  - A fonte do Members não lê os bytes: confere a extensão em construção no projeto inicial do bloco.
+    A extensão instalada só no rascunho da criança é recusada pelo BFF (mandar e jogar) e pelo
+    ambiente.
+  - Pelo código, a aula com o Pro no tablet ainda não compila no player da aula: a rota do Pro da
+    aula (`/api/studio/pro-runtime/build`) pede a sessão do Kids, e o `sessionFetch` do tablet não a
+    desvia. O mural compila pelo próprio BFF. Abrir o Pro da aula ao crachá fica fora do D2.
+  - As vagas de arte da aula (o desenho do Pinta no jogo) seguem sem resolver no mural.
+  - A prova SQL rodou no banco local `sistemazero` já migrado, não num banco recém-criado (apagar e
+    recriar o banco foi recusado pela permissão da sessão).
+  - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+- **Revisão (achados do code-review, um commit próprio).**
+  - Limite da borda (importante): o ambiente do Python contava por envio (`request.context.postId`).
+    A turma jogando o mesmo jogo dividia 120 pedidos por minuto e todos viam "indisponível". Agora
+    são duas rotas: `members-internal-school-wall-runtime-student` (`/runtime/student`, pela sessão
+    do crachá) e `members-internal-school-wall-runtime-staff` (`/runtime/staff`, pela pessoa da
+    equipe), com 60 por minuto para cada um que joga. O Members recusa o corpo de outro tipo (400).
+  - A extensão em construção no Members: a fonte devolve a recusa com motivo
+    (`{ refused: 'unreleased_extension' }`) para o bloco do mural com o Multiplayer no projeto
+    inicial. O ambiente responde `SCHOOL_WALL_UNRELEASED_EXTENSION` (409), não "mudou". O BFF do
+    tablet e o do Escola passam o 409 com a frase do core, e a tela mostra essa frase. Para o
+    serviço das escolas, as fontes e o download seguem iguais.
+  - Prazos: `/ambiente` e `/pro` têm um prazo só para a cadeia inteira, contado da chegada do
+    pedido (30 s e 80 s), abaixo do prazo da página (40 s e 90 s, `school-wall-runtime-limits.ts`).
+    No fim, o BFF responde 504 `SCHOOL_WALL_TIMEOUT`. A tela diz "Demorou demais para abrir o jogo.
+    Tente de novo.", também quando acaba o prazo da página.
+  - Reiniciar o Python: a primeira leitura conferida fica guardada na memória do processo por 5
+    minutos, por quem joga e pelo envio, com a revisão e a impressão lidas (até 200 entradas,
+    sujeito até 256 KB). O reinício só pede ao Members, que confere a fonte de agora. Qualquer
+    recusa tira a entrada. Jogar (`/jogar`) segue o caminho inteiro.
+  - O Pro: o artefato fica guardado por envio, impressão e origem da página, por até 10 minutos (e
+    sai um minuto antes de vencer no compilador; até 200 entradas). Quem abre junto espera a mesma
+    compilação, que tem o próprio prazo. A falha não fica guardada. O envio é confirmado sempre.
+  - Provas, um arquivo por vez (testemunhas vermelhas antes da correção, por arquivo ou por patch
+    desfeito): gateway `school-wall-routes` (6, com o limitador de verdade: 40 colegas no mesmo
+    envio), `config` (64), `route-registry` (41), `institutions-config` (43), `kids-access-policy`
+    (25) e `assurance-config` (2); members `school-wall-runtime.service` (7),
+    `school-wall-source-routes` (4) e, no Postgres local (`sistemazero`),
+    `tests/db/school-wall-source.test.ts` (5); member-shell `school-wall-runtime-bff` (14, com o
+    relógio falso), `school-wall-runtime-host` (5, novo, com o relógio falso), `school-wall-bff` (6)
+    e `school-wall-send` (1); Kids `school-mural` (12), `school-lesson-player` (8) e
+    `school-wall-lesson` (4); Escola `professor-bff` (16), `mural-telas` (14) e `professor-paginas`
+    (9); os fixtures do K5 e do P2 empacotados com o `bun build` dos executores; Biome nos arquivos.
+  - Limites: tirar do mural, recusar ou sair da turma vale no reinício do Python em até 5 minutos
+    (abrir de novo vale na hora). Os caches são de cada processo (cada réplica tem o seu). O
+    artefato do Pro compilado para uma pessoa serve a outra da mesma origem, e o limite do
+    compilador conta para quem compilou. A borda tem uma regra de limite por rota: não há teto por
+    envio.
+
+### D3. Galeria da aula no tablet (commit local)
+
+Decisão da Helena (06/12): no tablet da escola, e em casa para o perfil que a família assumiu da
+escola, o bloco da galeria da aula escolhe entre os trabalhos DA MESMA AULA. Antes, a galeria ficava
+fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
+(`SCHOOL_ORIGIN_GALLERY_DELIVERY_CLOSED`), porque ela escolhia criações das ferramentas livres.
+
+- **Os trabalhos da aula.** São os editores da aula da mesma ferramenta da galeria (o Estúdio para a
+  galeria do Estúdio, o Pinta para a do Pinta), fora da galeria, de propósito ou de experimento. O
+  trabalho de cada um é o rascunho canônico confirmado do bloco: o do C1 no tablet e o do C3b em casa
+  (o mesmo item). A régua é uma só, no core (`schoolLessonGalleryWorks`): o Members confere cada
+  escolha com ela e o player monta a lista com ela. Nunca entra uma criação da ferramenta livre. O
+  Molda não entra: a galeria só recebe Estúdio ou Pinta.
+- **Members.** `CanonicalGalleryLessonDelivery`
+  (`application/school-access/school-lesson-gallery-delivery.service.ts`), com o crachá
+  (`SchoolLessonDeliveryService`, admite antes da cópia) e a casa (`SchoolOriginLessonDeliveryService`,
+  só a origem da escola já admitida, nunca admite).
+  - Ordem: autoriza a aula sem gravar (a vaga ou a licença, a trava e a parte final), confere que o
+    bloco é uma galeria na revisão pedida, que cada escolha é um trabalho desta aula e lê o objeto
+    canônico confirmado de cada uma (a revisão escolhida, a impressão e o endereço derivado). Só então
+    admite (o crachá) ou confere a admissão (a casa) e reserva a cópia.
+  - O plano traz as cópias (das origens canônicas para a pasta da entrega, a mesma régua da galeria
+    da conta), a fonte privada e a impressão de cada trabalho.
+  - Confirmar: o BFF manda só o que conferiu nos bytes copiados (o trabalho, a revisão e a impressão).
+    Tem de ser igual ao plano. A entrega vai pelo gravador canônico (`LearningExecutionService.submit`,
+    com a galeria), e a conclusão segue a regra real da aula.
+  - SQL: `assertLearningSubmissionSource` escolhe pelo contexto de quem entrega (o crachá ou a casa do
+    perfil da escola). Cada item tem de ser um editor desta aula da ferramenta da galeria (o bloco fica
+    travado em `share`) e a fonte tem de ser a linha de `learning_creations` do próprio perfil, viva, na
+    revisão, com a impressão e o endereço derivado. A V1 e a ferramenta livre nunca entram.
+  - Rotas privadas `POST /members/internal/school-student/lesson-deliveries/gallery/:lessonId/:blockId/{prepare,commit}`
+    e `POST /members/internal/school-origin/lesson-deliveries/gallery/:lessonId/:blockId/{prepare,commit}`,
+    com as guardas da entrega do Pinta (só HMAC do `member-shell`, sem `authorization` nem `x-auth-*`).
+  - A galeria de sempre (as criações livres) segue recusando o crachá e o perfil da escola em casa. O
+    perfil criado pela família segue na galeria V1, igual.
+- **Borda.** Quatro rotas exatas (`members-internal-school-lesson-delivery-gallery-{prepare,commit}` e
+  `members-internal-school-origin-lesson-delivery-gallery-{prepare,commit}`): só HMAC do
+  `member-shell`, limite por perfil do corpo, 55 s no confirmar. Nenhuma sessão do Kids alcança.
+- **member-shell: o BFF** (`server/school-gallery-delivery.ts`).
+  - Prepara pelo transporte privado, confere o plano contra o pedido e o perfil (cada item é o bloco
+    escolhido na revisão escolhida; em casa, a conta criadora nula), deriva ele mesmo as origens e os
+    destinos e só copia o que bate.
+  - Lê os bytes de cada CÓPIA: o documento completo da aula do Pinta (nome, tipo e impressão) ou o
+    manifesto selado do Estúdio (as partes, os materiais, o programa e a impressão). Só então confirma.
+  - Sem resposta do confirmar, 503 `GALLERY_DELIVERY_UNCERTAIN`: repetir o mesmo pedido devolve o
+    recibo guardado. Nenhum endereço assinado sai do BFF, nem para o navegador nem para o Members.
+  - Tablet: `POST /api/escola/membros/lessons/:aula/blocks/:bloco/gallery-delivery` (o 403 de antes
+    saiu). Casa: `POST /api/aulas/:aula/entregas/galeria/:bloco` no Kids, só a sessão do perfil, com
+    `x-sz-session` e `x-sz-viewer`.
+- **O player.** O contexto ganhou `lessonGallery`. Com ele, o bloco da galeria é o
+  `LessonGalleryWorks`: "Escolher nesta aula" abre "Meus trabalhos desta aula", com cada editor da
+  aula, o nome guardado e a parte. Antes de listar, os editores abertos guardam o que está na tela. O
+  que ainda não foi guardado aparece sem poder ser escolhido. Não há o recado da galeria de casa: na
+  escola, a conversa com a professora é o "Chamar a professora" e os Recados.
+- **Kids.** O tablet passa a galeria da aula. Com o perfil da família no tablet, a galeria diz "Com o
+  seu perfil da família, os trabalhos desta aula ainda não ficam guardados no tablet. Faça esta
+  entrega em casa ou chame a professora.". Em casa, o perfil da escola entrega pelo BFF de casa; o
+  texto da galeria fica só enquanto o perfil é preparado.
+- **Concluir no tablet.** `schoolTabletCompletion` (core): a galeria obrigatória só fecha quando a
+  aula tem menos trabalhos da ferramenta do que o mínimo da galeria, ou quando os rascunhos da aula não
+  guardam no tablet (o perfil da família). Vale para o cartão da professora e para a leitura da aula do
+  crachá.
+- **Quem vê a entrega.** A professora vê onde já vê a aula: a conclusão no P7 e no P8 (a entrega
+  cumpre o critério e a aula conclui). O texto do P4 e do P7 diz "uma galeria sem trabalhos desta aula
+  para escolher", não mais "a entrega pela galeria". A família vê no Progresso do Família ("Entregas
+  enviadas", que conta as entregas do perfil). Nenhum caminho novo de publicação.
+- Nenhuma migration. O perfil de validação do studio-runtime não muda (nada em `core/src/studio`).
+- **Implantação.** O Members e a borda (as quatro rotas) antes do Kids. Sem eles, o BFF não acha a
+  rota e a galeria mostra o erro em texto; o resto da aula segue.
+- **Provas locais** (um arquivo por vez; Biome nos arquivos mexidos):
+  - core: `institution-school-tablet-completion` (7);
+  - members no Postgres local, cada um num banco novo: `tests/db/school-lesson-c2b.test.ts` (6 de 6,
+    com os dois casos D3: o crachá entrega da galeria um desenho da própria aula, a conclusão aceita,
+    repetir devolve o mesmo recibo, o desenho de outra aula e a revisão errada recusam sem reservar, a
+    impressão que o BFF não conferiu recusa sem gravar, o SQL recusa sozinho um item de outra aula,
+    outro aluno recusa sem cópia, e o crachá do perfil da família não conclui no tablet) e
+    `tests/db/school-origin-lesson-delivery.test.ts` (6 de 6, com os dois casos D3: em casa o perfil da
+    escola entrega da galeria o desenho que o tablet guardou e conclui; a galeria de sempre segue
+    fechada para ele; o perfil criado pela família recusa o caminho da escola e entrega pela galeria
+    V1 de sempre);
+  - members: `school-lesson-deliveries-routes` (8), `school-origin-lesson-deliveries-routes` (6),
+    `learning-submission-source` (5), `school-e6` (18), `school-lesson-sequence` (10) e
+    `school-lesson-delivery.service` (3);
+  - gateway: `school-lesson-creations-routes` (6), `school-origin-lesson-deliveries-routes` (3),
+    `config` (64), `route-registry` (41), `assurance-config` (2), `protected-route-telemetry` (10),
+    `kids-access-policy` (25) e `school-licenses-routes` (11);
+  - member-shell: `school-gallery-delivery-bff` (8: o plano, a cópia da origem derivada, os bytes e a
+    confirmação no Pinta e no Estúdio; o plano de outra origem, outro perfil, outro destino ou outro
+    trabalho não copia; os bytes que não batem não confirmam; as recusas do Members; o pedido torto não
+    sai; em casa, só a sessão do perfil e a conta criadora nula), `school-learning-c2b-bff` (15),
+    `kids-bff-policy` (11), `school-learning-bff` (6), `school-lesson-draft-transport` (14),
+    `school-origin-lesson-draft-transport` (4) e `school-origin-pinta-delivery-bff` (4);
+  - Kids: `school-lesson-gallery` (4: a lista desta aula, a entrega do tablet e a de casa, a lista
+    vazia), `school-lesson-player` (8), `school-origin-lesson-player` (4), `lesson-sections` (59),
+    `school-activity` (6), `lesson-gallery-delivery` (1), `copy-sem-travessao` (3),
+    `copy-vocabulario` (7) e `copy-sem-ia` (3); os fixtures `school-tablet-browser.tsx` e
+    `school-origin-lesson-browser.tsx` empacotados com o mesmo `bun build` do executor; `node --check`
+    nas provas;
+  - Escola: `professor-telas-1` (15) e `professor-telas-2` (18).
+- **No CI (não rodou aqui):** `typecheck`, `next build`, as suítes inteiras e as provas de navegador.
+  `escola-casa-browser.mjs` (passo "Kids com escola no tablet") ganhou a galeria da aula: a lista com
+  o desenho guardado no bloco do Pinta, a escolha e a entrega pelo BFF de casa com as duas provas da
+  sessão, só com o bloco e a revisão, e nada na galeria de sempre. `escola-aula-browser.mjs` espera o
+  "Escolher nesta aula" na aula com Python e a lista desta aula (sem editor do Pinta, "Ainda não há
+  trabalho guardado nesta aula"), sem nada na galeria de casa.
+- **Limites.**
+  - O Members não relê os bytes da galeria: o BFF lê e confere cada cópia, e o Members confere que o
+    conferido é o plano e prende a revisão e o endereço no SQL (a régua do mural do C4). Desde a
+    revisão, o SQL também compara a impressão gravada em cada item com a linha canônica. A entrega do
+    desenho do Pinta (C2b) continua relendo a cópia no Members.
+  - A professora vê a situação e a conclusão no P7 e no P8, não os trabalhos escolhidos (como na
+    entrega do Pinta). A aba Escola do Família continua mostrando a atividade, não o que o filho fez.
+  - O visualizador de entregas da equipe no Admin abre as cópias da galeria de casa (o desenho ou o
+    projeto) e, desde a revisão, a cópia de um trabalho da aula (o documento da aula do Pinta ou o
+    manifesto selado do Estúdio). A galeria da escola não manda recado, então não abre conversa com
+    a equipe.
+  - A lista lê cada editor da aula na nuvem canônica (uma leitura por bloco) e mostra a última revisão
+    confirmada. Se guardar o editor aberto falha, a lista mostra a revisão anterior.
+  - O perfil da família no tablet segue sem a galeria (nenhum trabalho da aula guardado lá), até o
+    corte global da fonte das criações.
+  - A prova com o patch desfeito (a correção tirada por um momento) foi recusada pela permissão da
+    sessão. Os casos positivos do D3 em banco real só passam com o ramo novo do SQL: o de antes
+    recusava toda galeria desses contextos.
+  - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+- **Revisão** (correções da revisão de código do D3):
+  - **A professora abre a cópia de um trabalho da aula.** O materializador das cópias da galeria
+    (`materializeStudioGallerySnapshot`, core) lê também o manifesto selado do Estúdio (versão 2). Ele
+    passa pelo mesmo esquema que o selou (`StudioSealedManifestSchema`), cada parte é conferida pelo
+    hash e os materiais declarados são conferidos depois da leitura. A versão 1 segue igual.
+  - A cópia do Pinta é o documento completo da aula (formato 8). `readGalleryPintaCopy` (member-shell,
+    `lib/gallery-snapshot.ts`) abre com o codec nativo da entrega da aula (`readPintaLessonDocument`).
+    O desenho de sempre segue pelo `assetFromJson`.
+  - O visualizador da Sala do Professor (`GallerySubmissionViewer`, Admin) usa esses leitores: o
+    documento da aula abre no Pinta embutido, e baixar leva o arquivo da galeria do Pinta. A revisão
+    de Maestria e o ambiente Python (`StudioGallerySourceService`) passam pelo mesmo materializador.
+  - **A lista só deixa escolher o que o Members aceita.** `lessonGalleryWorkDeliverable` (member-shell)
+    pede a revisão confirmada com a impressão e, no Pinta, o documento selado da aula (formato 8 e
+    `pintaLessonStorage`). O resto aparece com "Ainda não guardado". O rascunho de um editor de outra
+    versão não derruba mais a lista: só aquele trabalho fica sem escolha. Com menos trabalhos guardados
+    do que a galeria pede, a lista diz quantos faltam.
+  - `schoolTabletCompletion` segue a estrutura da aula: o cartão da professora não sabe o que cada
+    aluno guardou. Agora conta só a galeria que o Members aceita entregar (`isGalleryBlock`, os mesmos
+    limites). A régua da configuração mudou para um módulo sem zod (`learning/gallery-config.ts`), e
+    `gallery-delivery.ts` reexporta. O texto de cada aluno é o da lista.
+  - **A impressão conferida fica na entrega, e o SQL compara.** Cada item da cópia grava
+    `contentFingerprint`. O BFF confere que é a do trabalho e manda ao Members a impressão que calculou
+    nos bytes de cada cópia. O Members confere que o conferido é o plano e a cópia.
+    `assertLearningSubmissionSource` compara a impressão gravada com a linha canônica, sob a trava.
+  - **A galeria de experimento recusa antes.** Preparar recusa antes de ler os trabalhos, de admitir e
+    de reservar a cópia, como o Pinta de experimento.
+  - **Leituras em paralelo.** Os objetos confirmados dos trabalhos são lidos de 4 em 4
+    (`SCHOOL_GALLERY_DOWNLOADS_AT_ONCE`) e conferidos na ordem da escolha. A primeira falha para as
+    outras. A autorização não é reaproveitada: a do serviço dos rascunhos é presa ao bloco e vale 2 s.
+  - **A escolha guarda a revisão.** Se a lista mostra outra revisão depois de atualizar, a escolha sai
+    e a criança confirma de novo. Só vai a revisão escolhida.
+  - Provas locais da revisão, um arquivo por vez (cada prova nova falhou sem a correção):
+    - core: `gallery-studio-source` (12: a versão 2 abre com as partes; requisitos, materiais, parte
+      repetida e versão desconhecida recusam) e `institution-school-tablet-completion` (8: a galeria
+      com limites tortos fecha). Os casos novos falharam com a correção desfeita (patch aplicado e
+      revertido com `git apply -R`);
+    - members no Postgres local, banco novo em cada arquivo: `tests/db/school-lesson-c2b.test.ts` (6 de
+      6: a cópia reservada com outra impressão, ou sem nenhuma, recusa sem gravar; falhou antes da
+      correção do SQL) e `tests/db/school-origin-lesson-delivery.test.ts` (6 de 6);
+    - members: `school-lesson-gallery-delivery.service` (4, novo: a galeria de experimento só autoriza;
+      12 trabalhos com leituras falsas de 200 ms, no máximo 4 ao mesmo tempo, abaixo de 1,2 s, contra
+      2,47 s medidos em fila antes da correção; a impressão em cada item; a leitura que falha não admite
+      nem reserva), `studio-gallery-source` (8: a cópia selada do Python Clássico e do Pro abre),
+      `school-lesson-deliveries-routes` (8), `school-origin-lesson-deliveries-routes` (6),
+      `learning-submission-source` (5), `school-lesson-delivery.service` (3), `school-e6` (18),
+      `school-lesson-sequence` (10), `gallery-delivery` (11), `python-gallery-delivery` (14) e
+      `gallery-commit-lifetime` (2);
+    - member-shell: `gallery-snapshot` (4: a cópia do Estúdio da aula abre no
+      `prepareEditableStudioProject`; o documento da aula do Pinta e o desenho de sempre abrem; o
+      documento torto recusa), `school-gallery-delivery-bff` (8: a impressão gravada que não é a do
+      trabalho, ou que falta, não copia) e `school-learning-c2b-bff` (15);
+    - Kids: `school-lesson-gallery` (8: sem impressão ou sem o selo, nada a escolher; o editor de outra
+      versão não derruba a lista; quantos faltam; a revisão que mudou sai da escolha),
+      `school-lesson-player` (8), `school-origin-lesson-player` (4), `lesson-sections` (59),
+      `lesson-gallery-delivery` (1), `copy-sem-travessao` (3), `copy-vocabulario` (7) e
+      `copy-sem-ia` (3); os fixtures `school-origin-lesson-browser.tsx` e `school-tablet-browser.tsx`
+      empacotados com o mesmo `bun build` do executor;
+    - studio-runtime: `check:validation-profile` sem mudança (nada em `core/src/studio`);
+    - Biome nos arquivos mexidos.
+  - **Limites da revisão.**
+    - O cartão da professora diz "Conclui no tablet" pela estrutura da aula. Para o aluno que não
+      guardou os trabalhos, quem diz o que falta é a lista do player.
+    - O ambiente Python da revisão de Maestria continua sem a admissão dos materiais regionais do Pinta
+      (`refinePythonProjectDocument` sem `regionalMaterials`). Uma cópia selada com esses materiais
+      abre no visualizador, mas não roda lá.
+    - Cada leitura de um trabalho é uma autorização inteira. O confirmar prepara duas vezes (antes do
+      gravador e dentro dele): com cerca de 1 s por leitura, 12 trabalhos ficam perto de 3 s em cada
+      preparar.
+    - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
+
+### Virada, peça 1: apagar as criações de um sujeito (commit local)
+
+- **O que é.** A função `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql)` do Members apaga
+  todas as criações de UM sujeito (perfil ou conta adulta) nos dois armazenamentos. Ela roda dentro da
+  transação de quem chama. O par da exclusão da criança (frente Família) vai chamar na mesma
+  transação, depois de gravar a cerca do perfil.
+- **A cerca vem antes.** Sem prova de que ninguém mais grava, a função recusa e não muda nada. O
+  perfil com linha canônica precisa de `deleted_at`. O perfil só legado (sem linha canônica) precisa
+  da cerca nova `learner_profile_erasure_fences`, que o par da Família grava antes de chamar; sem ela,
+  a função recusa. O adulto precisa da cerca da conta ou da remoção adulta.
+- **O que apaga.** As criações, os vínculos, os pisos, as cabeças e os objetos selados do Estúdio, as
+  unidades e os objetos do Pinta, os objetos do Molda, as intenções numeradas e as da aula, os objetos
+  da aula, as cópias da galeria e os trabalhos do construtor do Estúdio. Vale para o antigo (V1) e
+  para o canônico.
+- **O que fica.** As âncoras e os marcadores (`creation_subject_generations`,
+  `subject_domain_origins`, `creation_profile_origins`), o livro da virada
+  (`creation_source_cut_items`) e o Pensa. As cercas curtas do construtor do Estúdio também ficam até
+  vencer: elas impedem que um pedido em voo traga de volta um projeto removido. O recibo conta essas
+  cercas.
+- **O construtor do Estúdio.** Um pedido novo de construção para um sujeito cercado é recusado. O
+  pedido espera a trava do perfil, então um apagamento em andamento termina antes.
+- **O que agenda.** A retirada no R2 da pasta antiga do sujeito (`creations/<perfil>/` ou
+  `creations/adult/<conta>/`) e das duas pastas canônicas, com recibo durável. A retirada começa 20
+  minutos depois, quando as URLs de envio já venceram. O trabalhador de limpeza do member-shell faz
+  isso pelo escopo novo `subject-erasure`, depois das filas antigas, sem finalizar a conta.
+- **A versão da lista.** O claim da retirada leva a versão da lista de prefixos, e o trabalhador
+  devolve a versão ao confirmar ou falhar. Repetir o apagamento com outra lista sobe a versão. Assim,
+  o aviso de um claim velho não fecha um registro cujos prefixos mudaram. Um novo claim depois do
+  prazo não muda a versão: o primeiro trabalhador ainda fecha a mesma lista, e o segundo aviso não
+  muda nada nem conta como falha. Uma falha sem versão ainda chega ao registro e grava o erro.
+- **Perfil antigo com o UUID da conta.** A pasta `creations/<id>/` também tem coisas do adulto. Aí só
+  saem as pastas das ferramentas Kids e as cópias exatas da galeria da criança. Estreitar é para
+  sempre: se uma repetição descobre o UUID igual, a pasta inteira sai da lista guardada.
+- **O que fica pendente.** Com a fonte das criações pausada (`frozen`) ou virada (`canonical`), o V1
+  não pode ser apagado: as linhas são contadas e voltam como pendência, com o motivo, sem erro. A
+  intenção que apaga o V1 pausado é um lote posterior. Uma cópia de galeria sem pasta conhecida
+  também fica pendente. Quando a fonte volta ao legado, a nova tentativa termina o V1 sem erro e com
+  a mesma lista.
+- **Limites registrados.**
+  - Com a fonte pausada, os arquivos V1 saem e as linhas V1 ficam pendentes. A importação da virada
+    tem de pular o sujeito cercado.
+  - No perfil antigo com o UUID da conta, o Pensa e a voz da criança em `creations/<id>/` ficam. As
+    cópias de galeria anteriores a `gallery_copy_attempts` também ficam. Se o UUID igual só aparece
+    numa repetição, as cópias das tentativas apagadas na primeira vez também ficam.
+  - A conferência do UUID igual é cuidadosa demais de propósito: qualquer sinal de uma conta com esse
+    UUID estreita a varredura.
+  - Os gravadores do armazenamento antigo ainda não leem as cercas do perfil, só a da conta. Eles
+    estão espalhados em vários módulos; o ponto único seria o gatilho da 0285. Fica para um lote
+    posterior.
+- **Migrations.** Members `0289_creation_subject_erasures` (gerada pelo drizzle-kit em cima da 0288 da
+  Família: a tabela `creation_subject_erasures`, com autorização, prefixos com CHECK, recibo, fila e
+  versão da lista, e a cerca `learner_profile_erasure_fences (profile_id, operation_id, fenced_at)`)
+  e `0290_creation_subject_erasure_fences` (custom: as cinco cercas de permanência aceitam o DELETE do
+  sujeito cujo apagamento a mesma transação gravou; o resto fica igual à 0220).
+- **Testes.** `creation-subject-erasure` (26: prefixos tirados das funções de chave, as cercas
+  exigidas, o perfil só legado com a cerca nova, o caso do UUID igual e o estreitamento numa
+  repetição, a ordem das travas, o registro antes de apagar, o V1 pendente fora do `legacy` e a
+  repetição depois, a versão da fila e a cerca do construtor), `creation-subject-erasure-fences` (8:
+  cada cerca é a 0220 mais um bloco; as duas tabelas no esquema), `creation-cleanup.service`
+  (2), `creation-cleanup-routes` do Members (8: a versão chega ao serviço), `learner-removal-coverage`
+  (1) e, no member-shell, `creation-cleanup-routes` (23: só os prefixos do sujeito, a versão de volta,
+  aviso velho sem falha, sem finalizar a conta).
+- **No Postgres real** (as migrations reais, 0289 e 0290 incluídas): `tests/db/creation-subject-erasure`
+  (5: o perfil com o UUID da conta perde só as linhas dele, e o adulto e o irmão ficam, com âncoras,
+  marcador e varredura estreita; repetir não muda nada; sem a linha de apagamento as cercas recusam;
+  perfil sem cerca, perfil só legado sem a cerca e adulto aberto são recusados; o perfil só legado
+  com a cerca sai sem conta criadora e o construtor recusa; a fonte pausada deixa o V1 pendente e a
+  repetição no legado termina; a fila fecha com a mesma versão depois de um novo claim e sobe a versão
+  com lista nova). Também passaram `adult-removal-peer` (14), `adult-removal-native-inventory` (7),
+  `user-data-purge` (4), `creation-cleanup.repository` (2), `journal-historical-lineage` (5),
+  `creation-protocol-subjects` (4), `school-legacy-creation-fence` (3) e
+  `canonical-object-retirement` (10).

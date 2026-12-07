@@ -3578,11 +3578,11 @@ describe('Kids: sessão adulta curta, login recente nos dados sensíveis e fluxo
     'x-auth-user-status': 'active',
     ...extra,
   })
-  // O que o Gateway injeta numa sessão de responsável do Kids.
+  // O que o Gateway injeta na sessão regular do responsável (SID e hora do login).
   const gwParent = (accountId: string, authenticatedAt: number) =>
     gwAccount(accountId, {
-      'x-auth-kids-context': 'parent',
-      'x-auth-kids-auth-time': String(authenticatedAt),
+      'x-auth-regular-session-id': randomUUID(),
+      'x-auth-session-auth-time': String(authenticatedAt),
     })
   async function setup() {
     const built = buildApp()
@@ -3623,7 +3623,7 @@ describe('Kids: sessão adulta curta, login recente nos dados sensíveis e fluxo
     expect((await login('main')).refreshExpiresIn).toBeGreaterThan(24 * 60 * 60)
   })
 
-  test('arquivar perfil pede login recente do responsável Kids; outros produtos seguem iguais', async () => {
+  test('arquivar perfil pede login recente do responsável', async () => {
     const { app, accountId } = await setup()
     const stale = await app.handle(
       req('DELETE', `/auth/profiles/${PROFILE_ID}`, gwParent(accountId, nowSeconds() - 16 * 60)),
@@ -3665,14 +3665,14 @@ describe('Kids: sessão adulta curta, login recente nos dados sensíveis e fluxo
     expect((await patch(recent, { birthDate: '2016-06-01' })).status).toBe(200)
     // Hora de login ilegível vale como antiga (falha fechada).
     expect((await patch(gwParent(accountId, 0), { birthDate: '2016-07-01' })).status).toBe(403)
-    // Sessão de outro produto (sem contexto Kids) não ganha a exigência.
+    // Sem responsável declarado (sem SID regular) não há a exigência.
     expect((await patch(gwAccount(accountId), { birthDate: '2016-07-01' })).status).toBe(200)
   })
 
   test('seleção e saída antigas recusam qualquer sessão do Kids no próprio Auth', async () => {
     const { app, accountId, refreshTokens } = await setup()
     // `school` é a sessão do crachá (E5): também um contexto Kids, nunca a conta.
-    for (const kind of ['parent', 'student', 'school']) {
+    for (const kind of ['student', 'school']) {
       const headers = gwAccount(accountId, { 'x-auth-kids-context': kind })
       const select = await app.handle(req('POST', `/auth/profiles/${PROFILE_ID}/select`, headers))
       expect(select.status).toBe(403)
@@ -3716,9 +3716,10 @@ describe('Kids: sessão adulta curta, login recente nos dados sensíveis e fluxo
       tokenHash: sha256Hex(refreshToken),
       expiresAt: new Date(Date.now() + 3_600_000),
       kidsContext: {
-        kind: 'parent',
+        kind: 'student',
         sessionId: crypto.randomUUID(),
-        authenticatedAt: nowSeconds(),
+        deviceId: crypto.randomUUID(),
+        grantId: crypto.randomUUID(),
       },
     })
     const viaRefresh = await app.handle(
@@ -3771,11 +3772,11 @@ describe('Kids: fala da criança (voz → texto), consentimento dos pais por cri
     'x-auth-user-status': 'active',
     ...extra,
   })
-  // Responsável do Kids (o Gateway injeta o contexto e a hora do login).
+  // Responsável na sessão regular (o Gateway injeta o SID e a hora do login).
   const gwParent = (accountId: string, authenticatedAt: number) =>
     gwAccount(accountId, {
-      'x-auth-kids-context': 'parent',
-      'x-auth-kids-auth-time': String(authenticatedAt),
+      'x-auth-regular-session-id': randomUUID(),
+      'x-auth-session-auth-time': String(authenticatedAt),
     })
   // Suporte "entrando como" o responsável: o Gateway injeta o ator em `x-auth-impersonator-id`.
   const gwSupport = (accountId: string) =>
@@ -4438,9 +4439,8 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
       'x-auth-user-email': 'responsavel@example.test',
       'x-auth-user-role': 'customer',
       'x-auth-user-status': 'active',
-      'x-auth-kids-context': 'parent',
-      'x-auth-kids-auth-time': String(Math.floor(Date.now() / 1000)),
-      'x-auth-kids-session-id': sessionId,
+      'x-auth-regular-session-id': sessionId,
+      'x-auth-session-auth-time': String(Math.floor(Date.now() / 1000)),
     },
     review = `/auth/profiles/${profileId}/consents/review?purpose=voice_messages&contextKind=platform`,
     request = (headers: Record<string, string>) =>
@@ -4454,9 +4454,8 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
   // Suporte: sessão da conta inteira, sem contexto Kids nem SID parental.
   const operator = randomUUID(),
     {
-      'x-auth-kids-context': _context,
-      'x-auth-kids-auth-time': _authTime,
-      'x-auth-kids-session-id': _sid,
+      'x-auth-regular-session-id': _sid,
+      'x-auth-session-auth-time': _authTime,
       ...accountOnly
     } = parent,
     support = { ...accountOnly, 'x-auth-impersonator-id': operator }
@@ -4622,9 +4621,8 @@ test('composição parental monta admissão, consentimentos e cadastro juntos; G
     'x-auth-user-id': userId,
     'x-auth-user-role': 'customer',
     'x-auth-user-status': 'active',
-    'x-auth-kids-context': 'parent',
-    'x-auth-kids-auth-time': String(Math.floor(now.getTime() / 1000)),
-    'x-auth-kids-session-id': sessionId,
+    'x-auth-regular-session-id': sessionId,
+    'x-auth-session-auth-time': String(Math.floor(now.getTime() / 1000)),
   }
   const recorded = await app.handle(
     post(
@@ -4976,7 +4974,8 @@ describe('Sessão regular como portadora do responsável: login recente nos perf
         200,
       )
     }
-    // Declaração inválida do responsável (os dois portadores, ou SID com suporte) falha fechada.
+    // Declaração inválida do responsável (SID com contexto Kids, inclusive o `parent` antigo, ou
+    // SID com suporte) falha fechada.
     const invalidDeclarations: Record<string, string>[] = [
       { 'x-auth-kids-context': 'parent', 'x-auth-kids-auth-time': String(nowSeconds()) },
       { 'x-auth-impersonator-id': crypto.randomUUID() },

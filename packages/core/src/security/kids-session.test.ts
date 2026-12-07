@@ -11,19 +11,17 @@ const deviceId = '2c6a1a52-6d51-4f63-9a3e-0f1e8d0a7b11'
 const grantId = '9a0e2f4c-3b1d-4c5e-8f7a-6b5c4d3e2f10'
 
 describe('claim kids: leitura estrita', () => {
-  test('aceita o responsável e o aluno completos e devolve só os campos do contrato', () => {
-    expect(
-      parseKidsSessionClaim({ kind: 'parent', sessionId, authenticatedAt: 1_700_000_000, x: 1 }),
-    ).toEqual({ kind: 'parent', sessionId, authenticatedAt: 1_700_000_000 })
+  test('aceita o aluno completo e devolve só os campos do contrato', () => {
     expect(
       parseKidsSessionClaim({ kind: 'student', sessionId, deviceId, grantId, role: 'admin' }),
     ).toEqual({ kind: 'student', sessionId, deviceId, grantId })
   })
 
-  test('recusa forma incompleta, ids que não são uuid e mistura de públicos', () => {
+  test('recusa a claim antiga do responsável (corte da área dos pais), forma incompleta, ids que não são uuid e mistura de públicos', () => {
     for (const value of [
       null,
       'parent',
+      { kind: 'parent', sessionId, authenticatedAt: 1_700_000_000 },
       { kind: 'parent' },
       { kind: 'parent', sessionId: 'abc', authenticatedAt: 10 },
       { kind: 'parent', sessionId },
@@ -42,23 +40,29 @@ describe('claim kids: leitura estrita', () => {
 })
 
 describe('mesma sessão Kids', () => {
-  const parent: KidsSessionClaim = { kind: 'parent', sessionId, authenticatedAt: 10 }
+  const school: KidsSessionClaim = {
+    kind: 'school',
+    sessionId,
+    deviceId,
+    institutionId: grantId,
+    badgeId: deviceId,
+  }
   const student: KidsSessionClaim = { kind: 'student', sessionId, deviceId, grantId }
 
   test('ausência só casa com ausência', () => {
     expect(sameKidsSession(null, undefined)).toBe(true)
-    expect(sameKidsSession(parent, null)).toBe(false)
+    expect(sameKidsSession(school, null)).toBe(false)
     expect(sameKidsSession(undefined, student)).toBe(false)
   })
 
   test('cada campo do contexto participa da comparação', () => {
-    expect(sameKidsSession(parent, { ...parent })).toBe(true)
+    expect(sameKidsSession(school, { ...school })).toBe(true)
     expect(sameKidsSession(student, { ...student })).toBe(true)
-    expect(sameKidsSession(parent, { ...parent, authenticatedAt: 11 })).toBe(false)
-    expect(sameKidsSession(parent, { ...parent, sessionId: grantId })).toBe(false)
+    expect(sameKidsSession(school, { ...school, badgeId: grantId })).toBe(false)
+    expect(sameKidsSession(school, { ...school, sessionId: grantId })).toBe(false)
     expect(sameKidsSession(student, { ...student, deviceId: grantId })).toBe(false)
     expect(sameKidsSession(student, { ...student, grantId: deviceId })).toBe(false)
-    expect(sameKidsSession(parent, student)).toBe(false)
+    expect(sameKidsSession(school, student)).toBe(false)
   })
 })
 

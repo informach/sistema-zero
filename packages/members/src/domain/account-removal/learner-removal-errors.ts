@@ -21,3 +21,13 @@ export class LearnerRemovalPurposeUnavailableError extends DomainError {
     super('A exclusão não pôde ser conferida agora.')
   }
 }
+/**
+ * O apagamento das criações deixou parte para depois (fonte das criações pausada ou cópia da
+ * galeria sem pasta conhecida): a transação volta inteira, sem recibo, e o Auth tenta de novo. → 503
+ */
+export class LearnerRemovalCreationsPendingError extends DomainError {
+  readonly code = 'LEARNER_REMOVAL_CREATIONS_PENDING'
+  constructor() {
+    super('As criações deste perfil ainda não podem ser apagadas. Tente novamente.')
+  }
+}

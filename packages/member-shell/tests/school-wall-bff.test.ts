@@ -15,8 +15,8 @@ import type { CallOpts, GatewayResponse } from '../src/server/gateway'
  * C4 (Sistema Zero Escola, S03): o BFF do mural da escola no tablet. A sessão do crachá e a prova da
  * página em toda chamada (também nas leituras); jogar lê os bytes da versão aprovada no servidor,
  * deriva os endereços e confere a impressão (nenhum endereço assinado vai ao navegador); mandar lê
- * a versão confirmada do rascunho da aula pelo C1, confere os bytes (só blocos e JavaScript) e manda
- * a revisão e a impressão. A recusa da borda volta só com o status e o código.
+ * a versão confirmada do rascunho da aula pelo C1, confere os bytes e manda a revisão e a impressão.
+ * D2: Python e Pro em `school-wall-runtime-bff.test.ts`. A recusa da borda volta só com o status e o código.
  */
 mock.module('server-only', () => ({}))
 const { createSchoolWallRoutes } = await import('../src/routes/school-wall')
@@ -40,10 +40,7 @@ const claims = {
 const sha = (value: string) => createHash('sha256').update(value).digest('hex')
 
 /** O jogo guardado como o C1 guarda: o manifesto selado (versão 2) e as partes. */
-async function studioGame(
-  owner: string,
-  options: { python?: boolean; name?: string; revision?: number } = {},
-) {
+async function studioGame(owner: string, options: { name?: string; revision?: number } = {}) {
   const { createBlankProjectSnapshot } = await import('@sistemazero/studio/blank-project')
   const base = createBlankProjectSnapshot(BLOCK, options.name ?? 'Meu jogo')
   const asset = {
@@ -59,14 +56,12 @@ async function studioGame(
   const program = {
     ...base,
     kind: 'classic',
-    ...(options.python ? { programmingLanguage: 'python', formatVersion: 3 } : {}),
     assets: [],
   }
   const requirements = {
     envelopeVersion: 2,
     projectFormat: program.formatVersion,
     materials: 'legacy',
-    ...(options.python ? { programmingLanguage: 'python' } : {}),
   }
   const manifest = JSON.stringify({
     format: 'sz-studio-parts',
@@ -78,8 +73,7 @@ async function studioGame(
   const fingerprint = await studioContentFingerprint(
     copyStudioProjectJson({ ...program, assets: [asset] }),
   )
-  // O Python sai antes da impressão (o leitor recusa pela linguagem do manifesto).
-  if (!fingerprint && !options.python) throw new Error('Impressão ausente')
+  if (!fingerprint) throw new Error('Impressão ausente')
   const revision = options.revision ?? 3
   const main = canonicalLearnerLessonCreationObjectKey(
     owner,
@@ -93,7 +87,7 @@ async function studioGame(
   )
   const partGzip = gzipSync(assetText)
   return {
-    fingerprint: fingerprint ?? `v2:${'c'.repeat(64)}`,
+    fingerprint: fingerprint,
     revision,
     objects: new Map<string, Uint8Array>([
       [main, gzipSync(manifest)],
@@ -105,7 +99,7 @@ async function studioGame(
       blockId: BLOCK,
       item: {
         revision,
-        contentFingerprint: fingerprint ?? `v2:${'c'.repeat(64)}`,
+        contentFingerprint: fingerprint,
         formatVersion: 2,
         kind: 'classic',
         bytes: 1,
@@ -371,20 +365,6 @@ describe('C4: o BFF do mural da escola no tablet', () => {
         .status,
     ).toBe(404)
     expect(revoked.opened.length).toBe(0)
-  })
-
-  test('jogar um jogo de Python: não abre no mural nesta etapa', async () => {
-    const game = await studioGame(AUTHOR, { python: true })
-    const h = harness({ objects: game.objects })
-    h.answerTablet(() => ({ status: 200, body: { post: postView(), download: game.download } }))
-    const played = await h.routes.schoolWallPlay.POST(
-      req(`/${POST}/jogar`, { method: 'POST' }),
-      ctx(),
-    )
-    expect([
-      played.status,
-      ((await played.json()) as { error: { code: string } }).error.code,
-    ]).toEqual([409, 'SCHOOL_WALL_ONLY_JAVASCRIPT'])
   })
 
   test('mandar: a versão confirmada do C1 do próprio crachá, conferida, e só então o serviço', async () => {

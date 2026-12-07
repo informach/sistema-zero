@@ -128,10 +128,7 @@ export async function loadPensaContext(
     !user.hasProfile &&
     user.kidsKind !== 'student'
   const ownProfilePreview =
-    staffSessionBase &&
-    user.hasProfile &&
-    user.profileAccountId === actor.accountId &&
-    user.kidsKind !== 'parent'
+    staffSessionBase && user.hasProfile && user.profileAccountId === actor.accountId
   const response = await members
     .pensaTeamCapabilities(
       actor,

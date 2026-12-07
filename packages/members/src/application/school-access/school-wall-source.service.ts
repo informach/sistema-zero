@@ -4,10 +4,12 @@ import {
   type SchoolWallSourceKey,
   type SchoolWallSourcesView,
 } from '@sistemazero/core/institutions'
+import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { z } from 'zod'
-import type {
-  SchoolWallSourceReader,
-  SchoolWallSourceRecord,
+import {
+  isSchoolWallSourceRecord,
+  type SchoolWallSourceReader,
+  type SchoolWallSourceRecord,
 } from '../../domain/ports/school-wall-source.port'
 
 /** 409 `SCHOOL_WALL_SOURCE_CHANGED`: o jogo de agora não é a versão pedida (ou sumiu). */
@@ -15,6 +17,17 @@ export class SchoolWallSourceChangedError extends DomainError {
   readonly code = 'SCHOOL_WALL_SOURCE_CHANGED'
   constructor() {
     super('O jogo mudou depois do envio ou não está mais guardado.')
+  }
+}
+
+/**
+ * D2: 409 `SCHOOL_WALL_UNRELEASED_EXTENSION`: o jogo usa uma extensão ainda em construção (hoje, o
+ * Multiplayer escondido, que só a equipe instala). Não vai ao mural nem ganha ambiente nele.
+ */
+export class SchoolWallUnreleasedExtensionError extends DomainError {
+  readonly code = 'SCHOOL_WALL_UNRELEASED_EXTENSION'
+  constructor() {
+    super(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
   }
 }
 
@@ -57,6 +70,9 @@ export interface SchoolWallDownloadView {
  *
  * - `sources`: até `SCHOOL_WALL_SOURCES_MAX` jogos de uma vez, na ordem do pedido.
  * - `download`: só a versão pedida (a mesma revisão e a mesma impressão); outra é 409.
+ *
+ * Revisão do D2: o bloco com a extensão em construção segue, para o serviço das escolas, como
+ * antes (fonte `null` e o download "mudou"); só o ambiente do Python diz o motivo.
  */
 export class SchoolWallSourceService {
   constructor(private readonly reader: SchoolWallSourceReader) {}
@@ -69,10 +85,10 @@ export class SchoolWallSourceService {
     if (records.length !== keys.length) throw new SchoolWallSourceChangedError()
     return {
       items: keys.map((key, index) => {
-        const record = records[index] ?? null
+        const record = records[index]
         return {
           ...key,
-          source: record
+          source: isSchoolWallSourceRecord(record)
             ? {
                 revision: record.revision,
                 contentFingerprint: record.contentFingerprint,
@@ -89,7 +105,11 @@ export class SchoolWallSourceService {
     if (!parsed.success) throw new ValidationError('Pedido do jogo do mural inválido.')
     const { revision, contentFingerprint, ...key } = parsed.data
     const [record] = await this.reader.read([key])
-    if (!record || record.revision !== revision || record.contentFingerprint !== contentFingerprint)
+    if (
+      !isSchoolWallSourceRecord(record) ||
+      record.revision !== revision ||
+      record.contentFingerprint !== contentFingerprint
+    )
       throw new SchoolWallSourceChangedError()
     return {
       ...key,

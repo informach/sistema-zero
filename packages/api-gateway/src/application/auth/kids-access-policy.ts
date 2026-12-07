@@ -60,46 +60,6 @@ export function kidsMayAccess(
     return false
   if (pathname === '/auth/kids/profile/details')
     return claim.kind === 'student' && (method === 'GET' || method === 'PATCH')
-  if (claim.kind === 'parent') {
-    return (
-      pathname.startsWith('/auth/') ||
-      pathname.startsWith('/payments/my') ||
-      pathname.startsWith('/members/parents/') ||
-      // Cursos para pais (14/11/2026): o responsável lista, abre e faz as aulas e lê as próprias
-      // dúvidas. O members garante que na conta só o curso PARA PAIS abre.
-      /^\/members\/(courses|catalog|lessons|teacher-threads)(\/|$)/.test(pathname) ||
-      pathname.startsWith('/helpdesk/portal/') ||
-      pathname === '/referrals/me/ambassador' ||
-      // Arquipélago Vagalume: o responsável muda o tempo livre e as permissões de visita da
-      // família e lê a semana das crianças (o cartão da área dos pais).
-      pathname === '/arquipelago/familia/limite' ||
-      pathname === '/arquipelago/familia/permissoes' ||
-      (method === 'GET' && pathname === '/arquipelago/familia/semana') ||
-      // Visitas de outras crianças (N08a): o responsável gera o convite e aceita casas de amigos.
-      pathname === '/arquipelago/familia/amigos' ||
-      /^\/arquipelago\/familia\/amigos\/(convite|aceitar|convite\/[0-9a-f-]+|[0-9a-f-]+)$/i.test(
-        pathname,
-      ) ||
-      (method === 'POST' &&
-        /^\/arquipelago\/familia\/minijogos\/[0-9a-f-]{36}\/[0-9a-f-]{36}\/ambiente$/i.test(
-          pathname,
-        )) ||
-      (method === 'GET' &&
-        /^\/arquipelago\/familia\/minijogos\/[0-9a-f-]+(?:\/[0-9a-f-]+)?$/i.test(pathname)) ||
-      (method === 'GET' &&
-        ['/members/profile-allowance', '/members/avatars', '/members/ai-usage/me'].includes(
-          pathname,
-        )) ||
-      // As ofertas no Início da área dos pais (21/11/2026): o cartão lê as promoções do catálogo
-      // e confere o que a conta já comprou. Sem estas duas leituras o gateway recusava, e o
-      // Início dizia "Não foi possível conferir as ofertas agora" mesmo sem nada quebrado.
-      (method === 'GET' &&
-        ['/catalog/member-promotions', '/members/commerce/access'].includes(pathname))
-      // Sem telas de instituição (proposta Família, 03/12/2026): nada de `/institutions/*` fica
-      // ao alcance da sessão Kids, nem do responsável nem da criança. As rotas do serviço seguem
-      // declaradas na borda (`institutions-routes.ts`), paradas.
-    )
-  }
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false
   // Lote K: a tentativa da biblioteca pela vaga da escola é só da sessão do crachá (o Members
   // também recusa).

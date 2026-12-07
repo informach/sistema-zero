@@ -16,7 +16,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1_800_000_000 },
+  regularSessionId: sessionId,
 }
 const terms = {
   policyId: '55555555-aaaa-4555-8555-555555555555',
@@ -78,7 +78,7 @@ describe('declaração etária parental no BFF', () => {
   test('exige sessão própria e SID do documento antes de chamar o Auth', async () => {
     for (const user of [
       null,
-      { ...parent, kids: undefined },
+      { ...parent, regularSessionId: undefined },
       { ...parent, act: { sub: profileId, mode: 'readonly' as const } },
       { ...parent, activeProfile: { accountId: parent.id } },
     ]) {

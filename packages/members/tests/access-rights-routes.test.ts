@@ -274,8 +274,7 @@ describe('P1-03: operação da equipe e leitura do responsável', () => {
     const parent = {
       'x-internal-token': INTERNAL,
       'x-auth-user-id': randomUUID(),
-      'x-auth-kids-context': 'parent',
-      'x-auth-kids-session-id': randomUUID(),
+      'x-auth-regular-session-id': randomUUID(),
     }
     expect(
       (

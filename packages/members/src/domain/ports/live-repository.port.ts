@@ -28,7 +28,7 @@ export interface LiveActor {
   /** Verified Gateway carrier; the Auth sources still requalify the SID for each protected action. */
   subjectKind?: 'adult_account' | 'learner_profile'
   sessionId?: string
-  sessionKind?: 'regular' | 'parent'
+  sessionKind?: 'regular'
   sessionExpiresAt?: string
   support?: boolean
   deliveryActor?: LearningDeliveryActor

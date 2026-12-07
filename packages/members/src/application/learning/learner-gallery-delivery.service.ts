@@ -66,8 +66,9 @@ export class LearnerGalleryDeliveryService {
     let scope = await authorize()
     if (scope.privileged)
       throw new ForbiddenError('A prévia da equipe não entrega trabalho de aluno.')
-    // Revisão do C3b: em casa, o perfil assumido da escola não entrega pela galeria (o mesmo motivo
-    // do C2b: a galeria escolhe criações das ferramentas livres, que ele ainda não guarda na conta).
+    // Revisão do C3b: em casa, o perfil assumido da escola não entrega pela galeria de sempre (o mesmo
+    // motivo do C2b: ela escolhe criações das ferramentas livres, que ele ainda não guarda na conta).
+    // D3: a galeria da aula dele vai pelo caminho próprio, com os trabalhos desta aula.
     if (!pinta && isSchoolOriginLearningStorageContext(scope.context))
       throw new SchoolOriginGalleryDeliveryClosedError()
     const storage = scope.context,

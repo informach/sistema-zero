@@ -7,16 +7,15 @@ import type { SessionUser } from './types'
 
 /**
  * A sessão do RESPONSÁVEL no BFF: quem age e qual família de sessão o documento precisa provar
- * (`x-sz-session`). Dois portadores, pela régua única do core (`resolveGuardianSessionCarrier`):
- * - `kids_parent`: a sessão adulta do Kids (claim `kids.parent`), o portador de antes;
- * - `regular`: a sessão própria do adulto no Família (`sid` verificado, sem perfil, suporte,
- *   contexto Kids ou desktop).
+ * (`x-sz-session`). Um portador, pela régua única do core (`resolveGuardianSessionCarrier`): a
+ * sessão própria do adulto no Família (`sid` verificado, sem perfil, suporte, contexto Kids ou
+ * desktop). A sessão adulta do Kids saiu no corte da área dos pais (camada 3, 06/12/2026).
  * ⚠️ Só identidade: a guarda de cada criança continua no Auth, que relê a família no banco a cada
  * chamada. Conta inativa, perfil, suporte e desktop nunca portam.
  */
 export type ParentSession = Readonly<{
   userId: string
-  /** Id da família de refresh no Auth: o `kids.sessionId` ou o `sid` regular. */
+  /** Id da família de refresh no Auth: o `sid` regular. */
   sessionId: string
   carrier: GuardianSessionCarrierKind
 }>
@@ -38,7 +37,6 @@ export function readParentSession(
   if (user.status !== 'active') return { ok: false, reason: 'forbidden' }
   const carrier = resolveGuardianSessionCarrier({
     kidsPresent: Boolean(user.kids),
-    kidsParent: user.kids?.kind === 'parent' ? user.kids : null,
     regularSessionId: user.regularSessionId,
     regularAuthenticatedAt: undefined,
     profile: Boolean(user.activeProfile),

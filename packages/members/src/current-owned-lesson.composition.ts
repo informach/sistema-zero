@@ -5,8 +5,6 @@ import type { LearningLessonExecutionAuthorization } from './application/learnin
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { Env } from './infrastructure/config/env'
 import { createCurrentLearningActorHttpGateway } from './infrastructure/gateways/current-learning-actor-http.gateway'
-import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
-import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { currentOwnedLessonCreationStore } from './infrastructure/persistence/drizzle/creations.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 
@@ -23,8 +21,6 @@ export function createCurrentOwnedLesson(input: {
     actors = createCurrentLearningActorHttpGateway(source),
     access = new LessonCreationAccessService({
       actors,
-      parent: createOwnParentSessionHttpGateway(source),
-      lifecycle: createLearningEventDeliveryLifecycleHttpGateway(source),
       courses: input.courses,
       lessons: input.lessons,
       sections: input.sections,

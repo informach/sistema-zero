@@ -15,7 +15,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1_800_000_000 },
+  regularSessionId: sessionId,
 }
 const view: LearnerRemovalView = {
   operationId,

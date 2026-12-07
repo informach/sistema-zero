@@ -19,8 +19,7 @@ function parentHeaders(accountId: string, extra: Record<string, string> = {}) {
     'content-type': 'application/json',
     'x-internal-token': TOKEN,
     'x-auth-user-id': accountId,
-    'x-auth-kids-context': 'parent',
-    'x-auth-kids-session-id': '11111111-1111-4111-8111-111111111111',
+    'x-auth-regular-session-id': '11111111-1111-4111-8111-111111111111',
     ...extra,
   }
 }

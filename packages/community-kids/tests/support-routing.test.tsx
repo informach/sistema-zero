@@ -159,7 +159,7 @@ describe('BFFs da ajuda', () => {
   const parent = {
     id: '22222222-aaaa-4222-8222-222222222222',
     status: 'active',
-    kids: { kind: 'parent', sessionId: '33333333-aaaa-4333-8333-333333333333', authenticatedAt: 1 },
+    regularSessionId: '33333333-aaaa-4333-8333-333333333333',
   }
 
   test('criança: só a sessão de estudo; resposta fora do contrato vira indisponível', async () => {

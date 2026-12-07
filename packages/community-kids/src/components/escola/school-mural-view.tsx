@@ -9,8 +9,10 @@ import {
   type SchoolWallPostView,
   type SchoolWallView,
 } from '@sistemazero/core/institutions'
-import type { EditableStudioProject } from '@sistemazero/studio'
-import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
+import {
+  type SchoolWallRuntimeSend,
+  schoolWallRuntimeFailureText,
+} from '@sistemazero/member-shell/lib/school-wall-runtime-host'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -18,10 +20,28 @@ import { cn } from '@/lib/cn'
 import { schoolWallListText, schoolWallTile } from '@/lib/school-wall'
 import { useSchoolActivity, useSchoolApi } from './school-session'
 
-const StudioProjectPlayer = dynamic(
-  () => import('@sistemazero/studio/player').then((module) => module.StudioProjectPlayer),
+// D2: o mesmo player do mural do Escola (Clássico, Python e Pro, no quadro isolado da aula).
+const SchoolWallPlayer = dynamic(
+  () =>
+    import('@sistemazero/member-shell/components/studio/school-wall-player').then(
+      (module) => module.SchoolWallPlayer,
+    ),
   { ssr: false, loading: () => <p role="status">Carregando o jogo…</p> },
 )
+const FINGERPRINT = /^v[12]:[a-f0-9]{64}$/
+
+/** A versão do envio que o BFF devolve com o jogo (a decisão do Python repete as duas). */
+function playVersion(raw: unknown): { revision: number; contentFingerprint: string } | null {
+  const value = raw as { revision?: unknown; contentFingerprint?: unknown } | null
+  return value &&
+    typeof value.revision === 'number' &&
+    Number.isSafeInteger(value.revision) &&
+    value.revision > 0 &&
+    typeof value.contentFingerprint === 'string' &&
+    FINGERPRINT.test(value.contentFingerprint)
+    ? { revision: value.revision, contentFingerprint: value.contentFingerprint }
+    : null
+}
 
 const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-5 shadow-sm'
 const BUTTON =
@@ -39,7 +59,12 @@ type ListState =
 
 type Playing =
   | { kind: 'loading'; post: SchoolWallPostView }
-  | { kind: 'ready'; post: SchoolWallPostView; project: EditableStudioProject }
+  | {
+      kind: 'ready'
+      post: SchoolWallPostView
+      project: unknown
+      version: { revision: number; contentFingerprint: string } | null
+    }
   | { kind: 'error'; post: SchoolWallPostView; text: string }
 
 /**
@@ -55,9 +80,13 @@ type Playing =
  * - cada pedido leva um número: a resposta de uma aba trocada, de um "Ver mais" antigo ou de um
  *   "Jogar" depois de "Voltar ao mural" (ou de outro "Jogar") não entra na tela;
  * - o próprio envio que mudou depois do envio também pode sair ("Tirar meu envio").
+ *
+ * D2: o jogo de Python roda no ambiente que o BFF do mural pede ao Members para esta sessão do
+ * crachá (`/ambiente`), e o do Pro no artefato que o BFF compila da versão do envio (`/pro`). A
+ * página manda só o envio; o player confere a decisão contra a sessão e a versão.
  */
 export function SchoolMuralView({ institutionName }: { institutionName: string | null }) {
-  const { call } = useSchoolApi()
+  const { call, sessionId } = useSchoolApi()
   const { markActivity } = useSchoolActivity()
   const [view, setView] = useState<SchoolWallView>('todos')
   const [state, setState] = useState<ListState>({ kind: 'loading' })
@@ -145,25 +174,48 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
   async function play(post: SchoolWallPostView) {
     const ticket = ++playRequest.current
     setPlaying({ kind: 'loading', post })
-    const result = await call<{ post?: unknown; project?: unknown }>(
+    const result = await call<{ post?: unknown; project?: unknown; version?: unknown }>(
       `/api/escola/mural/${post.id}/jogar`,
       { method: 'POST', body: {} },
     )
     // Depois de "Voltar ao mural", de outro "Jogar" ou da tela fechada, a resposta não entra.
     if (ticket !== playRequest.current) return
-    let project: EditableStudioProject | null = null
-    try {
-      // O documento que a régua do host recusa lança: o jogo não abre, e a tela diz em texto.
-      project = result.status === 200 ? sanitizeProjectForHost(result.body?.project) : null
-    } catch {
-      project = null
-    }
+    // O documento que a régua do host recusa não roda: o player diz em texto (`onError`).
+    const project = result.status === 200 ? result.body?.project : undefined
     setPlaying(
-      project
-        ? { kind: 'ready', post, project }
+      project && typeof project === 'object'
+        ? { kind: 'ready', post, project, version: playVersion(result.body?.version) }
         : { kind: 'error', post, text: SCHOOL_WALL_TEXTS.playUnavailable },
     )
   }
+
+  // D2: o pedido do ambiente (Python) e do jogo do Pro, sempre do envio aberto.
+  const playingId = playing?.post.id ?? null
+  const send = useCallback<SchoolWallRuntimeSend>(
+    async (operation, signal) => {
+      const result = await call(`/api/escola/mural/${playingId}/${operation}`, {
+        method: 'POST',
+        body: {},
+        signal,
+      })
+      return { status: result.status, body: result.body }
+    },
+    [call, playingId],
+  )
+  const playingPostId = playing?.kind === 'ready' ? playing.post.id : null
+  // Revisão do D2: o jogo que demorou demais pede para tentar de novo, e a extensão em construção
+  // diz a regra; o resto fica com a frase do mural.
+  const onGameError = useCallback(
+    (cause?: Error) => {
+      const text = schoolWallRuntimeFailureText(cause) ?? SCHOOL_WALL_TEXTS.playUnavailable
+      setPlaying((now) =>
+        now?.kind === 'ready' && now.post.id === playingPostId
+          ? { kind: 'error', post: now.post, text }
+          : now,
+      )
+    },
+    [playingPostId],
+  )
 
   function closeGame() {
     playRequest.current += 1
@@ -209,16 +261,20 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
         ) : null}
         {playing.kind === 'ready' ? (
           <div className="aspect-video w-full overflow-hidden rounded-3xl border border-border bg-black">
-            <StudioProjectPlayer
+            <SchoolWallPlayer
               project={playing.project}
               title={playing.post.title}
               className="h-full w-full"
-              onError={() =>
-                setPlaying((now) =>
-                  now?.kind === 'ready' && now.post.id === playing.post.id
-                    ? { kind: 'error', post: now.post, text: SCHOOL_WALL_TEXTS.playUnavailable }
-                    : now,
-                )
+              onError={onGameError}
+              runtime={
+                playing.version && sessionId
+                  ? {
+                      postId: playing.post.id,
+                      userId: sessionId,
+                      version: playing.version,
+                      send,
+                    }
+                  : undefined
               }
             />
           </div>

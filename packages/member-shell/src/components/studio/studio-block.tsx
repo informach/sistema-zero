@@ -3,6 +3,10 @@
 import { compareContentFingerprints } from '@sistemazero/core/creations'
 import { isStudioProArtifact } from '@sistemazero/core/studio'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
+import {
+  STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+  studioProjectUsesUnreleasedExtension,
+} from '@sistemazero/core/studio/unreleased-extensions'
 import { createProToolchainPreparer, proRuntimeProjectInput } from '../../lib/pro-toolchain'
 import { sessionFetch as fetch } from '../../lib/session-fetch'
 import { showcaseErrorMessage } from '../../lib/showcase-failure'
@@ -1420,10 +1424,10 @@ function LessonStudioBlockView({
             blockId={blockId}
             wall={player.schoolWall}
             drafts={player.lessonDrafts ?? null}
-            unsupported={
-              content.initialProject.kind === 'pro' ||
-              ('programmingLanguage' in content.initialProject &&
-                content.initialProject.programmingLanguage === 'python')
+            refusal={
+              studioProjectUsesUnreleasedExtension(content.initialProject)
+                ? STUDIO_UNRELEASED_EXTENSION_REFUSAL
+                : undefined
             }
           />
         ) : (

@@ -1,6 +1,5 @@
 import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
-import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { and, eq, gt, inArray, isNull, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
@@ -23,20 +22,18 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /**
  * Estado SQL do PORTADOR da sessão do responsável, para compor em qualquer consulta que una
- * `refresh_token_families` a `users`. Dois portadores, uma definição:
+ * `refresh_token_families` a `users`. Um portador: a família regular própria
+ * (`regularRefreshState`: sem contexto, refresh vivo da conta e nenhum refresh vivo com perfil
+ * ativo). A família adulta do Kids saiu na camada 3 do corte (06/12/2026).
  *
- * - família adulta do Kids (`kids_context.kind = 'parent'`, a regra de sempre);
- * - família regular própria (`regularRefreshState`: sem contexto, refresh vivo da conta e
- *   nenhum refresh vivo com perfil ativo).
- *
- * Ambas sobre `ownLiveFamilyPredicate` (conta ativa sem recibo de exclusão, família viva, sem
+ * Sobre `ownLiveFamilyPredicate` (conta ativa sem recibo de exclusão, família viva, sem
  * suporte nem desktop). `columns` é o que `verifyGuardianSessionRow` precisa; `expiresAt` da
  * regular é o menor entre a família e o último refresh vivo.
  */
 export function guardianSessionState(db: Pick<Database, 'select'>, at: Date) {
   const regular = regularRefreshState(db, at)
   return {
-    predicate: sql`(${ownLiveFamilyPredicate(db, at)} and (${refreshTokenFamilies.kidsContext}->>'kind' = 'parent' or ${regular.predicate}))`,
+    predicate: sql`(${ownLiveFamilyPredicate(db, at)} and ${regular.predicate})`,
     columns: {
       id: refreshTokenFamilies.id,
       kidsContext: refreshTokenFamilies.kidsContext,
@@ -68,10 +65,8 @@ type GuardianSessionRow = {
 export function verifyGuardianSessionRow(
   row: GuardianSessionRow,
 ): (GuardianSessionCarrier & { expiresAt: Date }) | null {
-  const claim = row.kidsContext === null ? null : parseKidsSessionClaim(row.kidsContext)
   const carrier = resolveGuardianSessionCarrier({
     kidsPresent: row.kidsContext !== null,
-    kidsParent: claim?.kind === 'parent' ? claim : null,
     regularSessionId: row.kidsContext === null ? row.id : null,
     regularAuthenticatedAt: row.authenticatedAt
       ? Math.floor(row.authenticatedAt.getTime() / 1_000)

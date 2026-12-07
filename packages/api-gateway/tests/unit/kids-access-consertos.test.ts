@@ -29,7 +29,8 @@ const student: KidsSessionClaim = {
   deviceId: randomUUID(),
   grantId: randomUUID(),
 }
-const parent: KidsSessionClaim = {
+/** A claim antiga da sessão adulta do Kids, que o Core não lê mais (corte da área dos pais). */
+const parent = {
   kind: 'parent',
   sessionId: randomUUID(),
   authenticatedAt: 1_800_000_000,
@@ -58,8 +59,6 @@ describe('política Kids no caminho canônico', () => {
     ])
       expect(kidsMayAccess(student, path, 'GET', 'andre')).toBe(false)
     expect(kidsMayAccess(student, '/members//learning/session', 'POST', 'andre')).toBe(true)
-    expect(kidsMayAccess(parent, '/members//parents/report-prefs', 'GET', 'pai')).toBe(true)
-    expect(kidsMayAccess(parent, '/members/parents/../learning/session', 'POST', 'pai')).toBe(false)
   })
 })
 
@@ -154,7 +153,6 @@ describe('identidade do aluno sem a ficha do responsável', () => {
       email: '',
       kidsContext: 'student',
     })
-    expect(user?.kidsAuthTime).toBeUndefined()
     expect(await resolver.resolve(principal({ role: 'customer', status: 'active' }))).toBeNull()
     // Aluno sem a conta (pfl) não tem identidade de acesso.
     expect(

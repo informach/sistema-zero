@@ -11,6 +11,9 @@ import { CREATION_LIMITS, creationStorageKey } from '@sistemazero/core/creations
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
+  defaultLessonSection,
+  type GallerySubmission,
+  galleryCopyItemPrefix,
   type PintaLessonDelivery,
   pintaLessonDeliveryForOwner,
   pintaLessonDeliveryKey,
@@ -52,6 +55,7 @@ import {
   galleryCopyAttempts,
   learningCreations,
   lessonBlocks,
+  lessonStructures,
   lessons,
   modules,
   studioSubmissions,
@@ -111,6 +115,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       galleryId = randomUUID(),
       familyLessonId = randomUUID(),
       familyPintaId = randomUUID(),
+      // D3: a aula com dois editores do Pinta e a galeria que escolhe entre os trabalhos dela.
+      worksLessonId = randomUUID(),
+      worksFirstId = randomUUID(),
+      worksSecondId = randomUUID(),
+      worksGalleryId = randomUUID(),
+      worksSectionId = randomUUID(),
+      worksGalleryRevision = '6'.repeat(32),
       slug = `jornada-c2b-${courseId}`
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
@@ -155,6 +166,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           lesson(pintaLessonId, 'Aula C2b do Pinta', 1),
           lesson(galleryLessonId, 'Aula C2b da galeria', 2),
           lesson(familyLessonId, 'Aula C2b do Pinta feita em casa', 3),
+          lesson(worksLessonId, 'Aula D3 da galeria com os trabalhos dela', 4),
         ])
       await db.insert(lessonBlocks).values([
         {
@@ -194,7 +206,47 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           contentRevision: pintaRevision,
           content: { kind: 'pinta', initialAsset: null },
         },
+        {
+          id: worksFirstId,
+          lessonId: worksLessonId,
+          kind: 'pinta',
+          sortOrder: 0,
+          contentRevision: '4'.repeat(32),
+          content: { kind: 'pinta', initialAsset: null, purpose: 'experiment' },
+        },
+        {
+          id: worksSecondId,
+          lessonId: worksLessonId,
+          kind: 'pinta',
+          sortOrder: 1,
+          contentRevision: '5'.repeat(32),
+          content: { kind: 'pinta', initialAsset: null, purpose: 'experiment' },
+        },
+        {
+          id: worksGalleryId,
+          lessonId: worksLessonId,
+          kind: 'pinta',
+          sortOrder: 2,
+          contentRevision: worksGalleryRevision,
+          content: { kind: 'pinta', initialAsset: null, gallery: { minItems: 1, maxItems: 2 } },
+        },
       ])
+      // D3: uma parte de entrega com os dois desenhos e a galeria; só a galeria é obrigatória.
+      await db.insert(lessonStructures).values({
+        lessonId: worksLessonId,
+        revision: randomUUID(),
+        sections: [
+          {
+            ...defaultLessonSection(worksSectionId, 'Desenhe e entregue', [
+              worksFirstId,
+              worksSecondId,
+              worksGalleryId,
+            ]),
+            intent: 'delivery',
+            completion: { version: 1, blockIds: [worksGalleryId] },
+          },
+        ],
+      })
     }, 60000)
     afterAll(async () => {
       await database?.close()
@@ -245,7 +297,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         decisions: { decide: refuse('a decisão de acesso da conta') },
         journey: { courseState: refuse('a Jornada da conta') },
         preview: { read: refuse('a prévia da equipe') },
-        parent: { read: refuse('a sessão dos pais') },
         regular: { read: refuse('a sessão da conta') },
         sections,
         content: new DrizzleLearningRepository(db),
@@ -329,17 +380,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       env: Awaited<ReturnType<typeof compose>>,
       baseRevision: number,
       contentFingerprint: string,
+      at: { blockId: string; lessonId: string } = { blockId: pintaId, lessonId: pintaLessonId },
     ) {
       const target = {
         actor: env.actor,
         tool: 'lesson-pinta' as const,
-        blockId: pintaId,
-        lessonId: pintaLessonId,
+        blockId: at.blockId,
+        lessonId: at.lessonId,
       }
       const request = {
         operationId: randomUUID(),
         tool: 'lesson-pinta',
-        blockId: pintaId,
+        blockId: at.blockId,
         baseRevision,
         name: 'Meu desenho',
         kind: 'pixel-sprite',
@@ -941,6 +993,294 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .from(canonicalLearnerProfiles)
           .where(eq(canonicalLearnerProfiles.profileId, revoked.f.profileId)),
       ).toEqual([])
+    }, 60_000)
+
+    test('D3: a galeria do tablet entrega um trabalho da própria aula do crachá; outra aula e outro aluno recusam; a conclusão aceita', async () => {
+      const env = await compose()
+      const { execution, deliveries, request, actor, db } = env
+      const target = { actor, lessonId: worksLessonId, blockId: worksGalleryId }
+      const copiesOf = (profileId: string) =>
+        db.select().from(galleryCopyAttempts).where(eq(galleryCopyAttempts.userId, profileId))
+      // A galeria é obrigatória: sem a entrega, a regra real da aula recusa a conclusão.
+      expect(code(await failure(execution.complete(request(), worksLessonId)))).not.toBeNull()
+      // A aula tem trabalhos para a galeria escolher: conclui no tablet (a régua do core).
+      expect(tablet(await execution.open(request(), slug, worksLessonId, 'kids'))).toBe(true)
+      const pick = (itemId: string, revision: number) => ({
+        requestId: randomUUID(),
+        revision: worksGalleryRevision,
+        items: [{ itemId, revision }],
+      })
+      // Nada guardado no bloco ainda: não há o que entregar, e nada é reservado.
+      expect(code(await failure(deliveries.prepareGallery(target, pick(worksFirstId, 1))))).toBe(
+        'VALIDATION_ERROR',
+      )
+      expect(await copiesOf(env.f.profileId)).toEqual([])
+      const drawing = await confirmDrawing(env, 0, FIRST, {
+        blockId: worksFirstId,
+        lessonId: worksLessonId,
+      })
+      // O desenho de OUTRA aula do mesmo perfil não é um trabalho desta aula.
+      const elsewhere = await confirmDrawing(env, 0, SECOND)
+      expect(
+        code(await failure(deliveries.prepareGallery(target, pick(pintaId, elsewhere.revision)))),
+      ).toBe('VALIDATION_ERROR')
+      // A revisão que não é a confirmada não entrega.
+      expect(
+        code(
+          await failure(
+            deliveries.prepareGallery(target, pick(worksFirstId, drawing.revision + 1)),
+          ),
+        ),
+      ).toBe('VALIDATION_ERROR')
+      expect(await copiesOf(env.f.profileId)).toEqual([])
+      const input = { ...pick(worksFirstId, drawing.revision), message: 'Escolhi este.' }
+      const plan = await deliveries.prepareGallery(target, input)
+      if (plan.completed) throw new Error('Plano de cópia esperado.')
+      const prefix = galleryCopyItemPrefix({
+        userId: env.f.profileId,
+        blockId: worksGalleryId,
+        requestId: input.requestId,
+        generation: plan.copyGeneration,
+        itemId: worksFirstId,
+        revision: drawing.revision,
+      })
+      // A fonte é o objeto canônico confirmado no C1; o destino, a cópia da galeria do perfil.
+      expect(plan.copies).toEqual([
+        { source: drawing.storageKey, destination: `${prefix}/project.gz` },
+      ])
+      expect(plan.works).toEqual([
+        { itemId: worksFirstId, revision: drawing.revision, contentFingerprint: FIRST, parts: [] },
+      ])
+      expect(plan.snapshot).toMatchObject({
+        kind: 'gallery-delivery',
+        tool: 'pinta',
+        requestId: input.requestId,
+        copyGeneration: plan.copyGeneration,
+        items: [
+          {
+            itemId: worksFirstId,
+            revision: drawing.revision,
+            name: 'Meu desenho',
+            kind: 'pixel-sprite',
+            storageKey: `${prefix}/project.gz`,
+            parts: [],
+          },
+        ],
+      })
+      expect(plan.source.identity).toMatchObject({
+        kind: 'learner_profile',
+        profileId: env.f.profileId,
+        creatorAccountSnapshotId: null,
+      })
+      // O BFF conferiu outra impressão: nada é gravado.
+      expect(
+        await failure(
+          deliveries.commitGallery(
+            target,
+            input,
+            [{ itemId: worksFirstId, revision: drawing.revision, contentFingerprint: SECOND }],
+            { copyGeneration: plan.copyGeneration },
+          ),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
+      expect(
+        await db
+          .select()
+          .from(studioSubmissions)
+          .where(eq(studioSubmissions.blockId, worksGalleryId)),
+      ).toEqual([])
+      // Revisão do D3: a cópia guarda a impressão que o BFF conferiu, e o SQL compara com a linha
+      // canônica do trabalho sob a trava, sem o serviço na frente. Mesmo com a cópia reservada, a
+      // entrega com outra impressão (ou sem nenhuma) recusa sem gravar.
+      expect(plan.snapshot.items.map((item) => item.contentFingerprint)).toEqual([FIRST])
+      const sqlContext = await request().storage.resolve(),
+        sqlLesson = await new DrizzleCourseRepository(db).findLessonWithContent(worksLessonId)
+      if (!sqlLesson) throw new Error('Aula ausente.')
+      const sqlPublication = (await env.sections.assertBlock(sqlContext, sqlLesson, worksGalleryId))
+        .facts.publication
+      for (const contentFingerprint of [SECOND, undefined]) {
+        const requestId = randomUUID(),
+          generation = randomUUID(),
+          prefix = galleryCopyItemPrefix({
+            userId: env.f.profileId,
+            blockId: worksGalleryId,
+            requestId,
+            generation,
+            itemId: worksFirstId,
+            revision: drawing.revision,
+          })
+        const mismatched: GallerySubmission = {
+          kind: 'gallery-delivery',
+          version: 1,
+          requestId,
+          copyGeneration: generation,
+          tool: 'pinta',
+          items: [
+            {
+              itemId: worksFirstId,
+              revision: drawing.revision,
+              name: 'Meu desenho',
+              kind: 'pixel-sprite',
+              storageKey: `${prefix}/project.gz`,
+              parts: [],
+              ...(contentFingerprint ? { contentFingerprint } : {}),
+            },
+          ],
+        }
+        expect(
+          await new DrizzleLearningGalleryCopyRepository(db, env.f.options.clock).reserve(
+            sqlContext,
+            {
+              lessonId: worksLessonId,
+              blockId: worksGalleryId,
+              revision: worksGalleryRevision,
+              generation,
+              snapshot: mismatched,
+            },
+            sqlPublication,
+          ),
+        ).toBe('reserved')
+        expect(
+          await failure(
+            new DrizzleLearningSubmissionDeliveryRepository(db, env.f.options.clock).deliver(
+              sqlContext,
+              {
+                id: requestId,
+                lessonId: worksLessonId,
+                blockId: worksGalleryId,
+                kind: 'pinta',
+                revision: worksGalleryRevision,
+                project: mismatched,
+                message: null,
+                messageSpoken: false,
+                contentFingerprint: null,
+              },
+              sqlPublication,
+            ),
+          ),
+        ).toBeInstanceOf(LearningConflictError)
+      }
+      expect(
+        await db
+          .select()
+          .from(studioSubmissions)
+          .where(eq(studioSubmissions.blockId, worksGalleryId)),
+      ).toEqual([])
+      const verified = [
+        { itemId: worksFirstId, revision: drawing.revision, contentFingerprint: FIRST },
+      ]
+      const receipt = await deliveries.commitGallery(target, input, verified, {
+        copyGeneration: plan.copyGeneration,
+      })
+      expect(typeof receipt.submittedAt).toBe('string')
+      // Repetir (resposta perdida) devolve o mesmo recibo, sem outra cópia nem outra entrega.
+      expect(
+        await deliveries.commitGallery(target, input, verified, {
+          copyGeneration: plan.copyGeneration,
+        }),
+      ).toEqual(receipt)
+      expect(await deliveries.prepareGallery(target, input)).toEqual({
+        completed: true,
+        result: receipt,
+      })
+      // A entrega foi pelo gravador canônico: o perfil é o dono, sem conta.
+      const submitted = await db
+        .select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, worksGalleryId))
+      expect(
+        submitted.map((row) => [row.userId, row.subjectKind, row.accountId, row.lessonId]),
+      ).toEqual([[env.f.profileId, 'learner_profile', null, worksLessonId]])
+      expect((submitted[0]?.project as GallerySubmission).items.map((item) => item.itemId)).toEqual(
+        [worksFirstId],
+      )
+      // A regra real da aula agora aceita a conclusão (a professora vê "Concluiu" no P7).
+      expect((await execution.complete(request(), worksLessonId)).completedLessons).toBeGreaterThan(
+        0,
+      )
+      expect(tablet(await execution.open(request(), slug, worksLessonId, 'kids'))).toBe(true)
+      // Nada vai para o mural nem para a publicação.
+      expect(
+        await db
+          .select()
+          .from(showcasePublicationReceipts)
+          .where(eq(showcasePublicationReceipts.subjectId, env.f.profileId)),
+      ).toEqual([])
+
+      // O SQL confere de novo pela origem de quem entrega: o desenho de outra aula recusa mesmo sem
+      // o serviço na frente.
+      const context = await request().storage.resolve(),
+        lesson = await new DrizzleCourseRepository(db).findLessonWithContent(worksLessonId)
+      if (!lesson) throw new Error('Aula ausente.')
+      const { publication } = (await env.sections.assertBlock(context, lesson, worksGalleryId))
+        .facts
+      const forgedId = randomUUID(),
+        forgedGeneration = randomUUID(),
+        forgedPrefix = galleryCopyItemPrefix({
+          userId: env.f.profileId,
+          blockId: worksGalleryId,
+          requestId: forgedId,
+          generation: forgedGeneration,
+          itemId: pintaId,
+          revision: elsewhere.revision,
+        })
+      const forged: GallerySubmission = {
+        kind: 'gallery-delivery',
+        version: 1,
+        requestId: forgedId,
+        copyGeneration: forgedGeneration,
+        tool: 'pinta',
+        items: [
+          {
+            itemId: pintaId,
+            revision: elsewhere.revision,
+            name: 'Desenho de outra aula',
+            kind: 'pixel-sprite',
+            storageKey: `${forgedPrefix}/project.gz`,
+            parts: [],
+          },
+        ],
+      }
+      expect(
+        await failure(
+          new DrizzleLearningSubmissionDeliveryRepository(db, env.f.options.clock).deliver(
+            context,
+            {
+              id: forgedId,
+              lessonId: worksLessonId,
+              blockId: worksGalleryId,
+              kind: 'pinta',
+              revision: worksGalleryRevision,
+              project: forged,
+              message: null,
+              messageSpoken: false,
+              contentFingerprint: null,
+            },
+            publication,
+          ),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
+
+      // Outro aluno: a fonte é sempre a do próprio perfil, e ele não guardou nada nesta aula.
+      const other = await compose()
+      expect(
+        code(
+          await failure(
+            other.deliveries.prepareGallery(
+              { actor: other.actor, lessonId: worksLessonId, blockId: worksGalleryId },
+              pick(worksFirstId, drawing.revision),
+            ),
+          ),
+        ),
+      ).toBe('VALIDATION_ERROR')
+      expect(await copiesOf(other.f.profileId)).toEqual([])
+    }, 60_000)
+
+    test('D3: no crachá do perfil criado pela família a galeria não tem trabalho guardado e não conclui no tablet', async () => {
+      const env = await compose({ creator: randomUUID() })
+      expect(tablet(await env.execution.open(env.request(), slug, worksLessonId, 'kids'))).toBe(
+        false,
+      )
     }, 60_000)
   },
 )

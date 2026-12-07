@@ -84,7 +84,6 @@ describe('revisão do C2: a atividade da aula para a trava do tablet, na borda',
         badgeId: randomUUID(),
       },
       { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
-      { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 },
     ]
     for (const claim of claims)
       for (const method of ['GET', 'POST'])

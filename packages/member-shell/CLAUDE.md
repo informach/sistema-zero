@@ -21,14 +21,69 @@ legado (`id`, `name`, `kind`) e `null` só na galeria (desenhada antes, por `Les
 Formato novo de bloco entra aqui pela régua do core, com teste (`tests/lesson-block-content-pinta.test.ts`).
 Fixture de prova usa só forma publicável (o `null` fora da galeria derrubou `escola-casa-browser.mjs`).
 
+## A galeria da aula na escola (06/12/2026, lote D3)
+
+- `server/school-gallery-delivery.ts` (`createSchoolGalleryDelivery`): prepara pelo HMAC, confere o
+  plano contra o pedido e o perfil (cada item é o bloco escolhido na revisão escolhida; as origens
+  derivadas com `schoolLessonObjectKey`, os destinos com `galleryCopyItemPrefix`; em casa, a conta
+  criadora nula), copia, lê os bytes de cada CÓPIA (o documento do Pinta com
+  `readVerifiedPintaLessonGzip`; o manifesto selado, as partes, os materiais, o programa e a
+  impressão do Estúdio) e confirma só com o que conferiu (`verified`). Sem resposta do confirmar,
+  503 `GALLERY_DELIVERY_UNCERTAIN`. Nenhum endereço assinado sai do BFF.
+- Tablet: `POST .../gallery-delivery` em `routes/school-learning.ts` vai a esse módulo (o 403 saiu).
+  Casa: `routes/school-origin-gallery-delivery.ts` (`/api/aulas/:aula/entregas/galeria/:bloco` no
+  Kids), só a sessão do perfil, com `x-sz-session` e `x-sz-viewer`.
+- Player: `lessonGallery` no contexto troca a galeria de sempre por
+  `components/lesson-gallery-works.tsx`, que lista os trabalhos desta aula (`lib/lesson-gallery-works.ts`,
+  a régua do core) pela nuvem `lessonDrafts` (`peek`, depois de `withSavedDrafts`), sem o recado.
+  `LessonDraftRemote.name` (opcional) vem do índice da nuvem da escola.
+- Testes: `school-gallery-delivery-bff`, `school-learning-c2b-bff`, `kids-bff-policy` e, no Kids,
+  `school-lesson-gallery`.
+- Revisão do D3: cada item da cópia grava `contentFingerprint`; `checkPlan` exige que seja a do
+  trabalho, e `verified` leva a impressão calculada nos bytes de cada cópia. A lista só deixa escolher
+  o que o Members aceita (`lessonGalleryWorkDeliverable` em `lib/lesson-gallery-works.ts`: a impressão
+  e, no Pinta, formato 8 com `pintaLessonStorage`), guarda a revisão escolhida (a que muda sai da
+  escolha), diz quantos faltam e não cai inteira com o rascunho de um editor de outra versão
+  (`LessonDraftOutdatedError` só naquele trabalho). `lib/gallery-snapshot.ts` ganhou
+  `readGalleryPintaCopy` (o documento da aula do Pinta pelo codec nativo ou o desenho de sempre), que
+  o visualizador da equipe no Admin usa. Testes: `gallery-snapshot`, `school-gallery-delivery-bff` e,
+  no Kids, `school-lesson-gallery`.
+
+## Python e Pro no mural da escola (06/12/2026, lote D2)
+
+- `server/school-wall-files.ts` abre o Clássico, o Python (versão 3, Clássico e árvore do Pro) e o
+  Pro com a mesma régua e devolve `source` (autor, aula e bloco). O programa do manifesto com a
+  extensão em construção (`studioProjectUsesUnreleasedExtension`, hoje o Multiplayer escondido) é
+  `SCHOOL_WALL_UNRELEASED_EXTENSION` (409, `STUDIO_UNRELEASED_EXTENSION_REFUSAL`), em mandar e
+  jogar.
+- `server/school-wall-runtime.ts`: `schoolWallPythonRun` (o primeiro início faz o caminho inteiro;
+  os reinícios usam a leitura conferida guardada por 5 minutos, por quem joga e pelo envio, e só
+  pedem a `POST /members/internal/school-wall/runtime/{student,staff}` pelo HMAC, que confere a
+  fonte de agora; a decisão é conferida inteira contra o jogo lido e quem joga),
+  `schoolWallTabletDecision` (a vista do tablet, `school_tablet_session_v1`),
+  `schoolWallProArtifact` (o compilador do Pro sobre o projeto lido no servidor, `executionId`
+  `school-wall-…`, com o artefato guardado por envio, impressão e origem e a compilação dividida)
+  e `withSchoolWallDeadline` (o prazo da cadeia inteira, 504 `SCHOOL_WALL_TIMEOUT`). Os prazos do
+  BFF e da página ficam em `lib/school-wall-runtime-limits.ts` (o da página sempre acima). O app
+  Escola usa os mesmos (revisão do D2).
+- `routes/school-wall.ts`: `schoolWallRuntime` (`/ambiente`) e `schoolWallPro` (`/pro`), sempre
+  com o envio confirmado de novo no serviço das escolas; jogar devolve `version`.
+- `lib/school-wall-runtime-host.ts` e `components/studio/school-wall-player.tsx`: o player do mural
+  do tablet e do Escola. O host manda só o envio (corpo vazio); sem `runtime`, o Python e o Pro não
+  rodam (nunca pelo player do JavaScript). O `send` do host precisa ser estável (`useCallback`).
+- `schoolWallRuntimeFailureText` (no host): a frase que o K5 e o P2 mostram quando o jogo não
+  abre (o prazo e a regra da extensão); o `onError` do `SchoolWallPlayer` recebe a falha.
+- Testes: `school-wall-runtime-bff.test.ts`, `school-wall-runtime-host.test.ts` e o fixture de
+  `school-wall-send.test.ts`.
+
 ## O mural da escola no tablet e no Escola (06/12/2026, lote C4)
 
 - `routes/school-wall.ts` (`createSchoolWallRoutes`, montado no `createShell`): o BFF do mural do
   tablet (`schoolWall`, `schoolWallPost`, `schoolWallPlay`, `schoolWallSubmit`,
   `schoolWallWithdraw`). Toda chamada pede a sessão do crachá e o `x-sz-session` igual.
 - `server/school-wall-files.ts` (`readSchoolWallProject`): deriva os endereços do perfil, da geração,
-  do bloco e da revisão, lê o manifesto selado e as partes no servidor, recusa Python e Pro
-  (`SCHOOL_WALL_ONLY_JAVASCRIPT`) e confere a impressão. Nenhum endereço assinado vai ao navegador.
+  do bloco e da revisão, lê o manifesto selado e as partes no servidor e confere a impressão (desde
+  o D2, também Python e Pro). Nenhum endereço assinado vai ao navegador.
   O app Escola usa o mesmo leitor (`@sistemazero/member-shell/server/school-wall-files`).
 - `components/studio/school-wall-send.tsx`: o botão do bloco do Estúdio com vitrine quando o player
   traz `schoolWall` (`LessonPlayerContextValue`); confirma o rascunho antes (`withSavedDrafts`).
@@ -79,7 +134,8 @@ Kids liga quando a leitura da aula do crachá diz `tabletLessonDrafts: 'family_p
   desenho lido e conferido aqui (a página não recebe o perfil para conferir a chave). O modelo da
   professora (`pinta-model`) vai com o `downloadUrl` assinado pelo hash (achado do C2: sem ele o
   bloco do Pinta semeado pelo modelo não abria no tablet).
-- `POST .../gallery-delivery` responde 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF.
+- `POST .../gallery-delivery` respondia 403 `SCHOOL_GALLERY_DELIVERY_CLOSED` sem sair do BFF (até o
+  D3; agora vai à galeria da aula, ver acima).
 - `routes/studio-python-language.ts`: o principal virou injetável; `createSchoolPythonLanguageRoutes`
   (`/api/escola/python-language*` no Kids) atende só o contexto `lesson`, com a prova da página, e
   `validatePythonAnalysisDecision` confere o ator escolar completo. O `sessionFetch` desvia
@@ -423,14 +479,19 @@ dos apps (`/api/members/courses/saved`, `/api/members/courses/[slug]/saved`) sã
 (o Família já tem os dois). Teste:
 `tests/saved-courses-routes.test.ts`.
 
-## Entrada infantil fecha a sessão parental local (04/12/2026, conferência Família 1.7)
+## Corte da área dos pais do Kids, camada 3 (06/12/2026)
 
-`studyPrepare.POST` confere a sessão atual e, se for `kids.parent`, exige confirmação do logout
-antes de preparar o aparelho. A sessão regular do Família é outra família de refresh: fechá-la
-não encerra a parental antiga do Kids. Auth indisponível ou logout inconclusivo recusa a entrada;
-sessão infantil e autorização do aparelho são preservadas. O resultado `sessionEnded` permite ao
-Kids avisar as outras abas pela notificação existente. `studyEnter` ainda encerra uma sessão
-parental criada entre preparar e escolher o perfil. Prova BFF: `tests/kids-study-bff.test.ts`.
+O tipo de sessão adulta do Kids (`kids.parent`, portador `kids_parent`) saiu do Core, e com ele:
+- `studyPrepare.POST` não encerra mais sessão parental (responde `{ ok: true }`, sem `sessionEnded`);
+- `readParentSession`/`parentSessionOf` só portam a sessão regular do Família;
+- `kidsMayUseBff` só conhece a criança (o responsável não usa o BFF do Kids);
+- `requireUploadSession` perdeu a opção `parentCourseDownload`; `learningCourseDeliveryActor` não monta
+  mais o ator `parent_account`; no público `kids` a conta de compra (`routes/commerce.ts`) é sempre nula;
+- apagados: `routes/family-plans.ts` (troca e cancelamento de plano no Kids), `server/family-plans.ts`
+  (`readFamilyPlanOptions`) e `routes/guardian-signup.ts`. `shell.familyPlans` é só
+  `createFamilyPlanAccountReads`. As seções abaixo que descrevem esses arquivos são histórico.
+- Fica para a etapa 3b: o ator `parent_account` no Core e os ramos `x-auth-kids-context: parent` nos
+  serviços (members, arquipelago-api), que o Gateway não manda mais.
 
 ## O que subiu do Kids com a área dos pais (04/12/2026, proposta Família 1.6)
 
@@ -780,14 +841,11 @@ sob demanda (`molda-loader.ts`: three e a oficina só baixam com o bloco na tela
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 4, 6, 8.9, 9 e 11.3). Só a
 área dos pais do Kids: no app adulto as origens novas e as rotas respondem 404. Quem cota, trava e
 recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui só se repassa.
-- **Mini checkout (`routes/commerce.ts`):** origens `{kind: 'family-plan', offerRef, changeId?}`
-  (a oferta precisa ser do grupo, `familyPlanGroupOf`) e `{kind: 'extra-profile', slot}` (a oferta é
-  sempre `EXTRA_PROFILE_OFFER_SLUG` com o SKU do perfil extra). As duas entram ANTES do último ramo
-  do `originConfig` (que lê `origin.offerRef` de promoção) e marcam `planos: true`: sem alternador
-  (`offerRef` diferente no corpo = 404), sem `plans` e SEM a elegibilidade local (o "já tem" e o
-  grupo de planos são do funil). Lugar `pais-planos` (`COMMERCE_PLACES.kids.planos`), só dessas
-  origens (pedido em outra origem é ignorado). Com a origem no adulto, 404
-  antes até do `recover`. O `planChange` do funil e os erros novos (9.3) passam como vieram.
+- **Mini checkout (`routes/commerce.ts`):** ⚠️ desde a camada 3b do corte (07/12/2026) as origens
+  `family-plan` e `extra-profile` (e o lugar `pais-planos`) saíram do BFF: a tela Planos era só do
+  Kids. Continuam no contrato do core e no funil, mas o BFF as recusa com 404 antes até do
+  `recover`, como a `institution-enrollment` (`isSellableOrigin`). `lib/family-plans.ts` ficou só
+  com `readPlanChange` (o `planChange` que o funil ainda devolve) e `upstreamError`.
   `commerceActorOf(user, audience)` (exportado) monta a conta que o funil recebe.
 - **Painel (`commerce-panel.tsx`, `purchase-form.tsx`):** `PurchaseView.planChange?`
   (`FamilyPlanCheckoutChange`, lido por `readPlanChange` de `lib/family-plans.ts`). Com ele o
@@ -1084,11 +1142,12 @@ Canvas `pais-checkout` (assinatura) e `pais-checkout-curso` (curso). Tudo em
   compra usa `bodyClassName="p-0"` (prop nova do `Dialog` do ui) e 900px.
 - **BFF (`routes/commerce.ts`)**: origem nova `{kind:'offer', offerRef}` (só a principal do produto,
   lida em `/catalog/products/by-sku/:sku`, ou oferta `content.pageSellable`; catálogo fora = 503);
-  `place` ao lado da origem, conferido em `COMMERCE_PLACES` (`pais-inicio|pais-cursos|
-  pais-curso-fechado`; adulto sem o `pais-`; aula = `aula`) e repassado ao funil; `offerRef` no corpo
+  `place` ao lado da origem, conferido em `COMMERCE_PLACES` (`inicio|cursos|curso-fechado`; aula =
+  `aula`; os `pais-*` do Kids saíram na camada 3b) e repassado ao funil; `offerRef` no corpo
   troca de plano só para a irmã do alternador (`siblingOffers`, mesmo produto); `inspect` devolve
   `plans`; ação `quote` vai ao funil (o BFF nunca cota no catálogo). As promoções trazem `offer` e
-  `plans`, e o destaque padrão da Comunidade Kids usa a copy do Canvas e `/ilustra/criando.webp`.
+  `plans`. O destaque padrão da Comunidade usa o nome da oferta (a copy do Kids saiu com a área dos
+  pais).
 - Testes: `tests/commerce-purchase-form.test.tsx`, `tests/commerce-routes.test.ts` (seção Lote 5) e
   a fixture `tests/fixtures/commerce-card.fixture.tsx` (destaque, curso, Pix, Pronto).
 - **Revisão do Lote 5 (25/11/2026):**

@@ -4,13 +4,14 @@ import type { LessonDetailView } from '@/lib/types'
 /**
  * C3b (Sistema Zero Escola): o perfil que a família assumiu da escola guarda os rascunhos da aula
  * em casa no mesmo escritor canônico do tablet. Revisão do C3b: o envio do desenho do Pinta também
- * abriu em casa, do objeto canônico do rascunho da aula (`schoolOriginPintaDeliveryUrl`). A galeria
- * segue fechada: ela escolhe criações das ferramentas livres, que esse perfil ainda não guarda na
- * conta. O bloco mostra o texto no lugar do botão de enviar, em vez de prometer um envio que falharia.
+ * abriu em casa, do objeto canônico do rascunho da aula (`schoolOriginPintaDeliveryUrl`). D3: a
+ * galeria da aula também, escolhendo entre os trabalhos desta aula
+ * (`schoolOriginGalleryDeliveryUrl`), nunca as criações livres. Enquanto o perfil é preparado, nada
+ * da aula fica guardado: a galeria mostra este texto no lugar do envio.
  */
 export const SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE = {
   gallery:
-    'Com o perfil que veio da escola, a entrega pela galeria ainda não abre em casa. Fale com a equipe.',
+    'Este perfil ainda está sendo preparado. Volte daqui a pouco para escolher seus trabalhos desta aula.',
 } as const
 
 /**
@@ -26,21 +27,27 @@ export function schoolOriginPintaDeliveryUrl(lessonId: string, blockId: string) 
   return `/api/aulas/${encodeURIComponent(lessonId)}/entregas/pinta/${encodeURIComponent(blockId)}`
 }
 
+/** D3: o BFF da galeria da aula em casa do perfil assumido da escola (os trabalhos desta aula). */
+export function schoolOriginGalleryDeliveryUrl(lessonId: string, blockId: string) {
+  return `/api/aulas/${encodeURIComponent(lessonId)}/entregas/galeria/${encodeURIComponent(blockId)}`
+}
+
 /**
  * As opções do player em casa pela leitura da aula (quem decide é o servidor). `canonical`: o envio
- * do desenho vai ao BFF do objeto canônico e a galeria mostra o texto. `school_origin_preparing`: o
- * editor não abre (o texto do preparo) e a galeria também mostra o texto. Sem o campo, nada muda.
+ * do desenho e a galeria (com os trabalhos desta aula) vão aos BFFs do objeto canônico.
+ * `school_origin_preparing`: o editor não abre (o texto do preparo) e a galeria mostra o texto. Sem
+ * o campo, nada muda (o perfil criado pela família segue na galeria de sempre).
  */
 export function schoolOriginLessonPlayer(
   source: LessonDetailView['lessonDraftSource'],
 ): Pick<
   LessonPlayerContextValue,
-  'deliveryUnavailable' | 'pintaDeliveryUrl' | 'editorUnavailable'
+  'deliveryUnavailable' | 'pintaDeliveryUrl' | 'editorUnavailable' | 'lessonGallery'
 > {
   if (source === 'canonical')
     return {
-      deliveryUnavailable: SCHOOL_ORIGIN_DELIVERY_UNAVAILABLE,
       pintaDeliveryUrl: schoolOriginPintaDeliveryUrl,
+      lessonGallery: { url: schoolOriginGalleryDeliveryUrl },
     }
   if (source === 'school_origin_preparing')
     return {

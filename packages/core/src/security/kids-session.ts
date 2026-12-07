@@ -1,6 +1,9 @@
-/** Contexto assinado do Kids. Sessões sem esta claim continuam pertencendo aos outros produtos. */
+/**
+ * Contexto assinado do Kids. Sessões sem esta claim continuam pertencendo aos outros produtos.
+ * O responsável não tem mais sessão no Kids (corte da área dos pais, camada 3, 06/12/2026): a
+ * claim `kids.parent` antiga é ilegível aqui, e o Gateway recusa claim `kids` ilegível.
+ */
 export type KidsSessionClaim =
-  | { kind: 'parent'; sessionId: string; authenticatedAt: number }
   | { kind: 'student'; sessionId: string; deviceId: string; grantId: string }
   /**
    * E5 (Sistema Zero Escola): o aluno no tablet da escola, pelo crachá. Sem conta e sem `pfl`:
@@ -21,8 +24,8 @@ export type SchoolSessionClaim = Extract<KidsSessionClaim, { kind: 'school' }>
 /**
  * Cabeçalhos de IDENTIDADE que o Gateway injeta a partir da claim `kids` verificada.
  * São removidos da entrada (anti-spoof, como os `x-auth-user-*`) e só valem junto do
- * `x-internal-token`. `context` = `parent` | `student` | `school`; `authTime` (só do responsável)
- * = `authenticatedAt` em segundos, para o Auth exigir login recente sem receber o Bearer.
+ * `x-internal-token`. `context` = `student` | `school`. `authTime` era a hora do login do
+ * responsável no Kids: o Gateway não a injeta mais, mas continua removendo-a da entrada.
  * `institutionId` (só na sessão do crachá, E5) = a escola assinada na claim: o serviço das escolas
  * lê por ele, nunca pela URL.
  */
@@ -40,23 +43,6 @@ export function parseKidsSessionClaim(value: unknown): KidsSessionClaim | null {
   if (!value || typeof value !== 'object' || !('kind' in value) || !('sessionId' in value))
     return null
   if (!isId(value.sessionId)) return null
-  if (value.kind === 'parent') {
-    if (
-      'grantId' in value ||
-      'deviceId' in value ||
-      'institutionId' in value ||
-      'badgeId' in value ||
-      !('authenticatedAt' in value)
-    )
-      return null
-    if (
-      typeof value.authenticatedAt !== 'number' ||
-      !Number.isSafeInteger(value.authenticatedAt) ||
-      value.authenticatedAt <= 0
-    )
-      return null
-    return { kind: 'parent', sessionId: value.sessionId, authenticatedAt: value.authenticatedAt }
-  }
   if (
     value.kind === 'student' &&
     'deviceId' in value &&
@@ -101,7 +87,6 @@ export function sameKidsSession(
 ): boolean {
   if (!a || !b) return !a && !b
   if (a.sessionId !== b.sessionId || a.kind !== b.kind) return false
-  if (a.kind === 'parent' && b.kind === 'parent') return a.authenticatedAt === b.authenticatedAt
   if (a.kind === 'school' && b.kind === 'school')
     return (
       a.deviceId === b.deviceId && a.institutionId === b.institutionId && a.badgeId === b.badgeId

@@ -10,6 +10,8 @@
  */
 export const AULA = 'c3c3c3c3-c3c3-4c3c-8c3c-c3c3c3c3c3c3'
 export const BLOCO_PINTA = 'c4c4c4c4-c4c4-4c4c-8c4c-c4c4c4c4c4c4'
+/** D3: a galeria da aula, que escolhe entre os trabalhos desta aula (o desenho do bloco do Pinta). */
+export const BLOCO_GALERIA = 'c8c8c8c8-c8c8-4c8c-8c8c-c8c8c8c8c8c8'
 export const PERFIL = '22222222-cccc-4222-8222-222222222222'
 /** O slug do `course` que a página monta (o mesmo da releitura e do endereço da prova). */
 export const COURSE_SLUG = 'ensaio'
@@ -69,6 +71,13 @@ export const HOME_LESSON = {
       sortOrder: 1,
       blockRevision: 'p'.repeat(32),
       content: { kind: 'pinta', initialAsset: PINTA_INITIAL_ASSET, purpose: 'submission' },
+    },
+    {
+      id: BLOCO_GALERIA,
+      kind: 'pinta',
+      sortOrder: 2,
+      blockRevision: 'g'.repeat(32),
+      content: { kind: 'pinta', initialAsset: null, gallery: { minItems: 1, maxItems: 1 } },
     },
   ],
 }

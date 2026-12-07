@@ -99,7 +99,8 @@ const crianca = (id: string, conta = CONTA) => ({
 const responsavel = {
   'x-internal-token': TOKEN,
   'x-auth-user-id': CONTA,
-  'x-auth-kids-context': 'parent',
+  'x-auth-regular-session-id': '0d9a4d4e-8c1f-4c5e-9f6a-2b7c3d4e5f60',
+  'x-auth-session-auth-time': '1796300000',
   'x-auth-user-role': 'member',
   'x-auth-user-status': 'active',
 }
@@ -312,8 +313,12 @@ describe('as permissões de visita', () => {
     })
     expect((await chamar('GET', '/arquipelago/familia/permissoes', regular)).json).toEqual(escolha)
     expect(
-      (await chamar('GET', '/arquipelago/familia/permissoes', { ...regular, ...responsavel }))
-        .status,
+      (
+        await chamar('GET', '/arquipelago/familia/permissoes', {
+          ...regular,
+          'x-auth-kids-context': 'student',
+        })
+      ).status,
     ).toBe(403)
   })
 
@@ -326,7 +331,7 @@ describe('as permissões de visita', () => {
     expect(familia.permissoes.size).toBe(0)
   })
 
-  test('a criança não lê nem muda; sessão de suporte só lê', async () => {
+  test('a criança não lê nem muda; a sessão de suporte não entra pela sessão regular', async () => {
     expect((await chamar('GET', '/arquipelago/familia/permissoes', crianca(LIA))).status).toBe(403)
     expect(
       (await chamar('PUT', '/arquipelago/familia/permissoes', crianca(LIA), PERMISSOES_PADRAO))
@@ -336,7 +341,7 @@ describe('as permissões de visita', () => {
       ...responsavel,
       'x-auth-impersonator-id': '77777777-7777-4777-8777-777777777777',
     }
-    expect((await chamar('GET', '/arquipelago/familia/permissoes', suporte)).status).toBe(200)
+    expect((await chamar('GET', '/arquipelago/familia/permissoes', suporte)).status).toBe(403)
     expect(
       (await chamar('PUT', '/arquipelago/familia/permissoes', suporte, PERMISSOES_PADRAO)).status,
     ).toBe(403)

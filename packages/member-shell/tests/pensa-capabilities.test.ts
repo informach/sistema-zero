@@ -163,7 +163,7 @@ test('own team preview keeps full existing resources without creating a learner 
     ...PENSA_USER,
     role: 'staff',
     activeProfile: undefined,
-    kids: { kind: 'parent' as const, sessionId: pensaId(90), authenticatedAt: 1_700_000_000 },
+    kids: undefined,
   }
   const facts = (await members.pensaTeamCapabilities(actor, context.view.project.id)).body
   facts.code.level = null

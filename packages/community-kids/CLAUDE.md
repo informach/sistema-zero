@@ -11,12 +11,34 @@ parser do member-shell descarta o bloco e a aula fica sem o editor (CI 476267039
 BFF falso; o caso da página em `school-origin-lesson-player.test.tsx` confere o mesmo GET com as duas
 provas da sessão. Detalhes: `docs/implantacao/escola/README.md`, seção C5.
 
+## A galeria da aula no tablet e em casa (06/12/2026, lote D3)
+
+O tablet passa `lessonGallery` ao player: a galeria escolhe entre os trabalhos desta aula pelo BFF do
+crachá (o caminho de sempre da aula, que o documento desvia). Com o perfil da família no tablet,
+`deliveryUnavailable.gallery` diz que os trabalhos da aula não ficam guardados lá. Em casa,
+`schoolOriginLessonPlayer('canonical')` passa `lessonGallery.url = schoolOriginGalleryDeliveryUrl`
+(atalho `/api/aulas/[lessonId]/entregas/galeria/[blockId]`, `shell.routes.schoolOriginGalleryDelivery`);
+o texto da galeria fica só para `school_origin_preparing`. Provas: `school-lesson-gallery.test.tsx`,
+`school-lesson-player`, `school-origin-lesson-player`, `escola-aula-browser.mjs` (a galeria do tablet
+abre a lista desta aula) e `escola-casa-browser.mjs` (a entrega da galeria pelo BFF de casa).
+
+## Python e Pro no mural da escola (06/12/2026, lote D2)
+
+O K5 usa o player do member-shell (`SchoolWallPlayer`) com o `runtime`: o Python pede o ambiente a
+`/api/escola/mural/:postId/ambiente` e o Pro o artefato a `/pro` (atalhos do
+`shell.routes.schoolWallRuntime`/`schoolWallPro`), com a sessão do crachá como identidade da
+página. `schoolLessonSendsToWall` vale para Clássico, Python e Pro e recusa o bloco com a extensão em
+construção (o Multiplayer escondido); a frase de `SCHOOL_WALL_UNRELEASED_EXTENSION` é a do core.
+Provas: `school-mural`, `school-wall-lesson`, `school-lesson-player` e os passos novos de
+`tests/escola-mural-browser.mjs`. Detalhes: README da Escola, seção D2.
+
 ## O mural da escola no tablet (06/12/2026, lote C4)
 
 Revisão final: o K3 diz "Os colegas da escola só veem o jogo depois que você mandar para o mural da
 escola e a professora aprovar." só quando a aula tem um jogo que vai ao mural
 (`lib/school-wall-lesson.ts`, `schoolLessonSendsToWall`, a régua do botão do bloco do Estúdio: vitrine
-ligada, blocos ou JavaScript, perfil da escola). Prova: `school-activity` e `school-wall-lesson`.
+ligada, perfil da escola; desde o D2 também Python e Pro). Prova: `school-activity` e
+`school-wall-lesson`.
 
 K5 (`components/escola/school-mural-view.tsx`): Todos, Minha turma e Meus, jogar (o projeto do BFF,
 pela régua do host) e tirar o envio. Revisão do C4: "Ver mais" com o cursor (a página vazia com
@@ -46,7 +68,7 @@ admissão) não monta nuvem e mostra o recado do preparo no lugar do editor. Tes
 ## Python, Pinta e o que segue fechado no tablet (05/12/2026, lote C2b)
 
 `school-lesson-player.tsx`: o envio do desenho do Pinta abriu (sem `deliveryUnavailable.pinta`); a
-galeria segue com o texto; `publicationUnavailable` e `enableStudioShare={false}` tiram o mural do
+galeria seguia com o texto (abriu no D3); `publicationUnavailable` e `enableStudioShare={false}` tiram o mural do
 Estúdio. Atalhos novos: `/api/escola/python-language`, `/[id]` e `/[id]/start`
 (`shell.routes.schoolPythonLanguage*`). A prova de navegador `escola-aula-browser.mjs` tem o passo da
 aula com Python (o ambiente pronto pelo BFF do crachá); o fixture responde na página a aula, o
@@ -71,20 +93,13 @@ empacota com `--outdir` (o Estúdio importa CSS; `--outfile` recusava).
 
 ## A fonte Escola na Conta dos pais (Sistema Zero Escola, lote F, 05/12/2026)
 
-> ⚠️ **Junção com a staging remota (05/12/2026):** a área dos pais saiu do Kids (proposta Família
-> #32), e com ela `/pais/conta`, `conta-planos.test.tsx` e `conta-escola-browser.mjs`. A fonte
-> Escola por perfil e as frases da escola em "Se algo mudar" ainda NÃO foram levadas à Conta do
-> Família; `server/child-school-seats.ts` e `lib/child-school-seat.ts` ficam para esse porte. O texto
-> abaixo é o histórico do que existia no Kids.
-
-`/pais/conta` (ainda no Kids): "De onde vem o acesso de cada filho" ganha a fonte Escola POR PERFIL
-(`ChildAccess.school`, lida por `server/child-school-seats.ts` no campo `school` de
-`GET /members/parents/children/:id/controls`, a concessão efetiva do perfil na fonte
-`institution_contract`). Leitura que falha não vira "sem escola": `schoolSeatFromControls`
-(`lib/child-school-seat.ts`, puro) dá `undefined` para a leitura que falhou, o campo torto e a vaga
-que o Members não conseguiu ler (`seatUnavailable`). "Se algo mudar" ganha as frases da
-escola (`schoolChanges`). Testes: `conta-planos.test.tsx`, `child-school-seat.test.ts` e
-`conta-escola-browser.mjs`.
+> **Lote D1 (06/12/2026):** a fonte Escola por perfil e as frases da escola em "Se algo mudar" foram
+> para Conta › Compras do Família (`familia/src/components/familia/school/children-school-access.tsx`,
+> `familia/src/lib/children-school-access-reader.ts` e `familia/src/lib/child-school-seat.ts`). Como a área
+> dos pais saiu do Kids (proposta Família #32) e `/pais/conta` só leva ao Família, o código morto do
+> Kids saiu: `server/child-school-seats.ts`, `lib/child-school-seat.ts` e `child-school-seat.test.ts`.
+> Nada do Kids lê mais a vaga da escola pelas chaves dos pais. Detalhes: seção D1 de
+> `docs/implantacao/escola/README.md`.
 
 ## O tablet da escola e Atividades (Sistema Zero Escola, lote K, 05/12/2026)
 
@@ -139,10 +154,11 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
   (`parentAreaHref`, encerra a sessão da criança antes) e a Ajuda para entrar usam
   `familiaHref(...)`. A sessão parental antiga que cai na área da criança (`(app)/layout.tsx`) e
   `/perfis?manage=1` vão a `/minha-familia` do Família.
-- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`), o `StudentAreaButton` (mesmo
-  sem uso), os cheques defensivos de `kind === 'parent'` (hub e Arquipélago) e o
-  `PARENT_ACCESS_GUIDE_VERSION` da telemetria. O tipo de sessão `parent` sai na **fase 2**
-  (member-shell, auth, gateway).
+- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`) e o `StudentAreaButton` (mesmo
+  sem uso). Na camada 3 da fase 2 (06/12/2026) saíram o tipo de sessão `parent` (member-shell, auth,
+  gateway), os cheques `kind === 'parent'` (layout, `/perfis`, hub e Arquipélago), o guia dos pais
+  da telemetria (`PARENT_ACCESS_GUIDE_VERSION`, audiência `parent`) e o `api/study/forget`, que no
+  Kids sempre recusava (esquecer o aparelho é do Família).
 - Testes: `tests/familia-redirects.test.tsx` e o `e2e/login.spec.ts` (com `COMMUNITY_URL` no
   `playwright.config.ts`).
 
@@ -252,10 +268,10 @@ ainda não está liberado para você…". Testes em `tests/study-entry.test.tsx`
   confirmada, `StudentEntry` chama `notifySessionChange` para avisar as outras abas do Kids.
   Sessão infantil e autorização do aparelho são preservadas. Isso não remove o fluxo parental
   que continua necessário às páginas restantes abaixo.
-- ⚠️ **Adiado de propósito** ("os caminhos substituídos saem depois do aceite"): a sessão
-  `kids.parent`, o `/login/responsavel`, o `isParentArea` do proxy, o `parentOnly`/`parentLearning`
-  do `kids-bff-policy` e o aceite do convite de responsável continuam aqui até Conta/Planos (Etapa 2)
-  e cursos para pais, certificados e dúvidas (Aprender, 1.8/Etapa 3) chegarem ao Família.
+- **Camada 3 do corte (06/12/2026):** a sessão `kids.parent` saiu (Core, Gateway, Auth, member-shell).
+  O layout, `/perfis`, o hub e as ferramentas do Arquipélago não testam mais o responsável; o
+  `StudentEntry` não lê `sessionEnded`. Ficam o `/login/responsavel` e as páginas `/pais/*`, que só
+  encaminham ao Família.
 
 ## Marca do Sistema Zero Kids (03/12/2026)
 
@@ -1704,6 +1720,12 @@ criar", "Em três passos a criança já começa a criar", "Pronto! Na hora de en
 e o balão da bolinha "Quando <nome> quiser entrar…" (antes "estudar", que brigava com o "criar" do mesmo
 diálogo). O tutorial `plataforma-trocar-de-perfil` do "Como fazer" e o print dele acompanham a pergunta
 nova.
+
+> ⚠️ **Histórico (camadas 3 e 3b do corte, 06–07/12/2026):** o guia dos pais saiu do Kids. A
+> apresentação que o guia da criança usa mora em `components/kids/guide-ui.tsx` (era
+> `parent-guide.tsx`), sem `onSkip` e sem `GuideTargetItem`; a telemetria
+> (`lib/onboarding-telemetry.ts`) aceita só as ações e os passos da criança. O texto abaixo
+> descreve o guia antigo.
 
 **⭐ Tutorial guiado dos PAIS (08/2026):** os primeiros passos confundiam (com ZERO perfis a grade
 renderizava VAZIA e o "+" só existe atrás da senha). O guia **segue o ESTADO real**, não um roteiro:

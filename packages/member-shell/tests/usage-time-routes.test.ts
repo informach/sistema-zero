@@ -12,7 +12,7 @@ const SESSION = {
   getSession: async () => ({
     id: '11111111-1111-4111-8111-111111111111',
     status: 'active',
-    kids: { kind: 'parent', sessionId: SID },
+    regularSessionId: SID,
   }),
 }
 const ANA = '11111111-1111-4111-8111-111111111111'

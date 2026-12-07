@@ -231,9 +231,9 @@ function LessonCard({
       ) : null}
       {lesson.tabletCompletion ? null : (
         <p className="escola-sm escola-sub">
-          Esta aula pede o que o tablet da escola ainda não faz (a entrega pela galeria, o
-          certificado, um material para baixar ou uma ação na plataforma). No tablet o aluno faz as
-          outras partes; a conclusão fica para casa, no perfil da família.
+          Esta aula pede o que o tablet da escola ainda não faz (o certificado, um material para
+          baixar, uma ação na plataforma ou uma galeria sem trabalhos desta aula para escolher). No
+          tablet o aluno faz as outras partes; a conclusão fica para casa, no perfil da família.
         </p>
       )}
       <div className="escola-actions">

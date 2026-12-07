@@ -57,6 +57,25 @@ function server(options: { withService?: boolean; fail?: Error } = {}) {
                 })
                 return { submittedAt: 'x' }
               },
+              prepareGallery: async (target: unknown, input: unknown) => {
+                calls.push({ op: 'gallery-prepare', target, input })
+                if (options.fail) throw options.fail
+                return { completed: true, result: { submittedAt: 'x' } } as never
+              },
+              commitGallery: async (
+                target: unknown,
+                input: unknown,
+                verified: unknown,
+                extra: { copyGeneration: string },
+              ) => {
+                calls.push({
+                  op: 'gallery-commit',
+                  target,
+                  input,
+                  extra: { verified, copyGeneration: extra.copyGeneration },
+                })
+                return { submittedAt: 'x' }
+              },
             },
           }),
     }),
@@ -72,7 +91,9 @@ const lessonId = randomUUID(),
   blockId = randomUUID(),
   input = { requestId: randomUUID(), revision: 'a'.repeat(32), sourceRevision: 3 },
   path = (op: string) =>
-    `http://members/members/internal/school-origin/lesson-deliveries/pinta/${lessonId}/${blockId}/${op}`
+    op.startsWith('gallery-')
+      ? `http://members/members/internal/school-origin/lesson-deliveries/gallery/${lessonId}/${blockId}/${op.slice('gallery-'.length)}`
+      : `http://members/members/internal/school-origin/lesson-deliveries/pinta/${lessonId}/${blockId}/${op}`
 function post(op: string, body: unknown, headers: Record<string, string> = {}) {
   return new Request(path(op), {
     method: 'POST',
@@ -173,5 +194,66 @@ describe('revisão do C3b: a entrega do Pinta em casa do perfil da escola pelo t
     expect(await response.json()).toMatchObject({
       error: { code: 'SCHOOL_ORIGIN_LESSON_DELIVERIES_UNAVAILABLE' },
     })
+  })
+})
+
+describe('D3: a galeria da aula em casa do perfil da escola pelo transporte privado', () => {
+  const itemId = randomUUID()
+  const galleryInput = {
+    requestId: randomUUID(),
+    revision: 'b'.repeat(32),
+    items: [{ itemId, revision: 4 }],
+  }
+  const verified = [{ itemId, revision: 4, contentFingerprint: `v2:${'d'.repeat(64)}` }]
+
+  test('preparar e confirmar chegam ao serviço; só a sessão do perfil', async () => {
+    const { app, calls } = server()
+    const who = actor(),
+      copyGeneration = randomUUID()
+    expect(
+      (await app.handle(post('gallery-prepare', { actor: who, input: galleryInput }))).status,
+    ).toBe(200)
+    expect(
+      (
+        await app.handle(
+          post('gallery-commit', { actor: who, input: galleryInput, copyGeneration, verified }),
+        )
+      ).status,
+    ).toBe(200)
+    const target = { actor: who, lessonId, blockId }
+    expect(calls).toEqual([
+      { op: 'gallery-prepare', target, input: galleryInput },
+      { op: 'gallery-commit', target, input: galleryInput, extra: { verified, copyGeneration } },
+    ])
+    const badge = {
+      kind: 'school_student',
+      school: {
+        purpose: 'school_learning_scope_v1',
+        profileId: randomUUID(),
+        sessionId: randomUUID(),
+        institutionId: randomUUID(),
+      },
+      sessionExpiresAt: '2026-12-05T13:10:00.000Z',
+    }
+    const refused = server()
+    expect(
+      (await refused.app.handle(post('gallery-prepare', { actor: badge, input: galleryInput })))
+        .status,
+    ).toBe(400)
+    expect(refused.calls).toEqual([])
+  })
+
+  test('as recusas tipadas do serviço (perfil da família, sem admissão) voltam com o código', async () => {
+    for (const [fail, status, code] of [
+      [new SchoolOriginCreationSourceRequiredError(), 409, 'CREATION_PROFILE_NOT_SCHOOL_ORIGIN'],
+      [new SchoolOriginProfileNotAdmittedError(), 409, 'CREATION_PROFILE_NOT_ADMITTED'],
+    ] as const) {
+      const { app } = server({ fail })
+      const response = await app.handle(
+        post('gallery-prepare', { actor: actor(), input: galleryInput }),
+      )
+      expect(response.status).toBe(status)
+      expect(await response.json()).toMatchObject({ error: { code } })
+    }
   })
 })

@@ -215,7 +215,7 @@ test('HTTP denies siblings, foreign account, impersonation and inactive staff, r
       }),
     )
   expect((await own()).status).toBe(200)
-  expect((await own({ 'x-auth-kids-context': 'parent' })).status).toBe(200)
+  expect((await own({ 'x-auth-kids-context': 'parent' })).status).toBe(403)
   expect((await own({ 'x-auth-impersonator-id': SIBLING })).status).toBe(403)
   expect((await own({ 'x-auth-impersonation-mode': 'write' })).status).toBe(403)
 })

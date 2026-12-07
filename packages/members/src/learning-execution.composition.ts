@@ -19,7 +19,6 @@ import { SchoolLessonAuthorization } from './application/school-access/school-le
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { LearningEventDeliveryLifecycleSource } from './domain/ports/learning-event-delivery-lifecycle.port'
 import type { LearningRepository } from './domain/ports/learning-repository.port'
-import type { OwnParentSessionAuthority } from './domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
 import type { SchoolLessonAssignmentSource } from './domain/ports/school-lesson-assignment.port'
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
@@ -62,7 +61,6 @@ export function createLearningExecution(input: {
   decisions: Pick<AccessDecisionService, 'decide'>
   journey: Pick<KidsJourneyQueryService, 'courseState'>
   preview: StaffLearningPreviewAuthority
-  parent: OwnParentSessionAuthority
   regular: OwnRegularSessionAuthority
   runtimePolicy?: StudioRuntimePolicy
   sections: LearnerSectionProgressionService
@@ -84,7 +82,7 @@ export function createLearningExecution(input: {
     // Revisão do C3b: em casa, o perfil assumido da escola só recebe o escritor canônico já admitido.
     schoolOriginAdmission: new DrizzleSchoolOriginAdmissionReader(db, clock),
     authorization: new LearningLessonAuthorization({
-      own: new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock }),
+      own: new LearningOwnIdentityService({ regular: input.regular, clock }),
       courses: input.courses,
       legacy: input.legacyAccess,
       recorded: input.recorded,

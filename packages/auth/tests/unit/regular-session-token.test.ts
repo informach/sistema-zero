@@ -63,9 +63,10 @@ test('verificador rejeita SID malformado e SID regular misturado com outros cont
     {
       sid: randomUUID(),
       kids: {
-        kind: 'parent',
+        kind: 'student',
         sessionId: randomUUID(),
-        authenticatedAt: Math.floor(Date.now() / 1000),
+        deviceId: randomUUID(),
+        grantId: randomUUID(),
       },
     },
     {

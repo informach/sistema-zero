@@ -357,8 +357,9 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
     members (desafio, fim do acesso, lembretes de curso, renovação, relatório dos pais, bolsas),
     referrals (presente), institutions (cortesia), funnel (boas-vindas, troca de plano) e helpdesk
     (resposta do portal).
-- **Variável no Railway (pendente):** `STUDIO_AI_CALLBACK_ORIGINS` do members precisa incluir a
-  origem do Família (`COMMUNITY_URL`), senão a conexão do OpenRouter na Conta do Família é recusada.
+- **Variável no Railway:** `STUDIO_AI_CALLBACK_ORIGINS` do members na staging passou a incluir a
+  origem do Família (`COMMUNITY_URL`), além da do Kids (06/12/2026, sem deploy: vale no próximo).
+  Falta a de produção.
 - **Revisão independente da venda das oficinas:** grave e médios corrigidos em `767cf701`.
   Pendentes:
   - devolução da turma exclusiva dentro dos 7 dias;
@@ -396,9 +397,32 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
     - o aviso de fim da cortesia do institutions (o serviço sai na staging local da Escola);
     - o link da página de resgate do presente no funil (página, não e-mail);
     - a copy dos e-mails, que ainda fala em "Área dos pais".
-- **Falta (camada 3):** retirar o tipo `parent` do Core (`kids-session`, carrier `kids_parent`),
-  os ramos dos serviços (members, arquipelago-api, institutions, hub, payments, referrals),
-  member-shell (`parent-session`, `kids-bff-policy`, `proxy`, rotas `family-plans` e
-  `guardian-signup`), Gateway (`kids-access-policy`, `header-rules`) e Auth (`validateSession`,
-  `newParentKidsSession`). São uns 110 arquivos; ficam para depois da publicação da staging local da
-  Escola, para não conflitar com ela.
+- **Camada 3 (06/12/2026, depois da publicação da Escola):** o tipo `parent` saiu do Core
+  (`KidsSessionClaim` = `student | school`; portador só `regular`), do Gateway (ramo `parent` da
+  política, `kidsAuthTime`; a claim antiga dá 401), do Auth (`newParentKidsSession`,
+  `PARENT_SESSION_MAX_AGE_MS`, o ramo `parent` do `validateSession` e do predicado do portador; o
+  suporte nos consentimentos recusa qualquer `x-auth-kids-*`), do member-shell (BFF, sessão do
+  responsável, preparo do aparelho, download para pais; apagados `routes/family-plans.ts`,
+  `server/family-plans.ts` e `routes/guardian-signup.ts`) e do app Kids.
+- **Camada 3b (07/12/2026), o código que o Gateway não alcançava mais:**
+  - **Core:** sem o ator `parent_account` (`LearningCourseDeliveryActor` = perfil ou conta regular)
+    e sem o `sessionKind 'parent'` da leitura própria. As origens `own_parent_*` ficam só para ler
+    as linhas antigas de `subject_domain_origins`.
+  - **members:** sem `parentSessionId`, o ator `own_parent` das criações de aula,
+    `OwnParentLessonCreationOrigin`, `OwnParentLearningContext` e o `sessionKind 'parent'`. O header
+    `x-auth-kids-context: parent` é recusado como contexto desconhecido. A porta
+    `OwnParentSessionAuthority` fica: o Auth a responde com a sessão regular do responsável.
+  - **arquipelago-api:** o responsável só pela sessão regular. Efeito: o suporte não lê mais as
+    permissões e o tempo da família (o portador regular recusa suporte).
+  - **member-shell:**
+    - o BFF de comércio recusa `family-plan`/`extra-profile` (404, como `institution-enrollment`);
+    - os lugares `pais-*`, os endereços `/pais/*` e a copy do Kids saíram;
+    - `lib/family-plans.ts` ficou só com o que o checkout ainda lê;
+    - o OpenRouter, sem caminho, usa os do Família.
+
+    As rotas de aparelho (`studyGrants`/`studyForget`) já eram só do Família, e o Kids não as monta.
+  - **Kids:** a telemetria do onboarding aceita só as ações e os passos da criança. O
+    `parent-guide.tsx` virou `guide-ui.tsx`, sem `onSkip` nem `GuideTargetItem`.
+  - **Fica (contrato e histórico):** as origens `family-plan`/`extra-profile` no core e no funil, e
+    os lugares `pais-*` na leitura da Origem das vendas do Admin. Ficam também os testes de hub,
+    institutions, helpdesk e Auth que mandam `parent` para conferir a recusa.

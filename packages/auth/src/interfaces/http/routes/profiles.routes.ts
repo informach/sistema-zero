@@ -113,8 +113,8 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
     return actor.id
   }
 
-  // Sessão do RESPONSÁVEL (a adulta do Kids ou a regular própria do adulto, o portador único
-  // de `resolveGatewayGuardianSession`): a autenticação tem até 15 min? Na sessão regular a
+  // Sessão do RESPONSÁVEL (a regular própria do adulto, o portador único de
+  // `resolveGatewayGuardianSession`): a autenticação tem até 15 min? A
   // hora vem de `x-auth-session-auth-time`; ausente ou ilegível vale como login antigo e a
   // pessoa confirma a identidade em `POST /auth/session/step-up`. `undefined` só onde não há
   // responsável declarado: sessão de perfil (a criança edita o próprio perfil), suporte,
@@ -123,8 +123,13 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
   // das ações de aparelho.
   const parentAuthRecent = (headers: Record<string, string | undefined>) =>
     resolveGatewayGuardianAuthRecent(headers)
+  // Qualquer header `x-auth-kids-*` vale como contexto Kids (também o `parent` antigo, que o Core
+  // não lê mais): a seleção e a saída de perfil antigas falham fechadas.
   const kidsContext = (headers: Record<string, string | undefined>) =>
-    resolveGatewayKidsContext(headers)?.kind ?? null
+    resolveGatewayKidsContext(headers)?.kind ??
+    (Object.keys(headers).some((key) => key.toLowerCase().startsWith('x-auth-kids-'))
+      ? 'unknown'
+      : null)
   // Sessão de SUPORTE: o gateway injeta o ATOR (claim `act.sub`) em `x-auth-impersonator-id`.
   // A equipe pode desligar a fala da criança, nunca ligar (consentimento é dos pais); o id
   // do ator real assina a mudança na trilha do consentimento. `null` = os responsáveis.

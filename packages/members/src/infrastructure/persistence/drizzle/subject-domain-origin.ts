@@ -11,7 +11,6 @@ import {
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
-import { OwnParentLearningContext } from '../../../domain/learning/own-parent-learning-context'
 import { GuardianSubjectContext } from '../../../domain/parent-controls/guardian-subject-context'
 import {
   INSTITUTIONAL_ADMISSION_DOMAINS,
@@ -42,14 +41,12 @@ type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type SubjectDomainAuthority =
   | LearningCreationContext
   | GuardianSubjectContext
-  | OwnParentLearningContext
   | InstitutionalFamilyAdmissionContext
 function scope(context: SubjectDomainAuthority, domain: SubjectDomain) {
   if (
     !(
       context instanceof LearningCreationContext ||
       context instanceof GuardianSubjectContext ||
-      context instanceof OwnParentLearningContext ||
       context instanceof InstitutionalFamilyAdmissionContext
     )
   )
@@ -65,10 +62,7 @@ function scope(context: SubjectDomainAuthority, domain: SubjectDomain) {
   if (
     (source === 'school_learning_scope_v1' &&
       !['learning', 'curriculum', 'gamification', 'creations', 'persona'].includes(domain)) ||
-    (source === 'guardian_subject_context_v1' && domain !== 'parent_controls') ||
-    (source === 'own_parent_lesson_creation_v1' && domain !== 'creations') ||
-    (source === 'own_parent_learning_v1' &&
-      !['curriculum', 'learning', 'certificates', 'gamification'].includes(domain))
+    (source === 'guardian_subject_context_v1' && domain !== 'parent_controls')
   )
     throw new SubjectDomainOriginIntegrityError()
   return {

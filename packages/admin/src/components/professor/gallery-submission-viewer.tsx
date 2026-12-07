@@ -2,10 +2,13 @@
 
 import type { GallerySubmission } from '@sistemazero/core/learning'
 import {
+  type GalleryPintaCopy,
   type GallerySnapshotTicket,
+  readGalleryPintaCopy,
   readGallerySnapshot,
 } from '@sistemazero/member-shell/lib/gallery-snapshot'
-import { assetFromJson, assetToJson, type PintaAsset } from '@sistemazero/pinta/assets'
+import { assetToJson } from '@sistemazero/pinta/assets'
+import { workshopAssetBundleToJson } from '@sistemazero/pinta/assets/lesson'
 import type { PintaHandle } from '@sistemazero/pinta/lesson'
 import type { EditableStudioProject, StudioHandle } from '@sistemazero/studio'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
@@ -17,8 +20,12 @@ import { StudioReviewSource } from '@/components/studio/studio-review-source'
 import type { StudioMasteryReviewScope } from '@/components/studio/use-studio-mastery-review-runtime'
 import { apiGet } from '@/lib/api'
 
+/**
+ * D3 (revisão): a cópia do Pinta é o desenho de sempre (o arquivo do desenho) ou, na galeria da aula
+ * da escola, o documento completo da aula (formato 8), aberto pelo mesmo codec da entrega da aula.
+ */
 type Loaded =
-  | { key: string; tool: 'pinta'; value: PintaAsset }
+  | { key: string; tool: 'pinta'; value: GalleryPintaCopy }
   | { key: string; tool: 'studio'; value: EditableStudioProject }
 type GallerySubmissionViewerProps = {
   snapshot: GallerySubmission
@@ -82,8 +89,7 @@ function GallerySubmissionContent({
         if (controller.signal.aborted) return
         const raw = await readGallerySnapshot(ticket, controller.signal)
         if (snapshot.tool === 'pinta') {
-          const value = assetFromJson(JSON.stringify(raw)).asset
-          if (!value) throw new Error('Este desenho não pôde ser aberto.')
+          const value = await readGalleryPintaCopy(raw)
           if (!controller.signal.aborted) setLoaded({ key: ticketPath, tool: 'pinta', value })
         } else {
           const value = await prepareEditableStudioProject(raw)
@@ -106,15 +112,30 @@ function GallerySubmissionContent({
     })()
     return () => controller.abort()
   }, [ticketPath, snapshot.tool, attempt])
-  function download() {
+  async function download() {
     if (!current) return
-    const json =
-      current.tool === 'pinta' ? assetToJson(current.value) : JSON.stringify(current.value, null, 2)
+    let json: string, name: string
+    if (current.tool === 'studio') {
+      json = JSON.stringify(current.value, null, 2)
+      name = current.value.name
+    } else if (current.value.format === 'asset') {
+      json = assetToJson(current.value.asset)
+      name = current.value.asset.name
+    } else {
+      // O documento da aula baixa como o arquivo da galeria do Pinta (o desenho e as peças dele).
+      const file = await workshopAssetBundleToJson(current.value.root, current.value.assets)
+      if (!file.ok) {
+        setError({ key: ticketPath, message: 'Não consegui conferir todas as peças do desenho.' })
+        return
+      }
+      json = file.json
+      name = current.value.root.name
+    }
     const blob = new Blob([json], { type: 'application/json' }),
       url = URL.createObjectURL(blob)
     const anchor = document.createElement('a')
     anchor.href = url
-    anchor.download = `${current.value.name.replace(/[^\p{L}\p{N}._-]+/gu, '-').slice(0, 60) || 'trabalho'}.${current.tool === 'pinta' ? 'pinta' : 'szproject'}.json`
+    anchor.download = `${name.replace(/[^\p{L}\p{N}._-]+/gu, '-').slice(0, 60) || 'trabalho'}.${current.tool === 'pinta' ? 'pinta' : 'szproject'}.json`
     document.body.appendChild(anchor)
     anchor.click()
     anchor.remove()
@@ -138,7 +159,7 @@ function GallerySubmissionContent({
             {item.name}
           </Button>
         ))}
-        <Button type="button" variant="outline" disabled={!current} onClick={download}>
+        <Button type="button" variant="outline" disabled={!current} onClick={() => void download()}>
           Baixar trabalho aberto
         </Button>
       </div>
@@ -152,12 +173,21 @@ function GallerySubmissionContent({
       ) : !current ? (
         <p role="status">Abrindo a cópia recebida…</p>
       ) : current.tool === 'pinta' ? (
-        <PintaEmbed
-          key={`${selected}:${snapshot.requestId}`}
-          initialAsset={current.value}
-          handleRef={pinta}
-          className="h-[32rem]"
-        />
+        current.value.format === 'lesson' ? (
+          <PintaEmbed
+            key={`${selected}:${snapshot.requestId}`}
+            initialDocument={current.value.json}
+            handleRef={pinta}
+            className="h-[32rem]"
+          />
+        ) : (
+          <PintaEmbed
+            key={`${selected}:${snapshot.requestId}`}
+            initialAsset={current.value.asset}
+            handleRef={pinta}
+            className="h-[32rem]"
+          />
+        )
       ) : (
         <>
           <StudioEmbed

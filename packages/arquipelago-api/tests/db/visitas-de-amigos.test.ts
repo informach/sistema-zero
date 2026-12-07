@@ -107,7 +107,8 @@ const comoPais = (conta: string, extras: Record<string, string> = {}) => ({
   'x-auth-user-id': conta,
   'x-auth-user-role': 'member',
   'x-auth-user-status': 'active',
-  'x-auth-kids-context': 'parent',
+  'x-auth-regular-session-id': '0d9a4d4e-8c1f-4c5e-9f6a-2b7c3d4e5f60',
+  'x-auth-session-auth-time': '1796300000',
   ...extras,
 })
 const comoCrianca = (conta: string, crianca: string) => ({

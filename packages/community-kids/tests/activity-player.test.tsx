@@ -364,7 +364,7 @@ describe('BFFs do player', () => {
   const parent = {
     id: '22222222-aaaa-4222-8222-222222222222',
     status: 'active',
-    kids: { kind: 'parent', sessionId: '33333333-aaaa-4333-8333-333333333333', authenticatedAt: 1 },
+    regularSessionId: '33333333-aaaa-4333-8333-333333333333',
   }
   const params = <T,>(value: T) => ({ params: Promise.resolve(value) })
   const memoryStorage = () => {
@@ -588,7 +588,7 @@ describe('BFFs do player', () => {
       (
         await routes.options.GET(
           new Request(`http://kids.test/api/parents/duplas/opcoes?profileIds=${a}`, {
-            headers: { 'x-sz-session': parent.kids.sessionId, 'x-sz-viewer': parent.id },
+            headers: { 'x-sz-session': parent.regularSessionId, 'x-sz-viewer': parent.id },
           }),
         )
       ).status,
@@ -597,7 +597,7 @@ describe('BFFs do player', () => {
       (
         await routes.options.GET(
           new Request(`http://kids.test/api/parents/duplas/opcoes?profileIds=${a},${b}`, {
-            headers: { 'x-sz-session': parent.kids.sessionId, 'x-sz-viewer': parent.id },
+            headers: { 'x-sz-session': parent.regularSessionId, 'x-sz-viewer': parent.id },
           }),
         )
       ).status,
