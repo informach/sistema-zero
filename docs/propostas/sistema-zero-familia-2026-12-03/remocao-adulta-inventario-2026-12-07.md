@@ -73,8 +73,12 @@ aberto); a criação de projeto do Pensa adulto confere o namespace depois da tr
 reserva de uso da IA adulta confere o namespace depois da trava da conta e de uso da IA; o
 construtor do Estúdio já estava cercado (`assertCreationSubjectOpen`), e o Estúdio selado e o Pinta
 passam pelo armazenamento novo e pela virada. Faltam: avatar/quarto/Morada (a conferir se o adulto
-tem), `teacher-thread.repository` (escritor antigo, desligado fora do modo `legacy`) e, no Hub, a
-publicação sem autoridade, `showcase-delivery` e `studio-event`.
+tem), `teacher-thread.repository` (escritor antigo, desligado fora do modo `legacy`) e, no Hub,
+`showcase-delivery` e `studio-event`.
+
+**Lote 3 (Hub):** a publicação do Estúdio sem autoridade de aula, com o público adulto declarado e
+autor igual à conta, toma a trava do sujeito adulto (a mesma da purga) e recusa depois do recibo
+(`assertLearningSubjectOpen`).
 
 Risco comum: a requisição espera a trava da purga e grava depois do recibo; a repetição devolve o
 recibo antigo e o dado que voltou não aparece.
