@@ -108,6 +108,15 @@ if __name__ == "__main__":
     old.__name__ = "misleading"
     import main as other
     other.score = 2
+    import builtins
+    original_open = builtins.open
+    def changed_open(*args, **kwargs):
+        raise RuntimeError("Imports must use the loader API")
+    builtins.open = changed_open
+    try:
+        import fresh as via_loader
+    finally:
+        builtins.open = original_open
 def wrong(a, b):
     return a - b
 `,
@@ -121,6 +130,7 @@ def somar(a, b):
     return a + b
 `,
   ],
+  ['src/fresh.py', 'score = 11\n'],
   ['src/unused.py', 'raise RuntimeError("Observation must never import this file")\n'],
 ])
 const files = await Promise.all(
@@ -173,6 +183,7 @@ const targets = [
   { path: ['score'], value: 10 },
   { path: ['other', 'score'], module: witness('main'), value: 2 },
   { path: ['imports'], value: 2 },
+  { path: ['via_loader', 'score'], module: witness('fresh', 'src/fresh.py'), value: 11 },
 ]
 const valueProbes = targets.map((target) =>
   readStudioPythonMissionProbe({
