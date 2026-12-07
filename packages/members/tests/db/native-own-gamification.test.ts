@@ -17,6 +17,7 @@ import {
   assignDailyMissions,
   CLUBE_ACCESS_REF,
   MISSIONS_BY_SLUG,
+  missionSourceTypes,
 } from '../../src/domain/gamification/missions'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
@@ -380,7 +381,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           (item) => !item.requiresAccess && item.target === 1,
         )
       if (!mission) throw new Error('Missão universal esperada.')
-      await mark(s, mission.goalType)
+      await mark(s, missionSourceTypes(mission.goalType)[0])
       const result = await Promise.all([
         repo().claimMission(s.context(), true, mission.slug),
         repo().claimMission(s.context(), true, mission.slug),
@@ -412,7 +413,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           (item) => !item.requiresAccess && item.target === 1,
         )
       if (!mission) throw new Error('Missão universal esperada.')
-      await mark(s, mission.goalType)
+      await mark(s, missionSourceTypes(mission.goalType)[0])
       await database.connection
         .sql`create function members.reject_g3_reward() returns trigger language plpgsql as $$ begin if new.source_type='mission_reward' then raise exception 'g3_reward_fault'; end if; return new; end $$`
       await database.connection

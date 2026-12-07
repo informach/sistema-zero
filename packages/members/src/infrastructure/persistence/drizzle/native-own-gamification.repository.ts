@@ -45,6 +45,7 @@ import {
 } from './gamification.repository'
 import { readKidsJourneySnapshot } from './kids-journey.repository'
 import { learnerBandSnapshots } from './learner-band.schema'
+import { awardLearningEvents } from './learning-award'
 import { readQualifiedLearningCourseProgress } from './learning-course-progress.reader'
 import {
   type LearningStorageSqlBudget,
@@ -63,8 +64,25 @@ import { withPrivateLearningStorage } from './private-learning-storage'
 import { courses } from './schema'
 import { requireSubjectDomainOriginOn } from './subject-domain-origin'
 import { DrizzleToolAccessRepository } from './tool-access.repository'
+import { trackCompletionReconcile } from './track-rewards.reader'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/** A faixa do retrato e a última celebração (G2): o que decide se há faixa nova. */
+function readBandCelebration(db: Pick<Database, 'select'>, profileId: string) {
+  return db
+    .select({
+      band: learnerBandSnapshots.band,
+      source: learnerBandSnapshots.source,
+      celebrated: learnerBandSnapshots.celebratedBand,
+      celebratedBand: learnerBandSnapshots.celebratedBand,
+      celebratedSource: learnerBandSnapshots.celebratedSource,
+      celebratedAt: learnerBandSnapshots.celebratedAt,
+    })
+    .from(learnerBandSnapshots)
+    .where(eq(learnerBandSnapshots.profileId, profileId))
+    .limit(1)
+}
 
 /** Mesmos ledgers, regras e Jornada. O contexto factual protege cada operação, sem conta substituta. */
 export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamificationStore {
@@ -238,27 +256,27 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
   ): Promise<{ view: BandCelebrationView | null; coinsGranted: number }> {
     if (context.identity.kind !== 'learner_profile') return { view: null, coinsGranted: 0 }
     const owner = learningSubjectCoordinates(context.identity)
-    const read = (db: Pick<Database, 'select'>) =>
-      db
-        .select({
-          band: learnerBandSnapshots.band,
-          source: learnerBandSnapshots.source,
-          celebrated: learnerBandSnapshots.celebratedBand,
-          celebratedBand: learnerBandSnapshots.celebratedBand,
-          celebratedSource: learnerBandSnapshots.celebratedSource,
-          celebratedAt: learnerBandSnapshots.celebratedAt,
-        })
-        .from(learnerBandSnapshots)
-        .where(eq(learnerBandSnapshots.profileId, owner.userId))
-        .limit(1)
     context.assertCurrent()
-    const [current] = await read(this.db)
+    const [current] = await readBandCelebration(this.db, owner.userId)
     if (!current) return { view: null, coinsGranted: 0 }
     if (bandCelebrationDecision(current).kind === 'none')
       return { view: bandCelebrationView(current), coinsGranted: 0 }
+    // A celebração é enriquecimento do `/me` e idempotente (o retrato travado e o ledger): se a
+    // escrita falhar (lock ocupado, janela curta), a leitura segue com a celebração anterior e a
+    // próxima leitura tenta de novo. A identidade vencida continua derrubando o `/me` depois.
+    return this.recordCelebration(context, owner).catch(() => ({
+      view: bandCelebrationView(current),
+      coinsGranted: 0,
+    }))
+  }
+
+  private recordCelebration(
+    context: LearningCreationContext,
+    owner: ReturnType<typeof learningSubjectCoordinates>,
+  ): Promise<{ view: BandCelebrationView | null; coinsGranted: number }> {
     return this.run(context, true, async (tx, budget) => {
       await budget()
-      const [locked] = await read(tx).for('update')
+      const [locked] = await readBandCelebration(tx, owner.userId).for('update')
       if (!locked) return { view: null, coinsGranted: 0 }
       const decision = bandCelebrationDecision(locked)
       if (decision.kind === 'none') return { view: bandCelebrationView(locked), coinsGranted: 0 }
@@ -286,13 +304,21 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
               budget,
             )
           : 0
+      // A trilha que já estava completa e passa a contar na faixa nova (a trilha desafio feita
+      // inteira antes do aniversário vira a oficial) é premiada agora; o ledger deduplica.
+      const reconcile = await trackCompletionReconcile(tx, {
+        userId: owner.userId,
+        audience: 'kids',
+        beforeSql: budget,
+      })
+      const award = await awardLearningEvents(tx, context.identity, reconcile, at, budget)
       return {
         view: bandCelebrationView({
           celebratedBand: decision.band,
           celebratedSource: decision.source,
           celebratedAt: at,
         }),
-        coinsGranted,
+        coinsGranted: coinsGranted + (award?.coinsAwarded ?? 0),
       }
     })
   }

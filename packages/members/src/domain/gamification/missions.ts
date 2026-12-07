@@ -1,4 +1,4 @@
-import type { XpSourceType } from '../ports/gamification-repository.port'
+import type { AwardXpSourceType } from '../ports/gamification-repository.port'
 import type { BadgeSlug } from './badges'
 
 /**
@@ -86,7 +86,7 @@ export const LIVE_ACCESS_REF = 'oficina-ao-vivo'
  * Os tipos do ledger que contam para cada objetivo de missão. Quase sempre o próprio objetivo; o
  * item de trilha conta o curso concluído e a atividade concluída.
  */
-export function missionSourceTypes(goalType: MissionGoalType): XpSourceType[] {
+export function missionSourceTypes(goalType: MissionGoalType): AwardXpSourceType[] {
   return goalType === 'track_item' ? ['course_complete', 'activity_complete'] : [goalType]
 }
 

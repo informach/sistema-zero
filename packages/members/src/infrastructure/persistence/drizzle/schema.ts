@@ -1742,6 +1742,9 @@ export const xpSourceTypeEnum = members.enum('xp_source_type', [
   'activity_complete',
   'track_complete',
   'challenge_bonus',
+  // O complemento do desafio (G2): o que o item feito como desafio rende DEPOIS da conclusão (o baú
+  // da última unidade, um quiz ou projeto aprovado depois) conta de novo. sourceId = a fonte.
+  'challenge_extra',
 ])
 
 // Origem de um evento de moeda Zappy (carteira, fatia 06/2026). Faucets (ganho)
@@ -1776,6 +1779,7 @@ export const coinSourceTypeEnum = members.enum('coin_source_type', [
   'activity_complete',
   'track_complete',
   'challenge_bonus',
+  'challenge_extra',
   'band_gift',
 ])
 

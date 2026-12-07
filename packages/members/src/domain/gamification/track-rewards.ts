@@ -149,3 +149,32 @@ export function trackMissionOpportunities(input: {
     tracks: visible.filter((track) => !track.items.every((item) => input.isDone(item))).length,
   }
 }
+
+/**
+ * As trilhas completas agora (a da faixa, as anteriores e as livres), para conciliar o que ficou
+ * completo sem uma conclusão nova (a trilha desafio feita inteira que vira a oficial no aniversário).
+ * O ledger deduplica a trilha já premiada.
+ */
+export function completedTrackEvents(input: {
+  band: AgeBand | null
+  tracks: readonly RewardTrack[]
+  isDone: (item: TrackItemRef) => boolean
+}): AwardXpEventInput[] {
+  const sections = learnerTrackSections(input.band, input.tracks)
+  const byId = new Map(input.tracks.map((track) => [track.id, track]))
+  return [...new Set([...sections.official, ...sections.review, ...sections.free])].flatMap(
+    (id): AwardXpEventInput[] => {
+      const track = byId.get(id)
+      return track && track.items.length > 0 && track.items.every((item) => input.isDone(item))
+        ? [
+            {
+              sourceType: 'track_complete',
+              sourceId: track.id,
+              amount: TRACK_REWARDS.TRACK_COMPLETE.xp,
+              coins: TRACK_REWARDS.TRACK_COMPLETE.coins,
+            },
+          ]
+        : []
+    },
+  )
+}

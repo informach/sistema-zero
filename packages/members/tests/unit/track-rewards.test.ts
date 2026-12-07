@@ -4,6 +4,7 @@ import { trackBadgeSlugs, wentBeyondBadgeSlugs } from '../../src/domain/gamifica
 import { MISSIONS_BY_SLUG, missionSourceTypes } from '../../src/domain/gamification/missions'
 import {
   activityCompletionEvents,
+  completedTrackEvents,
   completedTrackItems,
   type RewardTrack,
   type TrackItemRef,
@@ -191,5 +192,20 @@ describe('missões e medalhas das trilhas', () => {
     expect(trackBadgeSlugs(3)).toEqual(['track-complete', 'track-complete-3'])
     expect(wentBeyondBadgeSlugs(1)).toEqual(['went-beyond'])
     expect(wentBeyondBadgeSlugs(10)).toEqual(['went-beyond', 'went-beyond-3', 'went-beyond-10'])
+  })
+})
+
+describe('conciliação das trilhas completas', () => {
+  test('as completas que contam na faixa de agora, nunca a à frente', () => {
+    const done = (ids: string[]) => (item: TrackItemRef) => ids.includes(item.id)
+    // No Construtor, a trilha dele (d, e) completa conta; a do Inventor (a) está à frente.
+    expect(
+      completedTrackEvents({ band: 'construtor', tracks, isDone: done(['a', 'b', 'd', 'e']) }).map(
+        (e) => e.sourceId,
+      ),
+    ).toEqual(['con', 'exp', 'livre'])
+    expect(completedTrackEvents({ band: 'explorador', tracks, isDone: done(['d', 'e']) })).toEqual(
+      [],
+    )
   })
 })

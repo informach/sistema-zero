@@ -1,5 +1,5 @@
 {
-  "id": "0f06d364-b875-4461-80bb-bceae1dbf749",
+  "id": "6705f06f-6b31-478d-8f8e-324f009f1ccf",
   "prevId": "83b9b0b2-813e-4acb-bef3-e0fa731edb5a",
   "version": "7",
   "dialect": "postgresql",
@@ -36519,6 +36519,7 @@
         "activity_complete",
         "track_complete",
         "challenge_bonus",
+        "challenge_extra",
         "band_gift"
       ]
     },
@@ -36689,7 +36690,8 @@
         "objective_extra",
         "activity_complete",
         "track_complete",
-        "challenge_bonus"
+        "challenge_bonus",
+        "challenge_extra"
       ]
     }
   },

@@ -64,7 +64,6 @@ import {
   weeklyPeriodKey,
 } from '../../../domain/gamification/missions'
 import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock-revision'
-import { completedTrackItems } from '../../../domain/gamification/track-rewards'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import {
   type AwardInput,
@@ -135,7 +134,18 @@ const COIN_TYPE_FOR_XP: Partial<Record<XpSourceType, CoinSourceTypeValue>> = {
   activity_complete: 'activity_complete',
   track_complete: 'track_complete',
   challenge_bonus: 'challenge_bonus',
+  challenge_extra: 'challenge_extra',
 }
+
+/** O que pode disparar prêmios de trilha: a conclusão de um item e o conteúdo pago de um curso. */
+const TRACK_FOLLOW_UP_TRIGGERS: ReadonlySet<string> = new Set([
+  'course_complete',
+  'activity_complete',
+  'lesson_complete',
+  'quiz_passed',
+  'studio_passed',
+  'unit_complete',
+])
 
 type AwardTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -231,20 +241,21 @@ export class DrizzleGamificationRepository implements GamificationRepository {
 
   /**
    * Shared SQL primitive. Both entrances hold their own authenticated ownership locks first.
-   * Trilhas por faixa (G2): quando o award conclui um curso ou uma atividade, os prêmios de trilha
-   * (trilha completa e item feito como desafio) entram na MESMA transação, num segundo award com o
-   * mesmo dono e o mesmo instante. Eles não disparam outro: nenhum conclui item de trilha.
+   * Trilhas por faixa (G2): quando o award conclui um curso ou uma atividade, ou paga conteúdo de um
+   * curso já feito como desafio, os prêmios de trilha (trilha completa, desafio e o complemento do
+   * desafio) entram na MESMA transação, num segundo award com o mesmo dono e o mesmo instante. Eles
+   * não disparam outro: nenhum conclui item nem é conteúdo de curso.
    */
   private awardLockedOperation(input: AwardInput, beforeSql: () => Promise<void> = async () => {}) {
     const once = this.awardOnceOperation(input, beforeSql)
     return async (tx: AwardTransaction): Promise<AwardResult> => {
       const first = await once(tx)
-      const completed = completedTrackItems(first.newEvents)
-      if (completed.length === 0) return first
+      if (!first.newEvents.some((event) => TRACK_FOLLOW_UP_TRIGGERS.has(event.sourceType)))
+        return first
       const followUps = await trackRewardFollowUps(tx, {
         userId: input.userId,
         audience: input.audience,
-        completed,
+        newEvents: first.newEvents,
         beforeSql,
       })
       if (followUps.length === 0) return first

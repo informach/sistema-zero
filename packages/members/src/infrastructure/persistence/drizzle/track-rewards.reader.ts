@@ -1,7 +1,10 @@
 import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
+import { learnerTrackSections } from '@sistemazero/core/band-tracks'
 import { eq, sql } from 'drizzle-orm'
 import { courseServesSession } from '../../../domain/course/course-distribution'
 import {
+  completedTrackEvents,
+  completedTrackItems,
   type ItemYield,
   type RewardTrack,
   type TrackItemRef,
@@ -32,42 +35,117 @@ const COURSE_CONTENT_SOURCES = sql`
   or (x.source_type = 'unit_complete' and x.source_id::text in (
       select m.id::text from members.modules m where m.course_id = c.id))`
 
+/** Os prêmios de conteúdo de um curso (o que entra no "rendeu" do item feito como desafio). */
+const CONTENT_SOURCE_TYPES = new Set([
+  'lesson_complete',
+  'quiz_passed',
+  'studio_passed',
+  'unit_complete',
+])
+
 /**
- * Trilhas por faixa (G2): os prêmios de trilha que seguem a conclusão de cursos e atividades, lidos
- * na MESMA transação do award (o curso ou a atividade concluídos agora já estão no ledger e nas
- * tentativas). A faixa é a do retrato guardado (a mesma do ranking); o adulto é Realizador. As
- * trilhas e os itens são os que a tela mostra (`DrizzleLearnerTrackReader` + a régua da sessão do
- * app); a regra fica no domínio (`trackRewardEvents`).
+ * Trilhas por faixa (G2): os prêmios de trilha que seguem um award, lidos na MESMA transação (o que
+ * acabou de entrar já está no ledger e nas tentativas). A faixa é a do retrato guardado (a mesma do
+ * ranking); o adulto é Realizador. As trilhas e os itens são os que a tela mostra
+ * (`DrizzleLearnerTrackReader` + a régua da sessão do app); a regra fica no domínio.
+ * - A conclusão de um curso ou de uma atividade: trilha completa e item feito como desafio.
+ * - O conteúdo pago depois que o curso foi feito como desafio (o baú da última unidade, um quiz):
+ *   conta de novo (`challenge_extra`, um por fonte).
  */
 export async function trackRewardFollowUps(
   tx: Tx,
   input: {
     userId: string
     audience: 'kids' | 'adult'
-    completed: readonly TrackItemRef[]
+    newEvents: readonly { sourceType: string; sourceId: string; amount: number }[]
     beforeSql: () => Promise<void>
   },
 ): Promise<AwardXpEventInput[]> {
-  if (input.completed.length === 0) return []
+  const content = input.newEvents.filter((event) => CONTENT_SOURCE_TYPES.has(event.sourceType))
+  const extras = content.length > 0 ? await challengeExtras(tx, input, content) : []
+  const completed = completedTrackItems(input.newEvents)
+  if (completed.length === 0) return extras
   const { band, tracks } = await rewardTracks(tx, input)
   const touched = tracks.filter((track) =>
     track.items.some((entry) =>
-      input.completed.some((item) => item.kind === entry.kind && item.id === entry.id),
+      completed.some((item) => item.kind === entry.kind && item.id === entry.id),
     ),
   )
-  if (touched.length === 0) return []
+  if (touched.length === 0) return extras
   const isDone = await doneItems(tx, input, touched)
   const yields = new Map<string, ItemYield>()
-  for (const item of input.completed) {
+  for (const item of completed) {
     await input.beforeSql()
     yields.set(`${item.kind}:${item.id}`, await yieldOf(tx, input, item))
   }
-  return trackRewardEvents({
-    band,
-    tracks,
-    completed: input.completed,
-    isDone,
-    yieldOf: (item) => yields.get(`${item.kind}:${item.id}`) ?? { xp: 0, coins: 0 },
+  return [
+    ...extras,
+    ...trackRewardEvents({
+      band,
+      tracks,
+      completed,
+      isDone,
+      yieldOf: (item) => yields.get(`${item.kind}:${item.id}`) ?? { xp: 0, coins: 0 },
+    }),
+  ]
+}
+
+/**
+ * Trilhas por faixa (G2): as trilhas que já estão completas e ainda não foram premiadas (a trilha
+ * desafio feita inteira que vira a oficial no aniversário, por exemplo). Chamado quando a faixa sobe.
+ */
+export async function trackCompletionReconcile(
+  tx: Tx,
+  input: { userId: string; audience: 'kids' | 'adult'; beforeSql: () => Promise<void> },
+): Promise<AwardXpEventInput[]> {
+  const { band, tracks } = await rewardTracks(tx, input)
+  return completedTrackEvents({ band, tracks, isDone: await doneItems(tx, input, tracks) })
+}
+
+// Tipo (não interface): `db.execute<T>` exige um registro com índice.
+type ExtraRow = { source_type: string; source_id: string; amount: number; coins: number | string }
+
+/** O conteúdo novo dos cursos já feitos como desafio, com as moedas que ele rendeu agora. */
+async function challengeExtras(
+  tx: Tx,
+  input: { userId: string; audience: 'kids' | 'adult'; beforeSql: () => Promise<void> },
+  content: readonly { sourceType: string; sourceId: string; amount: number }[],
+): Promise<AwardXpEventInput[]> {
+  const values = sql.join(
+    content.map((e) => sql`(${e.sourceType}::text, ${e.sourceId}::uuid, ${e.amount}::int)`),
+    sql`, `,
+  )
+  await input.beforeSql()
+  const rows = await tx.execute<ExtraRow>(sql`
+    with ev(source_type, source_id, amount) as (values ${values}),
+    of_course as (
+      select ev.*, coalesce(l.course_id, bl.course_id, m.course_id) as course_id from ev
+      left join members.lessons l on ev.source_type = 'lesson_complete' and l.id = ev.source_id
+      left join members.lesson_blocks b
+        on ev.source_type in ('quiz_passed', 'studio_passed') and b.id = ev.source_id
+      left join members.lessons bl on bl.id = b.lesson_id
+      left join members.modules m on ev.source_type = 'unit_complete' and m.id = ev.source_id)
+    select c.source_type, c.source_id::text as source_id, c.amount,
+      coalesce((select sum(ce.amount) from members.coin_events ce
+        where ce.user_id = ${input.userId}::uuid and ce.audience = ${input.audience}
+          and ce.source_type::text = c.source_type and ce.source_id = c.source_id::text), 0) as coins
+    from of_course c
+    where c.course_id is not null and exists (
+      select 1 from members.xp_events x
+      where x.user_id = ${input.userId}::uuid and x.audience = ${input.audience}
+        and x.source_type = 'challenge_bonus' and x.source_id = c.course_id)`)
+  return [...rows].flatMap((row): AwardXpEventInput[] => {
+    const coins = Number(row.coins)
+    return row.amount > 0 || coins > 0
+      ? [
+          {
+            sourceType: 'challenge_extra',
+            sourceId: row.source_id,
+            amount: Math.max(0, row.amount),
+            coins: Math.max(0, coins),
+          },
+        ]
+      : []
   })
 }
 
@@ -83,14 +161,24 @@ export async function trackMissionOpportunitiesOn(
   return trackMissionOpportunities({ band, tracks, isDone: await doneItems(db, input, tracks) })
 }
 
-/** A faixa guardada e as trilhas publicadas do público, só com os itens que a sessão do app abre. */
+/**
+ * A faixa guardada e as trilhas que contam: as publicadas do público e as trilhas seguintes das da
+ * faixa (de onde vêm os desafios; a do Visionário é uma trilha do Realizador), lidas como a tela as
+ * lê. Só os itens que a sessão do app abre; o curso para pais fica de fora (não rende XP, nem faz a
+ * trilha completa nem a segura).
+ */
 async function rewardTracks(
   tx: Tx,
   input: { userId: string; audience: 'kids' | 'adult'; beforeSql: () => Promise<void> },
 ): Promise<{ band: AgeBand | null; tracks: RewardTrack[] }> {
   const band = await bandOf(tx, input)
+  const reader = new DrizzleLearnerTrackReader(tx)
   await input.beforeSql()
-  const published = await new DrizzleLearnerTrackReader(tx).published(input.audience)
+  const published = await reader.published(input.audience)
+  const known = new Set(published.map((track) => track.id))
+  const nextIds = learnerTrackSections(band, published).challengeFrom.filter((id) => !known.has(id))
+  await input.beforeSql()
+  const next = await reader.byIds(nextIds, input.audience)
   const session = {
     app: input.audience === 'kids' ? ('kids' as const) : ('familia' as const),
     subjectKind:
@@ -99,13 +187,16 @@ async function rewardTracks(
   }
   return {
     band,
-    tracks: published.map((track) => ({
+    tracks: [...published, ...next].map((track) => ({
       id: track.id,
       ageBand: track.ageBand,
       nextTrackId: track.nextTrackId,
       items: track.items
         .filter(
-          (item) => item.distribution === null || courseServesSession(item.distribution, session),
+          (item) =>
+            item.distribution === null ||
+            (item.distribution.learner !== 'parents' &&
+              courseServesSession(item.distribution, session)),
         )
         .map((item) => ({ kind: item.kind, id: item.id, challenge: item.challenge })),
     })),

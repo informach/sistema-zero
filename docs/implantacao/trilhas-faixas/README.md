@@ -40,7 +40,7 @@ fast-forward, sem push.
 | T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | feito |
 | T9 | Arquipélago sem a Jornada | feito |
 | G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | feito |
-| G2 | Recompensas, missões, medalhas, troféus, Tema do mês | |
+| G2 | Recompensas, missões, medalhas, troféus, Tema do mês | feito (falta a arte dos 2 troféus) |
 | U1-U4 | Telas do Kids, do Família, da Escola e do Admin | |
 | C1-C7 | Cena Viva | |
 | F | Limpeza, revisão completa, CI e integração | |
@@ -282,3 +282,48 @@ fast-forward, sem push.
     Postgres 16 descartável: 13 de 13).
   - Fica para medir com o volume real: a posição no perfil público soma o XP do mês da faixa a cada
     visita (o índice da 0296 cobre a soma).
+
+### G2a · Recompensas das trilhas e presente da faixa nova (07/12)
+- Migration `0297_track_rewards`: as fontes novas nos enums do ledger (`activity_complete`,
+  `track_complete`, `challenge_bonus`, `challenge_extra`; `band_gift` só nas moedas) e a celebração
+  da faixa no retrato (`celebrated_at`, `celebrated_source`).
+- Atividade da biblioteca concluída: 10 XP e 5 moedas, uma vez por atividade, na mesma transação da
+  conclusão (`awardCompletion`). A biblioteca continua sem premiar nenhuma outra ação.
+- O award detecta, na mesma transação, os prêmios de trilha (`track-rewards.reader.ts`, regra em
+  `domain/gamification/track-rewards.ts`, com a mesma régua da tela):
+  - trilha completa (100 XP e 60 moedas): a da faixa, as anteriores e as livres; a da faixa à frente
+    não. O curso para pais não rende XP e por isso não conta nem segura a trilha;
+  - item feito como desafio (o item marcado na trilha seguinte que a pessoa vê; a do Visionário é
+    uma trilha do Realizador): `challenge_bonus` com o que o item rendeu até a conclusão, e
+    `challenge_extra` para o conteúdo pago depois (o baú da última unidade, um quiz), um por fonte.
+  - As moedas desses prêmios entram no teto diário (a proposta: o teto continua; só os marcos de
+    sequência e o presente da faixa ficam fora).
+- Faixa nova (`/gamification/me`): quando a faixa do retrato passa da última celebrada, grava a
+  celebração; pelo aniversário dá 100 moedas (sem XP, fora do teto); pela turma, sem presente. Na
+  mesma escrita, as trilhas que já estavam completas e passam a contar (a trilha desafio feita
+  inteira antes do aniversário) são premiadas. O `/me` devolve `bandCelebration`; a tela celebra uma
+  vez. A escrita é enriquecimento: se falhar, o `/me` segue e a próxima leitura tenta de novo.
+- Decisão para a virada em produção: trilhas completas antes da implantação (o histórico) não são
+  premiadas sozinhas; se quiserem premiar, é um script único de conciliação antes da virada.
+- Limite conhecido: o pai que muda a data de nascimento para uma idade maior gera o presente (no
+  máximo uma vez por faixa).
+
+### G2b · Missões, medalhas e Tema do mês (07/12)
+- Missões novas: "Faça um item de uma trilha" (dia, 10 XP e 10 moedas; conta o curso e a atividade
+  concluídos), "Experimente um desafio" (semana, 40 e 45) e "Complete uma trilha" (mês, 150 e 100).
+  Somem de quem não tem como cumpri-las, como as de aula (as oportunidades das trilhas).
+- A criação livre das missões depende só do Estúdio Completo (saiu a trava pela ferramenta da faixa).
+- Medalhas: Trilha completa, Três trilhas, Foi além, Foi além 3 e Foi além 10 (Kids, Família e
+  admin). Os selos de cada trilha saem do ledger (`track_complete`) nas telas (U1).
+- "Desafio do mês" virou "Tema do mês" nas telas (Kids, Família, admin e o Compartilhar do Estúdio);
+  as medalhas viraram Criador do tema e Criador de temas. Endereços e código seguem com "desafio".
+- Pendente de arte: o Troféu da trilha e o Troféu Foi além precisam de modelo 3D próprio no catálogo
+  Morada (o teste dos troféus exige um modelo distinto por troféu). As medalhas já existem; o troféu
+  entra quando o modelo chegar, com a entrada em `TROPHY_FOR_BADGE`.
+- A escola: a aula feita no tablet já rende XP, moedas e conquistas ao perfil da escola desde o lote
+  C2 (os gravadores nativos), e por isso também os prêmios de trilha. As atividades da biblioteca não
+  abrem na sessão do crachá. Mostrar a gamificação no tablet é tela (U3).
+- Revisão do G2a corrigida: complemento do desafio (baú depois do curso), desafio do Visionário pela
+  trilha do Realizador, curso para pais fora da trilha completa, conciliação na faixa nova e o `/me`
+  que não cai pela celebração. Testes de banco: `tests/db/track-rewards.test.ts` (10 casos).
+

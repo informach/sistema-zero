@@ -14,6 +14,7 @@ import {
   gamificationProfiles,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { trackCompletionReconcile } from '../../src/infrastructure/persistence/drizzle/track-rewards.reader'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -49,6 +50,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     desafio: course(),
     comum: course(),
     revisao: course(),
+    visionario: course(),
+    alem: course(),
+    adulto: course(),
+    pais: course(),
   }
   const t = {
     explorador: randomUUID(),
@@ -56,12 +61,20 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     livre: randomUUID(),
     inventor: randomUUID(),
     faisca: randomUUID(),
+    visionario: randomUUID(),
+    realizador: randomUUID(),
+    adulto: randomUUID(),
   }
 
-  async function insertCourse(db: DbConnection, item: Course) {
+  async function insertCourse(
+    db: DbConnection,
+    item: Course,
+    audience: 'kids' | 'adult' = 'kids',
+    learner: 'child' | 'parents' = 'child',
+  ) {
     await db.sql`
-      insert into members.courses (id, slug, title, audience, status, created_at, updated_at)
-      values (${item.id}, ${`c-${item.id}`}, 'Curso', 'kids', 'published', now(), now())`
+      insert into members.courses (id, slug, title, audience, learner, status, created_at, updated_at)
+      values (${item.id}, ${`c-${item.id}`}, 'Curso', ${audience}, ${learner}, 'published', now(), now())`
     await db.sql`
       insert into members.modules (id, course_id, title, created_at, updated_at)
       values (${item.moduleId}, ${item.id}, 'Mundo', now(), now())`
@@ -80,10 +93,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     items: readonly (readonly [Course, boolean])[],
     next: string | null = null,
   ) {
+    const audience = band === 'realizador' ? 'adult' : 'kids'
     await db.sql`
       insert into members.editorial_tracks
         (id, name, objective, audience, age_band, next_track_id, status, created_by_user_id)
-      values (${id}, ${`Trilha ${band ?? 'livre'}`}, 'Uma trilha para provar os prêmios.', 'kids',
+      values (${id}, ${`Trilha ${band ?? 'livre'}`}, 'Uma trilha para provar os prêmios.', ${audience},
         ${band}, ${next}, 'published', ${randomUUID()})`
     for (const [position, [item, challenge]] of items.entries())
       await db.sql`
@@ -95,7 +109,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     database = await openAccessRightsDatabase()
     connection = database.connection
     repo = new DrizzleGamificationRepository(connection.db)
-    for (const item of Object.values(c)) await insertCourse(connection, item)
+    const { adulto, pais, ...kidsCourses } = c
+    for (const item of Object.values(kidsCourses)) await insertCourse(connection, item)
+    await insertCourse(connection, adulto, 'adult')
+    // O curso para pais é do Kids (a régua do banco), e o adulto o abre.
+    await insertCourse(connection, pais, 'kids', 'parents')
     // A trilha seguinte primeiro (a chave da trilha seguinte).
     await insertTrack(connection, t.construtor, 'construtor', [
       [c.desafio, true],
@@ -114,6 +132,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     await insertTrack(connection, t.livre, null, [[c.um, false]])
     await insertTrack(connection, t.inventor, 'inventor', [[c.um, false]])
     await insertTrack(connection, t.faisca, 'faisca', [[c.revisao, false]])
+    // O desafio do Visionário vem da trilha seguinte do Realizador (uma trilha de adulto).
+    await insertTrack(connection, t.realizador, 'realizador', [[c.alem, true]])
+    await insertTrack(connection, t.visionario, 'visionario', [[c.visionario, false]], t.realizador)
+    // A trilha do adulto com um curso para pais: ele não rende XP e não segura a trilha.
+    await insertTrack(connection, t.adulto, 'realizador', [
+      [c.adulto, false],
+      [c.pais, false],
+    ])
   }, 180_000)
 
   afterAll(async () => {
@@ -121,11 +147,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
   })
 
   /** Uma criança do Explorador (o retrato guardado). */
-  async function explorer() {
+  async function explorer(band: AgeBand = 'explorador') {
     const kid = { userId: randomUUID(), accountId: randomUUID() }
     await connection.sql`
       insert into members.learner_band_snapshots (profile_id, band, source, celebrated_band, computed_on, updated_at)
-      values (${kid.userId}, 'explorador', 'age', 'explorador', ${TODAY}, ${NOW.toISOString()})`
+      values (${kid.userId}, ${band}, 'age', ${band}, ${TODAY}, ${NOW.toISOString()})`
     return kid
   }
 
@@ -136,11 +162,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     { sourceType: 'course_complete', sourceId: item.id, amount: 0 },
   ]
 
-  const award = (kid: { userId: string; accountId: string }, events: AwardXpEventInput[]) =>
+  const award = (
+    kid: { userId: string; accountId: string },
+    events: AwardXpEventInput[],
+    audience: 'kids' | 'adult' = 'kids',
+  ) =>
     repo.award({
       userId: kid.userId,
       accountId: kid.accountId,
-      audience: 'kids',
+      audience,
       events,
       today: TODAY,
       now: NOW,
@@ -157,7 +187,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
         })
         .from(xpEvents)
         .where(eq(xpEvents.userId, userId))
-    ).filter((row) => ['track_complete', 'challenge_bonus'].includes(row.sourceType))
+    ).filter((row) =>
+      ['track_complete', 'challenge_bonus', 'challenge_extra'].includes(row.sourceType),
+    )
 
   test('trilha completa: a livre e a da faixa quando o último item termina; a da faixa à frente, não', async () => {
     const kid = await explorer()
@@ -223,6 +255,64 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     await award(kid, finish(c.comum))
     expect(await ledger(kid.userId)).toEqual([
       { sourceType: 'track_complete', sourceId: t.construtor, amount: 100 },
+    ])
+  })
+
+  test('o baú aberto depois do curso feito como desafio também conta de novo, uma vez', async () => {
+    const kid = await explorer()
+    await award(kid, finish(c.desafio))
+    const chest: AwardXpEventInput[] = [
+      { sourceType: 'unit_complete', sourceId: c.desafio.moduleId, amount: 25, coins: 15 },
+    ]
+    const opened = await award(kid, chest)
+    expect(opened.newEvents.filter((e) => e.sourceType === 'challenge_extra')).toEqual([
+      { sourceType: 'challenge_extra', sourceId: c.desafio.moduleId, amount: 25 },
+    ])
+    expect(opened.xpAwarded).toBe(50)
+    expect(opened.coinsAwarded).toBe(30)
+    expect((await award(kid, chest)).newEvents).toEqual([])
+    // O baú de um curso que não foi desafio não tem complemento.
+    await award(kid, finish(c.um))
+    const plain = await award(kid, [
+      { sourceType: 'unit_complete', sourceId: c.um.moduleId, amount: 25, coins: 15 },
+    ])
+    expect(plain.newEvents.map((e) => e.sourceType)).toEqual(['unit_complete'])
+  })
+
+  test('o desafio do Visionário vem da trilha seguinte do Realizador', async () => {
+    const kid = await explorer('visionario')
+    const done = await award(kid, finish(c.alem))
+    expect(done.newEvents.filter((e) => e.sourceType === 'challenge_bonus')).toEqual([
+      { sourceType: 'challenge_bonus', sourceId: c.alem.id, amount: 35 },
+    ])
+  })
+
+  test('o curso para pais não segura a trilha do adulto', async () => {
+    const adult = { userId: randomUUID(), accountId: '' }
+    adult.accountId = adult.userId
+    const done = await award(adult, finish(c.adulto), 'adult')
+    expect(done.newEvents.filter((e) => e.sourceType === 'track_complete')).toEqual([
+      { sourceType: 'track_complete', sourceId: t.adulto, amount: 100 },
+    ])
+  })
+
+  test('a faixa sobe: a trilha desafio já feita inteira vira a oficial e é premiada', async () => {
+    const kid = await explorer()
+    await award(kid, finish(c.desafio))
+    await award(kid, finish(c.comum))
+    expect((await ledger(kid.userId)).map((row) => row.sourceType)).toEqual(['challenge_bonus'])
+    await connection.sql`
+      update members.learner_band_snapshots set band = 'construtor' where profile_id = ${kid.userId}`
+    const reconcile = await connection.db.transaction((tx) =>
+      trackCompletionReconcile(tx, {
+        userId: kid.userId,
+        audience: 'kids',
+        beforeSql: async () => {},
+      }),
+    )
+    // A do Construtor (agora a oficial); a da Faísca e a do Explorador seguem incompletas.
+    expect(reconcile.map((e) => [e.sourceType, e.sourceId])).toEqual([
+      ['track_complete', t.construtor],
     ])
   })
 

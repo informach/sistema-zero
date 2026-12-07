@@ -85,6 +85,9 @@ export type XpSourceType =
   | 'activity_complete'
   | 'track_complete'
   | 'challenge_bonus'
+  // O complemento do desafio: o conteúdo do curso feito como desafio pago DEPOIS da conclusão (o
+  // baú da última unidade, um quiz ou projeto aprovado depois) conta de novo; sourceId = a fonte.
+  | 'challenge_extra'
 
 export interface XpEventInput {
   sourceType: XpSourceType
