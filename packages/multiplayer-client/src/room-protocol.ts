@@ -1,0 +1,187 @@
+import {
+  type ConfirmedSnapshot,
+  MULTIPLAYER_LIMITS_V1 as limits,
+  type MultiplayerErrorCode,
+  type PlayerSlot,
+  parsePlayerInput,
+  parseRuleCommand,
+} from '@sistemazero/core/multiplayer'
+
+/**
+ * Protocolo da sala online (MP-18), o mesmo dos dois lados: o serviço de salas confere cada
+ * mensagem com estes parsers, e o anfitrião do navegador (MP-21) monta as mensagens por eles.
+ * Quem escreve aqui nunca escolhe regras, semente, motor, vaga ou época: a sala sabe quem é o
+ * cliente pela reserva que ele consumiu ao entrar.
+ */
+export const ROOM_PROTOCOL_VERSION = 1
+
+/** Nome da sala do Colyseus que roda a autoridade. Não existe matchmaking público para ela. */
+export const AUTHORITATIVE_ROOM_NAME = 'mp-authoritative'
+
+export const ROOM_CLIENT_MESSAGES = Object.freeze({
+  input: 'mp.input',
+  command: 'mp.command',
+  ready: 'mp.ready',
+  start: 'mp.start',
+  pause: 'mp.pause',
+  resume: 'mp.resume',
+  restart: 'mp.restart',
+  leave: 'mp.leave',
+} as const)
+
+export const ROOM_SERVER_MESSAGES = Object.freeze({
+  snapshot: 'mp.snapshot',
+  room: 'mp.room',
+  ack: 'mp.ack',
+  refused: 'mp.refused',
+} as const)
+
+export type RoomClientMessageType = (typeof ROOM_CLIENT_MESSAGES)[keyof typeof ROOM_CLIENT_MESSAGES]
+
+/** Controle de movimento do tick, com a sequência e o tick do cliente. */
+export interface RoomInputMessage {
+  seq: number
+  tick: number
+  action: string
+  values: number[]
+}
+
+/** Ação confirmável. O mesmo `operationId` num reenvio é a mesma operação. */
+export interface RoomCommandMessage {
+  operationId: string
+  expectedRevision: number
+  action: string
+  entityId: number | null
+  values: number[]
+  /** O último tick confirmado que o cliente viu (rebobinar da ação competitiva). */
+  viewTick: number
+}
+
+export type RoomClientMessage =
+  | { type: 'mp.input'; value: RoomInputMessage }
+  | { type: 'mp.command'; value: RoomCommandMessage }
+  | {
+      type: 'mp.ready' | 'mp.start' | 'mp.pause' | 'mp.resume' | 'mp.restart' | 'mp.leave'
+      value: Record<string, never>
+    }
+
+export type RoomLifecycle = 'lobby' | 'running' | 'paused' | 'closing'
+
+/** O que cada cliente sabe da sala fora do estado do jogo: quem está, quem está pronto. */
+export interface RoomInfoMessage {
+  version: 1
+  status: RoomLifecycle
+  round: number
+  minimumPlayers: number
+  players: PlayerSlot[]
+  ready: PlayerSlot[]
+  hostSlot: PlayerSlot | null
+  you: { slot: PlayerSlot; seatEpoch: number }
+}
+
+export interface RoomAckMessage {
+  operationId: string
+}
+
+export interface RoomRefusedMessage {
+  code: MultiplayerErrorCode
+  operationId: string | null
+}
+
+export type RoomSnapshotMessage = ConfirmedSnapshot
+
+/** O `operationId` que o kernel aceita (`native/src/session.rs`): UUID em hexadecimal minúsculo. */
+export const KERNEL_OPERATION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+const EMPTY_TYPES = new Set<string>([
+  ROOM_CLIENT_MESSAGES.ready,
+  ROOM_CLIENT_MESSAGES.start,
+  ROOM_CLIENT_MESSAGES.pause,
+  ROOM_CLIENT_MESSAGES.resume,
+  ROOM_CLIENT_MESSAGES.restart,
+  ROOM_CLIENT_MESSAGES.leave,
+])
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+const tickNumber = (value: unknown): value is number =>
+  typeof value === 'number' &&
+  Number.isSafeInteger(value) &&
+  value >= 0 &&
+  value <= limits.maxUint32
+
+function exactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
+  const own = Object.keys(value)
+  return own.length === keys.length && own.every((key) => keys.includes(key))
+}
+
+/**
+ * Confere a mensagem de um cliente da sala. Formato só: se a ação existe nas regras, se a vaga é
+ * do cliente e se a época vale, quem decide é a sala com o estado dela.
+ */
+export function parseRoomClientMessage(
+  type: unknown,
+  payload: unknown,
+): { ok: true; message: RoomClientMessage } | { ok: false } {
+  if (typeof type !== 'string') return { ok: false }
+  if (EMPTY_TYPES.has(type)) {
+    if (payload !== undefined && !(isRecord(payload) && Object.keys(payload).length === 0))
+      return { ok: false }
+    return { ok: true, message: { type, value: {} } as RoomClientMessage }
+  }
+  if (!isRecord(payload)) return { ok: false }
+  if (type === ROOM_CLIENT_MESSAGES.input) {
+    if (!exactKeys(payload, ['seq', 'tick', 'action', 'values'])) return { ok: false }
+    const parsed = parsePlayerInput(payload)
+    if (!parsed.ok || !tickNumber(parsed.value.seq) || !tickNumber(parsed.value.tick))
+      return { ok: false }
+    return {
+      ok: true,
+      message: {
+        type,
+        value: {
+          seq: parsed.value.seq,
+          tick: parsed.value.tick,
+          action: parsed.value.action,
+          values: [...parsed.value.values],
+        },
+      },
+    }
+  }
+  if (type === ROOM_CLIENT_MESSAGES.command) {
+    if (
+      !exactKeys(payload, [
+        'operationId',
+        'expectedRevision',
+        'action',
+        'entityId',
+        'values',
+        'viewTick',
+      ]) ||
+      !tickNumber(payload.viewTick)
+    )
+      return { ok: false }
+    const { viewTick, ...command } = payload
+    // Confere o valor cru: o resultado volta com o mesmo identificador que o cliente mandou.
+    if (typeof command.operationId !== 'string' || !KERNEL_OPERATION_ID.test(command.operationId))
+      return { ok: false }
+    const parsed = parseRuleCommand(command)
+    if (!parsed.ok || parsed.value.operationId !== command.operationId) return { ok: false }
+    return {
+      ok: true,
+      message: {
+        type,
+        value: {
+          operationId: parsed.value.operationId,
+          expectedRevision: parsed.value.expectedRevision,
+          action: parsed.value.action,
+          entityId: parsed.value.entityId,
+          values: [...parsed.value.values],
+          viewTick: viewTick as number,
+        },
+      },
+    }
+  }
+  return { ok: false }
+}
