@@ -1,17 +1,14 @@
-import {
-  afterAll,
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  jest,
-  mock,
-  spyOn,
-  test,
-} from 'bun:test'
+import { afterAll, afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import { useContext } from 'react'
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+  useContext,
+} from 'react'
 import {
   SCHOOL_TABLET_IDLE_MS,
   SCHOOL_TABLET_RENEW_EVERY_MS,
@@ -29,6 +26,10 @@ import {
 /**
  * Lote K (K6): sair do tablet da escola com o salvamento conferido, e a saída sozinha depois de 10
  * minutos parado. Compara textos e booleanos (nunca o elemento num `expect` que falha).
+ *
+ * Sem o relógio falso do Bun: no Linux do CI, o estado do React mudado por um timer falso dentro do
+ * `act` (a volta do `SchoolTabletWatch`) parava o teste até o prazo estourar. O tempo anda pelo
+ * relógio de cada componente (`now`), com as voltas curtas de verdade (`tickMs`) e o `waitFor`.
  */
 const SESSAO = '33333333-3333-4333-8333-333333333333'
 // Outros arquivos substituem next/navigation no processo inteiro com um `useRouter` que ignora o
@@ -97,9 +98,6 @@ beforeEach(() => {
   pushed.length = 0
 })
 afterEach(() => {
-  // O relógio volta ao real também quando um teste de relógio falso estoura o prazo: o Bun não
-  // cancela o teste, o `finally` dele não roda, e o relógio falso vazava para os testes seguintes.
-  jest.useRealTimers()
   globalThis.fetch = originalFetch
   resetSchoolWork()
 })
@@ -120,6 +118,29 @@ function withSession(children: React.ReactNode) {
   )
 }
 const has = (text: string | RegExp) => screen.queryAllByText(text).length > 0
+
+type WatchProps = Parameters<typeof SchoolTabletWatch>[0]
+const isWatch = (node: ReactNode): node is ReactElement<WatchProps> =>
+  isValidElement<WatchProps>(node) && node.type === SchoolTabletWatch
+
+/** Os `SchoolTabletWatch` da árvore que a página devolve, sem renderizar. */
+function watchesIn(node: ReactNode): ReactElement<WatchProps>[] {
+  if (isWatch(node)) return [node]
+  if (!isValidElement<{ children?: ReactNode }>(node)) return []
+  return Children.toArray(node.props.children).flatMap((child) => watchesIn(child))
+}
+
+/** A mesma árvore da página, com o relógio do teste no `SchoolTabletWatch` e nada mais trocado. */
+function withClock(node: ReactNode, now: () => number): ReactNode {
+  if (isWatch(node)) return cloneElement(node, { now, tickMs: 10 })
+  if (!isValidElement<{ children?: ReactNode }>(node) || node.props.children === undefined)
+    return node
+  return cloneElement(
+    node,
+    undefined,
+    ...Children.toArray(node.props.children).map((child) => withClock(child, now)),
+  )
+}
 
 describe('sair do tablet (K6)', () => {
   test('tudo salvo: encerra a sessão, mostra o que ficou guardado e devolve o tablet', async () => {
@@ -287,7 +308,6 @@ describe('o relógio do tablet (K6)', () => {
 
 describe('revisão do lote K: o "Sair"', () => {
   test('o "Sair" esquecido aberto sai sozinho aos 10 minutos: esquece a lista, encerra a sessão e carrega o crachá de novo', async () => {
-    jest.useFakeTimers({ now: 1_000_000 })
     const went: string[] = []
     const assign = spyOn(window.location, 'assign').mockImplementation((href: string | URL) => {
       went.push(String(href))
@@ -296,31 +316,44 @@ describe('revisão do lote K: o "Sair"', () => {
       trackSchoolWork('recado:1', 'Recado sobre A luz do farol', 'draft')
       const calls = install(() => Response.json({ ok: true, revoked: true }))
       const page = await SchoolExitPage()
-      render(<AppRouterContext.Provider value={router as never}>{page}</AppRouterContext.Provider>)
-      await act(async () => {})
-      expect(has('Ainda não está tudo salvo')).toBe(true)
-      // Mexer na tela do "Sair" não renova a sessão do crachá (aqui ninguém está trabalhando).
-      await act(async () => {
-        jest.advanceTimersByTime(1000)
-      })
+      // A página monta o relógio só de saída, sem trocar mais nada dele (a volta, a hora e o
+      // `navigate` são os de sempre).
+      expect(watchesIn(page).map((watch) => watch.props)).toStrictEqual([{ renew: false }])
+      // A mesma página, com a hora do teste no relógio. O `navigate` continua o de sempre: o
+      // crachá carrega pelo `window.location.assign`.
+      let now = 1_000_000
+      const reads: number[] = []
+      const clock = () => {
+        reads.push(now)
+        return now
+      }
+      render(
+        <AppRouterContext.Provider value={router as never}>
+          {withClock(page, clock)}
+        </AppRouterContext.Provider>,
+      )
+      await waitFor(() => expect(has('Ainda não está tudo salvo')).toBe(true))
+      // Mexer na tela do "Sair" não renova a sessão do crachá (aqui ninguém está trabalhando): o
+      // toque conta como atividade (o relógio leu a hora dele), e as voltas depois do prazo da
+      // renovação não chamam nada.
+      now += 1000
       fireEvent.pointerDown(window)
-      await act(async () => {
-        jest.advanceTimersByTime(SCHOOL_TABLET_RENEW_EVERY_MS + 30_000)
-      })
+      expect(reads.at(-1)).toBe(now)
+      now += SCHOOL_TABLET_RENEW_EVERY_MS + 30_000
+      const renewDue = now
+      await waitFor(() =>
+        expect(reads.filter((at) => at === renewDue).length).toBeGreaterThanOrEqual(3),
+      )
       expect(calls.length).toBe(0)
       expect(went).toEqual([])
       // Parado 10 minutos: encerra a sessão (se ainda vale), esquece tudo e recarrega no crachá.
-      await act(async () => {
-        jest.advanceTimersByTime(SCHOOL_TABLET_IDLE_MS)
-      })
-      for (let i = 0; i < 5 && went.length === 0; i++) await act(async () => {})
+      now += SCHOOL_TABLET_IDLE_MS
+      await waitFor(() => expect(went).toEqual(['/escola/entrar?saiu=parado']))
       expect(calls.map((c) => [c.path, c.method, c.session])).toEqual([
         ['/api/escola/sair', 'POST', SESSAO],
       ])
       expect(schoolWorkSnapshot()).toEqual([])
-      expect(went).toEqual(['/escola/entrar?saiu=parado'])
     } finally {
-      jest.useRealTimers()
       assign.mockRestore()
     }
   })
@@ -357,7 +390,7 @@ describe('revisão do lote K: o "Sair"', () => {
 })
 
 describe('revisão do C2: o rascunho do editor no "Sair"', () => {
-  const exit = (waitMs = 5_000) =>
+  const exit = (waitMs = 5_000, now?: () => number) =>
     render(
       withSession(
         <SchoolExit
@@ -365,40 +398,45 @@ describe('revisão do C2: o rascunho do editor no "Sair"', () => {
           institutionName={null}
           deviceLabel={null}
           waitMs={waitMs}
+          now={now}
           navigate={() => {}}
         />,
       ),
     )
 
   test('um prazo só para subir o rascunho e esperar as gravações (nunca o dobro)', async () => {
-    jest.useFakeTimers({ now: 1_000_000 })
-    try {
-      // O editor tem rascunho e respeita o prazo; uma gravação da aula nunca volta.
-      registerSchoolFlush(
-        'rascunho:1',
-        'Rascunho de A luz do farol',
-        (limitMs) => new Promise((resolve) => setTimeout(resolve, limitMs)),
-        () => true,
-      )
-      trackSchoolWork('aula:1', 'A luz do farol', 'saving')
-      install(() => Response.json({ ok: true, revoked: true }))
-      exit(5_000)
-      await act(async () => {})
-      expect(has('Conferindo se está tudo salvo')).toBe(true)
-      await act(async () => {
-        jest.advanceTimersByTime(4_000)
-      })
-      expect(has('Conferindo se está tudo salvo')).toBe(true)
-      await act(async () => {
-        jest.advanceTimersByTime(1_000)
-      })
-      for (let i = 0; i < 5 && !has('Ainda não está tudo salvo'); i++) await act(async () => {})
-      expect(has('Ainda não está tudo salvo')).toBe(true)
-      expect(has('Salvando')).toBe(true)
-      expect(has('Não salvou')).toBe(true)
-    } finally {
-      jest.useRealTimers()
-    }
+    // O prazo corre na hora do teste. O editor tem rascunho, recebe o prazo inteiro e responde
+    // quando o teste manda; uma gravação da aula nunca volta.
+    let now = 1_000_000
+    const limits: number[] = []
+    let answer = () => {}
+    registerSchoolFlush(
+      'rascunho:1',
+      'Rascunho de A luz do farol',
+      (limitMs) => {
+        limits.push(limitMs)
+        return new Promise<void>((resolve) => {
+          answer = () => resolve()
+        })
+      },
+      () => true,
+    )
+    trackSchoolWork('aula:1', 'A luz do farol', 'saving')
+    install(() => Response.json({ ok: true, revoked: true }))
+    exit(5_000, () => now)
+    await waitFor(() => expect(limits).toEqual([5_000]))
+    expect(has('Conferindo se está tudo salvo')).toBe(true)
+    now += 4_000
+    await act(async () => {})
+    expect(has('Conferindo se está tudo salvo')).toBe(true)
+    // O editor responde no fim do prazo, ainda sem subir: não sobra prazo para esperar a gravação,
+    // e o "Sair" decide na hora. Um segundo prazo inteiro (5 s de verdade para a gravação que não
+    // volta) passaria da espera do `waitFor` (1 s).
+    now += 1_000
+    await act(async () => answer())
+    await waitFor(() => expect(has('Ainda não está tudo salvo')).toBe(true))
+    expect(has('Salvando')).toBe(true)
+    expect(has('Não salvou')).toBe(true)
   })
 
   test('só o editor com rascunho pendente entra na lista; sem rascunho, nada é marcado', async () => {
