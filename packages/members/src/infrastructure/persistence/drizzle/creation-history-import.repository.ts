@@ -63,6 +63,7 @@ import type {
   CreationNativeWriteProof,
   CreationPrecopyEntry,
   CreationPrecopyPlanResult,
+  CreationSourceUnfreezePreview,
 } from '../../../domain/ports/creation-history-import.port'
 import type { CreationHistoryAuthorityInput } from '../../../domain/ports/creation-history-repository.port'
 import { adultNamespaceClosed } from './adult-namespace-lifecycle'
@@ -88,6 +89,10 @@ import {
   creationRowImportObjects,
   planCreationHistoryKeyImport,
 } from './creation-history-import-conversion'
+import {
+  CREATION_HISTORY_ROW_DIGEST_VERSION,
+  creationHistoryRowDigest,
+} from './creation-history-import-digest'
 import { readCreationHistoryKeys } from './creation-history-source'
 import { lockCreationSource, readCreationSourceState } from './creation-source-control'
 import { creationCutHeaderValues } from './creation-source-cut.repository'
@@ -122,8 +127,6 @@ import { readSubjectDomainOriginByKeyOn } from './subject-domain-origin'
 type Row = Record<string, unknown>
 type Tx = CreationHistoryTransaction
 const UTC6 = 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'
-const digestOf = (alias: string) =>
-  sql.raw(`encode(sha256(convert_to(to_jsonb(${alias})::text,'UTF8')),'hex')`)
 const FINGERPRINT = sql`encode(sha256(convert_to(concat_ws(':',
   (select system_identifier::text from pg_control_system()),
   (select oid::text from pg_database where datname=current_database()),
@@ -166,7 +169,7 @@ async function readKeyRows(tx: Tx, key: CreationHistoryKey, beforeSql: () => Pro
   for (const source of keySources(key)) {
     await beforeSql()
     const found = await tx.execute<{ row: Row; digest: string }>(
-      sql`select to_jsonb(t) as row, ${digestOf('t')} as digest from members.${sql.identifier(CREATION_HISTORY_V1_TABLES[source])} t where ${keyPredicate(source, key)} order by 2`,
+      sql`select to_jsonb(t) as row, ${creationHistoryRowDigest('t', CREATION_HISTORY_V1_TABLES[source])} as digest from members.${sql.identifier(CREATION_HISTORY_V1_TABLES[source])} t where ${keyPredicate(source, key)} order by 2`,
     )
     for (const entry of found) rows.push({ source, row: entry.row, digest: entry.digest })
   }
@@ -233,7 +236,7 @@ function subjectFlagsSql(subject: LearningSubject) {
     creator as (select coalesce((select creator from generation),(select min(account_id::text)::uuid from origins)) as id)
     select
     ${kind === 'learner_profile' ? sql`(members.learner_profile_creations_closed(${id}::uuid))` : adultNamespaceClosed(sql`${id}::uuid`)} as fenced,
-    ${kind === 'learner_profile' ? sql`coalesce((select ${adultNamespaceClosed(sql`k.id`)} from creator k where k.id is not null),false)` : sql`false`} as creator_fenced,
+    ${kind === 'learner_profile' ? sql`coalesce((select ${accountPurgeFenced(sql`k.id`)} from creator k where k.id is not null),false)` : sql`false`} as creator_fenced,
     exists(select 1 from members.creation_subject_erasures e where e.subject_kind=${kind} and e.subject_id=${id}::uuid) as erased,
     (${kind}='learner_profile' and (exists(select 1 from members.creation_profile_origins po where po.profile_id=${id}::uuid and po.origin='institutional')
       or exists(select 1 from members.canonical_learner_profiles cp where cp.profile_id=${id}::uuid and cp.creator_account_snapshot_id is null)
@@ -250,12 +253,34 @@ function subjectFlagsSql(subject: LearningSubject) {
     exists(select 1 from members.subject_domain_origins d where d.subject_kind=${kind} and d.subject_id=${id}::uuid and d.domain='creations') as creations_origin`
 }
 
-/** A linha `p` da pré-cópia é de um sujeito cercado (ou com a conta criadora encerrada) ou apagado. */
+/**
+ * A conta inteira purgada pelo caminho legado (`account_deletion_fences`): os perfis dela saem
+ * junto. A remoção adulta (V2) do criador NÃO fecha o perfil: a criança segue com outro
+ * responsável e leva a galeria.
+ */
+function accountPurgeFenced(account: SQL) {
+  return sql`exists(select 1 from members.account_deletion_fences f where f.account_id=${account})`
+}
+
+/**
+ * O sujeito está cercado ou apagado: o perfil pela própria cerca (`deleted_at` canônico ou
+ * `learner_profile_erasure_fences`) ou pela purga legada da conta criadora; o adulto pelo
+ * namespace encerrado; os dois pelo registro de apagamento.
+ */
+function subjectClosedSql(kind: SQL, id: SQL, creator: SQL) {
+  return sql`(case when ${kind}='learner_profile'
+      then members.learner_profile_creations_closed(${id}) or ${accountPurgeFenced(creator)}
+      else ${adultNamespaceClosed(id)} end
+    or exists(select 1 from members.creation_subject_erasures e where e.subject_kind=${kind} and e.subject_id=${id}))`
+}
+
+/** A linha `p` da pré-cópia é de um sujeito cercado ou apagado. */
 function precopySubjectClosedSql() {
-  return sql`(case when p.subject_kind='learner_profile'
-      then members.learner_profile_creations_closed(p.subject_id) or ${adultNamespaceClosed(sql.raw('p.creator_account_snapshot_id'))}
-      else ${adultNamespaceClosed(sql.raw('p.subject_id'))} end
-    or exists(select 1 from members.creation_subject_erasures e where e.subject_kind=p.subject_kind and e.subject_id=p.subject_id))`
+  return subjectClosedSql(
+    sql.raw('p.subject_kind'),
+    sql.raw('p.subject_id'),
+    sql.raw('p.creator_account_snapshot_id'),
+  )
 }
 
 /** O sujeito da decisão continua com os mesmos fatos do Auth (o arquivado vale; nada vem da audiência). */
@@ -1107,6 +1132,7 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
               inFlight: conversion.inFlight,
               rewrites: conversion.rewrites,
               converterVersion: CREATION_HISTORY_IMPORT_CONVERTER,
+              digestVersion: CREATION_HISTORY_ROW_DIGEST_VERSION,
               createdAt,
             })
           }
@@ -1181,7 +1207,12 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
   unfreeze(
     authority: CreationHistoryAuthorityInput,
     input: CreationSourceUnfreeze,
-  ): Promise<{ state: 'recorded' | 'replayed'; abortedCuts: number }> {
+  ): Promise<{
+    state: 'recorded' | 'replayed'
+    abortedCuts: number
+    purged: Record<string, number>
+    forced: boolean
+  }> {
     const command = CreationSourceUnfreezeSchema.parse(input)
     return withCreationHistoryAuthority(
       this.db,
@@ -1213,6 +1244,7 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
             state: 'replayed' as const,
             abortedCuts: previous.record.abortedCuts.length,
             purged: previous.record.purged,
+            forced: Boolean(previous.record.forced),
           }
         }
         await lockCreationSource(tx, current, 'exclusive')
@@ -1221,40 +1253,24 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
           throw new CreationSourceUnfreezeRefusedError(
             'A fonte não está pausada por este freeze. Nada foi feito.',
           )
-        await current.beforeSql(tx)
-        const open = await tx
-          .select({ id: cuts.id, state: cuts.state })
-          .from(cuts)
-          .where(eq(cuts.freezeOperationId, command.freezeOperationId))
+        const open = await this.freezeCuts(tx, current, command.freezeOperationId)
         if (open.some((cut) => cut.state !== 'aborted'))
           throw new CreationSourceUnfreezeRefusedError(
             'Há um corte deste freeze que não foi abortado. Aborte o corte antes de voltar ao legado.',
           )
         // O canônico volta ao estado de antes da importação: as linhas que os cortes abortados
-        // deste freeze gravaram (pela admissão), só se nenhuma mudou depois da importação.
-        const admissions = sql`(select o.id from ${operations} o join ${cuts} k on k.id=o.cut_id
-          where k.freeze_operation_id=${command.freezeOperationId}::uuid and o.kind='import_admission')`
-        const purged: Record<string, number> = {},
-          fingerprints: string[] = []
-        let changed = 0
-        for (const table of PURGE_ORDER) {
-          await current.beforeSql(tx)
-          const rows = await tx.execute<{ key: string; digest: string; kept: boolean }>(
-            sql`select ${purgeRowKey(table)} as key, ${digestOf('c')} as digest,
-              exists(select 1 from ${creationHistoryImportRows} r where r.target_table=${table}
-                and r.row_key=${purgeRowKey(table)} and r.target_digest=${digestOf('c')}) as kept
-              from members.${sql.identifier(table)} c
-              where c.provenance='history_import' and c.import_admission_id in ${admissions}`,
-          )
-          for (const row of rows) {
-            if (!row.kept) changed++
-            fingerprints.push(`${table}:${row.key}:${row.digest}`)
-          }
-          if (rows.length) purged[table] = rows.length
-        }
-        if (changed)
+        // deste freeze gravaram (pela admissão). Uma linha que mudou depois da importação recusa,
+        // salvo a volta forçada pelo operador, com o mesmo conjunto mudado da prévia.
+        const inventory = await this.purgeInventory(tx, current, command.freezeOperationId)
+        const changedCount = Object.values(inventory.changed).reduce((sum, n) => sum + n, 0)
+        if (command.force) {
+          if (command.force.changedHash !== inventory.changedHash)
+            throw new CreationSourceUnfreezeRefusedError(
+              'As linhas mudadas não são as da prévia. Faça a prévia de novo. Nada foi feito.',
+            )
+        } else if (changedCount)
           throw new CreationSourceUnfreezeRefusedError(
-            'Uma linha importada mudou depois da importação: voltar ao legado perderia esse trabalho. Nada foi feito.',
+            `Uma linha importada mudou depois da importação (${describeCounts(inventory.changed)}): voltar ao legado perderia esse trabalho. Nada foi feito.`,
           )
         const record: CreationSourceUnfreezeRecord = {
           version: 'creation-source-unfreeze-v1',
@@ -1262,8 +1278,12 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
           actorId: current.audit.actorId,
           actorSessionId: current.audit.actorSessionId,
           abortedCuts: open.map((cut) => cut.id).sort(),
-          purged,
-          purgedHash: creationCutValueHash('unfreeze_purge', fingerprints.sort()),
+          purged: inventory.purged,
+          purgedHash: creationCutValueHash('unfreeze_purge', inventory.fingerprints),
+          forced:
+            command.force && inventory.changedHash
+              ? { changed: inventory.changed, changedHash: inventory.changedHash }
+              : null,
           createdAt: creationHistoryAuditInstant(at),
         }
         await current.beforeSql(tx)
@@ -1281,19 +1301,21 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
         })
         // As cercas da 0220/0290 reconhecem o gravador verificado no DELETE das criações; a cabeça
         // selada e a geração da paleta aceitam o DELETE só com a volta gravada nesta transação (0297).
+        // Só o canônico: o V1 nunca é tocado.
         await current.beforeSql(tx)
         await tx.execute(sql`select set_config('members.studio_sealed_writer','studio-sealed-v1',true),
           set_config('members.pinta_palette_writer','palette-cas-v1',true),
           set_config('members.pinta_graph_writer','unit-v1',true)`)
+        const admissions = freezeAdmissionsSql(command.freezeOperationId)
         for (const table of PURGE_ORDER) {
-          if (!purged[table]) continue
+          if (!inventory.purged[table]) continue
           await current.beforeSql(tx)
           const removed = await tx.execute<{ key: string }>(
             sql`delete from members.${sql.identifier(table)} c
               where c.provenance='history_import' and c.import_admission_id in ${admissions}
               returning ${purgeRowKey(table)} as key`,
           )
-          if (removed.length !== purged[table]) throw new CreationHistoryConflictError()
+          if (removed.length !== inventory.purged[table]) throw new CreationHistoryConflictError()
         }
         await this.resetWriterMarkers(tx, current)
         await current.beforeSql(tx)
@@ -1302,9 +1324,100 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
           .set({ mode: 'legacy', version: 0, operationId: null })
           .where(eq(creationSourceControls.id, 'creations'))
         current.assertCurrent()
-        return { state: 'recorded' as const, abortedCuts: open.length, purged }
+        return {
+          state: 'recorded' as const,
+          abortedCuts: open.length,
+          purged: inventory.purged,
+          forced: record.forced !== null,
+        }
       },
     )
+  }
+
+  /** A prévia da volta, só lendo: o que ela apagaria e o que mudou depois da importação. */
+  unfreezePreview(
+    authority: CreationHistoryAuthorityInput,
+    freezeOperationId: string,
+  ): Promise<CreationSourceUnfreezePreview> {
+    const freeze = IdentityUuidSchema.parse(freezeOperationId)
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      false,
+      async (tx, current) => {
+        const cutsOfFreeze = await this.freezeCuts(tx, current, freeze)
+        const inventory = await this.purgeInventory(tx, current, freeze)
+        return {
+          freezeOperationId: freeze,
+          openCuts: cutsOfFreeze.filter((cut) => cut.state !== 'aborted').length,
+          abortedCuts: cutsOfFreeze.filter((cut) => cut.state === 'aborted').length,
+          purge: inventory.purged,
+          changed: inventory.changed,
+          changedRows: inventory.changedRows,
+          changedHash: inventory.changedHash,
+        }
+      },
+    )
+  }
+
+  private async freezeCuts(tx: Tx, current: CreationHistoryContext, freezeOperationId: string) {
+    await current.beforeSql(tx)
+    return tx
+      .select({ id: cuts.id, state: cuts.state })
+      .from(cuts)
+      .where(eq(cuts.freezeOperationId, freezeOperationId))
+  }
+
+  /**
+   * As linhas importadas pelos cortes abortados do freeze, tabela a tabela. Cada linha confere
+   * com o livro pela projeção fixa da versão dela (uma coluna acrescentada depois não conta como
+   * mudança). A chave da linha mudada sai só como hash, com o sujeito.
+   */
+  private async purgeInventory(tx: Tx, current: CreationHistoryContext, freezeOperationId: string) {
+    const admissions = freezeAdmissionsSql(freezeOperationId)
+    const purged: Record<string, number> = {},
+      changed: Record<string, number> = {},
+      fingerprints: string[] = [],
+      changedFingerprints: string[] = [],
+      changedRows: { table: string; keySha256: string }[] = []
+    for (const table of PURGE_ORDER) {
+      await current.beforeSql(tx)
+      const rows = await tx.execute<{
+        key: string
+        subject: string
+        kept: boolean
+        digest: string
+      }>(
+        sql`select ${purgeRowKey(table)} as key, c.subject_kind||':'||c.subject_id::text as subject,
+          ${creationHistoryRowDigest('c', table)} as digest, ${ledgerKeepsRow(table)} as kept
+          from members.${sql.identifier(table)} c
+          where c.provenance='history_import' and c.import_admission_id in ${admissions}`,
+      )
+      for (const row of rows) {
+        const id = `${table}:${row.subject}:${row.key}`
+        fingerprints.push(`${id}:${row.digest}`)
+        if (row.kept) continue
+        changed[table] = (changed[table] ?? 0) + 1
+        changedFingerprints.push(`${id}:${row.digest}`)
+        changedRows.push({ table, keySha256: sha256Hex(id) })
+      }
+      if (rows.length) purged[table] = rows.length
+    }
+    fingerprints.sort()
+    changedFingerprints.sort()
+    changedRows.sort((a, b) =>
+      a.table === b.table ? a.keySha256.localeCompare(b.keySha256) : a.table.localeCompare(b.table),
+    )
+    return {
+      purged,
+      fingerprints,
+      changed,
+      changedRows,
+      changedHash: changedFingerprints.length
+        ? creationCutValueHash('unfreeze_changed', changedFingerprints)
+        : null,
+    }
   }
 
   /** A prova SQL de nenhuma escrita nativa (a desativação da V7 exige zero nas duas contagens). */
@@ -1336,25 +1449,27 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
             (
               table,
             ) => sql`(select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import'
-            and not exists(select 1 from ${creationHistoryImportRows} r where r.target_table=${table}
-              and r.target_digest=${digestOf('c')}))`,
+            and not ${ledgerKeepsRow(table)})`,
           ),
           sql`+`,
         )
         // Uma linha do livro (de corte não abortado) sem a linha canônica: um trabalhador a apagou.
-        const missing = sql.join(
-          tables.map(
-            (table) => sql`(select count(*) from ${creationHistoryImportRows} r
-              join ${cuts} k on k.id=r.cut_id and k.state<>'aborted'
-              join ${operations} o on o.id=r.admission_id
-              where r.target_table=${table} and not exists(select 1 from members.${sql.identifier(table)} c
-                where ${purgeRowKey(table)}=r.row_key and c.subject_kind=o.target_kind and c.subject_id=o.target_id))`,
-          ),
-          sql`+`,
-        )
+        // O sujeito apagado ou cercado (a exclusão legítima levou a cópia) conta à parte.
+        const gone = (closed: boolean) =>
+          sql.join(
+            tables.map(
+              (table) => sql`(select count(*) from ${creationHistoryImportRows} r
+                join ${cuts} k on k.id=r.cut_id and k.state<>'aborted'
+                join ${operations} o on o.id=r.admission_id
+                where r.target_table=${table} and not exists(select 1 from members.${sql.identifier(table)} c
+                  where ${purgeRowKey(table)}=r.row_key and c.subject_kind=o.target_kind and c.subject_id=o.target_id)
+                  and ${closed ? sql`` : sql`not `}${subjectClosedSql(sql.raw('o.target_kind'), sql.raw('o.target_id'), sql.raw('o.target_creator_account_snapshot_id'))})`,
+            ),
+            sql`+`,
+          )
         const [row] = await tx.execute<Row>(
           sql`select (${native})::int as native,(${imported})::int as imported,(${changed})::int as changed,
-            (${missing})::int as missing`,
+            (${gone(false)})::int as missing,(${gone(true)})::int as erased`,
         )
         const familyAdultNativeRows = Number(row?.native ?? 0),
           importedRowsChanged = Number(row?.changed ?? 0),
@@ -1364,6 +1479,7 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
           importedRowsChanged,
           importedRows: Number(row?.imported ?? 0),
           importedRowsMissing,
+          erasedDuringFreeze: Number(row?.erased ?? 0),
           zeroNativeWrites:
             familyAdultNativeRows === 0 && importedRowsChanged === 0 && importedRowsMissing === 0,
         }
@@ -1616,10 +1732,11 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
       admission: string | null
       digest: string
       adoptable: boolean
-    }>(sql`select c.provenance, c.import_admission_id::text as admission, ${digestOf('c')} as digest,
+    }>(sql`select c.provenance, c.import_admission_id::text as admission, ${creationHistoryRowDigest('c', conversion.table)} as digest,
       exists(select 1 from ${creationHistoryImportRows} r join ${cuts} k on k.id=r.cut_id and k.state='aborted'
         where r.admission_id=c.import_admission_id and r.target_table=${conversion.table} and r.row_key=${conversion.rowKey}
-          and r.target_digest=${digestOf('c')} and r.source_digest=${conversion.sourceDigest}) as adoptable
+          and r.digest_version=${CREATION_HISTORY_ROW_DIGEST_VERSION}
+          and r.target_digest=${creationHistoryRowDigest('c', conversion.table)} and r.source_digest=${conversion.sourceDigest}) as adoptable
       from members.${sql.identifier(conversion.table)} c where ${canonicalTwinPredicate(conversion, identity, source)}`)
     if (!twins.length) return null
     const [twin, extra] = twins
@@ -1664,8 +1781,8 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
       (${sql.join(target, sql`,`)},subject_kind,provenance,import_admission_id)
       select ${sql.join(values, sql`,`)},${identity.kind}::text,'history_import',${admissionId}::uuid
       from members.${sql.identifier(CREATION_HISTORY_V1_TABLES[conversion.source])} t
-      where ${rowPredicate(conversion, key)} and ${digestOf('t')}=${conversion.sourceDigest}
-      returning ${digestOf('c')} as digest`)
+      where ${rowPredicate(conversion, key)} and ${creationHistoryRowDigest('t', CREATION_HISTORY_V1_TABLES[conversion.source])}=${conversion.sourceDigest}
+      returning ${creationHistoryRowDigest('c', conversion.table)} as digest`)
     if (!inserted) throw new CreationHistoryImportBlockedError('source_changed')
     return inserted.digest
   }
@@ -1692,6 +1809,25 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
     if (!row?.creator) throw new CreationCutConflictError()
     return run(row.creator)
   }
+}
+
+/** As admissões dos cortes deste freeze (a volta só corre com todos abortados). */
+function freezeAdmissionsSql(freezeOperationId: string) {
+  return sql`(select o.id from ${operations} o join ${cuts} k on k.id=o.cut_id
+    where k.freeze_operation_id=${freezeOperationId}::uuid and o.kind='import_admission')`
+}
+
+/** A linha canônica `c` está igual ao livro da admissão dela, pela projeção da versão do livro. */
+function ledgerKeepsRow(table: CreationHistoryImportTable): SQL {
+  return sql`exists(select 1 from ${creationHistoryImportRows} r where r.target_table=${table}
+    and r.admission_id=c.import_admission_id and r.row_key=${purgeRowKey(table)}
+    and r.target_digest=${creationHistoryRowDigest('c', table, sql.raw('r.digest_version'))})`
+}
+
+function describeCounts(counts: Record<string, number>) {
+  return Object.entries(counts)
+    .map(([table, n]) => `${table} ${n}`)
+    .join(', ')
 }
 
 /** A ordem do DELETE da volta: as filas e as unidades, as criações, depois cabeças e pisos. */

@@ -296,6 +296,11 @@ export const CreationSourceUnfreezeSchema = z.strictObject({
   id: IdentityUuidSchema,
   action: z.literal('unfreeze'),
   freezeOperationId: IdentityUuidSchema,
+  /**
+   * A volta forçada, confirmada pelo operador depois da prévia: apaga também as linhas importadas
+   * que mudaram depois da importação. Vale só para o mesmo conjunto mudado (o hash da prévia).
+   */
+  force: z.strictObject({ changedHash: Sha256Schema }).optional(),
 })
 export type CreationSourceUnfreeze = z.infer<typeof CreationSourceUnfreezeSchema>
 export interface CreationSourceUnfreezeRecord {
@@ -308,6 +313,8 @@ export interface CreationSourceUnfreezeRecord {
   purged: Record<string, number>
   /** O hash das linhas apagadas (tabela, chave da linha e hash da linha). */
   purgedHash: string
+  /** A volta forçada: as linhas mudadas que ela apagou, por tabela, e o hash delas. */
+  forced: { changed: Record<string, number>; changedHash: string } | null
   createdAt: string
 }
 export const creationSourceUnfreezeRecordHash = (record: CreationSourceUnfreezeRecord) =>

@@ -27,6 +27,7 @@ import type {
   CreationHistoryImportRepository,
   CreationImportStatus,
   CreationNativeWriteProof,
+  CreationSourceUnfreezePreview,
 } from '../../domain/ports/creation-history-import.port'
 import type {
   CreationHistoryAuthorityInput,
@@ -505,12 +506,19 @@ export class CreationSourceCutService {
       error instanceof CreationCutConflictError ||
       error instanceof CreationHistoryConflictError
     ) {
-      const selection = await this.deps.imports.select()
-      const view = await this.view(actor, cutId)
+      // Só a linha de controle da fonte e o corte: nada de varrer a seleção a cada chave.
+      const { source, view } = await this.withAuthority(
+        actor,
+        [actor.userId],
+        async (authority) => ({
+          source: await this.deps.controls.read(authority),
+          view: (await this.deps.cuts.status(authority, cutId)).manifest,
+        }),
+      )
       if (
         view.state !== 'captured' ||
-        selection.sourceMode !== 'frozen' ||
-        selection.freezeOperationId !== view.freeze.operationId
+        source.mode !== 'frozen' ||
+        source.operationId !== view.freeze.operationId
       )
         throw error
       return 'conflict'
@@ -606,19 +614,38 @@ export class CreationSourceCutService {
     ).operation.result.view
   }
 
-  /** Antes da ativação: volta ao legado com todo corte do freeze abortado. */
-  async unfreeze(actor: CreationHistoryActor, input: { run: string }) {
-    const selection = await this.deps.imports.select()
-    if (selection.sourceMode !== 'frozen' || !selection.freezeOperationId)
-      throw new CreationSourceUnfreezeRefusedError('A fonte não está pausada. Nada foi feito.')
-    const freezeOperationId = selection.freezeOperationId
+  /**
+   * Antes da ativação: volta ao legado com todo corte do freeze abortado. `force` (o hash das
+   * linhas mudadas da prévia, confirmado pelo operador) apaga também a cópia que mudou.
+   */
+  async unfreeze(
+    actor: CreationHistoryActor,
+    input: { run: string; force?: { changedHash: string } },
+  ) {
+    const freezeOperationId = await this.currentFreeze()
     return this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.imports.unfreeze(authority, {
         id: creationHistoryImportNonce(input.run, 'unfreeze', freezeOperationId),
         action: 'unfreeze',
         freezeOperationId,
+        ...(input.force ? { force: { changedHash: input.force.changedHash } } : {}),
       }),
     )
+  }
+
+  /** A prévia da volta: o que ela apagaria e as linhas importadas que mudaram (só hashes). */
+  async unfreezePreview(actor: CreationHistoryActor): Promise<CreationSourceUnfreezePreview> {
+    const freezeOperationId = await this.currentFreeze()
+    return this.withAuthority(actor, [actor.userId], (authority) =>
+      this.deps.imports.unfreezePreview(authority, freezeOperationId),
+    )
+  }
+
+  private async currentFreeze() {
+    const selection = await this.deps.imports.select()
+    if (selection.sourceMode !== 'frozen' || !selection.freezeOperationId)
+      throw new CreationSourceUnfreezeRefusedError('A fonte não está pausada. Nada foi feito.')
+    return selection.freezeOperationId
   }
 
   /**

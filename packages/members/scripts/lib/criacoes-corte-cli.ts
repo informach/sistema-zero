@@ -32,14 +32,18 @@ export const CRIACOES_CORTE_USAGE = [
   'e grava a seleção e os hashes esperados; a aplicação grava âncora, recibo e origem por sujeito.',
   'CRIACOES_CORTE_SESSAO é a sessão atual do operador (--actor), conferida pelo Auth.',
   '',
-  '  ... <precopy|freeze|capture|classify|import> --previa <arquivo> --operacao <uuid> \\',
+  '  ... <precopy|freeze|capture|classify|import|abort|unfreeze> --previa <arquivo> --operacao <uuid> \\',
   '    --actor <uuid> --expect-environment <staging|local>',
   '  ... <passo> --aplicar <prévia> --resultado <arquivo> --operacao <uuid> --actor <uuid> \\',
-  '    --expect-environment <staging|local> --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR>',
+  '    --expect-environment <staging|local> \\',
+  '    --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR|ABORTAR|VOLTAR> [--forcar FORCAR-VOLTA]',
   '',
   'Lote V4 (escuro): precopy planeja a cópia dos arquivos com o legado vivo; freeze pausa a fonte;',
   'capture abre o corte e captura as chaves; classify decide só pelos fatos exatos do Auth;',
-  'import admite e confirma cada chave com os recibos dos bytes. seal e activate chegam com a V7.',
+  'import admite e confirma cada chave com os recibos dos bytes; abort aborta o corte aberto;',
+  'unfreeze volta ao legado e apaga a cópia importada. Se uma linha importada mudou, a prévia do',
+  'unfreeze lista as contagens e os hashes, e só --forcar FORCAR-VOLTA (com essa prévia) apaga',
+  'também essas linhas. O V1 nunca é tocado. seal e activate chegam com a V7.',
 ].join('\n')
 
 /** Subcomandos futuros: selar o manifesto e ativar a fonte chegam com o lote V7. */
@@ -55,6 +59,8 @@ export const CRIACOES_CORTE_STEP_COMMANDS = [
   'capture',
   'classify',
   'import',
+  'abort',
+  'unfreeze',
 ] as const
 export type CriacoesCorteStep = (typeof CRIACOES_CORTE_STEP_COMMANDS)[number]
 /** A palavra que o operador digita para gravar cada passo. */
@@ -64,7 +70,14 @@ export const CRIACOES_CORTE_STEP_CONFIRMATIONS: Record<CriacoesCorteStep, string
   capture: 'CAPTURAR',
   classify: 'CLASSIFICAR',
   import: 'IMPORTAR',
+  abort: 'ABORTAR',
+  unfreeze: 'VOLTAR',
 }
+/**
+ * A volta forçada (só no `unfreeze --aplicar`): apaga também as linhas importadas que mudaram
+ * depois da importação, as mesmas da prévia (o hash delas). Fica gravada no livro da volta.
+ */
+export const CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION = 'FORCAR-VOLTA'
 
 export class CriacoesCorteUsageError extends Error {}
 
@@ -90,6 +103,8 @@ interface QualifyCommon {
 }
 interface StepCommon {
   command: CriacoesCorteStep
+  /** Só `unfreeze --aplicar --forcar FORCAR-VOLTA`. */
+  force: boolean
   operation: string
   actor: { userId: string; sessionId: string }
   environment: 'staging' | 'local'
@@ -232,6 +247,7 @@ const STEP_FLAGS = [
   '--actor',
   '--expect-environment',
   '--confirmar',
+  '--forcar',
 ] as const
 type StepFlag = (typeof STEP_FLAGS)[number]
 
@@ -286,8 +302,17 @@ function parseStepArgs(
   if (Boolean(preview) === Boolean(apply))
     throw new CriacoesCorteUsageError('Use --previa <arquivo> ou --aplicar <arquivo da prévia>.')
   if (preview)
-    for (const only of ['--resultado', '--confirmar'] as const)
+    for (const only of ['--resultado', '--confirmar', '--forcar'] as const)
       if (flags.has(only)) throw new CriacoesCorteUsageError(`${only} só vale com --aplicar.`)
+  const force = flags.get('--forcar')
+  if (force !== undefined) {
+    if (command !== 'unfreeze')
+      throw new CriacoesCorteUsageError('--forcar só vale com unfreeze. Nada foi feito.')
+    if (force !== CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION)
+      throw new CriacoesCorteUsageError(
+        `Para forçar a volta, confirme com --forcar ${CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION}. Nada foi feito.`,
+      )
+  }
   const operation = flags.get('--operacao') ?? ''
   if (!UUID.test(operation))
     throw new CriacoesCorteUsageError('--operacao precisa de um UUID (o número da rodada).')
@@ -301,6 +326,7 @@ function parseStepArgs(
   assertCriacoesCorteEnvironment(environment, env, sources)
   const common: StepCommon = {
     command,
+    force: force !== undefined,
     operation: operation.toLowerCase(),
     actor: { userId: userId.toLowerCase(), sessionId: sources.sessionId.toLowerCase() },
     environment,

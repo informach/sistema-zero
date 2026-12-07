@@ -1,6 +1,6 @@
 {
-  "id": "15cf55d6-2b0a-405b-8838-d335ea28c1a9",
-  "prevId": "ef19268b-1450-47e9-90ae-4b34bbd30434",
+  "id": "f48644be-d085-46fd-95de-9bd52b2ccaa8",
+  "prevId": "a957c720-e200-4a60-a76c-16f31f616bf5",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -10513,6 +10513,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "digest_version": {
+          "name": "digest_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp(6) with time zone",
@@ -10590,7 +10596,7 @@
       "checkConstraints": {
         "creation_history_import_rows_check": {
           "name": "creation_history_import_rows_check",
-          "value": "(\"members\".\"creation_history_import_rows\".\"commit_kind\"='import_commit' and \"members\".\"creation_history_import_rows\".\"admission_kind\"='import_admission' and \"members\".\"creation_history_import_rows\".\"target_table\" in ('learning_creations','learning_creation_inventory_floors','learning_studio_sealed_heads','learning_studio_sealed_objects','learning_pinta_causal_units','learning_pinta_causal_objects') and \"members\".\"creation_history_import_rows\".\"disposition\" in ('imported','adopted') and length(\"members\".\"creation_history_import_rows\".\"row_key\") between 1 and 300 and \"members\".\"creation_history_import_rows\".\"source_digest\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_history_import_rows\".\"target_digest\" ~ '^[0-9a-f]{64}$' and jsonb_typeof(\"members\".\"creation_history_import_rows\".\"rewrites\")='array' and (\"members\".\"creation_history_import_rows\".\"in_flight\" is null or jsonb_typeof(\"members\".\"creation_history_import_rows\".\"in_flight\")='object') and length(\"members\".\"creation_history_import_rows\".\"converter_version\") between 1 and 64) is true"
+          "value": "(\"members\".\"creation_history_import_rows\".\"commit_kind\"='import_commit' and \"members\".\"creation_history_import_rows\".\"admission_kind\"='import_admission' and \"members\".\"creation_history_import_rows\".\"target_table\" in ('learning_creations','learning_creation_inventory_floors','learning_studio_sealed_heads','learning_studio_sealed_objects','learning_pinta_causal_units','learning_pinta_causal_objects') and \"members\".\"creation_history_import_rows\".\"disposition\" in ('imported','adopted') and length(\"members\".\"creation_history_import_rows\".\"row_key\") between 1 and 300 and \"members\".\"creation_history_import_rows\".\"source_digest\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_history_import_rows\".\"target_digest\" ~ '^[0-9a-f]{64}$' and jsonb_typeof(\"members\".\"creation_history_import_rows\".\"rewrites\")='array' and (\"members\".\"creation_history_import_rows\".\"in_flight\" is null or jsonb_typeof(\"members\".\"creation_history_import_rows\".\"in_flight\")='object') and length(\"members\".\"creation_history_import_rows\".\"converter_version\") between 1 and 64 and \"members\".\"creation_history_import_rows\".\"digest_version\" >= 1) is true"
         }
       },
       "isRLSEnabled": false

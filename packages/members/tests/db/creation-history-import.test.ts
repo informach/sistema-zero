@@ -23,6 +23,7 @@ import {
 } from '../../src/domain/creations/creation-history-import'
 import { DrizzleLiveHomeCreationIndex } from '../../src/infrastructure/live/live-home-projects'
 import { DrizzleCanonicalCreationRetirementRepository } from '../../src/infrastructure/persistence/drizzle/canonical-creation-retirement.repository'
+import { reapCanonicalPintaUnits } from '../../src/infrastructure/persistence/drizzle/canonical-pinta-unit-retirement'
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
@@ -34,6 +35,11 @@ import {
   readCreationRecord,
 } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
+import {
+  canonicalLearnerProfiles,
+  learningCreations,
+  learningStudioSealedObjects,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { sqlFailureMatches } from '../../src/infrastructure/persistence/drizzle/transient-sql-failure'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
 import {
@@ -44,6 +50,7 @@ import {
   seedV1Floor,
   seedV1StudioHead,
 } from '../support/creation-history-import-fixture'
+import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
@@ -564,6 +571,54 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await failure(cut.unfreeze(actor, { run }))).toBeInstanceOf(
         CreationSourceUnfreezeRefusedError,
       )
+
+      // Uma exclusão legítima durante a pausa (a conta adulta purgada levou a cópia) não conta
+      // como linha sumida na prova: vai para `erasedDuringFreeze`.
+      await q()`delete from members.learning_creations where subject_id=${ids.adult} and item_id='a-wip'`
+      await q()`insert into members.account_deletion_fences (account_id,created_at) values (${ids.adult},now())`
+      expect(await cut.proof(actor)).toMatchObject({
+        importedRowsMissing: 0,
+        erasedDuringFreeze: 1,
+        zeroNativeWrites: true,
+      })
+
+      // Uma migration aditiva nas tabelas canônicas durante a pausa não muda o hash das linhas
+      // (a projeção fixa da importação): a volta segue sem força.
+      for (const table of [
+        'learning_creations',
+        'learning_studio_sealed_heads',
+        'learning_creation_inventory_floors',
+      ])
+        await q().unsafe(
+          `alter table members.${table} add column qa_depois_do_freeze text not null default 'novo'`,
+        )
+      expect(await cut.proof(actor)).toMatchObject({ importedRowsChanged: 0 })
+
+      // Abort e volta: a cabeça selada, o piso com a geração da paleta, o objeto selado, as
+      // unidades e as filas do Pinta saem pelas cercas da 0297; o V1 fica igual.
+      await cut.abort(actor, { run, cutId })
+      const back = await cut.unfreeze(actor, { run })
+      expect(back).toMatchObject({ state: 'recorded', abortedCuts: 1, forced: false })
+      expect(back.purged).toEqual({
+        learning_pinta_causal_objects: 1,
+        learning_studio_sealed_objects: 1,
+        learning_pinta_causal_units: 2,
+        learning_creations: 8,
+        learning_studio_sealed_heads: 1,
+        learning_creation_inventory_floors: 1,
+      })
+      for (const [, canonical] of tables) {
+        const [left] = await q().unsafe(
+          `select count(*)::int as n from members.${canonical} where provenance='history_import'`,
+        )
+        expect([canonical, Number(left?.n)]).toEqual([canonical, 0])
+      }
+      const [paletteFloor] =
+        await q()`select count(*)::int as n from members.learning_creation_inventory_floors where palette_generation is not null`
+      expect(paletteFloor?.n).toBe(0)
+      expect(await dumpV1(connection)).toBe(v1WithDelta)
+      const [control] = await q()`select mode from members.creation_source_controls`
+      expect(control?.mode).toBe('legacy')
     }, 180000)
 
     test('retomada depois de uma queda, abort e volta ao legado, nova rodada com adoção', async () => {
@@ -806,6 +861,95 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const imported = await step('import')
       expect(imported.preview.summary).toMatchObject({ ready: 3, committed: 0 })
       expect(imported.applied.summary).toMatchObject({ committed: 3, committedNow: 3 })
+
+      // Desistir: abort e volta. Uma linha importada que mudou recusa a volta; a prévia lista só
+      // contagens e hashes, e a volta forçada com essa prévia apaga a cópia (o V1 nunca muda).
+      const v1Imported = await dumpV1(connection)
+      expect((await step('abort')).applied.summary).toMatchObject({ aborted: 1 })
+      await q()`update members.learning_creations set name='Mudou depois' where subject_id=${kid} and item_id='c-molda'`
+      const back = await runCreationCutStep(
+        { command: 'unfreeze', phase: 'preview', operation, environment: 'local', actor },
+        deps,
+      )
+      console.log(`CLI unfreeze --previa
+${formatCreationCutStepSummary(back, 'previa.json')}`)
+      expect(back.summary).toMatchObject({
+        openCuts: 0,
+        abortedCuts: 1,
+        purge: { learning_creations: 3 },
+        changed: { learning_creations: 1 },
+      })
+      const report = back.report as {
+        changedRows: { table: string; keySha256: string }[]
+        changedHash: string
+      }
+      expect(report.changedRows).toEqual([
+        { table: 'learning_creations', keySha256: expect.stringMatching(/^[0-9a-f]{64}$/) },
+      ])
+      expect(JSON.stringify(back)).not.toContain('Mudou depois')
+      expect(JSON.stringify(back)).not.toContain('c-molda')
+      const refused = await failure(
+        runCreationCutStep(
+          {
+            command: 'unfreeze',
+            phase: 'apply',
+            operation,
+            environment: 'local',
+            actor,
+            preview: back,
+          },
+          deps,
+        ),
+      )
+      expect(refused).toBeInstanceOf(CreationSourceUnfreezeRefusedError)
+      expect(String((refused as Error).message)).toContain('learning_creations 1')
+      // A volta forçada sem linha mudada na prévia não tem o que forçar.
+      expect(
+        await failure(
+          runCreationCutStep(
+            {
+              command: 'unfreeze',
+              phase: 'apply',
+              force: true,
+              operation,
+              environment: 'local',
+              actor,
+              preview: { ...back, report: { ...report, changedHash: null } },
+            },
+            deps,
+          ),
+        ),
+      ).toBeInstanceOf(CreationCutStepRefusedError)
+      const forced = await runCreationCutStep(
+        {
+          command: 'unfreeze',
+          phase: 'apply',
+          force: true,
+          operation,
+          environment: 'local',
+          actor,
+          preview: back,
+        },
+        deps,
+      )
+      console.log(`CLI unfreeze --aplicar --forcar
+${formatCreationCutStepSummary(forced, 'r.json')}`)
+      expect(forced.summary).toMatchObject({
+        unfrozen: 1,
+        forced: 1,
+        purged: { learning_creations: 3 },
+      })
+      for (const who of [adult, kid])
+        expect(await rows('learning_creations', 'subject_id', who)).toHaveLength(0)
+      expect(await dumpV1(connection)).toBe(v1Imported)
+      const [ledger] =
+        await q()`select record->'forced' as forced from members.creation_source_unfreezes`
+      expect(ledger?.forced).toEqual({
+        changed: { learning_creations: 1 },
+        changedHash: report.changedHash,
+      })
+      const [control] = await q()`select mode from members.creation_source_controls`
+      expect(control?.mode).toBe('legacy')
     }, 180000)
 
     test('revisão: chave reaproveitada, pulos, portões vivos, prova, volta recusada e reconcile', async () => {
@@ -818,6 +962,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         fencedCreator: randomUUID(),
         creatorKid: randomUUID(),
         lateFenced: randomUUID(),
+        removedCreator: randomUUID(),
+        keptKid: randomUUID(),
+        nativeKid: randomUUID(),
         unit: randomUUID(),
       }
       const kidKey = (tail: string) => `creations/${ids.kid}/${tail}`
@@ -858,6 +1005,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await seed(ids.conflict, ids.parent, 'molda', 'c-a')
       await seed(ids.conflict, randomUUID(), 'molda', 'c-b')
       await seed(ids.creatorKid, ids.fencedCreator, 'molda', 'f-a')
+      // A remoção adulta (V2) do criador: a criança fica com outro responsável e leva a galeria.
+      // O Auth não tem mais a conta do criador; o perfil guarda o criador como retrato.
+      await seed(ids.keptKid, ids.removedCreator, 'molda', 'r-a')
+      await q()`insert into members.adult_removal_peer_receipts (operation_id,target_account_id,purpose_hash,request_hash,record,receipt_hash,completed_at)
+        values (${randomUUID()},${ids.removedCreator},${'a'.repeat(64)},${'b'.repeat(64)},'{}'::jsonb,${'c'.repeat(64)},now())`
       const auth = creationAnchoringAuthFake({ clock })
       auth.add(
         { kind: 'adult', id: actor.userId, createdAt: adultBirth },
@@ -865,6 +1017,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         { kind: 'profile', id: ids.conflict, creator: ids.parent, createdAt: birth },
         { kind: 'profile', id: ids.creatorKid, creator: ids.fencedCreator, createdAt: birth },
         { kind: 'profile', id: ids.lateFenced, creator: ids.parent, createdAt: birth },
+        { kind: 'profile', id: ids.keptKid, creator: ids.removedCreator, createdAt: birth },
       )
       const { imports, cut, anchoring } = services(auth)
       await anchor(anchoring)
@@ -879,7 +1032,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const [late] =
         await q()`select source_key_hash as source, target_key_hash as target, plan_hash as plan
           from members.creation_history_precopies where subject_id=${ids.lateFenced}`
-      expect(await drainCreationPrecopies(imports, storage)).toMatchObject({ measured: 4 })
+      expect(await drainCreationPrecopies(imports, storage)).toMatchObject({ measured: 5 })
       expect(
         await failure(
           imports.measurePrecopy({
@@ -996,6 +1149,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       // A cópia antiga nunca entra: a chave reaproveitada fica sem recibo do plano novo; o recibo
       // que diverge da linha V1 bloqueia a chave dele.
       expect(imported.blocked).toEqual({ objects_pending: 1, object_mismatch: 1 })
+      const kept = await q()`select creator_account_snapshot_id::text as creator, provenance
+        from members.learning_creations where subject_id=${ids.keptKid}`
+      expect(kept).toEqual([{ creator: ids.removedCreator, provenance: 'history_import' }])
       expect(
         imported.outcomes.find((outcome) => outcome.reason === 'objects_pending')?.keyHash,
       ).toBe(items.find((item) => item.key.scopeRef === 'k-reuso')?.keyHash)
@@ -1008,6 +1164,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const retirement = new DrizzleCanonicalCreationRetirementRepository(db(), clock)
       const now = clock()
       expect(await retirement.claim(now, new Date(now.getTime() - 600_000))).toBeNull()
+      // A limpeza das unidades não vence nem apaga a unidade importada (terminal e antiga).
+      await reapCanonicalPintaUnits(db(), clock())
       const [units] =
         await q()`select count(*)::int as n from members.learning_pinta_causal_units where subject_id=${ids.kid}`
       expect(units?.n).toBe(1)
@@ -1017,8 +1175,70 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await q()`delete from members.learning_pinta_causal_objects where subject_id=${ids.kid}`
       expect(await cut.proof(actor)).toMatchObject({
         importedRowsMissing: 1,
+        erasedDuringFreeze: 0,
         zeroNativeWrites: false,
       })
+
+      // Linhas NATIVAS gravadas na pausa seguem vivas: a casa ao vivo mostra e a retirada pega.
+      const native = {
+        kind: 'learner_profile' as const,
+        profileId: ids.nativeKid,
+        creatorAccountSnapshotId: ids.parent,
+      }
+      await insertCreationSubjectGenerationFixture(db(), {
+        identity: native,
+        authCreatedAtUTC6: '2026-11-01T12:00:00.123456Z',
+        acceptedAt: clock(),
+      })
+      await db().insert(canonicalLearnerProfiles).values({
+        profileId: ids.nativeKid,
+        creatorAccountSnapshotId: ids.parent,
+        createdAt: clock(),
+      })
+      const nativeRef = canonicalCreationObjectKey(
+        native,
+        `creations/${ids.nativeKid}/studio/n-jogo/1.json.gz`,
+      )
+      await db().insert(learningCreations).values({
+        id: randomUUID(),
+        subjectKind: 'learner_profile',
+        userId: ids.nativeKid,
+        accountId: ids.parent,
+        audience: 'kids',
+        tool: 'studio',
+        itemId: 'n-jogo',
+        name: 'Nativo na pausa',
+        kind: 'game',
+        revision: 1,
+        formatVersion: 1,
+        bytes: 1,
+        storageRef: nativeRef,
+        itemUpdatedAt: clock(),
+        createdAt: clock(),
+        syncedAt: clock(),
+      })
+      const nativeJob = randomUUID()
+      await db()
+        .insert(learningStudioSealedObjects)
+        .values({
+          id: nativeJob,
+          subjectKind: 'learner_profile',
+          userId: ids.nativeKid,
+          accountId: ids.parent,
+          audience: 'kids',
+          itemId: 'n-velho',
+          objectKey: canonicalCreationObjectKey(
+            native,
+            `creations/${ids.nativeKid}/studio/n-velho/seals/${randomUUID()}/sealed/project.gz`,
+          ),
+          notBefore: new Date(clock().getTime() - 1000),
+          attempts: 0,
+        })
+      expect((await home.current(ids.nativeKid, 'n-jogo'))?.storageRef).toBe(nativeRef)
+      const later = clock()
+      const job = await retirement.claim(later, new Date(later.getTime() - 600_000))
+      expect(job?.subject).toEqual(native)
+      expect(await cut.proof(actor)).toMatchObject({ familyAdultNativeRows: 2 })
 
       // A volta recusa se uma linha importada mudou; desfeita a mudança, ela apaga o importado.
       await cut.abort(actor, { run, cutId })
@@ -1035,12 +1255,21 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ),
       ).toBe(true)
       await q()`update members.learning_creations set name='Mudou' where subject_id=${ids.kid} and item_id='k-mudo'`
-      expect(await failure(cut.unfreeze(actor, { run }))).toBeInstanceOf(
-        CreationSourceUnfreezeRefusedError,
-      )
+      const refused = await failure(cut.unfreeze(actor, { run }))
+      expect(refused).toBeInstanceOf(CreationSourceUnfreezeRefusedError)
+      expect(String((refused as Error).message)).toContain('learning_creations 1')
+      expect(await cut.unfreezePreview(actor)).toMatchObject({
+        abortedCuts: 1,
+        changed: { learning_creations: 1 },
+        changedHash: expect.stringMatching(/^[0-9a-f]{64}$/),
+      })
       await q()`update members.learning_creations set name='Obra' where subject_id=${ids.kid} and item_id='k-mudo'`
+      expect((await cut.unfreezePreview(actor)).changedHash).toBeNull()
       const back = await cut.unfreeze(actor, { run: randomUUID() })
-      expect(back.purged).toMatchObject({ learning_creations: 2, learning_pinta_causal_units: 1 })
+      expect(back.purged).toMatchObject({ learning_creations: 3, learning_pinta_causal_units: 1 })
+      // As linhas nativas da pausa ficam; só a cópia importada sai.
+      expect(await rows('learning_creations', 'subject_id', ids.nativeKid)).toHaveLength(1)
+      expect(await rows('learning_creations', 'subject_id', ids.keptKid)).toHaveLength(0)
       for (const table of [
         'learning_creations',
         'learning_pinta_causal_units',

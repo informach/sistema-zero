@@ -8,6 +8,11 @@ import {
   creationHistoryPrecopies,
   creationSourceUnfreezes,
 } from '../../src/infrastructure/persistence/drizzle/creation-history-import.schema'
+import { CREATION_HISTORY_V1_TABLES } from '../../src/infrastructure/persistence/drizzle/creation-history-import-conversion'
+import {
+  CREATION_HISTORY_ROW_DIGEST_COLUMNS,
+  CREATION_HISTORY_ROW_DIGEST_VERSION,
+} from '../../src/infrastructure/persistence/drizzle/creation-history-import-digest'
 import { creationSourceImportObjects } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.schema'
 import {
   creationInventoryFloors,
@@ -32,10 +37,21 @@ const statements = (tag: string) =>
     .split('--> statement-breakpoint')
     .map((part) => part.trim())
     .filter(Boolean)
+const journal = JSON.parse(readFileSync(path.join(folder, 'meta/_journal.json'), 'utf8')) as {
+  entries: { idx: number; tag: string }[]
+}
+/** A migration do lote pelo nome, não pelo número (a numeração muda na geração final). */
+const tagOf = (name: string) => {
+  const found = journal.entries.filter((entry) => entry.tag.endsWith(`_${name}`))
+  if (found.length !== 1) throw new Error(`Migration ${name} ausente ou repetida no journal.`)
+  return found[0]?.tag ?? ''
+}
+const IMPORT = tagOf('creation_history_import'),
+  GUARDS = tagOf('creation_history_import_guards')
 
 describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
   test('0296 só acrescenta colunas com padrão e os livros novos, sem constraint de proveniência', () => {
-    const sql = migration('0296_creation_history_import')
+    const sql = migration(IMPORT)
     for (const table of CREATION_HISTORY_IMPORT_TABLES) {
       expect(sql).toContain(
         `ALTER TABLE "members"."${table}" ADD COLUMN "provenance" text DEFAULT 'native_intent' NOT NULL;`,
@@ -53,7 +69,7 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
   })
 
   test('0297 cria as doze constraints NOT VALID e abre só as duas ações da importação', () => {
-    const parts = statements('0297_creation_history_import_guards')
+    const parts = statements(GUARDS)
     for (const table of CREATION_HISTORY_IMPORT_TABLES)
       for (const name of [`${table}_provenance_ck`, `${table}_import_admission_fk`]) {
         const statement = parts.find((part) => part.includes(`"${name}"`))
@@ -91,9 +107,19 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
       ).toBe(true)
   })
 
-  test('0297: as cercas da cabeça selada e da paleta são a 0290 mais o bloco da volta ao legado', () => {
-    const fences = statements('0290_creation_subject_erasure_fences')
-    const parts = statements('0297_creation_history_import_guards')
+  test('0297: as cercas da cabeça selada e da paleta são o corpo anterior mais o bloco da volta', () => {
+    const parts = statements(GUARDS)
+    const guardsIndex = journal.entries.findIndex((entry) => entry.tag === GUARDS)
+    // O corpo mais novo de cada função nas migrations ANTERIORES (hoje a 0290; depois da geração
+    // final, o que a staging tiver de mais novo).
+    const latestBefore = (head: string) => {
+      let found: string | undefined
+      for (const entry of journal.entries.slice(0, guardsIndex))
+        for (const part of statements(entry.tag))
+          if (part.startsWith(head) || part.startsWith(head.replace(' OR REPLACE', '')))
+            found = part.replace('CREATE FUNCTION', 'CREATE OR REPLACE FUNCTION')
+      return found
+    }
     // Tira o bloco novo (do comentário `0297 creation_history_unfreeze` até `-- /0297`).
     const strip = (text: string | undefined) => {
       if (!text) return null
@@ -103,8 +129,9 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
     }
     for (const name of ['pinta_palette_generation_fence', 'studio_sealed_head_fence']) {
       const head = `CREATE OR REPLACE FUNCTION members.${name}()`
-      const before = fences.find((part) => part.startsWith(head)),
+      const before = latestBefore(head),
         after = parts.find((part) => part.startsWith(head))
+      expect(typeof before).toBe('string')
       expect(strip(after)).toBe(before ?? '')
       // A coluna da proveniência só é lida na tabela canônica.
       expect(after).toContain("IF TG_OP = 'DELETE' AND native_store THEN")
@@ -125,11 +152,8 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
   test('o VALIDATE não entra neste lote: nenhuma migration valida a proveniência', () => {
     // O drizzle-kit roda as pendentes numa transação só e seguraria as travas das duas
     // migrations juntas; o VALIDATE vai num lote posterior, depois da 0296 e da 0297 no ar.
-    const journal = JSON.parse(readFileSync(path.join(folder, 'meta/_journal.json'), 'utf8')) as {
-      entries: { tag: string }[]
-    }
     const tags = journal.entries.map((entry) => entry.tag)
-    expect(tags).toContain('0297_creation_history_import_guards')
+    expect(tags).toContain(GUARDS)
     expect(tags.some((tag) => tag.includes('provenance_validate'))).toBe(false)
     for (const tag of tags) expect(migration(tag)).not.toContain('VALIDATE CONSTRAINT "learning_')
   })
@@ -172,5 +196,43 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
         unique.columns.map((column) => column.name),
       ),
     ).toEqual([['cut_id', 'target_storage_key']])
+  })
+
+  test('a projeção 1 do hash da linha é exatamente o esquema destas tabelas na importação', () => {
+    // O retrato do esquema na migration dos guardas do lote V4 (fixo: migrations depois dele
+    // geram retratos novos). Uma coluna aditiva posterior não entra na projeção 1.
+    const snapshot = JSON.parse(
+      readFileSync(path.join(folder, `meta/${GUARDS.slice(0, 4)}_snapshot.json`), 'utf8'),
+    ) as { tables: Record<string, { columns: Record<string, unknown> }> }
+    const projection = CREATION_HISTORY_ROW_DIGEST_COLUMNS[CREATION_HISTORY_ROW_DIGEST_VERSION]
+    expect(Object.keys(projection ?? {}).sort()).toEqual(
+      [...Object.values(CREATION_HISTORY_V1_TABLES), ...CREATION_HISTORY_IMPORT_TABLES].sort(),
+    )
+    for (const [table, columns] of Object.entries(projection ?? {}))
+      expect([...columns].sort()).toEqual(
+        Object.keys(snapshot.tables[`members.${table}`]?.columns ?? {}).sort(),
+      )
+    // A projeção segue existindo no esquema de agora (nenhuma coluna dela some sem aviso).
+    for (const table of [
+      creations,
+      creationInventoryFloors,
+      studioSealedHeads,
+      studioSealedObjects,
+      pintaCausalUnits,
+      pintaCausalObjects,
+      learningCreations,
+      learningCreationInventoryFloors,
+      learningStudioSealedHeads,
+      learningStudioSealedObjects,
+      learningPintaCausalUnits,
+      learningPintaCausalObjects,
+    ]) {
+      const config = getTableConfig(table)
+      const now = new Set(config.columns.map((column) => column.name))
+      for (const column of projection?.[config.name] ?? []) expect(now.has(column)).toBe(true)
+    }
+    expect(
+      getTableConfig(creationHistoryImportRows).columns.map((column) => column.name),
+    ).toContain('digest_version')
   })
 })
