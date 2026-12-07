@@ -221,7 +221,12 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       // Same ownership/account fence and lock order as learning, journey and purge.
       // A delivery after deletion is terminally acknowledged without recreating data.
       try {
-        await lockLearningOwner(tx, { userId: input.userId, accountId: input.accountId })
+        await lockLearningOwner(tx, {
+          userId: input.userId,
+          accountId: input.accountId,
+          // O prêmio de curso adulto é do sujeito adulto: a remoção adulta concluída fecha.
+          ...(input.audience === 'adult' ? { subjectKind: 'adult_account' as const } : {}),
+        })
       } catch (error) {
         if (!(error instanceof ForbiddenError)) throw error
         return {

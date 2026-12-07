@@ -194,6 +194,12 @@ const LESSON_FACTS: {
 // Ordem respeita as FKs: submissões de maestria levam revisões/selos em cascata.
 const DELETE_STEPS: Step[] = [
   { key: 'adult_profiles', table: adultProfiles, where: (a) => eq(adultProfiles.userId, a) },
+  // v6: as avaliações de curso do próprio adulto (sujeito adulto); a da criança de UUID igual fica.
+  {
+    key: 'course_ratings',
+    table: courseRatings,
+    where: (a) => and(eq(courseRatings.userId, a), eq(courseRatings.subjectKind, 'adult_account')),
+  },
   {
     key: 'adult_journey_grants',
     table: adultJourneyGrants,
@@ -381,7 +387,9 @@ const RETAINED_STEPS: Step[] = [
   {
     key: 'ambiguous_course_ratings',
     table: courseRatings,
-    where: (a) => eq(courseRatings.userId, a),
+    // v6: só a avaliação do sujeito adulto (o tipo é obrigatório desde a J2b-2). A do perfil de
+    // UUID igual é da criança e não trava; a do adulto já saiu em DELETE_STEPS.
+    where: (a) => and(eq(courseRatings.userId, a), eq(courseRatings.subjectKind, 'adult_account')),
   },
   {
     key: 'adult_namespace_bindings',

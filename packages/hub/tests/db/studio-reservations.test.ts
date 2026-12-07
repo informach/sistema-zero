@@ -133,6 +133,26 @@ describe.skipIf(!databaseUrl)('Studio reservations in PostgreSQL', () => {
     }
     return { input, candidate }
   }
+  test('cerca (002): a publicação adulta sem autoridade é recusada depois do encerramento do adulto', async () => {
+    const { input } = await fixture()
+    const adult = {
+      ...input,
+      id: randomUUID(),
+      authorId: input.accountId,
+      audience: 'adult' as const,
+      context: JSON.stringify({ audience: 'adult', kind: 'free' }),
+      scopeKey: createHash('sha256').update(randomUUID()).digest('hex'),
+      idempotencyKey: randomUUID(),
+    }
+    ownedAuthors.push(adult.authorId)
+    await connection.db.insert(accountDeletionFences).values({ accountId: input.accountId })
+    const refused = await repository
+      .prepareStudioPublication(adult)
+      .catch((error: unknown) => error)
+    expect(refused instanceof Error).toBe(true)
+    expect(String((refused as Error).message)).toContain('encerrada')
+  })
+
   test('parallel prepare and finalize are one canonical ID, thread and typed event; lost ACK is inert', async () => {
     const { input, candidate } = await fixture()
     const [first, second] = await Promise.all([

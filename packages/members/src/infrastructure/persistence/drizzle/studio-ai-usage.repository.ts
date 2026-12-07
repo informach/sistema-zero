@@ -14,6 +14,7 @@ import type {
   StudioAiReserveResult,
   StudioAiUsageRepository,
 } from '../../../domain/ports/studio-ai-usage.port'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { readAiUsageTotals } from './ai-usage.repository'
 import type { Database } from './db'
 import { aiUsageDaily, studioAiAccounts, studioAiAttempts, studioAiRuns } from './schema'
@@ -92,6 +93,9 @@ export class DrizzleStudioAiUsageRepository implements StudioAiUsageRepository {
     return this.db.transaction(async (tx) => {
       const { actor, request, now, limits, day } = input
       await lock(tx, actor.accountId)
+      // O uso adulto fecha com a remoção adulta concluída (002): a trava acima é a da purga.
+      if (actor.audience === 'adult' && actor.userId === actor.accountId)
+        await assertAdultNamespaceOpen(tx, actor.accountId)
       const totals = await readAiUsageTotals(tx, {
         accountId: actor.accountId,
         day,
