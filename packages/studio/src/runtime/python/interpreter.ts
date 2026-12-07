@@ -25,6 +25,7 @@ import { type PythonCanvasExtension, pythonCanvasExtension } from './canvasExten
 import { PYTHON_HOLD_REQUEST } from './framePause'
 import bridgeSource from './interpreter.py'
 import missionSource from './mission-observer.py'
+import moduleRegistrySource from './module-registry.py'
 import { PGZERO_EXTENSION } from './pgzero/contract'
 import { loadPgzeroModuleSources } from './pgzero/moduleSources'
 import { isPintaTextureRequest, pintaTextureAttachments } from './pintaRegionProtocol'
@@ -64,6 +65,8 @@ interface ExecutionBridge {
   install_saved_files: PythonCallable
   install_activity: PythonCallable
   grade_activity: PythonCallable
+  install_module_registry: PythonCallable
+  close_module_registry: PythonCallable
   install_mission: PythonCallable
   observe_mission: PythonCallable
   destroy(): void
@@ -352,6 +355,8 @@ export async function createPythonInterpreter(options: {
   const installSavedFiles = bridge.install_saved_files
   const installActivity = bridge.install_activity
   const gradeActivity = bridge.grade_activity
+  const installModuleRegistry = bridge.install_module_registry
+  const closeModuleRegistry = bridge.close_module_registry
   const installMission = bridge.install_mission
   const observeMission = bridge.observe_mission
   let missionEnabled = false
@@ -423,6 +428,12 @@ export async function createPythonInterpreter(options: {
       prepare(PROJECT_ROOT, snapshot.configuration.python.entrypoint, options.requestLine)
       if (mission) {
         if (!options.onMissionResult) throw new Error('O canal da missão não está disponível.')
+        installModuleRegistry(
+          moduleRegistrySource,
+          JSON.stringify(
+            snapshot.files.filter((file) => file.path.endsWith('.py')).map((file) => file.path),
+          ),
+        )
         installMission(
           missionSource,
           () => (pendingMission ? JSON.stringify(pendingMission) : ''),
@@ -787,6 +798,9 @@ export async function createPythonInterpreter(options: {
       // The supervisor terminates a busy worker; never reenter suspended Python
       // merely to run cleanup. This path is for cooperative, idle shutdown.
       if (running) return
+      closeModuleRegistry()
+      closeModuleRegistry.destroy()
+      installModuleRegistry.destroy()
       prepare.destroy()
       execute.destroy()
       evaluate.destroy()

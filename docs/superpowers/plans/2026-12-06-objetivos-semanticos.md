@@ -1335,3 +1335,23 @@ baixada localmente. Sem ativação de catálogo, mudança de projeto, progresso 
 A meta de15s e a experiência completa continuam abertas. Cache de compilação e uma
 sessão privada por lote são trabalho evitado comprovado; não são um benchmark da
 verificação inteira, abertura do Estúdio/livro ou promessa de tempo para a criança.
+
+
+#### Lote em andamento — instância de módulo observada (07/12/2026)
+
+Antes de ligar o curador do SDK original ao avaliador, fechar o endereço das sondas:
+a consulta antiga por arquivo pode importar `src.helper` quando o programa já usa
+`helper`. A sonda nova deve ler a instância carregada, com identidade registrada
+antes da execução de seu código e SHA dos bytes do snapshot; observar nunca importa.
+Ausência de identidade verificável é falha técnica, sem reprovação da criança.
+
+- [ ] Registro limitado de módulos reais pelo protocolo oficial de importação;
+  preservar aliases, cópias por valor e instâncias distintas do mesmo arquivo.
+- [ ] Contrato estrito de endereço/observação, sem respostas esperadas no worker;
+  funções e valores usam o dono real do armazenamento, sem `getattr` dinâmico.
+- [ ] Provas nativas positivas/negativas e qualificação no SDK WebAssembly real,
+  tipos e regressões remotos. Regenerar contratos/perfil remotamente.
+- [ ] Curador concreto do SDK original e conexão ao avaliador (continuação).
+
+Este lote não muda critérios dos cursos nem ativa o novo motor. Compatibilidade
+de SDKs antigos não autoriza usar a consulta antiga como fallback do motor novo.

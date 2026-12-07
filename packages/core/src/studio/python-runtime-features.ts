@@ -8,6 +8,8 @@ export const PYTHON_BINDING_EVIDENCE_FEATURE = 'python-scoped-evidence-v2' as co
 export const PYTHON_SOURCE_ANALYSIS_FEATURE = 'python-source-analysis-batch-v1' as const
 /** Ordered native module declarations used to propose public namespace targets. */
 export const PYTHON_PUBLIC_NAMESPACE_FEATURE = 'python-public-namespace-v1' as const
+/** Read already loaded own-source instances; observation never imports a second copy. */
+export const PYTHON_PROJECT_MODULE_PROBES_FEATURE = 'python-project-module-probes-v1' as const
 export const PYTHON_PINTA_WORLD_FEATURE = 'pinta-map-world-v1' as const
 /** Complete PNG-4 reader, including the earlier map/world formats and scene-3 physics. */
 export const PYTHON_PINTA_PHYSICS_FEATURE = 'pinta-scene-physics-v1' as const
@@ -41,6 +43,7 @@ export const STUDIO_PYTHON_RUNTIME_FEATURES = [
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
+  PYTHON_PROJECT_MODULE_PROBES_FEATURE,
   PYTHON_PINTA_WORLD_FEATURE,
   PYTHON_PINTA_PHYSICS_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,

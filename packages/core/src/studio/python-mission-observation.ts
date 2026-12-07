@@ -12,6 +12,11 @@ import {
   PythonFunctionExecutionObservationSchema,
 } from '../learning/python-project-execution'
 import { copyStudioProjectJson } from './project-json'
+import {
+  StudioPythonModuleAddressSchema,
+  StudioPythonModuleInstancesSchema,
+  sameStudioPythonModuleAddress,
+} from './python-module-probe'
 
 export const PYTHON_MISSION_OBSERVATION_LIMITS = Object.freeze({
   jsonChars: 64_000,
@@ -45,6 +50,19 @@ export const StudioPythonMissionProbeSchema = z.discriminatedUnion('type', [
       .min(1)
       .max(EXECUTION_LIMITS.maxCases),
   }),
+  z.strictObject({
+    type: z.literal('projectValue'),
+    address: StudioPythonModuleAddressSchema,
+  }),
+  z.strictObject({
+    type: z.literal('projectFunctionReturns'),
+    id: z.string().regex(/^[A-Za-z0-9_-]{1,100}$/),
+    address: StudioPythonModuleAddressSchema,
+    args: z
+      .array(z.array(z.custom<ExecutionJson>(isExecutionJson)).max(EXECUTION_LIMITS.maxArgs))
+      .min(1)
+      .max(EXECUTION_LIMITS.maxCases),
+  }),
 ])
 export type StudioPythonMissionProbe = z.infer<typeof StudioPythonMissionProbeSchema>
 const sprite = z
@@ -62,6 +80,17 @@ export const StudioPythonMissionObservationSchema = z.discriminatedUnion('type',
   z.strictObject({ type: z.literal('value'), observed: PythonExecutionObservedValueSchema }),
   z.strictObject({ type: z.literal('sprite'), observed: sprite }),
   PythonFunctionExecutionObservationSchema,
+  z.strictObject({
+    type: z.literal('projectValue'),
+    address: StudioPythonModuleAddressSchema,
+    instances: StudioPythonModuleInstancesSchema,
+    observed: PythonExecutionObservedValueSchema,
+  }),
+  PythonFunctionExecutionObservationSchema.extend({
+    type: z.literal('projectFunctionReturns'),
+    address: StudioPythonModuleAddressSchema,
+    instances: StudioPythonModuleInstancesSchema,
+  }),
 ])
 export type StudioPythonMissionObservation = z.infer<typeof StudioPythonMissionObservationSchema>
 export const StudioPythonMissionFrameObservationSchema = z.strictObject({
@@ -91,10 +120,17 @@ export function verifyStudioPythonMissionObservation(
   const result = readStudioPythonMissionObservation(raw)
   if (result.type !== probe.type) throw new Error('A observação não corresponde à sonda Python.')
   if (
-    result.type === 'functionReturns' &&
-    probe.type === 'functionReturns' &&
+    (result.type === 'functionReturns' || result.type === 'projectFunctionReturns') &&
+    (probe.type === 'functionReturns' || probe.type === 'projectFunctionReturns') &&
     (result.id !== probe.id || (!result.missing && result.cases?.length !== probe.args.length))
   )
     throw new Error('A observação omitiu ou trocou os casos da função Python.')
+  if (
+    (result.type === 'projectValue' || result.type === 'projectFunctionReturns') &&
+    (probe.type === 'projectValue' || probe.type === 'projectFunctionReturns') &&
+    (!sameStudioPythonModuleAddress(result.address, probe.address) ||
+      result.instances.length !== probe.address.modules.length)
+  )
+    throw new Error('A observação não confirmou o endereço dos módulos Python.')
   return result
 }
