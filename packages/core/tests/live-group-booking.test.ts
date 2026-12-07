@@ -6,6 +6,8 @@ import {
   liveCohortSaleOf,
   liveGroupCurrent,
   liveGroupHoldExpiry,
+  liveGroupInvitationDeadline,
+  liveGroupRecoveryReasonIssue,
   liveGroupSlotState,
   liveGroupTermsText,
 } from '../src/live'
@@ -72,5 +74,42 @@ describe('turma exclusiva: as regras', () => {
     expect(text).toContain('Retirar um convidado não gera devolução do valor da turma.')
     expect(text).toContain('não passa a ser responsável')
     expect(text).toContain(LIVE_GROUP_TERMS_VERSION)
+  })
+})
+
+describe('turma exclusiva: a troca excepcional da equipe depois do início', () => {
+  const starts = ['2026-11-14T17:00:00.000Z', '2026-11-21T17:00:00.000Z']
+  test('antes do início o convite vale até o primeiro encontro; depois, só no lugar reaberto', () => {
+    expect(
+      liveGroupInvitationDeadline({
+        slot: {},
+        sessionStarts: starts,
+        now: Date.parse('2026-11-10T12:00:00.000Z'),
+      }),
+    ).toBe('2026-11-14T17:00:00.000Z')
+    const afterStart = Date.parse('2026-11-15T12:00:00.000Z')
+    expect(liveGroupInvitationDeadline({ slot: {}, sessionStarts: starts, now: afterStart })).toBe(
+      null,
+    )
+    expect(
+      liveGroupInvitationDeadline({
+        slot: { reopenedUntil: '2026-11-21T17:00:00.000Z' },
+        sessionStarts: starts,
+        now: afterStart,
+      }),
+    ).toBe('2026-11-21T17:00:00.000Z')
+    expect(
+      liveGroupInvitationDeadline({
+        slot: { reopenedUntil: '2026-11-21T17:00:00.000Z' },
+        sessionStarts: starts,
+        now: Date.parse('2026-11-21T17:00:00.000Z'),
+      }),
+    ).toBe(null)
+  })
+  test('o motivo tem de 10 a 500 caracteres', () => {
+    expect(liveGroupRecoveryReasonIssue('A criança mudou de cidade.')).toBeNull()
+    expect(liveGroupRecoveryReasonIssue('curto')).not.toBeNull()
+    expect(liveGroupRecoveryReasonIssue('x'.repeat(501))).not.toBeNull()
+    expect(liveGroupRecoveryReasonIssue(undefined)).toBe('Escreva o motivo da troca.')
   })
 })

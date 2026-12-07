@@ -4,9 +4,19 @@ import { z } from 'zod'
 
 /**
  * Virada, peça 1: apagar as criações de UM sujeito nos dois armazenamentos (o antigo, V1, e o
- * canônico), dentro da transação de quem chama. Mudou o que sai, muda a versão.
+ * canônico), dentro da transação de quem chama. Mudou o que sai, muda a versão. A v2 (lote V2)
+ * apaga as linhas V1 em qualquer modo da fonte; a v1 as deixava pendentes fora do `legacy`.
  */
-export const CREATION_SUBJECT_ERASURE_POLICY = 'members-creation-subject-erasure-v1'
+export const CREATION_SUBJECT_ERASURE_POLICY = 'members-creation-subject-erasure-v2'
+
+/**
+ * Virada, lote V2: quem grava uma intenção em `legacy_creation_erasure_intents` para apagar linhas
+ * V1 fora do `legacy`. Só a purga da conta: o apagamento de um sujeito (o par da exclusão da
+ * criança, a remoção adulta e a própria purga, um sujeito por vez) usa a linha de
+ * `creation_subject_erasures` da mesma transação como intenção, sem estado repetido.
+ */
+export const LEGACY_CREATION_ERASURE_SCOPES = ['account_purge'] as const
+export type LegacyCreationErasureScope = (typeof LEGACY_CREATION_ERASURE_SCOPES)[number]
 
 /**
  * O sujeito. Só o tipo e o id decidem as linhas e os endereços; o criador entra na ordem das
@@ -39,7 +49,7 @@ export const CANONICAL_CREATION_ERASURE_TABLES = [
 
 /**
  * As linhas do armazenamento antigo que o gatilho 0219 guarda, mais os vínculos que dão sujeito a
- * elas. Só saem com a fonte em `legacy`; fora dela ficam pendentes (contadas, sem erro cru).
+ * elas. Saem em qualquer modo da fonte (lote V2): fora do `legacy`, sob a intenção desta transação.
  */
 export const LEGACY_CREATION_ERASURE_TABLES = [
   'pinta_causal_objects',
@@ -77,7 +87,10 @@ export type CreationSourceMode = 'legacy' | 'frozen' | 'canonical'
 /** O que ficou para depois, com o motivo tipado. */
 export type CreationSubjectErasurePending =
   | {
-      /** Fonte pausada (`frozen`) ou virada (`canonical`): o gatilho 0219 recusaria o DELETE. */
+      /**
+       * Só nos recibos da v1 (antes do lote V2): a fonte pausada ou virada deixava as linhas V1
+       * contadas e pendentes. A v2 apaga em qualquer modo e nunca devolve esta pendência.
+       */
       part: 'legacy_rows'
       reason: 'creation_source_paused'
       sourceMode: Exclude<CreationSourceMode, 'legacy'>

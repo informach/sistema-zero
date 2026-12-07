@@ -1,9 +1,11 @@
+import type { Logger } from '@sistemazero/core/logging'
 import { and, asc, eq, isNull, lt, lte, or, sql } from 'drizzle-orm'
 import type {
   CreationCleanupJob,
   CreationCleanupRepository,
   CreationCleanupScope,
 } from '../../../domain/ports/creation-cleanup-repository.port'
+import { readCreationSourceMode } from './creation-source-control'
 import { DrizzleCreationSubjectErasureQueue } from './creation-subject-erasure'
 import type { Database } from './db'
 import { DrizzleGalleryCopyRepository } from './gallery-copy.repository'
@@ -11,8 +13,18 @@ import { DrizzlePintaRetirementRepository } from './pinta-causal-retirement'
 import { creationCleanupJobs, pensaDeletionJobs } from './schema'
 import { DrizzleStudioSealedRetirementRepository } from './studio-sealed-retirement'
 
+/** As filas de retirada que gravam linhas V1 (gatilho 0219): param fora do `legacy`. */
+const LEGACY_RETIREMENT_SCOPES = [
+  'pinta',
+  'studio-seal',
+] as const satisfies readonly CreationCleanupScope[]
+
 export class DrizzleCreationCleanupRepository implements CreationCleanupRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    /** Só o aviso da pausa da retirada V1 (lote V2). Sem ele, nada é registrado. */
+    private readonly logger: Pick<Logger, 'warn'> = { warn: () => {} },
+  ) {}
 
   async claimDue(
     now: Date,
@@ -99,19 +111,28 @@ export class DrizzleCreationCleanupRepository implements CreationCleanupReposito
       )
       if (gallery) return gallery
     }
-    if (scopes.includes('pinta')) {
-      const pinta = await new DrizzlePintaRetirementRepository(this.db).claim(
-        now,
-        leaseExpiredBefore,
-      )
-      if (pinta) return pinta
-    }
-    if (scopes.includes('studio-seal')) {
-      const studio = await new DrizzleStudioSealedRetirementRepository(this.db).claim(
-        now,
-        leaseExpiredBefore,
-      )
-      if (studio) return studio
+    // Virada, lote V2: a retirada do Pinta causal e do Estúdio selado grava linhas V1. Fora do
+    // `legacy` ela para quieta: um aviso estruturado por passada, nada arrendado, e a fila segue
+    // para o apagamento dos sujeitos. Os repositórios também param sozinhos se o modo mudar no meio.
+    const retirements = LEGACY_RETIREMENT_SCOPES.filter((scope) => scopes.includes(scope))
+    const mode = retirements.length ? await readCreationSourceMode(this.db) : 'legacy'
+    if (mode !== null && mode !== 'legacy')
+      this.logger.warn('creation_retirement.paused', { mode, scopes: retirements })
+    else {
+      if (scopes.includes('pinta')) {
+        const pinta = await new DrizzlePintaRetirementRepository(this.db).claim(
+          now,
+          leaseExpiredBefore,
+        )
+        if (pinta) return pinta
+      }
+      if (scopes.includes('studio-seal')) {
+        const studio = await new DrizzleStudioSealedRetirementRepository(this.db).claim(
+          now,
+          leaseExpiredBefore,
+        )
+        if (studio) return studio
+      }
     }
     // Apagamento das criações de UM sujeito: só os prefixos, nunca a finalização da conta.
     return scopes.includes('subject-erasure')

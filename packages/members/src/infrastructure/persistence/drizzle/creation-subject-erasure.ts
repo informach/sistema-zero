@@ -238,12 +238,16 @@ async function sharesAccountUuid(
  * - Exige a cerca antes de gravar: perfil com a linha canônica e `deleted_at` (ou, sem linha
  *   canônica, `learner_profile_erasure_fences` e criador nulo); adulto com a cerca da conta ou a
  *   remoção adulta. Sem ela, `CreationSubjectErasureConflictError` e nada muda.
- * - Grava (ou repete) `creation_subject_erasures` ANTES dos DELETEs: as cercas da 0290 só aceitam o
- *   DELETE das linhas deste sujeito nesta transação. A linha também agenda a retirada dos
- *   prefixos no R2 (escopo `subject-erasure`, sem finalizar a conta) depois do prazo das URLs.
+ * - Grava (ou repete) `creation_subject_erasures` ANTES dos DELETEs: as cercas da 0290 e a
+ *   intenção do V1 fora do `legacy` (lote V2) só aceitam o DELETE das linhas deste sujeito nesta
+ *   transação. A linha também agenda a retirada dos prefixos no R2 (escopo `subject-erasure`, sem
+ *   finalizar a conta) depois do prazo das URLs. Quem chama: o par da exclusão da criança, a
+ *   remoção adulta e a purga da conta (lote V2).
  * - Canônico (`learning_*`, intenções e filas): apagado em qualquer modo da fonte.
- * - Antigo (V1): com a fonte em `legacy`, DELETE simples; em `frozen`/`canonical` o gatilho 0219
- *   recusaria, então as linhas são contadas e voltam como pendência tipada.
+ * - Antigo (V1): apagado em qualquer modo da fonte (lote V2). Em `frozen`/`canonical`, a linha de
+ *   `creation_subject_erasures` desta transação é a intenção que o gatilho 0219 (por comando) e o
+ *   gatilho por linha da custom `legacy_creation_erasure_guard` aceitam: só as linhas deste
+ *   sujeito (público `kids` do perfil, `adult` da conta) passam.
  * - Não apaga as âncoras (`creation_subject_generations`, `subject_domain_origins`,
  *   `creation_profile_origins`), o livro da virada (`creation_source_cut_items`) nem o Pensa.
  * - As cercas curtas do construtor do Estúdio (`*_studio_builder_project_deletions`) ficam até
@@ -438,26 +442,16 @@ export async function eraseCanonicalSubjectCreationsOn(
     table === 'creation_subject_bindings'
       ? sql`user_id=${id}::uuid and subject_kind=${kind}`
       : sql`user_id=${id}::uuid and audience=${audience}`
-  if (sourceMode === 'legacy')
-    // As linhas antes dos pisos e das cabeças (o gatilho do grafo do Pinta lê o piso).
-    for (const table of LEGACY_CREATION_ERASURE_TABLES) {
-      await beforeSql()
-      deleted[table] = await count(
-        tx,
-        sql`delete from ${T(table)} where ${legacyWhere(table)} returning 1`,
-      )
-    }
-  else {
-    const counts: Partial<Record<CreationErasureTable, number>> = {}
-    for (const table of LEGACY_CREATION_ERASURE_TABLES) {
-      await beforeSql()
-      const [row] = await tx.execute<{ count: number }>(
-        sql`select count(*)::int as count from ${T(table)} where ${legacyWhere(table)}`,
-      )
-      if (row?.count) counts[table] = row.count
-    }
-    if (Object.keys(counts).length)
-      pending.push({ part: 'legacy_rows', reason: 'creation_source_paused', sourceMode, counts })
+  // O antigo (V1) em qualquer modo da fonte (lote V2): fora do `legacy`, a linha de
+  // `creation_subject_erasures` gravada acima é a intenção desta transação, e os gatilhos só
+  // deixam passar as linhas deste sujeito. As linhas antes dos pisos e das cabeças (o gatilho do
+  // grafo do Pinta lê o piso).
+  for (const table of LEGACY_CREATION_ERASURE_TABLES) {
+    await beforeSql()
+    deleted[table] = await count(
+      tx,
+      sql`delete from ${T(table)} where ${legacyWhere(table)} returning 1`,
+    )
   }
 
   // As cópias da galeria: todas quando a pasta inteira sai; só as de pasta conhecida no outro caso.

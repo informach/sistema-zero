@@ -1287,9 +1287,30 @@ export const FamilyEarlyExitCandidateSchema = z.strictObject({
   preview: FamilyRefundMemorySchema.nullable(),
 })
 export type FamilyEarlyExitCandidate = z.infer<typeof FamilyEarlyExitCandidateSchema>
+/**
+ * Uma devolução de oficina da família, para a equipe: a da turma cancelada por não formar ou a da
+ * desistência da turma exclusiva. `review` = a equipe financeira precisa agir (o cartão não tem
+ * devolução parcial automática; pagamento sem id; recusa do provedor): o estorno é feito no Admin.
+ */
+export const FamilyWorkshopRefundViewSchema = z.strictObject({
+  kind: z.enum(['cancellation', 'withdrawal']),
+  orderId: id,
+  componentId: id,
+  cohortId: id,
+  state: z.enum(['requested', 'refunding', 'refunded', 'review']),
+  totalCents: CentsSchema,
+  refundedCents: CentsSchema,
+  paymentIds: z.array(z.string().min(1).max(200)).max(20),
+  note: z.string().min(1).max(300).nullable(),
+  updatedAt: InstantSchema,
+})
+export type FamilyWorkshopRefundView = z.infer<typeof FamilyWorkshopRefundViewSchema>
+
 export const FamilyEarlyExitOverviewSchema = z.strictObject({
   candidates: z.array(FamilyEarlyExitCandidateSchema).max(200),
   exits: z.array(FamilyEarlyExitViewSchema).max(200),
+  /** As devoluções de oficina da família (turma cancelada e desistência da turma exclusiva). */
+  workshopRefunds: z.array(FamilyWorkshopRefundViewSchema).max(200).optional(),
 })
 export type FamilyEarlyExitOverview = z.infer<typeof FamilyEarlyExitOverviewSchema>
 

@@ -3,6 +3,8 @@ export class PensaUnavailable extends Error {
     message: string,
     readonly code = 'RESOURCES_UNAVAILABLE',
     readonly status = 503,
+    /** Virada, lote V2: o `retry-after` (segundos) do 503 da fonte das criações pausada. */
+    readonly retryAfter?: string,
   ) {
     super(message)
     this.name = 'PensaUnavailable'

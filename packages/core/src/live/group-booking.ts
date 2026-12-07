@@ -10,7 +10,9 @@ import { LIVE_SEAT_HOLD_MAX_MS, LIVE_SEAT_HOLD_MIN_MS, type LiveSeatPurchase } f
  * avulsa, cada lugar vira um slot e o comprador convida famílias por um convite opaco, de uso único
  * e com prazo antes do início. Cada família entra com a própria conta e escolhe só a própria criança;
  * o comprador não vê o perfil nem vira responsável. Antes do início o slot pode ser liberado e
- * convidado de novo; depois, não troca de criança. Retirar um convidado não devolve dinheiro.
+ * convidado de novo; depois, não troca de criança, salvo a troca excepcional da equipe (com o
+ * motivo registrado), que reabre o lugar até o encontro seguinte. Retirar um convidado não devolve
+ * dinheiro.
  */
 export interface LiveGroupInvitation {
   id: string
@@ -26,6 +28,50 @@ export interface LiveGroupSlot {
   invitation: LiveGroupInvitation | null
   /** A vaga da criança que aceitou. */
   enrollmentId: string | null
+  /**
+   * A troca excepcional da equipe depois do início (técnica 08): o comprador convida outra família
+   * até aqui, o começo do encontro seguinte. Ausente = a regra de sempre (só antes do início).
+   */
+  reopenedUntil?: string | null
+}
+
+/** O registro da troca excepcional de um lugar depois do início: quem, quando e por quê. */
+export interface LiveGroupSlotRecovery {
+  slotId: string
+  /** A vaga que saiu do lugar (`null` = o lugar estava vazio). */
+  enrollmentId: string | null
+  actorId: string
+  reason: string
+  recoveredAt: string
+  reopenedUntil: string
+}
+
+export const LIVE_GROUP_RECOVERY_REASON_MIN = 10
+export const LIVE_GROUP_RECOVERY_REASON_MAX = 500
+
+export function liveGroupRecoveryReasonIssue(reason: unknown): string | null {
+  if (typeof reason !== 'string') return 'Escreva o motivo da troca.'
+  const length = reason.trim().length
+  return length < LIVE_GROUP_RECOVERY_REASON_MIN || length > LIVE_GROUP_RECOVERY_REASON_MAX
+    ? `O motivo da troca tem de ${LIVE_GROUP_RECOVERY_REASON_MIN} a ${LIVE_GROUP_RECOVERY_REASON_MAX} caracteres.`
+    : null
+}
+
+/**
+ * Até quando o lugar aceita convite: antes do início, o primeiro encontro; depois, só o lugar
+ * reaberto pela equipe, até `reopenedUntil`. `null` = não aceita convite agora.
+ */
+export function liveGroupInvitationDeadline(input: {
+  slot: Pick<LiveGroupSlot, 'reopenedUntil'>
+  sessionStarts: readonly string[]
+  now: number
+}): string | null {
+  const starts = input.sessionStarts.map((value) => Date.parse(value)).sort((a, b) => a - b)
+  const first = starts[0]
+  if (first === undefined || !Number.isFinite(first)) return null
+  if (first > input.now) return new Date(first).toISOString()
+  const reopened = input.slot.reopenedUntil ? Date.parse(input.slot.reopenedUntil) : Number.NaN
+  return Number.isFinite(reopened) && reopened > input.now ? new Date(reopened).toISOString() : null
 }
 
 export interface LiveGroupBooking {
@@ -46,6 +92,8 @@ export interface LiveGroupBooking {
   purchase?: LiveSeatPurchase | null
   /** A desistência no prazo (o pedido que o funil devolve). */
   withdrawal?: { requestedAt: string; orderId: string; componentId: string } | null
+  /** As trocas excepcionais de lugar feitas pela equipe depois do início. */
+  recoveries?: LiveGroupSlotRecovery[]
 }
 
 /**

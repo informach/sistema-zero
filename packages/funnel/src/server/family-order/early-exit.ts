@@ -6,6 +6,7 @@ import {
   FamilyEarlyExitRequestSchema,
   type FamilyEarlyExitState,
   type FamilyEarlyExitView,
+  type FamilyWorkshopRefundView,
   type LicenseEarlyEndSource,
   type PartialRefundReceipt,
 } from '@sistemazero/core/commerce/family-order'
@@ -137,6 +138,8 @@ export type EarlyExitDeps = Readonly<{
   refunds: PartialRefunds
   clock(): Date
   log(message: string, meta?: Record<string, unknown>): void
+  /** As devoluções de oficina da família, mostradas na mesma visão (`workshop-refund-overview.ts`). */
+  workshopRefunds?: (familyId: string) => Promise<FamilyWorkshopRefundView[]>
 }>
 
 const OverviewBody = z.strictObject({ familyId: z.uuid() })
@@ -376,9 +379,10 @@ export function createEarlyExits(deps: EarlyExitDeps) {
       authority.assertFor('early-exits', body)
       const { familyId } = OverviewBody.parse(body)
       const now = clock()
-      const [facts, exits] = await Promise.all([
+      const [facts, exits, workshopRefunds] = await Promise.all([
         store.candidates(familyId, now, authority),
         store.list(familyId, authority),
+        deps.workshopRefunds ? deps.workshopRefunds(familyId) : Promise.resolve(null),
       ])
       if (facts.length > 200 || exits.length > 200)
         throw new FamilyOrderConflictError(
@@ -415,7 +419,11 @@ export function createEarlyExits(deps: EarlyExitDeps) {
         ]
       })
       authority.assertCurrent()
-      return { candidates, exits: [...exits] }
+      return {
+        candidates,
+        exits: [...exits],
+        ...(workshopRefunds ? { workshopRefunds } : {}),
+      }
     },
 
     /** Pede a saída agora (ou retoma a mesma operação). */

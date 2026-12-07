@@ -164,6 +164,7 @@ function buildApp(
     adultRemovalCases?: AdultRemovalCaseService
     adultRemovalOperations?: AdultRemovalOperationService
     familyManagement?: HttpDeps['familyManagement']
+    familySelection?: HttpDeps['familySelection']
     familyProfiles?: HttpDeps['familyProfiles']
     consents?: HttpDeps['consents']
     parentProfileDetails?: HttpDeps['parentProfileDetails']
@@ -377,6 +378,7 @@ function buildApp(
     adultRemovalCases: opts.adultRemovalCases,
     adultRemovalOperations: opts.adultRemovalOperations,
     familyManagement: opts.familyManagement,
+    ...(opts.familySelection ? { familySelection: opts.familySelection } : {}),
     familyProfiles: opts.familyProfiles,
     consents: opts.consents,
     parentProfileDetails: opts.parentProfileDetails,
@@ -2026,6 +2028,41 @@ describe('Auth admin routes (/auth/admin/users)', () => {
     expect(
       (await app.handle(post(path, { accountId: 'invalid', profileId }, headers))).status,
     ).toBe(400)
+  })
+
+  test('vínculo de oficina: o segundo responsável da família também escolhe a criança', async () => {
+    const asked: string[] = []
+    const { app, users, profilesRepo } = buildApp({
+      familySelection: {
+        async canSelectProfile(accountId, profileId) {
+          asked.push(`${accountId}:${profileId}`)
+          return accountId === guardianId
+        },
+      },
+    })
+    const ownerId = seedUser(users, { email: 'titular@example.com' })
+    const guardianId = seedUser(users, { email: 'segundo@example.com' })
+    const strangerId = seedUser(users, { email: 'outra@example.com' })
+    const profileId = seedProfile(profilesRepo, { accountUserId: ownerId, name: 'Alice' })
+    const path = '/auth/internal/profiles/ownership'
+    const headers = { 'x-internal-token': INTERNAL_TOKEN }
+    const family = (accountId: string) => ({ accountId, profileId, familyAdult: true })
+    expect(await (await app.handle(post(path, family(guardianId), headers))).json()).toMatchObject({
+      valid: true,
+      fullName: 'Alice',
+    })
+    // Sem o pedido (o Institutions), o segundo responsável não passa: só a dona.
+    expect(
+      await (await app.handle(post(path, { accountId: guardianId, profileId }, headers))).json(),
+    ).toEqual({ valid: false })
+    expect(await (await app.handle(post(path, family(strangerId), headers))).json()).toEqual({
+      valid: false,
+    })
+    // O titular não passa pela régua da família.
+    expect(
+      await (await app.handle(post(path, { accountId: ownerId, profileId }, headers))).json(),
+    ).toMatchObject({ valid: true })
+    expect(asked).toEqual([`${guardianId}:${profileId}`, `${strangerId}:${profileId}`])
   })
 
   test('diretório interno de recados exige token e exclui contas inativas, órfãos e perfis arquivados', async () => {

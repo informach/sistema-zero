@@ -48,6 +48,7 @@ export function workshopTicketTerms(hold: LiveSeatHoldView): Terms {
       title: hold.title,
       occurrences: hold.occurrences.length,
       occurrencePriceCents: hold.occurrencePriceCents,
+      formation: hold.formation ? { ...hold.formation, timeZone: hold.timeZone } : null,
     }),
   )
 }

@@ -1,4 +1,5 @@
 import { pensaStudioProjectId } from './pensa-studio-link'
+import { retryAfterMs } from './retry-after'
 
 /** A device must download a committed restoration before saving over that game. */
 const PREFIX = 'sz:pensa-restore:'
@@ -142,4 +143,71 @@ export async function reconcilePensaOpen(input: {
     throw new PensaOpenRefused(
       'A versão guardada deste jogo ainda não chegou aqui. Feche o jogo em outras abas e tente de novo.',
     )
+}
+
+/**
+ * Virada, lote V2: a restauração do jogo grava no armazenamento antigo das criações (a reserva da
+ * revisão no `restore_prepare` e o jogo no `restore_commit`). Com a fonte pausada para a virada, o
+ * BFF devolve 503 `CREATION_SOURCE_MIGRATING` com `retry-after`. O pedido fica pendente (o mesmo
+ * corpo, com o mesmo `requestId`) e volta sozinho depois da espera, até
+ * `PENSA_SOURCE_PAUSE_RETRIES` vezes; depois, a recusa chega à tela com a frase de sempre e o
+ * Pensa guarda o mesmo `requestId` para a próxima tentativa.
+ * - A pausa no `restore_prepare`: nada foi gravado, e a repetição termina a restauração.
+ * - A pausa entre o `restore_prepare` e o `restore_commit`: o BFF aborta a operação em espera (o
+ *   abort não grava no V1), ela fica cancelada e não vence sozinha. A repetição com o mesmo
+ *   `requestId` recebe 409 ("Este pedido já foi usado."), e o Pensa começa outro pedido. A cópia
+ *   de proteção já feita fica guardada.
+ * - A cópia (`POST /checkpoints`) não grava no V1 e nunca recebe o 503 da pausa: a espera para
+ *   ela é só defensiva.
+ * A marca da restauração (acima) só nasce da resposta que confirma: a pausa não mexe nela.
+ */
+export const PENSA_SOURCE_PAUSE_RETRIES = 2
+/** Sem `retry-after`, o mesmo do Members (30 s); com ele, entre 1 s e 30 s por espera. */
+const PENSA_SOURCE_PAUSE_DEFAULT_MS = 30_000
+const PENSA_SOURCE_PAUSE_CAP_MS = 30_000
+const PENSA_CHECKPOINT_WRITE =
+  /^\/projects\/[0-9a-f-]{36}\/checkpoints(?:\/[0-9a-f-]{36}\/restore)?$/
+
+function errorCode(body: unknown): string | null {
+  if (!body || typeof body !== 'object' || !('error' in body)) return null
+  const error = body.error
+  if (!error || typeof error !== 'object' || !('code' in error)) return null
+  return typeof error.code === 'string' ? error.code : null
+}
+
+/** Só a cópia (`POST /checkpoints`) e a restauração (`POST /checkpoints/<id>/restore`). */
+export function isPensaCheckpointWrite(path: string, method: string | undefined): boolean {
+  return method === 'POST' && PENSA_CHECKPOINT_WRITE.test(path)
+}
+
+/** Envia e, na pausa da fonte das criações, espera o `retry-after` e envia o mesmo pedido. */
+export async function sendPensaWithSourcePause(
+  path: string,
+  method: string | undefined,
+  send: () => Promise<Response>,
+  wait: (ms: number) => Promise<void> = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+): Promise<Response> {
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await send()
+    if (
+      response.status !== 503 ||
+      attempt >= PENSA_SOURCE_PAUSE_RETRIES ||
+      !isPensaCheckpointWrite(path, method)
+    )
+      return response
+    const body: unknown = await response
+      .clone()
+      .json()
+      .catch(() => null)
+    if (errorCode(body) !== 'CREATION_SOURCE_MIGRATING') return response
+    await wait(
+      Math.max(
+        1000,
+        retryAfterMs(response.headers.get('retry-after'), {
+          defaultMs: PENSA_SOURCE_PAUSE_DEFAULT_MS,
+          capMs: PENSA_SOURCE_PAUSE_CAP_MS,
+        }),
+      ),
+    )
+  }
 }

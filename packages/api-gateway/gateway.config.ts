@@ -2136,6 +2136,20 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
+    // A troca excepcional de um lugar da turma exclusiva depois do início: só a administração,
+    // com o motivo gravado na turma, e auditada aqui também.
+    {
+      id: 'members-admin-live-group-slot-recover',
+      methods: ['POST'],
+      pathPattern: '/members/admin/live/cohorts/:id/group/slots/:slotId/recover',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4096,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
     {
       id: 'members-admin-live-write',
       methods: ['POST', 'PATCH'],

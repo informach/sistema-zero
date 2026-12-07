@@ -39,7 +39,10 @@ async function setup() {
       ),
     },
   )
-  const cohort = async (sale: { occurrencePriceCents: number } | null, capacity = 2) => {
+  const cohort = async (
+    sale: { occurrencePriceCents: number; minimumPaidSeats?: number } | null,
+    capacity = 2,
+  ) => {
     const created = await live.createCohort(admin, course.id, {
       title: sale ? 'Turma à venda' : 'Turma da equipe',
       timeZone: 'America/Sao_Paulo',
@@ -65,6 +68,23 @@ async function setup() {
 }
 
 describe('turmas à venda na vitrine da família (Etapa 4)', () => {
+  test('a turma com mínimo mostra o prazo de decisão e sai da vitrine depois dele sem confirmar', async () => {
+    const f = await setup()
+    const forming = await f.cohort({ occurrencePriceCents: 8990, minimumPaidSeats: 3 })
+    const [offer] = (await f.live.catalog(f.parentNow(), 'parents')).offers ?? []
+    expect(offer).toMatchObject({
+      cohortId: forming.id,
+      formation: {
+        state: 'forming',
+        minimumPaidSeats: 3,
+        decisionAt: '2026-11-11T17:00:00.000Z',
+        paidSeats: 0,
+      },
+    })
+    f.setTime('2026-11-11T17:00:00.000Z')
+    expect((await f.live.catalog(f.parentNow(), 'parents')).offers).toEqual([])
+  })
+
   test('a turma aberta à venda aparece com os encontros e o preço, fora da agenda', async () => {
     const f = await setup()
     const onSale = await f.cohort({ occurrencePriceCents: 8990 })

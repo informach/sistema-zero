@@ -168,6 +168,9 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
     'registro do apagamento das criações do sujeito e fila da retirada dos prefixos',
   ),
   learner_profile_erasure_fences: held('a cerca da exclusão (perfil sem linha canônica)'),
+  legacy_creation_erasure_intents: held(
+    'a intenção da purga da conta (registro da própria exclusão, só da purga)',
+  ),
   subject_domain_review_receipts: held('recibo da revisão de domínio'),
   profile_allocations: held(ACCESS),
   learner_materialization_operations: held(ACCESS),

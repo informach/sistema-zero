@@ -652,20 +652,38 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       const actor = await account()
       if (actor instanceof NextResponse) return actor
       if (!actor) return failure('Conta adulta necessária.', 403)
-      const result = await deps.gateway.gatewayFetchHmac('/funnel/internal/commerce/pending', {
-        method: 'POST',
-        body: { account: actor, origin: { kind: 'community' } },
+      const PendingSchema = z.object({
+        items: z.array(
+          z.object({ checkoutId: z.uuid(), origin: CommerceOriginSchema, title: z.string() }),
+        ),
       })
-      const parsed = z
-        .object({
-          items: z.array(
-            z.object({ checkoutId: z.uuid(), origin: CommerceOriginSchema, title: z.string() }),
-          ),
+      const read = async (account: CommerceActor) => {
+        const result = await deps.gateway.gatewayFetchHmac('/funnel/internal/commerce/pending', {
+          method: 'POST',
+          body: { account, origin: { kind: 'community' } },
         })
-        .safeParse(result.body)
-      if (result.status !== 200 || !parsed.success)
-        return failure('Não foi possível conferir suas compras em andamento.')
-      return NextResponse.json(parsed.data, { headers: { 'cache-control': 'no-store' } })
+        const parsed = PendingSchema.safeParse(result.body)
+        return result.status === 200 && parsed.success ? parsed.data.items : null
+      }
+      const own = await read(actor)
+      if (!own) return failure('Não foi possível conferir suas compras em andamento.')
+      // O curso para pais no Família corre no público do Kids (o produto é de lá): a compra dele em
+      // andamento também aparece aqui, e só ela (nenhuma outra compra do público Kids).
+      let parentCourses: typeof own = []
+      if (deps.parentCourseOffer && actor.audience !== 'kids') {
+        const kids = await read({ ...actor, audience: 'kids' })
+        if (!kids) return failure('Não foi possível conferir suas compras em andamento.')
+        for (const item of kids)
+          if (item.origin.kind === 'offer' && (await deps.parentCourseOffer(item.origin.offerRef)))
+            parentCourses.push(item)
+      }
+      parentCourses = parentCourses.filter(
+        (item) => !own.some((known) => known.checkoutId === item.checkoutId),
+      )
+      return NextResponse.json(
+        { items: [...own, ...parentCourses] },
+        { headers: { 'cache-control': 'no-store' } },
+      )
     },
   }
   return { commerce, commercePromotions, commercePending }

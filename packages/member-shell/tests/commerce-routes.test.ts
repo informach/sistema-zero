@@ -133,11 +133,34 @@ function setup() {
       async gatewayFetchHmac<T>(path: string, options?: CallOpts) {
         calls.push({ path, body: options?.body })
         if (path.endsWith('/pending'))
-          return reply<T>({
-            items: [
-              { checkoutId: '60000000-0000-4000-8000-000000000001', origin, title: offer.name },
-            ],
-          })
+          return reply<T>(
+            (options?.body as { account?: { audience?: string } } | undefined)?.account
+              ?.audience === 'kids'
+              ? {
+                  // As compras do público Kids: o curso para pais e uma que não é dele.
+                  items: [
+                    {
+                      checkoutId: '60000000-0000-4000-8000-000000000002',
+                      origin: { kind: 'offer', offerRef: 'curso-para-pais' },
+                      title: 'Curso para pais',
+                    },
+                    {
+                      checkoutId: '60000000-0000-4000-8000-000000000003',
+                      origin: { kind: 'offer', offerRef: 'outro-produto-kids' },
+                      title: 'Outro produto',
+                    },
+                  ],
+                }
+              : {
+                  items: [
+                    {
+                      checkoutId: '60000000-0000-4000-8000-000000000001',
+                      origin,
+                      title: offer.name,
+                    },
+                  ],
+                },
+          )
         if (path.endsWith('/recover')) return reply<T>(recovery.body, recovery.status)
         if (path.endsWith('/default-offer')) return reply<T>({ offer })
         if (path.endsWith('/quote'))
@@ -417,6 +440,19 @@ describe('blocos e cards comerciais autenticados', () => {
     expect(q.calls.map((c) => c.path)).toEqual(['/funnel/internal/commerce/recover'])
     q.setRecovery(503, null)
     expect((await q.routes.commerce.POST(request({ action: 'inspect', origin }))).status).toBe(503)
+  })
+  test('no Família, as pendentes trazem também a compra do curso para pais (público Kids), só ela', async () => {
+    const q = setup()
+    q.setParentRefs(['curso-para-pais'])
+    const body = await (await q.routes.commercePending.GET()).json()
+    expect(body.items.map((item: { checkoutId: string }) => item.checkoutId)).toEqual([
+      '60000000-0000-4000-8000-000000000001',
+      '60000000-0000-4000-8000-000000000002',
+    ])
+    // Sem a venda do curso para pais, só as do próprio público.
+    q.setParentRefs(null)
+    const own = await (await q.routes.commercePending.GET()).json()
+    expect(own.items).toHaveLength(1)
   })
   test('R04: Minhas compras lista as próprias operações e inspeciona por ID sem depender da apresentação', async () => {
     const q = setup()

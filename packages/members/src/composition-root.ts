@@ -1497,7 +1497,7 @@ export async function createApplication(env: Env): Promise<Application> {
   const userDataPurgeRepository = new DrizzleUserDataPurgeRepository(db)
   const purgeUserData = new PurgeUserDataService(userDataPurgeRepository)
   const creationCleanup = new CreationCleanupService(
-    new DrizzleCreationCleanupRepository(db),
+    new DrizzleCreationCleanupRepository(db, logger),
     clock,
   )
 
