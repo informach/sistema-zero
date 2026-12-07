@@ -84,22 +84,12 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <section className="sz-band">
         <div className="sz-page flex flex-col gap-5 pt-7 pb-9 md:pb-12">
           <BackLink
+            // Trilhas por faixa (U2): a Jornada adulta saiu; o curso volta para Aprender ou para a
+            // trilha dele.
             href={
-              parents
-                ? FAMILIA_ROUTES.aprender
-                : course.curriculum?.level
-                  ? `/criar/jornada/etapa/${course.curriculum.level}`
-                  : course.curriculum?.masteryId
-                    ? `/criar/jornada/maestrias/${course.curriculum.masteryId}`
-                    : `/aprender/trilhas/${track}`
+              parents || course.curriculum ? FAMILIA_ROUTES.aprender : `/aprender/trilhas/${track}`
             }
-            label={
-              parents
-                ? 'Aprender'
-                : course.curriculum
-                  ? 'Voltar ao meu caminho'
-                  : `Trilha ${trackLabel(track)}`
-            }
+            label={parents || course.curriculum ? 'Aprender' : `Trilha ${trackLabel(track)}`}
           />
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
             <div className="sz-card-sm sz-mira relative aspect-video w-full overflow-hidden bg-(--topo) shadow-[0_24px_48px_rgb(0_0_0/0.45)] lg:w-[30rem] lg:flex-none">

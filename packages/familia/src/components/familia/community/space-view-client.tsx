@@ -14,7 +14,7 @@ import { Input } from '@sistemazero/ui/input'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ArrowLeft, Flag, Lock, MessageCircle, MessagesSquare, Plus, Send } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { StageDot, StageFace, StageLine } from '@/components/community/journey/stage'
 import { BackLink, PageBand, PageBody } from '@/components/community/page'
@@ -115,7 +115,7 @@ export function SpaceViewClient({
    * O fórum como a própria página (a Comunidade do Família, `/comunidade`): o título e a frase são
    * da página, sem o "voltar".
    */
-  embedded?: { title: string; lead: string } | null
+  embedded?: { title: string; lead: string; tabs?: ReactNode } | null
 }) {
   const agreements = useCommunityAgreement(slug === CREATOR_CLUB_SLUGS.adult, `${slug}:${viewerId}`)
   const attachmentsAllowed = slug !== CREATOR_CLUB_SLUGS.adult
@@ -471,7 +471,9 @@ export function SpaceViewClient({
     if (embedded)
       return (
         <>
-          <PageBand title={embedded.title} lead={embedded.lead} />
+          <PageBand title={embedded.title} lead={embedded.lead}>
+            {embedded.tabs}
+          </PageBand>
           <PageBody className="pt-7">
             <p role="status" className="sz-card p-6 text-muted-foreground">
               Não foi possível abrir a Comunidade agora. Tente de novo em instantes.
@@ -569,7 +571,9 @@ export function SpaceViewClient({
   // ── O fórum: canais, tópicos e conversa lado a lado no computador; um de cada vez no celular ──
   const paneOpen = Boolean(thread) || showNew
   const band = embedded ? (
-    <PageBand title={embedded.title} lead={embedded.lead} actions={<ModerationNotices />} />
+    <PageBand title={embedded.title} lead={embedded.lead} actions={<ModerationNotices />}>
+      {embedded.tabs}
+    </PageBand>
   ) : (
     <PageBand
       compact

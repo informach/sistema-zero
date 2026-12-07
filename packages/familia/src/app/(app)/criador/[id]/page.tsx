@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic'
  * resto cai no Mural, de onde vem a maioria dos links).
  */
 const ORIGINS = {
-  mural: { href: '/criar/mural', label: 'Voltar para o Mural' },
+  mural: { href: '/comunidade/mural', label: 'Voltar para o Mural' },
   ranking: { href: '/ranking', label: 'Voltar para o ranking' },
   perfil: { href: '/conta', label: 'Voltar para Meu perfil' },
 } as const

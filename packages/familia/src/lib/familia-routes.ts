@@ -11,11 +11,10 @@ export const FAMILIA_ROUTES = {
   bibliotecas: '/aprender/bibliotecas',
   experimentar: '/aprender/bibliotecas/experimentar',
   comunidade: '/comunidade',
+  // Trilhas por faixa (U2): Criar é a página das ferramentas e das criações; o Mural mora na
+  // Comunidade; a Jornada adulta saiu (as trilhas Realizador estão em Aprender).
   criar: '/criar',
-  jornada: '/criar/jornada',
-  maestrias: '/criar/jornada/maestrias',
-  ferramentas: '/criar/ferramentas',
-  mural: '/criar/mural',
+  mural: '/comunidade/mural',
   minhaFamilia: '/minha-familia',
   oficinasDaFamilia: '/minha-familia/oficinas',
   conta: '/conta',
@@ -30,9 +29,6 @@ const segment = (value: string) => encodeURIComponent(value)
 
 /** A trilha de cursos (2D ou 3D, a régua de `lib/course-levels`). */
 export const trilhaHref = (track: string) => `${FAMILIA_ROUTES.aprender}/trilhas/${segment(track)}`
-
-/** A página de uma etapa da Jornada do Criador (o `level` estável do posto). */
-export const etapaHref = (level: string) => `${FAMILIA_ROUTES.jornada}/etapa/${segment(level)}`
 
 /** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
 export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>
@@ -50,22 +46,25 @@ export const turmaInteiraHref = (cohortId: string) =>
 export const conviteDeOficinaHref = (token: string) =>
   `${FAMILIA_ROUTES.conviteDeOficina}#${encodeURIComponent(token)}`
 
-/** Uma área de Maestria. */
-export const maestriaHref = (areaId: string) => `${FAMILIA_ROUTES.maestrias}/${segment(areaId)}`
-
 /**
  * Os endereços antigos e para onde foram. Só páginas (GET): nenhuma rota `/api` mudou. O 308 do
  * Next mantém o método e a consulta (`?thread=` do Mural, `?q=` do catálogo).
  * ⚠️ `/cursos` é só a raiz: `/cursos/<curso>` e as aulas continuam onde estão.
- * `/criar` não entra aqui: é uma página de verdade (abre a Jornada), e um 308 ficaria guardado no
- * navegador se a área Criar ganhar uma página própria.
+ * Trilhas por faixa (U2): a Jornada adulta (etapas e Maestrias) leva para Aprender, onde ficam as
+ * trilhas Realizador; as Ferramentas viraram a própria página Criar; o Mural foi para a Comunidade.
  */
 export const FAMILIA_REDIRECTS: readonly { source: string; destination: string }[] = [
   { source: '/cursos', destination: FAMILIA_ROUTES.aprender },
   { source: '/cursos/trilha/:track', destination: `${FAMILIA_ROUTES.aprender}/trilhas/:track` },
-  { source: '/cursos/etapa/:level', destination: `${FAMILIA_ROUTES.jornada}/etapa/:level` },
-  { source: '/maestrias', destination: FAMILIA_ROUTES.maestrias },
-  { source: '/maestrias/:area', destination: `${FAMILIA_ROUTES.maestrias}/:area` },
+  { source: '/cursos/etapa/:level', destination: FAMILIA_ROUTES.aprender },
+  { source: '/maestrias', destination: FAMILIA_ROUTES.aprender },
+  { source: '/maestrias/:area', destination: FAMILIA_ROUTES.aprender },
+  { source: '/criar/jornada', destination: FAMILIA_ROUTES.aprender },
+  { source: '/criar/jornada/etapa/:level', destination: FAMILIA_ROUTES.aprender },
+  { source: '/criar/jornada/maestrias', destination: FAMILIA_ROUTES.aprender },
+  { source: '/criar/jornada/maestrias/:area', destination: FAMILIA_ROUTES.aprender },
+  { source: '/criar/ferramentas', destination: FAMILIA_ROUTES.criar },
+  { source: '/criar/mural', destination: FAMILIA_ROUTES.mural },
   { source: '/certificados', destination: FAMILIA_ROUTES.certificados },
   { source: '/mural-dos-criadores-adulto', destination: FAMILIA_ROUTES.mural },
   { source: '/compras', destination: FAMILIA_ROUTES.compras },

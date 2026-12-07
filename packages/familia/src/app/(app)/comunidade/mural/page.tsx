@@ -5,6 +5,7 @@ import { Plus, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { SpaceViewClient } from '@/components/familia/community/space-view-client'
+import { ComunidadeTabs } from '@/components/familia/comunidade-tabs'
 import {
   FamilyShowcase,
   MuralAudienceSwitch,
@@ -14,8 +15,8 @@ import {
   FamilyMuralSessionBoundary,
   FamilyShowcaseFeed,
 } from '@/components/familia/criar/family-showcase-feed'
-import { CriarTabs } from '@/components/familia/criar-tabs'
 import { cn } from '@/lib/cn'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { readFamilyShowcase } from '@/lib/family-showcase'
 import { muralVisitor } from '@/lib/mural-visitor'
 import { getCreativeToolsState } from '@/server/creative-tools'
@@ -67,7 +68,7 @@ export default async function AdultShowcasePage({
     <>
       <PageBand
         kicker="Mural dos Criadores"
-        title="Criar jogos"
+        title="Comunidade"
         lead={
           visitor
             ? 'Jogos prontos da comunidade. Jogue no navegador.'
@@ -78,7 +79,7 @@ export default async function AdultShowcasePage({
           // O visitante não publica: o recado da lista (`ReadOnlyNote`) já leva à continuidade.
           visitor ? undefined : (
             <Link
-              href={studioReady ? '/estudio' : '/criar/ferramentas'}
+              href={studioReady ? '/estudio' : FAMILIA_ROUTES.criar}
               prefetch={false}
               className="sz-btn"
             >
@@ -88,11 +89,11 @@ export default async function AdultShowcasePage({
           )
         }
       >
-        <CriarTabs current="mural" />
+        <ComunidadeTabs current="mural" />
         <MuralAudienceSwitch current="adultos" />
         <nav aria-label="Filtros do Mural" className="mt-2 flex flex-wrap items-center gap-2">
           <Link
-            href="/criar/mural"
+            href={FAMILIA_ROUTES.mural}
             prefetch={false}
             aria-current={!challengeKey && sort === 'recent' ? 'page' : undefined}
             className={filterClass(!challengeKey && sort === 'recent')}
@@ -100,7 +101,7 @@ export default async function AdultShowcasePage({
             Novidades
           </Link>
           <Link
-            href="/criar/mural?ordem=plays"
+            href={`${FAMILIA_ROUTES.mural}?ordem=plays`}
             prefetch={false}
             aria-current={!challengeKey && sort === 'plays' ? 'page' : undefined}
             className={filterClass(!challengeKey && sort === 'plays')}
@@ -109,7 +110,7 @@ export default async function AdultShowcasePage({
           </Link>
           {challenge ? (
             <Link
-              href="/criar/mural?desafio=1"
+              href={`${FAMILIA_ROUTES.mural}?desafio=1`}
               prefetch={false}
               aria-current={challengeKey ? 'page' : undefined}
               className={filterClass(Boolean(challengeKey))}
@@ -170,10 +171,10 @@ async function FamilyMuralPage() {
       ) : null}
       <PageBand
         kicker="Mural dos Criadores"
-        title="Criar jogos"
+        title="Comunidade"
         lead="As criações da sua família reunidas num só lugar."
       >
-        <CriarTabs current="mural" />
+        <ComunidadeTabs current="mural" />
         <MuralAudienceSwitch current="familia" />
       </PageBand>
       <PageBody className="gap-8 pt-9">

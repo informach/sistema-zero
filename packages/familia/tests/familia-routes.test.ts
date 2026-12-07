@@ -2,11 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  etapaHref,
   FAMILIA_REDIRECTS,
   FAMILIA_ROUTES,
   familiaRedirects,
-  maestriaHref,
   trilhaHref,
 } from '../src/lib/familia-routes'
 
@@ -47,26 +45,28 @@ describe('os endereços do Família (proposta de 03/12/2026)', () => {
     expect(Object.fromEntries(FAMILIA_REDIRECTS.map((r) => [r.source, r.destination]))).toEqual({
       '/cursos': '/aprender',
       '/cursos/trilha/:track': '/aprender/trilhas/:track',
-      '/cursos/etapa/:level': '/criar/jornada/etapa/:level',
-      '/maestrias': '/criar/jornada/maestrias',
-      '/maestrias/:area': '/criar/jornada/maestrias/:area',
+      '/cursos/etapa/:level': '/aprender',
+      '/maestrias': '/aprender',
+      '/maestrias/:area': '/aprender',
+      '/criar/jornada': '/aprender',
+      '/criar/jornada/etapa/:level': '/aprender',
+      '/criar/jornada/maestrias': '/aprender',
+      '/criar/jornada/maestrias/:area': '/aprender',
+      '/criar/ferramentas': '/criar',
+      '/criar/mural': '/comunidade/mural',
       '/certificados': '/aprender/certificados',
-      '/mural-dos-criadores-adulto': '/criar/mural',
+      '/mural-dos-criadores-adulto': '/comunidade/mural',
       '/compras': '/conta/compras',
       '/perfil': '/conta',
     })
   })
 
-  test('o next.config.ts usa a tabela, e /criar abre a Jornada pela página', () => {
+  test('o next.config.ts usa a tabela', () => {
     const config = readFileSync(join(import.meta.dir, '..', 'next.config.ts'), 'utf8')
     expect(config).toContain('return familiaRedirects()')
-    const criar = readFileSync(join(APP, 'criar', 'page.tsx'), 'utf8')
-    expect(criar).toContain('redirect(FAMILIA_ROUTES.jornada)')
   })
 
   test('os links com parâmetro escapam o segmento', () => {
     expect(trilhaHref('2d')).toBe('/aprender/trilhas/2d')
-    expect(etapaHref('a b')).toBe('/criar/jornada/etapa/a%20b')
-    expect(maestriaHref('x/y')).toBe('/criar/jornada/maestrias/x%2Fy')
   })
 })

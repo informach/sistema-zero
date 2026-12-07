@@ -537,7 +537,7 @@ const MORE_LINKS: readonly { href: string; label: string; icon: LucideIcon }[] =
   { href: '/ranking', label: 'Ranking e liga', icon: Trophy },
   { href: '/meu-avatar', label: 'Meu avatar 3D', icon: UserRound },
   { href: '/quarto', label: 'Meu espaço 3D', icon: Armchair },
-  { href: '/criar/ferramentas', label: 'Ferramentas de criação', icon: Monitor },
+  { href: '/criar', label: 'Ferramentas de criação', icon: Monitor },
 ]
 
 function MoreLinks() {

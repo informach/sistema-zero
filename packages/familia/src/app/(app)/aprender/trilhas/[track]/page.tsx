@@ -197,7 +197,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
               Publique no Mural dos Criadores e veja quantas vezes ele foi jogado.
             </p>
           </div>
-          <Link href="/criar/mural" prefetch={false} className="sz-btn-white">
+          <Link href="/comunidade/mural" prefetch={false} className="sz-btn-white">
             Ver o Mural
           </Link>
         </section>

@@ -88,7 +88,7 @@ export function ToolNotice({
                 Ver o pacote da família
               </Link>
             ) : null}
-            <Link href="/criar/ferramentas" prefetch={false} className="sz-btn-outline">
+            <Link href="/criar" prefetch={false} className="sz-btn-outline">
               Voltar para Criar
             </Link>
           </div>

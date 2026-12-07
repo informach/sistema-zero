@@ -141,7 +141,7 @@ describe('ToolNotice por motivo', () => {
     const html = renderToStaticMarkup(<ToolNotice tool="molda" />)
     expect(html).toContain('Esta ferramenta ainda não está liberada para sua conta.')
     expect(html).not.toContain('Ver o pacote da família')
-    expect(html).toContain('href="/criar/ferramentas"')
+    expect(html).toContain('href="/criar"')
   })
 
   test('consulta indisponível e suporte somente-leitura não mostram motivo', () => {
