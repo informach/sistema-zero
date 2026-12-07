@@ -86,7 +86,7 @@ describe('A2: G3 e G4, a Visão da unidade', () => {
     expect(screen.getByText('Escola Ipê Amarelo · semana de 8 a 12 de março')).toBeTruthy()
     expect(screen.getByText('86 de 88')).toBeTruthy()
     expect(screen.getByText('Para mais alunos, peça vagas no contrato.')).toBeTruthy()
-    expect(screen.getByText('Jornada · A Chave do Farol · aula 1')).toBeTruthy()
+    expect(screen.getByText('Curso · A Chave do Farol · aula 1')).toBeTruthy()
     expect(screen.getByText('2 alunos esperando o acesso')).toBeTruthy()
     expect(screen.getByText('Tablet 08 sem uso há 12 dias')).toBeTruthy()
     expect(screen.getByText('3 de 4 professores. O plano está completo.')).toBeTruthy()
@@ -324,6 +324,10 @@ describe('A2: G5, G6 e G7', () => {
       grade: 'ef6',
       shift: 'manha',
       capacity: 40,
+      // Trilhas por faixa (U3): a faixa segue a sugestão do 6º ano (Inventor, sem a escolha do
+      // Zappy) e o ranking da turma começa desligado.
+      ageBand: 'inventor',
+      rankingEnabled: false,
     })
     expect(screen.getByText('Turma 6º B criada.')).toBeTruthy()
   })

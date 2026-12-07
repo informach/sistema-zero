@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 71ffece117ec08f2bb1953d1bf9d8193d9ee1f6c769e31a4361e21854d8bf8bd
+ * Fontes SHA-256: 6a12e50c440460ced072fc8abc19ebce11da8eb886af118920016bc1956c7f5b
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -847,7 +847,8 @@
     font-size: 15px;
     text-decoration: none;
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill[aria-current="true"] {
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill[aria-current="true"],
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill[aria-current="page"] {
     background: var(--sz-escola-ink);
     border-color: var(--sz-escola-ink);
     color: var(--sz-escola-card);
@@ -894,6 +895,60 @@
     font-weight: 800;
     font-size: 13px;
     color: #fff;
+  }
+  /* As Trilhas do professor (trilhas por faixa, U3: prancha Esc-Trilhas): "Outras faixas" abre as
+     faixas que não são das turmas; cada item da trilha numa linha, com o número no círculo (verde
+     feito, azul o próximo, cinza o resto); os desafios no cartão de borda tracejada amarela. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill-more > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track > li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--sz-escola-line);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track-step {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 14px;
+    background: var(--sz-escola-page);
+    color: var(--sz-escola-ink-muted);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track-step[data-state="done"] {
+    background: var(--sz-escola-success);
+    color: var(--sz-escola-on-action);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track-step[data-state="current"] {
+    background: var(--sz-escola-action);
+    color: var(--sz-escola-on-action);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-challenge {
+    border: 2px dashed var(--sz-escola-cta-step);
+    background: var(--sz-escola-cta-surface);
   }
   /* O ranking do mês da turma (trilhas por faixa, U3: prancha GE-Turma): uma linha por aluno, com a
      posição, a inicial, o apelido e o nome do cadastro, e o XP; linhas alternadas no fundo da página. */

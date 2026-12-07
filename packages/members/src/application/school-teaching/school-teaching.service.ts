@@ -1,21 +1,25 @@
 import { ActivityPublicationContentSchema } from '@sistemazero/core/activity-library'
+import { AgeBandSchema, nextAgeBand } from '@sistemazero/core/age-bands'
+import { findBnccSkill } from '@sistemazero/core/bncc'
 import {
   SCHOOL_MODULE_LIBRARY_SLUGS,
   SCHOOL_TEACHING_LESSONS_MAX,
+  type SchoolBandTrackItemView,
+  type SchoolBandTracksView,
+  type SchoolBandTrackView,
   type SchoolFormationView,
-  type SchoolJourneyCourseRole,
-  type SchoolJourneyCourseView,
-  type SchoolJourneyView,
   type SchoolLessonCardView,
   type SchoolLibraryActivityView,
   type SchoolLibraryView,
 } from '@sistemazero/core/institutions'
+import type { SocioemotionalSkill } from '@sistemazero/core/socioemotional'
+import type {
+  LearnerTrackReader,
+  OpenableTrackItem,
+  PublishedBandTrack,
+} from '../../domain/band-tracks/band-tracks'
 import type { Course, Lesson, ModuleWithLessons } from '../../domain/course/course'
 import { isCourseAccessible } from '../../domain/course/course'
-import {
-  KidsJourneyInitializingError,
-  KidsJourneyUnavailableError,
-} from '../../domain/kids-journey/kids-journey.errors'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { CreationSourceModeReader } from '../../domain/ports/creation-source-mode.port'
 import type { LearningRepository } from '../../domain/ports/learning-repository.port'
@@ -24,7 +28,8 @@ import {
   familyProfileTabletLessonDrafts,
   schoolLessonTabletCompletion,
 } from '../../domain/school-access/school-lesson'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import { ValidationError } from '../../domain/shared/errors'
+import type { BandAuthoringService } from '../band-authoring/band-authoring.service'
 import type { LessonCurriculumRefsService } from '../lesson-curriculum/lesson-curriculum-refs.service'
 
 /** As aulas publicadas do curso, em ordem (módulo e aula), como a execução da Jornada numera. */
@@ -36,7 +41,7 @@ function unique<T>(list: readonly T[]): T[] {
   return [...new Set(list)]
 }
 
-/** O curso da Jornada que a escola atribui: o canônico (Kids, das crianças, gravado) publicado. */
+/** O curso que a escola atribui: o canônico (Kids, das crianças, gravado) publicado. */
 function journeyCourse(course: Course | undefined): course is Course {
   return Boolean(
     course &&
@@ -48,15 +53,25 @@ function journeyCourse(course: Course | undefined): course is Course {
   )
 }
 
+/** O curso abre no app Escola: o das trilhas (o canônico das crianças) ou o da formação. */
+function opensInSchool(course: Course | undefined): course is Course {
+  return Boolean(
+    course &&
+      isCourseAccessible(course.status) &&
+      (journeyCourse(course) ||
+        (course.origin === 'app_specific' && course.destination === 'escola')),
+  )
+}
+
 /**
  * Sistema Zero Escola, lote A3 (05/12/2026): o que quem dá aula lê do Members no app Escola. Só
  * leitura. A régua de quem pergunta é a da rota (a sessão do app Escola com vínculo de equipe, sem a
  * sessão de suporte). Nada aqui lê dado de aluno: o conteúdo é o de autoria (igual para todas as
  * escolas) e o progresso é o da PRÓPRIA conta adulta de quem pede (a Jornada do professor).
  *
- * - `journey`: os postos do currículo publicado e, no posto pedido, os cursos da trilha (2D e 3D) e a
- *   missão, com as aulas publicadas e as conclusões da conta. Os ids são os canônicos da Jornada
- *   compartilhada, os que a escola atribui.
+ * - `bandTracks` (trilhas por faixa, U3): as trilhas publicadas de uma faixa, com as aulas de cada
+ *   curso (as que a escola atribui), as marcações (BNCC e competências), os desafios da faixa à
+ *   frente, o guia da faixa e as conclusões da conta.
  * - `lessons`: o cartão de até 20 aulas da Jornada (curso, tempo, BNCC, a conclusão da conta e se a
  *   aula conclui no tablet da escola, pela régua `schoolTabletCompletion` do C2).
  * - `library`: a Biblioteca Escolar publicada, com o resumo de cada atividade no ar.
@@ -66,7 +81,10 @@ function journeyCourse(course: Course | undefined): course is Course {
 export class SchoolTeachingService {
   constructor(
     private readonly deps: {
-      curriculum: Pick<KidsJourneyQueryService, 'publishedCurriculum'>
+      /** Trilhas por faixa (U3): as trilhas publicadas do Kids e as seguintes de cada uma. */
+      tracks: Pick<LearnerTrackReader, 'published' | 'byIds'>
+      /** As faixas (o guia de cada uma) e as áreas, como a autoria editou. */
+      bands: Pick<BandAuthoringService, 'bands' | 'areas'>
       courses: Pick<
         CourseRepository,
         | 'findCoursesByIds'
@@ -85,73 +103,153 @@ export class SchoolTeachingService {
     },
   ) {}
 
-  async journey(accountId: string, level?: string): Promise<SchoolJourneyView> {
-    const curriculum = await this.publishedCurriculum()
-    if (!curriculum) return { stages: [], stage: null }
-    const stages = curriculum.stages.map((stage) => ({ level: stage.level, title: stage.title }))
-    const picked = curriculum.stages.find((stage) => stage.level === level) ?? curriculum.stages[0]
-    if (!picked) return { stages, stage: null }
-    const roles: [SchoolJourneyCourseRole, string][] = [
-      ['base2d', picked.base2dCourseId],
-      ['base3d', picked.base3dCourseId],
-      ['mission', picked.missionCourseId],
-    ]
-    const ids = unique(roles.map(([, id]) => id))
-    const [found, outlines] = await Promise.all([
-      this.deps.courses.findCoursesByIds(ids),
-      this.deps.courses.findOutlinesByCourseIds(ids, { publishedOnly: true }),
+  /**
+   * Trilhas por faixa (U3, prancha Esc-Trilhas): as trilhas publicadas do Kids na faixa pedida (a
+   * Realizador não é faixa de turma). Só entra o curso que a escola atribui (o canônico das
+   * crianças, publicado) e a atividade no ar; a trilha sem item não aparece. Os desafios são os
+   * itens marcados como desafio nas trilhas seguintes, da faixa à frente (a regra do Kids).
+   */
+  async bandTracks(accountId: string, rawBand: string | undefined): Promise<SchoolBandTracksView> {
+    const parsed = AgeBandSchema.safeParse(rawBand)
+    if (!parsed.success || parsed.data === 'realizador')
+      throw new ValidationError('Escolha a faixa de uma turma.')
+    const band = parsed.data
+    const [published, settings, areas, library] = await Promise.all([
+      this.deps.tracks.published('kids'),
+      this.deps.bands.bands(),
+      this.deps.bands.areas(),
+      this.deps.reader.libraryActivities(SCHOOL_MODULE_LIBRARY_SLUGS.biblioteca_escolar),
+    ])
+    const own = published.filter((track) => track.ageBand === band)
+    const ahead = nextAgeBand(band)
+    const nextIds = unique(own.flatMap((track) => (track.nextTrackId ? [track.nextTrackId] : [])))
+    const following =
+      ahead && nextIds.length
+        ? (await this.deps.tracks.byIds(nextIds, 'kids')).filter((t) => t.ageBand === ahead)
+        : []
+    const guideId = settings.find((item) => item.band === band)?.guideCourseId ?? null
+    const courseIds = unique([
+      ...[...own, ...following].flatMap((track) =>
+        track.items.filter((item) => item.kind === 'course').map((item) => item.id),
+      ),
+      ...(guideId ? [guideId] : []),
+    ])
+    const [found, outlines, marks] = await Promise.all([
+      this.deps.courses.findCoursesByIds(courseIds),
+      this.deps.courses.findOutlinesByCourseIds(courseIds, { publishedOnly: true }),
+      this.deps.reader.courseMarks(courseIds),
     ])
     const byId = new Map(found.map((course) => [course.id, course]))
-    const lessonIds = ids.flatMap((id) => orderedLessons(outlines.get(id)).map((l) => l.id))
-    const completions = await this.deps.reader.adultCompletions(accountId, lessonIds)
-    const courses: SchoolJourneyCourseView[] = []
-    for (const [role, id] of roles) {
-      const course = byId.get(id)
-      // Curso fora do ar (ou que não é o canônico) não aparece: a escola não conseguiria atribuir.
-      if (!journeyCourse(course)) continue
-      courses.push({
-        role,
-        courseId: course.id,
+    const assignable = courseIds.filter((id) => journeyCourse(byId.get(id)))
+    const lessonIds = assignable.flatMap((id) => orderedLessons(outlines.get(id)).map((l) => l.id))
+    const [completions, lessonRefs] = await Promise.all([
+      this.deps.reader.adultCompletions(accountId, lessonIds),
+      this.deps.refs.listForSchool(lessonIds),
+    ])
+    const refsOf = new Map(
+      lessonRefs.lessons.map((item) => [item.lessonId, item.refs.map((ref) => ref.code)]),
+    )
+    const schoolActivities = new Set(library.activities.map((activity) => activity.activityId))
+    const itemView = (item: OpenableTrackItem): SchoolBandTrackItemView | null => {
+      if (item.kind === 'activity')
+        return {
+          kind: 'activity',
+          id: item.id,
+          slug: null,
+          title: item.title,
+          subtitle: item.subtitle,
+          description: null,
+          lessons: null,
+          schoolLibrary: schoolActivities.has(item.id),
+          done: false,
+          bnccCodes: [],
+          socioSkills: [],
+        }
+      const course = byId.get(item.id)
+      if (!journeyCourse(course)) return null
+      const lessons = orderedLessons(outlines.get(course.id)).map((lesson, index) => ({
+        lessonId: lesson.id,
+        title: lesson.title,
+        number: index + 1,
+        minutes: lesson.estimatedMinutes,
+        completedAt: completions.get(lesson.id)?.toISOString() ?? null,
+      }))
+      if (!lessons.length) return null
+      const mark = marks.get(course.id)
+      return {
+        kind: 'course',
+        id: course.id,
         slug: course.slug,
         title: course.title,
-        lessons: orderedLessons(outlines.get(id)).map((lesson, index) => ({
-          lessonId: lesson.id,
-          title: lesson.title,
-          number: index + 1,
-          minutes: lesson.estimatedMinutes,
-          completedAt: completions.get(lesson.id)?.toISOString() ?? null,
-        })),
-      })
+        subtitle: course.subtitle,
+        description: course.description || null,
+        lessons,
+        schoolLibrary: false,
+        done: lessons.every((lesson) => lesson.completedAt !== null),
+        bnccCodes: unique([
+          ...(mark?.bnccCodes ?? []),
+          ...lessons.flatMap((lesson) => refsOf.get(lesson.lessonId) ?? []),
+        ]),
+        socioSkills: mark?.socioSkills ?? [],
+      }
     }
+    const trackView = (track: PublishedBandTrack): SchoolBandTrackView => ({
+      id: track.id,
+      name: track.name,
+      objective: track.objective,
+      areaSlug: track.areaSlug,
+      goals: [...track.goals],
+      items: track.items.flatMap((item) => {
+        const view = itemView(item)
+        return view ? [view] : []
+      }),
+    })
+    const tracks = own.map(trackView).filter((track) => track.items.length > 0)
+    const challengeItems = following.flatMap((track) =>
+      track.items.flatMap((item) => {
+        const view = item.challenge ? itemView(item) : null
+        return view ? [{ ...view, trackId: track.id, trackName: track.name }] : []
+      }),
+    )
+    const guide = guideId ? byId.get(guideId) : undefined
+    const used = new Set(tracks.map((track) => track.areaSlug))
     return {
-      stages,
-      stage: {
-        level: picked.level,
-        title: picked.title,
-        genre: picked.genre ?? null,
-        goal: picked.goal ?? null,
-        courses,
-      },
+      band,
+      areas: areas
+        .filter((area) => !area.archived && used.has(area.slug))
+        .map((area) => ({ slug: area.slug, name: area.name })),
+      tracks,
+      challenges: ahead && challengeItems.length ? { band: ahead, items: challengeItems } : null,
+      // O guia só entra se abrir no Escola (o curso das trilhas ou um curso da formação).
+      guide: opensInSchool(guide) ? { slug: guide.slug, title: guide.title } : null,
     }
   }
 
   /**
-   * O currículo publicado da Jornada. Revisão da A3: a política ainda sendo preparada ou não
-   * publicada é "a Jornada ainda não foi publicada" (a vista vazia), não uma falha da leitura.
+   * Trilhas por faixa (U3, prancha Esc-Relatorio): as marcações do curso de cada aula pedida (a BNCC
+   * do curso, com o texto do catálogo oficial, e as competências socioemocionais), para o relatório
+   * da escola somar às referências da própria aula.
    */
-  private async publishedCurriculum(): Promise<
-    Awaited<ReturnType<KidsJourneyQueryService['publishedCurriculum']>>['curriculum']
+  async lessonCourseMarks(
+    lessonIds: readonly string[],
+  ): Promise<
+    Map<string, { refs: { code: string; text: string }[]; socioSkills: SocioemotionalSkill[] }>
   > {
-    try {
-      return (await this.deps.curriculum.publishedCurriculum()).curriculum
-    } catch (error) {
-      if (
-        error instanceof KidsJourneyInitializingError ||
-        error instanceof KidsJourneyUnavailableError
-      )
-        return null
-      throw error
+    const courseOf = await this.deps.reader.lessonCourses(lessonIds)
+    const marks = await this.deps.reader.courseMarks(unique([...courseOf.values()]))
+    const out = new Map<
+      string,
+      { refs: { code: string; text: string }[]; socioSkills: SocioemotionalSkill[] }
+    >()
+    for (const [lessonId, courseId] of courseOf) {
+      const mark = marks.get(courseId)
+      if (!mark) continue
+      out.set(lessonId, {
+        refs: mark.bnccCodes.map((code) => ({ code, text: findBnccSkill(code)?.text ?? '' })),
+        socioSkills: mark.socioSkills,
+      })
     }
+    return out
   }
 
   async lessons(

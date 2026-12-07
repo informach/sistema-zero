@@ -843,7 +843,8 @@
     font-size: 15px;
     text-decoration: none;
   }
-  .escola-pill[aria-current="true"] {
+  .escola-pill[aria-current="true"],
+  .escola-pill[aria-current="page"] {
     background: var(--sz-escola-ink);
     border-color: var(--sz-escola-ink);
     color: var(--sz-escola-card);
@@ -890,6 +891,60 @@
     font-weight: 800;
     font-size: 13px;
     color: #fff;
+  }
+  /* As Trilhas do professor (trilhas por faixa, U3: prancha Esc-Trilhas): "Outras faixas" abre as
+     faixas que não são das turmas; cada item da trilha numa linha, com o número no círculo (verde
+     feito, azul o próximo, cinza o resto); os desafios no cartão de borda tracejada amarela. */
+  .escola-pill-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .escola-pill-more > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .escola-pill-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  .escola-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .escola-track > li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--sz-escola-line);
+  }
+  .escola-track-step {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 14px;
+    background: var(--sz-escola-page);
+    color: var(--sz-escola-ink-muted);
+  }
+  .escola-track-step[data-state="done"] {
+    background: var(--sz-escola-success);
+    color: var(--sz-escola-on-action);
+  }
+  .escola-track-step[data-state="current"] {
+    background: var(--sz-escola-action);
+    color: var(--sz-escola-on-action);
+  }
+  .escola-challenge {
+    border: 2px dashed var(--sz-escola-cta-step);
+    background: var(--sz-escola-cta-surface);
   }
   /* O ranking do mês da turma (trilhas por faixa, U3: prancha GE-Turma): uma linha por aluno, com a
      posição, a inicial, o apelido e o nome do cadastro, e o XP; linhas alternadas no fundo da página. */

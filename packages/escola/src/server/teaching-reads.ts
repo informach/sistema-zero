@@ -1,8 +1,9 @@
 import 'server-only'
 import {
   SCHOOL_TEACHING_LESSONS_MAX,
+  type SchoolBandTracksView,
+  type SchoolClassAgeBand,
   type SchoolFormationView,
-  type SchoolJourneyView,
   type SchoolLessonCardView,
   type SchoolLibraryView,
 } from '@sistemazero/core/institutions'
@@ -40,16 +41,23 @@ async function readMembers<T>(
   }
 }
 
-/** O mapa da Jornada: os postos e o posto pedido (sem dizer, o primeiro). P4. */
-export const readJourney = cache((level?: string) =>
-  readMembers<SchoolJourneyView>(
-    '/members/school/journey',
-    (body) => Array.isArray(body.stages) && (body.stage === null || isObject(body.stage)),
-    level ? { query: { level } } : {},
+/**
+ * Trilhas por faixa (U3, prancha Esc-Trilhas): as trilhas publicadas de uma faixa, com as aulas de
+ * cada curso, os desafios, o guia e o que a conta de quem lê já fez.
+ */
+export const readBandTracks = cache((band: SchoolClassAgeBand) =>
+  readMembers<SchoolBandTracksView>(
+    '/members/school/band-tracks',
+    (body) =>
+      body.band === band &&
+      Array.isArray(body.tracks) &&
+      Array.isArray(body.areas) &&
+      (body.challenges === null || isObject(body.challenges)),
+    { query: { band } },
   ),
 )
 
-/** O cartão de até 20 aulas da Jornada (P1, P4 e P7). Sem aula pedida, a lista vazia. */
+/** O cartão de até 20 aulas de curso (P1, P7 e as Trilhas). Sem aula pedida, a lista vazia. */
 export async function readLessonCards(
   lessonIds: readonly string[],
 ): Promise<SchoolRead<{ lessons: SchoolLessonCardView[] }>> {

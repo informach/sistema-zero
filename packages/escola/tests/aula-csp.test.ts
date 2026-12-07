@@ -64,3 +64,14 @@ describe('A4: a CSP e a folha da aula no Escola', () => {
     expect(semComentarios.lastIndexOf('@import')).toBeLessThan(semComentarios.indexOf('@source'))
   })
 })
+
+// Trilhas por faixa (U3): a Jornada saiu do Escola. O link salvo (a área, o curso e a aula) leva às
+// Trilhas com o mesmo slug e o mesmo id, de forma permanente (308).
+describe('os endereços antigos da Jornada', () => {
+  test('/jornada e tudo debaixo dela vão para /trilhas, permanentes', async () => {
+    expect(await nextConfig.redirects?.()).toEqual([
+      { source: '/jornada', destination: '/trilhas', permanent: true },
+      { source: '/jornada/:path*', destination: '/trilhas/:path*', permanent: true },
+    ])
+  })
+})

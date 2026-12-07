@@ -122,7 +122,7 @@ describe('A2: G12, as contas do relatório', () => {
       {
         code: 'EF05CO04',
         text: 'Criar e simular algoritmos =SOMA(1)',
-        where: ['Jornada · A Chave do Farol · aula 1'],
+        where: ['Curso · A Chave do Farol · aula 1'],
         withRecord: 2,
       },
     ])

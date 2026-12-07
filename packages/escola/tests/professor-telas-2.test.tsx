@@ -71,7 +71,7 @@ beforeEach(() => {
 const conteudo = {
   kind: 'jornada_aula' as const,
   id: data.AULA_3,
-  label: 'Jornada · A Chave do Farol · aula 3',
+  label: 'Curso · A Chave do Farol · aula 3',
   title: 'A luz do farol',
   meta: 'cerca de 40 min',
   tabletCompletion: false,
@@ -224,7 +224,7 @@ describe('A3: P5 Atribuir atividade', () => {
       />,
     )
     expect(screen.getByRole('link', { name: 'Trocar' }).getAttribute('href')).toBe(
-      `/jornada?turma=${data.T5A}`,
+      `/trilhas?turma=${data.T5A}`,
     )
   })
 })
@@ -279,7 +279,7 @@ describe('A3: P6 Em sala', () => {
     expect(kpi('Fazendo')).toBe('2')
     expect(kpi('Para você olhar')).toBe('1')
     expect(
-      has('Terça, 9 de março · 15h às 15h50 · Jornada · A Chave do Farol · aula 3: A luz do farol'),
+      has('Terça, 9 de março · 15h às 15h50 · Curso · A Chave do Farol · aula 3: A luz do farol'),
     ).toBe(true)
     expect(has('Theo Almeida Costa')).toBe(true)
     expect(has(/desliga sozinha no fim da aula \(15h50\)/)).toBe(true)
@@ -353,7 +353,7 @@ describe('A3: P7 Resultado da atividade', () => {
     expect(screen.getByRole('link', { name: '5º B' }).getAttribute('href')).toBe(
       `/turmas/${data.T5B}`,
     )
-    expect(has('Jornada · A Chave do Farol · aula 3 · 5º B · prazo 16/03 · 22 alunos')).toBe(true)
+    expect(has('Curso · A Chave do Farol · aula 3 · 5º B · prazo 16/03 · 22 alunos')).toBe(true)
     expect(has('fizeram antes, em casa')).toBe(true)
     expect(has(/No tablet da escola esta aula não é concluída/)).toBe(true)
     // D3: a galeria da aula abriu no tablet; só fecha sem trabalhos desta aula para escolher.
@@ -535,13 +535,12 @@ describe('A3: P8 Trabalho do aluno', () => {
 })
 
 describe('A3: P9 Formação', () => {
-  test('as trilhas com o progresso, os encontros, a Jornada e o certificado', () => {
+  test('as trilhas com o progresso, os encontros, o caminho para as Trilhas e o certificado', () => {
     render(
       <FormacaoView
         data={{
           courses: data.formation,
           meetings: data.meetings,
-          journey: { stage: 'Faísca', done: 2, total: 8 },
           certificates: data.certificates as never,
         }}
       />,
@@ -551,7 +550,10 @@ describe('A3: P9 Formação', () => {
     expect(has('Concluída')).toBe(true)
     expect(has('Feito')).toBe(true)
     expect(has('Revisão do primeiro mês')).toBe(true)
-    expect(has(/Faísca · 2 de 8 aulas/)).toBe(true)
+    // Trilhas por faixa (U3): no lugar da Jornada do professor, o cartão fixo que leva às Trilhas.
+    expect(screen.getByRole('heading', { name: 'As trilhas das suas turmas' })).toBeTruthy()
+    expect(has(/Sua Jornada do professor/)).toBe(false)
+    expect(link('Ir para as Trilhas')).toBe('/trilhas')
     expect(has('Tablets na sala')).toBe(true)
     expect(screen.getByRole('button', { name: 'Baixar o certificado' })).toBeTruthy()
   })
@@ -572,7 +574,6 @@ describe('A3: P9 Formação', () => {
             },
           ],
           meetings: [],
-          journey: null,
           certificates: [],
         }}
       />,
@@ -587,7 +588,7 @@ describe('A3: P9 Formação', () => {
   })
 
   test('sem trilhas publicadas e sem certificado: os textos do canvas', () => {
-    render(<FormacaoView data={{ courses: [], meetings: [], journey: null, certificates: [] }} />)
+    render(<FormacaoView data={{ courses: [], meetings: [], certificates: [] }} />)
     expect(has('As trilhas da formação ainda não foram publicadas')).toBe(true)
     expect(has(/Nenhum encontro marcado ainda/)).toBe(true)
     expect(

@@ -1388,7 +1388,7 @@ describe('Instituições no gateway', () => {
     })
     // O que quem dá aula lê do Members: só leitura, com o token interno do Members.
     for (const [metodo, caminho, id] of [
-      ['GET', '/members/school/journey', 'members-school-journey'],
+      ['GET', '/members/school/band-tracks', 'members-school-band-tracks'],
       ['POST', '/members/school/lessons', 'members-school-lessons'],
       ['GET', '/members/school/library', 'members-school-library'],
       ['GET', '/members/school/formation', 'members-school-formation'],
@@ -1407,7 +1407,9 @@ describe('Instituições no gateway', () => {
       expect(rota?.maxBodyBytes).toBe(metodo === 'POST' ? 4096 : undefined)
     }
     expect(registry.resolve('GET', '/members/school/lessons', 'v1')).toBeUndefined()
-    expect(registry.resolve('POST', '/members/school/journey', 'v1')).toBeUndefined()
+    expect(registry.resolve('POST', '/members/school/band-tracks', 'v1')).toBeUndefined()
+    // A Jornada da escola saiu (trilhas por faixa, U3): a rota não existe mais na borda.
+    expect(registry.resolve('GET', '/members/school/journey', 'v1')).toBeUndefined()
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -1417,7 +1419,7 @@ describe('Instituições no gateway', () => {
     for (const [metodo, caminho] of [
       ['GET', alunos],
       ['GET', atencao],
-      ['GET', '/members/school/journey'],
+      ['GET', '/members/school/band-tracks'],
       ['POST', '/members/school/lessons'],
       ['GET', '/members/school/library'],
       ['GET', '/members/school/formation'],

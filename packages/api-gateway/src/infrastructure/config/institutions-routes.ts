@@ -1093,13 +1093,13 @@ export function institutionsGateway(opts: {
         pathPattern: `${espacoBase}/school/attention`,
         timeoutMs: 15_000,
       },
-      // O que quem dá aula lê do Members (P1, P3, P4, P7 e P9): o mapa da Jornada, o cartão da aula,
+      // O que quem dá aula lê do Members (P1, P3, P7, P9 e as Trilhas): as trilhas da faixa, o cartão da aula,
       // a Biblioteca Escolar e as trilhas da formação. Qualquer conta ativa chega; o Members só
       // responde à sessão do app Escola com vínculo de equipe (`x-auth-app` e
       // `x-auth-institutions`, que só a borda injeta), sem a sessão de suporte. Só leitura.
       ...(
         [
-          ['members-school-journey', 'GET', '/members/school/journey'],
+          ['members-school-band-tracks', 'GET', '/members/school/band-tracks'],
           ['members-school-lessons', 'POST', '/members/school/lessons'],
           ['members-school-library', 'GET', '/members/school/library'],
           ['members-school-formation', 'GET', '/members/school/formation'],

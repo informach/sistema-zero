@@ -97,18 +97,37 @@ describe('A3: as leituras do espaço da escola para o professor', () => {
 })
 
 describe('A3: o que o professor lê do Members', () => {
-  test('a Jornada leva o posto; o cartão da aula vai por POST e sem aula nem pergunta', async () => {
+  test('as trilhas levam a faixa; o cartão da aula vai por POST e sem aula nem pergunta', async () => {
+    // Trilhas por faixa (U3): `readBandTracks` tomou o lugar da leitura da Jornada (por posto).
+    const tracks = { band: 'construtor', areas: [], tracks: [], challenges: null, guide: null }
     replies = {
-      '/members/school/journey': { status: 200, body: data.journey },
+      '/members/school/band-tracks': { status: 200, body: tracks },
       '/members/school/lessons': { status: 200, body: { lessons: [data.lessonCard] } },
     }
-    expect((await teaching.readJourney('noob')).ok).toBe(true)
+    expect(await teaching.readBandTracks('construtor')).toEqual({ ok: true, data: tracks })
     expect(await teaching.readLessonCards([])).toEqual({ ok: true, data: { lessons: [] } })
     expect((await teaching.readLessonCards([AULA, AULA])).ok).toBe(true)
     expect(calls).toEqual([
-      { path: '/members/school/journey', opts: { query: { level: 'noob' } } },
+      { path: '/members/school/band-tracks', opts: { query: { band: 'construtor' } } },
       { path: '/members/school/lessons', opts: { method: 'POST', body: { lessonIds: [AULA] } } },
     ])
+  })
+
+  test('as trilhas de outra faixa ou sem as listas são erro (502)', async () => {
+    replies = {
+      '/members/school/band-tracks': {
+        status: 200,
+        body: { band: 'inventor', areas: [], tracks: [], challenges: null, guide: null },
+      },
+    }
+    expect(await teaching.readBandTracks('faisca')).toEqual({ ok: false, status: 502 })
+    replies = {
+      '/members/school/band-tracks': {
+        status: 200,
+        body: { band: 'faisca', areas: [], challenges: null },
+      },
+    }
+    expect(await teaching.readBandTracks('faisca')).toEqual({ ok: false, status: 502 })
   })
 
   test('a biblioteca, a formação e os certificados conferem a forma; a recusa vira o status', async () => {

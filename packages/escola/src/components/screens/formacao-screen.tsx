@@ -6,12 +6,12 @@ import type { CertificateView } from '@sistemazero/member-shell/lib/types'
 import { escolaCourseHref, escolaLessonHref } from '@/lib/escola-course'
 import { formatMeeting, formatShortDay } from '@/lib/escola-format'
 import { formationFocus } from '@/lib/teaching'
-import { Chip, EmptyCard, ErrorCard, PageHead, ProgressBar } from '../escola-ui'
+import { Chip, EmptyCard, ErrorCard, PageHead } from '../escola-ui'
 import { CertificateDownload } from './certificate-download'
 
 /**
  * P9 Formação: as trilhas da formação (cursos específicos do Escola, publicados pela equipe do
- * Sistema Zero) com o progresso da própria conta, os encontros da implantação, a Jornada do
+ * Sistema Zero) com o progresso da própria conta, os encontros da implantação, o caminho para as
  * professor e os certificados das trilhas concluídas. A4: "Continuar" e "Começar" abrem a próxima
  * aula da trilha no Escola (`/formacao/cursos/<trilha>/aulas/<aula>`), pela licença do professor.
  */
@@ -20,8 +20,6 @@ export interface FormacaoData {
   courses: SchoolFormationCourseView[] | null
   /** Os encontros da implantação; `null` quando não carregaram. */
   meetings: SchoolImplantationStepView[] | null
-  /** A Jornada do professor no primeiro posto ("Faísca · 2 de 8 aulas"); `null` sem leitura. */
-  journey: { stage: string; done: number; total: number } | null
   /** Os certificados das trilhas da formação; `null` quando não carregaram. */
   certificates: CertificateView[] | null
 }
@@ -200,24 +198,14 @@ export function FormacaoView({ data }: { data: FormacaoData }) {
               ))
             )}
           </section>
-          <section className="escola-card" aria-labelledby="p9-jornada">
-            <h2 id="p9-jornada">Sua Jornada do professor</h2>
-            {data.journey ? (
-              <>
-                <ProgressBar
-                  value={data.journey.done}
-                  max={data.journey.total}
-                  label={`${data.journey.done} de ${data.journey.total} aulas de ${data.journey.stage}`}
-                />
-                <p className="escola-sm escola-sub">
-                  {`${data.journey.stage} · ${data.journey.done} de ${data.journey.total} aulas. Fazer a aula antes da turma ajuda a prever onde ela trava.`}
-                </p>
-              </>
-            ) : (
-              <p className="escola-sm escola-sub">A sua Jornada não carregou agora.</p>
-            )}
-            <a className="escola-link" href="/jornada">
-              Ir para a Jornada
+          <section className="escola-card" aria-labelledby="p9-trilhas">
+            <h2 id="p9-trilhas">As trilhas das suas turmas</h2>
+            <p className="escola-sm escola-sub">
+              Faça os itens das trilhas com a sua conta antes da turma: ajuda a prever onde ela
+              trava. Seus projetos ficam com você.
+            </p>
+            <a className="escola-link" href="/trilhas">
+              Ir para as Trilhas
             </a>
           </section>
           <section className="escola-card" aria-labelledby="p9-certificado">

@@ -111,8 +111,8 @@ export function TurmaView({ data }: { data: TurmaData }) {
   )
 }
 
-/** Escolher o que atribuir sem perder a turma: a Jornada e a biblioteca levam `turma` até o P5. */
-function assignHref(klass: SchoolClassView, where: 'jornada' | 'atividades') {
+/** Escolher o que atribuir sem perder a turma: as Trilhas e a biblioteca levam `turma` até o P5. */
+function assignHref(klass: SchoolClassView, where: 'trilhas' | 'atividades') {
   return `/${where}?turma=${klass.id}`
 }
 
@@ -131,7 +131,7 @@ function ActivitiesTab({ data }: { data: TurmaData }) {
                 </p>
                 <h2 id="p2-atual">{teacherActivityTitle(open.activity.content)}</h2>
               </div>
-              <a className="escola-btn" data-size="sm" href={assignHref(klass, 'jornada')}>
+              <a className="escola-btn" data-size="sm" href={assignHref(klass, 'trilhas')}>
                 Atribuir nova
               </a>
             </div>
@@ -170,13 +170,13 @@ function ActivitiesTab({ data }: { data: TurmaData }) {
             title="Nenhuma atividade aberta nesta turma"
             text={
               klass.libraryCovered
-                ? 'Escolha uma aula da Jornada ou uma atividade da Biblioteca Escolar para a turma.'
-                : 'Escolha uma aula da Jornada para a turma. Esta turma não tem a Biblioteca Escolar.'
+                ? 'Escolha uma aula das Trilhas ou uma atividade da Biblioteca Escolar para a turma.'
+                : 'Escolha uma aula das Trilhas para a turma. Esta turma não tem a Biblioteca Escolar.'
             }
             action={
               <div className="escola-wrap">
-                <a className="escola-btn" data-size="sm" href={assignHref(klass, 'jornada')}>
-                  Escolher na Jornada
+                <a className="escola-btn" data-size="sm" href={assignHref(klass, 'trilhas')}>
+                  Escolher nas Trilhas
                 </a>
                 {klass.libraryCovered ? (
                   <a className="escola-btn2" data-size="sm" href={assignHref(klass, 'atividades')}>

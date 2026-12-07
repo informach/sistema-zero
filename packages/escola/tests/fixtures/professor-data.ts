@@ -9,7 +9,6 @@ import {
   type SchoolClassStudentView,
   type SchoolClassView,
   type SchoolFormationCourseView,
-  type SchoolJourneyView,
   type SchoolLessonCardView,
   type SchoolLibraryView,
   type SchoolTeacherAttentionView,
@@ -298,60 +297,6 @@ export const roster: SchoolClassStudentView[] = [
     activatedAt: null,
   },
 ]
-
-export const journey: SchoolJourneyView = {
-  stages: [
-    { level: 'noob', title: 'Faísca' },
-    { level: 'coder', title: 'Construtor' },
-    { level: 'hacker', title: 'Inventor' },
-  ],
-  stage: {
-    level: 'noob',
-    title: 'Faísca',
-    genre: 'Blocos · Jogo 2D e 3D',
-    goal: 'Eu faço o jogo lembrar e decidir.',
-    courses: [
-      {
-        role: 'base2d',
-        courseId: CHAVE,
-        slug: 'a-chave-do-farol',
-        title: 'A Chave do Farol',
-        lessons: [
-          {
-            lessonId: AULA_1,
-            title: 'O personagem ganha movimento',
-            number: 1,
-            minutes: 35,
-            completedAt: '2027-02-20T12:00:00.000Z',
-          },
-          {
-            lessonId: AULA_2,
-            title: 'A chave muda o curso',
-            number: 2,
-            minutes: 40,
-            completedAt: '2027-02-21T12:00:00.000Z',
-          },
-          { lessonId: AULA_3, title: 'A luz do farol', number: 3, minutes: 40, completedAt: null },
-        ],
-      },
-      {
-        role: 'base3d',
-        courseId: ILHA,
-        slug: 'a-ilha-do-farol',
-        title: 'A Ilha do Farol',
-        lessons: [
-          {
-            lessonId: AULA_ILHA,
-            title: 'A mesma ilha, com profundidade',
-            number: 1,
-            minutes: 45,
-            completedAt: null,
-          },
-        ],
-      },
-    ],
-  },
-}
 
 export const lessonCard: SchoolLessonCardView = {
   lessonId: AULA_3,

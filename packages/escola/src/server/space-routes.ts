@@ -101,7 +101,7 @@ const dueOn = (raw: Body) => {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null
 }
 
-/** O conteúdo da atividade: a aula da Jornada ou a atividade da Biblioteca Escolar. */
+/** O conteúdo da atividade: a aula do curso ou a atividade da Biblioteca Escolar. */
 const activityContent = (raw: Body) => {
   const value = raw.content
   if (!isRecord(value)) return null

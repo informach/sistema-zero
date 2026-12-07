@@ -29,7 +29,7 @@ export const metadata = { title: 'Turmas' }
 /**
  * G7 Turmas para a gestão e a coordenação. O professor vê "Minhas turmas" (P1, A3): as turmas dele
  * (`class_teachers`), a atividade aberta de cada uma com o andamento, o que pede a atenção, a aula
- * da Jornada que vale fazer antes e a formação. "Pede sua atenção" vem contado no serviço das escolas
+ * de curso que vale fazer antes e a formação. "Pede sua atenção" vem contado no serviço das escolas
  * (revisão da A3): todas as abertas das turmas da pessoa e as encerradas com recado sem ler. C4: e os
  * jogos esperando o mural das turmas dela ("Olhar" leva à aba "Mural da turma").
  */
@@ -56,7 +56,7 @@ export default async function TurmasPage() {
           }),
         )
       : null
-    // A aula da Jornada em andamento que a pessoa ainda não fez na Jornada do professor.
+    // A aula de curso em andamento que a pessoa ainda não fez com a própria conta.
     const lessonIds = (items ?? []).flatMap((item) =>
       item.activity?.content.kind === 'jornada_aula' ? [item.activity.content.id] : [],
     )

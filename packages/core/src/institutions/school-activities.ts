@@ -58,7 +58,7 @@ export type SchoolActivityContentKind = (typeof SCHOOL_ACTIVITY_CONTENT_KINDS)[n
 export const SCHOOL_ACTIVITY_CONTENT_KIND_LABELS: Readonly<
   Record<SchoolActivityContentKind, string>
 > = {
-  jornada_aula: 'Jornada',
+  jornada_aula: 'Curso',
   biblioteca_atividade: 'Biblioteca Escolar',
 }
 

@@ -1,5 +1,6 @@
 import { Elysia, t } from 'elysia'
 import type { LessonCurriculumRefsService } from '../../../application/lesson-curriculum/lesson-curriculum-refs.service'
+import type { SchoolTeachingService } from '../../../application/school-teaching/school-teaching.service'
 import { assertInternalCaller, requireAdmin, resolveUserId } from '../auth'
 import { assertSchoolStaffSession } from './school-teaching.routes'
 
@@ -57,6 +58,11 @@ export const SCHOOL_CURRICULUM_REFS_MAX_LESSONS = 60
 
 export interface SchoolCurriculumRefsRoutesDeps {
   service: Pick<LessonCurriculumRefsService, 'listForSchool'>
+  /**
+   * Trilhas por faixa (U3): as marcações do curso de cada aula (a BNCC do curso e as competências
+   * socioemocionais). Sem ela, só as referências da aula e nenhuma competência.
+   */
+  courseMarks?: Pick<SchoolTeachingService, 'lessonCourseMarks'>
   internalToken?: string
 }
 
@@ -65,7 +71,8 @@ export interface SchoolCurriculumRefsRoutesDeps {
  * que atribuiu, no app Escola.
  *
  * - `POST /members/school/curriculum-refs` `{lessonIds}` (até 60 aulas): `{lessons: [{lessonId,
- *   refs}]}`. Só a sessão do app Escola com vínculo de equipe com uma escola (os cabeçalhos que só a
+ *   refs, socioSkills}]}` (trilhas por faixa, U3: a BNCC da aula e a do curso, sem repetir, e as
+ *   competências socioemocionais do curso). Só a sessão do app Escola com vínculo de equipe com uma escola (os cabeçalhos que só a
  *   borda injeta, `x-auth-app` e `x-auth-institutions`); a sessão de perfil, a do Kids e a de outro
  *   app recebem 403. É conteúdo de autoria da equipe do Sistema Zero, igual para todas as escolas.
  *   Revisão da A2: a sessão de suporte (`x-auth-impersonator-id` ou o modo de impersonação) também
@@ -79,10 +86,29 @@ export function schoolCurriculumRefsRoutes(deps: SchoolCurriculumRefsRoutesDeps)
     })
     .post(
       '/curriculum-refs',
-      ({ headers, body }) => {
+      async ({ headers, body }) => {
         // A3: a mesma régua das leituras de quem dá aula (`school-teaching.routes.ts`).
         assertSchoolStaffSession(headers)
-        return deps.service.listForSchool(body.lessonIds)
+        const [own, course] = await Promise.all([
+          deps.service.listForSchool(body.lessonIds),
+          deps.courseMarks?.lessonCourseMarks(body.lessonIds) ?? new Map(),
+        ])
+        // A BNCC da aula primeiro, depois a do curso que ela ainda não tem (sem repetir o código).
+        return {
+          lessons: own.lessons.map((lesson) => {
+            const marks = course.get(lesson.lessonId)
+            const codes = new Set(lesson.refs.map((ref) => ref.code))
+            const extra = (marks?.refs ?? []).filter((ref) => !codes.has(ref.code))
+            return {
+              lessonId: lesson.lessonId,
+              refs: [
+                ...lesson.refs,
+                ...extra.map((ref, index) => ({ ...ref, position: lesson.refs.length + index })),
+              ],
+              socioSkills: marks?.socioSkills ?? [],
+            }
+          }),
+        }
       },
       {
         body: t.Object(

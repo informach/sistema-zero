@@ -1917,6 +1917,18 @@ export async function createApplication(env: Env): Promise<Application> {
     repository: new DrizzleLessonCurriculumRefsRepository(db),
     clock,
   })
+  // A3: o que quem dá aula lê no app Escola (as trilhas da faixa, o cartão da aula, a Biblioteca
+  // Escolar e a formação); U3: também as marcações do curso de cada aula, no relatório.
+  const schoolTeaching = new SchoolTeachingService({
+    tracks: new DrizzleLearnerTrackReader(db),
+    bands: new BandAuthoringService(bandAuthoringRepository),
+    courses,
+    content: learningRepository,
+    refs: curriculumRefs,
+    reader: new DrizzleSchoolTeachingReader(db),
+    // Revisão do C3: a régua do perfil da família segue o modo da fonte global das criações.
+    creationSource: new DrizzleCreationSourceModeReader(db),
+  })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
     ...(adultRemovalPeer
@@ -2396,20 +2408,15 @@ export async function createApplication(env: Env): Promise<Application> {
       service: curriculumRefs,
     },
     // A2: a mesma leitura para a equipe da escola, no relatório do app Escola (G12).
-    schoolCurriculumRefs: { internalToken: env.INTERNAL_API_TOKEN, service: curriculumRefs },
-    // A3: o que quem dá aula lê no app Escola (o mapa da Jornada, o cartão da aula, a Biblioteca
-    // Escolar e as trilhas da formação), com a régua da equipe da escola.
+    schoolCurriculumRefs: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: curriculumRefs,
+      courseMarks: schoolTeaching,
+    },
+    // A3: o que quem dá aula lê no app Escola, com a régua da equipe da escola.
     schoolTeaching: {
       internalToken: env.INTERNAL_API_TOKEN,
-      service: new SchoolTeachingService({
-        curriculum: kidsJourneyQuery,
-        courses,
-        content: learningRepository,
-        refs: curriculumRefs,
-        reader: new DrizzleSchoolTeachingReader(db),
-        // Revisão do C3: a régua do perfil da família segue o modo da fonte global das criações.
-        creationSource: new DrizzleCreationSourceModeReader(db),
-      }),
+      service: schoolTeaching,
     },
     // Sistema Zero Escola, lote E4: o conteúdo da atividade da escola (a revisão publicada pela
     // régua da execução da Jornada) e as tentativas com origem `institution_assignment`.

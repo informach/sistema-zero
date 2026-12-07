@@ -205,7 +205,8 @@ describe('a atividade da escola no core (E4)', () => {
       join(import.meta.dir, '../src/institutions/school-activities.ts'),
       'utf8',
     )
-    const imports = [...source.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1])
+    // A importação pode quebrar em várias linhas (`import {\n  a,\n  b,\n} from './x'`).
+    const imports = [...source.matchAll(/^import [^;]*? from '([^']+)'/gm)].map((m) => m[1])
     expect(imports).toEqual(['./assignments', './index', './school', './school-students'])
   })
 })

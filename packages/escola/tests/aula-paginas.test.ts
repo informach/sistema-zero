@@ -4,7 +4,8 @@ import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
  * A4: as páginas do curso e da aula no Escola, chamadas como função (sem Next). A borda é dublê (o
  * `gatewayFetchReadonly` falso) e o portão registra a área e o `next` que cada página manda. Aqui
  * se prova o que cada página faz com cada resposta do Members: o curso e a aula abertos, a recusa
- * (sem a licença), a trava da Jornada, a trava da aula anterior, o endereço movido (J7) e o 404.
+ * (sem a licença), a trava da aula anterior, o endereço movido (J7) e o 404. Trilhas por faixa (U3):
+ * o curso inteiro não trava mais (saiu o 423 do curso pela Jornada); só a aula trava pela anterior.
  */
 // A env do member-shell (o `getEnv` da página da aula): só o segredo de dev, sem `.env`.
 process.env.JWT_HS256_SECRET ??= 'segredo-de-teste-da-a4-com-32-caracteres'
@@ -66,21 +67,21 @@ mock.module('next/navigation', () => ({
     throw new Error(`NEXT_REDIRECT ${to}`)
   },
   useRouter: () => ({ refresh() {}, push() {}, replace() {} }),
-  usePathname: () => '/jornada',
+  usePathname: () => '/trilhas',
 }))
 afterAll(() => {
   mock.module('next/navigation', () => previousNavigation)
 })
 
-const { default: JornadaCursoPage } = await import('../src/app/(escola)/jornada/cursos/[slug]/page')
+const { default: TrilhasCursoPage } = await import('../src/app/(escola)/trilhas/cursos/[slug]/page')
 const { default: FormacaoCursoPage } = await import(
   '../src/app/(escola)/formacao/cursos/[slug]/page'
 )
 const { default: FormacaoAulaPage } = await import(
   '../src/app/(escola)/formacao/cursos/[slug]/aulas/[lessonId]/page'
 )
-const { default: JornadaAulaPage } = await import(
-  '../src/app/(escola)/jornada/cursos/[slug]/aulas/[lessonId]/page'
+const { default: TrilhasAulaPage } = await import(
+  '../src/app/(escola)/trilhas/cursos/[slug]/aulas/[lessonId]/page'
 )
 
 const ok = (body: unknown): Reply => ({ status: 200, body })
@@ -161,52 +162,39 @@ beforeEach(() => {
 describe('A4: a página do curso', () => {
   test('abre o curso pela leitura adulta do Members e manda o próprio endereço ao portão', async () => {
     replies = { [coursePath('mediador-de-criacao')]: ok(course('mediador-de-criacao')) }
-    const element = (await JornadaCursoPage(params({ slug: 'mediador-de-criacao' }))) as {
+    const element = (await TrilhasCursoPage(params({ slug: 'mediador-de-criacao' }))) as {
       props: { data: { state: string; section: string } }
     }
     expect(element.props.data.state).toBe('ok')
-    expect(element.props.data.section).toBe('jornada')
-    expect(gates).toEqual([['jornada', '/jornada/cursos/mediador-de-criacao']])
+    expect(element.props.data.section).toBe('trilhas')
+    expect(gates).toEqual([['trilhas', '/trilhas/cursos/mediador-de-criacao']])
     expect(calls).toEqual([
       { path: '/members/courses/mediador-de-criacao', opts: { query: { audience: 'adult' } } },
     ])
   })
 
-  test('403 (sem a licença do professor) e 423 (a Jornada ainda não abriu) viram texto', async () => {
+  test('403 (sem a licença do professor) vira texto', async () => {
     replies = {
       [coursePath('trilha')]: { status: 403, body: { error: { code: 'ACCESS_DENIED' } } },
     }
-    const forbidden = (await JornadaCursoPage(params({ slug: 'trilha' }))) as {
+    const forbidden = (await TrilhasCursoPage(params({ slug: 'trilha' }))) as {
       props: { data: { state: string } }
     }
     expect(forbidden.props.data.state).toBe('forbidden')
-    replies = {
-      [coursePath('trilha')]: {
-        status: 423,
-        body: { careerLock: { curriculum: { role: 'base3d', level: 'noob' } } },
-      },
-    }
-    const locked = (await JornadaCursoPage(params({ slug: 'trilha' }))) as {
-      props: { data: { state: string; lock: { title: string; message: string } } }
-    }
-    expect(locked.props.data.state).toBe('locked')
-    expect(locked.props.data.lock.message).toBe(
-      'Conclua o curso 2D da trilha para começar a versão 3D.',
-    )
   })
 
-  test('a cópia antiga mudou (J7): vai para o curso da Jornada na mesma área; 404 e slug torto', async () => {
+  test('a cópia antiga mudou (J7): vai para o curso canônico na mesma área; 404 e slug torto', async () => {
     replies = {
       [coursePath('a-chave-adulto')]: {
         status: 409,
         body: { error: { code: 'COURSE_MOVED' }, moved: { courseSlug: 'a-chave' } },
       },
     }
-    expect(await thrown(JornadaCursoPage(params({ slug: 'a-chave-adulto' })))).toBe(
-      'NEXT_REDIRECT /jornada/cursos/a-chave',
+    expect(await thrown(TrilhasCursoPage(params({ slug: 'a-chave-adulto' })))).toBe(
+      'NEXT_REDIRECT /trilhas/cursos/a-chave',
     )
-    expect(await thrown(JornadaCursoPage(params({ slug: 'nao-existe' })))).toBe('NEXT_NOT_FOUND')
-    expect(await thrown(JornadaCursoPage(params({ slug: '../pais' })))).toBe('NEXT_NOT_FOUND')
+    expect(await thrown(TrilhasCursoPage(params({ slug: 'nao-existe' })))).toBe('NEXT_NOT_FOUND')
+    expect(await thrown(TrilhasCursoPage(params({ slug: '../pais' })))).toBe('NEXT_NOT_FOUND')
     expect(calls.map((call) => call.path)).toEqual([
       '/members/courses/a-chave-adulto',
       '/members/courses/nao-existe',
@@ -251,7 +239,7 @@ describe('A4: a página da aula', () => {
       [coursePath('mediador-de-criacao')]: ok(course('mediador-de-criacao')),
       [lessonPath('mediador-de-criacao', AULA_2)]: ok(lesson(AULA_2)),
     }
-    const last = (await JornadaAulaPage(
+    const last = (await TrilhasAulaPage(
       params({ slug: 'mediador-de-criacao', lessonId: AULA_2 }),
     )) as { props: { children: { props: Record<string, unknown> } } }
     expect(last.props.children.props.nextLessonHref).toBeNull()
@@ -259,11 +247,11 @@ describe('A4: a página da aula', () => {
       [coursePath('mediador-de-criacao')]: ok(course('mediador-de-criacao')),
       [lessonPath('mediador-de-criacao', AULA_2)]: { status: 423, body: null },
     }
-    const locked = (await JornadaAulaPage(
+    const locked = (await TrilhasAulaPage(
       params({ slug: 'mediador-de-criacao', lessonId: AULA_2 }),
     )) as { props: { title: string; href: string } }
     expect(locked.props.title).toBe('Aula bloqueada')
-    expect(locked.props.href).toBe('/jornada/cursos/mediador-de-criacao')
+    expect(locked.props.href).toBe('/trilhas/cursos/mediador-de-criacao')
   })
 
   test('sem a licença (403) o recado diz o porquê; a aula da cópia antiga vai pelo mapa (J7)', async () => {
@@ -272,9 +260,12 @@ describe('A4: a página da aula', () => {
       [lessonPath('trilha', AULA_1)]: { status: 403, body: null },
     }
     const forbidden = (await FormacaoAulaPage(params({ slug: 'trilha', lessonId: AULA_1 }))) as {
-      props: { title: string; href: string }
+      props: { title: string; message: string; href: string }
     }
     expect(forbidden.props.title).toBe('Esta aula não abre para a sua conta agora')
+    expect(forbidden.props.message).toBe(
+      'Os cursos das trilhas e da formação abrem para a equipe da escola enquanto o contrato estiver em vigor. Se a sua escola tem contrato, fale com a gestão.',
+    )
     expect(forbidden.props.href).toBe('/formacao')
     replies = {
       [coursePath('a-chave-adulto')]: { status: 409, body: null },
@@ -287,31 +278,31 @@ describe('A4: a página da aula', () => {
       },
     }
     expect(
-      await thrown(JornadaAulaPage(params({ slug: 'a-chave-adulto', lessonId: AULA_1 }))),
-    ).toBe(`NEXT_REDIRECT /jornada/cursos/a-chave/aulas/${AULA_2}`)
+      await thrown(TrilhasAulaPage(params({ slug: 'a-chave-adulto', lessonId: AULA_1 }))),
+    ).toBe(`NEXT_REDIRECT /trilhas/cursos/a-chave/aulas/${AULA_2}`)
     expect(
-      await thrown(JornadaAulaPage(params({ slug: 'mediador-de-criacao', lessonId: 'nao-uuid' }))),
+      await thrown(TrilhasAulaPage(params({ slug: 'mediador-de-criacao', lessonId: 'nao-uuid' }))),
     ).toBe('NEXT_NOT_FOUND')
   })
 })
 
-// Revisão da A4: a área do endereço segue o curso lido. O curso da Jornada compartilhada mora na
-// Jornada; o curso com destino `escola`, na Formação; outro curso não abre por nenhuma das duas.
+// Revisão da A4: a área do endereço segue o curso lido. O curso canônico (origem `shared_journey`)
+// mora nas Trilhas; o curso com destino `escola`, na Formação; outro curso não abre por nenhuma das duas.
 describe('revisão da A4: a área do curso', () => {
   const trilha = (slug: string) => ({
     ...course(slug),
     origin: 'app_specific',
     destination: 'escola',
   })
-  const daJornada = (slug: string) => ({
+  const canonico = (slug: string) => ({
     ...course(slug),
     origin: 'shared_journey',
     destination: null,
   })
 
-  test('a trilha pela Jornada vai para a Formação; o curso da Jornada pela Formação vai para a Jornada', async () => {
+  test('o curso da formação pelas Trilhas vai para a Formação; o curso canônico pela Formação vai para as Trilhas', async () => {
     replies = { [coursePath('mediador-de-criacao')]: ok(trilha('mediador-de-criacao')) }
-    expect(await thrown(JornadaCursoPage(params({ slug: 'mediador-de-criacao' })))).toBe(
+    expect(await thrown(TrilhasCursoPage(params({ slug: 'mediador-de-criacao' })))).toBe(
       'NEXT_REDIRECT /formacao/cursos/mediador-de-criacao',
     )
     const own = (await FormacaoCursoPage(params({ slug: 'mediador-de-criacao' }))) as {
@@ -319,16 +310,16 @@ describe('revisão da A4: a área do curso', () => {
     }
     expect(own.props.data).toMatchObject({ state: 'ok', section: 'formacao' })
     replies = {
-      [coursePath('a-chave')]: ok(daJornada('a-chave')),
+      [coursePath('a-chave')]: ok(canonico('a-chave')),
       [lessonPath('a-chave', AULA_1)]: ok(lesson(AULA_1)),
     }
     expect(await thrown(FormacaoAulaPage(params({ slug: 'a-chave', lessonId: AULA_1 })))).toBe(
-      `NEXT_REDIRECT /jornada/cursos/a-chave/aulas/${AULA_1}`,
+      `NEXT_REDIRECT /trilhas/cursos/a-chave/aulas/${AULA_1}`,
     )
-    const player = (await JornadaAulaPage(params({ slug: 'a-chave', lessonId: AULA_1 }))) as {
+    const player = (await TrilhasAulaPage(params({ slug: 'a-chave', lessonId: AULA_1 }))) as {
       props: { children: { props: { courseHref: string } } }
     }
-    expect(player.props.children.props.courseHref).toBe('/jornada/cursos/a-chave')
+    expect(player.props.children.props.courseHref).toBe('/trilhas/cursos/a-chave')
   })
 
   test('o curso que não é de nenhuma das duas áreas é 404, no curso e na aula', async () => {
@@ -340,28 +331,29 @@ describe('revisão da A4: a área do curso', () => {
       }),
       [lessonPath('pais', AULA_1)]: ok(lesson(AULA_1)),
     }
-    expect(await thrown(JornadaCursoPage(params({ slug: 'pais' })))).toBe('NEXT_NOT_FOUND')
+    expect(await thrown(TrilhasCursoPage(params({ slug: 'pais' })))).toBe('NEXT_NOT_FOUND')
     expect(await thrown(FormacaoAulaPage(params({ slug: 'pais', lessonId: AULA_1 })))).toBe(
       'NEXT_NOT_FOUND',
     )
   })
 
-  test('a trava do curso é da Jornada: pela Formação vai para a Jornada, e o recado diz a área', async () => {
+  test('o curso inteiro não trava mais: um 423 do curso não muda de área nem vira trava', async () => {
+    // Trilhas por faixa (U3): saiu a trava do curso pela Jornada (e o desvio para a área dela). Se
+    // o Members ainda respondesse 423 no curso, a página fica na área pedida e diz que não carregou.
     const lock = {
       status: 423,
       body: { careerLock: { curriculum: { role: 'base3d', level: 'noob' } } },
     }
     replies = { [coursePath('trilha')]: lock, [lessonPath('trilha', AULA_1)]: lock }
-    expect(await thrown(FormacaoCursoPage(params({ slug: 'trilha' })))).toBe(
-      'NEXT_REDIRECT /jornada/cursos/trilha',
-    )
-    expect(await thrown(FormacaoAulaPage(params({ slug: 'trilha', lessonId: AULA_1 })))).toBe(
-      `NEXT_REDIRECT /jornada/cursos/trilha/aulas/${AULA_1}`,
-    )
-    const notice = (await JornadaAulaPage(params({ slug: 'trilha', lessonId: AULA_1 }))) as {
-      props: { kicker: string; message: string }
+    const curso = (await FormacaoCursoPage(params({ slug: 'trilha' }))) as {
+      props: { data: { state: string; section: string } }
     }
-    expect(notice.props.kicker).toBe('Jornada do professor')
-    expect(notice.props.message).toBe('Conclua o curso 2D da trilha para começar a versão 3D.')
+    expect(curso.props.data).toEqual({ section: 'formacao', state: 'error' })
+    const notice = (await TrilhasAulaPage(params({ slug: 'trilha', lessonId: AULA_1 }))) as {
+      props: { kicker: string; title: string; href: string }
+    }
+    expect(notice.props.kicker).toBe('Escola')
+    expect(notice.props.title).toBe('A aula não carregou agora')
+    expect(notice.props.href).toBe('/trilhas')
   })
 })

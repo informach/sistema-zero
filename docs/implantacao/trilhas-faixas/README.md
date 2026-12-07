@@ -331,13 +331,58 @@ fast-forward, sem push.
   trilha do Realizador, curso para pais fora da trilha completa, conciliação na faixa nova e o `/me`
   que não cai pela celebração. Testes de banco: `tests/db/track-rewards.test.ts` (10 casos).
 
+### U1 · Kids (07/12)
+- Início da Faísca (três cartões, moedas, missão de hoje, conquistas), Minhas faixas e selos no
+  Perfil, Ranking do mês e liga por faixa (some com a chave dos pais desligada), aura do avatar pela
+  divisão, menu com Trilhas e a faixa no cartão do menu, Criar com o que chega na próxima faixa,
+  celebrações de trilha completa, desafio e faixa nova, remix "na faixa X" e o desafio voltando à
+  trilha desafio. Saem o mapa da Jornada, as Maestrias e a linha do tempo (os endereços levam às
+  trilhas, com 308).
+- Divergências registradas: a página Kids-NovaFaixa não foi feita (o painel da faixa nova já cobre
+  a festa); "Minhas criações" com filtros não existe como lista única (ficam as galerias de cada
+  ferramenta).
+
+### U2 · Família (07/12)
+- Menu com Criar (Ferramentas e o Mural do curso em Comunidade), Aprender com as trilhas Realizador,
+  os guias das faixas dos filhos e a página da trilha, Minha família com a faixa e as trilhas do
+  filho (o resumo dos pais na versão 2), a aba Limites com o ranking pelo padrão da faixa, as falas
+  gravadas e o recado do Zappy, a aba Perfil explicando a faixa, Sugerir atividade pela faixa e Seu
+  progresso do adulto com as trilhas. Sai a Jornada adulta das telas.
+- Revisão do U2 corrigida (bb0a7a4ea2): o resumo dos pais lê as trilhas em melhor esforço (`tracks`
+  `unavailable`, com orçamento próprio dentro da janela), a faixa desconhecida não diz que falta a
+  data quando as fontes caíram, os nomes, cores e ferramentas das faixas vêm do catálogo da autoria
+  (`/members/age-bands` leva as ferramentas em vigor), o filtro pela faixa das bibliotecas roda no
+  servidor (com as livres em "Da faixa"), o curso perdeu o contexto da Jornada adulta e os restos
+  órfãos saíram.
+- Divergências registradas: "O que praticou por área" ficou com o cartão de habilidades que já
+  existia; "Como apoiar nesta faixa" não tem dado.
+- Para a Cena Viva (outra frente): a chave `recordedVoices` dos pais está gravada e na tela; a
+  extensão precisa conferir a chave no servidor antes de gravar (com teste).
+
+### U3 · Escola (07/12)
+- U3a (7418612a86): a regra do Zappy da escola pela faixa da turma (migrations institutions 0037 de
+  dados e 0038 do check, a regerar sobre a staging no lote F se preciso); o motivo "ano" virou
+  "faixa"; criar turma com a faixa sugerida pelo ano e a chave do ranking; a lista das turmas mostra
+  a faixa e o fim do ano letivo.
+- U3b (15621df75f): a aba Combinados da turma (o ranking da turma com a chave, quantos a família
+  tirou e o ranking do mês) e o Ranking da turma no tablet (com o item no menu só quando ligado); o
+  professor da turma liga e desliga (`PUT /classes/:classId/ranking`).
+- U3c: as Trilhas do professor no lugar da Jornada (`GET /members/school/band-tracks?band=`, a
+  página `/trilhas` com as faixas das turmas, as áreas, a trilha com Fazer e Atribuir, o cartão do
+  item com a BNCC, as competências e cada aula, os desafios e o guia da faixa). A área `jornada`
+  virou `trilhas` (308 dos endereços antigos), o curso não trava mais pela Jornada e os textos da
+  Escola deixaram de falar em Jornada. A leitura da BNCC das aulas no relatório soma a do curso e
+  traz as competências socioemocionais.
+- Pendências: o relatório no formato da prancha Esc-Relatorio; os nomes das faixas no Escola são os
+  padrões do core (o Família já lê o catálogo da autoria).
+
 ### Integração na staging (para o lote F)
 - Combinado com a frente da virada das criações (07/12): ela fica com as migrations 0291 a 0293 do
   members. As desta frente (hoje 0291 a 0297) são geradas de novo, na ordem, pelo gerador oficial em
   cima da staging (`db:generate --name ...` nas de schema e `db:generate --custom --name ...` nas de
   dados, colando o SQL escrito à mão no arquivo gerado). Nunca renomear arquivo nem escrever `when`.
 
-### Zappy na escola pela faixa da turma (decisão de 07/12, a fazer no U3)
+### Zappy na escola pela faixa da turma (decisão de 07/12, feita no U3a)
 - Pedido da frente da Escola, com a decisão da Helena (o guia é a base): a regra do Zappy na escola
   deixa o ano escolar (`EARLY_YEARS` ef1-ef5) e passa a seguir a faixa da turma: Faísca e Explorador
   desligado; Construtor, Inventor e Arquiteto só quando o professor liga na aula (`em_aula`);

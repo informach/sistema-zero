@@ -114,7 +114,7 @@ describe('A2: a Visão da unidade (G2, G3 e G4)', () => {
   })
 
   test('o nome da atividade e o próximo encontro', () => {
-    expect(activityLabel(activities[0]!)).toBe('Jornada · A Chave do Farol · aula 1')
+    expect(activityLabel(activities[0]!)).toBe('Curso · A Chave do Farol · aula 1')
     expect(nextMeeting(implantation.steps, now)?.title).toBe('Revisão do primeiro mês')
   })
 })

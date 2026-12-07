@@ -85,19 +85,20 @@ fica a galeria, o certificado, o material e a ação na plataforma (`schoolTable
 
 Detalhes, provas e limites: `docs/implantacao/escola/README.md`, seção A4.
 
-- **Onde mora.** `/jornada/cursos/[slug]` e `.../aulas/[lessonId]`, e o mesmo em `/formacao/cursos/`.
+- **Onde mora.** `/trilhas/cursos/[slug]` e `.../aulas/[lessonId]` (trilhas por faixa, U3: era
+  `/jornada/...`, que leva às Trilhas por 308), e o mesmo em `/formacao/cursos/`.
   Os `page.tsx` só chamam `escolaCoursePage` e `escolaLessonPage` (`server/course-pages.tsx`), com a
   área. Os endereços saem de `lib/escola-course.ts` (`escolaCourseHref`, `escolaLessonHref`,
   `isEscolaLessonPath`, `sectionBack`); nunca monte `/cursos/...` à mão. `requireEscolaSection` aceita
   o `next` da página (o curso e a aula voltam para si depois do login).
 - **Leitura.** `server/course-reads.ts` (`readCourse`, `readLesson`): as rotas do Members que o Família
-  lê, com `audience=adult`, por `gatewayFetchReadonly`. A página trata 403 (sem a licença), 423 (trava
-  da Jornada ou da aula anterior), 409 `COURSE_MOVED` (vai para o canônico na mesma área) e 404.
+  lê, com `audience=adult`, por `gatewayFetchReadonly`. A página trata 403 (sem a licença), 423 (só a
+  trava da aula anterior; o curso inteiro não trava mais, U3), 409 `COURSE_MOVED` (vai para o canônico
+  na mesma área) e 404.
 - **A área segue o curso** (revisão da A4). O detalhe do Members traz `origin` e `destination`:
-  `courseSectionOf` (`lib/escola-course.ts`) leva o curso da Jornada compartilhada à Jornada, a trilha
-  (destino `escola`) à Formação e dá 404 no resto. A trava do curso inteiro (423) é sempre da Jornada:
-  pela Formação, a página vai para a Jornada. O recado da aula usa `sectionKicker(área)`. Sem a
-  distribuição na leitura (a prévia da equipe), vale a área do endereço.
+  `courseSectionOf` (`lib/escola-course.ts`) leva o curso canônico das crianças (o das trilhas) às
+  Trilhas, o curso de destino `escola` à Formação e dá 404 no resto. O recado da aula usa
+  `sectionKicker(área)`. Sem a distribuição na leitura (a prévia da equipe), vale a área do endereço.
 - **O player** (`components/course/escola-lesson-player.tsx`) é a composição do Família com as peças do
   member-shell. Não crie peças de aula aqui: se faltar algo, a mudança é no member-shell, para os três
   apps. O Escola liga `helpRequests: false` (sem Recados), `helpLinks: false` (sem "Como fazer") e
@@ -151,7 +152,9 @@ limites: `docs/implantacao/escola/README.md`, seção A3.
   "Abrir a turma"), P2 `/turmas/[id]` (abas Atividades e `?parte=alunos`), P6 `/turmas/[id]/aula`, P3
   `/atividades` (`?atividade=`, `?tempo=30|50`, `?turma=`), P5 `/atividades/atribuir` (`?aula=` ou
   `?atividade=`, mais `?turma=`), P7 `/atividades/[id]` (`?filtro=olhar`), P8
-  `/atividades/[id]/alunos/[matricula]`, P4 `/jornada` (`?posto=`, `?aula=`) e P9 `/formacao`. Só a
+  `/atividades/[id]/alunos/[matricula]`, as Trilhas `/trilhas` (`?faixa=`, `?area=`, `?item=`, `?turma=`,
+  `?todos=1`; U3, no lugar do P4 da Jornada) e P9 `/formacao`. A turma ganhou a aba `?parte=combinados`
+  (o ranking da turma). Só a
   Ajuda segue provisória.
 - **As turmas de cada função** (`server/teaching-classes.ts`): o professor lê só as dele
   (`/my-classes`, pelas linhas de `class_teachers`; turma de outra pessoa é 404); a gestão e a
@@ -191,7 +194,8 @@ limites: `docs/implantacao/escola/README.md`, seção A3.
   - O P8 só marca os recados como lidos com a conversa na tela e o vínculo `professor` (`markRead`).
   - O `requestId` do P5 é de cada pedido (turma, quem recebe, conteúdo e botão), não do formulário: o
     formulário continua montado quando a turma troca no endereço.
-  - `?turma=` segue do P2 pela Jornada (postos, "Ver aula", "Atribuir") e pelo "Trocar" do P5.
+  - `?turma=` segue do P2 pelas Trilhas (a faixa da turma, "Atribuir" de cada aula ou atividade) e
+    pelo "Trocar" do P5.
   - A planilha do P7 usa o `formatSchoolCsv` do core (nada de CSV montado à mão no app).
   - A volta do P7 para a turma só quando a página da turma abre (`classReachable`).
   - `tests/professor-paginas.test.ts` chama as páginas do servidor como função (borda e portão dublês)
@@ -294,11 +298,11 @@ bilhete cabe ao lado do QR (`ticketValidityLine`, provado em `impressos-pdf`).
   `PASSWORD_NOT_SET`.
 - **Menu por função** (`src/lib/escola-menu.ts`, puro, fonte única do menu, do proxy e das
   páginas):
-  - gestão: Visão da unidade, Turmas, Alunos e famílias, Atividades, Jornada, Formação e o grupo
+  - gestão: Visão da unidade, Turmas, Alunos e famílias, Atividades, Trilhas, Formação e o grupo
     UNIDADE (Equipe, Tablets e crachás, Contrato e vagas, Relatórios);
   - coordenação: o mesmo, menos Equipe e Contrato e vagas (tabela "Quem entra no Escola" do
     canvas);
-  - professor: Turmas, Atividades, Jornada e Formação;
+  - professor: Turmas, Atividades, Trilhas e Formação;
   - Ajuda no pé, para todos. A primeira tela é `/unidade` (gestão e coordenação) ou `/turmas`
     (professor).
 - **Casca** (`src/components/escola-shell.tsx`): o menu escuro do canvas (marca, cartão da unidade,

@@ -141,7 +141,7 @@ export function ContratoView({ data }: { data: ContractData }) {
             </div>
             <div className="escola-spread">
               <h2 style={{ fontSize: 26 }}>
-                {plural(contract.seats, 'vaga da Jornada', 'vagas da Jornada')}
+                {plural(contract.seats, 'vaga de aluno', 'vagas de alunos')}
               </h2>
               <span className="escola-kpi">{formatSchoolCents(contract.monthly.totalCents)}</span>
             </div>
@@ -268,9 +268,9 @@ export function ContratoView({ data }: { data: ContractData }) {
               icon="check"
               tone="ok"
               items={[
-                'A Jornada inteira e as ferramentas de dentro das aulas',
+                'As trilhas de todas as faixas e as ferramentas de dentro das aulas',
                 'Mural da escola, avatar e quarto dos alunos',
-                'Formação dos professores e a Jornada do professor',
+                'Formação dos professores e as trilhas feitas com a conta de cada um',
                 'Uso na escola e em casa, no mesmo perfil',
               ]}
             />
