@@ -517,6 +517,24 @@ describe('as turmas', () => {
     expect(
       await falha(() => service.updateClass(A, faisca.id, { ageBand: 'realizador' }, gestao)),
     ).toBeInstanceOf(SchoolInvalidError)
+    // Depois do último dia do ano letivo, a faixa é o piso de quem passou pela turma: não muda mais
+    // (o ranking da turma ainda muda).
+    const antes = ctx.clock.now
+    ctx.clock.now = new Date('2027-12-20T15:00:00Z')
+    expect(
+      await falha(() => service.updateClass(A, faisca.id, { ageBand: 'construtor' }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    expect(
+      (
+        await service.updateClass(
+          A,
+          faisca.id,
+          { ageBand: 'explorador', rankingEnabled: true },
+          gestao,
+        )
+      ).rankingEnabled,
+    ).toBe(true)
+    ctx.clock.now = antes
     // Encerrar: repetir devolve igual; a encerrada não muda.
     const encerrada = await service.closeClass(A, sexto.id, gestao)
     expect([encerrada.status, encerrada.endedAt]).toEqual([

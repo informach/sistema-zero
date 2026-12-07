@@ -52,7 +52,8 @@ describe.skipIf(!url)('a faixa da turma de cada perfil no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.institutions cascade`
+    // A mesma lista da bateria de isolamento (sem `cascade`, que avisa tabela por tabela).
+    await connection.sql`truncate institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
   })
 
   async function school(slug: string): Promise<string> {
@@ -72,7 +73,7 @@ describe.skipIf(!url)('a faixa da turma de cada perfil no Postgres', () => {
     institutionId: string,
     label: string,
     endsOn: string,
-    status: 'ativo' | 'encerrado',
+    status: 'planejado' | 'ativo' | 'encerrado',
   ): Promise<string> {
     const [row] = await withStaff(connection.db, (tx) =>
       tx.execute<{ id: string }>(sql`
@@ -109,7 +110,12 @@ describe.skipIf(!url)('a faixa da turma de cada perfil no Postgres', () => {
     state:
       | { status: 'ativa'; activatedAt: string }
       | { status: 'solicitada' }
-      | { status: 'encerrada'; activatedAt: string; endedAt: string },
+      | {
+          status: 'encerrada'
+          activatedAt: string
+          endedAt: string
+          reason?: 'fim_do_ano' | 'mudou_de_turma'
+        },
   ): Promise<void> {
     await withStaff(connection.db, async (tx) => {
       const [registration] = await tx.execute<{ id: string }>(sql`
@@ -123,7 +129,7 @@ describe.skipIf(!url)('a faixa da turma de cada perfil no Postgres', () => {
         values (${institutionId}, ${classId}, ${registration?.id}, ${profileId}, ${state.status},
           ${'activatedAt' in state ? state.activatedAt : null},
           ${'endedAt' in state ? state.endedAt : null},
-          ${state.status === 'encerrada' ? 'fim_do_ano' : null})`)
+          ${state.status === 'encerrada' ? (state.reason ?? 'fim_do_ano') : null})`)
     })
   }
 
@@ -225,6 +231,53 @@ describe.skipIf(!url)('a faixa da turma de cada perfil no Postgres', () => {
     ])
     expect(await reader.lastEndedClassBands([duasEscolas], TODAY)).toEqual([
       { profileId: duasEscolas, ageBand: 'construtor' },
+    ])
+  })
+
+  test('a turma do ano seguinte, ainda planejado, não é piso nem vigente', async () => {
+    const A = await school('escola-a')
+    const ano2026 = await year(A, '2026', '2026-12-15', 'ativo')
+    const ano2027 = await year(A, '2027', '2027-12-15', 'planejado')
+    const explorador = await klass(A, ano2026, '2º A', 'explorador')
+    const construtor = await klass(A, ano2027, '3º A', 'construtor')
+    const mudou = randomUUID()
+    // Em dezembro, a escola muda o aluno para a turma de 2027 (a matrícula nova já nasce ativa).
+    await enroll(A, explorador, mudou, {
+      status: 'encerrada',
+      activatedAt: '2026-02-10T12:00:00Z',
+      endedAt: '2026-12-01T12:00:00Z',
+      reason: 'mudou_de_turma',
+    })
+    await enroll(A, construtor, mudou, { status: 'ativa', activatedAt: '2026-12-01T12:00:01Z' })
+    const day = '2026-12-02'
+    expect(await reader.activeClasses([mudou], day)).toEqual([])
+    expect(await reader.lastEndedClassBands([mudou], day)).toEqual([
+      { profileId: mudou, ageBand: 'explorador' },
+    ])
+  })
+
+  test('a escola encerrada termina na data em que encerrou, não no fim do ano', async () => {
+    const A = await school('escola-a')
+    const B = await school('escola-b')
+    const anoA = await year(A, '2026', '2026-12-15', 'ativo')
+    const anoB = await year(B, '2026', '2026-12-15', 'ativo')
+    const inventorA = await klass(A, anoA, '6º A', 'inventor')
+    const construtorB = await klass(B, anoB, '4º B', 'construtor')
+    const aluno = randomUUID()
+    await enroll(B, construtorB, aluno, { status: 'ativa', activatedAt: '2026-02-10T12:00:00Z' })
+    await enroll(A, inventorA, aluno, {
+      status: 'encerrada',
+      activatedAt: '2026-03-10T12:00:00Z',
+      endedAt: '2026-05-01T12:00:00Z',
+    })
+    // A escola B encerrou em março: a turma de A, que terminou em maio, é o piso.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.institutions
+        set status = 'encerrada', updated_at = '2026-03-01T12:00:00Z' where id = ${B}`),
+    )
+    expect(await reader.activeClasses([aluno], TODAY)).toEqual([])
+    expect(await reader.lastEndedClassBands([aluno], TODAY)).toEqual([
+      { profileId: aluno, ageBand: 'inventor' },
     ])
   })
 })

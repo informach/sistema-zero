@@ -10,10 +10,10 @@
  * `POST /institutions/internal/profile-class-bands`, só o consumidor HMAC `members`.
  */
 import { z } from 'zod'
-import { AgeBandSchema, suggestedAgeBandForGrade } from '../age-bands'
+import { isCalendarDay, suggestedAgeBandForGrade } from '../age-bands'
 import { IdentityUuidSchema } from '../identity'
 import type { InstitutionGrade } from './index'
-import { isSchoolClassAgeBand, type SchoolClassAgeBand } from './school'
+import { isSchoolClassAgeBand, SCHOOL_CLASS_AGE_BANDS, type SchoolClassAgeBand } from './school'
 
 /**
  * A faixa que a tela de criar turma sugere pelo ano escolar (a mesma régua de
@@ -32,13 +32,18 @@ export const ProfileClassBandsRequestSchema = z.strictObject({
 })
 export type ProfileClassBandsRequest = z.infer<typeof ProfileClassBandsRequestSchema>
 
-const DaySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
+const DaySchema = z.string().refine(isCalendarDay, 'Dia inválido.')
+/** Só as faixas que existem em turma (o Realizador, de adultos, não). */
+const SchoolClassAgeBandSchema = z.enum(SCHOOL_CLASS_AGE_BANDS)
 
 export const ProfileActiveClassSchema = z.strictObject({
   institutionId: IdentityUuidSchema,
   classId: IdentityUuidSchema,
-  ageBand: AgeBandSchema,
-  /** Último dia do ano letivo da turma (a vigência). */
+  ageBand: SchoolClassAgeBandSchema,
+  /**
+   * Último dia do ano letivo da turma (a vigência). A única informação além de ids e faixa: o members
+   * mostra até quando a faixa da turma vale e sabe quando reler. Não identifica a escola nem o aluno.
+   */
   endsOn: DaySchema,
 })
 export type ProfileActiveClass = z.infer<typeof ProfileActiveClassSchema>
@@ -46,7 +51,7 @@ export type ProfileActiveClass = z.infer<typeof ProfileActiveClassSchema>
 export const ProfileClassBandSchema = z.strictObject({
   profileId: IdentityUuidSchema,
   activeClass: ProfileActiveClassSchema.nullable(),
-  lastEndedClassBand: AgeBandSchema.nullable(),
+  lastEndedClassBand: SchoolClassAgeBandSchema.nullable(),
 })
 export type ProfileClassBand = z.infer<typeof ProfileClassBandSchema>
 

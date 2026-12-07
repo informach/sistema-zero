@@ -77,6 +77,7 @@ const MESSAGES = {
   zappyRule: 'Escolha como fica a conversa com o Zappy.',
   ageBand: 'Escolha a faixa etária da turma.',
   ranking: 'Diga se o ranking da turma aparece nos tablets.',
+  ageBandPast: 'A faixa de uma turma de um ano letivo que já terminou não muda.',
   classClosed: 'Esta turma já foi encerrada.',
   teacherRole: 'Só professores e a coordenação da escola dão aula numa turma.',
   classStudents:
@@ -465,6 +466,16 @@ export class InstitutionSchoolService {
       if (patch.capacity !== undefined) await tx.lockSeats()
       const current = await this.findClass(tx, classId)
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
+      // A faixa de quem já saiu da turma é o piso dele: depois do ano letivo, ela não muda mais.
+      if (patch.ageBand !== undefined && patch.ageBand !== current.ageBand) {
+        const year = await tx.findYear(current.schoolYearId, 'share')
+        if (
+          !year ||
+          year.status === 'encerrado' ||
+          (year.status === 'ativo' && year.endsOn < saoPauloDayKey(this.clock()))
+        )
+          throw new SchoolConflictError(MESSAGES.ageBandPast)
+      }
       if (
         patch.zappyRule !== undefined &&
         patch.zappyRule !== null &&

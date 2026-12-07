@@ -22,8 +22,12 @@ export interface EndedClassBandRow {
  *
  * - **Vigente:** matrícula `ativa` e já ativada, turma `ativa`, ano letivo `ativo` e `today` até o
  *   último dia do ano letivo. Com mais de uma (escolas diferentes), vale a ativada por último.
- * - **Encerrada:** matrícula que já foi ativada e não está mais vigente (a matrícula encerrou, a turma
- *   encerrou, o ano letivo encerrou ou passou do último dia). Vale a que terminou por último.
+ * - **Encerrada:** matrícula que já foi ativada, num ano letivo que chegou a começar, e que terminou
+ *   de verdade (a matrícula, a turma, o ano letivo ou a escola). A turma do ano seguinte, ainda
+ *   planejado, NÃO é piso. Vale a que terminou por último.
+ *
+ * ⚠️ O cadastro da matrícula encerrada some 90 dias depois (`delete_after`): o piso que importa fica
+ * guardado no members (o retrato da faixa nunca desce), não aqui.
  */
 export interface ProfileClassBandsReader {
   activeClasses(profileIds: readonly string[], today: string): Promise<ActiveClassRow[]>

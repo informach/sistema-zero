@@ -2052,6 +2052,9 @@ describe('Auth admin routes (/auth/admin/users)', () => {
     expect(
       (await app.handle(post(path, body, { ...members, 'x-auth-user-id': accountId }))).status,
     ).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { ...members, 'x-consumer-id': 'institutions' }))).status,
+    ).toBe(401)
     const ok = await app.handle(post(path, body, members))
     expect(ok.status).toBe(200)
     expect(ok.headers.get('cache-control')).toBe('private, no-store')

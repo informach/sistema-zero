@@ -88,6 +88,12 @@ fast-forward, sem push.
   cadastro (`class_enrollments_open_uq`). Entre escolas, sem trava no banco: uma recusa revelaria a
   outra escola. Na leitura, vale a matrícula ativada por último (a transferência ainda sem fim na
   escola antiga não confunde a faixa).
+- Revisão: o piso deixou de ser "não vigente" (a turma do ano seguinte, ainda planejado, subia a
+  faixa antes da hora) e passou a ser o que terminou de verdade num ano que começou; a escola
+  encerrada termina na data em que encerrou; o fim do ano conta em São Paulo; a faixa de turma de ano
+  terminado não muda; o contrato só aceita as seis faixas de turma e o dia validado. **Decisão:** o
+  piso que vale para sempre é guardado pelo members no retrato da faixa (a matrícula encerrada some em
+  90 dias). Baterias SQL rodadas num Postgres 16 descartável (3 + 71 verdes).
 - Testes: o serviço e a rota (`tests/application/profile-class-bands.service.test.ts`), as turmas
   (faixa sugerida, escolhida, recusada e o ranking), o app Escola e a bateria SQL opt-in
   (`tests/db/profile-class-bands.test.ts`: vigente, piso, duas escolas, solicitada, prazo vencido,

@@ -18,10 +18,20 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`.
   índice parcial `class_enrollments_profile_idx`):
   - vigente = matrícula `ativa`, turma `ativa`, ano `ativo` com `ends_on >= hoje` (São Paulo) e escola
     não `encerrada`; em duas escolas, a ativada por último;
-  - piso = a matrícula que chegou a ser ativada e não está mais vigente; vale a que terminou por
-    último. O fim de cada uma é o primeiro que aconteceu (`least` entre o fim da matrícula, o fim da
-    turma e o dia seguinte ao fim do ano).
-  - Só ids e a faixa saem: nunca nome, turma por nome ou escola por nome.
+  - piso = a matrícula que chegou a ser ativada, num ano que COMEÇOU (`ativo`/`encerrado` com o
+    primeiro dia passado), terminada depois do primeiro dia e em que algo terminou de verdade (a
+    matrícula, a turma, o ano ou a escola). ⚠️ Nunca "não vigente": a turma do ano seguinte, ainda
+    `planejado` (o `move` da virada), não é piso. Vale a que terminou por último; o fim de cada uma é
+    o primeiro que aconteceu, nunca depois de agora (`least` entre o fim da matrícula, o fim da
+    turma, 0h do dia seguinte ao fim do ano em São Paulo e, na escola encerrada, o `updated_at` dela,
+    porque a escola não guarda a data do encerramento).
+  - Só saem ids, a faixa e o último dia do ano letivo (`endsOn`, para o members mostrar até quando a
+    faixa da turma vale): nunca nome, turma por nome ou escola por nome.
+  - ⚠️ A matrícula encerrada some com a retenção de 90 dias (`delete_after`), e o `profile_id` só é
+    gravado nas matrículas abertas (E5): o piso que vale para sempre é o que o members guarda no
+    retrato da faixa (que nunca desce), não esta leitura.
+- **Editar a faixa:** depois do último dia do ano letivo (ou com o ano encerrado), `updateClass`
+  recusa trocar a faixa (409 `SCHOOL_CONFLICT`): ela é o piso de quem passou pela turma.
 - Entre escolas não há trava de uma matrícula por aluno (a recusa revelaria a outra escola); dentro
   da escola, `class_enrollments_open_uq` já garante uma aberta por cadastro.
 
