@@ -900,3 +900,28 @@ Código e prova deste lote estão publicados apenas na branch de implementação
 Plano/QA atualizados; nenhum build/teste/compilador pesado executado localmente.
 Os consumidores, os critérios persistidos e as stagings/produção NÃO foram alterados
 por esse lote. A continuidade obrigatória permanece na lista imediatamente acima.
+
+
+#### Lote seguinte em implementação — análise privada de fontes em lote
+
+Contrato próprio de análise, sem fabricar um snapshot de execução reduzido. Conserva
+metadados/revisão ORIGINAIS completos, incluindo hashes dos recursos; somente fontes
+`.py`/`.pyi` são materializadas/lidas. A identidade do compilador (pin, CPython e Pyodide)
+é separada do SDK de execução de cada projeto. O contexto protegido do objetivo e
+as entradas aluno/inicial/solução entram no digest do pedido. Cada resposta deve
+conferir esse digest, compilador real, projetos, revisões, fontes e hashes completos.
+Mesmo CPython é necessário; não atualizar lock/SDK do projeto silenciosamente.
+
+O produtor privado usa uma única sessão compile-only e cache local ao pedido por
+compilador/versões/caminho/hash. Cada entrada ainda precisa provar seus próprios bytes;
+cache de compilação não é cache de aprovação. Sessão tardia após cancelamento é
+encerrada; todos os caminhos de saída descartam a sessão. Não existe porta de execução
+de código autoral nessa análise. Limites:80 fontes/projeto,1MiB/fonte, até3 projetos,
+32MiB de conteúdo por projeto como já admitido,2MiB de relatório por projeto e6MiB
+no lote. O receptor do resolvedor precisará alinhar seu agregado a esses limites.
+
+Primeira qualificação focal será remota. Fixtures controladas só verificam contrato,
+cache, cancelamento e limpeza; não são prova de parsing nativo/grading. Antes de
+anunciar capacidade no SDK, concluir o entrypoint, coletor isolado e prova real do
+SDK WebAssembly com projetos de pins históricos e recurso autoral não materializado.
+O endpoint S2S, referências protegidas e integração ao grading permanecem posteriores.
