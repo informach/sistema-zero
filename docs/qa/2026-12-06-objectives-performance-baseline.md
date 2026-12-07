@@ -338,3 +338,58 @@ preservar a procedência de compilação, sem fabricar um relatório do SDK anti
 Faltam referências protegidas, namespace/imports, consumidores, critérios de todos
 os cursos/status, aceites de projetos reais e medições da experiência completa.
 Nenhuma implantação/integração parcial; a baseline/meta de15s não mudou com esse lote.
+
+
+## Serviço privado de fontes Python — isolamento, limpeza e adaptador real (07/12)
+
+Fonte qualificada `40d34d1bac40c93714b24b697acf9d0cef59de47`. Focal
+[47779639827](https://github.com/informach/sistema-zero/actions/runs/47779639827)
+APROVADO:11 testes Core,11 de isolamento/ingresso e um harness em workerd real, com
+RPC e SQLite. Cinco cenários do harness: sucesso/reinício, cancelamento anterior à abertura,
+limpeza com falha, perda da resposta de limpeza e cancelamento durante a execução. O positivo
+usa fonte de1MiB e180 assets extras por projeto só nos metadados, cruzando o limite de64KiB
+de fragmentação; uma única fonte é enviada por hash e os3 inputs conservam suas revisões.
+Esse teste usa SDK controlado: comprova transporte, persistência, cercas e limpeza, não parsing,
+interpretação ou desempenho nativo. Endpoints de controle/reinício existem só na fixture.
+
+O cliente exige autorização contextual entre etapas, comprova todos os bytes enviados e pede
+limpeza independente após cancelamento ou perda de autorização. A consulta `attest()` exige um
+comprovante vigente no coordenador, com identidade de contexto/nonce/revisão/compilador. Ele
+atesta somente compilação; um checksum fornecido pelo chamador não aprova objetivo nem acesso.
+Dados e cerca de retirada compartilham transação SQL: envio tardio não recria as fontes. Falhas
+de limpeza, inclusive resposta RPC perdida, não bloqueiam a próxima tentativa por alarme.
+
+Matriz [47779629865](https://github.com/informach/sistema-zero/actions/runs/47779629865)
+APROVADA na mesma fonte:1011 testes funcionais em23 grupos,4 PostgreSQL real,3 de inventário,
+10 do observador/navegador/lifecycle, tipos Core/Studio/Members/Admin/runtime, tipos dos testes
+do runtime e perfil/fronteiras. Os7 casos internos do harness CDP não são somados novamente.
+Conferência local leve: Biome em19 arquivos de código, sem ajustes/avisos; diff sem whitespace.
+Nenhum teste, navegador, compilador ou contêiner pesado rodou na máquina local.
+
+Imagem [47779635167](https://github.com/informach/sistema-zero/actions/runs/47779635167)
+APROVADA: aos quatro controles anteriores da análise em lote foi acrescentado `service-adapter`,
+que passa pelo adaptador de materialização usado pelo serviço e executa o CLI/SDK/CPython reais.
+Com3 projetos/12 fontes, obtém uma navegação de análise,5 compilações/7 reutilizações, preserva
+pins/revisões originais, mapeia `ready` para `ação` e confirma destruição do contêiner. O fluxo
+validou a fronteira estrita de deployment: só release/distribuição atravessam o DTO; metadados
+internos derivados pelo verificador não podem ser reenviados como configuração de entrada.
+Não executa o programa do aluno ou as soluções para construir o grafo. Fixtures com SDKs antigos
+continuam metadados controlados, não prova de admissão/execução desses SDKs em contas reais.
+Também passaram novamente inspeção/missão/playtest Python, Three, cenários regionais e proteção
+de UID1000/runtime read-only/rede bloqueada. Esta prova local de Docker no runner não equivale
+a um aceite hospedado do novo coordenador ligado ao SDK Cloudflare; ele permanece na integração.
+
+SDK oficial único com Pinta e análise privada,131 arquivos:
+`0e5451bdb040dee1d9fb486e4bbc4d5ae4d3a9f67225af4a00ff79851ce4fa3d`.
+Perfil: `0254abdc82b893cea9453132d88c878af12c9d1741e16d08a9ca5a33b4c370d2`.
+Artefato remoto `studio-runtime-image-40d34d1bac40c93714b24b697acf9d0cef59de47`,
+510.739.946 bytes, digest do arquivo (não ID Docker):
+`sha256:80b53a8fccc2348af200af3963e61d180d71fad8bd81d8ec947d34ded33bde45`.
+Imagem mantida no GitHub, sem download local nem implantação/catálogo ativado.
+
+Isso qualifica o serviço isolado; faltam provedores protegidos, namespace/imports, aliases/fluxo,
+coordenação com execução/julgamento, demais destinos e migração dos critérios. Medir também o
+custo da autorização e da materialização no percurso integrado, incluindo frio/repetição. Os
+contadores de compilação não comprovam a meta de15s nem resolvem por si a lentidão geral.
+Nenhum projeto, progresso ou recompensa foi alterado. Integração em staging e promoção continuam
+bloqueadas pela conclusão do motor e pela qualificação da fonte integrada final.

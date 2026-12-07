@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 07/12, serviço privado Python em qualificação
+## Estado atual — 07/12, serviço privado Python qualificado; motor completo pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -28,8 +28,9 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Ligar referências ao fluxo Python e aos demais destinos |
 | Evidência Python | Grafo interno v2, imports/escopo de ocorrência; nativo47723446168 e imagem47723920255 aprovados | Admissão do compilador privado e aceites de projetos reais no fluxo integrado |
-| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias, agregado alinhado ao lote e matriz989 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios e ligação ao grading ainda pendentes |
-| Análise privada Python | Kernel/SDK/CLI para até3 projetos, uma sessão, cache de compilação; quatro cenários reais na imagem47723920255 e seis testes novos aprovados | Endpoint S2S, referências protegidas, coordenação com execução e integração dos consumidores |
+| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias, agregado alinhado ao lote e matriz1011 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios e ligação ao grading ainda pendentes |
+| Análise privada Python | Kernel/SDK/CLI e adaptador de materialização para até3 projetos, uma sessão e cache de compilação; cinco cenários reais na imagem47779635167 aprovados | Provedores, namespace/imports, coordenação com execução e consumidores pendentes |
+| Serviço privado Python | Cliente/ingresso S2S, SQL próprio, retirada atômica, alarme/limpeza e atestado de compilação;22 testes focais e RPC/SQLite reais aprovados em47779639827 | Ainda não ligado aos provedores dos destinos nem ao julgamento; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
 | Integração/publicação | Não executadas para este motor | Namespace/imports, provedores S2S, scripts, critérios e desempenho; nova qualificação da fonte integrada |
@@ -37,7 +38,7 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
 Core/Studio/Members. Ela não substitui a qualificação das alterações posteriores de autoria.
 
-## Lote em execução — serviço privado Python (07/12)
+## Lote qualificado — serviço privado Python (07/12)
 
 Implementados na branch isolada o contrato S2S, o cliente com autorização atual em cada etapa,
 o ingresso autenticado e o coordenador `PythonSourceAnalysisJob`. O coordenador conserva
@@ -49,11 +50,50 @@ compilação, vincula contexto/revisão/compilador e exige atestado atual do coo
 aprova objetivo nem concede acesso. Os dados são apagados ao encerrar; só o comprovante mínimo
 expira em até15min, com retenção técnica de60s para a cerca de cancelamento.
 
-**Qualificação pendente neste checkpoint:** testes focais de contratos/cliente/ingresso,
-isolamento e RPC/SQLite reais com reinício, cancelamento e falha de limpeza; tipos e nova
-matriz/imagem da fonte final. Os testes de transporte usam dados sintéticos e não substituem
-a prova do CPython/SDK real. Nada deste lote foi integrado ou implantado. Referências
-protegidas dos consumidores, namespace/imports e o julgamento semântico continuam pendentes.
+**Qualificação deste lote:** fonte `40d34d1bac40c93714b24b697acf9d0cef59de47`.
+Focal [47779639827](https://github.com/informach/sistema-zero/actions/runs/47779639827)
+APROVADO:22 testes de contratos/cliente/ingresso/isolamento, tipos Core/runtime (incluindo
+os testes) e um harness RPC/SQLite real em workerd no GitHub. O harness cobre5 cenários:
+sucesso/reinício, cancelamento anterior à abertura, limpeza com falha, resposta de limpeza
+perdida e cancelamento durante a execução. Exercita fonte de1MiB, metadados em múltiplos
+blocos de64KiB, proteção de dono/geração, reenvio tardio e expiração do atestado após retirada.
+O SDK desse harness é controlado: não serve como prova de compilação nativa ou aceite hospedado.
+
+Matriz ampla [47779629865](https://github.com/informach/sistema-zero/actions/runs/47779629865)
+APROVADA na mesma fonte:1011 testes funcionais em23 grupos,4 PostgreSQL,3 inventário,
+10 testes nativos/observador/navegador e tipos dos cinco pacotes. Os7 casos internos CDP não
+são contados novamente. A imagem [47779635167](https://github.com/informach/sistema-zero/actions/runs/47779635167)
+também APROVADA: cinco cenários da análise privada no SDK real, incluindo o adaptador completo
+com3 projetos/12 fontes, uma navegação,5 compilações/7 reutilizações e destruição confirmada.
+Os controles negativos continuam exigindo falha pelo motivo exato e ausência de relatório.
+Nada deste lote foi integrado ou implantado. A correção do contrato
+de deployment foi comprovada no percurso real: só release/distribuição atravessam a fronteira;
+metadados derivados da validação não entram no DTO estrito do compilador.
+
+SDK oficial único,131 arquivos, com Pinta e análise privada:
+`0e5451bdb040dee1d9fb486e4bbc4d5ae4d3a9f67225af4a00ff79851ce4fa3d`.
+Perfil final: `0254abdc82b893cea9453132d88c878af12c9d1741e16d08a9ca5a33b4c370d2`.
+Artefato remoto `studio-runtime-image-40d34d1bac40c93714b24b697acf9d0cef59de47`,
+510.739.946 bytes; digest do ARQUIVO do artefato, não ID Docker:
+`sha256:80b53a8fccc2348af200af3963e61d180d71fad8bd81d8ec947d34ded33bde45`.
+Não baixamos a imagem localmente nem mudamos catálogo, distribuição ativa ou dados de alunos.
+Somente19 arquivos de código passaram pelo Biome local leve: zero ajustes/avisos; testes,
+compilação, geração de contratos e imagem foram executados no GitHub.
+
+### Próxima sequência técnica
+
+1. Ligar referências Python protegidas à revisão/contexto dos destinos; selecionar o compilador
+   admitido sem alterar o SDK de execução dos projetos. Revalidar a autoria/autoridade antes de
+   usar a evidência e tratar falha no modelo autoral como falha técnica, nunca erro da criança.
+2. Completar namespace/imports próprios e aliases/fluxo de valores; conceitos em escopos locais
+   continuam explicitamente pendentes em JS/Python. Não inferir equivalência por semelhança de nome.
+3. Coordenar análise, resolução dos papéis, preparação dos cenários e execução real. O atestado
+   deve evitar a inspeção fria redundante SOMENTE quando confirmado pelo coordenador atual;
+   não fabricar um relatório que pareça ter sido produzido pelo SDK antigo.
+4. Integrar o contrato único nos demais destinos, autoria e geradores; reconciliar/migrar os
+   critérios de TODOS os cursos/status com backup e CAS, conservando IDs, projetos e progresso.
+5. Qualificar desempenho integral (autorização, preparação, compilação e execução; frio/repetição),
+   projetos reais e regressões antes de integrar ao staging atualizado e promover para produção.
 
 ## Restrições
 
