@@ -18,6 +18,7 @@ import { aiGatewayFromEnv } from './src/infrastructure/config/ai-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
+import { canonicalCreationsGatewayRoutes } from './src/infrastructure/config/canonical-creations-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
@@ -3668,6 +3669,10 @@ const config: GatewayConfigInput = {
     ...schoolOriginLessonCreationsGatewayRoutes(membersInternalTransforms),
     // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (só o BFF, por HMAC).
     ...schoolOriginLessonDeliveriesGatewayRoutes(membersInternalTransforms),
+    // Virada, lote V5: os transportes canônicos de todo sujeito (ferramentas livres, grafo causal do
+    // Pinta e rascunhos da aula), só o BFF por HMAC, escuros antes da V7 (o Members recusa fora de
+    // `canonical`).
+    ...canonicalCreationsGatewayRoutes(membersInternalTransforms),
     // D2: o ambiente Python do jogo do mural da escola (só o BFF, por HMAC; o Members confere a
     // fonte de agora). As outras rotas do mural ficam com o módulo do serviço das escolas.
     ...schoolWallRuntimeGatewayRoutes(membersInternalTransforms),
