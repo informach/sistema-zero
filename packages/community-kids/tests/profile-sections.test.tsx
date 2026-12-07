@@ -30,7 +30,6 @@ function gamificacao(): GamificationMeView {
       slug,
       unlockedAt: conquistadas[slug] ?? null,
     })),
-    level: null,
   }
 }
 

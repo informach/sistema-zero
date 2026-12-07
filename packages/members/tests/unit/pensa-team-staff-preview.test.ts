@@ -42,7 +42,7 @@ function fixture(opts: {
     kidsRegistry: {
       async owners(profileIds: readonly string[]) {
         calls.push(...profileIds)
-        const registry = new Map([
+        const registry = new Map<string, string>([
           [staffProfile, staffAccount],
           [kidProfile, kidAccount],
         ])

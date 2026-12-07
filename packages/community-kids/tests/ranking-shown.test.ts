@@ -12,7 +12,6 @@ function gam(over: Partial<GamificationMeView>): GamificationMeView {
     xp: 0,
     streak: { current: 0, best: 0, activeToday: false },
     badges: [],
-    level: null,
     parentControls: DEFAULT_PARENT_CONTROLS,
     ageBand: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
     ...over,
