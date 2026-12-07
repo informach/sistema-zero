@@ -8,14 +8,17 @@ import {
   type CreationHistoryObjectMeasurement,
   CreationHistoryObjectMeasureResultSchema,
 } from '@sistemazero/core/creations/creation-history-import-wire'
-import { r2CopyObjectUgc, r2GetObjectUgc } from './r2'
+import { CREATION_BLOB_CONTENT_TYPE } from './creation-download'
+import { r2CreateObjectUgc, r2GetObjectUgc } from './r2'
 
 /**
- * Virada, lote V4 (escuro): o caminho dos bytes da importação do histórico das criações. Copia
- * cada objeto V1 imutável para a chave canônica (`r2CopyObjectUgc`), lê os DOIS lados, abre o
- * gzip, confere o JSON e devolve a medida (sha256 do gzip e do JSON, tamanhos). O Members compõe o
- * recibo e só aceita bytes idênticos. Nada vivo chama este módulo: a V7 liga o trabalhador na rede
- * privada (token interno, nunca o gateway público) para o ensaio na staging. O V1 nunca é apagado.
+ * Virada, lote V4 (escuro): o caminho dos bytes da importação do histórico das criações. Lê cada
+ * objeto V1 imutável e grava os mesmos bytes na chave canônica só se ela ainda não existe
+ * (`r2CreateObjectUgc`, `If-None-Match: *`: o R2 recusa com 412 e nunca sobrescreve). Depois lê o
+ * destino, abre o gzip, confere o JSON e devolve a medida (sha256 do gzip e do JSON, tamanhos). O
+ * Members compõe o recibo e só aceita bytes idênticos e iguais à linha V1. Nada vivo chama este
+ * módulo: a V7 liga o trabalhador na rede privada (token interno, nunca o gateway público) para o
+ * ensaio na staging. O V1 nunca é apagado.
  */
 export interface CreationHistoryImportTransport {
   post(path: string, body: unknown): Promise<{ status: number; body: unknown }>
@@ -85,15 +88,22 @@ function sameKeys(entry: CreationHistoryObjectEntry) {
   )
 }
 
+/** Grava só se a chave não existe; `false` quando já existia (412). */
+function createObject(key: string, bytes: Uint8Array) {
+  // Todo objeto da importação é uma criação em gzip (o trabalhador só mede gzip de JSON).
+  return r2CreateObjectUgc({ key, body: bytes, contentType: CREATION_BLOB_CONTENT_TYPE })
+}
+
 /** Uma passada pela fila: cada objeto planejado é copiado, medido e registrado uma vez. */
 export async function copyCreationHistoryImportObjects(deps: {
   transport: CreationHistoryImportTransport
-  copyObject?: (source: string, target: string) => Promise<void>
+  /** Grava só se a chave não existe (`If-None-Match: *`); `false` quando já existia. */
+  createObject?: (key: string, bytes: Uint8Array) => Promise<boolean>
   readObject?: (key: string) => Promise<Uint8Array | null>
   limit?: number
   maxPages?: number
 }) {
-  const copy = deps.copyObject ?? r2CopyObjectUgc,
+  const create = deps.createObject ?? createObject,
     read = deps.readObject ?? readWholeObject,
     limit = deps.limit ?? 50
   let measured = 0,
@@ -125,16 +135,17 @@ export async function copyCreationHistoryImportObjects(deps: {
           missing++
           continue
         }
-        // Nunca sobrescreve um destino com bytes diferentes (uma cópia de outra linha que
-        // reaproveitou a chave): o objeto fica sem recibo e a chave segue bloqueada.
-        const existing = await read(entry.targetKey)
-        if (existing && !sameBytes(existing, source)) {
+        // A gravação é condicional no próprio R2: um destino que já existe nunca é sobrescrito,
+        // nem numa corrida entre dois trabalhadores. Se ele tem bytes diferentes (a cópia de
+        // outra linha que reaproveitou a chave), o objeto fica sem recibo e a chave segue
+        // bloqueada.
+        await create(entry.targetKey, source)
+        const target = await read(entry.targetKey)
+        if (!target) throw new Error('A cópia não apareceu no destino.')
+        if (!sameBytes(target, source)) {
           conflicts++
           continue
         }
-        if (!existing) await copy(entry.sourceKey, entry.targetKey)
-        const target = existing ?? (await read(entry.targetKey))
-        if (!target) throw new Error('A cópia não apareceu no destino.')
         const response = await deps.transport.post(`${CREATION_HISTORY_OBJECTS_PATH}/measure`, {
           sourceKeyHash: entry.sourceKeyHash,
           targetKeyHash: entry.targetKeyHash,

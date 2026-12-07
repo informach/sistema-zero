@@ -48,14 +48,15 @@ export async function drainCreationPrecopies(
         missing++
         continue
       }
-      // Como o trabalhador do member-shell: nunca sobrescreve um destino com bytes diferentes.
-      const existing = storage.objects.get(entry.targetKey)
-      if (existing && Buffer.compare(Buffer.from(existing), Buffer.from(source)) !== 0) {
+      // Como o trabalhador do member-shell: grava só se o destino não existe (o
+      // `If-None-Match: *` do R2) e confere os bytes do destino antes de medir.
+      if (!storage.objects.has(entry.targetKey))
+        storage.objects.set(entry.targetKey, new Uint8Array(source))
+      const target = storage.objects.get(entry.targetKey) ?? new Uint8Array()
+      if (Buffer.compare(Buffer.from(target), Buffer.from(source)) !== 0) {
         conflicts++
         continue
       }
-      if (!existing) storage.objects.set(entry.targetKey, new Uint8Array(source))
-      const target = storage.objects.get(entry.targetKey) ?? new Uint8Array()
       const sourceJson = gunzipSync(source),
         targetJson = gunzipSync(target)
       JSON.parse(targetJson.toString('utf8'))

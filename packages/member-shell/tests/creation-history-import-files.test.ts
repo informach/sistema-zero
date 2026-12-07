@@ -40,15 +40,17 @@ function harness(entries: ReturnType<typeof entry>[], storage: Map<string, Uint8
         return { status: 200, body: { state: 'measured' } }
       },
     },
-    copyObject: async (source: string, target: string) => {
-      const bytes = storage.get(source)
-      if (bytes) storage.set(target, new Uint8Array(bytes))
+    // Como o `If-None-Match: *` do R2: grava só se a chave não existe.
+    createObject: async (key: string, bytes: Uint8Array) => {
+      if (storage.has(key)) return false
+      storage.set(key, new Uint8Array(bytes))
+      return true
     },
     readObject: async (key: string) => storage.get(key) ?? null,
   }
 }
 
-test('copia, lê os dois lados e mede bytes idênticos; nunca apaga o V1', async () => {
+test('grava só a chave nova, lê os dois lados e mede bytes idênticos; nunca apaga o V1', async () => {
   const storage = new Map<string, Uint8Array>()
   const sources = ['creations/k/molda/a/1.json.gz', 'creations/k/molda/b/2.json.gz']
   for (const source of sources) storage.set(source, gz({ source }))
@@ -110,15 +112,15 @@ test('origem ausente, gzip sem JSON e chave divergente ficam sem recibo', async 
 test('a fila indisponível para a passada sem medir nada', async () => {
   const result = await copyCreationHistoryImportObjects({
     transport: { post: async () => ({ status: 503, body: null }) },
-    copyObject: async () => {
-      throw new Error('não devia copiar')
+    createObject: async () => {
+      throw new Error('não devia gravar')
     },
     readObject: async () => null,
   })
   expect(result).toMatchObject({ measured: 0, unavailable: true })
 })
 
-test('destino que já existe: bytes iguais medem sem copiar; diferentes ficam sem recibo', async () => {
+test('destino que já existe: a gravação condicional não sobrescreve; iguais medem, diferentes ficam sem recibo', async () => {
   const storage = new Map<string, Uint8Array>()
   const same = 'creations/k/molda/igual/1.json.gz',
     other = 'creations/k/molda/outro/1.json.gz'
@@ -126,17 +128,18 @@ test('destino que já existe: bytes iguais medem sem copiar; diferentes ficam se
   storage.set(`subject-creations/v1/learner_profile/${same}`, gz({ same: true }))
   storage.set(other, gz({ v: 2 }))
   storage.set(`subject-creations/v1/learner_profile/${other}`, gz({ v: 1 }))
-  const copies: string[] = []
+  const created: boolean[] = []
   const h = harness([entry(same), entry(other)], storage)
   const result = await copyCreationHistoryImportObjects({
     ...h,
-    copyObject: async (source: string, target: string) => {
-      copies.push(source)
-      await h.copyObject(source, target)
+    createObject: async (key: string, bytes: Uint8Array) => {
+      const wrote = await h.createObject(key, bytes)
+      created.push(wrote)
+      return wrote
     },
   })
   expect(result).toMatchObject({ measured: 1, conflicts: 1, failed: 0 })
-  expect(copies).toEqual([])
+  expect(created).toEqual([false, false])
   expect(storage.get(`subject-creations/v1/learner_profile/${other}`)).toEqual(gz({ v: 1 }))
   expect(h.measures).toHaveLength(1)
 })
