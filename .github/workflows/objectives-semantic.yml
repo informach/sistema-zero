@@ -53,7 +53,7 @@ jobs:
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-project-checker.test.ts tests/integration/python-section-project.test.ts tests/integration/python-project-check-authoring.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/generators/__tests__
-      - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts src/preview/__tests__/bootstrap.test.ts src/preview/__tests__/renderProject.test.ts src/studentTests/runner.test.ts src/studentTests/driver.test.ts
+      - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts src/preview/__tests__/bootstrap.test.ts src/preview/__tests__/renderProject.test.ts src/studentTests/runner.test.ts src/studentTests/driver.test.ts src/studentTests/pythonRunner.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSemanticNames.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSymbolFields.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/blockly/__tests__/projectCheckSymbolScopes.test.ts

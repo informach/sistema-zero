@@ -291,7 +291,6 @@ try {
     })
     .parse(JSON.parse(await readFile(path.join(directory, 'result.json'), 'utf8')))
   const observations = raw.observations.slice(0, -1).map((item, index) => {
-    assert.equal(item.status, 'observed')
     if (item.status !== 'observed') throw new Error(item.error)
     const probe = probes[index]
     assert(probe)
