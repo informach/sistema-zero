@@ -18,6 +18,15 @@ import { SUBJECT_DOMAIN_INVENTORY } from './subject-domain-inventory'
 
 type Row = Record<string, unknown>
 const UTC6 = 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'
+/**
+ * A impressão do banco que a prévia guarda: o identificador do cluster (`pg_control_system`, que o
+ * Postgres libera a todos por padrão), o oid e o nome do banco. Todo banco do Railway se chama
+ * `railway`; um banco restaurado em outro cluster também muda a impressão.
+ */
+const FINGERPRINT = sql`encode(sha256(convert_to(concat_ws(':',
+  (select system_identifier::text from pg_control_system()),
+  (select oid::text from pg_database where datname=current_database()),
+  current_database()),'UTF8')),'hex')`
 
 /**
  * Os donos V1 das criações: as fontes com público físico do domínio `creations` (as seis tabelas
@@ -111,6 +120,7 @@ export async function readCreationAnchoringSelection(
     async (tx) => {
       await tx.execute(sql`set local time zone 'UTC'`)
       const [meta] = await tx.execute<Row>(sql`select current_database() as database,
+        ${FINGERPRINT} as fingerprint,
         to_char(now() at time zone 'UTC',${UTC6}) as taken_at,
         (select mode from members.creation_source_controls where id='creations') as mode`)
       const rows = Array.from(await tx.execute<Row>(creationAnchoringSelectionSql()))
@@ -151,6 +161,7 @@ export async function readCreationAnchoringSelection(
       const mode = meta?.mode
       return CreationAnchoringSelectionSchema.parse({
         database: text(meta?.database),
+        databaseFingerprint: text(meta?.fingerprint),
         takenAt: text(meta?.taken_at),
         sourceMode: mode === 'legacy' || mode === 'frozen' || mode === 'canonical' ? mode : null,
         owners: splitByKind(all),
@@ -170,12 +181,16 @@ export class DrizzleCreationSubjectAnchoringStore implements CreationSubjectAnch
   }
   async sourceState() {
     const [row] = await this.db.execute<Row>(sql`select current_database() as database,
+      ${FINGERPRINT} as fingerprint,
       (select mode from members.creation_source_controls where id='creations') as mode,
-      (select count(*)::int from members.creation_source_cuts where state<>'aborted') as started`)
+      (select count(*)::int from members.creation_source_cuts where state<>'aborted') as started,
+      (extract(epoch from current_setting('deadlock_timeout')::interval)*1000)::int as deadlock_ms`)
     return {
       database: text(row?.database),
+      databaseFingerprint: text(row?.fingerprint),
       mode: typeof row?.mode === 'string' ? row.mode : null,
       startedCuts: Number(row?.started ?? 0),
+      deadlockTimeoutMs: Number(row?.deadlock_ms ?? 0),
     }
   }
   /** Depois de conta, perfil, cota e gamificação; a mesma trava compartilhada do gatilho 0219. */

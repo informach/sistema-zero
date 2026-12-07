@@ -26,7 +26,10 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { DomainError } from '@sistemazero/core/errors'
 import { CreationSubjectAnchoringService } from '../src/application/creations/creation-subject-anchoring.service'
-import { CreationAnchoringPreviewSchema } from '../src/domain/creations/creation-subject-anchoring'
+import {
+  type CreationAnchoringPreview,
+  CreationAnchoringPreviewSchema,
+} from '../src/domain/creations/creation-subject-anchoring'
 import { createHistoryIdentitySourceHttpGateway } from '../src/infrastructure/gateways/history-identity-source-http.gateway'
 import { createLearningEventDeliveryLifecycleHttpGateway } from '../src/infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
 import { readCreationCutInventory } from '../src/infrastructure/persistence/drizzle/creation-cut-inventory'
@@ -94,13 +97,12 @@ type QualifyCommand = Extract<CriacoesCorteCommand, { command: 'qualify' }>
 
 /** Lote V3: prévia ou aplicação. Erro sem ids nem SQL na tela; o resultado parcial fica no arquivo. */
 async function qualify(options: QualifyCommand): Promise<number> {
-  const outputs = options.step === 'preview' ? [options.previewFile] : [options.resultFile]
-  for (const file of outputs)
-    if (existsSync(file)) {
-      console.error(`O arquivo ${file} já existe. Escolha um arquivo novo. Nada foi feito.`)
-      return 2
-    }
-  let preview: unknown
+  const output = options.step === 'preview' ? options.previewFile : options.resultFile
+  if (existsSync(output)) {
+    console.error(`O arquivo ${output} já existe. Escolha um arquivo novo. Nada foi feito.`)
+    return 2
+  }
+  let preview: CreationAnchoringPreview | null = null
   if (options.step === 'apply') {
     try {
       preview = CreationAnchoringPreviewSchema.parse(
@@ -108,6 +110,13 @@ async function qualify(options: QualifyCommand): Promise<number> {
       )
     } catch {
       console.error('A prévia não pôde ser lida ou não é uma prévia do qualify. Nada foi feito.')
+      return 2
+    }
+    // O resultado é reservado antes de conectar: uma falha ao gravar depois nunca some com ele.
+    try {
+      writePrivate(options.resultFile, { reservado: true })
+    } catch {
+      console.error(`O arquivo ${options.resultFile} não pôde ser criado. Nada foi feito.`)
       return 2
     }
   }
@@ -132,43 +141,63 @@ async function qualify(options: QualifyCommand): Promise<number> {
     clock,
   })
   try {
-    if (options.step === 'preview') {
-      const result = await service.preview(options.actor, { operation: options.operation })
-      writePrivate(options.previewFile, result)
-      console.log(formatCreationAnchoringPreviewSummary(result, options.previewFile))
-      return 0
+    if (options.step === 'preview' || !preview) {
+      try {
+        const result = await service.preview(options.actor, {
+          operation: options.operation,
+          environment: options.environment,
+        })
+        writePrivate(output, result)
+        console.log(formatCreationAnchoringPreviewSummary(result, output))
+        return 0
+      } catch (error) {
+        console.error(
+          error instanceof DomainError || error instanceof RangeError
+            ? `Nada foi feito: ${error.message}`
+            : 'Nada foi feito: confira as fontes, a sessão do operador e o banco antes de repetir.',
+        )
+        return 1
+      }
     }
-    const parsed = CreationAnchoringPreviewSchema.parse(preview)
     const result = CreationSubjectAnchoringService.emptyResult({
       operation: options.operation,
-      database: parsed.database,
-      previewSha256: CreationSubjectAnchoringService.previewSha256(parsed),
+      database: preview.database,
+      previewSha256: CreationSubjectAnchoringService.previewSha256(preview),
       pauseMs: options.pauseMs,
       lockTimeoutMs: options.lockTimeoutMs,
       startedAt: clock().toISOString(),
     })
     let code = 0
     try {
-      await service.apply(options.actor, parsed, options, result)
+      await service.apply(options.actor, preview, options, result)
     } catch (error) {
       code = 1
       console.error(
         error instanceof DomainError || error instanceof RangeError
           ? `A rodada parou: ${error.message}`
-          : 'A rodada parou por um erro inesperado. Confira o resultado parcial e repita a mesma prévia.',
+          : 'A rodada parou por um erro inesperado.',
       )
-    } finally {
-      writePrivate(options.resultFile, result)
+    }
+    let saved = true
+    try {
+      writeFileSync(options.resultFile, `${JSON.stringify(result, null, 2)}\n`, {
+        flag: 'w',
+        mode: 0o600,
+      })
+    } catch {
+      saved = false
+      code = 1
     }
     console.log(formatCreationAnchoringResultSummary(result, options.resultFile))
+    if (!saved)
+      console.error(
+        `O resultado não pôde ser gravado em ${options.resultFile}. As contagens acima valem; repetir a mesma prévia com a mesma operação devolve os aplicados como repetidos.`,
+      )
+    else if (code !== 0)
+      console.error(
+        'Repetir a mesma prévia com a mesma operação devolve os aplicados como repetidos e continua o resto.',
+      )
     return code
-  } catch (error) {
-    console.error(
-      error instanceof DomainError || error instanceof RangeError
-        ? `Nada foi feito: ${error.message}`
-        : 'Nada foi feito: confira as fontes, a sessão do operador e a prévia antes de repetir.',
-    )
-    return 1
   } finally {
     await connection.close()
   }

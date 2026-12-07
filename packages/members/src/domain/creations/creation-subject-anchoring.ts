@@ -84,6 +84,7 @@ export const CREATION_ANCHORING_REVIEW_REASONS = {
   profile_conflict: 'linha canônica ou Jornada do perfil com outro dono, ou perfil removido',
   adult_closed: 'conta adulta encerrada',
   inventory_limit: 'mais de 10 mil linhas numa fonte do inventário',
+  integrity_failure: 'âncora, recibo ou origem que não confere o próprio hash (a rodada parou)',
   review_refused: 'a revisão recusou (repetição divergente ou âncora)',
 } as const
 export type CreationAnchoringReviewReason = keyof typeof CREATION_ANCHORING_REVIEW_REASONS
@@ -128,6 +129,11 @@ export class CreationAnchoringSourceClosedError extends DomainError {
   }
 }
 
+/** A espera por trava tem de ficar abaixo do `deadlock_timeout`: quem desiste é a ancoragem. */
+export class CreationAnchoringSettingsError extends DomainError {
+  readonly code = 'CREATION_ANCHORING_SETTINGS'
+}
+
 export class CreationAnchoringAuthUnavailableError extends DomainError {
   readonly code = 'CREATION_ANCHORING_AUTH_UNAVAILABLE'
   constructor() {
@@ -138,6 +144,7 @@ export class CreationAnchoringAuthUnavailableError extends DomainError {
 // ---------------------------------------------------------------------------------------------
 // Seleção, prévia e resultado (arquivos do operador; os ids ficam só nos arquivos).
 // ---------------------------------------------------------------------------------------------
+const Sha256 = z.string().regex(/^[a-f0-9]{64}$/)
 const Split = z.strictObject({
   learnerProfile: z.number().int().nonnegative(),
   adultAccount: z.number().int().nonnegative(),
@@ -159,6 +166,7 @@ export type CreationAnchoringCandidate = z.infer<typeof CreationAnchoringCandida
 
 export const CreationAnchoringSelectionSchema = z.strictObject({
   database: z.string().min(1),
+  databaseFingerprint: Sha256,
   takenAt: z.iso.datetime({ precision: 6 }),
   sourceMode: z.enum(['legacy', 'frozen', 'canonical']).nullable(),
   owners: Split,
@@ -168,7 +176,6 @@ export const CreationAnchoringSelectionSchema = z.strictObject({
 })
 export type CreationAnchoringSelection = z.infer<typeof CreationAnchoringSelectionSchema>
 
-const Sha256 = z.string().regex(/^[a-f0-9]{64}$/)
 export const CreationAnchoringPlannedSchema = z.strictObject({
   subject: LearningSubjectSchema,
   operationId: IdentityUuidSchema,
@@ -195,7 +202,10 @@ export const CreationAnchoringPreviewSchema = z.strictObject({
   version: z.literal(CREATION_ANCHORING_VERSION),
   kind: z.literal('previa'),
   operation: IdentityUuidSchema,
+  /** Onde a prévia foi feita: o ambiente conferido e a impressão do banco (cluster e banco). */
+  environment: z.enum(['staging', 'local']),
   database: z.string().min(1),
+  databaseFingerprint: Sha256,
   takenAt: z.iso.datetime({ precision: 6 }),
   sourceMode: z.enum(['legacy', 'frozen']),
   policy: z.strictObject({ archivedProfiles: z.literal('convert') }),

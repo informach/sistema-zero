@@ -74,6 +74,20 @@ export class JourneyHistorySnapshotRefusedError extends JourneyHistoryReviewErro
 }
 /** O domínio mudou entre a prévia e a aplicação (snapshot, origem nova ou conservação). */
 export class JourneyHistoryReviewChangedError extends JourneyHistoryReviewError {}
+/** Lote V3 (opt-in): uma fonte do inventário passou de 10 mil linhas; o sujeito fica de fora. */
+export class JourneyHistoryInventoryLimitError extends DomainError {
+  readonly code = 'JOURNEY_HISTORY_INVENTORY_LIMIT'
+  constructor() {
+    super('O histórico deste sujeito passa do limite do inventário e precisa de revisão à parte.')
+  }
+}
+/** Lote V3 (opt-in): âncora, recibo ou origem que não confere o próprio hash (corrupção). */
+export class JourneyHistoryIntegrityError extends DomainError {
+  readonly code = 'JOURNEY_HISTORY_INTEGRITY'
+  constructor() {
+    super('Um registro de origem não confere. A rodada parou para a equipe conferir.')
+  }
+}
 /** Lote V3: a espera curta por uma trava venceu; nada foi gravado. Repetir depois. */
 export class JourneyHistoryReviewBusyError extends DomainError {
   readonly code = 'JOURNEY_HISTORY_REVIEW_BUSY'

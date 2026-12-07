@@ -167,7 +167,10 @@ vira e acrescenta a cerca do perfil removido.
   gamificação e a persona vivas: o qualify exige a origem de cada domínio lido quando há QUALQUER
   recibo (a regra fica). Opções novas da aplicação (`JourneyReviewApplyOptions`): `lock_if_present`
   (nunca cria `canonical_learner_profiles`, que faria a purga legada recusar a família),
-  `lockTimeoutMs`, `beforeTableLock` (a regra do modo sob a trava da fonte) e `onTablesLocked`. A
+  `lockTimeoutMs` (desde o começo da transação, também nas contas, com prazo no LOCK TABLE e o
+  impasse como ocupado), `labelInventoryFailures` (o limite de 10 mil linhas e a corrupção viram
+  erros de domínio distintos), `beforeTableLock` (a regra do modo sob a trava da fonte) e
+  `onTablesLocked`. A
   captura de vários sujeitos é `JourneyHistoryReviewContext.captureFromChunk` (uma inspeção, um
   ciclo de vida por sujeito, a política opt-in dos arquivados). Detalhes e limites:
   `docs/implantacao/escola/README.md`, "Virada, lote V3: ancoragem qualificada dos sujeitos".

@@ -11,6 +11,8 @@ import {
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import type { z } from 'zod'
 import {
+  JourneyHistoryIntegrityError,
+  JourneyHistoryInventoryLimitError,
   JourneyHistoryReviewBusyError,
   JourneyHistoryReviewChangedError,
   JourneyHistoryReviewContext,
@@ -22,6 +24,7 @@ import {
 import type {
   JourneyHistoryReviewRepository,
   JourneyReviewApplyOptions,
+  JourneyReviewPreviewOptions,
 } from '../../../domain/ports/journey-history-review.port'
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import {
@@ -39,23 +42,31 @@ import {
 import type { Database } from './db'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './schema'
 import { readSubjectDomainInventoryOn, SUBJECT_DOMAIN_INVENTORY } from './subject-domain-inventory'
-import { parseSubjectDomainReviewRecord } from './subject-domain-origin-records'
+import {
+  parseSubjectDomainReviewRecord,
+  SubjectDomainInventoryLimitError,
+  SubjectDomainOriginIntegrityError,
+} from './subject-domain-origin-records'
 import { sqlFailureMatches } from './transient-sql-failure'
 
 /**
- * Lote V3: com `lockTimeoutMs`, a trava que não chega a tempo (55P03) vira
- * `JourneyHistoryReviewBusyError` depois do rollback. Sem a opção, nada muda.
+ * Lote V3 (opt-in): dentro da transação, antes de o embrulho trocar todo erro que não é de
+ * domínio por indisponível, o inventário acima do limite e a corrupção viram erros de domínio
+ * distintos. Sem a opção, nada muda.
  */
-function translateBusy<T>(
-  options: JourneyReviewApplyOptions,
+function labelInventoryFailures<T>(
+  options: JourneyReviewPreviewOptions,
   work: (tx: ConversationHistoryTransaction) => Promise<T>,
 ) {
-  if (options.lockTimeoutMs === undefined) return work
+  if (!options.labelInventoryFailures) return work
   return async (tx: ConversationHistoryTransaction) => {
     try {
       return await work(tx)
     } catch (cause) {
-      if (sqlFailureMatches(cause, ['55P03'])) throw new JourneyHistoryReviewBusyError()
+      if (cause instanceof SubjectDomainInventoryLimitError)
+        throw new JourneyHistoryInventoryLimitError()
+      if (cause instanceof SubjectDomainOriginIntegrityError)
+        throw new JourneyHistoryIntegrityError()
       throw cause
     }
   }
@@ -74,6 +85,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
   async preview(
     context: JourneyHistoryReviewContext,
     selection: z.infer<typeof JourneyReviewSelectionSchema>,
+    options: JourneyReviewPreviewOptions = {},
   ) {
     this.assertContext(context)
     return withConversationHistoryAuthority(
@@ -81,7 +93,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
       context.operatorWindow(),
       this.clock,
       false,
-      async (tx) => {
+      labelInventoryFailures(options, async (tx) => {
         const snapshots = []
         const before = async () => {
           context.assertCurrent()
@@ -100,7 +112,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
             snapshotHash: sha256Hex(canonicalJson(snapshot)),
           })),
         }
-      },
+      }),
     )
   }
   async apply(
@@ -121,7 +133,7 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
       context.operatorWindow(),
       this.clock,
       true,
-      translateBusy(options, async (tx) => {
+      labelInventoryFailures(options, async (tx) => {
         const lockTimeoutMs = options.lockTimeoutMs
         const before = async () => {
           const remaining = context.deadline - context.assertCurrent()
@@ -219,13 +231,27 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
             command.domains.flatMap((d) => SUBJECT_DOMAIN_INVENTORY[d].map((s) => s.table)),
           ),
         ].sort()
+        const lockTables = sql`lock table ${sql.join(
+          tables.map((table) => sql`${sql.identifier('members')}.${sql.identifier(table)}`),
+          sql`, `,
+        )} in share mode`
         await before()
-        await tx.execute(
-          sql`lock table ${sql.join(
-            tables.map((table) => sql`${sql.identifier('members')}.${sql.identifier(table)}`),
-            sql`, `,
-          )} in share mode`,
-        )
+        if (lockTimeoutMs === undefined) await tx.execute(lockTables)
+        else {
+          // Lote V3: o LOCK TABLE de várias tabelas aplica a espera a cada uma e segura as já
+          // concedidas; o prazo do comando inteiro também é a espera curta.
+          const remaining = context.deadline - context.assertCurrent()
+          await tx.execute(
+            sql`select set_config('statement_timeout', ${`${Math.max(1, Math.min(lockTimeoutMs, remaining))}ms`}, true)`,
+          )
+          try {
+            await tx.execute(lockTables)
+          } catch (cause) {
+            if (sqlFailureMatches(cause, ['57014', '55P03', '40P01']))
+              throw new JourneyHistoryReviewBusyError()
+            throw cause
+          }
+        }
         options.onTablesLocked?.()
         await before()
         const origins = await tx
@@ -415,6 +441,9 @@ export class DrizzleJourneyHistoryReviewRepository implements JourneyHistoryRevi
         return { state: 'applied' as const, receipts }
       }),
       [context.creatorAccountId],
+      options.lockTimeoutMs === undefined
+        ? undefined
+        : { timeoutMs: options.lockTimeoutMs, busy: () => new JourneyHistoryReviewBusyError() },
     )
   }
 }

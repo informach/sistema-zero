@@ -5067,6 +5067,9 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   escola, conflito de origem no banco (outra conta nas linhas, na âncora, na linha canônica ou na
   Jornada) e o mesmo UUID de conta e perfil. O perfil da escola com linhas V1 não existe: a 0285
   recusa nas duas ordens e abortou a própria migration se houvesse um. O pulo é só defesa.
+- **O mesmo UUID de conta e perfil.** Fica de fora e vai para "resolver à parte": o perfil-padrão
+  antigo com o UUID da conta não tem dono separável pelos fatos do Auth. A seleção pula os dois
+  lados quando o banco já mostra o par; o Auth recusa também quando só ele mostra.
 - **Os fatos do Auth.** A inspeção do histórico aceita até 200 ids e vale 2 segundos. O recibo exige
   o ciclo de vida de um sujeito só, com a operação da revisão. Então:
   - cada lote tem até 200 sujeitos;
@@ -5085,14 +5088,29 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   inativa ou em remoção, fatos em conflito, linhas de outro dono, âncora com outro dono e mais de 10
   mil linhas numa fonte. Nenhum recibo `requires_resolution` é gravado: a chave do recibo exige a
   identidade e o nascimento do Auth, e o registro exige o ciclo de vida igual a eles.
+- **Limite do inventário e corrupção.** Uma fonte com mais de 10 mil linhas deixa só aquele sujeito
+  de fora (`inventory_limit`), na prévia e na aplicação, e a rodada segue. Antes, o erro virava
+  indisponível dentro do embrulho e parava a rodada inteira. Âncora, recibo ou origem que não
+  confere o próprio hash é corrupção (`integrity_failure`): a rodada para, com o parcial no arquivo.
+  Gravar mais recibos num registro que não confere esconderia o problema.
 - **A transação de cada sujeito.** As travas da revisão (conta, perfil, cota, gamificação), depois a
   trava compartilhada da fonte e a regra do modo, depois as tabelas dos domínios em SHARE.
-  - Espera curta por trava (`lock_timeout`, padrão 300 ms, como a materialização V2). A que vence
-    volta como "ocupado", sem gravar nada.
+  - Espera curta por trava (`lock_timeout`, padrão 300 ms, como a materialização V2), desde o
+    começo da transação: as travas das contas também esperam pouco. O LOCK TABLE das tabelas (até
+    39) tem também um prazo para o comando inteiro, porque a espera vale por tabela e as já
+    concedidas ficam presas. A trava que vence, o prazo do LOCK TABLE e o impasse (40P01) voltam
+    como "ocupado", sem gravar nada.
+  - A espera fica abaixo do `deadlock_timeout` do banco (o CLI aceita até 900 ms e a aplicação
+    confere o valor do banco, com 100 ms de folga). Assim, num ciclo como o da verificação do Pinta
+    (unidade e depois `creations`, enquanto o LOCK TABLE pega `creations` primeiro), quem desiste é
+    a ancoragem, nunca o salvamento da criança.
   - Pausa entre sujeitos (padrão 200 ms), para os salvamentos e o XP passarem.
   - Medido no Postgres local: com só `creations`, cerca de 95 a 180 ms de transação e 55 a 110 ms
-    com as tabelas em SHARE. Com os quatro domínios, cerca de 180 ms e 145 ms (medianas).
-  - Vazão local: cerca de 270 sujeitos por minuto sem pausa e 140 com a pausa padrão.
+    com as tabelas em SHARE. Com os quatro domínios, cerca de 190 ms e 150 ms (medianas).
+  - A espera real de um gravador V1 concorrente (um salvamento a cada 5 ms durante 70 sujeitos):
+    p95 de 140 a 160 ms e no máximo cerca de 235 ms, com e sem pausa. O teto por sujeito é a espera
+    por trava mais o tempo em SHARE.
+  - Vazão local: cerca de 300 sujeitos por minuto sem pausa e 145 com a pausa padrão.
 - **Modo da fonte.** Roda em `legacy` e em `frozen` antes de qualquer corte começar. Recusa
   `canonical` e a falta da linha de controle, com a mensagem em português. A conferência é feita
   antes de começar e de novo dentro de cada transação, sob a trava da fonte.
@@ -5124,6 +5142,13 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     `bun scripts/criacoes-corte.ts qualify --aplicar <prévia> --resultado <arquivo> --operacao <uuid> --actor <uuid> --expect-environment <staging|local> --confirmar ANCORAR [--pausa-ms 200] [--espera-trava-ms 300]`.
   - `--expect-environment local` exige o banco e o Auth em localhost, fora do Railway.
     `staging` exige `RAILWAY_ENVIRONMENT_NAME=staging`, que o Railway põe em todo serviço.
+  - A prévia guarda o ambiente e a impressão do banco: o identificador do cluster
+    (`pg_control_system`, liberado a todos por padrão), o oid e o nome do banco. Todo banco do
+    Railway se chama `railway`, então o nome sozinho não basta. A aplicação recusa outro ambiente
+    ou outra impressão.
+  - O arquivo do resultado é reservado antes de conectar. Depois que a aplicação começa, a tela
+    nunca diz "Nada foi feito": mostra as contagens e lembra que repetir a mesma prévia com a mesma
+    operação devolve os aplicados como repetidos.
   - A tela recebe só contagens. Os ids ficam nos arquivos, sempre novos.
   - Repetir a mesma prévia com a mesma operação devolve os aplicados como repetidos e continua o
     resto. "Mudou desde a prévia" e "ocupado" pedem uma prévia nova depois.
@@ -5137,6 +5162,17 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   - A linha canônica do perfil e o caminho de exclusão ficam para a V7 e para a Família. Depois do
     V3, o primeiro salvamento nativo de uma criança do Bloqueio B (missão, avatar) cria a linha pelo
     caminho vivo, como já acontece com toda criança que grava hoje.
+  - **A família legada não termina a exclusão da conta (achado com a frente Família).** É a família
+    sem `family_accounts`, sem responsáveis e com `custodyKind` nulo, com uma criança que tem linha
+    canônica. Hoje:
+    - o Auth bloqueia a conta;
+    - a purga do Members recusa com `ACCOUNT_REMOVAL_REQUIRED`;
+    - a remoção adulta V2 está desligada;
+    - a exclusão da criança exige custódia.
+
+    O problema já existe. O V3 o aumenta: as crianças do Bloqueio B passam a gravar no caminho
+    nativo e ganham a linha. Precisa de solução antes da V7 e antes de qualquer produção da virada.
+    A decisão é da Helena.
   - A vazão é limitada pela janela de 2 segundos do Auth e pela leitura do ciclo de vida de cada
     sujeito.
   - Enquanto a transação de um sujeito segura as tabelas em SHARE, os salvamentos V1 e o XP de
@@ -5146,15 +5182,18 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     da Jornada).
   - No Windows local, o primeiro caso de `tests/db/journey-history-review` trava (já travava antes
     do lote, conferido com `git apply -R`). Os outros quatro passam.
-- **Testes.** Members: `creation-subject-anchoring` (13: lotes de 200, operação determinística,
-  domínios, modo, a política dos arquivados, os motivos do Auth, as janelas e a divisão até um id,
-  os estados da aplicação), `criacoes-corte-cli` (12: argumentos, recusas, o ambiente e os
-  resumos sem ids) e `journey-history-review` (5, sem mudança).
-- **No Postgres real** (todas as migrations): `creation-subject-anchoring` (3: a prévia e a
+- **Testes.** Members: `creation-subject-anchoring` (17: lotes de 200, operação determinística,
+  domínios, modo, a política dos arquivados e o perfil ativo sem registro comprovado recusado, os
+  motivos do Auth, as janelas e a divisão até um id, a janela vencida duas vezes, o tempo reservado
+  que decai, o limite do inventário, a corrupção que para a rodada, outro ambiente e a espera acima
+  do `deadlock_timeout`), `criacoes-corte-cli` (12: argumentos, recusas, o teto da espera, o
+  ambiente e os resumos sem ids) e `journey-history-review` (5, sem mudança).
+- **No Postgres real** (todas as migrations): `creation-subject-anchoring` (4: a prévia e a
   aplicação com âncoras, recibos e origens por domínio, os pulados e os não ancorados, a repetição,
   as linhas V1 iguais byte a byte, o qualify das criações passando, o mesmo dado antes e depois, as
-  correções e a purga igual; ocupado e mudou desde a prévia sem gravar, e a repetição; a fonte
-  virada recusando antes e dentro da transação) e `cross-domain-generation-anchor` (4, com a prova
+  correções e a purga igual; ocupado pela tabela e pela trava da conta, e mudou desde a prévia, sem
+  gravar, e a repetição; o limite do inventário na prévia e na aplicação com os outros aplicados e
+  a espera de um gravador concorrente; a fonte virada recusando antes e dentro da transação) e `cross-domain-generation-anchor` (4, com a prova
   negativa: a revisão de `creations` não qualifica gamification, curriculum nem persona, e a da
   Jornada de gamification não qualifica `creations`). Também passaram `creation-cut-inventory` (2) e
   quatro dos cinco de `journey-history-review`.

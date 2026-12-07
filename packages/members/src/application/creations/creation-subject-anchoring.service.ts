@@ -19,6 +19,7 @@ import {
   CreationAnchoringPreviewSchema,
   type CreationAnchoringResult,
   type CreationAnchoringReviewReason,
+  CreationAnchoringSettingsError,
   CreationAnchoringSourceClosedError,
   type CreationAnchoringStats,
   creationAnchoringModeRefusal,
@@ -26,6 +27,8 @@ import {
   creationAnchoringSubjectId,
 } from '../../domain/creations/creation-subject-anchoring'
 import {
+  JourneyHistoryIntegrityError,
+  JourneyHistoryInventoryLimitError,
   JourneyHistoryReviewBusyError,
   JourneyHistoryReviewChangedError,
   JourneyHistoryReviewContext,
@@ -42,7 +45,6 @@ import type { CreationSubjectAnchoringStore } from '../../domain/ports/creation-
 import type { HistoryIdentitySource } from '../../domain/ports/history-identity-source.port'
 import type { JourneyHistoryReviewRepository } from '../../domain/ports/journey-history-review.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
-import { SubjectDomainOriginIntegrityError } from '../../infrastructure/persistence/drizzle/subject-domain-origin-records'
 
 type Actor = StaffConversationRequest['actor']
 /** Decisão de 06/12: perfis arquivados convertidos (política própria e opt-in do lote V3). */
@@ -51,12 +53,29 @@ const V3_POLICY: JourneyReviewCapturePolicy = { archivedProfiles: 'convert' }
 const WINDOW_USABLE_MS = 1700
 const INITIAL_CHUNK = 8
 const MIN_SUBJECT_BUDGET_MS = 150
+/** Teto do tempo reservado a um sujeito: um sujeito lento não prende os pedaços seguintes em um. */
+const MAX_SUBJECT_BUDGET_MS = 900
 const MAX_CONSECUTIVE_SINGLE_FAILURES = 5
+/** Folga entre a espera por trava e o `deadlock_timeout` do banco. */
+const DEADLOCK_MARGIN_MS = 100
+
+/**
+ * O tempo reservado ao próximo sujeito: o mais lento recente, que decai pela metade a cada sujeito
+ * (um pico não fica para sempre), com 25% de folga, entre 150 e 900 ms.
+ */
+export function nextCreationAnchoringBudget(recentSlowestMs: number, spentMs: number) {
+  const recent = Math.max(spentMs, recentSlowestMs * 0.5)
+  return {
+    recent,
+    budget: Math.min(MAX_SUBJECT_BUDGET_MS, Math.max(MIN_SUBJECT_BUDGET_MS, recent * 1.25)),
+  }
+}
 
 type Classified =
   | { kind: 'transient' }
   | { kind: 'changed' }
   | { kind: 'busy' }
+  | { kind: 'integrity' }
   | { kind: 'review'; reason: CreationAnchoringReviewReason }
 
 /** Só os erros conhecidos viram estado; o resto sobe e para a rodada (o arquivo guarda o parcial). */
@@ -64,6 +83,11 @@ export function classifyCreationAnchoringError(error: unknown): Classified {
   if (error instanceof CreationAnchoringSourceClosedError) throw error
   if (error instanceof JourneyHistoryReviewChangedError) return { kind: 'changed' }
   if (error instanceof JourneyHistoryReviewBusyError) return { kind: 'busy' }
+  // O limite do inventário é do sujeito (fica de fora, a rodada segue). A corrupção para a rodada:
+  // gravar mais recibos num registro que não confere o próprio hash esconderia o problema.
+  if (error instanceof JourneyHistoryInventoryLimitError)
+    return { kind: 'review', reason: 'inventory_limit' }
+  if (error instanceof JourneyHistoryIntegrityError) return { kind: 'integrity' }
   if (error instanceof JourneyHistoryReviewFactsError)
     return { kind: 'review', reason: error.problem }
   if (error instanceof JourneyHistorySnapshotRefusedError)
@@ -73,8 +97,6 @@ export function classifyCreationAnchoringError(error: unknown): Classified {
   if (error instanceof LearnerProfileConflictError)
     return { kind: 'review', reason: 'profile_conflict' }
   if (error instanceof ForbiddenError) return { kind: 'review', reason: 'adult_closed' }
-  if (error instanceof SubjectDomainOriginIntegrityError)
-    return { kind: 'review', reason: 'inventory_limit' }
   if (
     error instanceof HistoryIdentitySourceUnavailableError ||
     error instanceof LearningEventDeliveryLifecycleUnavailableError ||
@@ -122,7 +144,10 @@ export class CreationSubjectAnchoringService {
     return state
   }
 
-  async preview(actor: Actor, input: { operation: string }): Promise<CreationAnchoringPreview> {
+  async preview(
+    actor: Actor,
+    input: { operation: string; environment: 'staging' | 'local' },
+  ): Promise<CreationAnchoringPreview> {
     await this.assertSource()
     const selection = await this.deps.store.select()
     if (selection.sourceMode !== 'legacy' && selection.sourceMode !== 'frozen')
@@ -144,6 +169,10 @@ export class CreationSubjectAnchoringService {
         stats,
         async (item, inspection, request, lastAttempt) => {
           const outcome = await this.previewOne(item, inspection, request, stats)
+          if (outcome.kind === 'integrity') {
+            needsReview.push({ subject: item.subject, reason: 'integrity_failure' })
+            throw new JourneyHistoryIntegrityError()
+          }
           if (outcome.kind === 'planned') planned.push(outcome.planned)
           else if (outcome.kind === 'review')
             needsReview.push({ subject: item.subject, reason: outcome.reason })
@@ -159,7 +188,9 @@ export class CreationSubjectAnchoringService {
       version: CREATION_ANCHORING_VERSION,
       kind: 'previa',
       operation: input.operation,
+      environment: input.environment,
       database: selection.database,
+      databaseFingerprint: selection.databaseFingerprint,
       takenAt: selection.takenAt,
       sourceMode: selection.sourceMode,
       policy: V3_POLICY,
@@ -180,6 +211,7 @@ export class CreationSubjectAnchoringService {
   ): Promise<
     | { kind: 'planned'; planned: CreationAnchoringPlanned }
     | { kind: 'review'; reason: CreationAnchoringReviewReason }
+    | { kind: 'integrity' }
     | { kind: 'transient' }
   > {
     const selection = {
@@ -195,14 +227,16 @@ export class CreationSubjectAnchoringService {
           item.anchor.authCreatedAtUTC6 !== context.authCreatedAtUTC6)
       )
         return { kind: 'review', reason: 'anchor_mismatch' }
-      const preview = await this.deps.reviews.preview(context, selection)
+      const preview = await this.deps.reviews.preview(context, selection, {
+        labelInventoryFailures: true,
+      })
       return {
         kind: 'planned',
         planned: { ...selection, expectedSnapshots: preview.expectedSnapshots },
       }
     } catch (error) {
       const classified = classifyCreationAnchoringError(error)
-      if (classified.kind === 'review') return classified
+      if (classified.kind === 'review' || classified.kind === 'integrity') return classified
       // Na prévia nada trava: mudança e espera não acontecem; só a janela do Auth.
       return { kind: 'transient' }
     }
@@ -247,7 +281,12 @@ export class CreationSubjectAnchoringService {
   async apply(
     actor: Actor,
     previewInput: unknown,
-    input: { operation: string; pauseMs: number; lockTimeoutMs: number },
+    input: {
+      operation: string
+      environment: 'staging' | 'local'
+      pauseMs: number
+      lockTimeoutMs: number
+    },
     result: CreationAnchoringResult,
   ): Promise<CreationAnchoringResult> {
     const started = this.timer(),
@@ -258,8 +297,15 @@ export class CreationSubjectAnchoringService {
       if (preview.operation !== input.operation)
         throw new RangeError('A operação não é a da prévia. Nada foi feito.')
       const state = await this.assertSource()
-      if (state.database !== preview.database)
-        throw new RangeError('A prévia é de outro banco. Nada foi feito.')
+      if (
+        preview.environment !== input.environment ||
+        state.databaseFingerprint !== preview.databaseFingerprint
+      )
+        throw new RangeError('A prévia é de outro ambiente ou de outro banco. Nada foi feito.')
+      if (input.lockTimeoutMs + DEADLOCK_MARGIN_MS > state.deadlockTimeoutMs)
+        throw new CreationAnchoringSettingsError(
+          `A espera por trava precisa ficar abaixo de ${state.deadlockTimeoutMs - DEADLOCK_MARGIN_MS} ms (o deadlock_timeout do banco menos a folga). Nada foi feito.`,
+        )
       for (const batch of preview.batches) {
         subjects += batch.length
         await this.eachInWindow(
@@ -268,6 +314,10 @@ export class CreationSubjectAnchoringService {
           stats,
           async (item, inspection, request, lastAttempt) => {
             const outcome = await this.applyOne(item, inspection, request, stats, input)
+            if (outcome === 'integrity') {
+              result.outcomes.push(this.outcome(item, 'needs_review', 'integrity_failure'))
+              throw new JourneyHistoryIntegrityError()
+            }
             if (outcome === 'transient') {
               if (!lastAttempt) return 'retry'
               result.outcomes.push(this.outcome(item, 'window_expired'))
@@ -283,7 +333,9 @@ export class CreationSubjectAnchoringService {
     } catch (error) {
       result.stoppedBy =
         error instanceof CreationAnchoringSourceClosedError ||
-        error instanceof CreationAnchoringAuthUnavailableError
+        error instanceof CreationAnchoringAuthUnavailableError ||
+        error instanceof CreationAnchoringSettingsError ||
+        error instanceof JourneyHistoryIntegrityError
           ? error.code
           : error instanceof RangeError
             ? 'preview_mismatch'
@@ -351,7 +403,7 @@ export class CreationSubjectAnchoringService {
     request: HistoryIdentityInspectionRequest,
     stats: CreationAnchoringStats,
     input: { lockTimeoutMs: number },
-  ): Promise<CreationAnchoringOutcome | 'transient'> {
+  ): Promise<CreationAnchoringOutcome | 'transient' | 'integrity'> {
     // Objeto, não `let`: a hora sai de dentro de um retorno da transação.
     const timing: { lockedAt: number | null } = { lockedAt: null }
     try {
@@ -365,6 +417,7 @@ export class CreationSubjectAnchoringService {
       })
       const started = this.timer()
       const applied = await this.deps.reviews.apply(context, command, {
+        labelInventoryFailures: true,
         learnerProfile: 'lock_if_present',
         lockTimeoutMs: input.lockTimeoutMs,
         beforeTableLock: (tx, before) => this.deps.store.assertSourceOn(tx, before),
@@ -379,7 +432,7 @@ export class CreationSubjectAnchoringService {
       })
     } catch (error) {
       const classified = classifyCreationAnchoringError(error)
-      if (classified.kind === 'transient') return 'transient'
+      if (classified.kind === 'transient' || classified.kind === 'integrity') return classified.kind
       if (classified.kind === 'review') return this.outcome(item, 'needs_review', classified.reason)
       return this.outcome(item, classified.kind)
     }
@@ -408,7 +461,8 @@ export class CreationSubjectAnchoringService {
       chunk = Math.min(INITIAL_CHUNK, items.length),
       singleFailures = 0,
       averageMs = 0,
-      slowestMs = 0
+      recentSlowestMs = 0,
+      budget = MIN_SUBJECT_BUDGET_MS
     const retried = new Set<number>()
     while (index < items.length) {
       const slice = items.slice(index, index + Math.max(1, chunk))
@@ -438,13 +492,14 @@ export class CreationSubjectAnchoringService {
       const windowEnd = Date.parse(inspection.operator.validUntil)
       let processed = 0
       for (const item of slice) {
-        const budget = Math.max(MIN_SUBJECT_BUDGET_MS, slowestMs * 1.25)
         if (processed > 0 && this.deps.clock().getTime() + budget > windowEnd) break
         const startedAt = this.timer()
         const outcome = await visit(item, inspection, request, retried.has(index))
         const spent = this.timer() - startedAt
         averageMs = averageMs ? averageMs * 0.7 + spent * 0.3 : spent
-        slowestMs = Math.max(slowestMs, spent)
+        const next = nextCreationAnchoringBudget(recentSlowestMs, spent)
+        recentSlowestMs = next.recent
+        budget = next.budget
         if (outcome === 'retry') {
           retried.add(index)
           break

@@ -4,8 +4,17 @@ import type { CreationAnchoringSelection } from '../creations/creation-subject-a
 export interface CreationSubjectAnchoringStore {
   /** Uma fotografia (REPEATABLE READ, só leitura) dos donos V1 e do que cada um já tem. */
   select(): Promise<CreationAnchoringSelection>
-  /** O banco, o modo da fonte e os cortes começados, numa leitura curta. */
-  sourceState(): Promise<{ database: string; mode: string | null; startedCuts: number }>
+  /**
+   * O banco (nome e impressão: o identificador do cluster e o oid do banco), o modo da fonte, os
+   * cortes começados e o `deadlock_timeout` (ms), numa leitura curta.
+   */
+  sourceState(): Promise<{
+    database: string
+    databaseFingerprint: string
+    mode: string | null
+    startedCuts: number
+    deadlockTimeoutMs: number
+  }>
   /**
    * Dentro da transação da revisão, depois das travas do sujeito: a trava compartilhada da fonte
    * (a mesma do gatilho 0219) e a regra do modo. Recusa com `CreationAnchoringSourceClosedError`.

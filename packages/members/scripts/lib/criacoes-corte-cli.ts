@@ -50,6 +50,12 @@ export class CriacoesCorteUsageError extends Error {}
 export const CRIACOES_CORTE_QUALIFY_CONFIRMATION = 'ANCORAR'
 export const CRIACOES_CORTE_PAUSE_DEFAULT_MS = 200
 export const CRIACOES_CORTE_LOCK_TIMEOUT_DEFAULT_MS = 300
+/**
+ * Abaixo do `deadlock_timeout` padrão (1 s): a ancoragem desiste antes de o Postgres escolher uma
+ * vítima, então quem cai é ela, nunca o salvamento da criança. A aplicação confere de novo com o
+ * valor do banco.
+ */
+export const CRIACOES_CORTE_LOCK_TIMEOUT_MAX_MS = 900
 
 interface QualifyCommon {
   command: 'qualify'
@@ -273,7 +279,7 @@ function parseQualifyArgs(
       '--espera-trava-ms',
       CRIACOES_CORTE_LOCK_TIMEOUT_DEFAULT_MS,
       50,
-      1500,
+      CRIACOES_CORTE_LOCK_TIMEOUT_MAX_MS,
     ),
   }
 }

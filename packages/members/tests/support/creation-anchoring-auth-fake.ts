@@ -27,6 +27,11 @@ export type AnchoringAuthSubject =
       status?: 'active' | 'archived'
       /** Simula fatos em conflito: o ciclo de vida diz outro criador. */
       lifecycleCreator?: string
+      /**
+       * O registro que o Auth calcula. Padrão: `legacy_private` no ativo e `unproven` no arquivado;
+       * `unproven` num perfil ativo é a conta inativa ou o histórico de responsável sem custódia.
+       */
+      registration?: 'legacy_private' | 'unproven'
     }
   /** O mesmo UUID é conta e perfil no Auth. */
   | { kind: 'both'; id: string; createdAt: string }
@@ -142,7 +147,10 @@ export function creationAnchoringAuthFake(options: {
             createdAt: subject.createdAt,
             custody: null,
             // O Auth só dá `legacy_private` a perfil ativo; o arquivado sai `unproven`.
-            registrationKind: archived ? ('unproven' as const) : ('legacy_private' as const),
+            registrationKind:
+              archived || (subject.kind === 'profile' && subject.registration === 'unproven')
+                ? ('unproven' as const)
+                : ('legacy_private' as const),
           },
         }
       })

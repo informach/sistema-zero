@@ -2,7 +2,11 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
-import { CreationSubjectAnchoringService } from '../../src/application/creations/creation-subject-anchoring.service'
+import {
+  CreationSubjectAnchoringService,
+  nextCreationAnchoringBudget,
+} from '../../src/application/creations/creation-subject-anchoring.service'
+import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
 import {
   batchCreationAnchoringSubjects,
   type CreationAnchoringCandidate,
@@ -14,12 +18,15 @@ import {
   creationAnchoringSubjectId,
 } from '../../src/domain/creations/creation-subject-anchoring'
 import {
+  JourneyHistoryIntegrityError,
+  JourneyHistoryInventoryLimitError,
   JourneyHistoryReviewBusyError,
   JourneyHistoryReviewChangedError,
   JourneyHistoryReviewContext,
   JourneyHistoryReviewFactsError,
   JourneyHistorySnapshotRefusedError,
 } from '../../src/domain/gamification/journey-history-review'
+import { LearningEventDeliveryLifecycleUnavailableError } from '../../src/domain/learning/learning-event-lifecycle'
 import type { CreationSubjectAnchoringStore } from '../../src/domain/ports/creation-subject-anchoring.port'
 import type { JourneyHistoryReviewRepository } from '../../src/domain/ports/journey-history-review.port'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
@@ -135,6 +142,18 @@ describe('contexto de vários sujeitos a partir de uma inspeção', () => {
       auth.add({ kind: 'profile', id, creator: randomUUID(), createdAt: birth }),
     )
     expect(context).toBeInstanceOf(JourneyHistoryReviewContext)
+    // Ativo com registro sem prova (conta inativa, histórico de responsável sem custódia): a
+    // política do V3 só relaxa o arquivado, então recusa.
+    const unproven = await capture('convert', (auth, id) =>
+      auth.add({
+        kind: 'profile',
+        id,
+        creator: randomUUID(),
+        createdAt: birth,
+        registration: 'unproven',
+      }),
+    )
+    expect(problem(unproven)).toBe('auth_inactive')
   })
 
   test('fatos ausentes, UUID duplo e conflito viram motivos, nunca identidade inferida', async () => {
@@ -176,6 +195,11 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
       failIds?: Set<string>
       stepMs?: number
       mode?: string
+      deadlockTimeoutMs?: number
+      /** Quanto cada revisão leva, por índice de chamada (padrão: `stepMs`). */
+      step?: (call: number) => number
+      preview?: (operationId: string) => Error | null
+      lifecycleFails?: ReadonlySet<string>
       apply?: (operationId: string) => 'applied' | 'replayed' | Error
     } = {},
   ) {
@@ -195,8 +219,10 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
         }
       },
     )
+    const fingerprint = hash(99)
     const selection: CreationAnchoringSelection = {
       database: 'disposable',
+      databaseFingerprint: fingerprint,
       takenAt: '2026-12-07T12:00:00.000000Z',
       sourceMode: 'legacy',
       owners: { learnerProfile: 0, adultAccount: candidates.length },
@@ -208,15 +234,21 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
       select: async () => selection,
       sourceState: async () => ({
         database: 'disposable',
+        databaseFingerprint: fingerprint,
         mode: options.mode ?? 'legacy',
         startedCuts: 0,
+        deadlockTimeoutMs: options.deadlockTimeoutMs ?? 1000,
       }),
       assertSourceOn: async () => {},
     }
+    let calls = 0
+    const step = () => options.step?.(calls++) ?? options.stepMs ?? 0
     const reviews: JourneyHistoryReviewRepository = {
       preview: async (context, picked) => {
-        now += options.stepMs ?? 0
+        now += step()
         context.assertCurrent()
+        const refused = options.preview?.(picked.operationId)
+        if (refused) throw refused
         return {
           snapshots: [],
           expectedSnapshots: picked.domains.map((domain, index) => ({
@@ -226,7 +258,7 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
         }
       },
       apply: async (context, command, applyOptions) => {
-        now += options.stepMs ?? 0
+        now += step()
         context.assertCurrent()
         applyOptions?.onTablesLocked?.()
         const outcome = options.apply?.(command.operationId) ?? 'applied'
@@ -234,9 +266,17 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
         return { state: outcome, receipts: [] }
       },
     }
+    const lifecycle: typeof auth.lifecycle = {
+      read: async (request, window) => {
+        const [subject] = request.subjects
+        if (subject?.kind === 'adult_account' && options.lifecycleFails?.has(subject.accountId))
+          throw new LearningEventDeliveryLifecycleUnavailableError()
+        return auth.lifecycle.read(request, window)
+      },
+    }
     const service = new CreationSubjectAnchoringService({
       identities: auth.identities,
-      lifecycle: auth.lifecycle,
+      lifecycle,
       reviews,
       store,
       clock,
@@ -250,7 +290,10 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
 
   test('201 sujeitos: dois lotes, inspeções de até 200 ids, um ciclo de vida por sujeito', async () => {
     const h = harness({ count: 201 })
-    const preview = await h.service.preview(actor, { operation: randomUUID() })
+    const preview = await h.service.preview(actor, {
+      operation: randomUUID(),
+      environment: 'local',
+    })
     expect(preview.batches.map((batch) => batch.length)).toEqual([200, 1])
     expect(h.auth.calls.inspections.every((ids) => ids >= 1 && ids <= 200)).toBe(true)
     expect(h.auth.calls.lifecycleReads).toBe(201)
@@ -260,7 +303,10 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
 
   test('a janela de 2 s acaba: os restantes são inspecionados de novo, sem perder ninguém', async () => {
     const h = harness({ count: 30, stepMs: 300 })
-    const preview = await h.service.preview(actor, { operation: randomUUID() })
+    const preview = await h.service.preview(actor, {
+      operation: randomUUID(),
+      environment: 'local',
+    })
     expect(preview.batches.flat()).toHaveLength(30)
     expect(preview.stats.inspections).toBeGreaterThan(5)
     expect(h.auth.calls.inspections.every((ids) => ids <= 8)).toBe(true)
@@ -273,7 +319,10 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
     if (first?.subject.kind !== 'adult_account') throw new Error('Fixture vazia')
     const failing = { ...first, subject: { kind: 'adult_account' as const, accountId: bad } }
     h.candidates.splice(4, 0, failing)
-    const preview = await h.service.preview(actor, { operation: randomUUID() })
+    const preview = await h.service.preview(actor, {
+      operation: randomUUID(),
+      environment: 'local',
+    })
     expect(preview.needsReview).toEqual([
       { subject: failing.subject, reason: 'auth_inspection_failed' },
     ])
@@ -288,7 +337,7 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
     down.candidates.push(...h.candidates)
     let stopped: unknown = null
     try {
-      await down.service.preview(actor, { operation: randomUUID() })
+      await down.service.preview(actor, { operation: randomUUID(), environment: 'local' })
     } catch (error) {
       stopped = error
     }
@@ -299,7 +348,7 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
     const operation = randomUUID()
     const outcomes = new Map<string, 'applied' | 'replayed' | Error>()
     const h = harness({ count: 5, apply: (id) => outcomes.get(id) ?? 'applied' })
-    const preview = await h.service.preview(actor, { operation })
+    const preview = await h.service.preview(actor, { operation, environment: 'local' })
     const [a, b, c, d, e] = preview.batches.flat()
     if (!a || !b || !c || !d || !e) throw new Error('Prévia incompleta')
     outcomes.set(b.operationId, 'replayed')
@@ -314,7 +363,12 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
       lockTimeoutMs: 300,
       startedAt: new Date().toISOString(),
     })
-    await h.service.apply(actor, preview, { operation, pauseMs: 200, lockTimeoutMs: 300 }, result)
+    await h.service.apply(
+      actor,
+      preview,
+      { operation, environment: 'local', pauseMs: 200, lockTimeoutMs: 300 },
+      result,
+    )
     expect(result.outcomes.map((o) => [o.state, o.reason])).toEqual([
       ['applied', null],
       ['replayed', null],
@@ -328,7 +382,10 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
 
   test('a prévia de outra operação ou de outro banco não aplica; o modo fechado não começa', async () => {
     const h = harness({ count: 1 })
-    const preview = await h.service.preview(actor, { operation: randomUUID() })
+    const preview = await h.service.preview(actor, {
+      operation: randomUUID(),
+      environment: 'local',
+    })
     const result = CreationSubjectAnchoringService.emptyResult({
       operation: randomUUID(),
       database: preview.database,
@@ -342,7 +399,7 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
       await h.service.apply(
         actor,
         preview,
-        { operation: result.operation, pauseMs: 0, lockTimeoutMs: 300 },
+        { operation: result.operation, environment: 'local', pauseMs: 0, lockTimeoutMs: 300 },
         result,
       )
     } catch (error) {
@@ -354,10 +411,143 @@ describe('serviço: janelas do Auth, lotes e motivos (fakes, sem banco)', () => 
     const closed = harness({ count: 1, mode: 'canonical' })
     let modeError: unknown = null
     try {
-      await closed.service.preview(actor, { operation: randomUUID() })
+      await closed.service.preview(actor, { operation: randomUUID(), environment: 'local' })
     } catch (error) {
       modeError = error
     }
     expect(modeError).toBeInstanceOf(CreationAnchoringSourceClosedError)
+  })
+
+  function emptyResult(
+    preview: Awaited<ReturnType<CreationSubjectAnchoringService['preview']>>,
+    operation: string,
+    lockTimeoutMs = 300,
+  ) {
+    return CreationSubjectAnchoringService.emptyResult({
+      operation,
+      database: preview.database,
+      previewSha256: CreationSubjectAnchoringService.previewSha256(preview),
+      pauseMs: 0,
+      lockTimeoutMs,
+      startedAt: new Date().toISOString(),
+    })
+  }
+
+  test('o tempo reservado decai: um sujeito lento não prende os pedaços seguintes em um', async () => {
+    expect(nextCreationAnchoringBudget(0, 1900)).toEqual({ recent: 1900, budget: 900 })
+    expect(nextCreationAnchoringBudget(1900, 40).recent).toBe(950)
+    expect(nextCreationAnchoringBudget(30, 40)).toEqual({ recent: 40, budget: 150 })
+    let recent = 1900
+    for (let i = 0; i < 6; i++) recent = nextCreationAnchoringBudget(recent, 40).recent
+    expect(recent).toBeLessThan(60)
+    // Na prática: o primeiro sujeito leva 1,9 s e os outros 40 ms.
+    const h = harness({ count: 40, step: (call) => (call === 0 ? 1900 : 40) })
+    const preview = await h.service.preview(actor, {
+      operation: randomUUID(),
+      environment: 'local',
+    })
+    expect(preview.batches.flat()).toHaveLength(40)
+    // Sem o decaimento, cada janela depois do pico levaria um sujeito só (40 inspeções).
+    expect(preview.stats.inspections).toBeLessThan(15)
+  })
+
+  test('janela vencida duas vezes: auth_unavailable na prévia e window_expired na aplicação', async () => {
+    const fails = new Set<string>()
+    const failing = harness({ count: 3, lifecycleFails: fails })
+    const [, second] = failing.candidates
+    if (second?.subject.kind !== 'adult_account') throw new Error('Fixture vazia')
+    fails.add(second.subject.accountId)
+    const preview = await failing.service.preview(actor, {
+      operation: randomUUID(),
+      environment: 'local',
+    })
+    expect(preview.needsReview).toEqual([{ subject: second.subject, reason: 'auth_unavailable' }])
+    expect(preview.batches.flat()).toHaveLength(2)
+    // Na aplicação, a transação que perde a janela duas vezes (o embrulho devolve indisponível).
+    const operation = randomUUID()
+    const window = harness({
+      count: 2,
+      apply: () => new StaffConversationAuthorityUnavailableError(),
+    })
+    const planned = await window.service.preview(actor, { operation, environment: 'local' })
+    const result = emptyResult(planned, operation)
+    await window.service.apply(
+      actor,
+      planned,
+      { operation, environment: 'local', pauseMs: 0, lockTimeoutMs: 300 },
+      result,
+    )
+    expect(result.outcomes.map((o) => o.state)).toEqual(['window_expired', 'window_expired'])
+    expect(result.stats.inspections).toBeGreaterThanOrEqual(2)
+  })
+
+  test('limite do inventário: o sujeito fica de fora e os outros seguem; a corrupção para a rodada', async () => {
+    const limited = new Set<string>()
+    const h = harness({
+      count: 3,
+      preview: (operationId) =>
+        limited.has(operationId) ? new JourneyHistoryInventoryLimitError() : null,
+    })
+    const operation = randomUUID()
+    const [, second] = h.candidates
+    if (!second) throw new Error('Fixture vazia')
+    limited.add(creationAnchoringOperationId(operation, second.subject))
+    const preview = await h.service.preview(actor, { operation, environment: 'local' })
+    expect(preview.needsReview).toEqual([{ subject: second.subject, reason: 'inventory_limit' }])
+    expect(preview.batches.flat()).toHaveLength(2)
+    const corrupt = harness({ count: 3, apply: () => new JourneyHistoryIntegrityError() })
+    const planned = await corrupt.service.preview(actor, { operation, environment: 'local' })
+    const result = emptyResult(planned, operation)
+    let stopped: unknown = null
+    try {
+      await corrupt.service.apply(
+        actor,
+        planned,
+        { operation, environment: 'local', pauseMs: 0, lockTimeoutMs: 300 },
+        result,
+      )
+    } catch (error) {
+      stopped = error
+    }
+    expect(stopped).toBeInstanceOf(JourneyHistoryIntegrityError)
+    expect(result.stoppedBy).toBe('JOURNEY_HISTORY_INTEGRITY')
+    expect(result.outcomes.map((o) => [o.state, o.reason])).toEqual([
+      ['needs_review', 'integrity_failure'],
+    ])
+  })
+
+  test('outro ambiente ou espera por trava acima do deadlock_timeout: nada começa', async () => {
+    const operation = randomUUID()
+    const h = harness({ count: 1, deadlockTimeoutMs: 1000 })
+    const preview = await h.service.preview(actor, { operation, environment: 'local' })
+    const other = emptyResult(preview, operation)
+    let refused: unknown = null
+    try {
+      await h.service.apply(
+        actor,
+        preview,
+        { operation, environment: 'staging', pauseMs: 0, lockTimeoutMs: 300 },
+        other,
+      )
+    } catch (error) {
+      refused = error
+    }
+    expect(refused).toBeInstanceOf(RangeError)
+    expect(other.outcomes).toEqual([])
+    const slow = emptyResult(preview, operation, 950)
+    let settings: unknown = null
+    try {
+      await h.service.apply(
+        actor,
+        preview,
+        { operation, environment: 'local', pauseMs: 0, lockTimeoutMs: 950 },
+        slow,
+      )
+    } catch (error) {
+      settings = error
+    }
+    expect(settings).toMatchObject({ code: 'CREATION_ANCHORING_SETTINGS' })
+    expect(slow.stoppedBy).toBe('CREATION_ANCHORING_SETTINGS')
+    expect(slow.outcomes).toEqual([])
   })
 })

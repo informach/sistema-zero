@@ -426,8 +426,11 @@ describe('criacoes-corte.ts qualify: argumentos', () => {
       usage(() => parseCriacoesCorteArgs([...applyArgs, '--pausa-ms', '-1'], qualifyEnv)),
     ).toBe('--pausa-ms deve ser um número inteiro de 0 a 5000.')
     expect(
-      usage(() => parseCriacoesCorteArgs([...applyArgs, '--espera-trava-ms', '9000'], qualifyEnv)),
-    ).toBe('--espera-trava-ms deve ser um número inteiro de 50 a 1500.')
+      usage(() => parseCriacoesCorteArgs([...applyArgs, '--espera-trava-ms', '950'], qualifyEnv)),
+    ).toBe('--espera-trava-ms deve ser um número inteiro de 50 a 900.')
+    expect(
+      parseCriacoesCorteArgs([...applyArgs, '--espera-trava-ms', '900'], qualifyEnv),
+    ).toMatchObject({ lockTimeoutMs: 900 })
   })
 
   test('o ambiente declarado é conferido com o de verdade', () => {
@@ -483,7 +486,9 @@ describe('criacoes-corte.ts qualify: resumos sem ids', () => {
     version: CREATION_ANCHORING_VERSION,
     kind: 'previa',
     operation,
+    environment: 'local',
     database: 'descartavel',
+    databaseFingerprint: 'c'.repeat(64),
     takenAt: '2026-12-07T12:00:00.000000Z',
     sourceMode: 'legacy',
     policy: { archivedProfiles: 'convert' },

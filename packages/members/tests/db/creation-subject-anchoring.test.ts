@@ -142,7 +142,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         lockTimeoutMs,
         startedAt: clock().toISOString(),
       })
-      await anchoring.apply(actor, preview, { operation, pauseMs: 0, lockTimeoutMs }, result)
+      await anchoring.apply(
+        actor,
+        preview,
+        { operation, environment: 'local', pauseMs: 0, lockTimeoutMs },
+        result,
+      )
       return result
     }
     const kidContext = (profileId: string, creator: string, generation = birth) =>
@@ -565,7 +570,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
       const operation = randomUUID()
       const anchoring = service(auth)
-      const preview = await anchoring.preview(actor, { operation })
+      const preview = await anchoring.preview(actor, { operation, environment: 'local' })
       const planned = preview.batches.flat()
       const plannedIds = planned
         .map((item) =>
@@ -766,7 +771,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       const anchoring = service(auth),
         operation = randomUUID()
-      const preview = await anchoring.preview(actor, { operation })
+      const preview = await anchoring.preview(actor, { operation, environment: 'local' })
       const mine = preview.batches
         .flat()
         .filter(
@@ -809,7 +814,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await count('creation_subject_generations', 'subject_id', changedKid)).toBe(0)
       // Uma prévia nova pega o snapshot atual e termina.
       const second = randomUUID(),
-        fresh = await anchoring.preview(actor, { operation: second })
+        fresh = await anchoring.preview(actor, { operation: second, environment: 'local' })
       const again = fresh.batches
         .flat()
         .filter(
@@ -833,7 +838,131 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(applied.every((o) => (o.transactionMs ?? 0) > 0 && (o.shareHeldMs ?? 0) > 0)).toBe(
         true,
       )
+      // A trava da conta do criador (tomada antes do trabalho da revisão) também espera pouco e
+      // volta como ocupado, não como janela vencida.
+      const otherParent = randomUUID(),
+        accountKid = randomUUID()
+      await v1(accountKid, otherParent)
+      auth.add({ kind: 'profile', id: accountKid, creator: otherParent, createdAt: birth })
+      const third = randomUUID(),
+        accountPreview = await anchoring.preview(actor, { operation: third, environment: 'local' })
+      const accountOnly = accountPreview.batches
+        .flat()
+        .filter(
+          (item) =>
+            item.subject.kind === 'learner_profile' && item.subject.profileId === accountKid,
+        )
+      let releaseAccount = () => {}
+      let accountLocked = () => {}
+      const accountHolding = new Promise<void>((resolve) => {
+        releaseAccount = resolve
+      })
+      const accountReady = new Promise<void>((resolve) => {
+        accountLocked = resolve
+      })
+      const accountHolder = q().begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`members-account:${otherParent}`},0))`
+        accountLocked()
+        await accountHolding
+      })
+      await accountReady
+      const accountBusy = await apply(
+        anchoring,
+        { ...accountPreview, batches: [accountOnly] },
+        third,
+        150,
+      )
+      releaseAccount()
+      await accountHolder
+      expect(accountBusy.outcomes.map((o) => o.state)).toEqual(['busy'])
+      expect(await count('creation_subject_generations', 'subject_id', accountKid)).toBe(0)
+      const accountDone = await apply(
+        anchoring,
+        { ...accountPreview, batches: [accountOnly] },
+        third,
+      )
+      expect(accountDone.outcomes.map((o) => o.state)).toEqual(['applied'])
     }, 60000)
+
+    test('limite do inventário: o sujeito fica de fora (na prévia e na aplicação) e os outros são aplicados; a espera dos gravadores', async () => {
+      const auth = creationAnchoringAuthFake({ clock })
+      const parent = randomUUID(),
+        big = randomUUID(),
+        grows = randomUUID(),
+        plain = randomUUID(),
+        writerKid = randomUUID()
+      // `xp_events` passa de 10 mil linhas: a fonte do inventário de gamification acima do limite.
+      const ledger = async (user: string, rows: number) => {
+        await q()`insert into members.gamification_profiles (id,user_id,account_id,audience,xp,coin_balance,created_at,updated_at)
+          values (${randomUUID()},${user},${parent},'kids',${rows},0,now(),now())`
+        await q()`insert into members.xp_events (id,user_id,audience,source_type,source_id,amount,created_at)
+          select gen_random_uuid(),${user}::uuid,'kids','lesson_complete',gen_random_uuid(),1,now()
+          from generate_series(1,${rows}::int)`
+      }
+      for (const id of [big, grows, plain]) {
+        await v1(id, parent)
+        auth.add({ kind: 'profile', id, creator: parent, createdAt: birth })
+      }
+      await ledger(big, 10001)
+      await ledger(grows, 9999)
+      const anchoring = service(auth),
+        operation = randomUUID()
+      const preview = await anchoring.preview(actor, { operation, environment: 'local' })
+      expect(
+        preview.needsReview.filter(
+          (entry) => entry.subject.kind === 'learner_profile' && entry.subject.profileId === big,
+        ),
+      ).toEqual([
+        { subject: { kind: 'learner_profile', profileId: big }, reason: 'inventory_limit' },
+      ])
+      const mine = preview.batches
+        .flat()
+        .filter(
+          (item) =>
+            item.subject.kind === 'learner_profile' &&
+            [grows, plain].includes(item.subject.profileId),
+        )
+      expect(mine).toHaveLength(2)
+      // O outro passa do limite depois da prévia: a aplicação também o deixa de fora.
+      await q()`insert into members.xp_events (id,user_id,audience,source_type,source_id,amount,created_at)
+        select gen_random_uuid(),${grows}::uuid,'kids','lesson_complete',gen_random_uuid(),1,now()
+        from generate_series(1,2)`
+      // Um salvamento V1 a cada 5 ms, de outra criança, enquanto a rodada aplica (a espera real).
+      let writing = true
+      const latencies: number[] = []
+      const writer = (async () => {
+        while (writing) {
+          const started = performance.now()
+          await v1(writerKid, randomUUID())
+          latencies.push(performance.now() - started)
+          await Bun.sleep(5)
+        }
+      })()
+      const result = await apply(anchoring, { ...preview, batches: [mine] }, operation)
+      writing = false
+      await writer
+      const stateOf = (id: string) =>
+        result.outcomes.find(
+          (o) => o.subject.kind === 'learner_profile' && o.subject.profileId === id,
+        )
+      expect(stateOf(grows)).toMatchObject({ state: 'needs_review', reason: 'inventory_limit' })
+      expect(stateOf(plain)?.state).toBe('applied')
+      expect(result.stoppedBy).toBeNull()
+      for (const id of [big, grows])
+        expect(await count('creation_subject_generations', 'subject_id', id)).toBe(0)
+      expect(await count('creation_subject_generations', 'subject_id', plain)).toBe(1)
+      latencies.sort((a, b) => a - b)
+      console.log(
+        'V3 espera dos gravadores (ms)',
+        JSON.stringify({
+          writes: latencies.length,
+          p50: Math.round(latencies[Math.floor(latencies.length / 2)] ?? 0),
+          max: Math.round(latencies.at(-1) ?? 0),
+          share: result.outcomes.map((o) => o.shareHeldMs),
+        }),
+      )
+      expect(latencies.length).toBeGreaterThan(0)
+    }, 120000)
 
     test('fonte virada (simulada no banco descartável): a prévia e a transação recusam', async () => {
       const auth = creationAnchoringAuthFake({ clock })
@@ -871,7 +1000,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await q()`update members.creation_source_controls
       set mode='canonical', version=2, operation_id=${activation} where id='creations'`
       expect(
-        await failure(service(auth).preview(actor, { operation: randomUUID() })),
+        await failure(
+          service(auth).preview(actor, { operation: randomUUID(), environment: 'local' }),
+        ),
       ).toBeInstanceOf(CreationAnchoringSourceClosedError)
       const store = new DrizzleCreationSubjectAnchoringStore(db())
       const refused = await failure(

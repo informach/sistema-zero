@@ -10,7 +10,10 @@ import { type SQL, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { Database } from './db'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
-import { SubjectDomainOriginIntegrityError } from './subject-domain-origin-records'
+import {
+  SubjectDomainInventoryLimitError,
+  SubjectDomainOriginIntegrityError,
+} from './subject-domain-origin-records'
 
 type Scope =
   | 'audience'
@@ -221,10 +224,8 @@ export async function readSubjectDomainInventoryOn(
     key: { identity, authCreatedAtUTC6: birth, domain: keyInput.domain },
     tables: rows.map((row) => row.metadata),
   })
-  if (
-    result.tables.some((table) => table.rowCount > 10000) ||
-    result.tables.length !== sourceList.length
-  )
-    throw new SubjectDomainOriginIntegrityError()
+  if (result.tables.length !== sourceList.length) throw new SubjectDomainOriginIntegrityError()
+  if (result.tables.some((table) => table.rowCount > 10000))
+    throw new SubjectDomainInventoryLimitError()
   return result
 }
