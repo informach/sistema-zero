@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { verifyStudioPythonDeployment } from '@sistemazero/core/studio/python-runtime-distribution'
 import { pythonSourceFixture } from '../../core/tests/fixtures/python-source'
 import type { PythonInspectionSandbox } from '../src/python-inspection'
 import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
@@ -49,7 +50,7 @@ async function fixture() {
     async readRuntime(path: string) {
       return new Blob([runtime.contents.get(path)!]).stream()
     },
-    async readSource(id: string, path: string) {
+    async readSource(id: string, path: string): Promise<ReadableStream<Uint8Array>> {
       reads.push(`${id}/${path}`)
       return new Blob([f.data]).stream()
     },
@@ -69,6 +70,11 @@ test('private isolation writes Python sources for each input without project ass
   const f = await fixture()
   const report = await runIsolatedPythonSourceAnalysis(f.options)
   expect(report).toEqual(f.report)
+  const options = [...f.writes.entries()].find(([path]) =>
+    path.endsWith('/python-source-analysis-options.json'),
+  )?.[1]
+  expect(typeof options).toBe('string')
+  await verifyStudioPythonDeployment(JSON.parse(options as string).runtimeDeployment)
   expect(f.reads).toEqual(['learner/main.py', 'initial/main.py', 'solution/main.py'])
   expect([...f.writes.keys()].some((path) => path.endsWith('private-image.png'))).toBe(false)
   expect(f.counts()).toEqual({ created: 1, destroyed: 1, executed: 1 })

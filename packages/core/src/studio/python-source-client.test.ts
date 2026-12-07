@@ -12,17 +12,19 @@ async function fixture() {
   let handle: (path: string) => Promise<unknown> = async (path: string) =>
     path.endsWith('/remove')
       ? { ok: true, retired: true, cleanupConfirmed: true }
-      : path.endsWith('/analyze')
-        ? { ok: true, report: f.report, receipt }
-        : path.includes('/upload/')
-          ? {
-              ok: true,
-              file: {
-                sha256: f.batch.inputs[0]!.snapshot.files[0]!.sha256,
-                bytes: f.data.byteLength,
-              },
-            }
-          : { ok: true, input: f.reference }
+      : path.endsWith('/receipt')
+        ? { ok: true, receipt }
+        : path.endsWith('/analyze')
+          ? { ok: true, report: f.report, receipt }
+          : path.includes('/upload/')
+            ? {
+                ok: true,
+                file: {
+                  sha256: f.batch.inputs[0]!.snapshot.files[0]!.sha256,
+                  bytes: f.data.byteLength,
+                },
+              }
+            : { ok: true, input: f.reference }
   const options = {
     batch: f.batch,
     compilerSelection: f.open.compilerSelection,
@@ -108,24 +110,26 @@ test('forged or omitted syntax receipts and context-swapped reports are retired 
     f.setHandle(async (path) =>
       path.endsWith('/remove')
         ? { ok: true, retired: true, cleanupConfirmed: true }
-        : path.endsWith('/analyze')
-          ? {
-              ok: true,
-              report:
-                mode === 'context' ? { ...f.report, requestSha256: '0'.repeat(64) } : f.report,
-              ...(mode === 'missing'
-                ? {}
-                : { receipt: { ...receipt, receiptSha256: '0'.repeat(64) } }),
-            }
-          : path.includes('/upload/')
+        : path.endsWith('/receipt')
+          ? { ok: true, receipt }
+          : path.endsWith('/analyze')
             ? {
                 ok: true,
-                file: {
-                  sha256: f.batch.inputs[0]!.snapshot.files[0]!.sha256,
-                  bytes: f.data.byteLength,
-                },
+                report:
+                  mode === 'context' ? { ...f.report, requestSha256: '0'.repeat(64) } : f.report,
+                ...(mode === 'missing'
+                  ? {}
+                  : { receipt: { ...receipt, receiptSha256: '0'.repeat(64) } }),
               }
-            : { ok: true, input: f.reference },
+            : path.includes('/upload/')
+              ? {
+                  ok: true,
+                  file: {
+                    sha256: f.batch.inputs[0]!.snapshot.files[0]!.sha256,
+                    bytes: f.data.byteLength,
+                  },
+                }
+              : { ok: true, input: f.reference },
     )
     await expect(analyzeStudioPythonSourceBatch(f.options)).rejects.toThrow()
     expect(f.calls.at(-1)).toEndWith('/remove')
@@ -149,19 +153,42 @@ test('syntax failure returns evidence without a receipt and retires private data
   f.setHandle(async (path) =>
     path.endsWith('/remove')
       ? { ok: true, retired: true, cleanupConfirmed: true }
-      : path.endsWith('/analyze')
-        ? { ok: true, report }
-        : path.includes('/upload/')
-          ? {
-              ok: true,
-              file: {
-                sha256: f.batch.inputs[0]!.snapshot.files[0]!.sha256,
-                bytes: f.data.byteLength,
-              },
-            }
-          : { ok: true, input: f.reference },
+      : path.endsWith('/receipt')
+        ? { ok: true, receipt }
+        : path.endsWith('/analyze')
+          ? { ok: true, report }
+          : path.includes('/upload/')
+            ? {
+                ok: true,
+                file: {
+                  sha256: f.batch.inputs[0]!.snapshot.files[0]!.sha256,
+                  bytes: f.data.byteLength,
+                },
+              }
+            : { ok: true, input: f.reference },
   )
   const result = await analyzeStudioPythonSourceBatch(f.options)
   expect(result.receipt).toBeUndefined()
+  expect(f.calls.at(-1)).toEndWith('/remove')
+})
+
+test('syntax receipt is attested against its live coordinator, not caller-edited proof or HTTP success alone', async () => {
+  const f = await fixture()
+  const result = await analyzeStudioPythonSourceBatch(f.options)
+  const digest = result.receipt!.receiptSha256
+  result.receipt!.reportSha256 = '0'.repeat(64)
+  expect((await result.attest()).receiptSha256).toBe(digest)
+  f.setHandle(async () => ({
+    ok: true,
+    receipt: { ...result.receipt, receiptSha256: '0'.repeat(64) },
+  }))
+  await expect(result.attest()).rejects.toThrow()
+})
+test('authorization withdrawal blocks receipt attestation while allowing independent retirement', async () => {
+  const f = await fixture()
+  const result = await analyzeStudioPythonSourceBatch(f.options)
+  f.withdraw()
+  await expect(result.attest()).rejects.toThrow('authorization withdrawn')
+  await result.retire()
   expect(f.calls.at(-1)).toEndWith('/remove')
 })

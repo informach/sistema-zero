@@ -78,7 +78,7 @@ for (const scenario of [
   await mkdir(directory, { recursive: true })
   const group = (await stat(directory)).gid
   await chmod(directory, 0o775)
-  const files = new Map<string, Uint8Array>()
+  const files = new Map<string, Uint8Array<ArrayBuffer>>()
   const inputs = await Promise.all(
     (['learner', 'initial', 'solution'] as const).map(async (id) => {
       const main =

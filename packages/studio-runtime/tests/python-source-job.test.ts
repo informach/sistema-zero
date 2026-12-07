@@ -19,7 +19,7 @@ test('real workerd RPC and SQLite preserve private source lifecycle, cancellatio
   }
   const fixtures = Object.fromEntries(
     await Promise.all(
-      ['happy', 'prestart', 'cleanup', 'race'].map(async (name) => {
+      ['happy', 'prestart', 'cleanup', 'race', 'lost'].map(async (name) => {
         const f = await pythonSourceFixture(selection)
         return [name, { ...f, data: [...f.data] }]
       }),

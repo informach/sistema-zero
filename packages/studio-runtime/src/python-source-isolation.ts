@@ -120,7 +120,7 @@ export async function runIsolatedPythonSourceAnalysis(options: {
         `https://studio-python-runtime.invalid${studioPythonRuntimeRoute(deployment.release.manifestSha256)}`,
       ),
       runtimeFiles: studioPythonLogicalFiles(deployment.distribution),
-      runtimeDeployment: deployment,
+      runtimeDeployment: { release: deployment.release, distribution: deployment.distribution },
     })
     if (
       new TextEncoder().encode(payload).byteLength >

@@ -28,7 +28,7 @@ async function main() {
     const response = await fetch(`${origin}/${route}?job=${fixture.reference.jobId}`, {
       method: body === undefined ? 'GET' : 'POST',
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(15000),
     })
     const text = await response.text()
     assert.equal(response.status, status, text)
@@ -120,6 +120,20 @@ async function main() {
     await send(c, 'update', { state: d.state, changes: { cleanupConfirmed: false } }, 409)
     await send(c, 'update', { state: d.state, changes: { reference: f.reference } }, 409)
 
+    const l = seed.lost
+    await admit(l)
+    await send(l, 'control', { holdCleanup: true })
+    await send(l, 'analyze', l.reference, 503)
+    d = await diag(l)
+    assert.equal(d.state.cleanupConfirmed, false)
+    await send(l, 'control', { holdCleanup: false })
+    await send(l, 'alarm', {})
+    d = await diag(l)
+    assert.equal(d.state.cleanupConfirmed, true)
+    assert.ok(d.destroyed >= 2, 'A lost cleanup RPC permanently pinned every alarm')
+    await send(l, 'control', { releaseCleanup: true })
+    assert.equal((await diag(l)).state.cleanupConfirmed, true)
+
     const r = seed.race
     await admit(r)
     await send(r, 'control', { pause: true })
@@ -147,6 +161,7 @@ async function main() {
         lateUploadFence: true,
         receiptRetired: true,
         cleanupRetry: true,
+        lostCleanupRetry: true,
         cancelledInFlight: true,
       }),
     )

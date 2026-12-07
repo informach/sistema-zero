@@ -150,8 +150,8 @@ export class PythonSourceAnalysisJob extends DurableObject<Env> {
   private async destroyOwned() {
     const state = this.sourceStore.read()
     if (!state || state.cleanupConfirmed) return
-    if (!this.destruction)
-      this.destruction = (async () => {
+    if (!this.destruction) {
+      const pending: Promise<void> = (async () => {
         await verifyStudioPythonSourceReference(state.reference)
         await this.address(state.reference.scope)
         if (state.sandboxCreated)
@@ -160,9 +160,11 @@ export class PythonSourceAnalysisJob extends DurableObject<Env> {
         if (!current || !this.sourceStore.update(current, { cleanupConfirmed: true }))
           throw new Error('A limpeza privada perdeu sua versão.')
       })().catch((error) => {
-        this.destruction = undefined
+        if (this.destruction === pending) this.destruction = undefined
         throw error
       })
+      this.destruction = pending
+    }
     const attempt = this.destruction
     try {
       await awaitWithSignal(() => attempt, AbortSignal.timeout(limits.cleanupMs))
@@ -332,7 +334,10 @@ export class PythonSourceAnalysisJob extends DurableObject<Env> {
       const approved = await this.approveCompiler(batch, reference.scope, signal, check)
       const report = await runIsolatedPythonSourceAnalysis({
         request: batch,
-        approvedDeployment: approved.deployment,
+        approvedDeployment: {
+          release: approved.deployment.release,
+          distribution: approved.deployment.distribution,
+        },
         signal,
         assertCurrent: check,
         createSandbox: () => {

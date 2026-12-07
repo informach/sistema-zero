@@ -68,6 +68,7 @@ export class SourceJobProbe extends PythonSourceAnalysisJob {
   }
   private optionsJson = ''
   private releaseExec?: () => void
+  private readonly releaseDestroy: (() => void)[] = []
   private seed() {
     return JSON.parse((this.env as unknown as { TEST_SEED: string }).TEST_SEED)
   }
@@ -80,7 +81,7 @@ export class SourceJobProbe extends PythonSourceAnalysisJob {
       throw error
     })
     const registry = await createPythonDistributionRegistry({
-      approvedDeployments: [deployment],
+      approvedDeployments: [{ release: deployment.release, distribution: deployment.distribution }],
       parentOrigins: ['https://test.example'],
       status: () => 'active',
     })
@@ -124,6 +125,10 @@ export class SourceJobProbe extends PythonSourceAnalysisJob {
       destroy: async () => {
         const count = ((await this.ctx.storage.get<number>('destroyed')) ?? 0) + 1
         await this.ctx.storage.put('destroyed', count)
+        if (await this.ctx.storage.get('holdCleanup'))
+          await new Promise<void>((resolve) => {
+            this.releaseDestroy.push(resolve)
+          })
         if (await this.ctx.storage.get('failCleanup')) throw new Error('controlled cleanup failure')
       },
     }
@@ -140,9 +145,10 @@ export class SourceJobProbe extends PythonSourceAnalysisJob {
   }
   async control(raw: unknown) {
     if (!raw || typeof raw !== 'object') throw new Error('invalid control')
-    for (const key of ['pause', 'failCleanup'])
+    for (const key of ['pause', 'failCleanup', 'holdCleanup'])
       if (key in raw) await this.ctx.storage.put(key, (raw as Record<string, unknown>)[key])
     if ('release' in raw) this.releaseExec?.()
+    if ('releaseCleanup' in raw) for (const release of this.releaseDestroy.splice(0)) release()
   }
   reset() {
     this.ctx.abort('EXPECTED_SOURCE_JOB_RESTART')

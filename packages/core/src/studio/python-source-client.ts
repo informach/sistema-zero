@@ -81,12 +81,12 @@ export async function analyzeStudioPythonSourceBatch(options: {
   )
     throw new StudioPythonRuntimeError(503, 'Serviço privado Python não configurado.')
   const base = `${url.href.replace(/\/$/, '')}/v1/python/source-inputs`
-  const signal = AbortSignal.any([
+  const operationSignal = AbortSignal.any([
     callerSignal,
     AbortSignal.timeout(180_000),
     AbortSignal.timeout(Math.max(1, scope.expiresAt - Date.now())),
   ])
-  const check = async () => {
+  const check = async (signal: AbortSignal = operationSignal) => {
     signal.throwIfAborted()
     await awaitWithSignal(() => authorize(structuredClone(batch), signal), signal)
     signal.throwIfAborted()
@@ -142,8 +142,9 @@ export async function analyzeStudioPythonSourceBatch(options: {
     body: string | Uint8Array<ArrayBuffer>,
     reference?: StudioPythonSourceReference,
     maximum = 4096,
+    signal: AbortSignal = operationSignal,
   ) {
-    await check()
+    await check(signal)
     const response = await awaitWithSignal(
       () =>
         configuredFetch(`${base}${path}`, {
@@ -164,7 +165,7 @@ export async function analyzeStudioPythonSourceBatch(options: {
       },
     )
     const raw: unknown = await readJsonBodyWithLimit(response, maximum, signal)
-    await check()
+    await check(signal)
     if (!response.ok)
       throw new StudioPythonRuntimeError(
         response.status,
@@ -199,7 +200,7 @@ export async function analyzeStudioPythonSourceBatch(options: {
         if (sent.has(file.sha256)) continue
         await check()
         const bytes = new Uint8Array(
-          await awaitWithSignal(() => read(input.id, file.path, signal), signal),
+          await awaitWithSignal(() => read(input.id, file.path, operationSignal), operationSignal),
         )
         const sha = Array.from(
           new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
@@ -256,8 +257,39 @@ export async function analyzeStudioPythonSourceBatch(options: {
       throw new StudioPythonRuntimeError(502, 'O comprovante pertence a outra análise privada.')
     await check()
     if (!receipt) await retire()
+    const expectedReceiptJson = receipt ? canonicalJson(receipt) : undefined
+    const receiptSha256 = receipt?.receiptSha256
+    const attest = async () => {
+      if (!expectedReceiptJson || !receiptSha256)
+        throw new StudioPythonRuntimeError(409, 'A análise não tem comprovante de compilação.')
+      const signal = AbortSignal.any([
+        callerSignal,
+        AbortSignal.timeout(30_000),
+        AbortSignal.timeout(Math.max(1, scope.expiresAt - Date.now())),
+      ])
+      const raw = await send(
+        '/receipt',
+        JSON.stringify({ reference, receiptSha256 }),
+        undefined,
+        8192,
+        signal,
+      )
+      if (
+        !raw ||
+        typeof raw !== 'object' ||
+        !('ok' in raw) ||
+        raw.ok !== true ||
+        !('receipt' in raw)
+      )
+        throw new StudioPythonRuntimeError(502, 'O serviço não atestou o comprovante privado.')
+      const current = await verifyStudioPythonSourceReceipt(raw.receipt)
+      if (canonicalJson(current) !== expectedReceiptJson)
+        throw new StudioPythonRuntimeError(502, 'O comprovante atestado pertence a outro contexto.')
+      await check(signal)
+      return current
+    }
     accepted = true
-    return { report, ...(receipt ? { receipt } : {}), retire }
+    return { report, ...(receipt ? { receipt: structuredClone(receipt) } : {}), attest, retire }
   } finally {
     if (admitted && !accepted) await retire()
   }
