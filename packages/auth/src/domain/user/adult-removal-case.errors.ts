@@ -36,3 +36,16 @@ export class AdultRemovalPausedError extends DomainError {
     )
   }
 }
+/**
+ * O adulto é o único responsável ativo de alguma criança: removê-lo deixaria a criança sem ninguém
+ * e sem poder estudar. Antes, a família exclui a criança (exclusão da criança) ou convida outro
+ * responsável. Nada é gravado.
+ */
+export class AdultRemovalSoleGuardianError extends DomainError {
+  readonly code = 'ADULT_REMOVAL_SOLE_GUARDIAN'
+  constructor(readonly childCount: number) {
+    super(
+      `Esta conta é a única responsável por ${childCount === 1 ? 'uma criança' : `${childCount} crianças`}. Antes de remover, exclua a criança pela exclusão da criança ou convide outro responsável.`,
+    )
+  }
+}

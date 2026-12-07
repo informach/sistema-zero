@@ -131,6 +131,7 @@ import { DrizzleAdultRemovalPreflightRepository } from './infrastructure/persist
 import { DrizzleAdultRemovalPurposeRepository } from './infrastructure/persistence/drizzle/adult-removal-purpose.repository'
 import { DrizzleAdultRemovalRecoveryRepository } from './infrastructure/persistence/drizzle/adult-removal-recovery.repository'
 import { DrizzleAdultRemovalSchedule } from './infrastructure/persistence/drizzle/adult-removal-schedule.repository'
+import { DrizzleAdultRemovalSoleGuardianCheck } from './infrastructure/persistence/drizzle/adult-removal-sole-guardian'
 import { DrizzleAgeAssessmentRepository } from './infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from './infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/audit-log.repository'
@@ -569,6 +570,8 @@ export async function createApplication(env: Env): Promise<Application> {
     HUB_INTERNAL_TOKEN: hubToken,
     MEMBERS_INTERNAL_TOKEN: membersToken,
   } = env
+  // A criança não fica sem responsável: a remoção do único responsável ativo é recusada.
+  const adultRemovalSoleGuardian = new DrizzleAdultRemovalSoleGuardianCheck(db)
   const adultRemovalWorker =
     env.ADULT_REMOVAL_V2_ENABLED && hubBaseUrl && hubToken && membersToken
       ? (() => {
@@ -843,11 +846,13 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     adultRemovalCases: new AdultRemovalCaseService(
       new DrizzleAdultRemovalCaseRepository(db, () => new Date()),
+      adultRemovalSoleGuardian,
     ),
     adultRemovalFinalizations: new DrizzleAdultRemovalFinalizationRepository(db, () => new Date()),
     adultRemovalExecutionState: adultRemovalWorker ? 'enabled' : 'paused',
     adultRemovalOperations: new AdultRemovalOperationService(
       new DrizzleAdultRemovalOperationRepository(db, () => new Date()),
+      adultRemovalSoleGuardian,
     ),
     adultRemovalPurpose: new ReadAdultRemovalPurposeService(
       new DrizzleAdultRemovalPurposeRepository(db, () => new Date()),
