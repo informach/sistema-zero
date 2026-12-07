@@ -132,9 +132,15 @@ export function createPintaCausalCloud(options: {
    * canônico). Ausente = `/api/pinta/causal`, como sempre.
    */
   endpoint?: () => string
+  /**
+   * Virada, lote V6: o servidor disse onde as criações moram (`source-canonical` ou
+   * `source-legacy`); a nuvem passa ao endereço indicado e a fila tenta de novo depois.
+   */
+  onSource?: (source: 'legacy' | 'canonical') => void
 }): PintaCausalCloud {
   const { fetch, viewerId, audience, reader } = options
   const endpointOf = options.endpoint ?? (() => endpoint)
+  const onSource = options.onSource
   const scopedSignal = (signal?: AbortSignal) =>
     AbortSignal.any([options.signal, AbortSignal.timeout(60_000), ...(signal ? [signal] : [])])
   const owner = { 'x-sz-viewer': viewerId, 'x-sz-viewer-audience': audience }
@@ -171,6 +177,8 @@ export function createPintaCausalCloud(options: {
         value && typeof value === 'object' && 'itemId' in value && typeof value.itemId === 'string'
           ? value.itemId
           : undefined
+      if (response.status === 409 && (reason === 'source-canonical' || reason === 'source-legacy'))
+        onSource?.(reason === 'source-canonical' ? 'canonical' : 'legacy')
       const wait =
         response.status === 503 && reason === PINTA_CAUSAL_SOURCE_MIGRATING
           ? Math.max(

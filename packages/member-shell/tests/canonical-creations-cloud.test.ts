@@ -452,3 +452,34 @@ describe('migrating: a fila espera neste aparelho e esvazia depois', () => {
     expect(CLOUD_STATUS_COPY.migrating.text.length).toBeLessThan(140)
   })
 })
+
+describe('a fila causal do Pinta segue o fio', () => {
+  test('o endereço causal é o do fio de agora; a recusa que diz a fonte troca o fio', async () => {
+    const seen: string[] = []
+    let refuse = true
+    const fetchImpl: FetchLike = async (input) => {
+      const url = String(input)
+      seen.push(url.split('?')[0] as string)
+      if (refuse && url.startsWith('/api/criacoes/livres/pinta/causal')) {
+        refuse = false
+        return json(409, { reason: 'source-legacy' })
+      }
+      return json(404, { reason: 'not-found' })
+    }
+    const cloud = creationsCloudFor('canonical', {
+      tool: 'pinta',
+      viewerId: '11111111-1111-4111-8111-111111111111',
+      audience: 'kids',
+      pintaCausalEnabled: true,
+      fetch: fetchImpl,
+      idleMs: 0,
+      wait: noWait,
+    })
+    expect(cloud.pintaCausal).toBeDefined()
+    const failed = await cloud.pintaCausal?.snapshot().catch((error: unknown) => error)
+    expect((failed as { reason?: string }).reason).toBe('source-legacy')
+    expect(await cloud.pintaCausal?.snapshot()).toBeNull()
+    expect(seen).toEqual(['/api/criacoes/livres/pinta/causal/graph', '/api/pinta/causal/graph'])
+    cloud.dispose()
+  })
+})

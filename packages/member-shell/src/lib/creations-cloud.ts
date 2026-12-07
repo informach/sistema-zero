@@ -764,8 +764,9 @@ export function createCreationsCloud(options: {
           reader: options.pintaCausalReader ?? maxFormatVersion ?? 1,
           signal: causalSession.signal,
           fetch: doFetch,
-          // Virada, lote V6: a fila causal fala no fio de agora.
+          // Virada, lote V6: a fila causal fala no fio de agora, e a fonte indicada troca o fio.
           endpoint: () => wire.pintaCausalEndpoint,
+          ...(wires ? { onSource: (source: 'legacy' | 'canonical') => switchWire(source) } : {}),
         })
       : undefined
   const studioWriter =
