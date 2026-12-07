@@ -4,10 +4,13 @@ import { Check, Info } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PageBand, PageBody } from '@/components/community/page'
+import { ChildrenTrackCard } from '@/components/familia/learn/children-band-cards'
 import { cn } from '@/lib/cn'
 import { lockedCourseLink } from '@/lib/continuity'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { readFamilyChildren } from '@/server/family-children'
 import { listCatalog, listMyCourses } from '@/server/members'
+import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 
 const COVER_COLORS = ['#d97a00', '#1b5cf3', '#6b3fd1', '#0b7a3e', '#0e7c86'] as const
@@ -44,9 +47,11 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
   const collection = await listMyCourses()
   if (collection.status === 200 && collection.body?.viewMode === 'content_preview')
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
-  const [track, catalog] = await Promise.all([
+  const [track, catalog, family] = await Promise.all([
     shell.members.bandTrackReadonly(trackId),
     listCatalog().catch(() => null),
+    // Os filhos da família (só os nomes): "A trilha dos seus filhos" na mesma área.
+    getSession().then((session) => readFamilyChildren(session, { photos: false })),
   ])
   if (track === 'not-found') notFound()
   if (track === null)
@@ -201,6 +206,10 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
                 Ir para Criar
               </Link>
             </section>
+            <ChildrenTrackCard
+              family={family.map((child) => ({ id: child.id, name: child.name }))}
+              areaSlug={track.areaSlug}
+            />
             <p className="sz-soft flex items-start gap-3 px-5 py-4 font-bold text-[0.9rem]">
               <Info aria-hidden className="mt-0.5 size-[1.1rem] shrink-0" />
               Seu progresso é só seu. Fazer um curso que também está na trilha do seu filho não
