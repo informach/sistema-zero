@@ -176,3 +176,4 @@ jobs:
       - run: bun --no-env-file test ./packages/studio-runtime/tests/probe-globals.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/checkRunner.test.ts
       - run: bun --no-env-file test ./packages/studio-runtime/tests/click-target-cdp.test.ts
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-job.test.ts

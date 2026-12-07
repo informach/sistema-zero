@@ -17,6 +17,49 @@ mutação) e `bun docs/aulas-interativas-tecnico/qa/jardim-browser.ts 3d <cenár
 `jeffrey`, `guardado` e `regador:x,z`. Mudou o runtime: `bun run gen:validation-profile` e deploy do
 Worker (staging e produção) para chegar às aulas.
 
+## Análise privada de fontes Python — candidata sem implantação (07/12)
+
+O motor semântico em `feat/objectives-complete-20261206` inclui um serviço complementar de
+compilação estática. Não executar o programa inicial, a solução nem o aluno para obter o grafo.
+O cliente `analyzeStudioPythonSourceBatch` recebe do servidor os projetos e referências já
+autorizados, verifica novamente a autorização entre etapas e envia só `.py`/`.pyi`. Mantém a
+revisão completa e a seleção original de execução de cada projeto. O compilador é uma seleção
+separada e precisa ser admitido pelo catálogo imutável atual, com a capacidade de análise.
+
+Todas as rotas `/v1/python/source-inputs` exigem o token S2S antes da leitura do corpo:
+
+| Operação | Identidade e resultado |
+|---|---|
+| `POST /v1/python/source-inputs` | Admite lote/contexto, seleção do compilador e nonce do servidor; devolve referência exclusiva desta finalidade |
+| `POST .../upload/<sha256>` | Bytes binários de uma fonte declarada; referência em `X-Studio-Python-Source`; confere hash/tamanho |
+| `POST .../analyze` | Uma compilação em lote, até3 projetos, sem executar código; devolve evidência por fonte/revisão |
+| `POST .../receipt` | Atesta comprovante de compilação ainda vigente no coordenador; exige referência e digest |
+| `POST .../remove` | Retira pelo escopo/nonce, inclusive se a resposta de admissão se perdeu; confirma a limpeza |
+
+`PythonSourceAnalysisJob` tem namespace e SQLite próprios, sem escrever modelos/gabaritos no
+R2 de projetos, prévias ou publicações. Metadados são fragmentados em64KiB; cada fonte fica em
+um BLOB de até1MiB e o lote tem teto agregado de96MiB. A cerca de retirada e a exclusão dos
+dados usam a mesma transação síncrona: upload tardio não recria uma fonte retirada. O alarme
+é persistido antes dos dados/alocação; execução tem até120s e limpeza confirmada, tentativas
+independentes quando a resposta se perde e repetição por alarme quando necessário. Não trocar
+a classe de execução nem o alarme do SDK pelo coordenador.
+
+Ao terminar, fontes e metadados são excluídos. Apenas a identidade de cancelamento e um
+comprovante mínimo de compilação podem ficar até o prazo original de15min, com60s adicionais
+para exclusão da cerca. Um pedido novo não renova esse nonce. `receipt` comprova somente a
+compilação: não atesta comportamento, saúde, objetivo pedagógico ou permissão. O host precisa
+chamar `attest()` depois da sua verificação contextual atual e antes de reutilizar essa prova;
+checksum fornecido pelo chamador não é autoridade. Depois de consumir a prova, chamar `retire()`.
+A limpeza usa um pedido independente do cancelamento/perda de autorização do solicitante.
+
+**Ainda não publicar este lote isoladamente.** Falta ligar os provedores privados dos destinos,
+namespace/imports, julgamento e migração dos critérios. A qualificação de RPC/SQLite usa workerd
+real no GitHub com transporte SDK controlado; não substitui o aceite hospedado. A imagem Linux
+qualifica separadamente o SDK real e o adaptador de materialização, sem rede, UID1000 e runtime
+somente para leitura. A migração SQLite nova deve acompanhar o código final na integração;
+reconciliar suas tags com outras frentes antes do deploy. Estado e resultados precisos:
+`docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
+
 ## Ambientes e capacidade
 
 O runtime Python usa `STUDIO_PYTHON_DISTRIBUTIONS_SHA256`, um SHA256 hexadecimal de 64 caracteres que fixa o objeto privado `runtime-configs/<SHA>.json` no binding R2 `PRO_ARTIFACTS`. O JSON segue `StudioPythonRuntimeConfigurationSchema` do Core:
