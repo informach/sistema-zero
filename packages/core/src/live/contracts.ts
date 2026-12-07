@@ -14,6 +14,7 @@ import type { LiveRecordingPurge } from './recording-purge'
 import type { LiveSaveState } from './save-state'
 import type { LiveCohortOwner } from './school-workshop'
 import type { LiveSeatHold, LiveSeatPurchase } from './seat-hold'
+import type { LiveCohortFormation, LiveFormationView } from './workshop-formation'
 import type { LiveCohortSale } from './workshop-sale'
 
 /** Public wire contracts. All dates are UTC ISO instants; identifiers are UUIDs. */
@@ -128,6 +129,11 @@ export interface LiveCohort {
   sale?: LiveCohortSale | null
   /** A turma comprada inteira por um grupo (`group-booking.ts`). */
   group?: LiveGroupBooking | null
+  /**
+   * A formação da turma vendida com mínimo (`workshop-formation.ts`). Ausente = o estado inicial
+   * (formando com mínimo, confirmada sem).
+   */
+  formation?: LiveCohortFormation | null
   /**
    * Quem é dono da turma (`school-workshop.ts`). Ausente = a equipe do Sistema Zero; `institution` =
    * a oficina de uma escola, materializada da agenda dela. Nunca concede autoria do curso.
@@ -367,6 +373,11 @@ export interface LiveCohortOffer {
   occurrences: { startsAt: string; endsAt: string }[]
   /** Sem lugar agora (as reservas em andamento contam; podem liberar). */
   full: boolean
+  /**
+   * A turma com mínimo de crianças pagas (`workshop-formation.ts`): o estado, o mínimo, o prazo de
+   * decisão e quantas já pagaram. Ausente = a turma não depende de formação.
+   */
+  formation?: LiveFormationView | null
 }
 export type LiveSessionSummary = Omit<LiveSession, 'plan'> & {
   title: string

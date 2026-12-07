@@ -2045,6 +2045,20 @@
       "when": 1796605130843,
       "tag": "0291_legacy_creation_profile_erasure_fence",
       "breakpoints": true
+    },
+    {
+      "idx": 292,
+      "version": "7",
+      "when": 1796629077416,
+      "tag": "0292_legacy_creation_erasure_intents",
+      "breakpoints": true
+    },
+    {
+      "idx": 293,
+      "version": "7",
+      "when": 1796629095767,
+      "tag": "0293_legacy_creation_erasure_guard",
+      "breakpoints": true
     }
   ]
 }

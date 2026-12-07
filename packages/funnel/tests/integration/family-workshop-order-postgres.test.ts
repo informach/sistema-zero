@@ -21,8 +21,12 @@ import { createCourseCreditAuthorizationStore } from '../../src/server/family-or
 import {
   FamilyOrderConflictError,
   FamilyOrderValidationError,
+  PartialRefundRefusedError,
 } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
+import { createWorkshopCancellations } from '../../src/server/family-order/workshop-cancellation'
+import { createWorkshopCancellationStore } from '../../src/server/family-order/workshop-cancellation-store'
+import { createFamilyWorkshopRefunds } from '../../src/server/family-order/workshop-refund-overview'
 import { createWorkshopWithdrawals } from '../../src/server/family-order/workshop-withdrawal'
 import { createWorkshopWithdrawalStore } from '../../src/server/family-order/workshop-withdrawal-store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
@@ -89,6 +93,7 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
     const holds = new Map<string, LiveSeatHoldView>()
     const groups = new Map<string, LiveGroupHoldView>()
     const asked: LiveSeatHoldCommand[] = []
+    const released: { kind: 'seat' | 'group'; id: string; operationId: string }[] = []
     const workshopHolds = {
       async hold(input: LiveSeatHoldCommand): Promise<LiveSeatHoldView> {
         asked.push(input)
@@ -123,8 +128,11 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
         holds.set(input.operationId, view)
         return view
       },
-      async release(): Promise<LiveSeatHoldView> {
-        throw new Error('Desfazer fora desta prova.')
+      async release(holdId: string, operationId: string): Promise<LiveSeatHoldView> {
+        released.push({ kind: 'seat', id: holdId, operationId })
+        const known = holds.get(operationId)
+        if (!known || known.holdId !== holdId) throw new Error('Reserva desconhecida.')
+        return { ...known, status: 'released', current: false }
       },
       async holdGroup(input: LiveGroupHoldCommand): Promise<LiveGroupHoldView> {
         const known = groups.get(input.operationId)
@@ -142,8 +150,11 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
         groups.set(input.operationId, view)
         return view
       },
-      async releaseGroup(): Promise<LiveGroupHoldView> {
-        throw new Error('Desfazer fora desta prova.')
+      async releaseGroup(cohortId: string, operationId: string): Promise<LiveGroupHoldView> {
+        released.push({ kind: 'group', id: cohortId, operationId })
+        const known = groups.get(operationId)
+        if (!known || known.cohortId !== cohortId) throw new Error('Turma desconhecida.')
+        return { ...known, status: 'released', current: false }
       },
     }
     const service = createFamilyOrderService({
@@ -189,6 +200,7 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
       child,
       cohortId,
       asked,
+      released,
       payments,
       members,
       service,
@@ -305,6 +317,168 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
         participantId: quote.holdId,
       })),
     })
+  }, 60_000)
+
+  test('o Pix que vence sem pagamento devolve a vaga e a turma reservadas na hora', async () => {
+    const ctx = setup()
+    const quote = await ctx.quote()
+    const seat = await ctx.order(ctx.orderBody(quote))
+    expect(ctx.released).toEqual([])
+    const expired = (paymentId: string) => ({
+      event: 'payment.expired',
+      data: { paymentId, consumerId: 'funnel', subscriptionId: null },
+    })
+    expect(await ctx.webhook(expired(ctx.payments.oneTime()), 'vaga-vencida')).toBe(200)
+    expect(ctx.released).toEqual([
+      { kind: 'seat', id: quote.holdId, operationId: quote.operationId },
+    ])
+    const [row] = await db.select().from(familyOrders).where(eq(familyOrders.id, seat.orderId))
+    expect(row?.state).toBe('canceled')
+    // Entregue de novo, pede a MESMA liberação (o Members só libera o que ainda está `held`).
+    expect(await ctx.webhook(expired(ctx.payments.oneTime()), 'vaga-vencida-2')).toBe(200)
+    expect(new Set(ctx.released.map((item) => JSON.stringify(item))).size).toBe(1)
+
+    const group = await ctx.groupQuote()
+    await ctx.groupOrder({
+      idempotencyKey: randomUUID(),
+      operationId: group.operationId,
+      cohortId: ctx.cohortId,
+      termsVersion: group.terms.version,
+      termsSha256: group.terms.sha256,
+      payer: ctx.payer,
+      payment: { kind: 'pix' },
+    })
+    const groupPayment = ctx.payments.created.filter((item) => item.kind === 'one_time').at(-1)
+    expect(await ctx.webhook(expired(groupPayment?.paymentId ?? ''), 'turma-vencida')).toBe(200)
+    expect(ctx.released.at(-1)).toEqual({
+      kind: 'group',
+      id: ctx.cohortId,
+      operationId: group.operationId,
+    })
+  }, 60_000)
+
+  test('a turma cancelada por não formar devolve inteira cada compra paga, uma vez', async () => {
+    const ctx = setup()
+    const quote = await ctx.quote()
+    const view = await ctx.order(ctx.orderBody(quote))
+    expect(
+      await ctx.webhook(
+        paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-05T12:10:00.000Z'),
+        'cancelada-1',
+      ),
+    ).toBe(200)
+    await ctx.service.runCycle()
+    const componentId = ctx.members.commands[0]?.component.id ?? ''
+    const devolvidos: { paymentId: string; key: string; amountCents: number }[] = []
+    const cancellations = createWorkshopCancellations({
+      store: createWorkshopCancellationStore(db),
+      source: {
+        canceledPurchases: async () => [
+          {
+            cohortId: ctx.cohortId,
+            orderId: view.orderId,
+            componentId,
+            canceledAt: '2026-12-09T17:00:00.000Z',
+          },
+          // Componente sem pagamento confirmado (outra compra): nada a devolver.
+          {
+            cohortId: ctx.cohortId,
+            orderId: randomUUID(),
+            componentId: randomUUID(),
+            canceledAt: '2026-12-09T17:00:00.000Z',
+          },
+        ],
+      },
+      refunds: {
+        async request(command) {
+          devolvidos.push(command)
+          return {
+            refund: {
+              id: randomUUID(),
+              paymentId: command.paymentId,
+              key: command.key,
+              amountCents: command.amountCents,
+              state: 'succeeded',
+              providerStatus: 'REFUNDED',
+              requestedAt: '2026-12-09T17:01:00.000Z',
+              completedAt: '2026-12-09T17:01:01.000Z',
+            },
+            refundedCents: command.amountCents,
+          }
+        },
+      },
+      clock: () => new Date('2026-12-09T17:01:00.000Z'),
+    })
+    expect(await cancellations.cycle()).toBe(1)
+    expect(devolvidos).toEqual([
+      {
+        paymentId: ctx.payments.oneTime(),
+        key: `workshop-cancellation:${ctx.cohortId}:${componentId}:${ctx.payments.oneTime()}`,
+        amountCents: 17980,
+        reason: 'Turma da oficina cancelada por não juntar o mínimo de crianças.',
+      },
+    ])
+    // A lista repete a compra na próxima volta: a operação já terminou e nada é devolvido de novo.
+    expect(await cancellations.cycle()).toBe(0)
+    expect(devolvidos).toHaveLength(1)
+    // A equipe vê a devolução na família (Admin › Família).
+    const [order] = await db.select().from(familyOrders).where(eq(familyOrders.id, view.orderId))
+    expect(await createFamilyWorkshopRefunds(db)(order?.familyId ?? '')).toEqual([
+      expect.objectContaining({
+        kind: 'cancellation',
+        orderId: view.orderId,
+        componentId,
+        state: 'refunded',
+        totalCents: 17980,
+        refundedCents: 17980,
+        note: null,
+      }),
+    ])
+  }, 60_000)
+
+  test('a devolução recusada (cartão) vai para a equipe financeira, com aviso no log e na família', async () => {
+    const ctx = setup()
+    const quote = await ctx.quote()
+    const view = await ctx.order(ctx.orderBody(quote))
+    expect(
+      await ctx.webhook(
+        paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-05T12:10:00.000Z'),
+        'cancelada-cartao',
+      ),
+    ).toBe(200)
+    await ctx.service.runCycle()
+    const componentId = ctx.members.commands[0]?.component.id ?? ''
+    const logs: string[] = []
+    const cancellations = createWorkshopCancellations({
+      store: createWorkshopCancellationStore(db),
+      source: {
+        canceledPurchases: async () => [
+          {
+            cohortId: ctx.cohortId,
+            orderId: view.orderId,
+            componentId,
+            canceledAt: '2026-12-09T17:00:00.000Z',
+          },
+        ],
+      },
+      refunds: {
+        async request() {
+          throw new PartialRefundRefusedError('A devolução parcial no cartão fica com a equipe.')
+        },
+      },
+      clock: () => new Date('2026-12-09T17:01:00.000Z'),
+      log: (message) => logs.push(message),
+    })
+    expect(await cancellations.cycle()).toBe(1)
+    expect(logs).toContain('family_order.workshop_cancellation_review')
+    const [order] = await db.select().from(familyOrders).where(eq(familyOrders.id, view.orderId))
+    expect(await createFamilyWorkshopRefunds(db)(order?.familyId ?? '')).toEqual([
+      expect.objectContaining({
+        state: 'review',
+        refundedCents: 0,
+        note: 'A devolução parcial no cartão fica com a equipe.',
+      }),
+    ])
   }, 60_000)
 
   test('texto trocado, criança de outra família ou corpo fora do autorizado: nada é gravado', async () => {

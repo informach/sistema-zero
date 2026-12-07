@@ -670,6 +670,7 @@ export async function createApplication(env: Env): Promise<Application> {
     return { ready: checks.db === 'ok', checks }
   }
 
+  const familyCommerceAuthority = new DrizzleFamilyCommerceAuthorityRepository(db, () => new Date())
   const server = createServer({
     familyManagement: {
       guardians: familyGuardians,
@@ -738,7 +739,8 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     familyAuthority: new DrizzleFamilyAuthorityRepository(db),
     activityDemoNoticeRecipient: new DrizzleActivityDemoNoticeRecipientReader(db),
-    familyCommerceAuthority: new DrizzleFamilyCommerceAuthorityRepository(db, () => new Date()),
+    familyCommerceAuthority,
+    familySelection: familyCommerceAuthority,
     legacyFamilyBridge: new DrizzleLegacyFamilyBridgeRepository(db),
     readGuardianAuthorization: new ReadGuardianAuthorizationService(
       new DrizzleGuardianAuthorizationRepository(db),

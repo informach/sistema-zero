@@ -22,6 +22,7 @@ import {
   StandaloneCoursePurchasesResponseSchema,
 } from '@sistemazero/core/family-commerce'
 import {
+  LiveCanceledPurchasesSchema,
   LiveGroupHoldViewSchema,
   LiveGroupWithdrawalResultSchema,
   LiveSeatHoldViewSchema,
@@ -56,6 +57,7 @@ import {
   type WorkshopGroupWithdrawals,
   type WorkshopHolds,
 } from './ports'
+import type { WorkshopCancellationSource } from './workshop-cancellation'
 
 type Dependency = OrderDependencyUnavailableError['dependency']
 
@@ -255,6 +257,21 @@ export function gatewayWorkshopGroupWithdrawals(gateway: GatewayClient): Worksho
       if (result.status === 404)
         return { kind: 'refused', reason: 'A turma desta compra não foi encontrada.' }
       return read('members', result, LiveGroupWithdrawalResultSchema)
+    },
+  }
+}
+
+/** As compras pagas das turmas canceladas por não formar, listadas pelo Members. */
+export function gatewayWorkshopCancellationSource(
+  gateway: GatewayClient,
+): WorkshopCancellationSource {
+  return {
+    async canceledPurchases() {
+      const result = await gateway.postSigned(
+        '/members/internal/commerce/workshop-cancellations',
+        {},
+      )
+      return read('members', result, LiveCanceledPurchasesSchema).purchases
     },
   }
 }

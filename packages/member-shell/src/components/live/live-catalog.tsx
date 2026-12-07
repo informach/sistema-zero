@@ -1,10 +1,11 @@
 'use client'
 
-import type {
-  LiveCatalogView,
-  LiveCohort,
-  LiveCourseSummary,
-  LiveSessionSummary,
+import {
+  type LiveCatalogView,
+  type LiveCohort,
+  type LiveCourseSummary,
+  type LiveSessionSummary,
+  liveFormationNotice,
 } from '@sistemazero/core/live'
 import { Button } from '@sistemazero/ui'
 import {
@@ -214,6 +215,18 @@ function Catalog({
   const [next, ...upcoming] = ahead
   const parent = mode === 'parent'
   const unassigned = data.enrollments.some((item) => item.status === 'active' && !item.learnerId)
+  // A turma vendida com mínimo: a família vê se ela ainda está formando ou foi cancelada.
+  const formationNoticeOf = (session: LiveSessionSummary) => {
+    const cohort = cohortOf(session)
+    if (!parent || !cohort) return null
+    const first = sessions.find((item) => item.cohortId === cohort.id)
+    return liveFormationNotice({
+      minimumPaidSeats: cohort.sale?.minimumPaidSeats,
+      formation: cohort.formation,
+      firstStartsAt: first?.startsAt ?? null,
+      timeZone: cohort.timeZone,
+    })
+  }
   const card = (session: LiveSessionSummary, state: LiveScheduleState) => (
     <SessionCard
       key={session.id}
@@ -221,6 +234,7 @@ function Catalog({
       cohort={cohortOf(session)}
       state={state}
       mode={mode}
+      formationNotice={formationNoticeOf(session)}
       learnerNames={
         parent
           ? data.enrollments
@@ -543,12 +557,15 @@ function SessionCard({
   mode,
   learnerNames,
   attendedNames = [],
+  formationNotice = null,
 }: {
   session: LiveSessionSummary
   cohort?: LiveCohort
   state: LiveScheduleState
   mode: 'learner' | 'parent' | 'teacher'
   learnerNames: string[]
+  /** A turma com mínimo ainda formando, ou cancelada por não formar (só a família vê). */
+  formationNotice?: string | null
   /** Quem esteve no encontro (a evidência da vaga; só a família vê). */
   attendedNames?: string[]
 }) {
@@ -594,6 +611,9 @@ function SessionCard({
       {teacher ? <p className="font-medium text-muted-foreground text-sm">Com {teacher}</p> : null}
       {mode === 'parent' && learnerNames.length ? (
         <p className="font-semibold text-sm">Participa: {learnerNames.join(', ')}</p>
+      ) : null}
+      {mode === 'parent' && formationNotice ? (
+        <p className="font-semibold text-sm">{formationNotice}</p>
       ) : null}
       {mode === 'parent' && attendedNames.length ? (
         <p className="text-sm">Esteve no encontro: {attendedNames.join(', ')}</p>

@@ -9,6 +9,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readFamilyCommerceScope } from './family-commerce-scope.reader'
 import { familyAccounts, familyMembers, profiles, users } from './schema'
+import { familyStudyStatePredicate } from './study-custody-state'
 
 /**
  * Autoridade familiar para o comércio (P1-05), por conta e sem sessão: só o Funnel chama, com a
@@ -19,6 +20,37 @@ export class DrizzleFamilyCommerceAuthorityRepository {
     private readonly db: Database,
     private readonly clock: () => Date = () => new Date(),
   ) {}
+
+  /**
+   * Um adulto da família da criança (não só o titular da conta do perfil) pode escolhê-la numa vaga
+   * da oficina: a mesma régua da seleção da compra (`selection_scope`). Pertença vigente com
+   * `manage_family`, conta ativa, família em estado de estudo, e a criança ativa, admitida e sob a
+   * guarda da família.
+   */
+  async canSelectProfile(accountId: string, profileId: string, now: Date): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: profiles.id })
+      .from(profiles)
+      .innerJoin(familyMembers, eq(familyMembers.familyId, profiles.familyId))
+      .innerJoin(users, eq(users.id, familyMembers.userId))
+      .innerJoin(familyAccounts, eq(familyAccounts.id, familyMembers.familyId))
+      .where(
+        and(
+          eq(profiles.id, profileId),
+          eq(profiles.status, 'active'),
+          eq(profiles.admissionState, 'ready'),
+          eq(profiles.custodyKind, 'family_account'),
+          eq(familyMembers.userId, accountId),
+          activeAccountPredicate(),
+          familyStudyStatePredicate(),
+          lte(familyMembers.startsAt, now),
+          or(isNull(familyMembers.endsAt), gt(familyMembers.endsAt, now)),
+          sql`'manage_family' = any(${familyMembers.permissions})`,
+        ),
+      )
+      .limit(1)
+    return Boolean(row)
+  }
 
   async answer(
     input: FamilyCommerceAuthorityRequest,

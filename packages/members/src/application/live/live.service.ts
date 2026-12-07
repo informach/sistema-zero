@@ -5,11 +5,13 @@ import {
   addCalendarDays,
   isLiveDeliveryMode,
   isLiveSaveState,
+  LIVE_CANCELED_PURCHASES_DAYS,
   LIVE_CLASSROOM_TURN_MS,
   LIVE_RECORDING_TERMS_VERSION,
   LIVE_SCHOOL_WORKSHOP_CAPACITY,
   LIVE_SEAT_HOLD_DEFAULT_MS,
   type LiveActivityReport,
+  type LiveCanceledPurchase,
   type LiveCatalogView,
   type LiveCohort,
   type LiveCohortOffer,
@@ -20,6 +22,7 @@ import {
   type LiveCreateCohort,
   type LiveEducatorAction,
   type LiveEnrollment,
+  type LiveFormationView,
   type LiveGroupHoldView,
   type LiveGroupSlot,
   type LiveGroupWithdrawalCommand,
@@ -60,8 +63,14 @@ import {
   liveEducatorScope,
   liveEducatorScopesIssue,
   liveEnrollmentEvidence,
+  liveFormationDecision,
+  liveFormationDecisionAt,
+  liveFormationSellable,
+  liveFormationState,
   liveGroupCurrent,
   liveGroupHoldExpiry,
+  liveGroupInvitationDeadline,
+  liveGroupRecoveryReasonIssue,
   liveGroupSlotState,
   liveGroupWithdrawalDeadline,
   liveGroupWithdrawalIssue,
@@ -1041,6 +1050,10 @@ export class LiveService {
           if (saleIssue) throw new ValidationError(saleIssue)
         }
         const next = patch.sale ? liveCohortSaleOf(patch.sale) : null
+        // O mínimo só muda antes de qualquer venda, antes do prazo e sem formação decidida: senão
+        // a turma vendida sem a regra seria cancelada, ou a cancelada voltaria à venda.
+        if ((next?.minimumPaidSeats ?? null) !== (cohort.sale?.minimumPaidSeats ?? null))
+          this.assertFormationMinimumChangeable(aggregate, next?.minimumPaidSeats ?? null)
         if (JSON.stringify(next) !== JSON.stringify(cohort.sale ?? null)) {
           if (next) cohort.sale = next
           else delete cohort.sale
@@ -1313,6 +1326,7 @@ export class LiveService {
         if (aggregate.cohort.status !== 'open')
           throw new LiveConflictError('Esta turma não está aberta para inscrições.')
         if (!aggregate.cohort.sale) throw new LiveConflictError('Esta turma não está à venda.')
+        this.assertFormationSellable(aggregate, now)
         if (this.occupiedSeats(aggregate, now) >= aggregate.cohort.capacity)
           throw new LiveConflictError('Esta turma já está completa.')
         if (aggregate.sessions.every((session) => validDate(session.startsAt) <= now))
@@ -1328,7 +1342,7 @@ export class LiveService {
           createdAt: new Date(now).toISOString(),
           hold: {
             operationId: input.operationId,
-            expiresAt: liveSeatHoldExpiry(now, input.holdMs),
+            expiresAt: this.formationCappedExpiry(aggregate, liveSeatHoldExpiry(now, input.holdMs)),
           },
         }
         aggregate.enrollments.push(enrollment)
@@ -1357,6 +1371,15 @@ export class LiveService {
       aggregate.sessions.every((session) => validDate(session.startsAt) <= now)
     )
       return []
+    const formation = this.formationOf(aggregate)
+    // Depois do prazo de decisão, só a turma confirmada vende (técnica 08, seção 11); a cancelada
+    // pela formação nunca volta à venda, mesmo que o mínimo saia.
+    if (
+      cohort.formation?.state === 'canceled' ||
+      (formation &&
+        !liveFormationSellable({ state: formation.state, decisionAt: formation.decisionAt, now }))
+    )
+      return []
     return [
       {
         cohortId: cohort.id,
@@ -1372,12 +1395,180 @@ export class LiveService {
         capacity: cohort.capacity,
         empty: this.occupiedSeats(aggregate, now) === 0,
         full: this.occupiedSeats(aggregate, now) >= cohort.capacity,
+        ...(formation ? { formation } : {}),
       },
     ]
   }
 
+  /**
+   * A formação da turma vendida com mínimo (técnica 08, seção 11), ou `null` sem mínimo. Pagas =
+   * crianças diferentes com a vaga comprada e confirmada; reservas, convidadas da turma exclusiva,
+   * vagas gratuitas da equipe e outras turmas não contam.
+   */
+  private formationOf(aggregate: LiveCohortAggregate): LiveFormationView | null {
+    const minimum = aggregate.cohort.sale?.minimumPaidSeats
+    if (!minimum || !aggregate.sessions.length) return null
+    const first = aggregate.sessions.reduce((earliest, session) =>
+      validDate(session.startsAt) < validDate(earliest.startsAt) ? session : earliest,
+    )
+    const paid = new Set(
+      aggregate.enrollments
+        .filter((item) => item.status === 'active' && item.source === 'purchase' && item.purchase)
+        .map((item) => item.learnerId ?? item.id),
+    )
+    return {
+      state: liveFormationState({
+        minimumPaidSeats: minimum,
+        formation: aggregate.cohort.formation,
+      }),
+      minimumPaidSeats: minimum,
+      decisionAt: liveFormationDecisionAt(first.startsAt),
+      paidSeats: paid.size,
+    }
+  }
+
+  /** Na turma formando, a reserva vence no prazo de decisão: nenhum pagamento fica pendurado. */
+  private formationCappedExpiry(aggregate: LiveCohortAggregate, expiresAt: string): string {
+    const formation = this.formationOf(aggregate)
+    if (formation?.state !== 'forming') return expiresAt
+    return Date.parse(formation.decisionAt) < Date.parse(expiresAt)
+      ? formation.decisionAt
+      : expiresAt
+  }
+
+  private assertFormationMinimumChangeable(aggregate: LiveCohortAggregate, minimum: number | null) {
+    const now = this.clock().getTime()
+    if (aggregate.cohort.formation)
+      throw new LiveConflictError('A formação desta turma já foi decidida: o mínimo não muda mais.')
+    const sold =
+      aggregate.enrollments.some(
+        (item) =>
+          (item.status === 'active' && item.source === 'purchase') ||
+          liveSeatHoldCurrent(item, now),
+      ) || liveGroupCurrent(aggregate.cohort.group, now)
+    if (sold)
+      throw new LiveConflictError(
+        'Esta turma já tem vendas ou reservas: o mínimo só muda antes de vender.',
+      )
+    const first = aggregate.sessions
+      .map((session) => validDate(session.startsAt))
+      .sort((a, b) => a - b)[0]
+    if (
+      minimum !== null &&
+      first !== undefined &&
+      now >= Date.parse(liveFormationDecisionAt(new Date(first).toISOString()))
+    )
+      throw new LiveConflictError(
+        'O prazo de decisão desta turma já passou: não dá para pôr um mínimo agora.',
+      )
+  }
+
+  private assertFormationSellable(aggregate: LiveCohortAggregate, now: number) {
+    if (aggregate.cohort.formation?.state === 'canceled')
+      throw new LiveConflictError('Esta turma foi cancelada por não juntar o mínimo de crianças.')
+    const formation = this.formationOf(aggregate)
+    if (!formation) return
+    if (formation.state === 'canceled')
+      throw new LiveConflictError('Esta turma foi cancelada por não juntar o mínimo de crianças.')
+    if (!liveFormationSellable({ state: formation.state, decisionAt: formation.decisionAt, now }))
+      throw new LiveConflictError(
+        'O prazo para formar esta turma acabou. Ela só volta à venda se for confirmada.',
+      )
+  }
+
+  /**
+   * A decisão da formação, sob a trava da turma (técnica 08, seção 11): confirma quando junta o
+   * mínimo de pagas ou quando a turma exclusiva foi paga; no prazo de decisão, sem o mínimo,
+   * cancela. Cancelar tira a turma da venda, libera as reservas e cancela os encontros que não
+   * começaram; as vagas pagas ficam, com a turma `canceled`, para o funil devolver cada pagamento.
+   */
+  /**
+   * As compras pagas das turmas canceladas pela formação (vagas e a turma exclusiva paga), por até
+   * 60 dias depois do cancelamento: o funil grava cada uma e devolve o pagamento inteiro. Repetir a
+   * lista é seguro (o funil não devolve duas vezes o mesmo componente).
+   */
+  async canceledPurchases(): Promise<{ purchases: LiveCanceledPurchase[] }> {
+    const since = new Date(this.clock().getTime() - LIVE_CANCELED_PURCHASES_DAYS * 86_400_000)
+    const purchases: LiveCanceledPurchase[] = []
+    for (const cohortId of await this.repository.cohortsCanceledSince(since)) {
+      const found = await this.repository.findCohort(cohortId)
+      const formation = found?.cohort.formation
+      if (!found || formation?.state !== 'canceled' || !formation.decidedAt) continue
+      const of = (purchase: { orderId: string; componentId: string }) => ({
+        cohortId,
+        orderId: purchase.orderId,
+        componentId: purchase.componentId,
+        canceledAt: formation.decidedAt as string,
+      })
+      for (const item of found.enrollments)
+        if (item.status === 'active' && item.source === 'purchase' && item.purchase)
+          purchases.push(of(item.purchase))
+      const group = found.cohort.group
+      if (group?.status === 'confirmed' && group.purchase) purchases.push(of(group.purchase))
+    }
+    return { purchases: purchases.slice(0, 500) }
+  }
+
+  async reconcileFormations(): Promise<number> {
+    let decided = 0
+    let failure: unknown = null
+    // Uma turma com erro não segura as outras; o primeiro erro sobe no fim para o log.
+    for (const cohortId of await this.repository.cohortsForming())
+      try {
+        decided += await this.decideFormation(cohortId)
+      } catch (error) {
+        failure ??= error
+      }
+    if (failure) throw failure
+    return decided
+  }
+
+  private decideFormation(cohortId: string): Promise<number> {
+    return this.repository.transaction(cohortId, (aggregate) => {
+      const now = this.clock().getTime()
+      const formation = this.formationOf(aggregate)
+      if (!formation) return 0
+      const decision = liveFormationDecision({
+        state: formation.state,
+        minimumPaidSeats: formation.minimumPaidSeats,
+        paidSeats: formation.paidSeats,
+        groupPaid: aggregate.cohort.group?.status === 'confirmed',
+        decisionAt: formation.decisionAt,
+        now,
+      })
+      if (decision !== 'confirm' && decision !== 'cancel') return 0
+      const decidedAt = new Date(now).toISOString()
+      aggregate.cohort.formation = {
+        state: decision === 'confirm' ? 'confirmed' : 'canceled',
+        decidedAt,
+        paidSeats: formation.paidSeats,
+      }
+      if (decision === 'cancel') {
+        for (const item of aggregate.enrollments)
+          if (item.status === 'held') {
+            item.status = 'released'
+            this.audit(aggregate, COMMERCE_ACTOR, 'enrollment.hold-released', item.id)
+          }
+        if (aggregate.cohort.group?.status === 'held') aggregate.cohort.group.status = 'released'
+        for (const occurrence of aggregate.occurrences)
+          if (occurrence.state === 'scheduled') {
+            occurrence.state = 'cancelled'
+            occurrence.version++
+          }
+      }
+      this.audit(
+        aggregate,
+        COMMERCE_ACTOR,
+        decision === 'confirm' ? 'cohort.formation-confirmed' : 'cohort.formation-canceled',
+        aggregate.cohort.id,
+      )
+      return 1
+    })
+  }
+
   private holdView(aggregate: LiveCohortAggregate, enrollment: LiveEnrollment) {
     const now = this.clock().getTime()
+    const formation = this.formationOf(aggregate)
     return {
       holdId: enrollment.id,
       cohortId: aggregate.cohort.id,
@@ -1389,6 +1580,16 @@ export class LiveService {
       timeZone: aggregate.cohort.timeZone,
       deliveryMode: aggregate.cohort.deliveryMode ?? 'online_live',
       occurrencePriceCents: aggregate.cohort.sale?.occurrencePriceCents ?? null,
+      // A turma com mínimo ainda formando: o texto do ingresso cita quantas crianças e o prazo
+      // (seção 11). Confirmada, o texto não fala em cancelamento.
+      ...(formation?.state === 'forming'
+        ? {
+            formation: {
+              minimumPaidSeats: formation.minimumPaidSeats,
+              decisionAt: formation.decisionAt,
+            },
+          }
+        : {}),
       occurrences: [...aggregate.sessions]
         .sort((a, b) => a.order - b.order)
         .map((session) => ({
@@ -1465,6 +1666,7 @@ export class LiveService {
         throw new LiveConflictError('Esta turma não está aberta para inscrições.')
       if (!cohort.sale?.groupOccurrencePriceCents)
         throw new LiveConflictError('Esta turma não é vendida inteira.')
+      this.assertFormationSellable(aggregate, now)
       // Quem reservou a turma inteira e não pagou não a tira da venda de novo por 24 h: a reserva
       // vencida não vira um bloqueio renovável da venda por vaga.
       if (
@@ -1487,7 +1689,10 @@ export class LiveService {
         accountId: input.accountId,
         operationId: input.operationId,
         status: 'held',
-        expiresAt: liveGroupHoldExpiry(now, input.holdMs ?? LIVE_SEAT_HOLD_DEFAULT_MS),
+        expiresAt: this.formationCappedExpiry(
+          aggregate,
+          liveGroupHoldExpiry(now, input.holdMs ?? LIVE_SEAT_HOLD_DEFAULT_MS),
+        ),
         createdAt: new Date(now).toISOString(),
         slots: Array.from({ length: cohort.capacity }, () => ({
           id: this.id(),
@@ -1537,6 +1742,12 @@ export class LiveService {
         return {
           kind: 'review' as const,
           reason: 'A turma foi fechada pela equipe: escolha outra turma ou devolva.',
+        }
+      if (aggregate.cohort.formation?.state === 'canceled' && group.status !== 'confirmed')
+        return {
+          kind: 'review' as const,
+          reason:
+            'A turma foi cancelada por não juntar o mínimo de crianças: o valor volta ao pagador.',
         }
       const all = new Set(aggregate.sessions.map((session) => session.occurrenceId))
       if (
@@ -1590,7 +1801,13 @@ export class LiveService {
           {
             ...this.groupView(aggregate),
             started: aggregate.sessions.some((session) => validDate(session.startsAt) <= now),
-            slots: group.slots.map((slot) => liveGroupSlotState(slot, aggregate.enrollments, now)),
+            slots: group.slots.map((slot) => ({
+              ...liveGroupSlotState(slot, aggregate.enrollments, now),
+              // O lugar reaberto pela equipe depois do início: convite até o encontro seguinte.
+              ...(slot.reopenedUntil && validDate(slot.reopenedUntil) > now
+                ? { reopenedUntil: slot.reopenedUntil }
+                : {}),
+            })),
             // A desistência no prazo (7 dias do pagamento, antes do primeiro encontro).
             withdrawUntil: deadline && Date.parse(deadline) > now ? deadline : null,
             withdrawnAt: group.withdrawal?.requestedAt ?? null,
@@ -1620,10 +1837,13 @@ export class LiveService {
         throw new LiveNotFoundError()
       const slot = group.slots.find((item) => item.id === slotId)
       if (!slot) throw new LiveNotFoundError()
-      const first = [...aggregate.sessions].sort(
-        (a, b) => validDate(a.startsAt) - validDate(b.startsAt),
-      )[0]
-      if (!first || validDate(first.startsAt) <= now)
+      // Antes do início, até o primeiro encontro; depois, só o lugar que a equipe reabriu.
+      const deadline = liveGroupInvitationDeadline({
+        slot,
+        sessionStarts: aggregate.sessions.map((session) => session.startsAt),
+        now,
+      })
+      if (!deadline)
         throw new LiveConflictError('Os encontros já começaram: os lugares não mudam mais.')
       if (liveGroupSlotState(slot, aggregate.enrollments, now).state === 'accepted')
         throw new LiveConflictError('Este lugar já tem uma criança. Libere o lugar antes.')
@@ -1631,7 +1851,7 @@ export class LiveService {
         cohortId,
         invitationId: this.id(),
         now,
-        firstStartsAt: first.startsAt,
+        firstStartsAt: deadline,
       })
       slot.invitation = issued.invitation
       this.audit(aggregate, actor, 'group.invited', slot.id)
@@ -1657,6 +1877,61 @@ export class LiveService {
       this.emptyGroupSlot(aggregate, slot, now)
       this.audit(aggregate, actor, 'group.slot-released', slot.id)
       return liveGroupSlotState(slot, aggregate.enrollments, now)
+    })
+    for (const occurrence of found.occurrences)
+      await this.options.onPermissionsChanged?.(occurrence.id)
+    return result
+  }
+
+  /**
+   * A troca excepcional de um lugar da turma exclusiva depois do início (técnica 08, "com caso e
+   * autoridade"; decisão da direção de 07/12/2026): só a administração da equipe, com o motivo
+   * registrado na turma. A criança do lugar sai (vaga, acesso e sala, como na liberação) e o
+   * comprador pode convidar outra família até o começo do encontro seguinte. Antes do início quem
+   * libera é o comprador; sem encontro pela frente, não há o que reabrir.
+   */
+  async recoverGroupSlot(actor: LiveActor, cohortId: string, slotId: string, reason: string) {
+    this.requireAdmin(actor)
+    const issue = liveGroupRecoveryReasonIssue(reason)
+    if (issue) throw new ValidationError(issue)
+    const found = await this.repository.findCohort(cohortId)
+    if (!found) throw new LiveNotFoundError()
+    const result = await this.repository.transaction(cohortId, (aggregate) => {
+      const now = this.clock().getTime()
+      const group = aggregate.cohort.group
+      if (group?.status !== 'confirmed') throw new LiveNotFoundError()
+      const slot = group.slots.find((item) => item.id === slotId)
+      if (!slot) throw new LiveNotFoundError()
+      const starts = aggregate.sessions
+        .map((session) => validDate(session.startsAt))
+        .sort((a, b) => a - b)
+      if (!starts.length || starts[0]! > now)
+        throw new LiveConflictError(
+          'Os encontros ainda não começaram: quem comprou pode liberar o lugar.',
+        )
+      const next = starts.find((start) => start > now)
+      if (next === undefined)
+        throw new LiveConflictError('Não há encontro pela frente para outra criança entrar.')
+      const enrollmentId = slot.enrollmentId
+      this.emptyGroupSlot(aggregate, slot, now)
+      slot.reopenedUntil = new Date(next).toISOString()
+      group.recoveries = [
+        ...(group.recoveries ?? []),
+        {
+          slotId: slot.id,
+          enrollmentId,
+          actorId: actor.id,
+          reason: reason.trim(),
+          recoveredAt: new Date(now).toISOString(),
+          reopenedUntil: slot.reopenedUntil,
+        },
+      ]
+      this.audit(aggregate, actor, 'group.slot-recovered', slot.id)
+      return {
+        slotId: slot.id,
+        reopenedUntil: slot.reopenedUntil,
+        state: liveGroupSlotState(slot, aggregate.enrollments, now),
+      }
     })
     for (const occurrence of found.occurrences)
       await this.options.onPermissionsChanged?.(occurrence.id)
@@ -1805,7 +2080,13 @@ export class LiveService {
           throw new LiveNotFoundError()
         if (aggregate.cohort.status !== 'open')
           throw new LiveConflictError('Esta turma não está aberta.')
-        if (aggregate.sessions.some((session) => validDate(session.startsAt) <= now))
+        if (
+          !liveGroupInvitationDeadline({
+            slot,
+            sessionStarts: aggregate.sessions.map((session) => session.startsAt),
+            now,
+          })
+        )
           throw new LiveConflictError('Os encontros já começaram: o convite não vale mais.')
         if (
           aggregate.enrollments.some(
@@ -1813,6 +2094,8 @@ export class LiveService {
           )
         )
           throw new LiveConflictError('Esta criança já tem uma vaga nesta turma.')
+        // O lugar reaberto pela equipe volta à regra de sempre assim que alguém o ocupa.
+        slot.reopenedUntil = null
         const enrollment: LiveEnrollment = {
           id: this.id(),
           cohortId: aggregate.cohort.id,
@@ -1921,6 +2204,14 @@ export class LiveService {
         }
       if (input.profileId && enrollment.learnerId !== input.profileId)
         return { kind: 'review' as const, reason: 'A vaga reservada é de outro perfil.' }
+      // Pagamento que chega com a turma já cancelada pela formação: nunca vira vaga (a reentrega
+      // de uma vaga já confirmada segue devolvendo a mesma confirmação).
+      if (aggregate.cohort.formation?.state === 'canceled' && enrollment.status !== 'active')
+        return {
+          kind: 'review' as const,
+          reason:
+            'A turma foi cancelada por não juntar o mínimo de crianças: o valor volta ao pagador.',
+        }
       const sessions = aggregate.sessions.filter((session) =>
         input.occurrenceIds.includes(session.occurrenceId),
       )
@@ -2462,7 +2753,13 @@ export class LiveService {
     const now = this.clock().getTime()
     if (now - this.lastHoldSweep >= 60_000) {
       this.lastHoldSweep = now
-      await this.releaseExpiredHolds()
+      // Independentes: a falha de uma não impede a outra; o primeiro erro sobe para o log.
+      const results = await Promise.allSettled([
+        this.releaseExpiredHolds(),
+        this.reconcileFormations(),
+      ])
+      const failed = results.find((result) => result.status === 'rejected')
+      if (failed) throw failed.reason
     }
   }
 

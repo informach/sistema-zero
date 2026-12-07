@@ -410,7 +410,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).toBeNull()
     }, 120_000)
 
-    test('fonte pausada: o canônico sai, o V1 fica pendente sem erro; de volta ao legado, termina', async () => {
+    test('fonte pausada (lote V2): o canônico e o V1 saem sob a intenção; de volta ao legado, repetir não muda nada', async () => {
       const account = randomUUID(),
         profile = randomUUID()
       await canonicalProfile(profile, account, false)
@@ -432,35 +432,26 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         await sql()`update members.creation_source_controls set mode='legacy',version=0,operation_id=null where id='creations'`
       }
       expect(first.sourceMode).toBe('frozen')
-      expect(first.pending).toEqual([
-        {
-          part: 'legacy_rows',
-          reason: 'creation_source_paused',
-          sourceMode: 'frozen',
-          counts: {
-            pinta_causal_objects: 1,
-            pinta_causal_units: 1,
-            studio_sealed_objects: 1,
-            creations: 3,
-            studio_sealed_heads: 1,
-            creation_inventory_floors: 1,
-            creation_subject_bindings: 1,
-          },
-        },
-      ])
+      expect(first.pending).toEqual([])
+      expect(first.deleted).toMatchObject({
+        pinta_causal_objects: 1,
+        pinta_causal_units: 1,
+        studio_sealed_objects: 1,
+        creations: 3,
+        studio_sealed_heads: 1,
+        creation_inventory_floors: 1,
+        creation_subject_bindings: 1,
+      })
       const middle = await counts(seeded)
-      for (const table of CANONICAL) expect({ table, n: middle[table] }).toEqual({ table, n: 0 })
-      expect(middle.creations).toBe(3)
+      for (const table of [...CANONICAL, ...LEGACY])
+        expect({ table, n: middle[table] }).toEqual({ table, n: 0 })
       const retry = await erase(
         { kind: 'learner_profile', profileId: profile, creatorAccountSnapshotId: account },
         minutes(1),
       )
       expect(retry.pending).toEqual([])
-      expect(retry.deleted.creations).toBe(3)
+      expect(retry.deleted.creations).toBe(0)
       expect(retry.scheduled).toEqual(first.scheduled)
-      const after = await counts(seeded)
-      expect(after.creations).toBe(0)
-      expect(after.creation_subject_bindings).toBe(0)
     }, 120_000)
 
     test('fila: novo claim depois do prazo fecha com a mesma versão; lista nova sobe a versão', async () => {

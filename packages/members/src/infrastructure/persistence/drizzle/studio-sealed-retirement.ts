@@ -8,6 +8,7 @@ import type { StudioSealedTicket } from '@sistemazero/core/creations/studio-seal
 import { and, eq, isNull, lt, lte, notExists, or, sql } from 'drizzle-orm'
 import { type CreationPartRef, isCreationPartHash } from '../../../domain/creations/creation'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
+import { withLegacyCreationRetirement } from './creation-source-control'
 import {
   type CreationSqlStoreSelection,
   creationProtocolObjectKey,
@@ -106,10 +107,20 @@ export async function retireStudioRevision(
   }
 }
 
+/**
+ * Virada, lote V2: o claim, o complete e o fail gravam linhas V1 (`studio_sealed_objects`). Fora do
+ * `legacy` o gatilho 0219 recusa; a retirada para quieta (nada arrendado nem apagado,
+ * `null`/`false`) em vez de devolver o PZ003 cru ao cron. A fila de limpeza lê o modo antes e
+ * registra a pausa uma vez por passada; este embrulho cobre a troca de modo no meio.
+ */
 export class DrizzleStudioSealedRetirementRepository {
   constructor(private readonly db: Database) {}
 
-  async claim(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
+  claim(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
+    return withLegacyCreationRetirement(this.db, null, () => this.claimLegacy(now, leaseExpired))
+  }
+
+  private claimLegacy(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
     const o = studioSealedObjects
     return this.db.transaction(async (tx) => {
       const [candidate] = await tx
@@ -158,21 +169,29 @@ export class DrizzleStudioSealedRetirementRepository {
     })
   }
 
-  async complete(id: string): Promise<boolean> {
+  complete(id: string): Promise<boolean> {
     const o = studioSealedObjects
-    return (await this.db.delete(o).where(eq(o.id, id)).returning({ id: o.id })).length === 1
+    return withLegacyCreationRetirement(
+      this.db,
+      false,
+      async () =>
+        (await this.db.delete(o).where(eq(o.id, id)).returning({ id: o.id })).length === 1,
+    )
   }
 
-  async fail(id: string, notBefore: Date): Promise<boolean> {
+  fail(id: string, notBefore: Date): Promise<boolean> {
     const o = studioSealedObjects
-    return (
-      (
-        await this.db
-          .update(o)
-          .set({ lockedAt: null, notBefore })
-          .where(eq(o.id, id))
-          .returning({ id: o.id })
-      ).length === 1
+    return withLegacyCreationRetirement(
+      this.db,
+      false,
+      async () =>
+        (
+          await this.db
+            .update(o)
+            .set({ lockedAt: null, notBefore })
+            .where(eq(o.id, id))
+            .returning({ id: o.id })
+        ).length === 1,
     )
   }
 }
