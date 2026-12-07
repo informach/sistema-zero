@@ -32,8 +32,14 @@ import { z } from 'zod'
 import type { World3dCollisionMapExport, World3dMapCollider } from './runtimeContract'
 
 export const WORLD_3D_MAP_VERSION = 1
-/** Prefixo da definição do terreno nas regras; o resto do id são 40 caracteres do hash. */
-export const WORLD_3D_TERRAIN_PREFIX = 'terreno-'
+
+import { isWorld3dMapDefinition, WORLD_3D_TERRAIN_PREFIX } from './multiplayerMapIds'
+
+export {
+  isWorld3dMapDefinition,
+  WORLD_3D_TERRAIN_PREFIX,
+  world3dMapHashOf,
+} from './multiplayerMapIds'
 /** O quadro do motor (`chunkGrid`, 80 m): é por ele que a recusa aponta o lugar. */
 export const WORLD_3D_MAP_CELL = 80
 /** Altura das caixas de obstáculo: de 1 m abaixo do chão a 3 m acima. */
@@ -534,24 +540,4 @@ export async function withWorld3dMap(rules: unknown, input: unknown): Promise<Wo
     ) as World3dRulesResult
   }
   return Object.freeze({ ok: true, rules: checked.value, map })
-}
-
-/** O começo (40 caracteres) do hash do terreno embutido nas regras, ou `null` sem mapa. */
-export function world3dMapHashOf(rules: unknown): string | null {
-  const entities = (rules as { entities?: readonly { id?: unknown }[] } | null)?.entities
-  if (!Array.isArray(entities)) return null
-  const terrain = entities.filter(
-    (definition) =>
-      typeof definition?.id === 'string' && definition.id.startsWith(WORLD_3D_TERRAIN_PREFIX),
-  )
-  if (terrain.length !== 1) return null
-  const id = terrain[0]?.id
-  return typeof id === 'string' && /^terreno-[0-9a-f]{40}$/.test(id)
-    ? id.slice(WORLD_3D_TERRAIN_PREFIX.length)
-    : null
-}
-
-/** As definições do mapa (terreno e obstáculos) não viram réplica: o visual já está no mundo. */
-export function isWorld3dMapDefinition(definitionId: string): boolean {
-  return definitionId.startsWith(WORLD_3D_TERRAIN_PREFIX) || definitionId.startsWith('map-')
 }

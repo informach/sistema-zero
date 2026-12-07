@@ -13,6 +13,7 @@ import type { AdultRemovalCaseService } from '../../../application/internal/adul
 import type { AdultRemovalOperationService } from '../../../application/internal/adult-removal-operation.service'
 import type { ReadAdultRemovalPreflightService } from '../../../application/internal/read-adult-removal-preflight.service'
 import type { ReadAdultRemovalRecoveryService } from '../../../application/internal/read-adult-removal-recovery.service'
+import { AdultRemovalPausedError } from '../../../domain/user/adult-removal-case.errors'
 import type { DrizzleAdultRemovalFinalizationRepository } from '../../../infrastructure/persistence/drizzle/adult-removal-finalization.repository'
 import { requireInternalToken } from '../internal-auth'
 
@@ -61,7 +62,8 @@ function ownRegularActor(headers: Headers) {
 /**
  * Remoção adulta V2 no painel (P1-02/A6). O Gateway restringe a superadmin e injeta a sessão
  * regular; os repositórios repetem papel, sessão e janela na transação. Nada aqui apaga dados: a
- * confirmação só cerca a conta, e o worker do Auth executa os pares e a finalização.
+ * confirmação só cerca a conta, e o worker do Auth executa os pares e a finalização. Com a execução
+ * pausada, a confirmação é recusada (`ADULT_REMOVAL_PAUSED`), para não bloquear conta sem execução.
  */
 export function adultRemovalAdminRoutes(deps: {
   preflight: ReadAdultRemovalPreflightService
@@ -159,9 +161,13 @@ export function adultRemovalAdminRoutes(deps: {
     )
     .post(
       '/operations',
-      ({ headers, body }) =>
-        deps.operations.confirm({
-          actor: ownRegularActor(headers),
+      ({ headers, body }) => {
+        const actor = ownRegularActor(headers)
+        // Com a execução desligada, a confirmação só bloquearia a conta e deixaria a operação
+        // parada para sempre: recusa antes de tocar em qualquer dado.
+        if (deps.executionState !== 'enabled') throw new AdultRemovalPausedError()
+        return deps.operations.confirm({
+          actor,
           command: {
             operationId: body.operationId,
             caseId: body.caseId,
@@ -170,7 +176,8 @@ export function adultRemovalAdminRoutes(deps: {
             expectedScopeHash: body.expectedScopeHash,
             reason: body.reason,
           },
-        }),
+        })
+      },
       { body: ConfirmBody },
     )
     .get(

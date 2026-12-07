@@ -113,6 +113,7 @@ export async function buildSavedMultiplayerDocument(
       initial: execution.initial,
       appearance: prepared.appearance,
       controls: prepared.controls,
+      ...(prepared.engineData === undefined ? {} : { engineData: prepared.engineData }),
     })
     return {
       execution,

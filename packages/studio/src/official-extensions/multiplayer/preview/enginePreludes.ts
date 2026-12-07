@@ -12,6 +12,7 @@ export type MultiplayerPreviewEngineId =
   | 'game-2d-advanced'
   | 'game-3d'
   | 'game-3d-advanced'
+  | 'world-3d'
 
 export type PrepareEngineMultiplayerResources = (
   resources: JavaScriptClassicResources,
@@ -28,6 +29,7 @@ const LOADERS: Readonly<
   'game-3d': async () => (await import('./game3dPrelude')).prepareGame3dMultiplayerResources,
   'game-3d-advanced': async () =>
     (await import('./gameKit3DPrelude')).prepareGameKit3DMultiplayerResources,
+  'world-3d': async () => (await import('./world3dPrelude')).prepareWorld3dMultiplayerResources,
 })
 
 /**
@@ -41,6 +43,7 @@ export const MULTIPLAYER_PREVIEW_LOADING: Readonly<
   'game-2d-advanced': 'classic',
   'game-3d': 'module',
   'game-3d-advanced': 'module',
+  'world-3d': 'module',
 })
 
 /**

@@ -1,4 +1,5 @@
 import { and, asc, eq, ilike, inArray, isNull, ne, or, type SQL, sql } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import { z } from 'zod'
 import type {
   CreateProfileOutcome,
@@ -21,6 +22,7 @@ import { legacyProfileReadPredicate } from './legacy-profile-read'
 import { ownedProfilePredicate, requireProfileOwner } from './owned-profile'
 import { persistProfileDetails, profileFromRow, voiceInputEventRow } from './profile-details-state'
 import {
+  familyAccounts,
   institutionLinks,
   profileAdmissions,
   profileGuardians,
@@ -58,6 +60,32 @@ export class DrizzleProfileRepository implements ProfileRepository {
       )
       .limit(1)
     return Boolean(row)
+  }
+
+  async listFamilySiblings(profileId: string): Promise<{ id: string; name: string }[]> {
+    const own = alias(profiles, 'own_profile')
+    const rows = await this.db
+      .select({ id: profiles.id, nickname: profiles.publicNickname })
+      .from(own)
+      .innerJoin(
+        familyAccounts,
+        and(eq(familyAccounts.id, own.familyId), eq(familyAccounts.state, 'active')),
+      )
+      .innerJoin(profiles, and(eq(profiles.familyId, own.familyId), ne(profiles.id, own.id)))
+      .where(
+        and(
+          eq(own.id, profileId),
+          eq(own.custodyKind, 'family_account'),
+          eq(own.status, 'active'),
+          eq(own.admissionState, 'ready'),
+          eq(profiles.custodyKind, 'family_account'),
+          eq(profiles.status, 'active'),
+          eq(profiles.admissionState, 'ready'),
+        ),
+      )
+      .orderBy(asc(profiles.sortOrder), asc(profiles.id))
+    // O mesmo nome da sessão de perfil antiga (`displayName`): o apelido público, nunca o nome.
+    return rows.map((row) => ({ id: row.id, name: row.nickname ?? 'Criador(a)' }))
   }
 
   async listForParent(accountUserId: string): Promise<ProfileAggregate[]> {

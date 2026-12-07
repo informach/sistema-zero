@@ -207,3 +207,51 @@ export const WORLD_3D_PRESENTATION_MAX_OBJECTS = MULTIPLAYER_PRESENTATION_MAX_OB
 
 /** Amostras por lado do terreno exportado (o teto do heightfield do kernel). */
 export const WORLD_3D_MAP_SAMPLES = 65
+
+/**
+ * Vínculo nativo do Multiplayer (Etapa 3.4, decisão de 06/12/2026: o personagem que a criança cria
+ * vira o jogador). Só a variante Multiplayer do runtime (`multiplayerRuntime.ts`) tem a porta.
+ *
+ * A pose confirmada é a dos PÉS do personagem (a origem dele): x, y e z em metros e o quaternion
+ * `[x, y, z, w]` do kernel. O personagem fica em pé: do giro só vale a volta em torno de y.
+ */
+export interface World3dConfirmedPose {
+  readonly x: number
+  readonly y: number
+  readonly z: number
+  readonly qx: number
+  readonly qy: number
+  readonly qz: number
+  readonly qw: number
+}
+
+/**
+ * O personagem a pé desta execução: o valor que "Criar o personagem a pé" (`person`) devolve na
+ * variante Multiplayer. Opaco; só a porta prova a identidade.
+ */
+export type World3dPersonToken = object
+
+export interface World3dNativeEntityBinding {
+  apply(pose: World3dConfirmedPose): void
+  /** Solta o personagem: ele volta a ficar com a partida compartilhada (suspenso, sem aparecer). */
+  release(): void
+  /** O mesmo que soltar: a entidade saiu ou mudou de dono. */
+  retire(): void
+}
+
+export interface World3dNativePresentation {
+  /** Uma fase privada por quadro, no começo dele, antes dos passos e do "A cada quadro". */
+  present(prepare: () => void, onError: (error: unknown) => void): () => void
+  /** Liga o personagem a pé criado nesta execução. */
+  bind(person: World3dPersonToken, onClosed?: () => void): World3dNativeEntityBinding
+  /** A câmera do mundo acompanha o personagem vinculado; a função devolvida solta. */
+  follow(binding: World3dNativeEntityBinding): () => void
+  /** Encerra os vínculos desta execução (o personagem de antes não liga mais). */
+  reset(): void
+  dispose(): void
+}
+
+/** Instalado pelo bootstrap oficial antes do motor; o motor entrega a porta no fim do módulo. */
+export interface World3dNativeHostBootstrap {
+  registerWorld3D(presentation: World3dNativePresentation): void
+}

@@ -1,6 +1,6 @@
 /**
- * Composição oficial da execução de um motor 3D com vínculo nativo (Etapa 3: Jogo 3D e Jogo 3D
- * Avançado). Só `api` é instalada no documento da criança; o resto é do dono da execução (o
+ * Composição oficial da execução de um motor 3D com vínculo nativo (Etapa 3: Jogo 3D, Jogo 3D
+ * Avançado e Mundo 3D). Só `api` é instalada no documento da criança; o resto é do dono da execução (o
  * bootstrap oficial). Mesmo desenho do Jogo 2D Avançado (`game2dAdvancedAuthoringSession.ts`):
  * cada motor entra com a sua ponte de réplicas, o seu adaptador e a pose do objeto vinculado.
  */
@@ -18,7 +18,7 @@ import {
 import { captureBridgeContext, observeBridgePromise } from '@sistemazero/multiplayer-client/bridge'
 import type { Game3dConfirmedPose } from '../../game-3d/runtimeContract'
 import { type AuthorizedEntityView, PresentationError } from '../adapter-runtime-contract'
-import { game3dReplicaShapes, rotateVector } from './game3dPresentation'
+import { type Game3dReplicaShape, game3dReplicaShapes, rotateVector } from './game3dPresentation'
 import {
   createNativeAuthoringPresentation,
   type NativeAuthoringBase,
@@ -42,6 +42,17 @@ export interface NativeReplicaEngine<E extends EngineId> {
   /** A ponte de réplicas do motor, com as regras validadas. */
   createBase(rules: RulesArtifact): NativeAuthoringBase<E>
   createAdapter(runtime: NativeAuthoringBase<E>): PreparedReplicaAdapter
+  /**
+   * As formas das definições, na ordem do `kind` (padrão: as do Jogo 3D, de todas as definições).
+   * O Mundo 3D só dá forma às definições das regras: as do mapa publicado vêm depois e não viram
+   * personagem.
+   */
+  shapes?(rules: RulesArtifact): readonly Game3dReplicaShape[]
+  /**
+   * O ponto da forma que vai ao lugar do objeto da criança (padrão: o centro da forma, o centro do
+   * objeto). No Mundo 3D, o personagem tem a origem nos pés: o fundo da forma, no centro dela.
+   */
+  anchor?(shape: Game3dReplicaShape): readonly [number, number, number]
 }
 
 const applyCaptured = Reflect.apply
@@ -123,7 +134,8 @@ function composeSession<
     throw new AuthoringStateError('Confira as regras da partida.')
   const rules = checked.value
   const context = captureBridgeContext(options.context)
-  const shapes = game3dReplicaShapes(rules)
+  const shapes = engine.shapes ? engine.shapes(rules) : game3dReplicaShapes(rules)
+  const anchor = engine.anchor ?? ((shape: Game3dReplicaShape) => shape.center)
   const present = options.native.present.bind(options.native)
   let prepareFrame = () => {}
   let closePresentation = () => {}
@@ -141,10 +153,13 @@ function composeSession<
           const shape = typeof kind === 'number' ? shapes[kind] : undefined
           if (!shape)
             throw new PresentationError('STALE_HANDLE', 'O objeto não tem uma forma aprovada.')
-          return game3dNativePose(view, shape.center)
+          return game3dNativePose(view, anchor(shape))
         },
-        // Os dois motores 3D soltam os vínculos no começo do recomeço (gancho da porta) e só
-        // avisam `restart` depois de o programa da criança rodar de novo.
+        // O Jogo 3D e o 3D Avançado soltam os vínculos no começo do recomeço (gancho da porta) e
+        // só avisam `restart` depois de o programa da criança rodar de novo. No Mundo 3D o
+        // programa não roda de novo (o recomeço é o leve, que a ponte não avisa) e o personagem é
+        // o mesmo: o `restart` da partida só refaz as réplicas, e o vínculo volta pela
+        // reconciliação, em vez de ser retirado.
         restartEndsNativeBindings: true,
       })
     } catch (error) {
