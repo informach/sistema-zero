@@ -16,7 +16,10 @@ import { canonicalJson, PINTA_INVENTORY_READER_VERSION } from '@sistemazero/core
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { NumberedCreationProofSchema } from '@sistemazero/core/creations/numbered-intent'
-import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import {
+  AccountSessionLearningStorageContextSchema,
+  type LearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { CanonicalLessonCreationAccess } from '../../src/application/creations/canonical-lesson-creation-access'
 import { CanonicalLessonCreationsService } from '../../src/application/creations/canonical-lesson-creations.service'
@@ -44,12 +47,16 @@ import {
   subjectCreationReadSelection,
 } from '../../src/infrastructure/persistence/drizzle/creation-source-gate'
 import { DrizzleCreationSubjectAnchoringStore } from '../../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
-import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
+import {
+  DrizzleCreationsRepository,
+  readCreationRecord,
+} from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-creations.repository'
 import { DrizzleLearningLessonCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-lesson-creations.repository'
 import { DrizzleLearningPintaCausalRepository } from '../../src/infrastructure/persistence/drizzle/learning-pinta-causal.repository'
+import { assertLearningSubmissionSource } from '../../src/infrastructure/persistence/drizzle/learning-submission-source'
 import { entitlements } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolOriginAdmissionReader } from '../../src/infrastructure/persistence/drizzle/school-origin-admission.reader'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
@@ -514,6 +521,82 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ).kind,
         // Lote V6 (decisão): o perfil da escola lê os rascunhos canônicos dele em qualquer modo.
       ).toBe('canonical')
+      // Lote V6: a galeria e a entrega do desenho da aula leem o canônico (a mesma régua dos
+      // leitores): a mesma linha da importação, com o endereço canônico, e a parte no mesmo prefixo
+      // (o objeto que a cópia da galeria lê existe no armazenamento canônico).
+      const canonicalMolda = await readCreationRecord(
+        db(),
+        ids.kid,
+        'molda',
+        'k-molda',
+        'kids',
+        await subjectCreationReadSelection(db(), kidIdentity),
+      )
+      expect(canonicalMolda?.id).toBe(kidMoldaId)
+      expect(canonicalMolda?.revision).toBe(2)
+      expect(canonicalMolda?.storageRef).toBe(canonicalCreationObjectKey(kidIdentity, kidMoldaRef))
+      expect(
+        storage.objects.has(
+          canonicalCreationObjectKey(kidIdentity, kidKey(`molda/k-molda/parts/${part(2)}.1.gz`)),
+        ),
+      ).toBe(true)
+      // O gêmeo canônico de `assertLearningSubmissionSource`: a galeria do Estúdio da criança
+      // confere a linha canônica importada (a mesma revisão passa; outra recusa), sob a trava.
+      const gallerySubmission = (revision: number) =>
+        ({
+          id: randomUUID(),
+          lessonId: ids.lesson,
+          blockId: ids.block,
+          kind: 'studio',
+          revision: 'a'.repeat(32),
+          message: null,
+          messageSpoken: false,
+          contentFingerprint: null,
+          project: {
+            kind: 'gallery-delivery',
+            version: 1,
+            requestId: randomUUID(),
+            tool: 'studio',
+            items: [
+              {
+                itemId: 'k-jogo',
+                name: 'Jogo',
+                kind: 'classic',
+                revision,
+                storageKey: `creations/${ids.kid}/lesson-submissions/x/project.gz`,
+                parts: [],
+              },
+            ],
+          },
+        }) as unknown as Parameters<typeof assertLearningSubmissionSource>[2]
+      const familyContext = AccountSessionLearningStorageContextSchema.parse({
+        kind: 'learner_profile',
+        scope: {
+          state: 'resolved',
+          actor: { userId: ids.parent, profileId: ids.kid, sessionId: randomUUID() },
+          verifiedActor: {
+            kind: 'learner',
+            actorId: ids.parent,
+            sessionId: randomUUID(),
+            effectiveProfileId: ids.kid,
+            familyId: randomUUID(),
+            supportCaseId: null,
+            authorizationVersion: 1,
+          },
+          identity: kidIdentity,
+          authorizationVersion: 1,
+          checkedAt: new Date().toISOString(),
+          validUntil: new Date(Date.now() + 1500).toISOString(),
+        },
+      })
+      const submitted = (revision: number) =>
+        failure(
+          db().transaction((tx) =>
+            assertLearningSubmissionSource(tx, familyContext, gallerySubmission(revision)),
+          ),
+        )
+      expect(await submitted(1)).toBeNull()
+      expect(await submitted(2)).toBeInstanceOf(LearningConflictError)
       // As leituras da paleta e da cabeça do Estúdio selado chegam ao repositório (o comando estrito).
       expect(await failure(t.free.paletteHead(kid.actor, { catalogAudience: 'kids' }))).toBeNull()
       expect(

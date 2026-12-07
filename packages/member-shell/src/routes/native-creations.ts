@@ -246,6 +246,12 @@ export function createNativeCreationRoutes(deps: {
         if (cause.details?.reason === 'ticket-invalid')
           return error(409, 'STUDIO_SEALED_TICKET_INVALID')
       }
+      // O motivo causal vai como no V1 (`message`): o seletor da galeria lê `protocol-required`.
+      if (cause.code === 'PINTA_CAUSAL_CONFLICT')
+        return NextResponse.json(
+          { error: { code: cause.code, message: cause.details?.reason ?? 'conflict' } },
+          { status: 409, headers: NO_STORE },
+        )
       const { retryAfter, studioHead: _head, reason: _reason, ...details } = cause.details ?? {}
       return error(
         cause.status,

@@ -169,6 +169,9 @@ const knownErrors: Readonly<Record<string, number>> = {
   CREATION_REOPEN_REQUIRED: 409,
   CREATION_SOURCE_MIGRATING: 503,
   LEARNER_PROFILE_REMOVED: 410,
+  // Virada, lote V6: a lista canônica do Pinta num perfil causal (`protocol-required`): o seletor
+  // da galeria passa à leitura causal, como no V1.
+  PINTA_CAUSAL_CONFLICT: 409,
 }
 function remoteError(response: GatewayResponse): never {
   const parsed = errorBody.safeParse(response.body)

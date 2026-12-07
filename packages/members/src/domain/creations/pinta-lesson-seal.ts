@@ -1,3 +1,4 @@
+import { creationStorageKey } from '@sistemazero/core/creations'
 import {
   PintaLessonDraftSealProofSchema,
   pintaLessonDraftSealedKey,
@@ -77,4 +78,28 @@ export function authorizePintaLessonSeal(
   if (!row.pending || row.pending.revision !== input.revision) return { ok: false }
   if (!matches(row.pending)) return mismatch
   return { ok: true, storageRef }
+}
+
+/**
+ * O endereço do desenho completo do bloco: o selado do V1 de sempre ou, lote V6 (a fonte em
+ * `canonical`), o objeto canônico da aula do sujeito (`subject-lesson-creations/v1/...`), que termina
+ * no endereço V1 do desenho (o importado pela V4 mantém o selado; o novo, o numerado).
+ */
+export function pintaLessonSourceKey(
+  storageRef: string,
+  userId: string,
+  blockId: string,
+  revision: number,
+  audience: 'kids' | 'adult',
+): boolean {
+  const sealed = pintaLessonDraftSealedKey(userId, blockId, revision, audience)
+  if (storageRef === sealed) return true
+  const kind = audience === 'adult' ? 'adult_account' : 'learner_profile'
+  return (
+    storageRef.startsWith(`subject-lesson-creations/v1/${kind}/`) &&
+    (storageRef.endsWith(`/${sealed}`) ||
+      storageRef.endsWith(
+        `/${creationStorageKey(userId, 'lesson-pinta', blockId, revision, audience)}`,
+      ))
+  )
 }

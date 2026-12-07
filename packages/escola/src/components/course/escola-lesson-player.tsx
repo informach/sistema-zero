@@ -174,6 +174,10 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       lessonDrafts,
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(draftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(draftSource) }),
       // O Escola não tem Recados nem o "Como fazer": sem o pedido de ajuda e com os links em texto.
       helpRequests: false,
       helpLinks: false,
@@ -193,6 +197,7 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       lessonDrafts,
+      draftSource,
       refreshLesson,
     ],
   )

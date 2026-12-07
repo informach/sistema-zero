@@ -10,6 +10,7 @@ import type {
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
 import { createContext, type ReactNode, useContext } from 'react'
+import type { CreationSource } from '../lib/canonical-creations-cloud'
 import type { LessonDraftCloud } from '../lib/lesson-draft-cloud'
 import type { LiveLessonWorkspace } from '../lib/live/lesson-slot'
 import type { DialoguePose } from '../lib/types'
@@ -29,6 +30,12 @@ export type LessonVideoControls = {
  * blocos exibem a prévia sem watermark ou persistência de posição.
  */
 export interface LessonPlayerContextValue {
+  /**
+   * Virada, lote V6: onde as criações do sujeito moram, pela leitura da aula
+   * (`lessonDraftSource`). `canonical`: o seletor da galeria lista do armazenamento canônico.
+   * Ausente = o de sempre (V1).
+   */
+  creationSource?: CreationSource
   /** Personagem dos diálogos e instruções, fornecido pela comunidade que apresenta a aula. */
   dialogueMascot?: (pose: DialoguePose) => ReactNode
   /**

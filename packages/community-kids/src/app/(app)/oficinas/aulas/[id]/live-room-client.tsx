@@ -183,6 +183,10 @@ function KidsLiveLessonPlayer({
       // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
       // (revisão do C3b) e a galeria segue fechada; antes da admissão, o editor não abre.
       ...schoolOriginLessonPlayer(draftSource),
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(draftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(draftSource) }),
       // ⭐ O bloco Estúdio é o projeto AO VIVO (com a ajuda da professora) e publica no Mural.
       liveWorkspace: slot.liveWorkspace ? { ...slot.liveWorkspace, publishToMural: true } : null,
       // A dúvida da criança vai à equipe do encontro (o servidor confere a vaga atual).

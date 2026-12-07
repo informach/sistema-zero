@@ -258,6 +258,10 @@ function ResumedLessonPlayer({
       // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
       // (revisão do C3b) e a galeria segue fechada; antes da admissão, o editor não abre.
       ...schoolOriginLessonPlayer(draftSource),
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(draftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(draftSource) }),
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
       // O Zappy do aviso "Primeiro, assista ao vídeo" (curso com a opção ligada). Mudo: é um
       // estado que fica na tela, não um acontecimento.

@@ -242,6 +242,10 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       lessonDrafts,
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(lesson.lessonDraftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(lesson.lessonDraftSource) }),
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
@@ -251,6 +255,7 @@ function ResumedLessonPlayer({
     }),
     [
       lesson.id,
+      lesson.lessonDraftSource,
       lesson.positionSeconds,
       learning.progress,
       learning.onProgress,
