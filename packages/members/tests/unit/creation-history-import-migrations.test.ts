@@ -1,0 +1,154 @@
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { getTableConfig } from 'drizzle-orm/pg-core'
+import { CREATION_HISTORY_IMPORT_TABLES } from '../../src/domain/creations/creation-history-import'
+import {
+  creationHistoryImportRows,
+  creationHistoryPrecopies,
+  creationSourceUnfreezes,
+} from '../../src/infrastructure/persistence/drizzle/creation-history-import.schema'
+import { creationSourceImportObjects } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.schema'
+import {
+  creationInventoryFloors,
+  creations,
+  learningCreationInventoryFloors,
+  learningCreations,
+  learningPintaCausalObjects,
+  learningPintaCausalUnits,
+  learningStudioSealedHeads,
+  learningStudioSealedObjects,
+  pintaCausalObjects,
+  pintaCausalUnits,
+  schema,
+  studioSealedHeads,
+  studioSealedObjects,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+
+const folder = path.join(import.meta.dir, '../../src/infrastructure/persistence/drizzle/migrations')
+const migration = (tag: string) => readFileSync(path.join(folder, `${tag}.sql`), 'utf8')
+const statements = (tag: string) =>
+  migration(tag)
+    .split('--> statement-breakpoint')
+    .map((part) => part.trim())
+    .filter(Boolean)
+
+describe('virada, lote V4: migrations da importação (0296 a 0298)', () => {
+  test('0296 só acrescenta colunas com padrão e os livros novos, sem constraint de proveniência', () => {
+    const sql = migration('0296_creation_history_import')
+    for (const table of CREATION_HISTORY_IMPORT_TABLES) {
+      expect(sql).toContain(
+        `ALTER TABLE "members"."${table}" ADD COLUMN "provenance" text DEFAULT 'native_intent' NOT NULL;`,
+      )
+      expect(sql).toContain(
+        `ALTER TABLE "members"."${table}" ADD COLUMN "import_admission_id" uuid;`,
+      )
+    }
+    expect(sql).not.toContain('_provenance_ck')
+    expect(sql).toContain('CREATE TABLE "members"."creation_history_precopies"')
+    expect(sql).toContain('CREATE TABLE "members"."creation_history_import_rows"')
+    expect(sql).toContain('CREATE TABLE "members"."creation_source_unfreezes"')
+    expect(sql).toContain('DROP CONSTRAINT "creation_import_objects_target_uq"')
+    expect(sql).toContain('UNIQUE("cut_id","target_storage_key")')
+  })
+
+  test('0297 cria as doze constraints NOT VALID e abre só as duas ações da importação', () => {
+    const parts = statements('0297_creation_history_import_guards')
+    for (const table of CREATION_HISTORY_IMPORT_TABLES)
+      for (const name of [`${table}_provenance_ck`, `${table}_import_admission_fk`]) {
+        const statement = parts.find((part) => part.includes(`"${name}"`))
+        expect(statement?.endsWith('NOT VALID;')).toBe(true)
+      }
+    const guard = parts.find((part) =>
+      part.includes('FUNCTION members.guard_creation_cut_operation_row'),
+    )
+    expect(guard).toContain("'import_admission','import_commit'")
+    expect(guard).not.toContain("'activate'")
+    const receipt = parts.find((part) =>
+      part.includes('FUNCTION members.check_creation_cut_receipt'),
+    )
+    expect(receipt).toContain(
+      "accepted.kind IN ('import_admission','import_commit') AND p_before->>'state'='captured' AND p_after->>'state'='captured'",
+    )
+    // Nenhum gatilho novo nas tabelas canônicas vivas.
+    for (const table of CREATION_HISTORY_IMPORT_TABLES)
+      expect(
+        parts.some((part) => part.includes(`TRIGGER`) && part.includes(` ON members.${table}`)),
+      ).toBe(false)
+    for (const ledger of [
+      'creation_source_import_objects',
+      'creation_history_precopies',
+      'creation_history_import_rows',
+      'creation_source_unfreezes',
+    ])
+      expect(
+        parts.some(
+          (part) =>
+            part.includes('_append_only BEFORE') &&
+            part.includes(`ON members.${ledger}`) &&
+            part.includes('guard_creation_history_ledger_statement'),
+        ),
+      ).toBe(true)
+  })
+
+  test('0298 valida exatamente as doze constraints, num arquivo próprio', () => {
+    const parts = statements('0298_creation_history_import_provenance_validate')
+    expect(parts).toHaveLength(12)
+    for (const table of CREATION_HISTORY_IMPORT_TABLES) {
+      expect(
+        parts.some((part) =>
+          part.endsWith(
+            `ALTER TABLE "members"."${table}" VALIDATE CONSTRAINT "${table}_provenance_ck";`,
+          ),
+        ),
+      ).toBe(true)
+      expect(
+        parts.some((part) =>
+          part.endsWith(
+            `ALTER TABLE "members"."${table}" VALIDATE CONSTRAINT "${table}_import_admission_fk";`,
+          ),
+        ),
+      ).toBe(true)
+    }
+  })
+
+  test('a proveniência existe só nas seis tabelas canônicas espelho, com o padrão nativo', () => {
+    const canonical = [
+      learningCreations,
+      learningCreationInventoryFloors,
+      learningStudioSealedHeads,
+      learningStudioSealedObjects,
+      learningPintaCausalUnits,
+      learningPintaCausalObjects,
+    ]
+    expect(canonical.map((table) => getTableConfig(table).name)).toEqual([
+      ...CREATION_HISTORY_IMPORT_TABLES,
+    ])
+    for (const table of canonical) {
+      const columns = getTableConfig(table).columns
+      const provenance = columns.find((column) => column.name === 'provenance')
+      expect(provenance?.notNull).toBe(true)
+      expect(provenance?.default).toBe('native_intent')
+      expect(columns.find((column) => column.name === 'import_admission_id')?.notNull).toBe(false)
+    }
+    for (const table of [
+      creations,
+      creationInventoryFloors,
+      studioSealedHeads,
+      studioSealedObjects,
+      pintaCausalUnits,
+      pintaCausalObjects,
+    ])
+      expect(getTableConfig(table).columns.some((column) => column.name === 'provenance')).toBe(
+        false,
+      )
+    expect(schema.creationHistoryPrecopies).toBe(creationHistoryPrecopies)
+    expect(schema.creationHistoryImportRows).toBe(creationHistoryImportRows)
+    expect(schema.creationSourceUnfreezes).toBe(creationSourceUnfreezes)
+    expect(
+      getTableConfig(creationSourceImportObjects).uniqueConstraints.map((unique) =>
+        unique.columns.map((column) => column.name),
+      ),
+    ).toEqual([['cut_id', 'target_storage_key']])
+  })
+})
