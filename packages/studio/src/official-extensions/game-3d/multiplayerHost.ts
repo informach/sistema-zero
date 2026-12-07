@@ -252,6 +252,10 @@ export const gameThreeDMultiplayerHostRuntime = `  (function () {
         state.warned = false;
         if (state.hidden) { state.hidden = false; setVisible(object, true); }
         add(binding); count++;
+        // A pose confirmada chega pela fase do quadro: sem um bloco "a cada quadro" na cena, liga o
+        // laço dela como as regras fazem (um quadro vazio), senão o objeto e a câmera parariam.
+        var looping = dataOf(state.origin.world, '_animationLoopInstalled');
+        if (!looping || looping.value !== true) animate(state.origin.world, function () {});
         return binding;
       },
       follow: function (binding) {

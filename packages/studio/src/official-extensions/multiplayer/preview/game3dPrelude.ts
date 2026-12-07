@@ -2,6 +2,7 @@
 import type { JavaScriptClassicResources } from '../../../runtime/javascript/classicDocument'
 import { gameThreeDMultiplayerRuntimeFor } from '../../game-3d/multiplayerRuntime'
 import { type MultiplayerPreviewEngine, prepareEngineMultiplayerResources } from './enginePrelude'
+import { MULTIPLAYER_PREVIEW_LOADING } from './enginePreludes'
 import type { Game3dMultiplayerPreludeData } from './game3dBootstrap'
 import bundle from './game3dBootstrap.generated.json'
 
@@ -13,7 +14,7 @@ export const GAME_3D_PREVIEW_ENGINE: MultiplayerPreviewEngine = Object.freeze({
   // O documento da partida ainda não leva o módulo das cenas do Molda.
   sceneRefusal:
     'Este projeto usa um cenário do Molda, que ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.',
-  loading: 'module',
+  loading: MULTIPLAYER_PREVIEW_LOADING['game-3d'],
   bootstrapSource: bundle.source,
 })
 

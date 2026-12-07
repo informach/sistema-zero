@@ -8,6 +8,7 @@ import {
   PINTA_SCENE_REFUSAL,
   prepareEngineMultiplayerResources,
 } from './enginePrelude'
+import { MULTIPLAYER_PREVIEW_LOADING } from './enginePreludes'
 import type { Game2dMultiplayerPreludeData } from './game2dBootstrap'
 import bundle from './game2dBootstrap.generated.json'
 
@@ -17,7 +18,7 @@ export const GAME_2D_PREVIEW_ENGINE: MultiplayerPreviewEngine = Object.freeze({
   dimension: '2d',
   multiplayerRuntimeFor: exactMultiplayerRuntime(gameTwoDRuntime, gameTwoDMultiplayerRuntime),
   sceneRefusal: PINTA_SCENE_REFUSAL,
-  loading: 'classic',
+  loading: MULTIPLAYER_PREVIEW_LOADING['game-2d'],
   bootstrapSource: bundle.source,
 })
 

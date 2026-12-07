@@ -58,3 +58,11 @@ describe('Jogo 3D · pose do objeto vinculado', () => {
     expect(errors).toHaveLength(0)
   })
 })
+
+describe('Jogo 3D · pose com o arredondamento do kernel', () => {
+  test('um quaternion um pouco fora da unidade não desloca o centro', () => {
+    const scaled = game3dNativePose(view([0, 0, 0], [0, 0, 0, 1.02]), [0, 0.5, 0])
+    expect(scaled.y).toBeCloseTo(0.5, 12)
+    expect(scaled.qw).toBeCloseTo(1, 12)
+  })
+})

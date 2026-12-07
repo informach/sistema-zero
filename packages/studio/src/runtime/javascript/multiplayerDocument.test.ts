@@ -141,8 +141,13 @@ test('saved document compilation preserves image metadata and owns the real work
 }, 20000)
 
 /** Etapa 3: a linha do motor sai da tabela da prévia; o resto da receita é o mesmo. */
-async function buildFor(engine: 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced') {
-  const project = await prepareEditableStudioProject(familyProject('cooperative', engine))
+async function buildFor(
+  engine: 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced',
+  page?: string,
+) {
+  const source = familyProject('cooperative', engine)
+  if (page !== undefined) source.files['index.html'] = page
+  const project = await prepareEditableStudioProject(source)
   if (!project || project.programmingLanguage === 'python')
     throw new Error('The saved project fixture is invalid')
   const owner = new AbortController(),
@@ -261,6 +266,21 @@ test('the 3D Game document installs the bootstrap first and loads the native-por
     .filter((source) => source.includes('window.SZGame3D'))
   expect(modules).toHaveLength(1)
   expect(modules[0]?.includes('_multiplayerObjectCreated')).toBe(true)
+}, 20000)
+
+test('a module engine refuses a page that runs code before the engine delivers its port', async () => {
+  for (const page of [
+    '<script>window.__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP</script>',
+    '<img src="x" onerror="void 0">',
+  ]) {
+    const { result, prepared } = await buildFor('game-3d', page).then(
+      (built) => ({ result: built.result as unknown, prepared: built.prepared }),
+      (error: unknown) => ({ result: error, prepared: 0 }),
+    )
+    expect(result).toBeInstanceOf(Error)
+    expect((result as Error).message).toContain('tem código na página')
+    expect(prepared).toBe(0)
+  }
 }, 20000)
 
 test('an engine without a native port is refused before any room is prepared', async () => {

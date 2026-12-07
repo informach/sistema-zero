@@ -123,8 +123,10 @@ async function bundleEngine(engine: (typeof ENGINES)[number], entry: string): Pr
   const localeUser = inputs.find(
     (path) =>
       !/node_modules[/\\]/.test(path) &&
-      /\.ts$/.test(path) &&
-      /\blocales\b|\bz\.config\(/.test(readFileSync(resolvePath(root, path), 'utf8')),
+      /\.(?:[cm]?[jt]s|[jt]sx)$/.test(path) &&
+      /\.locales\b|\bconfig\s*\(\s*z\.|\bz\.config\s*\(|zod\/(?:v4\/)?locales/.test(
+        readFileSync(resolvePath(root, path), 'utf8'),
+      ),
   )
   if (localeUser)
     throw new Error(`O bootstrap leva só a língua padrão do zod; ${localeUser} usa outra.`)

@@ -495,6 +495,17 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     window.key('KeyD', 'keydown')
     expect(inputs.at(-1)!.values).toEqual([0, 0, 0])
     window.api.resume()
+    // E o contrário: a retomada do runtime não desfaz uma parada que veio da partida.
+    bridge.stop()
+    window.api.pause()
+    window.api.resume()
+    const count = inputs.length
+    window.key('KeyA', 'keydown')
+    expect(inputs).toHaveLength(count)
+    bridge.resume()
+    window.key('KeyA', 'keyup')
+    window.key('KeyA', 'keydown')
+    expect(inputs.length).toBeGreaterThan(count)
     // Recomeçar é o recomeço do próprio runtime: a ponte avisa `restart` pela cena nova.
     bridge.restart()
     await settle()

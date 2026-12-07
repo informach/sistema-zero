@@ -8,6 +8,7 @@ import {
   PINTA_SCENE_REFUSAL,
   prepareEngineMultiplayerResources,
 } from './enginePrelude'
+import { MULTIPLAYER_PREVIEW_LOADING } from './enginePreludes'
 import type { GameKitMultiplayerPreludeData } from './gameKitBootstrap'
 import bundle from './gameKitBootstrap.generated.json'
 
@@ -17,7 +18,7 @@ export const GAME_2D_ADVANCED_PREVIEW_ENGINE: MultiplayerPreviewEngine = Object.
   dimension: '2d',
   multiplayerRuntimeFor: exactMultiplayerRuntime(gameKitRuntime, gameKitMultiplayerRuntime),
   sceneRefusal: PINTA_SCENE_REFUSAL,
-  loading: 'classic',
+  loading: MULTIPLAYER_PREVIEW_LOADING['game-2d-advanced'],
   bootstrapSource: bundle.source,
 })
 

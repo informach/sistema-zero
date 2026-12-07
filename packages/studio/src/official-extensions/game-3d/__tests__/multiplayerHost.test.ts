@@ -320,3 +320,25 @@ describe('Jogo 3D · vínculo nativo', () => {
     api.disposeAll()
   })
 })
+
+describe('Jogo 3D · vínculo sem bloco "a cada quadro"', () => {
+  test('ligar o objeto liga o laço da cena, e a fase da partida roda nele', () => {
+    const engine = boot()
+    if (!engine.port) throw new Error('A porta não foi entregue.')
+    const world = engine.api.createScene('tela')
+    const box = engine.api.createBox(world)
+    if (!box) throw new Error('Objeto ausente.')
+    expect(world.renderer.loop).toBeNull()
+    let frames = 0
+    engine.port.present(
+      () => frames++,
+      () => {},
+    )
+    engine.port.bind(box)
+    expect(world.renderer.loop).not.toBeNull()
+    engine.frame()
+    engine.frame()
+    expect(frames).toBe(2)
+    engine.api.disposeAll()
+  })
+})

@@ -24,6 +24,24 @@ const LOADERS: Readonly<
   'game-3d': async () => (await import('./game3dPrelude')).prepareGame3dMultiplayerResources,
 })
 
+/**
+ * Como cada motor carrega (ver `MultiplayerPreviewEngine.loading`). Fonte única: a linha de cada
+ * motor lê daqui.
+ */
+export const MULTIPLAYER_PREVIEW_LOADING: Readonly<
+  Record<MultiplayerPreviewEngineId, 'classic' | 'module'>
+> = Object.freeze({ 'game-2d': 'classic', 'game-2d-advanced': 'classic', 'game-3d': 'module' })
+
+/**
+ * A página da criança (index.html e os extras em HTML) roda código ao ser lida: um `<script>` ou
+ * um atributo de evento (`onerror`, `onload`…). Num motor em módulo, esse código rodaria entre o
+ * início preparado e a entrega da porta pelo motor, com o registrador da partida ainda aberto e os
+ * intrínsecos do motor ainda não presos; por isso a partida desses motores recusa a página assim.
+ */
+export function pageRunsCodeWhileParsing(html: string): boolean {
+  return /<script\b|\son[a-z]+\s*=/i.test(html)
+}
+
 export function isMultiplayerPreviewEngine(id: unknown): id is MultiplayerPreviewEngineId {
   return typeof id === 'string' && Object.hasOwn(LOADERS, id)
 }

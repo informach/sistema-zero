@@ -43,10 +43,16 @@ export function game3dNativePose(
   view: AuthorizedEntityView,
   center: readonly [number, number, number],
 ): Game3dConfirmedPose {
-  const [qx, qy, qz, qw] = view.rotation
+  const [rx, ry, rz, rw] = view.rotation
   const [x, y, z] = view.position
-  if (![x, y, z, qx, qy, qz, qw].every(Number.isFinite) || !(Math.hypot(qx, qy, qz, qw) > 1e-9))
+  const length = Math.hypot(rx, ry, rz, rw)
+  if (![x, y, z, rx, ry, rz, rw].every(Number.isFinite) || !(length > 1e-9))
     throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
+  // O giro do vetor supõe um quaternion unitário; o arredondamento do kernel pode tirar um pouco.
+  const qx = rx / length,
+    qy = ry / length,
+    qz = rz / length,
+    qw = rw / length
   const offset = rotateVector([qx, qy, qz, qw], center)
   return { x: x + offset[0], y: y + offset[1], z: z + offset[2], qx, qy, qz, qw }
 }

@@ -157,7 +157,10 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   let generation = 1
   let nextLocalId = 1
   let disposed = false
-  let stopped = api.isPaused()
+  /** A pausa do jogo pelo runtime e a parada pela partida: a entrada para com qualquer uma. */
+  let runtimePaused = api.isPaused()
+  let matchStopped = false
+  let stopped = runtimePaused
   let scene: Game3dScene | null = null
   let layer: Game3dPresentationLayer | null = null
   /** O herói que a câmera de quem hospeda acompanha (por cima do modo de câmera do projeto). */
@@ -302,13 +305,16 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     if (disposed) return
     switch (event.type) {
       case 'pause':
+        runtimePaused = true
         if (stopped) return
         releaseAll()
         stopped = true
         emitLifecycle('stop')
         return
       case 'resume':
-        stopped = false
+        // Só a pausa do runtime sai; uma parada pela partida continua valendo.
+        runtimePaused = false
+        stopped = matchStopped
         return
       case 'scene':
         switchTo(event.scene, false)
@@ -587,15 +593,18 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
       api.restart()
     },
     stop() {
-      if (disposed || stopped) return
+      if (disposed || matchStopped) return
+      matchStopped = true
+      if (stopped) return
       releaseAll()
       stopped = true
       emitLifecycle('stop')
     },
     resume() {
       if (disposed) return
-      // Com o jogo pausado pelo anfitrião, a entrada continua parada até o `resume` dele.
-      stopped = api.isPaused()
+      // Com o jogo pausado pelo runtime, a entrada continua parada até o `resume` dele.
+      matchStopped = false
+      stopped = runtimePaused
     },
     clear() {
       alive()
