@@ -64,7 +64,7 @@ test.afterAll(async () => {
 
 const status = (page: Page) => page.locator('[role="status"][data-phase]')
 
-async function openLab(page: Page, mode: 'code' | 'bridge' | 'blocks', errors: string[]) {
+async function openLab(page: Page, mode: 'bridge' | 'blocks', errors: string[]) {
   page.on('pageerror', (error) => errors.push(String(error)))
   const json = (body: string) => ({ status: 200, contentType: 'application/json', body })
   await page.route('**/configuration', (route) => route.fulfill(json(configuration)))
@@ -146,7 +146,7 @@ test('o Turtle abre as quatro telas e a tartaruga da criança vira o jogador', a
 }, info) => {
   test.setTimeout(600_000)
   const errors: string[] = []
-  await openLab(page, 'code', errors)
+  await openLab(page, 'bridge', errors)
   await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(4)
   await allTurtlesOnEveryScreen(page)
 
@@ -221,7 +221,8 @@ test('o Turtle abre as quatro telas e a tartaruga da criança vira o jogador', a
   expect(errors).toEqual([])
 })
 
-for (const mode of ['bridge', 'blocks'] as const)
+// O Python clássico tem Blocos e Ponte; o Código (Pro) ainda é recusado no laboratório.
+for (const mode of ['blocks'] as const)
   test(`o Turtle no modo ${mode} abre as quatro telas e encerra limpo`, async ({ page }) => {
     const errors: string[] = []
     await openLab(page, mode, errors)
@@ -239,7 +240,7 @@ test('recomeços seguidos: cada um volta a jogar com as quatro telas', async ({
   const cycles = browserName === 'webkit' ? 50 : 100
   test.setTimeout(cycles * 30_000)
   const errors: string[] = []
-  await openLab(page, 'code', errors)
+  await openLab(page, 'bridge', errors)
   const started = Date.now()
   for (let cycle = 0; cycle < cycles; cycle++) {
     await page.getByRole('button', { name: 'Recomeçar', exact: true }).click()

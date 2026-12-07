@@ -38,7 +38,7 @@ async function main() {
     json('/distribution'),
     json('/project.json'),
   ])
-  const mode = new URL(location.href).searchParams.get('mode') ?? 'code'
+  const mode = new URL(location.href).searchParams.get('mode') ?? 'bridge'
   const release = StudioRuntimeReleaseSchema.parse(distribution.release)
   const catalog = await createStudioRuntimeCatalog({
     releases: [release],

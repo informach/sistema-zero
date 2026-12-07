@@ -3,7 +3,11 @@ import { type RulesArtifact, validateRules } from '@sistemazero/core/multiplayer
 import { familyRules } from '../../../../tests/multiplayer/fixtures'
 import { readTurtleFramePresentation } from '../../../runtime/python/multiplayer/turtleFramePresentation'
 import { LabProblem } from './labInputs'
-import { labTurtleDescriptor, labTurtlePresentation } from './labPython'
+import {
+  labTurtleDescriptor,
+  labTurtlePresentation,
+  pythonReleaseOpensMultiplayer,
+} from './labPython'
 
 function rules(): RulesArtifact {
   const checked = validateRules(familyRules('cooperative', 'game-2d'))
@@ -41,5 +45,65 @@ describe('laboratório do Multiplayer: Turtle', () => {
     })
     expect(() => labTurtleDescriptor('1.2.0', '')).toThrow(LabProblem)
     expect(() => labTurtleDescriptor('1.2.0', 'A'.repeat(64))).toThrow(LabProblem)
+  })
+
+  test('só a release Python que declara o Multiplayer desta versão abre o Turtle', async () => {
+    const { createStudioRuntimeCatalog, createStudioRuntimeRelease } = await import(
+      '@sistemazero/core/studio/runtime-catalog'
+    )
+    const { MULTIPLAYER_AUTHORING_VERSION } = await import(
+      '@sistemazero/core/multiplayer/compiler-contract'
+    )
+    async function catalogWith(extensions: { id: string; versions: string[] }[]) {
+      const release = await createStudioRuntimeRelease({
+        manifestVersion: 1,
+        profileId: 'python-lab',
+        releaseId: 'r1',
+        programmingLanguage: 'python',
+        kinds: ['classic'],
+        modes: ['blocks', 'bridge'],
+        capabilities: ['edit', 'execute'],
+        extensions,
+        sourceTargets: ['browser'],
+        requiredBrowserFeatures: [],
+        artifacts: [{ path: 'frame.html', sha256: 'a'.repeat(64) }],
+        python: { version: '3.14.2', packages: [], providedModules: [], features: [] },
+      } as never)
+      const catalog = await createStudioRuntimeCatalog({
+        releases: [release],
+        profiles: [
+          {
+            id: 'python-lab',
+            languages: ['python'],
+            kinds: ['classic'],
+            modes: ['blocks', 'bridge'],
+            levels: [],
+            releases: [{ id: 'r1', manifestSha256: release.manifestSha256 }],
+          },
+        ],
+      })
+      return {
+        catalog,
+        runtime: {
+          profileId: 'python-lab',
+          releaseId: 'r1',
+          manifestSha256: release.manifestSha256,
+        },
+      }
+    }
+    const turtle = { id: 'python-turtle', versions: ['1.0.0'] }
+    const ok = await catalogWith([
+      turtle,
+      { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
+    ])
+    expect(pythonReleaseOpensMultiplayer(ok.catalog, ok.runtime)).toBe(true)
+    const none = await catalogWith([turtle])
+    expect(pythonReleaseOpensMultiplayer(none.catalog, none.runtime)).toBe(false)
+    const old = await catalogWith([turtle, { id: 'multiplayer', versions: ['0.0.1'] }])
+    expect(pythonReleaseOpensMultiplayer(old.catalog, old.runtime)).toBe(false)
+    expect(pythonReleaseOpensMultiplayer(null, ok.runtime)).toBe(false)
+    expect(pythonReleaseOpensMultiplayer(ok.catalog, { ...ok.runtime, releaseId: 'r2' })).toBe(
+      false,
+    )
   })
 })

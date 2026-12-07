@@ -11,6 +11,11 @@ import {
   type RulesArtifact,
 } from '@sistemazero/core/multiplayer'
 import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
+import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
+import {
+  type StudioRuntimeCatalog,
+  selectStudioRuntimeRelease,
+} from '@sistemazero/core/studio/runtime-catalog'
 import { PYTHON_TURTLE_PRESENTATION } from '../adapters/pythonTurtlePresentation'
 import type { PythonTurtleAppearance } from '../adapters/pythonTurtleRuntimeBridge'
 import { simulatorControls } from '../simulator/rulesControls'
@@ -35,6 +40,23 @@ export function labTurtleDescriptor(
     engineHash: runtimeManifestSha256,
     protocolVersion: 1,
   }
+}
+
+/**
+ * A release Python do projeto declara o Multiplayer desta versão? Sem isso a execução recusaria a
+ * extensão (`resolveStudioProjectCapabilities`); o laboratório diz antes.
+ */
+export function pythonReleaseOpensMultiplayer(
+  catalog: StudioRuntimeCatalog | null | undefined,
+  runtime: StudioRuntimeSelection | null | undefined,
+): boolean {
+  const release = catalog && runtime ? selectStudioRuntimeRelease(catalog, runtime) : null
+  return Boolean(
+    release?.manifest.extensions.some(
+      (entry) =>
+        entry.id === 'multiplayer' && entry.versions.includes(MULTIPLAYER_AUTHORING_VERSION),
+    ),
+  )
 }
 
 const SIZE = { turtle: 12, marker: 10 } as const
