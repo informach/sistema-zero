@@ -171,7 +171,7 @@ export default async function HomePage() {
   // A saudação das telas-modelo (11/09/2026): o Zappy num ladrilho amarelo, o "Olá" em
   // Baloo e a frase. Com o guia ligado, o "Como funciona?" fica à direita dela.
   const saudacao = (
-    <div className="flex items-center gap-4 md:gap-5">
+    <div className="flex flex-wrap items-center gap-4 md:gap-5">
       <span
         aria-hidden="true"
         className="grid size-16 shrink-0 place-items-center rounded-[1.25rem] bg-(--sz-kids-amarelo) md:size-[4.5rem] md:rounded-[1.375rem]"
@@ -192,12 +192,12 @@ export default async function HomePage() {
         <p className="mt-1.5 font-medium text-[1.0625rem] text-muted-foreground">
           Vamos dar o próximo passo na sua criação?
         </p>
-        {band ? (
-          <div className="mt-2">
-            <BandChip band={band} catalog={bandsCatalog} />
-          </div>
-        ) : null}
       </div>
+      {band ? (
+        <div className="ml-auto self-start">
+          <BandChip band={band} catalog={bandsCatalog} large />
+        </div>
+      ) : null}
     </div>
   )
 
@@ -211,6 +211,7 @@ export default async function HomePage() {
             greetName={greetName ?? null}
             view={tracks}
             gamification={gamification}
+            missions={missionsData}
             continueSlot={
               <>
                 {liveToday ? <LiveTodayCard live={liveToday} /> : null}
@@ -276,39 +277,29 @@ export default async function HomePage() {
         ) : null}
       </KidsBand>
 
-      {/* Trilhas por faixa (U1): Minha semana, Sua trilha agora, o desafio e Minhas trilhas no lugar
-          do cartão da Jornada; o aviso de que os responsáveis acompanham segue embaixo, só numa
-          sessão de criança. */}
-      {tracks || familyNotice ? (
-        <KidsBand tone="menta" innerClassName="flex flex-col gap-6">
-          {tracks ? (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {rankingShown && (leagueData || monthPosition || streak) ? (
-                <MyWeekCard league={leagueData} monthPosition={monthPosition} streak={streak} />
-              ) : null}
-              <CurrentTrackCard view={tracks} catalog={bandsCatalog} />
-              <ChallengeInviteCard view={tracks} />
-            </div>
-          ) : null}
-          {tracks ? <MyTracksList view={tracks} /> : null}
-          {familyNotice ? <FamilyWatchNotice /> : null}
-        </KidsBand>
-      ) : null}
-
-      {/* Tema do mês (game jam, só com posse de Clube+Estúdio) e missões. A faixa
-          só existe quando há o que pôr dentro dela: faixa vazia é uma tarja de cor
-          sem conteúdo, que fica pior do que não ter faixa nenhuma. */}
-      {challengeData || courses.length > 0 ? (
-        <KidsBand tone="ceu">
-          {challengeData ? <ChallengeCard data={challengeData} /> : null}
-          {courses.length > 0 ? (
-            <MissionsPanel initial={missionsData} className={challengeData ? 'mt-8' : undefined} />
-          ) : null}
-        </KidsBand>
-      ) : null}
-
-      {otherCourses.length > 0 ? (
-        <KidsBand tone="lilas">
+      {/* Trilhas por faixa (U1, pranchas do Início): Minha semana, Sua trilha agora e o desafio,
+          Minhas trilhas, as missões, o Tema do mês e o aviso de que os responsáveis acompanham,
+          numa coluna só sobre o fundo claro, como nas pranchas. */}
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-6 pt-0">
+        {tracks && rankingShown && (leagueData || monthPosition || streak) ? (
+          <MyWeekCard
+            league={leagueData}
+            monthPosition={monthPosition}
+            streak={streak}
+            name={greetName ?? null}
+            photoUrl={avatarPhotoUrl}
+          />
+        ) : null}
+        {tracks ? (
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
+            <CurrentTrackCard view={tracks} catalog={bandsCatalog} withReward={rankingShown} />
+            <ChallengeInviteCard view={tracks} />
+          </div>
+        ) : null}
+        {tracks ? <MyTracksList view={tracks} /> : null}
+        {courses.length > 0 ? <MissionsPanel initial={missionsData} /> : null}
+        {challengeData ? <ChallengeCard data={challengeData} /> : null}
+        {otherCourses.length > 0 ? (
           <section aria-labelledby="outros-cursos">
             <KidsSectionHeader id="outros-cursos" title="Outros cursos" />
             {/* Quatro colunas só a partir de 1280px: com o menu de 268px, a 1024 cada cartão
@@ -319,8 +310,9 @@ export default async function HomePage() {
               ))}
             </div>
           </section>
-        </KidsBand>
-      ) : null}
+        ) : null}
+        {familyNotice ? <FamilyWatchNotice /> : null}
+      </KidsBand>
     </>
   )
 }
