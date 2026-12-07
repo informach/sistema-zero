@@ -28,8 +28,8 @@ export const LIVE_TICKET_PRICE_MIN_CENTS = 100
 export const LIVE_TICKET_PRICE_MAX_CENTS = 1_000_000
 export const LIVE_TICKET_CONTINUATION_DAYS = 30
 export const LIVE_TICKET_EXPORT_DAYS = 90
-/** Mudou o texto do ingresso? Suba a versão. */
-export const LIVE_TICKET_TERMS_VERSION = 'oficina-ingresso-2026-12-v1'
+/** Mudou o texto do ingresso? Suba a versão. (v2, 07/12/2026: a frase do mínimo da turma.) */
+export const LIVE_TICKET_TERMS_VERSION = 'oficina-ingresso-2026-12-v2'
 
 export function liveCohortSaleIssue(value: unknown): string | null {
   if (!value || typeof value !== 'object' || Array.isArray(value))
@@ -115,15 +115,41 @@ export function liveTicketTermsText(input: {
   title: string
   occurrences: number
   occurrencePriceCents: number
+  /** A turma vendida com mínimo: a frase da formação, no fuso da turma. */
+  formation?: { minimumPaidSeats: number; decisionAt: string; timeZone: string } | null
 }): string {
   return [
     `Ingresso da oficina ao vivo "${input.title}": ${input.occurrences} encontro(s), ${brl(input.occurrencePriceCents)} cada.`,
     'O ingresso é para uma criança da sua família, escolhida na compra, e dá a vaga dela nos encontros desta turma.',
+    ...(input.formation ? [liveFormationTermsSentence(input.formation)] : []),
     `Inclui o conteúdo e as ferramentas usados na oficina, sem assinatura: salvar, editar, testar e jogar o que começou até ${LIVE_TICKET_CONTINUATION_DAYS} dias depois do último encontro, e consultar e exportar até ${LIVE_TICKET_EXPORT_DAYS} dias.`,
     'A vaga fica reservada por um tempo durante o pagamento. Se o pagamento chegar depois disso e a turma estiver completa, a equipe oferece outra turma ou devolve o valor.',
     'Assinar o pacote Sistema Zero não inclui vagas em oficinas.',
     `Versão ${LIVE_TICKET_TERMS_VERSION}.`,
   ].join('\n')
+}
+
+/**
+ * A frase da turma vendida com mínimo (técnica 08, seção 11): quantas crianças, até quando e a
+ * devolução. A data e a hora saem no fuso da turma.
+ */
+export function liveFormationTermsSentence(input: {
+  minimumPaidSeats: number
+  decisionAt: string
+  timeZone: string
+}): string {
+  const at = new Date(input.decisionAt)
+  const day = new Intl.DateTimeFormat('pt-BR', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: input.timeZone,
+  }).format(at)
+  const hour = new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: input.timeZone,
+  }).format(at)
+  return `A turma acontece com pelo menos ${input.minimumPaidSeats} crianças com o ingresso pago. Se não completar até ${day}, às ${hour}, ela é cancelada e o valor volta inteiro para quem pagou.`
 }
 
 /** Mudou o texto da turma exclusiva? Suba a versão. */

@@ -193,7 +193,7 @@ export function workshopQuoteView(
     totalCents: 17980,
     guaranteeDays: 7,
     terms: {
-      version: 'oficina-ingresso-2026-12-v1',
+      version: 'oficina-ingresso-2026-12-v2',
       sha256: 'b'.repeat(64),
       text: 'Ingresso da oficina ao vivo "Jogos de sábado": 2 encontro(s), R$ 89,90 cada.',
     },

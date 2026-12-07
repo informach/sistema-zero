@@ -92,7 +92,8 @@ describe('formação da turma oficial com mínimo de crianças pagas', () => {
   test('confirma ao juntar o mínimo de pagas; depois do prazo a turma confirmada segue vendendo', async () => {
     const f = await setup(2)
     await f.pay()
-    await f.hold()
+    // A reserva leva o mínimo e o prazo para o texto do ingresso.
+    expect((await f.hold()).formation).toEqual({ minimumPaidSeats: 2, decisionAt: DECISION_AT })
     // Uma paga e uma reserva: a reserva não conta.
     expect(await f.live.reconcileFormations()).toBe(0)
     expect((await f.stored()).cohort.formation).toBeUndefined()

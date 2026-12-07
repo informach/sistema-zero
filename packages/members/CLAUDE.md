@@ -136,8 +136,9 @@
   só o funil) lista as compras pagas das turmas canceladas nos últimos 60 dias (vagas e a turma
   exclusiva paga); o funil devolve (`workshop-cancellation.ts`). Repositório:
   `cohortsForming()` e `cohortsCanceledSince()`.
-- **Fora:** o texto do ingresso (`liveTicketTermsText`) ainda não cita o mínimo (a vitrine cita);
-  a transferência para outra turma, só com escolha expressa, fica com a equipe; o Família ainda
+- **Texto do ingresso:** a reserva (`holdView`) leva `formation` (mínimo e prazo), e o funil põe no
+  texto a frase `liveFormationTermsSentence` (versão `oficina-ingresso-2026-12-v2`).
+- **Fora:** a transferência para outra turma, só com escolha expressa, fica com a equipe; o Família ainda
   não mostra "aguardando a turma formar" na vaga paga; o Admin não mostra o estado da formação.
 - **Testes:** Core `tests/live-workshop-formation.test.ts`; members
   `tests/unit/live-workshop-formation.test.ts`, a vitrine em `tests/unit/live-cohort-offers.test.ts`

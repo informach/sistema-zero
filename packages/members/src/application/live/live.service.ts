@@ -1511,6 +1511,7 @@ export class LiveService {
 
   private holdView(aggregate: LiveCohortAggregate, enrollment: LiveEnrollment) {
     const now = this.clock().getTime()
+    const formation = this.formationOf(aggregate)
     return {
       holdId: enrollment.id,
       cohortId: aggregate.cohort.id,
@@ -1522,6 +1523,15 @@ export class LiveService {
       timeZone: aggregate.cohort.timeZone,
       deliveryMode: aggregate.cohort.deliveryMode ?? 'online_live',
       occurrencePriceCents: aggregate.cohort.sale?.occurrencePriceCents ?? null,
+      // A turma com mínimo: o texto do ingresso cita quantas crianças e o prazo (seção 11).
+      ...(formation
+        ? {
+            formation: {
+              minimumPaidSeats: formation.minimumPaidSeats,
+              decisionAt: formation.decisionAt,
+            },
+          }
+        : {}),
       occurrences: [...aggregate.sessions]
         .sort((a, b) => a.order - b.order)
         .map((session) => ({
