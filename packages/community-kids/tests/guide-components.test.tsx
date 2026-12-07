@@ -1,10 +1,6 @@
 import { describe, expect, it, mock } from 'bun:test'
 import { fireEvent, render, screen } from '@testing-library/react'
-import {
-  GuideBalloon,
-  GuideTargetItem,
-  GuideWelcomeDialog,
-} from '../src/components/kids/parent-guide'
+import { GuideBalloon, GuideWelcomeDialog } from '../src/components/kids/guide-ui'
 import { childWelcomeSteps } from '../src/lib/guide'
 
 /**
@@ -56,25 +52,7 @@ describe('GuideWelcomeDialog — conteúdo infantil integrado ao modal real', ()
   })
 })
 
-describe('alvos do guia dos pais — copy, clique e layout', () => {
-  it('o balão não aumenta a largura-base do tile na grade', () => {
-    const { container } = render(
-      <ul className="flex">
-        <GuideTargetItem>
-          <button type="button">Ana</button>
-          <span>Um balão deliberadamente mais largo que o alvo</span>
-        </GuideTargetItem>
-        <GuideTargetItem>
-          <button type="button">Bia</button>
-        </GuideTargetItem>
-      </ul>,
-    )
-
-    const items = [...container.querySelectorAll('li')]
-    expect(items).toHaveLength(2)
-    expect(items.every((item) => item.className.includes('w-28'))).toBe(true)
-  })
-
+describe('balões do guia — layout', () => {
   it('o balão de alvo estreito fica preso à viewport no mobile', () => {
     render(<GuideBalloon mobileFloating>Instrução responsiva</GuideBalloon>)
     const balloon = screen.getByRole('status')

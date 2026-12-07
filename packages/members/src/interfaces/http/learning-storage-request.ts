@@ -69,19 +69,14 @@ export function createLearningStorageRequest(options: {
         throw new LearningIdentityUnavailableError()
       result = AccountSessionLearningStorageContextSchema.parse({ kind: 'learner_profile', scope })
     } else {
-      // A parent's own native settings belong to the adult account. This never makes them a learner.
+      // The adult's own native settings belong to the account. This never makes them a learner.
       if (
-        (kind !== undefined && kind !== 'parent') ||
+        kind !== undefined ||
         headers['x-auth-account-id'] !== undefined ||
         headers['x-auth-profile-name'] !== undefined ||
         headers['x-auth-profile-public'] !== undefined
       )
         throw new UnauthorizedError('Entre novamente para continuar.')
-      if (
-        kind === 'parent' &&
-        !IdentityUuidSchema.safeParse(headers['x-auth-kids-session-id']).success
-      )
-        throw new UnauthorizedError('Sessão do responsável ausente.')
       result = AccountSessionLearningStorageContextSchema.parse({
         kind: 'adult_account',
         accountId: resolveUserId(headers),

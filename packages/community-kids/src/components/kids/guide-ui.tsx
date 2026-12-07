@@ -8,14 +8,12 @@ import { KidsMascot } from '@/components/kids/mascot'
 import type { GuideWelcomeStep } from '@/lib/guide'
 
 /**
- * Tutorial guiado de primeiro acesso — a APRESENTAÇÃO do guia dos pais.
+ * Tutorial guiado de primeiro acesso — a APRESENTAÇÃO do guia da criança (o guia dos pais saiu
+ * do Kids no corte da área dos pais; o arquivo se chamava `parent-guide.tsx`).
  *
  * Cada balão nasce no mesmo contêiner do alvo; em telas estreitas, os que poderiam
- * transbordar ficam presos à viewport. Assim eles sobrevivem aos early returns do
- * `perfis-client` (ProfileForm/PurchasesView trocam a página inteira) e ignoram o
- * layout-shift dos skeletons do ChildrenDashboard — zero medição de coordenada.
- * O cérebro (que passo mostrar) é puro, em
- * `@/lib/guide.ts`; aqui só se desenha.
+ * transbordar ficam presos à viewport — zero medição de coordenada. O cérebro (que passo
+ * mostrar) é puro, em `@/lib/guide.ts`; aqui só se desenha.
  */
 
 /**
@@ -112,17 +110,11 @@ export function GuideBalloon({
   )
 }
 
-/** Item da grade com largura do ALVO, não do balão que pode transbordar visualmente. */
-export function GuideTargetItem({ children }: { children: React.ReactNode }) {
-  return <li className="flex w-28 shrink-0 flex-col items-center gap-3">{children}</li>
-}
-
 /**
  * Modal de boas-vindas do primeiro acesso (molde do `ClubeCombinados`): Dialog do
  * ui (foco/Esc/trap grátis via useModalA11y) + Zappy + passos ilustrados.
- * GENÉRICO desde a aula 2 (o guia da criança reusa com copy própria); o link
- * "Pular tutorial" só existe com `onSkip` — o guia da criança NÃO tem pular
- * (cada balão dela se dispensa sozinho ou pelo estado). Quem decide QUANDO
+ * O guia da criança NÃO tem "Pular tutorial" (cada balão dela se dispensa sozinho
+ * ou pelo estado). Quem decide QUANDO
  * auto-abrir é o chamador (a visibilidade se resolve em efeito pós-mount, nunca
  * no render — lição de hidratação do focus-mode).
  */
@@ -130,7 +122,6 @@ export function GuideWelcomeDialog({
   open,
   onClose,
   onContinue,
-  onSkip,
   title,
   description,
   steps,
@@ -140,8 +131,6 @@ export function GuideWelcomeDialog({
   onClose: () => void
   /** CTA positivo; separado do X/Esc/backdrop para medir conclusão vs. abandono. */
   onContinue?: () => void
-  /** "Pular tutorial": encerra todo o fluxo guiado (só o guia dos pais usa). */
-  onSkip?: () => void
   title: string
   description: string
   steps: readonly GuideWelcomeStep[]
@@ -161,21 +150,7 @@ export function GuideWelcomeDialog({
       description={description}
       className="max-w-md rounded-3xl"
       footer={
-        <div
-          className={[
-            'flex w-full flex-wrap items-center gap-3',
-            onSkip ? 'justify-between' : 'justify-end',
-          ].join(' ')}
-        >
-          {onSkip ? (
-            <button
-              type="button"
-              onClick={onSkip}
-              className="min-h-11 rounded-md px-1 text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-            >
-              Pular tutorial
-            </button>
-          ) : null}
+        <div className="flex w-full flex-wrap items-center justify-end gap-3">
           <Button onClick={onContinue ?? onClose} className="min-h-11">
             {continueLabel}
           </Button>

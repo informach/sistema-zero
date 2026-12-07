@@ -1467,10 +1467,17 @@ atuais: sessão regular sem guarda recebe 404, sem dado da criança.
 - As três cópias inline (`family-access`, `family-profile-sources`, `scholarship` da família)
   passaram a chamar `resolveParentActor`. ⚠️ Rota nova da área dos pais chama `resolveParentActor`;
   não volte a comparar `x-auth-kids-context === 'parent'`.
-- `ParentReportPrefsService` aceita `sessionKind` `parent` ou `regular` (sempre `adult_account`);
-  a rota já exigiu o portador. A sessão de estudo nunca configura o relatório.
-- A aprendizagem adulta (`learning-*-request.ts`, `courseRequest`) NÃO mudou: o adulto que aprende
-  continua `own_regular_session`, e o `parentSessionId` só vem do contexto Kids.
+- `ParentReportPrefsService` aceita só `sessionKind` `regular` (sempre `adult_account`); a rota já
+  exigiu o portador. A sessão de estudo nunca configura o relatório.
+- A aprendizagem adulta (`learning-*-request.ts`, `courseRequest`) usa só `own_regular_session`.
+  **Camada 3b do corte (07/12/2026):** saíram o `parentSessionId`, o ator `parent_account` do
+  download de material, o ator `own_parent` das criações de aula (`OwnParentLessonCreationOrigin`),
+  o `OwnParentLearningContext` (ninguém o criava) e o `sessionKind 'parent'` (Core
+  `LearningOwnReadAuthority`, live, cursos salvos). O header `x-auth-kids-context: parent` agora é
+  recusado como qualquer contexto desconhecido (armazenamento nativo 401, prévia da equipe 403).
+  A porta `OwnParentSessionAuthority` FICA: o Auth a responde com a sessão regular do responsável
+  (live do responsável). As origens `own_parent_learning_v1`/`own_parent_lesson_creation_v1`
+  ficam no Core e no CHECK de `subject_domain_origins` só para ler linhas antigas.
 - Testes: `tests/parent-actor-carriers.test.ts` (matriz do ator, as três rotas e o 404 sem guarda).
 
 ## Player de atividades, dupla e Jornada (P1-11, 03/12/2026)
@@ -3528,8 +3535,8 @@ e toda ferramenta caía no "Não consegui verificar agora…". Regra atual, numa
   todo `x-auth-*` é stripado da entrada.
 - **Suporte/impersonação continua recusado** (403), também dentro de um perfil: `act` carrega o papel
   do ALVO e pode estar olhando a criança de um cliente, que precisa ver o estado real. Perfil com
-  contexto `parent`, `student` sem `x-auth-account-id`, ou nome/visibilidade de perfil sem conta →
-  403 (cabeçalhos inconsistentes).
+  contexto `parent` (qualquer sessão, desde a camada 3b), `student` sem `x-auth-account-id`, ou
+  nome/visibilidade de perfil sem conta → 403 (cabeçalhos inconsistentes).
 - Os serviços (`GetGamificationService`, `GetMissionsService`, `FreeStudioAccessService`) não recusam
   mais `userId !== accountId` com `privileged`: quem admite é a borda HTTP. XP/streak/badges seguem
   no PERFIL (`userId`), escritas de XP inalteradas (`privileged=true` gravado como antes), ranking

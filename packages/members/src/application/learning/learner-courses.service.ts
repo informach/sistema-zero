@@ -112,8 +112,6 @@ export class LearnerCoursesService {
     if (parents && audience !== 'kids') return { viewMode: 'study', courses: [] }
     if (child && (audience !== 'kids' || parents)) return { viewMode: 'study', courses: [] }
     if (!child && audience === 'kids' && !parents) throw new AccessDeniedError()
-    if (own.sessionKind === 'parent' && (!parents || audience !== 'kids'))
-      throw new AccessDeniedError()
     const readOwnActive = (at: Date) => {
       if (own.context.kind !== 'adult_account') throw new LearningIdentityUnavailableError()
       return this.deps.entitlements.listActiveByUser(own.context.accountId, at)

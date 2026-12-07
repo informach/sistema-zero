@@ -17,14 +17,14 @@ export function createStudioOpenRouterRoutes(deps: {
   cookieBase: string
   getCookies?: typeof cookies
   /**
-   * Onde o OpenRouter devolve a pessoa e para onde ela volta (#32: a Conta do Família). Ausente =
-   * os caminhos antigos da área dos pais do Kids.
+   * Onde o OpenRouter devolve a pessoa e para onde ela volta. Ausente = a Conta do Família (#32),
+   * o único app que monta estas rotas; os caminhos da área dos pais do Kids saíram no corte.
    */
   paths?: { callback: string; returnTo: string }
 }) {
   const paths = deps.paths ?? {
-    callback: '/api/parents/openrouter/callback',
-    returnTo: '/pais/conta',
+    callback: '/api/familia/openrouter/callback',
+    returnTo: '/conta',
   }
   const getCookies = deps.getCookies ?? cookies
   const cookieName = `${process.env.NODE_ENV === 'production' ? '__Host-' : ''}${deps.cookieBase}_openrouter`

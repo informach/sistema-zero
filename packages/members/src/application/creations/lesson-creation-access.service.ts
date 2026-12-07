@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { isGalleryBlock } from '@sistemazero/core/learning'
@@ -10,14 +9,11 @@ import {
   AuthorizedLessonCreationContext,
   LessonCreationAccessRequestSchema,
 } from '../../domain/creations/lesson-creation-context'
-import { OwnParentLessonCreationOrigin } from '../../domain/creations/own-parent-lesson-creation-origin'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { SchoolLearningContext } from '../../domain/learning/school-learning-context'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
-import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
 import type { LessonCreationAccess } from '../../domain/ports/lesson-creation-access.port'
-import type { OwnParentSessionAuthority } from '../../domain/ports/own-parent-session-authority.port'
 import type { SchoolLearningScopeAuthority } from '../../domain/ports/school-learning-scope-authority.port'
 import type { LearnerSectionProgressionService } from '../learning/learner-section-progression.service'
 import type {
@@ -31,13 +27,10 @@ export class LessonCreationAccessService implements LessonCreationAccess {
     private readonly deps: {
       actors: CurrentLearningActorAuthority
       school?: SchoolLearningScopeAuthority
-      parent: OwnParentSessionAuthority
-      lifecycle: LearningEventDeliveryLifecycleSource
       courses: Pick<CourseRepository, 'findBlockLessonId'>
       lessons: LearningLessonExecutionAuthorization
       sections: Pick<LearnerSectionProgressionService, 'assertBlockReadOnly'>
       clock: () => Date
-      id?: () => string
     },
   ) {}
   async authorize(input: unknown): Promise<AuthorizedLessonCreationContext> {
@@ -81,24 +74,6 @@ export class LessonCreationAccessService implements LessonCreationAccess {
         },
         storage: { resolve: async () => origin.storage },
         source: { resolve: async () => origin },
-      }
-    } else if (request.actor.kind === 'own_parent') {
-      const origin = await OwnParentLessonCreationOrigin.resolve(request.actor, {
-        parent: this.deps.parent,
-        lifecycle: this.deps.lifecycle,
-        clock,
-        operationId: (this.deps.id ?? randomUUID)(),
-      })
-      creation = LearningCreationContext.captureOwnParent(origin, clock)
-      execution = {
-        actor: {
-          userId: origin.identity.accountId,
-          accountId: origin.identity.accountId,
-          privileged: false,
-          parentSessionId: origin.actor.sessionId,
-          sessionExpiresAt: origin.actor.sessionExpiresAt,
-        },
-        storage: { resolve: async () => creation.accountSessionStorage },
       }
     } else {
       const origin = await this.deps.actors.resolve(request.actor)

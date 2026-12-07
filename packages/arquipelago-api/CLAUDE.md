@@ -23,7 +23,9 @@
 adulto (`x-auth-regular-session-id`), lida pela regra única do core
 (`guardianSessionFromGatewayHeaders`): nunca junto do contexto Kids, de perfil, de suporte ou de
 desktop. `sessaoId` = id da família de refresh, e a cobertura por perfil segue no Members → Auth.
-A sessão adulta do Kids (contexto `parent`) continua como antes, inclusive o suporte só leitura.
+**Desde 07/12/2026 (camada 3b do corte)** é o ÚNICO portador do responsável: a sessão adulta do
+Kids (contexto `parent`) é recusada em `lerResponsavel` e em `lerJogador`. Efeito: o suporte não lê
+mais as permissões e o tempo da família (a regra do portador regular recusa suporte).
 Testes: `tests/unit/identidade.test.ts` e o bloco das permissões em
 `tests/integration/familia.test.ts`.
 
@@ -600,7 +602,8 @@ Regras do jogo, em linguagem da dona e com onde mudar cada número: `docs/arquip
 - **Quem é quem** (`interfaces/http/identidade.ts`, mesmas regras de sessão do Members): sessão de
   perfil (`x-auth-account-id`, contexto `student` ou ausente) = criança do Kids, salvamento no
   PERFIL e limite na CONTA da família; sem perfil e sem contexto do Kids = membro adulto, sem
-  limite; contexto `parent` = responsável, que não joga e só muda o limite.
+  limite; o responsável (sessão regular, sem perfil) joga como adulto e muda o limite pelas rotas
+  da família. Qualquer outro contexto do Kids (inclusive o antigo `parent`) dá 403.
 - **Suporte** (`x-auth-impersonator-id`, em qualquer modo: o gateway não injeta nem limpa o modo) só lê: gravar salvamento ou limite dá
   403 `SOMENTE_LEITURA` e o tempo não é somado.
 - **Quem vê o jogo** (`domain/acesso.ts`): `ARQUIPELAGO_MODO` desligado (todos bloqueados,

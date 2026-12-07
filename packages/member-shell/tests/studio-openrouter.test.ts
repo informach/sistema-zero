@@ -97,17 +97,17 @@ test('all connection operations require the real parent session; support/profile
     const f = setup(session)
     expect((await f.studioOpenRouter.GET()).status).toBe(403)
     expect(
-      (await f.studioOpenRouterConnect.POST(request('/api/parents/openrouter/connect'))).status,
+      (await f.studioOpenRouterConnect.POST(request('/api/familia/openrouter/connect'))).status,
     ).toBe(403)
     expect(
-      (await f.studioOpenRouter.DELETE(request('/api/parents/openrouter', 'DELETE'))).status,
+      (await f.studioOpenRouter.DELETE(request('/api/familia/openrouter', 'DELETE'))).status,
     ).toBe(403)
     expect(f.calls).toHaveLength(0)
   }
 })
 test('OAuth binds the authenticated account and parent session; secrets never enter the browser response', async () => {
   const f = setup()
-  const start = await f.studioOpenRouterConnect.POST(request('/api/parents/openrouter/connect'))
+  const start = await f.studioOpenRouterConnect.POST(request('/api/familia/openrouter/connect'))
   expect(start.status).toBe(200)
   expect(cookieOptions[0]).toMatchObject({
     httpOnly: true,
@@ -120,9 +120,9 @@ test('OAuth binds the authenticated account and parent session; secrets never en
   expect(f.calls[0]!.actor).toEqual({ accountId: user.id, userId: user.id, parent: true })
   expect(await start.text()).not.toContain('binding')
   const callback = await f.studioOpenRouterCallback.GET(
-    request('/api/parents/openrouter/callback?state=x&code=y', 'GET'),
+    request('/api/familia/openrouter/callback?state=x&code=y', 'GET'),
   )
-  expect(callback.headers.get('location')).toEndWith('/pais/conta?openrouter=connected')
+  expect(callback.headers.get('location')).toEndWith('/conta?openrouter=connected')
   expect(callback.headers.get('referrer-policy')).toBe('no-referrer')
   expect(f.calls[1]!.action).toMatchObject({
     operation: 'complete',
@@ -131,7 +131,7 @@ test('OAuth binds the authenticated account and parent session; secrets never en
   expect([...jar.values()]).toEqual([''])
   const before = f.calls.length
   await f.studioOpenRouterCallback.GET(
-    request('/api/parents/openrouter/callback?state=x&code=y', 'GET'),
+    request('/api/familia/openrouter/callback?state=x&code=y', 'GET'),
   )
   expect(f.calls).toHaveLength(before)
 })

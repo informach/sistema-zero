@@ -1,7 +1,4 @@
-import {
-  OwnParentSessionScopeSchema,
-  OwnRegularSessionScopeSchema,
-} from '@sistemazero/core/account-session'
+import { OwnRegularSessionScopeSchema } from '@sistemazero/core/account-session'
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { IdentityUuidSchema, type UserRole } from '@sistemazero/core/identity'
 import {
@@ -11,7 +8,6 @@ import {
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
-import type { OwnParentSessionAuthority } from '../../domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
 import type { LearningCourseRequest } from './learning-course-authorization'
 
@@ -19,7 +15,6 @@ import type { LearningCourseRequest } from './learning-course-authorization'
 export class LearningOwnIdentityService {
   constructor(
     private readonly deps: {
-      parent: OwnParentSessionAuthority
       regular: OwnRegularSessionAuthority
       clock: () => Date
     },
@@ -52,11 +47,10 @@ export class LearningOwnIdentityService {
       context = AccountSessionLearningStorageContextSchema.parse(original.context)
     deadline = Math.min(deadline, original.deadline)
     assertCurrent()
-    let sessionKind: 'regular' | 'parent' | 'study',
+    let sessionKind: 'regular' | 'study',
       role: UserRole | null = null
     if (context.kind === 'learner_profile') {
       if (
-        actor.parentSessionId ||
         actor.userId !== context.scope.identity.profileId ||
         actor.accountId !== context.scope.actor.userId
       )
@@ -65,20 +59,13 @@ export class LearningOwnIdentityService {
     } else {
       if (actor.userId !== context.accountId || actor.accountId !== context.accountId)
         throw new AccessDeniedError()
-      const sessionId = IdentityUuidSchema.parse(actor.parentSessionId ?? actor.regularSessionId),
-        parsed = actor.parentSessionId
-          ? OwnParentSessionScopeSchema.safeParse(
-              await this.deps.parent.read({
-                purpose: 'own_parent_session',
-                actor: { userId: actor.userId, sessionId },
-              }),
-            )
-          : OwnRegularSessionScopeSchema.safeParse(
-              await this.deps.regular.read({
-                purpose: 'own_regular_session',
-                actor: { userId: actor.userId, sessionId },
-              }),
-            )
+      const sessionId = IdentityUuidSchema.parse(actor.regularSessionId),
+        parsed = OwnRegularSessionScopeSchema.safeParse(
+          await this.deps.regular.read({
+            purpose: 'own_regular_session',
+            actor: { userId: actor.userId, sessionId },
+          }),
+        )
       if (!parsed.success) throw new LearningIdentityUnavailableError()
       const proof = parsed.data
       if (proof.state !== 'resolved') throw new AccessDeniedError()
@@ -90,8 +77,8 @@ export class LearningOwnIdentityService {
       )
         throw new LearningIdentityUnavailableError()
       deadline = Math.min(deadline, Date.parse(proof.validUntil))
-      sessionKind = actor.parentSessionId ? 'parent' : 'regular'
-      role = 'role' in proof ? proof.role : null
+      sessionKind = 'regular'
+      role = proof.role
     }
     assertCurrent()
     return {
@@ -105,9 +92,7 @@ export class LearningOwnIdentityService {
                 ? { userId: context.scope.actor.userId, sessionId: context.scope.actor.sessionId }
                 : {
                     userId: context.accountId,
-                    sessionId: IdentityUuidSchema.parse(
-                      actor.parentSessionId ?? actor.regularSessionId,
-                    ),
+                    sessionId: IdentityUuidSchema.parse(actor.regularSessionId),
                   },
             subject:
               context.kind === 'learner_profile'
