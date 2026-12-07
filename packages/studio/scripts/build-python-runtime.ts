@@ -15,6 +15,7 @@ import {
   PYTHON_PINTA_SCENE_MODULE_PATHS,
   PYTHON_PINTA_WORLD_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import { PGZERO_MODULE_FILES } from '../src/runtime/python/pgzero/contract'
@@ -258,6 +259,7 @@ export async function buildPythonRuntimeDistribution(
       PYTHON_PROJECT_MISSION_FEATURE,
       PYTHON_BINDING_EVIDENCE_FEATURE,
       PYTHON_SOURCE_ANALYSIS_FEATURE,
+      PYTHON_PUBLIC_NAMESPACE_FEATURE,
       PYTHON_PINTA_WORLD_FEATURE,
       PYTHON_PINTA_PHYSICS_FEATURE,
       ...(pintaScenes ? [PYTHON_PINTA_REGIONS_FEATURE] : []),

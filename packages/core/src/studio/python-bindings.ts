@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { StudioPythonNamespaceFactsSchema } from './python-namespace-facts'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 
 const scopeId = z.string().regex(/^s(?:0|[1-9]\d{0,4})$/)
@@ -51,6 +52,7 @@ const importSource = {
 const bindingFacts = z
   .strictObject({
     version: z.literal(2),
+    namespace: StudioPythonNamespaceFactsSchema.optional(),
     issues: z
       .array(
         z.enum([
@@ -157,6 +159,25 @@ const bindingFacts = z
       for (const item of symbol.definitions) {
         tokens += item.tokens.length
         if (!scopes.has(item.scope)) fail('A definição Python aponta para um escopo inexistente.')
+      }
+    }
+    if (facts.namespace) {
+      const rootBinding = (id: string) => symbols.get(id)?.scope === 's0'
+      for (const id of facts.namespace.unstable)
+        if (!rootBinding(id)) fail('O namespace aponta para outro escopo.')
+      for (const index of facts.namespace.reservedImports)
+        if (!facts.imports[index]) fail('A origem reservada não existe.')
+      const imports = new Set<number>()
+      for (const event of facts.namespace.events) {
+        if ((event.kind === 'binding' || event.kind === 'alias') && !rootBinding(event.binding))
+          fail('A declaração pública não pertence ao módulo.')
+        if (event.kind === 'unknown' && event.bindings.some((id) => !rootBinding(id)))
+          fail('O namespace incerto aponta para outro escopo.')
+        if (event.kind === 'import') {
+          if (facts.imports[event.index]?.scope !== 's0' || imports.has(event.index))
+            fail('A importação pública não pertence ao módulo ou repete uma ocorrência.')
+          imports.add(event.index)
+        }
       }
     }
     if (definitions > limits.bindingDefinitions || tokens > limits.bindingTokens)

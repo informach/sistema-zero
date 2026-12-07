@@ -6,10 +6,12 @@ import io
 import json
 import hashlib
 import symtable
+import sys
 import re
 import tokenize
 import types
 import typing
+import unicodedata
 import warnings
 from array import array
 
@@ -379,6 +381,7 @@ class PythonBindingEvidence:
         self.scope_tables, self.parents, self.locals = {}, {}, {}
         self.used_tables, self.node_bindings, self.definitions = set(), {}, []
         self.name_references = {}
+        self.import_nodes = {}
         self.issues = set()
         self.visits, self.tokens = 0, 0
         self.scope_limit = limits.get("bindingScopes", 512)
@@ -627,6 +630,7 @@ class PythonBindingEvidence:
             return
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             for alias in node.names:
+                self.import_nodes.setdefault(id(node), []).append(len(self.imports))
                 if len(self.imports) >= self.binding_limit:
                     raise AnalysisLimitError("Há importações demais na evidência Python.")
                 if alias.name == "*":
@@ -757,6 +761,140 @@ class PythonBindingEvidence:
         if digest is not None: append(["shape", digest.hexdigest()])
         return result
 
+    def namespace_facts(self):
+        # Ordered declaration candidates only. No student imports, annotations,
+        # decorators or callbacks run. Values/initialization require observation.
+        issues, events, mutations = set(), [], set()
+        symbols = {item["id"]: item for item in self.symbols}
+        root = self.locals[self.root]
+        reserved = set(getattr(sys, "stdlib_module_names", ())) | {"js", "pyodide", "pyodide_js", "_pyodide"}
+        reserved_imports, origins = [], {}
+        for index, item in enumerate(self.imports):
+            self.spend()
+            if item.get("level", 0) == 0 and (item.get("module") or "").split(".")[0] in reserved:
+                reserved_imports.append(index)
+            if item.get("binding"):
+                origins.setdefault(item["binding"], []).append(item)
+        # Linear in definitions, not roots x definitions (large student modules).
+        unstable = set()
+        for item, _kind, _node, _category, scope in self.definitions:
+            self.spend()
+            if item["scope"] == self.root and scope != self.root:
+                unstable.add(item["id"])
+        all_nodes, all_value = [], None
+        def access(node):
+            parts = []
+            while isinstance(node, ast.Attribute):
+                self.spend(len(parts))
+                parts.append(node.attr)
+                node = node.value
+            if not isinstance(node, ast.Name): return None
+            binding = self.node_bindings.get(id(node))
+            if binding is not None and symbols[binding]["scope"] != self.root: return None
+            # A star-imported name may have no symtable binding. Preserve that
+            # lookup, never turn it into a declaration with an invented origin.
+            result = [node.id, *reversed(parts)]
+            if len(result) > self.limits["bindingDepth"]:
+                raise AnalysisLimitError("O caminho público Python excede o limite.")
+            return result
+        def public_ids(node):
+            values = set()
+            for child in ast.walk(node):
+                self.spend()
+                binding = self.node_bindings.get(id(child))
+                if binding and symbols[binding]["scope"] == self.root and (
+                    isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.alias, ast.ExceptHandler, ast.MatchAs, ast.MatchStar, ast.MatchMapping)) or
+                    isinstance(child, ast.Name) and isinstance(child.ctx, (ast.Store, ast.Del))):
+                    values.add(binding)
+                if isinstance(child, ast.ImportFrom) and any(alias.name == "*" for alias in child.names):
+                    issues.add("conditional-star")
+            return sorted(values)
+        def unknown(ids):
+            if ids: events.append({"kind": "unknown", "bindings": ids})
+        for node in self.tree.body:
+            self.spend()
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                events.extend({"kind": "import", "index": index} for index in self.import_nodes.get(id(node), ()))
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                binding = self.node_bindings.get(id(node))
+                if binding:
+                    if node.decorator_list:
+                        unknown([binding])
+                    else:
+                        events.append({"kind": "binding", "binding": binding})
+                # Defaults, decorators and bases can declare module walrus names.
+                for expression in [*node.decorator_list, *([*node.bases, *[item.value for item in node.keywords]] if isinstance(node, ast.ClassDef) else [*node.args.defaults, *[item for item in node.args.kw_defaults if item is not None]])]:
+                    unknown(public_ids(expression))
+            elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                source = access(node.value) if not isinstance(node, ast.AugAssign) and node.value else None
+                if node.value is not None: unknown(public_ids(node.value))
+                for target in targets:
+                    path = access(target)
+                    if isinstance(target, ast.Name):
+                        binding = self.node_bindings.get(id(target))
+                        if binding:
+                            if isinstance(node, ast.AnnAssign) and node.value is None or source and len(targets) != 1:
+                                # Chained targets can overwrite their own RHS name.
+                                unknown([binding])
+                            else:
+                                events.append({"kind": "alias", "binding": binding, "source": source} if source else {"kind": "binding", "binding": binding})
+                    elif isinstance(target, (ast.Tuple, ast.List, ast.Starred)):
+                        unknown(public_ids(target))
+                    elif path:
+                        events.append({"kind": "mutation", "path": path})
+                    else:
+                        issues.add("dynamic-namespace")
+            else:
+                unknown(public_ids(node))
+        def import_state(path):
+            if not path: return
+            symbol = root.get(path[0])
+            for origin in origins.get(symbol["id"] if symbol else None, ()):
+                self.spend()
+                if origin.get("level", 0) != 0: continue
+                module = origin.get("module")
+                member = origin.get("imported")
+                if module in ("importlib", "builtins") or module == "sys" and (
+                    origin["kind"] == "module" and len(path) > 1 and path[1] in ("path", "modules", "meta_path", "path_hooks", "path_importer_cache") or
+                    member in ("path", "modules", "meta_path", "path_hooks", "path_importer_cache")):
+                    issues.add("import-state")
+        for node in ast.walk(self.tree):
+            self.spend()
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Del):
+                binding = self.node_bindings.get(id(node))
+                if binding and symbols[binding]["scope"] == self.root: unstable.add(binding)
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == "__getattr__" and self.node_bindings.get(id(node)) == (root.get("__getattr__") or {}).get("id"):
+                issues.add("dynamic-namespace")
+            if isinstance(node, ast.Name) and node.id == "__all__": all_nodes.append(node)
+            if isinstance(node, (ast.Attribute, ast.Subscript)) and isinstance(node.ctx, (ast.Store, ast.Del)):
+                target = node.value if isinstance(node, ast.Subscript) else node
+                path = access(target)
+                if path:
+                    mutations.add(tuple(path))
+                    if path[0] == "__all__": issues.add("dynamic-exports")
+                    import_state(path)
+            if isinstance(node, ast.Attribute) and node.attr in ("__dict__", "__getattribute__"):
+                issues.add("dynamic-namespace")
+            if isinstance(node, ast.Call):
+                path = access(node.func)
+                if isinstance(node.func, ast.Name) and self.node_bindings.get(id(node.func)) is None and node.func.id in ("getattr", "setattr", "delattr"):
+                    issues.add("dynamic-namespace")
+                if path and path[0] == "__all__": issues.add("dynamic-exports")
+                import_state(path)
+        all_binding = root.get("__all__")
+        if all_binding:
+            declarations = [node for node in self.tree.body if isinstance(node, (ast.Assign, ast.AnnAssign)) and
+                            any(isinstance(target, ast.Name) and target.id == "__all__" for target in (node.targets if isinstance(node, ast.Assign) else [node.target]))]
+            if len(declarations) == 1 and len(all_nodes) == 1 and isinstance(declarations[0].value, (ast.List, ast.Tuple)) and all(isinstance(item, ast.Constant) and isinstance(item.value, str) and item.value.isidentifier() and item.value == unicodedata.normalize("NFKC", item.value) for item in declarations[0].value.elts):
+                all_value = list(dict.fromkeys(item.value for item in declarations[0].value.elts))
+            else: issues.add("dynamic-exports")
+        if "dynamic-namespace" in self.issues: issues.add("dynamic-namespace")
+        if len(events) > self.definition_limit * 2 or len(mutations) > self.binding_limit:
+            raise AnalysisLimitError("O namespace Python excede o limite.")
+        return {"version": 1, "all": all_value, "issues": sorted(issues), "events": events,
+                "reservedImports": reserved_imports, "mutations": [list(path) for path in sorted(mutations)], "unstable": sorted(unstable)}
+
     def extract(self):
         self.visit(self.tree, self.root)
         for item, kind, node, category, scope in self.definitions:
@@ -764,7 +902,8 @@ class PythonBindingEvidence:
         for item in self.symbols: item["kinds"].sort()
         return {"version": 2, "status": "unsupported" if self.issues else "complete",
                 "issues": sorted(self.issues), "scopes": self.scopes,
-                "symbols": self.symbols, "calls": self.calls, "imports": self.imports}
+                "symbols": self.symbols, "calls": self.calls, "imports": self.imports,
+                "namespace": self.namespace_facts()}
 
 
 PythonLanguageService

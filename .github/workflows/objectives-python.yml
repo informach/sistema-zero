@@ -8,6 +8,8 @@ on:
       - packages/studio/scripts/python/verify-semantic-bindings.py
       - packages/studio/scripts/verify-python-bindings.ts
       - packages/studio/scripts/verify-python-role-resolution.ts
+      - packages/core/src/studio/python-namespace*
+      - packages/studio/scripts/python/verify-python-namespace.py
       - packages/core/src/studio/python-symbol-roles*
       - packages/studio/scripts/verify-python-structure.ts
       - scripts/ci/verify-inspection-bind-mount.mjs
@@ -46,9 +48,11 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: python -I -B packages/studio/scripts/python/verify-semantic-bindings.py
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-bindings-fixtures.json
+      - run: python -I -B packages/studio/scripts/python/verify-python-namespace.py
+      - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-namespace-fixtures.json
       - run: bun --no-env-file packages/studio/scripts/verify-python-role-resolution.ts python-role-fixtures.json "$(which python)"
       - run: bun --no-env-file packages/studio/scripts/verify-python-structure.ts "$(which python)"
-      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/python/language/readResult.test.ts src/python/language/session.test.ts src/runtime/python/inspection.test.ts src/runtime/python/sourceAnalysis.test.ts
       - uses: actions/upload-artifact@v4
         if: always()
@@ -58,4 +62,5 @@ jobs:
             python-scope-layouts.json
             python-bindings-fixtures.json
             python-role-fixtures.json
+            python-namespace-fixtures.json
           if-no-files-found: error

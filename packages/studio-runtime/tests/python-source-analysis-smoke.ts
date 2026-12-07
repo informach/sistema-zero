@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
   PYTHON_PINTA_REGIONS_FEATURE,
+  PYTHON_PUBLIC_NAMESPACE_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import { pythonFrameContentSecurityPolicy } from '@sistemazero/core/studio/python-runtime-policy'
@@ -35,6 +36,7 @@ const build = await buildPythonRuntimeDistribution({
   outputDirectory: path.join(cache, 'distributions'),
 })
 assert(build.manifest.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE))
+assert(build.manifest.features.includes(PYTHON_PUBLIC_NAMESPACE_FEATURE))
 assert(build.manifest.features.includes(PYTHON_PINTA_REGIONS_FEATURE))
 const release = await createStudioRuntimeRelease({
   manifestVersion: 1,
@@ -97,6 +99,12 @@ for (const scenario of [
       const sources = new Map([
         ['main.py', main],
         ['empty.pyi', new Uint8Array(0)],
+        [
+          'namespace_probe.py',
+          encoder.encode(
+            'import helpers as model\nfrom .helpers import work as act\nfrom . import nested\nfrom helpers import *\ncopy=model.work\n__all__=["copy","act"]\nraise RuntimeError("namespace-source-must-not-execute")\n',
+          ),
+        ],
         [
           'never-execute.py',
           encoder.encode(
@@ -362,7 +370,15 @@ for (const scenario of [
         .map((file) => `${file.path}:${file.sha256}`),
     ),
   )
-  assert.deepEqual(report.compilation, { uniqueSources: unique.size, cacheHits: 12 - unique.size })
+  assert.deepEqual(report.compilation, {
+    uniqueSources: unique.size,
+    cacheHits:
+      request.inputs.reduce(
+        (total, input) =>
+          total + input.snapshot.files.filter((file) => /\.pyi?$/.test(file.path)).length,
+        0,
+      ) - unique.size,
+  })
   assert.equal(
     report.inputs.find((input) => input.id === 'learner')!.status,
     scenario === 'valid' || scenario === 'service-adapter' ? 'passed' : 'failed',
@@ -372,6 +388,30 @@ for (const scenario of [
       .filter((input) => input.id !== 'learner')
       .every((input) => input.status === 'passed'),
   )
+  for (const input of report.inputs) {
+    for (const file of input.files) if (file.structure) assert(file.structure.bindings.namespace)
+    const facts = input.files.find((file) => file.path === 'namespace_probe.py')!.structure!
+      .bindings
+    assert.deepEqual(facts.namespace!.all, ['copy', 'act'])
+    assert.deepEqual(facts.namespace!.issues, [])
+    assert.deepEqual(
+      facts
+        .namespace!.events.filter((event) => event.kind === 'import')
+        .map((event) => event.index),
+      [0, 1, 2, 3],
+    )
+    assert.deepEqual(
+      facts.namespace!.events.find((event) => event.kind === 'alias'),
+      {
+        kind: 'alias',
+        binding: facts.symbols.find((symbol) => symbol.scope === 's0' && symbol.name === 'copy')!
+          .id,
+        source: ['model', 'work'],
+      },
+    )
+    assert.equal(facts.imports[1]!.kind, 'member')
+    assert.equal(facts.imports[2]!.module, null)
+  }
   if (scenario === 'valid' || scenario === 'service-adapter') {
     const source = (id: 'learner' | 'initial' | 'solution') =>
       report.inputs

@@ -125,6 +125,22 @@ em projetos, progresso ou prêmios de alunos. A meta de desempenho integral cont
 medir também custo de autorização/materialização, frio e repetição. Conferência local: Biome leve
 em10 arquivos de código, sem ajustes/avisos e diff sem whitespace.
 
+### Lote em execução — namespace público e imports Python
+
+Acrescentar evidência nativa de ordem das declarações/imports, aliases diretos, exportações e
+limitações dinâmicas. Resolver módulos próprios pelo diretório real de importação do entrypoint,
+com identidade distinta para `__main__` e módulos importados. Preservar armazenamento local de
+`from ... import`/aliases, sem confundi-lo com a memória viva do exportador. A API propõe alvos de
+observação; não prova execução, inicialização saudável ou correção. Imports opacos/dinâmicos,
+colisões com módulos do SDK/stdlib e ciclos não resolvidos continuam inconclusivos. Namespace
+novo exige a capacidade própria no compilador; o leitor de inspeção mantém compatibilidade com
+SDKs já fixados, sem inventar namespace ausente. Provas nativas/SDK/matriz somente no GitHub.
+
+Referências da semântica: [import system](https://docs.python.org/3.14/reference/import.html),
+[import statement](https://docs.python.org/3.14/reference/simple_stmts.html#import) e
+[`__main__`](https://docs.python.org/3.14/library/__main__.html). Não executar soluções autorais
+para obter esse namespace nem importar módulos por inspeção estática.
+
 ### Próxima sequência técnica
 
 1. Completar namespace/imports próprios e aliases/fluxo de valores; conceitos em escopos locais
