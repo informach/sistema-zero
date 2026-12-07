@@ -1511,7 +1511,6 @@ export interface ChildWeekGameView {
 /** Resumo de progresso de UM filho (perfil) — espelha a view do members. */
 export interface ChildStatsView {
   learningTopics?: import('@sistemazero/core/learning').LearningTopicSummary[]
-  career?: import('@sistemazero/core/journey').ParentJourneyView
   profileId: string
   xp: number
   streak: { current: number; best: number }

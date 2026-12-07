@@ -23,6 +23,8 @@ function fixture(opts: {
   owner?: string
   audience?: 'kids' | 'adult'
   unregistered?: string
+  /** O perfil que o registro diz ser de outra conta (não a do projeto). */
+  foreignAccount?: string
 }) {
   const calls: string[] = []
   const state = {
@@ -46,7 +48,12 @@ function fixture(opts: {
         ])
         return profileIds.flatMap((userId) =>
           registry.has(userId) && userId !== opts.unregistered
-            ? [{ userId, accountId: registry.get(userId)! }]
+            ? [
+                {
+                  userId,
+                  accountId: userId === opts.foreignAccount ? randomUUID() : registry.get(userId)!,
+                },
+              ]
             : [],
         )
       },
@@ -130,6 +137,13 @@ test('the vouch never turns a non-privileged actor or another profile into the p
 
 test('lote FK: o participante sem registro na conta dele não entra no contexto da equipe', async () => {
   const f = fixture({ programmer: kidProfile, unregistered: kidProfile })
+  await expect(
+    f.repository.context({ ...staffInProfile, privileged: false }, projectId),
+  ).rejects.toMatchObject({ code: 'RESOURCES_UNAVAILABLE' })
+})
+
+test('lote FK: o participante registrado em outra conta também não entra', async () => {
+  const f = fixture({ programmer: kidProfile, foreignAccount: kidProfile })
   await expect(
     f.repository.context({ ...staffInProfile, privileged: false }, projectId),
   ).rejects.toMatchObject({ code: 'RESOURCES_UNAVAILABLE' })
