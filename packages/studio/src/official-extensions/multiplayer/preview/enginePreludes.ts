@@ -7,7 +7,7 @@
 import type { JavaScriptClassicResources } from '../../../runtime/javascript/classicDocument'
 import type { Game2dMultiplayerPreludeData } from './game2dBootstrap'
 
-export type MultiplayerPreviewEngineId = 'game-2d' | 'game-2d-advanced'
+export type MultiplayerPreviewEngineId = 'game-2d' | 'game-2d-advanced' | 'game-3d'
 
 export type PrepareEngineMultiplayerResources = (
   resources: JavaScriptClassicResources,
@@ -21,6 +21,7 @@ const LOADERS: Readonly<
   'game-2d': async () => (await import('./game2dPrelude')).prepareGame2dMultiplayerResources,
   'game-2d-advanced': async () =>
     (await import('./gameKitPrelude')).prepareGameKitMultiplayerResources,
+  'game-3d': async () => (await import('./game3dPrelude')).prepareGame3dMultiplayerResources,
 })
 
 export function isMultiplayerPreviewEngine(id: unknown): id is MultiplayerPreviewEngineId {

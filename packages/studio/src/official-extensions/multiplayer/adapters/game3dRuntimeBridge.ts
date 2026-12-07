@@ -96,6 +96,12 @@ export interface Game3dBridgeOptions {
 
 /** O lado do anfitrião. Pausa, recomeço e descarte do jogo são do runtime (`GAME_3D_LIFECYCLE`). */
 export interface Game3dRuntimeHost extends Game3dRuntimeBridge {
+  /** Recomeça o jogo pelo próprio runtime; as réplicas voltam pelo aviso `restart`. */
+  restart(): void
+  /** Solta as teclas e para a entrada da partida (o jogo continua desenhando). */
+  stop(): void
+  /** A entrada volta a valer. */
+  resume(): void
   /** Remove todas as réplicas e invalida os handles (troca de sala ou de adaptador). */
   clear(): void
   /** Descarte final: réplicas, câmera, placar, listeners e assinaturas. Idempotente. */
@@ -574,6 +580,22 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
       return () => {
         lifecycleListeners.delete(listener)
       }
+    },
+    restart() {
+      alive()
+      // O runtime recomeça fora do quadro e avisa `restart`; a cena nova traz a camada nova.
+      api.restart()
+    },
+    stop() {
+      if (disposed || stopped) return
+      releaseAll()
+      stopped = true
+      emitLifecycle('stop')
+    },
+    resume() {
+      if (disposed) return
+      // Com o jogo pausado pelo anfitrião, a entrada continua parada até o `resume` dele.
+      stopped = api.isPaused()
     },
     clear() {
       alive()

@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { dirname, resolve as resolvePath } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { minify } from 'terser'
 import { collectBundleLicenses } from '../../../scripts/lib/bundle-licenses'
@@ -13,6 +15,7 @@ if (Bun.version !== '1.3.11')
 const ENGINES = [
   { id: 'game2d', module: 'game2dBootstrap', install: 'installGame2dMultiplayerBootstrap' },
   { id: 'gamekit', module: 'gameKitBootstrap', install: 'installGameKitMultiplayerBootstrap' },
+  { id: 'game3d', module: 'game3dBootstrap', install: 'installGame3dMultiplayerBootstrap' },
 ] as const
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
@@ -61,6 +64,24 @@ async function bundleEngine(engine: (typeof ENGINES)[number], entry: string): Pr
             loader: 'js',
             contents: `import {${engine.install}} from ${JSON.stringify(entry.replaceAll('\\', '/'))};__szInstallMultiplayer=${engine.install};`,
           }))
+          // O namespace do zod reexporta as traduções de todas as línguas (`z.locales`), um terço
+          // do bootstrap. A partida só usa o padrão, o inglês, que o zod configura direto de
+          // `locales/en.js`; nenhuma fonte empacotada lê `z.locales` (o gerador confere, abaixo).
+          // O índice das línguas vira só o inglês.
+          build.onResolve({ filter: /^\.\.\/locales\/index\.js$/ }, (args) => {
+            if (!/[/\\]zod[/\\]v4[/\\](?:classic|core)[/\\]/.test(args.importer)) return undefined
+            return {
+              path: resolvePath(dirname(args.importer), '../locales/en.js'),
+              namespace: 'multiplayer-bootstrap-zod-locales',
+            }
+          })
+          build.onLoad(
+            { filter: /.*/, namespace: 'multiplayer-bootstrap-zod-locales' },
+            (args) => ({
+              loader: 'js',
+              contents: `export { default as en } from ${JSON.stringify(args.path.replaceAll('\\', '/'))};`,
+            }),
+          )
         },
       },
     ],
@@ -97,6 +118,16 @@ async function bundleEngine(engine: (typeof ENGINES)[number], entry: string): Pr
     throw new Error(
       `O bootstrap infantil não pode carregar editor, servidor ou simulação: ${forbidden}`,
     )
+  // O índice das línguas do zod ficou só com o inglês (acima): nenhuma fonte da plataforma
+  // empacotada pode depender das outras traduções nem trocar a configuração do zod.
+  const localeUser = inputs.find(
+    (path) =>
+      !/node_modules[/\\]/.test(path) &&
+      /\.ts$/.test(path) &&
+      /\blocales\b|\bz\.config\(/.test(readFileSync(resolvePath(root, path), 'utf8')),
+  )
+  if (localeUser)
+    throw new Error(`O bootstrap leva só a língua padrão do zod; ${localeUser} usa outra.`)
   const licenses = collectBundleLicenses(root, inputs)
   const notices = licenses
     .map(
@@ -110,7 +141,8 @@ async function bundleEngine(engine: (typeof ENGINES)[number], entry: string): Pr
     scan.imports.length ||
     source.includes('/@fs/') ||
     source.includes(entry) ||
-    // Initial measured baseline: about 444 kB with notices. Individual engine budgets do not change.
+    // Initial measured baseline: about 444 kB with notices. Since the zod locale index carries only
+    // English (Etapa 3.2), each engine measures about 268 kB. Individual engine budgets do not change.
     source.length > 450_000
   )
     throw new Error(

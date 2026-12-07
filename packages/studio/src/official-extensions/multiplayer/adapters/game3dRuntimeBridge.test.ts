@@ -469,6 +469,39 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     expect(lateInputs).toEqual([])
   })
 
+  test('parar e retomar pelo anfitrião da partida (Etapa 3.2): só a entrada, sem pausar o jogo', async () => {
+    const { window, bridge } = await setup()
+    const inputs: PlayerInput[] = []
+    const events: string[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    bridge.subscribeLifecycle((event) => events.push(event))
+    window.key('ArrowLeft', 'keydown')
+    bridge.stop()
+    bridge.stop()
+    expect(events).toEqual(['stop'])
+    expect(window.api.isPaused()).toBe(false)
+    window.key('ArrowUp', 'keydown')
+    expect(inputs.map(({ values }) => [...values])).toEqual([
+      [-1, 0, 0],
+      [0, 0, 0],
+    ])
+    bridge.resume()
+    window.key('ArrowUp', 'keyup')
+    window.key('ArrowUp', 'keydown')
+    expect(inputs.at(-1)!.values).toEqual([0, -1, 0])
+    // Com o jogo pausado pelo anfitrião do runtime, retomar a partida não solta a entrada.
+    window.api.pause()
+    bridge.resume()
+    window.key('KeyD', 'keydown')
+    expect(inputs.at(-1)!.values).toEqual([0, 0, 0])
+    window.api.resume()
+    // Recomeçar é o recomeço do próprio runtime: a ponte avisa `restart` pela cena nova.
+    bridge.restart()
+    await settle()
+    expect(events.at(-1)).toBe('restart')
+    window.api.disposeAll()
+  })
+
   test('câmera local: acompanha só o próprio herói; no modo do projeto, não mexe', async () => {
     const { window, bridge } = await setup()
     const own = bridge.createReplica(

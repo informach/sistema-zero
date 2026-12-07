@@ -141,7 +141,7 @@ test('saved document compilation preserves image metadata and owns the real work
 }, 20000)
 
 /** Etapa 3: a linha do motor sai da tabela da prévia; o resto da receita é o mesmo. */
-async function buildFor(engine: 'game-2d-advanced' | 'game-3d') {
+async function buildFor(engine: 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced') {
   const project = await prepareEditableStudioProject(familyProject('cooperative', engine))
   if (!project || project.programmingLanguage === 'python')
     throw new Error('The saved project fixture is invalid')
@@ -242,8 +242,29 @@ test('the Advanced 2D Game document carries its own bootstrap and native-port en
   expect(prelude.includes('window.SZGameKit')).toBe(true)
 }, 20000)
 
+test('the 3D Game document installs the bootstrap first and loads the native-port engine module', async () => {
+  const { result, captured, prepared } = await buildFor('game-3d')
+  expect(prepared).toBe(1)
+  if (!('document' in result)) throw new Error('The saved document was not built')
+  expect(result.execution).toBe(captured.execution)
+  const preludes = [...result.document.matchAll(/src="data:text\/javascript;base64,([^"]+)"/g)].map(
+    (match) => Buffer.from(match[1] ?? '', 'base64').toString('utf8'),
+  )
+  const prelude = preludes.find((source) => source.includes('__szInstallMultiplayer'))
+  if (!prelude) throw new Error('The prepared prelude is missing')
+  // O início preparado só instala a partida: o motor em módulo vem depois e entrega a porta.
+  expect(prelude.includes('registerGame3d')).toBe(true)
+  expect(prelude.includes('registerGameKit')).toBe(false)
+  expect(prelude.includes('_multiplayerObjectCreated')).toBe(false)
+  const modules = [...result.document.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1] ?? '')
+    .filter((source) => source.includes('window.SZGame3D'))
+  expect(modules).toHaveLength(1)
+  expect(modules[0]?.includes('_multiplayerObjectCreated')).toBe(true)
+}, 20000)
+
 test('an engine without a native port is refused before any room is prepared', async () => {
-  const refused = await buildFor('game-3d').catch((error: unknown) => error)
+  const refused = await buildFor('game-3d-advanced').catch((error: unknown) => error)
   expect(refused).toBeInstanceOf(Error)
   expect((refused as Error).message).toContain('ainda não abre a partida com quatro jogadores')
 })

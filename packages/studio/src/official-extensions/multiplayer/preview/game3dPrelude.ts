@@ -1,0 +1,26 @@
+/** A linha do Jogo 3D na prévia Multiplayer (Etapa 3). Baixada só por ela. */
+import type { JavaScriptClassicResources } from '../../../runtime/javascript/classicDocument'
+import { gameThreeDMultiplayerRuntimeFor } from '../../game-3d/multiplayerRuntime'
+import { type MultiplayerPreviewEngine, prepareEngineMultiplayerResources } from './enginePrelude'
+import type { Game3dMultiplayerPreludeData } from './game3dBootstrap'
+import bundle from './game3dBootstrap.generated.json'
+
+export const GAME_3D_PREVIEW_ENGINE: MultiplayerPreviewEngine = Object.freeze({
+  engineId: 'game-3d',
+  label: 'Jogo 3D',
+  dimension: '3d',
+  multiplayerRuntimeFor: gameThreeDMultiplayerRuntimeFor,
+  // O documento da partida ainda não leva o módulo das cenas do Molda.
+  sceneRefusal:
+    'Este projeto usa um cenário do Molda, que ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.',
+  loading: 'module',
+  bootstrapSource: bundle.source,
+})
+
+export function prepareGame3dMultiplayerResources(
+  resources: JavaScriptClassicResources,
+  extensionIds: readonly string[],
+  data: Game3dMultiplayerPreludeData,
+): JavaScriptClassicResources {
+  return prepareEngineMultiplayerResources(GAME_3D_PREVIEW_ENGINE, resources, extensionIds, data)
+}
