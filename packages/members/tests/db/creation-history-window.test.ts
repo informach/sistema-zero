@@ -84,13 +84,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('janela do histórico das criações n
       const view = captured.operation.result.view
       expect(view.state).toBe('captured')
 
-      // The INSERT itself takes 600 ms; the deferred receipt check then waits at COMMIT on a gate.
+      // The INSERT itself takes 400 ms; the deferred receipt check then waits at COMMIT on a gate.
       const nonce = randomUUID(),
         gate = Math.floor(Math.random() * 900000000) + 100000000,
         tag = nonce.replaceAll('-', ''),
         blocker = await database.connection.sql.reserve()
       await database.connection.sql.unsafe(
-        `create function members.slow_${tag}() returns trigger language plpgsql as $$ begin if new.id='${nonce}'::uuid then perform pg_sleep(0.6); end if; return new; end $$`,
+        `create function members.slow_${tag}() returns trigger language plpgsql as $$ begin if new.id='${nonce}'::uuid then perform pg_sleep(0.4); end if; return new; end $$`,
       )
       await database.connection.sql.unsafe(
         `create trigger slow_${tag} before insert on members.creation_source_cut_operations for each row execute function members.slow_${tag}()`,
@@ -119,7 +119,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('janela do histórico das criações n
             (error: unknown) => error,
           )
         let waiting = false
-        while (Date.now() < input.startedAt + 1900) {
+        while (Date.now() < input.startedAt + 1950) {
           const [row] = await database.connection.sql<
             { waiting: boolean }[]
           >`select exists(select 1 from pg_locks where locktype='advisory' and database=(select oid from pg_database where datname=current_database())
@@ -133,7 +133,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('janela do histórico das criações n
         expect(waiting).toBe(true)
         // Release the COMMIT only after the window has closed (and before the statement timeout
         // armed before the INSERT would have fired on its own).
-        while (Date.now() < input.startedAt + 2250) await Bun.sleep(5)
+        while (Date.now() < input.startedAt + 2150) await Bun.sleep(5)
         await blocker`select pg_advisory_unlock(${gate}::bigint)`
         expect(await pending).toBeInstanceOf(CreationHistoryUnavailableError)
       } finally {
