@@ -1,9 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
-import { CreationSubjectErasureConflictError } from '../../src/domain/creations/creation-subject-erasure'
 import {
   type CreationErasureSubject,
+  CreationSubjectErasureConflictError,
+} from '../../src/domain/creations/creation-subject-erasure'
+import {
   DrizzleCreationSubjectErasureQueue,
   eraseCanonicalSubjectCreationsOn,
 } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure'
