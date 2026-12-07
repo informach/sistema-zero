@@ -22,8 +22,18 @@
   retirada canônica, a limpeza das unidades do Pinta e o uso administrativo já filtram. Leitor novo
   também filtra. As contagens da exclusão contam a cópia (ela sai junto).
 - ⚠️ **A volta ao legado apaga o importado** dos cortes abortados do freeze, na mesma transação,
-  e recusa se uma linha mudou. As cercas da cabeça selada e da paleta liberam esse DELETE pela
+  e recusa se uma linha mudou (a saída é `unfreeze --forcar FORCAR-VOLTA` depois da prévia, que
+  lista só contagens e hashes). As cercas da cabeça selada e da paleta liberam esse DELETE pela
   função `creation_history_unfreeze_purge_open` (0297).
+- ⚠️ **O hash das linhas é uma projeção fixa** (`creation-history-import-digest.ts`, versão no
+  livro). Migration nas seis tabelas canônicas durante um freeze: só aditiva. Coluna removida,
+  renomeada ou com outro tipo trava a volta (só forçada) e a adoção.
+- ⚠️ **O rascunho da aula importado entra na fila da aula** (`learning_lesson_creation_objects`,
+  `history_import`, sem `ticket_hash`, com a admissão). `assertLessonCreationObjectsPromotable`
+  aceita a parte reaproveitada `history_import` sem intenção. Trabalhador novo dessa fila pula a
+  linha `history_import` antes da ativação (`canonicalRowIsLive`).
+- **Quem pula a criança:** a própria cerca, o apagamento e só a purga legada da conta criadora
+  (`account_deletion_fences`). A remoção adulta (V2) do criador não pula a criança.
 - ⚠️ **As cercas da 0220** reconhecem o gravador verificado por marcadores locais
   (`members.pinta_graph_writer`, `pinta_palette_writer`, `studio_sealed_writer`). A importação liga
   cada um só no comando que precisa dele: o marcador da paleta numa linha que não é a paleta recusa
