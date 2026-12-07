@@ -4,6 +4,7 @@ import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-t
 import { notFound } from 'next/navigation'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
 import { getEnv } from '@/lib/env'
+import { studioRecordedSpeechAllowed } from '@/lib/recorded-speech'
 import type { LessonOutlineView } from '@/lib/types'
 import { computeAgeFromBirthDate } from '@/lib/user-display'
 import {
@@ -85,6 +86,9 @@ export default async function LessonPage({
         !session.act &&
         isVoiceInputConfigured()
       }
+      // O gravador das falas da Cena Viva no Estúdio da aula: a chave "Falas gravadas" dos pais
+      // (a mesma régua do Estúdio livre). Sem a gamificação, fica desligado.
+      recordedSpeech={studioRecordedSpeechAllowed(session, gam?.status === 200 ? gam.body : null)}
       ratingViewer={{
         name: activeProfile?.name ?? session?.activeProfile?.name ?? null,
         age: computeAgeFromBirthDate(activeProfile?.birthDate),

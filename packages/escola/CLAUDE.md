@@ -6,6 +6,11 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## A voz gravada da criança não abre no mural da turma (proteção do menor, 07/12/2026)
+
+`server/school-wall-play.ts` responde 409 `SCHOOL_WALL_RECORDED_VOICE` com a frase do core quando a
+leitura do member-shell lança `SchoolWallRecordedVoiceError`. Teste: `tests/professor-bff.test.ts`.
+
 ## A faixa da turma até uma acima da sugerida (proteção do menor, 07/12/2026)
 
 - **Criar turma** (`CreateClassForm` em `turmas-actions.tsx`): o seletor "Faixa da turma" só oferece

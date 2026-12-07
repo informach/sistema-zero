@@ -68,6 +68,8 @@ interface Props {
   lessonDraftsEnabled?: boolean
   /** A criança pode falar em vez de escrever para a equipe (14/10/2026). */
   voiceInput?: boolean
+  /** O gravador das falas da Cena Viva no Estúdio da aula (a chave dos pais, 07/12/2026). */
+  recordedSpeech?: boolean
 }
 
 /**
@@ -95,6 +97,7 @@ function ResumedLessonPlayer({
   shareUrl,
   lessonDraftsEnabled = false,
   voiceInput = false,
+  recordedSpeech = false,
 }: Props) {
   const router = useRouter()
   // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
@@ -237,6 +240,7 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       voiceInput,
+      recordedSpeech,
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
@@ -276,6 +280,7 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       voiceInput,
+      recordedSpeech,
       refreshLesson,
       lessonDrafts,
       draftSource,

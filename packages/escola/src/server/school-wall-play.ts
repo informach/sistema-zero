@@ -15,6 +15,7 @@ import {
   readSchoolWallProject,
   SchoolWallFileInvalidError,
   type SchoolWallProject,
+  SchoolWallRecordedVoiceError,
   type SchoolWallStorage,
   SchoolWallUnreleasedExtensionError,
 } from '@sistemazero/member-shell/server/school-wall-files'
@@ -123,6 +124,9 @@ function failure(cause: unknown): Response {
     return errorResponse(cause.code, cause.message, 409)
   // D2: o jogo com a extensão em construção (o Multiplayer escondido), com a frase da regra.
   if (cause instanceof SchoolWallUnreleasedExtensionError)
+    return errorResponse(cause.code, cause.message, 409)
+  // Proteção do menor: o jogo com a voz gravada da criança não abre para a turma, com a frase da regra.
+  if (cause instanceof SchoolWallRecordedVoiceError)
     return errorResponse(cause.code, cause.message, 409)
   if (cause instanceof SchoolWallRuntimeError) {
     if (cause.code === SCHOOL_WALL_TIMEOUT_CODE) return timedOut()

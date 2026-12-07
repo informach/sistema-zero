@@ -22,6 +22,7 @@ import {
   readSchoolWallProject,
   SchoolWallFileInvalidError,
   type SchoolWallProject,
+  SchoolWallRecordedVoiceError,
   type SchoolWallStorage,
   SchoolWallUnreleasedExtensionError,
 } from '../server/school-wall-files'
@@ -90,6 +91,8 @@ function fileFailure(req: Request, cause: unknown) {
   // D2: a regra da extensão em construção, com a frase dela (a do core).
   if (cause instanceof SchoolWallUnreleasedExtensionError)
     return error(409, cause.code, cause.message)
+  // Proteção do menor: o jogo com a voz gravada da criança, com a frase da regra (a do core).
+  if (cause instanceof SchoolWallRecordedVoiceError) return error(409, cause.code, cause.message)
   if (cause instanceof SchoolWallRuntimeError)
     return cause.code === SCHOOL_WALL_TIMEOUT_CODE ? timedOut() : error(cause.status, cause.code)
   return error(503, 'SCHOOL_WALL_FILE_UNAVAILABLE')

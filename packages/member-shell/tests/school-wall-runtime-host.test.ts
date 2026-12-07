@@ -120,6 +120,11 @@ describe('Revisão do D2: o pedido do jogo do mural na página', () => {
         },
         STUDIO_UNRELEASED_EXTENSION_REFUSAL,
       ],
+      // Proteção do menor: a voz gravada da criança, com a frase da regra.
+      [
+        { status: 409, body: { error: { code: 'SCHOOL_WALL_RECORDED_VOICE', message: 'x' } } },
+        'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
+      ],
       [{ status: 409, body: { error: { code: 'SCHOOL_WALL_SOURCE_CHANGED' } } }, null],
       [{ status: 504, body: { error: { code: 'SCHOOL_WALL_RUNTIME_UNAVAILABLE' } } }, null],
       [{ status: 503, body: null }, null],

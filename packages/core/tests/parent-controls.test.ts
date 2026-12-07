@@ -3,6 +3,7 @@ import {
   applyParentControlsPatch,
   DEFAULT_PARENT_CONTROLS,
   isParentDailyLimit,
+  parentAllowsRecordedVoices,
   parentRankingShown,
   parentShowsStreak,
   parseParentControlsPatch,
@@ -67,6 +68,16 @@ describe('chaves dos pais', () => {
     expect(parentShowsStreak({})).toBe(true)
     expect(parentShowsStreak(null)).toBe(true)
     expect(parentShowsStreak(undefined)).toBe(true)
+  })
+
+  test('o gravador das falas só aparece com a chave ligada; sem o campo, fica desligado', () => {
+    expect(parentAllowsRecordedVoices({ parentControls: { recordedVoices: true } })).toBe(true)
+    expect(parentAllowsRecordedVoices({ parentControls: { recordedVoices: false } })).toBe(false)
+    expect(parentAllowsRecordedVoices({ parentControls: {} })).toBe(false)
+    expect(parentAllowsRecordedVoices({ parentControls: DEFAULT_PARENT_CONTROLS })).toBe(false)
+    expect(parentAllowsRecordedVoices({})).toBe(false)
+    expect(parentAllowsRecordedVoices(null)).toBe(false)
+    expect(parentAllowsRecordedVoices(undefined)).toBe(false)
   })
 
   test('aplicar o pedido muda só o que veio', () => {

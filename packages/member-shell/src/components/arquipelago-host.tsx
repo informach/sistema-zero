@@ -235,6 +235,7 @@ function lerStudioConfig(value: unknown, viewerId: string): ArquipelagoStudioCon
       'narrationEnabled',
       'voiceInputEnabled',
     ].every((key) => typeof c[key] === 'boolean') ||
+    (c.recordedSpeechAllowed !== undefined && typeof c.recordedSpeechAllowed !== 'boolean') ||
     !(c.aiCredits === null || (c.aiCredits && typeof c.aiCredits === 'object'))
   )
     return null

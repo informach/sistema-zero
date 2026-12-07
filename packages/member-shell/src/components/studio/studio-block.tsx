@@ -4,6 +4,10 @@ import { compareContentFingerprints } from '@sistemazero/core/creations'
 import { isStudioProArtifact } from '@sistemazero/core/studio'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import {
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
@@ -602,13 +606,22 @@ function LessonStudioBlockView({
   // aqui re-renderizaria o editor inteiro a cada segundo de trabalho.
   const projectListeners = useRef(new Set<(project: { updatedAt?: number }) => void>())
   const onStudioProjectChange = player?.onStudioProjectChange
+  // Proteção do menor: o projeto de agora tem a voz gravada da criança? O "Mandar para o mural da
+  // escola" diz por que não vai antes de a criança tentar (o BFF recusa de novo, pelos bytes). Só
+  // muda quando a resposta muda: o mesmo booleano não re-renderiza o bloco.
+  const [hasRecordedVoice, setHasRecordedVoice] = useState(false)
   const notifyProjectChange = useCallback(
     (project: Project) => {
       for (const listener of projectListeners.current) listener(project)
       onStudioProjectChange?.(blockId, project)
+      setHasRecordedVoice(studioProjectHasRecordedVoice(project))
     },
     [onStudioProjectChange, blockId],
   )
+  // O projeto que abriu (o rascunho guardado) já vale antes da primeira mudança.
+  useEffect(() => {
+    setHasRecordedVoice(studioProjectHasRecordedVoice(seed))
+  }, [seed])
   const subscribeProjectChanges = useCallback(
     (listener: (project: { updatedAt?: number }) => void) => {
       projectListeners.current.add(listener)
@@ -1427,7 +1440,9 @@ function LessonStudioBlockView({
             refusal={
               studioProjectUsesUnreleasedExtension(content.initialProject)
                 ? STUDIO_UNRELEASED_EXTENSION_REFUSAL
-                : undefined
+                : hasRecordedVoice
+                  ? STUDIO_RECORDED_VOICE_REFUSAL
+                  : undefined
             }
           />
         ) : (
@@ -1483,6 +1498,8 @@ function LessonStudioBlockView({
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}
             share={share}
+            // O gravador das falas da Cena Viva: só com a chave dos pais (o Kids decide no servidor).
+            recordedSpeechAllowed={player?.recordedSpeech === true}
             // O "Compartilhar" da aula só habilita DEPOIS de enviar à equipe (publicar exige
             // a entrega; o members também barra com SHOWCASE_NOT_ELIGIBLE). Depois dele,
             // compartilhar de novo ATUALIZA o mesmo post (sem trava de uma vez só).

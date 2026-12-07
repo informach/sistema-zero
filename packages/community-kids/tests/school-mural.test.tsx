@@ -306,6 +306,10 @@ describe('C4: o Mural da escola no tablet (K5)', () => {
     expect(schoolWallSendText(409, 'SCHOOL_WALL_UNRELEASED_EXTENSION')).toBe(
       STUDIO_UNRELEASED_EXTENSION_REFUSAL,
     )
+    // Proteção do menor: o jogo com a voz gravada da criança diz por que não vai.
+    expect(schoolWallSendText(409, 'SCHOOL_WALL_RECORDED_VOICE')).toBe(
+      'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
+    )
     // O código antigo (o mural só com JavaScript) não existe mais: cai na falha genérica.
     expect(schoolWallSendText(409, 'SCHOOL_WALL_ONLY_JAVASCRIPT')).toBe(
       SCHOOL_WALL_TEXTS.sendFailed,

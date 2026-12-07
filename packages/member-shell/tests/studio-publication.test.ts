@@ -1,4 +1,4 @@
-import { afterEach, expect, mock, spyOn, test } from 'bun:test'
+import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { createHash } from 'node:crypto'
 import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import { STUDIO_PRO_TEMPLATE_IDS, type StudioProPublication } from '@sistemazero/core/studio'
@@ -11,7 +11,9 @@ const env = await import('../src/lib/env')
 const storage = await import('../src/server/r2')
 const optimizer = await import('../src/server/image-optimizer')
 const { createStudioRoutes } = await import('../src/routes/studio')
-const { studioPublicProject } = await import('../src/server/studio-publication')
+const { StudioPublicationError, studioPublicProject } = await import(
+  '../src/server/studio-publication'
+)
 const originalFetch = globalThis.fetch
 afterEach(() => {
   mock.restore()
@@ -483,5 +485,182 @@ test('a Hub schema rejection reaches the author as a sentence, keeping the code 
   })
   expect(await (await f.publish()).json()).toEqual({
     error: { code: 'FORBIDDEN', message: 'Você ainda não tem o Estúdio Completo.' },
+  })
+})
+
+describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
+  const REFUSAL =
+    'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.'
+  const sound = (name: string, extra: Record<string, unknown> = {}) => ({
+    id: name,
+    name,
+    kind: 'audio' as const,
+    source: 'upload' as const,
+    dataUrl: 'data:audio/mpeg;base64,CCCC',
+    ...extra,
+  })
+  const withSounds = (...assets: ReturnType<typeof sound>[]) => ({
+    ...createBlankProjectSnapshot('voz-da-crianca', 'Cena'),
+    assets,
+  })
+
+  test('a projeção pública recusa a fala pelo nome ou pela marca, com o código próprio', () => {
+    for (const project of [
+      withSounds(sound('fala-1')),
+      withSounds(sound('oi-gato', { capture: 'microphone' })),
+    ]) {
+      let caught: unknown
+      try {
+        studioPublicProject(project)
+      } catch (error) {
+        caught = error
+      }
+      expect(caught).toBeInstanceOf(StudioPublicationError)
+      expect(caught).toMatchObject({ status: 409, code: 'STUDIO_RECORDED_VOICE', message: REFUSAL })
+    }
+    expect(studioPublicProject(withSounds(sound('musica'))).assets).toHaveLength(1)
+  })
+
+  const playId = '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+  const revision = 'c'.repeat(64)
+  const classicState = {
+    publicationVersion: 1,
+    programmingLanguage: 'javascript',
+    kind: 'classic',
+    playId,
+    version: 2,
+    activeRevision: revision,
+    disabled: false,
+    revisions: [
+      {
+        id: revision,
+        sourceHash: 'd'.repeat(64),
+        artifactHash: 'e'.repeat(64),
+        createdAt: 1,
+        classic: true,
+      },
+    ],
+  }
+
+  function runtime(source: string | null) {
+    spyOn(env, 'getEnv').mockReturnValue({
+      ...env.getEnv(),
+      STUDIO_PRO_RUNTIME_URL: 'https://runtime.test',
+      STUDIO_PRO_RUNTIME_TOKEN: 'runtime-secret-fixture',
+    })
+    const operations: string[] = []
+    const fetcher = mock(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const input = JSON.parse(String(init?.body))
+      operations.push(input.operation)
+      if (input.operation === 'source' || input.operation === 'resolve')
+        return Response.json(source === null ? null : { source, publication: classicState })
+      if (input.operation === 'activate') return Response.json(classicState)
+      throw new Error(`Unexpected command ${input.operation}`)
+    })
+    globalThis.fetch = Object.assign(fetcher, { preconnect: originalFetch.preconnect })
+    const owner = crypto.randomUUID()
+    const touched: string[] = []
+    const routes = createStudioRoutes({
+      media: {
+        requireUploadSession: async () => ({
+          id: owner,
+          role: 'student',
+          activeProfile: { accountId: owner },
+        }),
+      },
+      members: {},
+      hub: {
+        touchShowcase: async (id: string) => {
+          touched.push(id)
+          return { status: 200, body: null }
+        },
+        resolveStudioPlay: async () => ({ status: 200, body: { visible: true } }),
+      },
+    } as never)
+    const activate = (disabled = false) =>
+      routes.studioPublication.POST(
+        new Request('https://kids.test/api/studio/publication', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            operation: 'activate',
+            playId,
+            requestId: crypto.randomUUID(),
+            expectedVersion: 2,
+            revision,
+            disabled,
+          }),
+        }),
+      )
+    return { routes, operations, touched, activate }
+  }
+
+  test('reativar uma versão com a voz da criança é recusado antes de mudar o link', async () => {
+    const r = runtime(JSON.stringify(withSounds(sound('fala-2'))))
+    const response = await r.activate()
+    expect(response.status).toBe(409)
+    expect(((await response.json()) as { error: unknown }).error).toEqual({
+      code: 'STUDIO_RECORDED_VOICE',
+      message: REFUSAL,
+    })
+    expect(r.operations).toEqual(['source'])
+    expect(r.touched).toEqual([])
+  })
+
+  for (const [label, source] of [
+    ['sem a fonte', null],
+    ['fonte que não é JSON', 'não é json'],
+    ['fonte que não abre como projeto', JSON.stringify({ forma: 'torta' })],
+  ] as const)
+    test(`a versão que não dá para conferir (${label}) também não é reativada`, async () => {
+      const r = runtime(source)
+      const response = await r.activate()
+      expect(response.status).toBe(409)
+      expect(((await response.json()) as { error: { message: string } }).error.message).toBe(
+        'Não deu para conferir esta versão, então ela não foi reativada.',
+      )
+      expect(r.operations).toEqual(['source'])
+    })
+
+  test('desativar não torna nada público: segue sem ler a fonte', async () => {
+    const off = runtime(JSON.stringify(withSounds(sound('fala-2'))))
+    expect((await off.activate(true)).status).toBe(200)
+    expect(off.operations).toEqual(['activate'])
+  })
+
+  test('reativar uma versão sem fala gravada segue como antes', async () => {
+    const r = runtime(JSON.stringify(withSounds(sound('musica'))))
+    expect((await r.activate()).status).toBe(200)
+    expect(r.operations).toEqual(['source', 'activate'])
+    expect(r.touched).toEqual([playId])
+  })
+
+  test('jogar e remixar: a versão ativa com a voz da criança não sai, mesmo com o retrato limpo', async () => {
+    const objects = new Map<string, string>([
+      [`studio/play/${playId}.json`, JSON.stringify(withSounds(sound('musica')))],
+    ])
+    spyOn(storage, 'r2GetObjectPrivate').mockImplementation(async (key) => {
+      const text = objects.get(key)
+      if (!text) throw new Error('Missing object')
+      return {
+        body: new Blob([text]).stream(),
+        contentType: 'application/json',
+        contentLength: text.length,
+      }
+    })
+    const play = async (source: string) => {
+      const r = runtime(source)
+      return r.routes.studioPlay.GET(new Request(`https://kids.test/api/studio/play/${playId}`), {
+        params: Promise.resolve({ id: playId }),
+      })
+    }
+    const refused = await play(
+      JSON.stringify(withSounds(sound('falou', { capture: 'microphone' }))),
+    )
+    expect(refused.status).toBe(409)
+    expect(((await refused.json()) as { error: { code: string } }).error.code).toBe(
+      'STUDIO_RECORDED_VOICE',
+    )
+    expect((await play(JSON.stringify(withSounds(sound('musica'))))).status).toBe(200)
   })
 })

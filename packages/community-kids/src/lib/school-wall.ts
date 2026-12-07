@@ -1,4 +1,5 @@
 import { parseSchoolWallPostView, SCHOOL_WALL_TEXTS } from '@sistemazero/core/institutions'
+import { STUDIO_RECORDED_VOICE_REFUSAL } from '@sistemazero/core/studio/recorded-voice'
 import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 
 /**
@@ -10,6 +11,8 @@ export function schoolWallSendText(status: number, code: string | null): string 
     return SCHOOL_WALL_TEXTS.sendClosed
   // D2: o jogo que usa uma extensão ainda em construção (o Multiplayer escondido) não vai ao mural.
   if (code === 'SCHOOL_WALL_UNRELEASED_EXTENSION') return STUDIO_UNRELEASED_EXTENSION_REFUSAL
+  // Proteção do menor: o jogo com a voz gravada da criança não vai para a turma.
+  if (code === 'SCHOOL_WALL_RECORDED_VOICE') return STUDIO_RECORDED_VOICE_REFUSAL
   if (
     code === 'SCHOOL_WALL_NOT_SAVED' ||
     code === 'SCHOOL_WALL_SOURCE_CHANGED' ||

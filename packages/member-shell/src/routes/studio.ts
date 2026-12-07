@@ -24,6 +24,11 @@ import {
   StudioReservationRetirementSchema,
 } from '@sistemazero/core/studio/publication-reservation'
 import {
+  STUDIO_RECORDED_VOICE,
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   StudioFreeRuntimeDecisionSchema,
   StudioLessonRuntimeDecisionSchema,
   StudioLivePublicationRuntimeDecisionSchema,
@@ -76,6 +81,7 @@ import {
   studioProRuntimePublicStatus,
 } from '../server/studio-pro-runtime'
 import {
+  assertStudioProjectWithoutRecordedVoice,
   callStudioPublication,
   isStudioClassicHistoryProject,
   prepareStudioPublicProject,
@@ -160,6 +166,16 @@ const unreleasedExtension = () =>
         message: STUDIO_UNRELEASED_EXTENSION_REFUSAL,
       },
     },
+    { status: 409 },
+  )
+/**
+ * Proteção do menor (07/12/2026): a fala gravada pela criança nunca fica pública (Mural, link de
+ * jogar, remix). Entregar à professora e a galeria da aula não passam por aqui. A frase e o código
+ * são os de todos os caminhos (`core/studio/recorded-voice`).
+ */
+const recordedVoice = () =>
+  NextResponse.json(
+    { error: { code: STUDIO_RECORDED_VOICE, message: STUDIO_RECORDED_VOICE_REFUSAL } },
     { status: 409 },
   )
 /** The client shows `error.message`; without it the author only saw a generic failure. */
@@ -923,6 +939,7 @@ export function createStudioRoutes(deps: {
         const project = await prepareEditableStudioProject(submitted.body.project)
         if (!project) return invalid()
         if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice()
         publicationProject = await prepareStudioPublicProject(project)
         requiredPintaRuntimeFeatures = studioRequiredPintaRuntimeFeatures(project)
         studioMeta = publicMetadata(project)
@@ -1294,6 +1311,7 @@ export function createStudioRoutes(deps: {
         const project = await prepareEditableStudioProject(rawProject)
         if (!project) return invalid()
         if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice()
         publicationProject = await prepareStudioPublicProject(project)
         requiredPintaRuntimeFeatures = studioRequiredPintaRuntimeFeatures(project)
         studioMeta = publicMetadata(project)
@@ -1707,6 +1725,9 @@ export function createStudioRoutes(deps: {
           }
         }
         if (!project) throw new ProjectDocumentError('invalid-document', 'Projeto inválido.')
+        // Segunda barreira da voz gravada da criança, sobre o que vai mesmo para jogar e copiar: a
+        // versão ativa do serviço de versões (que pode ser uma reativada) ou o retrato antigo.
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice()
         const headers: Record<string, string> = {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'private, no-store',
@@ -1979,6 +2000,15 @@ export function createStudioRoutes(deps: {
             await publicationStatus(input.context, owner, request.signal, input.compare === true),
             { headers: { 'Cache-Control': 'no-store' } },
           )
+        // Reativar uma versão torna pública a fonte dela: a voz gravada da criança não volta ao
+        // link. A versão que não dá para ler e conferir também não é reativada (desativar segue).
+        if (input.operation === 'activate' && !input.disabled)
+          await assertRevisionWithoutRecordedVoice(
+            input.playId,
+            input.revision,
+            owner,
+            request.signal,
+          )
         const result = await callStudioPublication({ ...input, owner }, request.signal)
         // Restaurar ou desativar uma versão também é atualizar o jogo publicado.
         if (
@@ -1993,6 +2023,37 @@ export function createStudioRoutes(deps: {
         return publicationError(error)
       }
     },
+  }
+
+  /**
+   * Proteção do menor: lê a fonte da revisão que vai ser reativada e confere a voz gravada. Sem a
+   * fonte (o serviço não a devolve ou ela não abre como projeto), recusa: reativar às cegas poderia
+   * tornar pública uma voz. O `/jogar` confere de novo a versão ativa.
+   */
+  async function assertRevisionWithoutRecordedVoice(
+    playId: string,
+    revision: string,
+    owner: string,
+    signal: AbortSignal,
+  ): Promise<void> {
+    const unreadable = () =>
+      new StudioPublicationError(
+        409,
+        'Não deu para conferir esta versão, então ela não foi reativada.',
+      )
+    const read = await callStudioPublication(
+      { operation: 'source', playId, owner, revision },
+      signal,
+    )
+    if (!read || !('source' in read)) throw unreadable()
+    let project: EditableStudioProject | null
+    try {
+      project = await prepareEditableStudioProject(JSON.parse(read.source))
+    } catch {
+      throw unreadable()
+    }
+    if (!project) throw unreadable()
+    assertStudioProjectWithoutRecordedVoice(project)
   }
 
   /**

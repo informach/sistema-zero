@@ -1484,3 +1484,28 @@ test('o pedido acima do teto do envio diz que o projeto ficou grande, nunca "ten
   expect(body.error.code).toBe('PROJECT_TOO_LARGE')
   expect(body.error.message).toContain('grande demais para publicar')
 })
+
+for (const context of ['free', 'lesson', 'live'] as const)
+  test(`${context}: a voz gravada da criança num projeto Python não é publicada (proteção do menor)`, async () => {
+    const f = await fixture('classic', context)
+    f.project.assets = [
+      {
+        id: 'fala-1',
+        name: 'fala-1',
+        kind: 'audio',
+        source: 'upload',
+        dataUrl: 'data:audio/mpeg;base64,CCCC',
+        proPath: 'assets/fala-1.mp3',
+      },
+    ]
+    const refused = await f.publish()
+    expect(refused.status).toBe(409)
+    expect((await refused.json()).error).toEqual({
+      code: 'STUDIO_RECORDED_VOICE',
+      message:
+        'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
+    })
+    expect(f.state.calls).not.toContain('promote-python')
+    expect(f.state.posts).toBe(0)
+    expect(f.publicObjects.size).toBe(0)
+  })
