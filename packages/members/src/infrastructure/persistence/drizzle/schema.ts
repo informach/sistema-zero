@@ -73,7 +73,12 @@ export { creationSubjectGenerations } from './creation-subject-generation.schema
 export * from './pensa-subject-schema'
 
 import type { AccessAction, AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
+import {
+  LEARNING_AREA_AUDIENCES,
+  type LearningAreaAudience,
+} from '@sistemazero/core/band-authoring'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
@@ -102,6 +107,7 @@ import type {
 } from '@sistemazero/core/creations/studio-sealed-storage'
 import type { StudioSealedTicket } from '@sistemazero/core/creations/studio-sealed-writer'
 import type { HelpTutorialDocument } from '@sistemazero/core/help'
+import { INSTITUTION_GRADES, type InstitutionGrade } from '@sistemazero/core/institutions'
 import type {
   AdultCreatorCapability,
   AdultJourneyPolicy,
@@ -145,6 +151,7 @@ import type { MoradaHouse } from '@sistemazero/core/morada'
 import type { Palette } from '@sistemazero/core/palette'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
 import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
+import { SOCIOEMOTIONAL_SKILLS, type SocioemotionalSkill } from '@sistemazero/core/socioemotional'
 import type {
   StudioProAssistanceJournal,
   StudioProBuilderCost,
@@ -502,11 +509,28 @@ export const courses = members.table(
     origin: text('origin').$type<CourseOrigin>().notNull().default('app_specific'),
     destination: text('destination').$type<CourseDestination>(),
     metadata: jsonb('metadata').$type<Record<string, unknown>>(),
+    // Trilhas por faixa (T5, migration 0292): a faixa do curso (nula = ainda sem faixa: não entra em
+    // trilha das crianças), "para todas as idades", a área principal (slug permanente) e o curso de
+    // apoio de uma faixa anterior. Gravados só pela rota das marcações (`band-markings`).
+    ageBand: text('age_band').$type<AgeBand>(),
+    allAges: boolean('all_ages').notNull().default(false),
+    primaryAreaSlug: text('primary_area_slug').references(() => learningAreas.slug, {
+      onDelete: 'restrict',
+    }),
+    supportCourseId: uuid('support_course_id').references((): AnyPgColumn => courses.id, {
+      onDelete: 'set null',
+    }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('courses_slug_uq').on(t.slug),
+    check(
+      'courses_age_band_check',
+      sql`${t.ageBand} is null or ${t.ageBand} in (${sqlList(AGE_BANDS)})`,
+    ),
+    check('courses_support_course_check', sql`${t.supportCourseId} is distinct from ${t.id}`),
+    index('courses_age_band_idx').on(t.ageBand),
     uniqueIndex('courses_career_slot_uq')
       .on(t.audience, t.level, t.track, t.careerSlot)
       .where(sql`${t.careerSlot} is not null`),
@@ -542,6 +566,116 @@ export const courses = members.table(
     check(
       'courses_parents_off_journey_check',
       sql`${t.learner} = 'child' or (${t.audience} = 'kids' and ${t.modality} = 'recorded' and ${t.careerSlot} is null)`,
+    ),
+  ],
+)
+
+// ── Trilhas por faixa (T5, migration 0292) ──────────────────────────────────────────────────────
+
+/**
+ * As áreas das trilhas (a trilha é área × faixa). O `slug` é permanente: revisões publicadas de
+ * atividades o guardam. Área não se apaga, arquiva. As padrão (`DEFAULT_LEARNING_AREAS` do core)
+ * entram pela migration 0292.
+ */
+export const learningAreas = members.table(
+  'learning_areas',
+  {
+    slug: text('slug').primaryKey(),
+    name: varchar('name', { length: 60 }).notNull(),
+    fromBand: text('from_band').$type<AgeBand>().notNull(),
+    toBand: text('to_band').$type<AgeBand>().notNull(),
+    audience: text('audience').$type<LearningAreaAudience>().notNull(),
+    sortOrder: smallint('sort_order').notNull().default(0),
+    archivedAt: timestamp('archived_at', { withTimezone: true }),
+    updatedBy: uuid('updated_by'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check(
+      'learning_areas_slug_check',
+      sql`${t.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(${t.slug}) between 2 and 40`,
+    ),
+    check('learning_areas_name_check', sql`char_length(btrim(${t.name})) between 2 and 60`),
+    check(
+      'learning_areas_bands_check',
+      sql`${t.fromBand} in (${sqlList(AGE_BANDS)}) and ${t.toBand} in (${sqlList(AGE_BANDS)}) and array_position(array[${sqlList(AGE_BANDS)}]::text[], ${t.fromBand}) <= array_position(array[${sqlList(AGE_BANDS)}]::text[], ${t.toBand})`,
+    ),
+    check(
+      'learning_areas_audience_check',
+      sql`${t.audience} in (${sqlList(LEARNING_AREA_AUDIENCES)}) and (${t.audience} = 'learners' or ${t.fromBand} = 'realizador')`,
+    ),
+    check('learning_areas_sort_check', sql`${t.sortOrder} between 0 and 999`),
+  ],
+)
+
+/**
+ * O que a equipe mudou em cada faixa (as idades são fixas). Nulo = o padrão do core
+ * (`AGE_BAND_DEFINITIONS`); a vista junta os dois (`ageBandSettingsView`).
+ */
+export const ageBandSettings = members.table(
+  'age_band_settings',
+  {
+    band: text('band').$type<AgeBand>().primaryKey(),
+    displayName: varchar('display_name', { length: 30 }),
+    color: varchar('color', { length: 7 }),
+    phrase: varchar('phrase', { length: 200 }),
+    suggestedGrades: jsonb('suggested_grades').$type<InstitutionGrade[]>(),
+    guideCourseId: uuid('guide_course_id').references(() => courses.id, { onDelete: 'set null' }),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('age_band_settings_band_check', sql`${t.band} in (${sqlList(AGE_BANDS)})`),
+    check(
+      'age_band_settings_color_check',
+      sql`${t.color} is null or ${t.color} ~ '^#[0-9a-f]{6}$'`,
+    ),
+    check(
+      'age_band_settings_grades_check',
+      sql`${t.suggestedGrades} is null or (jsonb_typeof(${t.suggestedGrades}) = 'array' and ${t.suggestedGrades} <@ to_jsonb(array[${sqlList(INSTITUTION_GRADES)}]::text[]))`,
+    ),
+  ],
+)
+
+/**
+ * As habilidades da BNCC do curso todo (as das aulas ficam em `lesson_curriculum_refs` e entram
+ * sozinhas). Só o código: o texto vem do catálogo oficial do core (`findBnccSkill`).
+ */
+export const courseCurriculumRefs = members.table(
+  'course_curriculum_refs',
+  {
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    code: varchar('code', { length: 16 }).notNull(),
+    position: smallint('position').notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'course_curriculum_refs_pk', columns: [t.courseId, t.code] }),
+    uniqueIndex('course_curriculum_refs_position_uq').on(t.courseId, t.position),
+    check(
+      'course_curriculum_refs_code_check',
+      sql`${t.code} ~ '^(EI|EF|EM)[0-9]{2}[A-Z]{2,3}[0-9]{2,3}$'`,
+    ),
+    check('course_curriculum_refs_position_check', sql`${t.position} between 0 and 19`),
+  ],
+)
+
+/** As competências socioemocionais que o curso pede de verdade (prática, nunca nota). */
+export const courseSocioSkills = members.table(
+  'course_socio_skills',
+  {
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    skill: text('skill').$type<SocioemotionalSkill>().notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'course_socio_skills_pk', columns: [t.courseId, t.skill] }),
+    check(
+      'course_socio_skills_skill_check',
+      sql`${t.skill} in (${sqlList(SOCIOEMOTIONAL_SKILLS)})`,
     ),
   ],
 )

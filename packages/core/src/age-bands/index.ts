@@ -41,6 +41,8 @@ export interface AgeBandDefinition {
   readonly defaultColor: string
   /** Anos escolares em que a faixa é sugerida ao criar uma turma (referência do guia). */
   readonly suggestedGrades: readonly InstitutionGrade[]
+  /** A frase padrão da faixa (o que se trabalha nela), editável na autoria. */
+  readonly defaultPhrase: string
 }
 
 export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> = {
@@ -52,6 +54,7 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
     ageLabel: '5 e 6 anos',
     defaultColor: '#a34a00',
     suggestedGrades: ['ef1'],
+    defaultPhrase: 'Brincar, explorar e criar com imagem, som e toque, com um adulto por perto.',
   },
   explorador: {
     band: 'explorador',
@@ -61,6 +64,7 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
     ageLabel: '7 e 8 anos',
     defaultColor: '#0b6b74',
     suggestedGrades: ['ef2', 'ef3'],
+    defaultPhrase: 'Seguir, mudar e explicar pequenas sequências, com apoio de imagem e fala.',
   },
   construtor: {
     band: 'construtor',
@@ -70,6 +74,7 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
     ageLabel: '9 e 10 anos',
     defaultColor: '#1b5cf3',
     suggestedGrades: ['ef4', 'ef5'],
+    defaultPhrase: 'Planejar, testar e corrigir jogos com regras, placar e repetição.',
   },
   inventor: {
     band: 'inventor',
@@ -79,6 +84,7 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
     ageLabel: '11 e 12 anos',
     defaultColor: '#6b3fd1',
     suggestedGrades: ['ef6', 'ef7'],
+    defaultPhrase: 'Dividir problemas, combinar ideias e criar jogos com mais de uma fase.',
   },
   arquiteto: {
     band: 'arquiteto',
@@ -88,6 +94,7 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
     ageLabel: '13 e 14 anos',
     defaultColor: '#0b7a3e',
     suggestedGrades: ['ef8', 'ef9'],
+    defaultPhrase: 'Projetar sistemas, usar código de verdade e explicar as próprias decisões.',
   },
   visionario: {
     band: 'visionario',
@@ -97,6 +104,7 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
     ageLabel: '15 a 17 anos',
     defaultColor: '#a3271f',
     suggestedGrades: ['em1', 'em2', 'em3'],
+    defaultPhrase: 'Criar projetos completos, pesquisar e mostrar o trabalho para o mundo.',
   },
   realizador: {
     band: 'realizador',
@@ -106,6 +114,7 @@ export const AGE_BAND_DEFINITIONS: Readonly<Record<AgeBand, AgeBandDefinition>> 
     ageLabel: '18 anos ou mais',
     defaultColor: '#121a30',
     suggestedGrades: [],
+    defaultPhrase: 'Aprender no próprio ritmo e acompanhar quem aprende em casa.',
   },
 }
 

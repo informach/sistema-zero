@@ -1,0 +1,83 @@
+import { UnauthorizedError } from '@sistemazero/core/http'
+import { Elysia, t } from 'elysia'
+import type { BandAuthoringService } from '../../../application/band-authoring/band-authoring.service'
+import { assertInternalCaller, resolveUserId } from '../auth'
+import { editorialActor, type Headers } from './editorial.routes'
+
+export interface BandAuthoringRoutesDeps {
+  bands: BandAuthoringService
+  internalToken: string | undefined
+  requireAdminEnabled: boolean
+}
+
+const Uuid = t.String({ format: 'uuid' })
+/** Corpo validado no serviço pelo schema estrito do Core (campo estranho = 400). */
+const Body = t.Unknown()
+
+/**
+ * Trilhas por faixa (T5): a autoria das faixas, das áreas e das marcações de cada curso (só a
+ * sessão própria da equipe, como a Publicação) e a leitura das faixas e áreas para as telas.
+ */
+export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
+  const actor = (headers: Headers) => editorialActor(headers, deps.requireAdminEnabled)
+  return (
+    new Elysia({ name: 'band-authoring' })
+      .onRequest(({ set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+      })
+      .onTransform(({ headers }) => {
+        if (!deps.internalToken?.trim())
+          throw new UnauthorizedError('Origem interna não configurada.')
+        assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+      })
+      .get('/members/admin/age-bands', async ({ headers }) => {
+        actor(headers)
+        const [bands, areas] = await Promise.all([deps.bands.bands(), deps.bands.areas()])
+        return { bands, areas }
+      })
+      .patch(
+        '/members/admin/age-bands/:band',
+        ({ headers, params, body }) =>
+          deps.bands.updateBand({ userId: actor(headers).userId }, params.band, body),
+        { params: t.Object({ band: t.String({ maxLength: 20 }) }), body: Body },
+      )
+      .post(
+        '/members/admin/learning-areas',
+        ({ headers, body, set }) => {
+          const who = actor(headers)
+          set.status = 201
+          return deps.bands.createArea({ userId: who.userId }, body)
+        },
+        { body: Body },
+      )
+      .patch(
+        '/members/admin/learning-areas/:slug',
+        ({ headers, params, body }) =>
+          deps.bands.updateArea({ userId: actor(headers).userId }, params.slug, body),
+        { params: t.Object({ slug: t.String({ maxLength: 40 }) }), body: Body },
+      )
+      .get(
+        '/members/admin/courses/:id/band-markings',
+        ({ headers, params }) => {
+          actor(headers)
+          return deps.bands.courseMarkings(params.id)
+        },
+        { params: t.Object({ id: Uuid }) },
+      )
+      .put(
+        '/members/admin/courses/:id/band-markings',
+        ({ headers, params, body }) => {
+          actor(headers)
+          return deps.bands.updateCourseMarkings(params.id, body)
+        },
+        { params: t.Object({ id: Uuid }), body: Body },
+      )
+      // As faixas como as telas mostram (nome, cor, frase) e as áreas em uso. Qualquer sessão com
+      // conta lê: não há dado de pessoa.
+      .get('/members/age-bands', async ({ headers }) => {
+        resolveUserId(headers)
+        const [bands, areas] = await Promise.all([deps.bands.bands(), deps.bands.areas()])
+        return { bands, areas: areas.filter((area) => !area.archived) }
+      })
+  )
+}

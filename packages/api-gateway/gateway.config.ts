@@ -17,6 +17,7 @@ import { activityPlayerGatewayRoutes } from './src/infrastructure/config/activit
 import { aiGatewayFromEnv } from './src/infrastructure/config/ai-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
+import { bandAuthoringGatewayRoutes } from './src/infrastructure/config/band-authoring-routes'
 import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
@@ -1888,6 +1889,8 @@ const config: GatewayConfigInput = {
     ...lessonCurriculumRefsGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    // Trilhas por faixa (T5): faixas, áreas e marcações dos cursos.
+    ...bandAuthoringGatewayRoutes(membersInternalTransforms),
     ...earlyExitAuthorityGatewayRoutes(authInternalTransforms, FUNNEL_INTERNAL_TOKEN),
     ...familyEarlyExitGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...familyRiderReviewGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),

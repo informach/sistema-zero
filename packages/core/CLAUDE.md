@@ -16,6 +16,11 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
   Contrato S2S do Auth: `ProfileAgeBandsRequestSchema` (1 a 100 uuids, estrito) e
   `ProfileAgeBandsResponseSchema` `{ today, bands: [{ profileId, band }] }` via `profileAgeBandFact`.
   ⚠️ Sem o dia da próxima mudança: com a faixa, ele revelaria a data de nascimento.
+  `band-authoring` (T5): áreas (`DEFAULT_LEARNING_AREAS`, slug permanente em `area-slug.ts`, módulo
+  leve que a ficha da atividade usa sem carregar a BNCC), configurações das faixas (o banco guarda só
+  o que mudou; `ageBandSettingsView` junta com `AGE_BAND_DEFINITIONS`, que ganhou `defaultPhrase`) e
+  as marcações do curso (`CourseBandMarkingsSchema`, só códigos do catálogo da BNCC;
+  `effectiveCourseBncc`).
   A faixa da TURMA mora em `institutions`: `SCHOOL_CLASS_AGE_BANDS` (sem `realizador`),
   `isSchoolClassAgeBand`, `suggestedSchoolClassAgeBand(grade)` e o contrato S2S
   `ProfileClassBandsRequestSchema/ResponseSchema` (`school-age-bands.ts`: a turma vigente e o piso).

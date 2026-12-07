@@ -53,6 +53,7 @@ import { adultProfileRoutes } from './routes/adult-profile.routes'
 import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { arquipelagoCoinsRoutes } from './routes/arquipelago-coins.routes'
 import { arquipelagoInternalRoutes } from './routes/arquipelago-internal.routes'
+import { bandAuthoringRoutes } from './routes/band-authoring.routes'
 import { canonicalConversationRoutes } from './routes/canonical-conversation.routes'
 import { canonicalCreationRetirementRoutes } from './routes/canonical-creation-retirement.routes'
 import { type CenariosRoutesDeps, cenariosRoutes } from './routes/cenarios.routes'
@@ -170,6 +171,8 @@ export interface HttpDeps {
   supportRouting?: Parameters<typeof supportRoutingRoutes>[0]
   /** Publicação (melhoria do admin, Lote 8): esteira, qualificação e quem faz cada conteúdo. */
   editorial?: Parameters<typeof editorialRoutes>[0]
+  /** Trilhas por faixa (T5): faixas, áreas e marcações dos cursos. */
+  bandAuthoring?: Parameters<typeof bandAuthoringRoutes>[0]
   /** Dúvidas das aulas (melhoria do admin, Lote 10): a triagem da equipe. */
   lessonQuestions?: Parameters<typeof lessonQuestionRoutes>[0]
   activityPlayer?: Parameters<typeof activityPlayerRoutes>[0]
@@ -653,6 +656,7 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
+  app.use(deps.bandAuthoring ? bandAuthoringRoutes(deps.bandAuthoring) : new Elysia())
   app.use(deps.lessonQuestions ? lessonQuestionRoutes(deps.lessonQuestions) : new Elysia())
   app.use(deps.activityPlayer ? activityPlayerRoutes(deps.activityPlayer) : new Elysia())
   app.use(deps.activityGuidance ? activityGuidanceRoutes(deps.activityGuidance) : new Elysia())

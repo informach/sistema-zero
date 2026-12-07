@@ -21,6 +21,7 @@ import {
   ACTIVITY_LIBRARY_ERROR_STATUS,
   ActivityPublicationRefusedError,
 } from '../../domain/activity-library/errors'
+import { BAND_AUTHORING_ERROR_STATUS } from '../../domain/band-authoring/band-authoring'
 import {
   CenarioArquivoAusenteError,
   CenarioArquivoSaindoError,
@@ -67,6 +68,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   ...ACTIVITY_ATTEMPT_ERROR_STATUS,
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
   ...EDITORIAL_ERROR_STATUS,
+  ...BAND_AUTHORING_ERROR_STATUS,
   ...LESSON_QUESTION_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,

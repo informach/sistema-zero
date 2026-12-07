@@ -1889,6 +1889,12 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
+    // Trilhas por faixa (T5): faixas, áreas e marcações dos cursos.
+    bandAuthoring: {
+      bands: new BandAuthoringService(new DrizzleBandAuthoringRepository(db)),
+      internalToken: env.INTERNAL_API_TOKEN,
+      requireAdminEnabled: env.REQUIRE_ADMIN,
+    },
     lessonQuestions: {
       health: new CourseHealthService(courseHealth, clock),
       indicators: new LearningIndicatorsService(new DrizzleLearningIndicatorsRepository(db), clock),
@@ -2654,6 +2660,7 @@ import { accessRightsHttpDeps, createAccessRights } from './access-rights.compos
 import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
+import { BandAuthoringService } from './application/band-authoring/band-authoring.service'
 import { CourseHealthService } from './application/editorial/course-health.service'
 import { EditorialService } from './application/editorial/editorial.service'
 import { EditorialTrackService } from './application/editorial/editorial-track.service'
@@ -2679,6 +2686,7 @@ import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructur
 import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
+import { DrizzleBandAuthoringRepository } from './infrastructure/persistence/drizzle/band-authoring.repository'
 import { DrizzleCourseHealthRepository } from './infrastructure/persistence/drizzle/course-health.repository'
 import {
   DrizzleEditorialRepository,

@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/members
 
+## Faixas, áreas e marcações dos cursos (07/12/2026, trilhas por faixa, lote T5, migration 0292)
+
+- **Tabelas** (`schema.ts`, junto de `courses`): `learning_areas` (slug permanente; área não se
+  apaga, arquiva; FK `restrict` dos cursos; as padrão de `DEFAULT_LEARNING_AREAS` entram pela 0292,
+  e um teste confere SQL × core), `age_band_settings` (só o que mudou; o resto vem de
+  `AGE_BAND_DEFINITIONS`), `course_curriculum_refs` (só o código, texto do catálogo do core) e
+  `course_socio_skills`. Em `courses`: `age_band` (nula = sem faixa: fora das trilhas das crianças),
+  `all_ages`, `primary_area_slug` e `support_course_id` (`set null`). Sem dado de pessoa (só
+  `updated_by` da equipe).
+- **`BandAuthoringService`** (`application/band-authoring/`): forma pelo core
+  (`@sistemazero/core/band-authoring`); aqui o que depende do banco: área em uso que cobre a faixa,
+  curso de apoio de faixa ANTERIOR, curso para pais só no Realizador e na área dos pais (e a área dos
+  pais só deles), guia da faixa que existe. Erros `BAND_AUTHORING_*` (400/404/409); a mensagem do zod
+  nunca sai em inglês (só as regras próprias do core falam; as de forma viram "Confira o campo X").
+- **Rotas** (`band-authoring.routes.ts`, guarda da Publicação: token interno configurado e sessão
+  própria da equipe): `GET/PATCH /members/admin/age-bands[/:band]`, `POST/PATCH
+  /members/admin/learning-areas[/:slug]`, `GET/PUT /members/admin/courses/:id/band-markings` e a
+  leitura `GET /members/age-bands` (qualquer conta ativa, também a criança). Borda:
+  `api-gateway/src/infrastructure/config/band-authoring-routes.ts`.
+- **BNCC efetiva** do curso = a do curso todo + a das aulas que ainda não apareceram
+  (`effectiveCourseBncc`); a posição da aula conta TODAS as aulas do curso (módulo, aula, id).
+- **Atividade:** a ficha (`core/src/activity-library/record.ts`) ganhou `ageBand`, `learningArea`
+  (slug) e `socioSkills`, opcionais (revisões antigas seguem válidas). Sem coluna à parte em
+  `activities`: a faixa é lida da revisão vigente (imutável), sem cópia para manter em dia.
+- Testes: `tests/unit/band-authoring.test.ts` e `tests/db/band-authoring.test.ts` (banco novo com
+  as migrations reais, opt-in por `ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## A faixa efetiva de quem aprende (07/12/2026, trilhas por faixa, lote T4, migration 0291)
 
 Frente em `docs/implantacao/trilhas-faixas/README.md`.

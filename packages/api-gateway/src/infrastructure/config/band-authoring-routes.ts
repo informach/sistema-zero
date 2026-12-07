@@ -1,0 +1,47 @@
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
+import type { GatewayConfigInput } from './gateway-config.schema'
+
+type Route = NonNullable<GatewayConfigInput['routes']>[number]
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH'
+
+/**
+ * Trilhas por faixa (T5): a autoria das faixas, das áreas e das marcações de cada curso. A equipe
+ * lê; mudar é da administração (o Members confere de novo o papel e a sessão própria). A leitura
+ * das faixas e áreas para as telas (`/members/age-bands`) é de qualquer conta ativa, também da
+ * sessão do Kids (sem dado de pessoa).
+ */
+export function bandAuthoringGatewayRoutes(transforms: Route['transforms']): Route[] {
+  const team = [...TEAM_ROLES],
+    admin = [...TEAM_ADMIN_ROLES]
+  const routes: [string, Method, string, string[], number, number][] = [
+    ['age-bands-read', 'GET', 'age-bands', team, 120, 0],
+    ['age-band-update', 'PATCH', 'age-bands/:band', admin, 30, 4_096],
+    ['learning-area-create', 'POST', 'learning-areas', admin, 30, 2_048],
+    ['learning-area-update', 'PATCH', 'learning-areas/:slug', admin, 60, 2_048],
+    ['course-band-markings-read', 'GET', 'courses/:id/band-markings', team, 240, 0],
+    ['course-band-markings-write', 'PUT', 'courses/:id/band-markings', admin, 60, 4_096],
+  ]
+  const teamRoutes = routes.map<Route>(([id, method, path, roles, limit, maxBodyBytes]) => ({
+    id: `members-band-${id}`,
+    methods: [method],
+    pathPattern: `/members/admin/${path}`,
+    service: 'members',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { roles, statuses: ['active'] },
+    transforms,
+    rateLimit: { max: limit, windowMs: 60_000, by: 'principal' },
+    ...(maxBodyBytes > 0 ? { maxBodyBytes } : {}),
+    ...(method !== 'GET' ? { audit: {} } : {}),
+  }))
+  const read: Route = {
+    id: 'members-band-age-bands-public',
+    methods: ['GET'],
+    pathPattern: '/members/age-bands',
+    service: 'members',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    transforms,
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+  }
+  return [...teamRoutes, read]
+}

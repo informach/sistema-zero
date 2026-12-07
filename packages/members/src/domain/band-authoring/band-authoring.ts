@@ -1,0 +1,80 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type {
+  AgeBandSettingsOverride,
+  CourseBandMarkings,
+  LearningAreaAudience,
+  LearningAreaSlug,
+  LearningAreaView,
+} from '@sistemazero/core/band-authoring'
+import type { CourseLearner } from '@sistemazero/core/course/learner'
+import type { SocioemotionalSkill } from '@sistemazero/core/socioemotional'
+import { DomainError } from '../shared/errors'
+
+/** Trilhas por faixa (T5): a autoria das faixas, das áreas e das marcações dos cursos. */
+export type BandAuthoringErrorCode =
+  | 'BAND_AUTHORING_INVALID'
+  | 'BAND_AUTHORING_NOT_FOUND'
+  | 'BAND_AUTHORING_CONFLICT'
+
+export const BAND_AUTHORING_ERROR_STATUS: Readonly<Record<BandAuthoringErrorCode, number>> = {
+  BAND_AUTHORING_INVALID: 400,
+  BAND_AUTHORING_NOT_FOUND: 404,
+  BAND_AUTHORING_CONFLICT: 409,
+}
+
+export class BandAuthoringError extends DomainError {
+  constructor(
+    readonly code: BandAuthoringErrorCode,
+    message: string,
+  ) {
+    super(message)
+  }
+}
+
+export const bandAuthoringInvalid = (message: string) =>
+  new BandAuthoringError('BAND_AUTHORING_INVALID', message)
+export const bandAuthoringNotFound = (message: string) =>
+  new BandAuthoringError('BAND_AUTHORING_NOT_FOUND', message)
+
+/** O curso como a autoria das faixas precisa dele. */
+export interface BandCourseBrief {
+  readonly id: string
+  readonly title: string
+  readonly ageBand: AgeBand | null
+  readonly learner: CourseLearner
+}
+
+export interface StoredCourseBandMarkings {
+  readonly course: BandCourseBrief
+  readonly allAges: boolean
+  readonly primaryArea: LearningAreaSlug | null
+  readonly supportCourseId: string | null
+  readonly courseCodes: readonly string[]
+  readonly socioSkills: readonly SocioemotionalSkill[]
+  /** As habilidades das aulas, com a posição da aula no curso (1 em diante, na ordem do curso). */
+  readonly lessonRefs: readonly { code: string; text: string; lessonPosition: number }[]
+}
+
+export interface LearningAreaRecord {
+  readonly slug: LearningAreaSlug
+  readonly name: string
+  readonly fromBand: AgeBand
+  readonly toBand: AgeBand
+  readonly audience: LearningAreaAudience
+  readonly sortOrder: number
+  readonly archived: boolean
+}
+
+export interface BandAuthoringRepository {
+  listAreas(): Promise<LearningAreaView[]>
+  findArea(slug: string): Promise<LearningAreaView | null>
+  /** `false` quando o slug já existe. */
+  createArea(area: LearningAreaRecord, actorId: string): Promise<boolean>
+  updateArea(area: LearningAreaRecord, actorId: string): Promise<void>
+  bandOverrides(): Promise<Map<AgeBand, AgeBandSettingsOverride>>
+  saveBandOverride(band: AgeBand, override: AgeBandSettingsOverride, actorId: string): Promise<void>
+  courseBrief(courseId: string): Promise<BandCourseBrief | null>
+  courseMarkings(courseId: string): Promise<StoredCourseBandMarkings | null>
+  /** Troca as marcações inteiras do curso numa transação. */
+  saveCourseMarkings(courseId: string, markings: CourseBandMarkings): Promise<void>
+}

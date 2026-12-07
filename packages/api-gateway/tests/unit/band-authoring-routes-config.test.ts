@@ -1,0 +1,39 @@
+import { expect, test } from 'bun:test'
+import config from '../../gateway.config'
+import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
+import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
+
+const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+const ID = '11111111-1111-4111-8111-111111111111'
+const TEAM = ['superadmin', 'admin', 'staff']
+const ADMIN = ['superadmin', 'admin']
+
+test('trilhas por faixa (T5): a equipe lê a autoria, a administração muda', () => {
+  for (const [method, path, roles] of [
+    ['GET', '/members/admin/age-bands', TEAM],
+    ['PATCH', '/members/admin/age-bands/explorador', ADMIN],
+    ['POST', '/members/admin/learning-areas', ADMIN],
+    ['PATCH', '/members/admin/learning-areas/ciencias', ADMIN],
+    ['GET', `/members/admin/courses/${ID}/band-markings`, TEAM],
+    ['PUT', `/members/admin/courses/${ID}/band-markings`, ADMIN],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect([method, path, route?.id.startsWith('members-band-')]).toEqual([method, path, true])
+    expect(route?.service).toBe('members')
+    expect(route?.authorize?.roles).toEqual([...roles])
+    expect(route?.audit !== undefined).toBe(method !== 'GET')
+  }
+  // Área não se apaga (arquiva); a faixa não se cria nem apaga.
+  expect(registry.resolve('DELETE', '/members/admin/learning-areas/ciencias', 'v1')).toBeUndefined()
+  expect(registry.resolve('POST', '/members/admin/age-bands', 'v1')).toBeUndefined()
+})
+
+test('as faixas para as telas: qualquer conta ativa, também a criança; a autoria nunca', () => {
+  const route = registry.resolve('GET', '/members/age-bands', 'v1')?.route
+  expect(route?.id).toBe('members-band-age-bands-public')
+  expect(route?.authorize).toEqual({ statuses: ['active'] })
+  const student = { kind: 'student' } as Parameters<typeof kidsMayAccess>[0]
+  expect(kidsMayAccess(student, '/members/age-bands', 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(student, '/members/admin/age-bands', 'GET', ID)).toBe(false)
+})

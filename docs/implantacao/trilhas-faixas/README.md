@@ -34,7 +34,7 @@ fast-forward, sem push.
 | T2 | Auth: leitura S2S da faixa pela data de nascimento | feito |
 | T3 | Institutions: faixa e ranking na turma, leitura S2S da faixa da turma, uma matrícula ativa | feito |
 | T4 | Members: faixa efetiva e retrato da faixa | feito |
-| T5 | Members: áreas, configurações das faixas e marcações de cursos e atividades | |
+| T5 | Members: áreas, configurações das faixas e marcações de cursos e atividades | feito |
 | T6 | Members: trilhas (itens, desafio, visibilidade, trilha livre da Jornada) | |
 | T7 | Members: fim da Jornada no acesso e na premiação | |
 | T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | |
@@ -115,4 +115,14 @@ fast-forward, sem push.
   nova; o retrato não volta depois do apagamento (cerca no insert, varredura só atualiza, purga antiga
   apaga a tabela); a varredura cria os retratos que faltam e roda 1 min depois do boot; o retrato
   fresco (15 min) não pergunta às fontes de novo.
+
+### T5 · Members: áreas, faixas e marcações (07/12)
+- Core `@sistemazero/core/band-authoring`: as oito áreas da proposta (Criação de Jogos em todas as
+  faixas; Computação, Matemática, Língua Portuguesa, Arte e Emoções e convivência da Faísca ao
+  Visionário; Ciências do Explorador ao Visionário; Para pais só no Realizador), as configurações
+  das faixas e as marcações do curso. A ficha da atividade ganhou faixa, área e competências.
+- Members (migration 0292): `learning_areas`, `age_band_settings`, `course_curriculum_refs`,
+  `course_socio_skills` e as colunas de faixa no curso; rotas de admin e a leitura das faixas.
+- **Decisão:** a frase padrão de cada faixa entrou no core (a proposta só mostrava a do Explorador);
+  a equipe edita no admin. A faixa da atividade é lida da revisão vigente, sem coluna copiada.
 
