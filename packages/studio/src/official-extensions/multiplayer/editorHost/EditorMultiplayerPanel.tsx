@@ -6,6 +6,9 @@
  * Só aparece quando o host liga `multiplayerLab` e o projeto tem o Multiplayer instalado; o
  * módulo é baixado só quando a aba abre.
  */
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
+import type { StudioRuntimeSelection } from '@sistemazero/core/studio/project-environment'
+import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import { type JSX, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Modal } from '#ui'
 import { isPythonProject } from '../../../core/editableProject'
@@ -136,6 +139,19 @@ export function EditorMultiplayerPanel(): JSX.Element {
       if (!stores) return undefined
       const store = stores.project
       return {
+        supports(project) {
+          const current = host.current.environment
+          const runtime = (project as { runtime?: StudioRuntimeSelection }).runtime
+          const release =
+            current && runtime ? selectStudioRuntimeRelease(current.catalog, runtime) : null
+          return Boolean(
+            release?.extensions.some(
+              (entry) =>
+                entry.id === 'multiplayer' &&
+                entry.versions.includes(MULTIPLAYER_AUTHORING_VERSION),
+            ),
+          )
+        },
         async revision(project, signal) {
           const { preparePythonExecutionSnapshot } = await import(
             '../../../runtime/python/snapshot'

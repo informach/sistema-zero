@@ -73,6 +73,8 @@ const ptBR = {
     'Adicione o Multiplayer ao projeto para testar com quatro jogadores.',
   'lab.problem.python':
     'Por enquanto, os jogos em Python abrem as quatro telas só com o Turtle. Seu projeto foi preservado.',
+  'lab.problem.python-runtime':
+    'O ambiente Python deste projeto ainda não abre o Multiplayer. Seu projeto foi preservado.',
   'lab.problem.python-screen':
     'Uma das quatro telas não conseguiu rodar o programa Python, e a partida de teste parou. Seu projeto foi preservado.',
   'lab.problem.engine':
@@ -163,6 +165,8 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.problem.not-installed': 'Add Multiplayer to the project to test with four players.',
   'lab.problem.python':
     'For now, Python games open the four screens only with Turtle. Your project was kept.',
+  'lab.problem.python-runtime':
+    'The Python environment of this project does not open Multiplayer yet. Your project was kept.',
   'lab.problem.python-screen':
     'One of the four screens could not run the Python program, and the test match stopped. Your project was kept.',
   'lab.problem.engine':

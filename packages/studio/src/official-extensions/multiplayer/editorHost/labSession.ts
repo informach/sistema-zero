@@ -124,6 +124,11 @@ export interface LabSessionDeps {
 }
 
 export interface LabPythonHost {
+  /**
+   * A release Python do projeto declara o Multiplayer? Sem isso a execução recusaria a extensão;
+   * o laboratório diz antes, sem abrir sala nem quadro.
+   */
+  supports(project: LabProject): boolean
   /** O parser do quadro de análise da distribuição do projeto; `dispose` fecha o quadro. */
   parser(
     project: LabProject,
@@ -446,6 +451,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   async function preparePython(project: LabProject, signal: AbortSignal) {
     const host = deps.python
     if (!host) throw new LabProblem('python')
+    if (!host.supports(project)) throw new LabProblem('python-runtime')
     storeKey = labSourceKey(project)
     const revision = await host.revision(project, signal)
     signal.throwIfAborted()

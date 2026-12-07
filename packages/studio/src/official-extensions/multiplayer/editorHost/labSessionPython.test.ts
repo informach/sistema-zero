@@ -116,7 +116,7 @@ type Run = (
   report: (error: unknown) => void,
 ) => void
 
-function pythonHarness(options: { run?: Run; host?: boolean } = {}) {
+function pythonHarness(options: { run?: Run; host?: boolean; supported?: boolean } = {}) {
   const log: string[] = []
   const live = new Set<FakeExecution>()
   let current: ReturnType<typeof turtleProject> | null = turtleProject()
@@ -137,6 +137,7 @@ function pythonHarness(options: { run?: Run; host?: boolean } = {}) {
     })().catch(report)
   }
   const python: LabPythonHost = {
+    supports: () => options.supported ?? true,
     async revision() {
       return REVISION
     },
@@ -286,6 +287,14 @@ describe('laboratório do Multiplayer: Turtle nas quatro telas', () => {
     await Bun.sleep(0)
     expect(h.session.state.problem?.code).toBe('changed')
     expect(h.live.size).toBe(0)
+  })
+
+  test('a release Python sem o Multiplayer recusa antes de abrir sala ou quadro', async () => {
+    const h = pythonHarness({ supported: false })
+    await h.session.start()
+    expect(h.session.state.problem?.code).toBe('python-runtime')
+    expect(h.log).toEqual(['unmount'])
+    expect(h.parsers).toEqual([])
   })
 
   test('sem as telas do Python no host, o Turtle diz por quê', async () => {

@@ -39,6 +39,7 @@ export type LabProblemCode =
   | 'world-pending'
   | 'page'
   | 'python-screen'
+  | 'python-runtime'
   | 'failed'
 
 export class LabProblem extends Error {
