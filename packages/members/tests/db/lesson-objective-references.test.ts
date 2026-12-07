@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { readStudioProjectExamples, resolveStudioSectionExamples } from '@sistemazero/core/learning'
 import { eq } from 'drizzle-orm'
+import { captureLessonPythonObjectiveReferences } from '../../src/application/studio/python-objective-references'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleLessonObjectiveReferenceReader } from '../../src/infrastructure/persistence/drizzle/lesson-objective-reference.reader'
 import {
@@ -11,6 +12,7 @@ import {
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { InMemoryLessonObjectiveReferenceReader } from '../fakes/lesson-objective-reference-reader'
+import { authoringFixture } from '../fakes/studio-authoring-policy'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const snapshot = (name: string, code = '') => ({
@@ -164,6 +166,57 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const result = await parsed(empty)
       if (result.kind !== 'valid') throw new Error('Expected an empty valid selection')
       expect(resolveStudioSectionExamples(result.value, sectionId).kind).toBe('absent')
+    })
+
+    test('Python models remain private and a scalar revision fence retires the prepared lease', async () => {
+      const sectionId = randomUUID(),
+        entryId = randomUUID(),
+        solutionId = randomUUID()
+      const { project } = await authoringFixture('python', 'pro')
+      if (project.programmingLanguage !== 'python' || project.kind !== 'pro')
+        throw new Error('Expected Python model')
+      project.name = 'PRIVATE PYTHON SOLUTION'
+      project.python.entrypoint = 'main.py'
+      project.tree = {
+        'main.py': { kind: 'file', content: 'private_model_only = True\n' },
+        'requirements.txt': { kind: 'file', content: '' },
+      }
+      const registry = {
+        version: 1,
+        examples: {
+          [entryId]: { ...project, name: 'Private Python entry' },
+          [solutionId]: project,
+        },
+        sections: { [sectionId]: { entryExampleId: entryId, solutionExampleId: solutionId } },
+      }
+      const input = { ...(await fixture(registry)), sectionId }
+      const lease = await captureLessonPythonObjectiveReferences({
+        userId: randomUUID(),
+        accountId: randomUUID(),
+        ...input,
+        structureRevision: 'd'.repeat(32),
+        reader: reader(),
+        signal: new AbortController().signal,
+        async authorize() {},
+      })
+      const models = await lease.read(new AbortController().signal)
+      expect(models.solution?.name).toBe('PRIVATE PYTHON SOLUTION')
+      const visible = await new DrizzleCourseRepository(db()).findLessonWithContent(input.lessonId)
+      expect(JSON.stringify(visible)).not.toContain('PRIVATE PYTHON SOLUTION')
+      expect(JSON.stringify(visible)).not.toContain('private_model_only')
+      expect(await reader().isCurrent(input)).toBe(true)
+      await db()
+        .update(lessonBlocks)
+        .set({ contentRevision: 'c'.repeat(32) })
+        .where(eq(lessonBlocks.id, input.blockId))
+      expect(await reader().isCurrent(input)).toBe(false)
+      await expect(lease.assertCurrent(new AbortController().signal)).rejects.toThrow()
+      expect(await reader().isCurrent({ ...input, contentRevision: 'c'.repeat(32) })).toBe(true)
+      await db()
+        .update(lessonBlocks)
+        .set({ archivedAt: new Date() })
+        .where(eq(lessonBlocks.id, input.blockId))
+      expect(await reader().isCurrent({ ...input, contentRevision: 'c'.repeat(32) })).toBe(false)
     })
 
     test('invalid headers, versions, associations and dangling references never become absence', async () => {

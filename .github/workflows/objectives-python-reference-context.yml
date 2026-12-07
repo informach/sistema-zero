@@ -1,0 +1,81 @@
+name: Objetivos — referências Python protegidas
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - packages/members/src/application/studio/python-objective-*
+      - packages/members/src/domain/ports/lesson-objective-reference-reader.port.ts
+      - packages/members/src/infrastructure/persistence/drizzle/lesson-objective-reference.reader.ts
+      - packages/members/tests/unit/python-objective-*
+      - packages/members/tests/db/lesson-objective-references.test.ts
+      - packages/members/tests/fakes/lesson-objective-reference-reader.ts
+      - .github/workflows/objectives-python-reference-context.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-python-reference-context-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - run: bun --no-env-file test --cwd packages/members tests/unit/python-objective-references.test.ts tests/unit/python-objective-source-analysis.test.ts
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            docs
+            scripts
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/members/tsconfig.json
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - env:
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/sistemazero
+        run: bun --no-env-file test --cwd packages/members tests/db/lesson-objective-references.test.ts

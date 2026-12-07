@@ -80,6 +80,15 @@ Não baixamos a imagem localmente nem mudamos catálogo, distribuição ativa ou
 Somente19 arquivos de código passaram pelo Biome local leve: zero ajustes/avisos; testes,
 compilação, geração de contratos e imagem foram executados no GitHub.
 
+### Lote em execução — referências protegidas e preparação do lote no Members
+
+Implementar o lease privado de referências com leitura por parte/revisão e conferência escalar
+`isCurrent`, preparar snapshots originais e resolver o compilador pelo catálogo do host e pela
+metadata verificada do Worker. A autorização atual e a revisão acompanham toda a transferência;
+falhas na autoria privada são técnicas, sem fallback para um modelo diferente. O coordenador de
+análise permanece separado do julgamento até a conclusão de namespace/imports e do consumo do
+atestado na execução. Testes e banco somente no GitHub; nada é implantado por este lote.
+
 ### Próxima sequência técnica
 
 1. Ligar referências Python protegidas à revisão/contexto dos destinos; selecionar o compilador

@@ -6,6 +6,7 @@ import {
   studioPythonRuntimeRoute,
 } from '@sistemazero/core/studio/python-runtime-distribution'
 import {
+  PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_PROJECT_MISSION_FEATURE,
   PYTHON_SOURCE_ANALYSIS_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
@@ -75,7 +76,9 @@ export async function pythonDistributionFixture(
     providedModules: [],
     features: [
       ...(options.missions === false ? [] : [PYTHON_PROJECT_MISSION_FEATURE]),
-      ...(options.sourceAnalysis ? [PYTHON_SOURCE_ANALYSIS_FEATURE] : []),
+      ...(options.sourceAnalysis
+        ? [PYTHON_BINDING_EVIDENCE_FEATURE, PYTHON_SOURCE_ANALYSIS_FEATURE]
+        : []),
     ],
     previewHostAudioVersion: 1,
     ...(httpRepresentations.length ? { httpRepresentations } : {}),

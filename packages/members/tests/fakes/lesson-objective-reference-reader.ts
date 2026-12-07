@@ -4,6 +4,13 @@ import type { LessonObjectiveReferenceReader } from '../../src/domain/ports/less
 /** Mirrors the private boundary; the PostgreSQL suite separately verifies driver projection. */
 export class InMemoryLessonObjectiveReferenceReader implements LessonObjectiveReferenceReader {
   constructor(private readonly courses: Pick<CourseRepository, 'findLessonWithContent'>) {}
+  async isCurrent(input: Parameters<LessonObjectiveReferenceReader['read']>[0]) {
+    const lesson = await this.courses.findLessonWithContent(input.lessonId, {
+      includeAttachments: false,
+    })
+    const block = lesson?.blocks.find((value) => value.id === input.blockId)
+    return block?.content.kind === 'studio' && block.contentRevision === input.contentRevision
+  }
   async read(input: Parameters<LessonObjectiveReferenceReader['read']>[0]) {
     const lesson = await this.courses.findLessonWithContent(input.lessonId, {
       includePrivateStudioAuthoring: true,

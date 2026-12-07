@@ -6,4 +6,6 @@ export interface LessonObjectiveReferenceReader {
     sectionId: string
     contentRevision: string
   }): Promise<{ registry: unknown } | null>
+  /** Scalar revision fence; never reload private snapshots during a transfer. */
+  isCurrent(input: Parameters<LessonObjectiveReferenceReader['read']>[0]): Promise<boolean>
 }

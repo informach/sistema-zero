@@ -7,6 +7,22 @@ import { activeLessonBlocks as blocks } from './schema'
 export class DrizzleLessonObjectiveReferenceReader implements LessonObjectiveReferenceReader {
   constructor(private readonly db: Database) {}
 
+  async isCurrent(input: Parameters<LessonObjectiveReferenceReader['read']>[0]) {
+    const [row] = await this.db
+      .select({ id: blocks.id })
+      .from(blocks)
+      .where(
+        and(
+          eq(blocks.id, input.blockId),
+          eq(blocks.lessonId, input.lessonId),
+          eq(blocks.kind, 'studio'),
+          eq(blocks.contentRevision, input.contentRevision),
+        ),
+      )
+      .limit(1)
+    return row !== undefined
+  }
+
   async read(input: Parameters<LessonObjectiveReferenceReader['read']>[0]) {
     const registry = sql`(${blocks.content}->'projectExamples')`
     const association = sql`(${registry}->'sections'->${input.sectionId}::text)`
