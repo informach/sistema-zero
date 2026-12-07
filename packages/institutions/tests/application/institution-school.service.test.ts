@@ -702,6 +702,34 @@ describe('quem dá aula na turma', () => {
     await service.updateYear(A, ano.id, { status: 'encerrado' }, gestao)
     expect((await service.myClasses(A, professora)).classes).toEqual([])
   })
+  test('U3: o ranking da turma nos tablets, também por quem dá aula nela (aba Combinados)', async () => {
+    const ctx = await montar()
+    const { service, A } = ctx
+    const { quinto, sexto } = await anoComTurmas(ctx)
+    await service.addTeacher(A, quinto.id, PAULA, gestao)
+    // A professora liga o ranking da turma dela; repetir não muda nada.
+    expect(
+      (await service.setClassRanking(A, quinto.id, { enabled: true }, professora)).rankingEnabled,
+    ).toBe(true)
+    expect(
+      (await service.setClassRanking(A, quinto.id, { enabled: true }, professora)).rankingEnabled,
+    ).toBe(true)
+    // A turma de outra pessoa é como não existir; a gestão decide em todas.
+    expect(
+      await falha(() => service.setClassRanking(A, sexto.id, { enabled: true }, professora)),
+    ).toBeInstanceOf(SchoolNotFoundError)
+    expect(
+      (await service.setClassRanking(A, sexto.id, { enabled: true }, gestao)).rankingEnabled,
+    ).toBe(true)
+    // Só o sim ou o não; a turma encerrada não muda mais.
+    expect(
+      await falha(() => service.setClassRanking(A, quinto.id, { enabled: 'sim' }, professora)),
+    ).toBeInstanceOf(SchoolInvalidError)
+    await service.closeClass(A, sexto.id, gestao)
+    expect(
+      await falha(() => service.setClassRanking(A, sexto.id, { enabled: false }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+  })
 })
 
 describe('o contrato, as cobranças e a implantação para a gestão', () => {

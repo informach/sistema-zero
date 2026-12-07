@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { rankingMonthName } from '../src/lib/ranking-month'
+import { rankingMonthName } from '../src/age-bands'
 
 describe('o mês do ranking no cabeçalho', () => {
   test('a chave do members vira o nome do mês', () => {

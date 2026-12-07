@@ -508,7 +508,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(ofBand.size).toBe(2)
       expect(ofBand.has(banded.explorador ?? '')).toBe(true)
       expect(ofBand.has(banded.construtor ?? '')).toBe(false)
-      expect([...(await ids('&band=construtor&bandMode=desafio'))]).toEqual([banded.construtor])
+      expect([...(await ids('&band=construtor&bandMode=desafio'))]).toEqual([
+        banded.construtor ?? '',
+      ])
       expect(
         (
           await h.call(

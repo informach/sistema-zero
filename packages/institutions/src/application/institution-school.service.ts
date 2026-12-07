@@ -505,6 +505,39 @@ export class InstitutionSchoolService {
   }
 
   /**
+   * Trilhas por faixa (U3, prancha GE-Turma, aba Combinados): liga ou desliga o ranking da turma nos
+   * tablets. Quem dá aula na turma também decide (só nas turmas dela; a de outra é como não
+   * existir); a gestão e a coordenação, em todas. Nada mais da turma muda por aqui.
+   */
+  async setClassRanking(
+    institutionId: string,
+    classId: string,
+    input: unknown,
+    actor: SchoolActor,
+  ): Promise<SchoolClassView> {
+    const enabled = rankingOf(
+      typeof input === 'object' && input !== null ? (input as { enabled?: unknown }).enabled : null,
+    )
+    const view = await this.access.teach(institutionId, actor, async (tx, _institution, role) => {
+      const current = await this.findClass(tx, classId)
+      if (role === 'professor' && !current.teacherIds.includes(actor.userId))
+        throw new SchoolNotFoundError(MESSAGES.class)
+      if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
+      if (current.rankingEnabled === enabled) return this.classView(tx, current)
+      const updated = await tx.updateClass(classId, { rankingEnabled: enabled })
+      if (!updated) throw new SchoolConflictError(MESSAGES.classClosed)
+      return this.classView(tx, updated)
+    })
+    this.deps.logger.info('institutions.school.class_ranking_set', {
+      institutionId,
+      classId,
+      enabled,
+      actorId: actor.userId,
+    })
+    return view
+  }
+
+  /**
    * Encerra a turma (já encerrada devolve igual). Desde o E3, a turma com matrícula aberta não se
    * encerra: os alunos mudam de turma ou saem antes (no fim do ano, encerrar o ano encerra tudo). A
    * linha fica travada (`for update`): matricular na turma ao mesmo tempo espera e depois a vê

@@ -168,6 +168,19 @@ export function rankingVisibleByDefault(band: AgeBand | null): boolean {
   return band !== null && band !== 'faisca'
 }
 
+/**
+ * O nome do mês do ranking (`m:2026-12` → "dezembro"), a chave de mês do Members para o ranking do
+ * mês por faixa e o da turma; `null` sem a chave ou fora do formato.
+ */
+export function rankingMonthName(monthKey: string | undefined): string | null {
+  const match = /^m:(\d{4})-(\d{2})$/.exec(monthKey ?? '')
+  if (!match) return null
+  const month = Number(match[2])
+  if (month < 1 || month > 12) return null
+  const date = new Date(Date.UTC(Number(match[1]), month - 1, 15))
+  return new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' }).format(date)
+}
+
 export function isAgeBand(value: unknown): value is AgeBand {
   return typeof value === 'string' && (AGE_BANDS as readonly string[]).includes(value)
 }

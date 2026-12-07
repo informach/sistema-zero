@@ -891,6 +891,55 @@
     font-size: 13px;
     color: #fff;
   }
+  /* O ranking do mês da turma (trilhas por faixa, U3: prancha GE-Turma): uma linha por aluno, com a
+     posição, a inicial, o apelido e o nome do cadastro, e o XP; linhas alternadas no fundo da página. */
+  .escola-ranking {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .escola-ranking > li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+  .escola-ranking > li:nth-child(odd) {
+    background: var(--sz-escola-page);
+  }
+  .escola-ranking-pos {
+    width: 1.5rem;
+    text-align: center;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .escola-ranking-face {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    font-weight: 800;
+    background: color-mix(in oklab, var(--sz-escola-action) 12%, white);
+    color: var(--sz-escola-action-step);
+  }
+  .escola-ranking-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+  .escola-ranking-name .escola-sm {
+    color: var(--sz-escola-ink-muted);
+  }
+  .escola-ranking-xp {
+    white-space: nowrap;
+  }
   /* A faixa da turma (trilhas por faixa, U3: prancha Esc-CriarTurma): seis cartões em duas colunas. */
   .escola-band-options {
     display: grid;

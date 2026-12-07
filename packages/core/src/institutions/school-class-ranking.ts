@@ -46,3 +46,62 @@ export const SchoolClassRankingResponseSchema = z.strictObject({
   viewerShown: z.boolean().nullable(),
 })
 export type SchoolClassRankingResponse = z.infer<typeof SchoolClassRankingResponseSchema>
+
+// ── As vistas do ranking da turma (G1b): o app Escola e o tablet ───────────────────────────────
+
+/** O mês do ranking (`m:YYYY-MM`, São Paulo), o do Members. */
+const MonthKeySchema = z.string().regex(/^m:\d{4}-\d{2}$/)
+const EntryBase = {
+  position: z.number().int().min(1),
+  xp: z.number().int().min(0),
+  /** O apelido do crachá (o primeiro nome e a inicial do sobrenome), como no mural do tablet. */
+  firstName: z.string().min(1).max(120),
+}
+
+/**
+ * O ranking desligado pela escola (ou, no tablet, sem turma deste ano, ou o aluno fora do ranking
+ * pela chave dos pais ou pelo padrão da faixa): nada da turma sai.
+ */
+export const SchoolClassRankingOffViewSchema = z.strictObject({ enabled: z.literal(false) })
+
+/** O tablet: sem id de ninguém; `isMe` marca a linha do próprio aluno. */
+export const SchoolClassRankingStudentEntrySchema = z.strictObject({
+  ...EntryBase,
+  isMe: z.boolean(),
+})
+
+/** O app Escola: a matrícula e o nome do cadastro, como na lista de alunos da turma (A3). */
+export const SchoolClassRankingStaffEntrySchema = z.strictObject({
+  ...EntryBase,
+  enrollmentId: z.uuid(),
+  name: z.string().min(1).max(200),
+})
+
+export const SchoolClassRankingStudentViewSchema = z.discriminatedUnion('enabled', [
+  SchoolClassRankingOffViewSchema,
+  z.strictObject({
+    enabled: z.literal(true),
+    className: z.string(),
+    monthKey: MonthKeySchema,
+    entries: z.array(SchoolClassRankingStudentEntrySchema).max(SCHOOL_CLASS_RANKING_MAX_PROFILES),
+  }),
+])
+
+export const SchoolClassRankingStaffViewSchema = z.discriminatedUnion('enabled', [
+  SchoolClassRankingOffViewSchema,
+  z.strictObject({
+    enabled: z.literal(true),
+    className: z.string(),
+    monthKey: MonthKeySchema,
+    entries: z.array(SchoolClassRankingStaffEntrySchema).max(SCHOOL_CLASS_RANKING_MAX_PROFILES),
+    /** Quantos alunos ficaram de fora (a escolha da família), sem dizer quem. */
+    hiddenCount: z.number().int().min(0).max(SCHOOL_CLASS_RANKING_MAX_PROFILES),
+  }),
+])
+
+export type SchoolClassRankingOffView = z.infer<typeof SchoolClassRankingOffViewSchema>
+export type SchoolClassRankingStudentEntry = z.infer<typeof SchoolClassRankingStudentEntrySchema>
+export type SchoolClassRankingStaffEntry = z.infer<typeof SchoolClassRankingStaffEntrySchema>
+export type SchoolClassRankingStudentView = z.infer<typeof SchoolClassRankingStudentViewSchema>
+export type SchoolClassRankingStaffView = z.infer<typeof SchoolClassRankingStaffViewSchema>
+export type SchoolClassRankingStaffOnView = Extract<SchoolClassRankingStaffView, { enabled: true }>

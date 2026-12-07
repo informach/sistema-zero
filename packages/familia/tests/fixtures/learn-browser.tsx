@@ -58,8 +58,10 @@ const bandTracks: BandTrackCard[] = [
     name: 'Vida digital em família',
     objective: 'Combinar telas e jogos em casa.',
     areaSlug: null,
+    ageBand: null,
     done: 1,
     total: 3,
+    kinds: ['course', 'course', 'course'],
   },
 ]
 

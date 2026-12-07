@@ -1,6 +1,7 @@
 import type {
   SchoolActivityResultsView,
   SchoolActivityView,
+  SchoolClassRankingStaffView,
   SchoolClassStudentView,
   SchoolClassView,
   SchoolWallReviewView,
@@ -18,6 +19,7 @@ import {
 } from '@/lib/teaching'
 import { Chip, EmptyCard, ErrorCard, IconList, PageHead, ProgressBar } from '../escola-ui'
 import { WallTab } from './mural-turma'
+import { CombinadosTab } from './turma-combinados'
 
 /**
  * P2 A turma: a atividade atribuída com o que cada aluno fez (os primeiros da lista), os rascunhos,
@@ -27,7 +29,7 @@ import { WallTab } from './mural-turma'
 export interface TurmaData {
   klass: SchoolClassView
   schoolName: string | null
-  tab: 'atividades' | 'alunos' | 'mural'
+  tab: 'atividades' | 'alunos' | 'mural' | 'combinados'
   /** A atividade aberta mais nova e o resultado (`results: null` quando não carregou). */
   open: { activity: SchoolActivityView; results: SchoolActivityResultsView | null } | null
   /** `null` quando a lista das atividades não carregou. */
@@ -40,6 +42,8 @@ export interface TurmaData {
    * manda; sem ele, a aba fica sem número e a lista diz que não carregou.
    */
   wall?: SchoolWallReviewView | null
+  /** Trilhas por faixa (U3): o ranking do mês, só na aba Combinados; `null` quando não carregou. */
+  ranking?: SchoolClassRankingStaffView | null
 }
 
 const FAMILY_ONLY = [
@@ -86,11 +90,20 @@ export function TurmaView({ data }: { data: TurmaData }) {
         >
           {wallTabLabel(data.wall ?? null)}
         </a>
+        <a
+          className="escola-tab"
+          href={`${base}?parte=combinados`}
+          aria-current={data.tab === 'combinados' ? 'page' : undefined}
+        >
+          Combinados
+        </a>
       </nav>
       {data.tab === 'alunos' ? (
         <StudentsTab data={data} />
       ) : data.tab === 'mural' ? (
         <WallTab wall={data.wall ?? null} />
+      ) : data.tab === 'combinados' ? (
+        <CombinadosTab klass={klass} ranking={data.ranking ?? null} />
       ) : (
         <ActivitiesTab data={data} />
       )}

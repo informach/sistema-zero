@@ -145,7 +145,7 @@ describe('percurso parental por guarda', () => {
 describe('relatório mínimo sem valores inventados', () => {
   for (const kind of ['unavailable', 'pending', 'forbidden'] as const)
     test(`${kind} é um estado próprio, sem estatísticas preenchidas com zeros`, () => {
-      render(<GuardedChildProgress name="Sofia" read={{ kind }} />)
+      render(<GuardedChildProgress name="Sofia" read={{ kind }} canEditDetails={false} />)
       expect(screen.queryByRole('region', { name: 'No total' }) === null).toBe(true)
       expect(screen.getByRole('status')).toBeTruthy()
       expect(screen.queryByRole('button', { name: 'Tentar de novo' }) !== null).toBe(
@@ -160,7 +160,9 @@ describe('relatório mínimo sem valores inventados', () => {
       skills: { week: [], month: [{ skill: 'testar', count: 3 }], highlight: null },
       limits: { skills: true, topics: true },
     })
-    render(<GuardedChildProgress name="Sofia" read={{ kind: 'ok', value }} />)
+    render(
+      <GuardedChildProgress name="Sofia" read={{ kind: 'ok', value }} canEditDetails={false} />,
+    )
     expect(screen.queryByText(/XP e dias seguidos ainda não têm registro/) === null).toBe(true)
     expect(screen.getByText(/não mede o quanto sabe/)).toBeTruthy()
     expect(screen.getByText(/mapa de habilidades mostra um recorte/)).toBeTruthy()

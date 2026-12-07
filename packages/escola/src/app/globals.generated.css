@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: def53f91574b10819a653d62de0af511ca672a4a4f10ca1edc58d53526959b47
+ * Fontes SHA-256: 71ffece117ec08f2bb1953d1bf9d8193d9ee1f6c769e31a4361e21854d8bf8bd
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -894,6 +894,55 @@
     font-weight: 800;
     font-size: 13px;
     color: #fff;
+  }
+  /* O ranking do mês da turma (trilhas por faixa, U3: prancha GE-Turma): uma linha por aluno, com a
+     posição, a inicial, o apelido e o nome do cadastro, e o XP; linhas alternadas no fundo da página. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking > li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking > li:nth-child(odd) {
+    background: var(--sz-escola-page);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-pos {
+    width: calc(1.5 * var(--sz-community-rem, 1rem));
+    text-align: center;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-face {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    font-weight: 800;
+    background: color-mix(in oklab, var(--sz-escola-action) 12%, white);
+    color: var(--sz-escola-action-step);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-name .escola-sm {
+    color: var(--sz-escola-ink-muted);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-xp {
+    white-space: nowrap;
   }
   /* A faixa da turma (trilhas por faixa, U3: prancha Esc-CriarTurma): seis cartões em duas colunas. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-band-options {

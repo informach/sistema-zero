@@ -5,6 +5,7 @@ import type {
   SchoolActivityDetailView,
   SchoolActivityResultsView,
   SchoolChargeSpaceView,
+  SchoolClassRankingStaffView,
   SchoolClassSessionView,
   SchoolClassStudentView,
   SchoolClassView,
@@ -26,7 +27,11 @@ import type {
   SchoolWorkshopScheduleView,
   SchoolYearView,
 } from '@sistemazero/core/institutions'
-import { parseSchoolWallAttention, parseSchoolWallReviewView } from '@sistemazero/core/institutions'
+import {
+  parseSchoolWallAttention,
+  parseSchoolWallReviewView,
+  SchoolClassRankingStaffViewSchema,
+} from '@sistemazero/core/institutions'
 import { cache } from 'react'
 import { shell } from './shell'
 import { schoolPath } from './space-bff'
@@ -208,6 +213,18 @@ export const readClassStudents = cache((institutionId: string, classId: string) 
     institutionId,
     `/classes/${seg(classId)}/students`,
     listOf('students'),
+  ),
+)
+
+/**
+ * Trilhas por faixa (U3, aba Combinados): o ranking do mês da turma (`{enabled: false}` desligado).
+ * A resposta é conferida pelo contrato do core; torta, a leitura falha (502).
+ */
+export const readClassRanking = cache((institutionId: string, classId: string) =>
+  readSpace<SchoolClassRankingStaffView>(
+    institutionId,
+    `/classes/${seg(classId)}/ranking`,
+    (body) => SchoolClassRankingStaffViewSchema.safeParse(body).success,
   ),
 )
 

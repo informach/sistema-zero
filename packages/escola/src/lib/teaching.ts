@@ -1,3 +1,4 @@
+import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
 import {
   formatSchoolCsv,
   SCHOOL_ACTIVITY_CONTENT_KIND_LABELS,
@@ -182,6 +183,7 @@ export function classSubtitle(klass: SchoolClassView, schoolName: string | null)
   return [
     schoolName,
     SCHOOL_CLASS_SHIFT_LABELS[klass.shift].toLocaleLowerCase('pt-BR'),
+    `faixa ${AGE_BAND_DEFINITIONS[klass.ageBand].defaultName}`,
     klass.libraryCovered ? 'Biblioteca Escolar contratada' : 'sem a Biblioteca Escolar',
     ZAPPY_PHRASES[klass.zappy],
   ]

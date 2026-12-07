@@ -258,6 +258,16 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
       }),
   },
   {
+    // Trilhas por faixa (U3, aba Combinados): o ranking da turma nos tablets. Quem dá aula na turma
+    // também decide (o serviço das escolas confere a turma da professora).
+    method: 'PUT',
+    pattern: ['turmas', ':id', 'ranking'],
+    upstream: ({ id }) => `/classes/${id}/ranking`,
+    roles: EQUIPE,
+    body: (raw) =>
+      pick(raw, { enabled: (b) => (typeof b.enabled === 'boolean' ? b.enabled : null) }),
+  },
+  {
     method: 'POST',
     pattern: ['turmas', ':id', 'encerrar'],
     upstream: ({ id }) => `/classes/${id}/close`,

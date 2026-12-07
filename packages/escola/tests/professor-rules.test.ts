@@ -92,7 +92,7 @@ describe('A3: a turma, a aula em sala, a Jornada e a biblioteca', () => {
     const quintoB = data.myClasses[1]
     if (!quintoB) throw new Error('fixture')
     expect(t.classSubtitle(quintoB, 'Escola Ipê Amarelo')).toBe(
-      'Escola Ipê Amarelo · tarde · Biblioteca Escolar contratada · conversa com o Zappy desligada',
+      'Escola Ipê Amarelo · tarde · faixa Construtor · Biblioteca Escolar contratada · conversa com o Zappy desligada',
     )
     expect(t.classChip(quintoB)).toBe('Tarde · 22 alunos')
     expect(t.sessionZappyText('em_aula', '15h50')).toContain(

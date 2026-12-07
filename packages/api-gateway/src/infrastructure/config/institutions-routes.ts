@@ -724,6 +724,14 @@ export function institutionsGateway(opts: {
         methods: ['PATCH'],
         pathPattern: `${espacoBase}/school/classes/:classId`,
       },
+      // Trilhas por faixa (U3): o ranking da turma nos tablets (também quem dá aula na turma; o
+      // serviço confere a turma da professora).
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-ranking-set',
+        methods: ['PUT'],
+        pathPattern: `${espacoBase}/school/classes/:classId/ranking`,
+      },
       {
         ...escritaDoEspaco,
         id: 'institutions-space-school-class-close',

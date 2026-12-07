@@ -1,3 +1,4 @@
+import { rankingMonthName } from '@sistemazero/core/age-bands'
 import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { Trophy } from 'lucide-react'
@@ -6,7 +7,6 @@ import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection } from '@/components/kids/nav'
 import { bandName } from '@/lib/band-tracks'
-import { rankingMonthName } from '@/lib/ranking-month'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {

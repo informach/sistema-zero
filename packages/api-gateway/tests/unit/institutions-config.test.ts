@@ -1030,6 +1030,7 @@ describe('Instituições no gateway', () => {
       ['POST', `${espaco}/classes`, 'institutions-space-school-class-create'],
       ['PATCH', `${espaco}/classes/${TURMA}`, 'institutions-space-school-class-update'],
       ['POST', `${espaco}/classes/${TURMA}/close`, 'institutions-space-school-class-close'],
+      ['PUT', `${espaco}/classes/${TURMA}/ranking`, 'institutions-space-school-class-ranking-set'],
       [
         'PUT',
         `${espaco}/classes/${TURMA}/teachers/${PESSOA}`,

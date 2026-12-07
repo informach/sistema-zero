@@ -304,13 +304,35 @@ export const SCHOOL_TABLET_FOOTER_ITEMS: NavItem[] = [
   { href: '/escola/sair', label: 'Sair', icon: LogOut, backLabel: 'Voltar' },
 ]
 
-/** O menu de cada sessão: o da criança em casa (o de sempre) ou o reduzido do tablet da escola. */
-export function navItemsForSession(kind: KidsSessionKind): {
+/**
+ * Trilhas por faixa (U3, prancha GE-Tablet): o Ranking da turma no menu do tablet, só quando a escola
+ * ligou o ranking da turma e o aluno aparece nele.
+ */
+export const SCHOOL_TABLET_RANKING_ITEM: NavItem = {
+  href: '/escola/ranking',
+  label: 'Ranking da turma',
+  icon: ChartColumn,
+  backLabel: 'Voltar ao ranking da turma',
+}
+
+/**
+ * O menu de cada sessão: o da criança em casa (o de sempre) ou o reduzido do tablet da escola (com o
+ * Ranking da turma quando `rankingShown`).
+ */
+export function navItemsForSession(
+  kind: KidsSessionKind,
+  options: { rankingShown?: boolean } = {},
+): {
   items: NavItem[]
   footer: NavItem[]
 } {
   return kind === 'school'
-    ? { items: SCHOOL_TABLET_NAV_ITEMS, footer: SCHOOL_TABLET_FOOTER_ITEMS }
+    ? {
+        items: options.rankingShown
+          ? [...SCHOOL_TABLET_NAV_ITEMS, SCHOOL_TABLET_RANKING_ITEM]
+          : SCHOOL_TABLET_NAV_ITEMS,
+        footer: SCHOOL_TABLET_FOOTER_ITEMS,
+      }
     : { items: NAV_ITEMS, footer: [HELP_NAV] }
 }
 
