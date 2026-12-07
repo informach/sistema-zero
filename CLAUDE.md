@@ -40,7 +40,11 @@ skip bem-sucedido. Demais suítes/deploy/concurrency permanecem obrigatórios.
 Roda em push na `staging` e em PR para a `main`: `biome ci`, `bun test` e `typecheck` de todos os
 pacotes, mais e2e Playwright (Kids, Estúdio em Chromium/Firefox/WebKit, Molda Cenários e outros).
 `scripts/ci/test-service-packages.mjs` roda as suítes de dois em dois pacotes; Estúdio, Molda,
-`agent-runtime` e `marketing-desktop` têm passos próprios. Conferências de arquivos gerados
+`agent-runtime` e `marketing-desktop` têm passos próprios. O **CI focado**
+(`.github/workflows/ci-focado.yml`) roda sozinho em push nas branches `qa/**`. Ele cobre só o que a
+mudança alcança: o lint, os tipos e os testes dos pacotes mexidos desde a staging e dos que dependem
+deles, e o banco do members. Leva minutos. Não substitui o completo, que roda no push da staging.
+Mudança que alcança mais de 10 pacotes pede `gh workflow run ci.yml --ref <branch>`. Conferências de arquivos gerados
 reprovam o CI quando alguém esquece de regenerar, por exemplo:
 
 ```bash

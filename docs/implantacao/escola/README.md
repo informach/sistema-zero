@@ -161,6 +161,15 @@ Os commits da J2b-2a em diante só entram na `staging` local depois de a J2b-1 e
 no ar. Outras sessões dão push da `staging` local a qualquer hora, e o push levaria o contrato
 junto.
 
+O app Escola está no ar na staging (07/12/2026): serviço Railway `escola`
+(0c0ccb7c-53d7-4ab2-804f-66c904eac954), em https://escola-staging.up.railway.app. O deploy da
+staging de d9f44a688a (lotes V0 e V2 da virada) aplicou as members 0291 a 0293 e implantou todos os
+serviços.
+
+Desde o V3, cada lote passa primeiro pelo CI focado da branch `qa/**`
+(`.github/workflows/ci-focado.yml`, minutos). A bateria completa roda uma vez, no push da staging.
+Os lotes que mexem nos apps e no navegador (V5 e V6) rodam também a completa antes do push.
+
 ## Lotes
 
 ### Lote 0. Preparação
@@ -4740,7 +4749,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
       preparar.
     - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
 
-### Virada, peça 1: apagar as criações de um sujeito (commit local)
+### Virada, peça 1: apagar as criações de um sujeito (na staging)
 
 - **O que é.** A função `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql)` do Members apaga
   todas as criações de UM sujeito (perfil ou conta adulta) nos dois armazenamentos. Ela roda dentro da
@@ -4813,7 +4822,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `creation-protocol-subjects` (4), `school-legacy-creation-fence` (3) e
   `canonical-object-retirement` (10).
 
-### Virada, lote V1: gravadores obedecem a fonte (commit local)
+### Virada, lote V1: gravadores obedecem a fonte (na staging, e83441a104)
 
 - **O que muda.** Todo gravador do armazenamento antigo (V1) passa por um embrulho único no Members.
   Os gatilhos do banco continuam sendo a cerca. O embrulho só traduz a recusa depois do rollback,
@@ -4907,7 +4916,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `canonical-retirement-promotion-fence` 1, `cross-domain-generation-anchor` 3,
   `learning-canonical-creations` 8, `learning-pinta-causal` 7, `numbered-creation-intent` 10).
 
-### Virada, lote V0: inventário (commit local)
+### Virada, lote V0: inventário (na staging, d9f44a688a)
 
 - **O que é.** Antes de qualquer freeze, o operador vê o que a virada vai converter e o que
   bloqueia. Só leitura: nenhuma migration, nenhuma escrita, nenhuma rota, nada no R2.
@@ -4957,7 +4966,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   sujeito a sujeito; uma escrita dentro da transação falha; nada muda; o CLI resume sem ids, grava
   os arquivos e não sobrescreve; com a fonte pausada e um corte aberto, os dois bloqueios aparecem).
 
-### Virada, lote V2: apagar nos dois armazenamentos, em qualquer modo (commit local)
+### Virada, lote V2: apagar nos dois armazenamentos, em qualquer modo (na staging, d9f44a688a)
 
 - **O que muda.** A purga da conta e o apagamento de um sujeito apagam as criações no
   armazenamento antigo (V1) também com a fonte em `frozen` ou `canonical`. Antes, o gatilho da

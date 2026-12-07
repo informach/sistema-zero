@@ -131,6 +131,12 @@ jobs:
           node-version: '24'
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+      # Os bancos que o ci.yml cria antes do passo do members (o teste de paridade confere).
+      - name: Criar bancos descartáveis do passo do members
+        run: |
+          for db in sz_aulas_qa_ci studio_pro_review studio_test_zappy_135; do
+            PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE $db"
+          done
       # Mesmo comando e mesmas variáveis do passo "Testes DB members (Postgres real)" do ci.yml.
       # Mudou lá, muda aqui (a conferência em scripts/ci/ci-focado-plano.test.ts compara os dois).
       - name: Testes DB members (Postgres real)

@@ -76,3 +76,17 @@ test('o CI focado roda o banco do members igual ao ci.yml', () => {
   expect(full.length).toBeGreaterThan(10)
   expect(focused).toEqual(full)
 })
+
+test('o CI focado cria os bancos que o ci.yml cria para o passo do members', () => {
+  const fullText = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const focusedText = readFileSync('.github/workflows/ci-focado.yml', 'utf8')
+  const databases = membersDbStep('.github/workflows/ci.yml')
+    .map((line) => /:55432\/([a-z0-9_]+)\s*$/.exec(line)?.[1])
+    .filter((name): name is string => Boolean(name))
+  const createdByFull = [...new Set(databases)].filter((name) =>
+    fullText.includes(`CREATE DATABASE ${name}"`),
+  )
+  expect(createdByFull.length).toBeGreaterThan(0)
+  const focusedLoop = /for db in ([a-z0-9_ ]+); do/.exec(focusedText)?.[1]?.split(' ') ?? []
+  expect([...focusedLoop].sort()).toEqual([...createdByFull].sort())
+})
