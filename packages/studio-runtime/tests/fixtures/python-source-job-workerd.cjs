@@ -51,6 +51,27 @@ async function main() {
     const f = seed.happy
     const opened = await send(f, 'open', f.open)
     f.reference = opened.input
+    assert.ok(
+      (await diag(f)).metadata > 1,
+      'Native SQL proof did not cross the metadata chunk boundary',
+    )
+    await send(f, 'open', seed.prestart.open, 409)
+    await send(
+      f,
+      'upload',
+      {
+        reference: { ...f.reference, generation: seed.prestart.reference.generation },
+        sha: f.batch.inputs[0].snapshot.files[0].sha256,
+        bytes: [0],
+      },
+      409,
+    )
+    await send(
+      f,
+      'upload',
+      { reference: f.reference, sha: f.batch.inputs[0].snapshot.files[0].sha256, bytes: [0] },
+      400,
+    )
     assert.equal((await send(f, 'open', f.open)).input.generation, f.reference.generation)
     await send(f, 'analyze', f.reference, 409)
     assert.equal((await diag(f)).state.status, 'uploading')

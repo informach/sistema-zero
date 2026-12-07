@@ -18,8 +18,12 @@ export async function pythonSourceFixture(
     releaseId: 'compiler-1',
     manifestSha256: 'c'.repeat(64),
   },
+  options: { extraAssets?: number; sourceBytes?: number } = {},
 ) {
-  const data = new TextEncoder().encode('ready = False\n')
+  const text = 'ready = False\n'
+  const data = new TextEncoder().encode(
+    text + '#'.repeat(Math.max(0, (options.sourceBytes ?? text.length) - text.length)),
+  )
   const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)), (v) =>
     v.toString(16).padStart(2, '0'),
   ).join('')
@@ -55,6 +59,14 @@ export async function pythonSourceFixture(
       },
     ],
   }
+  content.files.push(
+    ...Array.from({ length: options.extraAssets ?? 0 }, (_, index) => ({
+      path: `${'p'.repeat(200)}${index}.bin`,
+      kind: 'asset' as const,
+      sha256: 'd'.repeat(64),
+      byteLength: 0,
+    })),
+  )
   const revision = await studioPythonExecutionRevision(content)
   const batch = await prepareStudioPythonSourceBatch({
     version: 1,

@@ -153,19 +153,17 @@ test('syntax failure returns evidence without a receipt and retires private data
   f.setHandle(async (path) =>
     path.endsWith('/remove')
       ? { ok: true, retired: true, cleanupConfirmed: true }
-      : path.endsWith('/receipt')
-        ? { ok: true, receipt }
-        : path.endsWith('/analyze')
-          ? { ok: true, report }
-          : path.includes('/upload/')
-            ? {
-                ok: true,
-                file: {
-                  sha256: f.batch.inputs[0]!.snapshot.files[0]!.sha256,
-                  bytes: f.data.byteLength,
-                },
-              }
-            : { ok: true, input: f.reference },
+      : path.endsWith('/analyze')
+        ? { ok: true, report }
+        : path.includes('/upload/')
+          ? {
+              ok: true,
+              file: {
+                sha256: f.batch.inputs[0]!.snapshot.files[0]!.sha256,
+                bytes: f.data.byteLength,
+              },
+            }
+          : { ok: true, input: f.reference },
   )
   const result = await analyzeStudioPythonSourceBatch(f.options)
   expect(result.receipt).toBeUndefined()
