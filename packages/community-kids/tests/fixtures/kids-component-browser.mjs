@@ -80,7 +80,8 @@ export async function runKidsComponentBrowser(options, verify) {
         ? { method: request.method, path: url.pathname, status: null, code: null }
         : null
       if (call) apiCalls.push(call)
-      const send = (body, status = 200) => {
+      // `headers`: só os cabeçalhos extras de uma resposta (o `retry-after` da pausa, lote V6).
+      const send = (body, status = 200, headers = {}) => {
         if (call) {
           call.status = status
           call.code = body?.error?.code ?? null
@@ -89,6 +90,7 @@ export async function runKidsComponentBrowser(options, verify) {
         response.writeHead(status, {
           'content-type': 'application/json',
           'cache-control': 'private, no-store',
+          ...headers,
         })
         response.end(JSON.stringify(body))
       }

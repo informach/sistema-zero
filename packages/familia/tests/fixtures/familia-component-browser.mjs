@@ -76,11 +76,13 @@ export async function runFamiliaComponentBrowser(options, verify) {
     server = createServer(async (request, response) => {
       const url = new URL(request.url, 'http://local')
       requests.push(request.url)
-      const send = (body, status = 200) => {
+      // `headers`: só os cabeçalhos extras de uma resposta (o `retry-after` da pausa, lote V6).
+      const send = (body, status = 200, headers = {}) => {
         if (response.destroyed) return
         response.writeHead(status, {
           'content-type': 'application/json',
           'cache-control': 'private, no-store',
+          ...headers,
         })
         response.end(JSON.stringify(body))
       }

@@ -1,4 +1,4 @@
-import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
+import { pintaLessonSourceKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import {
   PintaLessonDeliveryInputSchema,
@@ -91,8 +91,15 @@ export function createPintaLessonDeliveryRoutes(
           snapshot.source.revision !== input.data.sourceRevision ||
           plan.copies.length !== 1 ||
           plan.copies[0]?.destination !== snapshot.source.storageKey ||
-          plan.copies[0]?.source !==
-            pintaLessonDraftSealedKey(user.id, blockId, input.data.sourceRevision, session.audience)
+          // Lote V6: o selado do V1 ou, com a fonte em `canonical`, o objeto canônico da aula do
+          // próprio dono (a mesma régua do Members, no core).
+          !pintaLessonSourceKey(
+            plan.copies[0]?.source ?? '',
+            user.id,
+            blockId,
+            input.data.sourceRevision,
+            session.audience,
+          )
         )
           return denied(
             503,

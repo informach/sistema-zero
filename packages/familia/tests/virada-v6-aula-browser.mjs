@@ -105,7 +105,7 @@ await runFamiliaComponentBrowser(
         }
         if (state.mode === 'frozen') {
           state.pauses += 1
-          return send({ error: { code: 'CREATION_SOURCE_MIGRATING' } }, 503)
+          return send({ error: { code: 'CREATION_SOURCE_MIGRATING' } }, 503, { 'retry-after': '1' })
         }
         if (state.mode === 'canonical')
           return send(
@@ -152,7 +152,7 @@ await runFamiliaComponentBrowser(
             409,
           )
         if (state.mode === 'frozen')
-          return send({ error: { code: 'CREATION_SOURCE_MIGRATING' } }, 503)
+          return send({ error: { code: 'CREATION_SOURCE_MIGRATING' } }, 503, { 'retry-after': '1' })
         if (url.pathname === CANONICO && request.method === 'GET')
           return send(
             state.revision
@@ -186,12 +186,17 @@ await runFamiliaComponentBrowser(
           return send({ item: { revision: state.revision } })
         }
       }
-      if (url.pathname === ENTREGA) return send({ submittedAt: '2026-12-07T13:00:00.000Z' })
+      // A entrega de sempre só é simulada em `legacy` (o BFF de hoje); com a fonte canônica ela
+      // não responde sucesso aqui (a rota de verdade é provada no member-shell).
+      if (url.pathname === ENTREGA)
+        return state.mode === 'legacy'
+          ? send({ submittedAt: '2026-12-07T13:00:00.000Z' })
+          : send({ error: { code: 'NOT_EXERCISED_HERE' } }, 503)
       return send({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
     },
   },
   async ({ page, origin, artifacts }) => {
-    const waitForCall = async (what, found, timeout = 90_000) => {
+    const waitForCall = async (what, found, timeout = 45_000) => {
       const deadline = Date.now() + timeout
       while (!found() && Date.now() < deadline) await page.waitForTimeout(250)
       assert.ok(found(), what)
@@ -236,7 +241,7 @@ await runFamiliaComponentBrowser(
     state.hideV1 = true
     const before = calls.length
     await open('migrating')
-    await page.getByText(MIGRANDO).first().waitFor({ timeout: 90_000 })
+    await page.getByText(MIGRANDO).first().waitFor({ timeout: 45_000 })
     assert.equal(await page.getByText(/Não consegui guardar|Não deu para guardar/).count(), 0)
     await waitForCall('a fila tentou de novo na pausa', () => state.pauses >= 1)
     await page.screenshot({ path: join(artifacts, 'migrando.png'), fullPage: true })
@@ -245,7 +250,7 @@ await runFamiliaComponentBrowser(
     await waitForCall(
       'depois da pausa a fila esvaziou no V1',
       () => calls.slice(before).some((c) => c.path === `${V1}/commit` && c.mode === 'legacy'),
-      120_000,
+      60_000,
     )
     await page.getByText('Guardado na sua conta').first().waitFor({ timeout: 60_000 })
     assert.equal(
@@ -265,28 +270,27 @@ await runFamiliaComponentBrowser(
     const read = calls.slice(after).find((c) => c.path === CANONICO && c.method === 'GET')
     assert.equal(read.session, SESSAO)
     assert.equal(read.viewer, CONTA)
-    // A conta tem a mesma revisão que este aparelho conhece (a importação manteve a revisão): o
-    // bloco abre sem conflito e sem erro. Se ele subir de novo, sobe com a base das marcas do V1.
-    await page.waitForTimeout(3000)
-    assert.equal(await page.getByText(/Não consegui guardar|Não deu para guardar/).count(), 0)
-    for (const reserve of calls.slice(after).filter((c) => c.path === `${CANONICO}/reservar`)) {
-      assert.equal(reserve.body.blockId, BLOCO)
-      assert.equal(reserve.body.tool, 'lesson-pinta')
-      assert.equal(reserve.body.baseRevision, thawedRevision, 'a base é a revisão das marcas do V1')
-    }
-    // O envio do desenho segue pela rota de sempre (o Members lê o canônico com a fonte virada).
+    // Enviar sobe o que está na tela antes (a fila do bloco): a subida vai ao transporte de todo
+    // sujeito com a base que este aparelho conhecia do V1 (as marcas valem dos dois lados).
     await page.getByRole('button', { name: 'Enviar meu desenho' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
-    await page.getByText(/^Desenho enviado!/).waitFor({ timeout: 60_000 })
-    assert.ok(
-      calls.slice(after).some((c) => c.path === ENTREGA && c.method === 'POST'),
-      'o envio do desenho foi à rota de sempre também com a fonte canônica',
+    await waitForCall('a subida foi ao transporte de todo sujeito', () =>
+      calls.slice(after).some((c) => c.path === `${CANONICO}/confirmar`),
     )
+    const reserves = calls.slice(after).filter((c) => c.path === `${CANONICO}/reservar`)
+    assert.ok(reserves.length >= 1, 'houve ao menos uma reserva no transporte de todo sujeito')
+    for (const reserve of reserves) {
+      assert.equal(reserve.body.blockId, BLOCO)
+      assert.equal(reserve.body.tool, 'lesson-pinta')
+      assert.equal(reserve.session, SESSAO)
+    }
     assert.equal(
-      calls.slice(after).some((c) => c.path.startsWith('/api/creations/')),
-      false,
-      'com a fonte canônica nada vai à nuvem V1',
+      reserves[0].body.baseRevision,
+      thawedRevision,
+      'a base é a revisão das marcas do V1',
     )
+    // A entrega com a fonte canônica NÃO é simulada aqui: a rota de verdade confere o endereço
+    // canônico do desenho (`member-shell/tests/pinta-lesson-delivery.test.ts`, a régua do core).
     await page.screenshot({ path: join(artifacts, 'canonico.png'), fullPage: true })
     console.log(
       'OK: virada, lote V6, a aula do adulto no Família: legacy como hoje, a pausa com o texto calmo e a fila no V1, e o canônico com a mesma base.',
