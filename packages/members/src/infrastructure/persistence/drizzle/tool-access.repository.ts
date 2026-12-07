@@ -1,6 +1,7 @@
 import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
 import {
   bandTools,
+  CREATOR_CAPABILITIES,
   type CreatorCapability,
   isCreatorCapability,
   learnerToolsView,
@@ -13,7 +14,11 @@ import type {
 } from '../../../domain/creator-tools/tool-access'
 import type { Database } from './db'
 import { learnerBandSnapshots } from './learner-band.schema'
-import { ageBandToolPolicy, kidsJourneyEarned, learnerRetainedCapabilities } from './schema'
+import {
+  ageBandToolPolicy,
+  learnerLegacyJourneyCapabilities,
+  learnerRetainedCapabilities,
+} from './schema'
 
 /** Trilhas por faixa (T8): a política das faixas e o que cada criança já tem. */
 export class DrizzleToolAccessRepository implements ToolPolicyRepository, LearnerToolsRepository {
@@ -59,12 +64,13 @@ export class DrizzleToolAccessRepository implements ToolPolicyRepository, Learne
       on conflict (profile_id, capability) do nothing`)
   }
 
+  /** O que a Jornada tinha dado, congelado na migração 0295 (nunca o `kids_journey_earned` vivo). */
   async legacyJourney(profileId: string): Promise<CreatorCapability[]> {
-    const [row] = await this.db
-      .select({ capabilities: kidsJourneyEarned.capabilities })
-      .from(kidsJourneyEarned)
-      .where(eq(kidsJourneyEarned.userId, profileId))
-    return (row?.capabilities ?? []).filter(isCreatorCapability)
+    const rows = await this.db
+      .select({ capability: learnerLegacyJourneyCapabilities.capability })
+      .from(learnerLegacyJourneyCapabilities)
+      .where(eq(learnerLegacyJourneyCapabilities.profileId, profileId))
+    return rows.map((row) => row.capability).filter(isCreatorCapability)
   }
 }
 
@@ -78,9 +84,11 @@ export async function learnerToolCapabilitiesOn(
   identity: LearningStorageIdentity,
   privileged: boolean,
 ): Promise<readonly CreatorCapability[]> {
+  // A equipe vê tudo, sem passar pela política editável do Realizador.
+  if (privileged) return CREATOR_CAPABILITIES
   const repository = new DrizzleToolAccessRepository(db)
   const policy = await repository.policy()
-  if (privileged || identity.kind === 'adult_account') return bandTools(policy, ADULT_AGE_BAND)
+  if (identity.kind === 'adult_account') return bandTools(policy, ADULT_AGE_BAND)
   const [snapshot] = await db
     .select({ band: learnerBandSnapshots.band })
     .from(learnerBandSnapshots)

@@ -15,6 +15,8 @@ export interface PensaTeamFacts {
   code: {
     profileId: string
     level: string | null
+    /** Trilhas por faixa (T8): as ferramentas da pessoa (a equipe na pré-visualização: todas). */
+    tools: import('@sistemazero/core/creator-tools').LearnerToolsView
     journey?: import('@sistemazero/core/journey').AdultJourneyView
     kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
     kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
@@ -25,6 +27,8 @@ export interface PensaTeamFacts {
   art: Array<{
     profileId: string
     level: string | null
+    /** Trilhas por faixa (T8): as ferramentas da pessoa (a equipe na pré-visualização: todas). */
+    tools: import('@sistemazero/core/creator-tools').LearnerToolsView
     journey?: import('@sistemazero/core/journey').AdultJourneyView
     kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
     kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview

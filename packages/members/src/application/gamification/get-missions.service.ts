@@ -47,9 +47,13 @@ export class GetMissionsService {
       now: this.clock(),
     })
     // Kids `privileged` = the team preview admitted by `resolveKidsStaffPreviewActor` (staff
-    // account or a profile of its OWN account, never support): every tool, like the adult.
+    // account or a profile of its OWN account, never support): the team has every tool.
     const capabilities = await this.tools.capabilitiesOf(
-      audience === 'kids' && !privileged ? { kind: 'kids', profileId: userId } : { kind: 'adult' },
+      privileged
+        ? { kind: 'staff' }
+        : audience === 'kids'
+          ? { kind: 'kids', profileId: userId }
+          : { kind: 'adult' },
     )
     const freeCreation = capabilities.includes('studio') && hasAccess(ESTUDIO_ACCESS_REF)
     const communityAvailable =

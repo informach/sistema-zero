@@ -688,6 +688,32 @@ export const learnerRetainedCapabilities = members.table(
 )
 
 /**
+ * Trilhas por faixa (T8): o que a Jornada do Criador tinha dado a cada criança, congelado na migração
+ * 0295 a partir de `kids_journey_earned`. É a fonte do "nada ganho é retirado" para a Jornada: o
+ * `kids_journey_earned` ainda é reprojetado por caminhos antigos (Maestrias, admissão do perfil,
+ * publicação da política) até eles saírem, e não pode mais liberar ferramenta. Só leitura depois da
+ * migração; a remoção da criança apaga as linhas.
+ */
+export const learnerLegacyJourneyCapabilities = members.table(
+  'learner_legacy_journey_capabilities',
+  {
+    profileId: uuid('profile_id').notNull(),
+    capability: text('capability').$type<ToolCapability>().notNull(),
+    frozenAt: timestamp('frozen_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'learner_legacy_journey_capabilities_pk',
+      columns: [t.profileId, t.capability],
+    }),
+    check(
+      'learner_legacy_journey_capabilities_capability_check',
+      sql`${t.capability} in (${sqlList(TOOL_CAPABILITIES)})`,
+    ),
+  ],
+)
+
+/**
  * As habilidades da BNCC do curso todo (as das aulas ficam em `lesson_curriculum_refs` e entram
  * sozinhas). Só o código: o texto vem do catálogo oficial do core (`findBnccSkill`).
  */

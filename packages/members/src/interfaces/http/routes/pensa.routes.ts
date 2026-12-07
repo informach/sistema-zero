@@ -108,7 +108,7 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       deps.accessCheck.execute(who.accountId, ['pensa'], who.profileId),
       // A prévia da equipe tem todas as ferramentas, como o adulto.
       deps.tools.capabilitiesOf(
-        who.privileged ? { kind: 'adult' } : { kind: 'kids', profileId: who.profileId },
+        who.privileged ? { kind: 'staff' } : { kind: 'kids', profileId: who.profileId },
       ),
     ])
     if (

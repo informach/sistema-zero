@@ -20,7 +20,10 @@ export interface LearnerToolsRepository {
     band: AgeBand,
     capabilities: readonly CreatorCapability[],
   ): Promise<void>
-  /** O que a Jornada do Criador concedeu (histórico, `kids_journey_earned`). */
+  /**
+   * O que a Jornada do Criador concedeu, congelado na migração 0295
+   * (`learner_legacy_journey_capabilities`): a Jornada viva não libera mais nada.
+   */
   legacyJourney(profileId: string): Promise<CreatorCapability[]>
 }
 

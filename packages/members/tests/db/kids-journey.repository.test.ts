@@ -1272,11 +1272,18 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     const { ids } = await milestonePolicy()
     const subject = owner()
     await profile(subject)
+    const before = (await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned
+    const [row] =
+      await conn.sql`select level, capabilities, updated_at from members.kids_journey_earned where user_id=${subject.userId}`
     expect((await awardMilestone(subject, ids[0]!)).newEvents).toHaveLength(1)
-    // O posto ganho fica como estava (histórico) e nenhum curso é concedido pela Jornada.
-    expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned.level).toBe(
-      'noob',
-    )
+    // O posto e as capacidades ganhos ficam como estavam (histórico), sem nova gravação, e nenhum
+    // curso é concedido pela Jornada.
+    const after = (await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned
+    expect(after.level).toBe('noob')
+    expect([after.level, after.capabilities]).toEqual([before.level, before.capabilities])
+    const [rowAfter] =
+      await conn.sql`select level, capabilities, updated_at from members.kids_journey_earned where user_id=${subject.userId}`
+    expect(rowAfter).toEqual(row)
     const [grants] =
       await conn.sql`select count(*)::int as count from members.creator_journey_course_grants where user_id=${subject.userId}`
     expect(grants!.count).toBe(0)

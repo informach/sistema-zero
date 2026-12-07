@@ -214,9 +214,9 @@ export function nativeOwnGamificationFixture(input: {
     },
     // Trilhas por faixa (T8): o adulto é Realizador; a criança sem faixa tem as da primeira faixa.
     tools: {
-      ofIdentity: async (identity) =>
+      forSession: async (identity, band) =>
         learnerToolsView({
-          band: identity.kind === 'adult_account' ? 'realizador' : null,
+          band: identity.kind === 'adult_account' ? 'realizador' : band,
           policy: new Map(),
           retained: [],
           legacyJourney: [],

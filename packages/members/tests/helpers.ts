@@ -1,5 +1,11 @@
 import { randomUUID } from 'node:crypto'
-import { bandTools, type CreatorCapability } from '@sistemazero/core/creator-tools'
+import {
+  bandTools,
+  CREATOR_CAPABILITIES,
+  type CreatorCapability,
+  learnerToolsView,
+  normalizeCapabilities,
+} from '@sistemazero/core/creator-tools'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import {
   canonicalHmacMessage,
@@ -441,9 +447,31 @@ export function buildApp(
   // Trilhas por faixa (T8): as ferramentas da criança nos testes (a faixa Faísca por padrão; o teste
   // troca `kidsTools`). O adulto é Realizador.
   const kidsTools: CreatorCapability[] = [...bandTools(new Map(), 'faisca')]
-  const toolAccessFake: Pick<ToolAccessService, 'capabilitiesOf'> = {
+  const realizadorTools = learnerToolsView({
+    band: 'realizador',
+    policy: new Map(),
+    retained: [],
+    legacyJourney: [],
+  })
+  const staffTools = {
+    band: 'realizador' as const,
+    capabilities: CREATOR_CAPABILITIES,
+    upcoming: [],
+  }
+  const toolAccessFake: Pick<
+    ToolAccessService,
+    'capabilitiesOf' | 'ofProfile' | 'ofAdult' | 'ofStaff'
+  > = {
     async capabilitiesOf(learner) {
-      return learner.kind === 'kids' ? [...kidsTools] : bandTools(new Map(), 'realizador')
+      if (learner.kind === 'staff') return CREATOR_CAPABILITIES
+      return learner.kind === 'kids' ? [...kidsTools] : realizadorTools.capabilities
+    },
+    ofStaff: () => staffTools,
+    async ofProfile() {
+      return { band: 'faisca', capabilities: normalizeCapabilities(kidsTools), upcoming: [] }
+    },
+    async ofAdult() {
+      return realizadorTools
     },
   }
   const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
@@ -1336,6 +1364,7 @@ export function buildApp(
             kidsJourneyProfiles,
             adultJourney,
           ),
+          tools: toolAccessFake,
           studioUnlocks: new GetStudioUnlocksService(gamification, studioUnlocks, silentLogger),
           creations,
           creationDownload: new GetCreationDownloadService(creations),

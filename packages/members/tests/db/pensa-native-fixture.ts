@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { bandTools } from '@sistemazero/core/creator-tools'
+import { bandTools, CREATOR_CAPABILITIES, learnerToolsView } from '@sistemazero/core/creator-tools'
 import * as P from '@sistemazero/core/pensa'
 import { Elysia } from 'elysia'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
@@ -100,6 +100,23 @@ export async function nativePensa(
       ),
       accessCheck,
       gamification: getGamification,
+      tools: {
+        ofProfile: async () =>
+          learnerToolsView({
+            band: 'construtor',
+            policy: new Map(),
+            retained: [],
+            legacyJourney: [],
+          }),
+        ofAdult: async () =>
+          learnerToolsView({
+            band: 'realizador',
+            policy: new Map(),
+            retained: [],
+            legacyJourney: [],
+          }),
+        ofStaff: () => ({ band: 'realizador', capabilities: CREATOR_CAPABILITIES, upcoming: [] }),
+      },
       studioUnlocks: new GetStudioUnlocksService(
         gamiRepo,
         new DrizzleStudioUnlockRepository(conn.db),

@@ -1,6 +1,7 @@
 import { ADULT_AGE_BAND, AGE_BANDS, type AgeBand, AgeBandSchema } from '@sistemazero/core/age-bands'
 import {
   bandTools,
+  CREATOR_CAPABILITIES,
   type CreatorCapability,
   CreatorCapabilitySetSchema,
   type LearnerToolsView,
@@ -21,6 +22,11 @@ import type {
 import type { LearnerBandService } from '../learner-band/learner-band.service'
 
 const ToolPolicyInputSchema = z.strictObject({ capabilities: CreatorCapabilitySetSchema })
+const STAFF_TOOLS: LearnerToolsView = Object.freeze({
+  band: ADULT_AGE_BAND,
+  capabilities: CREATOR_CAPABILITIES,
+  upcoming: [],
+})
 
 /**
  * Trilhas por faixa (T8): as ferramentas de cada pessoa. Criança: a política da faixa efetiva ∪ o que
@@ -40,17 +46,25 @@ export class ToolAccessService {
 
   async ofProfile(profileId: string, signal?: AbortSignal): Promise<LearnerToolsView> {
     const id = profileId.toLowerCase()
-    const [bands, policy, retained, legacyJourney] = await Promise.all([
-      this.deps.bands.ofProfiles([id], { signal }),
+    const bands = await this.deps.bands.ofProfiles([id], { signal })
+    return this.ofProfileInBand(id, bands.get(id)?.band ?? null)
+  }
+
+  /**
+   * As ferramentas da criança com a faixa já lida (o `/gamification/me` lê a faixa uma vez só para
+   * as duas respostas, sem a faixa e as ferramentas divergirem). O que a faixa de agora libera fica
+   * guardado (melhor esforço: a ferramenta vale agora pela faixa mesmo se a gravação falhar).
+   */
+  async ofProfileInBand(profileId: string, band: AgeBand | null): Promise<LearnerToolsView> {
+    const id = profileId.toLowerCase()
+    const [policy, retained, legacyJourney] = await Promise.all([
       this.deps.policy.policy(),
       this.deps.learners.retained(id),
       this.deps.learners.legacyJourney(id),
     ])
-    const band = bands.get(id)?.band ?? null
     const view = learnerToolsView({ band, policy, retained, legacyJourney })
     if (band !== null) {
       const fresh = bandTools(policy, band).filter((capability) => !retained.includes(capability))
-      // Guardar é melhor-esforço: a ferramenta vale agora pela faixa mesmo se a gravação falhar.
       await this.deps.learners.retain(id, band, fresh).catch((error: unknown) =>
         this.deps.logger.warn('members.tools.retain_failed', {
           error: error instanceof Error ? error.name : 'unknown',
@@ -69,16 +83,31 @@ export class ToolAccessService {
     })
   }
 
-  ofIdentity(identity: LearningStorageIdentity, signal?: AbortSignal): Promise<LearnerToolsView> {
+  /**
+   * A equipe vê tudo: todas as capacidades, sem passar pela política editável (mudar o Realizador
+   * restringe os adultos, nunca a pré-visualização da equipe).
+   */
+  ofStaff(): LearnerToolsView {
+    return STAFF_TOOLS
+  }
+
+  /** Quem está na sessão: a equipe (tudo), o adulto (Realizador) ou a criança na faixa já lida. */
+  forSession(
+    identity: LearningStorageIdentity,
+    band: AgeBand | null,
+    staff: boolean,
+  ): Promise<LearnerToolsView> {
+    if (staff) return Promise.resolve(this.ofStaff())
     return identity.kind === 'adult_account'
       ? this.ofAdult()
-      : this.ofProfile(identity.profileId, signal)
+      : this.ofProfileInBand(identity.profileId, band)
   }
 
   /** As capacidades de agora de quem aprende (para as conferências do servidor). */
   async capabilitiesOf(
-    learner: { kind: 'kids'; profileId: string } | { kind: 'adult' },
+    learner: { kind: 'kids'; profileId: string } | { kind: 'adult' } | { kind: 'staff' },
   ): Promise<readonly CreatorCapability[]> {
+    if (learner.kind === 'staff') return this.ofStaff().capabilities
     return (
       learner.kind === 'adult' ? await this.ofAdult() : await this.ofProfile(learner.profileId)
     ).capabilities

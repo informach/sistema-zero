@@ -5,10 +5,15 @@
 - **Fonte única:** `ToolAccessService` (`application/creator-tools/`). As ferramentas de quem aprende =
   a política da faixa efetiva (`age_band_tool_policy`; sem linha, o padrão do core
   `AGE_BAND_DEFAULT_CAPABILITIES`) ∪ o que a criança já guardou (`learner_retained_capabilities`) ∪
-  as capacidades da Jornada antiga (`kids_journey_earned.capabilities`, só leitura, como histórico).
+  o que a Jornada antiga tinha dado, **congelado** na migration 0295
+  (`learner_legacy_journey_capabilities`). ⚠️ Nunca leia `kids_journey_earned.capabilities` como
+  fonte de ferramenta: ele ainda é reprojetado (Maestrias, admissão do perfil, publicação da política
+  da Jornada) até esses caminhos saírem (U1/U4), e liberaria Zappy e Pensa a uma criança da Faísca.
   Nada ganho é retirado: cada leitura do perfil guarda as ferramentas da faixa atual (insert com a
   cerca de exclusão e o `deleted_at` canônico, melhor esforço). Sem faixa (sem data de nascimento),
-  vale a primeira faixa (Faísca). O adulto e a equipe têm a política do Realizador. A regra pura é
+  vale a primeira faixa (Faísca). O adulto tem a política do Realizador; **a equipe tem todas as
+  capacidades** (`ofStaff`, `capabilitiesOf({ kind: 'staff' })`), sem passar pela política editável.
+  O `/gamification/me` lê a faixa uma vez e calcula as ferramentas dela (`forSession`). A regra pura é
   `learnerToolsView`/`bandTools` em `@sistemazero/core/creator-tools`.
 - **Dentro de transação** (missões, `native-own-mission-facts.ts`): `learnerToolCapabilitiesOn` lê a
   faixa do retrato guardado (`learner_band_snapshots`), sem chamar Auth nem escolas.
@@ -19,7 +24,9 @@
   (`AdultJourneyService` recebe um `AdultToolGate`: a política do Realizador decide).
 - **Admin:** `GET /members/admin/age-band-tools` e `PUT /members/admin/age-bands/:band/tools` (guarda
   editorial; no gateway em `band-authoring-routes.ts`).
-- Remoção: `learner_retained_capabilities` entra na cobertura (`deleted`), no passo por perfil e na
+- O time do Pensa (`pensa-team.repository.ts`) manda `tools` de cada participante (a própria
+  pré-visualização da equipe: todas).
+- Remoção: `learner_retained_capabilities` e `learner_legacy_journey_capabilities` entram na cobertura (`deleted`), no passo por perfil e na
   purga de dados.
 - ⚠️ Teste de banco: no Bun 1.3.11, `expect(consulta).rejects` sobre o postgres-js trava até o
   tempo-limite; confira a recusa com `.then(() => null, (e) => e.message)` (`tests/db/band-tools.test.ts`).

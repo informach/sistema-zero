@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { AGE_BAND_DEFAULT_CAPABILITIES } from '@sistemazero/core/age-bands'
+import { CREATOR_CAPABILITIES } from '@sistemazero/core/creator-tools'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import {
   DrizzleToolAccessRepository,
@@ -9,9 +10,9 @@ import {
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
- * Trilhas por faixa (T8): a migração 0294 (política das faixas e ferramentas que a criança guarda),
- * o repositório e a leitura dentro da transação usada pelas missões. Opt-in por
- * `ACCESS_RIGHTS_TEST_DATABASE_URL`.
+ * Trilhas por faixa (T8): as migrações 0294 (política das faixas e ferramentas que a criança guarda)
+ * e 0295 (a Jornada antiga congelada), o repositório e a leitura dentro da transação usada pelas
+ * missões. Opt-in por `ACCESS_RIGHTS_TEST_DATABASE_URL`.
  */
 describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres', () => {
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
@@ -25,8 +26,28 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
       (error: unknown) => (error instanceof Error ? error.message : String(error)),
     )
 
+  // Antes da 0295: uma criança com a Jornada, outra com a Jornada e o perfil apagado.
+  const veterana = randomUUID()
+  const apagadaComJornada = randomUUID()
+
   beforeAll(async () => {
-    database = await openAccessRightsDatabase()
+    database = await openAccessRightsDatabase(undefined, {
+      beforeTag: '0295_legacy_journey_tools',
+      run: async (db) => {
+        for (const id of [veterana, apagadaComJornada])
+          await db.sql.unsafe(
+            `insert into members.kids_journey_earned
+               (user_id, account_id, level, capabilities, policy_version, updated_at)
+             values ($1, $2, 'coder', '["studio","bridge"]'::jsonb, 1, now())`,
+            [id, randomUUID()],
+          )
+        await db.sql.unsafe(
+          `insert into members.canonical_learner_profiles (profile_id, creator_account_snapshot_id, created_at, deleted_at)
+           values ($1, $2, now(), now())`,
+          [apagadaComJornada, randomUUID()],
+        )
+      },
+    })
     connection = database.connection
     tools = new DrizzleToolAccessRepository(connection.db)
   }, 180_000)
@@ -70,15 +91,34 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
       values (${apagada}, ${randomUUID()}, now())`
     await tools.retain(apagada, 'construtor', ['pensa'])
     expect(await tools.retained(apagada)).toEqual([])
+
+    // O perfil canônico apagado também não recebe nada.
+    const removida = randomUUID()
+    await sql()`insert into members.canonical_learner_profiles (profile_id, creator_account_snapshot_id, created_at, deleted_at)
+      values (${removida}, ${randomUUID()}, now(), now())`
+    await tools.retain(removida, 'construtor', ['pensa'])
+    expect(await tools.retained(removida)).toEqual([])
+  })
+
+  test('a Jornada antiga: congelada na migração; a reprojeção depois não libera mais nada', async () => {
+    expect((await tools.legacyJourney(veterana)).sort()).toEqual(['bridge', 'studio'])
+    expect(await tools.legacyJourney(apagadaComJornada)).toEqual([])
+    // Um caminho antigo (Maestria, publicação da política) reprojeta a Jornada depois da migração.
+    await sql()`update members.kids_journey_earned
+      set capabilities = '["studio","bridge","ai","pensa"]'::jsonb where user_id = ${veterana}`
+    expect((await tools.legacyJourney(veterana)).sort()).toEqual(['bridge', 'studio'])
+    // A criança admitida depois da migração não tem Jornada congelada.
+    const nova = randomUUID()
+    await sql()`insert into members.kids_journey_earned
+      (user_id, account_id, level, capabilities, policy_version, updated_at)
+      values (${nova}, ${randomUUID()}, 'coder', '["studio","ai"]'::jsonb, 1, now())`
+    expect(await tools.legacyJourney(nova)).toEqual([])
   })
 
   test('a leitura na transação: faixa do retrato, política, guardadas e a Jornada antiga', async () => {
-    const crianca = randomUUID()
+    const crianca = veterana
     await snapshot(crianca, 'explorador')
     await tools.retain(crianca, 'construtor', ['molda-intermediate'])
-    await sql()`insert into members.kids_journey_earned
-      (user_id, account_id, level, capabilities, policy_version, updated_at)
-      values (${crianca}, ${randomUUID()}, 'coder', '["studio","bridge"]'::jsonb, 1, now())`
     const leitura = () =>
       connection.db.transaction((tx) =>
         learnerToolCapabilitiesOn(
@@ -102,7 +142,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
     await tools.save('explorador', ['studio'], randomUUID())
     expect([...(await leitura())].sort()).toEqual(['bridge', 'molda-intermediate', 'studio'])
 
-    // Sem retrato, a primeira faixa; o adulto e a equipe, o Realizador.
+    // Sem retrato, a primeira faixa; a equipe, tudo (mesmo com o Realizador editado).
+    await tools.save('realizador', ['studio'], randomUUID())
     const nova = randomUUID()
     expect(
       [
@@ -125,7 +166,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
           ),
         )),
       ].sort(),
-    ).toEqual([...AGE_BAND_DEFAULT_CAPABILITIES.realizador].sort())
+    ).toEqual([...CREATOR_CAPABILITIES].sort())
     await sql()`delete from members.age_band_tool_policy`
   })
 })

@@ -440,7 +440,7 @@ describe('Gamificação — GET /members/gamification/me', () => {
       tools: {
         band: 'realizador',
         capabilities: expect.arrayContaining(['studio', 'pinta-complete', 'pro', 'ai']),
-        next: null,
+        upcoming: [],
       },
       xp: 0,
       coins: { balance: 0 },

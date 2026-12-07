@@ -184,4 +184,11 @@ fast-forward, sem push.
 - Rotas de admin para ler e mudar as ferramentas de cada faixa (a tela vem no U4).
 - Teste de banco (migration 0294, política, guardadas, cerca de exclusão e leitura nas missões) num
   Postgres descartável: verde. Remoção e purga do perfil também.
+- Revisão do T7b/T8a:
+  - o que a Jornada antiga tinha dado ficou congelado numa tabela própria (migration 0295); a Jornada
+    ainda recalculada por caminhos antigos não libera mais ferramenta;
+  - a equipe vê todas as ferramentas mesmo se a faixa Realizador for editada;
+  - o `/gamification/me` lê a faixa uma vez só;
+  - o Pensa em equipe recebe as ferramentas de cada participante;
+  - os testes provam a Jornada intacta no marco do curso e o perfil apagado.
 

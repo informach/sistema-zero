@@ -38,6 +38,12 @@ function fixture(opts: { programmer: string; artists?: string[]; owner?: string 
           : { level: { slug: 'coder' }, kidsJourney: { earned: { level: 'coder' } } }
       },
     },
+    // Trilhas por faixa (T8): a equipe na pré-visualização tem o Realizador; a criança, a faixa dela.
+    tools: {
+      ofProfile: async () => ({ band: 'explorador', capabilities: ['studio'], upcoming: [] }),
+      ofAdult: async () => ({ band: 'realizador', capabilities: ['studio', 'pro'], upcoming: [] }),
+      ofStaff: () => ({ band: 'realizador', capabilities: ['studio', 'pro', 'ai'], upcoming: [] }),
+    },
     accessCheck: { execute: async () => ({ grants: [], communities: [] }) },
     studioUnlocks: { execute: async () => ({ blocks: [] }) },
     creations: { list: async () => [], get: async () => null },
@@ -62,6 +68,9 @@ test('a vouched staff profile session of its own account gets the preview for it
   const facts = await f.repository.context(staffInProfile, projectId, { ownStaffProfile: true })
   expect(facts.code.kidsPreview?.kind).toBe('staff-preview')
   expect(facts.code.access).toEqual({ studio: true, pinta: true, molda: true })
+  // Trilhas por faixa (T8): a pré-visualização da equipe tem todas as ferramentas; a criança, a faixa.
+  expect(facts.code.tools.capabilities).toContain('ai')
+  expect(facts.art[0]?.tools.band).toBe('explorador')
   // The teammate (another family's child) keeps the real journey, never the preview.
   expect(facts.art[0]?.kidsPreview).toBeUndefined()
   expect(facts.art[0]?.kidsJourney).toBeDefined()

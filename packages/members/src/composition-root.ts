@@ -1441,6 +1441,7 @@ export async function createApplication(env: Env): Promise<Application> {
       avatars: getAvatarsByProfiles,
       accessCheck,
       gamification: getGamification,
+      tools: toolAccess,
       studioUnlocks: getStudioUnlocks,
       creations: creationsRepo,
       creationDownload: getCreationDownload,

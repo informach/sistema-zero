@@ -39,6 +39,7 @@ import {
   kidsJourneyPreparationOwners,
   leagueMembership,
   learnerBandSnapshots,
+  learnerLegacyJourneyCapabilities,
   learnerRetainedCapabilities,
   learningAttempts,
   learningLessonSubjects,
@@ -418,6 +419,9 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       await tx
         .delete(learnerRetainedCapabilities)
         .where(inArray(learnerRetainedCapabilities.profileId, userIds))
+      await tx
+        .delete(learnerLegacyJourneyCapabilities)
+        .where(inArray(learnerLegacyJourneyCapabilities.profileId, userIds))
       await tx.delete(userBadges).where(inArray(userBadges.userId, userIds))
       await tx.delete(coinEvents).where(inArray(coinEvents.userId, userIds))
       await tx.delete(avatarInventory).where(inArray(avatarInventory.userId, userIds))

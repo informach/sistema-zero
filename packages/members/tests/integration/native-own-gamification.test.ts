@@ -262,7 +262,7 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
         },
       },
       tools: {
-        ofIdentity: async () => {
+        forSession: async () => {
           throw new Error('Não deve ler as ferramentas.')
         },
       },

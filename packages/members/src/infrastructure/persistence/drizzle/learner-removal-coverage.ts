@@ -96,6 +96,7 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   learner_band_snapshots: deleted,
   // Trilhas por faixa (T8): o que as faixas já liberaram para a criança.
   learner_retained_capabilities: deleted,
+  learner_legacy_journey_capabilities: deleted,
   studio_ai_runs: deleted,
   help_requests: deleted,
   help_routes: deleted,

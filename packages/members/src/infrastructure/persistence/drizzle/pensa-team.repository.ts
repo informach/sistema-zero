@@ -4,6 +4,7 @@ import { and, eq } from 'drizzle-orm'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { GetCreationDownloadService } from '../../../application/creations/creations.service'
+import type { ToolAccessService } from '../../../application/creator-tools/tool-access.service'
 import type { GetGamificationService } from '../../../application/gamification/get-gamification.service'
 import { readPublicAdultNames } from '../../../application/profiles/public-adult-names'
 import type { GetStudioUnlocksService } from '../../../application/studio-unlocks/get-studio-unlocks.service'
@@ -36,6 +37,8 @@ export interface DrizzlePensaTeamRepositoryDeps {
   avatars: GetAvatarsByProfilesService
   accessCheck: AccessCheckService
   gamification: GetGamificationService
+  /** Trilhas por faixa (T8): as ferramentas de cada participante. */
+  tools: Pick<ToolAccessService, 'ofProfile' | 'ofAdult' | 'ofStaff'>
   studioUnlocks: GetStudioUnlocksService
   creations: CreationsRepository
   creationDownload: GetCreationDownloadService
@@ -123,11 +126,17 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
         (actor.profileId === actor.accountId || ownStaffProfile) &&
         profileId === actor.profileId &&
         accountId === actor.accountId
-      const [level, access] = await Promise.all([
+      const [level, tools, access] = await Promise.all([
         this.deps.gamification.execute(profileId, accountId, {
           audience: state.project.audience,
           privileged: ownPreview,
         }),
+        // A equipe na própria pré-visualização tem tudo; o adulto, o Realizador; a criança, a faixa.
+        ownPreview
+          ? this.deps.tools.ofStaff()
+          : state.project.audience === 'adult'
+            ? this.deps.tools.ofAdult()
+            : this.deps.tools.ofProfile(profileId),
         this.deps.accessCheck.execute(
           accountId,
           ['estudio-completo', 'pinta', 'molda'].map((ref) =>
@@ -153,6 +162,7 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
       return {
         profileId,
         level: level.level?.slug ?? null,
+        tools,
         ...(state.project.audience === 'adult'
           ? { journey: level.journey }
           : { kidsJourney: level.kidsJourney, kidsPreview: level.kidsPreview }),

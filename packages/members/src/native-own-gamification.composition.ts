@@ -17,7 +17,7 @@ export function createNativeOwnGamification(input: {
   community: Pick<HubGateway, 'canUseAdultShowcase'>
   shadow: Pick<AccessShadowService, 'observeTools' | 'observeRecordedCourse'>
   bands: Pick<LearnerBandService, 'ofLearner'>
-  tools: Pick<ToolAccessService, 'ofIdentity'>
+  tools: Pick<ToolAccessService, 'forSession'>
 }) {
   return new NativeOwnGamificationService({
     actors: createCurrentLearningActorHttpGateway({
