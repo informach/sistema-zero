@@ -822,14 +822,15 @@ class PythonBindingEvidence:
                 events.extend({"kind": "import", "index": index} for index in self.import_nodes.get(id(node), ()))
             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 binding = self.node_bindings.get(id(node))
+                # Headers are evaluated before binding the completed definition.
+                # A default can even overwrite the old value of this same name.
+                for expression in [*node.decorator_list, *([*node.bases, *[item.value for item in node.keywords]] if isinstance(node, ast.ClassDef) else [*node.args.defaults, *[item for item in node.args.kw_defaults if item is not None]])]:
+                    unknown(public_ids(expression))
                 if binding:
                     if node.decorator_list:
                         unknown([binding])
                     else:
                         events.append({"kind": "binding", "binding": binding})
-                # Defaults, decorators and bases can declare module walrus names.
-                for expression in [*node.decorator_list, *([*node.bases, *[item.value for item in node.keywords]] if isinstance(node, ast.ClassDef) else [*node.args.defaults, *[item for item in node.args.kw_defaults if item is not None]])]:
-                    unknown(public_ids(expression))
             elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
                 targets = node.targets if isinstance(node, ast.Assign) else [node.target]
                 source = access(node.value) if not isinstance(node, ast.AugAssign) and node.value else None

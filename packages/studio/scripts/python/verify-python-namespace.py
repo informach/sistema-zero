@@ -145,6 +145,11 @@ class NamespaceEvidence(unittest.TestCase):
         unknown = {binding for event in facts["events"] if event["kind"] == "unknown" for binding in event["bindings"]}
         self.assertEqual({s["name"] for s in graph["symbols"] if s["id"] in unknown}, {"y","z"})
 
+    def test_header_write_precedes_completed_definition_binding(self):
+        graph, facts = self.facts("f=None\ndef f(arg=(f:=None)): return arg\n")
+        identity = next(item["id"] for item in graph["symbols"] if item["name"] == "f" and item["scope"] == "s0")
+        self.assertEqual(facts["events"], [{"kind":"binding","binding":identity},{"kind":"unknown","bindings":[identity]},{"kind":"binding","binding":identity}])
+
     def test_large_namespace_stays_within_existing_work_budget(self):
         graph, facts = self.facts("".join("memory_"+str(index)+"=False\n" for index in range(700)))
         self.assertEqual(len(facts["events"]), 700)
