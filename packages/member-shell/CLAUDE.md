@@ -5793,3 +5793,15 @@ recibo. Codecs/formato Studio+partes, Molda e Pinta8 selado são preservados.
 Kids Pinta S2S agora leva subjectKind factual da sessão/perfil; ticket não o escolhe.
 Guards de aula não liberam editor FREE nem ativam canonical global. V1 e gate30/90
 adultlesson são distintos; a fachada não fabrica histórico/binding em GET.
+
+## As crianças da família nos dois formatos (07/12/2026)
+
+- `server/family-learner-list.ts` (`createFamilyLearnerList({ session, gateway })`): a lista das
+  crianças vista pelo responsável, do diretório dos responsáveis (`/auth/parents/learners`), com o
+  perfil antigo e o da guarda nova. A criança da guarda nova só entra para quem tem
+  `read_progress` (uma recusa do Members derrubaria o lote dos irmãos).
+- Usam a lista: `childrenStats`, `familyAvatars` (rotas do shell) e os cartões do jogo
+  (`createArquipelagoRoutes({ learners })`, que sem ela cai na lista antiga).
+- Motivo: depois da passagem das famílias legadas para o modelo novo, `profiles.list()` (a leitura
+  antiga, `canUseLegacySession`) não traz mais a criança convertida.
+

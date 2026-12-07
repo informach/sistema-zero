@@ -29,11 +29,8 @@
  */
 import type { PlayerInput } from '@sistemazero/core/multiplayer'
 import type { Object3D } from 'three'
-import {
-  isWorld3dMapDefinition,
-  type World3dPublishedMap,
-  world3dMapHashOf,
-} from '../../world-3d/multiplayerMap'
+import type { World3dPublishedMap } from '../../world-3d/multiplayerMap'
+import { isWorld3dMapDefinition, world3dMapHashOf } from '../../world-3d/multiplayerMapIds'
 import type {
   World3dHostApi,
   World3dHostCameraMode,
@@ -133,12 +130,27 @@ export interface World3dBridgeOptions {
 
 /** O lado do anfitrião. Pausa, recomeço e descarte do mundo são do runtime. */
 export interface World3dRuntimeHost extends World3dRuntimeBridge {
+  /**
+   * Partida nova pedida por quem hospeda: as réplicas saem e voltam pela conciliação (aviso
+   * `restart`). O mundo da criança não recomeça: o recomeço do Mundo 3D é o leve, dela.
+   */
+  restart(): void
+  /** Solta as teclas e para a entrada da partida (o mundo continua desenhando). */
+  stop(): void
+  /** A entrada volta a valer. */
+  resume(): void
   /** Remove todas as réplicas e invalida os handles (troca de sala ou de adaptador). */
   clear(): void
   /** O estado pessoal desta tela (câmera, escolha, ferramenta). */
   personal(): World3dPersonalState
   /** Descarte final: réplicas, câmera, jogador da criança, placar e assinaturas. Idempotente. */
   dispose(): void
+}
+
+interface WaitingReplica {
+  readonly handle: LocalEntityHandle
+  readonly entityId: number
+  view: AuthorizedEntityView
 }
 
 interface Replica {
@@ -209,7 +221,10 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   let generation = 1
   let nextLocalId = 1
   let disposed = false
-  let stopped = api.isPaused()
+  /** A pausa do mundo pelo runtime e a parada pela partida: a entrada para com qualquer uma. */
+  let runtimePaused = api.isPaused()
+  let matchStopped = false
+  let stopped = runtimePaused
   let scene: World3dScene | null = null
   let layer: World3dPresentationLayer | null = null
   let camera: { target: Replica } | null = null
@@ -220,6 +235,14 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
     tool: 0,
   }
   const replicas = new Map<number, Replica>()
+  /**
+   * Réplicas pedidas antes do mundo ficar pronto: na prévia Multiplayer, o motor entrega a porta
+   * (e a partida confirma o estado inicial) antes de o programa da criança montar o mundo e
+   * chamar o `start`. Elas nascem na primeira cena com os mesmos handles, sem aviso `restart`.
+   */
+  const waiting = new Map<number, WaitingReplica>()
+  /** Já houve uma cena: depois dela, sem cena, a ponte recusa como antes. */
+  let adopted = false
   const byEntity = new Map<number, number>()
   const inputListeners = new Set<(input: PlayerInput) => void>()
   const lifecycleListeners = new Set<(event: RuntimeLifecycleEvent) => void>()
@@ -400,6 +423,7 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
     if (layer?.alive())
       for (const replica of replicas.values()) if (replica.root) layer.remove(replica.root)
     replicas.clear()
+    waiting.clear()
     byEntity.clear()
     generation++
   }
@@ -407,11 +431,41 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   /** A cena vigente mudou: a anterior devolve o jogador da criança; a nova o suspende. */
   function switchTo(next: World3dScene | null) {
     if (next === scene) return
+    if (!adopted && next !== null) {
+      // O mundo ficou pronto pela primeira vez: as réplicas que esperavam nascem nele, com os
+      // mesmos handles. Uma recusa (o mundo não é o publicado) chega ao adaptador pelo relato.
+      adopted = true
+      scene = next
+      worldChecked = 'pending'
+      layer = api.createPresentationLayer(next)
+      api.suspendLocalPlayer(next)
+      const pending = [...waiting.values()]
+      waiting.clear()
+      let presentation: World3dPresentationLayer
+      try {
+        // A foto do mundo é conferida uma vez: um mundo diferente do publicado é recusado uma vez.
+        presentation = currentScene().layer
+      } catch (error) {
+        for (const entry of pending) byEntity.delete(entry.entityId)
+        report(error)
+        return
+      }
+      for (const entry of pending) {
+        try {
+          replicas.set(entry.handle.localId, materialize(next, presentation, entry))
+        } catch (error) {
+          byEntity.delete(entry.entityId)
+          report(error)
+        }
+      }
+      return
+    }
     const previous = scene
     dropAll()
     layer?.dispose()
     if (previous) api.restoreLocalPlayer(previous)
     scene = next
+    if (next) adopted = true
     worldChecked = 'pending'
     layer = next ? api.createPresentationLayer(next) : null
     if (next) api.suspendLocalPlayer(next)
@@ -423,13 +477,16 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
     if (disposed) return
     switch (event.type) {
       case 'pause':
+        runtimePaused = true
         if (stopped) return
         releaseAll()
         stopped = true
         emitLifecycle('stop')
         return
       case 'resume':
-        stopped = false
+        // Só a pausa do runtime sai; uma parada pela partida continua valendo.
+        runtimePaused = false
+        stopped = matchStopped
         return
       case 'scene':
         // A cena é sempre a vigente: um aviso de uma cena que já saiu não a traz de volta.
@@ -642,6 +699,76 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
     return localId === undefined ? undefined : replicas.get(localId)
   }
 
+  /** A definição aprovada da vista (as do mapa não têm objeto), ou a recusa. */
+  function definitionOf(view: AuthorizedEntityView) {
+    const catalog = validatePresentation(view.presentation)
+    if (!sameShape(view))
+      throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
+    const kind = typeof catalog.kind === 'number' ? catalog.kind : -1
+    if (!Number.isInteger(kind) || kind < 0 || kind >= ruleDefinitions + map.entities.length)
+      throw new PresentationError('PRESENTATION_INVALID', 'Definição fora do catálogo desta sala.')
+    const mapped = kind >= ruleDefinitions
+    const appearance = options.appearance[kind]
+    const shape = shapes[kind]
+    if (!mapped && (!appearance || !shape))
+      throw new PresentationError('PRESENTATION_INVALID', 'Definição sem aparência aprovada.')
+    return { kind, mapped, appearance, shape }
+  }
+
+  /** Os objetos de uma réplica na camada da cena, já na pose da vista. */
+  function materialize(
+    target: World3dScene,
+    presentation: World3dPresentationLayer,
+    entry: WaitingReplica,
+  ): Replica {
+    const { kind, mapped, appearance, shape } = definitionOf(entry.view)
+    let root: Object3D | null = null
+    let built: { tinted: Object3D[]; avatar: Object3D | null } = { tinted: [], avatar: null }
+    if (!mapped && appearance && shape) {
+      root = presentation.createModel()
+      if (!root)
+        throw new PresentationError(
+          'PRESENTATION_INVALID',
+          'A camada de apresentação da cena chegou ao limite de objetos.',
+        )
+      try {
+        built = build(presentation, root, shape, appearance)
+      } catch (error) {
+        presentation.remove(root)
+        throw error
+      }
+    }
+    const replica: Replica = {
+      handle: entry.handle,
+      entityId: entry.entityId,
+      scene: target,
+      root,
+      tinted: built.tinted,
+      avatar: built.avatar,
+      kind,
+      color: '',
+      hidden: false,
+      owned: false,
+      state: '',
+      life: null,
+    }
+    try {
+      place(presentation, replica, entry.view)
+    } catch (error) {
+      if (camera?.target === replica) releaseCamera()
+      if (root) presentation.remove(root)
+      throw error
+    }
+    return replica
+  }
+
+  /** A réplica que espera o mundo, pelo handle; `null` se o handle não é de uma delas. */
+  function waitingOf(handle: LocalEntityHandle): WaitingReplica | null {
+    if (adopted || handle.engineId !== 'world-3d' || handle.generation !== generation) return null
+    const entry = waiting.get(handle.localId)
+    return entry && entry.handle === handle ? entry : null
+  }
+
   events.addEventListener('keydown', onKeyDown)
   events.addEventListener('keyup', onKeyUp)
   events.addEventListener('blur', releaseAll)
@@ -651,6 +778,7 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   scene = api.currentScene()
   layer = scene ? api.createPresentationLayer(scene) : null
   if (scene) api.suspendLocalPlayer(scene)
+  adopted = scene !== null
 
   const host: World3dRuntimeHost = {
     engineId: 'world-3d',
@@ -683,80 +811,58 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
     },
     findBoundEntity(entityId) {
       alive()
-      if (api.currentScene() !== scene) return null
       const localId = byEntity.get(entityId)
+      // Antes do mundo ficar pronto, valem as réplicas que esperam por ele.
+      if (!adopted) return localId === undefined ? null : (waiting.get(localId)?.handle ?? null)
+      if (api.currentScene() !== scene) return null
       return localId === undefined ? null : (replicas.get(localId)?.handle ?? null)
     },
     createReplica(view) {
       alive()
-      const { scene: target, layer: presentation } = currentScene()
-      const catalog = validatePresentation(view.presentation)
       if (byEntity.has(view.entityId))
         throw new PresentationError(
           'ENTITY_ALREADY_BOUND',
           `A entidade ${view.entityId} já tem réplica.`,
         )
-      if (!sameShape(view))
-        throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
-      const kind = typeof catalog.kind === 'number' ? catalog.kind : -1
-      if (!Number.isInteger(kind) || kind < 0 || kind >= ruleDefinitions + map.entities.length)
-        throw new PresentationError(
-          'PRESENTATION_INVALID',
-          'Definição fora do catálogo desta sala.',
-        )
-      const mapped = kind >= ruleDefinitions
-      const appearance = options.appearance[kind]
-      const shape = shapes[kind]
-      if (!mapped && (!appearance || !shape))
-        throw new PresentationError('PRESENTATION_INVALID', 'Definição sem aparência aprovada.')
-      let root: Object3D | null = null
-      let built: { tinted: Object3D[]; avatar: Object3D | null } = { tinted: [], avatar: null }
-      if (!mapped && appearance && shape) {
-        root = presentation.createModel()
-        if (!root)
-          throw new PresentationError(
-            'PRESENTATION_INVALID',
-            'A camada de apresentação da cena chegou ao limite de objetos.',
-          )
-        try {
-          built = build(presentation, root, shape, appearance)
-        } catch (error) {
-          presentation.remove(root)
-          throw error
-        }
+      if (!adopted) {
+        // Sem mundo ainda: a réplica espera o primeiro, já conferida, e nasce nele.
+        definitionOf(view)
+        const handle: LocalEntityHandle = Object.freeze({
+          engineId: 'world-3d',
+          localId: nextLocalId++,
+          generation,
+        })
+        waiting.set(handle.localId, { handle, entityId: view.entityId, view })
+        byEntity.set(view.entityId, handle.localId)
+        return handle
       }
+      const { scene: target, layer: presentation } = currentScene()
+      definitionOf(view)
       const handle: LocalEntityHandle = Object.freeze({
         engineId: 'world-3d',
         localId: nextLocalId++,
         generation,
       })
-      const replica: Replica = {
-        handle,
-        entityId: view.entityId,
-        scene: target,
-        root,
-        tinted: built.tinted,
-        avatar: built.avatar,
-        kind,
-        color: '',
-        hidden: false,
-        owned: false,
-        state: '',
-        life: null,
-      }
-      try {
-        place(presentation, replica, view)
-      } catch (error) {
-        if (camera?.target === replica) releaseCamera()
-        if (root) presentation.remove(root)
-        throw error
-      }
+      const replica = materialize(target, presentation, { handle, entityId: view.entityId, view })
       // Só depois de apresentar um estado válido a réplica passa a existir para o adaptador.
       replicas.set(handle.localId, replica)
       byEntity.set(view.entityId, handle.localId)
       return handle
     },
     applyReplica(handle, view) {
+      const pending = waitingOf(handle)
+      if (pending) {
+        const { kind } = definitionOf(view)
+        if (view.entityId !== pending.entityId)
+          throw new PresentationError('UNKNOWN_HANDLE', 'Handle ligado a outra entidade.')
+        if (kind !== definitionOf(pending.view).kind)
+          throw new PresentationError(
+            'STATE_INVALID',
+            'A definição mudou sem uma nova geração da entidade.',
+          )
+        pending.view = view
+        return
+      }
       const replica = resolve(handle)
       validatePresentation(view.presentation)
       if (view.entityId !== replica.entityId)
@@ -771,6 +877,12 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
       place(currentScene().layer, replica, view)
     },
     removeReplica(handle) {
+      const pending = waitingOf(handle)
+      if (pending) {
+        waiting.delete(handle.localId)
+        byEntity.delete(pending.entityId)
+        return
+      }
       const replica = resolve(handle)
       replicas.delete(handle.localId)
       byEntity.delete(replica.entityId)
@@ -783,7 +895,8 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
     },
     presentEffect(effect: ConfirmedEffect) {
       alive()
-      const { layer: target } = currentScene()
+      // Antes do mundo ficar pronto, o placar já vale (é a camada de texto de quem hospeda).
+      const target = adopted ? currentScene().layer : null
       let text: string | null = null
       switch (effect.kind) {
         case 'score':
@@ -817,7 +930,7 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
         case 'teleport': {
           // Volta ao começo: partículas onde reapareceu; o próprio jogador sente um tremor.
           const replica = replicaOf(effect.entityId)
-          if (!replica?.root) return
+          if (!replica?.root || !target) return
           const { x, y, z } = replica.root.position
           target.burst(x, y, z)
           if (replica.owned) api.cameraShake(0.3, 0.3)
@@ -851,6 +964,28 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
       }
     },
     personal: snapshot,
+    restart() {
+      alive()
+      // O mundo da criança não recomeça (o recomeço do Mundo 3D é o leve, dela): só as réplicas
+      // saem e voltam pela conciliação, como na troca de adaptador.
+      dropAll()
+      options.hud('')
+      emitLifecycle('restart')
+    },
+    stop() {
+      if (disposed || matchStopped) return
+      matchStopped = true
+      if (stopped) return
+      releaseAll()
+      stopped = true
+      emitLifecycle('stop')
+    },
+    resume() {
+      if (disposed) return
+      // Com o mundo pausado pelo runtime, a entrada continua parada até o `resume` dele.
+      matchStopped = false
+      stopped = runtimePaused
+    },
     clear() {
       alive()
       dropAll()

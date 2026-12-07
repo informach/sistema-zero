@@ -13,6 +13,7 @@ let project = ''
 let advancedProject = ''
 let threeDProject = ''
 let threeDAdvancedProject = ''
+let worldProject = ''
 
 const fixture = (name: string) =>
   execFileSync('bun', ['--no-env-file', `packages/studio/e2e/fixtures/${name}/project.ts`], {
@@ -27,6 +28,7 @@ test.beforeAll(() => {
   advancedProject = fixture('multiplayer-editor-lab-advanced')
   threeDProject = fixture('multiplayer-editor-lab-3d')
   threeDAdvancedProject = fixture('multiplayer-editor-lab-3d-advanced')
+  worldProject = fixture('multiplayer-editor-lab-world-3d')
 })
 
 async function importProject(page: Page, source = project) {
@@ -207,6 +209,12 @@ async function nativeLab(page: Page, source: string, engine: NativeEngine) {
 
 type Hero3d = { heroi: { position: { x: number } } }
 type HeroKit3d = { heroi: { mesh: { position: { x: number } } } }
+type World3d = {
+  SZWorld3D: {
+    playerPos(axis: string): number
+    personPlace(x: number, z: number, deg: number): void
+  }
+}
 
 // `@webgl`: no Firefox do CI, roda com janela sob o xvfb (ver o job `studio-e2e-firefox`).
 test('Jogo 3D: o objeto da criança vira o jogador nas quatro telas', { tag: '@webgl' }, async ({
@@ -231,6 +239,52 @@ test('Jogo 3D Avançado: o personagem que nasce em "jogando" vira o jogador nas 
       ;(window as unknown as HeroKit3d).heroi.mesh.position.x = value
     },
   })
+})
+
+test('Mundo 3D: o personagem a pé da criança vira o jogador nas quatro telas', {
+  tag: '@webgl',
+}, async ({ page }) => {
+  await nativeLab(page, worldProject, {
+    global: 'SZWorld3D',
+    heroX: () => (window as unknown as World3d).SZWorld3D.playerPos('x'),
+    // "Levar o personagem" da criança não vale com o vínculo: a partida decide onde ele fica.
+    writeHeroX: (value) => {
+      ;(window as unknown as World3d).SZWorld3D.personPlace(value, 0, 0)
+    },
+  })
+  // A foto do mundo saiu: o quadro escondido não fica na página.
+  await expect(page.locator('iframe[data-lab-world-photo]')).toHaveCount(0)
+})
+
+test('Mundo 3D sem WebGL: o laboratório para na foto do mundo e explica em português', async ({
+  page,
+}) => {
+  test.setTimeout(180_000)
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...rest: unknown[]
+    ) {
+      if (/webgl/i.test(type)) return null
+      return Reflect.apply(original, this, [type, ...rest])
+    } as typeof original
+  })
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/?multiplayer-lab=1')
+  await importProject(page, worldProject)
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'failed', { timeout: 90_000 })
+  // Antes das telas, a foto do mundo já não abre: a frase é a do mundo, e o motivo fica em "Detalhes".
+  await expect(phase(page)).toHaveText(
+    'O laboratório não conseguiu abrir o mundo do projeto para conferir o mapa da partida. Confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
+  )
+  await expect(page.getByRole('dialog').locator('details pre')).toContainText('WebGL')
+  await expect(page.getByRole('dialog').locator('details')).not.toHaveAttribute('open', '')
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
+  await expect(page.locator('iframe[data-lab-world-photo]')).toHaveCount(0)
 })
 
 for (const [label, source] of [

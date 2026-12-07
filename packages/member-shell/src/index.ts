@@ -52,6 +52,7 @@ import {
   createProfilesClient,
   type MembersAudience,
 } from './server/clients'
+import { createFamilyLearnerList } from './server/family-learner-list'
 import { createFamilyPlanAccountReads } from './server/family-plan-reads'
 import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
@@ -174,7 +175,11 @@ export function createShell(cfg: ShellConfig) {
     }),
     ...createHubRoutes({ hub, members, media, session, audience: cfg.audience }),
     ...createHelpdeskRoutes({ gateway, session, audience: cfg.audience }),
-    ...createArquipelagoRoutes({ gateway, profiles }),
+    ...createArquipelagoRoutes({
+      gateway,
+      profiles,
+      learners: createFamilyLearnerList({ session, gateway }),
+    }),
     ...createArquipelagoClubeRoutes({ gateway, hub, media, session, audience: cfg.audience }),
     ...createStudioRoutes({ hub, members, media, audience: cfg.audience }),
     ...createStudioPythonLanguageRoutes(media, { members, audience: cfg.audience }),

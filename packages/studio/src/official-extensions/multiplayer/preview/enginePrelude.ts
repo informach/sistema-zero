@@ -122,6 +122,8 @@ export function prepareEngineMultiplayerResources(
     {
       appearance: data.appearance,
       controls: { movement: data.controls.movement, buttons: data.controls.buttons },
+      // O mapa publicado do Mundo 3D: geometria limitada pelos mesmos tetos das regras.
+      ...(data.engineData === undefined ? {} : { engineData: data.engineData }),
     },
     MULTIPLAYER_LIMITS_V1.maxRulesBytes,
   )
@@ -141,6 +143,7 @@ export function prepareEngineMultiplayerResources(
     initial: capturedInitial(data),
     appearance: metadata.value.appearance,
     controls: metadata.value.controls,
+    ...('engineData' in metadata.value ? { engineData: metadata.value.engineData } : {}),
   })
   const maximum = MULTIPLAYER_LIMITS_V1.maxCheckpointBytes + 3 * MULTIPLAYER_LIMITS_V1.maxRulesBytes
   if (new TextEncoder().encode(serialized).byteLength > maximum)

@@ -18,15 +18,24 @@ export async function readFamilyChildren(
   if (!session || !canViewParentArea(session)) return []
   const directory = await readParentLearnerDirectory().catch(() => null)
   if (directory?.kind !== 'ok') return []
-  const { legacy } = parentDirectoryGroups(directory.value)
-  if (!legacy.length) return []
+  // Os dois formatos: a criança convertida para a guarda nova (07/12/2026) também é acompanhada.
+  const { legacy, guarded } = parentDirectoryGroups(directory.value)
+  const children = [
+    ...legacy.map((profile) => ({ id: profile.id, name: profile.name, avatarUrl: null })),
+    ...guarded.map((profile) => ({
+      id: profile.profileId,
+      name: profile.label,
+      avatarUrl: profile.avatarUrl,
+    })),
+  ]
+  if (!children.length) return []
   const avatars = photos
-    ? await listChildAvatarsReadonly(legacy.map((profile) => profile.id)).catch(() => null)
+    ? await listChildAvatarsReadonly(children.map((child) => child.id)).catch(() => null)
     : null
   const found = avatars?.status === 200 ? (avatars.body?.avatars ?? {}) : {}
-  return legacy.map((profile) => ({
-    id: profile.id,
-    name: profile.name,
-    photoUrl: found[profile.id]?.photoUrl ?? null,
+  return children.map((child) => ({
+    id: child.id,
+    name: child.name,
+    photoUrl: found[child.id]?.photoUrl ?? child.avatarUrl,
   }))
 }

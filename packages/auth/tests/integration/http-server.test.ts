@@ -171,6 +171,7 @@ function buildApp(
     parentProfileDetails?: HttpDeps['parentProfileDetails']
     parentLearnerDirectory?: HttpDeps['parentLearnerDirectory']
     adultRemovalFinalizations?: { read(id: string): Promise<null> }
+    adultRemovalExecutionState?: HttpDeps['adultRemovalExecutionState']
     ownRegularSession?: HttpDeps['ownRegularSession']
     ownParentSession?: HttpDeps['ownParentSession']
     learnerCertificateIdentity?: HttpDeps['learnerCertificateIdentity']
@@ -385,6 +386,7 @@ function buildApp(
     parentProfileDetails: opts.parentProfileDetails,
     parentLearnerDirectory: opts.parentLearnerDirectory,
     adultRemovalFinalizations: opts.adultRemovalFinalizations as never,
+    adultRemovalExecutionState: opts.adultRemovalExecutionState,
     adultRemovalRecovery: opts.adultRemovalRecovery,
     guardianshipPolicies: new GuardianshipPolicyService({
       createDraft: unexpectedAssuranceCall,
@@ -3307,6 +3309,16 @@ describe('Auth — sessão de perfil (PR2)', () => {
       req('GET', '/auth/profile-session/siblings', gwAccount(accountId)),
     )
     expect(daConta.status).toBe(403)
+    // Na sessão de estudo (sem conta), os irmãos vêm da família da guarda nova (a prova SQL está
+    // em tests/db; o dublê não modela família e devolve a lista vazia).
+    const doEstudo = await app.handle(
+      req('GET', '/auth/profile-session/siblings', {
+        ...gwAccount(PROFILE_ID),
+        'x-auth-kids-context': 'student',
+      }),
+    )
+    expect(doEstudo.status).toBe(200)
+    expect(await doEstudo.json()).toEqual({ siblings: [] })
   })
 
   test('sessão de perfil: edita o PRÓPRIO perfil; NÃO cria/arquiva nem edita irmãos', async () => {
@@ -4407,7 +4419,7 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
       seen.push(request.actor)
       throw new AdultRemovalCaseUnavailableError()
     },
-    { app } = buildApp({
+    panel = {
       adultRemovalPreflight: new ReadAdultRemovalPreflightService({ read: record as never }),
       adultRemovalCases: new AdultRemovalCaseService({
         capture: record as never,
@@ -4424,7 +4436,8 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
           throw new Error('Esta prova não deve consultar a recuperação.')
         },
       }),
-    }),
+    },
+    { app } = buildApp(panel),
     userId = randomUUID(),
     sessionId = randomUUID(),
     headers = {
@@ -4464,7 +4477,29 @@ test('painel da remoção V2 usa só a sessão regular própria da equipe e repa
       headers,
     ),
   )
-  expect(confirm.status).toBe(503)
+  // Execução pausada (o padrão): a confirmação é recusada antes do serviço, sem bloquear a conta.
+  expect(confirm.status).toBe(409)
+  expect(((await confirm.json()) as { error?: { code?: string } }).error?.code).toBe(
+    'ADULT_REMOVAL_PAUSED',
+  )
+  expect(seen).toEqual([{ userId, sessionId }])
+  // Ligada, a confirmação chega ao serviço com o ator do Gateway.
+  const enabled = buildApp({ ...panel, adultRemovalExecutionState: 'enabled' })
+  const allowed = await enabled.app.handle(
+    post(
+      '/auth/admin/adult-removal/operations',
+      {
+        operationId: randomUUID(),
+        caseId: randomUUID(),
+        accountId: randomUUID(),
+        expectedCaptureHash: 'a'.repeat(64),
+        expectedScopeHash: 'b'.repeat(64),
+        reason: 'Pedido de remoção conferido pela equipe com a família.',
+      },
+      headers,
+    ),
+  )
+  expect(allowed.status).toBe(503)
   expect(seen).toEqual([
     { userId, sessionId },
     { userId, sessionId },

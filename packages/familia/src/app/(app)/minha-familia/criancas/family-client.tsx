@@ -52,7 +52,10 @@ export function FamilyClient({
   /** O perfil extra que a família pode incluir agora (lote 15); `null` = não pode ou não se sabe. */
   extraProfile?: ExtraProfileOffer | null
 }) {
-  const stats = useChildrenStats(profiles.length > 0)
+  // A criança da guarda nova tem números para quem acompanha o progresso dela.
+  const follows = (profile: GuardedProfileSummary) =>
+    profile.guardian.permissions.includes('read_progress')
+  const stats = useChildrenStats(profiles.length > 0 || guardedProfiles.some(follows))
   // A guardian directory cannot establish consumption of this account's legacy paid allowance.
   const usesLegacyAllowance = guardedProfiles.length === 0
   const canCreateProfile = usesLegacyAllowance && canAddProfile(profileAllowance, profiles.length)
@@ -101,6 +104,9 @@ export function FamilyClient({
               profile={profile}
               school={mainEnrollment(schoolByProfile[profile.profileId])}
               studentDestination={studentDestination}
+              photoUrl={avatarPhotoByProfile[profile.profileId] ?? null}
+              grants={access[profile.profileId]}
+              stats={follows(profile) ? stats : undefined}
             />
           ))}
           {canCreateProfile ? <AddChildCard note={addNote} /> : null}

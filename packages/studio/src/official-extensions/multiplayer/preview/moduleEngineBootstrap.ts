@@ -69,7 +69,11 @@ export interface ModuleEngineBootstrapSpec<Native> {
   readonly globalName: string
   /** As chaves de quem hospeda, presas do global antes do código da criança. */
   readonly hostApiKeys: readonly string[]
-  prepare(input: ModuleEngineSessionInput<Native>): NativeReplicaSession
+  /**
+   * `engineData`: os dados do motor preparados pela execução, fora das regras (o mapa publicado do
+   * Mundo 3D); `undefined` nos motores que não usam.
+   */
+  prepare(input: ModuleEngineSessionInput<Native>, engineData: unknown): NativeReplicaSession
 }
 
 const apply = Reflect.apply
@@ -298,21 +302,24 @@ export function installModuleEngineBootstrap<Native>(
         throw new Error('O motor desta execução não foi entregue.')
       }
       try {
-        owner = spec.prepare({
-          connection: waiting,
-          context,
-          rules,
-          declarationRules: declarations.value,
-          initial: data.initial,
-          signal: controller.signal,
-          onError: fail,
-          native,
-          api: captureApi(exported.value, spec.hostApiKeys),
-          events,
-          appearance,
-          controls,
-          hud,
-        })
+        owner = spec.prepare(
+          {
+            connection: waiting,
+            context,
+            rules,
+            declarationRules: declarations.value,
+            initial: data.initial,
+            signal: controller.signal,
+            onError: fail,
+            native,
+            api: captureApi(exported.value, spec.hostApiKeys),
+            events,
+            appearance,
+            controls,
+            hud,
+          },
+          data.engineData,
+        )
         define(scope, 'mp', { value: owner.api, writable: false, configurable: false })
         define(scope, 'SZMultiplayer', {
           value: freeze({ attachRun: (run: unknown) => run }),

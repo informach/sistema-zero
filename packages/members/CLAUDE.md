@@ -478,12 +478,14 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`.
 
 - **O problema.** Fora do `legacy`, o gatilho 0219 recusava qualquer DELETE V1 (PZ003). A purga da
   conta quebrava, e o apagamento de um sujeito deixava o V1 pendente.
-- **A remoção adulta não muda** (`adult-removal-peer.repository.ts`, igual ao de antes da V2). Ela
-  nunca grava no V1: conta as criações do adulto (V1 e canônicas, `readAdultCreationInventory`) como
-  retidas, então funciona em qualquer modo da fonte. O recibo e a política
-  `members-adult-namespace-v5` são da frente Família, e a revisão da equipe segue quando há
-  criações. Apagar sozinho as criações do adulto seria uma mudança nesse contrato: fica oferecido
-  para depois.
+- **A remoção adulta apaga as criações do adulto (política `members-adult-namespace-v6`, frente
+  Família, 07/12/2026).** `adult-removal-peer.repository.ts` chama `eraseCanonicalSubjectCreationsOn`
+  para o sujeito `adult_account` depois das conversas, nos dois armazenamentos e em qualquer modo da
+  fonte, com o recibo e a retirada dos prefixos no R2 (`creation_subject_erasures`). A pendência da
+  função (cópia de galeria sem pasta) desfaz a purga, e o Auth tenta de novo. As chaves das
+  criações seguem no inventário retido (o contrato exige todas) e contam zero. O perfil de UUID
+  igual é outro sujeito e fica. Antes (v5), as criações eram só contadas como retidas, e qualquer
+  adulto que usou o Estúdio ou o Pinta caía em `review_required` (Reviews046, 003).
 - **A intenção.** Uma transação que apaga no V1 grava antes uma intenção com
   `transaction_id = pg_current_xact_id()::text`:
   - a purga da conta: uma linha em `legacy_creation_erasure_intents` (`scope = 'account_purge'`,

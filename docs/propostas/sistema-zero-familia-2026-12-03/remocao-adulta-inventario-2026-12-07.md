@@ -1,0 +1,73 @@
+# Remoção adulta V2: o que ainda trava um adulto real (07/12/2026)
+
+Levantamento do código em `f4db62ae7d`, antes da política v6. A remoção adulta só finaliza quando
+os recibos dos pares `members` e `hub` têm zero em todas as categorias `requires_resolution` de
+`packages/core/src/account-removal/peer-destination.ts`; a recusa está em
+`adult-removal-finalization.repository.ts` (`qualifyAdultRemovalPeerDestination`).
+
+## Feito em 07/12/2026
+
+- Confirmação recusada com a V2 desligada (`ADULT_REMOVAL_PAUSED`).
+- Responsável único ativo de uma criança não é removido (`ADULT_REMOVAL_SOLE_GUARDIAN`).
+- Política members v6: as criações do adulto (V1 e canônicas: `creations`,
+  `creation_inventory_floors`, `studio_sealed_*`, `pinta_causal_*`, `learning_creations`,
+  `learning_studio_sealed_objects`, `learning_pinta_causal_*`, `learning_molda_objects`,
+  `numbered_creation_intents`, `studio_builder_jobs`) saem pelo apagamento de um sujeito.
+- Também na v6: os projetos do Pensa do próprio adulto saem (`deleteData`, com a retirada dos
+  arquivos agendada em `pensa_deletion_jobs`), e os registros de uso da IA dele
+  (`studio_ai_runs`, só métricas) saem. O total diário da conta (`ai_usage_daily`) fica como
+  comprovante da cobrança; os usos das crianças pagos pela conta e os projetos de outros ficam. A
+  trava de uso da IA (`ai-usage:<conta>`) vem logo depois da trava da conta, na mesma ordem da
+  purga da conta antiga.
+
+## Grupo (a): já zero para um responsável comum
+
+- `learning_conversations`: apagadas (`conversation-adult-erasure.repository.ts`). Ressalvas: a
+  contagem não exige `creator_account_snapshot_id = A`, e o apagamento exige; a fonte de conversas
+  fora do modo `canonical` faz a purga inteira responder 503.
+- `legacy_broadcast_unredacted_contacts`: nome e e-mail apagados na mesma transação.
+- `legacy_broadcast_author_unknown`: só conta recados com `author_id = A` (zero para pais; acima de
+  zero para a equipe).
+
+## Grupo (b): dado só do adulto, ainda retido (falta apagar)
+
+- Hub: `native_threads`, `native_comments`, `native_attachments` e
+  `native_publication_reservations`, só contados (`adult-removal-native-inventory.ts`); os antigos
+  sem classificação `ambiguous_reactions`, `ambiguous_read_state`, `ambiguous_mutes_bans`,
+  `ambiguous_threads`, `ambiguous_comments` e `ambiguous_moderation_seen` (resíduo da tabela antiga
+  `moderation_seen`).
+
+## Grupo (c): envolve criança ou outra pessoa (precisa de destino próprio)
+
+- `teacher_threads` e `conversation_history_unqualified` (a mesma contagem): recados antigos com a
+  professora, não importados nem classificados; podem falar da criança.
+- Os nove `ambiguous_lesson_*`, `ambiguous_certificates_issued` e `ambiguous_course_ratings`. Este
+  último conta toda linha com `user_id = A`, sem filtrar `subject_kind` (parece defeito: a avaliação
+  do perfil de UUID igual também barra), e o escritor em uso continua gravando nele.
+- `creation_history_adult_decisions` e `creation_history_unclassified_decisions`: decisões da
+  equipe na virada; pedem registro anonimizado.
+- Hub: `native_reports`, `native_appeals`, `general_moderation_decisions`,
+  `general_moderation_outbox`, `general_moderation_legacy_decisions` (moderação e terceiros) e
+  `hub_subject_binding_conflicts` (conflito de integridade, revisão manual).
+
+## Escritores ainda sem cerca durante a purga (Reviews046, 002)
+
+Risco comum: a requisição espera a trava da purga e grava depois do recibo; a repetição devolve o
+recibo antigo e o dado que voltou não aparece.
+
+- Members: os escritores antigos com `lockLearningOwner` (`learning.repository`, quiz, submissão,
+  desbloqueio do Estúdio, parte da gamificação, avatar, moedas e inventário do Arquipélago) só
+  conferem `account_deletion_fences`, não o recibo adulto; avatar, quarto e Morada sem trava;
+  certificados, avaliação de curso e maestria sem cerca; Pensa, IA, Estúdio selado, Pinta e
+  `teacher-thread.repository` olham só a cerca da conta inteira ou nenhuma.
+- Já cercados: `creations.repository` (`isAdultNamespaceClosed`), o armazenamento novo, o perfil
+  adulto, as concessões da Jornada e as conversas novas.
+- Hub: o caminho em uso passa por `withGeneralHubOperation` (cercado); a publicação sem autoridade
+  (`thread.repository.ts`), `showcase-delivery` e `studio-event` não têm cerca; o PUT já assinado
+  no R2 que chega tarde não tem intenção nem limpeza.
+
+## O que o Reviews046 003 pede para ser resolvido
+
+Política de execução qualificada com destino definido para o que fica; a preservação comprovada do
+`learner_profile` não bloqueia; retenção adulta aprovada ou anônima com regra explícita; resíduo não
+resolvido nunca produz `finalized`; nada de aceitar `retained > 0` às cegas.

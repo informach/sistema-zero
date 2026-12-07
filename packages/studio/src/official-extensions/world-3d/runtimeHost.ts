@@ -199,6 +199,7 @@ export const world3DHostRuntimeSource = `
   function hostKeepPlayerHidden() {
     if (!_hostPlayer) return;
     if (personGroup) personGroup.visible = false;
+    /*__SZ_WORLD_3D_MULTIPLAYER_SHOWN__*/
     if (carGroup) carGroup.visible = false;
     if (boatGroup) boatGroup.visible = false;
   }

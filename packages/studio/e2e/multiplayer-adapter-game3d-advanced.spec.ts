@@ -294,10 +294,32 @@ test('partida ao vivo: moldes renderizados, teclado real, tiro, câmera própria
         .SZGameKit3D
       api?.[name]?.()
     }, method)
+  // O herói 1 voltou encostado no herói 2: depois de soltar a tecla, as duas cápsulas ainda se
+  // separam no kernel por umas trinta voltas (a correção de contato; ver "pausa de quem hospeda"
+  // em `game3dAdvancedKernel.test.ts`). Esse movimento é do mundo compartilhado, e a pausa de uma
+  // tela não para a sala. Antes de pausar, o herói precisa estar em repouso no kernel: a mesma
+  // posição em duas fotos de voltas diferentes (o sinal é a volta do kernel, não um tempo).
+  let settledAt: { tick: number; x: number } | null = null
+  await expect
+    .poll(
+      async () => {
+        const live = (await proof(page)).live!
+        const x = live.heroes['1']![0]
+        const resting = settledAt !== null && live.tick > settledAt.tick && x === settledAt.x
+        settledAt = { tick: live.tick, x }
+        return resting
+      },
+      { timeout: 20_000 },
+    )
+    .toBe(true)
   await runtime('pause')
-  const paused = (await proof(page)).live!.heroes['1']![0]
+  const pausedAt = (await proof(page)).live!
+  const paused = pausedAt.heroes['1']![0]
   await page.keyboard.down('ArrowLeft')
-  await page.waitForTimeout(800)
+  // Pausado, a tecla não chega ao kernel enquanto ele anda pelo menos vinte voltas.
+  await expect
+    .poll(async () => (await proof(page)).live!.tick, { timeout: 20_000 })
+    .toBeGreaterThan(pausedAt.tick + 20)
   expect((await proof(page)).live!.heroes['1']![0]).toBeCloseTo(paused, 3)
   await page.keyboard.up('ArrowLeft')
   await runtime('resume')

@@ -4,7 +4,16 @@ import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
-import { ArrowLeft, Monitor, Pencil, School, ShieldCheck, Sparkles, UserRound } from 'lucide-react'
+import {
+  ArrowLeft,
+  Monitor,
+  Pencil,
+  School,
+  ShieldCheck,
+  Sparkles,
+  TreePalm,
+  UserRound,
+} from 'lucide-react'
 import Link from 'next/link'
 import { type KeyboardEvent, useRef, useState } from 'react'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
@@ -13,6 +22,7 @@ import { SchoolBadge } from '@/components/familia/school/school-badge'
 import { SchoolTabletsRow } from '@/components/familia/school/school-tablets-row'
 import { mainEnrollment } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
+import { ArquipelagoDoFilho } from '../../_components/arquipelago-do-filho'
 import { ChildLimits } from '../../_components/child-limits'
 import { GuardedChildProgress } from '../../_components/guarded-child-progress'
 import { LearnerRemovalCard } from '../../_components/learner-removal'
@@ -57,6 +67,8 @@ export function GuardedChildClient({
     ...(school ? [{ id: 'escola' as const, label: 'Escola', icon: School }] : []),
     ...(organizes ? [{ id: 'aparelhos' as const, label: 'Aparelhos', icon: Monitor }] : []),
     ...(managesConsents ? [{ id: 'limites' as const, label: 'Limites', icon: ShieldCheck }] : []),
+    // O que a criança fez no Arquipélago (o mesmo da página do formato antigo), para quem acompanha.
+    ...(readsProgress ? [{ id: 'jogo' as const, label: 'No jogo', icon: TreePalm }] : []),
     { id: 'perfil', label: 'Perfil', icon: editsDetails ? Pencil : UserRound },
   ]
   const [selected, setSelected] = useState<ChildTab>(initialTab)
@@ -188,6 +200,9 @@ export function GuardedChildClient({
               name={profile.label}
               readUsage={readsProgress}
             />
+          ) : null}
+          {item.id === 'jogo' && tab === 'jogo' ? (
+            <ArquipelagoDoFilho perfilId={profile.profileId} nome={profile.label} />
           ) : null}
           {item.id === 'perfil' &&
           profile.guardian.role === 'principal' &&
