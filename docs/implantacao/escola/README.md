@@ -5391,9 +5391,11 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     código que o gravador V1 dá com a fonte em `canonical`.
   - `frozen`: 503 `CREATION_SOURCE_MIGRATING` com `retry-after` (a pausa da virada).
   - `canonical`: passa.
-  - A conferência usa a mesma trava compartilhada e a mesma linha de controle do gatilho 0219
-    (`FOR SHARE` na escrita; a fotografia na leitura, que é só leitura). Ela lê a linha de controle,
-    não o registro da operação: o leitor do registro da ativação (V2) chega com a V7.
+  - Na escrita, a mesma trava compartilhada e a mesma linha de controle do gatilho 0219
+    (`FOR SHARE`). Na leitura (transação só de leitura), só a linha de controle da fotografia, sem a
+    trava: a fotografia nasce antes de qualquer trava, então ela não daria segurança, e leituras
+    contínuas atrasariam o freeze e a desativação. A conferência lê a linha de controle, não o
+    registro da operação (ver "Bloqueante para a V7", abaixo).
 - **Bloqueio A fechado.** O gravador canônico das ferramentas livres da família e do adulto recusava
   só na pausa. Agora recusa também em `legacy`, na escrita e na leitura, nos três pontos de entrada do
   store canônico (`read`, `inspect` e `write`) e no grafo canônico do Pinta. Assim nunca há dois
@@ -5413,9 +5415,12 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     `requireCanonicalSource` no contexto e só passam com `canonical` (conferido de novo na transação).
     O corpo leva `subjectId` (o sujeito do ator, conferido) para a borda limitar por sujeito. O
     crachá e a casa da escola seguem nos caminhos deles.
-  - **`lessonDraftSource`:** a família e o adulto recebem `canonical` em `canonical`, `migrating` em
-    `frozen` e nada em `legacy`, como hoje. Se a leitura do modo falha, nada (o V1 recusa sozinho
-    fora do `legacy`). O perfil da escola segue o C3b.
+  - **`lessonDraftSource`:** a família e o adulto recebem só `migrating`, na pausa (`frozen`); o
+    player de hoje trata como a nuvem de sempre, e o V1 responde 503 com `retry-after`. Em `legacy`
+    e em `canonical`, nada, como antes: o player de hoje leva `canonical` ao transporte da casa da
+    escola, o que quebraria os rascunhos e as entregas de toda criança da família num ensaio da V7
+    antes da V6. A V6 traz um valor distinto (`canonical_subject`) junto com o cliente. O perfil da
+    escola segue o C3b.
   - **Gateway:** `canonical-creations-routes.ts`, importado no `gateway.config.ts`. Só `POST`, só o
     HMAC do member-shell, o teto igual ao do Members. Nenhuma rota aceita JWT, então não há papel a
     conferir.
@@ -5427,9 +5432,11 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   família e do adulto (`subjectCreationReadSelection`, na mesma fotografia):
   - o "envio em dia" e a verificação de projeto (os rascunhos da aula);
   - a posse das obras (`DrizzleWorkOwnership.owns`), com o mesmo `id` que a V4 manteve;
-  - a lista da casa da oficina: a linha canônica da família só vale em `canonical`. Antes ela já lia
-    o canônico sem a régua, e uma cópia importada no escuro (um corte abortado) apareceria em
-    `legacy`.
+  - a lista da casa da oficina: em `legacy` e `frozen`, o canônico só do perfil da escola e o V1,
+    como hoje (antes ela lia o canônico sem a régua, e uma cópia importada no escuro de um corte
+    abortado apareceria). Em `canonical`, só o canônico, sem o V1: uma obra apagada no canônico não
+    volta pelo V1, e o que ficou fora da importação (em revisão) não é oferecido, a mesma régua da
+    posse.
   - O uso (`admin-subject-tool-usage`) já seguia a fonte. O Arquipélago lê pelo cliente (V6).
 - **Não feito no V5 (com o motivo).**
   - A galeria da aula e a entrega do Pinta da família e do adulto em `canonical`: precisam do leitor,
@@ -5441,11 +5448,30 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     o BFF vem com o cliente da V6.
   - O perfil da escola continua lendo o V1 (vazio) no "envio em dia". Passar a ler o canônico
     mudaria o "Enviar de novo" dele: é decisão.
+- **Correção achada pelo teste de banco:** o `NativeFreeCreationsService` mandava o
+  `catalogAudience` ao repositório na paleta (`paletteTicket`) e nas cabeças do Estúdio selado
+  (`studioHead`, `studioTicket`), e o esquema estrito do repositório recusava (ZodError). Agora o
+  catálogo só escolhe a autorização.
+- **Bloqueante para a V7.**
+  - Trocar pelo leitor do registro da ativação (V2, `readVersionedCreationSourceOperation`) dentro
+    desta régua (`assertCanonicalCreationSource`), em `readCreationSourceState` e no
+    `DrizzleCreationSourceModeReader`. Hoje eles só leem o registro do freeze (V1): com a fonte em
+    `canonical`, o gravador da aula do perfil da escola (o canário) e a régua do tablet recusam com
+    `CREATION_HISTORY_CONFLICT`. O teste de banco do C3b prova isso com a fonte simulada (o
+    transporte novo e o C3b recusam igual).
+  - A retirada dos objetos de um rascunho da aula importado (abaixo).
+  - O valor distinto de `lessonDraftSource` e o cliente da V6, antes de qualquer ensaio da V7.
 - **Limite registrado.** Os objetos de um rascunho da aula importado não estão na fila dos objetos
   da aula (`learning_lesson_creation_objects` exige a intenção, que a importação não tem). Apagar ou
   substituir esse rascunho pelo caminho canônico recusa com conflito, sem mudar nada. É preciso uma
   retirada para os objetos importados antes da V7 (na V4 ou numa tabela nova: decisão).
 - **Sem migration.**
+- **Revisão independente (07/12):** os pontos acima (a lista da casa só canônica em `canonical`,
+  `lessonDraftSource` sem o valor da família, a leitura sem a trava, o bloqueante da V7) e os testes:
+  as trocas de modo dos testes de banco voltam ao modo de antes mesmo se a prova falha
+  (`withCreationSourceMode`); o perfil da escola pelo transporte novo no banco real; as escritas
+  (apagar, confirmar, a paleta, as cabeças do Estúdio selado e o grafo) recusadas em `legacy`; a obra
+  apagada no canônico some da lista da casa.
 - **Testes.** Members: `creation-source-writer-guards` (16), `canonical-creation-transports` (15:
   as réguas pelas bordas reais, a autorização da aula de todo sujeito, o canário,
   `lessonDraftSource`), `native-free-creations-routes` (7), `school-origin-lesson-creations` (8).
@@ -5454,11 +5480,13 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `school-origin-lesson-creations-bff` (7), `school-lesson-creations-bff` (13),
   `native-free-creations-client` (7), `native-numbered-creation-files` (17),
   `native-creation-download` (5), `creation-source-migrating` (8), `school-tablet-bff` (13).
-- **No Postgres real** (as migrations reais): `canonical-creation-transports` (1 cenário, 45
-  conferências: em `legacy` toda rota nova recusa e o V1 serve e grava; na pausa da importação da
-  V4, a pausa; em `canonical`, simulado no banco descartável, a criança e o adulto leem, listam,
-  baixam, gravam, gravam por cima da obra importada e apagam, com os ids da importação; a posse e a
-  lista da casa seguem a fonte; o V1 não muda). As provas dos gravadores preparados agora rodam com a
+- **No Postgres real** (as migrations reais): `canonical-creation-transports` (1 cenário, 58
+  conferências: em `legacy` toda rota nova recusa, leituras e escritas, e o V1 serve e grava; na
+  pausa da importação da V4, a pausa; em `canonical`, simulado no banco descartável, a criança e o
+  adulto leem, listam, baixam, gravam, gravam por cima da obra importada e apagam, com os ids da
+  importação; a paleta e a cabeça do Estúdio selado leem; a posse e a lista da casa seguem a fonte,
+  e a obra apagada no canônico some da lista; o V1 não muda) e `school-origin-lesson-creations` (9,
+  com o caso novo do perfil da escola pelo transporte de todo sujeito em `legacy` e em `canonical`). As provas dos gravadores preparados agora rodam com a
   fonte em `canonical` (`native-free-creations-application` 3, `canonical-creations-budget` 2,
   `canonical-retirement-promotion-fence` 1, `numbered-creation-intent` 10,
   `learning-canonical-creations` 8, `learning-pinta-causal` 7, `cross-domain-generation-anchor` 4).

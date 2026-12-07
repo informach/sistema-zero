@@ -11,8 +11,13 @@
   `x-sz-viewer`. Escuras antes da V7: o Members recusa fora de `canonical` (409
   `CREATION_REOPEN_REQUIRED`; a pausa 503 `CREATION_SOURCE_MIGRATING` com `retry-after`, que o BFF
   repassa). O cliente privado do NativeFree agora passa esses códigos e o `LEARNER_PROFILE_REMOVED`.
-- `LessonDraftSubject` aceita `{ accountId }` (o espaço `creations/adult/`). `lessonDraftSource` ganhou
-  `migrating`. O cliente ainda não usa nada disto: a V6 porta os clientes. Detalhes:
+- `LessonDraftSubject` aceita `{ accountId }` (o espaço `creations/adult/`).
+- ⚠️ **`lessonDraftSource` da família e do adulto:** só `migrating` (a pausa), que o player de hoje
+  trata como a nuvem de sempre. Em `legacy` e em `canonical` o servidor não manda nada: o player de
+  hoje leva `canonical` ao transporte da casa da escola (`schoolOriginLessonDraftCloudFor`,
+  `schoolOriginLessonPlayer`), o que quebraria os rascunhos e as entregas de toda criança da
+  família. A V6 traz um valor distinto (`canonical_subject`) junto com o cliente.
+- Nenhum cliente chama estas rotas ainda: a V6 porta os clientes. Detalhes:
   `docs/implantacao/escola/README.md`, "Virada, lote V5: transportes canônicos (escuro)".
 - Teste: `tests/native-creations-routes.test.ts`.
 

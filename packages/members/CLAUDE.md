@@ -8,13 +8,19 @@
   `docs/implantacao/escola/README.md`, "Virada, lote V5: transportes canônicos (escuro)".
 - **A regra.** `canonicalCreationSourceRefusal` (`domain/creations/canonical-creation-source.ts`):
   `legacy` 409 `CREATION_REOPEN_REQUIRED`, `frozen` 503 `CREATION_SOURCE_MIGRATING`, `canonical`
-  passa. Sob a trava: `assertCanonicalCreationSource` (`creation-source-gate.ts`, a trava e a linha
-  de controle do 0219; não lê o registro da operação). Sem trava, para a recusa adiantada e
+  passa. `assertCanonicalCreationSource` (`creation-source-gate.ts`): na escrita, a trava e a linha
+  de controle do 0219 (`FOR SHARE`); na leitura, só a linha da fotografia, sem a trava. ⚠️ Não lê o
+  registro da operação: trocar pelo leitor V2 aqui, em `readCreationSourceState` e no
+  `DrizzleCreationSourceModeReader` é bloqueante para a V7. Sem trava, para a recusa adiantada e
   `lessonDraftSource`: `DrizzleCreationSourceGateReader`. Leitores vivos:
   `subjectCreationReadSelection` (V1 em `legacy`/`frozen`; o perfil da escola fica no V1).
 - ⚠️ **Store canônico livre:** os três pontos de entrada de `CreationSqlStore` (`read`, `inspect`,
   `write`) e o `withPintaSqlStore` canônico chamam `assertCanonicalCreationRead`/`Write` para a
   família e o adulto. Ponto de entrada novo do store canônico tem de chamar a régua.
+- ⚠️ **`lessonDraftSource` da família e do adulto:** só `migrating` (a pausa). Em `legacy` e em
+  `canonical`, nada: o player de hoje leva `canonical` ao transporte da casa da escola. O valor da
+  V6 é outro (`canonical_subject`).
+- **Lista da casa da oficina** (`live-home-projects.ts`): em `canonical`, só o canônico, sem o V1.
 - **Aula:** `CanonicalLessonCreationAccess` + `CanonicalLessonCreationsService`
   (`canonical-lesson-creations.composition.ts`), rotas
   `/members/internal/lesson-creations/:tool/:blockId/*` com `subjectId`. A marca
