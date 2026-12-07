@@ -183,8 +183,8 @@ export function liveFormationNotice(input: {
   })}`
 }
 
-/** Mudou o texto da turma exclusiva? Suba a versão. */
-export const LIVE_GROUP_TERMS_VERSION = 'oficina-turma-exclusiva-2026-12-v1'
+/** Mudou o texto da turma exclusiva? Suba a versão. (v2, 07/12/2026: a troca excepcional.) */
+export const LIVE_GROUP_TERMS_VERSION = 'oficina-turma-exclusiva-2026-12-v2'
 
 /** O texto da compra da turma inteira (o hash vai no pedido). Só o que a plataforma entrega. */
 export function liveGroupTermsText(input: {
@@ -197,7 +197,7 @@ export function liveGroupTermsText(input: {
     `Turma exclusiva da oficina ao vivo "${input.title}": ${input.occurrences} encontro(s), ${brl(input.groupOccurrencePriceCents)} cada, para até ${input.capacity} criança(s).`,
     'A turma inteira fica para o seu grupo e sai da venda avulsa. Você convida as famílias por um link de uso único, válido até o primeiro encontro.',
     'Cada família entra com a própria conta e escolhe a própria criança. Você não vê os dados delas e não passa a ser responsável por elas.',
-    'Antes do primeiro encontro, você pode liberar um lugar e convidar outra família. Depois que os encontros começam, a criança de cada lugar não muda.',
+    'Antes do primeiro encontro, você pode liberar um lugar e convidar outra família. Depois que os encontros começam, a criança de cada lugar não muda, salvo uma troca excepcional feita pela equipe do Sistema Zero, com o motivo registrado: nesse caso, você pode convidar outra família até o encontro seguinte.',
     'Retirar um convidado não gera devolução do valor da turma.',
     `Inclui o conteúdo e as ferramentas usados na oficina, sem assinatura: salvar, editar, testar e jogar o que começou até ${LIVE_TICKET_CONTINUATION_DAYS} dias depois do último encontro, e consultar e exportar até ${LIVE_TICKET_EXPORT_DAYS} dias.`,
     `Versão ${LIVE_GROUP_TERMS_VERSION}.`,

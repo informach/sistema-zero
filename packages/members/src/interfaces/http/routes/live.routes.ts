@@ -530,6 +530,21 @@ export function liveRoutes(deps: LiveRoutesDeps) {
       ({ headers, params }) => deps.live.enrollments(resolveLiveActor(headers), params.id),
       { params: idParams },
     )
+    // A troca excepcional de um lugar da turma exclusiva depois do início (só a administração).
+    .post(
+      '/cohorts/:id/group/slots/:slotId/recover',
+      ({ headers, params, body }) =>
+        deps.live.recoverGroupSlot(
+          resolveLiveActor(headers),
+          params.id,
+          params.slotId,
+          body.reason,
+        ),
+      {
+        params: t.Object({ id: uuid(), slotId: uuid() }),
+        body: t.Object({ reason: t.String({ minLength: 1, maxLength: 600 }) }),
+      },
+    )
     .post(
       '/cohorts/:id/enrollments',
       ({ headers, params, body, set }) => {

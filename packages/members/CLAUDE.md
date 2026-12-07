@@ -965,6 +965,17 @@ não cota `workshop_participation`. Régua no Core (`live/workshop-sale.ts`). Se
 
 ## Turma exclusiva com convidados de outras famílias (proposta Família, Etapa 4, 05/12/2026)
 
+- **Troca excepcional depois do início (07/12/2026, decisão da direção):** `recoverGroupSlot`
+  (`POST /members/admin/live/cohorts/:id/group/slots/:slotId/recover`, só a administração,
+  auditada também no gateway). Exige o motivo (10 a 500 caracteres, Core
+  `liveGroupRecoveryReasonIssue`), gravado em `group.recoveries` com quem e quando. A criança sai
+  como na liberação, e o lugar ganha `reopenedUntil` = o começo do encontro seguinte: o comprador
+  convida e a família aceita até lá (Core `liveGroupInvitationDeadline`); ocupado, volta à regra de
+  sempre. Antes do início quem libera é o comprador; sem encontro pela frente, recusa. O texto da
+  turma exclusiva cita a exceção (`oficina-turma-exclusiva-2026-12-v2`). Admin: o painel "Turma
+  exclusiva" no editor da turma (`oficinas/group-slots.tsx`); Família: o lugar reaberto mostra o
+  convite. Teste: `tests/unit/live-group-booking.test.ts`.
+
 **Desistência no prazo (06/12/2026, CDC art. 49, decisão da direção):** `withdrawGroupBooking`
 (`POST /members/internal/commerce/workshop-groups/:cohortId/withdraw`, só o funil) libera a turma
 inteira em até 7 dias do pagamento e antes do primeiro encontro (régua `liveGroupWithdrawalIssue`

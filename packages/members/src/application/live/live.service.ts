@@ -69,6 +69,8 @@ import {
   liveFormationState,
   liveGroupCurrent,
   liveGroupHoldExpiry,
+  liveGroupInvitationDeadline,
+  liveGroupRecoveryReasonIssue,
   liveGroupSlotState,
   liveGroupWithdrawalDeadline,
   liveGroupWithdrawalIssue,
@@ -1734,7 +1736,13 @@ export class LiveService {
           {
             ...this.groupView(aggregate),
             started: aggregate.sessions.some((session) => validDate(session.startsAt) <= now),
-            slots: group.slots.map((slot) => liveGroupSlotState(slot, aggregate.enrollments, now)),
+            slots: group.slots.map((slot) => ({
+              ...liveGroupSlotState(slot, aggregate.enrollments, now),
+              // O lugar reaberto pela equipe depois do início: convite até o encontro seguinte.
+              ...(slot.reopenedUntil && validDate(slot.reopenedUntil) > now
+                ? { reopenedUntil: slot.reopenedUntil }
+                : {}),
+            })),
             // A desistência no prazo (7 dias do pagamento, antes do primeiro encontro).
             withdrawUntil: deadline && Date.parse(deadline) > now ? deadline : null,
             withdrawnAt: group.withdrawal?.requestedAt ?? null,
@@ -1764,10 +1772,13 @@ export class LiveService {
         throw new LiveNotFoundError()
       const slot = group.slots.find((item) => item.id === slotId)
       if (!slot) throw new LiveNotFoundError()
-      const first = [...aggregate.sessions].sort(
-        (a, b) => validDate(a.startsAt) - validDate(b.startsAt),
-      )[0]
-      if (!first || validDate(first.startsAt) <= now)
+      // Antes do início, até o primeiro encontro; depois, só o lugar que a equipe reabriu.
+      const deadline = liveGroupInvitationDeadline({
+        slot,
+        sessionStarts: aggregate.sessions.map((session) => session.startsAt),
+        now,
+      })
+      if (!deadline)
         throw new LiveConflictError('Os encontros já começaram: os lugares não mudam mais.')
       if (liveGroupSlotState(slot, aggregate.enrollments, now).state === 'accepted')
         throw new LiveConflictError('Este lugar já tem uma criança. Libere o lugar antes.')
@@ -1775,7 +1786,7 @@ export class LiveService {
         cohortId,
         invitationId: this.id(),
         now,
-        firstStartsAt: first.startsAt,
+        firstStartsAt: deadline,
       })
       slot.invitation = issued.invitation
       this.audit(aggregate, actor, 'group.invited', slot.id)
@@ -1801,6 +1812,61 @@ export class LiveService {
       this.emptyGroupSlot(aggregate, slot, now)
       this.audit(aggregate, actor, 'group.slot-released', slot.id)
       return liveGroupSlotState(slot, aggregate.enrollments, now)
+    })
+    for (const occurrence of found.occurrences)
+      await this.options.onPermissionsChanged?.(occurrence.id)
+    return result
+  }
+
+  /**
+   * A troca excepcional de um lugar da turma exclusiva depois do início (técnica 08, "com caso e
+   * autoridade"; decisão da direção de 07/12/2026): só a administração da equipe, com o motivo
+   * registrado na turma. A criança do lugar sai (vaga, acesso e sala, como na liberação) e o
+   * comprador pode convidar outra família até o começo do encontro seguinte. Antes do início quem
+   * libera é o comprador; sem encontro pela frente, não há o que reabrir.
+   */
+  async recoverGroupSlot(actor: LiveActor, cohortId: string, slotId: string, reason: string) {
+    this.requireAdmin(actor)
+    const issue = liveGroupRecoveryReasonIssue(reason)
+    if (issue) throw new ValidationError(issue)
+    const found = await this.repository.findCohort(cohortId)
+    if (!found) throw new LiveNotFoundError()
+    const result = await this.repository.transaction(cohortId, (aggregate) => {
+      const now = this.clock().getTime()
+      const group = aggregate.cohort.group
+      if (group?.status !== 'confirmed') throw new LiveNotFoundError()
+      const slot = group.slots.find((item) => item.id === slotId)
+      if (!slot) throw new LiveNotFoundError()
+      const starts = aggregate.sessions
+        .map((session) => validDate(session.startsAt))
+        .sort((a, b) => a - b)
+      if (!starts.length || starts[0]! > now)
+        throw new LiveConflictError(
+          'Os encontros ainda não começaram: quem comprou pode liberar o lugar.',
+        )
+      const next = starts.find((start) => start > now)
+      if (next === undefined)
+        throw new LiveConflictError('Não há encontro pela frente para outra criança entrar.')
+      const enrollmentId = slot.enrollmentId
+      this.emptyGroupSlot(aggregate, slot, now)
+      slot.reopenedUntil = new Date(next).toISOString()
+      group.recoveries = [
+        ...(group.recoveries ?? []),
+        {
+          slotId: slot.id,
+          enrollmentId,
+          actorId: actor.id,
+          reason: reason.trim(),
+          recoveredAt: new Date(now).toISOString(),
+          reopenedUntil: slot.reopenedUntil,
+        },
+      ]
+      this.audit(aggregate, actor, 'group.slot-recovered', slot.id)
+      return {
+        slotId: slot.id,
+        reopenedUntil: slot.reopenedUntil,
+        state: liveGroupSlotState(slot, aggregate.enrollments, now),
+      }
     })
     for (const occurrence of found.occurrences)
       await this.options.onPermissionsChanged?.(occurrence.id)
@@ -1949,7 +2015,13 @@ export class LiveService {
           throw new LiveNotFoundError()
         if (aggregate.cohort.status !== 'open')
           throw new LiveConflictError('Esta turma não está aberta.')
-        if (aggregate.sessions.some((session) => validDate(session.startsAt) <= now))
+        if (
+          !liveGroupInvitationDeadline({
+            slot,
+            sessionStarts: aggregate.sessions.map((session) => session.startsAt),
+            now,
+          })
+        )
           throw new LiveConflictError('Os encontros já começaram: o convite não vale mais.')
         if (
           aggregate.enrollments.some(
@@ -1957,6 +2029,8 @@ export class LiveService {
           )
         )
           throw new LiveConflictError('Esta criança já tem uma vaga nesta turma.')
+        // O lugar reaberto pela equipe volta à regra de sempre assim que alguém o ocupa.
+        slot.reopenedUntil = null
         const enrollment: LiveEnrollment = {
           id: this.id(),
           cohortId: aggregate.cohort.id,

@@ -51,6 +51,7 @@ import { CourseFormDialog } from '../membros/cursos/course-form-dialog'
 import { ContentPlanDialog } from './content-plan-dialog'
 import { EducatorScopesFields } from './educator-scopes-fields'
 import { EnrollmentPicker } from './enrollment-picker'
+import { GroupSlotsPanel } from './group-slots'
 import {
   DEFAULT_OCCURRENCE_PRICE,
   formationStatusText,
@@ -1174,6 +1175,7 @@ function CohortSettingsDialog({
           minimum={minimum}
           onMinimum={setMinimum}
         />
+        <GroupSlotsPanel cohort={cohort} disabled={busy || archived} onDone={onSaved} />
         {formationStatusText(cohort) ? (
           <p className="text-sm font-medium" data-formation-status>
             {formationStatusText(cohort)}

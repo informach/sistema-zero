@@ -255,8 +255,9 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Telas (Família):** a compra da turma inteira, os lugares em Minha família › Oficinas (convite de
   uso único, liberar antes do início) e a página do convite (`/convite/oficina`, o convite vai no
   fragmento do link).
-- **Pendente:** recuperação excepcional auditada de um lugar depois do início (a proposta prevê,
-  com caso e autoridade).
+- ~~Recuperação excepcional auditada de um lugar depois do início~~: feito em 07/12/2026 (só a
+  administração, com o motivo registrado; o comprador convida outra família até o encontro
+  seguinte; o texto da turma exclusiva cita a exceção).
 
 ## Fase 1, item 10: cópia de projeto de casa (FEITO em 06/12/2026, ver `packages/members/CLAUDE.md`)
 
