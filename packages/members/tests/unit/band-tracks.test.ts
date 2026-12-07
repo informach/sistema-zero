@@ -38,6 +38,7 @@ class MemoryTracks implements BandTrackRepository {
   async summaries() {
     return []
   }
+  coverageFacts: BandTrackRepository['coverageFacts'] = async () => []
   async itemsWithoutTrack() {
     return []
   }
@@ -262,5 +263,25 @@ describe('a autoria das trilhas por faixa (T6)', () => {
     expect(
       await recusa(() => service.update(ADMIN, randomUUID(), { version: 1, name: 'Outra' })),
     ).toStartWith('BAND_TRACK_NOT_FOUND')
+  })
+
+  test('a cobertura da faixa: as habilidades dos anos dela; faixa desconhecida = 404', async () => {
+    const { tracks, service } = montar()
+    tracks.coverageFacts = async () => [
+      {
+        kind: 'course',
+        id: 'farol',
+        title: 'A Chave do Farol',
+        bnccCodes: ['EF03CO02'],
+        socioSkills: ['pedir-ajuda'],
+      },
+    ]
+    const view = await service.coverage('explorador')
+    expect(
+      view.components
+        .flatMap((component) => component.skills)
+        .find((skill) => skill.code === 'EF03CO02')?.items,
+    ).toEqual([{ kind: 'course', id: 'farol', title: 'A Chave do Farol' }])
+    expect(await recusa(() => service.coverage('adulto'))).toStartWith('BAND_TRACK_NOT_FOUND')
   })
 })

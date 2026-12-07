@@ -123,6 +123,15 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
         },
         { params: t.Object({ id: Uuid }), body: Body },
       )
+      // Trilhas por faixa (T6c): a cobertura da BNCC pelas trilhas publicadas de uma faixa.
+      .get(
+        '/members/admin/band-coverage/:band',
+        ({ headers, params }) => {
+          actor(headers)
+          return deps.tracks.coverage(params.band)
+        },
+        { params: t.Object({ band: t.String({ maxLength: 20 }) }) },
+      )
       // Trilhas por faixa (T6b): as trilhas de quem está na sessão (a criança pelo perfil; o adulto
       // pela conta) e uma trilha que aparece para ela.
       .get('/members/band-tracks', ({ headers }) =>

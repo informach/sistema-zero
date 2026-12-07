@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { BandCoverageFact } from '@sistemazero/core/band-authoring'
 import type {
   BandTrackAudience,
   BandTrackItemKind,
@@ -200,6 +201,54 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
       })
       .from(editorialTracks)
       .where(eq(editorialTracks.nextTrackId, id))
+  }
+
+  async coverageFacts(band: AgeBand): Promise<BandCoverageFact[]> {
+    const rows = await this.db.execute<{
+      kind: 'course' | 'activity'
+      id: string
+      title: string
+      codes: string[] | null
+      socio: string[] | null
+    }>(sql`
+      with items as (
+        select distinct i.kind, i.course_id, i.activity_id
+        from members.editorial_track_items i
+        join members.editorial_tracks t on t.id = i.track_id
+        where t.age_band = ${band} and t.status = 'published' and t.archived_at is null
+      )
+      select 'course' as kind, c.id, c.title,
+        array(
+          select r.code from members.course_curriculum_refs r where r.course_id = c.id
+          union
+          select lr.code from members.lesson_curriculum_refs lr
+          join members.lessons l on l.id = lr.lesson_id
+          join members.modules m on m.id = l.module_id
+          where l.course_id = c.id and l.is_published and l.archived_at is null
+            and m.archived_at is null
+        ) as codes,
+        array(select s.skill from members.course_socio_skills s where s.course_id = c.id) as socio
+      from items join members.courses c on c.id = items.course_id
+      where c.status = 'published'
+      union all
+      select 'activity' as kind, a.id, r.title,
+        array(
+          select ref ->> 'code'
+          from jsonb_array_elements(coalesce(r.content -> 'curricularReferences', '[]'::jsonb)) as ref
+        ) as codes,
+        array(
+          select jsonb_array_elements_text(coalesce(r.content -> 'record' -> 'socioSkills', '[]'::jsonb))
+        ) as socio
+      from items join members.activities a on a.id = items.activity_id
+      join members.activity_revisions r on r.id = a.current_revision_id
+      order by title, id`)
+    return [...rows].map((row) => ({
+      kind: row.kind,
+      id: row.id,
+      title: row.title,
+      bnccCodes: row.codes ?? [],
+      socioSkills: row.socio ?? [],
+    }))
   }
 
   async itemRefs(

@@ -17,10 +17,14 @@ import {
   AgeBandSchema,
   compareAgeBands,
 } from '../age-bands'
-import { findBnccSkill } from '../bncc'
+import { bnccComponentLabel, bnccSkillsForBand, findBnccSkill } from '../bncc'
 import { IdentityUuidSchema } from '../identity'
 import { INSTITUTION_GRADES, type InstitutionGrade } from '../institutions'
-import { SOCIOEMOTIONAL_SKILLS, type SocioemotionalSkill } from '../socioemotional'
+import {
+  SOCIOEMOTIONAL_SKILL_DEFINITIONS,
+  SOCIOEMOTIONAL_SKILLS,
+  type SocioemotionalSkill,
+} from '../socioemotional'
 import { type LearningAreaSlug, LearningAreaSlugSchema } from './area-slug'
 
 // ── Áreas ───────────────────────────────────────────────────────────────────────────────────────
@@ -311,4 +315,86 @@ export function effectiveCourseBncc(
       lessons: entry.lessons.sort((a, b) => a - b),
     })
   return out
+}
+
+// ── Cobertura da BNCC por faixa (T6c) ───────────────────────────────────────────────────────────
+
+export interface BandCoverageItem {
+  readonly kind: 'course' | 'activity'
+  readonly id: string
+  readonly title: string
+}
+
+/** Um item de uma trilha da faixa com as habilidades que trabalha. */
+export interface BandCoverageFact extends BandCoverageItem {
+  readonly bnccCodes: readonly string[]
+  readonly socioSkills: readonly string[]
+}
+
+export interface BandCoverageView {
+  readonly band: AgeBand
+  readonly components: readonly {
+    readonly component: string
+    readonly label: string
+    readonly total: number
+    readonly covered: number
+    readonly skills: readonly {
+      readonly code: string
+      readonly text: string
+      readonly items: readonly BandCoverageItem[]
+    }[]
+  }[]
+  readonly socio: readonly {
+    readonly skill: SocioemotionalSkill
+    readonly label: string
+    readonly items: readonly BandCoverageItem[]
+  }[]
+}
+
+/**
+ * A cobertura da faixa: cada habilidade da BNCC dos anos de referência da faixa
+ * (`bnccSkillsForBand`) e cada competência socioemocional, com os itens das trilhas da faixa que a
+ * trabalham. Os códigos fora da faixa que um item traz não contam aqui.
+ */
+export function bandCoverageView(
+  band: AgeBand,
+  facts: readonly BandCoverageFact[],
+): BandCoverageView {
+  const itemsFor = (has: (fact: BandCoverageFact) => boolean): BandCoverageItem[] => {
+    const seen = new Set<string>()
+    return facts.filter(has).flatMap(({ kind, id, title }) => {
+      const key = `${kind}:${id}`
+      if (seen.has(key)) return []
+      seen.add(key)
+      return [{ kind, id, title }]
+    })
+  }
+  const byComponent = new Map<string, { code: string; text: string; items: BandCoverageItem[] }[]>()
+  for (const skill of bnccSkillsForBand(band)) {
+    const list = byComponent.get(skill.component) ?? []
+    list.push({
+      code: skill.code,
+      text: skill.text,
+      items: itemsFor((fact) => fact.bnccCodes.includes(skill.code)),
+    })
+    byComponent.set(skill.component, list)
+  }
+  const components = [...byComponent.entries()]
+    .map(([component, skills]) => ({
+      component,
+      label: bnccComponentLabel(skills[0]?.code ?? component),
+      total: skills.length,
+      covered: skills.filter((skill) => skill.items.length > 0).length,
+      skills,
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
+  return {
+    band,
+    components,
+    socio: SOCIOEMOTIONAL_SKILLS.map((skill) => ({
+      skill,
+      label: SOCIOEMOTIONAL_SKILL_DEFINITIONS[skill].label,
+      items: itemsFor((fact) => fact.socioSkills.includes(skill)),
+    })),
+  }
 }

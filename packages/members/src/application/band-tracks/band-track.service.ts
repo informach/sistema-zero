@@ -1,5 +1,9 @@
-import { type AgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
-import { learningAreaCoversBand } from '@sistemazero/core/band-authoring'
+import { type AgeBand, AgeBandSchema, nextAgeBand } from '@sistemazero/core/age-bands'
+import {
+  type BandCoverageView,
+  bandCoverageView,
+  learningAreaCoversBand,
+} from '@sistemazero/core/band-authoring'
 import {
   type BandTrackAudience,
   BandTrackCreateSchema,
@@ -91,6 +95,14 @@ export class BandTrackService {
       this.deps.tracks.itemsWithoutTrack(MATRIX_UNASSIGNED_LIMIT),
     ])
     return { tracks, itemsWithoutTrack }
+  }
+
+  /** A cobertura da BNCC e das competências socioemocionais pelas trilhas publicadas da faixa. */
+  async coverage(rawBand: string): Promise<BandCoverageView> {
+    const band = AgeBandSchema.safeParse(rawBand)
+    if (!band.success)
+      throw new BandTrackError('BAND_TRACK_NOT_FOUND', 'Não encontramos esta faixa.')
+    return bandCoverageView(band.data, await this.deps.tracks.coverageFacts(band.data))
   }
 
   async get(id: string): Promise<BandTrackView> {

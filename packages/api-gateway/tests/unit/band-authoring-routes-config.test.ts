@@ -21,6 +21,7 @@ test('trilhas por faixa (T5): a equipe lê a autoria, a administração muda', (
     ['POST', '/members/admin/band-tracks', ADMIN],
     ['GET', `/members/admin/band-tracks/${ID}`, TEAM],
     ['PATCH', `/members/admin/band-tracks/${ID}`, ADMIN],
+    ['GET', '/members/admin/band-coverage/explorador', TEAM],
   ] as const) {
     const route = registry.resolve(method, path, 'v1')?.route
     expect([method, path, route?.id.startsWith('members-band-')]).toEqual([method, path, true])

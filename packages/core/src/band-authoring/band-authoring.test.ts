@@ -4,6 +4,7 @@ import {
   AgeBandSettingsPatchSchema,
   ageBandSettingsView,
   ageBandSettingsViews,
+  bandCoverageView,
   CourseBandMarkingsSchema,
   DEFAULT_LEARNING_AREAS,
   effectiveCourseBncc,
@@ -130,5 +131,50 @@ describe('marcações do curso', () => {
       ['EF03CO02', 'lessons', [2, 3]],
     ])
     expect(bncc[0]?.text.length).toBeGreaterThan(10)
+  })
+})
+
+describe('cobertura da BNCC por faixa', () => {
+  test('cada habilidade dos anos da faixa com os itens que a trabalham; fora da faixa não conta', () => {
+    const view = bandCoverageView('explorador', [
+      {
+        kind: 'course',
+        id: 'farol',
+        title: 'A Chave do Farol',
+        bnccCodes: ['EF03CO01', 'EF03CO02', 'EF09MA01'],
+        socioSkills: ['persistir-diante-do-erro'],
+      },
+      {
+        kind: 'course',
+        id: 'farol',
+        title: 'A Chave do Farol',
+        bnccCodes: ['EF03CO02'],
+        socioSkills: [],
+      },
+      {
+        kind: 'activity',
+        id: 'robo',
+        title: 'Caminho do robô',
+        bnccCodes: ['EF03CO02'],
+        socioSkills: [],
+      },
+    ])
+    const computacao = view.components.find((component) =>
+      component.skills.some((skill) => skill.code === 'EF03CO02'),
+    )
+    expect(computacao?.skills.find((skill) => skill.code === 'EF03CO02')?.items).toEqual([
+      { kind: 'course', id: 'farol', title: 'A Chave do Farol' },
+      { kind: 'activity', id: 'robo', title: 'Caminho do robô' },
+    ])
+    expect(computacao?.covered).toBe(2)
+    expect(
+      view.components
+        .flatMap((component) => component.skills)
+        .some((skill) => skill.code === 'EF09MA01'),
+    ).toBe(false)
+    expect(
+      view.socio.find((item) => item.skill === 'persistir-diante-do-erro')?.items,
+    ).toHaveLength(1)
+    expect(view.socio).toHaveLength(6)
   })
 })

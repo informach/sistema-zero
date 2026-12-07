@@ -196,4 +196,37 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
     ])
     expect(await reader.completedActivities(perfil, [randomUUID()])).toEqual(new Set())
   })
+
+  test('a cobertura: as habilidades do curso e das aulas no ar, só nas trilhas publicadas da faixa', async () => {
+    await connection.sql`update members.courses set age_band = 'construtor' where id = ${avulso}`
+    await connection.sql`insert into members.course_curriculum_refs (course_id, code, position)
+      values (${avulso}, 'EF05CO01', 0)`
+    await connection.sql`insert into members.course_socio_skills (course_id, skill)
+      values (${avulso}, 'pedir-ajuda')`
+    const record = {
+      name: 'Criação de Jogos · Construtor',
+      objective: 'Fazer jogos com placar, vidas e repetição.',
+      areaSlug: 'criacao-de-jogos',
+      ageBand: 'construtor' as const,
+      nextTrackId: null,
+      goals: [],
+      items: [{ kind: 'course' as const, id: avulso, challenge: false }],
+      status: 'draft' as const,
+      featured: false,
+      archived: false,
+    }
+    const track = await tracks.create('kids', record, randomUUID(), new Date())
+    expect(await tracks.coverageFacts('construtor')).toEqual([])
+    await tracks.update(track.id, track.version, { ...record, status: 'published' }, new Date())
+    expect(await tracks.coverageFacts('construtor')).toEqual([
+      {
+        kind: 'course',
+        id: avulso,
+        title: 'Avulso',
+        bnccCodes: ['EF05CO01'],
+        socioSkills: ['pedir-ajuda'],
+      },
+    ])
+    expect(await tracks.coverageFacts('inventor')).toEqual([])
+  })
 })

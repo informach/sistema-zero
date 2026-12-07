@@ -31,6 +31,10 @@
   com a regra da Jornada única no adulto; atividade no ar só no Kids); trilha sem item visível some.
   "Para todas as idades" = cursos `all_ages` fora das livres. Concluído = o evento `course_complete`
   do curso (um curso, um progresso em todas as trilhas) ou a tentativa concluída da atividade.
+- **Cobertura da BNCC** (T6c, `GET /members/admin/band-coverage/:band`, equipe): cada habilidade dos
+  anos de referência da faixa (`bnccSkillsForBand`) e cada competência socioemocional com os itens
+  das trilhas PUBLICADAS da faixa que a trabalham (`bandCoverageView` do core). Curso: as do curso e
+  as das aulas no ar; atividade: `curricularReferences` e `record.socioSkills` da revisão no ar.
 - ⚠️ Drizzle: coluna dentro de `sql` no `select({...})` sai SEM o nome da tabela (numa subconsulta,
   casa com a coluna de dentro). Use junção com contagens agrupadas (`summaries`).
 - Testes: `tests/unit/band-tracks.test.ts`, `tests/db/band-tracks.test.ts` (a 0293 sobre dados de

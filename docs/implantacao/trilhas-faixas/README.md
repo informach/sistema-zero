@@ -148,3 +148,8 @@ fast-forward, sem push.
 - **Decisão:** o desafio do Visionário vem da trilha seguinte do Realizador, mas a criança só vê os
   itens que pode abrir no Kids (atividades e cursos Kids); curso de adulto não aparece para ela.
 
+### T6c · Members: cobertura da BNCC por faixa (07/12)
+- `GET /members/admin/band-coverage/:band`: por componente da BNCC (os anos de referência da faixa) e
+  pelas seis competências socioemocionais, os itens das trilhas publicadas da faixa que trabalham
+  cada uma. Os códigos de fora dos anos da faixa não contam.
+

@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { BandCoverageFact } from '@sistemazero/core/band-authoring'
 import type {
   BandTrackAudience,
   BandTrackItemInput,
@@ -82,6 +83,11 @@ export interface BandTrackRepository {
   brief(id: string): Promise<BandTrackBrief | null>
   /** As trilhas que apontam para esta como trilha seguinte. */
   pointingTo(id: string): Promise<BandTrackBrief[]>
+  /**
+   * Os itens das trilhas publicadas da faixa com as habilidades que trabalham (curso: as do curso e
+   * as das aulas no ar; atividade: as da revisão no ar) e as competências socioemocionais.
+   */
+  coverageFacts(band: AgeBand): Promise<BandCoverageFact[]>
   /** Só os que existem, na ordem pedida. */
   itemRefs(items: readonly { kind: BandTrackItemKind; id: string }[]): Promise<BandTrackItemRef[]>
   create(
