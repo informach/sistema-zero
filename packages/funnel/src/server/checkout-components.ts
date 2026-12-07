@@ -651,6 +651,54 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     return duration?.kind === 'billing_cycle' ? duration.intervalMonths : null
   }
 
+  /**
+   * A compra da oficina que fechou sem pagamento (pedido `canceled` ou `expired`) devolve a vaga ou
+   * a turma reservada na hora, sem esperar o prazo da reserva. O Members só libera o que ainda está
+   * `held` e com a mesma operação da reserva (gravada na linha da cotação), então repetir é seguro e
+   * uma vaga já confirmada nunca é desfeita. Falha fica no log: a varredura do Members ainda libera
+   * a reserva quando ela vence.
+   */
+  async function releaseWorkshopHolds(orderId: string) {
+    const holds = deps.workshopHolds
+    if (!holds) return
+    const detail = await detailOrThrow(orderId)
+    if (detail.order.state !== 'canceled' && detail.order.state !== 'expired') return
+    const read = readOrderSnapshot(detail.order)
+    if (!read.ok) return
+    const operations = new Map(
+      read.snapshot.pricingQuoteSnapshot.lines.flatMap((line) =>
+        line.quantityBasis.kind === 'purchase_selection'
+          ? [[line.componentId, line.quantityBasis.operationId] as const]
+          : [],
+      ),
+    )
+    const releases = new Map<string, () => Promise<unknown>>()
+    for (const component of read.snapshot.components) {
+      const operationId = operations.get(component.id)
+      if (!operationId || component.delivery.kind !== 'resource_access') continue
+      for (const resource of component.delivery.resources) {
+        if (resource.kind === 'official_workshop_participation')
+          releases.set(`seat:${resource.participantId}`, () =>
+            holds.release(resource.participantId, operationId),
+          )
+        else if (resource.kind === 'official_workshop_group')
+          releases.set(`group:${resource.offeringId}`, () =>
+            holds.releaseGroup(resource.offeringId, operationId),
+          )
+      }
+    }
+    for (const [key, release] of releases)
+      try {
+        await release()
+      } catch (error) {
+        deps.log('family_order.workshop_release_failed', {
+          orderId,
+          hold: key,
+          message: errorText(error),
+        })
+      }
+  }
+
   /** Continua o pedido de onde parou. Criar e repetir a mesma chave passam por aqui. */
   async function proceed(orderId: string, input: ParsedOrderInput): Promise<FamilyOrderView> {
     await deps.store.settle(orderId, deps.clock())
@@ -665,6 +713,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       await dispatch(detail, input)
       await settleCredit(orderId)
     }
+    await releaseWorkshopHolds(orderId)
     await deliverOrder(orderId)
     return view(await detailOrThrow(orderId))
   }
@@ -702,8 +751,10 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     }
     for (const orderId of await deps.store.staleOrders(new Date(now - STALE_ORDER_MS)))
       await guarded(orderId, async () => {
-        if (await deps.store.closeUncharged(orderId, 'expired', deps.clock()))
+        if (await deps.store.closeUncharged(orderId, 'expired', deps.clock())) {
           deps.log('family_order.expired', { orderId })
+          await releaseWorkshopHolds(orderId)
+        }
       })
     const creditOrders = await deps.store.claimCreditDue({
       cutoff: new Date(now - CREDIT_RESUME_MS),
@@ -1378,6 +1429,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       if (charge.kind === closes) {
         await deps.store.closeCharge(charge, deps.clock())
         await settleCredit(charge.orderId)
+        await releaseWorkshopHolds(charge.orderId)
       }
       // Sem assinatura da base, nenhuma criança extra renova com ela nem muda o valor.
       if (event.kind === 'subscription' && charge.kind === 'subscription')

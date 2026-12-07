@@ -194,6 +194,15 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
     (`createWorkshopGroupForAccount` confere o corpo autorizado), montado por
     `buildWorkshopGroupTicket`: um recurso `official_workshop_group`, `profileCapacity` = a lotação,
     preço do grupo por encontro e o texto `liveGroupTermsText`.
+  - **Compra que fecha sem pagamento (07/12/2026):** com o pedido `canceled` (cobrança recusada,
+    vencida ou falha) ou `expired` (pedido parado), `releaseWorkshopHolds` em
+    `checkout-components.ts` devolve na hora a vaga (`release`, o `participantId`) ou a turma
+    (`releaseGroup`, o `offeringId`). A operação vem da linha da cotação
+    (`quantityBasis.operationId`, a mesma da reserva), porque o Members só libera com ela e só o
+    que ainda está `held`. Repetir pede a mesma liberação, e uma vaga confirmada nunca é desfeita.
+    Roda no `handleClosed`, no `proceed` e no `closeUncharged` do ciclo. Falha fica no log
+    `family_order.workshop_release_failed`, e a varredura do Members ainda libera a reserva no
+    prazo. Teste: `tests/integration/family-workshop-order-postgres.test.ts` (o Pix que vence).
   - **Desistência da turma exclusiva (06/12/2026, CDC art. 49):** ação `workshop-group-withdraw`
     (`{cohortId}`, login recente). `workshop-withdrawal.ts` acha a compra pelo pedido gravado
     (`snapshot @> official_workshop_group`), grava a operação (`workshop_withdrawals`, migration

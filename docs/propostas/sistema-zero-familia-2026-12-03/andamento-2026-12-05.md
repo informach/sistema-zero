@@ -235,8 +235,8 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Banco:** sem migration (o funil grava no pedido de sempre).
 - **Testes:** Core, members (vitrine), funil (unit e Postgres real), Gateway e Família (BFF e tela).
 - **Pendente:**
-  - Desfazer a reserva quando a cobrança fecha sem pagamento. Hoje ela vence sozinha em 60 min,
-    pela varredura do members.
+  - ~~Desfazer a reserva quando a cobrança fecha sem pagamento~~: feito em 07/12/2026. O funil
+    libera a vaga ou a turma assim que o pedido fecha (`releaseWorkshopHolds`).
   - Formação mínima e cancelamento da ocorrência.
   - A venda segue fechada pelo `FAMILY_COMMERCE_ENABLED`, como a assinatura e a biblioteca.
 
