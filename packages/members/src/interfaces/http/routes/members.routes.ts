@@ -13,8 +13,6 @@ import {
 } from '@sistemazero/core/studio/runtime-authorization'
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { ConsumeAiUsageService } from '../../../application/ai-usage/consume-ai-usage.service'
 import type { GetAiCreditsService } from '../../../application/ai-usage/get-ai-credits.service'
 import type { StudioAiAccountService } from '../../../application/ai-usage/studio-ai-account.service'
@@ -25,6 +23,7 @@ import type { GetAvatarService } from '../../../application/avatar/get-avatar.se
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
 import type { GetGuardianChildrenStatsService } from '../../../application/children-stats/get-guardian-children-stats.service'
+import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
 import type { ClaimUnitChestService } from '../../../application/gamification/claim-unit-chest.service'
 import type { GetChallengeService } from '../../../application/gamification/get-challenge.service'
@@ -71,6 +70,7 @@ import type { UsageTimeService } from '../../../application/usage-time/usage-tim
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
 import { CourseMovedError } from '../../../domain/course/course.errors'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { StreakFreezeRetiredError } from '../../../domain/gamification/gamification.errors'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
@@ -205,7 +205,8 @@ export interface MembersRoutesDeps {
   usageTime?: UsageTimeService
   moradaHouse?: MoradaHouseService
   buyMoradaPiece?: BuyMoradaPieceService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador ∪ o que a conta já tinha ganhado). */
+  adultTools?: AdultToolGate
   studioAiAccount?: StudioAiAccountService
   studioAiUsage?: StudioAiUsageService
   studioBuilder?: StudioBuilderService
@@ -604,10 +605,10 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             if (
               headers['x-auth-kids-context'] ||
               resolveUserId(headers) !== resolveAccountId(headers) ||
-              !deps.adultJourney
+              !deps.adultTools
             )
               throw new AccessDeniedError('Use sua conta adulta.')
-            await deps.adultJourney.assert(resolveUserId(headers), 'ai', isPrivilegedActor(headers))
+            await deps.adultTools.assert(resolveUserId(headers), 'ai', isPrivilegedActor(headers))
           }
           return deps.aiCredits.execute(resolveAccountId(headers), isPrivilegedActor(headers))
         },
@@ -972,7 +973,12 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             (resolveUserId(headers) !== resolveAccountId(headers) || headers['x-auth-kids-context'])
           )
             throw new AccessDeniedError('Use sua conta adulta.')
-          return deps.getPublicProfile.execute(params.profileId, query.audience ?? 'kids')
+          return deps.getPublicProfile.execute(
+            params.profileId,
+            query.audience ?? 'kids',
+            // Trilhas por faixa (G1): quem vê (a criança fora do ranking não vê a posição).
+            headers['x-auth-user-id'] ? resolveUserId(headers) : undefined,
+          )
         },
         { params: PublicProfileParams, query: AudienceQuery },
       )
@@ -1115,7 +1121,15 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             parentActor(headers),
             params.profileId,
           )
-          return school ? { controls, school } : { controls }
+          // Trilhas por faixa (G1): o padrão do ranking pela faixa da idade (`controls.ranking`
+          // nulo) e, desde 07/12/2026, se o Zappy está hoje nas ferramentas (só os booleanos).
+          const [rankingDefault, zappyInTools] = await Promise.all([
+            parentControls.rankingDefault(params.profileId),
+            parentControls.zappyInTools(params.profileId),
+          ])
+          return school
+            ? { controls, rankingDefault, zappyInTools, school }
+            : { controls, rankingDefault, zappyInTools }
         },
         { params: ParentChildParams },
       )
@@ -1124,9 +1138,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params, body, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           const parentControls = requireParentControls()
-          return {
-            controls: await parentControls.save(parentActor(headers), params.profileId, body),
-          }
+          const controls = await parentControls.save(parentActor(headers), params.profileId, body)
+          return { controls, rankingDefault: await parentControls.rankingDefault(params.profileId) }
         },
         { params: ParentChildParams, body: ParentControlsBody },
       )

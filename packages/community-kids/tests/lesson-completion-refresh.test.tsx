@@ -97,7 +97,7 @@ function mountLesson({ last = false, publication = false, failed = false } = {})
                   publication
                     ? {
                         ...course,
-                        careerSlot: 1,
+                        showcaseLessonId: 'primeira',
                         milestones: { completed: false, showcased: false },
                       }
                     : course

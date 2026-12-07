@@ -87,6 +87,8 @@ describe('Vídeo antes da atividade — o que chega à aula', () => {
     if (!course) throw new Error('curso semeado não encontrado')
     course.videoBeforeActivity = flag
     grantLifetime(built.entitlements, { userId: STUDENT, courseRef: seeded.slug })
+    // A fixture usa a conta como perfil Kids admitido (o acesso ao curso Kids confere o registro).
+    built.kidsJourneySnapshots.owners.set(STUDENT, STUDENT)
     return { ...built, ...seeded }
   }
 

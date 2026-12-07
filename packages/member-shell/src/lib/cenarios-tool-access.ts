@@ -1,11 +1,10 @@
-import type { AdultJourneyView } from '@sistemazero/core/journey'
 import { FAIXAS_DA_OFICINA, familiasDasFaixas } from '@sistemazero/molda-cenarios-core/v2'
-import { adultMoldaOpenBands } from './adult-molda-tool-access'
 
 /**
  * As faixas da oficina de cenários (Molda › Cenários), na mesma régua das faixas do Molda: as
  * três faixas têm os mesmos nomes (`basic`, `intermediate`, `professional`), então cada app
- * traduz a jornada do jeito que já traduz para o Molda e só troca o catálogo de famílias.
+ * traduz as ferramentas da faixa do jeito que já traduz para o Molda e só troca o catálogo de
+ * famílias (`cenariosToolAccessFromTools` em `learner-tools.ts`).
  *
  * Ausente (`undefined`) = todas liberadas: a equipe e quem tem as três faixas. O Members confere
  * o mesmo catálogo no lote, então isto só decide o que a tela mostra.
@@ -31,20 +30,7 @@ export function cenariosToolAccessFromBands(
   }
 }
 
-/** Sem a jornada (leitura falhou): só o básico na tela. O Members confere a faixa no lote. */
+/** Sem as ferramentas (leitura falhou): só o básico na tela. O Members confere a faixa no lote. */
 export function cenariosBasicToolAccess(): AcessoAsFerramentasDosCenarios {
   return { allow: familiasDasFaixas(['basic']), upcoming: [] }
-}
-
-/** No adulto: as faixas da jornada adulta, e a mesma frase do Molda para o que vem depois. */
-export function adultCenariosToolAccess(
-  journey: Pick<AdultJourneyView, 'capabilities' | 'curriculum'>,
-): AcessoAsFerramentasDosCenarios | undefined {
-  const open = adultMoldaOpenBands(journey)
-  return cenariosToolAccessFromBands(open, [
-    {
-      when: 'Veja na jornada como liberar estas ferramentas.',
-      bands: FAIXAS_DA_OFICINA.filter((faixa) => !open.includes(faixa)),
-    },
-  ])
 }

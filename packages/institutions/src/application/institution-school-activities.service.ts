@@ -1248,7 +1248,7 @@ export class InstitutionSchoolActivitiesService {
     const now = this.now()
     return this.access.teach(institutionId, actor, async (tx, _institution, role) => {
       const klass = await this.classForWrite(tx, classId, role, actor.userId)
-      const rule = schoolClassZappyRule(klass.grade, klass.zappyRule)
+      const rule = schoolClassZappyRule(klass.ageBand, klass.zappyRule)
       if (zappyWindow && !schoolZappyWindowAllowed(rule))
         throw new SchoolInvalidError(MSG.zappyNotHere)
       if (assignmentId) {
@@ -1291,7 +1291,7 @@ export class InstitutionSchoolActivitiesService {
       const current = await tx.openSessionOf(klass.id)
       if (!current || !schoolSessionOpen(current, now)) return { session: null }
       return {
-        session: sessionView(current, schoolClassZappyRule(klass.grade, klass.zappyRule), now),
+        session: sessionView(current, schoolClassZappyRule(klass.ageBand, klass.zappyRule), now),
       }
     })
   }
@@ -1327,7 +1327,7 @@ export class InstitutionSchoolActivitiesService {
     return this.access.teach(institutionId, actor, async (tx, _institution, role) => {
       const { session, klass } = await this.lockSession(tx, sessionId, role, actor.userId)
       if (!schoolSessionOpen(session, now)) throw new SchoolConflictError(MSG.sessionEnded)
-      const rule = schoolClassZappyRule(klass.grade, klass.zappyRule)
+      const rule = schoolClassZappyRule(klass.ageBand, klass.zappyRule)
       if (zappyWindow && !schoolZappyWindowAllowed(rule))
         throw new SchoolInvalidError(MSG.zappyNotHere)
       const updated = await tx.updateSession(session.id, { zappyWindow })
@@ -1345,7 +1345,7 @@ export class InstitutionSchoolActivitiesService {
     const now = this.now()
     return this.access.teach(institutionId, actor, async (tx, _institution, role) => {
       const { session, klass } = await this.lockSession(tx, sessionId, role, actor.userId)
-      const rule = schoolClassZappyRule(klass.grade, klass.zappyRule)
+      const rule = schoolClassZappyRule(klass.ageBand, klass.zappyRule)
       if (session.closedAt !== null) return sessionView(session, rule, now)
       // Antes do fim marcado, encerra agora; depois, a aula já tinha acabado no fim marcado.
       const early = now.getTime() < Date.parse(session.closesAt)
@@ -1375,12 +1375,13 @@ export class InstitutionSchoolActivitiesService {
     if (!found && hasProfile) throw new SchoolProfileNotInClassError()
     if (!found) throw new SchoolNotFoundError(MSG.class)
     const now = this.now()
-    const zappy = schoolClassZappyRule(found.grade, found.zappyRule)
+    const zappy = schoolClassZappyRule(found.ageBand, found.zappyRule)
     const open = schoolSessionOpen(found.session, now)
     return {
       institutionId,
       classId: found.classId,
       grade: found.grade,
+      ageBand: found.ageBand,
       zappy,
       open,
       sessionId: open && found.session ? found.session.id : null,

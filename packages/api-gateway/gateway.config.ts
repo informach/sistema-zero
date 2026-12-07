@@ -17,6 +17,7 @@ import { activityPlayerGatewayRoutes } from './src/infrastructure/config/activit
 import { aiGatewayFromEnv } from './src/infrastructure/config/ai-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
+import { bandAuthoringGatewayRoutes } from './src/infrastructure/config/band-authoring-routes'
 import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
@@ -1901,6 +1902,8 @@ const config: GatewayConfigInput = {
     ...lessonCurriculumRefsGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    // Trilhas por faixa (T5): faixas, áreas e marcações dos cursos.
+    ...bandAuthoringGatewayRoutes(membersInternalTransforms),
     ...earlyExitAuthorityGatewayRoutes(authInternalTransforms, FUNNEL_INTERNAL_TOKEN),
     ...familyEarlyExitGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...familyRiderReviewGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
@@ -2490,150 +2493,6 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-adult-journey',
-      methods: ['GET'],
-      pathPattern: '/members/journey/adult',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
-    ...['/members/journey/masteries', '/members/journey/masteries/evidence'].map(
-      (pathPattern, index): GatewayConfigInput['routes'][number] => ({
-        id: `members-masteries-read-${index}`,
-        methods: ['GET'],
-        pathPattern,
-        service: 'members',
-        auth: { required: true, mode: 'any', strategies: ['jwt'] },
-        authorize: { statuses: ['active'] },
-        transforms: membersInternalTransforms,
-        rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-      }),
-    ),
-    {
-      id: 'members-masteries-submit',
-      methods: ['POST'],
-      pathPattern: '/members/journey/masteries/:areaId/levels/:level/submissions',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 16 * 1024,
-    },
-    ...[
-      '/members/admin/journey/masteries/submissions',
-      '/members/admin/journey/masteries/submissions/:id',
-    ].map((pathPattern, index): GatewayConfigInput['routes'][number] => ({
-      id: `members-masteries-admin-read-${index}`,
-      methods: ['GET'],
-      pathPattern,
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    })),
-    {
-      id: 'members-masteries-review',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/masteries/submissions/:id/review',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 64 * 1024,
-    },
-    {
-      id: 'members-admin-adult-journey',
-      methods: ['GET', 'PUT'],
-      pathPattern: '/members/admin/journey/adult',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    // Kids global policy: read/preview by staff; publication only by own Admin account
-    // (Members also rejects profile/impersonation/context identities before persistence).
-    {
-      id: 'members-admin-kids-journey-policy',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-history',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids/history',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-preview',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preview',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-prepare',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-preparation',
-      methods: ['GET'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-kids-journey-advance',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id/advance',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
-    },
-    {
-      id: 'members-admin-kids-journey-publish',
-      methods: ['POST'],
-      pathPattern: '/members/admin/journey/kids/preparations/:id/publish',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
-      maxBodyBytes: 512 * 1024,
     },
     {
       id: 'members-gamification-me',
@@ -4182,6 +4041,31 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
     {
+      // Trilhas por faixa (U4): o placar de cada faixa para a equipe ("XP e liga"): o ranking do
+      // mês (ou a semana) como as crianças veem, mais quem está fora e o motivo. Só leitura.
+      id: 'members-admin-gamification-band-scoreboard',
+      methods: ['GET'],
+      pathPattern: '/members/admin/gamification/band-scoreboard',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // Trilhas por faixa (U4): a ficha da criança, aba "Trilhas e conquistas" (XP, moedas,
+      // sequência, liga, trilhas e conquistas). Só leitura; 5 segmentos, não colide com as
+      // leituras `/learners/:subjectKind/:subjectId/*` (6 segmentos).
+      id: 'members-admin-learner-scorecard',
+      methods: ['GET'],
+      pathPattern: '/members/admin/learners/:profileId/scorecard',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       // Uso das ferramentas (Pensa/Pinta/Estúdio + Clube/Mural via hub best-effort)
       // por aprendiz da família — cartões da ficha (?profileIds=csv).
       id: 'members-admin-member-tool-usage',
@@ -4427,19 +4311,6 @@ const config: GatewayConfigInput = {
       authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       maxBodyBytes: 2_000_000,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-    },
-    {
-      id: 'members-admin-studio-mastery-review-runtime',
-      methods: ['POST'],
-      pathPattern: '/members/admin/studio/mastery-review-runtime',
-      service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['jwt'] },
-      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
-      transforms: membersInternalTransforms,
-      // Browser body remains identity-only (4 KiB in the BFF). The server adds
-      // up to 128 exact-key signed asset references, never project/source bytes.
-      maxBodyBytes: 2 * 1024 * 1024,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     // "Já conferi esta entrega" (`/studio-submissions/:blockId/:userId/review`).

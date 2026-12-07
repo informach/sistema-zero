@@ -48,7 +48,7 @@ mock.module('@/server/shell', () => shellMock)
 mock.module('../src/server/shell', () => shellMock)
 const { dispatchSpaceRoute, matchSpaceRoute } = await import('../src/server/space-routes')
 const { createWallPlay, createWallRuntime } = await import('../src/server/school-wall-play')
-const { SchoolWallUnreleasedExtensionError } = await import(
+const { SchoolWallRecordedVoiceError, SchoolWallUnreleasedExtensionError } = await import(
   '@sistemazero/member-shell/server/school-wall-files'
 )
 const wall = await import('./fixtures/mural-data.mjs')
@@ -658,6 +658,27 @@ describe('D2: o Python e o Pro do mural da turma no BFF do Escola', () => {
       409,
       'SCHOOL_WALL_UNRELEASED_EXTENSION',
       STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+    ])
+  })
+
+  test('proteção do menor: o jogo com a voz gravada da criança não abre para a turma, com o código e a frase', async () => {
+    const { STUDIO_RECORDED_VOICE_VIEWER_REFUSAL } = await import(
+      '@sistemazero/core/studio/recorded-voice'
+    )
+    const play = createWallPlay({
+      storage: { open: async () => null },
+      read: async () => {
+        throw new SchoolWallRecordedVoiceError()
+      },
+    })
+    reply = { status: 200, body: { post: wall.FAROL, download: {} } }
+    const res = await play(pedido('POST', {}), wall.POST_FAROL)
+    const body = (await res.json()) as { error: { code: string; message: string } }
+    expect([res.status, body.error.code, body.error.message]).toEqual([
+      409,
+      'SCHOOL_WALL_RECORDED_VOICE',
+      // A professora só vê o jogo: a frase neutra, nunca "a sua voz".
+      STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
     ])
   })
 })

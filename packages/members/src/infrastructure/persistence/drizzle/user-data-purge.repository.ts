@@ -49,6 +49,9 @@ import {
   kidsJourneyEarned,
   kidsJourneyPreparationOwners,
   leagueMembership,
+  learnerBandSnapshots,
+  learnerLegacyJourneyCapabilities,
+  learnerRetainedCapabilities,
   learningAttempts,
   learningLessonSubjects,
   learningPreferences,
@@ -493,6 +496,14 @@ export class DrizzleUserDataPurgeRepository
             eq(kidsJourneyEarned.accountId, accountId),
           ),
         )
+      // Trilhas por faixa (T4): o retrato da faixa de cada perfil da conta.
+      await tx.delete(learnerBandSnapshots).where(inArray(learnerBandSnapshots.profileId, userIds))
+      await tx
+        .delete(learnerRetainedCapabilities)
+        .where(inArray(learnerRetainedCapabilities.profileId, userIds))
+      await tx
+        .delete(learnerLegacyJourneyCapabilities)
+        .where(inArray(learnerLegacyJourneyCapabilities.profileId, userIds))
       await tx.delete(userBadges).where(inArray(userBadges.userId, userIds))
       await tx.delete(coinEvents).where(inArray(coinEvents.userId, userIds))
       await tx.delete(avatarInventory).where(inArray(avatarInventory.userId, userIds))

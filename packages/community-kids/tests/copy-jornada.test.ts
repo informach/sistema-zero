@@ -52,26 +52,25 @@ describe('copy do kids — a palavra é jornada, não carreira', () => {
       (caminho) => relative(SRC, caminho).replaceAll('\\', '/') === 'components/kids/nav.ts',
     )
     expect(nav).toBeTruthy()
-    expect(readFileSync(nav as string, 'utf8')).toContain("label: 'Cursos'")
+    expect(readFileSync(nav as string, 'utf8')).toContain("label: 'Trilhas'")
   })
 })
 
-describe('o menu: Cursos ao lado de Criar', () => {
-  test('o item da Jornada chama Cursos e a página dele continua sendo a Jornada do Criador', async () => {
+describe('o menu: Trilhas ao lado de Criar', () => {
+  test('Trilhas por faixa (U1): o item Trilhas no lugar de Cursos', async () => {
     const { NAV_ITEMS } = await import('../src/components/kids/nav')
-    // Lote K (K7): "Atividades" em casa, depois de Cursos e Oficinas (fora da barra do celular).
+    // Lote K (K7): "Atividades" em casa, depois de Trilhas e Oficinas (fora da barra do celular).
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([
       'Início',
-      'Cursos',
+      'Trilhas',
       'Oficinas',
       'Atividades',
       'Arquipélago',
       'Criar',
       'Comunidade',
+      'Ranking',
       'Meu espaço',
     ])
-    expect(NAV_ITEMS.find((item) => item.label === 'Cursos')?.href).toBe('/cursos')
-    const cursos = readFileSync(join(SRC, 'app', '(app)', 'cursos', 'page.tsx'), 'utf8')
-    expect(cursos).toContain('Cursos da Jornada do Criador')
+    expect(NAV_ITEMS.find((item) => item.label === 'Trilhas')?.href).toBe('/trilhas')
   })
 })

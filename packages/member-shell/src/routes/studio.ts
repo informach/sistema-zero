@@ -24,6 +24,12 @@ import {
   StudioReservationRetirementSchema,
 } from '@sistemazero/core/studio/publication-reservation'
 import {
+  STUDIO_RECORDED_VOICE,
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   StudioFreeRuntimeDecisionSchema,
   StudioLessonRuntimeDecisionSchema,
   StudioLivePublicationRuntimeDecisionSchema,
@@ -40,8 +46,8 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getEnv } from '../lib/env'
 import { UGC_IMAGE_INPUT_MIME } from '../lib/hub-attachments'
-import { hasKidsCapability, kidsJourneyAccess } from '../lib/kids-journey-access'
 import { readWallFromForm, wallUrl } from '../lib/kids-walls'
+import { hasTool, learnerToolsForSession } from '../lib/learner-tools'
 import { showcaseFailureBody } from '../lib/showcase-failure'
 import { verifyCleanupSignature, verifyReservationCleanupSignature } from '../lib/studio-cleanup'
 import { isPrivilegedRole } from '../lib/studio-tier'
@@ -76,6 +82,7 @@ import {
   studioProRuntimePublicStatus,
 } from '../server/studio-pro-runtime'
 import {
+  assertStudioProjectWithoutRecordedVoice,
   callStudioPublication,
   isStudioClassicHistoryProject,
   prepareStudioPublicProject,
@@ -158,6 +165,23 @@ const unreleasedExtension = () =>
       error: {
         code: 'STUDIO_UNRELEASED_EXTENSION',
         message: STUDIO_UNRELEASED_EXTENSION_REFUSAL,
+      },
+    },
+    { status: 409 },
+  )
+/**
+ * Proteção do menor (07/12/2026): a fala gravada pela criança nunca fica pública (Mural, link de
+ * jogar, remix). Entregar à professora e a galeria da aula não passam por aqui. A frase e o código
+ * são os de todos os caminhos (`core/studio/recorded-voice`).
+ */
+const recordedVoice = (who: 'author' | 'viewer' = 'author') =>
+  NextResponse.json(
+    {
+      error: {
+        code: STUDIO_RECORDED_VOICE,
+        // Quem publica lê "a sua voz"; quem só abre o link (o visitante, o remix), a frase neutra.
+        message:
+          who === 'author' ? STUDIO_RECORDED_VOICE_REFUSAL : STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
       },
     },
     { status: 409 },
@@ -494,19 +518,21 @@ export function createStudioRoutes(deps: {
     })
   }
 
-  async function proPublicationAccess(user: { role: string }): Promise<NextResponse | null> {
+  async function proPublicationAccess(user: {
+    role: string
+    status: string
+    act?: unknown
+  }): Promise<NextResponse | null> {
     if (audience === 'adult' && isPrivilegedRole(user.role)) return null
     const progress = await members.getGamification()
     if (progress.status !== 200 || !progress.body)
       return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-    const kids = audience === 'kids' ? kidsJourneyAccess(progress.body) : null
-    if (audience === 'kids' && !kids)
+    // As ferramentas da faixa (Trilhas por faixa, T8), iguais para a criança e o adulto.
+    const tools = learnerToolsForSession(progress.body, user)
+    if (!tools)
       return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-    const pro =
-      audience === 'adult'
-        ? progress.body.journey?.capabilities.includes('pro') === true
-        : kids !== null && hasKidsCapability(kids, 'studio') && hasKidsCapability(kids, 'pro')
-    if (!pro) return NextResponse.json({ error: { code: 'FORBIDDEN_MODE' } }, { status: 403 })
+    if (!hasTool(tools, 'studio') || !hasTool(tools, 'pro'))
+      return NextResponse.json({ error: { code: 'FORBIDDEN_MODE' } }, { status: 403 })
     return null
   }
 
@@ -818,9 +844,10 @@ export function createStudioRoutes(deps: {
       if (sess instanceof NextResponse) return sess
       if (audience === 'adult' && !isPrivilegedRole(sess.role)) {
         const progress = await members.getGamification()
-        if (progress.status !== 200 || !progress.body?.journey)
+        const tools = progress.status === 200 ? learnerToolsForSession(progress.body, sess) : null
+        if (!tools)
           return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-        if (!progress.body.journey.capabilities.includes('ai'))
+        if (!hasTool(tools, 'ai'))
           return NextResponse.json({ error: { code: 'AI_NOT_UNLOCKED' } }, { status: 403 })
       }
       if (describeRateLimited(sess.id)) {
@@ -920,6 +947,7 @@ export function createStudioRoutes(deps: {
         const project = await prepareEditableStudioProject(submitted.body.project)
         if (!project) return invalid()
         if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice()
         publicationProject = await prepareStudioPublicProject(project)
         requiredPintaRuntimeFeatures = studioRequiredPintaRuntimeFeatures(project)
         studioMeta = publicMetadata(project)
@@ -1194,9 +1222,10 @@ export function createStudioRoutes(deps: {
       if (sess instanceof NextResponse) return sess
       if (audience === 'adult' && !isPrivilegedRole(sess.role)) {
         const progress = await members.getGamification()
-        if (progress.status !== 200 || !progress.body?.journey)
+        const tools = progress.status === 200 ? learnerToolsForSession(progress.body, sess) : null
+        if (!tools)
           return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-        if (!progress.body.journey.capabilities.includes('studio'))
+        if (!hasTool(tools, 'studio'))
           return NextResponse.json({ error: { code: 'JOURNEY_LOCKED' } }, { status: 403 })
         const access = await members.checkStudioAccess()
         if (access.status !== 200 || access.body?.access?.['estudio-completo'] !== true)
@@ -1290,6 +1319,7 @@ export function createStudioRoutes(deps: {
         const project = await prepareEditableStudioProject(rawProject)
         if (!project) return invalid()
         if (studioProjectUsesUnreleasedExtension(project)) return unreleasedExtension()
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice()
         publicationProject = await prepareStudioPublicProject(project)
         requiredPintaRuntimeFeatures = studioRequiredPintaRuntimeFeatures(project)
         studioMeta = publicMetadata(project)
@@ -1703,6 +1733,9 @@ export function createStudioRoutes(deps: {
           }
         }
         if (!project) throw new ProjectDocumentError('invalid-document', 'Projeto inválido.')
+        // Segunda barreira da voz gravada da criança, sobre o que vai mesmo para jogar e copiar: a
+        // versão ativa do serviço de versões (que pode ser uma reativada) ou o retrato antigo.
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice('viewer')
         const headers: Record<string, string> = {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'private, no-store',
@@ -1975,6 +2008,15 @@ export function createStudioRoutes(deps: {
             await publicationStatus(input.context, owner, request.signal, input.compare === true),
             { headers: { 'Cache-Control': 'no-store' } },
           )
+        // Reativar uma versão torna pública a fonte dela: a voz gravada da criança não volta ao
+        // link. A versão que não dá para ler e conferir também não é reativada (desativar segue).
+        if (input.operation === 'activate' && !input.disabled)
+          await assertRevisionWithoutRecordedVoice(
+            input.playId,
+            input.revision,
+            owner,
+            request.signal,
+          )
         const result = await callStudioPublication({ ...input, owner }, request.signal)
         // Restaurar ou desativar uma versão também é atualizar o jogo publicado.
         if (
@@ -1989,6 +2031,37 @@ export function createStudioRoutes(deps: {
         return publicationError(error)
       }
     },
+  }
+
+  /**
+   * Proteção do menor: lê a fonte da revisão que vai ser reativada e confere a voz gravada. Sem a
+   * fonte (o serviço não a devolve ou ela não abre como projeto), recusa: reativar às cegas poderia
+   * tornar pública uma voz. O `/jogar` confere de novo a versão ativa.
+   */
+  async function assertRevisionWithoutRecordedVoice(
+    playId: string,
+    revision: string,
+    owner: string,
+    signal: AbortSignal,
+  ): Promise<void> {
+    const unreadable = () =>
+      new StudioPublicationError(
+        409,
+        'Não deu para conferir esta versão, então ela não foi reativada.',
+      )
+    const read = await callStudioPublication(
+      { operation: 'source', playId, owner, revision },
+      signal,
+    )
+    if (!read || !('source' in read)) throw unreadable()
+    let project: EditableStudioProject | null
+    try {
+      project = await prepareEditableStudioProject(JSON.parse(read.source))
+    } catch {
+      throw unreadable()
+    }
+    if (!project) throw unreadable()
+    assertStudioProjectWithoutRecordedVoice(project)
   }
 
   /**

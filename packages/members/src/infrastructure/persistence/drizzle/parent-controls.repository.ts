@@ -24,6 +24,7 @@ function toControls(row: Row): ParentControls {
     shareJourneyCompletionsWithSchool: row.shareJourneyCompletionsWithSchool,
     liveVoice: row.liveVoice,
     liveChat: row.liveChat,
+    recordedVoices: row.recordedVoices,
   }
 }
 

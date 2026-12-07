@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { runEscolaScreenBrowser } from './fixtures/escola-component-browser.mjs'
 
-// G12 Relatórios: as abas, as contas e os botões da planilha e do PDF (a montagem é provada em
+// G12 Relatórios: o filtro das habilidades, as contas e os botões da planilha e do PDF (a montagem é provada em
 // `relatorio-server.test.ts` e `gestao-telas-3.test.tsx`). Revisão da A2: baixar é `fetch`, e a
 // recusa do serviço aparece na página.
 const asked = []
@@ -27,7 +27,14 @@ await runEscolaScreenBrowser(
   async ({ page, origin, capture }) => {
     await page.getByRole('heading', { name: 'Relatórios' }).waitFor()
     await page.getByText('EF04CO01').waitFor()
-    await page.getByText('2 de 24').waitFor()
+    // U3d: cada habilidade com os itens, quem concluiu sozinho e quem concluiu com apoio.
+    await page.getByRole('columnheader', { name: 'Concluíram sozinhos' }).waitFor()
+    const cells = await page
+      .getByRole('row')
+      .filter({ hasText: 'EF04CO01' })
+      .getByRole('cell')
+      .allTextContents()
+    assert.deepEqual([cells[0], cells[2], cells[3], cells[4]], ['EF04CO01', '1', '1', '0'])
     await capture('relatorios-bncc')
     await page.getByRole('button', { name: 'Baixar em PDF' }).click()
     await page
@@ -36,10 +43,11 @@ await runEscolaScreenBrowser(
       .waitFor()
     assert.match(asked.at(-1) ?? '', /^\/api\/escola\/relatorios\?.*formato=pdf/)
     await capture('relatorios-recusa')
-    await page.goto(`${origin}/?aba=uso`)
     await page.getByRole('heading', { name: 'Atividades da escola no período' }).waitFor()
     await capture('relatorios-uso')
-    await page.goto(`${origin}/?aba=habilidades`)
-    await page.getByText('As habilidades do Mapa ainda não aparecem aqui').waitFor()
+    // U3: só as competências socioemocionais, registradas como prática, sem nota.
+    await page.goto(`${origin}/?componente=socioemocionais`)
+    await page.getByText('Persistir diante do erro').waitFor()
+    await page.getByText('registrado como prática, sem nota').waitFor()
   },
 )

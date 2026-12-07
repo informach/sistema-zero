@@ -79,7 +79,11 @@ describe('o progresso de uma criança', () => {
       ),
     ).toBeTruthy()
     expect(screen.queryByText('0 jogos publicados')).toBeNull()
-    expect(screen.getByRole('region', { name: 'Jornada do Criador' })).toBeTruthy()
+    // Trilhas por faixa (U2): as trilhas da faixa no lugar da Jornada.
+    const tracks = screen.getByRole('region', { name: 'Trilhas de Lia' })
+    expect(within(tracks).getByText('Criação de Jogos · Explorador')).toBeTruthy()
+    expect(within(tracks).getByText('3 de 8 · agora: A Chave do Farol')).toBeTruthy()
+    expect(within(tracks).getByText(/Desafio é opcional/)).toBeTruthy()
     const totals = screen.getByRole('region', { name: 'No total' })
     expect(within(totals).getByText('480')).toBeTruthy()
     expect(within(totals).getByText('4')).toBeTruthy()

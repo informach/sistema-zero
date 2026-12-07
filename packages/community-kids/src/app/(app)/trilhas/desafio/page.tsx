@@ -1,0 +1,139 @@
+import { Check, Sparkles } from 'lucide-react'
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { Thumb } from '@/components/kids/band-tracks/track-parts'
+import { KidsBand } from '@/components/kids/kids-band'
+import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
+import { FROM_CHALLENGES } from '@/lib/course-return'
+import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
+import { getSession } from '@/server/session'
+
+export const dynamic = 'force-dynamic'
+
+/**
+ * Trilhas por faixa (U1, prancha "Desafio"): os itens marcados como desafio nas trilhas da faixa
+ * seguinte. `?trilha=` escolhe a trilha de origem (uma por área); sem ela, a primeira. As outras
+ * áreas com desafio aparecem ao lado. O dobro de XP e moedas é do Members.
+ */
+export default async function DesafioPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ trilha?: string }>
+}) {
+  const session = await getSession()
+  if (!session) redirect('/login')
+  const [{ trilha }, view, catalog] = await Promise.all([
+    searchParams,
+    bandTracksReadonly(),
+    ageBandsReadonly(),
+  ])
+  if (!view) throw new Error('Não foi possível abrir os desafios agora. Tente de novo.')
+  const groups = challengeGroups(view)
+  const current = groups.find((group) => group.trackId === trilha) ?? groups[0]
+  if (!current) redirect('/trilhas')
+  const others = groups.filter((group) => group.trackId !== current.trackId)
+  const area = areaName(current.areaSlug, catalog) ?? current.trackName
+  return (
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+      <header className="flex min-w-0 flex-col gap-2">
+        <Link href="/trilhas" className="font-bold text-muted-foreground text-sm">
+          ‹ Trilhas
+        </Link>
+        <span className="w-fit rounded-full bg-(--sz-kids-amarelo) px-3 py-0.5 font-extrabold text-sm">
+          Desafio · {area}
+        </span>
+        <h1 className="sz-display text-[2.5rem] leading-none">Para quem quer ir além</h1>
+        <p className="m-0 text-[1.1875rem] text-muted-foreground">
+          Estes desafios vêm da próxima faixa. São um pouco mais difíceis, e tudo bem tentar, parar
+          e voltar outro dia.
+        </p>
+      </header>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="flex min-w-0 flex-col gap-6">
+          <ul className="m-0 flex list-none flex-col rounded-3xl border-2 border-[#c98c00] border-dashed bg-[#fffaf0] px-6 py-4">
+            {current.items.map((item) => {
+              const href = itemHref(item, FROM_CHALLENGES)
+              const status = itemStatus(item)
+              return (
+                <li
+                  key={`${item.kind}:${item.id}`}
+                  className="flex min-w-0 flex-wrap items-center gap-4 border-[#efe2c2] border-t py-4 first:border-t-0 sm:flex-nowrap"
+                >
+                  <Thumb
+                    color="#1b5cf3"
+                    label={item.title}
+                    imageUrl={item.coverImageUrl}
+                    className="h-[6.25rem] w-[10.625rem]"
+                    small
+                  />
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="font-extrabold text-lg">{item.title}</span>
+                    <span className="text-muted-foreground text-sm">
+                      {status.line}
+                      {item.subtitle ? ` · ${item.subtitle}` : ''}
+                    </span>
+                  </span>
+                  {href ? (
+                    <Link
+                      href={href}
+                      // Na lista de links do leitor de tela, "Começar" sozinho repetiria; vai com o nome do item.
+                      aria-label={`${status.action}: ${item.title}`}
+                      className="kids-3d kids-3d--sol inline-flex min-h-12 shrink-0 items-center rounded-full bg-(--sz-kids-amarelo) px-5 font-extrabold"
+                    >
+                      {status.action}
+                    </Link>
+                  ) : null}
+                </li>
+              )
+            })}
+          </ul>
+          <p className="m-0 flex gap-3 rounded-2xl bg-[#fff3c4] px-6 py-4 text-sm">
+            <Sparkles className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+            <span>
+              <b>O que você fizer aqui não se perde.</b> Quando você chegar na próxima faixa, estes
+              desafios já aparecem prontos na sua trilha nova.
+            </span>
+          </p>
+        </div>
+        <aside className="flex flex-col gap-6">
+          <section className="kids-carta flex flex-col gap-3 p-7">
+            <h2 className="sz-display text-xl">Como funciona</h2>
+            <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+              {[
+                'Você escolhe se quer fazer. Ninguém cobra.',
+                'Ficou difícil? Peça ajuda em Como fazer ou para quem está com você.',
+                'Pode parar no meio. Sua criação fica guardada.',
+              ].map((text) => (
+                <li key={text} className="flex gap-2.5">
+                  <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          {others.length > 0 ? (
+            <section className="kids-carta flex flex-col gap-4 p-7">
+              <h2 className="font-extrabold">Outros desafios</h2>
+              {others.map((group) => (
+                <div key={group.trackId} className="flex flex-col gap-1">
+                  <span className="font-extrabold">
+                    Desafio · {areaName(group.areaSlug, catalog) ?? group.trackName}
+                  </span>
+                  <span className="text-muted-foreground text-sm">
+                    {group.items.length === 1 ? '1 desafio' : `${group.items.length} desafios`}
+                  </span>
+                  <Link
+                    href={`/trilhas/desafio?trilha=${group.trackId}`}
+                    className="font-extrabold text-(--sz-primary)"
+                  >
+                    Ver
+                  </Link>
+                </div>
+              ))}
+            </section>
+          ) : null}
+        </aside>
+      </div>
+    </KidsBand>
+  )
+}

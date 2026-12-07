@@ -1,10 +1,8 @@
 import { describe, expect, mock, test } from 'bun:test'
 import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
-import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
 import { Elysia } from 'elysia'
 import { AccessDeniedError } from '../src/domain/entitlement/entitlement.errors'
-import { KidsJourneyUnavailableError } from '../src/domain/kids-journey/kids-journey.errors'
 import {
   ProjectCheckBusyError,
   ProjectCheckRejectedError,
@@ -17,14 +15,8 @@ import { arquipelagoInternalRoutes } from '../src/interfaces/http/routes/arquipe
 
 const token = 'token-de-leitura-do-jogo-exclusivo-e-longo'
 const tokenDasMoedas = 'token-das-moedas-que-nao-serve-para-leitura'
-const get = (chave?: string) =>
-  new Request('http://local/members/internal/arquipelago/jornada', {
-    headers: chave ? { 'x-arquipelago-token': chave } : {},
-  })
 
 function criar(over: {
-  staffPreview?: () => Promise<{ policyVersion: number }>
-  policy?: () => Promise<{ version: number; policy: { stages: { id: string; title: string }[] } }>
   configurado?: string
   leituras?: unknown
   objetivos?: unknown
@@ -34,14 +26,6 @@ function criar(over: {
   quartos?: unknown
   ambiente?: unknown
 }) {
-  const staffPreview = mock(over.staffPreview ?? (async () => ({ policyVersion: 4 })))
-  const policy = mock(
-    over.policy ??
-      (async () => ({
-        version: 2,
-        policy: { stages: [{ id: 'aprendiz', title: 'Aprendiz' }] },
-      })),
-  )
   const app = new Elysia()
     .onError({ as: 'global' }, ({ error, set }) => {
       if (error instanceof UnauthorizedError) {
@@ -53,8 +37,6 @@ function criar(over: {
     .use(arquipelagoCoinsRoutes({ repository: { movimentar: mock() }, token: tokenDasMoedas }))
     .use(
       arquipelagoInternalRoutes({
-        kidsJourney: { staffPreview } as never,
-        adultJourney: { policy } as never,
         leituras: (over.leituras ?? { jogador: mock(), curriculoDeBlocos: mock() }) as never,
         objetivos: (over.objetivos ?? { analisar: mock(), verificar: mock() }) as never,
         aulas: over.aulas as never,
@@ -65,46 +47,17 @@ function criar(over: {
         token: 'configurado' in over ? over.configurado : token,
       }),
     )
-  return { app, staffPreview, policy }
+  return { app }
 }
 
-test('jornada exige o token de leitura (nem ausente, nem o das moedas)', async () => {
-  const { app, staffPreview } = criar({})
-  expect((await app.handle(get())).status).toBe(401)
-  expect((await app.handle(get('errado'))).status).toBe(401)
-  expect((await app.handle(get(tokenDasMoedas))).status).toBe(401)
-  expect(staffPreview).toHaveBeenCalledTimes(0)
-  const semToken = criar({ configurado: undefined })
-  expect((await semToken.app.handle(get(token))).status).toBe(401)
-})
-
-test('jornada devolve os postos do Kids e as etapas do adulto', async () => {
+test('a conferência da Jornada saiu (T9): a rota não existe mais', async () => {
   const { app } = criar({})
-  const res = await app.handle(get(token))
-  expect(res.status).toBe(200)
-  expect(await res.json()).toEqual({
-    kids: { versao: 4, postos: [...JOURNEY_LEVEL_SLUGS] },
-    adulto: { versao: 2, configurada: true, etapas: [{ id: 'aprendiz', titulo: 'Aprendiz' }] },
-  })
-})
-
-test('Kids sem política publicada responde versão 0; outra falha não vira "não publicada"', async () => {
-  const naoPublicada = criar({
-    staffPreview: async () => {
-      throw new KidsJourneyUnavailableError()
-    },
-    policy: async () => ({ version: 0, policy: { stages: [] } }),
-  })
-  expect(await (await naoPublicada.app.handle(get(token))).json()).toEqual({
-    kids: { versao: 0, postos: [] },
-    adulto: { versao: 0, configurada: false, etapas: [] },
-  })
-  const bancoFora = criar({
-    staffPreview: async () => {
-      throw new Error('conexão recusada')
-    },
-  })
-  expect((await bancoFora.app.handle(get(token))).status).toBe(500)
+  const res = await app.handle(
+    new Request('http://local/members/internal/arquipelago/jornada', {
+      headers: { 'x-arquipelago-token': token },
+    }),
+  )
+  expect(res.status).toBe(404)
 })
 
 const userId = '7a1f3c4e-2b8d-4c6a-9e1f-0d2c3b4a5e6f'
@@ -114,25 +67,13 @@ const ler = (caminho: string, chave = token) =>
     headers: { 'x-arquipelago-token': chave },
   })
 
-test('jogador valida a pergunta, devolve posto e blocos e traduz a jornada indisponível', async () => {
+test('jogador valida a pergunta e devolve a régua e os blocos', async () => {
   const jogador = mock(async () => ({ posicao: 2, total: 8, blocos: ['move_right'] }))
   const { app } = criar({ leituras: { jogador, curriculoDeBlocos: mock() } })
   expect((await app.handle(ler('/jogador?userId=x&accountId=y&audience=kids'))).status).toBe(400)
   const ok = await app.handle(ler(`/jogador?userId=${userId}&accountId=${accountId}&audience=kids`))
   expect(await ok.json()).toEqual({ posicao: 2, total: 8, blocos: ['move_right'] })
   expect(jogador).toHaveBeenCalledWith({ userId, accountId, audience: 'kids' })
-  const fora = criar({
-    leituras: {
-      jogador: async () => {
-        throw new KidsJourneyUnavailableError()
-      },
-      curriculoDeBlocos: mock(),
-    },
-  })
-  expect(
-    (await fora.app.handle(ler(`/jogador?userId=${userId}&accountId=${accountId}&audience=kids`)))
-      .status,
-  ).toBe(424)
   expect((await app.handle(ler('/jogador', tokenDasMoedas))).status).toBe(401)
 })
 

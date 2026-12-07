@@ -1,6 +1,5 @@
 import type { LearnerStorageIdentity } from '@sistemazero/core/learning-identity'
 import { and, count, eq, inArray, sql } from 'drizzle-orm'
-import { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'
 import { localDateSaoPaulo } from '../../../domain/gamification/gamification'
 import {
   monthBoundsUtc,
@@ -19,7 +18,6 @@ import { DrizzleCourseRepository } from './course.repository'
 import type { Database } from './db'
 import { readGamificationProfile } from './gamification-profile-read'
 import { withGuardianLearningRead } from './guardian-learning-read'
-import { readKidsJourneySnapshot } from './kids-journey.repository'
 import { readSkillFactsReport, readWeeklyTopicsReport } from './learning-report-facts'
 import { readLearningReportSubjects } from './learning-report-subjects'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
@@ -72,11 +70,6 @@ export async function readLearnerDashboardFacts(
     { from: monthFrom } = monthBoundsUtc(monthlyPeriodKey(today))
   const since = weekFrom < monthFrom ? weekFrom : monthFrom
   const qualified = await readLearningReportSubjects(tx, identity, beforeSql)
-  const states = await new KidsJourneyQueryService({
-    readSnapshot: (owners) => readKidsJourneySnapshot(tx, owners, beforeSql),
-  }).getManyStates([owner])
-  const journey = states.get(owner.userId)
-  if (!journey) throw new LearningConflictError()
   const catalogue = new DrizzleCourseRepository(tx)
   await beforeSql()
   const courses = await catalogue.listPublishedCourses('kids')
@@ -173,7 +166,6 @@ export async function readLearnerDashboardFacts(
   }
   return {
     profileId: owner.userId,
-    journey,
     gamification,
     badgesCount: nonnegativeCount(row.badgesCount),
     coursesInProgress,

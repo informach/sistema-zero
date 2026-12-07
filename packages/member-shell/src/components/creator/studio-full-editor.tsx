@@ -46,6 +46,7 @@ export function StudioFullEditor({
   tier,
   showExamples,
   multiplayerLab,
+  recordedSpeechAllowed = false,
   professional,
   taskSession,
   pintaLibrary,
@@ -66,6 +67,8 @@ export function StudioFullEditor({
   tier: StudioTier
   showExamples: boolean
   multiplayerLab?: boolean
+  /** O gravador das falas da Cena Viva (a chave dos pais, decidida no servidor do host). */
+  recordedSpeechAllowed?: boolean
   professional: boolean
   taskSession: StudioTaskSession | undefined
   pintaLibrary: StudioPintaLibraryAdapter | undefined
@@ -308,6 +311,7 @@ export function StudioFullEditor({
             teamLibrary={teamLibrary}
             showExamples={showExamples}
             multiplayerLab={multiplayerLab}
+            recordedSpeechAllowed={recordedSpeechAllowed}
             taskSession={taskSession}
           />
         )}

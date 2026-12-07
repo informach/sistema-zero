@@ -2,17 +2,18 @@ import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
 import { SaveCourseButton } from '../src/components/familia/learn/save-course-button'
-import { courseKicker, PARENTS_COURSE_KICKER, summarizeTrack } from '../src/lib/course-levels'
+import { courseKicker, PARENTS_COURSE_KICKER } from '../src/lib/course-levels'
 import {
+  bandTrackCards,
   continueWatching,
-  editorialShelves,
   type LearnCourse,
   learnCoursesOf,
+  nextTrackCourse,
   parentShelf,
   readLearnTab,
   savedShelf,
   shelfCourseState,
-  trackCourses,
+  trackItemsNoun,
   withParentCourses,
 } from '../src/lib/learn-shelves'
 
@@ -41,54 +42,87 @@ const progress = (completedLessons: number, totalLessons = 4) => ({
   percent: Math.round((completedLessons / totalLessons) * 100),
 })
 
-function track(id: string, courseIds: string[], featured = false) {
-  return {
+describe('as trilhas do adulto (trilhas por faixa, U2)', () => {
+  const trilha = (id: string, total: number, done = 0) => ({
     id,
     name: `Trilha ${id}`,
     objective: 'Um passo possível na rotina da família.',
-    featured,
-    courses: courseIds.map((courseId) => ({
-      courseId,
-      slug: 'qualquer',
-      title: 'Título da trilha',
-      subtitle: null,
-      coverImageUrl: null,
-    })),
-  }
-}
-
-describe('as trilhas editoriais', () => {
-  test('cada curso é o MESMO do catálogo, na ordem sugerida pela autoria', () => {
-    const a = course()
-    const b = course({ progress: progress(2) })
-    const [shelf] = editorialShelves([track('t1', [b.courseId, a.courseId])], [a, b])
-    expect(shelf?.courses).toEqual([b, a])
-    expect(shelf?.name).toBe('Trilha t1')
+    areaSlug: 'criacao-de-jogos',
+    ageBand: 'realizador' as const,
+    goals: [],
+    items: [],
+    done,
+    total,
   })
-
-  test('curso que o catálogo não mostra fica de fora; trilha sem curso não vira prateleira', () => {
-    const a = course()
-    const missing = '00000000-0000-4000-8000-999999999999'
-    const shelves = editorialShelves(
-      [track('t1', [missing, a.courseId]), track('t2', [missing])],
-      [a],
-    )
-    expect(shelves.map((shelf) => shelf.id)).toEqual(['t1'])
-    expect(shelves[0]?.courses).toEqual([a])
+  test('as da faixa Realizador e as livres, uma vez cada, sem a trilha vazia', () => {
+    const cards = bandTrackCards({
+      band: { band: 'realizador', source: 'adult', classEndsOn: null, stale: false },
+      official: [trilha('t1', 14, 2), trilha('t2', 0)],
+      free: [trilha('t3', 5), trilha('t1', 14, 2)],
+      allAges: [],
+      review: [],
+      challenges: null,
+    })
+    expect(cards.map((card) => [card.id, card.done, card.total])).toEqual([
+      ['t1', 2, 14],
+      ['t3', 0, 5],
+    ])
   })
+  test('sem a leitura, nenhum cartão', () => {
+    expect(bandTrackCards(null)).toEqual([])
+  })
+  test('os itens da trilha pelo que ela tem: cursos, atividades ou itens', () => {
+    expect(trackItemsNoun(['course', 'course'], 2)).toBe('cursos')
+    expect(trackItemsNoun(['activity'], 1)).toBe('atividade')
+    expect(trackItemsNoun(['course', 'activity'], 3)).toBe('itens')
+    expect(trackItemsNoun([], 0)).toBe('cursos')
+  })
+})
 
-  test('destacadas primeiro, sem mudar a ordem entre as demais', () => {
-    const a = course()
-    const shelves = editorialShelves(
-      [
-        track('t1', [a.courseId]),
-        track('t2', [a.courseId], true),
-        track('t3', [a.courseId]),
-        track('t4', [a.courseId], true),
-      ],
-      [a],
+describe('o próximo curso do Início (lote FC1)', () => {
+  const mine = (courseSlug: string, completedLessons: number, totalLessons = 4) => ({
+    courseSlug,
+    continueLessonId: null,
+    progress: { completedLessons, totalLessons },
+  })
+  const view = (
+    official: { slug: string; done: boolean; kind?: 'course' | 'activity' }[],
+    free: { slug: string; done: boolean }[] = [],
+  ) =>
+    ({
+      band: { band: 'realizador', source: 'adult', classEndsOn: null, stale: false },
+      official: [{ id: 'o', items: official.map((item) => ({ kind: 'course', ...item })) }],
+      free: [{ id: 'l', items: free.map((item) => ({ kind: 'course', ...item })) }],
+      allAges: [],
+      review: [],
+      challenges: null,
+    }) as unknown as Parameters<typeof nextTrackCourse>[0]
+  test('segue a ordem das trilhas: o primeiro curso não feito que a pessoa tem', () => {
+    const courses = [mine('andamento', 2), mine('b', 0), mine('livre', 0)]
+    expect(
+      nextTrackCourse(
+        view([
+          { slug: 'a', done: true },
+          { slug: 'atividade', done: false, kind: 'activity' },
+          { slug: 'sem-acesso', done: false },
+          { slug: 'b', done: false },
+        ]),
+        courses,
+      )?.courseSlug,
+    ).toBe('b')
+    expect(
+      nextTrackCourse(view([{ slug: 'b', done: true }], [{ slug: 'livre', done: false }]), courses)
+        ?.courseSlug,
+    ).toBe('livre')
+  })
+  test('sem trilha, o continuar de sempre; concluído e vazio não são alvo', () => {
+    const courses = [mine('feito', 4), mine('vazio', 0, 0), mine('novo', 0), mine('andamento', 1)]
+    expect(nextTrackCourse(null, courses)?.courseSlug).toBe('andamento')
+    expect(nextTrackCourse(view([{ slug: 'feito', done: false }]), courses)?.courseSlug).toBe(
+      'andamento',
     )
-    expect(shelves.map((shelf) => shelf.id)).toEqual(['t2', 't4', 't1', 't3'])
+    expect(nextTrackCourse(null, [mine('feito', 4), mine('novo', 0)])?.courseSlug).toBe('novo')
+    expect(nextTrackCourse(null, [mine('feito', 4), mine('vazio', 0, 0)])).toBeNull()
   })
 })
 
@@ -97,10 +131,11 @@ describe('as prateleiras', () => {
     expect(readLearnTab(null)).toBe('todas')
     expect(readLearnTab('qualquer')).toBe('todas')
     expect(readLearnTab('minha-lista')).toBe('minha-lista')
-    expect(readLearnTab('trilha-3d')).toBe('trilha-3d')
+    // As abas 2D e 3D eram a escada da Jornada, que saiu.
+    expect(readLearnTab('trilha-3d')).toBe('todas')
   })
 
-  test('Continue assistindo: só o começado, não concluído, com acesso e sem a trava da Jornada', () => {
+  test('Continue assistindo: só o começado, não concluído e com acesso', () => {
     const started = course({ progress: progress(1) })
     const list = [
       course(),
@@ -111,10 +146,6 @@ describe('as prateleiras', () => {
         milestones: { completed: true } as LearnCourse['milestones'],
       }),
       course({ progress: progress(2), hasAccess: false }),
-      course({
-        progress: progress(2),
-        careerLock: { locked: true } as LearnCourse['careerLock'],
-      }),
     ]
     expect(continueWatching(list)).toEqual([started])
   })
@@ -142,11 +173,8 @@ describe('as prateleiras', () => {
     expect(firstLesson.progress?.completedLessons).toBe(0)
   })
 
-  test('estado do cartão: cadeado, trava da Jornada, concluído, em andamento, começar', () => {
+  test('estado do cartão: cadeado, concluído, em andamento, começar', () => {
     expect(shelfCourseState(course({ hasAccess: false }))).toBe('locked')
-    expect(
-      shelfCourseState(course({ careerLock: { locked: true } as LearnCourse['careerLock'] })),
-    ).toBe('journey-locked')
     expect(shelfCourseState(course({ progress: progress(4) }))).toBe('done')
     expect(shelfCourseState(course({ progress: progress(1) }))).toBe('progress')
     expect(shelfCourseState(course())).toBe('start')
@@ -202,13 +230,10 @@ describe('os cursos para pais no Aprender (#32)', () => {
     expect(all.map((item) => item.courseId)).toEqual([adulto.courseId, pais.courseId])
   })
 
-  test('ficam fora das trilhas 2D/3D e formam a prateleira Para pais', () => {
+  test('formam a prateleira Para pais', () => {
     const adulto = course({ track: '2d' })
     const pais = { ...course(), forParents: true }
-    const all = [adulto, pais]
-    expect(parentShelf(all)).toEqual([pais])
-    expect(trackCourses(all)).toEqual([adulto])
-    expect(summarizeTrack(trackCourses(all), '2d').courses).toEqual([adulto])
+    expect(parentShelf([adulto, pais])).toEqual([pais])
   })
 
   test('o rótulo do cartão é "Curso para pais"', () => {

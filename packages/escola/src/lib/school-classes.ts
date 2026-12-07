@@ -1,25 +1,28 @@
+import { type BandNames, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import {
-  INSTITUTION_GRADE_LABELS,
-  type InstitutionGrade,
   type InstitutionPersonView,
-  isHighSchoolGrade,
+  type SchoolClassAgeBand,
   type SchoolClassView,
+  schoolClassChoosesZappy,
   schoolClassZappyRule,
 } from '@sistemazero/core/institutions'
 
 /**
- * As regras da tela das turmas (G7). Puro: a dica do Zappy de cada ano escolar, quem pode dar aula
- * e as contas do cabeçalho.
+ * As regras da tela das turmas (G7). Puro: a dica do Zappy de cada faixa, quem pode dar aula e as
+ * contas do cabeçalho.
  */
 
-/** A dica do Zappy no formulário da turma (a regra vale em qualquer aparelho, também em casa). */
-export function zappyTip(grade: InstitutionGrade): string {
-  const label = INSTITUTION_GRADE_LABELS[grade]
-  if (isHighSchoolGrade(grade))
-    return 'No ensino médio, a escola escolhe a regra da conversa com o Zappy de cada turma. A regra vale em qualquer aparelho, também em casa.'
-  if (schoolClassZappyRule(grade, null) === 'desligado')
-    return `No ${label}, a conversa com o Zappy fica desligada, em qualquer aparelho, também em casa.`
-  return `No ${label}, a conversa com o Zappy fica desligada e só funciona quando o professor liga durante a aula. A regra vale em qualquer aparelho, também em casa.`
+/**
+ * A dica do Zappy no formulário da turma, pela faixa da turma (decisão de 07/12/2026, pelo Guia de
+ * Perfis Pedagógicos). A regra vale em qualquer aparelho, também em casa.
+ */
+export function zappyTip(band: SchoolClassAgeBand, names: BandNames = DEFAULT_BAND_NAMES): string {
+  const label = names.label(band)
+  if (schoolClassChoosesZappy(band))
+    return `Na faixa ${label}, a escola escolhe a regra da conversa com o Zappy de cada turma. A regra vale em qualquer aparelho, também em casa.`
+  if (schoolClassZappyRule(band, null) === 'desligado')
+    return `Na faixa ${label}, a conversa com o Zappy fica desligada, em qualquer aparelho, também em casa.`
+  return `Na faixa ${label}, a conversa com o Zappy fica desligada e só funciona quando o professor liga durante a aula. A regra vale em qualquer aparelho, também em casa.`
 }
 
 export interface TeacherOption {

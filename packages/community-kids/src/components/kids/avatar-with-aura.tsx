@@ -1,23 +1,21 @@
 import type { CSSProperties } from 'react'
 import { KidsAvatar } from '@/components/kids/kids-avatar'
 import { cn } from '@/lib/cn'
-import { LEVEL_ORDER } from '@/lib/level-info'
-import type { StudentLevelSlug } from '@/lib/types'
+import { knownTier, tierInfo } from '@/lib/league-info'
 
 /**
- * Avatar da criança nas listas, cabeçalhos e cartões, com a AURA na cor do nível da jornada.
+ * Avatar da criança nas listas, cabeçalhos e cartões, com a AURA na cor da divisão da liga.
  *
- * O anel saiu em 10/09/2026 (as telas-modelo de 11/09 não tinham) e VOLTOU em 19/10/2026, a pedido
- * dela, junto com o anel da etapa na comunidade adulta: a cor diz de longe em que etapa a criança
- * está. No perfil, no menu e no cartão da jornada o nível também vem escrito (`LevelBadge`); nas
- * listas (liga, Clube, Mural) a aura é o enfeite de reconhecer de longe. O anel é uma SOMBRA no próprio círculo (`.kids-aura` no `globals.css`): acompanha a
- * forma que o `className` der (círculo ou o quadrado arredondado do perfil) e não muda o tamanho de
- * nada. Folga clara entre a foto e o anel; a espessura cresce com o tamanho.
+ * Trilhas por faixa (G1 e U1): a cor em volta do avatar diz a divisão da liga da semana (Bronze a
+ * Diamante), no lugar do posto da Jornada, que saiu. O anel é uma SOMBRA no próprio círculo
+ * (`.kids-aura` no `creator-theme.css`): acompanha a forma que o `className` der (círculo ou o
+ * quadrado arredondado do perfil) e não muda o tamanho de nada. Sem divisão (fora da liga, ou a
+ * leitura que não a traz), sem anel.
  */
 export function AvatarWithAura({
   photoUrl,
   name,
-  levelSlug,
+  division,
   size = 'md',
   className,
   label,
@@ -25,13 +23,13 @@ export function AvatarWithAura({
   photoUrl?: string | null
   /** Nome de quem é o avatar: a inicial aparece enquanto não há foto. */
   name?: string | null
-  /** Nível da jornada (`--level-<slug>`); sem ele (ou desconhecido), sem anel. */
-  levelSlug?: string | null
+  /** A divisão da liga (`bronze` … `diamante`); sem ela (ou desconhecida), sem anel. */
+  division?: string | null
   size?: 'sm' | 'md' | 'lg' | 'xl'
   className?: string
   label?: string
 }) {
-  const aura = levelSlug && LEVEL_ORDER.includes(levelSlug as StudentLevelSlug) ? levelSlug : null
+  const aura = knownTier(division) ? tierInfo(division).color : null
   return (
     <KidsAvatar
       photoUrl={photoUrl}
@@ -39,7 +37,7 @@ export function AvatarWithAura({
       size={size}
       label={label}
       className={cn(aura && `kids-aura kids-aura-${size}`, className)}
-      style={aura ? ({ '--kids-aura-cor': `var(--level-${aura})` } as CSSProperties) : undefined}
+      style={aura ? ({ '--kids-aura-cor': aura } as CSSProperties) : undefined}
     />
   )
 }

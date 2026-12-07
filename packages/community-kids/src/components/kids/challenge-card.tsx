@@ -16,7 +16,7 @@ export function ChallengeCard({ data }: { data: ChallengeMeView }) {
   const { challenge, entered } = data
   return (
     <section
-      aria-label="Desafio do mês"
+      aria-label="Tema do mês"
       className="kids-carta flex flex-col gap-4 p-5 md:flex-row md:items-start md:gap-6 md:px-7 md:py-6"
     >
       <span
@@ -27,7 +27,7 @@ export function ChallengeCard({ data }: { data: ChallengeMeView }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5 font-extrabold text-muted-foreground text-xs uppercase tracking-[0.12em]">
-          <Trophy className="size-3.5" aria-hidden /> Desafio do mês
+          <Trophy className="size-3.5" aria-hidden /> Tema do mês
         </p>
         <p className="sz-display mt-1.5 text-xl md:text-[1.625rem]">{challenge.title}</p>
         <p className="mt-1.5 font-medium text-[0.9375rem] text-muted-foreground">
@@ -48,12 +48,12 @@ export function ChallengeCard({ data }: { data: ChallengeMeView }) {
             prefetch={false}
             className="sz-btn-gradient sz-btn-contorno px-5"
           >
-            Ver os jogos do desafio
+            Ver os jogos do tema
           </Link>
         </div>
         {!entered ? (
           <p className="mt-2.5 font-medium text-muted-foreground text-xs">
-            Crie o jogo no Estúdio, aperte Compartilhar e marque "Participar do Desafio do mês".
+            Crie o jogo no Estúdio, aperte Compartilhar e marque "Participar do Tema do mês".
           </p>
         ) : null}
       </div>

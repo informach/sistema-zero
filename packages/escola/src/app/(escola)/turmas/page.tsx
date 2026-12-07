@@ -8,6 +8,7 @@ import {
   progressSummary,
   teacherAttention,
 } from '@/lib/teaching'
+import { readBandCatalog } from '@/server/band-catalog'
 import { readOpenLessons } from '@/server/course-reads'
 import { readSchoolUnit, requireEscolaSection } from '@/server/escola'
 import {
@@ -29,7 +30,7 @@ export const metadata = { title: 'Turmas' }
 /**
  * G7 Turmas para a gestão e a coordenação. O professor vê "Minhas turmas" (P1, A3): as turmas dele
  * (`class_teachers`), a atividade aberta de cada uma com o andamento, o que pede a atenção, a aula
- * da Jornada que vale fazer antes e a formação. "Pede sua atenção" vem contado no serviço das escolas
+ * de curso que vale fazer antes e a formação. "Pede sua atenção" vem contado no serviço das escolas
  * (revisão da A3): todas as abertas das turmas da pessoa e as encerradas com recado sem ler. C4: e os
  * jogos esperando o mural das turmas dela ("Olhar" leva à aba "Mural da turma").
  */
@@ -56,7 +57,7 @@ export default async function TurmasPage() {
           }),
         )
       : null
-    // A aula da Jornada em andamento que a pessoa ainda não fez na Jornada do professor.
+    // A aula de curso em andamento que a pessoa ainda não fez com a própria conta.
     const lessonIds = (items ?? []).flatMap((item) =>
       item.activity?.content.kind === 'jornada_aula' ? [item.activity.content.id] : [],
     )
@@ -95,7 +96,11 @@ export default async function TurmasPage() {
       />
     )
   }
-  const [years, people] = await Promise.all([readYears(id), readPeople(id)])
+  const [years, people, bandCatalog] = await Promise.all([
+    readYears(id),
+    readPeople(id),
+    readBandCatalog(),
+  ])
   const year = years.ok ? currentYear(years.data.years) : null
   const classes = year ? await readClasses(id, year.id) : null
   return (
@@ -106,6 +111,7 @@ export default async function TurmasPage() {
         yearsRead: years.ok,
         classes: classes?.ok ? classes.data.classes : year ? null : [],
         teachers: people.ok ? teacherOptions(people.data.people) : null,
+        bandCatalog,
       }}
     />
   )

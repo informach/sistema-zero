@@ -6,7 +6,6 @@ import type {
 import { AdultJourneyPolicySchema, EMPTY_ADULT_JOURNEY_POLICY } from '@sistemazero/core/journey'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { KidsJourneyCatalogBusyError } from '../../../domain/kids-journey/kids-journey.errors'
-import type { AdultJourneyRepository } from '../../../domain/ports/adult-journey-repository.port'
 import { canonicalJson } from '../../../domain/shared/stable-json'
 import {
   captureAdultJourneyBeforeChange,
@@ -52,12 +51,13 @@ export type AdultCurriculumSync =
   | { state: 'no_policy' }
 
 /**
- * Jornada única (J3): leva o currículo traduzido da fonte única à política adulta, dentro da
- * transação da publicação da Jornada. Os passos de `savePolicy` (travas das fontes da captura,
- * linha da política, captura do que o adulto já conquistou, troca da versão), com uma diferença:
- * a cerca da publicação nunca espera segurando travas, então tudo aqui é sem espera e a falta de
- * trava vira "catálogo ocupado". Sem política adulta, não cria uma: as regras vêm do seed e o
- * currículo chega na publicação seguinte. As regras do adulto não mudam; só o currículo.
+ * Jornada única (J5c): troca o currículo da política adulta (a conversão do histórico das cópias
+ * `-adulto` e a reversão dela). Sem espera: a falta de trava vira "catálogo ocupado". Sem política
+ * adulta, não cria uma. As regras do adulto não mudam; só o currículo.
+ *
+ * Lote FK (07/12/2026): sem a captura do que o adulto tinha conquistado. As ferramentas do adulto
+ * são a faixa Realizador ∪ o que já está em `adult_journey_grants` (lote FA), e nada mais grava ali;
+ * a publicação da Jornada Kids (que também chamava esta troca) saiu.
  */
 export async function syncAdultJourneyCurriculum(
   tx: Transaction,
@@ -74,7 +74,6 @@ export async function syncAdultJourneyCurriculum(
       ? policy.curriculum === undefined
       : policy.curriculum !== undefined &&
         canonicalJson(policy.curriculum) === canonicalJson(curriculum)
-  // Sem mudança, nada de travar as fontes da captura.
   const [seen] = await tx
     .select()
     .from(adultJourneyPolicy)
@@ -84,7 +83,6 @@ export async function syncAdultJourneyCurriculum(
     return { state: 'unchanged', version: seen.version }
   let source: typeof seen | undefined
   try {
-    await lockAdultJourneyCaptureSources(tx, { nowait: true })
     ;[source] = await tx
       .select()
       .from(adultJourneyPolicy)
@@ -97,7 +95,6 @@ export async function syncAdultJourneyCurriculum(
   if (!source) return { state: 'no_policy' }
   const current = AdultJourneyPolicySchema.parse(source.policy)
   if (same(current)) return { state: 'unchanged', version: source.version }
-  await captureAdultJourneyBeforeChange(tx, { version: source.version, policy: current }, now)
   const { curriculum: _previous, ...rules } = current
   const policy = AdultJourneyPolicySchema.parse(
     curriculum === null ? rules : { ...rules, curriculum },
@@ -111,7 +108,7 @@ export async function syncAdultJourneyCurriculum(
   return { state: 'changed', version: row.version }
 }
 
-export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
+export class DrizzleAdultJourneyRepository {
   constructor(
     private readonly db: Database,
     private readonly beforeSql: () => Promise<void> = async () => {},

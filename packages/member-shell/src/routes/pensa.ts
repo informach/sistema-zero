@@ -156,7 +156,7 @@ export function createPensaRoutes({
     )
       return error(
         403,
-        'O Pensa será liberado após a formação avançada.',
+        'O Pensa não está liberado para a faixa Realizador agora.',
         'ADULT_CAPABILITY_REQUIRED',
       )
     const { path = [] } = await route.params
@@ -230,11 +230,15 @@ export function createPensaRoutes({
         if (audience === 'kids') {
           const capability = await readKidsCapabilities(members, ['pensa', 'ai'])
           if (capability === 'unavailable')
-            return error(503, 'Não consegui conferir sua jornada agora.', 'JOURNEY_UNAVAILABLE')
+            return error(
+              503,
+              'Não consegui conferir suas ferramentas agora.',
+              'JOURNEY_UNAVAILABLE',
+            )
           if (capability !== 'allowed')
             return error(
               403,
-              'O Pensa ainda não está liberado na sua jornada.',
+              'O Pensa ainda não está liberado na sua faixa.',
               'JOURNEY_CAPABILITY_REQUIRED',
             )
         }
@@ -376,11 +380,15 @@ export function createPensaRoutes({
         if (audience === 'kids') {
           const capability = await readKidsCapabilities(members, ['pensa', 'ai'])
           if (capability === 'unavailable')
-            return error(503, 'Não consegui conferir sua jornada agora.', 'JOURNEY_UNAVAILABLE')
+            return error(
+              503,
+              'Não consegui conferir suas ferramentas agora.',
+              'JOURNEY_UNAVAILABLE',
+            )
           if (capability !== 'allowed')
             return error(
               403,
-              'O Pensa ainda não está liberado na sua jornada.',
+              'O Pensa ainda não está liberado na sua faixa.',
               'JOURNEY_CAPABILITY_REQUIRED',
             )
         }

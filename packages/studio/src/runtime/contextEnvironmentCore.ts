@@ -68,10 +68,9 @@ export async function createContextualRuntimeEnvironmentCore(
   const initialSubject = studioRuntimeSubject(options.project)
   const scope = { userId: options.scope.userId, context: { ...options.scope.context } }
   const publicPlay = scope.context.kind === 'public'
-  const immutableReview = scope.context.kind === 'mastery-review'
   // D2 (Sistema Zero Escola): the school wall plays the approved version, identified by the viewer.
   const wallPlay = scope.context.kind === 'school-wall'
-  const executionOnly = publicPlay || immutableReview || wallPlay
+  const executionOnly = publicPlay || wallPlay
   if (publicPlay !== (scope.userId === null)) throw new Error('Identidade do contexto inválida.')
   const authority = new AbortController()
   const scopeSignal = AbortSignal.any([options.signal, authority.signal])
@@ -109,13 +108,11 @@ export async function createContextualRuntimeEnvironmentCore(
     const joined = AbortSignal.any([scopeSignal, signal])
     joined.throwIfAborted()
     const subject = studioRuntimeSubject(project)
-    if (executionOnly && operation !== 'execute' && !(immutableReview && operation === 'analyze'))
+    if (executionOnly && operation !== 'execute')
       throw new Error(
         publicPlay
           ? 'Esta página permite somente jogar a revisão publicada.'
-          : wallPlay
-            ? 'O mural da escola permite somente jogar a versão aprovada.'
-            : 'Este contexto permite somente executar ou inspecionar a versão preservada.',
+          : 'O mural da escola permite somente jogar a versão aprovada.',
       )
     if (project.id !== initialSubject.id || studioProjectContinuityIssue(subject, initialSubject))
       throw new Error('O projeto mudou de ambiente. Reabra o Estúdio para continuar.')
@@ -238,7 +235,6 @@ export async function createContextualRuntimeEnvironmentCore(
     (() => {
       if (
         scope.context.kind === 'public' ||
-        scope.context.kind === 'mastery-review' ||
         scope.context.kind === 'live' ||
         scope.context.kind === 'arquipelago' ||
         scope.context.kind === 'school-wall'
@@ -369,12 +365,7 @@ export async function createContextualRuntimeEnvironmentCore(
     async resolvePythonAnalysis(project, signal) {
       if (publicPlay || wallPlay)
         throw new Error('A análise do código não está disponível neste contexto.')
-      // The review parser receives only the retained source and materials. A subject hash
-      // identifies the environment, not its source; use the full snapshot for this context.
-      const revision = immutableReview
-        ? (await (await import('./python/snapshot')).preparePythonExecutionSnapshot(project))
-            .revision
-        : await sha256Hex(canonicalJson(studioRuntimeSubject(project)))
+      const revision = await sha256Hex(canonicalJson(studioRuntimeSubject(project)))
       const current = base
       if (
         !scopeSignal.aborted &&
@@ -383,9 +374,7 @@ export async function createContextualRuntimeEnvironmentCore(
         current &&
         current.deadline > clock() &&
         current.decision.operation === 'analyze' &&
-        (immutableReview
-          ? current.decision.revision === revision
-          : current.decision.subjectSha256 === revision) &&
+        current.decision.subjectSha256 === revision &&
         current.decision.projectId === project.id
       )
         return analysisFrame(current.decision.frame)

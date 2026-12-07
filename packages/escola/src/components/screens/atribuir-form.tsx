@@ -13,7 +13,7 @@ import { EscolaIcon } from '../escola-icon'
 /**
  * P5 Atribuir atividade: para quem (a turma toda ou alguns alunos), a instrução, o prazo e "pode
  * continuar em casa"; "Salvar rascunho" ou "Atribuir". Cria a atividade da escola (E4) presa à
- * revisão publicada da aula da Jornada ou à revisão da atividade da biblioteca. O mesmo pedido
+ * revisão publicada da aula do curso ou à revisão da atividade da biblioteca. O mesmo pedido
  * (`requestId`) devolve a mesma atividade: o clique repetido não cria duas. Revisão da A3: o id é de
  * cada pedido, não do formulário; trocar a turma, o público, o conteúdo ou o botão (rascunho ou
  * atribuir) faz um pedido novo.
@@ -21,19 +21,19 @@ import { EscolaIcon } from '../escola-icon'
 export interface AssignContent {
   kind: 'jornada_aula' | 'biblioteca_atividade'
   id: string
-  /** "Biblioteca Escolar · Grupos que multiplicam" ou "Jornada · A Chave do Farol · aula 3". */
+  /** "Biblioteca Escolar · Grupos que multiplicam" ou "Curso · A Chave do Farol · aula 3". */
   label: string
   title: string
   /** "Matemática · 40 min · tablet" ou "cerca de 40 min". */
   meta: string
-  /** A aula da Jornada conclui no tablet da escola (`null` na biblioteca). */
+  /** A aula do curso conclui no tablet da escola (`null` na biblioteca). */
   tabletCompletion: boolean | null
   /**
    * C3: a mesma régua para quem entra no tablet com o perfil da família (o Estúdio, o Pinta e o
    * Molda da aula não guardam no tablet para esse perfil). Ausente ou `null` na biblioteca.
    */
   familyProfileTabletCompletion?: boolean | null
-  /** A atividade da biblioteca funciona no tablet (`null` na Jornada). */
+  /** A atividade da biblioteca funciona no tablet (`null` na aula de curso). */
   tablet: boolean | null
 }
 
@@ -51,6 +51,11 @@ export interface AtribuirFormProps {
   students: SchoolClassStudentView[] | null
   /** O endereço desta tela sem a turma (para trocar de turma). */
   baseHref: string
+  /**
+   * Trilhas por faixa (U3): o formulário abre em "alguns alunos" quando vem de um desafio da faixa
+   * (`?para=alunos`); senão, na turma toda.
+   */
+  initialAudience?: 'turma' | 'alunos'
 }
 
 export function AtribuirForm(props: AtribuirFormProps) {
@@ -58,7 +63,7 @@ export function AtribuirForm(props: AtribuirFormProps) {
   // O mesmo id só para repetir o mesmo pedido (a turma, quem recebe, o conteúdo e o botão); o
   // formulário continua montado quando a turma troca no endereço, então o id não pode ser dele.
   const request = useRef<{ key: string; id: string } | null>(null)
-  const [audience, setAudience] = useState<'turma' | 'alunos'>('turma')
+  const [audience, setAudience] = useState<'turma' | 'alunos'>(props.initialAudience ?? 'turma')
   const [picked, setPicked] = useState<string[]>([])
   const [instruction, setInstruction] = useState('')
   const [dueOn, setDueOn] = useState('')
@@ -144,10 +149,10 @@ export function AtribuirForm(props: AtribuirFormProps) {
               <p className="escola-b">{props.content.label}</p>
               <p className="escola-sm escola-sub">{props.content.meta}</p>
             </div>
-            {/* Trocar o conteúdo mantém a turma escolhida (a Jornada e a biblioteca levam `turma`). */}
+            {/* Trocar o conteúdo mantém a turma escolhida (as Trilhas e a biblioteca levam `turma`). */}
             <a
               className="escola-link"
-              href={`${props.content.kind === 'jornada_aula' ? '/jornada' : '/atividades'}?turma=${props.classId}`}
+              href={`${props.content.kind === 'jornada_aula' ? '/trilhas' : '/atividades'}?turma=${props.classId}`}
             >
               Trocar
             </a>

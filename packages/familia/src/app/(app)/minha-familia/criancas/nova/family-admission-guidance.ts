@@ -36,7 +36,7 @@ export function familyAdmissionGuidance(failureCode: string | null) {
       return {
         canChooseSource: false,
         message:
-          'A Jornada ainda precisa de um ajuste da equipe para preparar este acesso. O perfil foi mantido; fale com a equipe pela Ajuda.',
+          'O acesso às trilhas ainda precisa de um ajuste da equipe. O perfil foi mantido; fale com a equipe pela Ajuda.',
       }
     case 'LEARNER_PROFILE_CONFLICT':
     case 'PROFILE_CUSTODY_CHANGED':

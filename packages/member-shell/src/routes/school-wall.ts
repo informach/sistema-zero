@@ -7,6 +7,10 @@ import {
   parseSchoolWallPostView,
 } from '@sistemazero/core/institutions'
 import { LearningStorageIdentitySchema } from '@sistemazero/core/learning-identity'
+import {
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+} from '@sistemazero/core/studio/recorded-voice'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import {
@@ -22,6 +26,7 @@ import {
   readSchoolWallProject,
   SchoolWallFileInvalidError,
   type SchoolWallProject,
+  SchoolWallRecordedVoiceError,
   type SchoolWallStorage,
   SchoolWallUnreleasedExtensionError,
 } from '../server/school-wall-files'
@@ -84,12 +89,20 @@ function upstream(response: GatewayResponse<unknown>) {
   return error(response.status, code)
 }
 
-function fileFailure(req: Request, cause: unknown) {
+function fileFailure(req: Request, cause: unknown, who: 'author' | 'viewer' = 'viewer') {
   if (req.signal.aborted) return error(499, 'REQUEST_CANCELLED')
   if (cause instanceof SchoolWallFileInvalidError) return error(409, cause.code)
   // D2: a regra da extensão em construção, com a frase dela (a do core).
   if (cause instanceof SchoolWallUnreleasedExtensionError)
     return error(409, cause.code, cause.message)
+  // Proteção do menor: o jogo com a voz gravada da criança. Quem manda lê "a sua voz"; o colega que
+  // só joga, a frase neutra (as duas do core).
+  if (cause instanceof SchoolWallRecordedVoiceError)
+    return error(
+      409,
+      cause.code,
+      who === 'author' ? STUDIO_RECORDED_VOICE_REFUSAL : STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+    )
   if (cause instanceof SchoolWallRuntimeError)
     return cause.code === SCHOOL_WALL_TIMEOUT_CODE ? timedOut() : error(cause.status, cause.code)
   return error(503, 'SCHOOL_WALL_FILE_UNAVAILABLE')
@@ -316,7 +329,8 @@ export function createSchoolWallRoutes(deps: WallDeps) {
             expected: { profileId: checked.session.profileId, lessonId, blockId },
           })
         } catch (cause) {
-          return fileFailure(req, cause)
+          // Quem manda é a autora do jogo: a recusa da voz fala com ela.
+          return fileFailure(req, cause, 'author')
         }
         const response = await deps.tablet.gatewayFetch('/institutions/school-student/wall/posts', {
           method: 'POST',

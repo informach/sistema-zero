@@ -9,6 +9,43 @@ import { createMembersHttpGateway } from '../../src/infrastructure/gateways/memb
  * Erro de fio aqui derrubaria silenciosamente todo o acesso `course_gated`.
  */
 describe('members-http.gateway', () => {
+  test('lote FA: o estado de criador adulto aceita as ferramentas da faixa Realizador', async () => {
+    const userId = randomUUID()
+    let body: unknown = {
+      audience: 'adult',
+      capabilities: ['studio', 'pinta', 'pinta-complete', 'molda', 'ai', 'pensa', 'pro'],
+      identity: { publicEnabled: true },
+    }
+    const fetchImpl = (async (url: string) => {
+      expect(String(url)).toBe(
+        `http://members:3004/members/internal/adult-creator-state?userId=${userId}`,
+      )
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      })
+    }) as unknown as typeof fetch
+    const gw = createMembersHttpGateway({ baseUrl: 'http://members:3004', fetchImpl })
+    expect(await gw.getAdultCreatorState!(userId)).toEqual({
+      capabilities: ['studio', 'pinta', 'pinta-complete', 'molda', 'ai', 'pensa', 'pro'],
+      publicEnabled: true,
+    })
+    // O objeto da identidade é estrito: o Members manda só a escolha de aparecer.
+    body = {
+      audience: 'adult',
+      capabilities: ['studio'],
+      identity: { displayName: 'Ana', publicEnabled: true },
+    }
+    await expect(gw.getAdultCreatorState!(userId)).rejects.toThrow(
+      'Contrato do estado de criador adulto inválido',
+    )
+    // Capacidade fora do vocabulário: o contrato recusa (falha fechada, sem publicar).
+    body = { audience: 'adult', capabilities: ['tudo'], identity: { publicEnabled: true } }
+    await expect(gw.getAdultCreatorState!(userId)).rejects.toThrow(
+      'Contrato do estado de criador adulto inválido',
+    )
+  })
+
   test('mapeia grants→granted e hasMaster', async () => {
     const fetchImpl = (async (url: string, init?: RequestInit) => {
       expect(String(url)).toContain('/members/internal/access-check')

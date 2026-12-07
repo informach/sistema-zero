@@ -1,5 +1,91 @@
 # CLAUDE.md — @sistemazero/core
 
+## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
+
+- `studio/recorded-voice.ts` (função pura, molde de `unreleased-extensions`):
+  `studioProjectHasRecordedVoice(project)` é verdadeiro quando algum som (`kind: 'audio'`) tem a
+  marca do gravador do Estúdio (`capture: 'microphone'`). **Só a marca conta** (revisão de 07/12):
+  o nome `fala-<n>` dava falso positivo num som enviado do computador, e nenhuma tela ligava o
+  gravador antes da marca, então não há gravação sem ela fora do desenvolvimento.
+- Código `STUDIO_RECORDED_VOICE` e três frases: `STUDIO_RECORDED_VOICE_REFUSAL` para quem publica
+  ("Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas
+  antes."), `STUDIO_RECORDED_VOICE_VIEWER_REFUSAL` para quem só vê ("Este jogo não pode ser aberto
+  aqui.": visitante do `/jogar`, remix, colega e professora no mural) e
+  `STUDIO_RECORDED_VOICE_TEAM_REFUSAL` para a equipe (modelo e exemplos da aula, desafios do jogo).
+- Quem recusa: o BFF do member-shell (publicar, reativar versão, jogar/remix), o mural da escola
+  (`SCHOOL_WALL_RECORDED_VOICE`) e o members (conteúdo da equipe). Entrega à professora e galeria
+  da aula não conferem.
+- `parent-controls`: `parentAllowsRecordedVoices(body)` liga o gravador só com
+  `recordedVoices === true` (ao contrário das outras chaves, sem o campo fica desligado).
+- O arquivo novo em `studio/` mudou o `validation-profile.json` do studio-runtime (regenerado com
+  Bun 1.3.11); a imagem do Worker só muda no próximo deploy dele.
+- Testes: `src/studio/recorded-voice.test.ts`, `tests/parent-controls.test.ts`.
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- `journey/state.ts` ficou só com os limiares antigos das ferramentas (`CREATIVE_TOOL_LEVELS`,
+  `CreativeToolId`, `MoldaToolBand`). Saíram `JourneyCourse`, `JourneyCourseMilestones`,
+  `CourseJourneyState`, `courseJourneyState`, `nextJourneyCourse` e `journeyCourseQualified`: o
+  "Continuar" do Kids e do Família segue a ordem das trilhas (cada app tem a sua régua).
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+- `journey/mastery-records.ts` ficou só com o formato da revisão gravada (`MasteryReviewInput`,
+  histórico lido pelo members); saíram os schemas e as vistas do envio, da fila e da revisão.
+- `studio/runtime-authorization.ts` sem o contexto `mastery-review` (schemas e a decisão). O
+  `validation-profile.json` do studio-runtime foi regenerado (Bun 1.3.11); a imagem do Worker só
+  muda no próximo deploy dele.
+- Saíram `journey/kids-tools.ts` (`kidsCreativeToolAvailability`), `ParentJourneyView`,
+  `creativeToolAvailability` e `ToolAvailability` de `journey/state.ts` (fica o `CreativeToolId`).
+
+## Faixas etárias, capacidades, socioemocionais e BNCC (trilhas por faixa, 07/12/2026)
+
+Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
+
+- `age-bands`: `AGE_BANDS` (faisca, explorador, construtor, inventor, arquiteto, visionario,
+  realizador), `AGE_BAND_DEFINITIONS` (idades, nome e cor padrão, anos escolares sugeridos),
+  `ageInFullYears` (29/02 faz aniversário em 01/03 nos anos comuns), `ageBandForBirthDate`,
+  `nextAgeBandChangeOn`, `suggestedAgeBandForGrade`, `effectiveAgeBand` e `rankingVisibleByDefault`.
+  O `today` é SEMPRE `saoPauloDayKey()`, nunca o dia em UTC (entre 21h e 0h o aniversário erraria).
+  **Qual faixa vale** é `effectiveAgeBand`: turma vigente > a maior entre o piso da última turma
+  encerrada e a idade > nada. O Auth guarda a data, o institutions a faixa da turma; o members compõe.
+  `AGE_BAND_DEFAULT_CAPABILITIES` é o valor inicial da política (cada faixa contém a anterior; Pensa e
+  Zappy juntos no Construtor, porque `pensa` depende de `ai`).
+  Contrato S2S do Auth: `ProfileAgeBandsRequestSchema` (1 a 100 uuids, estrito) e
+  `ProfileAgeBandsResponseSchema` `{ today, bands: [{ profileId, band }] }` via `profileAgeBandFact`.
+  ⚠️ Sem o dia da próxima mudança: com a faixa, ele revelaria a data de nascimento.
+  `band-authoring` (T5): áreas (`DEFAULT_LEARNING_AREAS`, slug permanente em `area-slug.ts`, módulo
+  leve que a ficha da atividade usa sem carregar a BNCC), configurações das faixas (o banco guarda só
+  o que mudou; `ageBandSettingsView` junta com `AGE_BAND_DEFINITIONS`, que ganhou `defaultPhrase`) e
+  as marcações do curso (`CourseBandMarkingsSchema`, só códigos do catálogo da BNCC;
+  `effectiveCourseBncc`).
+  A faixa da TURMA mora em `institutions`: `SCHOOL_CLASS_AGE_BANDS` (sem `realizador`),
+  `isSchoolClassAgeBand`, `suggestedSchoolClassAgeBand(grade)` e o contrato S2S
+  `ProfileClassBandsRequestSchema/ResponseSchema` (`school-age-bands.ts`: a turma vigente e o piso).
+  **Proteção do menor (07/12/2026):** `allowedSchoolClassAgeBands(grade)` (a sugerida, qualquer uma
+  abaixo ou a logo acima; nunca duas acima) e `isAllowedSchoolClassAgeBand` são a régua ÚNICA do
+  serviço das escolas (400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`, constante aqui) e do seletor do Escola.
+  Teste: `tests/institution-school-age-bands.test.ts`.
+  **Em casa, a idade decide o Zappy e o ranking (07/12/2026):** `learnerToolsView` recebe `ageBand`
+  e tira o que `AGE_GATED_CAPABILITIES` (`ai`) a faixa da idade não libera, com o que depende dele
+  (`ageBlockedCapabilities`: o `pensa`); sem idade, sem Zappy pela faixa. A política da faixa da
+  idade vale sempre (a criança de 9 anos numa turma Explorador tem o Zappy já na primeira leitura).
+  Em `upcoming`, o que a idade segura só é prometido quando a faixa que vale é a própria faixa da
+  idade (aí a próxima faixa só vem com a idade); com a turma ou o piso acima, nunca. `rankingVisibleByDefault`/`parentRankingShown` recebem a faixa pela
+  IDADE, nunca a efetiva.
+- `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
+  `effectiveCapabilities({ band, retained, legacyJourney })` e `CreatorCapabilitySetSchema`, que
+  recusa conjunto com dependência faltando. `retained` = o que alguma faixa já liberou e o members
+  guardou (nada liberado é retirado); `legacyJourney` = o que a Jornada concedeu. Só o `pinta` da
+  Jornada implica `pinta-complete` (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o da faixa é o essencial. O vocabulário antigo de
+  `journey/kids-policy.ts` segue só enquanto a Jornada não sai do código.
+- `socioemotional`: seis competências em cinco domínios do guia; prática registrada, nunca nota.
+- `bncc`: `catalog.generated.ts` (1.660 habilidades) é GERADO de `docs/referencias/bncc-habilidades.json`
+  por `bun run --cwd packages/core gen:bncc`; o CI roda `--check`. Não edite o gerado. `bnccYears`
+  lê os anos do código (EF15 = 1º ao 5º, EI03 = crianças pequenas, EM13 = Ensino Médio) e
+  `AGE_BAND_BNCC_YEARS` liga cada faixa aos anos de referência do guia.
+
 ## D3 do Sistema Zero Escola (06/12/2026)
 
 - `institutions/school-teaching.ts`: `schoolLessonGalleryWorks(blocks, tool)` (os editores da aula da
@@ -647,9 +733,9 @@ adulta e o Kids programam contra eles).
   teste compara com `JOURNEY_LEVEL_SLUGS`): mudou a Jornada, mude aqui.
 - As vistas (`InstitutionSpaceSummaryView`, `…OverviewView`, `…ChildrenView` nas duas formas,
   `…ChildFileView`, `…ProfessionalsView`, `ChildPlanCardView`, `EnrollmentFollowUpView`) e as
-  guardas das leituras do auth e do members (`parseProfileAgesRequest/Response`,
-  `parseJourneyLevelsRequest/Response`: 1 a 60 uuids; perfil a mais, repetido ou faltando = `null`;
-  posto fora da lista recusa) e `ageOnDay` (29/02 faz aniversário em 1º/03). `InstitutionEnrollmentView`
+  guardas das leituras do auth e do members (`parseProfileAgesRequest/Response` e
+  `parseJourneyLevelsRequest/Response` saíram junto com as rotas no E1a/E1b; a faixa etária agora é
+  `ProfileAgeBandsRequestSchema/ResponseSchema` de `age-bands`) e `ageOnDay` (29/02 faz aniversário em 1º/03). `InstitutionEnrollmentView`
   ganhou `endedBy?` (opcional: o serviço antigo não manda).
 - Evidências (`@sistemazero/core/lesson-sets`): `parseLessonEvidenceRequest` devolve
   `ParsedLessonEvidenceRequest` (era `Required<LessonEvidenceRequest>`), com `timelineSince` e

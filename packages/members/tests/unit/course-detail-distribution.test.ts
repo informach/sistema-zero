@@ -19,7 +19,6 @@ const base = {
   audience: 'adult',
   level: 'iniciante',
   track: '2d',
-  careerSlot: null,
   metadata: null,
 } as unknown as Course
 

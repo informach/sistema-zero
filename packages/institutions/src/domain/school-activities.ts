@@ -13,6 +13,7 @@ import {
   type SchoolActivityStudentView,
   type SchoolActivityView,
   type SchoolAttemptsRequest,
+  type SchoolClassAgeBand,
   type SchoolClassSessionView,
   type SchoolContentRef,
   type SchoolEnrollmentStatus,
@@ -32,6 +33,7 @@ import type {
   SchoolRowLock,
   SchoolSpaceRepository,
   SchoolStaffPerson,
+  SchoolYearRecord,
 } from './school'
 
 // Sistema Zero Escola, lote E4 (04/12/2026): a atividade da turma (a linha de `assignments` com
@@ -70,14 +72,14 @@ export const SCHOOL_ACTIVITY_MESSAGES = {
   classClosed: 'Esta turma já foi encerrada.',
   notYourClass: 'Esta turma não é sua. Peça à coordenação para pôr você como professor dela.',
   activity: 'Não encontramos esta atividade nesta escola.',
-  content: 'Escolha uma aula da Jornada ou uma atividade da Biblioteca Escolar.',
+  content: 'Escolha uma aula de um curso das trilhas ou uma atividade da Biblioteca Escolar.',
   contentNotFound: 'Não encontramos esta aula ou atividade.',
   contentOffline: 'Esta aula ou atividade não está no ar agora.',
   notJourney:
-    'Esta aula não é da Jornada das crianças. Escolha uma aula do curso gravado das crianças.',
+    'Esta aula não é de um curso das trilhas das crianças. Escolha uma aula de um curso gravado das crianças.',
   notLibrary: 'Esta atividade não é da Biblioteca Escolar.',
   libraryNotContracted:
-    'A escola não contratou a Biblioteca Escolar para esta turma. Turma sem biblioteca atribui só as aulas da Jornada.',
+    'A escola não contratou a Biblioteca Escolar para esta turma. Turma sem biblioteca atribui só as aulas dos cursos.',
   instruction: 'Escreva o que a turma deve fazer em até 2.000 caracteres.',
   due: 'O prazo precisa ser um dia entre hoje e daqui a um ano.',
   duePassed: 'O prazo já passou. Escolha outro dia.',
@@ -338,6 +340,8 @@ export type MessageReader = 'professor' | 'aluno'
 export interface SchoolActivitiesTx {
   institution(): Promise<SchoolInstitution | null>
   findClass(classId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord | null>
+  /** Trilhas por faixa (G1b): o ano letivo da turma (o ranking só vale no ano em curso). */
+  findYear(yearId: string): Promise<SchoolYearRecord | null>
   contractInForce(): Promise<ContractRecord | null>
   staffPeople(userIds: readonly string[]): Promise<SchoolStaffPerson[]>
   /** As turmas em que a pessoa dá aula (todas as situações). */
@@ -469,6 +473,8 @@ export interface FamilySchoolRecord {
 export interface ClassSessionStatusRecord {
   classId: string
   grade: InstitutionGrade
+  /** A faixa da turma: decide a regra do Zappy (decisão de 07/12/2026). */
+  ageBand: SchoolClassAgeBand
   zappyRule: SchoolZappyRule | null
   session: ClassSessionRecord | null
 }

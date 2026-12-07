@@ -23,7 +23,7 @@ const shellMock = { shell: { auth: { getMyProfileReadonly: async () => null } } 
 mock.module('@/server/shell', () => shellMock)
 mock.module('../../src/server/shell', () => shellMock)
 
-const { kidsView } = await import('../kids-journey-fixtures')
+const { kidsTools } = await import('../learner-tools-fixtures')
 const { default: PensaPage } = await import('../../src/app/(app)/pensa/page')
 const { PensaClient } = await import('../../src/components/kids/pensa-client')
 const { KidsPensaAiOff } = await import('../../src/components/kids/kids-pensa-ai-off')
@@ -45,7 +45,7 @@ beforeEach(() => {
   checkPensaAccessReadonly.mockResolvedValue({ status: 200, body: { access: { pensa: true } } })
   getGamificationReadonly.mockResolvedValue({
     status: 200,
-    body: { kidsJourney: kidsView(['pensa', 'ai'], 'hacker') },
+    body: { tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']) },
   })
 })
 
@@ -89,14 +89,14 @@ describe('o /pensa com a conversa com o Zappy desligada (revisão da E6)', () =>
     getGamificationReadonly.mockResolvedValue({
       status: 200,
       body: {
-        kidsJourney: kidsView(['pensa', 'ai'], 'hacker'),
+        tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
         parentControls: { aiChat: true },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'ano' },
+        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
       },
     })
     const screen = await recado()
     expect(screen.type === KidsPensaAiOff).toBe(true)
-    expect(screen.props?.schoolReason).toBe('ano')
+    expect(screen.props?.schoolReason).toBe('faixa')
   })
 
   test('os pais desligaram: o recado da família (vence a escola)', async () => {
@@ -104,9 +104,9 @@ describe('o /pensa com a conversa com o Zappy desligada (revisão da E6)', () =>
     getGamificationReadonly.mockResolvedValue({
       status: 200,
       body: {
-        kidsJourney: kidsView(['pensa', 'ai'], 'hacker'),
+        tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
         parentControls: { aiChat: false },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'ano' },
+        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
       },
     })
     const screen = await recado()

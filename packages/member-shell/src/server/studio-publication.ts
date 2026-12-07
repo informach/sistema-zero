@@ -23,6 +23,11 @@ import {
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_WORLD_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  STUDIO_RECORDED_VOICE,
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
 import type {
   StudioPublicationRuntimeDecision,
   StudioRuntimeCandidate,
@@ -56,10 +61,22 @@ export class StudioPublicationError extends Error {
     readonly status: number,
     message: string,
     /** Specific public error code; callers fall back to their generic publication code. */
-    readonly code?: typeof STUDIO_RUNTIME_PUBLISH_NOT_ALLOWED | typeof STUDIO_PINTA_READER_OUTDATED,
+    readonly code?:
+      | typeof STUDIO_RUNTIME_PUBLISH_NOT_ALLOWED
+      | typeof STUDIO_PINTA_READER_OUTDATED
+      | typeof STUDIO_RECORDED_VOICE,
   ) {
     super(message)
   }
+}
+
+/**
+ * Proteção do menor (07/12/2026): a fala gravada pela criança nunca fica pública. A mesma recusa
+ * (409, `STUDIO_RECORDED_VOICE`) vale para publicar, comparar, reativar uma versão e jogar.
+ */
+export function assertStudioProjectWithoutRecordedVoice(project: unknown): void {
+  if (studioProjectHasRecordedVoice(project))
+    throw new StudioPublicationError(409, STUDIO_RECORDED_VOICE_REFUSAL, STUDIO_RECORDED_VOICE)
 }
 
 /** Capture this requirement before stripping private recipe/provenance for publication. */
@@ -99,6 +116,8 @@ export function studioPublicProject(
   project: EditableStudioProject,
   proof?: PintaRegionalProjectAdmissions,
 ): EditableStudioProject {
+  // A versão pública nunca leva a voz da criança (cobre as revisões clássica e Python).
+  assertStudioProjectWithoutRecordedVoice(project)
   if (proof) assertRegionalProjectAssetProof(project.assets, proof)
   else assertLegacyStudioProjectMaterials(project)
   const assets = project.assets?.map(

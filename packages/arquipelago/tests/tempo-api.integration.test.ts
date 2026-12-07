@@ -2,7 +2,6 @@ import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import 'fake-indexeddb/auto'
 import { LeiturasDosMembros } from '../../arquipelago-api/src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../arquipelago-api/src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../arquipelago-api/src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../arquipelago-api/src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../arquipelago-api/src/application/servico-do-jogo'
@@ -57,12 +56,7 @@ test.skipIf(!url)(
       logger,
       servico: service,
       cartas: new ServicoDasCartas(politica, leituras),
-      equipe: new ServicoDaEquipe(
-        new DrizzleRepositorioDeDesafios(db.db),
-        null,
-        leituras,
-        new ConferenciaDoMapa(null, logger),
-      ),
+      equipe: new ServicoDaEquipe(new DrizzleRepositorioDeDesafios(db.db), null, leituras),
       desafios: desafiosDesligados(politica),
       cliente: { dir: '.', servirMapas: false },
       tokenInterno: 'token-local-de-teste',

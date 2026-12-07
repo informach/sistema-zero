@@ -1,8 +1,11 @@
 'use client'
 
+import type { LearnerAgeBandView } from '@sistemazero/core/age-bands'
 import { MoreHorizontal } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import { useBandNames } from '@/components/familia/band-names-provider'
+import { bandFromClass } from '@/lib/child-band'
 import { cn } from '@/lib/cn'
 
 /**
@@ -124,23 +127,20 @@ export function StatTile({
   )
 }
 
-/** O nível da jornada, na cor dele (a mesma das telas da criança). */
-export function LevelChip({
-  label,
-  color,
-  icon: Icon,
-}: {
-  label: string
-  color: string
-  icon: typeof MoreHorizontal
-}) {
+/**
+ * O selo da faixa do filho (trilhas por faixa, U2: pranchas Fam-Progresso), na cor dela, com "da
+ * turma" quando a faixa vem da escola. Sem faixa conhecida, nada.
+ */
+export function ChildBandChip({ view }: { view: LearnerAgeBandView | null | undefined }) {
+  const names = useBandNames()
+  if (!view?.band) return null
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-bold text-xs"
-      style={{ background: `color-mix(in oklab, ${color} 12%, transparent)`, color }}
+      className="inline-flex items-center rounded-full px-2.5 py-0.5 font-bold text-white text-xs"
+      style={{ backgroundColor: names.color(view.band) }}
     >
-      <Icon className="size-3.5" aria-hidden="true" />
-      {label}
+      Faixa {names.label(view.band)}
+      {bandFromClass(view) ? ' · da turma' : ''}
     </span>
   )
 }

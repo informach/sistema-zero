@@ -10,16 +10,65 @@ import {
   ACTIVITY_SUGGESTED_AGE_MIN,
   type ActivityAreaId,
 } from '@sistemazero/core/activity-library'
+import { AGE_BAND_DEFINITIONS, AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
+import type { AgeBandSettingsView, LearningAreaView } from '@sistemazero/core/band-authoring'
+import {
+  SOCIOEMOTIONAL_SKILL_DEFINITIONS,
+  SOCIOEMOTIONAL_SKILLS,
+  type SocioemotionalSkill,
+} from '@sistemazero/core/socioemotional'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@sistemazero/ui/card'
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
+import { useEffect, useState } from 'react'
 import { type EditableDraft, type EditableRecord, newActivityRecord } from '@/lib/activity-library'
+import { apiGet } from '@/lib/api'
+import { cn } from '@/lib/cn'
 import { CheckboxList, checkboxClass } from './activity-fields'
 
 const AGES = Array.from(
   { length: ACTIVITY_SUGGESTED_AGE_MAX - ACTIVITY_SUGGESTED_AGE_MIN + 1 },
   (_, index) => ACTIVITY_SUGGESTED_AGE_MIN + index,
 )
+
+/** As faixas das crianças (a atividade da biblioteca é do Kids: a Realizador fica de fora). */
+const ACTIVITY_BANDS = AGE_BANDS.filter((band) => band !== 'realizador')
+
+/**
+ * As faixas e as áreas das trilhas como a autoria editou. Sem a leitura, o seletor de área some (a
+ * área já gravada continua: nada é apagado por falta de leitura) e as faixas usam os nomes do core.
+ */
+function useBandAuthoring(): {
+  areas: LearningAreaView[] | null
+  bandName: (band: AgeBand) => string
+} {
+  const [catalog, setCatalog] = useState<{
+    areas: LearningAreaView[]
+    bands: AgeBandSettingsView[]
+  } | null>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    apiGet<{ areas: LearningAreaView[]; bands: AgeBandSettingsView[] }>('/api/members/faixas', {
+      signal: controller.signal,
+    })
+      .then((data) =>
+        setCatalog({
+          areas: data.areas.filter((area) => area.audience !== 'parents'),
+          bands: data.bands ?? [],
+        }),
+      )
+      .catch(() => {
+        if (!controller.signal.aborted) setCatalog(null)
+      })
+    return () => controller.abort()
+  }, [])
+  return {
+    areas: catalog?.areas ?? null,
+    bandName: (band) =>
+      catalog?.bands.find((item) => item.band === band)?.displayName ??
+      AGE_BAND_DEFINITIONS[band].defaultName,
+  }
+}
 
 function AreaOptions() {
   return ACTIVITY_AREA_SUBJECTS.map((subject) => (
@@ -35,7 +84,8 @@ function AreaOptions() {
 
 /**
  * Ficha da atividade (estudo "Jogos que a criança constrói", seção 6): nível preso à BNCC, idade
- * SUGERIDA e áreas. A criança vê só o número do nível; o guia dos adultos mostra o resto. Nada
+ * SUGERIDA e áreas; desde as trilhas por faixa (U4), a faixa, a área da trilha e as competências
+ * socioemocionais. A criança vê só o número do nível; o guia dos adultos mostra o resto. Nada
  * aqui trava a criança: a ficha orienta a escolha.
  */
 export function ActivityRecordEditor({
@@ -47,6 +97,7 @@ export function ActivityRecordEditor({
   onChange: (next: EditableRecord | undefined) => void
   disabled: boolean
 }) {
+  const { areas: trackAreas, bandName } = useBandAuthoring()
   const change = (edit: (next: EditableRecord) => void) => {
     if (!record) return
     const next = structuredClone(record)
@@ -212,6 +263,91 @@ export function ActivityRecordEditor({
                 })
               }
             />
+            {/* Trilhas por faixa (U4, T5): a faixa, a área da trilha e as competências. */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Faixa" htmlFor="record-band">
+                <Select
+                  id="record-band"
+                  value={record.ageBand ?? ''}
+                  disabled={disabled}
+                  onChange={(event) =>
+                    change((next) => {
+                      const band = event.target.value as AgeBand | ''
+                      if (band) next.ageBand = band
+                      else delete next.ageBand
+                    })
+                  }
+                >
+                  <option value="">Sem faixa (entra em trilha quando ganhar uma)</option>
+                  {ACTIVITY_BANDS.map((band) => (
+                    <option key={band} value={band}>
+                      {`${bandName(band)} · ${AGE_BAND_DEFINITIONS[band].ageLabel}`}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              {trackAreas ? (
+                <Field label="Área da trilha" htmlFor="record-track-area">
+                  <Select
+                    id="record-track-area"
+                    value={record.learningArea ?? ''}
+                    disabled={disabled}
+                    onChange={(event) =>
+                      change((next) => {
+                        if (event.target.value) next.learningArea = event.target.value
+                        else delete next.learningArea
+                      })
+                    }
+                  >
+                    <option value="">Sem área</option>
+                    {trackAreas
+                      .filter((area) => !area.archived || area.slug === record.learningArea)
+                      .map((area) => (
+                        <option key={area.slug} value={area.slug}>
+                          {area.name}
+                        </option>
+                      ))}
+                  </Select>
+                </Field>
+              ) : null}
+            </div>
+            <fieldset className="grid gap-2">
+              <legend className="mb-1 font-medium text-sm">Competências socioemocionais</legend>
+              <div className="flex flex-wrap gap-2">
+                {SOCIOEMOTIONAL_SKILLS.map((skill) => {
+                  const on = record.socioSkills?.includes(skill) ?? false
+                  return (
+                    <button
+                      key={skill}
+                      type="button"
+                      aria-pressed={on}
+                      disabled={disabled}
+                      onClick={() =>
+                        change((next) => {
+                          const current: SocioemotionalSkill[] = [...(next.socioSkills ?? [])]
+                          const updated = on
+                            ? current.filter((item) => item !== skill)
+                            : [...current, skill]
+                          if (updated.length) next.socioSkills = updated
+                          else delete next.socioSkills
+                        })
+                      }
+                      className={cn(
+                        'rounded-full border px-3 py-1 font-semibold text-sm',
+                        on
+                          ? 'border-primary bg-primary/10 text-primary'
+                          : 'border-border bg-card text-foreground',
+                      )}
+                    >
+                      {SOCIOEMOTIONAL_SKILL_DEFINITIONS[skill].label}
+                    </button>
+                  )
+                })}
+              </div>
+              <p className="text-muted-foreground text-xs">
+                Marque só o que a atividade pede de verdade. Aparecem como prática, nunca como nota.
+              </p>
+            </fieldset>
           </>
         ) : null}
       </CardContent>

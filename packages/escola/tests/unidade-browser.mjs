@@ -11,7 +11,7 @@ await runEscolaScreenBrowser(
   async ({ page, origin, capture }) => {
     await page.getByRole('heading', { name: 'Bom dia, Renata' }).waitFor()
     await page.getByText('86 de 88').waitFor()
-    await page.getByText('Jornada · A Chave do Farol · aula 1').waitFor()
+    await page.getByText('Curso · A Chave do Farol · aula 1').waitFor()
     await page.getByText('Tablet 08 sem uso há 12 dias').waitFor()
     assert.equal(
       await page

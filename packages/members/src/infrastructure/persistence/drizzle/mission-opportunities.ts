@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import type { MissionGoalType } from '../../../domain/gamification/missions'
 import type { Database } from './db'
+import { trackMissionOpportunitiesOn } from './track-rewards.reader'
 
 /** Metadata only, in one query. Never load quiz answers or project JSON for the mission shelf. */
 export async function contentMissionOpportunities(
@@ -21,6 +22,11 @@ export async function contentMissionOpportunities(
     'course_rated',
   ] as const)
     result.set(goal, 0)
+  // Trilhas por faixa (G2): as missões de trilha, pelo que ainda dá para fazer nas trilhas.
+  const tracks = await trackMissionOpportunitiesOn(db, { userId, audience, beforeSql })
+  result.set('track_item', tracks.trackItems)
+  result.set('challenge_bonus', tracks.challenges)
+  result.set('track_complete', tracks.tracks)
   if (!courseSlugs.length) return result
   await beforeSql()
   const rows = await db.execute<{ goal: MissionGoalType; remaining: string }>(sql`

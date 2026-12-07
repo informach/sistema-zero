@@ -50,7 +50,7 @@ await runFamiliaComponentBrowser(
     await page.screenshot({ path: join(artifacts, 'f5-escola-1440.png'), fullPage: true })
 
     await page.getByRole('switch').check()
-    await page.getByText(/a escola vai saber das aulas da Jornada/).waitFor()
+    await page.getByText(/a escola vai saber das aulas dos cursos/).waitFor()
     assert.deepEqual(puts, [
       { body: { shareJourneyCompletionsWithSchool: true }, session: SESSION },
     ])

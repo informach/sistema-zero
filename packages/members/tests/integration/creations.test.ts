@@ -12,7 +12,7 @@ import {
   PALETTE_LIBRARY_ITEM_ID,
   PALETTE_LIBRARY_KIND,
 } from '../../src/domain/creations/palette-library'
-import { buildApp, grantCommunity, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantCommunity, grantLifetime } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const ACCOUNT = '33333333-3333-3333-3333-333333333333'
@@ -79,30 +79,8 @@ const reserve = (ctx: Ctx, tool: string, itemId: string, over = {}) =>
 
 describe('biblioteca adulta e compatibilidade Kids', () => {
   test('licença Kids não libera adulto, cache é isolado e o mesmo item tem duas revisões independentes', async () => {
+    // O adulto é Realizador (lote FA): a ferramenta vem da faixa; a licença adulta decide.
     const ctx = buildWithTools()
-    const course = seedSampleCourse(ctx.courses)
-    await ctx.adultJourney.configure(
-      {
-        schemaVersion: 1,
-        stages: [
-          {
-            id: 'primeiro-jogo',
-            title: 'Primeiro jogo',
-            requirements: [{ courseId: course.courseId, milestone: 'complete' }],
-            capabilities: ['studio'],
-          },
-        ],
-      },
-      0,
-    )
-    ctx.gamification.events.push({
-      userId: ACCOUNT,
-      audience: 'adult',
-      sourceType: 'course_complete',
-      sourceId: course.courseId,
-      amount: 0,
-      createdAt: new Date(),
-    })
     const headers = { 'x-auth-user-id': ACCOUNT, 'content-type': 'application/json' }
     const path = '/members/creations/studio/same-game'
     const kids = await req(ctx.app, 'POST', `${path}/upload`, uploadBody(), headers)

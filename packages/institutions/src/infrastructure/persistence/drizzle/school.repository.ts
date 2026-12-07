@@ -283,6 +283,8 @@ function classRecord(row: ClassRow, teacherIds: string[]): SchoolClassRecord {
     shift: row.shift,
     capacity: row.capacity,
     zappyRule: row.zappyRule,
+    ageBand: row.ageBand,
+    rankingEnabled: row.rankingEnabled,
     status: row.status,
     endedAt: iso(row.endedAt),
     createdAt: row.createdAt.toISOString(),

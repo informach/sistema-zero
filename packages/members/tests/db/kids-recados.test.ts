@@ -201,6 +201,8 @@ describe.skipIf(!url)('Kids teacher broadcasts against PostgreSQL', () => {
     }))
     for (const child of kids.slice(0, 204))
       grantLifetime(env.entitlements, { userId: child.accountId, courseRef: course.slug })
+    // Os perfis admitidos nas contas (o acesso ao curso Kids confere o registro, lote FC1).
+    for (const child of kids) env.kidsJourneySnapshots.owners.set(child.profileId, child.accountId)
     const repo = new DrizzleTeacherBroadcastRepository(get().db)
     const service = new TeacherBroadcastsService(
       repo,
@@ -215,7 +217,7 @@ describe.skipIf(!url)('Kids teacher broadcasts against PostgreSQL', () => {
       new CheckAccessService(
         env.courses,
         env.entitlements,
-        env.kidsJourneyQuery,
+        env.kidsRegistry,
         () => env.clockRef.now,
         env.liveLessonAccess,
       ),

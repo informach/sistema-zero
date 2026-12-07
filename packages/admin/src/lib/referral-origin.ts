@@ -221,10 +221,16 @@ export function resultsRevenue(results: OriginResults | undefined): string | nul
   return results?.revenueCents == null ? null : results.revenueCents
 }
 
-/** Planilha CSV (separador `;`, como o Excel em português abre) com BOM. */
+/**
+ * Planilha CSV (separador `;`, como o Excel em português abre) com BOM. O texto que começa com `=`,
+ * `+`, `-`, `@`, tabulação ou retorno ganha um `'` na frente: a planilha não roda fórmula vinda de
+ * um nome digitado (a mesma régua da planilha da escola, `schoolCsvCell` no core). Os números
+ * passam como vieram (um saldo negativo continua número).
+ */
 export function toCsv(rows: (string | number | null | undefined)[][]): string {
   const cell = (value: string | number | null | undefined) => {
-    const text = value == null ? '' : String(value)
+    let text = value == null ? '' : String(value)
+    if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`
     return /[";\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
   }
   return `﻿${rows.map((row) => row.map(cell).join(';')).join('\r\n')}`

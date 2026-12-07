@@ -1,4 +1,5 @@
 import type {
+  ActivityBandFilter,
   ActivityCatalogueLibraryPage,
   ActivityCataloguePage,
   ActivityCatalogueQuery,
@@ -13,10 +14,12 @@ export interface ActivityCatalogueReader {
     current: ActivityCatalogueAuthority,
     query: ActivityCatalogueQuery,
   ): Promise<ActivityCatalogueLibraryPage>
+  /** As atividades de uma biblioteca; `band` filtra pela faixa da ficha (só o responsável pede). */
   activities(
     current: ActivityCatalogueAuthority,
     libraryId: string,
     query: ActivityCatalogueQuery,
+    band?: ActivityBandFilter | null,
   ): Promise<ActivityCataloguePage>
   library(
     current: ActivityCatalogueAuthority,

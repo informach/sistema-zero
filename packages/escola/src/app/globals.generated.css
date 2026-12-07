@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 493e882eec7b94829bbf1643f8178edfddc1cfe0efa36b79533a436ba2bb286a
+ * Fontes SHA-256: 7c5e4dda80997e6261a6047dcadf577a6db02a03a367e1b6dc1ec4989c76cb3a
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -847,7 +847,8 @@
     font-size: 15px;
     text-decoration: none;
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill[aria-current="true"] {
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill[aria-current="true"],
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill[aria-current="page"] {
     background: var(--sz-escola-ink);
     border-color: var(--sz-escola-ink);
     color: var(--sz-escola-card);
@@ -884,6 +885,158 @@
     margin: 2px 0 0;
     flex: 0 0 22px;
     accent-color: var(--sz-escola-action);
+  }
+  /* O selo da faixa (trilhas por faixa, U3): a cor da faixa com o nome em branco. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-band-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-weight: 800;
+    font-size: 13px;
+    color: #fff;
+  }
+  /* As Trilhas do professor (trilhas por faixa, U3: prancha Esc-Trilhas): "Outras faixas" abre as
+     faixas que não são das turmas; cada item da trilha numa linha, com o número no círculo (verde
+     feito, azul o próximo, cinza o resto); os desafios no cartão de borda tracejada amarela. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill-more > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-pill-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track > li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--sz-escola-line);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track-step {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 14px;
+    background: var(--sz-escola-page);
+    color: var(--sz-escola-ink-muted);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track-step[data-state="done"] {
+    background: var(--sz-escola-success);
+    color: var(--sz-escola-on-action);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-track-step[data-state="current"] {
+    background: var(--sz-escola-action);
+    color: var(--sz-escola-on-action);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-challenge {
+    border: 2px dashed var(--sz-escola-cta-step);
+    background: var(--sz-escola-cta-surface);
+  }
+  /* "Outro período" do relatório (U3): o formulário das datas recolhido. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-more > summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--sz-escola-action-step);
+    width: fit-content;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-more[open] > summary {
+    margin-bottom: 12px;
+  }
+  /* O ranking do mês da turma (trilhas por faixa, U3: prancha GE-Turma): uma linha por aluno, com a
+     posição, a inicial, o apelido e o nome do cadastro, e o XP; linhas alternadas no fundo da página. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking > li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking > li:nth-child(odd) {
+    background: var(--sz-escola-page);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-pos {
+    width: calc(1.5 * var(--sz-community-rem, 1rem));
+    text-align: center;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-face {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    font-weight: 800;
+    background: color-mix(in oklab, var(--sz-escola-action) 12%, white);
+    color: var(--sz-escola-action-step);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-name .escola-sm {
+    color: var(--sz-escola-ink-muted);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-ranking-xp {
+    white-space: nowrap;
+  }
+  /* A faixa da turma (trilhas por faixa, U3: prancha Esc-CriarTurma): seis cartões em duas colunas. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-band-options {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(15 * var(--sz-community-rem, 1rem))), 1fr));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-band-option {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border: 1.5px solid var(--sz-escola-line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-band-option[data-checked="true"] {
+    border-color: var(--sz-escola-action);
+    box-shadow: inset 0 0 0 1px var(--sz-escola-action);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-band-option input {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    accent-color: var(--sz-escola-action);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-band-option > span {
+    display: flex;
+    flex-direction: column;
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-field .escola-hint {
     font-size: 13px;

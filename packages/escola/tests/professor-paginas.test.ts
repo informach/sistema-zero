@@ -4,7 +4,7 @@ import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
  * Revisão da A3: as páginas do servidor das telas do professor, chamadas como função (sem Next). A
  * borda é dublê (as leituras de verdade sobre um `gatewayFetchReadonly` falso) e o portão devolve a
  * sessão do teste. Aqui se prova o que cada página entrega à vista: o "Pede sua atenção" contado no
- * serviço (P1), a turma que segue pela Jornada até o P5 (P4 e P5), a volta da turma que não abre
+ * serviço (P1), a turma que segue pelas Trilhas até o P5 (Trilhas e P5), a volta da turma que não abre
  * mais (P7), o lido só para quem dá aula (P8) e os certificados pelo curso, em páginas (P9).
  */
 const ESCOLA = '11111111-1111-4111-8111-111111111111'
@@ -61,7 +61,7 @@ afterAll(() => {
 
 const data = await import('./fixtures/professor-data')
 const { default: TurmasPage } = await import('../src/app/(escola)/turmas/page')
-const { default: JornadaPage } = await import('../src/app/(escola)/jornada/page')
+const { default: TrilhasPage } = await import('../src/app/(escola)/trilhas/page')
 const { default: AtribuirPage } = await import('../src/app/(escola)/atividades/atribuir/page')
 const { default: ResultadoPage } = await import('../src/app/(escola)/atividades/[id]/page')
 const { default: TrabalhoPage } = await import(
@@ -116,19 +116,36 @@ describe('revisão da A3: as páginas das telas do professor', () => {
     expect(viewData<{ attention: unknown }>(await TurmasPage()).attention).toBeNull()
   })
 
-  test('P4 e P5: a turma segue pela Jornada (só o id válido) e o P5 escolhe a turma quando dá', async () => {
+  test('Trilhas e P5: a turma segue pelas Trilhas (só o id válido) e o P5 escolhe a turma quando dá', async () => {
+    const band = data.myClasses.find((c) => c.id === data.T5B)?.ageBand
+    if (!band) throw new Error('fixture')
     replies = {
-      '/members/school/journey': ok(data.journey),
+      '/members/school/band-tracks': (opts) =>
+        ok({
+          band: (opts.query as { band: string }).band,
+          areas: [],
+          tracks: [],
+          challenges: null,
+          guide: null,
+        }),
       '/activities': ok({ items: [], nextCursor: null }),
       '/members/school/lessons': ok({ lessons: [data.lessonCard] }),
       '/my-classes': ok({ classes: data.myClasses }),
       '/students': ok({ students: data.roster }),
     }
-    const jornada = await JornadaPage({ searchParams: query({ turma: data.T5B.toUpperCase() }) })
-    expect(viewData<{ classId: string | null }>(jornada).classId).toBe(data.T5B)
-    const torta = await JornadaPage({ searchParams: query({ turma: '../turmas' }) })
+    // Trilhas por faixa (U3): a página das Trilhas tomou o lugar da Jornada; a turma de onde a
+    // pessoa veio leva a faixa dela e segue até o P5.
+    const trilhas = await TrilhasPage({ searchParams: query({ turma: data.T5B.toUpperCase() }) })
+    expect(viewData<{ classId: string | null; band: string }>(trilhas)).toMatchObject({
+      classId: data.T5B,
+      band,
+    })
+    expect(
+      calls.filter((c) => c.path === '/members/school/band-tracks').map((c) => c.opts),
+    ).toEqual([{ query: { band } }])
+    const torta = await TrilhasPage({ searchParams: query({ turma: '../turmas' }) })
     expect(viewData<{ classId: string | null }>(torta).classId).toBeNull()
-    // O P5 com a turma da Jornada: a turma é da professora, fica escolhida.
+    // O P5 com a turma das Trilhas: a turma é da professora, fica escolhida.
     const atribuir = await AtribuirPage({
       searchParams: query({ aula: data.AULA_3, turma: data.T5A }),
     })
@@ -194,7 +211,6 @@ describe('revisão da A3: as páginas das telas do professor', () => {
     replies = {
       '/members/school/formation': ok({ courses: data.formation }),
       '/implantation': ok({ steps: [] }),
-      '/members/school/journey': ok(data.journey),
       '/members/certificates': (opts) =>
         opts.query
           ? ok({ certificates: [daTrilha], nextCursor: null })
@@ -205,13 +221,15 @@ describe('revisão da A3: as páginas das telas do professor', () => {
     }
     const lida = viewData<{ certificates: { id: string }[] | null }>(await FormacaoPage())
     expect(lida.certificates?.map((c) => c.id)).toEqual(['cert-trilha'])
+    // Trilhas por faixa (U3): a Formação não lê mais a Jornada do professor.
+    expect(calls.some((c) => c.path.includes('/journey'))).toBe(false)
   })
 })
 
-// Revisão da A4: "Fazer a aula" (P1 e P4) só leva à aula que abre para a conta. A página lê o curso
-// de cada aula (a mesma leitura da página do curso, com a trava de cada aula) e passa à vista as
-// aulas que abrem. O curso que não abre (403) ou não carregou não entra.
-describe('revisão da A4: o P1 e o P4 só levam à aula que abre', () => {
+// Revisão da A4: "Fazer a aula" (P1) só leva à aula que abre para a conta. A página lê o curso
+// da aula (a mesma leitura da página do curso, com a trava de cada aula) e passa à vista se a aula
+// abre. O curso que não abre (403) ou não carregou não leva à aula.
+describe('revisão da A4: o P1 só leva à aula que abre', () => {
   const lessonOutline = (id: string, completed: boolean, locked: boolean) => ({
     id,
     slug: id.slice(-4),
@@ -236,27 +254,6 @@ describe('revisão da A4: o P1 e o P4 só levam à aula que abre', () => {
         },
       ],
     })
-
-  test('P4: as aulas que abrem saem das leituras dos cursos do posto', async () => {
-    replies = {
-      '/members/school/journey': ok(data.journey),
-      '/activities': ok({ items: [], nextCursor: null }),
-      '/members/school/lessons': ok({ lessons: [data.lessonCard] }),
-      '/members/courses/a-chave-do-farol': chave(true),
-      '/members/courses/a-ilha-do-farol': { status: 403, body: null },
-    }
-    const jornada = viewData<{ open: string[] }>(await JornadaPage({ searchParams: query({}) }))
-    expect(jornada.open).toEqual([data.AULA_1, data.AULA_2])
-    expect(
-      calls
-        .filter((c) => c.path.startsWith('/members/courses/'))
-        .map((c) => [c.path, c.opts])
-        .sort(),
-    ).toEqual([
-      ['/members/courses/a-chave-do-farol', { query: { audience: 'adult' } }],
-      ['/members/courses/a-ilha-do-farol', { query: { audience: 'adult' } }],
-    ])
-  })
 
   test('P1: a aula de antes abre só quando o curso lido diz que ela não está travada', async () => {
     replies = {

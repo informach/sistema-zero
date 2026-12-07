@@ -101,7 +101,7 @@ describe('a vaga da escola de um filho, nas chaves dos pais', () => {
     expect(
       schoolSeatFromControls({
         status: 200,
-        body: { controls, school: { aiChat: false, reason: 'ano' } },
+        body: { controls, school: { aiChat: false, reason: 'faixa' } },
       }),
     ).toBe(true)
     expect(
@@ -157,7 +157,7 @@ describe('os filhos da fonte Escola, no diretório dos pais', () => {
 describe('a leitura das vagas no servidor', () => {
   test('uma leitura por filho no Members; falha, exceção e id torto ficam sem saber', async () => {
     const { fetch, asked } = fetcher({
-      [path(THEO)]: { status: 200, body: { controls, school: { aiChat: false, reason: 'ano' } } },
+      [path(THEO)]: { status: 200, body: { controls, school: { aiChat: false, reason: 'faixa' } } },
       [path(SOFIA)]: { status: 200, body: { controls } },
       [path(LIA)]: new Error('fora do ar'),
     })

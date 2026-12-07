@@ -395,7 +395,15 @@ ADULT_REMOVAL_V2_ENABLED é false por padrão; tokens/URLs não são autorizaç�
 de ativação. Com a execução pausada (sem o worker), `POST /auth/admin/adult-removal/operations`
 recusa a confirmação com `ADULT_REMOVAL_PAUSED` (409) antes do serviço (07/12/2026): antes, ela
 bloqueava a conta na hora e a operação ficava parada sem quem a executasse. O Admin desabilita o
-botão e explica; preflight, análise e cancelamento seguem disponíveis. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
+botão e explica; preflight, análise e cancelamento seguem disponíveis.
+Responsável único (07/12/2026, decisão da direção): `AdultRemovalCaseService.capture` e
+`AdultRemovalOperationService.confirm` recusam com `ADULT_REMOVAL_SOLE_GUARDIAN` (409) o adulto que é
+o único responsável ativo (outro responsável ativo com a conta ativa) de alguma criança ativa
+(`DrizzleAdultRemovalSoleGuardianCheck`). A regra fica nos serviços, antes do repositório: os
+testes de banco dos repositórios seguem o protocolo puro; a prova da regra está em
+`tests/db/family-identity.test.ts` e `tests/adult-removal-sole-guardian-service.test.ts`. A família
+resolve antes pela exclusão da criança ou convidando outro responsável. ⚠️ No `bun test`, o
+`expect(...).rejects` com essa chamada travou até o tempo do teste; use o `rejectionOf` do arquivo. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
 Não habilitar nem executar purga enquanto esses critérios estiverem abertos.
 Mitigação não é aceite. Finalizer usa profile:A→users FOR UPDATE→op, igual ao
 detachment; ACK anterior continua válido após login ausente. RED SQL de lock
@@ -719,19 +727,21 @@ O [cadastro parental](../../docs/implantacao/fase-1/cadastro-parental.md) tem po
 - `tests/db/family-identity.test.ts` usa DB aleatório próprio e migrações reais; `FAMILY_IDENTITY_TEST_REQUIRED=1` torna a prova obrigatória na CI SQL. Nunca usar URL de produção.
 
 
-## A idade dos perfis para a área da instituição (29/11/2026, Famílias e Escolas, lote 19)
+## A faixa etária pela data de nascimento (trilhas por faixa, 07/12/2026)
 
-- **`POST /auth/internal/profiles/ages`** (`internal.routes.ts`, ao lado do `/ownership`,
-  `requireInternalToken`, `private, no-store`): corpo `{ profileIds }` pela régua
-  `parseProfileAgesRequest` do core (1 a 60 uuids sem repetir; senão 400 `VALIDATION_ERROR` "Peça de
-  1 a 60 perfis."). Lê com o `deps.profiles.listActiveByIds` de sempre (pela PK); a idade é
-  `ageOnDay(birthDate, saoPauloDayKey(agora))` do core. Arquivado, inexistente ou sem nascimento →
-  `age: null`. Resposta `{ ages: [{ profileId, age }] }` na ordem pedida. ⚠️ Nunca a data, o nome, a
-  conta ou o apelido. Sem migration e sem índice novo.
-- Na borda, só o consumidor `institutions` (módulo opcional das instituições do gateway,
-  `auth-internal-profiles-ages`, 300/min por principal). Contrato:
-  `docs/familias-e-escolas/contratos/lote-19-area.md`, seção 7. Teste: bloco "idades dos perfis"
-  em `tests/integration/http-server.test.ts`.
+- **`POST /auth/internal/profiles/age-bands`** (`internal-profile-age-bands.routes.ts`, montada sob
+  `/auth/internal`, `private, no-store`): S2S DIRETO do members (sem o gateway). Guarda das leituras
+  de fato: `requireInternalFactSource` (token configurado e conferido, sem `authorization`/`x-auth-*`,
+  sem o atalho de dev) e `x-consumer-id === 'members'`; senão 401. Corpo `{ profileIds }` (1 a 100
+  uuids, `ProfileAgeBandsRequestSchema` do core, validado UMA vez no serviço; inválido → 400). Lê com
+  `profiles.listActiveByIds` e responde `{ today, bands: [{ profileId, band }] }`
+  (`profileAgeBandFact` de `@sistemazero/core/age-bands`, dia de São Paulo). ⚠️ Nunca a data, o nome,
+  a conta, nem o dia da próxima mudança (junto com a faixa, ele revelaria a data). Perfil arquivado,
+  inexistente, sem data, com admissão pendente ou provisório da escola (sem conta dona) → `band: null`,
+  sem distinção. Serviço: `ReadProfileAgeBandsService`. Testes: `tests/unit/profile-age-bands.test.ts`
+  e o bloco "faixa etária interna" de `tests/integration/http-server.test.ts`.
+- A antiga `POST /auth/internal/profiles/ages` (idade em anos para a área das instituições, lote 19)
+  foi APAGADA no E1b (`2078a5c2a6`) e não volta: a faixa é o dado que os serviços precisam.
 
 ## O perfil da criança inscrita pelo código (29/11/2026, Famílias e Escolas, lote 14)
 

@@ -1,16 +1,14 @@
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerTools, learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
 import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
-import {
-  KidsJourneyLockedStudio,
-  KidsStudioWithoutTools,
-} from '@/components/kids/kids-journey-locked-studio'
+import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedStudio } from '@/components/kids/kids-locked-studio'
 import { KidsStudioUnavailable } from '@/components/kids/kids-studio-unavailable'
+import { KidsStudioWithoutTools } from '@/components/kids/kids-studio-without-tools'
 import { StudioFullClient } from '@/components/kids/studio-full-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
-import { toolEarnedInJourney, toolOpensAtLevel } from '@/lib/tool-opens-at'
+import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
 import {
   checkCreativeToolsAccessReadonly,
   getGamificationReadonly,
@@ -58,32 +56,41 @@ export default async function EstudioPage({
   if (res.status !== 200) return <ToolRouteRecado screen={KidsStudioUnavailable} />
   const hasAccess = res.body?.access?.['estudio-completo'] === true
   if (!hasAccess) {
-    const lockedJourney = gam?.status === 200 ? kidsJourneyAccess(gam.body) : null
-    const opensAt = toolOpensAtLevel('estudio-completo', lockedJourney)
-    const earned = toolEarnedInJourney('estudio-completo', lockedJourney)
+    const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
+    const opensAt = toolOpensAtBand('estudio-completo', lockedTools)
+    const earned = toolInBand('estudio-completo', lockedTools)
     return <ToolRouteRecado screen={<KidsLockedStudio opensAt={opensAt} earned={earned} />} />
   }
   const pintaOwned = res.body?.access?.pinta === true
   const moldaOwned = res.body?.access?.molda === true
-  // Falha ao consultar o rank não pode virar Faísca: isso esconderia ferramentas de
-  // uma criança que já as conquistou. Mantemos o mesmo estado honesto de indisponibilidade.
+  // Falha ao ler as ferramentas não pode virar Faísca: isso esconderia ferramentas de uma
+  // criança que já as tem. Mantemos o mesmo estado honesto de indisponibilidade.
   if (gam?.status !== 200) return <ToolRouteRecado screen={KidsStudioUnavailable} />
-  const journey = kidsJourneyAccess(gam.body)
-  if (!journey) return <ToolRouteRecado screen={KidsStudioUnavailable} />
-  // A política decide livre/Ponte/Pro; a paleta vem do CURRÍCULO e os cursos
+  const tools = learnerToolsForSession(gam.body, session)
+  if (!tools) return <ToolRouteRecado screen={KidsStudioUnavailable} />
+  // As ferramentas da faixa decidem livre/Ponte/Pro; a paleta vem do CURRÍCULO e os cursos
   // conquistados decidem os BLOCOS. O produto pode estar comprado pela conta, mas a criação
   // livre só começa com algum bloco conquistado. Dentro das aulas o Estúdio segue disponível.
-  const gate = studioGate(journey, unlocksRes)
+  const gate = studioGate(tools, unlocksRes)
   if (gate.kind === 'unavailable') return <ToolRouteRecado screen={KidsStudioUnavailable} />
-  if (gate.kind === 'journey-locked') {
+  if (gate.kind === 'locked') {
     return (
       <ToolRouteRecado
-        screen={gate.reason === 'no-blocks' ? KidsStudioWithoutTools : KidsJourneyLockedStudio}
+        screen={
+          gate.reason === 'no-blocks' ? (
+            KidsStudioWithoutTools
+          ) : (
+            <KidsBandLockedTool
+              tool="estudio"
+              opensAt={toolOpensAtBand('estudio-completo', tools)}
+            />
+          )
+        }
       />
     )
   }
   const { tier } = gate
-  const services = await readServices(session, journey, gam.body)
+  const services = await readServices(session, tools, gam.body)
   // Exemplos prontos (vitrine + "Exemplos clássicos") aparecem SÓ p/ a EQUIPE
   // interna (superadmin/admin/staff), enquanto a usuária valida o catálogo — o
   // cliente segue sem eles. Deriva do PAPEL da conta, não do rank: uma criança

@@ -8,11 +8,14 @@ import {
   qualifyAdultRemovalPeerDestination,
 } from '@sistemazero/core/account-removal/peer'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import { ForbiddenError } from '@sistemazero/core/http'
 import { HubModerationDeliveryReceiptSchema } from '@sistemazero/core/hub-moderation-delivery'
 import { sha256Hex } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
 import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
+import { DrizzleCourseRatingRepository } from '../../src/infrastructure/persistence/drizzle/course-rating.repository'
 import { hubModerationDeliveryReceipts } from '../../src/infrastructure/persistence/drizzle/hub-moderation-delivery.schema'
+import { lockLearningOwner } from '../../src/infrastructure/persistence/drizzle/learning-owner-lock'
 import {
   adultRemovalPeerReceipts,
   learningMoldaObjects,
@@ -70,7 +73,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     )
   }
 
-  test('adulto somente com criação nova não recebe destinação qualificada; criança de UUID igual permanece', async () => {
+  test('política v6: a criação nova do adulto sai e a destinação fica qualificada; criança de UUID igual permanece', async () => {
     const accountId = randomUUID(),
       db = database.connection.db
     for (const kind of ['adult_account', 'learner_profile'] as const) {
@@ -81,26 +84,79 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
         values (${randomUUID()}::uuid,${kind},${accountId}::uuid,${accountId}::uuid,${audience},'pinta','obra','Privado','art',${new Date(at).toISOString()}::timestamptz,${new Date(at).toISOString()}::timestamptz,${new Date(at).toISOString()}::timestamptz)`)
     }
     const receipt = await purge(accountId)
-    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-      state: 'review_required',
-      reason: 'unresolved_data',
-    })
-    expect(receipt.policy).toBe('members-adult-namespace-v5')
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
+    expect(receipt.policy).toBe('members-adult-namespace-v6')
     expect(receipt.privateCleanup).toMatchObject({
       state: 'confirmed',
       operationId: receipt.operationId,
       accountId: receipt.target.accountId,
       objectCount: 0,
     })
-    expect(receipt.retained.learning_creations).toBe(1)
+    expect(receipt.retained.learning_creations).toBe(0)
+    expect(receipt.deleted.learning_creations).toBe(1)
     expect(receipt.retained.creation_subject_generations).toBe(1)
     expect(receipt.retained.creation_child_operational_records).toBe(2)
     const rows = await db.execute(
       sql`select subject_kind from members.learning_creations where subject_id=${accountId}::uuid`,
     )
-    expect(rows.length).toBe(2)
+    expect(rows.map((row) => row.subject_kind)).toEqual(['learner_profile'])
     expect(await purge(accountId, receipt.operationId)).toEqual(receipt)
   })
+
+  test('política v6: o Pensa do adulto sai com a retirada agendada; o uso da IA dele sai, o da criança fica', async () => {
+    const accountId = randomUUID(),
+      child = randomUUID(),
+      project = randomUUID(),
+      db = database.connection.db,
+      now = new Date(at).toISOString()
+    await db.execute(
+      sql`insert into members.pensa_projects (id,user_id,account_id,audience,kind,name,status,created_at,updated_at) values (${project}::uuid,${accountId}::uuid,${accountId}::uuid,'adult','game','Projeto do adulto','active',${now}::timestamptz,${now}::timestamptz)`,
+    )
+    await db.execute(
+      sql`insert into members.studio_ai_accounts (account_id,updated_at) values (${accountId}::uuid,${now}::timestamptz)`,
+    )
+    for (const [user, audience] of [
+      [accountId, 'adult'],
+      [child, 'kids'],
+    ] as const)
+      await db.execute(
+        sql`insert into members.studio_ai_runs (id,audience,account_id,user_id,project_id,purpose,model,source,day,input_bytes,max_output_tokens,max_attempts,estimate_micro_usd,price_caps,privileged,expires_at,created_at) values (${randomUUID()}::uuid,${audience},${accountId}::uuid,${user}::uuid,'projeto','tutor','modelo','platform','2026-12-07',10,100,1,1,'{"prompt":1,"completion":1,"request":0}'::jsonb,false,${now}::timestamptz,${now}::timestamptz)`,
+      )
+    const receipt = await purge(accountId)
+    expect(receipt.deleted.pensa_projects).toBe(1)
+    expect(receipt.retained.pensa_projects).toBe(0)
+    expect(receipt.deleted.studio_ai_runs).toBe(1)
+    expect(receipt.retained.studio_ai_runs).toBe(0)
+    expect(
+      await db.execute(sql`select id from members.pensa_projects where id=${project}::uuid`),
+    ).toHaveLength(0)
+    const jobs = await db.execute<{ prefixes: string[] }>(
+      sql`select prefixes from members.pensa_deletion_jobs where id=${project}::uuid`,
+    )
+    expect(jobs[0]?.prefixes.length).toBeGreaterThan(0)
+    const runs = await db.execute<{ user_id: string }>(
+      sql`select user_id from members.studio_ai_runs where account_id=${accountId}::uuid`,
+    )
+    expect(runs.map((row) => row.user_id)).toEqual([child])
+  }, 30_000)
+
+  test('cerca (002): depois do recibo, a trava do dono e a avaliação recusam o adulto; a criança de UUID igual grava', async () => {
+    const accountId = randomUUID(),
+      db = database.connection.db
+    await purge(accountId)
+    const lock = (subjectKind: 'adult_account' | 'learner_profile') =>
+      db.transaction((tx) => lockLearningOwner(tx, { userId: accountId, accountId, subjectKind }))
+    expect(await lock('adult_account').catch((error: unknown) => error)).toBeInstanceOf(
+      ForbiddenError,
+    )
+    await lock('learner_profile')
+    const ratings = new DrizzleCourseRatingRepository(db)
+    expect(
+      await ratings
+        .upsert(accountId, randomUUID(), { ratingHalf: 10 } as never, new Date(at), 'adult_account')
+        .catch((error: unknown) => error),
+    ).toBeInstanceOf(ForbiddenError)
+  }, 30_000)
 
   test('criação apenas infantil de UUID igual não vira resíduo adulto por creatorA', async () => {
     const accountId = randomUUID(),
@@ -116,7 +172,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
   })
 
-  test('inventaria pisos, cabeças, unidades e filas sem declarar limpeza de objetos', async () => {
+  test('política v6: pisos, cabeças, unidades e filas do adulto saem com o apagamento; os recibos canônicos ficam', async () => {
     const a = randomUUID(),
       db = database.connection.db,
       now = new Date(at).toISOString()
@@ -152,17 +208,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
       'learning_pinta_causal_objects',
       'learning_pinta_causal_units',
     ])
-      expect(receipt.retained[key]).toBe(1)
+      expect(receipt.retained[key]).toBe(0)
     expect(receipt.retained.canonical_creation_retirement_receipts).toBe(1)
     expect(receipt.retained.creation_child_operational_records).toBe(1)
-    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-      state: 'review_required',
-      reason: 'unresolved_data',
-    })
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
     const units = await db.execute(
       sql`select pages from members.learning_pinta_causal_units where subject_kind='adult_account' and subject_id=${a}::uuid`,
     )
-    expect(units[0]?.pages).toEqual(['privado'])
+    // A unidade do adulto saiu com o apagamento.
+    expect(units).toHaveLength(0)
   })
 
   test('fila Molda distingue conta adulta, perfil de UUID igual e outra criança criada por A', async () => {
@@ -207,14 +261,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
       })
     }
     const receipt = await purge(accountId)
-    expect(receipt.retained.learning_molda_objects).toBe(1)
+    // Política v6: só a fila do adulto sai; o perfil de UUID igual e a criança criada por A ficam.
+    expect(receipt.retained.learning_molda_objects).toBe(0)
     // Só o perfil de UUID igual entra na contagem infantil; ser criado por A não é propriedade adulta.
     expect(receipt.retained.creation_child_operational_records).toBe(2)
-    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-      state: 'review_required',
-      reason: 'unresolved_data',
-    })
-    expect(await db.select().from(learningMoldaObjects)).toHaveLength(3)
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
+    expect(
+      (await db.select().from(learningMoldaObjects)).map((row) => row.subjectKind).sort(),
+    ).toEqual(['learner_profile', 'learner_profile'])
   })
 
   test('histórico multimembro não pertence ao operador; decisão privada e binding têm destinos diferentes', async () => {
@@ -249,13 +303,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     expect(receipt.retained.creation_history_plans).toBe(1)
     expect(receipt.retained.creation_history_items).toBe(2)
     expect(receipt.retained.creation_history_heads).toBe(2)
-    expect(receipt.retained.creation_subject_bindings).toBe(1)
+    // Política v6: o vínculo adulto sai com as criações; a decisão da equipe segue para revisão.
+    expect(receipt.retained.creation_subject_bindings).toBe(0)
     expect(receipt.retained.creation_history_adult_decisions).toBe(1)
     expect(receipt.retained.creation_child_operational_records).toBe(2)
-    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-      state: 'review_required',
-      reason: 'unresolved_data',
-    })
+    // v6: a decisão da equipe fica como registro da equipe e não trava a remoção.
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
     const plans = await db.execute(
       sql`select id from members.creation_history_plans where id=${planId}::uuid`,
     )

@@ -960,10 +960,12 @@ describe('os recados por atividade (E4, P8 e K4)', () => {
 })
 
 describe('a aula em sala e a janela do Zappy (E4, P6)', () => {
-  test('uma aula por turma; a janela só do 6º ao 9º; desliga no fim marcado e ao encerrar', async () => {
-    const { service, clock, quinto, sexto } = montar()
+  test('uma aula por turma; a janela pela faixa da turma; desliga no fim marcado e ao encerrar', async () => {
+    const { service, clock, world, sexto } = montar()
+    // A turma do 3º ano é da faixa Explorador: sem conversa com o Zappy, nem na aula (pelo guia).
+    const terceiro = world.addClass(A, { name: '3º A', grade: 'ef3' }, [PAULA])
     expect(
-      await falha(() => service.openSession(A, quinto, { zappyWindow: true }, paula)),
+      await falha(() => service.openSession(A, terceiro, { zappyWindow: true }, paula)),
     ).toBeInstanceOf(SchoolInvalidError)
     expect(
       await falha(() => service.openSession(A, sexto, { durationMinutes: 121 }, paula)),
@@ -997,11 +999,13 @@ describe('a aula em sala e a janela do Zappy (E4, P6)', () => {
     expect(
       await service.classSessionStatus({ institutionId: A, profileId: perfil(4) }),
     ).toMatchObject({ classId: sexto, open: true, zappyOn: true })
-    expect(await service.classSessionStatus({ institutionId: A, classId: quinto })).toMatchObject({
-      zappy: 'desligado',
-      open: false,
-      zappyOn: false,
-    })
+    expect(await service.classSessionStatus({ institutionId: A, classId: terceiro })).toMatchObject(
+      {
+        zappy: 'desligado',
+        open: false,
+        zappyOn: false,
+      },
+    )
     expect(
       await falha(() => service.classSessionStatus({ institutionId: B, classId: sexto })),
     ).toBeInstanceOf(SchoolNotFoundError)

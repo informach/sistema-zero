@@ -183,9 +183,12 @@ describe.skipIf(!target)('merged Kids course award / earned / purge in PostgreSQ
           work.push(award)
           await waitForLock(awardKey)
           expect(await observed()).toMatchObject({ ledger: 0, grants: 0, earned: 1, profiles: 1 })
-          expect(
-            (await journey.readSnapshot([owner])).profiles.get(owner.userId)?.earned.level,
-          ).toBe('noob')
+          // Trilhas por faixa (T7b): a premiação não mexe mais no registro da Jornada; o que foi
+          // ganho antes fica como estava (histórico, nunca retirado).
+          const earnedBefore = (await journey.readSnapshot([owner])).profiles.get(
+            owner.userId,
+          )?.earned
+          expect(earnedBefore?.level).toBe('noob')
           const purge = new DrizzleUserDataPurgeRepository(conn.db).purgeForUser({
             userIds: [owner.userId],
             accountId: owner.accountId,
@@ -205,10 +208,7 @@ describe.skipIf(!target)('merged Kids course award / earned / purge in PostgreSQ
             foreign_account: 1,
           })
           const frozen = (await journey.readSnapshot([owner])).profiles.get(owner.userId)!.earned
-          expect(frozen.level).toBe('coder')
-          expect(frozen.capabilities).toEqual(['studio', 'pinta'])
-          expect(frozen.courseAccess.entry).toContain('iniciante-2d')
-          expect(frozen.courseAccess.expanded).toContain('primeiros-passos-2d')
+          expect(frozen).toEqual(earnedBefore!)
           const grants = await conn.sql`select blocks from members.studio_block_grants
           where user_id=${owner.userId} and course_id=${courseId}`
           expect(grants[0]?.blocks).toEqual([blockType])

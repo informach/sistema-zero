@@ -467,6 +467,15 @@ describe('rotas do espaço da escola', () => {
       capacity: 41,
     })
     expect([grande.status, code(grande)]).toEqual([400, 'SCHOOL_INVALID'])
+    // Proteção do menor (07/12): o 6º ano sugere Inventor; Visionário (duas acima) tem código próprio.
+    const alta = await call(server, 'PATCH', `${base}/classes/${classId}`, gestao, {
+      ageBand: 'visionario',
+    })
+    expect([alta.status, code(alta), (alta.body?.error as { message?: string })?.message]).toEqual([
+      400,
+      'SCHOOL_CLASS_AGE_BAND_TOO_HIGH',
+      'Neste ano escolar (6º ano), a faixa da turma vai até Arquiteto: no máximo uma acima da sugerida (Inventor).',
+    ])
     const comPaula = await call(
       server,
       'PUT',

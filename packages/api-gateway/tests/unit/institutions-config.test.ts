@@ -149,6 +149,7 @@ describe('Instituições no gateway', () => {
         'members-internal-lesson-sets-list',
         'members-internal-lesson-set-get',
         'members-internal-lesson-evidence',
+        'members-internal-class-ranking',
         'members-internal-school-content-resolve',
         'members-internal-school-content-attempts',
         'members-internal-school-workshop-courses',
@@ -1029,6 +1030,7 @@ describe('Instituições no gateway', () => {
       ['POST', `${espaco}/classes`, 'institutions-space-school-class-create'],
       ['PATCH', `${espaco}/classes/${TURMA}`, 'institutions-space-school-class-update'],
       ['POST', `${espaco}/classes/${TURMA}/close`, 'institutions-space-school-class-close'],
+      ['PUT', `${espaco}/classes/${TURMA}/ranking`, 'institutions-space-school-class-ranking-set'],
       [
         'PUT',
         `${espaco}/classes/${TURMA}/teachers/${PESSOA}`,
@@ -1236,6 +1238,19 @@ describe('Instituições no gateway', () => {
       transforms: tokenInterno,
       maxBodyBytes: 4096,
     })
+    // Trilhas por faixa (T3): a turma vigente e o piso de cada perfil, só do HMAC members.
+    expect(
+      registry.resolve('POST', '/institutions/internal/profile-class-bands', 'v1')?.route,
+    ).toMatchObject({
+      id: 'institutions-internal-profile-class-bands',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+      transforms: tokenInterno,
+      maxBodyBytes: 8192,
+    })
+    expect(registry.resolve('GET', '/institutions/internal/profile-class-bands', 'v1')).toBe(
+      undefined,
+    )
     // E-3: os cursos aptos e as ofertas no espaço; as leituras do Members só do HMAC institutions.
     const OFERTA = '99999999-9999-4999-8999-999999999999'
     for (const [metodo, caminho, id] of [
@@ -1351,9 +1366,29 @@ describe('Instituições no gateway', () => {
       timeoutMs: 15_000,
     })
     expect(registry.resolve('POST', atencao, 'v1')).toBeUndefined()
+    // Trilhas por faixa (G1b): o ranking da turma, a régua das telas de turma, com o prazo do Members.
+    const ranking = `/institutions/space/${ID}/school/classes/${TURMA}/ranking`
+    expect(registry.resolve('GET', ranking, 'v1')?.route).toMatchObject({
+      id: 'institutions-space-school-class-ranking',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: tokenInterno,
+      rateLimit: { max: 120, by: 'principal' },
+      timeoutMs: 15_000,
+    })
+    expect(registry.resolve('PATCH', ranking, 'v1')).toBeUndefined()
+    expect(
+      registry.resolve('GET', '/institutions/school-student/class-ranking', 'v1')?.route,
+    ).toMatchObject({
+      id: 'institutions-school-student-class-ranking',
+      service: 'institutions',
+      transforms: tokenInterno,
+      timeoutMs: 15_000,
+    })
     // O que quem dá aula lê do Members: só leitura, com o token interno do Members.
     for (const [metodo, caminho, id] of [
-      ['GET', '/members/school/journey', 'members-school-journey'],
+      ['GET', '/members/school/band-tracks', 'members-school-band-tracks'],
       ['POST', '/members/school/lessons', 'members-school-lessons'],
       ['GET', '/members/school/library', 'members-school-library'],
       ['GET', '/members/school/formation', 'members-school-formation'],
@@ -1372,7 +1407,9 @@ describe('Instituições no gateway', () => {
       expect(rota?.maxBodyBytes).toBe(metodo === 'POST' ? 4096 : undefined)
     }
     expect(registry.resolve('GET', '/members/school/lessons', 'v1')).toBeUndefined()
-    expect(registry.resolve('POST', '/members/school/journey', 'v1')).toBeUndefined()
+    expect(registry.resolve('POST', '/members/school/band-tracks', 'v1')).toBeUndefined()
+    // A Jornada da escola saiu (trilhas por faixa, U3): a rota não existe mais na borda.
+    expect(registry.resolve('GET', '/members/school/journey', 'v1')).toBeUndefined()
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -1382,7 +1419,7 @@ describe('Instituições no gateway', () => {
     for (const [metodo, caminho] of [
       ['GET', alunos],
       ['GET', atencao],
-      ['GET', '/members/school/journey'],
+      ['GET', '/members/school/band-tracks'],
       ['POST', '/members/school/lessons'],
       ['GET', '/members/school/library'],
       ['GET', '/members/school/formation'],

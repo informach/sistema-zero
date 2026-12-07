@@ -65,10 +65,13 @@ test('paid adult course delivery is idempotent, uses adult licenses and revokes 
     await get('/access?audience=adult&refs=estudio-completo,pinta'),
   )
   expect(licenses.access).toEqual({ 'estudio-completo': true, pinta: false })
-  const progress = (await (await get('/gamification/me?audience=adult')).json()) as {
-    journey: { capabilities: string[] }
-  }
-  expect(progress.journey.capabilities).toEqual([])
+  // O adulto é Realizador (lote FA): a faixa e as ferramentas, sem etapa da Jornada adulta.
+  const progress = (await (await get('/gamification/me?audience=adult')).json()) as Record<
+    string,
+    unknown
+  > & { tools: { band: string } }
+  expect(progress.tools.band).toBe('realizador')
+  expect(progress).not.toHaveProperty('journey')
   const cancel = { event: 'canceled', subscriptionId: 'adult-qa-subscription' }
   expect((await webhook('/members/webhooks/subscription', cancel, 'adult-cancel-1')).status).toBe(
     200,

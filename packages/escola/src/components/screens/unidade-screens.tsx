@@ -421,8 +421,8 @@ export function SoProfessoresView({ data }: { data: UnitData }) {
               </div>
             )}
             <p className="escola-xs escola-sub">
-              A formação e a Jornada de cada professor aparecem em Formação. As criações de cada um
-              ficam com ele.
+              A formação de cada professor aparece em Formação. As criações de cada um ficam com
+              ele.
             </p>
           </section>
           <section className="escola-card" aria-labelledby="unidade-encontro">

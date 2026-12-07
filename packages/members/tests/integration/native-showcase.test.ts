@@ -37,6 +37,7 @@ test('Mural S2S exige ator original e usa o mesmo leitor nativo da rota de aluno
     },
   })
   grantLifetime(env.entitlements, { userId: accountId, courseRef: course.slug })
+  env.kidsJourneySnapshots.owners.set(profileId, accountId)
   const publicHeaders = {
       'content-type': 'application/json',
       'x-internal-token': token,
@@ -162,6 +163,7 @@ test('fonte factual atual não renova a janela Study nem troca a origem do perfi
       content: { kind: 'studio', initialProject: createBlankProjectSnapshot(blockId, 'Trabalho') },
     })
     grantLifetime(env.entitlements, { userId: accountId, courseRef: course.slug })
+    env.kidsJourneySnapshots.owners.set(profileId, accountId)
     const response = await env.app.handle(
       new Request('http://localhost/members/internal/showcase-eligibility', {
         method: 'POST',

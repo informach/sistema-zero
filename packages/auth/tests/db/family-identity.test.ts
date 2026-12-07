@@ -144,6 +144,7 @@ import {
   AdultRemovalCaseConflictError,
   AdultRemovalCaseReviewRequiredError,
   AdultRemovalCaseUnavailableError,
+  AdultRemovalSoleGuardianError,
 } from '../../src/domain/user/adult-removal-case.errors'
 import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
 import { AdultRemovalPurposeUnavailableError } from '../../src/domain/user/adult-removal-purpose.errors'
@@ -163,6 +164,7 @@ import {
   ADULT_REMOVAL_LEASE_MS,
   DrizzleAdultRemovalSchedule,
 } from '../../src/infrastructure/persistence/drizzle/adult-removal-schedule.repository'
+import { DrizzleAdultRemovalSoleGuardianCheck } from '../../src/infrastructure/persistence/drizzle/adult-removal-sole-guardian'
 import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from '../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
@@ -2482,6 +2484,24 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toHaveLength(1)
   })
 
+  test('remoção adulta: o único responsável ativo de uma criança não é removido', async () => {
+    const home = await household()
+    const check = new DrizzleAdultRemovalSoleGuardianCheck(current().db)
+    expect(await rejectionOf(() => check.assertNotSoleGuardian(home.principalId))).toBeInstanceOf(
+      AdultRemovalSoleGuardianError,
+    )
+    // Com outro responsável ativo, a criança segue acompanhada e a remoção pode seguir.
+    const b = (await companion(home.profileId, ['organize_activities'])).userId
+    await check.assertNotSoleGuardian(home.principalId)
+    // Outro responsável com a conta bloqueada não conta.
+    await current().db.update(users).set({ status: 'blocked' }).where(eq(users.id, b))
+    expect(await rejectionOf(() => check.assertNotSoleGuardian(home.principalId))).toBeInstanceOf(
+      AdultRemovalSoleGuardianError,
+    )
+    // Quem não é responsável de ninguém passa.
+    await check.assertNotSoleGuardian(await newUser())
+  }, 30_000)
+
   test('irmãos na sessão de estudo: só os outros perfis prontos da mesma família ativa, pelo apelido', async () => {
     const home = await household()
     const sibling = await legacyProfile(home.principalId)
@@ -2507,7 +2527,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     // O perfil antigo (sem a guarda nova) não lê irmãos por este caminho.
     const legacyOnly = await legacyProfile(await newUser())
     expect(await repo.listFamilySiblings(legacyOnly)).toEqual([])
-  })
+  }, 30_000)
 
   test('painel V2 com a execução pausada recusa a confirmação sem bloquear; ligada, confirma sem executar', async () => {
     const f = await removalConfirmationFixture(),

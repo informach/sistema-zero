@@ -18,6 +18,7 @@ import {
   accessWorkStarts,
   activityAttempts,
   attemptProjectRevisions,
+  coinEvents,
   participationEvidence,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -93,7 +94,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
   }
 
   const attemptOf = (body: Record<string, unknown>) =>
-    body.attempt as { id: string; version: number; state: string; completedAt: string | null }
+    body.attempt as {
+      id: string
+      activityId: string
+      version: number
+      state: string
+      completedAt: string | null
+    }
 
   async function save(kid: Child, attemptId: string, project: unknown, expectedRevision: number) {
     const text = JSON.stringify(project)
@@ -133,9 +140,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       },
     )
 
-  const complete = (kid: Child, attemptId: string, expectedVersion: number) =>
+  const complete = (
+    kid: Child,
+    attemptId: string,
+    expectedVersion: number,
+    operationId: string = randomUUID(),
+  ) =>
     h.call(h.studentHeaders(kid), 'POST', `/members/activity-attempts/${attemptId}/complete`, {
-      operationId: randomUUID(),
+      operationId,
       expectedVersion,
     })
 
@@ -145,7 +157,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
   const xpOf = async (profileId: string) =>
     (await h.db.select().from(xpEvents).where(eq(xpEvents.userId, profileId))).length
 
-  test('jogar obrigatório pendente impede concluir; concluída não gera XP', async () => {
+  test('jogar obrigatório pendente impede concluir; concluída rende como uma aula, uma vez', async () => {
     const kid = h.child()
     const started = await start(kid, await licensed(kid))
     expect(started.status).toBe(200)
@@ -162,13 +174,25 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(early.status).toBe(422)
     expect(early.body.error?.code).toBe('ATTEMPT_INCOMPLETE')
     expect(attemptOf((await get(kid, attempt.id)).body).state).toBe('in_progress')
+    // A tentativa recusada não premia nada.
+    expect(await xpOf(kid.profileId)).toBe(0)
     expect((await play(kid, attempt.id, 1, true)).status).toBe(200)
-    const done = await complete(kid, attempt.id, current.version)
+    const completeOperation = randomUUID()
+    const done = await complete(kid, attempt.id, current.version, completeOperation)
     expect(done.status).toBe(200)
     expect(attemptOf(done.body)).toMatchObject({ state: 'completed' })
     expect(attemptOf(done.body).completedAt).not.toBeNull()
     expect((done.body.attempt as { completionMode: string }).completionMode).toBe('with_support')
-    expect(await xpOf(kid.profileId)).toBe(0)
+    // Trilhas por faixa (G2): a atividade concluída rende 10 XP e 5 moedas, na mesma transação.
+    const xp = await h.db.select().from(xpEvents).where(eq(xpEvents.userId, kid.profileId))
+    expect(xp.map((e) => [e.sourceType, e.sourceId, e.amount])).toEqual([
+      ['activity_complete', attempt.activityId, 10],
+    ])
+    const coins = await h.db.select().from(coinEvents).where(eq(coinEvents.userId, kid.profileId))
+    expect(coins.map((e) => [e.sourceType, e.amount])).toEqual([['activity_complete', 5]])
+    // O mesmo pedido de novo (a mesma operação) não premia de novo.
+    expect((await complete(kid, attempt.id, current.version, completeOperation)).status).toBe(200)
+    expect(await xpOf(kid.profileId)).toBe(1)
     const completed = attemptOf(done.body)
     const restart = () =>
       h.call(h.studentHeaders(kid), 'POST', `/members/activity-attempts/${attempt.id}/restarts`, {

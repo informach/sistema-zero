@@ -62,7 +62,7 @@ describe('Ranking geral paginado', () => {
         isMe: false,
         firstName: 'Bia',
         photoUrl: null,
-        levelSlug: 'noob',
+        division: null,
       },
       {
         position: 2,
@@ -70,7 +70,7 @@ describe('Ranking geral paginado', () => {
         isMe: false,
         firstName: 'Caio',
         photoUrl: null,
-        levelSlug: 'noob',
+        division: null,
         profileId: TIED_PUBLIC,
       },
     ])
@@ -80,7 +80,7 @@ describe('Ranking geral paginado', () => {
       isMe: true,
       firstName: 'Lia',
       photoUrl: null,
-      levelSlug: 'noob',
+      division: null,
     })
     expect(body.items[0]).not.toHaveProperty('userId')
     expect(body.items[0]).not.toHaveProperty('accountId')
@@ -254,10 +254,10 @@ describe('Ranking geral paginado', () => {
   })
 })
 
-describe('Ranking adulto: foto e etapa só de quem mostra o perfil', () => {
+describe('Ranking adulto: foto só de quem mostra o perfil, sem etapa', () => {
   test('a foto de quem não mostra o perfil não sai do members; a própria pessoa vê a dela', async () => {
     let nickname: string | null = 'Lua Criadora'
-    const { app, courses, entitlements, gamification, avatar, adultJourney } = buildApp({
+    const { app, courses, entitlements, gamification, avatar } = buildApp({
       now: new Date('2026-09-06T12:01:00.000Z'),
       authGateway: {
         getAccountIdentities: async () => [],
@@ -268,20 +268,6 @@ describe('Ranking adulto: foto e etapa só de quem mostra o perfil', () => {
       },
     })
     const course = seedSampleCourse(courses, 'ranking-adulto', 'published', 'adult')
-    await adultJourney.configure(
-      {
-        schemaVersion: 1,
-        stages: [
-          {
-            id: 'aprendiz',
-            title: 'Aprendiz',
-            requirements: [{ courseId: course.courseId, milestone: 'complete' }],
-            capabilities: [],
-          },
-        ],
-      },
-      0,
-    )
     for (const id of [ME, TIED_PUBLIC, TIED_PRIVATE]) {
       grantLifetime(entitlements, { userId: id, courseRef: course.slug })
       await gamification.award({
@@ -323,17 +309,16 @@ describe('Ranking adulto: foto e etapa só de quem mostra o perfil', () => {
     )
     expect(response.status).toBe(200)
     const body = (await response.json()) as RankingLeaderboardView
-    const stage = { position: 1, total: 2, title: 'Aprendiz' }
     const publicRow = body.items.find((entry) => entry.profileId === TIED_PUBLIC)
     const privateRow = body.items.find((entry) => !entry.isMe && entry.profileId === undefined)
     expect(publicRow).toMatchObject({
       firstName: 'Lua Criadora',
       photoUrl: `https://cdn.exemplo/${TIED_PUBLIC}.png`,
-      journey: stage,
     })
     expect(privateRow?.photoUrl).toBeNull()
-    expect(privateRow).not.toHaveProperty('journey')
-    expect(body.me).toMatchObject({ photoUrl: `https://cdn.exemplo/${ME}.png`, journey: stage })
+    expect(body.me).toMatchObject({ photoUrl: `https://cdn.exemplo/${ME}.png` })
+    // O adulto é Realizador (lote FA): nenhuma linha leva a etapa da Jornada adulta.
+    expect(JSON.stringify(body)).not.toContain('"journey"')
     expect(JSON.stringify(body)).not.toContain('Pessoa')
     nickname = null
     const unavailable = await app.handle(

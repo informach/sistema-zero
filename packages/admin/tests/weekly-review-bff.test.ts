@@ -136,7 +136,7 @@ const learning = {
   scope: 'tudo',
   parentActivation: { newParents: 20, activated: 12, rate: 0.6 },
   weeklyUsage: [{ weekStart: WEEK, activeChildren: 12, minutes: 340 }],
-  journeyLevels: [],
+  bandCounts: [],
   activitySteps: [],
   courseRatings: [],
   biggestDrops: [],

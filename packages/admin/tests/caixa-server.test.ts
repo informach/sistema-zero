@@ -89,7 +89,6 @@ function baseRoutes(): typeof routes {
         ],
       },
     },
-    '/members/admin/journey/masteries/submissions': { status: 200, body: { submissions: [] } },
     '/arquipelago/admin/revisoes': { status: 200, body: { revisoes: [] } },
     '/members/admin/teacher-threads': {
       status: 200,

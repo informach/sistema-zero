@@ -109,8 +109,8 @@ Dois caminhos com o mesmo resultado: o script `scripts/cursos/cadastrar-curso.ts
 "Por script"), que faz os passos 1 a 7 a partir da pasta do curso, ou o Admin de staging, na lente
 **Kids**, em Conteúdo → Cursos.
 
-1. **Curso.** Criar o curso (ou abrir o que já existe: os cursos da Jornada do Criador nascem do
-   seed `packages/members/scripts/seed-creator-journey.ts`, com módulo e aulas reservados).
+1. **Curso.** Criar o curso (ou abrir o que já existe: os cursos antigos da Jornada do Criador
+   nasceram do seed da Jornada, que saiu no lote FK de 07/12/2026, com módulo e aulas reservados).
    - Preencher com o `modulos.md`: título, subtítulo, descrição, capa, nível e trilha.
    - Em "Ferramentas que este curso libera no Estúdio", marcar os blocos do `blocos.json`.
 2. **Módulos e aulas.** No editor do curso, um módulo por linha do `modulos.md`, com o resumo, e as

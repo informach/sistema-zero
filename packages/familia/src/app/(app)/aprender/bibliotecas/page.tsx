@@ -11,6 +11,7 @@ import { canViewParentArea } from '@/lib/parent-view-session'
 import { isOwnCheckoutSession } from '@/server/own-checkout'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { getSession } from '@/server/session'
+import { shell } from '@/server/shell'
 import { NEW_CHILD_HREF } from '../../minha-familia/parent-routes'
 
 export const dynamic = 'force-dynamic'
@@ -37,6 +38,9 @@ export default async function LibrariesPage({
           name: entry.kind === 'legacy_profile' ? entry.profile.name : entry.profile.label,
         }))
       : []
+  // Os nomes das áreas (editáveis no admin): as etiquetas "Matemática · Explorador" das atividades.
+  const bands = parent ? await shell.members.ageBandsReadonly().catch(() => null) : null
+  const areaNames = Object.fromEntries((bands?.areas ?? []).map((area) => [area.slug, area.name]))
   const requested = (await searchParams).crianca
   const child = chosenLibraryChild(children, typeof requested === 'string' ? requested : null)
 
@@ -78,6 +82,7 @@ export default async function LibrariesPage({
               viewerId={viewerId}
               kids={children}
               child={child}
+              areaNames={areaNames}
             />
             {/* A vitrine é da conta (a compra é da família): só a sessão regular própria compra. */}
             {isOwnCheckoutSession(session) ? <LibraryOffers viewerId={viewerId} /> : null}

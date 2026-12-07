@@ -101,7 +101,7 @@ export const controls = {
 }
 
 /** A regra da escola no 5º ano: a conversa com o Zappy desligada, também em casa. */
-export const schoolSeat = { aiChat: false, reason: 'ano' }
+export const schoolSeat = { aiChat: false, reason: 'faixa' }
 
 export async function bodyOf(request) {
   let raw = ''

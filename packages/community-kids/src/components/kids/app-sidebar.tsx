@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
+import { rankingShownFor } from '@/lib/gamification-label'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
 import { useFocusMode } from './focus-mode'
 import { HelpShortcut } from './help-shortcut'
@@ -165,6 +166,7 @@ export function AppSidebar({
   arquipelagoLiberado = false,
   walls = null,
   parentAreaHref,
+  bandLabel = null,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
@@ -177,6 +179,8 @@ export function AppSidebar({
   walls?: NavWalls | null
   /** A "Área dos pais" do menu do avatar: o login do Sistema Zero Família. */
   parentAreaHref?: string
+  /** O nome da faixa da criança (no cartão do menu). */
+  bandLabel?: string | null
 }) {
   const pathname = usePathname()
   // Modo foco da aula: o aluno pode esconder o menu p/ ganhar área útil (só em
@@ -223,7 +227,10 @@ export function AppSidebar({
         aria-label="Navegação principal"
         className="mt-6 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain"
       >
-        {visibleNavItems(NAV_ITEMS, arquipelagoLiberado).map((item) => {
+        {visibleNavItems(NAV_ITEMS, {
+          arquipelagoLiberado,
+          rankingShown: rankingShownFor(gamification),
+        }).map((item) => {
           const filhos = visibleChildren(item, tools, walls)
           const active = isNavActive(pathname, item.href, navMatch(item))
           if (!filhos.length) return <NavLink key={item.href} item={item} active={active} />
@@ -252,6 +259,7 @@ export function AppSidebar({
           direction="up"
           variant="card"
           parentAreaHref={parentAreaHref}
+          bandLabel={bandLabel}
         />
       </div>
     </aside>

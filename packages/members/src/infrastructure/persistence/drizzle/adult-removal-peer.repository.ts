@@ -10,7 +10,7 @@ import {
 } from '@sistemazero/core/account-removal/peer'
 import { AdultRemovalPurposeRequestSchema } from '@sistemazero/core/account-removal/purpose'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, inArray, isNull, ne, notExists, or, type SQL, sql } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull, ne, notExists, or, type SQL, sql } from 'drizzle-orm'
 import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core'
 import { AdultRemovalPeerConflictError } from '../../../domain/account-removal/peer-errors'
 import { AdultRemovalPurposeUnavailableError } from '../../../domain/account-removal/purpose-source'
@@ -24,7 +24,10 @@ import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.re
 import { assertAdultContactArtifacts, eraseAdultLegacyContacts } from './adult-contact-erasure'
 import { readAdultCreationInventory } from './adult-removal-creation-inventory'
 import { eraseAdultConversationsInTransaction } from './conversation-adult-erasure.repository'
+import { eraseCanonicalSubjectCreationsOn } from './creation-subject-erasure'
 import type { Database } from './db'
+import { DrizzlePensaProjectRepository } from './pensa-project.repository'
+import { lockPensaAccount } from './pensa-reservations'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityGuardianDemoRevisions,
@@ -77,7 +80,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v5'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v6'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -191,6 +194,12 @@ const LESSON_FACTS: {
 // Ordem respeita as FKs: submissões de maestria levam revisões/selos em cascata.
 const DELETE_STEPS: Step[] = [
   { key: 'adult_profiles', table: adultProfiles, where: (a) => eq(adultProfiles.userId, a) },
+  // v6: as avaliações de curso do próprio adulto (sujeito adulto); a da criança de UUID igual fica.
+  {
+    key: 'course_ratings',
+    table: courseRatings,
+    where: (a) => and(eq(courseRatings.userId, a), eq(courseRatings.subjectKind, 'adult_account')),
+  },
   {
     key: 'adult_journey_grants',
     table: adultJourneyGrants,
@@ -342,6 +351,9 @@ const DELETE_STEPS: Step[] = [
 /**
  * Adultos com arquivos no armazenamento ou histórico sob controle próprio (conversas pausadas,
  * Pensa compartilhado): só CONTA. Apagar exige limpeza de objetos e revisão própria (046003).
+ * Desde a política v6, as criações do adulto (V1 e canônicas) saem antes desta contagem, pelo
+ * apagamento de um sujeito; as chaves continuam aqui (o contrato exige todas) e contam zero, salvo
+ * linha que o apagamento não cobre.
  */
 const RETAINED_STEPS: Step[] = [
   ...LESSON_FACTS.map((step) => ({
@@ -375,7 +387,9 @@ const RETAINED_STEPS: Step[] = [
   {
     key: 'ambiguous_course_ratings',
     table: courseRatings,
-    where: (a) => eq(courseRatings.userId, a),
+    // v6: só a avaliação do sujeito adulto (o tipo é obrigatório desde a J2b-2). A do perfil de
+    // UUID igual é da criança e não trava; a do adulto já saiu em DELETE_STEPS.
+    where: (a) => and(eq(courseRatings.userId, a), eq(courseRatings.subjectKind, 'adult_account')),
   },
   {
     key: 'adult_namespace_bindings',
@@ -536,6 +550,10 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`},0))`,
         )
+        // A trava de uso da IA da conta, logo depois da conta (a ordem dos escritores do Pensa e da
+        // exclusão da criança): o Pensa e o uso da IA do adulto saem nesta transação (v6).
+        await budget()
+        await lockPensaAccount(tx, accountId)
         await budget()
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${accountId}`},0))`,
@@ -643,6 +661,55 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
             ...conversationEffects.retained,
             ...contacts.retained,
           }
+        // Política v6 (07/12/2026): as criações do adulto nos dois armazenamentos, pelo
+        // apagamento de um sujeito (o mesmo da exclusão da criança), com o recibo e a retirada dos
+        // prefixos no R2 (`creation_subject_erasures`). O perfil de UUID igual é outro sujeito e
+        // fica. As âncoras, os marcadores e o livro da virada seguem como antes. O que o
+        // apagamento não pôde resolver agora (cópia de galeria sem pasta) desfaz a purga, e o Auth
+        // tenta de novo.
+        assertPurposeCurrent()
+        const creations = await eraseCanonicalSubjectCreationsOn(
+          tx,
+          { kind: 'adult_account', accountId },
+          budget,
+          { now: this.clock(), accountIds: [accountId] },
+        )
+        if (creations.pending.length) throw new AdultRemovalPurposeUnavailableError()
+        for (const [table, value] of Object.entries(creations.deleted)) deleted[table] = value ?? 0
+        assertPurposeCurrent()
+        // v6: os projetos do Pensa do próprio adulto (público adulto), com a retirada dos arquivos
+        // agendada pelo `deleteData`, e os registros de uso da IA dele (só métricas, sem conteúdo;
+        // o total diário da conta em `ai_usage_daily` fica como comprovante). Os usos das crianças
+        // pagos por esta conta e os projetos de outros ficam.
+        const pensa = new DrizzlePensaProjectRepository(this.db, this.clock)
+        const ownedPensa = await tx
+          .select()
+          .from(pensaProjects)
+          .where(and(eq(pensaProjects.userId, accountId), eq(pensaProjects.audience, 'adult')))
+          .orderBy(asc(pensaProjects.id))
+          .for('update')
+        for (const project of ownedPensa) {
+          // O dono adulto do projeto (o Pensa adulto exige perfil = conta).
+          const actor = {
+            profileId: project.userId,
+            accountId: project.accountId,
+            privileged: false,
+            audience: 'adult' as const,
+          }
+          await budget()
+          const state = await pensa.load(tx, actor, project.id)
+          await budget()
+          await pensa.deleteData(tx, actor, state, this.clock())
+          deleted.pensa_projects = (deleted.pensa_projects ?? 0) + 1
+        }
+        await budget()
+        deleted.studio_ai_runs = (
+          await tx
+            .delete(studioAiRuns)
+            .where(and(eq(studioAiRuns.userId, accountId), eq(studioAiRuns.audience, 'adult')))
+            .returning({ one: sql<number>`1` })
+        ).length
+        assertPurposeCurrent()
         for (const step of DELETE_STEPS) {
           assertPurposeCurrent()
           const rows = await tx

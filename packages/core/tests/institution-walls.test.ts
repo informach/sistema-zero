@@ -517,13 +517,13 @@ describe('os textos do mural (seção 13)', () => {
   test('o cartão "Quem cuida deste mural"', () => {
     expect(wallCareTexts('escola')).toEqual({
       title: 'Quem cuida deste mural',
-      text: 'A equipe do Sistema Zero e a escola cuidam do que aparece aqui. Publicar um jogo no mural da escola conta para a sua Jornada.',
+      text: 'A equipe do Sistema Zero e a escola cuidam do que aparece aqui.',
     })
     expect(wallCareTexts('clinica').text).toBe(
-      'A equipe do Sistema Zero e a clínica cuidam do que aparece aqui. Publicar um jogo no mural da clínica conta para a sua Jornada.',
+      'A equipe do Sistema Zero e a clínica cuidam do que aparece aqui.',
     )
     expect(wallCareTexts('parceira').text).toBe(
-      'A equipe do Sistema Zero e o projeto cuidam do que aparece aqui. Publicar um jogo no mural do projeto conta para a sua Jornada.',
+      'A equipe do Sistema Zero e o projeto cuidam do que aparece aqui.',
     )
   })
 

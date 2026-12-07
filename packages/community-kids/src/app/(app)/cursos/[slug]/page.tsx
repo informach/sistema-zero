@@ -1,22 +1,16 @@
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
 import { courseAccessPeriodText } from '@sistemazero/member-shell/lib/course-view'
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { CourseTrail } from '@/components/kids/course-trail'
 import { KidsBand } from '@/components/kids/kids-band'
-import {
-  journeyLockLevel,
-  journeyLockReason,
-  KidsLockedCourse,
-} from '@/components/kids/kids-locked-course'
 import { PublicationStatus } from '@/components/kids/publication-status'
-import { courseBadge } from '@/lib/course-badge'
+import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
-import { getGamificationReadonly, getMyCourse } from '@/server/members'
+import { getMyCourse } from '@/server/members'
 import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
@@ -26,20 +20,12 @@ export default async function CoursePage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>
-  // `?de=` guarda de onde a criança veio (só a home emite). Ausente → trilha do curso.
+  // `?de=` guarda de onde a criança veio (a home ou uma trilha). Ausente → Trilhas.
   searchParams: Promise<{ de?: string }>
 }) {
   const [{ slug }, { de }] = await Promise.all([params, searchParams])
   const { status, body } = await getMyCourse(slug)
   if (status === 404 || status === 403) notFound()
-  if (status === 423)
-    return (
-      <KidsLockedCourse
-        body={body}
-        reason={journeyLockReason(body)}
-        requiredLevel={journeyLockLevel(body)}
-      />
-    )
   if (status !== 200 || !body) throw new Error('Falha ao carregar o curso')
   const course = body
   if (course.viewMode === 'content_preview')
@@ -49,10 +35,11 @@ export default async function CoursePage({
       </KidsBand>
     )
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
-  const gamification = await getGamificationReadonly().catch(() => null)
 
   const accessPeriod = courseAccessPeriodText(course.accessPeriod)
-  const pendingPublication = courseBadge(course) === 'publicar'
+  // A aula do projeto do Mural quando a publicação está pendente (lote FC1: vale para todo curso).
+  const publicationLessonId = coursePublicationLesson(course)
+  const pendingPublication = publicationLessonId !== null
   const delivery =
     pendingPublication && course.id
       ? await shell.hub.myShowcaseDeliveryReadonly(course.id).catch(() => null)
@@ -64,8 +51,7 @@ export default async function CoursePage({
     deliveryState === 'pending' || deliveryState === 'delivered'
       ? courseMuralHref(await getMyWallsReadonly())
       : undefined
-  const journey = kidsJourneyAccess(gamification?.status === 200 ? gamification.body : null)
-  const back = resolveCourseBack(de, course, journey)
+  const back = resolveCourseBack(de)
   return (
     <>
       <KidsBand tone="creme" innerClassName="pt-6 pb-2 md:pt-8 md:pb-2">
@@ -105,24 +91,17 @@ export default async function CoursePage({
             ) : null}
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               Abra a aula do projeto, confira a versão que você criou e use Compartilhar no Estúdio.
-              Depois que a publicação for confirmada, este curso contará na sua jornada.
+              Depois que a publicação for confirmada, o seu jogo aparece no Mural para a turma
+              jogar.
             </p>
-            {course.showcaseLessonId ? (
+            {publicationLessonId ? (
               <Link
-                href={`/cursos/${encodeURIComponent(course.slug)}/aulas/${encodeURIComponent(course.showcaseLessonId)}`}
+                href={`/cursos/${encodeURIComponent(course.slug)}/aulas/${encodeURIComponent(publicationLessonId)}`}
                 className="sz-btn-gradient mt-5 px-6"
               >
                 Abrir projeto para publicar
               </Link>
-            ) : (
-              <p className="mt-3 text-sm text-muted-foreground">
-                A aula de publicação não está disponível agora. O que você concluiu continua
-                guardado.
-                <Link href="/recados" className="ml-1 font-bold text-primary underline">
-                  Falar com a equipe
-                </Link>
-              </p>
-            )}
+            ) : null}
           </section>
         </KidsBand>
       ) : null}

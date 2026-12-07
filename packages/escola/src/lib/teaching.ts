@@ -1,3 +1,4 @@
+import { type BandNames, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import {
   formatSchoolCsv,
   SCHOOL_ACTIVITY_CONTENT_KIND_LABELS,
@@ -9,7 +10,6 @@ import {
   type SchoolActivityRowProgress,
   type SchoolActivityView,
   type SchoolClassView,
-  type SchoolJourneyStageView,
   type SchoolLibraryActivityView,
   type SchoolMessageView,
   type SchoolTeacherAttentionView,
@@ -20,20 +20,20 @@ import { formatDay, joinNames, plural } from './escola-format'
 
 /**
  * As regras puras das telas do professor (A3, P1 a P9): os nomes das atividades, as contas do
- * andamento, as frases da turma, da Jornada e da Biblioteca Escolar e a planilha do resultado.
+ * andamento, as frases da turma, dos cursos e da Biblioteca Escolar e a planilha do resultado.
  * Testadas sem Next (`tests/professor-rules.test.ts`).
  */
 
 // ── A atividade ─────────────────────────────────────────────────────────────────────────────
 
-/** "Jornada · A Chave do Farol · aula 3" ou "Biblioteca Escolar · Grupos que multiplicam". */
+/** "Curso · A Chave do Farol · aula 3" ou "Biblioteca Escolar · Grupos que multiplicam". */
 export function teacherActivityLabel(content: SchoolActivityContentView): string {
   if (content.kind === 'jornada_aula')
-    return `Jornada · ${content.parentTitle}${content.number ? ` · aula ${content.number}` : ` · ${content.title}`}`
+    return `Curso · ${content.parentTitle}${content.number ? ` · aula ${content.number}` : ` · ${content.title}`}`
   return `${SCHOOL_ACTIVITY_CONTENT_KIND_LABELS.biblioteca_atividade} · ${content.title}`
 }
 
-/** O título do detalhe: "Jornada · A Chave do Farol · aula 3: A luz do farol" ou o da atividade. */
+/** O título do detalhe: "Curso · A Chave do Farol · aula 3: A luz do farol" ou o da atividade. */
 export function teacherActivityTitle(content: SchoolActivityContentView): string {
   if (content.kind === 'jornada_aula')
     return content.number
@@ -178,10 +178,15 @@ const ZAPPY_PHRASES: Readonly<Record<SchoolZappyRule, string>> = {
 }
 
 /** "Escola Ipê Amarelo · tarde · Biblioteca Escolar contratada · conversa com o Zappy desligada". */
-export function classSubtitle(klass: SchoolClassView, schoolName: string | null): string {
+export function classSubtitle(
+  klass: SchoolClassView,
+  schoolName: string | null,
+  names: BandNames = DEFAULT_BAND_NAMES,
+): string {
   return [
     schoolName,
     SCHOOL_CLASS_SHIFT_LABELS[klass.shift].toLocaleLowerCase('pt-BR'),
+    `faixa ${names.label(klass.ageBand)}`,
     klass.libraryCovered ? 'Biblioteca Escolar contratada' : 'sem a Biblioteca Escolar',
     ZAPPY_PHRASES[klass.zappy],
   ]
@@ -203,64 +208,6 @@ export function sessionZappyText(rule: SchoolZappyRule, closesAt: string | null)
   return closesAt
     ? `Nesta turma a conversa só funciona quando você liga, e desliga sozinha no fim da aula (${closesAt}). As conversas ficam no registro da atividade, para você ler.`
     : 'Nesta turma a conversa só funciona quando você liga, e desliga sozinha no fim da aula.'
-}
-
-// ── A Jornada (P4) ──────────────────────────────────────────────────────────────────────────
-
-/** Quantas aulas do posto a conta já fez (a Jornada do professor). */
-export function stageProgress(stage: Pick<SchoolJourneyStageView, 'courses'>): {
-  done: number
-  total: number
-} {
-  const lessons = stage.courses.flatMap((course) => course.lessons)
-  return { done: lessons.filter((l) => l.completedAt !== null).length, total: lessons.length }
-}
-
-const COURSE_ROLE_TAGS = { base2d: '2D', base3d: '3D', mission: 'Missão' } as const
-
-/** "A Chave do Farol · 2D" ou "Missão · O Jardim Secreto". */
-export function journeyCourseTitle(course: {
-  role: keyof typeof COURSE_ROLE_TAGS
-  title: string
-}): string {
-  return course.role === 'mission'
-    ? `Missão · ${course.title}`
-    : `${course.title} · ${COURSE_ROLE_TAGS[course.role]}`
-}
-
-/**
- * O que a escola já fez com cada aula, nas turmas de quem lê: "atribuída ao 5º A e ao 5º B" e "em
- * andamento no 5º B". Lê as atividades abertas e encerradas (a lista do serviço).
- */
-export function lessonUse(
-  activities: readonly SchoolActivityView[],
-): Map<string, { assigned: string[]; running: string[] }> {
-  const out = new Map<string, { assigned: string[]; running: string[] }>()
-  for (const activity of activities) {
-    if (activity.content.kind !== 'jornada_aula' || activity.status === 'rascunho') continue
-    const entry = out.get(activity.content.id) ?? { assigned: [], running: [] }
-    if (!entry.assigned.includes(activity.className)) entry.assigned.push(activity.className)
-    if (activity.status === 'ativa' && !entry.running.includes(activity.className))
-      entry.running.push(activity.className)
-    out.set(activity.content.id, entry)
-  }
-  return out
-}
-
-/** "ao 5º A e ao 5º B". */
-export function toClasses(names: readonly string[]): string {
-  return joinNames(names.map((name) => `ao ${name}`))
-}
-
-/** A frase da aula na linha do mapa: o que a conta fez e o que as turmas fazem. */
-export function lessonLine(
-  lesson: { completedAt: string | null },
-  use: { assigned: string[]; running: string[] } | undefined,
-): string {
-  const mine = lesson.completedAt ? 'Você fez' : 'Você ainda não fez'
-  if (use?.running.length) return `${mine} · em andamento no ${joinNames(use.running)}`
-  if (use?.assigned.length) return `${mine} · atribuída ${toClasses(use.assigned)}`
-  return mine
 }
 
 // ── A Biblioteca Escolar (P3) ───────────────────────────────────────────────────────────────
@@ -299,6 +246,11 @@ export function libraryByTime(
 /** As turmas que a Biblioteca Escolar cobre, entre as de quem lê ("5º A e 5º B"). */
 export function coveredClasses(classes: readonly SchoolClassView[]): string[] {
   return classes.filter((klass) => klass.libraryCovered).map((klass) => klass.name)
+}
+
+/** "ao 5º A e ao 5º B". */
+export function toClasses(names: readonly string[]): string {
+  return joinNames(names.map((name) => `ao ${name}`))
 }
 
 /** O selo da atividade no catálogo: "Atribuída ao 5º A" ou "Feita pelo 5º B". */

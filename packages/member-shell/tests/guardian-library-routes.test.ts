@@ -122,6 +122,29 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
         query: { limit: '10', libraryId: library },
       },
     ])
+    // O filtro pela faixa (U2) segue ao members; sem a biblioteca ou só metade dele, 400.
+    const filtered = await routes.catalogue.GET(
+      parentRequest(
+        `http://fixture/api/familia/bibliotecas?libraryId=${library}&limit=10&band=explorador&bandMode=faixa`,
+      ),
+      params({ profileId: profile }),
+    )
+    expect(filtered.status).toBe(200)
+    expect(calls.at(-1)?.query).toEqual({
+      limit: '10',
+      libraryId: library,
+      band: 'explorador',
+      bandMode: 'faixa',
+    })
+    for (const bad of ['band=explorador', `libraryId=${library}&bandMode=desafio`])
+      expect(
+        (
+          await routes.catalogue.GET(
+            parentRequest(`http://fixture/api/familia/bibliotecas?${bad}`),
+            params({ profileId: profile }),
+          )
+        ).status,
+      ).toBe(400)
   })
 
   test('sugerir repassa o corpo e remonta a resposta pelo contrato', async () => {

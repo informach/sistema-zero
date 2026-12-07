@@ -101,7 +101,7 @@ const dueOn = (raw: Body) => {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null
 }
 
-/** O conteúdo da atividade: a aula da Jornada ou a atividade da Biblioteca Escolar. */
+/** O conteúdo da atividade: a aula do curso ou a atividade da Biblioteca Escolar. */
 const activityContent = (raw: Body) => {
   const value = raw.content
   if (!isRecord(value)) return null
@@ -240,7 +240,32 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
               ? b.capacity
               : null,
         zappyRule: (b) => text(b, 'zappyRule', 20, false),
+        ageBand: (b) => text(b, 'ageBand', 20, false),
+        rankingEnabled: optionalFlag('rankingEnabled'),
       }),
+  },
+  {
+    // Trilhas por faixa: a faixa da turma e o ranking da turma nos tablets. Nada mais da turma muda
+    // por aqui (o serviço das escolas valida a faixa).
+    method: 'PATCH',
+    pattern: ['turmas', ':id'],
+    upstream: ({ id }) => `/classes/${id}`,
+    roles: ORGANIZAR,
+    body: (raw) =>
+      pick(raw, {
+        ageBand: (b) => text(b, 'ageBand', 20, false),
+        rankingEnabled: optionalFlag('rankingEnabled'),
+      }),
+  },
+  {
+    // Trilhas por faixa (U3, aba Combinados): o ranking da turma nos tablets. Quem dá aula na turma
+    // também decide (o serviço das escolas confere a turma da professora).
+    method: 'PUT',
+    pattern: ['turmas', ':id', 'ranking'],
+    upstream: ({ id }) => `/classes/${id}/ranking`,
+    roles: EQUIPE,
+    body: (raw) =>
+      pick(raw, { enabled: (b) => (typeof b.enabled === 'boolean' ? b.enabled : null) }),
   },
   {
     method: 'POST',

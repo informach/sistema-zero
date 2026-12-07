@@ -23,6 +23,8 @@ import {
   ACTIVITY_LIBRARY_ERROR_STATUS,
   ActivityPublicationRefusedError,
 } from '../../domain/activity-library/errors'
+import { BAND_AUTHORING_ERROR_STATUS } from '../../domain/band-authoring/band-authoring'
+import { BAND_TRACK_ERROR_STATUS } from '../../domain/band-tracks/band-tracks'
 import {
   CenarioArquivoAusenteError,
   CenarioArquivoSaindoError,
@@ -31,11 +33,7 @@ import {
   CenarioInvalidoError,
   CenarioRegioesDesligadasError,
 } from '../../domain/cenarios/cenarios.errors'
-import {
-  CourseJourneyLockedError,
-  CourseMovedError,
-  QuizCooldownError,
-} from '../../domain/course/course.errors'
+import { CourseMovedError, QuizCooldownError } from '../../domain/course/course.errors'
 import {
   CreationClientOutdatedError,
   CreationPartMissingError,
@@ -75,6 +73,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   ...ACTIVITY_ATTEMPT_ERROR_STATUS,
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
   ...EDITORIAL_ERROR_STATUS,
+  ...BAND_AUTHORING_ERROR_STATUS,
+  ...BAND_TRACK_ERROR_STATUS,
   ...LESSON_QUESTION_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,
@@ -90,7 +90,6 @@ const DOMAIN_STATUS: Record<string, number> = {
   COURSE_PUBLICATION_LEASE_LOST: 409,
   KIDS_JOURNEY_CONFLICT: 409,
   PROFILE_ADMISSION_INSTITUTIONAL_ORIGIN: 409,
-  MASTERY_ACCESS_UNAVAILABLE: 409,
   KIDS_JOURNEY_PREPARATION_MISSING: 404,
   KIDS_JOURNEY_CATALOG_BUSY: 409,
   KIDS_JOURNEY_INITIALIZING: 503,
@@ -179,7 +178,6 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_ACTIVITY_UNAVAILABLE: 409,
   LESSON_CURRICULUM_REFS_INVALID: 400,
   LESSON_LOCKED: 423,
-  COURSE_CAREER_LOCKED: 423,
   ATTACHMENT_NOT_FOUND: 404,
   CONTENT_NOT_FOUND: 404,
   ENTITLEMENT_NOT_FOUND: 404,
@@ -213,11 +211,9 @@ const DOMAIN_STATUS: Record<string, number> = {
   // Cursos ao vivo (14/10/2026).
   COURSE_MODALITY_LOCKED: 409,
   LIVE_LESSON_CLOSED: 403,
-  CAREER_SLOT_CONFLICT: 409,
   CONCURRENCY_CONFLICT: 409,
   COURSE_EQUIVALENCE_IN_USE: 409,
   NO_PUBLISHED_LESSON: 409,
-  NO_SHOWCASE_BLOCK: 409,
   PINTA_CHAIN_TYPE_MISMATCH: 409,
   ART_SLOT_CONFLICT: 409,
   QUIZ_GATE_NOT_PASSED: 409,
@@ -309,11 +305,6 @@ export function buildErrorResponse(input: {
       | { digests: string[] }
       | { familias: string[] }
       | { issues: readonly ActivityPublicationIssue[] }
-    careerLock?: {
-      reason: 'future-tier' | 'foundation-first' | 'tier-reward'
-      requiredLevel?: string
-      curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement
-    }
   }
   /** Cabeçalhos da resposta de erro (hoje só o `retry-after` da fonte das criações pausada). */
   headers?: Record<string, string>
@@ -341,20 +332,6 @@ export function buildErrorResponse(input: {
         moved: {
           courseSlug: error.courseSlug,
           ...(error.lessonId ? { lessonId: error.lessonId } : {}),
-        },
-      },
-    }
-  }
-
-  if (error instanceof CourseJourneyLockedError) {
-    return {
-      status: 423,
-      body: {
-        ...envelope(error.code, error.message),
-        careerLock: {
-          reason: error.reason,
-          ...(error.requiredLevel ? { requiredLevel: error.requiredLevel } : {}),
-          ...(error.curriculum ? { curriculum: error.curriculum } : {}),
         },
       },
     }

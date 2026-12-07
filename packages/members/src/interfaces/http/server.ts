@@ -47,16 +47,19 @@ import {
 } from './routes/activity-library.routes'
 import { activityPlayerRoutes } from './routes/activity-player.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
+import { adminGamificationBandsRoutes } from './routes/admin-gamification-bands.routes'
 import { adminLearningHistoryRoutes } from './routes/admin-learning-history.routes'
-import { adultJourneyRoutes } from './routes/adult-journey.routes'
+import { adultCreatorStateRoutes } from './routes/adult-creator-state.routes'
 import { adultProfileRoutes } from './routes/adult-profile.routes'
 import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { arquipelagoCoinsRoutes } from './routes/arquipelago-coins.routes'
 import { arquipelagoInternalRoutes } from './routes/arquipelago-internal.routes'
+import { bandAuthoringRoutes } from './routes/band-authoring.routes'
 import { canonicalConversationRoutes } from './routes/canonical-conversation.routes'
 import { canonicalCreationRetirementRoutes } from './routes/canonical-creation-retirement.routes'
 import { type CenariosRoutesDeps, cenariosRoutes } from './routes/cenarios.routes'
 import { cenariosPublicacoesRoutes } from './routes/cenarios-publicacoes.routes'
+import { classRankingRoutes } from './routes/class-ranking.routes'
 import { commerceFulfillmentRoutes } from './routes/commerce-fulfillment.routes'
 import { type ContentRoutesDeps, contentRoutes } from './routes/content.routes'
 import { conversationHistoryAdminRoutes } from './routes/conversation-history-admin.routes'
@@ -80,7 +83,6 @@ import { type HelpRoutesDeps, helpRoutes } from './routes/help.routes'
 import { hubAccessCheckRoutes } from './routes/hub-access-check.routes'
 import { hubModerationDeliveryRoutes } from './routes/hub-moderation-delivery.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
-import { kidsJourneyRoutes } from './routes/kids-journey.routes'
 import { kidsProfileAdmissionRoutes } from './routes/kids-profile-admission.routes'
 import { learnerRemovalPeerRoutes } from './routes/learner-removal-peer.routes'
 import { type LearningRoutesDeps, learningRoutes } from './routes/learning.routes'
@@ -102,7 +104,6 @@ import { type LiveCourseRoutesDeps, liveCourseRoutes } from './routes/live-cours
 import { liveMaterialsRoutes } from './routes/live-materials.routes'
 import { livePublicationRoutes } from './routes/live-publication.routes'
 import { liveWorkspaceRoutes } from './routes/live-workspaces.routes'
-import { masteryRoutes } from './routes/mastery.routes'
 import { type MembersRoutesDeps, membersRoutes } from './routes/members.routes'
 import { parentReportAcceptanceRoutes } from './routes/parent-report-acceptance.routes'
 import { type PensaRoutesDeps, pensaRoutes } from './routes/pensa.routes'
@@ -170,6 +171,10 @@ export interface HttpDeps {
   supportRouting?: Parameters<typeof supportRoutingRoutes>[0]
   /** Publicação (melhoria do admin, Lote 8): esteira, qualificação e quem faz cada conteúdo. */
   editorial?: Parameters<typeof editorialRoutes>[0]
+  /** Trilhas por faixa (T5): faixas, áreas e marcações dos cursos. */
+  bandAuthoring?: Parameters<typeof bandAuthoringRoutes>[0]
+  /** Trilhas por faixa (U4): o placar da faixa ("XP e liga") e a ficha da criança, para a equipe. */
+  adminGamificationBands?: Parameters<typeof adminGamificationBandsRoutes>[0]
   /** Dúvidas das aulas (melhoria do admin, Lote 10): a triagem da equipe. */
   lessonQuestions?: Parameters<typeof lessonQuestionRoutes>[0]
   activityPlayer?: Parameters<typeof activityPlayerRoutes>[0]
@@ -190,10 +195,8 @@ export interface HttpDeps {
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
-  kidsJourney?: Parameters<typeof kidsJourneyRoutes>[0]
   kidsProfileAdmission?: Parameters<typeof kidsProfileAdmissionRoutes>[0]
-  adultJourney?: Parameters<typeof adultJourneyRoutes>[0]
-  masteries?: Parameters<typeof masteryRoutes>[0]
+  adultCreatorState?: Parameters<typeof adultCreatorStateRoutes>[0]
   adultProfiles?: Parameters<typeof adultProfileRoutes>[0]
   liveMaterials?: LiveMaterialsService
   livePublication?: LivePublicationService
@@ -240,6 +243,8 @@ export interface HttpDeps {
    * da Jornada no tablet da escola. Sem eles, as rotas respondem 424 (com as mesmas guardas).
    */
   schoolAccess?: SchoolAccessRoutesDeps
+  /** Trilhas por faixa (G1): o ranking do mês da turma, para o serviço das escolas. */
+  classRanking?: Parameters<typeof classRankingRoutes>[0]
   schoolStudent?: SchoolStudentRoutesDeps
   /** C1: os rascunhos da aula da sessão do crachá (transporte privado do member-shell). */
   schoolLessonCreations?: SchoolLessonCreationsRoutesDeps
@@ -497,7 +502,7 @@ export function createServer(deps: HttpDeps) {
       service: deps.members.studioAiUsage,
       internalToken: deps.members.internalToken,
       accessCheck: deps.members.accessCheck,
-      adultJourney: deps.members.adultJourney,
+      adultTools: deps.members.adultTools,
       parentControls: deps.members.parentControls,
     }),
   )
@@ -507,7 +512,7 @@ export function createServer(deps: HttpDeps) {
       service: deps.members.studioBuilder,
       internalToken: deps.members.internalToken,
       accessCheck: deps.members.accessCheck,
-      adultJourney: deps.members.adultJourney,
+      adultTools: deps.members.adultTools,
     }),
   )
   app.use(pensaRoutes(deps.pensa))
@@ -536,9 +541,7 @@ export function createServer(deps: HttpDeps) {
   app.use(cenariosRoutes(deps.cenarios))
   app.use(cenariosPublicacoesRoutes(deps.cenarios))
   app.use(deps.adultProfiles ? adultProfileRoutes(deps.adultProfiles) : new Elysia())
-  app.use(deps.adultJourney ? adultJourneyRoutes(deps.adultJourney) : new Elysia())
-  app.use(deps.masteries ? masteryRoutes(deps.masteries) : new Elysia())
-  app.use(deps.kidsJourney ? kidsJourneyRoutes(deps.kidsJourney) : new Elysia())
+  app.use(deps.adultCreatorState ? adultCreatorStateRoutes(deps.adultCreatorState) : new Elysia())
   app.use(
     creationCleanupRoutes({
       cleanup: deps.admin.creationCleanup,
@@ -565,6 +568,7 @@ export function createServer(deps: HttpDeps) {
     schoolWorkshopsRoutes(deps.schoolWorkshops ?? { internalToken: deps.admin.internalToken }),
   )
   app.use(schoolAccessRoutes(deps.schoolAccess ?? { internalToken: deps.admin.internalToken }))
+  app.use(classRankingRoutes(deps.classRanking ?? { internalToken: deps.admin.internalToken }))
   app.use(schoolStudentRoutes(deps.schoolStudent ?? { internalToken: deps.admin.internalToken }))
   app.use(
     schoolLessonCreationsRoutes(
@@ -654,6 +658,12 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
+  app.use(deps.bandAuthoring ? bandAuthoringRoutes(deps.bandAuthoring) : new Elysia())
+  app.use(
+    deps.adminGamificationBands
+      ? adminGamificationBandsRoutes(deps.adminGamificationBands)
+      : new Elysia(),
+  )
   app.use(deps.lessonQuestions ? lessonQuestionRoutes(deps.lessonQuestions) : new Elysia())
   app.use(deps.activityPlayer ? activityPlayerRoutes(deps.activityPlayer) : new Elysia())
   app.use(deps.activityGuidance ? activityGuidanceRoutes(deps.activityGuidance) : new Elysia())

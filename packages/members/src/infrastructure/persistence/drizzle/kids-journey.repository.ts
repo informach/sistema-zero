@@ -2,7 +2,6 @@ import { createHash, randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
-  analyzeKidsJourneyReadiness,
   COURSE_JOURNEY_ROLES,
   initialKidsJourneyPolicy,
   JOURNEY_COURSE_TIERS,
@@ -13,7 +12,6 @@ import {
   type KidsJourneyPolicy,
   KidsJourneyPolicySchema,
   kidsJourneyOpenCourseIds,
-  pauseKidsJourneyPolicy,
   projectKidsJourney,
 } from '@sistemazero/core/journey'
 import {
@@ -21,7 +19,7 @@ import {
   FamilyLearnerMaterializationCommandSchema,
 } from '@sistemazero/core/profile-admission'
 import type { LearnerMaterializationV2Command } from '@sistemazero/core/profile-admission/materialization-v2'
-import { and, asc, desc, eq, exists, gt, inArray, lt, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, exists, gt, inArray, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { COURSE_LEVELS, COURSE_TRACKS } from '../../../domain/course/course'
 import {
@@ -43,7 +41,6 @@ import {
 import { creationProfileOrigins } from './creation-profile-origin.schema'
 import { creatorAccountMatches } from './creator-account-matches'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
-import { publishCreatorJourneyCurriculum } from './creator-journey-curriculum-store'
 import type { Database } from './db'
 import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { withKidsJourneyCatalogPublicationFence } from './kids-journey-catalog-fence'
@@ -582,6 +579,25 @@ async function reconcileProfile(
 }
 
 /**
+ * O registro dos perfis Kids (a linha da admissão em `kids_journey_earned`): dono e conta de cada
+ * perfil pedido que foi admitido. Só identidade; não lê a Jornada nem autoriza sessão.
+ */
+export async function readKidsRegistryOwners(
+  db: Pick<Database, 'select'>,
+  inputProfileIds: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
+): Promise<readonly KidsJourneyOwner[]> {
+  const profileIds = z.array(IdentityUuidSchema).max(200).parse(inputProfileIds)
+  if (!profileIds.length) return []
+  await beforeSql()
+  return db
+    .select({ userId: kidsJourneyEarned.userId, accountId: kidsJourneyEarned.accountId })
+    .from(kidsJourneyEarned)
+    .where(inArray(kidsJourneyEarned.userId, profileIds))
+    .orderBy(asc(kidsJourneyEarned.userId))
+}
+
+/**
  * Caller must already hold account/fence → owner → gamification in this transaction.
  * Add the shared policy lock until ledger, curriculum grants and earned commit together.
  * Reconcile AFTER inserting the milestone, including a deduplicated historical replay.
@@ -957,13 +973,7 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
   }
 
   async listOwners(inputProfileIds: readonly string[]): Promise<readonly KidsJourneyOwner[]> {
-    const profileIds = z.array(IdentityUuidSchema).max(200).parse(inputProfileIds)
-    if (!profileIds.length) return []
-    return this.db
-      .select({ userId: kidsJourneyEarned.userId, accountId: kidsJourneyEarned.accountId })
-      .from(kidsJourneyEarned)
-      .where(inArray(kidsJourneyEarned.userId, profileIds))
-      .orderBy(asc(kidsJourneyEarned.userId))
+    return readKidsRegistryOwners(this.db, inputProfileIds)
   }
 
   async readSnapshot(owners: readonly KidsJourneyOwner[]): Promise<KidsJourneySnapshot> {
@@ -1012,33 +1022,6 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
       }
       await saveEarned(tx, owner, expectedVersion, nextEarned)
       return 'frozen' as const
-    })
-  }
-
-  async createPreparation(input: Parameters<KidsJourneyRepository['createPreparation']>[0]) {
-    const { expectedVersion } = input
-    const actor = ActorSchema.parse(input.actor)
-    if (actor.kind !== 'user') throw new Error('Configuration requires an authenticated user')
-    const actorId = actor.id
-    const reason = z.string().trim().min(1).max(500).parse(input.reason)
-    const candidatePolicy = KidsJourneyPolicySchema.parse(input.candidatePolicy)
-    return this.db.transaction(async (tx) => {
-      await lockPolicy(tx)
-      const source = await readPolicy(tx)
-      if (source.version !== expectedVersion) return null
-      if (
-        candidatePolicy.mode === 'paused' &&
-        hash(candidatePolicy) !== hash(pauseKidsJourneyPolicy(source.policy))
-      )
-        throw new Error('Pausing must retain the current Kids journey policy')
-      const catalog = await readCatalog(tx)
-      const readiness = analyzeKidsJourneyReadiness({ policy: candidatePolicy, catalog })
-      if (
-        readiness.status === 'unavailable' ||
-        readiness.issues.some((issue) => issue.severity === 'error')
-      )
-        throw new Error('Kids journey policy is not ready for preparation')
-      return insertPreparation(tx, source, candidatePolicy, actorId, reason, catalog)
     })
   }
 
@@ -1180,9 +1163,10 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
         ready.catalogHash !== catalogHash ||
         ready.cohortHash !== cohortHash ||
         ready.actorKind !== actor.kind ||
-        (actor.kind === 'system'
-          ? source.phase !== 'initializing' || ready.origin !== 'seed'
-          : source.phase !== 'published' || ready.origin !== 'configuration')
+        // Lote FK: só a carga inicial publica (os editores e a publicação da equipe saíram).
+        actor.kind !== 'system' ||
+        source.phase !== 'initializing' ||
+        ready.origin !== 'seed'
       )
         return null
       if (
@@ -1223,39 +1207,11 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
         reason: ready.reason,
         createdAt: now,
       })
-      // Jornada única (J3): a publicação Kids é a publicação da Jornada. O currículo vai para a
-      // fonte única e, traduzido pelas equivalências provadas, para a Jornada adulta (com a captura
-      // do que os adultos já conquistaram), tudo nesta transação.
-      if (ready.candidatePolicy.curriculum)
-        await publishCreatorJourneyCurriculum(tx, {
-          curriculum: ready.candidatePolicy.curriculum,
-          kidsPolicyVersion: version,
-          now,
-        })
       await tx
         .update(kidsJourneyPreparations)
         .set({ status: 'published', updatedAt: now })
         .where(eq(kidsJourneyPreparations.id, ready.id))
       return { phase: 'published' as const, version, policy: ready.candidatePolicy, updatedAt: now }
     })
-  }
-
-  async listHistory(beforeVersion?: number, limit = 25) {
-    const count = z.number().int().min(1).max(100).parse(limit)
-    if (beforeVersion !== undefined) z.number().int().min(1).parse(beforeVersion)
-    const rows = await this.db
-      .select()
-      .from(kidsJourneyRevisions)
-      .where(
-        beforeVersion === undefined ? undefined : lt(kidsJourneyRevisions.version, beforeVersion),
-      )
-      .orderBy(desc(kidsJourneyRevisions.version))
-      .limit(count)
-    return rows.map((row) => ({
-      ...row,
-      policy: KidsJourneyPolicySchema.parse(row.policy),
-      phase: 'published' as const,
-      updatedAt: row.createdAt,
-    }))
   }
 }

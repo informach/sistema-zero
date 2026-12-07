@@ -18,7 +18,7 @@ function date(instant: string) {
 /** O que a bolsa cobre, na língua da família. */
 export function scholarshipCovers(item: FamilyScholarshipView) {
   const parts: string[] = []
-  if (item.covers.journey) parts.push('a Jornada')
+  if (item.covers.journey) parts.push('as trilhas')
   if (item.covers.freeTools) parts.push('as ferramentas de criação')
   if (item.covers.game) parts.push('o jogo Arquipélago')
   if (item.covers.library) parts.push('a biblioteca de atividades')

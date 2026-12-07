@@ -30,7 +30,7 @@ await runEscolaScreenBrowser(
     // A4: a aula de antes e a formação abrem a aula no Escola.
     assert.equal(
       await page.getByRole('link', { name: 'Fazer a aula 3 (40 min)' }).getAttribute('href'),
-      '/jornada/cursos/a-chave-do-farol/aulas/bbbbbbbb-bbbb-4bbb-8bbb-000000000003',
+      '/trilhas/cursos/a-chave-do-farol/aulas/bbbbbbbb-bbbb-4bbb-8bbb-000000000003',
     )
     assert.equal(
       await page.getByRole('link', { name: 'Continuar' }).getAttribute('href'),

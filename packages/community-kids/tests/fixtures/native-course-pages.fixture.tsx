@@ -138,7 +138,6 @@ test('curso de estudo preserva progresso real e informa a pendência de avaliaç
     progress: { completedLessons: 0, totalLessons: 1, percent: 0, lastCompletedAt: null },
     level: 'primeiros-passos',
     track: '2d',
-    careerSlot: null,
     modules: course.modules.map((module) => ({
       ...module,
       chest: null,

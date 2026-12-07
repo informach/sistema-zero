@@ -1,5 +1,6 @@
 import { and, asc, eq, inArray, isNull, or } from 'drizzle-orm'
 import type {
+  SchoolCourseMarks,
   SchoolTeachingLibraryRow,
   SchoolTeachingReader,
 } from '../../../domain/ports/school-teaching-reader.port'
@@ -10,7 +11,10 @@ import {
   activityLibraries,
   activityRevisions,
   activityRevisionWithdrawals,
+  courseCurriculumRefs,
+  courseSocioSkills,
   lessonCompletions,
+  lessons,
 } from './schema'
 
 /** O teto das atividades do catálogo (o mesmo da leitura da criança). */
@@ -81,5 +85,43 @@ export class DrizzleSchoolTeachingReader implements SchoolTeachingReader {
       library: { id: library.id, title: library.title, description: library.description || null },
       activities: rows,
     }
+  }
+
+  async courseMarks(courseIds: readonly string[]): Promise<Map<string, SchoolCourseMarks>> {
+    const marks = new Map<string, SchoolCourseMarks>()
+    if (!courseIds.length) return marks
+    const ids = [...courseIds]
+    const [refs, skills] = await Promise.all([
+      this.db
+        .select({ courseId: courseCurriculumRefs.courseId, code: courseCurriculumRefs.code })
+        .from(courseCurriculumRefs)
+        .where(inArray(courseCurriculumRefs.courseId, ids))
+        .orderBy(asc(courseCurriculumRefs.courseId), asc(courseCurriculumRefs.position)),
+      this.db
+        .select({ courseId: courseSocioSkills.courseId, skill: courseSocioSkills.skill })
+        .from(courseSocioSkills)
+        .where(inArray(courseSocioSkills.courseId, ids))
+        .orderBy(asc(courseSocioSkills.courseId), asc(courseSocioSkills.skill)),
+    ])
+    const of = (courseId: string) => {
+      let found = marks.get(courseId)
+      if (!found) {
+        found = { bnccCodes: [], socioSkills: [] }
+        marks.set(courseId, found)
+      }
+      return found
+    }
+    for (const row of refs) of(row.courseId).bnccCodes.push(row.code)
+    for (const row of skills) of(row.courseId).socioSkills.push(row.skill)
+    return marks
+  }
+
+  async lessonCourses(lessonIds: readonly string[]): Promise<Map<string, string>> {
+    if (!lessonIds.length) return new Map()
+    const rows = await this.db
+      .select({ lessonId: lessons.id, courseId: lessons.courseId })
+      .from(lessons)
+      .where(inArray(lessons.id, [...lessonIds]))
+    return new Map(rows.map((row) => [row.lessonId, row.courseId]))
   }
 }
