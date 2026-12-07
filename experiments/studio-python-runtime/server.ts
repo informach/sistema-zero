@@ -271,7 +271,25 @@ const runtime = Bun.serve({
         bootRequests.has(name)
       )
         bootRequests.set(name, (bootRequests.get(name) ?? 0) + 1)
-      const response = await serveDistribution(request, bucket)
+      const served = await serveDistribution(request, bucket)
+      // QA só: variante A/B dos cabeçalhos do documento da distribuição (Firefox, Etapa 4.1).
+      const variant = process.env.PYTHON_PROBE_QA_HEADER_VARIANT ?? 'none'
+      let response = served
+      if (variant !== 'none' && /\.html$/.test(url.pathname)) {
+        const headers = new Headers(served.headers)
+        const csp = headers.get('Content-Security-Policy') ?? ''
+        const drop = (name: string) =>
+          csp.split(';').map((part) => part.trim()).filter((part) => part && !part.startsWith(name)).join('; ')
+        if (variant === 'no-frame-ancestors') headers.set('Content-Security-Policy', drop('frame-ancestors'))
+        if (variant === 'no-sandbox') headers.set('Content-Security-Policy', drop('sandbox'))
+        if (variant === 'no-trusted-types')
+          headers.set('Content-Security-Policy', drop('require-trusted-types-for').split('; ').filter((p) => !p.startsWith('trusted-types')).join('; '))
+        if (variant === 'no-csp') headers.delete('Content-Security-Policy')
+        if (variant === 'no-corp') headers.delete('Cross-Origin-Resource-Policy')
+        response = new Response(served.body, { status: served.status, headers })
+      }
+      if (/\.html$/.test(url.pathname))
+        console.log(`[qa-headers] ${variant} ${url.pathname.split('/').pop()} ${JSON.stringify(Object.fromEntries(response.headers))}`)
       return network ? network.shape(response) : response
     }
     const base = `${url.origin}/runtime/`
