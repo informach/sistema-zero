@@ -2,7 +2,13 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { eq, sql } from 'drizzle-orm'
-import { JourneyReviewApplySchema } from '../../src/domain/gamification/journey-history-review'
+import { HistoryIdentitySourceUnavailableError } from '../../src/domain/conversations/history-identity-source'
+import {
+  JourneyHistoryReviewChangedError,
+  JourneyHistoryReviewError,
+  JourneyReviewApplySchema,
+} from '../../src/domain/gamification/journey-history-review'
+import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import { DrizzleNativeOwnGamificationRepository } from '../../src/infrastructure/persistence/drizzle/native-own-gamification.repository'
 import { DrizzleNativeOwnPersonaRepository } from '../../src/infrastructure/persistence/drizzle/native-own-persona.repository'
@@ -27,6 +33,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     afterAll(async () => {
       await database?.close()
     }, 20000)
+    /**
+     * Recusa capturada sem `expect(promise).rejects`: no Bun 1.3.11 ele espera num laço aninhado
+     * que não entrega o socket do postgres-js, e a primeira consulta do arquivo fica parada até o
+     * timeout (ver o aviso de `tests/db` no CLAUDE.md do members).
+     */
+    const rejection = (promise: Promise<unknown>) =>
+      promise.then(
+        () => null,
+        (error: unknown) => error,
+      )
     async function setup() {
       const f = journeyHistoryReviewFixture()
       const db = database.connection.db
@@ -82,7 +98,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     }
     test('histórico recusado passa após revisão, sem reescrever XP/moedas; replay é imutável', async () => {
       const s = await setup()
-      await expect(s.gamification.me(s.creation())).rejects.toThrow()
+      // Histórico sem revisão: recusa pela classificação do sujeito, não por falha de armazenamento.
+      expect(await rejection(s.gamification.me(s.creation()))).toBeInstanceOf(
+        LearningSubjectClassificationRequiredError,
+      )
       const before = canonicalJson(s.preview.snapshots)
       const applied = await s.repository.apply(s.f.context(), s.command)
       expect(applied.state).toBe('applied')
@@ -100,9 +119,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     test('a revisão da Jornada não adota o domínio persona', async () => {
       const s = await setup()
       await s.repository.apply(s.f.context(), s.command)
-      await expect(
-        new DrizzleNativeOwnPersonaRepository(s.db, s.f.clock).avatar(s.creation()),
-      ).rejects.toThrow()
+      expect(
+        await rejection(
+          new DrizzleNativeOwnPersonaRepository(s.db, s.f.clock).avatar(s.creation()),
+        ),
+      ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
     })
     test('mudança de snapshot exige nova conferência e não deixa recibos ou âncora', async () => {
       const s = await setup()
@@ -110,7 +131,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .update(gamificationProfiles)
         .set({ xp: 11 })
         .where(eq(gamificationProfiles.userId, s.f.id))
-      await expect(s.repository.apply(s.f.context(), s.command)).rejects.toThrow()
+      expect(await rejection(s.repository.apply(s.f.context(), s.command))).toBeInstanceOf(
+        JourneyHistoryReviewChangedError,
+      )
       expect(
         (
           await s.db
@@ -128,7 +151,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const s = await setup()
       const context = s.f.context()
       s.f.advance(2001)
-      await expect(s.repository.apply(context, s.command)).rejects.toThrow()
+      expect(await rejection(s.repository.apply(context, s.command))).toBeInstanceOf(
+        HistoryIdentitySourceUnavailableError,
+      )
       expect(
         (
           await s.db
@@ -143,7 +168,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const applied = await s.repository.apply(s.f.context(), s.command)
       const changed = structuredClone(s.command)
       changed.expectedSnapshots[0]!.snapshotHash = '0'.repeat(64)
-      await expect(s.repository.apply(s.f.context(), changed)).rejects.toThrow()
+      expect(await rejection(s.repository.apply(s.f.context(), changed))).toBeInstanceOf(
+        JourneyHistoryReviewError,
+      )
       expect((await s.repository.apply(s.f.context(), s.command)).receipts).toEqual(
         applied.receipts,
       )
