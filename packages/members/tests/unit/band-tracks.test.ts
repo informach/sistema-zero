@@ -381,10 +381,6 @@ describe('a autoria das trilhas por faixa (T6)', () => {
       trackId: track.id,
       started: null,
       continued: null,
-      courses: [
-        { courseId: nave.id, started: 12 },
-        { courseId: patrulha.id, started: null },
-      ],
     })
     expect(tracks.startCountsAsked).toEqual([[nave.id, patrulha.id]])
     for (let i = 0; i < 10; i += 1) tracks.starts.set(randomUUID(), new Set([nave.id, patrulha.id]))

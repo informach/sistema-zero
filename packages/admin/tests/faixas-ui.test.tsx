@@ -220,7 +220,7 @@ function route(call: Call): Reply {
     return ok(coverage(path.split('/').pop() ?? ''))
   if (path === `/api/members/faixas/trilhas/${TRACK}`) return ok(trackView)
   if (path === `/api/members/faixas/trilhas/${TRACK}/quem-comecou`)
-    return ok({ trackId: TRACK, started: 32, continued: null, courses: [] })
+    return ok({ trackId: TRACK, started: 32, continued: null })
   if (path === `/api/members/faixas/trilhas/${PREV}`)
     return ok({ ...trackView, id: PREV, ageBand: 'explorador', nextTrackId: TRACK, items: [] })
   if (path === '/api/members/courses') return ok({ items: [], total: 0 })

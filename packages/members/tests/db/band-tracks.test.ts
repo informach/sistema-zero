@@ -18,10 +18,9 @@ import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-righ
  * copiados, as trilhas de adulto no Realizador e a trilha livre da Jornada nos dois públicos) e o
  * repositório das trilhas novas. Opt-in por `ACCESS_RIGHTS_TEST_DATABASE_URL`.
  *
- * A tabela antiga `editorial_track_courses` saiu do schema no lote FE (a migration de drop vem
- * depois da 0293). A preparação `beforeTag` monta o banco com o SQL publicado ATÉ antes da 0293,
- * quando a tabela ainda existia: o insert cru nela é o estado real de antes, e o migrador oficial
- * roda depois a cópia (0293) e o drop. A prova da cópia lê os itens; a do drop, o catálogo.
+ * A tabela antiga `editorial_track_courses` não é mais lida nem escrita (lote FE); ela fica como
+ * histórico até a promoção seguinte à produção (expandir e contrair), quando sai numa migration
+ * própria. A prova da cópia lê os itens novos.
  */
 describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', () => {
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
@@ -35,6 +34,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
     rascunho: randomUUID(),
   }
   const avulso = randomUUID()
+  const avulsoDois = randomUUID()
   const adulto = randomUUID()
 
   beforeAll(async () => {
@@ -71,6 +71,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
           status: 'draft',
         })
         await curso(avulso, 'Avulso', {})
+        await curso(avulsoDois, 'Avulso dois', {})
         await curso(adulto, 'Adulto', {}, 'adult', 'familia')
         for (const [id, audience, course] of [
           [legacy.kids, 'kids', avulso],
@@ -82,10 +83,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
             [id, `Antiga ${audience}`, audience, randomUUID()],
           )
           await db.sql.unsafe(
-            'insert into members.editorial_track_courses (track_id, course_id, position) values ($1, $2, 0)',
+            'insert into members.editorial_track_courses (track_id, course_id, position) values ($1, $2, 2)',
             [id, course],
           )
         }
+        // A trilha antiga do Kids com dois cursos fora da ordem de inserção: a posição é copiada.
+        await db.sql.unsafe(
+          'insert into members.editorial_track_courses (track_id, course_id, position) values ($1, $2, 0)',
+          [legacy.kids, avulsoDois],
+        )
       },
     })
     connection = database.connection
@@ -99,7 +105,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
   test('a migração: itens copiados, adulto no Realizador e a trilha livre da Jornada na ordem', async () => {
     const summaries = await tracks.summaries()
     const antiga = (id: string) => summaries.find((track) => track.id === id)
-    expect(antiga(legacy.kids)).toMatchObject({ ageBand: null, status: 'published', items: 1 })
+    expect(antiga(legacy.kids)).toMatchObject({ ageBand: null, status: 'published', items: 2 })
     expect(antiga(legacy.adult)).toMatchObject({ ageBand: 'realizador', items: 1 })
     const livres = summaries.filter((track) => track.name === 'Cursos da Jornada do Criador')
     expect(livres.map((track) => track.audience).sort()).toEqual(['adult', 'kids'])
@@ -120,22 +126,20 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
       ])
     }
     // A cópia: cada curso da tabela antiga virou um item de curso, na mesma posição, sem desafio.
-    for (const [trackId, course] of [
-      [legacy.kids, avulso],
-      [legacy.adult, adulto],
-    ] as const)
-      expect(
-        (await tracks.get(trackId))?.items.map(({ kind, id, position, challenge }) => ({
-          kind,
-          id,
-          position,
-          challenge,
-        })),
-      ).toEqual([{ kind: 'course', id: course, position: 0, challenge: false }])
-    // Depois da cópia, a tabela antiga saiu (lote FE).
-    const [tabela] =
-      await connection.sql`select to_regclass('members.editorial_track_courses') as name`
-    expect(tabela?.name ?? null).toBeNull()
+    const itemsOf = async (trackId: string) =>
+      (await tracks.get(trackId))?.items.map(({ kind, id, position, challenge }) => ({
+        kind,
+        id,
+        position,
+        challenge,
+      }))
+    expect(await itemsOf(legacy.kids)).toEqual([
+      { kind: 'course', id: avulsoDois, position: 0, challenge: false },
+      { kind: 'course', id: avulso, position: 2, challenge: false },
+    ])
+    expect(await itemsOf(legacy.adult)).toEqual([
+      { kind: 'course', id: adulto, position: 2, challenge: false },
+    ])
   })
 
   test('o repositório: criar, mudar com versão, itens sem trilha e referências', async () => {
@@ -193,6 +197,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
       jornada.bonus,
     ])
     expect(kids.find((track) => track.id === legacy.kids)?.items.map((item) => item.id)).toEqual([
+      avulsoDois,
       avulso,
     ])
     // O adulto abre os cursos da Jornada compartilhada e os dele; os cursos Kids comuns, não.

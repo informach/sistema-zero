@@ -104,15 +104,7 @@ describe('quem já começou a trilha (lote FE)', () => {
           { courseId: B, started: 3 },
         ],
       }),
-    ).toEqual({
-      trackId: ID,
-      started: null,
-      continued: null,
-      courses: [
-        { courseId: A, started: 12 },
-        { courseId: B, started: null },
-      ],
-    })
+    ).toEqual({ trackId: ID, started: null, continued: null })
     // 22 começaram e 13 fizeram B: 22 - 13 revela o grupo de nove que não fez B (o complemento).
     expect(
       bandTrackStartStats(ID, {
@@ -134,7 +126,18 @@ describe('quem já começou a trilha (lote FE)', () => {
           { courseId: B, started: 13 },
         ],
       }),
-    ).toMatchObject({ started: 32, continued: 13 })
+    ).toEqual({ trackId: ID, started: 32, continued: 13 })
+    // Revisão do FE: os números de cada curso não saem (A + B − total revelaria quem fez os dois).
+    const stats = bandTrackStartStats(ID, {
+      started: 30,
+      continued: 5,
+      courses: [
+        { courseId: A, started: 20 },
+        { courseId: B, started: 15 },
+      ],
+    })
+    expect(Object.keys(stats).sort()).toEqual(['continued', 'started', 'trackId'])
+    expect(stats.continued).toBeNull()
   })
 
   test('trilha sem curso (só atividades) não mostra número', () => {
@@ -142,14 +145,14 @@ describe('quem já começou a trilha (lote FE)', () => {
       trackId: ID,
       started: null,
       continued: null,
-      courses: [],
     })
     expect(BAND_TRACK_PRIVACY_FLOOR).toBe(10)
   })
 
   test('o contrato é estrito', () => {
-    const stats = { trackId: ID, started: 14, continued: null, courses: [] }
+    const stats = { trackId: ID, started: 14, continued: null }
     expect(BandTrackStartStatsSchema.safeParse(stats).success).toBe(true)
+    expect(BandTrackStartStatsSchema.safeParse({ ...stats, courses: [] }).success).toBe(false)
     expect(BandTrackStartStatsSchema.safeParse({ ...stats, segredo: 1 }).success).toBe(false)
     expect(BandTrackStartStatsSchema.safeParse({ ...stats, started: 3.5 }).success).toBe(false)
   })

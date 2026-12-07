@@ -203,16 +203,14 @@ export const BAND_TRACK_PRIVACY_FLOOR = 10
  * Quem começou os cursos da trilha e quem seguiu para outro curso dela. Conta cada aluno (uma
  * conta adulta ou uma criança) e só os itens que são curso: atividade da biblioteca não entra.
  * Abaixo do piso, o número vem `null` ("não exibido por privacidade"). Quando o número de algum
- * curso some, o total e "seguiram" somem junto, para ninguém deduzir o grupo pequeno pela
- * diferença.
+ * curso seria um grupo pequeno (ou deixaria um de fora), o total e "seguiram" somem junto. Os
+ * números de cada curso NÃO saem (revisão do FE): com eles, quem fez dois cursos sairia pela
+ * subtração (curso A + curso B − total), mesmo com "seguiram" escondido.
  */
 export const BandTrackStartStatsSchema = z.strictObject({
   trackId: IdentityUuidSchema,
   started: z.number().int().min(0).nullable(),
   continued: z.number().int().min(0).nullable(),
-  courses: z.array(
-    z.strictObject({ courseId: IdentityUuidSchema, started: z.number().int().min(0).nullable() }),
-  ),
 })
 export type BandTrackStartStats = z.infer<typeof BandTrackStartStatsSchema>
 
@@ -240,18 +238,15 @@ export function bandTrackStartStats(
   trackId: string,
   counts: BandTrackStartCounts,
 ): BandTrackStartStats {
-  const courses = counts.courses.map((course) => ({
-    courseId: course.courseId,
-    started: bandTrackSubsetCount(course.started, counts.started),
-  }))
-  // Com o número de algum curso escondido, o total e "seguiram" somem junto: pela diferença
-  // daria para achar o grupo pequeno.
-  const hidden = courses.some((course) => course.started === null)
+  // Com o número de algum curso pequeno demais (ou o que sobra dele), o total e "seguiram" somem
+  // junto: pela diferença daria para achar o grupo pequeno.
+  const hidden = counts.courses.some(
+    (course) => bandTrackSubsetCount(course.started, counts.started) === null,
+  )
   return {
     trackId,
     started: hidden ? null : bandTrackCount(counts.started),
     continued: hidden ? null : bandTrackSubsetCount(counts.continued, counts.started),
-    courses,
   }
 }
 

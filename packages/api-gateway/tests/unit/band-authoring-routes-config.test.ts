@@ -26,6 +26,9 @@ test('trilhas por faixa (T5): a equipe lê a autoria, a administração muda', (
     ['GET', `/members/admin/band-tracks/${ID}/stats`, TEAM],
     ['GET', '/members/admin/band-coverage/explorador', TEAM],
   ] as const) {
+    // A rota de "quem já começou" é a dela, não a da trilha engolindo o `/stats`.
+    if (path.endsWith('/stats'))
+      expect(registry.resolve(method, path, 'v1')?.route.id).toBe('members-band-band-track-stats')
     const route = registry.resolve(method, path, 'v1')?.route
     expect([method, path, route?.id.startsWith('members-band-')]).toEqual([method, path, true])
     expect(route?.service).toBe('members')

@@ -20,7 +20,7 @@ function app() {
     asked.push(id)
     if (id !== TRACK)
       throw new BandTrackError('BAND_TRACK_NOT_FOUND', 'Não encontramos esta trilha.')
-    return { trackId: id, started: 14, continued: null, courses: [] }
+    return { trackId: id, started: 14, continued: null }
   }
   const server = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
@@ -65,7 +65,6 @@ describe('quem já começou a trilha (lote FE)', () => {
       trackId: TRACK,
       started: 14,
       continued: null,
-      courses: [],
     })
     // O id chega minúsculo ao serviço.
     expect(asked).toEqual([TRACK])

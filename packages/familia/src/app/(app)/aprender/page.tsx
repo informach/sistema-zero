@@ -54,7 +54,13 @@ export default async function CatalogPage() {
       // Melhor esforço como as outras leituras: sem a sessão ou os filhos, só os guias somem.
       getSession()
         .then((session) => readFamilyChildren(session, { photos: false }))
-        .catch(() => []),
+        .catch((error: unknown) => {
+          console.warn(
+            'Aprender: sem a sessão ou os filhos, os guias das faixas ficam de fora.',
+            error,
+          )
+          return []
+        }),
     ])
   const catalogAvailable = catalog?.status === 200 && Array.isArray(catalog.body?.courses)
   const adultCourses = learnCoursesOf(

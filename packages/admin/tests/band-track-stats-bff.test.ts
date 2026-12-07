@@ -21,7 +21,7 @@ const { getBandTrackStartStats } = await import('../src/server/band-authoring')
 const { GET } = await import('../src/app/api/members/faixas/trilhas/[id]/quem-comecou/route')
 
 const TRACK = '11111111-1111-4111-8111-111111111111'
-const stats = { trackId: TRACK, started: 14, continued: null, courses: [] }
+const stats = { trackId: TRACK, started: 14, continued: null }
 
 beforeEach(() => {
   calls.length = 0

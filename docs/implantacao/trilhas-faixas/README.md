@@ -438,9 +438,18 @@ fast-forward, sem push.
   `routes/masteries.ts` sem ninguém usando. Saem com as rotas da Jornada no members; antes da
   promoção, decidir o destino dos envios pendentes (a fila não aparece mais no Admin).
 - Combinado com a frente da virada das criações (07/12): ela fica com as migrations 0291 a 0293 do
-  members. As desta frente (hoje 0291 a 0297) são geradas de novo, na ordem, pelo gerador oficial em
-  cima da staging (`db:generate --name ...` nas de schema e `db:generate --custom --name ...` nas de
-  dados, colando o SQL escrito à mão no arquivo gerado). Nunca renomear arquivo nem escrever `when`.
+  members (já na origin/staging em d9f44a688a). As desta frente (hoje 0291 a 0298, TODAS, inclusive a
+  0298 `parent_recorded_voices`) são geradas de novo, na ordem, pelo gerador oficial em cima da staging
+  (`db:generate --name ...` nas de schema e `db:generate --custom --name ...` nas de dados, colando o
+  SQL escrito à mão no arquivo gerado), a partir da 0294. Nunca renomear arquivo nem escrever `when`.
+  O teste de banco `tests/db/band-tracks.test.ts` usa `beforeTag: '0293_band_tracks'`: muda junto com
+  o nome novo da migration da cópia.
+- Revisão do FE: a tabela `editorial_track_courses` NÃO sai nesta promoção (expandir e contrair). O
+  members antigo ainda a lê durante a troca do processo, e uma trilha gravada pela tela antiga entre a
+  cópia (0293) e um drop se perderia. Ela sai numa migration própria na promoção seguinte à produção,
+  com uma trava antes do DROP (aborta se houver linha antiga sem o item copiado). Os números de cada
+  curso em "quem já começou" também saíram da resposta (curso A + curso B − total revelaria quem fez
+  os dois).
 
 ### Zappy na escola pela faixa da turma (decisão de 07/12, feita no U3a)
 - Pedido da frente da Escola, com a decisão da Helena (o guia é a base): a regra do Zappy na escola

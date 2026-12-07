@@ -177,8 +177,8 @@ documento antes de mexer no menu, nas abas, no filtro de público, na Caixa ou n
 **Menu** (`components/admin/nav.ts`, fonte única). São cinco partes:
 - dia a dia, sem título: Hoje, Caixa, Revisão da semana, Indicadores;
 - Pessoas: Famílias;
-- Conteúdo: Publicação, Cursos e trilhas, Bibliotecas, Jornada, Oficinas, Comunidade, Como fazer,
-  Jogo;
+- Conteúdo: Publicação, Faixas e trilhas, Cursos, Bibliotecas, Oficinas, Comunidade, Como fazer,
+  Jogo (07/12/2026: a Jornada saiu e as trilhas ficam em Faixas e trilhas);
 - Negócio: Vendas, Ofertas e preços, Origem das vendas, Custos de uso;
 - Configuração: Equipe e filas, Políticas, Auditoria, Transição.
 

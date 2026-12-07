@@ -1,1 +1,0 @@
-DROP TABLE "members"."editorial_track_courses" CASCADE;

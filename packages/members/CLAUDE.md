@@ -1,6 +1,6 @@
 # CLAUDE.md — @sistemazero/members
 
-## As trilhas antigas saíram (07/12/2026, trilhas por faixa, lote FE, migration 0299)
+## As trilhas antigas saíram (07/12/2026, trilhas por faixa, lote FE)
 
 - **Quem já começou** a trilha mora nas trilhas por faixa: `GET /members/admin/band-tracks/:id/stats`
   (`band-authoring.routes.ts`, a guarda das outras leituras da autoria: token interno + sessão
@@ -9,19 +9,20 @@
   classificado em `learning_lesson_subjects`; fato sem classificação = recusa). Só os itens que são
   curso contam (atividade não entra). O piso de privacidade é do core
   (`bandTrackStartStats`/`BandTrackStartStatsSchema` em `@sistemazero/core/band-tracks`, piso 10,
-  complemento pequeno também some, e o total some se algum curso some).
+  complemento pequeno também some, e o total some se algum curso some). Os números de cada curso
+  NÃO saem na resposta (revisão do FE): curso A + curso B − total revelaria quem fez os dois.
 - **Saíram:** `EditorialTrackService`, `editorial-track.repository.ts`, a porta, as rotas
   `/members/admin/editorial/tracks*`, `/members/admin/editorial/track-order` e a vitrine
   `GET /members/tracks` (e a borda delas), o `listPublishedTracksReadonly` do member-shell e os
   schemas das trilhas antigas em `core/src/editorial` (`editorialTrackAudience` virou
   `bandTrackCourseAudience` no core das trilhas por faixa).
-- **Migration `0299_drop_editorial_track_courses`** (gerada pelo `db:generate`): `DROP TABLE
-  editorial_track_courses` (ninguém lia nem escrevia desde a cópia da 0293). A prova da cópia em
-  `tests/db/band-tracks.test.ts` continua: a preparação `beforeTag: '0293_band_tracks'` monta o banco
-  com o SQL publicado antes da 0293, quando a tabela existia, insere nela, e o migrador roda a cópia
-  e o drop; o teste confere os itens copiados e que a tabela não existe mais.
+- ⚠️ **A tabela `editorial_track_courses` fica** (expandir e contrair): ninguém lê nem escreve desde
+  a cópia da 0293, mas o members antigo ainda a lê durante a troca do processo na promoção. Ela sai
+  numa migration própria na promoção SEGUINTE à produção, com uma trava antes do DROP (abortar se
+  houver linha antiga sem o item copiado). A prova da cópia (`tests/db/band-tracks.test.ts`, com
+  `beforeTag: '0293_band_tracks'`) confere os itens copiados na mesma posição.
 - Testes: `tests/unit/band-tracks.test.ts` (stats), `tests/unit/band-track-stats-route.test.ts`,
-  `tests/db/band-tracks.test.ts` (cópia, drop e `startCounts` no Postgres).
+  `tests/db/band-tracks.test.ts` (cópia e `startCounts` no Postgres).
 
 ## O adulto sem a Jornada adulta (07/12/2026, trilhas por faixa, lote FA)
 
