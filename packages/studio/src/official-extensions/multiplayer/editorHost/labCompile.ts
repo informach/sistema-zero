@@ -3,6 +3,7 @@
  * compilam aqui; o Python fica para depois). O compilador é o mesmo do servidor e não alcança
  * módulos do Node (`compiler/browser-graph.test.ts`).
  */
+import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import { compileMultiplayerProject } from '../compiler'
 import { LabProblem, labEngineDescriptor, labSupport } from './labInputs'
 import type { LabCompiled } from './labSession'
@@ -11,6 +12,8 @@ export async function compileForLab(
   project: unknown,
   kernelHash: string,
   signal: AbortSignal,
+  /** A foto do mundo gravado, tirada pelo laboratório num quadro escondido (só no Mundo 3D). */
+  worldPhoto?: World3dCollisionMapExport,
 ): Promise<LabCompiled> {
   const declared = (project && typeof project === 'object' ? project : {}) as {
     readonly kind?: string
@@ -31,6 +34,7 @@ export async function compileForLab(
           throw new LabProblem('python')
         },
       },
+      ...(worldPhoto ? { captureWorld3dCollisionMap: async () => worldPhoto } : {}),
     },
   )
   if (!result.ok)
@@ -39,5 +43,6 @@ export async function compileForLab(
     rules: result.rules,
     declarationRules: result.declarationRules,
     rulesHash: result.manifest.rulesHash,
+    ...(result.world3dMap ? { world3dMap: result.world3dMap } : {}),
   }
 }

@@ -23,6 +23,7 @@ import type { PlayerSlot } from '../simulator/types'
 import { compileForLab } from './labCompile'
 import { type LabProblem, labSupport, loadCommittedKernel } from './labInputs'
 import { createLabSession, LAB_SLOTS, type LabSession, type LabState } from './labSession'
+import { createHiddenWorldFrame } from './labWorldCapture'
 
 const t = simulatorCopy('pt-BR')
 
@@ -104,6 +105,7 @@ export function EditorMultiplayerPanel(): JSX.Element {
         screen.replaceChildren(frame)
         await bound
       },
+      captureFrame: createHiddenWorldFrame,
       unmount() {
         for (const screen of screens.current.values()) screen.replaceChildren()
       },

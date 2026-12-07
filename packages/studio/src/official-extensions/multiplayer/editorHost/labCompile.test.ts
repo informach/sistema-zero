@@ -72,9 +72,12 @@ describe('laboratório do Multiplayer: compilação no editor', () => {
   })
 
   test('outro motor é recusado antes de compilar', async () => {
-    const project = await prepareEditableStudioProject(familyProject('cooperative', 'world-3d'))
+    // Dois motores principais no mesmo projeto (o arquivo nem abre no editor): nenhum deles abre as
+    // quatro telas, e o laboratório recusa antes do compilador.
+    const source = familyProject('cooperative', 'world-3d')
+    source.installedExtensions.push({ id: 'game-3d', version: '1.0.0', installedAt: 1 })
     const problem = await compileForLab(
-      project,
+      source,
       COMMITTED_KERNEL_HASH,
       new AbortController().signal,
     ).catch((error) => error)

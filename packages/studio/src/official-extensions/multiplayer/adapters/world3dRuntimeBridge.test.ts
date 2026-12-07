@@ -469,3 +469,95 @@ describe('ponte do Mundo 3D · teto dos corpos de avatar', () => {
     expect(hasModel(layer.createAvatar() as THREE.Object3D)).toBe(false)
   })
 })
+
+describe('ponte do Mundo 3D · vínculo nativo (Etapa 3.4)', () => {
+  /** A ponte nasce antes do mundo, como na prévia Multiplayer (a porta chega antes do `start`). */
+  async function bridgeBeforeWorld() {
+    const { rules, map } = await rulesAndMap()
+    const window = createKitWindow()
+    const entry: { window: KitWindow; bridge: World3dRuntimeHost | null } = { window, bridge: null }
+    opened.push(entry)
+    const bridge = createWorld3dRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      rules,
+      map,
+      appearance: WORLD_3D_APPEARANCE,
+      tools: WORLD_3D_TOOLS,
+      reactions: WORLD_3D_REACTIONS,
+      descriptor: WORLD_3D_PRESENTATION,
+      controls: simulatorControls(rules),
+      hud: window.hud,
+    })
+    entry.bridge = bridge
+    const events: RuntimeLifecycleEvent[] = []
+    bridge.subscribeLifecycle((event) => events.push(event))
+    return { window, bridge, events }
+  }
+
+  test('réplicas pedidas antes do mundo ficar pronto nascem nele, com os mesmos handles', async () => {
+    const { window, bridge, events } = await bridgeBeforeWorld()
+    const handle = bridge.createReplica(avatarView(1, true))
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    bridge.applyReplica(handle, { ...avatarView(1, true), position: [4, 1, -2] })
+    // Mudar a definição antes do mundo também é recusado.
+    expect(
+      codeOf(() =>
+        bridge.applyReplica(handle, {
+          ...avatarView(1, true),
+          presentation: { ...avatarView(1, true).presentation, kind: 1 },
+        }),
+      ),
+    ).toBe('STATE_INVALID')
+    await window.run()
+    await window.loaded()
+    await settle()
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    expect(layerOf(window).children[0]!.position.toArray()).toEqual([4, 1, -2])
+    expect(window.api.isLocalPlayerSuspended()).toBe(true)
+    expect(events).toEqual([])
+    // Uma que esperava e saiu antes do mundo não nasce.
+    const { window: other, bridge: second } = await bridgeBeforeWorld()
+    const gone = second.createReplica(avatarView(2, false))
+    second.removeReplica(gone)
+    expect(second.findBoundEntity(2)).toBeNull()
+    await other.run()
+    await other.loaded()
+    await settle()
+    expect(layerOf(other).children).toHaveLength(0)
+  })
+
+  test('a parada pela partida segura a entrada; a pausa do runtime continua valendo depois', async () => {
+    const { window, bridge, events } = await world()
+    const inputs: string[] = []
+    bridge.subscribeInput((input) => inputs.push(input.action))
+    bridge.stop()
+    expect(events).toEqual(['stop'])
+    window.key('KeyD', 'keydown')
+    expect(inputs).toEqual([])
+    window.key('KeyD', 'keyup')
+    window.api.pause()
+    await settle()
+    bridge.resume()
+    window.key('KeyD', 'keydown')
+    expect(inputs).toEqual([])
+    window.key('KeyD', 'keyup')
+    window.api.resume()
+    await settle()
+    window.key('KeyD', 'keydown')
+    expect(inputs).toEqual(['move'])
+  })
+
+  test('a partida nova tira as réplicas e avisa; o mundo da criança não recomeça', async () => {
+    const { window, bridge, events } = await world()
+    const handle = bridge.createReplica(avatarView(1, true))
+    const frames = window.soloFrames()
+    bridge.restart()
+    expect(events).toEqual(['restart'])
+    expect(layerOf(window).children).toHaveLength(0)
+    expect(codeOf(() => bridge.applyReplica(handle, avatarView(1, true)))).toBe('STALE_HANDLE')
+    window.frame()
+    expect(window.soloFrames()).toBeGreaterThan(frames)
+    expect(window.api.isLocalPlayerSuspended()).toBe(true)
+  })
+})

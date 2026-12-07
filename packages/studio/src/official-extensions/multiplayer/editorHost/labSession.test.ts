@@ -95,10 +95,14 @@ function fakeExecution(slot: PlayerSlot, live: Set<FakeExecution>, rulesHash = R
   return execution
 }
 
-function harness(overrides: Partial<LabSessionDeps> = {}) {
+function harness(
+  overrides: Partial<LabSessionDeps> = {},
+  engine: 'game-2d' | 'world-3d' = 'game-2d',
+) {
   const log: string[] = []
   const live = new Set<FakeExecution>()
-  const project = familyProject('cooperative', 'game-2d')
+  const project = familyProject('cooperative', engine)
+  const engineData: unknown[] = []
   let current: typeof project | null = project
   const listeners = new Set<() => void>()
   const mounted: PlayerSlot[] = []
@@ -108,6 +112,7 @@ function harness(overrides: Partial<LabSessionDeps> = {}) {
     const preparation = request.multiplayer
     if (!preparation || !current) throw new Error('Sem preparação.')
     const prepared = await preparation.prepare(structuredClone(current), preparation.signal)
+    engineData.push(prepared.engineData)
     return { document: '<p>jogo</p>', execution: prepared.execution }
   }
   const deps: LabSessionDeps = {
@@ -148,6 +153,7 @@ function harness(overrides: Partial<LabSessionDeps> = {}) {
     states,
     project,
     compilations: () => compilations,
+    engineData,
     edit(next: typeof project | null) {
       current = next
       for (const listener of listeners) listener()
@@ -396,5 +402,107 @@ describe('laboratório do Multiplayer: uma tela que encerra sozinha (Etapa 3.2)'
     await h.session.stop()
     expect(h.session.state.phase).toBe('stopped')
     expect(h.session.state.problem).toBeNull()
+  })
+})
+
+describe('laboratório do Multiplayer: Mundo 3D (Etapa 3.4)', () => {
+  const PHOTO = { version: 1, worldSize: 120 }
+  const MAP = { version: 1, engineId: 'world-3d', terrainHash: 'f'.repeat(64) }
+
+  /** O quadro da foto entrega a porta como o script confiável faria, e a foto por ela. */
+  function photoFrame(answer: unknown, log: string[]) {
+    return () => {
+      const frameWindow = {} as Window
+      log.push('foto')
+      setTimeout(() => {
+        const channel = new MessageChannel()
+        const event = new MessageEvent('message', {
+          data: { type: 'sz-multiplayer-lab-world-photo', token: capturedToken },
+          ports: [channel.port2],
+        })
+        Object.defineProperty(event, 'source', { value: frameWindow })
+        window.dispatchEvent(event)
+        setTimeout(() => {
+          channel.port1.postMessage(answer)
+          setTimeout(() => channel.port1.close(), 5)
+        }, 1)
+      }, 1)
+      return {
+        window: frameWindow,
+        remove() {
+          log.push('foto saiu')
+        },
+      }
+    }
+  }
+  let capturedToken = ''
+
+  function worldHarness(answer: unknown) {
+    const photos: unknown[] = []
+    const log: string[] = []
+    let inner: ReturnType<typeof harness> | null = null
+    const factory: PreviewDocumentFactory = async (request) => {
+      if (!request.multiplayer) {
+        // O pedido da foto: o documento da prévia com o script confiável, sem partida.
+        const script = request.trustedScripts[0] ?? ''
+        capturedToken = /var token = "([^"]+)"/.exec(script)?.[1] ?? ''
+        return { document: '<p>mundo</p>' }
+      }
+      const preparation = request.multiplayer
+      const current = inner?.deps.currentProject()
+      if (!current) throw new Error('Sem projeto.')
+      const prepared = await preparation.prepare(structuredClone(current), preparation.signal)
+      inner?.engineData.push(prepared.engineData)
+      return { document: '<p>jogo</p>', execution: prepared.execution }
+    }
+    inner = harness(
+      {
+        factory: () => factory,
+        captureFrame: photoFrame(answer, log),
+        async compile(_project, _hash, _signal, photo) {
+          photos.push(photo)
+          return {
+            rules: rules(),
+            declarationRules: { autor: true },
+            rulesHash: RULES_HASH,
+            world3dMap: MAP,
+          }
+        },
+      },
+      'world-3d',
+    )
+    return { h: inner, photos, log }
+  }
+
+  test('a foto do mundo vem antes das telas, vai ao compilador, e o mapa vai a cada tela', async () => {
+    const { h, photos, log } = worldHarness({ ok: true, map: PHOTO })
+    await h.session.start()
+    expect(h.session.state.phase).toBe('playing')
+    expect(log).toEqual(['foto', 'foto saiu'])
+    expect(photos).toEqual([PHOTO])
+    expect(h.mounted).toEqual([1, 2, 3, 4])
+    expect(h.engineData).toEqual([MAP, MAP, MAP, MAP])
+    // Recomeçar não fotografa de novo: a sala e as regras são as mesmas.
+    await h.session.restart()
+    expect(log).toEqual(['foto', 'foto saiu'])
+    expect(h.engineData).toHaveLength(8)
+    await h.session.stop()
+  })
+
+  test('sem WebGL na foto, o laboratório para com a frase do mundo, sem abrir a sala', async () => {
+    const { h, log } = worldHarness({ ok: false, code: 'webgl' })
+    await h.session.start()
+    expect(h.session.state.phase).toBe('failed')
+    expect(h.session.state.problem?.code).toBe('world')
+    expect(h.mounted).toEqual([])
+    expect(h.log).not.toContain('open')
+    expect(log).toEqual(['foto', 'foto saiu'])
+  })
+
+  test('sem quadro para a foto, o Mundo 3D não abre', async () => {
+    const h = harness({ captureFrame: undefined }, 'world-3d')
+    await h.session.start()
+    expect(h.session.state.problem?.code).toBe('world')
+    expect(h.mounted).toEqual([])
   })
 })

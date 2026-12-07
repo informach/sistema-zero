@@ -72,7 +72,7 @@ const ptBR = {
     'Adicione o Multiplayer ao projeto para testar com quatro jogadores.',
   'lab.problem.python': 'Os jogos em Python ainda não abrem as quatro telas no editor.',
   'lab.problem.engine':
-    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D, o Jogo 2D Avançado, o Jogo 3D e o Jogo 3D Avançado.',
+    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D, o Jogo 2D Avançado, o Jogo 3D, o Jogo 3D Avançado e o Mundo 3D.',
   'lab.problem.kernel': 'Não deu para carregar o motor do Multiplayer. Seu projeto foi preservado.',
   'lab.problem.rules': 'As regras do Multiplayer têm um problema. Confira os blocos de regra.',
   'lab.problem.unsaved':
@@ -81,6 +81,8 @@ const ptBR = {
   'lab.problem.changed': 'O projeto mudou. Abra as quatro telas de novo para testar a versão nova.',
   'lab.problem.screen':
     'Uma das quatro telas não conseguiu abrir o jogo, e a partida de teste parou. Num jogo 3D, confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
+  'lab.problem.world':
+    'O laboratório não conseguiu abrir o mundo do projeto para conferir o mapa da partida. Confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
   'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
 } as const
 
@@ -161,6 +163,8 @@ const en: Record<SimulatorCopyKey, string> = {
     'The project changed. Open the four screens again to test the new version.',
   'lab.problem.screen':
     'One of the four screens could not open the game, and the test match stopped. For a 3D game, check that WebGL is turned on in the browser. Your project was kept.',
+  'lab.problem.world':
+    'The lab could not open the project world to check the match map. Check that WebGL is turned on in the browser. Your project was kept.',
   'lab.problem.failed': 'The test match stopped. Your project was kept.',
 }
 

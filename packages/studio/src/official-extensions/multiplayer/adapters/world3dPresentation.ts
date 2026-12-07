@@ -9,7 +9,7 @@
  *   põe depois das definições das regras) não viram réplica: o visual delas já é o mundo da
  *   criança. Por isso as formas são só das definições das regras, na mesma ordem (a chave `kind`).
  */
-import { isWorld3dMapDefinition } from '../../world-3d/multiplayerMap'
+import { isWorld3dMapDefinition } from '../../world-3d/multiplayerMapIds'
 import { type AdapterPresentationDescriptor, PresentationError } from '../adapter-runtime-contract'
 import { type Game3dReplicaShape, game3dReplicaShapes } from './game3dPresentation'
 

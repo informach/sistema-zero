@@ -50,6 +50,16 @@ describe('laboratório do Multiplayer: insumos', () => {
     ).toEqual({ ok: true, engineId: 'game-3d-advanced' })
     expect(
       labSupport({ installedExtensions: [{ id: 'world-3d', version: '1.0.0' }, multiplayer] }),
+    ).toEqual({ ok: true, engineId: 'world-3d' })
+    // Dois motores principais: nenhum abre as quatro telas.
+    expect(
+      labSupport({
+        installedExtensions: [
+          { id: 'world-3d', version: '1.0.0' },
+          { id: 'game-3d', version: '1.0.0' },
+          multiplayer,
+        ],
+      }),
     ).toEqual({ ok: false, code: 'engine' })
     expect(labSupport({ installedExtensions: [game2d] })).toEqual({
       ok: false,

@@ -14,6 +14,10 @@
  * pixel é conferido no Chromium (`e2e/multiplayer-adapter-world3d.spec.ts`). Só para o Bun.
  */
 import * as RealThree from 'three'
+import {
+  WORLD_3D_MULTIPLAYER_VARIANTS,
+  world3DMultiplayerRuntimeForVariant,
+} from '../../../../world-3d/multiplayerRuntime'
 import { world3DRuntime } from '../../../../world-3d/runtime'
 import type { World3dHostApi } from '../../../../world-3d/runtimeContract'
 import type { World3dEventTarget } from '../../world3dRuntimeBridge'
@@ -92,6 +96,8 @@ export interface KitWindow {
   shakes(): number
   /** Quadros do "A cada quadro" da criança nesta janela. */
   soloFrames(): number
+  /** Um global que o código da criança pôs na janela (o valor do personagem, por exemplo). */
+  global(name: string): unknown
 }
 
 /** Espera microtarefas e temporizadores curtos (o encaixe do GLB e os avisos saem em promessas). */
@@ -106,6 +112,11 @@ export interface KitWindowOptions {
   readonly source?: string
   /** O `.glb` da pessoa chega quebrado (o leitor recusa): o avatar fica no boneco. */
   readonly brokenModel?: boolean
+  /**
+   * Roda a variante Multiplayer do runtime (sem cenário) com este registrador oficial na janela,
+   * como o bootstrap da prévia o instala antes do motor (Etapa 3.4).
+   */
+  readonly multiplayerBootstrap?: object
 }
 
 export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
@@ -172,7 +183,15 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
   }
   // A bancada do motor: o `three` (com o renderer falso) entra como parâmetro no lugar da linha
   // de import do módulo; o resto do runtime roda como é.
-  const source = world3DRuntime.replace(/^import \* as THREE from 'three';\n/, '')
+  if (options.multiplayerBootstrap)
+    Object.defineProperty(windowObject, '__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP', {
+      value: options.multiplayerBootstrap,
+      configurable: true,
+    })
+  const runtime = options.multiplayerBootstrap
+    ? world3DMultiplayerRuntimeForVariant(WORLD_3D_MULTIPLAYER_VARIANTS[0]!)
+    : world3DRuntime
+  const source = runtime.replace(/^import \* as THREE from 'three';\n/, '')
   new Function('THREE', 'window', 'document', 'console', source)(
     { ...RealThree, WebGLRenderer: Renderer },
     windowObject,
@@ -262,6 +281,7 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
     },
     hostHud: () => hostLayer.textContent ?? '',
     soloFrames: () => Number(windowObject.__szSoloFrames ?? 0),
+    global: (name) => windowObject[name],
   }
 }
 

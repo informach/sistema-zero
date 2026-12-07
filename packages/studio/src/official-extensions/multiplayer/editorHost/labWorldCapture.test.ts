@@ -1,0 +1,96 @@
+/**
+ * A foto do mundo do Mundo 3D no laboratório (Etapa 3.4): só a primeira mensagem do quadro da
+ * foto, com o token dele e a porta, vale; a resposta chega por essa porta. Sem WebGL, sem a foto e
+ * passado o prazo, a recusa tem a frase do mundo. O quadro sai sempre.
+ */
+import { describe, expect, test } from 'bun:test'
+import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
+import { LabProblem } from './labInputs'
+import { captureWorldPhoto, LAB_WORLD_CAPTURE_MESSAGE, worldCaptureScript } from './labWorldCapture'
+
+const PHOTO = { version: 1, worldSize: 120 } as unknown as World3dCollisionMapExport
+
+function bench(deadlineMs = 2_000) {
+  const owner = new EventTarget()
+  const frameWindow = {} as Window
+  let removed = 0
+  const controller = new AbortController()
+  const result = captureWorldPhoto({
+    document: '<!doctype html>',
+    token: 'token-certo',
+    createFrame: () => ({
+      window: frameWindow,
+      remove() {
+        removed++
+      },
+    }),
+    signal: controller.signal,
+    deadlineMs,
+    owner: owner as unknown as Window,
+  })
+  const deliver = (source: unknown, data: unknown, port?: MessagePort) => {
+    const event = new MessageEvent('message', { data, ports: port ? [port] : [] })
+    Object.defineProperty(event, 'source', { value: source })
+    owner.dispatchEvent(event)
+  }
+  return { result, deliver, frameWindow, controller, removed: () => removed }
+}
+
+const settle = () => new Promise((done) => setTimeout(done, 20))
+
+describe('laboratório do Multiplayer: foto do mundo', () => {
+  test('vale a primeira mensagem do quadro com o token; a foto chega pela porta dela', async () => {
+    const { result, deliver, frameWindow, removed } = bench()
+    const forged = new MessageChannel()
+    deliver({}, { type: LAB_WORLD_CAPTURE_MESSAGE, token: 'token-certo' }, forged.port2)
+    deliver(frameWindow, { type: LAB_WORLD_CAPTURE_MESSAGE, token: 'outro' }, forged.port2)
+    const channel = new MessageChannel()
+    deliver(frameWindow, { type: LAB_WORLD_CAPTURE_MESSAGE, token: 'token-certo' }, channel.port2)
+    // Uma segunda porta do mesmo quadro (o código da criança roda depois) não é ouvida.
+    const late = new MessageChannel()
+    deliver(frameWindow, { type: LAB_WORLD_CAPTURE_MESSAGE, token: 'token-certo' }, late.port2)
+    late.port1.postMessage({ ok: true, map: { version: 1, worldSize: 999 } })
+    forged.port1.postMessage({ ok: true, map: { version: 1, worldSize: 999 } })
+    await settle()
+    channel.port1.postMessage({ ok: true, map: PHOTO })
+    expect(await result).toEqual(PHOTO)
+    expect(removed()).toBe(1)
+    for (const port of [forged.port1, late.port1, channel.port1]) port.close()
+  })
+
+  test('sem WebGL no quadro, a recusa é a do mundo, na hora', async () => {
+    const { result, deliver, frameWindow, removed } = bench()
+    const channel = new MessageChannel()
+    deliver(frameWindow, { type: LAB_WORLD_CAPTURE_MESSAGE, token: 'token-certo' }, channel.port2)
+    channel.port1.postMessage({ ok: false, code: 'webgl' })
+    const problem = await result.catch((error: unknown) => error)
+    expect(problem).toBeInstanceOf(LabProblem)
+    expect((problem as LabProblem).code).toBe('world')
+    expect((problem as LabProblem).detail).toContain('WebGL')
+    expect(removed()).toBe(1)
+    channel.port1.close()
+  })
+
+  test('passado o prazo sem a foto, a recusa é a do mundo e o quadro sai', async () => {
+    const { result, removed } = bench(30)
+    const problem = await result.catch((error: unknown) => error)
+    expect((problem as LabProblem).code).toBe('world')
+    expect(removed()).toBe(1)
+  })
+
+  test('encerrar o laboratório antes da foto tira o quadro', async () => {
+    const { result, controller, removed } = bench()
+    controller.abort(new LabProblem('changed'))
+    const problem = await result.catch((error: unknown) => error)
+    expect((problem as LabProblem).code).toBe('changed')
+    expect(removed()).toBe(1)
+  })
+
+  test('o script do quadro abre o canal antes de tudo e prende a foto do motor', () => {
+    const script = worldCaptureScript('abc')
+    expect(script.indexOf('new MessageChannel()')).toBeLessThan(script.indexOf('SZWorld3D'))
+    expect(script).toContain('"abc"')
+    expect(script).toContain('exportCollisionMap')
+    expect(() => new Function(script)).not.toThrow()
+  })
+})
