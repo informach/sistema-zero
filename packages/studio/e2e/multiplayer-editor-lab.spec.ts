@@ -150,8 +150,28 @@ test('Jogo 3D: o objeto da criança vira o jogador nas quatro telas', async ({ p
   }
   for (const slot of [1, 2, 3, 4]) {
     const body = page.frameLocator(`iframe[data-player="${slot}"]`).locator('body')
-    await expect(body).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
-    await expect(body).toHaveAttribute('data-vinculo', 'ok')
+    try {
+      await expect(body).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
+      await expect(body).toHaveAttribute('data-vinculo', 'ok')
+    } catch (error) {
+      // O estado da tela (motor, `mp`, vínculo) e os erros vão junto com a falha.
+      const handle = await page.locator(`iframe[data-player="${slot}"]`).elementHandle()
+      const state = await (await handle?.contentFrame())
+        ?.evaluate(() => {
+          const scope = window as unknown as Record<string, unknown>
+          return JSON.stringify({
+            engine: typeof scope.SZGame3D,
+            mp: typeof scope.mp,
+            heroi: typeof scope.heroi,
+            dataset: { ...document.body.dataset },
+            readyState: document.readyState,
+          })
+        })
+        .catch((reason: unknown) => String(reason))
+      throw new Error(
+        `Jogador ${slot}: ${String(error)}\n${state}\n${errors.slice(-12).join('\n')}`,
+      )
+    }
   }
 
   const element = await page.locator('iframe[data-player="1"]').elementHandle()
