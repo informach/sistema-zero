@@ -287,7 +287,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   /** A foto do mundo gravado do Mundo 3D, num quadro escondido, antes das quatro telas. */
   async function photographWorld(project: LabProject, signal: AbortSignal) {
     if (!deps.captureFrame)
-      throw new LabProblem('world', 'O laboratório não tem onde fotografar o mundo.')
+      throw new LabProblem('failed', 'O laboratório não tem onde fotografar o mundo.')
     // A mesma recusa das telas: o código da página rodaria antes do motor e do script da foto.
     const files = (project as { files?: Record<string, unknown> }).files ?? {}
     const extra =

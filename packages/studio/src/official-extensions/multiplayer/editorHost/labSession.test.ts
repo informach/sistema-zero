@@ -504,7 +504,7 @@ describe('laboratório do Multiplayer: Mundo 3D (Etapa 3.4)', () => {
   test('sem quadro para a foto, o Mundo 3D não abre', async () => {
     const h = harness({ captureFrame: undefined }, 'world-3d')
     await h.session.start()
-    expect(h.session.state.problem?.code).toBe('world')
+    expect(h.session.state.problem?.code).toBe('failed')
     expect(h.mounted).toEqual([])
   })
 })

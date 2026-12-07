@@ -6,6 +6,7 @@
 import { describe, expect, test } from 'bun:test'
 import { runInThisContext } from 'node:vm'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
+import { simulatorCopy } from '../simulator/panelCopy'
 import { LabProblem } from './labInputs'
 import {
   captureWorldPhoto,
@@ -77,10 +78,12 @@ describe('laboratório do Multiplayer: foto do mundo', () => {
     channel.port1.close()
   })
 
-  test('passado o prazo sem a foto, a recusa é a do mundo e o quadro sai', async () => {
+  test('passado o prazo sem a foto, a recusa é a do mundo que não se montou (não a do WebGL)', async () => {
     const { result, removed } = bench(30)
     const problem = await result.catch((error: unknown) => error)
-    expect((problem as LabProblem).code).toBe('world')
+    expect((problem as LabProblem).code).toBe('world-pending')
+    expect((problem as LabProblem).detail).toContain('não ficou pronto')
+    expect((problem as LabProblem).detail).not.toContain('WebGL')
     expect(removed()).toBe(1)
   })
 
@@ -134,5 +137,19 @@ function __funcaoDaCrianca() { return __topoDaCrianca + 1; }`
     expect(transformed).not.toContain('with (')
     // Sem import/export, é script clássico: o escopo `with`.
     expect(worldCaptureTransform('mp.rules.configure({});')).toContain('with (window.')
+  })
+})
+
+describe('laboratório do Multiplayer: as duas frases da foto do mundo', () => {
+  test('sem WebGL fala do navegador; o mundo que não se montou fala do projeto, sem WebGL', () => {
+    const t = simulatorCopy('pt-BR')
+    const webgl = t('lab.problem.world')
+    const pending = t('lab.problem.world-pending')
+    expect(webgl).toContain('WebGL')
+    expect(pending).not.toContain('WebGL')
+    expect(pending).toContain('não terminou de se montar')
+    expect(pending).toContain('arquivo principal')
+    expect(pending).toContain('Seu projeto foi preservado.')
+    expect(simulatorCopy('en')('lab.problem.world-pending')).not.toContain('WebGL')
   })
 })

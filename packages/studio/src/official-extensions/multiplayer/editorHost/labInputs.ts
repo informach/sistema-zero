@@ -36,6 +36,7 @@ export type LabProblemCode =
   | 'changed'
   | 'screen'
   | 'world'
+  | 'world-pending'
   | 'page'
   | 'failed'
 

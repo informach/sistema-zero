@@ -83,6 +83,8 @@ const ptBR = {
     'Uma das quatro telas não conseguiu abrir o jogo, e a partida de teste parou. Num jogo 3D, confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
   'lab.problem.world':
     'O laboratório não conseguiu abrir o mundo do projeto para conferir o mapa da partida. Confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
+  'lab.problem.world-pending':
+    'O mundo do projeto não terminou de se montar antes de a partida começar. O mundo precisa ficar pronto antes dos comandos da partida, e esses comandos ficam no arquivo principal (script.js). Seu projeto foi preservado.',
   'lab.problem.page':
     'Este projeto tem código na página (index.html), que ainda não abre a partida com quatro jogadores neste motor. Seu projeto foi preservado.',
   'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
@@ -167,6 +169,8 @@ const en: Record<SimulatorCopyKey, string> = {
     'One of the four screens could not open the game, and the test match stopped. For a 3D game, check that WebGL is turned on in the browser. Your project was kept.',
   'lab.problem.world':
     'The lab could not open the project world to check the match map. Check that WebGL is turned on in the browser. Your project was kept.',
+  'lab.problem.world-pending':
+    'The project world did not finish building before the match started. The world must be ready before the match commands, and those commands belong in the main file (script.js). Your project was kept.',
   'lab.problem.page':
     'This project has code in the page (index.html), which does not open the four-player match in this engine yet. Your project was kept.',
   'lab.problem.failed': 'The test match stopped. Your project was kept.',

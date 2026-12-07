@@ -141,13 +141,20 @@ export function captureWorldPhoto(
           finish(null, answer.map)
         else if (answer?.code === 'webgl')
           finish(new LabProblem('world', 'Este navegador não conseguiu criar a cena 3D (WebGL).'))
-        else finish(new LabProblem('world', 'O motor do Mundo 3D não entregou a foto do mundo.'))
+        else finish(new LabProblem('failed', 'O motor do Mundo 3D não entregou a foto do mundo.'))
       }
     }
     const onAbort = () => finish(options.signal.reason)
     const timer = setTimeout(
       () =>
-        finish(new LabProblem('world', 'O mundo do projeto não ficou pronto para a foto do mapa.')),
+        // Sem WebGL a recusa já veio na hora: a espera vencida é do mundo que não se montou (ele
+        // depende de valores da partida ou chama `mp` de um arquivo JS extra), não do navegador.
+        finish(
+          new LabProblem(
+            'world-pending',
+            `O mundo não ficou pronto para a foto do mapa em ${options.deadlineMs / 1000} s (exportCollisionMap sem resposta pronta).`,
+          ),
+        ),
       options.deadlineMs,
     )
     if (options.signal.aborted) return finish(options.signal.reason)
