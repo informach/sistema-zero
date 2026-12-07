@@ -63,6 +63,7 @@ import {
   seedV1Floor,
   seedV1StudioHead,
 } from '../support/creation-history-import-fixture'
+import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { lessonCreationProtocolFixture } from '../support/lesson-creation-protocol-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -559,7 +560,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         await q()`select subject_id::text as subject, tool, role, revision, ticket_hash, provenance,
           import_admission_id is not null as admitted, object_key, gzip_sha256, bytes
           from members.learning_lesson_creation_objects order by tool`
-      expect(lessonQueue).toEqual([
+      expect([...lessonQueue]).toEqual([
         {
           subject: ids.kid,
           tool: 'lesson-pinta',
@@ -1200,7 +1201,7 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
       expect(imported.blocked).toEqual({ objects_pending: 1, object_mismatch: 1 })
       const kept = await q()`select creator_account_snapshot_id::text as creator, provenance
         from members.learning_creations where subject_id=${ids.keptKid}`
-      expect(kept).toEqual([{ creator: ids.removedCreator, provenance: 'history_import' }])
+      expect([...kept]).toEqual([{ creator: ids.removedCreator, provenance: 'history_import' }])
       expect(
         imported.outcomes.find((outcome) => outcome.reason === 'objects_pending')?.keyHash,
       ).toBe(items.find((item) => item.key.scopeRef === 'k-reuso')?.keyHash)
@@ -1228,7 +1229,10 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
         zeroNativeWrites: false,
       })
 
-      // Linhas NATIVAS gravadas na pausa seguem vivas: a casa ao vivo mostra e a retirada pega.
+      // Linhas NATIVAS gravadas na pausa seguem vivas: a retirada pega. A casa ao vivo segue a régua
+      // da V5: fora de `canonical`, só a linha canônica do perfil da escola aparece; a da família (que
+      // o gravador nativo só grava em `canonical`, o Bloqueio A) aparece com a fonte virada
+      // (simulada aqui, voltando depois à pausa do corte).
       const native = {
         kind: 'learner_profile' as const,
         profileId: ids.nativeKid,
@@ -1283,7 +1287,10 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
           notBefore: new Date(clock().getTime() - 1000),
           attempts: 0,
         })
-      expect((await home.current(ids.nativeKid, 'n-jogo'))?.storageRef).toBe(nativeRef)
+      expect(await home.current(ids.nativeKid, 'n-jogo')).toBeNull()
+      await withCreationSourceMode(database.connection, 'canonical', async () => {
+        expect((await home.current(ids.nativeKid, 'n-jogo'))?.storageRef).toBe(nativeRef)
+      })
       const later = clock()
       const job = await retirement.claim(later, new Date(later.getTime() - 600_000))
       expect(job?.subject).toEqual(native)

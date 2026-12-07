@@ -5577,6 +5577,13 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `history_import`). Apagar ou substituir esse rascunho pelo caminho canônico retira o objeto
   anterior.
 - **Sem migration.**
+- **Depois da junção com o V4 revisado (CI 47926141046).** O teste de banco do V5 semeia as linhas V1
+  com os fatos dos arquivos (os bytes do principal e das partes), que a importação agora confere com
+  cada recibo; o rascunho da aula importado agora sai pelo caminho canônico (a prova mudou de recusa
+  para apagado). No teste da revisão do V4, a linha nativa da família na pausa segue a régua da lista
+  da casa: não aparece na pausa e aparece com a fonte virada (simulada, voltando à pausa do corte);
+  a retirada segue igual. Os tipos que só o CI confere foram acertados (o NativeFree do Pinta, a
+  posse, os testes do V4 e o gateway do teste do BFF).
 - **Revisão independente (07/12):** os pontos acima (a lista da casa só canônica em `canonical`,
   `lessonDraftSource` sem o valor da família, a leitura sem a trava, o bloqueante da V7) e os testes:
   as trocas de modo dos testes de banco voltam ao modo de antes mesmo se a prova falha
