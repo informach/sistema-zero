@@ -20,7 +20,7 @@ function rules(): RulesArtifact {
  * de estado que a sala real recusa (`controller.ts`: pausar fora de `running`, continuar fora de
  * `paused`, passo durante a pausa).
  */
-function fakeRoom(log: string[], live: Set<FakeExecution>) {
+function fakeRoom(log: string[], live: Set<FakeExecution>, onReset: () => void = () => {}) {
   const listeners = new Set<(snapshot: RoomSnapshot | null) => void>()
   let status: 'lobby' | 'running' | 'paused' = 'lobby'
   const tick = () => new Promise((resolve) => setTimeout(resolve, 1))
@@ -58,6 +58,8 @@ function fakeRoom(log: string[], live: Set<FakeExecution>) {
       log.push('reset')
       status = 'lobby'
       for (const execution of live) execution.revoke('replaced')
+      // As telas antigas avisam o fim ainda dentro do reset, antes de o recomeço seguir.
+      onReset()
     },
     async dispose() {
       log.push('dispose')
@@ -116,7 +118,15 @@ type Run = (
   report: (error: unknown) => void,
 ) => void
 
-function pythonHarness(options: { run?: Run; host?: boolean; supported?: boolean } = {}) {
+function pythonHarness(
+  options: {
+    run?: Run
+    host?: boolean
+    supported?: boolean
+    revision?: () => Promise<string>
+    onReset?: (reports: Map<PlayerSlot, (error: unknown) => void>) => void
+  } = {},
+) {
   const log: string[] = []
   const live = new Set<FakeExecution>()
   let current: ReturnType<typeof turtleProject> | null = turtleProject()
@@ -124,6 +134,8 @@ function pythonHarness(options: { run?: Run; host?: boolean; supported?: boolean
   const presentations: string[] = []
   const reports = new Map<PlayerSlot, (error: unknown) => void>()
   const parsers: string[] = []
+  const mountedProjects: unknown[] = []
+  let compiledProject: unknown = null
   const defaultRun: Run = (slot, admission, report) => {
     reports.set(slot, report)
     void (async () => {
@@ -139,7 +151,7 @@ function pythonHarness(options: { run?: Run; host?: boolean; supported?: boolean
   const python: LabPythonHost = {
     supports: () => options.supported ?? true,
     async revision() {
-      return REVISION
+      return options.revision ? options.revision() : REVISION
     },
     async parser(_project, revision) {
       parsers.push(`open ${revision.slice(0, 4)}`)
@@ -148,8 +160,9 @@ function pythonHarness(options: { run?: Run; host?: boolean; supported?: boolean
         dispose: () => parsers.push('dispose'),
       }
     },
-    mount(slot, admission, report) {
+    mount(slot, admission, report, project) {
       log.push(`mount ${slot}`)
+      mountedProjects.push(project)
       ;(options.run ?? defaultRun)(slot, admission, report)
     },
   }
@@ -162,14 +175,18 @@ function pythonHarness(options: { run?: Run; host?: boolean; supported?: boolean
       return () => listeners.delete(listener)
     },
     loadKernel: async () => ({ bytes: new Uint8Array([0, 97, 115, 109]), hash: 'k'.repeat(64) }),
-    async compile(_project, _hash, _signal, _photo, parser) {
+    async compile(project, _hash, _signal, _photo, parser) {
       compiledWith = parser
+      compiledProject = project
       log.push('compile')
       return { rules: rules(), declarationRules: { autor: true }, rulesHash: RULES_HASH }
     },
     openRoom: async () => {
       log.push('open')
-      return fakeRoom(log, live)
+      return fakeRoom(log, live, () => {
+        const old = new Map(reports)
+        options.onReset?.(old)
+      })
     },
     createExecution: (async (o: { slot: PlayerSlot }) =>
       fakeExecution(o.slot, live)) as unknown as LabSessionDeps['createExecution'],
@@ -191,6 +208,8 @@ function pythonHarness(options: { run?: Run; host?: boolean; supported?: boolean
     parsers,
     reports,
     compiledWith: () => compiledWith,
+    compiledProject: () => compiledProject,
+    mountedProjects,
     edit(next: ReturnType<typeof turtleProject> | null) {
       current = next
       for (const listener of listeners) listener()
@@ -273,18 +292,46 @@ describe('laboratório do Multiplayer: Turtle nas quatro telas', () => {
   })
 
   test('a tela que encerra porque o recomeço revogou a execução não derruba a partida nova', async () => {
-    const h = pythonHarness()
+    // O controlador antigo avisa "Esta participação na partida foi encerrada" ainda dentro do
+    // reset da sala, com as execuções antigas na lista: só a revogação pela sala as separa.
+    const h = pythonHarness({
+      onReset: (old) => {
+        for (const report of old.values())
+          report(new Error('Esta participação na partida foi encerrada.'))
+      },
+    })
     await h.session.start()
-    const old = new Map(h.reports)
     await h.session.restart()
-    expect(h.session.state.phase).toBe('playing')
-    // O controlador antigo avisa depois: "Esta participação na partida foi encerrada."
-    for (const report of old.values())
-      report(new Error('Esta participação na partida foi encerrada.'))
     await Bun.sleep(0)
     await Bun.sleep(0)
+    expect(h.session.state.problem).toBeNull()
     expect(h.session.state.phase).toBe('playing')
     expect(h.live.size).toBe(4)
+  })
+
+  test('a frase clara da execução sobre o projeto é a causa, sem o prefixo do erro', async () => {
+    const reason =
+      'As alterações dos blocos ainda não foram aplicadas ao código. Aguarde e tente de novo.'
+    const h = pythonHarness({
+      revision: async () => {
+        throw new Error(reason)
+      },
+    })
+    await h.session.start()
+    expect(h.session.state.problem?.code).toBe('python-project')
+    expect(h.session.state.problem?.params).toEqual({ reason })
+    expect(h.log).not.toContain('open')
+  })
+
+  test('as quatro telas executam o objeto compilado, mesmo se a store trocar por um igual', async () => {
+    const h = pythonHarness()
+    const start = h.session.start()
+    // A store troca o objeto sem mudar a fonte (blocksState, modo, atualização regional).
+    h.edit(turtleProject())
+    await start
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.mountedProjects).toHaveLength(4)
+    for (const project of h.mountedProjects) expect(project).toBe(h.compiledProject())
   })
 
   test('mudar o código durante a partida encerra; recomeçar remonta as quatro execuções', async () => {
@@ -315,7 +362,7 @@ describe('laboratório do Multiplayer: Turtle nas quatro telas', () => {
   test('sem as telas do Python no host, o Turtle diz por quê', async () => {
     const h = pythonHarness({ host: false })
     await h.session.start()
-    expect(h.session.state.problem?.code).toBe('python')
+    expect(h.session.state.problem?.code).toBe('python-editor')
     expect(h.log).not.toContain('open')
   })
 })

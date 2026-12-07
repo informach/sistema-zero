@@ -147,6 +147,9 @@ async function fixture(kind: 'classic' | 'pro' = 'classic', background = false) 
     epoch: () => {
       epoch++
     },
+    sameSourceCopy: () => {
+      currentProject = { ...currentProject }
+    },
     changeSource: () => {
       currentProject = { ...project, name: 'Changed while preparing' }
     },
@@ -371,6 +374,31 @@ test('context authorization receives the real snapshot revision before a frame o
   await expect(f.controller.run()).rejects.toThrow('revogado')
   expect(f.runs()).toBe(1)
   expect(f.frames()).toBe(0)
+  await f.controller.dispose()
+})
+
+test('a carga cancela quando a store troca o objeto do projeto, mesmo com a mesma fonte', async () => {
+  // Reprodução do achado 6 do laboratório: `project()` lido da store e um objeto novo e igual
+  // (blocksState, modo, atualização regional) no meio da carga.
+  const f = await fixture()
+  let entered!: () => void
+  let release!: () => void
+  const started = new Promise<void>((resolve) => {
+    entered = resolve
+  })
+  const pending = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  f.environment.authorize = async () => {
+    entered()
+    await pending
+  }
+  const run = f.controller.run()
+  await started
+  f.sameSourceCopy()
+  release()
+  await expect(run).rejects.toThrow()
+  expect(f.runs()).toBe(0)
   await f.controller.dispose()
 })
 

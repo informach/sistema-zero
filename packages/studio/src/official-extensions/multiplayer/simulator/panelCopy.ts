@@ -75,6 +75,15 @@ const ptBR = {
     'Por enquanto, os jogos em Python abrem as quatro telas só com o Turtle. Seu projeto foi preservado.',
   'lab.problem.python-runtime':
     'O ambiente Python deste projeto ainda não abre o Multiplayer. Seu projeto foi preservado.',
+  'lab.problem.python-pro':
+    'No Python, as quatro telas abrem só no modo Blocos ou Ponte. Seu projeto foi preservado.',
+  'lab.problem.python-editor':
+    'Este editor não tem o ambiente Python para abrir as quatro telas. Seu projeto foi preservado.',
+  'lab.problem.python-project': '{reason}',
+  'lab.problem.python-syntax':
+    'O arquivo {file} tem um erro de escrita do Python na linha {line}. Confira esse trecho; seu projeto foi preservado.',
+  'lab.problem.python-analyzer':
+    'Não deu para ler as regras do Python agora. Tente de novo em instantes; seu projeto foi preservado.',
   'lab.problem.python-screen':
     'Uma das quatro telas não conseguiu rodar o programa Python, e a partida de teste parou. Seu projeto foi preservado.',
   'lab.problem.engine':
@@ -167,6 +176,15 @@ const en: Record<SimulatorCopyKey, string> = {
     'For now, Python games open the four screens only with Turtle. Your project was kept.',
   'lab.problem.python-runtime':
     'The Python environment of this project does not open Multiplayer yet. Your project was kept.',
+  'lab.problem.python-pro':
+    'In Python, the four screens open only in Blocks or Bridge mode. Your project was kept.',
+  'lab.problem.python-editor':
+    'This editor has no Python environment to open the four screens. Your project was kept.',
+  'lab.problem.python-project': '{reason}',
+  'lab.problem.python-syntax':
+    'The file {file} has a Python writing error on line {line}. Check that part; your project was kept.',
+  'lab.problem.python-analyzer':
+    'Could not read the Python rules right now. Try again in a moment; your project was kept.',
   'lab.problem.python-screen':
     'One of the four screens could not run the Python program, and the test match stopped. Your project was kept.',
   'lab.problem.engine':

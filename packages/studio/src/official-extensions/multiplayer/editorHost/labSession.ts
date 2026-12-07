@@ -138,13 +138,16 @@ export interface LabPythonHost {
   /** A revisão da execução Python do projeto, a mesma que a execução captura ao rodar. */
   revision(project: LabProject, signal: AbortSignal): Promise<string>
   /**
-   * Abre a tela com a execução Python do projeto e a admissão desta vaga. Uma falha da execução,
+   * Abre a tela com a execução Python da admissão desta vaga, sempre do `project` que o
+   * laboratório compilou e mediu (o mesmo objeto nas quatro telas: a execução exige o mesmo
+   * objeto durante a carga, e a store pode trocá-lo sem mudar a fonte). Uma falha da execução,
    * antes ou depois de entrar na partida, vai para `report`. `unmount` encerra as execuções.
    */
   mount(
     slot: PlayerSlot,
     admission: PythonMultiplayerAdmission,
     report: (error: unknown) => void,
+    project: LabProject,
   ): void
 }
 
@@ -211,6 +214,8 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   let engineId: LabEngineId | null = null
   /** O parser do Turtle enquanto as regras compilam. */
   let pythonParser: { readonly parser: ServerPythonParser; dispose(): void } | null = null
+  /** O projeto Turtle que compilou e foi medido: é o que as quatro telas executam. */
+  let pythonProject: LabProject | null = null
 
   function set(next: Partial<LabState>) {
     state = { ...state, ...next }
@@ -450,10 +455,20 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
    */
   async function preparePython(project: LabProject, signal: AbortSignal) {
     const host = deps.python
-    if (!host) throw new LabProblem('python')
+    if (!host) throw new LabProblem('python-editor')
     if (!host.supports(project)) throw new LabProblem('python-runtime')
     storeKey = labSourceKey(project)
-    const revision = await host.revision(project, signal)
+    let revision: string
+    try {
+      revision = await host.revision(project, signal)
+    } catch (error) {
+      signal.throwIfAborted()
+      // A execução recusa o projeto com uma frase clara (blocos ainda não aplicados ao código,
+      // dependências desatualizadas): ela é a causa, sem o prefixo do erro.
+      if (error instanceof LabProblem) throw error
+      const reason = error instanceof Error ? error.message : String(error)
+      throw new LabProblem('python-project', reason, { reason })
+    }
     signal.throwIfAborted()
     sourceKey = revision
     pythonParser = await host.parser(project, revision, signal)
@@ -467,11 +482,14 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     const now = deps.currentProject()
     if (!now || now.id !== projectId || labSourceKey(now) !== storeKey)
       throw new LabProblem('changed')
+    pythonProject = project
   }
 
   async function mountPythonAll(signal: AbortSignal) {
     const host = deps.python
-    if (!host) throw new LabProblem('python')
+    const compiledProject = pythonProject
+    if (!host) throw new LabProblem('python-editor')
+    if (!compiledProject) throw new LabProblem('failed', 'O projeto compilado não está guardado.')
     for (const slot of LAB_SLOTS) {
       signal.throwIfAborted()
       const controller = new AbortController()
@@ -538,7 +556,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
           }
         },
       }
-      host.mount(slot, admission, report)
+      host.mount(slot, admission, report, compiledProject)
       const aborted = () => settle?.reject(signal.reason)
       signal.addEventListener('abort', aborted, { once: true })
       try {
@@ -585,6 +603,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       unsubscribeRoom = null
       pythonParser?.dispose()
       pythonParser = null
+      pythonProject = null
       const local = room
       room = null
       compiled = null

@@ -84,7 +84,9 @@ describe('laboratório do Multiplayer: insumos', () => {
     expect(labSupport(python('python-turtle'))).toEqual({ ok: true, engineId: 'python-turtle' })
     for (const id of ['python-pgzero', 'python-pygame', 'python-raylib-2d', 'python-raylib-3d'])
       expect(labSupport(python(id))).toEqual({ ok: false, code: 'python' })
-    expect(labSupport(python('python-turtle', 'pro'))).toEqual({ ok: false, code: 'python' })
+    // O Pro (Código) tem frase própria: dizer "só com o Turtle" a quem usa o Turtle contradiz.
+    expect(labSupport(python('python-turtle', 'pro'))).toEqual({ ok: false, code: 'python-pro' })
+    expect(labSupport(python('python-pgzero', 'pro'))).toEqual({ ok: false, code: 'python-pro' })
     // O Turtle sem o Multiplayer não abre; e um Turtle "JavaScript" não existe.
     expect(
       labSupport({

@@ -40,6 +40,11 @@ export type LabProblemCode =
   | 'page'
   | 'python-screen'
   | 'python-runtime'
+  | 'python-pro'
+  | 'python-editor'
+  | 'python-project'
+  | 'python-syntax'
+  | 'python-analyzer'
   | 'failed'
 
 export class LabProblem extends Error {
@@ -47,6 +52,8 @@ export class LabProblem extends Error {
     readonly code: LabProblemCode,
     /** Detalhe técnico: vai para o console e para "Detalhes", nunca no lugar da frase. */
     readonly detail?: string,
+    /** Valores da frase (o arquivo e a linha de um erro de sintaxe, a causa do projeto). */
+    readonly params?: Readonly<Record<string, string | number>>,
   ) {
     super(detail ? `${code}: ${detail}` : code)
   }
@@ -82,7 +89,7 @@ function isLabEngine(id: unknown): id is LabJavaScriptEngineId {
 
 export type LabSupport =
   | { readonly ok: true; readonly engineId: LabEngineId }
-  | { readonly ok: false; readonly code: 'not-installed' | 'python' | 'engine' }
+  | { readonly ok: false; readonly code: 'not-installed' | 'python' | 'python-pro' | 'engine' }
 
 /**
  * Decide pelo projeto aberto, sem compilar: clássico, com um motor JavaScript da tabela ou, no
@@ -97,8 +104,9 @@ export function labSupport(project: {
   if (!ids.includes('multiplayer')) return { ok: false, code: 'not-installed' }
   const roles = inspectExtensionRoles(ids)
   if (project.programmingLanguage === 'python') {
-    if (project.kind === 'pro' || !roles.ok || roles.primaryId !== 'python-turtle')
-      return { ok: false, code: 'python' }
+    // O Python Pro (Código) ainda não abre as quatro telas, com qualquer motor.
+    if (project.kind === 'pro') return { ok: false, code: 'python-pro' }
+    if (!roles.ok || roles.primaryId !== 'python-turtle') return { ok: false, code: 'python' }
     return { ok: true, engineId: 'python-turtle' }
   }
   if (project.kind === 'pro' || !roles.ok || !isLabEngine(roles.primaryId))

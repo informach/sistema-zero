@@ -4,6 +4,7 @@ import {
   pythonParser,
 } from '../../../python/extensions/multiplayer/__tests__/harness'
 import { turtleProjectSource } from '../adapters/__fixtures__/turtle/rules'
+import { compileMultiplayerProject, MultiplayerPythonParserFailure } from '../compiler'
 import { compileForLab } from './labCompile'
 import { LabProblem } from './labInputs'
 
@@ -35,6 +36,61 @@ describe('laboratório do Multiplayer: regras do Turtle', () => {
     )
     expect(error).toBeInstanceOf(LabProblem)
     expect((error as LabProblem).code).toBe('failed')
+  })
+
+  test('erro de sintaxe num .py vira a frase do Python com o arquivo e a linha', async () => {
+    const source = turtleProjectSource('cooperative')
+    const broken = pythonDocument(
+      `${source}\n\ndef quebrado(:\n    pass\n`,
+      'python-turtle',
+      'bridge',
+    )
+    const error = await compileForLab(
+      broken,
+      kernelHash,
+      new AbortController().signal,
+      undefined,
+      pythonParser,
+    ).catch((caught) => caught)
+    expect(error).toBeInstanceOf(LabProblem)
+    expect((error as LabProblem).code).toBe('python-syntax')
+    expect((error as LabProblem).params?.file).toBe('main.py')
+    expect((error as LabProblem).params?.line).toBe(source.split('\n').length + 2)
+  })
+
+  test('o analisador fora do ar não é problema das regras, nem no compilador', async () => {
+    const down = {
+      parse: async () => {
+        throw new Error('A análise Python excedeu o tempo permitido.')
+      },
+    }
+    const error = await compileForLab(
+      project,
+      kernelHash,
+      new AbortController().signal,
+      undefined,
+      down,
+    ).catch((caught) => caught)
+    expect((error as LabProblem).code).toBe('python-analyzer')
+    expect((error as LabProblem).detail).toContain('excedeu o tempo')
+    // O compilador devolve a falha da análise como exceção própria, não como RULES_INVALID.
+    const thrown = await compileMultiplayerProject(
+      {
+        project,
+        descriptor: {
+          engineId: 'python-turtle',
+          language: 'python',
+          engineVersion: '1.0.0',
+          adapterVersion: '1.0.0',
+          engineHash: 'a'.repeat(64),
+          protocolVersion: 1,
+        },
+        kernelHash,
+        minimumPlayers: 2,
+      },
+      { pythonParser: down },
+    ).catch((caught) => caught)
+    expect(thrown).toBeInstanceOf(MultiplayerPythonParserFailure)
   })
 
   test('outro motor Python é recusado antes de compilar', async () => {

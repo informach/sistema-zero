@@ -38,7 +38,7 @@ import { createHiddenWorldFrame } from './labWorldCapture'
 const t = simulatorCopy('pt-BR')
 
 function problemText(problem: LabProblem) {
-  return t(`lab.problem.${problem.code}`)
+  return t(`lab.problem.${problem.code}`, problem.params)
 }
 
 export function EditorMultiplayerPanel(): JSX.Element {
@@ -155,7 +155,10 @@ export function EditorMultiplayerPanel(): JSX.Element {
           const manifest = (project as { runtime?: { manifestSha256?: string } }).runtime
             ?.manifestSha256
           if (!current || !manifest)
-            throw new LabProblem('python', 'O editor não tem o ambiente Python deste projeto.')
+            throw new LabProblem(
+              'python-editor',
+              'O editor não tem o ambiente Python deste projeto.',
+            )
           const resolved = await current.resolvePythonAnalysis(
             project as Parameters<typeof current.resolvePythonAnalysis>[0],
             signal,
@@ -193,7 +196,7 @@ export function EditorMultiplayerPanel(): JSX.Element {
             throw error
           }
         },
-        mount(slot, admission, report) {
+        mount(slot, admission, report, compiled) {
           void (async () => {
             const screen = screens.current.get(slot)
             if (!screen) throw new Error('A tela do jogador não está aberta.')
@@ -203,10 +206,9 @@ export function EditorMultiplayerPanel(): JSX.Element {
             if (admission.signal.aborted) return
             const controller = createPythonExecutionController({
               instanceId: `multiplayer-lab-${slot}`,
-              project: () => {
-                const project = store.getState().project
-                return project && isPythonProject(project) ? project : null
-              },
+              // O projeto que o laboratório compilou e mediu, sempre o mesmo objeto: a store pode
+              // trocá-lo sem mudar a fonte, e a execução cancelaria a carga.
+              project: () => (isPythonProject(compiled as never) ? (compiled as never) : null),
               environment: () => host.current.environment,
               canExecute: () => host.current.execution.editingAccess === 'author',
               writerEpoch: () => host.current.execution.writerEpoch ?? null,
