@@ -431,6 +431,7 @@ for (const scenario of [
         directories: input.snapshot.directories,
         sdk: {
           runtimeManifestSha256: input.snapshot.configuration.runtime.manifestSha256,
+          projectRevision: input.snapshot.revision,
           modules: [],
           mainGlobals: [],
           builtins: [],

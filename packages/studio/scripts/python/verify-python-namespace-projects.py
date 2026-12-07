@@ -110,7 +110,7 @@ def case(identity,sources,probes,entrypoint="main.py",sdk_sources=None,modules=N
             row["bindings"]=result["structure"]["bindings"]
             if name in drop_namespace:row["bindings"].pop("namespace")
         facts.append(row)
-    contract={"runtimeManifestSha256":PIN,"modules":modules or [],"mainGlobals":main_globals or [],"builtins":builtins or []}
+    contract={"runtimeManifestSha256":PIN,"projectRevision":"b"*64,"modules":modules or [],"mainGlobals":main_globals or [],"builtins":builtins or []}
     if cache_aliases is not None:contract["cacheAliases"]=cache_aliases
     value={"id":identity,"input":{"revision":"b"*64,"runtimeManifestSha256":PIN,"compilerFeatures":["python-public-namespace-v1"],"entrypoint":entrypoint,"files":facts,"directories":directories or [],"sdk":contract},"probes":probes,"analysisError":error}
     if run:

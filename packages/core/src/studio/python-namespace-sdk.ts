@@ -32,6 +32,7 @@ const initial = z.strictObject({ name: StudioPythonPublicNameSchema, target })
 export const StudioPythonNamespaceSdkSchema = z
   .strictObject({
     runtimeManifestSha256: StudioSha256Schema,
+    projectRevision: StudioSha256Schema,
     modules: z
       .array(
         z.strictObject({

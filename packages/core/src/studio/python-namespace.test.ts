@@ -14,6 +14,7 @@ const pin = 'a'.repeat(64),
   revision = 'b'.repeat(64)
 const sdk = (): StudioPythonNamespaceSdk => ({
   runtimeManifestSha256: pin,
+  projectRevision: revision,
   modules: [],
   mainGlobals: [],
   builtins: [],
@@ -102,6 +103,12 @@ test('compiler capability and original execution SDK pin are independent require
     prepareStudioPythonNamespace({
       ...input(),
       sdk: { ...sdk(), runtimeManifestSha256: 'c'.repeat(64) },
+    }),
+  ).toThrow(ProjectSymbolResolutionError)
+  expect(() =>
+    prepareStudioPythonNamespace({
+      ...input(),
+      sdk: { ...sdk(), projectRevision: 'c'.repeat(64) },
     }),
   ).toThrow(ProjectSymbolResolutionError)
   const old = graph()
