@@ -31,6 +31,7 @@ import {
   StudioStorageDownloadError,
   signCreationDownload,
 } from '../server/creation-download'
+import { creationSourceRetryHeaders, upstreamRetryAfter } from '../server/creation-source-migrating'
 import {
   CurrentOwnedLessonClientError,
   CurrentOwnedLessonUnavailableError,
@@ -169,15 +170,19 @@ const invalid = () =>
 /**
  * Repassa a resposta do members. Um 200 SEM corpo (não deveria acontecer) vira 502 em vez
  * de `{ok:true}`: o cliente lê campos desse corpo, e um `{ok:true}` no lugar de um ticket
- * virava `fetch(undefined)` → "sem internet" eterno no selo.
+ * virava `fetch(undefined)` → "sem internet" eterno no selo. O 503 da fonte pausada (virada, lote
+ * V1) leva o `retry-after` do members, para o cliente esperar com o trabalho na fila.
  */
-const response = (status: number, body: unknown) =>
+const response = (status: number, body: unknown, retryAfter?: string) =>
   body === undefined || body === null
     ? NextResponse.json(
         { error: { code: 'UPSTREAM_EMPTY', message: 'Resposta vazia do serviço' } },
         { status: status === 200 ? 502 : status },
       )
-    : NextResponse.json(body, { status })
+    : NextResponse.json(body, {
+        status,
+        headers: creationSourceRetryHeaders({ status, body, retryAfter }),
+      })
 
 function responseErrorCode(body: unknown): string | null {
   if (!body || typeof body !== 'object' || !('error' in body)) return null
@@ -439,7 +444,8 @@ export function createCreationsRoutes(deps: {
       const reserved = currentReservation
         ? { status: 200, body: currentReservation.value }
         : await members.reserveCreationUpload(item.tool, item.itemId, parsed.data)
-      if (reserved.status !== 200 || !reserved.body) return response(reserved.status, reserved.body)
+      if (reserved.status !== 200 || !reserved.body)
+        return response(reserved.status, reserved.body, upstreamRetryAfter(reserved))
       if (session.audience === 'adult') {
         const user = native?.user ?? (await session.getSession())
         if (
@@ -731,9 +737,10 @@ export function createCreationsRoutes(deps: {
       const currentCommit = native
         ? await native.client.confirm({ ...confirmation, tool: native.tool, itemId: item.itemId })
         : null
-      const { status, body } = currentCommit
+      const committed = currentCommit
         ? { status: 200, body: currentCommit.value }
         : await members.commitCreationUpload(item.tool, item.itemId, confirmation)
+      const { status, body } = committed
       const code = responseErrorCode(body)
       if (status === 200 && body) {
         // Best-effort e DEPOIS da resposta: o manifesto anterior e as partes que a revisão
@@ -767,7 +774,11 @@ export function createCreationsRoutes(deps: {
         }
       }
       // O navegador só precisa do resumo; a chave anterior é assunto do BFF.
-      return response(status, status === 200 && body ? { item: body.item } : body)
+      return response(
+        status,
+        status === 200 && body ? { item: body.item } : body,
+        upstreamRetryAfter(committed),
+      )
     },
   }
 
@@ -890,9 +901,10 @@ export function createCreationsRoutes(deps: {
       const removed = native
         ? await native.client.remove({ ...parsed.data, tool: native.tool, itemId: item.itemId })
         : null
-      const { status, body } = removed
+      const deletion = removed
         ? { status: 200, body: removed.value }
         : await members.deleteCreation(item.tool, item.itemId, parsed.data)
+      const { status, body } = deletion
       if (status === 200 && body) {
         // A lixeira soltou o blob (e as partes): apaga do R2 (best-effort, depois da resposta).
         // Apagado não pode ficar fora da quota para sempre; a linha do índice fica para um
@@ -903,6 +915,7 @@ export function createCreationsRoutes(deps: {
       return response(
         status,
         status === 200 && body ? { deleted: body.deleted, revision: body.revision } : body,
+        upstreamRetryAfter(deletion),
       )
     },
   }
@@ -932,7 +945,14 @@ export function createCreationsRoutes(deps: {
           },
           {
             status: request.signal.aborted ? 499 : error.status,
-            headers: { 'cache-control': 'private, no-store' },
+            headers: {
+              'cache-control': 'private, no-store',
+              ...creationSourceRetryHeaders({
+                status: request.signal.aborted ? 499 : error.status,
+                body: { error: { code: error.code } },
+                retryAfter: error.retryAfter,
+              }),
+            },
           },
         )
       }

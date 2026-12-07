@@ -96,6 +96,7 @@ import {
   trackCanonicalNumberedReservation,
 } from './canonical-numbered-objects'
 import { aliveCommittedCreations, readCreationDraftStateRows } from './creation-draft-state-store'
+import { withLegacyCreationWrite } from './creation-source-control'
 import {
   type CreationSqlStoreSelection,
   canonicalCreationSqlStore,
@@ -135,6 +136,7 @@ import {
   trackLessonCreationTicket,
 } from './lesson-creation-objects'
 import {
+  assertCanonicalCreationWrite,
   assertCurrentOwnedLessonCurriculum,
   assertLessonCreationSource,
   assertLessonCreationSqlContext,
@@ -725,11 +727,26 @@ class CreationSqlStore implements CreationsRepository {
       ),
     )
   }
+  /**
+   * Virada, lote V1: o store antigo (o escopo legado e o rascunho da aula do adulto no V1) passa
+   * pelo embrulho único dos gravadores V1: a recusa dos gatilhos (fonte pausada ou virada, perfil
+   * removido) vira erro tipado depois do rollback. O store canônico não toca as tabelas V1.
+   */
+  private guarded<T>(run: () => Promise<T>): Promise<T> {
+    return this.selection.kind === 'legacy' ? withLegacyCreationWrite(this.db, run) : run()
+  }
   private inspect<T>(
     work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
   ): Promise<T> {
     const scope = this.scope
-    if (scope.kind === 'legacy') return this.db.transaction((tx) => work(tx, async () => {}))
+    if (scope.kind === 'legacy')
+      return this.guarded(() => this.db.transaction((tx) => work(tx, async () => {})))
+    return this.guarded(() => this.inspectSubject(scope, work))
+  }
+  private inspectSubject<T>(
+    scope: Extract<CreationStoreScope, { kind: 'subject' }>,
+    work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
+  ): Promise<T> {
     return withPrivateLearningStorage(() =>
       withLearningStorageRead(
         this.db,
@@ -766,8 +783,21 @@ class CreationSqlStore implements CreationsRepository {
     ) => Promise<void>,
   ): Promise<T> {
     const scope = this.scope
-    if (scope.kind === 'legacy') return this.db.transaction((tx) => work(tx, async () => {}))
+    if (scope.kind === 'legacy')
+      return this.guarded(() => this.db.transaction((tx) => work(tx, async () => {})))
     if (!scope.canonical && scope.qualified && !scope.ownedLesson) throw new LearningConflictError()
+    return this.guarded(() => this.writeSubject(scope, work, after))
+  }
+  private writeSubject<T>(
+    scope: Extract<CreationStoreScope, { kind: 'subject' }>,
+    work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
+    after?: (
+      tx: CreationTransaction,
+      identity: LearningStorageIdentity,
+      result: T,
+      budget: LearningStorageSqlBudget,
+    ) => Promise<void>,
+  ): Promise<T> {
     return withPrivateLearningStorage(() =>
       withLearningStorageWrite(
         this.db,
@@ -787,6 +817,10 @@ class CreationSqlStore implements CreationsRepository {
             scope.qualified.identity.creatorAccountSnapshotId === null
           )
             await assertLessonCreationSource(tx, budget, true, scope.qualified)
+          // Virada, lote V1 (Bloqueio A): a família e o adulto só gravam no canônico com a fonte
+          // global em `canonical` (o institucional fica na regra acima).
+          else if (scope.canonical)
+            await assertCanonicalCreationWrite(tx, () => budget(), scope.qualified)
           await budget()
           await this.provenance(tx, identity)
           const result = await work(tx, budget)

@@ -1,5 +1,8 @@
 import { eq, sql } from 'drizzle-orm'
-import { SchoolOriginProfileNotAdmittedError } from '../../../domain/creations/creation.errors'
+import {
+  CreationSourceMigratingError,
+  SchoolOriginProfileNotAdmittedError,
+} from '../../../domain/creations/creation.errors'
 import { CreationHistoryUnavailableError } from '../../../domain/creations/creation-history'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import type { AuthorizedLessonCreationContext } from '../../../domain/creations/lesson-creation-context'
@@ -36,6 +39,35 @@ export async function assertLessonCreationSource(
     const identity = context.identity
     if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null) return
   }
+  throw new CreationHistoryUnavailableError()
+}
+
+/**
+ * Virada, lote V1 (Bloqueio A): o gravador canônico das ferramentas livres de um sujeito da família
+ * (perfil com criador) ou adulto só grava com a fonte global em `canonical`. Em `legacy` a fonte é o
+ * V1 (recusa tipada, nada gravado); em `frozen` a virada está em curso (503 com Retry-After). Depois
+ * das travas de conta, perfil e quota: a mesma trava compartilhada e a mesma leitura do gatilho 0219
+ * (o freeze não passa enquanto esta transação vive). O perfil institucional (sem criador) segue a
+ * regra dele (`assertLessonCreationSource`) e os fluxos da aula seguem
+ * `assertLessonCreationSqlContext`: aqui o institucional volta sem ler nada.
+ */
+export async function assertCanonicalCreationWrite(
+  tx: Tx,
+  beforeSql: () => Promise<void>,
+  context: LearningCreationContext,
+) {
+  if (!(context instanceof LearningCreationContext)) throw new LearningConflictError()
+  context.assertCurrent()
+  const identity = context.identity
+  if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null) return
+  await beforeSql()
+  await tx.execute(
+    sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
+  )
+  const state = await readCreationSourceState(tx, { beforeSql: () => beforeSql() }, 'share')
+  context.assertCurrent()
+  if (state.mode === 'canonical') return
+  if (state.mode === 'frozen') throw new CreationSourceMigratingError()
   throw new CreationHistoryUnavailableError()
 }
 /** After owner/profile/quota/generation; same publication lock order as the existing curriculum. */

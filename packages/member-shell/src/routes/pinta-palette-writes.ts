@@ -19,6 +19,7 @@ import { sanitizePaletteLibrary } from '@sistemazero/pinta/assets'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { CREATION_BLOB_CONTENT_TYPE, signCreationDownload } from '../server/creation-download'
+import { creationSourceRetryHeaders } from '../server/creation-source-migrating'
 import type { GatewayModule } from '../server/gateway'
 import {
   authorizePintaActor,
@@ -77,8 +78,8 @@ const liveStorage: Storage = {
   create: r2CreateObjectUgc,
 }
 
-const reply = (body: unknown, status = 200) =>
-  NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store' } })
+const reply = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
+  NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store', ...headers } })
 
 const failure = (status: number, code: string) =>
   reply({ error: { code, message: 'A biblioteca de paletas não pôde ser conferida.' } }, status)
@@ -171,7 +172,7 @@ export function createPintaPaletteWrites({
     if (result.status !== 200)
       throw new Rejected(
         result.body
-          ? reply(result.body, result.status)
+          ? reply(result.body, result.status, creationSourceRetryHeaders(result))
           : failure(result.status, 'PINTA_PALETTE_UNAVAILABLE'),
       )
     return result.body

@@ -1,5 +1,57 @@
 # CLAUDE.md — @sistemazero/members
 
+## Fonte das criações: os gravadores V1 obedecem o modo global (virada, lote V1, 06/12/2026, custom 0291)
+
+A fonte global é a linha `creation_source_controls` (`legacy`, `frozen` ou `canonical`). O gatilho
+0219 (`guard_legacy_creation_source`, por comando, nas seis tabelas V1) recusa qualquer escrita V1
+fora do `legacy` com PZ003 (PZ004 sem a linha). O lote V1 não muda o gatilho; muda o que a recusa
+vira e acrescenta a cerca do perfil removido.
+
+- **Embrulho único** (`creation-source-control.ts`): `withLegacyCreationWrite(db, run)`, e
+  `withLegacyCreationMutation(db, work)`, que abre a transação. `run` contém a transação inteira,
+  então a tradução vem depois do rollback, sem causa nem SQL no erro:
+  - PZ003 com o modo relido `canonical`: `CreationReopenRequiredError` (409
+    `CREATION_REOPEN_REQUIRED`, o código que os clientes já conhecem);
+  - PZ003 com `frozen` (ou a releitura falhando, ou a fonte já de volta ao `legacy`):
+    `CreationSourceMigratingError` (503 `CREATION_SOURCE_MIGRATING`, `retry-after: 30`,
+    `CREATION_SOURCE_RETRY_AFTER_SECONDS`);
+  - PZ005 da 0291: `LearnerProfileRemovedError` (410 `LEARNER_PROFILE_REMOVED`);
+  - PZ004 e 40001: `CreationHistoryUnavailableError`, como antes.
+  A releitura é só a coluna `mode`, num comando curto fora da transação desfeita. O `onError`
+  global aplica os `headers` que `buildErrorResponse` devolve.
+- **Quem passa por ele:** `CreationSqlStore` com o store V1 (`guarded`: o escopo legado e o rascunho
+  da aula do adulto, `currentOwnedLessonCreationStore`), que cobre reservar, confirmar, lixeira,
+  paleta, Estúdio selado, Molda e os rascunhos da aula; o Pinta causal legado (`withPintaSqlStore`);
+  a cópia e a restauração do Pensa (`DrizzlePensaCheckpointsRepository.protect`). Não gravam V1: as
+  intenções numeradas e da aula (canônicas) e `gallery_copy_attempts` (registro dos dois caminhos,
+  sem os gatilhos). A purga, a remoção adulta e a limpeza ficam com o lote V2.
+- **Lápides:** `CompactCreationTombstonesService` devolve `{ compacted: 0 }` com a fonte pausada ou
+  virada, em vez de falhar a cada passada do cron.
+- **Bloqueio A:** `assertCanonicalCreationWrite` (`lesson-creation-sql-context.ts`) recusa o
+  gravador canônico das ferramentas livres da família e do adulto fora de `canonical` (`legacy`:
+  `CREATION_HISTORY_UNAVAILABLE`; `frozen`: 503 migrando). Roda em `CreationSqlStore.writeSubject` e
+  no ramo canônico de `withPintaSqlStore`, depois das travas de conta, perfil e quota. O perfil
+  institucional e os fluxos da aula seguem as regras deles. Nenhum caminho vivo grava canônico
+  para família ou adulto: o composition root só monta os stores legados, e `createNativeFreeCreations`
+  e `DrizzleLearningPintaCausalRepository` não são montados. ⚠️ O modo `canonical` só existe depois
+  da V7 (CHECK `frozen/1` e FK das operações): até lá, as provas positivas desses gravadores
+  preparados (`tests/db/native-free-creations-application`, `learning-canonical-creations`,
+  `learning-pinta-causal`, `numbered-creation-intent` e outras) recebem a recusa.
+- **Cerca do perfil removido (custom 0291):** `legacy_creation_profile_fence` (0285) ganha um bloco
+  logo depois da conferência da tabela. INSERT ou UPDATE de linha V1 kids cujo dono tem
+  `learner_profile_erasure_fences` ou `canonical_learner_profiles.deleted_at`
+  (`learner_profile_creations_closed`) recusa com PZ005. O DELETE não passa por este gatilho. O
+  UPDATE que só solta a linha passa (`legacy_creation_release_only`: `locked_at`, `attempts` e
+  `not_before`; `pending_*` zerados; a unidade do Pinta para `expired` ou `aborted` com `intent` e
+  `pages` nulos), para a retirada do Pinta e do Estúdio seguir com o perfil cercado. O resto da
+  função é a 0285 byte a byte. Sem trava: os gravadores V1 rodam no isolamento padrão e seguram a
+  trava `creation-quota` do dono, a mesma da cerca e do apagamento. As seis tabelas V1 já tinham os
+  gatilhos 0219 e 0285; nenhum gatilho novo.
+- **Testes:** `tests/unit/creation-source-writer-guards.test.ts`,
+  `tests/unit/legacy-creation-profile-erasure-fence.test.ts`,
+  `tests/integration/creation-source-migrating-routes.test.ts` e, no banco real,
+  `tests/db/creation-source-writer-guards.test.ts`.
+
 ## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
 
 > Migrations geradas em cima da 0288 da Família: `0289_creation_subject_erasures` (gerada pelo
@@ -98,16 +150,9 @@
     galeria anteriores a `gallery_copy_attempts` não são varridos. Se o estreitamento só aparece numa
     repetição, as cópias das tentativas já apagadas na primeira vez também ficam.
   - A sonda do UUID igual é conservadora: qualquer sinal de conta com esse UUID estreita a varredura.
-  - ⚠️ Os gravadores V1 de um perfil ainda NÃO leem as cercas do perfil (`deleted_at` nem
-    `learner_profile_erasure_fences`); o escopo legado só olha a cerca da conta
-    (`accountClosed` em `creations.repository.ts`). Não há um ponto único na aplicação: os gravadores
-    estão em `creations.repository.ts`/`creation-sql-store.ts` (reservar, confirmar, apagar, paleta e
-    Estúdio selado), `creation-draft-state-store.ts` (rascunhos da aula), `pinta-causal-store.ts`,
-    `pinta-causal-units.repository.ts`, `pinta-causal-leases.ts`, `pinta-causal-scope.ts`,
-    `pinta-palette-write-state.ts` e `studio-sealed-write-state.ts`. O ponto único seria o gatilho
-    da 0285 (`legacy_creation_profile_fence`, INSERT/UPDATE das seis tabelas V1 do público Kids), que
-    não pode pegar a trava do perfil depois da trava de quota e precisa tratar transações RR. Lote
-    posterior.
+  - Os gravadores V1 de um perfil passaram a ler as cercas do perfil no lote V1: o gatilho da 0285
+    ganhou o bloco da custom 0291 (ver "Fonte das criações: os gravadores V1 obedecem o modo
+    global", acima).
 - **Recibo** (`CreationSubjectErasureReceipt`, também guardado na linha): `policy`
   (`members-creation-subject-erasure-v1`), `erasureId`, `subject`, `sourceMode`, `deleted` por
   tabela, `kept`, `scheduled` (`prefixes`, `legacySweep`, `notBefore`, `revision`), `pending` e

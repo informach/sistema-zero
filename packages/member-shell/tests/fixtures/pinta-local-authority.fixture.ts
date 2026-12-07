@@ -665,6 +665,141 @@ test('um escritor antigo pode editar depois do candidato e as duas versões são
   }
 })
 
+test('fonte das criações pausada: a unidade fica na fila, o selo segue guardando e volta sozinha', async () => {
+  // Virada, lote V1: o 503 `CREATION_SOURCE_MIGRATING` chega como `source-migrating` com a espera.
+  const local = createPintaCausalPersistence({ namespace: 'cloud-source-migrating' })
+  const sheet = addTile(createTilesetAsset({ name: 'pecas', tileSize: 16 }), 0)
+  const map = createTilemapAsset({ name: 'vila', tilesetId: sheet.id, cols: 2, rows: 2 })
+  const archivedSheet = await cloudAsset(sheet, 1, '1')
+  let archivedMap = await cloudAsset(map, 1)
+  let epoch = '1'
+  expect(
+    await local.causal.applyPull(
+      {
+        fromEpoch: null,
+        epoch,
+        transitions: [
+          {
+            id: sheet.id,
+            before: null,
+            beforeRevision: null,
+            after: sheet,
+            remote: archivedSheet.entry,
+          },
+          { id: map.id, before: null, beforeRevision: null, after: map, remote: archivedMap.entry },
+        ],
+      },
+      () => true,
+    ),
+  ).toBe(true)
+  const { cloud, queued } = fakeCloud(map, 1)
+  const reports: { ids: readonly string[]; status: string }[] = []
+  const unused = async (): Promise<never> => {
+    throw Error('Operação inesperada')
+  }
+  let paused = 1
+  const attempts: string[] = []
+  const transport: PintaCausalCloud = {
+    snapshot: async () => ({
+      epoch,
+      requiredFormat: 6,
+      entries: [archivedSheet.entry, archivedMap.entry],
+    }),
+    download: async ({ itemId }) => (itemId === sheet.id ? archivedSheet.gzip : archivedMap.gzip),
+    verifyEpoch: async () => {},
+    backfill: unused,
+    // Nenhum `settle`: a unidade pausada nunca é encerrada nem descartada.
+    upload: async ({ intent, intentHash, blobs }) => {
+      attempts.push(intent.opId)
+      if (paused > 0) {
+        paused -= 1
+        throw new PintaCausalRequestError(503, 'source-migrating', undefined, 5)
+      }
+      const put = intent.members[0]
+      const gzip = blobs.get(map.id)
+      if (!gzip || put?.action !== 'put') throw Error('Candidato ausente')
+      epoch = '2'
+      archivedMap = {
+        entry: {
+          ...archivedMap.entry,
+          name: put.name,
+          revision: 2,
+          bytes: put.bytes,
+          sha256: put.sha256,
+        },
+        gzip: new Uint8Array(await gzip.arrayBuffer()),
+      }
+      return {
+        opId: intent.opId,
+        intentHash,
+        epoch,
+        members: [
+          { itemId: map.id, revision: 2, sha256: put.sha256, layoutRevision: null, deleted: false },
+        ],
+      }
+    },
+  }
+  const wrapper = createCloudMirroredPintaPersistence({
+    local,
+    viewerId: 'source-migrating',
+    reconcileMinIntervalMs: 0,
+    cloud: {
+      ...cloud,
+      pintaCausal: transport,
+      reportPintaQueue: (ids, status) => reports.push({ ids, status }),
+    },
+    isAssetOpen: () => false,
+    causal: {
+      local: local.causal,
+      holdOpen: async () => () => {},
+      withClosed: (_, apply) => apply(),
+    },
+  })
+  const syncEnd = () =>
+    new Promise<void>((resolve) => {
+      const unsubscribe = wrapper.subscribe?.((event) => {
+        if (event.type !== 'sync-end') return
+        unsubscribe?.()
+        resolve()
+      })
+    })
+  try {
+    const source = await local.loadAssetById(map.id)
+    const sourceSheet = await local.loadAssetById(sheet.id)
+    if (source?.kind !== 'tilemap' || !sourceSheet) throw Error('Acervo incompleto')
+    await wrapper.persistAsset(
+      { ...source, name: 'guardada' },
+      {
+        resources: [{ id: sheet.id, localRevision: pintaLocalRevisionOf(sourceSheet) ?? null }],
+      },
+    )
+    const paused503 = syncEnd()
+    await wrapper.listAllAssets()
+    await paused503
+    // A pausa: a unidade continua neste aparelho e o selo diz "guardando", não erro.
+    expect(attempts).toHaveLength(1)
+    expect(reports.at(-1)).toEqual({ ids: [map.id], status: 'saving' })
+    const held = await local.causal.inspect()
+    expect(
+      [...held.pending.flatMap((unit) => unit.members), ...(held.sealed?.local.members ?? [])].map(
+        (member) => member.itemId,
+      ),
+    ).toContain(map.id)
+    // Depois do `retry-after`, a fila tenta de novo sozinha e guarda a mesma edição.
+    await syncEnd()
+    expect(attempts).toHaveLength(2)
+    expect(reports.some((report) => report.status === 'error')).toBe(false)
+    expect(reports.at(-1)).toEqual({ ids: [], status: 'saved' })
+    const done = await local.causal.inspect()
+    expect(done.pending).toEqual([])
+    expect(done.sealed).toBeNull()
+    expect((await local.loadAssetById(map.id))?.name).toBe('guardada')
+    expect(queued).toEqual([])
+  } finally {
+    wrapper.dispose?.()
+  }
+})
+
 test.each([
   'expired',
   'unknown',

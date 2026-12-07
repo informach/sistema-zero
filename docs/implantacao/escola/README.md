@@ -4812,3 +4812,56 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `user-data-purge` (4), `creation-cleanup.repository` (2), `journal-historical-lineage` (5),
   `creation-protocol-subjects` (4), `school-legacy-creation-fence` (3) e
   `canonical-object-retirement` (10).
+
+### Virada, lote V1: gravadores obedecem a fonte (commit local)
+
+- **O que muda.** Todo gravador do armazenamento antigo (V1) passa por um embrulho único no Members.
+  Os gatilhos do banco continuam sendo a cerca. O embrulho só traduz a recusa depois do rollback,
+  sem SQL e sem causa no erro.
+- **Por modo da fonte.**
+  - `legacy` (hoje, na staging): nada muda. Os gravadores gravam como antes.
+  - `frozen` (a pausa da virada): toda escrita V1 recebe 503 `CREATION_SOURCE_MIGRATING`, com
+    `retry-after: 30`. Nada é gravado. A leitura V1 segue normal.
+  - `canonical` (depois da virada): a escrita V1 recebe 409 `CREATION_REOPEN_REQUIRED`, o código que
+    os clientes já conhecem.
+  - O gatilho recusa os dois modos com o mesmo código. O Members relê o modo depois do rollback,
+    num comando curto, e escolhe o erro.
+- **Quem passa pelo embrulho.** O índice das criações (Estúdio, Pinta e Molda, a paleta, o Estúdio
+  selado e os rascunhos da aula), o grafo causal do Pinta e a cópia e a restauração do Pensa. A
+  compactação das lápides para quieta fora do `legacy` (`compacted: 0`), sem erro no cron.
+- **O gravador canônico também obedece.** As ferramentas livres da família e do adulto só gravam no
+  armazenamento novo com a fonte em `canonical`. Em `legacy` a recusa é tipada; em `frozen` é o 503
+  da pausa. Hoje nenhum caminho vivo grava ali para família ou adulto. O perfil da escola e os
+  rascunhos da aula seguem as regras deles.
+- **A cerca do perfil removido.** Um perfil cercado (a cerca da exclusão ou o `deleted_at` canônico)
+  não ganha mais nada no V1: inserir ou mudar uma linha dele recusa com 410
+  `LEARNER_PROFILE_REMOVED`. Apagar continua liberado, para o apagamento do sujeito. Soltar a linha
+  também continua (o arrendamento da limpeza, a reserva zerada, a unidade vencida), para a retirada
+  dos arquivos seguir. Os irmãos e o adulto da mesma conta seguem gravando.
+- **Os clientes.** No 503 da pausa, o BFF repassa o `retry-after`. A fila das criações guarda o
+  trabalho neste aparelho e tenta de novo depois da espera, sem contar tentativa e sem tirar o item
+  da fila. O selo segue em "Guardando…". A fila causal do Pinta faz o mesmo e volta sozinha depois
+  da espera. Nenhum texto novo de tela.
+- **Migration.** Members 0291 `legacy_creation_profile_erasure_fence` (custom, em cima da 0290): a
+  função `legacy_creation_profile_fence` da 0285 ganha só o bloco novo, com duas funções auxiliares.
+  Os gatilhos não mudam: as seis tabelas V1 já tinham o gatilho da fonte (0219) e o do perfil (0285).
+  Roda inteira na transação do migrador, sem travar tabela.
+- **Limites registrados.**
+  - O disjuntor do gateway conta todo 5xx do Members. Na pausa, cada aba volta a cada 30 s; com pouco
+    tráfego de leitura, os 503 da pausa pesam na conta do disjuntor.
+  - A cerca do perfil vale para gravadores no isolamento padrão (todos os V1 hoje). Um gravador em
+    REPEATABLE READ com a fotografia anterior à cerca não seria recusado.
+  - O modo `canonical` só existe depois da V7. Até lá, as provas positivas dos gravadores canônicos
+    preparados para a família e o adulto recebem a recusa.
+  - `gallery_copy_attempts` não tem gatilho: é o registro dos dois caminhos, e a entrega da escola
+    grava ali.
+- **Testes.** Members: `creation-source-writer-guards` (10: o embrulho por modo, a releitura depois
+  do rollback, o erro sem SQL, o 410, a compactação quieta, o gravador canônico da família e do
+  adulto), `legacy-creation-profile-erasure-fence` (7: a 0291 é a 0285 mais um bloco, o SQLSTATE, a
+  leitura sem trava, o inventário dos gatilhos) e `creation-source-migrating-routes` (3: o 503 com
+  `retry-after`, o 409 e o 410 pelo servidor real, a compactação 200). Member-shell:
+  `creation-source-migrating` (8: o cabeçalho só no 503 da pausa, a fila que espera além do teto de
+  tentativas, a lixeira, a espera que um flush não interrompe, o erro causal com a espera),
+  `pinta-local-authority` (a unidade causal pausada fica na fila e volta sozinha), e os casos novos
+  em `creations-routes`, `studio-sealed-writes`, `pinta-palette-writes`, `pinta-causal-routes`,
+  `current-owned-lesson-creations` e `gateway-hmac`.
