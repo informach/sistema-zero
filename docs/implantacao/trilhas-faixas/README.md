@@ -384,9 +384,32 @@ fast-forward, sem push.
   na janela da publicação.
 - Para o lote F: juntar as migrations 0037 (dados) e 0038 (check) numa só ao regerar (a janela entre
   as duas deixa o institutions antigo gravar uma escolha que o check recusa).
-- Pendências: os nomes das faixas no Escola são os padrões do core (o Família já lê o catálogo da
-  autoria); o layout do tablet lê o ranking inteiro só para decidir o item do menu (custo, não erro);
-  não há roteiro de navegador das Trilhas no CI (só happy-dom).
+- Pendências: o layout do tablet lê o ranking inteiro só para decidir o item do menu (custo, não erro);
+  não há roteiro de navegador das Trilhas no CI (só happy-dom). Os nomes das faixas no Escola já vêm
+  do catálogo da autoria (f71198b384).
+
+### U4 · Admin (07/12)
+- Faixas e trilhas no lugar da Jornada (as abas Faixas, Matriz de trilhas, Editar trilha, Recursos
+  das ferramentas e Cobertura da BNCC), a aba "Faixa e marcações" do curso e a faixa, a área e as
+  competências na ficha da atividade.
+- 67939840c5: saem os editores da Jornada (Kids e adulta), as Maestrias, as rotas do BFF delas e a
+  posição na Jornada do formulário e da lista de cursos. O curso antigo que ainda guarda a Jornada
+  sai dela ao salvar (o neutro `careerSlot: null`, `journeyRole: 'reward'`), até o lote F tirar os
+  campos do contrato.
+- 23c668941f: "XP e liga" com o placar da faixa no mês ou na semana (com quem está fora e o motivo)
+  e a aba "Trilhas e conquistas" da ficha da criança (rotas do members só leitura, teste de banco do
+  placar contra o `listRanking`, rodado no Postgres descartável). O CSV do Admin passou a
+  neutralizar fórmula.
+- 0c45fbd50f: o indicador "Em que faixa estão as crianças?" (pelo retrato da faixa) no lugar do nível
+  da Jornada, e os textos do Família, da Escola e do mural que ainda falavam da Jornada.
+- Divergências registradas: "Quem já começou", "Pessoas" e "Ver como criança" ficaram fora das
+  trilhas; "Em que trilhas está" e "Ferramentas que o curso libera" ficaram fora do painel do curso;
+  o placar não mostra o apelido (o lote de perfis do Auth não o devolve), não existe "grupo de liga"
+  (o quarto número é quantos estão na liga nesta semana, em quantas divisões), abre na Faísca, e só
+  entram crianças que já ganharam XP; a ficha real não tem as abas da prancha (Dados, Aparelhos,
+  Histórico) e o cabeçalho não mudou; os cursos "para todas as idades" não entram nas trilhas da
+  ficha; "Publicar e atualizar no adulto" aparece para todo curso Kids gravado (a leitura da
+  política adulta saiu com a Jornada).
 
 ### Integração na staging (para o lote F)
 - Combinado com a frente da virada das criações (07/12): ela fica com as migrations 0291 a 0293 do

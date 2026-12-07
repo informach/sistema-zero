@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Faixas e trilhas no lugar da Jornada (07/12/2026, trilhas por faixa, lote U4)
+
+As seções mais abaixo sobre a Jornada do Criador (editores Kids e adulto, `creator-curriculum-editor`,
+`course-curriculum-placement`, "Lugar na Jornada", Revisar Maestrias) são histórico: tudo saiu.
+Hoje:
+
+- **Menu "Faixas e trilhas"** (`/admin/faixas`, abas `FAIXAS_TABS` em `components/admin/nav.ts`):
+  Faixas (nome, cor, frase, anos e guia de cada faixa), Matriz de trilhas (área × faixa), Editar
+  trilha (`faixas/trilhas/[id]` e `nova`, itens em ordem com a marca de desafio e a trilha
+  seguinte), Recursos das ferramentas (a política de cada faixa) e Cobertura da BNCC. BFF em
+  `app/api/members/faixas/**`, servidor em `server/band-authoring.ts`, desafios pela `nextTrackId`
+  em `lib/band-tracks-admin.ts`.
+- **Curso:** a aba "Faixa e marcações" (`membros/cursos/[courseId]/course-band-panel.tsx`: faixa ou
+  todas as idades, área principal, curso de apoio, BNCC e competências; rota
+  `api/members/courses/[id]/band-markings`). O formulário e a lista de cursos não mostram mais a
+  posição na Jornada. ⚠️ Até o lote final tirar `careerSlot`/`journeyRole` do contrato do members,
+  o curso antigo que ainda guarda a Jornada manda o neutro (`careerSlot: null`, `journeyRole:
+  'reward'`) ao salvar, para o servidor não recusar a edição (`lib/course-legacy-journey.ts`).
+- **Ficha da atividade** (`bibliotecas/activity-record-editor.tsx`): faixa (sem Realizador), área
+  da trilha e competências socioemocionais.
+- **XP e liga** (`membros/ranking`, aba Kids): o placar da faixa no mês ou na semana, com quem está
+  fora e o motivo (`band-scoreboard-content.tsx`, BFF `api/admin/ranking/faixa`, que acrescenta o
+  nome da criança e do responsável). A comunidade adulta segue com a lista de XP.
+- **Ficha da criança:** a aba "Trilhas e conquistas" (`membros/[userId]/scorecard-tab.tsx`, BFF
+  `api/members/[userId]/scorecard`; `?aba=trilhas` abre direto). O adulto segue com a aba antiga.
+- **Indicadores:** "Em que faixa estão as crianças?" (`lib/indicators.ts`, `orderedBandCounts`).
+- O `toCsv` (`lib/referral-origin.ts`, usado pelos CSVs do Admin) neutraliza fórmula: texto que começa com `= + - @`, tabulação ou retorno ganha `'`.
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U4).
+
 ## A cópia da galeria da aula da escola (revisão do D3, 06/12/2026)
 
 `components/professor/gallery-submission-viewer.tsx` abre as cópias pelos leitores do member-shell
