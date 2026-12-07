@@ -204,6 +204,8 @@ export interface LearnerTrackItemView {
   readonly ageBand: AgeBand | null
   /** Concluído (um curso, um progresso: vale em todas as trilhas em que aparece). */
   readonly done: boolean
+  /** As aulas no ar do curso e quantas a pessoa concluiu (`null` na atividade). */
+  readonly lessons: { readonly done: number; readonly total: number } | null
 }
 
 export interface LearnerTrackView {

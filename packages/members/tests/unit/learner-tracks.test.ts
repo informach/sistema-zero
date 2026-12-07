@@ -89,6 +89,9 @@ function montar(band: AgeBand | null) {
     async completedActivities(_profile, ids) {
       return new Set(ids.filter((id) => id === 'placar'))
     },
+    async courseLessons(_user, _audience, ids) {
+      return new Map(ids.map((id) => [id, { done: id === 'farol' ? 3 : 0, total: 3 }]))
+    },
   }
   const view: LearnerAgeBandView = { band, source: 'age', classEndsOn: null, stale: false }
   const service = new LearnerTracksService({
@@ -118,11 +121,16 @@ describe('o que quem aprende vê (T6b)', () => {
     expect(view.official.map((track) => [track.id, track.done, track.total])).toEqual([
       ['explorador', 1, 2],
     ])
+    // O progresso das aulas de cada curso (a atividade não tem aulas).
+    expect(view.official[0]?.items.map((item) => [item.id, item.lessons])).toEqual([
+      ['farol', { done: 3, total: 3 }],
+      ['jardim', { done: 0, total: 3 }],
+    ])
     expect(view.challenges).toEqual({
       band: 'construtor',
       items: [
         expect.objectContaining({ id: 'nave', done: true, trackId: 'construtor' }),
-        expect.objectContaining({ id: 'placar', kind: 'activity', done: true }),
+        expect.objectContaining({ id: 'placar', kind: 'activity', done: true, lessons: null }),
       ],
     })
     expect(view.free.map((track) => track.id)).toEqual(['jornada'])

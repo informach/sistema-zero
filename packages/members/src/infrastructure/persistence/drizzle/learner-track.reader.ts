@@ -172,6 +172,30 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     return new Set([...rows].map((row) => row.id))
   }
 
+  async courseLessons(
+    userId: string,
+    audience: BandTrackAudience,
+    courseIds: readonly string[],
+  ): Promise<Map<string, { done: number; total: number }>> {
+    if (courseIds.length === 0) return new Map()
+    const ids = sql.join(
+      courseIds.map((id) => sql`${id}::uuid`),
+      sql`, `,
+    )
+    const subject = audience === 'kids' ? 'learner_profile' : 'adult_account'
+    const rows = await this.db.execute<{ id: string; total: number; done: number }>(sql`
+      select l.course_id as id, count(*)::int as total,
+        count(lc.lesson_id)::int as done
+      from members.lessons l
+      join members.modules m on m.id = l.module_id
+      left join members.lesson_completions lc
+        on lc.lesson_id = l.id and lc.user_id = ${userId}::uuid and lc.subject_kind = ${subject}
+      where l.course_id in (${ids}) and l.is_published and l.archived_at is null
+        and m.archived_at is null
+      group by l.course_id`)
+    return new Map([...rows].map((row) => [row.id, { done: row.done, total: row.total }]))
+  }
+
   async completedActivities(
     profileId: string,
     activityIds: readonly string[],

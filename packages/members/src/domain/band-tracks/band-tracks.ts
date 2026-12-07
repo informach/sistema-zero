@@ -160,4 +160,10 @@ export interface LearnerTrackReader {
   ): Promise<Set<string>>
   /** Das atividades pedidas, as que a criança concluiu (uma tentativa concluída). */
   completedActivities(profileId: string, activityIds: readonly string[]): Promise<Set<string>>
+  /** As aulas no ar de cada curso pedido e quantas a pessoa concluiu no público dela. */
+  courseLessons(
+    userId: string,
+    audience: BandTrackAudience,
+    courseIds: readonly string[],
+  ): Promise<Map<string, { done: number; total: number }>>
 }

@@ -231,6 +231,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
       )
     await concluir(aulas[0] as string)
     expect(await reader.completedCourses(conta, 'adult', [pais])).toEqual(new Set())
+    // O progresso das aulas no ar (o curso sem aula não volta; a outra pessoa não conta).
+    expect(await reader.courseLessons(conta, 'adult', [pais, jornada.base])).toEqual(
+      new Map([[pais, { done: 1, total: 2 }]]),
+    )
+    expect(await reader.courseLessons(perfil, 'kids', [pais])).toEqual(
+      new Map([[pais, { done: 0, total: 2 }]]),
+    )
     await concluir(aulas[1] as string)
     expect(await reader.completedCourses(conta, 'adult', [pais])).toEqual(new Set([pais]))
     expect(await reader.completedActivities(perfil, [randomUUID()])).toEqual(new Set())

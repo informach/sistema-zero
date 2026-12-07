@@ -96,14 +96,19 @@ export class LearnerTracksService {
     const courseIds = [...new Set(items.filter((i) => i.kind === 'course').map((i) => i.id))]
     const activityIds = [...new Set(items.filter((i) => i.kind === 'activity').map((i) => i.id))]
     const userId = learner.kind === 'learner_profile' ? learner.profileId : learner.accountId
-    const [courses, activities] = await Promise.all([
+    const [courses, activities, lessons] = await Promise.all([
       this.deps.reader.completedCourses(userId, audience, courseIds),
       learner.kind === 'learner_profile'
         ? this.deps.reader.completedActivities(learner.profileId, activityIds)
         : Promise.resolve(new Set<string>()),
+      this.deps.reader.courseLessons(userId, audience, courseIds),
     ])
-    return (item: OpenableTrackItem) =>
-      item.kind === 'course' ? courses.has(item.id) : activities.has(item.id)
+    return {
+      isDone: (item: OpenableTrackItem) =>
+        item.kind === 'course' ? courses.has(item.id) : activities.has(item.id),
+      lessonsOf: (item: OpenableTrackItem) =>
+        item.kind === 'course' ? (lessons.get(item.id) ?? { done: 0, total: 0 }) : null,
+    }
   }
 
   private async read(actor: LearningDeliveryActor, session: CourseSession): Promise<Reading> {
@@ -154,7 +159,7 @@ export class LearnerTracksService {
       [...official, ...free, ...review].flatMap((track) => track.items.map((item) => item.id)),
     )
     const allAges = allAgesRaw.filter((course) => serves(course) && !shown.has(course.id))
-    const isDone = await this.done(learner, audience, [
+    const { isDone, lessonsOf } = await this.done(learner, audience, [
       ...[...official, ...free, ...review].flatMap((track) => track.items),
       ...challengeItems.map(({ item }) => item),
       ...allAges,
@@ -168,6 +173,7 @@ export class LearnerTracksService {
       coverImageUrl: item.coverImageUrl,
       ageBand: item.ageBand,
       done: isDone(item),
+      lessons: lessonsOf(item),
     })
     const trackView = (track: PublishedBandTrack): LearnerTrackView => {
       const items = track.items.map(itemView)
