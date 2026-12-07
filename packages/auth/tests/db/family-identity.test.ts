@@ -2482,6 +2482,33 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     ).toHaveLength(1)
   })
 
+  test('irmãos na sessão de estudo: só os outros perfis prontos da mesma família ativa, pelo apelido', async () => {
+    const home = await household()
+    const sibling = await legacyProfile(home.principalId)
+    await current()
+      .db.update(profiles)
+      .set({ publicNickname: 'Raio' })
+      .where(eq(profiles.id, sibling))
+    expect(await repository.preserveLegacyOwner(home.principalId, sibling, now)).toBeTruthy()
+    // Um perfil pendente da mesma família e uma criança de outra família não aparecem.
+    const pending = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, pending, now)
+    await current()
+      .db.update(profiles)
+      .set({ admissionState: 'pending' })
+      .where(eq(profiles.id, pending))
+    const other = await household()
+    const repo = new DrizzleProfileRepository(current().db)
+    expect(await repo.listFamilySiblings(home.profileId)).toEqual([{ id: sibling, name: 'Raio' }])
+    expect(await repo.listFamilySiblings(sibling)).toEqual([
+      { id: home.profileId, name: 'Criador(a)' },
+    ])
+    expect(await repo.listFamilySiblings(other.profileId)).toEqual([])
+    // O perfil antigo (sem a guarda nova) não lê irmãos por este caminho.
+    const legacyOnly = await legacyProfile(await newUser())
+    expect(await repo.listFamilySiblings(legacyOnly)).toEqual([])
+  })
+
   test('painel V2 com a execução pausada recusa a confirmação sem bloquear; ligada, confirma sem executar', async () => {
     const f = await removalConfirmationFixture(),
       panel = (executionState: 'paused' | 'enabled') =>

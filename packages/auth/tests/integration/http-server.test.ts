@@ -3264,6 +3264,16 @@ describe('Auth — sessão de perfil (PR2)', () => {
       req('GET', '/auth/profile-session/siblings', gwAccount(accountId)),
     )
     expect(daConta.status).toBe(403)
+    // Na sessão de estudo (sem conta), os irmãos vêm da família da guarda nova (a prova SQL está
+    // em tests/db; o dublê não modela família e devolve a lista vazia).
+    const doEstudo = await app.handle(
+      req('GET', '/auth/profile-session/siblings', {
+        ...gwAccount(PROFILE_ID),
+        'x-auth-kids-context': 'student',
+      }),
+    )
+    expect(doEstudo.status).toBe(200)
+    expect(await doEstudo.json()).toEqual({ siblings: [] })
   })
 
   test('sessão de perfil: edita o PRÓPRIO perfil; NÃO cria/arquiva nem edita irmãos', async () => {
