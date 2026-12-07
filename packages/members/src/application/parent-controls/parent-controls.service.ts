@@ -1,3 +1,4 @@
+import { type AgeBand, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
 import type {
   GuardianAuthorizationRequest,
   ParentProfileActor,
@@ -48,7 +49,17 @@ export class ParentControlsService {
      */
     private readonly school?: Pick<SchoolZappyService, 'control'> &
       Partial<Pick<SchoolZappyService, 'parentView'>>,
+    /** Trilhas por faixa (G1): a faixa da criança, para o padrão do ranking (Faísca desligado). */
+    private readonly bands?: { bandOf(profileId: string): Promise<AgeBand | null> },
   ) {}
+
+  /**
+   * O padrão do ranking para a faixa da criança, quando os pais não escolheram (a tela de limites
+   * mostra o estado que vale). Só depois de `read`/`save` autorizarem os pais para este perfil.
+   */
+  async rankingDefault(profileId: string): Promise<boolean> {
+    return rankingVisibleByDefault((await this.bands?.bandOf(profileId)) ?? null)
+  }
 
   /** Leitura exige autorização para os controles, independente de quem paga. */
   async read(actor: ParentProfileActor, profileId: string): Promise<ParentControls> {

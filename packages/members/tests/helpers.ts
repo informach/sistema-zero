@@ -53,6 +53,7 @@ import { AwardGamificationService } from '../src/application/gamification/award-
 import { ChallengeAdminService } from '../src/application/gamification/challenge-admin.service'
 import { ClaimMissionService } from '../src/application/gamification/claim-mission.service'
 import { ClaimUnitChestService } from '../src/application/gamification/claim-unit-chest.service'
+import type { RankingBandReader } from '../src/application/gamification/general-ranking-access'
 import { GetChallengeService } from '../src/application/gamification/get-challenge.service'
 import { GetGamificationService } from '../src/application/gamification/get-gamification.service'
 import { GetLeagueService } from '../src/application/gamification/get-league.service'
@@ -439,6 +440,8 @@ export function buildApp(
     clock,
     opts.guardianAuthority ?? parentControlsRepo.authority(clock),
     opts.schoolZappy,
+    // Trilhas por faixa (G1): a faixa do fake (sem entrada, Construtor).
+    { bandOf: async (profileId) => gamification.bandOf(profileId) },
   )
   // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
   const usageTimeRepo = new InMemoryUsageTimeRepository()
@@ -567,6 +570,11 @@ export function buildApp(
     gamification,
     kidsJourneyProfiles,
   )
+  // Trilhas por faixa (G1): a faixa do fake (`gamification.learnerBands`; sem entrada, Construtor).
+  const rankingBands: RankingBandReader = {
+    bandOf: async (userId, audience) =>
+      audience === 'adult' ? 'realizador' : gamification.bandOf(userId),
+  }
   const ranking = new ListRankingService(gamification, avatarsByProfiles, clock)
   const getRankingLeaderboard = new GetRankingLeaderboardService(
     gamification,
@@ -578,6 +586,7 @@ export function buildApp(
     adultJourney,
     accessCheck,
     parentControls,
+    rankingBands,
   )
 
   const env = {
@@ -1274,6 +1283,7 @@ export function buildApp(
         adultJourney,
         accessCheck,
         parentControls,
+        rankingBands,
       ),
       getRankingLeaderboard,
       guardianChildrenStats: opts.guardianChildrenStats,

@@ -39,7 +39,7 @@ fast-forward, sem push.
 | T7 | Members: fim da Jornada no acesso e na premiação | feito |
 | T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | feito |
 | T9 | Arquipélago sem a Jornada | feito |
-| G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | |
+| G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | em andamento (G1a feito) |
 | G2 | Recompensas, missões, medalhas, troféus, Tema do mês | |
 | U1-U4 | Telas do Kids, do Família, da Escola e do Admin | |
 | C1-C7 | Cena Viva | |
@@ -226,4 +226,20 @@ fast-forward, sem push.
   autoria dos desafios continua conferida pelo repertório planejado do serviço do jogo.
 - Saiu a conferência do mapa das ilhas contra a Jornada (a rota interna `/jornada` do members, o
   contrato, a checagem no serviço do jogo e o aviso no admin do jogo).
+- Revisão do T9:
+  - curso sem lugar na trilha (sem posto) não conta mais como "ensino depois da ilha" na autoria dos
+    desafios. Antes, todo bloco ensinado por um curso publicado travava a publicação;
+  - a régua do jogo abre também todos os blocos do Estúdio;
+  - o Quadro das Cores segue exigindo um bloco de base da trilha, que sem a Jornada vem do
+    repertório planejado do jogo;
+  - o Pinta essencial da faixa também mostra a seleção no editor de pixel e no de vetor, porque
+    o id da ferramenta é o mesmo do mapa (decisão: a seleção é um gesto básico).
+
+### G1a · Ranking do mês e liga por faixa (07/12)
+- O ranking do aluno é o do mês e só com a faixa dele; a liga da semana também é por faixa.
+- A chave dos pais "aparecer no ranking" segue o padrão da faixa até os pais escolherem: desligada
+  na Faísca e ligada nas outras. A tela de limites do Família mostra o estado que vale. As escolhas
+  "ligado" de antes voltaram ao padrão da faixa; os "desligado" ficaram.
+- Testes: unidade, integração (ranking e liga por faixa, mês, Faísca) e SQL real num Postgres
+  descartável.
 

@@ -61,6 +61,11 @@ function ChildControlSettings({
 }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
   /**
+   * Trilhas por faixa (G1): o padrão do ranking pela faixa do filho (desligado na Faísca), que vale
+   * enquanto a chave não tem escolha dos pais (`controls.ranking` nulo).
+   */
+  const [rankingDefault, setRankingDefault] = useState(false)
+  /**
    * Lote F: a vaga da escola do filho, na mesma leitura (`null` = sem escola; a vaga que não deu
    * para ler chega como `seatUnavailable` e diz que não deu para conferir a regra).
    */
@@ -78,8 +83,13 @@ function ChildControlSettings({
         if (!alive) return
         if (res.status === 404) return setFailed('missing')
         if (!res.ok) throw new Error(`limites ${res.status}`)
-        const body = (await res.json()) as { controls: ParentControls; school?: unknown }
+        const body = (await res.json()) as {
+          controls: ParentControls
+          rankingDefault?: boolean
+          school?: unknown
+        }
         setSchool(parseParentChildSchool(body.school))
+        setRankingDefault(body.rankingDefault === true)
         setControls(body.controls)
       })
       .catch(() => {
@@ -115,7 +125,9 @@ function ChildControlSettings({
         body: JSON.stringify(patch),
       })
       if (!res.ok) throw new Error('save failed')
-      setControls(((await res.json()) as { controls: ParentControls }).controls)
+      const body = (await res.json()) as { controls: ParentControls; rankingDefault?: boolean }
+      setRankingDefault(body.rankingDefault === true)
+      setControls(body.controls)
     } catch {
       setControls(before)
       toast.error('Não foi possível salvar. Tente de novo.')
@@ -240,8 +252,8 @@ function ChildControlSettings({
         <LimitSwitch
           icon={<Trophy className="size-4" aria-hidden="true" />}
           label={`Deixar ${name} aparecer no ranking`}
-          hint={`Vale para o ranking geral e para a liga da semana. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando na jornada. A posição volta quando você ligar de novo.`}
-          on={controls.ranking}
+          hint={`Vale para o ranking do mês e para a liga da semana, os dois com as crianças da mesma faixa. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando. Enquanto você não escolher, vale o padrão da faixa: desligada na Faísca e ligada nas outras.`}
+          on={controls.ranking ?? rankingDefault}
           busy={saving !== null}
           onChange={(on) => void save({ ranking: on }, 'ranking')}
         />

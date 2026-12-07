@@ -326,6 +326,9 @@ export interface RankingEntryView {
 /** Página pública do ranking geral, com a própria linha disponível fora da página. */
 export interface RankingLeaderboardView {
   audience?: 'adult'
+  /** Trilhas por faixa (G1): o ranking é o do mês (`m:YYYY-MM`), dentro da faixa de quem vê. */
+  monthKey: string
+  band: import('@sistemazero/core/age-bands').AgeBand | null
   items: RankingEntryView[]
   total: number
   limit: number
@@ -441,6 +444,8 @@ export interface LeagueMeView {
   audience?: 'adult'
   tier: string
   weekKey: string
+  /** Trilhas por faixa (G1): a faixa da coorte da semana (nula nas semanas de antes das faixas). */
+  band: import('@sistemazero/core/age-bands').AgeBand | null
   /** Quantos sobem no topo / caem na base ESTA semana (0 = semana amistosa, pouca massa). */
   promotionCount: number
   relegationCount: number

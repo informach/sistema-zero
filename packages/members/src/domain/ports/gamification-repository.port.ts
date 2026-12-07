@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { CourseAudience } from '../course/course'
 import type { QualifyingByTier } from '../gamification/levels'
@@ -241,6 +242,16 @@ export interface ListGamificationRankingInput {
   userIds?: string[]
   /** Solicita a própria linha fora da paginação, sem inseri-la artificialmente. */
   viewerUserId?: string
+  /**
+   * Trilhas por faixa (G1): o XP do período (o ranking do mês), somado no ledger, no lugar do XP
+   * total do perfil. Ausente = o XP total (a lista do admin).
+   */
+  period?: { from: Date; to: Date }
+  /**
+   * Trilhas por faixa (G1): só os perfis Kids desta faixa no retrato guardado (`null` = sem faixa
+   * conhecida). Ausente = todos (o adulto e a lista do admin).
+   */
+  band?: AgeBand | null
 }
 
 /**
@@ -482,6 +493,8 @@ export interface GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    /** Trilhas por faixa (G1): a faixa de quem entra na liga da semana (a coorte é por faixa). */
+    band?: AgeBand | null,
   ): Promise<void>
   /**
    * userIds da coorte (audiência, semana, tier), filtrando matrícula ativa da conta. A chave dos
@@ -492,6 +505,8 @@ export interface GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    /** Trilhas por faixa (G1): só a coorte desta faixa (`null` = as semanas de antes das faixas). */
+    band?: AgeBand | null,
   ): Promise<string[]>
   /** Soma de XP por perfil na janela `[from, to)` (XP da semana, do ledger). */
   sumWeeklyXp(
@@ -519,6 +534,8 @@ export interface GamificationRepository {
 export interface LeagueMembershipRecord {
   weekKey: string
   tier: string
+  /** Trilhas por faixa (G1): a faixa da coorte; nula nas semanas de antes das faixas. */
+  band: AgeBand | null
 }
 
 export interface ClaimMissionInput {

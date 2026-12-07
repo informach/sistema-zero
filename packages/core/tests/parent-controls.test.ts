@@ -3,6 +3,7 @@ import {
   applyParentControlsPatch,
   DEFAULT_PARENT_CONTROLS,
   isParentDailyLimit,
+  parentRankingShown,
   parentShowsStreak,
   parseParentControlsPatch,
 } from '../src/parent-controls'
@@ -13,7 +14,8 @@ describe('chaves dos pais', () => {
       aiChat: true,
       streak: true,
       clube: true,
-      ranking: true,
+      // Trilhas por faixa (G1): o ranking segue o padrão da faixa até os pais escolherem.
+      ranking: null,
       dailyLimitMinutes: null,
       limitWarning: true,
       // E6: o "Feita antes" da escola nasce desligado (compartilhar é escolha da família).
@@ -70,5 +72,21 @@ describe('chaves dos pais', () => {
       ...DEFAULT_PARENT_CONTROLS,
       aiChat: false,
     })
+  })
+})
+
+describe('o ranking pela faixa (trilhas por faixa, G1)', () => {
+  test('sem escolha dos pais: desligado na Faísca e sem faixa; ligado nas outras faixas', () => {
+    expect(parentRankingShown(DEFAULT_PARENT_CONTROLS, 'faisca')).toBe(false)
+    expect(parentRankingShown(null, null)).toBe(false)
+    expect(parentRankingShown(null, 'explorador')).toBe(true)
+    expect(parentRankingShown({ ranking: null }, 'realizador')).toBe(true)
+  })
+
+  test('a escolha dos pais vale nos dois sentidos, e `null` volta ao padrão', () => {
+    expect(parentRankingShown({ ranking: true }, 'faisca')).toBe(true)
+    expect(parentRankingShown({ ranking: false }, 'inventor')).toBe(false)
+    expect(parseParentControlsPatch({ ranking: null })).toEqual({ ranking: null })
+    expect(parseParentControlsPatch({ ranking: 'sim' })).toBeNull()
   })
 })

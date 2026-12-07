@@ -1,4 +1,6 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { FamilyTierView } from '@sistemazero/core/family-tier'
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import type { CourseAudience } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
@@ -51,7 +53,15 @@ export async function generalRankingRefusal(input: FamilyTierRefusalInput): Prom
 
 /** Quem lê as chaves dos pais do perfil (o `ParentControlsService`). */
 export interface RankingVisibilityReader {
-  forChild(userId: string): Promise<{ readonly ranking: boolean }>
+  forChild(userId: string): Promise<{ readonly ranking: boolean | null }>
+}
+
+/**
+ * Trilhas por faixa (G1): a faixa de quem vê o ranking e a liga (a criança: a faixa efetiva; o
+ * adulto: o Realizador). O ranking e a liga são por faixa, e a chave dos pais segue o padrão dela.
+ */
+export interface RankingBandReader {
+  bandOf(userId: string, audience: CourseAudience): Promise<AgeBand | null>
 }
 
 /**
@@ -64,7 +74,9 @@ export async function assertShownInRanking(
   parentControls: RankingVisibilityReader | undefined,
   userId: string,
   audience: CourseAudience,
+  band: AgeBand | null,
 ): Promise<void> {
   if (!parentControls || audience !== 'kids') return
-  if (!(await parentControls.forChild(userId)).ranking) throw new RankingHiddenByParentError()
+  if (!parentRankingShown(await parentControls.forChild(userId), band))
+    throw new RankingHiddenByParentError()
 }

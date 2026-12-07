@@ -413,12 +413,43 @@ async function ensureTables(conn: DbConnection) {
     "audience text not null default 'kids'",
     "week_key text not null default ''",
     "tier text not null default 'bronze'",
+    'band text',
     'created_at timestamptz not null default now()',
   ]) {
     await conn.sql.unsafe(
       `alter table members.league_membership add column if not exists ${column}`,
     )
   }
+  // Trilhas por faixa (G1, migration 0296): a chave do ranking sem escolha (nula) segue a faixa.
+  await conn.sql.unsafe(
+    'alter table members.parent_controls alter column ranking drop not null, alter column ranking drop default',
+  )
+  await conn.sql.unsafe(`create table if not exists members.learner_band_snapshots (
+    profile_id uuid primary key,
+    band text,
+    source text not null default 'age',
+    computed_on date not null default current_date,
+    updated_at timestamptz not null default now())`)
+  // Os perfis Kids destas baterias são do Construtor (faixa em que o ranking aparece por padrão),
+  // como o repositório em memória: o retrato nasce e some com o perfil.
+  await conn.sql.unsafe(`create or replace function members.test_ranking_band() returns trigger
+    language plpgsql as $$
+    begin
+      if tg_op = 'INSERT' then
+        if new.audience = 'kids' then
+          insert into members.learner_band_snapshots (profile_id, band, source, computed_on)
+          values (new.user_id, 'construtor', 'age', current_date)
+          on conflict (profile_id) do nothing;
+        end if;
+        return new;
+      end if;
+      delete from members.learner_band_snapshots where profile_id = old.user_id;
+      return old;
+    end $$`)
+  await conn.sql.unsafe('drop trigger if exists test_ranking_band on members.gamification_profiles')
+  await conn.sql.unsafe(`create trigger test_ranking_band
+    after insert or delete on members.gamification_profiles
+    for each row execute function members.test_ranking_band()`)
 }
 
 describe.skipIf(!testDatabaseUrl)(
@@ -761,3 +792,116 @@ describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, 
     }
   })
 })
+
+describe.skipIf(!testDatabaseUrl)(
+  'ranking do mês por faixa (trilhas por faixa G1, SQL real)',
+  () => {
+    const now = new Date('2026-12-15T12:00:00.000Z')
+    const at = now.toISOString()
+    const lastMonth = '2026-11-20T12:00:00.000Z'
+    const suffix = randomUUID().slice(0, 8)
+    const courseId = randomUUID()
+    const account = randomUUID()
+    const people = {
+      ana: { id: randomUUID(), band: 'explorador', now: 40, before: 500 },
+      bia: { id: randomUUID(), band: 'explorador', now: 70, before: 0 },
+      caio: { id: randomUUID(), band: 'inventor', now: 90, before: 0 },
+      lia: { id: randomUUID(), band: 'faisca', now: 30, before: 0 },
+      teo: { id: randomUUID(), band: 'faisca', now: 20, before: 0 },
+    } as const
+    const ids = Object.values(people).map((p) => p.id)
+    let conn: DbConnection
+    let repo: DrizzleGamificationRepository
+    const month = {
+      from: new Date('2026-12-01T03:00:00.000Z'),
+      to: new Date('2027-01-01T03:00:00.000Z'),
+    }
+    const board = async (band: string | null) =>
+      (
+        await repo.listRanking({
+          audience: 'kids',
+          now,
+          limit: 10,
+          offset: 0,
+          period: month,
+          band: band as never,
+        })
+      ).entries.map((entry) => [entry.userId, entry.xp, entry.position])
+
+    beforeAll(async () => {
+      conn = createDbConnection(testDatabaseUrl as string)
+      await conn.sql`create schema if not exists members`
+      await ensureTables(conn)
+      repo = new DrizzleGamificationRepository(conn.db)
+      await conn.sql`
+      insert into members.courses
+        (id, slug, title, status, audience, level, track, sequential_lock, created_at, updated_at)
+      values
+        (${courseId}, ${`faixa-${suffix}`}, 'Faixa', 'published', 'kids', 'iniciante', '2d', true,
+         ${at}, ${at})`
+      await conn.sql`
+      insert into members.entitlements
+        (id, version, user_id, product_id, product_kind, access_type, course_ref, snapshot,
+         status, source_kind, source_id, granted_at, expires_at, idempotency_key, created_at,
+         updated_at)
+      values
+        (${randomUUID()}, 0, ${account}, ${randomUUID()}, 'course', 'course', ${`faixa-${suffix}`},
+         ${JSON.stringify({ name: 'Faixa' })}::jsonb, 'active', 'manual', ${randomUUID()}, ${at},
+         null, ${randomUUID()}, ${at}, ${at})`
+      for (const person of Object.values(people)) {
+        await conn.sql`
+        insert into members.gamification_profiles
+          (id, user_id, account_id, audience, xp, streak_current, streak_best,
+           last_activity_date, privileged, coin_balance, coins_earned_today,
+           lifetime_coins_earned, streak_freezes, created_at, updated_at)
+        values
+          (${randomUUID()}, ${person.id}, ${account}, 'kids', ${person.now + person.before}, 1, 1,
+           '2026-12-15', false, 0, 0, 0, 0, ${at}, ${at})`
+        await conn.sql`
+        update members.learner_band_snapshots set band = ${person.band}
+        where profile_id = ${person.id}`
+        for (const [amount, when] of [
+          [person.now, at],
+          [person.before, lastMonth],
+        ] as const)
+          if (amount > 0)
+            await conn.sql`
+            insert into members.xp_events
+              (id, user_id, audience, source_type, source_id, amount, created_at)
+            values
+              (${randomUUID()}, ${person.id}, 'kids', 'lesson_complete', ${randomUUID()},
+               ${amount}, ${when})`
+      }
+      // O Teo é da Faísca, mas os pais ligaram o ranking dele.
+      await conn.sql`
+      insert into members.parent_controls (user_id, account_id, ranking, updated_by, updated_at)
+      values (${people.teo.id}, ${account}, true, ${account}, ${at})
+      on conflict (user_id) do update set ranking = excluded.ranking`
+    })
+
+    afterAll(async () => {
+      if (!conn) return
+      await conn.sql`delete from members.parent_controls where user_id in ${conn.sql(ids)}`
+      await conn.sql`delete from members.xp_events where user_id in ${conn.sql(ids)}`
+      await conn.sql`delete from members.gamification_profiles where user_id in ${conn.sql(ids)}`
+      await conn.sql`delete from members.entitlements where user_id = ${account}`
+      await conn.sql`delete from members.courses where id = ${courseId}`
+      await conn.close()
+    })
+
+    test('só o XP do mês, dentro da faixa pedida, com a posição da faixa', async () => {
+      expect(await board('explorador')).toEqual([
+        [people.bia.id, 70, 1],
+        [people.ana.id, 40, 2],
+      ])
+      expect(await board('inventor')).toEqual([[people.caio.id, 90, 1]])
+    })
+
+    test('na Faísca só aparece quem os pais ligaram (o padrão da faixa é desligado)', async () => {
+      expect(await board('faisca')).toEqual([[people.teo.id, 20, 1]])
+      // Os pais voltam ao padrão (`null`): o Teo sai também.
+      await conn.sql`update members.parent_controls set ranking = null where user_id = ${people.teo.id}`
+      expect(await board('faisca')).toEqual([])
+    })
+  },
+)

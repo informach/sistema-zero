@@ -315,7 +315,8 @@ export const parentControls = members.table(
     aiChat: boolean('ai_chat').notNull().default(true),
     streak: boolean('streak').notNull().default(true),
     clube: boolean('clube').notNull().default(true),
-    ranking: boolean('ranking').notNull().default(true),
+    /** `null` = o padrão da faixa etária (trilhas por faixa, G1: desligado na Faísca). */
+    ranking: boolean('ranking'),
     dailyLimitMinutes: integer('daily_limit_minutes'),
     limitWarning: boolean('limit_warning').notNull().default(true),
     /**
@@ -1877,6 +1878,8 @@ export const xpEvents = members.table(
       t.sourceId,
     ),
     index('xp_events_user_created_idx').on(t.userId, t.createdAt),
+    // Trilhas por faixa (G1): o ranking do mês soma o XP do público no mês.
+    index('xp_events_audience_created_idx').on(t.audience, t.createdAt),
     // Replay do ranking: audiência + XIDs que não eram visíveis no snapshot original.
     index('xp_events_ranking_snapshot_idx').on(t.audience, t.transactionId, t.userId),
   ],
@@ -2037,12 +2040,21 @@ export const leagueMembership = members.table(
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     weekKey: text('week_key').notNull(),
     tier: text('tier').notNull(),
+    /**
+     * Trilhas por faixa (G1): a faixa da pessoa quando entrou na liga da semana; a coorte é por
+     * faixa. Nula nas semanas de antes das faixas.
+     */
+    band: text('band').$type<AgeBand>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('league_membership_user_week_uq').on(t.userId, t.audience, t.weekKey),
-    // Coorte da semana (audiência, semana, tier) — o board e o fechamento varrem por aqui.
-    index('league_membership_cohort_idx').on(t.audience, t.weekKey, t.tier),
+    // Coorte da semana (audiência, semana, faixa, tier): o board e o fechamento varrem por aqui.
+    index('league_membership_band_cohort_idx').on(t.audience, t.weekKey, t.band, t.tier),
+    check(
+      'league_membership_band_check',
+      sql`${t.band} is null or ${t.band} in (${sqlList(AGE_BANDS)})`,
+    ),
   ],
 )
 

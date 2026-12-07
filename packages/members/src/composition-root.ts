@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { ADULT_AGE_BAND } from '@sistemazero/core/age-bands'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
 import { CheckAccessService } from './application/access/check-access.service'
 import { AccessCheckService } from './application/access-check/access-check.service'
@@ -56,6 +57,7 @@ import { AwardGamificationService } from './application/gamification/award-gamif
 import { ChallengeAdminService } from './application/gamification/challenge-admin.service'
 import { ClaimMissionService } from './application/gamification/claim-mission.service'
 import { ClaimUnitChestService } from './application/gamification/claim-unit-chest.service'
+import type { RankingBandReader } from './application/gamification/general-ranking-access'
 import { GetChallengeService } from './application/gamification/get-challenge.service'
 import { GetGamificationService } from './application/gamification/get-gamification.service'
 import { GetLeagueService } from './application/gamification/get-league.service'
@@ -1182,6 +1184,11 @@ export async function createApplication(env: Env): Promise<Application> {
     guardianAuthority,
     // E6: a escola só desliga o Zappy; os pais nunca ligam além da regra da escola.
     schoolZappy,
+    // Trilhas por faixa (G1): a faixa da criança para o padrão do ranking.
+    {
+      bandOf: async (profileId) =>
+        (await learnerBands.ofProfiles([profileId])).get(profileId.toLowerCase())?.band ?? null,
+    },
   )
   liveParentControls = parentControls
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
@@ -1277,6 +1284,13 @@ export async function createApplication(env: Env): Promise<Application> {
     gamificationRepo,
     kidsJourneyProfiles,
   )
+  // Trilhas por faixa (G1): a faixa de quem vê o ranking e a liga (o adulto é Realizador).
+  const rankingBands: RankingBandReader = {
+    bandOf: async (userId, audience) =>
+      audience === 'adult'
+        ? ADULT_AGE_BAND
+        : ((await learnerBands.ofProfiles([userId])).get(userId.toLowerCase())?.band ?? null),
+  }
   const ranking = new ListRankingService(gamificationRepo, getAvatarsByProfiles, clock)
   const getRankingLeaderboard = new GetRankingLeaderboardService(
     gamificationRepo,
@@ -1288,6 +1302,7 @@ export async function createApplication(env: Env): Promise<Application> {
     adultJourney,
     accessCheck,
     parentControls,
+    rankingBands,
   )
   const buyAvatarPart = new BuyAvatarPartService(
     avatarRepo,
@@ -1375,6 +1390,7 @@ export async function createApplication(env: Env): Promise<Application> {
     adultJourney,
     accessCheck,
     parentControls,
+    rankingBands,
   )
 
   const getProgress = new GetCourseProgressService(checkAccess, courses, progress)
@@ -1972,7 +1988,6 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     arquipelagoInternal: {
       leituras: new ArquipelagoReadsService({
-        unlocks: getStudioUnlocks,
         courses,
       }),
       objetivos: new ArquipelagoObjectivesService({ verificador: sectionProgression }),

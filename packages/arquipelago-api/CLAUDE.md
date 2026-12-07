@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
+## O currículo de blocos sem a Jornada (07/12/2026, trilhas por faixa, T9)
+
+- O Members manda os cursos sem posto, sem papel e sem cursos-base, e a régua do jogador inteira
+  aberta. Curso sem posto não é "depois da ilha" (`coberturaDosBlocos` no contrato). O Quadro das
+  Cores segue exigindo um bloco de base da trilha, que agora vem só do repertório planejado
+  (`repertorio-planejado.json`).
+
 ## Exclusão definitiva do perfil da criança: o par do jogo (lote 7, 06/12/2026)
 
 - **Rota:** `POST /arquipelago/internal/learner-removal/peer`, S2S direto do Auth com o

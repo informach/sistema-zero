@@ -1,3 +1,4 @@
+import { type AgeBand, rankingVisibleByDefault } from '../age-bands'
 /**
  * Chaves dos pais por criança (área dos pais, aba Limites da página do filho; tela B12 da proposta
  * Famílias e Escolas). O members guarda; o BFF e as telas leem este contrato.
@@ -13,8 +14,12 @@ export interface ParentControls {
   readonly streak: boolean
   /** Participar do Clube dos Criadores. */
   readonly clube: boolean
-  /** Aparecer no ranking. */
-  readonly ranking: boolean
+  /**
+   * Aparecer no ranking (e na liga). `null` = o padrão da faixa etária (trilhas por faixa, G1):
+   * desligado na Faísca e ligado nas outras. Desligado, o XP continua contando, mas ninguém vê a
+   * criança e ela não vê o de ninguém. Leia pela `parentRankingShown`.
+   */
+  readonly ranking: boolean | null
   /** Minutos por dia; `null` = sem limite. */
   readonly dailyLimitMinutes: number | null
   /** Avisar a criança `PARENT_LIMIT_WARNING_MINUTES` antes de o tempo acabar. */
@@ -37,7 +42,7 @@ export const DEFAULT_PARENT_CONTROLS: ParentControls = Object.freeze({
   aiChat: true,
   streak: true,
   clube: true,
-  ranking: true,
+  ranking: null,
   dailyLimitMinutes: null,
   limitWarning: true,
   shareJourneyCompletionsWithSchool: false,
@@ -61,7 +66,6 @@ const BOOLEAN_KEYS = [
   'aiChat',
   'streak',
   'clube',
-  'ranking',
   'limitWarning',
   'shareJourneyCompletionsWithSchool',
   'liveVoice',
@@ -92,6 +96,10 @@ export function parseParentControlsPatch(input: unknown): ParentControlsPatch | 
     if ((BOOLEAN_KEYS as readonly string[]).includes(key)) {
       if (typeof value !== 'boolean') return null
       patch[key as (typeof BOOLEAN_KEYS)[number]] = value
+    } else if (key === 'ranking') {
+      // `null` devolve a chave ao padrão da faixa.
+      if (typeof value !== 'boolean' && value !== null) return null
+      patch.ranking = value
     } else if (key === 'dailyLimitMinutes') {
       if (!isParentDailyLimit(value)) return null
       patch.dailyLimitMinutes = value
@@ -125,3 +133,14 @@ export const LIVE_VOICE_OFF_BY_PARENT_MESSAGE =
   'Seus responsáveis desligaram o microfone nas oficinas ao vivo.'
 export const LIVE_CHAT_OFF_BY_PARENT_MESSAGE =
   'Seus responsáveis desligaram o chat nas oficinas ao vivo.'
+
+/**
+ * A criança aparece no ranking e na liga? A escolha dos pais, ou o padrão da faixa etária quando
+ * eles não escolheram (`rankingVisibleByDefault`: desligado na Faísca e sem faixa conhecida).
+ */
+export function parentRankingShown(
+  controls: { readonly ranking: boolean | null } | null | undefined,
+  band: AgeBand | null,
+): boolean {
+  return controls?.ranking ?? rankingVisibleByDefault(band)
+}

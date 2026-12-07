@@ -3,10 +3,11 @@ import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
 import type { CourseAudience } from '../../domain/course/course'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import { resolveStudioUnlockBlocks } from '../mappers/views'
-import type { GetStudioUnlocksService } from '../studio-unlocks/get-studio-unlocks.service'
 
 /** Posições do jogo (8 ilhas; a última é a Lenda). */
 const POSICOES = JOURNEY_LEVEL_SLUGS.length
+/** Os blocos do catálogo do Estúdio, sem repetição (a régua aberta do jogo, T9). */
+const TODOS_OS_BLOCOS = [...new Set(SERVER_BLOCK_CATALOG.map((b) => b.type))]
 /** Versão do currículo de blocos desde que ele não vem mais da política da Jornada (T9). */
 const CURRICULO_SEM_JORNADA = 1
 
@@ -14,7 +15,7 @@ export interface JogadorDoJogo {
   /** Posição no jogo, de 1 a `total` (desde o T9, sempre a máxima: tudo aberto). */
   posicao: number
   total: number
-  /** Blocos do Estúdio conquistados nos cursos (a mesma união do Estúdio livre, só leitura). */
+  /** Blocos do Estúdio que valem no jogo (desde o T9, o catálogo inteiro). */
   blocos: string[]
   /** Os postos com a linguagem aberta (A3 do Arquipélago); desde o T9, todos. */
   cursosBase: string[]
@@ -45,28 +46,27 @@ export interface CurriculoDeBlocos {
  * blocos (que curso publicado libera qual bloco). Nada aqui escreve.
  *
  * Trilhas por faixa (T9): o jogo não depende mais da Jornada do Criador. Ele é só da equipe e vê
- * tudo aberto: a régua é a posição máxima, com todos os cursos-base (todas as ilhas e linguagens).
+ * tudo aberto: a régua é a posição máxima, com todos os cursos-base (todas as ilhas e linguagens) e
+ * todos os blocos do catálogo do Estúdio (nenhum desafio fica preso em "faltam blocos").
  * O currículo de blocos sai dos cursos publicados, sem o lugar na Jornada (`posto` e `papel` nulos,
  * sem cursos-base): o serviço do jogo confere a autoria pelo repertório planejado dele.
  */
 export class ArquipelagoReadsService {
   constructor(
     private readonly deps: {
-      unlocks: Pick<GetStudioUnlocksService, 'read'>
       courses: Pick<CourseRepository, 'listPublishedCourses'>
     },
   ) {}
 
-  async jogador(input: {
+  async jogador(_input: {
     userId: string
     accountId: string
     audience: CourseAudience
   }): Promise<JogadorDoJogo> {
-    const { blocks } = await this.deps.unlocks.read(input.userId, input.audience)
     return {
       posicao: POSICOES,
       total: POSICOES,
-      blocos: blocks,
+      blocos: TODOS_OS_BLOCOS,
       cursosBase: [...JOURNEY_LEVEL_SLUGS],
     }
   }

@@ -1,5 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test'
 import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
+import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
 import { ArquipelagoReadsService } from '../../src/application/arquipelago/arquipelago-reads.service'
 
 /**
@@ -21,7 +22,6 @@ const curso = (id: string, over: Record<string, unknown> = {}) => ({
 })
 
 function servico() {
-  const unlocks = { read: mock(async () => ({ blocks: ['move_right'] })) }
   const courses = {
     listPublishedCourses: mock(async () => [
       curso(A),
@@ -30,22 +30,21 @@ function servico() {
       curso(D, { metadata: {} }),
     ]),
   }
-  return { s: new ArquipelagoReadsService({ unlocks, courses } as never), unlocks, courses }
+  return { s: new ArquipelagoReadsService({ courses } as never), courses }
 }
 
 describe('jogador', () => {
-  test('tudo aberto nos dois públicos: posição máxima e todos os cursos-base; os blocos reais', async () => {
-    const { s, unlocks } = servico()
+  test('tudo aberto nos dois públicos: posição máxima, todos os cursos-base e todos os blocos', async () => {
+    const { s } = servico()
+    const todos = [...new Set(SERVER_BLOCK_CATALOG.map((b) => b.type))]
     for (const audience of ['kids', 'adult'] as const) {
       expect(await s.jogador({ userId: A, accountId: B, audience })).toEqual({
         posicao: JOURNEY_LEVEL_SLUGS.length,
         total: JOURNEY_LEVEL_SLUGS.length,
-        blocos: ['move_right'],
+        blocos: todos,
         cursosBase: [...JOURNEY_LEVEL_SLUGS],
       })
     }
-    expect(unlocks.read).toHaveBeenCalledWith(A, 'kids')
-    expect(unlocks.read).toHaveBeenCalledWith(A, 'adult')
   })
 })
 

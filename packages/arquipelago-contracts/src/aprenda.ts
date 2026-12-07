@@ -63,6 +63,10 @@ export type AvisoDeCobertura = 'sem-curso' | 'bloco-desconhecido' | 'curso-depoi
  * Para cada bloco exigido: de que cursos ele se aprende e o que a equipe precisa saber (nenhum
  * curso publicado libera; o bloco nem existe no catálogo do Estúdio; o curso mais cedo fica num
  * posto DEPOIS do posto da ilha, então a criança chega à ilha antes de poder fazer o desafio).
+ *
+ * Trilhas por faixa (T9): desde que o Members deixou de mandar o lugar dos cursos na Jornada, os
+ * cursos chegam sem posto. Curso sem posto não está "depois da ilha": ele simplesmente não tem lugar
+ * na trilha, e o aviso só vale quando o curso mais cedo COM posto passa do posto da ilha.
  */
 export function coberturaDosBlocos(
   exigidos: readonly string[],
@@ -85,7 +89,7 @@ export function coberturaDosBlocos(
     const avisos: AvisoDeCobertura[] = []
     if (!rotulos.has(bloco)) avisos.push('bloco-desconhecido')
     if (cursos.length === 0) avisos.push('sem-curso')
-    else {
+    else if (cursos.every((curso) => curso.posto !== null)) {
       const maisCedo = cursos[0]?.posto
       const i = maisCedo
         ? POSTOS_DA_JORNADA.indexOf(maisCedo as (typeof POSTOS_DA_JORNADA)[number])

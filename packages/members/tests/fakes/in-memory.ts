@@ -1,10 +1,12 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
 import { isPaidCodePlanEntitlement } from '@sistemazero/core/family-tier'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import { type AvatarConfig, defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import type { CertificateRecord } from '../../src/domain/certificate/certificate'
 import { artSlotFillers, lessonArtSlotBlocks } from '../../src/domain/course/art-slot-course'
@@ -2618,7 +2620,18 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     audience: CourseAudience
     weekKey: string
     tier: string
+    band: AgeBand | null
   }[] = []
+  /**
+   * Trilhas por faixa (G1): a faixa do retrato de cada perfil (mirror de `learner_band_snapshots`).
+   * Sem entrada, o perfil é do Construtor (uma faixa em que o ranking aparece por padrão), para os
+   * testes de ranking e liga de antes das faixas seguirem valendo; o teste define a faixa quando ela
+   * importa.
+   */
+  readonly learnerBands = new Map<string, AgeBand | null>()
+  bandOf(userId: string): AgeBand | null {
+    return this.learnerBands.has(userId) ? (this.learnerBands.get(userId) ?? null) : 'construtor'
+  }
   readonly badges: {
     userId: string
     audience: CourseAudience
@@ -2643,13 +2656,18 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       avatar?: InMemoryAvatarRepository
       room?: InMemoryRoomRepository
       /** As chaves dos pais (lote 12): o perfil Kids com `ranking: false` sai do ranking. */
-      parentControls?: { readonly rows: ReadonlyMap<string, { readonly ranking: boolean }> }
+      parentControls?: {
+        readonly rows: ReadonlyMap<string, { readonly ranking: boolean | null }>
+      }
     },
   ) {}
 
   /** Mirror de `shownInRanking` (SQL): só no Kids, e sem linha o perfil aparece. */
   private hiddenFromRanking(userId: string, audience: CourseAudience): boolean {
-    return audience === 'kids' && this.sources?.parentControls?.rows.get(userId)?.ranking === false
+    return (
+      audience === 'kids' &&
+      !parentRankingShown(this.sources?.parentControls?.rows.get(userId), this.bandOf(userId))
+    )
   }
 
   private profileKey(userId: string, audience: CourseAudience): string {
@@ -3375,10 +3393,25 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       if (key !== this.profileKey(profile.userId, input.audience)) continue
       if (this.privilegedUsers.has(profile.userId) || profile.xp <= 0) continue
       if (this.hiddenFromRanking(profile.userId, input.audience)) continue
+      // Mirror do filtro da faixa (G1): só a faixa pedida.
+      if (input.band !== undefined && this.bandOf(profile.userId) !== input.band) continue
       const accountId = this.accountIds.get(key)
       if (!accountId || !accountsWithEntitlement.has(accountId)) continue
-      const snapshotXp =
-        snapshotEventCount !== null
+      const period = input.period
+      // Mirror do ranking do mês (G1): o XP do período no ledger, só o que a fotografia via.
+      const snapshotXp = period
+        ? this.events.reduce(
+            (total, event, index) =>
+              (snapshotEventCount === null || index < snapshotEventCount) &&
+              event.userId === profile.userId &&
+              event.audience === input.audience &&
+              event.createdAt >= period.from &&
+              event.createdAt < period.to
+                ? total + event.amount
+                : total,
+            0,
+          )
+        : snapshotEventCount !== null
           ? profile.xp -
             this.events.reduce(
               (total, event, index) =>
@@ -3700,7 +3733,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     const m = this.leagueMemberships.find(
       (x) => x.userId === userId && x.audience === audience && x.weekKey === weekKey,
     )
-    return m ? { weekKey: m.weekKey, tier: m.tier } : null
+    return m ? { weekKey: m.weekKey, tier: m.tier, band: m.band } : null
   }
 
   async getMostRecentLeagueMembership(
@@ -3712,7 +3745,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       .filter((x) => x.userId === userId && x.audience === audience && x.weekKey < beforeWeekKey)
       .sort((a, b) => (a.weekKey < b.weekKey ? 1 : -1)) // mais recente primeiro
     const m = prior[0]
-    return m ? { weekKey: m.weekKey, tier: m.tier } : null
+    return m ? { weekKey: m.weekKey, tier: m.tier, band: m.band } : null
   }
 
   async createLeagueMembership(
@@ -3722,12 +3755,13 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     weekKey: string,
     tier: string,
     _now: Date,
+    band: AgeBand | null = null,
   ): Promise<void> {
     const dup = this.leagueMemberships.some(
       (x) => x.userId === userId && x.audience === audience && x.weekKey === weekKey,
     )
     if (dup) return
-    this.leagueMemberships.push({ userId, accountId, audience, weekKey, tier })
+    this.leagueMemberships.push({ userId, accountId, audience, weekKey, tier, band })
   }
 
   async listLeagueCohort(
@@ -3735,6 +3769,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    band?: AgeBand | null,
   ): Promise<string[]> {
     return this.leagueMemberships
       .filter(
@@ -3742,6 +3777,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
           x.audience === audience &&
           x.weekKey === weekKey &&
           x.tier === tier &&
+          (band === undefined || x.band === band) &&
           this.accountHasActiveAudienceAccess(x.accountId, audience, now) &&
           // Mirror do SQL: a chave dos pais só vale na semana corrente.
           (weekKey !== weeklyPeriodKey(localDateSaoPaulo(now)) ||

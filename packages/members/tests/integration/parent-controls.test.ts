@@ -48,7 +48,7 @@ describe('chaves dos pais: leitura e gravação', () => {
       new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
     )
     expect(first.status).toBe(200)
-    expect(await first.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS })
+    expect(await first.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS, rankingDefault: true })
 
     const saved = await ctx.app.handle(
       new Request(controlsUrl(profileId), {
@@ -60,6 +60,7 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(saved.status).toBe(200)
     expect(await saved.json()).toEqual({
       controls: { ...DEFAULT_PARENT_CONTROLS, aiChat: false, dailyLimitMinutes: 60 },
+      rankingDefault: true,
     })
     expect(ctx.parentControlsRepo.rows.get(profileId)?.updatedBy).toBe(accountId)
 
@@ -153,6 +154,7 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({
       controls: DEFAULT_PARENT_CONTROLS,
+      rankingDefault: true,
       school: { aiChat: false, reason: 'ano' },
     })
     expect(asked).toEqual([profileId])
@@ -178,7 +180,7 @@ describe('chaves dos pais: leitura e gravação', () => {
       new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
     )
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS })
+    expect(await res.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS, rankingDefault: true })
   })
 
   test('revisão do lote F: a leitura da vaga que falha vira o estado indisponível, nunca "sem escola"', async () => {
@@ -198,6 +200,7 @@ describe('chaves dos pais: leitura e gravação', () => {
     // As chaves continuam; a parte da escola diz que não deu para conferir (desligada, como a porta).
     expect(await res.json()).toEqual({
       controls: DEFAULT_PARENT_CONTROLS,
+      rankingDefault: true,
       school: { aiChat: false, reason: 'indisponivel', seatUnavailable: true },
     })
   })

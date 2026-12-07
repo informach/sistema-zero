@@ -1,6 +1,9 @@
+import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
 import type { AdultJourneyPosition } from '@sistemazero/core/journey'
 import type { CourseAudience } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import { localDateSaoPaulo } from '../../domain/gamification/gamification'
+import { monthBoundsUtc, monthlyPeriodKey } from '../../domain/gamification/missions'
 import type { AdultProfileRepository } from '../../domain/ports/adult-profile-repository.port'
 import type { AuthGateway, ProfileIdentity } from '../../domain/ports/auth-gateway.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
@@ -13,6 +16,7 @@ import {
   assertShownInRanking,
   type FamilyTierReader,
   generalRankingRefusal,
+  type RankingBandReader,
   type RankingVisibilityReader,
 } from './general-ranking-access'
 import type { ListRankingService } from './list-ranking.service'
@@ -62,6 +66,8 @@ export class GetRankingLeaderboardService {
     private readonly familyTier?: FamilyTierReader,
     /** As chaves dos pais (lote 12): "Deixar <nome> aparecer no ranking". */
     private readonly parentControls?: RankingVisibilityReader,
+    /** Trilhas por faixa (G1): a faixa de quem vê; o ranking do mês é dentro dela. */
+    private readonly bands?: RankingBandReader,
   ) {}
 
   async execute(
@@ -81,8 +87,6 @@ export class GetRankingLeaderboardService {
           }),
       })
     }
-    await assertShownInRanking(this.parentControls, userId, input.audience)
-
     const cursor = input.cursor ? this.cursors.decode(input.cursor) : null
     if (
       input.cursor &&
@@ -90,6 +94,11 @@ export class GetRankingLeaderboardService {
     ) {
       throw new ValidationError('Cursor do ranking inválido')
     }
+    // Trilhas por faixa (G1): o ranking do mês, dentro da faixa. As páginas seguintes ficam no mês
+    // e na faixa da primeira, mesmo que o mês vire ou a faixa mude no meio.
+    const band = cursor ? cursor.band : await this.bandOf(userId, input.audience)
+    await assertShownInRanking(this.parentControls, userId, input.audience, band)
+    const monthKey = cursor?.monthKey ?? monthlyPeriodKey(localDateSaoPaulo(now))
     const result = await this.ranking.executeWithSnapshot({
       audience: input.audience,
       // Uma linha extra decide `nextCursor` sem confiar num total que possa mudar
@@ -99,6 +108,8 @@ export class GetRankingLeaderboardService {
       snapshot: cursor ? { kind: 'replay', value: cursor.snapshot } : { kind: 'capture' },
       after: cursor ? { xp: cursor.xp, userId: cursor.userId } : undefined,
       viewerUserId: userId,
+      period: monthBoundsUtc(monthKey),
+      ...(input.audience === 'kids' ? { band } : {}),
     })
     const { page } = result
     if (!result.snapshot) throw new Error('Ranking público não devolveu snapshot')
@@ -137,6 +148,8 @@ export class GetRankingLeaderboardService {
 
     return {
       ...(input.audience === 'adult' ? { audience: 'adult' as const } : {}),
+      monthKey,
+      band,
       items: visibleItems.map(toPublic),
       total: page.totalParticipants,
       limit: input.limit,
@@ -148,10 +161,17 @@ export class GetRankingLeaderboardService {
               snapshot: result.snapshot,
               xp: visibleItems.at(-1)?.xp ?? 0,
               userId: visibleItems.at(-1)?.userId ?? '',
+              monthKey,
+              band,
             })
           : null,
       me: page.me ? toPublic(page.me) : null,
     }
+  }
+
+  private async bandOf(userId: string, audience: CourseAudience): Promise<AgeBand | null> {
+    if (audience === 'adult') return ADULT_AGE_BAND
+    return this.bands ? this.bands.bandOf(userId, audience) : null
   }
 
   /** Auth é enriquecimento best-effort: indisponibilidade não derruba o placar. */

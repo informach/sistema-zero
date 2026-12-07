@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## Ranking do mês e liga por faixa (07/12/2026, trilhas por faixa, lote G1a, migration 0296)
+
+- **Chave dos pais:** `parent_controls.ranking` aceita `null` = o padrão da faixa
+  (`parentRankingShown` do core: desligado na Faísca e sem faixa conhecida, ligado nas outras). A
+  0296 virou os `true` guardados em `null` (o "ligado" era o padrão de antes, não uma escolha); o
+  `false` fica. O `shownInRanking` (SQL) lê a faixa do retrato (`learner_band_snapshots`). A leitura e
+  a gravação das chaves dos pais devolvem também `rankingDefault` (o padrão da faixa da criança).
+- **Ranking:** o do aluno é o do MÊS (`m:YYYY-MM`, SP), somado no `xp_events` (índice
+  `xp_events_audience_created_idx`), dentro da faixa de quem vê (`listRanking` com `period` e `band`;
+  sem eles, o XP total de sempre: a lista do admin). O cursor (v3) guarda o mês e a faixa da primeira
+  página; os cursores v2 deixam de valer.
+- **Liga:** `league_membership.band` guarda a faixa de quando a pessoa entrou na liga da semana; a
+  coorte é por faixa (a semana anterior fecha na faixa dela; nula nas semanas de antes das faixas).
+- A faixa de quem vê vem do `RankingBandReader` (o adulto é Realizador). ⚠️ Os testes em memória
+  tratam o perfil sem faixa definida como Construtor (`gamification.learnerBands`).
+
 ## O Arquipélago sem a Jornada (07/12/2026, trilhas por faixa, lote T9)
 
 - `ArquipelagoReadsService` não lê mais a Jornada: `jogador` devolve a posição máxima e todos os

@@ -90,14 +90,16 @@ describe('aba Limites', () => {
         ? new Promise<Response>((resolve) => {
             resolvePut = resolve
           })
-        : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
+        : // Trilhas por faixa (G1): sem escolha dos pais, vale o padrão da faixa (aqui, ligado).
+          Response.json({ controls: DEFAULT_PARENT_CONTROLS, rankingDefault: true }),
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     const ranking = await screen.findByRole('switch', {
       name: /Deixar Gabriel aparecer no ranking/,
     })
     expect((ranking as HTMLInputElement).checked).toBe(true)
-    expect(document.body.textContent).toContain('o XP continua contando na jornada')
+    expect(document.body.textContent).toContain('o XP continua contando')
+    expect(document.body.textContent).toContain('desligada na Faísca')
 
     fireEvent.click(ranking)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
@@ -145,5 +147,14 @@ describe('aba Limites: perfil não encontrado', () => {
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     await screen.findByText(/ainda não estão disponíveis/)
     expect(document.body.textContent?.includes('Tente de novo')).toBe(false)
+  })
+
+  test('trilhas por faixa (G1): sem escolha, a Faísca aparece com o ranking desligado', async () => {
+    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS, rankingDefault: false }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
+    const ranking = await screen.findByRole('switch', {
+      name: /Deixar Gabriel aparecer no ranking/,
+    })
+    expect((ranking as HTMLInputElement).checked).toBe(false)
   })
 })

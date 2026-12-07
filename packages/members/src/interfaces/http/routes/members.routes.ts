@@ -1118,7 +1118,9 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             parentActor(headers),
             params.profileId,
           )
-          return school ? { controls, school } : { controls }
+          // Trilhas por faixa (G1): o padrão do ranking pela faixa (`controls.ranking` nulo).
+          const rankingDefault = await parentControls.rankingDefault(params.profileId)
+          return school ? { controls, rankingDefault, school } : { controls, rankingDefault }
         },
         { params: ParentChildParams },
       )
@@ -1127,9 +1129,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, params, body, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           const parentControls = requireParentControls()
-          return {
-            controls: await parentControls.save(parentActor(headers), params.profileId, body),
-          }
+          const controls = await parentControls.save(parentActor(headers), params.profileId, body)
+          return { controls, rankingDefault: await parentControls.rankingDefault(params.profileId) }
         },
         { params: ParentChildParams, body: ParentControlsBody },
       )

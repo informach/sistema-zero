@@ -562,7 +562,8 @@ export const ParentControlsBody = t.Object(
     aiChat: t.Optional(t.Boolean()),
     streak: t.Optional(t.Boolean()),
     clube: t.Optional(t.Boolean()),
-    ranking: t.Optional(t.Boolean()),
+    /** `null` devolve o ranking ao padrão da faixa (trilhas por faixa, G1). */
+    ranking: t.Optional(t.Union([t.Null(), t.Boolean()])),
     dailyLimitMinutes: t.Optional(
       t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
     ),

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
   type LearningStorageContext,
@@ -17,6 +18,7 @@ import {
   isNotNull,
   isNull,
   lt,
+  notInArray,
   or,
   sql,
   sum,
@@ -89,6 +91,7 @@ import {
   shownInRanking,
 } from './general-gamification-access.sql'
 import { institutionalProfileOriginOn } from './institutional-subject-origin'
+import { learnerBandSnapshots } from './learner-band.schema'
 import { lockLearningOwner } from './learning-owner-lock'
 import { withLearningStorageWrite } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
@@ -1257,11 +1260,32 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           .from(entitlements)
           .leftJoin(courses, joinCourseInAudience)
           .where(grantsActiveAudienceAccess)
+        // Trilhas por faixa (G1): só a faixa pedida, pelo retrato guardado (sem faixa = sem retrato
+        // ou retrato sem faixa).
+        const bandFilter =
+          input.band === undefined
+            ? undefined
+            : input.band === null
+              ? notInArray(
+                  gamificationProfiles.userId,
+                  tx
+                    .select({ profileId: learnerBandSnapshots.profileId })
+                    .from(learnerBandSnapshots)
+                    .where(isNotNull(learnerBandSnapshots.band)),
+                )
+              : inArray(
+                  gamificationProfiles.userId,
+                  tx
+                    .select({ profileId: learnerBandSnapshots.profileId })
+                    .from(learnerBandSnapshots)
+                    .where(eq(learnerBandSnapshots.band, input.band)),
+                )
         const eligibleProfiles = and(
           eq(gamificationProfiles.audience, input.audience),
           eq(gamificationProfiles.privileged, false),
           inArray(gamificationProfiles.accountId, accountsWithEntitlement),
           shownInRanking(gamificationProfiles.userId, input.audience),
+          bandFilter,
         )
 
         const currentRanking = tx
@@ -1287,21 +1311,60 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           input.audience,
           replaySnapshot,
         )
-        const snapshotRanking = xpAfterSnapshot
+        // Trilhas por faixa (G1): o ranking do mês soma o XP do período no ledger. No replay, só os
+        // eventos que a fotografia MVCC da primeira página já via.
+        const periodXp = input.period
+          ? tx
+              .select({
+                userId: xpEvents.userId,
+                amount: sql<number>`coalesce(sum(${xpEvents.amount}), 0)::int`.as('period_amount'),
+              })
+              .from(xpEvents)
+              .where(
+                and(
+                  eq(xpEvents.audience, input.audience),
+                  gte(xpEvents.createdAt, input.period.from),
+                  lt(xpEvents.createdAt, input.period.to),
+                  replaySnapshot
+                    ? sql<boolean>`pg_visible_in_snapshot(${xpEvents.transactionId}, ${replaySnapshot}::pg_snapshot)`
+                    : undefined,
+                ),
+              )
+              .groupBy(xpEvents.userId)
+              .as('period_xp')
+          : null
+        const periodRanking = periodXp
           ? tx
               .select({
                 userId: gamificationProfiles.userId,
                 accountId: gamificationProfiles.accountId,
-                position: sql<number>`(rank() over (order by ${snapshotXp} desc))::int`.as(
+                position: sql<number>`(rank() over (order by ${periodXp.amount} desc))::int`.as(
                   'position',
                 ),
-                xp: snapshotXp.as('xp'),
+                xp: sql<number>`${periodXp.amount}`.as('xp'),
                 lastActivityDate: gamificationProfiles.lastActivityDate,
               })
               .from(gamificationProfiles)
-              .leftJoin(xpAfterSnapshot, eq(xpAfterSnapshot.userId, gamificationProfiles.userId))
-              .where(and(eligibleProfiles, gt(snapshotXp, 0)))
-          : currentRanking
+              .innerJoin(periodXp, eq(periodXp.userId, gamificationProfiles.userId))
+              .where(and(eligibleProfiles, gt(periodXp.amount, 0)))
+          : null
+        const snapshotRanking = periodRanking
+          ? periodRanking
+          : xpAfterSnapshot
+            ? tx
+                .select({
+                  userId: gamificationProfiles.userId,
+                  accountId: gamificationProfiles.accountId,
+                  position: sql<number>`(rank() over (order by ${snapshotXp} desc))::int`.as(
+                    'position',
+                  ),
+                  xp: snapshotXp.as('xp'),
+                  lastActivityDate: gamificationProfiles.lastActivityDate,
+                })
+                .from(gamificationProfiles)
+                .leftJoin(xpAfterSnapshot, eq(xpAfterSnapshot.userId, gamificationProfiles.userId))
+                .where(and(eligibleProfiles, gt(snapshotXp, 0)))
+            : currentRanking
 
         const ranked = tx.$with('gamification_ranking').as(snapshotRanking)
         const filterIds = input.userIds === undefined ? undefined : [...new Set(input.userIds)]
@@ -1575,7 +1638,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     weekKey: string,
   ): Promise<LeagueMembershipRecord | null> {
     const [row] = await this.db
-      .select({ weekKey: leagueMembership.weekKey, tier: leagueMembership.tier })
+      .select({
+        weekKey: leagueMembership.weekKey,
+        tier: leagueMembership.tier,
+        band: leagueMembership.band,
+      })
       .from(leagueMembership)
       .where(
         and(
@@ -1595,7 +1662,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   ): Promise<LeagueMembershipRecord | null> {
     // weekKey = `w:YYYY-MM-DD` → ordem lexicográfica == cronológica (data ISO fixa).
     const [row] = await this.db
-      .select({ weekKey: leagueMembership.weekKey, tier: leagueMembership.tier })
+      .select({
+        weekKey: leagueMembership.weekKey,
+        tier: leagueMembership.tier,
+        band: leagueMembership.band,
+      })
       .from(leagueMembership)
       .where(
         and(
@@ -1616,10 +1687,20 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    band: AgeBand | null = null,
   ): Promise<void> {
     await this.db
       .insert(leagueMembership)
-      .values({ id: randomUUID(), userId, accountId, audience, weekKey, tier, createdAt: now })
+      .values({
+        id: randomUUID(),
+        userId,
+        accountId,
+        audience,
+        weekKey,
+        tier,
+        band,
+        createdAt: now,
+      })
       .onConflictDoNothing({
         target: [leagueMembership.userId, leagueMembership.audience, leagueMembership.weekKey],
       })
@@ -1630,6 +1711,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    band?: AgeBand | null,
   ): Promise<string[]> {
     const accountsWithEntitlement = this.db
       .select({ accountId: entitlements.userId })
@@ -1651,6 +1733,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           eq(leagueMembership.audience, audience),
           eq(leagueMembership.weekKey, weekKey),
           eq(leagueMembership.tier, tier),
+          band === undefined
+            ? undefined
+            : band === null
+              ? isNull(leagueMembership.band)
+              : eq(leagueMembership.band, band),
           inArray(leagueMembership.accountId, accountsWithEntitlement),
           // A chave dos pais só tira o perfil da liga da semana CORRENTE: a semana já fechada,
           // refeita sob demanda pelo `ensureTier`, não muda quando os pais mexem depois.
