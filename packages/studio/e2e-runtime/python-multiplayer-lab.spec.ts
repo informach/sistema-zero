@@ -31,7 +31,10 @@ test.beforeAll(async () => {
     fetch(`${probe}/project/classic-turtleDrawing`),
   ])
   for (const response of responses) expect(response.ok).toBe(true)
-  ;[configuration, distribution, project] = await Promise.all(responses.map((r) => r.text()))
+  const [config, dist, skeleton] = await Promise.all(responses.map((r) => r.text()))
+  configuration = config ?? ''
+  distribution = dist ?? ''
+  project = skeleton ?? ''
   root = await mkdtemp(join(tmpdir(), 'sz-python-lab-'))
   const configFile = fileURLToPath(new URL('../playground/vite.config.ts', import.meta.url))
   const fixture = fileURLToPath(new URL('./fixtures/multiplayer-python-lab', import.meta.url))

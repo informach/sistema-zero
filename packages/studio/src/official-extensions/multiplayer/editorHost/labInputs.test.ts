@@ -89,12 +89,13 @@ describe('laboratório do Multiplayer: insumos', () => {
     expect(
       labSupport({
         programmingLanguage: 'python',
-        installedExtensions: [{ id: 'python-turtle', version: '1.0.0' }],
+        installedExtensions: [{ id: 'python-turtle' }],
       }),
     ).toEqual({ ok: false, code: 'not-installed' })
-    expect(
-      labSupport({ installedExtensions: [{ id: 'python-turtle', version: '1.0.0' }, multiplayer] }),
-    ).toEqual({ ok: false, code: 'engine' })
+    expect(labSupport({ installedExtensions: [{ id: 'python-turtle' }, multiplayer] })).toEqual({
+      ok: false,
+      code: 'engine',
+    })
   })
 
   test('a chave das fontes ignora data e revisão, mas muda com o código', () => {

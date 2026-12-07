@@ -111,7 +111,7 @@ async function main() {
         const current = stores.project.getState().project as typeof project
         stores.project.getState().setProject({
           ...current,
-          files: { 'main.py': `${current.files['main.py']}\n# mudou\n` },
+          files: { 'main.py': `${current.files?.['main.py'] ?? ''}\n# mudou\n` },
         } as never)
       },
     },
