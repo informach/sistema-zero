@@ -43,7 +43,7 @@ function hash(value: unknown): string {
  * `ToolAccessService` (faixa ∪ o que a migração 0300 congelou), nunca desta linha: o perfil novo
  * nasce vazio (`noob`, sem capacidades nem acessos, `policy_version` = o número do registro, o
  * mesmo do recibo) e a linha que já existe não muda (é histórico). Recusa o perfil de outra conta (o
- * registro ou o perfil de gamificação Kids com outra dona), como antes. O chamador segura as
+ * registro ou o perfil de gamificação Kids com outra dona) com `LearnerProfileConflictError` (409). O chamador segura as
  * travas do sujeito; aqui entra só a trava da gamificação do perfil (a mesma ordem de antes).
  */
 export async function registerKidsProfileOn(
@@ -72,7 +72,8 @@ export async function registerKidsProfileOn(
     (binding && binding.accountId !== owner.accountId) ||
     (registered && registered.accountId !== owner.accountId)
   )
-    throw new Error('Kids journey profile belongs to another account')
+    // 409 tipado (`LEARNER_PROFILE_CONFLICT`): o Auth encerra a admissão em vez de repetir um 500.
+    throw new LearnerProfileConflictError()
   if (registered) return
   await beforeSql()
   const origin = await institutionalProfileOriginOn(tx, owner.userId, owner.accountId)

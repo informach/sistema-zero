@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+  atorDaEquipe,
   type CursoNoAmbiente,
   escolherTrilha,
   lerTrilha,
@@ -290,5 +291,20 @@ describe('a trilha', () => {
       nosso,
       outro,
     ])
+  })
+})
+
+describe('--ator: a pessoa da equipe que roda', () => {
+  test('obrigatório, um uuid, sem o ator fictício dos scripts antigos', () => {
+    const pessoa = '5b1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
+    expect(atorDaEquipe(pessoa)).toBe(pessoa)
+    expect(atorDaEquipe(pessoa.toUpperCase())).toBe(pessoa)
+    for (const torto of [undefined, '', 'helena', '1234', `${pessoa} `])
+      expect(() => atorDaEquipe(torto)).toThrow('--ator <uuid>')
+    for (const ficticio of [
+      '00000000-0000-4000-8000-00000000a007',
+      '00000000-0000-0000-0000-000000000000',
+    ])
+      expect(() => atorDaEquipe(ficticio)).toThrow('fictício')
   })
 })

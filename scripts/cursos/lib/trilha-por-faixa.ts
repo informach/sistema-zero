@@ -45,6 +45,23 @@ import {
 
 const SlugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 
+/** O ator fictício que os scripts antigos usavam como padrão: nunca é quem roda. */
+const ATOR_FICTICIO = '00000000-0000-4000-8000-00000000a007'
+
+/**
+ * `--ator <uuid>`: o id (no Auth) da pessoa da equipe que roda o script, gravado como autor das
+ * marcações e da trilha. Obrigatório e sem padrão; recusa o ator fictício dos scripts antigos.
+ */
+export function atorDaEquipe(valor: unknown): string {
+  const lido = z.uuid().safeParse(valor)
+  if (!lido.success)
+    throw new Error('--ator <uuid>: o id (no Auth) da pessoa da equipe que roda o script')
+  const ator = lido.data.toLowerCase()
+  if (ator === ATOR_FICTICIO || /^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(ator))
+    throw new Error('--ator: use o id da pessoa da equipe que roda, não um id fictício')
+  return ator
+}
+
 /** O arquivo da trilha (gerado junto com os cursos). */
 export const TrilhaArquivoSchema = z
   .strictObject({

@@ -23,6 +23,7 @@ const IDENTIDADE = {
 function setup(
   reading: LearnerBandReading,
   policy: ReadonlyMap<AgeBand, CreatorCapability[]> = new Map(),
+  legacyJourney: readonly CreatorCapability[] = [],
 ) {
   const kept = new Map<string, Set<CreatorCapability>>([[CRIANCA, new Set()]])
   const retains: { band: AgeBand; capabilities: readonly CreatorCapability[] }[] = []
@@ -40,7 +41,7 @@ function setup(
         for (const capability of capabilities) set.add(capability)
         kept.set(profileId, set)
       },
-      legacyJourney: async () => [],
+      legacyJourney: async () => [...legacyJourney],
       adultGranted: async () => [],
     },
     bands: { readings: async (ids) => new Map(ids.map((id) => [id, reading])) },
@@ -109,6 +110,33 @@ describe('em casa, o Zappy e o que fica guardado seguem a faixa da idade', () =>
     expect(AGE_BAND_DEFAULT_CAPABILITIES.explorador).not.toContain('ai')
     expect(sorted(view.capabilities)).toEqual(sorted(AGE_BAND_DEFAULT_CAPABILITIES.construtor))
     expect(retains.map((retain) => retain.band)).toEqual(['construtor'])
+  })
+
+  test('Zappy e Pensa congelados da Jornada antiga também seguem a faixa da idade; o resto continua', async () => {
+    const jornada: CreatorCapability[] = ['studio', 'pinta', 'ai', 'pensa', 'bridge']
+    // Seis anos (Faísca pela idade), em casa: sem Zappy nem Pensa, com o resto da Jornada.
+    const seisAnos = setup(reading('faisca', 'age', 'faisca'), new Map(), jornada)
+    const view = await seisAnos.service.ofProfile(CRIANCA)
+    expect(view.capabilities).not.toContain('ai')
+    expect(view.capabilities).not.toContain('pensa')
+    expect(view.capabilities).toEqual(
+      expect.arrayContaining(['studio', 'pinta', 'pinta-complete', 'bridge']),
+    )
+    // Pela sessão (o caminho do `/gamification/me`): o mesmo.
+    const sessao = await seisAnos.service.forSession(
+      IDENTIDADE,
+      reading('faisca', 'age', 'faisca'),
+      false,
+    )
+    expect(sessao.capabilities).not.toContain('ai')
+    // Sem data de nascimento: também sem o Zappy da Jornada.
+    const semIdade = setup(reading('construtor', 'class', null), new Map(), jornada)
+    expect((await semIdade.service.ofProfile(CRIANCA)).capabilities).not.toContain('ai')
+    // Nove anos (Construtor pela idade): o Zappy e o Pensa continuam.
+    const noveAnos = setup(reading('explorador', 'class', 'construtor'), new Map(), jornada)
+    expect((await noveAnos.service.ofProfile(CRIANCA)).capabilities).toEqual(
+      expect.arrayContaining(['ai', 'pensa', 'bridge']),
+    )
   })
 
   test('12 anos numa turma Construtor: a Ponte do Inventor (a idade) já na primeira leitura', async () => {

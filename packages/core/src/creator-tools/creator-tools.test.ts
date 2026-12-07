@@ -240,16 +240,62 @@ describe('as ferramentas de quem aprende (T8)', () => {
       ...ageBlockedCapabilities(new Map([['explorador', ['studio', 'ai']]]), 'explorador'),
     ]).toEqual([])
     expect([...ageBlockedCapabilities(new Map(), 'explorador')].sort()).toEqual(['ai', 'pensa'])
-    // O guardado (só a idade guarda) e a Jornada antiga não passam pela régua.
+    // A Jornada antiga também passa pela idade no Zappy e no Pensa (decisão de 07/12: em casa, a IA
+    // segue a faixa da idade); o resto do que ela deu continua.
+    // Seis anos (Faísca pela idade) numa turma Construtor, com o Zappy e o Pensa da Jornada.
+    const seisAnosComJornada = learnerToolsView({
+      band: 'construtor',
+      ageBand: 'faisca',
+      policy: new Map(),
+      retained: [],
+      legacyJourney: ['studio', 'ai', 'pensa', 'pinta', 'bridge'],
+    })
+    expect(seisAnosComJornada.capabilities).not.toContain('ai')
+    expect(seisAnosComJornada.capabilities).not.toContain('pensa')
+    expect(seisAnosComJornada.capabilities).toEqual(
+      expect.arrayContaining(['studio', 'pinta', 'pinta-complete', 'bridge']),
+    )
+    // Sem data de nascimento: o Zappy da Jornada também não vale.
     expect(
       learnerToolsView({
         band: 'construtor',
-        ageBand: 'faisca',
+        ageBand: null,
         policy: new Map(),
         retained: [],
-        legacyJourney: ['ai'],
+        legacyJourney: ['ai', 'pensa'],
       }).capabilities,
-    ).toContain('ai')
+    ).not.toContain('ai')
+    // 9 anos (Construtor pela idade) numa turma Explorador: o Zappy e o Pensa da Jornada continuam.
+    expect(
+      learnerToolsView({
+        band: 'explorador',
+        ageBand: 'construtor',
+        policy: new Map(),
+        retained: [],
+        legacyJourney: ['ai', 'pensa'],
+      }).capabilities,
+    ).toEqual(expect.arrayContaining(['ai', 'pensa']))
+    // Se a autoria tirar o Zappy da Construtor, a Jornada não passa por cima da faixa da idade.
+    expect(
+      learnerToolsView({
+        band: 'explorador',
+        ageBand: 'construtor',
+        policy: new Map([['construtor', ['studio', 'pinta']]]),
+        retained: [],
+        legacyJourney: ['ai', 'pensa'],
+      }).capabilities,
+    ).not.toContain('ai')
+    // O Realizador (o adulto) fica fora da régua: o que a Jornada adulta deu nunca sai, mesmo com o
+    // Zappy tirado do Realizador na autoria.
+    expect(
+      learnerToolsView({
+        band: 'realizador',
+        ageBand: 'realizador',
+        policy: new Map([['realizador', ['studio']]]),
+        retained: [],
+        legacyJourney: ['ai', 'pensa'],
+      }).capabilities,
+    ).toEqual(expect.arrayContaining(['ai', 'pensa']))
   })
 
   test('o Pinta: essencial pela faixa, completo no Construtor ou pela Jornada', async () => {

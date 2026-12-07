@@ -322,10 +322,14 @@ ambiente pelo `railway ssh`, como os outros scripts, e lê o arquivo da trilha.
 
 ```bash
 T=docs/aulas-interativas/faixa-faisca/trilha.json
-bun scripts/cursos/trilha-por-faixa.ts inspecionar --trilha $T --ambiente staging   # só leitura: cursos, marcações, trilha e o que mudaria
-bun scripts/cursos/trilha-por-faixa.ts marcar --trilha $T --ambiente staging        # faixa, área, BNCC e competências de cada curso
-bun scripts/cursos/trilha-por-faixa.ts trilha --trilha $T --ambiente staging        # cria a trilha em rascunho ou põe os cursos na ordem
+EU=<o seu id no Auth>   # obrigatório: quem roda fica como autor das marcações e da trilha
+bun scripts/cursos/trilha-por-faixa.ts inspecionar --trilha $T --ambiente staging --ator $EU   # só leitura: cursos, marcações, trilha e o que mudaria
+bun scripts/cursos/trilha-por-faixa.ts marcar --trilha $T --ambiente staging --ator $EU        # faixa, área, BNCC e competências de cada curso
+bun scripts/cursos/trilha-por-faixa.ts trilha --trilha $T --ambiente staging --ator $EU        # cria a trilha em rascunho ou põe os cursos na ordem
 ```
+
+- `--ator <uuid>` é obrigatório em todos os passos, sem padrão: o id (no Auth) da pessoa da equipe
+  que roda o script. O script recusa id torto e o id fictício que os scripts antigos usavam.
 
 - Recusa enquanto faltar algum curso no ambiente, e o passo `trilha` recusa enquanto algum curso não
   tiver a faixa (rode `marcar` antes).
@@ -497,7 +501,7 @@ bun scripts/cursos/publicar-curso.ts blocos --operacao adulto --ambiente staging
    - a base do Zappy (`base-do-zappy.ts conferir --ambiente production --confirmo-producao`);
    - a faixa, as marcações e a trilha por faixa, que a promoção não leva: refazer em produção
      (Etapa 1, "Faixa, marcações e trilha por faixa", ou `trilha-por-faixa.ts` com
-     `--ambiente production --confirmo-producao`).
+     `--ambiente production --confirmo-producao --ator <o seu id>`).
 4. **Registrar** em `publicacao-production.json` (ou numa seção `promocao` do registro de staging).
 
 Os blocos liberados ("Ferramentas que este curso libera no Estúdio") viajam no `metadata` do curso,

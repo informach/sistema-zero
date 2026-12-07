@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, test as bunTest, describe, expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import type { KidsJourneyOwner } from '../../src/domain/ports/kids-journey-repository.port'
 import { KIDS_PROFILE_REGISTRY_VERSION } from '../../src/domain/ports/kids-journey-repository.port'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
@@ -81,7 +82,19 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
     expect(caught).toBeInstanceOf(Error)
     if (message !== undefined) expect((caught as Error).message).toBe(message)
   }
-  const OTHER_ACCOUNT = 'Kids journey profile belongs to another account'
+  /** O perfil de outra conta: o 409 tipado que o Auth trata (`LEARNER_PROFILE_CONFLICT`), não um 500. */
+  async function otherAccount(operation: () => Promise<unknown>) {
+    let caught: unknown
+    try {
+      await operation()
+    } catch (error) {
+      caught = error
+    }
+    expect(caught instanceof LearnerProfileConflictError).toBe(true)
+    expect((caught as LearnerProfileConflictError | undefined)?.code).toBe(
+      'LEARNER_PROFILE_CONFLICT',
+    )
+  }
   async function purge(subject: KidsJourneyOwner) {
     if (subject.accountId === null)
       throw new Error('A prova de exclusão de conta exige conta real.')
@@ -170,19 +183,13 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
   test('perfil registrado ou com gamificação Kids de outra conta é recusado sem escrita', async () => {
     const taken = owner()
     await repo.initializeProfile(taken)
-    await refusal(
-      () => repo.initializeProfile({ ...taken, accountId: randomUUID() }),
-      OTHER_ACCOUNT,
-    )
+    await otherAccount(() => repo.initializeProfile({ ...taken, accountId: randomUUID() }))
     expect(await repo.listOwners([taken.userId])).toEqual([taken])
 
     const bound = owner()
     await conn.sql`insert into members.gamification_profiles(id,user_id,account_id,audience,created_at,updated_at)
       values (${randomUUID()},${bound.userId},${bound.accountId},'kids',now(),now())`
-    await refusal(
-      () => repo.initializeProfile({ ...bound, accountId: randomUUID() }),
-      OTHER_ACCOUNT,
-    )
+    await otherAccount(() => repo.initializeProfile({ ...bound, accountId: randomUUID() }))
     expect(await registered(bound)).toEqual([])
     expect(await repo.initializeProfile(bound)).toEqual({ version: KIDS_PROFILE_REGISTRY_VERSION })
     expect(await repo.listOwners([bound.userId])).toEqual([bound])

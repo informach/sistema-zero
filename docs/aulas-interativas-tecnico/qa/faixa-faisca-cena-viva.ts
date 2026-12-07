@@ -801,7 +801,7 @@ export function modulosDoCurso(curso: CursoCenaViva): string {
 ## Notas de produção
 
 - Trilha Criação de Jogos · Faísca, item ${curso.item} (proposta Cena Viva de 06/12/2026). Referência: ${curso.referencia}. Como observar (do guia): ${curso.comoObservar}.
-- Faixa e marcações (painel do curso no Admin, ou \`bun scripts/cursos/trilha-por-faixa.ts marcar\`): faixa Faísca, área Criação de Jogos, BNCC ${curso.bncc.join(', ')}, competências: ${competenciasDoCurso(curso)}.
+- Faixa e marcações (painel do curso no Admin, ou \`bun scripts/cursos/trilha-por-faixa.ts marcar --ator <seu id>\`): faixa Faísca, área Criação de Jogos, BNCC ${curso.bncc.join(', ')}, competências: ${competenciasDoCurso(curso)}.
 - Extensão inicial: Cena Viva, palco ${curso.palco.toUpperCase()}. A aula usa o editor no jeito da faixa Faísca (a plataforma liga, C7b).
 - Gerado por \`docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts\`; não editar os arquivos gerados à mão.
 `

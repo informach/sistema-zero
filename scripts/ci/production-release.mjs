@@ -177,7 +177,9 @@ export async function runProductionRelease(input, ports) {
   await bounded(() => ports.checkConfiguration())
   const mode = services.includes('members') ? 'deploy' : 'verify'
   // Lote FC2: sem o bootstrap da Jornada Kids, a barreira é a ordem Members → Auth retirados
-  // (`deployed`) ou, numa onda só de apps, o preflight readonly dos dois (`verified`).
+  // (`deployed`) ou, numa onda só de apps, o preflight readonly dos dois (`verified`), com o commit
+  // do Members ativo ancestral deste SHA (`verifyActive` → `gitIsAncestor`; o workflow faz o
+  // checkout com o histórico inteiro).
   const barrier = await bounded(() =>
     runKidsJourneyRollout({ mode, sha: input.sha }, ports.backend),
   )

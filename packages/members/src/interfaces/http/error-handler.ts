@@ -170,6 +170,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_WALL_SOURCE_CHANGED: 409,
   // D2: o jogo do mural que usa uma extensão ainda em construção (o Multiplayer escondido).
   SCHOOL_WALL_UNRELEASED_EXTENSION: 409,
+  // Proteção do menor (07/12/2026): o jogo do mural com a voz gravada da criança.
+  SCHOOL_WALL_RECORDED_VOICE: 409,
   // Lote K: a atividade da biblioteca no tablet da escola.
   SCHOOL_ACTIVITY_NOT_FOUND: 404,
   SCHOOL_ACTIVITY_UNAVAILABLE: 409,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { runKidsJourneyRollout } from './kids-journey-rollout.mjs'
+import { gitIsAncestor, runKidsJourneyRollout } from './kids-journey-rollout.mjs'
 
 const sha = 'a'.repeat(40)
 
@@ -135,5 +135,39 @@ describe('staging Auth/Members deployment barrier', () => {
       'inválida',
     )
     expect(f.calls).toEqual([])
+  })
+})
+
+describe('gitIsAncestor: a porta da ancestralidade do commit do Members', () => {
+  const members = 'b'.repeat(40)
+  const failing = (status: number) => () => {
+    throw Object.assign(new Error('git'), { status })
+  }
+  test('pergunta ao git com os dois SHAs e responde pela saída', () => {
+    const calls: unknown[][] = []
+    expect(
+      gitIsAncestor(members, sha, (command: string, args: string[]) => {
+        calls.push([command, ...args])
+        return ''
+      }),
+    ).toBe(true)
+    expect(calls).toEqual([['git', 'merge-base', '--is-ancestor', members, sha]])
+    // Código 1: não é ancestral.
+    expect(gitIsAncestor(members, sha, failing(1))).toBe(false)
+  })
+  test('falha fechada: commit fora do histórico (checkout raso) lança; SHA torto nem chama o git', () => {
+    expect(() => gitIsAncestor(members, sha, failing(128))).toThrow('histórico')
+    expect(() => gitIsAncestor(members, sha, failing(Number.NaN))).toThrow('histórico')
+    for (const [ancestor, descendant] of [
+      ['--help', sha],
+      [members, 'HEAD'],
+      [undefined, sha],
+      [members.toUpperCase(), sha],
+    ])
+      expect(
+        gitIsAncestor(ancestor as string, descendant as string, () => {
+          throw new Error('git não pode ser chamado')
+        }),
+      ).toBe(false)
   })
 })

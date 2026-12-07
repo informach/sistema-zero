@@ -25,6 +25,8 @@ function fixture(
     wrongContext?: boolean
     wrongProjectProbe?: boolean
     membersDrift?: boolean
+    /** A resposta da porta da ancestralidade (o `git merge-base` do CI). */
+    ancestor?: boolean | 'throw'
   } = {},
 ) {
   const retire = options.retire !== false
@@ -32,9 +34,15 @@ function fixture(
   const commands: string[][] = []
   const order: string[] = []
   const deployed = new Set<string>()
+  const ancestry: string[][] = []
   let clock = 0
   const ports = createRailwayPorts(sha, localEnv, '/inert-existing-identity', {
     target: 'production',
+    isAncestor(ancestor: string, descendant: string) {
+      ancestry.push([ancestor, descendant])
+      if (options.ancestor === 'throw') throw new Error('histórico ausente')
+      return options.ancestor !== false
+    },
     now: () => clock,
     sleep: async (ms: number) => {
       clock += ms
@@ -110,7 +118,7 @@ function fixture(
       return { ok: true, json: async () => ({ data }) }
     },
   })
-  return { ports, calls, commands, order }
+  return { ports, calls, commands, order, ancestry }
 }
 
 describe('explicit production canonical backend boundary, without remote I/O', () => {
@@ -187,5 +195,28 @@ describe('explicit production canonical backend boundary, without remote I/O', (
     await expect(runKidsJourneyRollout({ mode: 'verify', sha }, drift.ports)).rejects.toThrow(
       'divergente',
     )
+  })
+  test('app-only wave: the active Members commit must be an ancestor of the apps SHA', async () => {
+    // O Members no ar está no commit antigo: a porta pergunta se ele é ancestral do SHA dos apps.
+    const f = fixture()
+    await runKidsJourneyRollout({ mode: 'verify', sha }, f.ports)
+    expect(f.ancestry).toEqual([[oldSha, sha]])
+    // Fora do histórico do SHA (outro ramo): recusa, sem nenhuma mutação.
+    const otherBranch = fixture({ ancestor: false })
+    await expect(runKidsJourneyRollout({ mode: 'verify', sha }, otherBranch.ports)).rejects.toThrow(
+      'ancestral',
+    )
+    expect(otherBranch.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
+    // O git sem o histórico (checkout raso, commit desconhecido) também recusa: falha fechada.
+    const shallow = fixture({ ancestor: 'throw' })
+    await expect(runKidsJourneyRollout({ mode: 'verify', sha }, shallow.ports)).rejects.toThrow(
+      'histórico ausente',
+    )
+    // A onda `deploy` confere o deployment desta onda no próprio SHA, sem perguntar ao git.
+    const deploy = fixture({ ancestor: false })
+    expect(await runKidsJourneyRollout({ mode: 'deploy', sha }, deploy.ports)).toEqual({
+      status: 'deployed',
+    })
+    expect(deploy.ancestry).toEqual([])
   })
 })

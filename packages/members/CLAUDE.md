@@ -33,7 +33,12 @@ os pais não escolheram.
   depende dele) que a política da faixa efetiva dá e a da idade não (`AGE_GATED_CAPABILITIES`); sem
   idade, sem Zappy pela faixa; a política da faixa da idade vale sempre. Vale no `ToolAccessService`
   e no `learnerToolCapabilitiesOn` (lê o `age_band` do retrato). A retenção guarda a faixa da IDADE,
-  qualquer que seja a origem.
+  qualquer que seja a origem. **A Jornada antiga também passa pela idade** (revisão de segurança
+  de 07/12, consequência da decisão "em casa, a IA segue a faixa da idade"; o guia: Faísca e
+  Explorador não conversam com IA): o `ai`/`pensa` congelado em `learner_legacy_journey_capabilities`
+  só vale se a faixa da idade os libera (sem idade, não vale); o resto do legado continua. O adulto
+  (Realizador, `adult_journey_grants`) fica fora dessa régua. Testes:
+  `tests/unit/band-tools-retention.test.ts` e `tests/db/band-tools.test.ts`.
 - **Padrão do ranking pela idade, em todos os lugares:** SQL `shownInRanking` (via
   `rankingDefaultOn`, que lê `age_band`), `ClassRankingService` (o leitor devolve `ageBand`),
   `assertShownInRanking` (liga e ranking: `RankingBandReader.bandsOf` devolve `{ band, ageBand }`; a
@@ -332,7 +337,8 @@ os pais não escolheram.
   a política da faixa efetiva (`age_band_tool_policy`; sem linha, o padrão do core
   `AGE_BAND_DEFAULT_CAPABILITIES`) ∪ o que a criança já guardou (`learner_retained_capabilities`) ∪
   o que a Jornada antiga tinha dado, **congelado** na migration `0300_legacy_journey_tools`
-  (`learner_legacy_journey_capabilities`). ⚠️ Nunca leia `kids_journey_earned.capabilities` como
+  (`learner_legacy_journey_capabilities`; o `ai`/`pensa` dele passa pela faixa da idade, ver a
+  seção da 0304). ⚠️ Nunca leia `kids_journey_earned.capabilities` como
   fonte de ferramenta: é histórico (desde o lote FC2 nenhum caminho o reprojeta; a admissão só grava
   o registro vazio) e liberaria Zappy e Pensa a uma criança da Faísca.
   Nada ganho é retirado: cada leitura do perfil guarda as ferramentas da faixa atual (insert com a
@@ -1002,6 +1008,11 @@ recusa com motivo (`{ refused: 'unreleased_extension' }`, revisão do D2): o amb
 `SCHOOL_WALL_UNRELEASED_EXTENSION`, e as fontes e o download seguem como `null` e "mudou" para o
 serviço das escolas (`isSchoolWallSourceRecord`). Sem migration. Provas: `tests/unit/school-wall-runtime.service.test.ts`, a rota em
 `tests/integration/school-wall-source-routes.test.ts` e `tests/db/school-wall-source.test.ts`.
+Proteção do menor (revisão de segurança de 07/12/2026): o sujeito com fala gravada
+(`studioProjectHasRecordedVoice`, a marca `capture: 'microphone'`) recusa com 409
+`SCHOOL_WALL_RECORDED_VOICE` e a frase de quem só vê, conferido no sujeito como chegou (antes do
+esquema estrito, que não tem `assets`). É defesa em profundidade: o Members não lê os bytes do
+envio, e quem confere a voz neles é o BFF (`member-shell/src/server/school-wall-files.ts`).
 
 ## A fonte do jogo do mural da escola (06/12/2026, lote C4)
 

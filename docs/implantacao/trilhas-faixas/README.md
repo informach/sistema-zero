@@ -32,6 +32,16 @@ fast-forward, sem push.
   (tablet e Escola) também usa o padrão pela idade, e a criança da Faísca pela idade numa turma
   Explorador, sem a escolha dos pais, não aparece nele. A aba Limites do Família recebe pronto se o
   Zappy está nas ferramentas (`zappyInTools`).
+- **A Jornada antiga também passa pela idade no Zappy e no Pensa (revisão de segurança, 07/12;
+  consequência da decisão "em casa, a IA segue a faixa da idade" e do guia: Faísca e Explorador não
+  conversam com IA).** As capacidades congeladas da Jornada (`learner_legacy_journey_capabilities`,
+  migration 0300) não passam mais por cima da trava da idade: `ai` e o que depende dele (`pensa`)
+  vindos do legado só valem se a política da faixa da IDADE os libera (`ageBlockedCapabilities`);
+  sem idade conhecida, não valem. O resto do legado continua (nada mais é retirado), e quem é
+  Realizador pela idade (o adulto, com a Jornada adulta) fica fora dessa régua. Vale nos dois
+  caminhos que usam o core (`ToolAccessService` e `learnerToolCapabilitiesOn`). Consequência: a
+  criança de 5 a 8 anos que ganhou o Zappy na Jornada antiga perde o Zappy e o Pensa até chegar à
+  faixa Construtor pela idade.
 - Quem ganhou o Pinta pela Jornada continua com o Pinta completo
   (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o Pinta liberado por faixa é o essencial.
 
@@ -460,6 +470,15 @@ fast-forward, sem push.
      `STUDIO_RECORDED_VOICE` / `SCHOOL_WALL_RECORDED_VOICE`; quem só vê lê "Este jogo não pode ser
      aberto aqui.". A chave `recordedVoices` dos pais liga o gravador no Kids (Estúdio livre, Pro,
      Arquipélago e aula). Detalhes no README da Cena Viva.
+     - Revisão de segurança (07/12): o runtime do mural da escola no members também recusa o sujeito
+       com fala marcada (`SCHOOL_WALL_RECORDED_VOICE`, a frase de quem só vê), como defesa em
+       profundidade. O sujeito do contrato não leva os materiais, então quem confere a voz nos
+       bytes do envio continua sendo o BFF (`member-shell/src/server/school-wall-files.ts`).
+     - **Risco residual aceito:** a marca `capture: 'microphone'` é declarada pelo cliente (o
+       gravador do Estúdio a põe no som). Quem editar o JSON do projeto à mão pode tirá-la, e o
+       servidor passa a tratar a fala como um som qualquer. A exportação do projeto leva a voz
+       para fora, mas é o arquivo local da família (não é público). Fica assim de propósito: o
+       servidor não analisa o áudio.
   3. A Faísca só no modo Blocos: a Ponte perde o `auto` das casas.
   - **C7b-a feito (07/12):** Faísca e Explorador (faixa efetiva) começam na Cena Viva quando ela
     está liberada pelos blocos dos cursos (`studioTierFromTools`: `initialExtensions` e `cenaViva`),
@@ -495,6 +514,15 @@ fast-forward, sem push.
   smoke e do Dockerfile do members. Saiu o código órfão (leitores antigos do ledger, `levels.ts`,
   repositório adulto, seed do currículo, `finalize-first-steps-rollout`, seed de QA 49). Detalhes no
   `packages/members/CLAUDE.md` (lote FC2).
+- Revisão de segurança (07/12): na onda só de apps (`verify`, staging e produção), além de único,
+  saudável e versionado, o commit do Members ativo precisa ser ancestral do SHA dos apps
+  (`gitIsAncestor`: `git merge-base --is-ancestor`, falha fechada fora do histórico). O deploy de
+  produção passou a fazer checkout com `fetch-depth: 0` (o de staging já fazia).
+- Revisão de segurança (07/12): o registro do perfil Kids de outra conta recusa com
+  `LearnerProfileConflictError` (409 `LEARNER_PROFILE_CONFLICT`, que o Auth trata encerrando a
+  admissão), não mais com um `Error` genérico (500, que o Auth repetia).
+- Revisão de segurança (07/12): `scripts/cursos/trilha-por-faixa.ts` exige `--ator <uuid>` (a pessoa
+  da equipe que roda), sem padrão; o ator fictício `…a007` é recusado.
 - Revisão do FC2: a barreira confere de novo, depois do Auth, que o Members ativo é o mesmo
   deployment da onda no mesmo SHA; a rota órfã do Auth `POST /auth/internal/kids-journey/profile-cohort`
   (o bootstrap era o único chamador) saiu com o serviço, o repositório e os testes dela.

@@ -103,7 +103,9 @@ function failureDetails(error, reason = 'operation-failed') {
  * `db:migrate` antes do deployment ficar SUCCESS), depois o Auth novo no ar e os antigos retirados,
  * e o Members conferido de novo (o mesmo deployment desta onda, no mesmo SHA), e só então os apps.
  * No modo `verify` (só apps), depois do preflight readonly, o Members ativo
- * precisa ser único, saudável e versionado (a mesma régua da leitura remota de antes).
+ * precisa ser único, saudável e versionado (a mesma régua da leitura remota de antes), e o commit
+ * dele precisa ser ancestral do SHA dos apps (`gitIsAncestor`, no repositório do CI com o histórico
+ * inteiro): apps novos nunca saem sobre um Members de outro ramo ou de um commit que o SHA não tem.
  */
 export async function runKidsJourneyRollout(input, ports) {
   const { sha, mode } = input
@@ -137,6 +139,28 @@ export async function runKidsJourneyRollout(input, ports) {
   ports.log({ stage: 'members-still-active', deployment: members })
   await bounded(() => ports.verifyActive(deadline, members))
   return { status: 'deployed' }
+}
+
+const commitPattern = /^[a-f0-9]{40}$/
+
+/**
+ * `true` só quando `ancestor` é ancestral de `descendant` (ou o mesmo commit) no repositório de onde
+ * o script roda (`git merge-base --is-ancestor`). Falha fechada: SHA torto é `false` sem chamar o
+ * git; o código 1 (não é ancestral) é `false`; qualquer outra falha (commit fora do histórico, como
+ * num checkout raso, ou git ausente) lança.
+ */
+export function gitIsAncestor(ancestor, descendant, exec = execFileSync) {
+  if (!commitPattern.test(ancestor ?? '') || !commitPattern.test(descendant ?? '')) return false
+  try {
+    exec('git', ['merge-base', '--is-ancestor', ancestor, descendant], {
+      stdio: 'ignore',
+      timeout: 10000,
+    })
+    return true
+  } catch (error) {
+    if (error && typeof error === 'object' && error.status === 1) return false
+    throw new Error('Ancestralidade do commit do Members não conferida (histórico Git ausente)')
+  }
 }
 
 /**
@@ -247,6 +271,9 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
     throw new Error('Contexto de staging divergente; produção exige target explícito')
   const exec = options.exec ?? execFileSync,
     doFetch = options.fetch ?? fetch
+  // A porta da ancestralidade (o `git` do checkout do CI); os testes trocam por uma resposta fixa.
+  const isAncestor =
+    options.isAncestor ?? ((ancestor, descendant) => gitIsAncestor(ancestor, descendant))
   const sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)))
   const now = options.now ?? (() => performance.now())
   const checkTime = (deadline) => {
@@ -686,6 +713,7 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
     /**
      * Readonly: o Members ativo é único, saudável e versionado (o upload sem commit não libera apps).
      * Com `expectedId` (fim da onda `deploy`), ele também precisa ser o deployment desta onda, no SHA.
+     * Sem ele (onda `verify`, só apps), o commit do Members precisa ser ancestral do SHA dos apps.
      */
     async verifyActive(deadline = Number.POSITIVE_INFINITY, expectedId = undefined) {
       let step = 'members-active-verify'
@@ -699,6 +727,13 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
         ) {
           step = 'members-active-changed'
           throw new Error('Members mudou durante a onda')
+        }
+        if (expectedId === undefined) {
+          step = 'members-commit-ancestry'
+          const commit = current.meta?.commitHash
+          if (!commitPattern.test(commit ?? '') || (await isAncestor(commit, sha)) !== true)
+            throw new Error('Commit do Members não é ancestral do SHA dos apps')
+          checkTime(deadline)
         }
         step = 'members-active-verified'
       } catch (error) {

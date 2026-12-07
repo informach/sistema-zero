@@ -3,7 +3,9 @@
  * trilha da área × faixa com os cursos na ordem (Admin › Faixas e trilhas), a partir do arquivo da
  * trilha no repositório. Passo a passo: docs/operations/cursos-passo-a-passo.md ("Trilha por faixa").
  *
- *   bun scripts/cursos/trilha-por-faixa.ts <passo> --trilha <arquivo> --ambiente staging
+ *   bun scripts/cursos/trilha-por-faixa.ts <passo> --trilha <arquivo> --ambiente staging --ator <uuid>
+ *
+ * `--ator` é obrigatório: o id da pessoa da equipe que roda (fica como autor das mudanças).
  *
  *   inspecionar  só leitura: os cursos do arquivo no ambiente (status e marcações), a trilha em uso
  *                da área e da faixa (itens) e o que os passos abaixo mudariam
@@ -22,6 +24,7 @@ import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { AMBIENTES, type Ambiente, noServico } from './lib/railway'
 import {
+  atorDaEquipe,
   avisoDaTrilhaPublicada,
   type CursoNoAmbiente,
   escolherTrilha,
@@ -33,7 +36,6 @@ import {
 } from './lib/trilha-por-faixa'
 
 const RAIZ = resolve(import.meta.dir, '../..')
-const ATOR_PADRAO = '00000000-0000-4000-8000-00000000a007'
 const PASSOS = ['inspecionar', 'marcar', 'trilha'] as const
 type Passo = (typeof PASSOS)[number]
 
@@ -43,7 +45,7 @@ const { values: op, positionals } = parseArgs({
     trilha: { type: 'string' },
     ambiente: { type: 'string' },
     'id-da-trilha': { type: 'string' },
-    ator: { type: 'string', default: ATOR_PADRAO },
+    ator: { type: 'string' },
     'confirmo-producao': { type: 'boolean', default: false },
     'trilha-publicada': { type: 'boolean', default: false },
   },
@@ -56,6 +58,7 @@ if (typeof ambiente !== 'string' || !Object.hasOwn(AMBIENTES, ambiente))
 if (ambiente === 'production' && !op['confirmo-producao'])
   throw new Error('Produção: confira em staging antes e passe --confirmo-producao')
 if (!op.trilha) throw new Error('--trilha docs/aulas-interativas/<app>/trilha.json')
+const ator = atorDaEquipe(op.ator)
 const trilha = lerTrilha(JSON.parse(readFileSync(resolve(RAIZ, op.trilha), 'utf8')))
 
 function membros<T>(pedido: Record<string, unknown>): Promise<T> {
@@ -64,7 +67,7 @@ function membros<T>(pedido: Record<string, unknown>): Promise<T> {
     ...pedido,
     ambienteId: AMBIENTES[ambiente],
     publico: trilha.publico,
-    ator: op.ator,
+    ator,
   })
 }
 

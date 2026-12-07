@@ -13,6 +13,7 @@ export async function run(p) {
   if (process.env.RAILWAY_SERVICE_NAME !== 'members') throw new Error('Serviço inesperado')
   if (!['kids', 'adult'].includes(p.publico)) throw new Error('Público inválido')
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+  if (!uuid.test(p.ator ?? '')) throw new Error('Ator inválido')
   const base = `http://[::1]:${process.env.PORT}/members/admin`
   const headers = {
     'content-type': 'application/json',
