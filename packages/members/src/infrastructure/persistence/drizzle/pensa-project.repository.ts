@@ -3,6 +3,7 @@ import * as P from '@sistemazero/core/pensa'
 import { and, count, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm'
 import { pensaOperationRetryable } from '../../../domain/pensa/operation-budget'
 import { pensaError } from '../../../domain/pensa/project.errors'
+import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import { lockPensaAccount, releasePensaReservation, releasePensaUsage } from './pensa-reservations'
 import {
@@ -332,6 +333,10 @@ export class DrizzlePensaProjectRepository {
         .from(accountDeletionFences)
         .where(eq(accountDeletionFences.accountId, actor.accountId))
       if (fence) pensaError('PROJECT_GONE', 'Esta conta não está disponível.')
+      // O Pensa adulto fecha com a remoção adulta concluída (002). A trava de uso da IA acima já é
+      // a mesma que a purga adulta toma, então basta conferir o namespace.
+      if (actor.audience === 'adult' && (await isAdultNamespaceClosed(tx, actor.accountId)))
+        pensaError('PROJECT_GONE', 'Esta conta não está disponível.')
       const hash = pensaRequestHash(actor, 'create', request)
       const [existing] = await tx
         .select()

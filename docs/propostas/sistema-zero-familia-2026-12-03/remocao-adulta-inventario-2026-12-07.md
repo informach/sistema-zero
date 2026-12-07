@@ -64,6 +64,15 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
 
 ## Escritores ainda sem cerca durante a purga (Reviews046, 002)
 
+**Cercados em 07/12/2026 (primeiro lote):** `lockLearningOwner` recusa o sujeito adulto declarado
+depois do recibo (`isAdultNamespaceClosed`), o que cobre `learning.repository`, quiz e entregas do
+Estúdio (os registros carregam `subjectKind`) e o prêmio da gamificação de curso adulto; a
+avaliação de curso do sujeito adulto passa por `fenceAdultAccountWrite` (trava da conta + namespace
+aberto); a criação de projeto do Pensa adulto confere o namespace depois da trava de uso da IA.
+Faltam: certificados, uso da IA e construtor do Estúdio, avatar/quarto/Morada (se o adulto
+tiver), Estúdio selado e Pinta, `teacher-thread.repository`, e no Hub a publicação sem autoridade,
+`showcase-delivery` e `studio-event`.
+
 Risco comum: a requisição espera a trava da purga e grava depois do recibo; a repetição devolve o
 recibo antigo e o dado que voltou não aparece.
 
