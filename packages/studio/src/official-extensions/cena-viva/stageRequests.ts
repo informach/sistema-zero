@@ -17,6 +17,8 @@ export type CenaStageRequest =
   | { acao: 'escolhido'; quem: string }
   | { acao: 'inicio'; cena: string }
   | { acao: 'trazer' }
+  /** O Rodar do palco: as edições seguintes voltam a rodar sozinhas. */
+  | { acao: 'rodar' }
 
 export interface CenaStageMessage {
   type: 'sz:cena-viva'
@@ -54,6 +56,8 @@ export function readCenaStageMessage(value: unknown): CenaStageMessage | null {
         : null
     case 'trazer':
       return { type: 'sz:cena-viva', projectId, request: { acao: 'trazer' } }
+    case 'rodar':
+      return { type: 'sz:cena-viva', projectId, request: { acao: 'rodar' } }
     default:
       return null
   }
@@ -62,8 +66,11 @@ export function readCenaStageMessage(value: unknown): CenaStageMessage | null {
 /** O pedido muda o palco arrumado (os dados do serializador); `trazer` não muda nada aqui. */
 export function applyCenaStageRequest(raw: unknown, request: CenaStageRequest): CenaStageData {
   const data = normalizeCenaStageData(raw)
+  // Só quem está em cena (o palco assentado lista todos) muda de casa ou vira o escolhido.
+  const onStage = (quem: string) => data.casas.some((m) => m.quem === quem)
   switch (request.acao) {
     case 'casa': {
+      if (!onStage(request.quem)) return data
       // Duas pessoas na mesma casa não: quem já estava lá fica, e o pedido é recusado.
       const occupied = data.casas.some(
         (m) => m.quem !== request.quem && m.coluna === request.coluna && m.linha === request.linha,
@@ -78,7 +85,7 @@ export function applyCenaStageRequest(raw: unknown, request: CenaStageRequest): 
       return { ...data, casas }
     }
     case 'escolhido':
-      return { ...data, escolhido: request.quem }
+      return onStage(request.quem) ? { ...data, escolhido: request.quem } : data
     case 'inicio':
       return { ...data, inicio: request.cena }
     default:

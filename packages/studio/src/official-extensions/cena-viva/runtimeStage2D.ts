@@ -90,11 +90,12 @@ export const cenaStage2DSource = `
     P.actors = {};
     P.order = [];
     (info.actors || []).forEach(function (a) {
-      P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, fromCol: a.col, fromRow: a.row, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1 };
+      P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, startCol: a.col, startRow: a.row, fromCol: a.col, fromRow: a.row, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1 };
       P.order.push(a.quem);
     });
     P.escolhido = isName(info.escolhido) && P.actors[info.escolhido] ? info.escolhido : (P.order[0] || '');
     P.parado = info.parado === true;
+    stopSounds();
     P.celebrate = 0;
     setStars(info.stars || 0);
     renderStrip();
@@ -108,8 +109,16 @@ export const cenaStage2DSource = `
     root.setAttribute('data-sz-cena-viva', '2d');
     var bar = el('div', 'display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px', root);
     var buttons = el('div', 'display:flex;gap:14px;align-items:center', bar);
-    bigButton(buttons, 'Rodar', '#0b7a3e', '#075a2d', FLAG_SVG, function () { P.parado = false; CV.restart(); });
-    bigButton(buttons, 'Parar', '#a3271f', '#7a1c16', STOP_SVG, function () { CV.stop(); P.parado = true; });
+    bigButton(buttons, 'Rodar', '#0b7a3e', '#075a2d', FLAG_SVG, function () {
+      P.parado = false;
+      report({ acao: 'rodar' });
+      CV.restart();
+    });
+    bigButton(buttons, 'Parar', '#a3271f', '#7a1c16', STOP_SVG, function () {
+      CV.stop();
+      toStart();
+      P.parado = true;
+    });
     var title = el('span', 'color:#cbd4e8;font-weight:800;font-size:15px', bar);
     title.textContent = 'Cena Viva · palco 2D';
     P.placar = el('div', 'display:flex;gap:8px', bar);
@@ -129,6 +138,23 @@ export const cenaStage2DSource = `
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
     P.stopLoop = G.gameLoop(draw, '__sz-cena-viva-palco');
+  }
+
+  /**
+   * Parado, o palco mostra o COMEÇO: cada um na casa onde começa, como a criança arruma (as casas
+   * que o projeto guarda), sem as caras e tamanhos do meio da partida.
+   */
+  function toStart() {
+    if (!P) return;
+    P.order.forEach(function (name) {
+      var a = P.actors[name];
+      a.col = a.fromCol = a.startCol;
+      a.row = a.fromRow = a.startRow;
+      a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1;
+    });
+    P.light = P.info ? P.info.light !== false : true;
+    P.celebrate = 0;
+    stopSounds();
   }
 
   function setStars(count) {
@@ -192,7 +218,9 @@ export const cenaStage2DSource = `
     var meta = META[name] && META[name].sprite;
     if (!meta || !img || !meta.frameW || !meta.frameH) return null;
     var cols = Math.max(1, Math.floor(img.naturalWidth / meta.frameW));
-    var index = frame === 2 ? 1 : 0;
+    var rows = Math.max(1, Math.floor(img.naturalHeight / meta.frameH));
+    // Uma folha de um quadro só não tem desenho 2: fica o desenho 1.
+    var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
     return { sx: (index % cols) * meta.frameW, sy: Math.floor(index / cols) * meta.frameH, sw: meta.frameW, sh: meta.frameH };
   }
 
@@ -311,7 +339,6 @@ export const cenaStage2DSource = `
     if (!a) return;
     if (!P.parado) { CV.tocar(a.quem); return; }
     P.drag = { quem: a.quem, x: pt.x, y: pt.y, id: e.pointerId };
-    P.escolhido = a.quem;
     try { P.canvas.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ }
   }
   function onPointerMove(e) {
@@ -328,9 +355,10 @@ export const cenaStage2DSource = `
     var row = Math.max(0, Math.min(3, Math.floor((drag.y - TOP) / CELL_H)));
     var taken = P.order.some(function (name) { var b = P.actors[name]; return b !== a && b.col === col && b.row === row; });
     if (!a || taken || (a.col === col && a.row === row)) return;
-    a.col = a.fromCol = col;
-    a.row = a.fromRow = row;
+    a.col = a.fromCol = a.startCol = col;
+    a.row = a.fromRow = a.startRow = row;
     a.dur = 0;
+    P.escolhido = a.quem;
     report({ acao: 'casa', quem: a.quem, coluna: col, linha: row });
     report({ acao: 'escolhido', quem: a.quem });
     renderStrip();
@@ -338,19 +366,36 @@ export const cenaStage2DSource = `
 
   // ---------------------------------------------------------------- som
   var recordings = {};
-  function recording(name) {
+  var soundTimers = [];
+  /** A fala gravada já com a duração lida (o motor espera a fala acabar antes do próximo bloco). */
+  function recordingEntry(name) {
     var url = Object.prototype.hasOwnProperty.call(SOUNDS, name) ? SOUNDS[name] : null;
-    if (!url) return 0;
+    if (!url) return null;
     var entry = recordings[name];
     if (!entry) {
       entry = recordings[name] = { audio: new Audio(url), ms: 0 };
+      entry.audio.preload = 'metadata';
       entry.audio.addEventListener('loadedmetadata', function () {
         if (isFinite(entry.audio.duration)) entry.ms = Math.round(entry.audio.duration * 1000);
       });
     }
+    return entry;
+  }
+  function recording(name) {
+    var entry = recordingEntry(name);
+    if (!entry) return 0;
     try { entry.audio.currentTime = 0; entry.audio.play(); } catch (e) { /* sem áudio */ }
     return entry.ms || 1500;
   }
+  function stopSounds() {
+    Object.keys(recordings).forEach(function (name) {
+      try { recordings[name].audio.pause(); recordings[name].audio.currentTime = 0; } catch (e) { /* sem áudio */ }
+    });
+    soundTimers.forEach(function (t) { clearTimeout(t); });
+    soundTimers = [];
+  }
+  // As durações das falas do projeto, lidas antes do primeiro "falar".
+  Object.keys(SOUNDS).forEach(function (name) { if (/^fala-[0-9]{1,3}$/.test(name)) recordingEntry(name); });
   var NOTE_KEY = { 'do': 'C', 'mi': 'E', 'sol': 'G' };
 
   // ---------------------------------------------------------------- o palco para o motor
@@ -378,7 +423,7 @@ export const cenaStage2DSource = `
     sound: function (name, kind) {
       if (kind === 'palma') G.playFx('punch');
       else if (kind === 'sino') G.playFx('gem');
-      else if (kind === 'bicho') { G.playSound(700, 140); setTimeout(function () { G.playSound(520, 220); }, 150); }
+      else if (kind === 'bicho') { G.playSound(700, 140); soundTimers.push(setTimeout(function () { G.playSound(520, 220); }, 150)); }
       return 0;
     },
     note: function (name, note) { G.playNote(NOTE_KEY[note] || 'C', 380); return 0; },
@@ -393,10 +438,17 @@ export const cenaStage2DSource = `
       G.playFx('win');
       return 0;
     },
-    stop: function () { return 0; },
-    pause: function () { if (P && !P.pausedAt) P.pausedAt = clock(); return 0; },
+    stop: function () { stopSounds(); return 0; },
+    pause: function () {
+      if (P && !P.pausedAt) P.pausedAt = clock();
+      // A pausa de quem hospeda congela também o laço de quadros e o som do Jogo 2D.
+      if (typeof G.pauseGame === 'function') G.pauseGame();
+      Object.keys(recordings).forEach(function (name) { try { recordings[name].audio.pause(); } catch (e) { /* sem áudio */ } });
+      return 0;
+    },
     resume: function () {
       if (!P || !P.pausedAt) return 0;
+      if (typeof G.resumeGame === 'function') G.resumeGame();
       var delta = clock() - P.pausedAt;
       P.pausedAt = 0;
       P.order.forEach(function (name) { var a = P.actors[name]; a.t0 += delta; a.jump0 += delta; });

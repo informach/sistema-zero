@@ -442,6 +442,9 @@ export function PreviewIframe(): JSX.Element {
   // Cena Viva: o documento que nasce de arrumar o palco (a casa de um personagem, a cena do começo)
   // abre PARADO, para a criança seguir arrumando; só o Rodar roda (`cenaVivaStageHint`).
   const cenaHoldRef = useRef(false)
+  // Lido pelo ouvinte de mensagens (que não refaz a cada render): o projeto usa a Cena Viva?
+  const cenaInstalledRef = useRef(false)
+  cenaInstalledRef.current = installedExtensions.some((extension) => extension.id === 'cena-viva')
 
   const handleTogglePreviewRunning = () => {
     if (execution.editingAccess === 'observer') return
@@ -1469,15 +1472,24 @@ export function PreviewIframe(): JSX.Element {
       }
       const stage = readCenaStageMessage(ev.data)
       if (stage) {
-        // A mesma cerca do armazenamento: o documento ANTIGO não mexe no palco do projeto NOVO.
-        if (stage.projectId !== projectIdRef.current) return
+        // A mesma cerca do armazenamento: o documento ANTIGO não mexe no palco do projeto NOVO. E só
+        // um projeto da Cena Viva arruma palco (o código de outro projeto não cria dados de palco).
+        const projectId = projectIdRef.current
+        if (!projectId || stage.projectId !== projectId || !cenaInstalledRef.current) return
+        if (stage.request.acao === 'rodar') {
+          // O Rodar do palco: daqui em diante as edições voltam a rodar sozinhas.
+          cenaHoldRef.current = false
+          return
+        }
         if (stage.request.acao === 'trazer') {
           ui.setState({ showAssets: true, assetsTab: 'images', pintaImportPending: true })
           return
         }
-        if (stage.request.acao !== 'escolhido') cenaHoldRef.current = true
-        const previous = ui.getState().cenaStageRequest
-        ui.setState({ cenaStageRequest: { seq: (previous?.seq ?? 0) + 1, request: stage.request } })
+        // Arrumar o palco (a casa, o escolhido, a cena do começo) não roda o programa.
+        cenaHoldRef.current = true
+        ui.setState((state) => ({
+          cenaStageRequests: [...state.cenaStageRequests, { projectId, request: stage.request }],
+        }))
         return
       }
       if (!isPreviewMessage(ev.data)) return

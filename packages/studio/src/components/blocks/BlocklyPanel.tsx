@@ -961,11 +961,19 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
 
   // Cena Viva: o palco pede o que é do projeto (a casa de um personagem, o escolhido, a cena do
   // começo). A prévia já conferiu o pedido; aqui ele vira dado do palco no workspace.
-  const cenaStageRequest = useUIStore((s) => s.cenaStageRequest)
+  // A fila é CONSUMIDA: só os pedidos do projeto aberto, só com os blocos dele carregados (nunca
+  // durante uma carga ou com a hidratação pendente), e a fila esvazia. Um pedido de outro projeto
+  // é descartado, nunca aplicado aqui.
+  const cenaStageRequests = useUIStore((s) => s.cenaStageRequests)
   useEffect(() => {
-    if (workspace && cenaStageRequest)
-      applyCenaStageRequestToWorkspace(workspace, cenaStageRequest.request)
-  }, [workspace, cenaStageRequest])
+    if (!workspace || cenaStageRequests.length === 0) return
+    if (isApplyingStateRef.current || loadPendingRef.current) return
+    if (blocksState == null && blocksHydration === 'pending') return
+    const projectId = projectStoreApi.getState().project?.id
+    uiStoreApi.setState({ cenaStageRequests: [] })
+    for (const entry of cenaStageRequests)
+      if (entry.projectId === projectId) applyCenaStageRequestToWorkspace(workspace, entry.request)
+  }, [workspace, cenaStageRequests, blocksState, blocksHydration, projectStoreApi, uiStoreApi])
 
   // Pilhas executáveis fora das Áreas do projeto são preservadas como rascunho,
   // mas precisam ficar inequivocamente diferentes do código que entra no preview.

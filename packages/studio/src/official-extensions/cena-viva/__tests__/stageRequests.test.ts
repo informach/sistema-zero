@@ -1,7 +1,10 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 import * as Blockly from 'blockly/core'
 import { registerExtensionBlocks } from '../../../blockly/blocks'
-import { extensionWorkspaceData } from '../../../blockly/extensionWorkspaceData'
+import {
+  extensionWorkspaceData,
+  setExtensionWorkspaceData,
+} from '../../../blockly/extensionWorkspaceData'
 import { ensureBlocklyInitialized } from '../../../blockly/setup'
 import { buildInputBridgeRuntime } from '../../../preview/inputBridge'
 import { CENA_STAGE_DATA_KEY } from '../areas'
@@ -17,76 +20,88 @@ beforeAll(() => {
 describe('a mensagem do palco', () => {
   test('só pedidos exatos passam (o código da criança pode mandar qualquer coisa)', () => {
     const ok = (value: unknown) => readCenaStageMessage(value)?.request ?? null
-    expect(
-      ok({
-        type: 'sz:cena-viva',
-        projectId: 'p',
-        acao: 'casa',
-        quem: 'pronta:gato',
-        coluna: 5,
-        linha: 3,
-      }),
-    ).toEqual({ acao: 'casa', quem: 'pronta:gato', coluna: 5, linha: 3 })
-    expect(
-      ok({ type: 'sz:cena-viva', acao: 'casa', quem: 'pronta:gato', coluna: 6, linha: 0 }),
-    ).toBeNull()
-    expect(
-      ok({ type: 'sz:cena-viva', acao: 'casa', quem: 'pronta:gato', coluna: 1.5, linha: 0 }),
-    ).toBeNull()
-    expect(ok({ type: 'sz:cena-viva', acao: 'casa', quem: '<b>', coluna: 1, linha: 0 })).toBeNull()
+    const casa = (coluna: unknown, quem: unknown = 'pronta:gato') =>
+      ok({ type: 'sz:cena-viva', projectId: 'p', acao: 'casa', quem, coluna, linha: 0 })
+    expect(casa(5)).toEqual({ acao: 'casa', quem: 'pronta:gato', coluna: 5, linha: 0 })
+    expect(casa(6)).toBeNull()
+    expect(casa(1.5)).toBeNull()
+    expect(casa(1, '<b>')).toBeNull()
     expect(ok({ type: 'sz:cena-viva', acao: 'inicio', cena: 'pronta:noite' })).toEqual({
       acao: 'inicio',
       cena: 'pronta:noite',
     })
+    expect(ok({ type: 'sz:cena-viva', acao: 'rodar' })).toEqual({ acao: 'rodar' })
     expect(ok({ type: 'sz:cena-viva', acao: 'apagar-tudo' })).toBeNull()
     expect(ok({ type: 'outra', acao: 'trazer' })).toBeNull()
-    expect(
-      readCenaStageMessage({ type: 'sz:cena-viva', acao: 'trazer', projectId: 7 })?.projectId,
-    ).toBeNull()
+    const noProject = readCenaStageMessage({ type: 'sz:cena-viva', acao: 'trazer', projectId: 7 })
+    expect(noProject?.projectId).toBeNull()
   })
 })
 
 describe('o pedido muda o palco arrumado', () => {
+  const stage = {
+    palco: '2d',
+    inicio: 'pronta:praia',
+    casas: [
+      { quem: 'pronta:gato', coluna: 1, linha: 2 },
+      { quem: 'pronta:peixe', coluna: 4, linha: 1, auto: true },
+    ],
+  }
+
   test('a casa nova vale; casa ocupada por outro é recusada', () => {
-    const start = {
-      palco: '2d',
-      inicio: 'pronta:praia',
-      casas: [{ quem: 'pronta:gato', coluna: 1, linha: 2 }],
-    }
-    const moved = applyCenaStageRequest(start, {
+    const moved = applyCenaStageRequest(stage, {
       acao: 'casa',
       quem: 'pronta:gato',
       coluna: 3,
       linha: 0,
     })
-    expect(moved.casas).toEqual([{ quem: 'pronta:gato', coluna: 3, linha: 0 }])
-    const added = applyCenaStageRequest(moved, {
-      acao: 'casa',
-      quem: 'pronta:peixe',
-      coluna: 4,
-      linha: 1,
-    })
-    expect(added.casas.map((m) => m.quem)).toEqual(['pronta:gato', 'pronta:peixe'])
-    const refused = applyCenaStageRequest(added, {
+    expect(moved.casas[0]).toEqual({ quem: 'pronta:gato', coluna: 3, linha: 0 })
+    const refused = applyCenaStageRequest(moved, {
       acao: 'casa',
       quem: 'pronta:peixe',
       coluna: 3,
       linha: 0,
     })
-    expect(refused).toEqual(added)
+    expect(refused).toEqual(moved)
+  })
+
+  test('arrastar quem entrou sozinho grava a casa como escolha da criança', () => {
+    const placed = applyCenaStageRequest(stage, {
+      acao: 'casa',
+      quem: 'pronta:peixe',
+      coluna: 2,
+      linha: 2,
+    })
+    expect(placed.casas[1]).toEqual({ quem: 'pronta:peixe', coluna: 2, linha: 2 })
+  })
+
+  test('quem não está em cena não muda de casa nem vira o escolhido', () => {
+    expect(
+      applyCenaStageRequest(stage, { acao: 'casa', quem: 'pronta:lampada', coluna: 5, linha: 3 }),
+    ).toEqual(applyCenaStageRequest(stage, { acao: 'trazer' }))
+    expect(
+      applyCenaStageRequest(stage, { acao: 'escolhido', quem: 'pronta:lampada' }).escolhido,
+    ).toBeUndefined()
   })
 
   test('o escolhido e a cena do começo', () => {
-    const chosen = applyCenaStageRequest(undefined, { acao: 'escolhido', quem: 'pronta:peixe' })
+    const chosen = applyCenaStageRequest(stage, { acao: 'escolhido', quem: 'pronta:peixe' })
     expect(chosen.escolhido).toBe('pronta:peixe')
     expect(applyCenaStageRequest(chosen, { acao: 'inicio', cena: 'pronta:noite' }).inicio).toBe(
       'pronta:noite',
     )
   })
 
-  test('no workspace, o pedido grava pelo serializador da extensão', () => {
+  test('no workspace: sem palco nada é criado; com palco, grava pelo serializador', () => {
     const workspace = new Blockly.Workspace()
     try {
+      applyCenaStageRequestToWorkspace(workspace, { acao: 'escolhido', quem: 'pronta:gato' })
+      expect(extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)).toBeUndefined()
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, {
+        palco: '2d',
+        inicio: 'pronta:praia',
+        casas: [{ quem: 'pronta:gato', coluna: 1, linha: 2, auto: true }],
+      })
       applyCenaStageRequestToWorkspace(workspace, {
         acao: 'casa',
         quem: 'pronta:gato',
@@ -117,10 +132,14 @@ describe('o pedido muda o palco arrumado', () => {
 
 describe('o aviso da prévia (__szCenaVivaReport)', () => {
   function bridge(origin?: string) {
-    const sent: unknown[] = []
+    const all: unknown[] = []
+    const listeners: Record<string, ((event: unknown) => void)[]> = {}
     const win = {
-      addEventListener() {},
-      parent: { postMessage: (message: unknown) => sent.push(message) },
+      addEventListener(name: string, fn: (event: unknown) => void) {
+        listeners[name] ??= []
+        listeners[name].push(fn)
+      },
+      parent: { postMessage: (message: unknown) => all.push(message) },
       document: { querySelector: () => null, querySelectorAll: () => [] },
       navigator: { getGamepads: () => [] },
     } as unknown as Record<string, unknown>
@@ -128,14 +147,30 @@ describe('o aviso da prévia (__szCenaVivaReport)', () => {
       win,
       win.document,
     )
-    return { report: win.__szCenaVivaReport as (info: unknown) => void, sent }
+    const touch = (isTrusted: boolean) => {
+      for (const fn of listeners.pointerdown ?? []) fn({ isTrusted })
+    }
+    // Só as mensagens da Cena Viva (o toque real também avisa a interação do jogo, como sempre).
+    return {
+      report: win.__szCenaVivaReport as (info: unknown) => void,
+      touch,
+      get sent() {
+        return all.filter((m) => (m as { type?: string }).type === 'sz:cena-viva')
+      },
+    }
   }
 
-  test('manda só o que é válido, carimbado com o projeto, e só com quem hospeda', () => {
+  test('só depois de um toque REAL, só o que é válido, carimbado com o projeto', () => {
     const host = bridge('https://kids.test')
+    // O código do projeto não forja isTrusted: sem um toque real da criança, nada passa.
+    host.report({ acao: 'trazer' })
+    host.touch(false)
+    host.report({ acao: 'trazer' })
+    expect(host.sent).toEqual([])
+    host.touch(true)
     host.report({ acao: 'casa', quem: 'pronta:gato', coluna: 2, linha: 3, extra: 'x' })
     host.report({ acao: 'casa', quem: 'pronta:gato', coluna: 7, linha: 0 })
-    host.report({ acao: 'trazer' })
+    host.report({ acao: 'rodar' })
     host.report({ acao: 'apagar' })
     expect(host.sent).toEqual([
       {
@@ -146,9 +181,13 @@ describe('o aviso da prévia (__szCenaVivaReport)', () => {
         coluna: 2,
         linha: 3,
       },
-      { type: 'sz:cena-viva', projectId: 'projeto-1', acao: 'trazer' },
+      { type: 'sz:cena-viva', projectId: 'projeto-1', acao: 'rodar' },
     ])
+  })
+
+  test('sem quem hospede (player, site exportado), o aviso não manda nada', () => {
     const alone = bridge()
+    alone.touch(true)
     alone.report({ acao: 'trazer' })
     expect(alone.sent).toEqual([])
   })

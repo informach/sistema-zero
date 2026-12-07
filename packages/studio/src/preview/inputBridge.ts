@@ -141,6 +141,13 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
   var _szReportOrigin = ${JSON.stringify(parentOrigin ?? null)};
   var _szReportProject = ${JSON.stringify(projectId ?? null)};
   var _szInteractionReported = false;
+  // A última entrada REAL (toque, clique ou tecla da criança): o código do projeto não forja
+  // isTrusted. Os pedidos do palco da Cena Viva só valem logo depois de uma.
+  var _szLastTrustedInput = 0;
+  function noteTrustedInput(e) { if (e.isTrusted === true) _szLastTrustedInput = Date.now(); }
+  window.addEventListener('pointerdown', noteTrustedInput, { capture: true, passive: true });
+  window.addEventListener('pointerup', noteTrustedInput, { capture: true, passive: true });
+  window.addEventListener('keydown', noteTrustedInput, { capture: true, passive: true });
   function reportInteraction(e) {
     if (!_szReportOrigin || _szInteractionReported || e.isTrusted !== true) return;
     _szInteractionReported = true;
@@ -175,7 +182,7 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
   // cena e números de casa atravessam; o Estúdio confere de novo e aplica.
   var _szCenaName = /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/;
   window.__szCenaVivaReport = function (info) {
-    if (!_szReportOrigin || !info) return;
+    if (!_szReportOrigin || !info || Date.now() - _szLastTrustedInput > 1500) return;
     var acao = info.acao, out = { type: 'sz:cena-viva', projectId: _szReportProject, acao: acao };
     if (acao === 'casa') {
       if (!_szCenaName.test(String(info.quem)) || [0, 1, 2, 3, 4, 5].indexOf(info.coluna) < 0 || [0, 1, 2, 3].indexOf(info.linha) < 0) return;
@@ -186,7 +193,7 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
     } else if (acao === 'inicio') {
       if (!_szCenaName.test(String(info.cena))) return;
       out.cena = info.cena;
-    } else if (acao !== 'trazer') return;
+    } else if (acao !== 'trazer' && acao !== 'rodar') return;
     window.parent.postMessage(out, _szReportOrigin);
   };
   var _szGameReadyReported = false;

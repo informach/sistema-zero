@@ -86,11 +86,12 @@ interface UIStore {
    */
   investigating: boolean
   /**
-   * Pedido do palco da Cena Viva ao editor de blocos (a casa de um personagem, o escolhido, a cena
-   * do começo; `official-extensions/cena-viva/stageRequests.ts`), já conferido pela prévia. `seq`
-   * muda a cada pedido. Escrito com `setState` pela prévia, como as chaves acima.
+   * Pedidos do palco da Cena Viva ao editor de blocos (a casa de um personagem, o escolhido, a cena
+   * do começo; `official-extensions/cena-viva/stageRequests.ts`), já conferidos pela prévia, em
+   * fila e com o projeto de cada um. O editor CONSOME a fila: aplica só os do projeto aberto, com
+   * os blocos carregados, e a esvazia. Escrito com `setState` pela prévia, como as chaves acima.
    */
-  cenaStageRequest: { seq: number; request: unknown } | null
+  cenaStageRequests: readonly { projectId: string; request: unknown }[]
   /**
    * "Trazer do Pinta" pedido de fora da janela (o + do palco da Cena Viva): a janela dos
    * materiais abre nas imagens e, ao montar, abre o diálogo do Pinta e limpa o pedido.
@@ -142,7 +143,7 @@ export function createUIStore(): StoreApi<UIStore> {
     setClassicDock: (classicDock) => set({ classicDock }),
     measuring: false,
     investigating: false,
-    cenaStageRequest: null,
+    cenaStageRequests: [],
     pintaImportPending: false,
     speechRecorder: null,
     consoleVisibilityOverride: null,

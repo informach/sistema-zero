@@ -17,8 +17,10 @@ export function applyCenaStageRequestToWorkspace(
 ): void {
   if (workspace.options.readOnly || !request || typeof request !== 'object') return
   const message = readCenaStageMessage({ ...request, type: 'sz:cena-viva' })
-  if (!message || message.request.acao === 'trazer') return
+  if (!message || message.request.acao === 'trazer' || message.request.acao === 'rodar') return
+  // Sem palco no projeto (nenhum "Quando" ainda), não há quem arrumar: o pedido não cria dados.
   const before = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)
+  if (before === undefined) return
   const after = applyCenaStageRequest(before, message.request)
   if (JSON.stringify(after) === JSON.stringify(before)) return
   setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, after)
