@@ -14,7 +14,10 @@ import {
   gamificationProfiles,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
-import { trackCompletionReconcile } from '../../src/infrastructure/persistence/drizzle/track-rewards.reader'
+import {
+  recentTrackRewards,
+  trackCompletionReconcile,
+} from '../../src/infrastructure/persistence/drizzle/track-rewards.reader'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -252,6 +255,35 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     // A trilha do Construtor (à frente) não fica completa nem com os dois itens feitos.
     await award(kid, finish(c.comum))
     expect((await ledger(kid.userId)).map((row) => row.sourceType)).toEqual(['challenge_bonus'])
+  })
+
+  test('os prêmios recentes para a tela celebrar: o XP e as moedas que entraram de cada um', async () => {
+    const kid = await explorer()
+    await award(kid, finish(c.desafio))
+    await award(kid, finish(c.revisao))
+    const since = new Date(NOW.getTime() - 86_400_000)
+    const rewards = await recentTrackRewards(connection.db, kid.userId, 'kids', since)
+    // As moedas são as do livro de moedas (o teto diário pode cortar as de rotina: vale o que entrou).
+    const coins = new Map(
+      (
+        await connection.db
+          .select({ sourceId: coinEvents.sourceId, amount: coinEvents.amount })
+          .from(coinEvents)
+          .where(eq(coinEvents.userId, kid.userId))
+      ).map((row) => [row.sourceId, row.amount]),
+    )
+    expect(
+      rewards.map(({ at: _at, ...reward }) => reward).sort((x, y) => x.kind.localeCompare(y.kind)),
+    ).toEqual([
+      { kind: 'challenge', id: c.desafio.id, xp: 35, coins: coins.get(c.desafio.id) ?? 0 },
+      { kind: 'track_complete', id: t.faisca, xp: 100, coins: coins.get(t.faisca) ?? 0 },
+    ])
+    expect(coins.get(c.desafio.id)).toBe(17)
+    expect((coins.get(t.faisca) ?? 0) > 0).toBe(true)
+    // Fora da janela, nada; a outra vitrine, nada.
+    const later = new Date(NOW.getTime() + 1)
+    expect(await recentTrackRewards(connection.db, kid.userId, 'kids', later)).toEqual([])
+    expect(await recentTrackRewards(connection.db, kid.userId, 'adult', since)).toEqual([])
   })
 
   test('quem já é da faixa do desafio não ganha o dobro', async () => {

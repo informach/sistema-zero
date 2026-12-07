@@ -380,6 +380,8 @@ export interface TrackRewardView {
   readonly kind: 'track_complete' | 'challenge'
   readonly id: string
   readonly xp: number
+  /** As moedas que entraram junto (o teto diário pode ter cortado as do desafio: 0 é real). */
+  readonly coins: number
   readonly at: string
 }
 

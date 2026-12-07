@@ -1,6 +1,6 @@
-import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
+import { ADULT_AGE_BAND, type AgeBand, type TrackRewardView } from '@sistemazero/core/age-bands'
 import { learnerTrackSections } from '@sistemazero/core/band-tracks'
-import { eq, sql } from 'drizzle-orm'
+import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm'
 import { courseServesSession } from '../../../domain/course/course-distribution'
 import {
   completedTrackEvents,
@@ -15,6 +15,7 @@ import type { AwardXpEventInput } from '../../../domain/ports/gamification-repos
 import type { Database } from './db'
 import { learnerBandSnapshots } from './learner-band.schema'
 import { DrizzleLearnerTrackReader } from './learner-track.reader'
+import { coinEvents, xpEvents } from './schema'
 
 /** A transação do award ou a conexão da leitura das missões (a transação serve onde a conexão serve). */
 type Tx = Database
@@ -253,4 +254,51 @@ async function yieldOf(
       (select coalesce(sum(x.amount), 0) from members.xp_events x where ${owner} and ${sources}) as xp,
       (select coalesce(sum(x.amount), 0) from members.coin_events x where ${owner} and ${sources}) as coins`)
   return { xp: Number(row?.xp ?? 0), coins: Number(row?.coins ?? 0) }
+}
+
+/** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias (o ledger), do mais novo. */
+export async function recentTrackRewards(
+  tx: Tx,
+  userId: string,
+  audience: 'kids' | 'adult',
+  since: Date,
+): Promise<TrackRewardView[]> {
+  // As moedas do mesmo prêmio (o ledger de moedas guarda o id como texto e o tipo no enum dele; o
+  // índice único da fonte garante no máximo uma linha). Sem linha (o teto diário), 0.
+  const rows = await tx
+    .select({
+      sourceType: xpEvents.sourceType,
+      sourceId: xpEvents.sourceId,
+      amount: xpEvents.amount,
+      coins: sql<number>`coalesce(${coinEvents.amount}, 0)`.mapWith(Number),
+      createdAt: xpEvents.createdAt,
+    })
+    .from(xpEvents)
+    .leftJoin(
+      coinEvents,
+      and(
+        eq(coinEvents.userId, xpEvents.userId),
+        eq(coinEvents.audience, xpEvents.audience),
+        sql`${coinEvents.sourceType}::text = ${xpEvents.sourceType}::text`,
+        sql`${coinEvents.sourceId} = ${xpEvents.sourceId}::text`,
+      ),
+    )
+    .where(
+      and(
+        eq(xpEvents.userId, userId),
+        eq(xpEvents.audience, audience),
+        inArray(xpEvents.sourceType, ['track_complete', 'challenge_bonus']),
+        gte(xpEvents.createdAt, since),
+      ),
+    )
+    .orderBy(desc(xpEvents.createdAt))
+    .limit(20)
+  return rows.map((row) => ({
+    kind:
+      row.sourceType === 'track_complete' ? ('track_complete' as const) : ('challenge' as const),
+    id: row.sourceId,
+    xp: row.amount,
+    coins: row.coins,
+    at: row.createdAt.toISOString(),
+  }))
 }
