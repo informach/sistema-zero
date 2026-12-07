@@ -1,0 +1,394 @@
+/**
+ * O motor da LINGUAGEM da Cena Viva (`window.SZCenaViva`): grava o programa de cada chapéu, roda
+ * um passo de cada vez (andar leva tempo, a nota toca e só então vem a próxima), dispara os
+ * "Quando" e cuida das estrelas, da luz, das cenas e do fim. O DESENHO fica com o palco, uma
+ * interface pequena (`STAGE_METHODS`) que o palco 2D (C3) e o palco 3D (C6) implementam; sem
+ * palco, o motor roda igual e só não desenha (é o que a conferência e os testes usam).
+ *
+ * Regras deste texto (as mesmas dos outros motores): JS ES5, SEM crase nem interpolação; nada de
+ * DOM no topo; nunca quebrar o jogo da criança (erro vira aviso no console).
+ */
+export const cenaEngineSource = `
+(function () {
+  if (window.SZCenaViva) return;
+  var COLS = 6, ROWS = 4;
+  var STEP_MS = 360, JUMP_MS = 520, NOTE_MS = 420, SOUND_MS = 360, TICK_MS = 16;
+  var WAIT_MS = { '1': 500, '2': 1000, '3': 2000 };
+  var DIR = { direita: [1, 0], esquerda: [-1, 0], cima: [0, -1], baixo: [0, 1] };
+  var EVENTS = ['comecar', 'tocar', 'encostar', 'juntar', 'acender', 'cena'];
+  var METHODS = ['andar', 'pular', 'irAte', 'voltar', 'cara', 'mostrar', 'tamanho', 'desenho', 'luz',
+    'falar', 'som', 'nota', 'esperar', 'estrela', 'mudarCena', 'fim'];
+  var STAGE_METHODS = ['mount', 'render', 'move', 'jump', 'face', 'visible', 'size', 'frame', 'light',
+    'scene', 'stars', 'sound', 'note', 'recording', 'celebrate', 'stop', 'dispose'];
+  var MAX_STARS = 3;
+  var MIN_SIZE = 0.5, MAX_SIZE = 2, SIZE_STEP = 1.25;
+
+  function warn(message, error) {
+    try { console.warn('[Cena Viva] ' + message + (error ? ': ' + (error && error.message ? error.message : error) : '')); } catch (e) { /* sem console */ }
+  }
+  function isName(value) { return typeof value === 'string' && /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/.test(value); }
+
+  var NULL_STAGE = {};
+  STAGE_METHODS.forEach(function (name) { NULL_STAGE[name] = function () { return 0; }; });
+
+  function fresh(stage) {
+    return {
+      stage: stage || NULL_STAGE, project: null, def: null, scripts: [], actors: {}, order: [],
+      light: true, stars: 0, scene: '', ended: false, paused: false, disposed: false, started: false,
+      threads: [], timers: [], resumeQueue: [], touching: {}, generation: 0
+    };
+  }
+  var S = fresh(null);
+
+  function call(name) {
+    var fn = S.stage && S.stage[name];
+    if (typeof fn !== 'function') return 0;
+    try { return fn.apply(S.stage, Array.prototype.slice.call(arguments, 1)) || 0; }
+    catch (e) { warn('o palco falhou em ' + name, e); return 0; }
+  }
+
+  // ---------------------------------------------------------------- tempo
+  function later(fn, ms) {
+    var generation = S.generation;
+    var handle = setTimeout(function () {
+      S.timers = S.timers.filter(function (t) { return t !== handle; });
+      if (generation !== S.generation || S.disposed) return;
+      if (S.paused) { S.resumeQueue.push(fn); return; }
+      fn();
+    }, Math.max(0, ms));
+    S.timers.push(handle);
+  }
+  function clearTimers() {
+    S.timers.forEach(function (t) { clearTimeout(t); });
+    S.timers = [];
+    S.resumeQueue = [];
+  }
+
+  // ---------------------------------------------------------------- gravação dos programas
+  var REC = null;
+  function record(fn, self) {
+    var steps = [], previous = REC;
+    REC = steps;
+    try { fn(self); } catch (e) { warn('um programa não pôde ser lido', e); }
+    finally { REC = previous; }
+    return steps;
+  }
+  var SELF = {};
+  METHODS.forEach(function (name) {
+    SELF[name] = function () {
+      if (!REC) return;
+      var args = Array.prototype.slice.call(arguments);
+      if (name === 'andar') {
+        // Cada casa é um passo: entre uma casa e outra o personagem pode encostar em alguém.
+        var count = Math.max(1, Math.min(4, Number(args[1]) || 1));
+        for (var i = 0; i < count; i++) REC.push({ m: 'passo', a: [args[0]] });
+        return;
+      }
+      REC.push({ m: name, a: args });
+    };
+  });
+  SELF.repetir = function (times, fn) {
+    if (!REC || typeof fn !== 'function') return;
+    REC.push({ m: 'repetir', n: times === 'sempre' ? 'sempre' : Math.max(1, Math.min(4, Number(times) || 1)), steps: record(fn, SELF) });
+  };
+
+  // ---------------------------------------------------------------- personagens
+  function actor(name) { return S.actors[name] || null; }
+  function cellKey(a) { return a.col + ',' + a.row; }
+  function inside(col, row) { return col >= 0 && col < COLS && row >= 0 && row < ROWS; }
+
+  function placeCast(list) {
+    S.actors = {};
+    S.order = [];
+    (Array.isArray(list) ? list : []).forEach(function (member) {
+      if (!member || !isName(member.quem) || S.actors[member.quem]) return;
+      var col = Number(member.coluna), row = Number(member.linha);
+      if (!inside(col, row)) return;
+      S.actors[member.quem] = {
+        quem: member.quem, col: col, row: row, startCol: col, startRow: row,
+        visible: true, size: 1, face: '', frame: 1
+      };
+      S.order.push(member.quem);
+    });
+  }
+
+  // ---------------------------------------------------------------- encostar
+  function pairKey(a, b) { return a < b ? a + '|' + b : b + '|' + a; }
+  function checkContacts(moved) {
+    var a = actor(moved);
+    if (!a) return;
+    S.order.forEach(function (other) {
+      if (other === moved) return;
+      var b = actor(other), key = pairKey(moved, other);
+      var now = !!b && a.visible && b.visible && a.col === b.col && a.row === b.row;
+      var before = !!S.touching[key];
+      if (now) S.touching[key] = true; else delete S.touching[key];
+      if (now && !before) {
+        fire('encostar', function (script) {
+          return (script.quem === moved && script.com[0] === other) || (script.quem === other && script.com[0] === moved);
+        });
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- execução
+  function stopThread(thread) { thread.alive = false; }
+  function stopAll() {
+    S.threads.forEach(stopThread);
+    S.threads = [];
+  }
+
+  function startScript(script) {
+    S.threads.forEach(function (t) { if (t.script === script) stopThread(t); });
+    S.threads = S.threads.filter(function (t) { return t.alive; });
+    if (!actor(script.quem)) return;
+    var thread = { script: script, alive: true, frames: [{ steps: script.steps, i: 0, left: 1 }], path: [] };
+    S.threads.push(thread);
+    later(function () { advance(thread); }, 0);
+  }
+
+  function fire(event, match) {
+    if (S.ended || S.disposed) return;
+    S.scripts.forEach(function (script) {
+      if (script.quando === event && (!match || match(script))) startScript(script);
+    });
+  }
+
+  function advance(thread) {
+    var budget = 200;
+    while (thread.alive) {
+      if (thread.path.length) {
+        var cell = thread.path.shift();
+        schedule(thread, moveTo(thread.script.quem, cell[0], cell[1]));
+        return;
+      }
+      var frame = thread.frames[thread.frames.length - 1];
+      if (!frame) { finish(thread); return; }
+      if (frame.i >= frame.steps.length) {
+        if (frame.left === 'sempre' && frame.steps.length) frame.i = 0;
+        else if (typeof frame.left === 'number' && frame.left > 1) { frame.left -= 1; frame.i = 0; }
+        else { thread.frames.pop(); continue; }
+        // Um "sempre" só de passos instantâneos não pode travar a página.
+        if (--budget <= 0) { schedule(thread, TICK_MS); return; }
+        continue;
+      }
+      var step = frame.steps[frame.i++];
+      if (step.m === 'repetir') {
+        if (step.steps.length) thread.frames.push({ steps: step.steps, i: 0, left: step.n });
+        continue;
+      }
+      var duration = run(thread, step);
+      if (duration < 0 || !thread.alive) return;
+      if (duration > 0 || thread.path.length) { schedule(thread, duration); return; }
+      if (--budget <= 0) { schedule(thread, TICK_MS); return; }
+    }
+  }
+  function schedule(thread, ms) { later(function () { if (thread.alive) advance(thread); }, ms); }
+  function finish(thread) {
+    thread.alive = false;
+    S.threads = S.threads.filter(function (t) { return t !== thread; });
+  }
+
+  function moveTo(name, col, row) {
+    var a = actor(name);
+    if (!a || !inside(col, row)) return 0;
+    a.col = col; a.row = row;
+    call('move', name, col, row, STEP_MS);
+    // O encontro vale na chegada à casa (quando o desenho termina de andar).
+    later(function () { checkContacts(name); }, STEP_MS);
+    return STEP_MS;
+  }
+
+  /** Caminho casa a casa: primeiro na horizontal, depois na vertical (como a seta mostra). */
+  function pathTo(a, col, row) {
+    var cells = [], c = a.col, r = a.row;
+    while (c !== col) { c += col > c ? 1 : -1; cells.push([c, r]); }
+    while (r !== row) { r += row > r ? 1 : -1; cells.push([c, r]); }
+    return cells;
+  }
+
+  function run(thread, step) {
+    var name = thread.script.quem, a = actor(name), arg = step.a ? step.a[0] : undefined;
+    if (!a) return 0;
+    switch (step.m) {
+      case 'passo': {
+        var d = DIR[arg];
+        if (!d) return 0;
+        var col = a.col + d[0], row = a.row + d[1];
+        // Na borda do palco o personagem fica onde está (e o passo ainda leva o seu tempo).
+        if (!inside(col, row)) { call('move', name, a.col, a.row, STEP_MS); return STEP_MS; }
+        return moveTo(name, col, row);
+      }
+      case 'pular': call('jump', name, JUMP_MS); return JUMP_MS;
+      case 'irAte': {
+        var target = actor(arg);
+        if (!target || target === a) return 0;
+        thread.path = pathTo(a, target.col, target.row);
+        return 0;
+      }
+      case 'voltar': thread.path = pathTo(a, a.startCol, a.startRow); return 0;
+      case 'cara':
+        if (['feliz', 'triste', 'bravo', 'surpreso'].indexOf(arg) < 0) return 0;
+        a.face = arg; call('face', name, arg); return 0;
+      case 'mostrar':
+        a.visible = arg !== 'sumir'; call('visible', name, a.visible);
+        if (a.visible) checkContacts(name);
+        return 0;
+      case 'tamanho':
+        a.size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, arg === 'diminuir' ? a.size / SIZE_STEP : a.size * SIZE_STEP));
+        call('size', name, a.size); return 0;
+      case 'desenho': a.frame = Number(arg) === 2 ? 2 : 1; call('frame', name, a.frame); return 0;
+      case 'luz': {
+        var on = arg !== 'apagar', was = S.light;
+        S.light = on; call('light', on);
+        if (on && !was) fire('acender');
+        return 0;
+      }
+      case 'falar': return Math.max(0, Number(call('recording', name, arg)) || 0);
+      case 'som': call('sound', name, arg); return SOUND_MS;
+      case 'nota': call('note', name, arg); return NOTE_MS;
+      case 'esperar': return WAIT_MS[String(arg)] || WAIT_MS['1'];
+      case 'estrela': {
+        if (S.stars >= MAX_STARS) return 0;
+        S.stars += 1; call('stars', S.stars);
+        var reached = S.stars;
+        fire('juntar', function (script) { return Number(script.com[0]) === reached; });
+        return 0;
+      }
+      case 'mudarCena': changeScene(arg); return -1;
+      case 'fim':
+        S.ended = true; stopAll(); call('celebrate'); return -1;
+    }
+    return 0;
+  }
+
+  function changeScene(scene) {
+    if (!isName(scene)) return;
+    // A cena nova é a próxima parte da história: o que estava acontecendo para.
+    stopAll();
+    S.scene = scene;
+    call('scene', scene);
+    fire('cena', function (script) { return script.com[0] === scene; });
+  }
+
+  // ---------------------------------------------------------------- partida
+  function setup(def) {
+    S.def = def;
+    placeCast(def && def.elenco);
+    S.scene = def && isName(def.inicio) ? def.inicio : 'pronta:praia';
+    S.scripts = [];
+    (def && Array.isArray(def.roteiros) ? def.roteiros : []).forEach(function (r) {
+      if (!r || EVENTS.indexOf(r.quando) < 0 || !isName(r.quem) || typeof r.fazer !== 'function') return;
+      S.scripts.push({
+        quando: r.quando, quem: r.quem, com: Array.isArray(r.com) ? r.com.map(String) : [],
+        steps: record(r.fazer, SELF)
+      });
+    });
+  }
+
+  function mountStage() {
+    call('mount', {
+      palco: S.def && S.def.palco === '3d' ? '3d' : '2d', cols: COLS, rows: ROWS,
+      scene: S.scene, light: S.light, stars: S.stars,
+      actors: S.order.map(function (name) { var a = S.actors[name]; return { quem: name, col: a.col, row: a.row }; })
+    });
+  }
+
+  function begin() {
+    S.started = true;
+    mountStage();
+    fire('comecar');
+    fire('cena', function (script) { return script.com[0] === S.scene; });
+  }
+
+  function reset(keepProject) {
+    var stage = S.stage, project = S.project;
+    S.generation += 1;
+    clearTimers();
+    stopAll();
+    call('stop');
+    var generation = S.generation;
+    S = fresh(stage);
+    S.generation = generation;
+    if (keepProject) S.project = project;
+  }
+
+  /** O programa inteiro: o palco e os programas de cada chapéu. Começa sozinho. */
+  function api_cena (def) {
+    if (S.disposed) return;
+    setup(def || {});
+    begin();
+  };
+  function api_runProject (fn) {
+    reset(false);
+    S.project = typeof fn === 'function' ? fn : null;
+    if (!S.project) return;
+    try { S.project(); } catch (e) { warn('o projeto parou com um erro', e); }
+  };
+  /** Rodar de novo, do começo: as casas, as estrelas e a luz voltam ao início. */
+  function api_restart () {
+    var project = S.project;
+    reset(true);
+    if (!project) return;
+    try { project(); } catch (e) { warn('o projeto parou com um erro', e); }
+  };
+  /** Parar: tudo fica onde está; nada mais acontece até rodar de novo. */
+  function api_stop () {
+    S.generation += 1;
+    clearTimers();
+    stopAll();
+    S.ended = true;
+    call('stop');
+  };
+  function api_pause () { S.paused = true; };
+  function api_resume () {
+    if (!S.paused) return;
+    S.paused = false;
+    var queue = S.resumeQueue || [];
+    S.resumeQueue = [];
+    queue.forEach(function (fn) { later(fn, 0); });
+  };
+  function api_disposeAll () {
+    reset(false);
+    S.disposed = true;
+    call('dispose');
+  };
+  /** O palco avisa que a criança tocou num personagem. */
+  function api_tocar (name) {
+    var a = actor(name);
+    if (!a || !a.visible) return;
+    fire('tocar', function (script) { return script.quem === name; });
+  };
+  /** O palco se apresenta (2D ou 3D); sem palco, o motor roda sem desenhar. */
+  function api_usarPalco (stage) {
+    S.stage = stage && typeof stage === 'object' ? stage : NULL_STAGE;
+    // Um palco que chega depois da partida começar só desenha o que já está em cena.
+    if (S.started) mountStage();
+  };
+  /** O retrato da cena, para o palco desenhar e para a conferência ler. */
+  function api_estado () {
+    return {
+      palco: S.def && S.def.palco === '3d' ? '3d' : '2d', cena: S.scene, luz: S.light, estrelas: S.stars,
+      fim: S.ended, rodando: S.threads.length,
+      personagens: S.order.map(function (name) {
+        var a = S.actors[name];
+        return { quem: name, coluna: a.col, linha: a.row, aparece: a.visible, tamanho: a.size, cara: a.face, desenho: a.frame };
+      })
+    };
+  };
+  window.SZCenaViva = {
+    cena: api_cena,
+    runProject: api_runProject,
+    restart: api_restart,
+    stop: api_stop,
+    pause: api_pause,
+    resume: api_resume,
+    disposeAll: api_disposeAll,
+    tocar: api_tocar,
+    usarPalco: api_usarPalco,
+    estado: api_estado,
+    COLUNAS: COLS,
+    LINHAS: ROWS
+  };
+})();
+`

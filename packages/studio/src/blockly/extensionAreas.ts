@@ -1,4 +1,5 @@
 import type { JSStatement } from '../ir/schema'
+import { CENA_HAT_SET } from '../official-extensions/cena-viva/areas'
 import { TRAINING_AREA_SET } from '../official-extensions/training-game/areas'
 import type {
   ExtensionAreaSet,
@@ -18,7 +19,10 @@ export type { ExtensionAreaSet, ExtensionHat, FixedExtensionAreaSet, HatExtensio
  * O que muda no Estúdio é só ACRESCENTAR: as áreas do núcleo, os projetos salvos e as aulas não
  * passam por nada novo, porque nenhum deles tem estas molduras.
  */
-export const EXTENSION_AREA_SETS: readonly ExtensionAreaSet[] = Object.freeze([TRAINING_AREA_SET])
+export const EXTENSION_AREA_SETS: readonly ExtensionAreaSet[] = Object.freeze([
+  TRAINING_AREA_SET,
+  CENA_HAT_SET,
+])
 
 /** Os tipos de todas as raízes de extensão: áreas e chapéus. Nunca são rascunho. */
 export const EXTENSION_AREA_FRAME_TYPES: ReadonlySet<string> = new Set(

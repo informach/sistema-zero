@@ -1,4 +1,5 @@
 import type { ExtensionToolboxCategory } from '../extensions/toolboxTypes'
+import { cenaVivaToolboxCategory } from '../official-extensions/cena-viva/blocks'
 import { gameTwoDToolboxCategory } from '../official-extensions/game-2d/blocks'
 import { gameKitToolboxCategory } from '../official-extensions/game-2d-advanced/blocks'
 import { gameThreeDToolboxCategory } from '../official-extensions/game-3d/blocks'
@@ -174,6 +175,7 @@ for (const category of [
   world3DToolboxCategory,
   multiplayerToolboxCategory,
   trainingGameToolboxCategory,
+  cenaVivaToolboxCategory,
 ]) {
   assignExtension(category, [])
 }

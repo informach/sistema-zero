@@ -1,5 +1,6 @@
 import type { BlockCatalogArea } from '../core/behaviorAreas'
 import type { ExtensionToolboxCategory } from '../extensions/toolboxTypes'
+import { cenaVivaBlocks, cenaVivaToolboxCategory } from '../official-extensions/cena-viva/blocks'
 import { gameTwoDBlocks, gameTwoDToolboxCategory } from '../official-extensions/game-2d/blocks'
 import {
   gameKitBlocks,
@@ -229,6 +230,8 @@ const GROUPS: readonly (readonly [string, readonly BlockLike[]])[] = [
   // As molduras de área do jogo entram sozinhas na paleta quando ela oferece os blocos da
   // extensão (`offeredExtensionAreaFrames`): o picker lista só os blocos.
   ['Jogo de Treino', trainingGameBlocks.filter((b) => !isExtensionSingleAreaFrame(b.type))],
+  // Os chapéus "Quando…" são escolhidos como blocos (moram na gaveta Quando).
+  ['Cena Viva', cenaVivaBlocks],
 ]
 
 /**
@@ -254,6 +257,7 @@ function extensionFor(type: string): string | null {
   if (type.startsWith('sz_w3d_')) return 'world-3d'
   if (type.startsWith('multiplayer_')) return 'multiplayer'
   if (type.startsWith('sz_jt_')) return 'jogo-de-treino'
+  if (type.startsWith('sz_cv_') || type.startsWith('sz_frame_cv_')) return 'cena-viva'
   return null
 }
 
@@ -276,6 +280,7 @@ for (const category of [
   world3DToolboxCategory,
   multiplayerToolboxCategory,
   trainingGameToolboxCategory,
+  cenaVivaToolboxCategory,
 ]) {
   collectToolboxSubcategories(category, TOOLBOX_SUBCATEGORY_BY_TYPE)
 }

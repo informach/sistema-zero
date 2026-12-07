@@ -14,7 +14,7 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 | Lote | O quê | Estado |
 |---|---|---|
 | C1 | Base do Estúdio: chapéus de extensão que se repetem, menu com imagem no catálogo, campo de ator | feito e revisado (correções da revisão aplicadas) |
-| C2 | Extensão `cena-viva`: manifesto, catálogo, blocos, gavetas, codec, IR, exemplos, IA, registros | a fazer |
+| C2 | Extensão `cena-viva`: manifesto, catálogo, blocos, gavetas, codec, IR, exemplos, IA, registros | feito, em revisão |
 | C3 | Palco 2D (`SZCenaViva` compondo o Jogo 2D) | a fazer |
 | C4 | Editor para quem ainda não lê (modo Faísca) | a fazer |
 | C5 | Falas gravadas, a parte do Estúdio | a fazer |
@@ -41,6 +41,27 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 - Os dados do palco (quem está em cena, onde cada um começa, as cenas e o palco 2D ou 3D) ficam
   fora dos blocos, num serializador oficial do Blockly (`HatExtensionAreaSet.data`), e viajam na IR
   junto com os chapéus.
+
+### A extensão (C2)
+
+- `official-extensions/cena-viva/`: `catalog.ts` é a fonte única dos 23 blocos (figuras, escolhas,
+  palavras do Explorador, dica e voz), `icons.ts` traz as figuras do protótipo fotografado e
+  `art.ts` traz as artes prontas do palco da prancha P1 (gato, peixe, estrela e lâmpada; praia,
+  floresta e noite).
+- IR em dois nós: `cv:scene` (o palco e os programas) e `cv:command` (com corpo só no Repetir).
+  Código: `SZCenaViva.cena({ palco, inicio, elenco, roteiros: [{ quando, quem, com, fazer:
+  function (eu) { eu.andar("direita", 2); … } }] })`. Fora de um programa, `eu.andar()` é um
+  método qualquer (a Ponte não liga a extensão por engano).
+- Palco: 6 casas por 4, nos dois palcos. Quem os blocos citam entra em cena numa casa livre
+  (`stage.ts`, determinístico). A luz é da cena (acesa ou apagada); "Quando acender" dispara na
+  passagem de apagada para acesa.
+- Motor da linguagem (`runtimeEngine.ts`): grava o programa de cada chapéu e roda um passo de cada
+  vez; o desenho é de um palco que se apresenta por `SZCenaViva.usarPalco` (2D no C3, 3D no C6).
+  Começa sozinho (a conferência por execução roda sem mudar o Worker).
+- Em construção: `catalogVisibility: 'unlisted'` e o id em `STUDIO_UNRELEASED_EXTENSION_IDS` (o
+  projeto não vai ao Mural nem vira modelo de aula até o lançamento, depois do teste com crianças
+  que a proposta pede).
+- As falas gravadas são sons do projeto chamados `fala-<n>` (o gravador do C5).
 
 ### Campos
 

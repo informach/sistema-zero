@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { OFFICIAL_CATALOG } from '#official-extensions'
 import { SERVER_MECHANIC_DOCUMENTS } from '../../official-extensions/serverKnowledge'
 import { BLOCK_CATALOG, SERVER_BLOCK_CATALOG } from '../blockCatalog'
-import { isExtensionSingleAreaFrame } from '../extensionAreas'
+import { isExtensionHatFrame, isExtensionSingleAreaFrame } from '../extensionAreas'
 
 describe('BLOCK_CATALOG (picker da lista de blocos da aula)', () => {
   it('tem muitos blocos, todos com id/rótulo/categoria limpos', () => {
@@ -19,7 +19,10 @@ describe('BLOCK_CATALOG (picker da lista de blocos da aula)', () => {
   })
 
   it('inclui as Áreas do projeto, para a aula poder escolher quais a criança recebe', () => {
-    const areas = BLOCK_CATALOG.filter((e) => e.type.startsWith('sz_frame_'))
+    // Os chapéus da Cena Viva (`sz_frame_cv_*`) não são áreas: moram na gaveta Quando.
+    const areas = BLOCK_CATALOG.filter(
+      (e) => e.type.startsWith('sz_frame_') && !isExtensionHatFrame(e.type),
+    )
     expect(areas.map((e) => e.type).sort()).toEqual([
       'sz_frame_appearance',
       'sz_frame_events',

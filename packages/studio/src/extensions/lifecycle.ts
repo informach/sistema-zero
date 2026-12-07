@@ -95,6 +95,20 @@ export const TRAINING_GAME_LIFECYCLE: RuntimeLifecycleContract = {
   disposeMethod: 'disposeAll',
 }
 
+export const CENA_VIVA_LIFECYCLE: RuntimeLifecycleContract = {
+  target: 'cena-viva',
+  extensionId: 'cena-viva',
+  globalName: 'SZCenaViva',
+  runMethod: 'runProject',
+  // "Rodar de novo" no palco roda o projeto outra vez no MESMO documento: o contexto da partida
+  // encerra os tempos e os avisos do código gerado antes de cada execução.
+  managedProjectRun: true,
+  restartMethod: 'restart',
+  pauseMethod: 'pause',
+  resumeMethod: 'resume',
+  disposeMethod: 'disposeAll',
+}
+
 const CONTRACT_BY_EXTENSION = new Map<string, RuntimeLifecycleContract>([
   ['game-2d', GAME_2D_LIFECYCLE],
   ['game-2d-advanced', GAME_2D_ADVANCED_LIFECYCLE],
@@ -102,6 +116,7 @@ const CONTRACT_BY_EXTENSION = new Map<string, RuntimeLifecycleContract>([
   ['game-3d-advanced', GAME_3D_ADVANCED_LIFECYCLE],
   ['world-3d', WORLD_3D_LIFECYCLE],
   ['jogo-de-treino', TRAINING_GAME_LIFECYCLE],
+  ['cena-viva', CENA_VIVA_LIFECYCLE],
 ])
 
 export function runtimeExtensionForGlobal(globalName: string): string | undefined {

@@ -10,7 +10,11 @@
  *
  * Função pura, sem dependências: serve ao servidor de cada caminho e ao editor.
  */
-export const STUDIO_UNRELEASED_EXTENSION_IDS: readonly string[] = Object.freeze(['multiplayer'])
+export const STUDIO_UNRELEASED_EXTENSION_IDS: readonly string[] = Object.freeze([
+  'multiplayer',
+  // Cena Viva: até o teste com crianças da faixa Faísca que a proposta pede antes de abrir.
+  'cena-viva',
+])
 
 /** A frase da recusa, a mesma em todos os caminhos. */
 export const STUDIO_UNRELEASED_EXTENSION_REFUSAL =

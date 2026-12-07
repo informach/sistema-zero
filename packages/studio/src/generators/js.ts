@@ -12,6 +12,7 @@ import {
 } from '../codecs/programming/irToCode'
 import { canvasStatementToCode, isCanvasStatement } from '../codecs/web/canvasStatementToCode'
 import { programmingChildBodyEntries } from '../ir/programmingExecution'
+import { cenaChildStatements, cenaStatementToCode } from '../official-extensions/cena-viva/codec'
 import {
   collectGameTwoDActionIdentifiers,
   gameTwoDActionToCode,
@@ -861,6 +862,12 @@ function compileStatementCode(
       styleAccess,
     })
   }
+  const cena = cenaStatementToCode(stmt, {
+    pad,
+    body: (body, extra) =>
+      compileStatements(body, indent + extra, identifiers, childMapContext(mapContext, base + 1)),
+  })
+  if (cena !== undefined) return cena
   if (isTrainingStatement(stmt))
     return trainingStatementToCode(stmt, {
       pad,
@@ -4550,6 +4557,11 @@ function collectStatementIdentifiers(stmt: JSStatement, names: Set<string>): voi
     for (const arg of stmt.args) collectExprIdentifiers(arg, names)
     if ('parameter' in stmt && stmt.parameter) names.add(stmt.parameter)
     if ('body' in stmt) for (const child of stmt.body) collectStatementIdentifiers(child, names)
+    return
+  }
+  const cenaChildren = cenaChildStatements(stmt)
+  if (cenaChildren) {
+    for (const child of cenaChildren) collectStatementIdentifiers(child, names)
     return
   }
   if (isTrainingStatement(stmt)) {

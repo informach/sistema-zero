@@ -18,6 +18,7 @@ import {
   canvas3DContextHasSymbol,
   createCanvas3DStatementContextIndex,
 } from '../ir/programmingReferences'
+import { cenaStatementToBlock } from '../official-extensions/cena-viva/codec'
 import {
   gameTwoDActionExpressionToBlock,
   gameTwoDActionToBlock,
@@ -796,6 +797,8 @@ function statementToBlockInner(stmt: JSStatement): SerializedBlocklyBlock | null
     raw: rawJSBlock,
   })
   if (trainingBlock) return trainingBlock
+  const cenaBlock = cenaStatementToBlock(stmt, { statements: statementsToBlocks, raw: rawJSBlock })
+  if (cenaBlock) return cenaBlock
   const extensionTools = {
     block,
     expression: exprToValueBlock,

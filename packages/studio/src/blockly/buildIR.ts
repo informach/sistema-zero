@@ -16,6 +16,7 @@ import { htmlBlockToIR } from '../codecs/web/htmlBlockToIR'
 import { nativeSoundBlockToIR } from '../codecs/web/nativeSoundBlockCodec'
 import { webCodecForBlockType } from '../codecs/web/registry'
 import { requiredRuntimeExtensions } from '../ir/runtimeDependencies'
+import { cenaBlockToIR } from '../official-extensions/cena-viva/codec'
 import {
   gameTwoDActionBlockExpression,
   gameTwoDActionBlockToIR,
@@ -1165,7 +1166,8 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
     statements: (candidate: Blockly.Block, name: string) =>
       getStatementChildren(candidate, name, seen),
   }
-  const training = Jt.trainingBlockToIR(block, extensionTools)
+  const training =
+    Jt.trainingBlockToIR(block, extensionTools) ?? cenaBlockToIR(block, extensionTools)
   if (training) return { kind: 'js', value: training }
   const rules =
     gameRulesBlockToIR(block, extensionTools) ?? multiplayerBlockToIR(block, extensionTools)

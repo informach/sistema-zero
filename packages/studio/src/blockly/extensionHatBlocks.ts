@@ -11,7 +11,7 @@ export function hatToBlock(
   set: HatExtensionAreaSet,
   statementsToBlocks: (statements: JSStatement[], top: boolean) => SerializedBlocklyBlock[],
 ): SerializedBlocklyBlock {
-  const children = set.inHat(hat, () => statementsToBlocks(hat.body, true))
+  const children = set.inHat(hat, () => statementsToBlocks(hat.body, false))
   for (let i = 0; i < children.length - 1; i++) {
     const current = children[i]
     const following = children[i + 1]

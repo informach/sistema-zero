@@ -49,6 +49,7 @@ export type ProjectLifecycleTarget =
   | 'game-3d-advanced'
   | 'world-3d'
   | 'jogo-de-treino'
+  | 'cena-viva'
 
 /** Descreve como o gerador conversa com o adapter implementado no iframe. */
 export interface RuntimeLifecycleContract {

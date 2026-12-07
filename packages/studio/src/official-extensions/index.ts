@@ -1,4 +1,5 @@
 import type { ExtensionDefinition } from '#extensions'
+import { cenaVivaExtension } from './cena-viva'
 import { gameTwoDExtension } from './game-2d'
 import { gameKitExtension } from './game-2d-advanced'
 import { gameThreeDExtension } from './game-3d'
@@ -24,12 +25,15 @@ export const OFFICIAL_CATALOG: readonly ExtensionDefinition[] = Object.freeze([
   // Complemento (não é motor): oculto na loja até a partida online existir.
   multiplayerExtension,
   trainingGameExtension,
+  // Em construção (`unlisted`): blocos só com figura para a faixa Faísca.
+  cenaVivaExtension,
 ])
 
 export function findExtension(id: string): ExtensionDefinition | undefined {
   return OFFICIAL_CATALOG.find((e) => e.manifest.id === id)
 }
 
+export * from './cena-viva'
 export * from './game-2d'
 export * from './game-2d-advanced'
 export * from './game-3d'
