@@ -207,6 +207,38 @@ export interface AgeBandSettingsView {
   readonly guideCourseId: string | null
 }
 
+/**
+ * `GET /members/age-bands`: as faixas como as telas mostram (os nomes e cores editáveis) e as áreas
+ * em uso. As telas validam a resposta por este contrato.
+ */
+export const AgeBandsCatalogSchema = z.strictObject({
+  bands: z.array(
+    z.strictObject({
+      band: AgeBandSchema,
+      displayName: z.string(),
+      ageLabel: z.string(),
+      minAge: z.number().int(),
+      maxAge: z.number().int().nullable(),
+      color: z.string(),
+      phrase: z.string(),
+      suggestedGrades: z.array(z.enum(INSTITUTION_GRADES)),
+      guideCourseId: z.string().nullable(),
+    }),
+  ),
+  areas: z.array(
+    z.strictObject({
+      slug: z.string(),
+      name: z.string(),
+      fromBand: AgeBandSchema,
+      toBand: AgeBandSchema,
+      audience: z.enum(LEARNING_AREA_AUDIENCES),
+      sortOrder: z.number().int(),
+      archived: z.boolean(),
+    }),
+  ),
+})
+export type AgeBandsCatalog = z.infer<typeof AgeBandsCatalogSchema>
+
 export function ageBandSettingsView(
   band: AgeBand,
   override: AgeBandSettingsOverride | null,

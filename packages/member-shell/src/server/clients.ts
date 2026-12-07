@@ -1,4 +1,11 @@
 import { createHash } from 'node:crypto'
+import { type AgeBandsCatalog, AgeBandsCatalogSchema } from '@sistemazero/core/band-authoring'
+import {
+  type LearnerTracksView,
+  LearnerTracksViewSchema,
+  type LearnerTrackView,
+  LearnerTrackViewSchema,
+} from '@sistemazero/core/band-tracks'
 import type { ExitReason } from '@sistemazero/core/business-metrics'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
 import type {
@@ -508,6 +515,13 @@ export function createMembersClient(
     (): Promise<GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>> =>
       gw.gatewayFetchReadonly('/members/usage/today'),
   )
+  // Trilhas por faixa (U1): a página e o Início pedem no mesmo render. Request-scoped.
+  const bandTracksReadonlyCached = cache(
+    (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/band-tracks'),
+  )
+  const ageBandsReadonlyCached = cache(
+    (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/age-bands'),
+  )
   const missionsReadonlyCached = cache(
     (): Promise<GatewayResponse<MissionsMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/missions/me', { query: { audience } }),
@@ -607,6 +621,34 @@ export function createMembersClient(
       if (result.status !== 200) return null
       const parsed = publishedTrackListSchema.safeParse(result.body)
       return parsed.success ? parsed.data.tracks : null
+    },
+
+    /**
+     * Trilhas por faixa (U1): as trilhas de quem está na sessão (oficiais, desafio, livres, para
+     * todas as idades e para relembrar). A resposta passa pelo contrato do Core; falha = `null`.
+     */
+    async bandTracksReadonly(): Promise<LearnerTracksView | null> {
+      const result = await bandTracksReadonlyCached()
+      if (result.status !== 200) return null
+      const parsed = LearnerTracksViewSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
+    },
+
+    /** Uma trilha que aparece para quem está na sessão; `'not-found'` quando não aparece. */
+    async bandTrackReadonly(id: string): Promise<LearnerTrackView | 'not-found' | null> {
+      const result = await gw.gatewayFetchReadonly(`/members/band-tracks/${encodeURIComponent(id)}`)
+      if (result.status === 404) return 'not-found'
+      if (result.status !== 200) return null
+      const parsed = LearnerTrackViewSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
+    },
+
+    /** As faixas como as telas mostram (nome e cor editáveis) e as áreas em uso. */
+    async ageBandsReadonly(): Promise<AgeBandsCatalog | null> {
+      const result = await ageBandsReadonlyCached()
+      if (result.status !== 200) return null
+      const parsed = AgeBandsCatalogSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
     },
 
     /**

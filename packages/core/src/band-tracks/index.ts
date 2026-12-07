@@ -207,6 +207,8 @@ export interface LearnerTrackItemView {
   readonly done: boolean
   /** As aulas no ar do curso e quantas a pessoa concluiu (`null` na atividade). */
   readonly lessons: { readonly done: number; readonly total: number } | null
+  /** De onde a atividade abre: a biblioteca e a revisão no ar (`null` no curso). */
+  readonly activity: { readonly libraryId: string; readonly revisionId: string } | null
 }
 
 export interface LearnerTrackView {
@@ -256,6 +258,7 @@ const LearnerTrackItemViewSchema = z.strictObject({
   lessons: z
     .strictObject({ done: z.number().int().min(0), total: z.number().int().min(0) })
     .nullable(),
+  activity: z.strictObject({ libraryId: z.string(), revisionId: z.string() }).nullable(),
 })
 
 export const LearnerTrackViewSchema = z.strictObject({

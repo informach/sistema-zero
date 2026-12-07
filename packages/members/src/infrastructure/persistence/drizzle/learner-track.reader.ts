@@ -41,6 +41,8 @@ type ItemRow = {
   cover_image_url: string | null
   age_band: AgeBand | null
   challenge: boolean
+  library_id: string | null
+  revision_id: string | null
 }
 
 function item(row: ItemRow): OpenableTrackItem {
@@ -61,6 +63,10 @@ function item(row: ItemRow): OpenableTrackItem {
     coverImageUrl: row.cover_image_url,
     ageBand: row.age_band,
     challenge: row.challenge,
+    activity:
+      row.kind === 'activity' && row.library_id && row.revision_id
+        ? { libraryId: row.library_id, revisionId: row.revision_id }
+        : null,
   }
 }
 
@@ -90,7 +96,8 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     const items = await this.db.execute<ItemRow>(sql`
       select i.track_id, i.kind, coalesce(i.course_id, i.activity_id) as id,
         c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, '') as title, c.cover_image_url,
-        coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge
+        coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge,
+        a.library_id, r.id as revision_id
       from members.editorial_track_items i
       left join members.courses c on c.id = i.course_id
       left join members.activities a on a.id = i.activity_id
@@ -132,7 +139,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     const rows = await this.db.execute<ItemRow>(sql`
       select null as track_id, 'course' as kind, c.id, c.origin, c.destination,
         c.audience::text as audience, c.learner, c.slug, c.title, c.cover_image_url,
-        c.age_band, false as challenge
+        c.age_band, false as challenge, null as library_id, null as revision_id
       from members.courses c
       where c.all_ages and ${courseOpenable(audience)}
       order by c.title, c.id`)

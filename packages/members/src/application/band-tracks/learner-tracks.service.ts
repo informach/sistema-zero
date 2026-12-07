@@ -174,6 +174,7 @@ export class LearnerTracksService {
       ageBand: item.ageBand,
       done: isDone(item),
       lessons: lessonsOf(item),
+      activity: item.activity,
     })
     const trackView = (track: PublishedBandTrack): LearnerTrackView => {
       const items = track.items.map(itemView)

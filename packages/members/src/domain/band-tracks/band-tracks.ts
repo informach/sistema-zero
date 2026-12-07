@@ -128,6 +128,8 @@ export interface OpenableTrackItem {
   readonly coverImageUrl: string | null
   readonly ageBand: AgeBand | null
   readonly challenge: boolean
+  /** De onde a atividade abre (a biblioteca e a revisão no ar); `null` no curso. */
+  readonly activity: { readonly libraryId: string; readonly revisionId: string } | null
 }
 
 export interface PublishedBandTrack {

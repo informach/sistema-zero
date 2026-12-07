@@ -36,6 +36,7 @@ const item = (id: string, extra: Partial<OpenableTrackItem> = {}): OpenableTrack
   coverImageUrl: null,
   ageBand: null,
   challenge: false,
+  activity: null,
   ...extra,
 })
 const trilha = (
@@ -63,7 +64,11 @@ const TRILHAS_KIDS: PublishedBandTrack[] = [
 const CONSTRUTOR = trilha('construtor', 'construtor', [
   item('nave', { challenge: true }),
   item('patrulha'),
-  item('placar', { kind: 'activity', challenge: true }),
+  item('placar', {
+    kind: 'activity',
+    challenge: true,
+    activity: { libraryId: 'biblioteca', revisionId: 'revisao' },
+  }),
 ])
 
 function montar(band: AgeBand | null) {
@@ -130,7 +135,13 @@ describe('o que quem aprende vê (T6b)', () => {
       band: 'construtor',
       items: [
         expect.objectContaining({ id: 'nave', done: true, trackId: 'construtor' }),
-        expect.objectContaining({ id: 'placar', kind: 'activity', done: true, lessons: null }),
+        expect.objectContaining({
+          id: 'placar',
+          kind: 'activity',
+          done: true,
+          lessons: null,
+          activity: { libraryId: 'biblioteca', revisionId: 'revisao' },
+        }),
       ],
     })
     expect(view.free.map((track) => track.id)).toEqual(['jornada'])
