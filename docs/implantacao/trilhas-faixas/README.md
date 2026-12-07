@@ -42,7 +42,7 @@ fast-forward, sem push.
 | G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | feito |
 | G2 | Recompensas, missões, medalhas, troféus, Tema do mês | feito |
 | U1-U4 | Telas do Kids, do Família, da Escola e do Admin | |
-| C1-C7 | Cena Viva | |
+| C1-C7 | Cena Viva | repassada a outra frente (07/12); aqui fica a chave "falas gravadas" (U2) e o C7 de plataforma depois da integração |
 | F | Limpeza, revisão completa, CI e integração | |
 
 ## Andamento

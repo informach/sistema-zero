@@ -1,0 +1,129 @@
+import { AGE_BAND_DEFINITIONS, type AgeBand } from '@sistemazero/core/age-bands'
+import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
+import type {
+  LearnerChallengeItemView,
+  LearnerTrackItemView,
+  LearnerTracksView,
+  LearnerTrackView,
+} from '@sistemazero/core/band-tracks'
+import { fromTrack } from './course-return'
+
+/**
+ * Trilhas por faixa (U1): como as telas do Kids mostram as trilhas (proposta de 06/12/2026, telas
+ * Trilhas, Trilha e Desafio). Só apresentação: o que aparece para quem é decidido no Members.
+ */
+
+/** O nome da faixa como a equipe escreveu (as faixas editáveis); sem a leitura, o nome padrão. */
+export function bandName(band: AgeBand, catalog: AgeBandsCatalog | null): string {
+  return (
+    catalog?.bands.find((item) => item.band === band)?.displayName ??
+    AGE_BAND_DEFINITIONS[band].defaultName
+  )
+}
+
+/** A cor da faixa (fundo escuro com texto branco). */
+export function bandColor(band: AgeBand, catalog: AgeBandsCatalog | null): string {
+  return (
+    catalog?.bands.find((item) => item.band === band)?.color ??
+    AGE_BAND_DEFINITIONS[band].defaultColor
+  )
+}
+
+/** O nome da área (Criação de Jogos, Matemática…); `null` sem área ou sem a leitura. */
+export function areaName(slug: string | null, catalog: AgeBandsCatalog | null): string | null {
+  if (!slug) return null
+  return catalog?.areas.find((area) => area.slug === slug)?.name ?? null
+}
+
+/**
+ * Para onde o item leva: o curso pelo endereço (com `?de=` para a setinha voltar à trilha); a
+ * atividade pela biblioteca e a revisão no ar.
+ */
+export function itemHref(item: LearnerTrackItemView, trackId?: string): string | null {
+  if (item.kind === 'course')
+    return item.slug
+      ? `/cursos/${item.slug}${trackId ? `?de=${encodeURIComponent(fromTrack(trackId))}` : ''}`
+      : null
+  if (!item.activity) return null
+  const query = new URLSearchParams({
+    revisao: item.activity.revisionId,
+    biblioteca: item.activity.libraryId,
+  })
+  return `/bibliotecas/atividade/${item.id}?${query.toString()}`
+}
+
+export type ItemAction = 'Revisar' | 'Fazer de novo' | 'Continuar' | 'Começar'
+
+const aulas = (n: number) => (n === 1 ? '1 aula' : `${n} aulas`)
+
+/** A linha de cada item ("Curso · 2 de 4 aulas") e o que o botão faz. */
+export function itemStatus(item: LearnerTrackItemView): { line: string; action: ItemAction } {
+  if (item.kind === 'activity')
+    return item.done
+      ? { line: 'Atividade · você já fez', action: 'Fazer de novo' }
+      : { line: 'Atividade', action: 'Começar' }
+  const lessons = item.lessons ?? { done: 0, total: 0 }
+  if (item.done)
+    return { line: `Curso · ${aulas(lessons.total)} · você completou`, action: 'Revisar' }
+  if (lessons.done > 0)
+    return { line: `Curso · ${lessons.done} de ${lessons.total} aulas`, action: 'Continuar' }
+  return { line: `Curso · ${aulas(lessons.total)}`, action: 'Começar' }
+}
+
+/** O próximo item a fazer: o primeiro que falta, na ordem da trilha. */
+export function nextItem(track: LearnerTrackView): LearnerTrackItemView | null {
+  return track.items.find((item) => !item.done) ?? null
+}
+
+/** "3 de 8 · agora: A Chave do Farol" (ou só "3 de 8" com tudo feito). */
+export function trackProgressLine(track: LearnerTrackView): string {
+  const next = nextItem(track)
+  return next && track.done > 0
+    ? `${track.done} de ${track.total} · agora: ${next.title}`
+    : `${track.done} de ${track.total}`
+}
+
+/** O botão da trilha: começar, continuar ou rever. */
+export function trackAction(track: LearnerTrackView): 'Começar' | 'Continuar' | 'Rever' {
+  if (track.total > 0 && track.done >= track.total) return 'Rever'
+  return track.done > 0 ? 'Continuar' : 'Começar'
+}
+
+/** A trilha principal: a de Criação de Jogos da faixa; sem ela, a primeira oficial. */
+export function mainTrack(view: LearnerTracksView): LearnerTrackView | null {
+  return (
+    view.official.find((track) => track.areaSlug === 'criacao-de-jogos') ?? view.official[0] ?? null
+  )
+}
+
+export interface ChallengeGroup {
+  readonly trackId: string
+  readonly trackName: string
+  readonly areaSlug: string | null
+  readonly items: readonly LearnerChallengeItemView[]
+}
+
+/** Os desafios por trilha de origem (uma trilha da faixa seguinte por área), na ordem em que vêm. */
+export function challengeGroups(view: LearnerTracksView): ChallengeGroup[] {
+  const groups = new Map<string, LearnerChallengeItemView[]>()
+  for (const item of view.challenges?.items ?? [])
+    groups.set(item.trackId, [...(groups.get(item.trackId) ?? []), item])
+  return [...groups].map(([trackId, items]) => ({
+    trackId,
+    trackName: items[0]?.trackName ?? '',
+    areaSlug: items[0]?.trackAreaSlug ?? null,
+    items,
+  }))
+}
+
+/** As outras trilhas em que o item também aparece (para "também está em Emoções e convivência"). */
+export function alsoIn(
+  view: LearnerTracksView | null,
+  item: LearnerTrackItemView,
+  trackId: string,
+): string[] {
+  if (!view) return []
+  return [...view.official, ...view.free, ...view.review]
+    .filter((track) => track.id !== trackId && track.items.some((other) => other.id === item.id))
+    .map((track) => track.name)
+}

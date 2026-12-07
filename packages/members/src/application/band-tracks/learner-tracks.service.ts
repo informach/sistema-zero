@@ -194,6 +194,7 @@ export class LearnerTracksService {
       ...itemView(item),
       trackId: track.id,
       trackName: track.name,
+      trackAreaSlug: track.areaSlug,
     }))
     const challengeBand = challengeTracks[0]?.ageBand ?? null
     return {
@@ -233,7 +234,7 @@ export class LearnerTracksService {
     const source = challengeTracks.find((track) => track.id === id)
     const items = (view.challenges?.items ?? [])
       .filter((item) => item.trackId === id)
-      .map(({ trackId: _trackId, trackName: _trackName, ...item }) => item)
+      .map(({ trackId: _trackId, trackName: _trackName, trackAreaSlug: _area, ...item }) => item)
     if (!source || items.length === 0) throw notFound()
     return {
       id,

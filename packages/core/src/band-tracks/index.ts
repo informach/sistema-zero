@@ -227,6 +227,8 @@ export interface LearnerChallengeItemView extends LearnerTrackItemView {
   /** A trilha da faixa seguinte de onde o desafio vem. */
   readonly trackId: string
   readonly trackName: string
+  /** A área dessa trilha ("Desafio · Criação de Jogos"). */
+  readonly trackAreaSlug: string | null
 }
 
 export interface LearnerTracksView {
@@ -280,7 +282,11 @@ export const LearnerTracksViewSchema = z.strictObject({
     .strictObject({
       band: AgeBandSchema,
       items: z.array(
-        LearnerTrackItemViewSchema.extend({ trackId: z.string(), trackName: z.string() }),
+        LearnerTrackItemViewSchema.extend({
+          trackId: z.string(),
+          trackName: z.string(),
+          trackAreaSlug: z.string().nullable(),
+        }),
       ),
     })
     .nullable(),

@@ -9,8 +9,8 @@ import {
 import { isFocusRoutePath } from '../src/lib/focus-route'
 
 describe('Oficinas navigation', () => {
-  test('desktop follows Explorar and mobile includes the game', () => {
-    expect(NAV_ITEMS[NAV_ITEMS.findIndex((item) => item.href === '/cursos') + 1]?.href).toBe(
+  test('desktop follows Trilhas and mobile includes the game', () => {
+    expect(NAV_ITEMS[NAV_ITEMS.findIndex((item) => item.href === '/trilhas') + 1]?.href).toBe(
       '/oficinas',
     )
     expect(MOBILE_NAV_ITEMS).toHaveLength(6)

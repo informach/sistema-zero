@@ -1,6 +1,5 @@
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
 import { courseAccessPeriodText } from '@sistemazero/member-shell/lib/course-view'
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { KidsBackButton } from '@/components/kids/back-button'
@@ -16,7 +15,7 @@ import { courseBadge } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
-import { getGamificationReadonly, getMyCourse } from '@/server/members'
+import { getMyCourse } from '@/server/members'
 import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
@@ -26,7 +25,7 @@ export default async function CoursePage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>
-  // `?de=` guarda de onde a criança veio (só a home emite). Ausente → trilha do curso.
+  // `?de=` guarda de onde a criança veio (a home ou uma trilha). Ausente → Trilhas.
   searchParams: Promise<{ de?: string }>
 }) {
   const [{ slug }, { de }] = await Promise.all([params, searchParams])
@@ -49,7 +48,6 @@ export default async function CoursePage({
       </KidsBand>
     )
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
-  const gamification = await getGamificationReadonly().catch(() => null)
 
   const accessPeriod = courseAccessPeriodText(course.accessPeriod)
   const pendingPublication = courseBadge(course) === 'publicar'
@@ -64,8 +62,7 @@ export default async function CoursePage({
     deliveryState === 'pending' || deliveryState === 'delivered'
       ? courseMuralHref(await getMyWallsReadonly())
       : undefined
-  const journey = kidsJourneyAccess(gamification?.status === 200 ? gamification.body : null)
-  const back = resolveCourseBack(de, course, journey)
+  const back = resolveCourseBack(de)
   return (
     <>
       <KidsBand tone="creme" innerClassName="pt-6 pb-2 md:pt-8 md:pb-2">
