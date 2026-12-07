@@ -99,7 +99,7 @@ function fixture(
     renewal?: Awaited<ReturnType<Dependencies['gateway']['refreshSession']>>
     verify?: Dependencies['session']['verifyAccessToken']
     /** Upstream answers that are not a success, by endpoint. */
-    upstream?: Record<string, { status: number; body: unknown }>
+    upstream?: Record<string, { status: number; body: unknown; retryAfter?: string }>
   } = {},
 ) {
   const audience = options.audience ?? 'kids'
@@ -158,7 +158,12 @@ function fixture(
       calls.push({ path, body: opts?.body })
       const endpoint = path.replace('/members/internal/creations/pinta/', '')
       const failure = options.upstream?.[endpoint]
-      if (failure) return { status: failure.status, body: failure.body as T }
+      if (failure)
+        return {
+          status: failure.status,
+          body: failure.body as T,
+          ...(failure.retryAfter ? { retryAfter: failure.retryAfter } : {}),
+        }
       const payload = (opts?.body as { payload?: { itemId?: string } } | undefined)?.payload
       const override = payload?.itemId && responses.get(`${endpoint}:${payload.itemId}`)
       return { status: 200, body: (override ?? responses.get(endpoint)) as T }
@@ -701,6 +706,43 @@ test('a Members 403 reaches the browser as forbidden, without the upstream messa
   expect(
     await (await outage.routes.pintaCausalGraph.GET(new Request(`${link}/graph?reader=7`))).json(),
   ).toEqual({ reason: 'unavailable' })
+})
+
+test('virada, lote V1: a recusa da fonte das criações vira um motivo causal, sem a mensagem', async () => {
+  const graph = () => new Request(`${link}/graph?reader=7`)
+  const upstream = (status: number, code: string, retryAfter?: string) =>
+    fixture({
+      upstream: {
+        'graph/page': {
+          status,
+          body: { error: { code, message: 'mensagem interna' } },
+          ...(retryAfter ? { retryAfter } : {}),
+        },
+      },
+    })
+  const paused = await upstream(503, 'CREATION_SOURCE_MIGRATING', '12').routes.pintaCausalGraph.GET(
+    graph(),
+  )
+  expect(paused.status).toBe(503)
+  expect(paused.headers.get('retry-after')).toBe('12')
+  expect(paused.headers.get('cache-control')).toBe('private, no-store')
+  expect(await paused.json()).toEqual({ reason: 'source-migrating' })
+  const defaulted = await upstream(503, 'CREATION_SOURCE_MIGRATING').routes.pintaCausalGraph.GET(
+    graph(),
+  )
+  expect(defaulted.headers.get('retry-after')).toBe('30')
+  for (const [status, code, reason] of [
+    [409, 'CREATION_REOPEN_REQUIRED', 'reopen-required'],
+    [410, 'LEARNER_PROFILE_REMOVED', 'profile-removed'],
+    [503, 'LEARNING_STORAGE_UNAVAILABLE', 'unavailable'],
+    // O código conhecido com outro status não é reinterpretado.
+    [500, 'CREATION_SOURCE_MIGRATING', 'unavailable'],
+  ] as const) {
+    const response = await upstream(status, code, '12').routes.pintaCausalGraph.GET(graph())
+    expect({ code, status: response.status }).toEqual({ code, status })
+    expect(response.headers.get('retry-after')).toBeNull()
+    expect(await response.json()).toEqual({ reason })
+  }
 })
 
 test('recovery includes opaque future items only through the explicit attachment path', async () => {

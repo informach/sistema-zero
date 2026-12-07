@@ -5,6 +5,7 @@ import { awaitWithSignal } from '@sistemazero/core/http'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
+import { creationSourceRetryHeaders, upstreamRetryAfter } from '../server/creation-source-migrating'
 import {
   CurrentOwnedLessonClientError,
   CurrentOwnedLessonUnavailableError,
@@ -35,8 +36,15 @@ export function createPintaLessonDraftCommit(deps: {
     revision: number,
     cleanup: (keys: string[]) => void,
   ) => {
-    const respond = (status: number, body: unknown) =>
-      NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } })
+    // Virada, lote V1: o 503 da fonte pausada leva o `retry-after` do members.
+    const respond = (status: number, body: unknown, retryAfter?: string) =>
+      NextResponse.json(body, {
+        status,
+        headers: {
+          'Cache-Control': 'private, no-store',
+          ...creationSourceRetryHeaders({ status, body, retryAfter }),
+        },
+      })
     const error = (status: number, code: string, message: string) =>
       respond(status, { error: { code, message } })
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(50_000)])
@@ -95,7 +103,8 @@ export function createPintaLessonDraftCommit(deps: {
               },
             ),
           )
-      if (prepared.status !== 200) return respond(prepared.status, prepared.body)
+      if (prepared.status !== 200)
+        return respond(prepared.status, prepared.body, upstreamRetryAfter(prepared))
       if (!record(prepared.body)) throw Error('Invalid seal plan')
       if (prepared.body.completed === true) {
         if (!validResult(prepared.body.result)) throw Error('Invalid saved receipt')
@@ -129,7 +138,8 @@ export function createPintaLessonDraftCommit(deps: {
               },
             ),
           )
-      if (committed.status !== 200) return respond(committed.status, committed.body)
+      if (committed.status !== 200)
+        return respond(committed.status, committed.body, upstreamRetryAfter(committed))
       if (!validResult(committed.body)) throw Error('Invalid saved receipt')
       // Only a confirmed commit releases the temporary PUT; uncertain outcomes retain every blob.
       const stage = creationStorageKey(

@@ -329,6 +329,18 @@ const PACE_THRESHOLD = 10
 const DEFAULT_RETRY_AFTER_MS = 15_000
 /** Teto para o `retry-after` da borda (um header de 3600 s não pode prender a fila por 1 h). */
 const MAX_RETRY_AFTER_MS = 5 * 60_000
+/**
+ * Virada, lote V1: a fonte das criações pausada sem `retry-after` espera o mesmo do Members (30 s);
+ * um `retry-after` de zero não vira uma batida a cada passo.
+ */
+const DEFAULT_MIGRATING_RETRY_MS = 30_000
+const MIN_MIGRATING_RETRY_MS = 1000
+
+/** Virada, lote V1: o 503 da fonte das criações pausada (o trabalho fica na fila e espera). */
+export function isCreationSourceMigratingError(error: unknown): boolean {
+  const err = error as CloudError | null
+  return err?.status === 503 && err.code === 'CREATION_SOURCE_MIGRATING'
+}
 
 /**
  * `AbortSignal.any` com fallback: Safari < 17.4 (iPads no iPadOS 16), Chrome < 116 e Firefox
@@ -1427,6 +1439,18 @@ export function createCreationsCloud(options: {
       }
       if (isNetworkError(error)) {
         setState({ status: 'offline', lastError: null })
+        return retry()
+      }
+      // Virada, lote V1: a fonte das criações está pausada para a virada (503
+      // `CREATION_SOURCE_MIGRATING`). Nada entrou na conta e o trabalho segue na fila deste
+      // aparelho: sem contar tentativa e sem sair da fila, ele volta depois do `retry-after` (entre
+      // 1 s e 5 min), quantas vezes a pausa pedir. O selo segue "guardando" (não é erro da criança).
+      if (isCreationSourceMigratingError(err)) {
+        retryAfterMs = Math.max(
+          MIN_MIGRATING_RETRY_MS,
+          Math.min(err.retryAfterMs ?? DEFAULT_MIGRATING_RETRY_MS, MAX_RETRY_AFTER_MS),
+        )
+        setState({ status: 'saving', lastError: null })
         return retry()
       }
       // 429 da borda (rate limit): TEMPORÁRIO — espera o `retry-after` (ou um padrão) e tenta

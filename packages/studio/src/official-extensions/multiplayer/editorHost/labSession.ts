@@ -261,7 +261,14 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       if ('unavailable' in result)
         throw new LabProblem(result.unavailable === 'unsaved' ? 'unsaved' : 'loading')
       if (!result.execution) throw new LabProblem('failed', 'A prévia recusou a participação.')
-      runs.push(result.execution)
+      const execution = result.execution
+      runs.push(execution)
+      // Uma tela que encerra a participação sozinha (o motor não abriu, a cena 3D sem WebGL)
+      // para a partida com o motivo, em vez de deixar as outras três esperando.
+      void execution.closed.then((reason) => {
+        if (reason !== 'replaced' && runs.includes(execution))
+          void fail(new LabProblem('screen', `Jogador ${slot}: ${reason}`))
+      })
       signal.throwIfAborted()
       await deps.mount(slot, result.document, result.execution)
     }

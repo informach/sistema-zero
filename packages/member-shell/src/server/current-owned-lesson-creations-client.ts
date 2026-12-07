@@ -20,6 +20,7 @@ import { awaitWithSignal } from '@sistemazero/core/http'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import type { SessionUser } from '../lib/types'
+import { isCreationSourceMigrating } from './creation-source-migrating'
 import { captureCurrentOwnedLessonRead } from './current-owned-lesson-read'
 import type { GatewayModule, GatewayResponse } from './gateway'
 
@@ -30,6 +31,8 @@ export class CurrentOwnedLessonClientError extends Error {
     readonly status: number,
     readonly code: string,
     readonly details?: { currentRevision?: number; requiredVersion?: number; hashes?: string[] },
+    /** Virada, lote V1: o `retry-after` do 503 da fonte das criações pausada. */
+    readonly retryAfter?: string,
   ) {
     super('Não foi possível concluir esta operação do rascunho da aula.')
     this.name = 'CurrentOwnedLessonClientError'
@@ -76,6 +79,10 @@ const errors: Readonly<Record<string, number>> = {
   CREATION_SUBJECT_GENERATION_CONFLICT: 409,
   LEARNING_SUBJECT_CLASSIFICATION_REQUIRED: 409,
   TOO_MANY_REQUESTS: 429,
+  // Virada, lote V1: a fonte antiga pausada (o cliente guarda na fila), já virada e o perfil removido.
+  CREATION_SOURCE_MIGRATING: 503,
+  CREATION_REOPEN_REQUIRED: 409,
+  LEARNER_PROFILE_REMOVED: 410,
 }
 function remoteError(response: GatewayResponse): never {
   const parsed = failure.safeParse(response.body)
@@ -84,6 +91,7 @@ function remoteError(response: GatewayResponse): never {
       response.status,
       parsed.data.error.code,
       parsed.data.details,
+      isCreationSourceMigrating(response) ? response.retryAfter : undefined,
     )
   throw new CurrentOwnedLessonUnavailableError()
 }

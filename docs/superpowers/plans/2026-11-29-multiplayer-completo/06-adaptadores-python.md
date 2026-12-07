@@ -6,7 +6,7 @@
 
 **Objetivo:** entregar os mesmos blocos e regras nos cinco motores Python.
 
-**Arquitetura:** módulo fornecido limita ações, host JS transporta dados no browser e adapter integra apresentação; desktop usa o broker e Wasmtime do MP-49.
+**Arquitetura:** módulo fornecido limita ações, host JS transporta dados no browser e adapter integra apresentação; o "Baixar fonte" usa o pacote local do MP-49.
 
 **Tecnologias:** Python, Pyodide/runtime existente, módulos Turtle/Pgzero/Pygame/Raylib e WASM.
 

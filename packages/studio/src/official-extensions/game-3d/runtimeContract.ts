@@ -144,3 +144,42 @@ export const GAME_3D_HOST_API_KEYS = [
 
 /** Teto de objetos de apresentação por cena, somando todas as camadas (o mesmo do runtime). */
 export const GAME_3D_PRESENTATION_MAX_OBJECTS = MULTIPLAYER_PRESENTATION_MAX_OBJECTS
+
+/**
+ * Capacidade privada do executor Multiplayer (Etapa 3): não faz parte de `SZGame3D` nem dos
+ * blocos. A pose confirmada que a partida aplica ao objeto vinculado, nas unidades do motor
+ * (1 unidade = 1 bloco, y para cima): o centro do objeto e o quaternion `[x, y, z, w]`. O tamanho
+ * continua o do objeto que a criança criou.
+ */
+export interface Game3dConfirmedPose {
+  readonly x: number
+  readonly y: number
+  readonly z: number
+  readonly qx: number
+  readonly qy: number
+  readonly qz: number
+  readonly qw: number
+}
+export interface Game3dNativeEntityBinding {
+  apply(pose: Game3dConfirmedPose): void
+  /** Solta o objeto: ele volta a ser local, como era. */
+  release(): void
+  /** Solta e esconde o objeto da partida (a entidade saiu ou mudou de dono). */
+  retire(): void
+}
+export interface Game3dNativePresentation {
+  /** Uma fase privada por quadro da cena vigente, antes dos blocos "a cada quadro" da criança. */
+  present(prepare: () => void, onError: (error: unknown) => void): () => void
+  /** Liga um objeto nascido por `createBox`/`createSphere`/`createModelFile`… nesta execução. */
+  bind(object: Object3D, onClosed?: () => void): Game3dNativeEntityBinding
+  /** A câmera de quem hospeda acompanha o objeto vinculado; a função devolvida solta. */
+  follow(binding: Game3dNativeEntityBinding): () => void
+  /** Recomeço: encerra os vínculos desta execução. */
+  reset(): void
+  dispose(): void
+}
+
+/** Instalado pelo bootstrap oficial antes do motor; o motor entrega a porta no fim do módulo. */
+export interface Game3dNativeHostBootstrap {
+  registerGame3d(presentation: Game3dNativePresentation): void
+}

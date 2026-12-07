@@ -31,6 +31,17 @@ describe('laboratório do Multiplayer: compilação no editor', () => {
     expect(compiled.rules.actions.some((action) => action.id === 'move')).toBe(true)
   })
 
+  test('compila o projeto salvo do Jogo 3D com as regras em três dimensões', async () => {
+    const project = await prepareEditableStudioProject(familyProject('cooperative', 'game-3d'))
+    const compiled = await compileForLab(
+      project,
+      COMMITTED_KERNEL_HASH,
+      new AbortController().signal,
+    )
+    expect(compiled.rules.dimension).toBe('3d')
+    expect(compiled.rules.entities.length).toBeGreaterThan(0)
+  })
+
   test('regras quebradas viram um problema de regras, com o detalhe do compilador', async () => {
     const project = familyProject('cooperative', 'game-2d')
     // Regra declarada por um apelido: o compilador recusa (ver compiler.test.ts).
@@ -48,7 +59,9 @@ describe('laboratório do Multiplayer: compilação no editor', () => {
   })
 
   test('outro motor é recusado antes de compilar', async () => {
-    const project = await prepareEditableStudioProject(familyProject('cooperative', 'game-3d'))
+    const project = await prepareEditableStudioProject(
+      familyProject('cooperative', 'game-3d-advanced'),
+    )
     const problem = await compileForLab(
       project,
       COMMITTED_KERNEL_HASH,

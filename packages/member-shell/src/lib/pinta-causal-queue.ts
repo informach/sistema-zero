@@ -26,7 +26,7 @@ export class PintaCausalUploadError extends PintaCausalRequestError {
     readonly opId: string,
     readonly intentHash: string,
   ) {
-    super(error.status, error.reason, error.itemId)
+    super(error.status, error.reason, error.itemId, error.retryAfterMs)
     this.cause = error
   }
 }

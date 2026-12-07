@@ -371,3 +371,30 @@ describe('laboratório do Multiplayer: sessão do editor', () => {
     await h.session.stop()
   })
 })
+
+describe('laboratório do Multiplayer: uma tela que encerra sozinha (Etapa 3.2)', () => {
+  test('a participação encerrada pela tela para a partida com o motivo, sem esperar', async () => {
+    const h = harness()
+    await h.session.start()
+    expect(h.session.state.phase).toBe('playing')
+    // A tela do Jogador 2 encerrou a própria participação (por exemplo, a cena 3D sem WebGL).
+    const second = [...h.live].find((execution) => execution.slot === 2)
+    second?.revoke('disposed')
+    for (let i = 0; i < 20 && h.session.state.phase !== 'failed'; i++)
+      await new Promise((resolve) => setTimeout(resolve, 5))
+    expect(h.session.state.phase).toBe('failed')
+    expect(h.session.state.problem?.code).toBe('screen')
+    expect(h.session.state.problem?.detail).toBe('Jogador 2: disposed')
+    expect(h.live.size).toBe(0)
+  })
+
+  test('as revogações da própria partida (recomeçar e encerrar) não contam como tela parada', async () => {
+    const h = harness()
+    await h.session.start()
+    await h.session.restart()
+    expect(h.session.state.phase).toBe('playing')
+    await h.session.stop()
+    expect(h.session.state.phase).toBe('stopped')
+    expect(h.session.state.problem).toBeNull()
+  })
+})

@@ -12,7 +12,8 @@ import {
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { CREATION_BLOB_CONTENT_TYPE, CREATION_GET_TTL_SECONDS } from '../server/creation-download'
-import type { GatewayModule } from '../server/gateway'
+import { creationSourceRetryHeaders } from '../server/creation-source-migrating'
+import type { GatewayModule, GatewayResponse } from '../server/gateway'
 import { authorizePintaActor } from '../server/pinta-actor-authorization'
 import { PintaCausalUnverifiedContent } from '../server/pinta-causal-content'
 import { pintaAccountStorageReady } from '../server/pinta-causal-eligibility'
@@ -94,12 +95,31 @@ const ActorUnit = z.strictObject({ opId: z.uuid() })
 type ItemContext = { params: Promise<{ itemId: string }> }
 type UnitContext = { params: Promise<{ opId: string }> }
 
-function reply(value: unknown, status = 200) {
-  return NextResponse.json(value, { status, headers: { 'cache-control': 'private, no-store' } })
+function reply(value: unknown, status = 200, headers: Record<string, string> = {}) {
+  return NextResponse.json(value, {
+    status,
+    headers: { 'cache-control': 'private, no-store', ...headers },
+  })
 }
 
 function error(status: number, reason: string, itemId?: string) {
   return reply({ reason, ...(itemId ? { itemId } : {}) }, status)
+}
+
+/**
+ * Virada, lote V1: a recusa da fonte das criações vira um motivo do protocolo causal. A fonte pausada
+ * (503) leva o `retry-after`: a fila causal deste aparelho guarda a unidade e tenta depois.
+ */
+const SOURCE_REASONS: Readonly<Record<string, { status: number; reason: string }>> = {
+  CREATION_SOURCE_MIGRATING: { status: 503, reason: 'source-migrating' },
+  CREATION_REOPEN_REQUIRED: { status: 409, reason: 'reopen-required' },
+  LEARNER_PROFILE_REMOVED: { status: 410, reason: 'profile-removed' },
+}
+function sourceRefusal(response: GatewayResponse): NextResponse | null {
+  const parsed = z.object({ error: z.object({ code: z.string() }) }).safeParse(response.body)
+  const known = parsed.success ? SOURCE_REASONS[parsed.data.error.code] : undefined
+  if (!known || known.status !== response.status) return null
+  return reply({ reason: known.reason }, response.status, creationSourceRetryHeaders(response))
 }
 
 /** A Members refusal without a causal reason keeps its meaning, never its internal message. */
@@ -210,7 +230,7 @@ export function createPintaCausalRoutes({
       throw new UpstreamFailure(
         body.success
           ? error(response.status, body.data.reason, body.data.itemId)
-          : error(response.status, upstreamReason(response.status)),
+          : (sourceRefusal(response) ?? error(response.status, upstreamReason(response.status))),
       )
     }
     return response.body
