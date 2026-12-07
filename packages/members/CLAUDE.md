@@ -677,8 +677,8 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
     nunca apaga.
 - **Pendente:**
   - F2b: a exclusão da criança (par Members, política `members-learner-v4`) já apaga as tentativas
-    e põe os endereços v2 na fila (`retireOwner`). A exclusão da conta adulta ainda não apaga as
-    tentativas da própria conta.
+    e põe os endereços v2 na fila (`retireOwner`). Adulto não tem tentativa (a atividade é só da
+    criança, na sessão de estudo: `CurrentActivityLearner`).
   - F2c: limpeza dos objetos v1 (`activity-attempts/<dono>/...`), que a fila não cobre: o CHECK
     `attempt_object_key_ck` só aceita o endereço v2. Os v1 das revisões de uma criança excluída
     ficam no R2. Precisa de migration (fila própria ou CHECK mais largo), depois da numeração do
