@@ -1,4 +1,6 @@
+import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
 import {
+  SCHOOL_CLASS_AGE_BANDS,
   SCHOOL_CLASS_SHIFT_LABELS,
   SCHOOL_ZAPPY_RULE_LABELS,
   type SchoolClassView,
@@ -10,8 +12,9 @@ import { Chip, EmptyCard, ErrorCard, Line, PageHead } from '../escola-ui'
 import { ClassActions, CreateClassForm, CreateYearForm } from './turmas-actions'
 
 /**
- * G7 Turmas (gestão e coordenação): as turmas do ano letivo com quem dá aula, os alunos, a regra do
- * Zappy e a Biblioteca Escolar; criar turma; a planilha das turmas do ano para baixar.
+ * G7 Turmas (gestão e coordenação): as turmas do ano letivo com a faixa (trilhas por faixa, U3:
+ * prancha Esc-Turmas), quem dá aula, os alunos, o ranking da turma, a regra do Zappy e a Biblioteca
+ * Escolar; criar turma; o fim do ano letivo e as faixas em uso.
  */
 export interface ClassesData {
   now: string
@@ -85,10 +88,16 @@ export function TurmasView({ data }: { data: ClassesData }) {
                       <h2 id={`turma-${klass.id}`}>{klass.name}</h2>
                       <Chip tone="mute">{SCHOOL_CLASS_SHIFT_LABELS[klass.shift]}</Chip>
                     </div>
+                    <Line label="Faixa da turma">
+                      <BandChip band={klass.ageBand} />
+                    </Line>
                     <Line label="Quem dá aula">
                       {teachers.length ? joinNames(teachers) : 'Ninguém ainda'}
                     </Line>
                     <Line label="Alunos">{`${klass.students} de ${klass.capacity}`}</Line>
+                    <Line label="Ranking da turma">
+                      {klass.rankingEnabled ? 'Ligado nos tablets' : 'Desligado'}
+                    </Line>
                     <Line label="Conversa com o Zappy">
                       {SCHOOL_ZAPPY_RULE_LABELS[klass.zappy]}
                     </Line>
@@ -110,10 +119,11 @@ export function TurmasView({ data }: { data: ClassesData }) {
               <Chip tone="mute">{`Termina em ${year.endsOn.split('-').reverse().join('/')}`}</Chip>
             </div>
             <p className="escola-sub">
-              No fim do ano você monta as turmas do ano seguinte. Quem continua na escola só muda de
-              turma e leva tudo junto. As turmas que se encerram têm os registros apagados 90 dias
-              depois; antes disso, a escola baixa a planilha das turmas. O que cada aluno criou
-              continua com a família.
+              Depois disso, cada aluno fica na faixa da turma ou na da idade, a que for maior, até
+              entrar numa turma do ano seguinte. No fim do ano você monta as turmas do ano seguinte.
+              Quem continua na escola só muda de turma e leva tudo junto. As turmas que se encerram
+              têm os registros apagados 90 dias depois; antes disso, a escola baixa a planilha das
+              turmas. O que cada aluno criou continua com a família.
             </p>
             <div className="escola-wrap">
               <a className="escola-btn2" href={`/api/escola/anos/${year.id}/planilha`} download>
@@ -124,8 +134,42 @@ export function TurmasView({ data }: { data: ClassesData }) {
         </div>
         <div className="escola-narrow">
           <CreateClassForm schoolYearId={year.id} teachers={data.teachers} />
+          <BandsInUse classes={active} />
         </div>
       </div>
     </>
+  )
+}
+
+/** O selo da faixa da turma, na cor dela. */
+function BandChip({ band }: { band: SchoolClassView['ageBand'] }) {
+  return (
+    <span
+      className="escola-band-chip"
+      style={{ backgroundColor: AGE_BAND_DEFINITIONS[band].defaultColor }}
+    >
+      {AGE_BAND_DEFINITIONS[band].defaultName}
+    </span>
+  )
+}
+
+/** "Faixas em uso" (prancha Esc-Turmas): quantos alunos em cada faixa, nas turmas vigentes. */
+function BandsInUse({ classes }: { classes: readonly SchoolClassView[] }) {
+  const rows = SCHOOL_CLASS_AGE_BANDS.flatMap((band) => {
+    const students = classes
+      .filter((klass) => klass.ageBand === band)
+      .reduce((sum, klass) => sum + klass.students, 0)
+    return classes.some((klass) => klass.ageBand === band) ? [{ band, students }] : []
+  })
+  if (rows.length === 0) return null
+  return (
+    <section className="escola-card" aria-labelledby="faixas-em-uso">
+      <h2 id="faixas-em-uso">Faixas em uso</h2>
+      {rows.map((row) => (
+        <Line key={row.band} label={<BandChip band={row.band} />}>
+          {plural(row.students, 'aluno', 'alunos')}
+        </Line>
+      ))}
+    </section>
   )
 }

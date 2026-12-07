@@ -71,7 +71,7 @@ describe('a regra do Zappy da escola junto da chave dos pais (E6)', () => {
   })
 
   test('revisão: a recusa da escola no consumo diz que foi a escola, com a frase do Members', async () => {
-    const message = 'A escola deixa o Zappy desligado até o 5º ano.'
+    const message = 'Na sua faixa, a escola deixa o Zappy desligado.'
     const members = {
       aiUsageConsume: async () => ({
         status: 200,

@@ -4,7 +4,6 @@ import { join } from 'node:path'
 import {
   addSchoolDays,
   INSTITUTION_GRADES,
-  isHighSchoolGrade,
   isSchoolClassTeacherRole,
   isSchoolContractInForce,
   isSchoolDay,
@@ -15,8 +14,8 @@ import {
   normalizeSchoolUnitName,
   normalizeSchoolYearLabel,
   SCHOOL_CONTRACT_NOTICE_DAYS,
-  SCHOOL_HIGH_SCHOOL_GRADES,
   schoolChargeDefaultDueOn,
+  schoolClassChoosesZappy,
   schoolClassZappyRule,
   schoolContractEndAfterNotice,
   schoolInvoiceKeyRefusal,
@@ -25,18 +24,21 @@ import {
 
 /** Sistema Zero Escola, lote E2 (04/12/2026): o vocabulário da escola. */
 describe('a escola no core (E2)', () => {
-  test('a regra do Zappy: desligada até o 5º, só na aula do 6º ao 9º, a da turma no médio', () => {
-    for (const grade of ['ef1', 'ef2', 'ef3', 'ef4', 'ef5'] as const)
-      expect(schoolClassZappyRule(grade, null)).toBe('desligado')
-    for (const grade of ['ef6', 'ef7', 'ef8', 'ef9'] as const)
-      expect(schoolClassZappyRule(grade, null)).toBe('em_aula')
-    // Até o 9º, o que vier escolhido não vale (o banco nem aceita gravar).
-    expect(schoolClassZappyRule('ef4', 'livre')).toBe('desligado')
-    expect(schoolClassZappyRule('ef7', 'livre')).toBe('em_aula')
-    expect(schoolClassZappyRule('em1', 'livre')).toBe('livre')
-    expect(schoolClassZappyRule('em3', 'desligado')).toBe('desligado')
-    expect(schoolClassZappyRule('em2', null)).toBe('em_aula')
-    expect(INSTITUTION_GRADES.filter(isHighSchoolGrade)).toEqual([...SCHOOL_HIGH_SCHOOL_GRADES])
+  test('a regra do Zappy pela faixa da turma (decisão de 07/12/2026, pelo guia)', () => {
+    // Faísca e Explorador: desligada. Construtor, Inventor e Arquiteto: só na aula.
+    for (const band of ['faisca', 'explorador'] as const)
+      expect(schoolClassZappyRule(band, null)).toBe('desligado')
+    for (const band of ['construtor', 'inventor', 'arquiteto'] as const)
+      expect(schoolClassZappyRule(band, null)).toBe('em_aula')
+    // Fora da Visionário, o que vier escolhido não vale (o banco nem aceita gravar).
+    expect(schoolClassZappyRule('explorador', 'livre')).toBe('desligado')
+    expect(schoolClassZappyRule('inventor', 'livre')).toBe('em_aula')
+    // Visionário: a da turma; sem escolha, só na aula.
+    expect(schoolClassZappyRule('visionario', 'livre')).toBe('livre')
+    expect(schoolClassZappyRule('visionario', 'desligado')).toBe('desligado')
+    expect(schoolClassZappyRule('visionario', null)).toBe('em_aula')
+    expect(schoolClassChoosesZappy('visionario')).toBe(true)
+    expect(schoolClassChoosesZappy('arquiteto')).toBe(false)
   })
 
   test('o aviso de 90 dias e o dia do calendário', () => {
@@ -120,8 +122,10 @@ describe('a escola no core (E2)', () => {
   test('o subpath roda no navegador: só tipos do index e do preço, sem zod', () => {
     const source = readFileSync(join(import.meta.dir, '../src/institutions/school.ts'), 'utf8')
     const imports = [...source.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1])
-    // E3: a vista das vagas vem de `./school-students` (também só o tipo).
-    expect(imports).toEqual(['../school-pricing', './index', './school-students'])
+    // E3: a vista das vagas vem de `./school-students` (também só o tipo). Trilhas por faixa: a faixa
+    // da turma, só o tipo.
+    expect(imports).toEqual(['../age-bands', '../school-pricing', './index', './school-students'])
+    expect(source).toContain("import type { AgeBand } from '../age-bands'")
     expect(source).toContain(
       "import type { SchoolMonthlyPrice, SchoolPriceBand } from '../school-pricing'",
     )

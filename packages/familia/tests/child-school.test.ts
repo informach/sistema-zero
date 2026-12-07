@@ -213,12 +213,12 @@ describe('as frases da escola do filho', () => {
   })
 
   test('quem desligou o Zappy, dito aos pais, sem travessão', () => {
-    for (const reason of ['ano', 'aula', 'turma', 'indisponivel', null] as const) {
+    for (const reason of ['faixa', 'aula', 'turma', 'indisponivel', null] as const) {
       const line = schoolZappyParentLine(reason, 'Theo')
       expect(line.includes('—')).toBe(false)
       expect(line.length).toBeGreaterThan(20)
     }
-    expect(schoolZappyParentLine('ano', 'Theo')).toContain('No ano de Theo')
+    expect(schoolZappyParentLine('faixa', 'Theo')).toContain('Na faixa de Theo')
   })
 
   test('o bilhete no navegador: o código do QR, a data digitada e a ordem dos perfis', () => {

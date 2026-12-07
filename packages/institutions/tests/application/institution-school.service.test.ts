@@ -375,7 +375,7 @@ describe('o ano letivo', () => {
 })
 
 describe('as turmas', () => {
-  test('até 40 alunos, ano escolar, turno e a regra do Zappy só no médio', async () => {
+  test('até 40 alunos, ano escolar, turno e a regra do Zappy pela faixa (escolhida só na Visionário)', async () => {
     const ctx = await montar()
     const { service, world, A, B } = ctx
     const { ano, quinto, sexto } = await anoComTurmas(ctx)
@@ -386,7 +386,8 @@ describe('as turmas', () => {
       capacity: 40,
       status: 'ativa',
       zappyRule: null,
-      zappy: 'desligado',
+      // O 5º ano é da faixa Construtor: o Zappy só na aula (decisão de 07/12/2026, pelo guia).
+      zappy: 'em_aula',
       ageBand: 'construtor',
       rankingEnabled: false,
       teachers: [],
@@ -466,6 +467,15 @@ describe('as turmas', () => {
     expect((await service.updateClass(A, medio.id, { zappyRule: null }, gestao)).zappy).toBe(
       'em_aula',
     )
+    // A turma que sai da faixa Visionário perde a escolha do Zappy (a faixa nova decide).
+    await service.updateClass(A, medio.id, { zappyRule: 'livre' }, gestao)
+    const saiu = await service.updateClass(A, medio.id, { ageBand: 'explorador' }, gestao)
+    expect([saiu.zappyRule, saiu.zappy]).toEqual([null, 'desligado'])
+    expect(
+      await falha(() =>
+        service.updateClass(A, medio.id, { ageBand: 'arquiteto', zappyRule: 'livre' }, gestao),
+      ),
+    ).toBeInstanceOf(SchoolInvalidError)
     // Trilhas por faixa: a faixa sugerida pelo ano escolar, a escolhida e o ranking da turma.
     expect([sexto.ageBand, sexto.rankingEnabled]).toEqual(['inventor', false])
     expect(medio.ageBand).toBe('visionario')
@@ -659,7 +669,8 @@ describe('quem dá aula na turma', () => {
         shift: 'manha',
         students: 0,
         status: 'ativa',
-        zappy: 'desligado',
+        // Faixa Construtor: o Zappy só na aula (decisão de 07/12/2026).
+        zappy: 'em_aula',
         libraryCovered: false,
       },
       {

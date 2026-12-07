@@ -41,7 +41,6 @@ import {
   SCHOOL_ENROLLMENT_END_REASONS,
   SCHOOL_ENROLLMENT_OPEN_STATUSES,
   SCHOOL_ENROLLMENT_STATUSES,
-  SCHOOL_HIGH_SCHOOL_GRADES,
   SCHOOL_IMPLANTATION_STEP_KINDS,
   SCHOOL_IMPORT_BATCH_STATUSES,
   SCHOOL_IMPORT_FILE_NAME_MAX,
@@ -65,6 +64,7 @@ import {
   SCHOOL_WORKSHOP_OFFERING_TITLE_MAX,
   SCHOOL_WORKSHOP_SCHEDULE_STATUSES,
   SCHOOL_YEAR_STATUSES,
+  SCHOOL_ZAPPY_CHOSEN_BAND,
   SCHOOL_ZAPPY_RULES,
   type SchoolActivityAudience,
   type SchoolActivityContentKind,
@@ -843,10 +843,11 @@ export const classes = institutionsSchema.table(
       'classes_capacity_check',
       sql`${t.capacity} between 1 and ${sql.raw(String(SCHOOL_CLASS_MAX_STUDENTS))}`,
     ),
-    // A regra do Zappy só no médio (no fundamental, o ano escolar decide).
+    // A regra do Zappy escolhida só na faixa Visionário (nas outras, a faixa decide; decisão de
+    // 07/12/2026, pelo Guia de Perfis Pedagógicos).
     check(
       'classes_zappy_rule_check',
-      sql`${t.zappyRule} is null or (${t.zappyRule} in (${sqlList(SCHOOL_ZAPPY_RULES)}) and ${t.grade} in (${sqlList(SCHOOL_HIGH_SCHOOL_GRADES)}))`,
+      sql`${t.zappyRule} is null or (${t.zappyRule} in (${sqlList(SCHOOL_ZAPPY_RULES)}) and ${t.ageBand} in (${sqlList([SCHOOL_ZAPPY_CHOSEN_BAND])}))`,
     ),
     check('classes_status_check', sql`${t.status} in (${sqlList(SCHOOL_CLASS_STATUSES)})`),
     check('classes_age_band_check', sql`${t.ageBand} in (${sqlList(SCHOOL_CLASS_AGE_BANDS)})`),

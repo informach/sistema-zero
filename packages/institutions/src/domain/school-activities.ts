@@ -13,6 +13,7 @@ import {
   type SchoolActivityStudentView,
   type SchoolActivityView,
   type SchoolAttemptsRequest,
+  type SchoolClassAgeBand,
   type SchoolClassSessionView,
   type SchoolContentRef,
   type SchoolEnrollmentStatus,
@@ -472,6 +473,8 @@ export interface FamilySchoolRecord {
 export interface ClassSessionStatusRecord {
   classId: string
   grade: InstitutionGrade
+  /** A faixa da turma: decide a regra do Zappy (decisão de 07/12/2026). */
+  ageBand: SchoolClassAgeBand
   zappyRule: SchoolZappyRule | null
   session: ClassSessionRecord | null
 }

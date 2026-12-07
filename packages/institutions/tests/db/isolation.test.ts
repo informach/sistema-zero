@@ -2492,9 +2492,15 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         '23514',
       ],
       [
-        'o Zappy escolhido no 6º ano',
+        'o Zappy escolhido fora da faixa Visionário',
         sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band, zappy_rule)
             values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'inventor', 'livre')`,
+        '23514',
+      ],
+      [
+        'o Zappy escolhido no médio com a faixa Arquiteto (a faixa decide, não o ano)',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band, zappy_rule)
+            values (${A}, ${semente.A.ano}, '1ª série B', 'em1', 'tarde', 'arquiteto', 'livre')`,
         '23514',
       ],
       [
@@ -2841,7 +2847,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       },
       gestao,
     )
-    expect([quinto.zappy, medio.zappy]).toEqual(['desligado', 'livre'])
+    // O 5º ano é da faixa Construtor: o Zappy só na aula (decisão de 07/12/2026).
+    expect([quinto.zappy, medio.zappy]).toEqual(['em_aula', 'livre'])
     expect(
       (
         (await erroDe(() =>
@@ -2924,7 +2931,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         grade: 'ef5',
         shift: 'manha',
         students: 0,
-        zappy: 'desligado',
+        zappy: 'em_aula',
         libraryCovered: true,
         teachers: [{ userId: PAULA, name: 'Paula Ribeiro' }],
       },
@@ -5284,6 +5291,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
 
   test('E4: a aula em sala no SQL de verdade: a janela do Zappy, a rota interna, o fim e duas aberturas ao mesmo tempo', async () => {
     const { C, quinto, sexto, PERFIL, paula, gestao, activities } = await escolaE4('escola-e4-aula')
+    // A regra desliga o Zappy nas faixas Faísca e Explorador: a turma do perfil passa ao 3º ano.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.classes
+        set grade = 'ef3', name = '3º ano A', age_band = 'explorador' where id = ${quinto.id}`),
+    )
     expect(
       await erroDe(() => activities.openSession(C, quinto.id, { zappyWindow: true }, paula)),
     ).toBeInstanceOf(SchoolInvalidError)
@@ -5304,7 +5316,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(
       await activities.classSessionStatus({ institutionId: C, classId: sexto.id }),
     ).toMatchObject({ open: true, zappy: 'em_aula', zappyOn: true, sessionId: aula.id })
-    // O 5º ano: a regra desliga o Zappy, com ou sem aula; o perfil acha a turma dele.
+    // O 3º ano (Explorador): a regra desliga o Zappy, com ou sem aula; o perfil acha a turma dele.
     expect(
       await activities.classSessionStatus({ institutionId: C, profileId: PERFIL }),
     ).toMatchObject({ classId: quinto.id, zappy: 'desligado', open: false, zappyOn: false })

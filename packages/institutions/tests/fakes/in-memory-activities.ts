@@ -948,6 +948,7 @@ class InMemoryActivitiesSystem implements SchoolActivitiesSystemRepository {
     return {
       classId: klass.id,
       grade: klass.grade,
+      ageBand: klass.ageBand,
       zappyRule: klass.zappyRule,
       session: session ? (({ institutionId: _, ...rest }) => ({ ...rest }))(session) : null,
     }

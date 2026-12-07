@@ -86,7 +86,7 @@ describe('o bilhete (F1 a F3)', () => {
     )
     on('POST', '/api/familia/confirmar', () => Response.json({ ok: true }))
     on('GET', `/api/familia/children/${child}/controls`, () =>
-      Response.json({ controls, school: { aiChat: false, reason: 'ano' } }),
+      Response.json({ controls, school: { aiChat: false, reason: 'faixa' } }),
     )
     render(
       <BilheteFlow
@@ -375,7 +375,7 @@ describe('a aba Escola (F5) e os combinados', () => {
       Response.json({ threads: [thread] }),
     )
     on('GET', `/api/familia/children/${child}/controls`, () =>
-      Response.json({ controls, school: { aiChat: false, reason: 'ano' } }),
+      Response.json({ controls, school: { aiChat: false, reason: 'faixa' } }),
     )
     render(<ChildSchoolPanel profileId={child} name="Theo" school={school} />)
     expect(screen.getByRole('heading', { name: 'Theo na escola' })).toBeTruthy()

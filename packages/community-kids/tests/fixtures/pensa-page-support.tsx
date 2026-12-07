@@ -91,12 +91,12 @@ describe('o /pensa com a conversa com o Zappy desligada (revisão da E6)', () =>
       body: {
         tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
         parentControls: { aiChat: true },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'ano' },
+        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
       },
     })
     const screen = await recado()
     expect(screen.type === KidsPensaAiOff).toBe(true)
-    expect(screen.props?.schoolReason).toBe('ano')
+    expect(screen.props?.schoolReason).toBe('faixa')
   })
 
   test('os pais desligaram: o recado da família (vence a escola)', async () => {
@@ -106,7 +106,7 @@ describe('o /pensa com a conversa com o Zappy desligada (revisão da E6)', () =>
       body: {
         tools: kidsTools(['studio', 'pinta', 'molda', 'pensa', 'ai']),
         parentControls: { aiChat: false },
-        schoolControls: { aiChat: false, rule: 'desligado', reason: 'ano' },
+        schoolControls: { aiChat: false, rule: 'desligado', reason: 'faixa' },
       },
     })
     const screen = await recado()

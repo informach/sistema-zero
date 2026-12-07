@@ -699,7 +699,7 @@ export function schoolClassView(
     capacity: record.capacity,
     status: record.status,
     zappyRule: record.zappyRule,
-    zappy: schoolClassZappyRule(record.grade, record.zappyRule),
+    zappy: schoolClassZappyRule(record.ageBand, record.zappyRule),
     ageBand: record.ageBand,
     rankingEnabled: record.rankingEnabled,
     teachers,

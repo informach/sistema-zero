@@ -1,5 +1,4 @@
 import {
-  isHighSchoolGrade,
   isInstitutionGrade,
   isSchoolClassAgeBand,
   isSchoolClassShift,
@@ -19,6 +18,7 @@ import {
   type SchoolUnitView,
   type SchoolYearView,
   type SchoolZappyRule,
+  schoolClassChoosesZappy,
   schoolRecordsDeleteAfter,
   schoolSeatsView,
   schoolYearTransitionAllowed,
@@ -73,7 +73,8 @@ const MESSAGES = {
   shift: 'Escolha o turno da turma.',
   capacity: `Cabem de 1 a ${SCHOOL_CLASS_MAX_STUDENTS} alunos por turma.`,
   capacityStudents: 'A turma já tem mais alunos do que isso.',
-  zappy: 'Até o 9º ano, a conversa com o Zappy segue o ano escolar.',
+  zappy:
+    'Só a turma da faixa Visionário escolhe a conversa com o Zappy; nas outras, a faixa decide.',
   zappyRule: 'Escolha como fica a conversa com o Zappy.',
   ageBand: 'Escolha a faixa etária da turma.',
   ranking: 'Diga se o ranking da turma aparece nos tablets.',
@@ -404,11 +405,12 @@ export class InstitutionSchoolService {
     if (!isSchoolClassShift(shift)) throw new SchoolInvalidError(MESSAGES.shift)
     const capacity =
       input.capacity === undefined ? SCHOOL_CLASS_MAX_STUDENTS : capacityOf(input.capacity)
-    const zappyRule = zappyOf(input.zappyRule ?? null)
-    if (zappyRule !== null && !isHighSchoolGrade(grade))
-      throw new SchoolInvalidError(MESSAGES.zappy)
     const ageBand = input.ageBand === undefined ? suggestedSchoolClassAgeBand(grade) : input.ageBand
     if (!isSchoolClassAgeBand(ageBand)) throw new SchoolInvalidError(MESSAGES.ageBand)
+    // A regra do Zappy pela faixa: só a turma Visionário escolhe (decisão de 07/12/2026).
+    const zappyRule = zappyOf(input.zappyRule ?? null)
+    if (zappyRule !== null && !schoolClassChoosesZappy(ageBand))
+      throw new SchoolInvalidError(MESSAGES.zappy)
     const rankingEnabled = rankingOf(input.rankingEnabled ?? false)
     const schoolYearId = input.schoolYearId?.toLowerCase() ?? ''
     const view = await this.access.write(institutionId, actor, async (tx) => {
@@ -476,12 +478,15 @@ export class InstitutionSchoolService {
         )
           throw new SchoolConflictError(MESSAGES.ageBandPast)
       }
+      // A escolha do Zappy vale só na faixa Visionário: a turma que sai dela perde a escolha.
+      const band = patch.ageBand ?? current.ageBand
       if (
         patch.zappyRule !== undefined &&
         patch.zappyRule !== null &&
-        !isHighSchoolGrade(current.grade)
+        !schoolClassChoosesZappy(band)
       )
         throw new SchoolInvalidError(MESSAGES.zappy)
+      if (!schoolClassChoosesZappy(band) && current.zappyRule !== null) patch.zappyRule = null
       if (patch.capacity !== undefined) {
         const students = (await tx.studentsByClass([classId])).get(classId) ?? 0
         if (patch.capacity < students) throw new SchoolConflictError(MESSAGES.capacityStudents)

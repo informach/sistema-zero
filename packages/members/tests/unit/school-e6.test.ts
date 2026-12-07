@@ -333,10 +333,17 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
 })
 
 describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
+  const BAND: Record<string, string> = {
+    ef4: 'explorador',
+    ef5: 'construtor',
+    ef7: 'inventor',
+    em2: 'visionario',
+  }
   const status = (grade: string, zappy: string, zappyOn: boolean) => ({
     institutionId: ESCOLA,
     classId: CONTRATO,
     grade,
+    ageBand: BAND[grade],
     zappy,
     open: zappyOn,
     sessionId: null,
@@ -364,11 +371,16 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
     expect(calls.n).toBe(0)
   })
 
-  test('até o 5º ano, desligado; do 6º ao 9º, só com a aula aberta; no médio, pela turma', async () => {
+  test('Faísca e Explorador, desligado; Construtor a Arquiteto, só com a aula aberta; Visionário, pela turma', async () => {
     expect(await zappy(true, status('ef4', 'desligado', false)).control(PERFIL)).toEqual({
       aiChat: false,
       rule: 'desligado',
-      reason: 'ano',
+      reason: 'faixa',
+    })
+    // O 5º ano é Construtor: o Zappy vale na aula aberta, não fica desligado pelo ano.
+    expect(await zappy(true, status('ef5', 'em_aula', false)).control(PERFIL)).toMatchObject({
+      aiChat: false,
+      reason: 'aula',
     })
     expect(await zappy(true, status('ef7', 'em_aula', false)).control(PERFIL)).toEqual({
       aiChat: false,
@@ -414,7 +426,7 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
     expect(calls.n).toBe(0)
     expect(await zappy(true, status('ef4', 'desligado', false)).parentView(PERFIL)).toEqual({
       aiChat: false,
-      reason: 'ano',
+      reason: 'faixa',
     })
     expect(await zappy(true, status('em2', 'livre', true)).parentView(PERFIL)).toEqual({
       aiChat: true,
@@ -448,7 +460,7 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
     const school = zappy(true, status('ef4', 'desligado', false))
     const parents = new ParentControlsService(repo, clock, undefined, school)
     expect(await parents.aiChatRefusal(actor)).toBe(
-      'A escola deixa o Zappy desligado até o 5º ano.',
+      'Na sua faixa, a escola deixa o Zappy desligado.',
     )
     expect(await parents.aiChatAllowed(actor)).toBe(false)
     repo.rows.set(PERFIL, {

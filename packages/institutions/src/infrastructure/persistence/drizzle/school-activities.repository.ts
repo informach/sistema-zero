@@ -982,7 +982,12 @@ export class DrizzleSchoolActivitiesSystemRepository implements SchoolActivities
     ref: { classId: string } | { profileId: string },
   ): Promise<ClassSessionStatusRecord | null> {
     return withStaff(this.db, async (tx) => {
-      const classColumns = { id: classes.id, grade: classes.grade, zappyRule: classes.zappyRule }
+      const classColumns = {
+        id: classes.id,
+        grade: classes.grade,
+        ageBand: classes.ageBand,
+        zappyRule: classes.zappyRule,
+      }
       const [found] =
         'classId' in ref
           ? await tx
@@ -1018,6 +1023,7 @@ export class DrizzleSchoolActivitiesSystemRepository implements SchoolActivities
       return {
         classId: found.id,
         grade: found.grade,
+        ageBand: found.ageBand,
         zappyRule: found.zappyRule,
         session: session ? sessionRecord(session) : null,
       }

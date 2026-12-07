@@ -142,7 +142,7 @@ describe('chaves dos pais: leitura e gravação', () => {
         control: async () => null,
         parentView: async (profileId: string) => {
           asked.push(profileId)
-          return { aiChat: false, reason: 'ano' as const }
+          return { aiChat: false, reason: 'faixa' as const }
         },
       },
     })
@@ -155,7 +155,7 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(await res.json()).toEqual({
       controls: DEFAULT_PARENT_CONTROLS,
       rankingDefault: true,
-      school: { aiChat: false, reason: 'ano' },
+      school: { aiChat: false, reason: 'faixa' },
     })
     expect(asked).toEqual([profileId])
 
@@ -322,7 +322,7 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
     const ctx = buildApp({
       internalToken: TOKEN,
       aiLimits: { daily: 5, monthly: 50 },
-      schoolZappy: { control: async () => ({ aiChat: false, rule: 'desligado', reason: 'ano' }) },
+      schoolZappy: { control: async () => ({ aiChat: false, rule: 'desligado', reason: 'faixa' }) },
     })
     const { accountId, profileId } = ids()
     ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
@@ -343,7 +343,7 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
     expect(body).toMatchObject({
       allowed: false,
       scope: 'school',
-      message: SCHOOL_AI_CHAT_REASON_LABELS.ano,
+      message: SCHOOL_AI_CHAT_REASON_LABELS.faixa,
     })
     expect(body.credits.dayRemaining).toBe(5)
   })
