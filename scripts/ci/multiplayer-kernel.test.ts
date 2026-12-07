@@ -39,6 +39,7 @@ test('um produtor confere o kernel antes de publicar os dois arquivos de teste',
 test.each([
   'studio-e2e-chromium',
   'studio-e2e-firefox',
+  'studio-e2e-firefox-webgl',
   'studio-e2e-webkit',
 ])('%s recebe o artefato da mesma revisão e o confere antes do navegador', (name) => {
   const consumer = jobs[name]!

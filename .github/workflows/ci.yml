@@ -1151,11 +1151,49 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright test --project=firefox --grep-invert @webgl
 
-      # As provas com WebGL de verdade (`@webgl`, o Jogo 3D do laboratório Multiplayer) precisam
-      # de GL: o runner não tem placa, e o Firefox sem tela não acha driver nem com o Mesa
-      # ("Exhausted GL driver options"). Com janela, sob o xvfb e o Mesa (GL por software), o
-      # WebGL abre. Medido em 07/12/2026: a instalação leva ~10 s e a prova do laboratório,
-      # ~11 s. Só as provas marcadas rodam com janela; o resto do Firefox segue sem tela.
+      - name: Publicar diagnóstico Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-playwright-firefox
+          path: packages/studio/.cache/playwright-results
+          retention-days: 7
+
+  # As provas com WebGL de verdade (`@webgl`, os motores 3D do laboratório Multiplayer) precisam
+  # de GL: o runner não tem placa, e o Firefox sem tela não acha driver nem com o Mesa
+  # ("Exhausted GL driver options"). Com janela, sob o xvfb e o Mesa (GL por software), o WebGL
+  # abre. Job próprio, em paralelo ao studio-e2e-firefox: no mesmo job, o passo de segurança
+  # (13 a 17 min) mais estas provas passavam do limite de 20 min (07/12/2026, run 47927502920).
+  studio-e2e-firefox-webgl:
+    name: studio-e2e-firefox-webgl
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para o simulador
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      - name: Instalar Firefox do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps firefox
+
       - name: GL por software e tela virtual para o WebGL do Firefox
         run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
 
@@ -1167,7 +1205,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: studio-playwright-firefox
+          name: studio-playwright-firefox-webgl
           path: packages/studio/.cache/playwright-results
           retention-days: 7
 
@@ -1283,7 +1321,7 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
+    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04
