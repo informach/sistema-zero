@@ -71,6 +71,9 @@ export function capturePythonObjectiveReferences(input: {
     },
   })
 }
+export type LessonPythonObjectiveContext = Parameters<LessonObjectiveReferenceReader['read']>[0] & {
+  structureRevision: string
+}
 /** Reads only this section's private examples after current lesson authorization.
  * Absence may use the pinned initial project; invalid authoring can never fall back.
  */
@@ -85,9 +88,14 @@ export async function captureLessonPythonObjectiveReferences(input: {
   structureRevision: string
   initialProject?: unknown
   signal: AbortSignal
-  authorize(signal: AbortSignal): Promise<void>
+  /** Must revalidate this full structure/workspace/criteria revision and current
+   * access. A lesson access check alone is insufficient. */
+  assertContext(
+    signal: AbortSignal,
+    expected: Readonly<LessonPythonObjectiveContext>,
+  ): Promise<void>
 }): Promise<PythonObjectiveReferenceLease> {
-  const { reader, authorize, signal, userId, accountId } = input
+  const { reader, assertContext, signal, userId, accountId } = input
   const scope = Object.freeze({
     lessonId: input.lessonId,
     blockId: input.blockId,
@@ -95,18 +103,19 @@ export async function captureLessonPythonObjectiveReferences(input: {
     contentRevision: input.contentRevision,
   })
   const structureRevision = input.structureRevision
+  const expected = Object.freeze({ ...scope, structureRevision })
   const initial =
     input.initialProject === undefined ? undefined : copyStudioProjectJson(input.initialProject)
   const assertCurrent = async (signal: AbortSignal) => {
     signal.throwIfAborted()
-    await awaitWithSignal(() => authorize(signal), signal)
+    await awaitWithSignal(() => assertContext(signal, expected), signal)
     signal.throwIfAborted()
     if (!(await awaitWithSignal(() => reader.isCurrent(scope), signal)))
       throw new LearningConflictError()
     signal.throwIfAborted()
   }
   signal.throwIfAborted()
-  await awaitWithSignal(() => authorize(signal), signal)
+  await awaitWithSignal(() => assertContext(signal, expected), signal)
   signal.throwIfAborted()
   const selected = await awaitWithSignal(() => reader.read(scope), signal)
   if (!selected) throw new LearningConflictError()

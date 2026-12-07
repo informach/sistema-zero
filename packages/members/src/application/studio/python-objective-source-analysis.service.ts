@@ -71,9 +71,14 @@ export class PythonObjectiveSourceAnalysisService {
     const project = StudioProjectDocumentSchema.parse(copyStudioProjectJson(input.project))
     if (project.programmingLanguage !== 'python')
       throw new StudioPythonProjectCheckUnavailableError()
-    const checks = SectionPythonProjectCheckDraftSchema.array().parse(
-      copyStudioProjectJson(input.checks),
-    )
+    let checks: SectionPythonProjectCheck[]
+    try {
+      checks = SectionPythonProjectCheckDraftSchema.array().parse(
+        copyStudioProjectJson(input.checks),
+      )
+    } catch {
+      throw new StudioPythonProjectCheckUnavailableError()
+    }
     const ownerSha256 = createHash('sha256')
       .update(canonicalJson([accountId, userId]))
       .digest('hex')
@@ -168,8 +173,10 @@ export class PythonObjectiveSourceAnalysisService {
         void response.body?.cancel().catch(() => {})
         throw new StudioPythonProjectCheckUnavailableError()
       }
-      const deployment = await verifyStudioPythonDeployment(
-        await readJsonBodyWithLimit(response, 2 * 1024 * 1024, metadataSignal),
+      const metadata = await readJsonBodyWithLimit(response, 2 * 1024 * 1024, metadataSignal)
+      const deployment = await awaitWithSignal(
+        () => verifyStudioPythonDeployment(metadata),
+        metadataSignal,
       )
       if (
         deployment.release.manifestSha256 !== selected.manifestSha256 ||

@@ -51,7 +51,7 @@ async function fixture() {
     reader,
     initialProject: project,
     signal: new AbortController().signal,
-    async authorize() {
+    async assertContext() {
       if (!allowed) throw new Error('withdrawn lesson authority')
     },
   }
@@ -175,4 +175,29 @@ test('generic destination leases bind kind/id/revision and respect abort without
   await expect(pending).rejects.toThrow()
   release.resolve()
   expect(lease.identity.kind).toBe('library')
+})
+
+test('a changed structure or workspace invalidates the lease even when block content revision is still current', async () => {
+  const f = await fixture()
+  let structureCurrent = true
+  const original = f.input.assertContext
+  const input = {
+    ...f.input,
+    async assertContext(
+      signal: AbortSignal,
+      expected: Readonly<
+        import('../../src/application/studio/python-objective-references').LessonPythonObjectiveContext
+      >,
+    ) {
+      signal.throwIfAborted()
+      expect(expected.structureRevision).toBe(f.input.structureRevision)
+      expect(expected.sectionId).toBe(f.input.sectionId)
+      await original()
+      if (!structureCurrent) throw new Error('structure revision changed')
+    },
+  }
+  const lease = await captureLessonPythonObjectiveReferences(input)
+  structureCurrent = false
+  await expect(lease.assertCurrent(input.signal)).rejects.toThrow('structure revision changed')
+  expect(f.counts().reads).toBe(1)
 })

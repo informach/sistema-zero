@@ -197,7 +197,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         structureRevision: 'd'.repeat(32),
         reader: reader(),
         signal: new AbortController().signal,
-        async authorize() {},
+        async assertContext() {},
       })
       const models = await lease.read(new AbortController().signal)
       expect(models.solution?.name).toBe('PRIVATE PYTHON SOLUTION')
