@@ -56,6 +56,15 @@ export const StudioPythonNamespaceSdkSchema = z
         }),
       )
       .max(limits.bindingScopes),
+    cacheAliases: z
+      .array(
+        z.strictObject({
+          name: StudioPythonModuleNameSchema,
+          module: StudioPythonModuleNameSchema,
+        }),
+      )
+      .max(limits.bindingScopes)
+      .optional(),
     mainGlobals: z.array(initial).max(limits.bindings),
     builtins: z.array(initial).max(limits.bindings),
   })
@@ -63,6 +72,24 @@ export const StudioPythonNamespaceSdkSchema = z
     const fail = (message: string) => ctx.addIssue({ code: 'custom', message })
     const modules = new Map(sdk.modules.map((module) => [module.name, module]))
     if (modules.size !== sdk.modules.length) fail('O contrato SDK repete um módulo.')
+    const aliases = new Map((sdk.cacheAliases ?? []).map((alias) => [alias.name, alias.module]))
+    if (aliases.size !== (sdk.cacheAliases?.length ?? 0))
+      fail('O contrato SDK repete um alias de cache.')
+    for (const alias of sdk.cacheAliases ?? []) {
+      const target = modules.get(alias.module)
+      if (alias.name === '__main__' || modules.has(alias.name) || !target?.preloaded)
+        fail('O alias SDK não corresponde a um módulo pré-carregado.')
+      if (alias.name.includes('.')) {
+        const parentName = alias.name.slice(0, alias.name.lastIndexOf('.'))
+        const parent = modules.get(aliases.get(parentName) ?? parentName)
+        const member = alias.name.slice(alias.name.lastIndexOf('.') + 1)
+        if (
+          !parent?.preloaded ||
+          !parent.members?.some((entry) => entry.name === member && entry.module === alias.module)
+        )
+          fail('O alias SDK não corresponde ao atributo do pai.')
+      }
+    }
     let names = sdk.mainGlobals.length + sdk.builtins.length
     for (const module of sdk.modules) {
       if (module.name === '__main__') fail('O SDK não pode substituir o módulo do projeto.')

@@ -233,3 +233,36 @@ test('closed budgets, duplicate paths, misplaced facts and cyclic inputs fail be
   Reflect.set(raw.sdk, 'cycle', raw)
   expect(() => prepareStudioPythonNamespace(raw)).toThrow(ProjectSymbolResolutionError)
 })
+
+test('SDK cached aliases preserve canonical identity and require an explicit loaded parent attribute', () => {
+  const modules: StudioPythonNamespaceSdk['modules'] = [
+    {
+      name: 'bridge',
+      kind: 'module',
+      preloaded: true,
+      members: [{ name: 'nested', module: 'implementation' }],
+      starExports: 'public',
+    },
+    { name: 'implementation', kind: 'module', preloaded: true, members: [], starExports: 'public' },
+  ]
+  expect(
+    StudioPythonNamespaceSdkSchema.safeParse({
+      ...sdk(),
+      modules,
+      cacheAliases: [{ name: 'bridge.nested', module: 'implementation' }],
+    }).success,
+  ).toBe(true)
+  for (const cacheAliases of [
+    [{ name: '__main__', module: 'implementation' }],
+    [{ name: 'bridge', module: 'implementation' }],
+    [{ name: 'bridge.missing', module: 'implementation' }],
+    [{ name: 'alias', module: 'missing' }],
+    [
+      { name: 'alias', module: 'implementation' },
+      { name: 'alias', module: 'implementation' },
+    ],
+  ])
+    expect(
+      StudioPythonNamespaceSdkSchema.safeParse({ ...sdk(), modules, cacheAliases }).success,
+    ).toBe(false)
+})

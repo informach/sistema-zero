@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { chmod, copyFile, mkdir, open, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
+import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
 import {
   studioPythonLogicalFiles,
   studioPythonRuntimeRoute,
@@ -86,19 +87,20 @@ for (const scenario of [
       const main =
         id === 'solution'
           ? encoder.encode(
-              'ready=False\ndef local(ready): return ready\nraise RuntimeError("author-code-must-not-execute")\n',
+              'from own_helper import value as copied\nimport own_helper as helper\nready=False\ndef local(ready): return ready\nraise RuntimeError("author-code-must-not-execute")\n',
             )
           : scenario === 'invalid-source' && id === 'learner'
             ? encoder.encode('return 1\n')
             : new Uint8Array(
                 Buffer.from(
-                  '# coding: latin-1\nação=False\ndef local(ação): return ação\nraise RuntimeError("learner-or-author-code-must-not-execute")\n',
+                  '# coding: latin-1\nfrom own_helper import value as copied\nimport own_helper as helper\nação=False\ndef local(ação): return ação\nraise RuntimeError("learner-or-author-code-must-not-execute")\n',
                   'latin1',
                 ),
               )
       const sources = new Map([
         ['main.py', main],
         ['empty.pyi', new Uint8Array(0)],
+        ['own_helper.py', encoder.encode('value=False\n')],
         [
           'namespace_probe.py',
           encoder.encode(
@@ -414,6 +416,46 @@ for (const scenario of [
     assert.equal(facts.imports[2]!.module, null)
   }
   if (scenario === 'valid' || scenario === 'service-adapter') {
+    for (const input of request.inputs) {
+      const result = report.inputs.find((result) => result.id === input.id)!
+      const bindings = new Map(result.files.map((file) => [file.path, file.structure!.bindings]))
+      const projection = prepareStudioPythonNamespace({
+        revision: input.snapshot.revision,
+        runtimeManifestSha256: input.snapshot.configuration.runtime.manifestSha256,
+        compilerFeatures: build.manifest.features,
+        entrypoint: input.snapshot.configuration.python.entrypoint,
+        files: input.snapshot.files.map((file) => ({
+          path: file.path,
+          ...(bindings.has(file.path) ? { bindings: bindings.get(file.path) } : {}),
+        })),
+        directories: input.snapshot.directories,
+        sdk: {
+          runtimeManifestSha256: input.snapshot.configuration.runtime.manifestSha256,
+          modules: [],
+          mainGlobals: [],
+          builtins: [],
+        },
+      })
+      assert.deepEqual(
+        projection.modules().map((module) => module.module),
+        ['__main__', 'own_helper'],
+      )
+      const copied = projection.lookup({ module: '__main__', path: ['copied'] })
+      const live = projection.lookup({ module: '__main__', path: ['helper', 'value'] })
+      assert.equal(copied.status, 'candidate')
+      assert.equal(live.status, 'candidate')
+      if (copied.status !== 'candidate' || live.status !== 'candidate')
+        throw new Error('Native multi-file projection required.')
+      assert.equal(copied.storage.module, '__main__')
+      assert.equal(copied.storage.name, 'copied')
+      assert.equal(live.storage.module, 'own_helper')
+      assert.equal(live.storage.name, 'value')
+      assert.deepEqual(copied.value, live.value)
+      assert.equal(copied.value.kind, 'declaration')
+      // These remain declaration candidates: none of the raises/import probes
+      // in author/learner fixtures may run during analysis or namespace projection.
+    }
+
     const source = (id: 'learner' | 'initial' | 'solution') =>
       report.inputs
         .find((input) => input.id === id)!

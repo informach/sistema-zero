@@ -39,6 +39,7 @@ def observe():
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 for name in payload["preloaded"]:importlib.import_module(name)
+                for alias in payload["cacheAliases"]:sys.modules[alias["name"]]=sys.modules[alias["module"]]
                 for item in payload["mainGlobals"]:
                     module=importlib.import_module(item["target"]["module"])
                     main.__dict__[item["name"]]=module if item["target"]["member"] is None else getattr(module,item["target"]["member"])
@@ -99,7 +100,7 @@ def origin(module,file,name,event=None):
     if event is not None:result["event"]=event
     return result
 
-def case(identity,sources,probes,entrypoint="main.py",sdk_sources=None,modules=None,main_globals=None,builtins=None,directories=None,actions=None,error=False,drop_namespace=(),run=True):
+def case(identity,sources,probes,entrypoint="main.py",sdk_sources=None,modules=None,main_globals=None,builtins=None,directories=None,actions=None,error=False,drop_namespace=(),run=True,cache_aliases=None):
     facts=[]
     for name,source in sources.items():
         row={"path":name}
@@ -110,10 +111,11 @@ def case(identity,sources,probes,entrypoint="main.py",sdk_sources=None,modules=N
             if name in drop_namespace:row["bindings"].pop("namespace")
         facts.append(row)
     contract={"runtimeManifestSha256":PIN,"modules":modules or [],"mainGlobals":main_globals or [],"builtins":builtins or []}
+    if cache_aliases is not None:contract["cacheAliases"]=cache_aliases
     value={"id":identity,"input":{"revision":"b"*64,"runtimeManifestSha256":PIN,"compilerFeatures":["python-public-namespace-v1"],"entrypoint":entrypoint,"files":facts,"directories":directories or [],"sdk":contract},"probes":probes,"analysisError":error}
     if run:
         # Host expected answers/metadata and native facts are deliberately absent.
-        payload={"entrypoint":entrypoint,"sources":sources,"sdkSources":sdk_sources or {},"directories":directories or [],"preloaded":[item["name"] for item in contract["modules"] if item["preloaded"]],"mainGlobals":contract["mainGlobals"],"actions":actions or [],"probes":[{key:item[key] for key in ("module","path","args") if key in item} for item in probes]}
+        payload={"entrypoint":entrypoint,"sources":sources,"sdkSources":sdk_sources or {},"directories":directories or [],"preloaded":[item["name"] for item in contract["modules"] if item["preloaded"]],"mainGlobals":contract["mainGlobals"],"cacheAliases":contract.get("cacheAliases",[]),"actions":actions or [],"probes":[{key:item[key] for key in ("module","path","args") if key in item} for item in probes]}
         completed=subprocess.run([sys.executable,"-I","-B",str(pathlib.Path(__file__).resolve()),"--observe"],input=json.dumps(payload),text=True,capture_output=True,timeout=8,check=True)
         value["observations"]=json.loads(completed.stdout)
     CASES.append(value)
@@ -170,6 +172,8 @@ case("builtin-alias-before-module-shadow",{"main.py":"size=len\nlen=7\n"},[probe
 case("root-sdk-alias-cannot-hide-import-state-change",{"main.py":"import sys\nhandle=sys\nhandle.path.append('unused-path')\nvalue=1\n"},[],modules=[sdk_module("sys",["path"],preloaded=True)],error=True)
 case("root-imported-builtin-alias-cannot-hide-exec",{"main.py":"from builtins import exec as run\nexecute=run\nexecute('value=1')\n"},[],modules=[sdk_module("builtins",["exec"],preloaded=True)],error=True)
 case("project-package-path-mutation-is-inconclusive",{"main.py":"import package as p\np.__path__.append('unused-path')\n","package/__init__.py":"value=1\n"},[],error=True)
+
+case("cached-sdk-alias-retains-actual-module-identity",{"main.py":"import os.path as paths\nfrom os.path import join as combine\n"},[probe("paths",origin={"kind":"module","module":"posixpath"}),probe("combine","a/b",args=["a","b"],origin={"kind":"external","module":"posixpath","name":"join"})],modules=[sdk_module("os",[{"name":"path","module":"posixpath"}],preloaded=True),sdk_module("posixpath",["join"],preloaded=True)],cache_aliases=[{"name":"os.path","module":"posixpath"}])
 
 assert len(CASES)>=45
 pathlib.Path("python-namespace-project-fixtures.json").write_text(json.dumps(CASES,ensure_ascii=True,separators=(",",":")),encoding="utf-8")

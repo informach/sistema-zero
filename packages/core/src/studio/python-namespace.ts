@@ -164,6 +164,7 @@ export function prepareStudioPythonNamespace(input: {
   const builtinNames = new Map(sdk.builtins.map((entry) => [entry.name, entry]))
   const modules = new Map<string, Module>()
   const sourceModules: Module[] = []
+  const cachedAliases = new Map<string, Module>()
   const maxModules = limits.bindingScopes * 2
   const setSlot = (
     module: Module,
@@ -461,7 +462,7 @@ export function prepareStudioPythonNamespace(input: {
   const load = (name: string): Module => {
     spend()
     if (!StudioPythonModuleNameSchema.safeParse(name).success) unresolved()
-    const cached = modules.get(name)
+    const cached = modules.get(name) ?? cachedAliases.get(name)
     if (cached) return cached
     if (name === '__main__') return unresolved()
     const parentName = name.includes('.') ? name.slice(0, name.lastIndexOf('.')) : null
@@ -503,6 +504,7 @@ export function prepareStudioPythonNamespace(input: {
   // Explicitly preloaded SDK modules outrank project paths; no hardcoded stdlib
   // list is substituted for this contract. Values are declarations, not state proof.
   for (const descriptor of sdk.modules) if (descriptor.preloaded) loadSdk(descriptor.name)
+  for (const alias of sdk.cacheAliases ?? []) cachedAliases.set(alias.name, loadSdk(alias.module))
   project('__main__', entrypoint, entrypoint.slice(0, -3), 'module')
   for (const module of sourceModules)
     for (const path of module.facts?.namespace?.mutations ?? []) invalidate(module, path)
