@@ -20,6 +20,22 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
   trava de uso da IA (`ai-usage:<conta>`) vem logo depois da trava da conta, na mesma ordem da
   purga da conta antiga.
 
+- Destinos aprovados pela direção (07/12/2026), na política members v6: os nove `ambiguous_lesson_*`
+  e `ambiguous_certificates_issued` ficam como `ambiguous_preserved` (na dúvida, não se apaga o que
+  pode ser da criança de UUID igual) e não travam; `creation_history_adult_decisions` e
+  `creation_history_unclassified_decisions` ficam como `staff_record`; as avaliações de curso do
+  sujeito adulto saem, e `ambiguous_course_ratings` passa a contar só o sujeito adulto (a da criança
+  de UUID igual não trava mais). Continuam travando: `teacher_threads` e
+  `conversation_history_unqualified` (recados antigos não importados).
+
+- Hub v4 (decisão da direção, 07/12/2026, `adult-removal-native-erasure.ts`): os tópicos do adulto
+  saem, ou ficam no lugar como "Conteúdo removido" (sem texto, sem capa, autor
+  `00000000-0000-0000-0000-000000000000`) quando outra pessoa respondeu; o mesmo nos comentários com
+  resposta; os jogos publicados saem com os arquivos na fila; os anexos saem com a chave exata na
+  fila `attachment_object_cleanups`; as reservas são aposentadas (só as do autor adulto). Denúncias,
+  recursos e moderação ficam como `staff_record`; os antigos sem classificação, como
+  `ambiguous_preserved`. O conflito de vínculo continua travando.
+
 ## Grupo (a): já zero para um responsável comum
 
 - `learning_conversations`: apagadas (`conversation-adult-erasure.repository.ts`). Ressalvas: a
@@ -31,11 +47,7 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
 
 ## Grupo (b): dado só do adulto, ainda retido (falta apagar)
 
-- Hub: `native_threads`, `native_comments`, `native_attachments` e
-  `native_publication_reservations`, só contados (`adult-removal-native-inventory.ts`); os antigos
-  sem classificação `ambiguous_reactions`, `ambiguous_read_state`, `ambiguous_mutes_bans`,
-  `ambiguous_threads`, `ambiguous_comments` e `ambiguous_moderation_seen` (resíduo da tabela antiga
-  `moderation_seen`).
+- (Hub: resolvido na v4, acima.)
 
 ## Grupo (c): envolve criança ou outra pessoa (precisa de destino próprio)
 
@@ -51,6 +63,22 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
   `hub_subject_binding_conflicts` (conflito de integridade, revisão manual).
 
 ## Escritores ainda sem cerca durante a purga (Reviews046, 002)
+
+**Cercados em 07/12/2026 (primeiro lote):** `lockLearningOwner` recusa o sujeito adulto declarado
+depois do recibo (`isAdultNamespaceClosed`), o que cobre `learning.repository`, quiz e entregas do
+Estúdio (os registros carregam `subjectKind`) e o prêmio da gamificação de curso adulto; a
+avaliação de curso do sujeito adulto passa por `fenceAdultAccountWrite` (trava da conta + namespace
+aberto); a criação de projeto do Pensa adulto confere o namespace depois da trava de uso da IA.
+**Lote 2:** o certificado de curso adulto do próprio adulto passa por `fenceAdultAccountWrite`; a
+reserva de uso da IA adulta confere o namespace depois da trava da conta e de uso da IA; o
+construtor do Estúdio já estava cercado (`assertCreationSubjectOpen`), e o Estúdio selado e o Pinta
+passam pelo armazenamento novo e pela virada. Faltam: avatar/quarto/Morada (a conferir se o adulto
+tem), `teacher-thread.repository` (escritor antigo, desligado fora do modo `legacy`) e, no Hub,
+`showcase-delivery` e `studio-event`.
+
+**Lote 3 (Hub):** a publicação do Estúdio sem autoridade de aula, com o público adulto declarado e
+autor igual à conta, toma a trava do sujeito adulto (a mesma da purga) e recusa depois do recibo
+(`assertLearningSubjectOpen`).
 
 Risco comum: a requisição espera a trava da purga e grava depois do recibo; a repetição devolve o
 recibo antigo e o dado que voltou não aparece.
