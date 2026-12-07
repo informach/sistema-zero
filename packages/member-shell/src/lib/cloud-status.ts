@@ -33,7 +33,7 @@ export const CLOUD_STATUS_COPY = {
   error: { label: 'Não consegui guardar', text: 'Não consegui guardar na sua conta.' },
   // Virada, lote V6: a pausa da virada. Curto e calmo: o trabalho está neste aparelho.
   migrating: {
-    label: 'Guardado neste aparelho',
+    label: 'Guardado no aparelho',
     text: 'Estamos organizando as criações. Seu trabalho está guardado neste aparelho e vai para a conta daqui a pouco.',
   },
 } as const
