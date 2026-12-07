@@ -1611,3 +1611,14 @@ de dois segundos, incluindo espera do pool. Não redirecionar ao principal da
 família. Gateway permite apenas Members, nunca JWT ou identidade do navegador.
 A finalização de remoção valida cleanup V5 de Members por owner/operação/hash,
 e conserva os dois pares originais; recibos históricos continuam válidos.
+
+## Irmãos na sessão de estudo (07/12/2026)
+
+`GET /auth/profile-session/siblings` também atende a sessão de estudo (`x-auth-kids-context:
+student`, sem conta): `ListSiblingsService.executeForStudent` lê `listFamilySiblings`, os outros
+perfis ativos e prontos da mesma família ativa, com o apelido público (o mesmo `displayName` da
+sessão de perfil antiga). A criança fora da guarda nova recebe a lista vazia. Motivo: depois da
+passagem das famílias legadas para o modelo novo, a criança entra pelo código do Família, e os
+nomes dos irmãos no Arquipélago (recordes, visitas) vinham vazios. Prova SQL em
+`tests/db/family-identity.test.ts`.
+

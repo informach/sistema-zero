@@ -247,13 +247,17 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
         },
         { body: t.Optional(SelectProfileSessionBody), params: ProfileIdParams },
       )
-      // Os irmãos da criança (Arquipélago, fase3-12): SÓ na sessão de perfil, só id e nome dos
-      // outros perfis ativos e prontos da mesma conta. Fora da sessão de perfil, 403.
+      // Os irmãos da criança (Arquipélago, fase3-12): na sessão de perfil antiga (os outros perfis
+      // prontos da mesma conta) ou na sessão de estudo (os da mesma família). Só id e nome; fora
+      // da sessão da criança, 403.
       .get('/profile-session/siblings', ({ headers }) => {
         const actor = ensureOrigin(headers)
         const accountUserId = headers['x-auth-account-id']?.trim()
-        if (!accountUserId) throw new ForbiddenError('Os irmãos só aparecem na sessão de perfil')
-        return deps.listSiblings.execute(accountUserId, actor.id)
+        if (accountUserId) return deps.listSiblings.execute(accountUserId, actor.id)
+        // A sessão de estudo da criança (o código do Família): os irmãos da mesma família.
+        if (resolveGatewayKidsContext(headers)?.kind === 'student')
+          return deps.listSiblings.executeForStudent(actor.id)
+        throw new ForbiddenError('Os irmãos só aparecem na sessão da criança')
       })
       // Sair do perfil para a área dos pais — gateado pela SENHA do responsável.
       .post(
