@@ -4907,7 +4907,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `canonical-retirement-promotion-fence` 1, `cross-domain-generation-anchor` 3,
   `learning-canonical-creations` 8, `learning-pinta-causal` 7, `numbered-creation-intent` 10).
 
-### Virada, lote V2: apagar nos dois armazenamentos, em qualquer modo (commit local, até o gate)
+### Virada, lote V2: apagar nos dois armazenamentos, em qualquer modo (commit local)
 
 - **O que muda.** A purga da conta, a remoção adulta e o apagamento de um sujeito apagam as
   criações no armazenamento antigo (V1) também com a fonte em `frozen` ou `canonical`. Antes, o
@@ -4942,19 +4942,35 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - **O Pensa na pausa.** A cópia e a restauração do jogo recebem o 503 da pausa com o
   `retry-after`, como as outras rotas das criações. O cliente espera e manda o mesmo pedido de
   novo, até duas vezes. Nenhum texto novo de tela.
-- **Migrations (geradas em cima da 0291).** A gerada `legacy_creation_erasure_intents` (a tabela da
-  intenção) e a custom `legacy_creation_erasure_guard` (o bloco na função da fonte, as funções da
-  intenção e os seis gatilhos por linha). A custom trava as seis tabelas sem esperar: um pre-deploy
-  ocupado falha e é repetido, como a 0285.
+- **Migrations (em cima da 0291 do lote V1).** A gerada `0292_legacy_creation_erasure_intents` (a
+  tabela da intenção) e a custom `0293_legacy_creation_erasure_guard` (o bloco na função da fonte,
+  as funções da intenção e os seis gatilhos por linha). A custom trava as seis tabelas sem esperar:
+  um pre-deploy ocupado falha e é repetido, como a 0285.
+- **A exclusão da criança (Família).** Com a fonte pausada, o par não recebe mais pendência e
+  termina, apagando o V1 também. O teste dela mudou para isso. A nota "Pendência da função" da
+  seção da exclusão da criança no `packages/members/CLAUDE.md` fica para a Família atualizar.
 - **Riscos em aberto.**
   - A intenção vale pelo número da transação. Um banco restaurado em outro cluster pode repetir um
     número antigo (o mesmo risco da peça 1).
   - Na remoção adulta, uma cópia de galeria sem pasta conhecida fica, registrada só no recibo do
     sujeito.
   - O aviso da pausa dos crons sai uma vez por passada do claim (até 25 por rodada do worker).
-- **Testes até o gate.** Members: `legacy-creation-erasure-guard` (9: a função da fonte é a 0219
-  mais um bloco, o gatilho por linha nas seis tabelas e antes das cercas, a tabela da intenção),
+  - A remoção adulta roda mais comandos na janela de 2 s do propósito. Medido no banco real, com a
+    fonte pausada: cerca de 0,35 a 0,39 s com 48 criações V1, 48 canônicas, 16 cabeças seladas e 4
+    unidades do Pinta.
+- **Testes.** Members: `legacy-creation-erasure-guard` (9: a 0293 é a 0219 mais um bloco, o
+  gatilho por linha nas seis tabelas e antes das cercas, a 0292 igual ao esquema),
   `legacy-creation-erasure` (8: a ordem da purga, as pastas do job, a retirada quieta) e
   `creation-subject-erasure` (27, com o V1 apagado em `frozen` e `canonical`). Member-shell:
   `creation-cleanup-routes` (26), `pensa-protection` (9), `pensa-routes` (7) e
-  `pensa-source-pause` (4). No banco real, depois da geração: `legacy-creation-erasure`.
+  `pensa-source-pause` (4).
+- **No Postgres real** (todas as migrations, 0293 incluída): `legacy-creation-erasure` (10: em
+  `legacy` nada muda; em `frozen` e em `canonical`, simulado no banco descartável, os três
+  apagadores apagam o V1 e o canônico deles e agendam as pastas com o recibo, o irmão, o adulto e a
+  outra família ficam, as cercas deixam passar, outro dono, sem intenção, INSERT, UPDATE e TRUNCATE
+  seguem com PZ003, os crons param quietos, a medida da remoção adulta e o inventário dos
+  gatilhos), `adult-removal-native-inventory` (7, com as criações do adulto apagadas),
+  `learner-removal-creations` (2, com a pausa terminando), `creation-subject-erasure` (5),
+  `creation-source-writer-guards` (4), `adult-removal-peer` (14), `user-data-purge` (4),
+  `creation-cleanup.repository` (2), `pensa-native-learner-removal` (1),
+  `journal-historical-lineage` (5) e `school-legacy-creation-fence` (3).

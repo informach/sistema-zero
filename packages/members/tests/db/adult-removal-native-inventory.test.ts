@@ -23,6 +23,10 @@ import { insertCreationSubjectGenerationFixture } from '../support/creation-subj
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 // Prova de inventário SQL; o propósito é uma fixture interna, não o aceite Auth real.
+// Virada, lote V2: as criações do adulto (V1 e canônicas) saem antes do inventário, pelo
+// apagamento de um sujeito, e contam em `deleted`; as chaves de `retained` são as mesmas e contam
+// zero. Ficam, e contam: a âncora, os recibos da retirada canônica, o histórico da virada e o que é
+// da criança de UUID igual.
 const at = Date.parse('2026-12-03T12:00:00.000Z')
 describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por namespace', () => {
   let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
@@ -70,7 +74,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     )
   }
 
-  test('adulto somente com criação nova não recebe destinação qualificada; criança de UUID igual permanece', async () => {
+  test('adulto com criação nova: a criação sai e o recibo qualifica; criança de UUID igual permanece', async () => {
     const accountId = randomUUID(),
       db = database.connection.db
     for (const kind of ['adult_account', 'learner_profile'] as const) {
@@ -81,10 +85,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
         values (${randomUUID()}::uuid,${kind},${accountId}::uuid,${accountId}::uuid,${audience},'pinta','obra','Privado','art',${new Date(at).toISOString()}::timestamptz,${new Date(at).toISOString()}::timestamptz,${new Date(at).toISOString()}::timestamptz)`)
     }
     const receipt = await purge(accountId)
-    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-      state: 'review_required',
-      reason: 'unresolved_data',
-    })
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
     expect(receipt.policy).toBe('members-adult-namespace-v5')
     expect(receipt.privateCleanup).toMatchObject({
       state: 'confirmed',
@@ -92,13 +93,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
       accountId: receipt.target.accountId,
       objectCount: 0,
     })
-    expect(receipt.retained.learning_creations).toBe(1)
+    expect(receipt.deleted.learning_creations).toBe(1)
+    expect(receipt.retained.learning_creations).toBe(0)
     expect(receipt.retained.creation_subject_generations).toBe(1)
     expect(receipt.retained.creation_child_operational_records).toBe(2)
     const rows = await db.execute(
       sql`select subject_kind from members.learning_creations where subject_id=${accountId}::uuid`,
     )
-    expect(rows.length).toBe(2)
+    expect(rows.map((row) => row.subject_kind)).toEqual(['learner_profile'])
     expect(await purge(accountId, receipt.operationId)).toEqual(receipt)
   })
 
@@ -116,7 +118,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
   })
 
-  test('inventaria pisos, cabeças, unidades e filas sem declarar limpeza de objetos', async () => {
+  test('apaga pisos, cabeças, unidades e filas do adulto; os recibos da retirada ficam', async () => {
     const a = randomUUID(),
       db = database.connection.db,
       now = new Date(at).toISOString()
@@ -151,18 +153,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
       'learning_studio_sealed_objects',
       'learning_pinta_causal_objects',
       'learning_pinta_causal_units',
-    ])
-      expect(receipt.retained[key]).toBe(1)
+    ]) {
+      expect({ key, deleted: receipt.deleted[key] }).toEqual({ key, deleted: 1 })
+      expect({ key, retained: receipt.retained[key] }).toEqual({ key, retained: 0 })
+    }
     expect(receipt.retained.canonical_creation_retirement_receipts).toBe(1)
     expect(receipt.retained.creation_child_operational_records).toBe(1)
-    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-      state: 'review_required',
-      reason: 'unresolved_data',
-    })
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
     const units = await db.execute(
       sql`select pages from members.learning_pinta_causal_units where subject_kind='adult_account' and subject_id=${a}::uuid`,
     )
-    expect(units[0]?.pages).toEqual(['privado'])
+    expect(units).toHaveLength(0)
+    // A retirada dos objetos fica agendada no apagamento do sujeito, com o recibo.
+    const [erasure] = await db.execute<{ prefixes: string[] }>(
+      sql`select prefixes from members.creation_subject_erasures where subject_kind='adult_account' and subject_id=${a}::uuid`,
+    )
+    expect(erasure?.prefixes).toContain(`subject-creations/v1/adult_account/creations/adult/${a}/`)
   })
 
   test('fila Molda distingue conta adulta, perfil de UUID igual e outra criança criada por A', async () => {
@@ -207,14 +213,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
       })
     }
     const receipt = await purge(accountId)
-    expect(receipt.retained.learning_molda_objects).toBe(1)
+    // Só a fila Molda da conta adulta sai; a do perfil de UUID igual e a da outra criança ficam.
+    expect(receipt.deleted.learning_molda_objects).toBe(1)
+    expect(receipt.retained.learning_molda_objects).toBe(0)
     // Só o perfil de UUID igual entra na contagem infantil; ser criado por A não é propriedade adulta.
     expect(receipt.retained.creation_child_operational_records).toBe(2)
-    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-      state: 'review_required',
-      reason: 'unresolved_data',
-    })
-    expect(await db.select().from(learningMoldaObjects)).toHaveLength(3)
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
+    const left = await db.select().from(learningMoldaObjects)
+    expect(left.map((row) => row.subjectKind).sort()).toEqual([
+      'learner_profile',
+      'learner_profile',
+    ])
   })
 
   test('histórico multimembro não pertence ao operador; decisão privada e binding têm destinos diferentes', async () => {
@@ -249,7 +258,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     expect(receipt.retained.creation_history_plans).toBe(1)
     expect(receipt.retained.creation_history_items).toBe(2)
     expect(receipt.retained.creation_history_heads).toBe(2)
-    expect(receipt.retained.creation_subject_bindings).toBe(1)
+    // O vínculo adulto sai com as criações do adulto; o da criança fica (conta como dela).
+    expect(receipt.deleted.creation_subject_bindings).toBe(1)
+    expect(receipt.retained.creation_subject_bindings).toBe(0)
     expect(receipt.retained.creation_history_adult_decisions).toBe(1)
     expect(receipt.retained.creation_child_operational_records).toBe(2)
     expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({

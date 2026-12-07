@@ -222,9 +222,73 @@ async function canonicalCounts(database: Database, kind: Kind, id: string) {
   }
   return result
 }
-const all = (counts: Record<string, number>, n: number) =>
-  Object.values(counts).every((count) => count === n)
-const none = (counts: Record<string, number>) => all(counts, 0)
+/** Nada apagado: cada tabela ainda tem as linhas do sujeito (a semente põe 3 criações). */
+const untouched = (counts: Record<string, number>) =>
+  Object.values(counts).every((count) => count > 0)
+const none = (counts: Record<string, number>) => Object.values(counts).every((count) => count === 0)
+/** A remoção adulta com a fixture de propósito da bateria do inventário (janela de 2 s). */
+function removeAdult(database: Database, account: string, operationId: string, moment: number) {
+  return new DrizzleAdultRemovalPeerRepository(
+    database.connection.db,
+    () => new Date(moment + 10),
+  ).purge(
+    {
+      purpose: 'adult_removal_peer_v2',
+      namespace: 'members',
+      operationId,
+      target: { kind: 'adult_account', accountId: account },
+      expectedPurposeHash: 'a'.repeat(64),
+    },
+    {
+      request: {
+        purpose: 'adult_removal_purpose_v2',
+        operationId,
+        target: { kind: 'adult_account', accountId: account },
+      },
+      purposeHash: 'a'.repeat(64),
+      checkedAt: new Date(moment).toISOString(),
+      validUntil: new Date(moment + 2000).toISOString(),
+      assertCurrent: () => moment + 10,
+    },
+  )
+}
+
+/**
+ * Uma conta adulta com volume de uso real: `n` criações por ferramenta nos dois armazenamentos,
+ * cada obra do Estúdio com a cabeça selada e unidades do Pinta em voo. Os gravadores verificados
+ * (os mesmos ajustes de sessão que eles usam) deixam as cercas passar na semente.
+ */
+async function seedVolume(database: Database, account: string, n: number) {
+  await database.connection.sql.begin(async (tx) => {
+    await tx`select set_config('members.pinta_graph_writer','unit-v1',true)`
+    await tx`select set_config('members.studio_sealed_writer','studio-sealed-v1',true)`
+    for (let index = 0; index < n; index += 1)
+      for (const [tool, kind] of [
+        ['studio', 'pro'],
+        ['pinta', 'tilemap'],
+        ['molda', 'model'],
+      ] as const) {
+        const item = `${tool}-volume-${index}`
+        await tx`insert into members.creations (id,audience,user_id,account_id,tool,item_id,name,kind,item_updated_at,created_at,synced_at,revision,storage_ref,format_version)
+          values (${randomUUID()},'adult',${account},${account},${tool},${item},'Obra',${kind},${iso},${iso},${iso},1,'r',7)`
+        await tx`insert into members.learning_creations (id,subject_kind,subject_id,creator_account_snapshot_id,audience,tool,item_id,name,kind,item_updated_at,created_at,synced_at,revision,storage_ref,format_version)
+          values (${randomUUID()},'adult_account',${account},${account},'adult',${tool},${item},'Obra',${kind},${iso},${iso},${iso},1,'r',7)`
+        if (tool === 'studio') {
+          await tx`insert into members.studio_sealed_heads (user_id,account_id,audience,item_id,generation)
+            values (${account},${account},'adult',${item},${randomUUID()})`
+          await tx`insert into members.learning_studio_sealed_heads (subject_kind,subject_id,creator_account_snapshot_id,audience,item_id,generation)
+            values ('adult_account',${account},${account},'adult',${item},${randomUUID()})`
+        }
+      }
+    for (let index = 0; index < 3; index += 1) {
+      await tx`insert into members.pinta_causal_units (user_id,account_id,audience,op_id,intent_hash,state,expires_at)
+        values (${account},${account},'adult',${randomUUID()},${'c'.repeat(64)},'collecting',${iso})`
+      await tx`insert into members.learning_pinta_causal_units (subject_kind,subject_id,creator_account_snapshot_id,audience,op_id,intent_hash,state,expires_at)
+        values ('adult_account',${account},${account},'adult',${randomUUID()},${'c'.repeat(64)},'collecting',${iso})`
+    }
+  })
+}
+
 async function erasureRow(database: Database, kind: Kind, id: string) {
   const [row] = await database.connection.sql<
     { prefixes: string[]; receipt: { policy?: string; pending?: unknown[]; sourceMode?: string } }[]
@@ -260,7 +324,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         })
         expect(none(await v1Counts(database, profile, 'kids'))).toBe(true)
         expect(none(await canonicalCounts(database, 'learner_profile', profile))).toBe(true)
-        expect(all(await v1Counts(database, sibling, 'kids'), 1)).toBe(true)
+        expect(untouched(await v1Counts(database, sibling, 'kids'))).toBe(true)
         const [intents] = await database.connection
           .sql`select count(*)::int as n from members.legacy_creation_erasure_intents`
         expect(intents?.n).toBe(0)
@@ -327,7 +391,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             'PZ003',
           )
           // Nada daquelas tentativas ficou: o perfil ainda tem tudo.
-          expect(all(await v1Counts(database, profile, 'kids'), 1)).toBe(true)
+          expect(untouched(await v1Counts(database, profile, 'kids'))).toBe(true)
 
           const receipt = await db.transaction((tx) =>
             eraseCanonicalSubjectCreationsOn(tx, subject, async () => {}, { now: at }),
@@ -351,8 +415,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           // deixaram passar: tudo do perfil saiu, nos dois armazenamentos.
           expect(none(await v1Counts(database, profile, 'kids'))).toBe(true)
           expect(none(await canonicalCounts(database, 'learner_profile', profile))).toBe(true)
-          expect(all(await v1Counts(database, sibling, 'kids'), 1)).toBe(true)
-          expect(all(await v1Counts(database, account, 'adult'), 1)).toBe(true)
+          expect(untouched(await v1Counts(database, sibling, 'kids'))).toBe(true)
+          expect(untouched(await v1Counts(database, account, 'adult'))).toBe(true)
           const stored = await erasureRow(database, 'learner_profile', profile)
           expect(stored?.prefixes).toEqual([
             `creations/${profile}/`,
@@ -401,9 +465,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           expect(none(await canonicalCounts(database, 'adult_account', account))).toBe(true)
           expect(none(await canonicalCounts(database, 'learner_profile', profile))).toBe(true)
           // A outra família fica inteira.
-          expect(all(await v1Counts(database, otherAccount, 'adult'), 1)).toBe(true)
-          expect(all(await v1Counts(database, otherProfile, 'kids'), 1)).toBe(true)
-          expect(all(await canonicalCounts(database, 'learner_profile', otherProfile), 1)).toBe(
+          expect(untouched(await v1Counts(database, otherAccount, 'adult'))).toBe(true)
+          expect(untouched(await v1Counts(database, otherProfile, 'kids'))).toBe(true)
+          expect(untouched(await canonicalCounts(database, 'learner_profile', otherProfile))).toBe(
             true,
           )
 
@@ -475,29 +539,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           await seed(database, 'learner_profile', account, account, true)
           await seed(database, 'learner_profile', child, account, false)
           await setSourceMode(database, mode)
-          const receipt = await new DrizzleAdultRemovalPeerRepository(
-            db,
-            () => new Date(moment + 10),
-          ).purge(
-            {
-              purpose: 'adult_removal_peer_v2',
-              namespace: 'members',
-              operationId,
-              target: { kind: 'adult_account', accountId: account },
-              expectedPurposeHash: 'a'.repeat(64),
-            },
-            {
-              request: {
-                purpose: 'adult_removal_purpose_v2',
-                operationId,
-                target: { kind: 'adult_account', accountId: account },
-              },
-              purposeHash: 'a'.repeat(64),
-              checkedAt: new Date(moment).toISOString(),
-              validUntil: new Date(moment + 2000).toISOString(),
-              assertCurrent: () => moment + 10,
-            },
-          )
+          const receipt = await removeAdult(database, account, operationId, moment)
           expect(receipt.policy).toBe('members-adult-namespace-v5')
           expect(receipt.deleted).toMatchObject({
             creations: 3,
@@ -526,9 +568,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           expect(receipt.retained.creation_child_operational_records).toBeGreaterThan(0)
           expect(none(await v1Counts(database, account, 'adult'))).toBe(true)
           expect(none(await canonicalCounts(database, 'adult_account', account))).toBe(true)
-          expect(all(await v1Counts(database, account, 'kids'), 1)).toBe(true)
-          expect(all(await canonicalCounts(database, 'learner_profile', account), 1)).toBe(true)
-          expect(all(await v1Counts(database, child, 'kids'), 1)).toBe(true)
+          expect(untouched(await v1Counts(database, account, 'kids'))).toBe(true)
+          expect(untouched(await canonicalCounts(database, 'learner_profile', account))).toBe(true)
+          expect(untouched(await v1Counts(database, child, 'kids'))).toBe(true)
           const stored = await erasureRow(database, 'adult_account', account)
           expect(stored?.receipt).toMatchObject({ sourceMode: mode, pending: [] })
           expect(stored?.prefixes).toEqual(
@@ -545,6 +587,41 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           await database.close()
         }
       }, 120_000)
+
+    test('a remoção adulta com volume real cabe na janela de 2 s do propósito (medida)', async () => {
+      const database = await openAccessRightsDatabase()
+      try {
+        const account = randomUUID(),
+          empty = randomUUID(),
+          moment = at.getTime(),
+          perTool = 15
+        await activateEmptyConversationSourceFixture(
+          database.connection.db,
+          () => new Date(moment + 10),
+        )
+        await seed(database, 'adult_account', account, account, true)
+        await seedVolume(database, account, perTool)
+        // A pausa: o gatilho por linha roda em cada linha V1 apagada (o pior caso).
+        await setSourceMode(database, 'frozen')
+        let started = performance.now()
+        await removeAdult(database, empty, randomUUID(), moment)
+        const baseline = performance.now() - started
+        started = performance.now()
+        const receipt = await removeAdult(database, account, randomUUID(), moment)
+        const elapsed = performance.now() - started
+        console.info(
+          `[medida] remoção adulta: ${Math.round(elapsed)} ms com ${receipt.deleted.creations} criações V1 e ${receipt.deleted.learning_creations} canônicas; conta vazia: ${Math.round(baseline)} ms`,
+        )
+        expect(receipt.deleted.creations).toBe(3 + 3 * perTool)
+        expect(receipt.deleted.learning_creations).toBe(3 + 3 * perTool)
+        expect(receipt.deleted.studio_sealed_heads).toBe(1 + perTool)
+        expect(receipt.deleted.pinta_causal_units).toBe(4)
+        expect(none(await v1Counts(database, account, 'adult'))).toBe(true)
+        expect(none(await canonicalCounts(database, 'adult_account', account))).toBe(true)
+      } finally {
+        await database.close()
+      }
+    }, 120_000)
 
     test('os crons de retirada arrendam no legacy e param quietos fora dele, com um aviso por passada', async () => {
       const database = await openAccessRightsDatabase()

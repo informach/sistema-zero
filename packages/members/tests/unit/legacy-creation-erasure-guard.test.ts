@@ -18,13 +18,10 @@ const MIGRATIONS = path.join(
   import.meta.dir,
   '../../src/infrastructure/persistence/drizzle/migrations',
 )
-/** O texto revisado; vai para a custom gerada por `db:generate --custom`. */
-const GUARD = path.join(import.meta.dir, '../../drizzle-pending/legacy_creation_erasure_guard.sql')
-/** O SQL esperado da gerada (o drizzle-kit produz o arquivo do journal a partir do esquema). */
-const INTENTS = path.join(
-  import.meta.dir,
-  '../../drizzle-pending/legacy_creation_erasure_intents.sql',
-)
+/** A custom 0293, gerada com `db:generate --custom` e preenchida com o texto revisado. */
+const GUARD = path.join(MIGRATIONS, '0293_legacy_creation_erasure_guard.sql')
+/** A 0292, gerada pelo drizzle-kit a partir do esquema. */
+const INTENTS = path.join(MIGRATIONS, '0292_legacy_creation_erasure_intents.sql')
 const BLOCK_START = '-- legacy_creation_erasure_guard:'
 const BLOCK_END = '-- /legacy_creation_erasure_guard'
 const ROW_TRIGGER = 'legacy_creation_erasure_guard'
@@ -64,7 +61,7 @@ function withoutBlock(text: string) {
 const tableName = (table: PgTable) => getTableConfig(table).name
 const V1 = Object.values(LEGACY_CREATION_STORE.tables).map(tableName).sort()
 
-describe('a 0219 ganha só a passagem do DELETE com intenção', () => {
+describe('0293: a 0219 ganha só a passagem do DELETE com intenção', () => {
   const old = statements(path.join(MIGRATIONS, '0219_creation_source_guards.sql'))
   const next = statements(GUARD)
   const rewritten = functionText(next, 'CREATE OR REPLACE FUNCTION', 'guard_legacy_creation_source')
@@ -204,7 +201,7 @@ describe('cada linha apagada tem de ser coberta pela intenção', () => {
   })
 })
 
-describe('a tabela da intenção (migration gerada)', () => {
+describe('a tabela da intenção (a gerada 0292)', () => {
   test('o esquema Drizzle e o SQL esperado concordam', () => {
     const config = getTableConfig(legacyCreationErasureIntents)
     expect(config.schema).toBe('members')

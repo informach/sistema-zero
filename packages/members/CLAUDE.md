@@ -1,10 +1,10 @@
 # CLAUDE.md — @sistemazero/members
 
-## Apagar nos dois armazenamentos, em qualquer modo (virada, lote V2, 07/12/2026)
+## Apagar nos dois armazenamentos, em qualquer modo (virada, lote V2, 07/12/2026, migrations 0292 e 0293)
 
-> Migrations: a gerada `legacy_creation_erasure_intents` (a tabela da intenção, esquema em
-> `creation-subject-erasure.schema.ts`) e a custom `legacy_creation_erasure_guard` (a 0219 com um
-> bloco e o gatilho por linha). Geradas em cima da 0291.
+> Migrations: a gerada `0292_legacy_creation_erasure_intents` (a tabela da intenção, esquema em
+> `creation-subject-erasure.schema.ts`) e a custom `0293_legacy_creation_erasure_guard` (a 0219 com
+> um bloco e o gatilho por linha). Geradas em cima da 0291 do lote V1.
 
 - **O problema.** Fora do `legacy`, o gatilho 0219 recusava qualquer DELETE V1 (PZ003). A purga da
   conta e a remoção adulta quebravam, e o apagamento de um sujeito deixava o V1 pendente.
@@ -29,7 +29,10 @@
   0291 não vale para DELETE.
 - **O apagamento de um sujeito** (`eraseCanonicalSubjectCreationsOn`, política
   `members-creation-subject-erasure-v2`): apaga o V1 em qualquer modo. A pendência `legacy_rows`
-  só existe nos recibos v1. A assinatura não mudou.
+  só existe nos recibos v1. A assinatura não mudou. Efeito no par da exclusão da criança: com a
+  fonte pausada, ele não recebe mais pendência e termina (só a cópia de galeria sem pasta ainda
+  devolve `LearnerRemovalCreationsPendingError`); o caso de `tests/db/learner-removal-creations.test.ts`
+  mudou para isso.
 - **A purga da conta** (`DrizzleUserDataPurgeRepository`, `eraseAccountCreationsOn` em
   `legacy-creation-erasure.ts`):
   - travas: `members-account` da conta e dos pagadores do Pensa, a cerca da conta, todos os
@@ -63,10 +66,16 @@
   - Na remoção adulta, uma cópia de galeria sem pasta derivável fica (`gallery_copy_unresolved` no
     recibo do sujeito) e não entra em `retained` (fora do contrato).
   - O aviso da pausa sai uma vez por passada do claim, então até 25 vezes por rodada do worker.
-- **Testes:** `tests/unit/legacy-creation-erasure-guard.test.ts` (a 0219 mais um bloco, o gatilho
-  por linha, a ordem dos nomes), `tests/unit/legacy-creation-erasure.test.ts` (a ordem da purga, os
-  prefixos do job, a retirada quieta) e, no banco real,
-  `tests/db/legacy-creation-erasure.test.ts`.
+  - A remoção adulta roda uns 30 comandos a mais dentro da janela de 2 s do propósito. Medido no
+    banco real (07/12), com a fonte pausada: cerca de 0,35 a 0,39 s com 48 criações V1 e 48
+    canônicas, 16 cabeças seladas e 4 unidades do Pinta.
+- **Testes:** `tests/unit/legacy-creation-erasure-guard.test.ts` (a 0293 é a 0219 mais um bloco, o
+  gatilho por linha, a ordem dos nomes, a 0292 igual ao esquema),
+  `tests/unit/legacy-creation-erasure.test.ts` (a ordem da purga, os prefixos do job, a retirada
+  quieta) e, no banco real, `tests/db/legacy-creation-erasure.test.ts` (legacy; frozen e canonical
+  para os três apagadores; outro dono, sem intenção, INSERT, UPDATE e TRUNCATE; as cercas; os crons;
+  a medida da remoção adulta; o inventário dos gatilhos). `adult-removal-native-inventory` passou a
+  esperar as criações do adulto em `deleted`.
 
 ## Fonte das criações: os gravadores V1 obedecem o modo global (virada, lote V1, 06/12/2026, custom 0291)
 
