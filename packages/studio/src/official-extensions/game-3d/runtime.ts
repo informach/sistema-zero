@@ -512,9 +512,11 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   function _setupWorld(canvas, w, h, options) {
     options = options || {};
     prepareCanvasAccessibility(canvas);
+    /*__SZ_GAME_3D_MULTIPLAYER_RENDERER_TRY__*/
     var renderer = _restartRenderers && _restartRenderers.get(canvas);
     if (renderer) _restartRenderers.delete(canvas);
     else renderer = new THREE.WebGLRenderer({ antialias: true, alpha: !!options.alpha, canvas: canvas });
+    /*__SZ_GAME_3D_MULTIPLAYER_RENDERER_CATCH__*/
     // Sombras suaves dão profundidade ao 3D (o chão recebe a sombra do jogador). O filtro
     // (PCFSoft no nível alta, PCF no leve) e o mapa vêm do orçamento de desenho.
     if (renderer.shadowMap) renderer.shadowMap.enabled = true;
@@ -4908,6 +4910,8 @@ export interface GameThreeDNativeHostHooks {
   readonly worldDisposed: string
   readonly frame: string
   readonly reset: string
+  readonly rendererTry: string
+  readonly rendererCatch: string
   readonly host: string
 }
 
@@ -4920,6 +4924,8 @@ export const GAME_3D_MULTIPLAYER_MARKERS: Readonly<
   worldDisposed: '/*__SZ_GAME_3D_MULTIPLAYER_WORLD_DISPOSED__*/',
   frame: '/*__SZ_GAME_3D_MULTIPLAYER_FRAME__*/',
   reset: '/*__SZ_GAME_3D_MULTIPLAYER_RESET__*/',
+  rendererTry: '/*__SZ_GAME_3D_MULTIPLAYER_RENDERER_TRY__*/',
+  rendererCatch: '/*__SZ_GAME_3D_MULTIPLAYER_RENDERER_CATCH__*/',
   host: '/*__SZ_GAME_3D_MULTIPLAYER_HOST__*/',
 })
 

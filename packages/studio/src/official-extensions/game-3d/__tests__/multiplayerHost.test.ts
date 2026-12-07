@@ -54,7 +54,7 @@ const settle = async (rounds = 12) => {
   for (let index = 0; index < rounds; index++) await new Promise((done) => setTimeout(done, 0))
 }
 
-function boot(registered = true) {
+function boot(registered = true, Renderer: new () => unknown = FakeRenderer) {
   const warnings: string[] = []
   const document = globalThis.document.implementation.createHTMLDocument('Jogo 3D')
   document.body.innerHTML = '<canvas id="tela" width="480" height="270"></canvas>'
@@ -88,7 +88,7 @@ function boot(registered = true) {
     '',
   )
   new Function('THREE', 'window', 'document', 'console', body)(
-    { ...RealThree, WebGLRenderer: FakeRenderer },
+    { ...RealThree, WebGLRenderer: Renderer },
     win,
     document,
     consoleObject,
@@ -127,7 +127,7 @@ function scene() {
 }
 
 describe('Jogo 3D · bytes do motor individual', () => {
-  test('o individual não tem marcador nem gancho; a variante é o individual mais os sete ganchos', () => {
+  test('o individual não tem marcador nem gancho; a variante é o individual mais os nove ganchos', () => {
     for (const variant of GAME_3D_MULTIPLAYER_VARIANTS) {
       const individual = gameThreeDRuntimeForVariant(variant)
       expect(individual.includes('__SZ_GAME_3D_MULTIPLAYER_')).toBe(false)
@@ -340,5 +340,40 @@ describe('Jogo 3D · vínculo sem bloco "a cada quadro"', () => {
     engine.frame()
     expect(frames).toBe(2)
     engine.api.disposeAll()
+  })
+})
+
+describe('Jogo 3D · cena que não pode ser criada', () => {
+  test('sem WebGL, o motor avisa a partida e devolve o erro de sempre ao projeto', () => {
+    class NoWebGL {
+      constructor() {
+        throw new Error('Error creating WebGL context.')
+      }
+    }
+    const engine = boot(true, NoWebGL)
+    if (!engine.port) throw new Error('A porta não foi entregue.')
+    const errors: Error[] = []
+    engine.port.present(
+      () => {},
+      (error) => errors.push(error as Error),
+    )
+    expect(() => engine.api.createScene('tela')).toThrow('Error creating WebGL context.')
+    expect(errors).toHaveLength(1)
+    expect(errors[0]?.name).toBe('MultiplayerSceneUnavailable')
+    expect(errors[0]?.message).toContain('WebGL está desligado ou indisponível')
+    // O aviso vale uma vez: a fase já encerrou.
+    expect(() => engine.api.createScene('tela')).toThrow()
+    expect(errors).toHaveLength(1)
+  })
+
+  test('o jogo individual continua só com o erro de sempre', () => {
+    class NoWebGL {
+      constructor() {
+        throw new Error('Error creating WebGL context.')
+      }
+    }
+    const engine = boot(false, NoWebGL)
+    expect(engine.port).toBeNull()
+    expect(() => engine.api.createScene('tela')).toThrow('Error creating WebGL context.')
   })
 })

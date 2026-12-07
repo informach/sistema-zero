@@ -79,6 +79,8 @@ const ptBR = {
     'Não deu para salvar o projeto antes do teste. Seu projeto foi preservado.',
   'lab.problem.loading': 'O jogo ainda está carregando. Tente de novo em instantes.',
   'lab.problem.changed': 'O projeto mudou. Abra as quatro telas de novo para testar a versão nova.',
+  'lab.problem.screen':
+    'Uma das quatro telas não conseguiu abrir o jogo, e a partida de teste parou. Num jogo 3D, confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
   'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
 } as const
 
@@ -157,6 +159,8 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.problem.loading': 'The game is still loading. Try again in a moment.',
   'lab.problem.changed':
     'The project changed. Open the four screens again to test the new version.',
+  'lab.problem.screen':
+    'One of the four screens could not open the game, and the test match stopped. For a 3D game, check that WebGL is turned on in the browser. Your project was kept.',
   'lab.problem.failed': 'The test match stopped. Your project was kept.',
 }
 

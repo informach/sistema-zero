@@ -32,6 +32,7 @@ export type LabProblemCode =
   | 'unsaved'
   | 'loading'
   | 'changed'
+  | 'screen'
   | 'failed'
 
 export class LabProblem extends Error {

@@ -4,6 +4,8 @@ import {
   gameThreeDMultiplayerFrame,
   gameThreeDMultiplayerHostRuntime,
   gameThreeDMultiplayerRemoved,
+  gameThreeDMultiplayerRendererCatch,
+  gameThreeDMultiplayerRendererTry,
   gameThreeDMultiplayerReset,
   gameThreeDMultiplayerWorldDisposed,
 } from './multiplayerHost'
@@ -23,6 +25,8 @@ export const GAME_3D_MULTIPLAYER_HOOKS: GameThreeDNativeHostHooks = Object.freez
   worldDisposed: gameThreeDMultiplayerWorldDisposed,
   frame: gameThreeDMultiplayerFrame,
   reset: gameThreeDMultiplayerReset,
+  rendererTry: gameThreeDMultiplayerRendererTry,
+  rendererCatch: gameThreeDMultiplayerRendererCatch,
   host: gameThreeDMultiplayerHostRuntime,
 })
 

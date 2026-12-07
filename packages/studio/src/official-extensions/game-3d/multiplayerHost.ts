@@ -25,6 +25,7 @@ export const gameThreeDMultiplayerDeclare = `  var _multiplayerObjectCreated;
   var _multiplayerWorldDisposed;
   var _multiplayerPresentationFrame;
   var _multiplayerReset;
+  var _multiplayerSceneUnavailable;
 `
 
 /** Dentro de `addMesh`, depois de registrar o objeto da criança na cena. */
@@ -45,6 +46,19 @@ export const gameThreeDMultiplayerFrame = `        if (_multiplayerPresentationF
 
 /** No começo do recomeço, antes de descartar as cenas. */
 export const gameThreeDMultiplayerReset = `    if (_multiplayerReset) _multiplayerReset();
+`
+
+/**
+ * Em volta da criação do desenho da cena (`_setupWorld`): sem WebGL (desligado, driver bloqueado,
+ * contextos esgotados), o motor avisa a partida antes de devolver o erro de sempre ao projeto. Sem
+ * isso, a tela ficava parada e a partida nunca falhava.
+ */
+export const gameThreeDMultiplayerRendererTry = `    try { /* a cena da partida */
+`
+export const gameThreeDMultiplayerRendererCatch = `    } catch (rendererError) {
+      if (_multiplayerSceneUnavailable) _multiplayerSceneUnavailable(rendererError);
+      throw rendererError;
+    }
 `
 
 /** A porta, no fim do motor (depois de `window.SZGame3D`). */
@@ -88,6 +102,7 @@ export const gameThreeDMultiplayerHostRuntime = `  (function () {
     var FOLLOW = { distance: 7, height: 4 };
     var generation = 1, count = 0, disposed = false;
     var following = null;
+    var failure = null;
     var warnOut = typeof console.warn === 'function' ? console.warn.bind(console) : null;
     var reportError = typeof console.error === 'function' ? console.error.bind(console) : null;
     function unavailable(message) {
@@ -195,16 +210,19 @@ export const gameThreeDMultiplayerHostRuntime = `  (function () {
           unavailable('A apresentação precisa de um executor válido.');
         function stop() {
           if (_multiplayerPresentationFrame === phase) _multiplayerPresentationFrame = null;
+          if (failure === report) failure = null;
         }
+        function report(error) {
+          stop();
+          try { onError(error); }
+          catch (reportingError) { if (reportError) reportError('[multiplayer] falha ao informar erro da apresentação', reportingError); }
+        }
+        failure = report;
         var phase = record({
           prepare: function () {
             if (disposed || _multiplayerPresentationFrame !== phase) return;
             try { prepare(); }
-            catch (error) {
-              stop();
-              try { onError(error); }
-              catch (reportingError) { if (reportError) reportError('[multiplayer] falha ao informar erro da apresentação', reportingError); }
-            }
+            catch (error) { report(error); }
           }
         });
         _multiplayerPresentationFrame = phase;
@@ -281,7 +299,9 @@ export const gameThreeDMultiplayerHostRuntime = `  (function () {
         if (following) following.stop();
         disposed = true;
         _multiplayerPresentationFrame = null;
+        failure = null;
         each(function (binding) { binding.release(); });
+        _multiplayerSceneUnavailable = undefined;
         _multiplayerObjectCreated = undefined;
         _multiplayerObjectRemoved = undefined;
         _multiplayerWorldDisposed = undefined;
@@ -307,6 +327,12 @@ export const gameThreeDMultiplayerHostRuntime = `  (function () {
       });
     };
     _multiplayerReset = resetGeneration;
+    _multiplayerSceneUnavailable = function () {
+      if (disposed || !failure) return;
+      var error = new Error('Este navegador não conseguiu criar a cena 3D: o WebGL está desligado ou indisponível.');
+      error.name = 'MultiplayerSceneUnavailable';
+      failure(error);
+    };
     register(port);
   })();
 `
