@@ -10,6 +10,8 @@ on:
       - packages/studio/scripts/verify-python-role-resolution.ts
       - packages/core/src/studio/python-namespace*
       - packages/studio/scripts/python/verify-python-namespace.py
+      - packages/studio/scripts/python/verify-python-namespace-projects.py
+      - packages/studio/scripts/verify-python-namespace-projects.ts
       - packages/core/src/studio/python-symbol-roles*
       - packages/studio/scripts/verify-python-structure.ts
       - scripts/ci/verify-inspection-bind-mount.mjs
@@ -34,6 +36,7 @@ jobs:
           sparse-checkout: |
             packages
             patches
+            docs
             scripts/ci
       - uses: oven-sh/setup-bun@v2
         with:
@@ -51,6 +54,8 @@ jobs:
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-bindings-fixtures.json
       - run: python -I -B packages/studio/scripts/python/verify-python-namespace.py
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-namespace-fixtures.json
+      - run: python -I -B packages/studio/scripts/python/verify-python-namespace-projects.py
+      - run: bun --no-env-file packages/studio/scripts/verify-python-namespace-projects.ts python-namespace-project-fixtures.json
       - run: bun --no-env-file packages/studio/scripts/verify-python-role-resolution.ts python-role-fixtures.json "$(which python)"
       - run: bun --no-env-file packages/studio/scripts/verify-python-structure.ts "$(which python)"
       - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-namespace-facts.test.ts src/studio/python-namespace.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
@@ -64,4 +69,5 @@ jobs:
             python-bindings-fixtures.json
             python-role-fixtures.json
             python-namespace-fixtures.json
+            python-namespace-project-fixtures.json
           if-no-files-found: error
