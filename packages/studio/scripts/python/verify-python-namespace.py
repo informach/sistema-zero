@@ -84,6 +84,14 @@ class NamespaceEvidence(unittest.TestCase):
         _graph, facts = self.facts("import sys; text=sys.stdin.read()\n")
         self.assertNotIn("import-state", facts["issues"])
 
+    def test_builtin_value_calls_do_not_change_import_state(self):
+        _graph, facts = self.facts("import builtins as b\nfrom builtins import len as size\nx=b.sum([1,2]); y=size([3])\n")
+        self.assertNotIn("import-state", facts["issues"])
+        for source in ["import builtins as b; b.__import__('x')", "from builtins import exec as run; run('x=1')", "import builtins; builtins.__import__=None"]:
+            with self.subTest(source=source):
+                _graph, facts = self.facts(source+"\n")
+                self.assertIn("import-state", facts["issues"])
+
     def test_reflection_and_module_getattr_are_inconclusive(self):
         for source in ["def __getattr__(name): return 1", "setattr(object(), 'x', 1)", "x=globals()", "x=thing.__dict__"]:
             with self.subTest(source=source):

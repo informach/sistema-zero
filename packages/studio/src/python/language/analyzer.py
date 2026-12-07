@@ -852,7 +852,7 @@ class PythonBindingEvidence:
                         issues.add("dynamic-namespace")
             else:
                 unknown(public_ids(node))
-        def import_state(path):
+        def import_state(path, write=False):
             if not path: return
             symbol = root.get(path[0])
             for origin in origins.get(symbol["id"] if symbol else None, ()):
@@ -860,7 +860,9 @@ class PythonBindingEvidence:
                 if origin.get("level", 0) != 0: continue
                 module = origin.get("module")
                 member = origin.get("imported")
-                if module in ("importlib", "builtins") or module == "sys" and (
+                public_call = member if origin["kind"] == "member" else (path[1] if len(path) > 1 else None)
+                if (module or "").split(".")[0] == "importlib" or module == "builtins" and (
+                    write or public_call in ("__import__", "exec", "eval", "globals", "locals", "vars", "setattr", "delattr", "compile")) or module == "sys" and (
                     origin["kind"] == "module" and len(path) > 1 and path[1] in ("path", "modules", "meta_path", "path_hooks", "path_importer_cache") or
                     member in ("path", "modules", "meta_path", "path_hooks", "path_importer_cache")):
                     issues.add("import-state")
@@ -878,7 +880,7 @@ class PythonBindingEvidence:
                 if path:
                     mutations.add(tuple(path))
                     if path[0] == "__all__": issues.add("dynamic-exports")
-                    import_state(path)
+                    import_state(path, write=True)
             if isinstance(node, ast.Attribute) and node.attr in ("__dict__", "__getattribute__"):
                 issues.add("dynamic-namespace")
             if isinstance(node, ast.Call):
