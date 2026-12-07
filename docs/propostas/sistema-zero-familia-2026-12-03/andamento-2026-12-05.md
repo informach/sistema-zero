@@ -366,7 +366,8 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
 - **Revisão independente da venda das oficinas:** grave e médios corrigidos em `767cf701`.
   Pendentes:
   - devolução da turma exclusiva dentro dos 7 dias;
-  - a reserva da vaga avulsa pelo segundo responsável que não é titular do perfil.
+  - ~~a reserva da vaga avulsa pelo segundo responsável que não é titular do perfil~~: feito em
+    07/12/2026 (o Auth aceita o adulto da família com `manage_family` na posse do perfil).
 
 
 ## Fase 2 do corte da área dos pais (06/12/2026)

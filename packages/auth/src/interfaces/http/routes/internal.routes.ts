@@ -31,6 +31,13 @@ export interface InternalRoutesDeps {
   /** Identidade mínima do responsável + nomes das crianças (report dos pais, S2S members). */
   users: UserRepository
   profiles: ProfileRepository
+  /**
+   * Outro adulto da família (o segundo responsável) também escolhe a criança numa vaga da oficina:
+   * a régua da seleção da compra. Ausente = só o titular da conta do perfil.
+   */
+  familySelection?: {
+    canSelectProfile(accountId: string, profileId: string, now: Date): Promise<boolean>
+  }
   /** `AUTH_INTERNAL_TOKEN` — injetado pelo gateway nas rotas internas (defesa em profundidade). */
   internalToken: string | undefined
 }
@@ -120,7 +127,12 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           if (account?.status !== 'active') return { valid: false }
           if (body.profileId === null) return { valid: true, name: account.firstName }
           const [profile] = await deps.profiles.listActiveByIds([body.profileId])
-          if (!profile || profile.accountUserId !== account.id) return { valid: false }
+          if (!profile) return { valid: false }
+          if (
+            profile.accountUserId !== account.id &&
+            !(await deps.familySelection?.canSelectProfile(account.id, profile.id, new Date()))
+          )
+            return { valid: false }
           // `name` segue o nome público (as oficinas); `fullName` é o nome que os pais cadastraram
           // (lote 14: a inscrição pelo código mostra a criança pelo nome na autorização).
           return { valid: true, name: profile.displayName, fullName: profile.name }
