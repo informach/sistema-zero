@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 06/12, resolvedor puro Python por arquivo qualificado
+## Estado atual — 06/12, compilação privada Python em lote qualificada
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -27,11 +27,12 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Ligar referências ao fluxo Python e aos demais destinos |
-| Evidência Python | Grafo interno v2, imports e escopo de ocorrência; nativo47717777190 e imagem do produtor47716846890 aprovados | SDKs fixados e admissão do compilador/consumidor ainda precisam de contrato coordenado |
-| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias e matriz983 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios, análise privada em lote e ligação ao grading ainda pendentes |
+| Evidência Python | Grafo interno v2, imports/escopo de ocorrência; nativo47723446168 e imagem47723920255 aprovados | Admissão do compilador privado e aceites de projetos reais no fluxo integrado |
+| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias, agregado alinhado ao lote e matriz989 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios e ligação ao grading ainda pendentes |
+| Análise privada Python | Kernel/SDK/CLI para até3 projetos, uma sessão, cache de compilação; quatro cenários reais na imagem47723920255 e seis testes novos aprovados | Endpoint S2S, referências protegidas, coordenação com execução e integração dos consumidores |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
-| Integração/publicação | Não executadas para este motor | Python nativo, contratos de scripts, migração, matriz e imagem exatas |
+| Integração/publicação | Não executadas para este motor | Namespace/imports, provedores S2S, scripts, critérios e desempenho; nova qualificação da fonte integrada |
 
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
 Core/Studio/Members. Ela não substitui a qualificação das alterações posteriores de autoria.
@@ -832,7 +833,7 @@ resultado substituem a inferência, sem `any`/supressão. A nova fonte precisa p
 novamente pelo compilador fixo antes de se declarar a matriz completa aprovada.
 
 
-#### Continuidade após os26 cenários nativos
+#### Continuidade após os26 cenários nativos — antes do lote de análise privada
 
 A fonte funcional do resolvedor é `4f194c3e3a`, com perfil remoto fixado em
 `7bc8e938be`: `b927cdd5cd26fd916105b996b7800108fdd2d9b6b23ca863a2fc0263e498bc8c`.
@@ -902,7 +903,7 @@ Os consumidores, os critérios persistidos e as stagings/produção NÃO foram a
 por esse lote. A continuidade obrigatória permanece na lista imediatamente acima.
 
 
-#### Lote seguinte em implementação — análise privada de fontes em lote
+#### Análise privada de fontes em lote — desenho e implementação
 
 Contrato próprio de análise, sem fabricar um snapshot de execução reduzido. Conserva
 metadados/revisão ORIGINAIS completos, incluindo hashes dos recursos; somente fontes
@@ -920,7 +921,8 @@ de código autoral nessa análise. Limites:80 fontes/projeto,1MiB/fonte, até3 p
 32MiB de conteúdo por projeto como já admitido,2MiB de relatório por projeto e6MiB
 no lote. O receptor do resolvedor precisará alinhar seu agregado a esses limites.
 
-Primeira qualificação focal será remota. Fixtures controladas só verificam contrato,
+Qualificação focal executada remotamente; aceite final e escopo estão nos recibos abaixo.
+Fixtures controladas só verificam contrato,
 cache, cancelamento e limpeza; não são prova de parsing nativo/grading. Antes de
 anunciar capacidade no SDK, concluir o entrypoint, coletor isolado e prova real do
 SDK WebAssembly com projetos de pins históricos e recurso autoral não materializado.
@@ -941,7 +943,7 @@ ficam só nos metadados, sem arquivos materializados. Exige uma única navegaç�
 para o compilador, cache mensurado, resolução real de alias sobre o resultado nativo,
 rejeição de SDK errado/bytes alterados e diagnóstico real de fonte inválida. Mantém
 UID1000, filesystem protegido, rede bloqueada e uma distribuição oficial com Pinta.
-A prova está sendo preparada; não declarar aprovada antes do resultado da imagem.
+A prova foi aprovada na imagem47723920255; o escopo exato está no aceite abaixo.
 
 Primeiro focal47722230227 expôs uma fixture de orquestração com `nodesVisited:0`,
 inválida para o contrato (até módulo vazio tem AST Module). A fixture foi corrigida,
@@ -949,4 +951,77 @@ sem relaxar o leitor. O focal47722613254 passou com os seis testes novos e toda 
 prova nativa anterior. O gerador47722613140 expôs bootstrap do módulo novo: a guarda
 COPY tentava lê-lo antes da primeira geração. Geração/comparação canônica passa a
 preceder a mesma guarda completa de imports, antes do fingerprint; nenhuma dependência
-é dispensada. Regenerar e qualificar isso remotamente antes da imagem nova.
+é dispensada. A regeneração47723446099 e a imagem47723920255 qualificaram a correção remotamente,
+mantendo a guarda completa antes do fingerprint.
+
+
+#### Aceite da análise privada em lote — fonte exata, sem implantação
+
+Fonte qualificada: `b6169ce56f89ae939f33e478e7ddeb1b5d4523d6`.
+Perfil: `78cc80c5e0e0d6aa71a431de7624e0a8957bfdd0b6c8f8c347acb1f697cff743`.
+Os contratos/SDKs de cena foram gerados remotamente em47723446099, fonte350f27a95e,
+e reconferidos em47723843701 após a cópia dos bytes gerados. Nenhum gerador local.
+
+- Matriz [47723916188](https://github.com/informach/sistema-zero/actions/runs/47723916188)
+  APROVADA:989 testes funcionais em21 grupos,4 PostgreSQL real,3 de inventário,
+  9 testes nativos/Chromium/CDP e tipos de Core/Studio/Members/Admin/studio-runtime.
+  Os7 casos internos exigidos pelo harness CDP não são somados novamente.
+- Focal [47723446168](https://github.com/informach/sistema-zero/actions/runs/47723446168)
+  APROVADO:16 testes CPython3.14.2,79 relatórios,26 cenários de resolução,13 execuções
+  de fixtures e4 veredictos canônicos. Leitores/contratos:12 testes Core e25 Studio,
+  incluindo os seis novos de orquestração do lote. Não são prova substituta de SDK.
+- Imagem [47723920255](https://github.com/informach/sistema-zero/actions/runs/47723920255)
+  APROVADA, incluindo quatro cenários da análise privada real e TODOS os smokes antigos:
+  inspeção, missões/playtest Python, Three clássico/Pro, regiões e isolamento.
+  Os positivos tiveram uma única navegação efetiva para `analysis.html`, fecharam
+  a sessão e mantiveram os pins de execução originais das fixtures. No cenário válido,
+  12 fontes resultaram em5 compilações únicas e7 reutilizações; no cenário de fonte
+  inválida,6 e6. Os relatórios passaram pelos leitores Core e pelo resolvedor real:
+  a referência `ready` foi ligada à memória `ação` no programa Latin-1 do aluno.
+  SDK incorreto e bytes alterados foram rejeitados sem emitir relatório de evidência.
+
+As fontes de entrada/solução e do aluno contêm `raise` no arquivo inicial; uma fonte
+adicional tem import inexistente e loop infinito. A compilação completa sem executar
+isso. Esse é um aceite de ANÁLISE; `passed` nesse relatório não atesta saúde/correção
+na execução. As seleções de SDK de execução das fixtures são metadados controlados,
+não admissões de catálogo nem testes de contas de clientes. A prova NÃO executa nem
+qualifica SDKs antigos, migração ou projetos reais; comprova que analisar fontes não
+reescreve a seleção/lock/revisão original. O código do compilador vem do deployment
+novo realmente verificado e executado em WebAssembly.
+
+Distribuição oficial ÚNICA com Pinta e capacidade `python-source-analysis-batch-v1`,
+131 arquivos: `0e5451bdb040dee1d9fb486e4bbc4d5ae4d3a9f67225af4a00ff79851ce4fa3d`.
+Artefato remoto `studio-runtime-image-b6169ce56f89ae939f33e478e7ddeb1b5d4523d6`,
+510.753.844 bytes; digest do ARQUIVO de artefato (não ID Docker):
+`sha256:bc34b90125dfcfab01e386014f15de8ff110de473471327f4505c60aa8811751`.
+ID Docker, fonte, perfil e recibos estão dentro do artefato. Imagem grande não foi
+baixada localmente. Sem ativação de catálogo, mudança de projeto, progresso ou deploy.
+
+#### Continuidade obrigatória após a análise em lote
+
+1. Criar o endpoint/job S2S privado e o cliente com admissão do compilador aprovado,
+   owner/contexto/revisão, cancelamento e limpeza. Os inputs de referência ficam
+   privados e não entram na pasta/mapa de recursos do programa do aluno. O relatório
+   vem da inspeção do próprio serviço; nunca aceitar fatos/flags enviados pelo browser.
+2. Ligar a leitura protegida de referências ao Python e aos demais destinos. Capturar
+   contexto, critérios e hashes autorais uma vez, verificar novamente no retorno e
+   antes de persistir. Sem override de referência pelo aluno; autoria protegida da
+   equipe segue seu contrato próprio.
+3. Fechar namespace de SDK e módulos do projeto. Resolver APIs/exports segundo o SDK
+   de EXECUÇÃO de cada projeto, não presumir que sejam os do compilador novo. Imports
+   por valor não são armazenamento compartilhado. Conhecer exports de `import *` ou
+   retornar inconclusivo. Completar aliases/escopos locais/fluxo JS e todos os destinos.
+4. Integrar análise e execução com procedência explícita. Não chamar simplesmente
+   análise nova antes do fluxo antigo e introduzir outra compilação fria redundante.
+   Não relabelar um relatório do compilador novo como inspeção do SDK antigo. Usar
+   coordenação/recibo de compilação pertencente ao job e à revisão, seguido de sondas
+   mapeadas e execução real com o SDK original. Esperados ficam no host, fora do worker
+   do aluno. `python-activity-structure.ts` ainda usa listas nominais e precisa mudar.
+5. Migrar todos os critérios/status com backup/CAS, medir latência completa e validar
+   regressões da fonte integrada, preservando as outras frentes. Só então integrar
+   nas stagings local/remota e publicar na ordem de compatibilidade. Nada de motor
+   antigo como fallback silencioso ao novo ou aprovação parcial de um projeto.
+
+A meta de15s e a experiência completa continuam abertas. Cache de compilação e uma
+sessão privada por lote são trabalho evitado comprovado; não são um benchmark da
+verificação inteira, abertura do Estúdio/livro ou promessa de tempo para a criança.

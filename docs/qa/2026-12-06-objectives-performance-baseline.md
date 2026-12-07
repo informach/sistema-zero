@@ -295,3 +295,46 @@ são somados novamente. Perfil/fronteiras conferidos na mesma fonte.
 Grading privado, imports/namespace, análise de fontes em lote, compatibilidade
 com SDKs fixados e migração de todos os critérios permanecem pendentes. Não há deploy,
 integração parcial nem alegação de que a lentidão geral já foi resolvida.
+
+
+## Análise privada Python em lote — SDK real e regressão
+
+Matriz [47723916188](https://github.com/informach/sistema-zero/actions/runs/47723916188),
+fonte `b6169ce56f`, APROVADA:989 testes funcionais em21 grupos,4 PostgreSQL real,
+3 de inventário,9 do observador nativo/Chromium/CDP, tipos de cinco pacotes e perfil.
+O harness exige ainda os7 casos internos CDP, sem dupla contagem. Focal47723446168:
+16 testes CPython,79 relatórios reais,26 cenários/13 execuções/4 veredictos,37 testes
+Bun de contratos/leitores (12 Core +25 Studio), incluindo seis novos do lote.
+
+A imagem [47723920255](https://github.com/informach/sistema-zero/actions/runs/47723920255)
+passou na MESMA fonte. Quatro cenários do lote privado no SDK WebAssembly real:
+compilação válida, fonte inválida, compilador incorreto e bytes alterados. Os dois
+últimos precisam falhar sem relatório; não aceitar qualquer falha como controle verde.
+Cada positivo usa3 projetos/12 fontes, uma navegação efetiva de análise, limpeza da
+sessão e conferência de hashes/revisões/compilador. Cache:5 compilações/7 reutilizações
+no válido;6/6 na fonte inválida. Uma memória autoral `ready` foi mapeada a `ação` sobre
+o relatório nativo Latin-1. Fontes vazias, caminho de240 caracteres/16 segmentos e
+recursos que não são materializados também são exercitados. As fontes incluem raise
+no main/import inexistente/loop infinito: não se deve executá-las para analisar.
+
+Pins de execução das fixtures são metadados controlados; não equivalem a admissão
+nem execução de SDKs antigos/contas reais. A prova verifica preservação de seleção,
+lock e revisão, separação do compilador real e análise sem assets. Não julga saúde
+ou resultado do programa; isso continua exigindo execução real posterior. Nenhum
+relatório/esperado autoral foi levado ao worker de execução do aluno.
+
+SDK oficial único,131 arquivos e Pinta:
+`0e5451bdb040dee1d9fb486e4bbc4d5ae4d3a9f67225af4a00ff79851ce4fa3d`.
+Perfil: `78cc80c5e0e0d6aa71a431de7624e0a8957bfdd0b6c8f8c347acb1f697cff743`.
+Artefato remoto `studio-runtime-image-b6169ce56f89ae939f33e478e7ddeb1b5d4523d6`,
+510.753.844 bytes; digest do arquivo (não ID Docker):
+`sha256:bc34b90125dfcfab01e386014f15de8ff110de473471327f4505c60aa8811751`.
+Todas as provas anteriores de inspeção/missão/playtest Python, Three e regiões passaram,
+com UID1000, runtime read-only e rede bloqueada. Não baixamos a imagem localmente.
+
+Isso fecha o kernel/SDK/CLI da análise privada, não seu endpoint/cliente S2S nem o
+fluxo integrado de grading. A integração deve evitar re-inspeção fria redundante e
+preservar a procedência de compilação, sem fabricar um relatório do SDK antigo.
+Faltam referências protegidas, namespace/imports, consumidores, critérios de todos
+os cursos/status, aceites de projetos reais e medições da experiência completa.
+Nenhuma implantação/integração parcial; a baseline/meta de15s não mudou com esse lote.
