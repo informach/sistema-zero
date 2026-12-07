@@ -8,11 +8,14 @@ import {
   qualifyAdultRemovalPeerDestination,
 } from '@sistemazero/core/account-removal/peer'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import { ForbiddenError } from '@sistemazero/core/http'
 import { HubModerationDeliveryReceiptSchema } from '@sistemazero/core/hub-moderation-delivery'
 import { sha256Hex } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
 import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
+import { DrizzleCourseRatingRepository } from '../../src/infrastructure/persistence/drizzle/course-rating.repository'
 import { hubModerationDeliveryReceipts } from '../../src/infrastructure/persistence/drizzle/hub-moderation-delivery.schema'
+import { lockLearningOwner } from '../../src/infrastructure/persistence/drizzle/learning-owner-lock'
 import {
   adultRemovalPeerReceipts,
   learningMoldaObjects,
@@ -135,6 +138,24 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
       sql`select user_id from members.studio_ai_runs where account_id=${accountId}::uuid`,
     )
     expect(runs.map((row) => row.user_id)).toEqual([child])
+  }, 30_000)
+
+  test('cerca (002): depois do recibo, a trava do dono e a avaliação recusam o adulto; a criança de UUID igual grava', async () => {
+    const accountId = randomUUID(),
+      db = database.connection.db
+    await purge(accountId)
+    const lock = (subjectKind: 'adult_account' | 'learner_profile') =>
+      db.transaction((tx) => lockLearningOwner(tx, { userId: accountId, accountId, subjectKind }))
+    expect(await lock('adult_account').catch((error: unknown) => error)).toBeInstanceOf(
+      ForbiddenError,
+    )
+    await lock('learner_profile')
+    const ratings = new DrizzleCourseRatingRepository(db)
+    expect(
+      await ratings
+        .upsert(accountId, randomUUID(), { ratingHalf: 10 } as never, new Date(at), 'adult_account')
+        .catch((error: unknown) => error),
+    ).toBeInstanceOf(ForbiddenError)
   }, 30_000)
 
   test('criação apenas infantil de UUID igual não vira resíduo adulto por creatorA', async () => {
