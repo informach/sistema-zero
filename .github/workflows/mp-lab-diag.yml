@@ -38,8 +38,16 @@ jobs:
         include:
           - browser: firefox
             args: --project=firefox
+            copy: 1
+          - browser: firefox
+            args: --project=firefox
+            copy: 2
           - browser: chromium
             args: --project=chromium --shard=2/3
+            copy: 1
+          - browser: chromium
+            args: --project=chromium --shard=2/3
+            copy: 2
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -58,13 +66,24 @@ jobs:
       - name: Instalar o navegador
         working-directory: packages/studio
         run: bunx playwright install --with-deps ${{ matrix.browser }}
+      - uses: actions/setup-node@v4
+        if: matrix.browser == 'chromium'
+        with:
+          node-version: '24'
+      - name: Compilador confiável dos jogos Pro
+        if: matrix.browser == 'chromium'
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Executor dos objetivos das aulas protegidas
+        if: matrix.browser == 'chromium'
+        working-directory: packages/studio
+        run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
       - name: Suíte do navegador, sem nova tentativa, com o diagnóstico do laboratório
         working-directory: packages/studio
         run: bunx playwright test ${{ matrix.args }} --retries=0 --reporter=list
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: diag-${{ matrix.browser }}
+          name: diag-${{ matrix.browser }}-${{ matrix.copy }}
           path: packages/studio/.cache/playwright-results
           include-hidden-files: true
           retention-days: 3
