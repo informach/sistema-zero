@@ -119,7 +119,7 @@ dbTest(
     // Estado que o processo dono da sala grava ao aceitar a conexão (lote 6.2): a sala sai de
     // `reserved` com o próprio prazo, e quem conectou deixa a reserva.
     await r.db
-      .sql`update multiplayer.rooms set status = 'lobby', lease_until = ${new Date('2026-12-07T13:00:00.000Z')} where id = ${room.roomId}`
+      .sql`update multiplayer.rooms set status = 'lobby', lease_until = ${'2026-12-07T13:00:00.000Z'}::timestamptz where id = ${room.roomId}`
     await r.db
       .sql`update multiplayer.room_participants set status = 'connected', reservation_id = null, reservation_until = null where room_id = ${room.roomId} and profile_id = ${player.subjectId}`
     const again = await rooms.reserveSeat(player, {
@@ -261,7 +261,7 @@ dbTest(
     // Ninguém conectou: as reservas vencem em 30 s, mas a sala só reservada também vence junto.
     // Aqui a sala precisa continuar aberta, então o relógio anda menos que a reserva da sala.
     await r.db
-      .sql`update multiplayer.room_participants set reservation_until = ${new Date('2026-12-07T12:00:05.000Z')} where room_id=${room.roomId} and profile_id=${players[0]!.subjectId}`
+      .sql`update multiplayer.room_participants set reservation_until = ${'2026-12-07T12:00:05.000Z'}::timestamptz where room_id=${room.roomId} and profile_id=${players[0]!.subjectId}`
     r.clock.set('2026-12-07T12:00:06.000Z')
     const taken = await rooms.reserveSeat(fifth, {
       roomId: room.roomId,
