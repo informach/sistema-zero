@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import type { SchoolBandTracksView } from '@sistemazero/core/institutions'
 
 /**
  * A3: as leituras das telas do professor (`server/school-reads.ts`, `server/teaching-reads.ts` e
@@ -99,7 +100,13 @@ describe('A3: as leituras do espaço da escola para o professor', () => {
 describe('A3: o que o professor lê do Members', () => {
   test('as trilhas levam a faixa; o cartão da aula vai por POST e sem aula nem pergunta', async () => {
     // Trilhas por faixa (U3): `readBandTracks` tomou o lugar da leitura da Jornada (por posto).
-    const tracks = { band: 'construtor', areas: [], tracks: [], challenges: null, guide: null }
+    const tracks: SchoolBandTracksView = {
+      band: 'construtor',
+      areas: [],
+      tracks: [],
+      challenges: null,
+      guide: null,
+    }
     replies = {
       '/members/school/band-tracks': { status: 200, body: tracks },
       '/members/school/lessons': { status: 200, body: { lessons: [data.lessonCard] } },

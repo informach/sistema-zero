@@ -41,16 +41,25 @@ function unique<T>(list: readonly T[]): T[] {
   return [...new Set(list)]
 }
 
+/** As marcações do curso de uma aula: a BNCC do curso (com o texto oficial) e as competências. */
+export interface LessonCourseMarks {
+  refs: { code: string; text: string }[]
+  socioSkills: SocioemotionalSkill[]
+}
+
+/** O canônico das crianças (Kids, das crianças, gravado), o que a escola atribui. */
+function canonicalKidsCourse(course: Course): boolean {
+  return (
+    course.origin === 'shared_journey' &&
+    course.audience === 'kids' &&
+    course.learner !== 'parents' &&
+    course.modality !== 'live'
+  )
+}
+
 /** O curso que a escola atribui: o canônico (Kids, das crianças, gravado) publicado. */
 function journeyCourse(course: Course | undefined): course is Course {
-  return Boolean(
-    course &&
-      isCourseAccessible(course.status) &&
-      course.origin === 'shared_journey' &&
-      course.audience === 'kids' &&
-      course.learner !== 'parents' &&
-      course.modality !== 'live',
-  )
+  return Boolean(course && isCourseAccessible(course.status) && canonicalKidsCourse(course))
 }
 
 /** O curso abre no app Escola: o das trilhas (o canônico das crianças) ou o da formação. */
@@ -58,7 +67,7 @@ function opensInSchool(course: Course | undefined): course is Course {
   return Boolean(
     course &&
       isCourseAccessible(course.status) &&
-      (journeyCourse(course) ||
+      (canonicalKidsCourse(course) ||
         (course.origin === 'app_specific' && course.destination === 'escola')),
   )
 }

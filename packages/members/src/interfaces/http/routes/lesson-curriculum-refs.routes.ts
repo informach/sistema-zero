@@ -1,6 +1,9 @@
 import { Elysia, t } from 'elysia'
 import type { LessonCurriculumRefsService } from '../../../application/lesson-curriculum/lesson-curriculum-refs.service'
-import type { SchoolTeachingService } from '../../../application/school-teaching/school-teaching.service'
+import type {
+  LessonCourseMarks,
+  SchoolTeachingService,
+} from '../../../application/school-teaching/school-teaching.service'
 import { assertInternalCaller, requireAdmin, resolveUserId } from '../auth'
 import { assertSchoolStaffSession } from './school-teaching.routes'
 
@@ -91,7 +94,8 @@ export function schoolCurriculumRefsRoutes(deps: SchoolCurriculumRefsRoutesDeps)
         assertSchoolStaffSession(headers)
         const [own, course] = await Promise.all([
           deps.service.listForSchool(body.lessonIds),
-          deps.courseMarks?.lessonCourseMarks(body.lessonIds) ?? new Map(),
+          deps.courseMarks?.lessonCourseMarks(body.lessonIds) ??
+            new Map<string, LessonCourseMarks>(),
         ])
         // A BNCC da aula primeiro, depois a do curso que ela ainda não tem (sem repetir o código).
         return {
