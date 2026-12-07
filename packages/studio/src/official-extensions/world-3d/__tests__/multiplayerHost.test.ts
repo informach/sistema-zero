@@ -28,7 +28,7 @@ import {
   type WorldApi,
 } from './kitHarness'
 
-type Api = WorldApi &
+type Api = Omit<WorldApi, 'person'> &
   World3dHostApi & {
     person(color: string, hat: string): World3dPersonToken | undefined
     restart(): void

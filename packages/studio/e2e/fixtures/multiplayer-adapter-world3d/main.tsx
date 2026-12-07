@@ -187,6 +187,7 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
     },
     hostHud: () => doc.querySelector('[data-mp-hud]')?.textContent ?? '',
     soloFrames: () => Number(raw.__szSoloFrames ?? 0),
+    global: (name) => raw[name],
   }
 }
 
