@@ -8,9 +8,11 @@
  */
 import { type JSX, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Modal } from '#ui'
+import { isPythonProject } from '../../../core/editableProject'
 import { useProjectStore } from '../../../state/projectStore'
 import { StudioStoresContext } from '../../../state/storesContext'
 import { useStudioExecution } from '../../../studio/observation'
+import { useStudioRuntimeEnvironment } from '../../../studio/runtime-environment'
 import {
   createLocalMultiplayerExecution,
   type LocalMultiplayerExecution,
@@ -21,8 +23,14 @@ import { simulatorCopy } from '../simulator/panelCopy'
 import { openLocalRoom } from '../simulator/roomClient'
 import type { PlayerSlot } from '../simulator/types'
 import { compileForLab } from './labCompile'
-import { type LabProblem, labSupport, loadCommittedKernel } from './labInputs'
-import { createLabSession, LAB_SLOTS, type LabSession, type LabState } from './labSession'
+import { LabProblem, labSupport, loadCommittedKernel } from './labInputs'
+import {
+  createLabSession,
+  LAB_SLOTS,
+  type LabPythonHost,
+  type LabSession,
+  type LabState,
+} from './labSession'
 import { createHiddenWorldFrame } from './labWorldCapture'
 
 const t = simulatorCopy('pt-BR')
@@ -44,7 +52,13 @@ export function EditorMultiplayerPanel(): JSX.Element {
   const session = useRef<LabSession | null>(null)
   const screens = useRef(new Map<PlayerSlot, HTMLDivElement>())
   // Quem só observa (aula ao vivo) não roda o jogo: perder a autoria no meio encerra a partida.
-  const author = useStudioExecution().editingAccess === 'author'
+  const execution = useStudioExecution()
+  const author = execution.editingAccess === 'author'
+  // O Turtle roda cada tela pelo ambiente Python do editor, lido na hora (não no render).
+  const environment = useStudioRuntimeEnvironment()
+  const host = useRef({ environment, execution })
+  host.current = { environment, execution }
+  const pythonRuns = useRef(new Map<PlayerSlot, { dispose(): Promise<void> }>())
 
   // A sessão vive enquanto o painel existe; sair do painel encerra a partida.
   useEffect(
@@ -106,10 +120,108 @@ export function EditorMultiplayerPanel(): JSX.Element {
         await bound
       },
       captureFrame: createHiddenWorldFrame,
+      python: pythonHost(),
       unmount() {
+        const runs = [...pythonRuns.current.values()]
+        pythonRuns.current.clear()
+        for (const run of runs)
+          void run.dispose().catch((error) => console.error('[multiplayer]', error))
         for (const screen of screens.current.values()) screen.replaceChildren()
       },
       onChange: setState,
+    }
+
+    /** As telas do Turtle: uma execução Python protegida por vaga, com a admissão da partida. */
+    function pythonHost(): LabPythonHost | undefined {
+      if (!stores) return undefined
+      const store = stores.project
+      return {
+        async revision(project, signal) {
+          const { preparePythonExecutionSnapshot } = await import(
+            '../../../runtime/python/snapshot'
+          )
+          return (await preparePythonExecutionSnapshot(project, { signal })).revision
+        },
+        async parser(project, revision, signal) {
+          const current = host.current.environment
+          const manifest = (project as { runtime?: { manifestSha256?: string } }).runtime
+            ?.manifestSha256
+          if (!current || !manifest)
+            throw new LabProblem('python', 'O editor não tem o ambiente Python deste projeto.')
+          const resolved = await current.resolvePythonAnalysis(
+            project as Parameters<typeof current.resolvePythonAnalysis>[0],
+            signal,
+          )
+          const [{ preparePythonAnalysisSession }, { createAnalysisPythonParser }] =
+            await Promise.all([
+              import('../../../python/language/session'),
+              import('../../../python/language/analysisParser'),
+            ])
+          const frame = window.document.createElement('iframe')
+          frame.title = t('lab.analysis')
+          frame.hidden = true
+          window.document.body.append(frame)
+          try {
+            const session = await preparePythonAnalysisSession({
+              frame,
+              ...resolved,
+              runtimeManifestSha256: manifest,
+              signal,
+            })
+            return {
+              parser: createAnalysisPythonParser({
+                session,
+                projectId: project.id,
+                revision,
+                instanceId: 'multiplayer-lab',
+              }),
+              dispose() {
+                session.dispose()
+                frame.remove()
+              },
+            }
+          } catch (error) {
+            frame.remove()
+            throw error
+          }
+        },
+        mount(slot, admission, report) {
+          void (async () => {
+            const screen = screens.current.get(slot)
+            if (!screen) throw new Error('A tela do jogador não está aberta.')
+            const { createPythonExecutionController } = await import(
+              '../../../runtime/python/controller'
+            )
+            if (admission.signal.aborted) return
+            const controller = createPythonExecutionController({
+              instanceId: `multiplayer-lab-${slot}`,
+              project: () => {
+                const project = store.getState().project
+                return project && isPythonProject(project) ? project : null
+              },
+              environment: () => host.current.environment,
+              canExecute: () => host.current.execution.editingAccess === 'author',
+              writerEpoch: () => host.current.execution.writerEpoch ?? null,
+              multiplayer: () => admission,
+              mountFrame: () => {
+                const frame = window.document.createElement('iframe')
+                frame.title = t('lab.screen', { n: slot })
+                frame.dataset.player = String(slot)
+                frame.className =
+                  'sz-mp-lab-frame block aspect-[4/3] w-full rounded-xl border-2 border-sz-border bg-black'
+                screen.replaceChildren(frame)
+                return { frame, release: () => frame.remove() }
+              },
+              onEvent: (event) => {
+                if (event.type === 'failed') report(new Error(event.message))
+              },
+            })
+            void pythonRuns.current.get(slot)?.dispose()
+            pythonRuns.current.set(slot, controller)
+            await controller.run()
+          })().catch(report)
+        },
+      }
     }
   }, [stores])
 

@@ -38,6 +38,7 @@ export type LabProblemCode =
   | 'world'
   | 'world-pending'
   | 'page'
+  | 'python-screen'
   | 'failed'
 
 export class LabProblem extends Error {
@@ -51,17 +52,22 @@ export class LabProblem extends Error {
 }
 
 /**
- * Os motores que já abrem as quatro telas no editor, com o vínculo nativo (Etapa 3): a mesma
- * tabela da prévia (`preview/enginePreludes.ts`). Os outros continuam recusados.
+ * Os motores JavaScript que já abrem as quatro telas no editor, com o vínculo nativo (Etapa 3): a
+ * mesma tabela da prévia (`preview/enginePreludes.ts`).
  */
-export type LabEngineId = MultiplayerPreviewEngineId
+export type LabJavaScriptEngineId = MultiplayerPreviewEngineId
+/**
+ * Os motores do laboratório: os JavaScript da tabela e, no Python (Etapa 4), o Turtle, que abre
+ * cada tela num quadro protegido da distribuição Python. Os outros continuam recusados.
+ */
+export type LabEngineId = LabJavaScriptEngineId | 'python-turtle'
 
 /**
  * Unidades do motor por unidade do kernel, como a ponte de cada motor apresenta (px do palco nos
  * 2D; blocos ou metros nos motores 3D, onde a aparência só leva a cor e o tamanho fica com o objeto
  * da criança).
  */
-const LAB_UNITS: Readonly<Record<LabEngineId, number>> = Object.freeze({
+const LAB_UNITS: Readonly<Record<LabJavaScriptEngineId, number>> = Object.freeze({
   'game-2d': GAME_2D_PRESENTATION.unitsPerKernelUnit,
   'game-2d-advanced': GAME_2D_ADVANCED_PRESENTATION.unitsPerKernelUnit,
   'game-3d': GAME_3D_PRESENTATION.unitsPerKernelUnit,
@@ -69,7 +75,7 @@ const LAB_UNITS: Readonly<Record<LabEngineId, number>> = Object.freeze({
   'world-3d': WORLD_3D_PRESENTATION.unitsPerKernelUnit,
 })
 
-function isLabEngine(id: unknown): id is LabEngineId {
+function isLabEngine(id: unknown): id is LabJavaScriptEngineId {
   return typeof id === 'string' && Object.hasOwn(LAB_UNITS, id)
 }
 
@@ -77,7 +83,10 @@ export type LabSupport =
   | { readonly ok: true; readonly engineId: LabEngineId }
   | { readonly ok: false; readonly code: 'not-installed' | 'python' | 'engine' }
 
-/** Decide pelo projeto aberto, sem compilar: só JavaScript clássico com um motor da tabela. */
+/**
+ * Decide pelo projeto aberto, sem compilar: clássico, com um motor JavaScript da tabela ou, no
+ * Python, com o Turtle. Os outros motores Python ainda não têm a porta nativa e ficam recusados.
+ */
 export function labSupport(project: {
   readonly kind?: string
   readonly programmingLanguage?: string
@@ -85,12 +94,20 @@ export function labSupport(project: {
 }): LabSupport {
   const ids = (project.installedExtensions ?? []).map((e) => e.id)
   if (!ids.includes('multiplayer')) return { ok: false, code: 'not-installed' }
-  if (project.programmingLanguage === 'python') return { ok: false, code: 'python' }
   const roles = inspectExtensionRoles(ids)
+  if (project.programmingLanguage === 'python') {
+    if (project.kind === 'pro' || !roles.ok || roles.primaryId !== 'python-turtle')
+      return { ok: false, code: 'python' }
+    return { ok: true, engineId: 'python-turtle' }
+  }
   if (project.kind === 'pro' || !roles.ok || !isLabEngine(roles.primaryId))
     return { ok: false, code: 'engine' }
   return { ok: true, engineId: roles.primaryId }
 }
+
+/** O laboratório deste motor abre quadros protegidos do Python, não documentos da prévia. */
+export const isLabPythonEngine = (engineId: LabEngineId): engineId is 'python-turtle' =>
+  engineId === 'python-turtle'
 
 /** A mesma chave das fontes que a prévia usa (`state/projectSourceKey.ts`). */
 export const labSourceKey = projectSourceKey
@@ -126,7 +143,7 @@ export async function loadCommittedKernel(
  * (MP-26/27); serve à sala local e nunca sai do navegador.
  */
 export async function labEngineDescriptor(
-  engineId: LabEngineId,
+  engineId: LabJavaScriptEngineId,
   installedVersion: string,
 ): Promise<EngineDescriptor> {
   const extension = findExtension(engineId)
@@ -158,7 +175,7 @@ const LAB_COLORS = { world: '#fbbf24', player: '#38bdf8', own: '#facc15' } as co
  */
 export function labAppearance(
   rules: RulesArtifact,
-  engineId: LabEngineId,
+  engineId: LabJavaScriptEngineId,
 ): Game2dReplicaAppearance[] {
   const scale = LAB_UNITS[engineId]
   const assets = new Map(rules.assets.map((asset) => [asset.id, asset]))

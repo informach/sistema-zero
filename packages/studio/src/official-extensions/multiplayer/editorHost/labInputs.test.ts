@@ -74,6 +74,29 @@ describe('laboratório do Multiplayer: insumos', () => {
     })
   })
 
+  test('no Python, só o Turtle clássico abre as quatro telas; os outros motores dizem por quê', () => {
+    const multiplayer = { id: 'multiplayer', version: '1.0.0' }
+    const python = (id: string, kind = 'classic') => ({
+      kind,
+      programmingLanguage: 'python',
+      installedExtensions: [{ id, version: '1.0.0' }, multiplayer],
+    })
+    expect(labSupport(python('python-turtle'))).toEqual({ ok: true, engineId: 'python-turtle' })
+    for (const id of ['python-pgzero', 'python-pygame', 'python-raylib-2d', 'python-raylib-3d'])
+      expect(labSupport(python(id))).toEqual({ ok: false, code: 'python' })
+    expect(labSupport(python('python-turtle', 'pro'))).toEqual({ ok: false, code: 'python' })
+    // O Turtle sem o Multiplayer não abre; e um Turtle "JavaScript" não existe.
+    expect(
+      labSupport({
+        programmingLanguage: 'python',
+        installedExtensions: [{ id: 'python-turtle', version: '1.0.0' }],
+      }),
+    ).toEqual({ ok: false, code: 'not-installed' })
+    expect(
+      labSupport({ installedExtensions: [{ id: 'python-turtle', version: '1.0.0' }, multiplayer] }),
+    ).toEqual({ ok: false, code: 'engine' })
+  })
+
   test('a chave das fontes ignora data e revisão, mas muda com o código', () => {
     const project = familyProject('cooperative', 'game-2d')
     const later = { ...structuredClone(project), updatedAt: project.updatedAt + 1000 }
