@@ -18,6 +18,7 @@ import {
 import { sha256Hex } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
 import { CompactCreationTombstonesService } from '../../src/application/creations/creations.service'
+import { CurrentOwnedLessonService } from '../../src/application/creations/current-owned-lesson.service'
 import {
   CreationReopenRequiredError,
   CreationSourceMigratingError,
@@ -28,10 +29,20 @@ import type { CreationUploadInput } from '../../src/domain/ports/creations-repos
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
 import { withLegacyCreationMutation } from '../../src/infrastructure/persistence/drizzle/creation-source-control'
 import { eraseCanonicalSubjectCreationsOn } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure'
-import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
+import {
+  currentOwnedLessonCreationStore,
+  DrizzleCreationsRepository,
+} from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-creations.repository'
 import { DrizzlePintaRetirementRepository } from '../../src/infrastructure/persistence/drizzle/pinta-causal-retirement'
+import {
+  courses,
+  lessonBlocks,
+  lessons,
+  modules,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { currentOwnedLessonFixture } from '../support/current-owned-lesson-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { numberedAcceptanceFixture } from '../support/numbered-creation-intent-fixture'
@@ -150,6 +161,80 @@ function writers(db: Database) {
       ),
   ]
 }
+/**
+ * O rascunho da aula do adulto no V1 (`currentOwnedLessonCreationStore`) pelo serviço de verdade:
+ * o caminho que passa por `withPrivateLearningStorage`, que esconderia o PZ003 se a tradução
+ * ficasse do lado de fora (revisão do lote V1).
+ */
+async function adultLessonDraft(db: Database) {
+  const at = new Date(),
+    courseId = randomUUID(),
+    moduleId = randomUUID(),
+    lessonId = randomUUID(),
+    blockId = randomUUID()
+  await db.insert(courses).values({
+    id: courseId,
+    slug: `v1-${courseId}`,
+    title: 'Curso parental sintético',
+    learner: 'parents',
+    version: 1,
+    audience: 'kids',
+    status: 'published',
+    createdAt: at,
+    updatedAt: at,
+  })
+  await db
+    .insert(modules)
+    .values({ id: moduleId, courseId, title: 'Módulo', createdAt: at, updatedAt: at })
+  await db.insert(lessons).values({
+    id: lessonId,
+    moduleId,
+    courseId,
+    slug: 'aula',
+    title: 'Modelo',
+    isPublished: true,
+    createdAt: at,
+    updatedAt: at,
+  })
+  await db.insert(lessonBlocks).values({
+    id: blockId,
+    lessonId,
+    kind: 'molda',
+    contentRevision: 'v1',
+    content: { kind: 'molda', start: { kind: 'empty' }, modelName: 'peca' },
+  })
+  const f = currentOwnedLessonFixture({
+    curriculum: {
+      courseId,
+      courseVersion: 1,
+      lessonId,
+      blockId,
+      blockRevision: 'v1',
+      publication: {
+        courseId,
+        modality: 'recorded' as const,
+        structureRevision: null,
+        blocks: [{ id: blockId, revision: 'v1', kind: 'molda', sortOrder: 0 }],
+      },
+    },
+  })
+  const service = new CurrentOwnedLessonService({
+    ...f,
+    store: (authority) => currentOwnedLessonCreationStore(db, authority, f.clock),
+  })
+  return () =>
+    service.reserve(
+      f.command({
+        tool: 'lesson-molda' as const,
+        itemId: blockId,
+        name: 'Projeto próprio',
+        kind: 'model',
+        itemUpdatedAt: f.clock().toISOString(),
+        bytes: 12,
+        baseRevision: 0,
+      }),
+    )
+}
 async function v1Rows(db: Database, userId: string, audience = 'kids') {
   const counts: Record<string, number> = {}
   for (const table of V1_TABLES) {
@@ -224,6 +309,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('gravadores V1 e a fonte das criaçõe
       expect((await adult.reserveUpload(upload(account, account, 'adulta'))).ok).toBe(true)
       for (const write of writers(db)) await write(profile, account, 'kids')
       expect(await compact.execute()).toEqual({ compacted: 1 })
+      // O rascunho da aula do adulto no V1, pelo serviço de verdade.
+      expect((await (await adultLessonDraft(db))()).result).toMatchObject({ revision: 1 })
+      const pausedDraft = await adultLessonDraft(db)
 
       await freeze(db)
       const before = await v1Rows(db, profile),
@@ -243,6 +331,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('gravadores V1 e a fonte das criaçõe
         ),
         await failure(() => kids.softDelete(profile, 'molda', 'guardada', saved.revision, clock())),
         await failure(() => adult.reserveUpload(upload(account, account, 'adulta-nova'))),
+        // Revisão do lote V1: antes, `withPrivateLearningStorage` trocava o PZ003 por
+        // LEARNING_STORAGE_UNAVAILABLE neste caminho.
+        await failure(pausedDraft),
       ]
       for (const write of writers(db))
         refusals.push(await failure(() => write(profile, account, 'kids')))
@@ -327,7 +418,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('gravadores V1 e a fonte das criaçõe
         values (${activation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},'canonical',2,'{}'::jsonb,${'b'.repeat(64)},now())`
       await database.connection.sql`update members.creation_source_controls
         set mode='canonical', version=2, operation_id=${activation} where id='creations'`
-      const refusals = [await failure(() => kids.reserveUpload(upload(profile, account, 'nova')))]
+      const draft = await adultLessonDraft(db)
+      const refusals = [
+        await failure(() => kids.reserveUpload(upload(profile, account, 'nova'))),
+        // O rascunho da aula do adulto no V1 também pede para reabrir (antes: 503 genérico).
+        await failure(draft),
+      ]
       for (const write of writers(db))
         refusals.push(await failure(() => write(profile, account, 'kids')))
       for (const refusal of refusals) {

@@ -11,6 +11,7 @@ import {
 import { CreationHistoryUnavailableError } from '../../src/domain/creations/creation-history'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
 import type { CreationsRepository } from '../../src/domain/ports/creations-repository.port'
 import {
   LEARNER_PROFILE_FENCE_SQLSTATE,
@@ -19,6 +20,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/creation-source-control'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
 import { assertCanonicalCreationWrite } from '../../src/infrastructure/persistence/drizzle/lesson-creation-sql-context'
+import { withPrivateLearningStorage } from '../../src/infrastructure/persistence/drizzle/private-learning-storage'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
 
@@ -192,18 +194,39 @@ describe('embrulho único dos gravadores V1', () => {
     expect(log).toEqual(['begin', 'rollback'])
   })
 
-  test('o embrulho cobre a transação inteira de quem chama (escopo do perfil)', async () => {
-    const { db, log } = fakeDb({ mode: 'frozen' })
-    // `withLearningStorageWrite` abre a transação dentro do `run`: o erro chega depois do rollback.
-    const error = await refusal(() =>
+  test('o escopo do sujeito traduz DENTRO de withPrivateLearningStorage, como o store V1 faz', async () => {
+    // A ordem do `CreationSqlStore` com o store V1 e sujeito (o rascunho da aula do adulto):
+    // `withPrivateLearningStorage(() => guarded(() => withLearningStorageWrite(...)))`. O erro tipado
+    // é de domínio e atravessa o embrulho privado; o PZ003 cru seria trocado por um 503 genérico.
+    for (const [mode, expected] of [
+      ['frozen', CreationSourceMigratingError],
+      ['canonical', CreationReopenRequiredError],
+    ] as const) {
+      const { db, log } = fakeDb({ mode })
+      const error = await refusal(() =>
+        withPrivateLearningStorage(() =>
+          withLegacyCreationWrite(db, () =>
+            db.transaction(async () => {
+              throw sqlFailure('PZ003')
+            }),
+          ),
+        ),
+      )
+      expect({ mode, typed: error instanceof expected }).toEqual({ mode, typed: true })
+      expect(log.slice(0, 2)).toEqual(['begin', 'rollback'])
+    }
+    // A ordem invertida (o defeito que a revisão achou) esconde a recusa.
+    const { db } = fakeDb({ mode: 'frozen' })
+    const masked = await refusal(() =>
       withLegacyCreationWrite(db, () =>
-        db.transaction(async () => {
-          throw sqlFailure('PZ003')
-        }),
+        withPrivateLearningStorage(() =>
+          db.transaction(async () => {
+            throw sqlFailure('PZ003')
+          }),
+        ),
       ),
     )
-    expect(error).toBeInstanceOf(CreationSourceMigratingError)
-    expect(log.slice(0, 2)).toEqual(['begin', 'rollback'])
+    expect(masked).toBeInstanceOf(LearningStorageUnavailableError)
   })
 })
 

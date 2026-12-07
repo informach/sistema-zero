@@ -9,6 +9,10 @@ de propósito: conta como sucesso no disjuntor e na saúde passiva e não entra 
 502/503/504. Só os valores da lista do core valem; um 503 sem o marcador, ou com outro valor, segue
 falha. O marcador está em `INTERNAL_TRUST_HEADERS`: sai da entrada do cliente (e do log). Teste:
 `tests/unit/planned-pause-breaker.test.ts` (25 pausas não abrem; 25 503 comuns abrem).
+No `finalize`, o `gateway.access` da pausa planejada sai em `warn` (não `error`), e o refund do
+rate limit continua valendo para ela, como para todo 5xx: a nova tentativa do cliente depois do
+`retry-after` não gasta a cota dele. As métricas seguem contando o 503. Teste:
+`tests/unit/finalize.test.ts`.
 
 ## A galeria da aula na escola (06/12/2026, Sistema Zero Escola D3)
 

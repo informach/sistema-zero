@@ -4821,7 +4821,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - **Por modo da fonte.**
   - `legacy` (hoje, na staging): nada muda. Os gravadores gravam como antes.
   - `frozen` (a pausa da virada): toda escrita V1 recebe 503 `CREATION_SOURCE_MIGRATING`, com
-    `retry-after: 30`. Nada é gravado. A leitura V1 segue normal.
+    `retry-after: 30`. Nada é gravado. As leituras V1 seguem, com uma exceção: o gatilho da fonte
+    vale por comando, e a consulta do estado de uma unidade do Pinta (`status`, que o cliente
+    também usa para encerrar uma unidade em `settle`) vence as reservas antigas com um UPDATE antes
+    de responder. Ela recebe o mesmo 503, e o cliente trata como a pausa: guarda e espera.
   - `canonical` (depois da virada): a escrita V1 recebe 409 `CREATION_REOPEN_REQUIRED`, o código que
     os clientes já conhecem.
   - O gatilho recusa os dois modos com o mesmo código. O Members relê o modo depois do rollback,
@@ -4851,7 +4854,13 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - **Os clientes.** No 503 da pausa, o BFF repassa o `retry-after`. A fila das criações guarda o
   trabalho neste aparelho e tenta de novo depois da espera, sem contar tentativa e sem tirar o item
   da fila. O selo segue em "Guardando…". A fila causal do Pinta faz o mesmo e volta sozinha depois
-  da espera. Nenhum texto novo de tela.
+  da espera; editar no meio da espera só guarda a edição na fila local, sem bater na conta antes do
+  `retry-after`, e a primeira tentativa depois da espera leva tudo junto. Nenhum texto novo de tela.
+- **Revisão independente (06/12/2026).** O rascunho da aula do adulto no V1 recebia 503 genérico
+  (`LEARNING_STORAGE_UNAVAILABLE`, sem `retry-after` nem marcador) na pausa e na virada: o embrulho
+  privado do Members escondia a recusa antes da tradução. A tradução agora fica dentro dele. A fila
+  causal do Pinta respeita a espera também nas edições. O gateway registra a pausa planejada em
+  `warn`, e a devolução da cota do rate limit continua valendo para ela.
 - **Migration.** Members 0291 `legacy_creation_profile_erasure_fence` (custom, em cima da 0290): a
   função `legacy_creation_profile_fence` da 0285 ganha só o bloco novo, com duas funções auxiliares.
   Os gatilhos não mudam: as seis tabelas V1 já tinham o gatilho da fonte (0219) e o do perfil (0285).
@@ -4865,6 +4874,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     queda. Reenviar destrava quando o trabalho é igual ao envio.
   - `gallery_copy_attempts` não tem gatilho: é o registro dos dois caminhos, e a entrega da escola
     grava ali.
+- **Para a V2.**
+  - Os crons de retirada (`DrizzlePintaRetirementRepository.claim` e o claim e o fail do Estúdio
+    selado) atualizam linhas V1 e, fora do `legacy`, recebem o PZ003 cru do gatilho 0219.
+  - O BFF do Pensa não repassa o `retry-after` da pausa para a cópia e a restauração.
 - **Testes.** Members: `creation-source-writer-guards` (10: o embrulho por modo, a releitura depois
   do rollback, o erro sem SQL, o 410, a compactação quieta, o gravador canônico da família e do
   adulto), `legacy-creation-profile-erasure-fence` (7: a 0291 é a 0285 mais um bloco, o SQLSTATE, a
@@ -4872,16 +4885,19 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `retry-after`, o 409 e o 410 pelo servidor real, a compactação 200). Member-shell:
   `creation-source-migrating` (8: o cabeçalho só no 503 da pausa, a fila que espera além do teto de
   tentativas, a lixeira, a espera que um flush não interrompe, o erro causal com a espera),
-  `pinta-local-authority` (a unidade causal pausada fica na fila e volta sozinha), e os casos novos
-  em `creations-routes`, `studio-sealed-writes`, `pinta-palette-writes`, `pinta-causal-routes`,
+  `pinta-local-authority` (a unidade causal pausada fica na fila e volta sozinha; editar no meio da
+  espera não bate na conta antes do `retry-after`), e os casos novos em `creations-routes`,
+  `studio-sealed-writes`, `pinta-palette-writes`, `pinta-causal-routes`,
   `current-owned-lesson-creations` e `gateway-hmac`. Gateway: `planned-pause-breaker` (5: 25
   respostas da pausa não abrem o disjuntor, 25 503 comuns abrem, marcador ausente ou estranho não
-  vale, a pausa não se repete na hora, o marcador do cliente sai). Core: `planned-pause` (1).
+  vale, a pausa não se repete na hora, o marcador do cliente sai) e `finalize` (a pausa em `warn`,
+  com a cota devolvida). Core: `planned-pause` (1).
 - **No Postgres real** (todas as migrations, 0291 incluída): `creation-source-writer-guards` (4: em
-  `legacy` os gravadores gravam como antes; em `frozen` cada um recebe o 503 sem gravar, a
-  compactação para quieta e o canônico da família e do adulto recusa; em `canonical`, simulado no
-  banco descartável, o 409; o perfil cercado recebe o 410, o irmão e o adulto seguem, a retirada do
-  Pinta solta as linhas e o apagamento do sujeito apaga; as seis tabelas com os dois gatilhos).
+  `legacy` os gravadores gravam como antes; em `frozen` cada um recebe o 503 sem gravar, inclusive
+  o rascunho da aula do adulto pelo serviço de verdade, a compactação para quieta e o canônico da
+  família e do adulto recusa; em `canonical`, simulado no banco descartável, o 409, também no
+  rascunho do adulto; o perfil cercado recebe o 410, o irmão e o adulto seguem, a retirada do Pinta
+  solta as linhas e o apagamento do sujeito apaga; as seis tabelas com os dois gatilhos).
   Também passaram `creation-subject-erasure` (5, com as criações gravadas antes da cerca),
   `school-legacy-creation-fence` (3), `creation-protocol-subjects` (4), `user-data-purge` (4),
   `journal-historical-lineage` (5), `creation-history` (8), `learner-removal-creations` (2),

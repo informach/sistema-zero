@@ -29,6 +29,15 @@ vira e acrescenta a cerca do perfil removido.
   a cópia e a restauração do Pensa (`DrizzlePensaCheckpointsRepository.protect`). Não gravam V1: as
   intenções numeradas e da aula (canônicas) e `gallery_copy_attempts` (registro dos dois caminhos,
   sem os gatilhos). A purga, a remoção adulta e a limpeza ficam com o lote V2.
+  - ⚠️ **Dentro de `withPrivateLearningStorage`** (revisão do lote V1): esse embrulho troca todo erro
+    que não seja de domínio por `LEARNING_STORAGE_UNAVAILABLE`, então `guarded` fica do lado de
+    dentro dele (`inspectSubject`, `write`), nunca de fora. Antes, o rascunho da aula do adulto
+    recebia 503 genérico na pausa e na virada. Gravador V1 novo atrás de um embrulho que esconde
+    erros segue a mesma ordem.
+  - **Leituras na pausa:** o gatilho 0219 vale por comando. A consulta `status` de uma unidade do
+    Pinta legado (também usada pelo `settle` do cliente) roda `expirePintaUnits` (UPDATE) antes de
+    responder, então recebe o 503 da pausa como uma escrita; o cliente trata como a pausa. As
+    leituras de galeria, item e lista seguem.
 - **Lápides:** `CompactCreationTombstonesService` devolve `{ compacted: 0 }` com a fonte pausada ou
   virada, em vez de falhar a cada passada do cron.
 - **Bloqueio A (parte de agora):** `assertCanonicalCreationWrite` (`lesson-creation-sql-context.ts`)

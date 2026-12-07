@@ -477,6 +477,8 @@ export function createCloudMirroredPintaPersistence(
   }
   let causalTimer: ReturnType<typeof setTimeout> | null = null
   let causalRetryTimer: ReturnType<typeof setTimeout> | null = null
+  /** Até quando (relógio de parede) a fonte das criações pediu para esperar; 0 = sem pausa. */
+  let causalPausedUntil = 0
   /**
    * Virada, lote V1: a fonte pausada pediu espera (`retry-after`); depois dela a fila causal tenta
    * de novo sozinha, sem esperar uma edição nova nem a galeria (uma reconciliação em voo adia).
@@ -525,7 +527,9 @@ export function createCloudMirroredPintaPersistence(
       // As unidades seguem na fila deste aparelho (nada foi descartado nem confirmado), o selo
       // segue "guardando" e a fila volta sozinha depois do `retry-after`.
       cloud.reportPintaQueue([...ids], 'saving')
-      scheduleCausalRetry(error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS)
+      const wait = error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS
+      causalPausedUntil = Date.now() + wait
+      scheduleCausalRetry(wait)
     } else if (typeof navigator !== 'undefined' && !navigator.onLine)
       cloud.reportPintaQueue([...ids], 'offline')
     else if (error)
@@ -714,8 +718,19 @@ export function createCloudMirroredPintaPersistence(
   }
   function wakeCausal(): void {
     if (!causalLocal || !causalCloud || causalSession.signal.aborted || causalTimer) return
+    // Virada, lote V1 (revisão): durante a pausa da fonte (o `retry-after` do 503), a edição só fica
+    // na fila deste aparelho; a nova tentativa agendada leva tudo junto quando a espera acabar.
+    // A conferência vale também quando o acordar foi armado antes de a pausa chegar.
+    const deferToPause = () => {
+      const paused = causalPausedUntil - Date.now()
+      if (paused <= 0) return false
+      scheduleCausalRetry(paused)
+      return true
+    }
+    if (deferToPause()) return
     causalTimer = setTimeout(() => {
       causalTimer = null
+      if (deferToPause()) return
       if (reconcileInFlight) {
         wakeCausal()
         return
