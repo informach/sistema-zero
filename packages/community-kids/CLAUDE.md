@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Trilhas por faixa nas telas (07/12/2026, lote U1)
+
+As seções mais abaixo que falam da Jornada do Criador (mapa, postos, Maestrias, linha do tempo,
+comemoração de posto) são histórico: essas telas saíram. Hoje:
+
+- **Trilhas:** `app/(app)/trilhas` (as da faixa, as "para relembrar" e as livres), `trilhas/[id]`
+  (uma trilha, com os itens em ordem e a marca de desafio) e `trilhas/desafio` (a trilha desafio,
+  calculada no members). Regras de tela em `lib/band-tracks.ts` (`mainTrack`, `nextItem`,
+  `itemStatus`, `challengeGroups`, `alsoIn`) e as peças em `components/kids/band-tracks/`.
+- **Menu:** "Trilhas" no lugar de "Cursos" (`components/kids/nav.ts`), com a faixa no cartão do
+  menu. Os endereços antigos (`/cursos/trilha/[level]`, `/maestrias`, `/maestrias/[areaId]`) são
+  páginas que só redirecionam (308) para as trilhas.
+- **Início:** `components/kids/home/track-home-cards.tsx` (Sua trilha, o desafio, Minha semana) e
+  `home/faisca-home.tsx` (o Início da Faísca: três cartões grandes, moedas, missão de hoje e
+  conquistas, com o botão Ouvir).
+- **Perfil:** Minhas faixas e os selos das trilhas (`components/kids/my-bands.tsx`).
+- **Ranking:** ranking do mês e liga da semana dentro da faixa (`app/(app)/ranking`). Com a chave
+  dos pais desligada (padrão na Faísca), a página explica e não lista ninguém. A aura do avatar
+  mostra a divisão da liga (`avatar-with-aura.tsx`, `lib/league-info.ts`).
+- **Criar:** a capa de cada ferramenta e o que chega na próxima faixa (`lib/next-band-tools.ts`).
+- **Comemorações:** trilha completa, item feito como desafio e faixa nova
+  (`components/kids/track-celebrations.tsx`, regras em `lib/track-celebrations.ts`; o que já foi
+  visto fica no `localStorage` por perfil, `seenStorageKey`). Substituem a subida de nível.
+- **Remix:** o remix travado diz a faixa em que o código chega (`lib/remix-lock.ts`).
+- **Tablet da escola:** a aba Ranking (`app/escola/(tablet)/ranking`) aparece só quando a turma
+  liga o ranking (`navItemsForSession(kind, { rankingShown })`).
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U1).
+
 ## As ferramentas pela faixa etária (07/12/2026, trilhas por faixa, lote T8b)
 
 - Toda porta de ferramenta lê o `tools` do `/gamification/me` (`learnerTools`, do member-shell):
@@ -13,9 +41,8 @@
   (`lib/tool-opens-at.ts`: `toolOpensAtBand`, `toolInBand`). Saíram as telas
   `kids-journey-locked-*` e `lib/molda-tool-access.ts`.
 - Pinta essencial: a página passa `allowTools={pintaAllowToolsFromTools(tools)}` ao `PintaClient`.
-- Ainda leem a Jornada (saem no U1): currículo em `/cursos`, trilha por nível, Maestrias, linha do
-  tempo, cartão da Jornada, comemoração de posto e `lib/molda-level-gain.ts`. Os nomes de faixa nas
-  frases são os padrões do core (`defaultBandName`) até as telas lerem os nomes editados (U1).
+- A Jornada saiu das telas no U1 (seção acima). Os nomes das faixas vêm do catálogo da autoria
+  (`/members/age-bands`), com os padrões do core quando ele não responde.
 
 ## O aceite conjunto da Escola (06/12/2026, lote C5)
 

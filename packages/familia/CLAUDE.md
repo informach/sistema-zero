@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Trilhas por faixa nas telas (07/12/2026, lote U2)
+
+As seções mais abaixo sobre a Jornada do Criador e o menu "Criar jogos" são histórico. Hoje:
+
+- **Menu:** "Criar" no lugar de "Criar jogos": `/criar` é a página das ferramentas e das criações;
+  o Mural foi para a Comunidade (`/comunidade/mural`). Endereços em `lib/familia-routes.ts`.
+- **Aprender:** as trilhas Realizador do adulto, os guias das faixas dos filhos
+  (`components/familia/learn/children-band-cards.tsx`) e a página da trilha
+  (`learn/band-track-page.tsx`, endereço em `lib/familia-routes.ts`, `trilhaHref`). Sugerir
+  atividade filtra pela faixa no servidor (`learn/libraries/libraries-client.tsx`, `band` e
+  `bandMode` na consulta; as livres entram em "Da faixa").
+- **Minha família:** a faixa e as trilhas do filho vêm do resumo dos pais na versão 2
+  (`tracks: read | unavailable`, em melhor esforço; `guarded-child-progress.tsx`). A faixa
+  desconhecida (`stale`) não diz que falta a data de nascimento. A aba Limites traz o ranking pelo
+  padrão da faixa, as falas gravadas e o recado do Zappy (`child-limits.tsx`). A aba Perfil explica
+  a faixa (`child-band-explainer.tsx`).
+- **Nomes das faixas:** do catálogo da autoria, pelo `components/familia/band-names-provider.tsx`
+  (`bandNamesFrom` de `@sistemazero/core/band-authoring`), com os padrões do core sem o catálogo.
+- **Seu progresso:** o do adulto com as trilhas. A Jornada adulta (etapas, Maestrias, linha de
+  etapas) saiu; os endereços dela (`/cursos/etapa/:level`, `/maestrias`) vão para Aprender pelo
+  `FAMILIA_REDIRECTS` (308).
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U2).
+
 
 ## As ferramentas pela faixa Realizador (07/12/2026, trilhas por faixa, lote T8b)
 
@@ -10,7 +33,7 @@
   equipe) e `no-blocks` (o Estúdio sem bloco conquistado nos cursos). Saíram as etapas da jornada no
   cadeado (`toolStageTitle`, `currentStageHref`).
 - Molda, Molda Cenários, Pinta (com `pintaAllowToolsFromTools`), Pensa, Estúdio, conta e Arquipélago
-  leem `state.tools`. As telas da Jornada adulta (etapas, Maestrias, Seu progresso) saem no U2.
+  leem `state.tools`. As telas da Jornada adulta saíram no U2 (seção acima).
 
 ## Exclusão definitiva do perfil da criança (06/12/2026)
 
