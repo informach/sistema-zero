@@ -14,6 +14,8 @@ import type { LocalMultiplayerExecution } from '../../official-extensions/multip
 import {
   isMultiplayerPreviewEngine,
   loadEngineMultiplayerPrelude,
+  MULTIPLAYER_PREVIEW_LOADING,
+  pageRunsCodeWhileParsing,
 } from '../../official-extensions/multiplayer/preview/enginePreludes'
 import type { BuildPreviewDocInput } from '../../preview/bootstrap'
 import { prepareEditableStudioProject } from '../../state/editableProjectValidation'
@@ -64,6 +66,18 @@ export async function buildSavedMultiplayerDocument(
     if (!roles.ok || !isMultiplayerPreviewEngine(roles.primaryId))
       throw new Error(
         'Este motor ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.',
+      )
+    if (
+      MULTIPLAYER_PREVIEW_LOADING[roles.primaryId] === 'module' &&
+      [
+        snapshot.files['index.html'],
+        ...(snapshot.extraFiles ?? [])
+          .filter((file) => file.language === 'html')
+          .map((file) => file.content),
+      ].some((html) => typeof html === 'string' && pageRunsCodeWhileParsing(html))
+    )
+      throw new Error(
+        'Este projeto tem código na página (index.html), que ainda não abre a partida com quatro jogadores neste motor. Seu projeto foi preservado.',
       )
     const prepareEngine = await loadEngineMultiplayerPrelude(roles.primaryId)
     if (!live()) return { unavailable: 'loading' }

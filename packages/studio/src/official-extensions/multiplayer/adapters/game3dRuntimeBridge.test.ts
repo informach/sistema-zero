@@ -469,6 +469,50 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     expect(lateInputs).toEqual([])
   })
 
+  test('parar e retomar pelo anfitrião da partida (Etapa 3.2): só a entrada, sem pausar o jogo', async () => {
+    const { window, bridge } = await setup()
+    const inputs: PlayerInput[] = []
+    const events: string[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    bridge.subscribeLifecycle((event) => events.push(event))
+    window.key('ArrowLeft', 'keydown')
+    bridge.stop()
+    bridge.stop()
+    expect(events).toEqual(['stop'])
+    expect(window.api.isPaused()).toBe(false)
+    window.key('ArrowUp', 'keydown')
+    expect(inputs.map(({ values }) => [...values])).toEqual([
+      [-1, 0, 0],
+      [0, 0, 0],
+    ])
+    bridge.resume()
+    window.key('ArrowUp', 'keyup')
+    window.key('ArrowUp', 'keydown')
+    expect(inputs.at(-1)!.values).toEqual([0, -1, 0])
+    // Com o jogo pausado pelo anfitrião do runtime, retomar a partida não solta a entrada.
+    window.api.pause()
+    bridge.resume()
+    window.key('KeyD', 'keydown')
+    expect(inputs.at(-1)!.values).toEqual([0, 0, 0])
+    window.api.resume()
+    // E o contrário: a retomada do runtime não desfaz uma parada que veio da partida.
+    bridge.stop()
+    window.api.pause()
+    window.api.resume()
+    const count = inputs.length
+    window.key('KeyA', 'keydown')
+    expect(inputs).toHaveLength(count)
+    bridge.resume()
+    window.key('KeyA', 'keyup')
+    window.key('KeyA', 'keydown')
+    expect(inputs.length).toBeGreaterThan(count)
+    // Recomeçar é o recomeço do próprio runtime: a ponte avisa `restart` pela cena nova.
+    bridge.restart()
+    await settle()
+    expect(events.at(-1)).toBe('restart')
+    window.api.disposeAll()
+  })
+
   test('câmera local: acompanha só o próprio herói; no modo do projeto, não mexe', async () => {
     const { window, bridge } = await setup()
     const own = bridge.createReplica(
@@ -929,5 +973,32 @@ describe('MP-36 · revisão da integração', () => {
     } finally {
       window.api.disposeAll()
     }
+  })
+})
+
+describe('ponte do Jogo 3D · antes da primeira cena (Etapa 3.2)', () => {
+  test('a réplica pedida antes da cena nasce nela com o mesmo handle, sem aviso de recomeço', async () => {
+    const window = newWindow()
+    const { bridge } = await setup({ window, run: false })
+    const events: string[] = []
+    bridge.subscribeLifecycle((event) => events.push(event))
+    const handle = bridge.createReplica(view(1, KIND.hero, [0, 1, 0]))
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    bridge.applyReplica(handle, view(1, KIND.hero, [2, 1, 0]))
+    expect(errorCode(() => bridge.createReplica(view(1, KIND.hero, [0, 1, 0])))).toBe(
+      'ENTITY_ALREADY_BOUND',
+    )
+    const other = bridge.createReplica(view(2, KIND.hero, [5, 1, 0]))
+    bridge.removeReplica(other)
+    expect(bridge.findBoundEntity(2)).toBeNull()
+    window.run()
+    await settle()
+    expect(events).toEqual([])
+    expect(replicaCount(window)).toBe(1)
+    expect(lastRoot(window).position.toArray()).toEqual([2, 1, 0])
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    bridge.applyReplica(handle, view(1, KIND.hero, [3, 1, 0]))
+    expect(lastRoot(window).position.toArray()).toEqual([3, 1, 0])
+    window.api.disposeAll()
   })
 })

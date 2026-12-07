@@ -457,3 +457,65 @@ test('a stale subject erasure ack (revision replaced or already done) is a no-op
   expect(run.deleted).toEqual([[`creations/${P}/`]])
   expect(run.paths).not.toContain('/members/internal/creation-cleanups/erasure/fail')
 })
+
+// Virada, lote V2: a limpeza da CONTA também apaga as pastas canônicas da conta e de cada perfil,
+// inclusive num job enfileirado antes do Members mandá-las. A limpeza de um plano não ganha nada.
+const ACCOUNT = '22222222-2222-4222-8222-222222222222'
+
+test('account cleanup also deletes the canonical folders of the account and of each profile', async () => {
+  const run = await runErasureJob({
+    scope: undefined,
+    revision: undefined,
+    accountId: ACCOUNT,
+    attempts: 1,
+    userIds: [ACCOUNT, P],
+    prefixes: [
+      `creations/${ACCOUNT}/`,
+      `creations/${P}/`,
+      `subject-creations/v1/learner_profile/creations/${P}/`,
+    ],
+  })
+  expect(run.status).toBe(200)
+  expect(run.deleted).toEqual([
+    [
+      `creations/${ACCOUNT}/`,
+      `creations/${P}/`,
+      `subject-creations/v1/learner_profile/creations/${P}/`,
+      `subject-creations/v1/learner_profile/creations/${ACCOUNT}/`,
+      `subject-creations/v1/adult_account/creations/adult/${ACCOUNT}/`,
+    ],
+  ])
+  // A conta continua finalizada depois da limpeza, como antes.
+  expect(run.paths).toContain('/members/internal/account-deletion/finalize')
+  expect(run.paths).toContain('/members/internal/creation-cleanups/erasure/complete')
+})
+
+test('a plan cleanup (pensa) keeps exactly its own prefixes', async () => {
+  const prefixes = [`creations/${P}/pensa/plano/`]
+  const run = await runErasureJob({
+    scope: 'pensa',
+    revision: undefined,
+    accountId: ACCOUNT,
+    attempts: 1,
+    userIds: [P],
+    prefixes,
+  })
+  expect(run.deleted).toEqual([prefixes])
+  expect(run.paths.some((path) => path.includes('account-deletion'))).toBe(false)
+})
+
+test('the canonical folders only come from ids in the Members uuid shape', async () => {
+  const { accountCleanupPrefixes } = await import('../src/routes/creation-cleanup')
+  expect(
+    accountCleanupPrefixes({
+      accountId: 'conta-1',
+      userIds: ['perfil-1'],
+      prefixes: ['creations/a/'],
+    }),
+  ).toEqual(['creations/a/'])
+  const derived = accountCleanupPrefixes({ accountId: ACCOUNT, userIds: [P], prefixes: [] })
+  expect(derived).toEqual([
+    `subject-creations/v1/learner_profile/creations/${P}/`,
+    `subject-creations/v1/adult_account/creations/adult/${ACCOUNT}/`,
+  ])
+})

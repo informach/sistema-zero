@@ -1,0 +1,203 @@
+/**
+ * Composição oficial da execução do Jogo 3D com vínculo nativo (Etapa 3). Só `api` é instalada no
+ * documento da criança; o resto é do dono da execução (o bootstrap oficial). Mesmo desenho do
+ * Jogo 2D Avançado (`game2dAdvancedAuthoringSession.ts`), com a ponte de réplicas da MP-36.
+ */
+import { multiplayerActionChannel, validateRules } from '@sistemazero/core/multiplayer'
+import {
+  AuthoringStateError,
+  type PreparedAuthoringSessionOptions,
+  prepareAuthoringSession,
+} from '@sistemazero/multiplayer-client/authoring'
+import { captureBridgeContext, observeBridgePromise } from '@sistemazero/multiplayer-client/bridge'
+import type { Object3D } from 'three'
+import type { Game3dConfirmedPose, Game3dNativePresentation } from '../../game-3d/runtimeContract'
+import { type AuthorizedEntityView, PresentationError } from '../adapter-runtime-contract'
+import { createGame3dAdapter } from './game3d'
+import { game3dReplicaShapes, rotateVector } from './game3dPresentation'
+import { createGame3dRuntimeBridge, type Game3dBridgeOptions } from './game3dRuntimeBridge'
+import { createNativeAuthoringPresentation } from './nativeAuthoringPresentation'
+
+export interface Game3dAuthoringSessionOptions
+  extends Omit<PreparedAuthoringSessionOptions<Object3D>, 'presentation' | 'onConfirmed'> {
+  readonly engine: Omit<Game3dBridgeOptions, 'rules'>
+  readonly native: Game3dNativePresentation
+}
+
+const applyCaptured = Reflect.apply
+
+function reportPreparationFailure(options: Game3dAuthoringSessionOptions, error: unknown) {
+  try {
+    options.onError(error)
+  } catch (reportError) {
+    console.error('[multiplayer] não foi possível informar o erro da preparação', reportError)
+  }
+}
+
+/**
+ * A pose nativa da vista confirmada: o centro do objeto da criança vai ao centro da forma das
+ * regras (a posição do kernel mais o centro da forma, girado), com o quaternion do kernel. O
+ * tamanho continua o do objeto que a criança criou.
+ */
+export function game3dNativePose(
+  view: AuthorizedEntityView,
+  center: readonly [number, number, number],
+): Game3dConfirmedPose {
+  const [rx, ry, rz, rw] = view.rotation
+  const [x, y, z] = view.position
+  const length = Math.hypot(rx, ry, rz, rw)
+  if (![x, y, z, rx, ry, rz, rw].every(Number.isFinite) || !(length > 1e-9))
+    throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
+  // O giro do vetor supõe um quaternion unitário; o arredondamento do kernel pode tirar um pouco.
+  const qx = rx / length,
+    qy = ry / length,
+    qz = rz / length,
+    qw = rw / length
+  const offset = rotateVector([qx, qy, qz, qw], center)
+  return { x: x + offset[0], y: y + offset[1], z: z + offset[2], qx, qy, qz, qw }
+}
+
+export function prepareGame3dAuthoringSession(options: Game3dAuthoringSessionOptions) {
+  let sdkOwnsOpening = false
+  try {
+    return composeSession(options, () => {
+      sdkOwnsOpening = true
+    })
+  } catch (error) {
+    if (!sdkOwnsOpening) {
+      // Mesmo uma preparação inválida é dona da ponte que está abrindo. Observa pelos
+      // intrínsecos capturados; nenhum then da criança recebe esta capacidade.
+      void observeBridgePromise(
+        options.connection,
+        (connection) => {
+          try {
+            applyCaptured(connection.dispose, connection, [])
+          } catch (releaseError) {
+            reportPreparationFailure(options, releaseError)
+          }
+        },
+        (openingError) => {
+          reportPreparationFailure(options, openingError)
+        },
+      )
+    }
+    throw error
+  }
+}
+
+function composeSession(options: Game3dAuthoringSessionOptions, claimOpening: () => void) {
+  const checked = validateRules(options.rules)
+  if (!checked.ok || checked.value.dimension !== '3d')
+    throw new AuthoringStateError('Confira as regras da partida.')
+  const rules = checked.value
+  const context = captureBridgeContext(options.context)
+  const shapes = game3dReplicaShapes(rules)
+  const present = options.native.present.bind(options.native)
+  let prepareFrame = () => {}
+  let closePresentation = () => {}
+  const base = createGame3dRuntimeBridge({ ...options.engine, rules })
+  const native = (() => {
+    try {
+      return createNativeAuthoringPresentation<'game-3d', Object3D, Game3dConfirmedPose>({
+        engineId: 'game-3d',
+        base,
+        native: options.native,
+        rules,
+        ownSlot: context.playerSlot,
+        pose(view) {
+          const kind = view.presentation.kind
+          const shape = typeof kind === 'number' ? shapes[kind] : undefined
+          if (!shape)
+            throw new PresentationError('STALE_HANDLE', 'O objeto não tem uma forma aprovada.')
+          return game3dNativePose(view, shape.center)
+        },
+      })
+    } catch (error) {
+      base.dispose()
+      throw error
+    }
+  })()
+  prepareFrame = native.prepareFrame
+  closePresentation = native.runtime.dispose
+  const stopFrame = (() => {
+    try {
+      return present(
+        () => prepareFrame(),
+        (error) => {
+          try {
+            closePresentation()
+          } finally {
+            reportPreparationFailure(options, error)
+          }
+        },
+      )
+    } catch (error) {
+      native.runtime.dispose()
+      throw error
+    }
+  })()
+  const adapter = createGame3dAdapter(native.runtime)
+  try {
+    adapter.prepare({ rules, playerSlot: context.playerSlot })
+    claimOpening()
+    const session = prepareAuthoringSession({
+      ...options,
+      presentation: native.presentation,
+      onConfirmed(snapshot) {
+        adapter.applyParticipant(snapshot, snapshot.effects)
+      },
+    })
+    function dispose() {
+      try {
+        session.dispose()
+      } finally {
+        try {
+          stopFrame()
+        } finally {
+          adapter.detach()
+        }
+      }
+    }
+    closePresentation = dispose
+    const sendAction = session.api.requestAction
+    return {
+      api: session.api,
+      ready: session.ready,
+      start() {
+        // Uma admissão recusada não liga os controles do motor nem as funções da criança.
+        session.start()
+        native.start()
+      },
+      /** Chamado pelo dono confiável do relógio, nunca exposto como verbo da criança. */
+      flushInput(tick: number) {
+        for (const input of adapter.collectInput(tick)) {
+          const definition = rules.actions.find((action) => action.id === input.action)
+          if (definition && multiplayerActionChannel(definition) === 'command') {
+            void observeBridgePromise(
+              sendAction(input.action, input.values),
+              () => {},
+              (error) => {
+                reportPreparationFailure(options, error)
+              },
+            )
+          } else session.sendInput({ action: input.action, values: input.values })
+        }
+      },
+      stop: native.runtime.stop,
+      resume: native.runtime.resume,
+      restart: native.runtime.restart,
+      dispose,
+    }
+  } catch (error) {
+    try {
+      try {
+        stopFrame()
+      } finally {
+        native.runtime.dispose()
+      }
+    } finally {
+      adapter.detach()
+    }
+    throw error
+  }
+}
