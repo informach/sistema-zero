@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/core
 
+## Faixas etárias, capacidades, socioemocionais e BNCC (trilhas por faixa, 07/12/2026)
+
+Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
+
+- `age-bands`: `AGE_BANDS` (faisca, explorador, construtor, inventor, arquiteto, visionario,
+  realizador), `AGE_BAND_DEFINITIONS` (idades, nome e cor padrão, anos escolares sugeridos),
+  `ageInFullYears` (29/02 faz aniversário em 01/03 nos anos comuns), `ageBandForBirthDate`,
+  `nextAgeBandChangeOn`, `suggestedAgeBandForGrade`, `effectiveAgeBand` e `rankingVisibleByDefault`.
+  **Qual faixa vale** é `effectiveAgeBand`: turma vigente > a maior entre o piso da última turma
+  encerrada e a idade > nada. O Auth guarda a data, o institutions a faixa da turma; o members compõe.
+  `AGE_BAND_DEFAULT_CAPABILITIES` é o valor inicial da política (cada faixa contém a anterior; Pensa e
+  Zappy juntos no Construtor, porque `pensa` depende de `ai`).
+- `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
+  `unionWithEarned` (soma a faixa ao que já foi ganho; o `pinta` antigo implica `pinta-complete`) e
+  `CreatorCapabilitySetSchema`, que recusa conjunto com dependência faltando. O vocabulário antigo de
+  `journey/kids-policy.ts` segue só enquanto a Jornada não sai do código.
+- `socioemotional`: seis competências em cinco domínios do guia; prática registrada, nunca nota.
+- `bncc`: `catalog.generated.ts` (1.660 habilidades) é GERADO de `docs/referencias/bncc-habilidades.json`
+  por `bun run --cwd packages/core gen:bncc`; o CI roda `--check`. Não edite o gerado. `bnccYears`
+  lê os anos do código (EF15 = 1º ao 5º, EI03 = crianças pequenas, EM13 = Ensino Médio) e
+  `AGE_BAND_BNCC_YEARS` liga cada faixa aos anos de referência do guia.
+
 ## D3 do Sistema Zero Escola (06/12/2026)
 
 - `institutions/school-teaching.ts`: `schoolLessonGalleryWorks(blocks, tool)` (os editores da aula da

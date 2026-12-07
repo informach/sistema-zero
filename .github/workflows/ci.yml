@@ -104,6 +104,7 @@ jobs:
           bun --no-env-file packages/molda-cenarios/scripts/gerar-runtime.ts --check
           bun --no-env-file packages/studio/scripts/generate-scene3d-runtime.ts --check
           (cd packages/studio-runtime && bun --no-env-file scripts/validation-profile.ts --check)
+          bun --no-env-file packages/core/scripts/gen-bncc-catalog.ts --check
       - name: Conferir reconciliação dos caminhos de build antes da compilação de tipos
         if: ${{ matrix.shard == 0 }}
         run: bun --no-env-file test scripts/ci/staging-build-paths.test.ts
