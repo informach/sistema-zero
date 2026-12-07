@@ -375,9 +375,13 @@ async function eraseLearnerAttemptsOn(
     .orderBy(asc(activityAttempts.id))
     .for('update')
   const attemptIds = attempts.map((row) => row.id)
-  let objectsQueued = 0
-  for (const id of attemptIds)
+  let objectsQueued = 0,
+    legacyQueued = 0
+  for (const id of attemptIds) {
     objectsQueued += await objects.retireOwner(tx, { kind: 'attempt', id }, beforeSql)
+    // F2c: os arquivos de antes da licença (endereço v1), antes de as revisões saírem.
+    legacyQueued += await objects.retireLegacyRevisions(tx, { kind: 'attempt', id }, beforeSql)
+  }
   if (attemptIds.length) {
     await beforeSql()
     deleted.participation_evidence = await count(
@@ -406,8 +410,14 @@ async function eraseLearnerAttemptsOn(
       .limit(1)
     if (!other) orphans.push(sessionId)
   }
-  for (const sessionId of orphans)
+  for (const sessionId of orphans) {
     objectsQueued += await objects.retireOwner(tx, { kind: 'shared', id: sessionId }, beforeSql)
+    legacyQueued += await objects.retireLegacyRevisions(
+      tx,
+      { kind: 'shared', id: sessionId },
+      beforeSql,
+    )
+  }
   if (orphans.length) {
     await beforeSql()
     deleted.shared_project_revisions = await count(
@@ -454,6 +464,7 @@ async function eraseLearnerAttemptsOn(
     sql`delete from ${activityAttemptOperations} where ${eq(activityAttemptOperations.actorId, profileId)} returning 1`,
   )
   queued.activity_attempt_objects = objectsQueued
+  queued.activity_attempt_legacy_objects = legacyQueued
   return { deleted, queued }
 }
 

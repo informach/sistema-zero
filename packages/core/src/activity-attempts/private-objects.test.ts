@@ -1,10 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { attemptProjectKey } from './index'
 import {
   ATTEMPT_OBJECT_PURPOSE,
   AttemptObjectJobSchema,
   AttemptObjectPermitSchema,
+  AttemptObjectRetirementPermitSchema,
   attemptObjectKey,
+  attemptObjectLegacyKey,
   attemptObjectTombstone,
 } from './private-objects'
 
@@ -67,5 +70,42 @@ describe('P1-11 F2: licença do arquivo da tentativa', () => {
         lease: { ...job.lease, expiresAt: new Date(at + 600_001).toISOString() },
       }).success,
     ).toBe(false)
+  })
+
+  test('F2c: o endereço v1 só passa na fila de retirada, nunca no commit', () => {
+    const value = ids()
+    const legacy = attemptObjectLegacyKey(value)
+    expect(legacy).toBe(attemptProjectKey(value.ownerId, value.stepId, value.sha256))
+    const permit = {
+      ...value,
+      ownerKind: 'attempt',
+      writerProfileId: randomUUID(),
+      storageKey: legacy,
+    }
+    expect(AttemptObjectRetirementPermitSchema.safeParse(permit).success).toBe(true)
+    expect(AttemptObjectPermitSchema.safeParse(permit).success).toBe(false)
+    // O v1 de outro dono, etapa ou conteúdo não passa.
+    expect(
+      AttemptObjectRetirementPermitSchema.safeParse({ ...permit, stepId: randomUUID() }).success,
+    ).toBe(false)
+    expect(
+      AttemptObjectRetirementPermitSchema.safeParse({
+        ...permit,
+        storageKey: `activity-attempts/${value.ownerId}/../${value.sha256}.json`,
+      }).success,
+    ).toBe(false)
+    const job = AttemptObjectJobSchema.safeParse({
+      purpose: ATTEMPT_OBJECT_PURPOSE,
+      reason: 'removal',
+      intentHash: 'b'.repeat(64),
+      permit,
+      lease: {
+        attempt: 1,
+        token: randomUUID(),
+        claimedAt: '2026-12-07T12:00:00.000Z',
+        expiresAt: '2026-12-07T12:10:00.000Z',
+      },
+    })
+    expect(job.success).toBe(true)
   })
 })

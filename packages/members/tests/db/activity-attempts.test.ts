@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { learnerRemovalPeerReceiptHash } from '@sistemazero/core/account-removal/learner'
 import {
+  attemptProjectKey,
   deriveCompletionPolicy,
   LearnerLibraryPageSchema,
 } from '@sistemazero/core/activity-attempts'
@@ -403,6 +404,60 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       .purge({ ...request, target: { ...request.target, profileId: other.profileId } }, window())
       .catch((error: unknown) => error)
     expect(conflict instanceof Error).toBe(true)
+  })
+
+  test('F2c: o arquivo v1 de uma revisão de antes da licença também vai para a fila na exclusão', async () => {
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    expect((await save(kid, attempt.id, PASSING_PROJECT, 0)).status).toBe(200)
+    // A revisão como era antes da F2: o endereço v1, sem licença na chave.
+    const [revision] = await h.db
+      .select()
+      .from(attemptProjectRevisions)
+      .where(eq(attemptProjectRevisions.attemptId, attempt.id))
+    if (!revision) throw new Error('revisão ausente')
+    const legacyKey = attemptProjectKey(attempt.id, revision.stepId, revision.sha256)
+    await h.db
+      .update(attemptProjectRevisions)
+      .set({ storageKey: legacyKey })
+      .where(eq(attemptProjectRevisions.id, revision.id))
+    // O v1 fora da retirada não entra na tabela das licenças (só a fila o aceita, já confirmado).
+    const refused = await h.db
+      .insert(activityAttemptObjects)
+      .values({
+        id: randomUUID(),
+        ownerKind: 'attempt',
+        ownerId: attempt.id,
+        writerProfileId: kid.profileId,
+        stepId: revision.stepId,
+        sha256: 'f'.repeat(64),
+        storageKey: attemptProjectKey(attempt.id, revision.stepId, 'f'.repeat(64)),
+        issuedAt: h.now(),
+        notBefore: h.now(),
+      })
+      .catch((error: unknown) => error)
+    expect(refused instanceof Error).toBe(true)
+    const repository = new DrizzleLearnerRemovalPeerRepository(h.db, h.now)
+    const at = h.now().getTime()
+    const receipt = await repository.purge(
+      {
+        purpose: 'learner_removal_peer_v1',
+        namespace: 'members',
+        operationId: randomUUID(),
+        target: { kind: 'learner_profile', profileId: kid.profileId },
+        expectedPurposeHash: 'a'.repeat(64),
+      },
+      { validUntil: at + 2000, assertCurrent: () => at + 1, requestedBy: kid.userId },
+    )
+    expect(receipt.queued.activity_attempt_legacy_objects).toBe(1)
+    const rows = await h.db
+      .select()
+      .from(activityAttemptObjects)
+      .where(eq(activityAttemptObjects.storageKey, legacyKey))
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.retireReason).toBe('removal')
+    expect(rows[0]?.committedAt).not.toBeNull()
+    expect(rows[0]?.writerProfileId).toBe(revision.writerProfileId)
   })
 
   test('exclusão da criança: perfil-padrão com o UUID de quem pediu não apaga nada e vai à revisão', async () => {
