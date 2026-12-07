@@ -11,6 +11,9 @@ mock.module('next/navigation', () => ({
   redirect: (path: string) => {
     throw new Error(`redirect:${path}`)
   },
+  permanentRedirect: (path: string) => {
+    throw new Error(`redirect:${path}`)
+  },
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
   usePathname: () => '/cursos',
   useSearchParams: () => new URLSearchParams(),
@@ -89,7 +92,7 @@ const pages = [
     name: 'trilha',
     run: async () =>
       (await import('../../src/app/(app)/aprender/trilhas/[track]/page')).default({
-        params: Promise.resolve({ track: '2d' }),
+        params: Promise.resolve({ track: '11111111-1111-4111-8111-111111111111' }),
       }),
   },
   {

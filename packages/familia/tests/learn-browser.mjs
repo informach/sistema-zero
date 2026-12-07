@@ -38,36 +38,31 @@ await runFamiliaComponentBrowser(
     ])
     const mine = page.getByRole('region', { name: /^Minha lista/ })
     assert.deepEqual(await mine.locator('strong').allTextContents(), ['Ilha dos símbolos'])
-    const editorial = page.getByRole('region', { name: /^Vida digital em família/ })
-    assert.deepEqual(await editorial.locator('strong').allTextContents(), [
-      'Câmera e luz',
-      'Por onde começar',
-    ])
+    // Trilhas para você (trilhas por faixa, U2): um cartão por trilha, com o link para a sequência.
+    const forYou = page.getByRole('region', { name: 'Trilhas para você' })
     assert.equal(
-      await editorial.getByRole('link', { name: 'Ver trilha' }).getAttribute('href'),
+      await forYou
+        .getByRole('link', { name: 'Ver a trilha Vida digital em família' })
+        .getAttribute('href'),
       '/aprender/trilhas/11111111-1111-4111-8111-111111111111',
-    )
-    const track2d = page.getByRole('region', { name: /^Jogos 2D/ })
-    assert.equal(
-      await track2d.getByRole('link', { name: 'Ver trilha' }).getAttribute('href'),
-      '/aprender/trilhas/2d',
     )
     await page.getByRole('heading', { name: 'Todos os cursos' }).waitFor()
     // O curso fora do acesso leva ao pacote na mesma aba (o cadeado que mostra valor).
-    const locked = track2d.getByRole('link', { name: /Cabana das peças/ })
+    const all = page.getByRole('region', { name: /^Todos os cursos/ })
+    const locked = all.getByRole('link', { name: /Cabana das peças/ }).first()
     assert.equal(await locked.getAttribute('target'), null)
     assert.equal(await locked.getAttribute('href'), '/pacote?curso=curso-5')
     await page.screenshot({ path: join(artifacts, 'aprender-1280.png'), fullPage: true })
 
     // Guardar um curso: PUT no caminho dele e a prateleira "Minha lista" ganha o curso na frente.
-    await track2d.getByRole('button', { name: 'Guardar Ponte e relógio na Minha lista' }).click()
+    await watching.getByRole('button', { name: 'Guardar O farol que pisca na Minha lista' }).click()
     await mine
-      .getByRole('button', { name: 'Tirar Ponte e relógio da Minha lista' })
+      .getByRole('button', { name: 'Tirar O farol que pisca da Minha lista' })
       .first()
       .waitFor()
-    assert.deepEqual(writes, [{ slug: 'curso-4', method: 'PUT' }])
+    assert.deepEqual(writes, [{ slug: 'curso-2', method: 'PUT' }])
     assert.deepEqual(await mine.locator('strong').allTextContents(), [
-      'Ponte e relógio',
+      'O farol que pisca',
       'Ilha dos símbolos',
     ])
 
@@ -86,10 +81,6 @@ await runFamiliaComponentBrowser(
     )
     await page.getByRole('heading', { name: 'Minha lista', exact: true }).waitFor()
     assert.equal(await page.getByRole('heading', { name: 'Todos os cursos' }).count(), 0)
-
-    // A aba de uma trilha: uma prateleira por nível.
-    await page.getByRole('link', { name: 'Jogos 3D' }).click()
-    await page.getByRole('heading', { name: /^Intermediário/ }).waitFor()
 
     // A busca troca as prateleiras pelos resultados.
     await page.getByRole('searchbox', { name: 'Buscar curso' }).fill('farol')

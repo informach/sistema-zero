@@ -6,7 +6,7 @@ import {
 import { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LearnCatalog } from '../../src/components/familia/learn/learn-catalog'
-import type { EditorialShelf, LearnCourse } from '../../src/lib/learn-shelves'
+import type { BandTrackCard, LearnCourse } from '../../src/lib/learn-shelves'
 
 /**
  * 1.8 (proposta Família): o Aprender real em prateleiras, com um roteador de prova que troca a URL
@@ -51,14 +51,15 @@ const courses: LearnCourse[] = [
   course('Câmera e luz', { track: '3d', level: 'intermediario' }),
 ]
 
-// Trilha editorial da autoria: os MESMOS cursos do catálogo, na ordem sugerida.
-const editorial: EditorialShelf[] = [
+// As trilhas do adulto (a faixa Realizador e as livres), como a leitura de trilhas devolve.
+const bandTracks: BandTrackCard[] = [
   {
     id: '11111111-1111-4111-8111-111111111111',
     name: 'Vida digital em família',
     objective: 'Combinar telas e jogos em casa.',
-    featured: true,
-    courses: [courses[6], courses[0]].filter((item): item is LearnCourse => item !== undefined),
+    areaSlug: null,
+    done: 1,
+    total: 3,
   },
 ]
 
@@ -82,7 +83,7 @@ function Fixture() {
             <LearnCatalog
               courses={courses}
               saved={[{ courseId: courses[2]?.courseId ?? '' }]}
-              editorial={editorial}
+              bandTracks={bandTracks}
             />
           </main>
         </SearchParamsContext.Provider>

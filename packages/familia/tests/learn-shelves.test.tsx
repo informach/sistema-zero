@@ -2,17 +2,16 @@ import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
 import { SaveCourseButton } from '../src/components/familia/learn/save-course-button'
-import { courseKicker, PARENTS_COURSE_KICKER, summarizeTrack } from '../src/lib/course-levels'
+import { courseKicker, PARENTS_COURSE_KICKER } from '../src/lib/course-levels'
 import {
+  bandTrackCards,
   continueWatching,
-  editorialShelves,
   type LearnCourse,
   learnCoursesOf,
   parentShelf,
   readLearnTab,
   savedShelf,
   shelfCourseState,
-  trackCourses,
   withParentCourses,
 } from '../src/lib/learn-shelves'
 
@@ -41,54 +40,34 @@ const progress = (completedLessons: number, totalLessons = 4) => ({
   percent: Math.round((completedLessons / totalLessons) * 100),
 })
 
-function track(id: string, courseIds: string[], featured = false) {
-  return {
+describe('as trilhas do adulto (trilhas por faixa, U2)', () => {
+  const trilha = (id: string, total: number, done = 0) => ({
     id,
     name: `Trilha ${id}`,
     objective: 'Um passo possível na rotina da família.',
-    featured,
-    courses: courseIds.map((courseId) => ({
-      courseId,
-      slug: 'qualquer',
-      title: 'Título da trilha',
-      subtitle: null,
-      coverImageUrl: null,
-    })),
-  }
-}
-
-describe('as trilhas editoriais', () => {
-  test('cada curso é o MESMO do catálogo, na ordem sugerida pela autoria', () => {
-    const a = course()
-    const b = course({ progress: progress(2) })
-    const [shelf] = editorialShelves([track('t1', [b.courseId, a.courseId])], [a, b])
-    expect(shelf?.courses).toEqual([b, a])
-    expect(shelf?.name).toBe('Trilha t1')
+    areaSlug: 'criacao-de-jogos',
+    ageBand: 'realizador' as const,
+    goals: [],
+    items: [],
+    done,
+    total,
   })
-
-  test('curso que o catálogo não mostra fica de fora; trilha sem curso não vira prateleira', () => {
-    const a = course()
-    const missing = '00000000-0000-4000-8000-999999999999'
-    const shelves = editorialShelves(
-      [track('t1', [missing, a.courseId]), track('t2', [missing])],
-      [a],
-    )
-    expect(shelves.map((shelf) => shelf.id)).toEqual(['t1'])
-    expect(shelves[0]?.courses).toEqual([a])
+  test('as da faixa Realizador e as livres, uma vez cada, sem a trilha vazia', () => {
+    const cards = bandTrackCards({
+      band: { band: 'realizador', source: 'adult', classEndsOn: null, stale: false },
+      official: [trilha('t1', 14, 2), trilha('t2', 0)],
+      free: [trilha('t3', 5), trilha('t1', 14, 2)],
+      allAges: [],
+      review: [],
+      challenges: null,
+    })
+    expect(cards.map((card) => [card.id, card.done, card.total])).toEqual([
+      ['t1', 2, 14],
+      ['t3', 0, 5],
+    ])
   })
-
-  test('destacadas primeiro, sem mudar a ordem entre as demais', () => {
-    const a = course()
-    const shelves = editorialShelves(
-      [
-        track('t1', [a.courseId]),
-        track('t2', [a.courseId], true),
-        track('t3', [a.courseId]),
-        track('t4', [a.courseId], true),
-      ],
-      [a],
-    )
-    expect(shelves.map((shelf) => shelf.id)).toEqual(['t2', 't4', 't1', 't3'])
+  test('sem a leitura, nenhum cartão', () => {
+    expect(bandTrackCards(null)).toEqual([])
   })
 })
 
@@ -97,7 +76,8 @@ describe('as prateleiras', () => {
     expect(readLearnTab(null)).toBe('todas')
     expect(readLearnTab('qualquer')).toBe('todas')
     expect(readLearnTab('minha-lista')).toBe('minha-lista')
-    expect(readLearnTab('trilha-3d')).toBe('trilha-3d')
+    // As abas 2D e 3D eram a escada da Jornada, que saiu.
+    expect(readLearnTab('trilha-3d')).toBe('todas')
   })
 
   test('Continue assistindo: só o começado, não concluído, com acesso e sem a trava da Jornada', () => {
@@ -202,13 +182,10 @@ describe('os cursos para pais no Aprender (#32)', () => {
     expect(all.map((item) => item.courseId)).toEqual([adulto.courseId, pais.courseId])
   })
 
-  test('ficam fora das trilhas 2D/3D e formam a prateleira Para pais', () => {
+  test('formam a prateleira Para pais', () => {
     const adulto = course({ track: '2d' })
     const pais = { ...course(), forParents: true }
-    const all = [adulto, pais]
-    expect(parentShelf(all)).toEqual([pais])
-    expect(trackCourses(all)).toEqual([adulto])
-    expect(summarizeTrack(trackCourses(all), '2d').courses).toEqual([adulto])
+    expect(parentShelf([adulto, pais])).toEqual([pais])
   })
 
   test('o rótulo do cartão é "Curso para pais"', () => {

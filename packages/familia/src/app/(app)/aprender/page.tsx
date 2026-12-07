@@ -7,7 +7,7 @@ import { LearnCatalog } from '@/components/familia/learn/learn-catalog'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
-  editorialShelves,
+  bandTrackCards,
   learnCoursesOf,
   type SavedCourseRef,
   withParentCourses,
@@ -17,19 +17,19 @@ import {
   listMyCourses,
   listParentCatalog,
   listParentCourses,
-  listPublishedTracksReadonly,
   listSavedCoursesReadonly,
 } from '@/server/members'
+import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
 
 /**
  * Aprender (proposta Família 1.8, tela "Aprender"): busca no alto, abas e prateleiras
  * ("Continue assistindo", "Minha lista", uma por trilha, "Todos os cursos"). Dá para seguir uma
- * trilha ou abrir direto qualquer curso. A Jornada do Criador mora em Criar jogos. O catálogo traz o
- * acesso, o nível, o eixo e os marcos; Meus cursos traz as aulas feitas; a lista vem do Members
- * (`GET /members/courses/saved`) e, se falhar, só a lista some (o resto da página segue). As
- * trilhas editoriais (`GET /members/tracks?audience=adult`) também: sem leitura, só elas somem. Os cursos para pais
+ * trilha ou abrir direto qualquer curso. O catálogo traz o acesso; Meus cursos traz as aulas feitas;
+ * a lista vem do Members (`GET /members/courses/saved`) e, se falhar, só a lista some (o resto da
+ * página segue). As trilhas (trilhas por faixa, U2: a faixa Realizador e as livres, da leitura de
+ * trilhas do members) também: sem leitura, só elas somem. Os cursos para pais
  * (catálogo Kids, proposta Família #32) entram na prateleira "Para pais".
  */
 export default async function CatalogPage() {
@@ -42,7 +42,7 @@ export default async function CatalogPage() {
   const [catalog, savedRead, tracks, parentCatalog, parentCollection] = await Promise.all([
     listCatalog().catch(() => null),
     listSavedCoursesReadonly().catch(() => null),
-    listPublishedTracksReadonly().catch(() => null),
+    shell.members.bandTracksReadonly().catch(() => null),
     listParentCatalog().catch(() => null),
     listParentCourses().catch(() => null),
   ])
@@ -110,11 +110,7 @@ export default async function CatalogPage() {
           </section>
         ) : null}
         {courses.length > 0 ? (
-          <LearnCatalog
-            courses={courses}
-            saved={saved}
-            editorial={editorialShelves(tracks ?? [], courses)}
-          />
+          <LearnCatalog courses={courses} saved={saved} bandTracks={bandTrackCards(tracks)} />
         ) : null}
       </PageBody>
     </>
