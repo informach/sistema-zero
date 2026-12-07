@@ -48,9 +48,11 @@ test.beforeAll(async () => {
     configFile,
     root: fixture,
     build: { outDir: root },
-    // A bancada espelha o editor clássico (`/estudio`), onde o laboratório mora: sem COEP. O
-    // playground liga COEP credentialless para o Pro, e o Firefox, que não tem iframe
-    // `credentialless`, bloqueia ali o quadro da distribuição Python (`blockedByCOEP`).
+    // Só esta bancada: ela espelha o editor clássico (`/estudio`), onde o laboratório mora, com os
+    // cabeçalhos medidos por `curl -sI` na staging e na produção em 07/12/2026 (COOP
+    // same-origin, sem COEP; recibo ETAPA-4-1). O playground liga COEP credentialless para todos
+    // os ensaios (é o do Pro) e continua igual; com ele, o Firefox, que não tem iframe
+    // `credentialless`, bloqueia o quadro da distribuição Python (`blockedByCOEP`).
     preview: {
       host: '127.0.0.1',
       port: benchPort,
