@@ -194,3 +194,33 @@ test('Jogo 3D: o objeto da criança vira o jogador nas quatro telas', async ({ p
   await page.getByRole('button', { name: 'Encerrar' }).click()
   await expect(page.locator('iframe[data-player]')).toHaveCount(0)
 })
+
+test('Jogo 3D sem WebGL: o laboratório para na hora e explica em português', async ({ page }) => {
+  test.setTimeout(180_000)
+  // Sem WebGL (desligado ou driver bloqueado), o motor não cria a cena: o navegador devolve
+  // `null` em vez do contexto, em todas as telas e na prévia do editor.
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...rest: unknown[]
+    ) {
+      if (/webgl/i.test(type)) return null
+      return Reflect.apply(original, this, [type, ...rest])
+    } as typeof original
+  })
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/?multiplayer-lab=1')
+  await importProject(page, threeDProject)
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'failed', { timeout: 90_000 })
+  // A criança vê a frase combinada; o motivo técnico fica só em "Detalhes".
+  await expect(phase(page)).toHaveText(
+    'Uma das quatro telas não conseguiu abrir o jogo, e a partida de teste parou. Num jogo 3D, confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
+  )
+  await expect(page.getByRole('dialog').locator('details pre')).toContainText('Jogador')
+  await expect(page.getByRole('dialog').locator('details')).not.toHaveAttribute('open', '')
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
+})
