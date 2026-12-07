@@ -13,6 +13,12 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
   `creation_inventory_floors`, `studio_sealed_*`, `pinta_causal_*`, `learning_creations`,
   `learning_studio_sealed_objects`, `learning_pinta_causal_*`, `learning_molda_objects`,
   `numbered_creation_intents`, `studio_builder_jobs`) saem pelo apagamento de um sujeito.
+- Também na v6: os projetos do Pensa do próprio adulto saem (`deleteData`, com a retirada dos
+  arquivos agendada em `pensa_deletion_jobs`), e os registros de uso da IA dele
+  (`studio_ai_runs`, só métricas) saem. O total diário da conta (`ai_usage_daily`) fica como
+  comprovante da cobrança; os usos das crianças pagos pela conta e os projetos de outros ficam. A
+  trava de uso da IA (`ai-usage:<conta>`) vem logo depois da trava da conta, na mesma ordem da
+  purga da conta antiga.
 
 ## Grupo (a): já zero para um responsável comum
 
@@ -25,8 +31,6 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
 
 ## Grupo (b): dado só do adulto, ainda retido (falta apagar)
 
-- Members: `pensa_projects` (com os arquivos no R2) e `studio_ai_runs` (decidir se o uso de IA fica
-  como registro financeiro).
 - Hub: `native_threads`, `native_comments`, `native_attachments` e
   `native_publication_reservations`, só contados (`adult-removal-native-inventory.ts`); os antigos
   sem classificação `ambiguous_reactions`, `ambiguous_read_state`, `ambiguous_mutes_bans`,
