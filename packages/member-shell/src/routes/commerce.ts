@@ -6,7 +6,6 @@ import {
   CommerceOriginSchema,
   memberPromotionSchema,
 } from '@sistemazero/core/commerce'
-import { EXTRA_PROFILE_OFFER_SLUG, isExtraProfileOffer } from '@sistemazero/core/family-plan'
 import { familyPlanGroupOf } from '@sistemazero/core/family-tier'
 import type { ReferralGiftOfferView } from '@sistemazero/core/referrals'
 import { NextResponse } from 'next/server'
@@ -54,17 +53,14 @@ const bodySchema = z.strictObject({
 })
 /**
  * Os botões da plataforma que vendem (25/11/2026). Vão ao metadata da cobrança como `origemLugar`
- * e alimentam a Origem das vendas no Admin. A aula é sempre `aula`.
+ * e alimentam a Origem das vendas no Admin. A aula é sempre `aula`. Os lugares `pais-*` do Kids
+ * saíram com a área dos pais (camada 3b do corte, 07/12/2026); o Admin ainda os lê nas vendas
+ * antigas.
  */
 export const COMMERCE_PLACES = {
-  kids: {
-    inicio: 'pais-inicio',
-    cursos: 'pais-cursos',
-    curso: 'pais-curso-fechado',
-    // A tela Planos, em Conta (lote 15): as origens `family-plan` e `extra-profile`.
-    planos: 'pais-planos',
-  },
-  adult: { inicio: 'inicio', cursos: 'cursos', curso: 'curso-fechado' },
+  inicio: 'inicio',
+  cursos: 'cursos',
+  curso: 'curso-fechado',
 } as const
 /** Duas ofertas do mesmo produto ligadas pelo alternador (`content.altOffer`), em qualquer sentido. */
 const isSubscription = (offer: CommerceCatalogOffer) => offer.pricingMode === 'subscription'
@@ -104,16 +100,22 @@ export function commerceActorOf(
   }
 }
 /**
- * As origens que este BFF vende. A da inscrição pelo código de uma instituição continua no contrato
- * do core (o serviço está parado), mas nenhuma tela vende por ela: o pedido é recusado na entrada.
+ * As origens que este BFF vende. Três continuam no contrato do core e no funil, mas nenhuma tela
+ * vende por elas, e o pedido é recusado na entrada: a inscrição pelo código de uma instituição (o
+ * serviço está parado) e as da tela Planos do Kids (`family-plan`, `extra-profile`), que saiu com a
+ * área dos pais (camada 3b do corte, 07/12/2026).
  */
-type SellableOrigin = Exclude<CommerceOrigin, { kind: 'institution-enrollment' }>
-/** As origens da tela Planos (lote 15): só a área dos pais, e o funil decide sozinho. */
-const isPlanosOrigin = (origin: SellableOrigin) =>
-  origin.kind === 'family-plan' || origin.kind === 'extra-profile'
+type SellableOrigin = Exclude<
+  CommerceOrigin,
+  { kind: 'institution-enrollment' | 'family-plan' | 'extra-profile' }
+>
+const isSellableOrigin = (origin: CommerceOrigin): origin is SellableOrigin =>
+  origin.kind !== 'institution-enrollment' &&
+  origin.kind !== 'family-plan' &&
+  origin.kind !== 'extra-profile'
 /**
- * Quem compra: a própria conta (sem suporte, sem perfil; no Kids, o responsável), revalidada no
- * `/auth/me`. `null` = não pode comprar aqui.
+ * Quem compra: a própria conta (sem suporte, sem perfil), revalidada no `/auth/me`. `null` = não
+ * pode comprar aqui. O Kids não compra (nem monta esta rota).
  */
 function createCommerceAccount(deps: Pick<CommerceRouteDeps, 'session' | 'auth' | 'audience'>) {
   return async function account(): Promise<CommerceActor | NextResponse | null> {
@@ -139,16 +141,9 @@ function createCommerceAccount(deps: Pick<CommerceRouteDeps, 'session' | 'auth' 
 export function createCommerceRoutes(deps: CommerceRouteDeps) {
   function placeFor(origin: SellableOrigin, requested: string | undefined) {
     if (origin.kind === 'lesson') return 'aula'
-    if (isPlanosOrigin(origin)) return COMMERCE_PLACES.kids.planos
-    const places = COMMERCE_PLACES[deps.audience]
-    // O lugar da tela Planos é só das origens dela (a Origem das vendas não se confunde).
-    if (
-      requested &&
-      requested !== COMMERCE_PLACES.kids.planos &&
-      (Object.values(places) as string[]).includes(requested)
-    )
+    if (requested && (Object.values(COMMERCE_PLACES) as string[]).includes(requested))
       return requested
-    return origin.kind === 'offer' ? places.curso : places.inicio
+    return origin.kind === 'offer' ? COMMERCE_PLACES.curso : COMMERCE_PLACES.inicio
   }
   const account = createCommerceAccount(deps)
   /** O produto pelo SKU (oferta principal), pelo cache curto de `page-sellable.ts`. */
@@ -193,31 +188,6 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       return {
         config: { kind: 'purchase' as const, offerRef: target.slug },
         expectedOfferId: target.id,
-      }
-    }
-    if (origin.kind === 'family-plan') {
-      // Lote 15: a tela Planos compra, troca, volta a assinar ou renova um plano do GRUPO. Sem a
-      // escolha de plano (o alternador): cada alvo tem o seu botão e a sua cotação. A elegibilidade
-      // local não roda (quem decide é o funil, pela cotação, antes da trava).
-      if (deps.audience !== 'kids') return null
-      const target = await offer(origin.offerRef)
-      if (!target || !familyPlanGroupOf(target.product.sku)) return null
-      return {
-        config: { kind: 'purchase' as const, offerRef: target.slug },
-        expectedOfferId: target.id,
-        planos: true as const,
-      }
-    }
-    if (origin.kind === 'extra-profile') {
-      // Lote 15: o perfil extra, a vaga numerada. A oferta é sempre a do perfil extra; a vaga, o
-      // plano ativo e o limite são do funil.
-      if (deps.audience !== 'kids') return null
-      const target = await offer(EXTRA_PROFILE_OFFER_SLUG)
-      if (!target || !isExtraProfileOffer(target)) return null
-      return {
-        config: { kind: 'purchase' as const, offerRef: target.slug },
-        expectedOfferId: target.id,
-        planos: true as const,
       }
     }
     if (origin.kind === 'lesson') {
@@ -373,12 +343,9 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
         input.origin.kind === 'offer' &&
         (await deps.parentCourseOffer(input.origin.offerRef))
       const buyer: CommerceActor = parentOffer ? { ...actor, audience: 'kids' } : actor
-      // Nenhuma tela vende pela inscrição de uma instituição, e a tela Planos (lote 15) só existe
-      // na área dos pais (antes até de recuperar uma compra).
-      if (
-        input.origin.kind === 'institution-enrollment' ||
-        (isPlanosOrigin(input.origin) && deps.audience !== 'kids')
-      )
+      // As origens que nenhuma tela vende são recusadas antes até de recuperar uma compra.
+      const origin = input.origin
+      if (!isSellableOrigin(origin))
         return failure('Esta oferta não está disponível neste local.', 404)
       if (input.action === 'inspect' && !input.checkoutId && !input.offerRef) {
         // Recuperar uma operação própria precede regras de NOVAS vendas e a leitura
@@ -386,7 +353,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
         // escolheu um plano na tela aberta: a compra em andamento de outro plano não toma o lugar.
         const recovered = await deps.gateway.gatewayFetchHmac<Record<string, unknown>>(
           '/funnel/internal/commerce/recover',
-          { method: 'POST', body: { account: buyer, origin: input.origin } },
+          { method: 'POST', body: { account: buyer, origin: origin } },
         )
         if (recovered.status === 200 && recovered.body) {
           const recoveredOffer = CommerceCatalogOfferSchema.safeParse(recovered.body.offer)
@@ -423,7 +390,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
             method: 'POST',
             body: {
               account: buyer,
-              origin: input.origin,
+              origin: origin,
               checkoutId: input.checkoutId,
               data: input.data,
             },
@@ -439,38 +406,36 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
           { status: response.status, headers: { 'cache-control': 'no-store' } },
         )
       }
-      const source = await originConfig(input.origin, buyer)
+      const source = await originConfig(origin, buyer)
       if (source === 'unavailable')
         return failure('Não foi possível consultar esta oferta. Tente novamente.')
       if (!source) return failure('Esta oferta não está disponível neste local.', 404)
       const { config } = source
-      // A tela Planos (lote 15): sem alternador e sem a elegibilidade local (decide o funil).
-      const planos = 'planos' in source
       if (config.kind === 'gift') {
         if (input.action !== 'inspect' && input.action !== 'redeem')
           return failure('Ação inválida.', 400)
         const benefitCode = 'benefitCode' in config ? config.benefitCode : undefined
         const code = benefitCode ?? config.campaignCode
         if (!code) return failure('Presente não configurado.', 404)
-        if (benefitCode && input.origin.kind !== 'lesson')
+        if (benefitCode && origin.kind !== 'lesson')
           return failure('Este benefício é ativado dentro do curso.', 403)
         const body = {
           account: actor,
           code,
-          originKind: input.origin.kind,
+          originKind: origin.kind,
           originId:
-            input.origin.kind === 'lesson'
-              ? input.origin.lessonId
-              : input.origin.kind === 'promotion'
-                ? input.origin.offerRef
+            origin.kind === 'lesson'
+              ? origin.lessonId
+              : origin.kind === 'promotion'
+                ? origin.offerRef
                 : 'community',
-          ...(input.origin.kind === 'lesson' ? { blockId: input.origin.blockId } : {}),
-          ...(input.origin.kind === 'lesson'
+          ...(origin.kind === 'lesson' ? { blockId: origin.blockId } : {}),
+          ...(origin.kind === 'lesson'
             ? {
                 sourceLesson: {
-                  courseSlug: input.origin.courseSlug,
-                  lessonId: input.origin.lessonId,
-                  blockId: input.origin.blockId,
+                  courseSlug: origin.courseSlug,
+                  lessonId: origin.lessonId,
+                  blockId: origin.blockId,
                   accessSource: 'accessSource' in source ? source.accessSource : null,
                 },
               }
@@ -503,10 +468,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
               {
                 mode: 'included',
                 courseTitle: gift.courseTitle || gift.offerTitle,
-                continueUrl:
-                  deps.audience === 'kids' && gift.learner === 'child'
-                    ? '/pais/familia'
-                    : `${deps.audience === 'kids' ? '/pais' : ''}/cursos/${encodeURIComponent(gift.courseSlug)}`,
+                continueUrl: `/cursos/${encodeURIComponent(gift.courseSlug)}`,
                 message:
                   'Este curso já faz parte do seu acesso. Vocês podem começar sem ativar o presente.',
               },
@@ -534,29 +496,25 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       if (parentOffer && input.offerRef && input.offerRef !== base.slug)
         return failure('Este plano não está disponível aqui.', 404)
       if (input.offerRef && input.offerRef !== base.slug) {
-        // Trocar de plano: só a irmã do alternador, do mesmo produto e do mesmo público. Na tela
-        // Planos cada alvo é uma origem própria: nunca troca aqui.
-        const chosen = planos ? null : await offer(input.offerRef, buyer.audience)
+        // Trocar de plano: só a irmã do alternador, do mesmo produto e do mesmo público.
+        const chosen = await offer(input.offerRef, buyer.audience)
         if (!chosen || !siblingOffers(base, chosen))
           return failure('Este plano não está disponível aqui.', 404)
         target = chosen
       }
       let plans: CommerceCatalogOffer[] | undefined
-      if (input.action === 'inspect' && !planos) {
+      if (input.action === 'inspect') {
         const other = await otherPlan(target, target.id === base.id ? undefined : base)
         if (other) plans = [target, other]
       }
-      if (
-        !planos &&
-        (input.action === 'inspect' || input.action === 'pay' || input.action === 'restart')
-      ) {
+      if (input.action === 'inspect' || input.action === 'pay' || input.action === 'restart') {
         const decision = await eligibility(target)
         if (!decision)
           return failure('Não foi possível conferir seus acessos e assinaturas. Tente novamente.')
         if (decision.kind === 'manage')
           return NextResponse.json({
             mode: 'manage',
-            manageUrl: deps.audience === 'kids' ? '/pais/conta' : '/conta/compras',
+            manageUrl: '/conta/compras',
             message:
               'reason' in decision && decision.reason === 'plan-group'
                 ? PLAN_GROUP_MANAGE_MESSAGE
@@ -569,10 +527,10 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
           method: 'POST',
           body: {
             account: buyer,
-            origin: input.origin,
+            origin: origin,
             offerRef: target.slug,
             checkoutId: input.checkoutId,
-            place: placeFor(input.origin, input.place),
+            place: placeFor(origin, input.place),
             data: input.data,
           },
         },
@@ -665,20 +623,9 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
                 enabled: true,
                 mode: 'purchase' as const,
                 location: 'parent_home' as const,
-                ...(deps.audience === 'kids'
-                  ? {
-                      title: 'Seus filhos também podem criar os próprios jogos',
-                      description:
-                        'Na Comunidade dos Criadores, crianças e adolescentes de 5 a 17 anos aprendem a criar jogos, com aulas, o Estúdio e a nossa equipe por perto. E você fica com todos os cursos para pais.',
-                      buttonLabel: 'Assinar a Comunidade',
-                      // A ilustração da criança criando um jogo (`public/ilustra` do app Kids).
-                      imageUrl: '/ilustra/criando.webp',
-                    }
-                  : {
-                      title: target.name,
-                      description: 'Aulas, ferramentas e acompanhamento para continuar criando.',
-                      buttonLabel: 'Assinar a comunidade',
-                    }),
+                title: target.name,
+                description: 'Aulas, ferramentas e acompanhamento para continuar criando.',
+                buttonLabel: 'Assinar a comunidade',
               },
               decision,
               offer: target,
@@ -692,7 +639,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
             ...item,
             decision: {
               ...item.decision,
-              manageUrl: deps.audience === 'kids' ? '/pais/conta' : '/conta/compras',
+              manageUrl: '/conta/compras',
             },
           })),
         },
@@ -705,20 +652,38 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       const actor = await account()
       if (actor instanceof NextResponse) return actor
       if (!actor) return failure('Conta adulta necessária.', 403)
-      const result = await deps.gateway.gatewayFetchHmac('/funnel/internal/commerce/pending', {
-        method: 'POST',
-        body: { account: actor, origin: { kind: 'community' } },
+      const PendingSchema = z.object({
+        items: z.array(
+          z.object({ checkoutId: z.uuid(), origin: CommerceOriginSchema, title: z.string() }),
+        ),
       })
-      const parsed = z
-        .object({
-          items: z.array(
-            z.object({ checkoutId: z.uuid(), origin: CommerceOriginSchema, title: z.string() }),
-          ),
+      const read = async (account: CommerceActor) => {
+        const result = await deps.gateway.gatewayFetchHmac('/funnel/internal/commerce/pending', {
+          method: 'POST',
+          body: { account, origin: { kind: 'community' } },
         })
-        .safeParse(result.body)
-      if (result.status !== 200 || !parsed.success)
-        return failure('Não foi possível conferir suas compras em andamento.')
-      return NextResponse.json(parsed.data, { headers: { 'cache-control': 'no-store' } })
+        const parsed = PendingSchema.safeParse(result.body)
+        return result.status === 200 && parsed.success ? parsed.data.items : null
+      }
+      const own = await read(actor)
+      if (!own) return failure('Não foi possível conferir suas compras em andamento.')
+      // O curso para pais no Família corre no público do Kids (o produto é de lá): a compra dele em
+      // andamento também aparece aqui, e só ela (nenhuma outra compra do público Kids).
+      let parentCourses: typeof own = []
+      if (deps.parentCourseOffer && actor.audience !== 'kids') {
+        const kids = await read({ ...actor, audience: 'kids' })
+        if (!kids) return failure('Não foi possível conferir suas compras em andamento.')
+        for (const item of kids)
+          if (item.origin.kind === 'offer' && (await deps.parentCourseOffer(item.origin.offerRef)))
+            parentCourses.push(item)
+      }
+      parentCourses = parentCourses.filter(
+        (item) => !own.some((known) => known.checkoutId === item.checkoutId),
+      )
+      return NextResponse.json(
+        { items: [...own, ...parentCourses] },
+        { headers: { 'cache-control': 'no-store' } },
+      )
     },
   }
   return { commerce, commercePromotions, commercePending }

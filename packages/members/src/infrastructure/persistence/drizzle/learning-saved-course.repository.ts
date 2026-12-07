@@ -64,7 +64,7 @@ export class DrizzleLearningSavedCourseRepository implements LearningSavedCourse
     const courseId = IdentityUuidSchema.parse(courseInput)
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
       const [course] = await tx.select().from(courses).where(eq(courses.id, courseId)).for('share')
-      if (!course || !isSavedCourseVisible(course, { kind: identity.kind, parentSession: false }))
+      if (!course || !isSavedCourseVisible(course, { kind: identity.kind }))
         throw new CourseNotFoundError()
       const coordinates = learningSubjectCoordinates(identity)
       await tx

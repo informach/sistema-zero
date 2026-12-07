@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Virada, lote V2: a limpeza da conta e a pausa do Pensa (07/12/2026)
+
+- **Worker de limpeza** (`routes/creation-cleanup.ts`). A limpeza da CONTA (job sem `scope`) apaga
+  as pastas do job e também as canônicas da conta e dos perfis (`accountCleanupPrefixes`):
+  `subject-creations/v1/learner_profile/creations/<perfil>/` de cada id e
+  `subject-creations/v1/adult_account/creations/adult/<conta>/`. São as formas que o escopo
+  `subject-erasure` já confere. O Members já manda essas pastas no job novo; o worker as soma
+  também ao job enfileirado antes. Só ids no formato UUID do Members. A pasta da aula depende da
+  âncora e sai pela retirada de cada sujeito (`subject-erasure`), que a purga também agenda. A
+  limpeza de um plano (`pensa`) e a da galeria seguem só com as pastas delas. A ressalva do perfil
+  com o UUID da conta (peça 1) fica como estava.
+- **Os crons de retirada fora do `legacy`.** O Members para quieto a retirada do Pinta causal e do
+  Estúdio selado (nada arrendado, um aviso por passada). O worker não muda: recebe 204 ou o
+  próximo job.
+- **A restauração do Pensa na pausa.** Ela grava no armazenamento antigo (a reserva da revisão no
+  `restore_prepare` e o jogo no `restore_commit`). Com a fonte pausada, o Members devolve 503
+  `CREATION_SOURCE_MIGRATING`. O BFF (`server/pensa/protection.ts`, `routes/pensa.ts`) repassa o
+  código e o `retry-after`, como as outras rotas das criações desde o lote V1; a frase continua a do
+  passo. O cliente (`sendPensaWithSourcePause` em `lib/pensa-restore-pending.ts`, usado pelo
+  transporte de `components/creator/pensa-client.tsx`) espera o `retry-after` (de 1 a 30 s, 30 s sem
+  ele) e manda o mesmo pedido de novo, até duas vezes. Nenhum texto novo.
+  - A pausa no `restore_prepare`: nada foi gravado, e a repetição termina.
+  - ⚠️ A pausa entre o `restore_prepare` e o `restore_commit`: `copyAndCommit` aborta a operação em
+    espera (o abort não grava no V1, então passa na pausa). Ela fica cancelada e não vence sozinha;
+    a repetição com o mesmo `requestId` recebe 409 ("Este pedido já foi usado.") e o Pensa começa
+    outro pedido. A cópia de proteção já feita fica guardada.
+  - A cópia (`POST /checkpoints`) não grava no V1 (só `SELECT ... FOR UPDATE` no jogo): a espera para
+    ela é só defensiva.
+  - A marca da restauração deste aparelho só nasce da resposta que confirma.
+- **Testes:** `tests/creation-cleanup-routes.test.ts`, `tests/pensa-protection.test.ts` (com o
+  abort da pausa no `restore_commit`), `tests/pensa-routes.test.ts` e `tests/pensa-source-pause.test.ts`.
 
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
@@ -892,14 +923,11 @@ sob demanda (`molda-loader.ts`: three e a oficina só baixam com o bloco na tela
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 4, 6, 8.9, 9 e 11.3). Só a
 área dos pais do Kids: no app adulto as origens novas e as rotas respondem 404. Quem cota, trava e
 recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui só se repassa.
-- **Mini checkout (`routes/commerce.ts`):** origens `{kind: 'family-plan', offerRef, changeId?}`
-  (a oferta precisa ser do grupo, `familyPlanGroupOf`) e `{kind: 'extra-profile', slot}` (a oferta é
-  sempre `EXTRA_PROFILE_OFFER_SLUG` com o SKU do perfil extra). As duas entram ANTES do último ramo
-  do `originConfig` (que lê `origin.offerRef` de promoção) e marcam `planos: true`: sem alternador
-  (`offerRef` diferente no corpo = 404), sem `plans` e SEM a elegibilidade local (o "já tem" e o
-  grupo de planos são do funil). Lugar `pais-planos` (`COMMERCE_PLACES.kids.planos`), só dessas
-  origens (pedido em outra origem é ignorado). Com a origem no adulto, 404
-  antes até do `recover`. O `planChange` do funil e os erros novos (9.3) passam como vieram.
+- **Mini checkout (`routes/commerce.ts`):** ⚠️ desde a camada 3b do corte (07/12/2026) as origens
+  `family-plan` e `extra-profile` (e o lugar `pais-planos`) saíram do BFF: a tela Planos era só do
+  Kids. Continuam no contrato do core e no funil, mas o BFF as recusa com 404 antes até do
+  `recover`, como a `institution-enrollment` (`isSellableOrigin`). `lib/family-plans.ts` ficou só
+  com `readPlanChange` (o `planChange` que o funil ainda devolve) e `upstreamError`.
   `commerceActorOf(user, audience)` (exportado) monta a conta que o funil recebe.
 - **Painel (`commerce-panel.tsx`, `purchase-form.tsx`):** `PurchaseView.planChange?`
   (`FamilyPlanCheckoutChange`, lido por `readPlanChange` de `lib/family-plans.ts`). Com ele o
@@ -1196,11 +1224,12 @@ Canvas `pais-checkout` (assinatura) e `pais-checkout-curso` (curso). Tudo em
   compra usa `bodyClassName="p-0"` (prop nova do `Dialog` do ui) e 900px.
 - **BFF (`routes/commerce.ts`)**: origem nova `{kind:'offer', offerRef}` (só a principal do produto,
   lida em `/catalog/products/by-sku/:sku`, ou oferta `content.pageSellable`; catálogo fora = 503);
-  `place` ao lado da origem, conferido em `COMMERCE_PLACES` (`pais-inicio|pais-cursos|
-  pais-curso-fechado`; adulto sem o `pais-`; aula = `aula`) e repassado ao funil; `offerRef` no corpo
+  `place` ao lado da origem, conferido em `COMMERCE_PLACES` (`inicio|cursos|curso-fechado`; aula =
+  `aula`; os `pais-*` do Kids saíram na camada 3b) e repassado ao funil; `offerRef` no corpo
   troca de plano só para a irmã do alternador (`siblingOffers`, mesmo produto); `inspect` devolve
   `plans`; ação `quote` vai ao funil (o BFF nunca cota no catálogo). As promoções trazem `offer` e
-  `plans`, e o destaque padrão da Comunidade Kids usa a copy do Canvas e `/ilustra/criando.webp`.
+  `plans`. O destaque padrão da Comunidade usa o nome da oferta (a copy do Kids saiu com a área dos
+  pais).
 - Testes: `tests/commerce-purchase-form.test.tsx`, `tests/commerce-routes.test.ts` (seção Lote 5) e
   a fixture `tests/fixtures/commerce-card.fixture.tsx` (destaque, curso, Pix, Pronto).
 - **Revisão do Lote 5 (25/11/2026):**
@@ -2572,6 +2601,9 @@ não prescrevem cliques, blocos ou código. ZERO orienta a experiência e não �
 - Proteção e restore preservam prepare/copy/verify/commit. Aguardar todas as cópias em voo
   antes de abort/limpeza. Commit revalida recursos e tokens; depois, resolver view nova,
   sem reutilizar observação anterior ao restore.
+- Na pausa da fonte das criações (503 `CREATION_SOURCE_MIGRATING`), o BFF repassa o
+  `retry-after` e o cliente repete o mesmo pedido depois da espera. A pausa no meio da restauração
+  cancela a operação: aí a repetição recebe 409 (lote V2, seção no topo).
 - Narração usa referências tipadas de definição/draft/missão/mensagem, nunca texto livre
   do browser. Preservar voz opcional, autorização, cotas, cancelamento e privacidade.
 - O cron de limpeza existente também retoma recompensas pendentes; falha de prêmio é
@@ -3594,6 +3626,8 @@ desce para o IndexedDB do A. Clients em `server/clients.ts` (`listCreations`,
 cada prefixo do R2 UGC relendo a primeira página até confirmar vazio e confirma/falha o job. A
 rota fica fora do proxy de sessão/anti-CSRF e deve ser acionada pelo scheduler a cada 5 min; a
 fila só libera o job após o TTL do PUT + margem. Produção do kids falha no boot sem o segredo.
+Desde o lote V2 da virada, a limpeza da conta também apaga as pastas canônicas (ver a seção no
+topo).
 
 ## Bloco de aula do PINTA (`pinta`, 15/08/2026)
 

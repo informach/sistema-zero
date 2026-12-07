@@ -622,8 +622,10 @@ export function CommercePromotionList({
           }
           buttonLabel={promotion.buttonLabel}
           imageUrl={promotion.imageUrl}
-          manageUrl={decision.kind === 'manage' ? (decision.manageUrl ?? '/pais/conta') : undefined}
-          place={offer?.product.audience === 'adult' ? 'inicio' : 'pais-inicio'}
+          manageUrl={
+            decision.kind === 'manage' ? (decision.manageUrl ?? '/conta/compras') : undefined
+          }
+          place="inicio"
         />
       ))}
     </>

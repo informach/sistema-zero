@@ -8,7 +8,7 @@ import { PensaApiError, type PensaHostAdapter, type PensaTransport } from '@sist
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
-import { notePensaRestoreFromView } from '../../lib/pensa-restore-pending'
+import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { useHostChrome } from './use-host-chrome'
@@ -56,15 +56,18 @@ export function PensaClient({
         path: string,
         init?: { method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'; body?: unknown },
       ): Promise<T> {
-        const response = await sessionFetch(`/api/pensa${path}`, {
-          method: init?.method ?? 'GET',
-          cache: 'no-store',
-          headers: {
-            ...(viewerId ? { 'x-sz-viewer': viewerId } : {}),
-            ...(init?.body !== undefined ? { 'content-type': 'application/json' } : {}),
-          },
-          body: init?.body !== undefined ? JSON.stringify(init.body) : undefined,
-        })
+        // A cópia e a restauração esperam a pausa da fonte das criações (virada, lote V2).
+        const response = await sendPensaWithSourcePause(path, init?.method, () =>
+          sessionFetch(`/api/pensa${path}`, {
+            method: init?.method ?? 'GET',
+            cache: 'no-store',
+            headers: {
+              ...(viewerId ? { 'x-sz-viewer': viewerId } : {}),
+              ...(init?.body !== undefined ? { 'content-type': 'application/json' } : {}),
+            },
+            body: init?.body !== undefined ? JSON.stringify(init.body) : undefined,
+          }),
+        )
         const body: unknown =
           response.status === 204 ? null : await response.json().catch(() => null)
         if (!response.ok) {

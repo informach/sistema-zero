@@ -599,7 +599,11 @@ const common: Record<string, string[]> = {
 
 const extra: Record<string, Record<string, string[]>> = {
   staging: {
-    'arquipelago-api': [],
+    'arquipelago-api': [
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'AUTH_BASE_URL',
+      'AUTH_INTERNAL_TOKEN',
+    ],
     'live-recorder': [],
     // A6: criadas apenas no staging, sem deploy. Não declarar preserve em produção.
     hub: ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
@@ -626,15 +630,34 @@ const extra: Record<string, Record<string, string[]>> = {
     ],
     fiscal: [],
     marketing: [],
-    auth: ['ADULT_REMOVAL_V2_ENABLED', 'HUB_BASE_URL', 'HUB_INTERNAL_TOKEN'],
+    auth: [
+      'ADULT_REMOVAL_V2_ENABLED',
+      'HUB_BASE_URL',
+      'HUB_INTERNAL_TOKEN',
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'LEARNER_REMOVAL_ENABLED',
+      'HELPDESK_BASE_URL',
+      'HELPDESK_INTERNAL_TOKEN',
+      'ARQUIPELAGO_BASE_URL',
+      'ARQUIPELAGO_INTERNAL_TOKEN',
+    ],
     messaging: [],
     'marketing-app': [],
-    helpdesk: [],
+    helpdesk: [
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'AUTH_BASE_URL',
+      'AUTH_INTERNAL_TOKEN',
+    ],
     'evolution-api': [],
     // Casca isolada da prévia do Clássico (etapa 4 da missão do Estúdio, 20/11/2026): só staging.
     // O endereço dos exemplos grandes da galeria do Estúdio (o R2 público do ambiente, lote 9 de
     // 22/11/2026): staging; a origem própria de produção é declarada na CT04.
-    community: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
+    community: [
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'KIDS_COMMUNITY_URL',
+    ],
     funnel: [],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
     members: [
@@ -651,10 +674,17 @@ const extra: Record<string, Record<string, string[]>> = {
       'R2_SECRET_ACCESS_KEY',
       // As criações moram no bucket UGC (o mesmo nome do `community`).
       'R2_UGC_BUCKET',
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'VIMEO_ACCESS_TOKEN',
     ],
     'helpdesk-app': [],
     admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],
-    'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
+    'community-kids': [
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
+      // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
+      'COMMUNITY_URL',
+    ],
     'palco-gravacao': [],
     institutions: [],
     // A4: a casca da prévia do Clássico na aula, como no Família. Revisão da A4: os exemplos grandes

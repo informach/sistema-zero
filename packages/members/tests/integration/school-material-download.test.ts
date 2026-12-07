@@ -132,7 +132,6 @@ function fixture(distribution: Distribution, licensed = true) {
     live: unused as never,
     preview: unused as never,
     regular: regular as never,
-    parent: unused as never,
     clock,
   })
   const downloads = new LearnerContentDownloadService({

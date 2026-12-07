@@ -107,6 +107,37 @@ export const creationSubjectErasures = members.table(
 )
 
 /**
+ * Virada, lote V2 (07/12/2026): a intenção de apagamento das linhas do armazenamento antigo (V1)
+ * pela purga da conta (`account_purge`). Fora do `legacy`, o gatilho 0219 só deixa passar um
+ * DELETE V1 quando a transação atual tem uma intenção, e o gatilho por linha da custom
+ * `legacy_creation_erasure_guard` só aceita a linha que a intenção cobre: `account_id` igual ao da
+ * conta ou `user_id` entre os `user_ids` (o mesmo filtro dos DELETEs da purga). O apagamento de UM
+ * sujeito (peça 1, inclusive o da remoção adulta) não grava aqui: a linha de
+ * `creation_subject_erasures` da mesma transação já é a intenção dele. Uma linha por operação de
+ * purga (a segunda purga, depois do prazo, repete a mesma operação e grava a transação nova).
+ */
+export const legacyCreationErasureIntents = members.table(
+  'legacy_creation_erasure_intents',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    scope: text('scope').$type<'account_purge'>().notNull(),
+    accountId: uuid('account_id').notNull(),
+    userIds: uuid('user_ids').array().notNull(),
+    /** A transação que gravou ou repetiu a intenção: só ela apaga no V1 fora do `legacy`. */
+    transactionId: text('transaction_id').notNull().default(sql`pg_current_xact_id()::text`),
+    createdAt: timestamp('created_at', { withTimezone: true, precision: 6 }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, precision: 6 }).notNull(),
+  },
+  (t) => [
+    index('legacy_creation_erasure_intents_transaction_idx').on(t.transactionId),
+    check(
+      'legacy_creation_erasure_intents_scope_ck',
+      sql`(${t.scope}='account_purge' and ${t.accountId}=any(${t.userIds}) and cardinality(${t.userIds}) between 1 and 64 and array_position(${t.userIds},null) is null and ${t.transactionId} ~ '^[0-9]+$') is true`,
+    ),
+  ],
+)
+
+/**
  * Virada, peça 1 (combinado com a Família, 06/12/2026): a cerca durável da exclusão de um perfil
  * SEM linha canônica (perfil só legado, que a 0273 não deixa registrar sem criador nem origem da
  * escola). O par da exclusão da criança grava esta linha na mesma transação, sob `learner-profile` →

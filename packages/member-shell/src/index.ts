@@ -80,7 +80,7 @@ export interface ShellConfig {
    * oferta de venda de cada curso do catálogo dos pais. Só o Família liga.
    */
   parentCourseSales?: boolean
-  /** A conexão do Estúdio com o OpenRouter neste app (#32: o Família); ausente = a do Kids. */
+  /** A conexão do Estúdio com o OpenRouter neste app; ausente = os caminhos do Família (#32). */
   studioOpenRouterPaths?: { callback: string; returnTo: string }
 }
 

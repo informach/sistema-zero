@@ -3,30 +3,17 @@ import { GUIDE_VERSION } from '@/lib/guide'
 
 /** Só a criança: o guia dos pais saiu do Kids (camada 3 do corte da área dos pais). */
 export const ONBOARDING_AUDIENCES = ['child'] as const
+/** As ações e os passos do guia da criança (os do guia dos pais saíram na camada 3b do corte). */
 export const ONBOARDING_ACTIONS = [
   'welcome_opened',
   'welcome_completed',
   'welcome_dismissed',
-  'tour_skipped',
   'guide_reopened',
   'step_completed',
   'step_deferred',
   'cta_clicked',
-  'profile_created',
-  'tour_completed',
-  /** A família passou a ter uma autorização viva enquanto o responsável estava na tela. */
-  'access_prepared',
 ] as const
-/** `course`: o guia de quem comprou só um curso para pais (15/11/2026). */
-export const ONBOARDING_STEPS = [
-  'welcome',
-  'avatar',
-  'start',
-  'profile',
-  'tile',
-  'access',
-  'course',
-] as const
+export const ONBOARDING_STEPS = ['welcome', 'avatar', 'start'] as const
 
 export type OnboardingAudience = (typeof ONBOARDING_AUDIENCES)[number]
 export type OnboardingAction = (typeof ONBOARDING_ACTIONS)[number]

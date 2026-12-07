@@ -328,6 +328,63 @@ describe('turma exclusiva: convites e lugares', () => {
     )
   })
 
+  test('depois do início, só a administração troca um lugar, com o motivo; o comprador convida até o encontro seguinte', async () => {
+    const f = await setup()
+    await f.bought()
+    const buyer = f.parentOf(f.buyer)
+    const slotId = (await f.live.groupsOfBuyer(buyer)).groups[0]!.slots[0]!.slotId
+    const first = await f.live.inviteToGroupSlot(buyer, f.cohortId, slotId)
+    await f.live.acceptGroupInvitation(f.parentOf(f.other), first.token, f.otherChild)
+    const reason = 'A criança mudou de cidade e não vai continuar.'
+    // Antes do início, quem comprou libera; a equipe não troca.
+    expect(
+      await rejection(f.live.recoverGroupSlot(admin, f.cohortId, slotId, reason)),
+    ).toBeInstanceOf(LiveConflictError)
+    f.setTime('2026-11-14T17:30:00.000Z')
+    // Só a administração, e com motivo.
+    expect(
+      await rejection(f.live.recoverGroupSlot(ana, f.cohortId, slotId, reason)),
+    ).toBeInstanceOf(Error)
+    expect(
+      await rejection(f.live.recoverGroupSlot(admin, f.cohortId, slotId, 'curto')),
+    ).toBeInstanceOf(Error)
+    f.changed.length = 0
+    expect(await f.live.recoverGroupSlot(admin, f.cohortId, slotId, reason)).toEqual({
+      slotId,
+      reopenedUntil: '2026-11-21T17:00:00.000Z',
+      state: { slotId, state: 'empty' },
+    })
+    expect(f.changed).toEqual(f.occurrenceIds)
+    const stored = await f.repository.findCohort(f.cohortId)
+    expect(stored?.enrollments.find((item) => item.learnerId === f.otherChild)?.status).toBe(
+      'revoked',
+    )
+    expect(stored?.cohort.group?.recoveries).toEqual([
+      expect.objectContaining({
+        slotId,
+        actorId: admin.id,
+        reason,
+        reopenedUntil: '2026-11-21T17:00:00.000Z',
+      }),
+    ])
+    // O comprador convida outra família, que entra; o lugar volta à regra de sempre.
+    const second = await f.live.inviteToGroupSlot(buyer, f.cohortId, slotId)
+    expect(second.expiresAt).toBe('2026-11-21T17:00:00.000Z')
+    await f.live.acceptGroupInvitation(f.parentOf(f.guest), second.token, f.guestChild)
+    const after = await f.repository.findCohort(f.cohortId)
+    expect(after?.cohort.group?.slots.find((item) => item.id === slotId)?.reopenedUntil).toBeNull()
+    // Outro lugar, sem troca da equipe, continua fechado depois do início.
+    const other = (await f.live.groupsOfBuyer(buyer)).groups[0]!.slots[1]!.slotId
+    expect(await rejection(f.live.inviteToGroupSlot(buyer, f.cohortId, other))).toBeInstanceOf(
+      LiveConflictError,
+    )
+    // Sem encontro pela frente, não há o que reabrir.
+    f.setTime('2026-11-21T17:30:00.000Z')
+    expect(
+      await rejection(f.live.recoverGroupSlot(admin, f.cohortId, slotId, reason)),
+    ).toBeInstanceOf(LiveConflictError)
+  })
+
   test('convite vencido ou trocado não vale; um novo convite derruba o anterior', async () => {
     const f = await setup()
     await f.bought()

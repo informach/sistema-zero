@@ -458,6 +458,7 @@ export const gameKit3DHostRuntimeSource = `
   function hostCameraFrame(dt) {
     var hold = _hostCam;
     if (!hold || !camera) return false;
+    /*__SZ_GAME_KIT_3D_MULTIPLAYER_CAMERA__*/
     if (!hostOwned(hold.target)) {
       releaseHostCamera(_hostScene);
       return false;

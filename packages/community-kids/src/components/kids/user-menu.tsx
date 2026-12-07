@@ -3,7 +3,7 @@
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { Award, LogOut, ShieldCheck, User, Users } from 'lucide-react'
+import { Award, ExternalLink, LogOut, ShieldCheck, User, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -28,8 +28,8 @@ const AVATAR_SOBRE_O_ESCURO = '[&>span]:bg-primary [&>span]:text-primary-foregro
  * Menu do avatar: cabeçalho com foto + nome + colocação no ranking/XP (NÃO o
  * e-mail dos pais — decisão 06/2026), itens Trocar de perfil, Meu perfil, Área dos pais e
  * Sair (o "Mudar tema" saiu em 17/09/2026: a cor é escolhida no perfil, num lugar só).
- * "Área dos pais" é só um atalho para o login do responsável no Sistema Zero Família:
- * encerra a sessão da criança antes de abrir o Família. "Sair" pede confirmação porque encerra o acesso
+ * "Área dos pais" abre o Sistema Zero Família numa aba nova (07/12/2026): a criança continua no
+ * Kids, e o Família pede o login do responsável (outra sessão, outro app). "Sair" pede confirmação porque encerra o acesso
  * deste perfil neste navegador (outro código para voltar). SEM
  * "Compras" (decisão da v1 kids: a compra é do RESPONSÁVEL — histórico financeiro
  * não aparece na área da criança). Dropdown custom.
@@ -57,8 +57,8 @@ export function UserMenu({
   direction?: 'up' | 'down'
   variant?: 'avatar' | 'card'
   /**
-   * A "Área dos pais": o login do Sistema Zero Família (endereço absoluto lido no servidor). Sem
-   * ele, `/login/responsavel`, que explica onde fica.
+   * A "Área dos pais": a Minha família do Sistema Zero Família (endereço absoluto lido no servidor;
+   * sem login, o Família pede antes). Sem a origem, `/login/responsavel`, que explica onde fica.
    */
   parentAreaHref?: string
   /** Trilhas por faixa (U1): o nome da faixa da criança, embaixo do nome (no lugar do posto). */
@@ -219,15 +219,18 @@ export function UserMenu({
             <Award className="size-4" aria-hidden /> Meus certificados
           </Link>
           {!user.act ? (
-            <button
-              type="button"
+            <a
+              href={parentAreaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
               className={itemClass}
-              disabled={busy}
-              onClick={() => void leave(parentAreaHref)}
             >
               <ShieldCheck className="size-4" />
               Área dos pais
-            </button>
+              <ExternalLink className="ml-auto size-3.5 text-muted-foreground" aria-hidden />
+              <span className="sr-only">(abre em outra aba)</span>
+            </a>
           ) : null}
           {/* A cor mora em Meu perfil (logo acima). Dois lugares escrevendo o mesmo estado
               foi como o adulto e o kids divergiram antes. */}

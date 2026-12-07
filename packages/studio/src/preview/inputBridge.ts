@@ -17,12 +17,18 @@ export function buildInputRuntime(): string {
 }
 
 /** Runtime do preview: entrada compartilhada + controles do player/host. */
-export function buildInputBridgeRuntime(parentOrigin?: string): string {
-  return buildInputRuntimeSource(true, parentOrigin)
+export function buildInputBridgeRuntime(parentOrigin?: string, projectId?: string): string {
+  return buildInputRuntimeSource(true, parentOrigin, projectId)
 }
 
-function buildInputRuntimeSource(includePreviewControls: boolean, parentOrigin?: string): string {
-  const previewControls = includePreviewControls ? buildPreviewControlsRuntime(parentOrigin) : ''
+function buildInputRuntimeSource(
+  includePreviewControls: boolean,
+  parentOrigin?: string,
+  projectId?: string,
+): string {
+  const previewControls = includePreviewControls
+    ? buildPreviewControlsRuntime(parentOrigin, projectId)
+    : ''
   return `(function () {
   var pressed = Object.create(null);
   window.addEventListener('keydown', function (e) { pressed[e.key] = true; pressed[e.code] = true; });
@@ -130,10 +136,18 @@ ${previewControls}
  * Controles exclusivos do iframe/player. São inseridos DENTRO do mesmo IIFE do
  * runtime para reutilizar `input` e `getCanvas`, mas ficam fora do site exportado.
  */
-function buildPreviewControlsRuntime(parentOrigin?: string): string {
+function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string): string {
   return `
   var _szReportOrigin = ${JSON.stringify(parentOrigin ?? null)};
+  var _szReportProject = ${JSON.stringify(projectId ?? null)};
   var _szInteractionReported = false;
+  // A última entrada REAL (toque, clique ou tecla da criança): o código do projeto não forja
+  // isTrusted. Os pedidos do palco da Cena Viva só valem logo depois de uma.
+  var _szLastTrustedInput = 0;
+  function noteTrustedInput(e) { if (e.isTrusted === true) _szLastTrustedInput = Date.now(); }
+  window.addEventListener('pointerdown', noteTrustedInput, { capture: true, passive: true });
+  window.addEventListener('pointerup', noteTrustedInput, { capture: true, passive: true });
+  window.addEventListener('keydown', noteTrustedInput, { capture: true, passive: true });
   function reportInteraction(e) {
     if (!_szReportOrigin || _szInteractionReported || e.isTrusted !== true) return;
     _szInteractionReported = true;
@@ -162,6 +176,25 @@ function buildPreviewControlsRuntime(parentOrigin?: string): string {
       correct: info.correct === true,
       firstTry: info.firstTry === true
     }, _szReportOrigin);
+  };
+  // Cena Viva: o palco pede ao Estúdio o que é do projeto (a casa onde um personagem começa, o
+  // escolhido da fileira, a cena do começo, trazer arte do Pinta ou do Molda). Só nomes de ator ou de
+  // cena e números de casa atravessam; o Estúdio confere de novo e aplica.
+  var _szCenaName = /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/;
+  window.__szCenaVivaReport = function (info) {
+    if (!_szReportOrigin || !info || Date.now() - _szLastTrustedInput > 1500) return;
+    var acao = info.acao, out = { type: 'sz:cena-viva', projectId: _szReportProject, acao: acao };
+    if (acao === 'casa') {
+      if (!_szCenaName.test(String(info.quem)) || [0, 1, 2, 3, 4, 5].indexOf(info.coluna) < 0 || [0, 1, 2, 3].indexOf(info.linha) < 0) return;
+      out.quem = info.quem; out.coluna = info.coluna; out.linha = info.linha;
+    } else if (acao === 'escolhido') {
+      if (!_szCenaName.test(String(info.quem))) return;
+      out.quem = info.quem;
+    } else if (acao === 'inicio') {
+      if (!_szCenaName.test(String(info.cena))) return;
+      out.cena = info.cena;
+    } else if (acao !== 'trazer' && acao !== 'trazer-molda' && acao !== 'rodar') return;
+    window.parent.postMessage(out, _szReportOrigin);
   };
   var _szGameReadyReported = false;
   window.__szReportGameReady = function () {

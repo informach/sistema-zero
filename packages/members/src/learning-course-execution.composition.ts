@@ -19,7 +19,6 @@ import type { AccessRightsRepository } from './domain/ports/access-rights-reposi
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { EntitlementRepository } from './domain/ports/entitlement-repository.port'
 import type { LearnerCertificateIdentityAuthority } from './domain/ports/learner-certificate-identity-authority.port'
-import type { OwnParentSessionAuthority } from './domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
@@ -49,7 +48,6 @@ export function createLearningCourseExecution(input: {
   kidsRegistry: KidsProfileRegistry
   preview: StaffLearningPreviewAuthority
   regular: OwnRegularSessionAuthority
-  parent: OwnParentSessionAuthority
   certificateIdentity: LearnerCertificateIdentityAuthority
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
   sections: LearnerSectionProgressionService
@@ -63,11 +61,10 @@ export function createLearningCourseExecution(input: {
       rights: input.rights,
       preview: input.preview,
       regular: input.regular,
-      parent: input.parent,
       live: new DrizzleLearningLiveLessonReader(db),
       clock,
     }),
-    own = new LearningOwnIdentityService({ parent: input.parent, regular: input.regular, clock })
+    own = new LearningOwnIdentityService({ regular: input.regular, clock })
   return {
     authorization,
     parentCatalog: new LearnerParentCatalogService({

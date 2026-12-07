@@ -32,7 +32,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
 
   beforeAll(async () => {
     database = await openAccessRightsDatabase(undefined, {
-      beforeTag: '0295_legacy_journey_tools',
+      beforeTag: '0300_legacy_journey_tools',
       run: async (db) => {
         for (const id of [veterana, apagadaComJornada])
           await db.sql.unsafe(

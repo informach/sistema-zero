@@ -3,12 +3,23 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, or, sql } from 'drizzle-orm'
 import { DemoPrivatePendingError } from '../../../domain/activity-demos/private-errors'
 import { deterministicSourceId } from '../../../domain/gamification/source-id'
-import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
+import type {
+  UserDataPurgePreflightRepository,
+  UserDataPurgeRepository,
+} from '../../../domain/ports/user-data-purge-repository.port'
 import { eraseActivityDemoLedgersOn } from './activity-demo-erasure'
 import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.repository'
 import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
-import { withLegacyConversationMutation } from './conversation-source-control'
+import {
+  assertLegacyConversationPurgeAllowed,
+  withLegacyConversationMutation,
+} from './conversation-source-control'
 import type { Database } from './db'
+import {
+  assertLegacyCreationErasureOwnerLimit,
+  eraseAccountCreationsOn,
+  readLegacyCreationOwners,
+} from './legacy-creation-erasure'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
@@ -90,12 +101,58 @@ import {
 } from './schema'
 
 /**
+ * Os donos da purga: a conta, a lista do Auth e todo dono de linha V1 da conta, em minúsculas e
+ * ordenados. Lote V3b: a mesma leitura na purga e na conferência prévia.
+ */
+export async function readLegacyPurgeOwnersOn(
+  tx: Pick<Database, 'execute'>,
+  accountId: string,
+  userIds: readonly string[],
+) {
+  return [
+    ...new Set(
+      [accountId, ...userIds, ...(await readLegacyCreationOwners(tx, accountId))].map((ownerId) =>
+        ownerId.toLowerCase(),
+      ),
+    ),
+  ].sort()
+}
+
+/**
  * Purga os dados do aluno numa única transação. Cobre as tabelas keyadas em
  * `user_id` (e as que também têm `account_id`, p/ os dados kids dos perfis sob a
  * conta). `processed_webhooks` e o CONTEÚDO (cursos/aulas/blocos) NÃO são tocados.
  */
-export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
+export class DrizzleUserDataPurgeRepository
+  implements UserDataPurgeRepository, UserDataPurgePreflightRepository
+{
   constructor(private readonly db: Database) {}
+
+  /**
+   * Virada, lote V3b: as recusas determinísticas da purga, na mesma ordem e pelas mesmas funções,
+   * numa transação só de leitura e sem trava (nada é gravado, nada é bloqueado):
+   * 1. perfil canônico na conta (`ACCOUNT_REMOVAL_REQUIRED`, 409);
+   * 2. donos demais para a intenção das criações (o mesmo erro sem código da purga, 500);
+   * 3. a fonte de recados fora do `legacy` (`CONVERSATION_SOURCE_UNAVAILABLE`, 503): espelha o
+   *    gatilho SQL `guard_legacy_conversation_source`, que recusa o DELETE de `teacher_threads`
+   *    (a paridade está em `tests/db/user-data-purge-preflight.test.ts`).
+   * Os perfis vêm do Auth (a lista que o `prepare` capturaria), como na purga.
+   * Uma mudança entre esta conferência e a purga (uma criança que grava no caminho nativo e ganha
+   * a linha canônica) ainda é recusada pela própria purga.
+   */
+  async preflightForUser({ userIds, accountId }: { userIds: string[]; accountId: string }) {
+    if (userIds.length === 0) return
+    await this.db.transaction(
+      async (tx) => {
+        await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
+        const owners = await readLegacyPurgeOwnersOn(tx, accountId, userIds)
+        await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, owners)
+        assertLegacyCreationErasureOwnerLimit(accountId, owners)
+        await assertLegacyConversationPurgeAllowed(tx)
+      },
+      { accessMode: 'read only' },
+    )
+  }
 
   async isFenced(accountId: string): Promise<boolean> {
     const [fence] = await this.db
@@ -191,12 +248,29 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         .onConflictDoNothing()
       // Keep the capture-table fence first, then drain all target owners before checking
       // canonical scope again. A materialization may have committed while this purge waited.
-      for (const ownerId of [...new Set(userIds)].sort()) {
+      // Virada, lote V2: a ordem única das criações (conta → perfil → quota), a mesma do
+      // apagamento de um sujeito que a purga chama abaixo: todos os `learner-profile` antes de
+      // qualquer `creation-quota` (nunca o perfil depois da quota). Os donos: a conta (o
+      // apagamento trata o id dela também como o perfil-padrão legado), a lista do Auth e todo
+      // dono de linha V1 da conta que a lista não trouxe (os DELETEs por `account_id` abaixo levam
+      // as linhas dele, então ele também ganha o apagamento e a retirada das pastas). Em
+      // minúsculas, como as chaves das travas do apagamento de um sujeito.
+      const readOwners = () => readLegacyPurgeOwnersOn(tx, accountId, userIds)
+      const owners = await readOwners()
+      for (const ownerId of owners) {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${ownerId}`}, 0))`,
+        )
+      }
+      for (const ownerId of owners) {
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
         )
       }
-      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
+      // Um dono novo gravou enquanto a purga esperava as travas: recomeça com ele na lista.
+      if ((await readOwners()).some((ownerId) => !owners.includes(ownerId)))
+        throw new Error('Creation owners changed during purge; retry the transaction')
+      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, owners)
       const privateBudget = async () => {
         await tx.execute(sql`select set_config('statement_timeout','30000ms',true)`)
       }
@@ -212,6 +286,14 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
             JSON.stringify({ accountId, purpose: 'legacy_account_private_removal_v1' }),
           ),
         },
+        privateBudget,
+      )
+      // Virada, lote V2: as criações nos dois armazenamentos, em qualquer modo da fonte. A
+      // intenção da purga (V1 fora do `legacy`), a cerca de cada perfil e o apagamento de cada
+      // sujeito (o adulto e cada perfil), com o recibo e a retirada dos prefixos V1 e canônicos.
+      await eraseAccountCreationsOn(
+        tx,
+        { operationId, accountId, userIds: owners, now: cleanup.createdAt },
         privateBudget,
       )
       if (projectIds.length)
@@ -628,6 +710,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       // Índice das criações "guardadas na conta" (Estúdio Completo/Pinta). ⚠️ Só o
       // ÍNDICE: os blobs no R2 UGC ficam para o job durável acima (a chave leva o
       // perfil no prefixo, `creations/<perfil>/…`, então dá para varrer por prefixo).
+      // Fora do `legacy`, estes DELETEs V1 passam pela intenção da purga (lote V2).
       await tx
         .delete(creations)
         .where(or(inArray(creations.userId, userIds), eq(creations.accountId, accountId)))

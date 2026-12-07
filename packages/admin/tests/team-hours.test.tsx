@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, setSystemTime, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
@@ -33,6 +33,7 @@ const view = {
 }
 
 afterEach(() => {
+  setSystemTime()
   globalThis.fetch = originalFetch
   document.body.innerHTML = ''
 })
@@ -83,6 +84,9 @@ describe('horas da equipe', () => {
   })
 
   test('mostra o total contra o limite e salva as horas da pessoa por frente', async () => {
+    // O salvar confere se a semana da tela ainda é a semana de hoje (a virada de domingo
+    // recarrega). Sem relógio fixo, o caso parou de salvar quando a semana de 30/11 passou.
+    setSystemTime(new Date('2026-12-02T15:00:00.000Z'))
     const sent: { url: string; body: unknown }[] = []
     globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
       const url = String(input instanceof Request ? input.url : input)

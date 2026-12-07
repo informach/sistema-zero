@@ -1526,6 +1526,19 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
+    // Virada, lote V3b ("exclusão sem trava"): o que o prepare responderia, só lendo (sem bloquear
+    // a conta nem gravar nada). O painel confere aqui primeiro. Mesmo papel do prepare; 5
+    // segmentos, literal `eligibility` (GET) não colide com `prepare` (POST).
+    {
+      id: 'auth-admin-user-deletion-eligibility',
+      methods: ['GET'],
+      pathPattern: '/auth/admin/users/:id/deletion/eligibility',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     // Hidratação de identidade em LOTE (≤100 ids) — usada pelo painel admin (área de
     // membros lista userIds e precisa de nome/email). Leitura → superadmin/admin/staff.
     {
@@ -2137,6 +2150,20 @@ const config: GatewayConfigInput = {
       authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    // A troca excepcional de um lugar da turma exclusiva depois do início: só a administração,
+    // com o motivo gravado na turma, e auditada aqui também.
+    {
+      id: 'members-admin-live-group-slot-recover',
+      methods: ['POST'],
+      pathPattern: '/members/admin/live/cohorts/:id/group/slots/:slotId/recover',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: 4096,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
     {
@@ -4615,6 +4642,19 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
+    },
+    // Virada, lote V3b ("exclusão sem trava"): a conferência prévia da purga acima, só leitura.
+    // O Admin chama ANTES de bloquear a conta no Auth; a recusa volta igual. Mesmo papel da purga.
+    // 6 segmentos, literal `deletion-preflight`: não colide com a purga (5 seg, DELETE).
+    {
+      id: 'members-admin-user-purge-preflight',
+      methods: ['GET'],
+      pathPattern: '/members/admin/users/:id/data/deletion-preflight',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-activity-demo-private-claim',

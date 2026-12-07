@@ -39,7 +39,12 @@ export function commerceFulfillmentRoutes(deps: {
   /** Reserva da vaga de oficina durante a compra (Etapa 4). */
   workshopHolds?: Pick<
     LiveService,
-    'holdSeat' | 'releaseSeatHold' | 'holdGroup' | 'releaseGroupHold' | 'withdrawGroupBooking'
+    | 'holdSeat'
+    | 'releaseSeatHold'
+    | 'holdGroup'
+    | 'releaseGroupHold'
+    | 'withdrawGroupBooking'
+    | 'canceledPurchases'
   >
 }) {
   return (
@@ -124,6 +129,15 @@ export function commerceFulfillmentRoutes(deps: {
           body: LiveGroupWithdrawalCommandSchema,
           params: z.strictObject({ cohortId: IdentityUuidSchema }),
         },
+      )
+      // As compras das turmas canceladas por não formar (técnica 08, seção 11): o funil devolve.
+      .post(
+        '/workshop-cancellations',
+        () => {
+          if (!deps.workshopHolds) throw new LiveUnavailableError('Oficinas indisponíveis agora.')
+          return deps.workshopHolds.canceledPurchases()
+        },
+        { body: z.strictObject({}) },
       )
       .post('/profile-selections', ({ body }) => deps.service.selectProfilesAuthorized(body), {
         body: AuthorizedProfileSelectionSchema,

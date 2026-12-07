@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { learnerRemovalPeerReceiptHash } from '@sistemazero/core/account-removal/learner'
 import {
+  attemptProjectKey,
   deriveCompletionPolicy,
   LearnerLibraryPageSchema,
 } from '@sistemazero/core/activity-attempts'
@@ -12,6 +13,7 @@ import { activityAttemptObjects } from '../../src/infrastructure/persistence/dri
 import { DrizzleActivityAttemptRepository } from '../../src/infrastructure/persistence/drizzle/activity-attempts.repository'
 import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile.schema'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
+import { learnerRemovalPeerProgress } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.schema'
 import {
   accessWorkStarts,
   activityAttempts,
@@ -427,6 +429,135 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       .purge({ ...request, target: { ...request.target, profileId: other.profileId } }, window())
       .catch((error: unknown) => error)
     expect(conflict instanceof Error).toBe(true)
+  })
+
+  test('F2c: o arquivo v1 de uma revisão de antes da licença também vai para a fila na exclusão', async () => {
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    expect((await save(kid, attempt.id, PASSING_PROJECT, 0)).status).toBe(200)
+    // A revisão como era antes da F2: o endereço v1, sem licença na chave.
+    const [revision] = await h.db
+      .select()
+      .from(attemptProjectRevisions)
+      .where(eq(attemptProjectRevisions.attemptId, attempt.id))
+    if (!revision) throw new Error('revisão ausente')
+    const legacyKey = attemptProjectKey(attempt.id, revision.stepId, revision.sha256)
+    await h.db
+      .update(attemptProjectRevisions)
+      .set({ storageKey: legacyKey })
+      .where(eq(attemptProjectRevisions.id, revision.id))
+    // O v1 fora da retirada não entra na tabela das licenças (só a fila o aceita, já confirmado).
+    const refused = await h.db
+      .insert(activityAttemptObjects)
+      .values({
+        id: randomUUID(),
+        ownerKind: 'attempt',
+        ownerId: attempt.id,
+        writerProfileId: kid.profileId,
+        stepId: revision.stepId,
+        sha256: 'f'.repeat(64),
+        storageKey: attemptProjectKey(attempt.id, revision.stepId, 'f'.repeat(64)),
+        issuedAt: h.now(),
+        notBefore: h.now(),
+      })
+      .catch((error: unknown) => error)
+    expect(refused instanceof Error).toBe(true)
+    const repository = new DrizzleLearnerRemovalPeerRepository(h.db, h.now)
+    const at = h.now().getTime()
+    const receipt = await repository.purge(
+      {
+        purpose: 'learner_removal_peer_v1',
+        namespace: 'members',
+        operationId: randomUUID(),
+        target: { kind: 'learner_profile', profileId: kid.profileId },
+        expectedPurposeHash: 'a'.repeat(64),
+      },
+      { validUntil: at + 2000, assertCurrent: () => at + 1, requestedBy: kid.userId },
+    )
+    expect(receipt.queued.activity_attempt_legacy_objects).toBe(1)
+    const rows = await h.db
+      .select()
+      .from(activityAttemptObjects)
+      .where(eq(activityAttemptObjects.storageKey, legacyKey))
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.retireReason).toBe('removal')
+    expect(rows[0]?.committedAt).not.toBeNull()
+    expect(rows[0]?.writerProfileId).toBe(revision.writerProfileId)
+  })
+
+  test('exclusão em etapas: a janela que acaba no meio não perde o que foi feito; a chamada seguinte continua', async () => {
+    const repository = new DrizzleLearnerRemovalPeerRepository(h.db, h.now)
+    const request = (profileId: string) => ({
+      purpose: 'learner_removal_peer_v1' as const,
+      namespace: 'members' as const,
+      operationId: randomUUID(),
+      target: { kind: 'learner_profile' as const, profileId },
+      expectedPurposeHash: 'a'.repeat(64),
+    })
+    // Uma janela que conta as conferências e fecha depois de `limit` delas.
+    const window = (requestedBy: string, limit = Number.POSITIVE_INFINITY) => {
+      const at = h.now().getTime()
+      let calls = 0
+      return {
+        validUntil: at + 2000,
+        assertCurrent: () => {
+          calls += 1
+          if (calls > limit) throw new Error('janela encerrada')
+          return at + 1
+        },
+        requestedBy,
+        calls: () => calls,
+      }
+    }
+    // A régua: quantas conferências a exclusão inteira de uma criança igual faz.
+    const reference = h.child()
+    const first = attemptOf((await start(reference, await licensed(reference))).body)
+    expect((await save(reference, first.id, PASSING_PROJECT, 0)).status).toBe(200)
+    const whole = window(reference.userId)
+    const expected = await repository.purge(request(reference.profileId), whole)
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    expect((await save(kid, attempt.id, PASSING_PROJECT, 0)).status).toBe(200)
+    const command = request(kid.profileId)
+    const limit = Math.ceil(whole.calls() / 2)
+    const failed = await repository
+      .purge(command, window(kid.userId, limit))
+      .catch((error: unknown) => error)
+    expect(failed instanceof Error).toBe(true)
+    // Ficou o andamento: a cerca já fechou, e o recibo ainda não existe.
+    const [progress] = await h.db
+      .select()
+      .from(learnerRemovalPeerProgress)
+      .where(eq(learnerRemovalPeerProgress.operationId, command.operationId))
+    expect(progress?.stage).toBeGreaterThanOrEqual(1)
+    const [fence] = await h.db
+      .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
+      .from(canonicalLearnerProfiles)
+      .where(eq(canonicalLearnerProfiles.profileId, kid.profileId))
+    expect(fence?.deletedAt).not.toBeNull()
+    // Outro alvo na mesma operação em andamento é conflito.
+    const conflict = await repository
+      .purge(
+        { ...command, target: { ...command.target, profileId: reference.profileId } },
+        window(kid.userId),
+      )
+      .catch((error: unknown) => error)
+    expect(conflict instanceof Error).toBe(true)
+    let receipt: Awaited<ReturnType<typeof repository.purge>> | undefined
+    for (let call = 0; call < 10 && !receipt; call++)
+      receipt = await repository.purge(command, window(kid.userId, limit)).catch(() => undefined)
+    if (!receipt) throw new Error('a exclusão não terminou em etapas')
+    // As contagens somadas batem com as da exclusão de uma vez só.
+    expect(receipt.deleted).toEqual(expected.deleted)
+    expect(receipt.queued).toEqual(expected.queued)
+    expect(receipt.retained).toEqual(expected.retained)
+    expect(learnerRemovalPeerReceiptHash(receipt)).toBe(receipt.receiptHash)
+    const left = await h.db
+      .select()
+      .from(learnerRemovalPeerProgress)
+      .where(eq(learnerRemovalPeerProgress.operationId, command.operationId))
+    expect(left).toHaveLength(0)
+    expect(await repository.purge(command, window(kid.userId))).toEqual(receipt)
   })
 
   test('exclusão da criança: perfil-padrão com o UUID de quem pediu não apaga nada e vai à revisão', async () => {

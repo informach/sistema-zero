@@ -155,7 +155,6 @@ function setup() {
         validUntil: new Date(base + 2000).toISOString(),
       }),
     },
-    parent: { read: async (request) => ({ state: 'denied', request }) },
     preview: {
       read: async (request) => ({
         state: 'resolved',
@@ -296,7 +295,6 @@ test('aula na Study da equipe mantém o aprendiz sem inventar uma origem comerci
     courses,
     own: new LearningOwnIdentityService({
       regular: h.deps.regular,
-      parent: h.deps.parent,
       clock: h.deps.clock,
     }),
     legacy: h.deps.legacy,
@@ -378,39 +376,6 @@ test('adulto usa sessão própria atual e matrícula real, sem assumir namespace
   expect(result.context?.kind).toBe('adult_account')
   expect(result.commerceAccessSource?.entitlementId.length).toBe(36)
   h.deps.regular.read = async (request) => ({ state: 'denied', request })
-  await expect(h.service().course(request, { kind: 'slug', slug: 'curso' })).rejects.toBeInstanceOf(
-    AccessDeniedError,
-  )
-})
-
-test('curso parental antes de cadastrar criança usa OwnParent próprio e não tenta OwnRegular ou perfil fictício', async () => {
-  const h = setup()
-  h.course.learner = 'parents'
-  const request: LearningCourseRequest = {
-    actor: {
-      userId: h.accountId,
-      accountId: h.accountId,
-      privileged: false,
-      parentSessionId: randomUUID(),
-    },
-    storage: { resolve: async () => ({ kind: 'adult_account', accountId: h.accountId }) },
-  }
-  h.deps.regular.read = async () => {
-    throw new Error('Sessão parental não pode virar regular.')
-  }
-  h.deps.parent.read = async (request) => ({
-    state: 'resolved',
-    request,
-    accountId: request.actor.userId,
-    authorizationVersion: 4,
-    checkedAt: new Date(h.base).toISOString(),
-    validUntil: new Date(h.base + 1000).toISOString(),
-  })
-  const course = await h.service().course(request, { kind: 'slug', slug: 'curso' })
-  expect(course.mode).toBe('study')
-  expect(course.context?.kind).toBe('adult_account')
-  expect(course.context?.executionWindow?.validUntil).toBe(new Date(h.base + 1000).toISOString())
-  h.course.learner = 'child'
   await expect(h.service().course(request, { kind: 'slug', slug: 'curso' })).rejects.toBeInstanceOf(
     AccessDeniedError,
   )

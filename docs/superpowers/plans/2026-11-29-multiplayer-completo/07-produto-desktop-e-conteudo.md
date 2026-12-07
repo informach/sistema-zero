@@ -1,4 +1,6 @@
-# Multiplayer: implementação do produto, desktop e conteúdo
+# Multiplayer: implementação do produto, distribuição e conteúdo
+
+> **Revisão de 07/12/2026, sem desktop:** não há programa instalado nem binário assinado. O "Baixar fonte" do Python leva um **pacote local** e nunca fala com o servidor da plataforma, que existe só para jogar dentro dela. O pacote tem um servidor pequeno em Python puro (asyncio e biblioteca padrão, sem Flask), a biblioteca do jogo com os mesmos comandos `mp.*` e o mesmo kernel `.wasm` da plataforma, rodando pelo pacote pip `wasmtime`. Até quatro pessoas jogam na mesma rede de casa, pelo endereço mostrado na tela. Não há conta, código de pareamento nem certificado. Essa decisão substitui o broker desktop da MP-49 e a assinatura de binários da MP-53, e o lote entra no fim do plano, depois do online no navegador. Onde um trecho antigo falar em desktop, broker ou binário assinado, vale esta revisão.
 
 > **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
 
@@ -6,15 +8,15 @@
 
 **Objetivo:** tornar multiplayer utilizável por crianças, responsáveis, equipe, com Escola em etapa própria, e autores de projetos exportados.
 
-**Arquitetura:** UI confiável sobre serviços tipados; Pro usa descritor íntegro; SDK desktop autenticado usa o mesmo transporte oficial e kernel.
+**Arquitetura:** UI confiável sobre serviços tipados; Pro usa descritor íntegro; o "Baixar fonte" do Python leva um pacote local com o mesmo kernel e não fala com o servidor da plataforma.
 
-**Tecnologias:** React, Studio Pro/WebContainer, Auth, broker Bun, Python/Wasmtime e pipelines de assinatura.
+**Tecnologias:** React, Studio Pro/WebContainer, Auth, Python puro (asyncio) e `wasmtime` do pip.
 
 **Especificação:** [contratos](00-contratos-e-decisoes.md), [matriz final](09-matriz-de-cobertura.md) e [plano principal](../2026-11-29-multiplayer-completo.md).
 
 ## Restrições globais
 
-Aplicam-se as restrições do plano principal. Criança não recebe call-to-action de pagamento, dado financeiro ou instrução para contornar responsável. Controles essenciais não ficam apenas dentro do código editável do jogo. Exportar código não concede direito permanente a usar servidores. Não usar o fluxo staff/Marketing como autorização de crianças no desktop.
+Aplicam-se as restrições do plano principal. Criança não recebe call-to-action de pagamento, dado financeiro ou instrução para contornar responsável. Controles essenciais não ficam apenas dentro do código editável do jogo. Exportar código não concede direito permanente a usar servidores.
 
 ## MP-44 · Pro e integridade dos motores copiados
 
@@ -130,34 +132,22 @@ test('proxy Admin só permite operações explicitamente cadastradas', () => {
 - [ ] Relacionar autor, host, publicação/revisão, causa de fim e direito resolvido; restringir PII e acesso a payload privado. Denúncia guarda referência mínima/evidência permitida; acesso excepcional é auditado. Não oferecer edição livre do banco como ferramenta normal de operação.
 - [ ] Rodar nav, permissões, acessibilidade e teste de encerramento real pelo Admin; verificar paginação com alta cardinalidade. Registrar MP-48 e comitar.
 
-## MP-49 · SDK e exportação Python nativa completos
+## MP-49 · Pacote local do "Baixar fonte" do Python
 
-**Depende de:** MP-16, MP-20, MP-23, MP-39 a MP-43. **Produz:** pacote `sistemazero-multiplayer`, broker nativo e export desktop dos cinco motores com autenticação e previsão qualificadas.
+**Depende de:** MP-22, MP-39 a MP-43. Entra depois do online no navegador. **Produz:** pacote local nos downloads de fonte dos cinco motores Python, com servidor da sala na rede de casa, biblioteca `mp.*` e o mesmo kernel `.wasm` da plataforma.
 
-**Arquivos:** criar `packages/multiplayer-python/{pyproject.toml,src/sistemazero_multiplayer/}`, módulos `session.py`, `bridge.py`, `simulation.py`, `protocol.py`, `adapters/`, testes; criar `packages/multiplayer-desktop/src/{broker,stdio,device-auth,credential-store}.ts`; modificar `packages/studio/src/export/{pythonSource,pythonSourceMetadata,pgzeroDesktop,pygameDesktop,raylibDesktop}.ts`; criar `export/turtleDesktop.ts` e `scripts/test-native-multiplayer.ts`.
+**Arquivos:** criar `packages/multiplayer-python/` com `servidor_da_sala.py` (asyncio e biblioteca padrão), `sistemazero_multiplayer/` (`mp.*`, ponte com o kernel, protocolo local) e testes; modificar `packages/studio/src/export/{pythonSource,pythonSourceMetadata,pgzeroDesktop,pygameDesktop,raylibDesktop}.ts`; criar `export/turtleDesktop.ts` e `scripts/test-local-multiplayer.ts`.
 
-**Interface:** Python `connect(publication_id:str, revision:str)->Session`, `Session.send_action/read_shared/on_effect/close`, mesmos nomes pedagógicos do módulo browser; broker aceita mensagens length-prefixed `pair|connect|input|action|leave|close`, com envelope de versão, requestId, máximo 64 KiB e frames de estado limitados. Não aceita URL, shell command, código ou leitura de arquivo.
+**Interface:** os mesmos nomes pedagógicos `mp.*` do navegador. O servidor escuta só na rede local, mostra o endereço na tela e aceita até quatro pessoas; o quinto recebe recusa clara. Mensagens com versão, tamanho máximo e só ações do jogo: nada de URL, comando de shell, código ou leitura de arquivo. O kernel é o mesmo arquivo `.wasm` da revisão, com hash conferido, carregado pelo pacote pip `wasmtime` com memória e fuel limitados.
 
-- [ ] Criar teste nativo com autenticação/servidor reais e paridade:
-
-```python
-def test_native_reconnect_does_not_duplicate_score(native_fixture):
-    game = native_fixture.start(engine="python-pygame", mode="cooperative")
-    game.collect_once()
-    game.interrupt_network_and_reconnect()
-    assert game.confirmed_score() == 1
-    assert game.kernel_hash == native_fixture.server_kernel_hash
-```
-
-`native_fixture` é fixture pytest nova que sobe serviço/broker, injeta aprovação Auth de teste e lê estado do servidor; não substitui SDK por fake.
-- [ ] Rodar teste em matriz nativa com falha esperada; implementar broker usando o SDK oficial pinado e APIs públicas. Python chama broker por processo filho stdio privado, sem porta HTTP local. Rede em worker do broker e filas limitadas; chamadas gráficas acontecem apenas no main thread Python. Crash do broker informa perda de sessão e limpa processos/handles.
-- [ ] Implementar Wasmtime carregando exatamente o WASM da revisão, hash validado, imports proibidos, memória/fuel e buffers seguros. Não duplicar regras/physics em Python. Tokens vão para cofre do SO pelo broker, não fonte, zip, terminal ou linha de comando. Pareamento Kids exige responsável; revogação encerra serviço mesmo com executável aberto.
-- [ ] Criar export Turtle nativo e adaptar exports Pgzero/Pygame/Raylib com dependências gráficas, instruções e locks próprios. Qualificar CPython e wheels reais de cada combinação; não presumir que disponibilidade de wheel Wasmtime prove disponibilidade da biblioteca gráfica. Alvos completos: Windows x64, macOS x64/arm64, Linux x64/arm64; construir e testar nativamente cada alvo, com display virtual somente onde fiel ao backend. Falta de uma wheel exige build e distribuição qualificados, não retirada silenciosa do alvo.
-- [ ] Executar `bun run --cwd packages/multiplayer-python test:native-matrix` **novo**, com 5 motores × 3 modos × 5 alvos, incluindo perda de processo, expiração e SDK/kernel incompatíveis. Verificar export individual sem Multiplayer e exclusão de segredos no zip. Registrar MP-49 e comitar; distribuição assinada é MP-53.
+- [ ] Criar teste com o servidor local real e quatro clientes, incluindo reconexão sem placar duplicado e kernel com hash diferente recusado. Nenhum endereço do servidor da plataforma aparece no pacote.
+- [ ] Implementar o servidor em Python puro, legível para quem baixou, com a sala rodando o kernel e a mesma ordem de comandos do servidor da plataforma. Não reimplementar regras ou física em Python.
+- [ ] Adaptar os downloads de fonte dos cinco motores, com dependências (`wasmtime` e a biblioteca gráfica de cada motor) e instruções em português. Qualificar CPython com as wheels reais em Windows, macOS e Linux; falta de wheel exige caminho qualificado, não retirada silenciosa do alvo.
+- [ ] Rodar `scripts/test-local-multiplayer.ts` nos cinco motores e três modos. Verificar o download individual sem Multiplayer e a ausência de segredos no zip. Registrar MP-49 e comitar.
 
 ## MP-50 · Exportação web JavaScript, Python e Pro
 
-**Depende de:** MP-21, MP-22, MP-27, MP-31, MP-44, MP-49. **Produz:** export preservado com launcher/host autorizado e dependência online explícita, cobrindo dez motores no browser e cinco JS no Pro.
+**Depende de:** MP-21, MP-22, MP-27, MP-31, MP-44. **Produz:** export preservado com launcher/host autorizado e dependência online explícita, cobrindo dez motores no browser e cinco JS no Pro.
 
 **Arquivos:** modificar `packages/studio/src/export/{exportProject,fileMap,productionHtml,pythonWeb,pythonWebTemplates}.ts`, incluindo `buildProFileMap` no `fileMap.ts`; criar `export/multiplayerWeb.ts`, `multiplayerWeb.test.ts`, `packages/multiplayer-client/src/export-launcher.ts`.
 
@@ -174,7 +164,7 @@ test('export guardado não fornece execução online sem autorização atual', a
 })
 ```
 
-- [ ] Rodar teste; gerar launcher que autentica em contexto confiável da plataforma e estabelece canal restrito, com validação de origem/nonce e sem enviar segredo ao projeto. Fonte baixada pode rodar offline conforme suas dependências, mas não força acesso ao serviço. Browser não recebe refresh token de desktop nem permissão CORS wildcard.
+- [ ] Rodar teste; gerar launcher que autentica em contexto confiável da plataforma e estabelece canal restrito, com validação de origem/nonce e sem enviar segredo ao projeto. Fonte baixada pode rodar offline conforme suas dependências, mas não força acesso ao serviço. Browser não recebe permissão CORS wildcard.
 - [ ] Implementar aviso de dependência online, fallback explícito de teste local, bootstrap de SDK/kernel pinados e retomada por pareamento seguro. Não liberar rede no sandbox para fazer export funcionar. Cópia do export não vira nova publicação nem muda cota do autor.
 - [ ] Rodar harness web-export para dez motores e Pro para cinco JS, nos três modos; testar arquivo local, origem externa HTTPS, pop-up bloqueado e revogação. Regressão de exportação individual obrigatória. Registrar MP-50 e comitar.
 
@@ -228,24 +218,14 @@ Avaliação usa critérios estruturados e exemplos revisados, sem testar frase l
 - [ ] Definir progressão por categorias e exemplos curtos, mantendo acesso aos blocos usados em documentos antigos. Incluir ajuda de ação competitiva e Python/native, não só primeiro exemplo cooperativo. Registrar no catálogo a distinção simulação local/online e dados privados.
 - [ ] Rodar contratos de conhecimento, evals com prompts hostis e revisão pedagógica de amostra por motor. Regenerar server-examples e conferir hashes. Registrar MP-52 e comitar.
 
-## MP-53 · Distribuição, assinatura e compatibilidade dos SDKs
+## MP-53 · Distribuição e compatibilidade do SDK do navegador e do pacote local
 
-**Depende de:** MP-01, MP-16, MP-49, MP-50. **Produz:** artefatos verificáveis para browser e cinco alvos desktop, manifesto assinado e política de compatibilidade.
+**Depende de:** MP-01, MP-49, MP-50. **Produz:** artefatos verificáveis por hash para o navegador e para o pacote local do "Baixar fonte", com política de compatibilidade. Não há binário instalado nem assinatura de código (revisão de 07/12/2026).
 
-**Arquivos:** criar `packages/multiplayer-desktop/scripts/{build,sign,verify,package}.ts`, `packages/multiplayer-python/scripts/build.py`, `scripts/multiplayer/release-artifacts.ts`, `docs/operacao/multiplayer/sdk-desktop.md`; configurar jobs de runners nativos no CI.
+**Arquivos:** criar `packages/multiplayer-python/scripts/build.py`, `scripts/multiplayer/release-artifacts.ts`, `docs/operacao/multiplayer/pacote-local.md`.
 
-**Interface:** `SdkReleaseManifest={version,protocolVersion,kernelHashes,artifacts:{target,url,sha256,signature,minimumOS}[]}`. `minimumOS` vem de execução certificada do MP-49; não escrever uma versão mínima que o runner nunca testou. Sem canal unsigned para release pública.
+**Interface:** `SdkReleaseManifest={version,protocolVersion,kernelHashes,artifacts:{target,url,sha256}[]}`. As versões mínimas de Python e de sistema vêm de execução certificada da MP-49; não escrever uma versão que o CI nunca testou.
 
-- [ ] Criar teste de artefato adulterado:
-
-```ts
-test('launcher recusa binário ou kernel com assinatura/hash inválido', async () => {
-  const f = await signedArtifactFixture()
-  await f.flipOneByte()
-  expect(await f.verifyAndLaunch()).toEqual({ launched: false, code: 'ARTIFACT_INTEGRITY_FAILED' })
-})
-```
-
-- [ ] Rodar teste; construir broker do mesmo lock do SDK, pacote Python e WASM por plataforma. Assinar Windows com Authenticode, macOS com Developer ID/notarização e manifestos Linux/browser com assinatura verificável. Material de assinatura pertence a secret store do CI, nunca ao repositório ou export do aluno.
-- [ ] Configurar identificação da entidade desenvolvedora e credenciais reais de assinatura na execução; pipeline falha se faltarem, em vez de distribuir binário não verificado. Publicar SBOM, licenças, proveniência, checksums e instrução de remoção. Atualização solicita confirmação apropriada do SO/responsável e preserva projeto; não roda shell recebido do servidor.
-- [ ] Testar release N/N-1 contra protocolo e kernels retidos, revogação de versão insegura e rollback de launcher. Exigir instalação limpa nos cinco alvos e sem segredo nos logs/artefatos. Registrar MP-53 e comitar.
+- [ ] Criar teste de artefato adulterado: o pacote local e o navegador recusam kernel com hash diferente do manifesto, com mensagem clara.
+- [ ] Gerar o pacote local e o SDK do navegador do mesmo lock, com checksums, licenças e lista de dependências. Nenhum segredo no repositório, no artefato ou no download do aluno.
+- [ ] Testar versão N/N-1 contra protocolo e kernels retidos e um download antigo aberto depois de uma atualização. Registrar MP-53 e comitar.

@@ -96,6 +96,7 @@ import {
   trackCanonicalNumberedReservation,
 } from './canonical-numbered-objects'
 import { aliveCommittedCreations, readCreationDraftStateRows } from './creation-draft-state-store'
+import { withLegacyCreationWrite } from './creation-source-control'
 import {
   type CreationSqlStoreSelection,
   canonicalCreationSqlStore,
@@ -135,6 +136,7 @@ import {
   trackLessonCreationTicket,
 } from './lesson-creation-objects'
 import {
+  assertCanonicalCreationWrite,
   assertCurrentOwnedLessonCurriculum,
   assertLessonCreationSource,
   assertLessonCreationSqlContext,
@@ -725,35 +727,62 @@ class CreationSqlStore implements CreationsRepository {
       ),
     )
   }
+  /**
+   * Virada, lote V1: o store antigo (o escopo legado e o rascunho da aula do adulto no V1) passa
+   * pelo embrulho único dos gravadores V1: a recusa dos gatilhos (fonte pausada ou virada, perfil
+   * removido) vira erro tipado depois do rollback. O store canônico não toca as tabelas V1.
+   */
+  private guarded<T>(run: () => Promise<T>): Promise<T> {
+    return this.selection.kind === 'legacy' ? withLegacyCreationWrite(this.db, run) : run()
+  }
   private inspect<T>(
     work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
   ): Promise<T> {
     const scope = this.scope
-    if (scope.kind === 'legacy') return this.db.transaction((tx) => work(tx, async () => {}))
+    if (scope.kind === 'legacy')
+      return this.guarded(() => this.db.transaction((tx) => work(tx, async () => {})))
+    return this.inspectSubject(scope, work)
+  }
+  /**
+   * Revisão do lote V1: o embrulho dos gravadores V1 fica DENTRO de `withPrivateLearningStorage`,
+   * que troca qualquer erro que não seja de domínio (o PZ003 do 0219 incluso) por
+   * `LEARNING_STORAGE_UNAVAILABLE`. Do lado de fora, o rascunho da aula do adulto no V1 nunca
+   * recebia o 503 da pausa nem o 409 de reabrir. Os erros tipados são de domínio e atravessam.
+   */
+  private inspectSubject<T>(
+    scope: Extract<CreationStoreScope, { kind: 'subject' }>,
+    work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
+  ): Promise<T> {
     return withPrivateLearningStorage(() =>
-      withLearningStorageRead(
-        this.db,
-        scope.context,
-        scope.clock,
-        async (tx, identity, originalBudget) => {
-          const budget = this.currentBudget(originalBudget)
-          if (
-            scope.canonical &&
-            (this.lessonOrigin() ||
-              (scope.qualified.identity.kind === 'learner_profile' &&
-                scope.qualified.identity.creatorAccountSnapshotId === null))
-          )
-            await assertLessonCreationSource(tx, budget, false, scope.qualified)
-          if (scope.qualified)
-            await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
-          await budget()
-          await this.provenance(tx, identity)
-          const result = await work(tx, budget)
-          if (scope.qualified) scope.qualified.assertCurrent()
-          await this.finishCurrentOwned(tx, budget)
-          return result
-        },
-      ),
+      this.guarded(() => this.inspectSubjectOnce(scope, work)),
+    )
+  }
+  private inspectSubjectOnce<T>(
+    scope: Extract<CreationStoreScope, { kind: 'subject' }>,
+    work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
+  ): Promise<T> {
+    return withLearningStorageRead(
+      this.db,
+      scope.context,
+      scope.clock,
+      async (tx, identity, originalBudget) => {
+        const budget = this.currentBudget(originalBudget)
+        if (
+          scope.canonical &&
+          (this.lessonOrigin() ||
+            (scope.qualified.identity.kind === 'learner_profile' &&
+              scope.qualified.identity.creatorAccountSnapshotId === null))
+        )
+          await assertLessonCreationSource(tx, budget, false, scope.qualified)
+        if (scope.qualified)
+          await qualifyCreationSubjectGeneration(tx, scope.qualified, false, budget)
+        await budget()
+        await this.provenance(tx, identity)
+        const result = await work(tx, budget)
+        if (scope.qualified) scope.qualified.assertCurrent()
+        await this.finishCurrentOwned(tx, budget)
+        return result
+      },
     )
   }
   private write<T>(
@@ -766,38 +795,56 @@ class CreationSqlStore implements CreationsRepository {
     ) => Promise<void>,
   ): Promise<T> {
     const scope = this.scope
-    if (scope.kind === 'legacy') return this.db.transaction((tx) => work(tx, async () => {}))
+    if (scope.kind === 'legacy')
+      return this.guarded(() => this.db.transaction((tx) => work(tx, async () => {})))
     if (!scope.canonical && scope.qualified && !scope.ownedLesson) throw new LearningConflictError()
+    // Revisão do lote V1: o embrulho fica DENTRO do privado (ver `inspectSubject`).
     return withPrivateLearningStorage(() =>
-      withLearningStorageWrite(
-        this.db,
-        scope.context,
-        scope.clock,
-        async (tx, identity, _at, originalBudget) => {
-          const budget = this.currentBudget(originalBudget)
-          if (scope.qualified)
-            await qualifyCreationSubjectGeneration(tx, scope.qualified, true, budget)
-          if (!scope.canonical && scope.ownedLesson)
-            await assertCurrentOwnedLessonCurriculum(tx, scope.ownedLesson, budget)
-          const lesson = this.lessonOrigin()
-          if (lesson) await assertLessonCreationSqlContext(tx, lesson, budget)
-          else if (
-            scope.canonical &&
-            scope.qualified.identity.kind === 'learner_profile' &&
-            scope.qualified.identity.creatorAccountSnapshotId === null
-          )
-            await assertLessonCreationSource(tx, budget, true, scope.qualified)
-          await budget()
-          await this.provenance(tx, identity)
-          const result = await work(tx, budget)
-          await after?.(tx, identity, result, budget)
-          await budget()
-          await this.provenance(tx, identity)
-          if (scope.qualified) scope.qualified.assertCurrent()
-          await this.finishCurrentOwned(tx, budget)
-          return result
-        },
-      ),
+      this.guarded(() => this.writeSubject(scope, work, after)),
+    )
+  }
+  private writeSubject<T>(
+    scope: Extract<CreationStoreScope, { kind: 'subject' }>,
+    work: (tx: CreationTransaction, budget: LearningStorageSqlBudget) => Promise<T>,
+    after?: (
+      tx: CreationTransaction,
+      identity: LearningStorageIdentity,
+      result: T,
+      budget: LearningStorageSqlBudget,
+    ) => Promise<void>,
+  ): Promise<T> {
+    return withLearningStorageWrite(
+      this.db,
+      scope.context,
+      scope.clock,
+      async (tx, identity, _at, originalBudget) => {
+        const budget = this.currentBudget(originalBudget)
+        if (scope.qualified)
+          await qualifyCreationSubjectGeneration(tx, scope.qualified, true, budget)
+        if (!scope.canonical && scope.ownedLesson)
+          await assertCurrentOwnedLessonCurriculum(tx, scope.ownedLesson, budget)
+        const lesson = this.lessonOrigin()
+        if (lesson) await assertLessonCreationSqlContext(tx, lesson, budget)
+        else if (
+          scope.canonical &&
+          scope.qualified.identity.kind === 'learner_profile' &&
+          scope.qualified.identity.creatorAccountSnapshotId === null
+        )
+          await assertLessonCreationSource(tx, budget, true, scope.qualified)
+        // Virada, lote V1 (Bloqueio A): a família e o adulto não gravam no canônico com a fonte
+        // global em `frozen` (o institucional fica na regra acima; `legacy` volta com a V5).
+        else if (scope.canonical)
+          await assertCanonicalCreationWrite(tx, () => budget(), scope.qualified)
+        await budget()
+        await this.provenance(tx, identity)
+        const result = await work(tx, budget)
+        await after?.(tx, identity, result, budget)
+        await budget()
+        await this.provenance(tx, identity)
+        if (scope.qualified) scope.qualified.assertCurrent()
+        await this.finishCurrentOwned(tx, budget)
+        return result
+      },
     )
   }
   /** Flush deferred work BEFORE the final original-window check, while rollback is possible. */

@@ -24,8 +24,8 @@ import { galleryCopyAttemptPrefix } from '../../src/infrastructure/persistence/d
 /**
  * Virada, peça 1: o apagamento das criações de UM sujeito. Aqui, sem banco: os prefixos saem das
  * funções de chave existentes, o caso do UUID igual estreita a varredura, e a ordem dos comandos
- * (travas, registro antes dos DELETEs, antigo pendente fora do `legacy`). O banco real fica nos
- * testes de `tests/db/`.
+ * (travas, registro antes dos DELETEs, o antigo apagado em qualquer modo da fonte desde o lote V2).
+ * O banco real fica nos testes de `tests/db/`.
  */
 const P = '11111111-1111-4111-8111-111111111111'
 const A = '22222222-2222-4222-8222-222222222222'
@@ -454,7 +454,7 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
     // O orçamento de quem chama roda antes de cada comando.
     expect(budget).toBe(log.length)
     expect(receipt).toMatchObject({
-      policy: 'members-creation-subject-erasure-v1',
+      policy: 'members-creation-subject-erasure-v2',
       subject: { kind: 'learner_profile', profileId: P },
       sourceMode: 'legacy',
       deleted: {
@@ -483,29 +483,48 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
     ).toBe(true)
   })
 
-  test('fonte pausada: o canônico sai, o antigo é só contado e volta pendente', async () => {
+  test.each([
+    'frozen',
+    'canonical',
+  ] as const)('fonte %s (lote V2): o canônico e o antigo saem, sem pendência', async (mode) => {
     const { tx, log } = fakeDatabase({
       anchor: { creator: A, generation: BIRTH },
       profile: { creator: A, fenced: true },
-      mode: 'frozen',
+      mode,
       rows: { learning_creations: 1, creations: 4, creation_inventory_floors: 1 },
     })
     const receipt = await eraseCanonicalSubjectCreationsOn(tx, learner, async () => {}, { now })
     const deleted = deletedTables(log)
-    expect(deleted).toContain('learning_creations')
-    for (const legacy of ['creations', 'creation_inventory_floors', 'studio_sealed_heads'])
-      expect(deleted).not.toContain(legacy)
-    expect(receipt.sourceMode).toBe('frozen')
-    expect(receipt.pending).toEqual([
-      {
-        part: 'legacy_rows',
-        reason: 'creation_source_paused',
-        sourceMode: 'frozen',
-        counts: { creations: 4, creation_inventory_floors: 1 },
-      },
+    for (const table of [
+      'learning_creations',
+      'creations',
+      'creation_inventory_floors',
+      'studio_sealed_heads',
+      'creation_subject_bindings',
     ])
-    expect(receipt.deleted.learning_creations).toBe(1)
-    expect(receipt.deleted.creations).toBeUndefined()
+      expect(deleted).toContain(table)
+    // A intenção do V1 é a linha do apagamento desta transação, gravada antes do primeiro DELETE.
+    const register = log.findIndex((entry) =>
+      entry.sql.startsWith('insert into "members"."creation_subject_erasures"'),
+    )
+    const legacyDelete = log.findIndex((entry) =>
+      entry.sql.startsWith('with changed as(delete from "members"."pinta_causal_objects"'),
+    )
+    expect(register).toBeGreaterThan(-1)
+    expect(register).toBeLessThan(legacyDelete)
+    // Nenhuma contagem no lugar do DELETE.
+    expect(
+      log.some((entry) =>
+        entry.sql.startsWith('select count(*)::int as count from "members"."creations"'),
+      ),
+    ).toBe(false)
+    expect(receipt.sourceMode).toBe(mode)
+    expect(receipt.pending).toEqual([])
+    expect(receipt.deleted).toMatchObject({
+      learning_creations: 1,
+      creations: 4,
+      creation_inventory_floors: 1,
+    })
   })
 
   test('perfil com o UUID da conta: varredura estreita e cópias exatas; cópia sem pasta fica', async () => {
@@ -634,7 +653,7 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
     )
   })
 
-  test('fonte pausada e depois de volta ao legado: a repetição termina o V1 sem mudar a versão', async () => {
+  test('repetir com a fonte pausada e de volta ao legado: a mesma linha, a mesma versão, a transação nova', async () => {
     const store = erasureStore()
     const frozen = fakeDatabase(
       { profile: { creator: A, fenced: true }, mode: 'frozen', rows: { creations: 3 } },
@@ -643,33 +662,22 @@ describe('eraseCanonicalSubjectCreationsOn (sem banco)', () => {
     const first = await eraseCanonicalSubjectCreationsOn(frozen.tx, learner, async () => {}, {
       now,
     })
-    expect(first.pending).toEqual([
-      {
-        part: 'legacy_rows',
-        reason: 'creation_source_paused',
-        sourceMode: 'frozen',
-        counts: { creations: 3 },
-      },
-    ])
-    // A Família devolve 503 sem o próprio recibo; o Auth tenta de novo com a fonte em `legacy`.
+    expect(first.pending).toEqual([])
+    expect(first.deleted.creations).toBe(3)
     store.nextTransaction()
     const legacyAgain = fakeDatabase(
-      { profile: { creator: A, fenced: true }, mode: 'legacy', rows: { creations: 3 } },
+      { profile: { creator: A, fenced: true }, mode: 'legacy', rows: { creations: 0 } },
       store,
     )
     const retry = await eraseCanonicalSubjectCreationsOn(legacyAgain.tx, learner, async () => {}, {
       now: new Date(now.getTime() + 60_000),
     })
     expect(retry.pending).toEqual([])
-    expect(retry.deleted.creations).toBe(3)
+    expect(retry.deleted.creations).toBe(0)
     expect(retry.scheduled).toEqual({ ...first.scheduled })
     expect(store.rows).toHaveLength(1)
+    // A autorização é sempre da transação atual.
     expect(store.rows[0]?.transaction_id).toBe('1001')
-    expect(
-      legacyAgain.log.some((entry) =>
-        entry.sql.startsWith('with changed as(delete from "members"."creations"'),
-      ),
-    ).toBe(true)
   })
 })
 

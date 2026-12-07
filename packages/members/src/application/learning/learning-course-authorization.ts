@@ -23,7 +23,6 @@ import { captureLearningStorageWindow } from '../../domain/learning/learning-sto
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { LearningLiveLessonReader } from '../../domain/ports/learning-live-lesson-reader.port'
-import type { OwnParentSessionAuthority } from '../../domain/ports/own-parent-session-authority.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
 import type { StaffLearningPreviewAuthority } from '../../domain/ports/staff-learning-preview-authority.port'
 import type { CheckAccessService } from '../access/check-access.service'
@@ -35,7 +34,7 @@ import { LearningOwnIdentityService } from './learning-own-identity.service'
 import type { LearningStorageProvider } from './learning-storage-provider'
 
 export interface LearningCourseRequest {
-  actor: LearningExecutionActor & { parentSessionId?: string; sessionExpiresAt?: string }
+  actor: LearningExecutionActor & { sessionExpiresAt?: string }
   storage: LearningStorageProvider
 }
 interface AuthorizedCourseBase {
@@ -70,7 +69,6 @@ export class LearningCourseAuthorization {
       live: LearningLiveLessonReader
       preview: StaffLearningPreviewAuthority
       regular: OwnRegularSessionAuthority
-      parent: OwnParentSessionAuthority
       clock: () => Date
     },
   ) {}
@@ -114,7 +112,7 @@ export class LearningCourseAuthorization {
     // Study tokens deliberately retain the team's role. Only a regular SID requests
     // content preview; a Study must keep its profile and prove current access below.
     if (actor.privileged && actor.regularSessionId !== undefined) {
-      if (actor.userId !== actor.accountId || actor.parentSessionId) throw new AccessDeniedError()
+      if (actor.userId !== actor.accountId) throw new AccessDeniedError()
       const sessionId = IdentityUuidSchema.parse(actor.regularSessionId),
         proof = await this.deps.preview.read({
           purpose: 'learning_preview',
@@ -164,7 +162,6 @@ export class LearningCourseAuthorization {
     // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe).
     if (actor.session && !courseServesSession(course, actor.session)) throw new AccessDeniedError()
     const own = await new LearningOwnIdentityService({
-        parent: this.deps.parent,
         regular: this.deps.regular,
         clock: this.deps.clock,
       }).resolve(request),
@@ -186,7 +183,6 @@ export class LearningCourseAuthorization {
         throw new AccessDeniedError()
       if (own.role && isTeamRole(own.role))
         throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
-      if (actor.parentSessionId && !isParentsCourse(course)) throw new AccessDeniedError()
       // O canônico da Jornada (Kids com criança) também é do adulto (J4c).
       if (
         course.audience === 'kids' &&
@@ -230,7 +226,6 @@ export class LearningCourseAuthorization {
       accessReason = legacy.accessReason
     } else {
       if (
-        actor.parentSessionId ||
         actor.userId !== context.scope.identity.profileId ||
         actor.accountId !== context.scope.actor.userId ||
         course.audience !== 'kids' ||

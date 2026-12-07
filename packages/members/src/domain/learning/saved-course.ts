@@ -7,8 +7,6 @@ export const SAVED_COURSES_SCAN_LIMIT = 1000
 
 export interface SavedCourseViewer {
   kind: LearningStorageIdentity['kind']
-  /** Sessão de responsável do Kids: só os cursos para pais, como na classificação. */
-  parentSession: boolean
 }
 
 /**
@@ -24,8 +22,6 @@ export function isSavedCourseVisible(
   if (!isCourseAccessible(course.status) || course.modality !== 'recorded') return false
   const childCourse = course.audience === 'kids' && course.learner === 'child'
   if (viewer.kind === 'learner_profile') return childCourse
-  // O responsável na área dos pais guarda só curso para pais; o adulto guarda os dele e os da
-  // Jornada compartilhada (J7).
-  if (viewer.parentSession) return course.learner === 'parents'
+  // O adulto guarda os dele e os da Jornada compartilhada (J7).
   return courseInLearningSpace(course, 'adult_account')
 }

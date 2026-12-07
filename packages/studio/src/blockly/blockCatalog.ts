@@ -1,5 +1,6 @@
 import type { BlockCatalogArea } from '../core/behaviorAreas'
 import type { ExtensionToolboxCategory } from '../extensions/toolboxTypes'
+import { cenaVivaBlocks, cenaVivaToolboxCategory } from '../official-extensions/cena-viva/blocks'
 import { gameTwoDBlocks, gameTwoDToolboxCategory } from '../official-extensions/game-2d/blocks'
 import {
   gameKitBlocks,
@@ -30,7 +31,7 @@ import { HTML_BLOCKS } from './blocks/html'
 import { SOM_BLOCKS } from './blocks/som'
 import { SVG_BLOCKS } from './blocks/svg'
 import type { BlockDefinition, BlockPlacement } from './blocks/types'
-import { isExtensionAreaFrame } from './extensionAreas'
+import { isExtensionSingleAreaFrame } from './extensionAreas'
 import { palettePathOf } from './paletteMap'
 import { PROGRAMMING_CATALOG_GROUPS } from './programmingContract'
 import { PROJECT_AREA_BY_FRAME } from './projectAreas'
@@ -54,6 +55,7 @@ interface BlockLike {
   type: string
   message0?: string
   hidden?: boolean
+  tooltip?: string
 }
 
 export interface ServerBlockCatalogEntry extends BlockCatalogEntry {
@@ -73,6 +75,11 @@ export interface ServerBlockCatalogEntry extends BlockCatalogEntry {
   contract: ReturnType<typeof inferBlockContract>
   connections: {
     previous?: string[] | null
+    /**
+     * O encaixe de baixo. Só os chapéus de extensão o usam na conferência de autoria: os
+     * comandos de um "Quando" da Cena Viva encaixam embaixo dele, não dentro.
+     */
+    next?: string[] | null
     output?: string[] | null
     children: { name: string; kind: 'statement' | 'value'; checks: string[] | null }[]
   }
@@ -167,7 +174,10 @@ const LABEL_OVERRIDES: Record<string, string> = {
   sz_js_image_onload: 'Quando a imagem terminar de carregar',
 }
 
-/** Texto do bloco sem os placeholders `%N` — vira o rótulo do picker. */
+/**
+ * Texto do bloco sem os placeholders `%N` — vira o rótulo do picker. Um bloco feito só de figura
+ * (a Cena Viva, para quem ainda não lê) não tem texto: o rótulo é a dica dele.
+ */
 function labelOf(b: BlockLike): string {
   const override = LABEL_OVERRIDES[b.type]
   if (override) return override
@@ -178,7 +188,22 @@ function labelOf(b: BlockLike): string {
     .replace(/%\d+/g, ' ') // placeholders de argumento (%1, %2…)
     .replace(/\s+/g, ' ')
     .trim()
-  return clean || b.type
+  return clean || (typeof b.tooltip === 'string' && b.tooltip.trim()) || b.type
+}
+
+/**
+ * As opções de uma lista, como `[rótulo, valor]`. Uma opção com figura (`{ src, alt }`, o menu
+ * com imagem do Blockly) usa o texto alternativo como rótulo: é o que o professor e o Zappy leem.
+ */
+function dropdownOptions(raw: unknown): [string, string][] | undefined {
+  if (!Array.isArray(raw)) return undefined
+  return raw.flatMap((item): [string, string][] => {
+    if (!Array.isArray(item) || item.length !== 2 || typeof item[1] !== 'string') return []
+    const [label, value] = item as [unknown, string]
+    if (typeof label === 'string') return [[label, value]]
+    const alt = (label as { alt?: unknown } | null)?.alt
+    return typeof alt === 'string' && alt ? [[alt, value]] : []
+  })
 }
 
 // Cada array de blocos sob o RÓTULO de categoria que o aluno vê (DOM = Página e Eventos;
@@ -209,7 +234,9 @@ const GROUPS: readonly (readonly [string, readonly BlockLike[]])[] = [
   ['Multiplayer', multiplayerBlocks],
   // As molduras de área do jogo entram sozinhas na paleta quando ela oferece os blocos da
   // extensão (`offeredExtensionAreaFrames`): o picker lista só os blocos.
-  ['Jogo de Treino', trainingGameBlocks.filter((b) => !isExtensionAreaFrame(b.type))],
+  ['Jogo de Treino', trainingGameBlocks.filter((b) => !isExtensionSingleAreaFrame(b.type))],
+  // Os chapéus "Quando…" são escolhidos como blocos (moram na gaveta Quando).
+  ['Cena Viva', cenaVivaBlocks],
 ]
 
 /**
@@ -235,6 +262,7 @@ function extensionFor(type: string): string | null {
   if (type.startsWith('sz_w3d_')) return 'world-3d'
   if (type.startsWith('multiplayer_')) return 'multiplayer'
   if (type.startsWith('sz_jt_')) return 'jogo-de-treino'
+  if (type.startsWith('sz_cv_') || type.startsWith('sz_frame_cv_')) return 'cena-viva'
   return null
 }
 
@@ -257,6 +285,7 @@ for (const category of [
   world3DToolboxCategory,
   multiplayerToolboxCategory,
   trainingGameToolboxCategory,
+  cenaVivaToolboxCategory,
 ]) {
   collectToolboxSubcategories(category, TOOLBOX_SUBCATEGORY_BY_TYPE)
 }
@@ -277,6 +306,27 @@ function areaFor(definition: BlockDefinition): ServerBlockCatalogEntry['area'] {
   if (contract.placement?.role === 'event') return 'events'
   if (contract.placement?.role === 'loop') return 'loops'
   return 'start'
+}
+
+/** Os nomes que o professor e o Zappy leem para os campos dos blocos da Cena Viva. */
+const CENA_FIELD_LABELS: Readonly<Record<string, string>> = {
+  QUEM: 'Quem faz',
+  EM: 'Com quem encosta',
+  ATE: 'Até quem',
+  N: 'Estrelas',
+  SETA: 'Direção',
+  CASAS: 'Casas',
+  CARA: 'Cara',
+  MODO: 'Aparecer ou sumir',
+  TAM: 'Crescer ou diminuir',
+  QUADRO: 'Desenho',
+  LUZ: 'Luz',
+  GRAV: 'Gravação',
+  SOM: 'Som',
+  NOTA: 'Nota',
+  VEZES: 'Vezes',
+  T: 'Espera',
+  CENA: 'Cena',
 }
 
 /**
@@ -305,6 +355,8 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
               block.previousStatement === undefined
                 ? undefined
                 : connectionChecks(block.previousStatement),
+            next:
+              block.nextStatement === undefined ? undefined : connectionChecks(block.nextStatement),
             output: block.output === undefined ? undefined : connectionChecks(block.output),
             children: args.flatMap((arg) => {
               if (
@@ -354,6 +406,7 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
                 'field_asset_picker',
                 'field_model_clip_picker',
                 'field_scene_region_picker',
+                'field_actor_picker',
               ].includes(String(data.type))
             )
               return []
@@ -375,16 +428,10 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
               AMOUNT: 'Quantidade',
               VX: 'Velocidade horizontal',
               VY: 'Velocidade vertical',
+              // Os campos dos blocos com figura da Cena Viva (só neles: os nomes são curtos).
+              ...(extensionFor(block.type) === 'cena-viva' ? CENA_FIELD_LABELS : {}),
             }
-            const options = Array.isArray(data.options)
-              ? data.options.filter(
-                  (item): item is [string, string] =>
-                    Array.isArray(item) &&
-                    item.length === 2 &&
-                    typeof item[0] === 'string' &&
-                    typeof item[1] === 'string',
-                )
-              : undefined
+            const options = dropdownOptions(data.options)
             return [
               {
                 name: arg.name,

@@ -195,3 +195,26 @@ describe('gatewayFetchDual', () => {
     }
   })
 })
+
+describe('gatewayFetchHmac: retry-after', () => {
+  test('virada, lote V1: o retry-after do 503 da fonte pausada chega ao BFF, como nas outras chamadas', async () => {
+    const migrating = {
+      error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Estamos organizando as criações.' },
+    }
+    globalThis.fetch = Object.assign(
+      async () => Response.json(migrating, { status: 503, headers: { 'retry-after': '30' } }),
+      { preconnect: realFetch.preconnect },
+    )
+    try {
+      const gateway = createGatewayModule({} as never)
+      expect(
+        await gateway.gatewayFetchHmac('/members/internal/creations/studio/seal/reserve', {
+          method: 'POST',
+          body: {},
+        }),
+      ).toEqual({ status: 503, body: migrating, retryAfter: '30' })
+    } finally {
+      globalThis.fetch = realFetch
+    }
+  })
+})

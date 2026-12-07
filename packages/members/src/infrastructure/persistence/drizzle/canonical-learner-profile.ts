@@ -100,6 +100,18 @@ export async function lockCanonicalLearnerProfile(
   }
 }
 
+/**
+ * Virada, lote V3: a ancoragem das criações tranca e confere a linha canônica quando ela existe
+ * (mesmas travas e conferências), mas nunca a cria: a linha muda a purga legada da conta.
+ */
+export async function lockCanonicalLearnerProfileIfPresent(
+  tx: Transaction,
+  input: { profileId: string; creatorAccountSnapshotId: string },
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  return lockCanonicalLearnerState(tx, input, beforeSql)
+}
+
 /** Historical copy cannot create or resurrect a child; current Auth facts are still required. */
 export async function lockExistingCanonicalLearnerProfile(
   tx: Transaction,

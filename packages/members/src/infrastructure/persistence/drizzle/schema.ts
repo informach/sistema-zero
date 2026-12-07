@@ -6,10 +6,14 @@ import {
 import {
   creationSubjectErasures,
   learnerProfileErasureFences,
+  legacyCreationErasureIntents,
 } from './creation-subject-erasure.schema'
 import { creationToolEnum } from './creation-tool.schema'
 import { editorialItems } from './editorial.schema'
-import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
+import {
+  learnerRemovalPeerProgress,
+  learnerRemovalPeerReceipts,
+} from './learner-removal-peer.schema'
 import { liveHomeCopyRetirements } from './live-home-copy-retirement.schema'
 
 export { activityAttemptObjects } from './activity-attempt-objects.schema'
@@ -20,9 +24,13 @@ export {
 export {
   creationSubjectErasures,
   learnerProfileErasureFences,
+  legacyCreationErasureIntents,
 } from './creation-subject-erasure.schema'
 export { creationToolEnum } from './creation-tool.schema'
-export { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
+export {
+  learnerRemovalPeerProgress,
+  learnerRemovalPeerReceipts,
+} from './learner-removal-peer.schema'
 export { liveHomeCopyRetirements } from './live-home-copy-retirement.schema'
 
 import {
@@ -7348,6 +7356,8 @@ export const schema = {
   activityAttemptObjects,
   creationSubjectErasures,
   learnerProfileErasureFences,
+  legacyCreationErasureIntents,
+  learnerRemovalPeerProgress,
   learnerRemovalPeerReceipts,
   liveHomeCopyRetirements,
   activityDemoPrivateObjects,

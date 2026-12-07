@@ -647,3 +647,93 @@ describe('ponte do Jogo 3D Avançado · revisão independente', () => {
     expect(root.position.toArray()).toEqual([2, 1, 0])
   })
 })
+
+describe('ponte do Jogo 3D Avançado · anfitrião da partida (Etapa 3.3)', () => {
+  test('parar e retomar pela partida: só a entrada, sem pausar o jogo; recomeçar pelo runtime', async () => {
+    const { window, bridge, events, inputs } = await setup()
+    window.api.setState('jogando')
+    await settle()
+    events.length = 0
+    window.key('KeyA', 'keydown')
+    bridge.stop()
+    bridge.stop()
+    expect(events).toEqual(['stop'])
+    expect(window.api.isPaused()).toBe(false)
+    window.key('KeyW', 'keydown')
+    expect(inputs.at(-1)?.values).toEqual([0, 0, 0])
+    const stoppedAt = inputs.length
+    bridge.resume()
+    window.key('KeyW', 'keyup')
+    window.key('KeyW', 'keydown')
+    expect(inputs.length).toBeGreaterThan(stoppedAt)
+    // Com o jogo pausado pelo anfitrião do runtime, retomar a partida não solta a entrada.
+    window.api.pause()
+    await settle()
+    bridge.resume()
+    const pausedAt = inputs.length
+    window.key('KeyD', 'keydown')
+    expect(inputs).toHaveLength(pausedAt)
+    window.api.resume()
+    await settle()
+    // E o contrário: a retomada do runtime não desfaz uma parada que veio da partida.
+    bridge.stop()
+    window.api.pause()
+    window.api.resume()
+    await settle()
+    const count = inputs.length
+    window.key('KeyD', 'keyup')
+    window.key('KeyS', 'keydown')
+    expect(inputs).toHaveLength(count)
+    bridge.resume()
+    window.key('KeyS', 'keyup')
+    window.key('KeyS', 'keydown')
+    expect(inputs.length).toBeGreaterThan(count)
+    // Recomeçar é a partida nova do próprio runtime: a ponte avisa `restart` pela cena nova.
+    events.length = 0
+    bridge.restart()
+    await settle()
+    expect(events.at(-1)).toBe('restart')
+    bridge.dispose()
+    window.api.disposeAll()
+  })
+})
+
+describe('ponte do Jogo 3D Avançado · antes da primeira cena (Etapa 3.3)', () => {
+  test('a réplica pedida antes da cena nasce nela com o mesmo handle, sem aviso de recomeço', async () => {
+    const window = createKitWindow()
+    const bridge = createGame3dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      rules: RULES,
+      appearance: GAME_3D_ADVANCED_APPEARANCE,
+      reactions: GAME_3D_ADVANCED_REACTIONS,
+      descriptor: GAME_3D_ADVANCED_PRESENTATION,
+      controls: simulatorControls(RULES),
+      hud: window.hud,
+    })
+    const events: RuntimeLifecycleEvent[] = []
+    bridge.subscribeLifecycle((event) => events.push(event))
+    const handle = bridge.createReplica(view(1, KIND.hero, [0, 1, 0]))
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    bridge.applyReplica(handle, view(1, KIND.hero, [2, 1, 0]))
+    expect(codeThrown(() => bridge.createReplica(view(1, KIND.hero, [0, 1, 0])))).toBe(
+      'ENTITY_ALREADY_BOUND',
+    )
+    const other = bridge.createReplica(view(2, KIND.hero, [5, 1, 0]))
+    bridge.removeReplica(other)
+    expect(bridge.findBoundEntity(2)).toBeNull()
+    // O placar já vale antes da cena (é a camada de texto de quem hospeda).
+    bridge.presentEffect({ kind: 'score', value: 3 } as never)
+    expect(window.hostHud()).toContain('3')
+    window.run()
+    await settle()
+    expect(events).toEqual([])
+    expect(replicaCount(window)).toBe(1)
+    expect(lastRoot(window).position.toArray()).toEqual([2, 1, 0])
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    bridge.applyReplica(handle, view(1, KIND.hero, [3, 1, 0]))
+    expect(lastRoot(window).position.toArray()).toEqual([3, 1, 0])
+    bridge.dispose()
+    window.api.disposeAll()
+  })
+})

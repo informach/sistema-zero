@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { FULL_LEARNING_PROFILE } from '../core/levels'
+import { cenaVivaToolboxCategory } from '../official-extensions/cena-viva/blocks'
 import { gameTwoDToolboxCategory } from '../official-extensions/game-2d/blocks'
 import { gameKitToolboxCategory } from '../official-extensions/game-2d-advanced/blocks'
 import { gameThreeDToolboxCategory } from '../official-extensions/game-3d/blocks'
@@ -41,6 +42,7 @@ const toolbox = buildCoreToolbox(
     world3DToolboxCategory,
     multiplayerToolboxCategory,
     trainingGameToolboxCategory,
+    cenaVivaToolboxCategory,
   ] as never,
   FULL_LEARNING_PROFILE,
 )

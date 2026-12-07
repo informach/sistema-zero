@@ -23,6 +23,7 @@ export type EngineId = keyof typeof MULTIPLAYER_ENGINE_LANGUAGES
  */
 export const PRIMARY_ONLY_EXTENSION_LANGUAGES = {
   'jogo-de-treino': 'javascript',
+  'cena-viva': 'javascript',
 } as const
 
 export type PrimaryOnlyExtensionId = keyof typeof PRIMARY_ONLY_EXTENSION_LANGUAGES

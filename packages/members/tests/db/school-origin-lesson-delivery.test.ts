@@ -377,7 +377,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         lifecycle: { read: refuse('o ciclo de vida da entrega') },
         decisions: { decide: refuse('a decisão de acesso ao vivo') },
         preview: { read: refuse('a prévia da equipe') },
-        parent: { read: refuse('a sessão dos pais') },
         regular: { read: refuse('a sessão da conta') },
         sections: learnerSections,
         content: new DrizzleLearningRepository(db),

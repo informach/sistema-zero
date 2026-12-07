@@ -439,8 +439,9 @@ export function createServer(deps: HttpDeps) {
       if (isOversizeBody(request)) throw new PayloadTooLargeError()
     })
     .onError({ as: 'global' }, ({ code, error, set }) => {
-      const { status, body } = buildErrorResponse({ code, error, logger: deps.logger })
+      const { status, body, headers } = buildErrorResponse({ code, error, logger: deps.logger })
       set.status = status
+      if (headers) Object.assign(set.headers, headers)
       return body
     })
     .onBeforeHandle({ as: 'global' }, ({ request, headers }) =>

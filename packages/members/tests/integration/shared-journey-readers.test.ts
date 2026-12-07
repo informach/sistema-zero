@@ -31,12 +31,9 @@ describe('regras do espaço e do público (J7)', () => {
     expect(courseMatchesAudience({ audience: 'adult' }, 'kids')).toBe(false)
   })
 
-  test('o adulto guarda o curso da Jornada; a área dos pais, só curso para pais', () => {
+  test('o adulto guarda o curso da Jornada', () => {
     const course = { ...shared, status: 'published', modality: 'recorded' } as const
-    const adult = { kind: 'adult_account', parentSession: false } as never
-    const parent = { kind: 'adult_account', parentSession: true } as never
-    expect(isSavedCourseVisible(course, adult)).toBe(true)
-    expect(isSavedCourseVisible(course, parent)).toBe(false)
+    expect(isSavedCourseVisible(course, { kind: 'adult_account' })).toBe(true)
   })
 })
 

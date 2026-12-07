@@ -29,7 +29,7 @@ async function fixture(
   }
   const calls: Array<{ action: string; body: unknown }> = []
   const signatures: Parameters<NonNullable<Dependencies['storage']>['presignPut']>[0][] = []
-  const responses = new Map<string, { status: number; body: unknown }>()
+  const responses = new Map<string, { status: number; body: unknown; retryAfter?: string }>()
   const generation = randomUUID()
   let committed: unknown
   const routes = createStudioSealedWrites({
@@ -289,4 +289,27 @@ test('remove pela geração e infraestrutura ausente não expõe o protocolo', a
   const absent = await fixture({ infrastructure: false })
   expect((await absent.invoke('head')).status).toBe(404)
   expect(absent.calls).toHaveLength(0)
+})
+
+test('virada, lote V1: a fonte pausada chega ao cliente como 503 com retry-after e nada é assinado', async () => {
+  const f = await fixture()
+  const migrating = {
+    error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Estamos organizando as criações.' },
+  }
+  f.responses.set('reserve', { status: 503, body: migrating, retryAfter: '12' })
+  const paused = await f.invoke('reserve', f.command)
+  expect(paused.status).toBe(503)
+  expect(paused.headers.get('retry-after')).toBe('12')
+  expect(paused.headers.get('cache-control')).toBe('private, no-store')
+  expect(await paused.json()).toEqual(migrating)
+  expect(f.signatures).toHaveLength(0)
+  // Outro 503 do Members segue como antes, sem o cabeçalho.
+  f.responses.set('reserve', {
+    status: 503,
+    body: { error: { code: 'LEARNING_STORAGE_UNAVAILABLE', message: 'x' } },
+    retryAfter: '12',
+  })
+  const other = await f.invoke('reserve', f.command)
+  expect(other.status).toBe(503)
+  expect(other.headers.get('retry-after')).toBeNull()
 })

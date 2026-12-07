@@ -264,15 +264,8 @@
     {
       "idx": 37,
       "version": "7",
-      "when": 1796640542773,
-      "tag": "0037_zappy_choice_by_band",
-      "breakpoints": true
-    },
-    {
-      "idx": 38,
-      "version": "7",
-      "when": 1796640572709,
-      "tag": "0038_zappy_rule_band_check",
+      "when": 1796668560268,
+      "tag": "0037_zappy_rule_by_band",
       "breakpoints": true
     }
   ]

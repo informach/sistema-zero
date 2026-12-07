@@ -19,7 +19,10 @@ import { eraseCanonicalSubjectCreationsOn } from './creation-subject-erasure'
 import { learnerProfileErasureFences } from './creation-subject-erasure.schema'
 import type { Database } from './db'
 import { MEMBERS_LEARNER_COVERAGE } from './learner-removal-coverage'
-import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
+import {
+  learnerRemovalPeerProgress,
+  learnerRemovalPeerReceipts,
+} from './learner-removal-peer.schema'
 import { purgeLiveLearner } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
@@ -378,9 +381,13 @@ async function eraseLearnerAttemptsOn(
     .orderBy(asc(activityAttempts.id))
     .for('update')
   const attemptIds = attempts.map((row) => row.id)
-  let objectsQueued = 0
-  for (const id of attemptIds)
+  let objectsQueued = 0,
+    legacyQueued = 0
+  for (const id of attemptIds) {
     objectsQueued += await objects.retireOwner(tx, { kind: 'attempt', id }, beforeSql)
+    // F2c: os arquivos de antes da licença (endereço v1), antes de as revisões saírem.
+    legacyQueued += await objects.retireLegacyRevisions(tx, { kind: 'attempt', id }, beforeSql)
+  }
   if (attemptIds.length) {
     await beforeSql()
     deleted.participation_evidence = await count(
@@ -409,8 +416,14 @@ async function eraseLearnerAttemptsOn(
       .limit(1)
     if (!other) orphans.push(sessionId)
   }
-  for (const sessionId of orphans)
+  for (const sessionId of orphans) {
     objectsQueued += await objects.retireOwner(tx, { kind: 'shared', id: sessionId }, beforeSql)
+    legacyQueued += await objects.retireLegacyRevisions(
+      tx,
+      { kind: 'shared', id: sessionId },
+      beforeSql,
+    )
+  }
   if (orphans.length) {
     await beforeSql()
     deleted.shared_project_revisions = await count(
@@ -457,15 +470,164 @@ async function eraseLearnerAttemptsOn(
     sql`delete from ${activityAttemptOperations} where ${eq(activityAttemptOperations.actorId, profileId)} returning 1`,
   )
   queued.activity_attempt_objects = objectsQueued
+  queued.activity_attempt_legacy_objects = legacyQueued
   return { deleted, queued }
 }
 
+/** As contagens que ficam no andamento entre uma etapa e outra. */
+type Tally = {
+  deleted: Record<string, number>
+  queued: Record<string, number>
+  retained: Record<string, number>
+}
+type StageContext = Readonly<{
+  tx: Tx
+  db: Database
+  profileId: string
+  operationId: string
+  canonical: typeof canonicalLearnerProfiles.$inferSelect | undefined
+  requestedBy: string
+  now: Date
+  budget: Budget
+  objects: DrizzleActivityAttemptObjectsRepository
+}>
+
+/**
+ * As etapas do par, na ordem das FKs. Cada uma roda na sua transação, com as travas tomadas de
+ * novo, e devolve só o que apagou: o andamento soma. A primeira fecha a cerca junto com as
+ * criações (a pendência das criações desfaz as duas, como antes); as seguintes já encontram a
+ * cerca confirmada. A última conta o que fica retido.
+ */
+const STAGES: readonly ((context: StageContext) => Promise<Partial<Tally>>)[] = [
+  async ({ tx, profileId, operationId, canonical, requestedBy, now, budget }) => {
+    // A cerca: nenhum escritor grava mais para esta criança. Com linha canônica, `deleted_at`; sem
+    // ela (só legado: a 0273 não aceita a linha sem criador nem origem da escola), a cerca própria
+    // do apagamento, sob as travas do perfil e da quota já tomadas.
+    if (canonical) {
+      if (!canonical.deletedAt) {
+        await budget()
+        await tx
+          .update(canonicalLearnerProfiles)
+          .set({ deletedAt: now })
+          .where(eq(canonicalLearnerProfiles.profileId, profileId))
+      }
+    } else {
+      await budget()
+      await tx
+        .insert(learnerProfileErasureFences)
+        .values({ profileId, operationId, fencedAt: now })
+        .onConflictDoNothing()
+    }
+    // As criações (Estúdio, Pinta, Molda, entregas da aula, cópias da galeria), nos dois
+    // armazenamentos, com a retirada das pastas no R2 agendada. O V1 sai em qualquer modo da fonte
+    // (lote V2 da virada); só a cópia da galeria sem pasta conhecida fica pendente e desfaz a etapa
+    // (sem cerca): o Auth tenta de novo, sem recibo.
+    const creations = await eraseCanonicalSubjectCreationsOn(
+      tx,
+      {
+        kind: 'learner_profile',
+        profileId,
+        creatorAccountSnapshotId: canonical?.creatorAccountSnapshotId ?? null,
+      },
+      budget,
+      { now, accountIds: [requestedBy] },
+    )
+    if (creations.pending.length) throw new LearnerRemovalCreationsPendingError()
+    const deleted: Record<string, number> = {}
+    for (const [table, value] of Object.entries(creations.deleted)) deleted[table] = value ?? 0
+    return {
+      deleted,
+      queued: { creation_prefixes: creations.scheduled.prefixes.length },
+      // A pasta `creations/<perfil>/` também é de um adulto: só as pastas das ferramentas Kids
+      // saem, e a voz e o resto da pasta ficam para a equipe conferir.
+      retained:
+        creations.scheduled.legacySweep === 'kids_tools_only' ? { shared_creation_folder: 1 } : {},
+    }
+  },
+  ({ tx, profileId, budget, objects }) => eraseLearnerAttemptsOn(tx, profileId, budget, objects),
+  async ({ tx, profileId, budget }) => {
+    const deleted: Record<string, number> = {}
+    for (const step of DELETE_STEPS) {
+      await budget()
+      deleted[step.key] = await count(
+        tx,
+        sql`delete from ${step.table} where ${step.where(profileId)} returning 1`,
+      )
+    }
+    return { deleted }
+  },
+  async ({ tx, profileId, budget }) => {
+    // As oficinas ao vivo: vaga, projetos da sala, presença, progresso e falas dela no encontro.
+    await budget()
+    const { live_home_copies_queued: homeCopies = 0, ...live } = await purgeLiveLearner(
+      tx,
+      profileId,
+    )
+    return { deleted: live, queued: { live_home_copies: homeCopies } }
+  },
+  async ({ tx, db, profileId, now, budget }) => ({
+    deleted: await erasePensaOn(tx, db, profileId, now, budget),
+  }),
+  async ({ tx, profileId, budget }) => {
+    const deleted: Record<string, number> = {}
+    for (const step of MORE_DELETE_STEPS) {
+      await budget()
+      deleted[step.key] = await count(
+        tx,
+        sql`delete from ${T(step.key)} where ${step.where(profileId)} returning 1`,
+      )
+    }
+    return { deleted }
+  },
+  async ({ tx, profileId, budget }) => {
+    const retained = await countRetained(tx, profileId, budget)
+    const deleted: Record<string, number> = {}
+    // Os recados antigos (`teacher_threads`, mensagens em cascata) têm gatilho: fora do modo
+    // `legacy` da fonte de conversas, só o caminho qualificado da exclusão adulta apaga. Aqui eles
+    // ficam retidos e a operação vai à revisão, em vez de falhar para sempre.
+    await budget()
+    await tx.execute(
+      sql`select pg_advisory_xact_lock_shared(hashtextextended('conversation-source:teacher-conversations-v1',0))`,
+    )
+    await budget()
+    const [source] = await tx.execute<{ mode: string }>(
+      sql`select mode from ${T('conversation_source_controls')} where source='teacher-conversations-v1' for share`,
+    )
+    if (source?.mode === 'legacy') {
+      await budget()
+      deleted.teacher_threads = await count(
+        tx,
+        sql`delete from ${T('teacher_threads')} where ${byUser(profileId)} returning 1`,
+      )
+    } else {
+      await budget()
+      const [frozen] = await tx.execute<{ count: number }>(
+        sql`select count(*)::int as count from ${T('teacher_threads')} where ${byUser(profileId)}`,
+      )
+      if (frozen?.count) retained.teacher_threads = frozen.count
+    }
+    return { deleted, retained }
+  },
+]
+
+const add = (into: Record<string, number>, from: Record<string, number> = {}) => {
+  const out = { ...into }
+  for (const [key, value] of Object.entries(from)) out[key] = (out[key] ?? 0) + value
+  return out
+}
+const positive = (counts: Record<string, number>) =>
+  Object.fromEntries(Object.entries(counts).filter(([, value]) => value > 0))
+
 /**
  * Par Members da exclusão definitiva do perfil da criança (lote 3). Dentro da janela do propósito
- * (2 s, relido no Auth pelo serviço): cerca do perfil, tentativas e arquivos, fatos de lição,
- * preferências, certificados e gamificação do público Kids. Idempotente pela operação.
- * Retido (vai à revisão até o par cobrir): as criações (apagamento canônico da frente Escola) e os
- * projetos das oficinas ao vivo.
+ * (2 s, relido no Auth pelo serviço): cerca do perfil, criações, tentativas e arquivos, fatos de
+ * lição, preferências, certificados, gamificação do público Kids, oficinas e Pensa. Idempotente
+ * pela operação.
+ *
+ * Em etapas retomáveis (07/12/2026): cada etapa confirma na sua transação junto com o andamento
+ * (`learner_removal_peer_progress`). A criança com muitos dados que não cabe numa janela não volta
+ * ao começo: a chamada seguinte do Auth continua da etapa onde parou, com as contagens somadas, e
+ * o recibo sai na última.
  */
 export class DrizzleLearnerRemovalPeerRepository {
   constructor(
@@ -480,9 +642,23 @@ export class DrizzleLearnerRemovalPeerRepository {
     const command = LearnerRemovalPeerRequestSchema.parse(input)
     if (command.namespace !== 'members') throw new LearnerRemovalPeerConflictError()
     const requestHash = sha256Hex(
-        JSON.stringify({ purpose: 'learner_removal_peer_request_v1', command }),
-      ),
-      profileId = command.target.profileId
+      JSON.stringify({ purpose: 'learner_removal_peer_request_v1', command }),
+    )
+    // Uma etapa por transação, enquanto a janela durar. Acabou a janela: o que já foi confirmado
+    // fica no andamento, e o erro leva o Auth a chamar de novo.
+    for (;;) {
+      const receipt = await this.step(command, requestHash, window)
+      if (receipt) return receipt
+    }
+  }
+
+  /** Uma etapa: o recibo quando a exclusão termina; `null` quando ainda falta etapa. */
+  private step(
+    command: LearnerRemovalPeerRequest,
+    requestHash: string,
+    window: { validUntil: number; assertCurrent: () => number; requestedBy: string },
+  ): Promise<LearnerRemovalPeerReceipt | null> {
+    const profileId = command.target.profileId
     const objects = new DrizzleActivityAttemptObjectsRepository(this.db, this.clock)
     return withPrivateLearningStorage(() =>
       this.db.transaction(async (tx) => {
@@ -507,6 +683,13 @@ export class DrizzleLearnerRemovalPeerRepository {
             throw new LearnerRemovalPeerConflictError()
           return replay.receipt
         }
+        await budget()
+        const [progress] = await tx
+          .select()
+          .from(learnerRemovalPeerProgress)
+          .where(eq(learnerRemovalPeerProgress.operationId, command.operationId))
+        if (progress && (progress.requestHash !== requestHash || progress.profileId !== profileId))
+          throw new LearnerRemovalPeerConflictError()
         await budget()
         const [canonical] = await tx
           .select()
@@ -537,140 +720,108 @@ export class DrizzleLearnerRemovalPeerRepository {
         if ((await pensaPayers(tx, profileId)).some((payer) => !accounts.includes(payer)))
           throw new LearnerRemovalPurposeUnavailableError()
         const now = this.clock()
-        // Perfil-padrão legado com o UUID de uma conta adulta (quem pediu, a criadora ou qualquer
-        // conta com perfil adulto): o que é do adulto tem a mesma chave em várias tabelas, inclusive
-        // `creations/<id>/` no R2, e não se distingue. Nada sai; a equipe confere.
-        await budget()
-        const [adult] = await tx.execute<{ count: number }>(
-          sql`select count(*)::int as count from ${T('adult_profiles')} where user_id=${profileId}::uuid`,
-        )
-        const legacy =
-          profileId === window.requestedBy ||
-          profileId === canonical?.creatorAccountSnapshotId ||
-          (adult?.count ?? 0) > 0
-        const deleted: Record<string, number> = {},
-          queued: Record<string, number> = {}
-        let retained: Record<string, number> = { ambiguous_legacy_profile: 1 }
-        if (!legacy) {
-          // A cerca: nenhum escritor grava mais para esta criança. Com linha canônica, `deleted_at`;
-          // sem ela (só legado: a 0273 não aceita a linha sem criador nem origem da escola), a
-          // cerca própria do apagamento, sob as travas do perfil e da quota já tomadas.
-          if (canonical) {
-            if (!canonical.deletedAt) {
-              await budget()
-              await tx
-                .update(canonicalLearnerProfiles)
-                .set({ deletedAt: now })
-                .where(eq(canonicalLearnerProfiles.profileId, profileId))
-            }
-          } else {
-            await budget()
-            await tx
-              .insert(learnerProfileErasureFences)
-              .values({ profileId, operationId: command.operationId, fencedAt: now })
-              .onConflictDoNothing()
-          }
-          // As criações (Estúdio, Pinta, Molda, entregas da aula, cópias da galeria), nos dois
-          // armazenamentos, com a retirada das pastas no R2 agendada. O que a função não pôde
-          // apagar agora (fonte das criações pausada, cópia sem pasta conhecida) desfaz tudo: o
-          // Auth tenta de novo, sem recibo.
-          const creations = await eraseCanonicalSubjectCreationsOn(
-            tx,
-            {
-              kind: 'learner_profile',
-              profileId,
-              creatorAccountSnapshotId: canonical?.creatorAccountSnapshotId ?? null,
-            },
-            budget,
-            { now, accountIds: [window.requestedBy] },
-          )
-          if (creations.pending.length) throw new LearnerRemovalCreationsPendingError()
-          for (const [table, value] of Object.entries(creations.deleted))
-            deleted[table] = value ?? 0
-          queued.creation_prefixes = creations.scheduled.prefixes.length
-          const attempts = await eraseLearnerAttemptsOn(tx, profileId, budget, objects)
-          Object.assign(deleted, attempts.deleted)
-          Object.assign(queued, attempts.queued)
-          for (const step of DELETE_STEPS) {
-            await budget()
-            deleted[step.key] = await count(
-              tx,
-              sql`delete from ${step.table} where ${step.where(profileId)} returning 1`,
-            )
-          }
-          // As oficinas ao vivo: vaga, projetos da sala, presença, progresso e falas dela no encontro.
-          await budget()
-          const { live_home_copies_queued: homeCopies = 0, ...live } = await purgeLiveLearner(
-            tx,
-            profileId,
-          )
-          Object.assign(deleted, live)
-          queued.live_home_copies = homeCopies
-          Object.assign(deleted, await erasePensaOn(tx, this.db, profileId, now, budget))
-          for (const step of MORE_DELETE_STEPS) {
-            await budget()
-            deleted[step.key] = await count(
-              tx,
-              sql`delete from ${T(step.key)} where ${step.where(profileId)} returning 1`,
-            )
-          }
-          retained = await countRetained(tx, profileId, budget)
-          // A pasta `creations/<perfil>/` também é de um adulto: só as pastas das ferramentas Kids
-          // saem, e a voz e o resto da pasta ficam para a equipe conferir.
-          if (creations.scheduled.legacySweep === 'kids_tools_only')
-            retained.shared_creation_folder = 1
-          // Os recados antigos (`teacher_threads`, mensagens em cascata) têm gatilho: fora do modo
-          // `legacy` da fonte de conversas, só o caminho qualificado da exclusão adulta apaga. Aqui
-          // eles ficam retidos e a operação vai à revisão, em vez de falhar para sempre.
-          await budget()
-          await tx.execute(
-            sql`select pg_advisory_xact_lock_shared(hashtextextended('conversation-source:teacher-conversations-v1',0))`,
-          )
-          await budget()
-          const [source] = await tx.execute<{ mode: string }>(
-            sql`select mode from ${T('conversation_source_controls')} where source='teacher-conversations-v1' for share`,
-          )
-          if (source?.mode === 'legacy') {
-            await budget()
-            deleted.teacher_threads = await count(
-              tx,
-              sql`delete from ${T('teacher_threads')} where ${byUser(profileId)} returning 1`,
-            )
-          } else {
-            await budget()
-            const [frozen] = await tx.execute<{ count: number }>(
-              sql`select count(*)::int as count from ${T('teacher_threads')} where ${byUser(profileId)}`,
-            )
-            if (frozen?.count) retained.teacher_threads = frozen.count
-          }
+        const finish = async (tally: Tally) => {
+          const receipt = await this.finish(tx, command, requestHash, now, budget, tally)
+          window.assertCurrent()
+          return receipt
         }
-        const base = {
-          namespace: 'members' as const,
-          operationId: command.operationId,
-          target: command.target,
-          state: 'peer_purged' as const,
-          purposeHash: command.expectedPurposeHash,
-          policy: MEMBERS_LEARNER_POLICY,
-          completedAt: now.toISOString(),
-          deleted: Object.fromEntries(Object.entries(deleted).filter(([, value]) => value > 0)),
-          queued: Object.fromEntries(Object.entries(queued).filter(([, value]) => value > 0)),
-          retained,
+        if (!progress) {
+          // Perfil-padrão legado com o UUID de uma conta adulta (quem pediu, a criadora ou qualquer
+          // conta com perfil adulto): o que é do adulto tem a mesma chave em várias tabelas,
+          // inclusive `creations/<id>/` no R2, e não se distingue. Nada sai; a equipe confere.
+          await budget()
+          const [adult] = await tx.execute<{ count: number }>(
+            sql`select count(*)::int as count from ${T('adult_profiles')} where user_id=${profileId}::uuid`,
+          )
+          const legacy =
+            profileId === window.requestedBy ||
+            profileId === canonical?.creatorAccountSnapshotId ||
+            (adult?.count ?? 0) > 0
+          if (legacy)
+            return finish({
+              deleted: {},
+              queued: {},
+              retained: { ambiguous_legacy_profile: 1 },
+            })
         }
-        const receipt: LearnerRemovalPeerReceipt = {
-          ...base,
-          receiptHash: learnerRemovalPeerReceiptHash(base),
-        }
-        await budget()
-        await tx.insert(learnerRemovalPeerReceipts).values({
-          operationId: command.operationId,
+        const stage = progress?.stage ?? 0
+        const run = STAGES[stage]
+        if (!run) throw new LearnerRemovalPeerConflictError()
+        const done = await run({
+          tx,
+          db: this.db,
           profileId,
-          requestHash,
-          receipt,
-          completedAt: now,
+          operationId: command.operationId,
+          canonical,
+          requestedBy: window.requestedBy,
+          now,
+          budget,
+          objects,
         })
+        const tally: Tally = {
+          deleted: add(progress?.deleted ?? {}, done.deleted),
+          queued: add(progress?.queued ?? {}, done.queued),
+          retained: add(progress?.retained ?? {}, done.retained),
+        }
+        if (stage === STAGES.length - 1) return finish(tally)
+        await budget()
+        await tx
+          .insert(learnerRemovalPeerProgress)
+          .values({
+            operationId: command.operationId,
+            profileId,
+            requestHash,
+            stage: stage + 1,
+            ...tally,
+            updatedAt: now,
+          })
+          .onConflictDoUpdate({
+            target: learnerRemovalPeerProgress.operationId,
+            set: { stage: stage + 1, ...tally, updatedAt: now },
+          })
         window.assertCurrent()
-        return receipt
+        return null
       }),
     )
+  }
+
+  /** O recibo, com as contagens de todas as etapas; o andamento sai junto. */
+  private async finish(
+    tx: Tx,
+    command: LearnerRemovalPeerRequest,
+    requestHash: string,
+    now: Date,
+    budget: Budget,
+    tally: Tally,
+  ): Promise<LearnerRemovalPeerReceipt> {
+    const base = {
+      namespace: 'members' as const,
+      operationId: command.operationId,
+      target: command.target,
+      state: 'peer_purged' as const,
+      purposeHash: command.expectedPurposeHash,
+      policy: MEMBERS_LEARNER_POLICY,
+      completedAt: now.toISOString(),
+      deleted: positive(tally.deleted),
+      queued: positive(tally.queued),
+      retained: tally.retained,
+    }
+    const receipt: LearnerRemovalPeerReceipt = {
+      ...base,
+      receiptHash: learnerRemovalPeerReceiptHash(base),
+    }
+    await budget()
+    await tx
+      .delete(learnerRemovalPeerProgress)
+      .where(eq(learnerRemovalPeerProgress.operationId, command.operationId))
+    await budget()
+    await tx.insert(learnerRemovalPeerReceipts).values({
+      operationId: command.operationId,
+      profileId: command.target.profileId,
+      requestHash,
+      receipt,
+      completedAt: now,
+    })
+    return receipt
   }
 }

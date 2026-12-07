@@ -8,11 +8,10 @@ import type { CurrentLearningActorContext } from '@sistemazero/core/learning-ide
 import { z } from 'zod'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
 import { SchoolLearningContext } from '../learning/school-learning-context'
-import { OwnParentLessonCreationOrigin } from './own-parent-lesson-creation-origin'
 
 /** Contexto privado nominal. O corpo HTTP não consegue reconstruir uma fonte Auth capturada. */
 export class LearningCreationContext {
-  #source: CurrentLearningActorContext | OwnParentLessonCreationOrigin | SchoolLearningContext
+  #source: CurrentLearningActorContext | SchoolLearningContext
   #clock: () => Date
   #deadline: number
   #last: number
@@ -20,7 +19,7 @@ export class LearningCreationContext {
   #restrictions: (() => number)[] = []
   #priorAdmission = false
   private constructor(
-    source: CurrentLearningActorContext | OwnParentLessonCreationOrigin | SchoolLearningContext,
+    source: CurrentLearningActorContext | SchoolLearningContext,
     clock: () => Date,
   ) {
     this.#source = source
@@ -32,13 +31,7 @@ export class LearningCreationContext {
     this.assertCurrent()
   }
   static capture(source: CurrentLearningActorContext, clock: () => Date) {
-    if (source instanceof OwnParentLessonCreationOrigin || source instanceof SchoolLearningContext)
-      throw new LearningIdentityUnavailableError()
-    return new LearningCreationContext(source, clock)
-  }
-  static captureOwnParent(source: OwnParentLessonCreationOrigin, clock: () => Date) {
-    if (!(source instanceof OwnParentLessonCreationOrigin))
-      throw new LearningIdentityUnavailableError()
+    if (source instanceof SchoolLearningContext) throw new LearningIdentityUnavailableError()
     return new LearningCreationContext(source, clock)
   }
   static captureSchool(source: SchoolLearningContext, clock: () => Date) {
@@ -102,13 +95,11 @@ export class LearningCreationContext {
   get sourceFrameSha256() {
     return this.#source.frameHash
   }
-  /** A finalidade nominal original acompanha a prova; um arquivo parental não qualifica XP. */
+  /** A finalidade nominal original acompanha a prova. */
   get originSourceKind() {
     this.assertCurrent()
     if (this.#source instanceof SchoolLearningContext) return 'school_learning_scope_v1' as const
-    return this.#source instanceof OwnParentLessonCreationOrigin
-      ? ('own_parent_lesson_creation_v1' as const)
-      : ('current_learning_actor' as const)
+    return 'current_learning_actor' as const
   }
   get financialOrigin() {
     if (this.#source instanceof SchoolLearningContext)
@@ -147,15 +138,6 @@ export class LearningCreationContext {
         },
       })
     }
-    if (this.#source instanceof OwnParentLessonCreationOrigin) {
-      return AccountSessionLearningStorageContextSchema.parse({
-        ...this.#source.storage,
-        executionWindow: {
-          checkedAt: this.#source.checkedAt,
-          validUntil: new Date(this.#deadline).toISOString(),
-        },
-      })
-    }
     const frame = this.#source.frames,
       executionWindow = {
         checkedAt: this.#source.checkedAt,
@@ -187,11 +169,7 @@ export class LearningCreationContext {
   adultOwnReadReceipt() {
     this.assertCurrent()
     const source = this.#source
-    if (
-      source instanceof OwnParentLessonCreationOrigin ||
-      source instanceof SchoolLearningContext ||
-      source.actor.kind !== 'adult_account'
-    )
+    if (source instanceof SchoolLearningContext || source.actor.kind !== 'adult_account')
       throw new LearningIdentityUnavailableError()
     const actor = source.actor
     return LearningOwnReadReceiptSchema.parse({

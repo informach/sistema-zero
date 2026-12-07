@@ -51,6 +51,49 @@ export class SchoolOriginProfileNotAdmittedError extends DomainError {
   }
 }
 
+/**
+ * Virada, lote V1: quanto o cliente espera antes de tentar de novo com a fonte das criações pausada
+ * (`Retry-After` do 503). A pausa da virada dura minutos; 30 s mantém uma tentativa por aba a cada
+ * meio minuto, e o cliente ainda limita a espera a 5 minutos.
+ */
+export const CREATION_SOURCE_RETRY_AFTER_SECONDS = 30
+
+/**
+ * Virada, lote V1: a fonte antiga está pausada para a virada (`frozen`). Nada foi gravado; o
+ * cliente guarda o trabalho na fila deste aparelho e tenta de novo depois do `Retry-After`. → 503.
+ */
+export class CreationSourceMigratingError extends DomainError {
+  readonly code = 'CREATION_SOURCE_MIGRATING'
+  readonly retryAfterSeconds = CREATION_SOURCE_RETRY_AFTER_SECONDS
+  constructor() {
+    super(
+      'Estamos organizando as criações. O trabalho continua neste aparelho e vai para a conta daqui a pouco.',
+    )
+  }
+}
+
+/**
+ * Virada, lote V1: a fonte já é a nova (`canonical`). O gravador antigo não reabre; o editor abre a
+ * criação de novo pelo caminho novo (o código que os clientes já conhecem). → 409.
+ */
+export class CreationReopenRequiredError extends DomainError {
+  readonly code = 'CREATION_REOPEN_REQUIRED'
+  constructor() {
+    super('Abra a criação de novo para continuar. O que você fez continua neste aparelho.')
+  }
+}
+
+/**
+ * Virada, lote V1: o perfil foi removido (cerca da exclusão ou `deleted_at` canônico). Nenhuma
+ * criação nova entra no armazenamento antigo dele. → 410.
+ */
+export class LearnerProfileRemovedError extends DomainError {
+  readonly code = 'LEARNER_PROFILE_REMOVED'
+  constructor() {
+    super('Este perfil foi excluído.')
+  }
+}
+
 /** Item inexistente OU de outro dono (nunca vaza existência). → 404. */
 export class CreationNotFoundError extends DomainError {
   readonly code = 'CREATION_NOT_FOUND'

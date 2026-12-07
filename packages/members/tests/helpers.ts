@@ -19,6 +19,7 @@ import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staf
 import { CheckAccessService } from '../src/application/access/check-access.service'
 import { AccessCheckService } from '../src/application/access-check/access-check.service'
 import { CreationCleanupService } from '../src/application/admin/creation-cleanup/creation-cleanup.service'
+import { PreflightUserDataPurgeService } from '../src/application/admin/purge-user-data/preflight-user-data-purge.service'
 import { PurgeUserDataService } from '../src/application/admin/purge-user-data/purge-user-data.service'
 import { ConsumeAiUsageService } from '../src/application/ai-usage/consume-ai-usage.service'
 import { GetAiCreditsService } from '../src/application/ai-usage/get-ai-credits.service'
@@ -289,6 +290,8 @@ export function buildApp(
     courseDownloads?: Parameters<typeof createCourseExecutionHttpFixture>[0]['downloads']
     parentCatalog?: Parameters<typeof createCourseExecutionHttpFixture>[0]['parentCatalog']
     getMemberToolUsage?: Parameters<typeof createServer>[0]['admin']['getMemberToolUsage']
+    /** Virada, lote V3b: a conferência prévia da purga (padrão: pode seguir). */
+    preflightUserDataPurge?: Parameters<typeof createServer>[0]['admin']['preflightUserDataPurge']
     conversationDirectory?: import('../src/domain/ports/staff-recipient-directory.port').StaffRecipientDirectorySource
     conversationAuthority?: import('../src/domain/ports/staff-conversation-authority.port').StaffConversationAuthority
     conversationProgress?: import('../src/domain/ports/staff-learner-lesson-progress-reader.port').StaffLearnerLessonProgressReader
@@ -1060,16 +1063,6 @@ export function buildApp(
         validUntil: new Date(clock().getTime() + 2000).toISOString(),
       }),
     },
-    parent: {
-      read: async (request) => ({
-        state: 'resolved',
-        request,
-        accountId: request.actor.userId,
-        authorizationVersion: 1,
-        checkedAt: clock().toISOString(),
-        validUntil: new Date(clock().getTime() + 2000).toISOString(),
-      }),
-    },
   })
   const savedCourses = new InMemoryLearningSavedCourseRepository(courses, clock)
   const courseHttpExecution = createCourseExecutionHttpFixture({
@@ -1526,6 +1519,9 @@ export function buildApp(
         purgeForUser: async () => {},
         isFenced: async () => false,
       }),
+      preflightUserDataPurge:
+        opts.preflightUserDataPurge ??
+        new PreflightUserDataPurgeService({ preflightForUser: async () => {} }),
       creationCleanup: new CreationCleanupService({
         claimDue: async () => null,
         complete: async () => false,

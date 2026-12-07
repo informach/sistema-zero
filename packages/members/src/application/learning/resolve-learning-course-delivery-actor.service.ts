@@ -40,9 +40,7 @@ export class ResolveLearningCourseDeliveryActorService {
             userId: actor.accountId,
             accountId: actor.accountId,
             privileged: false,
-            ...(actor.kind === 'parent_account'
-              ? { parentSessionId: actor.parentSessionId }
-              : { regularSessionId: actor.sessionId }),
+            regularSessionId: actor.sessionId,
           }
     if (actor.kind === 'learner_profile') {
       const scope = await this.deps.learner.resolve(actor.actor)

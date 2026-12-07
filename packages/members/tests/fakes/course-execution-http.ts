@@ -57,8 +57,7 @@ export function createCourseExecutionHttpFixture(input: {
         context.kind === 'learner_profile'
           ? context.scope.identity.creatorAccountSnapshotId
           : context.accountId,
-      sessionKind =
-        context.kind === 'learner_profile' ? 'study' : actor.parentSessionId ? 'parent' : 'regular',
+      sessionKind = context.kind === 'learner_profile' ? 'study' : 'regular',
       readReceipt = LearningOwnReadReceiptSchema.parse({
         authority: {
           actor: {
@@ -67,7 +66,7 @@ export function createCourseExecutionHttpFixture(input: {
             sessionId:
               context.kind === 'learner_profile'
                 ? context.scope.actor.sessionId
-                : (actor.parentSessionId ?? actor.regularSessionId),
+                : actor.regularSessionId,
           },
           subject:
             context.kind === 'learner_profile'
