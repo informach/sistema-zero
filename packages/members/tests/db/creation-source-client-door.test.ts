@@ -134,12 +134,20 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           profileId: randomUUID(),
           creatorAccountSnapshotId: randomUUID(),
         }
+      const envioEmDia = { schoolProfile: 'canonical' as const }
       await withCreationSourceMode(connection, 'legacy', async () => {
-        expect((await subjectCreationReadSelection(connection.db, school)).kind).toBe('canonical')
+        expect(
+          (await subjectCreationReadSelection(connection.db, school, undefined, envioEmDia)).kind,
+        ).toBe('canonical')
+        // A régua antiga para o resto (a galeria e a entrega pela rota de sempre, a guarda antiga).
+        expect((await subjectCreationReadSelection(connection.db, school)).kind).toBe('legacy')
         expect((await subjectCreationReadSelection(connection.db, family)).kind).toBe('legacy')
       })
       await withCreationSourceMode(connection, 'canonical', async () => {
-        expect((await subjectCreationReadSelection(connection.db, school)).kind).toBe('canonical')
+        expect(
+          (await subjectCreationReadSelection(connection.db, school, undefined, envioEmDia)).kind,
+        ).toBe('canonical')
+        expect((await subjectCreationReadSelection(connection.db, school)).kind).toBe('legacy')
         expect((await subjectCreationReadSelection(connection.db, family)).kind).toBe('canonical')
       })
     }, 60000)

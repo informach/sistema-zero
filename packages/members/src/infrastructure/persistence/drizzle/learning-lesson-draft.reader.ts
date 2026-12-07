@@ -31,6 +31,7 @@ export class DrizzleLearningLessonDraftReader implements LearningLessonDraftRead
     lessonId: string,
     tool: LessonDraftTool,
     blockIds: readonly string[],
+    options: { schoolProfile?: 'canonical' | 'legacy' } = {},
   ) {
     const requested = [...new Set(blockIds.map((id) => IdentityUuidSchema.parse(id)))],
       audience = learningAudience(context.kind)
@@ -60,7 +61,11 @@ export class DrizzleLearningLessonDraftReader implements LearningLessonDraftRead
           tool,
           blocks.map((block) => block.id),
           audience,
-          await subjectCreationReadSelection(tx, metadata.identity),
+          // Lote V6: a verificação de projeto lê o canônico do perfil da escola; a guarda do envio
+          // antigo do Pinta pede a régua antiga (`schoolProfile: 'legacy'`).
+          await subjectCreationReadSelection(tx, metadata.identity, undefined, {
+            schoolProfile: options.schoolProfile ?? 'canonical',
+          }),
         )
         if (rows.some((row) => row.accountId !== owner.accountId)) throw new LearningConflictError()
         return rows.map((row) => ({

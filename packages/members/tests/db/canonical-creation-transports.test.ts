@@ -519,7 +519,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             creatorAccountSnapshotId: null,
           })
         ).kind,
-        // Lote V6 (decisão): o perfil da escola lê os rascunhos canônicos dele em qualquer modo.
+        // A régua antiga para o perfil da escola (a galeria e a entrega pela rota de sempre).
+      ).toBe('legacy')
+      // Lote V6 (decisão): o "envio em dia" do perfil da escola lê os rascunhos canônicos dele.
+      expect(
+        (
+          await subjectCreationReadSelection(
+            db(),
+            { kind: 'learner_profile', profileId: randomUUID(), creatorAccountSnapshotId: null },
+            undefined,
+            { schoolProfile: 'canonical' },
+          )
+        ).kind,
       ).toBe('canonical')
       // Lote V6: a galeria e a entrega do desenho da aula leem o canônico (a mesma régua dos
       // leitores): a mesma linha da importação, com o endereço canônico, e a parte no mesmo prefixo

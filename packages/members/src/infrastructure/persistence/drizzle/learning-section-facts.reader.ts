@@ -114,7 +114,10 @@ export async function readQualifiedLearningSectionFacts(
   if (!completedAt) {
     // Virada, lote V5: o "envio em dia" lê os rascunhos da aula do armazenamento da fonte (o V1
     // em `legacy` e `frozen`, como hoje; o canônico em `canonical`, para a família e o adulto).
-    const selection = await subjectCreationReadSelection(tx, metadata.identity)
+    // Lote V6 (decisão): o perfil da escola lê os rascunhos canônicos dele (o "envio em dia").
+    const selection = await subjectCreationReadSelection(tx, metadata.identity, undefined, {
+      schoolProfile: 'canonical',
+    })
     const workspaces = [...sectionDraftWorkspaces(structure, lesson, records).values()]
     for (const [kind, tool] of [
       ['studio', 'lesson-studio'],

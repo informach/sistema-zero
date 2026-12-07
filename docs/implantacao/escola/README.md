@@ -5663,8 +5663,9 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `assertLearningSubmissionSource`), e o seletor da galeria lista pelo fio do sujeito. Em `legacy` e
   `frozen`, o V1 como hoje.
 - **"Envio em dia" do perfil da escola (decisão).** O perfil da escola passa a ler os rascunhos
-  canônicos, porque os rascunhos dele são canônicos. É a única mudança que vale também em `legacy`,
-  e só para esse perfil: a família e o adulto seguem iguais.
+  canônicos no "envio em dia" e na verificação de projeto, porque os rascunhos dele são canônicos.
+  Isso vale também em `legacy`, só para esse perfil (a lista exata das mudanças em `legacy` está em
+  "Por que `legacy` não muda", abaixo).
 - **O que não muda em `legacy`.** As rotas V1, os corpos, as marcas, as filas e os textos. A nuvem
   de toda ferramenta em `legacy` é o mesmo objeto V1 de hoje. As leituras de fonte novas só respondem
   algo fora do `legacy`. O custo novo em `legacy` é a leitura curta da linha de controle na lista e
@@ -5715,7 +5716,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   desenho da aula (`pintaLessonSourceKey`, no domínio). O seletor da galeria lista pela fonte da
   leitura da aula (o player passa `creationSource`). O pedido do navegador não muda.
 - **"Envio em dia" do perfil da escola.** `subjectCreationReadSelection` lê o canônico para o perfil
-  sem criador em qualquer modo. É a única mudança em `legacy`, só para esse perfil.
+  sem criador só quando o leitor pede (`schoolProfile: 'canonical'`): os fatos da seção (o "envio em
+  dia") e a verificação de projeto. A galeria e a entrega do desenho pela rota de sempre e a guarda do
+  envio antigo do Pinta seguem a régua antiga: o perfil da escola entrega só pela rota própria dele,
+  com a admissão (revisão).
 - **O texto "migrando".**
   - O selo das ferramentas: rótulo "Guardado no aparelho" e texto "Estamos organizando as criações.
     Seu trabalho está guardado neste aparelho e vai para a conta daqui a pouco."
@@ -5726,8 +5730,16 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `confirm` chegava no meio de uma espera (`running` guardava uma promessa já resolvida e a nova
   tentativa agendada nunca rodava). O laço agora começa depois de `running` guardado.
 
-#### Por que `legacy` não muda
+#### Por que `legacy` não muda (e o que muda, exatamente)
 
+- **O que muda em `legacy`:**
+  - o perfil da escola (sem criador) lê os rascunhos canônicos dele nos fatos da seção (o "envio em
+    dia") e na verificação de projeto; antes lia o V1, sempre vazio para ele. A família e o adulto
+    não mudam;
+  - a fila do rascunho da aula do tablet e da casa do perfil da escola (C1 e C3b) não fica mais presa
+    quando um `confirm` chega no meio de uma espera (a correção do laço);
+  - por dentro, o Members lê a linha de controle na lista e na baixa V1 e em `/members/access`, sem
+    efeito na resposta.
 - A nuvem de toda ferramenta em `legacy` usa o fio V1 de sempre; a troca de fio só acontece quando
   o servidor indica, e as indicações só existem fora do `legacy`.
 - A prova direta: `canonical-creations-cloud` compara a nuvem da fábrica (`legacy` e sem fonte) com a
@@ -5738,8 +5750,6 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `pinta-causal-routes` (23), `pinta-palette-writes` (5), `studio-sealed-cloud` (9),
   `school-lesson-draft-transport` (14), `lesson-draft-cloud` do Kids (12), `studio-cloud` do Kids
   (48), `gallery-delivery` (11), `pinta-lesson-delivery` (9).
-- O custo novo em `legacy` é interno: a leitura curta da linha de controle na lista, na baixa e na
-  leitura de acesso do Members.
 
 #### Testes
 
@@ -5771,6 +5781,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   ficam com as provas de unidade do fio e do BFF; a V7 faz a fumaça no navegador de verdade.
 
 #### Riscos em aberto para a V7
+
+- **Lista da V7:** a ativação precisa recarregar à força as abas abertas antes da V6 (elas não têm a
+  porta dos clientes). As abertas depois da V6 seguem a fonte sozinhas, mas o Pinta causal precisa
+  da fonte da página: recarregar também as abas abertas antes da ativação.
 
 - O bloqueante da V5 continua: `readCreationSourceState` e o `DrizzleCreationSourceModeReader` só
   leem o registro do freeze. A régua da V6 lê só a linha de controle (`DrizzleCreationSourceGateReader`).

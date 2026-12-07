@@ -9,7 +9,9 @@
 - A galeria e a entrega do desenho da aula leem o canônico em `canonical`
   (`DrizzleLearningCreationReader`, o gêmeo de `assertLearningSubmissionSource`,
   `pintaLessonSourceKey` em `domain/creations/pinta-lesson-seal.ts`).
-- Decisão: o envio em dia do perfil da escola lê o canônico em qualquer modo.
+- Decisão: o envio em dia e a verificação de projeto do perfil da escola leem o canônico em
+  qualquer modo (`subjectCreationReadSelection(..., { schoolProfile: 'canonical' })`); a galeria, a
+  entrega pela rota de sempre e a guarda do envio antigo do Pinta seguem a régua antiga.
 - Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V6".
 
 ## Transportes canônicos de todo sujeito, no escuro (virada, lote V5, 07/12/2026, sem migration)
