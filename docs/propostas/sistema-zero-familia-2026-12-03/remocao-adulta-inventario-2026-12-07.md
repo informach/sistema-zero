@@ -69,9 +69,12 @@ depois do recibo (`isAdultNamespaceClosed`), o que cobre `learning.repository`, 
 Estúdio (os registros carregam `subjectKind`) e o prêmio da gamificação de curso adulto; a
 avaliação de curso do sujeito adulto passa por `fenceAdultAccountWrite` (trava da conta + namespace
 aberto); a criação de projeto do Pensa adulto confere o namespace depois da trava de uso da IA.
-Faltam: certificados, uso da IA e construtor do Estúdio, avatar/quarto/Morada (se o adulto
-tiver), Estúdio selado e Pinta, `teacher-thread.repository`, e no Hub a publicação sem autoridade,
-`showcase-delivery` e `studio-event`.
+**Lote 2:** o certificado de curso adulto do próprio adulto passa por `fenceAdultAccountWrite`; a
+reserva de uso da IA adulta confere o namespace depois da trava da conta e de uso da IA; o
+construtor do Estúdio já estava cercado (`assertCreationSubjectOpen`), e o Estúdio selado e o Pinta
+passam pelo armazenamento novo e pela virada. Faltam: avatar/quarto/Morada (a conferir se o adulto
+tem), `teacher-thread.repository` (escritor antigo, desligado fora do modo `legacy`) e, no Hub, a
+publicação sem autoridade, `showcase-delivery` e `studio-event`.
 
 Risco comum: a requisição espera a trava da purga e grava depois do recibo; a repetição devolve o
 recibo antigo e o dado que voltou não aparece.
