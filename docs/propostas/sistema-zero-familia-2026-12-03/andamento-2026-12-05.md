@@ -296,8 +296,9 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   `/pais/conta/planos`, `/pais/ajuda`, as dúvidas e o aceite do convite já têm destino no Família.
 - **Planos antigos do Kids:** não portados (a proposta tem um pacote só). A assinatura antiga é vista
   e cancelada em Conta › Compras.
-- ⚠️ A compra pendente do curso para pais não aparece em "pendentes" do Família (a lista é do
-  público adulto).
+- ~~A compra pendente do curso para pais não aparece em "pendentes" do Família~~: feito em
+  07/12/2026 (a rota de pendentes do Família busca também as do público Kids que vêm da oferta de um
+  curso para pais).
 
 ## Fase 2, 2.3: trilhas no Kids
 
