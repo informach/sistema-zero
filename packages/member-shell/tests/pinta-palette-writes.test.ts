@@ -30,7 +30,7 @@ const library = {
   removed: [],
 }
 
-function fixture(options: { enabled?: boolean; parent?: boolean; expired?: boolean } = {}) {
+function fixture(options: { enabled?: boolean; account?: boolean; expired?: boolean } = {}) {
   const content = gzipSync(JSON.stringify(library))
   const ticket = {
     protocol,
@@ -78,8 +78,11 @@ function fixture(options: { enabled?: boolean; parent?: boolean; expired?: boole
                 id: userId,
                 status: 'active',
                 role: 'staff',
-                activeProfile: { accountId },
-                kids: { kind: options.parent ? 'parent' : 'student', sessionId },
+                // A conta adulta no Kids (sem perfil nem contexto Kids): a claim antiga do
+                // responsável (`kids.parent`) já derruba a sessão inteira (corte, camada 3).
+                ...(options.account
+                  ? {}
+                  : { activeProfile: { accountId }, kids: { kind: 'student', sessionId } }),
               },
             },
     } as never,
@@ -237,9 +240,9 @@ test('absence is authenticated and distinguishable from disabled negotiation', a
   expect(await absent.json()).toMatchObject({
     paletteHead: { protocol, generation, adopted: true, exists: false, revision: 0 },
   })
-  // Sem flag (23/11/2026): só a infraestrutura desligada, a sessão dos pais ou a sessão vencida
-  // ficam de fora, sem tocar no Members.
-  for (const options of [{ enabled: false }, { parent: true }, { expired: true }]) {
+  // Sem flag (23/11/2026): só a infraestrutura desligada, a conta adulta sem perfil ou a sessão
+  // vencida ficam de fora, sem tocar no Members.
+  for (const options of [{ enabled: false }, { account: true }, { expired: true }]) {
     const blocked = fixture(options)
     const response = await blocked.routes.head(blocked.req())
     expect(await response.json()).not.toHaveProperty('paletteHead')
