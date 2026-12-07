@@ -23,6 +23,8 @@ const rejection = (operation: Promise<unknown>) =>
   )
 /** 72 horas antes do primeiro encontro (14/11, 17h UTC). */
 const DECISION_AT = '2026-11-11T17:00:00.000Z'
+/** O prazo mais a folga de 10 minutos para os pagamentos que estão chegando. */
+const SETTLED_AT = '2026-11-11T17:10:00.000Z'
 
 async function setup(minimumPaidSeats: number | null = 2) {
   let now = new Date('2026-11-07T12:00:00.000Z')
@@ -109,12 +111,18 @@ describe('formação da turma oficial com mínimo de crianças pagas', () => {
     const f = await setup(3)
     const paid = await f.pay()
     const held = await f.hold()
+    // A reserva feita perto do prazo vence nele, não 30 minutos depois.
+    f.setTime('2026-11-11T16:45:00.000Z')
+    expect((await f.hold()).expiresAt).toBe(DECISION_AT)
+    // No prazo, ainda espera os pagamentos que estão chegando.
     f.setTime(DECISION_AT)
+    expect(await f.live.reconcileFormations()).toBe(0)
+    f.setTime(SETTLED_AT)
     expect(await f.live.reconcileFormations()).toBe(1)
     const after = await f.stored()
     expect(after.cohort.formation).toMatchObject({
       state: 'canceled',
-      decidedAt: DECISION_AT,
+      decidedAt: SETTLED_AT,
       paidSeats: 1,
     })
     expect(after.enrollments.find((item) => item.id === held.holdId)?.status).toBe('released')
@@ -132,7 +140,7 @@ describe('formação da turma oficial com mínimo de crianças pagas', () => {
           cohortId: f.cohort.id,
           orderId: paid.purchase.orderId,
           componentId: paid.purchase.componentId,
-          canceledAt: DECISION_AT,
+          canceledAt: SETTLED_AT,
         },
       ],
     })
@@ -152,8 +160,58 @@ describe('formação da turma oficial com mínimo de crianças pagas', () => {
   test('turma sem mínimo não passa pela formação', async () => {
     const f = await setup(null)
     expect(await f.repository.cohortsForming()).toEqual([])
-    f.setTime(DECISION_AT)
+    f.setTime(SETTLED_AT)
     expect(await f.live.reconcileFormations()).toBe(0)
     expect((await f.hold()).status).toBe('held')
+  })
+
+  test('o mínimo só muda antes de vender; a cancelada não volta à venda sem ele', async () => {
+    const f = await setup(null)
+    await f.pay()
+    // Turma vendida sem a regra: pôr um mínimo agora a cancelaria.
+    expect(
+      await rejection(
+        f.live.updateCohort(admin, f.cohort.id, {
+          sale: { occurrencePriceCents: 8990, minimumPaidSeats: 5 },
+        }),
+      ),
+    ).toBeInstanceOf(LiveConflictError)
+    const g = await setup(2)
+    g.setTime(SETTLED_AT)
+    expect(await g.live.reconcileFormations()).toBe(1)
+    expect(
+      await rejection(
+        g.live.updateCohort(admin, g.cohort.id, { sale: { occurrencePriceCents: 8990 } }),
+      ),
+    ).toBeInstanceOf(LiveConflictError)
+    expect(await rejection(g.hold())).toBeInstanceOf(LiveConflictError)
+  })
+
+  test('o pagamento que chega depois do cancelamento vai para revisão, sem virar vaga', async () => {
+    const f = await setup(3)
+    const held = await f.hold()
+    f.setTime(SETTLED_AT)
+    expect(await f.live.reconcileFormations()).toBe(1)
+    const result = await f.live.confirmPurchasedSeat({
+      holdId: held.holdId,
+      cohortId: f.cohort.id,
+      occurrenceIds: (await f.stored()).sessions.map((session) => session.occurrenceId),
+      purchase: {
+        orderId: randomUUID(),
+        componentId: randomUUID(),
+        operationId: randomUUID(),
+        generation: 1,
+        continuationEndsAt: '2026-12-21T18:00:00.000Z',
+        exportEndsAt: '2027-02-19T18:00:00.000Z',
+      },
+    })
+    expect(result).toEqual({
+      kind: 'review',
+      reason:
+        'A turma foi cancelada por não juntar o mínimo de crianças: o valor volta ao pagador.',
+    })
+    expect((await f.stored()).enrollments.find((item) => item.id === held.holdId)?.status).not.toBe(
+      'active',
+    )
   })
 })

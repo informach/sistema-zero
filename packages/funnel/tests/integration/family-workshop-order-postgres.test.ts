@@ -21,10 +21,12 @@ import { createCourseCreditAuthorizationStore } from '../../src/server/family-or
 import {
   FamilyOrderConflictError,
   FamilyOrderValidationError,
+  PartialRefundRefusedError,
 } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { createWorkshopCancellations } from '../../src/server/family-order/workshop-cancellation'
 import { createWorkshopCancellationStore } from '../../src/server/family-order/workshop-cancellation-store'
+import { createFamilyWorkshopRefunds } from '../../src/server/family-order/workshop-refund-overview'
 import { createWorkshopWithdrawals } from '../../src/server/family-order/workshop-withdrawal'
 import { createWorkshopWithdrawalStore } from '../../src/server/family-order/workshop-withdrawal-store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
@@ -419,6 +421,64 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
     // A lista repete a compra na próxima volta: a operação já terminou e nada é devolvido de novo.
     expect(await cancellations.cycle()).toBe(0)
     expect(devolvidos).toHaveLength(1)
+    // A equipe vê a devolução na família (Admin › Família).
+    const [order] = await db.select().from(familyOrders).where(eq(familyOrders.id, view.orderId))
+    expect(await createFamilyWorkshopRefunds(db)(order?.familyId ?? '')).toEqual([
+      expect.objectContaining({
+        kind: 'cancellation',
+        orderId: view.orderId,
+        componentId,
+        state: 'refunded',
+        totalCents: 17980,
+        refundedCents: 17980,
+        note: null,
+      }),
+    ])
+  }, 60_000)
+
+  test('a devolução recusada (cartão) vai para a equipe financeira, com aviso no log e na família', async () => {
+    const ctx = setup()
+    const quote = await ctx.quote()
+    const view = await ctx.order(ctx.orderBody(quote))
+    expect(
+      await ctx.webhook(
+        paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-05T12:10:00.000Z'),
+        'cancelada-cartao',
+      ),
+    ).toBe(200)
+    await ctx.service.runCycle()
+    const componentId = ctx.members.commands[0]?.component.id ?? ''
+    const logs: string[] = []
+    const cancellations = createWorkshopCancellations({
+      store: createWorkshopCancellationStore(db),
+      source: {
+        canceledPurchases: async () => [
+          {
+            cohortId: ctx.cohortId,
+            orderId: view.orderId,
+            componentId,
+            canceledAt: '2026-12-09T17:00:00.000Z',
+          },
+        ],
+      },
+      refunds: {
+        async request() {
+          throw new PartialRefundRefusedError('A devolução parcial no cartão fica com a equipe.')
+        },
+      },
+      clock: () => new Date('2026-12-09T17:01:00.000Z'),
+      log: (message) => logs.push(message),
+    })
+    expect(await cancellations.cycle()).toBe(1)
+    expect(logs).toContain('family_order.workshop_cancellation_review')
+    const [order] = await db.select().from(familyOrders).where(eq(familyOrders.id, view.orderId))
+    expect(await createFamilyWorkshopRefunds(db)(order?.familyId ?? '')).toEqual([
+      expect.objectContaining({
+        state: 'review',
+        refundedCents: 0,
+        note: 'A devolução parcial no cartão fica com a equipe.',
+      }),
+    ])
   }, 60_000)
 
   test('texto trocado, criança de outra família ou corpo fora do autorizado: nada é gravado', async () => {

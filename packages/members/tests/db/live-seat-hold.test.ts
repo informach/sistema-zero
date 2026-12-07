@@ -189,8 +189,9 @@ describe.skipIf(!databaseUrl)('Vaga reservada na compra no PostgreSQL (0261)', (
       sale: { occurrencePriceCents: 8990, minimumPaidSeats: 2 },
     })
     expect(await f.repository.cohortsForming()).toContain(f.cohort.id)
-    // No prazo (72 h antes de 14/11, 17h), sem as duas pagas: cancelada e fora da busca.
-    f.setTime('2026-11-11T17:00:00.000Z')
+    // Depois do prazo (72 h antes de 14/11, 17h) e da folga de 10 minutos, sem as duas pagas:
+    // cancelada e fora da busca.
+    f.setTime('2026-11-11T17:10:00.000Z')
     expect(await f.live.reconcileFormations()).toBeGreaterThanOrEqual(1)
     expect(await f.repository.cohortsForming()).not.toContain(f.cohort.id)
     const stored = await f.repository.findCohort(f.cohort.id)

@@ -197,6 +197,17 @@ vira e acrescenta a cerca do perfil removido.
   os encontros `scheduled`. As vagas pagas ficam `active`, com a turma `canceled`.
   `holdSeat`/`holdGroup` recusam turma cancelada e turma formando depois do prazo; a vitrine
   (`cohortOffer`) some com elas e leva `formation` (estado, mínimo, prazo, pagas).
+- **Correções da revisão (07/12/2026):**
+  - a decisão espera 10 minutos depois do prazo (`LIVE_FORMATION_SETTLE_MS`), e a reserva da turma
+    formando vence no prazo (`formationCappedExpiry`): nenhum pagamento fica pendurado;
+  - pagamento que chega com a turma cancelada vira `review`, nunca vaga (`confirmPurchasedSeat` e
+    `confirmGroupBooking`; a reentrega de uma já confirmada segue igual);
+  - o mínimo só muda antes de qualquer venda ou reserva vigente, antes do prazo e sem formação
+    decidida (`assertFormationMinimumChangeable`); a turma cancelada nunca volta à venda, mesmo sem
+    o mínimo;
+  - uma turma com erro não segura as outras na decisão, e a varredura das reservas e a decisão rodam
+    independentes;
+  - a reserva só leva o mínimo ao texto do ingresso com a turma formando.
 - **Devolução:** `canceledPurchases()` (`POST /members/internal/commerce/workshop-cancellations`,
   só o funil) lista as compras pagas das turmas canceladas nos últimos 60 dias (vagas e a turma
   exclusiva paga); o funil devolve (`workshop-cancellation.ts`). Repositório:

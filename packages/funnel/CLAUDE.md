@@ -201,8 +201,13 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
     canceladas (`workshop-cancellations`), grava a operação de cada componente com pagamento
     confirmado e devolve cada pagamento inteiro com a chave
     `workshop-cancellation:<turma>:<componente>:<pagamento>` (repetir consulta). Recusa do Payments
-    ou pagamento sem id = `review` (a equipe); crédito aplicado não volta como dinheiro. Teste: o
-    caso da turma cancelada em `tests/integration/family-workshop-order-postgres.test.ts`.
+    ou pagamento sem id = `review` (a equipe); crédito aplicado não volta como dinheiro. ⚠️ O cartão
+    SEMPRE cai em `review`: o Payments não faz devolução parcial no cartão
+    (`PARTIAL_REFUND_NOT_SUPPORTED`), e o estorno integral é da equipe no Admin. Por isso o
+    `review` vai ao log (`family_order.workshop_cancellation_review`) e aparece no Admin › Família
+    (`workshopRefunds` da visão da saída antecipada, `workshop-refund-overview.ts`, que mostra
+    também as desistências da turma exclusiva). Members fora não para as operações já gravadas.
+    Teste: os casos da turma cancelada em `tests/integration/family-workshop-order-postgres.test.ts`.
   - **Compra que fecha sem pagamento (07/12/2026):** com o pedido `canceled` (cobrança recusada,
     vencida ou falha) ou `expired` (pedido parado), `releaseWorkshopHolds` em
     `checkout-components.ts` devolve na hora a vaga (`release`, o `participantId`) ou a turma

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
   LIVE_FORMATION_DECISION_HOURS,
+  LIVE_FORMATION_SETTLE_MS,
   liveCohortSaleIssue,
   liveCohortSaleOf,
   liveFormationDecision,
@@ -33,7 +34,11 @@ describe('formação da turma oficial (técnica 08, seção 11)', () => {
     const base = { state: 'forming' as const, minimumPaidSeats: 4, groupPaid: false, decisionAt }
     expect(liveFormationDecision({ ...base, paidSeats: 3, now: before })).toBe('wait')
     expect(liveFormationDecision({ ...base, paidSeats: 4, now: before })).toBe('confirm')
-    expect(liveFormationDecision({ ...base, paidSeats: 3, now: at })).toBe('cancel')
+    // No prazo, ainda espera os pagamentos que estão chegando; depois da folga, cancela.
+    expect(liveFormationDecision({ ...base, paidSeats: 3, now: at })).toBe('wait')
+    expect(
+      liveFormationDecision({ ...base, paidSeats: 3, now: at + LIVE_FORMATION_SETTLE_MS }),
+    ).toBe('cancel')
     expect(liveFormationDecision({ ...base, paidSeats: 0, groupPaid: true, now: at })).toBe(
       'confirm',
     )

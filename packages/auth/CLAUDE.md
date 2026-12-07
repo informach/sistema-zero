@@ -949,7 +949,8 @@ completa (inclusive sem XP e arquivados), sem lock crossDB/2PC.
 `POST /auth/internal/profiles/ownership` é S2S protegido por token interno. Recebe `accountId`
 e `profileId` (UUID ou null), valida conta ativa e perfil ativo pertencente à conta, devolve
 somente `{ valid, name?, fullName? }` sem cache (`fullName` desde o lote 14, só com perfil). Null
-verifica a conta para uma vaga ainda sem perfil. **Desde 07/12/2026** o perfil também vale para
+verifica a conta para uma vaga ainda sem perfil. **Desde 07/12/2026**, com `familyAdult: true` no
+corpo (só o live do Members manda; o Institutions segue com a dona), o perfil também vale para
 OUTRO adulto da família da criança (o segundo responsável), pela régua da seleção da compra
 (`DrizzleFamilyCommerceAuthorityRepository.canSelectProfile`: pertença vigente com
 `manage_family`, conta ativa, família em estado de estudo, criança ativa, admitida e sob guarda da

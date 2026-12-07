@@ -2046,12 +2046,18 @@ describe('Auth admin routes (/auth/admin/users)', () => {
     const profileId = seedProfile(profilesRepo, { accountUserId: ownerId, name: 'Alice' })
     const path = '/auth/internal/profiles/ownership'
     const headers = { 'x-internal-token': INTERNAL_TOKEN }
+    const family = (accountId: string) => ({ accountId, profileId, familyAdult: true })
+    expect(await (await app.handle(post(path, family(guardianId), headers))).json()).toMatchObject({
+      valid: true,
+      fullName: 'Alice',
+    })
+    // Sem o pedido (o Institutions), o segundo responsável não passa: só a dona.
     expect(
       await (await app.handle(post(path, { accountId: guardianId, profileId }, headers))).json(),
-    ).toMatchObject({ valid: true, fullName: 'Alice' })
-    expect(
-      await (await app.handle(post(path, { accountId: strangerId, profileId }, headers))).json(),
     ).toEqual({ valid: false })
+    expect(await (await app.handle(post(path, family(strangerId), headers))).json()).toEqual({
+      valid: false,
+    })
     // O titular não passa pela régua da família.
     expect(
       await (await app.handle(post(path, { accountId: ownerId, profileId }, headers))).json(),

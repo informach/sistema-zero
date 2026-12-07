@@ -128,9 +128,14 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           if (body.profileId === null) return { valid: true, name: account.firstName }
           const [profile] = await deps.profiles.listActiveByIds([body.profileId])
           if (!profile) return { valid: false }
+          // O outro adulto da família só vale quando quem pergunta pede (`familyAdult`: a vaga da
+          // oficina, no live do Members). O Institutions segue com a dona da conta do perfil.
           if (
             profile.accountUserId !== account.id &&
-            !(await deps.familySelection?.canSelectProfile(account.id, profile.id, new Date()))
+            !(
+              body.familyAdult === true &&
+              (await deps.familySelection?.canSelectProfile(account.id, profile.id, new Date()))
+            )
           )
             return { valid: false }
           // `name` segue o nome público (as oficinas); `fullName` é o nome que os pais cadastraram
@@ -141,6 +146,7 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           body: t.Object({
             accountId: t.String({ format: 'uuid' }),
             profileId: t.Union([t.String({ format: 'uuid' }), t.Null()]),
+            familyAdult: t.Optional(t.Boolean()),
           }),
         },
       )

@@ -482,6 +482,8 @@ export class DrizzleLiveRepository implements LiveRepository {
       .where(
         sql`${liveCohorts.document}->>'status' = 'open' and ${liveCohorts.document}->'sale'->>'minimumPaidSeats' is not null and coalesce(${liveCohorts.document}->'formation'->>'state', 'forming') = 'forming'`,
       )
+      // Ordem estável: a busca seguinte não repete sempre as mesmas 100 deixando as outras.
+      .orderBy(sql`${liveCohorts.document}->>'createdAt'`, liveCohorts.id)
       .limit(100)
     return rows.map((row) => row.cohortId)
   }
@@ -492,6 +494,10 @@ export class DrizzleLiveRepository implements LiveRepository {
       .from(liveCohorts)
       .where(
         sql`${liveCohorts.document}->'formation'->>'state' = 'canceled' and (${liveCohorts.document}->'formation'->>'decidedAt')::timestamptz >= ${since.toISOString()}::timestamptz`,
+      )
+      .orderBy(
+        sql`(${liveCohorts.document}->'formation'->>'decidedAt')::timestamptz`,
+        liveCohorts.id,
       )
       .limit(100)
     return rows.map((row) => row.cohortId)

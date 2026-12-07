@@ -15,6 +15,11 @@ import { IdentityUuidSchema } from '../identity'
  */
 
 export const LIVE_FORMATION_DECISION_HOURS = 72
+/**
+ * Folga depois do prazo antes de cancelar: um pagamento feito antes do prazo ainda pode estar
+ * chegando ao Members. A venda fecha no prazo e a reserva da turma formando vence nele.
+ */
+export const LIVE_FORMATION_SETTLE_MS = 10 * 60_000
 export const LIVE_FORMATION_MINIMUM_MAX = 40
 
 export type LiveFormationState = 'forming' | 'confirmed' | 'canceled'
@@ -77,7 +82,7 @@ export function liveFormationDecision(input: {
   if (input.state !== 'forming') return 'none'
   if (input.groupPaid || !input.minimumPaidSeats || input.paidSeats >= input.minimumPaidSeats)
     return 'confirm'
-  return input.now >= Date.parse(input.decisionAt) ? 'cancel' : 'wait'
+  return input.now >= Date.parse(input.decisionAt) + LIVE_FORMATION_SETTLE_MS ? 'cancel' : 'wait'
 }
 
 /**

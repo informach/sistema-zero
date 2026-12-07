@@ -64,9 +64,11 @@ export function createWorkshopCancellations(
     refunds: PartialRefunds
     clock: () => Date
     newId?: () => string
+    log?: (message: string, meta?: Record<string, unknown>) => void
   }>,
 ) {
   const newId = deps.newId ?? (() => crypto.randomUUID())
+  const log = deps.log ?? (() => {})
 
   async function step(record: WorkshopCancellationRecord): Promise<WorkshopCancellationRecord> {
     if (record.state !== 'refunding') return record
@@ -103,6 +105,13 @@ export function createWorkshopCancellations(
     if (!record) return false
     try {
       const next = await step(record)
+      // A equipe financeira estorna pelo Admin (Família › devoluções de oficina).
+      if (next.state === 'review')
+        log('family_order.workshop_cancellation_review', {
+          operationId: next.operationId,
+          orderId: next.orderId,
+          note: next.note,
+        })
       next.attempts++
       await deps.store.save(
         next,
@@ -124,7 +133,16 @@ export function createWorkshopCancellations(
      */
     async cycle(limit = 20): Promise<number> {
       const now = deps.clock()
-      for (const purchase of await deps.source.canceledPurchases()) {
+      let purchases: Awaited<ReturnType<WorkshopCancellationSource['canceledPurchases']>> = []
+      try {
+        purchases = await deps.source.canceledPurchases()
+      } catch (error) {
+        // Members fora: as operações já gravadas seguem andando nesta volta.
+        log('family_order.workshop_cancellation_source_unavailable', {
+          message: error instanceof Error ? error.message : String(error),
+        })
+      }
+      for (const purchase of purchases) {
         const paid = await deps.store.payments(purchase.orderId, purchase.componentId)
         if (!paid.length) continue
         await deps.store.begin(

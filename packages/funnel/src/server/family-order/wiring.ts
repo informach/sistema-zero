@@ -37,6 +37,7 @@ import { gatewayRiderReviewReceipts } from './rider-review-receipt.gateway'
 import { createFamilyOrderStore } from './store'
 import { createWorkshopCancellations, type WorkshopCancellations } from './workshop-cancellation'
 import { createWorkshopCancellationStore } from './workshop-cancellation-store'
+import { createFamilyWorkshopRefunds } from './workshop-refund-overview'
 import { createWorkshopWithdrawals, type WorkshopWithdrawals } from './workshop-withdrawal'
 import { createWorkshopWithdrawalStore } from './workshop-withdrawal-store'
 
@@ -91,6 +92,7 @@ export function familyEarlyExits(
     refunds: gatewayPartialRefunds(gateway),
     clock: () => new Date(),
     log,
+    workshopRefunds: createFamilyWorkshopRefunds(db),
   })
   return earlyExits
 }
@@ -166,12 +168,14 @@ export function familyWorkshopWithdrawals(
 export function familyWorkshopCancellations(
   db: Database,
   gateway: GatewayClient,
+  log: (message: string, meta?: Record<string, unknown>) => void = () => {},
 ): WorkshopCancellations {
   workshopCancellations ??= createWorkshopCancellations({
     store: createWorkshopCancellationStore(db),
     source: gatewayWorkshopCancellationSource(gateway),
     refunds: gatewayPartialRefunds(gateway),
     clock: () => new Date(),
+    log,
   })
   return workshopCancellations
 }
@@ -219,7 +223,7 @@ export function startFamilyOrderCycle(
       { event: 'family_order.recurring_rider_cycle', run: () => riders.cycle() },
       {
         event: 'family_order.workshop_cancellation_cycle',
-        run: () => familyWorkshopCancellations(db, gateway).cycle(),
+        run: () => familyWorkshopCancellations(db, gateway, log).cycle(),
       },
       {
         event: 'family_order.workshop_withdrawal_cycle',
