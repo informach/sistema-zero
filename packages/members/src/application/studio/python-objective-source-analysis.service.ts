@@ -203,7 +203,21 @@ export class PythonObjectiveSourceAnalysisService {
           candidate.python.dependencyLock.pythonVersion !== version
         )
           throw new StudioPythonProjectCheckUnavailableError()
+        const expectedProjectId = candidate.id
+        const expectedConfiguration = canonicalJson({
+          runtime: candidate.runtime,
+          python: candidate.python,
+          extensions: candidate.installedExtensions.map(({ id, version }) => ({ id, version })),
+        })
         const snapshot = await awaitWithSignal(() => prepareSnapshot(candidate, { signal }), signal)
+        // ORIGINAL_EXECUTION_IDENTITY_FENCE_START
+        // A protected-material reader must never relabel the original execution SDK.
+        if (
+          snapshot.projectId !== expectedProjectId ||
+          canonicalJson(snapshot.configuration) !== expectedConfiguration
+        )
+          throw new StudioPythonProjectCheckUnavailableError()
+        // ORIGINAL_EXECUTION_IDENTITY_FENCE_END
         await authorize()
         sources.set(
           id,

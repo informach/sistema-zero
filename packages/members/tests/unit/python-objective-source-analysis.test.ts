@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import type { StudioPythonSourceBatchReport } from '@sistemazero/core/studio/python-source-analysis'
 import {
   createStudioPythonSourceReceipt,
@@ -7,6 +8,7 @@ import {
   studioPythonSourceScope,
   verifyStudioPythonSourceOpen,
 } from '@sistemazero/core/studio/python-source-service'
+import { preparePythonExecutionSnapshot } from '@sistemazero/studio/server-python-snapshot'
 import { pythonSourceTestReport } from '../../../core/tests/fixtures/python-source'
 import { pythonDistributionFixture } from '../../../studio-runtime/tests/python-distribution-fixture'
 import { capturePythonObjectiveReferences } from '../../src/application/studio/python-objective-references'
@@ -168,13 +170,14 @@ async function fixture() {
     },
     { preconnect: fetch.preconnect },
   )
-  const service = new PythonObjectiveSourceAnalysisService({
+  const serviceOptions = {
     runtimeUrl: 'https://runtime.example',
     runtimeToken: 'server-only-token',
     policy,
     authoring: { describe: () => structuredClone(current) },
     fetchImpl,
-  })
+  }
+  const service = new PythonObjectiveSourceAnalysisService(serviceOptions)
   const input = {
     userId: 'learner',
     accountId: 'family',
@@ -190,6 +193,7 @@ async function fixture() {
   return {
     input,
     service,
+    serviceOptions,
     project,
     checks,
     references,
@@ -377,4 +381,24 @@ test('a tampered report is discarded and a withdrawn permission also invalidates
   g.withdraw()
   await expect(result.attest()).rejects.toThrow('Lesson permission withdrawn')
   await result.retire()
+})
+
+test('material readers cannot relabel the project or its original execution SDK', async () => {
+  const f = await fixture()
+  const service = new PythonObjectiveSourceAnalysisService({
+    ...f.serviceOptions,
+    async prepareSnapshot(raw, options) {
+      const candidate = StudioProjectDocumentSchema.parse(raw)
+      if (candidate.programmingLanguage !== 'python') throw new Error('Expected Python')
+      candidate.runtime = f.selection
+      candidate.python.dependencyLock.runtimeManifestSha256 = f.selection.manifestSha256
+      return preparePythonExecutionSnapshot(candidate, options)
+    },
+  })
+  const pending = service.analyze(f.input).then(async (result) => {
+    await result.retire()
+    return result
+  })
+  await expect(pending).rejects.toThrow('verificação Python está indisponível')
+  expect(f.calls.some((path) => path === '/v1/python/source-inputs')).toBe(false)
 })
