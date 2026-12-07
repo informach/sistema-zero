@@ -42,8 +42,10 @@ export const proxy = createMemberProxy({
   // A ajuda de quem não consegue entrar mora debaixo do `/ajuda` logado e é pública.
   publicPaths: ['/ajuda/entrar'],
   // A entrada das portas do funil volta depois do login (o `next` é conferido em `lib/login-next`).
-  // O aceite do convite de outro responsável também volta (#32).
-  loginReturnPaths: ['/conta/assinar', '/minha-familia/responsaveis/convite'],
+  // A Minha família (e as subrotas, entre elas o aceite do convite de outro responsável, #32)
+  // também volta: é para onde a "Área dos pais" do Kids leva, em aba nova (07/12/2026). Subrota
+  // fora da lista do `login-next` cai no Início.
+  loginReturnPaths: ['/conta/assinar', '/minha-familia'],
 })
 
 export const config = {

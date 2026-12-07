@@ -454,6 +454,10 @@ const common: Record<string, string[]> = {
   ],
   'community-kids': [
     'STUDIO_AI_RECONCILE_CRON_SECRET',
+    // O endereço do Sistema Zero Família: a "Área dos pais" do menu, o "Eu sou responsável" do
+    // login e os endereços antigos `/pais/*` levam para lá (07/12/2026, na staging por referência
+    // ao domínio do `community`). Sem ela, o Kids mostra a página que explica onde fica.
+    'COMMUNITY_URL',
     'FUNNEL_URL',
     'STUDIO_PYTHON_FRAME_ORIGINS',
     'STUDIO_PYTHON_RUNTIME_URL',
