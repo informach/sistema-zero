@@ -9,7 +9,7 @@ import type {
   BandTrackSummary,
   BandTrackView,
 } from '@sistemazero/core/band-tracks'
-import type { CourseOrigin } from '@sistemazero/core/course/distribution'
+import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
 import { DomainError } from '../shared/errors'
 
 /** Trilhas por faixa (T6): a autoria das trilhas por área e faixa. */
@@ -113,6 +113,16 @@ export interface BandTrackRepository {
 export interface OpenableTrackItem {
   readonly kind: BandTrackItemKind
   readonly id: string
+  /**
+   * A distribuição do curso, para a regra de quem a sessão serve (`courseServesSession`: o app,
+   * a cópia da Jornada, o destino Escola). `null` na atividade.
+   */
+  readonly distribution: {
+    readonly origin: CourseOrigin
+    readonly destination: CourseDestination | null
+    readonly audience: 'kids' | 'adult'
+    readonly learner: 'child' | 'parents'
+  } | null
   readonly slug: string | null
   readonly title: string
   readonly coverImageUrl: string | null
@@ -138,8 +148,16 @@ export interface LearnerTrackReader {
   byIds(ids: readonly string[], viewer: BandTrackAudience): Promise<PublishedBandTrack[]>
   /** Os cursos "para todas as idades" que o público pode abrir. */
   allAgesCourses(audience: BandTrackAudience): Promise<OpenableTrackItem[]>
-  /** Dos cursos pedidos, os que a pessoa concluiu (o evento de curso concluído). */
-  completedCourses(userId: string, courseIds: readonly string[]): Promise<Set<string>>
+  /**
+   * Dos cursos pedidos, os que a pessoa concluiu no público dela: o evento de curso concluído (o
+   * perfil antigo pode ter o mesmo UUID da conta); no curso para pais, que não gera XP, todas as
+   * aulas no ar concluídas.
+   */
+  completedCourses(
+    userId: string,
+    audience: BandTrackAudience,
+    courseIds: readonly string[],
+  ): Promise<Set<string>>
   /** Das atividades pedidas, as que a criança concluiu (uma tentativa concluída). */
   completedActivities(profileId: string, activityIds: readonly string[]): Promise<Set<string>>
 }

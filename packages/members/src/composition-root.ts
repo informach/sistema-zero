@@ -1900,6 +1900,11 @@ export async function createApplication(env: Env): Promise<Application> {
         clock,
       }),
       learnerTracks: new LearnerTracksService({
+        actors: createCurrentLearningActorHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        }),
         reader: new DrizzleLearnerTrackReader(db),
         bands: learnerBands.service,
       }),

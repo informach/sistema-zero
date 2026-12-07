@@ -370,19 +370,21 @@ export function bandCoverageView(
     })
   }
   const byComponent = new Map<string, { code: string; text: string; items: BandCoverageItem[] }[]>()
+  // A etapa entra na chave: o EI03EF (escuta e fala) e o EF12EF (Educação Física) não se misturam.
   for (const skill of bnccSkillsForBand(band)) {
-    const list = byComponent.get(skill.component) ?? []
+    const key = `${skill.code.slice(0, 2)}:${skill.component}`
+    const list = byComponent.get(key) ?? []
     list.push({
       code: skill.code,
       text: skill.text,
       items: itemsFor((fact) => fact.bnccCodes.includes(skill.code)),
     })
-    byComponent.set(skill.component, list)
+    byComponent.set(key, list)
   }
   const components = [...byComponent.entries()]
-    .map(([component, skills]) => ({
-      component,
-      label: bnccComponentLabel(skills[0]?.code ?? component),
+    .map(([key, skills]) => ({
+      component: key,
+      label: bnccComponentLabel(skills[0]?.code ?? key),
       total: skills.length,
       covered: skills.filter((skill) => skill.items.length > 0).length,
       skills,

@@ -177,4 +177,16 @@ describe('cobertura da BNCC por faixa', () => {
     ).toHaveLength(1)
     expect(view.socio).toHaveLength(6)
   })
+
+  test('na Faísca, a Educação Infantil e o Ensino Fundamental ficam em grupos separados', () => {
+    const view = bandCoverageView('faisca', [])
+    const keys = view.components.map((component) => component.component)
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(keys.some((key) => key.startsWith('EI:'))).toBe(true)
+    expect(keys.some((key) => key.startsWith('EF:'))).toBe(true)
+    for (const component of view.components)
+      expect(
+        component.skills.every((skill) => skill.code.startsWith(component.component.slice(0, 2))),
+      ).toBe(true)
+  })
 })

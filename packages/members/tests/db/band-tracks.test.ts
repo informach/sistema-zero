@@ -197,9 +197,42 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
     const perfil = randomUUID()
     await connection.sql`insert into members.xp_events (id, user_id, audience, source_type, source_id, amount, created_at)
       values (${randomUUID()}, ${perfil}, 'kids', 'course_complete', ${jornada.base}, 100, now())`
-    expect([...(await reader.completedCourses(perfil, [jornada.base, jornada.tres]))]).toEqual([
-      jornada.base,
-    ])
+    expect([
+      ...(await reader.completedCourses(perfil, 'kids', [jornada.base, jornada.tres])),
+    ]).toEqual([jornada.base])
+    // O mesmo UUID como conta adulta não herda o progresso do perfil (e vice-versa).
+    expect(await reader.completedCourses(perfil, 'adult', [jornada.base])).toEqual(new Set())
+    // Curso para pais não gera XP: concluído = todas as aulas no ar concluídas.
+    const pais = randomUUID()
+    const modulo = randomUUID()
+    const aulas = [randomUUID(), randomUUID()]
+    await connection.sql.unsafe(
+      `insert into members.courses (id, slug, title, audience, learner, origin, destination, status, created_at, updated_at)
+       values ($1, $2, 'Autismo no dia a dia', 'kids', 'parents', 'app_specific', 'familia', 'published', now(), now())`,
+      [pais, `pais-${pais}`],
+    )
+    await connection.sql.unsafe(
+      `insert into members.modules (id, course_id, title, sort_order, created_at, updated_at)
+       values ($1, $2, 'Um', 0, now(), now())`,
+      [modulo, pais],
+    )
+    for (const [index, aula] of aulas.entries())
+      await connection.sql.unsafe(
+        `insert into members.lessons (id, module_id, course_id, slug, title, sort_order, created_at, updated_at)
+         values ($1, $2, $3, $4, 'Aula', $5, now(), now())`,
+        [aula, modulo, pais, `aula-${index}`, index],
+      )
+    const conta = randomUUID()
+    const concluir = (aula: string) =>
+      connection.sql.unsafe(
+        `insert into members.lesson_completions (id, user_id, subject_kind, lesson_id, course_id, completed_at)
+         values ($1, $2, 'adult_account', $3, $4, now())`,
+        [randomUUID(), conta, aula, pais],
+      )
+    await concluir(aulas[0] as string)
+    expect(await reader.completedCourses(conta, 'adult', [pais])).toEqual(new Set())
+    await concluir(aulas[1] as string)
+    expect(await reader.completedCourses(conta, 'adult', [pais])).toEqual(new Set([pais]))
     expect(await reader.completedActivities(perfil, [randomUUID()])).toEqual(new Set())
   })
 

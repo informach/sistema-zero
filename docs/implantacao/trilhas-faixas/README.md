@@ -162,4 +162,8 @@ fast-forward, sem push.
   gravados pela licença do perfil, missões e busca do Zappy). O 423 da trava saiu.
 - **Decisão (expandir e contrair):** `careerLock` segue nas respostas, sempre destravado, até as telas
   pararem de lê-lo (U1/U2); sai no lote final.
+- Revisão do T6b/T6c: a leitura usa a sessão própria conferida (como o `/gamification/me`) e a regra
+  de distribuição do curso; o progresso é do público certo (adulto e perfil de mesmo id não se
+  misturam) e o curso para pais conta pelas aulas; desafio só da faixa seguinte; a cobertura separa
+  Educação Infantil de Ensino Fundamental.
 

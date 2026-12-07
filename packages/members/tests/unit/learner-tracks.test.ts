@@ -11,10 +11,26 @@ import {
 
 const ANA = '00000000-0000-4000-8000-000000000001'
 const CONTA = '00000000-0000-4000-8000-0000000000aa'
+const SESSAO = '00000000-0000-4000-8000-0000000000bb'
+const EXPIRA = '2099-01-01T00:00:00.000Z'
+const CRIANCA = {
+  kind: 'learner_profile',
+  actor: { userId: CONTA, profileId: ANA, sessionId: SESSAO },
+  sessionExpiresAt: EXPIRA,
+} as const
+const ADULTO = {
+  kind: 'adult_account',
+  accountId: CONTA,
+  sessionId: SESSAO,
+  sessionExpiresAt: EXPIRA,
+} as const
+const KIDS = { app: 'kids', subjectKind: 'learner_profile', schoolStaff: false } as const
+const FAMILIA = { app: 'familia', subjectKind: 'adult_account', schoolStaff: false } as const
 
 const item = (id: string, extra: Partial<OpenableTrackItem> = {}): OpenableTrackItem => ({
   kind: 'course',
   id,
+  distribution: null,
   slug: id,
   title: id,
   coverImageUrl: null,
@@ -38,7 +54,7 @@ const trilha = (
   items,
 })
 
-const KIDS: PublishedBandTrack[] = [
+const TRILHAS_KIDS: PublishedBandTrack[] = [
   trilha('jornada', null, [item('farol'), item('cade')]),
   trilha('faisca', 'faisca', [item('moedas')]),
   trilha('explorador', 'explorador', [item('farol'), item('jardim')], 'construtor'),
@@ -52,9 +68,12 @@ const CONSTRUTOR = trilha('construtor', 'construtor', [
 
 function montar(band: AgeBand | null) {
   const pedidos: { ids: readonly string[]; viewer: BandTrackAudience }[] = []
+  const audiences: BandTrackAudience[] = []
   const reader: LearnerTrackReader = {
     async published(audience) {
-      return audience === 'kids' ? KIDS : [trilha('realizador', 'realizador', [item('vilao')])]
+      return audience === 'kids'
+        ? TRILHAS_KIDS
+        : [trilha('realizador', 'realizador', [item('vilao')])]
     },
     async byIds(ids, viewer) {
       pedidos.push({ ids, viewer })
@@ -63,7 +82,8 @@ function montar(band: AgeBand | null) {
     async allAgesCourses() {
       return [item('cade'), item('todas')]
     },
-    async completedCourses(_user, ids) {
+    async completedCourses(_user, audience, ids) {
+      audiences.push(audience)
       return new Set(ids.filter((id) => id === 'farol' || id === 'nave'))
     },
     async completedActivities(_profile, ids) {
@@ -72,16 +92,29 @@ function montar(band: AgeBand | null) {
   }
   const view: LearnerAgeBandView = { band, source: 'age', classEndsOn: null, stale: false }
   const service = new LearnerTracksService({
+    actors: {
+      async resolve(actor) {
+        return {
+          actor,
+          identity:
+            actor.kind === 'learner_profile'
+              ? { kind: 'learner_profile', profileId: actor.actor.profileId }
+              : { kind: 'adult_account', accountId: actor.accountId },
+          validUntil: new Date(Date.now() + 2000).toISOString(),
+          assertCurrent: () => Date.now(),
+        } as never
+      },
+    },
     reader,
     bands: { ofProfiles: async (ids) => new Map(ids.map((id) => [id, view])) },
   })
-  return { service, pedidos }
+  return { service, pedidos, audiences }
 }
 
 describe('o que quem aprende vê (T6b)', () => {
   test('a criança do Explorador: oficial, desafio, livre, todas as idades e para relembrar', async () => {
     const { service, pedidos } = montar('explorador')
-    const view = await service.forLearner({ kind: 'learner_profile', profileId: ANA })
+    const view = await service.forLearner(CRIANCA, KIDS)
     expect(view.official.map((track) => [track.id, track.done, track.total])).toEqual([
       ['explorador', 1, 2],
     ])
@@ -103,28 +136,47 @@ describe('o que quem aprende vê (T6b)', () => {
 
   test('sem faixa: só as livres e todas as idades; a trilha de outra faixa não abre', async () => {
     const { service } = montar(null)
-    const view = await service.forLearner({ kind: 'learner_profile', profileId: ANA })
+    const view = await service.forLearner(CRIANCA, KIDS)
     expect([view.official, view.review, view.challenges]).toEqual([[], [], null])
     expect(view.free.map((track) => track.id)).toEqual(['jornada'])
-    expect(
-      await service
-        .track({ kind: 'learner_profile', profileId: ANA }, 'faisca')
-        .catch((error) => error),
-    ).toBeInstanceOf(BandTrackError)
+    expect(await service.track(CRIANCA, KIDS, 'faisca').catch((error) => error)).toBeInstanceOf(
+      BandTrackError,
+    )
   })
 
   test('a trilha de onde vem o desafio abre só com os itens de desafio', async () => {
     const { service } = montar('explorador')
-    const track = await service.track({ kind: 'learner_profile', profileId: ANA }, 'construtor')
+    const track = await service.track(CRIANCA, KIDS, 'construtor')
     expect(track.items.map((course) => course.id)).toEqual(['nave', 'placar'])
     expect([track.done, track.total, track.objective]).toEqual([2, 2, 'Objetivo de construtor'])
   })
 
   test('o adulto é Realizador e vê as trilhas dos adultos', async () => {
     const { service } = montar('explorador')
-    const view = await service.forLearner({ kind: 'adult_account', accountId: CONTA })
+    const view = await service.forLearner(ADULTO, FAMILIA)
     expect(view.band.band).toBe('realizador')
     expect(view.official.map((track) => track.id)).toEqual(['realizador'])
     expect(view.challenges).toBeNull()
+  })
+
+  test('revisão: o progresso é do público da pessoa; a sessão filtra o curso que ela não abre', async () => {
+    const { service, audiences } = montar('explorador')
+    await service.forLearner(CRIANCA, KIDS)
+    expect(new Set(audiences)).toEqual(new Set(['kids']))
+    // O curso da Família (para pais) na trilha livre não aparece na sessão do Kids.
+    TRILHAS_KIDS[0] = trilha('jornada', null, [
+      item('farol'),
+      item('cade'),
+      item('pais', {
+        distribution: {
+          origin: 'app_specific',
+          destination: 'familia',
+          audience: 'kids',
+          learner: 'parents',
+        },
+      }),
+    ])
+    const view = await service.forLearner(CRIANCA, KIDS)
+    expect(view.free[0]?.items.map((course) => course.id)).toEqual(['farol', 'cade'])
   })
 })

@@ -55,6 +55,15 @@
   com a regra da Jornada única no adulto; atividade no ar só no Kids); trilha sem item visível some.
   "Para todas as idades" = cursos `all_ages` fora das livres. Concluído = o evento `course_complete`
   do curso (um curso, um progresso em todas as trilhas) ou a tentativa concluída da atividade.
+- **Revisão do T6b/T6c:** quem lê é a sessão própria conferida pela autoridade
+  (`ownPersonaActor` na rota recusa responsável, crachá e atendimento; `CurrentLearningActorAuthority`
+  no serviço, como no `/gamification/me`; a faixa respeita a janela da sessão); o curso passa também
+  pela regra de distribuição da sessão (`courseServesSession`: app, cópia da Jornada, destino
+  Escola); o progresso é do público da pessoa (`xp_events.audience`: o perfil antigo pode ter o UUID
+  da conta) e, no curso para pais (sem XP), é todas as aulas no ar concluídas; a trilha desafio só
+  usa as seguintes da faixa seguinte, na ordem das oficiais; "todas as idades" não repete curso de
+  trilha visível; a cobertura agrupa por etapa e componente (EI ≠ EF na Faísca). Limite conhecido:
+  antes da conversão J7, quem concluiu a cópia `-adulto` vê o canônico como não concluído.
 - **Cobertura da BNCC** (T6c, `GET /members/admin/band-coverage/:band`, equipe): cada habilidade dos
   anos de referência da faixa (`bnccSkillsForBand`) e cada competência socioemocional com os itens
   das trilhas PUBLICADAS da faixa que a trabalham (`bandCoverageView` do core). Curso: as do curso e

@@ -1,5 +1,6 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { BandTrackAudience, BandTrackItemKind } from '@sistemazero/core/band-tracks'
+import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
 import { and, eq, inArray, isNotNull, type SQL, sql } from 'drizzle-orm'
 import type {
   LearnerTrackReader,
@@ -8,7 +9,7 @@ import type {
 } from '../../../domain/band-tracks/band-tracks'
 import { ACTIVITY_REVISION_ACTIVE } from './activity-catalogue.reader'
 import type { Database } from './db'
-import { activityAttempts, xpEvents } from './schema'
+import { activityAttempts } from './schema'
 
 /** O curso que o público pode abrir: no ar, gravado e do app (a regra da Jornada única no adulto). */
 function courseOpenable(audience: BandTrackAudience): SQL {
@@ -30,6 +31,10 @@ interface ItemRow {
   track_id: string
   kind: BandTrackItemKind
   id: string
+  origin: CourseOrigin | null
+  destination: CourseDestination | null
+  audience: 'kids' | 'adult' | null
+  learner: 'child' | 'parents' | null
   slug: string | null
   title: string
   cover_image_url: string | null
@@ -41,6 +46,15 @@ function item(row: ItemRow): OpenableTrackItem {
   return {
     kind: row.kind,
     id: row.id,
+    distribution:
+      row.kind === 'course' && row.origin && row.audience && row.learner
+        ? {
+            origin: row.origin,
+            destination: row.destination,
+            audience: row.audience,
+            learner: row.learner,
+          }
+        : null,
     slug: row.slug,
     title: row.title,
     coverImageUrl: row.cover_image_url,
@@ -74,7 +88,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     )
     const items = await this.db.execute<ItemRow>(sql`
       select i.track_id, i.kind, coalesce(i.course_id, i.activity_id) as id,
-        c.slug, coalesce(c.title, r.title, '') as title, c.cover_image_url,
+        c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, '') as title, c.cover_image_url,
         coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge
       from members.editorial_track_items i
       left join members.courses c on c.id = i.course_id
@@ -115,7 +129,8 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
 
   async allAgesCourses(audience: BandTrackAudience): Promise<OpenableTrackItem[]> {
     const rows = await this.db.execute<ItemRow>(sql`
-      select null as track_id, 'course' as kind, c.id, c.slug, c.title, c.cover_image_url,
+      select null as track_id, 'course' as kind, c.id, c.origin, c.destination,
+        c.audience::text as audience, c.learner, c.slug, c.title, c.cover_image_url,
         c.age_band, false as challenge
       from members.courses c
       where c.all_ages and ${courseOpenable(audience)}
@@ -123,19 +138,37 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     return [...rows].map(item)
   }
 
-  async completedCourses(userId: string, courseIds: readonly string[]): Promise<Set<string>> {
+  async completedCourses(
+    userId: string,
+    audience: BandTrackAudience,
+    courseIds: readonly string[],
+  ): Promise<Set<string>> {
     if (courseIds.length === 0) return new Set()
-    const rows = await this.db
-      .selectDistinct({ id: xpEvents.sourceId })
-      .from(xpEvents)
-      .where(
-        and(
-          eq(xpEvents.userId, userId),
-          eq(xpEvents.sourceType, 'course_complete'),
-          inArray(xpEvents.sourceId, [...courseIds]),
-        ),
-      )
-    return new Set(rows.flatMap((row) => (row.id ? [row.id] : [])))
+    const ids = sql.join(
+      courseIds.map((id) => sql`${id}::uuid`),
+      sql`, `,
+    )
+    const subject = audience === 'kids' ? 'learner_profile' : 'adult_account'
+    const rows = await this.db.execute<{ id: string }>(sql`
+      select x.source_id as id from members.xp_events x
+      where x.user_id = ${userId}::uuid and x.audience = ${audience}
+        and x.source_type = 'course_complete' and x.source_id in (${ids})
+      union
+      select c.id from members.courses c
+      where c.id in (${ids}) and c.learner = 'parents'
+        and exists (
+          select 1 from members.lessons l join members.modules m on m.id = l.module_id
+          where l.course_id = c.id and l.is_published and l.archived_at is null
+            and m.archived_at is null)
+        and not exists (
+          select 1 from members.lessons l join members.modules m on m.id = l.module_id
+          where l.course_id = c.id and l.is_published and l.archived_at is null
+            and m.archived_at is null
+            and not exists (
+              select 1 from members.lesson_completions lc
+              where lc.lesson_id = l.id and lc.user_id = ${userId}::uuid
+                and lc.subject_kind = ${subject}))`)
+    return new Set([...rows].map((row) => row.id))
   }
 
   async completedActivities(
