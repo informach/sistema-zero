@@ -554,6 +554,88 @@ describe('ProjectList — a nova criação da Cena Viva (Faísca e Explorador, C
     expect(screen.queryByRole('dialog', { name: question })).toBeNull()
   })
 
+  it('Faísca com outros jogos liberados: "Outro jogo" pela figura (nada liberado é retirado)', async () => {
+    for (const props of [
+      { allowedExtensions: ['cena-viva', 'game-2d'] },
+      { allowedExtensions: ['cena-viva'], cenaVivaOtherGames: true },
+    ]) {
+      const view = render(
+        <ProjectList onOpenProject={() => {}} theme="light" cenaVivaCreation="faisca" {...props} />,
+      )
+      fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+      const dialog = await screen.findByRole('dialog', { name: question })
+      // Sem texto de dica na Faísca: o nome é só o título (a figura e o "Ouvir" fazem o resto).
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Outro jogo' }))
+      expect(await screen.findByRole('dialog', { name: t('projects.newModal.title') })).toBeTruthy()
+      view.unmount()
+    }
+  })
+
+  it('Faísca: a pergunta é dita no próprio toque de "Novo projeto" (o iOS só libera a voz assim)', async () => {
+    const spoken: string[] = []
+    const win = window as unknown as Record<string, unknown>
+    const before = { synth: win.speechSynthesis, utterance: win.SpeechSynthesisUtterance }
+    win.speechSynthesis = {
+      cancel() {},
+      getVoices: () => [],
+      speak: (utterance: { text: string }) => spoken.push(utterance.text),
+    }
+    win.SpeechSynthesisUtterance = class {
+      lang = ''
+      rate = 1
+      voice: unknown = null
+      constructor(public text: string) {}
+    }
+    try {
+      render(
+        <ProjectList
+          onOpenProject={() => {}}
+          theme="light"
+          cenaVivaCreation="faisca"
+          allowedExtensions={['cena-viva']}
+        />,
+      )
+      fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+      // Antes de a janela (sob demanda) chegar: a fala saiu de dentro do clique.
+      expect(spoken).toEqual([`${question} No palco ou Na mesa 3D?`])
+      const dialog = await screen.findByRole('dialog', { name: question })
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Ouvir: Na mesa 3D' }))
+      expect(spoken.at(-1)).toContain('Na mesa 3D. Os personagens ficam em pé')
+    } finally {
+      // Sem voz antes (happy-dom): a chave sai, para o "Ouvir" não aparecer nos casos seguintes.
+      if (before.synth === undefined) delete win.speechSynthesis
+      else win.speechSynthesis = before.synth
+      if (before.utterance === undefined) delete win.SpeechSynthesisUtterance
+      else win.SpeechSynthesisUtterance = before.utterance
+    }
+  })
+
+  it('a falha diz o porquê: a recusa do servidor ou a rede', async () => {
+    const { StudioCreationRefusedError } = await import('@sistemazero/core/studio/creation-refusal')
+    for (const [error, text] of [
+      [new StudioCreationRefusedError('Conclua um curso.'), 'ainda não está liberado para você'],
+      [new TypeError('Failed to fetch'), 'Confira a internet'],
+    ] as const) {
+      const view = render(
+        <ProjectList
+          onOpenProject={() => {}}
+          theme="light"
+          cenaVivaCreation="faisca"
+          allowedExtensions={['cena-viva']}
+          authorizeJavaScript={async () => {
+            throw error
+          }}
+        />,
+      )
+      fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+      const dialog = await screen.findByRole('dialog', { name: question })
+      fireEvent.click(within(dialog).getByRole('button', { name: 'No palco' }))
+      const alert = await within(dialog).findByRole('alert')
+      expect(alert.textContent?.includes(text)).toBe(true)
+      view.unmount()
+    }
+  })
+
   it('sem a Cena Viva liberada, "Novo projeto" é a janela de sempre', async () => {
     render(
       <ProjectList

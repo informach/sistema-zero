@@ -63,7 +63,9 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
   Liberada no C7b-a (07/12/2026), com a trava da voz gravada no lugar: o projeto vai ao Mural e ao
   mural da escola, é remixado e vira modelo de aula. O teste com crianças da proposta (passo 6)
   fica com a equipe antes da promoção à produção.
-- As falas gravadas são sons do projeto chamados `fala-<n>` (o gravador do C5).
+- As falas gravadas são sons do projeto com a marca `capture: 'microphone'`, posta pelo gravador
+  do C5. Desde a revisão de 07/12/2026 (cfcf123a86), só a marca conta como voz da criança; o nome
+  (`fala-<n>`) é só o nome do som e não identifica nada.
 
 ### O palco 2D (C3)
 
@@ -107,9 +109,12 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
   ela, nem gravador nem o bloco "falar" nas paletas.
 - Com ela, o menu do "falar" oferece "gravar uma fala": uma opção-ação do campo de ator, que só
   dispara pela escolha no menu e nunca fica no bloco. O gravador (`SpeechRecorderDialog`,
-  MediaRecorder, até 15 s) guarda o som como `fala-<n>` pelo `addAsset`. A voz não é transcrita;
-  fica no projeto e vai com ele (nuvem, export, quem acompanha). A gravação é sempre `fala-<n>` no
-  codec e na IR.
+  MediaRecorder, até 15 s) guarda o som pelo `addAsset` com a marca `capture: 'microphone'`
+  (`NewAssetInput.capture`), e é a marca que identifica a voz da criança nas travas. O nome
+  `fala-<n>` é só o nome que o gravador dá; um som com esse nome enviado do computador é um som
+  qualquer. A voz não é transcrita; fica no projeto e vai com ele (nuvem, export, quem acompanha).
+  No codec e na IR, o bloco "falar" aceita só nomes `fala-<n>` (a opção "gravar uma fala" não
+  entra por código).
 - Permissão `microphone` no manifesto: abrir projeto a aceita (`projectValidation.ts`, permissão
   do editor com consentimento próprio); a prévia nunca recebe o microfone.
 
@@ -239,6 +244,10 @@ Feito na frente "trilhas por faixa" (worktree `D:/sz-trilhas-faixas-20261207`), 
 
 ## C7b-b: os cursos na trilha, a Ponte com o `auto` e a espera da mesa 3D (07/12/2026)
 
+> **Antes de qualquer promoção à produção:** a liberação da Cena Viva está no código (C7b-a), mas
+> o teste com crianças da faixa Faísca e a conferência num tablet de verdade (passo 6 da proposta)
+> ficam com a equipe e vêm antes. A promoção à produção é decisão da Helena.
+
 Feito na frente "trilhas por faixa" (worktree `D:/sz-trilhas-faixas-20261207`), sem migration.
 
 ### Os 7 cursos na trilha Criação de Jogos · Faísca
@@ -276,7 +285,9 @@ Feito na frente "trilhas por faixa" (worktree `D:/sz-trilhas-faixas-20261207`), 
 - **Script idempotente** `scripts/cursos/trilha-por-faixa.ts` (`inspecionar`, `marcar`, `trilha`),
   pelo `railway ssh` no `members`, como os outros scripts de `scripts/cursos/`. Ele marca os cursos
   já importados e cria a trilha em rascunho, ou põe os cursos nela, na ordem. O planejamento é puro e
-  testado (`scripts/cursos/lib/trilha-por-faixa.ts`); a trilha não é publicada pelo script.
+  testado (`scripts/cursos/lib/trilha-por-faixa.ts`); a trilha não é publicada pelo script. Uma
+  trilha já publicada não muda: o PATCH só de itens a mantém no ar e as crianças veriam na hora. Só
+  com `--trilha-publicada`, que mostra os itens de antes e de depois (o remoto confere de novo).
 - **Passo a passo** (importar, marcar, publicar, pôr na trilha na ordem; também à mão no Admin):
   `docs/operations/cursos-passo-a-passo.md`, "Faixa, marcações e trilha por faixa".
 - O item 1 da proposta, "Meu primeiro desenho no Pinta" (`jornada-faisca-extra-2`), é outro curso:
@@ -375,3 +386,17 @@ Registrado aqui e avisado à Helena no fim de cada lote.
 - Local: só Biome nos arquivos mexidos e um arquivo de teste por vez.
 - CI do GitHub: branch temporária `qa/cena-viva-20261207`,
   `gh workflow run ci.yml --ref <branch> -f services=auto`, apagada no fim.
+
+### Revisão do C7b-a (07/12)
+
+- "Outro jogo" volta para a Faísca que tem outros jogos liberados (`StudioTier.cenaVivaOtherGames`
+  no tier: qualquer bloco que não seja da Cena Viva, Python ou equipe), com figura e "Ouvir".
+- A pergunta do "Novo projeto" é falada no próprio toque (`cenaVivaStartSpeech.ts`), o que libera a
+  voz no iOS; todo texto falado também tem "Ouvir".
+- Recusa e falha separadas (`core/src/studio/creation-refusal.ts`): "Este jogo ainda não está
+  liberado para você. Chame um adulto para ajudar." e "Não deu para criar o jogo agora. Confira a
+  internet e tente de novo.", escritas e faladas.
+- O ponto de partida publicado de uma atividade da biblioteca com fala gravada é recusado na
+  entrega à criança (`activity-player.ts`, frase de quem só vê); a confirmação do material no Admin
+  só mede hash e tamanho, então a barreira fica na entrega.
+- A janela da escolha do palco só importa `art.ts` e `stageGrid.ts` (sem o codec nem a IR).

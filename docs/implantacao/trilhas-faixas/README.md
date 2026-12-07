@@ -470,7 +470,11 @@ fast-forward, sem push.
   - **C7b-b feito (07/12):** marcações e ordem dos 7 cursos em `faixa-faisca/trilha.json`
     (gerador), aplicadas por `scripts/cursos/trilha-por-faixa.ts` (marcar, trilha) em cada
     ambiente; o código da Cena Viva guarda o `auto`; `check-models-ready` espera a mesa 3D (perfil
-    de validação novo). Detalhes no README da Cena Viva.
+    de validação novo). O passo `trilha` não muda uma trilha já publicada sem `--trilha-publicada`.
+    Detalhes no README da Cena Viva.
+  - **Antes de qualquer promoção à produção:** a liberação da Cena Viva está no código (C7b-a), mas
+    o teste com crianças da Faísca e no tablet de verdade fica com a equipe e vem antes; a promoção
+    é decisão da Helena.
   4. `check-models-ready` das peças do Molda na mesa 3D antes de rodar.
   5. Teste num tablet de verdade (fica com a equipe; aqui, o que der em navegador).
   6. Com a equipe: vídeos, narração, PDFs, experiências e o quiz sem leitura dos 7 cursos.

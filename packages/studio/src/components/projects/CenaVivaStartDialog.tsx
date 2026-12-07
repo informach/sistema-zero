@@ -1,5 +1,6 @@
+import { isStudioCreationRefusal } from '@sistemazero/core/studio/creation-refusal'
 import type { JSX, ReactNode } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Button, cn, Modal } from '#ui'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
@@ -7,16 +8,27 @@ import {
   CENA_COLUMNS,
   CENA_DEFAULT_SCENE,
   CENA_ROWS,
-} from '../../official-extensions/cena-viva/stage'
-import { CENA_STARTER_ACTOR } from '../../official-extensions/cena-viva/starter'
+  CENA_STARTER_ACTOR,
+  CENA_STARTER_CELL,
+} from '../../official-extensions/cena-viva/stageGrid'
+import {
+  CENA_VIVA_START_CHOICES,
+  CENA_VIVA_START_FAILURE,
+  CENA_VIVA_START_OTHER,
+  CENA_VIVA_START_QUESTION,
+} from './cenaVivaStartSpeech'
 
 /**
  * A nova criação da Cena Viva (C7b-a), para as faixas Faísca e Explorador: o jogo nasce em
  * Blocos, com a Cena Viva, no palco 2D ou na mesa 3D. Quem ainda não lê (Faísca) escolhe pela
- * figura, e cada cartão tem o "Ouvir" com a voz do aparelho; a pergunta é dita ao abrir. O
- * Explorador tem também "Outro jogo", que abre a janela de sempre (Em branco, Jogo 2D, Jogo 3D).
+ * figura, e cada cartão tem o "Ouvir" com a voz do aparelho; a pergunta é dita pela lista, no toque
+ * que abre a janela (`cenaVivaStartSpeech.ts`, o aviso do iOS). "Outro jogo" abre a janela de
+ * sempre: no Explorador sempre, na Faísca quando a criança tem blocos de outros jogos (nada liberado
+ * é retirado). A falha é escrita e dita, separando "não está liberado" (a recusa do servidor) de
+ * "não deu agora" (rede ou servidor).
  *
- * As figuras são as artes prontas do próprio palco (o gato na praia, na casa onde ele começa).
+ * Módulo carregado sob demanda e leve: as figuras usam só as artes prontas e as medidas do palco
+ * (`stageGrid.ts`), sem o catálogo, o codec ou a IR.
  */
 export type CenaVivaCreationMode = 'faisca' | 'explorador'
 
@@ -25,28 +37,11 @@ export interface CenaVivaStartDialogProps {
   mode: CenaVivaCreationMode
   onClose: () => void
   onCreate: (palco: '2d' | '3d') => Promise<void>
-  /** Explorador: a janela de sempre, para um jogo com outros blocos. */
+  /** "Outro jogo": a janela de sempre, para um jogo com os outros blocos. Ausente, sem o cartão. */
   onOther?: () => void
 }
 
-const QUESTION = 'Onde vai ser o seu jogo?'
-
-const CHOICES = [
-  {
-    palco: '2d',
-    title: 'No palco',
-    speech: 'No palco. O seu jogo acontece numa cena, como um desenho.',
-    hint: 'O jogo acontece numa cena, como um desenho.',
-  },
-  {
-    palco: '3d',
-    title: 'Na mesa 3D',
-    speech: 'Na mesa 3D. Os personagens ficam em pé numa mesa, como brinquedos.',
-    hint: 'Os personagens ficam em pé numa mesa, como brinquedos.',
-  },
-] as const
-
-const OTHER_SPEECH = 'Outro jogo. Um jogo com outros blocos.'
+type Failure = keyof typeof CENA_VIVA_START_FAILURE
 
 export function CenaVivaStartDialog({
   open,
@@ -56,14 +51,9 @@ export function CenaVivaStartDialog({
   onOther,
 }: CenaVivaStartDialogProps): JSX.Element | null {
   const [creating, setCreating] = useState<'2d' | '3d' | null>(null)
-  const [failed, setFailed] = useState(false)
+  const [failure, setFailure] = useState<Failure | null>(null)
   const busy = useRef(false)
   const faisca = mode === 'faisca'
-
-  // A pergunta dita ao abrir, para quem ainda não lê (o toque que abriu a janela libera a voz).
-  useEffect(() => {
-    if (open && faisca) speak(`${QUESTION} ${CHOICES.map((c) => c.title).join(', ou ')}?`)
-  }, [open, faisca])
 
   if (!open) return null
 
@@ -71,11 +61,14 @@ export function CenaVivaStartDialog({
     if (busy.current) return
     busy.current = true
     setCreating(palco)
-    setFailed(false)
+    setFailure(null)
     try {
       await onCreate(palco)
-    } catch {
-      setFailed(true)
+    } catch (error) {
+      const kind: Failure = isStudioCreationRefusal(error) ? 'refused' : 'unavailable'
+      setFailure(kind)
+      // Dita também (quem ainda não lê); se o aparelho recusar a voz fora do toque, o "Ouvir" fala.
+      speak(CENA_VIVA_START_FAILURE[kind])
     } finally {
       busy.current = false
       setCreating(null)
@@ -88,23 +81,24 @@ export function CenaVivaStartDialog({
       onClose={() => {
         if (!busy.current) onClose()
       }}
-      title={QUESTION}
+      title={CENA_VIVA_START_QUESTION}
       footer={
         <Button variant="ghost" size="sm" onClick={onClose} disabled={creating !== null}>
           Voltar
         </Button>
       }
     >
-      {failed ? (
-        <p role="alert" className="mb-3 text-sm text-sz-error">
-          Não deu para criar o jogo agora. Confira a conexão e tente de novo.
-        </p>
+      {failure ? (
+        <div role="alert" className="mb-3 flex items-center gap-2 text-sm text-sz-error">
+          <span className="min-w-0 flex-1">{CENA_VIVA_START_FAILURE[failure]}</span>
+          <ListenButton label="Ouvir o aviso" speech={CENA_VIVA_START_FAILURE[failure]} inline />
+        </div>
       ) : null}
       <div
-        className={cn('grid gap-3', onOther && !faisca ? 'sm:grid-cols-3' : 'grid-cols-2')}
+        className={cn('grid gap-3', onOther ? 'sm:grid-cols-3' : 'grid-cols-2')}
         aria-busy={creating !== null || undefined}
       >
-        {CHOICES.map((choice) => (
+        {CENA_VIVA_START_CHOICES.map((choice) => (
           <StartCard
             key={choice.palco}
             name={`cena-viva-${choice.palco}`}
@@ -117,12 +111,12 @@ export function CenaVivaStartDialog({
             figure={choice.palco === '2d' ? <StageFigure /> : <TableFigure />}
           />
         ))}
-        {onOther && !faisca ? (
+        {onOther ? (
           <StartCard
             name="cena-viva-outro"
-            title="Outro jogo"
-            hint="Em branco, Jogo 2D ou Jogo 3D, com outros blocos."
-            speech={OTHER_SPEECH}
+            title={CENA_VIVA_START_OTHER.title}
+            hint={faisca ? undefined : CENA_VIVA_START_OTHER.hint}
+            speech={CENA_VIVA_START_OTHER.speech}
             disabled={creating !== null}
             pending={false}
             onPick={onOther}
@@ -131,6 +125,33 @@ export function CenaVivaStartDialog({
         ) : null}
       </div>
     </Modal>
+  )
+}
+
+/** "Ouvir": fala dentro do toque (sempre funciona, também no iOS). Sem voz no aparelho, some. */
+function ListenButton({
+  label,
+  speech,
+  inline = false,
+}: {
+  label: string
+  speech: string
+  inline?: boolean
+}): JSX.Element | null {
+  if (!speechAvailable()) return null
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title="Ouvir"
+      onClick={() => speak(speech)}
+      className={cn(
+        'grid size-11 shrink-0 place-items-center rounded-full border-2 border-sz-border bg-sz-bg text-xl hover:border-sz-accent focus-visible:outline-2 focus-visible:outline-sz-focus',
+        !inline && 'absolute top-2 right-2',
+      )}
+    >
+      <span aria-hidden="true">🔊</span>
+    </button>
   )
 }
 
@@ -168,22 +189,12 @@ function StartCard({
         </span>
         {hint ? <span className="block text-sm text-sz-fg-soft">{hint}</span> : null}
       </button>
-      {speechAvailable() ? (
-        <button
-          type="button"
-          aria-label={`Ouvir: ${title}`}
-          title="Ouvir"
-          onClick={() => speak(speech)}
-          className="absolute top-2 right-2 grid size-11 place-items-center rounded-full border-2 border-sz-border bg-sz-bg text-xl hover:border-sz-accent focus-visible:outline-2 focus-visible:outline-sz-focus"
-        >
-          <span aria-hidden="true">🔊</span>
-        </button>
-      ) : null}
+      <ListenButton label={`Ouvir: ${title}`} speech={speech} />
     </div>
   )
 }
 
-/** O palco 2D: a praia com o gato na casa onde ele começa (coluna 1, linha 2 das 6 × 4). */
+/** O palco 2D: a praia com o gato na casa onde ele começa (`CENA_STARTER_CELL`, das 6 × 4). */
 function StageFigure(): JSX.Element {
   const scene = cenaReadyArt(CENA_DEFAULT_SCENE)
   const actor = cenaReadyArt(CENA_STARTER_ACTOR)
@@ -201,8 +212,8 @@ function StageFigure(): JSX.Element {
           alt=""
           className="absolute w-[18%] -translate-x-1/2 -translate-y-1/2"
           style={{
-            left: `${((1 + 0.5) / CENA_COLUMNS) * 100}%`,
-            top: `${((2 + 0.5) / CENA_ROWS) * 100}%`,
+            left: `${((CENA_STARTER_CELL.coluna + 0.5) / CENA_COLUMNS) * 100}%`,
+            top: `${((CENA_STARTER_CELL.linha + 0.5) / CENA_ROWS) * 100}%`,
           }}
         />
       ) : null}
@@ -228,7 +239,7 @@ function TableFigure(): JSX.Element {
     lines.push({ from: at(column, 0), to: at(column, CENA_ROWS) })
   for (let row = 1; row < CENA_ROWS; row++)
     lines.push({ from: at(0, row), to: at(CENA_COLUMNS, row) })
-  const cat = at(1.5, 2.5)
+  const cat = at(CENA_STARTER_CELL.coluna + 0.5, CENA_STARTER_CELL.linha + 0.5)
   return (
     <svg
       viewBox="0 0 236 120"
@@ -263,7 +274,7 @@ function TableFigure(): JSX.Element {
   )
 }
 
-/** "Outro jogo": a folha em branco com blocos. */
+/** "Outro jogo": as peças de outros blocos. */
 function OtherFigure(): JSX.Element {
   return (
     <span

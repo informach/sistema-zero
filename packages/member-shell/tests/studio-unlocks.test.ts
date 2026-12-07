@@ -118,8 +118,19 @@ describe('studioTierFromTools: the Studio modes come from the band tools', () =>
       freeStudio: true,
       hasPalette: true,
       cenaViva: 'faisca',
+      cenaVivaOtherGames: true,
       initialExtensions: ['cena-viva'],
     })
+    // "Outro jogo" na Faísca: só com blocos de outros jogos (do núcleo, de outra extensão, Python).
+    const only = (extra: string[]) =>
+      studioTierFromTools(learnerToolsFixture(['studio'], { band: 'faisca' }), [
+        'sz_frame_cv_comecar',
+        'sz_cv_andar',
+        ...extra,
+      ]).cenaVivaOtherGames
+    expect(only([])).toBe(false)
+    expect(only(['sz_js_array_push'])).toBe(true)
+    expect(only(['sz_py_print'])).toBe(true)
     expect([...faisca.allowedExtensions].sort()).toEqual(['cena-viva', 'game-2d'])
     // Os modos seguem as ferramentas: o "só Blocos" vale no editor de um projeto da Cena Viva.
     expect(

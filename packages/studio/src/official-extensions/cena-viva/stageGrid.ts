@@ -1,0 +1,17 @@
+/**
+ * As medidas do palco da Cena Viva e o começo de uma criação nova, sem nenhuma dependência: a
+ * janela da nova criação (`CenaVivaStartDialog`) desenha as figuras com elas sem carregar o
+ * catálogo, o codec nem a IR (C7b-a). `stage.ts` e `starter.ts` reexportam/usam daqui.
+ *
+ * O palco tem 6 casas de largura e 4 de altura, nos dois palcos (2D e 3D): o mesmo programa anda
+ * igual nos dois. A coluna 0 é a da esquerda e a linha 0 é a de cima.
+ */
+export const CENA_COLUMNS = 6
+export const CENA_ROWS = 4
+
+export const CENA_DEFAULT_SCENE = 'pronta:praia'
+
+/** O personagem pronto que já está em cena (e escolhido) numa criação nova. */
+export const CENA_STARTER_ACTOR = 'pronta:gato'
+/** A casa onde ele começa: a primeira das casas livres do palco (`stage.ts`, `DEFAULT_CELLS`). */
+export const CENA_STARTER_CELL = { coluna: 1, linha: 2 } as const

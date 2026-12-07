@@ -6,6 +6,10 @@
   (`studio/recorded-voice.ts`) no lugar, o projeto da Cena Viva vai ao Mural e ao mural da escola,
   é remixado e vira modelo de aula. A paridade com o `catalogVisibility: 'unlisted'` do Estúdio
   (`unreleasedParity.test.ts`) tirou o `unlisted` dela junto.
+- `studio/creation-refusal.ts`: `StudioCreationRefusedError` (código `STUDIO_CREATION_REFUSED`) e
+  `isStudioCreationRefusal` (pela classe ou pelo código, porque host e Estúdio podem ter cópias do
+  módulo): a recusa de criar um projeto, separada da falha de rede. O member-shell lança ao
+  autorizar a criação JavaScript; a escolha do palco da Cena Viva diz a frase certa.
 - Mexer em `studio/` muda o `validation-profile.json` do studio-runtime (regenerado com o Bun 1.3.11).
 
 

@@ -1,4 +1,7 @@
 import { CENA_BLOCKS, cenaFieldParts, isCenaName } from './catalog'
+import { CENA_COLUMNS, CENA_DEFAULT_SCENE, CENA_ROWS } from './stageGrid'
+
+export { CENA_COLUMNS, CENA_DEFAULT_SCENE, CENA_ROWS }
 
 /**
  * Os dados do palco da Cena Viva: o que a criança arruma no palco e não está nos blocos. Ficam no
@@ -7,8 +10,6 @@ import { CENA_BLOCKS, cenaFieldParts, isCenaName } from './catalog'
  * O palco tem 6 casas de largura e 4 de altura, nos dois palcos (2D e 3D): o mesmo programa anda
  * igual nos dois. A coluna 0 é a da esquerda e a linha 0 é a de cima.
  */
-export const CENA_COLUMNS = 6
-export const CENA_ROWS = 4
 /** Teto defensivo de personagens em cena (bem acima do que uma criança da faixa usa). */
 export const CENA_MAX_CAST = 12
 
@@ -52,8 +53,6 @@ export interface CenaStageData {
   /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
   escolhido?: string
 }
-
-export const CENA_DEFAULT_SCENE = 'pronta:praia'
 
 export function defaultCenaStageData(): CenaStageData {
   return { palco: '2d', inicio: CENA_DEFAULT_SCENE, casas: [] }

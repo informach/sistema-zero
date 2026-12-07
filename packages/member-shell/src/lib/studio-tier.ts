@@ -26,6 +26,11 @@ export interface StudioTier {
    * Ausente nas outras faixas. O jeito do editor sai de `cenaVivaEditorSetup` (`lib/cena-viva-band`).
    */
   cenaViva?: StudioCenaVivaMode
+  /**
+   * Com `cenaViva`: a criança tem blocos de outros jogos (os do núcleo ou de outra extensão, ou
+   * Python). A escolha do palco da Faísca oferece "Outro jogo" (nada liberado é retirado).
+   */
+  cenaVivaOtherGames?: boolean
   allowedModes: IDEMode[]
   allowLevelReveal: false
   bridge: boolean

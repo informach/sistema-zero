@@ -8,7 +8,9 @@
  *   inspecionar  só leitura: os cursos do arquivo no ambiente (status e marcações), a trilha em uso
  *                da área e da faixa (itens) e o que os passos abaixo mudariam
  *   marcar       grava faixa, área, BNCC e competências de cada curso (só os que mudam)
- *   trilha       cria a trilha em rascunho ou põe os cursos nela, na ordem (só se mudar)
+ *   trilha       cria a trilha em rascunho ou põe os cursos nela, na ordem (só se mudar). Uma
+ *                trilha já publicada não muda: as crianças veriam na hora. Para mudar mesmo
+ *                assim, passe --trilha-publicada (o script mostra os itens de antes e de depois)
  *
  * Os cursos precisam estar importados no ambiente (o slug do manifesto). A trilha não é publicada
  * aqui: publicar a trilha (e os cursos) é no Admin. As marcações e a trilha são dados de cada
@@ -20,6 +22,7 @@ import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { AMBIENTES, type Ambiente, noServico } from './lib/railway'
 import {
+  avisoDaTrilhaPublicada,
   type CursoNoAmbiente,
   escolherTrilha,
   lerTrilha,
@@ -42,12 +45,14 @@ const { values: op, positionals } = parseArgs({
     'id-da-trilha': { type: 'string' },
     ator: { type: 'string', default: ATOR_PADRAO },
     'confirmo-producao': { type: 'boolean', default: false },
+    'trilha-publicada': { type: 'boolean', default: false },
   },
 })
 const passo = positionals[0] as Passo
 if (!PASSOS.includes(passo)) throw new Error(`Passo: ${PASSOS.join(' | ')}`)
 const ambiente = op.ambiente as Ambiente
-if (!(ambiente in AMBIENTES)) throw new Error('--ambiente staging | production')
+if (typeof ambiente !== 'string' || !Object.hasOwn(AMBIENTES, ambiente))
+  throw new Error('--ambiente staging | production')
 if (ambiente === 'production' && !op['confirmo-producao'])
   throw new Error('Produção: confira em staging antes e passe --confirmo-producao')
 if (!op.trilha) throw new Error('--trilha docs/aulas-interativas/<app>/trilha.json')
@@ -66,7 +71,6 @@ function membros<T>(pedido: Record<string, unknown>): Promise<T> {
 interface Leitura {
   cursos: CursoNoAmbiente[]
   trilhas: (TrilhaNoAmbiente & {
-    status: string
     items: (TrilhaNoAmbiente['items'][number] & { title: string; state: string })[]
   })[]
 }
@@ -80,14 +84,19 @@ async function ler(): Promise<Leitura> {
   })
 }
 
+/** O plano do passo `trilha` e a trilha lida (a que ele mudaria). */
+function planejarTrilha(leitura: Leitura) {
+  const atual = escolherTrilha(trilha, leitura.trilhas, op['id-da-trilha'])
+  const plano = planoDaTrilha(trilha, leitura.cursos, atual, {
+    trilhaPublicada: op['trilha-publicada'],
+  })
+  return { atual, plano }
+}
+
 /** O que o passo `trilha` faria, ou o motivo de ainda não dar. */
 function previaDaTrilha(leitura: Leitura): PlanoDaTrilha | { erro: string } {
   try {
-    return planoDaTrilha(
-      trilha,
-      leitura.cursos,
-      escolherTrilha(trilha, leitura.trilhas, op['id-da-trilha']),
-    )
+    return planejarTrilha(leitura).plano
   } catch (erro) {
     return { erro: (erro as Error).message }
   }
@@ -132,7 +141,12 @@ async function inspecionar() {
             : plano.acao === 'criar'
               ? { acao: 'criar em rascunho', itens: plano.corpo.items.length }
               : plano.acao === 'mudar'
-                ? { acao: 'pôr os cursos na ordem', id: plano.id }
+                ? {
+                    acao: plano.publicada
+                      ? 'pôr os cursos na ordem na trilha PUBLICADA (vai ao ar na hora)'
+                      : 'pôr os cursos na ordem',
+                    id: plano.id,
+                  }
                 : { acao: 'nada', id: plano.id },
       },
       null,
@@ -153,16 +167,13 @@ async function marcar() {
 }
 
 async function porNaTrilha() {
-  const leitura = await ler()
-  const plano = planoDaTrilha(
-    trilha,
-    leitura.cursos,
-    escolherTrilha(trilha, leitura.trilhas, op['id-da-trilha']),
-  )
+  const { atual, plano } = planejarTrilha(await ler())
   if (plano.acao === 'nada') {
     console.log(`A trilha ${plano.id} já tem os cursos na ordem.`)
     return
   }
+  if (plano.acao === 'mudar' && plano.publicada && atual)
+    console.warn(`Atenção: ${avisoDaTrilhaPublicada(atual, plano.corpo.items)}`)
   const gravada = await membros<unknown>({ acao: 'trilha', plano })
   console.log(JSON.stringify({ acao: plano.acao, trilha: gravada }, null, 2))
   console.log('Publique a trilha no Admin (Faixas e trilhas) depois de publicar os cursos.')

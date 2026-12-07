@@ -4,7 +4,8 @@
 //           em uso da área e da faixa (com os itens).
 //   marcar: grava as marcações de cada curso (faixa, área, BNCC e competências) e devolve o que
 //           ficou gravado.
-//   trilha: cria a trilha (POST) ou muda os itens (PATCH com a versão lida) e devolve a trilha.
+//   trilha: cria a trilha (POST) ou muda os itens (PATCH com a versão lida) e devolve a trilha;
+//           recusa mudar uma trilha publicada sem a escolha explícita do plano (`publicada`).
 // O planejamento (o que muda) é local, em scripts/cursos/lib/trilha-por-faixa.ts.
 export async function run(p) {
   if (process.env.RAILWAY_ENVIRONMENT_ID !== p.ambienteId)
@@ -103,6 +104,11 @@ export async function run(p) {
         ? await call('/band-tracks', 'POST', p.plano.corpo)
         : await (async () => {
             if (!uuid.test(p.plano.id)) throw new Error('Trilha inválida')
+            // O PATCH só de itens mantém a trilha no ar: numa trilha publicada, só com a escolha
+            // explícita (--trilha-publicada). A versão lida também barra quem publicou no meio.
+            const lida = await call(`/band-tracks/${p.plano.id}`)
+            if (lida.status === 'published' && p.plano.publicada !== true)
+              throw new Error('A trilha está publicada: passe --trilha-publicada para mudar no ar.')
             return call(`/band-tracks/${p.plano.id}`, 'PATCH', p.plano.corpo)
           })()
     return {

@@ -562,3 +562,38 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
     }
   })
 })
+
+describe('a Cena Viva liberada (C7b-a): vai ao Mural sem fala, nunca com a voz da criança', () => {
+  const cena = [{ id: 'cena-viva', version: '0.1.0', installedAt: 1 }]
+  const fala = {
+    id: 'fala-1',
+    name: 'fala-1',
+    kind: 'audio',
+    source: 'upload',
+    dataUrl: 'data:audio/webm;base64,CCCC',
+    capture: 'microphone',
+  }
+
+  test('sem fala gravada, o Estúdio livre e a aula publicam o projeto da Cena Viva', async () => {
+    for (const publish of ['publishFree', 'publishLesson'] as const) {
+      const f = fixture()
+      f.state.project.installedExtensions = cena
+      const response = await f[publish]()
+      expect(response.status).toBe(200)
+      expect(f.calls.length).toBeGreaterThan(0)
+    }
+  })
+
+  test('com a fala gravada, recusa com STUDIO_RECORDED_VOICE, sem tocar no hub', async () => {
+    for (const publish of ['publishFree', 'publishLesson'] as const) {
+      const f = fixture()
+      f.state.project.installedExtensions = cena
+      f.state.project.assets = [fala]
+      const response = await f[publish]()
+      expect(response.status).toBe(409)
+      const body = (await response.json()) as { error: { code: string } }
+      expect(body.error.code).toBe('STUDIO_RECORDED_VOICE')
+      expect(f.calls).toEqual([])
+    }
+  })
+})

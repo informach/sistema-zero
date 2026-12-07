@@ -1,7 +1,8 @@
 import { type SZIRV2, SZIRV2Schema } from '../../ir'
 import { CENA_EXTENSION_ID } from './catalog'
 import { buildCenaScene } from './codec'
-import { CENA_DEFAULT_SCENE, type CenaStageData, type CenaStageKind } from './stage'
+import type { CenaStageData, CenaStageKind } from './stage'
+import { CENA_DEFAULT_SCENE, CENA_STARTER_ACTOR, CENA_STARTER_CELL } from './stageGrid'
 
 /**
  * O começo de uma criação nova na Cena Viva (C7b-a): a escolha do palco é da nova criação da
@@ -9,13 +10,11 @@ import { CENA_DEFAULT_SCENE, type CenaStageData, type CenaStageKind } from './st
  * serializador `szCenaViva`), não nos blocos. O gato pronto já está em cena e escolhido: os
  * "Quando" da paleta nascem com ele, como na prancha (a criança troca na fileira do palco).
  */
-export const CENA_STARTER_ACTOR = 'pronta:gato'
-
 export function cenaVivaStarterIR(palco: CenaStageKind): SZIRV2 {
   const data: CenaStageData = {
     palco,
     inicio: CENA_DEFAULT_SCENE,
-    casas: [{ quem: CENA_STARTER_ACTOR, coluna: 1, linha: 2 }],
+    casas: [{ quem: CENA_STARTER_ACTOR, ...CENA_STARTER_CELL }],
     escolhido: CENA_STARTER_ACTOR,
   }
   return SZIRV2Schema.parse({

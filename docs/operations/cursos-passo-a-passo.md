@@ -331,6 +331,9 @@ bun scripts/cursos/trilha-por-faixa.ts trilha --trilha $T --ambiente staging    
   tiver a faixa (rode `marcar` antes).
 - O repositório manda nas marcações: um código da BNCC acrescentado à mão no painel sai no próximo
   `marcar`. O curso de apoio que o curso já tem continua.
+- Trilha já publicada: o passo `trilha` recusa, porque o PATCH só de itens a mantém no ar e as
+  crianças veriam a mudança na hora. Volte a trilha para rascunho no Admin, ou passe
+  `--trilha-publicada`: o script mostra os itens de antes e de depois e muda no ar.
 - Na trilha, só os itens mudam. O nome, a frase, as metas e o publicar ficam com a equipe no
   Admin. Os cursos do arquivo ficam juntos, na ordem, no lugar do primeiro deles que já estava na
   trilha (ou no fim); o resto, como o curso do Pinta, fica onde está.

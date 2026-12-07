@@ -76,6 +76,7 @@ const trilhaNoAmbiente = (over: Partial<TrilhaNoAmbiente> = {}): TrilhaNoAmbient
   areaSlug: 'criacao-de-jogos',
   ageBand: 'faisca',
   archived: false,
+  status: 'draft',
   version: 3,
   items: [],
   ...over,
@@ -217,6 +218,7 @@ describe('a trilha', () => {
     expect(planoDaTrilha(arquivo(), marcados(), atual)).toEqual({
       acao: 'mudar',
       id: id(100),
+      publicada: false,
       corpo: {
         version: 3,
         items: [
@@ -237,6 +239,42 @@ describe('a trilha', () => {
       ].map((item, position) => ({ ...item, position })),
     })
     expect(planoDaTrilha(arquivo(), marcados(), pronta)).toEqual({ acao: 'nada', id: id(100) })
+  })
+
+  test('trilha publicada: recusa mudar sem a escolha explícita, que avisa o antes e o depois', () => {
+    const publicada = trilhaNoAmbiente({
+      status: 'published',
+      items: [
+        { kind: 'course', id: id(2), challenge: false, position: 0, title: 'Acende e apaga' },
+      ],
+    })
+    expect(() => planoDaTrilha(arquivo(), marcados(), publicada)).toThrow('--trilha-publicada')
+    expect(() => planoDaTrilha(arquivo(), marcados(), publicada)).toThrow(
+      `Antes: Acende e apaga. Depois: ${id(1)} → Acende e apaga.`,
+    )
+    expect(planoDaTrilha(arquivo(), marcados(), publicada, { trilhaPublicada: true })).toEqual({
+      acao: 'mudar',
+      id: id(100),
+      publicada: true,
+      corpo: {
+        version: 3,
+        items: [
+          { kind: 'course', id: id(1), challenge: false },
+          { kind: 'course', id: id(2), challenge: false },
+        ],
+      },
+    })
+    // Publicada e já na ordem: nada a fazer, sem pedir a escolha.
+    const emOrdem = trilhaNoAmbiente({
+      status: 'published',
+      items: [id(1), id(2)].map((curso, position) => ({
+        kind: 'course' as const,
+        id: curso,
+        challenge: false,
+        position,
+      })),
+    })
+    expect(planoDaTrilha(arquivo(), marcados(), emOrdem)).toEqual({ acao: 'nada', id: id(100) })
   })
 
   test('ordenarItens: sem nenhum dos cursos, o bloco vai para o fim; a marca de desafio fica', () => {

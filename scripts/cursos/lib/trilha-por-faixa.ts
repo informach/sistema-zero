@@ -12,7 +12,8 @@
  *   apoio é o que o curso já tem (a Faísca não tem faixa anterior: nenhum).
  * - A trilha é a única não arquivada do público, da área e da faixa (ou a escolhida pelo id). Sem
  *   nenhuma, nasce em rascunho com o nome, o objetivo e as metas do arquivo; já existindo, só os
- *   itens mudam (nome, objetivo, metas e publicar ficam com a equipe no Admin).
+ *   itens mudam (nome, objetivo, metas e publicar ficam com a equipe no Admin). Uma trilha já
+ *   publicada não muda sem a escolha explícita (`trilhaPublicada`): as crianças veriam na hora.
  * - Os cursos do arquivo ficam juntos, na ordem, no lugar do primeiro deles que já estava na trilha
  *   (ou no fim). Os outros itens que a equipe pôs na trilha ficam onde estão.
  */
@@ -35,6 +36,7 @@ import {
   type BandTrackItemInput,
   type BandTrackPatch,
   BandTrackPatchSchema,
+  type BandTrackStatus,
 } from '../../../packages/core/src/band-tracks'
 import {
   SOCIOEMOTIONAL_SKILLS,
@@ -114,12 +116,16 @@ export interface TrilhaNoAmbiente {
   areaSlug: string | null
   ageBand: AgeBand | null
   archived: boolean
+  /** Publicada: as crianças veem cada mudança de itens na hora. */
+  status: BandTrackStatus
   version: number
   items: readonly {
     kind: 'course' | 'activity'
     id: string
     challenge: boolean
     position: number
+    /** O título que o Admin mostra (só para o aviso). */
+    title?: string
   }[]
 }
 
@@ -262,17 +268,45 @@ export function ordenarItens(
 
 export type PlanoDaTrilha =
   | { acao: 'criar'; corpo: BandTrackCreate }
-  | { acao: 'mudar'; id: string; corpo: BandTrackPatch }
+  | {
+      acao: 'mudar'
+      id: string
+      corpo: BandTrackPatch
+      /** A trilha está no ar: a mudança aparece para as crianças na hora (só com a escolha). */
+      publicada: boolean
+    }
   | { acao: 'nada'; id: string }
+
+export interface OpcoesDoPlanoDaTrilha {
+  /**
+   * Aceitar mudar os itens de uma trilha já publicada (`--trilha-publicada`). Sem isto, o plano
+   * recusa: o PATCH só de itens mantém a trilha no ar, e as crianças veriam a mudança na hora.
+   */
+  trilhaPublicada?: boolean
+}
+
+/** Os itens de antes e de depois, para o aviso de quem muda uma trilha no ar. */
+export function avisoDaTrilhaPublicada(
+  atual: TrilhaNoAmbiente,
+  depois: readonly BandTrackItemInput[],
+): string {
+  const nome = (id: string) => atual.items.find((item) => item.id.toLowerCase() === id)?.title ?? id
+  const antes = [...atual.items]
+    .sort((a, b) => a.position - b.position)
+    .map((item) => nome(item.id.toLowerCase()))
+  return `A trilha "${atual.name}" está publicada: as crianças veem a mudança na hora. Antes: ${antes.join(' → ') || '(vazia)'}. Depois: ${depois.map((item) => nome(item.id)).join(' → ')}.`
+}
 
 /**
  * Criar a trilha, mudar os itens ou nada. Recusa enquanto algum curso não tiver a faixa da trilha
- * (o Admin recusaria o curso de outra faixa): rode o passo `marcar` antes.
+ * (o Admin recusaria o curso de outra faixa): rode o passo `marcar` antes. Recusa também mudar uma
+ * trilha publicada, a não ser com `trilhaPublicada` (a mudança vai ao ar na hora).
  */
 export function planoDaTrilha(
   trilha: TrilhaArquivo,
   cursos: readonly CursoNoAmbiente[],
   atual: TrilhaNoAmbiente | null,
+  opcoes: OpcoesDoPlanoDaTrilha = {},
 ): PlanoDaTrilha {
   const daTrilha = cursosDaTrilha(trilha, cursos)
   const semFaixa = daTrilha.filter(
@@ -292,9 +326,15 @@ export function planoDaTrilha(
     .map(({ kind, id, challenge }) => ({ kind, id: id.toLowerCase(), challenge }))
   const items = ordenarItens(atuais, ids)
   if (JSON.stringify(items) === JSON.stringify(atuais)) return { acao: 'nada', id: atual.id }
+  const publicada = atual.status === 'published'
+  if (publicada && !opcoes.trilhaPublicada)
+    throw new Error(
+      `${avisoDaTrilhaPublicada(atual, items)} Para mudar mesmo assim, passe --trilha-publicada; ou volte a trilha para rascunho no Admin.`,
+    )
   return {
     acao: 'mudar',
     id: atual.id,
     corpo: BandTrackPatchSchema.parse({ version: atual.version, items }),
+    publicada,
   }
 }

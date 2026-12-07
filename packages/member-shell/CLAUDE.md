@@ -22,6 +22,18 @@
   `tests/studio-unlocks.test.ts`.
 - A Cena Viva saiu de `STUDIO_UNRELEASED_EXTENSION_IDS` (core): as recusas por extensão em
   construção não valem mais para ela; a trava da voz gravada continua (ver abaixo).
+- **Revisão do C7b-a:**
+  - `StudioTier.cenaVivaOtherGames` (com `cenaViva`): blocos de outros jogos (do núcleo, de outra
+    extensão, Python, ou a equipe); a lista dá "Outro jogo" à Faísca.
+  - `authorizeJavaScriptCreation` lança `StudioCreationRefusedError` (core) no 403 e nas opções sem
+    o direito; a falha de rede ou do servidor passa como veio. A escolha do palco diz a frase de
+    cada uma. Teste: `tests/studio-javascript-creation.test.ts`.
+  - O ponto de partida publicado de uma atividade (`routes/activity-player.ts`, `kind !== 'saved'`)
+    com fala gravada é recusado com `STUDIO_RECORDED_VOICE` e a frase de quem só vê. A confirmação
+    do material no Admin não lê o conteúdo (só mede os bytes, e o material não declara que é um
+    projeto): a barreira é a entrega. Teste: `tests/activity-unreleased-extension.test.ts`.
+  - Prova da liberação: `tests/studio-wall-publish.test.ts` publica um projeto da Cena Viva sem fala
+    (200) e recusa com fala (`STUDIO_RECORDED_VOICE`), no Estúdio livre e na aula.
 
 
 ## `rankingDefault` no `/gamification/me` (proteção do menor, 07/12/2026)

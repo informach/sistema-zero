@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { buildProjectFromIR } from '../../../projects/projectFromIR'
-import { CENA_STARTER_ACTOR, cenaVivaStarterIR } from '../starter'
+import { CENA_STARTER_ACTOR } from '../stageGrid'
+import { cenaVivaStarterIR } from '../starter'
 import { cenaVivaRuntimeVariant } from '../variant'
 
 describe('a nova criação da Cena Viva (C7b-a)', () => {

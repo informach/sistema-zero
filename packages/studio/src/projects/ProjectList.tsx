@@ -26,6 +26,7 @@ import { HostMenuButton } from '../components/layout/HostMenuButton'
 import { HOST_STATUS_ICON } from '../components/layout/hostStatusIcons'
 import { ThemeToggle } from '../components/layout/ThemeToggle'
 import type { CenaVivaCreationMode } from '../components/projects/CenaVivaStartDialog'
+import { speakCenaVivaStartQuestion } from '../components/projects/cenaVivaStartSpeech'
 import { ImportButton, type ImportButtonHandle } from '../components/projects/ImportButton'
 import type {
   NewProjectCreateOptions,
@@ -104,10 +105,18 @@ export interface ProjectListProps {
   /**
    * A nova criação da Cena Viva (C7b-a), decidida pelo host para as faixas Faísca e Explorador:
    * "Novo projeto" abre a escolha entre o palco 2D e a mesa 3D, pela figura (com "Ouvir"), e o
-   * jogo nasce em Blocos com a Cena Viva. `explorador` mostra também "Outro jogo" (a janela de
-   * sempre). Só vale com a Cena Viva em `allowedExtensions` e o JavaScript liberado.
+   * jogo nasce em Blocos com a Cena Viva. "Outro jogo" (a janela de sempre) aparece no
+   * `explorador` sempre e na `faisca` quando a criança tem como criar outro jogo (nada liberado é
+   * retirado): outra extensão em `allowedExtensions`, a criação Python ou `cenaVivaOtherGames`. Só
+   * vale com a Cena Viva em `allowedExtensions` e o JavaScript liberado.
    */
   cenaVivaCreation?: CenaVivaCreationMode
+  /**
+   * O host sabe que a criança tem blocos de outros jogos além da Cena Viva (por exemplo, os blocos
+   * do núcleo de um curso antigo, que não aparecem em `allowedExtensions`): a Faísca também ganha
+   * "Outro jogo".
+   */
+  cenaVivaOtherGames?: boolean
   /** Extensões que a jornada permite; usadas também pelo aviso de importação. */
   allowedExtensions?: readonly string[]
   /**
@@ -207,6 +216,7 @@ export function ProjectList({
   pythonDiscovery,
   initialExtensions,
   cenaVivaCreation,
+  cenaVivaOtherGames = false,
   allowedExtensions,
   theme: themeProp,
   showExamples = false,
@@ -227,10 +237,23 @@ export function ProjectList({
     cenaVivaCreation !== undefined &&
     javascriptAvailable &&
     (!allowedExtensions || allowedExtensions.includes(CENA_VIVA_EXTENSION_ID))
+  /** "Outro jogo" na escolha do palco: o Explorador sempre; a Faísca com outros jogos liberados. */
+  const otherGamesOffered =
+    cenaVivaCreation === 'explorador' ||
+    cenaVivaOtherGames ||
+    pythonCreation !== undefined ||
+    !allowedExtensions ||
+    allowedExtensions.some((id) => id !== CENA_VIVA_EXTENSION_ID)
   /** "Novo projeto": a escolha do palco da Cena Viva (Faísca e Explorador) ou a janela de sempre. */
   const openCreation = () => {
-    if (cenaVivaOffered) setStageChoiceOpen(true)
-    else setModalOpen(true)
+    if (!cenaVivaOffered) {
+      setModalOpen(true)
+      return
+    }
+    // A pergunta sai DENTRO do toque (o iOS recusa a primeira fala fora de um gesto); a janela
+    // ainda carrega sob demanda. Só na Faísca: o Explorador lê.
+    if (cenaVivaCreation === 'faisca') speakCenaVivaStartQuestion(otherGamesOffered)
+    setStageChoiceOpen(true)
   }
   // Vitrine de kits: aberta por padrão só no primeiro uso (lista vazia).
   const [kitsOpen, setKitsOpen] = useState(false)
@@ -1007,7 +1030,7 @@ export function ProjectList({
               onClose={() => setStageChoiceOpen(false)}
               onCreate={(palco) => handleCreate(defaultName, { kind: 'cena-viva', palco })}
               onOther={
-                cenaVivaCreation === 'explorador'
+                otherGamesOffered
                   ? () => {
                       setStageChoiceOpen(false)
                       setModalOpen(true)

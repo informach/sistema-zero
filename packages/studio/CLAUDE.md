@@ -16,6 +16,19 @@
   do host e cria pelo `projectStore.createProjectFromIR` com `cena-viva/starter.ts`
   (`cenaVivaStarterIR`: o palco nos dados `szCenaViva`, o gato pronto em cena e escolhido, nenhum
   chapéu). O nome é o padrão da lista ("Meu projeto N").
+- **Revisão do C7b-a:**
+  - **"Outro jogo" na Faísca** quando há outro jogo liberado (nada liberado é retirado): outra
+    extensão em `allowedExtensions`, `pythonCreation` ou `ProjectList.cenaVivaOtherGames` (o host
+    sabe dos blocos do núcleo). Com figura e "Ouvir", sem dica escrita.
+  - **A pergunta é dita no toque de "Novo projeto"** (`ProjectList.openCreation` →
+    `components/projects/cenaVivaStartSpeech.ts`), não num efeito da janela: o iOS recusa a
+    primeira fala fora de um gesto. Todo texto falado tem também o "Ouvir" com toque.
+  - **A falha é dita e escrita, em duas frases:** "não está liberado" para a recusa do servidor
+    (`isStudioCreationRefusal`, `core/studio/creation-refusal`, que o host lança ao autorizar) e
+    "confira a internet" para o resto.
+  - **Janela leve:** as figuras usam `cena-viva/stageGrid.ts` (medidas, cena, gato e casa do
+    começo, sem import) e `art.ts`; `stage.ts` reexporta as medidas e `starter.ts` as usa. O teste
+    `components/projects/cenaVivaStartSpeech.test.ts` confere os imports da janela.
 - **Um caminho para "projeto a partir da IR":** `projects/projectFromIR.ts` (`buildProjectFromIR`),
   usado pela galeria (`buildProjectFromKitEntry` delega) e pela nova criação.
 - **Jeito da Faísca:** `resolveStudioConfig` desliga o passeio de primeiros passos quando

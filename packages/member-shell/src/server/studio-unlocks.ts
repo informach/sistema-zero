@@ -80,14 +80,21 @@ export function studioTierFromTools(
   const cenaViva = allowedExtensions.includes(CENA_VIVA_EXTENSION_ID)
     ? cenaVivaModeForBand(tools.band)
     : null
+  const python = blocks.some(isPythonCourseBlock)
+  // Outros jogos além da Cena Viva: qualquer bloco que não seja dela (do núcleo ou de outra
+  // extensão), Python ou o catálogo inteiro da equipe.
+  const otherGames =
+    privileged ||
+    python ||
+    palette.some((type) => EXTENSION_BY_BLOCK.get(type) !== CENA_VIVA_EXTENSION_ID)
   return {
     freeStudio: studio,
     level: 'avancado-3d',
     ...(privileged ? {} : { allowBlocks: palette }),
-    hasPalette: privileged || palette.length > 0 || blocks.some(isPythonCourseBlock),
+    hasPalette: privileged || palette.length > 0 || python,
     allowedExtensions,
     initialExtensions: cenaViva ? [CENA_VIVA_EXTENSION_ID] : [],
-    ...(cenaViva ? { cenaViva } : {}),
+    ...(cenaViva ? { cenaViva, cenaVivaOtherGames: otherGames } : {}),
     allowedModes: bridge ? ['blocks', 'bridge'] : ['blocks'],
     allowLevelReveal: false,
     bridge,
