@@ -142,5 +142,5 @@ A implementação foi interrompida por solicitação da dona depois desse compon
 
 ### Recibo da Etapa 4.1 (07/12/2026): Turtle no laboratório do editor
 
-- [x] Turtle clássico no anfitrião real do editor (aba "Quatro jogadores"): quatro quadros protegidos com Pyodide, admissão pela revisão compilada, regras pelo quadro de análise da distribuição e o objeto da criança vinculado. Chromium (100 recomeços) e WebKit (50) aprovados sem nova tentativa em `47920380161`. Ver [recibo](../../qa/multiplayer/ETAPA-4-1-turtle-20261207.md).
-- [ ] Firefox: o documento da distribuição Python não carrega como quadro (causa medida no recibo); toque; Código (Pro); release Python do produto com o Multiplayer e promoção do studio-runtime (autorização dela). C, D e F integrais continuam abertas para os outros quatro motores.
+- [x] Turtle clássico no anfitrião real do editor (aba "Quatro jogadores"): quatro quadros protegidos com Pyodide, admissão pela revisão compilada, regras pelo quadro de análise da distribuição e o objeto da criança vinculado. Chromium (100 recomeços), Firefox com fission=1 (100) e WebKit (50) aprovados sem nova tentativa em `47927481732`, com a bancada igual ao `/estudio`. Ver [recibo](../../qa/multiplayer/ETAPA-4-1-turtle-20261207.md).
+- [ ] Firefox no Pro e no Arquipélago: a COEP desses hosts bloqueia o quadro da distribuição (causa e reprodução no recibo); toque; Código (Pro); release Python do produto com o Multiplayer e promoção do studio-runtime (autorização dela). C, D e F integrais continuam abertas para os outros quatro motores.

@@ -58,7 +58,7 @@ das cores que só existem nas tartarugas da criança.
 | --- | --- | --- | --- |
 | Chromium | passou (22 s) | passou | 100 de 100 em 5,9 min |
 | WebKit | passou (42 s) | passou | 50 de 50 em 3,9 min |
-| Firefox | parou: o quadro de análise não carrega | parou | parou |
+| Firefox | parou nessa rodada pela COEP da bancada (ver a seção do Firefox); verde em 47927481732 | idem | idem |
 
 Prova de cada caso: as quatro cores das tartarugas da criança em cada uma das quatro telas; a
 Tela 2 vê a tartaruga 1 andar pelo kernel quando o Jogador 1 aperta a seta; na Tela 3 (câmera
@@ -85,34 +85,58 @@ no servidor de provas), `-c` (defeito 1 e o modo `code`, que no Python é o Pro)
 (defeito 2 e a prova de posse numa tela cuja câmera anda), `-f` (defeito 3; o Playwright não tem a
 tecla `ç`, que passou a ir por evento do DOM).
 
-## Firefox: causa medida (pedido do coordenador)
+## Firefox: causa e risco no Pro e no Arquipélago
 
-Linha do tempo do início do analisador em cada navegador (rodadas só de QA `diag-a`, `diag-b` e
-`diag-c`: 47917134854, 47918139438, 47918915137):
+**Causa (MOZ_LOG, run 47925681251):** logo depois do `GET .../analysis.html`, o Firefox troca o
+documento por `about:neterror?e=blockedByCOEP&u=http://127.0.0.1:33249/v1/runtimes/641f…/analysis.html#…`
+(o mesmo com `frame.html`). A bancada herdava do playground `Cross-Origin-Embedder-Policy:
+credentialless` (`playground/vite.config.ts:36`). O Chromium aceita o quadro de outra origem porque
+a sessão monta o iframe com `credentialless`; o Firefox não tem esse atributo e exige que o
+documento do quadro mande COEP próprio, que a distribuição não manda.
 
-- **Chromium:** quadro criado em 141 ms depois do clique, `analysis.html` pedido em 143 ms, quadro
-  pronto em 183 ms, Worker com Pyodide em 213 ms, regras compiladas e quadro fechado em 1,36 s;
-  as quatro telas sobem logo depois.
-- **Firefox:** o pedido do `analysis.html` como quadro **falha em rede 8 a 11 ms depois de sair**
-  (sem status, "unknown error"); nenhum `python-analysis-ready` chega; o laboratório só percebe no
-  prazo de 35 s, que não foi mudado.
-- O mesmo `analysis.html`, no mesmo Firefox, responde **200** por `fetch` (151 bytes, sem gzip) e
-  **abre direto no topo** (200, com o CSP `frame-ancestors 'self' http://127.0.0.1:5297
-  http://127.0.0.1:5307`, que inclui a bancada).
-- Com o isolamento de site ligado (`fission.webContentIsolationStrategy: 1`) ou desligado (0), o
-  resultado é idêntico.
+**Descartado com medição:** quatro analisadores (o laboratório sobe um só), recurso repetido,
+corrida no início, capacidade do runner, isolamento de site (fission 0 e 1 iguais: 47918915137) e
+os cabeçalhos da distribuição (A/B sem `frame-ancestors`, sem a diretiva `sandbox`, sem trusted
+types, sem CORP e sem CSP nenhum: os cinco falham igual, 47925681251).
 
-Descartado: quatro analisadores ao mesmo tempo (o laboratório sobe **um**, antes das telas),
-recurso carregado quatro vezes, corrida no início (o pedido nem conclui) e capacidade do runner. É
-o documento da distribuição Python que o Firefox se recusa a carregar **como quadro**; o Python do
-servidor de provas nunca rodou no Firefox em nenhum job (o job Firefox de Turtle nativo não usa
-essa distribuição, e a release declara `jspi` e `trusted-types` como requisitos do navegador). Não
-corrigi nada aqui: a correção é da distribuição Python (cabeçalhos ou CSP do quadro), fora do
-laboratório.
+**Cabeçalhos medidos (`curl -sI`, 07/12/2026):**
+
+| Onde | Staging | Produção |
+| --- | --- | --- |
+| `/estudio` (editor clássico, onde mora o laboratório) | COOP same-origin, sem COEP | COOP same-origin, sem COEP |
+| `/estudio/pro` | COOP same-origin, **COEP credentialless** | COOP same-origin, **COEP credentialless** |
+| `analysis.html` da distribuição (manifesto `bc5710a1…`) | CSP com `sandbox` e `frame-ancestors` dos apps, CORP cross-origin; sem COOP, COEP ou X-Frame-Options | igual |
+
+**Correção do ensaio (só a bancada deste laboratório e a do controle):** a bancada passa a
+espelhar `/estudio`, com `Cross-Origin-Embedder-Policy: unsafe-none` no preview do spec
+(`python-multiplayer-lab.spec.ts`, com o motivo no código). O `vite.config.ts` do playground não
+mudou.
+
+**Provas com o host igual ao `/estudio`:**
+- Laboratório, run 47927481732, `retries: 0`: Chromium (100 recomeços em 4,3 min), Firefox com
+  fission=1 (100 em 6,5 min) e WebKit (50 em 2,8 min), os três casos verdes nos três.
+- Controle do Python comum de um jogador, sem Multiplayer, Firefox com fission=1, run 47929534521
+  (`control-estudio`): analisador oculto pronto em 848 ms, visível em 588 ms, programa Turtle até o
+  fim em 1,0 s, 3 cores desenhadas, nenhum pedido falhou, 0 `blockedByCOEP`.
+
+**Risco no Pro e no Arquipélago (reprodução guardada, só QA):** com o host igual ao
+`/estudio/pro` (COEP credentialless), o mesmo controle no Firefox falha: analisador "demorou demais
+para iniciar" aos 35 s, `analysis.html` falha em rede e o log interno tem 6 linhas `blockedByCOEP`
+(run 47929534521, `control-pro`; spec `qa-python-control.spec.ts` só na ref
+`qa/multiplayer-etapa4-1-j`). A marca de falha conhecida do Playwright não inverteu o resultado,
+então o job aparece vermelho; o vermelho é a própria evidência. O `/arquipelago` tem o mesmo COEP
+(`community-kids/next.config.ts:262`). Pela mesma causa, o Python que abre o quadro da
+distribuição deve falhar hoje no Firefox no Pro e no Arquipélago. Isso não foi conferido com conta
+real.
+
+**Correção possível, decisão dela (não feita):** os documentos de quadro da distribuição mandarem
+`Cross-Origin-Embedder-Policy: credentialless`, no `new Headers({...})` de
+`packages/studio-runtime/src/python-distributions.ts` (linhas ~281–293, ao lado do CORP). Exige
+promover o studio-runtime e uma prova de regressão no Chromium e no WebKit.
 
 ## O que ficou aberto
 
-- **Firefox** (acima): o Python da distribuição não abre como quadro.
+- **Firefox no Pro e no Arquipélago** (acima): risco medido, correção é decisão dela.
 - **Código (Pro):** no Python, o "Código" é o projeto Pro, que o laboratório recusa (MP-44).
 - **Toque no tablet:** o Turtle comum também não tem controles de toque.
 - **Revisão por agente:** esta cópia não pode abrir agentes; fiz a revisão do diff eu mesma, e o
