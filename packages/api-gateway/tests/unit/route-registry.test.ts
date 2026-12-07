@@ -1133,3 +1133,29 @@ test('Minha lista (Família 1.8): leitura e PUT/DELETE do aluno, literal `saved`
   const rating = registry.resolve('PUT', '/members/courses/meu-curso/rating', 'v1')?.route
   expect(list?.transforms).toEqual(rating?.transforms)
 })
+
+test('lote V3b: a conferência prévia da purga é GET só do superadmin e não colide com a purga', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const preflight = registry.resolve(
+    'GET',
+    `/members/admin/users/${id}/data/deletion-preflight`,
+    'v1',
+  )
+  expect(preflight?.route).toMatchObject({
+    id: 'members-admin-user-purge-preflight',
+    service: 'members',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { roles: ['superadmin'], statuses: ['active'] },
+  })
+  expect(preflight?.params.id).toBe(id)
+  expect(
+    registry.resolve('DELETE', `/members/admin/users/${id}/data/deletion-preflight`, 'v1')?.route
+      .id,
+  ).not.toBe('members-admin-user-purge-preflight')
+  expect(registry.resolve('DELETE', `/members/admin/users/${id}/data`, 'v1')?.route.id).toBe(
+    'members-admin-user-purge',
+  )
+})

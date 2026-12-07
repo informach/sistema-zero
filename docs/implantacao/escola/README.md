@@ -5197,3 +5197,53 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   negativa: a revisão de `creations` não qualifica gamification, curriculum nem persona, e a da
   Jornada de gamification não qualifica `creations`). Também passaram `creation-cut-inventory` (2) e
   quatro dos cinco de `journey-history-review`.
+
+### Virada, lote V3b: exclusão sem trava (commit local)
+
+- **O problema.** A exclusão da conta pelo Admin bloqueava a conta no Auth e apagava os arquivos das
+  criações antes de a purga do Members rodar. Numa família legada (sem `family_accounts`, sem
+  responsáveis e com `custodyKind` nulo) com uma criança que tem linha canônica, a purga recusava
+  com `ACCOUNT_REMOVAL_REQUIRED`. A conta ficava bloqueada, os arquivos sumiam, as linhas do Members
+  ficavam e não havia como terminar.
+- **O que mudou.** O primeiro passo da exclusão agora é uma conferência no Members, só lendo e sem
+  trava: `GET /members/admin/users/:id/data/deletion-preflight` (gateway
+  `members-admin-user-purge-preflight`, só superadmin, como a purga). Se a purga recusaria, a
+  resposta volta igual, com o mesmo status e o mesmo código, e nada é bloqueado nem apagado. A tela
+  segue a rota de antes (`ACCOUNT_REMOVAL_REQUIRED` leva à remoção adulta). Falha do Members (5xx ou
+  rede) também para tudo.
+- **As recusas cobertas,** na ordem da purga e pelas mesmas funções (sem cópia):
+  - perfil canônico na conta: `assertLegacyPurgeHasNoCanonicalLearners`, com os donos da purga
+    (`readLegacyPurgeOwnersOn`: a conta, os perfis pedidos e os donos V1 da conta), 409
+    `ACCOUNT_REMOVAL_REQUIRED`;
+  - donos demais para a intenção das criações: `assertLegacyCreationErasureOwnerLimit` (mais de 64),
+    o mesmo erro sem código da purga, 500;
+  - a fonte de recados fora do `legacy`: a purga apaga `teacher_threads`, e o gatilho da fonte
+    recusa. A conferência lê o modo e aplica a mesma regra (`legacyConversationPurgeRefused`), 503
+    `CONVERSATION_SOURCE_UNAVAILABLE`.
+- **A purga não mudou.** Ela chama as mesmas funções de antes, agora extraídas para as duas usarem.
+  O gatilho da fonte de recados segue sendo a recusa dela.
+- **Os perfis da conferência.** Só a conta vai. Nenhuma leitura do Auth devolve os perfis da conta,
+  arquivados inclusive, sem bloquear: `GET /auth/admin/users/:id/profiles` lista só os ativos
+  legados, e a lista completa sai do `deletion/prepare`, que bloqueia. A conta basta para o caso
+  canônico. O Auth só deixa seguir a conta legada (sem família, responsável ou perfil com custódia),
+  e a linha canônica de uma criança dessa conta tem a conta como criador, que a recusa confere. O
+  Members junta os donos V1 da conta.
+- **A corrida que sobra.** Entre a conferência e o `prepare`, algo pode mudar: uma criança grava no
+  caminho nativo e ganha a linha canônica. Aí a recusa da própria purga segue sendo a última defesa,
+  e a conta ainda pode ficar bloqueada, como antes.
+- **O que fica para depois.**
+  - O caso preso continua sem saída: a família legada com criança canônica não termina a exclusão.
+    Precisa do item 2 (as famílias legadas passando ao modelo com responsáveis), da frente Família
+    por decisão da Helena, pronto antes da V7.
+  - A remoção adulta V2 fica fora deste lote.
+  - As contas que já ficaram presas antes deste lote seguem presas.
+- **Testes.** Admin: `user-deletion` (6: a recusa da conferência volta intacta e nada é chamado
+  depois; 5xx, rede ou resposta estranha param tudo; com a conferência liberada, a sequência de
+  antes). Members: `user-data-purge-preflight-routes` (3: os alvos da purga, as recusas com o mesmo
+  status e código, só a equipe administrativa e só GET). Gateway: `route-registry` (a rota nova é GET
+  só do superadmin e não colide com a purga).
+- **No Postgres real:** `user-data-purge-preflight` (5: a família legada pode seguir e a purga segue;
+  a criança canônica é recusada só pela conta, sem gravar, e a purga recusa igual; a conferência não
+  espera as travas da purga; donos demais recusados nos dois; a fonte de recados sem controle recusa
+  nos dois com 503). A purga de antes: `user-data-purge` (4), `legacy-creation-erasure` (10) e, de
+  unidade, `legacy-creation-erasure` (8).

@@ -43,17 +43,33 @@ export async function readLegacyCreationOwners(
  * operação (a segunda purga, depois do prazo) reaproveita a linha com a transação nova e os ids
  * desta chamada. Só SQL; quem chama já segura as travas da conta.
  */
+/**
+ * O teto da intenção da purga: a conta mais os donos, sem repetição. Lote V3b: a mesma régua que a
+ * gravação da intenção usa e que a conferência prévia da exclusão chama (sem cópia). Devolve os
+ * ids normalizados e ordenados.
+ */
+export function assertLegacyCreationErasureOwnerLimit(
+  accountIdInput: string,
+  userIdsInput: readonly string[],
+) {
+  const accountId = IdentityUuidSchema.parse(accountIdInput)
+  const userIds = [
+    ...new Set([accountId, ...userIdsInput.map((id) => IdentityUuidSchema.parse(id))]),
+  ].sort()
+  if (userIds.length > LEGACY_CREATION_ERASURE_MAX_USERS)
+    throw new Error('Perfis demais na purga das criações.')
+  return { accountId, userIds }
+}
+
 export async function recordLegacyCreationErasureIntent(
   tx: Tx,
   input: { operationId: string; accountId: string; userIds: readonly string[]; now: Date },
   beforeSql: Budget,
 ) {
-  const accountId = IdentityUuidSchema.parse(input.accountId)
-  const userIds = [
-    ...new Set([accountId, ...input.userIds.map((id) => IdentityUuidSchema.parse(id))]),
-  ].sort()
-  if (userIds.length > LEGACY_CREATION_ERASURE_MAX_USERS)
-    throw new Error('Perfis demais na purga das criações.')
+  const { accountId, userIds } = assertLegacyCreationErasureOwnerLimit(
+    input.accountId,
+    input.userIds,
+  )
   await beforeSql()
   await tx
     .insert(legacyCreationErasureIntents)

@@ -4759,6 +4759,19 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
+    // Virada, lote V3b ("exclusão sem trava"): a conferência prévia da purga acima, só leitura.
+    // O Admin chama ANTES de bloquear a conta no Auth; a recusa volta igual. Mesmo papel da purga.
+    // 6 segmentos, literal `deletion-preflight`: não colide com a purga (5 seg, DELETE).
+    {
+      id: 'members-admin-user-purge-preflight',
+      methods: ['GET'],
+      pathPattern: '/members/admin/users/:id/data/deletion-preflight',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...SUPERADMIN_ONLY], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'members-activity-demo-private-claim',
       methods: ['POST'],

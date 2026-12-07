@@ -23,12 +23,51 @@ function preparedDeletionFrom(body: unknown): { profileIds: string[]; completed:
   return { profileIds: ids, completed }
 }
 
-/** Orquestra a exclusão idempotente; o Members registra a limpeza durável antes de apagar o índice. */
+function preflightReady(body: unknown): boolean {
+  return Boolean(body && typeof body === 'object' && 'ready' in body && body.ready === true)
+}
+
+/**
+ * Orquestra a exclusão idempotente; o Members registra a limpeza durável antes de apagar o índice.
+ *
+ * Virada, lote V3b ("exclusão sem trava"): o primeiro passo é a conferência prévia do Members
+ * (`GET /members/admin/users/:id/data/deletion-preflight`, só leitura e sem trava), ANTES de o
+ * Auth bloquear a conta e de os arquivos sumirem. Se a purga do Members recusaria (perfil canônico,
+ * `ACCOUNT_REMOVAL_REQUIRED`; fonte de recados fora do `legacy`; donos demais), a resposta volta
+ * intacta e nada é bloqueado nem apagado. A tela segue a mesma rota de antes. Falha do Members
+ * (5xx ou rede) também para tudo.
+ *
+ * Os perfis: só a conta vai na conferência. Nenhuma leitura do Auth devolve os perfis da conta,
+ * arquivados inclusive, sem bloquear (`GET /auth/admin/users/:id/profiles` lista só os ativos
+ * legados; a lista completa sai do `deletion/prepare`, que bloqueia). A conta basta para o caso
+ * canônico: o Auth só deixa seguir a conta legada (sem família, responsável ou perfil com
+ * custódia), e a linha canônica de uma criança dessa conta tem a conta como criador, que a recusa
+ * da purga confere (`creator_account_snapshot_id`). O Members junta os donos V1 da conta.
+ *
+ * Corrida que sobra: entre a conferência e o `prepare`, algo pode mudar (uma criança grava no
+ * caminho nativo e ganha a linha canônica). Aí a recusa da própria purga do Members segue sendo a
+ * última defesa, e a conta ainda pode ficar bloqueada, como antes deste lote.
+ */
 export async function executeUserDeletion(
   id: string,
   deps: UserDeletionDependencies,
 ): Promise<GatewayResponse> {
   const encodedId = encodeURIComponent(id)
+  const preflight = await deps.gatewayFetch(
+    `/members/admin/users/${encodedId}/data/deletion-preflight`,
+  )
+  if (preflight.status >= 400) return preflight
+  if (!preflightReady(preflight.body)) {
+    return {
+      status: 502,
+      body: {
+        error: {
+          code: 'INVALID_DELETION_PREFLIGHT_RESPONSE',
+          message: 'Não foi possível confirmar se a exclusão pode seguir. Nada foi feito.',
+        },
+      },
+    }
+  }
   const profiles = await deps.gatewayFetch(`/auth/admin/users/${encodedId}/deletion/prepare`, {
     method: 'POST',
   })

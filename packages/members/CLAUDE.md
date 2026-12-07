@@ -59,6 +59,13 @@
   - `PurgeUserDataService` põe no job da conta as pastas canônicas
     (`accountCanonicalCreationPrefixes`) dos perfis listados e do adulto. As do perfil não listado
     e as da aula saem pela retirada de cada sujeito.
+- **Conferência prévia da exclusão (lote V3b):** `GET /members/admin/users/:id/data/deletion-preflight`
+  (`PreflightUserDataPurgeService`, `DrizzleUserDataPurgeRepository.preflightForUser`), numa
+  transação só de leitura e sem trava. As mesmas recusas da purga, pelas mesmas funções:
+  `assertLegacyPurgeHasNoCanonicalLearners` com `readLegacyPurgeOwnersOn` (409),
+  `assertLegacyCreationErasureOwnerLimit` (o erro sem código, 500) e a fonte de recados fora do
+  `legacy` (`assertLegacyConversationPurgeAllowed`, a regra do gatilho, 503). O Admin chama antes de
+  bloquear a conta no Auth. Detalhes: README da Escola, "Virada, lote V3b: exclusão sem trava".
 - **Os crons de retirada** (Pinta causal e Estúdio selado: claim, complete e fail) param quietos
   fora do `legacy` (`withLegacyCreationRetirement`), como a compactação das lápides: `null` ou
   `false`, nada arrendado nem apagado. `DrizzleCreationCleanupRepository.claimDue` lê o modo antes,

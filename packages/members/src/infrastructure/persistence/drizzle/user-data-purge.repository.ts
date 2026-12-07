@@ -3,13 +3,23 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, or, sql } from 'drizzle-orm'
 import { DemoPrivatePendingError } from '../../../domain/activity-demos/private-errors'
 import { deterministicSourceId } from '../../../domain/gamification/source-id'
-import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
+import type {
+  UserDataPurgePreflightRepository,
+  UserDataPurgeRepository,
+} from '../../../domain/ports/user-data-purge-repository.port'
 import { eraseActivityDemoLedgersOn } from './activity-demo-erasure'
 import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.repository'
 import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
-import { withLegacyConversationMutation } from './conversation-source-control'
+import {
+  assertLegacyConversationPurgeAllowed,
+  withLegacyConversationMutation,
+} from './conversation-source-control'
 import type { Database } from './db'
-import { eraseAccountCreationsOn, readLegacyCreationOwners } from './legacy-creation-erasure'
+import {
+  assertLegacyCreationErasureOwnerLimit,
+  eraseAccountCreationsOn,
+  readLegacyCreationOwners,
+} from './legacy-creation-erasure'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
@@ -92,8 +102,52 @@ import {
  * `user_id` (e as que também têm `account_id`, p/ os dados kids dos perfis sob a
  * conta). `processed_webhooks` e o CONTEÚDO (cursos/aulas/blocos) NÃO são tocados.
  */
-export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
+/**
+ * Os donos da purga: a conta, a lista do Auth e todo dono de linha V1 da conta, em minúsculas e
+ * ordenados. Lote V3b: a mesma leitura na purga e na conferência prévia.
+ */
+export async function readLegacyPurgeOwnersOn(
+  tx: Pick<Database, 'execute'>,
+  accountId: string,
+  userIds: readonly string[],
+) {
+  return [
+    ...new Set(
+      [accountId, ...userIds, ...(await readLegacyCreationOwners(tx, accountId))].map((ownerId) =>
+        ownerId.toLowerCase(),
+      ),
+    ),
+  ].sort()
+}
+
+export class DrizzleUserDataPurgeRepository
+  implements UserDataPurgeRepository, UserDataPurgePreflightRepository
+{
   constructor(private readonly db: Database) {}
+
+  /**
+   * Virada, lote V3b: as recusas determinísticas da purga, na mesma ordem e pelas mesmas funções,
+   * numa transação só de leitura e sem trava (nada é gravado, nada é bloqueado):
+   * 1. perfil canônico na conta (`ACCOUNT_REMOVAL_REQUIRED`, 409);
+   * 2. donos demais para a intenção das criações (o mesmo erro sem código da purga, 500);
+   * 3. a fonte de recados fora do `legacy` (`CONVERSATION_SOURCE_UNAVAILABLE`, 503), a recusa que o
+   *    gatilho daria ao DELETE de `teacher_threads`.
+   * Uma mudança entre esta conferência e a purga (uma criança que grava no caminho nativo e ganha
+   * a linha canônica) ainda é recusada pela própria purga.
+   */
+  async preflightForUser({ userIds, accountId }: { userIds: string[]; accountId: string }) {
+    if (userIds.length === 0) return
+    await this.db.transaction(
+      async (tx) => {
+        await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
+        const owners = await readLegacyPurgeOwnersOn(tx, accountId, userIds)
+        await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, owners)
+        assertLegacyCreationErasureOwnerLimit(accountId, owners)
+        await assertLegacyConversationPurgeAllowed(tx)
+      },
+      { accessMode: 'read only' },
+    )
+  }
 
   async isFenced(accountId: string): Promise<boolean> {
     const [fence] = await this.db
@@ -196,14 +250,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       // dono de linha V1 da conta que a lista não trouxe (os DELETEs por `account_id` abaixo levam
       // as linhas dele, então ele também ganha o apagamento e a retirada das pastas). Em
       // minúsculas, como as chaves das travas do apagamento de um sujeito.
-      const readOwners = async () =>
-        [
-          ...new Set(
-            [accountId, ...userIds, ...(await readLegacyCreationOwners(tx, accountId))].map(
-              (ownerId) => ownerId.toLowerCase(),
-            ),
-          ),
-        ].sort()
+      const readOwners = () => readLegacyPurgeOwnersOn(tx, accountId, userIds)
       const owners = await readOwners()
       for (const ownerId of owners) {
         await tx.execute(

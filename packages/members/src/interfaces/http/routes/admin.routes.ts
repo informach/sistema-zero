@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { Elysia, t } from 'elysia'
 import type { CreationCleanupService } from '../../../application/admin/creation-cleanup/creation-cleanup.service'
+import type { PreflightUserDataPurgeService } from '../../../application/admin/purge-user-data/preflight-user-data-purge.service'
 import type { PurgeUserDataService } from '../../../application/admin/purge-user-data/purge-user-data.service'
 import type { GetAiUsageStatsService } from '../../../application/ai-usage/get-ai-usage-stats.service'
 import type { GetCourseAnalyticsService } from '../../../application/analytics/get-course-analytics.service'
@@ -82,6 +83,8 @@ export interface AdminRoutesDeps {
   revokeCertificate: RevokeCertificateService
   /** Purga TODOS os dados do aluno (exclusão de usuário pelo painel, superadmin-only no gateway). */
   purgeUserData: PurgeUserDataService
+  /** Virada, lote V3b: a conferência prévia da purga (só leitura), antes do bloqueio no Auth. */
+  preflightUserDataPurge: PreflightUserDataPurgeService
   /** Fila durável da limpeza R2 pós-TTL. */
   creationCleanup: CreationCleanupService
   /** Notifica o hub (comunidade) na concessão manual → invalida o cache de acesso na hora. */
@@ -389,6 +392,21 @@ export function adminRoutes(deps: AdminRoutesDeps) {
       // o gateway restringe a `superadmin`. `?profileIds=<csv>` cobre os perfis kids
       // (dados keyados no id do perfil + na conta). 5 segmentos — não colide com
       // `/members/admin/members/:userId`. Idempotente (DELETEs).
+      // Virada, lote V3b ("exclusão sem trava"): as recusas da purga acima, só lendo e sem trava.
+      // O Admin chama ANTES de bloquear a conta no Auth: a recusa volta igual (o mesmo status e
+      // código) e nada é bloqueado ou apagado. 6 segmentos; `?profileIds=` como a purga.
+      .get(
+        '/users/:id/data/deletion-preflight',
+        async ({ params, query, headers }) => {
+          requireAdmin(headers, deps.requireAdminEnabled)
+          await deps.preflightUserDataPurge.execute({
+            userId: params.id,
+            profileIds: parseProfileIds(query.profileIds),
+          })
+          return { ready: true as const }
+        },
+        { params: IdParams, query: MemberDetailQuery },
+      )
       .delete(
         '/users/:id/data',
         async ({ params, query, headers, set }) => {
