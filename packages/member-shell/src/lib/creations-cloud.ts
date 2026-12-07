@@ -650,6 +650,11 @@ export function createCreationsCloud(options: {
   wires?: CreationsWires
   /** Virada, lote V6: o servidor disse que a fonte está em pausa (o selo começa em "migrando"). */
   migrating?: boolean
+  /**
+   * Virada, lote V6: avisa quem montou a nuvem quando uma recusa diz onde as criações moram (o
+   * rascunho da aula na pausa passa ao transporte canônico da aula, que é outro).
+   */
+  onCreationSource?: (source: 'canonical_subject' | 'legacy') => void
 }): CreationsCloud {
   const tool = options.tool
   const optionsViewerId = options.viewerId
@@ -1571,6 +1576,8 @@ export function createCreationsCloud(options: {
     } catch (error) {
       const err = error as CloudError
       if (err?.name === 'AbortError' || disposed) return 'done'
+      if (err?.status === 409 && err.details?.creationSource)
+        options.onCreationSource?.(err.details.creationSource)
       // Base vencida (409): outro aparelho subiu este item depois. O item SAI da fila e o
       // adaptador resolve (guarda a versão da nuvem como cópia e sobe de novo com a base
       // certa) — repetir o mesmo envio só daria 409 de novo.

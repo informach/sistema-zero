@@ -19,9 +19,12 @@ import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-u
 import { ZappyAnimated } from '@sistemazero/member-shell/components/lesson-ui/mascot-animated'
 import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
 import { type ApiError, apiSend } from '@sistemazero/member-shell/lib/api'
+import {
+  creationSourceFromServer,
+  lessonDraftCloudForSource,
+} from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import { cn } from '@sistemazero/member-shell/lib/cn'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
-import { lessonDraftCloudFor } from '@sistemazero/member-shell/lib/lesson-draft-transport'
 import { StudioPreviewShellProvider } from '@sistemazero/member-shell/lib/studio-preview-shell'
 import type {
   CourseDetailView,
@@ -85,12 +88,18 @@ function ResumedLessonPlayer({
   const router = useRouter()
   const refreshLesson = useLessonRefresh(() => router.refresh())
   const learning = useLessonLearning(lesson, viewerId)
+  // Virada, lote V6: a fonte que a leitura da aula disse; sem o campo, a nuvem V1 de sempre.
+  const draftSource = lesson.lessonDraftSource
   const lessonDrafts = useMemo(
     () =>
       lessonDraftsEnabled && typeof window !== 'undefined'
-        ? lessonDraftCloudFor(viewerId, 'adult')
+        ? lessonDraftCloudForSource(creationSourceFromServer(draftSource), {
+            lessonId: lesson.id,
+            viewerId,
+            audience: 'adult',
+          })
         : undefined,
-    [lessonDraftsEnabled, viewerId],
+    [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )
   const requirements = lessonCompletionRequirements({
     ...lesson,

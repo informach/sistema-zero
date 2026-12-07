@@ -1,4 +1,9 @@
-import { CREATION_LIMITS, canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import {
+  CREATION_LIMITS,
+  canonicalJson,
+  PINTA_MAX_READ_FORMAT_VERSION,
+  sha256Hex,
+} from '@sistemazero/core/creations'
 import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
@@ -64,6 +69,24 @@ interface DraftTransport {
    * Param sem laço, como as da sessão; o trabalho fica no aparelho.
    */
   refusals: ReadonlyMap<string, string>
+  /**
+   * Virada, lote V6: o rascunho da família e do adulto no canônico também lê os desenhos do Pinta
+   * de antes do formato completo (os importados do V1, que a página abre como sempre). A escola só
+   * conhece o formato completo.
+   */
+  pintaLegacyFormats?: boolean
+}
+
+/** Virada, lote V6: a pausa da virada sem `retry-after` espera o mesmo do Members (30 s). */
+const MIGRATING_RETRY = { defaultMs: 30_000, minMs: 1000, maxMs: 5 * 60_000 }
+const MIGRATING = 'CREATION_SOURCE_MIGRATING'
+function retryAfterOf(response: Response): number | undefined {
+  const header = response.headers.get('retry-after')
+  if (!header) return undefined
+  const seconds = Number(header)
+  if (Number.isFinite(seconds) && seconds >= 0) return Math.round(seconds * 1000)
+  const at = Date.parse(header)
+  return Number.isFinite(at) ? Math.max(0, at - Date.now()) : undefined
 }
 
 /** C1: o tablet da escola (a sessão do crachá desta página). */
@@ -112,11 +135,46 @@ function homeTransport(lessonId: string, viewerId: string): DraftTransport {
   }
 }
 
+/**
+ * Virada, lote V6: o rascunho da aula da família e do adulto no canônico (o BFF da V5,
+ * `/api/criacoes/aulas/:aula/rascunhos/:ferramenta/:bloco`). A prova da sessão vem do
+ * `sessionFetch` (ou da porta da montagem do adulto); `x-sz-viewer` diz qual sujeito enfileirou.
+ * Os recados são os de sempre do rascunho na conta.
+ */
+function canonicalSubjectTransport(lessonId: string, viewerId: string): DraftTransport {
+  return {
+    url: (tool, blockId, suffix) =>
+      `/api/criacoes/aulas/${encodeURIComponent(lessonId)}/rascunhos/${tool}/${encodeURIComponent(blockId)}${suffix}`,
+    headers: { 'x-sz-viewer': viewerId },
+    messages: {
+      offline: 'Sem internet. Está guardado neste aparelho',
+      error: 'Não deu para guardar na conta agora. O trabalho continua neste aparelho.',
+      session: 'O perfil mudou neste aparelho. Abra a aula de novo para guardar.',
+    },
+    sessionCodes: new Set([
+      'SESSION_CHANGED',
+      'VIEWER_CHANGED',
+      'VIEWER_MISMATCH',
+      'KIDS_PROFILE_SESSION_REQUIRED',
+    ]),
+    refusals: new Map([
+      ['UNAUTHORIZED', 'Entre de novo para continuar guardando.'],
+      [
+        'CREATION_REOPEN_REQUIRED',
+        'Abra a aula de novo para continuar guardando. O trabalho continua neste aparelho.',
+      ],
+    ]),
+    pintaLegacyFormats: true,
+  }
+}
+
 class SchoolDraftHttpError extends Error {
   constructor(
     readonly status: number,
     readonly code: string,
     readonly details: Record<string, unknown> = {},
+    /** Virada, lote V6: a espera da pausa da virada (`retry-after`, ms). */
+    readonly retryAfterMs?: number,
   ) {
     super(code)
   }
@@ -259,6 +317,7 @@ function canalEscola(
         response.status,
         body?.error?.code ?? 'UPSTREAM_ERROR',
         body?.details ?? {},
+        retryAfterOf(response),
       )
     return body as T
   }
@@ -312,7 +371,12 @@ function canalEscola(
         const fetched = await options.fetch(signed.url)
         if (!fetched.ok) throw new Error('Não foi possível baixar o trabalho guardado.')
         const text = await options.gunzip(new Uint8Array(await fetched.arrayBuffer()))
-        if (ferramenta === 'pinta') return text
+        // O formato completo vai como texto; os de antes (importados do V1), como objeto, igual à
+        // nuvem de sempre.
+        if (ferramenta === 'pinta')
+          return item.formatVersion === 8 || !options.transport.pintaLegacyFormats
+            ? text
+            : (JSON.parse(text) as unknown)
         if (ferramenta === 'molda') return JSON.parse(text) as unknown
         const manifest = JSON.parse(text) as { program: Record<string, unknown>; assets: string[] }
         const local = new Map<string, unknown>()
@@ -352,10 +416,24 @@ function canalEscola(
       error?: { code?: string }
     } | null
     if (!response.ok)
-      throw new SchoolDraftHttpError(response.status, body?.error?.code ?? 'UPSTREAM_ERROR')
+      throw new SchoolDraftHttpError(
+        response.status,
+        body?.error?.code ?? 'UPSTREAM_ERROR',
+        {},
+        retryAfterOf(response),
+      )
     const item = body?.item ?? null
     if (!item) return null
-    if (ferramenta === 'pinta' && item.formatVersion !== 8) throw new LessonDraftOutdatedError()
+    const pintaFormat = item.formatVersion ?? 1
+    if (
+      ferramenta === 'pinta' &&
+      pintaFormat !== 8 &&
+      (!options.transport.pintaLegacyFormats ||
+        !Number.isSafeInteger(pintaFormat) ||
+        pintaFormat < 1 ||
+        pintaFormat > PINTA_MAX_READ_FORMAT_VERSION)
+    )
+      throw new LessonDraftOutdatedError()
     // O mesmo teto da conta (`maxFormatVersion: LESSON_MOLDA_FORMAT_VERSION`): a cena de um
     // editor mais novo só abre na página nova.
     if (ferramenta === 'molda' && (item.formatVersion ?? 1) > LESSON_MOLDA_FORMAT_VERSION)
@@ -543,6 +621,22 @@ function canalEscola(
           return
         }
       }
+      // Virada, lote V6: a pausa da virada. O trabalho fica na fila deste aparelho e volta depois
+      // do `retry-after`, sem contar tentativa; o selo diz "migrando", sem erro.
+      if (
+        error instanceof SchoolDraftHttpError &&
+        error.status === 503 &&
+        error.code === MIGRATING
+      ) {
+        const wait = Math.max(
+          MIGRATING_RETRY.minMs,
+          Math.min(error.retryAfterMs ?? MIGRATING_RETRY.defaultMs, MIGRATING_RETRY.maxMs),
+        )
+        setState(blockId, 'saving', null, MIGRATING)
+        if (!pending.has(blockId)) pending.set(blockId, { ...entry, dueAt: Date.now() + wait })
+        schedule(wait)
+        return
+      }
       if (error instanceof SchoolDraftHttpError && SESSION_CODES.has(error.code)) {
         setState(blockId, 'error', MESSAGES.session, error.code)
         settle(blockId, error)
@@ -576,7 +670,12 @@ function canalEscola(
   }
 
   function drain(): Promise<void> {
-    running ??= (async () => {
+    if (running) return running
+    // Virada, lote V6: o laço começa depois de `running` guardado. Sem isto, um `drain` sem nada
+    // vencido (um `confirm` no meio da espera) terminava antes da atribuição, `running` ficava
+    // preso numa promessa já resolvida e a nova tentativa agendada nunca rodava.
+    const run: Promise<void> = (async () => {
+      await null
       try {
         while (!disposed && pending.size > 0) {
           const now = Date.now()
@@ -591,10 +690,11 @@ function canalEscola(
           await runOne(blockId)
         }
       } finally {
-        running = null
+        if (running === run) running = null
       }
     })()
-    return running
+    running = run
+    return run
   }
   function schedule(delay: number) {
     if (disposed) return
@@ -677,6 +777,7 @@ function canalEscola(
         status: state?.status ?? 'idle',
         message: state?.message ?? null,
         ...(state?.code === LESSON_DRAFT_OUTDATED ? { outdated: true } : {}),
+        ...(state?.code === MIGRATING && state.status === 'saving' ? { migrating: true } : {}),
       }
     },
     subscribe(listener) {
@@ -870,6 +971,60 @@ export function schoolOriginLessonDraftCloudFor(input: {
   return cloud
 }
 
+export interface CanonicalSubjectLessonDraftOptions
+  extends Omit<SchoolLessonDraftOptions, 'sessionId'> {
+  /** O sujeito desta aba (`x-sz-viewer`): o perfil do Kids ou a conta adulta. */
+  viewerId: string
+  audience?: 'kids' | 'adult'
+}
+
+/**
+ * Virada, lote V6: o rascunho da aula da família e do adulto no canônico (o transporte de todo
+ * sujeito da V5). O servidor decide quando esta nuvem vale (`lessonDraftSource:
+ * 'canonical_subject'` na leitura da aula); o navegador nunca escolhe.
+ *
+ * As marcas são as MESMAS da nuvem V1 (`sz:creations-synced:lesson-<ferramenta>:[adult:]<sujeito>`):
+ * a importação da V4 manteve o bloco, o id e a revisão, então a revisão que este aparelho conhece
+ * segue sendo a base certa. Nada é zerado na virada.
+ */
+export function createCanonicalSubjectLessonDraftCloud(
+  options: CanonicalSubjectLessonDraftOptions,
+): SchoolLessonDraftCloud {
+  return createLessonDraftCloudOver(
+    canonicalSubjectTransport(options.lessonId, options.viewerId),
+    (ferramenta) =>
+      options.marks?.[ferramenta] ??
+      createStoredSyncedMarks(
+        `sz:creations-synced:lesson-${ferramenta}:${options.audience === 'adult' ? 'adult:' : ''}${options.viewerId}`,
+      ),
+    { ...options, fetch: options.fetch ?? sessionFetch },
+  )
+}
+
+/** Uma nuvem por sujeito e aula, fora do React (StrictMode e troca de página). */
+export function canonicalSubjectLessonDraftCloudFor(input: {
+  lessonId: string
+  viewerId: string
+  audience?: 'kids' | 'adult'
+}): SchoolLessonDraftCloud {
+  const KEY = Symbol.for('sz.canonical-subject-lesson-drafts')
+  const store = globalThis as unknown as Record<symbol, Map<string, SchoolLessonDraftCloud>>
+  store[KEY] ??= new Map()
+  const clouds = store[KEY],
+    id = `${input.audience ?? 'kids'}:${input.viewerId}:${input.lessonId}`
+  for (const [other, old] of clouds) {
+    if (other === id) continue
+    clouds.delete(other)
+    void old.dispose()
+  }
+  let cloud = clouds.get(id)
+  if (!cloud) {
+    cloud = createCanonicalSubjectLessonDraftCloud(input)
+    clouds.set(id, cloud)
+  }
+  return cloud
+}
+
 /**
  * Só para testes: a nuvem de casa vive fora do React, então desmontar o player não a desliga. Sem
  * isto, a nova tentativa de uma subida recusada (2, 5 e 15 s) saía no arquivo de teste seguinte,
@@ -880,9 +1035,12 @@ export async function disposeSchoolOriginLessonDraftCloudsForTests(): Promise<vo
     symbol,
     Map<string, SchoolLessonDraftCloud> | undefined
   >
-  const clouds = store[Symbol.for('sz.kids.school-origin-lesson-drafts')]
-  if (!clouds) return
-  const all = [...clouds.values()]
-  clouds.clear()
+  const all: SchoolLessonDraftCloud[] = []
+  for (const key of ['sz.kids.school-origin-lesson-drafts', 'sz.canonical-subject-lesson-drafts']) {
+    const clouds = store[Symbol.for(key)]
+    if (!clouds) continue
+    all.push(...clouds.values())
+    clouds.clear()
+  }
   await Promise.all(all.map((cloud) => cloud.dispose()))
 }

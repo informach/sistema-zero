@@ -12,6 +12,10 @@ import {
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
+import {
+  creationSourceFromServer,
+  lessonDraftCloudForSource,
+} from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
 import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { createStudioShareWalls } from '@sistemazero/member-shell/lib/studio-publication-adapter'
@@ -35,7 +39,6 @@ import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
-import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
 import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
 import type {
@@ -115,7 +118,12 @@ function ResumedLessonPlayer({
       draftSource !== 'school_origin_preparing'
         ? draftSource === 'canonical'
           ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
-          : lessonDraftCloudFor(viewerId)
+          : // Virada, lote V6: `canonical_subject` (o transporte de todo sujeito), `migrating` (a
+            // nuvem da pausa) ou nada (a nuvem V1 de sempre, `lessonDraftCloudFor`).
+            lessonDraftCloudForSource(creationSourceFromServer(draftSource), {
+              lessonId: lesson.id,
+              viewerId,
+            })
         : null,
     [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )

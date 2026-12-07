@@ -214,7 +214,13 @@ function canal(
     enqueue: enfileirar,
     flush: (timeoutMs) => cloud.flush(timeoutMs === undefined ? undefined : { timeoutMs }),
     confirm: (blockId, timeoutMs) => cloud.confirm(blockId, { timeoutMs }),
-    getState: (blockId) => estado(cloud.getItemState(blockId)),
+    getState: (blockId) => {
+      const state = estado(cloud.getItemState(blockId))
+      // Virada, lote V6: na pausa da virada, o bloco que espera diz "migrando", sem erro.
+      return state.status === 'saving' && cloud.getState().migrating
+        ? { ...state, migrating: true }
+        : state
+    },
     subscribe: (listener) => cloud.subscribeItems(listener),
   }
 }
@@ -230,6 +236,10 @@ export function createLessonDraftCloud(options: {
   fetch?: FetchLike
   /** Marcas em memória nos testes. */
   marks?: Partial<Record<Ferramenta, SyncedMarks>>
+  /** Virada, lote V6: a leitura da aula disse a pausa da virada (`lessonDraftSource: 'migrating'`). */
+  migrating?: boolean
+  /** Virada, lote V6: a recusa que diz onde as criações moram (a nuvem da pausa troca). */
+  onCreationSource?: (source: 'canonical_subject' | 'legacy') => void
 }): KidsLessonDraftCloud {
   const nuvem = (ferramenta: Ferramenta) =>
     createCreationsCloud({
@@ -241,6 +251,8 @@ export function createLessonDraftCloud(options: {
       viewerId: options.viewerId,
       idleMs: IDLE_MS[ferramenta],
       ...(options.fetch ? { fetch: options.fetch } : {}),
+      ...(options.migrating ? { migrating: true } : {}),
+      ...(options.onCreationSource ? { onCreationSource: options.onCreationSource } : {}),
     })
   const marcas = (ferramenta: Ferramenta) =>
     options.marks?.[ferramenta] ??
