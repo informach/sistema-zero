@@ -8,13 +8,16 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
   realizador), `AGE_BAND_DEFINITIONS` (idades, nome e cor padrão, anos escolares sugeridos),
   `ageInFullYears` (29/02 faz aniversário em 01/03 nos anos comuns), `ageBandForBirthDate`,
   `nextAgeBandChangeOn`, `suggestedAgeBandForGrade`, `effectiveAgeBand` e `rankingVisibleByDefault`.
+  O `today` é SEMPRE `saoPauloDayKey()`, nunca o dia em UTC (entre 21h e 0h o aniversário erraria).
   **Qual faixa vale** é `effectiveAgeBand`: turma vigente > a maior entre o piso da última turma
   encerrada e a idade > nada. O Auth guarda a data, o institutions a faixa da turma; o members compõe.
   `AGE_BAND_DEFAULT_CAPABILITIES` é o valor inicial da política (cada faixa contém a anterior; Pensa e
   Zappy juntos no Construtor, porque `pensa` depende de `ai`).
 - `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
-  `unionWithEarned` (soma a faixa ao que já foi ganho; o `pinta` antigo implica `pinta-complete`) e
-  `CreatorCapabilitySetSchema`, que recusa conjunto com dependência faltando. O vocabulário antigo de
+  `effectiveCapabilities({ band, retained, legacyJourney })` e `CreatorCapabilitySetSchema`, que
+  recusa conjunto com dependência faltando. `retained` = o que alguma faixa já liberou e o members
+  guardou (nada liberado é retirado); `legacyJourney` = o que a Jornada concedeu. Só o `pinta` da
+  Jornada implica `pinta-complete` (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o da faixa é o essencial. O vocabulário antigo de
   `journey/kids-policy.ts` segue só enquanto a Jornada não sai do código.
 - `socioemotional`: seis competências em cinco domínios do guia; prática registrada, nunca nota.
 - `bncc`: `catalog.generated.ts` (1.660 habilidades) é GERADO de `docs/referencias/bncc-habilidades.json`

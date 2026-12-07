@@ -56,10 +56,11 @@ export const CREATOR_CAPABILITY_LABELS: Readonly<Record<CreatorCapability, strin
 }
 
 /**
- * Capacidades ganhas antes das faixas valem pelo que davam na época. O Pinta da Jornada era o Pinta
- * inteiro (não existia o essencial), então quem o ganhou continua com o completo.
+ * Capacidades ganhas na Jornada do Criador valem pelo que davam na época. O Pinta da Jornada era o
+ * Pinta inteiro (não existia o essencial), então quem o ganhou continua com o completo. Vale SÓ para o
+ * que veio da Jornada: o Pinta liberado por uma faixa é o essencial.
  */
-export const LEGACY_CAPABILITY_IMPLIES: Readonly<
+export const LEGACY_JOURNEY_CAPABILITY_IMPLIES: Readonly<
   Partial<Record<CreatorCapability, readonly CreatorCapability[]>>
 > = {
   pinta: ['pinta-complete'],
@@ -77,15 +78,23 @@ export function normalizeCapabilities(
   return CREATOR_CAPABILITIES.filter((capability) => set.has(capability))
 }
 
-/** Soma as capacidades já ganhas (com o que elas implicavam) às da faixa. */
-export function unionWithEarned(
-  granted: Iterable<CreatorCapability>,
-  earned: Iterable<CreatorCapability>,
+export interface EffectiveCapabilitiesInput {
+  /** O que a faixa em vigor libera hoje (a política editável). */
+  readonly band: Iterable<CreatorCapability>
+  /** O que a pessoa já teve por alguma faixa e fica guardado: nada liberado é retirado. */
+  readonly retained: Iterable<CreatorCapability>
+  /** O que a Jornada do Criador concedeu antes das faixas (histórico congelado). */
+  readonly legacyJourney: Iterable<CreatorCapability>
+}
+
+/** As capacidades em vigor: a faixa de hoje, somada ao que ficou guardado e ao que veio da Jornada. */
+export function effectiveCapabilities(
+  input: EffectiveCapabilitiesInput,
 ): readonly CreatorCapability[] {
-  const all = new Set<CreatorCapability>(granted)
-  for (const capability of earned) {
+  const all = new Set<CreatorCapability>([...input.band, ...input.retained])
+  for (const capability of input.legacyJourney) {
     all.add(capability)
-    for (const implied of LEGACY_CAPABILITY_IMPLIES[capability] ?? []) all.add(implied)
+    for (const implied of LEGACY_JOURNEY_CAPABILITY_IMPLIES[capability] ?? []) all.add(implied)
   }
   return normalizeCapabilities(all)
 }

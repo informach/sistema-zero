@@ -98,7 +98,7 @@ jobs:
           node-version: '24'
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
-      - name: Conferir artefatos 3D e perfil antes da compilação de tipos
+      - name: Conferir artefatos 3D, perfil e catálogo da BNCC antes da compilação de tipos
         if: ${{ matrix.shard == 0 }}
         run: |
           bun --no-env-file packages/molda-cenarios/scripts/gerar-runtime.ts --check

@@ -5,7 +5,8 @@
  * só o nome.
  *
  * Regras puras (sem I/O): o Auth guarda a data de nascimento, o institutions guarda a faixa da turma e
- * o members compõe a faixa efetiva com `effectiveBand`.
+ * o members compõe a faixa efetiva com `effectiveAgeBand`. O dia (`today`) é sempre o de São Paulo
+ * (`saoPauloDayKey` de `@sistemazero/core/time`), nunca o dia em UTC.
  */
 import { z } from 'zod'
 import type { CreatorCapability } from '../creator-tools'
@@ -226,6 +227,7 @@ function isLeapYear(year: number): boolean {
 /** Dia em que a pessoa completa `age` anos (29/02 vira 01/03 nos anos comuns). */
 export function birthdayForAge(birthDate: string, age: number): string {
   if (!isCalendarDay(birthDate)) throw new RangeError(`Data inválida: ${birthDate}`)
+  if (!Number.isInteger(age) || age < 0) throw new RangeError(`Idade inválida: ${age}`)
   const year = Number(birthDate.slice(0, 4)) + age
   const monthDay = birthDate.slice(5)
   if (monthDay === '02-29' && !isLeapYear(year)) return `${String(year).padStart(4, '0')}-03-01`
@@ -281,10 +283,12 @@ export function effectiveAgeBand(input: EffectiveAgeBandInput): EffectiveAgeBand
   return { band: null, source: 'none' }
 }
 
-export const EffectiveAgeBandSchema = z.strictObject({
-  band: AgeBandSchema.nullable(),
-  source: z.enum(['age', 'class', 'class-floor', 'none']),
-})
+export const EffectiveAgeBandSchema = z.discriminatedUnion('source', [
+  z.strictObject({ band: AgeBandSchema, source: z.literal('age') }),
+  z.strictObject({ band: AgeBandSchema, source: z.literal('class') }),
+  z.strictObject({ band: AgeBandSchema, source: z.literal('class-floor') }),
+  z.strictObject({ band: z.null(), source: z.literal('none') }),
+])
 
 // ── Leitura S2S da faixa pela data de nascimento (Auth → members) ──────────────────────────────
 // O Auth guarda a data e nunca a devolve aqui: responde só a faixa pela idade e o dia em que ela

@@ -21,7 +21,10 @@ fast-forward, sem push.
 - **Pensa e Zappy chegam juntos no Construtor.** A tabela da proposta punha o Pensa no Explorador, mas
   o Pensa é o planejador que conversa com o Zappy (dependência `pensa → ai`, já registrada no core).
   A política de recursos é editável na autoria.
-- Quem ganhou o Pinta pela Jornada continua com o Pinta completo (`LEGACY_CAPABILITY_IMPLIES`).
+- **O que uma faixa libera fica guardado** (tabela de capacidades guardadas no members, T8): se a
+  criança entra numa turma de faixa menor que a da idade, continua com o que já tinha.
+- Quem ganhou o Pinta pela Jornada continua com o Pinta completo
+  (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o Pinta liberado por faixa é o essencial.
 
 ## Lotes
 
@@ -54,6 +57,9 @@ fast-forward, sem push.
 - `@sistemazero/core/bncc`: 1.660 habilidades (BNCC 2018 e Computação 2022) e os anos de referência de
   cada faixa. `bun run --cwd packages/core gen:bncc` regenera; o CI confere com `--check`.
 - O módulo da Jornada (`core/src/journey`) não muda neste lote.
+- Revisão: JSON da BNCC formatado pelo Biome; `effectiveCapabilities` separa faixa, guardado e Jornada;
+  `EffectiveAgeBandSchema` fechado por origem; gerador com ordem binária, fonte e página validadas;
+  só o EI03 entra na Faísca; testes com a tabela exata.
 
 ### T2 · Auth (07/12)
 - `POST /auth/internal/profiles/age-bands` (S2S direto do members, token interno): devolve

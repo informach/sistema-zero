@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { missingCapabilityDependencies } from '../creator-tools'
+import { missingCapabilityDependencies, normalizeCapabilities } from '../creator-tools'
 import {
   AGE_BAND_DEFAULT_CAPABILITIES,
   AGE_BAND_DEFINITIONS,
@@ -8,6 +8,7 @@ import {
   ageBandForBirthDate,
   ageInFullYears,
   birthdayForAge,
+  EffectiveAgeBandSchema,
   earlierAgeBands,
   effectiveAgeBand,
   isCalendarDay,
@@ -127,6 +128,12 @@ describe('faixa efetiva', () => {
     ).toEqual({ band: 'inventor', source: 'age' })
   })
 
+  test('o contrato recusa combinações impossíveis', () => {
+    expect(EffectiveAgeBandSchema.safeParse({ band: null, source: 'class' }).success).toBe(false)
+    expect(EffectiveAgeBandSchema.safeParse({ band: 'faisca', source: 'none' }).success).toBe(false)
+    expect(EffectiveAgeBandSchema.safeParse({ band: 'faisca', source: 'age' }).success).toBe(true)
+  })
+
   test('sem data e sem turma não há faixa', () => {
     expect(
       effectiveAgeBand({ ageBand: null, activeClassBand: null, lastEndedClassBand: null }),
@@ -181,15 +188,44 @@ describe('recursos padrão das faixas', () => {
     }
   })
 
-  test('a tabela aprovada: Pensa e Zappy no Construtor, Ponte no Inventor, Pro no Arquiteto', () => {
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.faisca).toEqual(['studio', 'pinta', 'molda'])
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.explorador).toEqual(['studio', 'pinta', 'molda'])
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.construtor).toContain('pensa')
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.construtor).toContain('ai')
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.construtor).not.toContain('bridge')
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.inventor).toContain('bridge')
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.inventor).not.toContain('pro')
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.arquiteto).toContain('pro')
-    expect(AGE_BAND_DEFAULT_CAPABILITIES.arquiteto).toContain('molda-professional')
+  test('a tabela aprovada, faixa por faixa', () => {
+    const arquiteto = [
+      'studio',
+      'pinta',
+      'pinta-complete',
+      'molda',
+      'molda-intermediate',
+      'molda-professional',
+      'pensa',
+      'ai',
+      'bridge',
+      'pro',
+    ]
+    const ordered = (band: (typeof AGE_BANDS)[number]) =>
+      normalizeCapabilities(AGE_BAND_DEFAULT_CAPABILITIES[band])
+    expect(ordered('faisca')).toEqual(['studio', 'pinta', 'molda'])
+    expect(ordered('explorador')).toEqual(['studio', 'pinta', 'molda'])
+    expect(ordered('construtor')).toEqual([
+      'studio',
+      'pinta',
+      'pinta-complete',
+      'molda',
+      'molda-intermediate',
+      'pensa',
+      'ai',
+    ])
+    expect(ordered('inventor')).toEqual([
+      'studio',
+      'pinta',
+      'pinta-complete',
+      'molda',
+      'molda-intermediate',
+      'pensa',
+      'ai',
+      'bridge',
+    ])
+    expect(ordered('arquiteto')).toEqual(arquiteto)
+    expect(ordered('visionario')).toEqual(arquiteto)
+    expect(ordered('realizador')).toEqual(arquiteto)
   })
 })

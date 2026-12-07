@@ -33,7 +33,8 @@ export function isBnccCode(value: unknown): value is string {
 export function bnccYears(code: string): readonly BnccYear[] {
   if (!isBnccCode(code)) return []
   const stage = code.slice(0, 2) as BnccStage
-  if (stage === 'EI') return ['ei']
+  // Só o grupo EI03 (crianças pequenas, 4 a 5 anos e 11 meses) entra numa faixa.
+  if (stage === 'EI') return code.startsWith('EI03') ? ['ei'] : []
   if (stage === 'EM') return ['em']
   const first = Number(code[2])
   const second = Number(code[3])

@@ -1,22 +1,29 @@
 import { describe, expect, test } from 'bun:test'
 import {
   CreatorCapabilitySetSchema,
+  effectiveCapabilities,
   missingCapabilityDependencies,
   normalizeCapabilities,
-  unionWithEarned,
 } from './index'
 
 describe('capacidades das ferramentas', () => {
-  test('a soma nunca retira o que foi ganho e põe em ordem canônica', () => {
-    expect(unionWithEarned(['studio', 'molda'], ['pro', 'studio'])).toEqual([
-      'studio',
-      'molda',
-      'pro',
-    ])
+  test('a soma nunca retira o que foi guardado e põe em ordem canônica', () => {
+    expect(
+      effectiveCapabilities({
+        band: ['studio', 'molda'],
+        retained: ['pro', 'studio'],
+        legacyJourney: [],
+      }),
+    ).toEqual(['studio', 'molda', 'pro'])
   })
 
-  test('o Pinta ganho na Jornada continua completo', () => {
-    expect(unionWithEarned(['studio'], ['pinta'])).toEqual(['studio', 'pinta', 'pinta-complete'])
+  test('o Pinta ganho na Jornada continua completo; o Pinta da faixa é o essencial', () => {
+    expect(
+      effectiveCapabilities({ band: ['studio'], retained: [], legacyJourney: ['pinta'] }),
+    ).toEqual(['studio', 'pinta', 'pinta-complete'])
+    expect(
+      effectiveCapabilities({ band: ['studio', 'pinta'], retained: ['pinta'], legacyJourney: [] }),
+    ).toEqual(['studio', 'pinta'])
   })
 
   test('as dependências são conferidas', () => {
