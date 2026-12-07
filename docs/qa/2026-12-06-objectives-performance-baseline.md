@@ -499,3 +499,53 @@ aceite hospedado do coordenador privado com o SDK Cloudflare nem a prova do moto
 As contagens de cache não comprovam latência integral ou meta de 15s.
 
 Conferência local leve: Biome em 6 arquivos TypeScript, sem ajustes/avisos; diff sem whitespace.
+
+
+## Projeção multi-arquivo Python — qualificada (07/12)
+
+Produtor/SDK/runtime na fonte `c02e9ada08b37efed3914abce10be60f93e40600`; script de prova final
+`6e53e54d10dde83ecf4e4eed776d5c87276ffb96`. O diff entre as fontes contém apenas script de
+verificação, configuração focal e workflow: nenhum byte de produção/SDK/runtime mudou.
+
+Focal [47872404743](https://github.com/informach/sistema-zero/actions/runs/47872404743) APROVADO:
+tipos Core/script; 53 projetos de teste multi-arquivo (109 relatórios) em CPython3.14.2, incluindo
+casos negativos, com 50 candidatos e 13 técnicos; 46 veredictos do host, dois resultados errados
+recusados. Só programas controlados do aluno/SDK são executados em subprocessos; esperados e
+modelos autorais não entram nesses processos. Mais 24 testes do produtor/44 relatórios, 16 nativos
+anteriores/79 relatórios, 26 cenários file-local/13 execuções/4 veredictos e 27 Core/25 Studio.
+Os nove testes Core novos não são somados novamente fora da matriz funcional.
+
+A projeção separa storage local da origem declarada, conserva instâncias/ocorrências e segue
+ordem/pacotes/cache/exports. Contrato SDK explicitamente preso ao runtime ORIGINAL e à revisão;
+módulos/aliases de cache/injeções/builtins exigem curadoria do host. Não infere instalação da
+stdlib do compilador. Sobreposição de namespace pré-carregado sem porções provadas é técnica.
+`missing-declaration` não é prova de ausência no runtime; `external` é contrato público opaco,
+não prova de origem/identidade da implementação. Fluxo/efeitos locais e o curador real seguem
+pendentes; candidatos não são veredictos, não persistem progresso nem autorizam acesso.
+
+Imagem [47869360631](https://github.com/informach/sistema-zero/actions/runs/47869360631) APROVADA:
+ensaios Python/Three/regiões/isolamento e cinco controles da análise privada. A prova real agora
+projeta imports entre arquivos para aluno/inicial/solução e distingue a cópia do acesso pelo
+módulo. Com 3 projetos/18 fontes, os positivos usam uma navegação, 7 compilações/11 reutilizações;
+negativo sintático 8/10. Compiler errado/bytes alterados continuam exigindo falha exata e ausência
+de relatório. Os pins históricos das fixtures são metadados controlados, não teste de execução
+ou admissão dos SDKs antigos. Modelos com raises não são executados para produzir o grafo.
+
+SDK candidato único com Pinta, 131 arquivos:
+`a3ace2a997e3f02cdbefbd00520e0947e3c9d7a299d72e4edcfb9ddce4ec3fda`.
+Perfil remoto47868371260: `4e76f95e2f520c4d0854b6b031f67c4fb8376ea42fcd3eeba9d2d2596136ee94`.
+Artefato `studio-runtime-image-c02e9ada08b37efed3914abce10be60f93e40600`,510.753.509 bytes;
+digest do arquivo, não ID Docker:
+`sha256:e51607475226410b49479ddafd4fb2380d1c244e987af4d458958ebd2e52329e`.
+Sem download da imagem grande ou testes/compilador/contêineres locais; somente Biome/diff leves.
+Sem integração/deploy ou escrita em projetos/progresso/recompensas. Ainda faltam SDK/probes por
+instância, matching de papéis, consumidores/julgamento, critérios e medição integral/meta15s.
+Matriz [47872839551](https://github.com/informach/sistema-zero/actions/runs/47872839551)
+APROVADA na fonte `6e53e54d10`: 1043 testes funcionais em 24 grupos, 5 PostgreSQL reais, 3 inventário,
+10 do observador/navegador/lifecycle e tipos dos cinco pacotes, incluindo testes do runtime.
+Os 7 casos internos CDP não são somados novamente. O Studio completo passou após a correção
+focal do script (observação tipada e distinção entre escalar behavior / JSON functionReturns).
+Nenhum contrato de produção foi ampliado para acomodar o teste; nenhuma supressão/cast.
+A matriz anterior47869368155 não é aceite completo porque falhou esse script; a final a sucede.
+O aceite hospedado e a fonte integrada continuam exigindo nova qualificação. Biome local leve
+em seis arquivos, sem ajustes/avisos; diff sem whitespace.

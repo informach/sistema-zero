@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 07/12, produtor do namespace Python qualificado; julgamento pendente
+## Estado atual — 07/12, projeção de módulos Python qualificada; julgamento pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -28,8 +28,8 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
-| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias; matriz1034 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios e ligação ao grading ainda pendentes |
-| Análise privada Python | Kernel/SDK/CLI, 3 projetos/15 fontes, uma sessão, cache e cinco cenários reais na imagem47798035615 aprovados | Leitores dos demais destinos, resolução de imports, coordenação com execução/julgamento pendentes |
+| Resolvedor Python | File-local:26 cenários,13 execuções/4 veredictos; projeção multi-arquivo:53 projetos/109 relatórios,50 candidatos/13 técnicos e46 veredictos; matriz1043 testes/cinco pacotes tipados aprovada | Curador SDK/probes por instância, matching entre módulos, fluxo/conceitos locais e julgamento pendentes |
+| Análise privada Python | Kernel/SDK/CLI, 3 projetos/18 fontes, uma sessão, cache e cinco cenários reais na imagem47869360631; projeção de imports sobre os relatórios reais aprovada | Curadoria do SDK original, probes, matcher de papéis, demais destinos e julgamento pendentes |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
@@ -233,26 +233,108 @@ Referências da semântica: [import system](https://docs.python.org/3.14/referen
 [import statement](https://docs.python.org/3.14/reference/simple_stmts.html#import) e
 [`__main__`](https://docs.python.org/3.14/library/__main__.html).
 
-### Lote em execução — projeção de módulos Python (07/12)
+### Lote qualificado — projeção de módulos Python (07/12)
 
-Implementar a projeção pura de declarações entre módulos com inventário completo de caminhos,
-entrypoint real, identidade por módulo, ordem de imports, slots locais separados da origem e
-ocorrências de declaração distintas. O contrato SDK é entrada privada explícita do host, vinculado
-ao pin ORIGINAL: módulos pré-carregados/fallback, membros, exports e nomes iniciais/builtins.
-Nenhuma descoberta por execução ou lista genérica de nomes da stdlib. O curador concreto desse
-contrato, as sondas por instância e a ligação ao julgamento permanecem na sequência seguinte.
+Implementados `prepareStudioPythonNamespace` e o contrato privado `StudioPythonNamespaceSdk`.
+A projeção captura o inventário de caminhos (inclusive diretórios vazios, assets e stubs), usa
+somente o diretório de importação do entrypoint e segue os módulos alcançados por declarações.
+Consulta posterior não importa arquivo nem executa código. Pacote regular precede `.py`, que
+precede porção de namespace; pacote SDK regular pode vencer uma porção local sem `__init__`.
+Pacotes regulares não misturam filhos de diretórios externos. Imports relativos, reexports,
+`__all__`, sobrescrita por star e ciclos com valores já declarados respeitam a ordem registrada.
+O initializer do pai pode carregar o filho: ele não é projetado novamente após o retorno.
 
-Qualificar com fatos nativos em projetos de múltiplos arquivos, observações controladas apenas
-do aluno e controles negativos de escopo/identidade; compatibilidade com o SDK real em seguida.
-Não promover este componente como corretor pronto. Nenhum teste pesado local.
+Armazenamento e origem declarada ficam separados. Cópia/import por valor conserva o slot local;
+acesso pelo módulo usa o slot do exportador. Cada ocorrência de declaração tem índice próprio,
+sem colapsar funções antigas/novas que reutilizam nome/binding. `__main__` e o arquivo importado
+normalmente são instâncias distintas. Escritas globais não apagam um slot válido: a origem do
+valor fica incerta. Mutação identificada invalida a origem correspondente; mudanças do sistema
+de imports por aliases de módulos/builtins ou metadados do pacote ficam inconclusivas.
+
+O contrato SDK está preso ao pin de EXECUÇÃO e à revisão do projeto (inclui configuração,
+extensões, lock e fontes). Não usa a lista de stdlib do compilador como disponibilidade ou
+precedência. Descreve módulos pré-carregados/fallback, membros conhecidos, exports e injeções
+no principal/builtins. Aliases explícitos do cache preservam identidade canônica (`os.path` /
+`posixpath`); não podem substituir `__main__`. `starExports: 'public'` exige inventário público
+completo, uma lista parcial de APIs não o satisfaz; lista explícita representa exports exatos e
+`null` representa desconhecido. `external` identifica o contrato público opaco, não a origem de
+implementação ou a identidade de reexports arbitrários. O curador concreto ainda precisa
+qualificar essas equivalências e o bootstrap/configuração do SDK original.
+
+Busca ambígua de namespace SDK pré-carregado sobreposto a diretório local não é adivinhada;
+requer curadoria das porções. Declarações opacas, ciclo parcial sem membro e imports sem contrato
+permanecem técnicos. Ausência declarativa é `missing-declaration`, nunca prova de ausência no
+runtime ou reprovação. Atributos implícitos sem contrato explícito não ganham presença fabricada.
+A API não resolve por si todo fluxo local/efeitos de chamadas. Só recebe evidência privada já
+verificada pelo host: hashes, compilador/recibo, ator, revisão e autorização atual continuam
+obrigatórios antes de consumir os candidatos. Não altera os modelos ou o programa do aluno.
+
+Focal [47872404743](https://github.com/informach/sistema-zero/actions/runs/47872404743)
+APROVADO na fonte `6e53e54d10dde83ecf4e4eed776d5c87276ffb96`: tipos Core e do script focal, 53 projetos multi-arquivo
+compilados (109 relatórios) e submetidos a execução isolada CPython3.14.2, incluindo negativos.
+A conferência obteve 50 candidatos, 13 casos técnicos e 46 veredictos canônicos do host; os dois
+controles de resultado errado são reprovados sem confundir declaração com correção. As sondas
+nativas recebem só fontes do aluno, endereços e argumentos, nunca esperados ou código autoral.
+Também passaram os 24 testes do produtor/44 relatórios, os 16 nativos anteriores/79 relatórios,
+26 cenários file-local/13 execuções/4 veredictos, 27 testes Core (nove novos) e 25 Studio.
+Os casos cobrem cópia versus memória viva, defaults/redeclarações, módulos/pacotes/namespace,
+root do entrypoint, mesma fonte em duas instâncias, cache do pai, SDK/injeções, Unicode e limites.
+
+O primeiro focal47863815314 encontrou checkout sem a dependência de tipos `qa/caminhos`; a
+pasta necessária agora é obtida sem carregar todo o conteúdo editorial. O47864914022 encontrou
+uma fixture que compartilhava o mesmo objeto entre dois arquivos, fora do contrato JSON-tree;
+os dados do teste foram separados, mantendo a guarda contra ciclos/aliases e o orçamento.
+O focal47867798346 também passou antes da proteção adicional de revisão do SDK. As rodadas
+automáticas anteriores ao novo perfil foram recusadas pela guarda de fingerprint, como previsto.
+Perfil/contratos gerados em47868371260, copiados sem geração local. Imagem
+[47869360631](https://github.com/informach/sistema-zero/actions/runs/47869360631) APROVADA na
+fonte `c02e9ada08b37efed3914abce10be60f93e40600`: aos ensaios antigos acrescenta projeção multi-arquivo
+sobre os relatórios reais de aluno/entrada/solução, preservando storage distinto e a mesma origem
+declarada da cópia e do acesso pelo módulo. São 3 projetos/18 fontes, uma navegação, 7 compilações/
+11 reutilizações nos positivos; 8/10 no negativo sintático. Nenhuma fonte/modelo é executada para
+montar os candidatos; os raises das fixtures impediriam uma execução acidental. A prova não
+atesta que o programa dessas fixtures é saudável nem que um objetivo está correto.
+
+A matriz47869368155 passou testes/banco/inventário/observador e quatro pacotes tipados, mas
+reprovou o script novo nos tipos Studio: observação precisava de anotação explícita e a regra
+`behavior` aceita escalar, enquanto `functionReturns` aceita JSON. Os tipos reais foram respeitados,
+sem ampliar o contrato de produção ou usar casts/supressões. O focal agora confere esse script
+antes da bateria. A fonte6e53e54d10 muda só script de prova, tsconfig focal e workflow em relação
+à imagem c02e9ada08; diff do produtor/SDK/runtime vazio. A matriz completa final
+[47872839551](https://github.com/informach/sistema-zero/actions/runs/47872839551) APROVADA na
+fonte `6e53e54d10dde83ecf4e4eed776d5c87276ffb96`: 1043 testes funcionais em 24 grupos, 5 PostgreSQL
+reais, 3 inventário, 10 do observador/navegador/lifecycle e tipos Core/Studio/Members/Admin/runtime,
+incluindo os testes do executor. Os 7 casos internos CDP não são somados novamente. O Studio
+completo também passou após a correção do script. Nada foi dispensado ou tratado como sucesso
+por ter sido pulado. A imagem c02e9ada08 continua a mesma prova de bytes de produção/SDK;
+não reconstruir uma imagem idêntica por mudanças apenas no script/CI.
+
+SDK candidato único continua com Pinta e namespace, 131 arquivos:
+`a3ace2a997e3f02cdbefbd00520e0947e3c9d7a299d72e4edcfb9ddce4ec3fda`.
+Perfil: `4e76f95e2f520c4d0854b6b031f67c4fb8376ea42fcd3eeba9d2d2596136ee94`.
+Artefato remoto `studio-runtime-image-c02e9ada08b37efed3914abce10be60f93e40600`,
+510.753.509 bytes, digest do arquivo de artefato (não ID Docker):
+`sha256:e51607475226410b49479ddafd4fb2380d1c244e987af4d458958ebd2e52329e`.
+A imagem grande não foi baixada localmente. Esses contadores não medem latência integral,
+meta15s ou o aceite hospedado do coordenador ligado ao SDK Cloudflare.
+
+**Ainda pendentes:** curador SDK real (incluindo dependências/bootstrap/porções e equivalências),
+sondas que provem a instância original, matcher de papéis entre os módulos, fluxo/conceitos locais,
+conexão aos julgamentos/demais destinos, critérios de todos os cursos e desempenho integral.
+Não ligar o novo motor ao checker/progresso enquanto essas partes estiverem abertas. Nenhum
+deploy ou integração em staging deste lote; nenhum projeto, progresso ou prêmio alterado.
+
+Conferência local leve: Biome em seis arquivos de código/configuração, sem ajustes/avisos, e
+diff sem whitespace. Execuções, tipos, geração e imagem somente no GitHub.
 
 ### Próxima sequência técnica
 
-1. Completar namespace/imports próprios e aliases/fluxo de valores; conceitos em escopos locais
-   continuam explicitamente pendentes em JS/Python. Não inferir equivalência por semelhança de nome.
-2. Conectar o provedor/serviço Python qualificado ao julgamento e acrescentar os leitores concretos
-   dos demais destinos. Conservar as conferências de autoridade, revisão, ator, compilador e
-   identidade original dos snapshots.
+1. Implementar o curador concreto do SDK original (bootstrap, dependências, APIs, porções e
+   equivalências), e sondas que confirmem a instância original sem importar outro módulo. A
+   projeção qualificada recebe contrato explícito; ela não substitui essas duas peças.
+2. Consumir a projeção no matcher de papéis entre módulos, completar aliases/fluxo/conceitos em
+   escopos locais JS/Python e conectar o serviço ao julgamento/demais destinos. Conservar
+   autoridade, revisão, ator, compilador e identidade original; sem desempate por grafia.
 3. Coordenar análise, resolução dos papéis, preparação dos cenários e execução real. O atestado
    deve evitar a inspeção fria redundante SOMENTE quando confirmado pelo coordenador atual;
    não fabricar um relatório que pareça ter sido produzido pelo SDK antigo.
