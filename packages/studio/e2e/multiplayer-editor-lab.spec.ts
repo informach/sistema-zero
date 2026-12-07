@@ -89,6 +89,11 @@ test('Jogo 2D Avançado: o personagem da criança vira o jogador nas quatro tela
   page,
 }) => {
   test.setTimeout(180_000)
+  page.on('console', (message) => {
+    const text = message.text()
+    if (text.includes('[lab-diag]') || text.includes('[multiplayer]') || message.type() === 'error')
+      console.log(`[${test.info().project.name}] ${message.type()} ${text.slice(0, 600)}`)
+  })
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/?multiplayer-lab=1')
   await importProject(page, advancedProject)

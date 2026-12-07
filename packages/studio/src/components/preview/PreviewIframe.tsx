@@ -979,16 +979,21 @@ export function PreviewIframe(): JSX.Element {
       const { transformScript, trustedScripts, parentOrigin, runtimeInspection, multiplayer } =
         request
       const lifetime = previewFactoryLifetime.current
-      if (execution.editingAccess === 'observer' || !documentResourcesReady)
+      if (execution.editingAccess === 'observer' || !documentResourcesReady) {
+        if (multiplayer)
+          console.info(`[lab-diag] resources ${JSON.stringify({ access: execution.editingAccess, ownsMaterials, runtimeKey, runtimeState: { key: extensionRuntimeState.key, status: extensionRuntimeState.status }, gameUiFontReady, courseModelsReady, projectId: !!projectId, storageReady })}`)
         return { unavailable: 'loading' }
+      }
       if (
         multiplayer &&
         (!lifetime ||
           lifetime.identity !== runIdentity ||
           lifetime.controller.signal.aborted ||
           multiplayer.signal.aborted)
-      )
+      ) {
+        console.info(`[lab-diag] lifetime ${JSON.stringify({ lifetime: !!lifetime, sameIdentity: lifetime?.identity === runIdentity, aborted: lifetime?.controller.signal.aborted, requestAborted: multiplayer.signal.aborted })}`)
         return { unavailable: 'loading' }
+      }
       const prepared = await new Promise<{
         project: ReturnType<typeof javaScriptProject>
         failed: boolean
@@ -1017,7 +1022,10 @@ export function PreviewIframe(): JSX.Element {
           })
       })
       const project = prepared.project
-      if (!project) return { unavailable: prepared.failed ? 'unsaved' : 'loading' }
+      if (!project) {
+        if (multiplayer) console.info(`[lab-diag] project ${JSON.stringify({ failed: prepared.failed })}`)
+        return { unavailable: prepared.failed ? 'unsaved' : 'loading' }
+      }
       if (multiplayer && lifetime) {
         const { buildSavedMultiplayerDocument } = await import(
           '../../runtime/javascript/multiplayerDocument'

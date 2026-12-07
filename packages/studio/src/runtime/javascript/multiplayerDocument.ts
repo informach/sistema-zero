@@ -38,7 +38,11 @@ export async function buildSavedMultiplayerDocument(
   const preparation = request.multiplayer
   if (!preparation) throw new Error('Esta execução não tem uma preparação Multiplayer.')
   const signal = AbortSignal.any([lifetime, preparation.signal])
-  const live = () => !signal.aborted && current()
+  const live = () => {
+    const ok = !signal.aborted && current()
+    if (!ok) console.info(`[lab-diag] live ${JSON.stringify({ aborted: signal.aborted, lifetime: lifetime.aborted, preparation: preparation.signal.aborted, current: current() })}`)
+    return ok
+  }
   if (!live()) return { unavailable: 'loading' }
   if (project.kind === 'pro' || project.assets?.some(hasRegionalPintaReference))
     throw new Error(
