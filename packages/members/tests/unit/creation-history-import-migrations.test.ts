@@ -33,7 +33,7 @@ const statements = (tag: string) =>
     .map((part) => part.trim())
     .filter(Boolean)
 
-describe('virada, lote V4: migrations da importação (0296 a 0298)', () => {
+describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
   test('0296 só acrescenta colunas com padrão e os livros novos, sem constraint de proveniência', () => {
     const sql = migration('0296_creation_history_import')
     for (const table of CREATION_HISTORY_IMPORT_TABLES) {
@@ -91,25 +91,16 @@ describe('virada, lote V4: migrations da importação (0296 a 0298)', () => {
       ).toBe(true)
   })
 
-  test('0298 valida exatamente as doze constraints, num arquivo próprio', () => {
-    const parts = statements('0298_creation_history_import_provenance_validate')
-    expect(parts).toHaveLength(12)
-    for (const table of CREATION_HISTORY_IMPORT_TABLES) {
-      expect(
-        parts.some((part) =>
-          part.endsWith(
-            `ALTER TABLE "members"."${table}" VALIDATE CONSTRAINT "${table}_provenance_ck";`,
-          ),
-        ),
-      ).toBe(true)
-      expect(
-        parts.some((part) =>
-          part.endsWith(
-            `ALTER TABLE "members"."${table}" VALIDATE CONSTRAINT "${table}_import_admission_fk";`,
-          ),
-        ),
-      ).toBe(true)
+  test('o VALIDATE não entra neste lote: nenhuma migration valida a proveniência', () => {
+    // O drizzle-kit roda as pendentes numa transação só e seguraria as travas das duas
+    // migrations juntas; o VALIDATE vai num lote posterior, depois da 0296 e da 0297 no ar.
+    const journal = JSON.parse(readFileSync(path.join(folder, 'meta/_journal.json'), 'utf8')) as {
+      entries: { tag: string }[]
     }
+    const tags = journal.entries.map((entry) => entry.tag)
+    expect(tags).toContain('0297_creation_history_import_guards')
+    expect(tags.some((tag) => tag.includes('provenance_validate'))).toBe(false)
+    for (const tag of tags) expect(migration(tag)).not.toContain('VALIDATE CONSTRAINT "learning_')
   })
 
   test('a proveniência existe só nas seis tabelas canônicas espelho, com o padrão nativo', () => {
