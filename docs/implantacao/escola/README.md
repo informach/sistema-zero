@@ -4907,6 +4907,56 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `canonical-retirement-promotion-fence` 1, `cross-domain-generation-anchor` 3,
   `learning-canonical-creations` 8, `learning-pinta-causal` 7, `numbered-creation-intent` 10).
 
+### Virada, lote V0: inventário (commit local)
+
+- **O que é.** Antes de qualquer freeze, o operador vê o que a virada vai converter e o que
+  bloqueia. Só leitura: nenhuma migration, nenhuma escrita, nenhuma rota, nada no R2.
+- **Como rodar** (de `packages/members`):
+  `CRIACOES_CORTE_DATABASE_URL=... bun scripts/criacoes-corte.ts inventory [--json <arquivo>] [--lista <arquivo>]`.
+  Sem a URL explícita, recusa. A tela recebe um resumo curto, só com contagens. `--json` grava o
+  objeto inteiro. `--lista` grava a lista por sujeito (ids e estado), nunca na tela. Os dois só
+  gravam arquivo novo, nunca sobrescrevem.
+- **Uma fotografia.** Tudo roda numa transação `READ ONLY` em REPEATABLE READ
+  (`readCreationCutInventory`, em `creation-cut-inventory.ts` da persistência do Members). Os
+  números saem do mesmo instante. Nenhuma trava é tomada.
+- **O que conta.**
+  - A fonte: modo, versão, operação e os cortes por estado (aberto é capturando, capturado ou
+    manifesto selado).
+  - O V1 por tabela e público (kids e adulto): as seis tabelas do histórico, os vínculos
+    (`creation_subject_bindings`) e as cópias da galeria (`gallery_copy_attempts`). Com lápides,
+    reservas em voo (`pending_revision`, a unidade do Pinta em coleta ou reservada, a cópia ainda
+    aberta), reservado à frente (`last_reserved_revision > revision`) e bytes guardados (a régua da
+    cota). Também as chaves do histórico, que são as unidades da conversão.
+  - Os sujeitos V1 (os donos das seis tabelas): com âncora, com origem `creations`, sem âncora com
+    histórico (a mesma condição do qualify), sem âncora e sem histórico, perfil da escola, com ou
+    sem linha canônica, cercado (exclusão do perfil ou conta adulta encerrada), com apagamento
+    registrado, com o mesmo UUID de um adulto e em conflito.
+  - Os conflitos vêm só do banco: mais de uma conta de origem, adulto com outra conta, âncora,
+    linha canônica ou Jornada com outro criador. A classificação final ainda usa os fatos do Auth.
+  - O canônico por tabela e classe (adulto, família, escola). Família e adulto deviam ser zero
+    hoje; a escola é o canário.
+  - Os livros: planos, itens, decisões por tipo (e os motivos da revisão), cabeças, vínculos, itens
+    do corte por classificação e motivo, objetos da importação.
+- **Bloqueios** (cada um com contagem e rótulo): fonte fora do legado, corte aberto, reservas V1 em
+  voo, sujeitos em conflito, sujeitos sem âncora com histórico e linhas canônicas de família ou
+  adulto. Os dois de sujeitos não contam quem a importação pula (cercado ou com apagamento).
+- **Avisos:** sujeitos cercados, sujeitos com apagamento registrado, perfis com o UUID de um adulto
+  e perfis sem linha canônica.
+- **Perfis arquivados.** O Members não sabe quem está arquivado (fica no Auth). A decisão de 06/12 é
+  converter todos; o inventário diz isso, sem contar.
+- **Depois.** Os próximos subcomandos (qualify, precopy, freeze, capture, classify, import, seal e
+  activate) chegam com os lotes V3, V4 e V7 e passam pelo serviço administrativo do Members, nunca
+  pelo banco direto.
+- **Testes.** Members: `creation-cut-inventory` (3: a condição por linha lê as mesmas tabelas de
+  `hasUnanchoredSubjectHistoryOn`, a transação é só leitura em REPEATABLE READ, os rótulos) e
+  `criacoes-corte-cli` (7: argumentos, recusas, os subcomandos futuros e o resumo sem ids).
+- **No Postgres real** (todas as migrations): `tests/db/creation-cut-inventory` (2: um conjunto
+  descartável com adulto e perfis, lápide, reserva em voo, perfil com âncora, perfil sem âncora com
+  histórico, perfil da escola com criação canônica, perfil cercado, apagamento registrado, conflito
+  de origem e UUID igual; cada contagem confere; a condição por linha bate com a função do qualify
+  sujeito a sujeito; uma escrita dentro da transação falha; nada muda; o CLI resume sem ids, grava
+  os arquivos e não sobrescreve; com a fonte pausada e um corte aberto, os dois bloqueios aparecem).
+
 ### Virada, lote V2: apagar nos dois armazenamentos, em qualquer modo (commit local)
 
 - **O que muda.** A purga da conta, a remoção adulta e o apagamento de um sujeito apagam as

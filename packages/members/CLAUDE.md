@@ -148,6 +148,16 @@ vira e acrescenta a cerca do perfil removido.
   `tests/db/creation-source-writer-guards.test.ts` (legacy, frozen, canonical simulado, a cerca, a
   retirada do Pinta no perfil cercado e o apagamento do sujeito). O disjuntor:
   `packages/api-gateway/tests/unit/planned-pause-breaker.test.ts`.
+- **Inventário antes do freeze (lote V0, 07/12/2026):**
+  `CRIACOES_CORTE_DATABASE_URL=... bun scripts/criacoes-corte.ts inventory [--json f] [--lista f]`.
+  Só lê, numa transação `READ ONLY` em REPEATABLE READ (`readCreationCutInventory`,
+  `creation-cut-inventory.ts`; forma em `domain/creations/creation-cut-inventory.ts`). Conta a
+  fonte e os cortes, o V1 por tabela e público, os sujeitos V1 por classe, o canônico por classe,
+  os livros do histórico e do corte, e os bloqueios. A tela só recebe contagens; a lista por sujeito
+  vai para arquivo novo. A condição "sem âncora com histórico" é a de
+  `hasUnanchoredSubjectHistoryOn` por linha (`unanchoredSubjectHistoryByRowSql`): tabela nova numa
+  das duas entra na outra (o teste de unidade compara). Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V0: inventário".
 
 ## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
 
