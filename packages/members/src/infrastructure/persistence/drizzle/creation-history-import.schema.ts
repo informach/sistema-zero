@@ -59,11 +59,13 @@ export const creationHistoryPrecopies = members.table(
     measuredAt: instant('measured_at'),
   },
   (t) => [
+    // O plano leva a linha V1 (id e revisão): uma chave reaproveitada depois da compactação ganha
+    // uma entrada nova, nunca sobrescreve o recibo da antiga.
     primaryKey({
       name: 'creation_history_precopies_pk',
-      columns: [t.sourceKeyHash, t.targetKeyHash],
+      columns: [t.sourceKeyHash, t.targetKeyHash, t.planHash],
     }),
-    unique('creation_history_precopies_target_uq').on(t.targetStorageKey),
+    unique('creation_history_precopies_target_plan_uq').on(t.targetStorageKey, t.planHash),
     index('creation_history_precopies_state_idx').on(t.state, t.subjectKind, t.subjectId),
     check(
       'creation_history_precopies_state_check',
@@ -99,6 +101,11 @@ export const creationHistoryImportRows = members.table(
       .$type<{ column: string; sourceSha256: string; targetSha256: string }[]>()
       .notNull(),
     converterVersion: text('converter_version').notNull(),
+    /**
+     * A projeção fixa dos dois hashes (`creation-history-import-digest.ts`): as colunas que
+     * existiam na importação. Uma coluna acrescentada depois não muda o hash da linha.
+     */
+    digestVersion: integer('digest_version').notNull(),
     createdAt: instant('created_at').notNull(),
   },
   (t) => [
@@ -127,7 +134,7 @@ export const creationHistoryImportRows = members.table(
     }),
     check(
       'creation_history_import_rows_check',
-      sql`(${t.commitKind}='import_commit' and ${t.admissionKind}='import_admission' and ${t.targetTable} in ('learning_creations','learning_creation_inventory_floors','learning_studio_sealed_heads','learning_studio_sealed_objects','learning_pinta_causal_units','learning_pinta_causal_objects') and ${t.disposition} in ('imported','adopted') and length(${t.rowKey}) between 1 and 300 and ${t.sourceDigest} ~ '^[0-9a-f]{64}$' and ${t.targetDigest} ~ '^[0-9a-f]{64}$' and jsonb_typeof(${t.rewrites})='array' and (${t.inFlight} is null or jsonb_typeof(${t.inFlight})='object') and length(${t.converterVersion}) between 1 and 64) is true`,
+      sql`(${t.commitKind}='import_commit' and ${t.admissionKind}='import_admission' and ${t.targetTable} in ('learning_creations','learning_creation_inventory_floors','learning_studio_sealed_heads','learning_studio_sealed_objects','learning_pinta_causal_units','learning_pinta_causal_objects') and ${t.disposition} in ('imported','adopted') and length(${t.rowKey}) between 1 and 300 and ${t.sourceDigest} ~ '^[0-9a-f]{64}$' and ${t.targetDigest} ~ '^[0-9a-f]{64}$' and jsonb_typeof(${t.rewrites})='array' and (${t.inFlight} is null or jsonb_typeof(${t.inFlight})='object') and length(${t.converterVersion}) between 1 and 64 and ${t.digestVersion} >= 1) is true`,
     ),
   ],
 )

@@ -11,6 +11,7 @@ const sha = (n: number) => n.toString(16).padStart(64, '0')
 const entry = {
   sourceKeyHash: sha(1),
   targetKeyHash: sha(2),
+  planHash: sha(5),
   sourceKey: 'creations/k/molda/m/1.json.gz',
   targetKey: 'subject-creations/v1/learner_profile/creations/k/molda/m/1.json.gz',
   tool: 'molda',
@@ -86,7 +87,7 @@ test('a rota dos bytes exige o token interno e o member-shell, sem identidade de
 test('claim vazio responde 204; o recibo só passa com o corpo estrito', async () => {
   expect((await app('secret', []).send('claim', { after: null, limit: 10 })).status).toBe(204)
   const { send, calls } = app('secret')
-  const body = { sourceKeyHash: sha(1), targetKeyHash: sha(2), measurement }
+  const body = { sourceKeyHash: sha(1), targetKeyHash: sha(2), planHash: sha(5), measurement }
   const measured = await send('measure', body)
   expect(measured.status).toBe(200)
   expect(await measured.json()).toEqual({ state: 'measured' })

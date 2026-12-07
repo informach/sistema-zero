@@ -22,7 +22,7 @@
  * operador em CRIACOES_CORTE_SESSAO), `--expect-environment` conferido com o ambiente de verdade.
  * Ids só nos arquivos (novos, 0600); a tela recebe contagens.
  *
- * Lote V4 (escuro): `precopy`, `freeze`, `capture`, `classify` e `import`, cada um com
+ * Lote V4 (escuro): `precopy`, `freeze`, `capture`, `classify`, `import`, `abort` e `unfreeze`, cada um com
  * `--previa <arquivo>` (só lê) e `--aplicar <prévia> --resultado <arquivo> --confirmar <PALAVRA>`,
  * as mesmas fontes explícitas e o mesmo `--expect-environment` do qualify, pelo serviço do corte
  * (`CreationSourceCutService`). `seal` e `activate` são subcomandos futuros (lote V7).
@@ -268,6 +268,7 @@ async function step(options: CriacoesCorteStepCommand): Promise<number> {
       {
         command: options.command,
         phase: options.step,
+        force: options.force,
         operation: options.operation,
         environment: options.environment,
         actor: options.actor,

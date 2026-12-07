@@ -8,14 +8,17 @@ import {
   type CreationHistoryObjectMeasurement,
   CreationHistoryObjectMeasureResultSchema,
 } from '@sistemazero/core/creations/creation-history-import-wire'
-import { r2CopyObjectUgc, r2GetObjectUgc } from './r2'
+import { CREATION_BLOB_CONTENT_TYPE } from './creation-download'
+import { r2CreateObjectUgc, r2GetObjectUgc } from './r2'
 
 /**
- * Virada, lote V4 (escuro): o caminho dos bytes da importação do histórico das criações. Copia
- * cada objeto V1 imutável para a chave canônica (`r2CopyObjectUgc`), lê os DOIS lados, abre o
- * gzip, confere o JSON e devolve a medida (sha256 do gzip e do JSON, tamanhos). O Members compõe o
- * recibo e só aceita bytes idênticos. Nada vivo chama este módulo: a V7 liga o trabalhador na rede
- * privada (token interno, nunca o gateway público) para o ensaio na staging. O V1 nunca é apagado.
+ * Virada, lote V4 (escuro): o caminho dos bytes da importação do histórico das criações. Lê cada
+ * objeto V1 imutável e grava os mesmos bytes na chave canônica só se ela ainda não existe
+ * (`r2CreateObjectUgc`, `If-None-Match: *`: o R2 recusa com 412 e nunca sobrescreve). Depois lê o
+ * destino, abre o gzip, confere o JSON e devolve a medida (sha256 do gzip e do JSON, tamanhos). O
+ * Members compõe o recibo e só aceita bytes idênticos e iguais à linha V1. Nada vivo chama este
+ * módulo: a V7 liga o trabalhador na rede privada (token interno, nunca o gateway público) para o
+ * ensaio na staging. O V1 nunca é apagado.
  */
 export interface CreationHistoryImportTransport {
   post(path: string, body: unknown): Promise<{ status: number; body: unknown }>
@@ -71,6 +74,13 @@ export function measureCreationHistoryCopy(
   }
 }
 
+function sameBytes(left: Uint8Array, right: Uint8Array) {
+  if (left.byteLength !== right.byteLength) return false
+  for (let index = 0; index < left.byteLength; index++)
+    if (left[index] !== right[index]) return false
+  return true
+}
+
 function sameKeys(entry: CreationHistoryObjectEntry) {
   return (
     createHash('sha256').update(entry.sourceKey).digest('hex') === entry.sourceKeyHash &&
@@ -78,20 +88,28 @@ function sameKeys(entry: CreationHistoryObjectEntry) {
   )
 }
 
+/** Grava só se a chave não existe; `false` quando já existia (412). */
+function createObject(key: string, bytes: Uint8Array) {
+  // Todo objeto da importação é uma criação em gzip (o trabalhador só mede gzip de JSON).
+  return r2CreateObjectUgc({ key, body: bytes, contentType: CREATION_BLOB_CONTENT_TYPE })
+}
+
 /** Uma passada pela fila: cada objeto planejado é copiado, medido e registrado uma vez. */
 export async function copyCreationHistoryImportObjects(deps: {
   transport: CreationHistoryImportTransport
-  copyObject?: (source: string, target: string) => Promise<void>
+  /** Grava só se a chave não existe (`If-None-Match: *`); `false` quando já existia. */
+  createObject?: (key: string, bytes: Uint8Array) => Promise<boolean>
   readObject?: (key: string) => Promise<Uint8Array | null>
   limit?: number
   maxPages?: number
 }) {
-  const copy = deps.copyObject ?? r2CopyObjectUgc,
+  const create = deps.createObject ?? createObject,
     read = deps.readObject ?? readWholeObject,
     limit = deps.limit ?? 50
   let measured = 0,
     replayed = 0,
     missing = 0,
+    conflicts = 0,
     failed = 0,
     unavailable = false,
     after: string | null = null
@@ -117,12 +135,21 @@ export async function copyCreationHistoryImportObjects(deps: {
           missing++
           continue
         }
-        await copy(entry.sourceKey, entry.targetKey)
+        // A gravação é condicional no próprio R2: um destino que já existe nunca é sobrescrito,
+        // nem numa corrida entre dois trabalhadores. Se ele tem bytes diferentes (a cópia de
+        // outra linha que reaproveitou a chave), o objeto fica sem recibo e a chave segue
+        // bloqueada.
+        await create(entry.targetKey, source)
         const target = await read(entry.targetKey)
         if (!target) throw new Error('A cópia não apareceu no destino.')
+        if (!sameBytes(target, source)) {
+          conflicts++
+          continue
+        }
         const response = await deps.transport.post(`${CREATION_HISTORY_OBJECTS_PATH}/measure`, {
           sourceKeyHash: entry.sourceKeyHash,
           targetKeyHash: entry.targetKeyHash,
+          planHash: entry.planHash,
           measurement: measureCreationHistoryCopy(source, target),
         })
         const result = CreationHistoryObjectMeasureResultSchema.safeParse(response.body)
@@ -134,8 +161,8 @@ export async function copyCreationHistoryImportObjects(deps: {
       }
     }
     const last = parsed.data.entries.at(-1)
-    after = last ? `${last.sourceKeyHash}:${last.targetKeyHash}` : null
+    after = last ? `${last.sourceKeyHash}:${last.targetKeyHash}:${last.planHash}` : null
     if (parsed.data.entries.length < limit) break
   }
-  return { measured, replayed, missing, failed, unavailable }
+  return { measured, replayed, missing, conflicts, failed, unavailable }
 }

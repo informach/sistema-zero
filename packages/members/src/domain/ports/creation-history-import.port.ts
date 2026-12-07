@@ -48,6 +48,7 @@ export interface CreationPrecopyPlanResult {
 export interface CreationPrecopyEntry {
   sourceKeyHash: string
   targetKeyHash: string
+  planHash: string
   sourceKey: string
   targetKey: string
   tool: string
@@ -94,7 +95,26 @@ export interface CreationNativeWriteProof {
   /** Linhas importadas que não batem mais com o livro (alguém escreveu nelas). */
   importedRowsChanged: number
   importedRows: number
+  /** Linhas do livro (de corte não abortado) cuja linha canônica sumiu (um trabalhador apagou). */
+  importedRowsMissing: number
+  /** Linhas do livro que sumiram por um apagamento legítimo (sujeito apagado ou cercado). */
+  erasedDuringFreeze: number
   zeroNativeWrites: boolean
+}
+
+/** O que a volta ao legado apagaria agora, só lendo (a prévia do CLI). */
+export interface CreationSourceUnfreezePreview {
+  freezeOperationId: string
+  openCuts: number
+  abortedCuts: number
+  /** As linhas importadas pelos cortes abortados deste freeze, por tabela. */
+  purge: Record<string, number>
+  /** As que mudaram depois da importação, por tabela (a volta sem força recusa). */
+  changed: Record<string, number>
+  /** Cada linha mudada: a tabela e o sha256 do sujeito e da chave da linha, nunca o conteúdo. */
+  changedRows: { table: string; keySha256: string }[]
+  /** O hash do conjunto mudado (chave e hash de cada linha), para a volta forçada. */
+  changedHash: string | null
 }
 
 /** Virada, lote V4 (escuro): a importação do histórico V1. Nada vivo chama esta porta. */
@@ -106,6 +126,12 @@ export interface CreationHistoryImportRepository {
     after: string | null,
     limit: number,
   ): Promise<CreationCutItemView[]>
+  /** Recalcula, só lendo, o retrato de cada item; `changed` quando um reconcile o mudaria. */
+  recomputeCutItems(
+    authority: CreationHistoryAuthorityInput,
+    cutId: string,
+    items: readonly CreationCutItemView[],
+  ): Promise<{ keyHash: string; changed: boolean }[]>
   planPrecopy(
     authority: CreationHistoryAuthorityInput,
     input: { operationId: string; subject: LearningSubject; apply: boolean },
@@ -114,6 +140,7 @@ export interface CreationHistoryImportRepository {
   measurePrecopy(input: {
     sourceKeyHash: string
     targetKeyHash: string
+    planHash: string
     measurement: CreationHistoryObjectMeasurement
   }): Promise<{ state: 'measured' | 'replayed' }>
   keyState(
@@ -132,6 +159,15 @@ export interface CreationHistoryImportRepository {
   unfreeze(
     authority: CreationHistoryAuthorityInput,
     command: CreationSourceUnfreeze,
-  ): Promise<{ state: 'recorded' | 'replayed'; abortedCuts: number }>
+  ): Promise<{
+    state: 'recorded' | 'replayed'
+    abortedCuts: number
+    purged: Record<string, number>
+    forced: boolean
+  }>
+  unfreezePreview(
+    authority: CreationHistoryAuthorityInput,
+    freezeOperationId: string,
+  ): Promise<CreationSourceUnfreezePreview>
   nativeWriteProof(authority: CreationHistoryAuthorityInput): Promise<CreationNativeWriteProof>
 }

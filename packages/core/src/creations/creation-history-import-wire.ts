@@ -12,7 +12,7 @@ export const CREATION_HISTORY_OBJECTS_PATH = '/members/internal/creation-source-
 export const CreationHistoryObjectClaimSchema = z.strictObject({
   after: z
     .string()
-    .regex(/^[0-9a-f]{64}:[0-9a-f]{64}$/)
+    .regex(/^[0-9a-f]{64}:[0-9a-f]{64}:[0-9a-f]{64}$/)
     .nullable(),
   limit: z.number().int().min(1).max(100),
 })
@@ -21,6 +21,8 @@ export type CreationHistoryObjectClaim = z.infer<typeof CreationHistoryObjectCla
 export const CreationHistoryObjectEntrySchema = z.strictObject({
   sourceKeyHash: Sha256Schema,
   targetKeyHash: Sha256Schema,
+  /** O plano liga o objeto à linha V1 (id e revisão): uma chave reaproveitada tem outro plano. */
+  planHash: Sha256Schema,
   sourceKey: z.string().startsWith('creations/').max(1024),
   targetKey: z
     .string()
@@ -50,6 +52,7 @@ export type CreationHistoryObjectMeasurement = z.infer<
 export const CreationHistoryObjectMeasureSchema = z.strictObject({
   sourceKeyHash: Sha256Schema,
   targetKeyHash: Sha256Schema,
+  planHash: Sha256Schema,
   measurement: CreationHistoryObjectMeasurementSchema,
 })
 export const CreationHistoryObjectMeasureResultSchema = z.strictObject({

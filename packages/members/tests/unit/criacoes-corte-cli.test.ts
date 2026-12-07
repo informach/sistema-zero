@@ -251,6 +251,8 @@ describe('criacoes-corte.ts: argumentos', () => {
       'capture',
       'classify',
       'import',
+      'abort',
+      'unfreeze',
     ])
   })
 })
@@ -593,6 +595,7 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
       expect(parseCriacoesCorteArgs(stepArgs(command, ['--previa', 'p.json']), qualifyEnv)).toEqual(
         {
           command,
+          force: false,
           step: 'preview',
           previewFile: 'p.json',
           operation,
@@ -632,7 +635,44 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
       capture: 'CAPTURAR',
       classify: 'CLASSIFICAR',
       import: 'IMPORTAR',
+      abort: 'ABORTAR',
+      unfreeze: 'VOLTAR',
     })
+  })
+
+  test('a volta forçada: só no unfreeze --aplicar, com a palavra FORCAR-VOLTA', () => {
+    const apply = (command: 'unfreeze' | 'import', extra: string[]) =>
+      stepArgs(command, [
+        '--aplicar',
+        'p.json',
+        '--resultado',
+        'r.json',
+        '--confirmar',
+        CRIACOES_CORTE_STEP_CONFIRMATIONS[command],
+        ...extra,
+      ])
+    expect(
+      parseCriacoesCorteArgs(apply('unfreeze', ['--forcar', 'FORCAR-VOLTA']), qualifyEnv),
+    ).toMatchObject({ command: 'unfreeze', step: 'apply', force: true })
+    expect(parseCriacoesCorteArgs(apply('unfreeze', []), qualifyEnv)).toMatchObject({
+      force: false,
+    })
+    expect(
+      usage(() => parseCriacoesCorteArgs(apply('unfreeze', ['--forcar', 'SIM']), qualifyEnv)),
+    ).toBe('Para forçar a volta, confirme com --forcar FORCAR-VOLTA. Nada foi feito.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(apply('import', ['--forcar', 'FORCAR-VOLTA']), qualifyEnv),
+      ),
+    ).toBe('--forcar só vale com unfreeze. Nada foi feito.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          stepArgs('unfreeze', ['--previa', 'p.json', '--forcar', 'FORCAR-VOLTA']),
+          qualifyEnv,
+        ),
+      ),
+    ).toBe('--forcar só vale com --aplicar.')
   })
 
   test('recusas: sem passo, com resultado na prévia, sem sessão, fora do ambiente', () => {

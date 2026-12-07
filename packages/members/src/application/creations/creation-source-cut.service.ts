@@ -5,7 +5,11 @@ import {
   HistoryIdentityRecordSchema,
 } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { CreationHistoryUnavailableError } from '../../domain/creations/creation-history'
+import { ZodError } from 'zod'
+import {
+  CreationHistoryConflictError,
+  CreationHistoryUnavailableError,
+} from '../../domain/creations/creation-history'
 import {
   type CreationHistoryImportBlock,
   CreationHistoryImportBlockedError,
@@ -23,6 +27,7 @@ import type {
   CreationHistoryImportRepository,
   CreationImportStatus,
   CreationNativeWriteProof,
+  CreationSourceUnfreezePreview,
 } from '../../domain/ports/creation-history-import.port'
 import type {
   CreationHistoryAuthorityInput,
@@ -77,6 +82,8 @@ export interface CreationImportReport {
   ready: number
   skipped: Counts<CreationHistoryImportSkip>
   blocked: Counts<CreationHistoryImportBlock>
+  /** Chaves que falharam e não pararam a rodada: unavailable, conflict, integrity, error. */
+  failed: Counts<string>
   /** Só no arquivo: chave e motivo de cada uma que ficou de fora. */
   outcomes: { keyHash: string; userId: string; state: string; reason?: string }[]
 }
@@ -246,11 +253,10 @@ export class CreationSourceCutService {
       reconciled: 0,
       decisions: [],
     }
-    const toReconcile: CreationCutItemView[] = []
+    const candidates: CreationCutItemView[] = []
     for await (const item of this.items(actor, input.cutId)) {
       report.items++
-      const classification = item.snapshot.classification
-      if (classification.state === 'anchored') {
+      if (item.snapshot.classification.state === 'anchored') {
         report.anchored++
         continue
       }
@@ -260,40 +266,56 @@ export class CreationSourceCutService {
         skip.get(
           `${kind === 'adult_account' ? 'learner_profile' : 'adult_account'}:${item.key.userId}`,
         )
-      if (skipped) {
-        bump(report.skipped, skipped)
-        continue
-      }
-      if (classification.reason !== 'unclassified') {
-        // Já há decisão: o motivo vai para o relatório e a chave fica como está. Reconciliar de
-        // novo a cada rodada só empilharia revisões iguais no manifesto.
-        bump(report.pending, classification.reason)
-        continue
-      }
-      const facts = await this.withAuthority(actor, [item.key.userId], async (authority) =>
-        HistoryIdentityRecordSchema.parse(
-          authority.inspection.records.find((record) => record.id === item.key.userId),
-        ),
+      if (skipped) bump(report.skipped, skipped)
+      else candidates.push(item)
+    }
+    // Reconcilia só o que mudaria: a decisão gravada agora, ou um retrato que a âncora, o vínculo
+    // ou uma decisão anterior (um reconcile que caiu no meio) já mudam. Nunca de novo à toa.
+    const toReconcile: CreationCutItemView[] = []
+    for (let start = 0; start < candidates.length; start += 200) {
+      const page = candidates.slice(start, start + 200)
+      const recomputed = await this.withAuthority(actor, [actor.userId], (authority) =>
+        this.deps.imports.recomputeCutItems(authority, input.cutId, page),
       )
-      const decision = classifyCreationHistoryKeyFromFacts({
-        key: item.key,
-        origins: item.origins,
-        originCount: item.originCount,
-        facts,
-      })
-      report.decisions.push({
-        keyHash: item.keyHash,
-        userId: item.key.userId,
-        decision: decision.kind === 'assign' ? decision.subject.kind : `retain:${decision.reason}`,
-      })
-      if (decision.kind === 'assign') report.assigned++
-      else bump(report.retained, decision.reason)
-      if (!input.apply) continue
-      await this.recordDecision(actor, input.run, item, facts, decision)
-      toReconcile.push(item)
+      const changed = new Set(recomputed.filter((row) => row.changed).map((row) => row.keyHash))
+      for (const item of page) {
+        const classification = item.snapshot.classification
+        if (changed.has(item.keyHash)) {
+          toReconcile.push(item)
+          continue
+        }
+        if (classification.state === 'anchored') continue
+        if (classification.reason !== 'unclassified') {
+          bump(report.pending, classification.reason)
+          continue
+        }
+        const facts = await this.withAuthority(actor, [item.key.userId], async (authority) =>
+          HistoryIdentityRecordSchema.parse(
+            authority.inspection.records.find((record) => record.id === item.key.userId),
+          ),
+        )
+        const decision = classifyCreationHistoryKeyFromFacts({
+          key: item.key,
+          origins: item.origins,
+          originCount: item.originCount,
+          facts,
+        })
+        report.decisions.push({
+          keyHash: item.keyHash,
+          userId: item.key.userId,
+          decision:
+            decision.kind === 'assign' ? decision.subject.kind : `retain:${decision.reason}`,
+        })
+        if (decision.kind === 'assign') report.assigned++
+        else bump(report.retained, decision.reason)
+        if (!input.apply) continue
+        await this.recordDecision(actor, input.run, item, facts, decision)
+        toReconcile.push(item)
+      }
     }
     if (input.apply)
       report.reconciled = await this.reconcile(actor, input.run, input.cutId, toReconcile)
+    else report.reconciled = 0
     return report
   }
 
@@ -420,6 +442,7 @@ export class CreationSourceCutService {
       ready: 0,
       skipped: {},
       blocked: {},
+      failed: {},
       outcomes: [],
     }
     for await (const item of this.items(actor, input.cutId)) {
@@ -449,17 +472,60 @@ export class CreationSourceCutService {
             ...(outcome.reason ? { reason: outcome.reason } : {}),
           })
       } catch (error) {
-        if (!(error instanceof CreationHistoryImportBlockedError)) throw error
-        bump(report.blocked, error.reason)
+        if (error instanceof CreationHistoryImportBlockedError) {
+          bump(report.blocked, error.reason)
+          report.outcomes.push({
+            keyHash: item.keyHash,
+            userId: item.key.userId,
+            state: 'blocked',
+            reason: error.reason,
+          })
+          continue
+        }
+        // Uma chave ruim não para a rodada: só um conflito no corte inteiro para.
+        const reason = await this.keyFailure(actor, input.cutId, error)
+        bump(report.failed, reason)
         report.outcomes.push({
           keyHash: item.keyHash,
           userId: item.key.userId,
-          state: 'blocked',
-          reason: error.reason,
+          state: 'failed',
+          reason,
         })
       }
     }
     return report
+  }
+
+  /**
+   * O motivo de uma chave que falhou, para o relatório. Indisponível (depois da repetição), um
+   * conflito só desta chave ou um erro de integridade seguem para a próxima; um corte que não está
+   * mais capturado (abortado, selado) ou uma fonte que mudou param a rodada.
+   */
+  private async keyFailure(actor: CreationHistoryActor, cutId: string, error: unknown) {
+    if (
+      error instanceof CreationCutConflictError ||
+      error instanceof CreationHistoryConflictError
+    ) {
+      // Só a linha de controle da fonte e o corte: nada de varrer a seleção a cada chave.
+      const { source, view } = await this.withAuthority(
+        actor,
+        [actor.userId],
+        async (authority) => ({
+          source: await this.deps.controls.read(authority),
+          view: (await this.deps.cuts.status(authority, cutId)).manifest,
+        }),
+      )
+      if (
+        view.state !== 'captured' ||
+        source.mode !== 'frozen' ||
+        source.operationId !== view.freeze.operationId
+      )
+        throw error
+      return 'conflict'
+    }
+    if (error instanceof CreationHistoryUnavailableError) return 'unavailable'
+    if (error instanceof ZodError) return 'integrity'
+    return 'error'
   }
 
   private async importKey(
@@ -548,19 +614,38 @@ export class CreationSourceCutService {
     ).operation.result.view
   }
 
-  /** Antes da ativação: volta ao legado com todo corte do freeze abortado. */
-  async unfreeze(actor: CreationHistoryActor, input: { run: string }) {
-    const selection = await this.deps.imports.select()
-    if (selection.sourceMode !== 'frozen' || !selection.freezeOperationId)
-      throw new CreationSourceUnfreezeRefusedError('A fonte não está pausada. Nada foi feito.')
-    const freezeOperationId = selection.freezeOperationId
+  /**
+   * Antes da ativação: volta ao legado com todo corte do freeze abortado. `force` (o hash das
+   * linhas mudadas da prévia, confirmado pelo operador) apaga também a cópia que mudou.
+   */
+  async unfreeze(
+    actor: CreationHistoryActor,
+    input: { run: string; force?: { changedHash: string } },
+  ) {
+    const freezeOperationId = await this.currentFreeze()
     return this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.imports.unfreeze(authority, {
         id: creationHistoryImportNonce(input.run, 'unfreeze', freezeOperationId),
         action: 'unfreeze',
         freezeOperationId,
+        ...(input.force ? { force: { changedHash: input.force.changedHash } } : {}),
       }),
     )
+  }
+
+  /** A prévia da volta: o que ela apagaria e as linhas importadas que mudaram (só hashes). */
+  async unfreezePreview(actor: CreationHistoryActor): Promise<CreationSourceUnfreezePreview> {
+    const freezeOperationId = await this.currentFreeze()
+    return this.withAuthority(actor, [actor.userId], (authority) =>
+      this.deps.imports.unfreezePreview(authority, freezeOperationId),
+    )
+  }
+
+  private async currentFreeze() {
+    const selection = await this.deps.imports.select()
+    if (selection.sourceMode !== 'frozen' || !selection.freezeOperationId)
+      throw new CreationSourceUnfreezeRefusedError('A fonte não está pausada. Nada foi feito.')
+    return selection.freezeOperationId
   }
 
   /**

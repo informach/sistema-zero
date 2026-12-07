@@ -118,7 +118,13 @@ export const lessonCreationIntents = members.table(
   ],
 )
 
-/** One inventory/retirement queue for contextual files. No document, request, SID or token. */
+/**
+ * One inventory/retirement queue for contextual files. No document, request, SID or token.
+ * Virada, lote V4: a importação do histórico registra aqui os objetos do rascunho da aula
+ * importado (`history_import`, com a admissão e sem bilhete: não há intenção nativa). Sem o
+ * `ticket_hash`, a FK da intenção não vale para a linha importada (MATCH SIMPLE). O CHECK e a FK
+ * da proveniência entram NOT VALID na custom 0297, como nas seis tabelas canônicas.
+ */
 export const learningLessonCreationObjects = members.table(
   'learning_lesson_creation_objects',
   {
@@ -136,7 +142,7 @@ export const learningLessonCreationObjects = members.table(
     tool: text('tool').$type<LessonCreationTool>().notNull(),
     blockId: uuid('block_id').notNull(),
     revision: integer('revision').notNull(),
-    ticketHash: varchar('ticket_hash', { length: 64 }).notNull(),
+    ticketHash: varchar('ticket_hash', { length: 64 }),
     objectKey: varchar('object_key', { length: 1024 }).notNull(),
     role: text('role').$type<'staged' | 'main' | 'part'>().notNull(),
     gzipSha256: varchar('gzip_sha256', { length: 64 }).notNull(),
@@ -146,6 +152,11 @@ export const learningLessonCreationObjects = members.table(
     attempts: integer('attempts').notNull().default(0),
     completedAt: timestamp('completed_at', { withTimezone: true, precision: 6 }),
     receiptHash: varchar('receipt_hash', { length: 64 }),
+    provenance: text('provenance')
+      .$type<'native_intent' | 'history_import'>()
+      .notNull()
+      .default('native_intent'),
+    importAdmissionId: uuid('import_admission_id'),
   },
   (t) => [
     unique('learning_lesson_creation_objects_key_uq').on(t.objectKey),
@@ -197,7 +208,7 @@ export const learningLessonCreationObjects = members.table(
     ),
     check(
       'lesson_creation_objects_metadata_ck',
-      sql`(${t.tool} in ('lesson-pinta','lesson-studio','lesson-molda') and ${t.role} in ('staged','main','part') and (${t.role}<>'staged' or ${t.tool}='lesson-pinta') and (${t.role}<>'part' or ${t.tool}='lesson-studio') and ${t.revision}>0 and ${t.bytes}>0 and ${t.bytes}<=41943040 and ${t.attempts}>=0 and ${t.gzipSha256} ~ '^[0-9a-f]{64}$' and ${t.ticketHash} ~ '^[0-9a-f]{64}$') is true`,
+      sql`(${t.tool} in ('lesson-pinta','lesson-studio','lesson-molda') and ${t.role} in ('staged','main','part') and (${t.role}<>'staged' or ${t.tool}='lesson-pinta') and (${t.role}<>'part' or ${t.tool}='lesson-studio') and ${t.revision}>0 and ${t.bytes}>0 and ${t.bytes}<=41943040 and ${t.attempts}>=0 and ${t.gzipSha256} ~ '^[0-9a-f]{64}$' and (${t.ticketHash} is null or ${t.ticketHash} ~ '^[0-9a-f]{64}$')) is true`,
     ),
     check(
       'lesson_creation_objects_key_ck',

@@ -7,6 +7,7 @@ import type {
   LiveHomeCreationIndex,
   LiveHomeProjectStorage,
 } from '../../domain/ports/live-home-projects.port'
+import { canonicalRowIsLive } from '../persistence/drizzle/canonical-provenance'
 import { readCreationSourceMode } from '../persistence/drizzle/creation-source-control'
 import type { Database } from '../persistence/drizzle/db'
 import { creations, learningCreations } from '../persistence/drizzle/schema'
@@ -90,6 +91,8 @@ export class DrizzleLiveHomeCreationIndex implements LiveHomeCreationIndex {
           ...(canonicalSource ? [] : [isNull(learningCreations.accountId)]),
           isNull(learningCreations.deletedAt),
           isNotNull(learningCreations.storageRef),
+          // Virada, lote V4: a cópia importada só manda depois da ativação.
+          canonicalRowIsLive(learningCreations.provenance),
           ...(itemId ? [eq(learningCreations.itemId, itemId)] : []),
         ),
       )

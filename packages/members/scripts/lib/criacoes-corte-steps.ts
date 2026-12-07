@@ -4,7 +4,7 @@ import type { CreationHistoryImportRepository } from '../../src/domain/ports/cre
 import type { CriacoesCorteStep } from './criacoes-corte-cli'
 
 /**
- * Lote V4 (escuro): um passo do corte (precopy, freeze, capture, classify, import) em prévia ou
+ * Lote V4 (escuro): um passo do corte (precopy, freeze, capture, classify, import, abort, unfreeze) em prévia ou
  * aplicação. A prévia só lê e guarda a impressão do banco e as contagens; a aplicação confere a
  * prévia (passo, rodada, ambiente e impressão do banco) e grava pelo serviço do corte. O arquivo
  * tem os ids (só para o operador); a tela recebe só as contagens.
@@ -13,7 +13,7 @@ export const CREATION_CUT_STEP_FILE_VERSION = 'criacoes-corte-passo-v1'
 const counts = z.record(z.string(), z.union([z.number(), z.record(z.string(), z.number())]))
 export const CreationCutStepFileSchema = z.object({
   version: z.literal(CREATION_CUT_STEP_FILE_VERSION),
-  command: z.enum(['precopy', 'freeze', 'capture', 'classify', 'import']),
+  command: z.enum(['precopy', 'freeze', 'capture', 'classify', 'import', 'abort', 'unfreeze']),
   phase: z.enum(['preview', 'apply']),
   operation: z.uuid(),
   environment: z.enum(['staging', 'local']),
@@ -50,6 +50,8 @@ export async function runCreationCutStep(
   input: {
     command: CriacoesCorteStep
     phase: 'preview' | 'apply'
+    /** Só `unfreeze`: apaga também as linhas mudadas da prévia (o hash delas). */
+    force?: boolean
     operation: string
     environment: 'staging' | 'local'
     actor: Actor
@@ -134,6 +136,52 @@ export async function runCreationCutStep(
           : { ...(await deps.service.import(input.actor, { run, cutId, apply })) }
       break
     }
+    case 'abort': {
+      if (!cutId)
+        throw new CreationCutStepRefusedError('Não há corte aberto deste freeze. Nada foi feito.')
+      if (input.preview?.cutId && input.preview.cutId !== cutId)
+        throw new CreationCutStepRefusedError('O corte mudou desde a prévia. Nada foi feito.')
+      report = { openCut: 1, openCutRevision: selection.openCut?.revision ?? 0, aborted: 0 }
+      if (apply) {
+        const view = await deps.service.abort(input.actor, { run, cutId })
+        report.aborted = view.state === 'aborted' ? 1 : 0
+      }
+      break
+    }
+    case 'unfreeze': {
+      if (selection.sourceMode !== 'frozen')
+        throw new CreationCutStepRefusedError('A fonte não está pausada (freeze). Nada foi feito.')
+      const now = await deps.service.unfreezePreview(input.actor)
+      report = {
+        openCuts: now.openCuts,
+        abortedCuts: now.abortedCuts,
+        purge: now.purge,
+        changed: now.changed,
+        changedRows: now.changedRows,
+        changedHash: now.changedHash,
+      }
+      if (!apply) break
+      let force: { changedHash: string } | undefined
+      if (input.force) {
+        const seen = z
+          .object({ changedHash: z.string().nullable() })
+          .safeParse(input.preview?.report)
+        if (!seen.success || !seen.data.changedHash)
+          throw new CreationCutStepRefusedError(
+            'A prévia não tem linha mudada: não há o que forçar. Nada foi feito.',
+          )
+        force = { changedHash: seen.data.changedHash }
+      }
+      const result = await deps.service.unfreeze(input.actor, {
+        run,
+        ...(force ? { force } : {}),
+      })
+      report.unfrozen = result.state === 'recorded' ? 1 : 0
+      report.replayed = result.state === 'replayed' ? 1 : 0
+      report.purged = result.purged
+      report.forced = result.forced ? 1 : 0
+      break
+    }
   }
   return CreationCutStepFileSchema.parse({
     version: CREATION_CUT_STEP_FILE_VERSION,
@@ -157,6 +205,8 @@ const STEP_TITLES: Record<CriacoesCorteStep, string> = {
   capture: 'Captura do corte',
   classify: 'Classificação automática (só fatos exatos do Auth)',
   import: 'Importação no escuro (admissão e commit por chave)',
+  abort: 'Abort do corte aberto',
+  unfreeze: 'Volta ao legado (apaga a cópia importada; o V1 nunca muda)',
 }
 
 /** O resumo da tela: só contagens, nunca ids. */

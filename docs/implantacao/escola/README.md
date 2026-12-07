@@ -5281,9 +5281,18 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - **A unidade.** A chave do histórico (`CreationHistoryKey`: conta ou perfil, público, escopo,
   ferramenta e item). Cada chave tem uma admissão e um commit, cada um na sua transação.
 - **Quem entra.** Só o sujeito ancorado pelo lote V3 (com a origem `creations`). Ficam de fora,
-  com o motivo: cercado (exclusão do perfil, `deleted_at` canônico ou conta encerrada), com
-  apagamento registrado, perfil da escola, origem em conflito, conta e perfil com o mesmo UUID e
-  sem âncora.
+  com o motivo, na seleção, na pré-cópia, na admissão e no commit (a mesma conferência):
+  - cercado: a exclusão do perfil, o `deleted_at` canônico, a conta adulta encerrada e, no perfil,
+    a purga legada da conta criadora (`account_deletion_fences`: a conta inteira sai, os perfis
+    junto). A remoção adulta (V2) do criador NÃO pula a criança: ela segue com outro responsável e
+    leva a galeria. O classificador lê só o registro do perfil no Auth (o criador é retrato:
+    `profiles.account_user_id`, que a remoção adulta não muda), então não precisa da conta do
+    criador;
+  - apagamento registrado, perfil da escola, conta e perfil com o mesmo UUID;
+  - origem em conflito: outra conta nas linhas V1, na âncora, na linha canônica ou na Jornada;
+  - `native_canonical`: o sujeito já grava no canônico (linha nativa de família ou adulto, como o
+    perfil ligado à escola);
+  - sem âncora.
 - **A classificação.** Automática, só pelos fatos exatos do Auth para o UUID da chave: conta ativa
   sem remoção marcada no público adulto, ou perfil ativo ou arquivado (decisão de 06/12) com o
   mesmo criador em todas as origens. A audiência só confere a compatibilidade. Qualquer dúvida
@@ -5291,53 +5300,111 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `insufficient_provenance`). O atestado é o próprio classificador, com hash. O vínculo de uma
   reserva nativa do mesmo sujeito (o rascunho da aula do adulto do FAM115) também prova a chave.
   O classificador do operador segue sem o perfil arquivado.
+- **O reconcile.** O classify recalcula, só lendo, o retrato de cada chave ainda não ancorada e
+  reconcilia só quando ele mudaria: a decisão gravada agora, ou uma decisão, um vínculo ou uma
+  âncora que apareceram depois da captura (um reconcile que caiu no meio, por exemplo). Repetir sem
+  mudança não grava nada no manifesto.
 - **A conversão.** A linha canônica é a própria linha V1, copiada pelo SQL (as datas com os
   microssegundos): o mesmo id, item, revisão, `last_reserved_revision`, formato, nome, tipo,
   impressão digital, miniatura, partes e bytes. As lápides ficam como estão. O dono é o sujeito.
   - A chave do R2 vira a canônica pelas funções fixas do core (`canonicalCreationObjectKey` e,
     na aula, `canonicalLessonCreationObjectKey` com o nascimento do sujeito).
-  - O JSON com chaves V1 (recibos da paleta e do Estúdio, manifesto causal, resultado da unidade
-    do Pinta) é reescrito. O livro guarda a coluna, o hash de antes, o de depois e a versão do
-    conversor (`creation-history-import-v1`).
-  - A reserva em voo não entra (`pending_*` nulos no canônico). A unidade do Pinta em voo entra
-    como expirada, sem intenção nem páginas. O livro registra a disposição.
+  - O JSON das linhas é copiado como está. Nenhuma coluna copiada guarda chave do R2 (o manifesto
+    causal tem ids e o nome do desenho; os recibos da paleta e do Estúdio selado e o resultado da
+    unidade do Pinta têm nonces e hashes). A reescrita de todo texto que começa com `creations/`
+    podia mudar um nome escrito pela criança, então saiu na revisão.
+  - A reserva em voo não entra (`pending_*` e o bilhete de backfill nulos no canônico; são as
+    colunas que têm chaves). A unidade do Pinta em voo entra como expirada, sem intenção nem
+    páginas. O livro registra a disposição.
   - Pisos e cabeças mantêm `graph_epoch`, `requires_causal_read`, `palette_generation` e a geração
     selada. As cercas da 0220 reconhecem o gravador verificado pelos mesmos marcadores locais, só
     no comando que precisa deles.
 - **A proveniência.** `provenance` (`native_intent`, o padrão, ou `history_import`) e
-  `import_admission_id` nas seis tabelas canônicas espelho. Os leitores canônicos leem a linha
-  importada sem mudança.
+  `import_admission_id` nas seis tabelas canônicas espelho e na fila dos objetos da aula.
+- **O hash de cada linha.** Uma projeção fixa e versionada: as colunas que existiam na importação
+  (`creation-history-import-digest.ts`), nunca a linha inteira. O livro guarda `digest_version` e
+  quem confere (a volta, a adoção, a prova) recalcula com a mesma versão. Uma versão nova acrescenta
+  outra lista; a 1 não muda.
+- **O rascunho da aula na fila da aula.** O commit registra cada objeto de um rascunho da aula
+  importado (o principal e as partes) em `learning_lesson_creation_objects`, na mesma transação:
+  `history_import`, a admissão da linha canônica, sem bilhete (não há intenção nativa), os bytes e
+  o hash do gzip do recibo medido. Sem o `ticket_hash`, a FK da intenção não vale para essa linha
+  (MATCH SIMPLE). Assim, depois da ativação, o caminho canônico da aula retira a revisão anterior
+  de um rascunho importado (era o LEARNING_CONFLICT achado pela V5), e uma revisão nova que
+  reaproveita uma parte importada passa na conferência da reserva
+  (`assertLessonCreationObjectsPromotable` aceita a parte `history_import` sem intenção). Um
+  trabalhador de retirada dessa fila precisa pular a linha `history_import` antes da ativação
+  (`canonicalRowIsLive`), como os outros.
+- **A cópia no escuro não age antes da ativação.** A linha `history_import` só vale para quem é
+  vivo com a fonte em `canonical` (`canonicalRowIsLive`, em `canonical-provenance.ts`):
+  - a casa ao vivo (`live/live-home-projects.ts`, "o canônico manda") lê o V1 na pausa;
+  - o trabalhador de retirada canônica não pega a fila importada;
+  - a limpeza das unidades do Pinta (`reapCanonicalPintaUnits`) não vence nem apaga a unidade
+    importada;
+  - o uso administrativo não marca o canônico preparado por causa dela.
+  As contagens da exclusão (a criança e o adulto) contam a cópia: ela é dado da pessoa e sai junto.
 - **Os bytes.** A pré-cópia planeja, com o legado vivo, os objetos imutáveis de cada criação viva
-  (o principal e as partes; a revisão está na chave). O trabalhador do member-shell
-  (`server/creation-history-import-files.ts`) copia com `r2CopyObjectUgc`, lê os dois lados, abre
-  o gzip, confere o JSON e manda a medida. O Members só aceita bytes idênticos (o mesmo gzip, o
-  mesmo JSON, o mesmo tamanho) e guarda o recibo. Depois do freeze, a mesma pré-cópia pega só o
-  delta. A admissão leva os recibos para `creation_source_import_objects`. A cota é a mesma: os
-  bytes canônicos são os do V1.
+  (o principal e as partes; a revisão está na chave). O plano de cada objeto leva a linha V1 (id,
+  revisão, bytes e, quando a linha guarda, o hash do gzip: o recibo do Estúdio selado, a prova da
+  paleta da mesma revisão e a parte selada). Uma chave reaproveitada depois de uma compactação
+  ganha uma entrada nova; nada é sobrescrito. O trabalhador do member-shell
+  (`server/creation-history-import-files.ts`) grava os bytes do V1 com `r2CreateObjectUgc`
+  (`If-None-Match: *`: o R2 recusa com 412 e nunca sobrescreve, nem numa corrida entre dois
+  trabalhadores), lê o destino, abre o gzip, confere o JSON e manda a medida. Um destino que já
+  existe com bytes diferentes fica sem recibo. O objeto novo leva `application/gzip` e
+  `private, no-store`, como toda criação. O Members só aceita bytes idênticos. Depois do freeze, a
+  mesma pré-cópia pega só o delta. A admissão confere cada recibo com a linha V1 (tamanho e hash)
+  e bloqueia a chave na divergência (`object_mismatch`); os recibos vão para
+  `creation_source_import_objects`. A cota é a mesma: os bytes canônicos são os do V1.
 - **A rota dos bytes.** `/members/internal/creation-source-cut/objects/{claim,measure}`, só com o
   token interno e o member-shell. Não está no gateway público nem montada no composition root.
+  Claim e medida pulam o sujeito cercado ou apagado.
+- **A ordem no apagamento.** Uma cópia nova não começa depois do registro de apagamento (claim e
+  medida pulam o sujeito). O apagamento lista as pastas V1 antes das canônicas, e a retirada no R2
+  começa 20 minutos depois: uma cópia em voo naquele instante termina antes, e a varredura das
+  pastas canônicas leva o que ela gravou.
 - **Idempotência e retomada.** Cada passo tem nonce determinístico pela rodada (`--operacao`) e
   o hash do pedido. Repetir devolve o já feito como repetido e continua o resto. Uma queda no
-  meio retoma pelo estado (admitida sem commit vai para o commit). As travas seguem a ordem conta,
-  perfil, cota, fonte e item.
-- **Repetir depois de um corte abortado.** A linha canônica de um corte abortado é adotada só se
-  está igual ao livro e o V1 dela não mudou. Senão a chave fica bloqueada, com o motivo.
+  meio retoma pelo estado (admitida sem commit vai para o commit). Uma chave que falha (o Auth
+  indisponível depois da repetição, um conflito só dela, um erro de integridade ou do banco) vai
+  para `failed`, com o motivo, e a rodada segue; só um corte que deixou de estar capturado ou uma
+  fonte que mudou param tudo. Para saber isso, a falha lê só o controle da fonte e o corte. As travas seguem a ordem conta, perfil, cota, fonte e item.
+- **Repetir no mesmo freeze.** Depois do abort, um corte novo do mesmo freeze adota a linha
+  canônica do corte abortado só se ela está igual ao livro e o V1 dela não mudou. Senão a chave fica
+  bloqueada, com o motivo.
 - **Abort, volta e desativação.** O abort é o do corte. A volta ao legado (`unfreeze`) exige todo
-  corte do freeze abortado e tem o próprio livro (`creation_source_unfreezes`). A desativação exige
-  a prova SQL de nenhuma escrita nativa (nenhuma linha canônica de família ou adulto com
-  `native_intent` e toda linha importada igual ao livro). A transição só existe com a migration de
-  ativação da V7: no V4 ela sempre recusa, mostrando a prova.
+  corte do freeze abortado e restaura o canônico: na mesma transação e sob a trava exclusiva da
+  fonte, apaga as linhas que os cortes abortados importaram (pela admissão), com os pisos, as
+  cabeças, as unidades e os objetos da fila da aula, e grava as contagens e o hash delas no livro
+  da volta (`creation_source_unfreezes`). Recusa se alguma linha mudou depois da importação.
+  - A saída da volta recusada: `unfreeze --previa` lista as linhas mudadas só por contagem e por
+    hash (o sujeito e a chave da linha), nunca o conteúdo. `unfreeze --aplicar --confirmar VOLTAR
+    --forcar FORCAR-VOLTA` apaga também essas linhas, se o conjunto mudado é o da prévia (o hash).
+    O livro da volta grava `forced` com as contagens e o hash. O V1 nunca é tocado. As cercas da
+  cabeça selada e da geração da paleta aceitam esse DELETE só na transação da volta (0297). A
+  desativação exige a prova SQL de nenhuma escrita nativa: nenhuma linha canônica de família ou
+  adulto com `native_intent`, toda linha importada igual ao livro e nenhuma linha do livro sumida
+  (um trabalhador que apagou a cópia). A linha que sumiu por um apagamento legítimo (sujeito com
+  registro de apagamento ou cercado) conta à parte, em `erasedDuringFreeze`. A transição só existe com a migration de ativação da V7: no
+  V4 ela sempre recusa, mostrando a prova.
 - **O CLI.** De `packages/members`, com as fontes do qualify (`DATABASE_URL`, `AUTH_BASE_URL`,
   `AUTH_INTERNAL_TOKEN`, `CRIACOES_CORTE_SESSAO`):
-  `bun scripts/criacoes-corte.ts <precopy|freeze|capture|classify|import> --previa <arquivo> --operacao <uuid> --actor <uuid> --expect-environment <staging|local>`
-  e `... --aplicar <prévia> --resultado <arquivo> --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR>`.
+  `bun scripts/criacoes-corte.ts <precopy|freeze|capture|classify|import|abort|unfreeze> --previa <arquivo> --operacao <uuid> --actor <uuid> --expect-environment <staging|local>`
+  e `... --aplicar <prévia> --resultado <arquivo> --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR|ABORTAR|VOLTAR> [--forcar FORCAR-VOLTA]`.
   A prévia guarda a impressão do banco; a aplicação recusa outro passo, rodada, ambiente ou
   banco. A tela só recebe contagens; os ids ficam nos arquivos novos. `seal` e `activate` seguem
   recusados como subcomandos futuros.
 - **A ordem para a V7.** inventory, qualify (V3), precopy com o legado vivo, o trabalhador dos
   bytes, freeze, capture, classify, precopy de novo (o delta) e o trabalhador, import (repetir até
-  não sobrar `objects_pending`), conferir o status e a prova, depois seal e activate (V7). Para
-  desistir antes da ativação: abort do corte e unfreeze.
+  não sobrar `objects_pending` nem `failed`), conferir o status e a prova, depois seal e activate
+  (V7). Para desistir antes da ativação: `abort` e `unfreeze` (com `--forcar` só depois de ler
+  a prévia).
+- **Migrations nas seis tabelas durante um freeze: só aditivas.** Uma coluna nova não muda o hash
+  da projeção fixa, então a volta, a adoção e a prova seguem valendo. Remover, renomear ou mudar o
+  tipo de uma coluna muda o hash de toda linha importada: a volta recusa (e só sai forçada) e a
+  adoção bloqueia. Nas tabelas V1, até uma coluna nova muda o retrato do corte do lote V3
+  (`creation-history-source-sql.ts` usa a linha inteira): todas as chaves ficam `source_changed`
+  até um abort e uma captura nova (ou a volta).
 - **A janela no COMMIT (o teste instável).** O `creation-source-cut.test.ts:451` terminou uma vez
   sem erro depois da janela de 2 s. Os gatilhos adiados dos recibos (0233) rodam no COMMIT, e o
   Postgres desliga o `statement_timeout` antes desse trabalho; nada conferia a janela depois. Um
@@ -5345,39 +5412,84 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   sucesso. `withCreationHistoryAuthority` agora roda os gatilhos adiados num comando próprio
   (`set constraints all immediate`), com o que sobra da janela, e confere a janela depois deles. O
   teste antigo não mudou; o novo (`creation-history-window`) falha sem a correção.
-- **Migrations.** Members `0296_creation_history_import` (gerada: os três livros, a proveniência
-  com o padrão e os objetos da importação únicos por corte), `0297_creation_history_import_guards`
-  (custom: as doze constraints da proveniência NOT VALID, os gatilhos do corte aceitando
-  `import_admission` e `import_commit`, a ativação ainda recusada, e os livros só crescendo) e
-  `0298_creation_history_import_provenance_validate` (custom: o VALIDATE, para um deploy separado
-  depois da 0297).
+- **Migrations.** Members `0296_creation_history_import` (gerada: os três livros, a pré-cópia com
+  a chave pelo plano, `digest_version` no livro das linhas, a proveniência com o padrão, os objetos
+  da importação únicos por corte e, na fila da aula, a proveniência, o `ticket_hash` opcional e o
+  CHECK de metadados aceitando o bilhete nulo; esse CHECK é validado na hora, numa tabela pequena:
+  só as linhas da aula canônica de hoje) e
+  `0297_creation_history_import_guards` (custom: as doze constraints da proveniência NOT VALID, os
+  gatilhos do corte aceitando `import_admission` e `import_commit`, a ativação ainda recusada, os
+  livros só crescendo, a pré-cópia nascendo planejada, a volta junto com o controle, o bloco da
+  volta nas duas cercas e o CHECK e a FK da proveniência da fila da aula NOT VALID). Elas vão ser geradas de novo no fim, em cima da staging local da hora
+  (combinado com a coordenação, por causa da numeração da frente das trilhas).
+- **O VALIDATE fica para um lote posterior.** O drizzle-kit roda as migrations pendentes numa
+  transação só: um VALIDATE junto da 0297 seguraria as travas dela durante a varredura. Depois da
+  0296 e da 0297 no ar, uma custom própria roda, para cada uma das seis tabelas
+  (`learning_creations`, `learning_creation_inventory_floors`, `learning_studio_sealed_heads`,
+  `learning_studio_sealed_objects`, `learning_pinta_causal_units`, `learning_pinta_causal_objects`):
+  `ALTER TABLE "members"."<tabela>" VALIDATE CONSTRAINT "<tabela>_provenance_ck";` e
+  `ALTER TABLE "members"."<tabela>" VALIDATE CONSTRAINT "<tabela>_import_admission_fk";`. E, na
+  fila da aula, as mesmas duas: `learning_lesson_creation_objects_provenance_ck` e
+  `learning_lesson_creation_objects_import_admission_fk`.
 - **Limites e riscos.**
   - Sujeito pulado e chave em revisão ficam `needs_resolution` no manifesto. O selo de hoje exige
     zero pendências: a V7 precisa contar só os sujeitos ativos (decisão).
   - Depois de um unfreeze, uma chave cujo V1 mudou não ganha decisão nova: o vínculo revisado é
     imutável e guarda o hash antigo. Ela fica bloqueada. A V7 precisa de uma regra para renovar o
     vínculo ou evitar escrita V1 entre o unfreeze e o novo freeze (decisão).
-  - A fila dos objetos da aula (`learning_lesson_creation_objects`) não recebe os objetos
-    importados. A retirada da revisão anterior de um rascunho importado fica para a V5.
+  - Uma chave reaproveitada depois de uma compactação, cujo destino canônico já tem a cópia da
+    linha antiga, fica bloqueada (`objects_pending`): o trabalhador não sobrescreve. A V7 decide
+    como retirar a cópia antiga.
+  - As colunas novas mudam o `to_jsonb` das seis tabelas canônicas e da fila da aula, então o hash do inventário dos
+    domínios (`subject-domain-inventory.ts`) muda para quem tem linha canônica. Uma prévia da
+    revisão da Jornada feita antes do deploy da 0296 é recusada na aplicação ("mudou desde a
+    prévia"); basta uma prévia nova depois do deploy. Escolhido documentar em vez de tirar as
+    colunas do hash.
+  - O caminho completo do repositório da aula com a fonte em `canonical` só roda com o registro de
+    ativação da V7: hoje o registro da operação da fonte só aceita o freeze, e
+    `readCreationSourceState` recusa uma ativação simulada. O teste do rascunho importado roda as
+    mesmas funções SQL que esse caminho chama dentro da transação dele (a reserva, a conferência e
+    a retirada).
   - Objetos pré-copiados de uma revisão que mudou antes do freeze ficam como cópia órfã no R2
     canônico. A limpeza fica para a V8.
   - Uma inspeção do Auth por sujeito e por janela: a vazão é limitada pelo Auth, como no V3.
-  - Os recibos do Estúdio selado mantêm o hash da prova antiga (`studio_seal_proof_sha256`); o
-    leitor selado canônico precisa aceitar a proveniência da importação na V5.
-- **Testes.** Members: `creation-history-import` (13: as chaves pelas funções fixas, a chave de
-  outro sujeito bloqueada, o JSON reescrito, o plano, a reserva em voo, a unidade expirada, as
-  filas, o classificador e os motivos, o atestado, os nonces, os recibos só de bytes idênticos),
-  `creation-history-import-migrations` (4), `creation-source-cut-objects-routes` (2) e
-  `criacoes-corte-cli` (15). Member-shell: `creation-history-import-files` (3).
-- **No Postgres real** (as migrations reais): `creation-history-import` (3: a importação completa
-  de adulto e criança com o Estúdio selado, a lápide, a reserva em voo, o rascunho da aula, o grafo
-  causal do Pinta com a paleta e as unidades, o Molda numerado e o delta depois da pré-cópia, com
-  o cercado, o apagado e o sem âncora pulados; contagens e bytes iguais por sha256; o V1 igual byte
-  a byte; o V1 grava no legado, lê e recusa na pausa; repetir não grava nada; a retomada depois de
-  uma queda; o abort, a volta ao legado e a nova rodada com adoção e a chave mudada bloqueada; o
-  CLI de cada passo) e `creation-history-window` (1). Também passaram `creation-source-cut` (2),
-  `creation-history` (8), `creation-cut-inventory` (2), `creation-source-writer-guards` (4),
-  `admin-subject-tool-usage` (6) e `learning-lesson-creations` (3).
+  - O hash da prova do Estúdio selado (`studio_seal_proof_sha256`) é copiado como está; o leitor
+    selado canônico precisa aceitar a proveniência da importação na V5.
+  - O hash do gzip da paleta (`palette_write_receipt.sha256`) e do Estúdio selado entram na
+    conferência; o `causal_sha256` do Pinta causal não (o significado dele não foi confirmado).
+- **Testes.** Members: `creation-history-import` (14: as chaves pelas funções fixas, a chave de
+  outro sujeito bloqueada, o plano com os fatos da linha, a reserva em voo, o JSON sem reescrita, a
+  chave reaproveitada com outro plano, o Estúdio selado, a unidade expirada, as filas, o
+  classificador e os motivos, o atestado, os nonces, os recibos só de bytes idênticos e iguais à
+  linha), `creation-history-import-migrations` (7: as migrations achadas pelo nome, as cercas
+  comparadas com o corpo mais novo das anteriores, a fila da aula, a projeção do hash igual ao
+  esquema da importação), `creation-source-cut-objects-routes` (2), `criacoes-corte-cli` (16, com
+  `abort`, `unfreeze` e `--forcar`) e `learner-removal-coverage` (1). Member-shell:
+  `creation-history-import-files` (4, com a gravação condicional).
+- **No Postgres real** (as migrations reais): `creation-history-import` (5):
+  - a importação completa de adulto e criança (o Estúdio selado, a lápide, a reserva em voo, os
+    rascunhos da aula na fila da aula, o grafo causal do Pinta com a paleta e as unidades, o Molda
+    numerado e o delta), com contagens e bytes iguais e o V1 igual byte a byte; a prova com um
+    apagamento legítimo; um ADD COLUMN nas tabelas canônicas sem travar a volta; o abort e a volta
+    apagando a cabeça selada, o piso com a paleta, o objeto selado, as unidades, as filas e a fila
+    da aula (as cercas da 0297);
+  - a chave que falha sem parar a rodada, a retomada, a adoção no mesmo freeze e a volta;
+  - o CLI de cada passo, com o abort, a volta recusada pela linha mudada, a prévia só com contagens
+    e hashes e a volta forçada;
+  - a chave reaproveitada, o recibo que diverge da linha, a origem em conflito, a purga legada da
+    conta criadora, a criança do criador removido (importada), o reconcile só do que muda, a casa
+    ao vivo, a retirada canônica e a limpeza das unidades paradas na pausa para a cópia e andando
+    para as linhas nativas, a prova com a linha apagada, a volta recusada e os guardas;
+  - o rascunho da aula importado: a fila registra o principal e a parte; a reserva de uma revisão
+    que reaproveita a parte importada, a retirada da revisão anterior e a do apagamento passam; sem
+    o registro, a mesma retirada recusa.
+  Também passaram `creation-history-window` (1), `creation-source-cut` (2), `creation-history`
+  (8), `admin-subject-tool-usage` (6), `canonical-object-retirement` (10),
+  `canonical-retirement-promotion-fence` (1), `learning-canonical-creations` (8),
+  `review-canonical-retirement-live-parts` (1), `school-profile-provenance` (6),
+  `learning-lesson-creations` (3), `creation-subject-erasure` (5), `creation-cut-inventory` (2),
+  `legacy-creation-erasure` (10), `school-lesson-creations` (5),
+  `school-origin-lesson-creations` (8) e `current-owned-lesson` (4).
 
 ### Virada, lote V5: transportes canônicos (escuro) (commit local)
 
@@ -5459,12 +5571,11 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     `canonical`, o gravador da aula do perfil da escola (o canário) e a régua do tablet recusam com
     `CREATION_HISTORY_CONFLICT`. O teste de banco do C3b prova isso com a fonte simulada (o
     transporte novo e o C3b recusam igual).
-  - A retirada dos objetos de um rascunho da aula importado (abaixo).
   - O valor distinto de `lessonDraftSource` e o cliente da V6, antes de qualquer ensaio da V7.
-- **Limite registrado.** Os objetos de um rascunho da aula importado não estão na fila dos objetos
-  da aula (`learning_lesson_creation_objects` exige a intenção, que a importação não tem). Apagar ou
-  substituir esse rascunho pelo caminho canônico recusa com conflito, sem mudar nada. É preciso uma
-  retirada para os objetos importados antes da V7 (na V4 ou numa tabela nova: decisão).
+- **Rascunho da aula importado (resolvido no V4).** A segunda revisão do V4 passou a registrar os
+  objetos importados na fila dos objetos da aula (`learning_lesson_creation_objects`, proveniência
+  `history_import`). Apagar ou substituir esse rascunho pelo caminho canônico retira o objeto
+  anterior.
 - **Sem migration.**
 - **Revisão independente (07/12):** os pontos acima (a lista da casa só canônica em `canonical`,
   `lessonDraftSource` sem o valor da família, a leitura sem a trava, o bloqueante da V7) e os testes:

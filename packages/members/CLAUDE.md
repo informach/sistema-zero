@@ -32,13 +32,14 @@
 - ⚠️ **Testes de banco em `canonical`:** a CHECK das operações só aceita `frozen/1`. As provas usam
   `tests/support/creation-source-mode-fixture.ts` (`useCreationSourceMode`), só no banco descartável.
   A semente V1 grava com `legacy` (o gatilho 0219).
-- **Limite:** apagar ou substituir um rascunho da aula importado recusa (os objetos importados não
-  estão em `learning_lesson_creation_objects`). Precisa de solução antes da V7.
+- **Rascunho da aula importado:** resolvido pela segunda revisão do V4. A importação registra os
+  objetos em `learning_lesson_creation_objects` (`history_import`), e apagar ou substituir pelo
+  caminho canônico passa a retirar o objeto anterior.
 - **Testes:** `tests/unit/canonical-creation-transports.test.ts`,
   `tests/unit/creation-source-writer-guards.test.ts` e, no banco real,
   `tests/db/canonical-creation-transports.test.ts`.
 
-## Importação do histórico das criações, no escuro (virada, lote V4, 07/12/2026, migrations 0296 a 0298)
+## Importação do histórico das criações, no escuro (virada, lote V4, 07/12/2026, migrations 0296 e 0297)
 
 - **O que é.** O motor que copia o histórico V1 para o canônico, com recibos, para a V7 ensaiar.
   Nada vivo o monta; nada é ativado; o V1 nunca muda. Detalhes, ordem de operação e limites:
@@ -51,9 +52,27 @@
   `scripts/criacoes-corte.ts` (precopy, freeze, capture, classify, import; `scripts/lib/criacoes-corte-steps.ts`).
 - **Proveniência.** `provenance` (`native_intent` padrão, `history_import`) e `import_admission_id`
   nas seis tabelas canônicas espelho (`canonicalCreationProvenanceFields` em `schema.ts`). As
-  constraints entram NOT VALID na 0297 e são validadas na 0298, num deploy separado. O livro das
-  linhas importadas é `creation_history_import_rows`; a pré-cópia, `creation_history_precopies`; a
-  volta da pausa, `creation_source_unfreezes`.
+  constraints entram NOT VALID na 0297; o VALIDATE fica para um lote posterior, numa custom
+  própria (o SQL está no README). O livro das linhas importadas é `creation_history_import_rows`;
+  a pré-cópia, `creation_history_precopies` (a chave inclui o plano, que leva a linha V1); a volta
+  da pausa, `creation_source_unfreezes`.
+- ⚠️ **A linha `history_import` não age antes da ativação.** Leitor ou trabalhador vivo que lê as
+  tabelas canônicas filtra com `canonicalRowIsLive` (`canonical-provenance.ts`): a casa ao vivo, a
+  retirada canônica, a limpeza das unidades do Pinta e o uso administrativo já filtram. Leitor novo
+  também filtra. As contagens da exclusão contam a cópia (ela sai junto).
+- ⚠️ **A volta ao legado apaga o importado** dos cortes abortados do freeze, na mesma transação,
+  e recusa se uma linha mudou (a saída é `unfreeze --forcar FORCAR-VOLTA` depois da prévia, que
+  lista só contagens e hashes). As cercas da cabeça selada e da paleta liberam esse DELETE pela
+  função `creation_history_unfreeze_purge_open` (0297).
+- ⚠️ **O hash das linhas é uma projeção fixa** (`creation-history-import-digest.ts`, versão no
+  livro). Migration nas seis tabelas canônicas durante um freeze: só aditiva. Coluna removida,
+  renomeada ou com outro tipo trava a volta (só forçada) e a adoção.
+- ⚠️ **O rascunho da aula importado entra na fila da aula** (`learning_lesson_creation_objects`,
+  `history_import`, sem `ticket_hash`, com a admissão). `assertLessonCreationObjectsPromotable`
+  aceita a parte reaproveitada `history_import` sem intenção. Trabalhador novo dessa fila pula a
+  linha `history_import` antes da ativação (`canonicalRowIsLive`).
+- **Quem pula a criança:** a própria cerca, o apagamento e só a purga legada da conta criadora
+  (`account_deletion_fences`). A remoção adulta (V2) do criador não pula a criança.
 - ⚠️ **As cercas da 0220** reconhecem o gravador verificado por marcadores locais
   (`members.pinta_graph_writer`, `pinta_palette_writer`, `studio_sealed_writer`). A importação liga
   cada um só no comando que precisa dele: o marcador da paleta numa linha que não é a paleta recusa
