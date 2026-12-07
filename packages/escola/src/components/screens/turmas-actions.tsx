@@ -2,10 +2,11 @@
 
 import { type AgeBandsCatalog, bandNamesFrom } from '@sistemazero/core/band-authoring'
 import {
+  allowedSchoolClassAgeBands,
   INSTITUTION_GRADE_LABELS,
   INSTITUTION_GRADES,
   type InstitutionGrade,
-  SCHOOL_CLASS_AGE_BANDS,
+  isAllowedSchoolClassAgeBand,
   SCHOOL_CLASS_MAX_STUDENTS,
   SCHOOL_CLASS_SHIFT_LABELS,
   SCHOOL_CLASS_SHIFTS,
@@ -123,10 +124,15 @@ export function CreateClassForm({
   const [capacity, setCapacity] = useState(String(SCHOOL_CLASS_MAX_STUDENTS))
   const [zappyRule, setZappyRule] = useState('em_aula')
   // Trilhas por faixa (U3, prancha Esc-CriarTurma): a faixa segue a sugestão do ano escolar até
-  // quem cria escolher outra.
+  // quem cria escolher outra. Só aparecem as faixas que cabem no ano (até uma acima da sugerida,
+  // decisão de 07/12/2026); ao trocar o ano, a escolhida que não cabe mais volta para a sugerida.
   const [chosenBand, setChosenBand] = useState<SchoolClassAgeBand | null>(null)
   const suggested = suggestedSchoolClassAgeBand(grade)
   const band = chosenBand ?? suggested
+  function chooseGrade(next: InstitutionGrade) {
+    setGrade(next)
+    if (chosenBand !== null && !isAllowedSchoolClassAgeBand(next, chosenBand)) setChosenBand(null)
+  }
   const [rankingEnabled, setRankingEnabled] = useState(false)
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<Message>(null)
@@ -199,7 +205,7 @@ export function CreateClassForm({
             id="turma-ano"
             className="escola-input"
             value={grade}
-            onChange={(e) => setGrade(e.target.value as InstitutionGrade)}
+            onChange={(e) => chooseGrade(e.target.value as InstitutionGrade)}
           >
             {INSTITUTION_GRADES.map((g) => (
               <option key={g} value={g}>
@@ -262,7 +268,7 @@ export function CreateClassForm({
             turma, em casa e na escola.
           </span>
           <div className="escola-band-options">
-            {SCHOOL_CLASS_AGE_BANDS.map((item) => (
+            {allowedSchoolClassAgeBands(grade).map((item) => (
               <label key={item} className="escola-band-option" data-checked={item === band}>
                 <input
                   type="radio"
@@ -286,8 +292,9 @@ export function CreateClassForm({
           <span className="escola-hint">
             A sugestão segue a referência escolar de cada faixa: Faísca até o 1º ano, Explorador no
             2º e 3º, Construtor no 4º e 5º, Inventor no 6º e 7º, Arquiteto no 8º e 9º e Visionário
-            no Ensino Médio. Vale para cada aluno até o fim do ano letivo; quando a turma termina, a
-            faixa do aluno não volta para trás.
+            no Ensino Médio. Dá para escolher a sugerida, qualquer faixa abaixo dela ou a logo
+            acima. Vale para cada aluno até o fim do ano letivo; quando a turma termina, a faixa do
+            aluno não volta para trás.
           </span>
         </fieldset>
         <div className="escola-field">

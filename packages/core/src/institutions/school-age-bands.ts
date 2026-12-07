@@ -25,6 +25,32 @@ export function suggestedSchoolClassAgeBand(grade: InstitutionGrade): SchoolClas
   return isSchoolClassAgeBand(band) ? band : 'visionario'
 }
 
+/**
+ * As faixas que a escola pode dar à turma de um ano escolar (decisão de 07/12/2026, proteção do
+ * menor): a sugerida pelo ano, qualquer uma abaixo dela ou a imediatamente acima; nunca duas ou mais
+ * acima. Da mais nova para a mais velha. O serviço das escolas confere ao criar a turma e ao mudar a
+ * faixa; a tela do Escola só oferece estas. A régua vale na escrita: a turma gravada antes fora do
+ * limite continua legível.
+ */
+export function allowedSchoolClassAgeBands(grade: InstitutionGrade): readonly SchoolClassAgeBand[] {
+  const suggested = SCHOOL_CLASS_AGE_BANDS.indexOf(suggestedSchoolClassAgeBand(grade))
+  return SCHOOL_CLASS_AGE_BANDS.slice(0, suggested + 2)
+}
+
+/** A faixa cabe na turma do ano escolar (`allowedSchoolClassAgeBands`). */
+export function isAllowedSchoolClassAgeBand(
+  grade: InstitutionGrade,
+  band: SchoolClassAgeBand,
+): boolean {
+  return allowedSchoolClassAgeBands(grade).includes(band)
+}
+
+/**
+ * O código do 400 do serviço das escolas quando a faixa escolhida passa de uma acima da sugerida
+ * pelo ano escolar da turma.
+ */
+export const SCHOOL_CLASS_AGE_BAND_TOO_HIGH = 'SCHOOL_CLASS_AGE_BAND_TOO_HIGH'
+
 export const PROFILE_CLASS_BANDS_MAX = 100
 
 export const ProfileClassBandsRequestSchema = z.strictObject({

@@ -42,6 +42,10 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
   A faixa da TURMA mora em `institutions`: `SCHOOL_CLASS_AGE_BANDS` (sem `realizador`),
   `isSchoolClassAgeBand`, `suggestedSchoolClassAgeBand(grade)` e o contrato S2S
   `ProfileClassBandsRequestSchema/ResponseSchema` (`school-age-bands.ts`: a turma vigente e o piso).
+  **Proteção do menor (07/12/2026):** `allowedSchoolClassAgeBands(grade)` (a sugerida, qualquer uma
+  abaixo ou a logo acima; nunca duas acima) e `isAllowedSchoolClassAgeBand` são a régua ÚNICA do
+  serviço das escolas (400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`, constante aqui) e do seletor do Escola.
+  Teste: `tests/institution-school-age-bands.test.ts`.
 - `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
   `effectiveCapabilities({ band, retained, legacyJourney })` e `CreatorCapabilitySetSchema`, que
   recusa conjunto com dependência faltando. `retained` = o que alguma faixa já liberou e o members

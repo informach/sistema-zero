@@ -1,4 +1,7 @@
+import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
 import {
+  allowedSchoolClassAgeBands,
+  INSTITUTION_GRADE_LABELS,
   type InstitutionGrade,
   type InstitutionKind,
   type InstitutionStaffRole,
@@ -33,6 +36,7 @@ import {
   type SchoolYearView,
   type SchoolZappyRule,
   schoolClassZappyRule,
+  suggestedSchoolClassAgeBand,
 } from '@sistemazero/core/institutions'
 import { type SchoolPriceBand, schoolMonthlyPrice } from '@sistemazero/core/school-pricing'
 import type { SchoolStudentsTx } from './school-students'
@@ -48,6 +52,23 @@ export class SchoolInvalidError extends Error {
   constructor(message: string) {
     super(message)
     this.name = 'SchoolInvalidError'
+  }
+}
+
+/**
+ * 400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH` (o código mora no Core): a faixa escolhida passa de uma acima
+ * da sugerida pelo ano escolar da turma (decisão de 07/12/2026, proteção do menor). A frase diz até
+ * onde a faixa vai naquele ano.
+ */
+export class SchoolClassAgeBandTooHighError extends Error {
+  constructor(readonly grade: InstitutionGrade) {
+    const allowed = allowedSchoolClassAgeBands(grade)
+    const top = allowed[allowed.length - 1] ?? suggestedSchoolClassAgeBand(grade)
+    const name = (band: SchoolClassAgeBand) => AGE_BAND_DEFINITIONS[band].defaultName
+    super(
+      `Neste ano escolar (${INSTITUTION_GRADE_LABELS[grade]}), a faixa da turma vai até ${name(top)}: no máximo uma acima da sugerida (${name(suggestedSchoolClassAgeBand(grade))}).`,
+    )
+    this.name = 'SchoolClassAgeBandTooHighError'
   }
 }
 

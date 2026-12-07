@@ -58,6 +58,15 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`.
     retrato da faixa (que nunca desce), não esta leitura.
 - **Editar a faixa:** depois do último dia do ano letivo (ou com o ano encerrado), `updateClass`
   recusa trocar a faixa (409 `SCHOOL_CONFLICT`): ela é o piso de quem passou pela turma.
+- **Até uma faixa acima da sugerida (proteção do menor, decisão de 07/12/2026):** `createClass` e
+  `updateClass` só aceitam `allowedSchoolClassAgeBands(grade)` do core (a sugerida pelo ano escolar,
+  qualquer uma abaixo ou a logo acima). Fora disso, 400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`
+  (`SchoolClassAgeBandTooHighError`, código no core) com a frase "Neste ano escolar (1º ano), a faixa
+  da turma vai até Explorador: …". O ano escolar não muda depois de criada a turma, então a mudança
+  confere pelo `grade` gravado. A régua vale na ESCRITA: a turma gravada antes fora do limite continua
+  legível, e só a faixa nova é conferida (renomear ou repetir a própria faixa passa; descer para dentro
+  do limite pode). O motivo: uma turma de 5 anos marcada Construtor dava à criança Zappy e Pensa em
+  casa.
 - Entre escolas não há trava de uma matrícula por aluno (a recusa revelaria a outra escola); dentro
   da escola, `class_enrollments_open_uq` já garante uma aberta por cadastro.
 

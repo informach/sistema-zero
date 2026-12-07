@@ -458,10 +458,15 @@ export function buildApp(
     ToolAccessService,
     'capabilitiesOf' | 'ofProfile' | 'ofAdult' | 'ofStaff' | 'forSession'
   > = {
-    async forSession(identity, band, staff) {
+    async forSession(identity, reading, staff) {
       if (staff) return staffTools
       if (identity.kind === 'adult_account') return realizadorToolsOf(identity.accountId)
-      return learnerToolsView({ band, policy: toolPolicy, retained: [], legacyJourney: [] })
+      return learnerToolsView({
+        band: reading.band,
+        policy: toolPolicy,
+        retained: [],
+        legacyJourney: [],
+      })
     },
     async capabilitiesOf(learner) {
       if (learner.kind === 'staff') return CREATOR_CAPABILITIES

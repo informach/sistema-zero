@@ -216,7 +216,13 @@
   fonte de ferramenta: ele ainda é reprojetado (Maestrias, admissão do perfil, publicação da política
   da Jornada) até esses caminhos saírem (U1/U4), e liberaria Zappy e Pensa a uma criança da Faísca.
   Nada ganho é retirado: cada leitura do perfil guarda as ferramentas da faixa atual (insert com a
-  cerca de exclusão e o `deleted_at` canônico, melhor esforço). Sem faixa (sem data de nascimento),
+  cerca de exclusão e o `deleted_at` canônico, melhor esforço), **só quando ela é a faixa da IDADE**
+  (`retainedBandOf`: origem `age`; decisão de 07/12/2026, proteção do menor). O que só a turma
+  liberou (origem `class` ou `class-floor`) vale enquanto a faixa da turma vale e não fica guardado;
+  com a turma ou o piso o retrato não diz a faixa da idade, e nada é guardado. `forSession` e
+  `ofProfileInBand` recebem a leitura inteira (`{ band, source }`), não só a faixa
+  (`tests/unit/band-tools-retention.test.ts`). ⚠️ Pendente (precisa da faixa da idade no retrato):
+  o Zappy (`ai`) e o padrão do ranking em casa pela faixa da idade. Sem faixa (sem data de nascimento),
   vale a primeira faixa (Faísca). O adulto tem a política do Realizador; **a equipe tem todas as
   capacidades** (`ofStaff`, `capabilitiesOf({ kind: 'staff' })`), sem passar pela política editável.
   O `/gamification/me` lê a faixa uma vez e calcula as ferramentas dela (`forSession`). A regra pura é

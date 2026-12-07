@@ -5,6 +5,7 @@ import { InstitutionSchoolAdminService } from '../../src/application/institution
 import { UpstreamUnavailableError } from '../../src/domain/invitation'
 import {
   type SchoolActor,
+  SchoolClassAgeBandTooHighError,
   SchoolConflictError,
   SchoolInvalidError,
   SchoolNotFoundError,
@@ -560,6 +561,57 @@ describe('as turmas', () => {
       await falha(() => service.updateClass(B, quinto.id, { name: 'Invadida' }, gestaoB)),
     ).toBeInstanceOf(SchoolNotFoundError)
     expect((await service.classes(B, gestaoB)).classes).toEqual([])
+  })
+
+  test('a faixa vai no máximo até uma acima da sugerida pelo ano escolar (proteção do menor, 07/12)', async () => {
+    const ctx = await montar()
+    const { service, world, A } = ctx
+    const { ano } = await anoComTurmas(ctx)
+    const criar = (name: string, grade: string, ageBand: string) =>
+      service.createClass(A, { schoolYearId: ano.id, name, grade, shift: 'manha', ageBand }, gestao)
+    // O 1º ano sugere Faísca: a Faísca e a Explorador (uma acima) cabem; a Construtor (duas), não.
+    expect((await criar('1º A', 'ef1', 'faisca')).ageBand).toBe('faisca')
+    const primeiro = await criar('1º B', 'ef1', 'explorador')
+    expect(primeiro.ageBand).toBe('explorador')
+    for (const ageBand of ['construtor', 'inventor', 'visionario']) {
+      const recusa = await falha(() => criar('1º C', 'ef1', ageBand))
+      expect(recusa).toBeInstanceOf(SchoolClassAgeBandTooHighError)
+      expect((recusa as Error).message).toBe(
+        'Neste ano escolar (1º ano), a faixa da turma vai até Explorador: no máximo uma acima da sugerida (Faísca).',
+      )
+    }
+    // Qualquer faixa abaixo da sugerida cabe (o 9º ano sugere Arquiteto).
+    expect((await criar('9º A', 'ef9', 'faisca')).ageBand).toBe('faisca')
+    expect((await criar('9º B', 'ef9', 'visionario')).ageBand).toBe('visionario')
+    // Mudar a faixa: a mesma régua, pelo ano escolar da turma.
+    expect((await service.updateClass(A, primeiro.id, { ageBand: 'faisca' }, gestao)).ageBand).toBe(
+      'faisca',
+    )
+    expect(
+      await falha(() => service.updateClass(A, primeiro.id, { ageBand: 'construtor' }, gestao)),
+    ).toBeInstanceOf(SchoolClassAgeBandTooHighError)
+    const gravada = world.state.classes.find((c) => c.id === primeiro.id)
+    if (!gravada) throw new Error('seed')
+    expect(gravada.ageBand).toBe('faisca')
+    // A turma gravada antes fora do limite continua legível e muda o resto; só a faixa nova é
+    // conferida (repetir a própria faixa não quebra; descer para dentro do limite pode).
+    gravada.ageBand = 'inventor'
+    expect(
+      (await service.classes(A, gestao)).classes.find((c) => c.id === primeiro.id)?.ageBand,
+    ).toBe('inventor')
+    const renomeada = await service.updateClass(
+      A,
+      primeiro.id,
+      { name: '1º ano B', ageBand: 'inventor' },
+      gestao,
+    )
+    expect([renomeada.name, renomeada.ageBand]).toEqual(['1º ano B', 'inventor'])
+    expect(
+      await falha(() => service.updateClass(A, primeiro.id, { ageBand: 'construtor' }, gestao)),
+    ).toBeInstanceOf(SchoolClassAgeBandTooHighError)
+    expect(
+      (await service.updateClass(A, primeiro.id, { ageBand: 'explorador' }, gestao)).ageBand,
+    ).toBe('explorador')
   })
 
   test('a Biblioteca Escolar do contrato em vigor marca as turmas cobertas', async () => {

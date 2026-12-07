@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { AgeBand } from '@sistemazero/core/age-bands'
+import { ADULT_LEARNER_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
 import { CREATOR_CAPABILITIES, type CreatorCapability } from '@sistemazero/core/creator-tools'
 import { RealizadorToolGate } from '../../src/application/creator-tools/adult-tool-gate'
 import { ToolAccessService } from '../../src/application/creator-tools/tool-access.service'
@@ -62,7 +62,11 @@ describe('ferramentas do adulto (faixa Realizador)', () => {
   test('a sessão adulta lê a conta da identidade', async () => {
     const { policy, service, asked } = setup({ [ANA]: ['molda'] })
     policy.set('realizador', ['studio'])
-    const view = await service.forSession({ kind: 'adult_account', accountId: ANA }, null, false)
+    const view = await service.forSession(
+      { kind: 'adult_account', accountId: ANA },
+      ADULT_LEARNER_AGE_BAND,
+      false,
+    )
     expect([...view.capabilities].sort()).toEqual(['molda', 'studio'])
     expect(asked).toEqual([ANA])
   })

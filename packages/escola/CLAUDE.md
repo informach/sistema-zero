@@ -6,6 +6,14 @@ Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão 
 na A2 e as do professor (P1 a P9) na A3, a partir do canvas "Sistema Zero Escola" (04/12/2026). Na
 A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e formação).
 
+## A faixa da turma até uma acima da sugerida (proteção do menor, 07/12/2026)
+
+- **Criar turma** (`CreateClassForm` em `turmas-actions.tsx`): o seletor "Faixa da turma" só oferece
+  `allowedSchoolClassAgeBands(grade)` do core (a sugerida pelo ano, as de baixo e a logo acima). Ao
+  trocar o ano escolar, a faixa escolhida que não cabe mais volta para a sugerida. O serviço das escolas
+  confere de novo (400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`, a frase dele aparece no alerta;
+  `CODE_MESSAGES` tem a de reserva). Testes em `tests/gestao-telas-1.test.tsx` (G7).
+
 ## Gravação das oficinas online (E-8, 06/12/2026)
 
 - **Formulário:** "Gravação dos encontros" aparece só para a oficina online. As opções são não

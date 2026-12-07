@@ -6,7 +6,10 @@ import {
   readTextBodyWithLimit,
   UnauthorizedError,
 } from '@sistemazero/core/http'
-import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
+import {
+  SCHOOL_CLASS_AGE_BAND_TOO_HIGH,
+  SCHOOL_PROFILE_NOT_IN_CLASS,
+} from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
@@ -58,6 +61,7 @@ import {
 } from '../../domain/invitation'
 import { MuralConsentNotAllowedError, MuralNotClinicError } from '../../domain/mural'
 import {
+  SchoolClassAgeBandTooHighError,
   SchoolConflictError,
   SchoolInvalidError,
   SchoolNotFoundError,
@@ -219,6 +223,9 @@ function assignmentEnvelope(error: unknown): { status: number; code: string } | 
  */
 function schoolEnvelope(error: unknown): { status: number; code: string } | null {
   if (error instanceof SchoolInvalidError) return { status: 400, code: 'SCHOOL_INVALID' }
+  // Proteção do menor (07/12/2026): a faixa da turma passa de uma acima da sugerida pelo ano.
+  if (error instanceof SchoolClassAgeBandTooHighError)
+    return { status: 400, code: SCHOOL_CLASS_AGE_BAND_TOO_HIGH }
   if (error instanceof SchoolNotFoundError) return { status: 404, code: 'SCHOOL_NOT_FOUND' }
   if (error instanceof SchoolConflictError) return { status: 409, code: 'SCHOOL_CONFLICT' }
   if (error instanceof TeacherLimitError) return { status: 409, code: 'TEACHER_LIMIT' }

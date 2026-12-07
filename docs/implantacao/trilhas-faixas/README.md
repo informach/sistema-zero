@@ -23,6 +23,11 @@ fast-forward, sem push.
   A política de recursos é editável na autoria.
 - **O que uma faixa libera fica guardado** (tabela de capacidades guardadas no members, T8): se a
   criança entra numa turma de faixa menor que a da idade, continua com o que já tinha.
+- **Proteção do menor (decisão da Helena, 07/12):** a escola marca a turma até UMA faixa acima da
+  sugerida pelo ano escolar (`allowedSchoolClassAgeBands`, no serviço das escolas e no Escola); só a
+  faixa da IDADE fica guardada (o que só a turma liberou vale enquanto a turma vale); em casa, o Zappy
+  e o padrão do ranking seguem a faixa da idade (pendente: precisa guardar a faixa da idade no retrato,
+  `learner_band_snapshots.age_band`, na migration desta frente ainda não publicada).
 - Quem ganhou o Pinta pela Jornada continua com o Pinta completo
   (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o Pinta liberado por faixa é o essencial.
 

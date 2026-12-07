@@ -94,7 +94,7 @@ export class NativeOwnGamificationService {
       this.deps.store.me(context),
       this.deps.bands.ofLearner(context.identity, deadline.signal),
     ]).finally(() => clearTimeout(timer))
-    const tools = await this.deps.tools.forSession(context.identity, ageBand.band, staff)
+    const tools = await this.deps.tools.forSession(context.identity, ageBand, staff)
     // A faixa nova sai do retrato que a leitura acima acabou de gravar.
     const celebration =
       context.identity.kind === 'learner_profile'

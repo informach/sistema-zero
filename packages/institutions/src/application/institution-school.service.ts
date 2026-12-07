@@ -1,4 +1,5 @@
 import {
+  isAllowedSchoolClassAgeBand,
   isInstitutionGrade,
   isSchoolClassAgeBand,
   isSchoolClassShift,
@@ -32,6 +33,7 @@ import {
   chargeSpaceView,
   moduleView,
   type SchoolActor,
+  SchoolClassAgeBandTooHighError,
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
@@ -408,6 +410,9 @@ export class InstitutionSchoolService {
       input.capacity === undefined ? SCHOOL_CLASS_MAX_STUDENTS : capacityOf(input.capacity)
     const ageBand = input.ageBand === undefined ? suggestedSchoolClassAgeBand(grade) : input.ageBand
     if (!isSchoolClassAgeBand(ageBand)) throw new SchoolInvalidError(MESSAGES.ageBand)
+    // Até uma faixa acima da sugerida pelo ano escolar (decisão de 07/12/2026, proteção do menor).
+    if (!isAllowedSchoolClassAgeBand(grade, ageBand))
+      throw new SchoolClassAgeBandTooHighError(grade)
     // A regra do Zappy pela faixa: só a turma Visionário escolhe (decisão de 07/12/2026).
     const zappyRule = zappyOf(input.zappyRule ?? null)
     if (zappyRule !== null && !schoolClassChoosesZappy(ageBand))
@@ -475,6 +480,15 @@ export class InstitutionSchoolService {
         patch.ageBand !== undefined || patch.zappyRule !== undefined ? 'update' : undefined,
       )
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
+      // Até uma faixa acima da sugerida pelo ano escolar da turma (o ano não muda depois de criada).
+      // Só a faixa nova é conferida: a turma gravada antes fora do limite não quebra por mudar outra
+      // coisa ou por repetir a própria faixa.
+      if (
+        patch.ageBand !== undefined &&
+        patch.ageBand !== current.ageBand &&
+        !isAllowedSchoolClassAgeBand(current.grade, patch.ageBand)
+      )
+        throw new SchoolClassAgeBandTooHighError(current.grade)
       // A faixa de quem já saiu da turma é o piso dele: depois do ano letivo, ela não muda mais.
       if (patch.ageBand !== undefined && patch.ageBand !== current.ageBand) {
         const year = await tx.findYear(current.schoolYearId, 'share')
