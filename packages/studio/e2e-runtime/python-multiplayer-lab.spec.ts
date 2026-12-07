@@ -170,7 +170,14 @@ test('o Turtle abre as quatro telas e a tartaruga da criança vira o jogador', a
   expect(Math.abs(otherAfter.y - otherBefore.y)).toBeLessThan(1)
 
   // "ç" (teclado ABNT2) fica no programa da criança e não derruba a tela.
-  await page.keyboard.press('ç')
+  // O Playwright não tem a tecla "ç": os eventos do teclado ABNT2 vão ao elemento focado do quadro.
+  await one.evaluate(() => {
+    const target = document.activeElement ?? document.body
+    for (const type of ['keydown', 'keyup'])
+      target.dispatchEvent(
+        new KeyboardEvent(type, { key: 'ç', code: 'Semicolon', bubbles: true, cancelable: true }),
+      )
+  })
   const afterCedilla = (await centroid(two, 1))!
   await page.keyboard.down('ArrowRight')
   await expect
