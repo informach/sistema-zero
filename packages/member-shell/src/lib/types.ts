@@ -999,6 +999,8 @@ export interface CreationDownloadTicketView {
   summary: CreationSummaryView
   parts?: CreationPartTicketView[]
   studioSealReceipt?: StudioSealedReceipt
+  /** Virada, lote V6: a fonte do sujeito, só fora do `legacy` (`migrating` ou `canonical_subject`). */
+  creationSource?: 'migrating' | 'canonical_subject'
 }
 
 /** `POST /members/lessons/:lessonId/blocks/:blockId/studio-submission`. */

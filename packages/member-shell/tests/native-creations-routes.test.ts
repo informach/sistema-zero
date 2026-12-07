@@ -1,7 +1,16 @@
 import { describe, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { creationStorageKey } from '@sistemazero/core/creations'
+import {
+  canonicalJson,
+  creationStorageKey,
+  PINTA_PALETTE_LIBRARY_ITEM_ID,
+  PINTA_PALETTE_LIBRARY_KIND,
+  sha256Hex,
+} from '@sistemazero/core/creations'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { pintaPaletteBlobKey } from '@sistemazero/core/creations/pinta-palette-writer'
+import { learningDeliveryActor } from '../src/lib/learning-delivery-actor'
 import type { SessionUser } from '../src/lib/types'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 
@@ -268,5 +277,327 @@ describe('virada, lote V5: o BFF das ferramentas livres canônicas', () => {
     )
     expect(malformed.status).toBe(400)
     expect(h.calls).toEqual([])
+  })
+})
+
+/**
+ * Virada, lote V6: o que a nuvem canônica do navegador usa além da V5. A miniatura no envio
+ * numerado, a paleta do Pinta e o Estúdio selado, com as respostas que a fila V1 já conhece.
+ */
+describe('virada, lote V6: a paleta, o Estúdio selado e a miniatura no canônico', () => {
+  const itemCtx = (tool: string, itemId: string) => ({ params: Promise.resolve({ tool, itemId }) })
+  const kidIdentity = {
+    kind: 'learner_profile' as const,
+    profileId: PROFILE,
+    creatorAccountSnapshotId: ACCOUNT,
+  }
+  /** O recibo privado que o Members devolve junto (a sessão e o pedido desta chamada). */
+  function receipt(tool: 'pinta' | 'studio' | 'molda', operation: string) {
+    return {
+      purpose: 'free_tool_access_read_v1',
+      request: {
+        purpose: 'free_tool_access_v1',
+        actor: learningDeliveryActor(kid),
+        selection: { resource: { kind: 'free_tool', tool }, catalogAudience: 'kids', operation },
+      },
+      identity: kidIdentity,
+      generationCreatedAt: BIRTH,
+      observationHash: 'a'.repeat(64),
+      checkedAt: new Date(NOW).toISOString(),
+      validUntil: new Date(NOW + 1500).toISOString(),
+    }
+  }
+  const numbered = async (thumb: string | null) => ({
+    acceptance: { operationId: randomUUID(), gzipSha256: 'b'.repeat(64), parts: [] },
+    limits: { maxItemBytes: 41943040, maxTotalBytes: 1073741824, maxItemsPerTool: 2000 },
+    tool: 'molda',
+    itemId: 'obra',
+    baseRevision: 3,
+    name: 'Obra',
+    kind: 'prop',
+    itemUpdatedAt: '2026-12-01T10:00:00.000Z',
+    bytes: 20,
+    formatVersion: 2,
+    maxReadFormatVersion: null,
+    thumbSha256: await sha256Hex(canonicalJson(thumb)),
+    contentFingerprint: null,
+    parts: [],
+  })
+
+  test('o envio numerado leva a miniatura declarada; a que não bate com o hash não sai', async () => {
+    const thumb = 'data:image/png;base64,AAAA'
+    const h = harness(kid)
+    h.answer(() => ({ status: 503, body: { error: { code: 'CREATION_SOURCE_MIGRATING' } } }))
+    const send = (body: unknown) =>
+      h.routes.nativeFreeNumberedReserve.POST(
+        request('livres/molda/obra/reservar', kidHeaders, {
+          method: 'POST',
+          body: JSON.stringify(body),
+        }),
+        itemCtx('molda', 'obra'),
+      )
+    const wrong = await send({ request: await numbered(null), thumb })
+    expect(wrong.status).toBe(400)
+    expect(h.calls).toEqual([])
+    const paused = await send({ request: await numbered(thumb), thumb })
+    expect(paused.status).toBe(503)
+    expect(h.calls[0]?.path).toBe('/members/internal/free-creations/learner/reserve')
+    expect(h.calls[0]?.body).toMatchObject({
+      input: { tool: 'molda', itemId: 'obra', thumb, baseRevision: 3 },
+    })
+    // O pedido sem o envelope (o da V5) segue valendo, sem miniatura.
+    await send(await numbered(null))
+    expect('thumb' in (h.calls[1]?.body.input as object)).toBe(false)
+  })
+
+  test('a paleta vai ao cabeçote, à reserva, ao tíquete e à lixeira canônicos', async () => {
+    const h = harness(kid)
+    h.answer(() => ({ status: 409, body: { error: { code: 'CREATION_REOPEN_REQUIRED' } } }))
+    const palette = PINTA_PALETTE_LIBRARY_ITEM_ID
+    const ctx = itemCtx('pinta', palette)
+    await h.routes.nativeFreeDownload.GET(
+      request(`livres/pinta/${palette}/baixar?paletteWrite=palette-cas-v1`, kidHeaders),
+      ctx,
+    )
+    await h.routes.nativeFreeNumberedReserve.POST(
+      request(`livres/pinta/${palette}/reservar`, kidHeaders, {
+        method: 'POST',
+        body: JSON.stringify({
+          name: 'Paletas',
+          kind: PINTA_PALETTE_LIBRARY_KIND,
+          itemUpdatedAt: '2026-12-01T10:00:00.000Z',
+          bytes: 30,
+          thumb: null,
+          baseRevision: 2,
+          paletteWrite: { protocol: 'palette-cas-v1', baseGeneration: null },
+        }),
+      }),
+      ctx,
+    )
+    const nonce = randomUUID()
+    await h.routes.nativeFreeNumberedConfirm.POST(
+      request(`livres/pinta/${palette}/confirmar`, kidHeaders, {
+        method: 'POST',
+        body: JSON.stringify({ revision: 3, paletteWrite: { protocol: 'palette-cas-v1', nonce } }),
+      }),
+      ctx,
+    )
+    await h.routes.nativeFreeRemove.DELETE(
+      request(`livres/pinta/${palette}`, kidHeaders, {
+        method: 'DELETE',
+        body: JSON.stringify({
+          baseRevision: 3,
+          paletteWrite: { protocol: 'palette-cas-v1', baseGeneration: null },
+        }),
+      }),
+      ctx,
+    )
+    expect(h.calls.map((call) => call.path.split('/').at(-1))).toEqual([
+      'palette-head',
+      'reserve',
+      'palette-ticket',
+      'remove',
+    ])
+    expect(h.calls[1]?.body).toMatchObject({
+      input: { tool: 'pinta', itemId: palette, baseRevision: 2, formatVersion: 1 },
+    })
+    expect(h.calls[2]?.body).toMatchObject({ input: { nonce, revision: 3 } })
+    expect(h.calls[3]?.body).toMatchObject({
+      input: { baseRevision: 3, maxFormatVersion: 1, paletteWrite: { baseGeneration: null } },
+    })
+    // A paleta não aceita o pedido de outra ferramenta, nem o protocolo errado.
+    const before = h.calls.length
+    const wrong = await h.routes.nativeFreeDownload.GET(
+      request(`livres/molda/${palette}/baixar?paletteWrite=palette-cas-v1`, kidHeaders),
+      itemCtx('molda', palette),
+    )
+    expect(wrong.status).toBe(400)
+    expect(h.calls).toHaveLength(before)
+  })
+
+  test('o cabeçote da paleta assina só o endereço canônico do próprio sujeito', async () => {
+    const generation = randomUUID(),
+      nonce = randomUUID()
+    const sealed = canonicalCreationObjectKey(
+      kidIdentity,
+      pintaPaletteBlobKey({ userId: PROFILE, audience: 'kids' }, { nonce, revision: 2 }, 'sealed'),
+    )
+    const head = {
+      protocol: 'palette-cas-v1',
+      generation,
+      revision: 2,
+      exists: true,
+      adopted: true,
+    }
+    const download = (storageKey: string) => ({
+      storageKey,
+      revision: 2,
+      bytes: 30,
+      summary: {
+        tool: 'pinta',
+        itemId: PINTA_PALETTE_LIBRARY_ITEM_ID,
+        name: 'Paletas',
+        kind: PINTA_PALETTE_LIBRARY_KIND,
+        itemUpdatedAt: '2026-12-01T10:00:00.000Z',
+        revision: 2,
+        formatVersion: 1,
+        bytes: 30,
+        thumb: null,
+        syncedAt: '2026-12-01T10:00:00.000Z',
+      },
+      parts: [],
+    })
+    const h = harness(kid)
+    h.answer(() => ({
+      status: 200,
+      body: {
+        result: { paletteHead: head, download: download(sealed) },
+        readReceipt: receipt('pinta', 'read_own'),
+      },
+    }))
+    const ok = await h.routes.nativeFreeDownload.GET(
+      request(
+        `livres/pinta/${PINTA_PALETTE_LIBRARY_ITEM_ID}/baixar?paletteWrite=palette-cas-v1`,
+        kidHeaders,
+      ),
+      itemCtx('pinta', PINTA_PALETTE_LIBRARY_ITEM_ID),
+    )
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toMatchObject({ paletteHead: head, revision: 2 })
+    expect(h.gets).toEqual([sealed])
+    // O endereço de outro sujeito nunca é assinado.
+    const other = canonicalCreationObjectKey(
+      { ...kidIdentity, profileId: REGULAR },
+      pintaPaletteBlobKey({ userId: REGULAR, audience: 'kids' }, { nonce, revision: 2 }, 'sealed'),
+    )
+    h.answer(() => ({
+      status: 200,
+      body: {
+        result: { paletteHead: head, download: download(other) },
+        readReceipt: receipt('pinta', 'read_own'),
+      },
+    }))
+    const refused = await h.routes.nativeFreeDownload.GET(
+      request(
+        `livres/pinta/${PINTA_PALETTE_LIBRARY_ITEM_ID}/baixar?paletteWrite=palette-cas-v1`,
+        kidHeaders,
+      ),
+      itemCtx('pinta', PINTA_PALETTE_LIBRARY_ITEM_ID),
+    )
+    expect(refused.status).toBe(503)
+    expect(h.gets).toEqual([sealed])
+    // A biblioteca que não existe: 404 com o cabeçote, como no V1.
+    const empty = {
+      protocol: 'palette-cas-v1',
+      generation: null,
+      revision: 0,
+      exists: false,
+      adopted: false,
+    }
+    h.answer(() => ({
+      status: 200,
+      body: {
+        result: { paletteHead: empty, download: null },
+        readReceipt: receipt('pinta', 'read_own'),
+      },
+    }))
+    const missing = await h.routes.nativeFreeDownload.GET(
+      request(
+        `livres/pinta/${PINTA_PALETTE_LIBRARY_ITEM_ID}/baixar?paletteWrite=palette-cas-v1`,
+        kidHeaders,
+      ),
+      itemCtx('pinta', PINTA_PALETTE_LIBRARY_ITEM_ID),
+    )
+    expect(missing.status).toBe(404)
+    expect(await missing.json()).toEqual({ paletteHead: empty })
+  })
+
+  test('o Estúdio selado: cabeça, reserva e lixeira canônicas; o conflito vira o código da fila', async () => {
+    const h = harness(kid)
+    const sealCtx = (operation: string) => ({
+      params: Promise.resolve({ itemId: 'jogo', operation }),
+    })
+    const generation = randomUUID()
+    const studioHead = {
+      protocol: 'studio-sealed-v1',
+      generation,
+      revision: 4,
+      exists: true,
+      adopted: true,
+    }
+    h.answer(() => ({
+      status: 200,
+      body: { result: { studioHead }, readReceipt: receipt('studio', 'read_own') },
+    }))
+    const head = await h.routes.nativeFreeStudioSeal.POST(
+      request('livres/studio/jogo/seal/head', kidHeaders, { method: 'POST' }),
+      sealCtx('head'),
+    )
+    expect(head.status).toBe(200)
+    expect(await head.json()).toEqual({ studioHead })
+    expect(h.calls[0]?.path).toBe('/members/internal/free-creations/learner/studio-head')
+    expect(h.calls[0]?.body).toMatchObject({ input: { catalogAudience: 'kids', itemId: 'jogo' } })
+    // A cabeça que andou: a base vencida com a revisão; o projeto do plano restaurado: reabrir.
+    for (const [conflictHead, code] of [
+      [studioHead, 'CREATION_STALE_BASE'],
+      [{ ...studioHead, exists: false, revision: 0 }, 'CREATION_REOPEN_REQUIRED'],
+    ] as const) {
+      h.answer(() => ({
+        status: 409,
+        body: {
+          error: { code: 'STUDIO_SEALED_WRITE_CONFLICT' },
+          reason: 'head-changed',
+          studioHead: conflictHead,
+        },
+      }))
+      const refused = await h.routes.nativeFreeStudioSeal.POST(
+        request('livres/studio/jogo/seal/delete', kidHeaders, {
+          method: 'POST',
+          body: JSON.stringify({
+            protocol: 'studio-sealed-v1',
+            baseGeneration: generation,
+            itemId: 'jogo',
+            baseRevision: 3,
+          }),
+        }),
+        sealCtx('delete'),
+      )
+      expect(refused.status).toBe(409)
+      const body = (await refused.json()) as { error: { code: string }; details?: unknown }
+      expect(body.error.code).toBe(code)
+      if (code === 'CREATION_STALE_BASE') expect(body.details).toEqual({ currentRevision: 4 })
+    }
+    const remove = h.calls.at(-1)
+    expect(remove?.path).toBe('/members/internal/free-creations/learner/remove')
+    expect(remove?.body).toMatchObject({
+      input: {
+        tool: 'studio',
+        itemId: 'jogo',
+        baseRevision: 3,
+        studioSeal: { protocol: 'studio-sealed-v1', baseGeneration: generation },
+      },
+    })
+    // A recusa de reabrir que diz a fonte segue com a indicação (o navegador volta ao V1).
+    h.answer(() => ({
+      status: 409,
+      body: { error: { code: 'CREATION_REOPEN_REQUIRED' }, details: { creationSource: 'legacy' } },
+    }))
+    const legacy = await h.routes.nativeFreeStudioSeal.POST(
+      request('livres/studio/jogo/seal/head', kidHeaders, { method: 'POST' }),
+      sealCtx('head'),
+    )
+    expect(legacy.status).toBe(409)
+    expect(await legacy.json()).toMatchObject({
+      error: { code: 'CREATION_REOPEN_REQUIRED' },
+      details: { creationSource: 'legacy' },
+    })
+    // Outra operação ou outro item: nada sai.
+    const before = h.calls.length
+    const unknown = await h.routes.nativeFreeStudioSeal.POST(
+      request('livres/studio/jogo/seal/apagar', kidHeaders, { method: 'POST' }),
+      sealCtx('apagar'),
+    )
+    expect(unknown.status).toBe(404)
+    expect(h.calls).toHaveLength(before)
   })
 })

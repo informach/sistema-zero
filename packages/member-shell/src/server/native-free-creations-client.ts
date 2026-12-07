@@ -43,6 +43,8 @@ export class NativeFreeClientError extends Error {
       reason?: 'head-changed' | 'ticket-invalid' | 'protocol-required' | 'account-deleting'
       /** Virada, lote V5: o `retry-after` da pausa da fonte (503 `CREATION_SOURCE_MIGRATING`). */
       retryAfter?: string
+      /** Virada, lote V6: de onde veio a recusa de reabrir (o cliente troca de transporte). */
+      creationSource?: 'canonical_subject' | 'legacy'
     }>,
   ) {
     super('Não foi possível concluir esta operação da criação.')
@@ -136,6 +138,7 @@ const errorBody = z.object({
         .max(128)
         .optional(),
       paletteHead: PintaPaletteHeadSchema.optional(),
+      creationSource: z.enum(['canonical_subject', 'legacy']).optional(),
     })
     .optional(),
   studioHead: StudioSealedHeadSchema.optional(),
