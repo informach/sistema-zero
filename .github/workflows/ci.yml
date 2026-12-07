@@ -1171,6 +1171,10 @@ jobs:
           done
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
+      - name: Virada, lote V6, a porta dos clientes na aula (Kids e Família)
+        run: |
+          node packages/community-kids/tests/virada-v6-aula-browser.mjs
+          node packages/familia/tests/virada-v6-aula-browser.mjs
       - name: Telas da gestão do app Escola (A2, G1 a G12)
         run: |
           for prova in convite passos unidade so-professores contrato equipe turmas importar alunos impressos tablets relatorios; do
