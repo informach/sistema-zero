@@ -122,6 +122,15 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
     'âncora imutável das criações (gatilho); o perfil fica cercado pela `deleted_at`',
   ),
   creation_source_cut_items: held('livro da virada das criações: só chaves e hashes'),
+  // Virada, lote V4: os livros da importação. As chaves do R2 levam o UUID do sujeito, mas
+  // nenhum conteúdo (nome, miniatura, documento): só endereços, hashes e tamanhos.
+  creation_history_precopies: held(
+    'livro da virada (chaves e hashes): a chave do R2 leva o UUID do sujeito, sem conteúdo',
+  ),
+  creation_history_import_rows: held(
+    'livro da virada (chaves e hashes): a chave da linha leva o id, sem conteúdo',
+  ),
+  creation_source_unfreezes: notChild('operador da equipe que voltou a fonte ao legado'),
   pensa_projects: deleted,
   pensa_project_members: deleted,
   pensa_project_roles: deleted,
