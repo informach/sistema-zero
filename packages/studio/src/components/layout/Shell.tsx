@@ -5,12 +5,14 @@ import { useShallow } from 'zustand/react/shallow'
 import { ErrorBoundary } from '#ui'
 import type { EditableStudioProject as Project } from '../../core/editableProject'
 import { useProjectStore } from '../../state/projectStore'
-import { useUIStore } from '../../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { StudioLayoutProvider, useStudioWidth } from '../../studio/layoutContext'
 import { LegacyAIEntryPoints } from '../../studio/legacy-ai'
+import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { StudioSheetProvider } from '../../studio/sheet-context'
 import { DrawingSyncWatcher } from '../assets/DrawingSyncWatcher'
+import { SpeechRecorderDialog } from '../assets/SpeechRecorderDialog'
 import { useAssetsPanelWiring } from '../assets/useAssetsPanel'
 import { ZappyPanelBoundary } from '../tutor/ZappyPanelBoundary'
 import { BottomPanel } from './BottomPanel'
@@ -64,6 +66,10 @@ export function Shell({
   // A fiação da janela dos materiais mora num lugar só (ver `useAssetsPanelWiring`).
   const assetsPanel = useAssetsPanelWiring()
   const config = useStudioConfig()
+  // O gravador das falas da Cena Viva (só com a autorização dos responsáveis).
+  const speechRecorder = useUIStore((s) => s.speechRecorder)
+  const recordedSpeech = useStudioRecordedSpeech()
+  const uiApi = useUIStoreApi()
   // A barra inferior (wide) só existe quando há ALGUMA aba inferior visível — as
   // features do host cruzadas com o contexto de modo e com as preferências de
   // mostrar/esconder do aluno. Some por completo quando o aluno esconde tudo.
@@ -102,6 +108,12 @@ export function Shell({
           {layout.width > 0 && (
             <>
               {config.faisca ? <FaiscaTabletNotice narrow={layout.isNarrow} /> : null}
+              {speechRecorder && recordedSpeech ? (
+                <SpeechRecorderDialog
+                  onClose={() => uiApi.setState({ speechRecorder: null })}
+                  onSaved={speechRecorder.onSaved}
+                />
+              ) : null}
               <Topbar
                 onExit={onExit}
                 onPromoteToPro={onPromoteToPro}

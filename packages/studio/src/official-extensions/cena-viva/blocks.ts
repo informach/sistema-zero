@@ -15,7 +15,7 @@ import {
   type CenaPart,
   cenaBlockType,
 } from './catalog'
-import { CENA_ICONS, recordingIcon } from './icons'
+import { CENA_ICONS, RECORD_NEW_ICON, recordingIcon } from './icons'
 
 /** As fontes do campo de ator (`field_actor_picker`) da Cena Viva. */
 export const CENA_ACTOR_SOURCE = 'cv-elenco'
@@ -50,14 +50,34 @@ registerActorPickerSource(CENA_SCENE_SOURCE, ({ assets }) => [
   ...readyOptions('scene'),
   ...assets.filter((asset) => asset.kind === 'image' && asset.scene).map(assetOption),
 ])
-registerActorPickerSource(CENA_RECORDING_SOURCE, ({ assets }) =>
-  assets.flatMap((asset) => {
+/** O valor da opção "gravar uma fala" (uma ação: nunca fica gravado no bloco). */
+export const CENA_RECORD_NEW_VALUE = 'fala-nova'
+
+interface RecordingWorkspace {
+  /** O editor abre o gravador e devolve o nome do som guardado (só com a autorização). */
+  __szRecordSpeech?: (onSaved: (name: string) => void) => void
+}
+
+registerActorPickerSource(CENA_RECORDING_SOURCE, ({ assets, workspace }) => {
+  const recordings: ActorPickerOption[] = assets.flatMap((asset) => {
     const match = asset.kind === 'audio' ? CENA_RECORDING_NAME.exec(asset.name) : null
     if (!match) return []
     const number = Number(match[1])
     return [{ value: asset.name, label: `gravação ${number}`, src: recordingIcon(number) }]
-  }),
-)
+  })
+  const record = (workspace as RecordingWorkspace | undefined)?.__szRecordSpeech
+  return record
+    ? [
+        ...recordings,
+        {
+          value: CENA_RECORD_NEW_VALUE,
+          label: 'gravar uma fala',
+          src: RECORD_NEW_ICON,
+          action: (choose) => record(choose),
+        },
+      ]
+    : recordings
+})
 
 /** O valor com que cada tipo de campo nasce na paleta. */
 const DEFAULT_VALUE: Readonly<Record<string, string>> = {

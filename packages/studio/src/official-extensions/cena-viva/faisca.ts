@@ -26,7 +26,10 @@ const drawerClass = (id: CenaDrawer) => `sz-cv-gaveta--${id}`
  * A paleta da faixa Faísca. Os chapéus nascem com o personagem escolhido na fileira do palco
  * (`escolhido`), como a prancha mostra: "o escolhido é o que aparece nos Quando".
  */
-export function faiscaToolbox(escolhido?: string): ToolboxConfiguration {
+export function faiscaToolbox(
+  escolhido?: string,
+  options: { recordedSpeech?: boolean } = {},
+): ToolboxConfiguration {
   const chosen = isCenaName(escolhido) ? escolhido : undefined
   const contents = cenaVivaToolboxCategory.contents.flatMap((item, index): ToolboxCategory[] => {
     if (item.kind !== 'category') return []
@@ -41,6 +44,8 @@ export function faiscaToolbox(escolhido?: string): ToolboxConfiguration {
         },
         contents: item.contents.flatMap((entry): ToolboxBlockEntry[] => {
           if (entry.kind !== 'block') return []
+          // Sem a autorização dos responsáveis não há gravador, e o "falar" não teria o que tocar.
+          if (entry.type === 'sz_cv_falar' && !options.recordedSpeech) return []
           const block: ToolboxBlockEntry = { kind: 'block', type: entry.type }
           return [
             chosen && cenaEntryOfBlock(entry.type)?.hat

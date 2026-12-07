@@ -14,6 +14,11 @@ export interface ActorPickerOption {
   label: string
   /** A miniatura, como endereço de imagem. */
   src: string
+  /**
+   * Uma AÇÃO em vez de um valor (ex.: "gravar uma fala"): escolhê-la chama a função e o campo
+   * guarda o valor que ela devolver depois (ou continua com o que tinha).
+   */
+  action?: (choose: (value: string) => void) => void
 }
 
 /** O que a fonte recebe: o workspace do bloco e os materiais do projeto aberto. */

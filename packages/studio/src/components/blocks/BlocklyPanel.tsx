@@ -87,12 +87,13 @@ import { decideSavedSource, type SavedSourceDecision } from '../../state/savedSo
 import { useSettingsStore } from '../../state/settingsStore'
 import { useSourcemapStore } from '../../state/sourcemapStore'
 import { useEditorHistory, usePendingEditorEdits } from '../../state/studioStores'
-import { useUIStore } from '../../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioGuided } from '../../studio/authoring'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioPortalContainer } from '../../studio/portal-container'
+import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
 import { Spinner } from '../layout/LoadingViews'
@@ -520,6 +521,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // (as opções do Blockly, como o raio de encaixe, só valem na injeção).
   const faiscaRef = useRef(studioConfig.faisca)
   const blockWordsRef = useRef(studioConfig.blockWords)
+  // As falas gravadas da Cena Viva: a escolha dos pais, ao vivo (sem ela, nem gravador nem "falar"
+  // na paleta da faixa Faísca).
+  const recordedSpeech = useStudioRecordedSpeech()
   // Atividade guiada (menu de autoria e montador por cartões), latchada por instância.
   const guided = useStudioGuided()
   const { isNarrow } = useStudioLayout()
@@ -560,8 +564,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const cenaInstalled = installedIdsKey.split('\n').includes('cena-viva')
   const chosenActor = useMemo(() => chosenActorOf(blocksState), [blocksState])
   const faiscaPalette = useMemo(
-    () => (faiscaRef.current && cenaInstalled ? faiscaToolbox(chosenActor) : null),
-    [cenaInstalled, chosenActor],
+    () =>
+      faiscaRef.current && cenaInstalled ? faiscaToolbox(chosenActor, { recordedSpeech }) : null,
+    [cenaInstalled, chosenActor, recordedSpeech],
   )
   const regularToolbox = useMemo(() => {
     const ids = installedIdsKey === '' ? [] : installedIdsKey.split('\n')
@@ -937,6 +942,22 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       if (frame) cancelAnimationFrame(frame)
     }
   }, [workspace])
+
+  // Cena Viva: as falas gravadas (a escolha dos pais, ao vivo). Com a autorização, o bloco "falar"
+  // oferece "gravar uma fala", que abre o gravador; sem ela, a opção nem existe.
+  const uiStoreApi = useUIStoreApi()
+  useEffect(() => {
+    if (!workspace) return
+    const target = workspace as unknown as {
+      __szRecordSpeech?: (onSaved: (name: string) => void) => void
+    }
+    target.__szRecordSpeech = recordedSpeech
+      ? (onSaved) => uiStoreApi.setState({ speechRecorder: { onSaved } })
+      : undefined
+    return () => {
+      target.__szRecordSpeech = undefined
+    }
+  }, [workspace, recordedSpeech, uiStoreApi])
 
   // Cena Viva: o palco pede o que é do projeto (a casa de um personagem, o escolhido, a cena do
   // começo). A prévia já conferiu o pedido; aqui ele vira dado do palco no workspace.

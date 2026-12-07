@@ -10,7 +10,8 @@ export const cenaVivaManifest: ExtensionManifest = {
   official: true,
   enabledByDefault: false,
   // mouse: tocar no personagem e arrumar o palco. audio: sons, notas e falas gravadas.
-  permissions: ['mouse', 'audio'],
+  // microphone: gravar as falas no editor, só com a autorização dos responsáveis.
+  permissions: ['mouse', 'audio', 'microphone'],
   docs: `## Cena Viva
 
 Blocos com figura para criar histórias e jogos sem precisar ler.

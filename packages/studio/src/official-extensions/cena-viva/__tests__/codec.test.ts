@@ -79,7 +79,9 @@ describe('vocabulário e gavetas', () => {
     )
     expect(toolboxTypes.flat().sort()).toEqual(CENA_BLOCKS.map(cenaBlockType).sort())
     for (const [index, drawer] of cenaVivaToolboxCategory.contents.entries())
-      expect(drawer.kind === 'category' && drawer.colour).toBe(CENA_DRAWERS[index]?.colour)
+      expect(drawer.kind === 'category' ? drawer.colour : undefined).toBe(
+        CENA_DRAWERS[index]?.colour,
+      )
     for (const block of cenaVivaBlocks) {
       const entry = CENA_BLOCKS.find((e) => cenaBlockType(e) === block.type)
       expect(block.colour).toBe(CENA_DRAWERS.find((d) => d.id === entry?.drawer)?.colour)

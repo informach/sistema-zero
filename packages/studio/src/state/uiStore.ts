@@ -96,6 +96,11 @@ interface UIStore {
    * materiais abre nas imagens e, ao montar, abre o diálogo do Pinta e limpa o pedido.
    */
   pintaImportPending: boolean
+  /**
+   * O gravador das falas da Cena Viva aberto pelo bloco "falar" (só com a autorização dos
+   * responsáveis): `onSaved` recebe o nome do som guardado. Escrito com `setState`.
+   */
+  speechRecorder: { onSaved: (name: string) => void } | null
   // O Console deriva do modo enquanto `null` (Blocos/Ponte oculto, Código
   // visível). A primeira ação manual grava um boolean que prevalece em qualquer
   // modo/projeto nesta instância. Terminal/IA continuam booleanos porque só
@@ -139,6 +144,7 @@ export function createUIStore(): StoreApi<UIStore> {
     investigating: false,
     cenaStageRequest: null,
     pintaImportPending: false,
+    speechRecorder: null,
     consoleVisibilityOverride: null,
     setConsoleVisibilityOverride: (consoleVisibilityOverride) => set({ consoleVisibilityOverride }),
     showTerminal: true,

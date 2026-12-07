@@ -150,3 +150,6 @@ export function recordingIcon(number: number): string {
     `${MIC}<text x="38" y="44" font-size="12" fill="#ffffff" stroke="none" font-family="sans-serif" font-weight="700">${number}</text>`,
   )
 }
+
+/** Microfone com o "+": gravar uma fala nova (só aparece com a autorização dos responsáveis). */
+export const RECORD_NEW_ICON = stroke(`${MIC}<path d="M38 34v10M33 39h10" stroke-width="3"/>`)

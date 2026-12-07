@@ -116,9 +116,25 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
     })
   }
 
-  /** Aceita qualquer nome de ator bem formado, mesmo fora do elenco de agora. */
+  /**
+   * Aceita qualquer nome de ator bem formado, mesmo fora do elenco de agora. Uma opção que é ação
+   * ("gravar uma fala") não vira valor: a ação roda e o campo guarda o que ela escolher depois.
+   */
   protected override doClassValidation_(newValue?: string): string | null {
-    return isActorPickerValue(newValue) ? newValue : null
+    if (!isActorPickerValue(newValue)) return null
+    const action = this.thumbSize !== undefined ? this.actionFor(newValue) : undefined
+    if (action) {
+      action((chosen) => {
+        if (isActorPickerValue(chosen) && !this.getSourceBlock()?.isDisposed())
+          this.setValue(chosen)
+      })
+      return null
+    }
+    return newValue
+  }
+
+  private actionFor(value: string): ActorPickerOption['action'] {
+    return this.sourceOptions().find((option) => option.value === value && option.action)?.action
   }
 }
 

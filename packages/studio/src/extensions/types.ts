@@ -3,7 +3,18 @@ import type { SZIRV2 } from '#ir'
 import type { BlockDefinition } from '../blockly/blocks/types'
 import type { ExtensionToolboxCategory } from './toolboxTypes'
 
-export type ExtensionPermission = 'canvas' | 'keyboard' | 'mouse' | 'audio' | 'storage' | 'network'
+/**
+ * `microphone`: a extensão grava a voz da criança NO EDITOR (as falas gravadas da Cena Viva), só
+ * quando o host libera; o documento da prévia nunca recebe o microfone.
+ */
+export type ExtensionPermission =
+  | 'canvas'
+  | 'keyboard'
+  | 'mouse'
+  | 'audio'
+  | 'storage'
+  | 'network'
+  | 'microphone'
 
 export interface ProjectRunScheduler {
   onFrame(callback: (deltaSeconds: number) => void): () => void

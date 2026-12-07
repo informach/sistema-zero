@@ -116,3 +116,54 @@ describe('palavras ao lado das figuras (faixa Explorador)', () => {
     workspace.dispose()
   })
 })
+
+describe('falas gravadas (C5)', () => {
+  const som = (recordedSpeech: boolean) => {
+    const drawer = faiscaToolbox(undefined, { recordedSpeech }).contents[3]
+    if (drawer?.kind !== 'category') throw new Error('gaveta Som esperada')
+    return drawer.contents.map((entry) => ('type' in entry ? entry.type : ''))
+  }
+
+  test('sem a autorização dos responsáveis, o "falar" nem aparece na paleta', () => {
+    expect(som(false)).toEqual(['sz_cv_som', 'sz_cv_nota'])
+    expect(som(true)).toEqual(['sz_cv_falar', 'sz_cv_som', 'sz_cv_nota'])
+  })
+
+  test('com a autorização, o menu oferece "gravar uma fala", que escolhe o som guardado', () => {
+    type Ws = Blockly.Workspace & {
+      __szAssets?: () => unknown[]
+      __szRecordSpeech?: (onSaved: (name: string) => void) => void
+    }
+    const workspace = new Blockly.Workspace() as Ws
+    const recorded = [
+      {
+        name: 'fala-1',
+        kind: 'audio',
+        dataUrl: 'data:audio/webm;base64,AA',
+        id: 'a',
+        source: 'upload',
+      },
+    ]
+    workspace.__szAssets = () => recorded
+    const block = workspace.newBlock('sz_cv_falar')
+    const field = block.getField('GRAV') as Blockly.FieldDropdown
+    const values = () => field.getOptions(false).map(([, value]) => value)
+    // Sem o gravador ligado (a escolha dos pais), só as falas que já existem.
+    expect(values()).toEqual(['fala-1'])
+    let opened = 0
+    let saveAs: ((name: string) => void) | undefined
+    workspace.__szRecordSpeech = (onSaved) => {
+      opened += 1
+      saveAs = onSaved
+    }
+    expect(values()).toEqual(['fala-1', 'fala-nova'])
+    block.setFieldValue('fala-nova', 'GRAV')
+    // A opção é uma ação: abre o gravador e o bloco continua com o que tinha.
+    expect(opened).toBe(1)
+    expect(block.getFieldValue('GRAV')).toBe('fala-1')
+    recorded.push({ ...recorded[0]!, id: 'b', name: 'fala-2' })
+    saveAs?.('fala-2')
+    expect(block.getFieldValue('GRAV')).toBe('fala-2')
+    workspace.dispose()
+  })
+})
