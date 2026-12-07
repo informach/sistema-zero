@@ -43,6 +43,9 @@ export interface NativeOwnGamificationStore {
   ): Promise<GamificationDeltaView | null>
 }
 
+/** A folga entre o fim da leitura da faixa e o fim da janela da sessão. */
+const BAND_WINDOW_MARGIN_MS = 300
+
 /** Sessão atual autoriza o próprio sujeito; A, B e C conservam funções distintas. */
 export class NativeOwnGamificationService {
   constructor(
@@ -69,10 +72,15 @@ export class NativeOwnGamificationService {
   }
   async me(actor: LearningDeliveryActor, presentation?: CourseAudience, withRanking = false) {
     const context = await this.current(actor, presentation)
+    // A faixa não pode passar da janela da sessão: com as fontes lentas, vale o retrato guardado.
+    // AbortController + clearTimeout (o `AbortSignal.timeout` de fábrica pendura o `bun test`).
+    const remaining = Math.floor(Date.parse(context.validUntil) - context.assertCurrent())
+    const deadline = new AbortController()
+    const timer = setTimeout(() => deadline.abort(), Math.max(1, remaining - BAND_WINDOW_MARGIN_MS))
     const [stored, ageBand] = await Promise.all([
       this.deps.store.me(context, presentation),
-      this.deps.bands.ofLearner(context.identity),
-    ])
+      this.deps.bands.ofLearner(context.identity, deadline.signal),
+    ]).finally(() => clearTimeout(timer))
     context.assertCurrent()
     const view: GamificationMeView = { ...stored, ageBand }
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.

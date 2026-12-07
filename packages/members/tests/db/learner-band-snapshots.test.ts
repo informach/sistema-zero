@@ -36,49 +36,75 @@ describe.skipIf(!accessRightsDatabaseUrl)('o retrato da faixa no Postgres', () =
     activeClass: null,
     celebratedBand: 'explorador',
     computedOn: '2026-06-09',
+    computedAt: '2026-06-09T15:00:00.000Z',
     ...extra,
   })
+  const canonico = async (profileId: string, deletedAt: string | null = null) =>
+    connection.db.execute(sql`insert into members.canonical_learner_profiles
+      (profile_id, creator_account_snapshot_id, created_at, deleted_at)
+      values (${profileId}::uuid, ${randomUUID()}::uuid, '2026-01-01T00:00:00Z', ${deletedAt}::timestamptz)`)
 
-  test('grava, troca e nunca troca a faixa celebrada; a varredura pega os de antes de hoje', async () => {
+  test('grava, a leitura velha perde, a celebrada fica e a varredura pega os de antes de hoje', async () => {
     const ana = randomUUID()
     const bia = randomUUID()
-    await repository.save([
-      retrato(ana),
-      retrato(bia, {
-        band: 'faisca',
-        source: 'class',
-        activeClass: {
-          institutionId: randomUUID(),
-          classId: randomUUID(),
-          ageBand: 'faisca',
-          endsOn: '2026-12-15',
-        },
-        celebratedBand: 'faisca',
-        computedOn: '2026-06-10',
-      }),
-    ])
-    expect(await repository.staleProfileIds('2026-06-10', 10)).toEqual([ana])
-    await repository.save([
-      retrato(ana, {
-        band: 'construtor',
-        source: 'class-floor',
-        classFloorBand: 'construtor',
-        celebratedBand: 'construtor',
-        computedOn: '2026-06-10',
-      }),
-    ])
-    const [lida] = await repository.find([ana])
-    expect(lida).toEqual(
-      retrato(ana, {
-        band: 'construtor',
-        source: 'class-floor',
-        classFloorBand: 'construtor',
-        celebratedBand: 'explorador',
-        computedOn: '2026-06-10',
-      }),
+    await repository.save(
+      [
+        retrato(ana),
+        retrato(bia, {
+          band: 'faisca',
+          source: 'class',
+          activeClass: {
+            institutionId: randomUUID(),
+            classId: randomUUID(),
+            ageBand: 'faisca',
+            endsOn: '2026-12-15',
+          },
+          celebratedBand: 'faisca',
+          computedOn: '2026-06-10',
+          computedAt: '2026-06-10T15:00:00.000Z',
+        }),
+      ],
+      { insert: true },
     )
+    expect(await repository.staleProfileIds('2026-06-10', 10)).toEqual([ana])
+    const nova = retrato(ana, {
+      band: 'construtor',
+      source: 'class-floor',
+      classFloorBand: 'construtor',
+      celebratedBand: 'construtor',
+      computedOn: '2026-06-10',
+      computedAt: '2026-06-10T15:00:00.000Z',
+    })
+    await repository.save([nova], { insert: false })
+    // Uma leitura feita antes (gravada depois) não desfaz a mais nova.
+    await repository.save([retrato(ana, { computedAt: '2026-06-10T14:00:00.000Z' })], {
+      insert: true,
+    })
+    expect(await repository.find([ana])).toEqual([{ ...nova, celebratedBand: 'explorador' }])
     expect((await repository.find([bia]))[0]?.activeClass?.endsOn).toBe('2026-12-15')
     expect(await repository.staleProfileIds('2026-06-10', 10)).toEqual([])
+  })
+
+  test('só atualização não cria; perfil apagado ou cercado não ganha retrato; a carga inicial', async () => {
+    const viva = randomUUID()
+    const apagada = randomUUID()
+    const cercada = randomUUID()
+    await repository.save([retrato(viva)], { insert: false })
+    expect(await repository.find([viva])).toEqual([])
+    await canonico(viva)
+    await canonico(apagada, '2026-05-01T00:00:00Z')
+    await canonico(cercada)
+    await connection.db.execute(sql`insert into members.learner_profile_erasure_fences
+      (profile_id, operation_id, fenced_at) values (${cercada}::uuid, ${randomUUID()}::uuid, now())`)
+    const faltam = await repository.missingProfileIds(100)
+    expect(faltam).toContain(viva)
+    expect(faltam).not.toContain(apagada)
+    expect(faltam).not.toContain(cercada)
+    await repository.save([retrato(viva), retrato(apagada), retrato(cercada)], { insert: true })
+    expect((await repository.find([viva, apagada, cercada])).map((row) => row.profileId)).toEqual([
+      viva,
+    ])
+    expect(await repository.missingProfileIds(100)).not.toContain(viva)
   })
 
   test('as travas do banco recusam o retrato incoerente', async () => {

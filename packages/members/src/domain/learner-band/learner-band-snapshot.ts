@@ -29,6 +29,8 @@ export interface LearnerBandSnapshot {
   readonly celebratedBand: AgeBand | null
   /** O dia (São Paulo) em que as fontes responderam. */
   readonly computedOn: string
+  /** O instante em que as fontes responderam (ordena gravações concorrentes; frescor do retrato). */
+  readonly computedAt: string
 }
 
 /** O que as duas fontes responderam para o perfil. */
@@ -39,24 +41,21 @@ export interface LearnerBandFacts {
 }
 
 /**
- * O retrato novo a partir do anterior e dos fatos de hoje.
- * - Piso: a última turma terminada que a escola informa; sem informação, a turma que estava vigente
- *   no retrato anterior e deixou de estar (a escola pode não ligar o perfil à matrícula encerrada);
- *   senão, o piso guardado.
+ * O retrato novo a partir do anterior e dos fatos de agora.
+ * - Piso: a última turma terminada que a escola informa; sem informação (a escola esqueceu a
+ *   matrícula encerrada depois de 90 dias), o piso guardado. Só a escola diz o que terminou de
+ *   verdade: a turma que some do retrato sem ter terminado (matrícula desfeita antes das aulas) não
+ *   vira piso.
  * - Faixa: `effectiveAgeBand` com esse piso (turma vigente > maior entre piso e idade > nada).
  */
 export function nextLearnerBandSnapshot(
   profileId: string,
   previous: LearnerBandSnapshot | null,
   facts: LearnerBandFacts,
+  at: Date,
   today: string,
 ): LearnerBandSnapshot {
-  const previousClassEnded =
-    previous?.activeClass && previous.activeClass.classId !== facts.activeClass?.classId
-      ? previous.activeClass.ageBand
-      : null
-  const classFloorBand =
-    facts.lastEndedClassBand ?? previousClassEnded ?? previous?.classFloorBand ?? null
+  const classFloorBand = facts.lastEndedClassBand ?? previous?.classFloorBand ?? null
   const effective = effectiveAgeBand({
     ageBand: facts.ageBand,
     activeClassBand: facts.activeClass?.ageBand ?? null,
@@ -70,6 +69,7 @@ export function nextLearnerBandSnapshot(
     activeClass: facts.activeClass,
     celebratedBand: previous?.celebratedBand ?? effective.band,
     computedOn: today,
+    computedAt: at.toISOString(),
   }
 }
 

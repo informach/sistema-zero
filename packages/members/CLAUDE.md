@@ -6,23 +6,34 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`.
 - **Fontes:** a faixa pela idade no Auth, S2S direto (`profile-age-bands-http.gateway.ts`,
   `AUTH_BASE_URL` + `AUTH_INTERNAL_TOKEN`, consumidor `members`), e a turma vigente e o piso no
   serviço das escolas, pela borda (`profile-class-bands-http.gateway.ts`, HMAC `members`). Lotes de
-  até 100, um item por perfil na ordem pedida; qualquer dúvida = `null`. Sem a borda configurada
-  (dev), `createNoSchoolClassBandSource`: não há escola, a faixa segue a idade.
+  até 100, um item por perfil na ordem pedida; qualquer dúvida = `null`. ⚠️ Sem a borda ou sem o
+  Auth configurados, a fonte é INDISPONÍVEL (`UNAVAILABLE_CLASS_BAND_SOURCE`), nunca "sem escola":
+  inventar que ninguém tem turma faria a faixa da escola sumir e voltar, descendo.
 - **`LearnerBandService`** (`application/learner-band/`): adulto = Realizador sem consulta; criança =
+  o retrato fresco (menos de 15 min, no mesmo dia) sem perguntar às fontes; senão
   `nextLearnerBandSnapshot` (regra pura em `domain/learner-band/`) gravado em
-  `members.learner_band_snapshots`. ⚠️ Se QUALQUER fonte falha, vale o retrato guardado (`stale:
-  true`) e nada é gravado: uma fonte sozinha daria a faixa errada. Sem retrato, nenhuma faixa (só os
-  itens livres).
-- **Piso que nunca se perde:** `class_floor_band` = a última turma terminada que a escola informa;
-  sem informação (a escola apaga a matrícula encerrada em 90 dias e só liga o perfil às abertas), a
-  turma que estava vigente no retrato anterior e deixou de estar; senão, o guardado.
+  `members.learner_band_snapshots`. ⚠️ Se QUALQUER fonte falha ou o prazo de quem chama acaba
+  (`signal`), vale o retrato guardado (`stale: true`) e nada é gravado. Nada ali lança: banco fora
+  ao ler = sem retrato; ao gravar = a faixa lida vale e o próximo pedido grava. Sem retrato, nenhuma
+  faixa (só os itens livres).
+- **Piso que nunca se perde:** `class_floor_band` = a última turma terminada que a ESCOLA informa;
+  sem informação (a escola esquece a matrícula encerrada em 90 dias), o guardado. A turma que some do
+  retrato sem a escola dizer que terminou (matrícula desfeita antes das aulas) não vira piso.
+- **Gravação:** `updated_at` é o instante em que as fontes responderam; a leitura mais velha nunca
+  desfaz a mais nova. O pedido cria o retrato (`insert ... where not exists` a cerca
+  `learner_profile_erasure_fences` e o perfil canônico apagado); a varredura só atualiza o que existe
+  (o retrato apagado com a criança não volta). A purga antiga da conta (`user-data-purge`) também
+  apaga a tabela.
 - **Faixa celebrada** (`celebrated_band`, para o presente de faixa nova do G2): no primeiro retrato
   vale a faixa de agora; o `save` só preenche quando está nula (`coalesce`), nunca troca.
 - **`/gamification/me`** ganhou `ageBand: LearnerAgeBandView` (core `age-bands`: `band`, `source`,
-  `classEndsOn`, `stale`), lido junto com o resto antes do `assertCurrent`.
-- **Varredura:** `learner-band.composition.ts`, lock de sessão `30792292938117763`, a cada
-  `LEARNER_BAND_SWEEP_INTERVAL_MS` (30 min) relê até `LEARNER_BAND_SWEEP_LIMIT` (1000) retratos de
-  antes de hoje (São Paulo).
+  `classEndsOn`, `stale`), lido junto com o resto, com prazo = o que sobra da janela da sessão menos
+  300 ms (AbortController + clearTimeout: `AbortSignal.timeout` pendura o `bun test`).
+- **Varredura:** `learner-band.composition.ts`, lock de sessão `30792292938117763`, 1 min depois do
+  boot e a cada `LEARNER_BAND_SWEEP_INTERVAL_MS` (30 min): relê (só atualização) até
+  `LEARNER_BAND_SWEEP_LIMIT` (1000) retratos de antes de hoje (São Paulo) e cria os das crianças
+  canônicas vivas que ainda não têm (a carga inicial, para o piso e o ranking valerem a quem não
+  abriu o app).
 - **Apagamento:** `learner_band_snapshots` é `deleted` em `learner-removal-coverage.ts`, com passo
   `byProfile` no par de remoção.
 - Testes: `tests/unit/learner-band.test.ts`, `tests/unit/profile-band-gateways.test.ts` e

@@ -32,8 +32,8 @@ fast-forward, sem push.
 |---|---|---|
 | T1 | Core: `age-bands`, `creator-tools`, `socioemotional`, `bncc` (catálogo gerado de `docs/referencias/bncc-habilidades.json`) | feito |
 | T2 | Auth: leitura S2S da faixa pela data de nascimento | feito |
-| T3 | Institutions: faixa e ranking na turma, leitura S2S da faixa da turma, uma matrícula ativa | |
-| T4 | Members: faixa efetiva e retrato da faixa | |
+| T3 | Institutions: faixa e ranking na turma, leitura S2S da faixa da turma, uma matrícula ativa | feito |
+| T4 | Members: faixa efetiva e retrato da faixa | feito |
 | T5 | Members: áreas, configurações das faixas e marcações de cursos e atividades | |
 | T6 | Members: trilhas (itens, desafio, visibilidade, trilha livre da Jornada) | |
 | T7 | Members: fim da Jornada no acesso e na premiação | |
@@ -109,4 +109,10 @@ fast-forward, sem push.
   em 90 dias). Sem o dia da próxima mudança (o Auth não o entrega mais), a varredura relê os retratos
   de antes de hoje a cada 30 minutos.
 - `/gamification/me` devolve `ageBand`. As leituras das trilhas usam o mesmo serviço no T6.
+- Revisão: o `/gamification/me` não cai mais com as fontes lentas (prazo da janela da sessão; vale o
+  retrato) nem com o banco fora; sem a borda configurada, a fonte da escola é indisponível (não "sem
+  escola"); o piso vem só do que a escola diz que terminou; a leitura mais velha não desfaz a mais
+  nova; o retrato não volta depois do apagamento (cerca no insert, varredura só atualiza, purga antiga
+  apaga a tabela); a varredura cria os retratos que faltam e roda 1 min depois do boot; o retrato
+  fresco (15 min) não pergunta às fontes de novo.
 

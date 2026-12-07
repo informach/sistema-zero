@@ -12,9 +12,22 @@ import type { ProfileClassBandsResponse } from '@sistemazero/core/institutions'
  * status ou resposta torta): quem chama mantém o último retrato guardado e nunca inventa faixa.
  */
 export interface ProfileAgeBandSource {
-  read(profileIds: readonly string[]): Promise<ProfileAgeBandsResponse | null>
+  /** `signal`: quem chama encurta o prazo (o `/gamification/me` tem a janela da sessão). */
+  read(profileIds: readonly string[], signal?: AbortSignal): Promise<ProfileAgeBandsResponse | null>
 }
 
 export interface ProfileClassBandSource {
-  read(profileIds: readonly string[]): Promise<ProfileClassBandsResponse | null>
+  read(
+    profileIds: readonly string[],
+    signal?: AbortSignal,
+  ): Promise<ProfileClassBandsResponse | null>
+}
+
+/**
+ * O ambiente sem a borda configurada: não há como saber a turma. É uma fonte INDISPONÍVEL (vale o
+ * retrato guardado), nunca "sem escola": inventar que ninguém tem turma faria a faixa da escola
+ * sumir em silêncio e voltar depois, descendo.
+ */
+export const UNAVAILABLE_CLASS_BAND_SOURCE: ProfileClassBandSource = {
+  read: async () => null,
 }

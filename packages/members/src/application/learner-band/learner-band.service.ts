@@ -20,6 +20,8 @@ import type {
 
 /** O lote das duas fontes (o teto dos dois contratos). */
 const BATCH = PROFILE_AGE_BANDS_MAX
+/** Retrato relido há menos que isto, no mesmo dia, vale sem perguntar às fontes. */
+export const LEARNER_BAND_FRESH_MS = 15 * 60_000
 
 function chunks<T>(items: readonly T[], size: number): T[][] {
   const out: T[][] = []
@@ -28,15 +30,22 @@ function chunks<T>(items: readonly T[], size: number): T[][] {
   return out
 }
 
+/** Como gravar: o pedido e a carga inicial criam o retrato; a varredura só relê o que existe. */
+type WriteMode = 'upsert' | 'update-only'
+
 /**
  * Trilhas por faixa (T4): a faixa efetiva de quem aprende.
  * - Adulto: Realizador, sem consulta.
- * - Criança: o Auth (a faixa pela idade) e o serviço das escolas (a turma vigente e o piso), em lotes
- *   de até 100, compostos pela regra do core e guardados como retrato. Se qualquer fonte falha, vale o
- *   retrato guardado (`stale`), e nada é gravado: uma fonte sozinha daria a faixa errada (a da idade
- *   no lugar da turma, por exemplo). Sem retrato, nenhuma faixa (a criança vê só os itens livres).
+ * - Criança: o retrato guardado vale enquanto é fresco (`LEARNER_BAND_FRESH_MS`, no mesmo dia).
+ *   Senão, o Auth (a faixa pela idade) e o serviço das escolas (a turma vigente e o piso), em lotes
+ *   de até 100, compostos pela regra do core e gravados.
+ * - Se qualquer fonte falha ou o prazo de quem chama acaba, vale o retrato guardado (`stale`) e nada
+ *   é gravado: uma fonte sozinha daria a faixa errada. Sem retrato, nenhuma faixa (só os itens
+ *   livres). Nada aqui lança: a faixa nunca derruba quem a pede.
  */
 export class LearnerBandService {
+  private readonly clock: () => Date
+
   constructor(
     private readonly deps: {
       snapshots: LearnerBandSnapshotRepository
@@ -44,75 +53,121 @@ export class LearnerBandService {
       classes: ProfileClassBandSource
       logger: Pick<Logger, 'warn'>
       clock?: () => Date
+      freshMs?: number
     },
-  ) {}
-
-  private today(): string {
-    return saoPauloDayKey((this.deps.clock ?? (() => new Date()))())
+  ) {
+    this.clock = deps.clock ?? (() => new Date())
   }
 
-  /** A faixa de cada perfil pedido (lido agora, ou o retrato guardado quando as fontes falham). */
-  async ofProfiles(profileIds: readonly string[]): Promise<Map<string, LearnerAgeBandView>> {
+  /** A faixa de cada perfil pedido. `signal` encurta o prazo das fontes. */
+  async ofProfiles(
+    profileIds: readonly string[],
+    options: { signal?: AbortSignal; mode?: WriteMode } = {},
+  ): Promise<Map<string, LearnerAgeBandView>> {
     const ids = [...new Set(profileIds.map((id) => id.toLowerCase()))]
     const views = new Map<string, LearnerAgeBandView>()
-    for (const batch of chunks(ids, BATCH)) {
-      const [ages, classes, stored] = await Promise.all([
-        this.deps.ages.read(batch),
-        this.deps.classes.read(batch),
-        this.deps.snapshots.find(batch),
-      ])
-      const previous = new Map(stored.map((snapshot) => [snapshot.profileId, snapshot]))
-      if (!ages || !classes) {
-        this.deps.logger.warn('members.learner_band.sources_unavailable', {
-          profiles: batch.length,
-          auth: Boolean(ages),
-          institutions: Boolean(classes),
-        })
-        for (const id of batch) {
-          const snapshot = previous.get(id)
-          views.set(id, snapshot ? learnerBandView(snapshot, true) : UNKNOWN_LEARNER_AGE_BAND)
-        }
-        continue
-      }
-      const today = this.today()
-      const ageBy = new Map(ages.bands.map((fact) => [fact.profileId, fact.band]))
-      const classBy = new Map(classes.bands.map((fact) => [fact.profileId, fact]))
-      const next: LearnerBandSnapshot[] = batch.map((id) =>
-        nextLearnerBandSnapshot(
-          id,
-          previous.get(id) ?? null,
-          {
-            ageBand: ageBy.get(id) ?? null,
-            activeClass: classBy.get(id)?.activeClass ?? null,
-            lastEndedClassBand: classBy.get(id)?.lastEndedClassBand ?? null,
-          },
-          today,
-        ),
-      )
-      await this.deps.snapshots.save(next)
-      for (const snapshot of next) views.set(snapshot.profileId, learnerBandView(snapshot, false))
+    for (const batch of chunks(ids, BATCH))
+      for (const [id, view] of await this.batch(batch, options)) views.set(id, view)
+    return views
+  }
+
+  private async batch(
+    ids: readonly string[],
+    options: { signal?: AbortSignal; mode?: WriteMode },
+  ): Promise<Map<string, LearnerAgeBandView>> {
+    const views = new Map<string, LearnerAgeBandView>()
+    let stored: LearnerBandSnapshot[] = []
+    try {
+      stored = await this.deps.snapshots.find(ids)
+    } catch (error) {
+      this.deps.logger.warn('members.learner_band.read_failed', { error: errorName(error) })
     }
+    const previous = new Map(stored.map((snapshot) => [snapshot.profileId, snapshot]))
+    const now = this.clock()
+    const today = saoPauloDayKey(now)
+    const freshMs = this.deps.freshMs ?? LEARNER_BAND_FRESH_MS
+    const pending: string[] = []
+    for (const id of ids) {
+      const snapshot = previous.get(id)
+      if (
+        options.mode !== 'update-only' &&
+        snapshot &&
+        snapshot.computedOn === today &&
+        now.getTime() - Date.parse(snapshot.computedAt) < freshMs
+      )
+        views.set(id, learnerBandView(snapshot, false))
+      else pending.push(id)
+    }
+    if (pending.length === 0) return views
+    const [ages, classes] = await Promise.all([
+      this.deps.ages.read(pending, options.signal).catch(() => null),
+      this.deps.classes.read(pending, options.signal).catch(() => null),
+    ])
+    if (!ages || !classes || options.signal?.aborted) {
+      this.deps.logger.warn('members.learner_band.sources_unavailable', {
+        profiles: pending.length,
+        auth: Boolean(ages),
+        institutions: Boolean(classes),
+      })
+      for (const id of pending) {
+        const snapshot = previous.get(id)
+        views.set(id, snapshot ? learnerBandView(snapshot, true) : UNKNOWN_LEARNER_AGE_BAND)
+      }
+      return views
+    }
+    const at = this.clock()
+    const ageBy = new Map(ages.bands.map((fact) => [fact.profileId, fact.band]))
+    const classBy = new Map(classes.bands.map((fact) => [fact.profileId, fact]))
+    const next = pending.map((id) =>
+      nextLearnerBandSnapshot(
+        id,
+        previous.get(id) ?? null,
+        {
+          ageBand: ageBy.get(id) ?? null,
+          activeClass: classBy.get(id)?.activeClass ?? null,
+          lastEndedClassBand: classBy.get(id)?.lastEndedClassBand ?? null,
+        },
+        at,
+        saoPauloDayKey(at),
+      ),
+    )
+    try {
+      await this.deps.snapshots.save(next, { insert: options.mode !== 'update-only' })
+    } catch (error) {
+      // A faixa lida agora continua certa; o próximo pedido tenta gravar de novo.
+      this.deps.logger.warn('members.learner_band.save_failed', { error: errorName(error) })
+    }
+    for (const snapshot of next) views.set(snapshot.profileId, learnerBandView(snapshot, false))
     return views
   }
 
   /** A faixa de quem está na sessão (a identidade do armazenamento da aprendizagem). */
-  async ofLearner(identity: LearningStorageIdentity): Promise<LearnerAgeBandView> {
+  async ofLearner(
+    identity: LearningStorageIdentity,
+    signal?: AbortSignal,
+  ): Promise<LearnerAgeBandView> {
     if (identity.kind === 'adult_account') return ADULT_LEARNER_AGE_BAND
-    return (
-      (await this.ofProfiles([identity.profileId])).get(identity.profileId) ??
-      UNKNOWN_LEARNER_AGE_BAND
-    )
+    const views = await this.ofProfiles([identity.profileId], { signal })
+    return views.get(identity.profileId.toLowerCase()) ?? UNKNOWN_LEARNER_AGE_BAND
   }
 
   /**
-   * A varredura do dia: relê os retratos de antes de hoje (até `limit`), para o ranking, a liga e o
-   * presente de faixa nova verem a faixa certa mesmo de quem não abriu o app. Devolve quantos foram
-   * relidos com as fontes de pé.
+   * A varredura: relê os retratos de antes de hoje (só os que existem; o apagamento da criança não é
+   * desfeito) e cria os das crianças que ainda não têm, para o ranking, a liga, o piso e o presente
+   * de faixa nova valerem também para quem não abriu o app. Devolve quantos foram lidos com as
+   * fontes de pé.
    */
-  async refreshStale(limit: number): Promise<number> {
-    const ids = await this.deps.snapshots.staleProfileIds(this.today(), limit)
-    if (ids.length === 0) return 0
-    const views = await this.ofProfiles(ids)
-    return [...views.values()].filter((view) => !view.stale).length
+  async sweep(limit: number): Promise<number> {
+    const today = saoPauloDayKey(this.clock())
+    const stale = await this.deps.snapshots.staleProfileIds(today, limit)
+    const missing =
+      stale.length < limit ? await this.deps.snapshots.missingProfileIds(limit - stale.length) : []
+    const refreshed = await this.ofProfiles(stale, { mode: 'update-only' })
+    const created = await this.ofProfiles(missing, { mode: 'upsert' })
+    return [...refreshed.values(), ...created.values()].filter((view) => !view.stale).length
   }
+}
+
+function errorName(error: unknown): string {
+  return error instanceof Error ? error.name : 'unknown'
 }

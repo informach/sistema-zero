@@ -26,7 +26,7 @@ export function createProfileClassBandsHttpGateway(options: {
   const doFetch = options.fetchImpl ?? fetch
   const baseUrl = options.gatewayUrl.replace(/\/+$/, '')
   return {
-    async read(profileIds) {
+    async read(profileIds, signal) {
       if (profileIds.length === 0 || profileIds.length > PROFILE_CLASS_BANDS_MAX) return null
       const request = ProfileClassBandsRequestSchema.safeParse({ profileIds: [...profileIds] })
       if (!request.success) return null
@@ -51,7 +51,7 @@ export function createProfileClassBandsHttpGateway(options: {
             'x-signature': `t=${ts},v1=${signature}`,
           },
           body,
-          signal: controller.signal,
+          signal: signal ? AbortSignal.any([controller.signal, signal]) : controller.signal,
         })
         if (response.status !== 200) return null
         const parsed = ProfileClassBandsResponseSchema.safeParse(await response.json())

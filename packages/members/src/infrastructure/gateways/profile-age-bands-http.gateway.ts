@@ -25,7 +25,7 @@ export function createProfileAgeBandsHttpGateway(options: {
 }): ProfileAgeBandSource {
   const doFetch = options.fetchImpl ?? fetch
   return {
-    async read(profileIds) {
+    async read(profileIds, signal) {
       if (!options.baseUrl?.trim() || !options.internalToken?.trim()) return null
       if (profileIds.length === 0 || profileIds.length > PROFILE_AGE_BANDS_MAX) return null
       const request = ProfileAgeBandsRequestSchema.safeParse({ profileIds: [...profileIds] })
@@ -46,7 +46,7 @@ export function createProfileAgeBandsHttpGateway(options: {
             'x-consumer-id': 'members',
           },
           body: JSON.stringify({ profileIds: ids }),
-          signal: controller.signal,
+          signal: signal ? AbortSignal.any([controller.signal, signal]) : controller.signal,
         })
         if (response.status !== 200) return null
         const parsed = ProfileAgeBandsResponseSchema.safeParse(await response.json())
