@@ -31,6 +31,11 @@ export const CLOUD_STATUS_COPY = {
     text: 'Sem internet agora. Vou guardar na sua conta quando voltar.',
   },
   error: { label: 'Não consegui guardar', text: 'Não consegui guardar na sua conta.' },
+  // Virada, lote V6: a pausa da virada. Curto e calmo: o trabalho está neste aparelho.
+  migrating: {
+    label: 'Guardado neste aparelho',
+    text: 'Estamos organizando as criações. Seu trabalho está guardado neste aparelho e vai para a conta daqui a pouco.',
+  },
 } as const
 
 /**
@@ -46,6 +51,10 @@ export function cloudStatusView(
   syncing = false,
 ): CloudStatusView | null {
   if (!state) return null
+  // Virada, lote V6: na pausa da virada, a fila espera sozinha; nada de erro nem de "guardando".
+  if (state.migrating && state.status !== 'error' && state.status !== 'unsupported') {
+    return { tone: 'muted', icon: 'cloud', ...CLOUD_STATUS_COPY.migrating, announce: false }
+  }
   if (state.status === 'saving') {
     return { tone: 'muted', icon: 'upload', ...CLOUD_STATUS_COPY.saving, announce: false }
   }

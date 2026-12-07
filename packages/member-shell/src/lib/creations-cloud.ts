@@ -89,6 +89,11 @@ export interface CloudSyncState {
   /** Recado na linguagem da criança (nunca a mensagem crua do servidor). */
   lastError: string | null
   deviceOnly?: true
+  /**
+   * Virada, lote V6: a fonte das criações está em pausa para a virada. O trabalho fica neste
+   * aparelho e a fila tenta de novo sozinha; o selo diz isso com calma (`CLOUD_MESSAGES.migrating`).
+   */
+  migrating?: true
 }
 
 /**
@@ -304,7 +309,12 @@ interface CloudError extends Error {
    * `details` estruturado do members/BFF: partes (quais hashes faltam) e, no 409 de base
    * vencida, a revisão corrente do item.
    */
-  details?: { hashes?: string[]; currentRevision?: number }
+  details?: {
+    hashes?: string[]
+    currentRevision?: number
+    /** Virada, lote V6: de onde veio a recusa de reabrir (`CREATION_REOPEN_REQUIRED`). */
+    creationSource?: 'canonical_subject' | 'legacy'
+  }
 }
 
 /** PUTs de partes em paralelo (briga com banda e com o teto de conexões do navegador). */
@@ -393,6 +403,10 @@ export const CLOUD_MESSAGES = {
   invalidStudio:
     'Não consegui conferir todos os arquivos do jogo. Ele continua guardado neste aparelho. Abra o Estúdio de novo para conferir.',
   unsupported: 'Este navegador não consegue guardar na conta.',
+  // Virada, lote V6: a pausa da virada (503 `CREATION_SOURCE_MIGRATING`). Curto e calmo: o trabalho
+  // está guardado neste aparelho e vai para a conta sozinho.
+  migrating:
+    'Estamos organizando as criações. Seu trabalho está guardado neste aparelho e vai para a conta daqui a pouco.',
   // Revisão do C3: o perfil que a família assumiu da escola ainda não guarda as ferramentas livres
   // na conta (o armazenamento dele é o novo, e o gravador das ferramentas livres não está ligado).
   schoolProfile:
@@ -477,7 +491,7 @@ export function parseRetryAfterMs(header: string | null, now = Date.now()): numb
 async function readError(response: Response): Promise<CloudError> {
   const body = (await response.json().catch(() => null)) as {
     error?: { code?: string; message?: string }
-    details?: { hashes?: unknown; currentRevision?: unknown }
+    details?: { hashes?: unknown; currentRevision?: unknown; creationSource?: unknown }
   } | null
   const err = new Error(body?.error?.message ?? `HTTP ${response.status}`) as CloudError
   err.status = response.status
@@ -491,6 +505,10 @@ async function readError(response: Response): Promise<CloudError> {
   const currentRevision = body?.details?.currentRevision
   if (typeof currentRevision === 'number' && Number.isFinite(currentRevision)) {
     err.details = { ...err.details, currentRevision }
+  }
+  const creationSource = body?.details?.creationSource
+  if (creationSource === 'canonical_subject' || creationSource === 'legacy') {
+    err.details = { ...err.details, creationSource }
   }
   return err
 }
@@ -512,6 +530,8 @@ interface RawCloudSummary {
 interface CloudListPage {
   items: RawCloudSummary[]
   nextCursor?: string | null
+  /** Virada, lote V6: a fonte do sujeito, só fora do `legacy` (a lista V1). */
+  creationSource?: unknown
 }
 
 function toSummary(raw: RawCloudSummary): CloudCreationSummary {
@@ -530,6 +550,71 @@ function toSummary(raw: RawCloudSummary): CloudCreationSummary {
   if (raw.formatVersion !== undefined) summary.formatVersion = raw.formatVersion
   if (raw.contentFingerprint) summary.contentFingerprint = raw.contentFingerprint
   return summary
+}
+
+/**
+ * Virada, lote V6: o FIO de uma nuvem, os endereços e os corpos de cada operação. A fila, o estado,
+ * a base vencida, a lista por páginas e a descida são os mesmos nos dois fios. O fio V1 é o de
+ * sempre, byte a byte; o canônico mora em `canonical-creations-cloud.ts`.
+ */
+export interface CreationsWire {
+  readonly source: 'legacy' | 'canonical'
+  /** A base das rotas da ferramenta (`/api/creations/<ferramenta>` no V1). */
+  readonly base: string
+  /** O fim do endereço da reserva, da confirmação e da baixa de um item. */
+  readonly suffix: Readonly<{ upload: string; commit: string; download: string }>
+  /** O corpo do DELETE de um item. */
+  removeBody(input: {
+    baseRevision: number
+    maxFormatVersion?: number
+    paletteWrite?: { protocol: string; baseGeneration: string }
+  }): Record<string, unknown>
+  /**
+   * O envio de um documento único fora do Estúdio e da paleta (o envio numerado no canônico).
+   * Ausente = a reserva e a confirmação de sempre.
+   */
+  uploadDocument?(
+    io: CreationsWireIo,
+    meta: CreationMeta,
+    json: string,
+  ): Promise<{ revision: number }>
+  /** Onde a fila causal do Pinta fala. */
+  readonly pintaCausalEndpoint: string
+}
+
+/** O que o fio usa da fila para enviar um documento (o mesmo `fetch`, a mesma prova da página). */
+export interface CreationsWireIo {
+  readonly tool: CreationTool
+  api<T>(path: string, init?: RequestInit): Promise<T>
+  putBlob(
+    url: string,
+    method: string,
+    headers: Record<string, string>,
+    bytes: Uint8Array,
+  ): Promise<void>
+  now(): number
+}
+
+/** O fio V1 de sempre (o padrão de `createCreationsCloud`). */
+export function v1CreationsWire(tool: CreationTool): CreationsWire {
+  return {
+    source: 'legacy',
+    base: `/api/creations/${tool}`,
+    suffix: { upload: '/upload', commit: '/commit', download: '/download' },
+    removeBody: ({ baseRevision, maxFormatVersion, paletteWrite }) => ({
+      baseRevision,
+      ...(paletteWrite ? { paletteWrite } : {}),
+      ...(maxFormatVersion !== undefined ? { maxFormatVersion } : {}),
+    }),
+    pintaCausalEndpoint: '/api/pinta/causal',
+  }
+}
+
+/** Virada, lote V6: os dois fios de uma nuvem que segue a fonte que o servidor indica. */
+export interface CreationsWires {
+  readonly legacy: CreationsWire
+  readonly canonical: CreationsWire
+  readonly initial: 'legacy' | 'canonical'
 }
 
 export function createCreationsCloud(options: {
@@ -556,6 +641,15 @@ export function createCreationsCloud(options: {
   now?: () => number
   /** Agendador injetável (testes: sem esperar de verdade). Recebe um sinal para acordar antes. */
   wait?: (ms: number, wake: Promise<void>) => Promise<void>
+  /**
+   * Virada, lote V6 (só pela fábrica `creationsCloudFor`): os dois fios e o de partida. Com eles a
+   * nuvem segue a fonte que o servidor indica (`creationSource` na lista e na baixa V1, e a recusa
+   * `CREATION_REOPEN_REQUIRED` com `details.creationSource`). Sem eles, o fio V1 de sempre, que
+   * ignora essas indicações.
+   */
+  wires?: CreationsWires
+  /** Virada, lote V6: o servidor disse que a fonte está em pausa (o selo começa em "migrando"). */
+  migrating?: boolean
 }): CreationsCloud {
   const tool = options.tool
   const optionsViewerId = options.viewerId
@@ -581,7 +675,19 @@ export function createCreationsCloud(options: {
     tool === 'studio' && options.studioSealedReader && hashSupported()
       ? STUDIO_SEALED_STORAGE_READER
       : undefined
-  const base = `/api/creations/${tool}`
+  const wires = options.wires
+  // O fio de agora: o V1 de sempre, ou o que a fábrica escolheu (e a fonte indicada troca).
+  let wire: CreationsWire = wires
+    ? wires.initial === 'canonical'
+      ? wires.canonical
+      : wires.legacy
+    : v1CreationsWire(tool)
+  /** Passa ao fio indicado. `false` = nada muda (sem os dois fios, ou já nele). */
+  function switchWire(source: 'legacy' | 'canonical'): boolean {
+    if (!wires || wire.source === source) return false
+    wire = wires[source]
+    return true
+  }
   const viewerHeaders: Record<string, string> = options.viewerId
     ? { 'x-sz-viewer': options.viewerId }
     : {}
@@ -630,6 +736,7 @@ export function createCreationsCloud(options: {
     pending: 0,
     lastSavedAt: null,
     lastError: supported ? null : CLOUD_MESSAGES.unsupported,
+    ...(supported && options.migrating ? { migrating: true as const } : {}),
   }
   let timer: ReturnType<typeof setTimeout> | null = null
   /** Quando o timer vai disparar (relógio do `now`): um prazo mais cedo troca o timer, um mais tarde não. */
@@ -657,6 +764,8 @@ export function createCreationsCloud(options: {
           reader: options.pintaCausalReader ?? maxFormatVersion ?? 1,
           signal: causalSession.signal,
           fetch: doFetch,
+          // Virada, lote V6: a fila causal fala no fio de agora.
+          endpoint: () => wire.pintaCausalEndpoint,
         })
       : undefined
   const studioWriter =
@@ -705,7 +814,8 @@ export function createCreationsCloud(options: {
       next.pending === state.pending &&
       next.deviceOnly === state.deviceOnly &&
       next.lastError === state.lastError &&
-      next.lastSavedAt === state.lastSavedAt
+      next.lastSavedAt === state.lastSavedAt &&
+      next.migrating === state.migrating
     ) {
       return
     }
@@ -715,7 +825,7 @@ export function createCreationsCloud(options: {
 
   async function request(path: string, init?: RequestInit): Promise<Response> {
     const signal = init?.signal ? anySignal(abort.signal, init.signal) : abort.signal
-    const response = await doFetch(`${base}${path}`, {
+    const response = await doFetch(`${wire.base}${path}`, {
       ...init,
       headers: { 'content-type': 'application/json', ...viewerHeaders, ...(init?.headers ?? {}) },
       credentials: 'same-origin',
@@ -723,7 +833,9 @@ export function createCreationsCloud(options: {
       // Reserva, commit e DELETE são pequenos (< 64 KB): `keepalive` deixa "apagar e fechar a
       // aba" e o `pagehide` chegarem ao servidor mesmo com a página indo embora (o PUT do blob
       // no R2 é grande demais para isso e fica fora).
-      ...(init?.method === 'DELETE' || path.endsWith('/commit') || path.endsWith('/upload')
+      ...(init?.method === 'DELETE' ||
+      path.endsWith(wire.suffix.commit) ||
+      path.endsWith(wire.suffix.upload)
         ? { keepalive: true }
         : {}),
     })
@@ -736,6 +848,23 @@ export function createCreationsCloud(options: {
     return (await response.json()) as T
   }
 
+  /**
+   * Virada, lote V6: a fonte que uma leitura V1 indicou. `canonical_subject` passa ao fio canônico
+   * (`true`: leia de novo por ele); `migrating` acende o selo da pausa; sem indicação, a pausa
+   * acabou. Só a nuvem da fábrica (com os dois fios) segue a indicação.
+   */
+  function observeSource(indicated: unknown): boolean {
+    if (!wires) return false
+    if (indicated === 'canonical_subject') return switchWire('canonical')
+    markMigrating(indicated === 'migrating')
+    return false
+  }
+  function markMigrating(on: boolean): void {
+    if (on) {
+      if (supported && !state.migrating) setState({ migrating: true })
+    } else if (state.migrating) setState({ migrating: undefined })
+  }
+
   async function list(options?: {
     signal?: AbortSignal
     pageTimeoutMs?: number
@@ -746,6 +875,9 @@ export function createCreationsCloud(options: {
     for (let page = 0; page < 100; page += 1) {
       const path: string = cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''
       const body: CloudListPage = await listPage(path, page, options)
+      // A lista V1 disse que as criações moram no canônico: o que ela trouxe não vale, a lista
+      // recomeça no fio canônico.
+      if (observeSource(body.creationSource)) return list(options)
       items.push(...body.items.map(toSummary))
       const next: string | null = body.nextCursor ?? null
       if (!next) return items
@@ -841,7 +973,7 @@ export function createCreationsCloud(options: {
       item?: RawCloudSummary
       paletteHead?: unknown
       paletteWrite?: unknown
-    }>(`/${PINTA_PALETTE_LIBRARY_ITEM_ID}/commit`, {
+    }>(`/${PINTA_PALETTE_LIBRARY_ITEM_ID}${wire.suffix.commit}`, {
       method: 'POST',
       signal,
       body: JSON.stringify({
@@ -867,7 +999,38 @@ export function createCreationsCloud(options: {
     return { revision, paletteHead }
   }
 
-  async function upload(
+  /**
+   * Virada, lote V6: a recusa de reabrir que diz de onde veio passa ao fio indicado e repete a
+   * operação uma vez, sem perder o trabalho. A mesma recusa sem a indicação segue como sempre.
+   */
+  async function following<T>(operation: () => Promise<T>): Promise<T> {
+    try {
+      return await operation()
+    } catch (error) {
+      const err = error as CloudError | null
+      const hint = err?.details?.creationSource
+      if (
+        err?.status === 409 &&
+        err.code === 'CREATION_REOPEN_REQUIRED' &&
+        hint &&
+        switchWire(hint === 'canonical_subject' ? 'canonical' : 'legacy')
+      )
+        return operation()
+      throw error
+    }
+  }
+
+  function upload(
+    meta: CreationMeta,
+    json: string,
+    parts: CloudPart[] = [],
+  ): Promise<{ revision: number; paletteHead?: PintaPaletteHead }> {
+    return wires
+      ? following(() => uploadOnWire(meta, json, parts))
+      : uploadOnWire(meta, json, parts)
+  }
+
+  async function uploadOnWire(
     meta: CreationMeta,
     json: string,
     parts: CloudPart[] = [],
@@ -887,6 +1050,17 @@ export function createCreationsCloud(options: {
       (paletteWriter && reservedPalette && !meta.paletteHead)
     )
       throw Error('Não consegui confirmar a revisão da biblioteca de paletas.')
+    // Virada, lote V6: no fio canônico, o documento único (o Pinta sem a fila causal e o Molda) vai
+    // pelo envio numerado; a paleta segue a reserva de sempre, no endereço canônico.
+    if (wire.uploadDocument && !reservedPalette && !meta.paletteHead) {
+      if (parts.length) {
+        const err = new Error('O serviço ainda não aceita partes') as CloudError
+        err.status = 503
+        err.code = 'CLOUD_PARTS_UNSUPPORTED'
+        throw err
+      }
+      return wire.uploadDocument({ tool, api, putBlob, now }, meta, json)
+    }
     const bytes = await perfSpanAsync('kids:cloud:gzip', () => gzipText(json), {
       chars: json.length,
     })
@@ -940,7 +1114,7 @@ export function createCreationsCloud(options: {
     for (let round = 0; round < MAX_NEED_BYTES_ROUNDS && !ticket; round += 1) {
       try {
         ticket = await perfSpanAsync('kids:cloud:reserve', () =>
-          api<UploadTicket>(`/${encodeURIComponent(meta.itemId)}/upload`, {
+          api<UploadTicket>(`/${encodeURIComponent(meta.itemId)}${wire.suffix.upload}`, {
             method: 'POST',
             body: reserveBody(),
           }),
@@ -1069,7 +1243,7 @@ export function createCreationsCloud(options: {
           contentFingerprint?: unknown
           bytes?: unknown
         }
-      }>(`/${encodeURIComponent(meta.itemId)}/commit`, {
+      }>(`/${encodeURIComponent(meta.itemId)}${wire.suffix.commit}`, {
         method: 'POST',
         body: JSON.stringify({
           revision: reserved.revision,
@@ -1118,6 +1292,8 @@ export function createCreationsCloud(options: {
     /** ISO do relógio do servidor (BFF de 10/10/2026 em diante). */
     serverNow?: string
     studioSealReceipt?: unknown
+    /** Virada, lote V6: a fonte do sujeito, só fora do `legacy` (a baixa V1). */
+    creationSource?: unknown
   }
 
   async function fetchTicket(
@@ -1126,9 +1302,13 @@ export function createCreationsCloud(options: {
   ): Promise<DownloadTicket | null> {
     try {
       const query = studioReader ? `?studioReader=${studioReader}` : ''
-      return await api<DownloadTicket>(`/${encodeURIComponent(itemId)}/download${query}`, {
-        signal: options?.signal,
-      })
+      const ticket = await api<DownloadTicket>(
+        `/${encodeURIComponent(itemId)}${wire.suffix.download}${query}`,
+        { signal: options?.signal },
+      )
+      // A baixa V1 disse que as criações moram no canônico: baixa de novo pelo fio canônico.
+      if (observeSource(ticket?.creationSource)) return fetchTicket(itemId, options)
+      return ticket
     } catch (error) {
       if ((error as CloudError).status === 404) return null
       throw error
@@ -1155,7 +1335,7 @@ export function createCreationsCloud(options: {
 
   async function readPalette(options?: { signal?: AbortSignal }) {
     const response = await request(
-      `/${PINTA_PALETTE_LIBRARY_ITEM_ID}/download?paletteWrite=${PINTA_PALETTE_WRITE_PROTOCOL}`,
+      `/${PINTA_PALETTE_LIBRARY_ITEM_ID}${wire.suffix.download}?paletteWrite=${PINTA_PALETTE_WRITE_PROTOCOL}`,
       { signal: options?.signal, cache: 'no-store' },
     )
     if (!response.ok && response.status !== 404) throw await readError(response)
@@ -1255,7 +1435,17 @@ export function createCreationsCloud(options: {
     }
   }
 
-  async function remove(
+  function remove(
+    itemId: string,
+    baseRevision: number,
+    requested?: PintaPaletteHead,
+  ): Promise<{ revision: number; paletteHead?: PintaPaletteHead }> {
+    return wires
+      ? following(() => removeOnWire(itemId, baseRevision, requested))
+      : removeOnWire(itemId, baseRevision, requested)
+  }
+
+  async function removeOnWire(
     itemId: string,
     baseRevision: number,
     requested?: PintaPaletteHead,
@@ -1272,18 +1462,20 @@ export function createCreationsCloud(options: {
       `/${encodeURIComponent(itemId)}`,
       {
         method: 'DELETE',
-        body: JSON.stringify({
-          baseRevision,
-          ...(head
-            ? {
-                paletteWrite: {
-                  protocol: PINTA_PALETTE_WRITE_PROTOCOL,
-                  baseGeneration: head.generation,
-                },
-              }
-            : {}),
-          ...(maxFormatVersion !== undefined ? { maxFormatVersion } : {}),
-        }),
+        body: JSON.stringify(
+          wire.removeBody({
+            baseRevision,
+            ...(head
+              ? {
+                  paletteWrite: {
+                    protocol: PINTA_PALETTE_WRITE_PROTOCOL,
+                    baseGeneration: head.generation,
+                  },
+                }
+              : {}),
+            ...(maxFormatVersion !== undefined ? { maxFormatVersion } : {}),
+          }),
+        ),
       },
     )
     if (head) {
@@ -1371,6 +1563,8 @@ export function createCreationsCloud(options: {
         status: pending.size > 0 ? 'saving' : 'saved',
         lastSavedAt: now(),
         lastError: null,
+        // Virada, lote V6: a conta aceitou de novo; a pausa acabou.
+        ...(state.migrating ? { migrating: undefined } : {}),
       })
       return 'done'
     } catch (error) {
@@ -1450,7 +1644,8 @@ export function createCreationsCloud(options: {
           MIN_MIGRATING_RETRY_MS,
           Math.min(err.retryAfterMs ?? DEFAULT_MIGRATING_RETRY_MS, MAX_RETRY_AFTER_MS),
         )
-        setState({ status: 'saving', lastError: null })
+        // Lote V6: o selo diz a pausa com calma (o trabalho está guardado neste aparelho).
+        setState({ status: 'saving', lastError: null, migrating: true })
         return retry()
       }
       // 429 da borda (rate limit): TEMPORÁRIO — espera o `retry-after` (ou um padrão) e tenta

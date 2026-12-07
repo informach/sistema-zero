@@ -127,8 +127,14 @@ export function createPintaCausalCloud(options: {
   reader: number
   signal: AbortSignal
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>
+  /**
+   * Virada, lote V6: onde a fila causal fala, lido a cada pedido (a nuvem pode passar do fio V1 ao
+   * canônico). Ausente = `/api/pinta/causal`, como sempre.
+   */
+  endpoint?: () => string
 }): PintaCausalCloud {
   const { fetch, viewerId, audience, reader } = options
+  const endpointOf = options.endpoint ?? (() => endpoint)
   const scopedSignal = (signal?: AbortSignal) =>
     AbortSignal.any([options.signal, AbortSignal.timeout(60_000), ...(signal ? [signal] : [])])
   const owner = { 'x-sz-viewer': viewerId, 'x-sz-viewer-audience': audience }
@@ -143,7 +149,7 @@ export function createPintaCausalCloud(options: {
     signal: AbortSignal,
     options?: { method?: 'POST'; body?: unknown; missing?: true },
   ): Promise<unknown> {
-    const response = await request(endpoint + path, signal, {
+    const response = await request(endpointOf() + path, signal, {
       method: options?.method,
       headers: { ...owner, ...(options?.body ? { 'content-type': 'application/json' } : {}) },
       ...(options?.body ? { body: JSON.stringify(options.body) } : {}),
