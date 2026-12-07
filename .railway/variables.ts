@@ -595,6 +595,19 @@ const common: Record<string, string[]> = {
     'STUDIO_PYTHON_RUNTIME_TOKEN',
     'STUDIO_PYTHON_RUNTIME_URL',
   ],
+  // Serviço Multiplayer (lote 6.1, 07/12/2026), só no staging: a definição mora em
+  // `staging-services/` atrás do portão `MULTIPLAYER_SERVICE_ID` e não tem entrada em
+  // `extra.production`. O banco é só `MP_DATABASE_URL` (o mesmo Postgres, schema `multiplayer`).
+  // Criar no painel do staging antes da variável de repositório `RAILWAY_MULTIPLAYER_SERVICE_ID`.
+  multiplayer: [
+    'APP_ENV',
+    'DATABASE_POOL_MAX',
+    'HOST',
+    'INTERNAL_API_TOKEN',
+    'MP_DATABASE_URL',
+    'NODE_ENV',
+    'PORT',
+  ],
 }
 
 const extra: Record<string, Record<string, string[]>> = {
@@ -691,6 +704,7 @@ const extra: Record<string, Record<string, string[]>> = {
     // (`STUDIO_EXAMPLES_ORIGIN`) são da galeria do Estúdio livre, que o Escola não tem.
     escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],
     ai: [],
+    multiplayer: [],
   },
   production: {
     'arquipelago-api': [],
