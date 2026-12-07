@@ -24,6 +24,7 @@ import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.re
 import { assertAdultContactArtifacts, eraseAdultLegacyContacts } from './adult-contact-erasure'
 import { readAdultCreationInventory } from './adult-removal-creation-inventory'
 import { eraseAdultConversationsInTransaction } from './conversation-adult-erasure.repository'
+import { eraseCanonicalSubjectCreationsOn } from './creation-subject-erasure'
 import type { Database } from './db'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
@@ -77,7 +78,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v5'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v6'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -342,6 +343,9 @@ const DELETE_STEPS: Step[] = [
 /**
  * Adultos com arquivos no armazenamento ou histórico sob controle próprio (conversas pausadas,
  * Pensa compartilhado): só CONTA. Apagar exige limpeza de objetos e revisão própria (046003).
+ * Desde a política v6, as criações do adulto (V1 e canônicas) saem antes desta contagem, pelo
+ * apagamento de um sujeito; as chaves continuam aqui (o contrato exige todas) e contam zero, salvo
+ * linha que o apagamento não cobre.
  */
 const RETAINED_STEPS: Step[] = [
   ...LESSON_FACTS.map((step) => ({
@@ -643,6 +647,22 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
             ...conversationEffects.retained,
             ...contacts.retained,
           }
+        // Política v6 (07/12/2026): as criações do adulto nos dois armazenamentos, pelo
+        // apagamento de um sujeito (o mesmo da exclusão da criança), com o recibo e a retirada dos
+        // prefixos no R2 (`creation_subject_erasures`). O perfil de UUID igual é outro sujeito e
+        // fica. As âncoras, os marcadores e o livro da virada seguem como antes. O que o
+        // apagamento não pôde resolver agora (cópia de galeria sem pasta) desfaz a purga, e o Auth
+        // tenta de novo.
+        assertPurposeCurrent()
+        const creations = await eraseCanonicalSubjectCreationsOn(
+          tx,
+          { kind: 'adult_account', accountId },
+          budget,
+          { now: this.clock(), accountIds: [accountId] },
+        )
+        if (creations.pending.length) throw new AdultRemovalPurposeUnavailableError()
+        for (const [table, value] of Object.entries(creations.deleted)) deleted[table] = value ?? 0
+        assertPurposeCurrent()
         for (const step of DELETE_STEPS) {
           assertPurposeCurrent()
           const rows = await tx

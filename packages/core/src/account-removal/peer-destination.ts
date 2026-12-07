@@ -136,12 +136,19 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
             policy: 'members-adult-namespace-v5',
             dispositions: ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions,
           },
+          // v6 (07/12/2026): as mesmas chaves; as criações do adulto (V1 e canônicas) são
+          // apagadas pelo apagamento do sujeito, e a contagem retida delas fica em zero.
+          {
+            policy: 'members-adult-namespace-v6',
+            dispositions: ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions,
+          },
         ]
       : []),
   ].find((policy) => policy.policy === receipt.policy)
   if (!policy) return { state: 'review_required', reason: 'unknown_policy' }
   if (
-    receipt.policy === 'members-adult-namespace-v5' &&
+    (receipt.policy === 'members-adult-namespace-v5' ||
+      receipt.policy === 'members-adult-namespace-v6') &&
     (!receipt.privateCleanup ||
       receipt.privateCleanup.operationId !== receipt.operationId ||
       receipt.privateCleanup.accountId !== receipt.target.accountId)

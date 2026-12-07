@@ -351,7 +351,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         },
         receipt = await peer.purge(command)
       expect(receipt.state).toBe('peer_purged')
-      expect(receipt.policy).toBe('members-adult-namespace-v5')
+      expect(receipt.policy).toBe('members-adult-namespace-v6')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
