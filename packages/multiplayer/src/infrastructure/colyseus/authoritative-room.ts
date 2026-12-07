@@ -92,6 +92,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #emptySince: number | null = null
     #lobbySince: number | null = null
     #stopLost: (() => void) | null = null
+    /** Última renovação da posse que o banco confirmou. */
+    #renewedAt = now()
     #timers: ReturnType<typeof setInterval>[] = []
 
     override onCreate(options: CreateOptions) {
@@ -323,7 +325,9 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
             this.#broadcastInfo()
         }
       } catch (error) {
-        await this.#fail(refusalOf(error))
+        // A autoridade ocupada (recomeço do anfitrião em curso) só pula este tick; o kernel que
+        // falhou acaba a sala.
+        if (!(error instanceof AuthorityError)) await this.#fail(refusalOf(error))
       } finally {
         this.#ticking = false
       }
@@ -386,9 +390,14 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     async #renew() {
       const runtime = this.#runtime
       if (!runtime || this.#ending) return
-      const owned = await deps.store
-        .renew(runtime.opened.roomId, runtime.opened.generation)
-        .catch(() => true)
+      let owned: boolean
+      try {
+        owned = await deps.store.renew(runtime.opened.roomId, runtime.opened.generation)
+        if (owned) this.#renewedAt = now()
+      } catch {
+        // Banco fora do ar: a posse vale até o prazo da última renovação, nunca além.
+        owned = now() - this.#renewedAt < limits.processLeaseMs
+      }
       // Sem posse, a sala não confirma mais nada: outro dono, outra geração ou sala fechada.
       if (!owned) await this.#end('lease-lost', ROOM_CLOSE_CODES.fenced, false)
     }

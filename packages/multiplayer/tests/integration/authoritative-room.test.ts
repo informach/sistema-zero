@@ -199,6 +199,58 @@ dbTest(
 )
 
 dbTest(
+  'recomeço pelo anfitrião com a partida rodando: volta ao lobby, ninguém cai, a rodada 2 abre',
+  async () => {
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness, race2d)
+    const two = new Player(harness)
+    for (const player of [host, two]) await player.join(roomId, generation)
+    await startMatch(host, [host, two])
+    await Bun.sleep(200)
+    host.send(ROOM_CLIENT_MESSAGES.restart)
+    await until(() => host.info?.status === 'lobby' && two.info?.status === 'lobby', 'lobby')
+    expect(host.info!.round).toBe(1)
+    host.snapshots = []
+    two.snapshots = []
+    await startMatch(host, [host, two])
+    await until(() => host.info?.round === 2, 'rodada 2')
+    await Bun.sleep(300)
+    expect(host.closedWith).toBeNull()
+    expect(two.closedWith).toBeNull()
+    expect(host.latest!.publicState.tick).toBeGreaterThan(1)
+  },
+  60_000,
+)
+
+dbTest(
+  'posse tomada por outra geração: a sala para de confirmar e tira todos',
+  async () => {
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness, race2d)
+    const two = new Player(harness)
+    for (const player of [host, two]) await player.join(roomId, generation)
+    await startMatch(host, [host, two])
+    // Outro processo recupera a sala (geração nova, dono novo), como faria a recuperação (6.5).
+    await harness.rig.db.sql`update multiplayer.rooms
+      set status='recovering', generation=generation+1, process_id=${crypto.randomUUID()},
+          lease_until=lease_until + interval '1 minute'
+      where id=${roomId}`
+    await until(
+      () =>
+        host.closedWith === ROOM_CLOSE_CODES.fenced && two.closedWith === ROOM_CLOSE_CODES.fenced,
+      'sala cercada pela posse perdida',
+      10_000,
+    )
+    const [row] = await harness.rig.db.sql<{ status: string; generation: number }[]>`
+      select status, generation::integer as generation from multiplayer.rooms where id=${roomId}`
+    // A sala não é mais deste processo: ele não a fecha nem a altera.
+    expect(row).toEqual({ status: 'recovering', generation: generation + 1 })
+    await until(() => harness.app.pool!.stats().rooms === 0, 'kernel liberado')
+  },
+  60_000,
+)
+
+dbTest(
   'reserva consumida vale uma vez, e só para quem a recebeu',
   async () => {
     const harness = await rooms()

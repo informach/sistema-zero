@@ -120,7 +120,9 @@ export async function createRoomsServer(deps: {
   const gateway = new RoomGateway({ store: deps.store, factory: deps.factory })
   // Nenhum método de matchmaking pelo HTTP do Colyseus: salas nascem só pelo `RoomGateway`.
   matchMaker.controller.exposedMethods = []
-  matchMaker.controller.DEFAULT_CORS_HEADERS = {}
+  // Sem CORS: os cabeçalhos padrão do Colyseus (origem `*`) saem de todas as respostas.
+  for (const name of Object.keys(matchMaker.controller.DEFAULT_CORS_HEADERS))
+    Reflect.deleteProperty(matchMaker.controller.DEFAULT_CORS_HEADERS, name)
   matchMaker.controller.getCorsHeaders = () => ({})
   const transport = new BunWebSockets({ maxPayloadLength: limits.maxControlEnvelopeBytes })
   const server = new Server({ transport, greet: false, gracefullyShutdown: false })
