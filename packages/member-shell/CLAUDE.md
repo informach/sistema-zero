@@ -6,7 +6,10 @@
   objetos planejados da pré-cópia no Members (`/members/internal/creation-source-cut/objects/claim`,
   contrato em `@sistemazero/core/creations/creation-history-import-wire`), copia a chave V1 para a
   canônica com `r2CopyObjectUgc`, lê os dois lados, abre o gzip, confere o JSON e manda a medida
-  (`/measure`). O Members só aceita bytes idênticos. Nunca apaga nada.
+  (`/measure`, com o `planHash` da entrada). O Members só aceita bytes idênticos. Nunca apaga nada.
+- ⚠️ **Nunca sobrescreve.** Lê o destino antes: igual, só mede; diferente (uma chave reaproveitada
+  com a cópia da linha antiga), conta em `conflicts` e não copia nem mede. O Members pula o sujeito
+  cercado ou apagado no claim e na medida.
 - **Transporte privado.** A rota fica fora do gateway público (token interno). Nada vivo chama o
   módulo: a V7 liga o trabalhador na rede privada para o ensaio na staging.
 - **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
