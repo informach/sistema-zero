@@ -427,3 +427,21 @@ describe('motor da Cena Viva', () => {
     expect(where(api, 'pronta:gato')).toEqual([2, 2])
   })
 })
+
+describe('o jogo das três estrelas (trilha da Faísca, item 7)', () => {
+  test('a estrela pega pula adiante; o gato a alcança três vezes e comemora', () => {
+    const api = boot(
+      scene(
+        [
+          script('comecar', 'pronta:gato', '', 'eu.andar("direita", 4);'),
+          script('encostar', 'pronta:estrela', '"pronta:gato"', 'eu.estrela(); eu.andar("direita", 2);'),
+          script('juntar', 'pronta:gato', '"3"', 'eu.cara("feliz"); eu.fim();'),
+        ].join(','),
+        '{ quem: "pronta:gato", coluna: 0, linha: 1 }, { quem: "pronta:estrela", coluna: 1, linha: 1 }',
+      ),
+    )
+    advance(20_000)
+    const estado = api.estado()
+    expect({ estrelas: estado.estrelas, fim: estado.fim }).toEqual({ estrelas: 3, fim: true })
+  })
+})

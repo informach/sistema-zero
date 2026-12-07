@@ -1,0 +1,782 @@
+{
+  "version": 5,
+  "courseSlug": "de-novo-de-novo",
+  "lessonSlug": "aula-1",
+  "title": "De novo, de novo!",
+  "blocks": [
+    {
+      "key": "video-abertura",
+      "plannedVideo": "Título: A dança e os sinos\n\nMostrar o peixe dançando para um lado e para o outro e a estrela tocando três sinos duas vezes. Ligar ao dia a dia (o refrão de uma música que volta). Dizer o que a criança vai montar: a dança que não para e a música que se repete. Convidar a tocar na bandeira do jogo pronto e escutar.\n\nVídeo curto, só com figuras na tela (a faixa Faísca ainda não lê): mostrar o gesto e o resultado no palco. Gravação e narração com a equipe."
+    },
+    {
+      "key": "ponte-abertura",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Sua vez! Toque na bandeira, olhe a dança e escute os sinos."
+      }
+    },
+    {
+      "key": "jogo-pronto",
+      "content": {
+        "kind": "interactive",
+        "title": "A dança e os sinos",
+        "required": true,
+        "instructions": "Toque na bandeira, veja a dança e escute os sinos.",
+        "hints": [],
+        "activity": {
+          "type": "project-play",
+          "project": {
+            "formatVersion": 2,
+            "projectTools": [
+              "sz_cv_andar",
+              "sz_cv_esperar",
+              "sz_cv_nota",
+              "sz_cv_repetir",
+              "sz_frame_cv_comecar"
+            ],
+            "id": "de-novo-de-novo",
+            "name": "De novo, de novo!",
+            "createdAt": 1796644800000,
+            "updatedAt": 1796644800000,
+            "mode": "blocks",
+            "files": {
+              "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+              "style.css": "",
+              "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(\"sempre\", function () {\n            eu.andar(\"direita\", 1);\n            eu.esperar(1);\n            eu.andar(\"esquerda\", 1);\n            eu.esperar(1);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.nota(\"do\");\n            eu.nota(\"mi\");\n            eu.nota(\"sol\");\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+            },
+            "extraFiles": [],
+            "assets": [],
+            "ir": {
+              "version": 2,
+              "html": [],
+              "css": [],
+              "behavior": {
+                "start": [
+                  {
+                    "type": "cv:scene",
+                    "stage": {
+                      "palco": "2d",
+                      "inicio": "pronta:floresta",
+                      "elenco": [
+                        {
+                          "quem": "pronta:peixe",
+                          "coluna": 2,
+                          "linha": 1
+                        },
+                        {
+                          "quem": "pronta:estrela",
+                          "coluna": 4,
+                          "linha": 2
+                        }
+                      ]
+                    },
+                    "scripts": [
+                      {
+                        "quando": "comecar",
+                        "quem": "pronta:peixe",
+                        "com": [],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "repetir",
+                            "args": ["sempre"],
+                            "body": [
+                              {
+                                "type": "cv:command",
+                                "method": "andar",
+                                "args": ["direita", "1"]
+                              },
+                              {
+                                "type": "cv:command",
+                                "method": "esperar",
+                                "args": ["1"]
+                              },
+                              {
+                                "type": "cv:command",
+                                "method": "andar",
+                                "args": ["esquerda", "1"]
+                              },
+                              {
+                                "type": "cv:command",
+                                "method": "esperar",
+                                "args": ["1"]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "quando": "comecar",
+                        "quem": "pronta:estrela",
+                        "com": [],
+                        "body": [
+                          {
+                            "type": "cv:command",
+                            "method": "repetir",
+                            "args": ["2"],
+                            "body": [
+                              {
+                                "type": "cv:command",
+                                "method": "nota",
+                                "args": ["do"]
+                              },
+                              {
+                                "type": "cv:command",
+                                "method": "nota",
+                                "args": ["mi"]
+                              },
+                              {
+                                "type": "cv:command",
+                                "method": "nota",
+                                "args": ["sol"]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "events": [],
+                "loops": []
+              },
+              "extensions": []
+            },
+            "blocksState": {
+              "szCenaViva": {
+                "palco": "2d",
+                "inicio": "pronta:floresta",
+                "casas": [
+                  {
+                    "quem": "pronta:peixe",
+                    "coluna": 2,
+                    "linha": 1
+                  },
+                  {
+                    "quem": "pronta:estrela",
+                    "coluna": 4,
+                    "linha": 2
+                  }
+                ]
+              },
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "sz_frame_cv_comecar",
+                    "fields": {
+                      "QUEM": "pronta:peixe"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_repetir",
+                        "fields": {
+                          "VEZES": "sempre"
+                        },
+                        "inputs": {
+                          "FAZER": {
+                            "block": {
+                              "type": "sz_cv_andar",
+                              "fields": {
+                                "SETA": "direita",
+                                "CASAS": "1"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_esperar",
+                                  "fields": {
+                                    "T": "1"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_cv_andar",
+                                      "fields": {
+                                        "SETA": "esquerda",
+                                        "CASAS": "1"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_cv_esperar",
+                                          "fields": {
+                                            "T": "1"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "x": 32,
+                    "y": 32
+                  },
+                  {
+                    "type": "sz_frame_cv_comecar",
+                    "fields": {
+                      "QUEM": "pronta:estrela"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_cv_repetir",
+                        "fields": {
+                          "VEZES": "2"
+                        },
+                        "inputs": {
+                          "FAZER": {
+                            "block": {
+                              "type": "sz_cv_nota",
+                              "fields": {
+                                "NOTA": "do"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "sz_cv_nota",
+                                  "fields": {
+                                    "NOTA": "mi"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "sz_cv_nota",
+                                      "fields": {
+                                        "NOTA": "sol"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "x": 392,
+                    "y": 32
+                  }
+                ]
+              },
+              "szBehaviorAreasVersion": 7
+            },
+            "installedExtensions": [
+              {
+                "id": "cena-viva",
+                "version": "0.1.0",
+                "installedAt": 1796644800000
+              }
+            ]
+          },
+          "stage": {
+            "width": 960,
+            "height": 600
+          },
+          "completion": "participation",
+          "targets": []
+        }
+      }
+    },
+    {
+      "key": "video-montagem",
+      "plannedVideo": "Título: Monte o seu\n\nMontagem guiada: 1) gaveta Quando: bandeira, com o peixe. 2) Gaveta Repetir (laranja): repetir, escolhendo sempre (o infinito). 3) Dentro do repetir: andar para a direita 1, esperar, andar para a esquerda 1, esperar. 4) Outra bandeira, com a estrela; repetir 2 vezes; dentro, três notas (dó, mi, sol). 5) Tocar na bandeira, olhar e escutar. 6) Verificar projeto, Objetivo cumprido!, Enviar meu projeto e Enviar.\n\nFuncionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente. Depois, clique em Enviar meu projeto e confirme em Enviar. Gravação e narração com a equipe."
+    },
+    {
+      "key": "ponte-montagem",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Agora a sua dança! Coloque os passos dentro do bloco que repete."
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "chain": "de-novo-de-novo-2d",
+        "level": "iniciante-2d",
+        "allowedModes": ["blocks"],
+        "allowLevelReveal": false,
+        "allowBlocks": [
+          "sz_cv_andar",
+          "sz_cv_esperar",
+          "sz_cv_nota",
+          "sz_cv_repetir",
+          "sz_frame_cv_comecar"
+        ],
+        "initialProject": {
+          "formatVersion": 2,
+          "projectTools": [],
+          "id": "de-novo-de-novo-inicio",
+          "name": "De novo, de novo!",
+          "createdAt": 1796644800000,
+          "updatedAt": 1796644800000,
+          "mode": "blocks",
+          "files": {
+            "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+            "style.css": "",
+            "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+          },
+          "extraFiles": [],
+          "assets": [],
+          "ir": {
+            "version": 2,
+            "html": [],
+            "css": [],
+            "behavior": {
+              "start": [
+                {
+                  "type": "cv:scene",
+                  "stage": {
+                    "palco": "2d",
+                    "inicio": "pronta:floresta",
+                    "elenco": [
+                      {
+                        "quem": "pronta:peixe",
+                        "coluna": 2,
+                        "linha": 1
+                      },
+                      {
+                        "quem": "pronta:estrela",
+                        "coluna": 4,
+                        "linha": 2
+                      }
+                    ]
+                  },
+                  "scripts": []
+                }
+              ],
+              "events": [],
+              "loops": []
+            },
+            "extensions": []
+          },
+          "blocksState": {
+            "szCenaViva": {
+              "palco": "2d",
+              "inicio": "pronta:floresta",
+              "casas": [
+                {
+                  "quem": "pronta:peixe",
+                  "coluna": 2,
+                  "linha": 1
+                },
+                {
+                  "quem": "pronta:estrela",
+                  "coluna": 4,
+                  "linha": 2
+                }
+              ]
+            },
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": []
+            },
+            "szBehaviorAreasVersion": 7
+          },
+          "installedExtensions": [
+            {
+              "id": "cena-viva",
+              "version": "0.1.0",
+              "installedAt": 1796644800000
+            }
+          ]
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "cea00005-0000-4000-8000-000000000001": {
+              "formatVersion": 2,
+              "projectTools": [],
+              "id": "de-novo-de-novo-inicio",
+              "name": "De novo, de novo!",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:peixe",
+                            "coluna": 2,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": []
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": []
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:peixe",
+                      "coluna": 2,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": []
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.1.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            },
+            "cea00005-0000-4000-8000-000000000002": {
+              "formatVersion": 2,
+              "projectTools": [
+                "sz_cv_andar",
+                "sz_cv_esperar",
+                "sz_cv_nota",
+                "sz_cv_repetir",
+                "sz_frame_cv_comecar"
+              ],
+              "id": "de-novo-de-novo",
+              "name": "De novo, de novo!",
+              "createdAt": 1796644800000,
+              "updatedAt": 1796644800000,
+              "mode": "blocks",
+              "files": {
+                "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+                "style.css": "",
+                "script.js": "(function __szProjectRun() {\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [\n      {\n        quando: \"comecar\",\n        quem: \"pronta:peixe\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(\"sempre\", function () {\n            eu.andar(\"direita\", 1);\n            eu.esperar(1);\n            eu.andar(\"esquerda\", 1);\n            eu.esperar(1);\n          });\n        },\n      },\n      {\n        quando: \"comecar\",\n        quem: \"pronta:estrela\",\n        com: [],\n        fazer: function (eu) {\n          eu.repetir(2, function () {\n            eu.nota(\"do\");\n            eu.nota(\"mi\");\n            eu.nota(\"sol\");\n          });\n        },\n      },\n    ],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n})();\n"
+              },
+              "extraFiles": [],
+              "assets": [],
+              "ir": {
+                "version": 2,
+                "html": [],
+                "css": [],
+                "behavior": {
+                  "start": [
+                    {
+                      "type": "cv:scene",
+                      "stage": {
+                        "palco": "2d",
+                        "inicio": "pronta:floresta",
+                        "elenco": [
+                          {
+                            "quem": "pronta:peixe",
+                            "coluna": 2,
+                            "linha": 1
+                          },
+                          {
+                            "quem": "pronta:estrela",
+                            "coluna": 4,
+                            "linha": 2
+                          }
+                        ]
+                      },
+                      "scripts": [
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:peixe",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "repetir",
+                              "args": ["sempre"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["direita", "1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "esperar",
+                                  "args": ["1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "andar",
+                                  "args": ["esquerda", "1"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "esperar",
+                                  "args": ["1"]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "quando": "comecar",
+                          "quem": "pronta:estrela",
+                          "com": [],
+                          "body": [
+                            {
+                              "type": "cv:command",
+                              "method": "repetir",
+                              "args": ["2"],
+                              "body": [
+                                {
+                                  "type": "cv:command",
+                                  "method": "nota",
+                                  "args": ["do"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "nota",
+                                  "args": ["mi"]
+                                },
+                                {
+                                  "type": "cv:command",
+                                  "method": "nota",
+                                  "args": ["sol"]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "events": [],
+                  "loops": []
+                },
+                "extensions": []
+              },
+              "blocksState": {
+                "szCenaViva": {
+                  "palco": "2d",
+                  "inicio": "pronta:floresta",
+                  "casas": [
+                    {
+                      "quem": "pronta:peixe",
+                      "coluna": 2,
+                      "linha": 1
+                    },
+                    {
+                      "quem": "pronta:estrela",
+                      "coluna": 4,
+                      "linha": 2
+                    }
+                  ]
+                },
+                "blocks": {
+                  "languageVersion": 0,
+                  "blocks": [
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:peixe"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_repetir",
+                          "fields": {
+                            "VEZES": "sempre"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_andar",
+                                "fields": {
+                                  "SETA": "direita",
+                                  "CASAS": "1"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_cv_esperar",
+                                    "fields": {
+                                      "T": "1"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_cv_andar",
+                                        "fields": {
+                                          "SETA": "esquerda",
+                                          "CASAS": "1"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_cv_esperar",
+                                            "fields": {
+                                              "T": "1"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 32,
+                      "y": 32
+                    },
+                    {
+                      "type": "sz_frame_cv_comecar",
+                      "fields": {
+                        "QUEM": "pronta:estrela"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_cv_repetir",
+                          "fields": {
+                            "VEZES": "2"
+                          },
+                          "inputs": {
+                            "FAZER": {
+                              "block": {
+                                "type": "sz_cv_nota",
+                                "fields": {
+                                  "NOTA": "do"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_cv_nota",
+                                    "fields": {
+                                      "NOTA": "mi"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_cv_nota",
+                                        "fields": {
+                                          "NOTA": "sol"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "x": 392,
+                      "y": 32
+                    }
+                  ]
+                },
+                "szBehaviorAreasVersion": 7
+              },
+              "installedExtensions": [
+                {
+                  "id": "cena-viva",
+                  "version": "0.1.0",
+                  "installedAt": 1796644800000
+                }
+              ]
+            }
+          },
+          "sections": {
+            "monte-o-seu": {
+              "entryExampleId": "cea00005-0000-4000-8000-000000000001",
+              "solutionExampleId": "cea00005-0000-4000-8000-000000000002"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "conheca-o-jogo",
+      "title": "Conheça o jogo",
+      "intent": "explanation",
+      "objective": "Faz uma dança que se repete e uma música de sinos.",
+      "blockKeys": ["video-abertura", "ponte-abertura", "jogo-pronto"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-abertura", "jogo-pronto"]
+      }
+    },
+    {
+      "key": "monte-o-seu",
+      "title": "Monte o seu",
+      "intent": "delivery",
+      "objective": "Montar com os blocos repetir, nota, esperar e enviar.",
+      "blockKeys": ["video-montagem", "ponte-montagem", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-montagem", "projeto"],
+        "projectChecks": [
+          {
+            "id": "repetir",
+            "label": "Faça uma dança que se repete.",
+            "hint": "Coloque os passos dentro do bloco repetir, na gaveta laranja.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_repetir"
+            }
+          },
+          {
+            "id": "nota",
+            "label": "Toque uma música de sinos.",
+            "hint": "O bloco do sino fica na gaveta rosa.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_nota"
+            }
+          },
+          {
+            "id": "esperar",
+            "label": "Faça uma pausa entre os passos.",
+            "hint": "O bloco do relógio fica na gaveta laranja.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_cv_esperar"
+            }
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

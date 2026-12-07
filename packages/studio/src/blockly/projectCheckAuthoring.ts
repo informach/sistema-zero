@@ -507,7 +507,8 @@ export function projectCheckAuthoring(workspace: unknown) {
     const key = `${type}:${within ?? ''}`
     const cached = extensionReachCache.get(key)
     if (cached !== undefined) return cached
-    let found = false
+    // O próprio chapéu ou área de extensão é um começo de programa que a criança põe na bancada.
+    let found = !within && extensionFrames.some((frame) => frame.type === type)
     for (const frame of extensionFrames) {
       if (found || !byType.has(type) || (within && !byType.has(within))) break
       const queue = [{ block: frame, inside: false }]
