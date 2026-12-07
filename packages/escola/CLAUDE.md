@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/escola
 
+## Virada, lote V6: a porta dos clientes (07/12/2026)
+
+O player da aula da professora escolhe o rascunho pela leitura da aula (`lessonDraftCloudForSource`,
+com `audience: 'adult'`). As rotas `/api/criacoes/livres/studio/.../seal/...` e
+`/api/criacoes/livres/pinta/causal/*` estão montadas como nos outros apps. Detalhes:
+`docs/implantacao/escola/README.md`, "Virada, lote V6".
+
 App do **Sistema Zero Escola** para a equipe de cada escola: gestão, coordenação e professores.
 Next.js 16, porta 3018, só no staging por enquanto. Nasceu no lote A1 da frente "Jornada única +
 Sistema Zero Escola" (`docs/implantacao/escola/README.md`); as telas da gestão (G1 a G12) chegam

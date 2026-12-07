@@ -1,6 +1,13 @@
 # CLAUDE.md — @sistemazero/familia
 
 
+## Virada, lote V6: a porta dos clientes (07/12/2026)
+
+`getCreativeToolsState` traz `creationSource` (de `/members/access`) para o Estúdio, o Estúdio Pro,
+o Pinta e o Molda. O player da aula passa a fonte da leitura da aula para
+`createAdultLessonDraftScope({ source })`. Em `legacy`, a nuvem V1 de sempre. Prova de navegador:
+`tests/virada-v6-aula-browser.mjs`. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V6".
+
 ## Exclusão definitiva do perfil da criança (06/12/2026)
 
 - **Cartão:** `_components/learner-removal.tsx` tem o `LearnerRemovalCard`, na aba Perfil da criança

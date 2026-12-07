@@ -1,5 +1,11 @@
 # @sistemazero/studio
 
+## Virada, lote V6 (07/12/2026)
+
+A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell
+(`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
+transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
+
 ## Jogo de Treino: extensão com áreas próprias (04/12/2026)
 
 Extensão oficial `jogo-de-treino` (`official-extensions/training-game/`, blocos `sz_jt_*`, motor

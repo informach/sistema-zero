@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## Virada, lote V6 (07/12/2026)
+
+A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell
+(`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
+transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
+
 ## LG05 — oficina única, autoria 9 (27/11/2026)
 
 Plano e recibos: `docs/superpowers/plans/2026-11-27-lg05-regras-projecoes.md`. O contrato desta fonte é leitor causal 8, gravador 8 e teto nativo 9, definido uma vez em `pinta-workshop-capabilities.ts` e usado pelos hosts Kids, adulto e Arquipélago. A promoção do gravador depende da implantação prévia de todos os leitores e da imagem compatível; preparar a fonte não comprova implantação.

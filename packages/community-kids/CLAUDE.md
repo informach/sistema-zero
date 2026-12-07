@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Virada, lote V6: a porta dos clientes (07/12/2026)
+
+As páginas do Estúdio, do Estúdio Pro, do Pinta e do Molda passam `creationSource` (de
+`/members/access`) ao editor; os players da aula (curso e oficina) escolhem o rascunho pela leitura
+da aula (`lessonDraftCloudForSource`). Em `legacy`, a nuvem V1 de sempre. Prova de navegador:
+`tests/virada-v6-aula-browser.mjs`. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V6".
+
 ## O aceite conjunto da Escola (06/12/2026, lote C5)
 
 O K3 (`components/escola/school-activity-view.tsx`) diz "A turma só vê se você mandar para o mural
