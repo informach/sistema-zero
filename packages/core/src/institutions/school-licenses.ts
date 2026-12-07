@@ -11,7 +11,7 @@
  *   pessoa e escola, enquanto o vínculo de equipe está aceito.
  * - A regra do Zappy da escola chega ao Kids junto das chaves dos pais (`SchoolAiChatControl`).
  *
- * Sem zod e sem nada de servidor: roda no navegador. O serviço das escolas monta os pedidos; o
+ * Sem nada de servidor: roda no navegador. O serviço das escolas monta os pedidos; o
  * Members confere de novo com as réguas daqui.
  */
 
@@ -24,6 +24,7 @@ import {
   type SchoolZappyRule,
 } from './school'
 import type { SchoolClassSessionStatusView } from './school-activities'
+import { suggestedSchoolClassAgeBand } from './school-age-bands'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const DAY = /^\d{4}-\d{2}-\d{2}$/
@@ -265,7 +266,10 @@ export function parseSchoolClassSessionStatus(input: unknown): SchoolClassSessio
   } = status
   if (!isUuid(institutionId) || !isUuid(classId)) return null
   if (typeof grade !== 'string' || !GRADE.test(grade) || !isSchoolZappyRule(zappy)) return null
-  if (!isSchoolClassAgeBand(ageBand)) return null
+  // Trilhas por faixa (U3): a faixa da turma. O serviço das escolas anterior ainda não a manda (na
+  // janela da publicação, os dois sobem juntos): vale a faixa sugerida pelo ano escolar, a mesma
+  // que a turma ganhou na migração. A faixa que vem e não é de turma é resposta torta.
+  if (ageBand !== undefined && !isSchoolClassAgeBand(ageBand)) return null
   if (typeof open !== 'boolean' || typeof zappyWindow !== 'boolean' || typeof zappyOn !== 'boolean')
     return null
   if (sessionId !== null && !isUuid(sessionId)) return null
@@ -274,7 +278,7 @@ export function parseSchoolClassSessionStatus(input: unknown): SchoolClassSessio
     institutionId: institutionId.toLowerCase(),
     classId: classId.toLowerCase(),
     grade: grade as InstitutionGrade,
-    ageBand,
+    ageBand: ageBand ?? suggestedSchoolClassAgeBand(grade as InstitutionGrade),
     zappy,
     open,
     sessionId: sessionId === null ? null : sessionId.toLowerCase(),

@@ -705,7 +705,7 @@ describe('quem dá aula na turma', () => {
   test('U3: o ranking da turma nos tablets, também por quem dá aula nela (aba Combinados)', async () => {
     const ctx = await montar()
     const { service, A } = ctx
-    const { quinto, sexto } = await anoComTurmas(ctx)
+    const { ano, quinto, sexto } = await anoComTurmas(ctx)
     await service.addTeacher(A, quinto.id, PAULA, gestao)
     // A professora liga o ranking da turma dela; repetir não muda nada.
     expect(
@@ -728,6 +728,11 @@ describe('quem dá aula na turma', () => {
     await service.closeClass(A, sexto.id, gestao)
     expect(
       await falha(() => service.setClassRanking(A, sexto.id, { enabled: false }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    // O ano letivo que terminou não muda mais o ranking (a leitura dele também recusa).
+    await service.updateYear(A, ano.id, { status: 'encerrado' }, gestao)
+    expect(
+      await falha(() => service.setClassRanking(A, quinto.id, { enabled: false }, gestao)),
     ).toBeInstanceOf(SchoolConflictError)
   })
 })

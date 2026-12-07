@@ -31,9 +31,15 @@ export function CombinadosTab({
         <section className="escola-card" aria-labelledby="ranking-turma">
           <h2 id="ranking-turma">Ranking da turma</h2>
           <ClassRankingSwitch classId={klass.id} enabled={klass.rankingEnabled} />
+          {klass.ageBand === 'faisca' ? (
+            <Tip icon="info">
+              Na faixa Faísca, o ranking começa desligado para cada aluno (o guia pede não fazer
+              competição nessa idade). Só aparece quem a família ligar.
+            </Tip>
+          ) : null}
           {on && ranking.hiddenCount > 0 ? (
             <Tip icon="info">
-              {`${plural(ranking.hiddenCount, 'aluno não aparece', 'alunos não aparecem')}, porque a família desligou o ranking. ${ranking.hiddenCount === 1 ? 'Ele continua' : 'Eles continuam'} ganhando XP normalmente, e ninguém da turma sabe quem ${ranking.hiddenCount === 1 ? 'é' : 'são'}.`}
+              {`${plural(ranking.hiddenCount, 'aluno não aparece', 'alunos não aparecem')}: a família desligou o ranking ou a faixa começa sem ele. ${ranking.hiddenCount === 1 ? 'Ele continua' : 'Eles continuam'} ganhando XP normalmente, e ninguém da turma sabe quem ${ranking.hiddenCount === 1 ? 'é' : 'são'}.`}
             </Tip>
           ) : null}
         </section>
@@ -49,7 +55,7 @@ export function CombinadosTab({
               </Chip>
             </div>
             {ranking.entries.length === 0 ? (
-              <p className="escola-sub">Ninguém da turma ganhou XP neste mês ainda.</p>
+              <p className="escola-sub">Ninguém da turma aparece no ranking agora.</p>
             ) : (
               <ol className="escola-ranking">
                 {ranking.entries.map((entry) => (
@@ -68,7 +74,8 @@ export function CombinadosTab({
               </ol>
             )}
             <p className="escola-sm escola-sub">
-              Você vê o nome de cada aluno. No tablet, os alunos veem só os apelidos.
+              Você vê o nome de cada aluno. No tablet, os colegas veem só o primeiro nome e a
+              inicial do sobrenome.
             </p>
           </section>
         ) : null}
@@ -79,10 +86,10 @@ export function CombinadosTab({
           <IconList
             icon="check"
             items={[
-              'Começa desligado em toda turma nova.',
-              'Conta o XP de tudo o que o aluno faz, na escola e em casa.',
+              'A turma nova vem com o ranking desligado, a não ser que a escola ligue ao criar.',
+              'Conta o XP do mês de tudo o que o aluno faz, na escola e em casa.',
               'A escolha da família vale aqui também: quem a família tirou do ranking não aparece.',
-              'Para o aluno que só tem o perfil da escola, vale a escolha da escola.',
+              'Na faixa Faísca, cada aluno começa fora do ranking (o padrão da faixa).',
             ]}
           />
         </section>

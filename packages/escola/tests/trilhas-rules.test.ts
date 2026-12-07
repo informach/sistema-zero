@@ -125,5 +125,8 @@ describe('as Trilhas do professor (U3)', () => {
       '/atividades/atribuir?aula=aula-1&turma=turma-1',
     )
     expect(assignHref({ activityId: 'atv-1' }, null)).toBe('/atividades/atribuir?atividade=atv-1')
+    expect(assignHref({ activityId: 'atv-1' }, null, { someStudents: true })).toBe(
+      '/atividades/atribuir?atividade=atv-1&para=alunos',
+    )
   })
 })

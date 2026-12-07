@@ -1,4 +1,4 @@
-import { AGE_BAND_DEFINITIONS, compareAgeBands } from '@sistemazero/core/age-bands'
+import { AGE_BAND_DEFINITIONS, type AgeBand, compareAgeBands } from '@sistemazero/core/age-bands'
 import { bnccComponentLabel } from '@sistemazero/core/bncc'
 import type {
   SchoolActivityView,
@@ -17,8 +17,8 @@ import { toClasses } from './teaching'
  * a BNCC por componente e os endereços de fazer e de atribuir.
  */
 
-/** O nome da faixa (o padrão do core). */
-export function bandName(band: SchoolClassAgeBand): string {
+/** O nome da faixa (o padrão do core); a dos desafios do Visionário é a Realizador. */
+export function bandName(band: AgeBand): string {
   return AGE_BAND_DEFINITIONS[band].defaultName
 }
 
@@ -136,14 +136,19 @@ export function trilhasHref(query: {
   return `/trilhas?${params}`
 }
 
-/** Atribuir uma aula do curso ou a atividade da Biblioteca Escolar (o P5, com a turma escolhida). */
+/**
+ * Atribuir uma aula do curso ou a atividade da Biblioteca Escolar (o P5, com a turma escolhida). O
+ * desafio vai com `para=alunos`: o P5 abre em "alguns alunos".
+ */
 export function assignHref(
   content: { lessonId: string } | { activityId: string },
   classId: string | null,
+  options: { someStudents?: boolean } = {},
 ): string {
   const params = new URLSearchParams(
     'lessonId' in content ? { aula: content.lessonId } : { atividade: content.activityId },
   )
   if (classId) params.set('turma', classId)
+  if (options.someStudents) params.set('para', 'alunos')
   return `/atividades/atribuir?${params}`
 }

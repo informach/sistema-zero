@@ -162,8 +162,8 @@ limites: `docs/implantacao/escola/README.md`, seção A3.
   de novo em cada leitura e escrita.
 - **Leituras.** Do espaço: `readMyClasses`, `readClassStudents`, `readActivity`, `readResults` (60 por
   página, a turma inteira), `readThread` e `readClassSession` em `server/school-reads.ts`. Do Members
-  (`server/teaching-reads.ts`, só a sessão do app Escola com vínculo de equipe): `readJourney`,
-  `readLessonCards` (POST, até 20), `readLibrary`, `readFormation` e `readOwnCertificates`. Mesma régua
+  (`server/teaching-reads.ts`, só a sessão do app Escola com vínculo de equipe): `readBandTracks`
+  (as Trilhas, U3), `readLessonCards` (POST, até 20), `readLibrary`, `readFormation` e `readOwnCertificates`. Mesma régua
   da forma do corpo: corpo torto é `{ok:false, status: 502}` e cartão de erro daquela parte.
 - **Só o que a escola contratou.** O P3 só lê o catálogo da Biblioteca Escolar quando alguma turma de
   quem lê está coberta (`libraryCovered`); o P5 só oferece as turmas cobertas para a atividade da

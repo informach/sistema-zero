@@ -51,6 +51,11 @@ export interface AtribuirFormProps {
   students: SchoolClassStudentView[] | null
   /** O endereço desta tela sem a turma (para trocar de turma). */
   baseHref: string
+  /**
+   * Trilhas por faixa (U3): o formulário abre em "alguns alunos" quando vem de um desafio da faixa
+   * (`?para=alunos`); senão, na turma toda.
+   */
+  initialAudience?: 'turma' | 'alunos'
 }
 
 export function AtribuirForm(props: AtribuirFormProps) {
@@ -58,7 +63,7 @@ export function AtribuirForm(props: AtribuirFormProps) {
   // O mesmo id só para repetir o mesmo pedido (a turma, quem recebe, o conteúdo e o botão); o
   // formulário continua montado quando a turma troca no endereço, então o id não pode ser dele.
   const request = useRef<{ key: string; id: string } | null>(null)
-  const [audience, setAudience] = useState<'turma' | 'alunos'>('turma')
+  const [audience, setAudience] = useState<'turma' | 'alunos'>(props.initialAudience ?? 'turma')
   const [picked, setPicked] = useState<string[]>([])
   const [instruction, setInstruction] = useState('')
   const [dueOn, setDueOn] = useState('')

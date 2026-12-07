@@ -46,6 +46,8 @@ export interface TrilhasData {
 
 const SUBTITLE =
   'As trilhas da faixa das suas turmas. Faça cada item com a sua conta e atribua às turmas.'
+/** A aba das trilhas sem área visível (sem área ou com a área arquivada). */
+const OTHER_AREA = 'outras'
 /** Quantos itens a trilha mostra antes do "E mais" (a prancha mostra cinco). */
 const SHOWN = 5
 
@@ -54,7 +56,7 @@ function Pills({ data }: { data: TrilhasData }) {
   const others = otherBands(mine)
   const inOthers = others.includes(data.band)
   return (
-    <div className="escola-pills">
+    <nav aria-label="Faixas" className="escola-pills">
       {(data.classBands ?? []).map(({ band, classNames }) => (
         <a
           key={band}
@@ -66,10 +68,10 @@ function Pills({ data }: { data: TrilhasData }) {
         </a>
       ))}
       <details className="escola-pill-more" open={inOthers}>
-        <summary className="escola-pill" aria-current={inOthers ? 'page' : undefined}>
+        <summary className="escola-pill">
           {inOthers ? `Outras faixas · ${bandName(data.band)}` : 'Outras faixas'}
         </summary>
-        <nav aria-label="Outras faixas" className="escola-pills">
+        <div className="escola-pills">
           {others.map((band) => (
             <a
               key={band}
@@ -80,9 +82,9 @@ function Pills({ data }: { data: TrilhasData }) {
               {bandName(band)}
             </a>
           ))}
-        </nav>
+        </div>
       </details>
-    </div>
+    </nav>
   )
 }
 
@@ -90,10 +92,13 @@ function ItemActions({
   data,
   item,
   label,
+  someStudents = false,
 }: {
   data: TrilhasData
   item: SchoolBandTrackItemView
   label: string
+  /** O desafio: o P5 abre em "alguns alunos". */
+  someStudents?: boolean
 }) {
   const open = trilhasHref({
     faixa: data.band,
@@ -122,7 +127,7 @@ function ItemActions({
         <a
           className="escola-btn"
           data-size="sm"
-          href={assignHref({ activityId: item.id }, data.classId)}
+          href={assignHref({ activityId: item.id }, data.classId, { someStudents })}
           aria-label={`${label}: ${item.title}`}
         >
           {label}
@@ -132,7 +137,16 @@ function ItemActions({
   )
 }
 
-function ItemCard({ data, item }: { data: TrilhasData; item: SchoolBandTrackItemView }) {
+function ItemCard({
+  data,
+  item,
+  challenge,
+}: {
+  data: TrilhasData
+  item: SchoolBandTrackItemView
+  /** O item aberto é um desafio da faixa: atribuir abre em "alguns alunos". */
+  challenge: boolean
+}) {
   const time = itemTime(item)
   const groups = bnccGroups(item.bnccCodes)
   const socio = socioLabels(item)
@@ -155,7 +169,7 @@ function ItemCard({ data, item }: { data: TrilhasData; item: SchoolBandTrackItem
           <a
             className="escola-btn"
             data-size="sm"
-            href={assignHref({ activityId: item.id }, data.classId)}
+            href={assignHref({ activityId: item.id }, data.classId, { someStudents: challenge })}
           >
             Atribuir
           </a>
@@ -191,7 +205,9 @@ function ItemCard({ data, item }: { data: TrilhasData; item: SchoolBandTrackItem
                 <a
                   className="escola-btn"
                   data-size="sm"
-                  href={assignHref({ lessonId: lesson.lessonId }, data.classId)}
+                  href={assignHref({ lessonId: lesson.lessonId }, data.classId, {
+                    someStudents: challenge,
+                  })}
                   aria-label={`Atribuir a aula ${lesson.number}: ${lesson.title}`}
                 >
                   Atribuir
@@ -216,19 +232,32 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
         <ErrorCard title="As trilhas não carregaram agora." />
       </>
     )
-  const area = view.areas.find((a) => a.slug === data.area)?.slug ?? view.areas[0]?.slug ?? null
-  const tracks = view.tracks.filter((track) => track.areaSlug === area || area === null)
-  const allItems = [...view.tracks.flatMap((t) => t.items), ...(view.challenges?.items ?? [])]
+  // A trilha sem área (ou com a área arquivada) fica na aba "Outras", nunca fora de alcance.
+  const known = new Set(view.areas.map((a) => a.slug))
+  const orphan = view.tracks.some((track) => !track.areaSlug || !known.has(track.areaSlug))
+  const tabs = orphan ? [...view.areas, { slug: OTHER_AREA, name: 'Outras' }] : view.areas
+  const area = tabs.find((a) => a.slug === data.area)?.slug ?? tabs[0]?.slug ?? null
+  const tracks = view.tracks.filter((track) =>
+    area === OTHER_AREA
+      ? !track.areaSlug || !known.has(track.areaSlug)
+      : track.areaSlug === area || area === null,
+  )
+  const ownItems = view.tracks.flatMap((t) => t.items)
   const opened =
-    allItems.find((item) => item.id === data.item) ??
+    ownItems.find((item) => item.id === data.item) ??
+    view.challenges?.items.find((item) => item.id === data.item) ??
     suggestedItem(tracks.flatMap((track) => track.items))
+  const openedIsChallenge =
+    opened !== null &&
+    !ownItems.some((item) => item.id === opened.id) &&
+    Boolean(view.challenges?.items.some((item) => item.id === opened.id))
   return (
     <>
       {head}
       <Pills data={data} />
-      {view.areas.length > 1 ? (
+      {tabs.length > 1 ? (
         <nav className="escola-tabs" aria-label="Áreas">
-          {view.areas.map((item) => (
+          {tabs.map((item) => (
             <a
               key={item.slug}
               className="escola-tab"
@@ -255,6 +284,12 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
           <div className="escola-wide">
             {tracks.map((track) => {
               const done = track.items.filter((item) => item.done).length
+              // A atividade não tem conclusão da conta: a contagem do feito é dos cursos.
+              const courses = track.items.filter((item) => item.kind === 'course').length
+              const doneLabel =
+                courses === track.items.length
+                  ? `você fez ${done}`
+                  : `você fez ${done} de ${plural(courses, 'curso', 'cursos')}`
               const current = track.items.findIndex((item) => !item.done)
               const shown = data.all
                 ? track.items
@@ -269,7 +304,7 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
                   <div className="escola-spread">
                     <h2 id={`trilha-${track.id}`}>{track.name}</h2>
                     <span className="escola-chip">
-                      {`${plural(track.items.length, 'item', 'itens')} · você fez ${done}`}
+                      {`${plural(track.items.length, 'item', 'itens')} · ${doneLabel}`}
                     </span>
                   </div>
                   <ol className="escola-track">
@@ -285,7 +320,11 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
                         <span className="escola-grow">
                           <b>{item.title}</b>
                           <span className="escola-sm escola-sub">
-                            {item.done ? <span className="sr-only">Feito. </span> : null}
+                            {item.done ? (
+                              <span className="sr-only">Feito. </span>
+                            ) : index === current ? (
+                              <span className="sr-only">Próximo. </span>
+                            ) : null}
                             {itemLine(item, itemUse(item, data.activities))}
                           </span>
                         </span>
@@ -334,7 +373,12 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
                           {itemLine(item, itemUse(item, data.activities))}
                         </span>
                       </span>
-                      <ItemActions data={data} item={item} label="Atribuir a alguns alunos" />
+                      <ItemActions
+                        data={data}
+                        item={item}
+                        label="Atribuir a alguns alunos"
+                        someStudents
+                      />
                     </li>
                   ))}
                 </ul>
@@ -342,7 +386,7 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
             ) : null}
           </div>
           <aside className="escola-narrow" aria-label="O item aberto e o guia da faixa">
-            {opened ? <ItemCard data={data} item={opened} /> : null}
+            {opened ? <ItemCard data={data} item={opened} challenge={openedIsChallenge} /> : null}
             <section className="escola-card" aria-labelledby="trilhas-guia">
               <h2 id="trilhas-guia">{`Guia da faixa ${bandName(data.band)}`}</h2>
               <p className="escola-sm escola-sub">

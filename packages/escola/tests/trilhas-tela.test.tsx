@@ -110,7 +110,7 @@ describe('as Trilhas do professor (U3)', () => {
     expect(text).toContain('Outras faixas')
     expect(screen.getByRole('navigation', { name: 'Áreas' }).textContent).toContain('Matemática')
     const trilha = screen.getByRole('region', { name: 'Criação de Jogos · Explorador' })
-    expect(within(trilha).getByText('7 itens · você fez 1')).toBeTruthy()
+    expect(within(trilha).getByText('7 itens · você fez 1 de 6 cursos')).toBeTruthy()
     expect(within(trilha).queryByText('O Lago') === null).toBe(true)
     expect(trilha.textContent).toContain('E mais 2 itens, até O Lago.')
     // A outra área não aparece junto.
@@ -154,7 +154,36 @@ describe('as Trilhas do professor (U3)', () => {
     render(<TrilhasView data={data()} />)
     const desafios = screen.getByRole('region', { name: 'Desafios desta faixa' })
     expect(desafios.textContent).toContain('Da trilha Construtor')
+    // O curso de desafio abre o cartão; as aulas dele vão ao P5 em "alguns alunos".
     expect(within(desafios).getByRole('link', { name: /Atribuir a alguns alunos/ })).toBeTruthy()
+    cleanup()
+    render(<TrilhasView data={data({ item: item(9, 'x').id })} />)
+    expect(
+      screen.getByRole('link', { name: 'Atribuir a aula 91: Aula 91' }).getAttribute('href'),
+    ).toBe(`/atividades/atribuir?aula=${lesson(91).lessonId}&turma=${TURMA}&para=alunos`)
+  })
+
+  test('a trilha sem área visível fica na aba Outras; a contagem do feito é dos cursos', () => {
+    const solta = {
+      ...tracks.tracks[1]!,
+      id: 'dddddddd-dddd-4ddd-8ddd-000000000009',
+      name: 'Trilha solta',
+      areaSlug: null,
+    }
+    render(
+      <TrilhasView
+        data={data({
+          tracks: { ...tracks, tracks: [...tracks.tracks, solta] },
+          area: 'outras',
+        })}
+      />,
+    )
+    expect(screen.getByRole('navigation', { name: 'Áreas' }).textContent).toContain('Outras')
+    expect(screen.getByRole('region', { name: 'Trilha solta' })).toBeTruthy()
+    cleanup()
+    render(<TrilhasView data={data()} />)
+    // A trilha tem uma atividade: "você fez 1 de 6 cursos".
+    expect(document.body.textContent ?? '').toContain('7 itens · você fez 1 de 6 cursos')
   })
 
   test('sem trilha publicada e sem leitura: o recado certo, nunca uma lista inventada', () => {

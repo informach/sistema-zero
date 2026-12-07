@@ -81,7 +81,8 @@ export default async function AtribuirPage({
       if (!klass) data = { state: 'sem-turma', library }
       else {
         const students = await readClassStudents(access.link.institutionId, klass.id)
-        const param = lessonId ? `aula=${lessonId}` : `atividade=${activityId}`
+        const someStudents = query.para === 'alunos'
+        const param = `${lessonId ? `aula=${lessonId}` : `atividade=${activityId}`}${someStudents ? '&para=alunos' : ''}`
         data = {
           state: 'pronto',
           content,
@@ -89,6 +90,7 @@ export default async function AtribuirPage({
           classId: klass.id,
           students: students.ok ? students.data.students : null,
           baseHref: `/atividades/atribuir?${param}`,
+          initialAudience: someStudents ? 'alunos' : 'turma',
         }
       }
     }

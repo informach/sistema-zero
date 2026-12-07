@@ -688,11 +688,12 @@ Revisão da A4 (05/12/2026):
 com a mesma régua do G12 (`assertSchoolStaffSession`: app Escola, vínculo de equipe, conta adulta, sem
 Kids e sem suporte; a rota da BNCC passou a usar a mesma função):
 
-- `GET /members/school/journey?level=`: os postos do currículo publicado (`publishedCurriculum` do Kids)
-  e o posto pedido, com o curso 2D, o 3D e a missão no ar (só o canônico da Jornada), as aulas
-  publicadas numeradas como na execução e as conclusões da PRÓPRIA conta (`adult_account`). Revisão
-  da A3: a política da Jornada sendo preparada ou não publicada (`KidsJourneyInitializingError`,
-  `KidsJourneyUnavailableError`) é a vista vazia `{stages: [], stage: null}`, não 503.
+- `GET /members/school/band-tracks?band=` (trilhas por faixa, U3; substituiu o `journey`): as trilhas
+  publicadas do Kids na faixa pedida (a Realizador e a faixa torta são 400), só com o curso canônico
+  das crianças publicado e a atividade no ar, as aulas de cada curso (as que a escola atribui), a BNCC
+  do curso e das aulas, as competências do curso, a conclusão da PRÓPRIA conta, os desafios (os itens
+  marcados nas trilhas seguintes, da faixa à frente), as áreas em uso e o guia da faixa (só o curso que
+  abre no Escola). `POST /members/school/curriculum-refs` soma a BNCC do curso e traz `socioSkills`.
 - `POST /members/school/lessons` `{lessonIds}` (até 20): o cartão de cada aula (curso, número, tempo,
   BNCC, a conclusão da conta e `tabletCompletion`, pela régua `schoolLessonGated` do E6).
 - `GET /members/school/library`: a Biblioteca Escolar publicada (`biblioteca-escolar`) com o resumo de

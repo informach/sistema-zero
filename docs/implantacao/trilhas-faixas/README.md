@@ -373,8 +373,20 @@ fast-forward, sem push.
   virou `trilhas` (308 dos endereços antigos), o curso não trava mais pela Jornada e os textos da
   Escola deixaram de falar em Jornada. A leitura da BNCC das aulas no relatório soma a do curso e
   traz as competências socioemocionais.
-- Pendências: o relatório no formato da prancha Esc-Relatorio; os nomes das faixas no Escola são os
-  padrões do core (o Família já lê o catálogo da autoria).
+- U3d (81dca84c45): o relatório da turma no formato da prancha Esc-Relatorio (a turma com a faixa,
+  o 1º trimestre e o ano todo, os quatro números, as habilidades com o filtro por componente e as
+  competências; "sozinhos" e "com apoio" pelo registro de cada atividade e aula).
+- Revisão do U3 corrigida: o tipo da faixa dos desafios, a aba Combinados sem culpar a família pelo
+  padrão da faixa (e o aviso da Faísca), "Atribuir a alguns alunos" abrindo o P5 em "alguns alunos"
+  (`?para=alunos`), a aba "Outras" para a trilha sem área visível, a contagem do feito pelos cursos, a
+  chave do ranking recusada fora do ano letivo, a turma travada ao mudar faixa e Zappy, e a leitura do
+  status da turma aceitando o serviço das escolas anterior (sem a faixa, vale a sugerida pelo ano)
+  na janela da publicação.
+- Para o lote F: juntar as migrations 0037 (dados) e 0038 (check) numa só ao regerar (a janela entre
+  as duas deixa o institutions antigo gravar uma escolha que o check recusa).
+- Pendências: os nomes das faixas no Escola são os padrões do core (o Família já lê o catálogo da
+  autoria); o layout do tablet lê o ranking inteiro só para decidir o item do menu (custo, não erro);
+  não há roteiro de navegador das Trilhas no CI (só happy-dom).
 
 ### Integração na staging (para o lote F)
 - Combinado com a frente da virada das criações (07/12): ela fica com as migrations 0291 a 0293 do

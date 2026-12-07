@@ -64,7 +64,9 @@ describe('a aba Combinados da turma (U3)', () => {
     expect(text).toContain('Duda P.')
     expect(text).toContain('Davi Moura')
     expect(text).toContain('1.320 XP')
-    expect(text).toContain('3 alunos não aparecem, porque a família desligou o ranking.')
+    expect(text).toContain(
+      '3 alunos não aparecem: a família desligou o ranking ou a faixa começa sem ele.',
+    )
     expect(screen.getByRole('switch').getAttribute('aria-checked')).toBe('true')
   })
 

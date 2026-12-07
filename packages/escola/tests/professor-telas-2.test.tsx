@@ -227,6 +227,27 @@ describe('A3: P5 Atribuir atividade', () => {
       `/trilhas?turma=${data.T5A}`,
     )
   })
+
+  test('U3: vindo de um desafio da faixa, o P5 abre em "alguns alunos"', () => {
+    render(
+      <AtribuirView
+        data={{
+          state: 'pronto',
+          content: conteudo,
+          classes: data.myClasses.map((c) => ({ id: c.id, name: c.name, students: c.students })),
+          classId: data.T5A,
+          students: data.roster,
+          baseHref: `/atividades/atribuir?aula=${data.AULA_3}&para=alunos`,
+          initialAudience: 'alunos',
+        }}
+      />,
+    )
+    const radios = screen.getAllByRole('radio') as HTMLInputElement[]
+    expect(radios.filter((radio) => radio.checked).length).toBe(1)
+    expect(radios.find((radio) => radio.checked)?.closest('label')?.textContent ?? '').toContain(
+      'alunos',
+    )
+  })
 })
 
 describe('A3: P6 Em sala', () => {

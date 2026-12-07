@@ -12,7 +12,7 @@ import { CertificateDownload } from './certificate-download'
 /**
  * P9 Formação: as trilhas da formação (cursos específicos do Escola, publicados pela equipe do
  * Sistema Zero) com o progresso da própria conta, os encontros da implantação, o caminho para as
- * professor e os certificados das trilhas concluídas. A4: "Continuar" e "Começar" abrem a próxima
+ * Trilhas e os certificados das trilhas concluídas. A4: "Continuar" e "Começar" abrem a próxima
  * aula da trilha no Escola (`/formacao/cursos/<trilha>/aulas/<aula>`), pela licença do professor.
  */
 export interface FormacaoData {

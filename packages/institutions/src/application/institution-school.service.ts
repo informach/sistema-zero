@@ -78,6 +78,7 @@ const MESSAGES = {
   zappyRule: 'Escolha como fica a conversa com o Zappy.',
   ageBand: 'Escolha a faixa etária da turma.',
   ranking: 'Diga se o ranking da turma aparece nos tablets.',
+  rankingPast: 'O ano letivo desta turma já terminou: o ranking não muda mais.',
   ageBandPast: 'A faixa de uma turma de um ano letivo que já terminou não muda.',
   classClosed: 'Esta turma já foi encerrada.',
   teacherRole: 'Só professores e a coordenação da escola dão aula numa turma.',
@@ -466,7 +467,13 @@ export class InstitutionSchoolService {
     if (input.rankingEnabled !== undefined) patch.rankingEnabled = rankingOf(input.rankingEnabled)
     const view = await this.access.write(institutionId, actor, async (tx) => {
       if (patch.capacity !== undefined) await tx.lockSeats()
-      const current = await this.findClass(tx, classId)
+      // A faixa e a escolha do Zappy dependem uma da outra: a linha fica travada para duas mudanças
+      // ao mesmo tempo não caírem no check do banco (500) em vez da régua daqui (400).
+      const current = await this.findClass(
+        tx,
+        classId,
+        patch.ageBand !== undefined || patch.zappyRule !== undefined ? 'update' : undefined,
+      )
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
       // A faixa de quem já saiu da turma é o piso dele: depois do ano letivo, ela não muda mais.
       if (patch.ageBand !== undefined && patch.ageBand !== current.ageBand) {
@@ -523,6 +530,14 @@ export class InstitutionSchoolService {
       if (role === 'professor' && !current.teacherIds.includes(actor.userId))
         throw new SchoolNotFoundError(MESSAGES.class)
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
+      // A turma de um ano que já terminou não lê mais o ranking (409 na leitura): não liga também.
+      const year = await tx.findYear(current.schoolYearId, 'share')
+      if (
+        !year ||
+        year.status === 'encerrado' ||
+        (year.status === 'ativo' && year.endsOn < saoPauloDayKey(this.clock()))
+      )
+        throw new SchoolConflictError(MESSAGES.rankingPast)
       if (current.rankingEnabled === enabled) return this.classView(tx, current)
       const updated = await tx.updateClass(classId, { rankingEnabled: enabled })
       if (!updated) throw new SchoolConflictError(MESSAGES.classClosed)

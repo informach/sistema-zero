@@ -115,15 +115,16 @@ describe('a regra do Zappy da escola', () => {
       ageBand: 'inventor',
       zappyOn: false,
     })
-    // Sem a faixa da turma (ou com a Realizador, que não é de turma), a resposta é torta.
+    // A Realizador não é faixa de turma: a resposta é torta.
     expect(
       parseSchoolClassSessionStatus({ status: status('ef6', 'em_aula', false, 'realizador') }),
     ).toBeNull()
+    // Na janela da publicação, o serviço das escolas anterior não manda a faixa: vale a sugerida.
     expect(
       parseSchoolClassSessionStatus({
         status: { ...status('ef6', 'em_aula', false), ageBand: undefined },
-      }),
-    ).toBeNull()
+      })?.ageBand,
+    ).toBe('inventor')
     expect(parseSchoolClassSessionStatus({ status: status('ef10', 'em_aula', false) })).toBeNull()
     expect(parseSchoolClassSessionStatus({ status: status('ef6', 'sempre', false) })).toBeNull()
     expect(parseSchoolClassSessionStatus(null)).toBeNull()
