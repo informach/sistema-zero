@@ -5,6 +5,7 @@ import type {
 } from '@sistemazero/core/activity-guidance'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { act } from 'react'
+import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
 import { GuideContent } from '../src/components/familia/learn/libraries/guide-panel'
 import { LibrariesClient } from '../src/components/familia/learn/libraries/libraries-client'
 import {
@@ -286,6 +287,62 @@ afterEach(() => {
 })
 
 describe('a aba das bibliotecas de um filho', () => {
+  test('pela faixa do filho: da faixa, os desafios (a seguinte) e todas as idades', async () => {
+    install({})
+    const base = globalThis.fetch
+    const item = (id: string, title: string, ageBand: string | null) => ({
+      activityId: id,
+      revisionId: REVISION,
+      number: 1,
+      title,
+      publishedAt: '2026-12-01T12:00:00.000Z',
+      variants: [{ id: VARIANT, title: 'Completar a regra' }],
+      levels: null,
+      ageBand,
+      learningArea: 'matematica',
+    })
+    globalThis.fetch = Object.assign(
+      mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const path = String(input)
+        if (path === '/api/familia/children-stats')
+          return Response.json({ children: [{ ...parentDashboardFixture(THEO.id) }] })
+        if (path.includes('libraryId='))
+          return Response.json({
+            kind: 'activities',
+            libraryId: LIBRARY,
+            page: {
+              items: [
+                item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', 'Loja de balas', 'explorador'),
+                item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2', 'Loja de figurinhas', 'construtor'),
+                item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3', 'Sem faixa', null),
+              ],
+              nextCursor: null,
+              hasMore: false,
+            },
+          })
+        return base(input, init)
+      }),
+      { preconnect: originalFetch.preconnect },
+    )
+    render(
+      <LibrariesClient
+        viewerId={VIEWER}
+        kids={[THEO]}
+        child={THEO}
+        areaNames={{ matematica: 'Matemática' }}
+      />,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: /Jogos de treino/ }))
+    expect(await screen.findByText('Loja de balas')).toBeTruthy()
+    expect(screen.getByText('Matemática · Explorador')).toBeTruthy()
+    expect(screen.queryByText('Loja de figurinhas') === null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Desafios' }))
+    expect(await screen.findByText('Loja de figurinhas')).toBeTruthy()
+    expect(screen.getByText('Desafio')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Todas as idades' }))
+    expect(await screen.findByText('Sem faixa')).toBeTruthy()
+  })
+
   test('abre a biblioteca, lê o guia e sugere sem escolher a variante', async () => {
     install({})
     render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)

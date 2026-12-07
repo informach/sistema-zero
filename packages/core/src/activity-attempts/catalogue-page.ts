@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import { ActivityLevelRangeSchema } from '../activity-library/record'
+import { AgeBandSchema } from '../age-bands'
+import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
 import { IdentityUuidSchema } from '../identity'
 
 export const ACTIVITY_CATALOGUE_PAGE_LIMIT = 20
@@ -61,6 +63,13 @@ export const ActivityCatalogueItemSchema = z.strictObject({
     .max(100),
   /** Nível da ficha (a criança vê o número); `null` na revisão sem ficha. Nunca trava. */
   levels: ActivityLevelRangeSchema.nullable(),
+  /**
+   * Trilhas por faixa (U2, "Sugerir atividade pela faixa"): a faixa e a área da trilha, da ficha;
+   * `null` na revisão que ainda não as tem (ausente com members anterior). Só mostram e filtram:
+   * nunca travam.
+   */
+  ageBand: AgeBandSchema.nullable().optional(),
+  learningArea: LearningAreaSlugSchema.nullable().optional(),
 })
 export const ActivityCataloguePageSchema = activityCataloguePageSchema(ActivityCatalogueItemSchema)
 export const GuardianCataloguePageSchema = z.discriminatedUnion('kind', [
