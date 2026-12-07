@@ -239,8 +239,8 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
     libera a vaga ou a turma assim que o pedido fecha (`releaseWorkshopHolds`).
   - ~~Formação mínima e cancelamento da ocorrência~~: feito em 07/12/2026 (mínimo na venda da
     turma, decisão 72 h antes, cancelamento com devolução pelo funil; o texto do ingresso cita o
-    mínimo e o prazo; a vaga paga avisa a turma formando ou cancelada). Fica de fora: a
-    transferência por escolha expressa e o estado da formação no Admin.
+    mínimo e o prazo; a vaga paga avisa a turma formando ou cancelada; o Admin mostra o
+    estado). Fica de fora a transferência por escolha expressa.
   - A venda segue fechada pelo `FAMILY_COMMERCE_ENABLED`, como a assinatura e a biblioteca.
 
 ## Fase 1, item 4: turma exclusiva com convidados (decisão preservada 9)

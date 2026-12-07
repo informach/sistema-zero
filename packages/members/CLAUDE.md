@@ -140,8 +140,9 @@
   texto a frase `liveFormationTermsSentence` (versão `oficina-ingresso-2026-12-v2`).
 - **Família:** a vaga paga mostra se a turma ainda está formando ou foi cancelada
   (`liveFormationNotice` do Core, no catálogo dos pais do member-shell).
-- **Fora:** a transferência para outra turma, só com escolha expressa, fica com a equipe; o Admin
-  não mostra o estado da formação.
+- **Admin:** o editor da turma mostra o estado da formação (`formationStatusText`, em
+  `oficinas/sale-fields.tsx`).
+- **Fora:** a transferência para outra turma, só com escolha expressa, fica com a equipe.
 - **Testes:** Core `tests/live-workshop-formation.test.ts`; members
   `tests/unit/live-workshop-formation.test.ts`, a vitrine em `tests/unit/live-cohort-offers.test.ts`
   e a busca no Postgres em `tests/db/live-seat-hold.test.ts`.

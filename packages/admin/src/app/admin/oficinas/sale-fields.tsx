@@ -1,5 +1,10 @@
 'use client'
-import { type LiveCohortSale, liveCohortSaleIssue } from '@sistemazero/core/live'
+import {
+  type LiveCohort,
+  type LiveCohortSale,
+  liveCohortSaleIssue,
+  liveFormationState,
+} from '@sistemazero/core/live'
 import { useId } from 'react'
 
 /** Referência do preço do ingresso online (hipótese da tabela preparada, não uma regra). */
@@ -48,6 +53,31 @@ export function saleOf(
           ? 'Escreva o mínimo de crianças como um número inteiro, ou deixe em branco.'
           : liveCohortSaleIssue(sale)
   return issue ? { ok: false, error: issue } : { ok: true, sale }
+}
+
+/**
+ * O estado da formação da turma vendida com mínimo, para a equipe (técnica 08, seção 11). `null` =
+ * a turma não depende de formação.
+ */
+export function formationStatusText(
+  cohort: Pick<LiveCohort, 'sale' | 'formation' | 'timeZone'>,
+): string | null {
+  const minimum = cohort.sale?.minimumPaidSeats
+  if (!minimum) return null
+  const state = liveFormationState({ minimumPaidSeats: minimum, formation: cohort.formation })
+  const when = cohort.formation?.decidedAt
+    ? new Intl.DateTimeFormat('pt-BR', {
+        dateStyle: 'short',
+        timeStyle: 'short',
+        timeZone: cohort.timeZone,
+      }).format(new Date(cohort.formation.decidedAt))
+    : null
+  const paid = cohort.formation?.paidSeats ?? null
+  if (state === 'confirmed')
+    return `Turma confirmada${when ? ` em ${when}` : ''}${paid !== null ? `, com ${paid} criança(s) paga(s)` : ''}.`
+  if (state === 'canceled')
+    return `Turma cancelada${when ? ` em ${when}` : ''} por não juntar o mínimo de ${minimum}${paid !== null ? ` (${paid} paga(s))` : ''}. O funil devolve cada pagamento.`
+  return `Turma formando: precisa de ${minimum} criança(s) paga(s) até 72 horas antes do primeiro encontro.`
 }
 
 /**

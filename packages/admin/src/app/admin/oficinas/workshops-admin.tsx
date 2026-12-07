@@ -51,7 +51,13 @@ import { CourseFormDialog } from '../membros/cursos/course-form-dialog'
 import { ContentPlanDialog } from './content-plan-dialog'
 import { EducatorScopesFields } from './educator-scopes-fields'
 import { EnrollmentPicker } from './enrollment-picker'
-import { DEFAULT_OCCURRENCE_PRICE, priceText, SaleFields, saleOf } from './sale-fields'
+import {
+  DEFAULT_OCCURRENCE_PRICE,
+  formationStatusText,
+  priceText,
+  SaleFields,
+  saleOf,
+} from './sale-fields'
 import { type StaffDirectory, TeacherPicker, useStaffUsers } from './teacher-picker'
 
 const field = 'flex flex-col gap-1.5 text-sm font-medium'
@@ -1168,6 +1174,11 @@ function CohortSettingsDialog({
           minimum={minimum}
           onMinimum={setMinimum}
         />
+        {formationStatusText(cohort) ? (
+          <p className="text-sm font-medium" data-formation-status>
+            {formationStatusText(cohort)}
+          </p>
+        ) : null}
       </form>
       {confirmDialog}
     </Dialog>
