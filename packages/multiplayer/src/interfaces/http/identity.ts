@@ -1,0 +1,39 @@
+import { safeEqual } from '@sistemazero/core/security'
+import type { MultiplayerActor } from '../../domain/actor'
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+/** Sessões em nome de outro: perfil de criança na conta, suporte, Kids e o computador da equipe. */
+const DELEGATED_SESSION_HEADERS = [
+  'x-auth-account-id',
+  'x-auth-impersonator-id',
+  'x-auth-kids-context',
+  'x-auth-desktop-device-id',
+] as const
+
+export class HttpAuthError extends Error {
+  constructor(readonly status: 401 | 403) {
+    super(status === 401 ? 'Autenticação necessária' : 'Conta inativa')
+  }
+}
+
+/** Prova de que a chamada veio da borda. Sem token configurado, o serviço não sobe em produção. */
+export function assertInternalCaller(headers: Headers, expected: string | undefined): void {
+  if (!expected) return
+  const provided = headers.get('x-internal-token')
+  if (!provided || !safeEqual(provided, expected)) throw new HttpAuthError(401)
+}
+
+/** Quem pede, só dos `x-auth-*` que a borda injeta. Falha fechada sem id, papel ou situação. */
+export function actorFromGateway(headers: Headers): MultiplayerActor {
+  const id = headers.get('x-auth-user-id'),
+    role = headers.get('x-auth-user-role'),
+    status = headers.get('x-auth-user-status')
+  if (!id || !UUID.test(id) || !role || !status) throw new HttpAuthError(401)
+  if (status !== 'active') throw new HttpAuthError(403)
+  return {
+    subjectId: id.toLowerCase(),
+    accountId: id.toLowerCase(),
+    role,
+    delegatedSession: DELEGATED_SESSION_HEADERS.some((name) => Boolean(headers.get(name))),
+  }
+}
