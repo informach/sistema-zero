@@ -435,6 +435,21 @@ fast-forward, sem push.
   mais em `adult_journey_grants`. Fica o `bootstrap-kids-journey.ts` (a onda de deploy e a admissão
   ainda dependem da política Kids publicada); o currículo dos cursos (`courseCurriculum`) é do FC.
 
+### Cena Viva: o que passou para esta frente (07/12)
+- A frente da Cena Viva integrou C1 a C7 na staging local (ad114f83cc, ff-only, sem push; CI do sha:
+  run 47869258305). Pedido da Helena: esta frente assume daqui o C7b, os erros de CI e as pendências.
+  Desenho e pendências: `docs/implantacao/cena-viva/README.md`.
+- A fazer aqui, depois do lote FC:
+  1. C7b: ligar os 7 cursos (`docs/aulas-interativas/faixa-faisca/<curso>/`: oi-gato,
+     toca-que-eu-pulo, o-caminho-da-estrela, de-novo-de-novo, acende-e-apaga, pega-tres-estrelas,
+     meu-jogo-na-mesa-3d) à trilha Criação de Jogos · Faísca, conforme o Guia de Perfis Pedagógicos.
+  2. Trava das falas gravadas antes de qualquer promoção: projeto com voz gravada pela criança
+     (`fala-<n>`, `recordedSpeechAllowed`) não pode ser publicado nem compartilhado.
+  3. A Faísca só no modo Blocos: a Ponte perde o `auto` das casas.
+  4. `check-models-ready` das peças do Molda na mesa 3D antes de rodar.
+  5. Teste num tablet de verdade (fica com a equipe; aqui, o que der em navegador).
+  6. Com a equipe: vídeos, narração, PDFs, experiências e o quiz sem leitura dos 7 cursos.
+
 ### Integração na staging (para o lote F)
 - Ordem da promoção (revisão do U4): o members sobe ANTES do Admin, do Kids, do Família e do Escola.
   O indicador de aprendizagem trocou `journeyLevels` por `bandCounts` num schema estrito (com o
