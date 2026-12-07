@@ -5378,3 +5378,92 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   CLI de cada passo) e `creation-history-window` (1). Também passaram `creation-source-cut` (2),
   `creation-history` (8), `creation-cut-inventory` (2), `creation-source-writer-guards` (4),
   `admin-subject-tool-usage` (6) e `learning-lesson-creations` (3).
+
+### Virada, lote V5: transportes canônicos (escuro) (commit local)
+
+- **O que é.** Todo sujeito ganha o caminho canônico das criações: a criança da família, o adulto e o
+  perfil da escola. Nada vivo muda. O V1 segue servindo todo mundo até a V7. O caminho canônico da
+  família e do adulto só responde com a fonte global em `canonical`, e nenhum ambiente tem esse modo
+  antes da V7. O perfil da escola é o canário: o caminho dele segue igual.
+- **A regra da fonte (uma só).** `canonicalCreationSourceRefusal` (domínio) e
+  `assertCanonicalCreationSource` (persistência):
+  - `legacy`: 409 `CREATION_REOPEN_REQUIRED`. O V1 é quem serve; o cliente reabre pelo V1. É o mesmo
+    código que o gravador V1 dá com a fonte em `canonical`.
+  - `frozen`: 503 `CREATION_SOURCE_MIGRATING` com `retry-after` (a pausa da virada).
+  - `canonical`: passa.
+  - A conferência usa a mesma trava compartilhada e a mesma linha de controle do gatilho 0219
+    (`FOR SHARE` na escrita; a fotografia na leitura, que é só leitura). Ela lê a linha de controle,
+    não o registro da operação: o leitor do registro da ativação (V2) chega com a V7.
+- **Bloqueio A fechado.** O gravador canônico das ferramentas livres da família e do adulto recusava
+  só na pausa. Agora recusa também em `legacy`, na escrita e na leitura, nos três pontos de entrada do
+  store canônico (`read`, `inspect` e `write`) e no grafo canônico do Pinta. Assim nunca há dois
+  gravadores do mesmo sujeito. O perfil da escola segue a regra dele (`assertLessonCreationSource`).
+  O teste de banco achou o ponto `read` sem a régua (a listagem passava em `legacy`); sem a correção,
+  ele falha.
+- **Os transportes montados (escuros).**
+  - **Ferramentas livres (NativeFree):** Estúdio, Pinta, Molda, as intenções numeradas, a paleta e o
+    Estúdio selado, em `/members/internal/free-creations/{learner,adult}/*`. Toda rota recusa fora de
+    `canonical`, para todo sujeito. As ferramentas livres do perfil da escola estão fechadas hoje e
+    continuam fechadas.
+  - **Grafo causal do Pinta:** `CanonicalPintaCausalService`, em
+    `/members/internal/free-creations/{learner,adult}/pinta/*`, com a mesma régua.
+  - **Rascunhos da aula:** `CanonicalLessonCreationAccess` generaliza a da casa da escola (C3b), em
+    `/members/internal/lesson-creations/:tool/:blockId/{read,download,reserve,intent,confirm,remove}`.
+    O perfil da escola segue a regra do C3b em qualquer modo. A família e o adulto ganham a marca
+    `requireCanonicalSource` no contexto e só passam com `canonical` (conferido de novo na transação).
+    O corpo leva `subjectId` (o sujeito do ator, conferido) para a borda limitar por sujeito. O
+    crachá e a casa da escola seguem nos caminhos deles.
+  - **`lessonDraftSource`:** a família e o adulto recebem `canonical` em `canonical`, `migrating` em
+    `frozen` e nada em `legacy`, como hoje. Se a leitura do modo falha, nada (o V1 recusa sozinho
+    fora do `legacy`). O perfil da escola segue o C3b.
+  - **Gateway:** `canonical-creations-routes.ts`, importado no `gateway.config.ts`. Só `POST`, só o
+    HMAC do member-shell, o teto igual ao do Members. Nenhuma rota aceita JWT, então não há papel a
+    conferir.
+  - **BFF:** member-shell `routes/native-creations.ts` e os atalhos `src/app/api/criacoes/**` no
+    Kids, no Família e no Escola. Os rascunhos da aula (ler, baixar, reservar, confirmar e apagar) e
+    as ferramentas livres (listar, baixar, apagar e o envio numerado de Pinta e Molda). A sessão de
+    agora com a prova da página; as recusas voltam com o código, a pausa com o `retry-after`.
+- **Leitores pela fonte.** Em `legacy` e `frozen`, o V1 como hoje. Em `canonical`, o canônico da
+  família e do adulto (`subjectCreationReadSelection`, na mesma fotografia):
+  - o "envio em dia" e a verificação de projeto (os rascunhos da aula);
+  - a posse das obras (`DrizzleWorkOwnership.owns`), com o mesmo `id` que a V4 manteve;
+  - a lista da casa da oficina: a linha canônica da família só vale em `canonical`. Antes ela já lia
+    o canônico sem a régua, e uma cópia importada no escuro (um corte abortado) apareceria em
+    `legacy`.
+  - O uso (`admin-subject-tool-usage`) já seguia a fonte. O Arquipélago lê pelo cliente (V6).
+- **Não feito no V5 (com o motivo).**
+  - A galeria da aula e a entrega do Pinta da família e do adulto em `canonical`: precisam do leitor,
+    das chaves das partes e da conferência SQL (`assertLearningSubmissionSource`) juntos, e do
+    seletor da galeria no cliente. Ficam para a V6, na mesma troca.
+  - O Pensa: lê e grava o V1 (a cópia e a restauração). O canônico precisa de um gravador próprio e
+    de uma autoridade sem o contexto do Auth das criações. É decisão.
+  - O BFF do Estúdio selado, da paleta e do Pinta causal canônicos: o Members e a borda já existem;
+    o BFF vem com o cliente da V6.
+  - O perfil da escola continua lendo o V1 (vazio) no "envio em dia". Passar a ler o canônico
+    mudaria o "Enviar de novo" dele: é decisão.
+- **Limite registrado.** Os objetos de um rascunho da aula importado não estão na fila dos objetos
+  da aula (`learning_lesson_creation_objects` exige a intenção, que a importação não tem). Apagar ou
+  substituir esse rascunho pelo caminho canônico recusa com conflito, sem mudar nada. É preciso uma
+  retirada para os objetos importados antes da V7 (na V4 ou numa tabela nova: decisão).
+- **Sem migration.**
+- **Testes.** Members: `creation-source-writer-guards` (16), `canonical-creation-transports` (15:
+  as réguas pelas bordas reais, a autorização da aula de todo sujeito, o canário,
+  `lessonDraftSource`), `native-free-creations-routes` (7), `school-origin-lesson-creations` (8).
+  Gateway: `canonical-creations-routes` (5), `native-free-creations-routes-config` (4),
+  `route-registry` (43), `config` (64). Member-shell: `native-creations-routes` (7),
+  `school-origin-lesson-creations-bff` (7), `school-lesson-creations-bff` (13),
+  `native-free-creations-client` (7), `native-numbered-creation-files` (17),
+  `native-creation-download` (5), `creation-source-migrating` (8), `school-tablet-bff` (13).
+- **No Postgres real** (as migrations reais): `canonical-creation-transports` (1 cenário, 45
+  conferências: em `legacy` toda rota nova recusa e o V1 serve e grava; na pausa da importação da
+  V4, a pausa; em `canonical`, simulado no banco descartável, a criança e o adulto leem, listam,
+  baixam, gravam, gravam por cima da obra importada e apagam, com os ids da importação; a posse e a
+  lista da casa seguem a fonte; o V1 não muda). As provas dos gravadores preparados agora rodam com a
+  fonte em `canonical` (`native-free-creations-application` 3, `canonical-creations-budget` 2,
+  `canonical-retirement-promotion-fence` 1, `numbered-creation-intent` 10,
+  `learning-canonical-creations` 8, `learning-pinta-causal` 7, `cross-domain-generation-anchor` 4).
+  O canário igual: `school-origin-lesson-creations` (8), `school-lesson-creations` (5),
+  `school-origin-lesson-delivery` (6), `school-acceptance` (7), `school-lesson-c2b` (6),
+  `school-lesson-player` (5), `school-wall-source` (5), `school-origin-free-creations` (4). Também
+  `creation-source-writer-guards` (4), `access-rights-p103` (20), `learning-storage-context` (295) e
+  o boot do composition root (`pinta-causal-http`, 1).

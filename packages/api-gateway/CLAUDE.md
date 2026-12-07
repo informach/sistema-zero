@@ -1,5 +1,15 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Transportes canônicos das criações (virada, lote V5, 07/12/2026)
+
+`src/infrastructure/config/canonical-creations-routes.ts` (`canonicalCreationsGatewayRoutes`, no
+`gateway.config.ts`): as 24 rotas do NativeFree (`native-free-creations-routes.ts`), o grafo causal
+canônico do Pinta (`/members/internal/free-creations/{learner,adult}/pinta/*`) e os rascunhos da aula de
+todo sujeito (`/members/internal/lesson-creations/<ferramenta>/:blockId/*`). Só `POST`, só HMAC com
+`allowedConsumers: ['member-shell']`, sem JWT (não há papel a conferir), o teto igual ao do Members, o
+limite pelo sujeito do corpo (os rascunhos pelo `subjectId`). Escuras antes da V7: o Members recusa
+fora de `canonical`. Teste: `tests/unit/canonical-creations-routes.test.ts`.
+
 ## Pausa planejada não abre o disjuntor (06/12/2026, virada das criações, lote V1)
 
 Com a fonte antiga das criações pausada, o Members responde 503 `CREATION_SOURCE_MIGRATING` com

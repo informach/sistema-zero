@@ -1,5 +1,37 @@
 # CLAUDE.md — @sistemazero/members
 
+## Transportes canônicos de todo sujeito, no escuro (virada, lote V5, 07/12/2026, sem migration)
+
+- **O que é.** O caminho canônico das criações para a criança da família, o adulto e o perfil da
+  escola, montado e escuro: a família e o adulto só passam com a fonte global em `canonical`; o
+  perfil da escola (o canário) segue igual. Detalhes, o que ficou de fora e os limites:
+  `docs/implantacao/escola/README.md`, "Virada, lote V5: transportes canônicos (escuro)".
+- **A regra.** `canonicalCreationSourceRefusal` (`domain/creations/canonical-creation-source.ts`):
+  `legacy` 409 `CREATION_REOPEN_REQUIRED`, `frozen` 503 `CREATION_SOURCE_MIGRATING`, `canonical`
+  passa. Sob a trava: `assertCanonicalCreationSource` (`creation-source-gate.ts`, a trava e a linha
+  de controle do 0219; não lê o registro da operação). Sem trava, para a recusa adiantada e
+  `lessonDraftSource`: `DrizzleCreationSourceGateReader`. Leitores vivos:
+  `subjectCreationReadSelection` (V1 em `legacy`/`frozen`; o perfil da escola fica no V1).
+- ⚠️ **Store canônico livre:** os três pontos de entrada de `CreationSqlStore` (`read`, `inspect`,
+  `write`) e o `withPintaSqlStore` canônico chamam `assertCanonicalCreationRead`/`Write` para a
+  família e o adulto. Ponto de entrada novo do store canônico tem de chamar a régua.
+- **Aula:** `CanonicalLessonCreationAccess` + `CanonicalLessonCreationsService`
+  (`canonical-lesson-creations.composition.ts`), rotas
+  `/members/internal/lesson-creations/:tool/:blockId/*` com `subjectId`. A marca
+  `LearningCreationContext.requireCanonicalSource()` só vem deste caminho; o crachá e a casa da
+  escola não a têm.
+- **Livres e Pinta causal:** NativeFree e `CanonicalPintaCausalService`
+  (`native-free-creations.composition.ts`), rotas `/members/internal/free-creations/{learner,adult}/*`
+  e `.../pinta/*`, com a régua em `onBeforeHandle` para todo sujeito.
+- ⚠️ **Testes de banco em `canonical`:** a CHECK das operações só aceita `frozen/1`. As provas usam
+  `tests/support/creation-source-mode-fixture.ts` (`useCreationSourceMode`), só no banco descartável.
+  A semente V1 grava com `legacy` (o gatilho 0219).
+- **Limite:** apagar ou substituir um rascunho da aula importado recusa (os objetos importados não
+  estão em `learning_lesson_creation_objects`). Precisa de solução antes da V7.
+- **Testes:** `tests/unit/canonical-creation-transports.test.ts`,
+  `tests/unit/creation-source-writer-guards.test.ts` e, no banco real,
+  `tests/db/canonical-creation-transports.test.ts`.
+
 ## Importação do histórico das criações, no escuro (virada, lote V4, 07/12/2026, migrations 0296 a 0298)
 
 - **O que é.** O motor que copia o histórico V1 para o canônico, com recibos, para a V7 ensaiar.
@@ -173,9 +205,9 @@ vira e acrescenta a cerca do perfil removido.
     canônicos) e o ramo canônico de `withPintaSqlStore` (`DrizzleLearningPintaCausalRepository`).
     A importação do histórico da V4 grava pelo próprio repositório e NÃO passa por aqui: a pausa
     não a bloqueia. O perfil institucional e os fluxos da aula seguem as regras deles.
-  - ⚠️ **Pendente:** a recusa em `legacy` volta com a V5, quando o NativeFree for montado. Para as
-    provas desses gravadores rodarem com a fonte em `canonical`, a CHECK `frozen/1` das operações e o
-    leitor do registro V2 sobem para antes da V5 (hoje `canonical` não se grava).
+  - **Feito no lote V5:** a recusa em `legacy` (409 `CREATION_REOPEN_REQUIRED`) e a leitura também
+    recusam (ver a seção do lote V5, no topo). As provas rodam com a fonte em `canonical` pela
+    fixture do banco descartável; a CHECK das operações e o leitor do registro V2 seguem com a V7.
 - **Cerca do perfil removido (custom 0291):** `legacy_creation_profile_fence` (0285) ganha um bloco
   logo depois da conferência da tabela. INSERT ou UPDATE de linha V1 kids cujo dono tem
   `learner_profile_erasure_fences` ou `canonical_learner_profiles.deleted_at`

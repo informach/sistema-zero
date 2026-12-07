@@ -1875,8 +1875,11 @@ export interface LessonDetailView {
    * Revisão do C3b: `school_origin_preparing`: o perfil veio da escola e ainda não foi admitido;
    * nenhum escritor guardaria (o canônico nunca admite e o V1 recusa), então o editor não abre.
    * Ausente = a nuvem de sempre (V1).
+   * Virada, lote V5: também a família e o adulto, pela fonte global: `canonical` com a fonte virada
+   * (o transporte de todo sujeito, `/api/criacoes/aulas/...`, que a V6 liga no cliente) e
+   * `migrating` na pausa da virada (o V1 recusa com 503 e a fila guarda). Em `legacy`, ausente.
    */
-  lessonDraftSource?: 'canonical' | 'school_origin_preparing'
+  lessonDraftSource?: 'canonical' | 'school_origin_preparing' | 'migrating'
   blocks: LessonBlockView[]
   attachments: LessonAttachmentView[]
 }

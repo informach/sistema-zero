@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Transportes canônicos de todo sujeito, no escuro (virada, lote V5, 07/12/2026)
+
+- `routes/native-creations.ts` (`createNativeCreationRoutes`, no `createShell`): os rascunhos da aula
+  no armazenamento canônico para todo sujeito (`createCanonicalLessonCreationRoutes`, a mesma família
+  do C1 e do C3b, com o `subjectId` da sessão) e as ferramentas livres canônicas (listar, baixar,
+  apagar e o envio numerado de Pinta e Molda, sobre os `server/native-*`). Atalhos
+  `src/app/api/criacoes/**` no Kids, no Família e no Escola.
+- A sessão de agora: o perfil do Kids (de qualquer origem) ou a conta adulta, com `x-sz-session` e
+  `x-sz-viewer`. Escuras antes da V7: o Members recusa fora de `canonical` (409
+  `CREATION_REOPEN_REQUIRED`; a pausa 503 `CREATION_SOURCE_MIGRATING` com `retry-after`, que o BFF
+  repassa). O cliente privado do NativeFree agora passa esses códigos e o `LEARNER_PROFILE_REMOVED`.
+- `LessonDraftSubject` aceita `{ accountId }` (o espaço `creations/adult/`). `lessonDraftSource` ganhou
+  `migrating`. O cliente ainda não usa nada disto: a V6 porta os clientes. Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V5: transportes canônicos (escuro)".
+- Teste: `tests/native-creations-routes.test.ts`.
+
 ## Virada, lote V4: os bytes da importação do histórico, no escuro (07/12/2026)
 
 - **`server/creation-history-import-files.ts`** (`copyCreationHistoryImportObjects`). Pega os
