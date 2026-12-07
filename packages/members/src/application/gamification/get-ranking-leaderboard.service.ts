@@ -1,4 +1,4 @@
-import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
+import { ADULT_AGE_BAND } from '@sistemazero/core/age-bands'
 import type { CourseAudience } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
@@ -15,6 +15,7 @@ import {
   type FamilyTierReader,
   generalRankingRefusal,
   type RankingBandReader,
+  type RankingBands,
   type RankingVisibilityReader,
 } from './general-ranking-access'
 import type { ListRankingService } from './list-ranking.service'
@@ -71,8 +72,11 @@ export class GetRankingLeaderboardService {
     }
     // Trilhas por faixa (G1): o ranking do mês, dentro da faixa. As páginas seguintes ficam no mês
     // e na faixa da primeira, mesmo que o mês vire ou a faixa mude no meio.
-    const band = cursor ? cursor.band : await this.bandOf(userId, input.audience)
-    await assertShownInRanking(this.parentControls, userId, input.audience, band)
+    // O padrão do ranking (os pais sem escolha) segue a faixa da idade de agora, também nas páginas
+    // seguintes; a coorte, a faixa efetiva da primeira página.
+    const bands = await this.bandsOf(userId, input.audience)
+    const band = cursor ? cursor.band : bands.band
+    await assertShownInRanking(this.parentControls, userId, input.audience, bands.ageBand)
     const monthKey = cursor?.monthKey ?? monthlyPeriodKey(localDateSaoPaulo(now))
     const result = await this.ranking.executeWithSnapshot({
       audience: input.audience,
@@ -134,9 +138,9 @@ export class GetRankingLeaderboardService {
     }
   }
 
-  private async bandOf(userId: string, audience: CourseAudience): Promise<AgeBand | null> {
-    if (audience === 'adult') return ADULT_AGE_BAND
-    return this.bands ? this.bands.bandOf(userId, audience) : null
+  private async bandsOf(userId: string, audience: CourseAudience): Promise<RankingBands> {
+    if (audience === 'adult') return { band: ADULT_AGE_BAND, ageBand: ADULT_AGE_BAND }
+    return this.bands ? this.bands.bandsOf(userId, audience) : { band: null, ageBand: null }
   }
 
   /** Auth é enriquecimento best-effort: indisponibilidade não derruba o placar. */

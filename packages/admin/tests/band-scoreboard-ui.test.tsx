@@ -57,6 +57,7 @@ const item = (patch: Record<string, unknown>) => ({
   division: null,
   ranking: { state: 'shown' },
   rankingChosenByFamily: false,
+  rankingDefault: true,
   lastActivityDate: null,
   name: null,
   accountName: null,
@@ -67,7 +68,6 @@ const item = (patch: Record<string, unknown>) => ({
 function scoreboardPage(band: string, period: 'month' | 'week', items: unknown[], total = 3) {
   return {
     band,
-    rankingDefault: band !== 'faisca',
     period:
       period === 'month'
         ? { kind: 'month', key: 'm:2026-12', from: '', to: '' }
@@ -285,7 +285,7 @@ describe('XP e liga', () => {
         'Faixa;Período;Posição;Criança;Responsável;XP do mês;Liga nesta semana;XP total;Ranking;Escolha da família;Última atividade',
       )
       expect(lines[1]).toBe(
-        'Faísca;Dezembro;1º;Criança 0;;1000;sem liga nesta semana;0;Aparece;padrão da faixa;',
+        'Faísca;Dezembro;1º;Criança 0;;1000;sem liga nesta semana;0;Aparece;padrão da idade;',
       )
       await act(async () => root.unmount())
     } finally {
@@ -478,7 +478,7 @@ describe('Trilhas e conquistas', () => {
     await act(async () => root.unmount())
   })
 
-  test('fora do ranking pelo padrão da faixa, trilhas indisponíveis e o erro do servidor', async () => {
+  test('fora do ranking pelo padrão da idade, trilhas indisponíveis e o erro do servidor', async () => {
     reply = (url) =>
       url.pathname === `/api/members/${DUDA}/scorecard`
         ? {
@@ -500,7 +500,9 @@ describe('Trilhas e conquistas', () => {
         : { status: 404, body: null }
     let root = await mount(<ScorecardTab profileId={DUDA} />)
     expect(text()).toContain('Fora da liga')
-    expect(text()).toContain('Ranking desligado pelo padrão da faixa Faísca')
+    expect(text()).toContain(
+      'Ranking desligado pelo padrão da idade (Faísca ou sem data de nascimento)',
+    )
     expect(text()).toContain('Não deu para ler as trilhas agora.')
     expect(text().includes('no ranking de')).toBe(false)
     await act(async () => root.unmount())

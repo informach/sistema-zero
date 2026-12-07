@@ -49,16 +49,20 @@ export class ParentControlsService {
      */
     private readonly school?: Pick<SchoolZappyService, 'control'> &
       Partial<Pick<SchoolZappyService, 'parentView'>>,
-    /** Trilhas por faixa (G1): a faixa da criança, para o padrão do ranking (Faísca desligado). */
-    private readonly bands?: { bandOf(profileId: string): Promise<AgeBand | null> },
+    /**
+     * Trilhas por faixa (G1): a faixa da criança pela IDADE, para o padrão do ranking (Faísca e sem
+     * idade conhecida desligado; a turma não liga, decisão de 07/12/2026).
+     */
+    private readonly bands?: { ageBandOf(profileId: string): Promise<AgeBand | null> },
   ) {}
 
   /**
-   * O padrão do ranking para a faixa da criança, quando os pais não escolheram (a tela de limites
-   * mostra o estado que vale). Só depois de `read`/`save` autorizarem os pais para este perfil.
+   * O padrão do ranking pela faixa da idade da criança, quando os pais não escolheram (a tela de
+   * limites mostra o estado que vale). Só depois de `read`/`save` autorizarem os pais para este
+   * perfil. Diz só ligado ou desligado: a faixa da idade não sai daqui.
    */
   async rankingDefault(profileId: string): Promise<boolean> {
-    return rankingVisibleByDefault((await this.bands?.bandOf(profileId)) ?? null)
+    return rankingVisibleByDefault((await this.bands?.ageBandOf(profileId)) ?? null)
   }
 
   /** Leitura exige autorização para os controles, independente de quem paga. */

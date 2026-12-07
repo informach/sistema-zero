@@ -207,7 +207,7 @@ export function BandScoreboardContent() {
           label="fora, por escolha da família"
           hint={
             counts && counts.hiddenByBandDefault > 0
-              ? `e ${counts.hiddenByBandDefault} fora pelo padrão da faixa`
+              ? `e ${counts.hiddenByBandDefault} fora pelo padrão da idade`
               : undefined
           }
         />

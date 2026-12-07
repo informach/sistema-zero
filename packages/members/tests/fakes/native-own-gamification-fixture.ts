@@ -1,7 +1,6 @@
 /** Dublê de protocolo/HTTP. SQL atômico, Auth e origem financeira reais têm provas separadas. */
 
 import { randomUUID } from 'node:crypto'
-import { ADULT_LEARNER_AGE_BAND, UNKNOWN_LEARNER_AGE_BAND } from '@sistemazero/core/age-bands'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { learnerToolsView } from '@sistemazero/core/creator-tools'
 import { isTeamRole } from '@sistemazero/core/identity'
@@ -32,6 +31,10 @@ import {
 } from '../../src/domain/gamification/gamification.errors'
 import { unitChestEvents } from '../../src/domain/gamification/learning-awards'
 import { MISSIONS_BY_SLUG } from '../../src/domain/gamification/missions'
+import {
+  ADULT_LEARNER_BAND_READING,
+  UNKNOWN_LEARNER_BAND_READING,
+} from '../../src/domain/learner-band/learner-band-snapshot'
 import { captureLearningStorageWindow } from '../../src/domain/learning/learning-storage-window'
 import type { CourseRepository } from '../../src/domain/ports/course-repository.port'
 import type { CurrentLearningActorAuthority } from '../../src/domain/ports/current-learning-actor-authority.port'
@@ -204,14 +207,17 @@ export function nativeOwnGamificationFixture(input: {
     store,
     // Trilhas por faixa (T4): o adulto é Realizador; a criança sem as fontes fica sem faixa.
     bands: {
-      ofLearner: async (identity) =>
-        identity.kind === 'adult_account' ? ADULT_LEARNER_AGE_BAND : UNKNOWN_LEARNER_AGE_BAND,
+      readingOf: async (identity) =>
+        identity.kind === 'adult_account'
+          ? ADULT_LEARNER_BAND_READING
+          : UNKNOWN_LEARNER_BAND_READING,
     },
     // Trilhas por faixa (T8): o adulto é Realizador; a criança sem faixa tem as da primeira faixa.
     tools: input.tools ?? {
       forSession: async (identity, reading) =>
         learnerToolsView({
-          band: identity.kind === 'adult_account' ? 'realizador' : reading.band,
+          band: identity.kind === 'adult_account' ? 'realizador' : reading.view.band,
+          ageBand: identity.kind === 'adult_account' ? 'realizador' : reading.ageBand,
           policy: new Map(),
           retained: [],
           legacyJourney: [],

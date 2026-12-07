@@ -77,6 +77,7 @@ export async function nativePensa(
         ofProfile: async () =>
           learnerToolsView({
             band: 'construtor',
+            ageBand: 'construtor',
             policy: new Map(),
             retained: [],
             legacyJourney: [],
@@ -84,6 +85,7 @@ export async function nativePensa(
         ofAdult: async () =>
           learnerToolsView({
             band: 'realizador',
+            ageBand: 'realizador',
             policy: new Map(),
             retained: [],
             legacyJourney: [],

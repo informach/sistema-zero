@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/familia
 
+## O padrão do ranking pela idade (07/12/2026)
+
+- Aba Limites: o `rankingDefault` que o members devolve com as chaves é pela faixa da IDADE (a turma
+  da escola não liga o ranking); o texto diz "desligada até os 6 anos e ligada a partir dos 7".
+  ⚠️ `zappyArrives` ainda usa a faixa efetiva (a da turma): para a criança mais nova numa turma
+  Construtor, o recado "o Zappy ainda não aparece" some, embora o Zappy esteja fora pela idade.
+
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
 

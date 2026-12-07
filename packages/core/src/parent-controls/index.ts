@@ -15,9 +15,10 @@ export interface ParentControls {
   /** Participar do Clube dos Criadores. */
   readonly clube: boolean
   /**
-   * Aparecer no ranking (e na liga). `null` = o padrão da faixa etária (trilhas por faixa, G1):
-   * desligado na Faísca e ligado nas outras. Desligado, o XP continua contando, mas ninguém vê a
-   * criança e ela não vê o de ninguém. Leia pela `parentRankingShown`.
+   * Aparecer no ranking (e na liga). `null` = o padrão pela faixa da IDADE (trilhas por faixa, G1;
+   * a idade e não a turma desde 07/12/2026): desligado na Faísca e sem idade conhecida, ligado nas
+   * outras. Desligado, o XP continua contando, mas ninguém vê a criança e ela não vê o de ninguém.
+   * Leia pela `parentRankingShown`.
    */
   readonly ranking: boolean | null
   /** Minutos por dia; `null` = sem limite. */
@@ -135,6 +136,17 @@ export function parentShowsStreak(
   return body?.parentControls?.streak !== false
 }
 
+/**
+ * O Estúdio mostra o gravador das falas (Cena Viva)? Ao contrário das outras chaves, só
+ * `recordedVoices === true` liga: members antigo (sem o campo), a equipe e quem não mexeu na chave
+ * ficam sem gravador. Gravar a própria voz é escolha da família.
+ */
+export function parentAllowsRecordedVoices(
+  body: { readonly parentControls?: { readonly recordedVoices?: boolean } } | null | undefined,
+): boolean {
+  return body?.parentControls?.recordedVoices === true
+}
+
 /** Frases da recusa na oficina ao vivo (o servidor confere a chave dos pais). */
 export const LIVE_VOICE_OFF_BY_PARENT_MESSAGE =
   'Seus responsáveis desligaram o microfone nas oficinas ao vivo.'
@@ -142,12 +154,14 @@ export const LIVE_CHAT_OFF_BY_PARENT_MESSAGE =
   'Seus responsáveis desligaram o chat nas oficinas ao vivo.'
 
 /**
- * A criança aparece no ranking e na liga? A escolha dos pais, ou o padrão da faixa etária quando
- * eles não escolheram (`rankingVisibleByDefault`: desligado na Faísca e sem faixa conhecida).
+ * A criança aparece no ranking e na liga? A escolha dos pais, ou o padrão quando eles não
+ * escolheram (`rankingVisibleByDefault`: desligado na Faísca e sem faixa conhecida). ⚠️ Passe a faixa
+ * pela IDADE, nunca a efetiva: a turma decide com quem a criança disputa, não se ela aparece
+ * (decisão de 07/12/2026, proteção do menor).
  */
 export function parentRankingShown(
   controls: { readonly ranking: boolean | null } | null | undefined,
-  band: AgeBand | null,
+  ageBand: AgeBand | null,
 ): boolean {
-  return controls?.ranking ?? rankingVisibleByDefault(band)
+  return controls?.ranking ?? rankingVisibleByDefault(ageBand)
 }

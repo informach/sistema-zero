@@ -5,18 +5,21 @@ import { localDateSaoPaulo } from '../../domain/gamification/gamification'
 import { monthBoundsUtc, monthlyPeriodKey } from '../../domain/gamification/missions'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 
-/** O que decide se cada aluno pode aparecer: a escolha dos pais e a faixa do retrato. */
+/**
+ * O que decide se cada aluno pode aparecer: a escolha dos pais e a faixa pela IDADE do retrato
+ * (decisão de 07/12/2026: a faixa da turma não liga o ranking de ninguém).
+ */
 export interface ClassRankingVisibilityReader {
   visibility(
     profileIds: readonly string[],
-  ): Promise<Map<string, { ranking: boolean | null; band: AgeBand | null }>>
+  ): Promise<Map<string, { ranking: boolean | null; ageBand: AgeBand | null }>>
 }
 
 /**
  * Trilhas por faixa (G1): o ranking da turma. O serviço das escolas já conferiu quem vê, a turma e
  * se a escola ligou o ranking dela; aqui entram só os alunos ativos da turma. Soma o XP do mês (São
  * Paulo) no ledger e devolve só quem pode aparecer (`parentRankingShown`: a chave dos pais, com o
- * padrão da faixa), com a posição de competição. Quem não pode aparecer não ocupa posição.
+ * padrão pela faixa da idade; sem idade conhecida, fora), com a posição de competição. Quem não pode aparecer não ocupa posição.
  */
 export class ClassRankingService {
   constructor(
@@ -42,7 +45,7 @@ export class ClassRankingService {
     const visible = new Set(
       ids.filter((id) => {
         const facts = visibility.get(id)
-        return parentRankingShown(facts ?? null, facts?.band ?? null)
+        return parentRankingShown(facts ?? null, facts?.ageBand ?? null)
       }),
     )
     const shown = [...visible]

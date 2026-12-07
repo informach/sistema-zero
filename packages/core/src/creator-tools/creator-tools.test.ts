@@ -46,6 +46,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
     const { learnerToolsView } = await import('./index')
     const view = learnerToolsView({
       band: 'explorador',
+      ageBand: 'explorador',
       policy: new Map(),
       retained: [],
       legacyJourney: [],
@@ -60,6 +61,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
     // Numa turma de faixa menor, o que a faixa da idade já liberou continua (guardado).
     const turmaMenor = learnerToolsView({
       band: 'faisca',
+      ageBand: 'faisca',
       policy: new Map(),
       retained: ['studio', 'pinta', 'molda', 'ai', 'pensa'],
       legacyJourney: [],
@@ -69,6 +71,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
     expect(
       learnerToolsView({
         band: 'faisca',
+        ageBand: 'faisca',
         policy: new Map(),
         retained: [],
         legacyJourney: ['pinta'],
@@ -78,6 +81,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
     expect(
       learnerToolsView({
         band: 'faisca',
+        ageBand: 'faisca',
         policy: new Map([['faisca', ['studio']]]),
         retained: [],
         legacyJourney: [],
@@ -89,14 +93,20 @@ describe('as ferramentas de quem aprende (T8)', () => {
     const { learnerToolsView } = await import('./index')
     const semFaixa = learnerToolsView({
       band: null,
+      ageBand: null,
       policy: new Map(),
       retained: [],
       legacyJourney: [],
     })
     expect([semFaixa.capabilities, semFaixa.upcoming]).toEqual([['studio', 'pinta', 'molda'], []])
     expect(
-      learnerToolsView({ band: 'realizador', policy: new Map(), retained: [], legacyJourney: [] })
-        .upcoming,
+      learnerToolsView({
+        band: 'realizador',
+        ageBand: 'realizador',
+        policy: new Map(),
+        retained: [],
+        legacyJourney: [],
+      }).upcoming,
     ).toEqual([])
   })
 
@@ -105,6 +115,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
       await import('./index')
     const faisca = learnerToolsView({
       band: 'faisca',
+      ageBand: 'faisca',
       policy: new Map(),
       retained: [],
       legacyJourney: [],
@@ -130,6 +141,7 @@ describe('as ferramentas de quem aprende (T8)', () => {
     // Uma política que nenhuma faixa à frente cumpre: travada, sem prometer faixa.
     const semPensa = learnerToolsView({
       band: 'faisca',
+      ageBand: 'faisca',
       policy: new Map(
         (
           ['explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'] as const
@@ -145,6 +157,65 @@ describe('as ferramentas de quem aprende (T8)', () => {
     // O contrato confere a vista que o servidor manda.
     expect(LearnerToolsViewSchema.safeParse(faisca).success).toBe(true)
     expect(LearnerToolsViewSchema.safeParse({ ...faisca, band: 'bebe' }).success).toBe(false)
+  })
+
+  test('a turma decide a faixa, a idade decide o Zappy (proteção do menor, 07/12)', async () => {
+    const { ageBlockedCapabilities, creativeToolState, learnerToolsView } = await import('./index')
+    // Faísca de 5 anos numa turma Construtor: o resto do Construtor vale; o Zappy e o Pensa, não.
+    const faiscaNoConstrutor = learnerToolsView({
+      band: 'construtor',
+      ageBand: 'faisca',
+      policy: new Map(),
+      retained: [],
+      legacyJourney: [],
+    })
+    expect(faiscaNoConstrutor.capabilities).toEqual([
+      'studio',
+      'pinta',
+      'pinta-complete',
+      'molda',
+      'molda-intermediate',
+    ])
+    // E não promete o Zappy para a faixa seguinte: ele chega com a idade.
+    expect(faiscaNoConstrutor.upcoming.flatMap((step) => step.adds)).not.toContain('ai')
+    expect(creativeToolState({ tool: 'pensa', owned: true, tools: faiscaNoConstrutor })).toEqual({
+      state: 'band-locked',
+      opensAt: null,
+    })
+    // Sem data de nascimento: sem Zappy pela faixa.
+    expect(
+      learnerToolsView({
+        band: 'construtor',
+        ageBand: null,
+        policy: new Map(),
+        retained: [],
+        legacyJourney: [],
+      }).capabilities,
+    ).not.toContain('ai')
+    // 9 anos numa turma Construtor: o que a idade dá.
+    const noveAnos = learnerToolsView({
+      band: 'construtor',
+      ageBand: 'construtor',
+      policy: new Map(),
+      retained: [],
+      legacyJourney: [],
+    })
+    expect(noveAnos.capabilities).toEqual(expect.arrayContaining(['ai', 'pensa']))
+    // A política da faixa da idade manda: liberada na autoria para a Explorador, o Zappy vale.
+    expect([
+      ...ageBlockedCapabilities(new Map([['explorador', ['studio', 'ai']]]), 'explorador'),
+    ]).toEqual([])
+    expect([...ageBlockedCapabilities(new Map(), 'explorador')].sort()).toEqual(['ai', 'pensa'])
+    // O guardado (só a idade guarda) e a Jornada antiga não passam pela régua.
+    expect(
+      learnerToolsView({
+        band: 'construtor',
+        ageBand: 'faisca',
+        policy: new Map(),
+        retained: [],
+        legacyJourney: ['ai'],
+      }).capabilities,
+    ).toContain('ai')
   })
 
   test('o Pinta: essencial pela faixa, completo no Construtor ou pela Jornada', async () => {

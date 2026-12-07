@@ -13,6 +13,7 @@ function snapshotOf(row: Row): LearnerBandSnapshot {
     profileId: row.profileId,
     band: row.band,
     source: row.source,
+    ageBand: row.ageBand,
     classFloorBand: row.classFloorBand,
     activeClass:
       row.activeClassId && row.activeInstitutionId && row.activeClassBand && row.activeClassEndsOn
@@ -33,14 +34,14 @@ function snapshotOf(row: Row): LearnerBandSnapshot {
 function valuesRow(snapshot: LearnerBandSnapshot): SQL {
   const active = snapshot.activeClass
   return sql`(${snapshot.profileId}::uuid, ${snapshot.band}::text, ${snapshot.source}::text,
-    ${snapshot.classFloorBand}::text, ${active?.institutionId ?? null}::uuid,
+    ${snapshot.ageBand}::text, ${snapshot.classFloorBand}::text, ${active?.institutionId ?? null}::uuid,
     ${active?.classId ?? null}::uuid, ${active?.ageBand ?? null}::text,
     ${active?.endsOn ?? null}::date, ${snapshot.celebratedBand}::text,
     ${snapshot.computedOn}::date, ${snapshot.computedAt}::timestamptz)`
 }
 
 const COLUMNS = sql.raw(
-  'profile_id, band, source, class_floor_band, active_institution_id, active_class_id, active_class_band, active_class_ends_on, celebrated_band, computed_on, updated_at',
+  'profile_id, band, source, age_band, class_floor_band, active_institution_id, active_class_id, active_class_band, active_class_ends_on, celebrated_band, computed_on, updated_at',
 )
 
 /**
@@ -67,7 +68,8 @@ export class DrizzleLearnerBandSnapshotRepository implements LearnerBandSnapshot
       // A varredura só relê o que existe: o retrato apagado com a criança não volta.
       await this.db.execute(sql`
         update members.learner_band_snapshots as s set
-          band = v.band, source = v.source, class_floor_band = v.class_floor_band,
+          band = v.band, source = v.source, age_band = v.age_band,
+          class_floor_band = v.class_floor_band,
           active_institution_id = v.active_institution_id, active_class_id = v.active_class_id,
           active_class_band = v.active_class_band, active_class_ends_on = v.active_class_ends_on,
           celebrated_band = coalesce(s.celebrated_band, v.celebrated_band),
@@ -87,7 +89,8 @@ export class DrizzleLearnerBandSnapshotRepository implements LearnerBandSnapshot
           select 1 from members.canonical_learner_profiles c
           where c.profile_id = v.profile_id and c.deleted_at is not null)
       on conflict (profile_id) do update set
-        band = excluded.band, source = excluded.source, class_floor_band = excluded.class_floor_band,
+        band = excluded.band, source = excluded.source, age_band = excluded.age_band,
+        class_floor_band = excluded.class_floor_band,
         active_institution_id = excluded.active_institution_id,
         active_class_id = excluded.active_class_id, active_class_band = excluded.active_class_band,
         active_class_ends_on = excluded.active_class_ends_on,

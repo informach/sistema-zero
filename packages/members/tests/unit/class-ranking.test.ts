@@ -12,7 +12,7 @@ const NOW = new Date('2026-12-15T12:00:00.000Z')
 const TOKEN = 'internal-token-16-chars!!'
 
 function service(
-  people: { id: string; xp: number; ranking?: boolean | null; band: AgeBand | null }[],
+  people: { id: string; xp: number; ranking?: boolean | null; ageBand: AgeBand | null }[],
 ) {
   const windows: { from: Date; to: Date }[] = []
   const rank = new ClassRankingService({
@@ -28,7 +28,7 @@ function service(
         new Map(
           people
             .filter((p) => ids.includes(p.id))
-            .map((p) => [p.id, { ranking: p.ranking ?? null, band: p.band }]),
+            .map((p) => [p.id, { ranking: p.ranking ?? null, ageBand: p.ageBand }]),
         ),
     },
   })
@@ -39,11 +39,11 @@ describe('ranking da turma (G1)', () => {
   test('o XP do mês de quem pode aparecer, com a posição de competição', async () => {
     const [ana, bia, caio, duda] = [randomUUID(), randomUUID(), randomUUID(), randomUUID()]
     const { rank, windows } = service([
-      { id: ana, xp: 40, band: 'explorador' },
-      { id: bia, xp: 70, band: 'explorador' },
-      { id: caio, xp: 40, band: 'explorador' },
+      { id: ana, xp: 40, ageBand: 'explorador' },
+      { id: bia, xp: 70, ageBand: 'explorador' },
+      { id: caio, xp: 40, ageBand: 'explorador' },
       // Os pais desligaram: não aparece nem ocupa posição.
-      { id: duda, xp: 999, band: 'explorador', ranking: false },
+      { id: duda, xp: 999, ageBand: 'explorador', ranking: false },
     ])
     const result = await rank.rank([ana, bia, caio, duda.toUpperCase()])
     expect(result.monthKey).toBe('m:2026-12')
@@ -65,12 +65,12 @@ describe('ranking da turma (G1)', () => {
     expect((await rank.rank([ana, duda], duda)).viewerShown).toBe(false)
   })
 
-  test('na Faísca, só quem os pais ligaram; sem faixa, ninguém por padrão', async () => {
+  test('na Faísca pela idade, só quem os pais ligaram; sem idade conhecida, ninguém por padrão', async () => {
     const [lia, teo, sem] = [randomUUID(), randomUUID(), randomUUID()]
     const { rank } = service([
-      { id: lia, xp: 10, band: 'faisca' },
-      { id: teo, xp: 5, band: 'faisca', ranking: true },
-      { id: sem, xp: 50, band: null },
+      { id: lia, xp: 10, ageBand: 'faisca' },
+      { id: teo, xp: 5, ageBand: 'faisca', ranking: true },
+      { id: sem, xp: 50, ageBand: null },
     ])
     expect((await rank.rank([lia, teo, sem])).entries.map((e) => e.profileId)).toEqual([teo])
   })

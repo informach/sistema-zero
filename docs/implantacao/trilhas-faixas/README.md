@@ -26,8 +26,8 @@ fast-forward, sem push.
 - **Proteção do menor (decisão da Helena, 07/12):** a escola marca a turma até UMA faixa acima da
   sugerida pelo ano escolar (`allowedSchoolClassAgeBands`, no serviço das escolas e no Escola); só a
   faixa da IDADE fica guardada (o que só a turma liberou vale enquanto a turma vale); em casa, o Zappy
-  e o padrão do ranking seguem a faixa da idade (pendente: precisa guardar a faixa da idade no retrato,
-  `learner_band_snapshots.age_band`, na migration desta frente ainda não publicada).
+  e o padrão do ranking seguem a faixa da idade (`learner_band_snapshots.age_band`, migration members
+  `0304_learner_age_band`; sem idade conhecida, sem Zappy pela faixa e fora do ranking).
 - Quem ganhou o Pinta pela Jornada continua com o Pinta completo
   (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o Pinta liberado por faixa é o essencial.
 
@@ -449,7 +449,11 @@ fast-forward, sem push.
      toca-que-eu-pulo, o-caminho-da-estrela, de-novo-de-novo, acende-e-apaga, pega-tres-estrelas,
      meu-jogo-na-mesa-3d) à trilha Criação de Jogos · Faísca, conforme o Guia de Perfis Pedagógicos.
   2. Trava das falas gravadas antes de qualquer promoção: projeto com voz gravada pela criança
-     (`fala-<n>`, `recordedSpeechAllowed`) não pode ser publicado nem compartilhado.
+     (`fala-<n>`, `recordedSpeechAllowed`) não pode ser publicado nem compartilhado. **Feito
+     (07/12, sem commit):** o servidor recusa Mural, link de jogar, remix, reativar versão e mural
+     da escola (`core/studio/recorded-voice`, 409 `STUDIO_RECORDED_VOICE` /
+     `SCHOOL_WALL_RECORDED_VOICE`); a chave `recordedVoices` dos pais liga o gravador no Kids
+     (Estúdio livre, Pro, Arquipélago e aula). Detalhes no README da Cena Viva.
   3. A Faísca só no modo Blocos: a Ponte perde o `auto` das casas.
   4. `check-models-ready` das peças do Molda na mesa 3D antes de rodar.
   5. Teste num tablet de verdade (fica com a equipe; aqui, o que der em navegador).

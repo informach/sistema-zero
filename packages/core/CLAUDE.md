@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/core
 
+## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
+
+- `studio/recorded-voice.ts` (função pura, molde de `unreleased-extensions`):
+  `studioProjectHasRecordedVoice(project)` é verdadeiro quando algum som (`kind: 'audio'`) tem a
+  marca do gravador do Estúdio (`capture: 'microphone'`) ou o nome que o gravador dá
+  (`STUDIO_RECORDED_VOICE_NAME`, `fala-<n>`, sem diferenciar maiúscula; cobre os projetos gravados
+  antes da marca). Código `STUDIO_RECORDED_VOICE` e a frase única `STUDIO_RECORDED_VOICE_REFUSAL`
+  ("Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas
+  antes."). Quem recusa: o BFF do member-shell (publicar, reativar versão, jogar/remix) e o mural da
+  escola (`SCHOOL_WALL_RECORDED_VOICE`). Entrega à professora e galeria da aula não conferem.
+- `parent-controls`: `parentAllowsRecordedVoices(body)` liga o gravador só com
+  `recordedVoices === true` (ao contrário das outras chaves, sem o campo fica desligado).
+- O arquivo novo em `studio/` mudou o `validation-profile.json` do studio-runtime (regenerado com
+  Bun 1.3.11); a imagem do Worker só muda no próximo deploy dele.
+- Testes: `src/studio/recorded-voice.test.ts`, `tests/parent-controls.test.ts`.
+
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
 
@@ -46,6 +62,11 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
   abaixo ou a logo acima; nunca duas acima) e `isAllowedSchoolClassAgeBand` são a régua ÚNICA do
   serviço das escolas (400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`, constante aqui) e do seletor do Escola.
   Teste: `tests/institution-school-age-bands.test.ts`.
+  **Em casa, a idade decide o Zappy e o ranking (07/12/2026):** `learnerToolsView` recebe `ageBand`
+  e tira o que `AGE_GATED_CAPABILITIES` (`ai`) a faixa da idade não libera, com o que depende dele
+  (`ageBlockedCapabilities`: o `pensa`); sem idade, sem Zappy pela faixa, e o que a idade segurou não
+  é prometido em `upcoming`. `rankingVisibleByDefault`/`parentRankingShown` recebem a faixa pela
+  IDADE, nunca a efetiva.
 - `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
   `effectiveCapabilities({ band, retained, legacyJourney })` e `CreatorCapabilitySetSchema`, que
   recusa conjunto com dependência faltando. `retained` = o que alguma faixa já liberou e o members

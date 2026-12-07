@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O ranking pelo padrão da idade (proteção do menor, 07/12/2026)
+
+- `rankingShownFor` (`lib/gamification-label.ts`): a escolha dos pais; sem ela, o `rankingDefault`
+  que o members manda pronto no `/gamification/me` (pela faixa da IDADE: desligado na Faísca e sem
+  idade conhecida). Nunca deduzir da `ageBand` (a faixa da turma). Sem o campo (members antigo),
+  desligado. As ferramentas já chegam sem o Zappy quando a idade não o libera (`tools`).
+  Teste: `tests/ranking-shown.test.ts`.
+
+## As falas gravadas: a chave dos pais e a recusa pública (proteção do menor, 07/12/2026)
+
+- **O gravador da Cena Viva** aparece só com a chave "Falas gravadas" dos pais (`recordedVoices`,
+  aba Limites do Família): `studioRecordedSpeechAllowed(session, gamification)` em
+  `lib/recorded-speech.ts` (perfil de aluno, sem sessão de suporte e `parentAllowsRecordedVoices`
+  do core; módulo leve de propósito: os testes das páginas trocam o `server/studio-services` por um
+  dublê). Vai no `prepareStudioServices` (Estúdio livre, Pro e o Estúdio do Arquipélago, pelo
+  `studioConfig`) e na aula (`recordedSpeech` do `LessonPlayer`).
+- **Mandar ao mural da escola:** `schoolWallSendText` traduz `SCHOOL_WALL_RECORDED_VOICE` na frase
+  do core. Teste: `tests/school-mural.test.tsx`.
+
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
 

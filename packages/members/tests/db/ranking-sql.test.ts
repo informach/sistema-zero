@@ -44,9 +44,9 @@ async function seedMonthlyBandXp(
       values (${randomUUID()}, ${userId}, ${audience}, 'lesson_complete', ${randomUUID()}, ${xp}, ${at})`
     if (audience === 'kids')
       await conn.sql`
-        insert into members.learner_band_snapshots (profile_id, band, source, computed_on, updated_at)
-        values (${userId}, ${band}, 'age', ${at.slice(0, 10)}, ${at})
-        on conflict (profile_id) do update set band = excluded.band`
+        insert into members.learner_band_snapshots (profile_id, band, source, age_band, computed_on, updated_at)
+        values (${userId}, ${band}, 'age', ${band}, ${at.slice(0, 10)}, ${at})
+        on conflict (profile_id) do update set band = excluded.band, age_band = excluded.age_band`
   }
 }
 
@@ -459,6 +459,10 @@ async function ensureTables(conn: DbConnection) {
     source text not null default 'age',
     computed_on date not null default current_date,
     updated_at timestamptz not null default now())`)
+  // Proteção do menor (07/12/2026, migration 0304): o padrão do ranking segue a faixa da IDADE.
+  await conn.sql.unsafe(
+    'alter table members.learner_band_snapshots add column if not exists age_band text',
+  )
   // Os perfis Kids destas baterias são do Construtor (faixa em que o ranking aparece por padrão),
   // como o repositório em memória: o retrato nasce e some com o perfil.
   await conn.sql.unsafe(`create or replace function members.test_ranking_band() returns trigger
@@ -466,8 +470,8 @@ async function ensureTables(conn: DbConnection) {
     begin
       if tg_op = 'INSERT' then
         if new.audience = 'kids' then
-          insert into members.learner_band_snapshots (profile_id, band, source, computed_on)
-          values (new.user_id, 'construtor', 'age', current_date)
+          insert into members.learner_band_snapshots (profile_id, band, source, age_band, computed_on)
+          values (new.user_id, 'construtor', 'age', 'construtor', current_date)
           on conflict (profile_id) do nothing;
         end if;
         return new;
@@ -923,7 +927,7 @@ describe.skipIf(!testDatabaseUrl)(
           (${randomUUID()}, ${person.id}, ${account}, 'kids', ${person.now + person.before}, 1, 1,
            '2026-12-15', false, 0, 0, 0, 0, ${at}, ${at})`
         await conn.sql`
-        update members.learner_band_snapshots set band = ${person.band}
+        update members.learner_band_snapshots set band = ${person.band}, age_band = ${person.band}
         where profile_id = ${person.id}`
         for (const [amount, when] of [
           [person.now, at],

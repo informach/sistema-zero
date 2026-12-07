@@ -1,4 +1,4 @@
-import type { BandCelebrationView } from '@sistemazero/core/age-bands'
+import { type BandCelebrationView, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
 import { isTeamRole } from '@sistemazero/core/identity'
 import {
   type LearningDeliveryActor,
@@ -63,8 +63,8 @@ export class NativeOwnGamificationService {
       store: NativeOwnGamificationStore
       courses: Pick<LearningCourseAuthorization, 'course'>
       community: Pick<HubGateway, 'canUseAdultShowcase'>
-      /** Trilhas por faixa (T4): a faixa de quem está na sessão. */
-      bands: Pick<LearnerBandService, 'ofLearner'>
+      /** Trilhas por faixa (T4): a faixa de quem está na sessão (com a faixa pela idade). */
+      bands: Pick<LearnerBandService, 'readingOf'>
       /** Trilhas por faixa (T8): as ferramentas de quem está na sessão. */
       tools: Pick<ToolAccessService, 'forSession'>
       clock: () => Date
@@ -90,11 +90,11 @@ export class NativeOwnGamificationService {
     const timer = setTimeout(() => deadline.abort(), Math.max(1, remaining - BAND_WINDOW_MARGIN_MS))
     const staff = context.identity.kind === 'adult_account' && isTeamRole(context.currentRole)
     // A faixa é lida uma vez: as ferramentas saem da mesma faixa (nunca divergem na resposta).
-    const [stored, ageBand] = await Promise.all([
+    const [stored, reading] = await Promise.all([
       this.deps.store.me(context),
-      this.deps.bands.ofLearner(context.identity, deadline.signal),
+      this.deps.bands.readingOf(context.identity, deadline.signal),
     ]).finally(() => clearTimeout(timer))
-    const tools = await this.deps.tools.forSession(context.identity, ageBand, staff)
+    const tools = await this.deps.tools.forSession(context.identity, reading, staff)
     // A faixa nova sai do retrato que a leitura acima acabou de gravar.
     const celebration =
       context.identity.kind === 'learner_profile'
@@ -106,9 +106,16 @@ export class NativeOwnGamificationService {
       ...(celebration.coinsGranted > 0
         ? { coins: { ...stored.coins, balance: stored.coins.balance + celebration.coinsGranted } }
         : {}),
-      ageBand,
+      ageBand: reading.view,
       tools,
-      ...(context.identity.kind === 'learner_profile' ? { bandCelebration: celebration.view } : {}),
+      ...(context.identity.kind === 'learner_profile'
+        ? {
+            bandCelebration: celebration.view,
+            // O padrão do ranking (os pais sem escolha) pela faixa da IDADE, pronto: a faixa da
+            // idade não sai na resposta (decisão de 07/12/2026, proteção do menor).
+            rankingDefault: rankingVisibleByDefault(reading.ageBand),
+          }
+        : {}),
     }
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
     // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.

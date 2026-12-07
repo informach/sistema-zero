@@ -72,8 +72,9 @@ function ChildControlSettings({
   const zappyNote = zappyArrives(band, names)
   const [controls, setControls] = useState<ParentControls | null>(null)
   /**
-   * Trilhas por faixa (G1): o padrão do ranking pela faixa do filho (desligado na Faísca), que vale
-   * enquanto a chave não tem escolha dos pais (`controls.ranking` nulo).
+   * Trilhas por faixa (G1): o padrão do ranking pela faixa da IDADE do filho (desligado na Faísca e
+   * sem data de nascimento; a turma da escola não liga, 07/12/2026), que vale enquanto a chave não tem
+   * escolha dos pais (`controls.ranking` nulo). O members manda pronto.
    */
   const [rankingDefault, setRankingDefault] = useState(false)
   /**
@@ -264,7 +265,7 @@ function ChildControlSettings({
         <LimitSwitch
           icon={<Trophy className="size-4" aria-hidden="true" />}
           label={`Deixar ${name} aparecer no ranking`}
-          hint={`Vale para o ranking do mês e para a liga da semana, os dois com as crianças da mesma faixa. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando. Enquanto você não escolher, vale o padrão da faixa: desligada na Faísca e ligada nas outras (sem a data de nascimento, fica desligada).`}
+          hint={`Vale para o ranking do mês e para a liga da semana, os dois com as crianças da mesma faixa. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando. Enquanto você não escolher, vale o padrão pela idade: desligada até os 6 anos e ligada a partir dos 7, mesmo que a turma da escola seja de outra faixa (sem a data de nascimento, fica desligada).`}
           on={controls.ranking ?? rankingDefault}
           busy={saving !== null}
           onChange={(on) => void save({ ranking: on }, 'ranking')}

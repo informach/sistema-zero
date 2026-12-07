@@ -17,7 +17,13 @@ import { learnerToolsFixture, staffToolsFixture } from './fixtures/learner-tools
 
 /** As ferramentas que o core calcula para uma faixa com a política padrão. */
 function band(name: Parameters<typeof learnerToolsView>[0]['band']) {
-  return learnerToolsView({ band: name, policy: new Map(), retained: [], legacyJourney: [] })
+  return learnerToolsView({
+    band: name,
+    ageBand: name,
+    policy: new Map(),
+    retained: [],
+    legacyJourney: [],
+  })
 }
 
 describe('a leitura do `tools` do Members', () => {
@@ -156,6 +162,7 @@ describe('o Pinta essencial pela faixa', () => {
       pintaAllowToolsFromTools(
         learnerToolsView({
           band: 'faisca',
+          ageBand: 'faisca',
           policy: new Map(),
           retained: [],
           legacyJourney: ['pinta'],

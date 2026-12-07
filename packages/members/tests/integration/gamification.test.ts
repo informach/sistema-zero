@@ -512,6 +512,9 @@ describe('Gamificação — GET /members/gamification/me', () => {
     const body = await readJson(res)
     expect(body).not.toHaveProperty('level')
     expect(body.studioUnlockRevision).toBeUndefined()
+    // Proteção do menor (07/12): o padrão do ranking vem pronto, pela faixa da IDADE; sem idade
+    // conhecida (sem retrato nem fontes), fora.
+    expect(body.rankingDefault).toBe(false)
   })
 
   test('sem identidade → 401', async () => {

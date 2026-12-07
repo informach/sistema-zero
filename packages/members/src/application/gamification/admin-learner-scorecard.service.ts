@@ -2,7 +2,6 @@ import {
   type AgeBand,
   type LearnerAgeBandView,
   rankingVisibleByDefault,
-  UNKNOWN_LEARNER_AGE_BAND,
 } from '@sistemazero/core/age-bands'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { Logger } from '@sistemazero/core/logging'
@@ -17,6 +16,10 @@ import {
   weekBoundsUtc,
   weeklyPeriodKey,
 } from '../../domain/gamification/missions'
+import {
+  type LearnerBandReading,
+  UNKNOWN_LEARNER_BAND_READING,
+} from '../../domain/learner-band/learner-band-snapshot'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import type { LearnerTracksService } from '../band-tracks/learner-tracks.service'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
@@ -72,9 +75,12 @@ export interface AdminLearnerScorecardView {
   ranking: {
     /** `false` = a faixa não foi lida agora (as fontes caíram e não há retrato): sem posição. */
     bandKnown: boolean
-    /** A escolha dos pais: `true` ligou, `false` desligou, `null` = o padrão da faixa. */
+    /** A escolha dos pais: `true` ligou, `false` desligou, `null` = o padrão pela idade. */
     choice: boolean | null
-    /** O padrão da faixa (desligado na Faísca e sem faixa). */
+    /**
+     * O padrão pela faixa da IDADE (desligado na Faísca e sem idade conhecida; a turma não liga,
+     * 07/12/2026). O nome ficou do contrato anterior.
+     */
     bandDefault: boolean
     shown: boolean
     /** A posição no ranking do mês na faixa (a mesma da lista das crianças); nula sem XP no mês. */
@@ -145,7 +151,7 @@ export class AdminLearnerScorecardService {
         | 'listRanking'
       >
       parentControls: RankingVisibilityReader
-      bands: Pick<LearnerBandService, 'ofProfiles'>
+      bands: Pick<LearnerBandService, 'readings'>
       tracks: Pick<LearnerTracksService, 'forChild'>
       clock: () => Date
       logger?: Pick<Logger, 'warn'>
@@ -162,7 +168,8 @@ export class AdminLearnerScorecardService {
     const month = monthBoundsUtc(monthKey)
     const weekKey = weeklyPeriodKey(today)
     // A faixa primeiro: o ranking por faixa lê o retrato guardado, que esta leitura atualiza.
-    const ageBand = await this.band(profileId)
+    const reading = await this.band(profileId)
+    const ageBand = reading.view
     // Sem retrato e com as fontes fora, a faixa é desconhecida por falha (não por falta da data de
     // nascimento): a ficha não afirma o padrão da faixa nem a posição.
     const bandKnown = !(ageBand.band === null && ageBand.stale)
@@ -186,7 +193,11 @@ export class AdminLearnerScorecardService {
       this.league(profileId, weekKey, now),
       this.tracks(profileId),
     ])
-    const shown = bandKnown ? parentRankingShown(controls, ageBand.band) : controls.ranking === true
+    // O padrão do ranking (os pais sem escolha) pela faixa da IDADE (07/12/2026); a posição, na
+    // faixa efetiva (a do ranking que a criança vê).
+    const shown = bandKnown
+      ? parentRankingShown(controls, reading.ageBand)
+      : controls.ranking === true
     const unlockedBySlug = new Map(badges.map((badge) => [badge.badgeSlug, badge.unlockedAt]))
     const visible = BADGE_SLUGS.filter(
       (slug) => !HIDDEN_UNTIL_UNLOCKED_BADGES.has(slug) || unlockedBySlug.has(slug),
@@ -207,7 +218,7 @@ export class AdminLearnerScorecardService {
       ranking: {
         bandKnown,
         choice: controls.ranking,
-        bandDefault: rankingVisibleByDefault(ageBand.band),
+        bandDefault: rankingVisibleByDefault(reading.ageBand),
         shown,
         position: shown ? (ranking?.entries[0]?.position ?? null) : null,
         participants: ranking?.totalParticipants ?? 0,
@@ -229,13 +240,13 @@ export class AdminLearnerScorecardService {
     }
   }
 
-  private async band(profileId: string): Promise<LearnerAgeBandView> {
+  private async band(profileId: string): Promise<LearnerBandReading> {
     const deadline = new AbortController()
     // AbortController + clearTimeout (o `AbortSignal.timeout` de fábrica pendura o `bun test`).
     const timer = setTimeout(() => deadline.abort(), BAND_DEADLINE_MS)
     try {
-      const views = await this.deps.bands.ofProfiles([profileId], { signal: deadline.signal })
-      return views.get(profileId) ?? UNKNOWN_LEARNER_AGE_BAND
+      const readings = await this.deps.bands.readings([profileId], { signal: deadline.signal })
+      return readings.get(profileId) ?? UNKNOWN_LEARNER_BAND_READING
     } finally {
       clearTimeout(timer)
     }

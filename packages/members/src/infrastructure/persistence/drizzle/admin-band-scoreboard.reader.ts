@@ -12,6 +12,7 @@ import type { Database } from './db'
 import {
   activeAudienceAccessPredicate,
   entitlementInAudience,
+  rankingDefaultOn,
   shownInRanking,
 } from './general-gamification-access.sql'
 import { learnerBandSnapshots } from './learner-band.schema'
@@ -150,6 +151,9 @@ export class DrizzleAdminBandScoreboardReader
                 'sb_last_activity_date',
               ),
               parentChoice: sql<boolean | null>`${parentControls.ranking}`.as('sb_parent_choice'),
+              rankingDefault: rankingDefaultOn(gamificationProfiles.userId).as(
+                'sb_ranking_default',
+              ),
               shown: shown.as('sb_shown'),
               periodXp: sql<number>`coalesce(${periodXp.amount}, 0)::int`.as('sb_period_xp'),
               tier: sql<string | null>`${leagueMembership.tier}`.as('sb_tier'),
@@ -194,6 +198,7 @@ export class DrizzleAdminBandScoreboardReader
                 'last_activity_date',
               ),
               parentChoice: sql<boolean | null>`${base.parentChoice}`.as('parent_choice'),
+              rankingDefault: sql<boolean>`${base.rankingDefault}`.as('ranking_default'),
               shown: sql<boolean>`${base.shown}`.as('shown'),
               periodXp: sql<number>`${base.periodXp}`.as('period_xp'),
               division: sql<
@@ -253,6 +258,7 @@ export class DrizzleAdminBandScoreboardReader
                 'row_last_activity_date',
               ),
               rowParentChoice: sql<boolean | null>`${board.parentChoice}`.as('row_parent_choice'),
+              rowRankingDefault: sql<boolean>`${board.rankingDefault}`.as('row_ranking_default'),
               rowShown: sql<boolean>`${board.shown}`.as('row_shown'),
               rowPeriodXp: sql<number>`${board.periodXp}`.as('row_period_xp'),
               rowDivision: sql<string | null>`${board.division}`.as('row_division'),
@@ -277,6 +283,7 @@ export class DrizzleAdminBandScoreboardReader
             totalXp: page.rowTotalXp,
             lastActivityDate: page.rowLastActivityDate,
             parentChoice: page.rowParentChoice,
+            rankingDefault: page.rowRankingDefault,
             shown: page.rowShown,
             periodXp: page.rowPeriodXp,
             division: page.rowDivision,
@@ -312,6 +319,7 @@ export class DrizzleAdminBandScoreboardReader
                     periodXp: Number(row.periodXp ?? 0),
                     totalXp: Number(row.totalXp ?? 0),
                     parentChoice: row.parentChoice,
+                    rankingDefault: Boolean(row.rankingDefault),
                     shown: Boolean(row.shown),
                     division: row.division,
                     lastActivityDate: row.lastActivityDate,

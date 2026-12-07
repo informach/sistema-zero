@@ -97,7 +97,7 @@ export class DrizzleToolAccessRepository implements ToolPolicyRepository, Learne
  * Trilhas por faixa (T8): as ferramentas de quem aprende lidas dentro de uma transação, sem chamar o
  * Auth nem as escolas: a faixa da criança é a do retrato guardado (`learner_band_snapshots`). Para
  * as leituras que não podem sair do banco no meio da transação (as missões e a reserva da ferramenta
- * livre). A mesma regra do `ToolAccessService` (`learnerToolsView`): o adulto é Realizador ∪ o que
+ * livre). O Zappy pela faixa só com a faixa da idade do retrato (`age_band`). A mesma regra do `ToolAccessService` (`learnerToolsView`): o adulto é Realizador ∪ o que
  * a Jornada adulta já tinha dado (lote FA). A equipe tem todas.
  */
 export async function learnerToolCapabilitiesOn(
@@ -113,17 +113,23 @@ export async function learnerToolCapabilitiesOn(
   if (identity.kind === 'adult_account')
     return learnerToolsView({
       band: ADULT_AGE_BAND,
+      ageBand: ADULT_AGE_BAND,
       policy,
       retained: [],
       legacyJourney: await repository.adultGranted(identity.accountId),
     }).capabilities
   await beforeSql()
   const [snapshot] = await db
-    .select({ band: learnerBandSnapshots.band })
+    .select({ band: learnerBandSnapshots.band, ageBand: learnerBandSnapshots.ageBand })
     .from(learnerBandSnapshots)
     .where(eq(learnerBandSnapshots.profileId, identity.profileId))
   const retained = await repository.retained(identity.profileId)
   const legacyJourney = await repository.legacyJourney(identity.profileId)
-  return learnerToolsView({ band: snapshot?.band ?? null, policy, retained, legacyJourney })
-    .capabilities
+  return learnerToolsView({
+    band: snapshot?.band ?? null,
+    ageBand: snapshot?.ageBand ?? null,
+    policy,
+    retained,
+    legacyJourney,
+  }).capabilities
 }

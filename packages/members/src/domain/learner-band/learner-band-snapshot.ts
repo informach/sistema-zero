@@ -1,8 +1,11 @@
 import {
+  ADULT_AGE_BAND,
+  ADULT_LEARNER_AGE_BAND,
   type AgeBand,
   type EffectiveAgeBandSource,
   effectiveAgeBand,
   type LearnerAgeBandView,
+  UNKNOWN_LEARNER_AGE_BAND,
 } from '@sistemazero/core/age-bands'
 import type { ProfileActiveClass, SchoolClassAgeBand } from '@sistemazero/core/institutions'
 
@@ -15,6 +18,11 @@ export interface LearnerBandSnapshot {
   /** A faixa efetiva (`effectiveAgeBand`); `null` sem data de nascimento e sem turma. */
   readonly band: AgeBand | null
   readonly source: EffectiveAgeBandSource
+  /**
+   * A faixa pela IDADE (o Auth), mesmo quando vale a da turma ou o piso; `null` sem data de
+   * nascimento. Decide, em casa, o Zappy e o padrão do ranking (decisão de 07/12/2026).
+   */
+  readonly ageBand: AgeBand | null
   /**
    * O piso guardado: a faixa da última turma que terminou. O serviço das escolas esquece a matrícula
    * encerrada em 90 dias; o retrato não: só troca por uma turma terminada mais nova.
@@ -65,12 +73,44 @@ export function nextLearnerBandSnapshot(
     profileId,
     band: effective.band,
     source: effective.source,
+    ageBand: facts.ageBand,
     classFloorBand,
     activeClass: facts.activeClass,
     celebratedBand: previous?.celebratedBand ?? effective.band,
     computedOn: today,
     computedAt: at.toISOString(),
   }
+}
+
+/**
+ * A faixa de quem aprende para as regras do servidor: a vista publicada (a faixa efetiva, que decide
+ * o conteúdo) e a faixa pela IDADE, que decide em casa o Zappy e o padrão do ranking (decisão de
+ * 07/12/2026, proteção do menor). A faixa da idade nunca sai na resposta: ela, com a data da troca,
+ * diria a idade da criança.
+ */
+export interface LearnerBandReading {
+  readonly view: LearnerAgeBandView
+  /** `null` sem data de nascimento, sem retrato, ou no retrato de antes da coluna (até reler). */
+  readonly ageBand: AgeBand | null
+}
+
+/** A criança sem retrato e sem fontes: nenhuma faixa, nem a da idade. */
+export const UNKNOWN_LEARNER_BAND_READING: LearnerBandReading = Object.freeze({
+  view: UNKNOWN_LEARNER_AGE_BAND,
+  ageBand: null,
+})
+
+/** O adulto: Realizador nas duas. */
+export const ADULT_LEARNER_BAND_READING: LearnerBandReading = Object.freeze({
+  view: ADULT_LEARNER_AGE_BAND,
+  ageBand: ADULT_AGE_BAND,
+})
+
+export function learnerBandReading(
+  snapshot: LearnerBandSnapshot,
+  stale: boolean,
+): LearnerBandReading {
+  return { view: learnerBandView(snapshot, stale), ageBand: snapshot.ageBand }
 }
 
 /** A vista publicada. `stale` quando as fontes não responderam e valeu o retrato guardado. */

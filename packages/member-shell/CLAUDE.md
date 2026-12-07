@@ -1,5 +1,40 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## `rankingDefault` no `/gamification/me` (proteção do menor, 07/12/2026)
+
+- `GamificationMeView.rankingDefault` (só no Kids): o padrão do ranking pela faixa da IDADE, pronto
+  do members. As telas não deduzem o padrão da `ageBand` (que pode ser a da turma).
+
+## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
+
+Regra do core (`core/studio/recorded-voice`): projeto com som marcado `capture: 'microphone'` ou
+chamado `fala-<n>` não vira público. Recusa 409 `STUDIO_RECORDED_VOICE` com a frase do core.
+
+- **Publicar** (`routes/studio.ts`): `studioPublish` (aula) e `studioPublishStandalone` (Estúdio
+  livre e o envio ao Mural pela oficina ao vivo) conferem ao lado da extensão em construção, antes
+  do hub (`recordedVoice()`).
+- **Projeção pública** (`server/studio-publication.ts`): `studioPublicProject` chama
+  `assertStudioProjectWithoutRecordedVoice` (`StudioPublicationError` 409 com o código). Cobre as
+  revisões clássica e Python e a comparação do status (lá o erro só deixa `unchanged` indefinido).
+- **Reativar uma versão** (`studioPublication`, `activate` com `disabled: false`): lê a fonte da
+  revisão (`operation: 'source'`) e confere. A fonte que não vem ou não abre como projeto também
+  recusa (409 "Não deu para conferir esta versão, então ela não foi reativada."). Desativar não lê.
+- **Jogar e remixar** (`studioPlay`): segunda barreira sobre o projeto que vai mesmo para a página
+  (a versão ativa do serviço de versões ou o retrato antigo).
+- **Mural da escola** (`server/school-wall-files.ts`): `readSchoolWallProject` lança
+  `SchoolWallRecordedVoiceError` (`SCHOOL_WALL_RECORDED_VOICE`, 409, a frase do core) depois de
+  conferir a impressão. Cobre mandar, jogar, o ambiente Python e o Pro no Kids e no Escola
+  (`routes/school-wall.ts` `fileFailure`, `lib/school-wall-runtime-host.ts`).
+- **Ficam livres** (não são públicos): entrega à professora, galeria da aula e a oficina ao vivo.
+- **Telas:** o `SchoolWallSend` do `studio-block.tsx` mostra a frase quando o projeto de agora tem
+  fala (estado `hasRecordedVoice`, do `seed` e do `onChange`); o Compartilhar é a `Topbar` do Estúdio.
+- **O gravador (a chave dos pais):** `LessonPlayerContextValue.recordedSpeech` (o Kids decide no
+  servidor) vira `recordedSpeechAllowed` no `StudioLesson`; `StudioFullClient` e `StudioFullEditor`
+  recebem `recordedSpeechAllowed` e repassam ao `StudioEditor`; `ArquipelagoStudioConfig` ganhou o
+  campo opcional (conferido como booleano no `arquipelago-host.tsx`).
+- Testes: `studio-wall-publish`, `studio-publication` (projeção, reativar, jogar), `studio-python-publish`
+  (livre, aula e oficina), `school-wall-bff`, `school-wall-runtime-bff` e `school-wall-runtime-host`.
+
 ## Virada, lote V2: a limpeza da conta e a pausa do Pensa (07/12/2026)
 
 - **Worker de limpeza** (`routes/creation-cleanup.ts`). A limpeza da CONTA (job sem `scope`) apaga

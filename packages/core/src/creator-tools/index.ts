@@ -4,6 +4,8 @@
  */
 export * from './capabilities'
 export {
+  AGE_GATED_CAPABILITIES,
+  ageBlockedCapabilities,
   bandTools,
   CREATIVE_TOOL_CAPABILITIES,
   type CreativeTool,

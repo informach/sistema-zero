@@ -169,6 +169,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
         profileId,
         band: 'construtor' as const,
         source: 'age' as const,
+        ageBand: 'construtor' as const,
         computedOn: today,
       })),
       { profileId: randomUUID(), band: null, source: 'none' as const, computedOn: today },

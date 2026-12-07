@@ -1,16 +1,14 @@
-import {
-  ADULT_LEARNER_AGE_BAND,
-  type LearnerAgeBandView,
-  PROFILE_AGE_BANDS_MAX,
-  UNKNOWN_LEARNER_AGE_BAND,
-} from '@sistemazero/core/age-bands'
+import { type LearnerAgeBandView, PROFILE_AGE_BANDS_MAX } from '@sistemazero/core/age-bands'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import {
+  ADULT_LEARNER_BAND_READING,
+  type LearnerBandReading,
   type LearnerBandSnapshot,
-  learnerBandView,
+  learnerBandReading,
   nextLearnerBandSnapshot,
+  UNKNOWN_LEARNER_BAND_READING,
 } from '../../domain/learner-band/learner-band-snapshot'
 import type { LearnerBandSnapshotRepository } from '../../domain/ports/learner-band-snapshot-repository.port'
 import type {
@@ -59,13 +57,27 @@ export class LearnerBandService {
     this.clock = deps.clock ?? (() => new Date())
   }
 
-  /** A faixa de cada perfil pedido. `signal` encurta o prazo das fontes. */
+  /** A faixa de cada perfil pedido (a vista publicada). `signal` encurta o prazo das fontes. */
   async ofProfiles(
     profileIds: readonly string[],
     options: { signal?: AbortSignal; mode?: WriteMode } = {},
   ): Promise<Map<string, LearnerAgeBandView>> {
-    const ids = [...new Set(profileIds.map((id) => id.toLowerCase()))]
     const views = new Map<string, LearnerAgeBandView>()
+    for (const [id, reading] of await this.readings(profileIds, options))
+      views.set(id, reading.view)
+    return views
+  }
+
+  /**
+   * A faixa de cada perfil pedido com a faixa pela idade (`LearnerBandReading`), para as regras do
+   * servidor: o Zappy e o padrão do ranking em casa seguem a idade.
+   */
+  async readings(
+    profileIds: readonly string[],
+    options: { signal?: AbortSignal; mode?: WriteMode } = {},
+  ): Promise<Map<string, LearnerBandReading>> {
+    const ids = [...new Set(profileIds.map((id) => id.toLowerCase()))]
+    const views = new Map<string, LearnerBandReading>()
     for (const batch of chunks(ids, BATCH))
       for (const [id, view] of await this.batch(batch, options)) views.set(id, view)
     return views
@@ -74,8 +86,8 @@ export class LearnerBandService {
   private async batch(
     ids: readonly string[],
     options: { signal?: AbortSignal; mode?: WriteMode },
-  ): Promise<Map<string, LearnerAgeBandView>> {
-    const views = new Map<string, LearnerAgeBandView>()
+  ): Promise<Map<string, LearnerBandReading>> {
+    const views = new Map<string, LearnerBandReading>()
     let stored: LearnerBandSnapshot[] = []
     try {
       stored = await this.deps.snapshots.find(ids)
@@ -95,7 +107,7 @@ export class LearnerBandService {
         snapshot.computedOn === today &&
         now.getTime() - Date.parse(snapshot.computedAt) < freshMs
       )
-        views.set(id, learnerBandView(snapshot, false))
+        views.set(id, learnerBandReading(snapshot, false))
       else pending.push(id)
     }
     if (pending.length === 0) return views
@@ -111,7 +123,7 @@ export class LearnerBandService {
       })
       for (const id of pending) {
         const snapshot = previous.get(id)
-        views.set(id, snapshot ? learnerBandView(snapshot, true) : UNKNOWN_LEARNER_AGE_BAND)
+        views.set(id, snapshot ? learnerBandReading(snapshot, true) : UNKNOWN_LEARNER_BAND_READING)
       }
       return views
     }
@@ -137,18 +149,18 @@ export class LearnerBandService {
       // A faixa lida agora continua certa; o próximo pedido tenta gravar de novo.
       this.deps.logger.warn('members.learner_band.save_failed', { error: errorName(error) })
     }
-    for (const snapshot of next) views.set(snapshot.profileId, learnerBandView(snapshot, false))
+    for (const snapshot of next) views.set(snapshot.profileId, learnerBandReading(snapshot, false))
     return views
   }
 
   /** A faixa de quem está na sessão (a identidade do armazenamento da aprendizagem). */
-  async ofLearner(
+  async readingOf(
     identity: LearningStorageIdentity,
     signal?: AbortSignal,
-  ): Promise<LearnerAgeBandView> {
-    if (identity.kind === 'adult_account') return ADULT_LEARNER_AGE_BAND
-    const views = await this.ofProfiles([identity.profileId], { signal })
-    return views.get(identity.profileId.toLowerCase()) ?? UNKNOWN_LEARNER_AGE_BAND
+  ): Promise<LearnerBandReading> {
+    if (identity.kind === 'adult_account') return ADULT_LEARNER_BAND_READING
+    const readings = await this.readings([identity.profileId], { signal })
+    return readings.get(identity.profileId.toLowerCase()) ?? UNKNOWN_LEARNER_BAND_READING
   }
 
   /**

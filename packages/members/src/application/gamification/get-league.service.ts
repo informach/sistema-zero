@@ -121,14 +121,16 @@ export class GetLeagueService {
     }
     // O adulto não tem coorte por faixa (é todo Realizador): a membership dele fica sem faixa, a
     // mesma das semanas de antes, e a coorte adulta não se divide.
-    const currentBand =
-      audience === 'adult' ? null : ((await this.bands?.bandOf(userId, audience)) ?? null)
-    // Antes do `ensureTier`: o perfil fora do ranking não ganha lugar na liga da semana.
+    const bands =
+      audience === 'adult' ? null : ((await this.bands?.bandsOf(userId, audience)) ?? null)
+    const currentBand = bands?.band ?? null
+    // Antes do `ensureTier`: o perfil fora do ranking não ganha lugar na liga da semana. O padrão
+    // (os pais sem escolha) é o da faixa da idade; a coorte, a da faixa efetiva.
     await assertShownInRanking(
       this.parentControls,
       userId,
       audience,
-      audience === 'adult' ? ADULT_AGE_BAND : currentBand,
+      audience === 'adult' ? ADULT_AGE_BAND : (bands?.ageBand ?? null),
     )
     const today = localDateSaoPaulo(now)
     const weekKey = weeklyPeriodKey(today)

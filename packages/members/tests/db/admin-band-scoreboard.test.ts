@@ -51,7 +51,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('o placar da faixa no Postgres', () =>
     who: Kid,
     band: AgeBand,
     xp: readonly (readonly [amount: number, at: string])[],
-    options: { ranking?: boolean | null; entitled?: boolean; privileged?: boolean } = {},
+    options: {
+      ranking?: boolean | null
+      entitled?: boolean
+      privileged?: boolean
+      /** Na turma: a faixa efetiva é a da turma (`band`) e esta é a da idade. */
+      classAgeBand?: AgeBand | null
+    } = {},
   ) {
     const db = connection.sql
     await db`insert into members.canonical_learner_profiles (profile_id, creator_account_snapshot_id, created_at)
@@ -72,8 +78,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('o placar da faixa no Postgres', () =>
     for (const [amount, at] of xp)
       await db`insert into members.xp_events (id, user_id, audience, source_type, source_id, amount, created_at)
         values (${randomUUID()}, ${who.profile}, 'kids', 'lesson_complete', ${randomUUID()}, ${amount}, ${at})`
-    await db`insert into members.learner_band_snapshots (profile_id, band, source, computed_on, updated_at)
-      values (${who.profile}, ${band}, 'age', '2026-12-09', ${NOW.toISOString()})`
+    if (options.classAgeBand === undefined)
+      await db`insert into members.learner_band_snapshots (profile_id, band, source, age_band, computed_on, updated_at)
+        values (${who.profile}, ${band}, 'age', ${band}, '2026-12-09', ${NOW.toISOString()})`
+    else
+      await db`insert into members.learner_band_snapshots (profile_id, band, source, age_band,
+          active_institution_id, active_class_id, active_class_band, active_class_ends_on, computed_on, updated_at)
+        values (${who.profile}, ${band}, 'class', ${options.classAgeBand}, ${randomUUID()}, ${randomUUID()},
+          ${band}, '2027-12-15', '2026-12-09', ${NOW.toISOString()})`
     if (options.ranking !== undefined)
       await db`insert into members.parent_controls (user_id, ranking, updated_by, updated_at)
         values (${who.profile}, ${options.ranking}, ${who.account}, ${NOW.toISOString()})`
@@ -258,6 +270,50 @@ describe.skipIf(!accessRightsDatabaseUrl)('o placar da faixa no Postgres', () =>
       inLeague: 0,
       leagueDivisions: 0,
     })
+  })
+
+  test('proteção do menor (07/12): na turma, o padrão do ranking é o da faixa da IDADE', async () => {
+    // Uma turma Construtor: a Faísca de 5 anos (de antes da régua da escola), uma criança sem data
+    // de nascimento, uma de 9 anos e uma Faísca que a família ligou.
+    const turma = { pequena: kid(), semIdade: kid(), nove: kid(), ligada: kid() }
+    await seed(turma.pequena, 'construtor', [[400, THIS_WEEK]], { classAgeBand: 'faisca' })
+    await seed(turma.semIdade, 'construtor', [[300, THIS_WEEK]], { classAgeBand: null })
+    await seed(turma.nove, 'construtor', [[200, THIS_WEEK]], { classAgeBand: 'construtor' })
+    await seed(turma.ligada, 'construtor', [[100, THIS_WEEK]], {
+      classAgeBand: 'faisca',
+      ranking: true,
+    })
+    // O ranking que as crianças veem (SQL `shownInRanking`): só a de 9 anos e a ligada pelos pais.
+    const children = await repo.listRanking({
+      audience: 'kids',
+      now: NOW,
+      limit: 50,
+      offset: 0,
+      period: MONTH,
+      band: 'construtor',
+    })
+    expect(children.entries.map((entry) => [entry.userId, entry.position])).toEqual([
+      [turma.nove.profile, 1],
+      [turma.ligada.profile, 2],
+    ])
+    const page = await reader.scoreboard({
+      band: 'construtor',
+      kind: 'month',
+      period: MONTH,
+      weekKey: WEEK,
+      now: NOW,
+      limit: 50,
+      offset: 0,
+    })
+    const row = (who: Kid) => page.rows.find((item) => item.profileId === who.profile)
+    expect([row(turma.pequena)?.shown, row(turma.pequena)?.rankingDefault]).toEqual([false, false])
+    expect([row(turma.semIdade)?.shown, row(turma.semIdade)?.rankingDefault]).toEqual([
+      false,
+      false,
+    ])
+    expect([row(turma.nove)?.shown, row(turma.nove)?.rankingDefault]).toEqual([true, true])
+    expect([row(turma.ligada)?.shown, row(turma.ligada)?.rankingDefault]).toEqual([true, false])
+    expect(page.counts).toMatchObject({ inBand: 4, shown: 2, hiddenByBandDefault: 2 })
   })
 
   test('a ficha confere o registro canônico da criança (apagada = não existe)', async () => {

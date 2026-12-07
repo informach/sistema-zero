@@ -163,9 +163,13 @@ export const AGE_BAND_DEFAULT_CAPABILITIES: Readonly<
   realizador: ARQUITETO_TOOLS,
 }
 
-/** O ranking começa desligado na Faísca (o guia pede não fazer competição nessa idade). */
-export function rankingVisibleByDefault(band: AgeBand | null): boolean {
-  return band !== null && band !== 'faisca'
+/**
+ * O ranking começa desligado na Faísca (o guia pede não fazer competição nessa idade) e sem faixa
+ * conhecida. Para a criança, é a faixa pela IDADE (decisão de 07/12/2026): a criança de 5 anos numa
+ * turma Explorador continua fora até os pais escolherem.
+ */
+export function rankingVisibleByDefault(ageBand: AgeBand | null): boolean {
+  return ageBand !== null && ageBand !== 'faisca'
 }
 
 /**

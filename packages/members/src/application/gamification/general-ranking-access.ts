@@ -57,11 +57,18 @@ export interface RankingVisibilityReader {
 }
 
 /**
- * Trilhas por faixa (G1): a faixa de quem vê o ranking e a liga (a criança: a faixa efetiva; o
- * adulto: o Realizador). O ranking e a liga são por faixa, e a chave dos pais segue o padrão dela.
+ * As duas faixas de quem vê o ranking e a liga: a efetiva (`band`: a turma, o piso ou a idade; decide
+ * com quem a criança disputa) e a pela IDADE (`ageBand`: decide se ela aparece quando os pais não
+ * escolheram, decisão de 07/12/2026). O adulto é Realizador nas duas.
  */
+export interface RankingBands {
+  readonly band: AgeBand | null
+  readonly ageBand: AgeBand | null
+}
+
+/** Trilhas por faixa (G1): as faixas de quem vê o ranking e a liga. */
 export interface RankingBandReader {
-  bandOf(userId: string, audience: CourseAudience): Promise<AgeBand | null>
+  bandsOf(userId: string, audience: CourseAudience): Promise<RankingBands>
 }
 
 /**
@@ -74,9 +81,10 @@ export async function assertShownInRanking(
   parentControls: RankingVisibilityReader | undefined,
   userId: string,
   audience: CourseAudience,
-  band: AgeBand | null,
+  /** A faixa pela IDADE (o padrão quando os pais não escolheram), nunca a efetiva. */
+  ageBand: AgeBand | null,
 ): Promise<void> {
   if (!parentControls || audience !== 'kids') return
-  if (!parentRankingShown(await parentControls.forChild(userId), band))
+  if (!parentRankingShown(await parentControls.forChild(userId), ageBand))
     throw new RankingHiddenByParentError()
 }

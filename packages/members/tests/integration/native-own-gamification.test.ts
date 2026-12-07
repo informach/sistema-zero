@@ -258,7 +258,7 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
         },
       },
       bands: {
-        ofLearner: async () => {
+        readingOf: async () => {
           throw new Error('Não deve ler a faixa.')
         },
       },

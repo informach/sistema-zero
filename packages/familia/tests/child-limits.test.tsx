@@ -124,7 +124,7 @@ describe('aba Limites', () => {
     })
     expect((ranking as HTMLInputElement).checked).toBe(true)
     expect(document.body.textContent).toContain('o XP continua contando')
-    expect(document.body.textContent).toContain('desligada na Faísca')
+    expect(document.body.textContent).toContain('vale o padrão pela idade: desligada até os 6 anos')
 
     fireEvent.click(ranking)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))

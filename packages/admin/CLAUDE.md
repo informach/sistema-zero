@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/admin
 
+## O padrão do ranking pela idade no placar e na ficha (07/12/2026)
+
+- O placar da faixa (`lib/band-scoreboard.ts`) recebe `rankingDefault` POR CRIANÇA em cada item (saiu
+  o da página: na faixa da turma cabem idades diferentes). "Desligado pelo padrão da idade" e, na
+  ficha, "Ranking ligado/desligado pelo padrão da idade" (`bandDefault` agora é pela faixa da idade).
+
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
 

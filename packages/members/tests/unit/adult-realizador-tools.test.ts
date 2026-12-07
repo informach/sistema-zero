@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { ADULT_LEARNER_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { CREATOR_CAPABILITIES, type CreatorCapability } from '@sistemazero/core/creator-tools'
 import { RealizadorToolGate } from '../../src/application/creator-tools/adult-tool-gate'
 import { ToolAccessService } from '../../src/application/creator-tools/tool-access.service'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import { ADULT_LEARNER_BAND_READING } from '../../src/domain/learner-band/learner-band-snapshot'
 
 /**
  * Lote FA (07/12/2026): as ferramentas do adulto são a faixa Realizador ∪ o que a Jornada adulta já
@@ -23,7 +24,7 @@ function setup(granted: Record<string, CreatorCapability[]> = {}) {
         return granted[userId] ?? []
       },
     },
-    bands: { ofProfiles: async () => new Map() },
+    bands: { readings: async () => new Map() },
     logger: { warn: () => {} },
   })
   return { policy, asked, service, gate: new RealizadorToolGate(service) }
@@ -64,7 +65,7 @@ describe('ferramentas do adulto (faixa Realizador)', () => {
     policy.set('realizador', ['studio'])
     const view = await service.forSession(
       { kind: 'adult_account', accountId: ANA },
-      ADULT_LEARNER_AGE_BAND,
+      ADULT_LEARNER_BAND_READING,
       false,
     )
     expect([...view.capabilities].sort()).toEqual(['molda', 'studio'])

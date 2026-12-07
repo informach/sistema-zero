@@ -1,11 +1,4 @@
-import {
-  ADULT_AGE_BAND,
-  AGE_BANDS,
-  type AgeBand,
-  AgeBandSchema,
-  type LearnerAgeBandView,
-  UNKNOWN_LEARNER_AGE_BAND,
-} from '@sistemazero/core/age-bands'
+import { ADULT_AGE_BAND, AGE_BANDS, type AgeBand, AgeBandSchema } from '@sistemazero/core/age-bands'
 import {
   bandTools,
   CREATOR_CAPABILITIES,
@@ -26,6 +19,10 @@ import type {
   LearnerToolsRepository,
   ToolPolicyRepository,
 } from '../../domain/creator-tools/tool-access'
+import {
+  type LearnerBandReading,
+  UNKNOWN_LEARNER_BAND_READING,
+} from '../../domain/learner-band/learner-band-snapshot'
 import type { LearnerBandService } from '../learner-band/learner-band.service'
 
 const ToolPolicyInputSchema = z.strictObject({ capabilities: CreatorCapabilitySetSchema })
@@ -36,24 +33,13 @@ const STAFF_TOOLS: LearnerToolsView = Object.freeze({
   catalog: 'all',
 })
 
-/** A faixa lida de quem aprende: a faixa efetiva e de onde ela veio. */
-export type LearnerBandReading = Pick<LearnerAgeBandView, 'band' | 'source'>
-
 /**
- * A faixa cujas ferramentas ficam guardadas para sempre: só a da IDADE (decisão de 07/12/2026,
- * proteção do menor). O que só a turma liberou (origem `class`, ou o piso `class-floor`) vale
- * enquanto a faixa da turma vale e não fica guardado. Com a turma ou o piso, o retrato não diz a
- * faixa da idade: nada é guardado (a faixa da idade volta a guardar quando ela for a que vale).
- */
-export function retainedBandOf(reading: LearnerBandReading): AgeBand | null {
-  return reading.source === 'age' ? reading.band : null
-}
-
-/**
- * Trilhas por faixa (T8): as ferramentas de cada pessoa. Criança: a política da faixa efetiva ∪ o que
- * alguma faixa já liberou ∪ o que a Jornada concedeu (`learnerToolsView` do core); o que a faixa de
- * agora libera fica guardado só quando ela é a faixa da idade (`retainedBandOf`). Adulto (lote FA): a política do Realizador ∪ o que a Jornada adulta
- * tinha dado à conta (`adult_journey_grants`, nunca retirado). Substitui a Jornada como fonte das
+ * Trilhas por faixa (T8): as ferramentas de cada pessoa. Criança: a política da faixa efetiva (o
+ * Zappy só se a faixa da IDADE o libera) ∪ o que a faixa da idade já liberou ∪ o que a Jornada
+ * concedeu (`learnerToolsView` do core). Fica guardado só o que a faixa da IDADE libera, qualquer que
+ * seja a faixa que vale (decisão de 07/12/2026, proteção do menor): o que só a turma liberou vale
+ * enquanto a turma vale. Adulto (lote FA): a política do Realizador ∪ o que a Jornada adulta tinha
+ * dado à conta (`adult_journey_grants`, nunca retirado). Substitui a Jornada como fonte das
  * capacidades.
  */
 export class ToolAccessService {
@@ -61,22 +47,22 @@ export class ToolAccessService {
     private readonly deps: {
       policy: ToolPolicyRepository
       learners: LearnerToolsRepository
-      bands: Pick<LearnerBandService, 'ofProfiles'>
+      bands: Pick<LearnerBandService, 'readings'>
       logger: Pick<Logger, 'warn'>
     },
   ) {}
 
   async ofProfile(profileId: string, signal?: AbortSignal): Promise<LearnerToolsView> {
     const id = profileId.toLowerCase()
-    const bands = await this.deps.bands.ofProfiles([id], { signal })
-    return this.ofProfileInBand(id, bands.get(id) ?? UNKNOWN_LEARNER_AGE_BAND)
+    const readings = await this.deps.bands.readings([id], { signal })
+    return this.ofProfileInBand(id, readings.get(id) ?? UNKNOWN_LEARNER_BAND_READING)
   }
 
   /**
    * As ferramentas da criança com a faixa já lida (o `/gamification/me` lê a faixa uma vez só para
-   * as duas respostas, sem a faixa e as ferramentas divergirem). O que a faixa da idade libera fica
+   * as duas respostas, sem a faixa e as ferramentas divergirem). O que a faixa da IDADE libera fica
    * guardado (melhor esforço: a ferramenta vale agora pela faixa mesmo se a gravação falhar); o que
-   * veio só da turma, não (`retainedBandOf`).
+   * veio só da turma, não. Sem a faixa da idade, nada é guardado.
    */
   async ofProfileInBand(profileId: string, reading: LearnerBandReading): Promise<LearnerToolsView> {
     const id = profileId.toLowerCase()
@@ -85,8 +71,14 @@ export class ToolAccessService {
       this.deps.learners.retained(id),
       this.deps.learners.legacyJourney(id),
     ])
-    const view = learnerToolsView({ band: reading.band, policy, retained, legacyJourney })
-    const retainedBand = retainedBandOf(reading)
+    const view = learnerToolsView({
+      band: reading.view.band,
+      ageBand: reading.ageBand,
+      policy,
+      retained,
+      legacyJourney,
+    })
+    const retainedBand = reading.ageBand
     if (retainedBand !== null) {
       const fresh = bandTools(policy, retainedBand).filter(
         (capability) => !retained.includes(capability),
@@ -105,7 +97,13 @@ export class ToolAccessService {
       this.deps.policy.policy(),
       this.deps.learners.adultGranted(userId.toLowerCase()),
     ])
-    return learnerToolsView({ band: ADULT_AGE_BAND, policy, retained: [], legacyJourney: granted })
+    return learnerToolsView({
+      band: ADULT_AGE_BAND,
+      ageBand: ADULT_AGE_BAND,
+      policy,
+      retained: [],
+      legacyJourney: granted,
+    })
   }
 
   /**

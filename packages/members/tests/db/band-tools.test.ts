@@ -57,8 +57,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
   })
 
   const snapshot = (profileId: string, band: string) =>
-    sql()`insert into members.learner_band_snapshots (profile_id, band, source, computed_on)
-          values (${profileId}, ${band}, 'age', current_date)`
+    sql()`insert into members.learner_band_snapshots (profile_id, band, source, age_band, computed_on)
+          values (${profileId}, ${band}, 'age', ${band}, current_date)`
 
   test('a política: grava, troca e o banco recusa faixa ou ferramenta desconhecida', async () => {
     expect((await tools.policy()).size).toBe(0)
@@ -168,6 +168,46 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
       ].sort(),
     ).toEqual([...CREATOR_CAPABILITIES].sort())
     await sql()`delete from members.age_band_tool_policy`
+  })
+
+  test('proteção do menor (07/12): na transação, o Zappy segue a faixa da IDADE do retrato', async () => {
+    const leitura = (profileId: string) =>
+      connection.db.transaction((tx) =>
+        learnerToolCapabilitiesOn(
+          tx,
+          { kind: 'learner_profile', profileId, creatorAccountSnapshotId: randomUUID() },
+          false,
+        ),
+      )
+    const naTurma = (profileId: string, band: string, ageBand: string | null) =>
+      sql()`insert into members.learner_band_snapshots
+              (profile_id, band, source, age_band, active_institution_id, active_class_id,
+               active_class_band, active_class_ends_on, computed_on)
+            values (${profileId}, ${band}, 'class', ${ageBand}, ${randomUUID()}, ${randomUUID()},
+              ${band}, '2027-12-15', current_date)`
+    // A Faísca de 5 anos numa turma Construtor (de antes da régua da escola): sem Zappy nem Pensa.
+    const faisca = randomUUID()
+    await naTurma(faisca, 'construtor', 'faisca')
+    const daFaisca = await leitura(faisca)
+    expect(daFaisca).toContain('molda-intermediate')
+    expect(daFaisca).not.toContain('ai')
+    expect(daFaisca).not.toContain('pensa')
+    // Sem data de nascimento: também sem Zappy pela faixa.
+    const semData = randomUUID()
+    await naTurma(semData, 'construtor', null)
+    expect(await leitura(semData)).not.toContain('ai')
+    // 9 anos numa turma Construtor: o que a idade dá.
+    const nove = randomUUID()
+    await naTurma(nove, 'construtor', 'construtor')
+    expect([...(await leitura(nove))].sort()).toEqual(
+      [...AGE_BAND_DEFAULT_CAPABILITIES.construtor].sort(),
+    )
+    // O banco recusa o retrato com origem `age` e a faixa da idade diferente.
+    expect(
+      await failure(sql()`insert into members.learner_band_snapshots
+              (profile_id, band, source, age_band, computed_on)
+            values (${randomUUID()}, 'construtor', 'age', 'faisca', current_date)`),
+    ).toContain('learner_band_snapshots_age_source_check')
   })
 
   test('lote FA: o adulto na transação é Realizador ∪ o que a Jornada adulta já tinha dado', async () => {

@@ -153,8 +153,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
   async function explorer(band: AgeBand = 'explorador') {
     const kid = { userId: randomUUID(), accountId: randomUUID() }
     await connection.sql`
-      insert into members.learner_band_snapshots (profile_id, band, source, celebrated_band, computed_on, updated_at)
-      values (${kid.userId}, ${band}, 'age', ${band}, ${TODAY}, ${NOW.toISOString()})`
+      insert into members.learner_band_snapshots (profile_id, band, source, age_band, celebrated_band, computed_on, updated_at)
+      values (${kid.userId}, ${band}, 'age', ${band}, ${band}, ${TODAY}, ${NOW.toISOString()})`
     return kid
   }
 
@@ -289,7 +289,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
   test('quem já é da faixa do desafio não ganha o dobro', async () => {
     const kid = await explorer()
     await connection.sql`
-      update members.learner_band_snapshots set band = 'construtor', celebrated_band = 'construtor'
+      update members.learner_band_snapshots set band = 'construtor', age_band = 'construtor', celebrated_band = 'construtor'
       where profile_id = ${kid.userId}`
     await award(kid, finish(c.desafio))
     expect((await ledger(kid.userId)).map((row) => row.sourceType)).toEqual([])
@@ -344,7 +344,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
     await award(kid, finish(c.comum))
     expect((await ledger(kid.userId)).map((row) => row.sourceType)).toEqual(['challenge_bonus'])
     await connection.sql`
-      update members.learner_band_snapshots set band = 'construtor' where profile_id = ${kid.userId}`
+      update members.learner_band_snapshots set band = 'construtor', age_band = 'construtor'
+      where profile_id = ${kid.userId}`
     const reconcile = await connection.db.transaction((tx) =>
       trackCompletionReconcile(tx, {
         userId: kid.userId,

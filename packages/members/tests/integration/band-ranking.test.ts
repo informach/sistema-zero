@@ -184,6 +184,30 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
     expect((await perfil(people.lia!)).ranking).toBeNull()
   })
 
+  test('a Faísca de 5 anos numa turma Explorador: disputa na Explorador, mas fora sem os pais', async () => {
+    const { ctx, people } = familias({ lia: 'explorador', ana: 'explorador', bia: 'explorador' })
+    // A Lia está numa turma Explorador, mas a faixa da IDADE é a Faísca (decisão de 07/12/2026); a
+    // Bia, também na turma, não tem data de nascimento.
+    ctx.gamification.learnerAgeBands.set(people.lia!.profile, 'faisca')
+    ctx.gamification.learnerAgeBands.set(people.bia!.profile, null)
+    await award(ctx, people.lia!, 90)
+    await award(ctx, people.ana!, 40)
+    await award(ctx, people.bia!, 20)
+    for (const who of [people.lia!, people.bia!]) {
+      const fora = await get(ctx, RANKING, who)
+      expect(fora.status).toBe(403)
+      expect((await json(fora)).error.code).toBe('RANKING_HIDDEN_BY_PARENT')
+      expect((await get(ctx, LEAGUE, who)).status).toBe(403)
+    }
+    // A Ana (7 anos) vê o ranking da Explorador sem a Lia nem a Bia.
+    const ana = await json(await get(ctx, RANKING, people.ana!))
+    expect(ana.items.map((i: { xp: number }) => i.xp)).toEqual([40])
+    // Os pais da Lia ligam: ela entra no ranking da faixa da turma.
+    await setRanking(ctx, people.lia!, true)
+    const comLia = await json(await get(ctx, RANKING, people.ana!))
+    expect(comLia.items.map((i: { xp: number }) => i.xp)).toEqual([90, 40])
+  })
+
   test('sem faixa conhecida (sem data de nascimento nem turma), fora do ranking por padrão', async () => {
     const { ctx, people } = familias({ sem: null, ana: 'explorador' })
     await award(ctx, people.sem!, 30)

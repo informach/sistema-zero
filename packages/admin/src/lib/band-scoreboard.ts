@@ -19,6 +19,7 @@ export interface ScoreboardCounts {
   inBand: number
   shown: number
   hiddenByFamily: number
+  /** Fora pelo padrão da IDADE (a Faísca ou sem data de nascimento); o nome ficou do contrato. */
   hiddenByBandDefault: number
   inLeague: number
   leagueDivisions: number
@@ -34,12 +35,16 @@ export interface ScoreboardItemRaw {
   division: string | null
   ranking: { state: ScoreboardRankingState }
   rankingChosenByFamily: boolean
+  /**
+   * O padrão DESTA criança quando a família não escolhe, pela faixa da idade (07/12/2026): na mesma
+   * faixa do placar (a da turma) cabem idades diferentes.
+   */
+  rankingDefault: boolean
   lastActivityDate: string | null
 }
 
 export interface ScoreboardPageRaw {
   band: AgeBand
-  rankingDefault: boolean
   period: { kind: ScoreboardPeriod; key: string; from: string; to: string }
   weekKey: string
   counts: ScoreboardCounts
@@ -125,7 +130,7 @@ export function leagueAbsenceLabel(row: ScoreboardItemRaw): string {
 export function rankingStateLabel(state: ScoreboardRankingState): string {
   if (state === 'shown') return 'Aparece'
   if (state === 'hidden_by_family') return 'Desligado pela família'
-  return 'Desligado pelo padrão da faixa'
+  return 'Desligado pelo padrão da idade'
 }
 
 /**
@@ -179,7 +184,7 @@ export function scoreboardCsvRows(
       row.division ? divisionLabel(row.division) : leagueAbsenceLabel(row),
       row.totalXp,
       rankingStateLabel(row.ranking.state),
-      row.rankingChosenByFamily ? 'escolheu' : 'padrão da faixa',
+      row.rankingChosenByFamily ? 'escolheu' : 'padrão da idade',
       row.lastActivityDate,
     ]),
   ]

@@ -1,5 +1,40 @@
 # CLAUDE.md — @sistemazero/members
 
+## Em casa, o Zappy e o padrão do ranking pela faixa da IDADE (07/12/2026, migration 0304)
+
+Decisão da Helena (proteção do menor): a faixa da TURMA decide o conteúdo (trilhas, o que aparece,
+com quem a criança disputa); a faixa da IDADE decide o Zappy e se a criança aparece no ranking quando
+os pais não escolheram.
+- **Retrato:** `learner_band_snapshots.age_band` (migration `0304_learner_age_band`) guarda a faixa
+  pela idade que o Auth respondeu, em qualquer origem; nula sem data de nascimento. CHECKs:
+  `age_band` nas `AGE_BANDS` e, com origem `age`, `age_band is not distinct from band` (⚠️ todo
+  `insert` cru de teste com origem `age` diz `age_band`). A 0304 preenche os retratos com origem
+  `age` (a faixa é a da idade) e apaga de `learner_retained_capabilities` o que foi guardado acima da
+  faixa da idade, e tudo de quem não a tem (as próximas leituras guardam de novo o que a idade dá).
+  Os retratos de turma ficam com a idade nula até a próxima leitura (o pedido do app depois de 15 min
+  ou a varredura dos retratos de antes de hoje).
+- **Leitura:** `LearnerBandService.readings`/`readingOf` devolvem `LearnerBandReading`
+  (`{ view, ageBand }`, `domain/learner-band`); `ofProfiles` continua com a vista publicada. A faixa
+  da idade NUNCA sai numa resposta (com a data da troca diria a idade): só o booleano.
+- **Ferramentas:** `learnerToolsView({ band, ageBand, ... })` do core tira o `ai` (e o `pensa`, que
+  depende dele) que a política da faixa efetiva dá e a da idade não (`AGE_GATED_CAPABILITIES`); sem
+  idade, sem Zappy pela faixa. Vale no `ToolAccessService` e no `learnerToolCapabilitiesOn` (lê o
+  `age_band` do retrato). A retenção guarda a faixa da IDADE, qualquer que seja a origem.
+- **Padrão do ranking pela idade, em todos os lugares:** SQL `shownInRanking` (via
+  `rankingDefaultOn`, que lê `age_band`), `ClassRankingService` (o leitor devolve `ageBand`),
+  `assertShownInRanking` (liga e ranking: `RankingBandReader.bandsOf` devolve `{ band, ageBand }`; a
+  coorte segue `band`), o perfil público (`composition-root`), `ParentControlsService.rankingDefault`
+  (`ageBandOf`), a ficha do Admin (`bandDefault`), o placar do Admin (`rankingDefault` POR CRIANÇA em
+  cada item; saiu o da página) e o `/gamification/me` da criança (`rankingDefault`, que o Kids usa
+  em `rankingShownFor`). Sem idade conhecida, fora.
+- Os testes em memória: `gamification.learnerAgeBands` (sem entrada, a mesma faixa de
+  `learnerBands`). Testes: `tests/unit/band-tools-retention.test.ts`,
+  `tests/integration/band-ranking.test.ts`, `tests/db/band-tools.test.ts`,
+  `tests/db/admin-band-scoreboard.test.ts` e `tests/db/learner-band-snapshots.test.ts` (a 0304 por
+  `beforeTag`).
+- A escola não muda: o Zappy no tablet e a regra da turma (`schoolAiChatControl`) seguem a faixa da
+  turma; em casa vale a mais restrita entre a idade, os pais e a escola.
+
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
 
@@ -177,10 +212,10 @@
 
 ## Ranking do mês e liga por faixa (07/12/2026, trilhas por faixa, lote G1a, migration 0296)
 
-- **Chave dos pais:** `parent_controls.ranking` aceita `null` = o padrão da faixa
-  (`parentRankingShown` do core: desligado na Faísca e sem faixa conhecida, ligado nas outras). A
+- **Chave dos pais:** `parent_controls.ranking` aceita `null` = o padrão pela faixa da IDADE desde a
+  0304 (`parentRankingShown` do core: desligado na Faísca e sem faixa conhecida, ligado nas outras). A
   0296 virou os `true` guardados em `null` (o "ligado" era o padrão de antes, não uma escolha); o
-  `false` fica. O `shownInRanking` (SQL) lê a faixa do retrato (`learner_band_snapshots`). A leitura e
+  `false` fica. O `shownInRanking` (SQL) lê a faixa da idade do retrato (`age_band`). A leitura e
   a gravação das chaves dos pais devolvem também `rankingDefault` (o padrão da faixa da criança).
 - **Ranking:** o do aluno é o do MÊS (`m:YYYY-MM`, SP), somado no `xp_events` (índice
   `xp_events_audience_created_idx`), dentro da faixa de quem vê (`listRanking` com `period` e `band`;
@@ -216,13 +251,10 @@
   fonte de ferramenta: ele ainda é reprojetado (Maestrias, admissão do perfil, publicação da política
   da Jornada) até esses caminhos saírem (U1/U4), e liberaria Zappy e Pensa a uma criança da Faísca.
   Nada ganho é retirado: cada leitura do perfil guarda as ferramentas da faixa atual (insert com a
-  cerca de exclusão e o `deleted_at` canônico, melhor esforço), **só quando ela é a faixa da IDADE**
-  (`retainedBandOf`: origem `age`; decisão de 07/12/2026, proteção do menor). O que só a turma
-  liberou (origem `class` ou `class-floor`) vale enquanto a faixa da turma vale e não fica guardado;
-  com a turma ou o piso o retrato não diz a faixa da idade, e nada é guardado. `forSession` e
-  `ofProfileInBand` recebem a leitura inteira (`{ band, source }`), não só a faixa
-  (`tests/unit/band-tools-retention.test.ts`). ⚠️ Pendente (precisa da faixa da idade no retrato):
-  o Zappy (`ai`) e o padrão do ranking em casa pela faixa da idade. Sem faixa (sem data de nascimento),
+  cerca de exclusão e o `deleted_at` canônico, melhor esforço) **pela faixa da IDADE** (decisão de
+  07/12/2026, proteção do menor; ver a seção da 0304): o que só a turma liberou vale enquanto a faixa
+  da turma vale e não fica guardado. `forSession` e `ofProfileInBand` recebem a `LearnerBandReading`
+  (`{ view, ageBand }`). Sem faixa (sem data de nascimento),
   vale a primeira faixa (Faísca). O adulto tem a política do Realizador; **a equipe tem todas as
   capacidades** (`ofStaff`, `capabilitiesOf({ kind: 'staff' })`), sem passar pela política editável.
   O `/gamification/me` lê a faixa uma vez e calcula as ferramentas dela (`forSession`). A regra pura é

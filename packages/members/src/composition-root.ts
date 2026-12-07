@@ -1169,10 +1169,10 @@ export async function createApplication(env: Env): Promise<Application> {
     guardianAuthority,
     // E6: a escola só desliga o Zappy; os pais nunca ligam além da regra da escola.
     schoolZappy,
-    // Trilhas por faixa (G1): a faixa da criança para o padrão do ranking.
+    // Trilhas por faixa (G1): a faixa da criança pela IDADE para o padrão do ranking (07/12/2026).
     {
-      bandOf: async (profileId) =>
-        (await learnerBands.service.ofProfiles([profileId])).get(profileId.toLowerCase())?.band ??
+      ageBandOf: async (profileId) =>
+        (await learnerBands.service.readings([profileId])).get(profileId.toLowerCase())?.ageBand ??
         null,
     },
   )
@@ -1263,24 +1263,25 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   const getAvatar = new GetAvatarService(avatarRepo, gamificationRepo)
   const getAvatarsByProfiles = new GetAvatarsByProfilesService(avatarRepo, gamificationRepo, clock)
-  // Trilhas por faixa (G1): a faixa de quem vê o ranking e a liga (o adulto é Realizador).
+  // Trilhas por faixa (G1): as faixas de quem vê o ranking e a liga (o adulto é Realizador): a
+  // efetiva (a coorte) e a pela idade (o padrão quando os pais não escolheram, 07/12/2026).
   const rankingBands: RankingBandReader = {
-    bandOf: async (userId, audience) => {
-      if (audience === 'adult') return ADULT_AGE_BAND
+    bandsOf: async (userId, audience) => {
+      if (audience === 'adult') return { band: ADULT_AGE_BAND, ageBand: ADULT_AGE_BAND }
       // As fontes lentas não seguram o placar: passado o prazo, vale o retrato guardado.
       // AbortController + clearTimeout (o `AbortSignal.timeout` de fábrica pendura o `bun test`).
       const deadline = new AbortController()
       const timer = setTimeout(() => deadline.abort(), RANKING_BAND_TIMEOUT_MS)
-      const view = (
+      const reading = (
         await learnerBands.service
-          .ofProfiles([userId], { signal: deadline.signal })
+          .readings([userId], { signal: deadline.signal })
           .finally(() => clearTimeout(timer))
       ).get(userId.toLowerCase())
       // Sem retrato e com as fontes fora, a faixa é desconhecida por falha, não por falta de data
       // de nascimento: o placar fica em pausa (503), nunca "desligado pelos pais".
-      if (!view || (view.band === null && view.stale))
+      if (!reading || (reading.view.band === null && reading.view.stale))
         throw new NativeOwnGamificationUnavailableError()
-      return view.band
+      return { band: reading.view.band, ageBand: reading.ageBand }
     },
   }
   const ranking = new ListRankingService(gamificationRepo, getAvatarsByProfiles, clock)
@@ -1333,11 +1334,11 @@ export async function createApplication(env: Env): Promise<Application> {
     // falha (a chave dos pais ou a faixa) só esconde a posição: nunca derruba o perfil público.
     async (viewerId) => {
       try {
-        const [controls, band] = await Promise.all([
+        const [controls, bands] = await Promise.all([
           parentControls.forChild(viewerId),
-          rankingBands.bandOf(viewerId, 'kids'),
+          rankingBands.bandsOf(viewerId, 'kids'),
         ])
-        return parentRankingShown(controls, band)
+        return parentRankingShown(controls, bands.ageBand)
       } catch {
         return false
       }

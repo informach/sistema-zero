@@ -22,6 +22,13 @@ export const learnerBandSnapshots = pgSchema('members').table(
     profileId: uuid('profile_id').primaryKey(),
     band: text('band').$type<AgeBand>(),
     source: text('source').$type<EffectiveAgeBandSource>().notNull(),
+    /**
+     * A faixa pela IDADE (a data de nascimento, lida no Auth), mesmo quando vale a da turma ou o
+     * piso. Decide, em casa, o Zappy (`ai`) e o padrão do ranking (decisão de 07/12/2026, proteção do
+     * menor); nula sem data de nascimento (ou no retrato de antes dela, até a próxima leitura). Com
+     * origem `age`, é a própria faixa.
+     */
+    ageBand: text('age_band').$type<AgeBand>(),
     classFloorBand: text('class_floor_band').$type<SchoolClassAgeBand>(),
     activeInstitutionId: uuid('active_institution_id'),
     activeClassId: uuid('active_class_id'),
@@ -43,6 +50,15 @@ export const learnerBandSnapshots = pgSchema('members').table(
     check(
       'learner_band_snapshots_band_check',
       sql`${t.band} is null or ${t.band} in (${list(AGE_BANDS)})`,
+    ),
+    check(
+      'learner_band_snapshots_age_band_check',
+      sql`${t.ageBand} is null or ${t.ageBand} in (${list(AGE_BANDS)})`,
+    ),
+    // Com origem `age`, a faixa efetiva É a da idade.
+    check(
+      'learner_band_snapshots_age_source_check',
+      sql`${t.source} <> 'age' or ${t.ageBand} is not distinct from ${t.band}`,
     ),
     check(
       'learner_band_snapshots_source_check',

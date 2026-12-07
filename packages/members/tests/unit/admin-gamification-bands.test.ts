@@ -145,6 +145,7 @@ describe('AdminBandScoreboardService', () => {
     periodXp: 0,
     totalXp: 0,
     parentChoice: null,
+    rankingDefault: true,
     shown: true,
     division: null,
     lastActivityDate: null,
@@ -158,7 +159,8 @@ describe('AdminBandScoreboardService', () => {
       row({ position: null, periodXp: 0, totalXp: 50, parentChoice: true }),
       // Fora do ranking: a posição e a divisão nunca saem, mesmo que o leitor as traga.
       row({ shown: false, parentChoice: false, position: 3, periodXp: 810, division: 'ouro' }),
-      row({ shown: false, parentChoice: null, periodXp: 40 }),
+      // A Faísca de 5 anos numa turma Explorador: o padrão pela idade a deixa fora.
+      row({ shown: false, parentChoice: null, rankingDefault: false, periodXp: 40 }),
     ]
     const counts = {
       inBand: 4,
@@ -189,7 +191,7 @@ describe('AdminBandScoreboardService', () => {
       from: '2026-12-01T03:00:00.000Z',
       to: '2027-01-01T03:00:00.000Z',
     })
-    expect([month.weekKey, month.rankingDefault, month.total]).toEqual(['w:2026-12-07', true, 4])
+    expect([month.weekKey, month.total]).toEqual(['w:2026-12-07', 4])
     expect(month.items.map((item) => [item.position, item.division, item.ranking.state])).toEqual([
       [1, 'diamante', 'shown'],
       [null, null, 'shown'],
@@ -202,6 +204,8 @@ describe('AdminBandScoreboardService', () => {
       true,
       false,
     ])
+    // O padrão é por criança (a faixa da idade), não da faixa do placar.
+    expect(month.items.map((item) => item.rankingDefault)).toEqual([true, true, true, false])
 
     const week = await service.execute({ band: 'faisca', period: 'week', limit: 5, offset: 10 })
     expect(week.period).toMatchObject({
@@ -210,7 +214,6 @@ describe('AdminBandScoreboardService', () => {
       from: '2026-12-07T03:00:00.000Z',
       to: '2026-12-14T03:00:00.000Z',
     })
-    expect(week.rankingDefault).toBe(false)
     expect(
       queries.map((query) => [query.band, query.kind, query.weekKey, query.limit, query.offset]),
     ).toEqual([
@@ -257,6 +260,8 @@ describe('AdminLearnerScorecardService', () => {
 
   function setup(options: {
     band: AgeBand | null
+    /** A faixa pela idade; sem dizer, a mesma da faixa (origem `age`). */
+    ageBand?: AgeBand | null
     stale?: boolean
     ranking?: boolean | null
     exists?: boolean
@@ -278,6 +283,8 @@ describe('AdminLearnerScorecardService', () => {
     for (const person of people) {
       grantLifetime(entitlements, { userId: person.account, courseRef: course.slug })
       gamification.learnerBands.set(person.profile, options.band)
+      if (options.ageBand !== undefined)
+        gamification.learnerAgeBands.set(person.profile, options.ageBand)
     }
     const theo = people[0]!
     if (options.ranking !== undefined) controls.set(theo.profile, { ranking: options.ranking })
@@ -289,8 +296,16 @@ describe('AdminLearnerScorecardService', () => {
         forChild: async (id) => ({ ranking: controls.get(id)?.ranking ?? null }),
       },
       bands: {
-        ofProfiles: async (ids) =>
-          new Map(ids.map((id) => [id.toLowerCase(), bandView(options.band, options.stale)])),
+        readings: async (ids) =>
+          new Map(
+            ids.map((id) => [
+              id.toLowerCase(),
+              {
+                view: bandView(options.band, options.stale),
+                ageBand: options.ageBand === undefined ? options.band : options.ageBand,
+              },
+            ]),
+          ),
       },
       tracks: {
         forChild: async () => {
@@ -443,6 +458,28 @@ describe('AdminLearnerScorecardService', () => {
     expect((await ligada.service.execute(ligada.theo.profile)).league).toEqual({
       state: 'not_joined',
       weekKey: 'w:2026-12-07',
+    })
+  })
+
+  test('a Faísca de 5 anos numa turma Explorador: fora pelo padrão da idade, sem escolha', async () => {
+    const { service, theo, award } = setup({ band: 'explorador', ageBand: 'faisca' })
+    await award(theo, 50)
+    const card = await service.execute(theo.profile)
+    expect(card.ranking).toMatchObject({ choice: null, bandDefault: false, shown: false })
+    expect(card.league.state).toBe('outside_ranking')
+    // Sem idade conhecida (sem data de nascimento), também fora.
+    const semIdade = setup({ band: 'explorador', ageBand: null })
+    expect((await semIdade.service.execute(semIdade.theo.profile)).ranking).toMatchObject({
+      bandDefault: false,
+      shown: false,
+    })
+    // A família liga: aparece no ranking da faixa da turma.
+    const ligada = setup({ band: 'explorador', ageBand: 'faisca', ranking: true })
+    await ligada.award(ligada.theo, 50)
+    expect((await ligada.service.execute(ligada.theo.profile)).ranking).toMatchObject({
+      choice: true,
+      shown: true,
+      position: 1,
     })
   })
 

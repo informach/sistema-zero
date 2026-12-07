@@ -4,6 +4,10 @@
  *   Jornada do Criador concedeu (histórico). Nada liberado é retirado.
  * - Sem faixa conhecida (sem data de nascimento e sem turma): a política da primeira faixa, para a
  *   criança nunca ficar sem as ferramentas de começo.
+ * - O Zappy (`ai`) que a política da faixa efetiva libera só vale se a política da faixa da IDADE
+ *   também libera (`AGE_GATED_CAPABILITIES`, decisão de 07/12/2026, proteção do menor): a turma decide
+ *   o conteúdo, a idade decide a conversa com IA. Sem data de nascimento, sem Zappy pela faixa. O que
+ *   depende dele (o Pensa) sai junto. O guardado e a Jornada não passam por aqui.
  * - Adulto: Realizador (a política padrão do Realizador tem tudo).
  * - `upcoming`: cada faixa à frente que acrescenta algo, com o que ela acrescenta (a primeira que
  *   traz uma ferramenta é a do "chega na faixa X").
@@ -17,6 +21,8 @@ import {
   ageBandIndex,
 } from '../age-bands'
 import {
+  CREATOR_CAPABILITIES,
+  CREATOR_CAPABILITY_DEPENDENCIES,
   type CreatorCapability,
   CreatorCapabilitySchema,
   effectiveCapabilities,
@@ -57,21 +63,63 @@ export function bandTools(
   return normalizeCapabilities(policy.get(band) ?? AGE_BAND_DEFAULT_CAPABILITIES[band])
 }
 
+/**
+ * As capacidades que só a faixa da IDADE libera, mesmo quando vale a faixa da turma ou o piso: o
+ * guia diz que Faísca e Explorador não conversam com IA (decisão de 07/12/2026, proteção do menor).
+ */
+export const AGE_GATED_CAPABILITIES = ['ai'] as const satisfies readonly CreatorCapability[]
+
+/**
+ * O que a faixa da idade não deixa a política de outra faixa dar: as capacidades de
+ * `AGE_GATED_CAPABILITIES` que a política da faixa da idade não libera (todas, sem idade conhecida)
+ * e tudo o que depende delas.
+ */
+export function ageBlockedCapabilities(
+  policy: ReadonlyMap<AgeBand, readonly CreatorCapability[]>,
+  ageBand: AgeBand | null,
+): ReadonlySet<CreatorCapability> {
+  const allowed = new Set(ageBand === null ? [] : bandTools(policy, ageBand))
+  const blocked = new Set<CreatorCapability>(
+    AGE_GATED_CAPABILITIES.filter((capability) => !allowed.has(capability)),
+  )
+  let grew = blocked.size > 0
+  while (grew) {
+    grew = false
+    for (const capability of CREATOR_CAPABILITIES) {
+      const requires = CREATOR_CAPABILITY_DEPENDENCIES[capability]
+      if (requires && blocked.has(requires) && !blocked.has(capability)) {
+        blocked.add(capability)
+        grew = true
+      }
+    }
+  }
+  return blocked
+}
+
 export function learnerToolsView(input: {
+  /** A faixa efetiva (a da turma, o piso ou a da idade). */
   readonly band: AgeBand | null
+  /** A faixa pela idade (a data de nascimento); `null` sem ela. Decide o Zappy. */
+  readonly ageBand: AgeBand | null
   readonly policy: ReadonlyMap<AgeBand, readonly CreatorCapability[]>
   readonly retained: readonly CreatorCapability[]
   readonly legacyJourney: readonly CreatorCapability[]
 }): LearnerToolsView {
   const policyBand = input.band ?? (AGE_BANDS[0] as AgeBand)
+  const blocked = ageBlockedCapabilities(input.policy, input.ageBand)
+  const policyTools = bandTools(input.policy, policyBand)
   const capabilities = effectiveCapabilities({
-    band: bandTools(input.policy, policyBand),
+    band: policyTools.filter((capability) => !blocked.has(capability)),
     retained: input.retained,
     legacyJourney: input.legacyJourney,
   })
-  // Sem faixa conhecida nada é prometido: a criança não sabe em que faixa está.
+  // Sem faixa conhecida nada é prometido: a criança não sabe em que faixa está. O que a faixa de
+  // agora já daria e a idade segurou também não: ele chega com a idade, não com a faixa seguinte.
   const ahead = input.band === null ? [] : AGE_BANDS.slice(ageBandIndex(input.band) + 1)
-  const seen = new Set(capabilities)
+  const seen = new Set([
+    ...capabilities,
+    ...policyTools.filter((capability) => blocked.has(capability)),
+  ])
   const upcoming: UpcomingBandTools[] = []
   for (const band of ahead) {
     const adds = bandTools(input.policy, band).filter((capability) => !seen.has(capability))

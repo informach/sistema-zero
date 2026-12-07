@@ -5,7 +5,8 @@ import type { GamificationMeView } from '../src/lib/types'
 
 /**
  * Trilhas por faixa (G1 e U1): a régua do item Ranking do menu e do "Meu perfil". A chave dos pais
- * vence; sem escolha, vale o padrão da faixa (desligado na Faísca).
+ * vence; sem escolha, vale o padrão que o members manda pronto, pela faixa da IDADE (desligado na
+ * Faísca e sem idade conhecida; decisão de 07/12/2026).
  */
 function gam(over: Partial<GamificationMeView>): GamificationMeView {
   return {
@@ -14,18 +15,43 @@ function gam(over: Partial<GamificationMeView>): GamificationMeView {
     badges: [],
     parentControls: DEFAULT_PARENT_CONTROLS,
     ageBand: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
+    rankingDefault: true,
     ...over,
   }
 }
 
 describe('rankingShownFor', () => {
-  test('o padrão da faixa: desligado na Faísca e ligado nas outras', () => {
+  test('o padrão pela idade, pronto do members: desligado na Faísca e ligado nas outras', () => {
     expect(rankingShownFor(gam({}))).toBe(true)
     expect(
       rankingShownFor(
-        gam({ ageBand: { band: 'faisca', source: 'age', classEndsOn: null, stale: false } }),
+        gam({
+          ageBand: { band: 'faisca', source: 'age', classEndsOn: null, stale: false },
+          rankingDefault: false,
+        }),
       ),
     ).toBe(false)
+  })
+
+  test('a Faísca de 5 anos numa turma Explorador fica fora sem a escolha dos pais', () => {
+    const turma = {
+      band: 'explorador' as const,
+      source: 'class' as const,
+      classEndsOn: '2027-12-15',
+      stale: false,
+    }
+    expect(rankingShownFor(gam({ ageBand: turma, rankingDefault: false }))).toBe(false)
+    // O members antigo, sem o padrão pronto: fora (nunca deduzido da faixa da turma).
+    expect(rankingShownFor(gam({ ageBand: turma, rankingDefault: undefined }))).toBe(false)
+    expect(
+      rankingShownFor(
+        gam({
+          ageBand: turma,
+          rankingDefault: false,
+          parentControls: { ...DEFAULT_PARENT_CONTROLS, ranking: true },
+        }),
+      ),
+    ).toBe(true)
   })
 
   test('a escolha dos pais vence o padrão da faixa, nos dois sentidos', () => {
@@ -37,7 +63,11 @@ describe('rankingShownFor', () => {
     }
     expect(
       rankingShownFor(
-        gam({ ageBand: faisca, parentControls: { ...DEFAULT_PARENT_CONTROLS, ranking: true } }),
+        gam({
+          ageBand: faisca,
+          rankingDefault: false,
+          parentControls: { ...DEFAULT_PARENT_CONTROLS, ranking: true },
+        }),
       ),
     ).toBe(true)
     expect(

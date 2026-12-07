@@ -28,16 +28,20 @@ function plural(n: number, one: string, many: string) {
   return `${n.toLocaleString('pt-BR')} ${n === 1 ? one : many}`
 }
 
-/** De onde vem a escolha do ranking: a família ou o padrão da faixa. */
-function rankingLine(view: ScorecardView, band: string | null): string {
+/**
+ * De onde vem a escolha do ranking: a família ou o padrão pela IDADE (desligado na Faísca e sem data
+ * de nascimento; a faixa da turma não liga, decisão de 07/12/2026). A faixa da idade não vem: o
+ * members manda só ligado ou desligado.
+ */
+function rankingLine(view: ScorecardView): string {
   const { ranking } = view
   if (!ranking.bandKnown)
     return 'Não deu para ler a faixa agora; o ranking aparece quando ela voltar.'
   if (ranking.choice === true) return 'Ranking ligado pela família'
   if (ranking.choice === false) return 'Ranking desligado pela família'
   return ranking.bandDefault
-    ? `Ranking ligado pelo padrão da faixa${band ? ` ${band}` : ''}`
-    : `Ranking desligado pelo padrão da faixa${band ? ` ${band}` : ''}`
+    ? 'Ranking ligado pelo padrão da idade'
+    : 'Ranking desligado pelo padrão da idade (Faísca ou sem data de nascimento)'
 }
 
 function leagueTag(view: ScorecardView): { text: string; tone: 'on' | 'off' } {
@@ -147,7 +151,7 @@ export function ScorecardTab({ profileId }: { profileId: string }) {
           >
             {league.text}
           </span>
-          <div className="text-muted-foreground text-xs">{rankingLine(view, band)}</div>
+          <div className="text-muted-foreground text-xs">{rankingLine(view)}</div>
           {view.ranking.shown && view.ranking.position !== null ? (
             <div className="text-muted-foreground text-xs">
               {view.ranking.position}º no ranking de {month} da faixa

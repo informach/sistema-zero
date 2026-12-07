@@ -2536,6 +2536,16 @@ export class InMemoryGamificationRepository implements GamificationRepository {
   bandOf(userId: string): AgeBand | null {
     return this.learnerBands.has(userId) ? (this.learnerBands.get(userId) ?? null) : 'construtor'
   }
+  /**
+   * A faixa pela IDADE do retrato (`learner_band_snapshots.age_band`), que decide o padrão do
+   * ranking (07/12/2026). Sem entrada, a mesma da faixa efetiva (o retrato com origem `age`).
+   */
+  readonly learnerAgeBands = new Map<string, AgeBand | null>()
+  ageBandOf(userId: string): AgeBand | null {
+    return this.learnerAgeBands.has(userId)
+      ? (this.learnerAgeBands.get(userId) ?? null)
+      : this.bandOf(userId)
+  }
   readonly badges: {
     userId: string
     audience: CourseAudience
@@ -2566,11 +2576,11 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     },
   ) {}
 
-  /** Mirror de `shownInRanking` (SQL): só no Kids; sem linha, vale o padrão da faixa. */
+  /** Mirror de `shownInRanking` (SQL): só no Kids; sem linha, vale o padrão pela idade. */
   private hiddenFromRanking(userId: string, audience: CourseAudience): boolean {
     return (
       audience === 'kids' &&
-      !parentRankingShown(this.sources?.parentControls?.rows.get(userId), this.bandOf(userId))
+      !parentRankingShown(this.sources?.parentControls?.rows.get(userId), this.ageBandOf(userId))
     )
   }
 

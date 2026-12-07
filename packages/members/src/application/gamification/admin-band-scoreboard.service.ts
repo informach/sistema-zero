@@ -1,4 +1,4 @@
-import { type AgeBand, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
 import {
   monthBoundsUtc,
@@ -29,7 +29,7 @@ export interface BandScoreboardQuery {
 
 /**
  * Uma criança da faixa no placar da equipe. `shown` é a régua do ranking que as crianças veem
- * (`shownInRanking`: a chave dos pais com o padrão da faixa). `position` é a que a criança vê: no mês,
+ * (`shownInRanking`: a chave dos pais com o padrão pela idade). `position` é a que a criança vê: no mês,
  * a do ranking da faixa (só de quem aparece e ganhou XP no mês); na semana, a da liga dentro da
  * divisão (só de quem aparece e entrou na liga da semana).
  */
@@ -39,8 +39,14 @@ export interface BandScoreboardRow {
   position: number | null
   periodXp: number
   totalXp: number
-  /** A escolha dos pais: `true` ligou, `false` desligou, `null` = o padrão da faixa. */
+  /** A escolha dos pais: `true` ligou, `false` desligou, `null` = o padrão pela idade. */
   parentChoice: boolean | null
+  /**
+   * O padrão desta criança quando os pais não escolhem: pela faixa da IDADE do retrato (desligado na
+   * Faísca e sem idade conhecida; decisão de 07/12/2026). Por criança: na mesma faixa efetiva (a
+   * turma) cabem idades diferentes.
+   */
+  rankingDefault: boolean
   shown: boolean
   /** A divisão da liga desta semana; nula para quem não entrou na liga ou está fora do ranking. */
   division: string | null
@@ -55,7 +61,10 @@ export interface BandScoreboardCounts {
   shown: number
   /** Fora porque a família desligou (`parent_controls.ranking = false`). */
   hiddenByFamily: number
-  /** Fora pelo padrão da faixa (a família não escolheu e a faixa começa desligada: a Faísca). */
+  /**
+   * Fora pelo padrão da idade (a família não escolheu e a faixa da idade começa desligada: a Faísca,
+   * ou a idade não é conhecida). O nome ficou do contrato anterior.
+   */
   hiddenByBandDefault: number
   /** As que entraram na liga nesta semana (e aparecem no ranking). */
   inLeague: number
@@ -86,15 +95,15 @@ export interface AdminBandScoreboardItemView {
   totalXp: number
   division: string | null
   ranking: BandScoreboardRanking
-  /** `true` = os pais escolheram (ligado ou desligado); `false` = vale o padrão da faixa. */
+  /** `true` = os pais escolheram (ligado ou desligado); `false` = vale o padrão pela idade. */
   rankingChosenByFamily: boolean
+  /** O padrão desta criança pela faixa da idade (`BandScoreboardRow.rankingDefault`). */
+  rankingDefault: boolean
   lastActivityDate: string | null
 }
 
 export interface AdminBandScoreboardView {
   band: AgeBand
-  /** O ranking começa ligado nesta faixa quando a família não escolhe? */
-  rankingDefault: boolean
   period: { kind: BandScoreboardPeriod; key: string; from: string; to: string }
   weekKey: string
   counts: BandScoreboardCounts
@@ -134,7 +143,6 @@ export class AdminBandScoreboardService {
     })
     return {
       band: input.band,
-      rankingDefault: rankingVisibleByDefault(input.band),
       period: {
         kind: input.period,
         key,
@@ -156,6 +164,7 @@ export class AdminBandScoreboardService {
             ? { state: 'hidden_by_family' }
             : { state: 'hidden_by_band_default' },
         rankingChosenByFamily: row.parentChoice !== null,
+        rankingDefault: row.rankingDefault,
         lastActivityDate: row.lastActivityDate,
       })),
       total: page.counts.inBand,

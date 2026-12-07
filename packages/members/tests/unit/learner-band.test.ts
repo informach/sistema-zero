@@ -31,6 +31,7 @@ describe('o retrato da faixa (regra pura)', () => {
       profileId: ANA,
       band: 'explorador',
       source: 'age',
+      ageBand: 'explorador',
       classFloorBand: null,
       activeClass: null,
       celebratedBand: 'explorador',
@@ -47,7 +48,12 @@ describe('o retrato da faixa (regra pura)', () => {
       AT,
       TODAY,
     )
-    expect([naTurma.band, naTurma.source]).toEqual(['faisca', 'class'])
+    // A faixa da idade fica no retrato (decide, em casa, o Zappy e o padrão do ranking).
+    expect([naTurma.band, naTurma.source, naTurma.ageBand]).toEqual([
+      'faisca',
+      'class',
+      'explorador',
+    ])
     expect(learnerBandView(naTurma, false)).toEqual({
       band: 'faisca',
       source: 'class',
@@ -225,11 +231,9 @@ describe('o serviço da faixa', () => {
 
   test('o adulto é Realizador sem consultar nada', async () => {
     const { service, lidos } = montar()
-    expect(await service.ofLearner({ kind: 'adult_account', accountId: ANA })).toEqual({
-      band: 'realizador',
-      source: 'adult',
-      classEndsOn: null,
-      stale: false,
+    expect(await service.readingOf({ kind: 'adult_account', accountId: ANA })).toEqual({
+      view: { band: 'realizador', source: 'adult', classEndsOn: null, stale: false },
+      ageBand: 'realizador',
     })
     expect(lidos).toEqual([])
   })
@@ -267,6 +271,7 @@ describe('o serviço da faixa', () => {
       profileId: ANA,
       band: 'faisca',
       source: 'class',
+      ageBand: 'explorador',
       classFloorBand: null,
       activeClass: turma('faisca'),
       celebratedBand: 'faisca',
@@ -279,6 +284,8 @@ describe('o serviço da faixa', () => {
       classEndsOn: '2026-12-15',
       stale: true,
     })
+    // A leitura para as regras do servidor traz também a faixa da idade guardada no retrato.
+    expect((await service.readings([ANA])).get(ANA)?.ageBand).toBe('explorador')
     expect(snapshots.saves).toEqual([])
   })
 
@@ -287,7 +294,7 @@ describe('o serviço da faixa', () => {
     // AbortController + clearTimeout (o `AbortSignal.timeout` de fábrica pendura o `bun test`).
     const prazo = new AbortController()
     const timer = setTimeout(() => prazo.abort(), 20)
-    const view = await service.ofLearner(
+    const reading = await service.readingOf(
       {
         kind: 'learner_profile',
         profileId: ANA,
@@ -296,7 +303,10 @@ describe('o serviço da faixa', () => {
       prazo.signal,
     )
     clearTimeout(timer)
-    expect(view).toEqual({ band: null, source: 'none', classEndsOn: null, stale: true })
+    expect(reading).toEqual({
+      view: { band: null, source: 'none', classEndsOn: null, stale: true },
+      ageBand: null,
+    })
     expect(snapshots.saves).toEqual([])
   })
 
@@ -313,6 +323,7 @@ describe('o serviço da faixa', () => {
       profileId: BIA,
       band: null,
       source: 'none',
+      ageBand: null,
       classFloorBand: null,
       activeClass: null,
       celebratedBand: null,

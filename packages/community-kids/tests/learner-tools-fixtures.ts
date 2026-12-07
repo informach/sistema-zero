@@ -20,7 +20,13 @@ export function kidsTools(
 }
 
 export function kidsToolsInBand(band: AgeBand | null): LearnerToolsView {
-  return learnerToolsView({ band, policy: new Map(), retained: [], legacyJourney: [] })
+  return learnerToolsView({
+    band,
+    ageBand: band,
+    policy: new Map(),
+    retained: [],
+    legacyJourney: [],
+  })
 }
 
 export const staffTools: LearnerToolsView = {

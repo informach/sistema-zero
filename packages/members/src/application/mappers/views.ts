@@ -251,6 +251,11 @@ export interface GamificationMeView {
   bandCelebration?: import('@sistemazero/core/age-bands').BandCelebrationView | null
   /** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias, para celebrar uma vez. */
   trackRewards?: import('@sistemazero/core/age-bands').TrackRewardView[]
+  /**
+   * Proteção do menor (07/12/2026): o ranking aparece quando os pais não escolheram? É o padrão pela
+   * faixa da IDADE (desligado na Faísca e sem idade conhecida), não pela faixa da turma. Só no Kids.
+   */
+  rankingDefault?: boolean
   /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
   parentControls?: import('@sistemazero/core/parent-controls').ParentControls
   /** E6: a regra do Zappy da escola (só a criança com vaga numa escola). */

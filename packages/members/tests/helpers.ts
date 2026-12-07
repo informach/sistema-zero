@@ -431,8 +431,8 @@ export function buildApp(
     clock,
     opts.guardianAuthority ?? parentControlsRepo.authority(clock),
     opts.schoolZappy,
-    // Trilhas por faixa (G1): a faixa do fake (sem entrada, Construtor).
-    { bandOf: async (profileId) => gamification.bandOf(profileId) },
+    // Trilhas por faixa (G1): a faixa pela idade do fake (sem entrada, a da faixa: Construtor).
+    { ageBandOf: async (profileId) => gamification.ageBandOf(profileId) },
   )
   // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
   const usageTimeRepo = new InMemoryUsageTimeRepository()
@@ -447,6 +447,7 @@ export function buildApp(
   const realizadorToolsOf = (userId: string) =>
     learnerToolsView({
       band: 'realizador',
+      ageBand: 'realizador',
       policy: toolPolicy,
       retained: [],
       legacyJourney: adultGranted.get(userId) ?? [],
@@ -465,7 +466,8 @@ export function buildApp(
       if (staff) return staffTools
       if (identity.kind === 'adult_account') return realizadorToolsOf(identity.accountId)
       return learnerToolsView({
-        band: reading.band,
+        band: reading.view.band,
+        ageBand: reading.ageBand,
         policy: toolPolicy,
         retained: [],
         legacyJourney: [],
@@ -575,10 +577,13 @@ export function buildApp(
   }
 
   const avatarsByProfiles = new GetAvatarsByProfilesService(avatar, gamification, clock)
-  // Trilhas por faixa (G1): a faixa do fake (`gamification.learnerBands`; sem entrada, Construtor).
+  // Trilhas por faixa (G1): as faixas do fake (`gamification.learnerBands`, sem entrada Construtor,
+  // e `learnerAgeBands`, sem entrada a mesma).
   const rankingBands: RankingBandReader = {
-    bandOf: async (userId, audience) =>
-      audience === 'adult' ? 'realizador' : gamification.bandOf(userId),
+    bandsOf: async (userId, audience) =>
+      audience === 'adult'
+        ? { band: 'realizador', ageBand: 'realizador' }
+        : { band: gamification.bandOf(userId), ageBand: gamification.ageBandOf(userId) },
   }
   const ranking = new ListRankingService(gamification, avatarsByProfiles, clock)
   const getRankingLeaderboard = new GetRankingLeaderboardService(
@@ -1322,7 +1327,7 @@ export function buildApp(
         async (viewerId) =>
           parentRankingShown(
             await parentControls.forChild(viewerId),
-            gamification.bandOf(viewerId),
+            gamification.ageBandOf(viewerId),
           ),
       ),
       moradaHouse: opts.moradaHouse,
