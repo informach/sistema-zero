@@ -7,7 +7,13 @@ import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { type StudioExecutionPolicy, StudioExecutionProvider } from '../../studio/observation'
 import { PreviewIframe } from './PreviewIframe'
 
-function fixture() {
+/** A partida precisa de um motor com porta nativa; o resto da prévia usa o projeto vazio. */
+const MULTIPLAYER_EXTENSIONS = [
+  { id: 'game-2d', version: '1.0.0', installedAt: 1 },
+  { id: 'multiplayer', version: '1.0.0', installedAt: 1 },
+]
+
+function fixture(installedExtensions?: typeof MULTIPLAYER_EXTENSIONS) {
   let confirm = () => {}
   let fail = (_error: Error) => {}
   const acknowledgement = new Promise<void>((resolve, reject) => {
@@ -24,7 +30,10 @@ function fixture() {
       },
     },
   })
-  const project = createEmptyProject(crypto.randomUUID(), 'Guardar antes de rodar')
+  const project = {
+    ...createEmptyProject(crypto.randomUUID(), 'Guardar antes de rodar'),
+    ...(installedExtensions ? { installedExtensions } : {}),
+  }
   stores.project.getState().hydrateProject(project)
   stores.ui.getState().setPreviewRunning(false)
   let authority: StudioExecutionPolicy = {
@@ -57,7 +66,7 @@ function fixture() {
 }
 
 it('a fábrica Multiplayer prepara somente o snapshot gravado depois de descarregar as edições', async () => {
-  const f = fixture()
+  const f = fixture(MULTIPLAYER_EXTENSIONS)
   await waitFor(async () => {
     const result = await f.stores.previewDocument.get()?.({
       transformScript: (source) => source,
@@ -103,7 +112,7 @@ it('a fábrica Multiplayer prepara somente o snapshot gravado depois de descarre
 })
 
 it('trocar a geração de escrita revoga a preparação Multiplayer antes de ela terminar', async () => {
-  const f = fixture()
+  const f = fixture(MULTIPLAYER_EXTENSIONS)
   await waitFor(async () => {
     const result = await f.stores.previewDocument.get()?.({
       transformScript: (source) => source,
@@ -148,6 +157,44 @@ it('trocar a geração de escrita revoga a preparação Multiplayer antes de ela
   // The captured signal belongs to the actual mounted factory, not a replacement fake.
   expect(admitted.signal === undefined).toBe(false)
   expect(admitted.signal?.aborted).toBe(true)
+})
+
+it('um projeto sem motor com porta nativa é recusado antes de preparar a partida', async () => {
+  const f = fixture()
+  await waitFor(async () => {
+    const result = await f.stores.previewDocument.get()?.({
+      transformScript: (source) => source,
+      trustedScripts: [],
+      parentOrigin: 'http://localhost',
+    })
+    expect(result && 'document' in result).toBe(true)
+  })
+  const factory = f.stores.previewDocument.get()
+  if (!factory) throw new Error('A prévia real não registrou sua fábrica')
+  let prepared = 0
+  const task: { promise?: ReturnType<NonNullable<typeof factory>> } = {}
+  act(() => {
+    task.promise = factory({
+      transformScript: (source) => source,
+      trustedScripts: [],
+      parentOrigin: 'http://localhost',
+      multiplayer: {
+        signal: new AbortController().signal,
+        async prepare() {
+          prepared++
+          throw new Error('não deveria preparar')
+        },
+      },
+    })
+  })
+  const pending = task.promise
+  if (!pending) throw new Error('A fábrica não iniciou a preparação')
+  void pending.catch(() => {})
+  await act(async () => {
+    f.confirm()
+  })
+  await expect(pending).rejects.toThrow('ainda não abre a partida com quatro jogadores')
+  expect(prepared).toBe(0)
 })
 
 it('Rodar waits for the host save and executes the latest buffered code without debounce delay', async () => {

@@ -197,7 +197,11 @@ export function installCanvasSpy(): CanvasSpy & { restore: () => void } {
 }
 
 /** Monta o runtime num `window` de mentira, com os quadros na mão. */
-export function loadRuntime(windowOverrides: Record<string, unknown> = {}): Harness {
+export function loadRuntime(
+  windowOverrides: Record<string, unknown> = {},
+  /** A variante Multiplayer (`multiplayerHost.test.ts`); por padrão, o motor individual. */
+  source: string = gameKitRuntime,
+): Harness {
   const listeners: Record<string, Listener[]> = {}
   const rafQueue: Array<(ts: number) => void> = []
   const win = {
@@ -211,13 +215,10 @@ export function loadRuntime(windowOverrides: Record<string, unknown> = {}): Harn
     SZGameKit: undefined,
     ...windowOverrides,
   } as unknown as Record<string, unknown>
-  new Function('window', 'requestAnimationFrame', gameKitRuntime)(
-    win,
-    (cb: (ts: number) => void) => {
-      rafQueue.push(cb)
-      return rafQueue.length
-    },
-  )
+  new Function('window', 'requestAnimationFrame', source)(win, (cb: (ts: number) => void) => {
+    rafQueue.push(cb)
+    return rafQueue.length
+  })
   const api = win.SZGameKit as KitApi | undefined
   if (!api) throw new Error('runtime não montou window.SZGameKit')
   return {

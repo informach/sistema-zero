@@ -5,7 +5,7 @@ mock.module('server-only', () => ({}))
 
 let pendingResult: { status: number; body: unknown }
 let reportsResult: { status: number; body: unknown }
-let attachmentResult: { status: number; body: unknown }
+let attachmentResult: () => { status: number; body: unknown }
 let pendingArgs: unknown
 let reportArgs: unknown
 let resolvedAttachmentId: string | null
@@ -22,7 +22,7 @@ mock.module('@/server/hub', () => ({
   },
   resolveAttachment: async (id: string) => {
     resolvedAttachmentId = id
-    return attachmentResult
+    return attachmentResult()
   },
 }))
 
@@ -71,7 +71,10 @@ const { GET: getAttachment } = await import('../src/app/api/hub/attachments/[id]
 beforeEach(() => {
   pendingResult = { status: 200, body: { items: [{ id: 'pending-1' }], total: 1 } }
   reportsResult = { status: 200, body: { items: [{ id: 'report-1' }], total: 1 } }
-  attachmentResult = {
+  // A janela de leitura (2 s) nasce quando o Hub resolve o anexo, como no Hub de verdade. Nascida
+  // aqui, no beforeEach, ela contava também a espera até o caso rodar, e uma pausa da máquina
+  // do CI vencia a janela antes do pedido (503 no run 47769486969).
+  attachmentResult = () => ({
     status: 200,
     body: {
       id: '00000000-0000-4000-8000-000000000001',
@@ -83,7 +86,7 @@ beforeEach(() => {
       checkedAt: new Date().toISOString(),
       validUntil: new Date(Date.now() + 2000).toISOString(),
     },
-  }
+  })
   pendingArgs = null
   reportArgs = null
   resolvedAttachmentId = null

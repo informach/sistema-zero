@@ -136,7 +136,8 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
     fica e as filas de arquivos guardam o `author_id` depois de entregues. Os anexos de OUTRAS
     pessoas nos jogos da criança passaram a sair também do R2 (fila por chave exata, hub 0040).
 - **Faltam:**
-  - os escritores V1 das criações conferirem a cerca por perfil (`learner_profile_erasure_fences`):
-    hoje o construtor recusa o perfil cercado, mas os outros escritores V1 não leem essa cerca. É
-    um lote próprio da frente Escola;
+  - ~~os escritores V1 das criações conferirem a cerca por perfil~~: fechado pela custom 0291 da
+    virada (lote V1). Perfil com `learner_profile_erasure_fences` ou `deleted_at` não insere nem
+    muda linhas V1 (PZ005, que vira 410 `LEARNER_PROFILE_REMOVED`); o DELETE do apagamento passa,
+    e o UPDATE que só solta a linha também (retirada do Pinta e do Estúdio);
   - lotes retomáveis para a criança com muitos dados.

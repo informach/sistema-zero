@@ -285,3 +285,92 @@ describe('ponte de apresentação do Jogo 2D Avançado', () => {
     }
   })
 })
+
+describe('ponte do Jogo 2D Avançado com a fase privada do motor (Etapa 3)', () => {
+  test('desenha pela fase registrada uma vez, sem ganchos que o runProject apagaria', async () => {
+    const window = createGameKitWindow()
+    const registrations: { draw: () => void; drawHud: () => void }[] = []
+    let stopped = 0
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: game2dAdvancedControls(advancedRules('competitive-action')),
+      presentation: {
+        stageSize: () => ({ width: 480, height: 270 }),
+        render(draw, drawHud) {
+          registrations.push({ draw, drawHud })
+          return () => {
+            stopped++
+          }
+        },
+      },
+    })
+    await window.run(bridge.projectFactory)
+    expect(registrations).toHaveLength(1)
+    const handle = bridge.createReplica(view(1))
+    // Sem gancho onDraw da ponte: o quadro comum só desenha o cenário do projeto.
+    window.frame()
+    expect(onlyScenery(window)).toBe(true)
+    bridge.restart()
+    expect(registrations).toHaveLength(1)
+    expect(() => bridge.applyReplica(handle, view(1))).toThrow(PresentationError)
+    bridge.dispose()
+    bridge.dispose()
+    expect(stopped).toBe(1)
+  })
+})
+
+describe('ponte do Jogo 2D Avançado com os controles de toque (Etapa 3)', () => {
+  test('← e → andam, ↑ pula uma vez por toque, A e B são os botões, e o descarte solta', async () => {
+    const window = createGameKitWindow()
+    let touch:
+      | ((event: {
+          control: 'left' | 'right' | 'up' | 'down' | 'primary' | 'secondary'
+          pressed: boolean
+        }) => void)
+      | null = null
+    let unsubscribed = 0
+    const bridge = createGame2dAdvancedRuntimeBridge({
+      api: window.api,
+      events: {
+        addEventListener: window.events.addEventListener.bind(window.events),
+        removeEventListener: window.events.removeEventListener.bind(window.events),
+        subscribeControls(listener) {
+          touch = listener
+          return () => {
+            unsubscribed++
+          }
+        },
+      },
+      appearance: APPEARANCE,
+      descriptor: GAME_2D_ADVANCED_PRESENTATION,
+      controls: { movement: { action: 'move' }, buttons: ['pass'] },
+    })
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    const press = (
+      control: 'left' | 'right' | 'up' | 'down' | 'primary' | 'secondary',
+      pressed: boolean,
+    ) => touch?.({ control, pressed })
+    press('right', true)
+    press('up', true)
+    press('up', true)
+    press('up', false)
+    press('primary', true)
+    press('secondary', true)
+    press('right', false)
+    expect(inputs.map((input) => [input.action, ...input.values])).toEqual([
+      ['move', 1, 0],
+      ['move', 1, 1],
+      ['pass'],
+      ['move', 0, 0],
+    ])
+    bridge.stop()
+    press('left', true)
+    expect(inputs).toHaveLength(4)
+    bridge.dispose()
+    expect(unsubscribed).toBe(1)
+  })
+})
