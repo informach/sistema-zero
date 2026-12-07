@@ -103,6 +103,17 @@ flowchart LR
 
 O diagrama resume lotes, não impõe uma barreira artificial: dependências exatas estão nas tarefas. Observabilidade, infraestrutura de teste, conteúdo e UI podem começar com contratos estabilizados. Homologação final usa as dez integrações reais. Não liberar só 2D como se isso encerrasse este plano.
 
+### Ordem de execução revisada em 07/12/2026
+
+Decisão da dona do produto, para não deixar tarefas pela metade: quase todas as MPs de motor terminavam em "falta o online". A partir de agora, a ordem é esta:
+
+1. **Servidor online primeiro** (MP-17, 18, 20, 21, 23 e 24). Ele fica pronto inteiro, com um único ponto de entrada para a regra de quem pode jogar (`HostingPolicy`). Durante a construção, essa regra é a mesma do laboratório do editor: só a equipe, na staging.
+2. **Direitos depois**, encaixados nesse ponto de entrada: o financeiro ajustado sem mudar o acesso de nenhuma matrícula antiga (MP-09 a 13), Família e Escola (MP-14), convidados (MP-15) e o aparelho da criança (MP-16). Com eles fecham a política da MP-17, a MP-19 e a MP-25.
+3. **Um motor por vez, de ponta a ponta** (laboratório e online): primeiro o Jogo 2D, depois os outros motores JavaScript, depois o Python, já com o online desde o começo.
+4. **Publicação, telas e operação** (MP-26 a 28 e MP-44 a 64).
+
+A MP-17 depende dos direitos no texto original. Por isso, no passo 1, ela fica pronta com a reserva atômica e a regra de construção, e só é marcada quando os direitos do passo 2 entrarem pela mesma porta.
+
 Cada MP é uma unidade revisável que pode conter commits menores. As caixas internas separam teste negativo, implementação e prova de aceite. Um MP de motor ou recuperação não cabe em cinco minutos; os passos de edição devem ser quebrados pelo executor em ciclos pequenos sem reduzir o entregável. Só marcar a tarefa após sua evidência completa.
 
 ## 5. Protocolo de execução e evidências

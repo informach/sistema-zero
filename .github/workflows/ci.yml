@@ -695,6 +695,12 @@ jobs:
         env:
           MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
         run: bun --no-env-file scripts/multiplayer/test-kernel-suites.ts
+      # Serviço de salas (lote 6.1): Postgres e Redis descartáveis em containers próprios desta
+      # execução, a reserva atômica de sala e lugar e a qualificação do transporte.
+      - name: Multiplayer (serviço de salas, banco e transporte reais)
+        env:
+          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
+        run: bun --no-env-file scripts/multiplayer/test-foundation.ts
 
   # Imagem do Studio Pro e Python hermético: a imagem construída aqui é a que os objetivos dos
   # kits, o cenário regional e os objetivos Python e 3D usam no sandbox sem rede. Tudo com o
@@ -1503,6 +1509,8 @@ jobs:
       # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
       ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
       AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
+      # Serviço Multiplayer (lote 6.1, só no staging): vazia, o serviço fica fora da onda.
+      MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -1595,6 +1603,8 @@ jobs:
           [ -n "${ESCOLA_SERVICE_ID:-}" ] && SVC_ID[escola]="$ESCOLA_SERVICE_ID"
           # Serviço de IA (05/12/2026, só staging): mesmo molde, fora do baseline histórico.
           [ -n "${AI_SERVICE_ID:-}" ] && SVC_ID[ai]="$AI_SERVICE_ID"
+          # Serviço Multiplayer (lote 6.1, só staging): mesmo molde do Escola, atrás do portão.
+          [ -n "${MULTIPLAYER_SERVICE_ID:-}" ] && SVC_ID[multiplayer]="$MULTIPLAYER_SERVICE_ID"
 
           declare -A WANT=()
           add() { WANT[$1]=1; }
@@ -1613,6 +1623,8 @@ jobs:
           add_escola() { [ -z "${SVC_ID[escola]:-}" ] || add escola; }
           # Serviço de IA: com RAILWAY_AI_SERVICE_ID vazia o serviço não existe e fica fora.
           add_ai() { [ -z "${SVC_ID[ai]:-}" ] || add ai; }
+          # Multiplayer: com RAILWAY_MULTIPLAYER_SERVICE_ID vazia o serviço não existe e fica fora.
+          add_multiplayer() { [ -z "${SVC_ID[multiplayer]:-}" ] || add multiplayer; }
           add_helpdesk_app() {
             [ -n "${SVC_ID[helpdesk-app]:-}" ] || {
               echo "::error::Configure RAILWAY_HELPDESK_APP_SERVICE_ID antes de deployar packages/helpdesk-app"; exit 1;
@@ -1650,7 +1662,7 @@ jobs:
                   # core é lib COMPARTILHADA: além dos serviços, os 3 apps Next o EMPACOTAM
                   # (admin/community via member-shell+studio; kids direto) — sem eles aqui, o
                   # front servia um core VELHO até alguém deployar na mão.
-                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; add_escola; add_ai; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
+                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; add_escola; add_ai; add_multiplayer; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
                   # O player e as artes ediSVG são empacotados pelos três aplicativos.
                   packages/edisvg/*) add admin; add community; add community-kids; add_palco; add_escola ;;
                   packages/ui/*) add admin; add community; add community-kids; add_palco; add_escola; add funnel; add marketing-app; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
@@ -1697,8 +1709,9 @@ jobs:
                   # catálogo de blocos e o avaliador do Estúdio (`@sistemazero/studio/server-project-checks`);
                   # sem ele aqui, um bloco novo era aceito na autoria (admin) e recusado na correção.
                   packages/studio/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
-                  packages/multiplayer-client/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
-                  packages/multiplayer-sim/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
+                  packages/multiplayer-client/*) add community; add community-kids; add_palco; add_escola; add admin; add members; add_multiplayer ;;
+                  packages/multiplayer-sim/*) add community; add community-kids; add_palco; add_escola; add admin; add members; add_multiplayer ;;
+                  packages/multiplayer/*) add_multiplayer ;; # salas das partidas (só staging, atrás do portão)
                   packages/pensa/*) add community-kids; add_palco; add_escola; add community ;; # planejamento compartilhado pelos dois públicos
                   # Bloco de aula do Pinta: o renderizador de blocos é COMPARTILHADO (o adulto
                   # compila o pacote mesmo sem usar o bloco) e o admin embute o editor na autoria

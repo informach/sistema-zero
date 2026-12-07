@@ -29,6 +29,12 @@ export const STAGING_GATED_SERVICES = Object.freeze({
     // do serviço `escola`, que só existe depois da ativação.
     variables: Object.freeze({ institutions: Object.freeze(['ESCOLA_URL']) }),
   }),
+  // Serviço Multiplayer (salas das partidas, lote 6.1, 07/12/2026). Nenhum outro serviço ganha
+  // variável com ele por enquanto: a borda entra no lote 6.3.
+  multiplayer: Object.freeze({
+    env: 'MULTIPLAYER_SERVICE_ID',
+    repositoryVariable: 'RAILWAY_MULTIPLAYER_SERVICE_ID',
+  }),
 })
 
 /**

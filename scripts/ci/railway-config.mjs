@@ -38,6 +38,9 @@ const applicationNames = new Set([
   'members',
   'live-recorder',
   'messaging',
+  // Serviço Multiplayer (lote 6.1), só no staging e atrás do portão `MULTIPLAYER_SERVICE_ID`, como
+  // o Escola: o gate só atualiza build/deploy do serviço que já existe no painel, nunca o cria.
+  'multiplayer',
   'palco-gravacao',
   'payments',
   'referrals',
