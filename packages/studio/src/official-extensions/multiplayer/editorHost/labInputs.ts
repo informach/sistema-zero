@@ -14,6 +14,7 @@ import {
   COMMITTED_KERNEL_HASH,
   COMMITTED_KERNEL_PUBLIC_PATH,
 } from '@sistemazero/multiplayer-sim/committed-kernel'
+import { projectSourceKey } from '../../../state/projectSourceKey'
 import { findExtension } from '../../index'
 import { GAME_2D_PRESENTATION } from '../adapters/game2d'
 import { GAME_2D_ADVANCED_PRESENTATION } from '../adapters/game2dAdvancedPhysics'
@@ -77,22 +78,8 @@ export function labSupport(project: {
   return { ok: true, engineId: roles.primaryId }
 }
 
-/**
- * Só os campos que viram fonte da compilação. Datas, revisão local e marcas de "sujo" ficam de
- * fora: mudar só elas não invalida a partida.
- */
-export function labSourceKey(raw: object): string {
-  const project = raw as Readonly<Record<string, unknown>>
-  return JSON.stringify({
-    files: project.files,
-    extraFiles: project.extraFiles ?? [],
-    assets: project.assets ?? [],
-    installedExtensions: project.installedExtensions ?? [],
-    runtime: project.runtime,
-    kind: project.kind,
-    programmingLanguage: project.programmingLanguage,
-  })
-}
+/** A mesma chave das fontes que a prévia usa (`state/projectSourceKey.ts`). */
+export const labSourceKey = projectSourceKey
 
 /**
  * O kernel qualificado, servido pelo app em `/multiplayer/` (copiado no build) e conferido aqui
