@@ -1,0 +1,84 @@
+name: Objetivos — serviço privado de fontes Python
+on:
+  push:
+    branches: [feat/objectives-complete-20261206]
+    paths:
+      - packages/core/src/studio/python-source-*
+      - packages/core/tests/fixtures/python-source.ts
+      - packages/studio-runtime/src/**
+      - packages/studio-runtime/tests/python-source-*
+      - packages/studio-runtime/tests/python-distribution-fixture.ts
+      - packages/studio-runtime/tests/fixtures/python-source-*
+      - .github/workflows/objectives-python-source-service.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: objectives-python-source-service-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-isolation.test.ts tests/python-source-requests.test.ts
+  native-lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-job.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-python-source-native-lifecycle
+          path: .cache/studio-python-l0/source-job/**/result.json
+          if-no-files-found: warn
+          retention-days: 3
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, studio-runtime]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            packages
+            patches
+            docs
+            scripts
+            experiments
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/${{ matrix.package }}/tsconfig.json
+      - if: matrix.package == 'studio-runtime'
+        run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.test.json

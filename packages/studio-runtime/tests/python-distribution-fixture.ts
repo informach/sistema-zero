@@ -5,7 +5,10 @@ import {
   studioPythonRuntimePrefix,
   studioPythonRuntimeRoute,
 } from '@sistemazero/core/studio/python-runtime-distribution'
-import { PYTHON_PROJECT_MISSION_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import {
+  PYTHON_PROJECT_MISSION_FEATURE,
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
 import {
   createStudioRuntimeRelease,
   type StudioRuntimeReleaseStatus,
@@ -31,6 +34,7 @@ export async function pythonDistributionFixture(
     boot?: boolean
     compressed?: boolean
     missions?: boolean
+    sourceAnalysis?: boolean
   } = {},
 ) {
   const contents = new Map<string, Uint8Array<ArrayBuffer>>()
@@ -38,6 +42,7 @@ export async function pythonDistributionFixture(
     'frame.html',
     'analysis.html',
     'inspect.mjs',
+    ...(options.sourceAnalysis ? ['source-analysis.mjs'] : []),
     ...(options.playtest ? ['playtest.mjs'] : []),
     ...(options.standalone ? ['standalone.mjs'] : []),
     ...(options.boot ? ['boot-reader.mjs'] : []),
@@ -68,7 +73,10 @@ export async function pythonDistributionFixture(
     pyodideVersion: '314.0.7',
     pythonVersion: '3.14.2',
     providedModules: [],
-    features: options.missions === false ? [] : [PYTHON_PROJECT_MISSION_FEATURE],
+    features: [
+      ...(options.missions === false ? [] : [PYTHON_PROJECT_MISSION_FEATURE]),
+      ...(options.sourceAnalysis ? [PYTHON_SOURCE_ANALYSIS_FEATURE] : []),
+    ],
     previewHostAudioVersion: 1,
     ...(httpRepresentations.length ? { httpRepresentations } : {}),
     files: await Promise.all(

@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 06/12, compilação privada Python em lote qualificada
+## Estado atual — 07/12, serviço privado Python em qualificação
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -36,6 +36,24 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
 Core/Studio/Members. Ela não substitui a qualificação das alterações posteriores de autoria.
+
+## Lote em execução — serviço privado Python (07/12)
+
+Implementados na branch isolada o contrato S2S, o cliente com autorização atual em cada etapa,
+o ingresso autenticado e o coordenador `PythonSourceAnalysisJob`. O coordenador conserva
+metadados em blocos de64KiB e fontes de até1MiB no próprio SQLite; nenhum gabarito vai ao
+armazenamento público ou ao projeto do aluno. Uma transação síncrona une a retirada do pedido
+à exclusão dos dados, impedindo reenvios tardios. Alarmes persistidos antes da alocação cobrem
+prazo, cancelamento, retomada de limpeza e exclusão final. O comprovante serve somente para
+compilação, vincula contexto/revisão/compilador e exige atestado atual do coordenador; não
+aprova objetivo nem concede acesso. Os dados são apagados ao encerrar; só o comprovante mínimo
+expira em até15min, com retenção técnica de60s para a cerca de cancelamento.
+
+**Qualificação pendente neste checkpoint:** testes focais de contratos/cliente/ingresso,
+isolamento e RPC/SQLite reais com reinício, cancelamento e falha de limpeza; tipos e nova
+matriz/imagem da fonte final. Os testes de transporte usam dados sintéticos e não substituem
+a prova do CPython/SDK real. Nada deste lote foi integrado ou implantado. Referências
+protegidas dos consumidores, namespace/imports e o julgamento semântico continuam pendentes.
 
 ## Restrições
 

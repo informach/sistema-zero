@@ -47,6 +47,8 @@ jobs:
       - run: bun --no-env-file test --cwd packages/core src/studio/python-bindings.test.ts src/studio/python-structure.test.ts src/studio/python-inspection.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/python/language/readResult.test.ts src/python/language/session.test.ts src/runtime/python/inspection.test.ts src/runtime/python/sourceAnalysis.test.ts
       - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-inspection.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-isolation.test.ts tests/python-source-requests.test.ts
       - run: bun --no-env-file test --cwd packages/members tests/unit/python-project-checker.test.ts tests/integration/python-section-project.test.ts tests/integration/python-project-check-authoring.test.ts
       - run: bun --no-env-file test --cwd packages/studio src/generators/__tests__
       - run: bun --no-env-file test --cwd packages/studio src/check/__tests__/instrumentCheckScript.test.ts src/preview/__tests__/bootstrap.test.ts src/preview/__tests__/renderProject.test.ts src/studentTests/runner.test.ts src/studentTests/driver.test.ts

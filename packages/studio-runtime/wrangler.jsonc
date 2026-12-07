@@ -52,6 +52,10 @@
       {
         "class_name": "PythonInspectionJob",
         "name": "PythonInspectionJobs"
+      },
+      {
+        "class_name": "PythonSourceAnalysisJob",
+        "name": "PythonSourceAnalysisJobs"
       }
     ]
   },
@@ -71,6 +75,10 @@
     {
       "new_sqlite_classes": ["CheckSandboxPool"],
       "tag": "v4-exclusive-check-sandbox-pool"
+    },
+    {
+      "new_sqlite_classes": ["PythonSourceAnalysisJob"],
+      "tag": "v5-private-python-source-analysis"
     }
   ],
   "ratelimits": [
@@ -157,6 +165,10 @@
           {
             "class_name": "PythonInspectionJob",
             "name": "PythonInspectionJobs"
+          },
+          {
+            "class_name": "PythonSourceAnalysisJob",
+            "name": "PythonSourceAnalysisJobs"
           }
         ]
       },

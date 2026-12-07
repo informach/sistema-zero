@@ -60,8 +60,10 @@ const contentSchema = z
         message: 'As fontes não pertencem a um lote Python único.',
       })
   })
-const requestSchema = contentSchema.safeExtend({ requestSha256: StudioSha256Schema })
-export type StudioPythonSourceBatchRequest = z.infer<typeof requestSchema>
+export const StudioPythonSourceBatchRequestSchema = contentSchema.safeExtend({
+  requestSha256: StudioSha256Schema,
+})
+export type StudioPythonSourceBatchRequest = z.infer<typeof StudioPythonSourceBatchRequestSchema>
 export type StudioPythonSourceInputId = z.infer<typeof inputId>
 const requestJsonLimits = { nodes: 100_000, textChars: limits.requestBytes, depth: 32 }
 const reportJsonLimits = { nodes: 2_400_000, textChars: limits.reportBytes, depth: 128 }
@@ -102,7 +104,9 @@ export async function prepareStudioPythonSourceBatch(
 export async function verifyStudioPythonSourceBatchRequest(
   raw: unknown,
 ): Promise<StudioPythonSourceBatchRequest> {
-  const request = requestSchema.parse(copyStudioProjectJson(raw, requestJsonLimits))
+  const request = StudioPythonSourceBatchRequestSchema.parse(
+    copyStudioProjectJson(raw, requestJsonLimits),
+  )
   const { requestSha256, ...content } = request
   await verifyContent(content)
   if (requestSha256 !== (await sha256Hex(canonicalJson(content))))
