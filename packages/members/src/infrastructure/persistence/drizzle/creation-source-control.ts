@@ -142,7 +142,8 @@ export async function legacyCreationWriteFailure(db: Database, error: unknown): 
     return new LearnerProfileRemovedError()
   if (sqlFailureMatches(error, ['PZ003']))
     return (await readCreationSourceMode(db)) === 'canonical'
-      ? new CreationReopenRequiredError()
+      ? // Lote V6: o cliente passa ao transporte canônico e repete o trabalho.
+        new CreationReopenRequiredError('canonical_subject')
       : new CreationSourceMigratingError()
   if (sqlFailureMatches(error, ['PZ004', '40001'])) return new CreationHistoryUnavailableError()
   return error

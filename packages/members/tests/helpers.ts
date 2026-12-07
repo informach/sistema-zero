@@ -238,6 +238,8 @@ export function buildApp(
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
     now?: Date
     internalToken?: string
+    /** Virada, lote V6: a fonte global que a lista e a baixa V1 dizem ao cliente. */
+    creationSource?: import('../src/domain/ports/creation-source-mode.port').CreationSourceModeReader
     kidsJourneyConfiguration?: KidsJourneyConfigurationService
     requireAdmin?: boolean
     /** Limites da quota de IA (default 50/dia + 500/mês — os de produção). */
@@ -1413,6 +1415,7 @@ export function buildApp(
       remove: new DeleteCreationService(creations, clock),
       compactTombstones: new CompactCreationTombstonesService(creations, clock),
       internalToken: opts.internalToken,
+      ...(opts.creationSource ? { source: opts.creationSource } : {}),
     },
     webhooks: {
       grant,

@@ -40,6 +40,8 @@ import {
   CreationClientOutdatedError,
   CreationPartMissingError,
   CreationPartsNeedBytesError,
+  CreationReopenRequiredError,
+  type CreationSourceHint,
   CreationSourceMigratingError,
   CreationStaleBaseError,
   SchoolOriginCreationsClosedError,
@@ -309,6 +311,7 @@ export function buildErrorResponse(input: {
       | { digests: string[] }
       | { familias: string[] }
       | { issues: readonly ActivityPublicationIssue[] }
+      | { creationSource: CreationSourceHint }
     careerLock?: {
       reason: 'future-tier' | 'foundation-first' | 'tier-reward'
       requiredLevel?: string
@@ -329,6 +332,19 @@ export function buildErrorResponse(input: {
       headers: {
         'retry-after': String(error.retryAfterSeconds),
         [PLANNED_PAUSE_HEADER]: CREATION_SOURCE_PLANNED_PAUSE,
+      },
+    }
+  }
+
+  // Virada, lote V6: a recusa de reabrir diz de onde veio (o gravador V1 em `canonical` ou o
+  // transporte canônico em `legacy`); o cliente troca de transporte em vez de parar. Sem o campo, a
+  // resposta de sempre.
+  if (error instanceof CreationReopenRequiredError && error.creationSource) {
+    return {
+      status: 409,
+      body: {
+        ...envelope(error.code, error.message),
+        details: { creationSource: error.creationSource },
       },
     }
   }

@@ -512,7 +512,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             creatorAccountSnapshotId: null,
           })
         ).kind,
-      ).toBe('legacy')
+        // Lote V6 (decisão): o perfil da escola lê os rascunhos canônicos dele em qualquer modo.
+      ).toBe('canonical')
       // As leituras da paleta e da cabeça do Estúdio selado chegam ao repositório (o comando estrito).
       expect(await failure(t.free.paletteHead(kid.actor, { catalogAudience: 'kids' }))).toBeNull()
       expect(

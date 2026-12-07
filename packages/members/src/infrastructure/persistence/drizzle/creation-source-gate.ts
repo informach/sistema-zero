@@ -91,8 +91,8 @@ export class DrizzleCreationSourceGateReader implements CreationSourceModeReader
  *
  * - `legacy` e `frozen`: o V1, como hoje (em `frozen` o V1 só lê).
  * - `canonical`: o canônico, para a família (perfil com criador) e o adulto.
- * - O perfil da escola fica como hoje: este leitor lê o V1 para ele (os caminhos canônicos dele são
- *   outros e seguem iguais). Mudar isso é uma decisão (ver o README da escola, lote V5).
+ * - O perfil da escola (sem criador), lote V6 (decisão): o canônico em qualquer modo, porque os
+ *   rascunhos dele são canônicos (o C1 e o C3b). Antes este leitor lia o V1, sempre vazio para ele.
  *
  * Sem a linha de controle, ou com ela inválida, fica o V1: o leitor de hoje não dependia dela.
  */
@@ -102,7 +102,7 @@ export async function subjectCreationReadSelection(
   beforeSql: () => Promise<void> = async () => {},
 ): Promise<CreationSqlStoreSelection> {
   if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null)
-    return LEGACY_CREATION_STORE
+    return canonicalCreationSqlStore(identity)
   await beforeSql()
   const [row] = await tx
     .select({

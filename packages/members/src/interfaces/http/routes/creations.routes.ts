@@ -13,6 +13,7 @@ import type {
   ReserveCreationUploadService,
 } from '../../../application/creations/creations.service'
 import { isLessonCreationTool } from '../../../domain/creations/creation'
+import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import {
   assertInternalCaller,
   isPrivilegedActor,
@@ -71,6 +72,12 @@ export interface CreationsRoutesDeps {
   compactTombstones: CompactCreationTombstonesService
   /** Token interno do gateway (defesa em profundidade). Vazio em dev → checagem desligada. */
   internalToken?: string
+  /**
+   * Virada, lote V6: a fonte global, só para dizer ao cliente onde as criações dele moram. A lista e
+   * a baixa levam `creationSource` fora do `legacy`; em `legacy` (ou sem a porta, ou com a leitura
+   * falhando) a resposta é a de sempre.
+   */
+  source?: CreationSourceModeReader
   adult?: Pick<
     CreationsRoutesDeps,
     'list' | 'reserveUpload' | 'commitUpload' | 'getDownload' | 'remove'
@@ -90,6 +97,26 @@ export interface CreationsRoutesDeps {
  * pela CONTA. Listar, baixar e apagar o que é seu não exige assinatura ativa — a
  * criança sempre consegue trazer de volta o que já guardou.
  */
+/**
+ * Virada, lote V6: a leitura de agora mais a fonte do sujeito, lida junto (uma leitura curta da
+ * linha de controle, sem trava). `migrating` na pausa e `canonical_subject` depois da virada: o
+ * cliente troca para o transporte canônico antes de usar o que o V1 devolveu. Em `legacy`, nada.
+ */
+async function withCreationSource<T>(
+  source: CreationSourceModeReader | undefined,
+  read: Promise<T>,
+): Promise<T> {
+  const [result, mode] = await Promise.all([
+    read,
+    source ? source.mode().catch(() => null) : Promise.resolve(null),
+  ])
+  const creationSource =
+    mode === 'canonical' ? 'canonical_subject' : mode === 'frozen' ? 'migrating' : null
+  return creationSource && result && typeof result === 'object'
+    ? ({ ...result, creationSource } as T)
+    : result
+}
+
 export function creationsRoutes(deps: CreationsRoutesDeps) {
   function services(
     audience: 'adult' | 'kids' | undefined,
@@ -115,13 +142,16 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .get(
         '/:tool',
         async ({ headers, params, query }) =>
-          services(query.audience, headers, params.tool).list.execute(
-            resolveUserId(headers),
-            params.tool,
-            {
-              ...(query.cursor ? { cursor: query.cursor } : {}),
-              ...(query.limit !== undefined ? { limit: query.limit } : {}),
-            },
+          withCreationSource(
+            deps.source,
+            services(query.audience, headers, params.tool).list.execute(
+              resolveUserId(headers),
+              params.tool,
+              {
+                ...(query.cursor ? { cursor: query.cursor } : {}),
+                ...(query.limit !== undefined ? { limit: query.limit } : {}),
+              },
+            ),
           ),
         { params: CreationToolParams, query: CreationListQuery },
       )
@@ -175,13 +205,16 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
       .get(
         '/:tool/:itemId/download',
         async ({ headers, params, query }) =>
-          services(query.audience, headers, params.tool).getDownload.execute(
-            resolveUserId(headers),
-            params.tool,
-            params.itemId,
-            query.studioReader
-              ? { reader: query.studioReader, accountId: resolveAccountId(headers) }
-              : undefined,
+          withCreationSource(
+            deps.source,
+            services(query.audience, headers, params.tool).getDownload.execute(
+              resolveUserId(headers),
+              params.tool,
+              params.itemId,
+              query.studioReader
+                ? { reader: query.studioReader, accountId: resolveAccountId(headers) }
+                : undefined,
+            ),
           ),
         { query: CreationDownloadQuery, params: CreationItemParams },
       )

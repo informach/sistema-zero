@@ -139,7 +139,17 @@ describe('embrulho único dos gravadores V1', () => {
     expect(mapped.status).toBe(409)
     expect(mapped.headers).toBeUndefined()
     expect(mapped.body.error.code).toBe('CREATION_REOPEN_REQUIRED')
+    // Lote V6: a recusa diz ao cliente que a fonte já é a canônica (ele troca de transporte).
+    expect(mapped.body.details).toEqual({ creationSource: 'canonical_subject' })
     for (const leak of SQL_LEAKS) expect(JSON.stringify(mapped.body).includes(leak)).toBe(false)
+    // A mesma recusa sem a fonte (o Estúdio do plano restaurado) segue sem `details`.
+    const plain = buildErrorResponse({
+      code: 'UNKNOWN',
+      error: new CreationReopenRequiredError(),
+      logger,
+    })
+    expect(plain.status).toBe(409)
+    expect('details' in plain.body).toBe(false)
   })
 
   test('PZ003 com a fonte já de volta ao legacy ou a releitura falhando: tentar de novo (503)', async () => {
