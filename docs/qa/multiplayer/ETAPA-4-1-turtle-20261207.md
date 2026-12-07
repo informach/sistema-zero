@@ -52,9 +52,71 @@ o painel real numa bancada Vite, o servidor de provas com a distribuição Pytho
 qualificação com o Multiplayer (`multiplayer-python-authoring/release.ts`, só QA). Prova de pixels
 das cores que só existem nas tartarugas da criança.
 
-(seção do CI preenchida ao fim da rodada)
+**Rodada final 47920380161** (ref `qa/multiplayer-etapa4-1-g`, SHA `6fe3d01657`, `retries: 0`):
+
+| Navegador | Turtle nas quatro telas (vínculo, posse, `ç`, pausa, recomeço, mudança) | Blocos | Recomeços seguidos |
+| --- | --- | --- | --- |
+| Chromium | passou (22 s) | passou | 100 de 100 em 5,9 min |
+| WebKit | passou (42 s) | passou | 50 de 50 em 3,9 min |
+| Firefox | parou: o quadro de análise não carrega | parou | parou |
+
+Prova de cada caso: as quatro cores das tartarugas da criança em cada uma das quatro telas; a
+Tela 2 vê a tartaruga 1 andar pelo kernel quando o Jogador 1 aperta a seta; na Tela 3 (câmera
+parada) a tartaruga 2 não se mexe; `ç` por evento do DOM e a tela continua andando; pausado, a
+seta segurada 1,5 s não move ninguém, e depois de Continuar move; Recomeçar remonta as quatro
+execuções; mudar o código na store para a partida com "O projeto mudou…".
+
+**Defeitos que o e2e com o Python real achou e que foram corrigidos pela causa:**
+
+1. A conferência da release lia `release.extensions`; as extensões ficam em
+   `release.manifest.extensions`. Virou função pura com teste (`pythonReleaseOpensMultiplayer`).
+2. Depois do Recomeçar, o controlador Python antigo avisava "Esta participação na partida foi
+   encerrada" e o laboratório tratava como falha da tela nova. Agora só a execução vigente conta
+   (teste em `labSessionPython.test.ts`).
+3. **Sala local (MP-32):** ao pausar, o movimento ainda a caminho (o "soltar a tecla") chegava com a
+   sala pausada, a sala recusava (`WRONG_STATUS`) e a participação encerrava como transporte.
+   Pausada, a sala agora só não avança: o movimento fica como o último pedido para o próximo tick.
+   Teste negativo em `simulator/controller.test.ts` (reprovou antes, passa depois; 19 de 19).
+   Vale lembrar no servidor online (MP-18): pausa não pode derrubar quem tinha um controle a
+   caminho.
+
+Rodadas anteriores, todas com a causa registrada: `-a` e `-b` (Node 24 e a release de qualificação
+no servidor de provas), `-c` (defeito 1 e o modo `code`, que no Python é o Pro), `-d` e `-e`
+(defeito 2 e a prova de posse numa tela cuja câmera anda), `-f` (defeito 3; o Playwright não tem a
+tecla `ç`, que passou a ir por evento do DOM).
+
+## Firefox: causa medida (pedido do coordenador)
+
+Linha do tempo do início do analisador em cada navegador (rodadas só de QA `diag-a`, `diag-b` e
+`diag-c`: 47917134854, 47918139438, 47918915137):
+
+- **Chromium:** quadro criado em 141 ms depois do clique, `analysis.html` pedido em 143 ms, quadro
+  pronto em 183 ms, Worker com Pyodide em 213 ms, regras compiladas e quadro fechado em 1,36 s;
+  as quatro telas sobem logo depois.
+- **Firefox:** o pedido do `analysis.html` como quadro **falha em rede 8 a 11 ms depois de sair**
+  (sem status, "unknown error"); nenhum `python-analysis-ready` chega; o laboratório só percebe no
+  prazo de 35 s, que não foi mudado.
+- O mesmo `analysis.html`, no mesmo Firefox, responde **200** por `fetch` (151 bytes, sem gzip) e
+  **abre direto no topo** (200, com o CSP `frame-ancestors 'self' http://127.0.0.1:5297
+  http://127.0.0.1:5307`, que inclui a bancada).
+- Com o isolamento de site ligado (`fission.webContentIsolationStrategy: 1`) ou desligado (0), o
+  resultado é idêntico.
+
+Descartado: quatro analisadores ao mesmo tempo (o laboratório sobe **um**, antes das telas),
+recurso carregado quatro vezes, corrida no início (o pedido nem conclui) e capacidade do runner. É
+o documento da distribuição Python que o Firefox se recusa a carregar **como quadro**; o Python do
+servidor de provas nunca rodou no Firefox em nenhum job (o job Firefox de Turtle nativo não usa
+essa distribuição, e a release declara `jspi` e `trusted-types` como requisitos do navegador). Não
+corrigi nada aqui: a correção é da distribuição Python (cabeçalhos ou CSP do quadro), fora do
+laboratório.
 
 ## O que ficou aberto
+
+- **Firefox** (acima): o Python da distribuição não abre como quadro.
+- **Código (Pro):** no Python, o "Código" é o projeto Pro, que o laboratório recusa (MP-44).
+- **Toque no tablet:** o Turtle comum também não tem controles de toque.
+- **Revisão por agente:** esta cópia não pode abrir agentes; fiz a revisão do diff eu mesma, e o
+  e2e real achou os três defeitos acima. Falta a revisão independente (code-review).
 
 - **A release Python do produto não declara o Multiplayer.** O plano de promoção
   (`studio-runtime/scripts/python-promotion-plan.ts`) lista só os cinco motores. Sem uma release
