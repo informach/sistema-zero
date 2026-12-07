@@ -59,6 +59,15 @@ export interface NativeAuthoringOptions<E extends EngineId, Entity, Pose> {
   readonly pose: (view: AuthorizedEntityView) => Pose | null
   /** Liga e desliga os controles de toque do anfitrião junto com os controles da partida. */
   readonly onControlsActive?: (active: boolean) => void
+  /**
+   * O próprio motor encerra os vínculos da execução anterior no começo do recomeço (a porta
+   * nativa recebe o recomeço por um gancho) e só avisa `restart` DEPOIS de o programa da criança
+   * rodar de novo, quando ela já pode ter ligado o personagem da execução nova (Jogo 3D e Jogo 3D
+   * Avançado). Nesses motores, o aviso não retira os vínculos que sobraram: eles são da execução
+   * nova e voltam a ser apresentados pela reconciliação. O `restart` pedido pela partida também não
+   * reinicia a porta: quem solta é o motor, e só se ele de fato recomeçar.
+   */
+  readonly restartEndsNativeBindings?: boolean
 }
 
 interface Association<Entity, Pose> {
@@ -175,8 +184,15 @@ export function createNativeAuthoringPresentation<E extends EngineId, Entity ext
     if (clearState) state = null
   }
   base.stop()
+  const restartEndsNativeBindings = options.restartEndsNativeBindings === true
   const stopLifecycle = base.subscribeLifecycle((event) => {
-    if (event !== 'stop') clearNative(event !== 'restart')
+    if (event === 'restart' && restartEndsNativeBindings)
+      // A ponte refez as réplicas: o vínculo da execução nova é reivindicado de novo pelo
+      // `createReplica` da reconciliação, em vez de ser retirado.
+      eachEntity((association) => {
+        association.claimed = false
+      })
+    else if (event !== 'stop') clearNative(event !== 'restart')
     eachLifecycle((listener) => {
       listener(event)
     })
@@ -273,7 +289,9 @@ export function createNativeAuthoringPresentation<E extends EngineId, Entity ext
     },
     restart() {
       live()
-      resetNative()
+      // Nos motores que encerram os vínculos no próprio recomeço, quem solta é o motor, e só se
+      // ele de fato recomeçar (um pedido recusado, por exemplo durante o carregamento, não solta).
+      if (!restartEndsNativeBindings) resetNative()
       base.restart()
     },
     clear() {

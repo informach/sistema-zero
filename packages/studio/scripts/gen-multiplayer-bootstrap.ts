@@ -16,6 +16,11 @@ const ENGINES = [
   { id: 'game2d', module: 'game2dBootstrap', install: 'installGame2dMultiplayerBootstrap' },
   { id: 'gamekit', module: 'gameKitBootstrap', install: 'installGameKitMultiplayerBootstrap' },
   { id: 'game3d', module: 'game3dBootstrap', install: 'installGame3dMultiplayerBootstrap' },
+  {
+    id: 'gamekit3d',
+    module: 'gameKit3DBootstrap',
+    install: 'installGameKit3DMultiplayerBootstrap',
+  },
 ] as const
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))

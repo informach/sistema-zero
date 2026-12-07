@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   ATTEMPT_OBJECT_ABANDON_MS,
+  ATTEMPT_OBJECT_PURPOSE,
+  attemptObjectLegacyKey,
   attemptObjectTombstone,
 } from '@sistemazero/core/activity-attempts'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -93,6 +95,44 @@ describe.skipIf(!accessRightsDatabaseUrl)('licenças dos arquivos das tentativas
     )
     const next = await repo.claim()
     expect(next?.permit.permitId).not.toBe(committed.permitId)
+  }, 30_000)
+
+  test('F2c: o endereço v1 na fila sai num trabalho que o cron entende e confirma', async () => {
+    const value = input()
+    const id = randomUUID()
+    const storageKey = attemptObjectLegacyKey({ ownerId: value.owner.id, ...value })
+    await db()
+      .insert(activityAttemptObjects)
+      .values({
+        id,
+        ownerKind: 'attempt',
+        ownerId: value.owner.id,
+        writerProfileId: value.writerProfileId,
+        stepId: value.stepId,
+        sha256: value.sha256,
+        storageKey,
+        issuedAt: now,
+        committedAt: now,
+        retireReason: 'removal',
+        intentHash: sha256Hex([ATTEMPT_OBJECT_PURPOSE, 'removal', id, storageKey].join('\n')),
+        notBefore: now,
+      })
+    let job = await repo.claim()
+    while (job && job.permit.permitId !== id) {
+      await repo.confirm({
+        job,
+        tombstoneSha256: sha256Hex(attemptObjectTombstone(job)),
+        etag: 'outro',
+      })
+      job = await repo.claim()
+    }
+    expect(job?.permit.storageKey).toBe(storageKey)
+    const receipt = await repo.confirm({
+      job: job!,
+      tombstoneSha256: sha256Hex(attemptObjectTombstone(job!)),
+      etag: 'v1',
+    })
+    expect(receipt).toMatchObject({ state: 'confirmed', permitId: id })
   }, 30_000)
 
   test('falha devolve com espera; remoção põe todos os endereços do dono na fila', async () => {

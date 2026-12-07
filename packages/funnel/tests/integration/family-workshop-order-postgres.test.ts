@@ -369,7 +369,7 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
     ).toBe(200)
     await ctx.service.runCycle()
     const componentId = ctx.members.commands[0]?.component.id ?? ''
-    const devolvidos: { paymentId: string; key: string; amountCents: number }[] = []
+    const devolvidos: { paymentId: string; key: string; amountCents: number; reason?: string }[] = []
     const cancellations = createWorkshopCancellations({
       store: createWorkshopCancellationStore(db),
       source: {
