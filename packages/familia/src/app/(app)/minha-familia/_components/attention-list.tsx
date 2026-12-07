@@ -21,7 +21,7 @@ export interface AttentionItem {
  * aparecia pequeno, dentro do cartão de cada criança.
  */
 export function attentionItems(
-  profiles: readonly ProfileView[],
+  profiles: readonly Pick<ProfileView, 'id' | 'name'>[],
   access: Readonly<Record<string, StudyGrantView[] | null | undefined>>,
   now = Date.now(),
 ): AttentionItem[] {

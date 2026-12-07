@@ -574,6 +574,39 @@ describe('repasse do Arquipélago', () => {
     expect(chamadas[0]?.query).toEqual({ perfis: IRMAO })
   })
 
+  test('com a lista da família, a criança convertida para a guarda nova também conta', async () => {
+    const chamadas: Chamada[] = []
+    const routes = createArquipelagoRoutes({
+      gateway: {
+        gatewayFetch: async (caminho: string, opts: { method?: string; query?: unknown }) => {
+          chamadas.push({
+            caminho,
+            metodo: opts.method,
+            ...(opts.query ? { query: opts.query } : {}),
+          })
+          return { status: 200, body: {} }
+        },
+      } as never,
+      profiles: {
+        list: async () => {
+          throw new Error('a lista antiga não deve ser lida')
+        },
+        siblings: async () => ({ status: 200, body: { siblings: [] } }),
+      } as never,
+      learners: async () => ({
+        status: 200,
+        body: {
+          profiles: [
+            { id: PERFIL, name: 'Antigo', admissionState: 'ready' },
+            { id: IRMAO, name: 'Convertida', admissionState: 'ready' },
+          ],
+        },
+      }),
+    })
+    await routes.arquipelagoLimiteDaFamilia.GET()
+    expect(chamadas[0]?.query).toEqual({ perfis: `${PERFIL},${IRMAO}` })
+  })
+
   test('cliente: só nomes do build, com os cabeçalhos de cache do serviço', async () => {
     const pedidos: string[] = []
     globalThis.fetch = (async (url: URL) => {

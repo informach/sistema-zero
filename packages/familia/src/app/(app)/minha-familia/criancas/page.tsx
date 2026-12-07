@@ -40,12 +40,14 @@ export default async function FamilyPage({
   // limite do plano. Só sem saber o limite (e sem criança) é que pede para tentar de novo.
   if (!profiles.length && !guarded.length && allowance.kind === 'unavailable')
     return <ProfilesUnavailable reason="allowance" />
-  const ids = profiles.map((profile) => profile.id)
+  // As crianças dos dois formatos: a convertida para a guarda nova (07/12/2026) tem a mesma foto,
+  // os mesmos aparelhos e os mesmos números do cartão antigo.
+  const ids = [...profiles.map((profile) => profile.id), ...guarded.map((p) => p.profileId)]
   // Lote F: a escola de cada filho (o selo do cartão); sem leitura, o cartão segue sem o selo.
   const [avatars, access, schools] = await Promise.all([
     ids.length ? listChildAvatarsReadonly(ids).catch(() => null) : null,
     listFamilyGrantsReadonly(ids),
-    readChildrenSchoolsReadonly([...ids, ...guarded.map((profile) => profile.profileId)]),
+    readChildrenSchoolsReadonly(ids),
   ])
   const photos = Object.fromEntries(
     Object.entries(avatars?.status === 200 ? (avatars.body?.avatars ?? {}) : {}).map(
