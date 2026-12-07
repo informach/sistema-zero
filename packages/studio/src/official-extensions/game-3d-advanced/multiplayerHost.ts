@@ -70,10 +70,11 @@ export const gameKit3DMultiplayerReset = `      if (_multiplayerReset) _multipla
 
 /**
  * Na câmera de quem hospeda (`hostCameraFrame`): o personagem vinculado não é um objeto da camada
- * de apresentação, então a câmera que o acompanha confere o vínculo no lugar da camada. O `else`
- * encadeia a conferência de sempre, que continua valendo para os objetos da camada.
+ * de apresentação, então a câmera que o acompanha confere o vínculo no lugar da camada. Se a ponte
+ * de réplicas mudar o alvo (`hostFollowCamera`), vale a conferência de sempre: o `else` encadeia a
+ * da camada.
  */
-export const gameKit3DMultiplayerCamera = `    if (hold.native) { if (!hold.native()) { if (!releaseHostCamera(_hostScene)) _hostCam = null; return false; } } else
+export const gameKit3DMultiplayerCamera = `    if (hold.native && hold.target === hold.nativeTarget) { if (!hold.native()) { if (!releaseHostCamera(_hostScene)) _hostCam = null; return false; } } else
 `
 
 /** A porta, no fim do motor (depois de `window.SZGameKit3D`). */
@@ -244,6 +245,22 @@ export const gameKit3DMultiplayerHostRuntime = `  (function () {
       var property = dataOf(mesh, 'visible');
       if (property && property.writable) mesh.visible = visible;
     }
+    // A troca da cena de quem hospeda (uma receita nova com o mundo pronto) e a ponte, ao soltar a
+    // câmera dela, desfazem a câmera de quem hospeda: enquanto o vínculo vale, ela volta a
+    // acompanhar o personagem no quadro seguinte, guardando de novo a pose da criança.
+    function rearmFollow() {
+      var selection = following;
+      if (!selection || _hostCam || !camera) return;
+      if (!selection.valid()) { selection.stop(); return; }
+      var hold = selection.hold;
+      // A ponte pode ter trocado o alvo e a distância deste mesmo registro ao acompanhar uma réplica.
+      hold.target = hold.nativeTarget;
+      hold.distance = FOLLOW.distance;
+      hold.height = FOLLOW.height;
+      hold.position = null;
+      hold.quaternion = null;
+      _hostCam = hold;
+    }
     function resetGeneration() {
       if (disposed) return;
       generation++;
@@ -266,6 +283,7 @@ export const gameKit3DMultiplayerHostRuntime = `  (function () {
         var phase = record({
           prepare: function () {
             if (disposed || _multiplayerPresentationFrame !== phase) return;
+            rearmFollow();
             try { prepare(); }
             catch (error) { report(error); }
           }
@@ -339,18 +357,26 @@ export const gameKit3DMultiplayerHostRuntime = `  (function () {
         // "quando o jogo entrar no estado jogando", que é onde a criança liga o personagem.
         if (!camera) unavailable('A câmera não conseguiu acompanhar este personagem.');
         if (following) following.stop();
-        // A câmera de quem hospeda guarda a pose da criança no primeiro quadro e a devolve ao soltar.
-        var hold = _hostCam || { position: null, quaternion: null };
-        var selection = { binding: binding, stop: null };
-        hold.target = target.mesh;
-        hold.distance = FOLLOW.distance;
-        hold.height = FOLLOW.height;
+        // Um registro próprio da câmera de quem hospeda: ele guarda a pose da criança no primeiro
+        // quadro e a devolve ao soltar. Se a ponte já acompanhava uma réplica, a pose guardada é a
+        // que ela tinha guardado.
+        var previous = _hostCam;
+        var hold = {
+          position: previous ? previous.position : null,
+          quaternion: previous ? previous.quaternion : null,
+          target: target.mesh,
+          nativeTarget: target.mesh,
+          distance: FOLLOW.distance,
+          height: FOLLOW.height,
+          native: null
+        };
+        var selection = { binding: binding, hold: hold, valid: target.valid, stop: null };
         hold.native = function () { return following === selection && target.valid(); };
         _hostCam = hold;
         selection.stop = function () {
           if (following !== selection) return;
           following = null;
-          if (_hostCam === hold && !releaseHostCamera(_hostScene)) _hostCam = null;
+          if (_hostCam === hold && hold.target === hold.nativeTarget && !releaseHostCamera(_hostScene)) _hostCam = null;
         };
         following = selection;
         return selection.stop;
@@ -381,6 +407,9 @@ export const gameKit3DMultiplayerHostRuntime = `  (function () {
         if (!slot) return;
         parts[names[i]] = slot.value;
       }
+      // O modelo do pool começa uma vida nova visível: a retirada de uma vida anterior não vale mais.
+      var reused = getState(mesh.value);
+      if (reused && !reused.owner) reused.hidden = false;
       putBorn(entity, {
         generation: generation, mesh: mesh.value, center: boxCenter(mold),
         position: parts.position, quaternion: parts.quaternion, rotation: parts.rotation, scale: parts.scale

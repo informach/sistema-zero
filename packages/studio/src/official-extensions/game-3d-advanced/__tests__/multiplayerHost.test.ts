@@ -342,6 +342,67 @@ describe('Jogo 3D Avançado · vínculo nativo', () => {
     expect(camera.position.z).toBeCloseTo(1, 6)
   })
 
+  test('a ponte que muda o alvo da câmera fica com ela; ao soltar, a câmera volta ao personagem', async () => {
+    const { api, port, step, renderers } = await start()
+    port.present(
+      () => {},
+      () => {},
+    )
+    const hero = spawnHero(api)
+    const binding = port.bind(hero)
+    binding.apply(pose(10, 1, -4))
+    port.follow(binding)
+    step(1)
+    const camera = renderers[0]?.camera
+    const scene = api.currentScene()
+    if (!camera || !scene) throw new Error('Sem câmera.')
+    const layer = api.createPresentationLayer(scene)
+    const box = layer?.createBox()
+    if (!layer || !box) throw new Error('Sem camada.')
+    layer.setPose(box, -20, 0, 20, 0, 0, 0, 1)
+    // A réplica acompanhada pela ponte vale pela conferência da camada, não pelo vínculo.
+    expect(api.hostFollowCamera(scene, box, { distance: 7, height: 4 })).toBe(true)
+    step(1)
+    expect(camera.position.x).toBeCloseTo(-20, 6)
+    expect(api.releaseHostCamera(scene)).toBe(true)
+    step(2)
+    expect(camera.position.x).toBeCloseTo(10, 6)
+    expect(camera.position.z).toBeCloseTo(3, 6)
+  })
+
+  test('a receita nova com o mundo pronto troca a cena, e a câmera volta a acompanhar o personagem', async () => {
+    const { api, port, step, renderers } = await start()
+    port.present(
+      () => {},
+      () => {},
+    )
+    const hero = spawnHero(api)
+    const binding = port.bind(hero)
+    binding.apply(pose(10, 1, -4))
+    port.follow(binding)
+    step(1)
+    const before = api.currentScene()
+    api.runProject(() => heroMold(api))
+    expect(api.currentScene()).not.toBe(before)
+    step(2)
+    const camera = renderers[0]?.camera
+    if (!camera) throw new Error('Sem câmera.')
+    expect(camera.position.x).toBeCloseTo(10, 6)
+    expect(camera.position.z).toBeCloseTo(3, 6)
+  })
+
+  test('a retirada de uma vida anterior não mostra o personagem que a criança escondeu', async () => {
+    const { api, port } = await start()
+    const first = spawnHero(api)
+    port.bind(first)
+    api.recycle(first)
+    const second = spawnHero(api)
+    expect(second.mesh).toBe(first.mesh)
+    second.mesh.visible = false
+    port.bind(second)
+    expect(second.mesh.visible).toBe(false)
+  })
+
   test('recolher o personagem acompanhado devolve a câmera da criança', async () => {
     const { api, port, step, renderers } = await start()
     const hero = spawnHero(api)

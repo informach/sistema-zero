@@ -64,7 +64,8 @@ export interface NativeAuthoringOptions<E extends EngineId, Entity, Pose> {
    * nativa recebe o recomeço por um gancho) e só avisa `restart` DEPOIS de o programa da criança
    * rodar de novo, quando ela já pode ter ligado o personagem da execução nova (Jogo 3D e Jogo 3D
    * Avançado). Nesses motores, o aviso não retira os vínculos que sobraram: eles são da execução
-   * nova e voltam a ser apresentados pela reconciliação.
+   * nova e voltam a ser apresentados pela reconciliação. O `restart` pedido pela partida também não
+   * reinicia a porta: quem solta é o motor, e só se ele de fato recomeçar.
    */
   readonly restartEndsNativeBindings?: boolean
 }
@@ -288,7 +289,9 @@ export function createNativeAuthoringPresentation<E extends EngineId, Entity ext
     },
     restart() {
       live()
-      resetNative()
+      // Nos motores que encerram os vínculos no próprio recomeço, quem solta é o motor, e só se
+      // ele de fato recomeçar (um pedido recusado, por exemplo durante o carregamento, não solta).
+      if (!restartEndsNativeBindings) resetNative()
       base.restart()
     },
     clear() {

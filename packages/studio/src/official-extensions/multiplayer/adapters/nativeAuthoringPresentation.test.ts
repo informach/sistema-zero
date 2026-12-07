@@ -305,4 +305,16 @@ describe('vínculo nativo comum aos motores', () => {
     emit('dispose')
     expect(bound.get(novo)?.state).toBe('retired')
   })
+
+  test('motor que encerra os vínculos no recomeço: o recomeço pedido não reinicia a porta', () => {
+    const { composed, log, bound } = setup(1, true)
+    composed.runtime.validateState?.(participant([entity(1, 1)]))
+    const heroi = { name: 'heroi' }
+    composed.presentation.bindPlayer(heroi, 1)
+    composed.runtime.restart()
+    // Quem solta é o motor, se ele de fato recomeçar (um pedido recusado não solta nada).
+    expect(log).toContain('base-restart')
+    expect(log).not.toContain('native-reset')
+    expect(bound.get(heroi)?.state).toBe('bound')
+  })
 })
