@@ -450,7 +450,12 @@ fast-forward, sem push.
   members (já na origin/staging em d9f44a688a). As desta frente (hoje 0291 a 0298, TODAS, inclusive a
   0298 `parent_recorded_voices`) são geradas de novo, na ordem, pelo gerador oficial em cima da staging
   (`db:generate --name ...` nas de schema e `db:generate --custom --name ...` nas de dados, colando o
-  SQL escrito à mão no arquivo gerado), a partir da 0294. Nunca renomear arquivo nem escrever `when`.
+  SQL escrito à mão no arquivo gerado), a partir da última que existir na staging local. Nunca
+  renomear arquivo nem escrever `when`.
+- Frente Família (07/12): ocupou a 0294 (`attempt_object_legacy_key`, já na origin/staging em
+  7e5d28e156 e na staging local) e vai precisar da 0295 (exclusão da criança em lotes). O gerador não
+  pula número: antes de regenerar, perguntar a ela. Com a 0295 dela na staging local, as desta frente
+  começam na 0296; sem ela, combinar na hora quem vai primeiro.
   O teste de banco `tests/db/band-tracks.test.ts` usa `beforeTag: '0293_band_tracks'`: muda junto com
   o nome novo da migration da cópia.
 - Revisão do FE: a tabela `editorial_track_courses` NÃO sai nesta promoção (expandir e contrair). O
