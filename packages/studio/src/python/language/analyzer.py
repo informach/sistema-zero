@@ -786,7 +786,7 @@ class PythonBindingEvidence:
             if len(value.encode("utf-16-le")) // 2 > self.limits["nameChars"]:
                 raise AnalysisLimitError("Um nome público Python excede o limite.")
             return value
-        def access(node):
+        def access(node, root_only=True):
             parts = []
             while isinstance(node, ast.Attribute):
                 self.spend(len(parts))
@@ -794,7 +794,7 @@ class PythonBindingEvidence:
                 node = node.value
             if not isinstance(node, ast.Name): return None
             binding = self.node_bindings.get(id(node))
-            if binding is not None and symbols[binding]["scope"] != self.root: return None
+            if root_only and binding is not None and symbols[binding]["scope"] != self.root: return None
             # A star-imported name may have no symtable binding. Preserve that
             # lookup, never turn it into a declaration with an invented origin.
             result = [node.id, *reversed(parts)]
@@ -852,10 +852,16 @@ class PythonBindingEvidence:
                         issues.add("dynamic-namespace")
             else:
                 unknown(public_ids(node))
-        def import_state(path, write=False):
+        def import_state(node, write=False):
+            # State belongs to sys/importlib/builtins even when the import alias
+            # is local to a function. A same-named parameter is a different ID.
+            path = access(node, root_only=False)
             if not path: return
-            symbol = root.get(path[0])
-            for origin in origins.get(symbol["id"] if symbol else None, ()):
+            while isinstance(node, ast.Attribute):
+                self.spend()
+                node = node.value
+            binding = self.node_bindings.get(id(node))
+            for origin in origins.get(binding, ()):
                 self.spend()
                 if origin.get("level", 0) != 0: continue
                 module = origin.get("module")
@@ -881,7 +887,7 @@ class PythonBindingEvidence:
                 if path:
                     mutations.add(tuple(path))
                     if path[0] == "__all__": issues.add("dynamic-exports")
-                    import_state(path, write=True)
+                import_state(target, write=True)
             if isinstance(node, ast.Attribute) and node.attr in ("__dict__", "__getattribute__"):
                 issues.add("dynamic-namespace")
             if isinstance(node, ast.Call):
@@ -889,7 +895,7 @@ class PythonBindingEvidence:
                 if isinstance(node.func, ast.Name) and self.node_bindings.get(id(node.func)) is None and node.func.id in ("getattr", "setattr", "delattr"):
                     issues.add("dynamic-namespace")
                 if path and path[0] == "__all__": issues.add("dynamic-exports")
-                import_state(path)
+                import_state(node.func)
         all_binding = root.get("__all__")
         if all_binding:
             declarations = [node for node in self.tree.body if isinstance(node, (ast.Assign, ast.AnnAssign)) and

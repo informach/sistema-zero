@@ -95,6 +95,14 @@ class NamespaceEvidence(unittest.TestCase):
         _graph, facts = self.facts("import sys; text=sys.stdin.read()\n")
         self.assertNotIn("import-state", facts["issues"])
 
+    def test_import_state_tracks_local_import_ids_without_parameter_name_confusion(self):
+        for source in ["def setup():\n    import sys as local\n    local.path.append('x')\n", "def setup():\n    from sys import modules as local\n    local['x']=None\n", "def setup():\n    from builtins import exec as local\n    local('x=1')\n"]:
+            with self.subTest(source=source):
+                _graph, facts = self.facts(source)
+                self.assertIn("import-state", facts["issues"])
+        _graph, facts = self.facts("import sys\ndef setup(sys):\n    sys.path.append('x')\n")
+        self.assertNotIn("import-state", facts["issues"])
+
     def test_builtin_value_calls_do_not_change_import_state(self):
         _graph, facts = self.facts("import builtins as b\nfrom builtins import len as size\nx=b.sum([1,2]); y=size([3])\n")
         self.assertNotIn("import-state", facts["issues"])
