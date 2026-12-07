@@ -19,6 +19,8 @@ import { refinePythonProjectDocument } from '../../../src/state/pythonProjectVal
 import { StudioStoresContext } from '../../../src/state/storesContext'
 import { createStudioStores } from '../../../src/state/studioStores'
 import { StudioRuntimeEnvironmentProvider } from '../../../src/studio/runtime-environment'
+import { createPythonExecutionController } from '../../../src/runtime/python/controller'
+import { preparePythonAnalysisSession } from '../../../src/python/language/session'
 import source from './source.json'
 import '../../../playground/styles.css'
 
@@ -114,6 +116,59 @@ async function main() {
           files: { 'main.py': `${current.files['main.py']}\n# mudou\n` },
         } as never)
       },
+    },
+  })
+  // QA só: prova de controle, o Python comum de um jogador, sem o Multiplayer, pelo caminho do editor.
+  const plain = await refinePythonProjectDocument({ ...skeleton, id: 'controle-turtle', mode: 'bridge' })
+  Object.assign((globalThis as unknown as { labBench: object }).labBench, {
+    async controlAnalysis(hidden: boolean) {
+      const started = performance.now()
+      const frame = document.createElement('iframe')
+      frame.hidden = hidden
+      document.body.append(frame)
+      try {
+        const resolved = await environment.resolvePythonAnalysis(plain as never, new AbortController().signal)
+        const session = await preparePythonAnalysisSession({ frame, ...resolved, runtimeManifestSha256: configuration.runtime.manifestSha256, signal: new AbortController().signal })
+        const parsed = await session.parse({ projectId: plain.id, instanceId: 'controle', path: 'main.py', revision: 'a'.repeat(64), generation: 1 }, 'x = 1\n')
+        session.dispose()
+        return { ok: Boolean(parsed.tree), ms: Math.round(performance.now() - started) }
+      } catch (error) {
+        return { ok: false, ms: Math.round(performance.now() - started), error: String(error) }
+      } finally {
+        frame.remove()
+      }
+    },
+    async controlRun() {
+      const started = performance.now()
+      const holder = document.createElement('div')
+      holder.style.width = '640px'
+      holder.style.height = '480px'
+      document.body.append(holder)
+      const events: string[] = []
+      const controller = createPythonExecutionController({
+        instanceId: 'controle-run',
+        project: () => plain as never,
+        environment: () => environment,
+        canExecute: () => true,
+        mountFrame: (staging) => {
+          const frame = document.createElement('iframe')
+          frame.title = 'Controle Python'
+          frame.style.width = '640px'
+          frame.style.height = '480px'
+          frame.hidden = staging === true
+          holder.append(frame)
+          return { frame, release: () => frame.remove(), present: () => { frame.hidden = false } }
+        },
+        onEvent: (event) => { if (event.type === 'failed') events.push(`failed: ${event.message}`) },
+      })
+      void controller.run().catch((error) => events.push(`run: ${String(error)}`))
+      const deadline = performance.now() + 60_000
+      while (performance.now() < deadline) {
+        const status = controller.getSnapshot().status
+        if (status === 'running' || status === 'completed' || status === 'failed') break
+        await new Promise((r) => setTimeout(r, 200))
+      }
+      return { status: controller.getSnapshot().status, error: controller.getSnapshot().error ?? null, events, ms: Math.round(performance.now() - started) }
     },
   })
   createRoot(document.getElementById('lab')!).render(
