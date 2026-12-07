@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import {
   readStudioPythonMissionProbe,
+  type StudioPythonMissionObservation,
   verifyStudioPythonMissionObservation,
 } from './python-mission-observation'
 import { StudioPythonModuleAddressSchema } from './python-module-probe'
@@ -30,7 +31,7 @@ test('module probes detach addresses and reject author answers, malformed paths 
 
 test('host verifies complete module address, source hashes and instance count', () => {
   const probe = readStudioPythonMissionProbe({ type: 'projectValue', address: address() })
-  const report = {
+  const report: Extract<StudioPythonMissionObservation, { type: 'projectValue' }> = {
     type: 'projectValue',
     address: address(),
     instances: [1, 2],
@@ -55,7 +56,7 @@ test('function probes preserve cases and cannot cross into legacy reports or ano
     address: address(),
     args: [[2, 3]],
   })
-  const report = {
+  const report: Extract<StudioPythonMissionObservation, { type: 'projectFunctionReturns' }> = {
     type: 'projectFunctionReturns',
     id: 'sum',
     address: address(),
