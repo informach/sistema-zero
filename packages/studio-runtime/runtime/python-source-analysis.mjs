@@ -14,7 +14,7 @@ import {
 // Author sources are data in a private map, never script tags or Python imports.
 const root = process.cwd()
 const bytes = await fs.readFile(path.join(root, 'python-source-analysis-options.json'))
-if (bytes.byteLength > STUDIO_PYTHON_SOURCE_ANALYSIS_LIMITS.requestBytes)
+if (bytes.byteLength > STUDIO_PYTHON_SOURCE_ANALYSIS_LIMITS.optionsBytes)
   throw new Error('Source analysis options exceed the limit')
 const options = JSON.parse(bytes.toString('utf8'))
 const configuration = await createPythonSourceBrowserResources(root, options)

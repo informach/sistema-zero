@@ -254,6 +254,9 @@ test('private reports reject missing files, swapped roles and masquerading compi
       value.inputs[1]!.id = 'solution'
     },
     (value: typeof report) => {
+      value.inputs.reverse()
+    },
+    (value: typeof report) => {
       value.compiler.manifestSha256 = value.inputs[0]!.executionRuntimeManifestSha256
     },
     (value: typeof report) => {

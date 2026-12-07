@@ -18,6 +18,8 @@ export const STUDIO_PYTHON_SOURCE_ANALYSIS_LIMITS = Object.freeze({
   sourceBytes: 1024 * 1024,
   filesPerInput: STUDIO_PYTHON_INSPECTION_LIMITS.files,
   requestBytes: 2 * 1024 * 1024,
+  /** Original request plus the trusted compiler deployment/file manifest. */
+  optionsBytes: 4 * 1024 * 1024,
   reportBytes: 3 * STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes,
   totalSourceBytes: 3 * STUDIO_PYTHON_MATERIAL_LIMITS.snapshotBytes,
   deadlineMs: STUDIO_PYTHON_INSPECTION_LIMITS.deadlineMs,
@@ -161,6 +163,7 @@ export async function verifyStudioPythonSourceBatchReport(
     report.requestSha256 !== request.requestSha256 ||
     canonicalJson(report.compiler) !== canonicalJson(request.compiler) ||
     report.inputs.length !== request.inputs.length ||
+    report.inputs.some((input, index) => input.id !== request.inputs[index]?.id) ||
     new Set(report.inputs.map((input) => input.id)).size !== report.inputs.length
   )
     throw new Error('O relatório não pertence ao compilador e ao lote Python solicitados.')
